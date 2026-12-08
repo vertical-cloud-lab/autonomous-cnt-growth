@@ -191,9 +191,10 @@ def cmd_review(a):
     if errs:
         out += ["### Failed checks, so the dispatch job will not run", ""] + [f"- {inline(m)}" for m in errs] + [""]
     else:
-        out += ["Each block below is posted **verbatim** as `vcl-bot[bot]` once you approve the "
-                "**dispatch** job (Review deployments, above). Each starts a plain `@claude` run "
-                "with claude.yml's secrets, for up to 6 h. Reject it to post nothing.", ""]
+        out += ["Each block below is posted **verbatim** as `vcl-bot[bot]` once Sterling replies on the "
+                "thread with the approve line this run posts there (`/approve-claude-super <run id> "
+                "<sha256>`). Each starts a plain `@claude` run with claude.yml's secrets, for up to 6 h. "
+                "Don't reply to post nothing.", ""]
     for i, e in enumerate(plan["pings"], 1):
         if not isinstance(e, dict):
             continue
@@ -248,7 +249,8 @@ def cmd_post(a):
     token = os.environ.get("VCL_BOT_TOKEN", "")
     if not token and not a.dry_run:
         sys.exit("VCL_BOT_TOKEN is not set.")
-    run_id = os.environ.get("GITHUB_RUN_ID", "local")
+    # The plan's run, not the dispatch run, so approving twice can't post twice.
+    run_id = os.environ.get("PLAN_RUN_ID") or os.environ.get("GITHUB_RUN_ID", "local")
     parent = os.environ.get("PARENT_URL", "")
     run_url = os.environ.get("RUN_URL", "")
     posted = []

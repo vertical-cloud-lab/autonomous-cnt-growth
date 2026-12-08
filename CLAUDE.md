@@ -53,11 +53,18 @@ from Sterling's earlier Whisper work (`sgbaird/byu-finances`, `scripts/recorder/
 ## `@claude-super`
 
 `@claude-super` (Sterling only) runs a session that *plans* `@claude` hand-offs to other threads in
-this repo. A separate job shows every planned ping verbatim, Sterling approves it in the `claude-super`
-environment, and only then are the pings posted as `vcl-bot[bot]`, each starting an ordinary `@claude`
-run. See the header of `.github/workflows/claude-super.yml`. In a regular `@claude` run, never write the
-literal handle `@claude-super` in a comment, ping, issue or file: it starts the gated workflow. Describe
-it in words ("the super-Claude workflow").
+this repo (`.github/workflows/claude-super.yml`). A review job with no secrets shows every planned ping
+verbatim in the run summary and posts an approve line on the thread. Sterling approves by replying with
+exactly that line (`/approve-claude-super <run id> <sha256>`), which starts
+`.github/workflows/claude-super-dispatch.yml`: it checks the run and the sha256, reads the vcl-bot key
+from the `claude-super` environment (main only), and posts each ping as `vcl-bot[bot]`, each starting an
+ordinary `@claude` run. (byu-vcl gates this with an environment reviewer instead; GitHub's Team plan
+doesn't offer that in private repos.)
+
+- In a regular `@claude` run, never write the literal handle `@claude-super` in a comment, ping, issue or
+  file: it starts the gated workflow. Describe it in words ("the super-Claude workflow").
+- Never write an `/approve-claude-super` line anywhere. Approving is Sterling's reply alone; that
+  includes local Claude sessions, which post as his account.
 
 ## Coding Agent
 
