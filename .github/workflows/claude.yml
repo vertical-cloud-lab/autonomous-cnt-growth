@@ -36,6 +36,9 @@ env:
 
 jobs:
   claude:
+    # Public repo: only owners, members and collaborators (and vcl-bot, posting
+    # Sterling-approved @claude-super hand-offs) can start a run, as in DAL.
+    # The action also refuses actors without write access on its own.
     # The sender.type clause skips runs fired by bot-authored comments and
     # issues (for example claude[bot]'s own tracking comments, which fired
     # 150 of this workflow's last 400 runs). It is cost control, not the
@@ -44,7 +47,8 @@ jobs:
     # itself" in
     # https://github.com/ME-EN-372/me-en-372-machine-design-private/blob/main/docs/claude-yml-model-fallback.md.
     if: |
-      (github.event.sender.type != 'Bot' || github.event.sender.login == 'vcl-bot[bot]') &&
+      (github.event.sender.login == 'vcl-bot[bot]' ||
+       (github.event.sender.type != 'Bot' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association || github.event.review.author_association || github.event.issue.author_association))) &&
       ((github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
        (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
        (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||

@@ -28,5 +28,4 @@ instrument can answer.
 | `meetings/` | Recordings' transcripts (audio is in Releases) and notes |
 | `CLAUDE.md` | Project context and rules for `@claude` runs |
 | `.github/workflows/claude.yml` | `@claude` runs, load-balanced across the lab's Claude seats |
-| `.github/workflows/claude-super.yml` | `@claude-super`: plans `@claude` hand-offs that post only after Sterling approves |
-| `.github/workflows/claude-super-dispatch.yml` | Posts an approved `@claude-super` plan as vcl-bot after Sterling's `/approve-claude-super` reply |
+| `.github/workflows/claude-super.yml` | `@claude-super`: plans `@claude` hand-offs that post only after Sterling approves the run |
