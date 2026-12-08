@@ -1,0 +1,104 @@
+name: Claude Code (super, posts an approved plan)
+
+# Second half of @claude-super (see claude-super.yml). GitHub's Team plan has
+# no required reviewers on environments in private repos, so Sterling approves
+# a plan by replying on its thread with the line the review job posted:
+#
+#     /approve-claude-super <run id> <sha256>
+#
+# Only a comment by sgbaird starts this job (claude[bot], vcl-bot and the
+# Actions token can't). It checks that the run is a claude-super.yml run on
+# main started by sgbaird, downloads that run's plan, and refuses any plan
+# whose sha256 differs from the approved one. Only then does it read the
+# vcl-bot key, from the claude-super environment, which deploys from main only
+# (issue_comment workflows always run main's copy), so a workflow pushed on any
+# other branch can't reach it. Each ping is posted as vcl-bot[bot] and starts
+# an ordinary @claude run. No Claude session ever runs in this job.
+#
+# Local Claude sessions act as Sterling's account: they must never post an
+# approve line. That reply is Sterling's alone.
+
+on:
+  issue_comment:
+    types: [created]
+
+jobs:
+  dispatch:
+    if: |
+      github.event.sender.login == 'sgbaird' &&
+      github.event.comment.user.login == 'sgbaird' &&
+      startsWith(github.event.comment.body, '/approve-claude-super ')
+    runs-on: ubuntu-latest
+    environment: claude-super
+    timeout-minutes: 15
+    concurrency:
+      group: claude-super-dispatch
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: read   # read the plan run and download its artifact
+      issues: read
+      pull-requests: read
+    steps:
+      - name: Parse and check the approval
+        id: approval
+        env:
+          BODY: ${{ github.event.comment.body }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          line=$(printf '%s\n' "$BODY" | head -n1 | tr -d '\r')
+          if [[ ! "$line" =~ ^/approve-claude-super\ ([0-9]{6,})\ ([0-9a-f]{64})[[:space:]]*$ ]]; then
+            echo "::error::Expected exactly: /approve-claude-super <run id> <64-hex sha256>"; exit 1
+          fi
+          run_id=${BASH_REMATCH[1]}; sha=${BASH_REMATCH[2]}
+          info=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" \
+            --jq '[.path, .head_branch, .triggering_actor.login, .event, .status] | @tsv')
+          IFS=$'\t' read -r path branch actor event status <<<"$info"
+          [[ "$path" == ".github/workflows/claude-super.yml" ]] || { echo "::error::Run $run_id is $path, not claude-super.yml"; exit 1; }
+          [[ "$branch" == "main" ]] || { echo "::error::Run $run_id ran on $branch, not main"; exit 1; }
+          [[ "$actor" == "sgbaird" ]] || { echo "::error::Run $run_id was started by $actor"; exit 1; }
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "sha256=$sha" >> "$GITHUB_OUTPUT"
+          echo "Approved: plan of run $run_id ($event, $status), sha256 $sha"
+
+      - name: Checkout the dispatch script
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
+      - name: Download the plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.approval.outputs.run_id }}
+        run: gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n claude-super-plan -D "$RUNNER_TEMP/plan"
+
+      # Check the sha before the key is ever used: post re-checks it too.
+      - name: Check the plan's sha256
+        env:
+          SHA256: ${{ steps.approval.outputs.sha256 }}
+        run: |
+          got=$(sha256sum "$RUNNER_TEMP/plan/plan.json" | cut -d' ' -f1)
+          [[ "$got" == "$SHA256" ]] || { echo "::error::Plan sha256 $got differs from the approved $SHA256; posting nothing."; exit 1; }
+
+      # A token for every vertical-cloud-lab repo vcl-bot is installed on.
+      - name: Mint a vcl-bot token
+        id: app
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.VCL_BOT_APP_ID }}
+          private-key: ${{ secrets.VCL_BOT_PRIVATE_KEY }}
+          owner: vertical-cloud-lab
+
+      - name: Post the approved pings
+        env:
+          VCL_BOT_TOKEN: ${{ steps.app.outputs.token }}
+          GH_TOKEN: ${{ github.token }}
+          PARENT_URL: ${{ github.event.comment.html_url }}
+          PARENT_REPO: ${{ github.repository }}
+          PARENT_NUMBER: ${{ github.event.issue.number }}
+          PLAN_RUN_ID: ${{ steps.approval.outputs.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ steps.approval.outputs.run_id }}
+          SHA256: ${{ steps.approval.outputs.sha256 }}
+        run: python3 -I .github/scripts/dispatch_claude.py post --plan "$RUNNER_TEMP/plan/plan.json" --sha256 "$SHA256"
