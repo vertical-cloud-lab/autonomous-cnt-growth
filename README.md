@@ -1,2 +1,31 @@
 # autonomous-cnt-growth
-Autonomous carbon nanotube (CNT) forest growth, in-situ characterization and testing: instrument design and MRI proposal (PI Rob Davis)
+
+An autonomous instrument for growing vertically aligned carbon nanotube (CNT) forests, with in-situ
+characterization and mechanical testing built in, plus the proposal to fund it (likely NSF MRI; PI Rob
+Davis, with Sterling Baird).
+
+What the instrument should do, from the [Dec 8 debrief](meetings/2026-12-08-davis-jensen-debrief/corrected.md):
+
+- **Growth:** CVD of CNT forests with autonomous control of ethylene and other gas ratios, deposition
+  thickness and substrate type.
+- **In-situ characterization:** optical and laser-based measurements during growth; porosity from
+  deposited weight.
+- **Mechanical testing:** nanoindentation with custom indenter shapes ("piercing the forest" while it
+  grows), oscillatory or cyclic loading, three-point bending of forests grown on thin stainless foil,
+  infiltrated and un-infiltrated specimens.
+- **Simulation:** models of CNT growth alongside the experiments.
+- **AI native and robotic:** Claude with SSH access to the instrument over Tailscale; a UR10e/UR12e arm
+  on a MiR250 mobile base; autonomous prototyping and assembly.
+
+Commercial systems can't do the in-situ characterization and automation this needs, which is the case
+for a custom build. The open question to settle first is which scientific questions only this
+instrument can answer.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `meetings/` | Recordings' transcripts (audio is in Releases) and notes |
+| `CLAUDE.md` | Project context and rules for `@claude` runs |
+| `.github/workflows/claude.yml` | `@claude` runs, load-balanced across the lab's Claude seats |
+| `.github/workflows/claude-super.yml` | `@claude-super`: plans `@claude` hand-offs that post only after Sterling approves |

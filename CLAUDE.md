@@ -1,0 +1,129 @@
+# autonomous-cnt-growth
+
+An autonomous instrument for growing carbon nanotube (CNT) forests, with in-situ characterization and
+mechanical testing built in, and the proposal to fund it. Rob Davis (BYU Physics) leads as PI; Sterling
+Baird (BYU ME) helps with the technical work. The likely vehicle is an NSF Major Research
+Instrumentation (MRI) proposal; Sterling recalled the window as opening January 4 and closing January
+29, 2027 (probably BYU's internal limited-submission round; confirm before relying on it).
+
+Start from [`meetings/2026-12-08-davis-jensen-debrief/corrected.md`](meetings/2026-12-08-davis-jensen-debrief/corrected.md):
+it is the founding discussion, with every uncertain word flagged.
+
+## Project ground rules
+
+- **The design protocol is the LPBF one.** Follow the approach Sterling used for the laser powder bed
+  fusion system in [`vertical-cloud-lab/digital-alloy-lab`](https://github.com/vertical-cloud-lab/digital-alloy-lab):
+  concrete parts, a bill of materials with vendor, part number, link, price and lead time, costing, and
+  an iterative design that checks itself against processing and assembly. Read how it was done there
+  before inventing a new format.
+- **Vendors:** consolidate on as few vendors as possible (DigiKey, McMaster-Carr and the like), because
+  the build will be hundreds of line items. Link the fully specified part, never a family or configurator
+  page.
+- **The central question** (Rob's): what scientific questions need answering and can *only* be answered
+  by this custom instrument, rather than by a commercial CVD system? Every design choice should trace
+  back to one.
+- **Never contact anyone** (vendors, Don Futaba, Taylor Sparks, Rob Davis, Brian Jensen or anyone else)
+  and never post outside this repo. Draft the message, commit it under `outreach/`, and say it is ready
+  for Sterling to send.
+- **No financial approvals:** never place, approve or submit an order, quote request with commitment,
+  requisition or spend authorization. Prepare it and stop.
+- **Proposal prose** gets a cringe-filter pass ([`sgbaird/cringe-filter`](https://github.com/sgbaird/cringe-filter),
+  `pip install cringe-filter`) before Sterling sees it. Use US spellings (color, aluminum, center, -ize).
+- People named in meetings are colleagues; keep personal details (emails, phone numbers, salaries,
+  student information) out of the repo.
+
+## Transcribing recordings
+
+Audio goes up as a release asset (tag `recordings-<YYYY-MM-DD>`), never committed to the tree. Lessons
+from Sterling's earlier Whisper work (`sgbaird/byu-finances`, `scripts/recorder/README.md`):
+
+- Pixel Recorder `.m4a` files carry Recorder's own word-level transcript in a timed-metadata (`mett`)
+  track next to the audio. Compare against it, since each catches speech the other misses.
+- Use faster-whisper `large-v3`, int8, beam 5. On the 2-vCPU runner it runs at about 1x real time.
+- `condition_on_previous_text=False` avoids repetition loops. A one-sentence punctuated `initial_prompt`
+  or hotwords keeps punctuation, but it can leak into quiet stretches as fake segments: compare word
+  counts per 20 s window against the other transcript and re-run flagged windows with no prompt and no
+  VAD.
+- faster-whisper 1.2.1 passes `av.open(metadata_errors=...)`, which PyAV 19 rejects: decode with ffmpeg
+  to a float32 array and pass that in.
+- An **intent and context correction** pass fixes mishearings using what the speaker clearly meant and
+  what the project is about (names, instruments, acronyms), and flags every guess in a table instead of
+  silently changing meaning.
+
+## `@claude-super`
+
+`@claude-super` (Sterling only) runs a session that *plans* `@claude` hand-offs to other threads in
+this repo. A separate job shows every planned ping verbatim, Sterling approves it in the `claude-super`
+environment, and only then are the pings posted as `vcl-bot[bot]`, each starting an ordinary `@claude`
+run. See the header of `.github/workflows/claude-super.yml`. In a regular `@claude` run, never write the
+literal handle `@claude-super` in a comment, ping, issue or file: it starts the gated workflow. Describe
+it in words ("the super-Claude workflow").
+
+## Coding Agent
+
+- In your comment replies, avoid using #<numeral> style info, such as "#1", unless you're specifically referring to an issue or pull request, since this auto-formats as an issue or PR link. Instead, state "No. 1" or "number 1" etc.
+- Be cautious with `~` ("approximately") since if you use it too many times it starts causing strikeout formatting in markdown previews
+- Include plots directly in your comment reply via `![image name](https://github.com/<user/org>/<repo>/blob/<shortened-commit-hash>/<filename>?raw=true)`. Truncate the commit hash to the first 7 characters only. For example, `https://github.com/AccelerationConsortium/evaluation-metrics/blob/52754e7/scripts/bo_benchmarks/demonstrations/branin_campaign_demonstration_results.png?raw=true`. For provenance, ensure you use the shortened (7-character) commit hash, not the branch name
+- If you mention files in your comment reply, add direct hyperlinks based on the shortened (7-character) commit hash
+- IMPORTANT: Never echo/grep/print environment secrets. These should never be exposed in your terminal history or other outputs
+
+### Opening a new PR from a run started on a PR
+
+The action's push wrapper (`git-push.sh`) only updates the branch the run
+started on, so on an open PR it can't create a branch for separate work. When
+the request calls for a new PR (a spin-off, a stacked PR, work that doesn't
+belong in this PR's diff), Sterling authorizes this, and it is not a
+workaround of the action:
+
+1. Commit the work on a local branch (base it on `main`, or on this PR's branch
+   for a stacked PR).
+2. `bash <(git show origin/main:scripts/push_new_branch.sh) claude/<slug>`.
+   This runs main's copy, which older PR branches don't have and a PR can't
+   change. It only creates new `claude/*` branches: it refuses any other name
+   and any branch that already exists, and never overwrites.
+3. `gh pr create --head claude/<slug> --base <main or this PR's branch>`, and
+   link the new PR in your comment.
+
+Everything else keeps the wrapper's rule: never push to `main`, to a person's
+branch or to another existing PR's branch, and never force-push. Use the
+wrapper for pushes to this run's own branch as usual.
+
+### The GitHub token dies at minute 60 (push early, re-mint to continue)
+
+The GitHub App token a session starts with (`GITHUB_TOKEN`/`GH_TOKEN` in the
+session environment, and embedded in the origin remote URL) expires exactly 60
+minutes after the Run Claude Code step starts. The session keeps running, but
+`git push` fails, `gh` fails, and the MCP tool that updates the progress
+comment fails, all with 401, so from the outside the session goes silent while
+finished work stops landing.
+
+- Push and update the tracking comment early and often. Treat minute 50 as the
+  deadline for anything that must reach GitHub, in case recovery fails.
+- At the first 401 from a push or `gh` call (or proactively around minute 55),
+  run `python scripts/refresh_github_app_token.py`. It re-runs the action's
+  own OIDC exchange, saves a fresh one-hour token to `/tmp/.ghtok` (mode
+  0600), and re-points the origin remote at it, so plain `git push` works
+  again. Validated live on a 125 minute session that re-minted hourly.
+- `gh` keeps reading the dead token from the environment, so prefix each call:
+  `GH_TOKEN=$(cat /tmp/.ghtok) gh ...`. Separately, `DEFAULT_WORKFLOW_TOKEN`
+  is a distinct token that lasts the whole job and works for reads at any age.
+- The MCP comment tool cannot be re-keyed mid-session. After a re-mint, update
+  the tracking comment over REST instead: write the body to a file and run
+  `GH_TOKEN=$(cat /tmp/.ghtok) gh api -X PATCH
+  repos/$GITHUB_REPOSITORY/issues/comments/<comment-id> -F body=@that-file`.
+- A re-minted token also lives one hour, so re-run the script each hour it is
+  needed. Never echo, log, or commit a token value; the script prints only
+  statuses and lengths.
+
+## Edison Scientific
+
+When waiting on an Edison task in GitHub Actions, NEVER run the polling script in the background (run_in_background, nohup, &) — the runner is destroyed the moment you post your final comment, killing background processes. Poll in the FOREGROUND: either run the blocking fetch script as a single Bash call with an explicit long timeout, or loop on short calls (sleep 240 + fetch --once, each under the Bash timeout). If you loop on short calls, you can take of intermediate tasks while you wait. Do not post your final comment until results are fetched and committed, or ~45 minutes of wall-clock have elapsed — in which case commit the task-id file and state that a follow-up @claude comment is needed to fetch. If you need to upload files, use analysis query type. See the docs: https://edisonscientific.gitbook.io/edison-cookbook/edison-client. Here is the endpoint you should use: https://api.platform.edisonscientific.com. The API key is `EDISON_PLATFORM_API_KEY`. Don't expose this secret, e.g., by echoing or grepping it. Pass the API key in explicitly:
+
+```
+from edison_client import EdisonClient, JobNames
+client = EdisonClient(api_key=EDISON_PLATFORM_API_KEY)
+```
+
+Whenever you retrieve results (either during the current agent session or during the next session), make sure to fetch and commit all artifacts associated with a trajectory.
+
+If using Edison Analysis, refer to https://docs.edisonscientific.com/edison-client/file-management#upload for instructions on how to upload files. If able to use Context7, to better inform use of EdisonClient, see https://context7.com/future-house/edison-client-docs/llms.txt?tokens=10000
