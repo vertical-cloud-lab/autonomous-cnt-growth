@@ -1,0 +1,31 @@
+To: MiR / Universal Robots authorized distributor serving Utah, sales (address from the MiR or UR distributor finder)
+Subject: Budgetary quote: MC250 mobile cobot with a UR12e-1300 (BYU, NSF instrumentation proposal)
+
+Hello,
+
+We're preparing an NSF Major Research Instrumentation proposal at Brigham Young University for an
+automated instrument that grows carbon nanotube forests, then weighs and mechanically tests each one.
+A mobile arm would carry small sample carriers (about 12 g) between benches in one room, and later
+help assemble parts of the instrument. A reply by January 8, 2027 would help most. Could you tell us:
+
+1. An itemized budgetary quote for an MC250 with a UR12e-1300 and the CB7 controller. Your sheets
+   name the UR10e, so please confirm the fit. As separate lines: a MiR Charge 48V, a Robotiq Hand-E
+   kit for UR if you supply it, VL-markers, and integration, commissioning and two days of training.
+   As options: a tool changer and a screwdriver end effector. This isn't a purchase order or a
+   commitment to buy.
+2. The lead time for each line.
+3. The arm's placement repeatability at a station after the base docks to a VL-marker, with and
+   without the top module's marker calibration, and any test data you can share.
+4. Whether our own software can command the base and arm and read their logs directly (MiR REST
+   API, UR RTDE or ROS 2), and what format the data exports in.
+5. Safety documents for the base and arm together as a mobile manipulator (ISO 3691-4, ANSI/A3
+   R15.08), and whether either has a hazardous-location rating. The room will have a ventilated gas
+   cabinet with hydrogen and ethylene; the robot stays outside it.
+6. Whether a demo or a short loan is possible, so we can measure docking repeatability with our own
+   carriers.
+7. Country of manufacture, warranty, shipping, export classification, and STEP models or drawings
+   of the MC250 top module and the MiR250 (wheel positions in particular).
+
+Thank you,
+Sterling Baird
+Brigham Young University
