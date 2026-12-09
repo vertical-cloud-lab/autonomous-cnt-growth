@@ -146,6 +146,20 @@ def part(shape, material, color, bom, step, explode=(0, 0, 0), opacity=1.0):
                 explode=explode)
 
 
+LOAD_TRAVEL = 520.0  # mm the fork travels along +Y from outside the gate valve to the stage
+
+
+def load_pose(p: "Params", t: float) -> tuple[float, float, float]:
+    """Robot load path used by build(), the checks and the animation alike.
+    t in [0, 0.8]: carrier carried in along +Y, lifted p.lift above its seat;
+    t in [0.8, 0.9]: lowered onto the button; t in [0.9, 1]: the fork drops p.drop clear of it.
+    Returns (carrier y offset, carrier z offset, fork z offset)."""
+    y_off = -LOAD_TRAVEL * (1 - min(t, 0.8) / 0.8)
+    z_off = p.lift * (1 - min(max(0.0, t - 0.8) / 0.1, 1.0))
+    z_fork = z_off - p.drop * min(max(0.0, t - 0.9) / 0.1, 1.0)
+    return y_off, z_off, z_fork
+
+
 def build(p: Params = Params(), envelopes: bool = False, config: str = "run", load_t: float = 1.0) -> dict:
     """config: 'run' (gate shut, carrier on the stage), 'load' (gate open, fork carrying the carrier at
     fraction load_t of its path: 0 = outside, 1 = set down). Hardware only unless envelopes=True."""
@@ -192,12 +206,7 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
 
     # carrier (overhangs the button in X) and the substrate; in 'load' the fork carries both
     zc0 = p.z_platen
-    y_off, z_off, z_fork = 0.0, 0.0, -p.drop
-    if config == "load":
-        t = load_t
-        y_off = -520.0 * (1 - min(t, 0.8) / 0.8)
-        z_off = p.lift * (1 - min(max(0.0, t - 0.8) / 0.1, 1.0))
-        z_fork = z_off - p.drop * min(max(0.0, t - 0.9) / 0.1, 1.0)
+    y_off, z_off, z_fork = load_pose(p, load_t) if config == "load" else (0.0, 0.0, -p.drop)
     hx, hy = p.carrier_wx / 2, p.carrier_wy / 2
     car = box(-hx, hx, -hy, hy, zc0, zc0 + p.carrier_t)
     zs0 = zc0 + p.carrier_t
@@ -229,7 +238,7 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
     fz0 = -p.furnace_bore_h
     fur = box(xf0, xf1, -p.furnace_d / 2, p.furnace_d / 2, fz0, fz0 + p.furnace_h).cut(
         cyl(p.furnace_bore_d / 2, (xf0 - 1, 0, 0), (1, 0, 0), p.furnace_len + 2))
-    P["furnace"] = part(fur, None, "#e0e3e6", "G1", 7, explode=(0, 0, 420), opacity=0.55)
+    P["furnace"] = part(fur, None, "#e0e3e6", "G1", 7, explode=(0, 0, 420), opacity=0.8)
     P["furnace_riser"] = part(box(xf0 + 20, xf1 - 20, -100, 100, p.z_deck, fz0), "aluminum 6061", "#9aa6b2",
                               "G61", 2)
 
@@ -426,11 +435,11 @@ def check(p: Params) -> list[tuple[str, bool, str]]:
     worst_r, at_r = 1e9, None
     for i in range(0, 21):
         q = build(p, envelopes=True, config="load", load_t=1.0)
-        fk = q["fork_envelope"]["shape"].translate((0, -520.0 * i / 20, 0))
+        fk = q["fork_envelope"]["shape"].translate((0, -LOAD_TRAVEL * i / 20, 0))
         for f in fixed:
             d = dist(fk, q[f]["shape"]) if vol(fk.intersect(q[f]["shape"])) < 1e-3 else 0.0
             if d < worst_r:
-                worst_r, at_r = d, f"to {f} at {520.0 * i / 20:.0f} mm out"
+                worst_r, at_r = d, f"to {f} at {LOAD_TRAVEL * i / 20:.0f} mm out"
     R.append(("robot fork retracts with clearance", worst_r >= p.min_load_clearance,
               f"{worst_r:.1f} mm ({at_r}); limit {p.min_load_clearance} mm"))
 
