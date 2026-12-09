@@ -40,7 +40,7 @@
    {
     "check": "optics stand off hot parts",
     "pass": true,
-    "detail": "lens 20.0 mm (limit 15.0); backlight 10.0 mm; filter tube 2.6 mm"
+    "detail": "lens 20.0 mm, camera 173.0 mm, backlight 20.0 mm (limit 15.0 each); filter tube 3.0 mm (limit 0.9)"
    },
    {
     "check": "top viewport sees the middle substrate (OPT-4, OPT-5)",
@@ -91,7 +91,7 @@
    {
     "check": "optics stand off hot parts",
     "pass": true,
-    "detail": "lens 20.0 mm (limit 15.0); backlight 10.0 mm; filter tube 1.0 mm"
+    "detail": "lens 20.0 mm, camera 173.0 mm, backlight 20.0 mm (limit 15.0 each); filter tube 1.0 mm (limit 0.9)"
    }
   ],
   "z_axis": -0.6749999999999998

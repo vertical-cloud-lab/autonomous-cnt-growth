@@ -4,8 +4,8 @@ Weights: science 0.25, only_this 0.20, precedent 0.10, integration 0.20, cost 0.
 
 | Rank | Option | Science | Only this | Precedent | Integration | Cost | Automation | Total | Ranked first (random weights) | Median rank |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | OPT-1 Side-view telecentric shadow imaging (camera and blue backlight through two opposed windows) | 4 | 3 | 5 | 4 | 5 | 5 | 4.15 | 85 % | 1 |
-| 2 | OPT-2 In-situ mass by hang-down microbalance | 5 | 5 | 2 | 2 | 3 | 4 | 3.75 | 15 % | 2 |
+| 1 | OPT-1 Side-view telecentric shadow imaging (camera and blue backlight through two opposed windows) | 4 | 3 | 5 | 4 | 4 | 5 | 4.05 | 79 % | 1 |
+| 2 | OPT-2 In-situ mass by hang-down microbalance | 5 | 5 | 2 | 2 | 3 | 4 | 3.75 | 21 % | 2 |
 | 3 | OPT-3 Contact probe (force and height through a quartz rod) | 4 | 4 | 3 | 3 | 3 | 4 | 3.60 | 0 % | 3 |
 | 4 | OPT-4 Time-resolved reflectivity (laser interferometry from above) | 3 | 2 | 5 | 4 | 5 | 4 | 3.55 | 0 % | 4 |
 | 5 | OPT-5 In-situ Raman (532 nm fiber probe through a window) | 4 | 3 | 4 | 3 | 2 | 4 | 3.40 | 0 % | 5 |
