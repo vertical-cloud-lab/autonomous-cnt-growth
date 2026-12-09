@@ -32,7 +32,7 @@ from pathlib import Path
 MEMO_TXT = "reference/policy/2026-07-21-m-26-16-fy2028-rd-priorities.txt"
 DEFAULT_GLOBS = ["proposal/**/*.md", "proposal/**/*.tex", "requirements/**/*.yaml", "requirements/**/*.md",
                  "requirements/**/*.csv", "design/**/*.md", "science/**/*.md", "outreach/**/*.md",
-                 "reference/policy/README.md", "worklog.md"]
+                 "reference/policy/README.md", "docs/**/*.md", "worklog.md"]
 SKIP_PARTS = {"reviews"}  # proposal/reviews/ quotes old text on purpose
 
 # Phrases that claim more than this project delivers. Each is a warning in proposal text (not in
