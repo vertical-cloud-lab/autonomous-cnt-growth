@@ -40,7 +40,7 @@ reason).
     months before submission (Important Notice 149).
   - BYU's pages (researchdevelopment.byu.edu, spo.byu.edu, hrs.byu.edu) return CloudFront 403 to the
     runner and to WebFetch. Read through the lab Pi with the blocked-site-search rig; the tunnel's exit
-    network was BYU's (AS6510). Plain fetches of nsf.gov and policy.byu.edu worked.
+    network was BYU's. Plain fetches of nsf.gov and policy.byu.edu worked.
   - BYU Research Development's MRI page is stale (NSF 23-519 tracks, a July 23 one-page summary,
     October to November windows) but states the MRI rule: "complete and ready for internal approvals
     within Kuali Research 10 business days before the institutional deadline". SPO's rule for all
@@ -68,6 +68,12 @@ reason).
   `check_consistency.py --strict`, run on a copy with the template `canonical.yaml`, reports no error
   or warning from these files. `check_all.py` has nothing to run on this branch (no requirements, BOM,
   CAD or manifests).
+- **Accuracy pass:** every quote in the two docs re-checked against the fetched text. Fixed: the
+  over-$1.4 million requirement is "should address" (not "must"); the operations and maintenance
+  letter quote now runs to "obtained from each award"; the routing review and submission steps are the
+  Research Administration Office's, per BYU's chart; the days left for approvals after a January 14
+  routing are eight business days to SPO's January 27 target; a guess about Kuali's activity type was
+  removed.
 - **Unsure / blocked:** whether BYU's MRI rule applies under NSF 27-500 and which reading of
   "institutional deadline" BYU uses; whether SPO treats this as complex; the NSF town hall time zone
   (not stated); whether the GFA takes effect before January 29. All listed for Sterling to ask.

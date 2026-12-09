@@ -34,7 +34,7 @@ the GFA takes effect before January 29, 2027, the page limits and document list 
    instruments)." NSF 23-519 had Track 1 ($100,000 to under $1.4 million), Track 2 ($1.4 million to
    $4 million) and Track 3 (helium). BYU Research Development's MRI page still shows the old tracks.
 3. **Budget:** "MRI proposals may request between $100,000 to $4 million" (V.A.c). The old track line
-   survives as a threshold: a request over $1.4 million must address "the potential impact of the
+   survives as a threshold: a request over $1.4 million "should address the potential impact of the
    instrument on the research community of interest at the regional or national level, including
    concrete plans for enabling access by external users" (V.A.b), and reviewers judge that impact
    (VI.A).
@@ -92,8 +92,8 @@ instrument can answer, and a commercial CVD system cannot?
 5. **Autonomy has to be scientifically justified** (section 1, item 10). PR 15's mapping of the FY
    2028 priorities memo covers the closed loop and what not to claim:
    [`proposal/national-priorities.md`](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/blob/65c0995/proposal/national-priorities.md).
-6. **The $1.4 million line.** Above it, the proposal needs regional or national impact and concrete
-   plans for external users, and reviewers score it. The BOM total from children 3 to 5 and 7 decides
+6. **The $1.4 million line.** Above it, the proposal should cover regional or national impact and
+   concrete plans for external users, and reviewers assess that impact. The BOM total from children 3 to 5 and 7 decides
    which side the request falls on; Rob decides the request.
 7. **Development budgets are narrow** (V.B.b): parts and materials for construction, commissioning,
    people "engaged strictly in the instrument development effort" (each position justified), training
@@ -221,7 +221,8 @@ link.
 
 - [ ] **Required:** a 1 to 2 page letter of BYU's commitment to operations and maintenance over the
   instrument's lifetime, which "must also list the MRI awards made to the organization with a start
-  date in the previous five calendar years and briefly describe the status of the instrumentation".
+  date in the previous five calendar years and briefly describe the status of the instrumentation
+  obtained from each award".
   NSF's award API (2026-12-09) finds two:
   [2214708](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2214708) (started August 1, 2022,
   "MRI: Acquisition of the LanguageLens for Large-Scale Language Modeling") and

@@ -19,7 +19,7 @@ Pi, whose traffic leaves through BYU's network):
   and [complex](https://spo.byu.edu/0000018f-e979-d9e1-adff-ff7b4dd60001/complex-research-proposal-timeline-pdf)
   proposal timelines (May 2024),
   [Approving Research Proposals via Kuali](https://spo.byu.edu/0000018f-e9a2-d766-a1df-e9e2865e0001/approving-proposals-kuali-april-2024-pdf)
-  (April 2026), the [guide to completing proposals](https://spo.byu.edu/00000194-fb10-dde7-afbf-ffbe08f60001/guide-to-complete-proposals-and-submit-for-review-pdf)
+  (file dated April 2026), the [guide to completing proposals](https://spo.byu.edu/00000194-fb10-dde7-afbf-ffbe08f60001/guide-to-complete-proposals-and-submit-for-review-pdf)
   (February 2025), the [Kuali getting-started FAQ](https://spo.byu.edu/00000194-dd98-d97e-a79c-fdfdfb750001/kuali-faqs-getting-started-2025-pdf)
   (February 2025), the [Sponsored Projects Handbook](https://spo.byu.edu/00000190-368a-d866-af97-7eda683e0001/sponsored-projects-handbook-december-2022-docx-docx)
   (December 2022) and the [FAQ](https://spo.byu.edu/faqs).
@@ -85,8 +85,9 @@ From SPO's routing chart (April 2026), its handbook and its Kuali guides:
 
 1. **Create.** The PI, or someone helping the PI, creates the proposal in Kuali Research (Common
    Tasks, Proposal Development, Create Proposal), with sponsor NSF, the solicitation and the January
-   29, 2027 deadline. Anyone helping can enter the activity type (Development fits; see SPO's
-   activity-type definitions), science code, attachments and budget.
+   29, 2027 deadline. Anyone helping can enter the activity type (SPO's
+   [activity-type definitions](https://spo.byu.edu/0000018e-c41e-dbed-afaf-e6ff91380001/activity-type-definitions-basic-applied-development-docx)
+   explain the choices), science code, attachments and budget.
 2. **What only the PI and the people on it can do.** Each BYU PI, co-PI and key person completes the
    **Proposal Person Certification** (Key Personnel tab). The **Questionnaire** tab holds the BYU
    Questionnaire and, for NSF, the NSF BYU Questionnaire. The PI then clicks **Submit for Review**
@@ -95,10 +96,10 @@ From SPO's routing chart (April 2026), its handbook and its Kuali guides:
    attachments "complete" and ones still being polished "incomplete"; for BYU's approvals at least a
    scope of work, a budget justification and a detailed budget in the budget module.
 4. **Routing:** "PI completes proposal and submits into routing 5 business days before the deadline";
-   SPO "reviews/works with PI to make any needed adjustments"; the department chair approves ("If PI
-   and Co-PI(s) are in different departments, each department chair will approve simultaneously");
-   the associate dean approves; the Associate Academic Vice President (AAVP) approves; SPO "submits or
-   authorizes PI to submit". The handbook: "Before proposals leave the university, they must be
+   the Research Administration Office "reviews/works with PI to make any needed adjustments"; the
+   department chair approves ("If PI and Co-PI(s) are in different departments, each department chair
+   will approve simultaneously"); the associate dean approves; the Associate Academic Vice President
+   (AAVP) approves; the Research Administration Office "submits or authorizes PI to submit". The handbook: "Before proposals leave the university, they must be
    approved by the Associate Academic Vice President for Research and Graduate Studies or, in his/her
    absence, by other designated central administrators including the Director of RAO."
 5. **While routing,** "no edits can be made, only the attachments may be replaced", so the budget and
@@ -174,5 +175,5 @@ For Sterling to ask (draft them in `outreach/` first if they go by email):
 | NSF's GFA takes effect before January 29 | page limits or required documents change late | the Monday check; SPO usually announces it |
 | BYU uses the stricter reading (January 7) | a week less for revision | complete draft in Kuali by January 7 anyway |
 | Someone's research security training is more than 12 months old at submission | the certification fails | check dates by December 14 |
-| Approvers away the week of January 18 | routing runs long | route on January 14, leaving six business days before SPO's mark |
+| Approvers away the week of January 18 | routing runs long | route on January 14, leaving eight business days for approvals before SPO's January 27 submission target |
 | The proposal is weak because January is too soon | a decline that costs a year | the December 18 go or no-go; October 2027 is the next window |
