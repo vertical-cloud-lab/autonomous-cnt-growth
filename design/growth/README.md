@@ -169,6 +169,17 @@ to their lead (DAL's record notes a purchase order above $3,500, to confirm with
   minimum transit clearance 3.6 mm; gate clears the bore; fork retracts with 3.3 mm; tube outlet 10 mm
   from the carrier; O-ring 100 mm from the furnace; viewport glass 92 mm and gate seal 223 mm from the
   heater; heater passes the cross bore with 8.1 mm; side camera and top probe have line of sight.
+- Check limits and why (all agent-proposed until a person sets them):
+
+  | Check | Limit | Why |
+  |---|---|---|
+  | fork and carrier to anything fixed, in transit | 3.0 mm | mobile-base placement error, to be replaced by issue 23's measured repeatability |
+  | tube outlet to carrier | 5.0 mm | room for thermal growth of the tube and the carrier's placement error |
+  | tube O-ring coupling to furnace body | 80 mm | keeps the FKM O-ring in the cool part of the tube (FKM is typically rated near 200 C) |
+  | viewport glass to heater | 50 mm | limits radiant heating of the glass-to-metal seal |
+  | gate seal to heater | 60 mm | the valve is bakeable only to 60 C (Lesker page), so it stays far from the heater and on the water-cooled arm |
+  | heater to cross bore, radial | 3.0 mm | the stage slides up through the bottom port without touching |
+
 - Renders: [`cad/render.py`](cad/render.py) writes the overview, cutaway and exploded view and the
   load-and-grow animation ([`cad/img/load-grow.mp4`](cad/img/load-grow.mp4)).
 

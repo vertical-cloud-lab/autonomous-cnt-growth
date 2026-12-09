@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Growth module of the autonomous CNT forest instrument: parametric CadQuery model with checks.
 
-Concept (README section 4): a hot-wall preheater (1 in. quartz tube through a Mini-Mite-class tube
+Concept (README section 4): a hot-wall preheater (1 in. quartz tube through an MTI OTF-1200X-S-class tube
 furnace) feeds a cold-wall reaction cell (a 4.5 in. CF 6-way cross) whose substrate sits on a
 radiatively heated stage. The quartz tube runs on through an O-ring compression seal into the cell
 and ends 10 mm upstream of the substrate, so preheated gas reaches it within about 2 s (sizing S2).
@@ -13,7 +13,7 @@ camera, issue 20) and a top port (probe or laser, issues 20 and 21) see the grow
 
 Coordinates: mm; origin at the center of the 6-way cross; +X along the gas flow (preheater to
 exhaust), -Y toward the front (robot side), +Z up. Every dimension carries its source; most are
-`agent-proposed` envelopes until the vendor's drawing or STEP replaces them (README section 8).
+`agent-proposed` envelopes until the vendor's drawing or STEP replaces them (README section 7).
 
 `build(p)` returns the assembled hardware only (what the assembly instructions fit and the BOM
 buys). `build(p, envelopes=True, config=...)` adds the forest and other tasks' interface envelopes
@@ -113,7 +113,7 @@ class Params:
     deck_y: float = 300.0            # deck from -300 to +300
     leg_h: float = 750.0
     shelf_z: float = -900.0
-    # --- checks (agent-proposed limits, each with its reason in README section 8)
+    # --- checks (agent-proposed limits, each with its reason in README section 7)
     min_load_clearance: float = 3.0  # fork and carrier to anything fixed while loading (mobile-base placement error)
     min_tube_to_carrier: float = 5.0
     min_seal_from_furnace: float = 80.0   # Viton O-ring kept in the cool part of the tube
@@ -518,7 +518,7 @@ def report(parts, results, p: Params, out: Path) -> None:
     L = ["# Growth module CAD report", "",
          f"Built by `design/growth/cad/model.py` at commit `{commit}` (the commit before these outputs). Concept "
          "model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings "
-         "replace them (README section 8). Units: mm.", "",
+         "replace them (README section 7). Units: mm.", "",
          "| Part | Material | Volume (cm3) | Mass (g) | BOM line | Assembly step |", "|---|---|---|---|---|---|"]
     for n, d in parts.items():
         v = vol(d["shape"]) / 1000

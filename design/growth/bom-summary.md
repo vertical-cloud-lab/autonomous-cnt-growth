@@ -1,4 +1,4 @@
-# BOM summary: design/growth/bom.csv
+# BOM summary: /home/runner/work/autonomous-cnt-growth/autonomous-cnt-growth/design/growth/bom.csv
 
 Checked 2026-12-09. 70 lines, 8 vendors.
 
