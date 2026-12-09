@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-09T08:44:16Z",
-  "git_commit": "1dba893f7a8a6a6b13c473fc5a761f4831a5e344",
+  "generated_utc": "2026-12-09T19:18:25Z",
+  "git_commit": "776a4ba8aa52275a76fff7d6acad44b352b685b8",
   "git_dirty": false,
   "sources": [
     "design/in-situ/analysis/insitu_numbers.py",
@@ -34,8 +34,8 @@
     },
     {
       "path": "numbers.md",
-      "bytes": 2996,
-      "sha256": "ccc696025dab22ee941d44e35cfa65e511123d481f1d880d69696d5256b8f50d"
+      "bytes": 2994,
+      "sha256": "e81d960bd0734646ae49d7d36e5ec1033751714fbcddd86a714a9ae344633f3f"
     },
     {
       "path": "ranking.md",

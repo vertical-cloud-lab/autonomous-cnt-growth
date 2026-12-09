@@ -18,12 +18,12 @@
     "detail": "clear"
    },
    {
-    "check": "field covers every substrate (REQ-IS-02)",
+    "check": "field covers every substrate (REQ-402)",
     "pass": true,
     "detail": "substrates span 12.0 mm; field 14.2 mm; margin 0.5 mm each side"
    },
    {
-    "check": "field covers 0 to h_req above the substrates (REQ-IS-03)",
+    "check": "field covers 0 to h_req above the substrates (REQ-403)",
     "pass": true,
     "detail": "field z -1.00 to 9.65; substrate top 0.50; top of range 6.50"
    },
@@ -69,12 +69,12 @@
     "detail": "clear"
    },
    {
-    "check": "field covers every substrate (REQ-IS-02)",
+    "check": "field covers every substrate (REQ-402)",
     "pass": true,
     "detail": "substrates span 12.0 mm; field 14.2 mm; margin 0.5 mm each side"
    },
    {
-    "check": "field covers 0 to h_req above the substrates (REQ-IS-03)",
+    "check": "field covers 0 to h_req above the substrates (REQ-403)",
     "pass": true,
     "detail": "field z -6.00 to 4.65; substrate top -4.50; top of range 1.50"
    },

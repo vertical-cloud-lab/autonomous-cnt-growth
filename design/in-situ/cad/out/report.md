@@ -1,6 +1,6 @@
 # CAD report: side-view height imaging (OPT-1) on two generic reactors
 
-Built from commit `1dba893` by `design/in-situ/cad/model.py`.
+Built from commit `776a4ba` by `design/in-situ/cad/model.py`.
 Units: mm. Reactor geometry is an agent-proposed placeholder for the growth-reactor task; optics are Edmund catalogue parts.
 
 ## coldwall
@@ -12,8 +12,8 @@ Optical axis at z = 4.33 mm; substrate tops at z = 0.50 mm.
 | interference, all pairs | pass | 276 pairs; no overlap |
 | line of sight, every forest's 0 to h_req band, to lens and backlight | pass | clear |
 | view volume through ports, windows and filter apertures (no vignetting) | pass | clear |
-| field covers every substrate (REQ-IS-02) | pass | substrates span 12.0 mm; field 14.2 mm; margin 0.5 mm each side |
-| field covers 0 to h_req above the substrates (REQ-IS-03) | pass | field z -1.00 to 9.65; substrate top 0.50; top of range 6.50 |
+| field covers every substrate (REQ-402) | pass | substrates span 12.0 mm; field 14.2 mm; margin 0.5 mm each side |
+| field covers 0 to h_req above the substrates (REQ-403) | pass | field z -1.00 to 9.65; substrate top 0.50; top of range 6.50 |
 | forests within the depth of field | pass | substrates reach +/-2.0 mm from focus; DoF +/-2.1 mm |
 | working distance puts focus on the substrates | pass | focus at x = -0.0 mm (tolerance +/-3.0 mm); window and filters shift focus 2.89 mm away from the lens, so it sits that much farther back; lens offset +0.0 mm |
 | optics stand off hot parts | pass | lens 22.9 mm, camera 175.9 mm, backlight 20.0 mm (limit 15.0 each); filter tube 1.0 mm (limit 0.9) |
@@ -58,8 +58,8 @@ Optical axis at z = -0.67 mm; substrate tops at z = -4.50 mm.
 | interference, all pairs | pass | 78 pairs; no overlap |
 | line of sight, every forest's 0 to h_req band, to lens and backlight | pass | clear |
 | view volume through ports, windows and filter apertures (no vignetting) | pass | clear |
-| field covers every substrate (REQ-IS-02) | pass | substrates span 12.0 mm; field 14.2 mm; margin 0.5 mm each side |
-| field covers 0 to h_req above the substrates (REQ-IS-03) | pass | field z -6.00 to 4.65; substrate top -4.50; top of range 1.50 |
+| field covers every substrate (REQ-402) | pass | substrates span 12.0 mm; field 14.2 mm; margin 0.5 mm each side |
+| field covers 0 to h_req above the substrates (REQ-403) | pass | field z -6.00 to 4.65; substrate top -4.50; top of range 1.50 |
 | forests within the depth of field | pass | substrates reach +/-2.0 mm from focus; DoF +/-2.1 mm |
 | working distance puts focus on the substrates | pass | focus at x = -0.0 mm (tolerance +/-3.0 mm); window and filters shift focus 2.51 mm away from the lens, so it sits that much farther back; lens offset +0.0 mm |
 | optics stand off hot parts | pass | lens 22.5 mm, camera 175.5 mm, backlight 20.0 mm (limit 15.0 each); filter tube 1.0 mm (limit 0.9) |

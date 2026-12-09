@@ -41,7 +41,7 @@ Time: not estimated until a build has been timed.
 | B4 | 24 V DC DIN-rail supply, Mean Well HDR-150-24 | 1 | G82 |
 | B5 | Over-temperature limit controller, Omron E5CC | 2 | G83 |
 | B6 | Heater power supply (programmable DC) | 1 | G84 |
-| B7 | Heater contactor or safety relay | 2 | G85 |
+| B7 | Heater safety contactor, two in series per heater | 4 | G85 |
 | A3 | Deck plate, 6061, 1/2 in., 150 mm stage hole | 1 | G71 |
 | A4 | Gas panel plate, 6061, 1/4 in. | 1 | G73 |
 | A5 | Cell stands, 6061 (pair) | 1 | G60 |
@@ -127,7 +127,7 @@ Lower the shelf plate onto the lower rails and fasten it.
 
 ![Step 3](img/step03.png)
 
-**Parts:** B1 x1, B2 x1, B3 x1, B4 x1, B5 x2, B6 x1, B7 x2
+**Parts:** B1 x1, B2 x1, B3 x1, B4 x1, B5 x2, B6 x1, B7 x4
 
 Slide the pump and the controls enclosure onto the shelf from the front; mount the DAQ, supplies, limit controllers and contactors on the enclosure's DIN rail.
 

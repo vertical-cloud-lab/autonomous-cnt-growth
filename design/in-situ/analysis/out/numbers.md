@@ -8,7 +8,7 @@
 | 0.75X SilverTL #67-731 | 4.6 | 9.5 x 7.1 | +/-0.8 mm | 4.6 | 0.03 | 244 |
 | 1.0X SilverTL #58-430 | 3.45 | 7.1 x 5.3 | +/-0.5 mm | 3.5 | 0.02 | 183 |
 
-The floor assumes a 0.1 px edge fit per column averaged over 200 columns. It is not the precision to expect: forest-top roughness (micrometers), vibration and heat shimmer in the gas will dominate. POC-001 measures the real number; REQ-IS-01 asks for 2 um.
+The floor assumes a 0.1 px edge fit per column averaged over 200 columns. It is not the precision to expect: forest-top roughness (micrometers), vibration and heat shimmer in the gas will dominate. POC-001 measures the real number; REQ-401 asks for 2 um.
 
 ## 2. Thermal glow against a 470 nm backlight (blackbody, emissivity 1)
 
