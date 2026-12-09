@@ -1,0 +1,46 @@
+# ReaxFF MD of ethylene and hydrogen on an Fe nanoparticle (LAMMPS, REAXFF + QEQ packages).
+# Purpose: the first step of plan.md model E (nucleation and catalyst deactivation). The physics
+# rests entirely on the force field: set FFIELD to an Fe/C/H parameter set trained for Fe-C
+# (carbide, dissolution, graphitic carbon) before reading anything into the results. The file
+# shipped with LAMMPS, ffield.reax.Fe_O_C_H (Aryanpour, van Duin and Kubicki, J. Phys. Chem. A 114,
+# 6298 (2010)), was fitted for iron oxyhydroxide and water and is used here ONLY to test the
+# workflow and measure cost.
+#
+#   lmp -in in.reaxff -var FFIELD ffield.reax.Fe_O_C_H -var DATA data.fe_c2h4 -var T 1100 \
+#       -var NSTEPS 2000 -var SEED 4928459
+# Variables (defaults below): FFIELD, DATA, T (K), NSTEPS, DT (fs), SEED, DUMPEVERY.
+
+variable FFIELD    index ffield.reax.Fe_O_C_H
+variable DATA      index data.fe_c2h4
+variable T         index 1100
+variable NSTEPS    index 2000
+variable DT        index 0.20
+variable SEED      index 4928459
+variable DUMPEVERY index 1000
+
+units           real
+atom_style      charge
+boundary        p p p
+read_data       ${DATA}
+
+pair_style      reaxff NULL checkqeq yes
+pair_coeff      * * ${FFIELD} C H Fe
+fix             qeq all qeq/reaxff 1 0.0 10.0 1.0e-6 reaxff
+
+neighbor        2.5 bin
+neigh_modify    every 10 delay 0 check no
+
+timestep        ${DT}
+velocity        all create ${T} ${SEED} mom yes rot yes dist gaussian
+fix             nvt all nvt temp ${T} ${T} $(100.0*dt)
+
+# species analysis: which molecules exist (C2H4, C2H2, CH4, H2, carbon on the particle ...)
+fix             spec all reaxff/species 10 10 200 species.out element C H Fe
+
+compute         reax all pair reaxff
+variable        eb equal c_reax[1]
+thermo_style    custom step time temp pe etotal press v_eb cpu
+thermo          100
+thermo_modify   flush yes
+dump            traj all custom ${DUMPEVERY} traj.lammpstrj id type q x y z
+run             ${NSTEPS}

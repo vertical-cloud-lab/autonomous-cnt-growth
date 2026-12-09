@@ -1,0 +1,60 @@
+# Mesoscale CNT forest: relax, then compress with a flat plane moving down (plan.md, model G).
+# pair_style mesocnt: Volkov and Zhigilei's mesoscopic CNT potential as implemented in LAMMPS
+# (MESONT package); bond_style and angle_style mesocnt give stretching, bending and buckling of
+# (10,10) tubes. The potential table C_10_10.mesocnt (87 MB) is downloaded separately:
+# https://download.lammps.org/potentials/C_10_10.mesocnt
+#
+#   lmp -in in.mesocnt -var DATA data.forest -var POT C_10_10.mesocnt -var NRELAX 5000 \
+#       -var NPRESS 20000 -var STRAIN 0.3
+# Output: press.txt (step, plane position A, force on the plane eV/A, potential energy eV).
+
+variable DATA   index data.forest
+variable POT    index C_10_10.mesocnt
+variable T      index 300.0
+variable DT     index 0.005
+variable NRELAX index 5000
+variable NPRESS index 20000
+variable STRAIN index 0.30
+variable KIND   index 10.0
+variable SEED   index 2875
+
+units           metal
+atom_style      angle
+boundary        p p f
+read_data       ${DATA}
+
+bond_style      mesocnt
+bond_coeff      1 C 10 10 20.0
+angle_style     mesocnt
+angle_coeff     1 buckling C 10 10 20.0
+pair_style      mesocnt 60.0
+pair_coeff      * * ${POT} 1
+
+special_bonds   lj/coul 1.0 1.0 1.0   # mesocnt handles chain neighbors itself and requires non-zero weights
+neighbor        20.0 bin
+neigh_modify    every 1 delay 0 check yes one 10000 page 200000
+
+group           root type 2
+group           mobile type 1
+fix             anchor root setforce 0.0 0.0 0.0
+velocity        mobile create ${T} ${SEED} dist gaussian
+fix             nve mobile nve/limit 0.5
+fix             bath mobile langevin ${T} ${T} 1.0 ${SEED}
+timestep        ${DT}
+
+thermo_style    custom step temp pe ke press
+thermo          500
+run             ${NRELAX}
+
+# flat plane starting at the forest's top, moving down to STRAIN of the initial height
+variable        h0 equal bound(mobile,zmax)
+variable        ztop equal ${h0}+5.0
+variable        zend equal ${ztop}-${STRAIN}*${h0}
+variable        zplane equal ${ztop}-(${ztop}-${zend})*elapsed/${NPRESS}
+fix             punch mobile indent ${KIND} plane z v_zplane hi
+variable        f equal f_punch[3]
+variable        z equal v_zplane
+variable        e equal pe
+fix             out all print 200 "$(step) ${z} ${f} ${e}" file press.txt screen no title "# step z_plane_A force_eV_per_A pe_eV"
+dump            d all custom 5000 forest.lammpstrj id mol type x y z
+run             ${NPRESS}

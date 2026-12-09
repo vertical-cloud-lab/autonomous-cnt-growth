@@ -1,0 +1,1283 @@
+{
+ "question": "Can a kinetic model with catalyst termination, fitted to published in-situ growth curves, serve as the closed loop's prior and simulated instrument, and how does growth end?",
+ "data": {
+  "file": "simulation/growth-kinetics/data/einarsson2008_fig3.csv",
+  "sha256": "4317c5490bcd2352d50fd5d1fc90b55202c5cb4f5f48ec89dbae3514523cf5e3",
+  "source": "Einarsson et al., Carbon 46, 923 (2008), doi:10.1016/j.carbon.2008.02.021, Fig. 3 (arXiv:0708.1682v2)",
+  "curves": 25,
+  "points": 1003
+ },
+ "check_stretched_k1_equals_exponential_max_abs_um": 1.7763568394002505e-15,
+ "per_curve": {
+  "750C_420Pa": {
+   "exponential": {
+    "beta": 0.018866018324723358,
+    "tau": 121.93978666534343,
+    "se": [
+     0.00048777289081254345,
+     3.8901952330817626
+    ],
+    "rmse": 0.0651947356145843,
+    "aicc": -214.1058001090318
+   },
+   "stretched": {
+    "beta": 0.04686588634756079,
+    "lam": 21.813690152401342,
+    "k": 0.44330798551377404,
+    "se": [
+     0.0020868830796877576,
+     2.193760129840898,
+     0.012178818742500572
+    ],
+    "rmse": 0.011068306743395692,
+    "aicc": -353.6268935736426
+   },
+   "abrupt_stop": {
+    "beta": 0.01886612016636542,
+    "tau": 121.94470200646958,
+    "t_stop": 570.98,
+    "rmse": 0.06527006560050487,
+    "aicc": -211.6710742350821
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.45): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 2.3602,
+   "t_end_s": 585.99
+  },
+  "750C_520Pa": {
+   "exponential": {
+    "beta": 0.020154942668421397,
+    "tau": 160.8872043342075,
+    "se": [
+     0.0004127776728997793,
+     4.431879890293303
+    ],
+    "rmse": 0.07426938597840763,
+    "aicc": -208.8888389965757
+   },
+   "stretched": {
+    "beta": 0.042293250322777365,
+    "lam": 39.805573056964974,
+    "k": 0.46639701072062395,
+    "se": [
+     0.0007530828339431877,
+     1.6113084079335322,
+     0.006047375205518111
+    ],
+    "rmse": 0.006430815196939793,
+    "aicc": -407.1769767707354
+   },
+   "abrupt_stop": {
+    "beta": 0.020152004265019452,
+    "tau": 160.9394779690921,
+    "t_stop": 585.0,
+    "rmse": 0.07450187108008106,
+    "aicc": -206.29969652828805
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.53): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 3.2544,
+   "t_end_s": 600.0
+  },
+  "750C_610Pa": {
+   "exponential": {
+    "beta": 0.043978912090655624,
+    "tau": 230.84103678831812,
+    "se": [
+     0.00041913624301286625,
+     3.5430359480221756
+    ],
+    "rmse": 0.10021498643735229,
+    "aicc": -179.71067857744384
+   },
+   "stretched": {
+    "beta": 0.05799154517725673,
+    "lam": 148.14773435942777,
+    "k": 0.6548250707370804,
+    "se": [
+     0.00041372989290064816,
+     1.9668516731113248,
+     0.00581173207094005
+    ],
+    "rmse": 0.011400183388647584,
+    "aicc": -351.2634002923417
+   },
+   "abrupt_stop": {
+    "beta": 0.04394699579965241,
+    "tau": 231.2178509805983,
+    "t_stop": 570.98,
+    "rmse": 0.10254167039195657,
+    "aicc": -175.53221514209363
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.45): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 9.5007,
+   "t_end_s": 585.99
+  },
+  "750C_720Pa": {
+   "exponential": {
+    "beta": 0.030885143180383684,
+    "tau": 85.93889583720183,
+    "se": [
+     0.0009616705916792311,
+     3.0459179869371313
+    ],
+    "rmse": 0.08446030030961668,
+    "aicc": -193.3935695828401
+   },
+   "stretched": {
+    "beta": 0.08302427425441186,
+    "lam": 13.934931534890993,
+    "k": 0.4507731930598357,
+    "se": [
+     0.0054671923861725836,
+     1.967009576693525,
+     0.01637745520301541
+    ],
+    "rmse": 0.019864880382923725,
+    "aicc": -306.8374862319442
+   },
+   "abrupt_stop": {
+    "beta": 0.03088564813369956,
+    "tau": 85.93791815551116,
+    "t_stop": 570.98,
+    "rmse": 0.08447264672663674,
+    "aicc": -191.03953368538387
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.44): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 2.7264,
+   "t_end_s": 585.99
+  },
+  "775C_340Pa": {
+   "exponential": {
+    "beta": 0.013961335651353265,
+    "tau": 75.49408591851656,
+    "se": [
+     0.0003654533432647852,
+     2.2030589310360464
+    ],
+    "rmse": 0.027095921381210926,
+    "aicc": -284.3454408725931
+   },
+   "stretched": {
+    "beta": 0.027076539501634696,
+    "lam": 24.001678887814524,
+    "k": 0.5530905740331097,
+    "se": [
+     0.0017050414620260557,
+     2.9010914997294606,
+     0.022555478204830295
+    ],
+    "rmse": 0.009876877599638881,
+    "aicc": -362.738041301041
+   },
+   "abrupt_stop": {
+    "beta": 0.01396158400516754,
+    "tau": 75.49280549047313,
+    "t_stop": 570.98,
+    "rmse": 0.027099334724812452,
+    "aicc": -281.99302135715095
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.44): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 1.091,
+   "t_end_s": 585.99
+  },
+  "775C_450Pa": {
+   "exponential": {
+    "beta": 0.017619900743685118,
+    "tau": 129.28716517579713,
+    "se": [
+     0.00032929745940285906,
+     3.034495985120965
+    ],
+    "rmse": 0.04691166701047309,
+    "aicc": -240.43478534902704
+   },
+   "stretched": {
+    "beta": 0.03083759769636833,
+    "lam": 48.51889005206746,
+    "k": 0.5587499877586022,
+    "se": [
+     0.0007852808843795756,
+     2.4767340980325754,
+     0.011176063542399887
+    ],
+    "rmse": 0.008654914494754026,
+    "aicc": -373.3035709086716
+   },
+   "abrupt_stop": {
+    "beta": 0.017619002405405166,
+    "tau": 129.30355979811756,
+    "t_stop": 570.98,
+    "rmse": 0.04700786658573316,
+    "aicc": -237.92855870237622
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.44): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 2.312,
+   "t_end_s": 585.99
+  },
+  "775C_540Pa": {
+   "exponential": {
+    "beta": 0.021112859711164084,
+    "tau": 128.42451349765926,
+    "se": [
+     0.00025414754177914203,
+     1.937439304838646
+    ],
+    "rmse": 0.035946277571579394,
+    "aicc": -261.73405525788377
+   },
+   "stretched": {
+    "beta": 0.028290906088582674,
+    "lam": 79.94461279843105,
+    "k": 0.7078824449072227,
+    "se": [
+     0.0005138108715507662,
+     2.5451672438926156,
+     0.012554560114488406
+    ],
+    "rmse": 0.010148780906625868,
+    "aicc": -360.56546840768846
+   },
+   "abrupt_stop": {
+    "beta": 0.02111143445130749,
+    "tau": 128.44332286050374,
+    "t_stop": 570.98,
+    "rmse": 0.036090980050887005,
+    "aicc": -259.07031772931464
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -4.80): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 2.7409,
+   "t_end_s": 585.99
+  },
+  "775C_650Pa": {
+   "exponential": {
+    "beta": 0.031944332697828585,
+    "tau": 173.34850919404465,
+    "se": [
+     0.0003371553130971481,
+     2.561809667477293
+    ],
+    "rmse": 0.06406234944242968,
+    "aicc": -215.5075524612055
+   },
+   "stretched": {
+    "beta": 0.042365192524846995,
+    "lam": 109.58857396721696,
+    "k": 0.6867044473527073,
+    "se": [
+     0.0004129959217170405,
+     1.9298498606389454,
+     0.007347464055751065
+    ],
+    "rmse": 0.010075103498432493,
+    "aicc": -361.14836520572413
+   },
+   "abrupt_stop": {
+    "beta": 0.031934796846374944,
+    "tau": 173.4547416766817,
+    "t_stop": 570.98,
+    "rmse": 0.06480928607339335,
+    "aicc": -212.23784391646447
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.44): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 5.454,
+   "t_end_s": 585.99
+  },
+  "775C_770Pa": {
+   "exponential": {
+    "beta": 0.05654432048771427,
+    "tau": 216.5239718160426,
+    "se": [
+     0.0006007049147524679,
+     3.5802838460278354
+    ],
+    "rmse": 0.13702051151214442,
+    "aicc": -154.6856472991993
+   },
+   "stretched": {
+    "beta": 0.07722581594360903,
+    "lam": 129.8249655280939,
+    "k": 0.6367534189179143,
+    "se": [
+     0.0010717296174605616,
+     3.4296705685127966,
+     0.010288399692582237
+    ],
+    "rmse": 0.02638136293498369,
+    "aicc": -284.1411307382884
+   },
+   "abrupt_stop": {
+    "beta": 0.0565097182580322,
+    "tau": 216.81418624414573,
+    "t_stop": 570.98,
+    "rmse": 0.1393842746103592,
+    "aicc": -150.97498090870567
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -4.80): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 11.6212,
+   "t_end_s": 585.99
+  },
+  "775C_850Pa": {
+   "exponential": {
+    "beta": 0.05551899543828936,
+    "tau": 225.08376374401865,
+    "se": [
+     0.0005963921537525532,
+     3.8411460588512742
+    ],
+    "rmse": 0.1400119842285555,
+    "aicc": -152.957856347988
+   },
+   "stretched": {
+    "beta": 0.07637155038930049,
+    "lam": 133.21145848215076,
+    "k": 0.6257168354186127,
+    "se": [
+     0.001041826176614124,
+     3.5008968751393335,
+     0.010019525910289144
+    ],
+    "rmse": 0.025388278694458515,
+    "aicc": -287.2107477484702
+   },
+   "abrupt_stop": {
+    "beta": 0.05548162700646526,
+    "tau": 225.42164526940965,
+    "t_stop": 570.98,
+    "rmse": 0.14259058385933437,
+    "aicc": -149.15555773526248
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.44): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 11.7706,
+   "t_end_s": 585.99
+  },
+  "775C_930Pa": {
+   "exponential": {
+    "beta": 0.07016696251227039,
+    "tau": 58.98945622748657,
+    "se": [
+     0.0016654763466123373,
+     1.5150319729319401
+    ],
+    "rmse": 0.08818914151140517,
+    "aicc": -189.9373905287875
+   },
+   "stretched": {
+    "beta": 0.12682827689600998,
+    "lam": 21.778995074306273,
+    "k": 0.5918093012691501,
+    "se": [
+     0.0052198135373247,
+     1.6391356059872604,
+     0.01592261256101242
+    ],
+    "rmse": 0.0262995979772915,
+    "aicc": -284.3894634093169
+   },
+   "abrupt_stop": {
+    "beta": 0.07016726480971652,
+    "tau": 58.9892039900063,
+    "t_stop": 570.98,
+    "rmse": 0.0881909393460019,
+    "aicc": -187.59341731330974
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.44): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 4.2479,
+   "t_end_s": 585.99
+  },
+  "800C_370Pa": {
+   "exponential": {
+    "beta": 0.018777396814380846,
+    "tau": 87.68144854395652,
+    "se": [
+     0.00014924816802248088,
+     0.7961596729920891
+    ],
+    "rmse": 0.013448706517916069,
+    "aicc": -340.38546345412016
+   },
+   "stretched": {
+    "beta": 0.02004353825805486,
+    "lam": 79.47023562519614,
+    "k": 0.9230107695664738,
+    "se": [
+     0.0005387740803120799,
+     3.214387665855552,
+     0.02761635037328596
+    ],
+    "rmse": 0.012310473324188949,
+    "aicc": -345.1177244648586
+   },
+   "abrupt_stop": {
+    "beta": 0.018777395772268796,
+    "tau": 87.68221360324317,
+    "t_stop": 570.98,
+    "rmse": 0.013469305405573197,
+    "aicc": -337.9206818069044
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -3.52): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 1.673,
+   "t_end_s": 585.99
+  },
+  "800C_620Pa": {
+   "exponential": {
+    "beta": 0.034484724144775596,
+    "tau": 112.52521092288498,
+    "se": [
+     0.00014635936966950701,
+     0.5763879873020679
+    ],
+    "rmse": 0.0178638589949538,
+    "aicc": -317.6737282938366
+   },
+   "stretched": {
+    "beta": 0.03589506919779381,
+    "lam": 106.00451041685021,
+    "k": 0.9484266930893339,
+    "se": [
+     0.0004946474852946721,
+     2.17284338220438,
+     0.01602745255770075
+    ],
+    "rmse": 0.015845431048373392,
+    "aicc": -324.9232599050599
+   },
+   "abrupt_stop": {
+    "beta": 0.03448240857149997,
+    "tau": 112.53830837887557,
+    "t_stop": 570.98,
+    "rmse": 0.017991011661752866,
+    "aicc": -314.76397316762177
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.41): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 3.8878,
+   "t_end_s": 585.99
+  },
+  "800C_1000Pa": {
+   "exponential": {
+    "beta": 0.0703516774098813,
+    "tau": 108.54175999660238,
+    "se": [
+     0.000959261624226204,
+     1.7598039440934925
+    ],
+    "rmse": 0.11320316927757065,
+    "aicc": -174.32704207548497
+   },
+   "stretched": {
+    "beta": 0.09936616319849453,
+    "lam": 61.775560657522355,
+    "k": 0.6870700008908465,
+    "se": [
+     0.0006954315412752582,
+     0.7619955541825261,
+     0.004238964022050388
+    ],
+    "rmse": 0.010855388759326517,
+    "aicc": -364.2450316718074
+   },
+   "abrupt_stop": {
+    "beta": 0.07035064426510561,
+    "tau": 108.54624726486873,
+    "t_stop": 585.0,
+    "rmse": 0.11335475628642196,
+    "aicc": -171.8844525827684
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.54): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 7.7601,
+   "t_end_s": 600.0
+  },
+  "800C_1400Pa": {
+   "exponential": {
+    "beta": 0.08507117108456638,
+    "tau": 92.79294107353888,
+    "se": [
+     0.0011418565630951906,
+     1.4457688697412465
+    ],
+    "rmse": 0.10972280443629748,
+    "aicc": -168.0309148242456
+   },
+   "stretched": {
+    "beta": 0.11437903145389165,
+    "lam": 57.67235695007368,
+    "k": 0.7243309589623271,
+    "se": [
+     0.0024783277118789583,
+     2.1295934896052224,
+     0.014044971357032329
+    ],
+    "rmse": 0.035960254378015435,
+    "aicc": -252.69088336233776
+   },
+   "abrupt_stop": {
+    "beta": 0.08507096140862677,
+    "tau": 92.79457838450729,
+    "t_stop": 555.99,
+    "rmse": 0.1098303211047002,
+    "aicc": -165.6021395979492
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.35): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 8.0322,
+   "t_end_s": 570.98
+  },
+  "800C_1800Pa": {
+   "exponential": {
+    "beta": 0.12368790570209388,
+    "tau": 122.6200535587138,
+    "se": [
+     0.0014146171531449188,
+     1.7332680157859557
+    ],
+    "rmse": 0.19024140360621844,
+    "aicc": -128.4325931145089
+   },
+   "stretched": {
+    "beta": 0.16029363984322081,
+    "lam": 80.94991378696734,
+    "k": 0.7350088056530928,
+    "se": [
+     0.0031576801785233445,
+     2.73084949102229,
+     0.014372959298410462
+    ],
+    "rmse": 0.06493296768017996,
+    "aicc": -212.08531794664495
+   },
+   "abrupt_stop": {
+    "beta": 0.12368033530229768,
+    "tau": 122.6355736587811,
+    "t_stop": 570.98,
+    "rmse": 0.1908707680639389,
+    "aicc": -125.82602828792584
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.45): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 15.3202,
+   "t_end_s": 585.99
+  },
+  "800C_2500Pa": {
+   "exponential": {
+    "beta": 0.12182367791138851,
+    "tau": 90.09357107491451,
+    "se": [
+     0.0016975731717340055,
+     1.435203329793951
+    ],
+    "rmse": 0.15930509689151398,
+    "aicc": -146.31280402240483
+   },
+   "stretched": {
+    "beta": 0.17083744098091821,
+    "lam": 52.13598066613701,
+    "k": 0.701958653252854,
+    "se": [
+     0.001965804754848679,
+     1.0344384122796377,
+     0.0068513226898163915
+    ],
+    "rmse": 0.02610368001061893,
+    "aicc": -292.2970275487564
+   },
+   "abrupt_stop": {
+    "beta": 0.12182439242915828,
+    "tau": 90.09371092707894,
+    "t_stop": 585.0,
+    "rmse": 0.1593982136744011,
+    "aicc": -143.9320283297208
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.54): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 11.199,
+   "t_end_s": 600.0
+  },
+  "800C_2900Pa": {
+   "exponential": {
+    "beta": 0.0701604008804444,
+    "tau": 63.874118211516404,
+    "se": [
+     0.0021420595034113525,
+     2.1225185939928752
+    ],
+    "rmse": 0.12711595852217666,
+    "aicc": -164.8219656163797
+   },
+   "stretched": {
+    "beta": 0.15394755059279497,
+    "lam": 15.981237268327545,
+    "k": 0.5160353455715201,
+    "se": [
+     0.014529952510070566,
+     2.951030122643433,
+     0.02827041811929551
+    ],
+    "rmse": 0.05682723698387397,
+    "aicc": -228.50599394509317
+   },
+   "abrupt_stop": {
+    "beta": 0.07016112618018239,
+    "tau": 63.87343298351463,
+    "t_stop": 585.0,
+    "rmse": 0.1271202733976402,
+    "aicc": -162.48632304751916
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.54): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 4.7087,
+   "t_end_s": 600.0
+  },
+  "825C_340Pa": {
+   "exponential": {
+    "beta": 0.005785362333935263,
+    "tau": 122.05473651169224,
+    "se": [
+     0.0001349739160998596,
+     3.514643065383317
+    ],
+    "rmse": 0.018059175130640686,
+    "aicc": -316.8037881449395
+   },
+   "stretched": {
+    "beta": 0.008146576151838034,
+    "lam": 69.3129988570964,
+    "k": 0.673497784161853,
+    "se": [
+     0.000851423356729126,
+     13.028449902660414,
+     0.06447942201019713
+    ],
+    "rmse": 0.01432797160592256,
+    "aicc": -332.97666100895094
+   },
+   "abrupt_stop": {
+    "beta": 0.005785483477951509,
+    "tau": 122.05726140642902,
+    "t_stop": 570.98,
+    "rmse": 0.018087485574956947,
+    "aicc": -314.3361320964795
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -4.81): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 0.7269,
+   "t_end_s": 585.99
+  },
+  "825C_570Pa": {
+   "exponential": {
+    "beta": 0.017298348337676808,
+    "tau": 89.9008984307043,
+    "se": [
+     0.0003082260481131985,
+     1.838511023542454
+    ],
+    "rmse": 0.028669350141406306,
+    "aicc": -279.8298089711878
+   },
+   "stretched": {
+    "beta": 0.02086108226981338,
+    "lam": 67.0090047551961,
+    "k": 0.8039553478449509,
+    "se": [
+     0.0014001169091958346,
+     7.253097661958971,
+     0.05265144507948097
+    ],
+    "rmse": 0.02507056187745167,
+    "aicc": -288.21820971089994
+   },
+   "abrupt_stop": {
+    "beta": 0.017298709471602454,
+    "tau": 89.89959453537372,
+    "t_stop": 570.98,
+    "rmse": 0.02868741081466963,
+    "aicc": -277.43708533517633
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.44): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 1.6023,
+   "t_end_s": 585.99
+  },
+  "825C_860Pa": {
+   "exponential": {
+    "beta": 0.0342514524884526,
+    "tau": 99.11196598619942,
+    "se": [
+     0.00022465803159642025,
+     0.7610952289462647
+    ],
+    "rmse": 0.023586999846861113,
+    "aicc": -295.44044148950854
+   },
+   "stretched": {
+    "beta": 0.03505457863031116,
+    "lam": 95.75725424329237,
+    "k": 0.9703640058098606,
+    "se": [
+     0.0007997100273843017,
+     3.209832673829335,
+     0.026736916326175957
+    ],
+    "rmse": 0.023219732370118377,
+    "aicc": -294.3535596224141
+   },
+   "abrupt_stop": {
+    "beta": 0.034250646552776556,
+    "tau": 99.1164920847778,
+    "t_stop": 570.98,
+    "rmse": 0.023649279784595623,
+    "aicc": -292.8871427405763
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -4.16): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 3.424,
+   "t_end_s": 585.99
+  },
+  "825C_1300Pa": {
+   "exponential": {
+    "beta": 0.05584774470243407,
+    "tau": 89.59445638332375,
+    "se": [
+     0.0010536817152435672,
+     1.9388411744713978
+    ],
+    "rmse": 0.09758497345834524,
+    "aicc": -181.8382163063952
+   },
+   "stretched": {
+    "beta": 0.08559936554156085,
+    "lam": 44.10633460969423,
+    "k": 0.6482202589270046,
+    "se": [
+     0.00379044566548183,
+     3.5099049585647846,
+     0.022690245027434667
+    ],
+    "rmse": 0.04100823765163854,
+    "aicc": -248.8519184634587
+   },
+   "abrupt_stop": {
+    "beta": 0.055849121917867395,
+    "tau": 89.59274270508244,
+    "t_stop": 570.98,
+    "rmse": 0.09764231062696076,
+    "aicc": -179.44888285169256
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.44): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 5.1657,
+   "t_end_s": 585.99
+  },
+  "825C_1700Pa": {
+   "exponential": {
+    "beta": 0.09803737362633995,
+    "tau": 71.92268712075406,
+    "se": [
+     0.0014458145295569184,
+     1.1744861402649345
+    ],
+    "rmse": 0.10046944485148311,
+    "aicc": -179.50780599874986
+   },
+   "stretched": {
+    "beta": 0.11803545735430097,
+    "lam": 53.8299758654953,
+    "k": 0.8130095342573905,
+    "se": [
+     0.005924887895745969,
+     4.303582210275551,
+     0.03824848454048038
+    ],
+    "rmse": 0.08226177468896369,
+    "aicc": -193.16123271493797
+   },
+   "abrupt_stop": {
+    "beta": 0.09803843233587457,
+    "tau": 71.92197633992224,
+    "t_stop": 570.98,
+    "rmse": 0.10049492974555836,
+    "aicc": -177.14517357722272
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.45): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 7.2651,
+   "t_end_s": 585.99
+  },
+  "825C_2100Pa": {
+   "exponential": {
+    "beta": 0.11871999691187816,
+    "tau": 129.14581402123858,
+    "se": [
+     0.0012383377993581547,
+     1.6911940780627144
+    ],
+    "rmse": 0.17620648297755817,
+    "aicc": -134.56357750509233
+   },
+   "stretched": {
+    "beta": 0.15063064279552124,
+    "lam": 88.39217655166233,
+    "k": 0.7476048108795312,
+    "se": [
+     0.0025438793671387254,
+     2.537587595447475,
+     0.013009299432983056
+    ],
+    "rmse": 0.05727862710076409,
+    "aicc": -222.11955131972584
+   },
+   "abrupt_stop": {
+    "beta": 0.11871114646952516,
+    "tau": 129.1661126670997,
+    "t_stop": 570.98,
+    "rmse": 0.17712309513296648,
+    "aicc": -131.80616016492306
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.45): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 15.4788,
+   "t_end_s": 585.99
+  },
+  "825C_2300Pa": {
+   "exponential": {
+    "beta": 0.08512358221882753,
+    "tau": 66.64976422052524,
+    "se": [
+     0.0024607302190944634,
+     2.1128278954200055
+    ],
+    "rmse": 0.15422404206558266,
+    "aicc": -145.22358889040885
+   },
+   "stretched": {
+    "beta": 0.16125164950448811,
+    "lam": 22.13721149419121,
+    "k": 0.563158218127902,
+    "se": [
+     0.016826342863995657,
+     4.359251316087915,
+     0.037659224388734
+    ],
+    "rmse": 0.08876673187042004,
+    "aicc": -187.07280055560494
+   },
+   "abrupt_stop": {
+    "beta": 0.08512487015635488,
+    "tau": 66.64872435986896,
+    "t_stop": 570.98,
+    "rmse": 0.15423443143259277,
+    "aicc": -142.8758574961679
+   },
+   "skill_fit": {
+    "exit": 0,
+    "verdict": "accepted",
+    "warnings": [
+     "residual signs run in long blocks (runs test z = -5.45): the model misses a systematic feature, such as an onset delay (try --onset) or an abrupt stop of growth. Compare models before using tau."
+    ],
+    "reasons": []
+   },
+   "H_end_um": 5.9669,
+   "t_end_s": 585.99
+  }
+ },
+ "stretched_k_summary": {
+  "median": 0.673497784161853,
+  "min": 0.44330798551377404,
+  "max": 0.9703640058098606,
+  "n_k_plus_2se_below_1": 24,
+  "n": 25
+ },
+ "aicc_exp_minus_stretched": {
+  "median": 87.55597381463352,
+  "min": -1.086881867094462
+ },
+ "global_model": {
+  "T_ref_C": 800.0,
+  "names": [
+   "c",
+   "m",
+   "E_b",
+   "lam0",
+   "E_d",
+   "q_ref",
+   "q_T",
+   "P_c_ref",
+   "E_c",
+   "n",
+   "k_ref",
+   "k_T"
+  ],
+  "units": [
+   "um/s",
+   "-",
+   "eV",
+   "s",
+   "eV",
+   "-",
+   "1/C",
+   "Pa",
+   "eV",
+   "-",
+   "-",
+   "1/C"
+  ],
+  "theta": [
+   0.06643057078518659,
+   1.3207061228789847,
+   -1.207360895952686,
+   71.87486922791477,
+   0.8290892138905823,
+   0.10020873223030743,
+   -0.022872204388739298,
+   2828.5418315066795,
+   2.6389400465551045,
+   55.629585999142144,
+   0.6990930249895266,
+   0.0032283208402730176
+  ],
+  "se": [
+   0.003515871937984181,
+   0.08789245118770726,
+   0.20822328062468742,
+   11.739180091533077,
+   0.7572927703333922,
+   0.2677976632866411,
+   0.01112525598390874,
+   5182.968468685745,
+   0.18273039611978495,
+   4075.3314713125574,
+   0.024641093208658184,
+   0.0008997655061312943
+  ],
+  "rmse_um": 2.5467171440964824,
+  "P_c_Pa": {
+   "750": 701.3378248773552,
+   "775": 1432.0810706607265,
+   "800": 2828.5418315066795,
+   "825": 5416.251670373729
+  },
+  "scatter": {
+   "sd_log_beta": 0.23981028649080796,
+   "sd_log_lam": 0.5015130465663932,
+   "sd_k": 0.11535055784759819,
+   "corr": [
+    [
+     1.0,
+     -0.258,
+     0.031
+    ],
+    [
+     -0.258,
+     1.0,
+     0.517
+    ],
+    [
+     0.031,
+     0.517,
+     1.0
+    ]
+   ]
+  },
+  "in_sample_final_height_median_abs_rel_error": 0.2316988749763883
+ },
+ "leave_one_curve_out": {
+  "750C_420Pa": {
+   "pred_H_end_um": 2.9401402005098474,
+   "H_end_um": 2.3602,
+   "rel_error": 0.245716549660981
+  },
+  "750C_520Pa": {
+   "pred_H_end_um": 4.475610230615059,
+   "H_end_um": 3.2544,
+   "rel_error": 0.3752489646678525
+  },
+  "750C_610Pa": {
+   "pred_H_end_um": 2.611527350780607,
+   "H_end_um": 9.5007,
+   "rel_error": -0.7251226382497493
+  },
+  "750C_720Pa": {
+   "pred_H_end_um": 8.683286365257318,
+   "H_end_um": 2.7264,
+   "rel_error": 2.1848908323273615
+  },
+  "775C_340Pa": {
+   "pred_H_end_um": 1.5036153895984237,
+   "H_end_um": 1.091,
+   "rel_error": 0.3781992571937889
+  },
+  "775C_450Pa": {
+   "pred_H_end_um": 2.305468338493115,
+   "H_end_um": 2.312,
+   "rel_error": -0.002825113108514077
+  },
+  "775C_540Pa": {
+   "pred_H_end_um": 3.2943294461211416,
+   "H_end_um": 2.7409,
+   "rel_error": 0.20191522715937893
+  },
+  "775C_650Pa": {
+   "pred_H_end_um": 4.566412824022618,
+   "H_end_um": 5.454,
+   "rel_error": -0.16274058965481886
+  },
+  "775C_770Pa": {
+   "pred_H_end_um": 6.0104912076993084,
+   "H_end_um": 11.6212,
+   "rel_error": -0.48279943485188204
+  },
+  "775C_850Pa": {
+   "pred_H_end_um": 7.205442198140199,
+   "H_end_um": 11.7706,
+   "rel_error": -0.38784410326234864
+  },
+  "775C_930Pa": {
+   "pred_H_end_um": 11.469113305536847,
+   "H_end_um": 4.2479,
+   "rel_error": 1.6999489878614962
+  },
+  "800C_370Pa": {
+   "pred_H_end_um": 1.375657364347913,
+   "H_end_um": 1.673,
+   "rel_error": -0.1777302066061488
+  },
+  "800C_620Pa": {
+   "pred_H_end_um": 2.9286715493507276,
+   "H_end_um": 3.8878,
+   "rel_error": -0.24670210675684767
+  },
+  "800C_1000Pa": {
+   "pred_H_end_um": 5.82387846274178,
+   "H_end_um": 7.7601,
+   "rel_error": -0.2495098693648562
+  },
+  "800C_1400Pa": {
+   "pred_H_end_um": 9.62634550585346,
+   "H_end_um": 8.0322,
+   "rel_error": 0.1984693491015488
+  },
+  "800C_1800Pa": {
+   "pred_H_end_um": 13.187290469288792,
+   "H_end_um": 15.3202,
+   "rel_error": -0.13922204218686496
+  },
+  "800C_2500Pa": {
+   "pred_H_end_um": 25.735348276775092,
+   "H_end_um": 11.199,
+   "rel_error": 1.2980041322238676
+  },
+  "800C_2900Pa": {
+   "pred_H_end_um": 0.006626368052774761,
+   "H_end_um": 4.7087,
+   "rel_error": -0.998592739386078
+  },
+  "825C_340Pa": {
+   "pred_H_end_um": 1.8844863146258892,
+   "H_end_um": 0.7269,
+   "rel_error": 1.5924973374960643
+  },
+  "825C_570Pa": {
+   "pred_H_end_um": 2.1650664697091524,
+   "H_end_um": 1.6023,
+   "rel_error": 0.3512241588398879
+  },
+  "825C_860Pa": {
+   "pred_H_end_um": 2.8693548251794416,
+   "H_end_um": 3.424,
+   "rel_error": -0.16198749264619106
+  },
+  "825C_1300Pa": {
+   "pred_H_end_um": 4.109879442691294,
+   "H_end_um": 5.1657,
+   "rel_error": -0.20439060675391652
+  },
+  "825C_1700Pa": {
+   "pred_H_end_um": 4.945011497956553,
+   "H_end_um": 7.2651,
+   "rel_error": -0.31934708428561853
+  },
+  "825C_2100Pa": {
+   "pred_H_end_um": 4.691370675318081,
+   "H_end_um": 15.4788,
+   "rel_error": -0.6969163840014678
+  },
+  "825C_2300Pa": {
+   "pred_H_end_um": 8.326338598159774,
+   "H_end_um": 5.9669,
+   "rel_error": 0.39542117316525727
+  },
+  "summary": {
+   "median_abs_rel_error": 0.3512241588398879,
+   "iqr_abs_rel_error": [
+    0.20191522715937893,
+    0.6969163840014678
+   ],
+   "max_abs_rel_error": 2.1848908323273615,
+   "baseline_nearest_pressure_median_abs_rel_error": 0.907347924603471
+  }
+ },
+ "validation": "not validated: fitted to one group's alcohol-CVD SWCNT data (2008); no measurement from this instrument exists yet",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "commit": "69d4161",
+ "command": "python simulation/growth-kinetics/kinetics.py",
+ "run_time_s": 29.8
+}
