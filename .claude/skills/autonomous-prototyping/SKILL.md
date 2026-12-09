@@ -34,6 +34,15 @@ checks against processing and assembly.
 The proposal skills (draft-feedback, mock-reviewer, proposal-consistency-check, proposal-editor)
 run beside it on the records as they stand.
 
+**Where the science case is set (step 1), read [`proposal/national-priorities.md`](../../../proposal/national-priorities.md)
+first.** NSF 27-500 ties MRI to the FY 2028 R&D priorities memo (OSTP/OMB M-26-16), whose "AI as an
+Instrument of Scientific Discovery" asks for "clear justification for why the problem requires
+AI-specific methods" (M-26-16, p. 5). That is Rob's central question again: for each science
+question, `only_this_instrument` should also say why its decisions have to be made by a closed loop
+rather than by a person at a commercial system. The same file lists the memo-derived requirements
+(REQ-101 to REQ-107: open interfaces, open data formats, swaps between makers, the closed loop,
+outside users, a U.S.-made preference, open release) and what the project must not claim.
+
 Invoke each step's skill when you reach that step, not all of them at the start: after a compaction
 only 25K tokens of skills come back (CLAUDE.md, "Context budget"), so re-invoke the current step's
 skill then, and keep progress in the step's output files rather than in the conversation.
@@ -138,7 +147,8 @@ Sterling.
 
 The proposal needs from the prototyping, in order of need:
 
-1. accepted science questions, each with its commercial check;
+1. accepted science questions, each with its commercial check and the reason its decisions need a
+   closed loop (`proposal/national-priorities.md`, section 3.1);
 2. requirements with numbers;
 3. a concept with renders;
 4. the BOM total as a range, with itemized vendor quotes for the major items (the solicitation asks
@@ -187,3 +197,6 @@ Proof-of-concept tests that retire the biggest technical risks strengthen the ca
   (MIT), and his notes in issue 5.
 - NSF 27-500, [MRI solicitation](https://www.nsf.gov/funding/opportunities/mri-major-research-instrumentation-program/nsf27-500/solicitation),
   read 2026-12-09.
+- OSTP and OMB, M-26-16, *FY 2028 Administration R&D Budget Priorities*, July 21, 2026, in
+  [`reference/policy/`](../../../reference/policy/README.md); mapped in
+  [`proposal/national-priorities.md`](../../../proposal/national-priorities.md).

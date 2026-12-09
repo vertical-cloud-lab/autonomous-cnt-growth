@@ -30,6 +30,10 @@ Could you tell us:
 5. <For custom work:> what you could build to these requirements, and whether you have done anything
    similar (for example, CVD reactors, in-situ optical access, high-temperature mechanical testing).
 6. Installation, training, warranty, shipping terms, and any export-control classification.
+7. <For anything with software:> whether our own software can command it and read its data through
+   a documented interface (an API, SDK or published protocol), what that interface costs, and
+   whether raw data can be exported in an open file format.
+8. Where the quoted items are manufactured.
 
 Thank you,
 
@@ -42,3 +46,5 @@ Thank you,
 - Why this vendor: <consolidation reason, or why DigiKey and McMaster-Carr cannot supply it>.
 - Alternatives already looked at: <vendors and part numbers>.
 - What the answer changes: <decision or BOM line it settles>.
+- Questions 7 and 8 serve REQ-101, REQ-103 and REQ-106 (`proposal/national-priorities.md`); drop 7
+  for parts with no software.

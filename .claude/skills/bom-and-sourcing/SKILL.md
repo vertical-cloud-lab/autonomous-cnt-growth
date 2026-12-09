@@ -38,6 +38,7 @@ on one line instead). Template: [`templates/bom.csv`](templates/bom.csv).
 | `qty`, `unit` | Per instrument. `qty` 0 marks an option, left out of the total |
 | `vendor`, `vendor_pn`, `link` | Who sells it, their part number, the exact product page |
 | `manufacturer`, `manufacturer_pn` | When the vendor is a distributor |
+| `origin` | Country of manufacture as the maker or vendor states it (`US`, `DE`, `JP` ...), or `unknown`. Optional for `bom_check.py`, which counts it in the summary; required by REQ-106 before quotes |
 | `unit_low_usd`, `unit_high_usd` | Price range per unit (equal for a single fetched price) |
 | `price_basis`, `price_date` | `fetched`, `quote`, `quote-placeholder`, `estimate`, `search-snippet` or `agent-sourced`, and the date read |
 | `lead_time_days_low`, `lead_time_days_high`, `lead_time_basis` | Days after order, and where that came from (stated on page, quote, estimate) |
@@ -71,6 +72,20 @@ times in a separate lookup file. The columns above are those, folded into one li
    the plan. Add the university's purchasing time: DAL's record notes that BYU purchases above
    $3,500 needed a purchase order, which pushed a laser's 10 to 12 week lead time further out.
    Confirm the current threshold with BYU purchasing before relying on it.
+5. **U.S.-made when otherwise equal (REQ-106).** Fill `origin` from the maker's page, datasheet or
+   quote, never from a guess. When two parts meet `spec` and differ by less than the REQ-106
+   thresholds in price and lead time (agent-proposed: 10 % and 4 weeks; Rob and Sterling set them),
+   choose the U.S.-made one and say so in `notes`. This is a preference, not a rule: consolidation
+   on DigiKey and McMaster-Carr, `spec`, price and lead time come first. It answers the FY 2028 R&D
+   priorities memo, which asks agencies to "leverage their purchasing power to build domestic supply
+   chains for AI-ready scientific instrumentation" (M-26-16, p. 6); one instrument builds no supply
+   chain, so the proposal claims a sourcing preference at most (`proposal/national-priorities.md`,
+   section 4).
+6. **Ask about interfaces before buying instruments (REQ-101, REQ-103).** For anything with
+   software (controllers, sensors, cameras, spectrometers, the indenter, the robot), record whether
+   it has a documented interface the project's own code can call and whether its raw data export in
+   an open format. A part that only runs from the maker's program fails REQ-101 unless Rob and
+   Sterling accept the exception (RISK-103). Vendor drafts ask this question.
 
 ## Quotes for the proposal
 

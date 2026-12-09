@@ -16,7 +16,10 @@ it is the founding discussion, with every uncertain word flagged.
 with Scientific Instrumentation" and mid-scale instrumentation passages describe this instrument almost
 exactly (robotics, automated labs, closed-loop AI experiments, open interfaces and standard data
 formats). Tie the science case, design choices and proposal text to the memo's sections where they
-genuinely fit, quote it accurately with page numbers, and don't stretch it.
+genuinely fit, quote it accurately with page numbers, and don't stretch it. The section-by-section
+mapping, what not to claim and the requirements it implies (REQ-101 to REQ-107) are in
+[`proposal/national-priorities.md`](proposal/national-priorities.md); the proposal-consistency-check
+skill's `check_memo_quotes.py` checks every quote against the memo's page.
 
 ## Project ground rules
 

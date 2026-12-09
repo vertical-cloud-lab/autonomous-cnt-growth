@@ -113,6 +113,7 @@ def main() -> int:
 
     tot = defaultdict(lambda: [0.0, 0.0])
     vendors, basis, status, long_lead, unpriced = Counter(), Counter(), Counter(), [], []
+    origin = Counter()  # optional column: country of manufacture (REQ-106)
     for i, r in enumerate(rows, start=2):
         r = {k: (v or "").strip() for k, v in r.items()}
         where = f"line {i} ({r['id'] or 'no id'})"
@@ -169,6 +170,8 @@ def main() -> int:
             vendors[r["vendor"]] += 1
         basis[r["price_basis"] or "(none)"] += 1
         status[r["status"]] += 1
+        if "origin" in r and qty > 0 and r["status"] != "dropped":
+            origin[r["origin"] or "(blank)"] += 1
 
     if a.model_parts:
         model = {l.strip() for l in a.model_parts.read_text().splitlines() if l.strip()}
@@ -194,6 +197,9 @@ def main() -> int:
             ("; ".join(f"{i} {it} ({v}, up to {int(d)} d)" for d, i, it, v in sorted(long_lead, reverse=True)) or "none"),
             "", "Price basis: " + ", ".join(f"{k} {n}" for k, n in basis.most_common()),
             "", "Status: " + ", ".join(f"{k} {n}" for k, n in status.most_common()), ""]
+    if origin:
+        out += ["Country of manufacture (REQ-106; lines with qty > 0): " +
+                ", ".join(f"{k} {n}" for k, n in origin.most_common()), ""]
     out += ["## Errors", ""] + ([f"- {e}" for e in errors] or ["none"]) + ["", "## Warnings", ""]
     out += [f"- {w}" for w in warnings] or ["none"]
     text = "\n".join(out) + "\n"
