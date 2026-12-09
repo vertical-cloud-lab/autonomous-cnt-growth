@@ -95,7 +95,7 @@ def build(p: Params, sight_hole: bool = True) -> dict[str, dict]:
         else:
             cap = cap.mirror("YZ").translate((-x_in, 0, 0))
         parts[side] = dict(shape=cap, material="stainless 304", color="#b8c4ce", opacity=1.0,
-                           bom="V1 (placeholder)", explode=(sign * 160, 0, 0))
+                           bom="G4 (placeholder)", explode=(sign * 160, 0, 0))
 
     z_b = -((r_i ** 2 - (p.boat_w / 2) ** 2) ** 0.5) + 0.2   # corners 0.2 mm above the wall
     boat = cq.Workplane("XY").box(p.boat_l, p.boat_w, p.boat_h).translate((0, 0, z_b + p.boat_h / 2))
@@ -105,7 +105,7 @@ def build(p: Params, sight_hole: bool = True) -> dict[str, dict]:
     z_top = z_b + p.boat_h
     chip = cq.Workplane("XY").box(p.chip, p.chip, p.chip_t).translate((0, 0, z_top + p.chip_t / 2))
     parts["substrate"] = dict(shape=chip, material="silicon", color="#3a4a8a", opacity=1.0,
-                              bom="S1 (placeholder)", explode=(-420, 0, 0))
+                              bom="G5 (placeholder)", explode=(-420, 0, 0))
 
     z_sensor = p.furnace_h / 2 + p.sensor_gap
     sensor = cq.Workplane("XY").box(40, 40, 60).translate((0, 0, z_sensor + 30))

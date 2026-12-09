@@ -1,0 +1,7 @@
+id,subsystem,item,spec,qty,unit,vendor,vendor_pn,manufacturer,manufacturer_pn,link,unit_low_usd,unit_high_usd,price_basis,price_date,lead_time_days_low,lead_time_days_high,lead_time_basis,status,quote_ref,alternative,traces_to,cad_part,notes
+G1,growth,"Process tube, fused quartz (placeholder)",placeholder,1,EA,,,,,,,,estimate,,,,,to-source,,,REQ-001,process_tube,example for cad_starter.py
+G2,growth,"Clamshell tube furnace (placeholder)",placeholder,1,EA,,,,,,,,estimate,,,,,to-source,,,REQ-001,furnace,example for cad_starter.py
+G3,growth,"Substrate boat, fused quartz (placeholder)",placeholder,1,EA,,,,,,,,estimate,,,,,to-source,,,REQ-001,boat,example for cad_starter.py
+G4,growth,"End cap with axial port (placeholder)",placeholder,2,EA,,,,,,,,estimate,,,,,to-source,,,REQ-001,cap_left;cap_right,example for cad_starter.py
+G5,growth,"Substrate, 10 mm square (placeholder)",placeholder,1,EA,,,,,,,,estimate,,,,,to-source,,,REQ-001,substrate,example for cad_starter.py
+C1,characterization,"Height sensor head (placeholder)",placeholder,1,EA,,,,,,,,estimate,,,,,to-source,,,REQ-002,height_sensor,example for cad_starter.py
