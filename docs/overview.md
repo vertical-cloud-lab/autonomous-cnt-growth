@@ -1,3 +1,4 @@
+<!-- memo-quotes: M-26-16 -->
 # The instrument at a glance
 
 Where the autonomous CNT growth instrument stands after the kickoff's ten tasks were merged (issue 9,
@@ -108,7 +109,7 @@ window; see the debrief's [`actions.md`](../meetings/2026-12-08-davis-jensen-deb
 ## 6. Fit with the national R&D priorities
 
 The FY 2028 priorities memo (M-26-16), which NSF's MRI page links, fits this instrument where it
-asks agencies to invest in "robotics, automated laboratories" and to redesign instruments "with open
+asks agencies to invest in "robotics, automated laboratories" (p. 6) and to redesign instruments "with open
 interfaces, standardized data formats, and cross-vendor interoperability" (p. 6), and to support
 sharing "experimental records, negative results, and operational data from laboratory procedures"
 (p. 6). NSF's own framing is the priority to "Expand World-Class R&D Infrastructure for Broad Use"
