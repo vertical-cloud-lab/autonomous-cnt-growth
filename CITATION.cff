@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Autonomous carbon nanotube forest growth, in-situ characterization and testing"
+authors:
+  - family-names: "Davis"
+    given-names: "Rob"
+    affiliation: "Brigham Young University"
+  - family-names: "Baird"
+    given-names: "Sterling G."
+    affiliation: "Brigham Young University"
+    orcid: "https://orcid.org/0000-0002-4491-6876"
+abstract: "An autonomous instrument for growing vertically aligned carbon nanotube (CNT) forests, with in-situ characterization and mechanical testing built in, plus the proposal to fund it."
+repository-code: "https://github.com/vertical-cloud-lab/autonomous-cnt-growth"
+license: MIT
