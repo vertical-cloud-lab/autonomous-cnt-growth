@@ -60,6 +60,19 @@ exception recorded as a DEC row by Rob and Sterling.
 the vendor drafts under `outreach/vendors/`, which Sterling sends. Parts: none. Cost: staff time; 2 to 4
 hours a device.
 
+**Questions for the makers.** These are for the vendor drafts. This task's allowed paths do not
+include `outreach/`, so whoever drafts the vendor requests should copy them there. byu-vcl's rePowder
+draft asked the same kind of thing.
+
+1. Which remote interface is documented (serial command set, Ethernet commands, SDK, REST, Modbus,
+   OPC UA, SiLA 2)? Is the documentation public?
+2. Can a script start a test with every parameter set, and read the state (ready, busy, fault),
+   without the maker's program running?
+3. In what format and units are results exported, and can a script pull them as soon as a test ends?
+4. Is the interface included, or a paid option or license?
+5. What does the instrument do if the controlling computer disconnects mid-test?
+6. Can firmware version, serial number and calibration date be read remotely?
+
 **Method.** 1. Write the driver against the manual, and test it against a fake port. 2. At the
 demonstration, run the driver's read-only calls (identity, state), then one indent, or one setpoint
 change on a cold furnace. 3. Record the firmware, the interface and the round-trip times.

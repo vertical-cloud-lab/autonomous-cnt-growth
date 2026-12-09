@@ -289,7 +289,7 @@ Two animations, both drawn from the example run records and tagged Simulation:
 - [Baseline run, end to end](https://www.youtube.com/watch?v=xdmFOJ1sN0M) (32 s). The furnace heats
   and the gases flow. The forest grows as the in-situ sensor reads it. The arm takes the sample to the
   balance and the indenter, and the indenter tip follows each site's recorded depth.
-- [Gas alarm two minutes into growth](GAS_ALARM_URL) (14 s). The detector's relay opens the chain,
+- [Gas alarm two minutes into growth](https://www.youtube.com/watch?v=h4rANk_6Wh8) (14 s). The detector's relay opens the chain,
   which closes the flammable lines and drops the heater. The supervisor's safe stop follows and waits
   for a person.
 
