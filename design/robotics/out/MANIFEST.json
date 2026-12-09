@@ -1,0 +1,116 @@
+{
+  "generated_utc": "2026-12-09T08:53:40Z",
+  "git_commit": "f2b86ffbc8efd9ae13cbc449d06d46a2c92942af",
+  "git_dirty": false,
+  "sources": [
+    "design/robotics/cad"
+  ],
+  "command": "xvfb-run -a -s \"-screen 0 1920x1080x24\" /tmp/cadvenv/bin/python -u design/robotics/cad/model.py --out design/robotics/out --render --animate --stride 2 (run with --out /tmp/rob_anim2, then copied); /tmp/cadvenv/bin/python design/robotics/cad/model.py --out /tmp/ur7e --arm ur7e (exit 1, reach fails; its checks.md copied to ur7e-reach.md); README.md written by hand",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "pyvista": "0.49.3",
+    "vtk": "9.6.2",
+    "trimesh": "5.2.3",
+    "python-fcl": "0.7.0.11",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5",
+    "imageio": "2.38.2",
+    "imageio-ffmpeg": "0.8.2",
+    "pillow": "13.0.0"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2986,
+      "sha256": "3ed4dcd966b8c06228fbb9de971ac13e1a66bac450b2d34fc256d19178bc0696"
+    },
+    {
+      "path": "cell_overview.png",
+      "bytes": 185009,
+      "sha256": "af3a0d0e5cf90fcec43cb228d3467bce51f6491482055d221c41334491c68e7f"
+    },
+    {
+      "path": "cell_top.png",
+      "bytes": 84789,
+      "sha256": "46c9002bce8d8a93222c4fc7eff476019c8044c5fd23b69505c77f2b70e512dc"
+    },
+    {
+      "path": "checks.md",
+      "bytes": 15460,
+      "sha256": "e05508824b2428bed150077a63add62a4a835bbe1090c99574fce2ee8917e3f6"
+    },
+    {
+      "path": "growth_handoff.png",
+      "bytes": 168862,
+      "sha256": "3b3b0f5169a594695772ac367f4337a43173c1729618ea218938558804f0e64d"
+    },
+    {
+      "path": "ik.json",
+      "bytes": 23151,
+      "sha256": "3f9ca4307109f35a3b7a984dbb3942ea9d648a62ebeee96de4a44df2cafba950"
+    },
+    {
+      "path": "mechanical_handoff.png",
+      "bytes": 158328,
+      "sha256": "366b363aa349ec17f1e22189c6cf4568fcfafab5662c0c388e5182cbcf5492c9"
+    },
+    {
+      "path": "parts/camera_bracket_revA.step",
+      "bytes": 30179,
+      "sha256": "82875aaf89a2e427a7a150a9f94b0961cc9ceb4936a5fc046a06b361754836c9"
+    },
+    {
+      "path": "parts/camera_bracket_revA.stl",
+      "bytes": 1484,
+      "sha256": "158a9d8fb1c7fa8a234fa8174a083b760589ec8367700c0be9b1c398f566e57d"
+    },
+    {
+      "path": "parts/carrier_revA.step",
+      "bytes": 67619,
+      "sha256": "8c969e1ee7631db316927e56d7e58fffaa0f89bb91c6678a1386813dcdebe042"
+    },
+    {
+      "path": "parts/fiducials_revA.step",
+      "bytes": 15457,
+      "sha256": "936dda808a8a15f12fe12e3a4bdd24831b1c9cf2ad85be5242fc0c5cb8237d99"
+    },
+    {
+      "path": "parts/fingers_revA.step",
+      "bytes": 15440,
+      "sha256": "72d12e358869c91e0d684a5aa23041e8cdd2fff22ed73a830e22e18d842a548f"
+    },
+    {
+      "path": "parts/hotel_rack_revA.step",
+      "bytes": 1086628,
+      "sha256": "21a5a6b3a858e471cf643e28f10e02f8d20f61454c2109325c652047c4aed26f"
+    },
+    {
+      "path": "parts/transport_pod_revA.step",
+      "bytes": 101068,
+      "sha256": "abb5b403f58d413f6af0e4a5c9f9eea6635724ec8617a13c8b52bea3a671ce83"
+    },
+    {
+      "path": "parts.txt",
+      "bytes": 145,
+      "sha256": "7ae2b220d73caf8606c71d6162493f89051f601dd5f4b833728546c1f65bff4f"
+    },
+    {
+      "path": "sample_path.gif",
+      "bytes": 2932052,
+      "sha256": "c024eb3326b7877a36fcd762429a36e4e9eb432e9534368622f7f74cf89d1077"
+    },
+    {
+      "path": "sample_path.mp4",
+      "bytes": 3316620,
+      "sha256": "6a1e605f49f2f966cf66269d1a917e1ef35f5cfac406417f985f385f238dbfd0"
+    },
+    {
+      "path": "ur7e-reach.md",
+      "bytes": 13023,
+      "sha256": "72997172aca712979772206669274d2d5f0edbf72e8991a884f8969f55f5c53b"
+    }
+  ]
+}
