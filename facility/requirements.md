@@ -59,7 +59,7 @@ a room which cannot take 600 cfm of exhaust is a weak proposal.
 
 | Item | Requirement | Basis |
 |---|---|---|
-| Furnace | One 208/240 V single-phase 50 A circuit | placeholder until the growth task fixes the furnace load *(task)* |
+| Growth module | Two dedicated 120 V 20 A circuits: the tube furnace (BOM G1, 120 V single phase) and the stage-heater supply (G84) | the growth task's choices (design/growth, PR 31); the earlier 208/240 V 50 A placeholder for a large hot-wall furnace is withdrawn at integration (issue 9, 2026-12-09); confirm with both datasheets *(agent-proposed)* |
 | Instrument | Four dedicated 120 V 20 A circuits: control panel, robot charger, in-situ optics and computers, mechanical testing | agent-proposed |
 | Disconnect | A lockable disconnect at the instrument, within sight of it | lockout; NFPA 70, 79 |
 | Safety loads | Detectors, safety controller and alarms stay up at least 30 min after mains loss. The instrument carries its own UPS (BOM SF12); the room needs only the outlet | REQ-920, REQ-932 |
@@ -77,9 +77,11 @@ a room which cannot take 600 cfm of exhaust is a weak proposal.
 
 ### Water and cooling
 
-A recirculating chiller (part of the growth task's furnace package) is self-contained and needs only a
-circuit. If the growth task chooses building process water instead, it needs a supply and return with
-a flow switch into the safety controller (REQ-912).
+The growth module's reaction cell is water-cooled (copper coil G50 on the cross, flow switch G51 into
+the heater interlock), but no BOM has a chiller yet (integration, issue 9: interface IF-13 in
+[`docs/interfaces.md`](../docs/interfaces.md)). Either a small recirculating chiller goes into the growth
+BOM, self-contained and needing only a circuit, or building process water supplies it, with a supply and
+return and the flow switch into the safety controller (REQ-912).
 
 ### Fire protection
 

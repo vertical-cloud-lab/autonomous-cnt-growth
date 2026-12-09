@@ -98,7 +98,7 @@
 - REQ-922: Keep the room's O2 at or above 19.5 % after a full release of the largest inert-gas cylinder, or install a fixed O2 monitor that alarms at 19.5 %.
 - REQ-930: Provide a laboratory of at least 40 m2 with 3 m ceiling, level floor without thresholds on the mobile base's path, automatic sprinklers, card access, and room for the gas cabinet against an outside or shaft wall.
 - REQ-931: Provide at least 600 cfm of non-recirculating laboratory exhaust for the instrument (300 cfm gas cabinet, 150 cfm enclosure, 150 cfm HEPA or snorkel station) with fan status available to the interlocks, and make-up air that keeps the room negative to the corridor.
-- REQ-932: Provide one 208/240 V single-phase 50 A circuit for the furnace (until the growth task fixes the load), four 120 V 20 A dedicated circuits, a lockable disconnect at the instrument, and at least 30 min of UPS for the safety controller, detectors and alarms.
+- REQ-932: Provide two dedicated 120 V 20 A circuits for the growth module (tube furnace G1 and stage-heater supply G84), four more 120 V 20 A dedicated circuits, a lockable disconnect at the instrument, and at least 30 min of UPS for the safety controller, detectors and alarms.
 - REQ-940: Grant independent hands-on use only after BYU lab safety training, the instrument's SOP training and two supervised runs; remote users submit recipes only, each checked against the operating envelope and loaded by staff or the robot.
 - REQ-941: Log every session's user, group, affiliation, recipe, hours and downtime automatically, so usage and downtime can be reported to NSF each year.
 
@@ -116,7 +116,7 @@
 - RISK-908 (level II): Airborne carbon nanotubes during unloading, harvesting, cutting for mechanical tests, or cleaning the tube and exhaust
 - RISK-911 (level II): Burns from the furnace shell, end flanges, hot samples or tools
 - RISK-913 (level II): Runaway heating
-- RISK-914 (level II): Shock or arc flash from heater mains wiring (208/240 V, up to 50 A) and the control panel
+- RISK-914 (level II): Shock or arc flash from heater mains wiring (two 120 V 20 A circuits for the growth module's furnace and stage-heater supply after integration; the safety task assumed one 208/240 V 50 A circuit) and the control panel
 - RISK-915 (level II): Eye injury from a Class 3B in-situ laser (for example a 532 nm, 100 mW Raman probe)
 - RISK-917 (level II): The arm strikes or pinches a person during shared work near the instrument
 - RISK-919 (level II): The robot hits the gas manifold, the quartz tube or the cabinet's lines

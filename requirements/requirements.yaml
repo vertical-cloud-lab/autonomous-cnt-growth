@@ -1327,11 +1327,11 @@
   evidence: null
 
 - id: REQ-932
-  statement: "Provide one 208/240 V single-phase 50 A circuit for the furnace (until the growth task fixes the load), four 120 V 20 A dedicated circuits, a lockable disconnect at the instrument, and at least 30 min of UPS for the safety controller, detectors and alarms."
+  statement: "Provide two dedicated 120 V 20 A circuits for the growth module (tube furnace G1 and stage-heater supply G84), four more 120 V 20 A dedicated circuits, a lockable disconnect at the instrument, and at least 30 min of UPS for the safety controller, detectors and alarms."
   traces_to: []
   enabling: facility
   subsystem: facility
-  source: agent-proposed
+  source: "agent-proposed; the growth circuits follow design/growth/bom.csv G1 and G84 (integration, issue 9, 2026-12-09), replacing the 208/240 V 50 A placeholder"
   standard: "NFPA 70 (NEC)"
   verification: inspection
   verified_by: "BYU Physical Facilities"
