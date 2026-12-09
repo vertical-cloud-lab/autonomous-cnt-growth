@@ -243,7 +243,7 @@ def main() -> int:
         L.append(f"| {tc} | {r:.0f} | {c:.0f} | {tot:.0f} | {du:.0f} | {dw:.1f} |")
     L += ["", "Reading: a few hundred watts at infiltration temperature, most of it lost to the gas once "
           "H2 is present. Two consequences: (1) the heater's rating must be stated **in 1 atm of 50 % H2**, "
-          "not in vacuum, so it is a question in the quote request and part of POC-002; (2) with only "
+          "not in vacuum, so it is a question in the quote request and part of POC-302; (2) with only "
           "natural convection outside, the cell walls would run several hundred kelvin hot (an "
           "overestimate: it ignores radiation from the outer wall and conduction into the frame), so the "
           "cross carries a water coil, which holds the water rise to a few kelvin at 1 L/min. The "
@@ -260,7 +260,7 @@ def main() -> int:
           f"clamp runs cold and about {f['uniform_mm']:.0f} mm of the 40 mm strip is near uniform.",
           "- The strip's own resistance is a thermometer (304's resistivity rises about 60 % from 20 to "
           "800 C), and the power needed to hold temperature rises as the forest's emissivity takes over: a "
-          "second in-situ signal. Both are POC-003 questions, not claims.", ""]
+          "second in-situ signal. Both are POC-303 questions, not claims.", ""]
 
     L += ["## S7. Is weighing precise enough for porosity? (debrief open question 3)", "",
           "1 cm2 of forest; densities 0.01-0.1 g/cm3 span typical as-grown forests (to be checked against "

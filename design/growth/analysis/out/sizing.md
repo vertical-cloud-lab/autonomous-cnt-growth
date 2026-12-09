@@ -76,7 +76,7 @@ Cell volume about 1.2 L. Target: below 10 ppm O2 (agent-proposed) before any H2.
 | 900 | 247 | 274 | 521 | 724 | 7.5 |
 | 1000 | 343 | 306 | 648 | 900 | 9.3 |
 
-Reading: a few hundred watts at infiltration temperature, most of it lost to the gas once H2 is present. Two consequences: (1) the heater's rating must be stated **in 1 atm of 50 % H2**, not in vacuum, so it is a question in the quote request and part of POC-002; (2) the cell walls would run a couple of hundred kelvin hot uncooled, so the cross carries a water coil (the viewports and the gate valve's seals set the limit).
+Reading: a few hundred watts at infiltration temperature, most of it lost to the gas once H2 is present. Two consequences: (1) the heater's rating must be stated **in 1 atm of 50 % H2**, not in vacuum, so it is a question in the quote request and part of POC-302; (2) with only natural convection outside, the cell walls would run several hundred kelvin hot (an overestimate: it ignores radiation from the outer wall and conduction into the frame), so the cross carries a water coil, which holds the water rise to a few kelvin at 1 L/min. The viewports and the gate valve's elastomer seal set the wall limit.
 
 ## S6. Option B: stainless foil heated by its own current
 
@@ -84,7 +84,7 @@ Reading: a few hundred watts at infiltration temperature, most of it lost to the
 
 - Resistance 181 mOhm, power 52 W bare and 68 W once a forest blackens one face; current 17 A at 3.1 V. A 10 V, 30 A programmable supply covers it.
 - Thermal healing length 1.3 mm, so only about 4 mm at each clamp runs cold and about 32 mm of the 40 mm strip is near uniform.
-- The strip's own resistance is a thermometer (304's resistivity rises about 60 % from 20 to 800 C), and the power needed to hold temperature rises as the forest's emissivity takes over: a second in-situ signal. Both are POC-003 questions, not claims.
+- The strip's own resistance is a thermometer (304's resistivity rises about 60 % from 20 to 800 C), and the power needed to hold temperature rises as the forest's emissivity takes over: a second in-situ signal. Both are POC-303 questions, not claims.
 
 ## S7. Is weighing precise enough for porosity? (debrief open question 3)
 
