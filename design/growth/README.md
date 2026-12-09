@@ -181,7 +181,9 @@ to their lead (DAL's record notes a purchase order above $3,500, to confirm with
   | heater to cross bore, radial | 3.0 mm | the stage slides up through the bottom port without touching |
 
 - Renders: [`cad/render.py`](cad/render.py) writes the overview, cutaway and exploded view and the
-  load-and-grow animation ([`cad/img/load-grow.mp4`](cad/img/load-grow.mp4)).
+  load-and-grow animation ([`cad/img/load-grow.mp4`](cad/img/load-grow.mp4); on YouTube, unlisted as a
+  preliminary cut: [youtu.be/irP3TIo13ns](https://www.youtube.com/watch?v=irP3TIo13ns)). All are renders, not
+  photos ([`cad/img/SOURCES.md`](cad/img/SOURCES.md)).
 
 ![Exploded view](cad/img/exploded.png)
 
@@ -258,6 +260,25 @@ in two places, quoted from page 6:
 | [`poc/`](poc/README.md) | proof-of-concept plans |
 | [`dfx-review.md`](dfx-review.md), [`decisions.csv`](decisions.csv) | review and decision log |
 | [`build/`](build/) | assembly steps and their check |
-| [`sources.md`](sources.md), [`worklog.md`](worklog.md), [`MANIFEST.json`](MANIFEST.json) | provenance |
+| [`sources.md`](sources.md), [`worklog.md`](worklog.md), `cad/out`, `cad/img` and `build/img` `MANIFEST.json` | provenance: sources, work log, hashes and versions of generated files |
 | [`edison/`](edison/README.md) | why no Edison job ran, and the prepared queries |
 | [`check.py`](check.py) | runs every check on this folder |
+
+## 13. How to regenerate
+
+From a clean runner (CadQuery needs Python 3.12; see the cad-and-visualization skill):
+
+```bash
+pip install -r design/growth/cad/requirements.txt          # plus xvfb and gifsicle from apt
+python design/growth/analysis/sizing.py --md design/growth/analysis/out/sizing.md
+python design/growth/cad/model.py --out design/growth/cad/out && rm design/growth/cad/out/*.stl
+(cd design/growth/cad && xvfb-run -a python render.py --out img --only all)
+xvfb-run -a python design/growth/build/make_build_doc.py
+python design/growth/check.py                               # every check below; exit 1 on a failure
+```
+
+**Checks that must pass:** `bom_check.py` (0 errors, every CAD part covered), `trace_check.py` (0 errors;
+its 8 warnings are the safety hazard classes owned by issue 25), the 12 model checks, the assembly replay
+(0 failures), and `manifest.py check` on `cad/out`, `cad/img` and `build/img`. The repo-wide
+`check_all.py` also runs the model checks; it does not yet see this folder's BOM and steps, which is
+why `check.py` exists.
