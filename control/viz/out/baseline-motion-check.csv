@@ -1,0 +1,5 @@
+move,t_start_s,t_end_s,min_clearance_mm,part,obstacle,at_t_s,threshold_mm,result
+magazine-in -> furnace-boat,0.0,27.0,2.5,fork,magazine-in,1.6,1.5,pass
+furnace-boat -> balance,7099.0,7129.0,2.5,fork,balance-pan,7124.0,1.5,pass
+balance -> indenter,7130.0,7159.0,2.5,fork,balance-pan,7134.3,1.5,pass
+indenter -> magazine-out,7483.0,7511.0,2.5,fork,indenter-stage,7485.5,1.5,pass
