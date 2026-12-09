@@ -53,7 +53,7 @@ format in [`control/data-format.md`](../control/data-format.md).
 Rob asked which scientific questions can *only* be answered by this custom instrument, not by a
 commercial CVD system (debrief, 04:08). None is accepted yet (`requirements/questions.yaml` on PR 15
 is empty on purpose; the science-case task proposes candidates). This layer answers no question by
-itself. It is what makes three kinds of "only here" claims possible, and each candidate question
+itself. It makes three kinds of "only here" claims possible, and each candidate question
 should say which it needs:
 
 | Capability | Why a person or a recipe-driven system cannot do it | What in this layer provides it |
@@ -136,7 +136,7 @@ propose (with hypothesis and expected interval) -> envelope check -> run -> inte
   refuted prediction means, stops a campaign, and writes the summary for people. A fast optimizer can
   run the inner loop under it. Each decision is logged with its actor (`agent:<name>`).
 - **Interpretation:** a result inside the predicted interval is "consistent"; outside, it is
-  "refuted", which is a finding about the model in that region, not an error. In the simulated
+  "refuted", which is a finding about the model in that region. In the simulated
   10-iteration campaign ([`decisions.jsonl`](../control/examples/campaign-cmp01-decisions.jsonl)), the
   first three runs mapped the space. Of the seven that made predictions, five were consistent and two
   were refuted (both at the edges: 820 °C with little ethylene, and 690 °C). The best forest, 234 µm,
@@ -175,7 +175,7 @@ Rob and Sterling.
 
 **Open standards.** The interfaces here are deliberately close to what SiLA 2 features and OPC UA
 LADS functional units express. Exposing the supervisor as a SiLA 2 server or a LADS device would let
-other labs' schedulers drive it without our code. That is a stretch goal, not a requirement.
+other labs' schedulers drive it without our code. That is a stretch goal; no requirement asks for it.
 
 ## 8. Guardrails that software never overrides
 
@@ -228,11 +228,11 @@ microbalance, flat-punch indentation of a forest, robot stations, and 16 injecta
 about 2 h of simulated time takes about 1 s.
 
 It leaves out gas flow and mixing beyond a well-mixed tube, real growth physics (the kinetic
-parameters are invented to give an interior optimum, not fitted to anyone's data), robot kinematics,
+parameters are invented to give an interior optimum; nobody's data were fitted), robot kinematics,
 timing jitter, network faults between supervisor and agent, and every real device protocol except
 the hypothetical second MFC maker's.
 
-The [3D animation](#3d-animation) is drawn from a simulated run's record, not from CAD.
+The [3D animation](#3d-animations) is drawn from a simulated run's record; its geometry is schematic.
 
 ## 11. Proof-of-concept tests, design-for-X review, BOM
 
@@ -282,13 +282,26 @@ Numbers are agent-proposed; Rob and Sterling set them.
 | RISK-803 | Someone takes over an agent's credentials or the tailnet | L0 and L1 do not depend on software; tool surface; accounts; ACLs |
 | RISK-804 | The software outlives its authors (students graduate) | small stack, tests, this document, CI |
 
-## 3D animation
+## 3D animations
 
-A 3D animation of the simulated baseline run, drawn from its run record: the tube furnace colored by
-temperature, the gas flows, the forest growing as the in-situ height sensor reads it, the arm moving
-the sample to the balance and the indenter, and the indenter piercing the forest. Script:
-[`control/viz/animate_run.py`](../control/viz/animate_run.py). It is a simulation, not CAD: the
-geometry is schematic. The link is in the issue 24 report once uploaded.
+Two animations, both drawn from the example run records and tagged Simulation:
+
+- [Baseline run, end to end](https://www.youtube.com/watch?v=xdmFOJ1sN0M) (32 s). The furnace heats
+  and the gases flow. The forest grows as the in-situ sensor reads it. The arm takes the sample to the
+  balance and the indenter, and the indenter tip follows each site's recorded depth.
+- [Gas alarm two minutes into growth](GAS_ALARM_URL) (14 s). The detector's relay opens the chain,
+  which closes the flammable lines and drops the heater. The supervisor's safe stop follows and waits
+  for a person.
+
+![Still from the baseline animation during growth (simulation)](../control/viz/out/baseline-still.png)
+
+The script is [`control/viz/animate_run.py`](../control/viz/animate_run.py). Its geometry is
+schematic: the furnace, handling and indenter designs belong to other tasks. Before rendering, it
+replays every robot move every 0.1 s and checks clearances against 1.5 mm. In the first layout that
+check caught two collisions: the arm's elbow swept through the exhaust line, and a link hit the arm's
+pedestal. It also fails on a planted 12 mm boat offset. The clearance table is
+[`baseline-motion-check.csv`](../control/viz/out/baseline-motion-check.csv), and each output file is
+listed in [`SOURCES.md`](../control/viz/out/SOURCES.md).
 
 ## Open questions for Rob
 

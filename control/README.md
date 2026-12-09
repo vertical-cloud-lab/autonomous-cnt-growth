@@ -1,6 +1,6 @@
 # control/: control, autonomy and data layer (`cntctl`)
 
-**Status (2026-12-09):** a skeleton that runs on **simulated devices only**. No driver has touched
+Status on 2026-12-09: a skeleton that runs on **simulated devices only**. No driver has touched
 hardware, the operating envelope is placeholder numbers that nobody has approved, and nothing here has
 had a safety review. The design and its reasons are in [`../design/autonomy.md`](../design/autonomy.md),
 and the record format is in [`data-format.md`](data-format.md).

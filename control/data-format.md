@@ -1,6 +1,6 @@
 # Data format: recipes, run records and campaign records (`cntctl-run/0.1`)
 
-**Status (2026-12-09):** draft spec, implemented by the simulated skeleton in this folder
+Status on 2026-12-09: a draft spec, implemented by the simulated skeleton in this folder
 ([`cntctl/record.py`](cntctl/record.py), [`cntctl/dataio.py`](cntctl/dataio.py)) and checked by
 [`tests/test_data_format.py`](tests/test_data_format.py). No real instrument has written a record yet.
 This file is the reference for anyone who reads the instrument's data, whether or not they use this
@@ -162,7 +162,7 @@ in the order a run engine would emit them.
 A closed-loop campaign writes `runs/campaign-<id>/decisions.jsonl`, one line per iteration:
 `iteration`, `actor`, `params`, `hypothesis`, `expected`, `reason`, `envelope_violations`, `run_id`
 (null if the proposal never ran), `exit_code`, `measured`, `verdict` (`consistent`, `refuted`,
-`mapped` or `no result`), `results` and `fault`. A rejected proposal is recorded, not dropped.
+`mapped` or `no result`), `results` and `fault`. A rejected proposal is recorded too.
 
 ## 8. Versions and changes
 

@@ -476,6 +476,8 @@ def main() -> int:
     ap.add_argument("--name", default="run", help="output file stem")
     ap.add_argument("--size", default="1280x720")
     ap.add_argument("--fps", type=int, default=25)
+    ap.add_argument("--aa", choices=("ssaa", "fxaa"), default="ssaa",
+                    help="anti-aliasing; ssaa took 2.5 s a frame at 720p on the 2-vCPU runner, fxaa is faster")
     ap.add_argument("--still-at", default="GROW+600", help="STATE+seconds for the still")
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--still-only", action="store_true")
@@ -509,9 +511,16 @@ def main() -> int:
     f_title, f_text, f_small = font(int(24 * s), True), font(int(16 * s)), font(int(13 * s))
     cmap = matplotlib.colormaps["inferno"]
 
+    if stop.get("exit_status") == "success":
+        headline = "one recipe end to end on simulated devices"
+    elif tl.faults:
+        f0 = tl.faults[0][1]
+        headline = f"fault {f0['code']} {f0['name']}: the hardware acts, then the supervisor stops"
+    else:
+        headline = f"run ended early: {stop.get('reason', 'unknown')}"
     pl = pv.Plotter(off_screen=True, window_size=(W, H))
     pl.set_background("white")
-    pl.enable_anti_aliasing("ssaa")
+    pl.enable_anti_aliasing(a.aa)
     pl.enable_depth_peeling()
     pl.add_mesh(pv.Box((-760, 820, -620, 300, -12, 0)), color="#ececec")
     pl.add_mesh(pv.Cylinder(center=(0, 0, AXIS_Z), direction=(1, 0, 0), radius=TUBE_R + TUBE_WALL, height=2 * TUBE_HALF, capping=False),
@@ -583,7 +592,7 @@ def main() -> int:
         ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
         dr = ImageDraw.Draw(ov)
         dr.rectangle((0, 0, W, int(84 * s)), fill=(255, 255, 255, 225))
-        dr.text((int(18 * s), int(8 * s)), "SIMULATION  ·  one recipe end to end on simulated devices", font=f_title, fill=INK)
+        dr.text((int(18 * s), int(8 * s)), f"SIMULATION  ·  {headline}", font=f_title, fill=INK)
         dr.text((int(18 * s), int(42 * s)),
                 f"run {start['run_id']}  ·  recipe {start['recipe_name']}  ·  cntctl at {commit}  ·  "
                 "schematic geometry, not CAD  ·  forest drawn 100× taller", font=f_small, fill=INK2)
