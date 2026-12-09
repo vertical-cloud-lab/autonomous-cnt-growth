@@ -1,0 +1,17 @@
+{
+  "run_id": "cnt01-20261209t080000z-002",
+  "status": "fault",
+  "exit_code": 1,
+  "final_state": "STOPPED",
+  "recipe_sha256": "45876344c66078af7d1fb0be9ea30848b3a6b40b0d646bf7c84cd079b2e62bb4",
+  "envelope_sha256": "eefdf6ad5b6f4a8e5f42815a4199b98478f33ec36e920329361ab4944299b503",
+  "violations": [],
+  "fault": {
+    "code": "F03",
+    "name": "GAS_ALARM",
+    "message": "gas_ok is false"
+  },
+  "results": {},
+  "documents": "documents.jsonl",
+  "data_format": "cntctl-run/0.1"
+}

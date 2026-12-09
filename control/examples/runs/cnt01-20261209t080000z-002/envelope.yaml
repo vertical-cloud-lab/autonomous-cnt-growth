@@ -1,0 +1,76 @@
+# control/envelope.yaml: the operating envelope of the CNT growth instrument.
+#
+# Every recipe is checked against this file before it runs (cntctl/envelope.py, check_recipe), and
+# every setpoint is checked again when the supervisor sends it (check_setpoint). Nothing is clipped:
+# a value outside a limit rejects the recipe or stops the run. The run record stores this file's
+# SHA-256, so every run says which envelope it ran under.
+#
+# STATUS (2026-12-09): PLACEHOLDER VALUES, AGENT-PROPOSED, NOT APPROVED. Each number needs a source
+# and a named approver before any hardware use: Sterling Baird or Rob Davis for process limits, BYU
+# EHS for gas, heat and unattended operation. A change takes a reviewed pull request, a named
+# approver and a DEC row (provenance skill); the agent's account on the instrument computer cannot
+# write this file.
+#
+# Software limits sit below the hardware trips (instrument-control skill, section 1): the furnace's
+# independent over-temperature relay, the gas detector's relay and the exhaust-flow switch act
+# without this file and without any computer.
+
+envelope_version: 0.1.0
+status: placeholder-not-approved
+approved_by: null        # a person's name, with the DEC row id below
+approved_on: null
+decision: null
+
+operation:
+  # Until BYU EHS approves unattended operation (a DEC row quoting their approval), every recipe
+  # that heats the furnace or flows a flammable gas needs a named person present at the instrument.
+  attended_required: {value: true, source: "instrument-control skill section 9: never start heat or gas remotely without a person at the instrument; EHS decides unattended operation", approver: null}
+  max_run_duration_min: {value: 360, source: "placeholder: one working shift with margin", approver: null}
+
+furnace:
+  setpoint_C: {min: 20, max: 850, source: "placeholder: below the quartz tube's and the furnace's continuous rating; growth recipes in the literature run 650-800 C for ethylene", approver: null}
+  ramp_C_per_min: {min: 0.5, max: 20, source: "placeholder: quartz thermal-shock and furnace-element margin; take the furnace manual's number", approver: null}
+  growth_band_C: {min: 650, max: 850, source: "placeholder: flammable gas only flows with the furnace inside this band (flammable_requires: furnace_in_band)", approver: null}
+  in_band_tolerance_C: {value: 5, source: "placeholder", approver: null}
+  hardware_overtemp_trip_C: {value: 900, source: "placeholder: independent thermocouple and latching relay (hardware, not checked by software); must stay above setpoint_C.max", approver: null}
+
+tube:
+  volume_L: {value: 1.66, source: "placeholder: 46 mm bore x 1.0 m quartz tube; measure the real tube (POC-A03)", approver: null}
+  pressure_kPa_gauge: {min: -2, max: 5, source: "placeholder: quartz tube near atmospheric; relief and bubbler set the hardware limit", approver: null}
+
+purge:
+  min_tube_volumes: {value: 5, source: "well-mixed estimate: e^-5 leaves 0.7 % of the starting gas; dead ends purge more slowly; confirm with an exhaust O2 reading (POC-A03)", approver: null}
+
+gases:
+  # key: {min, max} in sccm, flammable flag; every recipe step must state every gas.
+  ar_sccm: {min: 0, max: 2000, flammable: false, source: "placeholder: MFC full scale", approver: null}
+  h2_sccm: {min: 0, max: 500, flammable: true, source: "placeholder: MFC full scale; below the flammable total", approver: null}
+  c2h4_sccm: {min: 0, max: 300, flammable: true, source: "placeholder: MFC full scale; below the flammable total", approver: null}
+  flammable_total_sccm: {max: 600, source: "placeholder: keeps the exhaust duct below 25 % of LEL at an assumed 100 L/min of dilution air (H2 LEL 4.0 %, C2H4 LEL 2.7 % by volume); EHS to confirm with the measured exhaust flow", approver: null}
+  flammable_steps: {value: [reduce, grow], source: "instrument-control skill: flammable gas only in the steps that need it, with every flammable_requires condition true", approver: null}
+
+flammable_requires: [purge_done, exhaust_ok, chain_closed, furnace_in_band, no_gas_alarm]
+
+steps:
+  grow_duration_min: {min: 0.5, max: 60, source: "placeholder", approver: null}
+  reduce_duration_min: {min: 0, max: 30, source: "placeholder", approver: null}
+  hold_duration_min: {min: 0, max: 120, source: "placeholder", approver: null}
+
+handling:
+  open_below_C: {value: 100, source: "placeholder: the tube end is opened (robot load or unload) only below this furnace temperature and after an inert purge-out", approver: null}
+  robot_pick_below_C: {value: 60, source: "placeholder: gripper pad rating with margin", approver: null}
+  stations: {value: [magazine-in, furnace-boat, balance, indenter, magazine-out], source: "placeholder: named robot stations taught at commissioning", approver: null}
+  robot_tcp_speed_mm_per_s: {max: 250, source: "placeholder: collaborative speed in the shared cell; the robot's own safety configuration enforces the hardware limit", approver: null}
+
+indenter:
+  force_mN: {max: 100, source: "placeholder: load-cell rating with margin", approver: null}
+  depth_um: {max: 500, source: "placeholder: stage travel with margin; less than the forest height is the recipe's business", approver: null}
+  rate_um_per_s: {min: 0.05, max: 20, source: "placeholder", approver: null}
+  sites: {max: 25, source: "placeholder", approver: null}
+  tips: {value: [flat-punch-100um, flat-punch-square-100um, berkovich, cylinder-1mm], source: "placeholder: the tip library; the mechanical-testing task sets it", approver: null}
+
+steering:
+  # In-run adjustments the agent may make while a forest grows (REQ-104), only inside ranges a
+  # recipe declares in its grow step, and only keys listed here.
+  allowed_keys: {value: [c2h4_sccm, h2_sccm, end_step_early], source: "agent-proposed", approver: null}
+  max_latency_s: {value: 10, source: "REQ-104 (agent-proposed number): act within 10 s of the measurement that prompts the command", approver: null}

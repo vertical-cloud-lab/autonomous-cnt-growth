@@ -1,0 +1,29 @@
+{
+  "run_id": "cnt01-20261209t080000z-001",
+  "status": "completed",
+  "exit_code": 0,
+  "final_state": "IDLE",
+  "recipe_sha256": "45876344c66078af7d1fb0be9ea30848b3a6b40b0d646bf7c84cd079b2e62bb4",
+  "envelope_sha256": "eefdf6ad5b6f4a8e5f42815a4199b98478f33ec36e920329361ab4944299b503",
+  "violations": [],
+  "fault": null,
+  "results": {
+    "final_height_um": 206.124916,
+    "final_height_um_sigma": 0.316228,
+    "beta_um_per_min": 23.662178,
+    "tau_min": 12.872067,
+    "fit_rmse_um": 1.072916,
+    "tau_resolved": true,
+    "growth_min": 14.983333,
+    "areal_mass_mg_per_cm2": 0.413195,
+    "areal_mass_mg_per_cm2_sigma": 0.002828,
+    "density_mg_per_cm3": 20.045835,
+    "density_mg_per_cm3_sigma": 0.140623,
+    "porosity_fraction": 0.988863,
+    "porosity_fraction_sigma": 0.00124,
+    "stiffness_mN_per_um": 4.998967,
+    "stiffness_mN_per_um_sigma": 0.006905
+  },
+  "documents": "documents.jsonl",
+  "data_format": "cntctl-run/0.1"
+}
