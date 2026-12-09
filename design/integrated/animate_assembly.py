@@ -422,14 +422,27 @@ class Movie:
                 f = self.f_big if big == 2 else (self.f_title if big == 1 else self.f_text)
                 d.text((W * 0.07, y), ln, fill=(30, 30, 30) if big else (70, 70, 70), font=f)
                 y += (f.size * 1.6)
+        placed = []
         for (pt, txt, color) in labels:
             x, y = self.project(pt)
             y = max(y, 96 * s)
             if 0 < x < W and 0 < y < H:
                 tw = d.textlength(txt, font=self.f_bold)
-                d.rounded_rectangle((x - tw / 2 - 6 * s, y - 22 * s, x + tw / 2 + 6 * s, y), 4 * s,
-                                    fill=color + (225,), outline=(60, 60, 60, 255))
-                d.text((x - tw / 2, y - 20 * s), txt, fill=(20, 20, 20), font=self.f_bold)
+                box = [x - tw / 2 - 6 * s, y - 22 * s, x + tw / 2 + 6 * s, y]
+                shift = min(0.0, W - 6 * s - box[2]) + max(0.0, 6 * s - box[0])  # keep inside the frame
+                box[0] += shift
+                box[2] += shift
+                for _ in range(8):  # move down past labels already drawn
+                    hit = next((b for b in placed if box[0] < b[2] and box[2] > b[0] and box[1] < b[3] and box[3] > b[1]),
+                               None)
+                    if hit is None:
+                        break
+                    dy = hit[3] - box[1] + 4 * s
+                    box[1] += dy
+                    box[3] += dy
+                placed.append(box)
+                d.rounded_rectangle(tuple(box), 4 * s, fill=color + (225,), outline=(60, 60, 60, 255))
+                d.text((box[0] + 6 * s, box[1] + 2 * s), txt, fill=(20, 20, 20), font=self.f_bold)
         for (pt, txt) in tags:
             x, y = self.project(pt)
             if 0 < x < W and 0 < y < H:
