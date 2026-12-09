@@ -1,0 +1,99 @@
+{
+ "coldwall": {
+  "ok": true,
+  "checks": [
+   {
+    "check": "interference, all pairs",
+    "pass": true,
+    "detail": "276 pairs; no overlap"
+   },
+   {
+    "check": "line of sight, every forest's 0 to h_req band, to lens and backlight",
+    "pass": true,
+    "detail": "clear"
+   },
+   {
+    "check": "view volume through ports and windows (no vignetting)",
+    "pass": true,
+    "detail": "clear"
+   },
+   {
+    "check": "field covers every substrate (REQ-IS-02)",
+    "pass": true,
+    "detail": "substrates span 12.0 mm; field 14.2 mm; margin 0.5 mm each side"
+   },
+   {
+    "check": "field covers 0 to h_req above the substrates (REQ-IS-03)",
+    "pass": true,
+    "detail": "field z -1.00 to 9.65; substrate top 0.50; top of range 6.50"
+   },
+   {
+    "check": "forests within the depth of field",
+    "pass": true,
+    "detail": "substrates reach +/-2.0 mm from focus; DoF +/-2.1 mm"
+   },
+   {
+    "check": "working distance puts focus on the substrates",
+    "pass": true,
+    "detail": "focus at x = +0.0 mm (tolerance +/-3.0 mm); lens offset +0.0 mm"
+   },
+   {
+    "check": "optics stand off hot parts",
+    "pass": true,
+    "detail": "lens 20.0 mm (limit 15.0); backlight 10.0 mm; filter tube 2.6 mm"
+   },
+   {
+    "check": "top viewport sees the middle substrate (OPT-4, OPT-5)",
+    "pass": true,
+    "detail": "clear"
+   }
+  ],
+  "z_axis": 4.325
+ },
+ "tube": {
+  "ok": true,
+  "checks": [
+   {
+    "check": "interference, all pairs",
+    "pass": true,
+    "detail": "78 pairs; no overlap"
+   },
+   {
+    "check": "line of sight, every forest's 0 to h_req band, to lens and backlight",
+    "pass": true,
+    "detail": "clear"
+   },
+   {
+    "check": "view volume through ports and windows (no vignetting)",
+    "pass": true,
+    "detail": "clear"
+   },
+   {
+    "check": "field covers every substrate (REQ-IS-02)",
+    "pass": true,
+    "detail": "substrates span 12.0 mm; field 14.2 mm; margin 0.5 mm each side"
+   },
+   {
+    "check": "field covers 0 to h_req above the substrates (REQ-IS-03)",
+    "pass": true,
+    "detail": "field z -6.00 to 4.65; substrate top -4.50; top of range 1.50"
+   },
+   {
+    "check": "forests within the depth of field",
+    "pass": true,
+    "detail": "substrates reach +/-2.0 mm from focus; DoF +/-2.1 mm"
+   },
+   {
+    "check": "working distance puts focus on the substrates",
+    "pass": true,
+    "detail": "focus at x = +0.0 mm (tolerance +/-3.0 mm); lens offset +0.0 mm"
+   },
+   {
+    "check": "optics stand off hot parts",
+    "pass": true,
+    "detail": "lens 20.0 mm (limit 15.0); backlight 10.0 mm; filter tube 1.0 mm"
+   }
+  ],
+  "z_axis": -0.6749999999999998
+ }
+}

@@ -1,0 +1,86 @@
+{
+  "generated_utc": "2026-12-09T08:14:21Z",
+  "git_commit": "0eac3d3e887bb234a63ce0ecace613e4467d7928",
+  "git_dirty": false,
+  "sources": [
+    "design/in-situ/cad/model.py",
+    "design/in-situ/cad/render.py",
+    "design/in-situ/cad/animate.py",
+    "design/in-situ/analysis/height_from_image.py"
+  ],
+  "command": "xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/model.py --out design/in-situ/cad/out --render && python design/in-situ/cad/animate.py --out design/in-situ/cad/out && gifsicle -O3 --lossy=60 design/in-situ/cad/out/growth_sim.gif -o design/in-situ/cad/out/growth_sim.gif",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "pyvista": "0.49.3",
+    "vtk": "9.6.2",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "imageio": "2.38.2",
+    "matplotlib": "3.11.2"
+  },
+  "files": [
+    {
+      "path": "checks.json",
+      "bytes": 2634,
+      "sha256": "40ab9232b2260deb407ac49d786015e090daf7a57c98954d84e44f72f95ce36b"
+    },
+    {
+      "path": "coldwall_assembly_revA.step",
+      "bytes": 629691,
+      "sha256": "bb58af749cf48677a3a1607a2f52286a76f745ecf06a84a3540209d64586b525"
+    },
+    {
+      "path": "coldwall_closeup.png",
+      "bytes": 63036,
+      "sha256": "c72cf1163e9c3e1a82830f2cfbb78a04a5ce8cf07db0156874bd94bcef17112f"
+    },
+    {
+      "path": "coldwall_overview.png",
+      "bytes": 198819,
+      "sha256": "3477b3e39d0360e3d5f8c4c9219bf7ff78a6a1b61a2be68ca55a8fd9302a5e71"
+    },
+    {
+      "path": "coldwall_section.png",
+      "bytes": 90799,
+      "sha256": "02164d2f5269d92b834e79fdac8031ff2475aabfe6a143961f0ce189dc4f6787"
+    },
+    {
+      "path": "growth_sim.gif",
+      "bytes": 1551765,
+      "sha256": "2993116b44a8d13a0dddd23fcd500bb9a220c4b7770647bf9aa1e2829da34633"
+    },
+    {
+      "path": "growth_sim.mp4",
+      "bytes": 1724629,
+      "sha256": "5755f2664cff56e0f0de2d8747640f15ef2a96396edeea2a14537cc037dfd38c"
+    },
+    {
+      "path": "growth_sim_last.png",
+      "bytes": 241862,
+      "sha256": "8d438165a021ecc17c8898f670d9c9e6f071f1fc30ddd4a4c7f7b5670333b456"
+    },
+    {
+      "path": "report.md",
+      "bytes": 5256,
+      "sha256": "a6955864f39c098ca6c773f83b735ab3910da3687cee15050ca13bdb63622e8d"
+    },
+    {
+      "path": "tube_assembly_revA.step",
+      "bytes": 297491,
+      "sha256": "1f670efa637b4c518557bcc8a274af15ee37395279f1e7385187a4ae983fb3b7"
+    },
+    {
+      "path": "tube_overview.png",
+      "bytes": 236601,
+      "sha256": "8630e356c8a145ae620d1dde181c09ee10f64ee710d9d7fb6d8aa0910d0157fe"
+    },
+    {
+      "path": "tube_section.png",
+      "bytes": 79210,
+      "sha256": "49356d016637c12ca4e69d8b1fe7a8b9c83f9fbef05e987d1be9bd3072a85d88"
+    }
+  ]
+}
