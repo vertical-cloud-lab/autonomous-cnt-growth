@@ -11,6 +11,13 @@ internal Kuali routing deadline comes earlier; see the debrief's [`actions.md`](
 Start from [`meetings/2026-12-08-davis-jensen-debrief/corrected.md`](meetings/2026-12-08-davis-jensen-debrief/corrected.md):
 it is the founding discussion, with every uncertain word flagged.
 
+**National priorities.** The FY2028 R&D priorities memo (OSTP/OMB M-26-16, in
+[`reference/policy/`](reference/policy/README.md)) is linked from NSF's MRI page. Its "Integration of AI
+with Scientific Instrumentation" and mid-scale instrumentation passages describe this instrument almost
+exactly (robotics, automated labs, closed-loop AI experiments, open interfaces and standard data
+formats). Tie the science case, design choices and proposal text to the memo's sections where they
+genuinely fit, quote it accurately with page numbers, and don't stretch it.
+
 ## Project ground rules
 
 - **The design protocol is the LPBF one.** Follow the approach Sterling used for the laser powder bed
