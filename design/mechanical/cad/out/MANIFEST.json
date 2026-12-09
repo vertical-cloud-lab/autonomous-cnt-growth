@@ -1,9 +1,10 @@
 {
-  "generated_utc": "2026-12-09T08:38:35Z",
-  "git_commit": "0c2053add353088e1970d261c81f133db345935b",
-  "git_dirty": true,
+  "generated_utc": "2026-12-09T08:38:43Z",
+  "git_commit": "2348c4224e20d977b036b0bfeeeea3247b412548",
+  "git_dirty": false,
   "sources": [
-    "design/mechanical/cad"
+    "design/mechanical/cad/model.py",
+    "design/mechanical/cad/render.py"
   ],
   "command": "xvfb-run -a -s \"-screen 0 1920x1080x24\" /tmp/cadvenv/bin/python design/mechanical/cad/model.py --out design/mechanical/cad/out --render",
   "python": "3.12.16",
