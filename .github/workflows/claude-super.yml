@@ -61,6 +61,9 @@ jobs:
       # its own, and a 3-character secret would be masked everywhere in logs.
       CUBXL_PI_HOSTNAME: ${{ vars.CUBXL_PI_HOSTNAME }}
       CUBXL_PI_USERNAME: ${{ vars.CUBXL_PI_USERNAME }}
+      # BYU Vertical Cloud Lab YouTube channel, upload + read ONLY (cannot
+      # edit, unlist or delete). Same token as byu-vcl and DAL. See CLAUDE.md.
+      YOUTUBE_UPLOAD_TOKEN_PICKLE_B64: ${{ secrets.YOUTUBE_UPLOAD_TOKEN_PICKLE_B64 }}
       # Allow long-blocking foreground commands (e.g., Edison polling)
       BASH_DEFAULT_TIMEOUT_MS: "900000" # 15 min default per Bash call
       BASH_MAX_TIMEOUT_MS: "3600000" # 60 min ceiling per Bash call
