@@ -66,7 +66,7 @@ class Params:
     cup_len: float = 34.0        # agent-proposed
     cup_bottom_x: float = -14.0  # agent-proposed: cup bottom just upstream of the hot-zone center
     pushrod_d: float = 6.0       # fused quartz rod (BOM M24)
-    cell_d: float = 19.0         # envelope, unconfirmed: miniature 10 N load cell (BOM M03)
+    cell_d: float = 19.0         # envelope, unconfirmed: miniature 1 N load cell (BOM M02, DEC-512)
     cell_len: float = 25.0       # envelope, unconfirmed
     spider_x: float = 400.0      # agent-proposed: sheath mount inside the cold end
     shield_x: float = 300.0      # agent-proposed: radiation shield between hot zone and load cell
@@ -211,7 +211,7 @@ def build(p: Params, config: str = "retracted", fault: str | None = None) -> dic
     parts["probe_shaft"] = part(cyl_x(p.shaft_d / 2, x_cell1 + dx, carriage_x0 + dx), "stainless 304",
                                 "#8c99a6", "M20", "insitu", moves="probe")
     parts["probe_load_cell"] = part(cyl_x(p.cell_d / 2, x_spider + 15 + dx, x_cell1 + dx), None,
-                                    "#3c78d8", "M03", "insitu", moves="probe")
+                                    "#3c78d8", "M02", "insitu", moves="probe")
     floor = p.cup_bottom_x + 4.0                   # inner face of the cup bottom
     forest_top = floor + 4.0 + p.substrate_t + p.forest_h
     tip_x0 = forest_top + p.tip_gap + dx

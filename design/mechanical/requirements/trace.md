@@ -36,11 +36,12 @@
 
 | Serves | Lines | Low (USD) | High (USD) | Unpriced lines |
 |---|---|---|---|---|
-| SQ-53 | 13 | 5,535 | 5,535 | 0 |
+| SQ-53 | 14 | 6,280 | 6,280 | 0 |
 | enabling: safety | 3 | 210 | 460 | 0 |
-| shared: SQ-51 + SQ-52 | 8 | 2,988 | 4,908 | 2 |
-| shared: SQ-51 + SQ-52 + SQ-53 | 8 | 5,721 | 8,371 | 0 |
+| shared: SQ-51 + SQ-52 | 9 | 2,998 | 4,968 | 2 |
+| shared: SQ-51 + SQ-52 + SQ-53 | 7 | 4,231 | 6,881 | 0 |
+| shared: SQ-51 + SQ-52 + SQ-53 + SQ-54 + SQ-55 | 1 | 1,490 | 1,490 | 0 |
 | shared: SQ-51 + SQ-52 + SQ-54 + SQ-55 | 1 | 60 | 200 | 0 |
 | shared: SQ-52 + SQ-53 | 4 | 75 | 220 | 0 |
-| shared: SQ-53 + SQ-54 + SQ-55 | 3 | 3,236 | 3,236 | 0 |
+| shared: SQ-53 + SQ-54 + SQ-55 | 2 | 2,491 | 2,491 | 0 |
 | shared: SQ-54 + SQ-55 | 6 | 738 | 4,645 | 0 |

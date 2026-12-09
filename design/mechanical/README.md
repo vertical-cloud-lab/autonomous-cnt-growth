@@ -1,7 +1,7 @@
 # Mechanical testing module
 
-**Status (2026-12-09, round 2):** concept modeled and self-checked: 16 model checks pass, and three
-planted faults fail as they should. The BOM is priced at **$18,564 to $27,576** across 46 lines,
+**Status (2026-12-09, round 3):** concept modeled and self-checked: 16 model checks pass, and three
+planted faults fail as they should. The BOM is priced at **$18,574 to $27,636** across 47 lines,
 with 20 prices read from vendor pages and the rest estimated. Three proof-of-concept plans are
 written; none has been run. Nothing here has been accepted by Rob or Sterling yet: every science
 question, number and decision is `agent-proposed`.
@@ -23,8 +23,9 @@ render, not a photo, and the design is preliminary, so the video is
 | 0 | 2026-12-09 | Sizing estimates ([`calc/sizing.py`](calc/sizing.py)), five candidate questions, 13 requirements, 18 risks | trace check: 0 errors |
 | 1 | 2026-12-09 | CAD of both stations (50 parts), renders and animation | 16 model checks pass; each of 3 planted faults fails its check |
 | 2 | 2026-12-09 | Vendor lookups moved the probe to KF40 and limited it to near-atmospheric growth. Also added: commercial survey, POC plans, BOM, design-for-X review, specimen prep, literature review (61 DOIs), decision log, outreach drafts | model checks, BOM check and trace check all pass |
+| 3 | 2026-12-09 | Literature values put into the sizing inputs (softest forests now 5 kPa at buckling onset); in-situ cell changed to 1 N with an overload cartridge so REQ-501 is met on paper (DEC-512) | all checks pass |
 
-Work log: [`worklog.md`](worklog.md). Decisions: [`decisions.csv`](decisions.csv) (DEC-501 to DEC-511).
+Work log: [`worklog.md`](worklog.md). Decisions: [`decisions.csv`](decisions.csv) (DEC-501 to DEC-512).
 
 ## 2. Short answers
 
@@ -73,13 +74,15 @@ Work log: [`worklog.md`](worklog.md). Decisions: [`decisions.csv`](decisions.csv
      of foil thickness.
 
    POC-503 tests this on the bench before anything is built for it.
-7. **Infiltrated versus un-infiltrated.** At 10 % strain, a 0.1 to 2 mm punch on an un-infiltrated
-   forest needs 0.4 mN to 16 N, so both load cells (1 N and 10 N) are needed. A long-infiltrated
-   forest needs the 10 N cell and the small punches. The literature spans 20 MPa to 20 GPa for BYU
+7. **Infiltrated versus un-infiltrated.** At buckling onset (5 kPa to 5 MPa, from the literature's
+   moduli and onset strains), a 0.1 to 2 mm punch on an un-infiltrated forest needs 0.04 mN to 16 N.
+   So the softest forests need punches of 0.5 mm or more to reach 20 times the 1 N cell's noise, and
+   the stiffest need the 10 N cell. A long-infiltrated forest needs the 10 N cell and 0.1 to 0.25 mm
+   punches ([`calc/out/flat_punch_forces.png`](calc/out/flat_punch_forces.png)). The literature spans 20 MPa to 20 GPa for BYU
    carbon-infiltrated forests, so the frame must stay stiff across about 100 N/m to 2 MN/m of
    contact stiffness. Infiltration also changes the substrate: the process carburizes 316L.
 8. **Cost.** Parts cost $18.6k to $27.6k. Of that, $11.4k to $11.7k is the at-line station, which
-   is the part a commercial indenter would replace, and $4.8k to $10.9k is the in-situ probe. A
+   is the part a commercial indenter would replace, and $4.8k to $11.0k is the in-situ probe. A
    commercial nanoindenter alone costs $185k to $455k.
 9. **Before building**, three proof-of-concept tests ([`poc/`](poc/README.md)):
    - POC-501 indents forests Rob's group already grows, on a borrowed or rented indenter.
@@ -146,9 +149,10 @@ Two stations (DEC-502), modeled in [`cad/model.py`](cad/model.py):
 cap.
 - **Actuation.** A Thorlabs DRV225 actuator outside the gas pushes the shaft of an Accu-Glass
   PHTL-K40-1 bellows feedthrough.
-- **Load cell.** A 10 N load cell sits inside the gas envelope at the cold end, 190 mm beyond the
-  furnace. Because it is inside the bellows, the bellows' spring and pressure loads stay out of the
-  measurement.
+- **Load cell.** A 1 N load cell sits inside the gas envelope at the cold end, 190 mm beyond the
+  furnace. Because the cell is inside the bellows, the bellows' spring and pressure loads stay out of
+  the measurement. A spring cartridge preloaded to about 1.2 N protects the cell from the actuator
+  (DEC-512).
 - **Pushrod and drift compensation.** A fused-quartz pushrod runs inside a fused-quartz reference
   sheath. The sheath carries the sample cup, so the punch is read relative to the substrate, as in
   a dilatometer. That cancels most of the rod's thermal growth. Dee et al. measured 0.08 um/s drift
@@ -195,7 +199,7 @@ analysis and a person's review before any gas is turned on:
 
 | Requirement | Met by | Verified by | Status |
 |---|---|---|---|
-| REQ-501 in-situ force 0.1 mN to 1 N, 0.05 mN resolution, at temperature in the growth gas | 10 N cell in the gas envelope at the cold end, quartz pushrod | POC-502 | **not met on paper:** the 10 N cell's estimated noise is about 0.5 mN (calc/sizing.py). Options: the 1 N cell in situ with a mechanical overload stop, or relax the resolution |
+| REQ-501 in-situ force 0.1 mN to 1 N, 0.05 mN resolution, at temperature in the growth gas | 1 N cell in the gas envelope at the cold end with an overload cartridge (DEC-512), quartz pushrod | POC-502 | met on paper (noise about 0.05 mN, sizing estimate); the cartridge is not modeled yet |
 | REQ-502 in-situ stroke of 5 mm or more, 0.1 um steps, position to 1 um | DRV225 (25 mm, 2.4 nm microstep) and PHTL-K40-1 (25.4 mm) | CAD check (stroke); POC-502 | modeled |
 | REQ-503 drift under 1 um/min | quartz reference sheath (differential) | POC-502 | open |
 | REQ-504 interchangeable tips; 4 spots per substrate in situ | carbide (at-line) and alumina (in situ) tips | inspection | in-situ multi-spot not yet modeled (needs a lateral move) |
@@ -241,13 +245,13 @@ and reports 0 errors.
 | Subsystem | Low (USD) | High (USD) |
 |---|---|---|
 | at-line station | 11,449 | 11,671 |
-| in-situ probe | 4,795 | 10,935 |
+| in-situ probe | 4,805 | 10,995 |
 | shared (DAQ, calibration, shop time) | 2,290 | 4,850 |
 | specimens | 30 | 120 |
-| **Total** | **18,564** | **27,576** |
+| **Total** | **18,574** | **27,636** |
 
-Price basis: 20 fetched from vendor pages, 23 estimates (mostly McMaster-Carr lines, whose prices
-the runner cannot read), 1 search snippet, and 2 unpriced (M32, M92). Vendors: McMaster-Carr 16
+Price basis: 20 fetched from vendor pages, 24 estimates (mostly McMaster-Carr lines, whose prices
+the runner cannot read), 1 search snippet, and 2 unpriced (M32, M92). Vendors: McMaster-Carr 17
 lines, Thorlabs 14, DigiKey 2. The exceptions, with reasons in DEC-509: Transducer Techniques,
 Accu-Glass, Edmund Optics, Omega and a glassblower.
 
@@ -268,7 +272,7 @@ Change log:
 | probe_feedthrough | M23 | Accu-Glass 9D-K40 (100201) |
 | probe_kf_tee | M27 | McMaster-Carr 4518K22 |
 | probe_stage | M21 | Thorlabs DRV225 |
-| probe_load_cell | M03 | Transducer Techniques GSO-1K |
+| probe_load_cell | M02 | Transducer Techniques GSO-100 (1 N), with the M42 overload cartridge |
 | probe_pushrod | M24 | McMaster-Carr 1357T137 fused quartz rod |
 | probe_sheath | M30 | custom glasswork (14/10 mm tube and cup) |
 | atline_z_stage, atline_carriage | M01 | Thorlabs MTS25/M-Z8 |
@@ -338,6 +342,6 @@ python3 .claude/skills/provenance/scripts/manifest.py check design/mechanical/ca
 | [`bom.csv`](bom.csv), [`bom-summary.md`](bom-summary.md) | Bill of materials and its check |
 | [`dfx-review.md`](dfx-review.md) | Design-for-X review |
 | [`specimen-prep.md`](specimen-prep.md) | Specimen preparation and what the growth module needs to provide |
-| [`decisions.csv`](decisions.csv) | DEC-501 to DEC-511 |
+| [`decisions.csv`](decisions.csv) | DEC-501 to DEC-512 |
 | [`vendor-questions.md`](vendor-questions.md), [`../../outreach/mechanical/`](../../outreach/mechanical/) | Questions and drafts for Sterling to send (nothing sent) |
 | [`worklog.md`](worklog.md) | Round summaries |

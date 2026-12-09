@@ -1,5 +1,27 @@
 # Work log: mechanical testing module
 
+## 2026-12-09, round 3 (issue 21, [run 48254349714](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48254349714))
+
+- **Changed:**
+  - **`calc/sizing.py`.** The input bases now cite `literature/review.md`, and two ranges were
+    widened to match it:
+    - buckling onset of un-infiltrated forests is now 5 kPa to 5 MPa (was 50 kPa to 5 MPa);
+    - infiltrated modulus is now 20 MPa to 20 GPa (was 1 to 20 GPa), after Roberts et al. 2026 and
+      the BYU theses.
+  - **In-situ load cell, 10 N to 1 N (DEC-512).** The probe now uses the 1 N cell with a preloaded
+    overload cartridge. In the BOM, M02 goes to qty 2, M03 to qty 1, and M42 is new. In the model,
+    the probe_load_cell part now points to M02.
+  - **README.** Short answer 7 said "at 10 % strain"; the sizing script computes force at buckling
+    onset, so the text was corrected.
+- **Found:**
+  - The softest forests (5 kPa) give only 0.04 mN under a 0.1 mm punch, so they need punches of
+    0.5 mm or more.
+  - Even a lightly infiltrated forest (20 MPa, 0.5 mm) more than doubles a 25 um foil's bending
+    stiffness, so the conclusion that infiltrated forests are easy to resolve holds.
+- **Checks:** 16 model checks pass. Trace check: 0 errors, 0 warnings. BOM check: 0 errors. BOM
+  total is now $18,574 to $27,636.
+- **Unsure:** the overload cartridge is not modeled, and its spring part number has not been read.
+
 ## 2026-12-09, rounds 1 and 2 (issue 21, [run 48254349714](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48254349714))
 
 - **Asked for:** task 5 of the issue 9 kickoff (issue 21). Covers Brian's indentation with custom tips,

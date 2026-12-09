@@ -28,7 +28,7 @@ hot zone or a gas line.
 
 | Sensor | Line of sight or path (checked in `cad/model.py`) | Reference |
 |---|---|---|
-| In-situ force (M03, cold end) | mechanical path: punch, quartz pushrod, load cell; checked: pushrod clears the sheath by 2.0 mm (limit 1.0) | calibration weights (M33) through the probe before installation; zero with the punch retracted at temperature |
+| In-situ force (M02 1 N cell with the M42 overload cartridge, cold end) | mechanical path: punch, quartz pushrod, load cell; checked: pushrod clears the sheath by 2.0 mm (limit 1.0) | calibration weights (M33) through the probe before installation; zero with the punch retracted at temperature |
 | In-situ position (stage encoder, DRV225) | quartz pushrod and quartz sheath share one cold mount, so their expansion cancels to first order (dilatometer principle) | touch-off on the cup's quartz reference; drift measured in POC-502 |
 | Tip temperature (M26) | thermocouple beside the cup | furnace controller's thermocouple |
 | Reed readout (M36) | through the furnace's view port and the quartz tube to the reed tip: **clear** | reference reed with no catalyst on the same clamp (REQ-508) |

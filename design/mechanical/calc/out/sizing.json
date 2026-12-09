@@ -17,21 +17,21 @@
         10.0,
         100.0
       ],
-      "basis": "un-infiltrated VACNT forest density range, kg/m3; agent estimate, check review"
+      "basis": "un-infiltrated VACNT forest density range, kg/m3; agent estimate (literature/review.md gives areal tube densities, 7e8 to 2e10 per cm2 [Dee2019], not mass densities)"
     },
     "forest_Einplane_Pa": {
       "value": [
         10000.0,
         10000000.0
       ],
-      "basis": "in-plane (bending-direction) modulus of an un-infiltrated forest; agent estimate, unknown"
+      "basis": "in-plane (bending-direction) modulus of an un-infiltrated forest; agent estimate: no measurement found (literature/review.md, short answer 9)"
     },
     "infiltrated_E_Pa": {
       "value": [
-        1000000000.0,
+        20000000.0,
         20000000000.0
       ],
-      "basis": "modulus of a carbon-infiltrated forest; agent estimate, check review"
+      "basis": "modulus of a carbon-infiltrated forest: 19.6 to 168 MPa after 0 to 30 s at 900 C [Roberts2026] up to 4.1 to 20.4 GPa after long infiltration (BYU theses), literature/review.md section 4"
     },
     "infiltrated_rho": {
       "value": [
@@ -42,17 +42,17 @@
     },
     "buckle_stress_uninf_Pa": {
       "value": [
-        50000.0,
+        5000.0,
         5000000.0
       ],
-      "basis": "buckling onset stress, un-infiltrated forests; agent estimate, check review"
+      "basis": "buckling onset stress, un-infiltrated forests: E 0.25 to 47 MPa [Tong2008; Kaiser2021] times onset strain 2 to 5 % [Maschmann2011sem; Maschmann2012dic] gives 5 kPa to 2.4 MPa (our arithmetic); upper end kept at 5 MPa to size the 10 N cell"
     },
     "strength_inf_Pa": {
       "value": [
         10000000.0,
         300000000.0
       ],
-      "basis": "compressive strength, infiltrated forests; agent estimate, check review"
+      "basis": "compressive strength, infiltrated forests; agent estimate; best BYU CI-CNT strength 289.8 MPa (Sypherd thesis, literature/review.md section 4)"
     },
     "load_cell_1N_noise_N": {
       "value": 5e-05,
@@ -67,7 +67,7 @@
     {
       "punch_mm": 0.1,
       "uninfiltrated_force_N": [
-        0.0003926990816987241,
+        3.9269908169872414e-05,
         0.039269908169872414
       ],
       "infiltrated_force_N": [
@@ -78,7 +78,7 @@
     {
       "punch_mm": 0.25,
       "uninfiltrated_force_N": [
-        0.002454369260617026,
+        0.00024543692606170255,
         0.24543692606170256
       ],
       "infiltrated_force_N": [
@@ -89,7 +89,7 @@
     {
       "punch_mm": 0.5,
       "uninfiltrated_force_N": [
-        0.009817477042468103,
+        0.0009817477042468102,
         0.9817477042468102
       ],
       "infiltrated_force_N": [
@@ -100,7 +100,7 @@
     {
       "punch_mm": 1.0,
       "uninfiltrated_force_N": [
-        0.039269908169872414,
+        0.003926990816987241,
         3.926990816987241
       ],
       "infiltrated_force_N": [
@@ -111,7 +111,7 @@
     {
       "punch_mm": 2.0,
       "uninfiltrated_force_N": [
-        0.15707963267948966,
+        0.015707963267948963,
         15.707963267948964
       ],
       "infiltrated_force_N": [
@@ -139,8 +139,8 @@
       "foil_um": 25,
       "forest_mm": 0.1,
       "case": "inf_low",
-      "E_Pa": 1000000000.0,
-      "stiffness_increase": 1.8544488572104902
+      "E_Pa": 20000000.0,
+      "stiffness_increase": 0.03770732634114449
     },
     {
       "foil_um": 25,
@@ -160,8 +160,8 @@
       "foil_um": 25,
       "forest_mm": 0.5,
       "case": "inf_low",
-      "E_Pa": 1000000000.0,
-      "stiffness_increase": 165.6761293147487
+      "E_Pa": 20000000.0,
+      "stiffness_increase": 3.56531337237651
     },
     {
       "foil_um": 25,
@@ -181,8 +181,8 @@
       "foil_um": 25,
       "forest_mm": 2.0,
       "case": "inf_low",
-      "E_Pa": 1000000000.0,
-      "stiffness_increase": 8420.761828844734
+      "E_Pa": 20000000.0,
+      "stiffness_increase": 214.8904994435245
     },
     {
       "foil_um": 50,
@@ -202,8 +202,8 @@
       "foil_um": 50,
       "forest_mm": 0.1,
       "case": "inf_low",
-      "E_Pa": 1000000000.0,
-      "stiffness_increase": 0.31837385412514974
+      "E_Pa": 20000000.0,
+      "stiffness_increase": 0.006423710943958438
     },
     {
       "foil_um": 50,
@@ -223,8 +223,8 @@
       "foil_um": 50,
       "forest_mm": 0.5,
       "case": "inf_low",
-      "E_Pa": 1000000000.0,
-      "stiffness_increase": 23.06312054927386
+      "E_Pa": 20000000.0,
+      "stiffness_increase": 0.47940334052070965
     },
     {
       "foil_um": 50,
@@ -244,8 +244,8 @@
       "foil_um": 50,
       "forest_mm": 2.0,
       "case": "inf_low",
-      "E_Pa": 1000000000.0,
-      "stiffness_increase": 1197.357290577954
+      "E_Pa": 20000000.0,
+      "stiffness_increase": 27.449461813631927
     }
   ],
   "bare_foil_3pt_stiffness_N_per_m_25um_5mm_15mm": 17.870370370370377,
