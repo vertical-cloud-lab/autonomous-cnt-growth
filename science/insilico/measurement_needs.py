@@ -19,8 +19,9 @@ Height curves are identical, so height alone cannot tell A from B (that is the a
 answer, checked below); height plus mass recovers rho_new slice by slice.
 
 Inputs (sources in INPUTS); every number marked agent-proposed is a first guess for a person to set.
-Outputs: output.json next to this file (deciding numbers, input hash, versions, run time) and
-density_from_height_and_mass.png (labeled "Simulation").
+Outputs, in out/ next to this file: output.json (deciding numbers, input hash, versions, run time)
+and density_from_height_and_mass.png (labeled "Simulation"), with a MANIFEST.json from the
+provenance skill's manifest.py.
 
     python science/insilico/measurement_needs.py
 """
@@ -36,6 +37,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+OUT = HERE / "out"
 
 INPUTS = {
     "beta_um_per_s": {"value": 1.0, "source": "agent-proposed, inside the 0.1 to 10 um/s range of the papers in science/bibliography.md (kinetics)"},
@@ -182,7 +184,8 @@ def main() -> int:
     out["input_sha256"] = hashlib.sha256(blob).hexdigest()
     out["versions"] = {"python": platform.python_version(), "numpy": np.__version__}
     out["run_s"] = round(time.time() - t0, 1)
-    (HERE / "output.json").write_text(json.dumps(out, indent=2) + "\n")
+    OUT.mkdir(exist_ok=True)
+    (OUT / "output.json").write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps({k: out[k] for k in ("checks", "hand_calculations", "monte_carlo_scenario_B")}, indent=2))
     return 0 if checks["pass"] else 1
 
@@ -224,7 +227,8 @@ def make_figure(tf, t, h_clean, area, sig, rng):
         a.set_axisbelow(True)
     fig.suptitle("Simulation (not measured): height alone cannot tell scenario A from B; height plus mass can",
                  color=c["ink"], fontsize=11)
-    fig.savefig(HERE / "density_from_height_and_mass.png", dpi=150)
+    OUT.mkdir(exist_ok=True)
+    fig.savefig(OUT / "density_from_height_and_mass.png", dpi=150)
 
 
 if __name__ == "__main__":

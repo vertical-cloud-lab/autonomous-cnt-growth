@@ -8,10 +8,10 @@
 - **Decision it informs:** the `measurements` entries of those questions (height and mass noise, sampling
   rate, sample area). The in-situ characterization task (issue 20) chooses how to measure.
 - **Run:** `python science/insilico/measurement_needs.py` (about 1 s; numpy, matplotlib). Writes
-  [`output.json`](output.json) (deciding numbers, inputs with sources, input hash, versions) and
-  [`density_from_height_and_mass.png`](density_from_height_and_mass.png).
+  [`out/output.json`](out/output.json) (deciding numbers, inputs with sources, input hash, versions) and
+  [`out/density_from_height_and_mass.png`](out/density_from_height_and_mass.png).
 
-![Simulation: two scenarios with identical height curves](density_from_height_and_mass.png)
+![Simulation: two scenarios with identical height curves](out/density_from_height_and_mass.png)
 
 ## Answer
 
