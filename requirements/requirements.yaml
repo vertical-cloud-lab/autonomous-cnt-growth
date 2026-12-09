@@ -1,0 +1,167 @@
+# requirements/requirements.yaml: what the instrument must do or be, measurably (REQ-nnn).
+# Format and rules: .claude/skills/requirements-and-risks/SKILL.md. Check with trace_check.py.
+#
+# REQ-101 to REQ-107 come from the FY 2028 R&D priorities memo (OSTP/OMB M-26-16) and NSF 27-500,
+# through proposal/national-priorities.md (issue 11). They use the 1xx block so that requirements
+# written on parallel branches (the issue 9 children) can start at REQ-001 without colliding.
+# None traces to a science question yet: there are no accepted questions (questions.yaml). When
+# Rob accepts them, re-trace REQ-104 (and any other that a question needs) to the SQ ids.
+# Every number below is agent-proposed. Rob and Sterling set the numbers.
+
+- id: REQ-101
+  statement: >-
+    Command and read every device in the instrument (heaters, mass flow controllers, valves,
+    pressure and temperature sensors, in-situ sensors, the mechanical tester, the robot arm and its
+    mobile base) through a documented interface that the project's own open-source control code
+    calls directly. No command or measurement may be reachable only through a vendor's graphical
+    program.
+  pass_fail: true
+  traces_to: []
+  enabling: operation
+  subsystem: control
+  source: >-
+    M-26-16, p. 6: "drive the redesign of these instruments with open interfaces, standardized data
+    formats, and cross-vendor interoperability"; wording agent-proposed. Rob and Sterling decide any
+    exception (for example a nanoindenter whose maker offers no interface), recorded as a DEC row.
+  standard: null
+  verification: test
+  verified_by: "TP-101 (planned): every driver run against its simulated device in CI, and against the real device at commissioning (instrument-control skill)"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-102
+  statement: >-
+    Write each run's full record (recipe and operating-envelope version, set points, every sensor
+    trace on one time base, in-situ and mechanical-test data, images, every operator and agent
+    action, software versions and the outcome, including aborted and failed runs) in open,
+    documented file formats, using a community standard format where one exists for that kind of
+    data and a published schema otherwise, each quantity with its unit and, where calibrated, its
+    uncertainty, readable without vendor software within 24 h of the run ending. Public release
+    follows the Data Management and Sharing Plan.
+  traces_to: []
+  enabling: operation
+  subsystem: data
+  source: >-
+    M-26-16, p. 6: "open interfaces, standardized data formats, and cross-vendor interoperability"
+    and "experimental records, negative results, and operational data from laboratory procedures";
+    NSF Gold Standard Science tenets (reference/policy/2026-12-09-nsf-gold-standard-science-page.md).
+    The 24 h limit is agent-proposed.
+  standard: null
+  verification: test
+  verified_by: "TP-102 (planned): open a simulated run's record, and later a real one, with a generic reader and check it against the schema"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-103
+  statement: >-
+    Replace any one commodity device (for example a mass flow controller, temperature controller,
+    pressure gauge or camera) with an equivalent from another maker by changing only that device's
+    driver and configuration, with no change to the recipe format, the supervisor or the data
+    schema. For a major instrument (nanoindenter, spectrometer, robot), a change of maker needs only
+    a new driver and an extension of the schema, with no change to the supervisor.
+  pass_fail: true
+  traces_to: []
+  enabling: operation
+  subsystem: control
+  source: >-
+    M-26-16, p. 6: "cross-vendor interoperability, making it easier for researchers to connect
+    instruments and use the software tools best suited to their work"; wording agent-proposed.
+  standard: null
+  verification: test
+  verified_by: "TP-103 (planned): swap one simulated device for a second maker's simulated device; on hardware if two makers' parts are on hand"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-104
+  statement: >-
+    Run campaigns in a closed loop with no person in it, inside an operating envelope a person
+    approved: the agent proposes the next experiment with the hypothesis or expected result it
+    tests, the instrument runs it, the agent interprets the measurements against that expectation
+    and proposes the next one. At least 10 consecutive iterations per campaign; commands that act on
+    a growing forest issued within 10 s of the measurement that prompts them; every decision logged
+    with its inputs and stated reason. Hardware interlocks act regardless of the agent. Assumes
+    substrates are loaded by the robot or from a preloaded magazine; otherwise a campaign is limited
+    to the substrates loaded.
+  traces_to: []
+  enabling: operation
+  subsystem: autonomy
+  source: >-
+    M-26-16, p. 6: "robotics, automated laboratories" (the same sentence's closed-loop wording is
+    about user facilities and large-scale experiments, so it is not cited as describing this
+    instrument); M-26-16, p. 5: "thoughtfully integrate AI into scientific workflows" with "clear
+    justification for why the problem requires AI-specific methods". Both numbers are
+    agent-proposed: set the 10 s from the growth and termination time scales once the science
+    questions are accepted.
+  standard: null
+  verification: test
+  verified_by: "TP-104 (planned): a 10-iteration campaign on simulated devices with a growth-kinetics model (simulation skill), then on hardware"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-105
+  statement: >-
+    Accept and run experiments from users outside the PIs' groups, including users outside BYU,
+    through a documented route: a recipe file checked automatically against the operating envelope,
+    then queued. Hold at least 25 % of scheduled instrument time for those users, with the
+    allocation policy, expected usage and downtime stated in the Instrument Management Plan.
+  traces_to: []
+  enabling: proposal
+  subsystem: operations
+  source: >-
+    NSF 27-500 (multi-user instrument; user base, allocation, expected usage and downtime in the
+    Instrument Management Plan); M-26-16, p. 7: "achieve the greatest utilization by a broad
+    community of researchers, including the private sector and other non-Federal researchers".
+    The 25 % share is agent-proposed.
+  standard: null
+  verification: review
+  verified_by: "Instrument Management Plan review (mock-reviewer, facility-manager persona); TP-105 (planned): an outside user's recipe submitted, checked and run on simulated devices"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-106
+  statement: >-
+    For each device and instrument the control code commands (controllers, sensors, cameras,
+    spectrometers, the mechanical tester, the robot and its base), record the country of
+    manufacture when the maker or vendor states it, and "unknown" otherwise. Where two of them meet
+    the same requirements and differ by less than 10 % in price and 4 weeks in lead time, choose the
+    one made in the United States and record why. Fasteners, stock and consumables are exempt.
+  traces_to: []
+  enabling: proposal
+  subsystem: bom
+  source: >-
+    M-26-16, p. 6: "build domestic supply chains for AI-ready scientific instrumentation" (a
+    direction to agencies about their purchasing power; here only a sourcing preference for the
+    AI-ready parts, bom-and-sourcing skill). Both thresholds are agent-proposed.
+  standard: null
+  verification: inspection
+  verified_by: "bom_check.py origin summary and the BOM review before quotes"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-107
+  statement: >-
+    At each release, publish the instrument's design (CAD source and exports, BOM, assembly
+    instructions), control software, device drivers, simulated devices and data schema, under
+    licenses that let another lab build, connect and modify them.
+  pass_fail: true
+  traces_to: []
+  enabling: proposal
+  subsystem: release
+  source: >-
+    NSF 27-500 (development proposals describe "knowledge transfer and dissemination of the
+    instrument design upon completion"); M-26-16, p. 5: "pre-competitive research outputs and
+    enabling platform technologies"; M-26-16, p. 13: "publication of foundational discoveries as
+    public goods while licensing specific process innovations". Which licenses, and anything held
+    back for BYU's technology transfer office, is for Rob, Sterling and BYU to decide.
+  standard: null
+  verification: inspection
+  verified_by: "release checklist (provenance skill)"
+  result: null
+  result_note: null
+  evidence: null

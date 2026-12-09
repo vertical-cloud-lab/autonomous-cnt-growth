@@ -1,0 +1,9 @@
+# requirements/questions.yaml: the science questions the instrument exists to answer (SQ-nn).
+# Format and rules: .claude/skills/requirements-and-risks/templates/questions.yaml.
+#
+# Empty on purpose. The questions come from Rob and the collaborators; the science-case child of
+# issue 9 proposes candidates, and each is accepted only in a named person's own words. Before
+# writing one, read proposal/national-priorities.md: the memo (OSTP/OMB M-26-16, p. 5) asks for AI
+# with "clear justification for why the problem requires AI-specific methods", so each question's
+# only_this_instrument should also say why the decisions have to be made by a closed loop.
+[]

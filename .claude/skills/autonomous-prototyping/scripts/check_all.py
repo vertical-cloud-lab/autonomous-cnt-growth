@@ -8,6 +8,7 @@ Finds what exists and runs the matching check:
   design/<subsystem>/cad/model.py -> the model's own checks (interference, clearance, line of sight)
   build/<subsystem>/steps.json    -> assembly-instructions   check_assembly.py (replayed on the model)
   **/MANIFEST.json                -> provenance              manifest.py check
+  proposal/, requirements/        -> proposal-consistency-check  check_memo_quotes.py (memo quotes, overreach)
 
 CAD checks need the CadQuery environment (cad-and-visualization skill); without it they are
 reported as skipped, never as passed. Outputs of the model checks go to a temporary folder, so
@@ -86,6 +87,11 @@ def main() -> int:
         folder = manifest.parent.relative_to(root)
         run(f"manifest: {folder}", [py, str(SKILLS / "provenance/scripts/manifest.py"), "check", str(folder)],
             root, results, a.tail)
+
+    memo = root / "reference/policy/2026-07-21-m-26-16-fy2028-rd-priorities.txt"
+    if memo.exists() and any((root / d).is_dir() for d in ("proposal", "requirements")):
+        run("memo quotes (M-26-16) and overreach",
+            [py, str(SKILLS / "proposal-consistency-check/scripts/check_memo_quotes.py")], root, results, a.tail)
 
     print("\n| Check | Result | Seconds |\n|---|---|---|")
     for label, status, secs in results:
