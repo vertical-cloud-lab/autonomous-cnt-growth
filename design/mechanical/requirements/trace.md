@@ -1,6 +1,6 @@
 # Trace summary
 
-5 science questions, 13 requirements; 0 errors, 5 warnings.
+5 science questions, 13 requirements; 0 errors, 0 warnings.
 
 | Question | Status | Requirements | Verified |
 |---|---|---|---|
@@ -31,3 +31,16 @@
 - RISK-501 (level II): Hydrogen or ethylene leaks out through the in-situ probe's bellows, flange seal or electrical feedthrough
 - RISK-502 (level II): Air enters the hot tube through a failed probe bellows while hydrogen flows
 - RISK-503 (level II): A spark or hot surface in the probe's load cell or wiring inside the gas envelope ignites a flammable mixture during a purge transition
+
+## BOM cost by science question
+
+| Serves | Lines | Low (USD) | High (USD) | Unpriced lines |
+|---|---|---|---|---|
+| SQ-53 | 13 | 5,535 | 5,535 | 0 |
+| enabling: safety | 3 | 210 | 460 | 0 |
+| shared: SQ-51 + SQ-52 | 8 | 2,988 | 4,908 | 2 |
+| shared: SQ-51 + SQ-52 + SQ-53 | 8 | 5,721 | 8,371 | 0 |
+| shared: SQ-51 + SQ-52 + SQ-54 + SQ-55 | 1 | 60 | 200 | 0 |
+| shared: SQ-52 + SQ-53 | 4 | 75 | 220 | 0 |
+| shared: SQ-53 + SQ-54 + SQ-55 | 3 | 3,236 | 3,236 | 0 |
+| shared: SQ-54 + SQ-55 | 6 | 738 | 4,645 | 0 |

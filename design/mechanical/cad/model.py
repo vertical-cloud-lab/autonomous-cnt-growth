@@ -46,12 +46,18 @@ class Params:
     cap_od: float = 80.0         # placeholder end cap
     cap_len: float = 35.0        # placeholder
     cap_recess: float = 17.0     # placeholder
-    cap_bore: float = 26.0       # KF25 bore (ISO 2861 KF25: 26 mm bore, 40 mm flange OD)
-    kf_od: float = 40.0          # ISO 2861 KF25 flange OD
+    cap_bore: float = 34.8       # KF40 on 1 1/2 in tube (0.065 in wall): 34.8 mm bore; flange OD 55 mm
+    kf_od: float = 55.0          # ISO 2861 KF40 flange OD
+    tee_len: float = 80.0        # envelope, unconfirmed: KF40 tee length (BOM M27, McMaster 4518K22)
+    tee_od: float = 38.1         # McMaster 4518K22: 1 1/2 in tube OD (parts lookup 2026-12-09)
+    tee_branch: float = 45.0     # envelope, unconfirmed: axis to side flange face
     # In-situ probe (this module).
-    bellows_len: float = 60.0    # envelope, unconfirmed: replace with the chosen feedthrough's drawing (BOM M20)
-    bellows_od: float = 34.0     # envelope, unconfirmed
-    stroke: float = 25.0         # agent-proposed stage travel; REQ-502 needs at least 5 mm
+    bellows_len: float = 60.0    # envelope, unconfirmed: Accu-Glass PHTL-K40-1 (BOM M20); replace with its drawing
+    bellows_od: float = 44.0     # envelope, unconfirmed
+    stroke: float = 25.4         # Accu-Glass PHTL-K40-1: 1 in travel; DRV225 has 25 mm; REQ-502 needs 5 mm
+    bellows_axial_max_N: float = 22.2   # Accu-Glass PHTL-K40-1: 5 lb axial load (parts lookup 2026-12-09)
+    min_reactor_kPa: float = 80.0       # agent-proposed: probe rated for near-atmospheric growth only
+    ambient_kPa: float = 86.0           # Provo, about 1400 m (typical barometric pressure)
     shaft_d: float = 6.0         # envelope, unconfirmed
     sheath_od: float = 14.0      # agent-proposed fused quartz tube 14/10 mm (reference sheath)
     sheath_id: float = 10.0      # agent-proposed
@@ -165,15 +171,30 @@ def build(p: Params, config: str = "retracted", fault: str | None = None) -> dic
     x_cap_out = x_in + p.cap_len
 
     # ---- in-situ probe: outside the gas envelope ----
-    kf = tube_x(p.kf_od / 2, p.cap_bore / 2, x_cap_out, x_cap_out + 10)
-    bel = tube_x(p.bellows_od / 2, p.shaft_d / 2 + 2, x_cap_out + 10, x_cap_out + 10 + p.bellows_len)
-    endp = tube_x(p.kf_od / 2, p.shaft_d / 2 + 0.5, x_cap_out + 10 + p.bellows_len,
-                  x_cap_out + 20 + p.bellows_len)
-    parts["probe_bellows"] = part(kf.union(bel).union(endp), "stainless 304", "#c9d1d8", "M20", "insitu")
-    x_bel_end = x_cap_out + 20 + p.bellows_len
+    # KF25 tee on the cap's axial port: straight through for the probe, side branch for the
+    # electrical feedthrough that carries the load cell and thermocouple wires out of the gas
+    tee_len = p.tee_len
+    tee = tube_x(p.kf_od / 2, p.cap_bore / 2, x_cap_out, x_cap_out + 6)
+    tee = tee.union(tube_x(p.tee_od / 2, p.cap_bore / 2, x_cap_out + 6, x_cap_out + tee_len - 6))
+    tee = tee.union(tube_x(p.kf_od / 2, p.cap_bore / 2, x_cap_out + tee_len - 6, x_cap_out + tee_len))
+    xb = x_cap_out + tee_len / 2
+    branch = cyl_y(p.tee_od / 2, -p.tee_branch, 0, xb, 0).union(
+        cyl_y(p.kf_od / 2, -p.tee_branch, -p.tee_branch + 6, xb, 0))
+    branch = branch.cut(cyl_y(p.cap_bore / 2, -p.tee_branch - 1, 0, xb, 0))
+    tee = tee.union(branch).cut(cyl_x(p.cap_bore / 2, x_cap_out - 1, x_cap_out + tee_len + 1))
+    parts["probe_kf_tee"] = part(tee, "stainless 304", "#b8c4ce", "M27", "insitu")
+    ft = cyl_y(p.kf_od / 2, -p.tee_branch - 10, -p.tee_branch, xb, 0).union(
+        box(xb - 16, xb + 16, -p.tee_branch - 30, -p.tee_branch - 10, -8, 8))
+    parts["probe_feedthrough"] = part(ft, "stainless 304", "#7f8c8d", "M23", "insitu")
+    x0b = x_cap_out + tee_len
+    kf = tube_x(p.kf_od / 2, p.cap_bore / 2, x0b, x0b + 10)
+    bel = tube_x(p.bellows_od / 2, p.shaft_d / 2 + 2, x0b + 10, x0b + 10 + p.bellows_len)
+    endp = tube_x(p.kf_od / 2, p.shaft_d / 2 + 0.5, x0b + 10 + p.bellows_len, x0b + 20 + p.bellows_len)
+    parts["probe_bellows"] = part(kf.union(bel).union(endp), "stainless 304", "#c9d1d8", "M20", "insitu")  # KF40
+    x_bel_end = x0b + 20 + p.bellows_len
     plate_z0 = -p.cap_od / 2 - 6
     plate = box(x_in + 5, x_bel_end + p.stroke + 150, -30, 30, plate_z0, plate_z0 + 6)
-    parts["probe_frame"] = part(plate, "aluminum 6061", "#d0d4d8", "M29", "insitu")
+    parts["probe_frame"] = part(plate, "aluminum 6061", "#d0d4d8", "M12", "insitu")
     st_x0 = x_bel_end + p.stroke + 10
     parts["probe_stage"] = part(box(st_x0, st_x0 + 140, -20, 20, plate_z0 + 6, plate_z0 + 36),
                                 None, "#2f3640", "M21", "insitu")
@@ -182,7 +203,7 @@ def build(p: Params, config: str = "retracted", fault: str | None = None) -> dic
     carriage_x0 = st_x0 - 12
     mov = []
     parts["probe_pusher"] = part(box(carriage_x0 + dx, carriage_x0 + 12 + dx, -12, 12, plate_z0 + 6, 8),
-                                 "aluminum 6061", "#e0a040", "M29", "insitu", moves="probe")
+                                 "aluminum 6061", "#e0a040", "M12", "insitu", moves="probe")
     # ---- in-situ probe: inside the gas envelope ----
     sheath_id = p.sheath_id if fault != "narrow-sheath" else p.pushrod_d + 0.4
     x_spider = p.spider_x
@@ -204,28 +225,24 @@ def build(p: Params, config: str = "retracted", fault: str | None = None) -> dic
     cup = cup.cut(cyl_x(p.cup_id / 2, p.cup_bottom_x + 4.0, p.cup_bottom_x + p.cup_len - 3))
     cup = cup.cut(cyl_x(sheath_id / 2, p.cup_bottom_x + p.cup_len - 4, p.cup_bottom_x + p.cup_len + 1))
     cup = cup.cut(box(p.cup_bottom_x + 8, p.cup_bottom_x + p.cup_len - 6, -p.cup_od, p.cup_od, -5, 5))
-    parts["probe_sheath"] = part(sheath.union(cup), "fused quartz", "#d6eef7", "M24", "insitu", opacity=0.55)
-    sp = tube_x(r_i - 1.0, p.sheath_od / 2, x_spider, x_spider + 10)
+    parts["probe_sheath"] = part(sheath.union(cup), "fused quartz", "#d6eef7", "M30", "insitu", opacity=0.55)
+    spool_ro = p.cap_bore / 2 - 0.05                # sleeve held in the cap's KF40 bore
+    sp = tube_x(spool_ro - 2.5, p.sheath_od / 2, x_spider, x_spider + 10)
+    import math
     for ang in (0, 120, 240):
-        import math
-        y, z = 17 * math.cos(math.radians(ang)), 17 * math.sin(math.radians(ang))
-        sp = sp.cut(cyl_x(3.5, x_spider - 1, x_spider + 11, y, z))       # gas holes
-    rods = None
-    for ang in (60, 180, 300):
-        import math
-        y, z = 17 * math.cos(math.radians(ang)), 17 * math.sin(math.radians(ang))
-        r = cyl_x(2.0, x_spider + 10, x_in + p.cap_recess, y, z)
-        rods = r if rods is None else rods.union(r)
-    parts["probe_spider"] = part(sp.union(rods), "stainless 304", "#a7b3bf", "M27", "insitu")
+        y, z = 11.0 * math.cos(math.radians(ang)), 11.0 * math.sin(math.radians(ang))
+        sp = sp.cut(cyl_x(2.0, x_spider - 1, x_spider + 11, y, z))       # gas holes
+    sp = sp.union(tube_x(spool_ro, spool_ro - 2.5, x_spider, x_cap_out - 5))
+    parts["probe_spider"] = part(sp, "stainless 304", "#a7b3bf", "M29", "insitu")
     sh = tube_x(r_i - 1.5, p.sheath_od / 2 + 0.25, p.shield_x, p.shield_x + 3)
     import math
     for ang in range(0, 360, 60):
         sh = sh.cut(cyl_x(3.0, p.shield_x - 1, p.shield_x + 4, 15 * math.cos(math.radians(ang)),
                           15 * math.sin(math.radians(ang))))
-    parts["probe_heat_shield"] = part(sh, "alumina", "#efe9dc", "M25", "insitu")
+    parts["probe_heat_shield"] = part(sh, "alumina", "#efe9dc", "M31", "insitu")
     # specimen in the cup: substrate on a 4 mm alumina post, forest toward the tip
     post = box(floor, floor + 4.0, -2.5, 2.5, -2.5, 2.5)
-    parts["probe_substrate_post"] = part(post, "alumina", "#efe9dc", "M25", "insitu")
+    parts["probe_substrate_post"] = part(post, "alumina", "#efe9dc", "M31", "insitu")
     s0 = floor + 4.0
     parts["substrate_insitu"] = part(box(s0, s0 + p.substrate_t, -p.substrate / 2, p.substrate / 2,
                                          -p.substrate / 2, p.substrate / 2), "silicon", "#3a4a8a",
@@ -236,7 +253,7 @@ def build(p: Params, config: str = "retracted", fault: str | None = None) -> dic
     # reed pair on a clamp under the cup bottom: active (forest near the root) and reference (bare)
     cl_x0 = p.cup_bottom_x - 8
     parts["reed_clamp"] = part(box(cl_x0, p.cup_bottom_x, -6, 6, -9, -3), "alumina", "#efe9dc",
-                               "M25", "insitu")
+                               "M31", "insitu")
     rx0 = cl_x0 - p.reed_len
     parts["reed_active"] = part(box(rx0, cl_x0, 0.5, 0.5 + p.reed_w, -3, -3 + p.reed_t_draw),
                                 "stainless 304", "#c0c8d0", "M40", "insitu")
@@ -247,7 +264,7 @@ def build(p: Params, config: str = "retracted", fault: str | None = None) -> dic
                                 "#1d1d1d", "specimen", "insitu")
     zs = p.furnace_w / 2 + p.reed_sensor_gap
     parts["reed_sensor"] = part(box(p.sight_hole_x - 25, p.sight_hole_x + 25, -10, 30, zs, zs + 65),
-                                None, "#d9822b", "M05", "insitu")
+                                None, "#d9822b", "M36", "insitu")
 
     # ---- at-line station (local frame, then moved by atline_at) ----
     A: dict[str, dict] = {}
@@ -293,7 +310,7 @@ def build(p: Params, config: str = "retracted", fault: str | None = None) -> dic
     A["kinematic_base"] = part(box(-12.7, 12.7, -12.7, 12.7, z_kin, z_kin + p.kin_t), "stainless 304",
                                "#8c99a6", "M16", "atline")
     A["specimen_carrier"] = part(cyl_z(p.carrier_d / 2, z_kin + p.kin_t, z_kin + p.kin_t + p.carrier_t),
-                                 "stainless 304", "#c9d1d8", "M16", "atline", moves="robot")
+                                 "stainless 304", "#c9d1d8", "M29", "atline", moves="robot")
     sb = z_kin + p.kin_t + p.carrier_t
     A["substrate_atline"] = part(box(-4, 4, -4, 4, sb, sb + p.substrate_t), "silicon", "#3a4a8a", "specimen",
                                  "atline", moves="robot")
@@ -314,7 +331,7 @@ def build(p: Params, config: str = "retracted", fault: str | None = None) -> dic
     # four-point bend carrier parked on the breadboard (swapped in by the robot)
     bx, by = 90.0, -95.0
     bend = box(bx - 15, bx + 15, by - 8, by + 8, 0, 8)
-    A["bend_fixture"] = part(bend, "aluminum 6061", "#cfd3d6", "M15", "atline")
+    A["bend_fixture"] = part(bend, "aluminum 6061", "#cfd3d6", "M12", "atline")
     rollers = None
     for xr in (-7.5, 7.5):
         rr = cyl_y(1.0, by - 6, by + 6, bx + xr, 9.0)
@@ -386,6 +403,11 @@ def check(p: Params, fault: str | None = None) -> list[tuple[str, bool, str]]:
     gap = cell_x - p.furnace_len / 2
     out.append(("load cell outside the heated length", gap >= p.min_cell_from_hot,
                 f"{gap:.0f} mm beyond the furnace end (limit {p.min_cell_from_hot:.0f} mm, agent-proposed)"))
+    import math as _m
+    area = _m.pi * (p.bellows_od / 2) ** 2 * 1e-6
+    f_p = (p.ambient_kPa - p.min_reactor_kPa) * 1e3 * area
+    out.append(("bellows axial load at the lowest rated reactor pressure", f_p <= p.bellows_axial_max_N,
+                f"{f_p:.1f} N at {p.min_reactor_kPa:g} kPa (limit {p.bellows_axial_max_N} N, PHTL-K40-1)"))
     need = p.forest_h + p.tip_gap + 3.0
     out.append(("probe stroke covers the forest plus margin (REQ-502)", p.stroke >= max(5.0, need),
                 f"stroke {p.stroke} mm, need {max(5.0, need):.1f} mm"))
@@ -460,18 +482,21 @@ def report(parts, results, p, out: Path, files) -> None:
     L += ["", "Parameters: " + ", ".join(f"{k}={v}" for k, v in asdict(p).items()), "",
           "Files: " + ", ".join(files), "", "Versions: " + ", ".join(vers), ""]
     (out / "report.md").write_text("\n".join(L))
-    (out / "parts.txt").write_text("\n".join(n for n in parts if parts[n]["group"] != "context") + "\n")
+    keep = [n for n in parts if parts[n]["group"] != "context" and parts[n]["bom"] != "specimen"]
+    (out / "parts.txt").write_text("\n".join(keep) + "\n")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=Path(__file__).resolve().parent / "out")
     ap.add_argument("--render", action="store_true")
-    ap.add_argument("--fault", choices=["narrow-sheath", "long-cell"], default=None,
+    ap.add_argument("--fault", choices=["narrow-sheath", "long-cell", "low-pressure"], default=None,
                     help="plant a fault to show the checks fail")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     p = Params()
+    if a.fault == "low-pressure":
+        p.min_reactor_kPa = 1.3     # low-pressure growth: the bellows feedthrough is overloaded
     if a.fault == "long-cell":
         p.spider_x = 250.0      # load cell pulled toward the furnace: the thermal check must fail
     results = check(p, a.fault)

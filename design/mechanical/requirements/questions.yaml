@@ -25,7 +25,22 @@
     position to 1 um for the whole run while the recipe runs. Commercial CVD systems have no force
     sensing in the growth zone; commercial high-temperature nanoindenters and TMAs work in vacuum or
     inert gas and are not built for flammable growth gas (design/mechanical/commercial-survey.md).
-  commercial_check: []      # filled from design/mechanical/commercial-survey.md before Rob reviews
+  commercial_check:
+    - system: "CVD Equipment Corporation EasyTube 3000EXT (hot-wall CVD for aligned nanotubes)"
+      link: "https://cvdequipment.com/systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "quartz-tube CVD with up to 16 mass-flow-controlled gas lines, 3-zone furnace, recipe control"
+      lacks: "no force, displacement or stiffness measurement on the forest in the growth zone"
+    - system: "Netzsch TMA 512 Hyperion (pushrod thermomechanical analyzer)"
+      link: "https://analyzing-testing.netzsch.com/_Resources/Persistent/1/6/4/f/164f0cae5deb700bb483008c2362609674575889/TMA_512_Hyperion_de_web.pdf"
+      checked: 2026-12-09
+      offers: "flat-punch penetration and 3-point bending, 1 mN to 4 N over 5 mm, in inert gas, hydrogen (to 100 % with H2Secure) or steam, to 1250 to 1600 C"
+      lacks: "no hydrocarbon (ethylene) rating, no catalyst growth recipe or gas mixing for growth, samples up to about 30 mm (design/mechanical/commercial-survey.md)"
+    - system: "Bruker Hysitron TI 980 with xSol stage (high-temperature nanoindentation)"
+      link: "https://www.bruker.com/en/products-and-solutions/test-and-measurement/nanomechanical-test-systems/resource-library/an-1510-high-temperature-high-throughput-nanoindentation-quantitative-mechanical-property-mapping-and-statistics.html"
+      checked: 2026-12-09
+      offers: "indentation at 400 and 800 C in 95 % argon, 5 % hydrogen; nanoDMA"
+      lacks: "not a growth reactor; no ethylene; at most 500 um stroke with the xZ 500 stage, short for 1 to 3 mm forests"
   measurements:
     - "force on a flat punch on the growing forest, 0.1 mN to 1 N, resolution 0.05 mN (REQ-501)"
     - "punch position (forest top) during growth, 0 to 5 mm, resolution 1 um, drift under 1 um/min (REQ-502, REQ-503)"
@@ -36,8 +51,12 @@
   accepted_date: null
   accepted_quote: null
   notes: >-
-    Strongest 'only this instrument' candidate of the module if the literature review finds no
-    force-instrumented in-reactor probe (review.md, 'What is new here').
+    Custom precedent exists: Dee et al. (Chem. Mater. 2019, doi 10.1021/acs.chemmater.8b03627) held
+    0.1 to 10 g on growing forests with a quartz rod, load cell and voice-coil actuator in a
+    cold-wall reactor at MIT. So growth under load is not new; what this instrument adds has to be
+    said precisely (force-controlled penetration through the height, SQ-52; the same forest
+    then tested at-line and infiltrated, SQ-54; a closed loop on a shared instrument). Rob decides
+    whether SQ-51 stays a question or becomes a capability.
 
 - id: SQ-52
   question: >-
@@ -53,7 +72,22 @@
     Repeated shallow indentations and full-depth penetration profiles ('piercing the forest') at
     growth temperature, on fresh spots of the same substrate, without cooling or removing it, logged
     on one time base with the recipe. Commercial nanoindenters test only cooled, removed forests.
-  commercial_check: []
+  commercial_check:
+    - system: "CVD Equipment Corporation EasyTube 3000EXT (hot-wall CVD for aligned nanotubes)"
+      link: "https://cvdequipment.com/systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "quartz-tube CVD with up to 16 mass-flow-controlled gas lines, 3-zone furnace, recipe control"
+      lacks: "no force, displacement or stiffness measurement on the forest in the growth zone"
+    - system: "Bruker Hysitron TI 980 with xSol stage (high-temperature nanoindentation)"
+      link: "https://www.bruker.com/en/products-and-solutions/test-and-measurement/nanomechanical-test-systems/resource-library/an-1510-high-temperature-high-throughput-nanoindentation-quantitative-mechanical-property-mapping-and-statistics.html"
+      checked: 2026-12-09
+      offers: "indentation at 400 and 800 C in 95 % argon, 5 % hydrogen; nanoDMA"
+      lacks: "not a growth reactor; no ethylene; at most 500 um stroke with the xZ 500 stage, short for 1 to 3 mm forests"
+    - system: "Netzsch TMA 512 Hyperion (pushrod thermomechanical analyzer)"
+      link: "https://analyzing-testing.netzsch.com/_Resources/Persistent/1/6/4/f/164f0cae5deb700bb483008c2362609674575889/TMA_512_Hyperion_de_web.pdf"
+      checked: 2026-12-09
+      offers: "flat-punch penetration and 3-point bending, 1 mN to 4 N over 5 mm, in inert gas, hydrogen (to 100 % with H2Secure) or steam, to 1250 to 1600 C"
+      lacks: "no hydrocarbon (ethylene) rating, no catalyst growth recipe or gas mixing for growth, samples up to about 30 mm (design/mechanical/commercial-survey.md)"
   measurements:
     - "force versus depth during penetration at 0.1 to 100 um/s, force 0.01 mN to 0.1 N (REQ-501, REQ-502)"
     - "contact stiffness from small unload-reload cycles (REQ-501)"
@@ -80,7 +114,22 @@
     with no person cutting or handling it; the next growth condition is chosen from the result. A
     commercial CVD system plus a commercial nanoindenter can test the same forests only by hand, a
     few per day, with handling and air exposure between growth and test.
-  commercial_check: []
+  commercial_check:
+    - system: "CVD Equipment Corporation EasyTube 3000EXT (hot-wall CVD for aligned nanotubes)"
+      link: "https://cvdequipment.com/systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "quartz-tube CVD with up to 16 mass-flow-controlled gas lines, 3-zone furnace, recipe control"
+      lacks: "no force, displacement or stiffness measurement on the forest in the growth zone"
+    - system: "KLA G200X nanoindenter (XP head, High Load option)"
+      link: "https://www.keysight.com/us/en/assets/7018-02195/data-sheets/5990-4172.pdf"
+      checked: 2026-12-09
+      offers: "1.5 mm travel, 50 nN resolution, 500 mN or 10 N, continuous stiffness measurement"
+      lacks: "tests only forests that were cooled, removed and carried to it; no robot port or external API found"
+    - system: "Bruker Hysitron TI 980 with xSol stage (high-temperature nanoindentation)"
+      link: "https://www.bruker.com/en/products-and-solutions/test-and-measurement/nanomechanical-test-systems/resource-library/an-1510-high-temperature-high-throughput-nanoindentation-quantitative-mechanical-property-mapping-and-statistics.html"
+      checked: 2026-12-09
+      offers: "indentation at 400 and 800 C in 95 % argon, 5 % hydrogen; nanoDMA"
+      lacks: "not a growth reactor; no ethylene; at most 500 um stroke with the xZ 500 stage, short for 1 to 3 mm forests"
   measurements:
     - "flat-punch compression to 80 % strain, 0.05 mN to 10 N, 0.2 um resolution (REQ-505)"
     - "cyclic loading 0.1 to 100 Hz, 10^4 cycles unattended (REQ-506)"
@@ -108,7 +157,22 @@
     through growth and infiltration, and its resonance and bending stiffness are read every few
     seconds through the tube wall, so the control code can end infiltration at a target. No
     commercial CVD system or DMA reads stiffness during infiltration in the growth gas.
-  commercial_check: []
+  commercial_check:
+    - system: "CVD Equipment Corporation EasyTube 3000EXT (hot-wall CVD for aligned nanotubes)"
+      link: "https://cvdequipment.com/systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "quartz-tube CVD with up to 16 mass-flow-controlled gas lines, 3-zone furnace, recipe control"
+      lacks: "no force, displacement or stiffness measurement on the forest in the growth zone"
+    - system: "TA Instruments DMA 850"
+      link: "https://sites.olemiss.edu/files/cgri/files/TA-Instruments-Discovery-DMA850-Brochure-EN.pdf"
+      checked: 2026-12-09
+      offers: "3-point bending over 5 to 50 mm spans, 0.1 mN to 18 N, 0.001 to 200 Hz, open JSON data export"
+      lacks: "purge gases air, nitrogen, argon, helium only, to 600 C; cannot follow a forest while it grows or is infiltrated"
+    - system: "Netzsch TMA 512 Hyperion (pushrod thermomechanical analyzer)"
+      link: "https://analyzing-testing.netzsch.com/_Resources/Persistent/1/6/4/f/164f0cae5deb700bb483008c2362609674575889/TMA_512_Hyperion_de_web.pdf"
+      checked: 2026-12-09
+      offers: "flat-punch penetration and 3-point bending, 1 mN to 4 N over 5 mm, in inert gas, hydrogen (to 100 % with H2Secure) or steam, to 1250 to 1600 C"
+      lacks: "no hydrocarbon (ethylene) rating, no catalyst growth recipe or gas mixing for growth, samples up to about 30 mm (design/mechanical/commercial-survey.md)"
   measurements:
     - "first resonance of a 25 um foil reed, about 50 to 5000 Hz, resolution 1e-4 relative, every 10 s (REQ-508)"
     - "reference reed without catalyst for temperature and gas effects (REQ-508)"
@@ -134,7 +198,17 @@
     at-line station minutes after growth, and the same foil reed is read in the hot zone during
     growth. A commercial DMA can bend a forest on foil ex situ after cooling and handling; it cannot
     follow the coupling while the forest grows.
-  commercial_check: []
+  commercial_check:
+    - system: "CVD Equipment Corporation EasyTube 3000EXT (hot-wall CVD for aligned nanotubes)"
+      link: "https://cvdequipment.com/systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "quartz-tube CVD with up to 16 mass-flow-controlled gas lines, 3-zone furnace, recipe control"
+      lacks: "no force, displacement or stiffness measurement on the forest in the growth zone"
+    - system: "TA Instruments DMA 850"
+      link: "https://sites.olemiss.edu/files/cgri/files/TA-Instruments-Discovery-DMA850-Brochure-EN.pdf"
+      checked: 2026-12-09
+      offers: "3-point bending over 5 to 50 mm spans, 0.1 mN to 18 N, 0.001 to 200 Hz, open JSON data export"
+      lacks: "purge gases air, nitrogen, argon, helium only, to 600 C; cannot follow a forest while it grows or is infiltrated"
   measurements:
     - "four-point bend of 25 and 50 um foil strips, force resolution 0.05 mN (REQ-507)"
     - "reed resonance during growth (REQ-508)"
