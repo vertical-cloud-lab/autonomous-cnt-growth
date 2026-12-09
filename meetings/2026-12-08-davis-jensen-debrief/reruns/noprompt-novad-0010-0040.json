@@ -1,0 +1,495 @@
+{
+ "meta": {
+  "model": "large-v3",
+  "compute_type": "int8",
+  "cpu_threads": 2,
+  "clip": [
+   10.0,
+   40.0
+  ],
+  "audio_seconds": 30.0,
+  "load_seconds": 9.9,
+  "wall_seconds": 41.4,
+  "realtime_factor": 1.378,
+  "params": {
+   "language": "en",
+   "beam_size": 5,
+   "condition_on_previous_text": false,
+   "word_timestamps": true,
+   "initial_prompt": null,
+   "vad_filter": false
+  },
+  "versions": {
+   "faster-whisper": "1.2.1",
+   "ctranslate2": "4.9.2",
+   "numpy": "2.5.5",
+   "python": "3.14.4"
+  },
+  "language": "en",
+  "duration_after_vad": 30.0
+ },
+ "segments": [
+  {
+   "id": 1,
+   "start": 10.0,
+   "end": 19.0,
+   "text": "He was at AVS, American Vacuum Society, meeting recently, looking at autonomous ALD, something",
+   "avg_logprob": -0.2832,
+   "no_speech_prob": 0.0298,
+   "compression_ratio": 1.555,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 10.0,
+     "end": 10.0,
+     "word": " He",
+     "probability": 0.7712
+    },
+    {
+     "start": 10.0,
+     "end": 10.08,
+     "word": " was",
+     "probability": 0.9949
+    },
+    {
+     "start": 10.08,
+     "end": 10.3,
+     "word": " at",
+     "probability": 0.9884
+    },
+    {
+     "start": 10.3,
+     "end": 11.24,
+     "word": " AVS,",
+     "probability": 0.9747
+    },
+    {
+     "start": 11.28,
+     "end": 12.04,
+     "word": " American",
+     "probability": 0.6766
+    },
+    {
+     "start": 12.04,
+     "end": 12.56,
+     "word": " Vacuum",
+     "probability": 0.909
+    },
+    {
+     "start": 12.56,
+     "end": 12.78,
+     "word": " Society,",
+     "probability": 0.9029
+    },
+    {
+     "start": 13.14,
+     "end": 13.96,
+     "word": " meeting",
+     "probability": 0.9914
+    },
+    {
+     "start": 13.96,
+     "end": 14.46,
+     "word": " recently,",
+     "probability": 0.9974
+    },
+    {
+     "start": 14.64,
+     "end": 15.86,
+     "word": " looking",
+     "probability": 0.9925
+    },
+    {
+     "start": 15.86,
+     "end": 16.16,
+     "word": " at",
+     "probability": 0.9972
+    },
+    {
+     "start": 16.16,
+     "end": 16.6,
+     "word": " autonomous",
+     "probability": 0.8389
+    },
+    {
+     "start": 16.6,
+     "end": 18.14,
+     "word": " ALD,",
+     "probability": 0.9775
+    },
+    {
+     "start": 18.3,
+     "end": 19.0,
+     "word": " something",
+     "probability": 0.9257
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 19.0,
+   "end": 25.02,
+   "text": "like the native integration, and just talking about how he was really impressed with it.",
+   "avg_logprob": -0.2832,
+   "no_speech_prob": 0.0298,
+   "compression_ratio": 1.555,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 19.0,
+     "end": 19.18,
+     "word": " like",
+     "probability": 0.9973
+    },
+    {
+     "start": 19.18,
+     "end": 19.28,
+     "word": " the",
+     "probability": 0.9679
+    },
+    {
+     "start": 19.28,
+     "end": 19.5,
+     "word": " native",
+     "probability": 0.3728
+    },
+    {
+     "start": 19.5,
+     "end": 20.26,
+     "word": " integration,",
+     "probability": 0.8946
+    },
+    {
+     "start": 20.5,
+     "end": 21.74,
+     "word": " and",
+     "probability": 0.816
+    },
+    {
+     "start": 21.74,
+     "end": 23.7,
+     "word": " just",
+     "probability": 0.9896
+    },
+    {
+     "start": 23.7,
+     "end": 23.88,
+     "word": " talking",
+     "probability": 0.9909
+    },
+    {
+     "start": 23.88,
+     "end": 24.02,
+     "word": " about",
+     "probability": 0.9989
+    },
+    {
+     "start": 24.02,
+     "end": 24.2,
+     "word": " how",
+     "probability": 0.9968
+    },
+    {
+     "start": 24.2,
+     "end": 24.32,
+     "word": " he",
+     "probability": 0.9978
+    },
+    {
+     "start": 24.32,
+     "end": 24.38,
+     "word": " was",
+     "probability": 0.9585
+    },
+    {
+     "start": 24.38,
+     "end": 24.5,
+     "word": " really",
+     "probability": 0.995
+    },
+    {
+     "start": 24.5,
+     "end": 24.66,
+     "word": " impressed",
+     "probability": 0.9987
+    },
+    {
+     "start": 24.66,
+     "end": 24.9,
+     "word": " with",
+     "probability": 0.999
+    },
+    {
+     "start": 24.9,
+     "end": 25.02,
+     "word": " it.",
+     "probability": 0.9731
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 25.14,
+   "end": 33.36,
+   "text": "And then he watched the MRS talk I gave, the recording of that, just barely too, and seeing",
+   "avg_logprob": -0.2832,
+   "no_speech_prob": 0.0298,
+   "compression_ratio": 1.555,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 25.14,
+     "end": 25.16,
+     "word": " And",
+     "probability": 0.8751
+    },
+    {
+     "start": 25.16,
+     "end": 25.28,
+     "word": " then",
+     "probability": 0.9965
+    },
+    {
+     "start": 25.28,
+     "end": 25.66,
+     "word": " he",
+     "probability": 0.9719
+    },
+    {
+     "start": 25.66,
+     "end": 27.26,
+     "word": " watched",
+     "probability": 0.9958
+    },
+    {
+     "start": 27.26,
+     "end": 28.22,
+     "word": " the",
+     "probability": 0.9874
+    },
+    {
+     "start": 28.22,
+     "end": 28.62,
+     "word": " MRS",
+     "probability": 0.9853
+    },
+    {
+     "start": 28.62,
+     "end": 28.74,
+     "word": " talk",
+     "probability": 0.9589
+    },
+    {
+     "start": 28.74,
+     "end": 28.98,
+     "word": " I",
+     "probability": 0.9868
+    },
+    {
+     "start": 28.98,
+     "end": 29.4,
+     "word": " gave,",
+     "probability": 0.9994
+    },
+    {
+     "start": 29.46,
+     "end": 29.76,
+     "word": " the",
+     "probability": 0.7633
+    },
+    {
+     "start": 29.76,
+     "end": 30.04,
+     "word": " recording",
+     "probability": 0.9284
+    },
+    {
+     "start": 30.04,
+     "end": 30.2,
+     "word": " of",
+     "probability": 0.9792
+    },
+    {
+     "start": 30.2,
+     "end": 30.36,
+     "word": " that,",
+     "probability": 0.9987
+    },
+    {
+     "start": 30.46,
+     "end": 31.72,
+     "word": " just",
+     "probability": 0.8964
+    },
+    {
+     "start": 31.72,
+     "end": 31.96,
+     "word": " barely",
+     "probability": 0.9888
+    },
+    {
+     "start": 31.96,
+     "end": 32.2,
+     "word": " too,",
+     "probability": 0.6497
+    },
+    {
+     "start": 32.44,
+     "end": 32.56,
+     "word": " and",
+     "probability": 0.9872
+    },
+    {
+     "start": 32.56,
+     "end": 33.36,
+     "word": " seeing",
+     "probability": 0.5009
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 33.36,
+   "end": 37.12,
+   "text": "this like general prototyping, custom design, one of the main things he brought up was just",
+   "avg_logprob": -0.2832,
+   "no_speech_prob": 0.0298,
+   "compression_ratio": 1.555,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 33.36,
+     "end": 33.52,
+     "word": " this",
+     "probability": 0.7711
+    },
+    {
+     "start": 33.52,
+     "end": 33.66,
+     "word": " like",
+     "probability": 0.5101
+    },
+    {
+     "start": 33.66,
+     "end": 33.86,
+     "word": " general",
+     "probability": 0.4623
+    },
+    {
+     "start": 33.86,
+     "end": 34.58,
+     "word": " prototyping,",
+     "probability": 0.9973
+    },
+    {
+     "start": 34.66,
+     "end": 34.9,
+     "word": " custom",
+     "probability": 0.9981
+    },
+    {
+     "start": 34.9,
+     "end": 35.28,
+     "word": " design,",
+     "probability": 0.7837
+    },
+    {
+     "start": 35.46,
+     "end": 35.58,
+     "word": " one",
+     "probability": 0.8346
+    },
+    {
+     "start": 35.58,
+     "end": 35.7,
+     "word": " of",
+     "probability": 0.9995
+    },
+    {
+     "start": 35.7,
+     "end": 35.8,
+     "word": " the",
+     "probability": 0.9992
+    },
+    {
+     "start": 35.8,
+     "end": 35.92,
+     "word": " main",
+     "probability": 0.9996
+    },
+    {
+     "start": 35.92,
+     "end": 36.24,
+     "word": " things",
+     "probability": 0.9984
+    },
+    {
+     "start": 36.24,
+     "end": 36.38,
+     "word": " he",
+     "probability": 0.9917
+    },
+    {
+     "start": 36.38,
+     "end": 36.5,
+     "word": " brought",
+     "probability": 0.9987
+    },
+    {
+     "start": 36.5,
+     "end": 36.68,
+     "word": " up",
+     "probability": 0.9996
+    },
+    {
+     "start": 36.68,
+     "end": 36.86,
+     "word": " was",
+     "probability": 0.9884
+    },
+    {
+     "start": 36.86,
+     "end": 37.12,
+     "word": " just",
+     "probability": 0.9981
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 37.12,
+   "end": 39.52,
+   "text": "how commercial systems can't.",
+   "avg_logprob": -0.1561,
+   "no_speech_prob": 0.0806,
+   "compression_ratio": 0.784,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 37.12,
+     "end": 37.92,
+     "word": " how",
+     "probability": 0.8683
+    },
+    {
+     "start": 37.92,
+     "end": 38.42,
+     "word": " commercial",
+     "probability": 0.9981
+    },
+    {
+     "start": 38.42,
+     "end": 38.72,
+     "word": " systems",
+     "probability": 0.9997
+    },
+    {
+     "start": 38.72,
+     "end": 39.52,
+     "word": " can't.",
+     "probability": 0.9974
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "meta": {
+  "model": "large-v3",
+  "compute_type": "int8",
+  "cpu_threads": 2,
+  "clip": [
+   595.0,
+   622.3
+  ],
+  "audio_seconds": 27.29,
+  "load_seconds": 9.6,
+  "wall_seconds": 27.1,
+  "realtime_factor": 0.994,
+  "params": {
+   "language": "en",
+   "beam_size": 5,
+   "condition_on_previous_text": false,
+   "word_timestamps": true,
+   "initial_prompt": null,
+   "vad_filter": false
+  },
+  "versions": {
+   "faster-whisper": "1.2.1",
+   "ctranslate2": "4.9.2",
+   "numpy": "2.5.5",
+   "python": "3.14.4"
+  },
+  "language": "en",
+  "duration_after_vad": 27.29
+ },
+ "segments": [
+  {
+   "id": 1,
+   "start": 597.36,
+   "end": 603.62,
+   "text": "I'm sure Taylor would be able to send an example or two for things like that.",
+   "avg_logprob": -0.4273,
+   "no_speech_prob": 0.4218,
+   "compression_ratio": 1.395,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 597.36,
+     "end": 597.82,
+     "word": " I'm",
+     "probability": 0.4441
+    },
+    {
+     "start": 597.82,
+     "end": 598.28,
+     "word": " sure",
+     "probability": 0.9778
+    },
+    {
+     "start": 598.28,
+     "end": 598.64,
+     "word": " Taylor",
+     "probability": 0.8064
+    },
+    {
+     "start": 598.64,
+     "end": 598.86,
+     "word": " would",
+     "probability": 0.982
+    },
+    {
+     "start": 598.86,
+     "end": 599.26,
+     "word": " be",
+     "probability": 0.9246
+    },
+    {
+     "start": 599.26,
+     "end": 599.42,
+     "word": " able",
+     "probability": 0.319
+    },
+    {
+     "start": 599.42,
+     "end": 599.64,
+     "word": " to",
+     "probability": 0.9967
+    },
+    {
+     "start": 599.64,
+     "end": 600.1,
+     "word": " send",
+     "probability": 0.4731
+    },
+    {
+     "start": 600.1,
+     "end": 600.26,
+     "word": " an",
+     "probability": 0.7406
+    },
+    {
+     "start": 600.26,
+     "end": 600.52,
+     "word": " example",
+     "probability": 0.9842
+    },
+    {
+     "start": 600.52,
+     "end": 600.72,
+     "word": " or",
+     "probability": 0.6022
+    },
+    {
+     "start": 600.72,
+     "end": 600.9,
+     "word": " two",
+     "probability": 0.9908
+    },
+    {
+     "start": 600.9,
+     "end": 602.32,
+     "word": " for",
+     "probability": 0.4364
+    },
+    {
+     "start": 602.32,
+     "end": 603.16,
+     "word": " things",
+     "probability": 0.9891
+    },
+    {
+     "start": 603.16,
+     "end": 603.4,
+     "word": " like",
+     "probability": 0.9983
+    },
+    {
+     "start": 603.4,
+     "end": 603.62,
+     "word": " that.",
+     "probability": 0.9959
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 604.72,
+   "end": 610.0,
+   "text": "I'm going to need a lot of cringe filtering on the intros.",
+   "avg_logprob": -0.4273,
+   "no_speech_prob": 0.4218,
+   "compression_ratio": 1.395,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 604.72,
+     "end": 605.18,
+     "word": " I'm",
+     "probability": 0.3168
+    },
+    {
+     "start": 605.18,
+     "end": 605.24,
+     "word": " going",
+     "probability": 0.5078
+    },
+    {
+     "start": 605.24,
+     "end": 606.54,
+     "word": " to",
+     "probability": 0.9927
+    },
+    {
+     "start": 606.54,
+     "end": 606.62,
+     "word": " need",
+     "probability": 0.933
+    },
+    {
+     "start": 606.62,
+     "end": 606.74,
+     "word": " a",
+     "probability": 0.9943
+    },
+    {
+     "start": 606.74,
+     "end": 606.84,
+     "word": " lot",
+     "probability": 0.999
+    },
+    {
+     "start": 606.84,
+     "end": 606.98,
+     "word": " of",
+     "probability": 0.996
+    },
+    {
+     "start": 606.98,
+     "end": 607.14,
+     "word": " cringe",
+     "probability": 0.9755
+    },
+    {
+     "start": 607.14,
+     "end": 607.6,
+     "word": " filtering",
+     "probability": 0.9702
+    },
+    {
+     "start": 607.6,
+     "end": 609.08,
+     "word": " on",
+     "probability": 0.7077
+    },
+    {
+     "start": 609.08,
+     "end": 609.4,
+     "word": " the",
+     "probability": 0.8887
+    },
+    {
+     "start": 609.4,
+     "end": 610.0,
+     "word": " intros.",
+     "probability": 0.5429
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 613.04,
+   "end": 615.06,
+   "text": "Yeah, those are some of my ideas.",
+   "avg_logprob": -0.4273,
+   "no_speech_prob": 0.4218,
+   "compression_ratio": 1.395,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 613.04,
+     "end": 613.5,
+     "word": " Yeah,",
+     "probability": 0.6605
+    },
+    {
+     "start": 613.56,
+     "end": 613.8,
+     "word": " those",
+     "probability": 0.9706
+    },
+    {
+     "start": 613.8,
+     "end": 613.98,
+     "word": " are",
+     "probability": 0.9833
+    },
+    {
+     "start": 613.98,
+     "end": 614.66,
+     "word": " some",
+     "probability": 0.575
+    },
+    {
+     "start": 614.66,
+     "end": 614.8,
+     "word": " of",
+     "probability": 0.9508
+    },
+    {
+     "start": 614.8,
+     "end": 614.84,
+     "word": " my",
+     "probability": 0.9869
+    },
+    {
+     "start": 614.84,
+     "end": 615.06,
+     "word": " ideas.",
+     "probability": 0.9919
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 616.1,
+   "end": 617.96,
+   "text": "Just kind of a summary of the discussion.",
+   "avg_logprob": -0.4273,
+   "no_speech_prob": 0.4218,
+   "compression_ratio": 1.395,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 616.1,
+     "end": 616.56,
+     "word": " Just",
+     "probability": 0.403
+    },
+    {
+     "start": 616.56,
+     "end": 617.02,
+     "word": " kind",
+     "probability": 0.8187
+    },
+    {
+     "start": 617.02,
+     "end": 617.16,
+     "word": " of",
+     "probability": 0.9979
+    },
+    {
+     "start": 617.16,
+     "end": 617.2,
+     "word": " a",
+     "probability": 0.9782
+    },
+    {
+     "start": 617.2,
+     "end": 617.44,
+     "word": " summary",
+     "probability": 0.9969
+    },
+    {
+     "start": 617.44,
+     "end": 617.56,
+     "word": " of",
+     "probability": 0.9964
+    },
+    {
+     "start": 617.56,
+     "end": 617.62,
+     "word": " the",
+     "probability": 0.9893
+    },
+    {
+     "start": 617.62,
+     "end": 617.96,
+     "word": " discussion.",
+     "probability": 0.9994
+    }
+   ]
+  }
+ ]
+}
