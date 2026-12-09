@@ -1,41 +1,30 @@
-To: MiR / Universal Robots authorized distributor serving Utah, sales and applications (address from the MiR or UR website's distributor finder)
-Subject: Budgetary quote: MC250 mobile cobot with a UR12e-1300, for an NSF instrumentation proposal (BYU)
+To: MiR / Universal Robots authorized distributor serving Utah, sales (address from the MiR or UR distributor finder)
+Subject: Budgetary quote: MC250 mobile cobot with a UR12e-1300 (BYU, NSF instrumentation proposal)
 
 Hello,
 
-We're preparing a National Science Foundation Major Research Instrumentation proposal at Brigham
-Young University for an automated instrument that grows carbon nanotube forests by chemical vapor
-deposition and then weighs and mechanically tests each one. A mobile arm would carry 60 x 30 mm sample
-carriers (about 12 g each) between a sample rack, a microbalance, the growth system's load tray and a
-mechanical test stage, all on benches about 900 mm high in one room. Later, it would also help
-assemble parts of the instrument. The proposal is due in late January 2027, so a reply by January 8
-would help most. Could you tell us:
+We're preparing an NSF Major Research Instrumentation proposal at Brigham Young University for an
+automated instrument that grows carbon nanotube forests, then weighs and mechanically tests each one.
+A mobile arm would carry small sample carriers (about 12 g) between benches in one room, and later
+help assemble parts of the instrument. A reply by January 8, 2027 would help most. Could you tell us:
 
-1. An itemized budgetary quote for an MC250 (MiR250 base with the top module) carrying a UR12e-1300
-   with the CB7 controller. Your published sheets name the UR10e, so please confirm the UR12e-1300 and
-   CB7 fit, or say which arm and controller you would quote instead. NSF asks for representative
-   itemized quotes with the proposal. This isn't a purchase order and makes no commitment to buy.
-2. As separate lines: a MiR Charge 48V charging station, a Robotiq Hand-E gripper kit for UR (if you
-   supply it), VL-markers or their drawing, and integration, commissioning and training (site survey,
-   map, docking setup, safety configuration, two days of training).
-3. Options we may add: a tool changer and an electric screwdriver end effector for the UR arm.
-4. Current lead time after order for each line, and which lines are long-lead.
-5. Docking and placement accuracy: after the base docks to a VL-marker, what repeatability does the
-   arm's tool reach at a station, with and without the top module's marker calibration? Do you have
-   test data you could share?
-6. Interfaces: can our own software command the base and the arm and read their logs directly (MiR
-   REST API, UR RTDE or the ROS 2 driver), without your fleet software? What does the top module's
-   software add, and can its data be exported in an open format?
-7. Safety documents: the base's conformity to ISO 3691-4 and ANSI/A3 R15.08, how you treat the base
-   and arm together as a mobile manipulator, and what risk assessment support you provide. The room
-   will have a ventilated gas cabinet with hydrogen and ethylene, and the robot will stay outside it;
-   please tell us whether the base or arm has any hazardous-location rating.
-8. Whether a demonstration, a short loan or a visit to a nearby site is possible, so we can measure
-   docking and placement repeatability on our own carriers before we finalize the design.
-9. Where the base, top module and arm are made, warranty and service terms, shipping, and any
-   export-control classification.
-10. STEP models and dimensioned drawings of the MC250 top module and the MiR250 (wheel positions in
-    particular), so we can check reach and stability in our layout.
+1. An itemized budgetary quote for an MC250 with a UR12e-1300 and the CB7 controller. Your sheets
+   name the UR10e, so please confirm the fit. As separate lines: a MiR Charge 48V, a Robotiq Hand-E
+   kit for UR if you supply it, VL-markers, and integration, commissioning and two days of training.
+   As options: a tool changer and a screwdriver end effector. This isn't a purchase order or a
+   commitment to buy.
+2. The lead time for each line.
+3. The arm's placement repeatability at a station after the base docks to a VL-marker, with and
+   without the top module's marker calibration, and any test data you can share.
+4. Whether our own software can command the base and arm and read their logs directly (MiR REST
+   API, UR RTDE or ROS 2), and what format the data exports in.
+5. Safety documents for the base and arm together as a mobile manipulator (ISO 3691-4, ANSI/A3
+   R15.08), and whether either has a hazardous-location rating. The room will have a ventilated gas
+   cabinet with hydrogen and ethylene; the robot stays outside it.
+6. Whether a demo or a short loan is possible, so we can measure docking repeatability with our own
+   carriers.
+7. Country of manufacture, warranty, shipping, export classification, and STEP models or drawings
+   of the MC250 top module and the MiR250 (wheel positions in particular).
 
 Thank you,
 Sterling Baird

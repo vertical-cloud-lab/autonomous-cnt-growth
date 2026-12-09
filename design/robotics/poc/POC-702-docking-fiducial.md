@@ -70,7 +70,7 @@ Held constant: floor, marker, tag size, camera exposure settings. Repeats: 30 pe
 
 ## Safety
 
-| Hazard (BYU checklist category) | Consequence | Probability (A–E) | BYU level (I/II/III) | Control |
+| Hazard (BYU checklist category) | Consequence | Probability (A to E) | BYU level (I/II/III) | Control |
 |---|---|---|---|---|
 | Robot motion: crushing, striking | moderate injury | C | I | reduced speed, operator with the enabling device outside the base's protective field, area marked |
 

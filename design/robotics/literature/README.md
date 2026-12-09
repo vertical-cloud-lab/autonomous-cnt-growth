@@ -41,15 +41,15 @@ query saved there.
 
 See [`references.bib`](references.bib). DOIs:
 
-- Burger, B. et al. A mobile robotic chemist. *Nature* 583, 237–241 (2020).
+- Burger, B. et al. A mobile robotic chemist. *Nature* 583, 237-241 (2020).
   [doi:10.1038/s41586-020-2442-2](https://doi.org/10.1038/s41586-020-2442-2)
-- Dai, T. et al. Autonomous mobile robots for exploratory synthetic chemistry. *Nature* 635, 890–897
+- Dai, T. et al. Autonomous mobile robots for exploratory synthetic chemistry. *Nature* 635, 890-897
   (2024). [doi:10.1038/s41586-024-08173-7](https://doi.org/10.1038/s41586-024-08173-7)
 - Szymanski, N. J. et al. An autonomous laboratory for the accelerated synthesis of inorganic
   materials (title as indexed by OpenAlex; first published as "... of novel materials"). *Nature* 624,
-  86–91 (2023). [doi:10.1038/s41586-023-06734-w](https://doi.org/10.1038/s41586-023-06734-w)
+  86-91 (2023). [doi:10.1038/s41586-023-06734-w](https://doi.org/10.1038/s41586-023-06734-w)
 - Lunt, A. M. et al. Modular, multi-robot integration of laboratories: an autonomous workflow for
-  solid-state chemistry. *Chem. Sci.* 15, 2456–2463 (2024).
+  solid-state chemistry. *Chem. Sci.* 15, 2456-2463 (2024).
   [doi:10.1039/D3SC06206F](https://doi.org/10.1039/D3SC06206F)
 - Nikolaev, P. et al. Autonomy in materials research: a case study in carbon nanotube growth.
   *npj Comput. Mater.* 2, 16031 (2016). [doi:10.1038/npjcompumats.2016.31](https://doi.org/10.1038/npjcompumats.2016.31)

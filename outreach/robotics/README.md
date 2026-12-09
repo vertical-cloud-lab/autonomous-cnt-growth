@@ -17,3 +17,5 @@ Drafts only. Nothing here has been sent; Sterling reviews and sends.
   internal routing deadline may need it earlier.
 - If they offer a demo, POC-702's plan (docking plus fiducial correction, 30 dockings at each of two
   stations) is what to ask them to run.
+- cringe-filter (email context) passes with one warning: at 329 words the draft is long for an
+  email. It's a quote request with seven questions; cut any you don't need.
