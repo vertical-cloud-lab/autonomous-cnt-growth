@@ -122,6 +122,17 @@
         "value": 1.0,
         "basis": "AP; O2 at the exhaust before any flammable gas opens"
       },
+      "cyl_inert_ft3": {
+        "value": {
+          "argon_size300": 336,
+          "helium_size300": 291
+        },
+        "basis": "PUB; typical size 300 contents in supplier cylinder tables (argon 336 ft3, helium 291 ft3); confirm with the supplier"
+      },
+      "o2_monitor_fitted": {
+        "value": true,
+        "basis": "AP; BOM line SF16 (round 3). Set False to see the margin fail"
+      },
       "laser_raman": {
         "value": {
           "wavelength_nm": 532,
@@ -285,6 +296,24 @@
         "od_needed_10s": 0.4,
         "class_hint": "2"
       }
+    },
+    "inert": {
+      "room_m3": 126.0,
+      "cylinders": {
+        "argon_size300": {
+          "released_m3": 9.51,
+          "o2_pct_displacement": 19.38,
+          "o2_pct_mixed_no_outflow": 19.43
+        },
+        "helium_size300": {
+          "released_m3": 8.24,
+          "o2_pct_displacement": 19.58,
+          "o2_pct_mixed_no_outflow": 19.62
+        }
+      },
+      "min_o2_pct": 19.38,
+      "osha_limit_pct": 19.5,
+      "o2_monitor_fitted": true
     }
   },
   "margins": [
@@ -312,6 +341,11 @@
       "margin": "purge time is under 30 min at the purge flow",
       "pass": true,
       "note": ""
+    },
+    {
+      "margin": "a whole inert cylinder in the unventilated room keeps O2 at or above 19.5 %, or an O2 monitor is fitted",
+      "pass": true,
+      "note": "REQ-922"
     }
   ]
 }

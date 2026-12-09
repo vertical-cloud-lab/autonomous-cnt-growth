@@ -78,6 +78,9 @@ BASE = {
     "line_dead_volume_l": (0.3, "AP; tubing, MFCs and fittings between the purge valve and the tube"),
     "purge_slpm": (1.0, "AP; inert purge flow"),
     "purge_o2_target_pct": (1.0, "AP; O2 at the exhaust before any flammable gas opens"),
+    "cyl_inert_ft3": ({"argon_size300": 336, "helium_size300": 291},
+                      "PUB; typical size 300 contents in supplier cylinder tables (argon 336 ft3, helium 291 ft3); confirm with the supplier"),
+    "o2_monitor_fitted": (True, "AP; BOM line SF16 (round 3). Set False to see the margin fail"),
     "laser_raman": ({"wavelength_nm": 532, "power_mw": 100, "beam_mm": 1.0, "div_mrad": 1.0},
                     "AP; a representative in-situ Raman laser (task 4 chooses)"),
     "laser_triangulation": ({"wavelength_nm": 405, "power_mw": 0.9, "beam_mm": 1.0, "div_mrad": 1.5},
@@ -226,6 +229,17 @@ def compute(cfg) -> dict:
                         "od_needed_10s": round(od_needed(L["power_mw"], L["beam_mm"], mpe_10), 1),
                         "class_hint": "3B" if L["power_mw"] > 5 else ("3R" if L["power_mw"] > 1 else "2")}
     out["lasers"] = lasers
+
+    # 9. Inert gas (argon, helium) displacing air: a whole cylinder into the room, no ventilation
+    inert = {}
+    for k, ft3 in v("cyl_inert_ft3", cfg).items():
+        g = ft3 * FT3
+        inert[k] = {"released_m3": round(g, 2),
+                    "o2_pct_displacement": round(20.9 * math.exp(-g / vol), 2),  # room vents to the corridor
+                    "o2_pct_mixed_no_outflow": round(20.9 * vol / (vol + g), 2)}
+    out["inert"] = {"room_m3": vol, "cylinders": inert,
+                    "min_o2_pct": min(min(x["o2_pct_displacement"], x["o2_pct_mixed_no_outflow"]) for x in inert.values()),
+                    "osha_limit_pct": 19.5, "o2_monitor_fitted": v("o2_monitor_fitted", cfg)}
     return out
 
 
@@ -240,6 +254,8 @@ MARGINS = [
      lambda o: o["inventory_vs_code"]["A: H2 size 300 + C2H4 size 300"]["fraction_of_base_MAQ"] <= 1.0, ""),
     ("purge time is under 30 min at the purge flow",
      lambda o: o["purge"]["minutes_at_purge_flow"] <= 30, ""),
+    ("a whole inert cylinder in the unventilated room keeps O2 at or above 19.5 %, or an O2 monitor is fitted",
+     lambda o: o["inert"]["min_o2_pct"] >= 19.5 or o["inert"]["o2_monitor_fitted"], "REQ-922"),
 ]
 
 
@@ -279,6 +295,10 @@ def to_md(o, res) -> str:
           "", "## Inert purge before any flammable gas", "", f"- {json.dumps(o['purge'])}",
           "", "## In-situ lasers (screening)", ""]
     L += [f"- {k}: {json.dumps(x)}" for k, x in o["lasers"].items()]
+    L += ["", "## Inert gas displacing air (whole size 300 cylinder, unventilated room)", "",
+          f"- Room {o['inert']['room_m3']:.0f} m3; lowest O2 {o['inert']['min_o2_pct']} % against OSHA's 19.5 %; "
+          f"O2 monitor fitted: {o['inert']['o2_monitor_fitted']}"]
+    L += [f"- {k}: {json.dumps(x)}" for k, x in o["inert"]["cylinders"].items()]
     L += ["", "## Inputs", "", "| Input | Value | Basis |", "|---|---|---|"]
     L += [f"| {k} | `{json.dumps(x['value'])}` | {x['basis']} |" for k, x in o["inputs"].items()]
     L += ["", "## Sources", ""] + [f"- `{k}`: {s}" for k, s in SOURCES.items()]
@@ -295,6 +315,7 @@ def main() -> int:
     if a.plant_fault:
         cfg["rfo_in"] = ({"hydrogen": 0.014, "ethylene": 0.006}, "PLANTED FAULT")
         cfg["cabinet_exhaust_cfm"] = (100, "PLANTED FAULT")
+        cfg["o2_monitor_fitted"] = (False, "PLANTED FAULT")
     o = compute(cfg)
     res = check(o)
     if not a.plant_fault:

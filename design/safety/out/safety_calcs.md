@@ -11,6 +11,7 @@ Screening estimates for BYU EHS review. Inputs and their basis are at the end. P
 | process exhaust stays below 25 % LFL with both MFCs failed open | pass |
 | baseline inventory stays under the base MAQ (no sprinkler or cabinet credit) | pass |
 | purge time is under 30 min at the purge flow | pass |
+| a whole inert cylinder in the unventilated room keeps O2 at or above 19.5 %, or an O2 monitor is fitted | pass |
 
 ## Growth temperature against autoignition
 
@@ -70,6 +71,12 @@ Chosen RFOs in the cabinet: {"hydrogen": {"release_slpm": 48.8, "pct_of_LFL_in_c
 - laser_raman: {"mpe_mw_cm2_0.25s": 2.55, "mpe_mw_cm2_10s": 1.01, "nohd_m": 69.7, "od_needed_0.25s": 2.0, "od_needed_10s": 2.4, "class_hint": "3B"}
 - laser_triangulation: {"mpe_mw_cm2_0.25s": 2.55, "mpe_mw_cm2_10s": 1.01, "nohd_m": 0.0, "od_needed_0.25s": 0.0, "od_needed_10s": 0.4, "class_hint": "2"}
 
+## Inert gas displacing air (whole size 300 cylinder, unventilated room)
+
+- Room 126 m3; lowest O2 19.38 % against OSHA's 19.5 %; O2 monitor fitted: True
+- argon_size300: {"released_m3": 9.51, "o2_pct_displacement": 19.38, "o2_pct_mixed_no_outflow": 19.43}
+- helium_size300: {"released_m3": 8.24, "o2_pct_displacement": 19.58, "o2_pct_mixed_no_outflow": 19.62}
+
 ## Inputs
 
 | Input | Value | Basis |
@@ -99,6 +106,8 @@ Chosen RFOs in the cabinet: {"hydrogen": {"release_slpm": 48.8, "pct_of_LFL_in_c
 | line_dead_volume_l | `0.3` | AP; tubing, MFCs and fittings between the purge valve and the tube |
 | purge_slpm | `1.0` | AP; inert purge flow |
 | purge_o2_target_pct | `1.0` | AP; O2 at the exhaust before any flammable gas opens |
+| cyl_inert_ft3 | `{"argon_size300": 336, "helium_size300": 291}` | PUB; typical size 300 contents in supplier cylinder tables (argon 336 ft3, helium 291 ft3); confirm with the supplier |
+| o2_monitor_fitted | `true` | AP; BOM line SF16 (round 3). Set False to see the margin fail |
 | laser_raman | `{"wavelength_nm": 532, "power_mw": 100, "beam_mm": 1.0, "div_mrad": 1.0}` | AP; a representative in-situ Raman laser (task 4 chooses) |
 | laser_triangulation | `{"wavelength_nm": 405, "power_mw": 0.9, "beam_mm": 1.0, "div_mrad": 1.5}` | AP; a Class 2 blue triangulation sensor (under 1 mW; the Class 2 limit is the 0.25 s MPE through a 7 mm pupil, about 0.98 mW). Task 4 chooses |
 
