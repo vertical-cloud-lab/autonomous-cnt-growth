@@ -1,6 +1,6 @@
 # CAD report: mechanical testing module, concept round 2 (KF40)
 
-Built by `design/mechanical/cad/model.py` at commit `164b201` (the commit before these outputs).
+Built by `design/mechanical/cad/model.py` at commit `0c2053a` (the commit before these outputs).
 Concept: every bought part is an envelope, and the reactor is a placeholder for the growth child's.
 Units: millimeters.
 
@@ -16,7 +16,7 @@ Units: millimeters.
 | probe_stage | insitu | envelope | 168.00 | not modeled | M21 |
 | probe_pusher | insitu | aluminum 6061 | 13.82 | 37.3 | M12 |
 | probe_shaft | insitu | stainless 304 | 6.03 | 48.3 | M20 |
-| probe_load_cell | insitu | envelope | 7.09 | not modeled | M03 |
+| probe_load_cell | insitu | envelope | 7.09 | not modeled | M02 |
 | probe_tip | insitu | alumina | 0.00 | 0.0 | M25 |
 | probe_pushrod | insitu | fused quartz | 11.74 | 25.8 | M24 |
 | probe_sheath | insitu | fused quartz | 35.24 | 77.5 | M30 |

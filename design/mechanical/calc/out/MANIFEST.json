@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-09T08:33:55Z",
-  "git_commit": "89b8f5e334557a9fb697aff2b30683fb53831332",
+  "generated_utc": "2026-12-09T08:38:35Z",
+  "git_commit": "0c2053add353088e1970d261c81f133db345935b",
   "git_dirty": false,
   "sources": [
     "design/mechanical/calc/sizing.py"
@@ -15,13 +15,13 @@
   "files": [
     {
       "path": "flat_punch_forces.png",
-      "bytes": 119103,
-      "sha256": "4af835f6c4a4b2b7683181254748a08e64c8e17998add78013f3c83e2ff7b056"
+      "bytes": 119461,
+      "sha256": "c027c9d94d6095d706a085118febaeb1cadc9771007c3a9c7d737001741cca09"
     },
     {
       "path": "foil_bending_share.png",
-      "bytes": 142360,
-      "sha256": "2d78aba5977439e596ead043e815e142a992db5e60fc8eed9001d19d8353f7ae"
+      "bytes": 142717,
+      "sha256": "218c672825c1034a894ae44ab3f9503408382b90ae266c21a32846dc379ebac0"
     },
     {
       "path": "reed_resonance.png",
@@ -30,8 +30,8 @@
     },
     {
       "path": "sizing.json",
-      "bytes": 6794,
-      "sha256": "6cc07b53117a5c795043a4e0c0cdcb9fba647454a8e6a4d20fa35280bc2979ef"
+      "bytes": 7278,
+      "sha256": "d2af61de1aab8a650d90ba23e381776d42cacce0bb8c14d2e8c8931fdf6280c0"
     }
   ]
 }
