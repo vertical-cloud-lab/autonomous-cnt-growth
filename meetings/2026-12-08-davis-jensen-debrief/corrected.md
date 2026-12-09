@@ -35,7 +35,7 @@ or learn Slurm scripts.
 
 **[01:09]** We talked about what the system might do and what it might look like.
 
-**Mechanical testing.** **[01:18]** We talked about mechanical tests. **[01:41]** [Brian] threw out the
+**Mechanical testing.** **[01:18]** We talked about mechanical tests. **[01:41]** Brian threw out the
 idea of nanoindentation. I brought up whether we'd need a custom shape: maybe just a square, or
 something different. We've got Vickers hardness, but we could use different indentation profiles to get
 different properties. I'm thinking of piercing the forest, if you will, while we're growing it.
@@ -68,7 +68,7 @@ getting specifications, and getting 3D dimensions and measurements for things as
 
 **Roles and timeline.** **[05:25]** Rob would lead as PI. I'm going to help as much as I can with the
 technical work. **[05:39]** I think it opens January 4th, and it's due January 29th. So I could also get
-the [Kuali record] started there.
+the Kuali record started there.
 
 **Ordering.** **[05:48]** We talked a little about order automation. We'll probably end up doing some
 kind of autofill for the orders, but there will very likely be hundreds of individual pieces ordered, so
@@ -126,7 +126,7 @@ or two of things like that. **[10:04]** I'm going to need a lot of cringe filter
 | 00:33 | generative (R, B); general (T, A, C) | generative prototyping | Near tie: raw favors "general" by 0.8; PMI favors "generative" by 4.5 |
 | 00:59 | HPC transaction (R); HPC and such (T); HPC consumption (A); HPC to (B) | HPC is more accessible | Unchanged from v1 |
 | 01:24 | "oops, what was I saying?" (B, C); missing in R, A | dropped | False start. Its window (01:20–01:40) is one of two the word-count check flagged (A's VAD and R missed it); the other is B's "Thank you." at 10:20 |
-| 01:41 | throughout (R); riding throughout (T); writing throughout (A, C); Brian threw out (B) | [Brian] threw out the idea of nanoindentation | **Changed** from v1's "I brought up nanoindentation". "Brian threw out" is the best raw score and beats "Rob threw out" by 10.4 and "I threw out" by 11.6 nats (PMI: 146.9 vs 138.6 and 126.9). "I brought up" follows, for the custom shape |
+| 01:41 | throughout (R); riding throughout (T); writing throughout (A, C); Brian threw out (B) | Brian threw out the idea of nanoindentation | **Changed** from v1's "I brought up nanoindentation". "Brian threw out" is the best raw score and beats "Rob threw out" by 10.4 and "I threw out" by 11.6 nats (PMI: 146.9 vs 138.6 and 126.9). "I brought up" follows, for the custom shape **Confirmed by Sterling (Dec 8).** |
 | 01:41 | nano indentation | nanoindentation | |
 | 01:50 | would we have just sort of a square instead of like what we do different | maybe just a square, or something different | v1's "flat square instead of a standard tip" added "flat" and "standard tip"; removed |
 | 01:56 | Vickers (R, B); vicar's (T, A) | Vickers hardness | |
@@ -139,7 +139,7 @@ or two of things like that. **[10:04]** I'm going to need a lot of cringe filter
 | 04:29 | proposed (R); posed (T, A, B) | being [proposed] | The audio favors "posed" (raw +2.9, PMI +6.0); read as a clipped "proposed", with the same meaning |
 | 05:00 | biller materials (R); bill of materials (T, A, B) | bill of materials | |
 | 05:39 | opens January 4th … due January 29th (all) | opens January 4th … due January 29th | Matches NSF MRI solicitation [NSF 27-500](https://www.nsf.gov/funding/opportunities/mri-major-research-instrumentation-program/nsf27-500/solicitation) (posted Nov 6, 2026): first window Jan 4 – Jan 29, 2027, due 5 p.m. submitter's local time. Organizational submission limits are eliminated, so this is NSF's own window, not a BYU limited-submission round |
-| 05:46 | quality record (R, T, A, B, C) | the [Kuali record] | **Changed** from v1's "[the Claude repo]". All five decodes hear "quality record", including A (with "Claude" in its prompt) and a decode with "Claude repo" or "Kuali Research" as hotwords. "Claude repo" scores last by every measure (raw −32.3 vs "quality record"; PMI 35.5, the lowest). "Kuali" (KWAH-lee) accounts for the sound, and BYU routes proposals through Kuali Research: a selected MRI proposal must be "ready for internal approvals within Kuali Research 10 business days before the institutional deadline" ([BYU Research Development](https://researchdevelopment.byu.edu/limited-submission-opportunities-nsf-major-research-instrumentation)). Raw favors the literal "quality" by 7.5; PMI favors "Kuali" (65.7 vs 57.8), partly because "Kuali" has two more tokens. Needs Sterling's confirmation |
+| 05:46 | quality record (R, T, A, B, C) | the Kuali record | **Changed** from v1's "[the Claude repo]". All five decodes hear "quality record", including A (with "Claude" in its prompt) and a decode with "Claude repo" or "Kuali Research" as hotwords. "Claude repo" scores last by every measure (raw −32.3 vs "quality record"; PMI 35.5, the lowest). "Kuali" (KWAH-lee) accounts for the sound, and BYU routes proposals through Kuali Research: a selected MRI proposal must be "ready for internal approvals within Kuali Research 10 business days before the institutional deadline" ([BYU Research Development](https://researchdevelopment.byu.edu/limited-submission-opportunities-nsf-major-research-instrumentation)). Raw favors the literal "quality" by 7.5; PMI favors "Kuali" (65.7 vs 57.8), partly because "Kuali" has two more tokens. Needs Sterling's confirmation **Confirmed by Sterling (Dec 8).** |
 | 05:49 | auto film (R); autofill (T, A, B) | autofill | |
 | 06:09 | digikey and McMaster (all) | DigiKey and McMaster-Carr | |
 | 06:23 | Don futaba (R); Don Fitaba (T); Don fataba (A, B) | Don Futaba | Don N. Futaba, AIST (Japan), known for water-assisted "super-growth" CVD of single-wall CNT forests ([Hata, Futaba et al., *Science* 2004](https://doi.org/10.1126/science.1104962)). A search snippet from mrs.org lists him as lead organizer of MRS Fall 2026 symposium MT03, "AI-Driven Workflows and Autonomous Platforms for Functional Material Design and Catalysis", which fits "invited me to give that talk"; mrs.org blocked a direct read, so that part is unconfirmed |

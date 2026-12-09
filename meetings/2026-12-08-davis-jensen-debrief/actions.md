@@ -13,7 +13,7 @@ recalled in his memo, not minutes agreed by everyone. `[Brackets]` mark transcri
 | Sterling | Go "a bit wild" exploring the instrument with the LPBF protocol: what it looks like, specific parts, bill of materials, costing, lead times, everything the build needs | Before the deadline | 04:36 |
 | Sterling | Help as much as he can with the technical work | Ongoing | 05:28 |
 | Sterling | Follow up with Rob on which scientific questions only this instrument can answer | Not stated | 04:08, 07:18 |
-| Sterling | Get the [Kuali record] started for the proposal | Before Jan 29, 2027; see the internal-routing date below | 05:46 |
+| Sterling | Get the Kuali record started for the proposal | Before Jan 29, 2027; see the internal-routing date below | 05:46 |
 | Sterling | Explore what simulations of CNT growth could be run (molecular dynamics or otherwise) | Not stated | 06:58, 07:46 |
 | Sterling | Make the system design iterative and self-checking on processing and assembly | Ongoing | 07:52 |
 | Sterling | Ask for example MRI proposals and crowdsource; ask Taylor [Sparks] for one or two | Not stated | 09:47 |
@@ -50,7 +50,7 @@ drafts goes under `outreach/` for Sterling to send.
    mobile base; autonomous prototyping and assembly. What do the arm and base add to the budget, and
    what do they let the instrument do that it couldn't otherwise?
 10. Transcript guesses only Sterling can settle (see the table in [`corrected.md`](corrected.md)): the
-    [Kuali record] at 05:46 (v1 had "Claude repo"), [Brian] proposing nanoindentation at 01:41, "with
+    Kuali record at 05:46 (v1 had "Claude repo"), Brian proposing nanoindentation at 01:41, "with
     some [prods] [on our side]" at 09:00, "[with Rob]" at 07:34, Benji [Maruyama] and Taylor [Sparks].
 
 ## Dates
