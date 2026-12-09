@@ -762,8 +762,8 @@ def render(L: Layout, first_fail, preview: bool, out: Path):
     rows_m, mlo_s, mhi_s = callout_rows(m_ids[:12], bom)
     mlo, mhi = mod.get("mechanical", (0, 0))
     tb = mv.bounds("st:isolation_table")
-    mcam = ((tb[0] + tb[1]) / 2 + 1500, (tb[2] + tb[3]) / 2 + 2300, 2300), ((tb[0] + tb[1]) / 2, (tb[2] + tb[3]) / 2 + 150, 950)
-    mcam = (np.array(mcam[0]), np.array(mcam[1]))
+    ho = np.array(L.sts["mechanical"].handoff, float)
+    mcam = (ho + np.array([1100.0, 1500.0, 950.0]), ho + np.array([0.0, -40.0, 60.0]))
     cam0 = mv.cam
     for k in range(int(1.2 * FPS)):
         mv.look(*blend(cam0, mcam, (k + 1) / (1.2 * FPS)))
@@ -854,12 +854,12 @@ def render(L: Layout, first_fail, preview: bool, out: Path):
         return ctr + v * dist, ctr
 
     lab_pts = lambda x: [  # noqa: E731
-        ((gc[0] - 300, gc[1], 2350 + 300 * x), f"Growth module {krange(glo, ghi)}", (252, 228, 190)),
-        ((gc[0] + 500, gc[1] + 250, 1700 + 900 * x), f"In-situ {krange(ilo, ihi)}", (214, 234, 248)),
-        ((3100, 600, 1750 + 700 * x), f"Mechanical {krange(mlo, mhi)}", (220, 230, 220)),
+        ((gc[0] - 700, gc[1] - 100, 1900 + 300 * x), f"Growth module {krange(glo, ghi)}", (252, 228, 190)),
+        ((gc[0] + 350, gc[1] + 600 + 500 * x, 1300 + 900 * x), f"In-situ {krange(ilo, ihi)}", (214, 234, 248)),
+        ((3100, 600, 1300 + 700 * x), f"Mechanical {krange(mlo, mhi)}", (220, 230, 220)),
         ((last.t_robot[0, 3], last.t_robot[1, 3], 1500 + 700 * x), f"Robotics {krange(rlo, rhi)}", (230, 220, 240)),
-        ((6600, 4700, 2100), f"Safety and facility {krange(slo, shi)} (gas cabinet shown)", (250, 215, 215)),
-        ((gc[0] - 560, gc[1] - 200, 900), f"Control {krange(clo, chi)}", (235, 235, 235)),
+        ((6600, 4700, 2100), f"Safety {krange(slo, shi)}", (250, 215, 215)),
+        ((gc[0] - 560, gc[1] - 200, 700), f"Control {krange(clo, chi)}", (235, 235, 235)),
     ]
 
     def explode(x):
