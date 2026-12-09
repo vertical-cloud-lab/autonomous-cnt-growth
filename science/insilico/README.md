@@ -23,7 +23,7 @@
    newly grown slice: rho_new = (dm/dt) / (A dH/dt).
 2. **Mass resolution** (hand calculation, confirmed by 300-trial Monte Carlo per level): to resolve a 20 %
    change between 50 um slices at 3 sigma for a forest of 0.03 g/cm3, one 1 Hz mass sample needs a noise
-   of about 20 um or better on a 10 x 10 mm substrate, and about 6 ug on 5 x 5 mm. In the Monte Carlo,
+   of about 20 ug or better on a 10 x 10 mm substrate, and about 6 ug on 5 x 5 mm. In the Monte Carlo,
    10 ug noise on 1 cm2 recovers each slice's density to 3.5 % (median RMS) and detects the decay in
    every trial; 30 ug detects it in 90 % of trials; 100 ug in 6 %. On 0.25 cm2, 3 ug is needed.
 3. **Height resolution:** to see a 10 % change in growth rate within a 10 s window at 1 Hz (the response

@@ -41,7 +41,7 @@ INPUTS = {
     "beta_um_per_s": {"value": 1.0, "source": "agent-proposed, inside the 0.1 to 10 um/s range of the papers in science/bibliography.md (kinetics)"},
     "tau_v_min": {"value": 10.0, "source": "agent-proposed catalyst lifetime, inside the minutes-scale lifetimes of the growth-decay model (Futaba et al. 2005)"},
     "run_min": {"value": 20.0, "source": "agent-proposed: two lifetimes"},
-    "rho0_g_per_cm3": {"value": 0.03, "source": "order of as-grown forest mass density (Futaba et al. 2006 report about 0.029 g/cm3 for SWCNT forests); see bibliography, porosity"},
+    "rho0_g_per_cm3": {"value": 0.03, "source": "near the low end of the 0.018 to 0.95 g/cm3 range of forest densities cited by Pathak et al. 2013 (doi:10.1021/nn402710j), where mass resolution is hardest; agent-proposed"},
     "decay_fraction_B": {"value": 0.5, "source": "agent-proposed: scenario B loses half its growing tubes by the end of the run"},
     "area_cm2": {"value": [1.0, 0.25], "source": "agent-proposed sample areas: 10 x 10 mm and 5 x 5 mm substrates"},
     "slice_um": {"value": 50.0, "source": "agent-proposed depth resolution of the density profile"},

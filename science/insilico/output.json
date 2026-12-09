@@ -86,7 +86,7 @@
     },
     "rho0_g_per_cm3": {
       "value": 0.03,
-      "source": "order of as-grown forest mass density (Futaba et al. 2006 report about 0.029 g/cm3 for SWCNT forests); see bibliography, porosity"
+      "source": "near the low end of the 0.018 to 0.95 g/cm3 range of forest densities cited by Pathak et al. 2013 (doi:10.1021/nn402710j), where mass resolution is hardest; agent-proposed"
     },
     "decay_fraction_B": {
       "value": 0.5,
@@ -142,10 +142,10 @@
       "source": "fixed for repeatability"
     }
   },
-  "input_sha256": "016e07af237bf8ea4dbc87f1ded8a07c57f60e08f450168a84f8914e02dc7ddb",
+  "input_sha256": "80445f3c3f58e0e005bad76355547ce9926890dc9c72a58c1c6927cf9cf8add7",
   "versions": {
     "python": "3.14.4",
     "numpy": "2.5.5"
   },
-  "run_s": 1.0
+  "run_s": 0.7
 }

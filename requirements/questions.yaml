@@ -1,0 +1,425 @@
+# requirements/questions.yaml: the science questions the instrument exists to answer (SQ-nn).
+# Format and rules: .claude/skills/requirements-and-risks/templates/questions.yaml.
+# memo-quotes: M-26-16
+#
+# Candidates from the science-case task (issue 17, task 1 of the issue 9 kickoff), all agent-proposed.
+# None is accepted: each becomes `accepted` only in a named person's own words (Rob Davis first),
+# quoted verbatim with the date and the link. The prose version, with the literature, the precedent
+# table and the ranking, is science/questions.md; the bibliography (every DOI checked at Crossref by
+# science/literature/build_bib.py) is science/bibliography.md.
+#
+# Before writing one, read proposal/national-priorities.md (PR 15): the memo asks for AI with
+# "clear justification for why the problem requires AI-specific methods" (M-26-16, p. 5), so each
+# question also says why its decisions have to be made by a closed loop (why_closed_loop, an extra
+# field trace_check.py ignores). Every number under `measurements` is agent-proposed; the in-situ task
+# (issue 20) and the mechanical task (issue 21) own the methods. The height and mass figures come from
+# the in-silico check in science/insilico/ (simulation, not validated).
+#
+# Capabilities the questions rely on (science/questions.md, section 2):
+#   C1 height and deposited mass of the same forest, in situ, every run
+#   C2 gas composition changed during a run in response to C1
+#   C3 mechanical tests (shaped punches, cyclic loading, bending of foil) in the growth chamber
+#   C4 a complete, time-stamped record of every run, failed runs included
+#   C5 a closed loop (agent and robot) choosing the next experiment and acting within a run
+
+- id: SQ-01
+  question: >-
+    What stops a forest from growing? When growth slows and stops, is it because each nanotube grows
+    more slowly (catalyst deactivation), because nanotubes stop one by one until too few remain to
+    carry the forest (collective termination), or because the carbon source no longer reaches the
+    base (diffusion through the forest); and which mechanism dominates as the ethylene, hydrogen and
+    water levels, the temperature, the catalyst thickness and the substrate change?
+  why_it_matters: >-
+    Termination limits forest height and sets the density profile that controls mechanics and
+    infiltration, and its cause is disputed. A catalyst-lifetime decay model fits growth curves
+    (Futaba et al. 2005, doi:10.1103/PhysRevLett.95.056104), yet growth also stops abruptly after a
+    steady decay, which decay and diffusion models miss (Meshot and Hart 2008, doi:10.1063/1.2889497).
+    Bedewy et al. (2009, doi:10.1021/jp904152v) traced termination to a collective loss of the
+    self-supporting structure once the number of growing tubes decays below about 1.7e9 per cm2,
+    using forests grown for different durations and weighed after growth.
+  only_this_instrument: >-
+    Height and deposited mass of the same forest, measured in situ during every run (C1), give the
+    density of each newly grown slice, which separates "each tube slows" from "fewer tubes grow";
+    height alone cannot (science/insilico). Bedewy et al. made this calculation across many forests
+    stopped at different times, so it carried the scatter between runs; here it is made on one forest
+    as it grows. Perturbations that separate catalyst ageing from supply limits (stop the carbon feed,
+    step the hydrogen, water or ethylene) are issued when that forest reaches a measured state, such
+    as half its initial growth rate (C2). The commercial systems checked log set points, not the
+    forest, and cannot time an action to it.
+  why_closed_loop: >-
+    The moment to perturb depends on the forest's own measured kinetics, which vary from run to run
+    (SQ-08), so the decision is made during the run within seconds. Across runs, the agent chooses the
+    next condition and perturbation that best separates the candidate mechanisms; the space (gases,
+    temperature, catalyst, substrate, perturbation kind and timing) is too large to grid.
+  commercial_check:
+    - system: "CVD Equipment ET3000EXT (FirstNano EasyTube 3000EXT), hot-wall tube CVD"
+      link: "https://cvdequipment.com/firstnano-systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "3-zone furnace to 1200 C; up to 16 MFC gas lines; recipe editing, real-time process control and data logging; interlocks; residual gas analyzer option"
+      lacks: "no in-situ measurement of forest height or mass; a recipe cannot respond to the forest; no external programming interface named on the page"
+    - system: "Aixtron BM Pro (formerly Black Magic), cold-wall thermal and plasma CVD"
+      link: "https://www.polyu.edu.hk/umf/facility/cleanroom/aixtron-bm-pro-4-pecvd/"
+      checked: 2026-12-09
+      offers: "substrates to 4 in; 300 C/min heater; closed-loop infrared wafer temperature control; automatic process control (facility listing; no current product page found on aixtron.com)"
+      lacks: "no in-situ measurement of the forest listed; no mass measurement; no response to the forest"
+    - system: "Linkam CCR1000 catalysis cell, heated gas cell for in-situ Raman"
+      link: "https://www.linkam.co.uk/ccr1000"
+      checked: 2026-12-09
+      offers: "ambient to 1000 C at up to 200 C/min; gas flow; windows for brightfield and Raman microscopy"
+      lacks: "optical and Raman access to a small sample under a window; no height or mass of a millimeter-tall forest; no mechanics"
+  measurements:
+    - "forest height: 0 to 5 mm; noise 1 um or better at 1 Hz or faster, and 0.3 um to see a 10 % change in a 1 um/s growth rate within 10 s (science/insilico)"
+    - "deposited mass on the growth substrate: 0 to 50 mg above the substrate and holder; noise about 10 ug per 1 Hz sample on a 10 x 10 mm substrate, 3 ug on 5 x 5 mm; drift under 10 ug over 10 min (science/insilico)"
+    - "gas composition at the substrate: a commanded step reaches the substrate within 10 s (residence time to be modeled, issue 22)"
+    - "substrate temperature: 550 to 900 C, uniform and stable to 2 C"
+    - "water and oxygen in the feed gas: ppm level, logged every run"
+  references:
+    - "doi:10.1103/PhysRevLett.95.056104"
+    - "doi:10.1063/1.2889497"
+    - "doi:10.1021/jp904152v"
+  source: "agent-proposed (issue 17) from the debrief 2026-12-08, [02:52] to [03:44], and the literature in science/bibliography.md"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: >-
+    Riskiest part: in-situ mass at growth temperature in flowing gas (buoyancy and drag drift); a
+    blank-substrate test should come first (in-situ task, issue 20).
+
+- id: SQ-02
+  question: >-
+    How do the gas ratios, the catalyst thickness and the substrate set a forest's porosity (mass
+    density) and its profile from top to bottom, and can a forest be grown to a target profile
+    (uniform, or graded on purpose) by changing the gas during growth in response to the measured
+    density?
+  why_it_matters: >-
+    Porosity is what Rob's group is most interested in (debrief, 03:33); it governs infiltration,
+    transport and mechanics. Reported forest densities span 0.018 to 0.95 g/cm3 (as cited by Pathak et
+    al. 2013, doi:10.1021/nn402710j). Density varies along the height because the number of growing
+    tubes decays before termination (Bedewy et al. 2009, doi:10.1021/jp904152v), and in micropillars
+    failure and compressive stress were "uniquely linked to relative density gradients" (Pathak et al.
+    2013), with density judged from SEM images after growth.
+  only_this_instrument: >-
+    In-situ height and mass (C1) give the density of each slice as it forms, and the gas can be changed
+    during the run to hold or grade it (C2). A commercial system gives one average density after growth
+    (weigh, measure); a profile needs X-ray attenuation, image analysis or sectioning afterward, and
+    nothing steers it while it forms.
+  why_closed_loop: >-
+    Holding density on target is feedback during the run. Learning how gas changes move density, across
+    catalysts and substrates, takes many runs in a space too large to grid; the agent chooses runs where
+    its model of that response is least certain.
+  commercial_check:
+    - system: "CVD Equipment ET3000EXT (FirstNano EasyTube 3000EXT), hot-wall tube CVD"
+      link: "https://cvdequipment.com/firstnano-systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "programmable gas flows over time; data logging"
+      lacks: "no in-situ density or mass; gas changes follow the recipe's clock, not the forest"
+    - system: "Moorfield nanoCVD-8G, benchtop rapid-heating CVD"
+      link: "https://qdusa.com/siteDocs/productBrochures/Moorfield_Nanotechnology_nanoCVD-8G_Graphene_Brochure.pdf"
+      checked: 2026-12-09
+      offers: "1100 C; 20 x 40 mm2 substrates; stored recipes; data logging and recipe upload through NanoConnect"
+      lacks: "marketed for graphene; no in-situ monitoring of the film; no mass measurement"
+  measurements:
+    - "forest height and deposited mass as SQ-01, giving density per 50 um slice to 20 % at 3 sigma (science/insilico)"
+    - "post-growth check of the profile: weighing, plus X-ray attenuation or SEM along the height"
+    - "gas changes that reach the substrate within 10 s, logged on the same time base as height and mass"
+  references:
+    - "doi:10.1021/nn402710j"
+    - "doi:10.1021/jp904152v"
+  source: "agent-proposed (issue 17) from the debrief 2026-12-08, [03:13] to [03:44] (gas ratios, deposition thickness, substrate type, porosity), and the literature in science/bibliography.md"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: >-
+    Alignment is folded in here rather than asked separately: the in-situ record maps every depth of
+    the forest to the time it grew (C4), so post-growth depth profiles of alignment (SEM, Raman, X-ray)
+    become time series. Riskiest part: as SQ-01, and whether a gas change moves density fast enough to
+    grade it within one forest's lifetime.
+
+- id: SQ-03
+  question: >-
+    Is a forest's catalyst lifetime fixed by its starting conditions, or does it depend on the path:
+    can changing the ethylene, hydrogen and water during growth, in response to the measured growth
+    rate, give a longer lifetime and a taller forest than the best constant recipe, and which
+    deactivation mechanism does the winning path avoid?
+  why_it_matters: >-
+    Lifetime sets height and yield, and constant recipes have been tuned for it: water added to the
+    feed enhances catalyst activity and lifetime (Hata et al. 2004, doi:10.1126/science.1104962), and
+    growth kinetics show "a scale relationship between the carbon source and water" (Futaba et al.
+    2005, doi:10.1103/PhysRevLett.95.056104). Closed-loop CNT growth so far changed conditions between
+    runs, each run at fixed conditions (ARES: Nikolaev et al. 2016, doi:10.1038/npjcompumats.2016.31).
+  only_this_instrument: >-
+    It needs the forest's growth rate during the run (C1) and the authority to change the gas within
+    seconds (C2). Commercial systems run recipes written beforehand; a recipe can change the gas at
+    set times but cannot respond to the forest.
+  why_closed_loop: >-
+    The clearest case for the memo's test: the decision exists only inside a run, it depends on what
+    that forest is doing, and the space of time-varying recipes is far too large to search by hand. The
+    agent learns a policy (when and how far to change each gas) from the in-situ signal.
+  commercial_check:
+    - system: "CVD Equipment ET3000EXT (FirstNano EasyTube 3000EXT), hot-wall tube CVD"
+      link: "https://cvdequipment.com/firstnano-systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "preprogrammed recipes; real-time process control of temperature and flows"
+      lacks: "no signal from the forest to respond to; no programming interface for an outside agent named on the page"
+    - system: "Aixtron BM Pro (formerly Black Magic), cold-wall thermal and plasma CVD"
+      link: "https://www.polyu.edu.hk/umf/facility/cleanroom/aixtron-bm-pro-4-pecvd/"
+      checked: 2026-12-09
+      offers: "automatic process control with fast heating"
+      lacks: "no in-situ growth signal; recipes are fixed before the run"
+  measurements:
+    - "forest height as SQ-01 (0.3 um noise at 1 Hz for a 1 um/s forest)"
+    - "gas composition: a commanded step reaches the substrate within 10 s; flows and composition logged on the same time base as height"
+    - "deposited mass as SQ-01, to tell which mechanism a steered recipe avoids"
+  references:
+    - "doi:10.1126/science.1104962"
+    - "doi:10.1103/PhysRevLett.95.056104"
+    - "doi:10.1038/npjcompumats.2016.31"
+  source: "agent-proposed (issue 17) from the debrief 2026-12-08, [03:13] (adjusting ethylene and other gas ratios) and [08:31] (AI native), and the literature in science/bibliography.md"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: >-
+    Riskiest part: a gas residence time in the reactor longer than the forest's response time; the gas
+    flow model (simulation task, issue 22) should check it before the reactor type is chosen (issue 19).
+
+- id: SQ-04
+  question: >-
+    How do the gas ratios, the catalyst thickness and the substrate, through the density profile and
+    structure they produce, set a forest's response to flat and shaped punches and to cyclic loading
+    (stiffness, where and at what stress buckling starts, recovery, dissipation)? Does the in-situ
+    density of a slice predict where buckling starts, and does a forest tested hot in the growth
+    chamber respond like the same forest after cooling in inert gas and after air exposure?
+  why_it_matters: >-
+    The PI and Brian Jensen want mechanical tests built in (debrief, 01:18 to 03:45). Reported moduli
+    and buckling strengths of forests range "from sub-MPa ... to tens of MPa ... to GPa", and
+    "No quantitative theory exists which can predict the mechanical response of carbon nanotube
+    networks as a function of their local microstructural attributes like density, porosity, and
+    tortuosity" (Pathak et al. 2013, doi:10.1021/nn402710j). Forests grown to one recipe scatter: a
+    63 % coefficient of variation in density across 280 runs (Oliver et al. 2013, doi:10.1021/nn400507y).
+  only_this_instrument: >-
+    Every tested forest has its own measured growth history and density profile (C1, C4) and is tested
+    in the growth chamber without being cooled, handled or exposed to air, or with each of those as a
+    controlled variable on the same forest (C3). A commercial furnace plus a commercial nanoindenter
+    can map recipe settings to mechanics one forest at a time; it cannot give each test the forest's
+    own history, so its maps carry the scatter between forests grown to the same recipe.
+  why_closed_loop: >-
+    Each data point costs a growth and a test. The agent picks the next growth condition and test where
+    its mechanics model is least certain, which is how a map of a large space gets built within an
+    award; the in-silico comparison with a designed grid (simulation task, issue 22) should say by how
+    much.
+  commercial_check:
+    - system: "Bruker Hysitron PI 89 SEM PicoIndenter with heating"
+      link: "https://www.bruker.com/en/products-and-solutions/test-and-measurement/nanomechanical-instruments-for-sem-tem/sem-and-tem-heating.html"
+      checked: 2026-12-09
+      offers: "indentation and compression with sample and probe heaters (options to 800 and 1000 C) in SEM high vacuum"
+      lacks: "tests in vacuum, not in growth gas; the forest must be cooled, removed from the reactor, exposed to air and mounted; no link to the forest's growth history"
+    - system: "CVD Equipment ET3000EXT (FirstNano EasyTube 3000EXT), hot-wall tube CVD"
+      link: "https://cvdequipment.com/firstnano-systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "forest growth to a recipe"
+      lacks: "no mechanical testing; no in-situ density profile to attach to a later test"
+  measurements:
+    - "punch force: about 10 uN to 1 N, noise near 1 uN (agent-proposed; the mechanical task, issue 21, sets it)"
+    - "punch displacement: 2 mm or more of travel, noise near 0.1 um"
+    - "cyclic loading: 0.01 to 10 Hz"
+    - "punch shapes: flat, square and sharp ('piercing'); tests at growth temperature in growth gas, after cooling in inert gas, and after air exposure"
+    - "forest height and mass as SQ-01, for the density profile of each tested forest"
+  references:
+    - "doi:10.1021/nn402710j"
+    - "doi:10.1021/nn400507y"
+  source: "agent-proposed (issue 17) from the debrief 2026-12-08, [01:18] to [02:24] and [03:45] (nanoindentation with custom shapes, cyclic loading, infiltrated specimens), and the literature in science/bibliography.md"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: >-
+    Riskiest part: weak signals from sparse as-grown forests (debrief, 03:45). The mechanical task's
+    first test, indenting forests grown in an existing furnace, settles the force range.
+
+- id: SQ-05
+  question: >-
+    How does a compressive load applied to a forest while it grows change its growth rate, its structure
+    (buckling, density, alignment) and its termination? What is the force-velocity relation of a growing
+    forest, and does load hasten or delay termination?
+  why_it_matters: >-
+    It is the mechanochemistry of growth, and Sterling's "piercing the forest ... while we're growing
+    it" (debrief, 02:08). Hart and Slocum (2006, doi:10.1021/nl0524041) placed weights on catalyst
+    substrates before growth and report an average force output of about 0.16 nN per nanotube, with
+    thickness after a fixed time and alignment falling as pressure rose: "the first indication of
+    mechanochemical effects on CNT growth reactions". Their loads were static and growth was judged at
+    the end; the termination picture of Bedewy et al. (2009, doi:10.1021/jp904152v) is itself
+    mechanical (loss of the self-supporting structure).
+  only_this_instrument: >-
+    A force-controlled punch acts on the forest inside the hot zone while it grows, with height and mass
+    measured at the same time (C1, C3), and the load can change during the run. No commercial CVD system
+    has a load frame in the hot zone, and the commercial heated indenters checked work in an SEM's
+    vacuum, not in growth gas.
+  why_closed_loop: >-
+    The punch must follow a surface rising at micrometers per second under force control, and loads are
+    best applied at set points in that forest's own kinetics (for example at half its expected
+    lifetime), which only the in-situ signal reveals.
+  commercial_check:
+    - system: "Bruker Hysitron PI 89 SEM PicoIndenter with heating"
+      link: "https://www.bruker.com/en/products-and-solutions/test-and-measurement/nanomechanical-instruments-for-sem-tem/sem-and-tem-heating.html"
+      checked: 2026-12-09
+      offers: "force-controlled indentation with heated sample and probe, in SEM vacuum"
+      lacks: "no growth gas, no growth; cannot load a forest while it grows"
+    - system: "CVD Equipment ET3000EXT (FirstNano EasyTube 3000EXT), hot-wall tube CVD"
+      link: "https://cvdequipment.com/firstnano-systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "forest growth"
+      lacks: "no load frame, force sensor or displacement measurement in the hot zone"
+  measurements:
+    - "punch force: about 0.1 mN to 1 N, noise near 10 uN (order of magnitude: 0.16 nN per tube at 1e9 to 1e10 tubes per cm2 is about 2 to 16 kPa, or 1 to 13 mN on a 1 mm punch)"
+    - "punch position: noise near 0.1 um while tracking a surface rising at up to 10 um/s"
+    - "environment: 600 to 850 C in growth gas; punch materials that survive it and shed carbon deposits"
+    - "forest height and mass as SQ-01"
+  references:
+    - "doi:10.1021/nl0524041"
+    - "doi:10.1021/jp904152v"
+  source: "agent-proposed (issue 17) from the debrief 2026-12-08, [01:41] to [02:13] (nanoindentation; piercing the forest while it grows), and the literature in science/bibliography.md"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: >-
+    Highest hardware risk of the set: a probe in the hot zone (thermal drift, carbon deposition on the
+    punch, the gas flow it disturbs). The mechanical and growth tasks (issues 21 and 19) should say
+    whether it is feasible before the proposal promises it.
+
+- id: SQ-06
+  question: >-
+    Grown on thin stainless steel foil, how much stress does a forest exert on its substrate as it grows,
+    and what does it add to the foil's bending stiffness and damping afterward, as-grown and
+    infiltrated?
+  why_it_matters: >-
+    Rob proposed growing on thin stainless foil and using three-point bending to separate out the
+    nanotubes' response (debrief, 02:24). Aligned nanotubes grow directly on bulk metals (Talapatra et
+    al. 2006, doi:10.1038/nnano.2006.56). A growing forest exerts force on what holds it (Hart and
+    Slocum 2006, doi:10.1021/nl0524041), so a thin foil should bend as the forest grows.
+  only_this_instrument: >-
+    The foil's own bending response is measured in the chamber after the same heat treatment and before
+    growth, then again after growth, on the same specimen (C3), so the foil's change during the thermal
+    cycle is not mistaken for the forest's; and its curvature is followed during growth through a
+    viewport. A commercial bend tester needs the foil removed, giving one state per specimen after
+    handling, and no commercial CNT growth system offers curvature sensing.
+  why_closed_loop: >-
+    Weak: this question is mainly about measuring one specimen before, during and after growth without
+    handling, which a scripted sequence does. The agent's role is choosing foil treatments and
+    catalysts across a campaign.
+  commercial_check:
+    - system: "k-Space kSA MOS multi-beam optical stress sensor"
+      link: "https://k-space.com/product/mos/"
+      checked: 2026-12-09
+      offers: "real-time substrate curvature and stress through Stoney's equation; radius-of-curvature resolution in the 20 to 50 km range; mounts on a process chamber viewport"
+      lacks: "a sensor, not a growth system; needs a viewport facing the substrate, which the CNT systems checked do not offer for this"
+    - system: "CVD Equipment ET3000EXT (FirstNano EasyTube 3000EXT), hot-wall tube CVD"
+      link: "https://cvdequipment.com/firstnano-systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "growth on substrates up to 150 x 150 mm"
+      lacks: "no curvature measurement; no bending test; the foil must be removed to test it"
+  measurements:
+    - "foil curvature during growth: radius of curvature resolved to meters or better on a 10 to 50 um foil (agent-proposed; in-situ task, issue 20)"
+    - "three-point bending of the foil in the chamber before and after growth: force about 1 mN to 1 N, deflection noise near 0.1 um"
+    - "temperature uniformity along the foil within 5 C"
+  references:
+    - "doi:10.1038/nnano.2006.56"
+    - "doi:10.1021/nl0524041"
+  source: "agent-proposed (issue 17) from the debrief 2026-12-08, [02:24] (three-point bending of forests grown on thin stainless foil, Rob), and the literature in science/bibliography.md"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: >-
+    Riskiest part: catalyst and support on stainless foil (adhesion, iron and chromium diffusion); the
+    growth task (issue 19) owns the substrate choice.
+
+- id: SQ-07
+  question: >-
+    How do an as-grown forest's density profile and the infiltration conditions set how carbon (or
+    another material) fills the forest, and how do stiffness and strength rise with infiltrated mass,
+    measured on the same forest step by step?
+  why_it_matters: >-
+    BYU's carbon-nanotube-templated microfabrication grows patterned forests and infiltrates them to make
+    high-aspect-ratio structures (Hutchison et al. 2010, doi:10.1109/JMEMS.2009.2035639), and the debrief
+    expects more from tests of infiltrated specimens (03:45). Coatings turn forests into stiff, strong
+    structures (Brieland-Shoultz et al. 2014, doi:10.1002/adfm.201400851). Infiltration levels are
+    usually compared across separate specimens.
+  only_this_instrument: >-
+    It weighs the forest during infiltration (C1) and tests it at chosen infiltrated masses without
+    removing it (C3), so the starting forest is the same at every step and its growth history is known
+    (C4). In a commercial furnace each infiltration level is a new specimen from another run, with the
+    scatter between runs (SQ-08).
+  why_closed_loop: >-
+    Moderate: stopping infiltration at a target mass is simple feedback; choosing growth and
+    infiltration together to reach a target property is where the agent helps. This question leans on
+    automation more than on AI.
+  commercial_check:
+    - system: "CVD Equipment ET3000EXT (FirstNano EasyTube 3000EXT), hot-wall tube CVD"
+      link: "https://cvdequipment.com/firstnano-systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "growth and infiltration recipes in one furnace"
+      lacks: "no in-situ mass during infiltration; no mechanical testing between steps"
+    - system: "Bruker Hysitron PI 89 SEM PicoIndenter with heating"
+      link: "https://www.bruker.com/en/products-and-solutions/test-and-measurement/nanomechanical-instruments-for-sem-tem/sem-and-tem-heating.html"
+      checked: 2026-12-09
+      offers: "indentation of infiltrated specimens"
+      lacks: "the specimen must leave the furnace, so one forest cannot be tested at several infiltration levels in turn"
+  measurements:
+    - "deposited mass during infiltration: resolution as SQ-01, range up to tens of milligrams on 1 cm2"
+    - "forest height during infiltration (shrinkage), as SQ-01"
+    - "punch and bend tests as SQ-04 and SQ-06, at three or more infiltrated mass fractions per forest"
+  references:
+    - "doi:10.1109/JMEMS.2009.2035639"
+    - "doi:10.1002/adfm.201400851"
+  source: "agent-proposed (issue 17) from the debrief 2026-12-08, [03:45] (infiltrated and un-infiltrated specimens), and the literature in science/bibliography.md"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: >-
+    Riskiest part: infiltration conditions (temperature, gases) beyond the growth envelope; the growth
+    and safety tasks (issues 19 and 25) need them early. Rob decides whether infiltration belongs in
+    this instrument or in an existing furnace.
+
+- id: SQ-08
+  question: >-
+    What makes forests grown to the same recipe differ (moisture and oxygen transients, carbon built up
+    in the reactor, catalyst film variation), how much of the spread does each explain, and can
+    measuring every run in situ and correcting the recipe during the run make forests reproducible?
+  why_it_matters: >-
+    Across 280 forests grown to one standard recipe, the coefficient of variation was 31 % for height and
+    63 % for density; ambient humidity, barometric pressure and sample position contributed
+    significantly, and isolating the system from ambient air and automating sample placement cut the
+    variation by more than half (Oliver et al. 2013, doi:10.1021/nn400507y). Every other question's
+    answer is only as good as the reproducibility of the forests behind it.
+  only_this_instrument: >-
+    Every run's growth kinetics, not only its final height, are logged with humidity, oxygen,
+    temperature and reactor history on one time base (C1, C4), with correction during the run (C2). A
+    commercial system logs set points and, at most, a humidity sensor someone adds; the variability is
+    then seen only in the final forests.
+  why_closed_loop: >-
+    Correction has to happen during the run, from the forest's own signal; finding which conditions
+    explain the spread across hundreds of runs is a pattern problem suited to the agent.
+  commercial_check:
+    - system: "CVD Equipment ET3000EXT (FirstNano EasyTube 3000EXT), hot-wall tube CVD"
+      link: "https://cvdequipment.com/firstnano-systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "data logging of process set points and readings; residual gas analyzer option"
+      lacks: "no growth signal per run, so variation shows only in finished forests; no in-run correction"
+  measurements:
+    - "forest height and mass as SQ-01, every run"
+    - "water and oxygen in the feed and exhaust: ppm level, every run"
+    - "reactor state per run: bake history, time since cleaning, wall deposits"
+  references:
+    - "doi:10.1021/nn400507y"
+  source: "agent-proposed (issue 17) from the literature in science/bibliography.md; reproducibility also answers NSF's Gold Standard Science expectations (PR 15)"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: >-
+    Lowest hardware risk: it needs the instrument running many runs, which SQ-01 to SQ-07 provide.

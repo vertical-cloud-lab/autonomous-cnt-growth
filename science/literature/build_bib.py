@@ -61,16 +61,16 @@ def clean_doi(d: str) -> str:
 def fetch(doi: str) -> dict | None:
     url = "https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="/")
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)["message"]
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
-            time.sleep(2 + 3 * attempt)
+            time.sleep(3 + 5 * attempt)
         except (urllib.error.URLError, TimeoutError):
-            time.sleep(2 + 3 * attempt)
+            time.sleep(3 + 5 * attempt)
     raise SystemExit(f"Crossref unreachable for {doi}; rerun later or use --offline")
 
 
@@ -170,7 +170,7 @@ def main() -> int:
                 errors.append(f"{key}: {doi} not in the Crossref cache (run without --offline)")
                 continue
             cache[doi] = fetch(doi)
-            time.sleep(0.3)
+            time.sleep(1.0)  # about one request per second: Crossref rate-limits faster loops
         if cache[doi] is None:
             errors.append(f"{key}: DOI {doi} does not resolve at Crossref")
     CACHE.write_text(json.dumps(dict(sorted(cache.items())), indent=1, sort_keys=True) + "\n")
