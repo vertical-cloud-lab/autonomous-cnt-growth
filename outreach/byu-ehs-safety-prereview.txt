@@ -3,12 +3,11 @@ Subject: Early safety and facilities review for a proposed CNT growth instrument
 
 Hello,
 
-Rob Davis (Physics), Brian Jensen (Mechanical Engineering) and I are preparing an NSF Major Research
-Instrumentation proposal for an automated instrument that grows carbon nanotube forests by chemical
-vapor deposition, measures them while they grow, and tests them mechanically, with a robot moving
-samples between stations. The proposal is due to NSF on January 29, 2027, and to BYU routing before
-that. We would like your advice before we commit to a room and a design, because several of your
-answers change the budget.
+Rob Davis (Physics) and I are preparing an NSF Major Research Instrumentation proposal for an
+automated instrument that grows carbon nanotube forests by chemical vapor deposition, measures them
+while they grow, and tests them mechanically, with a robot moving samples between stations. The
+proposal is due to NSF on January 29, 2027, and to BYU routing before that. We would like your
+advice before we commit to a room and a design, because several of your answers change the budget.
 
 Our draft hazard analysis, requirements, interlock logic and facility needs are public at
 github.com/vertical-cloud-lab/autonomous-cnt-growth (design/safety/ and facility/). In short:
