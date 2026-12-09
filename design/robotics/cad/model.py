@@ -907,7 +907,8 @@ def pv_mesh(m):
     return pv.PolyData(np.asarray(m.vertices), faces)
 
 
-def render(out: Path, frames, robot: Robot, sts, extra, parts_tm, commit: str, animate: bool, fps: int = 20):
+def render(out: Path, frames, robot: Robot, sts, extra, parts_tm, commit: str, animate: bool, fps: int = 15,
+           stride: int = 2):
     import imageio.v2 as imageio
     import pyvista as pv
     from PIL import Image, ImageDraw, ImageFont
@@ -946,9 +947,17 @@ def render(out: Path, frames, robot: Robot, sts, extra, parts_tm, commit: str, a
             pts = drive_poses(docks[a], entries[a], docks[b], entries[b])
             route_lines.append(pv.lines_from_points(np.array([(p[0], p[1], 3) for p in pts])))
 
-    def scene(p, f: Frame, show_route=True):
+    label_pts = np.array([(2400, 4300, 1900), (6600, 4500, 2150), (6650, 3000, 1250), (3100, 450, 1750),
+                          (330, 2200, 1650), (250, 3200, 1150), (6900, 1110, 450)], float)
+    label_txt = ["Growth enclosure (task 3)", "Gas cabinet (task 9)", "Microbalance (task 4)",
+                 "Mechanical test (task 5)", "Optical/Raman (task 4)", "Sample hotel", "Charger"]
+
+    def scene(p, f: Frame, show_route=True, labels=True, font_size=15):
         for mesh, color, op in static:
             p.add_mesh(mesh, color=color, opacity=op, smooth_shading=False)
+        if labels:
+            p.add_point_labels(label_pts, label_txt, font_size=font_size, point_size=1, shape_opacity=0.75,
+                               show_points=False, always_visible=True, text_color="black", shape_color="white")
         if show_route:
             for ln in route_lines:
                 p.add_mesh(ln, color="#27ae60", line_width=4)
@@ -966,6 +975,7 @@ def render(out: Path, frames, robot: Robot, sts, extra, parts_tm, commit: str, a
         d = ImageDraw.Draw(im)
         d.rectangle((0, 0, W, 34), fill=(255, 255, 255))
         d.text((12, 6), title, fill=(20, 20, 20), font=font)
+        d.rectangle((0, H - 30, W, H), fill=(255, 255, 255))
         d.text((12, H - 26), f"Render, not a photo. Concept rev A at {commit}; station shapes are placeholders "
                              f"from other tasks. UR arm meshes: Universal Robots (BSD-3-Clause).",
                fill=(60, 60, 60), font=small)
@@ -979,13 +989,18 @@ def render(out: Path, frames, robot: Robot, sts, extra, parts_tm, commit: str, a
     # 1. overview still with the robot docked at the growth load lock
     k = next(i for i, f in enumerate(frames) if f.station == "growth" and f.phase == "arm" and f.opening > 35)
     views = {
-        "cell_overview": ((7600, -2600, 5200), (3300, 2600, 700)),
+        "cell_overview": ((9800, -4300, 7700), (3500, 2400, 400)),
         "cell_top": ((3500, 2500, 11000), (3500, 2500, 0)),
         "growth_handoff": ((2400 + 1500, 4250 - 2200, 2100), (2400, 4100, 1000)),
-        "mechanical_handoff": ((3100 + 1500, 2400, 2000), (3100, 700, 1000)),
+        "mechanical_handoff": ((3100 + 1900, 2300, 2300), (3100, 650, 1050)),
     }
-    picks = {"cell_overview": k, "cell_top": k, "growth_handoff": k,
-             "mechanical_handoff": next(i for i, f in enumerate(frames) if f.station == "mechanical" and f.phase == "wait")}
+    def nearest(sname):
+        h = np.array(sts[sname].handoff)
+        best = min((i for i, f in enumerate(frames) if f.station == sname and f.phase == "arm"),
+                   key=lambda i: np.linalg.norm(robot.arm.tcp(frames[i].q, arm_base_tf(frames[i].t_robot))[:3, 3] - h))
+        return best
+    picks = {"cell_overview": k, "cell_top": k, "growth_handoff": nearest("growth"),
+             "mechanical_handoff": nearest("mechanical")}
     titles = {"cell_overview": "Robotics cell, concept: UR12e-1300 on MiR250 (MC250) at the growth load-lock tray",
               "cell_top": "Cell layout from above: green line is the MiR250 route for one sample",
               "growth_handoff": "Hand-off at the growth load-lock tray: the arm stays outside the enclosure face",
@@ -1015,9 +1030,9 @@ def render(out: Path, frames, robot: Robot, sts, extra, parts_tm, commit: str, a
     writer = imageio.get_writer(mp4, fps=fps, codec="libx264", quality=7, macro_block_size=8)
     gif_frames = []
     cap = ""
-    for i, f in enumerate(frames):
+    for i, f in enumerate(frames[::stride]):
         p.clear()
-        scene(p, f)
+        scene(p, f, font_size=12)
         # camera follows the robot loosely
         c = f.t_robot[:3, 3]
         foc = 0.6 * c + 0.4 * np.array([3300, 2600, 0]) + np.array([0, 0, 900])
@@ -1048,6 +1063,7 @@ def main() -> int:
     ap.add_argument("--render", action="store_true", help="render stills (needs xvfb-run)")
     ap.add_argument("--animate", action="store_true", help="render the sample-path animation (with --render)")
     ap.add_argument("--arm", default="ur12e", choices=sorted(ARMS))
+    ap.add_argument("--stride", type=int, default=2, help="render every n-th frame of the motion replay")
     ap.add_argument("--plant-fault", choices=["keepout", "reach", "pocket"], default=None,
                     help="move something wrong on purpose; the matching check must fail")
     a = ap.parse_args()
@@ -1056,16 +1072,14 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     if a.plant_fault == "pocket":
         P["pocket_clear"] = 0.6
+    if a.plant_fault == "reach":  # docking positions set 1.2 m too far from the benches
+        P["dock_gap"] = 1300.0
     sts = {s.name: s for s in stations()}
     if a.plant_fault == "keepout":  # the tray is drawn back inside the enclosure, so the arm must reach in
         s = sts["growth"]
         s.handoff = (s.handoff[0], s.handoff[1] + 140, s.handoff[2])
         s.vias = [(v[0], v[1] + 140, v[2]) for v in s.vias]
         s.boxes = [b for b in s.boxes if b.name not in ("loadlock_tray", "tray_support")]
-    if a.plant_fault == "reach":
-        s = sts["mechanical"]
-        s.handoff = (s.handoff[0], s.handoff[1] - 450, s.handoff[2])
-        s.vias = [(v[0], v[1] - 450, v[2]) for v in s.vias]
     extra = static_boxes()
     arm = Arm(a.arm)
     import cadquery  # noqa: F401  (fail early without the CAD environment)
@@ -1129,7 +1143,7 @@ def main() -> int:
                                     cwd=HERE).stdout.strip() or "uncommitted"
         except FileNotFoundError:
             commit = "uncommitted"
-        stills = render(out, frames, robot, sts, extra, parts_tm, commit, a.animate)
+        stills = render(out, frames, robot, sts, extra, parts_tm, commit, a.animate, stride=a.stride)
         print("rendered:", ", ".join(stills.values()))
     print(f"frames: {len(frames)}; time {time.time() - t0:.1f} s")
     return 0 if all(results.values()) else 1
