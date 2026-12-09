@@ -1,0 +1,20 @@
+To: Rob Davis; Brian Jensen
+Subject: Mechanical testing for the MRI instrument: samples and an indenter for a first test
+
+Hi Rob and Brian,
+
+I drafted the mechanical testing module from Tuesday's ideas: Brian's custom-tip indentation and
+Rob's cyclic loading and foil bending. It has a probe that reaches into the growth zone through the
+end cap, and a small station beside the reactor that tests each forest within minutes of growth.
+
+Before building anything, I'd like to test forests you already grow. Three questions:
+
+1. Is there a nanoindenter or low-force tester at BYU we could use in December?
+2. Do you have forests about 0.2 to 2 mm tall from two growth conditions, plus some infiltrated ones?
+3. Could we grow a few forests on 25 and 50 um stainless foil, next to a silicon chip?
+
+Pull request 29 has the plan. The main open question: which of the five candidate science
+questions can only this instrument answer?
+
+Thanks,
+Sterling

@@ -1,0 +1,21 @@
+{
+  "status": "not submitted: the platform's /auth/login returned 403 Forbidden for the repository's key on 2026-12-09 (run 48254349714). Queries re-written here for a follow-up run; submit as LITERATURE jobs and commit every trajectory's artifacts beside this file.",
+  "endpoint": "https://api.platform.edisonscientific.com",
+  "queries": [
+    {
+      "id": "mech-1",
+      "job": "LITERATURE",
+      "query": "Has anyone measured the mechanical response (indentation, compression, stiffness, damping or resonance) of a vertically aligned carbon nanotube forest inside the CVD reactor during growth or during carbon infiltration, at growth temperature in the growth gas? List each instrument (load cell, actuator, pushrod, cantilever or resonator), the force and displacement resolution, the drift, and what was learned. Include Dee et al. 2019 (doi 10.1021/acs.chemmater.8b03627) and work citing it."
+    },
+    {
+      "id": "mech-2",
+      "job": "LITERATURE",
+      "query": "How do CVD growth conditions (ethylene to hydrogen ratio, water vapor, temperature, catalyst thickness, substrate) change the compressive modulus, buckling stress, strain recovery, energy dissipation and fatigue of vertically aligned carbon nanotube forests, and how do these change after carbon infiltration (carbon-infiltrated CNT, BYU)? Give measured values with the test method, tip size and forest height."
+    },
+    {
+      "id": "mech-3",
+      "job": "LITERATURE",
+      "query": "Bending, vibrating-reed or resonance measurements of carbon nanotube forests or other compliant films grown on thin metal foils (stainless steel, Inconel): methods that separate the coating's in-plane modulus and loss factor from the substrate's, and their sensitivity for very compliant layers (0.01 to 10 MPa)."
+    }
+  ]
+}
