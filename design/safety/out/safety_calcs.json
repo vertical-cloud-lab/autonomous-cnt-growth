@@ -1,0 +1,351 @@
+{
+  "results": {
+    "inputs": {
+      "growth_temp_c": {
+        "value": 775,
+        "basis": "AP; BYU 2009 and Hart 2012 recipes run at 750-775 C"
+      },
+      "mfc_full_scale_slpm": {
+        "value": {
+          "hydrogen": 1.0,
+          "ethylene": 0.5,
+          "argon": 2.0,
+          "helium": 2.0
+        },
+        "basis": "AP; covers BYU 2009 (378 sccm H2, 174 sccm C2H4) with margin"
+      },
+      "mfc_fail_open_factor": {
+        "value": 2.0,
+        "basis": "AP; an MFC whose valve fails open passes more than full scale"
+      },
+      "recipe_sccm": {
+        "value": {
+          "hydrogen": 378,
+          "ethylene": 174
+        },
+        "basis": "PUB byu2009 (highest flows tested)"
+      },
+      "run_minutes": {
+        "value": {
+          "hydrogen": 30,
+          "ethylene": 10
+        },
+        "basis": "AP; anneal + growth + cool under H2; 10 min growth (byu2009)"
+      },
+      "runs_per_day": {
+        "value": 10,
+        "basis": "AP; autonomous campaign"
+      },
+      "cyl_h2_ft3": {
+        "value": 261,
+        "basis": "PUB airgas_h2 (size 300)"
+      },
+      "cyl_h2_small_ft3": {
+        "value": 60,
+        "basis": "AP; a small (size 80 class) cylinder, to confirm with the supplier"
+      },
+      "cyl_h2_psig": {
+        "value": 2400,
+        "basis": "PUB airgas_h2 (DOT 3AA-2400 service pressure)"
+      },
+      "cyl_c2h4_psig": {
+        "value": 1200,
+        "basis": "AP; typical ethylene fill, to confirm with the supplier"
+      },
+      "cyl_water_l": {
+        "value": 49.0,
+        "basis": "PUB airgas_h2 (size 300 water volume)"
+      },
+      "z_h2_full": {
+        "value": 1.1,
+        "basis": "AP; hydrogen compressibility near 165 bar, 20 C"
+      },
+      "z_c2h4_full": {
+        "value": 0.33,
+        "basis": "AP; ethylene near its critical point at 84 bar, 20 C (Tr 1.04, Pr 1.65)"
+      },
+      "rfo_in": {
+        "value": {
+          "hydrogen": 0.004,
+          "ethylene": 0.006
+        },
+        "basis": "AP; restrictive flow orifice in the cylinder valve. Round 1 used 0.006 in. for hydrogen and failed the cabinet margin (32 % LFL); round 2 uses 0.004 in."
+      },
+      "orifice_cd": {
+        "value": 0.85,
+        "basis": "AP; discharge coefficient of a sharp RFO"
+      },
+      "cabinet_exhaust_cfm": {
+        "value": 300,
+        "basis": "AP; single exhausted gas cabinet, typical 150-300 cfm"
+      },
+      "enclosure_exhaust_cfm": {
+        "value": 150,
+        "basis": "AP; exhausted instrument enclosure"
+      },
+      "room_m": {
+        "value": [
+          7.0,
+          6.0,
+          3.0
+        ],
+        "basis": "AP; candidate room 7 m x 6 m x 3 m (42 m2), not yet chosen"
+      },
+      "room_ach": {
+        "value": 6.0,
+        "basis": "AP; typical occupied lab air changes per hour (ANSI/ASSP Z9.5 practice)"
+      },
+      "alarm_lel_frac": {
+        "value": [
+          0.1,
+          0.25
+        ],
+        "basis": "AP; detector warn and trip as fractions of LFL"
+      },
+      "tube_id_mm": {
+        "value": 47.0,
+        "basis": "AP; 2 in. OD quartz tube; 22 mm ID for a 1 in. tube"
+      },
+      "tube_len_m": {
+        "value": 1.2,
+        "basis": "AP"
+      },
+      "line_dead_volume_l": {
+        "value": 0.3,
+        "basis": "AP; tubing, MFCs and fittings between the purge valve and the tube"
+      },
+      "purge_slpm": {
+        "value": 1.0,
+        "basis": "AP; inert purge flow"
+      },
+      "purge_o2_target_pct": {
+        "value": 1.0,
+        "basis": "AP; O2 at the exhaust before any flammable gas opens"
+      },
+      "cyl_inert_ft3": {
+        "value": {
+          "argon_size300": 336,
+          "helium_size300": 291
+        },
+        "basis": "PUB; typical size 300 contents in supplier cylinder tables (argon 336 ft3, helium 291 ft3); confirm with the supplier"
+      },
+      "o2_monitor_fitted": {
+        "value": true,
+        "basis": "AP; BOM line SF16 (round 3). Set False to see the margin fail"
+      },
+      "laser_raman": {
+        "value": {
+          "wavelength_nm": 532,
+          "power_mw": 100,
+          "beam_mm": 1.0,
+          "div_mrad": 1.0
+        },
+        "basis": "AP; a representative in-situ Raman laser (task 4 chooses)"
+      },
+      "laser_triangulation": {
+        "value": {
+          "wavelength_nm": 405,
+          "power_mw": 0.9,
+          "beam_mm": 1.0,
+          "div_mrad": 1.5
+        },
+        "basis": "AP; a Class 2 blue triangulation sensor (under 1 mW; the Class 2 limit is the 0.25 s MPE through a 7 mm pupil, about 0.98 mW). Task 4 chooses"
+      }
+    },
+    "above_autoignition": {
+      "hydrogen": {
+        "ait_c": 500,
+        "growth_c": 775,
+        "above": true
+      },
+      "ethylene": {
+        "ait_c": 450,
+        "growth_c": 775,
+        "above": true
+      }
+    },
+    "consumption": {
+      "std_l_per_day": {
+        "hydrogen": 113.4,
+        "ethylene": 17.4
+      },
+      "cylinder_ft3": {
+        "hydrogen_size300_ft3": 261,
+        "hydrogen_small_ft3": 60,
+        "ethylene_size300_ft3_est": 433.0
+      },
+      "days_per_cylinder": {
+        "hydrogen_size300": 65.0,
+        "hydrogen_small": 15.0,
+        "ethylene_size300": 705.0
+      }
+    },
+    "inventory_vs_code": {
+      "A: H2 size 300 + C2H4 size 300": {
+        "flammable_ft3": 694.0,
+        "fraction_of_base_MAQ": 0.69,
+        "needs_IFC_operational_permit_over_200_ft3": true
+      },
+      "B: H2 small + C2H4 small (1/4 of size 300)": {
+        "flammable_ft3": 168.0,
+        "fraction_of_base_MAQ": 0.17,
+        "needs_IFC_operational_permit_over_200_ft3": false
+      },
+      "C: H2 generator + C2H4 small": {
+        "flammable_ft3": 108.0,
+        "fraction_of_base_MAQ": 0.11,
+        "needs_IFC_operational_permit_over_200_ft3": false
+      }
+    },
+    "rfo_release_table": {
+      "hydrogen 0.004 in.": {
+        "release_slpm": 48.8,
+        "exhaust_cfm_for_25pct_LFL": 172.0
+      },
+      "hydrogen 0.006 in.": {
+        "release_slpm": 109.9,
+        "exhaust_cfm_for_25pct_LFL": 388.0
+      },
+      "hydrogen 0.010 in.": {
+        "release_slpm": 305.2,
+        "exhaust_cfm_for_25pct_LFL": 1078.0
+      },
+      "hydrogen 0.014 in.": {
+        "release_slpm": 598.2,
+        "exhaust_cfm_for_25pct_LFL": 2112.0
+      },
+      "ethylene 0.004 in.": {
+        "release_slpm": 11.5,
+        "exhaust_cfm_for_25pct_LFL": 60.0
+      },
+      "ethylene 0.006 in.": {
+        "release_slpm": 25.9,
+        "exhaust_cfm_for_25pct_LFL": 135.0
+      },
+      "ethylene 0.010 in.": {
+        "release_slpm": 71.9,
+        "exhaust_cfm_for_25pct_LFL": 376.0
+      },
+      "ethylene 0.014 in.": {
+        "release_slpm": 141.0,
+        "exhaust_cfm_for_25pct_LFL": 738.0
+      }
+    },
+    "cabinet": {
+      "hydrogen": {
+        "release_slpm": 48.8,
+        "pct_of_LFL_in_cabinet_exhaust": 14.3
+      },
+      "ethylene": {
+        "release_slpm": 25.9,
+        "pct_of_LFL_in_cabinet_exhaust": 11.3
+      }
+    },
+    "room": {
+      "volume_m3": 126.0,
+      "ventilation_slpm": 12600.0,
+      "rfo_release_pct_LFL": {
+        "hydrogen": 9.7,
+        "ethylene": 7.6
+      },
+      "whole_cylinder_no_ventilation_pct_LFL": {
+        "hydrogen_size300": 147.0,
+        "ethylene_size300": 361.0,
+        "hydrogen_small": 34.0
+      }
+    },
+    "process_exhaust": {
+      "flammable_slpm_fail_open": {
+        "hydrogen": 2.0,
+        "ethylene": 1.0
+      },
+      "enclosure_exhaust_slpm": 4248.0,
+      "pct_LFL_mixture": 2.0,
+      "min_exhaust_cfm_for_25pct_LFL": 12.3
+    },
+    "detectable_leak_slpm_at_enclosure_exhaust": {
+      "hydrogen": {
+        "warn": 17.0,
+        "trip": 42.5
+      },
+      "ethylene": {
+        "warn": 11.5,
+        "trip": 28.7
+      }
+    },
+    "purge": {
+      "volume_l": 2.38,
+      "volume_changes_ideal": 3.04,
+      "volume_changes_with_1.5x_mixing_factor": 4.56,
+      "minutes_at_purge_flow": 10.9
+    },
+    "lasers": {
+      "laser_raman": {
+        "mpe_mw_cm2_0.25s": 2.55,
+        "mpe_mw_cm2_10s": 1.01,
+        "nohd_m": 69.7,
+        "od_needed_0.25s": 2.0,
+        "od_needed_10s": 2.4,
+        "class_hint": "3B"
+      },
+      "laser_triangulation": {
+        "mpe_mw_cm2_0.25s": 2.55,
+        "mpe_mw_cm2_10s": 1.01,
+        "nohd_m": 0.0,
+        "od_needed_0.25s": 0.0,
+        "od_needed_10s": 0.4,
+        "class_hint": "2"
+      }
+    },
+    "inert": {
+      "room_m3": 126.0,
+      "cylinders": {
+        "argon_size300": {
+          "released_m3": 9.51,
+          "o2_pct_displacement": 19.38,
+          "o2_pct_mixed_no_outflow": 19.43
+        },
+        "helium_size300": {
+          "released_m3": 8.24,
+          "o2_pct_displacement": 19.58,
+          "o2_pct_mixed_no_outflow": 19.62
+        }
+      },
+      "min_o2_pct": 19.38,
+      "osha_limit_pct": 19.5,
+      "o2_monitor_fitted": true
+    }
+  },
+  "margins": [
+    {
+      "margin": "growth runs above both autoignition temperatures, so a leak in the hot zone is a fire, not a cloud",
+      "pass": true,
+      "note": "informational: must be True to justify hot-zone controls"
+    },
+    {
+      "margin": "cabinet exhaust keeps a full RFO release below 25 % LFL",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "margin": "process exhaust stays below 25 % LFL with both MFCs failed open",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "margin": "baseline inventory stays under the base MAQ (no sprinkler or cabinet credit)",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "margin": "purge time is under 30 min at the purge flow",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "margin": "a whole inert cylinder in the unventilated room keeps O2 at or above 19.5 %, or an O2 monitor is fitted",
+      "pass": true,
+      "note": "REQ-922"
+    }
+  ]
+}
