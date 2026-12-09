@@ -20,6 +20,9 @@ look at the result, write the round here.
   only when the filter page's clear aperture (21 mm) was compared with the field footprint by hand.
 - **Not redone:** the two YouTube uploads (round 2 geometry; the token cannot replace them). The MP4s
   in `cad/out/` are current.
+- **Handed on (08:47 UTC):** pull request 35 against `main` and the report in issue 20. The questions
+  for Rob and Sterling are in `options.md` section 9. `check_all.py` passes, `bom_check.py` reports no
+  errors, and the cringe-filter lint shows no errors on `options.md` and the POC plans.
 
 ### Round 3 (08:16-08:36 UTC): POC plans, BOM, standoff check
 
