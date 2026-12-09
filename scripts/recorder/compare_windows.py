@@ -19,6 +19,7 @@ window holding their midpoint.
 Flags:
 - `leak?`  the prompted source has at least max(4, 30%) more words than every unprompted one
 - `drop:X` source X has at most 60% of the median of the others, and at least 5 fewer words
+- `only:X` source X has words where every other source has none (often a hallucination in silence)
 """
 
 import argparse
@@ -91,6 +92,8 @@ def main() -> None:
             med = statistics.median(counts[m] for m in names if m != n)
             if counts[n] <= 0.6 * med and med - counts[n] >= 5:
                 flags.append(f"drop:{n}")
+            if counts[n] >= 1 and all(counts[m] == 0 for m in names if m != n):
+                flags.append(f"only:{n}")
         rows.append((a, b, counts, flags))
         if flags:
             flagged.append((a, b, counts, flags))

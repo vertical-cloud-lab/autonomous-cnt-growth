@@ -35,7 +35,7 @@ Made by [`scripts/recorder/compare_windows.py`](../../scripts/recorder/compare_w
 | 09:20–09:40 | 47 | 43 | 48 | 43 |  |
 | 09:40–10:00 | 45 | 41 | 45 | 44 |  |
 | 10:00–10:20 | 40 | 29 | 28 | 35 |  |
-| 10:20–10:40 | 0 | 0 | 0 | 2 |  |
+| 10:20–10:40 | 0 | 0 | 0 | 2 | only:B |
 | **Total** | **1344** | **1253** | **1242** | **1270** | |
 
 ## Flagged windows
@@ -46,4 +46,11 @@ Made by [`scripts/recorder/compare_windows.py`](../../scripts/recorder/compare_w
 - **turbo** (13): doing mechanical tests we also talked about like maybe oh yeah so mechanical
 - **A** (6): We also talked about mechanical tests
 - **B** (12): We also talked about like maybe oh oops what was I saying
+
+### 10:20–10:40 (only:B)
+
+- **recorder** (0): 
+- **turbo** (0): 
+- **A** (0): 
+- **B** (2): Thank you
 
