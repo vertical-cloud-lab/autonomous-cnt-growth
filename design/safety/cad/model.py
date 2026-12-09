@@ -2,8 +2,9 @@
 
 Run with the CAD venv (cad-and-visualization skill), from the repository root:
 
-    xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/model.py
-    /tmp/cadvenv/bin/python design/safety/cad/model.py --plant-fault --no-render   # must exit 1
+    /tmp/cadvenv/bin/python design/safety/cad/model.py                  # checks and exports (what check_all runs)
+    xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/model.py --render
+    /tmp/cadvenv/bin/python design/safety/cad/model.py --plant-fault    # must exit 1
 
 It builds named parts (room, gas cabinet, cylinders, instrument enclosure, furnace and tube, HEPA
 station, ducts, detectors, O2 monitor, E-stops, stack light, mobile robot envelope and its path), runs
@@ -338,7 +339,7 @@ def render(parts, out: Path, commit: str, frames: int = 48):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plant-fault", action="store_true", help="push the HEPA station into the robot path; must fail")
-    ap.add_argument("--no-render", action="store_true")
+    ap.add_argument("--render", action="store_true", help="also render the still and the turntable (needs a display: xvfb-run)")
     ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args()
     parts = build(a.plant_fault)
@@ -367,7 +368,7 @@ def main() -> int:
     asm.export(str(a.out / "safety_layout_revA.step"))
     if not ok:
         return 1
-    if not a.no_render:
+    if a.render:
         render(parts, a.out, commit)
     return 0
 
