@@ -73,7 +73,7 @@ committed outputs.
 ## Source
 
 E. Einarsson, Y. Murakami, M. Kadowaki, S. Maruyama, "Growth dynamics of vertically aligned
-single-walled carbon nanotubes from in situ measurements", *Carbon* 46, 923–930 (2008),
+single-walled carbon nanotubes from in situ measurements", *Carbon* 46, 923-930 (2008),
 [doi:10.1016/j.carbon.2008.02.021](https://doi.org/10.1016/j.carbon.2008.02.021);
 preprint [arXiv:0708.1682v2](https://arxiv.org/abs/0708.1682v2). The digitized points are
 measurements from that paper's Fig. 3, recovered from the preprint's vector graphics; cite the

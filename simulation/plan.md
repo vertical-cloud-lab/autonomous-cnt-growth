@@ -52,10 +52,10 @@ literature. None is a measurement from this instrument, which does not exist yet
    loop worse, so priors must be checked against the instrument's own runs.
 6. **What not to do:**
    - Don't promise a "digital twin" or a CNT foundation model.
-   - Don't make ReaxFF a core aim before an Fe–C force field passes a test case. The one LAMMPS
+   - Don't make ReaxFF a core aim before an Fe-C force field passes a test case. The one LAMMPS
      ships for Fe/C/H was fitted for iron oxyhydroxide and water (section 3, model E).
-   - Don't quote the closed-loop speed-up as a property of the instrument; it is a property of
-     a fitted landscape.
+   - Don't quote the closed-loop speed-up as a property of the instrument: it comes from a model
+     fitted to one paper's data.
 
 ## 2. Questions that simulation helps answer, and why only this instrument can test the answers
 
@@ -79,13 +79,13 @@ project's first year), **later**, or **no**.
 
 | | Model | Question | Method, software, license | Scale and cost | Where | Validation | Feeds the loop as | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| A | Growth kinetics with termination | Q-S1, Q-S4 | Stretched-exponential and single-lifetime fits, global model over T and P; numpy, scipy (BSD) | 25 curves fitted in 30 s | runner | Einarsson et al. curves (fitted); leave-one-out 35 % on final height; not validated on this instrument | prior mean; in-run estimate of catalyst lifetime; stop rule for a dying run | **now (done)** |
+| A | Growth kinetics with termination | Q-S1, Q-S4 | Stretched-exponential and single-lifetime fits, global model over T and P; numpy, scipy (BSD) | 25 curves fitted in 30 s | runner | Einarsson et al. curves (fitted); leave-one-out 35 % on final height; unvalidated on this instrument | prior mean; in-run estimate of catalyst lifetime; stop rule for a dying run | **now (done)** |
 | B | Population or collective growth kinetics (density decay, mechanical coupling) | Q-S1 | ODE models in the style of Puretzky et al. (2005), Bedewy et al. (2009), Bedewy and Hart (2013) | seconds | runner | needs in-situ height **and** mass (density) on the same run | discriminating experiments: the run whose outcome best separates the models | **year 1** |
 | C | Gas-phase chemistry in the hot zone | Q-S5 | Cantera (BSD) plug-flow along the measured temperature profile; a validated pyrolysis mechanism (to be chosen; GRI-Mech 3.0 is not one) | 0.1 s per case | runner | exhaust composition if an analyzer is added; growth rate vs preheat | maps controller setpoints to the gas at the catalyst, cutting the loop's input dimensions | **year 1** (hand calc done) |
 | D | Reactor heat and flow | Q-S5; window and seal temperatures; purge of flammable gas | OpenFOAM (GPL) or FEniCSx (LGPL); axisymmetric on the runner, 3D on ORC | hours per case on one node | runner, ORC | thermocouple traverse of the empty reactor | substrate temperature uniformity → recipe envelope; safety | **year 1**, once the growth-system task picks the reactor |
-| E | Reactive MD of nucleation and deactivation | Q-S1 (why one particle dies) | LAMMPS (GPL) with ReaxFF; force field for Fe/C/H trained on Fe–C (not yet chosen) | ~12 katom-steps/s per core measured; 1 ns of 2,000 atoms ≈ 400 core-hours; first round ≈ 6,100 core-hours | ORC | the force field's own test cases first; then trends only (rate vs T, poisoning vs C supply) | priors on activation energies, as ranges | **later**; ML potentials as the alternative |
+| E | Reactive MD of nucleation and deactivation | Q-S1 (why one particle dies) | LAMMPS (GPL) with ReaxFF; force field for Fe/C/H trained on Fe-C (not yet chosen) | ~12 katom-steps/s per core measured; 1 ns of 2,000 atoms ≈ 400 core-hours; first round ≈ 6,100 core-hours | ORC | the force field's own test cases first; then trends only (rate vs T, poisoning vs C supply) | priors on activation energies, as ranges | **later**; ML potentials as the alternative |
 | F | Closed-loop planning in silico | Q-S4 | Gaussian-process Bayesian optimization (scikit-learn, BSD) on model A; honegumi/Ax for the real loop | minutes per campaign set | runner; sweeps on ORC (under 50 core-hours) | the real loop's first campaign against a grid | it *is* the loop, tested before hardware | **now (done)** |
-| G | Mesoscale forest structure and compression | Q-S2, Q-S1 | LAMMPS `pair_style mesocnt` (Volkov–Zhigilei model); FE frame models of growing tubes (Maschmann 2015) if the code is shared | ~200 knode-steps/s per core measured; 12 forests ≈ 2,000 core-hours | ORC | published compression curves of comparable forests; then the instrument's own indentation | surrogate: density, waviness and height → modulus, buckling stress (trained offline) | **year 1** |
+| G | Mesoscale forest structure and compression | Q-S2, Q-S1 | LAMMPS `pair_style mesocnt` (Volkov and Zhigilei's model); FE frame models of growing tubes (Maschmann 2015) if the code is shared | ~200 knode-steps/s per core measured; 12 forests ≈ 2,000 core-hours | ORC | published compression curves of comparable forests; then the instrument's own indentation | surrogate: density, waviness and height → modulus, buckling stress (trained offline) | **year 1** |
 | H | Continuum FE of indentation, cyclic loading, three-point bending | Q-S2; load cell and fixture sizing | CalculiX (GPL) or FEniCSx; homogenized, anisotropic, foam-like forest with a density gradient (Hutchens et al. 2011) | minutes per case | runner | flat-punch tests on forests from an existing furnace (POC-S2) | surrogate for the indentation curve; sizing of the mechanical module | **year 1** |
 | I | Carbon infiltration (CVI) | Q-S3 | reaction-diffusion in the porous forest (Knudsen diffusion, Thiele modulus); scipy | seconds | runner | mass gain and cross-section density after infiltration | predicts the infiltration time and temperature for a uniform fill | **year 1** |
 | J | DFT of catalyst surfaces | (mechanism) | VASP or Quantum ESPRESSO | large | ORC | literature | parameters for E at most | **no** (others do this well) |
@@ -127,7 +127,7 @@ topics, so tie it to the memo only where it is evidence for the closed loop:
   in numbers.
 - It asks for incentives to share "experimental records, negative results, and operational data
   from laboratory procedures" (p. 6). The loop fits every run, including failed and stopped ones,
-  and the fits are what the priors learn from.
+  and the priors learn from those fits.
 
 Don't cite the memo's "domain-specific scientific foundation models that enable high-fidelity
 simulations of natural phenomena" (p. 5): this project builds no foundation model.
@@ -140,7 +140,7 @@ gated ORC workflow.
 
 | Job | Smoke test on the runner (2026-12-09) | First production round |
 |---|---|---|
-| [ReaxFF, Fe particle in C2H4/H2](orc/reaxff-fe-ethylene/) | 479 atoms, 2,000 steps of 0.2 fs in 80 s on one core (12.0 katom-steps/s), stable at 1,100 K; one C2H4 adsorbed in 0.4 ps | 16 × ~1 ns × 1,909 atoms, about 6,100 core-hours, **after** an Fe/C/H force field trained on Fe–C is chosen |
+| [ReaxFF, Fe particle in C2H4/H2](orc/reaxff-fe-ethylene/) | 479 atoms, 2,000 steps of 0.2 fs in 80 s on one core (12.0 katom-steps/s), stable at 1,100 K; one C2H4 adsorbed in 0.4 ps | 16 × ~1 ns × 1,909 atoms, about 6,100 core-hours, **after** an Fe/C/H force field trained on Fe-C is chosen |
 | [Mesoscale forest compression](orc/mesocnt-forest/) | 9 tubes (459 nodes) relaxed and compressed, about 200 knode-steps/s per core | 12 forests of 16 × 16 tubes, 2 µm tall, about 2,000 core-hours |
 | [Closed-loop sweep](orc/closed-loop-sweep/) | the runner ran 16 seeds per case | 12 settings × 64 seeds, under 50 core-hours |
 
@@ -151,17 +151,17 @@ these packages; nodes differ from the runner, so each smoke case runs there firs
 **The force-field risk.** LAMMPS ships one ReaxFF file with Fe, C and H,
 `ffield.reax.Fe_O_C_H` (Aryanpour, van Duin and Kubicki, *J. Phys. Chem. A* 114, 6298 (2010)), but
 its header says it was fitted for "Fe/O/water". It was not trained on iron carbide, carbon
-dissolution or graphitic carbon on iron, which are what nucleation and deactivation are about.
+dissolution or graphitic carbon on iron, the chemistry that nucleation and deactivation depend on.
 The smoke test uses it only to check the workflow and measure cost. A production run needs a set
-trained for Fe–C from the literature (candidates are in the reference list), and must first
+trained for Fe-C from the literature (candidates are in the reference list), and must first
 reproduce that set's published test cases.
 
 ## 6. Results of the runnable model
 
 All in [`growth-kinetics/`](growth-kinetics/); its [README](growth-kinetics/README.md) has the
-commands. Simulation, not validated: fitted to one group's alcohol-CVD SWCNT data from 2008. The
-instrument will probably grow multiwall forests from ethylene on Fe/Al2O3, so these numbers are a
-demonstration of method, not parameters for it.
+commands. These are simulations fitted to one group's alcohol-CVD SWCNT data from 2008, and none is
+validated on this instrument. The instrument will probably grow multiwall forests from ethylene on
+Fe/Al2O3, so these numbers demonstrate the method; the instrument needs its own parameters.
 
 ### 6.1 Data
 
@@ -259,7 +259,7 @@ pass criteria are set here, before any data.
 | Safety (flammable gas, hot surfaces) | Residence times of seconds and buoyant recirculation mean the hot zone holds a few hot-zone volumes of ethylene and hydrogen at any time; the purge before opening must clear the recirculation cells, not just one tube volume | purge time from model D for the chosen reactor, checked by an exhaust sensor; until then, purge at least 5 hot-zone volumes (agent-proposed) |
 | Safety (windows, seals) | Optical access for in-situ height puts windows near hot gas | model D gives window and seal temperatures before the seal material is chosen |
 | Test | The height sensor's noise and rate set what the loop can learn (section 6.3) | requirement for the in-situ task: noise ≤ 1 % of final height, ≥ 10 samples per lifetime |
-| Automation | In-run decisions need a fit in under a second; model A's fit takes milliseconds | fitting runs on the instrument's control computer, not on ORC |
+| Automation | In-run decisions need a fit in under a second; model A's fit takes milliseconds | fitting runs on the instrument's control computer |
 | Manufacture and assembly | none from simulation yet | model D before fixtures near the hot zone are drawn |
 | Cost | First ORC round about 8,000 core-hours; ORC's allocation and charging rules for this project are not yet checked | Sterling or Rob to confirm with BYU's Office of Research Computing |
 | Service | Models must be refitted when the catalyst, gas or reactor changes | the planner refits model A after every run; the prior is replaced, not trusted, once the instrument's own data disagree |
@@ -277,7 +277,7 @@ pass criteria are set here, before any data.
 4. **Is infiltration part of the instrument** (in situ, after growth) or done elsewhere? If it is
    in, model I and in-situ mass gain belong in year 1.
 5. **Is an MD aim worth it** for this proposal? This plan suggests no core MD aim: a small,
-   later effort once a validated Fe–C force field or ML potential exists.
+   later effort once a validated Fe-C force field or ML potential exists.
 6. **ORC:** does your group already have an ORC account and allocation, and is HPC time charged?
    (The debrief mentions you have been doing more computation.)
 7. **Collaborators:** would you want to ask Matthew Maschmann's group (mesoscale growth and
@@ -289,5 +289,5 @@ pass criteria are set here, before any data.
 Literature, with verification status, is in [`literature/references.md`](literature/references.md)
 (manual search, 2026-12-09). Edison could not run this session: its API refused the repo's key
 (403 at login); the queries and script are in [`literature/edison/`](literature/edison/) for a
-follow-up once the key is renewed. Policy: OSTP/OMB M-26-16, [`reference/policy/`](../reference/policy/README.md),
+follow-up once Sterling renews the API key. Policy: OSTP/OMB M-26-16, [`reference/policy/`](../reference/policy/README.md),
 quotes checked against the PDF text on the pages cited.
