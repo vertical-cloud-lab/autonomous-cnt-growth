@@ -1,6 +1,6 @@
 # Growth module CAD report
 
-Built by `design/growth/cad/model.py` at commit `da1dd08` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 8). Units: mm.
+Built by `design/growth/cad/model.py` at commit `094e8ed` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
 
 | Part | Material | Volume (cm3) | Mass (g) | BOM line | Assembly step |
 |---|---|---|---|---|---|
