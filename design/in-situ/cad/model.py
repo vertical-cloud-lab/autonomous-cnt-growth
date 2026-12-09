@@ -13,12 +13,13 @@ checks both:
     python model.py --out /tmp/x --fault port      planted fault: a purge ring too narrow, vignetting the view
     python model.py --out /tmp/x --fault wd        planted fault: lens mounted 6 mm too close (focus misses)
     python model.py --out /tmp/x --fault backlight planted fault: backlight 10 mm from the hot side (round 2's gap)
+    python model.py --out /tmp/x --fault filter    planted fault: 25 mm filters (21 mm clear aperture, round 3)
 
 Coordinates (mm): origin at the center of the stage (or boat) top surface under the middle
 substrate; +X along the optical axis from the camera to the backlight; Z up; substrates in a row
 along Y. Every dimension in Params has a source; "agent-proposed" means a placeholder nobody has
 chosen. Checks: interference (exact booleans, all pairs), line of sight from every forest's height
-range to the lens and to the backlight, view volume through the ports and windows, field of view and
+range to the lens and to the backlight, view volume through the ports, windows and filter apertures, field of view and
 depth of field against REQ-IS-02 and REQ-IS-03, working distance, standoff of the optics from hot
 parts, and (cold wall) the top viewport's line of sight.
 """
@@ -49,8 +50,15 @@ class Params:
     fov_z: float = 10.65           # 1544 px x 3.45 um / 0.5
     cam_l: float = 38.0            # Alvium 1800 U-319m: 38 x 29 x 29 mm with connectors
     cam_w: float = 29.0
-    filt_len: float = 12.0         # agent-proposed: Ø30 filter tube holding KG3 (Edmund #19-326) and 470/10 (#65-144)
-    filt_d: float = 30.0
+    filt_len: float = 12.0         # agent-proposed: tube holding 50 mm KG3 (Edmund #19-346) and 470/10 OD4 (#65-205)
+    filt_d: float = 58.0           # agent-proposed tube OD for 50 mm optics
+    filt_ca: float = 45.0          # #65-205 clear aperture 45 mm (#19-346 KG3: >= 90 % of 50 mm). Round 3's 25 mm
+                                   # filters (#65-144, CA 21 mm) clip the field: fault 'filter'
+    kg3_t: float = 2.0             # #19-346: 2.00 +/- 0.2 mm
+    bp_t: float = 3.5              # #65-205: 3.5 +/- 0.5 mm optical glass
+    n_fs: float = 1.464            # fused silica (window, quartz tube) at 470 nm, Malitson 1965
+    n_kg3: float = 1.51            # agent-assumed for KG3 (check the SCHOTT datasheet)
+    n_bp: float = 1.52             # agent-assumed for the filter's 'optical glass'
     bl_w: float = 106.7            # Edmund #73-830 470 nm collimated backlight: 106.7 x 106.7 x 19.1 mm
     bl_t: float = 19.1
     bl_gap: float = 20.0           # agent-proposed: backlight face to viewport face; >= min_standoff because the
@@ -129,10 +137,16 @@ def z_axis(p: Params, sub_top: float) -> float:
     return sub_top - p.bottom_margin + p.fov_z / 2
 
 
-def optics(p: Params, parts: dict, zax: float, vp_face: float) -> None:
-    """Camera train on -X and backlight on +X, focused on x = 0."""
-    x_lens_front = -(p.lens_wd + p.lens_offset)
-    parts["filter_tube"] = dict(shape=cyl_x(p.filt_d / 2, -(vp_face + 1 + p.filt_len), -(vp_face + 1), z=zax),
+def plate_shift(plates: list[tuple[float, float]]) -> float:
+    """Focus shift (mm, away from the lens) from flat plates between object and lens: sum of t (1 - 1/n)."""
+    return sum(t * (1.0 - 1.0 / n) for t, n in plates)
+
+
+def optics(p: Params, parts: dict, zax: float, vp_face: float, shift: float) -> None:
+    """Camera train on -X and backlight on +X, focused on x = 0 through plates that shift focus by `shift`."""
+    x_lens_front = -(p.lens_wd + shift + p.lens_offset)
+    x0f, x1f = -(vp_face + 1 + p.filt_len), -(vp_face + 1)
+    parts["filter_tube"] = dict(shape=cyl_x(p.filt_d / 2, x0f, x1f, z=zax).cut(cyl_x(p.filt_ca / 2, x0f - 1, x1f + 1, z=zax)),
                                 material="aluminum", color="#3b3b3b", opacity=1.0, bom="C5, C6, C7")
     lens = cyl_x(p.lens_d / 2, x_lens_front - p.lens_len, x_lens_front, z=zax)
     parts["telecentric_lens"] = dict(shape=lens, material=None, color="#1f1f1f", opacity=1.0, bom="C1")
@@ -205,10 +219,11 @@ def build_coldwall(p: Params) -> tuple[dict, dict]:
     posts = cyl_z(3.0, p.ch_z0, -p.stage_h, y=-7).union(cyl_z(3.0, p.ch_z0, -p.stage_h, y=7))
     parts["stage_posts"] = dict(shape=posts, material="alumina", color="#f4f1ea", opacity=1.0, bom="(growth-reactor task)")
     substrates(p, parts, sub_top)
-    optics(p, parts, zax, p.vp_face)
+    shift = plate_shift([(p.win_t, p.n_fs), (p.kg3_t, p.n_kg3), (p.bp_t, p.n_bp)])
+    optics(p, parts, zax, p.vp_face, shift)
     hot = ["chamber_body", "viewport_cam", "viewport_bl", "lid", "base_flange"]
     meta = dict(reactor="coldwall", z_axis=zax, sub_top=sub_top, vp_face=p.vp_face, hot=hot,
-                top_view=(z_vp0, ))
+                top_view=(z_vp0, ), plate_shift=shift)
     return parts, meta
 
 
@@ -227,8 +242,11 @@ def build_tube(p: Params) -> tuple[dict, dict]:
     parts["quartz_boat"] = dict(shape=box(-p.boat_x / 2, p.boat_x / 2, -p.boat_y / 2, p.boat_y / 2, z_bot, p.boat_top),
                                 material="fused quartz", color="#eef4f7", opacity=1.0, bom="(growth-reactor task)")
     substrates(p, parts, sub_top)
-    optics(p, parts, zax, p.fur_x / 2)
-    meta = dict(reactor="tube", z_axis=zax, sub_top=sub_top, vp_face=p.fur_x / 2, hot=["furnace_shell"], top_view=None)
+    # the near wall of the quartz tube is the window here (its curvature, a weak cylindrical lens, is not modeled)
+    shift = plate_shift([(p.tube_wall, p.n_fs), (p.kg3_t, p.n_kg3), (p.bp_t, p.n_bp)])
+    optics(p, parts, zax, p.fur_x / 2, shift)
+    meta = dict(reactor="tube", z_axis=zax, sub_top=sub_top, vp_face=p.fur_x / 2, hot=["furnace_shell"], top_view=None,
+                plate_shift=shift)
     return parts, meta
 
 
@@ -253,7 +271,7 @@ def check(parts: dict, meta: dict, p: Params) -> list[tuple[str, bool, str]]:
             hits.append(f"{a}/{b} {v:.2f} mm3")
     res.append(("interference, all pairs", not hits, f"{len(solid_names)*(len(solid_names)-1)//2} pairs; " + ("no overlap" if not hits else "; ".join(hits))))
     zax, top, face = meta["z_axis"], meta["sub_top"], meta["vp_face"]
-    x_lens_front = -(p.lens_wd + p.lens_offset)
+    x_lens_front = parts["telecentric_lens"]["shape"].val().BoundingBox().xmax   # from the geometry, not the formula
     x_bl = face + p.bl_gap
     opaque = [n for n in solid_names if n not in TRANSPARENT and not n.startswith("substrate_")]
     # 2. line of sight from each forest's height range (z = top+0.05 .. top+h_req), widened by the NA cone
@@ -263,7 +281,7 @@ def check(parts: dict, meta: dict, p: Params) -> list[tuple[str, bool, str]]:
             grow = abs(x1 - x0) * p.lens_na
             prism = box(x0, x1, yc - p.sub_y / 2, yc + p.sub_y / 2, top + 0.05 + grow * 0, top + p.h_req)
             for n in opaque:
-                if n in ("telecentric_lens", "camera", "backlight", "filter_tube"):
+                if n in ("telecentric_lens", "camera", "backlight"):
                     continue
                 if vol(prism.intersect(parts[n]["shape"])) > 1e-3:
                     blocked.append(f"substrate {i+1} to {side}: {n}")
@@ -275,9 +293,9 @@ def check(parts: dict, meta: dict, p: Params) -> list[tuple[str, bool, str]]:
           .workplane(offset=L).rect(p.fov_y + 2 * L * p.lens_na, p.fov_z + 2 * L * p.lens_na)
           .loft().translate((0, 0, zax)).mirror("YZ"))
     vv = vv.intersect(box(x_lens_front, -p.sub_x / 2 - 0.5, -200, 200, -200, 200))
-    vig = [n for n in opaque if n not in ("telecentric_lens", "camera", "filter_tube", "heater_stage", "quartz_boat", "stage_posts")
+    vig = [n for n in opaque if n not in ("telecentric_lens", "camera", "heater_stage", "quartz_boat", "stage_posts")
            and vol(vv.intersect(parts[n]["shape"])) > 1e-3]
-    res.append(("view volume through ports and windows (no vignetting)", not vig, "clear" if not vig else "clipped by " + ", ".join(vig)))
+    res.append(("view volume through ports, windows and filter apertures (no vignetting)", not vig, "clear" if not vig else "clipped by " + ", ".join(vig)))
     # 4. field of view and depth of field
     span_y = p.n_sub * p.sub_y + (p.n_sub - 1) * p.sub_gap
     ok_y = span_y + 2 * p.fov_margin <= p.fov_y
@@ -289,9 +307,11 @@ def check(parts: dict, meta: dict, p: Params) -> list[tuple[str, bool, str]]:
     ok_dof = p.sub_x / 2 <= p.lens_dof
     res.append(("forests within the depth of field", ok_dof, f"substrates reach +/-{p.sub_x/2:.1f} mm from focus; DoF +/-{p.lens_dof} mm"))
     # 5. working distance: focus lands on x = 0 within the lens tolerance, and the lens is outside the vacuum
-    focus = x_lens_front + p.lens_wd
+    shift = meta["plate_shift"]
+    focus = x_lens_front + p.lens_wd + shift
     ok_wd = abs(focus) <= p.wd_tol and abs(p.lens_offset) <= p.wd_tol
-    res.append(("working distance puts focus on the substrates", ok_wd, f"focus at x = {focus:+.1f} mm (tolerance +/-{p.wd_tol} mm); lens offset {p.lens_offset:+.1f} mm"))
+    res.append(("working distance puts focus on the substrates", ok_wd, f"focus at x = {focus:+.1f} mm (tolerance +/-{p.wd_tol} mm); "
+                f"window and filters shift focus {shift:.2f} mm away from the lens, so it sits that much farther back; lens offset {p.lens_offset:+.1f} mm"))
     # 6. standoff of the optics from hot or vacuum parts
     worst = []
     for o in ("filter_tube", "telecentric_lens", "camera", "backlight"):
@@ -353,7 +373,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=Path(__file__).with_name("out"))
     ap.add_argument("--reactor", choices=["coldwall", "tube", "both"], default="both")
     ap.add_argument("--render", action="store_true")
-    ap.add_argument("--fault", choices=["port", "wd", "backlight"], default=None)
+    ap.add_argument("--fault", choices=["port", "wd", "backlight", "filter"], default=None)
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     p = Params()
@@ -363,6 +383,8 @@ def main() -> int:
         p.lens_offset = -6.0
     if a.fault == "backlight":
         p.bl_gap = 10.0
+    if a.fault == "filter":
+        p.filt_ca = 21.0
     builders = {"coldwall": build_coldwall, "tube": build_tube}
     todo = list(builders) if a.reactor == "both" else [a.reactor]
     lines = [f"# CAD report: side-view height imaging (OPT-1) on two generic reactors", "",

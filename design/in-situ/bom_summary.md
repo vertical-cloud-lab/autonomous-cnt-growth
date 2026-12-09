@@ -2,11 +2,11 @@
 
 Checked 2026-12-09. 18 lines, 4 vendors.
 
-**Total (qty > 0, priced lines): $4,350 to $5,265.** Unpriced lines: none.
+**Total (qty > 0, priced lines): $4,821 to $5,766.** Unpriced lines: none.
 
 | Subsystem | Low (USD) | High (USD) |
 |---|---|---|
-| in-situ characterization | 4,350 | 5,265 |
+| in-situ characterization | 4,821 | 5,766 |
 
 | Vendor | Lines |
 |---|---|
@@ -33,7 +33,7 @@ none
 - line 4 (C3): traces_to should name REQ-nnn (one or more, ';'-separated)
 - line 5 (C4): traces_to should name REQ-nnn (one or more, ';'-separated)
 - line 6 (C5): traces_to should name REQ-nnn (one or more, ';'-separated)
-- line 7 (C6): link does not contain the part number 65-144; check it is the exact part
+- line 7 (C6): link does not contain the part number 65-205; check it is the exact part
 - line 7 (C6): traces_to should name REQ-nnn (one or more, ';'-separated)
 - line 8 (C7): traces_to should name REQ-nnn (one or more, ';'-separated)
 - line 9 (C8): traces_to should name REQ-nnn (one or more, ';'-separated)
