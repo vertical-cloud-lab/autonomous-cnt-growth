@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "q1-open-questions-growth",
+    "job": "LITERATURE_HIGH",
+    "query": "What are the main unresolved scientific questions about the growth of vertically aligned carbon nanotube (CNT) forests by catalytic chemical vapor deposition, specifically: (1) growth kinetics and the mechanism of growth termination (catalyst deactivation by Ostwald ripening or subsurface diffusion, carbon encapsulation, gas diffusion limits through the forest, or collective density decay and mechanical coupling); (2) how CNT number density, diameter and alignment evolve during growth; (3) catalyst lifetime and how gas composition (ethylene or acetylene, hydrogen, water or other oxidizers), temperature and catalyst film thickness change it; (4) run-to-run variability between nominally identical runs. For each, which in-situ measurements have been used (laser reflectivity or interferometry, video or laser height measurement, in-situ Raman spectroscopy, in-situ X-ray scattering, environmental TEM, mass gain), what they revealed, where studies disagree, and what experiments the literature says are still needed. Cite primary papers with DOIs."
+  },
+  {
+    "slug": "q2-precedent-autonomous-cnt",
+    "job": "LITERATURE_HIGH",
+    "query": "Which autonomous, closed-loop, robotic or high-throughput experimental systems have been built for carbon nanotube synthesis by chemical vapor deposition? Include the Air Force Research Laboratory's ARES (Nikolaev, Maruyama et al.) with in-situ Raman and its later versions (Bayesian optimization of growth rate, diameter control), AIST's high-throughput and combinatorial CNT forest synthesis work (Futaba, Hata et al.), the Hart group's Robofurnace, and any system reported since 2020, including machine-learning-guided or Bayesian-optimized CNT forest synthesis. For each: what it grew (individual nanotubes on micropillars, forests, fibers), what it measured in situ and ex situ, what decision loop it used, its throughput in experiments per day, and what it could not measure (forest height, density, mass, alignment, mechanical properties). Cite primary papers with DOIs."
+  },
+  {
+    "slug": "q3-mechanics-porosity",
+    "job": "LITERATURE_HIGH",
+    "query": "How do the growth conditions of vertically aligned carbon nanotube forests (temperature, hydrogen to carbon precursor ratio, water, catalyst thickness, growth time) set their mechanical behavior under nanoindentation, flat-punch or uniaxial compression, cyclic loading and bending, and how does the axial density gradient produced during growth (for example density decay near growth termination) control buckling and strength? What is known about the porosity and mass density of forests and how they are measured (mass per volume, X-ray attenuation, small-angle X-ray scattering)? Has anyone measured forest mechanical properties in the growth environment or during growth (for example growth against a load, force output of a growing forest)? What is known about infiltrated or coated forests (carbon, ceramic, polymer) and how infiltration changes the mechanics? Cite primary papers with DOIs and say what remains open."
+  },
+  {
+    "slug": "q4-precedent-integrated-growth-testing",
+    "job": "PRECEDENT",
+    "query": "Has anyone built a chemical vapor deposition system that grows carbon nanotube forests while measuring forest height or mass in situ and also mechanically tests (indentation, compression or bending) the same forest without removing it from the growth system or exposing it to room air?"
+  }
+]
