@@ -1,0 +1,22 @@
+{
+  "generated_utc": "2026-12-09T08:29:32Z",
+  "git_commit": "2ac49b8e5d842c14ff36969b0084fcce714a08af",
+  "git_dirty": false,
+  "sources": [
+    "simulation/reactor/reactor_handcalc.py"
+  ],
+  "command": "python simulation/reactor/reactor_handcalc.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "cantera": "3.2.0",
+    "numpy": "2.5.5"
+  },
+  "files": [
+    {
+      "path": "reactor_handcalc.json",
+      "bytes": 5806,
+      "sha256": "69e66d7e35ffbcfdd261b17d8af11634adf269d1b347a56a377628e743339de8"
+    }
+  ]
+}
