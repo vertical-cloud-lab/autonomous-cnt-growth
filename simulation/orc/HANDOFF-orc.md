@@ -9,7 +9,7 @@ a smoke case on the GitHub runner first; its log is committed beside it.
 
 | Job | Folder | Smoke case (run first) | Production | Request | Core-hours | Bring back |
 |---|---|---|---|---|---|---|
-| Closed-loop sweep | [`closed-loop-sweep/`](closed-loop-sweep/) | none needed (the runner ran 16 seeds) | 12 array tasks | 28 cores, 16 GB, 1 h each | under 50 | `out_sweep/*.json`, `*.png` |
+| Closed-loop sweep | [`closed-loop-sweep/`](closed-loop-sweep/) | none needed (the runner ran 16 seeds) | 12 array tasks | 28 cores, 16 GB, 1 h each | about 100 at most | `out_sweep/*.json`, `*.png` |
 | Mesoscale forest compression | [`mesocnt-forest/`](mesocnt-forest/) | `SMOKE=1`, array task 0, 30 min | 12 array tasks | 32 cores, 24 GB, 12 h each | about 2,000 | each run's `press.txt`, `log.lammps`, the last frame of `forest.lammpstrj` |
 | ReaxFF, Fe particle in C2H4/H2 | [`reaxff-fe-ethylene/`](reaxff-fe-ethylene/) | `NSTEPS=2000`, array task 0, 30 min | 16 array tasks, **only after an Fe/C/H force field is chosen** | 32 cores, 16 GB, 24 h each | about 6,100 | `species.out`, `log.lammps`, trajectory every 50,000 steps |
 
