@@ -11,6 +11,7 @@ this instrument, which does not exist yet. Figures are labeled "Simulation". Pla
 | [`kinetics.py`](kinetics.py) | Does a kinetic model with catalyst termination fit published in-situ growth curves, and how does growth end? | whether the loop's planner starts from a physics prior; the simulated instrument for the benchmark |
 | [`sensor_sizing.py`](sensor_sizing.py) | What sampling interval and height noise let one run measure the termination shape k? | the in-situ height sensor's requirement (in-situ task, issue 20) |
 | [`closed_loop.py`](closed_loop.py) | How many runs do a grid, random recipes and a closed loop (with and without the in-situ curve, with a wrong physics prior) need? | whether the closed loop and in-situ height earn their place in the proposal |
+| [`plot_closed_loop.py`](plot_closed_loop.py) | (figure) both closed-loop scores in all three benchmark scenarios, from the JSON | the plan's section 6.4 figure |
 | [`animate_growth.py`](animate_growth.py) | (visual) three forests growing and terminating, from the fits | figure and video for the proposal and talks |
 
 ## Answers (with uncertainty)
@@ -25,8 +26,14 @@ this instrument, which does not exist yet. Figures are labeled "Simulation". Pla
 - **Sensor** ([`out/sensor_sizing.json`](out/sensor_sizing.json)): for se(k) ≤ 0.03 at k = 0.7,
   noise ≤ 1 % of the final height with sampling every 0.1 lifetime over a run of 7.5 lifetimes,
   or ≤ 0.3 % for runs of 2 to 4 lifetimes. Fisher agrees with Monte Carlo within 5 %.
-- **Closed loop**: [`out/closed_loop.json`](out/closed_loop.json), summarized in the plan,
-  section 6.4.
+- **Closed loop** ([`out/closed_loop.json`](out/closed_loop.json),
+  [`out/closed_loop_softcliff.json`](out/closed_loop_softcliff.json), figure
+  [`out/closed_loop_summary.png`](out/closed_loop_summary.png); plan, section 6.4): 16 campaigns
+  of 30 runs per strategy. On the fitted model, the best recipe tested reached 90 % of the best in
+  0, 5, 7 and 7 campaigns (grid, random, final-height loop, in-situ loop) at full run-to-run
+  scatter, and 0, 5, 7 and 11 at a quarter of it; a deliberately wrong prior got 4 and 6. With a
+  softer lifetime cliff, the grid got there in all 16. Differences of a few campaigns are not
+  significant at 16 campaigns.
 
 ## Checks inside the scripts
 
@@ -59,9 +66,10 @@ python simulation/growth-kinetics/data/digitize_einarsson2008.py \
     --check-plot simulation/growth-kinetics/data/einarsson2008_fig3_check.png   # downloads arXiv:0708.1682v2
 python simulation/growth-kinetics/kinetics.py                                 # 30 s
 python simulation/growth-kinetics/sensor_sizing.py                            # 10 s
-python simulation/growth-kinetics/closed_loop.py --seeds 16 --runs 30 --noise-scale 1.0 0.25 --tag closed_loop        # about 25 min on 4 cores
+python simulation/growth-kinetics/closed_loop.py --seeds 16 --runs 30 --noise-scale 1.0 0.25 --tag closed_loop        # 22 min on 4 cores
 python simulation/growth-kinetics/closed_loop.py --seeds 16 --runs 30 --noise-scale 0.5 --cliff-n 8 \
-    --strategies grid random bo_end bo_insitu --tag closed_loop_softcliff                                            # about 10 min
+    --strategies grid random bo_end bo_insitu --tag closed_loop_softcliff                                            # 7 min
+python simulation/growth-kinetics/plot_closed_loop.py                         # 2 s
 python simulation/growth-kinetics/animate_growth.py                           # about 10 min; writes out/growth_animation.mp4
 ```
 

@@ -32,7 +32,11 @@ literature. None is a measurement from this instrument, which does not exist yet
    - Measuring the termination shape from one run needs a height sensor with noise of about 1 %
      of the final height and at least 10 samples per catalyst lifetime. A single ex-situ height
      per run can't measure it at all.
-   - In-silico closed loop vs grid: see section 6.4.
+   - In silico (section 6.4), a closed loop using the in-situ curve found a recipe within 90 % of
+     the best in 11 of 16 campaigns of 30 runs at low run-to-run scatter, against 7 using final
+     heights only, 5 for random recipes and 0 for the published 4 × 7 grid. That depends on a
+     narrow optimum: with a softer cliff in the model, every grid campaign got there too. A wrong
+     physics prior made the loop worse.
 3. **The link to Rob's question.** Each model makes predictions that only same-forest, in-situ
    measurements can test: the shape of termination (in-situ height), density evolution (in-situ
    mass and height together give porosity), and the growth-to-mechanics link (testing the forest
@@ -225,8 +229,69 @@ gives no information on k.
 
 ### 6.4 Closed loop vs grid, in silico
 
-_Running at the time of writing; the numbers are filled in from
-[`out/closed_loop.json`](growth-kinetics/out/closed_loop.json) when the run finishes._
+![closed loop vs grid](growth-kinetics/out/closed_loop_summary.png)
+
+[`closed_loop.py`](growth-kinetics/closed_loop.py) turns the global model of section 6.2 into a
+simulated instrument. Each run draws its own β, λ and k around the model and returns the height
+every 15 s for 600 s, with 0.05 µm of sensor noise. The run-to-run scatter is the curve-to-curve
+scatter of section 6.2 (×1: final heights vary by about 40 %, as a coefficient of variation; an
+upper bound, since it includes model misfit) or a fraction of it (×0.5: about 20 %; ×0.25: about
+10 %). For scale, Oliver et al. (2013) measured 15 % over 26 identical runs in their automated
+Robofurnace and 31 % for manual growth. The best recipe in the window is 23.0 µm at 796 °C and
+2,390 Pa, just below the lifetime cliff; recipes within 90 % of it cover 1.3 % of the window. Each
+strategy ran 16 campaigns of 30 runs from the same four random starting recipes (the grid
+excepted). Two scores, both in true (noise-free) final height: the recipe the planner would
+recommend (the highest Gaussian-process mean among the recipes tested), and the best recipe tested
+so far.
+
+| Strategy | Campaigns (of 16) whose best recipe tested reaches 90 % of the best within 30 runs | Recommended recipe after 30 runs (median fraction of the best) |
+|---|---|---|
+| 4 × 7 grid (the source's design), random order | 0 / 0 / 16 | 0.42 / 0.42 / 0.92 |
+| Random recipes | 5 / 5 / 10 | 0.64 / 0.70 / 0.89 |
+| Closed loop, final height only | 7 / 7 / 14 | 0.72 / 0.83 / 0.92 |
+| Closed loop, in-situ curve | 7 / 11 / 14 | 0.76 / 0.87 / 0.93 |
+| Closed loop, in-situ curve and a wrong physics prior | 4 / 6 / not run | 0.62 / 0.66 / not run |
+
+Each cell lists three scenarios: cliff as fitted with scatter ×1, cliff as fitted with ×0.25, and a
+softer cliff with ×0.5. Data: [`out/closed_loop.json`](growth-kinetics/out/closed_loop.json) and
+[`out/closed_loop_softcliff.json`](growth-kinetics/out/closed_loop_softcliff.json).
+
+What the benchmark says, with its limits:
+
+- **A grid can't get there when the optimum is narrow.** The grid's best point reaches 69 % of the
+  best, because the best recipes sit in a thin band below the cliff, between the grid's pressures.
+  Its recommendation then falls to 42 %: the Gaussian process smooths over the cliff and ranks the
+  grid's best point (800 °C, 2,030 Pa, next to a point beyond the cliff) below a safer one at
+  1,420 Pa. Waelder et al. (2024) handle such jumps in catalyst activity with a piecewise Gaussian
+  process ("jump regression"), and the instrument's planner should allow for them as well.
+- **The closed loop gets closer, but 30 runs don't make it reliable.** On the fitted model,
+  final-height-only Bayesian optimization found the target in 7 of 16 campaigns at either scatter
+  level, against 5 for random recipes. With the in-situ curve and low scatter it found it in 11 of
+  16 (median 14 runs). With 16 campaigns these differences are not significant (Fisher's exact
+  test: p = 0.29 for 11 vs 7, p = 0.08 for 11 vs 5). The ORC sweep (64 campaigns of 40 runs per
+  setting) is sized to settle them.
+- **With a softer cliff, the grid does fine.** The data barely constrain how sharp the cliff is.
+  When lifetime falls off gradually (exponent 8 instead of the fitted 56), the grid's best point
+  reaches 92 % and every grid campaign gets there. The loop's gain shrinks to getting there sooner:
+  with the in-situ curve, its recommendation was already at 91 % (median) after 10 runs, against
+  75 % for the grid and 86 % for final-height-only optimization.
+- **A wrong prior hurts.** A prior with the cliff pressure, initial rate and lifetime each 30 %
+  low (standing in for a model from another reactor) led for the first few runs and then stalled
+  near 68 % of the best at both scatter levels. In three campaigns checked by hand, the planner kept
+  sampling near the prior's optimum, at about 0.7 of the true cliff pressure, while the true
+  optimum sits at 0.94 of it.
+
+What this means for the proposal:
+
+1. The in-silico case for closing the loop depends on how narrow the optimum is, and nobody knows
+   that yet for this instrument's chemistry. A first campaign should measure it: a pressure sweep
+   at a fixed temperature with the catalyst lifetime measured in situ on every run.
+2. The in-situ curve improved the loop only when run-to-run scatter was low, as an automated
+   instrument should make it. Its stronger case is scientific: Q-S1, the termination shape.
+3. A physics prior from another reactor must stay soft: wide uncertainty, tested early, and
+   dropped when the instrument's own runs disagree (section 8, "Service").
+4. These numbers come from one paper's model. Quote them as a method and a warning, not as the
+   instrument's speed.
 
 ### 6.5 Reactor hand calculations
 
