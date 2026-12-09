@@ -25,8 +25,8 @@ question is agent-proposed for Rob and Sterling to set. Rounds are logged in [`w
    growth rate and lifetime, and the morphology (tilt, top crust, lift-off) that a single-point sensor
    misses. It also watches an indenter or probe meet the forest, which the mechanical-testing task
    needs. It has more precedent than any option but one (Hart 2007, Puretzky 2008, Abdulhafez and
-   Bedewy 2020, Dee 2018), parts cost about
-   $3.4k to $4.6k at list price, and it ranks first under 85 % of random weightings of the criteria
+   Bedewy 2020, Dee 2018), its BOM lines total $4,350 to $5,265 (list prices plus estimates, three
+   viewports included; [bom_summary.md](bom_summary.md)), and it ranks first under 79 % of random weightings of the criteria
    ([ranking](analysis/out/ranking.md)).
 2. **What makes the instrument distinctive: in-situ mass (OPT-2), read together with OPT-1.** Mass gain
    divided by height gain is the density of each layer as it grows, which is Rob's porosity question
@@ -94,7 +94,7 @@ quotes are needed where marked.
 
 | ID | Option | What it tells you | Resolution and rate | Precedent on CNT growth | Cost, vendor | Integration with a hot reactor |
 |---|---|---|---|---|---|---|
-| OPT-1 | Side-view telecentric shadow imaging | height of each forest in view, onset, rate, lifetime, morphology, probe contact | 6.9 µm/px at 0.5X; edge to about 1 to 2 µm with averaging (to measure); up to 53 fps | Hart, van Laake and Slocum 2007 (desktop cold-wall reactor, in situ imaging); Puretzky 2008 (time-lapse photography); Abdulhafez and Bedewy 2020 (computer vision in an RTP reactor, 6.2 mm forest); Dee 2018 (side camera) | $3.4k to $4.6k; Edmund (lens, camera, backlight, filters), McMaster | 2: two opposed windows at stage height; blue light and filters beat the glow (analysis section 2); windows foul with carbon (purge) |
+| OPT-1 | Side-view telecentric shadow imaging | height of each forest in view, onset, rate, lifetime, morphology, probe contact | 6.9 µm/px at 0.5X; edge to about 1 to 2 µm with averaging (to measure); up to 53 fps | Hart, van Laake and Slocum 2007 (desktop cold-wall reactor, in situ imaging); Puretzky 2008 (time-lapse photography); Abdulhafez and Bedewy 2020 (computer vision in an RTP reactor, 6.2 mm forest); Dee 2018 (side camera) | $4.35k to $5.27k (bom.csv); Edmund (lens, camera, backlight, filters), McMaster | 2: two opposed windows at stage height; blue light and filters beat the glow (analysis section 2); windows foul with carbon (purge) |
 | OPT-2 | In-situ mass, hang-down microbalance | deposited mass vs time; with OPT-1, density of each layer | needs 1 to 10 µg noise for 10 % density on 10 to 100 µm layers of a 1 cm2 forest (analysis section 3); TEOM: below 1 µg | Švrček 2006 and Le Normand 2009 (TEOM, CNT on powders and Si; abstracts only); none on forests found | $12k to $45k (estimate; weigh cell or TGA balance head, quote) | 5: vertical hang-down through a top port, buoyancy and drag in flowing gas, no fixed stage contact; conflicts with robot loading and indentation unless designed in |
 | OPT-3 | Contact probe (force and height) | height by probe position; force on the growing forest | 0.1 to 10 g (1.2 to 125 kPa on a 1 mm forest), optical encoder | Dee 2018 (cold-wall reactor, voice coil, load cell) | $8k to $20k (estimate) | 3: a quartz rod through a top port; belongs to the mechanical-testing task |
 | OPT-4 | Time-resolved reflectivity | height over the first few micrometers; incubation and early rate | 0.24 µm per fringe at 470 nm, 0.32 µm at 633 nm; kHz | Geohegan 2003 ("the first 3–8 μm of growth"); Puretzky 2005; Kim 2003 (rate steadied after about 2 µm); US patent 7763353 ("the first 20 microns") | $1.2k to $2.5k (laser diode, photodiode, DAQ channel) | 2: one window above the substrate near normal incidence |
@@ -120,8 +120,8 @@ commercial CVD system, or the usual research reactor, does not give.
 
 | Rank | Option | Science | Only this | Precedent | Integration | Cost | Automation | Total | Ranked first, random weights |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | OPT-1 Side-view telecentric imaging | 4 | 3 | 5 | 4 | 5 | 5 | 4.15 | 85 % |
-| 2 | OPT-2 In-situ mass (hang-down balance) | 5 | 5 | 2 | 2 | 3 | 4 | 3.75 | 15 % |
+| 1 | OPT-1 Side-view telecentric imaging | 4 | 3 | 5 | 4 | 4 | 5 | 4.05 | 79 % |
+| 2 | OPT-2 In-situ mass (hang-down balance) | 5 | 5 | 2 | 2 | 3 | 4 | 3.75 | 21 % |
 | 3 | OPT-3 Contact probe (mechanical-testing task) | 4 | 4 | 3 | 3 | 3 | 4 | 3.60 | 0 % |
 | 4 | OPT-4 Time-resolved reflectivity | 3 | 2 | 5 | 4 | 5 | 4 | 3.55 | 0 % |
 | 5 | OPT-5 In-situ Raman | 4 | 3 | 4 | 3 | 2 | 4 | 3.40 | 0 % |
@@ -132,7 +132,7 @@ commercial CVD system, or the usual research reactor, does not give.
 | 10 | OPT-10 QCM | 2 | 3 | 1 | 1 | 3 | 3 | 2.15 | 0 % |
 
 Weights: science 0.25, only this 0.20, precedent 0.10, integration 0.20, cost 0.10, automation 0.15.
-Under 20,000 random weightings around these (Dirichlet, concentration 20), OPT-1 ranks first 85 % of
+Under 20,000 random weightings around these (Dirichlet, concentration 20), OPT-1 ranks first 79 % of
 the time and OPT-2 the rest; nothing else ever ranks first. If Rob weights "only this" and science
 above everything, OPT-2 moves to first, which is why it gets its own POC now.
 
@@ -204,7 +204,7 @@ Written before any data, with pass criteria (proof-of-concept-tests skill):
 - [`poc/POC-IS-01-side-view-height/README.md`](poc/POC-IS-01-side-view-height/README.md): can the
   side-view imaging measure forest height to 2 µm at growth temperature through a window, on three
   substrates at once, with the glow, shimmer and window fouling of a real run? Uses an existing tube
-  furnace or hot plate in Rob's lab and the parts in `bom.csv` rows IS-01 to IS-08.
+  furnace or hot plate in Rob's lab and the parts in `bom.csv` lines C1 to C9.
 - [`poc/POC-IS-02-in-situ-mass/README.md`](poc/POC-IS-02-in-situ-mass/README.md): what is the mass
   noise of a hang-down balance at 750 °C in the growth gas flow, and is it below the 10 µg that a 10 %
   density on 100 µm layers of a 1 cm2 forest needs? Uses a TGA if one is available at BYU, before any
@@ -226,7 +226,7 @@ medium, III high), agent-proposed; level II and III rows need a person's review.
 | Test | the system tests itself: the backlight's level in empty parts of the frame tracks window fouling; a calibration step block in the stage checks the scale | log both each run; stop and clean when the window transmission drops below a set level | I |
 | Service | windows coat with carbon; KG3 and filters may need cleaning | purge flow on each window; removable window cover slides inside the viewport where the chamber allows; air bake-out between runs (growth task) | I |
 | Automation | USB3 camera on the control computer; software trigger per frame; edges computed in real time | runs on simulated frames on the runner before hardware arrives (instrument-control skill) | I |
-| Cost | $3.4k to $4.6k for the channel | consolidated on Edmund plus McMaster | I |
+| Cost | $4,350 to $5,265 for the channel, of which $3,825 is fetched list prices (section 7) | optics on one vendor (Edmund), viewports from the vacuum vendor (Lesker), rail and cable from McMaster and DigiKey | I |
 | Environment | 24 V backlight supply and USB3 cable to the rack | route away from heater power; ferrites per DigiKey | I |
 
 ## 7. BOM and cost

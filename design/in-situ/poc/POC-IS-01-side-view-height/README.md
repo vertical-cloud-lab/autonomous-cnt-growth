@@ -50,9 +50,9 @@ the reactor, so the choice is expensive to reverse once the reactor is ordered.
   BYU shared facility; to be asked). Stage B is a growth run in a reactor that has, or can be given,
   side optical access: Rob's existing CVD setup if it can (open question for Rob), otherwise the first
   growth test waits for the instrument's reactor.
-- **Parts to get:** [`../../bom.csv`](../../bom.csv) rows IS-01 to IS-10 (lens, camera, backlight and
+- **Parts to get:** [`../../bom.csv`](../../bom.csv) lines C1 to C9 (lens, camera, backlight and
   supply, filters, KG3, filter adapters, rail and mounts). All are reused in the instrument.
-- **Estimated cost and time:** $3.4k to $4.6k at list price (the BOM's OPT-1 rows); 2 days of setup,
+- **Estimated cost and time:** $3.2k to $3.6k for lines C1 to C9 (list prices plus estimates; the viewports, C10, come only if the test enclosure needs them); 2 days of setup,
   1 day for stage A, 3 growth runs for stage B, 1 day of analysis.
 
 ## Method

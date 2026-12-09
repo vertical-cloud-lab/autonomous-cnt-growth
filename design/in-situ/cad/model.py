@@ -12,6 +12,7 @@ checks both:
     xvfb-run -a -s "-screen 0 1920x1080x24" python model.py --out out --render   also renders stills
     python model.py --out /tmp/x --fault port      planted fault: a purge ring too narrow, vignetting the view
     python model.py --out /tmp/x --fault wd        planted fault: lens mounted 6 mm too close (focus misses)
+    python model.py --out /tmp/x --fault backlight planted fault: backlight 10 mm from the hot side (round 2's gap)
 
 Coordinates (mm): origin at the center of the stage (or boat) top surface under the middle
 substrate; +X along the optical axis from the camera to the backlight; Z up; substrates in a row
@@ -52,7 +53,8 @@ class Params:
     filt_d: float = 30.0
     bl_w: float = 106.7            # Edmund #73-830 470 nm collimated backlight: 106.7 x 106.7 x 19.1 mm
     bl_t: float = 19.1
-    bl_gap: float = 10.0           # agent-proposed: backlight face to viewport face
+    bl_gap: float = 20.0           # agent-proposed: backlight face to viewport face; >= min_standoff because the
+                                   # backlight is rated 0 to 35 C (Edmund #73-830 page); round 2 had 10 (fault 'backlight')
     # --- substrates (agent-proposed; REQ-IS-02 asks for >= 3 in view) ---
     n_sub: int = 3
     sub_x: float = 4.0             # along the optical axis; kept within the depth of field
@@ -74,8 +76,8 @@ class Params:
     vp_face: float = 100.0         # viewport outer face at x = +/-100
     vp_d: float = 69.85            # 2.75 in. CF flange OD
     vp_t: float = 12.7
-    vp_ca: float = 34.8            # agent-proposed clear aperture; check the chosen viewport's drawing
-    win_t: float = 3.0
+    vp_ca: float = 35.6            # Lesker VPZL-275Q drawing: 1.40 in viewing diameter (round 2 assumed 34.8)
+    win_t: float = 3.2             # VPZL-275Q drawing: 0.125 in fused silica (round 2 assumed 3.0)
     purge_id: float = 31.0         # agent-proposed purge ring bore (fault 'port' sets 18)
     stage_x: float = 6.0           # heater block top 6 x 20 mm, 8 mm deep (agent-proposed)
     stage_y: float = 20.0
@@ -131,22 +133,22 @@ def optics(p: Params, parts: dict, zax: float, vp_face: float) -> None:
     """Camera train on -X and backlight on +X, focused on x = 0."""
     x_lens_front = -(p.lens_wd + p.lens_offset)
     parts["filter_tube"] = dict(shape=cyl_x(p.filt_d / 2, -(vp_face + 1 + p.filt_len), -(vp_face + 1), z=zax),
-                                material="aluminum", color="#3b3b3b", opacity=1.0, bom="IS-05, IS-06, IS-07")
+                                material="aluminum", color="#3b3b3b", opacity=1.0, bom="C5, C6, C7")
     lens = cyl_x(p.lens_d / 2, x_lens_front - p.lens_len, x_lens_front, z=zax)
-    parts["telecentric_lens"] = dict(shape=lens, material=None, color="#1f1f1f", opacity=1.0, bom="IS-01")
+    parts["telecentric_lens"] = dict(shape=lens, material=None, color="#1f1f1f", opacity=1.0, bom="C1")
     xc = x_lens_front - p.lens_len
     parts["camera"] = dict(shape=box(xc - p.cam_l, xc, -p.cam_w / 2, p.cam_w / 2, zax - p.cam_w / 2, zax + p.cam_w / 2),
-                           material=None, color="#2a6fb0", opacity=1.0, bom="IS-02")
+                           material=None, color="#2a6fb0", opacity=1.0, bom="C2")
     rail_z = zax - p.lens_d / 2 - 22.0
     parts["optics_rail"] = dict(shape=box(xc - p.cam_l - 20, -(vp_face + p.filt_len + 8), -10, 10, rail_z - 20, rail_z),
-                                material="aluminum 6063", color="#c9ccd1", opacity=1.0, bom="IS-09")
+                                material="aluminum 6063", color="#c9ccd1", opacity=1.0, bom="C8")
     mount = box(x_lens_front - 100, x_lens_front - 60, -18, 18, rail_z, zax).cut(cyl_x(p.lens_d / 2 + 0.2, x_lens_front - 101, x_lens_front - 59, z=zax))
-    parts["lens_mount"] = dict(shape=mount, material="aluminum 6061", color="#9aa3ad", opacity=1.0, bom="IS-10")
+    parts["lens_mount"] = dict(shape=mount, material="aluminum 6061", color="#9aa3ad", opacity=1.0, bom="C9")
     xb = vp_face + p.bl_gap
     parts["backlight"] = dict(shape=box(xb, xb + p.bl_t, -p.bl_w / 2, p.bl_w / 2, zax - p.bl_w / 2, zax + p.bl_w / 2),
-                              material=None, color="#3d6fe0", opacity=1.0, bom="IS-03")
+                              material=None, color="#3d6fe0", opacity=1.0, bom="C3")
     parts["backlight_bracket"] = dict(shape=box(xb + p.bl_t, xb + p.bl_t + 6, -40, 40, zax - p.bl_w / 2 - 30, zax + 20),
-                                      material="aluminum 6061", color="#9aa3ad", opacity=1.0, bom="IS-10")
+                                      material="aluminum 6061", color="#9aa3ad", opacity=1.0, bom="C9")
 
 
 def substrates(p: Params, parts: dict, top: float, forests: bool = True) -> None:
@@ -186,18 +188,18 @@ def build_coldwall(p: Params) -> tuple[dict, dict]:
     for name, s in (("cam", -1), ("bl", 1)):
         x0, x1 = sorted((s * x_fl, s * p.vp_face))
         fl = cyl_x(p.vp_d / 2, x0, x1, z=zax).cut(cyl_x(p.vp_ca / 2, x0 - 1, x1 + 1, z=zax))
-        parts[f"viewport_{name}"] = dict(shape=fl, material="stainless 304", color="#8f9aa5", opacity=1.0, bom="IS-11")
+        parts[f"viewport_{name}"] = dict(shape=fl, material="stainless 304", color="#8f9aa5", opacity=1.0, bom="C10")
         wx0 = s * (x_fl + p.vp_t / 2) - p.win_t / 2
         parts[f"window_{name}"] = dict(shape=cyl_x(p.vp_ca / 2 - 0.01, wx0, wx0 + p.win_t, z=zax), material="fused silica",
-                                       color="#cfe8f3", opacity=0.3, bom="IS-11")
+                                       color="#cfe8f3", opacity=0.3, bom="C10")
         px0, px1 = sorted((s * (x_fl - 8), s * (x_fl - 5)))
         ring = cyl_x(p.port_id / 2 - 0.01, px0, px1, z=zax).cut(cyl_x(p.purge_id / 2, px0 - 1, px1 + 1, z=zax))
-        parts[f"purge_ring_{name}"] = dict(shape=ring, material="stainless 316", color="#6d7883", opacity=1.0, bom="IS-12")
+        parts[f"purge_ring_{name}"] = dict(shape=ring, material="stainless 316", color="#6d7883", opacity=1.0, bom="C11")
     z_vp0 = tp1
     fl = cyl_z(p.vp_d / 2, z_vp0, z_vp0 + p.vp_t).cut(cyl_z(p.vp_ca / 2, z_vp0 - 1, z_vp0 + p.vp_t + 1))
-    parts["viewport_top"] = dict(shape=fl, material="stainless 304", color="#8f9aa5", opacity=1.0, bom="IS-11 (TRR or Raman)")
-    parts["window_top"] = dict(shape=cyl_z(p.vp_ca / 2 - 0.01, z_vp0 + p.vp_t / 2 - 1.5, z_vp0 + p.vp_t / 2 + 1.5),
-                               material="fused silica", color="#cfe8f3", opacity=0.3, bom="IS-11")
+    parts["viewport_top"] = dict(shape=fl, material="stainless 304", color="#8f9aa5", opacity=1.0, bom="C10 (TRR or Raman)")
+    parts["window_top"] = dict(shape=cyl_z(p.vp_ca / 2 - 0.01, z_vp0 + p.vp_t / 2 - p.win_t / 2, z_vp0 + p.vp_t / 2 + p.win_t / 2),
+                               material="fused silica", color="#cfe8f3", opacity=0.3, bom="C10")
     parts["heater_stage"] = dict(shape=box(-p.stage_x / 2, p.stage_x / 2, -p.stage_y / 2, p.stage_y / 2, -p.stage_h, 0.0),
                                  material="boron nitride", color="#e8e2d0", opacity=1.0, bom="(growth-reactor task)")
     posts = cyl_z(3.0, p.ch_z0, -p.stage_h, y=-7).union(cyl_z(3.0, p.ch_z0, -p.stage_h, y=7))
@@ -299,8 +301,12 @@ def check(parts: dict, meta: dict, p: Params) -> list[tuple[str, bool, str]]:
     lens_d = min(d for d, o, h in worst if o == "telecentric_lens")
     bl_d = min(d for d, o, h in worst if o == "backlight")
     filt_d = min(d for d, o, h in worst if o == "filter_tube")
-    ok_so = lens_d >= p.min_standoff and bl_d >= p.bl_gap - 1e-6 and filt_d >= 0.9
-    res.append(("optics stand off hot parts", ok_so, f"lens {lens_d:.1f} mm (limit {p.min_standoff}); backlight {bl_d:.1f} mm; filter tube {filt_d:.1f} mm"))
+    cam_d = min(d for d, o, h in worst if o == "camera")
+    # Lens, camera and backlight carry electronics or cemented optics rated to 35-50 C: same limit for all three.
+    # The filter tube holds KG3 and a hard-coated filter, which tolerate heat; it only must not touch (0.9 mm).
+    ok_so = min(lens_d, cam_d, bl_d) >= p.min_standoff and filt_d >= 0.9
+    res.append(("optics stand off hot parts", ok_so, f"lens {lens_d:.1f} mm, camera {cam_d:.1f} mm, backlight {bl_d:.1f} mm "
+                f"(limit {p.min_standoff} each); filter tube {filt_d:.1f} mm (limit 0.9)"))
     # 7. top viewport line of sight (cold wall only)
     if meta["top_view"]:
         z_top = meta["top_view"][0]
@@ -347,7 +353,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=Path(__file__).with_name("out"))
     ap.add_argument("--reactor", choices=["coldwall", "tube", "both"], default="both")
     ap.add_argument("--render", action="store_true")
-    ap.add_argument("--fault", choices=["port", "wd"], default=None)
+    ap.add_argument("--fault", choices=["port", "wd", "backlight"], default=None)
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     p = Params()
@@ -355,6 +361,8 @@ def main() -> int:
         p.purge_id = 18.0
     if a.fault == "wd":
         p.lens_offset = -6.0
+    if a.fault == "backlight":
+        p.bl_gap = 10.0
     builders = {"coldwall": build_coldwall, "tube": build_tube}
     todo = list(builders) if a.reactor == "both" else [a.reactor]
     lines = [f"# CAD report: side-view height imaging (OPT-1) on two generic reactors", "",
