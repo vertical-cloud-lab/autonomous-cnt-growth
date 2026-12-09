@@ -1,0 +1,40 @@
+ok   step 2: shelf slides in along [0, 0, -1] clear
+ok   step 3: pump slides in along [0, 1, 0] clear
+ok   step 3: controls_box slides in along [0, 1, 0] clear
+ok   step 4: deck slides in along [0, 0, -1] clear
+ok   step 5: gas_panel slides in along [0, 0, -1] clear
+ok   step 6: cell_stand slides in along [0, 0, -1] clear
+ok   step 6: furnace_riser slides in along [0, 0, -1] clear
+ok   step 7: cell_cross slides in along [0, 0, -1] clear
+ok   step 8: heater slides in along [0, 0, 1] clear
+ok   step 8: stage_flange slides in along [0, 0, 1] clear
+ok   step 8: tool '1/2 in. socket on extension (assumed size)' has room
+ok   step 9: viewport_flange slides in along [0, -1, 0] clear
+ok   step 9: viewport_glass slides in along [0, -1, 0] clear
+ok   step 9: top_reducer slides in along [0, 0, -1] clear
+ok   step 9: top_nipple slides in along [0, 0, -1] clear
+ok   step 9: top_blank slides in along [0, 0, -1] clear
+ok   step 10: inlet_adapter slides in along [1, 0, 0] clear
+ok   step 10: exhaust_adapter slides in along [-1, 0, 0] clear
+ok   step 10: tool '1/2 in. combination wrench (assumed size)' has room
+ok   step 12: carrier slides in along [0, 1, 0] clear
+ok   step 12: substrate slides in along [0, 1, 0] clear
+ok   step 13: gate_adapter slides in along [0, 1, 0] clear
+ok   step 13: gate_valve slides in along [0, 1, 0] clear
+ok   step 13: gate_valve_gate slides in along [0, 1, 0] clear
+ok   step 14: tube_seal slides in along [1, 0, 0] clear
+ok   step 14: furnace slides in along [0, 0, -1] clear
+ok   step 14: preheat_tube slides in along [1, 0, 0] clear
+ok   step 14: inlet_cap slides in along [1, 0, 0] clear
+ok   step 15: exhaust_tee slides in along [-1, 0, 0] clear
+ok   step 15: pressure_gauge slides in along [0, 0, -1] clear
+ok   step 15: exhaust_line slides in along [0, 0, -1] clear
+ok   step 15: hygrometer slides in along [0, -1, 0] clear
+ok   step 16: mfc_c2h4 slides in along [0, 0, -1] clear
+ok   step 16: mfc_h2 slides in along [0, 0, -1] clear
+ok   step 16: mfc_ar slides in along [0, 0, -1] clear
+ok   step 16: mfc_he slides in along [0, 0, -1] clear
+ok   step 16: mfc_o2mix slides in along [0, 0, -1] clear
+ok   step 16: gas_valves slides in along [0, 0, -1] clear
+ok   step 17: run_vent_valve slides in along [0, 0, -1] clear
+0 failure(s) in design/growth/build/steps.json
