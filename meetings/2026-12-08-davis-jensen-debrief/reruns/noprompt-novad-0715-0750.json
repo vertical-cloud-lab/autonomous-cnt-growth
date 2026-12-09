@@ -1,0 +1,483 @@
+{
+ "meta": {
+  "model": "large-v3",
+  "compute_type": "int8",
+  "cpu_threads": 2,
+  "clip": [
+   435.0,
+   470.0
+  ],
+  "audio_seconds": 35.0,
+  "load_seconds": 8.5,
+  "wall_seconds": 38.9,
+  "realtime_factor": 1.11,
+  "params": {
+   "language": "en",
+   "beam_size": 5,
+   "condition_on_previous_text": false,
+   "word_timestamps": true,
+   "initial_prompt": null,
+   "vad_filter": false
+  },
+  "versions": {
+   "faster-whisper": "1.2.1",
+   "ctranslate2": "4.9.2",
+   "numpy": "2.5.5",
+   "python": "3.14.4"
+  },
+  "language": "en",
+  "duration_after_vad": 35.0
+ },
+ "segments": [
+  {
+   "id": 1,
+   "start": 435.0,
+   "end": 436.54,
+   "text": "That's something that I think would be cool to explore.",
+   "avg_logprob": -0.3267,
+   "no_speech_prob": 0.0362,
+   "compression_ratio": 1.513,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 435.0,
+     "end": 435.14,
+     "word": " That's",
+     "probability": 0.6719
+    },
+    {
+     "start": 435.14,
+     "end": 435.3,
+     "word": " something",
+     "probability": 0.9956
+    },
+    {
+     "start": 435.3,
+     "end": 435.46,
+     "word": " that",
+     "probability": 0.6772
+    },
+    {
+     "start": 435.46,
+     "end": 435.5,
+     "word": " I",
+     "probability": 0.9867
+    },
+    {
+     "start": 435.5,
+     "end": 435.68,
+     "word": " think",
+     "probability": 0.9981
+    },
+    {
+     "start": 435.68,
+     "end": 435.78,
+     "word": " would",
+     "probability": 0.9664
+    },
+    {
+     "start": 435.78,
+     "end": 435.88,
+     "word": " be",
+     "probability": 0.9993
+    },
+    {
+     "start": 435.88,
+     "end": 436.02,
+     "word": " cool",
+     "probability": 0.9961
+    },
+    {
+     "start": 436.02,
+     "end": 436.14,
+     "word": " to",
+     "probability": 0.999
+    },
+    {
+     "start": 436.14,
+     "end": 436.54,
+     "word": " explore.",
+     "probability": 0.9977
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 438.9,
+   "end": 443.26,
+   "text": "And going back to, like, what are the questions?",
+   "avg_logprob": -0.3267,
+   "no_speech_prob": 0.0362,
+   "compression_ratio": 1.513,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 438.9,
+     "end": 439.26,
+     "word": " And",
+     "probability": 0.6865
+    },
+    {
+     "start": 439.26,
+     "end": 439.62,
+     "word": " going",
+     "probability": 0.2814
+    },
+    {
+     "start": 439.62,
+     "end": 441.74,
+     "word": " back",
+     "probability": 0.9907
+    },
+    {
+     "start": 441.74,
+     "end": 441.96,
+     "word": " to,",
+     "probability": 0.9913
+    },
+    {
+     "start": 442.02,
+     "end": 442.54,
+     "word": " like,",
+     "probability": 0.5568
+    },
+    {
+     "start": 442.58,
+     "end": 442.72,
+     "word": " what",
+     "probability": 0.883
+    },
+    {
+     "start": 442.72,
+     "end": 442.84,
+     "word": " are",
+     "probability": 0.9651
+    },
+    {
+     "start": 442.84,
+     "end": 442.88,
+     "word": " the",
+     "probability": 0.9896
+    },
+    {
+     "start": 442.88,
+     "end": 443.26,
+     "word": " questions?",
+     "probability": 0.6065
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 445.88,
+   "end": 447.06,
+   "text": "Is there some?",
+   "avg_logprob": -0.3267,
+   "no_speech_prob": 0.0362,
+   "compression_ratio": 1.513,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 445.88,
+     "end": 446.24,
+     "word": " Is",
+     "probability": 0.3131
+    },
+    {
+     "start": 446.24,
+     "end": 446.3,
+     "word": " there",
+     "probability": 0.9981
+    },
+    {
+     "start": 446.3,
+     "end": 447.06,
+     "word": " some?",
+     "probability": 0.8293
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 449.62,
+   "end": 453.74,
+   "text": "Yeah, that's probably going to be the trickier part for me to weigh in.",
+   "avg_logprob": -0.3267,
+   "no_speech_prob": 0.0362,
+   "compression_ratio": 1.513,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 449.62,
+     "end": 449.98,
+     "word": " Yeah,",
+     "probability": 0.6394
+    },
+    {
+     "start": 450.02,
+     "end": 450.36,
+     "word": " that's",
+     "probability": 0.9987
+    },
+    {
+     "start": 450.36,
+     "end": 450.5,
+     "word": " probably",
+     "probability": 0.9658
+    },
+    {
+     "start": 450.5,
+     "end": 450.6,
+     "word": " going",
+     "probability": 0.9083
+    },
+    {
+     "start": 450.6,
+     "end": 450.7,
+     "word": " to",
+     "probability": 0.9988
+    },
+    {
+     "start": 450.7,
+     "end": 450.76,
+     "word": " be",
+     "probability": 0.9991
+    },
+    {
+     "start": 450.76,
+     "end": 450.84,
+     "word": " the",
+     "probability": 0.9833
+    },
+    {
+     "start": 450.84,
+     "end": 451.96,
+     "word": " trickier",
+     "probability": 0.8141
+    },
+    {
+     "start": 451.96,
+     "end": 452.2,
+     "word": " part",
+     "probability": 0.9995
+    },
+    {
+     "start": 452.2,
+     "end": 452.78,
+     "word": " for",
+     "probability": 0.9358
+    },
+    {
+     "start": 452.78,
+     "end": 452.88,
+     "word": " me",
+     "probability": 0.9871
+    },
+    {
+     "start": 452.88,
+     "end": 453.12,
+     "word": " to",
+     "probability": 0.9984
+    },
+    {
+     "start": 453.12,
+     "end": 453.58,
+     "word": " weigh",
+     "probability": 0.9966
+    },
+    {
+     "start": 453.58,
+     "end": 453.74,
+     "word": " in.",
+     "probability": 0.9993
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 453.9,
+   "end": 456.2,
+   "text": "And so maybe some more conversations with you about that.",
+   "avg_logprob": -0.3267,
+   "no_speech_prob": 0.0362,
+   "compression_ratio": 1.513,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 453.9,
+     "end": 453.94,
+     "word": " And",
+     "probability": 0.8496
+    },
+    {
+     "start": 453.94,
+     "end": 454.02,
+     "word": " so",
+     "probability": 0.9971
+    },
+    {
+     "start": 454.02,
+     "end": 454.24,
+     "word": " maybe",
+     "probability": 0.9706
+    },
+    {
+     "start": 454.24,
+     "end": 454.44,
+     "word": " some",
+     "probability": 0.9995
+    },
+    {
+     "start": 454.44,
+     "end": 454.62,
+     "word": " more",
+     "probability": 0.9999
+    },
+    {
+     "start": 454.62,
+     "end": 455.14,
+     "word": " conversations",
+     "probability": 0.9978
+    },
+    {
+     "start": 455.14,
+     "end": 455.4,
+     "word": " with",
+     "probability": 0.8103
+    },
+    {
+     "start": 455.4,
+     "end": 455.5,
+     "word": " you",
+     "probability": 0.717
+    },
+    {
+     "start": 455.5,
+     "end": 455.92,
+     "word": " about",
+     "probability": 0.2761
+    },
+    {
+     "start": 455.92,
+     "end": 456.2,
+     "word": " that.",
+     "probability": 0.9947
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start": 456.64,
+   "end": 458.02,
+   "text": "I think the scientific questions.",
+   "avg_logprob": -0.3267,
+   "no_speech_prob": 0.0362,
+   "compression_ratio": 1.513,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 456.64,
+     "end": 457.0,
+     "word": " I",
+     "probability": 0.8771
+    },
+    {
+     "start": 457.0,
+     "end": 457.14,
+     "word": " think",
+     "probability": 0.9991
+    },
+    {
+     "start": 457.14,
+     "end": 457.26,
+     "word": " the",
+     "probability": 0.9996
+    },
+    {
+     "start": 457.26,
+     "end": 457.56,
+     "word": " scientific",
+     "probability": 0.9998
+    },
+    {
+     "start": 457.56,
+     "end": 458.02,
+     "word": " questions.",
+     "probability": 0.9991
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start": 466.36,
+   "end": 468.82,
+   "text": "Yeah, I was just wanting to run a lot of",
+   "avg_logprob": -0.3954,
+   "no_speech_prob": 0.7219,
+   "compression_ratio": 0.87,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 466.36,
+     "end": 466.76,
+     "word": " Yeah,",
+     "probability": 0.3558
+    },
+    {
+     "start": 466.84,
+     "end": 467.2,
+     "word": " I",
+     "probability": 0.4594
+    },
+    {
+     "start": 467.2,
+     "end": 467.4,
+     "word": " was",
+     "probability": 0.3704
+    },
+    {
+     "start": 467.4,
+     "end": 467.52,
+     "word": " just",
+     "probability": 0.9531
+    },
+    {
+     "start": 467.52,
+     "end": 467.88,
+     "word": " wanting",
+     "probability": 0.9027
+    },
+    {
+     "start": 467.88,
+     "end": 468.02,
+     "word": " to",
+     "probability": 0.9867
+    },
+    {
+     "start": 468.02,
+     "end": 468.16,
+     "word": " run",
+     "probability": 0.995
+    },
+    {
+     "start": 468.16,
+     "end": 468.28,
+     "word": " a",
+     "probability": 0.992
+    },
+    {
+     "start": 468.28,
+     "end": 468.52,
+     "word": " lot",
+     "probability": 0.9992
+    },
+    {
+     "start": 468.52,
+     "end": 468.82,
+     "word": " of",
+     "probability": 0.9865
+    }
+   ]
+  }
+ ]
+}

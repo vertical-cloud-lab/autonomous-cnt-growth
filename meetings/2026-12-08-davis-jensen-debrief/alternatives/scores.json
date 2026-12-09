@@ -1,0 +1,1542 @@
+{
+ "meta": {
+  "model": "large-v3",
+  "compute_type": "int8",
+  "ctranslate2": "4.9.2"
+ },
+ "cases": [
+  {
+   "id": "00:19 AI-native",
+   "start": 13.5,
+   "end": 22.4,
+   "ranked": [
+    {
+     "text": "recently, looking at autonomous ALD, something like the native integration there.",
+     "tokens": 15,
+     "sum_logprob": -10.26,
+     "mean_logprob": -0.684,
+     "silence_logprob": -94.72,
+     "pmi": 84.46,
+     "weakest_tokens": [
+      [
+       " there",
+       -4.62
+      ],
+      [
+       " recently",
+       -2.02
+      ],
+      [
+       ",",
+       -1.01
+      ]
+     ],
+     "margin_vs_best": 0.0
+    },
+    {
+     "text": "recently, looking at autonomous ALD, something like the AM native integration there.",
+     "tokens": 16,
+     "sum_logprob": -13.43,
+     "mean_logprob": -0.839,
+     "silence_logprob": -101.31,
+     "pmi": 87.88,
+     "weakest_tokens": [
+      [
+       " there",
+       -5.69
+      ],
+      [
+       " recently",
+       -2.02
+      ],
+      [
+       " native",
+       -1.64
+      ]
+     ],
+     "margin_vs_best": -3.17
+    },
+    {
+     "text": "recently, looking at autonomous ALD, something like the AI-native integration there.",
+     "tokens": 18,
+     "sum_logprob": -17.14,
+     "mean_logprob": -0.952,
+     "silence_logprob": -107.57,
+     "pmi": 90.43,
+     "weakest_tokens": [
+      [
+       " AI",
+       -5.53
+      ],
+      [
+       " there",
+       -5.24
+      ],
+      [
+       " recently",
+       -2.02
+      ]
+     ],
+     "margin_vs_best": -6.88
+    },
+    {
+     "text": "recently, looking at autonomous ALD, something like the ML-native integration there.",
+     "tokens": 18,
+     "sum_logprob": -22.25,
+     "mean_logprob": -1.236,
+     "silence_logprob": -111.16,
+     "pmi": 88.9,
+     "weakest_tokens": [
+      [
+       " ML",
+       -9.75
+      ],
+      [
+       " there",
+       -5.21
+      ],
+      [
+       "-",
+       -2.03
+      ]
+     ],
+     "margin_vs_best": -11.99
+    }
+   ]
+  },
+  {
+   "id": "00:31 just barely / generative",
+   "start": 29.4,
+   "end": 37.0,
+   "ranked": [
+    {
+     "text": "the recording of that, just barely too, and kind of seen this, like, general prototyping, custom design. One of the main things he brought up was just",
+     "tokens": 34,
+     "sum_logprob": -25.16,
+     "mean_logprob": -0.74,
+     "silence_logprob": -152.22,
+     "pmi": 127.06,
+     "weakest_tokens": [
+      [
+       " kind",
+       -7.12
+      ],
+      [
+       " seen",
+       -3.46
+      ],
+      [
+       " the",
+       -2.54
+      ]
+     ],
+     "margin_vs_best": 0.0
+    },
+    {
+     "text": "the recording of that, just barely too, and kind of seen this, like, generative prototyping, custom design. One of the main things he brought up was just",
+     "tokens": 35,
+     "sum_logprob": -25.97,
+     "mean_logprob": -0.742,
+     "silence_logprob": -157.56,
+     "pmi": 131.59,
+     "weakest_tokens": [
+      [
+       " kind",
+       -7.12
+      ],
+      [
+       " seen",
+       -3.46
+      ],
+      [
+       " the",
+       -2.54
+      ]
+     ],
+     "margin_vs_best": -0.81
+    },
+    {
+     "text": "the recording of that, just barely two days ago, and kind of seen this, like, generative prototyping, custom design. One of the main things he brought up was just",
+     "tokens": 37,
+     "sum_logprob": -39.94,
+     "mean_logprob": -1.08,
+     "silence_logprob": -157.13,
+     "pmi": 117.18,
+     "weakest_tokens": [
+      [
+       " days",
+       -10.04
+      ],
+      [
+       " kind",
+       -6.92
+      ],
+      [
+       " seen",
+       -3.35
+      ]
+     ],
+     "margin_vs_best": -14.78
+    },
+    {
+     "text": "the recording of that, just barely too, and kind of seen this, like, autonomous prototyping, custom design. One of the main things he brought up was just",
+     "tokens": 34,
+     "sum_logprob": -40.56,
+     "mean_logprob": -1.193,
+     "silence_logprob": -156.13,
+     "pmi": 115.57,
+     "weakest_tokens": [
+      [
+       " autonomous",
+       -16.0
+      ],
+      [
+       " kind",
+       -7.12
+      ],
+      [
+       " seen",
+       -3.46
+      ]
+     ],
+     "margin_vs_best": -15.4
+    }
+   ]
+  },
+  {
+   "id": "01:42 who threw out nanoindentation",
+   "start": 100.6,
+   "end": 109.1,
+   "ranked": [
+    {
+     "text": "Oh, yeah, so mechanical tests, Brian threw out the idea of nanoindentation. I brought up whether or not we need a custom shape.",
+     "tokens": 31,
+     "sum_logprob": -14.07,
+     "mean_logprob": -0.454,
+     "silence_logprob": -160.93,
+     "pmi": 146.87,
+     "weakest_tokens": [
+      [
+       " shape",
+       -4.78
+      ],
+      [
+       "ind",
+       -2.7
+      ],
+      [
+       ",",
+       -1.34
+      ]
+     ],
+     "margin_vs_best": 0.0
+    },
+    {
+     "text": "Oh, yeah, so mechanical tests, writing throughout the idea of nanoindentation. I brought up whether or not we need a custom shape.",
+     "tokens": 30,
+     "sum_logprob": -16.08,
+     "mean_logprob": -0.536,
+     "silence_logprob": -162.09,
+     "pmi": 146.01,
+     "weakest_tokens": [
+      [
+       " shape",
+       -4.5
+      ],
+      [
+       "ind",
+       -3.0
+      ],
+      [
+       " writing",
+       -2.45
+      ]
+     ],
+     "margin_vs_best": -2.01
+    },
+    {
+     "text": "Oh, yeah, so mechanical tests throughout the idea of nanoindentation. I brought up whether or not we need a custom shape.",
+     "tokens": 28,
+     "sum_logprob": -16.63,
+     "mean_logprob": -0.594,
+     "silence_logprob": -146.21,
+     "pmi": 129.58,
+     "weakest_tokens": [
+      [
+       " shape",
+       -5.06
+      ],
+      [
+       " throughout",
+       -3.31
+      ],
+      [
+       "ind",
+       -3.21
+      ]
+     ],
+     "margin_vs_best": -2.56
+    },
+    {
+     "text": "Oh, yeah, so mechanical tests, Rob threw out the idea of nanoindentation. I brought up whether or not we need a custom shape.",
+     "tokens": 31,
+     "sum_logprob": -24.5,
+     "mean_logprob": -0.79,
+     "silence_logprob": -163.13,
+     "pmi": 138.63,
+     "weakest_tokens": [
+      [
+       " Rob",
+       -10.17
+      ],
+      [
+       " shape",
+       -4.79
+      ],
+      [
+       "ind",
+       -2.86
+      ]
+     ],
+     "margin_vs_best": -10.43
+    },
+    {
+     "text": "Oh, yeah, so mechanical tests, I threw out the idea of nanoindentation. I brought up whether or not we need a custom shape.",
+     "tokens": 31,
+     "sum_logprob": -25.7,
+     "mean_logprob": -0.829,
+     "silence_logprob": -152.55,
+     "pmi": 126.85,
+     "weakest_tokens": [
+      [
+       " I",
+       -6.08
+      ],
+      [
+       " threw",
+       -5.94
+      ],
+      [
+       " shape",
+       -4.48
+      ]
+     ],
+     "margin_vs_best": -11.63
+    }
+   ]
+  },
+  {
+   "id": "03:44 deposit weight",
+   "start": 217.5,
+   "end": 225.2,
+   "ranked": [
+    {
+     "text": "that we could get loosely by weight. Um, positive weight.",
+     "tokens": 13,
+     "sum_logprob": -14.39,
+     "mean_logprob": -1.107,
+     "silence_logprob": -75.09,
+     "pmi": 60.7,
+     "weakest_tokens": [
+      [
+       " Um",
+       -9.12
+      ],
+      [
+       " that",
+       -2.51
+      ],
+      [
+       " positive",
+       -1.59
+      ]
+     ],
+     "margin_vs_best": 0.0
+    },
+    {
+     "text": "that we could get loosely by weight. Um, composite weight.",
+     "tokens": 13,
+     "sum_logprob": -15.48,
+     "mean_logprob": -1.191,
+     "silence_logprob": -75.33,
+     "pmi": 59.85,
+     "weakest_tokens": [
+      [
+       " Um",
+       -9.12
+      ],
+      [
+       " composite",
+       -2.64
+      ],
+      [
+       " that",
+       -2.51
+      ]
+     ],
+     "margin_vs_best": -1.09
+    },
+    {
+     "text": "that we could get loosely by weight. Um, deposit weight.",
+     "tokens": 13,
+     "sum_logprob": -17.25,
+     "mean_logprob": -1.327,
+     "silence_logprob": -79.94,
+     "pmi": 62.69,
+     "weakest_tokens": [
+      [
+       " Um",
+       -9.12
+      ],
+      [
+       " deposit",
+       -4.4
+      ],
+      [
+       " that",
+       -2.51
+      ]
+     ],
+     "margin_vs_best": -2.86
+    },
+    {
+     "text": "that we could get loosely by weight. Um, deposited weight.",
+     "tokens": 13,
+     "sum_logprob": -20.52,
+     "mean_logprob": -1.579,
+     "silence_logprob": -78.83,
+     "pmi": 58.3,
+     "weakest_tokens": [
+      [
+       " Um",
+       -9.12
+      ],
+      [
+       " deposited",
+       -7.67
+      ],
+      [
+       " that",
+       -2.51
+      ]
+     ],
+     "margin_vs_best": -6.13
+    }
+   ]
+  },
+  {
+   "id": "04:29 proposed",
+   "start": 268.0,
+   "end": 271.0,
+   "ranked": [
+    {
+     "text": "custom piece of equipment that's being posed.",
+     "tokens": 9,
+     "sum_logprob": -5.16,
+     "mean_logprob": -0.574,
+     "silence_logprob": -51.64,
+     "pmi": 46.48,
+     "weakest_tokens": [
+      [
+       " custom",
+       -4.49
+      ],
+      [
+       " being",
+       -0.34
+      ],
+      [
+       " posed",
+       -0.24
+      ]
+     ],
+     "margin_vs_best": 0.0
+    },
+    {
+     "text": "custom piece of equipment that's being proposed.",
+     "tokens": 9,
+     "sum_logprob": -8.07,
+     "mean_logprob": -0.897,
+     "silence_logprob": -48.56,
+     "pmi": 40.49,
+     "weakest_tokens": [
+      [
+       " custom",
+       -4.49
+      ],
+      [
+       " proposed",
+       -3.15
+      ],
+      [
+       " being",
+       -0.34
+      ]
+     ],
+     "margin_vs_best": -2.91
+    }
+   ]
+  },
+  {
+   "id": "05:46 quality record",
+   "start": 344.5,
+   "end": 348.4,
+   "ranked": [
+    {
+     "text": "So I could also maybe get the quality record started there.",
+     "tokens": 12,
+     "sum_logprob": -1.37,
+     "mean_logprob": -0.114,
+     "silence_logprob": -59.19,
+     "pmi": 57.82,
+     "weakest_tokens": [
+      [
+       " So",
+       -0.77
+      ],
+      [
+       " record",
+       -0.19
+      ],
+      [
+       " maybe",
+       -0.14
+      ]
+     ],
+     "margin_vs_best": 0.0
+    },
+    {
+     "text": "So I could also maybe get the Kuali record started there.",
+     "tokens": 14,
+     "sum_logprob": -8.88,
+     "mean_logprob": -0.634,
+     "silence_logprob": -74.59,
+     "pmi": 65.71,
+     "weakest_tokens": [
+      [
+       " K",
+       -6.14
+      ],
+      [
+       "ual",
+       -1.2
+      ],
+      [
+       " So",
+       -0.77
+      ]
+     ],
+     "margin_vs_best": -7.51
+    },
+    {
+     "text": "So I could also maybe get the Claude record started there.",
+     "tokens": 13,
+     "sum_logprob": -21.64,
+     "mean_logprob": -1.664,
+     "silence_logprob": -68.31,
+     "pmi": 46.67,
+     "weakest_tokens": [
+      [
+       " Cla",
+       -16.75
+      ],
+      [
+       "ude",
+       -2.68
+      ],
+      [
+       " record",
+       -1.04
+      ]
+     ],
+     "margin_vs_best": -20.27
+    },
+    {
+     "text": "So I could also maybe get the Kuali proposal started there.",
+     "tokens": 14,
+     "sum_logprob": -25.91,
+     "mean_logprob": -1.851,
+     "silence_logprob": -78.43,
+     "pmi": 52.51,
+     "weakest_tokens": [
+      [
+       " proposal",
+       -17.11
+      ],
+      [
+       " K",
+       -6.14
+      ],
+      [
+       "ual",
+       -1.2
+      ]
+     ],
+     "margin_vs_best": -24.54
+    },
+    {
+     "text": "So I could also maybe get the cloud repo started there.",
+     "tokens": 12,
+     "sum_logprob": -28.35,
+     "mean_logprob": -2.362,
+     "silence_logprob": -66.02,
+     "pmi": 37.67,
+     "weakest_tokens": [
+      [
+       " cloud",
+       -15.26
+      ],
+      [
+       " repo",
+       -11.5
+      ],
+      [
+       " So",
+       -0.77
+      ]
+     ],
+     "margin_vs_best": -26.98
+    },
+    {
+     "text": "So I could also maybe get the Claude repo started there.",
+     "tokens": 13,
+     "sum_logprob": -33.69,
+     "mean_logprob": -2.592,
+     "silence_logprob": -69.18,
+     "pmi": 35.49,
+     "weakest_tokens": [
+      [
+       " Cla",
+       -16.75
+      ],
+      [
+       " repo",
+       -12.81
+      ],
+      [
+       "ude",
+       -2.68
+      ]
+     ],
+     "margin_vs_best": -32.32
+    }
+   ]
+  },
+  {
+   "id": "06:52 shared/showed the link",
+   "start": 408.2,
+   "end": 413.0,
+   "ranked": [
+    {
+     "text": "I think Brian's going to, at some point, probably watch the the video that I that I shared the link to.",
+     "tokens": 25,
+     "sum_logprob": -10.62,
+     "mean_logprob": -0.425,
+     "silence_logprob": -94.28,
+     "pmi": 83.66,
+     "weakest_tokens": [
+      [
+       " the",
+       -8.0
+      ],
+      [
+       " that",
+       -0.87
+      ],
+      [
+       ",",
+       -0.67
+      ]
+     ],
+     "margin_vs_best": 0.0
+    },
+    {
+     "text": "I think Brian's going to, at some point, probably watch the the video that I that I showed the link to.",
+     "tokens": 25,
+     "sum_logprob": -11.43,
+     "mean_logprob": -0.457,
+     "silence_logprob": -92.9,
+     "pmi": 81.48,
+     "weakest_tokens": [
+      [
+       " the",
+       -8.0
+      ],
+      [
+       " showed",
+       -1.23
+      ],
+      [
+       " that",
+       -0.87
+      ]
+     ],
+     "margin_vs_best": -0.81
+    },
+    {
+     "text": "I think Brian's going to, at some point, probably watch the the video that I that I sent the link to.",
+     "tokens": 25,
+     "sum_logprob": -18.57,
+     "mean_logprob": -0.743,
+     "silence_logprob": -91.49,
+     "pmi": 72.92,
+     "weakest_tokens": [
+      [
+       " sent",
+       -8.33
+      ],
+      [
+       " the",
+       -8.0
+      ],
+      [
+       " that",
+       -0.87
+      ]
+     ],
+     "margin_vs_best": -7.95
+    },
+    {
+     "text": "I think Brian's going to, at some point, probably watch the the video that I that I showed him the link to.",
+     "tokens": 26,
+     "sum_logprob": -22.05,
+     "mean_logprob": -0.848,
+     "silence_logprob": -95.03,
+     "pmi": 72.98,
+     "weakest_tokens": [
+      [
+       " him",
+       -10.0
+      ],
+      [
+       " the",
+       -8.0
+      ],
+      [
+       " showed",
+       -1.23
+      ]
+     ],
+     "margin_vs_best": -11.43
+    }
+   ]
+  },
+  {
+   "id": "07:34 conversations with Rob",
+   "start": 453.6,
+   "end": 458.4,
+   "ranked": [
+    {
+     "text": "And so maybe some more conversations with you about that. I think the scientific questions.",
+     "tokens": 17,
+     "sum_logprob": -6.13,
+     "mean_logprob": -0.361,
+     "silence_logprob": -69.02,
+     "pmi": 62.89,
+     "weakest_tokens": [
+      [
+       " And",
+       -2.4
+      ],
+      [
+       " about",
+       -1.16
+      ],
+      [
+       ".",
+       -0.82
+      ]
+     ],
+     "margin_vs_best": 0.0
+    },
+    {
+     "text": "And so maybe some more conversations with me around that. I think the scientific questions.",
+     "tokens": 17,
+     "sum_logprob": -10.15,
+     "mean_logprob": -0.597,
+     "silence_logprob": -77.68,
+     "pmi": 67.53,
+     "weakest_tokens": [
+      [
+       " me",
+       -4.59
+      ],
+      [
+       " And",
+       -2.4
+      ],
+      [
+       " around",
+       -1.16
+      ]
+     ],
+     "margin_vs_best": -4.02
+    },
+    {
+     "text": "And so maybe some more conversations with him about that. I think the scientific questions.",
+     "tokens": 17,
+     "sum_logprob": -11.51,
+     "mean_logprob": -0.677,
+     "silence_logprob": -72.41,
+     "pmi": 60.9,
+     "weakest_tokens": [
+      [
+       " him",
+       -5.52
+      ],
+      [
+       " And",
+       -2.4
+      ],
+      [
+       " about",
+       -1.36
+      ]
+     ],
+     "margin_vs_best": -5.38
+    },
+    {
+     "text": "And so maybe some more conversations with him around that. I think the scientific questions.",
+     "tokens": 17,
+     "sum_logprob": -12.19,
+     "mean_logprob": -0.717,
+     "silence_logprob": -76.22,
+     "pmi": 64.03,
+     "weakest_tokens": [
+      [
+       " him",
+       -5.52
+      ],
+      [
+       " And",
+       -2.4
+      ],
+      [
+       " around",
+       -2.13
+      ]
+     ],
+     "margin_vs_best": -6.06
+    },
+    {
+     "text": "And so maybe some more conversations with Brian around that. I think the scientific questions.",
+     "tokens": 17,
+     "sum_logprob": -16.86,
+     "mean_logprob": -0.992,
+     "silence_logprob": -81.37,
+     "pmi": 64.51,
+     "weakest_tokens": [
+      [
+       " Brian",
+       -10.49
+      ],
+      [
+       " And",
+       -2.4
+      ],
+      [
+       " around",
+       -1.53
+      ]
+     ],
+     "margin_vs_best": -10.73
+    },
+    {
+     "text": "And so maybe some more conversations with Rob about that. I think the scientific questions.",
+     "tokens": 17,
+     "sum_logprob": -19.82,
+     "mean_logprob": -1.166,
+     "silence_logprob": -81.51,
+     "pmi": 61.69,
+     "weakest_tokens": [
+      [
+       " Rob",
+       -11.18
+      ],
+      [
+       " about",
+       -3.61
+      ],
+      [
+       " And",
+       -2.4
+      ]
+     ],
+     "margin_vs_best": -13.69
+    },
+    {
+     "text": "And so maybe some more conversations with Rob around that. I think the scientific questions.",
+     "tokens": 17,
+     "sum_logprob": -21.82,
+     "mean_logprob": -1.284,
+     "silence_logprob": -85.44,
+     "pmi": 63.62,
+     "weakest_tokens": [
+      [
+       " Rob",
+       -11.18
+      ],
+      [
+       " around",
+       -5.63
+      ],
+      [
+       " And",
+       -2.4
+      ]
+     ],
+     "margin_vs_best": -15.69
+    }
+   ]
+  },
+  {
+   "id": "09:00 prods",
+   "start": 538.0,
+   "end": 543.4,
+   "ranked": [
+    {
+     "text": "wild with some, some prods on the bottom side.",
+     "tokens": 12,
+     "sum_logprob": -32.13,
+     "mean_logprob": -2.678,
+     "silence_logprob": -69.73,
+     "pmi": 37.6,
+     "weakest_tokens": [
+      [
+       " prod",
+       -12.01
+      ],
+      [
+       " wild",
+       -8.8
+      ],
+      [
+       ",",
+       -4.58
+      ]
+     ],
+     "margin_vs_best": 0.0
+    },
+    {
+     "text": "wild with some, some supplements on the bottom side.",
+     "tokens": 11,
+     "sum_logprob": -34.25,
+     "mean_logprob": -3.114,
+     "silence_logprob": -68.28,
+     "pmi": 34.03,
+     "weakest_tokens": [
+      [
+       " supplements",
+       -15.14
+      ],
+      [
+       " wild",
+       -8.8
+      ],
+      [
+       ",",
+       -4.58
+      ]
+     ],
+     "margin_vs_best": -2.12
+    },
+    {
+     "text": "wild with some, some prods on the bot side.",
+     "tokens": 12,
+     "sum_logprob": -36.46,
+     "mean_logprob": -3.038,
+     "silence_logprob": -73.01,
+     "pmi": 36.55,
+     "weakest_tokens": [
+      [
+       " prod",
+       -12.01
+      ],
+      [
+       " wild",
+       -8.8
+      ],
+      [
+       ",",
+       -4.58
+      ]
+     ],
+     "margin_vs_best": -4.33
+    },
+    {
+     "text": "wild with some, some prods on our side.",
+     "tokens": 11,
+     "sum_logprob": -38.58,
+     "mean_logprob": -3.507,
+     "silence_logprob": -65.54,
+     "pmi": 26.96,
+     "weakest_tokens": [
+      [
+       " prod",
+       -12.01
+      ],
+      [
+       " wild",
+       -8.8
+      ],
+      [
+       " our",
+       -5.59
+      ]
+     ],
+     "margin_vs_best": -6.45
+    },
+    {
+     "text": "wild with some, some guardrails on our side.",
+     "tokens": 12,
+     "sum_logprob": -40.39,
+     "mean_logprob": -3.366,
+     "silence_logprob": -61.1,
+     "pmi": 20.71,
+     "weakest_tokens": [
+      [
+       " guard",
+       -11.65
+      ],
+      [
+       " wild",
+       -8.8
+      ],
+      [
+       " our",
+       -5.12
+      ]
+     ],
+     "margin_vs_best": -8.26
+    },
+    {
+     "text": "wild with some, some supervision on our side.",
+     "tokens": 10,
+     "sum_logprob": -40.6,
+     "mean_logprob": -4.06,
+     "silence_logprob": -62.43,
+     "pmi": 21.82,
+     "weakest_tokens": [
+      [
+       " supervision",
+       -16.25
+      ],
+      [
+       " wild",
+       -8.8
+      ],
+      [
+       " our",
+       -5.51
+      ]
+     ],
+     "margin_vs_best": -8.47
+    },
+    {
+     "text": "wild with some, some prompts on our side.",
+     "tokens": 10,
+     "sum_logprob": -42.41,
+     "mean_logprob": -4.241,
+     "silence_logprob": -61.76,
+     "pmi": 19.35,
+     "weakest_tokens": [
+      [
+       " prompts",
+       -17.23
+      ],
+      [
+       " wild",
+       -8.8
+      ],
+      [
+       " our",
+       -5.35
+      ]
+     ],
+     "margin_vs_best": -10.28
+    },
+    {
+     "text": "wild with some, some prompting on our side.",
+     "tokens": 11,
+     "sum_logprob": -42.87,
+     "mean_logprob": -3.897,
+     "silence_logprob": -64.54,
+     "pmi": 21.67,
+     "weakest_tokens": [
+      [
+       " prompt",
+       -15.0
+      ],
+      [
+       " wild",
+       -8.8
+      ],
+      [
+       " our",
+       -5.65
+      ]
+     ],
+     "margin_vs_best": -10.74
+    },
+    {
+     "text": "wild with some, some prods on the robot side.",
+     "tokens": 12,
+     "sum_logprob": -43.22,
+     "mean_logprob": -3.601,
+     "silence_logprob": -75.13,
+     "pmi": 31.91,
+     "weakest_tokens": [
+      [
+       " prod",
+       -12.01
+      ],
+      [
+       " robot",
+       -10.39
+      ],
+      [
+       " wild",
+       -8.8
+      ]
+     ],
+     "margin_vs_best": -11.09
+    },
+    {
+     "text": "wild with some, some prods on the human side.",
+     "tokens": 12,
+     "sum_logprob": -43.93,
+     "mean_logprob": -3.661,
+     "silence_logprob": -70.97,
+     "pmi": 27.04,
+     "weakest_tokens": [
+      [
+       " prod",
+       -12.01
+      ],
+      [
+       " human",
+       -11.23
+      ],
+      [
+       " wild",
+       -8.8
+      ]
+     ],
+     "margin_vs_best": -11.8
+    },
+    {
+     "text": "wild with some, some prods on the, on our side.",
+     "tokens": 14,
+     "sum_logprob": -46.67,
+     "mean_logprob": -3.334,
+     "silence_logprob": -74.62,
+     "pmi": 27.95,
+     "weakest_tokens": [
+      [
+       " prod",
+       -12.01
+      ],
+      [
+       " wild",
+       -8.8
+      ],
+      [
+       " our",
+       -6.85
+      ]
+     ],
+     "margin_vs_best": -14.54
+    }
+   ]
+  },
+  {
+   "id": "09:56 crowdsource",
+   "start": 593.4,
+   "end": 597.6,
+   "ranked": [
+    {
+     "text": "examples, crowdsource a little bit.",
+     "tokens": 8,
+     "sum_logprob": -7.97,
+     "mean_logprob": -0.996,
+     "silence_logprob": -49.15,
+     "pmi": 41.18,
+     "weakest_tokens": [
+      [
+       " examples",
+       -6.06
+      ],
+      [
+       ",",
+       -1.33
+      ],
+      [
+       " crowds",
+       -0.3
+      ]
+     ],
+     "margin_vs_best": 0.0
+    },
+    {
+     "text": "examples, outsource a little bit.",
+     "tokens": 8,
+     "sum_logprob": -12.23,
+     "mean_logprob": -1.529,
+     "silence_logprob": -46.38,
+     "pmi": 34.15,
+     "weakest_tokens": [
+      [
+       " examples",
+       -6.06
+      ],
+      [
+       " outs",
+       -4.59
+      ],
+      [
+       ",",
+       -1.33
+      ]
+     ],
+     "margin_vs_best": -4.26
+    },
+    {
+     "text": "examples, that's worth a little bit.",
+     "tokens": 9,
+     "sum_logprob": -13.88,
+     "mean_logprob": -1.543,
+     "silence_logprob": -37.42,
+     "pmi": 23.54,
+     "weakest_tokens": [
+      [
+       " that",
+       -6.1
+      ],
+      [
+       " examples",
+       -6.06
+      ],
+      [
+       ",",
+       -1.33
+      ]
+     ],
+     "margin_vs_best": -5.91
+    },
+    {
+     "text": "examples, cross-worth a little bit.",
+     "tokens": 9,
+     "sum_logprob": -18.67,
+     "mean_logprob": -2.075,
+     "silence_logprob": -55.03,
+     "pmi": 36.36,
+     "weakest_tokens": [
+      [
+       "worth",
+       -6.84
+      ],
+      [
+       " examples",
+       -6.06
+      ],
+      [
+       " cross",
+       -3.2
+      ]
+     ],
+     "margin_vs_best": -10.7
+    }
+   ]
+  },
+  {
+   "id": "09:58 Taylor",
+   "start": 597.6,
+   "end": 604.4,
+   "ranked": [
+    {
+     "text": "I'm sure Taylor would be down to send me an example or two for things like that.",
+     "tokens": 19,
+     "sum_logprob": -6.24,
+     "mean_logprob": -0.328,
+     "silence_logprob": -80.88,
+     "pmi": 74.64,
+     "weakest_tokens": [
+      [
+       " me",
+       -2.28
+      ],
+      [
+       " send",
+       -1.07
+      ],
+      [
+       " for",
+       -0.99
+      ]
+     ],
+     "margin_vs_best": 0.0
+    },
+    {
+     "text": "I'm sure Taylor would be able to send me an example or two for things like that.",
+     "tokens": 19,
+     "sum_logprob": -7.89,
+     "mean_logprob": -0.415,
+     "silence_logprob": -73.54,
+     "pmi": 65.65,
+     "weakest_tokens": [
+      [
+       " able",
+       -2.31
+      ],
+      [
+       " me",
+       -2.23
+      ],
+      [
+       " I",
+       -0.95
+      ]
+     ],
+     "margin_vs_best": -1.65
+    },
+    {
+     "text": "I'm sure Taylor would be down to send me an example or two of what he's applied for.",
+     "tokens": 21,
+     "sum_logprob": -27.22,
+     "mean_logprob": -1.296,
+     "silence_logprob": -85.65,
+     "pmi": 58.42,
+     "weakest_tokens": [
+      [
+       " applied",
+       -7.41
+      ],
+      [
+       " of",
+       -4.79
+      ],
+      [
+       " what",
+       -4.4
+      ]
+     ],
+     "margin_vs_best": -20.98
+    },
+    {
+     "text": "I'm sure Taylor would be down to send me an example or two. He's just applied for things like that.",
+     "tokens": 24,
+     "sum_logprob": -28.06,
+     "mean_logprob": -1.169,
+     "silence_logprob": -100.55,
+     "pmi": 72.49,
+     "weakest_tokens": [
+      [
+       " applied",
+       -8.86
+      ],
+      [
+       " just",
+       -7.12
+      ],
+      [
+       " He",
+       -5.15
+      ]
+     ],
+     "margin_vs_best": -21.82
+    }
+   ]
+  },
+  {
+   "id": "10:05 cringe filtering",
+   "start": 604.6,
+   "end": 612.4,
+   "ranked": [
+    {
+     "text": "Going to need a lot of cringe filtering on the intros.",
+     "tokens": 13,
+     "sum_logprob": -5.59,
+     "mean_logprob": -0.43,
+     "silence_logprob": -63.69,
+     "pmi": 58.09,
+     "weakest_tokens": [
+      [
+       " Going",
+       -4.29
+      ],
+      [
+       " int",
+       -0.68
+      ],
+      [
+       " on",
+       -0.33
+      ]
+     ],
+     "margin_vs_best": 0.0
+    },
+    {
+     "text": "Going to need a lot of cringe filtering on the prose.",
+     "tokens": 12,
+     "sum_logprob": -11.69,
+     "mean_logprob": -0.974,
+     "silence_logprob": -65.97,
+     "pmi": 54.28,
+     "weakest_tokens": [
+      [
+       " prose",
+       -6.8
+      ],
+      [
+       " Going",
+       -4.29
+      ],
+      [
+       " on",
+       -0.33
+      ]
+     ],
+     "margin_vs_best": -6.1
+    },
+    {
+     "text": "Going to need a lot of cringe filtering on the proposal.",
+     "tokens": 12,
+     "sum_logprob": -17.65,
+     "mean_logprob": -1.471,
+     "silence_logprob": -64.28,
+     "pmi": 46.63,
+     "weakest_tokens": [
+      [
+       " proposal",
+       -12.66
+      ],
+      [
+       " Going",
+       -4.29
+      ],
+      [
+       " on",
+       -0.33
+      ]
+     ],
+     "margin_vs_best": -12.06
+    },
+    {
+     "text": "Going to need a lot of cringe filtering on the, on the prose.",
+     "tokens": 15,
+     "sum_logprob": -17.93,
+     "mean_logprob": -1.195,
+     "silence_logprob": -76.24,
+     "pmi": 58.31,
+     "weakest_tokens": [
+      [
+       ",",
+       -6.34
+      ],
+      [
+       " prose",
+       -5.27
+      ],
+      [
+       " Going",
+       -4.29
+      ]
+     ],
+     "margin_vs_best": -12.34
+    },
+    {
+     "text": "I'm going to need a lot of cringe filtering on the, on the prose.",
+     "tokens": 17,
+     "sum_logprob": -17.94,
+     "mean_logprob": -1.055,
+     "silence_logprob": -74.27,
+     "pmi": 56.33,
+     "weakest_tokens": [
+      [
+       ",",
+       -6.75
+      ],
+      [
+       " prose",
+       -5.18
+      ],
+      [
+       " going",
+       -1.79
+      ]
+     ],
+     "margin_vs_best": -12.35
+    },
+    {
+     "text": "Doing a lot of cringe filtering on the, on the prose.",
+     "tokens": 13,
+     "sum_logprob": -21.26,
+     "mean_logprob": -1.636,
+     "silence_logprob": -71.67,
+     "pmi": 50.41,
+     "weakest_tokens": [
+      [
+       " Doing",
+       -7.42
+      ],
+      [
+       ",",
+       -6.25
+      ],
+      [
+       " prose",
+       -5.33
+      ]
+     ],
+     "margin_vs_best": -15.67
+    },
+    {
+     "text": "Going to need a lot of cringe filtering on, on the prose.",
+     "tokens": 14,
+     "sum_logprob": -24.42,
+     "mean_logprob": -1.744,
+     "silence_logprob": -76.91,
+     "pmi": 52.49,
+     "weakest_tokens": [
+      [
+       ",",
+       -10.68
+      ],
+      [
+       " prose",
+       -6.87
+      ],
+      [
+       " Going",
+       -4.29
+      ]
+     ],
+     "margin_vs_best": -18.83
+    },
+    {
+     "text": "Giving a lot of cringe filtering on the, on the prose.",
+     "tokens": 13,
+     "sum_logprob": -26.12,
+     "mean_logprob": -2.009,
+     "silence_logprob": -80.03,
+     "pmi": 53.91,
+     "weakest_tokens": [
+      [
+       " Giving",
+       -9.65
+      ],
+      [
+       ",",
+       -6.3
+      ],
+      [
+       " prose",
+       -5.31
+      ]
+     ],
+     "margin_vs_best": -20.53
+    }
+   ]
+  }
+ ]
+}
