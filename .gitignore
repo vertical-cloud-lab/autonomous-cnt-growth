@@ -6,3 +6,6 @@ __pycache__/
 *.wav
 *.mp3
 .claude/settings.local.json
+
+# Files that must not be public (CLAUDE.md, provenance skill)
+private/

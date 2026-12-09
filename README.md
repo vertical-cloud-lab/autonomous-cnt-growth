@@ -27,5 +27,7 @@ instrument can answer.
 |---|---|
 | `meetings/` | Recordings' transcripts (audio is in Releases) and notes |
 | `CLAUDE.md` | Project context and rules for `@claude` runs |
+| `.claude/skills/` | Agent skills for prototyping the instrument and writing the proposal; start with `autonomous-prototyping`, which also gives the folders the design work will use (`requirements/`, `design/`, `poc/`, `bom/`, `build/` and others) |
+| `docs/skills-inventory.md` | What byu-vcl, digital-alloy-lab and Kelvin Chow's minimalQMS repos already have for agent-built hardware, the gaps, and upstream fixes |
 | `.github/workflows/claude.yml` | `@claude` runs, load-balanced across the lab's Claude seats |
 | `.github/workflows/claude-super.yml` | `@claude-super`: plans `@claude` hand-offs that post only after Sterling approves the run |
