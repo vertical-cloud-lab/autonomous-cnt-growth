@@ -33,6 +33,7 @@ decisions; they are not approvals. Approvals, when people give them, are quoted 
       the cabinet;
     - all 8 checks pass, and `--plant-fault` (HEPA station in the path) exits 1;
     - rendering is now opt-in (`--render`), so `check_all.py` runs the checks headless; it passes.
+    - a 12 s turntable went to YouTube as unlisted (preliminary): https://www.youtube.com/watch?v=akDC7QfWnTM.
 - **Found:**
   - **Round 1:** the cabinet margin failed. A 0.006 in. hydrogen orifice releases 109.9 slpm, which
     is 31.9 % of LFL in a 300 cfm cabinet exhaust; the check is at most 25 %.

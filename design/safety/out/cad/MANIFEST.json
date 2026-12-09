@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-09T08:33:51Z",
-  "git_commit": "ff2533ca5fea05b67ed59468198560777d8f11fb",
+  "generated_utc": "2026-12-09T08:35:03Z",
+  "git_commit": "2d785cad24b218ec006238b6cb50f191c2486d83",
   "git_dirty": false,
   "sources": [
     "design/safety/cad"
@@ -18,8 +18,8 @@
   "files": [
     {
       "path": "SOURCES.md",
-      "bytes": 1486,
-      "sha256": "1b5b9d950dfb440386ceeacbc314d3f0c395b3a5659c048d0a8ce994d0bb1c73"
+      "bytes": 1811,
+      "sha256": "e527eb623357ad2451bcf3362489162c0cfc36b546574c85ef5dd7bff43f81cd"
     },
     {
       "path": "checks.md",

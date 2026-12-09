@@ -21,3 +21,10 @@ Regenerate with:
 ```bash
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/model.py --render
 ```
+
+## Video
+
+[YouTube, unlisted (preliminary)](https://www.youtube.com/watch?v=akDC7QfWnTM): **Render**. A 12 s
+turntable of the same scene, rendered with 144 frames from `model.render()` at commit ff2533c (not
+committed; the 48-frame cut above is the committed one). Uploaded 2026-12-09 to the BYU Vertical
+Cloud Lab channel.
