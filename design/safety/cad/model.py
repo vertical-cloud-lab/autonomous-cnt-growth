@@ -138,7 +138,8 @@ def build(plant_fault: bool = False) -> dict:
         label="Detector: cabinet exhaust")
     add("detector_enclosure_high", box(ex0 + 300, ey0 + 100, eh - t - dz - 20, dx, dy, dz), "#f39c12",
         role="inside", label="Detector: enclosure high point")
-    add("detector_ceiling", box(L - dy, 4000, H - dz - 100, dy, dx, dz), "#f39c12", label="Detector: 0.1 m below ceiling")
+    # round 2: on the drawn side wall above the gas cabinet, where hydrogen from a cabinet leak would collect
+    add("detector_ceiling", box(0, 5000, H - dz - 100, dy, dx, dz), "#f39c12", label="Detector: 0.1 m below ceiling")
     # round 2: moved from y = 2600 (inside the robot path, C2 failed) to beside the door
     add("o2_monitor", box(0, 1950, 1400, dy, dx, dz), "#2e86c1", label="O2 monitor, 19.5 % (SF16)")
     add("stack_light", cyl_z(ex0 + 150, ey0 + 150, eh, 60, 400), "#27ae60", label="Stack light")
@@ -164,7 +165,7 @@ ALLOWED_TOUCH = {frozenset(p) for p in [
     ("stack_light", "enclosure"), ("estop_enclosure", "enclosure"), ("estop_cabinet", "gas_cabinet"),
     ("estop_door", "wall_left"), ("o2_monitor", "wall_left"), ("gas_cabinet", "wall_back"),
     ("exhaust_main", "wall_left"), ("cylinder_h2", "gas_cabinet"), ("cylinder_c2h4", "gas_cabinet"),
-    ("detector_enclosure_high", "enclosure"),
+    ("detector_enclosure_high", "enclosure"), ("detector_ceiling", "wall_left"),
 ]}
 
 
@@ -262,6 +263,8 @@ def render(parts, out: Path, commit: str, frames: int = 48):
         s = w / 1600
         if labels:
             ren = pl.renderer
+            f = font(int(17 * s))
+            placed, anchors = [], []
             for n, p in parts.items():
                 if not p["label"]:
                     continue
@@ -269,12 +272,22 @@ def render(parts, out: Path, commit: str, frames: int = 48):
                 ren.SetWorldPoint(bb.center.x, bb.center.y, bb.zmax, 1.0)
                 ren.WorldToDisplay()
                 x, y, _ = ren.GetDisplayPoint()
-                y = h - y
-                f = font(int(17 * s))
-                tw = dr.textlength(p["label"], font=f)
-                dr.rectangle([x - 3, y - 24 * s, x + tw + 6, y - 2], fill=(255, 255, 255))
-                dr.text((x + 1, y - 23 * s), p["label"], fill=(20, 20, 20), font=f)
-                dr.line([x, y - 2, x, y + 8 * s], fill=(20, 20, 20), width=max(1, int(2 * s)))
+                anchors.append((h - y, x, p["label"]))
+            for ay, ax, text in sorted(anchors):  # top of the image first
+                tw = dr.textlength(text, font=f)
+                th = 22 * s
+                lx, ly = ax + 6 * s, ay - th - 10 * s
+                rect = [lx - 3, ly, lx + tw + 6, ly + th]
+                for _ in range(12):  # move down until it clears every placed label
+                    if not any(rect[0] < q[2] and q[0] < rect[2] and rect[1] < q[3] and q[1] < rect[3] for q in placed):
+                        break
+                    ly += th + 4
+                    rect = [lx - 3, ly, lx + tw + 6, ly + th]
+                placed.append(rect)
+                dr.line([ax, ay, lx, ly + th / 2], fill=(40, 40, 40), width=max(1, int(1.5 * s)))
+                dr.ellipse([ax - 3 * s, ay - 3 * s, ax + 3 * s, ay + 3 * s], fill=(40, 40, 40))
+                dr.rectangle(rect, fill=(255, 255, 255), outline=(150, 150, 150))
+                dr.text((lx + 1, ly + 1), text, fill=(20, 20, 20), font=f)
         dr.text((16 * s, 12 * s), title, fill=(10, 10, 10), font=font(int(24 * s)))
         dr.text((16 * s, h - 34 * s), f"Render, not a photo. Concept layout, agent-proposed sizes; checks passed at {commit}.",
                 fill=(60, 60, 60), font=font(int(17 * s)))
