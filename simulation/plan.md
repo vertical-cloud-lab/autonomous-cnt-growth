@@ -1,0 +1,293 @@
+# Simulation plan: CNT forest growth and mechanics
+
+**Status (2026-12-09):** first plan, written by an agent run ([issue 22](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/22))
+for Rob and Sterling; nothing in it is decided. One model runs and is fitted to published data
+([`growth-kinetics/`](growth-kinetics/)); two more are hand calculations ([`reactor/`](reactor/),
+[`growth-kinetics/sensor_sizing.py`](growth-kinetics/sensor_sizing.py)); the molecular and mesoscale
+models are job scripts that ran as smoke tests on the GitHub runner and wait for BYU's
+supercomputer ([`orc/`](orc/)). Every number below is labeled as simulation, hand calculation or
+literature. None is a measurement from this instrument, which does not exist yet.
+
+## 1. Short answers
+
+1. **Does CNT growth simulation "fit molecular dynamics" (debrief, 06:58)?** Only for the
+   first steps. Reactive MD (ReaxFF) and machine-learned potentials follow one catalyst particle
+   of a few hundred atoms for nanoseconds to microseconds: nucleation, carbon uptake, the first
+   walls, early deactivation. A forest grows for minutes to hours from something like 10^10 to
+   10^11 tubes per cm² (to be confirmed against the reference list). MD can say *why* a catalyst
+   dies. It can't say how tall a forest gets or how stiff it is. The models that reach the
+   instrument's scale are kinetic models (seconds of compute), reactor gas and heat models
+   (minutes to hours), mesoscale forest models (hours on a cluster) and finite-element (FE)
+   mechanics (minutes to hours).
+2. **What runs now** (section 6): a growth-kinetics model with catalyst termination, fitted to
+   25 published in-situ height curves (Einarsson et al. 2008, 750 to 825 °C, 340 to 2,900 Pa
+   ethanol). Four results:
+   - The usual model, one catalyst lifetime (Futaba et al. 2005), leaves systematic residuals on
+     all 25 curves. A spread of lifetimes (stretched exponential, Weibull shape k) fits 24 of 25
+     curves much better: k = 0.44 to 0.97, median 0.67, ΔAICc median 88.
+   - A global model across temperature and pressure predicts the final height of a recipe it
+     never saw with a median error of 35 %, against 91 % for "same as the nearest recipe
+     measured".
+   - Measuring the termination shape from one run needs a height sensor with noise of about 1 %
+     of the final height and at least 10 samples per catalyst lifetime. A single ex-situ height
+     per run can't measure it at all.
+   - In-silico closed loop vs grid: see section 6.4.
+3. **The link to Rob's question.** Each model makes predictions that only same-forest, in-situ
+   measurements can test: the shape of termination (in-situ height), density evolution (in-situ
+   mass and height together give porosity), and the growth-to-mechanics link (testing the forest
+   whose growth was recorded). A commercial CVD system with ex-situ characterization gives one
+   height per run. Section 2 maps each model to a candidate question.
+4. **Feasible on BYU's supercomputer (ORC):** all of it, at the scale proposed here. The kinetic,
+   reactor and FE work runs on a laptop or the runner. A first round of reactive MD (16 trajectories
+   of about 1 ns, about 2,000 atoms) and mesoscale compression (12 forests of 25,856 nodes) comes to
+   about 8,000 core-hours ([`orc/HANDOFF-orc.md`](orc/HANDOFF-orc.md)). Those costs come from smoke
+   runs on the runner. ML-potential MD at microseconds would use ORC's L40S GPUs (not sized here).
+5. **How simulation feeds the loop** (section 4):
+   - **priors:** kinetic and reactor models give the planner a mean function and plausible ranges;
+   - **surrogates:** mesoscale and FE runs train fast maps from growth signals to mechanics;
+   - **active learning:** the next run goes where the models disagree or are least certain;
+   - **sizing:** sensors, load cells, gas flows.
+
+   The in-silico benchmark also gives a warning (section 6.4): a wrong physics prior can make the
+   loop worse, so priors must be checked against the instrument's own runs.
+6. **What not to do:**
+   - Don't promise a "digital twin" or a CNT foundation model.
+   - Don't make ReaxFF a core aim before an Fe–C force field passes a test case. The one LAMMPS
+     ships for Fe/C/H was fitted for iron oxyhydroxide and water (section 3, model E).
+   - Don't quote the closed-loop speed-up as a property of the instrument; it is a property of
+     a fitted landscape.
+
+## 2. Questions that simulation helps answer, and why only this instrument can test the answers
+
+These are candidate questions in simulation's terms. The science-case task (issue 17) owns the SQ
+numbers in `requirements/questions.yaml`; at integration each row below should point to one of
+its questions or be dropped. Rob accepts or rejects; nothing here is accepted.
+
+| Id | Question | Models that predict it | The measurement only this instrument makes | Why a commercial CVD system can't |
+|---|---|---|---|---|
+| Q-S1 | How does a forest stop growing: one catalyst lifetime, a spread of lifetimes, or a collective (mechanical) stop? | A (kinetic, done), B (population), E (MD: why one particle dies), G (mesoscale: forces between tubes during growth) | in-situ height at 10 or more samples per catalyst lifetime and noise of 1 % of the final height or less; in-situ mass for density | one height per run after cool-down; runs differ by more than the effect (curve-to-curve scatter sd(ln lifetime) = 0.50 about the global model) |
+| Q-S2 | How do growth conditions set density, alignment and waviness along the height, and how do these set stiffness, buckling and recovery? | G (mesoscale), H (FE with a density gradient) | indentation or compression of the same forest whose height and mass were logged, before it is moved or cooled through air | testing happens elsewhere, on a different forest or after handling |
+| Q-S3 | How does carbon infiltration fill the forest: uniformly, or skin first (and so how do infiltrated and un-infiltrated tests compare)? | I (reaction-diffusion, Thiele modulus) | in-situ mass gain during infiltration, on a forest whose growth was recorded | infiltration and its mass gain are measured after the fact, on separate pieces |
+| Q-S4 | How many runs does a closed loop need to find a growth window, compared with a designed grid, and what does the in-situ curve add? | A + F (done in silico) | the closed loop itself, acting on in-situ data | recipe-driven systems run what a person planned |
+| Q-S5 | Does preheating or residence time change what reaches the catalyst (Meshot et al. 2009) enough to change growth? | C (gas chemistry), D (heat and flow) | the gas preheat varied independently of the substrate temperature, with in-situ growth rate | a tube furnace couples gas and substrate temperature |
+
+## 3. The simulation ladder: feasibility
+
+Cheapest first. "Where": runner = the GitHub runner or a laptop; ORC = BYU's supercomputer.
+"Verdict" is agent-proposed: **now** (done or trivially doable), **year 1** (worth doing in the
+project's first year), **later**, or **no**.
+
+| | Model | Question | Method, software, license | Scale and cost | Where | Validation | Feeds the loop as | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| A | Growth kinetics with termination | Q-S1, Q-S4 | Stretched-exponential and single-lifetime fits, global model over T and P; numpy, scipy (BSD) | 25 curves fitted in 30 s | runner | Einarsson et al. curves (fitted); leave-one-out 35 % on final height; not validated on this instrument | prior mean; in-run estimate of catalyst lifetime; stop rule for a dying run | **now (done)** |
+| B | Population or collective growth kinetics (density decay, mechanical coupling) | Q-S1 | ODE models in the style of Puretzky et al. (2005), Bedewy et al. (2009), Bedewy and Hart (2013) | seconds | runner | needs in-situ height **and** mass (density) on the same run | discriminating experiments: the run whose outcome best separates the models | **year 1** |
+| C | Gas-phase chemistry in the hot zone | Q-S5 | Cantera (BSD) plug-flow along the measured temperature profile; a validated pyrolysis mechanism (to be chosen; GRI-Mech 3.0 is not one) | 0.1 s per case | runner | exhaust composition if an analyzer is added; growth rate vs preheat | maps controller setpoints to the gas at the catalyst, cutting the loop's input dimensions | **year 1** (hand calc done) |
+| D | Reactor heat and flow | Q-S5; window and seal temperatures; purge of flammable gas | OpenFOAM (GPL) or FEniCSx (LGPL); axisymmetric on the runner, 3D on ORC | hours per case on one node | runner, ORC | thermocouple traverse of the empty reactor | substrate temperature uniformity → recipe envelope; safety | **year 1**, once the growth-system task picks the reactor |
+| E | Reactive MD of nucleation and deactivation | Q-S1 (why one particle dies) | LAMMPS (GPL) with ReaxFF; force field for Fe/C/H trained on Fe–C (not yet chosen) | ~12 katom-steps/s per core measured; 1 ns of 2,000 atoms ≈ 400 core-hours; first round ≈ 6,100 core-hours | ORC | the force field's own test cases first; then trends only (rate vs T, poisoning vs C supply) | priors on activation energies, as ranges | **later**; ML potentials as the alternative |
+| F | Closed-loop planning in silico | Q-S4 | Gaussian-process Bayesian optimization (scikit-learn, BSD) on model A; honegumi/Ax for the real loop | minutes per campaign set | runner; sweeps on ORC (under 50 core-hours) | the real loop's first campaign against a grid | it *is* the loop, tested before hardware | **now (done)** |
+| G | Mesoscale forest structure and compression | Q-S2, Q-S1 | LAMMPS `pair_style mesocnt` (Volkov–Zhigilei model); FE frame models of growing tubes (Maschmann 2015) if the code is shared | ~200 knode-steps/s per core measured; 12 forests ≈ 2,000 core-hours | ORC | published compression curves of comparable forests; then the instrument's own indentation | surrogate: density, waviness and height → modulus, buckling stress (trained offline) | **year 1** |
+| H | Continuum FE of indentation, cyclic loading, three-point bending | Q-S2; load cell and fixture sizing | CalculiX (GPL) or FEniCSx; homogenized, anisotropic, foam-like forest with a density gradient (Hutchens et al. 2011) | minutes per case | runner | flat-punch tests on forests from an existing furnace (POC-S2) | surrogate for the indentation curve; sizing of the mechanical module | **year 1** |
+| I | Carbon infiltration (CVI) | Q-S3 | reaction-diffusion in the porous forest (Knudsen diffusion, Thiele modulus); scipy | seconds | runner | mass gain and cross-section density after infiltration | predicts the infiltration time and temperature for a uniform fill | **year 1** |
+| J | DFT of catalyst surfaces | (mechanism) | VASP or Quantum ESPRESSO | large | ORC | literature | parameters for E at most | **no** (others do this well) |
+| K | Machine-learned interatomic potentials (microsecond growth on one particle) | Q-S1 | e.g. the approach of Hedman et al. (2024), on GPUs | GPU-days per trajectory | ORC (L40S) | as E | as E | **later**, if Rob wants a mechanism aim |
+
+## 4. How the models feed the autonomous loop
+
+The loop (instrument-control and autonomy tasks own its software): a person sets the operating
+envelope → the planner proposes a recipe and what it expects → the instrument grows, measures in
+situ and tests → the run is fitted → the planner updates → next recipe. Simulation enters at five
+places:
+
+1. **Prior (before the first run).** Model A's global fit, refitted to the chemistry the
+   instrument actually uses, gives the planner a mean function and plausible ranges for growth
+   rate, catalyst lifetime and termination shape. Model C maps gas setpoints to the gas at the
+   catalyst, so the planner can search in fewer, more physical variables.
+2. **In-run estimate.** After a few minutes of in-situ height, model A's fit gives the run's
+   initial rate and lifetime with uncertainty (the fit takes milliseconds). This is the input
+   for in-run decisions: stop a run that cannot beat the best so far, or change the gas when
+   growth slows (only possible with in-situ data).
+3. **Surrogates (offline).** Models G and H, run on ORC over the range of densities, waviness and
+   heights the instrument makes, train a fast map from in-situ growth signals to predicted
+   mechanics. The planner uses it to decide which forests are worth an indentation test: those
+   whose predicted mechanics are most uncertain or most informative.
+4. **Active learning between models.** Where models B (collective stop) and A (spread of
+   lifetimes) predict different curves, the next run goes where they disagree most. This is
+   how the loop answers Q-S1, rather than only optimizing height.
+5. **Sizing and safety.** Model A's Fisher analysis sizes the in-situ height sensor (done,
+   section 6.3). Model H sizes the load cell and stage. Model D gives window and seal
+   temperatures, and the purge times for flammable gas (design-for-X, section 8).
+
+**What the national-priorities memo supports here.** NSF ties MRI to OSTP/OMB memo M-26-16
+(proposal/national-priorities.md, PR 15). Simulation is not one of the memo's instrumentation
+topics, so tie it to the memo only where it is evidence for the closed loop:
+
+- The memo asks for proposals that integrate AI "rather than projects that apply AI for
+  incremental gains or without clear justification for why the problem requires AI-specific
+  methods" (p. 5). The in-silico benchmark (section 6.4) is that justification, or its absence,
+  in numbers.
+- It asks for incentives to share "experimental records, negative results, and operational data
+  from laboratory procedures" (p. 6). The loop fits every run, including failed and stopped ones,
+  and the fits are what the priors learn from.
+
+Don't cite the memo's "domain-specific scientific foundation models that enable high-fidelity
+simulations of natural phenomena" (p. 5): this project builds no foundation model.
+
+## 5. BYU's supercomputer
+
+Job scripts, smoke tests and the hand-off note are in [`orc/`](orc/). Nothing has run on ORC:
+this repo's workflow has no credentials. Sterling decides whether to pass the hand-off to byu-vcl's
+gated ORC workflow.
+
+| Job | Smoke test on the runner (2026-12-09) | First production round |
+|---|---|---|
+| [ReaxFF, Fe particle in C2H4/H2](orc/reaxff-fe-ethylene/) | 479 atoms, 2,000 steps of 0.2 fs in 80 s on one core (12.0 katom-steps/s), stable at 1,100 K; one C2H4 adsorbed in 0.4 ps | 16 × ~1 ns × 1,909 atoms, about 6,100 core-hours, **after** an Fe/C/H force field trained on Fe–C is chosen |
+| [Mesoscale forest compression](orc/mesocnt-forest/) | 9 tubes (459 nodes) relaxed and compressed, about 200 knode-steps/s per core | 12 forests of 16 × 16 tubes, 2 µm tall, about 2,000 core-hours |
+| [Closed-loop sweep](orc/closed-loop-sweep/) | the runner ran 16 seeds per case | 12 settings × 64 seeds, under 50 core-hours |
+
+The runner's LAMMPS was the unofficial PyPI wheel `lammps==2025.7.22.4.0` (REAXFF, QEQ, MESONT,
+OPENMP, MC packages, MPICH runtime from apt). ORC should use its own LAMMPS module if it has
+these packages; nodes differ from the runner, so each smoke case runs there first.
+
+**The force-field risk.** LAMMPS ships one ReaxFF file with Fe, C and H,
+`ffield.reax.Fe_O_C_H` (Aryanpour, van Duin and Kubicki, *J. Phys. Chem. A* 114, 6298 (2010)), but
+its header says it was fitted for "Fe/O/water". It was not trained on iron carbide, carbon
+dissolution or graphitic carbon on iron, which are what nucleation and deactivation are about.
+The smoke test uses it only to check the workflow and measure cost. A production run needs a set
+trained for Fe–C from the literature (candidates are in the reference list), and must first
+reproduce that set's published test cases.
+
+## 6. Results of the runnable model
+
+All in [`growth-kinetics/`](growth-kinetics/); its [README](growth-kinetics/README.md) has the
+commands. Simulation, not validated: fitted to one group's alcohol-CVD SWCNT data from 2008. The
+instrument will probably grow multiwall forests from ethylene on Fe/Al2O3, so these numbers are a
+demonstration of method, not parameters for it.
+
+### 6.1 Data
+
+Einarsson, Murakami, Kadowaki and Maruyama, *Carbon* 46, 923 (2008), measured forest thickness
+in situ by optical absorbance every 15 s for 600 s. Their Fig. 3 has 25 curves, at 750, 775, 800 and
+825 °C, each at 4 to 7 ethanol pressures. The arXiv preprint (0708.1682v2) draws the figure as vector
+graphics, so [`digitize_einarsson2008.py`](growth-kinetics/data/digitize_einarsson2008.py) reads
+the 1,003 marker centers from the PDF exactly: axes calibrated on tick marks (residual under
+0.001 s and 0.001 µm), curves linked by tracking, and each curve named by its pressure label. The
+[check plot](growth-kinetics/data/einarsson2008_fig3_check.png) matches the published figure. The
+PDF is not committed (public repo); the script downloads it and checks its hash.
+
+### 6.2 How growth ends
+
+![fits](growth-kinetics/out/fits.png)
+
+| Model | Parameters per curve | RMSE (median over 25 curves) | Verdict |
+|---|---|---|---|
+| One catalyst lifetime: H = β τ (1 − e^(−t/τ)) | 2 | 0.088 µm | systematic residuals on all 25 curves (the repo's `growth_kinetics_fit.py` flags each one) |
+| Spread of lifetimes: H = β ∫ exp(−(s/λ)^k) ds | 3 | 0.023 µm | preferred on 24 of 25 (ΔAICc median 88; the 25th, 825 °C and 860 Pa, has k = 0.97 ± 0.03) |
+| One lifetime with an abrupt stop (Meshot and Hart 2008) | 3 | 0.088 µm | the best stop times fall at 556 to 585 s, the end of the record: no curve stops abruptly within 600 s; never better than one lifetime by ΔAICc > 10 |
+
+k below 1 means a falling hazard: many catalysts die early and a minority lives long. That is
+what a spread of particle sizes or environments would give. This is the analysis's own reading,
+not the source paper's, and a fit doesn't establish a mechanism. Two alternatives fit the same
+curves:
+
+- the absorbance-to-thickness conversion bending at early times;
+- a fast early transient, such as catalyst reduction or density settling.
+
+Telling these apart needs in-situ height measured directly rather than through absorbance, and
+in-situ mass (density). That is Q-S1, and the instrument's case.
+
+The global model (12 parameters) puts a cliff in catalyst lifetime at a pressure P_c(T) that
+rises with temperature: 700 Pa at 750 °C, 1,430 Pa at 775 °C and 2,830 Pa at 800 °C. Its 825 °C
+value, 5,400 Pa, lies beyond the measured range. This agrees in direction with the source's optimum
+pressures (its Fig. 4). The curve-to-curve scatter about it is large: sd(ln β) = 0.24,
+sd(ln λ) = 0.50, sd(k) = 0.12. The data don't say how much of that is run-to-run noise and how
+much is structure the model misses; they contain no repeated recipes.
+
+### 6.3 What the in-situ height sensor needs
+
+![sensor sizing](growth-kinetics/out/sensor_sizing.png)
+
+Fisher information for the stretched model (Monte Carlo agrees within 5 %): to measure k to
+±0.03 (agent-proposed: recipes 0.15 apart in k differ by 3.5 standard errors), at k = 0.7:
+
+| Height noise / final height | Run of 2 lifetimes | 4 lifetimes | 7.5 lifetimes |
+|---|---|---|---|
+| 0.1 % | sample every 0.5 λ | 0.5 λ | 0.5 λ |
+| 0.3 % | 0.1 λ | 0.2 λ | 0.5 λ |
+| 1 % | 0.005 λ | 0.02 λ | 0.1 λ |
+| 3 % | not reachable | not reachable | 0.01 λ |
+| 10 % | not reachable | not reachable | not reachable |
+
+For a forest that ends 1 mm tall with a catalyst lifetime of 5 min, 1 % is 10 µm and 0.1 λ is
+30 s. Most in-situ methods should reach that. The in-situ characterization task (issue 20)
+should check its shortlist against this table. One height per run, measured after cool-down,
+gives no information on k.
+
+### 6.4 Closed loop vs grid, in silico
+
+_Running at the time of writing; the numbers are filled in from
+[`out/closed_loop.json`](growth-kinetics/out/closed_loop.json) when the run finishes._
+
+### 6.5 Reactor hand calculations
+
+[`reactor/reactor_handcalc.py`](reactor/reactor_handcalc.py), five agent-proposed cases (1- and
+2-inch quartz tubes, 30 cm hot zone, 750 to 800 °C, 1 atm, 500 to 2,000 sccm):
+
+| Quantity | Range over the cases | What it means |
+|---|---|---|
+| Residence time in the hot zone | 1.7 to 16 s | the gas is hot for seconds before the substrate: enough for gas-phase reactions to matter (Q-S5) |
+| Reynolds number | 6 to 26 | laminar |
+| Thermal entrance length | 5 to 35 mm | the gas reaches wall temperature within a few cm of the hot-zone inlet |
+| Gr/Re² at the inlet | 27 to 5,500 | buoyancy dominates: expect recirculation cells, so the temperature and gas the substrate sees depend on where it sits; CFD (model D) is worth running for the chosen reactor |
+| Ethylene converted before the substrate (GRI-Mech 3.0) | 15 to 34 % | **qualitative only**: GRI-Mech is a combustion mechanism; its main product here is ethane from hydrogenation, which a pyrolysis mechanism may not confirm |
+
+## 7. Proof-of-concept tests for simulation's riskiest assumptions
+
+Each gets a full plan in the proof-of-concept skill's format at integration (`poc/`); the
+pass criteria are set here, before any data.
+
+| Id | Assumption at risk | Test | Pass | Cost |
+|---|---|---|---|---|
+| POC-S1 | A spread of catalyst lifetimes (k < 1) also describes the chemistry this instrument will use (ethylene, Fe/Al2O3), so model A is the right prior | grow forests in an existing BYU tube furnace and record height in situ with a camera through the tube wall (or, failing that, interrupted growth at 8 times with 3 repeats each); fit both models | k determined to ±0.05 or better; the two models separated by ΔAICc > 10 on at least 3 of 4 runs, either way | a day of furnace time, a USB camera and lens (to be priced by the in-situ task) |
+| POC-S2 | A homogenized FE model predicts flat-punch indentation of an as-grown forest within a factor of 2, so model H can size the mechanical module | indent 3 forests from POC-S1 with a flat punch on an existing indenter at BYU; compare with model H using the modulus from a compression test | measured load at 10 % strain within a factor of 2 of the prediction | instrument time on an existing indenter |
+| POC-S3 | ORC can run the job scripts as sized | the three smoke cases on ORC (hand-off note) | each finishes; cost per atom-step within a factor of 2 of the runner's | under 5 core-hours |
+| POC-S4 | The closed loop works end to end on simulated devices | the instrument-control task's simulated devices driven by the planner, with model A as the simulated furnace | a 20-run campaign finishes without a person, and every run's record opens without vendor software | runner time |
+
+## 8. Design-for-X notes from simulation
+
+| Topic | What simulation says | Action |
+|---|---|---|
+| Safety (flammable gas, hot surfaces) | Residence times of seconds and buoyant recirculation mean the hot zone holds a few hot-zone volumes of ethylene and hydrogen at any time; the purge before opening must clear the recirculation cells, not just one tube volume | purge time from model D for the chosen reactor, checked by an exhaust sensor; until then, purge at least 5 hot-zone volumes (agent-proposed) |
+| Safety (windows, seals) | Optical access for in-situ height puts windows near hot gas | model D gives window and seal temperatures before the seal material is chosen |
+| Test | The height sensor's noise and rate set what the loop can learn (section 6.3) | requirement for the in-situ task: noise ≤ 1 % of final height, ≥ 10 samples per lifetime |
+| Automation | In-run decisions need a fit in under a second; model A's fit takes milliseconds | fitting runs on the instrument's control computer, not on ORC |
+| Manufacture and assembly | none from simulation yet | model D before fixtures near the hot zone are drawn |
+| Cost | First ORC round about 8,000 core-hours; ORC's allocation and charging rules for this project are not yet checked | Sterling or Rob to confirm with BYU's Office of Research Computing |
+| Service | Models must be refitted when the catalyst, gas or reactor changes | the planner refits model A after every run; the prior is replaced, not trusted, once the instrument's own data disagree |
+
+## 9. Open questions for Rob
+
+1. **Which chemistry will the instrument run first?** Ethylene and hydrogen on Fe/Al2O3, as in
+   BYU's CNT-templated microfabrication, or something else (water-assisted, other carbon sources)?
+   It decides which published curves to fit next and which force field to look for.
+2. **Is there in-situ or time-resolved height data from your existing furnace,** published or
+   not, that the model could be checked against (privately, in `private/` if unpublished)?
+3. **Which mechanical property matters most** for the questions you care about: modulus,
+   buckling stress, recovery after compression, energy dissipated per cycle, or the response of
+   infiltrated forests? It decides the FE and mesoscale outputs.
+4. **Is infiltration part of the instrument** (in situ, after growth) or done elsewhere? If it is
+   in, model I and in-situ mass gain belong in year 1.
+5. **Is an MD aim worth it** for this proposal? This plan suggests no core MD aim: a small,
+   later effort once a validated Fe–C force field or ML potential exists.
+6. **ORC:** does your group already have an ORC account and allocation, and is HPC time charged?
+   (The debrief mentions you have been doing more computation.)
+7. **Collaborators:** would you want to ask Matthew Maschmann's group (mesoscale growth and
+   compression models) or the Hart group about using their codes? Any message would be drafted
+   under `outreach/` for Sterling to send; none is drafted yet.
+
+## 10. Sources
+
+Literature, with verification status, is in [`literature/references.md`](literature/references.md)
+(manual search, 2026-12-09). Edison could not run this session: its API refused the repo's key
+(403 at login); the queries and script are in [`literature/edison/`](literature/edison/) for a
+follow-up once the key is renewed. Policy: OSTP/OMB M-26-16, [`reference/policy/`](../reference/policy/README.md),
+quotes checked against the PDF text on the pages cited.
