@@ -1025,7 +1025,7 @@ def render(out: Path, frames, robot: Robot, sts, extra, parts_tm, commit: str, a
     # 2. animation of one sample's path
     p = pv.Plotter(off_screen=True, window_size=(W, H))
     p.set_background("white")
-    p.enable_anti_aliasing("ssaa")
+    p.enable_anti_aliasing("fxaa")  # the stills use SSAA, which took 4.3 s a frame here: too slow for every frame
     mp4 = out / "sample_path.mp4"
     writer = imageio.get_writer(mp4, fps=fps, codec="libx264", quality=7, macro_block_size=8)
     gif_frames = []
