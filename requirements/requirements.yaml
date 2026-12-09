@@ -35,8 +35,10 @@
     Write each run's full record (recipe and operating-envelope version, set points, every sensor
     trace on one time base, in-situ and mechanical-test data, images, every operator and agent
     action, software versions and the outcome, including aborted and failed runs) in open,
-    documented file formats with a published schema, each quantity with its unit and, where
-    calibrated, its uncertainty, readable without vendor software within 24 h of the run ending.
+    documented file formats, using a community standard format where one exists for that kind of
+    data and a published schema otherwise, each quantity with its unit and, where calibrated, its
+    uncertainty, readable without vendor software within 24 h of the run ending. Public release
+    follows the Data Management and Sharing Plan.
   traces_to: []
   enabling: operation
   subsystem: data
@@ -54,9 +56,11 @@
 
 - id: REQ-103
   statement: >-
-    Replace any one device with an equivalent from another maker (for example a mass flow
-    controller, a temperature controller or a camera) by changing only that device's driver and
-    configuration, with no change to the recipe format, the supervisor or the data schema.
+    Replace any one commodity device (for example a mass flow controller, temperature controller,
+    pressure gauge or camera) with an equivalent from another maker by changing only that device's
+    driver and configuration, with no change to the recipe format, the supervisor or the data
+    schema. For a major instrument (nanoindenter, spectrometer, robot), a change of maker needs only
+    a new driver and an extension of the schema, with no change to the supervisor.
   pass_fail: true
   traces_to: []
   enabling: operation
@@ -78,16 +82,19 @@
     tests, the instrument runs it, the agent interprets the measurements against that expectation
     and proposes the next one. At least 10 consecutive iterations per campaign; commands that act on
     a growing forest issued within 10 s of the measurement that prompts them; every decision logged
-    with its inputs and stated reason. Hardware interlocks act regardless of the agent.
+    with its inputs and stated reason. Hardware interlocks act regardless of the agent. Assumes
+    substrates are loaded by the robot or from a preloaded magazine; otherwise a campaign is limited
+    to the substrates loaded.
   traces_to: []
   enabling: operation
   subsystem: autonomy
   source: >-
-    M-26-16, p. 6: "closed-loop AI scientific workflows" and AI systems that "generate hypotheses,
-    conduct experiments, interpret results, and iterate in real time"; p. 5, AI integrated "into
-    scientific workflows" with "clear justification for why the problem requires AI-specific
-    methods". Both numbers are agent-proposed: set the 10 s from the growth and termination time
-    scales once the science questions are accepted.
+    M-26-16, p. 6: "robotics, automated laboratories" (the same sentence's closed-loop wording is
+    about user facilities and large-scale experiments, so it is not cited as describing this
+    instrument); M-26-16, p. 5: "thoughtfully integrate AI into scientific workflows" with "clear
+    justification for why the problem requires AI-specific methods". Both numbers are
+    agent-proposed: set the 10 s from the growth and termination time scales once the science
+    questions are accepted.
   standard: null
   verification: test
   verified_by: "TP-104 (planned): a 10-iteration campaign on simulated devices with a growth-kinetics model (simulation skill), then on hardware"
@@ -118,16 +125,18 @@
 
 - id: REQ-106
   statement: >-
-    Record each BOM line's country of manufacture when the maker or vendor states it, and
-    "unknown" otherwise. Where two parts meet the same requirements and differ by less than 10 % in
-    price and 4 weeks in lead time, choose the one made in the United States and record why.
+    For each device and instrument the control code commands (controllers, sensors, cameras,
+    spectrometers, the mechanical tester, the robot and its base), record the country of
+    manufacture when the maker or vendor states it, and "unknown" otherwise. Where two of them meet
+    the same requirements and differ by less than 10 % in price and 4 weeks in lead time, choose the
+    one made in the United States and record why. Fasteners, stock and consumables are exempt.
   traces_to: []
   enabling: proposal
   subsystem: bom
   source: >-
     M-26-16, p. 6: "build domestic supply chains for AI-ready scientific instrumentation" (a
-    direction to agencies; here only a sourcing preference, bom-and-sourcing skill). Both
-    thresholds are agent-proposed.
+    direction to agencies about their purchasing power; here only a sourcing preference for the
+    AI-ready parts, bom-and-sourcing skill). Both thresholds are agent-proposed.
   standard: null
   verification: inspection
   verified_by: "bom_check.py origin summary and the BOM review before quotes"
@@ -147,8 +156,9 @@
   source: >-
     NSF 27-500 (development proposals describe "knowledge transfer and dissemination of the
     instrument design upon completion"); M-26-16, p. 5: "pre-competitive research outputs and
-    enabling platform technologies". Which licenses, and anything held back for BYU's technology
-    transfer office, is for Rob, Sterling and BYU to decide.
+    enabling platform technologies"; M-26-16, p. 13: "publication of foundational discoveries as
+    public goods while licensing specific process innovations". Which licenses, and anything held
+    back for BYU's technology transfer office, is for Rob, Sterling and BYU to decide.
   standard: null
   verification: inspection
   verified_by: "release checklist (provenance skill)"

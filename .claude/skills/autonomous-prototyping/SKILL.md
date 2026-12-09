@@ -37,9 +37,9 @@ run beside it on the records as they stand.
 **Where the science case is set (step 1), read [`proposal/national-priorities.md`](../../../proposal/national-priorities.md)
 first.** NSF 27-500 ties MRI to the FY 2028 R&D priorities memo (OSTP/OMB M-26-16), whose "AI as an
 Instrument of Scientific Discovery" asks for "clear justification for why the problem requires
-AI-specific methods" (M-26-16, p. 5). That is Rob's central question again: for each science
-question, `only_this_instrument` should also say why its decisions have to be made by a closed loop
-rather than by a person at a commercial system. The same file lists the memo-derived requirements
+AI-specific methods" (M-26-16, p. 5). That overlaps with Rob's central question without replacing
+it: for each science question, `only_this_instrument` says what a commercial system cannot do, and
+should also say why the decisions have to be made by a closed loop rather than by a person. The same file lists the memo-derived requirements
 (REQ-101 to REQ-107: open interfaces, open data formats, swaps between makers, the closed loop,
 outside users, a U.S.-made preference, open release) and what the project must not claim.
 

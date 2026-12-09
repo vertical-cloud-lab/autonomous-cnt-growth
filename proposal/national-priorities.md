@@ -23,27 +23,30 @@ solicitation instead.
    capability for scientifically justified integration with SI-enabled workflows" ("SI" is NSF's
    wording, probably meaning AI; see the [town hall questions](../outreach/mri-town-hall-questions.md)).
 2. **Brian is right about the fit.** The memo's bullet "Integration of AI with Scientific
-   Instrumentation" (p. 6) asks agencies to invest in "robotics, automated laboratories" and in
-   facilities that "operate within closed-loop AI scientific workflows", and to push instruments
-   toward "open interfaces, standardized data formats, and cross-vendor interoperability". That is
-   close to a description of this instrument.
+   Instrumentation" (p. 6) asks agencies to invest in "robotics, automated laboratories", and to
+   push instruments toward "open interfaces, standardized data formats, and cross-vendor
+   interoperability". That is close to a description of this instrument. (Its closed-loop wording
+   is attached to user facilities and "large-scale experiments", so it is not quoted as describing
+   this instrument; see section 2.)
 3. **The fit comes with a condition.** The same section asks for proposals that integrate AI "rather
    than projects that apply AI for incremental gains or without clear justification for why the
-   problem requires AI-specific methods" (p. 5). This is Rob's central question in the memo's
-   words: the science questions have to show why a closed loop, rather than a person at a commercial
-   CVD system, must make the decisions. Without that, the AI language works against the proposal
-   (RISK-101).
+   problem requires AI-specific methods" (p. 5). This overlaps with Rob's central question without
+   being the same: Rob asks what only this instrument can answer, which in-situ measurement alone
+   might settle; the memo asks why the problem needs AI. The proposal needs both answers: why this
+   instrument rather than a commercial CVD system, and why a closed loop rather than a person must
+   make the decisions. Without the second, the AI language works against the proposal (RISK-101).
 4. **Strongest fits, in order:** Integration of AI with Scientific Instrumentation (p. 6); AI as an
    Instrument of Scientific Discovery (p. 5); Scientific Data Generation for AI (p. 6); Expand
    World-Class R&D Infrastructure for Broad Use, the priority NSF itself names (p. 6); foundational
-   Chemistry and Materials Science (p. 3) and Engineering Sciences (pp. 3-4); hands-on technical
-   learning and early-career researchers (p. 10). Regional manufacturing (p. 7) and the Robotics
-   mission (p. 4) fit only loosely.
+   Chemistry and Materials Science (p. 3) and the mechanics part of Engineering Sciences (pp. 3-4);
+   hands-on technical learning (p. 10). Early-career researchers (p. 10) fit moderately; regional
+   manufacturing (p. 7) and the Robotics mission (p. 4) fit only loosely.
 5. **What not to claim** is in section 4: no user facility, no foundation model, no industrial-scale
    data, no Genesis Mission role, no supply chain, no "fully autonomous", no cost share (NSF 27-500
    prohibits voluntary committed cost sharing even though the memo encourages cost share).
 6. **What changes in the design:** seven requirements (section 5), mostly about interfaces and data:
-   every device commanded through a documented interface, open data formats including failed runs,
+   every device commanded through a documented interface, open data formats (community standards
+   where they exist) including failed runs,
    one-driver swaps between makers, a closed loop inside a person-approved envelope, shared access
    for outside users, a U.S.-made preference when parts are otherwise equal, and an open release.
 
@@ -100,8 +103,8 @@ instrument.
 **What it means here.** The instrument is a robotic, automated laboratory for one materials system:
 growth, in-situ characterization and mechanical testing joined by a robot arm on a mobile base and
 run by an AI agent (debrief, 08:31 to 09:26). The second sentence turns into design requirements:
-open interfaces (REQ-101), open data formats (REQ-102), and swapping one maker's device for
-another's with one driver (REQ-103). The supply-chain clause is about agencies' purchasing power;
+open interfaces (REQ-101), open data formats that use a community standard where one exists
+(REQ-102), and swapping one maker's device for another's with one driver (REQ-103). The supply-chain clause is about agencies' purchasing power;
 for a single instrument it becomes at most a sourcing preference (REQ-106).
 
 **The closed loop, in our words.** Inside an operating envelope a person approved, the agent proposes
@@ -140,8 +143,9 @@ issue 9 proposes them). Candidate reasons, each to be checked against the litera
 
 1. Growth changes within one run (catalyst activity, growth rate, termination), so a decision that
    uses an in-situ signal has to be made during that run, faster than a person watching it.
-2. The condition space (gas ratios, temperature, catalyst thickness, substrate, water or other
-   additives) is too large to grid, and the growth-to-mechanics link needs many forests that were
+2. The condition space (gas ratios, temperature, catalyst thickness from a library of prepared
+   substrates unless catalyst deposition is built in, substrate, water or other additives) is too
+   large to grid, and the growth-to-mechanics link needs many forests that were
    each grown and tested.
 3. Each forest is grown, measured and mechanically tested with no person handling it, so the
    comparison between conditions does not carry handling differences.
@@ -170,10 +174,16 @@ with ARES and later systems.
 > capture data at an industrial scale, laying the groundwork for a future of rapid, autonomous
 > scientific discovery" (p. 6).
 
+> "Agencies should further support the creation, curation, and stewardship of ambitious new
+> datasets that could open entirely new fields of inquiry or deliver exceptional value to the
+> Nation's S&T enterprise" (p. 6).
+
 **What it means here.** A closed-loop instrument records everything anyway; publishing it, including
-runs that failed or were stopped, costs little and answers this sentence directly. One instrument is
-not "industrial scale"; say how many runs per year it can do (a number for Rob and Sterling) and
-let the reviewer judge.
+runs that failed or were stopped, costs little and answers the first sentence directly. One
+instrument is not "industrial scale"; say how many runs per year it can do (a number for Rob and
+Sterling) and let the reviewer judge. A dataset that links growth conditions, in-situ signals and
+mechanics for the same forests may count as an "ambitious new dataset" if none like it exists;
+say what is new about it and leave "entirely new fields" to the reviewer.
 
 **Evidence to show.** The Data Management and Sharing Plan names the schema (REQ-102), the
 repository and the release cadence; the count of runs released, negative ones included; the
@@ -197,33 +207,55 @@ The project builds no foundation model. Its open data could feed someone else's;
 > and focus on conducting their best science, rather than the time and capital required to build
 > their own infrastructure and facilities" (p. 6).
 
+> "These assets have long planning horizons, high fixed costs, and operating requirements that
+> extend well beyond the grants they support, and are often out of reach for individual
+> investigators and institutions" (p. 6).
+
 **Fit: strong as the program's own frame; careful with the word "mid-scale".** NSF 27-500 places
 MRI under this priority, so the proposal is answering it by applying. The memo does not define
 "mid-scale instrumentation", and in NSF's usage mid-scale implementation projects start where MRI
 ends: Mid-scale RI-1 implementation projects run from $4 million to under $20 million (NSF 24-598).
-Do not call this instrument mid-scale. The usable
-point is the second quote: one shared instrument spares each group from building its own growth,
-in-situ and testing setup.
+Do not call this instrument mid-scale. The usable points are the second quote (one shared
+instrument spares each group from building its own growth, in-situ and testing setup) and the third:
+operating costs outlast the award, which is what BYU's operations and maintenance letter, required
+by NSF 27-500, answers.
 
 **Evidence to show.** The user base by group and field, with expected hours (NSF 27-500 asks for
 it); the allocation policy; the route for outside users (REQ-105); expected usage and downtime.
 
-#### User Facilities for the S&T Ecosystem (pp. 6-7). Fit: moderate
+#### User Facilities for the S&T Ecosystem (pp. 6-7). Fit: strong as NSF's frame; avoid the label
 
 > "...validate new hypotheses, test prototypes, and scale new technologies, lowering barriers to
 > frontier research" (p. 7).
 
-> "...to achieve the greatest utilization by a broad community of researchers, including the private
-> sector and other non-Federal researchers" (p. 7).
+> "Proposed investments should be consistent with overarching Administration priorities to both
+> maximize the use of existing infrastructure by addressing deferred maintenance and increase
+> efficiency by reducing footprints and when necessary, include new infrastructure to achieve the
+> greatest utilization by a broad community of researchers, including the private sector and other
+> non-Federal researchers" (p. 7).
 
-**What it means here.** This bullet is about agencies' R&D infrastructure and access to Federal
-facilities, and NSF 27-500 names it as the part MRI serves. An MRI instrument is a shared-use instrument, and the parallel is access.
-Remote submission (a recipe file checked against the operating envelope, then queued) lets users
-outside BYU, companies included, run growth and testing without coming to Provo (REQ-105). Over
-$1.4 million, NSF 27-500 asks for concrete plans for external users anyway.
+> "These arrangements should encourage facilities to leverage industry cost-share arrangements and
+> user-fee revenue to expand capacity and fund next-generation instrumentation" (p. 7).
 
-**Evidence to show.** The access plan with the share of time for outside users (REQ-105); a
-worked example of an outside user's recipe passing the envelope check on simulated devices.
+**What it means here.** The bullet opens with "cutting-edge R&D infrastructure and instrumentation"
+(p. 6), and NSF 27-500 says MRI serves it by providing shared-use instrumentation, so the fit
+is strong; only the words "user facility" are wrong for a single MRI instrument (section 4). Two
+points carry over:
+
+1. The memo prefers using existing infrastructure and adds new infrastructure "when necessary".
+   That is where Rob's central question lands: the proposal has to show why existing and commercial
+   instruments cannot answer the science questions.
+2. Access. Remote submission (a recipe file checked against the operating envelope, then queued)
+   lets users outside BYU, companies included, run growth and testing without coming to Provo,
+   once substrates are loaded by the robot or staff load what users send (REQ-105 depends on it).
+   A recharge rate for outside users, under BYU's rules, is the MRI version of "user-fee revenue"
+   and helps pay for operation after the award; the industry cost-share half of that sentence does
+   not apply (section 3.6). Over $1.4 million, NSF 27-500 asks for concrete plans for external
+   users anyway.
+
+**Evidence to show.** The access plan with the share of time for users outside the investigators'
+groups (REQ-105); a worked example of an outside user's recipe passing the envelope check on
+simulated devices; the recharge policy for outside users, if BYU sets one.
 
 #### Advanced Compute for Federal R&D (p. 7). Fit: weak
 
@@ -251,15 +283,19 @@ science and engineering: growth mechanisms and structure-property relations.
 
 > "...and catalysis, synthesis, and reaction mechanisms" (p. 3).
 
+> "...the surface, interface, and defect chemistry that governs fabrication and device performance"
+> (p. 3).
+
 **What it means here.** Catalytic CVD growth of nanotube forests is synthesis governed by catalysis
-and reaction mechanisms; in-situ height, mass and optical measurements are characterization; forest
+and reaction mechanisms, and by the catalyst-substrate interface (substrate type came up in the
+debrief, 02:52 to 03:33); in-situ height, mass and optical measurements are characterization; forest
 mechanics is the property end. Write the science questions as synthesis-to-structure-to-property
 questions in these words.
 
 **Evidence to show.** The accepted science questions (questions.yaml), each naming the synthesis
 variable, the structure measured and the property tested.
 
-#### Engineering Sciences (pp. 3-4). Fit: strong for mechanics; moderate for control
+#### Engineering Sciences (pp. 3-4). Fit: strong for mechanics; weak for control
 
 > "...the thermal, fluid, and mechanical sciences, including solid mechanics and the mechanics of
 > materials" (pp. 3-4).
@@ -271,10 +307,10 @@ variable, the structure measured and the property tested.
 
 **What it means here.** Nanoindentation with shaped indenters, cyclic loading and three-point bending
 of forests on thin foil (debrief, 01:18 to 03:45) are mechanics of materials. Estimating a forest's
-state from in-situ signals and steering its growth is estimation and control of a complex system,
-but claim it only if the proposal adds something to control methods. If the science includes
-infiltrated forests as structural templates (debrief, 03:45), the microsystem line may fit; Rob
-decides.
+state from in-situ signals and steering its growth uses estimation and control of a complex system;
+claim it as research only if the proposal adds something to control methods (section 4, item 12).
+If Rob's science includes infiltrated forests as microfabrication templates (the debrief mentions
+infiltration only for mechanical testing, 03:45), the microsystem line may fit; Rob decides.
 
 **Evidence to show.** The mechanical test plan (the mechanical-testing child), with load, depth and
 rate ranges as requirements once set.
@@ -296,7 +332,7 @@ The arm and mobile base move samples between growth, characterization and testin
 of commercial robots to "physical AI-driven scientific discovery" (p. 4). The project does no
 robotics research. One sentence at most, with the transfer success rate as evidence once measured.
 
-#### AI and the Genesis Mission (pp. 4-5). Fit: moderate, as alignment only
+#### AI and the Genesis Mission (pp. 4-5). Fit: weak (an alignment phrase at most)
 
 > "AI: The Genesis Mission to harness AI to double the productivity and impact of America's research
 > enterprise within a decade" (p. 4).
@@ -305,7 +341,7 @@ robotics research. One sentence at most, with the transfer success rate as evide
 > appropriate" (p. 5).
 
 The project has no Genesis Mission role, award or platform access. The challenge areas the memo
-lists (pp. 5-6) include advanced manufacturing and critical materials; claim critical materials only
+lists (p. 5) include advanced manufacturing and critical materials; claim critical materials only
 if someone checks the current DOE and USGS lists and finds a real link to this work. "Consistent with the aims of the Genesis
 Mission" is the most to write, and only next to the closed loop.
 
@@ -331,8 +367,10 @@ science. The regional and supply-chain parts of this section (manufacturing inst
 commercial impact should not directly outline the path to commercialization but rather describe the
 potential impact."
 
-**Evidence to show.** Only if real: a letter from a company that would use the process maps or the
-instrument (NSF 27-500 allows one-page letters from partners). Name no company without one.
+**Evidence to show.** Only if real: a one-page letter from a company that is a development partner.
+NSF 27-500 accepts partner letters but says "No letter is required or accepted from potential users
+after instrument commissioning", so a company that would only use the process maps or the
+instrument gets no letter. Name no company without a partnership.
 
 ### 3.6 R&D priority practices (pp. 8-13)
 
@@ -342,8 +380,8 @@ These are instructions for running agency programs. A few describe what a propos
 |---|---|---|
 | Expand Hands-On Technical Learning (p. 10) | strong | Students build the instrument (machining, assembly, wiring, commissioning) from the assembly instructions, then run it; semester-long roles. The memo: "Placements should be substantive, last at least one semester, and provide participants with meaningful access to advanced scientific instrumentation, datasets, and challenges not available in traditional academic settings" (p. 10). NSF 27-500 already asks for training in the operation of the instrument. |
 | Support Early-Career Researchers (p. 10) | moderate | "...strengthen support for graduate students, post-doctoral researchers, and early-career faculty, when research creativity is often highest but institutional support the weakest" (p. 10). The MRI page "encourages proposals from early-career researchers". Name the graduate students and any postdoc the development budget supports; whether any investigator counts as early-career faculty is for Rob and Sterling to state. |
-| Drive Greater Integration of Foundational and Applied Research (pp. 12-13) | moderate, for framing | "In many frontier technologies, scientific discovery, engineering, and manufacturing R&D are not sequential but iterative and tightly coupled" (p. 12). One sentence for growth and testing in one loop. The practice itself is about consortia with industry, which this is not. |
-| Expand the Use of Non-Federal Cost Share (p. 13) | does not apply | The memo asks agencies to "prioritize support for initiatives that incorporate meaningful non-government cost share" (p. 13), but NSF 27-500: "Inclusion of voluntary committed cost sharing is prohibited." Put no cost share in the budget and no dollar value on institutional support; ask BYU's research office how to describe existing lab space and staff. |
+| Drive Greater Integration of Foundational and Applied Research (pp. 12-13) | weak | "In many frontier technologies, scientific discovery, engineering, and manufacturing R&D are not sequential but iterative and tightly coupled" (p. 12) is about discovery, engineering and manufacturing R&D in industry consortia, not about coupling growth and testing; do not use it. Its "publication of foundational discoveries as public goods while licensing specific process innovations" (p. 13) bears on the release licenses (REQ-107). |
+| Expand the Use of Non-Federal Cost Share (p. 13) | does not apply | The memo asks agencies to "prioritize support for initiatives that incorporate meaningful non-government cost share" (p. 13), but NSF 27-500: "Inclusion of voluntary committed cost sharing is prohibited." The memo itself expects cost share for later-stage work and says "earlier-stage manufacturing science should be supported on terms appropriate to foundational research" (p. 7). Put no cost share in the budget and no dollar value on institutional support; ask BYU's research office how to describe existing lab space and staff. |
 | Integrate Industry in Workforce Training (p. 13) | weak | Only with a real partner (for example vendor training for students on the arm or the indenter), backed by a letter. |
 | Support a Diverse Portfolio of Institutions (p. 8) | weak | The "agile, mid-scale science" gap is about "coordinated teams of ten to a hundred people" (p. 8); this team is smaller. Do not claim it. |
 | Identify Exceptional Talent Nationwide (p. 10), Expand Advanced K-12 STEM Enrichment Opportunities (p. 10) | weak | Only if a real program exists (for example a high-school summer placement); the hands-on practice mentions "as early as high school" (p. 10). |
@@ -399,12 +437,12 @@ is accepted; REQ-104 should be re-traced once they are.
 | Id | What | Memo source | Number to set |
 |---|---|---|---|
 | REQ-101 | Every device commanded and read through a documented interface the project's code calls; nothing reachable only through a vendor's program | p. 6, open interfaces | which exceptions are acceptable |
-| REQ-102 | Each run's full record, failed and aborted runs included, in open documented formats with a schema, units and uncertainties | p. 6, standardized data formats; negative results and operational data | 24 h to release |
-| REQ-103 | Swap one maker's device for another's by changing only its driver and configuration | p. 6, cross-vendor interoperability | none |
-| REQ-104 | Closed loop inside a person-approved envelope: propose with a hypothesis, run, interpret, iterate; interlocks act regardless | p. 6, closed-loop workflows; p. 5, justification | 10 iterations; 10 s to act on a growing forest |
-| REQ-105 | Outside users (other universities, companies) submit recipes checked against the envelope; a share of time held for them | p. 7, broad community; NSF 27-500 multi-user | 25 % of scheduled time |
-| REQ-106 | Country of manufacture recorded per BOM line; U.S.-made chosen when otherwise equal | p. 6, domestic supply chains (as a preference) | within 10 % in price and 4 weeks in lead time |
-| REQ-107 | Design, control code, drivers, simulated devices and data schema released under open licenses at each release | p. 5, enabling platform technologies; NSF 27-500 dissemination | licenses, with BYU |
+| REQ-102 | Each run's full record, failed and aborted runs included, in open documented formats with a schema, units and uncertainties | p. 6, standardized data formats; negative results and operational data | 24 h to a readable record (public release follows the data plan) |
+| REQ-103 | Swap one maker's commodity device (mass flow controller, gauge, camera) for another's by changing only its driver and configuration; major instruments need only a driver and a schema extension | p. 6, cross-vendor interoperability | none |
+| REQ-104 | Closed loop inside a person-approved envelope: propose with a hypothesis, run, interpret, iterate; interlocks act regardless; assumes robotic or magazine substrate loading | p. 6, robotics and automated laboratories; p. 5, thoughtful integration with justification | 10 iterations; 10 s to act on a growing forest |
+| REQ-105 | Users outside the investigators' groups (other BYU groups, other universities, companies) submit recipes checked against the envelope; a share of time held for them | p. 7, broad community; NSF 27-500 multi-user | 25 % of scheduled time |
+| REQ-106 | Country of manufacture recorded for the devices and instruments the control code commands; U.S.-made chosen when otherwise equal | p. 6, domestic supply chains (as a preference) | within 10 % in price and 4 weeks in lead time |
+| REQ-107 | Design, control code, drivers, simulated devices and data schema released under open licenses at each release | p. 5, enabling platform technologies; p. 13, public goods and licensing; NSF 27-500 dissemination | licenses, with BYU |
 | RISK-101 | Reviewers judge the AI unjustified (p. 5) | p. 5 | severity 4, likelihood 3 |
 | RISK-102 | Overclaiming the memo | this section 4 | severity 3, likelihood 3 |
 | RISK-103 | A needed commercial instrument has no open interface | p. 6 | severity 4, likelihood 3 |
@@ -419,9 +457,10 @@ references.
 
 > The instrument grows a carbon nanotube forest by chemical vapor deposition, measures the forest as
 > it grows, tests its mechanical response in the same instrument, and uses each result to choose
-> the next growth condition. The FY 2028 R&D priorities memorandum asks agencies to fund AI that is
-> integrated into scientific workflows, "rather than projects that apply AI for incremental gains or
-> without clear justification for why the problem requires AI-specific methods" (M-26-16, p. 5).
+> the next growth condition. The FY 2028 R&D priorities memorandum asks agencies to "seek out
+> proposals that thoughtfully integrate AI into scientific workflows, rather than projects that
+> apply AI for incremental gains or without clear justification for why the problem requires
+> AI-specific methods" (M-26-16, p. 5).
 > We give that justification question by question in Section [n]: [the decisions that have to be
 > made while a forest is still growing, and the number of grown and tested forests the
 > growth-to-mechanics link needs].
@@ -439,13 +478,13 @@ references.
 
 > Researchers outside BYU, including those in industry, submit growth recipes remotely. Each recipe
 > is checked against the approved operating limits before it is queued, and [25 %] of scheduled
-> time is held for outside users.
+> time is held for users outside the investigators' groups.
 
 > We release the control software, device drivers, data schema and assembly instructions under open
 > licenses, so another laboratory can connect a different maker's mass flow controller or camera by
 > writing one driver. The memorandum asks agencies to drive the redesign of instruments "with open
 > interfaces, standardized data formats, and cross-vendor interoperability" (M-26-16, p. 6), and
-> this instrument is built that way from the start.
+> this instrument is designed that way from the start.
 
 **Management**
 
@@ -491,8 +530,8 @@ integration pass; nothing here changes their branches.
 6. **Simulation.** The in-silico comparison of the closed loop with a designed grid is the evidence
    for "AI as an Instrument" (p. 5); a growth-kinetics surrogate is enough. Do not frame anything as
    a foundation model (p. 5).
-7. **Robotics and the AI-native layer.** The strongest memo fit (p. 6, and the Robotics mission on
-   p. 4). Define the closed loop as REQ-104 does, write the agent-to-instrument interface down as
+7. **Robotics and the AI-native layer.** This work carries the strongest memo fit, "Integration of
+   AI with Scientific Instrumentation" (p. 6); the Robotics mission (p. 4) fits only as a use. Define the closed loop as REQ-104 does, write the agent-to-instrument interface down as
    an open API (REQ-101), log every agent action with its reason, and avoid "fully autonomous".
 8. **Vendor landscape and drafts.** Add three questions to every vendor draft: is there a documented
    interface (API, SDK, protocol) and what does it cost; can raw data be exported in an open format;

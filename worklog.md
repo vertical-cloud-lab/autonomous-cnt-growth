@@ -42,7 +42,17 @@ release notes).
     says the mid-scale passage describes the instrument; left as Sterling wrote it, with the caveat
     in the mapping.
   - The quote checker found one wrong page in the first draft of the mapping (a p. 10 quote cited as
-    p. 9), now fixed. 51 memo quotes pass.
+    p. 9), now fixed.
+  - An independent read of the mapping against the memo (a separate agent, no edits) found
+    paraphrases read out of context and inconsistent ratings. Fixed: the p. 6 closed-loop wording
+    belongs to user facilities and "large-scale experiments", so REQ-104 now cites "robotics,
+    automated laboratories" (p. 6) and p. 5; the memo's question (why AI) overlaps with Rob's (why
+    this instrument) without being the same; NSF 27-500 accepts no letters from potential users;
+    User Facilities rated strong as NSF's frame; REQ-102 uses community standard formats where they
+    exist; REQ-103 and REQ-106 narrowed to commodity devices and to the parts the control code
+    commands; REQ-104 states its substrate-loading assumption; four missing fits added (operating
+    costs, new datasets, surface and interface chemistry, user fees) and the p. 7 cost-share
+    qualifier.
 - **Decided (working):** quote style `"..." (p. N)` with a `memo-quotes` marker so quotes are
   machine-checked; page 1 of the memo is a scan with OCR errors, so it is not quoted; the draft
   sentences use "we" and no semicolons after the cringe-filter score flagged them (lint 0 findings,
