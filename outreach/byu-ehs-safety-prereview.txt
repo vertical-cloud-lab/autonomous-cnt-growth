@@ -1,0 +1,57 @@
+To: BYU Risk Management and Safety (Fire Marshal; Lab, Laser and Radiation Safety program; industrial hygiene), cc BYU Physical Facilities and the Fulton College Health and Safety Officer
+Subject: Early safety and facilities review for a proposed CNT growth instrument (NSF MRI, due January 29, 2027)
+
+Hello,
+
+Rob Davis (Physics), Brian Jensen (Mechanical Engineering) and I are preparing an NSF Major Research
+Instrumentation proposal for an automated instrument that grows carbon nanotube forests by chemical
+vapor deposition, measures them while they grow, and tests them mechanically, with a robot moving
+samples between stations. The proposal is due to NSF on January 29, 2027, and to BYU routing before
+that. We would like your advice before we commit to a room and a design, because several of your
+answers change the budget.
+
+Our draft hazard analysis, requirements, interlock logic and facility needs are public at
+github.com/vertical-cloud-lab/autonomous-cnt-growth (design/safety/ and facility/). In short:
+
+- Gases: hydrogen and ethylene, at most a few hundred sccm, with argon or helium. Growth runs at
+  750 to 775 C, above both gases' autoignition temperatures, in a quartz tube near atmospheric
+  pressure.
+- We plan to keep the total flammable inventory under 200 cu ft (small cylinders, or a hydrogen
+  generator plus a small ethylene cylinder). The cylinders would sit in an exhausted gas cabinet,
+  with restrictive flow orifices, normally closed shutoff valves at the source and at the point of
+  use, three catalytic detectors, and a hardwired safety controller that shuts off gas and heat on a
+  detector alarm, exhaust loss, over-temperature, E-stop and similar trips.
+- The room would need about 600 cfm of non-recirculating exhaust, one 208/240 V 50 A circuit and
+  four 120 V 20 A circuits, and sprinklers.
+
+Our questions:
+
+1. Which code editions do you apply (IFC as adopted by Utah, NFPA 45 and NFPA 55), and how would you
+   treat the control area and maximum allowable quantities for this room?
+2. Do you agree that keeping flammable gas under 200 cu ft avoids an operational permit? If we used two
+   full-size cylinders instead, what would the permit involve?
+3. Is a hydrogen generator acceptable in a research lab, and does it change the requirements?
+4. Gas cabinet: any preferred makes, and who connects its sprinkler head and exhaust?
+5. Would BYU allow unattended or overnight runs with flammable gas, given hardwired interlocks, a
+   daily automated self-test and alarms that page an on-call person? If so, what would you need to
+   see first?
+6. Lasers: the in-situ optics may include a Class 3B laser in an interlocked Class 1 enclosure. Is
+   registration with the Laser Safety Officer enough, or is a controlled area still needed?
+7. Electrical: would BYU inspect the custom control panel itself, or should we budget a field
+   evaluation by a testing laboratory?
+8. Pressure vessels: the tube is under 6 in. inside diameter. If we chose a cold-wall chamber of 6 in.
+   or more that runs near atmospheric pressure, would it need State inspection?
+9. Oxygen: a full argon cylinder released into a closed room of our assumed size would bring oxygen to
+   about 19.4 %. Do you want a fixed oxygen monitor? And on an oxygen alarm, should the instrument stop
+   its inert purge as well as its flammable gas?
+10. Nanotube exposure: could your industrial hygiene staff sample during our current manual unloading
+    and tube cleaning, so we can size the controls for the new instrument?
+11. Facilities: which candidate rooms have 600 cfm of exhaust to spare, can exhaust fan status be
+    wired to the instrument as a dry contact, and is there a building alarm path we could use for
+    paging?
+
+A 30-minute meeting in the next two weeks would help us a great deal, and we are glad to come to
+you. Nothing will be ordered or installed before your review.
+
+Thank you,
+Sterling Baird
