@@ -36,7 +36,7 @@ release notes).
     not confirmed.
   - NSF 27-500 prohibits voluntary committed cost sharing, so the memo's cost-share practice (p. 13)
     does not carry over.
-  - In NSF's usage, mid-scale research infrastructure starts at $4 million (Mid-scale RI-1, NSF
+  - In NSF's usage, mid-scale implementation projects start at $4 million (Mid-scale RI-1, NSF
     24-598), the MRI ceiling, so the memo's "mid-scale instrumentation" sentence supports the case
     but the instrument should not be called mid-scale. CLAUDE.md's National priorities paragraph
     says the mid-scale passage describes the instrument; left as Sterling wrote it, with the caveat

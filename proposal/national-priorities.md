@@ -23,10 +23,10 @@ solicitation instead.
    capability for scientifically justified integration with SI-enabled workflows" ("SI" is NSF's
    wording, probably meaning AI; see the [town hall questions](../outreach/mri-town-hall-questions.md)).
 2. **Brian is right about the fit.** The memo's bullet "Integration of AI with Scientific
-   Instrumentation" (p. 6) asks agencies to invest in "robotics, automated laboratories" and
-   "closed-loop AI scientific workflows", and to push instruments toward "open interfaces,
-   standardized data formats, and cross-vendor interoperability". That is close to a description of
-   this instrument.
+   Instrumentation" (p. 6) asks agencies to invest in "robotics, automated laboratories" and in
+   facilities that "operate within closed-loop AI scientific workflows", and to push instruments
+   toward "open interfaces, standardized data formats, and cross-vendor interoperability". That is
+   close to a description of this instrument.
 3. **The fit comes with a condition.** The same section asks for proposals that integrate AI "rather
    than projects that apply AI for incremental gains or without clear justification for why the
    problem requires AI-specific methods" (p. 5). This is Rob's central question in the memo's
@@ -147,8 +147,10 @@ issue 9 proposes them). Candidate reasons, each to be checked against the litera
    comparison between conditions does not carry handling differences.
 
 Precedent matters here: AFRL's ARES ran closed-loop CVD growth of carbon nanotubes with in-situ
-Raman. The proposal has to say what this instrument adds (forests rather than individual tubes;
-in-situ height, mass and mechanics; growth and testing in one loop); that comparison is the
+Raman (Nikolaev et al., *npj Computational Materials* 2, 16031, 2016,
+[DOI](https://doi.org/10.1038/npjcompumats.2016.31)). The proposal has to say what this instrument
+adds (likely forests rather than the nanotubes ARES grew on micropillars, to be confirmed from its
+papers; in-situ height, mass and mechanics; growth and testing in one loop); that comparison is the
 science-case child's job. The phrase "pre-competitive research outputs and enabling platform
 technologies" (p. 5) fits the open control stack and the published data; commercial CVD makers
 sell recipe-driven systems run by people.
@@ -197,8 +199,9 @@ The project builds no foundation model. Its open data could feed someone else's;
 
 **Fit: strong as the program's own frame; careful with the word "mid-scale".** NSF 27-500 places
 MRI under this priority, so the proposal is answering it by applying. The memo does not define
-"mid-scale instrumentation", and in NSF's usage "mid-scale research infrastructure" starts where MRI
-ends ($4 million, Mid-scale RI-1, NSF 24-598). Do not call this instrument mid-scale. The usable
+"mid-scale instrumentation", and in NSF's usage mid-scale implementation projects start where MRI
+ends: Mid-scale RI-1 implementation projects run from $4 million to under $20 million (NSF 24-598).
+Do not call this instrument mid-scale. The usable
 point is the second quote: one shared instrument spares each group from building its own growth,
 in-situ and testing setup.
 
@@ -213,8 +216,8 @@ it); the allocation policy; the route for outside users (REQ-105); expected usag
 > "...to achieve the greatest utilization by a broad community of researchers, including the private
 > sector and other non-Federal researchers" (p. 7).
 
-**What it means here.** This bullet is about Federal R&D facilities, and NSF 27-500 names it as the
-part MRI serves. An MRI instrument is a shared-use instrument, and the parallel is access.
+**What it means here.** This bullet is about agencies' R&D infrastructure and access to Federal
+facilities, and NSF 27-500 names it as the part MRI serves. An MRI instrument is a shared-use instrument, and the parallel is access.
 Remote submission (a recipe file checked against the operating envelope, then queued) lets users
 outside BYU, companies included, run growth and testing without coming to Provo (REQ-105). Over
 $1.4 million, NSF 27-500 asks for concrete plans for external users anyway.
@@ -302,8 +305,8 @@ robotics research. One sentence at most, with the transfer success rate as evide
 > appropriate" (p. 5).
 
 The project has no Genesis Mission role, award or platform access. The challenge areas the memo
-lists (pp. 5-6) include advanced manufacturing and critical materials; nanotube forests are not on
-the critical materials lists, so do not claim that one. "Consistent with the aims of the Genesis
+lists (pp. 5-6) include advanced manufacturing and critical materials; claim critical materials only
+if someone checks the current DOE and USGS lists and finds a real link to this work. "Consistent with the aims of the Genesis
 Mission" is the most to write, and only next to the closed loop.
 
 #### Semiconductors (p. 5). Fit: weak
@@ -343,14 +346,15 @@ These are instructions for running agency programs. A few describe what a propos
 | Expand the Use of Non-Federal Cost Share (p. 13) | does not apply | The memo asks agencies to "prioritize support for initiatives that incorporate meaningful non-government cost share" (p. 13), but NSF 27-500: "Inclusion of voluntary committed cost sharing is prohibited." Put no cost share in the budget and no dollar value on institutional support; ask BYU's research office how to describe existing lab space and staff. |
 | Integrate Industry in Workforce Training (p. 13) | weak | Only with a real partner (for example vendor training for students on the arm or the indenter), backed by a letter. |
 | Support a Diverse Portfolio of Institutions (p. 8) | weak | The "agile, mid-scale science" gap is about "coordinated teams of ten to a hundred people" (p. 8); this team is smaller. Do not claim it. |
-| Identify Exceptional Talent Nationwide (p. 9), Expand Advanced K-12 STEM Enrichment Opportunities (p. 10) | weak | Only if a real program exists (for example a high-school summer placement); the hands-on practice mentions "as early as high school" (p. 10). |
+| Identify Exceptional Talent Nationwide (p. 10), Expand Advanced K-12 STEM Enrichment Opportunities (p. 10) | weak | Only if a real program exists (for example a high-school summer placement); the hands-on practice mentions "as early as high school" (p. 10). |
 | The rest (fast grants, prizes, funding mechanisms, metascience, program officers, administrative burden) | none | Agency practices; nothing for the proposal. |
 
 ### 3.7 Implementation (p. 14)
 
-Agencies with large R&D budgets, NSF among them, owe OSTP and OMB an action plan for the practices
-with "new funding opportunities, program solicitations, pilot initiatives" (p. 14). NSF 27-500's
-priority language is likely part of that. Recheck the solicitation for amendments before routing
+Each agency with $3 billion or more in FY 2026 R&D budget authority owes OSTP and OMB an action
+plan for the practices within 90 days, naming actions such as "new funding opportunities, program
+solicitations, pilot initiatives" (p. 14). NSF 27-500 cites the memo, so later NSF solicitations and
+amendments may carry more of it. Recheck the solicitation for amendments before routing
 (proposal-consistency-check skill).
 
 ## 4. What this project does not deliver
@@ -375,7 +379,8 @@ correctly, for example in a quote.
 9. **No cost share** of any kind in the budget (NSF 27-500 prohibits voluntary committed cost
    sharing).
 10. **No "large-scale experiments"** (p. 6). A laboratory instrument.
-11. **Not "mid-scale"** in NSF's sense (Mid-scale RI-1 starts at $4 million, the MRI ceiling).
+11. **Not "mid-scale"** in NSF's sense (Mid-scale RI-1 implementation projects start at $4 million,
+    the MRI ceiling).
 12. **No foundational research in AI, robotics, optimization or control theory.** The instrument
     applies them; the research contribution is in materials science, mechanics and the instrument.
 13. **No critical-materials or semiconductor claim** unless the accepted science questions make one.
@@ -479,8 +484,9 @@ integration pass; nothing here changes their branches.
 4. **In-situ characterization.** Rank each option also by raw-data access and a documented interface
    (a closed vendor program is a mark against it); record uncertainty per measurement; keep data
    from failed runs (REQ-102).
-5. **Mechanical testing.** Commercial nanoindenters often run only from their own software; ask each
-   maker about remote control and raw-data export before comparing prices (RISK-103). The memo's
+5. **Mechanical testing.** Commercial nanoindenters are normally run from the maker's software; ask
+   each maker whether an outside program can start a test and read the raw data, and at what cost,
+   before comparing prices (RISK-103). The memo's
    "solid mechanics and the mechanics of materials" (pp. 3-4) is where these questions sit.
 6. **Simulation.** The in-silico comparison of the closed loop with a designed grid is the evidence
    for "AI as an Instrument" (p. 5); a growth-kinetics surrogate is enough. Do not frame anything as
@@ -510,6 +516,9 @@ integration pass; nothing here changes their branches.
 - NSF, [MRI program page](https://www.nsf.gov/funding/opportunities/mri-major-research-instrumentation-program), read 2026-12-09.
 - NSF, Gold Standard Science page and implementation plan; Statement of NSF priorities (April 18,
   2025): copies in [`reference/policy/`](../reference/policy/README.md).
-- NSF, [Mid-scale RI-1, NSF 24-598](https://www.nsf.gov/funding/opportunities/mid-scale-ri-1-mid-scale-research-infrastructure-1/nsf24-598/solicitation)
-  ($4 million to under $20 million for implementation), read 2026-12-09.
+- NSF, [Mid-scale RI-1, NSF 24-598](https://www.nsf.gov/funding/opportunities/mid-scale-ri-1-mid-scale-research-infrastructure-1/nsf24-598/solicitation):
+  "Implementation" projects from $4 million up to but not including $20 million; design activities
+  may request less. Read 2026-12-09.
+- P. Nikolaev et al., "Autonomy in materials research: a case study in carbon nanotube growth",
+  *npj Computational Materials* 2, 16031 (2016), DOI [10.1038/npjcompumats.2016.31](https://doi.org/10.1038/npjcompumats.2016.31).
 - Debrief of 2026-12-08: [`corrected.md`](../meetings/2026-12-08-davis-jensen-debrief/corrected.md).

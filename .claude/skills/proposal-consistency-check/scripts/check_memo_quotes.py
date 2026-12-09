@@ -48,7 +48,7 @@ OVERREACH = [
     (r"\bcost[- ]shar(e|ing)\b", "no. 9: NSF 27-500 prohibits voluntary committed cost sharing"),
     (r"\b(manufacturing innovation institute|pilot line)\b", "no. 7: the project is foundational research, not a translational manufacturing program"),
     (r"\blarge[- ]scale experiments?\b", "no. 10: the memo's 'large-scale experiments' (p. 6) are not a laboratory instrument"),
-    (r"\bmid[- ]scale\b", "no. 11: NSF's mid-scale research infrastructure starts at the $4 million MRI ceiling"),
+    (r"\bmid[- ]scale\b", "no. 11: NSF's Mid-scale RI-1 implementation projects start at $4 million, the MRI ceiling"),
 ]
 
 QUOTE_CHARS = '"“”'
