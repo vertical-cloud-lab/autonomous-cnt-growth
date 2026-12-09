@@ -1,0 +1,42 @@
+To: Sales, HORIBA Scientific Raman, New Jersey (contact form: https://www.horiba.com/usa/contact/contact-form/)
+Subject: Stand-off Raman probe through a CVD furnace window (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+We want Raman spectra of each forest while it grows at 650 to 800 °C, through a fused-silica
+window 50 to 300 mm away, every 1 to 10 s. Part of the proposal is showing what can be bought and
+what has to be built, so "we don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your Raman products (a 532 nm SuperHead with a stand-off or high-temperature option
+   and a compact spectrograph, or a LabRAM Soleil with an external port) fits, with the full model
+   or configuration code, and its key specifications for stand-off working distances from 50 to
+   300 mm at 532 nm, the high-temperature version's rating, and the low-wavenumber edge.
+2. What you could supply beyond the standard product: pairing a 532 nm SuperHead with a compact
+   spectrograph through your custom spectroscopy group. Have you done anything similar, for
+   example Raman through a CVD reactor window, or a Raman instrument run by outside automation
+   software as in your technical note SO-TN04?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run acquisitions through the LabSpec ActiveX components, with
+   Python examples if any, and whether we can read that documentation before buying: is there a
+   documented interface (API, SDK or command protocol), at what cost, and can raw data be exported
+   in an open format?
+5. Where it is made, and whether you can quote delivery to Provo, Utah, with duties included.
+6. Whether STEP models and dimensioned drawings are available.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

@@ -1,0 +1,41 @@
+To: Sales, Bronkhorst USA, Bethlehem, Pennsylvania (website: https://www.bronkhorst.com/en-us/)
+Subject: EL-FLOW mass flow controllers for hydrogen and ethylene under Python control (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+Your bronkhorst-propar library is the only vendor-maintained Python interface we found for mass
+flow controllers, which matters because our own software will run the instrument. Part of the
+proposal is showing what can be bought and what has to be built, so "we don't offer that" is a
+useful answer too.
+
+Could you tell us:
+
+1. Which of your mass flow controllers fits, with the full model or configuration code, and its
+   key specifications for hydrogen and ethylene at 0 to 2 slm and argon or helium at 0 to 5 slm,
+   with Modbus TCP or EtherNet/IP.
+2. What you could supply beyond the standard product: a valve that closes on a hardware input or
+   on loss of communication. Have you done anything similar, for example EL-FLOW units on a CVD
+   system?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run the controllers (does bronkhorst-propar work over the Ethernet
+   options, or only serial and USB?): is there a documented interface (API, SDK or command
+   protocol), at what cost, and can raw data be exported in an open format?
+5. Where it is made, and whether you can quote delivery to Provo, Utah, with duties included.
+6. Whether STEP models and dimensioned drawings are available.
+7. Where calibration and repair are done in the US, and the usual turnaround.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

@@ -1,0 +1,47 @@
+To: Sales, Bruker nanomechanical testing (Hysitron line) (request-a-quote form: https://www.bruker.com/en/meta/forms/bns-form-pages/request-a-quote/tribo.html)
+Subject: Nanomechanical testing of CNT forests at growth temperature in hydrogen (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+We need flat-punch compression, cyclic loading and three-point bending of forests 0.1 to 2 mm
+tall, some grown on 25 to 50 µm stainless steel foil. Ideally the tests run at growth temperature
+and in the growth gas, which means either a head mounted at the growth chamber or a nanoindenter
+at a station the robot serves. Part of the proposal is showing what can be bought and what has to
+be built, so "we don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your instruments and heads (TI 990 with xSol, TI Premier II, PI 89, or a transducer on
+   its own) fits, with the full model or configuration code, and its key specifications for
+   maximum stroke and force with a 0.5 to 1 mm flat punch, force noise, the nanoDMA frequency
+   range, and the highest temperature in a purged atmosphere.
+2. What you could supply beyond the standard product: running xSol or a heated PI 89 head in
+   flowing hydrogen and argon with ethylene at 650 to 800 °C (your note AN1510 shows 5% hydrogen
+   in argon at 800 °C), a head mounted on our own flange at the growth chamber, and flat punches
+   and wedges from Micro Star. Have you done anything similar, for example the high-temperature
+   compression of CNT structures with a PI 88 in Carbon (2019), or a head built into a reactor or
+   beamline?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run it: the price, license terms and command list of the TI 990
+   Advanced Automation Interface (API), whether it streams raw load, displacement and time data
+   during a test, whether the PI 89 has an equivalent, and the format of exported raw data.
+5. Where it is made.
+6. Whether STEP models and dimensioned drawings are available.
+7. What is at risk for the transducer and tip in that gas (carbon deposits, iron catalyst dust,
+   diamond reacting with iron), and whether you would suggest sapphire tips.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

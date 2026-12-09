@@ -1,0 +1,43 @@
+To: Sales, AIXTRON Inc., Santa Clara (Black Magic range; contact page: https://www.aixtron.com/en/contact)
+Subject: Black Magic CVD for carbon nanotube forests with optical access (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+We are comparing a commercial reactor core, such as a 4-inch BM Pro or BM NOVO, with building the
+reactor ourselves around in-situ optics and a mechanical probe. Part of the proposal is showing
+what can be bought and what has to be built, so "we don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your Black Magic systems fits, with the full model or configuration code, and its key
+   specifications for thermal CVD of forests at 650 to 800 °C with argon, helium, hydrogen,
+   ethylene and water vapor, on silicon pieces and on 25 to 100 µm stainless steel foil coupons.
+2. What you could supply beyond the standard product: a viewport with line of sight to the
+   substrate at growth temperature for a Raman probe and a height camera (window material, clear
+   aperture, working distance), a port for a mechanical probe, and in-situ laser reflectometry if
+   you offer it. Have you done anything similar, for example Black Magic tools that grow
+   millimeter-tall forests, such as the one at Georgia Tech?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run the Black Magic controller (recipes, setpoints and logged
+   signals): is there a documented interface (API, SDK or command protocol), at what cost, and can
+   raw data be exported in an open format?
+5. Where it is made, and whether you can quote delivery to Provo, Utah, with duties included.
+6. Whether STEP models and dimensioned drawings are available.
+7. Whether the BM Pro or BM NOVO is still offered for new orders in 2027, with installation and
+   service from Santa Clara.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

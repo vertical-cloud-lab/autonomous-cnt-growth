@@ -1,0 +1,43 @@
+To: Sales, MSA Safety, fixed gas detection (contact page: https://us.msasafety.com/contactUs)
+Subject: ULTIMA X5000 for hydrogen and ethylene on a CVD interlock (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+The detectors will sit in a hardwired loop that closes the gas valves and cuts heater power
+without any software, and SIL 2 suitability would help our safety review. Part of the proposal is
+showing what can be bought and what has to be built, so "we don't offer that" is a useful answer
+too.
+
+Could you tell us:
+
+1. Which of your fixed gas detectors fits, with the full model or configuration code, and its key
+   specifications for catalytic LEL detection of hydrogen and ethylene with alarms at 10 % and 25
+   % LEL, hydrogen at 0 to 1,000 ppm, and relays that can run fail-safe.
+2. What you could supply beyond the standard product: one dual-sensor X5000 carrying a catalytic
+   LEL sensor and the hydrogen sensor, and the catalytic sensor's response factor for ethylene.
+   Have you done anything similar, for example an X5000 on a hydrogen or CVD installation at a
+   university?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run the X5000 (is Modbus available, or only HART and 4 to 20 mA?):
+   is there a documented interface (API, SDK or command protocol), at what cost, and can raw data
+   be exported in an open format?
+5. Where it is made.
+6. Whether STEP models and dimensioned drawings are available.
+7. What the SIL 2 safety manual requires of the safety relay we connect, and who your channel
+   partner for Utah is.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

@@ -1,0 +1,40 @@
+To: Engineering sales, The Mellen Company, New Hampshire (contact page: https://mellencompany.squarespace.com/contact)
+Subject: Split furnace with heated sight glass ports for in-situ optics (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+Your Thermal Distortion Free sight glass is the most direct commercial answer we have found to
+seeing into a hot zone without distortion, which we need to measure forest height and Raman
+spectra during growth. Part of the proposal is showing what can be bought and what has to be
+built, so "we don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your split furnaces fits, with the full model or configuration code, and its key
+   specifications for a 3-inch bore, 650 to 900 °C, and a growth zone uniform within about ±2 °C.
+2. What you could supply beyond the standard product: two to four TDF sight ports fitted radially,
+   plus a port for a mechanical probe. Have you done anything similar, for example a TDF sight
+   glass fitted to a furnace other than your crystal-growth furnace?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run the PS205 power supply and controller: is there a documented
+   interface (API, SDK or command protocol), at what cost, and can raw data be exported in an open
+   format?
+5. Where it is made.
+6. Whether STEP models and dimensioned drawings are available.
+7. How much optical distortion and temperature error the sight ports add at 650 to 800 °C.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University
