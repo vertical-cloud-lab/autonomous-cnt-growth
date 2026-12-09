@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mechanical-testing module, concept round 1: an in-situ probe on the reactor's end cap and an
+"""Mechanical-testing module, concept round 2 (KF40): an in-situ probe on the reactor's end cap and an
 at-line test station beside it (CadQuery). Every dimension is in millimeters.
 
     python model.py --out /tmp/mech-cad              build, export STEP and STL, run the checks
@@ -467,7 +467,7 @@ def report(parts, results, p, out: Path, files) -> None:
             vers.append(f"{pkg} {metadata.version(pkg)}")
         except metadata.PackageNotFoundError:
             pass
-    L = ["# CAD report: mechanical testing module, concept round 1", "",
+    L = ["# CAD report: mechanical testing module, concept round 2 (KF40)", "",
          f"Built by `design/mechanical/cad/model.py` at commit `{commit}` (the commit before these outputs).",
          "Concept: every bought part is an envelope, and the reactor is a placeholder for the growth child's.",
          "Units: millimeters.", "", "| Part | Group | Material | Volume (cm3) | Mass (g) | BOM |",

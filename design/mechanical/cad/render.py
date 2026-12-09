@@ -15,7 +15,7 @@ import numpy as np
 
 CUT = {"reactor_tube", "reactor_furnace", "reactor_end_cap", "probe_sheath", "probe_spider",
        "probe_heat_shield", "probe_bellows"}
-TAG = "Render of a concept (round 1), not a photo; bought parts are envelopes"
+TAG = "Render of a concept (round 2, KF40), not a photo; bought parts are envelopes"
 
 
 def _meshes(build, p, config, tmp: Path):

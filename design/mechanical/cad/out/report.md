@@ -1,6 +1,6 @@
-# CAD report: mechanical testing module, concept round 1
+# CAD report: mechanical testing module, concept round 2 (KF40)
 
-Built by `design/mechanical/cad/model.py` at commit `958a8f8` (the commit before these outputs).
+Built by `design/mechanical/cad/model.py` at commit `164b201` (the commit before these outputs).
 Concept: every bought part is an envelope, and the reactor is a placeholder for the growth child's.
 Units: millimeters.
 
