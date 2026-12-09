@@ -11,7 +11,8 @@ distributor quote request is drafted for Sterling to send
 
 *Render, not a photo. Stations other than the sample hotel are placeholders for the growth (issue 19),
 characterization (issue 20) and mechanical testing (issue 21) tasks. The animation of one sample's path
-is [`out/sample_path.mp4`](out/sample_path.mp4) (GIF: [`out/sample_path.gif`](out/sample_path.gif)).*
+is [`out/sample_path.mp4`](out/sample_path.mp4) (GIF: [`out/sample_path.gif`](out/sample_path.gif);
+on YouTube, unlisted because it's a concept with placeholder stations: <https://www.youtube.com/watch?v=u57TF-3vG_Y>).*
 
 ## 1. Where it stands
 
