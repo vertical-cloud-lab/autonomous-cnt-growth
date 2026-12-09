@@ -1,8 +1,10 @@
 # In-situ characterization for CNT forest growth: options, ranking and the top option (2026-12-09)
 
-**Status (2026-12-09, round 1).** First survey for task 4 of the issue 9 kickoff (issue 20). Nothing
-is bought, nothing is drawn into a reactor design that another task has chosen, and nothing here has
-been reviewed by Rob, Sterling or BYU EHS. Every score, requirement number and candidate science
+**Status (2026-12-09, round 4).** Task 4 of the issue 9 kickoff (issue 20). Rounds 1 to 4 cover the
+survey and ranking, the CAD model with its checks and renders, the POC plans, the BOM, and two
+corrections the checks missed until round 4 (focus shift, filter aperture). Nothing is bought, no POC
+has run, the reactor in the model is a placeholder for another task, and nothing here has been
+reviewed by Rob, Sterling or BYU EHS. Every score, requirement number and candidate science
 question is agent-proposed for Rob and Sterling to set. Rounds are logged in [`worklog.md`](worklog.md).
 
 | File | What |
@@ -12,7 +14,7 @@ question is agent-proposed for Rob and Sterling to set. Rounds are logged in [`w
 | [`analysis/insitu_numbers.py`](analysis/insitu_numbers.py), [`analysis/out/numbers.md`](analysis/out/numbers.md) | hand estimates: optics, thermal glow, mass resolution, fringe spacing, Raman depth, window heating |
 | [`cad/model.py`](cad/model.py), [`cad/out/`](cad/out/) | CadQuery model of the top option on a generic cold-wall chamber and a slotted tube furnace, its checks, STEP/STL, renders |
 | [`poc/`](poc/) | proof-of-concept plans: POC-IS-01 (top option) and POC-IS-02 (in-situ mass) |
-| [`bom.csv`](bom.csv) | BOM rows in this repo's DAL-LPBF format (checked with `bom_check.py`) |
+| [`bom.csv`](bom.csv), [`bom_summary.md`](bom_summary.md) | BOM lines C1 to C23 in this repo's DAL-LPBF format, and the summary `bom_check.py` writes (no errors) |
 | [`literature/`](literature/) | queries, engines and dates; `references.bib`; the Edison attempt |
 | [`decisions.csv`](decisions.csv), [`worklog.md`](worklog.md) | provenance for this task (kept here so the parallel branches merge cleanly) |
 
@@ -25,8 +27,8 @@ question is agent-proposed for Rob and Sterling to set. Rounds are logged in [`w
    growth rate and lifetime, and the morphology (tilt, top crust, lift-off) that a single-point sensor
    misses. It also watches an indenter or probe meet the forest, which the mechanical-testing task
    needs. It has more precedent than any option but one (Hart 2007, Puretzky 2008, Abdulhafez and
-   Bedewy 2020, Dee 2018), its BOM lines total $4,350 to $5,265 (list prices plus estimates, three
-   viewports included; [bom_summary.md](bom_summary.md)), and it ranks first under 79 % of random weightings of the criteria
+   Bedewy 2020, Dee 2018), its BOM lines total $4,821 to $5,766 (list prices plus estimates, 50 mm
+   filters and three viewports included; [bom_summary.md](bom_summary.md)), and it ranks first under 79 % of random weightings of the criteria
    ([ranking](analysis/out/ranking.md)).
 2. **What makes the instrument distinctive: in-situ mass (OPT-2), read together with OPT-1.** Mass gain
    divided by height gain is the density of each layer as it grows, which is Rob's porosity question
@@ -88,13 +90,13 @@ and cross-vendor interoperability"; section 4.5 turns that into requirements for
 
 ## 2. The options
 
-Resolution and rate are what the literature or the datasheet reports; "integration" is the difficulty
+The literature or the datasheet gives resolution and rate; "integration" is the difficulty
 of fitting it to a hot reactor (1 easy, 5 hard), with the reason. Costs are parts for one channel;
 quotes are needed where marked.
 
 | ID | Option | What it tells you | Resolution and rate | Precedent on CNT growth | Cost, vendor | Integration with a hot reactor |
 |---|---|---|---|---|---|---|
-| OPT-1 | Side-view telecentric shadow imaging | height of each forest in view, onset, rate, lifetime, morphology, probe contact | 6.9 µm/px at 0.5X; edge to about 1 to 2 µm with averaging (to measure); up to 53 fps | Hart, van Laake and Slocum 2007 (desktop cold-wall reactor, in situ imaging); Puretzky 2008 (time-lapse photography); Abdulhafez and Bedewy 2020 (computer vision in an RTP reactor, 6.2 mm forest); Dee 2018 (side camera) | $4.35k to $5.27k (bom.csv); Edmund (lens, camera, backlight, filters), McMaster | 2: two opposed windows at stage height; blue light and filters beat the glow (analysis section 2); windows foul with carbon (purge) |
+| OPT-1 | Side-view telecentric shadow imaging | height of each forest in view, onset, rate, lifetime, morphology, probe contact | 6.9 µm/px at 0.5X; edge to about 1 to 2 µm with averaging (to measure); up to 53 fps | Hart, van Laake and Slocum 2007 (desktop cold-wall reactor, in situ imaging); Puretzky 2008 (time-lapse photography); Abdulhafez and Bedewy 2020 (computer vision in an RTP reactor, 6.2 mm forest); Dee 2018 (side camera) | $4.82k to $5.77k (bom.csv); Edmund (lens, camera, backlight, filters), McMaster | 2: two opposed windows at stage height; blue light and filters beat the glow (analysis section 2); windows foul with carbon (purge) |
 | OPT-2 | In-situ mass, hang-down microbalance | deposited mass vs time; with OPT-1, density of each layer | needs 1 to 10 µg noise for 10 % density on 10 to 100 µm layers of a 1 cm2 forest (analysis section 3); TEOM: below 1 µg | Švrček 2006 and Le Normand 2009 (TEOM, CNT on powders and Si; abstracts only); none on forests found | $12k to $45k (estimate; weigh cell or TGA balance head, quote) | 5: vertical hang-down through a top port, buoyancy and drag in flowing gas, no fixed stage contact; conflicts with robot loading and indentation unless designed in |
 | OPT-3 | Contact probe (force and height) | height by probe position; force on the growing forest | 0.1 to 10 g (1.2 to 125 kPa on a 1 mm forest), optical encoder | Dee 2018 (cold-wall reactor, voice coil, load cell) | $8k to $20k (estimate) | 3: a quartz rod through a top port; belongs to the mechanical-testing task |
 | OPT-4 | Time-resolved reflectivity | height over the first few micrometers; incubation and early rate | 0.24 µm per fringe at 470 nm, 0.32 µm at 633 nm; kHz | Geohegan 2003 ("the first 3–8 μm of growth"); Puretzky 2005; Kim 2003 (rate steadied after about 2 µm); US patent 7763353 ("the first 20 microns") | $1.2k to $2.5k (laser diode, photodiode, DAQ channel) | 2: one window above the substrate near normal incidence |
@@ -185,7 +187,64 @@ Renders and the model's check report are in [`cad/out/`](cad/out/) (section 4.4)
 
 ### 4.4 Renders
 
-*(Round 1: added after the model runs; see `cad/out/`.)*
+Renders of the checked model at `1dba893` ([`cad/model.py`](cad/model.py); every check passes, see
+[`cad/out/report.md`](cad/out/report.md)). The reactors are placeholders for the growth-reactor task.
+These are renders, not photos.
+
+![Cold-wall chamber with the side-view imaging channel](cad/out/coldwall_overview.png)
+
+*Cold-wall chamber. The camera and 0.5X telecentric lens sit on a rail at left, then the purged side
+viewports, then the 470 nm collimated backlight at right. A top viewport serves TRR or Raman, and a
+reserved port takes a balance or probe.*
+
+![Cutaway along the optical axis](cad/out/coldwall_section.png)
+
+*Cutaway along the optical axis. Yellow is the 0 to 6 mm height band checked for line of sight to the
+lens and to the backlight; orange is the camera's field.*
+
+![Three substrates in the camera field](cad/out/coldwall_closeup.png)
+
+*Three substrates in the 14.2 x 10.7 mm field. The forests are drawn as blocks 2.1 to 4.6 mm tall.*
+
+![Hot-wall tube furnace with viewing slots](cad/out/tube_overview.png)
+
+*Hot-wall tube furnace. The same optics look through slots in the shell and through the quartz tube.*
+
+Videos (preliminary cuts, unlisted on the lab's YouTube channel):
+
+- Simulated growth measurement: [YouTube](https://www.youtube.com/watch?v=n_OFBdAF3AM),
+  [`growth_sim.mp4`](cad/out/growth_sim.mp4), [GIF](cad/out/growth_sim.gif). The 3D view is at
+  left. At top right is the simulated camera frame with the detected edges, and at bottom right is
+  height against time for three substrates. This is a simulation, not data: the growth curves are
+  illustrative.
+- Orbit of the cold-wall integration: [YouTube](https://www.youtube.com/watch?v=_N3pb-Pggs4),
+  [`coldwall_orbit.mp4`](cad/out/coldwall_orbit.mp4).
+- The uploads show round 2. The MP4s in `cad/out/` are round 4 (`1dba893`): the backlight sits 20 mm
+  off the viewport, the filters are 50 mm, and the lens sits 2.9 mm farther back for the focus shift.
+
+Simulated camera frame used by the height self-test:
+[`analysis/out/camera_view_sim.png`](analysis/out/camera_view_sim.png).
+
+**What the model checks** (all pass on both reactors; each planted fault fails as designed):
+
+- interference over every pair of parts (276 pairs for the cold wall, 78 for the tube);
+- line of sight from each forest's 0 to 6 mm band to the lens and to the backlight;
+- the lofted view volume through the ports, purge rings, windows and the filters' clear aperture,
+  with no vignetting;
+- field coverage (REQ-IS-02, REQ-IS-03) and depth of field;
+- working distance, including the window and filters' focus shift (2.9 mm for the cold wall, 2.5 mm
+  through the tube wall), with the lens position read from the geometry;
+- standoff: lens, camera and backlight at least 15 mm from hot or vacuum parts;
+- the top viewport's view of the middle substrate.
+
+The planted faults:
+
+- `--fault port`: an 18 mm purge-ring bore vignettes the view.
+- `--fault wd`: the lens sits 6 mm too close, so the focus misses and the lens is 14 mm from hot
+  parts.
+- `--fault backlight`: round 2's 10 mm backlight gap, which round 3's corrected standoff check now
+  rejects.
+- `--fault filter`: round 3's 25 mm filters, whose 21 mm clear aperture clips the field.
 
 ### 4.5 Interfaces and data (M-26-16, p. 6)
 
@@ -212,30 +271,63 @@ Written before any data, with pass criteria (proof-of-concept-tests skill):
 
 ## 6. Design-for-X review (top option)
 
-Rows follow the design-for-x skill's checklist. "Level" is BYU's risk level for hazards (I low, II
-medium, III high), agent-proposed; level II and III rows need a person's review.
+Rows follow the design-for-x skill's checklist (its section 9). "Level" is BYU's risk level for
+hazards (I low, II medium, III high), agent-proposed; a person reviews level II and III rows.
 
 | Aspect | Finding | Action | Level |
 |---|---|---|---|
-| Safety: hot surfaces | camera and backlight are rated 0 to 50 °C and 0 to 35 °C; viewports near an 800 °C stage intercept up to about 2.7 W at 90 mm (analysis section 6) | mount both on brackets off the chamber, not on the window flange; KG3 heat glass in front of the lens; the model checks standoff | I |
-| Safety: flammable gas (ethylene, H2) | windows are part of the gas boundary; a cracked window leaks flammable gas | use rated CF viewports from the chamber's vendor, not custom glass; leak check after each window change; no electronics inside the gas boundary | II (review with the gas-handling task) |
-| Safety: light | 470 nm LED backlight and camera: no laser. OPT-4 (TRR) adds a Class 2 or 3R diode laser; OPT-5 (Raman) a Class 3B laser | enclose the TRR and Raman beams; laser safety review before OPT-4 or OPT-5 | I (OPT-1); II (OPT-4, OPT-5) |
-| Safety: robot | the camera and backlight sit on the sides where the robot does not reach; the robot loads from the front or top | keep the side arms out of the robot's load path (robotics task to confirm) | I |
-| Manufacture | no custom optics: catalogue lens, camera, backlight, filters; brackets from T-slot extrusion and plate | brackets are McMaster parts plus one plate each, drilled on a mill or laser-cut | I |
-| Assembly | camera and backlight slide on T-slot rails to set the working distance; a dowelled base sets the optical axis | assembly steps go to the assembly-instructions task once the reactor is chosen | I |
-| Test | the system tests itself: the backlight's level in empty parts of the frame tracks window fouling; a calibration step block in the stage checks the scale | log both each run; stop and clean when the window transmission drops below a set level | I |
-| Service | windows coat with carbon; KG3 and filters may need cleaning | purge flow on each window; removable window cover slides inside the viewport where the chamber allows; air bake-out between runs (growth task) | I |
-| Automation | USB3 camera on the control computer; software trigger per frame; edges computed in real time | runs on simulated frames on the runner before hardware arrives (instrument-control skill) | I |
-| Cost | $4,350 to $5,265 for the channel, of which $3,825 is fetched list prices (section 7) | optics on one vendor (Edmund), viewports from the vacuum vendor (Lesker), rail and cable from McMaster and DigiKey | I |
-| Environment | 24 V backlight supply and USB3 cable to the rack | route away from heater power; ferrites per DigiKey | I |
+| Safety: hot surfaces | The camera is rated 0 to 50 °C and the backlight 0 to 35 °C (Edmund pages). A viewport near an 800 °C stage intercepts up to about 2.7 W at 90 mm (analysis section 6). | Mount both on brackets off the chamber, not on the window flange, with KG3 heat glass in front of the lens. The model keeps lens, camera and backlight at least 15 mm (agent-proposed) from hot or vacuum parts. Round 3 found that the backlight check compared the backlight with its own 10 mm gap, so it could not fail; the limit now applies to all three, and the backlight sits at 20 mm. The 15 mm limit is a proxy; the simulation task should replace it with the temperature each part reaches. | I |
+| Safety: flammable gas (ethylene, H2) | The windows are part of the gas boundary, so a cracked window leaks flammable gas. | Use rated CF viewports (Lesker VPZL-275Q, C10), not custom glass. Leak check after each window change. No electronics inside the gas boundary. | II (review with the gas-handling task) |
+| Safety: light | The 470 nm LED backlight and camera involve no laser. OPT-4 (TRR) adds a Class 2 or 3R diode laser; OPT-5 (Raman) adds a Class 3B laser. | Enclose the TRR and Raman beams. Laser safety review before OPT-4 or OPT-5. | I (OPT-1); II (OPT-4, OPT-5) |
+| Safety: robot | The camera and backlight sit on the sides, where the robot does not reach; the robot loads from the front or top. | Keep the side arms out of the robot's load path (robotics task to confirm). | I |
+| Safety: electrical | The channel uses a 24 V supply (C4) and USB3, with no mains. | Route away from heater power and gas lines; add ferrites on the camera cable. | I |
+| In-situ: line of sight | CAD checks every forest's 0 to 6 mm band against the lens and the backlight, through the purge rings, windows and filters, on both reactors. The window and the two filters leave a telecentric image's scale alone but push the focus 2.9 mm away from the lens (2.5 mm through the tube wall); round 4 places the lens for it. Round 4 also put the filters' clear aperture in the view-volume check: 25 mm filters (21 mm aperture) clipped the field, so the design uses 50 mm filters (+$451). Heat shimmer in the gas, and the tube wall's curvature, are not modeled. | POC-IS-01 measures shimmer (criterion 1). | - |
+| In-situ: reference | The stage top, seen in the gaps between substrates, is the zero in every frame, so stage drift cancels: on simulated frames a 40 µm drift leaves at most 0.8 µm of error. A step block on the stage checks the scale. | Keep the gaps clear in the substrate-holder design (robotics and growth tasks). | - |
+| Manufacture | Three parts are custom: C7 filter tube for the two 50 mm filters (turned aluminum, or a catalog 50 mm holder on the rail); C9 lens mount and backlight bracket (milled 6061 plate; printed copies for fit checks only, never in a heated test); C11 purge rings (turned 316 stainless, because they sit in the gas boundary next to heat). Everything else is catalog. | Draw them with only the functional tolerances (ring bore concentric with the port; 40 mm lens clamp bore) once the reactor is chosen. | I |
+| Assembly | Each purge ring slides into its port along the port axis before the viewport goes on. The viewport bolts to its CF flange. Lens and camera slide along the rail, and the backlight drops onto its bracket. Nothing needs flipping. Fasteners are CF flange bolts (sizes assumed from the flange standard; none measured) and the rail's T-nuts. | Run the assembly replay (assembly-instructions skill) once the reactor is chosen; not done yet. | I |
+| Test | The system tests itself: the backlight level in empty parts of the frame tracks window fouling, and a step block on the stage checks the scale. Camera and backlight can be tested on the bench before the chamber exists (POC-IS-01 stage A). | Log both on every run; stop and clean when window transmission drops below a set level. | I |
+| Service | Windows coat with carbon (RISK-IS-01). A window comes out by venting and unbolting its viewport, with a new copper gasket (C13) each time. The filters lift out of C7 without opening the vacuum. Each purge ring comes out with its viewport. | Purge flow on each window; log transmission every run; clean or swap at a set loss; buy one spare viewport at build time. | I |
+| Automation | The USB3 camera connects to the control computer, with a software trigger per frame and edges computed in real time. | The code runs on simulated frames on the runner before the hardware arrives (instrument-control skill). | I |
+| Cost | $4,821 to $5,766 for the channel (section 7). No cost target is set yet. | Rob and Sterling set a target per subsystem from the MRI budget. | I |
+| Proof of concept | POC-IS-01 and POC-IS-02 are planned, with criteria set before any data. Only the dry run on simulated frames has run. | Run POC-IS-01 before the reactor's ports are fixed. | - |
+| Not checked | Temperatures of the backlight, camera and windows (standoff proxy only); heat shimmer and vibration; viewport bake and wall-temperature limits; tool access and the assembly replay; fastener sizes; robot paths near the side arms. | Hand to the simulation, assembly-instructions and robotics tasks. | - |
 
 ## 7. BOM and cost
 
-Rows are in [`bom.csv`](bom.csv) (this repo's DAL-LPBF format, checked with `bom_check.py`). Round 1
-covers OPT-1 in full (fetched list prices) and OPT-2, OPT-4 and OPT-5 as priced estimates marked
-`to-source`.
+The lines are in [`bom.csv`](bom.csv), one per part in DAL's LPBF columns, checked with
+`bom_check.py`; the summary is [`bom_summary.md`](bom_summary.md). The ids use `C` (in-situ
+characterization), the prefix the bom-and-sourcing skill assigns, and keep it when the lines are
+merged into the instrument's single `bom/bom.csv`.
 
-*(Round 1 totals are added once `bom.csv` passes its check.)*
+| Lines | USD |
+|---|---|
+| OPT-1 channel, C1 to C14 (qty > 0) | **4,821 to 5,766** |
+| of which list prices read on 2026-12-09 (C1 to C6, C10) | 4,276 |
+| of which estimates (machined parts, rail, purge, gaskets, cable) | 545 to 1,490 |
+| Options at qty 0, not in the total: C20 in-situ mass (OPT-2) | 12,000 to 45,000 (estimate) |
+| C21 time-resolved reflectivity (OPT-4) | 1,200 to 2,500 (estimate) |
+| C22 in-situ Raman (OPT-5) | 20,000 to 60,000 (estimate) |
+| C23 dew point sensor (belongs with the gas-handling task) | 1,500 to 4,000 (estimate) |
+
+- **Check:** no errors. The checker gives three kinds of warning, none of them a defect:
+  - `traces_to` names REQ-IS ids, which the checker flags until the shared register assigns REQ
+    numbers.
+  - Three links don't contain the part number: Edmund's URLs use a slug and an internal id, and
+    Lesker lists VPZL-275Q only as a row in a table.
+  - Lesker has only two lines. Vacuum hardware is a stated exception to DigiKey and McMaster.
+- **How prices were read (2026-12-09):**
+  - C1 and C2 came from Edmund's product pages.
+  - C3 to C6 and Lesker's C10 were read through the lab Pi browser after Edmund's site started
+    challenging the runner. C5 and C6 are the 50 mm filters that round 4's aperture check called for. C3's page confirmed the model's 106.7 x 106.7 x 19.1 mm housing, and
+    Lesker's drawing gave C10's 35.6 mm aperture and 3.2 mm window, now in the model.
+  - McMaster refused both the runner and the Pi (403), so C8 has no part number yet.
+  - DigiKey blocks both (bom-and-sourcing skill), so C14 waits too.
+- **Quotes:** none are needed for the OPT-1 channel, since every item has a public price and is under
+  $5,000. C20 and C22 will need itemized quotes (NSF 27-500 asks for them for major items) once a POC
+  or a question calls for them.
+- **Lead times:** C3's page showed "CONTACT US" instead of a stock count (estimated 2 to 8 weeks; the
+  4 x 4 in version, #73-837, was in stock at $900 but needs a bigger bracket). Nothing else in the
+  channel is over 8 weeks.
 
 ## 8. Requirements and risks proposed for the shared register
 
@@ -273,9 +365,20 @@ Agent-proposed numbers for Rob and Sterling to set; to move into `requirements/r
 5. Would you trade some of the reactor's temperature uniformity for a viewing slot, if the growth
    reactor turns out hot-wall?
 6. Is there a TGA or a hang-down microbalance at BYU that POC-IS-02 could borrow?
+7. Does your current CVD setup have, or could it take, a side window level with the substrate? If so,
+   stage B of POC-IS-01 can run there before the instrument's reactor exists.
+
+**For Sterling:**
+
+1. McMaster refused the runner and the lab Pi, so C8 (20 mm T-slot rail) has no part number; could
+   you pick it, and C14 (DigiKey cable), by hand?
+2. The 15 mm standoff for the lens, camera and backlight is a proxy. Should the simulation task replace
+   it with part temperatures before design freeze?
+3. The DoF figure (±2.1 mm) is quoted at f/10, the resolution figures at f/6 (NA 0.041). POC-IS-01
+   holds f/8. Is that a fair compromise, or should the test sweep the aperture?
 
 **For the sibling tasks (via issue 9):** the growth reactor (side and top windows, purge, a top port for
-a balance or probe); gas handling (a dew point sensor in the feed; window purge flows); mechanical
+a balance or probe); gas handling (a dew point sensor in the feed, C23; window purge flows, C12); mechanical
 testing (OPT-3 and the side camera watching the probe); robotics (the side arms out of the load path);
 control (camera driver, one time base); simulation (the slot's effect on temperature uniformity; the
 stage's emissivity change as the forest grows).

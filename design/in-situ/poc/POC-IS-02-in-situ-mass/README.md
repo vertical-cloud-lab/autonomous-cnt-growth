@@ -9,7 +9,7 @@
 
 ## Decision this de-risks
 
-Whether the instrument carries an in-situ mass channel (OPT-2), which is what turns height into
+Whether the instrument carries an in-situ mass channel (OPT-2). Mass and height together give the
 density (porosity) during growth. It is the most expensive in-situ choice to reverse because it sets
 the reactor's layout: a hanging substrate cannot be heated by contact with a stage, so it needs
 radiant heating (infrared lamps, as in the rapid-thermal reactor of Abdulhafez and Bedewy 2020) or a short hot-wall zone around it, a
@@ -68,7 +68,7 @@ Repeats: 3. Held constant: chip size, catalyst batch, flows, temperature program
 
 ## Safety
 
-| Hazard (BYU checklist category) | Consequence | Probability (A–E) | BYU level (I/II/III) | Control |
+| Hazard (BYU checklist category) | Consequence | Probability (A to E) | BYU level (I/II/III) | Control |
 |---|---|---|---|---|
 | Flammable gas (ethylene, hydrogen) in an instrument not built for it | fire or explosion | D | III | only with the facility manager's approval and SOP; diluted mixes; exhaust vented; leak check |
 | Hot furnace (to 800 °C) | burns | C | II | the TGA's own enclosure and interlocks |

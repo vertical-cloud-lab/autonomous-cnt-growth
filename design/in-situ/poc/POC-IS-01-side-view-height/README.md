@@ -52,7 +52,7 @@ the reactor, so the choice is expensive to reverse once the reactor is ordered.
   growth test waits for the instrument's reactor.
 - **Parts to get:** [`../../bom.csv`](../../bom.csv) lines C1 to C9 (lens, camera, backlight and
   supply, filters, KG3, filter adapters, rail and mounts). All are reused in the instrument.
-- **Estimated cost and time:** $3.2k to $3.6k for lines C1 to C9 (list prices plus estimates; the viewports, C10, come only if the test enclosure needs them); 2 days of setup,
+- **Estimated cost and time:** $3.7k to $4.1k for lines C1 to C9 (list prices plus estimates; the viewports, C10, come only if the test enclosure needs them); 2 days of setup,
   1 day for stage A, 3 growth runs for stage B, 1 day of analysis.
 
 ## Method
@@ -72,7 +72,7 @@ camera position (locked on the rail).
 
 ## Safety
 
-| Hazard (BYU checklist category) | Consequence | Probability (A–E) | BYU level (I/II/III) | Control |
+| Hazard (BYU checklist category) | Consequence | Probability (A to E) | BYU level (I/II/III) | Control |
 |---|---|---|---|---|
 | Hot surfaces (heater at 800 °C; windows and flanges warm) | burns | C | II | enclosure; thermocouple interlock on the heater supply; signage; gloves; optics mounted off the enclosure (standoff checked in CAD) |
 | Flammable gas, stage B only (ethylene, hydrogen) | fire or explosion | D | III | only in a reactor that already has an approved SOP and interlocks; the camera parts stay outside the gas boundary; leak check after mounting any window |
@@ -96,7 +96,7 @@ not yet approved; to be recorded here with the name, date and link.
 4.5678 mm), forest-top roughness of 3 µm, 1 µm of shimmer and 1 µm of vibration, and measures them:
 rms error 0.6 to 1.1 µm; a 40 µm stage drift cancels against the stage top in the gaps; with 8 µm
 of shimmer the error rises to 2.7 to 4.5 µm and the test fails, as it should. The shimmer and
-roughness are assumptions, which is what this POC measures.
+roughness are assumptions; this POC measures them.
 
 ## Results (after running)
 
