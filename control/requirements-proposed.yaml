@@ -1,0 +1,150 @@
+# control/requirements-proposed.yaml: requirements the autonomy, control and data layer proposes
+# (issue 24, task 8 of the issue 9 kickoff). Same fields as requirements/requirements.yaml on PR 15's
+# branch (claude/issue-11-20261209-0703), which this branch does not touch. The 8xx block keeps
+# parallel branches from colliding; move these entries into requirements/requirements.yaml once
+# PR 15 lands, and the risks in control/risks-proposed.csv into requirements/risks.csv.
+#
+# Every number below is agent-proposed. Rob and Sterling set the numbers; BYU EHS decides the
+# safety ones (REQ-801, REQ-802, REQ-805). None traces to a science question yet, because no
+# question is accepted; each carries an enabling reason instead (requirements-and-risks skill).
+# They refine REQ-101 to REQ-107 (PR 15) for this layer; the link is given in `source`.
+
+- id: REQ-801
+  statement: >-
+    Power the flammable-gas shutoff valves and the heater contactors only through a hard-wired,
+    latching safety relay whose trip inputs are the E-stop, the exhaust-flow switch, the gas
+    detector's alarm relay and an independent over-temperature relay with its own thermocouple.
+    Software can open the chain but never close it; re-arming takes a person pressing reset. Two
+    switching elements in series per hazard, each with feedback to the relay (external device
+    monitoring). The end-cap switch is a non-latching permissive in series with the outputs.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: control
+  source: >-
+    instrument-control skill, section 1 (DAL's fast-track machine, PR 294 and PR 312: one contactor
+    was not enough, a welded relay went unnoticed); design/autonomy.md section 5. EHS reviews it.
+  standard: "ISO 13849-1 and ISO/TR 24119 (cited by name); NFPA 79 for the wiring, to be confirmed by BYU's electrician"
+  verification: test
+  verified_by: "python -m cntctl interlocks (2048 input combinations, every output switches, single faults); wiring test and daily proof test at commissioning (POC-A04)"
+  result: null
+  result_note: "The logic check passes on simulated logic (2026-12-09); nothing is wired."
+  evidence: null
+
+- id: REQ-802
+  statement: >-
+    The I/O node drops heater enable, closes the flammable valves and opens the inert purge within
+    5 s of the supervisor's last heartbeat, with no software running on the supervisor.
+  pass_fail: false
+  traces_to: []
+  enabling: safety
+  subsystem: control
+  source: >-
+    DAL fast-track control: supervisor fault after 2 s, the node's own watchdog after 5 s
+    (instrument-control skill, section 1, rule 4). The 5 s is agent-proposed.
+  standard: null
+  verification: test
+  verified_by: "test_faults.py::test_fault[WATCHDOG] (simulated); bench test POC-A04"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-803
+  statement: >-
+    Check every recipe against the operating envelope (control/envelope.yaml) before it runs and
+    every setpoint as it is sent; refuse anything outside it, never clip. Change the envelope only
+    by a reviewed pull request with a named approver and a DEC row; record its SHA-256 in every run.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: control
+  source: "instrument-control skill, section 2; refines REQ-104 (approved envelope) of PR 15"
+  standard: null
+  verification: test
+  verified_by: "test_envelope.py (24 planted violations, each caught by its named rule); review of each envelope change"
+  result: null
+  result_note: "Passes on the simulated instrument (80 tests, 2026-12-09). Every envelope limit is a placeholder."
+  evidence: null
+
+- id: REQ-804
+  statement: >-
+    No tool an agent can reach may edit the envelope, arm or reset the safety chain, acknowledge a
+    fault, clear or set HOLD, or write to a device directly; agent accounts have no access to device
+    ports. Faults are acknowledged only by a named person.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: autonomy
+  source: "design/autonomy.md sections 4 and 7; byu-vcl's gated workflows (people approve, agents prepare)"
+  standard: null
+  verification: test
+  verified_by: "test_tools.py (forbidden names absent, agent acknowledgement refused); account audit at commissioning"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-805
+  statement: >-
+    Until BYU EHS approves unattended operation in writing, refuse any recipe that heats or flows
+    flammable gas unless it names a person who is present at the instrument.
+  pass_fail: true
+  traces_to: []
+  enabling: regulatory
+  subsystem: operations
+  source: "instrument-control skill, section 9 (never start heat or gas remotely without a person present)"
+  standard: null
+  verification: test
+  verified_by: "test_envelope.py::test_attended_rule"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-806
+  statement: >-
+    Accept commands that act on a growing forest only within the ranges the running recipe
+    declares as adjustable, only when issued within 10 s of the measurement that prompted them, and
+    log each with its reason, its latency and whether it was accepted.
+  pass_fail: false
+  traces_to: []
+  enabling: operation
+  subsystem: autonomy
+  source: "refines REQ-104 of PR 15 (10 s, agent-proposed); set the 10 s from the growth and termination time scales"
+  standard: null
+  verification: test
+  verified_by: "test_end_to_end.py::test_steering_ends_growth_when_it_stops and the steer-* envelope rules in test_envelope.py"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-807
+  statement: >-
+    Run every recipe in control/recipes/ and every fault code against the simulated instrument on
+    every pull request that touches control/, and block the merge on a failure.
+  pass_fail: true
+  traces_to: []
+  enabling: operation
+  subsystem: control
+  source: "instrument-control skill, section 5, rule 2 (CI runs the simulated instrument on every pull request)"
+  standard: null
+  verification: test
+  verified_by: "control/ci/control-tests.yml, once a person copies it into .github/workflows/ (the bot cannot)"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-808
+  statement: >-
+    One supervisor process owns the hardware. A recipe submitted while another runs is queued or
+    refused, never interleaved, and every session's commands carry its origin (recipe, agent,
+    person) in the run record.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: control
+  source: "design/autonomy.md section 4; byu-vcl's cubxl_run.py (one runner holds the instrument)"
+  standard: null
+  verification: test
+  verified_by: "planned: a daemon test with two concurrent submissions"
+  result: null
+  result_note: null
+  evidence: null

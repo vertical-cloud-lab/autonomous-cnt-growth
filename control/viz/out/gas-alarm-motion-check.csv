@@ -1,0 +1,2 @@
+move,t_start_s,t_end_s,min_clearance_mm,part,obstacle,at_t_s,threshold_mm,result
+magazine-in -> furnace-boat,0.0,27.0,2.5,fork,magazine-in,1.6,1.5,pass

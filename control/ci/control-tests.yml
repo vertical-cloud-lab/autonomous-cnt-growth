@@ -1,0 +1,27 @@
+# Ready to copy to .github/workflows/control-tests.yml (the @claude GitHub App cannot write workflow
+# files, so a person adds it). Runs the control skeleton's tests on every pull request that touches
+# control/, as the instrument-control skill asks ("CI runs it on every pull request").
+name: control-tests
+on:
+  pull_request:
+    paths: ["control/**"]
+  push:
+    branches: [main]
+    paths: ["control/**"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: control
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[test]"
+      - run: python -m pytest -q
+      - run: python -m cntctl interlocks
+      - run: python -m cntctl run recipes/baseline-grow-and-indent.yaml --sim --attended-by person:ci --runs /tmp/runs
