@@ -1,0 +1,5 @@
+# Versions the tests passed with on 2026-12-09 (GitHub runner, Python 3.14.4). Provenance, not pins.
+PyYAML==6.0.4
+jsonschema==4.26.0
+event-model==1.24.0
+pytest==9.2.0

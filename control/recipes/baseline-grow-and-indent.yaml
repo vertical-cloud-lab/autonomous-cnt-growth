@@ -1,0 +1,56 @@
+# One recipe end to end: load a catalyst substrate, purge, heat, reduce the catalyst, grow a forest
+# with in-situ height, cool and purge out, weigh it, indent it, store it.
+# Placeholder numbers in the range the literature uses for ethylene-fed forests on Fe/Al2O3; the
+# growth task sets the real ones. Format: data-format.md section 3; checked by `cntctl check`.
+recipe_format: cntctl-recipe/0.1
+name: baseline-grow-and-indent
+author: person:sterling-baird      # or agent:<name>; outside users: user:<id>
+hypothesis: >-
+  Baseline: a forest grown at 750 C with 100 sccm ethylene for 15 min reaches 150 to 300 um and
+  indents with a measurable flat-punch stiffness.
+expected:
+  height_um: [150, 300]
+sample:
+  substrate_id: SUB-0001
+  catalyst: "Si/SiO2 + 10 nm Al2O3 + 1 nm Fe (placeholder library entry)"
+  from_station: magazine-in
+  to_station: magazine-out
+steps:
+  - kind: load
+    from: magazine-in
+    to: furnace-boat
+  - kind: purge
+    gases: {ar_sccm: 1000, h2_sccm: 0, c2h4_sccm: 0}
+    until: {tube_volumes: 6}
+  - kind: heat
+    setpoint_C: 750
+    ramp_C_per_min: 20
+    gases: {ar_sccm: 500, h2_sccm: 0, c2h4_sccm: 0}
+    until: {within_C: 3, for_s: 60}
+  - kind: reduce
+    duration_min: 5
+    gases: {ar_sccm: 400, h2_sccm: 200, c2h4_sccm: 0}
+  - kind: grow
+    duration_min: 15
+    gases: {ar_sccm: 400, h2_sccm: 200, c2h4_sccm: 100}
+    adjustable: {c2h4_sccm: [50, 150], end_step_early: true}
+    record: {height_every_s: 1}
+  - kind: cool
+    setpoint_C: 25
+    gases: {ar_sccm: 1000, h2_sccm: 0, c2h4_sccm: 0}
+    until: {below_C: 50, tube_volumes: 6}     # 10 C under the robot-pick limit: readings carry noise
+  - kind: unload
+    from: furnace-boat
+    to: balance
+  - kind: weigh
+  - kind: transfer
+    from: balance
+    to: indenter
+  - kind: indent
+    tip: flat-punch-100um
+    max_depth_um: 50
+    rate_um_per_s: 1
+    sites: 3
+  - kind: store
+    from: indenter
+    to: magazine-out

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cntctl"
+version = "0.1.0"
+description = "Control, autonomy and data layer of the autonomous CNT forest growth instrument (skeleton; simulated devices only)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT (proposed; REQ-107, to be set with BYU)"}
+dependencies = ["PyYAML>=6", "jsonschema>=4.18"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "event-model>=1.20"]
+
+[project.scripts]
+cntctl = "cntctl.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["cntctl*"]
+
+[tool.setuptools.package-data]
+"cntctl.schema" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
