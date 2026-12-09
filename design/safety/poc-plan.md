@@ -125,8 +125,9 @@ input.
 the reactor exhaust is needed for every run (or only at commissioning).
 
 **Hypothesis.** In a 47 mm ID, 1.2 m tube (2.38 L with the lines), O2 at the exhaust falls below
-1 % after about 6.8 volume changes. That is 4.56 ideal changes times a mixing factor of 1.5, which
-takes 10.9 min at 1 slpm argon (`safety_calcs.py`).
+1 % after about 4.6 volume changes. That is ln(20.9/1) = 3.04 ideal changes times a mixing factor of
+1.5, which takes 10.9 min at 1 slpm argon (`safety_calcs.py`). REQ-905's 5 volumes (11.9 min) adds a
+small margin.
 
 | Criterion | Limit | Source |
 |---|---|---|
