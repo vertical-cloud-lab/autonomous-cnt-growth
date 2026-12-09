@@ -3,11 +3,10 @@
 An autonomous instrument for growing carbon nanotube (CNT) forests, with in-situ characterization and
 mechanical testing built in, and the proposal to fund it. Rob Davis (BYU Physics) leads as PI; Sterling
 Baird (BYU ME) helps with the technical work. The likely vehicle is an NSF Major Research
-Instrumentation (MRI) proposal. Sterling recalled the window as January 4 to January 29, 2027, and
-NSF's MRI solicitation [NSF 27-500](https://www.nsf.gov/funding/opportunities/mri-major-research-instrumentation-program/nsf27-500/solicitation)
-(read 2026-12-09) gives the same window, closing at 5 p.m. in the submitting organization's local
-time. It no longer limits proposals per organization, so a BYU internal round may not apply; confirm
-BYU's own deadlines with Sterling before relying on any date.
+Instrumentation (MRI) proposal. Sterling recalled the window as opening January 4 and closing January
+29, 2027, which matches NSF's own first window under [NSF 27-500](https://www.nsf.gov/funding/opportunities/mri-major-research-instrumentation-program/nsf27-500/solicitation)
+(due 5 p.m. local time; no limit on proposals per organization, so no BYU internal round). BYU's
+internal Kuali routing deadline comes earlier; see the debrief's [`actions.md`](meetings/2026-12-08-davis-jensen-debrief/actions.md).
 
 Start from [`meetings/2026-12-08-davis-jensen-debrief/corrected.md`](meetings/2026-12-08-davis-jensen-debrief/corrected.md):
 it is the founding discussion, with every uncertain word flagged.

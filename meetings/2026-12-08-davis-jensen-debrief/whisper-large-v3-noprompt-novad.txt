@@ -1,0 +1,99 @@
+[00:00.00] We just got off an impromptu meeting with Rob Davis and Brian Jensen.
+[00:06.82] Rob brought up that he was at AVS, the American Vacuum Society, meeting recently looking at
+[00:16.18] autonomous ALD, something like the AM Native Integration.
+[00:22.58] And just talking about how he was really impressed with it, and then he watched the MRS talk
+[00:28.76] I gave on the recording of that, just barely two,
+[00:32.40] and it seems like generative prototyping, custom design,
+[00:35.46] one of the main things he brought up was just
+[00:37.70] how commercial systems can't meet the needs
+[00:44.72] of some of the in-situ characterization
+[00:47.56] and like automation and other things
+[00:48.88] that they can be interested in doing.
+[00:52.54] He talks about he's been doing more computation,
+[00:54.96] especially just with some more accessibility
+[00:57.62] possibility of using HPC to write as much code or learn Slurm scripts and so on.
+[01:09.72] Yeah, we talked about what the system might do or what it might look like.
+[01:17.96] We talked about doing mechanical tests.
+[01:24.02] We also talked about, like, maybe, oh, oops, what was I saying?
+[01:40.88] Oh, yeah, so mechanical tests, Brian threw out the idea of nano indentation.
+[01:46.50] I brought up whether or not we need a custom shape.
+[01:49.24] maybe thinking like would we have this sort of a square instead of like what we
+[01:55.16] do different you know like we've got Vickers hardness but it's like different
+[01:59.86] indentation profiles to maybe get it properties of it I'm just kind of
+[02:06.06] thinking like you're seeing the forest if you will overgrowing it also brought
+[02:14.86] brought up, I think Rob brought up oscillatory measurements of something cyclic. We talked
+[02:24.76] about doing three-point bend tests. Rob brought up that if we grew on a really thin stainless
+[02:32.04] steel foil or something like that, that we might be able to do those three-point bend
+[02:36.30] tests separate out the the response due to the carbon nanotubes for in-situ
+[02:53.68] characterization we talked about optical I'm sure there's some kind of like
+[02:58.82] laser-based measurements we can do I kind of wonder what like what the
+[03:06.14] interesting in situ characterization would look like especially in terms of some of the questions
+[03:12.30] that rob was was talking about i i he was talking about you know of course adjusting you know
+[03:17.82] ethylene and other gas ratios he talked about you know thickness of the uh deposition i probably
+[03:27.76] mentioned like substrate type and um looking like apparently they're really interested in
+[03:35.42] Parensity is one of the things we measure that we could get loosely by weight.
+[03:43.86] Positive weight.
+[03:45.30] And it sounds like for the mechanical tests, it might be tough for uninfiltrated,
+[03:55.64] but in doing infiltrated specimens that we could maybe get a little bit more of that testing.
+[04:02.34] lasting um resolve that sometimes a bit better uh but yeah some like questions that rob brought up
+[04:14.32] i think this is one where you probably want to fight with him like what are the interesting
+[04:17.84] scientific questions that can only be answered by this like that need to be answered and can
+[04:27.00] only be answered by this custom piece of equipment that's being posed and be good to get a sense of
+[04:34.54] what the cost is i mentioned that i would do and i just go a bit wild on exploring this
+[04:46.18] and more or less following a very similar protocol procedure to what
+[04:51.24] what i did for the laser powder bed fusion system just what that might look like
+[04:54.58] having specific parts doing bill of materials costing lead times all of that
+[05:01.58] they're what would be required to build the system there's one where it'd be
+[05:07.40] nice if somebody else could kind of take on the interactions with vendors and
+[05:12.36] getting specifications getting 3d dimension like measurements for things
+[05:19.70] as needed. Let's see what else. Rob would be leading as PI. I'm gonna try to help
+[05:31.84] as much as I can with kind of the technical work on things. It's due, I
+[05:40.46] think it opens January 4th, I'm saying, and then due January 29th. So I could
+[05:45.48] also maybe get the quality record started there. We talked a little bit about like order automation
+[05:51.80] and I think probably we'll just end up doing whatever kind of autofill like some of these
+[05:57.92] orders but there very well will likely be hundreds of individual pieces being ordered so maybe kind
+[06:05.24] of want to consolidate to I mean we're kind of doing this anyway to consolidate to DigiKey and
+[06:11.10] mcmaster and somebody's more you know try to minimize the number of distinct vendors that
+[06:16.04] we're we're purchasing from um yeah uh rob is going to reach out to don don fataba um i mentioned
+[06:28.08] that you know don was the one who invited me to give that talk last week uh and then
+[06:38.92] yeah i'm sure there's some other folks
+[06:44.08] benji benji might be interested at least in kind of being aware of it
+[06:47.72] i think brian's going to at some point probably watch the the video that i that i shared the link
+[06:52.74] to that might be nearing it i i did have the idea it would be kind of cool to use also run some
+[07:06.06] some simulations related to the carbon nanotube growth,
+[07:09.14] like whether it's quite fits into molecular dynamics or not,
+[07:13.08] but that's something that I think would be cool to explore.
+[07:18.62] And I didn't go back to like, what are the right,
+[07:23.18] what are the questions?
+[07:25.82] Is there some, yeah,
+[07:30.00] that's probably going to be the trickier part for me to weigh in.
+[07:33.74] and so maybe some more conversations with reading around that.
+[07:36.46] I think the scientific questions.
+[07:46.16] Yeah, I was just wanting to run a lot of exploring what simulations we could run,
+[07:52.22] also making sure that the system design is iterative
+[07:54.88] and can kind of go through and check itself on all sorts of the processing
+[08:03.02] seeing an assembly we'll need to do probably quite a bit of work looking at it actually yeah this is
+[08:12.20] i wonder to what extent we'll need to go through some of these companies to ask them like okay
+[08:19.40] what do you sell and what could you do and how much would it cost and what are the capabilities
+[08:26.30] and what's the lead time and you know do they have any precedent of doing this kind of thing
+[08:31.00] And so maybe also really leaning into this AI-native aspect of it,
+[08:35.76] like robotically integrated AI-native,
+[08:39.54] which to me is kind of a thing.
+[08:42.12] AI-native is more or less just, yeah,
+[08:51.44] give Cloud SSA access over tail scale
+[08:56.58] scale, and let it run wild with some
+[09:01.70] on the bottom side.
+[09:03.48] But I think this could be a really cool showcase and demo
+[09:05.62] of this autonomous prototyping.
+[09:09.38] I think we could also get into autonomous assembly for this
+[09:13.06] as well.
+[09:13.82] We would definitely be adding things like Universal Robots
+[09:19.12] Arm to it, I think, for this order.
+[09:23.02] order, frankly, a UR-10E, I don't just want a mobile base for it, too, so honestly, like,
+[09:33.82] if we could just swing it, putting in the Amir 250 with the UR-10E, or 12E, I guess
+[09:40.00] that's what they call it now, that would be really good, and I think, I'm not as familiar
+[09:50.38] with MRIs, maybe it'd be good for me to ask for some examples, cross-worth a little bit.
+[09:57.70] I'm sure Taylor would be able to send an example or two for things like that.
+[10:05.64] Going to need a lot of cringe filtering on the intros.
+[10:13.00] Yeah, those are some of my ideas and just kind of a summary of the discussion.
+[10:20.38] Thank you.

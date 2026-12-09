@@ -1,0 +1,303 @@
+{
+ "meta": {
+  "model": "large-v3",
+  "compute_type": "int8",
+  "cpu_threads": 2,
+  "clip": [
+   530.0,
+   550.0
+  ],
+  "audio_seconds": 20.0,
+  "load_seconds": 9.5,
+  "wall_seconds": 34.9,
+  "realtime_factor": 1.743,
+  "params": {
+   "language": "en",
+   "beam_size": 5,
+   "condition_on_previous_text": false,
+   "word_timestamps": true,
+   "initial_prompt": null,
+   "vad_filter": false
+  },
+  "versions": {
+   "faster-whisper": "1.2.1",
+   "ctranslate2": "4.9.2",
+   "numpy": "2.5.5",
+   "python": "3.14.4"
+  },
+  "language": "en",
+  "duration_after_vad": 20.0
+ },
+ "segments": [
+  {
+   "id": 1,
+   "start": 530.0,
+   "end": 539.12,
+   "text": "Let's give Cloud SSA access over tail scale and let it run wild.",
+   "avg_logprob": -0.4934,
+   "no_speech_prob": 0.3681,
+   "compression_ratio": 1.258,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 530.0,
+     "end": 530.72,
+     "word": " Let's",
+     "probability": 0.4416
+    },
+    {
+     "start": 530.72,
+     "end": 532.08,
+     "word": " give",
+     "probability": 0.9097
+    },
+    {
+     "start": 532.08,
+     "end": 532.34,
+     "word": " Cloud",
+     "probability": 0.829
+    },
+    {
+     "start": 532.34,
+     "end": 532.74,
+     "word": " SSA",
+     "probability": 0.8064
+    },
+    {
+     "start": 532.74,
+     "end": 533.08,
+     "word": " access",
+     "probability": 0.1586
+    },
+    {
+     "start": 533.08,
+     "end": 534.58,
+     "word": " over",
+     "probability": 0.4621
+    },
+    {
+     "start": 534.58,
+     "end": 536.34,
+     "word": " tail",
+     "probability": 0.3225
+    },
+    {
+     "start": 536.34,
+     "end": 536.56,
+     "word": " scale",
+     "probability": 0.5819
+    },
+    {
+     "start": 536.56,
+     "end": 537.04,
+     "word": " and",
+     "probability": 0.5221
+    },
+    {
+     "start": 537.04,
+     "end": 537.82,
+     "word": " let",
+     "probability": 0.9862
+    },
+    {
+     "start": 537.82,
+     "end": 537.92,
+     "word": " it",
+     "probability": 0.7107
+    },
+    {
+     "start": 537.92,
+     "end": 538.14,
+     "word": " run",
+     "probability": 0.9893
+    },
+    {
+     "start": 538.14,
+     "end": 539.12,
+     "word": " wild.",
+     "probability": 0.9699
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 539.26,
+   "end": 541.14,
+   "text": "Some .",
+   "avg_logprob": -0.4934,
+   "no_speech_prob": 0.3681,
+   "compression_ratio": 1.258,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 539.26,
+     "end": 539.66,
+     "word": " Some",
+     "probability": 0.2223
+    },
+    {
+     "start": 539.66,
+     "end": 541.14,
+     "word": " .",
+     "probability": 0.091
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 543.04,
+   "end": 545.6,
+   "text": "But I think this could be a really cool showcase and demo",
+   "avg_logprob": -0.4934,
+   "no_speech_prob": 0.3681,
+   "compression_ratio": 1.258,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 543.04,
+     "end": 543.56,
+     "word": " But",
+     "probability": 0.9652
+    },
+    {
+     "start": 543.56,
+     "end": 543.74,
+     "word": " I",
+     "probability": 0.9928
+    },
+    {
+     "start": 543.74,
+     "end": 543.92,
+     "word": " think",
+     "probability": 0.9991
+    },
+    {
+     "start": 543.92,
+     "end": 544.06,
+     "word": " this",
+     "probability": 0.9982
+    },
+    {
+     "start": 544.06,
+     "end": 544.16,
+     "word": " could",
+     "probability": 0.9941
+    },
+    {
+     "start": 544.16,
+     "end": 544.26,
+     "word": " be",
+     "probability": 0.998
+    },
+    {
+     "start": 544.26,
+     "end": 544.28,
+     "word": " a",
+     "probability": 0.6405
+    },
+    {
+     "start": 544.28,
+     "end": 544.42,
+     "word": " really",
+     "probability": 0.999
+    },
+    {
+     "start": 544.42,
+     "end": 544.64,
+     "word": " cool",
+     "probability": 0.9988
+    },
+    {
+     "start": 544.64,
+     "end": 545.1,
+     "word": " showcase",
+     "probability": 0.9959
+    },
+    {
+     "start": 545.1,
+     "end": 545.42,
+     "word": " and",
+     "probability": 0.9722
+    },
+    {
+     "start": 545.42,
+     "end": 545.6,
+     "word": " demo",
+     "probability": 0.9873
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 545.6,
+   "end": 549.3,
+   "text": "of this autonomous prototyping.",
+   "avg_logprob": -0.4934,
+   "no_speech_prob": 0.3681,
+   "compression_ratio": 1.258,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 545.6,
+     "end": 545.86,
+     "word": " of",
+     "probability": 0.9254
+    },
+    {
+     "start": 545.86,
+     "end": 546.06,
+     "word": " this",
+     "probability": 0.9278
+    },
+    {
+     "start": 546.06,
+     "end": 546.72,
+     "word": " autonomous",
+     "probability": 0.8574
+    },
+    {
+     "start": 546.72,
+     "end": 549.3,
+     "word": " prototyping.",
+     "probability": 0.7662
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 549.3,
+   "end": 549.88,
+   "text": "I think we could.",
+   "avg_logprob": -0.3511,
+   "no_speech_prob": 0.304,
+   "compression_ratio": 0.68,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 549.3,
+     "end": 549.44,
+     "word": " I",
+     "probability": 0.8238
+    },
+    {
+     "start": 549.44,
+     "end": 549.56,
+     "word": " think",
+     "probability": 0.989
+    },
+    {
+     "start": 549.56,
+     "end": 549.74,
+     "word": " we",
+     "probability": 0.9111
+    },
+    {
+     "start": 549.74,
+     "end": 549.88,
+     "word": " could.",
+     "probability": 0.9729
+    }
+   ]
+  }
+ ]
+}

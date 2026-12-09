@@ -1,0 +1,351 @@
+{
+ "meta": {
+  "model": "large-v3",
+  "compute_type": "int8",
+  "cpu_threads": 2,
+  "clip": [
+   335.0,
+   355.0
+  ],
+  "audio_seconds": 20.0,
+  "load_seconds": 9.6,
+  "wall_seconds": 27.5,
+  "realtime_factor": 1.376,
+  "params": {
+   "language": "en",
+   "beam_size": 5,
+   "condition_on_previous_text": false,
+   "word_timestamps": true,
+   "initial_prompt": null,
+   "vad_filter": false
+  },
+  "versions": {
+   "faster-whisper": "1.2.1",
+   "ctranslate2": "4.9.2",
+   "numpy": "2.5.5",
+   "python": "3.14.4"
+  },
+  "language": "en",
+  "duration_after_vad": 20.0
+ },
+ "segments": [
+  {
+   "id": 1,
+   "start": 335.0,
+   "end": 342.08,
+   "text": "On things, I think it opens January 4th, I'm saying,",
+   "avg_logprob": -0.229,
+   "no_speech_prob": 0.1586,
+   "compression_ratio": 1.389,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 335.0,
+     "end": 335.1,
+     "word": " On",
+     "probability": 0.4918
+    },
+    {
+     "start": 335.1,
+     "end": 335.4,
+     "word": " things,",
+     "probability": 0.8253
+    },
+    {
+     "start": 335.58,
+     "end": 336.94,
+     "word": " I",
+     "probability": 0.4482
+    },
+    {
+     "start": 336.94,
+     "end": 340.52,
+     "word": " think",
+     "probability": 0.9976
+    },
+    {
+     "start": 340.52,
+     "end": 340.6,
+     "word": " it",
+     "probability": 0.9863
+    },
+    {
+     "start": 340.6,
+     "end": 340.84,
+     "word": " opens",
+     "probability": 0.9885
+    },
+    {
+     "start": 340.84,
+     "end": 341.1,
+     "word": " January",
+     "probability": 0.9916
+    },
+    {
+     "start": 341.1,
+     "end": 341.7,
+     "word": " 4th,",
+     "probability": 0.8921
+    },
+    {
+     "start": 341.7,
+     "end": 341.92,
+     "word": " I'm",
+     "probability": 0.8546
+    },
+    {
+     "start": 341.92,
+     "end": 342.08,
+     "word": " saying,",
+     "probability": 0.9895
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 342.22,
+   "end": 344.0,
+   "text": "and then due January 29th.",
+   "avg_logprob": -0.229,
+   "no_speech_prob": 0.1586,
+   "compression_ratio": 1.389,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 342.22,
+     "end": 342.34,
+     "word": " and",
+     "probability": 0.9942
+    },
+    {
+     "start": 342.34,
+     "end": 342.46,
+     "word": " then",
+     "probability": 0.9941
+    },
+    {
+     "start": 342.46,
+     "end": 342.72,
+     "word": " due",
+     "probability": 0.7377
+    },
+    {
+     "start": 342.72,
+     "end": 343.1,
+     "word": " January",
+     "probability": 0.9981
+    },
+    {
+     "start": 343.1,
+     "end": 344.0,
+     "word": " 29th.",
+     "probability": 0.9964
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 344.84,
+   "end": 347.94,
+   "text": "So I could also maybe get the quality record started there.",
+   "avg_logprob": -0.229,
+   "no_speech_prob": 0.1586,
+   "compression_ratio": 1.389,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 344.84,
+     "end": 345.32,
+     "word": " So",
+     "probability": 0.9127
+    },
+    {
+     "start": 345.32,
+     "end": 345.4,
+     "word": " I",
+     "probability": 0.9481
+    },
+    {
+     "start": 345.4,
+     "end": 345.48,
+     "word": " could",
+     "probability": 0.988
+    },
+    {
+     "start": 345.48,
+     "end": 345.7,
+     "word": " also",
+     "probability": 0.9952
+    },
+    {
+     "start": 345.7,
+     "end": 346.38,
+     "word": " maybe",
+     "probability": 0.9295
+    },
+    {
+     "start": 346.38,
+     "end": 346.52,
+     "word": " get",
+     "probability": 0.9959
+    },
+    {
+     "start": 346.52,
+     "end": 346.66,
+     "word": " the",
+     "probability": 0.9938
+    },
+    {
+     "start": 346.66,
+     "end": 346.86,
+     "word": " quality",
+     "probability": 0.9501
+    },
+    {
+     "start": 346.86,
+     "end": 347.24,
+     "word": " record",
+     "probability": 0.65
+    },
+    {
+     "start": 347.24,
+     "end": 347.58,
+     "word": " started",
+     "probability": 0.9979
+    },
+    {
+     "start": 347.58,
+     "end": 347.94,
+     "word": " there.",
+     "probability": 0.9954
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 349.68,
+   "end": 351.82,
+   "text": "We talked a little bit about order automation,",
+   "avg_logprob": -0.229,
+   "no_speech_prob": 0.1586,
+   "compression_ratio": 1.389,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 349.68,
+     "end": 350.16,
+     "word": " We",
+     "probability": 0.9941
+    },
+    {
+     "start": 350.16,
+     "end": 350.36,
+     "word": " talked",
+     "probability": 0.9962
+    },
+    {
+     "start": 350.36,
+     "end": 350.46,
+     "word": " a",
+     "probability": 0.9924
+    },
+    {
+     "start": 350.46,
+     "end": 350.58,
+     "word": " little",
+     "probability": 0.9996
+    },
+    {
+     "start": 350.58,
+     "end": 350.7,
+     "word": " bit",
+     "probability": 0.9978
+    },
+    {
+     "start": 350.7,
+     "end": 350.94,
+     "word": " about",
+     "probability": 0.9978
+    },
+    {
+     "start": 350.94,
+     "end": 351.38,
+     "word": " order",
+     "probability": 0.7139
+    },
+    {
+     "start": 351.38,
+     "end": 351.82,
+     "word": " automation,",
+     "probability": 0.9994
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 352.12,
+   "end": 354.36,
+   "text": "and I think probably we'll just end up doing.",
+   "avg_logprob": -0.229,
+   "no_speech_prob": 0.1586,
+   "compression_ratio": 1.389,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 352.12,
+     "end": 352.36,
+     "word": " and",
+     "probability": 0.9938
+    },
+    {
+     "start": 352.36,
+     "end": 352.72,
+     "word": " I",
+     "probability": 0.9969
+    },
+    {
+     "start": 352.72,
+     "end": 352.96,
+     "word": " think",
+     "probability": 0.9997
+    },
+    {
+     "start": 352.96,
+     "end": 353.3,
+     "word": " probably",
+     "probability": 0.9468
+    },
+    {
+     "start": 353.3,
+     "end": 353.7,
+     "word": " we'll",
+     "probability": 0.9688
+    },
+    {
+     "start": 353.7,
+     "end": 353.82,
+     "word": " just",
+     "probability": 0.9992
+    },
+    {
+     "start": 353.82,
+     "end": 354.0,
+     "word": " end",
+     "probability": 0.9933
+    },
+    {
+     "start": 354.0,
+     "end": 354.12,
+     "word": " up",
+     "probability": 0.999
+    },
+    {
+     "start": 354.12,
+     "end": 354.36,
+     "word": " doing.",
+     "probability": 0.9985
+    }
+   ]
+  }
+ ]
+}

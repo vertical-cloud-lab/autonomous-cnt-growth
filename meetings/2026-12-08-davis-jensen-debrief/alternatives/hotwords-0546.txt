@@ -1,0 +1,7 @@
+Hotword check for 05:46 ("quality record"): large-v3, int8, beam 5, no conditioning, no prompt,
+clip 343.0-349.5 s, faster-whisper `hotwords` set as shown. The decoder kept "quality record" every time.
+
+hotwords=None                       -> January 29th, so I could also maybe get the quality record started there.
+hotwords="Kuali Research"           -> January 29th, so I could also maybe get the quality record started there.
+hotwords="Claude repo"              -> January 29th, so I could also maybe get the quality record started there.
+hotwords="Kuali, Claude, quality"   -> January 29th, so I could also maybe get the quality record started there.

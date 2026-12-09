@@ -1,0 +1,315 @@
+{
+ "meta": {
+  "model": "large-v3",
+  "compute_type": "int8",
+  "cpu_threads": 2,
+  "clip": [
+   75.0,
+   105.0
+  ],
+  "audio_seconds": 30.0,
+  "load_seconds": 9.8,
+  "wall_seconds": 35.1,
+  "realtime_factor": 1.171,
+  "params": {
+   "language": "en",
+   "beam_size": 5,
+   "condition_on_previous_text": false,
+   "word_timestamps": true,
+   "initial_prompt": null,
+   "vad_filter": false
+  },
+  "versions": {
+   "faster-whisper": "1.2.1",
+   "ctranslate2": "4.9.2",
+   "numpy": "2.5.5",
+   "python": "3.14.4"
+  },
+  "language": "en",
+  "duration_after_vad": 30.0
+ },
+ "segments": [
+  {
+   "id": 1,
+   "start": 75.0,
+   "end": 77.42,
+   "text": "something we might do or what it might look like.",
+   "avg_logprob": -0.4396,
+   "no_speech_prob": 0.3277,
+   "compression_ratio": 1.459,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 75.0,
+     "end": 75.1,
+     "word": " something",
+     "probability": 0.1356
+    },
+    {
+     "start": 75.1,
+     "end": 75.34,
+     "word": " we",
+     "probability": 0.3553
+    },
+    {
+     "start": 75.34,
+     "end": 75.68,
+     "word": " might",
+     "probability": 0.9955
+    },
+    {
+     "start": 75.68,
+     "end": 76.16,
+     "word": " do",
+     "probability": 0.9976
+    },
+    {
+     "start": 76.16,
+     "end": 76.52,
+     "word": " or",
+     "probability": 0.7698
+    },
+    {
+     "start": 76.52,
+     "end": 76.66,
+     "word": " what",
+     "probability": 0.988
+    },
+    {
+     "start": 76.66,
+     "end": 76.74,
+     "word": " it",
+     "probability": 0.9639
+    },
+    {
+     "start": 76.74,
+     "end": 76.78,
+     "word": " might",
+     "probability": 0.995
+    },
+    {
+     "start": 76.78,
+     "end": 77.04,
+     "word": " look",
+     "probability": 0.9981
+    },
+    {
+     "start": 77.04,
+     "end": 77.42,
+     "word": " like.",
+     "probability": 0.9981
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 77.96,
+   "end": 80.0,
+   "text": "We talked about doing mechanical tests.",
+   "avg_logprob": -0.4396,
+   "no_speech_prob": 0.3277,
+   "compression_ratio": 1.459,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 77.96,
+     "end": 78.64,
+     "word": " We",
+     "probability": 0.9912
+    },
+    {
+     "start": 78.64,
+     "end": 78.82,
+     "word": " talked",
+     "probability": 0.993
+    },
+    {
+     "start": 78.82,
+     "end": 78.98,
+     "word": " about",
+     "probability": 0.999
+    },
+    {
+     "start": 78.98,
+     "end": 79.08,
+     "word": " doing",
+     "probability": 0.9718
+    },
+    {
+     "start": 79.08,
+     "end": 79.42,
+     "word": " mechanical",
+     "probability": 0.9917
+    },
+    {
+     "start": 79.42,
+     "end": 80.0,
+     "word": " tests.",
+     "probability": 0.9982
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 82.5,
+   "end": 82.52,
+   "text": "We",
+   "avg_logprob": -0.4396,
+   "no_speech_prob": 0.3277,
+   "compression_ratio": 1.459,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 82.18,
+     "end": 82.52,
+     "word": " We",
+     "probability": 0.7299
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 89.64,
+   "end": 91.64,
+   "text": "also talked about,",
+   "avg_logprob": -0.4396,
+   "no_speech_prob": 0.3277,
+   "compression_ratio": 1.459,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 89.64,
+     "end": 90.32,
+     "word": " also",
+     "probability": 0.8136
+    },
+    {
+     "start": 90.32,
+     "end": 91.0,
+     "word": " talked",
+     "probability": 0.999
+    },
+    {
+     "start": 91.0,
+     "end": 91.64,
+     "word": " about,",
+     "probability": 0.9992
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 93.32,
+   "end": 94.9,
+   "text": "like maybe, oops.",
+   "avg_logprob": -0.4396,
+   "no_speech_prob": 0.3277,
+   "compression_ratio": 1.459,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 93.32,
+     "end": 94.0,
+     "word": " like",
+     "probability": 0.8265
+    },
+    {
+     "start": 94.0,
+     "end": 94.28,
+     "word": " maybe,",
+     "probability": 0.8017
+    },
+    {
+     "start": 94.54,
+     "end": 94.9,
+     "word": " oops.",
+     "probability": 0.6795
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start": 98.24,
+   "end": 102.6,
+   "text": "Oh yeah, so mechanical tests,",
+   "avg_logprob": -0.4396,
+   "no_speech_prob": 0.3277,
+   "compression_ratio": 1.459,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 98.24,
+     "end": 98.92,
+     "word": " Oh",
+     "probability": 0.4461
+    },
+    {
+     "start": 98.92,
+     "end": 99.28,
+     "word": " yeah,",
+     "probability": 0.6971
+    },
+    {
+     "start": 101.54,
+     "end": 101.64,
+     "word": " so",
+     "probability": 0.7597
+    },
+    {
+     "start": 101.64,
+     "end": 101.82,
+     "word": " mechanical",
+     "probability": 0.9737
+    },
+    {
+     "start": 101.82,
+     "end": 102.6,
+     "word": " tests,",
+     "probability": 0.9633
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start": 102.6,
+   "end": 104.74,
+   "text": "writing throughout the idea of",
+   "avg_logprob": -0.5798,
+   "no_speech_prob": 0.4722,
+   "compression_ratio": 0.833,
+   "temperature": 0.0,
+   "words": [
+    {
+     "start": 102.6,
+     "end": 103.56,
+     "word": " writing",
+     "probability": 0.1054
+    },
+    {
+     "start": 103.56,
+     "end": 103.86,
+     "word": " throughout",
+     "probability": 0.9803
+    },
+    {
+     "start": 103.86,
+     "end": 104.22,
+     "word": " the",
+     "probability": 0.8864
+    },
+    {
+     "start": 104.22,
+     "end": 104.46,
+     "word": " idea",
+     "probability": 0.992
+    },
+    {
+     "start": 104.46,
+     "end": 104.74,
+     "word": " of",
+     "probability": 0.9073
+    }
+   ]
+  }
+ ]
+}
