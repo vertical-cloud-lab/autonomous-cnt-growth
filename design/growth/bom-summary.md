@@ -2,11 +2,11 @@
 
 Checked 2026-12-09. 70 lines, 8 vendors.
 
-**Total (qty > 0, priced lines): $37,326 to $55,524.** Unpriced lines: none.
+**Total (qty > 0, priced lines): $37,711 to $55,999.** Unpriced lines: none.
 
 | Subsystem | Low (USD) | High (USD) |
 |---|---|---|
-| growth: controls | 1,933 | 3,673 |
+| growth: controls | 2,318 | 4,148 |
 | growth: exhaust and vacuum | 9,204 | 12,688 |
 | growth: frame | 950 | 2,350 |
 | growth: gas handling | 11,325 | 15,075 |
