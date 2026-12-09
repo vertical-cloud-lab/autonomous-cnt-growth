@@ -26,7 +26,10 @@ All strategies start from the same 4 random recipes per seed (the grid excepted)
 same recommendation rule: the tested recipe with the highest Gaussian-process posterior mean of
 ln(final height) (the highest observed one before run 3). Recommending the highest single
 observation instead rewards lucky runs when run-to-run scatter is large. The score is the
-recommended recipe's true (noise-free) final height divided by the best on a 76 x 200 grid.
+recommended recipe's true (noise-free) final height divided by the best on a 76 x 200 grid. A
+second score, the best recipe tested so far (true value), measures exploration alone; it does not
+depend on the recommendation rule, which on this sharp-cliffed landscape can recommend worse than
+the best recipe tested (the grid shows it).
 
     python closed_loop.py [--seeds 30] [--runs 30] [--noise-scale 1.0 0.25] [--out out/]
 
@@ -139,11 +142,12 @@ def campaign(strategy, inst, prior_theta, n_runs, n_init, rng, cand_u):
         order = rng.permutation(len(Ts))
         plan = list(zip(Ts[order], Ps[order]))
     init_u = rng.random((n_init, 2))
-    rec_true = []
+    rec_true, best_tested = [], []
     for i in range(n_runs):
         if strategy == "grid":
             if i >= len(plan):
                 rec_true.append(rec_true[-1])
+                best_tested.append(best_tested[-1])
                 continue
             T, P = plan[i]
         elif i < n_init or strategy == "random":
@@ -186,15 +190,16 @@ def campaign(strategy, inst, prior_theta, n_runs, n_init, rng, cand_u):
         if strategy in ("bo_insitu", "bo_prior"):
             kin.append(fit_run(h))
         rec_true.append(float(inst.true_final(*X[recommend(X, yend)])))
-    return np.array(rec_true), X
+        best_tested.append(max(best_tested[-1] if best_tested else 0.0, float(inst.true_final(T, P))))
+    return np.array(rec_true), np.array(best_tested), X
 
 
 def _one(args):
     strat, seed, theta, scatter, ns, sigma_h, prior, n_runs, n_init, cand_u = args
     rng = np.random.default_rng(1000 * seed + 7)
     inst = Instrument(theta, scatter, ns, sigma_h, np.random.default_rng(seed))
-    rec, _ = campaign(strat, inst, prior, n_runs, n_init, rng, cand_u)
-    return rec
+    rec, best, _ = campaign(strat, inst, prior, n_runs, n_init, rng, cand_u)
+    return rec, best
 
 
 def main(argv=None):
@@ -245,8 +250,9 @@ def main(argv=None):
             jobs = [(strat, seed, theta, m["scatter"], ns, a.sigma_h, prior, a.runs, a.init, cand_u)
                     for seed in range(a.seeds)]
             with ProcessPoolExecutor(max_workers=a.workers) as ex:
-                curves = [rec / h_opt for rec in ex.map(_one, jobs)]
-            C = np.array(curves)
+                outs = list(ex.map(_one, jobs))
+            C = np.array([o[0] / h_opt for o in outs])          # recommended recipe (GP mean)
+            B = np.array([o[1] / h_opt for o in outs])          # best recipe tested so far
             # runs after which the recommendation stays at or above the target to the end of the campaign
             reach = []
             for c in C:
@@ -254,6 +260,8 @@ def main(argv=None):
                 n_ok = 1 if below.size == 0 else int(below[-1]) + 2
                 reach.append(n_ok if n_ok <= a.runs else None)
             ok = [r for r in reach if r is not None]
+            reach_b = [int(np.argmax(b >= a.target)) + 1 if np.any(b >= a.target) else None for b in B]
+            ok_b = [r for r in reach_b if r is not None]
             case[strat] = {
                 "median_fraction_by_run": np.median(C, axis=0).round(4).tolist(),
                 "q25_fraction_by_run": np.percentile(C, 25, axis=0).round(4).tolist(),
@@ -261,9 +269,16 @@ def main(argv=None):
                 "runs_to_target": reach,
                 "share_reaching_target": len(ok) / len(reach),
                 "median_runs_to_target": float(np.median(ok)) if len(ok) >= len(reach) / 2 else None,
+                "best_tested_median_fraction_by_run": np.median(B, axis=0).round(4).tolist(),
+                "best_tested_runs_to_target": reach_b,
+                "best_tested_share_reaching_target": len(ok_b) / len(reach_b),
+                "best_tested_median_runs_to_target": float(np.median(ok_b)) if len(ok_b) >= len(reach_b) / 2 else None,
             }
             mr = case[strat]["median_runs_to_target"]
-            print(f"noise x{ns:g} {strat:<10} stay above {a.target:.0%} in {len(ok)}/{len(reach)} campaigns; "
+            mb = case[strat]["best_tested_median_runs_to_target"]
+            print(f"noise x{ns:g} {strat:<10} best tested reaches {a.target:.0%} in {len(ok_b)}/{len(reach_b)} "
+                  f"(median run {mb if mb is not None else '>' + str(a.runs)}); recommendation "
+                  f"stays above {a.target:.0%} in {len(ok)}/{len(reach)} campaigns; "
                   f"median runs {mr if mr is not None else '>' + str(a.runs)}; median fraction after "
                   f"{min(10, a.runs)}/{min(20, a.runs)}/{a.runs} runs {np.median(C[:, min(9, a.runs - 1)]):.2f}/"
                   f"{np.median(C[:, min(19, a.runs - 1)]):.2f}/{np.median(C[:, -1]):.2f} "
