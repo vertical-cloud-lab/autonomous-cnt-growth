@@ -115,6 +115,8 @@ def locate(pages: dict[int, str], frags: list[str]) -> list[int]:
 
 def check_file(path: Path, root: Path, pages: dict[int, str], rep: list, stats: dict) -> None:
     text = path.read_text(encoding="utf-8", errors="replace")
+    # Markdown blockquote markers become spaces (same length, so line numbers and offsets hold).
+    text = re.sub(r"(?m)^([ \t]*)>", lambda m: m.group(1) + " ", text)
     declared = "memo-quotes: M-26-16" in text
     rel = path.relative_to(root) if path.is_relative_to(root) else path
     pats = [re.compile(QUOTE + r"[\s,.;:)\]]{0,4}\(\s*" + CITE + r"\s*\)"),
