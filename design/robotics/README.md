@@ -1,7 +1,9 @@
 # Robotics: a mobile arm for sample transfer and autonomous assembly
 
-**Status (2026-12-09, round 1):** concept, modeled and self-checked; no person has reviewed it, nothing
-is quoted and nothing is built. Every number marked agent-proposed waits for Rob or Sterling.
+**Status (2026-12-09, round 2):** concept, modeled and self-checked; no person has reviewed it, nothing
+is quoted and nothing is built. Every number marked agent-proposed waits for Rob or Sterling. The
+distributor quote request is drafted for Sterling to send
+([`outreach/robotics/`](../../outreach/robotics/README.md)).
 
 **Revision:** A (not released). Issue 23, task 7 of the kickoff in issue 9.
 
@@ -17,6 +19,7 @@ is [`out/sample_path.mp4`](out/sample_path.mp4) (GIF: [`out/sample_path.gif`](ou
 |---|---|---|---|
 | 0 | 2026-12-09 | First BOM rows: MC250 (UR12e-1300 on MiR250) with a build-up price, options for a fixed arm, McMaster's FANUC CRX and FANUC's IMR250 | `bom_check.py` 0 errors |
 | 1 | 2026-12-09 | Cell model with UR's own arm meshes and kinematics, six checks, one sample's path, renders. The first run failed interference, keep-out and route; fixed by docking lanes along each bench, a load-lock tray that sticks out 150 mm, a shallower balance shield, a taller and nearer test-stage door, and carrier pads (section 4.4). The [work log](worklog.md) has the details | all six pass ([`out/checks.md`](out/checks.md)); each also shown failing on a planted fault |
+| 2 | 2026-12-09 | Precedent read in full text ([`literature/`](literature/README.md)); touch calibration added to POC-702 as the fallback; decisions DEC-701 to DEC-706 ([`decisions.csv`](decisions.csv)); UR7e-920 reach check; animation of one sample's path; distributor quote draft | `bom_check.py` 0 errors, `trace_check.py` 0 errors, model checks pass ([`out/MANIFEST.json`](out/MANIFEST.json)) |
 
 ## 2. Short answers
 
@@ -38,8 +41,9 @@ is [`out/sample_path.mp4`](out/sample_path.mp4) (GIF: [`out/sample_path.gif`](ou
 2. **Arm: UR12e-1300.** This is the UR10e under its new name ("mechanically unchanged", UR FAQ):
    12.5 kg payload, 1300 mm reach, ±0.05 mm repeatability. Payload doesn't drive the choice, since a
    carrier weighs 12 g. Reach and the assembly work do. The model solves every hand-off with the
-   base parked at three times MiR's docking tolerance. The UR7e-920 is the cheaper choice if
-   assembly is dropped; its reach result is in section 4.5. UR's 2026 g-Series (UR17g-1300, IP65,
+   base parked at three times MiR's docking tolerance. The cheaper UR7e-920 fails that check at
+   the sample hotel (wrist 807 to 828 mm from the shoulder against a 776 mm limit), so it would
+   need a rearranged layout as well as giving up assembly (section 4.5, DEC-702). UR's 2026 g-Series (UR17g-1300, IP65,
    tool-flange data) is an upgrade path, not needed here.
 3. **Base: MiR250, bought as MiR's MC250 mobile cobot.** That's a MiR250 with a UR arm on Enabled
    Robotics' top module, which includes the arm's power, a shared e-stop, marker calibration and one
@@ -49,7 +53,11 @@ is [`out/sample_path.mp4`](out/sample_path.mp4) (GIF: [`out/sample_path.gif`](ou
 4. **Accuracy.** MiR docks to a VL-marker within ±3 mm and ±0.5°. At 600 mm reach that's up to
    8 mm at the carrier, against 1.5 mm of pocket clearance. A wrist camera reads a fiducial at each
    station and corrects the hand-off to within 0.5 mm (REQ-702, agent-proposed). That correction is
-   the riskiest assumption in the cell and the first proof-of-concept test (POC-702).
+   the riskiest assumption in the cell and the first proof-of-concept test (POC-702). The proven
+   fallback is touch calibration: Liverpool's mobile robotic chemist went from ±10 mm and ±2.5°
+   after navigation to ±0.12 mm and ±0.005° with a 6-point touch calibration at each station
+   (Burger et al. 2020, [doi:10.1038/s41586-020-2442-2](https://doi.org/10.1038/s41586-020-2442-2)).
+   The UR12e's built-in force-torque sensor can do the same touches (DEC-705).
 5. **Cost.** The robotics lines total **$128,330 to $211,347** (qty > 0, [`bom.csv`](bom.csv),
    checked 2026-12-09). Most of it is the MC250 placeholder, $110,000 to $170,000, which is a
    build-up of listed prices and not a quote. A fixed arm on a pedestal instead saves about $30,000 to
@@ -164,7 +172,7 @@ named task.
 | Tip-over (0.3 g lateral at every frame) | pass, 40 mm margin with a carrier | 12.5 kg straight out sideways passes static (52 mm) but **fails with 0.3 g (−79 mm)**: heavy assembly parts need low speed or a folded arm |
 | Placement clearance | pass after camera correction; **8.2 mm raw docking error exceeds the 1.5 mm pocket clearance** | pocket clearance 0.6 mm (`--plant-fault pocket`) |
 | Route (footprint along every drive) | pass, 100 mm on the docking lanes | docks moved 1.3 m out (reach fault) |
-| UR7e-920 instead of UR12e | see [`out/ur7e-reach.md`](out/ur7e-reach.md) | |
+| UR7e-920 instead of UR12e | **fails** at the hotel: wrist 807 to 828 mm from the shoulder against a 776 mm limit, and the upper hotel via point is out of reach ([`out/ur7e-reach.md`](out/ur7e-reach.md)) | a second fault that fails the reach check (`--arm ur7e`) |
 
 ### 4.6 Measured vs. assumed
 
@@ -190,7 +198,7 @@ design/robotics/bom.csv` passes.
 
 | Phase | When | Go/no-go | Fallback |
 |---|---|---|---|
-| 0. Proof of concept on borrowed hardware | before the proposal if possible, else month 1 | POC-701 reach mock-up; POC-702 docking plus fiducial correction within 0.5 mm; POC-703 carrier grip and placement ([`poc/`](poc/README.md)) | If the correction fails: a kinematic docking plate at each station, or a fixed arm |
+| 0. Proof of concept on borrowed hardware | before the proposal if possible, else month 1 | POC-701 reach mock-up; POC-702 docking plus fiducial correction within 0.5 mm; POC-703 carrier grip and placement ([`poc/`](poc/README.md)) | If the camera correction fails: touch calibration with the arm's force-torque sensor (also in POC-702), a kinematic docking plate at each station, or a fixed arm |
 | 1. Quotes | December 2026 to January 2027 | MC250 with UR12e-1300 confirmed; second quote (FANUC IMR250); itemized quotes for the proposal | MiR250 plus our own top module |
 | 2. Order | award month 1 | 60 to 120 day lead | |
 | 3. Commission at the stations | months 4 to 6 | 200 transfers in a row without a failure (REQ-701) and the EHS risk assessment signed | Person loads the reactor; robot serves the balance and the test stage |
@@ -220,7 +228,8 @@ These follow the memo mapping's section 4.
 
 ## 9. Open questions for the lab
 
-These are for Rob and Sterling; vendor questions are in the quote draft.
+These are for Rob and Sterling; vendor questions are in the
+[quote draft](../../outreach/robotics/mir-ur-mobile-cobot-quote-request.txt).
 
 1. **Rob:** do SQ-71 to SQ-73 match what you want to learn? Which of them, if any, is worth
    carrying the robot's cost in the proposal?
@@ -235,6 +244,9 @@ These are for Rob and Sterling; vendor questions are in the quote draft.
    demonstration?
 6. **Sterling:** where will the instrument live (room, aisle widths, doors), so the layout and the
    route can be rechecked?
+7. **Rob:** should the robot also carry samples to instruments outside the cell (an SEM or a Raman
+   in a shared facility)? Sharing instruments is the strongest case for a mobile base in the
+   literature (Dai et al. 2024), and it would change the route and the battery budget.
 
 ## Files
 
@@ -250,6 +262,7 @@ These are for Rob and Sterling; vendor questions are in the quote draft.
 | [`autonomous-assembly.md`](autonomous-assembly.md) | Scope for the robot assembling the instrument |
 | [`literature/`](literature/README.md) | Precedent, with how each source was read |
 | [`worklog.md`](worklog.md), [`decisions.csv`](decisions.csv) | Provenance for this task (to merge into the shared logs) |
+| [`../../outreach/robotics/`](../../outreach/robotics/README.md) | Draft quote request to a MiR/UR distributor, for Sterling to send |
 
 ## How to regenerate
 
