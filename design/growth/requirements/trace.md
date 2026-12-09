@@ -23,3 +23,21 @@
 - REQ-309: Load and unload the carrier robotically through a port with at least 60 mm clear bore, with 3 mm clearance or more along the whole path, and no manual step between runs.
 - REQ-310: Complete a standard growth run (load, purge, heat, anneal, grow 10 min, cool, unload) in 45 min or less with the preheater already hot, so 25 or more runs a day are possible.
 - REQ-311: Reproduce BYU's baseline forest: on the same catalyst wafer and recipe, forest height within 25 % and Raman G/D ratio within 20 % of a forest grown the same week in BYU's existing hot-wall tube furnace.
+
+## BOM cost by science question
+
+| Serves | Lines | Low (USD) | High (USD) | Unpriced lines |
+|---|---|---|---|---|
+| SQ-31 | 6 | 789 | 999 | 0 |
+| SQ-32 | 1 | 300 | 900 | 0 |
+| enabling: safety | 8 | 1,623 | 3,823 | 0 |
+| shared: SQ-31 + SQ-32 | 18 | 7,538 | 9,346 | 0 |
+| shared: SQ-31 + SQ-32 + SQ-33 | 9 | 4,134 | 6,344 | 0 |
+| shared: SQ-31 + SQ-32 + SQ-33 + SQ-34 | 6 | 5,037 | 10,837 | 0 |
+| shared: SQ-31 + SQ-32 + SQ-33 + SQ-34 + SQ-35 | 1 | 760 | 760 | 0 |
+| shared: SQ-31 + SQ-32 + SQ-34 | 4 | 554 | 704 | 0 |
+| shared: SQ-31 + SQ-32 + SQ-34 + SQ-35 | 11 | 10,005 | 11,325 | 0 |
+| shared: SQ-31 + SQ-33 + SQ-34 | 1 | 500 | 1,500 | 0 |
+| shared: SQ-31 + SQ-34 | 1 | 3,396 | 3,396 | 0 |
+| shared: SQ-32 + SQ-35 | 2 | 2,650 | 5,450 | 0 |
+| shared: SQ-33 + SQ-34 | 2 | 40 | 140 | 0 |
