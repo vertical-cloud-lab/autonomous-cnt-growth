@@ -42,6 +42,7 @@ KNOWN_OPEN = {
     "IF-10": "interlock inputs in the safety matrix that the control I/O list does not have",
     "IF-11": "run-record keys the integrated hardware needs that control/data-format.md lacks",
     "IF-12": "the safety purge calculation uses a smaller gas volume than the growth module has",
+    "IF-17": "the at-line station's parked punch sits over its seat, in the robot's top-down place",
 }
 
 
@@ -224,6 +225,21 @@ def main() -> int:
         f"(cross {v_cross / 1e6:.2f}, preheat tube {v_tube / 1e6:.2f}, gate {v_gate / 1e6:.2f}, exhaust {v_exh / 1e6:.2f}, "
         f"top nipple {v_top / 1e6:.2f})", ">= growth volume",
         "design/safety/safety_calcs.py BASE (tube_id_mm, tube_len_m, line_dead_volume_l); growth Params (hand estimate)")
+
+    # IF-17 room above the at-line seat for the robot's top-down place (found by animate_assembly.py's replay)
+    A = mech.build(mp, "transfer")
+    kb = A["kinematic_base"]["shape"].val().BoundingBox()
+    cx, cy, top = (kb.xmin + kb.xmax) / 2, (kb.ymin + kb.ymax) / 2, kb.zmax
+    hx = rp["carrier_w"] / 2 + 12.0  # carrier half-width plus a finger (8 mm) and 4 mm, across the grip
+    hy = rp["carrier_l"] / 2 + 5.0
+    approach = 100.0  # the robotics plan's last via is 100 mm above the seat (stations(), 'mechanical')
+    lane = mech.box(cx - hx, cx + hx, cy - hy, cy + hy, top + 0.5, top + approach)
+    skip = {"kinematic_base", "specimen_carrier", "substrate_atline", "forest_atline"}
+    inside = sorted(n for n, d in A.items() if d["group"] == "atline" and n not in skip
+                    and d["shape"].intersect(lane).val().Volume() > 1e-3)
+    add("IF-17", "the at-line seat is open above for the robot's top-down place", not inside,
+        f"parts within {2 * hx:.0f} x {2 * hy:.0f} mm over the seat, up to {approach:.0f} mm: {', '.join(inside) or 'none'}",
+        "none", "mechanical build('transfer'); robotics P (carrier) and stations() vias; design/integrated/out/motion_check.md")
 
     # ---------- verdicts
     bad, newly_ok = [], []

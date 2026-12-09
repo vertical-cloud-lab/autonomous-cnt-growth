@@ -4,6 +4,49 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-09: agent run, issue 9 integration ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48380935322))
+
+- **Asked for:** Sterling's comment on [issue 9](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/9):
+  merge the kickoff's children into one integration branch, make the subsystems consistent, one
+  rolled-up BOM with cost per driving question and the MRI budget against NSF 27-500, `check_all.py`
+  clean, an animated assembly from the CAD (unlisted on YouTube), and an overview. PR 37 (license and
+  Zenodo) left alone; the child PRs are not closed or edited.
+- **Merged** into `claude/integrate-kickoff` from `main` (50749e7), in this order: PR 15 (national
+  priorities), PR 36 (science case), PR 30 (solicitation and timeline), PR 31 (growth), PR 35
+  (in-situ), PR 29 (mechanical), PR 27 (robotics), PR 32 (control), PR 33 (simulation), PR 28
+  (vendors), PR 34 (safety and facility). One textual conflict: `requirements/questions.yaml`, where
+  PR 15 left the file empty for the science case; PR 36's version kept.
+- **Records consolidated** (DEC-951 to DEC-954): each child's questions, requirements, risks and
+  decisions moved into the shared files under `requirements/` and `decisions/`, and the per-folder
+  copies deleted. Id map: `REQ-IS-0n` to `REQ-40n`, `RISK-IS-0n` to `RISK-40n`, `DEC-IS-00n` to
+  `DEC-40n`, `DEC-SIM-00n` to `DEC-60n`; RISK-803 and RISK-804 classed `other` (trace_check's hazard
+  classes). Subsystem questions SQ-31 and up now say which driving question (SQ-01 to SQ-08) they
+  refine, and 71 requirement traces gained their driving questions.
+- **BOM:** the six subsystem BOMs stay as sources; `bom/rollup.py` writes `bom/bom.csv` and
+  `bom/cost.md` and checks both (`--check`). Parts counted twice now have one owner (SF7, SF9,
+  E801 to E804 and C23 at qty 0 with a pointer; G85 is four contactors, two in series per heater).
+  Baseline parts $214,417 to $354,794; MRI request $0.69M to $1.02M baseline and $0.70M to $1.06M for
+  the science case, with placeholder personnel rates (`bom/budget.yaml`, DEC-955).
+- **Interfaces:** `design/integrated/check_interfaces.py` (14 scripted checks, run by `check_all.py`)
+  and `docs/interfaces.md` (18 items): 3 pass, 2 fixed (the hard-wired chain's parts, the growth
+  module's two 120 V circuits in REQ-932, RISK-914 and `facility/requirements.md`), 13 open, IF-17 new
+  from the animation's motion check (the robot's top-down place at the at-line station hits the parked
+  punch, arm and z-stage).
+- **Animation:** `design/integrated/animate_assembly.py` replays the robot's 1346 planned frames
+  against the integrated cell at 1.5 mm and sweeps the camera train, post, riser and at-line station
+  before drawing anything; the growth steps reuse `check_assembly.py`'s insertion directions. Frames
+  0 to 967 are clear; the place at the mechanical station fails, so the path is animated up to the drive
+  before it. Placements are DEC-956.
+- **Other fixes:** `check_all.py` now runs every subsystem BOM and assembly replay, the roll-up check,
+  the interface check and each task's own self-check; the robotics check needed `python-fcl` in the
+  CAD venv; stale manifests (growth build images, in-situ analysis and CAD) regenerated; two DOIs added
+  to `science/literature/bib.csv`.
+- **Unsure / blocked:** every number added at integration is agent-proposed; the 13 open interfaces
+  need decisions by the owners named in `docs/interfaces.md`; all eight driving questions are still
+  `proposed` until Rob accepts them.
+- **Next:** Rob and Brian answer the open questions in `docs/overview.md` section 8; one carrier format
+  (IF-01) first, then the transfer into the cell (IF-02, IF-03) and the at-line place (IF-17).
+
 ## 2026-12-09: agent run, issue 11 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48248704638))
 
 - **Asked for:** [issue 11](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/11):

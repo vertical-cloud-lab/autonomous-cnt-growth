@@ -115,5 +115,14 @@
   "limit": ">= growth volume",
   "source": "design/safety/safety_calcs.py BASE (tube_id_mm, tube_len_m, line_dead_volume_l); growth Params (hand estimate)",
   "status": "open"
+ },
+ {
+  "id": "IF-17",
+  "check": "the at-line seat is open above for the robot's top-down place",
+  "ok": false,
+  "value": "parts within 54 x 70 mm over the seat, up to 100 mm: atline_arm, atline_carriage, atline_flag, atline_laser_sensor, atline_load_cell_1n, atline_piezo, atline_punch, atline_tip_holder",
+  "limit": "none",
+  "source": "mechanical build('transfer'); robotics P (carrier) and stations() vias; design/integrated/out/motion_check.md",
+  "status": "open"
  }
 ]

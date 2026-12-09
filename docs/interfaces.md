@@ -37,6 +37,7 @@ person; the "owner" column names the task folder that should carry the change.
 | IF-14 | Gas set and the in-situ probe's mount (not scripted) | **open** | safety, mechanical |
 | IF-15 | Hard-wired safety chain hardware | fixed at integration | safety |
 | IF-16 | Facility power for the growth module | fixed at integration | facility |
+| IF-17 | Robot's place at the mechanical at-line station | **open**: punch, arm and z-stage over the seat | mechanical with robotics |
 
 ## 2. Fixed at integration
 
@@ -167,6 +168,34 @@ inerts; the deliberate oxidizer-and-fuel mixing in the preheater needs its own l
 review. The mechanical in-situ probe's bellows load (rated 22 N axial) and the pressure load on it were
 checked for a horizontal tube end cap; mounted vertically on the top port, its weight adds to the
 load, so the mechanical model re-runs its bellows check in that pose.
+
+### IF-17 Robot's place at the at-line station (found by the animation's replay)
+
+The integrated animation ([`design/integrated/animate_assembly.py`](../design/integrated/animate_assembly.py))
+sets the mechanical task's at-line station (configuration `transfer`, punch parked) with its kinematic
+seat at the robotics model's mechanical hand-off point, on a 139 mm placeholder riser, and replays the
+robot's 1346 planned frames against the integrated cell at the robotics task's 1.5 mm threshold. The
+robot's place comes in 100 mm above the seat and lowers onto it, but the punch, its arm, the load cell,
+the piezo and the z-stage carriage sit 18.5 mm and more above the seat at the same spot, so the
+fingers, gripper and carrier hit them from frame 968 on
+([`motion_check.md`](../design/integrated/out/motion_check.md)). Every frame before the drive to that
+station is clear: charger, hotel, balance, growth tray and back to the balance. `check_interfaces.py`
+checks the same thing statically (no at-line part in the place's lane above the seat).
+**Options:** (a) in `transfer`, raise the punch or swing it aside far enough for the gripper (the
+z-stage's travel sets how far); (b) a side-entry place: the robot slides the carrier onto the seat
+under the parked punch, which needs finger clearance at the seat; (c) a hand-off pad beside the
+station and a short move by the station's own stage. The carrier format (IF-01) decides the seat.
+**Owner:** mechanical, with robotics re-planning the place.
+
+### Placement used by the animation (agent-proposed)
+
+The growth cell sits 315 mm off its bench's center (the furnace and gas panel are on one side). With
+the cell in line with the robot's load-lock tray, the bench would stick 150 mm out of the robotics
+task's placeholder enclosure, so the animation re-centers that enclosure (same 1.8 m width) on the
+bench and puts the gate-valve face 36 mm behind the enclosure face, where the tray clears it. Whoever
+sizes the enclosure (growth with safety, IF-08) should place it from the cell's position. The in-situ
+camera train sits on the cell's side viewport, moved out until the lens clears the filters (it is then
+out of focus, IF-05), on a placeholder post, without the backlight (IF-04).
 
 ## 4. Consistent across the subsystems
 

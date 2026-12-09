@@ -21,6 +21,22 @@ Commercial systems can't do the in-situ characterization and automation this nee
 for a custom build. The open question to settle first is which scientific questions only this
 instrument can answer.
 
+## Where it stands (2026-12-09)
+
+The kickoff's ten tasks are merged into one concept: a hybrid growth reactor (gas preheated in a tube
+furnace, substrate on its own heater in a water-cooled cold-wall cell), side-view height imaging
+during growth, an in-situ probe and an at-line indentation station, a UR12e arm on a MiR250 base, an
+open control stack that runs end to end on simulated devices, and the gas safety and facility plan.
+Start with **[`docs/overview.md`](docs/overview.md)**: what it is, the eight driving questions, one
+render per subsystem, cost, the schedule against BYU's Kuali and NSF's dates, the national-priorities
+fit, and every open question for Rob and Brian.
+
+- Animated assembly, rendered from the CAD: [`design/integrated/out/assembly.mp4`](design/integrated/out/assembly.mp4)
+- Baseline parts $214,417 to $354,794 ([`bom/cost.md`](bom/cost.md)); the science-case MRI request is
+  about $0.70M to $1.06M with placeholder personnel rates
+- Interfaces between the subsystems, 13 still open: [`docs/interfaces.md`](docs/interfaces.md)
+- Every check: `python .claude/skills/autonomous-prototyping/scripts/check_all.py`
+
 ## Layout
 
 | Path | What |
@@ -30,7 +46,14 @@ instrument can answer.
 | `.claude/skills/` | Agent skills for prototyping the instrument and writing the proposal; start with `autonomous-prototyping`, which also gives the folders the design work will use (`requirements/`, `design/`, `poc/`, `bom/`, `build/` and others) |
 | `reference/policy/` | National R&D priorities: the FY 2028 memo (M-26-16) NSF's MRI page links, NSF's own priority documents, and the source check |
 | `proposal/` | The MRI proposal; [`national-priorities.md`](proposal/national-priorities.md) maps the memo to the instrument |
-| `requirements/` | Science questions, requirements and risks (requirements-and-risks skill) |
+| `requirements/` | Science questions, requirements and risks, one file each for the whole instrument (requirements-and-risks skill) |
+| `science/` | The science case: driving questions, precedent, bibliography |
+| `design/` | One folder per subsystem (`growth`, `in-situ`, `mechanical`, `robotics`, `safety`) with its CAD model, checks, BOM and review; `integrated/` holds the interface check and the animated assembly |
+| `control/` | Instrument control (`cntctl`): recipes, operating envelope, supervisor, simulated devices, interlock check |
+| `simulation/` | Growth-kinetics model, reactor hand calculations, supercomputer job scripts |
+| `bom/` | `rollup.py` rolls the subsystem BOMs into `bom.csv` and `cost.md` (per module, per driving question, MRI scenarios) |
+| `facility/`, `vendors/` | Facility requirements; vendor landscape and quote drafts |
+| `docs/overview.md`, `docs/interfaces.md` | The instrument at a glance; the interfaces between subsystems |
 | `decisions/`, `worklog.md` | Decision log and work log (provenance skill) |
 | `outreach/` | Drafts for Sterling to send; nothing is sent from the repo |
 | `docs/skills-inventory.md` | What byu-vcl, digital-alloy-lab and Kelvin Chow's minimalQMS repos already have for agent-built hardware, the gaps, and upstream fixes |
