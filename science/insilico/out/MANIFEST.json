@@ -1,0 +1,27 @@
+{
+  "generated_utc": "2026-12-09T08:27:42Z",
+  "git_commit": "a2ccfa06c9267b4c2a5b32e48ad495f91c37b98a",
+  "git_dirty": false,
+  "sources": [
+    "science/insilico/measurement_needs.py"
+  ],
+  "command": "python science/insilico/measurement_needs.py",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "files": [
+    {
+      "path": "density_from_height_and_mass.png",
+      "bytes": 124235,
+      "sha256": "ad6adb1575aed36d30034e6dd07392e14aee1745a2a4ab99cf153dba366b65c5"
+    },
+    {
+      "path": "output.json",
+      "bytes": 5062,
+      "sha256": "1fec546fd7d42afa130d501cb8f25895d3e4293c5c380a8b9721cba1c363010a"
+    }
+  ]
+}
