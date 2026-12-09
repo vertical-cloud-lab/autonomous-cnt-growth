@@ -32,7 +32,7 @@ sys.modules["growth_model"] = M
 spec.loader.exec_module(M)
 
 FOREST_SCALE = 5.0   # forest height drawn 5x so a 1 mm forest shows in the close-up
-CELL = {"cell_cross", "gate_valve", "gate_valve_gate", "viewport_flange", "viewport_glass", "cooling_coil",
+CELL = {"cell_cross", "gate_adapter", "gate_valve", "gate_valve_gate", "viewport_flange", "viewport_glass", "cooling_coil",
         "top_reducer", "top_nipple", "top_blank", "stage_flange", "inlet_adapter", "exhaust_adapter", "tube_seal",
         "cell_stand"}
 LABELS = {
@@ -244,7 +244,7 @@ def main() -> int:
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     p = M.Params()
-    tag = f"Model at commit {commit()} (all 13 model checks pass; see cad/out/report.md)."
+    tag = f"Model at commit {commit()} (all 12 model checks pass; see cad/out/report.md)."
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         if a.only in ("stills", "all"):

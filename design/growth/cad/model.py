@@ -39,11 +39,11 @@ import cadquery as cq
 class Params:
     """Every dimension in mm, with its source."""
     # --- reaction cell: 4.5 in. CF 6-way cross (Lesker C6-0450 class; replace with the vendor drawing)
-    cross_tube_od: float = 63.5      # 2.5 in. tube, standard for 4.5 in. CF fittings (agent-proposed until drawing)
+    cross_tube_od: float = 63.5      # 2.5 in. tube OD: Lesker C6-0450 part page, read 2026-12-09
     cross_wall: float = 1.65         # 0.065 in. wall (agent-proposed)
-    cross_c2f: float = 76.2          # center to flange face, 3.0 in. (agent-proposed until drawing)
+    cross_c2f: float = 104.6         # center to flange face, Dim A 4.12 in.: Lesker C6-0450 part page, 2026-12-09
     cf45_od: float = 114.3           # 4.5 in. CF flange OD (CF standard)
-    cf45_t: float = 22.4             # 0.88 in. flange thickness (CF standard, rotatable flanges differ)
+    cf45_t: float = 17.3             # 0.68 in.: Lesker F0450X000N blank and RF450X275 reducer pages, 2026-12-09
     cf275_od: float = 69.85          # 2.75 in. CF flange OD (CF standard)
     cf275_t: float = 12.7            # 0.50 in. (CF standard)
     cf275_tube_od: float = 38.1      # 1.5 in. tube (CF standard)
@@ -71,11 +71,12 @@ class Params:
     forest_w: float = 16.0           # patterned catalyst square (agent-proposed)
     forest_h: float = 1.0            # forest height drawn (BYU growth: 15 um in 10 s to mm scale)
     # --- preheater: Mini-Mite-class tube furnace and 1 in. quartz tube
-    tube_od: float = 25.4            # 1 in. OD (Robofurnace: 25.4 mm tube in a Mini-Mite)
-    tube_id: float = 22.0            # agent-proposed until the bought tube's listing
-    tube_len: float = 914.4          # 36 in. stock length (agent-proposed)
+    tube_od: float = 25.0            # MTI TQ25D1000 quartz tube, 25 OD x 20.5 ID x 1000 mm (MTI page, 2026-12-09)
+    tube_id: float = 20.5            # MTI TQ25D1000
+    tube_len: float = 750.0          # cut from the 1000 mm tube by a glass shop (agent-proposed)
     tube_gap_to_carrier: float = 10.0  # tube outlet to the carrier's upstream edge (agent-proposed, POC-301 variable)
-    furnace_len: float = 406.0       # body along the tube (agent-proposed envelope; heated length 305 mm)
+    furnace_len: float = 406.0       # MTI OTF-1200X-S (1 in. option): 200 mm heated zone (MTI page); body
+                                     #   envelope agent-proposed until MTI's drawing (Mini-Mite body was 406 mm)
     furnace_d: float = 279.0         # agent-proposed envelope
     furnace_h: float = 330.0         # agent-proposed envelope
     furnace_bore_h: float = 165.0    # tube axis above the furnace base (agent-proposed)
@@ -85,8 +86,11 @@ class Params:
     seal_bore_clear: float = 0.25    # radial, tube to seal bore (agent-proposed)
     furnace_to_seal: float = 100.0   # cool length of tube between furnace and the O-ring (agent-proposed rule)
     # --- front: gate valve, 4.5 in. CF (vendor drawing needed)
-    gv_f2f: float = 70.0             # face to face (agent-proposed)
-    gv_body_w: float = 140.0
+    gv_adapter_len: float = 109.5    # 4.5 in. CF to ISO63-K full nipple, 4.31 in. OAL: Lesker F0450XQF63, 2026-12-09
+    iso63_od: float = 95.0           # ISO63-K flange OD (ISO 1609)
+    iso63f_od: float = 130.05        # ISO63-F flange OD: Lesker AGV0250PVIF page, 2026-12-09
+    gv_f2f: float = 70.0             # Lesker AGV0250PVIF, 2.5 in. bore: face to face agent-proposed until drawing
+    gv_body_w: float = 140.0         # agent-proposed until drawing
     gv_bonnet_top: float = 230.0
     gv_gate_t: float = 9.0
     gv_open_lift: float = 158.0      # gate travel (agent-proposed: clears the 63.5 mm bore)
@@ -94,15 +98,18 @@ class Params:
     gv_act_len: float = 150.0
     # --- exhaust and top port
     kf40_od: float = 41.3            # KF-40 tube OD (ISO-KF)
-    tee_len: float = 100.0
-    exhaust_drop_to: float = -620.0  # exhaust line down to the pump inlet (agent-proposed)
+    exh_adapter_len: float = 49.5    # 4.5 in. CF to KF40, Dim A 1.95 in.: Lesker F0450XQF40, 2026-12-09
+    tee_len: float = 130.0           # KF40 tee, Dim A 2.56 in. center to face: Lesker QF40-150-T, 2026-12-09
+    pump_l: float = 358.0            # Agilent IDP-3, 181 H x 140 W x 358 L mm (data sheet via Ideal Vacuum page)
+    pump_w: float = 140.0
+    pump_h: float = 181.0
     nipple_len: float = 100.0        # 2.75 in. CF nipple on the top port (agent-proposed)
     probe_hole_d: float = 12.0       # placeholder hole in the top blank (mechanical task replaces it)
     # --- bench
     z_deck: float = -260.0           # deck top, 30 in. table height puts the cell center about 1.02 m up
     deck_t: float = 12.7             # 1/2 in. aluminum plate
     deck_x0: float = -1050.0
-    deck_x1: float = 350.0
+    deck_x1: float = 420.0           # round 2: room for the 130 mm KF40 tee and the exhaust drop
     deck_y: float = 300.0            # deck from -300 to +300
     leg_h: float = 750.0
     shelf_z: float = -900.0
@@ -248,22 +255,29 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
     P["inlet_cap"] = part(cap, "stainless 304", "#8fa0ae", "G15", 9, explode=(-200, 0, 0))
 
     # ---------------------------------------------------------------- front: gate valve (load port)
-    y_g0, y_g1 = -c - p.gv_f2f, -c
+    ya0, ya1 = -c - p.gv_adapter_len, -c       # 4.5 in. CF to ISO63-K full nipple between cross and valve
+    gad = cyl(R45, (0, ya1, 0), (0, -1, 0), ft).fuse(cyl(ro, (0, ya1, 0), (0, -1, 0), p.gv_adapter_len))
+    gad = gad.fuse(cyl(p.iso63_od / 2, (0, ya0, 0), (0, 1, 0), 12.0)).cut(
+        cyl(ri, (0, ya0 - 1, 0), (0, 1, 0), p.gv_adapter_len + 2))
+    P["gate_adapter"] = part(gad.clean(), "stainless 304", "#a9b6c2", "G35", 10, explode=(0, -200, 0))
+    y_g0, y_g1 = ya0 - p.gv_f2f, ya0
     gvb = box(-p.gv_body_w / 2, p.gv_body_w / 2, y_g0, y_g1, -R45 + 10, p.gv_bonnet_top)
+    for yf in (y_g0, y_g1 - 14.0):              # ISO63-F flanges on both faces
+        gvb = gvb.fuse(cyl(p.iso63f_od / 2, (0, yf, 0), (0, 1, 0), 14.0))
     gvb = gvb.cut(cyl(ro, (0, y_g0 - 1, 0), (0, 1, 0), p.gv_f2f + 2))
     ym = (y_g0 + y_g1) / 2
     slot = box(-46, 46, ym - p.gv_gate_t / 2 - 0.5, ym + p.gv_gate_t / 2 + 0.5, -40, p.gv_bonnet_top - 25)
     gvb = gvb.cut(slot)
     gvb = gvb.fuse(cyl(p.gv_act_d / 2, (0, ym, p.gv_bonnet_top), (0, 0, 1), p.gv_act_len))
-    P["gate_valve"] = part(gvb.clean(), "stainless 304", "#7f8c99", "G16", 10, explode=(0, -260, 0))
+    P["gate_valve"] = part(gvb.clean(), "aluminum", "#7f8c99", "G16", 10, explode=(0, -330, 0))
     lift = p.gv_open_lift if config == "load" else 0.0
     gate = box(-45, 45, ym - p.gv_gate_t / 2, ym + p.gv_gate_t / 2, -38 + lift, 38 + lift)
-    P["gate_valve_gate"] = part(gate, "stainless 304", "#5e6b78", "G16", 10, explode=(0, -260, 0))
+    P["gate_valve_gate"] = part(gate, "aluminum", "#5e6b78", "G16", 10, explode=(0, -330, 0))
 
     # ---------------------------------------------------------------- back: viewport for the side camera
     vring = cyl(R45, (0, c, 0), (0, 1, 0), ft).cut(cyl(ro, (0, c - 1, 0), (0, 1, 0), ft + 2))
     P["viewport_flange"] = part(vring, "stainless 304", "#a9b6c2", "G17", 4, explode=(0, 220, 0))
-    P["viewport_glass"] = part(cyl(ro - 0.2, (0, c + 9, 0), (0, 1, 0), 3.0), "fused quartz", "#bfe3f0", "G17", 4,
+    P["viewport_glass"] = part(cyl(ro - 0.2, (0, c + 9, 0), (0, 1, 0), 3.5), "Kodial glass", "#bfe3f0", "G17", 4,
                                explode=(0, 220, 0), opacity=0.3)
 
     # ---------------------------------------------------------------- top: reducer, nipple, blank
@@ -282,8 +296,9 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
     P["top_blank"] = part(blank, "stainless 304", "#8fa0ae", "G20", 4, explode=(0, 0, 300))
 
     # ---------------------------------------------------------------- exhaust: adapter, tee, line, gauge, hygrometer
-    xe = c + ft
-    ead = cyl(R45, (c, 0, 0), (1, 0, 0), ft).cut(cyl(p.kf40_od / 2 - 1.6, (c - 1, 0, 0), (1, 0, 0), ft + 2))
+    xe = c + p.exh_adapter_len
+    ead = cyl(R45, (c, 0, 0), (1, 0, 0), ft).fuse(cyl(p.kf40_od / 2, (c, 0, 0), (1, 0, 0), p.exh_adapter_len))
+    ead = ead.cut(cyl(p.kf40_od / 2 - 1.6, (c - 1, 0, 0), (1, 0, 0), p.exh_adapter_len + 2))
     P["exhaust_adapter"] = part(ead, "stainless 304", "#a9b6c2", "G21", 4, explode=(160, 0, 0))
     rk = p.kf40_od / 2
     tee = cyl(rk, (xe, 0, 0), (1, 0, 0), p.tee_len)
@@ -293,7 +308,8 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
     P["pressure_gauge"] = part(cyl(25, (xe + p.tee_len / 2, 0, rk + 40), (0, 0, 1), 70), None, "#2f4f6f", "G43", 11,
                                explode=(240, 0, 180))
     xv = xe + p.tee_len + rk
-    line = cyl(rk, (xv, 0, rk), (0, 0, -1), rk - p.exhaust_drop_to)
+    z_pump_top = p.shelf_z + 6.35 + p.pump_h
+    line = cyl(rk, (xv, 0, rk), (0, 0, -1), rk - (z_pump_top + 1.0))   # bellows and valve drawn as one line
     P["exhaust_line"] = part(line, "stainless 304", "#b8c4ce", "G23", 11, explode=(360, 0, 0))
     P["hygrometer"] = part(cyl(15, (xv, rk, -150), (0, 1, 0), 120), None, "#3f6f4f", "G44", 11,
                            explode=(360, 200, 0))
@@ -312,7 +328,7 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
     deck = box(p.deck_x0, p.deck_x1, -p.deck_y, p.deck_y, zd0, p.z_deck)
     deck = deck.cut(cyl(75, (0, 0, zd0 - 1), (0, 0, 1), p.deck_t + 2))       # stage feedthroughs and heater
     deck = deck.cut(cyl(30, (xv, 0, zd0 - 1), (0, 0, 1), p.deck_t + 2))      # exhaust line
-    P["deck"] = part(deck, "aluminum 6061", "#c9ced3", "F2", 1)
+    P["deck"] = part(deck, "aluminum 6061", "#c9ced3", "G71", 1)
     s30 = 30.0
     legs = []
     zf = zd0 - p.leg_h
@@ -324,22 +340,23 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
             legs.append(box(p.deck_x0 + s30, p.deck_x1 - s30, y, y + s30, z0, z0 + s30))
         for x in (p.deck_x0, p.deck_x1 - s30):
             legs.append(box(x, x + s30, -p.deck_y + s30, p.deck_y - s30, z0, z0 + s30))
-    P["frame"] = part(fuse(*legs), "aluminum 6061", "#d9dde1", "F1", 0)
+    P["frame"] = part(fuse(*legs), "aluminum 6061", "#d9dde1", "G70", 0)
     P["shelf"] = part(box(p.deck_x0 + s30, p.deck_x1 - s30, -p.deck_y + s30, p.deck_y - s30, p.shelf_z, p.shelf_z + 6.35),
-                      "aluminum 6061", "#c9ced3", "F3", 1)
+                      "aluminum 6061", "#c9ced3", "G72", 1)
     zs = p.shelf_z + 6.35
-    P["pump"] = part(box(xv - 110, xv + 110, -120, 120, zs, p.exhaust_drop_to), None, "#3d5a80", "G40", 11,
+    P["pump"] = part(box(xv - p.pump_w / 2, xv + p.pump_w / 2, -p.pump_l / 2, p.pump_l / 2, zs, zs + p.pump_h),
+                     None, "#3d5a80", "G40", 11,
                      explode=(0, 0, -200))
-    P["controls_box"] = part(box(-760, -360, -160, 160, zs, zs + 300), None, "#4a4a4a", "E1", 1)
+    P["controls_box"] = part(box(-760, -360, -160, 160, zs, zs + 300), None, "#4a4a4a", "G80", 1)
 
     # ---------------------------------------------------------------- gas panel (back of the bench)
     P["gas_panel"] = part(box(-1010, -300, p.deck_y, p.deck_y + 6, p.z_deck, 220), "aluminum 6061", "#c9ced3",
-                          "F4", 1)
+                          "G73", 1)
     mfc_names = ["mfc_c2h4", "mfc_h2", "mfc_ar", "mfc_he", "mfc_o2mix"]
     mfc_bom = ["G24", "G25", "G26", "G27", "G28"]
     xs = [-950 + 70 * i for i in range(5)]
     for nm, b, x in zip(mfc_names, mfc_bom, xs):
-        P[nm] = part(box(x - 14, x + 14, p.deck_y - 106, p.deck_y, -50, 53), None, "#20639b", b, 13,
+        P[nm] = part(box(x - 13.35, x + 13.35, p.deck_y - 91.1, p.deck_y, -50, 53.3), None, "#20639b", b, 13,
                      explode=(0, 160, 0))
     vb = [box(x - 15, x + 15, p.deck_y - 50, p.deck_y, 70, 115) for x in xs]
     P["gas_valves"] = part(fuse(*vb), "stainless 304", "#8a8f94", "G32", 13, explode=(0, 160, 0))
@@ -405,7 +422,7 @@ def check(p: Params) -> list[tuple[str, bool, str]]:
 
     # robot load path: fork, carrier and substrate through the open gate valve
     worst, worst_at = 1e9, None
-    fixed = ["cell_cross", "gate_valve", "gate_valve_gate", "heater", "viewport_flange", "viewport_glass",
+    fixed = ["cell_cross", "gate_adapter", "gate_valve", "gate_valve_gate", "heater", "viewport_flange", "viewport_glass",
              "preheat_tube", "inlet_adapter", "top_reducer", "stage_flange", "cooling_coil"]
     hits = []
     for i in range(0, 41):
@@ -532,8 +549,7 @@ def main() -> int:
     if not a.no_export:
         export(hw, a.out)
     report(hw, results, p, a.out)
-    if a.parts_list:
-        a.parts_list.write_text("\n".join(hw) + "\n")
+    (a.parts_list or a.out / "parts.txt").write_text("\n".join(hw) + "\n")   # always, so it never goes stale
     for c, ok, m in results:
         print(f"{'pass' if ok else 'FAIL'}  {c}: {m}")
     print(f"wrote {a.out / 'report.md'}")
