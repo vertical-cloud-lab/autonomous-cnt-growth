@@ -8,12 +8,16 @@ rewritten for this project rather than copied, but the notices are kept here as 
 |---|---|---|---|
 | [kelvinchow23/minimal-qms-playbook](https://github.com/kelvinchow23/minimal-qms-playbook/tree/2a4288b) | 2a4288b | MIT, Copyright (c) 2026 Kelvin Chow | design-for-x, assembly-instructions, bom-and-sourcing, cad-and-visualization, instrument-control, proof-of-concept-tests |
 | [kelvinchow23/minimal-qms-rulebook](https://github.com/kelvinchow23/minimal-qms-rulebook/tree/55d848d) | 55d848d | MIT, Copyright (c) 2026 Kelvin Chow | provenance, requirements-and-risks, autonomous-prototyping |
-| [vertical-cloud-lab/byu-vcl](https://github.com/vertical-cloud-lab/byu-vcl/tree/4549479) | 4549479 (main), f0f6ca2 (PR 491), f910ed5 (PR 234) | MIT, Copyright (c) 2026 Vertical Cloud Lab @ BYU | cad-and-visualization, bom-and-sourcing, instrument-control, simulation |
-| [vertical-cloud-lab/digital-alloy-lab](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/f0b86da) | f0b86da (main), 811d3c6 (PR 266), 8c6f035 (PR 312) | MIT, Copyright (c) 2026 Vertical Cloud Lab @ BYU | bom-and-sourcing, cad-and-visualization, simulation, the four proposal skills |
+| [vertical-cloud-lab/byu-vcl](https://github.com/vertical-cloud-lab/byu-vcl/tree/4549479) | 4549479 (main), f0f6ca2 (PR 491), f910ed5 (PR 234) | MIT, Copyright (c) 2026 Vertical Cloud Lab @ BYU | cad-and-visualization, bom-and-sourcing, assembly-instructions, simulation, instrument-control, provenance, autonomous-prototyping |
+| [vertical-cloud-lab/digital-alloy-lab](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/f0b86da) | f0b86da (main), 811d3c6 (PR 266), 8c6f035 (PR 312), 555a01d (PR 294) | MIT, Copyright (c) 2026 Vertical Cloud Lab @ BYU | bom-and-sourcing, cad-and-visualization, simulation, instrument-control, autonomous-prototyping, the four proposal skills |
 
 [kelvinchow23/minimal-qms-hello-pilot-lab-sensor-node](https://github.com/kelvinchow23/minimal-qms-hello-pilot-lab-sensor-node/tree/cd3f36c)
 has no license file, so nothing from it is reused here. The skills only describe what it shows and
 link to it.
+
+BYU College of Engineering's Safety & Health Risk Assessment Matrix and Hazard Checklist are BYU
+documents. The skills link to the copies kept in byu-vcl and use the matrix's levels in
+`requirements-and-risks/scripts/trace_check.py`; the forms themselves are not copied here.
 
 ## MIT License (applies to the material adapted from each repository above)
 
