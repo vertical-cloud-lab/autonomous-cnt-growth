@@ -23,7 +23,18 @@ FINAL = {"success", "fail", "failed", "cancelled", "error"}
 
 
 def client() -> EdisonClient:
-    return EdisonClient(api_key=os.environ["EDISON_PLATFORM_API_KEY"])
+    # Constructing the client sends no request, so check the credentials before submitting anything.
+    # On 2026-12-09 the login (POST /auth/login) returned 403 Forbidden on every try.
+    for attempt in range(3):
+        c = EdisonClient(api_key=os.environ["EDISON_PLATFORM_API_KEY"])
+        try:
+            c.check_credentials()
+            return c
+        except Exception as e:  # noqa: BLE001 - the client raises a bare Exception
+            cause = e.__cause__ or e
+            print(f"login attempt {attempt + 1} failed: {type(cause).__name__}", flush=True)
+            time.sleep(30)
+    raise SystemExit("Edison login failed three times; see README.md")
 
 
 def queries() -> list[dict]:

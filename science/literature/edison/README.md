@@ -11,7 +11,13 @@
   `https://api.platform.edisonscientific.com` returned `403 {"detail":"Forbidden"}` for
   `EDISON_PLATFORM_API_KEY` on five tries over four minutes (the key is set; its value was never printed).
   The literature in [`../../bibliography.md`](../../bibliography.md) therefore comes from manual searches
-  only (logged in [`../sources.md`](../sources.md)). Retried later in the session; see the work log.
+  only (logged in [`../sources.md`](../sources.md)).
+- **2026-12-09 08:44 to 08:47 UTC:** retried; still not submitted. Constructing `EdisonClient` sends no
+  request, so an early "login ok" was a false positive; the first real call (`create_task`, then
+  `check_credentials`) returned 403 Forbidden on `POST /auth/login` four more times. `run_edison.py`
+  now checks the credentials before submitting. The key may lack access to the platform, or the
+  endpoint may refuse this runner; whoever holds the Edison account should check it, then a later run
+  submits the queries and compares Edison's answers with [`../../questions.md`](../../questions.md).
 - `edison-client` 0.11.1 does not import on the runner's Python 3.14 (`ldp` needs `lmi.config`, which the
   resolvable `fhlmi` lacks). It works in a Python 3.12 environment:
 
