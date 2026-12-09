@@ -25,8 +25,8 @@ basis. Timestamps point into the audio.
 
 **[00:00]** We just got off an impromptu meeting with Rob Davis and Brian Jensen. Rob brought up that he
 was at AVS, the American Vacuum Society meeting, recently, looking at autonomous **ALD**, something like
-the [AI-native] integration there. He was really impressed with it. Then he also watched the recording
-of the MRS talk I gave just recently, and saw the generative prototyping and custom design.
+the [AI-native] integration there. He was really impressed with it. Then, just recently, he also watched the
+recording of the MRS talk I gave, and saw the generative prototyping and custom design.
 
 **[00:35]** One of the main things he brought up was how commercial systems can't meet the needs of the
 in-situ characterization, the automation and the other things he'd be interested in doing. He's also been
