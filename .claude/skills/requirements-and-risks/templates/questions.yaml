@@ -1,0 +1,61 @@
+# requirements/questions.yaml: the science questions the instrument exists to answer (SQ-nn).
+# Rob Davis's test for each one: can it ONLY be answered by this custom instrument, rather than by a
+# commercial CVD system? A question that a commercial system can answer does not justify custom
+# hardware; keep it only as a capability the instrument also has.
+#
+# status: proposed (an agent or a person suggested it) -> accepted (a named person said so; quote
+# their words verbatim with the date and where they said it) -> or dropped (say why in `notes`).
+# The two rows below are EXAMPLES drawn from the 2026-12-08 debrief, worded by the agent. Replace
+# them with questions Rob accepts.
+
+- id: SQ-01
+  question: >-
+    EXAMPLE: How do the ethylene-to-carrier gas ratio and the catalyst film thickness set a forest's
+    growth rate, its termination and its porosity, when all three are measured on the same forest
+    while it grows?
+  why_it_matters: >-
+    EXAMPLE: growth rate and termination are usually inferred from many separate runs, each ended
+    and cut apart; one forest followed through its whole growth removes run-to-run scatter from the
+    comparison. (Cite the papers that show the scatter before relying on this.)
+  only_this_instrument: >-
+    EXAMPLE: height and deposited mass are measured in situ during growth, and the gas ratio is
+    changed mid-run by the control software in response to them. The commercial systems checked
+    below grow forests but give neither measurement during a run.
+  commercial_check:
+    - system: "EXAMPLE: <maker and model of a commercial CVD system>"
+      link: "https://example.com/replace-with-the-product-page"
+      checked: 2026-12-09
+      offers: "EXAMPLE: tube furnace, mass flow controllers, recipe control"
+      lacks: "EXAMPLE: in-situ height or mass measurement; changing the recipe from a measurement"
+  measurements:
+    - "forest height during growth (range, resolution, rate: see REQ-001)"
+    - "substrate temperature during growth (REQ-002)"
+  source: "debrief 2026-12-08, [02:50] to [03:32]; wording agent-proposed"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null      # their words, verbatim, and where (issue comment link, meeting notes)
+  notes: null
+
+- id: SQ-02
+  question: >-
+    EXAMPLE: How does a forest's mechanical response (flat-punch indentation, cyclic loading, three-point
+    bending of forests grown on thin foil) change with the growth conditions, when it is tested
+    without leaving the growth environment?
+  why_it_matters: >-
+    EXAMPLE: handling and cooling can change a forest before an ex-situ test; testing in place
+    separates the effect of growth conditions from the effect of handling.
+  only_this_instrument: >-
+    EXAMPLE: an indenter and a bend fixture work inside the growth chamber, so the same forest is
+    grown, measured and tested in one run without being removed or exposed to room air.
+  commercial_check: []      # fill before status: accepted
+  measurements:
+    - "force and displacement during indentation and bending (ranges to be set)"
+  source: "debrief 2026-12-08, [01:18] to [02:22] and [03:50]; wording agent-proposed"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: >-
+    The debrief notes testing may be hard on forests that are not infiltrated; decide whether
+    infiltration is in scope.

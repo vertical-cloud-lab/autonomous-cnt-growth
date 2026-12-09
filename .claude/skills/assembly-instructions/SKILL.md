@@ -102,7 +102,7 @@ After the first build, a photo replaces a render where it is clearer.
   wires first, the buildability checks in the CAD model and the review. Adapted here with gas and
   vacuum lines, leak checks and a scripted replay.
 - Kelvin Chow's pilot, [minimal-qms-hello-pilot-lab-sensor-node@cd3f36c](https://github.com/kelvinchow23/minimal-qms-hello-pilot-lab-sensor-node/tree/cd3f36c/02_design/build_document)
-  (no license; described, not copied): the build document is generated from `steps.json` and stops if
+  (no license, so only described here): the build document is generated from `steps.json` and stops if
   the steps do not use every BOM line.
 - DAL PR 312, `machine-design-visuals` (motion replay before rendering) and byu-vcl PR 491,
   `cad-renders` (pairwise checks that exit non-zero), linked in the cad-and-visualization skill.

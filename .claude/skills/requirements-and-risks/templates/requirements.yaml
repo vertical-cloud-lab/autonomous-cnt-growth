@@ -1,0 +1,65 @@
+# requirements/requirements.yaml: what the instrument must do or be, measurably (REQ-nnn).
+#
+# traces_to: the science questions (SQ-nn) the requirement serves. A requirement that serves no
+#   question needs an `enabling` reason (safety, facility, operation, regulatory, proposal);
+#   one with neither is a candidate for removal, since every requirement costs money.
+# source: who each number came from: a person's own words (name, date, where), a standard (clause),
+#   a datasheet, a measurement, or `agent-proposed` when the agent suggested it. An agent-proposed
+#   number is a first guess. It stays marked until a person sets or accepts it, because a limit
+#   that is too strict drives cost and fails good hardware.
+# verification: test, inspection, analysis or review; verified_by: the POC, test procedure (TP-nnn),
+#   simulation or review that will show it. Results are filled after verification; the requirement
+#   itself changes only through a decision record (provenance skill).
+# The rows below are EXAMPLES; their numbers are agent-proposed placeholders.
+
+- id: REQ-001
+  statement: "EXAMPLE: Measure forest height in situ from 0 to 5 mm with 10 um resolution, at least once per second, during growth."
+  traces_to: [SQ-01]
+  enabling: null
+  subsystem: metrology
+  source: agent-proposed
+  standard: null
+  verification: test
+  verified_by: POC-001
+  result: null              # pass / fail / not verified / accepted: <who, why>
+  result_note: null
+  evidence: null            # path of the record that shows it
+
+- id: REQ-002
+  statement: "EXAMPLE: Measure substrate temperature from 500 to 900 C to within 5 C during growth."
+  traces_to: [SQ-01]
+  enabling: null
+  subsystem: growth
+  source: agent-proposed
+  standard: null
+  verification: test
+  verified_by: TP-001
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-003
+  statement: "EXAMPLE: Heat a growth zone holding a 25 mm x 25 mm substrate to any set point from 500 to 900 C, uniform to within 5 C across the substrate."
+  traces_to: [SQ-01, SQ-02]
+  enabling: null
+  subsystem: growth
+  source: agent-proposed
+  standard: null
+  verification: test
+  verified_by: TP-002
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-004
+  statement: "EXAMPLE: Close every flammable-gas supply valve within 1 s of any trip (hydrogen at 25 % of its lower explosive limit at the enclosure exhaust, over-temperature, loss of exhaust flow, emergency stop), without the control computer."
+  traces_to: []
+  enabling: safety
+  subsystem: gas
+  source: "agent-proposed; trip points to be set with BYU EHS"
+  standard: "NFPA 55 and NFPA 45 as BYU EHS applies them (to confirm)"
+  verification: test
+  verified_by: TP-003
+  result: null
+  result_note: null
+  evidence: null
