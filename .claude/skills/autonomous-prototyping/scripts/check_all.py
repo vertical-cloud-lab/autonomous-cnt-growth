@@ -96,9 +96,9 @@ def main() -> int:
         sub = steps.parents[1].name if in_design else steps.parent.name
         model = root / "design" / sub / "cad" / "model.py"
         own_bom = root / "design" / sub / "bom.csv"
-        use_bom = own_bom if in_design and own_bom.exists() else bom
+        use_bom = (own_bom if own_bom.exists() else None) if in_design else (bom if bom.exists() else None)
         cmd = [cad or py, str(SKILLS / "assembly-instructions/scripts/check_assembly.py"),
-               str(steps.relative_to(root))] + (["--bom", str(use_bom.relative_to(root))] if use_bom.exists() else [])
+               str(steps.relative_to(root))] + (["--bom", str(use_bom.relative_to(root))] if use_bom else [])
         if model.exists() and cad:
             cmd += ["--model", str(model.relative_to(root))]
         label = f"assembly: {sub}" + ("" if model.exists() and cad else " (structure and BOM only)")
