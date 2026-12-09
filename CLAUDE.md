@@ -65,6 +65,7 @@ repo layout and who decides what. The others, by when they apply:
 | instrument-control | writing control software, interlocks, operating limits or device drivers |
 | provenance | end of every session; every decision, approval, generated file and release |
 | blocked-site-search | a vendor, publisher, Scholar or YouTube page blocks the runner (403, captcha, "not a bot") |
+| literature-search | any literature research: Edison **and** manual searches (Google Scholar, Semantic Scholar, OpenAlex, web), full text of the papers Edison suggests |
 | draft-feedback, mock-reviewer, proposal-consistency-check, proposal-editor | working on the MRI proposal |
 
 **Context budget.** `@claude` runs use Opus 5.5 with the 1M-token window, but auto-compaction starts at
