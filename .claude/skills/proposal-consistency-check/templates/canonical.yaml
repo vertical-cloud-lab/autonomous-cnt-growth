@@ -1,0 +1,142 @@
+# proposal/canonical.yaml: every fact the proposal states more than once, stated here once.
+# Copy to proposal/canonical.yaml. The proposal-consistency-check skill compares the proposal text
+# and bom/bom.csv against it.
+#
+# Rules
+# - A settled value has a `source`: a file at a 7-character commit, a record id (SQ-01, REQ-012,
+#   RISK-003, DEC-004, POC-002) or the solicitation. TBD means not settled; the script lists it.
+# - Change a number here first, then everywhere the text states it, then rerun the check.
+# - Public repo: roles, not names of people who are not already public in this repo; no contact
+#   details; no price from a quote marked confidential; no unpublished results.
+#
+# How the text points at a fact
+# - Tag: put `<!-- canonical: budget.total_usd -->` right after the value in Markdown, or
+#   `% canonical: budget.total_usd` at the end of the line in LaTeX.
+# - near: phrases after which the first value of the fact's kind (same sentence) must match.
+# - A rounded mention matches when the canonical value rounds to it ("$2.5 million").
+# - `canonical: ignore` anywhere on a line skips that line.
+#
+# A fact is either `key: value` or a mapping with `value` and optional `kind` (usd, number, date,
+# text, list; inferred when missing), `source`, `near`, `tolerance` (absolute or "2%"), `bom`
+# (all, or a list of BOM id letters) and `sum_of` (keys whose values add up to this one).
+
+solicitation:
+  number:
+    value: "NSF 27-500"
+    source: "https://www.nsf.gov/funding/opportunities/mri-major-research-instrumentation-program/nsf27-500/solicitation (posted 2026-11-06, read 2026-12-09)"
+  proposal_type:
+    value: development          # development or acquisition; sets the title prefix and checks
+    source: "DEC-nnn (replace with the decision record)"
+  window_open:
+    value: 2027-01-04
+    source: "NSF 27-500, submission window"
+  window_close:
+    value: 2027-01-29           # 5 p.m. submitting organization's local time
+    source: "NSF 27-500, submission window"
+    near:
+      - "due"
+      - "deadline"
+  internal_deadline:
+    value: TBD                  # BYU routing deadline before the NSF window closes; Sterling confirms
+    kind: date
+  earliest_start:
+    value: 2027-10-01
+    source: "NSF 27-500, section III (January 2027 window)"
+
+title:
+  value: "MRI Development: TBD"
+  source: ""
+
+team:                           # roles only
+  pi:
+    value: "PI, BYU Physics"
+    source: "CLAUDE.md"
+  co_pis:
+    value: TBD
+  instrument_manager:
+    value: TBD                  # needs its own biosketch if not a PI, co-PI or senior person
+
+budget:
+  total_usd:
+    value: TBD
+    near:
+      - "total project cost"
+      - "total request"
+    sum_of:
+      - budget.personnel_usd
+      - budget.parts_and_materials_usd
+      - budget.commissioning_usd
+      - budget.travel_usd
+      - budget.publication_usd
+      - budget.indirect_usd
+  personnel_usd:
+    value: TBD                  # people working strictly on the development
+  parts_and_materials_usd:
+    value: TBD
+    bom: all                    # must fall inside the BOM's low-high range
+    near:
+      - "parts and materials"
+  commissioning_usd:
+    value: TBD
+  travel_usd:
+    value: TBD                  # only travel integral to the development
+  publication_usd:
+    value: TBD                  # dissemination of the design and capabilities
+  indirect_usd:
+    value: TBD
+  duration_months:
+    value: TBD                  # development: at most 60
+    kind: number
+
+instrument:
+  name:
+    value: TBD
+  location:
+    value: TBD                  # must match the "Instrument Location:" line
+  central_question:
+    value: TBD                  # one sentence: what only this instrument can answer
+    source: "SQ-01 (requirements/questions.yaml)"
+  max_temperature_c:
+    value: TBD
+    kind: number
+    near:
+      - "maximum growth temperature"
+  gases:
+    value: TBD                  # list, for example [ethylene, hydrogen, argon]
+    kind: list
+  substrate_size_mm:
+    value: TBD
+    kind: number
+  growth_runs_per_day:
+    value: TBD
+    kind: number
+  in_situ_measurements:
+    value: TBD
+    kind: list
+  mechanical_tests:
+    value: TBD
+    kind: list
+
+users:
+  major_user_groups:
+    value: TBD
+    kind: number
+  external_access:
+    value: TBD                  # required wording when the request is over $1.4 million
+
+terms:                          # canonical spelling: variants to flag
+  "UR12e":
+    - "UR 12e"
+    - "UR-12e"
+  "MiR250":
+    - "MiR 250"
+    - "MIR250"
+
+files:
+  project_description: proposal/project-description.md
+  project_summary: proposal/project-summary.md
+  scan:
+    - "proposal/**/*.md"
+    - "proposal/**/*.tex"
+  exclude:
+    - "proposal/reviews/**"
