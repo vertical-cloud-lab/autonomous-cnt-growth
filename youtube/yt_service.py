@@ -85,7 +85,8 @@ def with_triggering_link(description):
     return f"{description}\n\nRequested in {url}".strip()
 
 
-def upload_video(path, title, description="", privacy="public", tags=None, category_id="28", access="upload", source_link=True, notify=True):
+def upload_video(path, title, description="", privacy="public", tags=None, category_id="28", access="upload", source_link=True,
+                 notify=False):
     """Resumable upload; returns the new video id.
 
     Defaults to public (sgbaird, 2026-11-19); pass privacy="unlisted" or
@@ -96,8 +97,9 @@ def upload_video(path, title, description="", privacy="public", tags=None, categ
     In GitHub Actions, the link to the comment that started the run is
     appended to the description (source_link=False skips it).
 
-    notify=False uploads without notifying subscribers (the API's
-    notifySubscribers), e.g. a public video that shouldn't ping the channel.
+    Subscribers are not notified unless notify=True (Sterling, 2026-11-27: public
+    without notifying for a major cut, unlisted for a preliminary or partial one,
+    never private).
     """
     if source_link:
         description = with_triggering_link(description)
@@ -107,7 +109,8 @@ def upload_video(path, title, description="", privacy="public", tags=None, categ
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False},
     }
     media = MediaFileUpload(path, chunksize=8 * 1024 * 1024, resumable=True)
-    request = youtube.videos().insert(part="snippet,status", body=body, media_body=media, notifySubscribers=notify)
+    request = youtube.videos().insert(part="snippet,status", body=body, media_body=media,
+                                     notifySubscribers=notify)
     response = None
     while response is None:
         status, response = request.next_chunk()
@@ -127,12 +130,13 @@ def main():
     up.add_argument("--no-source-link", action="store_true",
                     help="do not append the link to the GitHub comment that started this run")
     up.add_argument("--privacy", choices=["private", "unlisted", "public"], default="public")
-    up.add_argument("--no-notify", action="store_true", help="don't notify subscribers (e.g. a quiet public upload)")
+    up.add_argument("--notify", action="store_true", help="notify subscribers (off by default)")
     args = parser.parse_args()
     access = "full" if args.full else "upload"
 
     if args.cmd == "upload":
-        video_id = upload_video(args.path, args.title, args.description, args.privacy, access=access, source_link=not args.no_source_link, notify=not args.no_notify)
+        video_id = upload_video(args.path, args.title, args.description, args.privacy, access=access,
+                                source_link=not args.no_source_link, notify=args.notify)
         print(f"https://www.youtube.com/watch?v={video_id}")
         return
 

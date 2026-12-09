@@ -89,9 +89,9 @@ data, and **never print the Pi's hostname, the tailnet name, an IP or a MAC addr
 ## YouTube uploads (renders, animations, build videos)
 
 `YOUTUBE_UPLOAD_TOKEN_PICKLE_B64` uploads to the **BYU Vertical Cloud Lab** channel; it can't edit,
-unlist or delete, so the privacy set at upload sticks. Use `python youtube/yt_service.py upload clip.mp4
---title "..." [--privacy public|unlisted|private] [--no-notify]` (default public; `--no-notify` keeps a
-public upload from alerting subscribers). Never decode, print or commit the token.
+unlist or delete, so the privacy set at upload sticks. `python youtube/yt_service.py upload clip.mp4
+--title "..."`. **Sterling's rule:** a finished cut goes up public without notifying subscribers (the
+default); a preliminary or partial one `--privacy unlisted`; never private; `--notify` only when asked.
 
 ## Transcribing recordings
 
