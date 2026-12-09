@@ -1,0 +1,33 @@
+{
+  "generated_utc": "2026-12-09T08:52:14Z",
+  "git_commit": "7d5b45447a426c0522d859e7bbbc9da57c4eca0d",
+  "git_dirty": false,
+  "sources": [
+    "simulation/growth-kinetics/data/digitize_einarsson2008.py"
+  ],
+  "command": "python simulation/growth-kinetics/data/digitize_einarsson2008.py --out simulation/growth-kinetics/data/einarsson2008_fig3.csv --check-plot simulation/growth-kinetics/data/einarsson2008_fig3_check.png (downloads arXiv:0708.1682v2 and checks its SHA-256)",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "pymupdf": "2.2",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "files": [
+    {
+      "path": "digitize_einarsson2008.py",
+      "bytes": 10143,
+      "sha256": "9ac248437c5f34e77aedc74fe000e292708d98ac8060694d805e90a7e363fa72"
+    },
+    {
+      "path": "einarsson2008_fig3.csv",
+      "bytes": 25127,
+      "sha256": "4317c5490bcd2352d50fd5d1fc90b55202c5cb4f5f48ec89dbae3514523cf5e3"
+    },
+    {
+      "path": "einarsson2008_fig3_check.png",
+      "bytes": 168110,
+      "sha256": "9ed060a42e18fc511b7d0c0f65803bc79184055e89f9e4f180b260ec87e65eaf"
+    }
+  ]
+}

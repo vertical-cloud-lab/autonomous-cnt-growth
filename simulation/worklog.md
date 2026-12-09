@@ -22,6 +22,17 @@ parallel (DEC-SIM-006); merge at integration.
   - LAMMPS's only Fe/C/H ReaxFF file is an Fe/O/water set.
   - ReaxFF costs about 12 katom-steps/s per core and mesocnt about 200 knode-steps/s per core,
     measured on the runner.
+  - In-silico closed loop (16 campaigns of 30 runs each): on the fitted model, the best recipe tested
+    reached 90 % of the best in 0, 5, 7 and 7 campaigns (grid, random, final-height loop, in-situ
+    loop) at full scatter and 0, 5, 7 and 11 at a quarter of it; a deliberately wrong prior got 4
+    and 6 and stalled at its own optimum. With a softer cliff the grid got there in 16 of 16. None
+    of the loop-vs-random differences is significant at 16 campaigns.
+  - The manual reference check found the plan's forest-density range unsupported as written
+    (now 10^9 to over 10^13 per cm², sourced) and four wrong details in the citation list given to
+    it (Pathak 2009 is about SiC-derived brushes; Fazio 2011 is a conference paper; Ding 2004's
+    title; Plata 2010's alkynes were added cold). None of those four was in the plan.
+  - BYU's published growth recipe (Sypherd 2019 thesis) is in the reactor cases: 3.4 s residence
+    time, Re = 14, Gr/Re² = 130.
 - **Decided (working):** DEC-SIM-001 to 006 (all agent-proposed). Tried and dropped: a global fit
   to all points at once (poor local minimum, optimum pressure falling with temperature) and a
   Gaussian ridge of lifetime in ln P (same direction problem); the closed-loop benchmark's first
@@ -34,7 +45,14 @@ parallel (DEC-SIM-006); merge at integration.
   - ORC allocation and charging are unknown.
   - The global model's cliff sharpness is poorly determined; the benchmark also ran with a
     softer cliff.
+- **Checks:** `check_all.py` passes (three output manifests; it found nothing else to check under
+  `simulation/`). The manifest check failed as it should on a planted fault (one byte appended to a
+  copy of the reactor JSON). cringe-filter: 0 errors on the plan and the READMEs. The closed-loop
+  sweep's ORC cost was corrected from "under 50" to about 100 core-hours at most, using the
+  runner's measured timings.
 - **Next:** POC-S1 (in-situ height in an existing furnace) to test model A on the instrument's
-  chemistry; refit on ethylene data; hand the ORC smoke cases to Sterling.
-- **Time:** agent about 2 h on literature, data recovery, modeling, job scripts and writing;
-  person hands-on 0 h.
+  chemistry; refit on ethylene data; hand the ORC smoke cases to Sterling; rerun Edison's queries
+  once the API key works.
+- **Time:** agent wall clock about 1 h 25 min (07:43 to about 09:10 UTC), plus a parallel
+  reference-check helper for about 45 min, on literature, data recovery, modeling, job scripts and
+  writing; person hands-on 0 h.
