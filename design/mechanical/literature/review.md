@@ -17,12 +17,12 @@ are not in the papers.
 1. **In-reactor force on a growing forest has precedent; in-reactor indentation does not, as far as
    these searches reach.** Dee et al. built a cold-wall CVD reactor with a quartz-rod probe on a load
    cell and an electromagnetic actuator under force feedback, and held 0.1 to 10 g (1.2 to 125 kPa)
-   on 1 mm forests from catalyst annealing to termination [Dee2019, verified-full-text]. Hart and
+   on 1 mm forests from the start of growth to termination [Dee2019, verified-full-text]. Hart and
    Slocum grew forests under dead weights [HartSlocum2006, abstract-only]. No report was found of a
    tip smaller than the forest indenting it, or of stiffness or damping being measured, during growth.
-2. As-grown CVD forests are soft: compressive moduli from about 0.25 MPa [Tong2008, abstract-only] to
-   tens of MPa [Kaiser2021, abstract-only]; dense non-catalytic brushes reach about 17 GPa
-   [Pathak2009, verified-full-text].
+2. As-grown CVD forests are soft: about 0.25 MPa in compression [Tong2008, abstract-only] to tens
+   of MPa effective modulus in pull-off tests [Kaiser2021, abstract-only]; dense non-catalytic brushes reach
+   about 17 GPa [Pathak2009, verified-full-text].
 3. Buckling starts early and at the base: about 2% strain near the bottom of a 600 um array
    [Maschmann2011sem, abstract-only]; 5% local principal strain in DIC maps [Maschmann2012dic,
    abstract-only]; sequence set by the density gradient [Pathak2013density, abstract-only].
@@ -34,11 +34,11 @@ are not in the papers.
    versus floating catalyst [Yaglioglu2012, abstract-only], load during growth [Dee2019,
    verified-full-text], a constraining film during growth (6.6x modulus) [Su2017, abstract-only] and
    post-growth hold in hydrocarbon (array modulus 6 to 47 MPa in 10 min) [Kaiser2021, abstract-only].
-6. Forces at the catalyst are estimated at about 10 nN per particle [BedewyHart2013, as summarized in
-   Dee2019, verified-full-text], 25 to 51 nN per tube [Han2008, abstract-only] and up to hundreds of nN
-   in simulations [Hajilounezhad2019, abstract-only]; measured collective force output is about 0.16 nN per CNT
-   [HartSlocum2006, abstract-only].
-7. Infiltration moves modulus across four to five decades: BYU CI-CNT from about 20 MPa to 168 MPa
+6. Forces at the catalyst are estimated at about 10 nN per particle [BedewyHart2013, as
+   summarized in Dee2019, verified-full-text], 25 to 51 nN per tube [Han2008, abstract-only] and up
+   to hundreds of nN in simulations [Hajilounezhad2019, abstract-only]; measured
+   collective force output is about 0.16 nN per CNT [HartSlocum2006, abstract-only].
+7. Infiltration moves modulus across three to four decades: BYU CI-CNT from about 20 MPa to 168 MPa
    with 0 to 30 s of infiltration [Roberts2026, verified-full-text] up to 4 to 20 GPa for long
    infiltrations (BYU theses); ALD alumina 14 MPa to 20 GPa [BrielandShoultz2014, abstract-only];
    a-SiC to 125 GPa [Poelma2014, verified-full-text].
@@ -50,10 +50,10 @@ are not in the papers.
    "Mechanical" [Moyer2023, verified-full-text].
 10. Environment matters but is thinly measured: adsorbed water can exceed 200% of the dry array mass
    in ambient air [Stein2014, abstract-only]; liquids densify forests [Futaba2006; Tawfick2013,
-   abstract-only]; heating lowers the modulus of one interconnected CNT material from 640 MPa at room temperature
-   to 150 MPa at 750 C in vacuum [Bhowmick2019, verified-full-text] while an SWCNT network is temperature-invariant [Xu2010,
-   abstract-only]. No study compared the same forest in the reactor, after cooling and after air
-   exposure.
+   abstract-only]; heating lowers the modulus of one interconnected CNT material from 640 MPa at room
+   temperature to 150 MPa at 750 C in vacuum [Bhowmick2019, verified-full-text], while a random
+   network of long CNTs is temperature-invariant [Xu2010, abstract-only]. No study compared the same forest in
+   the reactor, after cooling and after air exposure.
 
 ## Measured forest mechanics
 
@@ -63,7 +63,7 @@ are not in the papers.
 | [Pathak2009] | non-catalytic brush from SiC, 200 nm thick, about 0.95 g/cm3 | spherical indentation, radii 1, 5, 13.5 um; nanoDMA | buckling at about 0.02 mN | E about 17 GPa; buckling stress about 0.3 GPa; viscoelastic | MTS nanoindenter with nanoDMA | verified-full-text |
 | [Maschmann2011sem] | 7.5 um and 600 um arrays | nanoindentation | not in abstract | short array buckles as Euler column; tall array buckles at base near 2% strain, at top above 5% | in situ SEM indenter | abstract-only |
 | [Maschmann2012dic] | columns of varied aspect ratio | compression plus DIC | not in abstract | buckling starts at 5% local principal strain for all columns | in situ SEM | abstract-only |
-| [Hutchens2010] | 50 um diameter bundles | uniaxial flat-punch compression | not in abstract | periodic buckles nucleate at surface, bottom to top; storage and loss stiffness | in situ SEM | abstract-only |
+| [Hutchens2010] | 50 um diameter bundles | uniaxial compression | not in abstract | periodic buckles nucleate at surface, bottom to top; storage and loss stiffness | in situ SEM | abstract-only |
 | [Pathak2012] | VACNT bundles | uniaxial compression, 4e-4 to 4e-2 per s | not in abstract | near 100% recovery at fast rate; 6x modulus after densification; hysteresis | in situ SEM | abstract-only |
 | [Pathak2013morph] | two VACNT film morphologies, top 290 um tortuous in one | flat punch | up to 70 um displacement | recovery 22 to 40% versus about 80% | in situ SEM | verified-full-text |
 | [Suhr2007] | long MWCNT arrays | cyclic compression | high strain amplitudes | no fatigue failure in 500,000 cycles; preconditioning, relaxation | not in abstract | abstract-only |
@@ -71,7 +71,7 @@ are not in the papers.
 | [Su2017] | VACNT grown under anchored graphene | nanoindentation | not in abstract | Er 23.8 MPa and H 912 kPa (6.6x and 5.2x) | nanoindentation system | abstract-only |
 | [Dee2019] | up to about 1000 um, 1 mm diameter, 7e8 to 2e10 CNT/cm2 | constant-force compression during growth, quartz rod over whole forest | 0.1 to 10 g (1 to 98 mN by our arithmetic), 1.2 to 125 kPa; full growth height | kinetics unchanged below 0.7 g; densified, tortuous switch at 8.7 to 50 kPa; tangled throughout at 64 to 125 kPa | custom cold-wall CVD, load cell, electromagnetic actuator, optical encoder | verified-full-text |
 | [Bhowmick2019] | interconnected 3D CNT structure (not a forest) | in situ compression, RT to 750 C | not extracted | E 640 MPa at RT, 530 at 300 C, 300 at 600 to 700 C, 150 at 750 C | high-temperature nanomechanical stage in SEM, high vacuum | verified-full-text |
-| [Roberts2026] | freestanding BYU CNT microelectrodes, infiltrated 0, 15, 30 s at 900 C | dual-deflection bending | 10 um deflection model | 19.6, 67.7, 168 MPa (range 3.9 MPa to 1.7 GPa) | custom micromechanical test | verified-full-text |
+| [Roberts2026] | freestanding BYU CNT microelectrodes, infiltrated 0, 15, 30 s at 900 C | dual-deflection bending | small deflections (not extracted) | 19.6, 67.7, 168 MPa (range 3.9 MPa to 1.7 GPa) | custom micromechanical test | verified-full-text |
 | [Poelma2014] | pillars, aspect ratio up to 1:10, a-SiC 21.4 nm | flat punch | not extracted | strength below 1 MPa to 1.8 GPa; E to 125 GPa | nanoindenter | verified-full-text |
 
 Not tabulated because no numbers were reachable here: Berkovich indentation of forests [Qi2003,
@@ -83,25 +83,28 @@ over Dee's 1 mm forests, 125 kPa is 98 mN. Flat-punch contact stiffness 2Ea (a =
 about 100 N/m for E = 1 MPa to 2 MN/m for E = 20 GPa, so one load frame cannot test as-grown and
 fully infiltrated material with the same tip unless its stiffness is far above 2 MN/m. Buckling at 2
 to 5% strain means a 500 um forest buckles after 10 to 25 um, so elastic data need sub-micron
-displacement resolution. Forests grew at 0.19 to 0.25 um/s in Dee's reactor [Dee2019] and from 50 nm/s
-to zero over 150 s in ESEM growth [Surya2024], and Dee measured 0.08 um/s of apparent probe motion from thermal expansion during
-heating [Dee2019, verified-full-text], the same order as growth: drift must be measured, not assumed.
+displacement resolution. Forests grew at 0.19 to 0.25 um/s in Dee's reactor [Dee2019] and
+slowed from 50 nm/s to zero over 150 s in ESEM growth [Surya2024], and Dee measured 0.08 um/s of
+apparent probe motion from thermal expansion early in the run [Dee2019, verified-full-text],
+the same order as growth: drift must be measured, not assumed.
 
 ## 1. Forest mechanics
 
 Forests ("turfs", "arrays", "brushes", "foams") behave as anisotropic open-cell foams whose response
 is set by density, tortuosity and their gradients with height. Uniaxial compression shows a short
-elastic section, a sloped plateau with buckles and densification [Pathak2012, abstract-only]; buckles
-nucleate at the base where density is lowest and propagate upward [Hutchens2010; Pathak2013density,
-abstract-only]. Buckling of bonded turfs is controlled by height and effective modulus, not aspect
-ratio [Zbib2008, abstract-only], and Tong et al. found a height-independent modulus of about 0.25 MPa
-for 15 to 500 um arrays [Tong2008, abstract-only]. Rate matters: faster compression gives more
-recovery [Pathak2012, abstract-only]. Most quantitative work used flat punches on micropillars in an
-SEM (Greer, Pathak, Maschmann groups) or spherical tips and nanoDMA on dense brushes [Pathak2009,
-verified-full-text]. Lu et al. extended indentation to large displacements [Lu2012, metadata-only].
-Temperature invariance from -140 to 600 C was shown for a random SWCNT network made by the Futaba and
-Hata group, not for an aligned forest [Xu2010, abstract-only]. The ESEM growth paper quotes forest
-moduli of 1 to 100 MPa [Surya2024, verified-full-text].
+elastic section, a sloped plateau with buckles and densification [Pathak2012, abstract-only].
+Buckles form bottom to top, nucleating at the surface and spreading laterally [Hutchens2010,
+abstract-only], when density is lowest at the base [Pathak2013density, abstract-only]. Buckling of
+bonded turfs is controlled by height and effective modulus, not aspect ratio [Zbib2008,
+abstract-only], and Tong et al. found a height-independent modulus of about 0.25 MPa for 15 to 500
+um arrays [Tong2008, abstract-only]. Rate matters: faster compression gives more recovery
+[Pathak2012, abstract-only]. Much of the quantitative work cited here used flat punches on
+micropillars in an SEM (Greer, Pathak, Maschmann groups) or spherical tips and nanoDMA on dense
+brushes [Pathak2009, verified-full-text]. Lu et al. extended indentation to large displacements
+[Lu2012, metadata-only]. Temperature invariance from -140 to 600 C was shown for a random network of
+long interconnected CNTs from the Futaba and Hata group, not for an aligned forest [Xu2010,
+abstract-only]. The ESEM growth paper quotes forest moduli of 1 to 100 MPa [Surya2024,
+verified-full-text].
 
 ## 2. Growth conditions and mechanics
 
@@ -163,11 +166,17 @@ temperature, and an estimated 10 nN needed to detach a CNT [Surya2024, verified-
 in-situ methods (TEM, SEM, laser reflectivity, video, SAXS) lists no mechanical probe. Growth-rate
 mismatch has been used to bend forests on purpose [DeVolder2014, abstract-only], and BYU found that
 circumferential compression on concave substrates produces buckling defects [Morco2022,
-abstract-only]. The only resonant-cantilever precedent found is CNT growth on a heated AFM cantilever
+abstract-only]. Patterned forests lose verticality during growth by footprint and height, not
+aspect ratio alone [Simsek2026, abstract-only]. The only resonant-cantilever precedent found is CNT growth on a heated AFM cantilever
 whose resonance fell from 119.10 to 118.23 kHz, used to weigh the CNTs (1.4e-14 kg), not to measure
 stiffness [Sunden2006, abstract-only]. No substrate-curvature (wafer bow) measurement during forest
 growth was found. Closed-loop sensing and intervention during growth has been shown electrically for
-horizontal SWCNT arrays [Liu2021, abstract-only].
+horizontal SWCNT arrays [Liu2021, abstract-only]. The Missouri group (Maschmann, Calyam) is
+building automation around in-situ SEM images: tracking pillar growth kinematics
+[Safavigerdini2025, abstract-only], reinforcement learning on simulated growth [Pandey2021,
+abstract-only], LLM-guided closed-loop growth [Roy2025, abstract-only] and physics-informed
+networks for growth and mechanics [Reinhard2026, metadata-only]. None of these abstracts reports a
+mechanical measurement during growth.
 
 **Answer.** A forest has been force-probed inside the reactor during growth [Dee2019]. Nobody in these
 results has indented a growing forest with a tip smaller than the forest, retracted, and repeated, or
@@ -232,9 +241,9 @@ summary claimed the opposite, and the arXiv abstract was used instead]. Liquids 
 solids [Futaba2006, abstract-only] and capillary shrinkage depends on how easily tubes slip
 [Tawfick2013, abstract-only]; immersion in solvents changes forest mechanics reversibly [Abadi2014,
 metadata-only]. CNTs start oxidizing above about 500 C in air, which is why Bhowmick et al. tested in
-vacuum, where the modulus of their material fell from 640 to 150 MPa between room temperature and 750 C
-[Bhowmick2019, verified-full-text]; Xu et al. found the opposite (temperature invariance) for an
-SWCNT network [Xu2010, abstract-only]. The forest's history after termination (minutes in
+vacuum, where the modulus of their material fell from 640 to 150 MPa between room temperature and
+750 C [Bhowmick2019, verified-full-text]; Xu et al. found the opposite (temperature invariance) for a
+random CNT network [Xu2010, abstract-only]. The forest's history after termination (minutes in
 hydrocarbon) changes modulus about 8x [Kaiser2021, abstract-only], and delamination occurs at
 temperature during growth [Surya2024, verified-full-text]. So cooling, venting, air exposure and
 transfer to an external indenter each change the sample, and no paper measured the same forest
@@ -244,9 +253,12 @@ before and after them.
 
 **Has precedent:** force applied and height measured in the reactor during growth, with programmed
 force changes [Dee2019; HartSlocum2006]; a compression test at temperature after growth (Dee2019, Fig.
-S7); in-situ imaging of growth with strain mapping [Surya2024]; high-temperature compression of CNT
-materials in an SEM [Bhowmick2019]; mid-growth decisions from height curves for autonomous synthesis
-[Muroga2026].
+S7); in-situ imaging of growth with strain mapping and automated tracking
+[Surya2024; Safavigerdini2025]; high-temperature compression of CNT materials in an SEM
+[Bhowmick2019]; mid-growth decisions from height curves for autonomous synthesis
+[Muroga2026] and image- or simulation-driven closed-loop growth [Pandey2021; Roy2025]. Competing
+autonomy efforts therefore exist (Futaba's group and the Missouri group); what their published
+abstracts lack is a mechanical channel.
 
 **No precedent found:** (1) indenting a growing forest with a tip smaller than the forest and
 retracting, so the rest keeps growing unperturbed, at one or several sites; (2) stiffness, damping,
@@ -258,13 +270,14 @@ are what "piercing the forest while it grows" would add; the proposal should cit
 starting point and say how a local, intermittent, dynamic measurement differs from their whole-forest
 constant load, which itself changes growth above about 8.7 kPa.
 
-**Evidence and limits.** Forward citations of Dee2019 (11 works) and Hart and Slocum 2006 (26 since
-2016) were all screened by title, the in-situ ESEM paper's 2024 survey of in-situ methods lists no
-mechanical probe, and phrase searches in OpenAlex, Crossref and web search for indentation, force
-sensors, resonant cantilevers, QCM and wafer curvature during CNT growth returned nothing closer (see
-`sources.md`). Google Scholar, Edison, full patent searches, non-English literature and most
-conference abstracts were not covered, so this is "not found", not "does not exist". Run a Google
-Scholar pass through the lab Pi and a patent search before the proposal claims novelty.
+**Evidence and limits.** Forward citations of Dee2019 (11 works), Hart and Slocum 2006 (26 since
+2016), Surya2024 (14) and Hajilounezhad2019 (15 since 2021) were all screened by title; the in-situ
+ESEM paper's 2024 survey of in-situ methods lists no mechanical probe; and phrase searches in
+OpenAlex, Crossref and web search for indentation, force sensors, resonant cantilevers, QCM and
+wafer curvature during CNT growth returned nothing closer (see `sources.md`). Google Scholar,
+Edison, full patent searches, non-English literature and most conference abstracts were not covered,
+so this is "not found", not "does not exist". Run a Google Scholar pass through the lab Pi and a
+patent search before the proposal claims novelty.
 
 ## Open questions for Rob
 

@@ -1,3 +1,5 @@
+probe_kf_tee
+probe_feedthrough
 probe_bellows
 probe_frame
 probe_stage
@@ -10,12 +12,9 @@ probe_sheath
 probe_spider
 probe_heat_shield
 probe_substrate_post
-substrate_insitu
-forest_insitu
 reed_clamp
 reed_active
 reed_reference
-forest_reed
 reed_sensor
 atline_base
 iso_feet
@@ -32,8 +31,6 @@ atline_laser_sensor
 specimen_riser
 kinematic_base
 specimen_carrier
-substrate_atline
-forest_atline
 atline_lens
 atline_camera
 camera_mount
@@ -42,4 +39,3 @@ backlight_mount
 bend_fixture
 bend_rollers
 bend_foil
-forest_bend

@@ -104,9 +104,11 @@ def render_all(build, p, out: Path) -> list[str]:
 
     # 3. in-situ cold end
     lab = [(c("probe_load_cell"), "load cell (inside the gas, cold end)"), (c("probe_spider"), "sheath mount"),
-           (c("probe_heat_shield"), "radiation shield"), (c("probe_bellows"), "bellows feedthrough (KF25)"),
+           (c("probe_heat_shield"), "radiation shield"), (c("probe_bellows"), "bellows feedthrough (KF40)"),
+           (c("probe_feedthrough"), "electrical feedthrough (load cell, thermocouple)"),
+           (c("probe_kf_tee"), "KF40 tee"),
            (top("probe_stage"), "stage outside the gas"), (c("reactor_end_cap"), "end cap (placeholder)")]
-    cam = [(470, -560, 260), (500, 0, -5), (0, 0, 1)]
+    cam = [(520, -700, 300), (560, 0, -10), (0, 0, 1)]
     img = _plot(parts, meshes, cam, (1600, 900), lab, cut=True)
     imageio.imwrite(out / "insitu_cold_end.png", _caption(img, ["In-situ probe, cold end, cut at the tube axis", TAG]))
     written.append("insitu_cold_end.png")
