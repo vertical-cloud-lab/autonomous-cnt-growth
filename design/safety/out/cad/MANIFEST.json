@@ -1,0 +1,55 @@
+{
+  "generated_utc": "2026-12-09T08:33:51Z",
+  "git_commit": "ff2533ca5fea05b67ed59468198560777d8f11fb",
+  "git_dirty": false,
+  "sources": [
+    "design/safety/cad"
+  ],
+  "command": "xvfb-run -a -s \"-screen 0 1920x1080x24\" /tmp/cadvenv/bin/python design/safety/cad/model.py --render",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "pyvista": "0.49.3",
+    "pillow": "13.0.0",
+    "imageio": "2.38.2"
+  },
+  "files": [
+    {
+      "path": "SOURCES.md",
+      "bytes": 1486,
+      "sha256": "1b5b9d950dfb440386ceeacbc314d3f0c395b3a5659c048d0a8ce994d0bb1c73"
+    },
+    {
+      "path": "checks.md",
+      "bytes": 2939,
+      "sha256": "f8d858dd459696be627027d9763754ae274b9e304319b6533601d66c92875925"
+    },
+    {
+      "path": "parts.txt",
+      "bytes": 374,
+      "sha256": "1a9a7f6fe1be1ac365237dce892f7027fbd6875bfeaeff81d0a1fcf205f45332"
+    },
+    {
+      "path": "safety_layout_revA.step",
+      "bytes": 382137,
+      "sha256": "1c6975ddfb897067c9192b4c192b698457bf402a7d29552685a070b07f1c99fb"
+    },
+    {
+      "path": "safety_layout_still.png",
+      "bytes": 196852,
+      "sha256": "e1a423dbf5fa8ad7915f238eb97c22479650545fc82c2dfb6f248ac9d0df20e6"
+    },
+    {
+      "path": "safety_layout_turntable.gif",
+      "bytes": 964568,
+      "sha256": "76283b805406613cdb73650d329246cf5ed73c3c4c34aded855aadc01c9b7179"
+    },
+    {
+      "path": "safety_layout_turntable.mp4",
+      "bytes": 202676,
+      "sha256": "0097412074ef9a4962f094a17e12e25f2764065656eec1135952f2ff2c4abb35"
+    }
+  ]
+}

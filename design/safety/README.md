@@ -56,6 +56,10 @@ Status (2026-12-09, round 3): **agent-proposed, not reviewed.**
    - enclosure capture;
    - nanotube exposure.
 
+![Render, not a photo: concept layout of the lab with the gas cabinet, exhaust, detectors, enclosure, HEPA station and robot path](out/cad/safety_layout_still.png)
+
+*Render, not a photo. Concept layout with agent-proposed sizes, made by [`cad/model.py`](cad/model.py); all eight layout checks pass ([`out/cad/checks.md`](out/cad/checks.md)).*
+
 ## Why the safety system belongs to Rob's question
 
 Rob asked what this instrument can answer that a commercial CVD system cannot. The answers the other
@@ -291,6 +295,7 @@ them.
 | [`sources.md`](sources.md) | every source, how it was read, and the date | — |
 | [`worklog.md`](worklog.md), [`decisions.csv`](decisions.csv) | rounds 1 to 3, decisions DEC-970 onward | — |
 | [`edison/`](edison/) | literature queries; the Edison API returned 403, not run | — |
+| [`cad/model.py`](cad/model.py), [`out/cad/`](out/cad/) | room layout concept: gas cabinet, exhaust, detectors, enclosure, HEPA station, robot path; 8 checks (interference, path, cylinder-change zone, detector height, exhaust total, area, cabinet at the wall, service gap); still, turntable, STEP | `model.py` exits 1 on a failed check; `--plant-fault` must exit 1; `MANIFEST.json` |
 
 ## How to regenerate
 
@@ -303,6 +308,8 @@ python design/safety/safety_calcs.py --plant-fault --out /tmp/pf   # must exit 1
 python .claude/skills/bom-and-sourcing/scripts/bom_check.py design/safety/bom.csv --md design/safety/out/bom-summary.md
 python .claude/skills/requirements-and-risks/scripts/trace_check.py --dir design/safety \
     --bom design/safety/bom.csv --md design/safety/out/trace.md
+/tmp/cadvenv/bin/python design/safety/cad/model.py                  # layout checks (CadQuery venv)
+xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/model.py --render
 ```
 
 Checks that must pass: all six margins in `safety_calcs.py`, the planted fault failing, 0 errors from

@@ -27,6 +27,12 @@ decisions; they are not approvals. Approvals, when people give them, are quoted 
     - 3d65923: `facility/requirements.md` and `proposal/shared-use-plan.md`;
     - fba7eeb: `outreach/byu-ehs-safety-prereview.txt`.
   - **Then:** `dfx-review.md`, `sources.md`, this log and `decisions.csv`.
+  - **Layout model** (`cad/model.py`, 1f55eff to ff2533c):
+    - round 1 failed check C2: the O2 monitor on the wall stuck into the 1.2 m robot path;
+    - round 2 moved it beside the door, and moved the ceiling detector to the drawn side wall above
+      the cabinet;
+    - all 8 checks pass, and `--plant-fault` (HEPA station in the path) exits 1;
+    - rendering is now opt-in (`--render`), so `check_all.py` runs the checks headless; it passes.
 - **Found:**
   - **Round 1:** the cabinet margin failed. A 0.006 in. hydrogen orifice releases 109.9 slpm, which
     is 31.9 % of LFL in a 300 cfm cabinet exhaust; the check is at most 25 %.
