@@ -256,7 +256,7 @@ force changes [Dee2019; HartSlocum2006]; a compression test at temperature after
 S7); in-situ imaging of growth with strain mapping and automated tracking
 [Surya2024; Safavigerdini2025]; high-temperature compression of CNT materials in an SEM
 [Bhowmick2019]; mid-growth decisions from height curves for autonomous synthesis
-[Muroga2026] and image- or simulation-driven closed-loop growth [Pandey2021; Roy2025]. Competing
+[Muroga2026] and image- or simulation-driven closed-loop growth [Pandey2021; Roy2025], after the first closed-loop CNT growth robot, ARES, which learned to grow single-walled CNTs at targeted growth rates [Nikolaev2016, abstract-only]. Competing
 autonomy efforts therefore exist (Futaba's group and the Missouri group); what their published
 abstracts lack is a mechanical channel.
 

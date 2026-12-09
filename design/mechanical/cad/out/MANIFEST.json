@@ -1,0 +1,66 @@
+{
+  "generated_utc": "2026-12-09T08:33:55Z",
+  "git_commit": "89b8f5e334557a9fb697aff2b30683fb53831332",
+  "git_dirty": false,
+  "sources": [
+    "design/mechanical/cad"
+  ],
+  "command": "xvfb-run -a -s \"-screen 0 1920x1080x24\" /tmp/cadvenv/bin/python design/mechanical/cad/model.py --out design/mechanical/cad/out --render",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "pyvista": "0.49.3",
+    "pillow": "13.0.0",
+    "imageio": "2.38.2",
+    "imageio-ffmpeg": "0.8.2"
+  },
+  "files": [
+    {
+      "path": "animation.gif",
+      "bytes": 1755387,
+      "sha256": "5519a37134a582a020cb7469f993f942c94e470e9aff9482de3fafa61c501652"
+    },
+    {
+      "path": "animation.mp4",
+      "bytes": 202852,
+      "sha256": "607b42f3dfcff01265db265310fcb96f21fdd2be45e5ff64605744c14f9e2caf"
+    },
+    {
+      "path": "atline_station.png",
+      "bytes": 119611,
+      "sha256": "f09b1c039e02254d6ab2f82a92811ecb661ed98f45d5cf668274c4491d7dd1b3"
+    },
+    {
+      "path": "insitu_cold_end.png",
+      "bytes": 107581,
+      "sha256": "911a45c07710bae809bb4f397c9e7d721aa6f311bc9c8d088fba28bb6a0c9007"
+    },
+    {
+      "path": "insitu_hot_end.png",
+      "bytes": 306641,
+      "sha256": "492f79efad4627ebc4bd8cd851ccf6d7a7db2e205e96b7e2305d5a51232db6af"
+    },
+    {
+      "path": "mechanical_module_revA.step",
+      "bytes": 878323,
+      "sha256": "b0a3247a5838f011b59739ce2697afda7901a14cd3a268a049496411c00da4fa"
+    },
+    {
+      "path": "overview.png",
+      "bytes": 140275,
+      "sha256": "7829bf114a0eead504f593bcdabb5861ff6be7ac6a4b0a8ed4cd4c374e48d283"
+    },
+    {
+      "path": "parts.txt",
+      "bytes": 577,
+      "sha256": "f5acb1a66cd07862107f146aa402928e73ac8ff9fe15c361b04f9956e4506c90"
+    },
+    {
+      "path": "report.md",
+      "bytes": 6410,
+      "sha256": "f75b0be28c170e5273d9cf8a0e99a5d1dab624f5fc51eddb4d0f6e354401ea19"
+    }
+  ]
+}

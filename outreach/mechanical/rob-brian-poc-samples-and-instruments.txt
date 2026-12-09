@@ -1,24 +1,20 @@
 To: Rob Davis; Brian Jensen
-Subject: Mechanical testing for the MRI instrument: three quick questions before the proof-of-concept tests
+Subject: Mechanical testing for the MRI instrument: samples and an indenter for a first test
 
 Hi Rob and Brian,
 
-Following up on Brian's nanoindentation idea and Rob's foil-bending and cyclic-loading ideas from
-Tuesday, I drafted a mechanical testing module for the instrument: a force-measuring probe that reaches
-into the growth zone through the reactor's end cap, and a small test station beside the reactor that
-compresses, cycles and bends forests within minutes of growth. Before building anything, I'd like to run
-three small tests on forests your group already grows. Three questions:
+I drafted the mechanical testing module from Tuesday's ideas: Brian's custom-tip indentation and
+Rob's cyclic loading and foil bending. It has a probe that reaches into the growth zone through the
+end cap, and a small station beside the reactor that tests each forest within minutes of growth.
 
-1. Does BYU have a nanoindenter or a low-force mechanical tester we could use in December (whose, and
-   where)? If not, the closest one I found is the TI Premier at the University of Utah Nanofab.
-2. Do you have forests of a few heights (about 0.2 to 2 mm), grown under two conditions you expect to
-   differ, and some carbon-infiltrated ones, that we could compress and indent?
-3. Could we grow a few forests on thin stainless foil (25 and 50 um) with the usual alumina and iron
-   catalyst, side by side with a silicon chip, for Rob's bending test?
+Before building anything, I'd like to test forests you already grow. Three questions:
 
-The plan, the candidate science questions and the parts list are in pull request 29 of the
-autonomous-cnt-growth repository. The main open question is which of the five candidate questions you
-think only this instrument can answer.
+1. Is there a nanoindenter or low-force tester at BYU we could use in December?
+2. Do you have forests about 0.2 to 2 mm tall from two growth conditions, plus some infiltrated ones?
+3. Could we grow a few forests on 25 and 50 um stainless foil, next to a silicon chip?
+
+Pull request 29 has the plan. The main open question: which of the five candidate science
+questions can only this instrument answer?
 
 Thanks,
 Sterling
