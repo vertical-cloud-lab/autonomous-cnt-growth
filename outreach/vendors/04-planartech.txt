@@ -1,0 +1,42 @@
+To: Sales, planarTECH (planarGROW; contact form: https://www.planartech.com/aboutcontact.html)
+Subject: Custom planarGROW for carbon nanotube forests with optical ports (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+Your site says few customers take the default configuration, so we would like to know how far a
+planarGROW could be adapted as the reactor core of our instrument. Part of the proposal is showing
+what can be bought and what has to be built, so "we don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your planarGROW systems fits, with the full model or configuration code, and its key
+   specifications for forest growth at 650 to 800 °C in ethylene, hydrogen, argon or helium and
+   water vapor, at atmospheric and low pressure, with fast cooling.
+2. What you could supply beyond the standard product: radial optical ports or quartz flats over
+   the growth zone, a sliding or split furnace for fast cooling, ethylene and water-vapor
+   delivery, and a supported operating system on the control PC. Have you done anything similar,
+   for example the CNT pilot-production systems you have built for US customers?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run the planarGROW (its LabVIEW software and PLC): is there a
+   documented interface (API, SDK or command protocol), at what cost, and can raw data be exported
+   in an open format?
+5. Where it is made, and whether you can quote delivery to Provo, Utah, with duties included.
+6. Whether STEP models and dimensioned drawings are available.
+7. Whether you would supply the LabVIEW source or a documented PLC interface (for example Modbus
+   or OPC UA), and what service and warranty response the Texas office gives.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

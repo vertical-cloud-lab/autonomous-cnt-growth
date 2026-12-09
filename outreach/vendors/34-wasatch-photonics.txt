@@ -1,0 +1,42 @@
+To: Sales, Wasatch Photonics (contact page: https://wasatchphotonics.com/contact/)
+Subject: 532 nm Raman for in-situ CNT forest growth, from a Utah lab (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+We want Raman spectra of each forest while it grows at 650 to 800 °C, through a fused-silica
+window 50 to 300 mm away, every 1 to 10 s. Part of the proposal is showing what can be bought and
+what has to be built, so "we don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your systems (a WP 532XL with the camera you recommend, a WP-532-SOL laser and the
+   external probe, or a cooled WP 532X) fits, with the full model or configuration code, and its
+   key specifications for coverage of about 100 to 3000 cm⁻¹ in one exposure, the edge filter's
+   cut-on and optical density, and throughput with a 50 to 300 mm focal-length collection lens.
+2. What you could supply beyond the standard product: a long-focal-length collection lens on the
+   probe's SM05 adapter or the XL's cage input. Have you done anything similar, for example a
+   bespoke or OEM Raman system that looks into a process chamber?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run it through a documented interface: Wasatch.PY seems to cover
+   the spectrometer, but can the laser's power, enable and interlock also be set and read from
+   Python, what are the hardware trigger's latency and jitter, and can raw data be exported in an
+   open format?
+5. Where it is made (Logan or North Carolina).
+6. Whether STEP models and dimensioned drawings are available.
+7. Whether an academic price can hold through January 2027.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

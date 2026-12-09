@@ -1,0 +1,41 @@
+To: Sales, Williamson Corporation (contact page: https://www.williamsonir.com/contact-us/)
+Subject: Ratio pyrometer for a substrate under a growing CNT forest, 650 to 800 °C (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+We want the substrate temperature (silicon or stainless steel foil) at 650 to 800 °C through a
+fused-silica window while a forest grows on it, which raises the emissivity from about 0.7 to
+about 0.99. Part of the proposal is showing what can be bought and what has to be built, so "we
+don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your pyrometers (a Pro Series DWF fiber dual-wavelength unit with the interface
+   module, or an MW unit) fits, with the full model or configuration code, and its key
+   specifications for the wavelength set for that target through fused silica, whether the
+   real-time emissivity output tracks that rise, and the minimum spot at 150 to 400 mm.
+2. What you could supply beyond the standard product: a fiber head rated for the ambient beside
+   the furnace, and traceable calibration. Have you done anything similar, for example silicon CVD
+   and CVD diamond, or measurement through dirty vacuum-chamber windows?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run the interface module (its digital protocol and rate, with
+   Python or LabVIEW examples): is there a documented interface (API, SDK or command protocol), at
+   what cost, and can raw data be exported in an open format?
+5. Where it is made.
+6. Whether STEP models and dimensioned drawings are available.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

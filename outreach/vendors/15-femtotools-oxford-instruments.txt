@@ -1,0 +1,44 @@
+To: Sales, FemtoTools nanoindentation, Oxford Instruments Group (contact page: https://nanoindentation.oxinst.com/service/contact-us)
+Subject: FemtoTools head for CNT forests in hydrogen at 650 to 800 °C (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+We need flat-punch compression, cyclic loading and three-point bending of forests 0.1 to 2 mm
+tall, some grown on 25 to 50 µm stainless steel foil, ideally at growth temperature and in the
+growth gas. That means either a head mounted at the growth chamber or an indenter at a station the
+robot serves. Part of the proposal is showing what can be bought and what has to be built, so "we
+don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your instruments (an NMT04 head, the iX05 or the i04) fits, with the full model or
+   configuration code, and its key specifications for force range and noise of the
+   high-temperature and 2 N probes, the largest flat punch, whether the coarse axis can compress a
+   1 to 2 mm forest under force feedback, and the dynamic frequency range.
+2. What you could supply beyond the standard product: backfilling the iX05 chamber with hydrogen
+   and argon (and ethylene) at 650 to 800 °C, an NMT04 head on our own growth chamber, and whether
+   MEMS probes tolerate hydrogen and carbon deposits. Have you done anything similar, for example
+   the NMT04 built into SEM and FIB systems, or another custom chamber?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run a test from outside and stream the 2 MHz raw data: is there a
+   documented interface (API, SDK or command protocol), at what cost, and can raw data be exported
+   in an open format?
+5. Where it is made, whether you can quote delivery to Provo, Utah, with duties included, and who
+   provides service in the US.
+6. Whether STEP models and dimensioned drawings are available.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

@@ -1,0 +1,41 @@
+To: Sales, Optris IR Sensing, US office (contact page: https://optris.com/us/contact/)
+Subject: Two-color fiber pyrometer for a substrate under a growing CNT forest (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+We want the substrate temperature (silicon or stainless steel foil) at 650 to 800 °C through a
+fused-silica window while a forest grows on it, which raises the emissivity from about 0.7 to
+about 0.99. Part of the proposal is showing what can be bought and what has to be built, so "we
+don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your pyrometers (a CTratio 1M or 2M with the Modbus TCP kit) fits, with the full model
+   or configuration code, and its key specifications for whether one-color and two-color values
+   stream together over Modbus TCP at 100 Hz or faster, and how smart-ratio mode handles that
+   emissivity change through a fused-silica viewport.
+2. What you could supply beyond the standard product: a vacuum fiber feedthrough, and use of the
+   fiber head near hydrogen and ethylene. Have you done anything similar, for example your
+   application note on fiber CTratio pyrometers during polysilicon CVD?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run the pyrometer over Modbus TCP: is there a documented interface
+   (API, SDK or command protocol), at what cost, and can raw data be exported in an open format?
+5. Where it is made, and whether you can quote delivery to Provo, Utah, with duties included.
+6. Whether STEP models and dimensioned drawings are available.
+7. The calibration certificate supplied.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

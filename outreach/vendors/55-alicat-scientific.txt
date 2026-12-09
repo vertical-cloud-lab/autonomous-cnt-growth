@@ -1,0 +1,42 @@
+To: Sales, Alicat Scientific, Tucson, Arizona (quote page: https://www.alicat.com/quote-request/)
+Subject: Mass flow controllers for hydrogen and ethylene under software and hardware control (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+Our own software will set and read every flow, and a hardware interlock has to be able to close
+each controller's valve regardless of software. Part of the proposal is showing what can be bought
+and what has to be built, so "we don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your mass flow controllers fits, with the full model or configuration code, and its
+   key specifications for hydrogen and ethylene at 0 to 2 slm, argon or helium at 0 to 5 slm, and
+   the accuracy of the preloaded hydrogen and ethylene calibrations compared with a gas-specific
+   calibration.
+2. What you could supply beyond the standard product: the -X build for hazardous areas (is it
+   Class I Div 2 Group B, for hydrogen?), and a valve that closes on a hardware input or on loss
+   of communication. Have you done anything similar, for example MFCs on a CVD system or in a
+   self-driving laboratory?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run the controllers over Modbus TCP or EtherNet/IP (you already
+   publish the serial and Modbus manuals): is there a documented interface (API, SDK or command
+   protocol), at what cost, and can raw data be exported in an open format?
+5. Where it is made.
+6. Whether STEP models and dimensioned drawings are available.
+7. Whether education pricing and FastTrack delivery apply to these units.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

@@ -1,0 +1,42 @@
+To: Sales, Thermcraft, Winston-Salem, North Carolina (quote form on https://thermcraftinc.com/)
+Subject: Custom split tube furnace with sight ports and probe access (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+We are likely to build the reactor around a custom furnace, and your split furnaces built around
+customers' test rigs are close to what we need. Part of the proposal is showing what can be bought
+and what has to be built, so "we don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your split tube furnaces fits, with the full model or configuration code, and its key
+   specifications for a 50 to 80 mm quartz tube, a growth zone uniform within about ±2 °C over 100
+   mm, and a 900 °C rating.
+2. What you could supply beyond the standard product: two to four radial sight ports (12 to 25 mm)
+   aimed at the growth zone, top or axial access for a probe or indenter, and a fast-opening or
+   rolling option for quenching. Have you done anything similar, for example your split furnace
+   with a vestibule for measurement fixtures on a vibration-test rig?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run the furnace controller (we would like Modbus and an
+   independent over-temperature limit): is there a documented interface (API, SDK or command
+   protocol), at what cost, and can raw data be exported in an open format?
+5. Where it is made.
+6. Whether STEP models and dimensioned drawings are available.
+7. Whether the control panel can be NRTL-listed, and the price of one prototype compared with a
+   final unit.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University
