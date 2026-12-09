@@ -362,11 +362,16 @@ test has run.
 7. **Collaborators:** would you want to ask Matthew Maschmann's group (mesoscale growth and
    compression models) or the Hart group about using their codes? Any message would be drafted
    under `outreach/` for Sterling to send; none is drafted yet.
+8. **How sharp is the growth window in your furnace?** When you change ethylene flow or
+   temperature a little away from a good recipe, does forest height fall off gradually or drop
+   suddenly? Section 6.4 found that this decides whether a closed loop beats a designed grid.
 
 ## 10. Sources
 
 Literature, with verification status, is in [`literature/references.md`](literature/references.md)
-(manual search, 2026-12-09). Edison could not run this session: its API refused the repo's key
+(manual search, 2026-12-09; query log in [`literature/sources.md`](literature/sources.md)). Every
+paper cited above is there with its DOI, what was read (full text, abstract or metadata only) and
+the numbers taken from it. Edison could not run this session: its API refused the repo's key
 (403 at login); the queries and script are in [`literature/edison/`](literature/edison/) for a
 follow-up once Sterling renews the API key. Policy: OSTP/OMB M-26-16, [`reference/policy/`](../reference/policy/README.md),
 quotes checked against the PDF text on the pages cited.
