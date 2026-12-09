@@ -152,6 +152,9 @@ named task.
 | Station fiducial | one 40 mm AprilTag per hand-off, pose in the station's CAD | all |
 | Docking lane | 100 mm gap along the bench front, straight approach from beyond the bench end | facility (issue 25) |
 | Gas cabinet | at least 500 mm from every robot part; placed away from the route (northeast corner here) | safety (issue 25) |
+| Robot commands and status | only through documented interfaces: UR RTDE or the UR ROS 2 driver, and MiR's REST API (REQ-714); the scheduler and drivers are the autonomy task's | autonomy (issue 24) |
+| Hand-off handshake | the station reports ready (tray out, carrier at or below 60 °C, door open) before the robot moves in, and the robot reports clear before the station moves (REQ-704, REQ-705) | autonomy (issue 24), growth, mechanical |
+| Transfer record | one entry per transfer: carrier code, station, time, dock pose, fiducial correction, gripper width and force, in the run record's format (REQ-710) | autonomy (issue 24) |
 
 ### 4.4 What the checks found, and the fixes
 
