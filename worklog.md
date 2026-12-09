@@ -41,9 +41,9 @@ release notes).
   stills, uploaded unlisted to the lab's YouTube channel (https://www.youtube.com/watch?v=hOU6FQiWI-M);
   `docs/overview.md` with 60 open questions for Rob and Brian (and 8 for BYU offices), each with its
   source line, de-duplicated from the subsystem documents.
-- **Checks on the final tree:** `check_all.py` 36 of 36 pass (exit 0, 3 min 37 s); trace check 0 errors,
+- **Checks on the final tree:** `check_all.py` 36 of 36 pass (exit 0, 3 min 46 s); trace check 0 errors,
   2 warnings (SQ-72 and SQ-73 have no commercial check yet); interface check 3 pass, 11 known open, 0
-  unexpected; memo quotes 70 checked, 0 errors.
+  unexpected; memo quotes 74 checked in 95 files (now including `docs/`), 0 errors.
 - **Other fixes:** `check_all.py` now runs every subsystem BOM and assembly replay, the roll-up check,
   the interface check and each task's own self-check; the robotics check needed `python-fcl` in the
   CAD venv; stale manifests (growth build images, in-situ analysis and CAD) regenerated; two DOIs added
