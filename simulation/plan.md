@@ -254,15 +254,26 @@ pass criteria are set here, before any data.
 
 ## 8. Design-for-X notes from simulation
 
-| Topic | What simulation says | Action |
+Simulation designs no parts, so the design-for-X skill's part-by-part review (process, insertion
+path, fasteners, tools) belongs to the subsystem tasks. The rows below are where a simulation or
+hand calculation sets a rule or a number for them. Hazards go to the safety task (issue 25), which
+keeps `requirements/risks.csv` and sets each BYU risk level; no level is set here.
+
+| Topic | What simulation says | Action, and who owns it |
 |---|---|---|
-| Safety (flammable gas, hot surfaces) | Residence times of seconds and buoyant recirculation mean the hot zone holds a few hot-zone volumes of ethylene and hydrogen at any time; the purge before opening must clear the recirculation cells, not just one tube volume | purge time from model D for the chosen reactor, checked by an exhaust sensor; until then, purge at least 5 hot-zone volumes (agent-proposed) |
-| Safety (windows, seals) | Optical access for in-situ height puts windows near hot gas | model D gives window and seal temperatures before the seal material is chosen |
-| Test | The height sensor's noise and rate set what the loop can learn (section 6.3) | requirement for the in-situ task: noise ≤ 1 % of final height, ≥ 10 samples per lifetime |
-| Automation | In-run decisions need a fit in under a second; model A's fit takes milliseconds | fitting runs on the instrument's control computer |
-| Manufacture and assembly | none from simulation yet | model D before fixtures near the hot zone are drawn |
-| Cost | First ORC round about 8,000 core-hours; ORC's allocation and charging rules for this project are not yet checked | Sterling or Rob to confirm with BYU's Office of Research Computing |
-| Service | Models must be refitted when the catalyst, gas or reactor changes | the planner refits model A after every run; the prior is replaced, not trusted, once the instrument's own data disagree |
+| Gas safety: purge | Residence times of 1.7 to 16 s and Gr/Re² of 27 to 5,500 (section 6.5): buoyancy drives recirculation cells that can hold gas longer than the mean residence time. Five volume changes take a well-mixed tube from 40 % ethylene or 60 % hydrogen (the richest feeds in section 6.5) to about a tenth of the lower explosive limit (e^−5 = 0.7 %; limits about 2.7 and 4 vol %, to be checked on the supplier's SDS). Dead zones exchange more slowly than that | until model D runs for the chosen reactor: purge at least 5 tube volumes, counted at room temperature (the slower case), before heating and after growth (agent-proposed); an exhaust gas sensor confirms it at commissioning. Growth system (issue 19), safety (issue 25) |
+| Gas safety: exhaust | The feeds are far above the lower explosive limits. Gas-phase reactions convert at most about a third of the ethylene (qualitative), and a 1 mm forest on 1 cm² holds 1 to 10 mg of carbon (density 0.01 to 0.1 g/cm³, agent-proposed) against about 1 g of carbon in 10 min of 100 sccm ethylene, so nearly all the ethylene and hydrogen leave through the exhaust | the exhaust line is flammable service up to the dilution or burn-off point that BYU EHS approves: metal tubing, leak-tested, no air ingress. Safety (issue 25) |
+| Heat: windows and seals | Optical access for in-situ height puts windows and their seals near hot gas | a 1-D conduction estimate, then model D, gives window and seal temperatures before the seal compound is chosen; seals stay below the compound's rating. Growth system (issue 19) |
+| In-situ measurement | The height sensor's noise and rate set what the loop can learn (section 6.3). A constant scale error in height changes only the growth rate β, not λ or k; drift during a run (window coating, thermal motion of the optics) biases all three | requirement for the in-situ task (issue 20): noise ≤ 1 % of the final height, ≥ 10 samples per catalyst lifetime, drift over one run below the noise, and a height reference in the field of view checked every run |
+| Automation | In-run decisions need a fit in under a second; model A's fit takes milliseconds. The fit needs height, temperature and gas flows on one time base | the fit runs on the instrument's control computer; one log format, time-stamped from one clock. Autonomy and control (issue 24) |
+| Test | [`closed_loop.py`](growth-kinetics/closed_loop.py) already drives a simulated furnace built on model A | the control task's simulated devices reuse model A's fitted parameters, so the loop is tested end to end before hardware (POC-S4). Issue 24 |
+| Manufacture and assembly | None from simulation yet | model D before fixtures near the hot zone are drawn; model H sizes the load cell and stage of the mechanical module (issue 21) |
+| Service | The fitted parameters belong to one catalyst, gas and reactor. Carbon will coat the tube and windows; simulation does not predict how fast | the planner refits model A after every run and drops the prior once the instrument's own data disagree with it; cleaning intervals come from the first runs |
+| Cost | First ORC round about 8,000 core-hours; ORC's allocation and charging rules for this project are not checked | Sterling or Rob to confirm with BYU's Office of Research Computing |
+
+**Not checked here:** robot reach and hand-offs at the furnace (robotics task, issue 23); the laser
+class of any in-situ sensor (issue 20); electrical layout; BYU risk levels. No proof-of-concept
+test has run.
 
 ## 9. Open questions for Rob
 
