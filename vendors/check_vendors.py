@@ -3,6 +3,7 @@
 
     python vendors/check_vendors.py            # check vendors/vendors.csv and outreach/vendors/*.txt
     python vendors/check_vendors.py --selftest # plant faults in temporary drafts and show each is caught
+    python vendors/check_vendors.py --write-tables  # regenerate the vendor tables inside landscape.md
 
 What it checks:
 
@@ -24,6 +25,8 @@ outreach/vendors/*.txt (the drafts, in issue 9's format)
 
 vendors/landscape.md
   - names every vendor in vendors.csv and links every draft
+  - the per-category tables between <!-- table:KEY --> and <!-- /table:KEY --> match vendors.csv
+    (they are generated from it: edit the CSV, then run --write-tables)
 
 Exits 1 on any error. Warnings do not fail the check.
 """
@@ -198,7 +201,82 @@ def check_csv(errors: list[str], warnings: list[str]) -> list[dict]:
     return rows
 
 
-def run(errors: list[str], warnings: list[str]) -> None:
+# The landscape's per-category tables are generated from vendors.csv, never edited by hand.
+SECTIONS = {
+    "cvd": ("cvd-system", "hot-zone"),
+    "nano": ("nanoindentation", "micromechanical-frame", "indenter-tips", "frame-parts"),
+    "optics": ("height-sensor", "imaging", "thin-film-metrology", "raman", "pyrometer", "mass-balance"),
+    "robots": ("robot", "robot-accessory"),
+    "gas": ("gas-detection", "gas-safety-hardware", "gas-cabinet", "gas-supply", "mfc", "h2-generator"),
+}
+TABLE_RE = re.compile(r"(<!-- table:(\w+) -->\n)(.*?)(<!-- /table:\2 -->)", re.S)
+
+
+def _usd(x: float) -> str:
+    if x >= 10000:
+        return f"${x / 1000:,.0f}k"
+    if x >= 1000:
+        return f"${x / 1000:.1f}k"
+    return f"${x:,.0f}"
+
+
+def _cell(s: str) -> str:
+    return " ".join(s.replace("|", "/").split()) or "not found"
+
+
+def render_table(rows: list[dict], key: str) -> str:
+    cats = SECTIONS[key]
+    out = ["| Draft | Vendor | Sells | Price band (basis) | Lead time (basis) | Precedent | Made in | Interface |",
+           "|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        if r["category"] not in cats:
+            continue
+        d = r["draft"].strip()
+        draft = f"[{r['no']}](../{d})" if d else "none"
+        lo, hi = num(r["price_low_usd"]), num(r["price_high_usd"])
+        if lo is None:
+            price = "not found"
+        else:
+            band = _usd(lo) if lo == hi else f"{_usd(lo)} to {_usd(hi)}"
+            price = f"{band} ({r['price_basis']})"
+        llo, lhi = num(r["lead_weeks_low"]), num(r["lead_weeks_high"])
+        if llo is None:
+            lead = "not found"
+        else:
+            span = f"{llo:g}" if llo == lhi else f"{llo:g} to {lhi:g}"
+            lead = f"{span} wk ({r['lead_basis']})"
+        out.append("| " + " | ".join([draft, _cell(r["vendor"]), _cell(r["sells"]), price, lead,
+                                      _cell(r["precedent"]), _cell(r["made_in"]), _cell(r["interface"])]) + " |")
+    return "\n".join(out) + "\n"
+
+
+def check_tables(rows: list[dict], text: str, errors: list[str]) -> str:
+    """Return the text with regenerated tables; record an error for each stale or missing one."""
+    covered = {c for cats in SECTIONS.values() for c in cats}
+    for r in rows:
+        if r["category"] not in covered:
+            errors.append(f"vendors.csv: category {r['category']!r} ({r['vendor']}) has no landscape table")
+    found = set()
+
+    def sub(m: re.Match) -> str:
+        key = m.group(2)
+        found.add(key)
+        if key not in SECTIONS:
+            errors.append(f"landscape.md: unknown table {key!r}")
+            return m.group(0)
+        new = render_table(rows, key)
+        if m.group(3) != new:
+            errors.append(f"landscape.md: table {key!r} is stale; run check_vendors.py --write-tables")
+        return m.group(1) + new + m.group(4)
+
+    text = TABLE_RE.sub(sub, text)
+    for key in SECTIONS:
+        if key not in found:
+            errors.append(f"landscape.md: missing table markers for {key!r}")
+    return text
+
+
+def run(errors: list[str], warnings: list[str], write_tables: bool = False) -> None:
     rows = check_csv(errors, warnings)
     listed = {r["draft"].strip() for r in rows if r["draft"].strip()}
     files = sorted(DRAFTS.glob("*.txt")) if DRAFTS.exists() else []
@@ -209,6 +287,14 @@ def run(errors: list[str], warnings: list[str]) -> None:
             errors.append(f"{rel}: not listed in vendors.csv")
     if LANDSCAPE.exists():
         text = LANDSCAPE.read_text(encoding="utf-8")
+        table_errors: list[str] = []
+        new_text = check_tables(rows, text, table_errors)
+        if write_tables:
+            LANDSCAPE.write_text(new_text, encoding="utf-8")
+            print("rewrote the tables in vendors/landscape.md")
+            table_errors = [e for e in table_errors if "is stale" not in e]
+            text = new_text
+        errors.extend(table_errors)
         for r in rows:
             if r["vendor"] not in text:
                 errors.append(f"landscape.md does not name {r['vendor']}")
@@ -272,6 +358,19 @@ def selftest() -> int:
         check_draft(p2, e, w)
         print(f"planted fault 'bad file name': {'caught' if e else 'MISSED'}")
         bad += not e
+    row = {c: "" for c in COLUMNS}
+    row.update(no="01", vendor="Example Corp", category="robot", sells="arms", price_low_usd="100",
+               price_high_usd="200", price_basis="estimate", lead_basis="not-found", made_in="US",
+               draft="outreach/vendors/01-example.txt")
+    fresh = "<!-- table:robots -->\n" + render_table([row], "robots") + "<!-- /table:robots -->"
+    e = []
+    check_tables([row], fresh, e)
+    stale_ok = not any("robots" in x for x in e)
+    e = []
+    check_tables([row], fresh.replace("$100 to $200", "$100 to $900"), e)
+    stale_caught = any("is stale" in x for x in e)
+    print(f"fresh table: {'pass' if stale_ok else 'FAIL'}; planted fault 'stale table': {'caught' if stale_caught else 'MISSED'}")
+    bad += (not stale_ok) + (not stale_caught)
     print("selftest:", "pass" if not bad else f"FAIL ({bad})")
     return 1 if bad else 0
 
@@ -279,12 +378,13 @@ def selftest() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--selftest", action="store_true", help="plant faults in temporary drafts and check each is caught")
+    ap.add_argument("--write-tables", action="store_true", help="regenerate the vendor tables in landscape.md from vendors.csv")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
     errors: list[str] = []
     warnings: list[str] = []
-    run(errors, warnings)
+    run(errors, warnings, write_tables=a.write_tables)
     for w in warnings:
         print("WARN", w)
     for e in errors:
