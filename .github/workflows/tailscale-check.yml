@@ -1,0 +1,54 @@
+name: Tailscale check
+
+# Manual, read-only proof that CI can reach the CubXL Pi and browse through it:
+# joins the tailnet the same way claude.yml does (federated identity, no stored
+# secret), shows the runner's tags, checks the Pi on tcp:22, logs in over
+# Tailscale SSH (hostname/uptime/id only), then opens an SSH SOCKS tunnel
+# through the Pi and prints the exit network's organization, never an IP.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CUBXL_PI_USERNAME: ${{ vars.CUBXL_PI_USERNAME }}
+      CUBXL_PI_HOSTNAME: ${{ vars.CUBXL_PI_HOSTNAME }}
+    steps:
+      - name: Connect to Tailscale
+        id: join
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:rpi-5-des4
+
+      - name: Runner tags and peer status
+        run: |
+          tailscale status --json | jq '{self_tags: .Self.Tags, peers: [.Peer[] | {online: .Online, tags: .Tags}]}'
+
+      - name: CubXL Pi answers on tcp:22
+        id: tcp
+        run: |
+          timeout 20 bash -c "until nc -z -w 3 \"$CUBXL_PI_HOSTNAME\" 22; do sleep 2; done"
+          echo "tcp:22 reachable"
+
+      - name: Read-only SSH login
+        if: ${{ steps.tcp.outcome == 'success' }}
+        run: |
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 \
+            "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un && uname -m'
+
+      - name: Exit network through the SOCKS tunnel (organization only)
+        if: ${{ steps.tcp.outcome == 'success' }}
+        run: |
+          echo "runner exit:  $(curl -fsS --max-time 15 https://ipinfo.io/org || echo unknown)"
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ExitOnForwardFailure=yes \
+            -f -N -D 127.0.0.1:1080 "$CUBXL_PI_USERNAME@$CUBXL_PI_HOSTNAME"
+          echo "tunnel exit:  $(curl -fsS --max-time 20 --socks5-hostname 127.0.0.1:1080 https://ipinfo.io/org || echo unknown)"
+          pkill -f -- "-D 127.0.0.1:1080" || true

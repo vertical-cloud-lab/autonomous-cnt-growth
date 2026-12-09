@@ -56,6 +56,11 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # Edison Scientific (literature and analysis queries). See CLAUDE.md.
       EDISON_PLATFORM_API_KEY: ${{ secrets.EDISON_PLATFORM_API_KEY }}
+      # The CubXL Pi (tag:rpi-5-des4), the exit for browser searches that sites
+      # block on runners. Variables, not secrets: a hostname grants nothing on
+      # its own, and a 3-character secret would be masked everywhere in logs.
+      CUBXL_PI_HOSTNAME: ${{ vars.CUBXL_PI_HOSTNAME }}
+      CUBXL_PI_USERNAME: ${{ vars.CUBXL_PI_USERNAME }}
       # Allow long-blocking foreground commands (e.g., Edison polling)
       BASH_DEFAULT_TIMEOUT_MS: "900000" # 15 min default per Bash call
       BASH_MAX_TIMEOUT_MS: "3600000" # 60 min ceiling per Bash call
@@ -69,6 +74,21 @@ jobs:
         with:
           fetch-depth: 0        # all history, all branches
           filter: blob:none     # ...without historical blobs (i.e., low total size)
+
+      # Join the lab tailnet as an ephemeral node (removed at job end) carrying
+      # tag:rpi-5-des4, the CubXL Pi's tag, so a session can SSH to that Pi and
+      # route a browser through it when a site blocks datacenter IPs (CLAUDE.md,
+      # "Searching through the lab Pi"). Federated identity (GitHub OIDC): no
+      # Tailscale secret is stored. The identity issues keys only for this exact
+      # tag set, so keep tags: identical in claude.yml, claude-super.yml and
+      # tailscale-check.yml.
+      - name: Connect to Tailscale
+        continue-on-error: true
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:rpi-5-des4
 
       - name: Pick a seat from the token pool
         id: pick
