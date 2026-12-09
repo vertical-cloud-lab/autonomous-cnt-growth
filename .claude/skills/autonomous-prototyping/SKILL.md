@@ -34,6 +34,10 @@ checks against processing and assembly.
 The proposal skills (draft-feedback, mock-reviewer, proposal-consistency-check, proposal-editor)
 run beside it on the records as they stand.
 
+Invoke each step's skill when you reach that step, not all of them at the start: after a compaction
+only 25K tokens of skills come back (CLAUDE.md, "Context budget"), so re-invoke the current step's
+skill then, and keep progress in the step's output files rather than in the conversation.
+
 Simulation goes where the decision it informs is made: hand estimates at the concept, heat and
 stress analysis during detailed design, process models alongside the proof of concept. Steps 4 to 10
 repeat per subsystem; the subsystems are frozen together at design freeze.

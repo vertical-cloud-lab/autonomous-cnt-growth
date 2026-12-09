@@ -60,6 +60,14 @@ repo layout and who decides what. The others, by when they apply:
 | provenance | end of every session; every decision, approval, generated file and release |
 | draft-feedback, mock-reviewer, proposal-consistency-check, proposal-editor | working on the MRI proposal |
 
+**Context budget.** `@claude` runs use Opus 5.5 with the 1M-token window, but auto-compaction starts at
+about 367K tokens, and after a compaction invoked skills come back at most 5K tokens each and 25K in
+total. So: invoke a skill when its step starts, not all of them up front; re-invoke the one you're working
+with after a compaction; keep state in files (the provenance work log, decision log, BOM), not in the
+conversation; and read large outputs (Whisper JSON, logs, CSVs, vendor pages) with `head`, `grep` or a
+short script rather than whole. Hand multi-hour parallel work to separate runs rather than stretching
+one context.
+
 Sources and licenses of the adapted material are in [`.claude/skills/NOTICE.md`](.claude/skills/NOTICE.md);
 what the lab's other repos have, and what they lack, is in [`docs/skills-inventory.md`](docs/skills-inventory.md).
 
