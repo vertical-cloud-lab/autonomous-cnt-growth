@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-09T08:29:32Z",
-  "git_commit": "2ac49b8e5d842c14ff36969b0084fcce714a08af",
+  "generated_utc": "2026-12-09T08:35:27Z",
+  "git_commit": "f6e7fa8885ae71216c84c2854d0312e53c575047",
   "git_dirty": false,
   "sources": [
     "simulation/reactor/reactor_handcalc.py"
@@ -15,8 +15,8 @@
   "files": [
     {
       "path": "reactor_handcalc.json",
-      "bytes": 5806,
-      "sha256": "69e66d7e35ffbcfdd261b17d8af11634adf269d1b347a56a377628e743339de8"
+      "bytes": 6810,
+      "sha256": "ad7738fad64f661a2505077a4e110a61f9f38cd7e632122cf923e4806d4b4c01"
     }
   ]
 }
