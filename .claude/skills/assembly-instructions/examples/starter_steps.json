@@ -1,0 +1,39 @@
+{
+  "assembly": "growth reactor concept (cad_starter.py placeholder)",
+  "rev": "A",
+  "source": ".claude/skills/cad-and-visualization/scripts/cad_starter.py",
+  "bom_ids": ["G1", "G2", "G3", "G4", "G5", "C1"],
+  "before": {
+    "tools": ["4 mm hex key"],
+    "consumables": ["lint-free wipes, isopropanol (clean the quartz before fitting)"],
+    "safety": ["Furnace cold and unplugged. Gas off at the cylinder."]
+  },
+  "callouts": {
+    "B1": {"bom_id": "G2", "label": "Clamshell furnace", "cad_parts": ["furnace"]},
+    "B2": {"bom_id": "G1", "label": "Quartz process tube", "cad_parts": ["process_tube"]},
+    "B3": {"bom_id": "G3", "label": "Quartz boat", "cad_parts": ["boat"]},
+    "B4": {"bom_id": "G5", "label": "Substrate, 10 mm square", "cad_parts": ["substrate"]},
+    "B5": {"bom_id": "C1", "label": "Height sensor head", "cad_parts": ["height_sensor"]},
+    "G1": {"bom_id": "G4", "label": "End cap with axial port", "cad_parts": ["cap_left", "cap_right"]}
+  },
+  "allowed_contact": [["boat", "substrate"]],
+  "steps": [
+    {"n": 1, "title": "Place the furnace", "action": "Set the furnace on the bench, hinge at the back.",
+     "parts": [{"callout": "B1", "qty": 1}], "render": "img/step1.png"},
+    {"n": 2, "title": "Slide the tube in", "action": "Slide the tube through the furnace bore until centered.",
+     "parts": [{"callout": "B2", "qty": 1, "insert": [1, 0, 0]}], "checks": ["Equal tube length out of each side"],
+     "render": "img/step2.png"},
+    {"n": 3, "title": "Fit the left cap", "action": "Push the left cap onto the tube end until it seats.",
+     "parts": [{"callout": "G1", "qty": 1, "cad_parts": ["cap_left"], "insert": [1, 0, 0]}], "render": "img/step3.png"},
+    {"n": 4, "title": "Load the boat", "action": "Set the substrate on the boat and slide both in from the right to the furnace center.",
+     "parts": [{"callout": "B3", "qty": 1, "insert": [-1, 0, 0]}, {"callout": "B4", "qty": 1, "insert": [-1, 0, 0]}],
+     "render": "img/step4.png"},
+    {"n": 5, "title": "Fit the right cap", "action": "Push the right cap onto the tube end until it seats.",
+     "parts": [{"callout": "G1", "qty": 1, "cad_parts": ["cap_right"], "insert": [-1, 0, 0]}],
+     "checks": ["Leak check: pressure decay with argon, limit from the lab SOP"], "render": "img/step5.png"},
+    {"n": 6, "title": "Mount the sensor", "action": "Lower the sensor head over the sight hole and fasten it.",
+     "parts": [{"callout": "B5", "qty": 1, "insert": [0, 0, -1]}],
+     "tools_at": [{"tool": "4 mm hex key", "at": [15, 15, 190], "axis": [0, 0, -1], "d": 6, "length": 120}],
+     "render": "img/step6.png"}
+  ]
+}

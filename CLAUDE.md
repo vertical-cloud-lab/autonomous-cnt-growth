@@ -30,7 +30,45 @@ it is the founding discussion, with every uncertain word flagged.
 - **No financial approvals:** never place, approve or submit an order, quote request with commitment,
   requisition or spend authorization. Prepare it and stop.
 - **Proposal prose** gets a cringe-filter pass ([`sgbaird/cringe-filter`](https://github.com/sgbaird/cringe-filter),
-  `pip install cringe-filter`) before Sterling sees it. Use US spellings (color, aluminum, center, -ize).
+  `pip install cringe-filter`) before Sterling sees it. Use US spelling in everything you write
+  (comments, commits, docs, figure labels, captions): color, aluminum, center, gray, modeling, license,
+  -ize. Leave quotations, proper names and existing identifiers as they are.
+- **Installs:** set `PIP_TIMEOUT=600` and `PIP_RETRIES=2` before `pip` or `conda` installs. CadQuery needs
+  Python 3.12 (no `cadquery-ocp` wheel for the runner's default Python); see the cad-and-visualization skill.
+- **Hand-offs:** this repo's workflow has no Onshape, 3D printer, Tailscale, lab Pi or BYU supercomputer
+  credentials. Commit the file (STEP, STL, job script), then ask Sterling to hand the job to a byu-vcl or
+  digital-alloy-lab run. Gated handles in those repos are described in words, never written literally.
+
+## Autonomous prototyping
+
+Agent skills in [`.claude/skills/`](.claude/skills/) cover the instrument from science question to
+release. Start with **autonomous-prototyping**: it gives the order, the self-check loop
+(`python .claude/skills/autonomous-prototyping/scripts/check_all.py` runs every check that applies), the
+repo layout and who decides what. The others, by when they apply:
+
+| Skill | Use it when |
+|---|---|
+| requirements-and-risks | adding or changing a science question, requirement, number or hazard; before design freeze; writing the budget justification |
+| proof-of-concept-tests | the physics or a fit is uncertain enough that a cheap test should come before detailed design |
+| cad-and-visualization | modeling a part or subsystem, rendering it, or handing CAD to another lab repo |
+| design-for-x | while modeling: safety (flammable gas, high temperature, lasers, robot motion), manufacture, assembly, test, service, cost |
+| bom-and-sourcing | adding parts, prices, lead times or quotes; drafting vendor requests (drafts only) |
+| assembly-instructions | before a first build, or when the BOM, CAD or build order changes |
+| simulation | a decision depends on heat, flow, chemistry, stress, growth kinetics or motion |
+| instrument-control | writing control software, interlocks, operating limits or device drivers |
+| provenance | end of every session; every decision, approval, generated file and release |
+| draft-feedback, mock-reviewer, proposal-consistency-check, proposal-editor | working on the MRI proposal |
+
+**Context budget.** `@claude` runs use Opus 5.5 with the 1M-token window, but auto-compaction starts at
+about 367K tokens, and after a compaction invoked skills come back at most 5K tokens each and 25K in
+total. So: invoke a skill when its step starts, not all of them up front; re-invoke the one you're working
+with after a compaction; keep state in files (the provenance work log, decision log, BOM), not in the
+conversation; and read large outputs (Whisper JSON, logs, CSVs, vendor pages) with `head`, `grep` or a
+short script rather than whole. Hand multi-hour parallel work to separate runs rather than stretching
+one context.
+
+Sources and licenses of the adapted material are in [`.claude/skills/NOTICE.md`](.claude/skills/NOTICE.md);
+what the lab's other repos have, and what they lack, is in [`docs/skills-inventory.md`](docs/skills-inventory.md).
 
 ## Transcribing recordings
 
@@ -61,8 +99,12 @@ as `vcl-bot[bot]`, each starting an ordinary `@claude` run. Same design as byu-v
 - In a regular `@claude` run, never write the literal handle `@claude-super` in a comment, ping, issue or
   file: it starts the gated workflow. Describe it in words ("the super-Claude workflow").
 - **This repo is public.** Commit nothing private: no emails or contact details, budgets from quotes
-  marked confidential, unpublished results from Rob's group, student information, or credentials. Ask
-  Sterling before adding anything you're unsure about.
+  marked confidential, unpublished results from Rob's group, student information, or credentials. Also
+  keep out (from digital-alloy-lab's list): names of individual staff at vendors and partner companies
+  (use their role), partner business specifics (quoted prices marked confidential, rates, license
+  terms), signed letters and CVs, private share links, and third-party publisher PDFs (link the DOI).
+  Files that must stay private go in `private/`, which `.gitignore` excludes. Ask Sterling before adding
+  anything you're unsure about.
 
 ## Coding Agent
 
@@ -122,7 +164,7 @@ finished work stops landing.
 
 ## Edison Scientific
 
-When waiting on an Edison task in GitHub Actions, NEVER run the polling script in the background (run_in_background, nohup, &) — the runner is destroyed the moment you post your final comment, killing background processes. Poll in the FOREGROUND: either run the blocking fetch script as a single Bash call with an explicit long timeout, or loop on short calls (sleep 240 + fetch --once, each under the Bash timeout). If you loop on short calls, you can take of intermediate tasks while you wait. Do not post your final comment until results are fetched and committed, or ~45 minutes of wall-clock have elapsed — in which case commit the task-id file and state that a follow-up @claude comment is needed to fetch. If you need to upload files, use analysis query type. See the docs: https://edisonscientific.gitbook.io/edison-cookbook/edison-client. Here is the endpoint you should use: https://api.platform.edisonscientific.com. The API key is `EDISON_PLATFORM_API_KEY`. Don't expose this secret, e.g., by echoing or grepping it. Pass the API key in explicitly:
+When waiting on an Edison task in GitHub Actions, NEVER run the polling script in the background (run_in_background, nohup, &) — the runner is destroyed the moment you post your final comment, killing background processes. The Monitor tool counts as background and dies the same way, and the harness blocks the shell `sleep` builtin in foreground Bash calls. Put the wait inside ONE blocking Python call (a loop of `client.get_task(...)` and `time.sleep(240)` until the status is final), run as a single foreground Bash call with an explicit long timeout (up to 3600000 ms); digital-alloy-lab's CLAUDE.md has the snippet. Do not post your final comment until results are fetched and committed, or ~45 minutes of wall-clock have elapsed — in which case commit the task-id file and state that a follow-up @claude comment is needed to fetch. If you need to upload files, use analysis query type. See the docs: https://edisonscientific.gitbook.io/edison-cookbook/edison-client. Here is the endpoint you should use: https://api.platform.edisonscientific.com. The API key is `EDISON_PLATFORM_API_KEY`. Don't expose this secret, e.g., by echoing or grepping it. Pass the API key in explicitly:
 
 ```
 from edison_client import EdisonClient, JobNames

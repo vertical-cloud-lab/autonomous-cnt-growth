@@ -1,0 +1,2 @@
+id,date,subsystem,decision,options_considered,chosen,why,traces_to,decided_by,approval_quote,evidence,supersedes
+DEC-001,2026-12-09,metrology,"EXAMPLE: how to measure forest height in situ","laser triangulation through a window; interferometry; camera side view with edge detection","camera side view (EXAMPLE)","EXAMPLE: meets REQ-001 in POC-001 at 800 C; no laser safety review needed; cheapest of the three",REQ-001;SQ-01,"agent-proposed; accepted by <name>","<their words, verbatim>","poc/POC-001-height/README.md; <link to the comment>",
