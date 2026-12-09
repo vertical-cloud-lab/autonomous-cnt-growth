@@ -5,9 +5,9 @@ mechanical testing built in, and the proposal to fund it. Rob Davis (BYU Physics
 Baird (BYU ME) helps with the technical work. The likely vehicle is an NSF Major Research
 Instrumentation (MRI) proposal. Sterling recalled the window as January 4 to January 29, 2027, and
 NSF's MRI solicitation [NSF 27-500](https://www.nsf.gov/funding/opportunities/mri-major-research-instrumentation-program/nsf27-500/solicitation)
-(read 2026-12-09) gives the same window, closing at 5 p.m. submitter's local time. It no longer limits
-proposals per organization, so a BYU internal round may not apply; confirm BYU's own deadlines with
-Sterling before relying on any date.
+(read 2026-12-09) gives the same window, closing at 5 p.m. in the submitting organization's local
+time. It no longer limits proposals per organization, so a BYU internal round may not apply; confirm
+BYU's own deadlines with Sterling before relying on any date.
 
 Start from [`meetings/2026-12-08-davis-jensen-debrief/corrected.md`](meetings/2026-12-08-davis-jensen-debrief/corrected.md):
 it is the founding discussion, with every uncertain word flagged.

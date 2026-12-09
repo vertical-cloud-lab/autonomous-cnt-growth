@@ -128,8 +128,10 @@ emoji or an agent's own summary as approval.
 
 ## 6. The proposal clock
 
-NSF's MRI solicitation NSF 27-500 lists a submission window of January 4 to January 29, 2027 (the
-CLAUDE.md note about BYU's internal round predates it; confirm BYU's own deadlines with Sterling).
+NSF's MRI solicitation NSF 27-500 lists a submission window of January 4 to January 29, 2027, with
+no limit on proposals per organization. BYU's own routing deadline comes earlier; confirm it with
+Sterling.
+
 The proposal needs from the prototyping, in order of need:
 
 1. accepted science questions, each with its commercial check;
