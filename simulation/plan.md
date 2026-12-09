@@ -13,8 +13,9 @@ literature. None is a measurement from this instrument, which does not exist yet
 1. **Does CNT growth simulation "fit molecular dynamics" (debrief, 06:58)?** Only for the
    first steps. Reactive MD (ReaxFF) and machine-learned potentials follow one catalyst particle
    of a few hundred atoms for nanoseconds to microseconds: nucleation, carbon uptake, the first
-   walls, early deactivation. A forest grows for minutes to hours from something like 10^10 to
-   10^11 tubes per cm² (to be confirmed against the reference list). MD can say *why* a catalyst
+   walls, early deactivation. A forest grows for minutes to hours from 10⁹ to more than 10¹³
+   tubes per cm² (multiwall to single-wall forests; Hajilounezhad et al. 2021, p. 1, citing Bedewy
+   et al. 2011 and Zhong et al. 2012). MD can say *why* a catalyst
    dies. It can't say how tall a forest gets or how stiff it is. The models that reach the
    instrument's scale are kinetic models (seconds of compute), reactor gas and heat models
    (minutes to hours), mesoscale forest models (hours on a cluster) and finite-element (FE)
@@ -229,8 +230,10 @@ _Running at the time of writing; the numbers are filled in from
 
 ### 6.5 Reactor hand calculations
 
-[`reactor/reactor_handcalc.py`](reactor/reactor_handcalc.py), five agent-proposed cases (1- and
-2-inch quartz tubes, 30 cm hot zone, 750 to 800 °C, 1 atm, 500 to 2,000 sccm):
+[`reactor/reactor_handcalc.py`](reactor/reactor_handcalc.py), six cases: five agent-proposed (1- and
+2-inch quartz tubes, 30 cm hot zone, 750 to 800 °C, 1 atm, 500 to 2,000 sccm) and BYU's published
+growth recipe (24 mm tube, 750 °C, 338 sccm ethylene and 311 sccm hydrogen; Sypherd 2019, BYU MS
+thesis), which gives 3.4 s, Re = 14 and Gr/Re² = 130, inside the ranges below:
 
 | Quantity | Range over the cases | What it means |
 |---|---|---|
@@ -261,8 +264,8 @@ keeps `requirements/risks.csv` and sets each BYU risk level; no level is set her
 
 | Topic | What simulation says | Action, and who owns it |
 |---|---|---|
-| Gas safety: purge | Residence times of 1.7 to 16 s and Gr/Re² of 27 to 5,500 (section 6.5): buoyancy drives recirculation cells that can hold gas longer than the mean residence time. Five volume changes take a well-mixed tube from 40 % ethylene or 60 % hydrogen (the richest feeds in section 6.5) to about a tenth of the lower explosive limit (e^−5 = 0.7 %; limits about 2.7 and 4 vol %, to be checked on the supplier's SDS). Dead zones exchange more slowly than that | until model D runs for the chosen reactor: purge at least 5 tube volumes, counted at room temperature (the slower case), before heating and after growth (agent-proposed); an exhaust gas sensor confirms it at commissioning. Growth system (issue 19), safety (issue 25) |
-| Gas safety: exhaust | The feeds are far above the lower explosive limits. Gas-phase reactions convert at most about a third of the ethylene (qualitative), and a 1 mm forest on 1 cm² holds 1 to 10 mg of carbon (density 0.01 to 0.1 g/cm³, agent-proposed) against about 1 g of carbon in 10 min of 100 sccm ethylene, so nearly all the ethylene and hydrogen leave through the exhaust | the exhaust line is flammable service up to the dilution or burn-off point that BYU EHS approves: metal tubing, leak-tested, no air ingress. Safety (issue 25) |
+| Gas safety: purge | Residence times of 1.7 to 16 s and Gr/Re² of 27 to 5,500 (section 6.5): buoyancy drives recirculation cells that can hold gas longer than the mean residence time. Five volume changes take a well-mixed tube from 52 % ethylene (BYU's published recipe) or 60 % hydrogen (the richest hydrogen feed in section 6.5) to 0.35 % and 0.40 %, which is 13 % and 10 % of the lower explosive limits (e^−5 = 0.7 %; limits about 2.7 and 4 vol %, to be checked on the supplier's SDS). Dead zones exchange more slowly than that | until model D runs for the chosen reactor: purge at least 5 tube volumes, counted at room temperature (the slower case), before heating and after growth (agent-proposed); an exhaust gas sensor confirms it at commissioning. Growth system (issue 19), safety (issue 25) |
+| Gas safety: exhaust | The feeds are far above the lower explosive limits. Gas-phase reactions convert at most about a third of the ethylene (qualitative), and a 1 mm forest on 1 cm² holds 1 to 10 mg of carbon (density 0.01 to 0.1 g/cm³, agent-proposed) against about 2 g of carbon fed as ethylene in BYU's 5.5 min recipe, so nearly all the ethylene and hydrogen leave through the exhaust | the exhaust line is flammable service up to the dilution or burn-off point that BYU EHS approves: metal tubing, leak-tested, no air ingress. Safety (issue 25) |
 | Heat: windows and seals | Optical access for in-situ height puts windows and their seals near hot gas | a 1-D conduction estimate, then model D, gives window and seal temperatures before the seal compound is chosen; seals stay below the compound's rating. Growth system (issue 19) |
 | In-situ measurement | The height sensor's noise and rate set what the loop can learn (section 6.3). A constant scale error in height changes only the growth rate β, not λ or k; drift during a run (window coating, thermal motion of the optics) biases all three | requirement for the in-situ task (issue 20): noise ≤ 1 % of the final height, ≥ 10 samples per catalyst lifetime, drift over one run below the noise, and a height reference in the field of view checked every run |
 | Automation | In-run decisions need a fit in under a second; model A's fit takes milliseconds. The fit needs height, temperature and gas flows on one time base | the fit runs on the instrument's control computer; one log format, time-stamped from one clock. Autonomy and control (issue 24) |

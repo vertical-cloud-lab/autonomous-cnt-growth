@@ -165,6 +165,38 @@
     "C3H8": 5.7174033108834364e-05,
     "C2H5": 4.403398751792998e-06
    }
+  },
+  {
+   "case": "BYU published recipe: 24 mm tube, C2H4/H2 338/311 sccm, 750 C",
+   "inputs": {
+    "name": "BYU published recipe: 24 mm tube, C2H4/H2 338/311 sccm, 750 C",
+    "D_mm": 24.0,
+    "L_hot_cm": 30.0,
+    "T_C": 750.0,
+    "flows": {
+     "C2H4": 338,
+     "H2": 311
+    }
+   },
+   "density_kg_m3": 0.18553096930234314,
+   "viscosity_Pa_s": 2.9379893767933528e-05,
+   "Pr": 0.508891625225928,
+   "actual_flow_cm3_s": 40.51646531209958,
+   "mean_velocity_cm_s": 8.956105181988834,
+   "residence_time_s": 3.3496703522789653,
+   "Re": 13.57364915241489,
+   "thermal_entrance_length_mm": 8.289019652902745,
+   "Gr_inlet": 24315.510843164153,
+   "Gr_over_Re2": 131.9745406560211,
+   "inlet_wall_minus_gas_K": 700.0,
+   "qualitative_C2H4_conversion": 0.2077522025801386,
+   "qualitative_top_products_mole_fraction": {
+    "C2H6": 0.21303643686364046,
+    "CH4": 0.013905221788036177,
+    "C2H2": 0.001759109019175524,
+    "C3H8": 0.00012809141647650957,
+    "C2H5": 1.5659258444454765e-05
+   }
   }
  ],
  "versions": {
@@ -172,7 +204,7 @@
   "cantera": "3.2.0",
   "numpy": "2.5.5"
  },
- "commit": "91b3c0a",
- "run_time_s": 2.63,
+ "commit": "f3583d0",
+ "run_time_s": 2.08,
  "validation": "hand calculation; not validated"
 }

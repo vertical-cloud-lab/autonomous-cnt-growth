@@ -56,6 +56,11 @@ CASES = [
      "flows": {"C2H4": 400, "H2": 400, "AR": 1200}},
     {"name": "2-inch tube, C2H4/H2/Ar 100/100/300 sccm, 750 C (low flow)", "D_mm": 46.0, "L_hot_cm": 30.0,
      "T_C": 750.0, "flows": {"C2H4": 100, "H2": 100, "AR": 300}},
+    # BYU's published growth recipe: 24 mm ID tube, 750 C, H2 311 + C2H4 338 sccm (S. D. Sypherd, MS thesis,
+    # BYU 2019, https://scholarsarchive.byu.edu/etd/7733, PDF pp. 12-13); the hot-zone length is not stated
+    # there, so 30 cm (agent-proposed) as in the other cases.
+    {"name": "BYU published recipe: 24 mm tube, C2H4/H2 338/311 sccm, 750 C", "D_mm": 24.0, "L_hot_cm": 30.0,
+     "T_C": 750.0, "flows": {"C2H4": 338, "H2": 311}},
 ]
 
 

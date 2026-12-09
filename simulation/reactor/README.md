@@ -13,7 +13,7 @@ ethylene reacts on the way?
 preheater (question Q-S5) belong in the instrument and the simulation plan, and how long the
 flammable-gas purge must be until CFD runs (plan, section 8).
 
-| Quantity | Range over the five cases | Reading |
+| Quantity | Range over the six cases | Reading |
 |---|---|---|
 | Residence time in the hot zone | 1.7 to 16 s | seconds: long enough for gas-phase reactions to matter |
 | Reynolds number | 6 to 26 | laminar |
@@ -21,9 +21,12 @@ flammable-gas purge must be until CFD runs (plan, section 8).
 | Gr/Re² at the inlet | 27 to 5,500 | buoyancy dominates: expect recirculation cells |
 | Ethylene converted (GRI-Mech 3.0) | 15 to 34 % | **qualitative only**: a combustion mechanism, not a pyrolysis one |
 
-All five cases, inputs and the property values are in
-[`out/reactor_handcalc.json`](out/reactor_handcalc.json). The cases (flows, tube sizes) are
-agent-proposed. The script checks Cantera's argon density at 1,023 K against P M / (R T)
+All six cases, inputs and the property values are in
+[`out/reactor_handcalc.json`](out/reactor_handcalc.json). Five cases (flows, tube sizes) are
+agent-proposed; the sixth is BYU's published growth recipe (24 mm tube, 750 °C, 338 sccm ethylene
+and 311 sccm hydrogen; S. D. Sypherd, BYU MS thesis, 2019, [etd/7733](https://scholarsarchive.byu.edu/etd/7733),
+PDF pp. 12 and 13): residence time 3.4 s, Re = 14, Gr/Re² = 130, ethylene conversion 21 %
+(qualitative). Its hot-zone length is not stated there, so it uses the same 30 cm. The script checks Cantera's argon density at 1,023 K against P M / (R T)
 (agreement within 0.1 % required; found 5 × 10⁻⁵).
 
 **Not modeled:** the real temperature profile (the hot zone is taken as uniform at the setpoint),
