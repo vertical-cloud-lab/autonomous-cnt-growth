@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-09T08:14:21Z",
-  "git_commit": "0eac3d3e887bb234a63ce0ecace613e4467d7928",
+  "generated_utc": "2026-12-09T08:20:14Z",
+  "git_commit": "55da9d366704a801ada780d03477485789fc1cb6",
   "git_dirty": false,
   "sources": [
     "design/in-situ/cad/model.py",
     "design/in-situ/cad/render.py",
     "design/in-situ/cad/animate.py",
-    "design/in-situ/analysis/height_from_image.py"
+    "design/in-situ/cad/orbit.py"
   ],
-  "command": "xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/model.py --out design/in-situ/cad/out --render && python design/in-situ/cad/animate.py --out design/in-situ/cad/out && gifsicle -O3 --lossy=60 design/in-situ/cad/out/growth_sim.gif -o design/in-situ/cad/out/growth_sim.gif",
+  "command": "xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/model.py --out design/in-situ/cad/out --render && python design/in-situ/cad/animate.py --out design/in-situ/cad/out && gifsicle -O3 --lossy=60 design/in-situ/cad/out/growth_sim.gif -o design/in-situ/cad/out/growth_sim.gif && xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/orbit.py --out design/in-situ/cad/out",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -36,6 +36,16 @@
       "path": "coldwall_closeup.png",
       "bytes": 63036,
       "sha256": "c72cf1163e9c3e1a82830f2cfbb78a04a5ce8cf07db0156874bd94bcef17112f"
+    },
+    {
+      "path": "coldwall_orbit.mp4",
+      "bytes": 800578,
+      "sha256": "3786f4b0686f70bc2d545bd687db7f1751e4d03999b41c17216b708984b86df9"
+    },
+    {
+      "path": "coldwall_orbit_first.png",
+      "bytes": 93803,
+      "sha256": "9e349dd02cd9a111f2ca8409fc89f2c22d6ac25459d562add0fcac30dc29b3a0"
     },
     {
       "path": "coldwall_overview.png",
