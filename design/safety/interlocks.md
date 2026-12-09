@@ -17,7 +17,7 @@ Officer review it with the hazard register (`risks.csv`) before anything is wire
   monitors their mirror contacts and refuses to reset if one is welded.
 
 These rules are REQ-903, REQ-904, REQ-911, REQ-912, REQ-915 to REQ-917, REQ-920 and REQ-921 in
-[`requirements.yaml`](requirements.yaml).
+[`requirements.yaml`](../../requirements/requirements.yaml).
 
 ## Signal names
 

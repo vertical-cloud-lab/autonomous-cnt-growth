@@ -11,7 +11,7 @@ every column and returns each forest's height above its substrate.
     python height_from_image.py selftest [--out out]   # known heights in, measured heights out; exit 1 if error > limit
     python height_from_image.py still --out out         # camera_view_sim.png with the detected edges
 
-Self-test pass limit: 2 um mean absolute error per forest at the nominal noise (REQ-IS-01), and the test
+Self-test pass limit: 2 um mean absolute error per forest at the nominal noise (REQ-401), and the test
 must FAIL when shimmer is raised to 8 um (shows the check can fail).
 """
 from __future__ import annotations

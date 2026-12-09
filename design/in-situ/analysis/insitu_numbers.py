@@ -142,7 +142,7 @@ def main() -> None:
     md.append("|---|---|---|---|---|---|---|")
     for r in res["imaging"]:
         md.append(f"| {r['lens']} | {r['object_pixel_um']} | {r['fov_mm']} | {r['dof_mm']} mm | {r['diffraction_um_470nm']} | {r['edge_precision_um']} | {r['max_rate_um_s_at_1px_per_frame']:.0f} |")
-    md.append(f"\nThe floor assumes a {SUBPIX} px edge fit per column averaged over {EDGE_COLUMNS} columns. It is not the precision to expect: forest-top roughness (micrometers), vibration and heat shimmer in the gas will dominate. POC-001 measures the real number; REQ-IS-01 asks for 2 um.\n")
+    md.append(f"\nThe floor assumes a {SUBPIX} px edge fit per column averaged over {EDGE_COLUMNS} columns. It is not the precision to expect: forest-top roughness (micrometers), vibration and heat shimmer in the gas will dominate. POC-001 measures the real number; REQ-401 asks for 2 um.\n")
     md.append("## 2. Thermal glow against a 470 nm backlight (blackbody, emissivity 1)\n")
     md.append("| Stage or forest at (C) | Glow 465-475 nm (W/m2/sr) | Glow 400-1000 nm, no filter (W/m2/sr) | Backlight / glow, filtered | Backlight / glow, unfiltered |")
     md.append("|---|---|---|---|---|")

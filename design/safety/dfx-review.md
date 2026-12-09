@@ -52,7 +52,7 @@ Status (2026-12-09, round 3): **agent review, not a design review.**
 
 ## Hazards
 
-See [`README.md`](README.md) (top hazards) and [`risks.csv`](risks.csv). 14 of the 23 safety hazards
+See [`README.md`](README.md) (top hazards) and [`risks.csv`](../../requirements/risks.csv). 14 of the 23 safety hazards
 are level II before controls. None is level III, and all are level I after controls; those residual
 levels are agent-proposed. Every level II row needs a what-if or HAZOP and a person's review before
 build.

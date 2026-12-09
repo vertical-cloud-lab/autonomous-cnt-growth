@@ -17,8 +17,8 @@ PY = sys.executable
 CHECKS = [
     ("BOM", [PY, SK / "bom-and-sourcing/scripts/bom_check.py", G / "bom.csv", "--md", G / "bom-summary.md",
              "--model-parts", G / "cad/out/parts.txt"], False),
-    ("trace", [PY, SK / "requirements-and-risks/scripts/trace_check.py", "--dir", G / "requirements",
-               "--bom", G / "bom.csv", "--md", G / "requirements/trace.md"], False),
+    ("trace", [PY, SK / "requirements-and-risks/scripts/trace_check.py", "--dir", ROOT / "requirements",
+               "--bom", G / "bom.csv"], False),
     ("CAD model checks", [PY, G / "cad/model.py", "--out", G / "cad/out"], True),
     ("assembly replay", [PY, SK / "assembly-instructions/scripts/check_assembly.py", G / "build/steps.json",
                          "--bom", G / "bom.csv", "--model", G / "cad/model.py"], True),

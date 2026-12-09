@@ -21,7 +21,7 @@ built or powered.
 | Lasers (in-situ sensor) | depends on class | None yet. A laser interlock would be one more trip input on the safety controller | BYU laser safety officer, if a class above 2 is chosen |
 
 Every hazard above, with its controls, goes into `requirements/risks.csv` when PR 15 lands. The
-proposed project risks are in [`risks-proposed.csv`](risks-proposed.csv).
+proposed project risks are in [`risks-proposed.csv`](../requirements/risks.csv).
 
 ## Automation (skill section 3)
 

@@ -462,4 +462,4 @@ design is settled: robots (46, 47) and gas handling and safety (48 to 57).
 - Chen, Davis, Kimura, Sakurai, Yumura, Futaba and Hata, Nanoscale 7, 8873 (2015),
   doi:10.1039/C5NR01125F (record and snippet only).
 - Muroga, Tsuji, Sakurai and Futaba, arXiv:2611.00739 (2026) (full text read by the optics pass).
-- Decisions DEC-901 to DEC-906: [`decisions.csv`](decisions.csv).
+- Decisions DEC-901 to DEC-906: [`decisions.csv`](../decisions/decisions.csv).

@@ -83,7 +83,7 @@ time. That is what a commercial system already offers.
 
 ## Top hazards (BYU risk matrix v2, before → after controls)
 
-From [`risks.csv`](risks.csv): 23 safety rows and 6 project rows, all `open`. The rows below are the
+From [`risks.csv`](../../requirements/risks.csv): 23 safety rows and 6 project rows, all `open`. The rows below are the
 level II hazards. No hazard is rated level III before controls, and every residual level is I. The
 residual levels are agent-proposed; EHS reviews them.
 
@@ -283,9 +283,9 @@ them.
 
 | File | What it is | Check |
 |---|---|---|
-| [`requirements.yaml`](requirements.yaml) | REQ-901 to REQ-941 (27 requirements, all enabling) | `trace_check.py --dir design/safety --bom design/safety/bom.csv` (0 errors, 0 warnings) |
-| [`risks.csv`](risks.csv) | RISK-901 to RISK-923 (safety), RISK-951 to RISK-956 (project) | same |
-| [`questions.yaml`](questions.yaml) | empty: the science questions are in `requirements/` | same |
+| [`requirements.yaml`](../../requirements/requirements.yaml) | REQ-901 to REQ-941 (27 requirements, all enabling) | `trace_check.py --dir requirements --bom design/safety/bom.csv` (0 errors, 0 warnings) |
+| [`risks.csv`](../../requirements/risks.csv) | RISK-901 to RISK-923 (safety), RISK-951 to RISK-956 (project) | same |
+| [`questions.yaml`](../../requirements/questions.yaml) | empty: the science questions are in `requirements/` | same |
 | [`safety_calcs.py`](safety_calcs.py) | every number above, from tagged inputs; 6 margins; `--plant-fault` must exit 1 | `python design/safety/safety_calcs.py` |
 | [`out/`](out/) | generated: `safety_calcs.md/json`, `bom-summary.md`, `trace.md` | regenerate, never edit |
 | [`bom.csv`](bom.csv) | 32 lines of safety hardware and services | `bom_check.py` (0 errors) |
@@ -293,7 +293,7 @@ them.
 | [`poc-plan.md`](poc-plan.md) | POC-901 to POC-906 | criteria set before running |
 | [`dfx-review.md`](dfx-review.md) | design-for-X review table | — |
 | [`sources.md`](sources.md) | every source, how it was read, and the date | — |
-| [`worklog.md`](worklog.md), [`decisions.csv`](decisions.csv) | rounds 1 to 3, decisions DEC-970 onward | — |
+| [`worklog.md`](worklog.md), [`decisions.csv`](../../decisions/decisions.csv) | rounds 1 to 3, decisions DEC-970 onward | — |
 | [`edison/`](edison/) | literature queries; the Edison API returned 403, not run | — |
 | [`cad/model.py`](cad/model.py), [`out/cad/`](out/cad/) | room layout concept: gas cabinet, exhaust, detectors, enclosure, HEPA station, robot path; 8 checks (interference, path, cylinder-change zone, detector height, exhaust total, area, cabinet at the wall, service gap); still, turntable, STEP | `model.py` exits 1 on a failed check; `--plant-fault` must exit 1; `MANIFEST.json` |
 
@@ -306,7 +306,7 @@ the trace check):
 python design/safety/safety_calcs.py                       # writes out/safety_calcs.md and .json; exit 1 on a failed margin
 python design/safety/safety_calcs.py --plant-fault --out /tmp/pf   # must exit 1
 python .claude/skills/bom-and-sourcing/scripts/bom_check.py design/safety/bom.csv --md design/safety/out/bom-summary.md
-python .claude/skills/requirements-and-risks/scripts/trace_check.py --dir design/safety \
+python .claude/skills/requirements-and-risks/scripts/trace_check.py --dir requirements \
     --bom design/safety/bom.csv --md design/safety/out/trace.md
 /tmp/cadvenv/bin/python design/safety/cad/model.py                  # layout checks (CadQuery venv)
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/model.py --render

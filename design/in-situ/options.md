@@ -16,7 +16,7 @@ question is agent-proposed for Rob and Sterling to set. Rounds are logged in [`w
 | [`poc/`](poc/) | proof-of-concept plans: POC-IS-01 (top option) and POC-IS-02 (in-situ mass) |
 | [`bom.csv`](bom.csv), [`bom_summary.md`](bom_summary.md) | BOM lines C1 to C23 in this repo's DAL-LPBF format, and the summary `bom_check.py` writes (no errors) |
 | [`literature/`](literature/) | queries, engines and dates; `references.bib`; the Edison attempt |
-| [`decisions.csv`](decisions.csv), [`worklog.md`](worklog.md) | provenance for this task (kept here so the parallel branches merge cleanly) |
+| [`decisions.csv`](../../decisions/decisions.csv), [`worklog.md`](worklog.md) | provenance for this task (kept here so the parallel branches merge cleanly) |
 
 ## 0. Short answer
 
@@ -161,10 +161,10 @@ correctly without refocusing (depth of field ±2.1 mm at f/10 for the 0.5X lens)
 | Camera | Allied Vision Alvium 1800 U-319m (IMX265, 3.45 µm, 2064 x 1544, 53 fps, USB 3), $610 | Edmund #14-871, fetched 2026-12-09 |
 | Object pixel and field | 6.9 µm; 14.2 x 10.7 mm | computed |
 | Diffraction limit at 470 nm | 7.0 µm | 0.61 λ / NA |
-| Height precision | 2 µm target (REQ-IS-01); the fit's statistical floor is far lower, so roughness, vibration and heat shimmer will set it | POC-IS-01 measures it |
+| Height precision | 2 µm target (REQ-401); the fit's statistical floor is far lower, so roughness, vibration and heat shimmer will set it | POC-IS-01 measures it |
 | Fastest growth followed at one pixel per frame | 366 µm/s at 53 fps; forests grow at about 0.1 to 10 µm/s (Dee 2018: 0.08 to 0.25 µm/s; super-growth faster) | computed |
 | Glow vs backlight, 465-475 nm, at 800 °C | backlight about 3 x 10^6 times brighter; without filters only about 4 times at 800 °C and about equal at 900 °C | Planck; assumed backlight radiance |
-| Data | 3.2 MP x 12 bit at 1 fps is about 4.8 MB/s raw; store edge traces every frame and full frames every 10 s and at events | REQ-IS-06 |
+| Data | 3.2 MP x 12 bit at 1 fps is about 4.8 MB/s raw; store edge traces every frame and full frames every 10 s and at events | REQ-406 |
 
 ### 4.3 Integration with a reactor
 
@@ -175,7 +175,7 @@ the channel to two generic reactors and checks both:
   and backlight on opposed side viewports level with the substrate tops, a top viewport for TRR or
   Raman, a top port reserved for a hang-down balance or probe, and a purge ring behind each window.
   The model checks that the line of sight from every substrate's top edge to the lens is clear of the
-  stage, heater and chamber walls up to the tallest forest (REQ-IS-03), that the lens front sits at
+  stage, heater and chamber walls up to the tallest forest (REQ-403), that the lens front sits at
   its working distance outside the window, that all substrate fronts lie inside the depth of field,
   and that the camera and backlight stay beyond the distance where their temperature limits hold.
 - **Hot-wall tube furnace with a viewing slot.** The camera looks through a slot in the furnace shell
@@ -231,7 +231,7 @@ Simulated camera frame used by the height self-test:
 - line of sight from each forest's 0 to 6 mm band to the lens and to the backlight;
 - the lofted view volume through the ports, purge rings, windows and the filters' clear aperture,
   with no vignetting;
-- field coverage (REQ-IS-02, REQ-IS-03) and depth of field;
+- field coverage (REQ-402, REQ-403) and depth of field;
 - working distance, including the window and filters' focus shift (2.9 mm for the cold wall, 2.5 mm
   through the tube wall), with the lens position read from the geometry;
 - standoff: lens, camera and backlight at least 15 mm from hot or vacuum parts;
@@ -286,7 +286,7 @@ hazards (I low, II medium, III high), agent-proposed; a person reviews level II 
 | Manufacture | Three parts are custom: C7 filter tube for the two 50 mm filters (turned aluminum, or a catalog 50 mm holder on the rail); C9 lens mount and backlight bracket (milled 6061 plate; printed copies for fit checks only, never in a heated test); C11 purge rings (turned 316 stainless, because they sit in the gas boundary next to heat). Everything else is catalog. | Draw them with only the functional tolerances (ring bore concentric with the port; 40 mm lens clamp bore) once the reactor is chosen. | I |
 | Assembly | Each purge ring slides into its port along the port axis before the viewport goes on. The viewport bolts to its CF flange. Lens and camera slide along the rail, and the backlight drops onto its bracket. Nothing needs flipping. Fasteners are CF flange bolts (sizes assumed from the flange standard; none measured) and the rail's T-nuts. | Run the assembly replay (assembly-instructions skill) once the reactor is chosen; not done yet. | I |
 | Test | The system tests itself: the backlight level in empty parts of the frame tracks window fouling, and a step block on the stage checks the scale. Camera and backlight can be tested on the bench before the chamber exists (POC-IS-01 stage A). | Log both on every run; stop and clean when window transmission drops below a set level. | I |
-| Service | Windows coat with carbon (RISK-IS-01). A window comes out by venting and unbolting its viewport, with a new copper gasket (C13) each time. The filters lift out of C7 without opening the vacuum. Each purge ring comes out with its viewport. | Purge flow on each window; log transmission every run; clean or swap at a set loss; buy one spare viewport at build time. | I |
+| Service | Windows coat with carbon (RISK-401). A window comes out by venting and unbolting its viewport, with a new copper gasket (C13) each time. The filters lift out of C7 without opening the vacuum. Each purge ring comes out with its viewport. | Purge flow on each window; log transmission every run; clean or swap at a set loss; buy one spare viewport at build time. | I |
 | Automation | The USB3 camera connects to the control computer, with a software trigger per frame and edges computed in real time. | The code runs on simulated frames on the runner before the hardware arrives (instrument-control skill). | I |
 | Cost | $4,821 to $5,766 for the channel (section 7). No cost target is set yet. | Rob and Sterling set a target per subsystem from the MRI budget. | I |
 | Proof of concept | POC-IS-01 and POC-IS-02 are planned, with criteria set before any data. Only the dry run on simulated frames has run. | Run POC-IS-01 before the reactor's ports are fixed. | - |
@@ -336,19 +336,19 @@ Agent-proposed numbers for Rob and Sterling to set; to move into `requirements/r
 
 | ID | Requirement | Number (proposed) | Traces to | Verified by |
 |---|---|---|---|---|
-| REQ-IS-01 | Forest height precision during growth | ≤ 2 µm (1σ) at ≥ 1 Hz, at stage temperatures to 900 °C | IS-Q1, IS-Q2 | POC-IS-01 |
-| REQ-IS-02 | Substrates measured at once | ≥ 3 | IS-Q1, IS-Q3 | POC-IS-01; CAD check |
-| REQ-IS-03 | Height range | 0 to 6 mm per forest (the field is 10.7 mm; Abdulhafez 2020 grew 6.2 mm) | IS-Q1 | CAD check |
-| REQ-IS-04 | In-situ mass noise | ≤ 10 µg (1σ, 10 s average) at 750 °C in the growth flow | IS-Q1, IS-Q3 | POC-IS-02 |
-| REQ-IS-05 | Early-growth height resolution | ≤ 0.5 µm over the first 5 µm | IS-Q4 | OPT-4 POC (later) |
-| REQ-IS-06 | Data | one time base with the recipe log; open formats; every frame's edge trace stored; failed runs kept | memo p. 6; REQ-101, REQ-102 (issue 11) | control-software dry run |
+| REQ-401 | Forest height precision during growth | ≤ 2 µm (1σ) at ≥ 1 Hz, at stage temperatures to 900 °C | IS-Q1, IS-Q2 | POC-IS-01 |
+| REQ-402 | Substrates measured at once | ≥ 3 | IS-Q1, IS-Q3 | POC-IS-01; CAD check |
+| REQ-403 | Height range | 0 to 6 mm per forest (the field is 10.7 mm; Abdulhafez 2020 grew 6.2 mm) | IS-Q1 | CAD check |
+| REQ-404 | In-situ mass noise | ≤ 10 µg (1σ, 10 s average) at 750 °C in the growth flow | IS-Q1, IS-Q3 | POC-IS-02 |
+| REQ-405 | Early-growth height resolution | ≤ 0.5 µm over the first 5 µm | IS-Q4 | OPT-4 POC (later) |
+| REQ-406 | Data | one time base with the recipe log; open formats; every frame's edge trace stored; failed runs kept | memo p. 6; REQ-101, REQ-102 (issue 11) | control-software dry run |
 
 | ID | Risk | Likelihood, consequence (proposed) | Mitigation |
 |---|---|---|---|
-| RISK-IS-01 | Windows coat with carbon and the image fades during a run | likely, moderate | purge on each window; transmission logged from the backlight level; air bake |
-| RISK-IS-02 | Heat shimmer and vibration limit height precision above 2 µm | possible, moderate | averaging along the edge and over frames; POC-IS-01 measures it; OPT-6 fallback |
-| RISK-IS-03 | A hang-down balance cannot reach 10 µg in hot flowing gas | possible, high (loses IS-Q1 in situ) | POC-IS-02 before design freeze; fallback: weigh before and after on a microbalance with the robot, and density from final mass and height only |
-| RISK-IS-04 | The reactor task picks a hot-wall furnace without a viewing slot | possible, high | this file's section 4.3 and the open questions ask for side windows; the slotted-furnace model shows the cost |
+| RISK-401 | Windows coat with carbon and the image fades during a run | likely, moderate | purge on each window; transmission logged from the backlight level; air bake |
+| RISK-402 | Heat shimmer and vibration limit height precision above 2 µm | possible, moderate | averaging along the edge and over frames; POC-IS-01 measures it; OPT-6 fallback |
+| RISK-403 | A hang-down balance cannot reach 10 µg in hot flowing gas | possible, high (loses IS-Q1 in situ) | POC-IS-02 before design freeze; fallback: weigh before and after on a microbalance with the robot, and density from final mass and height only |
+| RISK-404 | The reactor task picks a hot-wall furnace without a viewing slot | possible, high | this file's section 4.3 and the open questions ask for side windows; the slotted-furnace model shows the cost |
 
 ## 9. Open questions
 
@@ -357,7 +357,7 @@ Agent-proposed numbers for Rob and Sterling to set; to move into `requirements/r
 1. Is in-situ density (porosity) per layer the porosity question you meant (debrief, 03:33), or is the
    whole-forest density after growth enough? The answer decides whether OPT-2 is worth its risk.
 2. What forest heights, densities and substrate sizes does your group grow now (typical and maximum),
-   and at what temperatures? REQ-IS-01 to REQ-IS-04 scale with them.
+   and at what temperatures? REQ-401 to REQ-404 scale with them.
 3. Do you want several substrates per run (a catalyst-thickness or substrate library) or one forest at
    a time? Side-view imaging favors a row of substrates across the field.
 4. Is G/D or crystallinity during growth a question you need answered (OPT-5), or is ex-situ Raman

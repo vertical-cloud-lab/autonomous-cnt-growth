@@ -48,7 +48,7 @@ been accepted by Rob or Sterling: every science question is `proposed`, every li
 
 ## 2. Why this instrument (Rob's question)
 
-The science questions this module proposes ([`requirements/questions.yaml`](requirements/questions.yaml),
+The science questions this module proposes ([`requirements/questions.yaml`](../../requirements/questions.yaml),
 all `proposed`, none accepted):
 
 | Id | Question | What only this instrument gives |
@@ -59,8 +59,8 @@ all `proposed`, none accepted):
 | SQ-34 | How do growth and carbon infiltration in one run set porosity and mechanics? | growth then infiltration without unloading, with height, mass and indentation between steps |
 | SQ-35 | What water window gives the tallest, densest forests? | fails Rob's test alone (a commercial furnace with a hygrometer could answer it); kept as a capability |
 
-Each traces to requirements REQ-301 to REQ-313 ([`requirements/requirements.yaml`](requirements/requirements.yaml)),
-the BOM lines that serve them, and the tests that will verify them ([`requirements/trace.md`](requirements/trace.md),
+Each traces to requirements REQ-301 to REQ-313 ([`requirements/requirements.yaml`](../../requirements/requirements.yaml)),
+the BOM lines that serve them, and the tests that will verify them ([`requirements/trace.md`](../../requirements/trace.md),
 0 errors).
 
 ## 3. What exists
@@ -90,7 +90,7 @@ reactor are the closest precedent for the two halves of this design.
 | D | Commercial cold-wall core (Moorfield) plus add-ons | only with an added preheater | closed controls; no side view | no | quote-only; vendor software |
 | E | Laser-heated micro-reactor (ARES style) | partly | yes | yes | spot too small for indentation and bending |
 
-Chosen: **C** (DEC-301 in [`decisions.csv`](decisions.csv)), with B as the fallback if POC-301 fails.
+Chosen: **C** (DEC-301 in [`decisions.csv`](../../decisions/decisions.csv)), with B as the fallback if POC-301 fails.
 
 ### 4.2 Parts of the module
 
@@ -254,11 +254,11 @@ in two places, quoted from page 6:
 | Path | What |
 |---|---|
 | [`analysis/sizing.py`](analysis/sizing.py), [`analysis/out/sizing.md`](analysis/out/sizing.md) | hand estimates S1 to S8 (gas, residence, water, purge, heat, foil, mass, throughput) |
-| [`requirements/`](requirements/) | questions, requirements, risks, trace summary |
+| [`requirements/`](../../requirements/) | questions, requirements, risks, trace summary |
 | [`cad/`](cad/) | model, renders, exports |
 | [`bom.csv`](bom.csv), [`bom-summary.md`](bom-summary.md) | BOM and its check |
 | [`poc/`](poc/README.md) | proof-of-concept plans |
-| [`dfx-review.md`](dfx-review.md), [`decisions.csv`](decisions.csv) | review and decision log |
+| [`dfx-review.md`](dfx-review.md), [`decisions.csv`](../../decisions/decisions.csv) | review and decision log |
 | [`build/`](build/) | assembly steps and their check |
 | [`sources.md`](sources.md), [`worklog.md`](worklog.md), `cad/out`, `cad/img` and `build/img` `MANIFEST.json` | provenance: sources, work log, hashes and versions of generated files |
 | [`edison/`](edison/README.md) | why no Edison job ran, and the prepared queries |

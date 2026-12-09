@@ -5,7 +5,7 @@
 | Subsystem | in-situ characterization (and the growth reactor's layout) |
 | Status | planned (plan written 2026-12-09, before any data) |
 | Owner | to be named; plan drafted by the agent run for issue 20, 2026-12-09 |
-| Traces to | IS-Q1, IS-Q3 (candidate questions, [`../../options.md`](../../options.md) section 1); REQ-IS-04; RISK-IS-03; DEC-IS-002 |
+| Traces to | IS-Q1, IS-Q3 (candidate questions, [`../../options.md`](../../options.md) section 1); REQ-404; RISK-403; DEC-402 |
 
 ## Decision this de-risks
 
@@ -36,7 +36,7 @@ that have to be made before its design freezes.
 
 | No. | Criterion | Limit | Source of the limit |
 |---|---|---|---|
-| 1 | Blank chip (no catalyst), 750 °C, growth gas flowing: noise | ≤ 10 µg (1σ over 10 s windows) | REQ-IS-04; analysis section 3 (10 % on 100 µm layers of a 1 cm2, 10 mg/cm3 forest) |
+| 1 | Blank chip (no catalyst), 750 °C, growth gas flowing: noise | ≤ 10 µg (1σ over 10 s windows) | REQ-404; analysis section 3 (10 % on 100 µm layers of a 1 cm2, 10 mg/cm3 forest) |
 | 2 | Blank chip: drift over 10 min | ≤ 20 µg | agent-proposed |
 | 3 | Blank-corrected baseline after the gas switches | within ± 10 µg | agent-proposed |
 | 4 | Catalyst chip: final mass gain / noise | ≥ 50 | agent-proposed |
@@ -91,5 +91,5 @@ A person approves the facility SOP before any run with ethylene or hydrogen: not
 |---|---|---|---|
 | 1 to 6 | as above | | |
 
-Updated in the same pull request: (after the run) DEC-IS-002, REQ-IS-04 source, RISK-IS-03 status,
+Updated in the same pull request: (after the run) DEC-402, REQ-404 source, RISK-403 status,
 the open question to the growth-reactor task about a hang-down position.

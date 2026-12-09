@@ -2,7 +2,7 @@
 
 Newest at the top. One entry per working session or agent run. Entries record work and working
 decisions; they are not approvals. Approvals, when people give them, are quoted in
-[`decisions.csv`](decisions.csv).
+[`decisions.csv`](../../decisions/decisions.csv).
 
 ## 2026-12-09: agent run for issue 25 ([Actions run 48254369675](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48254369675))
 

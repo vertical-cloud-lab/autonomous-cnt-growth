@@ -20,14 +20,14 @@ on YouTube, unlisted because it's a concept with placeholder stations: <https://
 |---|---|---|---|
 | 0 | 2026-12-09 | First BOM rows: MC250 (UR12e-1300 on MiR250) with a build-up price, options for a fixed arm, McMaster's FANUC CRX and FANUC's IMR250 | `bom_check.py` 0 errors |
 | 1 | 2026-12-09 | Cell model with UR's own arm meshes and kinematics, six checks, one sample's path, renders. The first run failed interference, keep-out and route; fixed by docking lanes along each bench, a load-lock tray that sticks out 150 mm, a shallower balance shield, a taller and nearer test-stage door, and carrier pads (section 4.4). The [work log](worklog.md) has the details | all six pass ([`out/checks.md`](out/checks.md)); each also shown failing on a planted fault |
-| 2 | 2026-12-09 | Precedent read in full text ([`literature/`](literature/README.md)); touch calibration added to POC-702 as the fallback; decisions DEC-701 to DEC-706 ([`decisions.csv`](decisions.csv)); UR7e-920 reach check; animation of one sample's path; distributor quote draft | `bom_check.py` 0 errors, `trace_check.py` 0 errors, model checks pass ([`out/MANIFEST.json`](out/MANIFEST.json)) |
+| 2 | 2026-12-09 | Precedent read in full text ([`literature/`](literature/README.md)); touch calibration added to POC-702 as the fallback; decisions DEC-701 to DEC-706 ([`decisions.csv`](../../decisions/decisions.csv)); UR7e-920 reach check; animation of one sample's path; distributor quote draft | `bom_check.py` 0 errors, `trace_check.py` 0 errors, model checks pass ([`out/MANIFEST.json`](out/MANIFEST.json)) |
 
 ## 2. Short answers
 
 1. **What the arm and base let the instrument answer.** By itself the robot answers no science
    question, and the proposal shouldn't claim it does. It does three things a commercial CVD system
    plus a person can't do at the scale the science needs. These are candidate questions for the
-   science-case task (issue 17) to accept, merge or drop ([`requirements/questions.yaml`](requirements/questions.yaml)):
+   science-case task (issue 17) to accept, merge or drop ([`requirements/questions.yaml`](../../requirements/questions.yaml)):
    - **SQ-71, one forest, growth to mechanics.** Every forest goes from substrate library to
      balance, reactor, balance and mechanical test with nobody touching it. Transfers are timed
      and logged, so the growth-to-mechanics map can rest on hundreds of forests rather than a
@@ -193,9 +193,9 @@ named task.
 ## 5. Requirements
 
 Proposed robotics requirements REQ-701 to REQ-715 are in
-[`requirements/requirements.yaml`](requirements/requirements.yaml), with risks in
-[`requirements/risks.csv`](requirements/risks.csv). They use the 7xx block so they merge into
-`requirements/` without clashing. `trace_check.py --dir design/robotics/requirements --bom
+[`requirements/requirements.yaml`](../../requirements/requirements.yaml), with risks in
+[`requirements/risks.csv`](../../requirements/risks.csv). They use the 7xx block so they merge into
+`requirements/` without clashing. `trace_check.py --dir requirements --bom
 design/robotics/bom.csv` passes.
 
 ## 6. Phased plan
@@ -259,13 +259,13 @@ These are for Rob and Sterling; vendor questions are in the
 | [`bom.csv`](bom.csv) | Robotics BOM rows (DAL LPBF format) |
 | [`cad/model.py`](cad/model.py) | The cell model and its checks; the source of everything in `out/` |
 | [`out/`](out/) | Renders, the animation, `checks.md`, part STEP files, `MANIFEST.json` |
-| [`requirements/`](requirements/) | Candidate questions SQ-71 to SQ-73, requirements REQ-701 to REQ-715, risks |
+| [`requirements/`](../../requirements/) | Candidate questions SQ-71 to SQ-73, requirements REQ-701 to REQ-715, risks |
 | [`poc/README.md`](poc/README.md) | Proof-of-concept test plan (reach, docking and fiducial correction, grip, warm carrier, tip-over) |
 | [`dfx-review.md`](dfx-review.md) | Design-for-X review |
 | [`safety-open-items.md`](safety-open-items.md) | Robot hazards handed to the safety task |
 | [`autonomous-assembly.md`](autonomous-assembly.md) | Scope for the robot assembling the instrument |
 | [`literature/`](literature/README.md) | Precedent, with how each source was read |
-| [`worklog.md`](worklog.md), [`decisions.csv`](decisions.csv) | Provenance for this task (to merge into the shared logs) |
+| [`worklog.md`](worklog.md), [`decisions.csv`](../../decisions/decisions.csv) | Provenance for this task (to merge into the shared logs) |
 | [`../../outreach/robotics/`](../../outreach/robotics/README.md) | Draft quote request to a MiR/UR distributor, for Sterling to send |
 
 ## How to regenerate

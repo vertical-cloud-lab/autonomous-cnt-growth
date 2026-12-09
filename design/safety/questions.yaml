@@ -1,9 +1,0 @@
-# design/safety/questions.yaml: intentionally empty.
-#
-# The science questions (SQ-nn) live in requirements/questions.yaml (issue 17's task). Every
-# requirement in this folder is an enabling one (safety, facility, regulatory, operation, proposal),
-# so none traces to a question here. This file exists so trace_check.py can check this folder on
-# its own:
-#   python .claude/skills/requirements-and-risks/scripts/trace_check.py --dir design/safety \
-#       --bom design/safety/bom.csv --md design/safety/out/trace.md
-[]

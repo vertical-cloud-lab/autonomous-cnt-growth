@@ -1,7 +1,7 @@
 # Work log: vendors
 
 Newest at the top. One entry per session or agent run; approvals live in
-[`decisions.csv`](decisions.csv), not here.
+[`decisions.csv`](../decisions/decisions.csv), not here.
 
 ## 2026-12-09: agent run ([Actions run 48254373199](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48254373199))
 

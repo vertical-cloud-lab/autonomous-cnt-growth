@@ -20,7 +20,7 @@ substrate; +X along the optical axis from the camera to the backlight; Z up; sub
 along Y. Every dimension in Params has a source; "agent-proposed" means a placeholder nobody has
 chosen. Checks: interference (exact booleans, all pairs), line of sight from every forest's height
 range to the lens and to the backlight, view volume through the ports, windows and filter apertures, field of view and
-depth of field against REQ-IS-02 and REQ-IS-03, working distance, standoff of the optics from hot
+depth of field against REQ-402 and REQ-403, working distance, standoff of the optics from hot
 parts, and (cold wall) the top viewport's line of sight.
 """
 from __future__ import annotations
@@ -63,13 +63,13 @@ class Params:
     bl_t: float = 19.1
     bl_gap: float = 20.0           # agent-proposed: backlight face to viewport face; >= min_standoff because the
                                    # backlight is rated 0 to 35 C (Edmund #73-830 page); round 2 had 10 (fault 'backlight')
-    # --- substrates (agent-proposed; REQ-IS-02 asks for >= 3 in view) ---
+    # --- substrates (agent-proposed; REQ-402 asks for >= 3 in view) ---
     n_sub: int = 3
     sub_x: float = 4.0             # along the optical axis; kept within the depth of field
     sub_y: float = 3.0
     sub_t: float = 0.5             # Si wafer piece
     sub_gap: float = 1.5
-    h_req: float = 6.0             # REQ-IS-03: 0 to 6 mm forest height
+    h_req: float = 6.0             # REQ-403: 0 to 6 mm forest height
     bottom_margin: float = 1.5     # agent-proposed: substrate top this far above the bottom of the field
     forest_h: tuple = (3.2, 4.6, 2.1)  # render only: forest heights drawn in the stills
     # --- cold-wall chamber (agent-proposed placeholder, to be replaced by the growth-reactor task) ---
@@ -301,8 +301,8 @@ def check(parts: dict, meta: dict, p: Params) -> list[tuple[str, bool, str]]:
     ok_y = span_y + 2 * p.fov_margin <= p.fov_y
     z_lo, z_hi = zax - p.fov_z / 2, zax + p.fov_z / 2
     ok_z = (top - z_lo) >= p.fov_margin and (z_hi - (top + p.h_req)) >= p.fov_margin
-    res.append(("field covers every substrate (REQ-IS-02)", ok_y, f"substrates span {span_y:.1f} mm; field {p.fov_y:.1f} mm; margin {p.fov_margin} mm each side"))
-    res.append(("field covers 0 to h_req above the substrates (REQ-IS-03)", ok_z,
+    res.append(("field covers every substrate (REQ-402)", ok_y, f"substrates span {span_y:.1f} mm; field {p.fov_y:.1f} mm; margin {p.fov_margin} mm each side"))
+    res.append(("field covers 0 to h_req above the substrates (REQ-403)", ok_z,
                 f"field z {z_lo:.2f} to {z_hi:.2f}; substrate top {top:.2f}; top of range {top + p.h_req:.2f}"))
     ok_dof = p.sub_x / 2 <= p.lens_dof
     res.append(("forests within the depth of field", ok_dof, f"substrates reach +/-{p.sub_x/2:.1f} mm from focus; DoF +/-{p.lens_dof} mm"))

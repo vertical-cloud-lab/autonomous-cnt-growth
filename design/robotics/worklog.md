@@ -1,7 +1,7 @@
 # Work log: robotics (issue 23)
 
 Newest at the top. One entry per session or agent run. This log records work and working decisions;
-approvals are quoted in [`decisions.csv`](decisions.csv) once a person gives them. It is kept inside
+approvals are quoted in [`decisions.csv`](../../decisions/decisions.csv) once a person gives them. It is kept inside
 `design/robotics/` while other tasks run in parallel, to merge into the shared log later.
 
 ## 2026-12-09: Claude, agent run ([Actions run 48254358578](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48254358578))

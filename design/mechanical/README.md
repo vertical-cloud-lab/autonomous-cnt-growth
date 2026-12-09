@@ -25,7 +25,7 @@ render, not a photo, and the design is preliminary, so the video is
 | 2 | 2026-12-09 | Vendor lookups moved the probe to KF40 and limited it to near-atmospheric growth. Also added: commercial survey, POC plans, BOM, design-for-X review, specimen prep, literature review (61 DOIs), decision log, outreach drafts | model checks, BOM check and trace check all pass |
 | 3 | 2026-12-09 | Literature values put into the sizing inputs (softest forests now 5 kPa at buckling onset); in-situ cell changed to 1 N with an overload cartridge so REQ-501 is met on paper (DEC-512) | all checks pass |
 
-Work log: [`worklog.md`](worklog.md). Decisions: [`decisions.csv`](decisions.csv) (DEC-501 to DEC-512).
+Work log: [`worklog.md`](worklog.md). Decisions: [`decisions.csv`](../../decisions/decisions.csv) (DEC-501 to DEC-512).
 
 ## 2. Short answers
 
@@ -33,7 +33,7 @@ Work log: [`worklog.md`](worklog.md). Decisions: [`decisions.csv`](decisions.csv
    growth temperature in the growth gas, while the forest grows and while it is infiltrated. It
    then tests the same forest minutes later at a cool station, and both results go into the
    recipe's log. Five candidate questions are in
-   [`requirements/questions.yaml`](requirements/questions.yaml). Each one is checked against
+   [`requirements/questions.yaml`](../../requirements/questions.yaml). Each one is checked against
    commercial instruments (table below), and Rob decides which pass his test.
 2. **Commercial instruments.** None of the indenters, DMAs or TMAs found is rated for ethylene, so
    none can sit inside the growth gas. The closest geometry is a TMA pushrod: the Netzsch TMA 512
@@ -194,8 +194,8 @@ analysis and a person's review before any gas is turned on:
 
 ## 5. Requirements and how the concept meets them
 
-13 requirements in [`requirements/requirements.yaml`](requirements/requirements.yaml), traced in
-[`requirements/trace.md`](requirements/trace.md) (0 errors). Every number is `agent-proposed`.
+13 requirements in [`requirements/requirements.yaml`](../../requirements/requirements.yaml), traced in
+[`requirements/trace.md`](../../requirements/trace.md) (0 errors). Every number is `agent-proposed`.
 
 | Requirement | Met by | Verified by | Status |
 |---|---|---|---|
@@ -323,8 +323,8 @@ which excludes the reactor placeholders and the specimens).
 /tmp/cadvenv/bin/python design/mechanical/cad/model.py --out /tmp/f --fault narrow-sheath   # must fail
 python3 .claude/skills/bom-and-sourcing/scripts/bom_check.py design/mechanical/bom.csv \
     --model-parts design/mechanical/cad/out/parts.txt --md design/mechanical/bom-summary.md
-python3 .claude/skills/requirements-and-risks/scripts/trace_check.py --dir design/mechanical/requirements \
-    --bom design/mechanical/bom.csv --md design/mechanical/requirements/trace.md
+python3 .claude/skills/requirements-and-risks/scripts/trace_check.py --dir requirements \
+    --bom design/mechanical/bom.csv --md requirements/trace.md
 python3 .claude/skills/provenance/scripts/manifest.py check design/mechanical/cad/out
 python3 .claude/skills/provenance/scripts/manifest.py check design/mechanical/calc/out
 ```
@@ -334,7 +334,7 @@ python3 .claude/skills/provenance/scripts/manifest.py check design/mechanical/ca
 | Path | What it is |
 |---|---|
 | [`calc/sizing.py`](calc/sizing.py), [`calc/out/`](calc/out/) | Force, foil-bending and reed estimates with plots |
-| [`requirements/`](requirements/) | Questions, requirements, risks, generated trace |
+| [`requirements/`](../../requirements/) | Questions, requirements, risks, generated trace |
 | [`commercial-survey.md`](commercial-survey.md) | Commercial instruments, prices, fit |
 | [`literature/`](literature/) | Review, sources and search log, bibliography (61 DOIs) |
 | [`cad/model.py`](cad/model.py), [`cad/render.py`](cad/render.py), [`cad/out/`](cad/out/) | Parametric model, checks, STEP, renders, animation |
@@ -342,6 +342,6 @@ python3 .claude/skills/provenance/scripts/manifest.py check design/mechanical/ca
 | [`bom.csv`](bom.csv), [`bom-summary.md`](bom-summary.md) | Bill of materials and its check |
 | [`dfx-review.md`](dfx-review.md) | Design-for-X review |
 | [`specimen-prep.md`](specimen-prep.md) | Specimen preparation and what the growth module needs to provide |
-| [`decisions.csv`](decisions.csv) | DEC-501 to DEC-512 |
+| [`decisions.csv`](../../decisions/decisions.csv) | DEC-501 to DEC-512 |
 | [`vendor-questions.md`](vendor-questions.md), [`../../outreach/mechanical/`](../../outreach/mechanical/) | Questions and drafts for Sterling to send (nothing sent) |
 | [`worklog.md`](worklog.md) | Round summaries |

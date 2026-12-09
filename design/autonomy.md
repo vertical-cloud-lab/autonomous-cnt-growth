@@ -243,7 +243,7 @@ The [3D animation](#3d-animations) is drawn from a simulated run's record; its g
 - [`control/io-list.csv`](../control/io-list.csv): the signals of the chain and the I/O node.
 - [`control/bom-control.csv`](../control/bom-control.csv): control and safety hardware in the LPBF BOM
   format. It goes into `bom/bom.csv` when the subsystems are joined.
-- [`control/requirements-proposed.yaml`](../control/requirements-proposed.yaml): requirements this
+- [`requirements/requirements.yaml`](../requirements/requirements.yaml): requirements this
   layer proposes (REQ-801 to REQ-808, a block chosen so that parallel branches do not collide), to go
   into `requirements/requirements.yaml` once PR 15 lands.
 

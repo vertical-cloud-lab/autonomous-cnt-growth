@@ -137,7 +137,7 @@
   },
   "B7": {
    "bom_id": "G85",
-   "label": "Heater contactor or safety relay"
+   "label": "Heater safety contactor, two in series per heater"
   },
   "A3": {
    "bom_id": "G71",
@@ -564,7 +564,7 @@
     },
     {
      "callout": "B7",
-     "qty": 2
+     "qty": 4
     }
    ],
    "render": "img/step03.png",

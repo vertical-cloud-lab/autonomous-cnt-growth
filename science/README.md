@@ -19,7 +19,7 @@ Rob says so in his own words (requirements-and-risks skill); his questions to an
 | [`literature/edison/`](literature/edison/README.md) | Edison queries and runner, not yet run (login returned 403 Forbidden) |
 | [`insilico/`](insilico/README.md) | Simulation: what the in-situ height and mass sensors need to tell termination mechanisms apart |
 | [`worklog.md`](worklog.md) | This task's session log |
-| [`decisions.csv`](decisions.csv) | This task's decisions, DEC-171 onward, in the provenance skill's columns, to merge into `decisions/decisions.csv` when the parallel branches are integrated |
+| [`decisions.csv`](../decisions/decisions.csv) | This task's decisions, DEC-171 onward, in the provenance skill's columns, to merge into `decisions/decisions.csv` when the parallel branches are integrated |
 
 ## How to regenerate
 

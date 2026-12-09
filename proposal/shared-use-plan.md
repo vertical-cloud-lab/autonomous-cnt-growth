@@ -6,7 +6,7 @@ the allocation, the staffing and the fee policy. BYU's research office decides t
 EHS decides the safety prerequisites. Every number marked *agent-proposed* is a first guess.
 
 REQ-105 is from the national-priorities pull request (PR 15, open). REQ-916 and REQ-919 to REQ-941
-are in [`design/safety/requirements.yaml`](../design/safety/requirements.yaml).
+are in [`requirements/requirements.yaml`](../requirements/requirements.yaml).
 
 ## What the solicitation asks for
 

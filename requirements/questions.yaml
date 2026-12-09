@@ -22,6 +22,19 @@
 #   C4 a complete, time-stamped record of every run, failed runs included
 #   C5 a closed loop (agent and robot) choosing the next experiment and acting within a run
 
+#
+# Integration (issue 9, 2026-12-09): this one file now holds every candidate question from the
+# kickoff. SQ-01 to SQ-08 are the driving questions (science case, PR 36). The subsystem tasks wrote
+# their own candidates while the branches were open: SQ-31 to SQ-35 (growth, PR 31), SQ-51 to SQ-55
+# (mechanical, PR 29) and SQ-71 to SQ-73 (robotics, PR 27). They are kept, with their ids, because
+# their requirements trace to them, and each carries `refines:` naming the driving question(s) it
+# narrows (an extra field trace_check.py ignores). The in-situ task's IS-Q1 to IS-Q4
+# (design/in-situ/options.md, section 2) map onto SQ-01, SQ-02, SQ-03, SQ-04 and SQ-08 through the
+# REQ-40n records' traces. Budget by driving question goes through `refines`
+# (bom/rollup.py). None is accepted: Rob decides each one in his own words.
+
+# ===== Driving questions (science case, issue 17, PR 36) =====
+
 - id: SQ-01
   question: >-
     What stops a forest from growing? When growth slows and stops, is it because each nanotube grows
@@ -529,3 +542,475 @@
   accepted_quote: null
   notes: >-
     Lowest hardware risk: it needs the instrument running many runs, which SQ-01 to SQ-07 provide.
+
+# ===== Subsystem candidates: growth (issue 19, PR 31); moved from requirements/questions.yaml =====
+
+- id: SQ-31
+  refines: [SQ-01, SQ-02]
+  origin: growth task (issue 19, PR 31); a subsystem candidate under the driving question(s) in refines
+  question: >-
+    For BYU's Fe/Al2O3 catalyst and C2H4/H2 feed, how do the gas preheat temperature and the substrate
+    temperature, set independently and changed during a run, each control forest growth rate,
+    terminal height and density?
+  why_it_matters: >-
+    In a single-zone hot-wall furnace the gas and the catalyst share one temperature, so their
+    effects are confounded. Decoupling them showed that substrate temperature mainly sets nanotube
+    diameter while the precursor's thermal treatment changes growth rate and terminal height, and
+    catalyst lifetime varies non-monotonically with it (Meshot et al. 2009, ACS Nano 3, 2477,
+    doi:10.1021/nn900446a, abstract-only). Which gas-phase species matter is still open (Giannetto
+    et al. 2023, ACS Nanosci. Au 3, 182, doi:10.1021/acsnanoscienceau.2c00052, verified-full-text).
+  only_this_instrument: >-
+    A preheater whose temperature is a separate set point from the substrate's, a cold-wall cell
+    whose stage can change temperature within a run, in-situ height on the same forest, and the
+    robot running the grid of (preheat, substrate) pairs unattended.
+  commercial_check:
+    - system: "CVD Equipment Corp. (FirstNano) EasyTube 3000EXT"
+      link: "https://cvdequipment.com/?p=11930"
+      checked: 2026-12-09
+      offers: "tube-furnace CVD for CNT and graphene, multi-gas delivery, recipe control (product page)"
+      lacks: "not listed: a separately set gas preheater ahead of a cold-wall stage; in-situ forest height"
+    - system: "Moorfield nanoCVD-8G (cold-wall benchtop CVD)"
+      link: "https://qdusa.com/siteDocs/productBrochures/Moorfield_Nanotechnology_nanoCVD-8G_Graphene_Brochure.pdf"
+      checked: 2026-12-09
+      offers: "cold-wall resistive heater to 1100 C, samples to 40 x 40 mm (brochure, via distributor listings)"
+      lacks: "not listed: a gas preheater; in-situ height; a robot load port; open device interfaces"
+  measurements:
+    - "preheat gas temperature 20 (off) to 1000 C (REQ-302)"
+    - "substrate temperature 550 to 950 C (REQ-301)"
+    - "forest height in situ (in-situ task, issue 20; the cell's side viewport is REQ-308)"
+  source: "agent-proposed from Meshot et al. 2009 and the debrief's 'adjusting ethylene and other gas ratios' [03:13]"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: "Precedent for the cold-wall half: MIT's resistively heated cold-wall reactor with a laser height sensor (Giannetto et al. 2023)."
+
+- id: SQ-32
+  refines: [SQ-03, SQ-02]
+  origin: growth task (issue 19, PR 31); a subsystem candidate under the driving question(s) in refines
+  question: >-
+    Can growth termination be delayed, or a density gradient written along a forest's height, by
+    changing the gas composition (C2H4:H2 ratio, water) in the middle of a run in response to the
+    measured growth rate?
+  why_it_matters: >-
+    Forest growth decelerates and stops abruptly through collective mechanisms (Meshot and Hart 2008,
+    Appl. Phys. Lett., doi:10.1063/1.2889497; Bedewy et al. 2009, J. Phys. Chem. C,
+    doi:10.1021/jp904152v; both abstract-only here). Robofurnace's dynamic recipes already changed
+    volumetric density about 6x over a static recipe (Oliver et al. 2013, Rev. Sci. Instrum. 84,
+    115105, doi:10.1063/1.4826275, verified-full-text).
+  only_this_instrument: >-
+    The gas composition at the substrate steps within seconds (run/vent switching and a 10 mm
+    tube-to-substrate gap, REQ-304) and the control software decides the step from the in-situ
+    signal during the same run (closed loop, REQ-104 proposed in PR 15).
+  commercial_check:
+    - system: "MTI OTF-1200X-HVC3 tube furnace with 3-channel gas station"
+      link: "https://mtixtl.com/products/tube-furnace-w-hi-vacuum-1e-4-torr-3-channel-gas-flow-station-for-cvd-otf-1200x-hvc3-series"
+      checked: 2026-12-09
+      offers: "tube furnace, digital MFC gas station, vacuum (product page; price RFQ)"
+      lacks: "not listed: in-situ growth signal; recipe changes driven by a measurement within a run"
+  measurements:
+    - "composition step at the substrate within 5 s (REQ-304)"
+    - "water 5 to 2000 ppm, set and measured (REQ-305)"
+  source: "agent-proposed from the debrief [03:13] and Robofurnace's dynamic recipes"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: null
+
+- id: SQ-33
+  refines: [SQ-06, SQ-01]
+  origin: growth task (issue 19, PR 31); a subsystem candidate under the driving question(s) in refines
+  question: >-
+    How do growth kinetics, density and adhesion of forests on thin stainless steel foil (with an
+    Al2O3 barrier) compare with those on silicon, and does the foil-forest laminate's bending
+    response separate the forest's contribution?
+  why_it_matters: >-
+    Rob proposed three-point bending of forests grown on thin stainless foil to separate the
+    nanotube response (debrief [02:24]). Forests grow on Ni-, Cr- and Fe-bearing alloy foils
+    (Hiraoka et al. 2006, J. Am. Chem. Soc., doi:10.1021/ja0643772; Talapatra et al. 2006, Nat.
+    Nanotechnol., doi:10.1038/nnano.2006.56; abstract-only), but kinetics on foil measured
+    in situ, then bending of the same specimen, is not something we found.
+  only_this_instrument: >-
+    Foil strips on the same robot-loaded carrier as silicon, grown under the same in-situ
+    monitoring, then handed to the bend fixture without a person handling them (mechanical task,
+    issue 21). Option B heats the foil by its own current (sizing S6), which a commercial stage
+    does not offer.
+  commercial_check:
+    - system: "Moorfield nanoCVD-8G (cold-wall benchtop CVD)"
+      link: "https://qdusa.com/siteDocs/productBrochures/Moorfield_Nanotechnology_nanoCVD-8G_Graphene_Brochure.pdf"
+      checked: 2026-12-09
+      offers: "foil substrates (Cu, Ni) on a resistive heater (brochure)"
+      lacks: "not listed: in-situ height; robot transfer to a bend fixture"
+  measurements:
+    - "foil strips 12.5 to 50 um thick, 10 x 40 mm (REQ-307)"
+  source: "debrief [02:24] (Rob); wording agent-proposed"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: "Catalyst barrier on foil: e-beam, sputtered or ALD Al2O3; see README section 4.3 and POC-303."
+
+- id: SQ-34
+  refines: [SQ-07]
+  origin: growth task (issue 19, PR 31); a subsystem candidate under the driving question(s) in refines
+  question: >-
+    How do a forest's porosity (mass per volume) and mechanics change through growth and carbon
+    infiltration when both happen in one run without moving the sample?
+  why_it_matters: >-
+    BYU's carbon-nanotube-templated microfabrication grows forests at 750 C and infiltrates them
+    with amorphous carbon at 800-900 C in C2H4/Ar, usually in separate furnace runs (Wood 2011, BYU
+    honors thesis, secs. 3.5-3.6, verified-full-text). The debrief flags porosity as a main interest
+    [03:33] and says un-infiltrated forests may be hard to test [03:45].
+  only_this_instrument: >-
+    Growth and infiltration in the same cell (REQ-312) with in-situ height throughout, weighing by
+    the robot before and after (sizing S7), and indentation of the same specimen.
+  commercial_check:
+    - system: "CVD Equipment Corp. (FirstNano) EasyTube 3000EXT"
+      link: "https://cvdequipment.com/?p=11930"
+      checked: 2026-12-09
+      offers: "growth and infiltration recipes in one tube furnace are possible"
+      lacks: "not listed: in-situ height or mass; robot transfer to weighing and indentation"
+  measurements:
+    - "substrate 800 to 900 C for 30 to 120 min in Ar/C2H4 (REQ-312)"
+  source: "debrief [03:33], [03:45]; BYU CNT-M process; wording agent-proposed"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: null
+
+- id: SQ-35
+  refines: [SQ-08, SQ-03]
+  origin: growth task (issue 19, PR 31); a subsystem candidate under the driving question(s) in refines
+  question: >-
+    What water concentration window maximizes catalyst lifetime and forest height for BYU's
+    catalyst, set and measured at the ppm level run to run?
+  why_it_matters: >-
+    Ppm-level water changes forest growth (Hata et al. 2004, Science,
+    doi:10.1126/science.1104962, abstract-only), and humidity swings were a main cause of
+    run-to-run variation in a manual furnace (Oliver et al. 2013, verified-full-text).
+  only_this_instrument: >-
+    Little: a commercial furnace with an added hygrometer and a metered water source could answer
+    it. Kept as a capability the instrument needs for SQ-31 to SQ-34 to be reproducible, not as a
+    justification for custom hardware.
+  commercial_check:
+    - system: "MTI OTF-1200X-HVC3 tube furnace with 3-channel gas station"
+      link: "https://mtixtl.com/products/tube-furnace-w-hi-vacuum-1e-4-torr-3-channel-gas-flow-station-for-cvd-otf-1200x-hvc3-series"
+      checked: 2026-12-09
+      offers: "MFC gas station to which a water source and hygrometer can be added"
+      lacks: "nothing essential for this question"
+  measurements:
+    - "water 5 to 2000 ppm at the substrate (REQ-305)"
+  source: "agent-proposed"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: "Fails Rob's test on its own; keep as a capability (requirements-and-risks skill, section 1.2)."
+
+# ===== Subsystem candidates: mechanical (issue 21, PR 29); moved from requirements/questions.yaml =====
+
+- id: SQ-51
+  refines: [SQ-05]
+  origin: mechanical task (issue 21, PR 29); a subsystem candidate under the driving question(s) in refines
+  question: >-
+    How does a compressive stress applied to a forest while it grows (about 0.1 to 100 kPa) change
+    its growth rate, when it stops growing, and its density and alignment, and how large is the
+    force a growing forest can push with?
+  why_it_matters: >-
+    Hart and Slocum (Nano Letters 2006) grew forests against a mechanical load and found that the
+    load changed the film's structure; Bedewy and Hart (Nanoscale 2013) argue that mechanical
+    coupling between tubes growing at different rates limits forest density and quality and may
+    drive termination. A controlled, measured load during growth tests that coupling directly. See
+    design/mechanical/literature/review.md, question 3.
+  only_this_instrument: >-
+    A force-controlled punch inside the growth zone, at growth temperature (700 to 850 C) in the
+    growth gas (ethylene, hydrogen, argon, water vapor), that reads force to 0.05 mN and the punch
+    position to 1 um for the whole run while the recipe runs. Commercial CVD systems have no force
+    sensing in the growth zone; commercial high-temperature nanoindenters and TMAs work in vacuum or
+    inert gas and are not built for flammable growth gas (design/mechanical/commercial-survey.md).
+  commercial_check:
+    - system: "CVD Equipment Corporation EasyTube 3000EXT (hot-wall CVD for aligned nanotubes)"
+      link: "https://cvdequipment.com/systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "quartz-tube CVD with up to 16 mass-flow-controlled gas lines, 3-zone furnace, recipe control"
+      lacks: "no force, displacement or stiffness measurement on the forest in the growth zone"
+    - system: "Netzsch TMA 512 Hyperion (pushrod thermomechanical analyzer)"
+      link: "https://analyzing-testing.netzsch.com/_Resources/Persistent/1/6/4/f/164f0cae5deb700bb483008c2362609674575889/TMA_512_Hyperion_de_web.pdf"
+      checked: 2026-12-09
+      offers: "flat-punch penetration and 3-point bending, 1 mN to 4 N over 5 mm, in inert gas, hydrogen (to 100 % with H2Secure) or steam, to 1250 to 1600 C"
+      lacks: "no hydrocarbon (ethylene) rating, no catalyst growth recipe or gas mixing for growth, samples up to about 30 mm (design/mechanical/commercial-survey.md)"
+    - system: "Bruker Hysitron TI 980 with xSol stage (high-temperature nanoindentation)"
+      link: "https://www.bruker.com/en/products-and-solutions/test-and-measurement/nanomechanical-test-systems/resource-library/an-1510-high-temperature-high-throughput-nanoindentation-quantitative-mechanical-property-mapping-and-statistics.html"
+      checked: 2026-12-09
+      offers: "indentation at 400 and 800 C in 95 % argon, 5 % hydrogen; nanoDMA"
+      lacks: "not a growth reactor; no ethylene; at most 500 um stroke with the xZ 500 stage, short for 1 to 3 mm forests"
+  measurements:
+    - "force on a flat punch on the growing forest, 0.1 mN to 1 N, resolution 0.05 mN (REQ-501)"
+    - "punch position (forest top) during growth, 0 to 5 mm, resolution 1 um, drift under 1 um/min (REQ-502, REQ-503)"
+    - "forest height and growth rate away from the punch (in-situ characterization child)"
+  source: "debrief 2026-12-08, [02:08] ('piercing the forest ... while we're growing it'); wording agent-proposed"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: >-
+    Custom precedent exists: Dee et al. (Chem. Mater. 2019, doi 10.1021/acs.chemmater.8b03627) held
+    0.1 to 10 g on growing forests with a quartz rod, load cell and voice-coil actuator in a
+    cold-wall reactor at MIT. So growth under load is not new; what this instrument adds has to be
+    said precisely (force-controlled penetration through the height, SQ-52; the same forest
+    then tested at-line and infiltrated, SQ-54; a closed loop on a shared instrument). Rob decides
+    whether SQ-51 stays a question or becomes a capability.
+
+- id: SQ-52
+  refines: [SQ-04, SQ-01]
+  origin: mechanical task (issue 21, PR 29); a subsystem candidate under the driving question(s) in refines
+  question: >-
+    How do a forest's stiffness and its resistance to a penetrating tip, measured through its height,
+    change from nucleation through steady growth to termination, measured on the same forest at
+    growth temperature?
+  why_it_matters: >-
+    Forest density and alignment change through the height as growth proceeds and decays toward
+    termination (Bedewy et al., J. Phys. Chem. C 2009, by X-ray scattering after growth). Ex-situ
+    tests see only the final, cooled forest; stopping growth at several times needs one run per time
+    and carries run-to-run scatter.
+  only_this_instrument: >-
+    Repeated shallow indentations and full-depth penetration profiles ('piercing the forest') at
+    growth temperature, on fresh spots of the same substrate, without cooling or removing it, logged
+    on one time base with the recipe. Commercial nanoindenters test only cooled, removed forests.
+  commercial_check:
+    - system: "CVD Equipment Corporation EasyTube 3000EXT (hot-wall CVD for aligned nanotubes)"
+      link: "https://cvdequipment.com/systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "quartz-tube CVD with up to 16 mass-flow-controlled gas lines, 3-zone furnace, recipe control"
+      lacks: "no force, displacement or stiffness measurement on the forest in the growth zone"
+    - system: "Bruker Hysitron TI 980 with xSol stage (high-temperature nanoindentation)"
+      link: "https://www.bruker.com/en/products-and-solutions/test-and-measurement/nanomechanical-test-systems/resource-library/an-1510-high-temperature-high-throughput-nanoindentation-quantitative-mechanical-property-mapping-and-statistics.html"
+      checked: 2026-12-09
+      offers: "indentation at 400 and 800 C in 95 % argon, 5 % hydrogen; nanoDMA"
+      lacks: "not a growth reactor; no ethylene; at most 500 um stroke with the xZ 500 stage, short for 1 to 3 mm forests"
+    - system: "Netzsch TMA 512 Hyperion (pushrod thermomechanical analyzer)"
+      link: "https://analyzing-testing.netzsch.com/_Resources/Persistent/1/6/4/f/164f0cae5deb700bb483008c2362609674575889/TMA_512_Hyperion_de_web.pdf"
+      checked: 2026-12-09
+      offers: "flat-punch penetration and 3-point bending, 1 mN to 4 N over 5 mm, in inert gas, hydrogen (to 100 % with H2Secure) or steam, to 1250 to 1600 C"
+      lacks: "no hydrocarbon (ethylene) rating, no catalyst growth recipe or gas mixing for growth, samples up to about 30 mm (design/mechanical/commercial-survey.md)"
+  measurements:
+    - "force versus depth during penetration at 0.1 to 100 um/s, force 0.01 mN to 0.1 N (REQ-501, REQ-502)"
+    - "contact stiffness from small unload-reload cycles (REQ-501)"
+    - "at least 4 separate test spots per substrate (REQ-504)"
+  source: "debrief 2026-12-08, [01:41] to [02:13] (Brian's nanoindentation, custom indenter shapes, piercing while growing); wording agent-proposed"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: null
+
+- id: SQ-53
+  refines: [SQ-04]
+  origin: mechanical task (issue 21, PR 29); a subsystem candidate under the driving question(s) in refines
+  question: >-
+    Which growth conditions (ethylene and other gas ratios, temperature, catalyst thickness,
+    substrate, water) set a forest's compressive modulus, buckling stress, strain recovery, energy
+    dissipation and cyclic (fatigue) response, and can growth be steered toward a target response?
+  why_it_matters: >-
+    Growth conditions are known to change forest mechanics (for example hydrogen concentration,
+    Raney et al., Carbon 2011), but each study tests a handful of forests by hand. A growth-to-
+    mechanics map needs many forests, each grown and tested the same way.
+  only_this_instrument: >-
+    Every forest is grown, moved by the robot to the at-line station in dry inert gas within minutes,
+    tested with the same punch, rate and preload, and logged with its recipe and in-situ growth data,
+    with no person cutting or handling it; the next growth condition is chosen from the result. A
+    commercial CVD system plus a commercial nanoindenter can test the same forests only by hand, a
+    few per day, with handling and air exposure between growth and test.
+  commercial_check:
+    - system: "CVD Equipment Corporation EasyTube 3000EXT (hot-wall CVD for aligned nanotubes)"
+      link: "https://cvdequipment.com/systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "quartz-tube CVD with up to 16 mass-flow-controlled gas lines, 3-zone furnace, recipe control"
+      lacks: "no force, displacement or stiffness measurement on the forest in the growth zone"
+    - system: "KLA G200X nanoindenter (XP head, High Load option)"
+      link: "https://www.keysight.com/us/en/assets/7018-02195/data-sheets/5990-4172.pdf"
+      checked: 2026-12-09
+      offers: "1.5 mm travel, 50 nN resolution, 500 mN or 10 N, continuous stiffness measurement"
+      lacks: "tests only forests that were cooled, removed and carried to it; no robot port or external API found"
+    - system: "Bruker Hysitron TI 980 with xSol stage (high-temperature nanoindentation)"
+      link: "https://www.bruker.com/en/products-and-solutions/test-and-measurement/nanomechanical-test-systems/resource-library/an-1510-high-temperature-high-throughput-nanoindentation-quantitative-mechanical-property-mapping-and-statistics.html"
+      checked: 2026-12-09
+      offers: "indentation at 400 and 800 C in 95 % argon, 5 % hydrogen; nanoDMA"
+      lacks: "not a growth reactor; no ethylene; at most 500 um stroke with the xZ 500 stage, short for 1 to 3 mm forests"
+  measurements:
+    - "flat-punch compression to 80 % strain, 0.05 mN to 10 N, 0.2 um resolution (REQ-505)"
+    - "cyclic loading 0.1 to 100 Hz, 10^4 cycles unattended (REQ-506)"
+    - "sidewall video synchronized to force (REQ-509)"
+  source: "debrief 2026-12-08, [01:18] to [02:24], [03:13] (gas ratios), [03:45]; wording agent-proposed"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: >-
+    The weakest 'only' of the five: a person with commercial instruments can do it slowly. Its case
+    rests on throughput, no handling and the closed loop (M-26-16 p. 5 asks why the problem needs
+    AI-specific methods; see proposal/national-priorities.md on PR 15's branch).
+
+- id: SQ-54
+  refines: [SQ-07]
+  origin: mechanical task (issue 21, PR 29); a subsystem candidate under the driving question(s) in refines
+  question: >-
+    How does a forest's stiffness rise as it is infiltrated with carbon, and can infiltration be
+    stopped when the stiffness reaches a target?
+  why_it_matters: >-
+    Carbon infiltration turns a soft forest into a stiff, machinable material (BYU's carbon-nanotube-
+    templated microfabrication, Hutchison et al., JMEMS 2010). The stiffness is set today by the
+    infiltration time and checked afterward; no one watches it rise.
+  only_this_instrument: >-
+    A thin stainless reed (or four-point-bend strip) carrying the forest stays in the hot zone
+    through growth and infiltration, and its resonance and bending stiffness are read every few
+    seconds through the tube wall, so the control code can end infiltration at a target. No
+    commercial CVD system or DMA reads stiffness during infiltration in the growth gas.
+  commercial_check:
+    - system: "CVD Equipment Corporation EasyTube 3000EXT (hot-wall CVD for aligned nanotubes)"
+      link: "https://cvdequipment.com/systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "quartz-tube CVD with up to 16 mass-flow-controlled gas lines, 3-zone furnace, recipe control"
+      lacks: "no force, displacement or stiffness measurement on the forest in the growth zone"
+    - system: "TA Instruments DMA 850"
+      link: "https://sites.olemiss.edu/files/cgri/files/TA-Instruments-Discovery-DMA850-Brochure-EN.pdf"
+      checked: 2026-12-09
+      offers: "3-point bending over 5 to 50 mm spans, 0.1 mN to 18 N, 0.001 to 200 Hz, open JSON data export"
+      lacks: "purge gases air, nitrogen, argon, helium only, to 600 C; cannot follow a forest while it grows or is infiltrated"
+    - system: "Netzsch TMA 512 Hyperion (pushrod thermomechanical analyzer)"
+      link: "https://analyzing-testing.netzsch.com/_Resources/Persistent/1/6/4/f/164f0cae5deb700bb483008c2362609674575889/TMA_512_Hyperion_de_web.pdf"
+      checked: 2026-12-09
+      offers: "flat-punch penetration and 3-point bending, 1 mN to 4 N over 5 mm, in inert gas, hydrogen (to 100 % with H2Secure) or steam, to 1250 to 1600 C"
+      lacks: "no hydrocarbon (ethylene) rating, no catalyst growth recipe or gas mixing for growth, samples up to about 30 mm (design/mechanical/commercial-survey.md)"
+  measurements:
+    - "first resonance of a 25 um foil reed, about 50 to 5000 Hz, resolution 1e-4 relative, every 10 s (REQ-508)"
+    - "reference reed without catalyst for temperature and gas effects (REQ-508)"
+  source: "debrief 2026-12-08, [02:13] (Rob: oscillatory measurements), [02:24] (Rob: foil bending), [03:45] (infiltrated specimens); wording agent-proposed"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: "Depends on whether infiltration is in scope for the instrument (open question for Rob)."
+
+- id: SQ-55
+  refines: [SQ-04]
+  origin: mechanical task (issue 21, PR 29); a subsystem candidate under the driving question(s) in refines
+  question: >-
+    How strongly are neighboring nanotubes coupled within a forest (the forest's in-plane
+    stiffness), how does that coupling depend on growth conditions, and how does it develop as the
+    forest grows?
+  why_it_matters: >-
+    The coupling between tubes is what makes a forest grow collectively and is argued to limit its
+    density and quality (Bedewy and Hart, Nanoscale 2013); it has not been measured as the forest
+    grows. Bending a forest grown on thin foil (Rob's idea) isolates it: the foil's stiffness is
+    known, so the change is the forest's (design/mechanical/calc/out/foil_bending_share.png).
+  only_this_instrument: >-
+    Forests grown on thin stainless foil are bent (four-point, contact on bare foil only) at the
+    at-line station minutes after growth, and the same foil reed is read in the hot zone during
+    growth. A commercial DMA can bend a forest on foil ex situ after cooling and handling; it cannot
+    follow the coupling while the forest grows.
+  commercial_check:
+    - system: "CVD Equipment Corporation EasyTube 3000EXT (hot-wall CVD for aligned nanotubes)"
+      link: "https://cvdequipment.com/systems/easytube-3000ext/"
+      checked: 2026-12-09
+      offers: "quartz-tube CVD with up to 16 mass-flow-controlled gas lines, 3-zone furnace, recipe control"
+      lacks: "no force, displacement or stiffness measurement on the forest in the growth zone"
+    - system: "TA Instruments DMA 850"
+      link: "https://sites.olemiss.edu/files/cgri/files/TA-Instruments-Discovery-DMA850-Brochure-EN.pdf"
+      checked: 2026-12-09
+      offers: "3-point bending over 5 to 50 mm spans, 0.1 mN to 18 N, 0.001 to 200 Hz, open JSON data export"
+      lacks: "purge gases air, nitrogen, argon, helium only, to 600 C; cannot follow a forest while it grows or is infiltrated"
+  measurements:
+    - "four-point bend of 25 and 50 um foil strips, force resolution 0.05 mN (REQ-507)"
+    - "reed resonance during growth (REQ-508)"
+  source: "debrief 2026-12-08, [02:24] to [02:50] (Rob: three-point bend on thin stainless foil to separate out the CNT response); wording agent-proposed"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: >-
+    The sizing estimate shows the forest's share of bending stiffness is resolvable (over 1 %) only
+    if its in-plane modulus is above about 0.05 MPa (0.5 mm forest on 25 um foil); POC-503 measures it.
+
+# ===== Subsystem candidates: robotics (issue 23, PR 27); moved from requirements/questions.yaml =====
+
+- id: SQ-71
+  refines: [SQ-04]
+  origin: robotics task (issue 23, PR 27); a subsystem candidate under the driving question(s) in refines
+  question: >-
+    How do growth conditions (gas ratio, temperature, catalyst thickness, substrate) set the mechanical
+    response of the same forest (indentation, cyclic loading, three-point bending on foil), when every
+    forest is grown, weighed and tested without being handled and there are enough forests to separate
+    the condition effects from forest-to-forest scatter?
+  why_it_matters: >-
+    Growth-to-mechanics studies usually rest on few forests, each cut, mounted and carried by hand.
+    Handling and scatter between nominally identical runs can hide the condition effects. (To be
+    supported from the literature by the science-case task before use.)
+  only_this_instrument: >-
+    A commercial CVD system grows the forest; a commercial nanoindenter tests it; a person carries it
+    between them. Only an instrument that moves the forest itself, on one carrier, with every transfer
+    timed and logged, can run hundreds of grow-weigh-test cycles inside a closed loop.
+  commercial_check:
+    - system: "MiR MC250 (MiR250 + UR arm), commercial mobile cobot"
+      link: "https://mobile-industrial-robots.com/products/mir-go/enabled-robotics-MC250"
+      checked: 2026-12-09
+      offers: "transport and pick-and-place between stations"
+      lacks: "any CVD, in-situ or mechanical-testing function; it is a part of this instrument, not an alternative"
+  measurements:
+    - "carrier identity, time and pose at every transfer (REQ-701, REQ-710)"
+    - "mass before and after growth on the same carrier (REQ-701)"
+  source: "debrief 2026-12-08, [01:18] to [04:06] and [08:31] to [09:41]; wording agent-proposed"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: "Overlaps the science-case task's growth-to-mechanics question; merge rather than duplicate."
+
+- id: SQ-72
+  refines: [SQ-02, SQ-06]
+  origin: robotics task (issue 23, PR 27); a subsystem candidate under the driving question(s) in refines
+  question: >-
+    Does the best growth recipe depend on the substrate (silicon with an oxide, thin stainless foil for
+    three-point bending) and on the catalyst thickness, and can a closed loop that chooses the substrate
+    for each run find that dependence in fewer runs than a designed grid?
+  why_it_matters: >-
+    Rob named substrate type as a variable (debrief 03:13) and three-point bending needs forests on
+    foil (02:24). If the loop cannot change the substrate, the substrate stays fixed for a campaign and
+    its interaction with the gas recipe is never explored autonomously.
+  only_this_instrument: >-
+    Autonomous substrate choice needs a substrate library and a robot (or magazine) that loads the chosen
+    substrate into the reactor. Commercial CVD systems load substrates by hand or from a fixed cassette.
+  commercial_check: []
+  measurements:
+    - "substrate and catalyst identity per run, read from the carrier's code (REQ-710)"
+  source: "debrief 2026-12-08, [03:13] and [02:24]; memo mapping REQ-104 assumption (PR 15); wording agent-proposed"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: "A loading magazine on the reactor is the cheaper alternative if the robot is cut; it cannot serve the balance or the test stage."
+
+- id: SQ-73
+  refines: [SQ-08, SQ-04]
+  origin: robotics task (issue 23, PR 27); a subsystem candidate under the driving question(s) in refines
+  question: >-
+    Do a forest's mass and mechanical response change in the minutes to hours after growth (adsorbed
+    water, relaxation, oxidation), and how much of the scatter in ex-situ measurements does that
+    interval explain?
+  why_it_matters: >-
+    If forests change after growth, the delay between growth and test is a hidden variable in every
+    hand-carried measurement. (Unverified: needs literature support before it is proposed to Rob.)
+  only_this_instrument: >-
+    The robot sets the delay and the atmosphere between the end of growth and the test from the recipe,
+    and repeats it exactly; a person cannot.
+  commercial_check: []
+  measurements:
+    - "time from end of growth to weighing and to test, per carrier (REQ-708, REQ-710)"
+  source: "agent-proposed from the debrief's porosity and mechanics discussion ([03:33], [03:45])"
+  status: proposed
+  accepted_by: null
+  accepted_date: null
+  accepted_quote: null
+  notes: "Drop if the literature shows forests are stable on this timescale."

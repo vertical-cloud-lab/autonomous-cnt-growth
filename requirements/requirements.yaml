@@ -4,9 +4,23 @@
 # REQ-101 to REQ-107 come from the FY 2028 R&D priorities memo (OSTP/OMB M-26-16) and NSF 27-500,
 # through proposal/national-priorities.md (issue 11). They use the 1xx block so that requirements
 # written on parallel branches (the issue 9 children) can start at REQ-001 without colliding.
-# None traces to a science question yet: there are no accepted questions (questions.yaml). When
-# Rob accepts them, re-trace REQ-104 (and any other that a question needs) to the SQ ids.
+# They trace to enabling reasons, not to questions; when Rob accepts questions, re-trace REQ-104
+# (and any other that a question needs) to the SQ ids.
 # Every number below is agent-proposed. Rob and Sterling set the numbers.
+#
+# Integration (issue 9, 2026-12-09): one file for every requirement from the kickoff, by id block:
+#   REQ-101..107 national priorities and NSF 27-500 (issue 11, PR 15)
+#   REQ-301..313 growth module (issue 19, PR 31), moved from requirements/
+#   REQ-401..406 in-situ characterization (issue 20, PR 35): written here from the table in
+#                design/in-situ/options.md section 8, where they were REQ-401..06
+#   REQ-501..513 mechanical testing (issue 21, PR 29), moved from requirements/
+#   REQ-701..715 robotics (issue 23, PR 27), moved from requirements/
+#   REQ-801..808 autonomy, control and data (issue 24, PR 32), moved from requirements/requirements.yaml
+#   REQ-901..941 safety, facility and shared use (issue 25, PR 34), moved from design/safety/
+#   REQ-951..    integration (issue 9): interfaces between subsystems (docs/interfaces.md)
+# Every number is agent-proposed unless its source names a person, a code clause or a measurement.
+
+# ===== National priorities and NSF 27-500 (issue 11, PR 15) =====
 
 - id: REQ-101
   statement: >-
@@ -165,3 +179,1191 @@
   result: null
   result_note: null
   evidence: null
+
+# ===== growth module (issue 19, PR 31); moved from requirements/requirements.yaml =====
+
+- id: REQ-301
+  statement: >-
+    Hold the substrate at any set point from 550 to 950 C in 1 atm of up to 60 % H2 in Ar with
+    C2H4, within 5 C of set point at the substrate after calibration, ramping at 100 C/min or faster.
+  traces_to: [SQ-31, SQ-32, SQ-33, SQ-34, SQ-01, SQ-02, SQ-03, SQ-06, SQ-07]
+  enabling: null
+  subsystem: growth
+  source: >-
+    agent-proposed. Range covers BYU growth at 750 C and carbon infiltration at 800-900 C (Wood 2011
+    thesis) and MIT's 650 C cold-wall recipe, with margin; ramp from the cycle-time budget (sizing S8).
+  standard: null
+  verification: test
+  verified_by: POC-302
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-302
+  statement: >-
+    Heat the incoming gas in a preheat zone whose temperature is set independently of the substrate,
+    from off (room temperature) to 1000 C, with at least 1 s residence at the BYU flow of 1200 sccm.
+  traces_to: [SQ-31, SQ-01, SQ-02]
+  enabling: null
+  subsystem: growth
+  source: "agent-proposed; residence from sizing S2 (1.5 s at 750 C and 1200 sccm in a 22 mm ID, 305 mm heated tube)"
+  standard: null
+  verification: test
+  verified_by: POC-301
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-303
+  statement: >-
+    Meter C2H4 and H2 from 20 to 1000 sccm, Ar from 40 to 2000 sccm, He from 20 to 1000 sccm and the
+    water source from 1 to 50 sccm, each to within 1 % of reading class accuracy, each through a
+    documented digital interface the project's code calls directly (REQ-101, PR 15).
+  traces_to: [SQ-31, SQ-32, SQ-34, SQ-35, SQ-01, SQ-02, SQ-03, SQ-07, SQ-08]
+  enabling: null
+  subsystem: gas handling
+  source: "agent-proposed; covers every published recipe in sizing S1 (BYU, Robofurnace, MIT)"
+  standard: null
+  verification: inspection
+  verified_by: "sizing S1 (analysis); calibration certificates at receipt"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-304
+  statement: >-
+    Step the gas composition at the substrate from one recipe to another within 5 s (10 to 90 %)
+    at a total flow of 600 sccm or more.
+  traces_to: [SQ-32, SQ-03, SQ-02]
+  enabling: null
+  subsystem: gas handling
+  source: "agent-proposed; sizing S2 gives about 2 s transit at 1200 sccm with run/vent switching"
+  standard: null
+  verification: test
+  verified_by: POC-304
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-305
+  statement: >-
+    Set the water concentration at the substrate from 5 to 2000 ppm and measure it continuously
+    with a hygrometer (frost point -90 to 0 C or better); start no growth until the baseline
+    measured after loading is below 10 ppm.
+  traces_to: [SQ-32, SQ-35, SQ-03, SQ-02, SQ-08]
+  enabling: null
+  subsystem: gas handling
+  source: >-
+    agent-proposed; Robofurnace held a 5 ppm baseline and generated 50-10,000 ppm from 0.5 % O2 in He
+    (Oliver et al. 2013, verified-full-text); sizing S3
+  standard: null
+  verification: test
+  verified_by: POC-304
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-306
+  statement: >-
+    Run at 760 Torr by default and at any set point from 10 to 800 Torr within 1 % of reading;
+    pump and backfill the cell to below 10 ppm O2 within 3 min of a load; pass a rate-of-rise leak
+    check (below 4 mTorr/min at 1 Torr, about 1e-4 mbar L/s in 1.2 L) before every run.
+  traces_to: [SQ-31, SQ-32, SQ-01, SQ-02, SQ-03]
+  enabling: safety
+  subsystem: growth
+  source: "agent-proposed; purge time from sizing S4; the leak limit is for the safety task (issue 25) to set"
+  standard: null
+  verification: test
+  verified_by: POC-304
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-307
+  statement: >-
+    Accept silicon coupons 10 x 10 to 20 x 20 mm (0.5 to 0.7 mm thick), stainless steel foil strips
+    12.5 to 50 um thick and 10 x 40 mm, and fused quartz coupons, all on one robot-handled carrier.
+  traces_to: [SQ-33, SQ-34, SQ-06, SQ-01, SQ-07]
+  enabling: null
+  subsystem: growth
+  source: "debrief [02:24] (foil), BYU's scribed samples (Wood 2011); sizes agent-proposed"
+  standard: null
+  verification: inspection
+  verified_by: "cad/model.py checks; POC-303"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-308
+  statement: >-
+    Give the growing forest an unobstructed side view (a viewport whose axis passes through the
+    forest's side face, clear aperture 20 mm or more) and an unobstructed top approach (a 2.75 in.
+    CF port on the substrate normal with an 8 mm clear path to the forest top) during growth.
+  traces_to: [SQ-31, SQ-32, SQ-34, SQ-01, SQ-02, SQ-03, SQ-07]
+  enabling: null
+  subsystem: growth
+  source: "agent-proposed; the in-situ (issue 20) and mechanical (issue 21) tasks set the real numbers"
+  standard: null
+  verification: analysis
+  verified_by: "cad/model.py line-of-sight checks"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-309
+  statement: >-
+    Load and unload the carrier robotically through a port with at least 60 mm clear bore, with 3 mm
+    clearance or more along the whole path, and no manual step between runs.
+  traces_to: [SQ-31, SQ-32, SQ-33, SQ-01, SQ-02, SQ-03, SQ-06]
+  enabling: operation
+  subsystem: growth
+  source: "agent-proposed; 3 mm for mobile-base placement error until the robotics task (issue 23) sets it"
+  standard: null
+  verification: analysis
+  verified_by: "cad/model.py load-path checks; robotics task's motion replay"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-310
+  statement: >-
+    Complete a standard growth run (load, purge, heat, anneal, grow 10 min, cool, unload) in 45 min
+    or less with the preheater already hot, so 25 or more runs a day are possible.
+  traces_to: [SQ-31, SQ-32, SQ-01, SQ-02, SQ-03]
+  enabling: operation
+  subsystem: growth
+  source: "agent-proposed; sizing S8 budgets 35 min; Robofurnace ran 16 in 24 h"
+  standard: null
+  verification: test
+  verified_by: "TP-301 (planned, commissioning)"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-311
+  statement: >-
+    Reproduce BYU's baseline forest: on the same catalyst wafer and recipe, forest height within
+    25 % and Raman G/D ratio within 20 % of a forest grown the same week in BYU's existing hot-wall
+    tube furnace.
+  traces_to: [SQ-31, SQ-34, SQ-01, SQ-02, SQ-07]
+  enabling: null
+  subsystem: growth
+  source: "agent-proposed; Rob to set the tolerance"
+  standard: null
+  verification: test
+  verified_by: POC-301
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-312
+  statement: >-
+    Infiltrate a forest with carbon in the same cell without moving it: substrate at 800 to 900 C
+    in about 200 sccm Ar and 190 sccm C2H4 for 30 to 120 min.
+  traces_to: [SQ-34, SQ-07]
+  enabling: null
+  subsystem: growth
+  source: "Wood 2011 BYU thesis, sec. 3.6 (900 C, 199.5 sccm Ar, 189.9 sccm C2H4, 30 or 120 min; also 800 C)"
+  standard: null
+  verification: test
+  verified_by: POC-302
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-313
+  statement: >-
+    Make every process-gas valve normally closed and wired so the safety chain shuts it without
+    software, and give the stage heater and the preheater each an over-temperature limit that acts
+    without software.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: gas handling
+  source: "instrument-control skill (interlocks act without software); the safety task (issue 25) sets the logic and limits"
+  standard: null
+  verification: review
+  verified_by: "safety task's hazard analysis and EHS review"
+  result: null
+  result_note: null
+  evidence: null
+
+# ===== in-situ characterization (issue 20, PR 35); from design/in-situ/options.md section 8 =====
+
+- id: REQ-401
+  statement: >-
+    Measure the height of each forest during growth to 2 um or better (1 sigma) at 1 Hz or faster,
+    at substrate temperatures up to 900 C.
+  traces_to: [SQ-01, SQ-02, SQ-03, SQ-08]
+  enabling: null
+  subsystem: in-situ
+  source: >-
+    agent-proposed (issue 20, REQ-401; design/in-situ/options.md section 8). The 1 % of final
+    height and 10 samples per catalyst lifetime floor comes from simulation/growth-kinetics (issue 22).
+  standard: null
+  verification: test
+  verified_by: POC-IS-01
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-402
+  statement: >-
+    Follow at least 3 substrates at once in the same run (a catalyst or substrate library across the
+    field of view).
+  traces_to: [SQ-02, SQ-04]
+  enabling: null
+  subsystem: in-situ
+  source: agent-proposed (issue 20, REQ-402; options.md section 8)
+  standard: null
+  verification: test
+  verified_by: POC-IS-01; design/in-situ/cad/model.py field check
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-403
+  statement: >-
+    Cover forest heights from 0 to 6 mm on each substrate without moving the camera.
+  traces_to: [SQ-01, SQ-02]
+  enabling: null
+  subsystem: in-situ
+  source: >-
+    agent-proposed (issue 20, REQ-403): the 10.7 mm field covers the 6.2 mm forests grown by
+    Abdulhafez et al. 2020.
+  standard: null
+  verification: analysis
+  verified_by: design/in-situ/cad/model.py field and depth-of-field checks
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-404
+  statement: >-
+    Measure the mass deposited on a growing forest in situ with noise of 10 ug or less (1 sigma,
+    10 s average) at 750 C in the growth flow.
+  traces_to: [SQ-01, SQ-02, SQ-04]
+  enabling: null
+  subsystem: in-situ
+  source: >-
+    agent-proposed (issue 20, REQ-404); the need follows from C1 in science/questions.md and the
+    in-silico check in science/insilico/. Highest-risk requirement in the instrument (RISK-403).
+  standard: null
+  verification: test
+  verified_by: POC-IS-02
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-405
+  statement: >-
+    Resolve 0.5 um of height or better over the first 5 um of growth (incubation and onset).
+  traces_to: [SQ-01]
+  enabling: null
+  subsystem: in-situ
+  source: agent-proposed (issue 20, REQ-405); option OPT-4 (time-resolved reflectivity), later
+  standard: null
+  verification: test
+  verified_by: OPT-4 proof of concept (not yet planned)
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-406
+  statement: >-
+    Record every height frame's edge trace on the recipe log's time base, in open formats, with full
+    frames at least every 10 s and at events, keeping failed runs.
+  pass_fail: true
+  traces_to: [SQ-08]
+  enabling: operation
+  subsystem: in-situ
+  source: >-
+    agent-proposed (issue 20, REQ-406); M-26-16 p. 6 and REQ-101, REQ-102; the record format is
+    control/data-format.md (issue 24).
+  standard: null
+  verification: test
+  verified_by: control-software dry run (control/tests)
+  result: null
+  result_note: null
+  evidence: null
+
+# ===== mechanical testing (issue 21, PR 29); moved from requirements/requirements.yaml =====
+
+- id: REQ-501
+  statement: "In the growth zone, at up to 850 C in the growth gas, apply and hold a compressive force on a forest from 0.1 mN to 1 N with 0.05 mN resolution, for up to 60 min, and log it at 100 Hz or faster."
+  traces_to: [SQ-51, SQ-52, SQ-05, SQ-04, SQ-01]
+  enabling: null
+  subsystem: mechanical/in-situ
+  source: "agent-proposed (calc/out/flat_punch_forces.png: 0.5 mm punch, 0.05 to 5 MPa buckling stress)"
+  standard: null
+  verification: test
+  verified_by: POC-502
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-502
+  statement: "Move the in-situ punch over at least 5 mm toward the forest at 0.1 to 100 um/s, positioning to 0.1 um, and read the punch position relative to the substrate to 1 um."
+  traces_to: [SQ-51, SQ-52, SQ-05, SQ-04, SQ-01]
+  enabling: null
+  subsystem: mechanical/in-situ
+  source: "agent-proposed (forests up to 3 mm tall plus 2 mm clearance)"
+  standard: null
+  verification: test
+  verified_by: POC-502
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-503
+  statement: "Keep the drift of the in-situ position reading below 1 um/min after 10 min at a steady growth temperature."
+  traces_to: [SQ-51, SQ-52, SQ-05, SQ-04, SQ-01]
+  enabling: null
+  subsystem: mechanical/in-situ
+  source: "agent-proposed (growth at about 1 um/s must be distinguishable from drift within a minute)"
+  standard: null
+  verification: test
+  verified_by: POC-502
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-504
+  statement: "Use interchangeable tips: flat punches of 0.1, 0.25, 0.5, 1 and 2 mm diameter, square punches of 0.5 and 1 mm, a 60 degree wedge or 0.2 mm needle for penetration, and a 1 mm sphere; reach at least 4 separate test spots per substrate in situ."
+  traces_to: [SQ-52, SQ-53, SQ-04, SQ-01]
+  enabling: null
+  subsystem: mechanical
+  source: "debrief 2026-12-08 [01:50] (custom shape, 'just a square'); sizes agent-proposed"
+  standard: null
+  verification: inspection
+  verified_by: review
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-505
+  statement: "At the at-line station, compress forests 0.05 to 3 mm tall to 80 % strain: displacement range at least 5 mm with 0.2 um resolution, force 0.05 mN to 10 N in two ranges (1 N and 10 N), logged at 1 kHz."
+  traces_to: [SQ-53, SQ-04]
+  enabling: null
+  subsystem: mechanical/at-line
+  source: "agent-proposed (calc/out/flat_punch_forces.png)"
+  standard: null
+  verification: test
+  verified_by: POC-501
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-506
+  statement: "At the at-line station, superpose an oscillation of 0.1 to 15 um amplitude at 0.1 to 100 Hz on a static preload, and run at least 10^4 load cycles unattended."
+  traces_to: [SQ-53, SQ-04]
+  enabling: null
+  subsystem: mechanical/at-line
+  source: "debrief 2026-12-08 [02:13] (Rob: oscillatory, cyclic); numbers agent-proposed"
+  standard: null
+  verification: test
+  verified_by: POC-501
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-507
+  statement: "Bend 25 and 50 um stainless foil strips 3 to 5 mm wide in four-point (and three-point) bending over spans of 10 to 20 mm, touching only bare foil, with 0.05 mN force resolution and 1 um deflection resolution."
+  traces_to: [SQ-55, SQ-54, SQ-04, SQ-07]
+  enabling: null
+  subsystem: mechanical/at-line
+  source: "debrief 2026-12-08 [02:24] (Rob: three-point bend on thin stainless foil); numbers agent-proposed (calc/out/sizing.json: bare 25 um foil gives about 9 mN at 0.5 mm deflection)"
+  standard: null
+  verification: test
+  verified_by: POC-503
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-508
+  statement: "In the hot zone, read the first resonance of a forest-carrying foil reed (about 50 to 5000 Hz) to 1e-4 relative at least every 10 s during growth and infiltration, alongside a reference reed without catalyst."
+  traces_to: [SQ-54, SQ-55, SQ-07, SQ-04]
+  enabling: null
+  subsystem: mechanical/in-situ
+  source: "agent-proposed (calc/out/reed_resonance.png: 1e-4 in frequency resolves about 1.3 um of 30 kg/m3 forest)"
+  standard: null
+  verification: test
+  verified_by: POC-503
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-509
+  statement: "Image the forest sidewall during at-line compression at 5 um per pixel or finer and 30 frames/s or faster, time-stamped to within 10 ms of the force data."
+  traces_to: [SQ-53, SQ-04]
+  enabling: null
+  subsystem: mechanical/at-line
+  source: "agent-proposed (buckling and digital image correlation, as in the in-situ SEM literature)"
+  standard: null
+  verification: test
+  verified_by: POC-501
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-510
+  statement: "Specimen carriers are placed on and removed from the at-line station by the robot arm, on a kinematic mount that repeats to 10 um, with no tool change and a carrier id the station reads."
+  traces_to: [SQ-53, SQ-04]
+  enabling: operation
+  subsystem: mechanical/at-line
+  source: "agent-proposed; depends on the robotics child's gripper"
+  standard: null
+  verification: test
+  verified_by: TP-510
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-511
+  statement: "Every motion, force, displacement, camera and resonance channel of the module is commanded and read by the instrument's own control code through a documented interface, raw data included; nothing is reachable only through a vendor's program."
+  traces_to: [SQ-53, SQ-04]
+  enabling: null
+  subsystem: mechanical
+  source: "agent-proposed; restates REQ-101 and REQ-102 (proposal/national-priorities.md, PR 15) for this module; M-26-16 p. 6 open interfaces"
+  pass_fail: true
+  standard: null
+  verification: review
+  verified_by: review
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-512
+  statement: "Move a forest from the end of growth to the at-line test in dry inert gas (dew point -40 C or drier) within 10 min, and log the specimen's environment from growth to test."
+  traces_to: [SQ-53, SQ-04]
+  enabling: null
+  subsystem: mechanical/at-line
+  source: "agent-proposed (humidity and handling change forest mechanics; see literature review, question 6)"
+  standard: null
+  verification: test
+  verified_by: POC-501
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-513
+  statement: "The in-situ probe keeps the reactor leak-tight to the growth system's helium leak specification (proposed 1e-8 mbar L/s) over 10^4 strokes, and a force above 1.5 times the load cell's range stops the actuator within 50 ms without the control computer."
+  traces_to: []
+  enabling: safety
+  subsystem: mechanical/in-situ
+  source: "agent-proposed; the leak specification belongs to the growth child and BYU EHS"
+  standard: null
+  verification: test
+  verified_by: TP-513
+  result: null
+  result_note: null
+  evidence: null
+
+# ===== robotics (issue 23, PR 27); moved from requirements/requirements.yaml =====
+
+- id: REQ-701
+  statement: "Move a sample carrier between every station in the cell (hotel, balance, growth load-lock tray, optical, mechanical stage) with no person touching it; at least 200 consecutive transfers without a failed pick or place."
+  traces_to: [SQ-71, SQ-72, SQ-04, SQ-02, SQ-06]
+  enabling: null
+  subsystem: robotics
+  source: agent-proposed
+  standard: null
+  verification: test
+  verified_by: POC-703
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-702
+  statement: "Place the carrier at any station within 0.5 mm and 0.5 deg of its nominal pose, after docking (MiR: +/-3 mm, +/-0.5 deg to a VL-marker) and a camera correction from the station fiducial."
+  traces_to: [SQ-71, SQ-04]
+  enabling: null
+  subsystem: robotics
+  source: "agent-proposed; docking tolerance from the MiR250 specification page (2026-12-09)"
+  standard: null
+  verification: test
+  verified_by: POC-702
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-703
+  statement: "Reach every hand-off (heights 850 to 1210 mm, up to 300 mm inside an enclosure door) with the gripper vertical, with the base anywhere within three times MiR's docking tolerance, without collision at a 1.5 mm threshold."
+  traces_to: [SQ-71, SQ-04]
+  enabling: null
+  subsystem: robotics
+  source: "agent-proposed; checked by cad/model.py (reach, interference)"
+  standard: null
+  verification: analysis
+  verified_by: POC-701
+  result: not verified
+  result_note: "the model's reach and interference checks pass (out/checks.md); the physical reach mock-up POC-701 is still to run"
+  evidence: design/robotics/out/checks.md
+
+- id: REQ-704
+  statement: "No robot part crosses the growth enclosure's face plane (20 mm margin) or comes within 500 mm of the gas cabinet; hand-off only to a tray the growth system presents outside its face, with the face plane also set as a UR safety plane."
+  traces_to: []
+  enabling: safety
+  subsystem: robotics
+  source: "agent-proposed; margins to be set with BYU EHS"
+  standard: "ISO 10218-2:2025 (risk assessment, safeguarding); NFPA 45 and 55 as BYU EHS applies them (to confirm)"
+  verification: analysis
+  verified_by: POC-701
+  result: not verified
+  result_note: "the model's keep-out check passes, closest approach 22 mm to the face (out/checks.md); the UR safety plane is set at commissioning"
+  evidence: design/robotics/out/checks.md
+
+- id: REQ-705
+  statement: "Pick a carrier only when its surface is at or below 60 C (fingers with PEEK or alumina inserts), measured or inferred by the growth system before it presents the tray."
+  traces_to: []
+  enabling: safety
+  subsystem: robotics
+  source: "agent-proposed; UR12e ambient 0-50 C, reduced performance above 35 C (tech sheet, Nov 2026)"
+  standard: null
+  verification: test
+  verified_by: POC-704
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-706
+  statement: "Carriers with forests travel and wait only in lidded holders (hotel, transport pod); lids closed except while the arm picks or places."
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: robotics
+  source: "agent-proposed; NIOSH REL for carbon nanotubes 1 ug/m3 elemental carbon (to confirm with EHS)"
+  standard: null
+  verification: inspection
+  verified_by: TP-701
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-707
+  statement: "Keep the mobile cobot's center of mass inside the wheel polygon at every pose of every sample path with 0.3 g lateral acceleration; for payloads over 2 kg, limit speed or reach so the same holds."
+  traces_to: []
+  enabling: safety
+  subsystem: robotics
+  source: "agent-proposed; checked by cad/model.py (tip-over)"
+  standard: "ANSI/A3 R15.08-2-2023 (IMR Type C), stability per the integrator's risk assessment"
+  verification: analysis
+  verified_by: POC-705
+  result: not verified
+  result_note: "model: 40 mm margin on the sample path; -79 mm at full payload, full reach, 0.3 g, so heavy parts need limits; POC-705 measures wheel loads"
+  evidence: design/robotics/out/checks.md
+
+- id: REQ-708
+  statement: "Run 8 h without a person, including automatic charging; one full sample path (hotel, balance, growth, balance, test, hotel) in at most 15 min of robot time excluding growth and test."
+  traces_to: [SQ-71, SQ-73, SQ-04, SQ-08]
+  enabling: null
+  subsystem: robotics
+  source: "agent-proposed; MC250 4.5 h operating time and 40 min charge (distributor sheet)"
+  standard: null
+  verification: test
+  verified_by: TP-702
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-709
+  statement: "Serve stations up to 7 m apart in one room on docking lanes with 100 mm side gap; turn only where 100 mm clearance remains around the 494 mm turning circle."
+  traces_to: [SQ-71, SQ-04]
+  enabling: null
+  subsystem: robotics
+  source: "agent-proposed; checked by cad/model.py (route)"
+  standard: "ISO 3691-4 and ANSI/A3 R15.08 for clearances where people walk (EHS to apply)"
+  verification: analysis
+  verified_by: TP-703
+  result: not verified
+  result_note: "the model's route check passes (out/checks.md)"
+  evidence: design/robotics/out/checks.md
+
+- id: REQ-710
+  statement: "Log every transfer: carrier code (read by the wrist camera), station, time, dock pose, fiducial correction, gripper width and force, into the run record (format owned by the autonomy task)."
+  pass_fail: true
+  traces_to: [SQ-71, SQ-72, SQ-73, SQ-04, SQ-02, SQ-06, SQ-08]
+  enabling: null
+  subsystem: robotics
+  source: "agent-proposed; memo mapping REQ-102 (PR 15)"
+  standard: null
+  verification: test
+  verified_by: POC-703
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-711
+  statement: "Operate as a collaborative application under a written risk assessment: the arm stops or slows when a person enters the docked work zone (MiR scanners or an added scanner), and no hot, sharp or CNT-laden payload moves at speed near a person."
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: robotics
+  source: "agent-proposed; risk assessment to be approved by BYU EHS"
+  standard: "ISO 10218-1:2025 and ISO 10218-2:2025 (ANSI/A3 R15.06-2025); ANSI/A3 R15.08-2-2023 and R15.08-3-2026"
+  verification: review
+  verified_by: TP-704
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-712
+  statement: "Keep the robot, its charger and its route in unclassified (non-hazardous) locations; neither the UR arm nor the MiR base is rated for Class I locations."
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: robotics
+  source: "agent-proposed; area classification by BYU EHS"
+  standard: "NFPA 70 (NEC) Article 500/505 and NFPA 497 as EHS applies them (to confirm)"
+  verification: review
+  verified_by: TP-704
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-713
+  statement: "With the same arm, demonstrate assembly tier 0 (kitting, step photos for the build record, fixture swaps) and, if funded, tier 1 (screw fastening of non-safety parts, helium-leak survey with a held sniffer probe); safety-critical assembly stays with people."
+  traces_to: []
+  enabling: proposal
+  subsystem: robotics
+  source: "debrief 2026-12-08 [09:09] ('autonomous assembly'); scope agent-proposed"
+  standard: null
+  verification: test
+  verified_by: POC-706
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-714
+  statement: "Command the arm and base only through documented interfaces (UR RTDE or the UR ROS 2 driver; MiR REST API), so another maker's arm or base needs only a new driver."
+  traces_to: []
+  enabling: proposal
+  subsystem: robotics
+  source: "memo mapping REQ-101 and REQ-103 (PR 15); M-26-16, Integration of AI with Scientific Instrumentation, page 6"
+  standard: null
+  verification: inspection
+  verified_by: TP-705
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-715
+  statement: "Record the country of manufacture of the arm, base and gripper; prefer U.S.-made when within 10 % in price and 4 weeks in lead time."
+  traces_to: []
+  enabling: proposal
+  subsystem: robotics
+  source: "memo mapping REQ-106 (PR 15)"
+  standard: null
+  verification: inspection
+  verified_by: TP-705
+  result: null
+  result_note: "UR and MiR: Denmark; FANUC: Japan; no U.S.-made equivalent identified yet"
+  evidence: null
+
+# ===== autonomy, control and data (issue 24, PR 32); moved from requirements/requirements.yaml =====
+
+- id: REQ-801
+  statement: >-
+    Power the flammable-gas shutoff valves and the heater contactors only through a hard-wired,
+    latching safety relay whose trip inputs are the E-stop, the exhaust-flow switch, the gas
+    detector's alarm relay and an independent over-temperature relay with its own thermocouple.
+    Software can open the chain but never close it; re-arming takes a person pressing reset. Two
+    switching elements in series per hazard, each with feedback to the relay (external device
+    monitoring). The end-cap switch is a non-latching permissive in series with the outputs.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: control
+  source: >-
+    instrument-control skill, section 1 (DAL's fast-track machine, PR 294 and PR 312: one contactor
+    was not enough, a welded relay went unnoticed); design/autonomy.md section 5. EHS reviews it.
+  standard: "ISO 13849-1 and ISO/TR 24119 (cited by name); NFPA 79 for the wiring, to be confirmed by BYU's electrician"
+  verification: test
+  verified_by: "python -m cntctl interlocks (2048 input combinations, every output switches, single faults); wiring test and daily proof test at commissioning (POC-A04)"
+  result: null
+  result_note: "The logic check passes on simulated logic (2026-12-09); nothing is wired."
+  evidence: null
+
+- id: REQ-802
+  statement: >-
+    The I/O node drops heater enable, closes the flammable valves and opens the inert purge within
+    5 s of the supervisor's last heartbeat, with no software running on the supervisor.
+  pass_fail: false
+  traces_to: []
+  enabling: safety
+  subsystem: control
+  source: >-
+    DAL fast-track control: supervisor fault after 2 s, the node's own watchdog after 5 s
+    (instrument-control skill, section 1, rule 4). The 5 s is agent-proposed.
+  standard: null
+  verification: test
+  verified_by: "test_faults.py::test_fault[WATCHDOG] (simulated); bench test POC-A04"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-803
+  statement: >-
+    Check every recipe against the operating envelope (control/envelope.yaml) before it runs and
+    every setpoint as it is sent; refuse anything outside it, never clip. Change the envelope only
+    by a reviewed pull request with a named approver and a DEC row; record its SHA-256 in every run.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: control
+  source: "instrument-control skill, section 2; refines REQ-104 (approved envelope) of PR 15"
+  standard: null
+  verification: test
+  verified_by: "test_envelope.py (24 planted violations, each caught by its named rule); review of each envelope change"
+  result: null
+  result_note: "Passes on the simulated instrument (80 tests, 2026-12-09). Every envelope limit is a placeholder."
+  evidence: null
+
+- id: REQ-804
+  statement: >-
+    No tool an agent can reach may edit the envelope, arm or reset the safety chain, acknowledge a
+    fault, clear or set HOLD, or write to a device directly; agent accounts have no access to device
+    ports. Faults are acknowledged only by a named person.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: autonomy
+  source: "design/autonomy.md sections 4 and 7; byu-vcl's gated workflows (people approve, agents prepare)"
+  standard: null
+  verification: test
+  verified_by: "test_tools.py (forbidden names absent, agent acknowledgement refused); account audit at commissioning"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-805
+  statement: >-
+    Until BYU EHS approves unattended operation in writing, refuse any recipe that heats or flows
+    flammable gas unless it names a person who is present at the instrument.
+  pass_fail: true
+  traces_to: []
+  enabling: regulatory
+  subsystem: operations
+  source: "instrument-control skill, section 9 (never start heat or gas remotely without a person present)"
+  standard: null
+  verification: test
+  verified_by: "test_envelope.py::test_attended_rule"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-806
+  statement: >-
+    Accept commands that act on a growing forest only within the ranges the running recipe
+    declares as adjustable, only when issued within 10 s of the measurement that prompted them, and
+    log each with its reason, its latency and whether it was accepted.
+  pass_fail: false
+  traces_to: []
+  enabling: operation
+  subsystem: autonomy
+  source: "refines REQ-104 of PR 15 (10 s, agent-proposed); set the 10 s from the growth and termination time scales"
+  standard: null
+  verification: test
+  verified_by: "test_end_to_end.py::test_steering_ends_growth_when_it_stops and the steer-* envelope rules in test_envelope.py"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-807
+  statement: >-
+    Run every recipe in control/recipes/ and every fault code against the simulated instrument on
+    every pull request that touches control/, and block the merge on a failure.
+  pass_fail: true
+  traces_to: []
+  enabling: operation
+  subsystem: control
+  source: "instrument-control skill, section 5, rule 2 (CI runs the simulated instrument on every pull request)"
+  standard: null
+  verification: test
+  verified_by: "control/ci/control-tests.yml, once a person copies it into .github/workflows/ (the bot cannot)"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-808
+  statement: >-
+    One supervisor process owns the hardware. A recipe submitted while another runs is queued or
+    refused, never interleaved, and every session's commands carry its origin (recipe, agent,
+    person) in the run record.
+  pass_fail: true
+  traces_to: []
+  enabling: safety
+  subsystem: control
+  source: "design/autonomy.md section 4; byu-vcl's cubxl_run.py (one runner holds the instrument)"
+  standard: null
+  verification: test
+  verified_by: "planned: a daemon test with two concurrent submissions"
+  result: null
+  result_note: null
+  evidence: null
+
+# ===== safety, facility and shared use (issue 25, PR 34); moved from requirements/requirements.yaml =====
+
+- id: REQ-901
+  statement: "Keep the total flammable gas (hydrogen plus ethylene) stored and in use in the laboratory at or below 200 cu ft at NTP, so no IFC operational permit is needed, and never above the control area's maximum allowable quantity (1,000 cu ft at NTP before sprinkler and gas-cabinet increases)."
+  traces_to: []
+  enabling: regulatory
+  subsystem: gas
+  source: "agent-proposed target (200 cu ft); limits from IFC 2024 as adopted in Utah, 105.5.9 and Table 5003.1.1(1)"
+  standard: "IFC 2024 (Utah) 105.5.9, Table 5003.1.1(1); NFPA 45 (2024) 10.1.2 and 10.1.6.4"
+  verification: inspection
+  verified_by: TP-901
+  result: null
+  result_note: "safety_calcs.py option B (small cylinders, 168 cu ft) or C (hydrogen generator, 108 cu ft) meets it; option A (two size 300 cylinders, about 694 cu ft) needs a permit from the BYU Fire Marshal"
+  evidence: null
+
+- id: REQ-902
+  statement: "Hold every flammable cylinder in use in an exhausted gas cabinet (12-gauge steel, self-closing doors and access window, negative pressure, at least 300 cfm) fed through a restrictive flow orifice no larger than 0.004 in. for hydrogen and 0.006 in. for ethylene, so that a full-open release stays at or below 25 % of the lower flammable limit in the cabinet exhaust."
+  traces_to: []
+  enabling: safety
+  subsystem: gas
+  source: "agent-proposed (orifice sizes and 300 cfm from safety_calcs.py round 2); cabinet construction from IFC 2024 5003.8.6"
+  standard: "IFC 2024 (Utah) 5003.8.6.1 to 5003.8.6.3"
+  verification: analysis
+  verified_by: "safety_calcs.py; TP-902"
+  result: null
+  result_note: "round 1 (0.006 in. hydrogen orifice) failed: 110 slpm, 32 % LFL; round 2 (0.004 in.) passes: 49 slpm, 14 % LFL"
+  evidence: design/safety/out/safety_calcs.md
+
+- id: REQ-903
+  statement: "Close a normally closed, spring-return shutoff valve at the source (gas cabinet) and another at the point of use on each flammable line within 1 s of any trip, on loss of power, and without the control computer."
+  traces_to: []
+  enabling: safety
+  subsystem: gas
+  source: "agent-proposed (1 s); valve locations from IFC 2024 5803.1.3.1 and 5803.1.3.2"
+  standard: "IFC 2024 (Utah) 5803.1.3; NFPA 45 (2024) 10.2.3"
+  verification: test
+  verified_by: "POC-902; TP-903"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-904
+  statement: "Trip the instrument (REQ-903 valves closed, heater power off, inert purge on, robot protective stop, alarm) on any of: flammable gas at 25 % LFL at any detector; loss of exhaust flow at the gas cabinet or the enclosure for more than 5 s; heater over-temperature; low flammable delivery pressure (a line break); loss of inert purge pressure; enclosure opened while flammable gas flows; any E-stop. Each trip latches and needs a manual reset by a person on site."
+  traces_to: []
+  enabling: safety
+  subsystem: interlocks
+  source: "agent-proposed; the list follows the design-for-x skill section 1 and the instrument-control skill"
+  standard: "ISO 13849-1 (category and PL to be set with EHS); NFPA 79"
+  verification: test
+  verified_by: "POC-902; TP-904"
+  result: null
+  result_note: "cause-and-effect matrix in interlocks.md"
+  evidence: null
+
+- id: REQ-905
+  statement: "Purge the reactor with inert gas before any flammable gas enters and after it stops: at least 5 reactor volumes, and an O2 reading at or below 1 % at the reactor exhaust before the flammable valves are enabled."
+  traces_to: []
+  enabling: safety
+  subsystem: gas
+  source: "agent-proposed; safety_calcs.py gives 4.6 volume changes (11 min at 1 slpm for a 2 in. tube)"
+  standard: null
+  verification: test
+  verified_by: "POC-903; TP-905"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-906
+  statement: "Detect flammable gas with fixed catalytic-bead detectors at the gas cabinet exhaust, at the high point of the instrument enclosure and at the ceiling above the instrument; warn at 10 % LFL, trip at 25 % LFL; bump-test monthly and replace each sensor at its end of life (5 years for the candidate)."
+  traces_to: []
+  enabling: safety
+  subsystem: detection
+  source: "agent-proposed set points; 5-year sensor life from the Macurco GD-6 manual (search extract)"
+  standard: "detector placement and set points to be confirmed by BYU EHS"
+  verification: test
+  verified_by: "POC-901; TP-906"
+  result: null
+  result_note: "an exhaust-stream detector at 150 cfm only sees leaks above about 17 slpm (hydrogen, 10 % LFL); small leaks are caught by REQ-907, not by detectors"
+  evidence: design/safety/out/safety_calcs.md
+
+- id: REQ-907
+  statement: "Pass an automated pressure-decay leak test with inert gas on every flammable line after any gas-line change and before every unattended campaign: no more than 1 % pressure drop in 15 min at the delivery pressure; sniff-test new joints with a hydrogen-sensitive leak detector."
+  traces_to: []
+  enabling: safety
+  subsystem: gas
+  source: agent-proposed
+  standard: null
+  verification: test
+  verified_by: "POC-904; TP-907"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-908
+  statement: "Send the reactor effluent through a check valve or oil bubbler into non-recirculating exhaust that keeps the mixture at or below 25 % LFL with every flammable MFC failed fully open (at least 13 cfm; the enclosure exhaust gives 150 cfm)."
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed; 13 cfm from safety_calcs.py (2 slpm H2 + 1 slpm C2H4)"
+  standard: "NFPA 45 (2024) 7.3.1 and 7.4.1 (no recirculation)"
+  verification: analysis
+  verified_by: safety_calcs.py
+  result: null
+  result_note: null
+  evidence: design/safety/out/safety_calcs.md
+
+- id: REQ-909
+  statement: "Prove exhaust flow continuously at the gas cabinet and the instrument enclosure (differential pressure switch on each duct); flow below its set point for more than 5 s trips the instrument (REQ-904) and blocks flammable gas from opening."
+  traces_to: []
+  enabling: safety
+  subsystem: exhaust
+  source: "agent-proposed; negative pressure from IFC 2024 5003.8.6.2"
+  standard: "IFC 2024 (Utah) 5003.8.6.2"
+  verification: test
+  verified_by: "POC-905; TP-909"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-910
+  statement: "Restrain every cylinder at two heights; use a regulator made for the gas with cylinder and outlet gauges; a manual shutoff at the cylinder and one within 6 ft of the point of use; 316 stainless tubing and compression fittings for flammable service (no polymer tubing); label all piping with its gas."
+  traces_to: []
+  enabling: safety
+  subsystem: gas
+  source: "NFPA 45 (2024) 10.1.5.1, 10.1.5.2, 10.1.5.2.1, 10.1.5.3, 10.2.3.1, 10.2.5; tubing rule from the design-for-x skill"
+  standard: "NFPA 45 (2024) chapter 10"
+  verification: inspection
+  verified_by: TP-910
+  result: null
+  result_note: "Provo sits on the Wasatch fault: two-point seismic restraint is agent-proposed, BYU EHS to confirm"
+  evidence: null
+
+# ---------------------------------------------------------------- heat
+- id: REQ-911
+  statement: "Give every heater an independent high-temperature limit (its own thermocouple, latching, manual reset) that opens a contactor in the heater supply, separate from the process controller, set no more than 50 C above the highest recipe temperature."
+  traces_to: []
+  enabling: safety
+  subsystem: heat
+  source: "NFPA 45 (2024) 11.3.3.4; 50 C margin agent-proposed"
+  standard: "NFPA 45 (2024) 11.3.3.4"
+  verification: test
+  verified_by: TP-911
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-912
+  statement: "Cut heater power when any cooling that protects a seal, window or sensor (water flow or fan) is lost."
+  traces_to: []
+  enabling: safety
+  subsystem: heat
+  source: "NFPA 45 (2024) 11.3.3.6"
+  standard: "NFPA 45 (2024) 11.3.3.6"
+  verification: test
+  verified_by: TP-912
+  result: null
+  result_note: null
+  evidence: null
+  pass_fail: true
+
+- id: REQ-913
+  statement: "Guard or label every surface a person can touch that exceeds 60 C at the highest recipe temperature, and keep each elastomer seal below its rated temperature (200 C for FKM)."
+  traces_to: []
+  enabling: safety
+  subsystem: heat
+  source: "agent-proposed (60 C, to check against IEC 61010-1 surface limits); FKM rating from the design-for-x skill"
+  standard: null
+  verification: test
+  verified_by: TP-913
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-914
+  statement: "Have the furnace installation comply with NFPA 86, be listed, or be reviewed and approved by a qualified person for its use, before the first heated run."
+  traces_to: []
+  enabling: regulatory
+  subsystem: heat
+  source: "NFPA 45 (2024) 11.3.3.8"
+  standard: "NFPA 45 (2024) 11.3.3.8"
+  verification: review
+  verified_by: "BYU EHS review"
+  result: null
+  result_note: null
+  evidence: null
+  pass_fail: true
+
+# ---------------------------------------------------------------- light, motion, electrical
+- id: REQ-915
+  statement: "Enclose and interlock any Class 3B or 4 in-situ laser so the instrument is Class 1 in operation (a panel opening closes the shutter within 0.1 s), and register it with BYU's Laser Safety Officer before first light; use Class 1, 2 and 3R sensors per the maker's instructions."
+  traces_to: []
+  enabling: safety
+  subsystem: laser
+  source: "BYU College of Engineering Laboratory & Shop Safety Plan (2024), Laser Safety; 0.1 s agent-proposed"
+  standard: "ANSI Z136.1 (current edition, as BYU's plan requires)"
+  verification: test
+  verified_by: TP-915
+  result: null
+  result_note: "safety_calcs.py: a 100 mW, 532 nm Raman beam has a nominal ocular hazard distance of about 70 m and needs eyewear of OD 2.4 or more for alignment; a Class 2 triangulation sensor needs none"
+  evidence: design/safety/out/safety_calcs.md
+
+- id: REQ-916
+  statement: "Complete an application risk assessment for the arm and the mobile base before first motion; set safety-rated speed, force and zone limits; let the robot open or reach into the reactor only when the safety controller permits it (flammable valves closed, purge done, hot zone below the hand-off temperature or a load lock reviewed by EHS)."
+  traces_to: []
+  enabling: safety
+  subsystem: robot
+  source: "agent-proposed; risk assessment per the design-for-x skill section 4"
+  standard: "ISO 10218-1 and -2 (2025); ANSI/A3 R15.08-1 and -2 for the mobile base; ISO 12100"
+  verification: review
+  verified_by: "TP-916; robotics task (issue 23)"
+  result: null
+  result_note: "hand-off temperature to be set with the robotics task"
+  evidence: null
+  pass_fail: true
+
+- id: REQ-917
+  statement: "Place E-stops at the instrument, the robot cell and the room exit; each removes heater power, closes the flammable valves and stops the robot (stop category 0 or 1), with a manual reset outside the hazard zone."
+  traces_to: []
+  enabling: safety
+  subsystem: interlocks
+  source: agent-proposed
+  standard: "ISO 13850; NFPA 79"
+  verification: test
+  verified_by: TP-904
+  result: null
+  result_note: null
+  evidence: null
+  pass_fail: true
+
+- id: REQ-918
+  statement: "Build the electrical assembly to NFPA 79 and UL 508A practice with a lockable disconnect and lockout points for every energy source (electrical, gas, compressed air), so it can pass a field evaluation by a nationally recognized testing laboratory or BYU's acceptance."
+  traces_to: []
+  enabling: regulatory
+  subsystem: electrical
+  source: "BYU College of Engineering Laboratory & Shop Safety Plan (2024): equipment must be 'Approved' and 'Accepted' per OSHA 29 CFR 1910.399; NFPA 70E"
+  standard: "OSHA 29 CFR 1910.303 and 1910.399; NFPA 79; UL 508A; NFPA 70E"
+  verification: review
+  verified_by: "field evaluation or BYU acceptance"
+  result: null
+  result_note: null
+  evidence: null
+  pass_fail: true
+
+# ---------------------------------------------------------------- exposure and operation
+- id: REQ-919
+  statement: "Unload, harvest, cut and clean carbon nanotube material only in an exhausted or HEPA-filtered enclosure, and have BYU EHS confirm by air sampling that exposure stays below the NIOSH REL of 1 ug/m3 respirable elemental carbon (8 h TWA)."
+  traces_to: []
+  enabling: safety
+  subsystem: exposure
+  source: "NIOSH Current Intelligence Bulletin 65 (2013)"
+  standard: "NIOSH REL for carbon nanotubes and nanofibers; NIOSH Method 5040"
+  verification: test
+  verified_by: "POC-906; BYU EHS exposure assessment"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-920
+  statement: "Run unattended only inside a person-approved operating envelope, with every hardwired trip active, an automated interlock self-test passed within the previous 24 h, and alarms that reach an on-call person within 5 min."
+  traces_to: []
+  enabling: operation
+  subsystem: operation
+  source: "agent-proposed; 'regular surveillance for abnormal conditions' from NFPA 45 (2024) 11.2.1.6"
+  standard: "NFPA 45 (2024) 3.3.61 and 11.2.1.6"
+  verification: test
+  verified_by: TP-920
+  result: null
+  result_note: "whether BYU permits unattended flammable-gas runs at all is open question 1 for EHS"
+  evidence: null
+
+- id: REQ-921
+  statement: "Reach the safe state (flammable valves closed, heaters off, flow-limited inert purge on, robot stopped) on loss of mains power, network or the controlling process, and stay there until a person resets it on site."
+  traces_to: []
+  enabling: safety
+  subsystem: interlocks
+  source: "agent-proposed; instrument-control skill (fail-safe defaults)"
+  standard: null
+  verification: test
+  verified_by: "POC-902; TP-904"
+  result: null
+  result_note: null
+  evidence: null
+  pass_fail: true
+
+- id: REQ-922
+  statement: "Keep the room's O2 at or above 19.5 % after a full release of the largest inert-gas cylinder, or install a fixed O2 monitor that alarms at 19.5 %."
+  traces_to: []
+  enabling: safety
+  subsystem: detection
+  source: "OSHA 29 CFR 1910.134 (oxygen-deficient below 19.5 %); rule agent-proposed"
+  standard: "OSHA 29 CFR 1910.134"
+  verification: analysis
+  verified_by: "safety_calcs.py (to extend to inert gases); TP-922"
+  result: null
+  result_note: "a size 300 argon cylinder (about 336 cu ft) released into a 126 m3 room with no ventilation leaves about 19.4 % O2, so the monitor is in the BOM"
+  evidence: null
+
+# ---------------------------------------------------------------- facility (details in facility/requirements.md)
+- id: REQ-930
+  statement: "Provide a laboratory of at least 40 m2 with 3 m ceiling, level floor without thresholds on the mobile base's path, automatic sprinklers, card access, and room for the gas cabinet against an outside or shaft wall."
+  traces_to: []
+  enabling: facility
+  subsystem: facility
+  source: agent-proposed
+  standard: null
+  verification: inspection
+  verified_by: "facility survey (facility/requirements.md)"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-931
+  statement: "Provide at least 600 cfm of non-recirculating laboratory exhaust for the instrument (300 cfm gas cabinet, 150 cfm enclosure, 150 cfm HEPA or snorkel station) with fan status available to the interlocks, and make-up air that keeps the room negative to the corridor."
+  traces_to: []
+  enabling: facility
+  subsystem: facility
+  source: "agent-proposed; from REQ-902, REQ-908, REQ-919"
+  standard: "NFPA 45 (2024) chapter 7"
+  verification: test
+  verified_by: "BYU Physical Facilities balancing report"
+  result: null
+  result_note: null
+  evidence: null
+
+- id: REQ-932
+  statement: "Provide one 208/240 V single-phase 50 A circuit for the furnace (until the growth task fixes the load), four 120 V 20 A dedicated circuits, a lockable disconnect at the instrument, and at least 30 min of UPS for the safety controller, detectors and alarms."
+  traces_to: []
+  enabling: facility
+  subsystem: facility
+  source: agent-proposed
+  standard: "NFPA 70 (NEC)"
+  verification: inspection
+  verified_by: "BYU Physical Facilities"
+  result: null
+  result_note: null
+  evidence: null
+
+# ---------------------------------------------------------------- shared use (details in proposal/shared-use-plan.md)
+- id: REQ-940
+  statement: "Grant independent hands-on use only after BYU lab safety training, the instrument's SOP training and two supervised runs; remote users submit recipes only, each checked against the operating envelope and loaded by staff or the robot."
+  traces_to: []
+  enabling: proposal
+  subsystem: operation
+  source: "agent-proposed; complements REQ-105 (PR 15)"
+  standard: null
+  verification: review
+  verified_by: "training records (TP-940)"
+  result: null
+  result_note: null
+  evidence: null
+  pass_fail: true
+
+- id: REQ-941
+  statement: "Log every session's user, group, affiliation, recipe, hours and downtime automatically, so usage and downtime can be reported to NSF each year."
+  traces_to: []
+  enabling: proposal
+  subsystem: operation
+  source: "agent-proposed; NSF 27-500 asks for expected usage and downtime and reports of usage including external users"
+  standard: null
+  verification: test
+  verified_by: TP-941
+  result: null
+  result_note: null
+  evidence: null
+  pass_fail: true

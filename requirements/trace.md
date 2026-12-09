@@ -1,9 +1,17 @@
 # Trace summary
 
-0 science questions, 7 requirements; 0 errors, 8 warnings.
+8 science questions, 7 requirements; 0 errors, 16 warnings.
 
 | Question | Status | Requirements | Verified |
 |---|---|---|---|
+| SQ-01 | proposed | none | 0 of 0 |
+| SQ-02 | proposed | none | 0 of 0 |
+| SQ-03 | proposed | none | 0 of 0 |
+| SQ-04 | proposed | none | 0 of 0 |
+| SQ-05 | proposed | none | 0 of 0 |
+| SQ-06 | proposed | none | 0 of 0 |
+| SQ-07 | proposed | none | 0 of 0 |
+| SQ-08 | proposed | none | 0 of 0 |
 
 ## Agent-proposed numbers waiting for a person
 

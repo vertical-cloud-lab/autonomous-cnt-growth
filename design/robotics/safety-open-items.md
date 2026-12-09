@@ -3,7 +3,7 @@
 The safety, facility and shared-use task (issue 25) owns the instrument's hazard analysis and the BYU
 EHS review. This file hands it the hazards that come from the robot, so they can go into its
 register. Each one is **open** until that task and BYU EHS close it. Risk ids refer to
-[`requirements/risks.csv`](requirements/risks.csv); levels use BYU's risk matrix and are
+[`requirements/risks.csv`](../../requirements/risks.csv); levels use BYU's risk matrix and are
 agent-proposed.
 
 ## Standards that apply to the robot (EHS decides)

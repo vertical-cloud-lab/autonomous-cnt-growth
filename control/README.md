@@ -55,7 +55,7 @@ before anything moved, 3 runner error.
 | [`bom-control.csv`](bom-control.csv) | Control and safety hardware in the BOM format (merge into `bom/bom.csv` when the subsystems join) |
 | [`poc-plan.md`](poc-plan.md) | Proof-of-concept tests for the riskiest parts of this layer |
 | [`dfx-review.md`](dfx-review.md) | Design-for-X review of this layer |
-| [`requirements-proposed.yaml`](requirements-proposed.yaml), [`risks-proposed.csv`](risks-proposed.csv), [`decisions-proposed.csv`](decisions-proposed.csv) | REQ-801 to REQ-808, RISK-801 to RISK-804 and DEC-801 to DEC-807, in the shared files' formats, to merge after PR 15 |
+| [`requirements-proposed.yaml`](../requirements/requirements.yaml), [`risks-proposed.csv`](../requirements/risks.csv), [`decisions-proposed.csv`](../decisions/decisions.csv) | REQ-801 to REQ-808, RISK-801 to RISK-804 and DEC-801 to DEC-807, in the shared files' formats, to merge after PR 15 |
 | [`worklog-2026-12-09-issue-24.md`](worklog-2026-12-09-issue-24.md) | This run's work log entry (move into `worklog.md`) |
 | [`data-format.md`](data-format.md) | The run record, recipe and campaign record formats |
 | [`examples/`](examples/) | Example run records: the baseline run, a gas-alarm stop, a 10-run campaign's decisions |

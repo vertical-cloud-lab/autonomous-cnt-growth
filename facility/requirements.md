@@ -5,7 +5,7 @@ Status (2026-12-09): **agent-proposed, not reviewed.**
 - Every number below is a first estimate. BYU Physical Facilities and Risk Management and Safety (EHS)
   set the real ones once a room is named. The growth, mechanical testing and robotics tasks will
   replace the placeholders marked *(task)*.
-- The requirement ids are in [`design/safety/requirements.yaml`](../design/safety/requirements.yaml)
+- The requirement ids are in [`requirements/requirements.yaml`](../requirements/requirements.yaml)
   (REQ-930 to REQ-932 for the room, plus the safety requirements the room must support). The hazards
   behind them are in [`design/safety/README.md`](../design/safety/README.md).
 

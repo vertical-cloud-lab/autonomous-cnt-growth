@@ -5,7 +5,7 @@
 | Subsystem | in-situ characterization |
 | Status | planned (plan written 2026-12-09, before any data); dry run on simulated frames done |
 | Owner | to be named (Rob's group or Sterling); plan drafted by the agent run for issue 20, 2026-12-09 |
-| Traces to | IS-Q1, IS-Q2 (candidate questions, [`../../options.md`](../../options.md) section 1); REQ-IS-01, REQ-IS-02, REQ-IS-03; RISK-IS-01, RISK-IS-02; DEC-IS-001, DEC-IS-003 |
+| Traces to | IS-Q1, IS-Q2 (candidate questions, [`../../options.md`](../../options.md) section 1); REQ-401, REQ-402, REQ-403; RISK-401, RISK-402; DEC-401, DEC-403 |
 
 ## Decision this de-risks
 
@@ -36,12 +36,12 @@ the reactor, so the choice is expensive to reverse once the reactor is ordered.
 
 | No. | Criterion | Limit | Source of the limit |
 |---|---|---|---|
-| 1 | Height noise on a static step target (a 1.000 mm gauge block or a cleaved Si step), stage at 800 °C, gas flowing, 60 s at 1 Hz | ≤ 2 µm rms | REQ-IS-01, agent-proposed |
+| 1 | Height noise on a static step target (a 1.000 mm gauge block or a cleaved Si step), stage at 800 °C, gas flowing, 60 s at 1 Hz | ≤ 2 µm rms | REQ-401, agent-proposed |
 | 2 | Final in-situ height against the same forest measured after cooling (optical profilometer or SEM side view) | within 2 % or 10 µm, whichever is larger | agent-proposed |
-| 3 | Glow: heater at 800 °C, backlight off, filters in | mean signal < 1 % of the backlight-on level | DEC-IS-003; analysis section 2 |
-| 4 | Window fouling: transmission of the empty image area after one standard growth | ≥ 80 % of the starting level | RISK-IS-01, agent-proposed |
-| 5 | Three substrates in one frame, traces extracted by the script with no manual edits | 3 of 3 substrates in 3 of 3 runs | REQ-IS-02 |
-| 6 | Stage drift cancels: static step height while the stage heats from 25 to 800 °C | within ± 2 µm of its room-temperature value | REQ-IS-01; agent-proposed (the stage and mounts expand by tens of µm when heated, which the in-frame reference must cancel) |
+| 3 | Glow: heater at 800 °C, backlight off, filters in | mean signal < 1 % of the backlight-on level | DEC-403; analysis section 2 |
+| 4 | Window fouling: transmission of the empty image area after one standard growth | ≥ 80 % of the starting level | RISK-401, agent-proposed |
+| 5 | Three substrates in one frame, traces extracted by the script with no manual edits | 3 of 3 substrates in 3 of 3 runs | REQ-402 |
+| 6 | Stage drift cancels: static step height while the stage heats from 25 to 800 °C | within ± 2 µm of its room-temperature value | REQ-401; agent-proposed (the stage and mounts expand by tens of µm when heated, which the in-frame reference must cancel) |
 
 ## Setup
 
@@ -106,5 +106,5 @@ roughness are assumptions; this POC measures them.
 |---|---|---|---|
 | 1 to 6 | as above | | |
 
-Updated in the same pull request: (after the run) DEC-IS-001, REQ-IS-01 source, RISK-IS-01 and
-RISK-IS-02 status, `cad/model.py` if the window or purge changes.
+Updated in the same pull request: (after the run) DEC-401, REQ-401 source, RISK-401 and
+RISK-402 status, `cad/model.py` if the window or purge changes.

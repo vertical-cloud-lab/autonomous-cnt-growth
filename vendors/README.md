@@ -9,7 +9,7 @@ and send; none has been sent, and no quote has come back.
 | [`landscape.md`](landscape.md) | The answer to issue 26: what each vendor sells, price bands, lead times, precedent, origin, interfaces, where vendors stop, and the send order |
 | [`vendors.csv`](vendors.csv) | One row per vendor (85), each price and lead time with its basis and date; the source for the tables in `landscape.md` |
 | [`lookups/`](lookups/) | The research notes behind every row, with dated sources |
-| [`decisions.csv`](decisions.csv) | DEC-901 to DEC-909: format, what the drafts ask, prices, reply dates, which vendors get drafts, send order, generated tables |
+| [`decisions.csv`](../decisions/decisions.csv) | DEC-901 to DEC-909: format, what the drafts ask, prices, reply dates, which vendors get drafts, send order, generated tables |
 | [`worklog.md`](worklog.md) | What each session did, found and left open |
 | [`check_vendors.py`](check_vendors.py) | The checker for all of the above |
 | [`../outreach/vendors/`](../outreach/vendors/) | The drafts, `<NN>-<vendor>.txt`, numbered by category (CVD 01 to 11, nanoindentation 12 to 24, in-situ optics 25 to 44, robots 45 to 47, gas 48 to 57) |
