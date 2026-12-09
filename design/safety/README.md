@@ -292,6 +292,23 @@ them.
 | [`worklog.md`](worklog.md), [`decisions.csv`](decisions.csv) | rounds 1 to 3, decisions DEC-970 onward | — |
 | [`edison/`](edison/) | literature queries; the Edison API returned 403, not run | — |
 
+## How to regenerate
+
+From a clean checkout (Python 3.10 or later, standard library only for the calculation; PyYAML for
+the trace check):
+
+```bash
+python design/safety/safety_calcs.py                       # writes out/safety_calcs.md and .json; exit 1 on a failed margin
+python design/safety/safety_calcs.py --plant-fault --out /tmp/pf   # must exit 1
+python .claude/skills/bom-and-sourcing/scripts/bom_check.py design/safety/bom.csv --md design/safety/out/bom-summary.md
+python .claude/skills/requirements-and-risks/scripts/trace_check.py --dir design/safety \
+    --bom design/safety/bom.csv --md design/safety/out/trace.md
+```
+
+Checks that must pass: all six margins in `safety_calcs.py`, the planted fault failing, 0 errors from
+`bom_check.py` and `trace_check.py`. The integration pass moves `requirements.yaml` and `risks.csv`
+into `requirements/` and `bom.csv` into `bom/bom.csv` unchanged, after which `check_all.py` runs them.
+
 ## Open questions
 
 For Rob and Sterling:

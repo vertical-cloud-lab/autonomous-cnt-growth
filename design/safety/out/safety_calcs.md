@@ -117,6 +117,6 @@ Chosen RFOs in the cabinet: {"hydrogen": {"release_slpm": 48.8, "pct_of_LFL_in_c
 - `ifc2024`: International Fire Code 2024 as adopted by Utah (UpCodes viewer, read 2026-12-09): Table 5003.1.1(1) flammable gas 1A/1B 1,000 cu ft NTP per control area, notes d and e (+100 % sprinklers, +100 % gas cabinets); 105.5.9 permit above 200 cu ft NTP
 - `nfpa45`: NFPA 45 (2024), 10.1.2, 10.1.6.4, 11.3.3.4 (public copy at law.resource.org, read 2026-12-09)
 - `airgas_h2`: Airgas size 300 hydrogen product pages: ~261 cu ft, DOT 3AA-2400, 49 L water volume (search extract, 2026-12-09)
-- `byu2009`: S. Black, 'Maximizing Carbon Nanotube Forest Growth with 99.5% Pure Ethylene', BYU Physics 492R capstone report, 31 July 2009 (advisors R. Davis and R. Vanfleet): H2 190-378 sccm, C2H4 59-174 sccm, 10 min growth
+- `byu2009`: S. Black, 'Maximizing Carbon Nanotube Forest Growth with 99.5% Pure Ethylene', BYU Physics 492R capstone report, 31 July 2009 (advisors R. Davis and R. Vanfleet): H2 190-378 sccm, C2H4 59-174 sccm, 10 min growth; https://physics.byu.edu/docs/thesis/170
 - `hart2012`: D. Copic et al., JoVE 65 (2012) e3980, doi:10.3791/3980: H2 100, He 400, C2H4 100 sccm at 775 C
 - `z136`: ANSI Z136.1 MPE for 400-700 nm, t = 0.25 s: 1.8 t^0.75 mJ/cm2 (as reproduced in university laser manuals, e.g. NIU 2023); NOHD and OD formulas from the same

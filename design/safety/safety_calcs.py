@@ -38,7 +38,7 @@ SOURCES = {
                  "(search extract, 2026-12-09)",
     "byu2009": "S. Black, 'Maximizing Carbon Nanotube Forest Growth with 99.5% Pure Ethylene', BYU "
                "Physics 492R capstone report, 31 July 2009 (advisors R. Davis and R. Vanfleet): H2 "
-               "190-378 sccm, C2H4 59-174 sccm, 10 min growth",
+               "190-378 sccm, C2H4 59-174 sccm, 10 min growth; https://physics.byu.edu/docs/thesis/170",
     "hart2012": "D. Copic et al., JoVE 65 (2012) e3980, doi:10.3791/3980: H2 100, He 400, C2H4 100 sccm "
                 "at 775 C",
     "z136": "ANSI Z136.1 MPE for 400-700 nm, t = 0.25 s: 1.8 t^0.75 mJ/cm2 (as reproduced in university "
