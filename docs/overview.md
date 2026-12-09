@@ -1,0 +1,247 @@
+# The instrument at a glance
+
+Where the autonomous CNT growth instrument stands after the kickoff's ten tasks were merged (issue 9,
+2026-12-09). Everything here is a concept: nothing is built, ordered or approved, most numbers are
+agent-proposed, and every image is a render, not a photo. The records behind it are
+[`requirements/`](../requirements/), [`bom/cost.md`](../bom/cost.md),
+[`docs/interfaces.md`](interfaces.md) and [`decisions/decisions.csv`](../decisions/decisions.csv).
+
+**Animated assembly:** [YouTube (unlisted)](https://www.youtube.com/watch?v=hOU6FQiWI-M), or
+[`design/integrated/out/assembly.mp4`](../design/integrated/out/assembly.mp4)
+(GIF: [`assembly.gif`](../design/integrated/out/assembly.gif)), rendered from the subsystems' CAD by
+[`design/integrated/animate_assembly.py`](../design/integrated/animate_assembly.py). The growth module
+goes together in its 19 checked steps, then the cell (camera, mechanical station, robot running one
+sample's planned path), then the whole instrument exploded by subsystem with each one's cost. Paths
+are checked before rendering ([`motion_check.md`](../design/integrated/out/motion_check.md)).
+
+![The integrated cell, with the robot at the growth module's load-lock tray](../design/integrated/out/still_cell.png)
+
+## 1. What it is
+
+One instrument that grows vertically aligned CNT forests, measures them while they grow, and tests
+them mechanically, with a robot moving each sample between stations and software that chooses the
+next run inside limits a person sets. Rob Davis's test decides what it must do: which questions can
+only this instrument answer, rather than a commercial CVD system?
+
+The answer the kickoff gives is **measuring and testing the same forest during and right after its
+growth, many times over, without a person in the loop**: height every second (and mass, in the
+science-case configuration) while the gas changes mid-run, a probe that loads the forest while it
+grows, and a robot that takes it to a balance and an at-line indentation station minutes later. No
+commercial CVD system or indenter checked offers that combination (each task's commercial survey is
+linked in section 3).
+
+## 2. The driving questions
+
+Eight driving questions came from the science-case task ([`science/questions.md`](../science/questions.md));
+the subsystem tasks' candidate questions (SQ-31 and up) refine them. All are `proposed`: Rob accepts,
+merges or drops each one ([`requirements/questions.yaml`](../requirements/questions.yaml)).
+
+| Id | Question (short) |
+|---|---|
+| SQ-01 | What stops a forest from growing: slower growth per tube, or tubes stopping one by one (collective termination)? |
+| SQ-02 | How do gas ratios, catalyst thickness and substrate set a forest's density profile, and can a target profile be grown on purpose? |
+| SQ-03 | Is catalyst lifetime fixed at the start, or can changing the gases during growth, in response to the measured rate, extend it? |
+| SQ-04 | How do growth conditions, through density and structure, set the response to flat and shaped punches and cyclic loads? |
+| SQ-05 | When a forest grows against a load, does the load slow each tube or stop some of them? |
+| SQ-06 | Grown on thin stainless foil, what stress does a forest exert on its substrate, and what does it add to the foil's stiffness and damping? |
+| SQ-07 | How do the density profile and infiltration conditions set how a forest fills, and how do stiffness and strength rise with infiltrated mass? |
+| SQ-08 | What makes forests grown to one recipe differ, and can in-situ measurement and correction narrow the spread? |
+
+## 3. The subsystems
+
+| Subsystem | Concept | Render | Parts, low to high |
+|---|---|---|---|
+| **Growth** ([`design/growth/`](../design/growth/README.md)) | Hybrid reactor: a tube furnace preheats the gas in a 1 in. quartz tube that ends 10 mm upstream of the substrate, which sits on its own heater in a water-cooled 4.5 in. CF six-way cross (the cold-wall cell). Five mass flow controllers (C2H4, H2, Ar, He, 1 % O2 in Ar, the last burned with H2 to make water), a run/vent valve, a dry pump for purges and leak checks, a side viewport, a top port, and a gate valve for robot loading | ![growth](../design/growth/cad/img/overview.png) | $38,131 to $56,239 |
+| **In-situ characterization** ([`design/in-situ/`](../design/in-situ/options.md)) | Side-view telecentric shadow imaging (forest height in a 14 x 11 mm field at up to 53 frames per second); in-situ mass (C20) is the distinctive option, decided by POC-IS-02; Raman (C22) is an option | ![in-situ](../design/in-situ/cad/out/coldwall_closeup.png) | $4,821 to $5,766 |
+| **Mechanical testing** ([`design/mechanical/`](../design/mechanical/README.md)) | An in-situ probe through a port, loading the forest in the growth gas, and a custom at-line indentation station (1 N load cell, piezo, laser displacement sensor, camera) with a four-point bend fixture for forests on foil | ![mechanical](../design/mechanical/cad/out/atline_station.png) | $18,574 to $27,636 |
+| **Robotics** ([`design/robotics/`](../design/robotics/README.md)) | UR12e-1300 arm on a MiR250 base (MiR's MC250 package), Hand-E gripper, wrist camera, sample hotel, transport pod; one sample's path is planned and checked for reach, collisions, tipping and keep-out | ![robotics](../design/robotics/out/cell_overview.png) | $128,330 to $211,347 |
+| **Control and data** ([`control/`](../control/README.md)) | `cntctl`: recipes as data, an operating envelope a person approves, a supervisor with fault codes, simulated devices so the whole workflow runs on the runner, one run record per run, an exhaustively checked interlock chain | ![control](../control/viz/out/baseline-still.png) | $1,035 to $2,475 |
+| **Safety and facility** ([`design/safety/`](../design/safety/README.md), [`facility/`](../facility/requirements.md)) | Exhausted gas cabinet with restrictive flow orifices, flammable inventory under 200 cu ft, gas detection, a hard-wired safety controller that trips everything, ventilated enclosure | ![safety](../design/safety/out/cad/safety_layout_still.png) | $23,526 to $51,330 |
+| **Simulation** ([`simulation/`](../simulation/plan.md)) | A growth-kinetics model with catalyst termination fitted to 25 published height curves, used to size the in-situ sensor and to test the closed loop; reactor and mesoscale models as hand calculations and supercomputer job scripts | ![simulation](../simulation/growth-kinetics/out/closed_loop.png) | none (compute) |
+
+The robotics line is 60 % of the parts total, almost all of it the MC250 package (a quote
+placeholder). NSF 27-500 excludes general-purpose equipment (II.A.2), so the arm, the base and the
+computers need a reason tied to a measurement, such as moving a forest between growth, in-situ and
+test stations without a person touching it ([`proposal/solicitation.md`](../proposal/solicitation.md)).
+The vendor survey and the quote drafts are in [`vendors/`](../vendors/) and
+[`outreach/vendors/`](../outreach/vendors/), ready for Sterling to send.
+
+## 4. Cost and the MRI request
+
+From [`bom/cost.md`](../bom/cost.md) (generated by [`bom/rollup.py`](../bom/rollup.py) from the six
+subsystem BOMs, after removing parts two BOMs both counted):
+
+- **Baseline parts: $214,417 to $354,794** (177 lines, 26 vendors). By price basis, 49 % of the high
+  total is quote placeholders, 36 % estimates and 13 % fetched list prices.
+- **MRI request** (parts, plus development personnel at placeholder rates, other direct costs, and
+  indirect costs at 51.5 % on personnel less tuition; parts treated as fabricated equipment):
+
+| Scenario | Parts | Request |
+|---|---|---|
+| Baseline | $214,417 to $354,794 | $691,042 to $1,016,782 |
+| Science case: adds in-situ mass (C20) | $226,417 to $399,794 | $703,042 to $1,061,782 |
+| Science case plus in-situ Raman (C22) | $246,417 to $459,794 | $723,042 to $1,121,782 |
+| Commercial indenter route (adds M90) | $431,417 to $914,794 | $908,042 to $1,576,782 |
+
+NSF 27-500 allows $100,000 to $4,000,000; above $1.4 million the proposal must also show regional or
+national impact and concrete plans for outside users. Every scenario but the commercial indenter stays
+under that line. The personnel rates are placeholders, not BYU's; SPO sets the rates and the base, and
+Rob decides the request. Voluntary committed cost sharing is prohibited.
+
+## 5. Schedule
+
+From [`proposal/timeline.md`](../proposal/timeline.md) (BYU's internal routing comes before NSF's
+window; see the debrief's [`actions.md`](../meetings/2026-12-08-davis-jensen-debrief/actions.md)):
+
+| Date | What |
+|---|---|
+| Wed Dec 16 | Science questions accepted (gate G0); concept and bought-versus-built split per subsystem; quote requests out |
+| **Fri Dec 18** | **Go or no-go for January** (questions accepted, team named, request size and managing unit chosen; otherwise the October 2027 window); SPO's six-week notice for a complex proposal |
+| Wed Dec 23 | Kuali record populated; first full draft |
+| Mon Jan 4 | NSF window opens; draft-feedback and consistency checks |
+| **Thu Jan 7** | Complete draft in Kuali, with quotes and letters in hand |
+| **Thu Jan 14** | **Kuali deadline (working):** complete and ready for internal approvals |
+| Tue Jan 19 to Fri Jan 22 | BYU routing; SPO's five-day mark is Fri Jan 22 |
+| Wed Jan 27 | SPO's recommended submission |
+| Fri Jan 29, 5 p.m. | NSF deadline (NSF 27-500) |
+
+## 6. Fit with the national R&D priorities
+
+The FY 2028 priorities memo (M-26-16), which NSF's MRI page links, fits this instrument where it
+asks agencies to invest in "robotics, automated laboratories" and to redesign instruments "with open
+interfaces, standardized data formats, and cross-vendor interoperability" (p. 6), and to support
+sharing "experimental records, negative results, and operational data from laboratory procedures"
+(p. 6). NSF's own framing is the priority to "Expand World-Class R&D Infrastructure for Broad Use"
+(NSF 27-500's introduction). The fit has a condition: the memo wants AI integrated where it is
+needed, "rather than projects that apply AI for incremental gains or without clear justification for
+why the problem requires AI-specific methods" (p. 5), so the proposal must say why a closed loop, not
+a person, should make the decisions. The full mapping, what not to claim (no user facility, no
+foundation model, no "fully autonomous", no cost share) and the seven requirements it implies
+(REQ-101 to REQ-107) are in [`proposal/national-priorities.md`](../proposal/national-priorities.md).
+
+## 7. Interfaces still open
+
+The subsystems were designed in parallel against placeholders for each other.
+[`docs/interfaces.md`](interfaces.md) lists 18 items (IF-01 to IF-17, and IF-11b): 3 pass, 2 were
+fixed at integration, and 13 need a decision before design freeze. In short:
+
+1. **One sample carrier** (IF-01): four formats today (growth 44 x 32 x 1.6 mm quartz, robotics
+   60 x 30 x 3 mm, mechanical a 25.4 mm disc, in-situ several coupons). Everything else hangs on it.
+2. **Transfer into the cell and its height** (IF-02, IF-03): no BOM line moves the carrier from the
+   robot's tray into the cell, and the tray and the stage seat are 48 mm apart in height.
+3. **Side-view optics** (IF-04, IF-05): the cell has one side window, and the lens's working distance
+   comes up 22 mm short through the viewport and filters.
+4. **The top port** (IF-07): up to three tools want the cell's one top port.
+5. **The room** (IF-08): the safety and robotics tasks drew different rooms; facility sets the real one.
+6. **Interlocks and data** (IF-10, IF-11): six safety inputs missing from the control I/O list, seven
+   run-record keys missing from the data format.
+7. **Purge volume, cooling water, gas set** (IF-12, IF-13, IF-14): the purge calculation assumed a
+   smaller volume than the module has, no BOM has a chiller, and burning the O2 mix with H2 needs its
+   own line in the hazard review.
+8. **Robot's place at the mechanical station** (IF-17, found by the animation's replay): the robot's
+   top-down place hits the at-line station's parked punch.
+
+## 8. Open questions for Rob and Brian
+
+Collected from every subsystem document after the merge and de-duplicated. Each item says who
+answers and where it was raised (`path:line` at the integration commit). Nothing here has been sent;
+the drafts for Rob, Brian and BYU offices are under [`outreach/`](../outreach/).
+
+Needed first, by the dates in [`proposal/timeline.md`](../proposal/timeline.md):
+
+| By | Questions below |
+|---|---|
+| Fri Dec 11 | 48 (co-PIs and senior personnel), 49 (instrument manager) |
+| Mon Dec 14 | 53 (research security training and SciENcv, each senior person) |
+| Wed Dec 16 | 1 (science questions accepted, gate G0), 30 (concept and bought-versus-built split) |
+| Fri Dec 18 | 34 (go or no-go), 33 and 35 (request size, managing unit), 29 (mobile base or fixed arm, which moves the budget) |
+| Wed Dec 23 (first full draft) | 44 (Instrument Location line), 45 (BYU's commitment to the building work, before routing) |
+
+### Science scope
+
+1. Which of SQ-01 to SQ-08, SQ-31 to SQ-35, SQ-51 to SQ-55 and SQ-71 to SQ-73 (all 21 are still proposed) do you accept, reword or reject as questions only this instrument can answer, not a commercial CVD system, and in what order (DEC-176)? **Rob** (Brian is also asked about SQ-51 to SQ-55). Sources: [`meetings/2026-12-08-davis-jensen-debrief/actions.md:31`](../meetings/2026-12-08-davis-jensen-debrief/actions.md), [`requirements/questions.yaml:6`](../requirements/questions.yaml), [`outreach/mechanical/rob-brian-poc-samples-and-instruments.txt:16`](../outreach/mechanical/rob-brian-poc-samples-and-instruments.txt)
+2. Do you accept or reject the simulation plan's candidate questions Q-S1 to Q-S5, each to be tied to an SQ or dropped? **Rob.** Source: [`simulation/plan.md:69`](../simulation/plan.md)
+3. Which forests and chemistry come first (multiwall forests from Fe on Al2O3 with ethylene, water-assisted single-wall forests, or both), and what heights, densities, recipes and temperatures does your group grow now? **Rob.** Sources: [`science/questions.md:541`](../science/questions.md), [`simulation/plan.md:348`](../simulation/plan.md), [`design/in-situ/options.md:359`](../design/in-situ/options.md)
+4. Is in-situ density (porosity) per layer what you meant, or is weighing the whole forest after growth precise enough, and what range and depth resolution matter (this decides whether in-situ mass, OPT-2, is worth its risk)? **Rob.** Sources: [`meetings/2026-12-08-davis-jensen-debrief/actions.md:36`](../meetings/2026-12-08-davis-jensen-debrief/actions.md), [`design/in-situ/options.md:357`](../design/in-situ/options.md), [`science/questions.md:544`](../science/questions.md)
+5. Does carbon infiltration (SQ-07, SQ-34) belong in this instrument or in your existing furnace, and are infiltrated forests as microfabrication templates in scope (which decides whether the proposal claims the microsystem line)? **Rob.** Sources: [`science/questions.md:549`](../science/questions.md), [`design/growth/README.md:244`](../design/growth/README.md), [`proposal/national-priorities.md:313`](../proposal/national-priorities.md)
+6. Is growth under load (SQ-05) still worth building for this proposal given Dee et al. 2019, or is it a later extension, and should SQ-51 stay a question or become a capability? **Rob.** Sources: [`science/questions.md:553`](../science/questions.md), [`decisions/decisions.csv:8`](../decisions/decisions.csv), [`requirements/questions.yaml:763`](../requirements/questions.yaml)
+7. Which mechanical test comes first (flat punch, cyclic loading or bending on foil), under which condition (at growth temperature, after inert cooling or after air exposure), and which reading answers the science (modulus, buckling onset, recovery, damping, adhesion or rate dependence)? **Rob and Brian** (Brian on punch shapes). Sources: [`science/questions.md:551`](../science/questions.md), [`meetings/2026-12-08-davis-jensen-debrief/actions.md:38`](../meetings/2026-12-08-davis-jensen-debrief/actions.md), [`design/mechanical/literature/review.md:294`](../design/mechanical/literature/review.md)
+8. Which growth variables need autonomous control, which decisions inside a run matter (they set DEC-806's declared keys and its 10 s number), and what should a campaign optimize? **Rob.** Sources: [`meetings/2026-12-08-davis-jensen-debrief/actions.md:44`](../meetings/2026-12-08-davis-jensen-debrief/actions.md), [`design/autonomy.md:308`](../design/autonomy.md), [`design/autonomy.md:311`](../design/autonomy.md)
+9. Which of the capabilities K1 to K4 carries the science (measuring a forest while it grows, testing it in the growth environment, bending and cyclic tests on foil, or closed-loop campaigns)? **Rob.** Sources: [`vendors/landscape.md:429`](../vendors/landscape.md), [`vendors/landscape.md:79`](../vendors/landscape.md)
+10. Which in-situ measurements beyond height are worth a stream (in-situ Raman for G/D, OPT-5, option C22 at $20,000 to $60,000; reflectance; mass), or is ex-situ Raman after the run enough? **Rob.** Sources: [`design/in-situ/options.md:363`](../design/in-situ/options.md), [`design/autonomy.md:315`](../design/autonomy.md), [`bom/cost.md:56`](../bom/cost.md)
+11. Which of SQ-71 to SQ-73, if any, is worth carrying the robot's cost, that is, what do the arm and base let the instrument do that it could not do otherwise? **Rob.** Sources: [`design/robotics/README.md:238`](../design/robotics/README.md), [`meetings/2026-12-08-davis-jensen-debrief/actions.md:49`](../meetings/2026-12-08-davis-jensen-debrief/actions.md)
+12. How many grown and tested forests does the science need, and over what time (the growth design allows about 41 runs a day if the robot keeps up, and the proposal needs a runs-per-year number)? **Rob** (the runs-per-year number with Sterling). Sources: [`design/autonomy.md:313`](../design/autonomy.md), [`design/growth/README.md:246`](../design/growth/README.md), [`proposal/national-priorities.md:183`](../proposal/national-priorities.md)
+13. How sharp is the growth window in your furnace (does height fall off gradually or drop suddenly away from a good recipe), and is the POC-A06 model fair? **Rob.** Sources: [`simulation/plan.md:365`](../simulation/plan.md), [`control/poc-plan.md:238`](../control/poc-plan.md)
+14. Is a molecular dynamics aim worth it for this proposal, or only as a small later effort? **Rob.** Sources: [`simulation/plan.md:358`](../simulation/plan.md), [`meetings/2026-12-08-davis-jensen-debrief/actions.md:46`](../meetings/2026-12-08-davis-jensen-debrief/actions.md)
+15. What does AIST's automatic reactor do today, does Muroga et al. 2026 change how SQ-03 is pitched, which telecentric system did AIST use for the height curves in your 2015 Nanoscale paper, and what did NSF's Missouri forest robot (award 2026847) achieve? **Rob.** Sources: [`science/questions.md:559`](../science/questions.md), [`vendors/landscape.md:439`](../vendors/landscape.md), [`science/questions.md:564`](../science/questions.md)
+16. Do you or Brian have, or know of, unpublished growth logs, in-reactor indentation or CI-CNT nanoindentation data that could seed or check the models (kept in `private/`)? **Rob and Brian.** Sources: [`science/questions.md:557`](../science/questions.md), [`design/mechanical/literature/review.md:296`](../design/mechanical/literature/review.md), [`design/mechanical/literature/review.md:298`](../design/mechanical/literature/review.md)
+
+### Design choices
+
+17. Hot-wall tube or cold-wall stage (DEC-301 proposes a hybrid, but the in-situ probe was drawn for a hot-wall tube's end cap), and would you trade some temperature uniformity for a viewing slot? **Rob.** Sources: [`design/mechanical/README.md:292`](../design/mechanical/README.md), [`decisions/decisions.csv:14`](../decisions/decisions.csv), [`design/in-situ/options.md:365`](../design/in-situ/options.md)
+18. Would you accept a used or demonstration commercial CVD core, or should the hot zone be custom from the start? **Rob.** Source: [`vendors/landscape.md:437`](../vendors/landscape.md)
+19. Does low-pressure growth matter for any question, or can the two option lines (G45 at $1,200 to $2,500) stay at qty 0 and the probe stay near-atmospheric only? **Rob.** Sources: [`design/growth/README.md:248`](../design/growth/README.md), [`bom/cost.md:52`](../bom/cost.md), [`design/mechanical/README.md:300`](../design/mechanical/README.md)
+20. What substrate size and how many per run (growth assumes 20 x 20 mm coupons, robotics 25 mm squares on a 60 x 30 mm carrier), and can a quartz carrier go into the hot zone (this decides interface IF-01)? **Rob.** Sources: [`design/growth/README.md:247`](../design/growth/README.md), [`design/robotics/README.md:243`](../design/robotics/README.md), [`docs/interfaces.md:82`](../docs/interfaces.md)
+21. What tolerance on forest height and G/D counts as reproducing your forests (REQ-311 uses ±25 % and ±20 %), and is at least 50 % of the silicon height right for foil in POC-303? **Rob.** Sources: [`design/growth/README.md:238`](../design/growth/README.md), [`requirements/requirements.yaml:351`](../requirements/requirements.yaml), [`design/growth/poc/POC-303-foil-substrates/README.md:34`](../design/growth/poc/POC-303-foil-substrates/README.md)
+22. Which BYU tools deposit your Al2O3 and Fe, is there ALD access (and whose ALD work did you see at AVS), and can catalyst be patterned on 25 and 50 um 304 foil with the same tools? **Rob.** Sources: [`design/growth/README.md:240`](../design/growth/README.md), [`design/growth/poc/POC-303-foil-substrates/README.md:42`](../design/growth/poc/POC-303-foil-substrates/README.md), [`design/mechanical/specimen-prep.md:72`](../design/mechanical/specimen-prep.md)
+23. Which stainless foil (304 or 316L, 25 or 50 um), and should a reference foil run beside each sample? **Rob.** Sources: [`design/mechanical/README.md:300`](../design/mechanical/README.md), [`design/mechanical/literature/review.md:293`](../design/mechanical/literature/review.md), [`design/growth/README.md:245`](../design/growth/README.md)
+24. Do you accept four-point bending (with three-point kept as a setting) instead of your three-point version, so the rollers touch only bare foil (DEC-505)? **Rob.** Sources: [`decisions/decisions.csv:35`](../decisions/decisions.csv), [`design/mechanical/specimen-prep.md:16`](../design/mechanical/specimen-prep.md)
+25. Should the in-situ probe stay below about 8.7 kPa over the contact so it does not disturb growth, or perturb growth on purpose? **Rob.** Sources: [`design/mechanical/README.md:294`](../design/mechanical/README.md), [`design/mechanical/literature/review.md:286`](../design/mechanical/literature/review.md)
+26. Should the at-line station be custom (about $12k) or a commercial indenter ($185k to $455k in the mechanical design; $110k to $520k in public records)? **Rob.** Sources: [`design/mechanical/README.md:302`](../design/mechanical/README.md), [`vendors/landscape.md:432`](../vendors/landscape.md), [`decisions/decisions.csv:32`](../decisions/decisions.csv)
+27. Do you approve the mechanical module's other proposed decisions, DEC-501 to DEC-504, DEC-506 to DEC-509, DEC-511 and DEC-512 (in-situ probe plus at-line station, a probe for near-atmospheric growth only, foil reeds measured before and after growth, the force path, tips, load cell and vendors)? **Rob and Sterling.** Sources: [`decisions/decisions.csv:31`](../decisions/decisions.csv), [`decisions/decisions.csv:42`](../decisions/decisions.csv)
+28. Do you approve side-view imaging (OPT-1) as the first in-situ channel (DEC-401), and a proof-of-concept test before committing to in-situ mass (DEC-402)? **Rob and Sterling** (DEC-402: Rob). Sources: [`decisions/decisions.csv:25`](../decisions/decisions.csv), [`decisions/decisions.csv:26`](../decisions/decisions.csv), [`meetings/2026-12-08-davis-jensen-debrief/actions.md:35`](../meetings/2026-12-08-davis-jensen-debrief/actions.md)
+29. Mobile base or fixed arm (DEC-701), decided before the budget is set (RISK-709), and should the robot also carry samples to outside instruments such as an SEM or a Raman? The base costs about $30,000 to $60,000 more per the robotics design, and an estimated $95k to $155k more per the vendor survey. **Rob and Sterling.** Sources: [`design/robotics/README.md:240`](../design/robotics/README.md), [`vendors/landscape.md:435`](../vendors/landscape.md), [`design/robotics/README.md:251`](../design/robotics/README.md)
+30. Do you approve the concept and the bought-versus-built split per subsystem, which carries the development case (due Wed Dec 16)? **Rob and Sterling.** Source: [`proposal/timeline.md:129`](../proposal/timeline.md)
+31. Which options close the 13 open interfaces (of 18), in particular IF-07? IF-07 is the cell's single top port, claimed by the probe, the balance and the Raman probe, and it decides whether SQ-05 and SQ-01 and SQ-02 can run in one cell. **Rob and Sterling.** Also IF-17, found by the animation: the at-line station's parked punch sits over its seat, where the robot places from above. Sources: [`docs/interfaces.md:16`](../docs/interfaces.md), [`docs/interfaces.md:120`](../docs/interfaces.md), [`docs/interfaces.md:172`](../docs/interfaces.md)
+32. Does your group already use a data format or an electronic lab notebook that runs should land in? **Rob.** Sources: [`design/autonomy.md:316`](../design/autonomy.md), [`control/data-format.md:182`](../control/data-format.md)
+
+### Budget and proposal
+
+33. Should the request be above or below $1.4 million (DEC-955)? The request comes to $691,042 to $1,016,782 at baseline and $703,042 to $1,061,782 with in-situ mass (the science case); only the commercial indenter route ($908,042 to $1,576,782) can cross the line. Personnel rates are placeholders. **Rob.** Sources: [`proposal/solicitation.md:322`](../proposal/solicitation.md), [`bom/cost.md:81`](../bom/cost.md), [`bom/cost.md:84`](../bom/cost.md)
+34. Go or no-go for the January window on Fri Dec 18 (its conditions are in section 5), with Oct 18 to Nov 19, 2027 as the fallback? **Rob.** Sources: [`proposal/timeline.md:131`](../proposal/timeline.md), [`decisions/decisions.csv:13`](../decisions/decisions.csv)
+35. Which managing unit or units in Research.gov: Materials Research (MPS), Civil, Mechanical and Manufacturing Innovation (ENG), or both? **Rob.** Source: [`proposal/solicitation.md:324`](../proposal/solicitation.md)
+36. What cost target should each subsystem get from the MRI budget (none is set; baseline parts total $214,417 to $354,794)? **Rob and Sterling.** Sources: [`design/growth/dfx-review.md:119`](../design/growth/dfx-review.md), [`design/mechanical/dfx-review.md:109`](../design/mechanical/dfx-review.md), [`bom/cost.md:7`](../bom/cost.md)
+37. Which candidate closed-loop reasons in the national-priorities mapping (section 3.1) hold for the questions you accept? **Rob and Sterling.** Source: [`proposal/national-priorities.md:543`](../proposal/national-priorities.md)
+38. Is 25 % of time for outside users right (higher if the request exceeds $1.4 million), could a BYU recharge center host user fees, and which colleges, companies or outside groups should be approached for remote recipes (REQ-105)? **Rob and Sterling.** Sources: [`proposal/shared-use-plan.md:139`](../proposal/shared-use-plan.md), [`proposal/shared-use-plan.md:142`](../proposal/shared-use-plan.md), [`design/autonomy.md:322`](../design/autonomy.md)
+39. Will you or Sterling attend an MRI town hall (December 9 or 10) or write to the MRI program to ask whether the integrated instrument counts as development? **Rob and Sterling.** Sources: [`proposal/solicitation.md:331`](../proposal/solicitation.md), [`proposal/timeline.md:123`](../proposal/timeline.md), [`outreach/mri-town-hall-questions.md:3`](../outreach/mri-town-hall-questions.md)
+40. Should the proposal name Claude or describe the agent generically, and should the Project Description say how generative AI was used to prepare it? **Rob and Sterling.** Sources: [`design/autonomy.md:320`](../design/autonomy.md), [`proposal/solicitation.md:334`](../proposal/solicitation.md), [`proposal/solicitation.md:185`](../proposal/solicitation.md)
+41. Do the vendor reply dates (December 22, January 8; DEC-906) fit BYU's internal routing deadline, and should purchasing plan on duty-free entry for a foreign indenter head or Raman system? **Rob.** Sources: [`vendors/landscape.md:445`](../vendors/landscape.md), [`vendors/landscape.md:444`](../vendors/landscape.md), [`decisions/decisions.csv:68`](../decisions/decisions.csv)
+42. Which licenses apply to the release (REQ-107, with BYU's technology transfer office), where do released runs go (Zenodo, Materials Data Facility, NOMAD), and when may your group's real records become public? **Rob and Sterling.** Sources: [`proposal/national-priorities.md:547`](../proposal/national-priorities.md), [`control/data-format.md:189`](../control/data-format.md), [`control/data-format.md:176`](../control/data-format.md)
+43. Does your group have an ORC account and allocation, and is HPC time charged (the first round is about 8,000 core-hours)? **Rob.** Sources: [`simulation/plan.md:360`](../simulation/plan.md), [`simulation/plan.md:340`](../simulation/plan.md)
+
+### Facility and safety
+
+44. Which building and room go on the Instrument Location line, given that a room which cannot take 600 cfm of exhaust is a weak proposal? **Rob.** Sources: [`proposal/solicitation.md:159`](../proposal/solicitation.md), [`design/safety/README.md:325`](../design/safety/README.md), [`facility/requirements.md:30`](../facility/requirements.md)
+45. Will BYU cover the building work (exhaust, circuits, gas cabinet installation), stated in words only, with Physical Facilities' estimate and the department's commitment before routing (DEC-980, RISK-952)? **Rob** (with BYU). Sources: [`decisions/decisions.csv:82`](../decisions/decisions.csv), [`requirements/risks.csv:76`](../requirements/risks.csv), [`design/safety/README.md:113`](../design/safety/README.md)
+46. Gas inventory option B (small cylinders swapped every two weeks) or C (a hydrogen generator, $15,000 to $28,000)? And does BYU have a campus gas supplier contract, gas cabinets or detection, and an EHS contact for hydrogen and ethylene? **Rob** (with BYU EHS). Sources: [`design/safety/README.md:322`](../design/safety/README.md), [`decisions/decisions.csv:72`](../decisions/decisions.csv), [`vendors/landscape.md:442`](../vendors/landscape.md)
+47. Should the proposal promise unattended or overnight runs before EHS agrees (RISK-953), should EHS be asked now, and who is present in attended mode? **Rob and Sterling.** Sources: [`design/safety/README.md:324`](../design/safety/README.md), [`proposal/shared-use-plan.md:145`](../proposal/shared-use-plan.md), [`design/autonomy.md:318`](../design/autonomy.md)
+
+### People and collaborators
+
+48. Who are the co-PIs and senior personnel (Sterling, Brian Jensen, others), to be named by Fri Dec 11? **Rob.** Sources: [`proposal/solicitation.md:326`](../proposal/solicitation.md), [`proposal/timeline.md:126`](../proposal/timeline.md)
+49. Who is the instrument manager who keeps self-tests and training current, and is the position in the development budget (RISK-956)? **Rob and Sterling.** Sources: [`proposal/solicitation.md:329`](../proposal/solicitation.md), [`proposal/shared-use-plan.md:141`](../proposal/shared-use-plan.md), [`design/safety/README.md:326`](../design/safety/README.md)
+50. Who in your group runs POC-301, POC-501 to POC-503, POC-901 and POC-903, with Brian on POC-501's indentation? **Rob** (Brian for POC-501). Sources: [`design/growth/poc/POC-301-decoupled-growth/README.md:7`](../design/growth/poc/POC-301-decoupled-growth/README.md), [`design/mechanical/poc/POC-501-indent-existing-forests/plan.md:7`](../design/mechanical/poc/POC-501-indent-existing-forests/plan.md), [`design/safety/poc-plan.md:31`](../design/safety/poc-plan.md)
+51. Should the proposal ask Don Futaba's group or AFRL for a development-partner letter, and Matthew Maschmann's group or the Hart group about their codes? And who makes Benji [Maruyama] aware of the project? **Rob.** Sources: [`science/questions.md:561`](../science/questions.md), [`simulation/plan.md:362`](../simulation/plan.md), [`meetings/2026-12-08-davis-jensen-debrief/actions.md:24`](../meetings/2026-12-08-davis-jensen-debrief/actions.md)
+52. Who counts as early-career faculty on the team, and how many students per semester? **Rob and Sterling.** Sources: [`proposal/national-priorities.md:545`](../proposal/national-priorities.md), [`worklog.md:107`](../worklog.md)
+53. Does any PI or co-PI have an NSF award that ended in the past five years? And has each senior person confirmed research security training within 12 months and SciENcv access by Mon Dec 14? **Rob and Brian** (each senior person). Sources: [`proposal/solicitation.md:163`](../proposal/solicitation.md), [`proposal/timeline.md:127`](../proposal/timeline.md)
+54. Who handles vendor interactions (specifications, 3D dimensions and measurements)? **Rob and Sterling.** Sources: [`meetings/2026-12-08-davis-jensen-debrief/actions.md:48`](../meetings/2026-12-08-davis-jensen-debrief/actions.md), [`meetings/2026-12-08-davis-jensen-debrief/actions.md:21`](../meetings/2026-12-08-davis-jensen-debrief/actions.md)
+
+### Other
+
+55. Can POC-301 and POC-303 run in your furnace in December and January, and is there a second or two-zone furnace? Does your current CVD setup have, or could it take, a side window level with the substrate? **Rob.** Sources: [`design/growth/README.md:242`](../design/growth/README.md), [`design/in-situ/options.md:368`](../design/in-situ/options.md), [`control/poc-plan.md:116`](../control/poc-plan.md)
+56. Is there a BYU nanoindenter or low-force tester that you or Brian use for POC-501 in December? Is there a TGA or hang-down microbalance that allows a reactive gas for POC-IS-02? **Rob and Brian.** Sources: [`outreach/mechanical/rob-brian-poc-samples-and-instruments.txt:12`](../outreach/mechanical/rob-brian-poc-samples-and-instruments.txt), [`design/mechanical/README.md:301`](../design/mechanical/README.md), [`design/in-situ/options.md:367`](../design/in-situ/options.md)
+57. Do you have forests about 0.2 to 2 mm tall from two growth conditions, plus some infiltrated ones? Could a few forests be grown on 25 and 50 um stainless foil next to a silicon chip? **Rob and Brian.** Sources: [`outreach/mechanical/rob-brian-poc-samples-and-instruments.txt:13`](../outreach/mechanical/rob-brian-poc-samples-and-instruments.txt), [`outreach/mechanical/rob-brian-poc-samples-and-instruments.txt:14`](../outreach/mechanical/rob-brian-poc-samples-and-instruments.txt), [`design/mechanical/README.md:296`](../design/mechanical/README.md)
+58. Will you set the agent-proposed numbers in 73 of the 89 requirements, starting with REQ-101 to REQ-107, and record any REQ-101 exception as a DEC row (for example a nanoindenter with no interface)? **Rob and Sterling.** Sources: [`requirements/requirements.yaml:9`](../requirements/requirements.yaml), [`requirements/trace.md:29`](../requirements/trace.md), [`requirements/requirements.yaml:38`](../requirements/requirements.yaml)
+59. Will you or Sterling accept the agent-proposed POC pass criteria and approve the operating envelope's process limits before any hardware use? **Rob and Sterling.** Sources: [`design/growth/poc/README.md:4`](../design/growth/poc/README.md), [`design/mechanical/poc/README.md:6`](../design/mechanical/poc/README.md), [`control/envelope.yaml:9`](../control/envelope.yaml)
+60. Will you review the decision log? Of its 87 rows, only DEC-901 carries a person's approval (Sterling's) and 20 wait on Rob by name; 54 are plain agent-proposed, for example DEC-301 to DEC-311 (growth) and DEC-801 to DEC-807 (autonomy). **Rob and Sterling.** Sources: [`decisions/decisions.csv:14`](../decisions/decisions.csv), [`design/growth/README.md:4`](../design/growth/README.md)
+
+### For BYU offices (in unsent drafts)
+
+1. EHS: which code editions apply, how are the control area and maximum allowable quantities treated, and does staying under 200 cu ft of flammable gas avoid an operational permit? [`outreach/byu-ehs-safety-prereview.txt:28`](../outreach/byu-ehs-safety-prereview.txt), [`outreach/byu-ehs-safety-prereview.txt:30`](../outreach/byu-ehs-safety-prereview.txt)
+2. EHS: is a hydrogen generator acceptable, and who connects the gas cabinet's sprinkler head and exhaust? [`outreach/byu-ehs-safety-prereview.txt:32`](../outreach/byu-ehs-safety-prereview.txt), [`outreach/byu-ehs-safety-prereview.txt:33`](../outreach/byu-ehs-safety-prereview.txt)
+3. EHS: would BYU allow unattended or overnight runs with flammable gas, and what would it need to see first? [`outreach/byu-ehs-safety-prereview.txt:34`](../outreach/byu-ehs-safety-prereview.txt)
+4. EHS: the detector levels ("10 % warning, 25 % trip", DEC-975), a fixed oxygen monitor, and whether the inert purge stops on an oxygen alarm. [`decisions/decisions.csv:77`](../decisions/decisions.csv), [`outreach/byu-ehs-safety-prereview.txt:43`](../outreach/byu-ehs-safety-prereview.txt)
+5. Laser Safety Officer, electrical and pressure-vessel reviews, and industrial hygiene sampling of nanotube exposure. [`outreach/byu-ehs-safety-prereview.txt:37`](../outreach/byu-ehs-safety-prereview.txt), [`outreach/byu-ehs-safety-prereview.txt:41`](../outreach/byu-ehs-safety-prereview.txt), [`outreach/byu-ehs-safety-prereview.txt:46`](../outreach/byu-ehs-safety-prereview.txt)
+6. Facilities: which room has 600 cfm of exhaust to spare, plus fan status as a dry contact, sprinkler and paging paths, and where spare cylinders live. [`facility/requirements.md:105`](../facility/requirements.md), [`outreach/byu-ehs-safety-prereview.txt:48`](../outreach/byu-ehs-safety-prereview.txt)
+7. Research Development and SPO: is there still an internal MRI step, does the ten-business-day rule give January 14 or January 7 (DEC-181), and is a complex-proposal notice due Friday, December 18 (DEC-182)? [`proposal/timeline.md:154`](../proposal/timeline.md), [`proposal/timeline.md:156`](../proposal/timeline.md), [`proposal/timeline.md:158`](../proposal/timeline.md)
+8. SPO: who signs the operations and maintenance letter (awards 2214708 and 2407868), which equipment threshold applies ($10,000 or $5,000), and what are the current indirect and fringe rates? [`proposal/timeline.md:160`](../proposal/timeline.md), [`proposal/timeline.md:162`](../proposal/timeline.md), [`proposal/timeline.md:165`](../proposal/timeline.md)
