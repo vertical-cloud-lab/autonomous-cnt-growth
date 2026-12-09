@@ -285,7 +285,7 @@ Simulations put forces of hundreds of nanonewtons on the catalyst particles
 cyclic loads and loads timed to the forest's kinetics have not been reported.
 
 **Only this instrument.** It puts a force-controlled punch on the forest in the hot zone while it grows
-("piercing the forest ... while we're growing it", debrief 02:08) and weighs the same forest meanwhile
+(Sterling's "piercing the forest ... while we're growing it", debrief 02:08) and weighs the same forest meanwhile
 (C1, C3), which separates slower tubes from fewer tubes, the ambiguity Dee et al. name. Shaped and cyclic
 punches, and loads applied at set points of that forest's kinetics (C2), go beyond the one constant-force
 flat probe built so far. No commercial CVD system has a load frame in the hot zone, and commercial heated

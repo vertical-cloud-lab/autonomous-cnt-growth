@@ -39,13 +39,17 @@
     using forests grown for different durations and weighed after growth.
   only_this_instrument: >-
     Height and deposited mass of the same forest, measured in situ during every run (C1), give the
-    density of each newly grown slice, which separates "each tube slows" from "fewer tubes grow";
-    height alone cannot (science/insilico). Bedewy et al. made this calculation across many forests
-    stopped at different times, so it carried the scatter between runs; here it is made on one forest
-    as it grows. Perturbations that separate catalyst ageing from supply limits (stop the carbon feed,
-    step the hydrogen, water or ethylene) are issued when that forest reaches a measured state, such
-    as half its initial growth rate (C2). The commercial systems checked log set points, not the
-    forest, and cannot time an action to it.
+    density of each newly grown slice, which separates "each tube slows" from "fewer tubes grow"; height
+    alone cannot (science/insilico). Bedewy et al. made this calculation across many forests stopped at
+    different times, so it carried the scatter between runs; here it is made on one forest as it grows.
+    Perturbations that separate catalyst ageing from supply limits (stop the carbon feed, step the
+    hydrogen, water or ethylene) are issued when that forest reaches a measured state, such as half its
+    initial growth rate (C2). The commercial systems checked log set points, not the forest, and cannot
+    time an action to it. In a commercial Aixtron cold-wall system the height rate rose from 2.4 to 3.8
+    um/min over five runs while the mass rate was steadier, so the number of tubes fell (Meshot et al.
+    2020, doi:10.1016/j.carbon.2019.12.023); height alone misread it. Mass during growth has been
+    measured with an oscillating microbalance on catalyst powders and catalyst-coated silicon
+    (doi:10.1063/1.2192515), not on a forest with its height.
   why_closed_loop: >-
     The moment to perturb depends on the forest's own measured kinetics, which vary from run to run
     (SQ-08), so the decision is made during the run within seconds. Across runs, the agent chooses the
@@ -67,6 +71,11 @@
       checked: 2026-12-09
       offers: "ambient to 1000 C at up to 200 C/min; gas flow; windows for brightfield and Raman microscopy"
       lacks: "optical and Raman access to a small sample under a window; no height or mass of a millimeter-tall forest; no mechanics"
+    - system: "CVD Equipment custom rapid-thermal CVD reactor built to a research group's design (Bedewy group, Pittsburgh)"
+      link: "https://doi.org/10.1115/msec2019-2847"
+      checked: 2026-12-09
+      offers: "gas preheater; 12 infrared lamps in three zones; camera port used for forest height by video (doi:10.1115/1.4046033); programmable recipes with logged temperature, pressure and flows; exhaust humidity sensor added (doi:10.1115/msec2022-85633)"
+      lacks: "the papers report no mass measurement during growth, no mechanical testing and no planner changing the gas during a run; shows a vendor will build height imaging into a custom reactor"
   measurements:
     - "forest height: 0 to 5 mm; noise 1 um or better at 1 Hz or faster, and 0.3 um to see a 10 % change in a 1 um/s growth rate within 10 s (science/insilico)"
     - "deposited mass on the growth substrate: 0 to 50 mg above the substrate and holder; noise about 10 ug per 1 Hz sample on a 10 x 10 mm substrate, 3 ug on 5 x 5 mm; drift under 10 ug over 10 min (science/insilico)"
@@ -74,9 +83,20 @@
     - "substrate temperature: 550 to 900 C, uniform and stable to 2 C"
     - "water and oxygen in the feed gas: ppm level, logged every run"
   references:
+    - "doi:10.48550/arXiv.2611.00739"
     - "doi:10.1103/PhysRevLett.95.056104"
     - "doi:10.1063/1.2889497"
+    - "doi:10.1021/nl803277g"
+    - "doi:10.1021/nn2028715"
+    - "doi:10.1021/jz9004762"
+    - "doi:10.1021/acsnano.8b06511"
+    - "doi:10.1021/acs.chemmater.0c04692"
+    - "doi:10.1021/jp710730x"
     - "doi:10.1021/jp904152v"
+    - "doi:10.1016/j.carbon.2019.12.023"
+    - "doi:10.1016/j.carbon.2008.02.021"
+    - "doi:10.1115/1.4046033"
+    - "doi:10.1063/1.2192515"
   source: "agent-proposed (issue 17) from the debrief 2026-12-08, [02:52] to [03:44], and the literature in science/bibliography.md"
   status: proposed
   accepted_by: null
@@ -98,7 +118,9 @@
     al. 2013, doi:10.1021/nn402710j). Density varies along the height because the number of growing
     tubes decays before termination (Bedewy et al. 2009, doi:10.1021/jp904152v), and in micropillars
     failure and compressive stress were "uniquely linked to relative density gradients" (Pathak et al.
-    2013), with density judged from SEM images after growth.
+    2013), with density judged from SEM images after growth. Pulsing the gas changed array density by up
+    to a factor of 1.6, read by reflectivity on short arrays only (Jackson et al. 2010,
+    doi:10.1021/nn102029y, abstract).
   only_this_instrument: >-
     In-situ height and mass (C1) give the density of each slice as it forms, and the gas can be changed
     during the run to hold or grade it (C2). A commercial system gives one average density after growth
@@ -124,8 +146,13 @@
     - "post-growth check of the profile: weighing, plus X-ray attenuation or SEM along the height"
     - "gas changes that reach the substrate within 10 s, logged on the same time base as height and mass"
   references:
-    - "doi:10.1021/nn402710j"
     - "doi:10.1021/jp904152v"
+    - "doi:10.1021/nn203144f"
+    - "doi:10.1021/acs.jpcc.9b07894"
+    - "doi:10.1021/nn102029y"
+    - "doi:10.1021/nn300142j"
+    - "doi:10.1115/1.4046033"
+    - "doi:10.1021/nn402710j"
   source: "agent-proposed (issue 17) from the debrief 2026-12-08, [03:13] to [03:44] (gas ratios, deposition thickness, substrate type, porosity), and the literature in science/bibliography.md"
   status: proposed
   accepted_by: null
@@ -144,11 +171,17 @@
     rate, give a longer lifetime and a taller forest than the best constant recipe, and which
     deactivation mechanism does the winning path avoid?
   why_it_matters: >-
-    Lifetime sets height and yield, and constant recipes have been tuned for it: water added to the
-    feed enhances catalyst activity and lifetime (Hata et al. 2004, doi:10.1126/science.1104962), and
-    growth kinetics show "a scale relationship between the carbon source and water" (Futaba et al.
-    2005, doi:10.1103/PhysRevLett.95.056104). Closed-loop CNT growth so far changed conditions between
-    runs, each run at fixed conditions (ARES: Nikolaev et al. 2016, doi:10.1038/npjcompumats.2016.31).
+    Lifetime sets height and yield, and constant recipes have been tuned for it: water added to the feed
+    enhances catalyst activity and lifetime (Hata et al. 2004, doi:10.1126/science.1104962), and growth
+    kinetics show "a scale relationship between the carbon source and water" (Futaba et al. 2005,
+    doi:10.1103/PhysRevLett.95.056104). Closed-loop CNT growth so far changed conditions between runs,
+    each run at fixed conditions (ARES: Nikolaev et al. 2016, doi:10.1038/npjcompumats.2016.31). Across
+    about 330 constant-recipe forests, growth rate and lifetime were inversely related over a 1000-fold
+    range (Chen et al. 2015, doi:10.1039/c5nr01125f, abstract; Rob Davis co-author). In-situ signals
+    have controlled forest height (doi:10.1063/1.2987480) and stopped growth at termination
+    (doi:10.1021/acs.jpcc.9b07894); AIST's 2026 preprint (arXiv:2611.00739) predicts lifetime mid-run
+    and aims to respond while the catalyst remains active, but no gas change in response to the forest
+    during a run has been reported.
   only_this_instrument: >-
     It needs the forest's growth rate during the run (C1) and the authority to change the gas within
     seconds (C2). Commercial systems run recipes written beforehand; a recipe can change the gas at
@@ -168,14 +201,31 @@
       checked: 2026-12-09
       offers: "automatic process control with fast heating"
       lacks: "no in-situ growth signal; recipes are fixed before the run"
+    - system: "CVD Equipment custom rapid-thermal CVD reactor built to a research group's design (Bedewy group, Pittsburgh)"
+      link: "https://doi.org/10.1115/msec2019-2847"
+      checked: 2026-12-09
+      offers: "gas preheater; 12 infrared lamps in three zones; camera port used for forest height by video (doi:10.1115/1.4046033); programmable recipes with logged temperature, pressure and flows; exhaust humidity sensor added (doi:10.1115/msec2022-85633)"
+      lacks: "the papers report no mass measurement during growth, no mechanical testing and no planner changing the gas during a run; shows a vendor will build height imaging into a custom reactor"
   measurements:
     - "forest height as SQ-01 (0.3 um noise at 1 Hz for a 1 um/s forest)"
     - "gas composition: a commanded step reaches the substrate within 10 s; flows and composition logged on the same time base as height"
     - "deposited mass as SQ-01, to tell which mechanism a steered recipe avoids"
   references:
-    - "doi:10.1126/science.1104962"
-    - "doi:10.1103/PhysRevLett.95.056104"
     - "doi:10.1038/npjcompumats.2016.31"
+    - "doi:10.1038/s41598-020-64397-3"
+    - "doi:10.1038/s41524-021-00629-y"
+    - "doi:10.1016/j.carbon.2024.119356"
+    - "doi:10.1063/5.0267704"
+    - "doi:10.1063/1.2987480"
+    - "doi:10.1039/c5nr01125f"
+    - "doi:10.1021/acsnano.3c07587"
+    - "doi:10.48550/arXiv.2611.00739"
+    - "doi:10.1126/science.1104962"
+    - "doi:10.1021/acs.chemmater.0c04692"
+    - "doi:10.1021/nn900446a"
+    - "doi:10.1021/nn102380j"
+    - "doi:10.1115/msec2019-2847"
+    - "doi:10.1021/acs.jpcc.9b07894"
   source: "agent-proposed (issue 17) from the debrief 2026-12-08, [03:13] (adjusting ethylene and other gas ratios) and [08:31] (AI native), and the literature in science/bibliography.md"
   status: proposed
   accepted_by: null
@@ -194,11 +244,15 @@
     chamber respond like the same forest after cooling in inert gas and after air exposure?
   why_it_matters: >-
     The PI and Brian Jensen want mechanical tests built in (debrief, 01:18 to 03:45). Reported moduli
-    and buckling strengths of forests range "from sub-MPa ... to tens of MPa ... to GPa", and
-    "No quantitative theory exists which can predict the mechanical response of carbon nanotube
-    networks as a function of their local microstructural attributes like density, porosity, and
-    tortuosity" (Pathak et al. 2013, doi:10.1021/nn402710j). Forests grown to one recipe scatter: a
-    63 % coefficient of variation in density across 280 runs (Oliver et al. 2013, doi:10.1021/nn400507y).
+    and buckling strengths of forests range "from sub-MPa ... to tens of MPa ... to GPa", and "No
+    quantitative theory exists which can predict the mechanical response of carbon nanotube networks as
+    a function of their local microstructural attributes like density, porosity, and tortuosity" (Pathak
+    et al. 2013, doi:10.1021/nn402710j). Forests grown to one recipe scatter: a 63 % coefficient of
+    variation in density across 280 runs (Oliver et al. 2013, doi:10.1021/nn400507y). One study found a
+    forest's collapse stress comparable during and after growth with one flat probe (Dee et al. 2019,
+    doi:10.1021/acs.chemmater.8b03627); none found measured how humidity, air exposure or cooling
+    changes compressive response. A full grid of 11 growth parameters at 3 levels is 177,147 runs
+    (Hajilounezhad et al. 2021, doi:10.1038/s41524-021-00603-8).
   only_this_instrument: >-
     Every tested forest has its own measured growth history and density profile (C1, C4) and is tested
     in the growth chamber without being cooled, handled or exposed to air, or with each of those as a
@@ -222,14 +276,22 @@
       offers: "forest growth to a recipe"
       lacks: "no mechanical testing; no in-situ density profile to attach to a later test"
   measurements:
-    - "punch force: about 10 uN to 1 N, noise near 1 uN (agent-proposed; the mechanical task, issue 21, sets it)"
+    - "punch force: stresses from about 1 kPa (as-grown) to 1 GPa (infiltrated), so interchangeable load cells or punch sizes: 1 mN at 1 kPa on a 1 mm2 punch to 10 N at 1 GPa on a 100 um square punch; noise near 1 uN at the low end (agent-proposed; the mechanical task, issue 21, sets it)"
     - "punch displacement: 2 mm or more of travel, noise near 0.1 um"
     - "cyclic loading: 0.01 to 10 Hz"
     - "punch shapes: flat, square and sharp ('piercing'); tests at growth temperature in growth gas, after cooling in inert gas, and after air exposure"
     - "forest height and mass as SQ-01, for the density profile of each tested forest"
   references:
-    - "doi:10.1021/nn402710j"
+    - "doi:10.1038/s41524-021-00603-8"
     - "doi:10.1021/nn400507y"
+    - "doi:10.1021/nn402710j"
+    - "doi:10.1016/j.carbon.2011.04.066"
+    - "doi:10.1002/adfm.201000305"
+    - "doi:10.1002/adfm.201200852"
+    - "doi:10.1088/0960-1317/21/4/045033"
+    - "doi:10.1021/acs.chemmater.8b03627"
+    - "doi:10.2172/1160219"
+    - "doi:10.3389/fnins.2026.1864874"
   source: "agent-proposed (issue 17) from the debrief 2026-12-08, [01:18] to [02:24] and [03:45] (nanoindentation with custom shapes, cyclic loading, infiltrated specimens), and the literature in science/bibliography.md"
   status: proposed
   accepted_by: null
@@ -241,22 +303,25 @@
 
 - id: SQ-05
   question: >-
-    How does a compressive load applied to a forest while it grows change its growth rate, its structure
-    (buckling, density, alignment) and its termination? What is the force-velocity relation of a growing
-    forest, and does load hasten or delay termination?
+    When a forest grows against a load, does the load slow each tube, or stop tubes so that fewer keep
+    growing, and how does that depend on the catalyst and the gas? How do shaped punches and cyclic
+    loads, applied at chosen points of a forest's own kinetics, change its growth rate, structure and
+    termination?
   why_it_matters: >-
     It is the mechanochemistry of growth, and Sterling's "piercing the forest ... while we're growing
-    it" (debrief, 02:08). Hart and Slocum (2006, doi:10.1021/nl0524041) placed weights on catalyst
-    substrates before growth and report an average force output of about 0.16 nN per nanotube, with
-    thickness after a fixed time and alignment falling as pressure rose: "the first indication of
-    mechanochemical effects on CNT growth reactions". Their loads were static and growth was judged at
-    the end; the termination picture of Bedewy et al. (2009, doi:10.1021/jp904152v) is itself
-    mechanical (loss of the self-supporting structure).
+    it" (debrief, 02:08). Hart and Slocum (2006, doi:10.1021/nl0524041) report about 0.16 nN per
+    nanotube from weights placed before growth. Dee et al. (2019, doi:10.1021/acs.chemmater.8b03627)
+    held a controlled force on growing forests in a custom reactor: a hundredfold increase in force (1.2
+    to 125 kPa) slowed the average lengthening rate about fourfold and hastened termination, but the
+    effects were "obscured by variations in density, diameter, and tortuosity" and the forests were "too
+    small for the mass to be obtained with a microbalance". The group's grant report
+    (doi:10.2172/1160219) names the load cell's force resolution as a limit.
   only_this_instrument: >-
-    A force-controlled punch acts on the forest inside the hot zone while it grows, with height and mass
-    measured at the same time (C1, C3), and the load can change during the run. No commercial CVD system
-    has a load frame in the hot zone, and the commercial heated indenters checked work in an SEM's
-    vacuum, not in growth gas.
+    A force-controlled punch acts on the forest in the hot zone while it grows and the same forest is
+    weighed meanwhile (C1, C3), which separates slower tubes from fewer tubes, the ambiguity Dee et al.
+    name; shaped and cyclic punches and loads timed to the forest's kinetics (C2) go beyond the one
+    constant-force flat probe built so far. No commercial CVD system has a load frame in the hot zone,
+    and the commercial heated indenters checked work in SEM vacuum.
   why_closed_loop: >-
     The punch must follow a surface rising at micrometers per second under force control, and loads are
     best applied at set points in that forest's own kinetics (for example at half its expected
@@ -273,22 +338,26 @@
       offers: "forest growth"
       lacks: "no load frame, force sensor or displacement measurement in the hot zone"
   measurements:
-    - "punch force: about 0.1 mN to 1 N, noise near 10 uN (order of magnitude: 0.16 nN per tube at 1e9 to 1e10 tubes per cm2 is about 2 to 16 kPa, or 1 to 13 mN on a 1 mm punch)"
+    - "punch force: the punch covers the weighed forest, for example 5 x 5 mm, where 2 to 125 kPa (Dee et al. 2019) is 50 mN to 3 N; noise near 10 uN (0.16 nN per tube at 1e9 to 1e10 tubes per cm2 is about 2 to 16 kPa)"
     - "punch position: noise near 0.1 um while tracking a surface rising at up to 10 um/s"
     - "environment: 600 to 850 C in growth gas; punch materials that survive it and shed carbon deposits"
-    - "forest height and mass as SQ-01"
+    - "forest height and mass as SQ-01, on the loaded forest (3 ug noise on 0.25 cm2, in-silico check)"
   references:
     - "doi:10.1021/nl0524041"
-    - "doi:10.1021/jp904152v"
+    - "doi:10.1021/acs.chemmater.8b03627"
+    - "doi:10.2172/1160219"
+    - "doi:10.1016/j.mtla.2019.100371"
   source: "agent-proposed (issue 17) from the debrief 2026-12-08, [01:41] to [02:13] (nanoindentation; piercing the forest while it grows), and the literature in science/bibliography.md"
   status: proposed
   accepted_by: null
   accepted_date: null
   accepted_quote: null
   notes: >-
-    Highest hardware risk of the set: a probe in the hot zone (thermal drift, carbon deposition on the
-    punch, the gas flow it disturbs). The mechanical and growth tasks (issues 21 and 19) should say
-    whether it is feasible before the proposal promises it.
+    Highest hardware risk of the set: a probe in the hot zone combined with weighing (thermal drift,
+    carbon deposition on the punch, the gas flow it disturbs, a load path that must not upset the mass
+    reading). Revised on 2026-12-09 after the literature search found Dee et al. (2019): growth under
+    controlled load is not new, weighing the loaded forest is. The mechanical and growth tasks (issues
+    21 and 19) should say whether it is feasible before the proposal promises it.
 
 - id: SQ-06
   question: >-
@@ -299,7 +368,10 @@
     Rob proposed growing on thin stainless foil and using three-point bending to separate out the
     nanotubes' response (debrief, 02:24). Aligned nanotubes grow directly on bulk metals (Talapatra et
     al. 2006, doi:10.1038/nnano.2006.56). A growing forest exerts force on what holds it (Hart and
-    Slocum 2006, doi:10.1021/nl0524041), so a thin foil should bend as the forest grows.
+    Slocum 2006, doi:10.1021/nl0524041), so a thin foil should bend as the forest grows. BYU has grown
+    carbon-infiltrated forests on 316L stainless steel without an added catalyst
+    (doi:10.1063/1.5034471). Twelve searches found no measurement of substrate curvature during forest
+    growth.
   only_this_instrument: >-
     The foil's own bending response is measured in the chamber after the same heat treatment and before
     growth, then again after growth, on the same specimen (C3), so the foil's change during the thermal
@@ -326,8 +398,14 @@
     - "three-point bending of the foil in the chamber before and after growth: force about 1 mN to 1 N, deflection noise near 0.1 um"
     - "temperature uniformity along the foil within 5 C"
   references:
+    - "doi:10.2172/1160219"
+    - "doi:10.1016/j.mtla.2019.100371"
+    - "doi:10.1016/j.carbon.2015.01.013"
     - "doi:10.1038/nnano.2006.56"
-    - "doi:10.1021/nl0524041"
+    - "doi:10.1016/j.carbon.2023.02.054"
+    - "doi:10.1063/1.5034471"
+    - "doi:10.3390/nano9030444"
+    - "doi:10.1109/JMEMS.2014.2312847"
   source: "agent-proposed (issue 17) from the debrief 2026-12-08, [02:24] (three-point bending of forests grown on thin stainless foil, Rob), and the literature in science/bibliography.md"
   status: proposed
   accepted_by: null
@@ -343,11 +421,14 @@
     another material) fills the forest, and how do stiffness and strength rise with infiltrated mass,
     measured on the same forest step by step?
   why_it_matters: >-
-    BYU's carbon-nanotube-templated microfabrication grows patterned forests and infiltrates them to make
-    high-aspect-ratio structures (Hutchison et al. 2010, doi:10.1109/JMEMS.2009.2035639), and the debrief
-    expects more from tests of infiltrated specimens (03:45). Coatings turn forests into stiff, strong
-    structures (Brieland-Shoultz et al. 2014, doi:10.1002/adfm.201400851). Infiltration levels are
-    usually compared across separate specimens.
+    BYU's carbon-nanotube-templated microfabrication grows patterned forests and infiltrates them to
+    make high-aspect-ratio structures (Hutchison et al. 2010, doi:10.1109/JMEMS.2009.2035639), and the
+    debrief expects more from tests of infiltrated specimens (03:45). Coatings turn forests into stiff,
+    strong structures (Brieland-Shoultz et al. 2014, doi:10.1002/adfm.201400851). Infiltration levels
+    are usually compared across separate specimens. BYU's 2026 microelectrode paper reports 19.6 to 168
+    MPa effective modulus for 0 to 30 s of infiltration, with 34 to 74 % scatter, and no effective way
+    to measure the deposition and density gradient (Roberts et al. 2026,
+    doi:10.3389/fnins.2026.1864874).
   only_this_instrument: >-
     It weighs the forest during infiltration (C1) and tests it at chosen infiltrated masses without
     removing it (C3), so the starting forest is the same at every step and its growth history is known
@@ -374,7 +455,12 @@
     - "punch and bend tests as SQ-04 and SQ-06, at three or more infiltrated mass fractions per forest"
   references:
     - "doi:10.1109/JMEMS.2009.2035639"
+    - "doi:10.1002/adfm.201001851"
+    - "doi:10.1109/JMEMS.2014.2312847"
+    - "doi:10.1088/1361-6439/ab3fd2"
+    - "doi:10.1116/1.5085051"
     - "doi:10.1002/adfm.201400851"
+    - "doi:10.3389/fnins.2026.1864874"
   source: "agent-proposed (issue 17) from the debrief 2026-12-08, [03:45] (infiltrated and un-infiltrated specimens), and the literature in science/bibliography.md"
   status: proposed
   accepted_by: null
@@ -391,16 +477,22 @@
     in the reactor, catalyst film variation), how much of the spread does each explain, and can
     measuring every run in situ and correcting the recipe during the run make forests reproducible?
   why_it_matters: >-
-    Across 280 forests grown to one standard recipe, the coefficient of variation was 31 % for height and
-    63 % for density; ambient humidity, barometric pressure and sample position contributed
+    Across 280 forests grown to one standard recipe, the coefficient of variation was 31 % for height
+    and 63 % for density; ambient humidity, barometric pressure and sample position contributed
     significantly, and isolating the system from ambient air and automating sample placement cut the
     variation by more than half (Oliver et al. 2013, doi:10.1021/nn400507y). Every other question's
-    answer is only as good as the reproducibility of the forests behind it.
+    answer is only as good as the reproducibility of the forests behind it. Baking cut the height
+    variation sixfold, the residual possibly from the catalyst's chemical state
+    (doi:10.1021/acs.iecr.9b01725); a 90-day idle reactor gave forests more than ten times taller than a
+    1-day one (doi:10.1115/msec2022-85633); in a commercial system the height rate drifted while the
+    mass rate was steadier (doi:10.1016/j.carbon.2019.12.023).
   only_this_instrument: >-
     Every run's growth kinetics, not only its final height, are logged with humidity, oxygen,
     temperature and reactor history on one time base (C1, C4), with correction during the run (C2). A
     commercial system logs set points and, at most, a humidity sensor someone adds; the variability is
-    then seen only in the final forests.
+    then seen only in the final forests. Much of the variance budget can be built on a well-instrumented
+    vendor-built reactor (height camera, humidity logging); what needs this instrument is the per-run
+    density and the correction during the run.
   why_closed_loop: >-
     Correction has to happen during the run, from the forest's own signal; finding which conditions
     explain the spread across hundreds of runs is a pattern problem suited to the agent.
@@ -410,12 +502,26 @@
       checked: 2026-12-09
       offers: "data logging of process set points and readings; residual gas analyzer option"
       lacks: "no growth signal per run, so variation shows only in finished forests; no in-run correction"
+    - system: "CVD Equipment custom rapid-thermal CVD reactor built to a research group's design (Bedewy group, Pittsburgh)"
+      link: "https://doi.org/10.1115/msec2019-2847"
+      checked: 2026-12-09
+      offers: "gas preheater; 12 infrared lamps in three zones; camera port used for forest height by video (doi:10.1115/1.4046033); programmable recipes with logged temperature, pressure and flows; exhaust humidity sensor added (doi:10.1115/msec2022-85633)"
+      lacks: "the papers report no mass measurement during growth, no mechanical testing and no planner changing the gas during a run; shows a vendor will build height imaging into a custom reactor"
   measurements:
     - "forest height and mass as SQ-01, every run"
     - "water and oxygen in the feed and exhaust: ppm level, every run"
     - "reactor state per run: bake history, time since cleaning, wall deposits"
   references:
+    - "doi:10.1038/npjcompumats.2016.31"
+    - "doi:10.48550/arXiv.2611.00739"
+    - "doi:10.1063/1.4826275"
+    - "doi:10.1115/msec2019-2847"
     - "doi:10.1021/nn400507y"
+    - "doi:10.1021/acs.jpcc.6b02878"
+    - "doi:10.1021/acs.iecr.9b01725"
+    - "doi:10.1115/msec2022-85633"
+    - "doi:10.1016/j.carbon.2019.12.023"
+    - "doi:10.1115/1.4046033"
   source: "agent-proposed (issue 17) from the literature in science/bibliography.md; reproducibility also answers NSF's Gold Standard Science expectations (PR 15)"
   status: proposed
   accepted_by: null
