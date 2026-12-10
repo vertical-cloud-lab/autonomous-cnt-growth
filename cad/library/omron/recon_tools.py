@@ -1,4 +1,4 @@
-"""Shared reconstruction checks (one copy per vendor folder: idec/, omron/, tdk-lambda/; keep them identical) for the panel-device parts (IDEC, Omron, TDK-Lambda).
+"""Shared reconstruction checks for the panel-device parts (IDEC, Omron, TDK-Lambda).
 
 Two kinds of reference view:
   * the maker's drawing views (orthographic, scale read from the drawing's own arrow tips): the drawing's
@@ -203,28 +203,46 @@ def sharpness(img):
     return float(cv2.Laplacian(g, cv2.CV_64F).var())
 
 
-def drawing_check(V, T, proj, pdf, page, x0, y0, s, canvas, box_mm, erase_mm=(), flip_u=False, search=1.0,
-                  step=0.1, overlay_path=None, open_mm=0.35):
-    """IoU of the CAD silhouette against a maker's drawing view, registering the view by a pure shift (du, dv)
-    within +/-search mm (the drawing's own center line is only good to a few tenths). Returns a dict."""
-    img = drawing_raster(pdf, page, x0, y0, s, canvas, flip_u)
-    ref = drawing_mask(img, canvas, box_mm, open_mm=open_mm, erase_mm=erase_mm)
+def shift_mask(m, di, dj):
+    """m moved by di columns (right) and dj rows (down), zero fill."""
+    out = np.zeros_like(m)
+    h, w = m.shape
+    out[max(dj, 0):h + min(dj, 0), max(di, 0):w + min(di, 0)] = m[max(-dj, 0):h + min(-dj, 0), max(-di, 0):w + min(-di, 0)]
+    return out
+
+
+def register_iou(ref, cad0, canvas: Canvas, search=1.0):
+    """Best IoU of cad0 moved by whole pixels within +/-search mm; returns (iou, du_mm, dv_mm, moved mask)."""
+    k = int(round(search * canvas.ppm))
     best = None
-    grid = np.arange(-search, search + 1e-9, step) if search > 0 else np.array([0.0])
-    uv0 = proj(V)
-    for du in grid:
-        for dv in grid:
-            cad = ortho_mask(V, T, lambda P, du=du, dv=dv: uv0 + np.array([du, dv]), canvas)
+    for di in range(-k, k + 1):
+        for dj in range(-k, k + 1):
+            cad = shift_mask(cad0, di, dj)
             q = iou(ref, cad)
             if best is None or q > best[0]:
-                best = (q, du, dv, cad)
-    q, du, dv, cad = best
+                best = (q, di / canvas.ppm, -dj / canvas.ppm, cad)
+    return best
+
+
+def _check(img, ref, V, T, proj, canvas, search, overlay_path):
+    cad0 = ortho_mask(V, T, proj, canvas)
+    q, du, dv, cad = register_iou(ref, cad0, canvas, search)
     bmean, b95 = boundary_dist(ref, cad, canvas.ppm)
     if overlay_path:
         overlay(img, cad, ref, overlay_path)
     return {"iou": round(q, 4), "shift_mm": [round(float(du), 2), round(float(dv), 2)],
             "boundary_mean_mm": round(bmean, 3), "boundary_p95_mm": round(b95, 3),
             "ref_area_mm2": round(float(ref.sum()) / canvas.ppm ** 2, 1), "cad_area_mm2": round(float(cad.sum()) / canvas.ppm ** 2, 1)}
+
+
+def drawing_check(V, T, proj, pdf, page, x0, y0, s, canvas, box_mm, erase_mm=(), flip_u=False, search=1.0,
+                  step=None, overlay_path=None, open_mm=0.35):
+    """IoU of the CAD silhouette against a maker's drawing view, registering the view by a pure shift (du, dv)
+    of whole pixels within +/-search mm (the drawing's own center line is only good to a few tenths). Returns a dict.
+    (step is accepted for older callers and ignored: the search runs on the pixel grid.)"""
+    img = drawing_raster(pdf, page, x0, y0, s, canvas, flip_u)
+    ref = drawing_mask(img, canvas, box_mm, open_mm=open_mm, erase_mm=erase_mm)
+    return _check(img, ref, V, T, proj, canvas, search, overlay_path)
 
 
 def drawing_raster_rot90(pdf, page, X0, Y0, s_pt_per_mm, canvas: Canvas):
@@ -241,25 +259,12 @@ def drawing_raster_rot90(pdf, page, X0, Y0, s_pt_per_mm, canvas: Canvas):
     return cv2.resize(img, (canvas.w, canvas.h), interpolation=cv2.INTER_AREA)
 
 
-def drawing_check_img(V, T, proj, img, canvas, box_mm, erase_mm=(), search=1.0, step=0.1, overlay_path=None, open_mm=0.35):
-    """drawing_check for an already rasterized view (e.g. drawing_raster_rot90)."""
-    ref = drawing_mask(img, canvas, box_mm, open_mm=open_mm, erase_mm=erase_mm)
-    best = None
-    grid = np.arange(-search, search + 1e-9, step) if search > 0 else np.array([0.0])
-    uv0 = proj(V)
-    for du in grid:
-        for dv in grid:
-            cad = ortho_mask(V, T, lambda P, du=du, dv=dv: uv0 + np.array([du, dv]), canvas)
-            q = iou(ref, cad)
-            if best is None or q > best[0]:
-                best = (q, du, dv, cad)
-    q, du, dv, cad = best
-    bmean, b95 = boundary_dist(ref, cad, canvas.ppm)
-    if overlay_path:
-        overlay(img, cad, ref, overlay_path)
-    return {"iou": round(q, 4), "shift_mm": [round(float(du), 2), round(float(dv), 2)],
-            "boundary_mean_mm": round(bmean, 3), "boundary_p95_mm": round(b95, 3),
-            "ref_area_mm2": round(float(ref.sum()) / canvas.ppm ** 2, 1), "cad_area_mm2": round(float(cad.sum()) / canvas.ppm ** 2, 1)}
+def drawing_check_img(V, T, proj, img, canvas, box_mm, erase_mm=(), search=1.0, step=None, overlay_path=None,
+                      open_mm=0.35, ref=None):
+    """drawing_check for an already rasterized view (e.g. drawing_raster_rot90); ref: a ready-made reference mask."""
+    if ref is None:
+        ref = drawing_mask(img, canvas, box_mm, open_mm=open_mm, erase_mm=erase_mm)
+    return _check(img, ref, V, T, proj, canvas, search, overlay_path)
 
 
 def grid_overlay(img, canvas, out, step=1.0, major=5.0):
