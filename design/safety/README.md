@@ -288,7 +288,7 @@ them.
 | [`questions.yaml`](../../requirements/questions.yaml) | empty: the science questions are in `requirements/` | same |
 | [`safety_calcs.py`](safety_calcs.py) | every number above, from tagged inputs; 6 margins; `--plant-fault` must exit 1 | `python design/safety/safety_calcs.py` |
 | [`out/`](out/) | generated: `safety_calcs.md/json`, `bom-summary.md`, `trace.md` | regenerate, never edit |
-| [`bom.csv`](bom.csv) | 40 lines of safety hardware and services (SF1 to SF38, plus services XS1 and XS2), each line naming its model parts in `cad_part` | `bom_check.py` (0 errors); `--model-parts` against `out/cad/parts.txt` and `panel_parts.txt` |
+| [`bom.csv`](bom.csv) | 41 lines of safety hardware and services (SF1 to SF39, plus services XS1 and XS2), each line naming its model parts in `cad_part` | `bom_check.py` (0 errors); `--model-parts` against `out/cad/parts.txt` and `panel_parts.txt` |
 | [`interlocks.md`](interlocks.md) | cause and effect matrix for the safety controller | the control task's exhaustive chain check, once its inputs are added |
 | [`poc-plan.md`](poc-plan.md) | POC-901 to POC-906 | criteria set before running |
 | [`dfx-review.md`](dfx-review.md) | design-for-X review table | — |

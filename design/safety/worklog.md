@@ -29,11 +29,13 @@ decisions; they are not approvals. Approvals, when people give them, are quoted 
 - **Room (`cad/model.py`) rev B:** library parts placed by their datums.
   - New checks: NEC 110.26 working space, reach to E-stops, and O2 monitor height; 11 of 11 pass.
   - The turntable now swings only over the open walls.
-- **BOMs:** `bom.csv` SF1 to SF38 and `control/bom-control.csv` E801 to E831 carry exact part numbers,
+- **BOMs:** `bom.csv` SF1 to SF39 and `control/bom-control.csv` E801 to E831 carry exact part numbers,
   links, prices and lead times, plus model part names in `cad_part`.
   - Panel screws are Thorlabs SH6MS10, the same part as the in-situ line C26.
-  - Still open: SF32 (4S boxes), SF33 (no link), SF35 (base stand), SF38 (battery fuse) and E828 (the
-    custom tray).
+  - The SI-RF-A actuator (SF33) and the battery fuse holder and fuse (SF38, SF39) were read on DigiKey.
+  - McMaster 71695K14 (SF32, 4S box) comes from a search-result copy of McMaster's table and needs
+    confirming on the page.
+  - Still without a part: SF35 (base stand, by quote) and E828 (the custom tray).
 - **Working decisions (not approvals):**
   - The WMZ breakers' DIN clip slider is drawn flush with the drawn 80 mm height.
   - The PSD25 hex corners are kept out of its revolved profile.
@@ -42,7 +44,7 @@ decisions; they are not approvals. Approvals, when people give them, are quoted 
   panel and room stills and turntables. Its frames cite 1f99374, the pre-rebase hash of 3684419
   (identical `design/safety/`).
 - **For the integration pass** (files this task may not edit), see the PR 38 report:
-  - the `bom/bom.csv` rollup of E817 to E831 and SF31 to SF38;
+  - the `bom/bom.csv` rollup of E817 to E831 and SF31 to SF39;
   - REQ-931's exhaust total (750 cfm);
   - each library part's `used_in`.
 
