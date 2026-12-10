@@ -1,0 +1,27 @@
+{
+ "about": "Image points (px) on the reference photos, read on 3 to 6x grids, for label_check.py. Each point is back-projected with that photo's validated camera (validation.json) onto the plane given (axis 0 = x, 1 = y, value in mm). 'check' points sit on known model edges and show the back-projection's bias. Photos are not committed: see views.json for their URLs.",
+ "views": [
+  {"id": "S4", "plane": [1, 0.0], "points": {
+    "recess left end": [201.7, 537.5], "recess right end": [410.0, 560.0],
+    "recess top (left)": [201.7, 513.3], "recess top (right)": [410.0, 537.3],
+    "recess bottom (left)": [201.7, 561.7], "recess bottom (right)": [410.0, 582.7],
+    "arrow shaft start": [210.0, 543.3], "arrow tip": [400.0, 570.0],
+    "text top-left": [266.7, 528.3], "text bottom-right": [341.7, 553.3],
+    "seam z 17.66 (left)": [175.0, 503.3], "seam z 17.66 (right)": [455.0, 538.0]},
+   "check": {"outlet edge x 91.1 (z 21)": [459.5, 520.0], "outlet edge x 91.1 (z 7)": [459.5, 600.0]}},
+  {"id": "S5", "plane": [1, 0.0], "points": {
+    "recess left end": [301.0, 466.5], "recess right end": [440.8, 441.7],
+    "recess top (left)": [306.0, 450.5], "recess top (right)": [436.0, 427.0], "recess bottom (left)": [306.0, 483.0],
+    "arrow shaft start": [310.0, 472.6], "arrow tip": [433.3, 446.7], "seam z 17.66 (right)": [460.0, 417.0]},
+   "check": {"outlet edge x 91.1 (z 11)": [465.8, 440.0], "outlet edge x 91.1 (z 6)": [465.8, 460.0],
+             "block seam x 30.84 (z 12)": [270.0, 480.0], "block seam x 30.84 (z 4)": [270.0, 510.0]}},
+  {"id": "S7", "plane": [1, 0.0], "points": {
+    "recess left end": [455.5, 873.0], "recess right end": [773.3, 858.3],
+    "recess top (left)": [455.5, 838.3], "recess top (right)": [773.3, 823.3],
+    "recess bottom (left)": [455.5, 907.7], "recess bottom (right)": [773.3, 893.3],
+    "arrow shaft start": [468.3, 877.3], "arrow tip": [755.0, 865.0]}},
+  {"id": "S7", "plane": [0, 0.0], "points": {
+    "inlet end screw, upper": [83.3, 830.0], "inlet end screw, lower": [127.3, 933.3]},
+   "check": {"inlet port center (y 13.35, z 8.9)": [108.3, 883.3]}}
+ ]
+}

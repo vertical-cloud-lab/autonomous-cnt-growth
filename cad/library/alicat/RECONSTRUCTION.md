@@ -152,8 +152,10 @@ one shared camera. Full record: [`validation/sfm/README.md`](validation/sfm/READ
   main block rises to the housing (27.16) with a seam at 17.66. The 1/8-27 NPT ports are drawn as their thread
   envelope (1:16 taper, 10.23 at the face, 10 deep) with a 90° countersink and the 7.47 mm bore beyond. The
   two 8-32 holes are 8.89 deep with a drill point. The bottom carries the 12.95 mm square plate. Each end face
-  has two flush socket screws (z from the photos), and the main block's front has the FLOW recess (photo S5)
-  with the arrow and lettering engraved.
+  has two flush socket screws (z from the photos), and the main block's front has the FLOW recess with the
+  arrow and lettering engraved (photos S4, S5, S7, back-projected with their validated cameras:
+  [`validation/label_check.py`](validation/label_check.py)). The first reading, from S5 in stage 2, had the
+  recess 1 mm short at the left and 0.9 mm low at the top; the three-photo means replace it.
 - **Valve**: can Ø 26.56 at x = 20.02, flat at x = 30.37 (0.47 clear of the housing), top 56.14, cap seam
   6.99 below the top, two socket screws on top.
 - **Housing** (black): 60.26 x 26.7 x 76.14 with r 2.47 vertical edges and full-height channels at the front
@@ -208,8 +210,8 @@ housing's silhouette fit on the S6 right unit reaches IoU 0.995.
 | DC jack x | | 41.10 | S8 41.03, S6 41.08, S8 41.49 (back-projected; the DB-9 check's pose test) | 41.10 | ± 0.3 |
 | DB-9 center x | | zone 48.0 to 77.7 (connector callout) | S8 72.15 (jack ratio 72.11), S8 71.13, S6 72.21; S6 keypoints only 70.58, 71.43; S5 66.38 (pasted in) | 71.8 | ± 0.7 |
 | DB-9 shell, post tops above H | | | S5 4.58 ± 0.04, 5.10 ± 0.04; other units' posts 4.5 to 5.2 | 4.6, 5.1 | ± 0.3 |
-| Flow-body end screws z | | 3.4, 11.2 (short tier) | S5 4.2, 13.7; S4 4.2, 14.3 | 4.2, 13.9 | ± 0.4 |
-| FLOW recess x0, x1, z0, z1 | | not drawn | S5 40.2, 82.8, 8.8, 16.2 | same | ± 0.4 |
+| Flow-body end screws z | | 3.4, 11.2 (short tier) | S5 4.2, 13.7; S4 4.2, 14.3; S7 3.8, 14.1 | 4.2, 13.9 | ± 0.4 |
+| FLOW recess x0, x1, z0, z1 | | not drawn | S4 39.1, 81.2, 8.5, 17.0; S5 39.0, 82.4, 9.0, 17.25; S7 39.5, 81.9 (older label, z 4.2 to 12.9) | 39.2, 81.8, 8.65, 17.1 | ± 0.5 |
 
 ## What the evidence pins down, and what is still guessed
 
@@ -219,7 +221,8 @@ housing's silhouette fit on the S6 right unit reaches IoU 0.995.
   and with it H; the housing's height (drawn 76.14; structure from motion 76.6 ± 0.5); the display and key
   layout (keypoint errors 0.3 to 0.6 mm).
 - **Measured, medium confidence**: the DB-9's position (± 0.7, five units) and heights (± 0.3), the
-  flow-body end screws' heights (± 0.4), the FLOW recess outline (± 0.4).
+  flow-body end screws' heights (± 0.4, three photos), the FLOW label (± 0.5, three photos), the housing's
+  bottom edge (± 0.4: S5 and S7 put it 0.4 below the drawn 27.16, S4 on it).
 - **Guessed**: which side of the DB-9 the D's wide face is on, its flange thickness (0.8), the display
   recess (0.4), the logo key's height (0.1), the keys' 0.25 (drawn 0.22 to 0.29), the 0.25 edge breaks, seam
   and groove depths, the NPT thread depth (10, above the ASME minimum), and everything inside (flow path,

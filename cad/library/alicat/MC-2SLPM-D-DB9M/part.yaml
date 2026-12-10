@@ -112,13 +112,26 @@ reconstruction:
 - feature: 'FLOW recess on the main block front: rounded rectangle, 0.2 deep, with the arrow and FLOW lettering
     engraved 0.1'
   value_mm:
-  - 40.2
-  - 82.8
-  - 8.8
-  - 16.2
-  - 2.5
-  source: S5 back-projected on y = 0 (about +-0.4); S4, S7 consistent
-  confidence: medium
+    recess:
+    - 39.2
+    - 81.8
+    - 8.65
+    - 17.1
+    - 2.5
+    arrow:
+      z: 11.35
+      x0: 41.2
+      x_head: 73.7
+      x_tip: 79.5
+      shaft_w: 0.9
+      head_h: 3.2
+    text:
+      x_c: 60.0
+      z0: 12.7
+      cap: 3.0
+  source: 'S4, S5 and S7 back-projected on y = 0 with their validated cameras (validation/label_check.json): means
+    of the three (x) and of the two current units (z; S7''s older label sits 4 mm lower)'
+  confidence: medium (+-0.5)
 - feature: end-face socket screws in the flow body (head 4.27), inlet (y, z) and outlet (y, z)
   value_mm:
     inlet:
@@ -131,8 +144,9 @@ reconstruction:
       - 13.9
     - - 23.066
       - 4.2
-  source: 'y from S1 side views; z back-projected from S5 (inlet: 4.2, 13.7) and S4 (outlet: 4.2, 14.3), since the
-    drawn 3.4 and 11.2 belong to the short tier'
+  source: 'y from S1 side views; z back-projected from S5 (inlet: 4.2, 13.7), S4 (outlet: 4.2, 14.3) and S7 (inlet:
+    3.8, 14.1, y 4.2 and 22.7 against the drawn 3.8 and 22.8), since the drawn 3.4 and 11.2 belong to the short
+    tier'
   confidence: medium (z +-0.4)
 - feature: bottom square plate outline (seam), 12.95 square
   value_mm:
@@ -433,25 +447,38 @@ fitted:
     S4 outlet:
     - 4.2
     - 14.3
+    S7 inlet:
+    - 3.83
+    - 14.11
   model: 4.2, 13.9
   uncertainty: +-0.4
-  basis: back-projected on the end faces
+  basis: back-projected on the end faces (validation/label_check.json for S7)
 - dimension: FLOW recess (x0, x1, z0, z1)
   published: null
   drawn_S1: null
   photo_fits:
+    S4:
+    - 39.1
+    - 81.18
+    - 8.5
+    - 17.0
     S5:
-    - 40.2
-    - 82.8
-    - 8.8
-    - 16.2
+    - 39.01
+    - 82.36
+    - 8.99
+    - 17.25
+    S7 (older label, 4 mm lower):
+    - 39.46
+    - 81.91
+    - 4.24
+    - 12.93
   model:
-  - 40.2
-  - 82.8
-  - 8.8
-  - 16.2
-  uncertainty: +-0.4
-  basis: back-projected on y = 0
+  - 39.2
+  - 81.8
+  - 8.65
+  - 17.1
+  uncertainty: +-0.5
+  basis: back-projected on y = 0 with the validated cameras (validation/label_check.json)
 validation:
   tool: '_validate.py validation/views.json (photos not committed: their URLs are in sources and views.json)'
   views:

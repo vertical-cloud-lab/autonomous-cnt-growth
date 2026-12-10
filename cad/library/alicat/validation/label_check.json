@@ -1,0 +1,184 @@
+{
+ "about": "output of label_check.py validation/label_points.json",
+ "results": [
+  {
+   "id": "S4",
+   "plane": "y = 0.0",
+   "points": {
+    "recess left end": {
+     "x": 39.1,
+     "z": 12.51
+    },
+    "recess right end": {
+     "x": 81.18,
+     "z": 13.0
+    },
+    "recess top (left)": {
+     "x": 39.13,
+     "z": 16.92
+    },
+    "recess top (right)": {
+     "x": 81.17,
+     "z": 17.09
+    },
+    "recess bottom (left)": {
+     "x": 39.06,
+     "z": 8.1
+    },
+    "recess bottom (right)": {
+     "x": 81.18,
+     "z": 8.89
+    },
+    "arrow shaft start": {
+     "x": 40.78,
+     "z": 11.64
+    },
+    "arrow tip": {
+     "x": 79.18,
+     "z": 10.97
+    },
+    "text top-left": {
+     "x": 52.32,
+     "z": 15.61
+    },
+    "text bottom-right": {
+     "x": 67.46,
+     "z": 12.72
+    },
+    "seam z 17.66 (left)": {
+     "x": 33.69,
+     "z": 18.16
+    },
+    "seam z 17.66 (right)": {
+     "x": 90.16,
+     "z": 17.94
+    }
+   },
+   "check": {
+    "outlet edge x 91.1 (z 21)": {
+     "x": 91.04,
+     "z": 21.27
+    },
+    "outlet edge x 91.1 (z 7)": {
+     "x": 91.08,
+     "z": 6.86
+    }
+   }
+  },
+  {
+   "id": "S5",
+   "plane": "y = 0.0",
+   "points": {
+    "recess left end": {
+     "x": 39.01,
+     "z": 13.46
+    },
+    "recess right end": {
+     "x": 82.36,
+     "z": 12.32
+    },
+    "recess top (left)": {
+     "x": 40.49,
+     "z": 17.25
+    },
+    "recess top (right)": {
+     "x": 80.77,
+     "z": 16.51
+    },
+    "recess bottom (left)": {
+     "x": 40.47,
+     "z": 8.99
+    },
+    "arrow shaft start": {
+     "x": 41.66,
+     "z": 11.43
+    },
+    "arrow tip": {
+     "x": 79.93,
+     "z": 11.41
+    },
+    "seam z 17.66 (right)": {
+     "x": 88.62,
+     "z": 17.88
+    }
+   },
+   "check": {
+    "outlet edge x 91.1 (z 11)": {
+     "x": 90.62,
+     "z": 11.37
+    },
+    "outlet edge x 91.1 (z 6)": {
+     "x": 90.67,
+     "z": 5.96
+    },
+    "block seam x 30.84 (z 12)": {
+     "x": 29.97,
+     "z": 11.68
+    },
+    "block seam x 30.84 (z 4)": {
+     "x": 29.93,
+     "z": 4.14
+    }
+   }
+  },
+  {
+   "id": "S7",
+   "plane": "y = 0.0",
+   "points": {
+    "recess left end": {
+     "x": 39.46,
+     "z": 8.99
+    },
+    "recess right end": {
+     "x": 81.91,
+     "z": 8.18
+    },
+    "recess top (left)": {
+     "x": 39.47,
+     "z": 13.23
+    },
+    "recess top (right)": {
+     "x": 81.91,
+     "z": 12.62
+    },
+    "recess bottom (left)": {
+     "x": 39.44,
+     "z": 4.74
+    },
+    "recess bottom (right)": {
+     "x": 81.91,
+     "z": 3.73
+    },
+    "arrow shaft start": {
+     "x": 41.1,
+     "z": 8.36
+    },
+    "arrow tip": {
+     "x": 79.38,
+     "z": 7.48
+    }
+   },
+   "check": {}
+  },
+  {
+   "id": "S7",
+   "plane": "x = 0.0",
+   "points": {
+    "inlet end screw, upper": {
+     "y": 22.74,
+     "z": 14.11
+    },
+    "inlet end screw, lower": {
+     "y": 4.19,
+     "z": 3.83
+    }
+   },
+   "check": {
+    "inlet port center (y 13.35, z 8.9)": {
+     "y": 12.05,
+     "z": 8.84
+    }
+   }
+  }
+ ]
+}

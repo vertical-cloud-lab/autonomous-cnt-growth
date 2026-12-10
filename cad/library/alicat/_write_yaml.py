@@ -76,10 +76,13 @@ def recon_features() -> list[dict]:
         "S4 and S5 camera fits 17.55 +- 0.11 and 17.58 +- 0.08 (drawn 14.69): see fitted", "high (photo fits agree)")
     add("main block up to the housing (band), housing bottom", r3(M.Z_HB), "drawn 24.244 + DZ; S4/S5 fits 27.15 / 26.72", "medium-high")
     add("FLOW recess on the main block front: rounded rectangle, 0.2 deep, with the arrow and FLOW lettering engraved 0.1",
-        list(M.FLOW_RECESS), "S5 back-projected on y = 0 (about +-0.4); S4, S7 consistent", "medium")
+        {"recess": list(M.FLOW_RECESS), "arrow": M.FLOW_ARROW, "text": M.FLOW_TEXT},
+        "S4, S5 and S7 back-projected on y = 0 with their validated cameras (validation/label_check.json): means of the "
+        "three (x) and of the two current units (z; S7's older label sits 4 mm lower)", "medium (+-0.5)")
     add("end-face socket screws in the flow body (head 4.27), inlet (y, z) and outlet (y, z)",
         {k: [[r3(a), r3(b)] for a, b in v] for k, v in M.END_SCREWS.items()},
-        "y from S1 side views; z back-projected from S5 (inlet: 4.2, 13.7) and S4 (outlet: 4.2, 14.3), since the drawn 3.4 and 11.2 belong to the short tier",
+        "y from S1 side views; z back-projected from S5 (inlet: 4.2, 13.7), S4 (outlet: 4.2, 14.3) and S7 (inlet: 3.8, 14.1, "
+        "y 4.2 and 22.7 against the drawn 3.8 and 22.8), since the drawn 3.4 and 11.2 belong to the short tier",
         "medium (z +-0.4)")
     add("bottom square plate outline (seam), 12.95 square", [r3(v) for v in M.BOTTOM_PLATE], "S1 bottom view; V2 shows a plate there", "medium")
     add("valve can: diameter, axis x, flat toward the housing, top, cap seam 6.99 below the top, two socket screws on top",
@@ -162,8 +165,11 @@ def fitted_table(fits: dict) -> list[dict]:
         row("DB-9 shell top above H", None, None, {"S5 free": s5["h_db"], "S5 shift": sh["h_db"]}, M.DB9_SHELL_TOP, "+-0.3", "S5 fits"),
         row("DB-9 jack post top above H", None, None, {"S5 free": s5["h_post"], "S5 shift": sh["h_post"]}, M.DB9_POST_TOP, "+-0.3", "S5 fits"),
         row("flow-body end screws z (lower, upper)", None, "3.38, 11.18 (inlet); 3.18, 10.98 (outlet)",
-            {"S5 inlet": [4.2, 13.7], "S4 outlet": [4.2, 14.3]}, "4.2, 13.9", "+-0.4", "back-projected on the end faces"),
-        row("FLOW recess (x0, x1, z0, z1)", None, None, {"S5": [40.2, 82.8, 8.8, 16.2]}, list(M.FLOW_RECESS[:4]), "+-0.4", "back-projected on y = 0"),
+            {"S5 inlet": [4.2, 13.7], "S4 outlet": [4.2, 14.3], "S7 inlet": [3.83, 14.11]}, "4.2, 13.9", "+-0.4",
+            "back-projected on the end faces (validation/label_check.json for S7)"),
+        row("FLOW recess (x0, x1, z0, z1)", None, None,
+            {"S4": [39.1, 81.18, 8.5, 17.0], "S5": [39.01, 82.36, 8.99, 17.25], "S7 (older label, 4 mm lower)": [39.46, 81.91, 4.24, 12.93]},
+            list(M.FLOW_RECESS[:4]), "+-0.5", "back-projected on y = 0 with the validated cameras (validation/label_check.json)"),
     ]
 
 

@@ -68,10 +68,13 @@ END_SCREWS = {"inlet": [(22.81 * SY, 13.9), (3.76 * SY, 4.2)],
               "outlet": [(3.99 * SY, 13.9), (23.03 * SY, 4.2)]}
 
 # FLOW recess on the main block's front face (photo S5 back-projected on y = 0, about +-0.4)
-FLOW_RECESS = (40.2, 82.8, 8.8, 16.2, 2.5)  # x0, x1, z0, z1, corner r
+# FLOW label, back-projected onto y = 0 with each photo's validated camera (validation/label_check.json):
+# recess ends S4 39.1 / 81.2, S5 39.0 / 82.4, S7 39.45 / 81.9; bottom and top S4 8.5 / 17.0, S5 9.0 / 17.25
+# (S7's older label sits 4 mm lower); arrow S4 40.8 to 79.2, S5 41.7 to 79.9, S7 41.1 to 79.4; text S4 52.3 to 67.5
+FLOW_RECESS = (39.2, 81.8, 8.65, 17.1, 2.5)  # x0, x1, z0, z1, corner r
 FLOW_RECESS_DEPTH = 0.20
-FLOW_ARROW = {"z": 11.0, "x0": 42.9, "x_head": 74.8, "x_tip": 80.6, "shaft_w": 0.9, "head_h": 3.2}
-FLOW_TEXT = {"x_c": 61.0, "z0": 12.5, "cap": 3.1}
+FLOW_ARROW = {"z": 11.35, "x0": 41.2, "x_head": 73.7, "x_tip": 79.5, "shaft_w": 0.9, "head_h": 3.2}
+FLOW_TEXT = {"x_c": 60.0, "z0": 12.7, "cap": 3.0}
 ENGRAVE = 0.10
 
 BOTTOM_PLATE = (14.33 * SX, 27.28 * SX, 6.856 * SY, 19.805 * SY)   # 12.95 square plate, bottom view
