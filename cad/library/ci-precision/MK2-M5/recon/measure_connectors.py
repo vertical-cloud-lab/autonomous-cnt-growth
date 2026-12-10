@@ -32,6 +32,8 @@ W, T = 169.67, 18.93
 BODY_R = 6.5                     # the bodies behind the faces (build.py), which must sit inside the plate
 BOXES = {"connector_back": (1012, 525, 1052, 610), "connector_front": (1060, 575, 1100, 662)}   # P1 px
 START = {"connector_back": (43.07, 9.71), "connector_front": (9.61, 9.22)}                      # first reading
+# the first eye picks of the face centers (P1 px); measure_p1.py now holds this script's fit
+FIRST_READING_PX = {"connector_back": (1035.0, 566.0), "connector_front": (1082.0, 618.0)}
 INSERT_Y_EXTENT_PX = {"connector_back": (537.5, 599.5), "connector_front": (589.5, 653.0)}   # 10x zooms, +-1 px
 RIM_Y_EXTENT_PX = {"connector_back": (533.0, 602.0), "connector_front": (584.5, 656.5)}        # 10x zooms, +-1 px
 FLANGE_X_PX = {"connector_back": 1080.8, "connector_front": 1134.2}   # where each barrel meets its flange, +-4 px
@@ -111,7 +113,7 @@ def main(argv):
         dLdx = float(np.linalg.norm(M.CAM.project(np.array([[-W / 2 - 1.0, a[1], a[2]]]))[0] - flange_uv))
         out[name] = {"axis_y": round(float(a[1]), 2), "axis_z": round(float(a[2]), 2),
                      "face_center_px": res[name]["fit"]["center_px"], "face_center_sd_px": res[name]["center_sd_px"],
-                     "first_reading_center_px": list(M.PICKS[name]["center"]),
+                     "first_reading_center_px": list(FIRST_READING_PX[name]),
                      "insert_diameter": round(2 * res[name]["fit"]["insert_radius"], 2),
                      "outer_diameter": round((y1 - y0) / per_mm, 2),
                      "flange_x_px_predicted": round(float(flange_uv[0]), 1), "flange_x_px_seen": FLANGE_X_PX[name],
