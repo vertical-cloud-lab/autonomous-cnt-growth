@@ -265,7 +265,10 @@ def main(video_id: str = "ZTEqvWVmfxQ") -> None:
             "hang-downs: an S35 glass socket seats on each fitting's black O-ring and is held by an S35 clip (S2); the glass tubes are the "
             "user's (not modeled)",
             "vacuum: NW10 (KF10) flange, sealing face down: centering ring and clamp to the pumping line",
-            "electrical: two circular connectors on the -X face, cables to the DISBAL (balance and head temperature control, S2)",
+            "electrical: two circular connectors on the -X face, cables to the DISBAL (balance and head temperature control, S2); "
+            "V1 at 2:44.4 to 2:45.4 shows both plugs fitted, reaching roughly 30 to 45 mm past the -X face before the cables "
+            "bend down (read by eye against the 169.7 mm plate, uncalibrated; the plugs are not modeled): allow about 80 mm on "
+            "-X for the plugs and the cable bends",
             "cover: the cover and its base ring lift off once the four block screws are loosened; the head cover O-ring (S2) seals the "
             "ring's foot to the plate",
         ],
