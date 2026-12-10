@@ -231,10 +231,11 @@ def nut_and_ferrules(s: float, advance: float = 0.0) -> cq.Shape:
 
 
 def tube_port(s: float, axis=(0, 0, 1), origin=(0, 0, 0), face: float = BODY_FACE, advance: float = 0.0,
-              bore: float = BORE):
+              bore: float = BORE, depth: float = 30.0):
     """(body stub, bore cut, nut+ferrules) for a port whose stop is `s` along `axis` from `origin`; the body's
-    hex or block face toward this port is `face` mm from the stop (negative: behind it)."""
-    parts = [port_body(s, face), port_bore(s, bore=bore), nut_and_ferrules(s, advance)]
+    hex or block face toward this port is `face` mm from the stop (negative: behind it). `depth` is how far
+    the flow bore runs past the stop: a branch bore ends at the run's axis (s), not through the far wall."""
+    parts = [port_body(s, face), port_bore(s, depth_below=depth, bore=bore), nut_and_ferrules(s, advance)]
     out = []
     for p in parts:
         q = _rot_to(p, axis)

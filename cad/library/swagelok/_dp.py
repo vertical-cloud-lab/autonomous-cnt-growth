@@ -15,8 +15,9 @@ Sources (MS-01-165 rev P, en and zh editions, p. 5, read 2026-12-10). Table and 
 Measured on the p. 5 vector drawings (pneumatic: 1.227 pt/mm, fitted to the 1.06 in. body and the 3.38 in.
 height; lockout: 1.235 pt/mm), +-0.5 mm: body top z 10.0; neck 24.0 dia to 12.0; plate 28.3 dia to 14.9;
 bonnet hex 27.9 mm across flats (32.2 across corners), 14.9 to 26.7, 1.2 mm vent hole on the front flat at
-z 21.4; ring 28.1 dia to 29.6; actuator from 29.6. Lockout: neck 19.0 dia to 30.7; double-D lower block
-37.8 x 26 from 39.6 to 58.4 over a 30.0 skirt; upper block 31.0 wide to 72.7; lock tab 17.6 wide, tapered,\nto 83.5 (open) or 92.2 (locked).
+z 21.4; ring 28.1 dia to 29.6; actuator from 29.6. Lockout: neck 19.0 dia to 30.4; double-D lower block
+37.8 x 26 from 39.6 to 58.4 over a 30.0 skirt; upper block 31.0 wide to 72.7; lock tab 17.6 wide, tapered,
+to 83.56 (open) or 92.2 (locked). Lockout drawing refit with the camera: 10.28 x 10.35 px/mm at 600 dpi.
 From the product photos (swagelok.com product images 6LVV-DPS4-C and 6LVV-DPLFR4-P; cited by URL in part.yaml),
 +-1.5 mm: actuator cap seam 9 mm below the top, top fillet 2.5 mm, two 3 mm holes beside the air inlet, the
 lockout handle's raised front insert and side slot.

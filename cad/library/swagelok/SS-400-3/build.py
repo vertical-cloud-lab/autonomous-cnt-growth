@@ -44,7 +44,8 @@ def ports():
 
 
 def drawing(advance: float = 0.0) -> cq.Workplane:
-    ps = [S.tube_port(STOP, ax, face=FACE, advance=advance) for ax in AXES.values()]
+    # the branch bore stops at the run's axis: the far wall under it is solid (p. 40 cutaway)
+    ps = [S.tube_port(STOP, ax, face=FACE, advance=advance, depth=STOP if k == "c" else 30.0) for k, ax in AXES.items()]
     return cq.Workplane().add(S.assemble(_body(), ps))
 
 

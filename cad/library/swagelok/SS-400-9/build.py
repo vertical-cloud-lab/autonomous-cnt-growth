@@ -38,7 +38,8 @@ def _body():
 
 
 def drawing(advance: float = 0.0) -> cq.Workplane:
-    return cq.Workplane().add(S.assemble(_body(), [S.tube_port(STOP, ax, face=FACE, advance=advance)
+    # each drilled bore runs to the far side of the other (p. 33 cutaway), not out through the back corner
+    return cq.Workplane().add(S.assemble(_body(), [S.tube_port(STOP, ax, face=FACE, advance=advance, depth=STOP + S.BORE / 2)
                                                    for ax in AXES.values()]))
 
 
