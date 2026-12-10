@@ -31,6 +31,12 @@ sources:
   url: https://www.swagelok.com/assets/images/product_images/large/SS-810-9.jpg?impolicy=product
   gives: 'the forged shape (a 1/2 in. elbow: proportions not used)'
   confidence: low
+- what: Ideal Vacuum (distributor) photo 'Swagelok-90-Degree-Elbow-Union-3' on its SS-400-9 product page (740 x
+    740, size not stated; never committed)
+  url: https://www.idealvac.com/files/images/Swagelok-90-Degree-Elbow-Union-3.jpg
+  gives: 'checked and not used: the nut-scale scan peaks at g 1.12 (IoU 0.946, against 0.900 at 1.00), so the photo
+    shows a larger elbow (3/8 or 1/2 in.)'
+  confidence: not used
 - what: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings, dimension tables
     pp. 14-57
   url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf

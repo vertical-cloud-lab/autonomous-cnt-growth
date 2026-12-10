@@ -26,6 +26,7 @@ only, cited by URL, page and timestamp, never committed.
 | [MS-01-142 rev P](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-142.pdf), Metering Valves | S series A, B, E, G, N (p. 5); the drawing is the angle pattern | exact |
 | [MS-01-107 rev W](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-107.pdf) | Straight length before a bend | exact |
 | Swagelok product images, `swagelok.com/assets/images/product_images/large/<name>.jpg?impolicy=product` (1024 x 1024) | 6LVV-DPS4-C, SS-SS4, SS-4C-1, SS-4FW-15 (same exteriors as the parts), 6LVV-DPLFR4-P (the lockout handle, VCR ends) | silhouette checks |
+| Ideal Vacuum (distributor) stock photos, `idealvac.com/files/images/<name>.jpg` (740 x 740, size not stated) | Tee (`Swagelok-Tee-Union-1`) and cross (`Swagelok-Cross-Union-1`, `Swagelok-Cross-Unions-3`) on the SS-400-3 and SS-400-4 pages; the elbow photo (`Swagelok-90-Degree-Elbow-Union-3`) is a larger size and was not used | supplementary silhouette checks; sized by the nut-scale scan |
 | YouTube, Swagelok channels, fetched through the lab Pi (exit network BYU) | [0bjBZNxof6w](https://www.youtube.com/watch?v=0bjBZNxof6w) FEA section, finger-tight at 0:12.5, made up at 0:20.0; [jB_Nyje_HNE](https://www.youtube.com/watch?v=jB_Nyje_HNE) male-connector cutaway render at 2:07.1, "1-1/4 turns" at 2:31.7; [_7IOLogypSM](https://www.youtube.com/watch?v=_7IOLogypSM) nut and ferrules laid out at 0:31.2 and 0:36.2; [c5z9CBRar-Y](https://www.youtube.com/watch?v=c5z9CBRar-Y) gap gauge at 0:38.8 | qualitative: no video states a 1/4 in. fitting, so none sets a dimension |
 | US3103373A, US7066496B2 (two-ferrule patents) | Camming-mouth and ferrule angles | angles only |
 | ASME B1.1 (7/16-20 UNF, 3/4-20 UNEF), ASME B1.20.1 (1/8-27 NPT) | Thread diameters and NPT lengths | standard |
@@ -50,6 +51,11 @@ only, cited by URL, page and timestamp, never committed.
    silhouettes against the product photos through a perspective camera (azimuth, elevation, roll, scale,
    offset and 1/distance, coarse grid then Nelder-Mead; masks from SAM 2.1 hiera-small with a box prompt,
    bounded by a threshold mask). Outline (reprojection) error is the symmetric outline distance.
+5. **Stock photos of unstated size** (the distributor's tee and cross) were fitted with each nut free to
+   turn about its axis (real nuts sit at random angles) and then sized by a nut-scale scan: each nut's
+   radial size times g, pose refitted. With the 1/4 in. body, 1/4 in. proportions peak at g = 1.00, 3/8 in.
+   at 1.08 and 1/2 in. at 1.16. The tee and cross photos peak at 1.00 to 1.04; the elbow photo at 1.12, so
+   it shows a larger elbow and is not used. These views are supplementary: no dimension depends on them.
 
 ## Results per reference view
 
@@ -57,6 +63,9 @@ only, cited by URL, page and timestamp, never committed.
 |---|---|---|---|---|
 | joint (all 1/4 in. ports) | MS-01-140 p. 17 cutaway: nut / front ferrule / back ferrule / body socket | ortho, 2.3974 x 2.2804 pt/mm | 0.943 / 0.904 / 0.913 / 0.876 | 0.165 / 0.049 / 0.045 / 0.105 mm |
 | SS-400-3 (and -4 by construction) | p. 40 tee cutaway, body section | ortho, 2.286 x 2.249 pt/mm | 0.860 | 0.21 mm (p95 0.40) |
+| SS-400-3 | distributor photo Swagelok-Tee-Union-1 (supplementary; nut angles fitted) | az 14.2, el 4.5 deg; orthographic best | 0.926 | 9.9 px = 0.76 mm |
+| SS-400-4 | distributor photo Swagelok-Cross-Union-1 (supplementary; nut angles fitted) | az -0.8, el 25.0 deg; orthographic best | 0.929 | 12.1 px = 0.92 mm |
+| SS-400-4 | distributor photo Swagelok-Cross-Unions-3 (supplementary; nut angles fitted) | az 15.6, el 15.0 deg; orthographic best | 0.900 | 18.2 px = 1.24 mm |
 | SS-400-9 | p. 33 elbow cutaway, body section | ortho, 2.240 x 2.229 pt/mm | 0.872 | 0.25 mm (p95 0.40) |
 | SS-400-61 | p. 16 cutaway: body / locknut | ortho, 2.333 x 2.283 pt/mm | 0.868 / 0.816 | 0.18 / 0.26 mm |
 | SS-400-61 | MS-13-151 p. 44 photo (397 x 143 px), 7.8 mm panel | weak perspective, orthographic best | 0.948 | 2.3 px = 0.36 mm |
@@ -76,7 +85,9 @@ The ferrules' IoU is low only because they are thin: their outlines sit 0.05 mm 
 deliberate radial clearance that keeps tube, ferrules and body from touching in the model. Photo
 intrinsics: no EXIF; f is profiled over the camera distance and reported with the range within 0.002 IoU
 of the best; distortion is taken as zero and the principal point is not separable from the part's image
-offset, so neither is reported. Mask uncertainty (threshold vs SAM IoU): 0.86 to 0.97 per photo.
+offset, so neither is reported. Mask uncertainty (threshold vs SAM IoU): 0.86 to 0.98 per photo. The
+distributor photos fit less well than Swagelok's own (0.90 to 0.93 against 0.93 to 0.98): they are
+close-range shots with shadow halos and blown highlights, and their size is inferred, not stated.
 
 ## What the evidence pins down, and what is still guessed
 
@@ -84,7 +95,8 @@ offset, so neither is reported. Mask uncertainty (threshold vs SAM IoU): 0.86 to
   socket and stop (p. 17 art); the tee, elbow and bulkhead bodies (their own cutaways); the C, CH and FW
   bodies and the DP valve's body, bonnet and actuator (drawings, confirmed by the photos); made-up nut
   travel 1.5875 mm (p. 70 and MS-05-62).
-- **Medium (0.5 to 1 mm):** SS-400-4's arms (the tee's, no cross art); the SS-SS4 body block, bonnet and
+- **Medium (0.5 to 1 mm):** SS-400-4's arms (the tee's, no cross art; consistent with two distributor
+  photos of a cross at IoU 0.93 and 0.90); the SS-SS4 body block, bonnet and
   handle split (photo only; its drawing is the angle pattern); the 1/2 in. joint of SS-CHS8-1/3 (the 1/4 in.
   joint scaled, no 1/2 in. cutaway read).
 - **Guessed:** the SS-400-1-2 hex position (taken from the larger 1/4 NPT connector the p. 17 art shows,

@@ -36,6 +36,11 @@ sources:
   url: https://www.swagelok.com/assets/images/product_images/large/SS-810-3.jpg?impolicy=product
   gives: 'the forged shape and the flats (a 1/2 in. tee: proportions not used)'
   confidence: low
+- what: Ideal Vacuum (distributor) photo 'Swagelok-Tee-Union-1' on its SS-400-3 product page (740 x 740, size not
+    stated; never committed)
+  url: https://www.idealvac.com/files/images/Swagelok-Tee-Union-1.jpg
+  gives: a silhouette check (supplementary view below); the nut-scale scan fits 1/4 in. proportions, not 1/2 in.
+  confidence: low to medium
 - what: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings, dimension tables
     pp. 14-57
   url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
@@ -199,6 +204,31 @@ validation:
     outline_p95_mm: 0.4
     note: 'residual: the thread rings'' phase against the art''s drawn threads and the art''s 0.4 mm narrower run
       bore'
+  - id: distributor photo Swagelok-Tee-Union-1 (supplementary)
+    kind: stock photo on the SS-400-3 product page, front view with the branch down; size not stated
+    image_px:
+    - 740
+    - 740
+    camera:
+      model: perspective (weak)
+      az_deg: 14.2
+      el_deg: 4.54
+      roll_deg: 1.76
+      scale_px_per_mm: 12.927
+      f_px: orthographic best (IoU within 0.001 for f >= 12,900 px)
+    nut_angles_deg:
+    - 4.0
+    - 17.0
+    - 45.0
+    iou: 0.926
+    outline_rms_px: 9.85
+    outline_rms_mm: 0.762
+    outline_p95_px: 24.07
+    mask: SAM 2.1 hiera-small, box prompt; threshold mask vs SAM IoU 0.96 (the threshold mask takes in the shadow)
+    note: 'supplementary, not used for any dimension. Each nut''s angle about its axis was fitted (IoU 0.918 with
+      the nuts as modeled). Nut-scale scan: IoU 0.926 at g 1.00, 0.929 at 1.04, 0.924 at 1.08, 0.914 at 1.16, so
+      the photo fits a 1/4 in. tee better than a 1/2 in. one; 3/8 in. is not excluded by this view alone. Residual:
+      the branch nut reads larger than the weak-perspective model allows.'
   joint:
     reference: MS-01-140 p. 17 joint cutaway (vector art)
     camera:
@@ -238,6 +268,12 @@ intrinsics:
   model: orthographic, two scales
   sx_pt_per_mm: 2.2859
   sy_pt_per_mm: 2.2491
+- view: distributor photo Swagelok-Tee-Union-1 (supplementary)
+  model: perspective (weak)
+  scale_px_per_mm: 12.927
+  f_px: orthographic best (IoU within 0.001 for f >= 12,900 px)
+  distortion: taken as zero (not identifiable from one silhouette)
+  principal_point: not separable from the part's image offset (weak perspective); not reported
 datums:
   ports:
     a:

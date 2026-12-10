@@ -36,6 +36,17 @@ sources:
   url: https://www.swagelok.com/assets/images/product_images/large/SS-810-4.jpg?impolicy=product
   gives: 'the forged cross shape (a 1/2 in. cross: proportions not used)'
   confidence: low
+- what: Ideal Vacuum (distributor) photo 'Swagelok-Cross-Union-1' on its SS-400-4 product page (740 x 740, size
+    not stated; never committed)
+  url: https://www.idealvac.com/files/images/Swagelok-Cross-Union-1.jpg
+  gives: 'front view of a cross: silhouette check of the four arms (supplementary view below); the nut-scale scan
+    fits 1/4 in. proportions'
+  confidence: medium
+- what: Ideal Vacuum (distributor) photo 'Swagelok-Cross-Unions-3' on its SS-400-4 product page (740 x 740, size
+    not stated; never committed)
+  url: https://www.idealvac.com/files/images/Swagelok-Cross-Unions-3.jpg
+  gives: 'three-quarter view of a cross: second silhouette check'
+  confidence: low to medium
 - what: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings, dimension tables
     pp. 14-57
   url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
@@ -113,7 +124,7 @@ reconstruction:
 - feature: center to each arm's end face; inner fillets
   value_mm: 8.3; 1.5
   sd_mm: 0.5
-  source: the tee's p. 40 art (no cross art)
+  source: the tee's p. 40 art (no cross art); consistent with two distributor photos of a cross (IoU 0.93 and 0.90)
   confidence: medium
 - feature: 'joint: insertion D, tube stop to nut back face (finger-tight)'
   value_mm: 15.24
@@ -186,7 +197,60 @@ validation:
     iou: 0.86
     outline_rms_mm: 0.212
     outline_p95_mm: 0.4
-    note: inherited from SS-400-3; no cross view exists
+    note: inherited from SS-400-3; there is no cross art
+  - id: distributor photo Swagelok-Cross-Union-1 (supplementary)
+    kind: stock photo on the SS-400-4 product page, the marked face seen about 25 deg off normal; size not stated
+    image_px:
+    - 740
+    - 740
+    camera:
+      model: perspective (weak)
+      az_deg: -0.8
+      el_deg: 24.99
+      roll_deg: 0.0
+      scale_px_per_mm: 13.107
+      f_px: orthographic best (IoU 0.002 lower at f 26,000 px)
+    nut_angles_deg:
+    - 8.0
+    - 30.0
+    - 56.0
+    - 4.0
+    iou: 0.929
+    outline_rms_px: 12.08
+    outline_rms_mm: 0.922
+    outline_p95_px: 24.0
+    mask: SAM 2.1 hiera-small, 12 positive and 12 negative point prompts (a box prompt took the whole frame); threshold
+      mask vs SAM IoU 0.937 (the threshold mask takes in the shadow halo)
+    note: 'supplementary, not used for any dimension. Nut angles fitted (IoU 0.922 with the nuts as modeled). Nut-scale
+      scan: IoU 0.929 at g 1.00 and 1.04, 0.918 at 1.08, 0.884 at 1.16: 1/4 in. proportions, not 3/8 or 1/2 in.
+      The silhouette can''t tell the camera above the face from below it (the cross is symmetric).'
+  - id: distributor photo Swagelok-Cross-Unions-3 (supplementary)
+    kind: stock photo on the SS-400-4 product page, three-quarter view with the arms on the diagonals (model turned
+      45 deg about Y first)
+    image_px:
+    - 740
+    - 740
+    camera:
+      model: perspective (weak)
+      az_deg: 15.61
+      el_deg: 15.03
+      roll_deg: 3.14
+      scale_px_per_mm: 14.684
+      f_px: orthographic best (IoU 0.003 lower at f 29,000 px)
+    nut_angles_deg:
+    - 3.0
+    - 35.0
+    - 0.0
+    - 0.0
+    iou: 0.9
+    outline_rms_px: 18.21
+    outline_rms_mm: 1.24
+    outline_p95_px: 43.85
+    mask: SAM 2.1 hiera-small, 12 positive and 12 negative point prompts (a box prompt took the whole frame); threshold
+      mask vs SAM IoU 0.901 (the threshold mask takes in the shadow halo)
+    note: 'supplementary, not used for any dimension. Nut-scale scan peaks at g 1.04 (IoU 0.902; 0.900 at 1.00,
+      0.897 at 1.08, 0.871 at 1.16). Residual: two nuts'' brightest highlights merge with the white background,
+      and the mask loses part of their edges.'
   joint:
     reference: MS-01-140 p. 17 joint cutaway (vector art)
     camera:
@@ -226,6 +290,18 @@ intrinsics:
   model: orthographic, two scales
   sx_pt_per_mm: 2.2859
   sy_pt_per_mm: 2.2491
+- view: distributor photo Swagelok-Cross-Union-1 (supplementary)
+  model: perspective (weak)
+  scale_px_per_mm: 13.107
+  f_px: orthographic best (IoU 0.002 lower at f 26,000 px)
+  distortion: taken as zero (not identifiable from one silhouette)
+  principal_point: not separable from the part's image offset (weak perspective); not reported
+- view: distributor photo Swagelok-Cross-Unions-3 (supplementary)
+  model: perspective (weak)
+  scale_px_per_mm: 14.684
+  f_px: orthographic best (IoU 0.003 lower at f 29,000 px)
+  distortion: taken as zero (not identifiable from one silhouette)
+  principal_point: not separable from the part's image offset (weak perspective); not reported
 datums:
   ports:
     a:

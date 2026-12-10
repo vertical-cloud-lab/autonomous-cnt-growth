@@ -45,6 +45,17 @@ def photo(name: str, gives: str, confidence: str) -> dict:
             "url": PHOTO.format(name), "gives": gives, "confidence": confidence}
 
 
+IV = "https://www.idealvac.com/files/images/{}.jpg"
+# Distributor stock photos state no size. The nut-scale scan sizes them: each nut's radial size is multiplied by g
+# about its port axis and the pose refitted; against the 1/4 in. body, 1/4 in. proportions peak at g = 1.00,
+# 3/8 in. at 1.08 and 1/2 in. at 1.16 (nut across flats over end-to-end length, MS-01-140 tables).
+
+
+def iv_photo(name: str, page: str, gives: str, confidence: str) -> dict:
+    return {"what": f"Ideal Vacuum (distributor) photo '{name}' on its {page} product page (740 x 740, size not stated; never committed)",
+            "url": IV.format(name), "gives": gives, "confidence": confidence}
+
+
 # ------------------------------------------------------------------------------------- the 1/4 in. joint
 JOINT_SOURCES = [
     doc("MS-01-140", "D 0.60 in. (nut back face to tube stop, finger-tight), E 0.19 in. minimum bore, nut 9/16 in. hex x "
@@ -99,6 +110,11 @@ def _mask(agree: float) -> str:
     return f"SAM 2.1 hiera-small, box prompt; threshold mask vs SAM IoU {agree} (the threshold mask takes in the shadow)"
 
 
+def _mask_pts(agree: float) -> str:
+    return (f"SAM 2.1 hiera-small, 12 positive and 12 negative point prompts (a box prompt took the whole frame); "
+            f"threshold mask vs SAM IoU {agree} (the threshold mask takes in the shadow halo)")
+
+
 # --------------------------------------------------------------------------------------- per-part evidence
 EVIDENCE = {
     "swagelok/SS-400-3": {
@@ -106,6 +122,8 @@ EVIDENCE = {
             doc("MS-01-140", "A 2.12 in., Ax 1.06 in., D 0.60, E 0.19, F 1/2 in. (Union Tee, -400-3)", "high", "p. 40 table"),
             doc("MS-01-140", "the tee body's cutaway (forged T, arm end faces, inner fillets, branch bore ending at the run)", "high (+-0.3 mm)", "p. 40 art"),
             photo("SS-810-3", "the forged shape and the flats (a 1/2 in. tee: proportions not used)", "low"),
+            iv_photo("Swagelok-Tee-Union-1", "SS-400-3", "a silhouette check (supplementary view below); the nut-scale scan "
+                     "fits 1/4 in. proportions, not 1/2 in.", "low to medium"),
         ],
         "recon": [
             {"feature": "end to end A, nuts finger-tight", "value_mm": 53.85, "sd_mm": 0.13, "source": "MS-01-140 p. 40, 2.12 in.", "confidence": "high"},
@@ -119,6 +137,16 @@ EVIDENCE = {
              "camera": {"model": "orthographic, two scales", "sx_pt_per_mm": 2.2859, "sy_pt_per_mm": 2.2491, "aspect": 1.0163},
              "iou": 0.860, "outline_rms_mm": 0.212, "outline_p95_mm": 0.40,
              "note": "residual: the thread rings' phase against the art's drawn threads and the art's 0.4 mm narrower run bore"},
+            {"id": "distributor photo Swagelok-Tee-Union-1 (supplementary)",
+             "kind": "stock photo on the SS-400-3 product page, front view with the branch down; size not stated", "image_px": [740, 740],
+             "camera": {"model": "perspective (weak)", "az_deg": 14.2, "el_deg": 4.54, "roll_deg": 1.76, "scale_px_per_mm": 12.927,
+                        "f_px": "orthographic best (IoU within 0.001 for f >= 12,900 px)"},
+             "nut_angles_deg": [4.0, 17.0, 45.0],
+             "iou": 0.926, "outline_rms_px": 9.85, "outline_rms_mm": 0.762, "outline_p95_px": 24.07, "mask": _mask(0.960),
+             "note": "supplementary, not used for any dimension. Each nut's angle about its axis was fitted (IoU 0.918 with the "
+                     "nuts as modeled). Nut-scale scan: IoU 0.926 at g 1.00, 0.929 at 1.04, 0.924 at 1.08, 0.914 at 1.16, so "
+                     "the photo fits a 1/4 in. tee better than a 1/2 in. one; 3/8 in. is not excluded by this view alone. "
+                     "Residual: the branch nut reads larger than the weak-perspective model allows."},
         ],
     },
     "swagelok/SS-400-4": {
@@ -126,16 +154,39 @@ EVIDENCE = {
             doc("MS-01-140", "A 2.12 in. both ways, D, E, F 1/2 in. (Union Cross, -400-4)", "high", "p. 46 table"),
             doc("MS-01-140", "no cross cutaway: the arms are the tee's (p. 40 art)", "medium", "p. 40 art"),
             photo("SS-810-4", "the forged cross shape (a 1/2 in. cross: proportions not used)", "low"),
+            iv_photo("Swagelok-Cross-Union-1", "SS-400-4", "front view of a cross: silhouette check of the four arms "
+                     "(supplementary view below); the nut-scale scan fits 1/4 in. proportions", "medium"),
+            iv_photo("Swagelok-Cross-Unions-3", "SS-400-4", "three-quarter view of a cross: second silhouette check", "low to medium"),
         ],
         "recon": [
             {"feature": "end to end A, nuts finger-tight (both directions)", "value_mm": 53.85, "sd_mm": 0.13, "source": "MS-01-140, 2.12 in.", "confidence": "high"},
             {"feature": "body flats F", "value_mm": 12.7, "sd_mm": 0.0, "source": "MS-01-140, 1/2 in.", "confidence": "high"},
-            {"feature": "center to each arm's end face; inner fillets", "value_mm": "8.3; 1.5", "sd_mm": 0.5, "source": "the tee's p. 40 art (no cross art)", "confidence": "medium"},
+            {"feature": "center to each arm's end face; inner fillets", "value_mm": "8.3; 1.5", "sd_mm": 0.5,
+             "source": "the tee's p. 40 art (no cross art); consistent with two distributor photos of a cross (IoU 0.93 and 0.90)", "confidence": "medium"},
         ],
         "views": [
             {"id": "MS-01-140 p. 40 art (tee)", "kind": "the tee's section stands in for the cross (same forging family, same A and F)",
              "camera": {"model": "orthographic, two scales", "sx_pt_per_mm": 2.2859, "sy_pt_per_mm": 2.2491},
-             "iou": 0.860, "outline_rms_mm": 0.212, "outline_p95_mm": 0.40, "note": "inherited from SS-400-3; no cross view exists"},
+             "iou": 0.860, "outline_rms_mm": 0.212, "outline_p95_mm": 0.40, "note": "inherited from SS-400-3; there is no cross art"},
+            {"id": "distributor photo Swagelok-Cross-Union-1 (supplementary)",
+             "kind": "stock photo on the SS-400-4 product page, the marked face seen about 25 deg off normal; size not stated", "image_px": [740, 740],
+             "camera": {"model": "perspective (weak)", "az_deg": -0.8, "el_deg": 24.99, "roll_deg": 0.0, "scale_px_per_mm": 13.107,
+                        "f_px": "orthographic best (IoU 0.002 lower at f 26,000 px)"},
+             "nut_angles_deg": [8.0, 30.0, 56.0, 4.0],
+             "iou": 0.929, "outline_rms_px": 12.08, "outline_rms_mm": 0.922, "outline_p95_px": 24.0, "mask": _mask_pts(0.937),
+             "note": "supplementary, not used for any dimension. Nut angles fitted (IoU 0.922 with the nuts as modeled). "
+                     "Nut-scale scan: IoU 0.929 at g 1.00 and 1.04, 0.918 at 1.08, 0.884 at 1.16: 1/4 in. proportions, not "
+                     "3/8 or 1/2 in. The silhouette can't tell the camera above the face from below it (the cross is symmetric)."},
+            {"id": "distributor photo Swagelok-Cross-Unions-3 (supplementary)",
+             "kind": "stock photo on the SS-400-4 product page, three-quarter view with the arms on the diagonals (model turned 45 deg about Y first)",
+             "image_px": [740, 740],
+             "camera": {"model": "perspective (weak)", "az_deg": 15.61, "el_deg": 15.03, "roll_deg": 3.14, "scale_px_per_mm": 14.684,
+                        "f_px": "orthographic best (IoU 0.003 lower at f 29,000 px)"},
+             "nut_angles_deg": [3.0, 35.0, 0.0, 0.0],
+             "iou": 0.900, "outline_rms_px": 18.21, "outline_rms_mm": 1.24, "outline_p95_px": 43.85, "mask": _mask_pts(0.901),
+             "note": "supplementary, not used for any dimension. Nut-scale scan peaks at g 1.04 (IoU 0.902; 0.900 at 1.00, "
+                     "0.897 at 1.08, 0.871 at 1.16). Residual: two nuts' brightest highlights merge with the white background, "
+                     "and the mask loses part of their edges."},
         ],
     },
     "swagelok/SS-400-9": {
@@ -143,6 +194,8 @@ EVIDENCE = {
             doc("MS-01-140", "A 1.06 in. center to nut back face, D, E, F 1/2 in. (Union Elbow, -400-9)", "high", "p. 33 table"),
             doc("MS-01-140", "the elbow body's cutaway (arm faces, back corner radius, drilled bores meeting at the corner)", "high (+-0.3 mm)", "p. 33 art"),
             photo("SS-810-9", "the forged shape (a 1/2 in. elbow: proportions not used)", "low"),
+            iv_photo("Swagelok-90-Degree-Elbow-Union-3", "SS-400-9", "checked and not used: the nut-scale scan peaks at g 1.12 "
+                     "(IoU 0.946, against 0.900 at 1.00), so the photo shows a larger elbow (3/8 or 1/2 in.)", "not used"),
         ],
         "recon": [
             {"feature": "center to each nut's back face A", "value_mm": 26.92, "sd_mm": 0.13, "source": "MS-01-140 p. 33, 1.06 in.", "confidence": "high"},
