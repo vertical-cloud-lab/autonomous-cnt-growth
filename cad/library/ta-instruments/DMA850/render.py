@@ -302,8 +302,8 @@ def video(out: Path, p: B.P, fps=24) -> list:
     for i, (kind, s) in enumerate(seg):
         sc.pose(s["theta"], s["drive"], s["foil"], s.get("lift"))
         if kind in ("turn", "open", "close"):
-            f = (0, 235, 330)
-            sc.camera(cam_orbit(s["az"], 16, 1500, f), f)
+            f = (0, 235, 375)                       # high enough to keep the open hood (709 mm peak) in frame
+            sc.camera(cam_orbit(s["az"], 16, 1750, f), f)
         else:
             f = (-25, p.axis_y, zs)
             sc.camera(cam_orbit(s["az"], 24, 330, f), f)
