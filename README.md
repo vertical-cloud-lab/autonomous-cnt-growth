@@ -31,7 +31,7 @@ Start with **[`docs/overview.md`](docs/overview.md)**: what it is, the eight dri
 render per subsystem, cost, the schedule against BYU's Kuali and NSF's dates, the national-priorities
 fit, and every open question for Rob and Brian.
 
-- Animated assembly, rendered from the CAD: [YouTube (unlisted)](https://www.youtube.com/watch?v=hOU6FQiWI-M) or [`design/integrated/out/assembly.mp4`](design/integrated/out/assembly.mp4)
+- Animated assembly, rendered from the CAD: [YouTube (unlisted)](https://www.youtube.com/watch?v=8zQ6chgDsF0) or [`design/integrated/out/assembly.mp4`](design/integrated/out/assembly.mp4)
 - Baseline parts $246,472 to $367,625 ([`bom/cost.md`](bom/cost.md), 2026-12-10); the science-case MRI
   request is about $0.74M to $1.07M with placeholder personnel rates
 - Interfaces between the subsystems, 13 still open (8 checked by script, 5 noted): [`docs/interfaces.md`](docs/interfaces.md)

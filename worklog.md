@@ -11,7 +11,8 @@ release notes).
 - **State:** done; every result below is agent-proposed and waits for Sterling or Rob. Commits 7c3b2ff
   (duplicate BOM lines merged, roll-up), ef388f6 and 0090953 (real furnace, tube and stage in the growth
   model; records), fec02da (growth outputs), 3871cb0 and 931b16c (in-situ), 63a128e and 5925ec2
-  (mechanical), 4b1c645 (safety outputs), 06573a7 (animation code), then the animation outputs.
+  (mechanical), 4b1c645 (safety outputs), da4c308 (documents), 06573a7 and ccf5479 (animation code),
+  543285e (animation outputs).
 - **Main session, after batch 1:**
   - Growth: 19 of 19 model checks; the replay offers the stage and the furnace up as sub-assemblies
     (`as_unit`, new in `check_assembly.py`), 0 failures; all 80 gas nuts take a standard 9/16 in.
@@ -25,8 +26,10 @@ release notes).
   - Safety: CAD outputs regenerated (stale only through SH6MS10's `used_in`); 22 vendor comparisons re-run.
   - Animation (fork): real fingers, the camera train on its own post stack and a drawn shelf (IF-20),
     the DMA 850 option, the G200X outside the room (no clear floor beside the station), the safety
-    panel and 1179F (reconstructions only), money captions read from the BOM. Restricted vendor files
-    were moved out of `cad/vendor-cache/` during the render. Video: {{VIDEO_ID}} (unlisted).
+    panel and 1179F (reconstructions only), money captions read from the BOM. The main session fixed
+    the cell still's trigger (the real fingers open to 34 mm, under the old 35 mm test) and cut long
+    step titles to the frame, then re-rendered. Restricted vendor files were moved out of
+    `cad/vendor-cache/` during the render. Video: [8zQ6chgDsF0](https://www.youtube.com/watch?v=8zQ6chgDsF0) (unlisted).
   - `design/integrated/fidelity/`: the PR's fidelity tables and the two scripts that make them.
   - Numbers carried into the documents that quote them: 750 cfm of exhaust (REQ-931) and six 120 V 20 A
     circuits in `facility/requirements.md`, the safety README and the unsent EHS draft; the 19.7 min purge

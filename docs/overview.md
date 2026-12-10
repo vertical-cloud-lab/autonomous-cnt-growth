@@ -7,13 +7,17 @@ agent-proposed, and every image is a render, not a photo. The records behind it 
 [`requirements/`](../requirements/), [`bom/cost.md`](../bom/cost.md),
 [`docs/interfaces.md`](interfaces.md) and [`decisions/decisions.csv`](../decisions/decisions.csv).
 
-**Animated assembly:** [YouTube (unlisted)](https://www.youtube.com/watch?v=hOU6FQiWI-M), or
+**Animated assembly:** [YouTube (unlisted)](https://www.youtube.com/watch?v=8zQ6chgDsF0), or
 [`design/integrated/out/assembly.mp4`](../design/integrated/out/assembly.mp4)
 (GIF: [`assembly.gif`](../design/integrated/out/assembly.gif)), rendered from the subsystems' CAD by
 [`design/integrated/animate_assembly.py`](../design/integrated/animate_assembly.py). The growth module
-goes together in its 19 checked steps, then the cell (camera, mechanical station, robot running one
-sample's planned path), then the whole instrument exploded by subsystem with each one's cost. Paths
-are checked before rendering ([`motion_check.md`](../design/integrated/out/motion_check.md)).
+goes together in its 19 checked steps with the real MTI furnace and HeatWave stage, then the cell (the
+camera train on its post stack, the mechanical station, the DMA 850 option, the safety panel and gas
+cabinet, and the robot with its real finger pair running one sample's planned path, which stops before
+the at-line station, IF-17), then the whole instrument exploded by subsystem with each one's cost and
+the G200X option outside the room. Paths are checked before rendering
+([`motion_check.md`](../design/integrated/out/motion_check.md)). The kickoff integration's version,
+with concept parts, is [hOU6FQiWI-M](https://www.youtube.com/watch?v=hOU6FQiWI-M).
 
 ![The integrated cell, with the robot at the growth module's load-lock tray](../design/integrated/out/still_cell.png)
 
@@ -355,7 +359,7 @@ question 19, the commercial indenter is question 26, and the seven conflicts are
 73. Would MiR share the MiR250's center-of-gravity chart (not public)? The tip-over check uses DFKI's wheel geometry and an estimate of the module instead. **Sterling** (to ask MiR; no draft yet). Source: [`design/robotics/out/checks.md:161`](../design/robotics/out/checks.md)
 74. Do Robotiq's terms, which forbid redistributing its STEP files, cover renders? If so, the unlisted clip `UAZUd5hCEa8` (its right half rendered from Robotiq's STEP) should be deleted by hand, since the upload token cannot delete. **Sterling.** Source: [`worklog.md:91`](../worklog.md)
 75. KLA's public G200X brochure carries a "KLA Confidential | Need-to-Know Only" footer on every page. Is citing it for specifications acceptable, or should the proposal cite only KLA's product page? **Sterling.** Source: [`cad/library/kla/G200X/part.yaml:45`](../cad/library/kla/G200X/part.yaml)
-76. The upload token cannot edit playlists: will you add the fidelity runs' unlisted clips to "Autonomous CNT growth instrument: design progression" by hand? Their IDs are in the 2026-12-10 entries of the work log; add the earlier rev A room clip `akDC7QfWnTM` too, and leave out `wuyqzIKba0g` (made before the camera was corrected). **Sterling.** Sources: [`worklog.md:46`](../worklog.md), [`worklog.md:130`](../worklog.md)
+76. The upload token cannot edit playlists: will you add the fidelity runs' unlisted clips to "Autonomous CNT growth instrument: design progression" by hand? Their IDs are in the 2026-12-10 entries of the work log; add the earlier rev A room clip `akDC7QfWnTM` and the integration pass's `8zQ6chgDsF0` too, and leave out `wuyqzIKba0g` (made before the camera was corrected). **Sterling.** Sources: [`worklog.md:46`](../worklog.md), [`worklog.md:130`](../worklog.md)
 77. Will you send the new vendor drafts: HeatWave and Accu-Glass on the stage heater, TA on the DMA 850's automation, the two added Netzsch questions, and the KLA draft with the G200X questions merged in? Nothing has been sent. **Sterling.** Sources: [`outreach/growth/README.md:1`](../outreach/growth/README.md), [`outreach/mechanical/ta-dma850-automation.txt:1`](../outreach/mechanical/ta-dma850-automation.txt), [`outreach/vendors/13-kla-nano-indenter.txt:1`](../outreach/vendors/13-kla-nano-indenter.txt)
 78. Does REQ-306's pump and backfill (below 10 ppm O2 within 3 min) count as REQ-905's purge before any flammable valve opens? With the 4.31 L purge volume (DEC-983), a flow purge takes 19.7 min at 1 slpm, so two flow purges a run would take most of REQ-310's 45 min. **Sterling**, with BYU EHS. Sources: [`requirements/requirements.yaml:328`](../requirements/requirements.yaml), [`design/safety/out/safety_calcs.md:67`](../design/safety/out/safety_calcs.md)
 
