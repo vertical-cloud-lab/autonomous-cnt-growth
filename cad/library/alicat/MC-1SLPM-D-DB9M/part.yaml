@@ -444,9 +444,10 @@ fitted:
   photo_fits:
     S5 free: 5.01 +- 0.03
     S5 shift: 5.10 +- 0.04
+    real units, keypoint cameras (S6, S8; 8 posts): 4.88
   model: 5.1
   uncertainty: +-0.3
-  basis: S5 fits
+  basis: S5 fits (its connector is pasted in); the four real units' posts read 4.53 to 5.37, mean 4.88 +- 0.10
 - dimension: flow-body end screws z (lower, upper)
   published: null
   drawn_S1: 3.38, 11.18 (inlet); 3.18, 10.98 (outlet)

@@ -118,7 +118,7 @@ jack (41.1) and the valve-side end (30.84; blurred, ± 15 px) puts the mini-DIN'
 (55.5 to 55.8 from the outlet end and jack alone). So the mini-DIN and the DB-9 sit at different places
 inside the callout, 15 mm apart, and neither the drawing nor S4 (mini-DIN) constrains the DB-9. The flange (56.7 to 87.5) stays inside the top panel (32.5 to 89.6). The
 D shell (4.6 mm) and the post tops (5.1 mm above the top) are from S5's fit; the other units' post tops
-come out 4.5 to 5.2 mm. The old model had the DB-9 at 52.6.
+come out 4.53 to 5.37 mm (mean 4.88 ± 0.10 over 8 posts), inside the ± 0.3. The old model had the DB-9 at 52.6.
 
 ## Stage 3: structure from motion
 
@@ -248,7 +248,7 @@ most: its inlet end tilts, reading 0.47 low at the front and 0.46 high at the ba
 | Display window | | 44.035 x 32.915 | keypoints 1.7 px rms on S5 | 43.96 x 32.92 | ± 0.1 |
 | DC jack x | | 41.10 | S8 41.03, S6 41.08, S8 41.49 (back-projected; the DB-9 check's pose test) | 41.10 | ± 0.3 |
 | DB-9 center x | | zone 48.0 to 77.7 (connector callout) | S8 72.15 (jack ratio 72.11), S8 71.13, S6 72.21; S6 keypoints only 70.58, 71.43; S5 66.38 (pasted in) | 71.8 | ± 0.7 |
-| DB-9 shell, post tops above H | | | S5 4.58 ± 0.04, 5.10 ± 0.04; other units' posts 4.5 to 5.2 | 4.6, 5.1 | ± 0.3 |
+| DB-9 shell, post tops above H | | | S5 4.58 ± 0.04, 5.10 ± 0.04 (pasted-in connector); four real units' posts 4.53 to 5.37, mean 4.88 ± 0.10 | 4.6, 5.1 | ± 0.3 |
 | Flow-body end screws z | | 3.4, 11.2 (short tier) | less each end face's bias: S4 3.79, 13.94; S5 3.75, 13.69; S7 3.89, 14.17 | 3.8, 13.9 | ± 0.25 |
 | Housing outlet end: Torx z, plug z | | 99.42, 31.06; 50.70 (side view, stretched) | S4 99.49, 30.88; 50.67 (less the face's 0.5 to 0.8 bias) | 99.42, 31.06; 50.70 | ± 0.2 |
 | Housing end seams y (inlet, outlet) | | 12.785, 13.86 | S4 outlet 13.4 (through the plug); S7 inlet 12.8 to 15.3 | 12.785, 13.86 | ± 0.5 |

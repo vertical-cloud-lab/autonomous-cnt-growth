@@ -174,7 +174,11 @@ def fitted_table(fits: dict) -> list[dict]:
             M.DB9_X, "+-0.7", "mean of the three units whose DC jack back-projects onto its drawn x (validation/db9_check.json); "
             "S5's connector is a pasted-in block, 5.4 mm left of the real units'"),
         row("DB-9 shell top above H", None, None, {"S5 free": s5["h_db"], "S5 shift": sh["h_db"]}, M.DB9_SHELL_TOP, "+-0.3", "S5 fits"),
-        row("DB-9 jack post top above H", None, None, {"S5 free": s5["h_post"], "S5 shift": sh["h_post"]}, M.DB9_POST_TOP, "+-0.3", "S5 fits"),
+        row("DB-9 jack post top above H", None, None,
+            {"S5 free": s5["h_post"], "S5 shift": sh["h_post"],
+             "real units, keypoint cameras (S6, S8; 8 posts)": round(sum(z - M.H for k, r in db9.items() if k.startswith(("S6", "S8 top", "S8 lower-left"))
+                                                                       for z in r["post_top_z"]) / 8, 2)},
+            M.DB9_POST_TOP, "+-0.3", "S5 fits (its connector is pasted in); the four real units' posts read 4.53 to 5.37, mean 4.88 +- 0.10"),
         row("flow-body end screws z (lower, upper)", None, "3.38, 11.18 (inlet); 3.18, 10.98 (outlet)",
             {f"{k.split()[0]} {'outlet' if '91.1' in k else 'inlet'}, less its bias": [v["lower_z"], v["upper_z"]]
              for k, v in lb["end_screws"].items() if k != "mean"},
