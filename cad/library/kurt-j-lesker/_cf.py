@@ -385,7 +385,9 @@ def stud(length: float, engage: float, grip: float, washer_t: float, nut_h: floa
 # ------------------------------------------------------------------------------------------- bolt-set hardware
 # Lesker's CF bolt-set hardware, measured on its HBS25028138 and HBS31224200 models (in.): hex head AF and height,
 # nut AF and height, washer OD x ID x t. Its models draw the threaded length at the major diameter (a cosmetic
-# thread) and the 5/16-24 head and nut as plain hex prisms (no 30 degree chamfers).
+# thread). Heads (outer face only) and nuts (both faces) carry a 30 degree chamfer cone that leaves a bearing circle
+# of AF x cos 30 on the face: vertex profiles of both models give 4.12/4.81 mm (1/4-28 head/nut) and 5.50/5.50 mm
+# (5/16-24 head/nut) radius at the face and 30.0 degrees, against 4.12, 4.81 and 5.50 for AF x cos 30 / 2.
 # Stud sets (HSS) and set-screw studs (HCUU) have no Lesker model: same nut and washer as the 1/4-28 bolt set,
 # a 1/8 in. hex socket (ASME B18.3) and a cup point, assumed.
 HARDWARE = {
@@ -394,22 +396,23 @@ HARDWARE = {
                    key=_in(0.125), key_depth=_in(0.125), chamfer=True),
     "5/16-24": dict(d=_in(0.3125), pitch=IN / 24, head_af=_in(0.500), head_h=_in(0.203), nut_af=_in(0.500),
                     nut_h=_in(0.21875), washer=(_in(0.5625), _in(0.328), _in(0.032)), thread_d=_in(0.3125),
-                    key=_in(0.15625), key_depth=_in(0.156), chamfer=False),
+                    key=_in(0.15625), key_depth=_in(0.156), chamfer=True),
 }
 
 
-def hex_prism(af: float, z0: float, z1: float, top: bool = True, bottom: bool = False) -> cq.Workplane:
-    """Hex prism from z0 to z1 (across flats af), with the usual 30 degree chamfer on the top and/or bottom
-    corners (starting on the across-flats circle)."""
+def hex_prism(af: float, z0: float, z1: float, top: bool = True, bottom: bool = False,
+              face: float | None = None) -> cq.Workplane:
+    """Hex prism from z0 to z1 (across flats af). A chamfered end gets a 30 degree cone that leaves a bearing circle
+    of diameter `face` on the end face (default af x cos 30, measured on Lesker's hardware models) and runs out at
+    the corners."""
     ac = af / math.cos(math.pi / 6)
+    face = af * math.cos(math.pi / 6) if face is None else face
     h = cq.Workplane("XY").polygon(6, ac).extrude(z1 - z0).translate((0, 0, z0))
-    t30 = math.tan(math.radians(30))
     R = ac / 2 + 0.5
-    zt = z1 - (R - af / 2) * t30 if top else z1 + 1
-    zb = z0 + (R - af / 2) * t30 if bottom else z0 - 1
-    cut = _rev([(0, z0 - 1 if not bottom else z0), (af / 2 if bottom else R, z0 - 1 if not bottom else z0),
-                (R, zb), (R, zt), (af / 2 if top else R, z1 + 1 if not top else z1), (0, z1 + 1 if not top else z1)])
-    return h.intersect(cut)
+    dz = (R - face / 2) * math.tan(math.radians(30))
+    pts = [(0, z0), (face / 2, z0), (R, z0 + dz)] if bottom else [(0, z0 - 1), (R, z0 - 1)]
+    pts += [(R, z1 - dz), (face / 2, z1), (0, z1)] if top else [(R, z1 + 1), (0, z1 + 1)]
+    return h.intersect(_rev(pts))
 
 
 def hex_bolt(size: str, length: float, unthreaded: float) -> cq.Workplane:
