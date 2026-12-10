@@ -122,6 +122,12 @@ spread, and one view cannot do better there.
 - **The recess depth on a unit made now:** the drawing does not give it, and the photo's value has a 4 %
   spread.
 - **The lead coil's pitch** (close-wound assumed) **and the lead material** (Pt/Rh assumed).
+- **One unexplained residual on the photo.** On the near side, the rim hides the floor. In the face rectified at
+  the floor's depth (1.31 mm), a sharp rim edge on the fitted Ø18.20 mm circle would cut the runs off 1.31 mm
+  inside it. The middle eight runs end 0.97 mm (0.88–1.06) inside it instead (`recon/results/p1_face.json`,
+  `floor.runs`). So the near rim's occluding edge sits about 0.34 mm farther out than the fitted circle.
+  Either explanation is outside D1's .005 in. limit: a chamfer or round on the field's top edge, or a field
+  wall wider at the top. Not modeled.
 - **The runs' 1.4° tilt** against the lead line on the photo. It cannot be separated from the camera's turn
   about the axis with one view, so it is not modeled.
 - **Hypothesis (low confidence): the photographed unit may carry the 14-run element under a narrower rim.**
