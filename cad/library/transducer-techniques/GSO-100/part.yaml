@@ -57,7 +57,10 @@ reconstruction:
     formal f uncertainty (Jacobian) is 4 to 35 px, but fixing the principal point at the image center moves
     f by +3 % to +21 % in the views where that alternative also fits; treat f as +-20 %. The dimension fits
     are ratios to L and do not depend on f to first order; their spread across views is in the table.
-    Radial distortion was not fitted (k1 = 0): no view has long straight edges near its corners.
+    Radial distortion is not used (k1 = 0). Refitting every camera with k1 free gave k1 from -0.21 to +0.08
+    (normalized radius) with no consistent value across photos from the same seller's camera, so it is
+    not determined by a small object near the image center; every fitted dimension moved by less than its
+    uncertainty (largest: H 0.626 -> 0.632 in., X_LP 1.225 -> 1.229 in.).
   views:
     - view: i02
       unit: "GSO-30 S/N 116890 (P2)"
@@ -227,7 +230,7 @@ reconstruction:
 dimensions:   # inches as published or modeled; fit = value +- (standard error over views + 0.002 in. systematic)
   - {name: length L, model_in: 1.350, model_mm: 34.29, source: D1, fit_in: "1.348 +- 0.003", views: 10, deviation: "-0.1 %", caliper: 1.35, confidence: high}
   - {name: width W, model_in: 0.900, model_mm: 22.86, source: D1, fit_in: "0.899 +- 0.003", views: 10, deviation: "-0.1 %", caliper: 0.89, confidence: high}
-  - {name: height H, model_in: 0.630, model_mm: 16.00, source: "D1 (current drawing)", fit_in: "0.626 +- 0.003", views: "7 (side views 0.618 to 0.631)", deviation: "-0.6 %", caliper: 0.62, note: "the older drawing D2 gives 0.625; per-view scatter is +-0.005 (two views of unit B give 0.620 and 0.631), so unit-to-unit differences are not resolved", confidence: high}
+  - {name: height H, model_in: 0.630, model_mm: 16.00, source: "D1 (current drawing)", fit_in: "0.626 +- 0.003 (0.632 +- 0.004 with radial distortion free)", views: "7 (side views 0.618 to 0.631)", deviation: "-0.6 % to +0.3 %", caliper: 0.62, note: "the older drawing D2 gives 0.625; per-view scatter is +-0.005 (two views of unit B give 0.620 and 0.631), so unit-to-unit differences are not resolved", confidence: high}
   - {name: wall and bottom-plate thickness T, model_in: 0.080, model_mm: 2.03, source: "D1 (.080 TYP)", fit_in: "0.079 +- 0.003", views: 3, confidence: high}
   - {name: bolt-down hole from the cable end X_BOLT, model_in: 0.175, model_mm: 4.45, source: D1, fit_in: "0.173 +- 0.002", views: 9, confidence: high}
   - {name: load point from the cable end X_LOAD, model_in: 1.225, model_mm: 31.12, source: "D1 (0.175 + 1.050)", fit_in: "1.225 +- 0.004 (the load hole itself)", views: 5, confidence: high}

@@ -75,7 +75,7 @@ units) was calibrated on its own:
 |---|---|---|---|---|
 | Length L | 1.350 | 1.348 +- 0.003 | 10 | drawing (caliper 1.35) |
 | Width W | 0.900 | 0.899 +- 0.003 | 10 | drawing (caliper 0.89) |
-| Height H | 0.630 | 0.626 +- 0.003 | 7 | current drawing; older drawing 0.625; caliper 0.62 |
+| Height H | 0.630 | 0.626 +- 0.003 (0.632 +- 0.004 with distortion free) | 7 | current drawing; older drawing 0.625; caliper 0.62 |
 | Walls and bottom plate T | 0.080 | 0.079 +- 0.003 | 3 | drawing |
 | Bolt-down hole from cable end | 0.175 | 0.173 +- 0.002 | 9 | drawing |
 | Load hole from cable end | 1.225 | 1.225 +- 0.004 | 5 | drawing |
@@ -110,7 +110,9 @@ photos cannot tell the current drawing's 0.630 from the older drawing's 0.625; t
 Image URLs, SHA-256 prefixes, principal points and scales per view are in `part.yaml`. The focal
 lengths have formal uncertainties of 4 to 35 px, but holding the principal point at the image center
 moves f by +3 % to +21 % where that alternative also fits, so treat f as +-20 %; the dimension fits are
-ratios to L and do not depend on f to first order. Distortion was not fitted. The two lowest IoUs come
+ratios to L and do not depend on f to first order. Radial distortion is not used: fitted freely it
+comes out between -0.21 and +0.08 with no consistent value for one seller's camera, and every
+dimension moves by less than its uncertainty (largest: H 0.626 to 0.632 in.). The two lowest IoUs come
 from occluders (a load stem in i01, a load button in i45) and i01's shallow depth of field.
 
 ## What the evidence pins down
@@ -133,3 +135,32 @@ from occluders (a load stem in i01, a load button in i45) and i01's shallow dept
 - Depths: the counterbore (0.120 in., scaled from the drawing's side view), the set screw holes (0.150
   in.), the lock-up pin holes (0.40 in.), and the free block's gaps (0.010 in.).
 - The cable's internal anchoring (any strain relief is inside the panel).
+
+## Hand-offs for the integration pass (not changed here)
+
+- **Mechanical model (`design/mechanical/cad/model.py`):** the at-line punch holder is an 8 mm cylinder
+  that sits on the cell's top face at `load_point` (z 16.00 mm). The real load seat is the free block's
+  top inside the U-notch, 2.03 mm lower (`load_seat_top`, z 13.97 mm), and the notch is only 6.35 mm wide
+  with its round end 0.30 mm beyond the load hole. A load nose must be at most 5.24 mm in diameter
+  (`LOAD_NOSE_MAX_D_MM`) and at least 2.03 mm long (`LOAD_NOSE_MIN_LEN_MM`), or it bears on the housing
+  and bypasses the flexure. The same applies to the in-situ probe cell's overload cartridge face.
+- **Bolt-down:** `bolt_down_seat` moved from z 10.16 to 12.95 mm (counterbore floor). A 6-32 x 3/4 in.
+  SHCS then leaves about 6.1 mm of thread below the mount face; check the tapped depth in the 8 mm plate.
+  Torque 7.5 to 9.5 in-lb (drawing).
+- **Overload stop:** the cell has none inside (safe overload 150 % of R.O.); the maker asks for a hard
+  stop on the fixture. The instrument's fixtures should stop the load at no more than 150 % of R.O.
+  (0.006 in. of travel at the datasheet's 0.004 in. per R.O., or less if the cell is stiffer).
+- **Stiffness:** the datasheet's 0.004 in. at R.O. gives 9.65 N/mm (GSO-100) and 96.5 N/mm (GSO-1K),
+  but the ringing frequencies suggest the real cells are stiffer; calibrate stiffness in place before
+  using it for machine-compliance correction.
+- **Lock-up pins:** two 0.125 in. pins in the free block's end face lock it for handling; they must be
+  out before loading (`lockup_pin_ym`, `lockup_pin_yp`, z 8.28 mm). Leave clearance to pull them in place.
+- **Cable:** the exit moved to the cable-end panel, low and toward -y (`cable_exit` at y -4.06, z 3.68
+  mm, 2.5 mm cable), with no external strain relief; clamp the cable on the fixture near the cell.
+- **Envelope:** 34.29 x 22.86 x 16.00 mm body; the labels add 0.08 mm on each long face (own() is 23.01
+  mm wide) and the cable stub adds 25 mm at the cable end. Mechanical report volume 10.46 -> 10.79 cm3;
+  mass 29.0 g modeled.
+- **BOM M02/M03:** link the per-model pages
+  (https://www.transducertechniques.com/gso-100-compression-load-cell.aspx,
+  https://www.transducertechniques.com/gso-1k-compression-load-cell.aspx); price 745.00 USD each
+  (read 2026-12-10). Material: anodized aluminum.
