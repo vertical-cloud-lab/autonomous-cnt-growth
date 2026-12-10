@@ -88,11 +88,23 @@ def replay(doc: dict, model_path: Path, sweep: float, n: int) -> list[str]:
     fitted: list[str] = []
     errs, lines = [], []
 
+    boxes = {}
+
+    def bbox(wp):
+        b = wp.val().BoundingBox()
+        return (b.xmin, b.xmax, b.ymin, b.ymax, b.zmin, b.zmax)
+
     def hits(shape, exclude=()):
         out = []
+        a = bbox(shape)
         for f in fitted:
             if f in exclude:
                 continue
+            if f not in boxes:
+                boxes[f] = bbox(parts[f]["shape"])
+            b = boxes[f]
+            if a[0] > b[1] or b[0] > a[1] or a[2] > b[3] or b[2] > a[3] or a[4] > b[5] or b[4] > a[5]:
+                continue                     # bounding boxes apart: no common volume (same result, minutes faster)
             v = sum(s.Volume() for s in shape.intersect(parts[f]["shape"]).vals())
             if v > 1e-3:
                 out.append((f, v))
