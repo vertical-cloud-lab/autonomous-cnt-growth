@@ -14,7 +14,7 @@ the bench top).
 | `DMA850_open_film_recon_revB.step` | furnace open, film tension clamp with a 20 mm film | `build.py --step` |
 | `view_front.png`, `view_right.png`, `view_right_open.png`, `view_top.png` | orthographic views | `render.py` |
 | `clamp_3pb.png`, `clamp_film.png` | the two clamps with the furnace open | `render.py` |
-| `turntable.gif` | 640 x 360 GIF of the 19 s clip: turntable (rear panel included), the hood lifting and tilting back, the foil threaded through the loop, the loop pressing, the hood tilting forward and sliding down. The 1280 x 720 MP4 is the unlisted YouTube video linked from `../README.md`; its caption names commit 1ab4755, a local hash from before a rebase: the same DMA850 folder is `504d0f7` on the branch, and the geometry is unchanged since | `render.py --video` |
+| `turntable.gif` | 640 x 360 GIF of the 19 s clip: turntable (rear panel included), the hood lifting and tilting back, the foil threaded through the loop, the loop pressing, the hood tilting forward and sliding down. The 1280 x 720 MP4 is the unlisted YouTube video linked from `../README.md`; it was cut at commit 1ab4755 (a local hash from before a rebase; the same folder is `504d0f7` on the branch), so it still shows the rectangular 3-point plate that `d46303c` replaced with TA's round one | `render.py --video` |
 
 Commands, from the repository root, with Python 3.12 and CadQuery 2.8.0 (cad-and-visualization skill):
 
