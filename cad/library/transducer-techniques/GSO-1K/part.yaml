@@ -19,3 +19,7 @@ fidelity:
   compared_to: the maker's drawing
   result: "envelope and hole positions exact to the drawing (0 %); internal flexure from the photo (low confidence)"
 render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: none published (checked 2026-12-10)
+  files: []

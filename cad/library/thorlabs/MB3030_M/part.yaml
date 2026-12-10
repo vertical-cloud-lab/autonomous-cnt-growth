@@ -63,3 +63,11 @@ fidelity:
   valid: true
 
 render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: Thorlabs grants no redistribution; cache only (gitignored), never committed
+  files:
+  - file: 0738-e0w.step
+    url: https://media.thorlabs.com/globalassets/items/m/mb/mb3/mb3030_m/0738-e0w.step
+    sha256: 5cfc926180fb606b0a3b9f51475d86f40034068405e61b68ca25b57c2f65c6d9
+  frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)

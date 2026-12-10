@@ -11,6 +11,7 @@ or "vendor" (the cached vendor STEP where there is one; model.py --cad vendor). 
 from __future__ import annotations
 
 import importlib.util
+import inspect
 import math
 from pathlib import Path
 
@@ -39,14 +40,30 @@ def module(vendor: str, pn: str):
 
 
 def part(vendor: str, pn: str, prefer: str | None = None, **kw):
-    """The part in its own frame (a cq.Workplane), built once per (vendor, pn, prefer, kw)."""
+    """The part in its own frame (a cq.Workplane), built once per (vendor, pn, prefer, kw).
+
+    Parts with own()/vendor() (this module's convention) use them directly; any other library part
+    (cad/library/libcad.py convention: build(source) -> (workplane, used)) goes through build().
+    A vendor file is drawn at one fixed state, so arguments that move a part (stroke, travel) fall
+    back to own() unless vendor() takes them too."""
     prefer = prefer or PREFER
     key = (vendor, pn, prefer, tuple(sorted(kw.items())))
     if key not in _parts:
         m = module(vendor, pn)
-        shape = m.vendor() if prefer == "vendor" else None
-        USED[(vendor, pn)] = "vendor" if shape is not None else "own"
-        _parts[key] = shape if shape is not None else m.own(**kw)
+        if hasattr(m, "own"):
+            shape = None
+            if prefer == "vendor":
+                takes = inspect.signature(m.vendor).parameters
+                if not kw:
+                    shape = m.vendor()
+                elif all(k in takes for k in kw):
+                    shape = m.vendor(**kw)
+            USED[(vendor, pn)] = "vendor" if shape is not None else "own"
+            _parts[key] = shape if shape is not None else m.own(**kw)
+        else:
+            shape, used = m.build("auto" if prefer == "vendor" else "drawing", **kw)
+            USED[(vendor, pn)] = "vendor" if used == "vendor" else "own"
+            _parts[key] = shape
     return _parts[key]
 
 

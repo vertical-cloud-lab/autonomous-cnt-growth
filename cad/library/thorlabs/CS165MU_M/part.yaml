@@ -1,0 +1,94 @@
+vendor: Thorlabs
+vendor_slug: thorlabs
+part_number: CS165MU/M
+description: Zelux 1.6 MP monochrome CMOS compact scientific camera (Sony 1/2.9 in. global shutter), USB 3.0 Micro-B, SM1 internal thread on the front, four 4-40 cage taps, two M6 post taps
+link: https://www.thorlabs.com/thorproduct.cfm?partnumber=CS165MU/M
+bom: [design/mechanical/bom.csv M08 (at-line side camera)]
+price_usd: 513.45 (product page, read 2026-12-09)
+units: mm
+frame: "z along the optical axis, out of the camera toward the scene; origin on the axis at the C-mount lens seat, the front face of an SM1A10Z adapter threaded fully in (housing front face at z = -9.1); y up (label face; the bottom M6 tap is on -y); x toward the USB port side"
+
+cad_source:
+  vendor_step:
+    url: https://media.thorlabs.com/globalassets/items/c/cs/cs1/cs165mu_m/itn004443-e0w.step
+    file: cad/vendor-cache/thorlabs/CS165MU_M/itn004443-e0w.step
+    sha256: b5f91dfa83933679da7b81482a06e11b7488f8944a0dae5096c02de9cd6ee8b7
+    fetched: 2026-12-09
+    terms: "Thorlabs CAD; no redistribution license (the drawings say reproduction is prohibited): cached, not committed"
+    load_time_s: 6.1     # 15 MB, helical SM1 thread modeled; vendor() loads it once per process
+  drawing:
+    url: https://media.thorlabs.com/globalassets/items/c/cs/cs1/cs165mu_m/itn004443-e0w.pdf
+    title: "ZELUX CAMERA, MONO, METRIC, item CS165MU/M, rev A (2020-03-13)"
+    sha256: 779c2fb9f183ca16eec091f34d6e5db461597b914a96e126e49971b6b4510e0a
+    fetched: 2026-12-10
+    terms: "copyright Thorlabs, for information only; not committed, cited by URL"
+  other_sources:
+    - url: https://www.thorlabs.com/1.6-mp-cmos-compact-scientific-cameras
+      read: 2026-12-10
+      used_for: "taps on adjacent sides; SM1 aperture; C-mount only through the SM1A10Z adapter (sold separately, $28.19, 'Today'); ships with a 3 m USB 3.0 cable and an SM1EC2B cap"
+    - url: https://media.thorlabs.com/globalassets/items/s/sm/sm1/sm1a10z/itn004669-e0w.pdf
+      sha256: 10c60d8e54db4765af5f838fe50f74a791e46277b8bb3e23dc52dfb73bb11679
+      used_for: "SM1A10Z adapter: 31.0 mm knurled ring, 9.1 mm spacer, 12.2 mm overall, 23.4 mm clear aperture (own(adapter=True))"
+  own_model: build.py own(), reconstruction from the drawing (1) and the vendor STEP (2); own(adapter=True) adds the SM1A10Z
+
+dimensions:     # value_mm, source, confidence
+  - {name: width (x), value_mm: 43.688, inch: 1.72, source: "drawing 43.7; STEP 43.688", confidence: high}
+  - {name: height (y), value_mm: 47.244, inch: 1.86, source: "drawing 47.2; STEP 47.244", confidence: high}
+  - {name: depth (z), value_mm: 14.986, inch: 0.59, source: "drawing 15.0; STEP 14.986", confidence: high}
+  - {name: housing front to image plane, value_mm: 9.0, inch: 0.35, source: "drawing (nominal distance to image plane)", confidence: high}
+  - {name: SM1A10Z spacer (housing front to C-mount lens seat), value_mm: 9.1, inch: 0.36, source: SM1A10Z drawing, confidence: high}
+  - {name: C-mount lens seat to image plane (mechanical), value_mm: 18.1, source: "9.0 + 9.1 (drawings); 17.526 mm C-mount flange focal distance in air plus about 0.55 mm focus shift of the 1.1 mm window and the sensor cover glass", confidence: high}
+  - {name: SM1 internal thread, value_mm: 26.289, inch: 1.035, source: "drawing SM1 (1.035-40); modeled at the major diameter", confidence: high}
+  - {name: cage tap square, value_mm: 30.0, inch: 1.18, source: drawing (4-40 for ER cage rods), confidence: high}
+  - {name: M6 taps behind the front face, value_mm: 6.0, inch: 0.24, source: drawing, confidence: high}
+  - {name: USB port behind the front face, value_mm: 8.92, source: "STEP (drawing 8.7)", confidence: high}
+  - {name: USB port above the axis, value_mm: 10.04, source: "STEP (drawing 10.0)", confidence: high}
+  - {name: front crown (rim below the adapter seat), value_mm: 0.76, source: STEP, confidence: medium}
+
+features:
+  - {feature: housing with 1.5 mm vertical edge radii, source: "drawing (envelope), STEP (radii)", confidence: high (envelope), medium (radii)}
+  - {feature: "crowned front face, flat seat to r = 15.5 mm (modeled as a shallow cone; STEP is a dome)", source: STEP, confidence: medium}
+  - {feature: "SM1 internal thread to the SM1RR retaining ring (3.6 mm), ring aperture 22.9 mm down to the window", source: "drawing (thread), STEP (depths)", confidence: high}
+  - {feature: "four 4-40 cage taps, 30 mm square, with 6.6 mm x 0.76 mm reliefs", source: "drawing (positions), STEP (reliefs)", confidence: high (positions), low (tap depth 5 mm)}
+  - {feature: "two M6 post taps, 6.6 mm deep: bottom (-y) and left side (-x), 6.0 mm behind the front", source: "drawing (bottom tap), STEP and family page (second tap on the adjacent side)", confidence: high}
+  - {feature: "USB 3.0 Micro-B port on +x with two cable retention screw taps 9.0 mm above and below", source: "drawing, STEP", confidence: high (position), medium (opening shape)}
+  - {feature: "hollow interior (1.5 mm walls, 7.1 mm front plate, 1.6 mm back plate) with the main board", source: "STEP (plates), assumed (walls)", confidence: low; volume only}
+  - {feature: "SM1A10Z adapter (own(adapter=True) only): 31.0 mm x 9.1 mm ring, internal C-mount 25.4 mm (major) 7 mm deep, SM1 external 3.1 mm", source: SM1A10Z drawing, confidence: high}
+
+datums:
+  c_mount_face: {origin: [0, 0, 0], normal: [0, 0, 1], note: "C-mount lens seat (front of the SM1A10Z); exists only with the adapter fitted; mates the lens's c_mount_face (normals opposed)"}
+  sensor_plane: {origin: [0, 0, -18.1], normal: [0, 0, 1], note: "image plane, drawing 9.0 mm behind the housing front (optically 17.526 mm behind the seat)"}
+  housing_front: {origin: [0, 0, -9.1], normal: [0, 0, 1], note: "SM1 internal thread face; the SM1A10Z shoulder and 30 mm cage plates seat here"}
+  back_face: {origin: [0, 0, -24.086], normal: [0, 0, -1]}
+  mount_holes: {origin: [0, -23.622, -15.1], normal: [0, -1, 0], points: [[0, -23.622, -15.1], [-21.844, 0, -15.1]], normals: [[0, -1, 0], [-1, 0, 0]], note: "M6 x 1.0, 6.6 mm deep; bottom and left side"}
+  mount_hole_bottom: {origin: [0, -23.622, -15.1], normal: [0, -1, 0]}
+  mount_hole_side: {origin: [-21.844, 0, -15.1], normal: [-1, 0, 0]}
+  cage_holes: {origin: [15, 15, -9.1], normal: [0, 0, 1], points: [[-15, -15, -9.1], [-15, 15, -9.1], [15, -15, -9.1], [15, 15, -9.1]], note: 4-40 UNC}
+  usb_connector: {origin: [21.844, 10.04, -18.024], normal: [1, 0, 0], note: "USB 3.0 Micro-B; the straight cable needs about 40 mm clear on +x (CABU32 right-angle cable on request)"}
+
+joints:
+  - "lens: SM1A10Z threaded fully into the SM1 internal thread (shoulder on housing_front), then the C-mount lens into the adapter until its shoulder meets c_mount_face"
+  - "post: M6 x 1.0 setscrew or stud into mount_hole_bottom (or mount_hole_side), 6.6 mm deep thread: limit engagement to about 6 mm"
+  - "cage: four ER rods (4-40) into cage_holes"
+
+fidelity:
+  compared_to: vendor STEP (in our frame) and the drawing
+  envelope: "own 43.688 x 47.244 x 14.986 mm = vendor 43.688 x 47.244 x 14.986 mm (0.000 %); bounding boxes coincide (max corner shift 0.000 mm); drawing 43.7 x 47.2 x 15.0"
+  volume: "own 19 921 mm3 vs vendor 18 491 mm3 (+7.7 %): the interior is hollowed with assumed 1.5 mm walls and a board; the vendor's internals (board cut-outs, sensor, window, screws) are not modeled"
+  mating_features: "housing front -9.100 = vendor; back -24.086 = vendor; M6 tap axes within 0.006 mm of the datum points; 4-40 tap axes within 0.002 mm; SM1 bore on the axis (0.000 mm); USB port center (y 10.044, z -18.023) vs datum (10.04, -18.024); vendor sensor package spans z -19.06 to -17.04, around the -18.1 image plane"
+  not_faithful: "SM1 thread modeled at its major diameter, without the helix; the front dome is a cone; the 4-40 tap depth (5 mm) and the interior walls are assumed; no label, status LED or back screws"
+  timing: "own() 0.4 s; vendor() 6.1 s (cached per process)"
+
+notes:
+  - "BOM gap: the camera has no C-mount; the C-mount telecentric lens (M09) needs the Thorlabs SM1A10Z adapter (9.1 mm spacer, $28.19, 'Today' on the family page 2026-12-10). The SM1A10 (4.1 mm) is the CS-mount version and would leave the lens 5 mm out of focus."
+  - "The c_mount_face datum assumes the SM1A10Z; build own(adapter=True) to see it, or add the adapter as its own library part (Thorlabs STEP itn004669-e0w.step)."
+
+render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: 'Thorlabs CAD; no redistribution license (the drawings say reproduction is prohibited): cached, not committed'
+  files:
+  - file: itn004443-e0w.step
+    url: https://media.thorlabs.com/globalassets/items/c/cs/cs1/cs165mu_m/itn004443-e0w.step
+    sha256: b5f91dfa83933679da7b81482a06e11b7488f8944a0dae5096c02de9cd6ee8b7
+  frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)

@@ -1,0 +1,48 @@
+vendor: Omega Engineering (DwyerOmega)
+vendor_slug: omega
+part_number: KMQIN-062U-24
+description: "Type K thermocouple probe, 0.062 in. Inconel 600 sheath, 24 in. long, ungrounded junction, miniature male connector molded to the probe (mating connector SMPW-K-F, cable clamp PCLM-SMP)"
+link: https://www.dwyeromega.com/en-us/thermocouple-probes-with-molded-miniature-connectors/JMQSS/p/KMQIN-062U-24
+bom: [design/mechanical/bom.csv M26 (in-situ specimen thermocouple)]
+price_usd: "80.24 each, made to order, lead time 4 weeks (product page, read 2026-12-10 through the lab network)"
+units: mm
+frame: "sheath along +z from the junction (z = 0) to the molded connector at z = 609.6; own(path) bends the sheath along a polyline route in the caller's frame and puts the connector on the last segment"
+
+cad_source:
+  vendor_step: none (no CAD on the product page, checked 2026-12-10)
+  drawing: none (the JMQSS data sheet has photos and the order table, no dimensions)
+  datasheet:
+    url: https://assets.dwyeromega.com/0/datasheets/2017_JMQSS_EN_Datasheet.pdf
+    sha256: 09a2cc327c066fc25a1c856c15425a0d99f6bff74a16ad32f795284bb0b44fff
+    fetched: 2026-12-10
+    terms: "Omega copyright; not committed, cited by URL"
+  own_model: "build.py own(path): sheath exact from the product specs (2); connector a generic miniature thermocouple connector envelope (low)"
+
+dimensions:
+  - {name: sheath diameter, value_mm: 1.575, source: "product page (0.062 in.)", confidence: high}
+  - {name: sheath length, value_mm: 609.6, source: "product page (24 in.)", confidence: high}
+  - {name: molded transition, value_mm: "6 dia to 8 x 12 long", source: assumed, confidence: low}
+  - {name: connector body, value_mm: "19 x 8 x 25", source: "assumed: generic miniature (SMP) connector; Omega gives no drawing", confidence: low}
+  - {name: flat pins, value_mm: "3.2 x 0.8 x 8, 7.94 apart", source: "assumed: miniature connector practice", confidence: low}
+  - {name: minimum bend radius used, value_mm: 4.8, source: "agent-applied: 3 x the sheath diameter", confidence: medium}
+
+features:
+  - {feature: Inconel 600 sheath with ungrounded junction, source: product page, confidence: high}
+  - {feature: molded miniature male connector, source: "data sheet note (0.040 in. and larger: molded) and photo", confidence: "high (exists), low (size)"}
+
+datums:
+  junction: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  sheath_end: {origin: [0, 0, 609.6], normal: [0, 0, 1]}
+  pins: {origin: [0, 0, 654.6], normal: [0, 0, 1], note: "mates an Omega SMPW-K-F miniature female (not modeled)"}
+
+joints:
+  - "the sheath passes the spider through a 1.8 mm hole and runs along the reference sheath; tied with 0.25 mm Nichrome wire (not modeled)"
+  - "connector inside the KF50 tee; its mating SMPW-K-F is wired to the 9D feedthrough's pins through the 100330 ribbon (the mating connector and the splice are not modeled)"
+
+fidelity:
+  compared_to: "product specifications (sheath diameter and length exact); connector not compared (no drawing or photo dimensions)"
+  not_faithful: "connector size: replace with Omega's drawing or a measured part"
+
+vendor_cad:
+  terms: no vendor CAD offered
+  files: []

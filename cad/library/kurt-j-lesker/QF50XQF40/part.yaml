@@ -35,3 +35,7 @@ fidelity:
   not_faithful: "details Lesker does not publish without a login (cast clamp outline, weld beads, O-ring section) are drawn from photos or the standard, low confidence; none of them sets a fit in the model"
 
 render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  files: []

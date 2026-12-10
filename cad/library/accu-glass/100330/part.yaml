@@ -1,0 +1,50 @@
+vendor: Accu-Glass Products
+vendor_slug: accu-glass
+part_number: "100330"
+model: KAP-R9-19SC
+description: "Connector to cable, 9 way female: PEEK 9D female connector with contact sockets on a 9-wire Kapton-insulated 28 AWG ribbon with PEEK braid, 19 in. long; 2 x 4-40 vented socket head screws"
+link: https://www.accuglassproducts.com/subminiature-d/uhv-ribbon-cables/connector-cable-9-way-female
+bom: [design/mechanical/bom.csv M23b (vacuum-side cable from the 9D-K40 to the load cell and thermocouple)]
+price_usd: "283.00 for the 19 in. length (9D-K40 product page, related products, read 2026-12-09)"
+units: mm
+frame: "axis z; z = 0 the connector's mating face; body and ribbon toward -z; the D's long axis along x"
+
+cad_source:
+  vendor_step: none (the product page offers only the outline drawing)
+  drawing:
+    url: https://api.swarm.accuglassproducts.com/sites/default/files/download/outline/2024-10/100330_3.pdf
+    title: "KAP-R9-19SC / PEEK 9D FEMALE, KAPTON RIBBON 19 in. LG, no. 100330, rev A, 2/3/2010"
+    sha256: 32bd8143c4c9cb2d89dc5a1d138501117947849c2734b175d62d52f877df7e79
+    fetched: 2026-12-10
+    terms: "UNCONTROLLED WEB DRAWING, proprietary; not committed, cited by URL"
+  own_model: "build.py own(ribbon): reconstruction from the drawing (2)"
+
+dimensions:
+  - {name: connector body height and width, value_mm: "32.0 x 12.2", source: "drawing (1.26, .48)", confidence: high}
+  - {name: screw pitch, value_mm: 24.89, source: "drawing (.980)", confidence: high}
+  - {name: shell protrusion past the screw heads, value_mm: 5.59, source: "drawing (.22)", confidence: high}
+  - {name: screw heads to the body's back, value_mm: 12.7, source: "drawing (.50)", confidence: high}
+  - {name: ribbon length, value_mm: 482.6, source: "drawing (19.0)", confidence: high}
+  - {name: shell outline, value_mm: "16.9 / 14.4 x 8.4", source: "DE-9 practice, scaled from the drawing", confidence: medium}
+  - {name: ribbon width, value_mm: 11.4, source: "9 wires at 0.05 in., scaled", confidence: medium}
+
+features:
+  - {feature: PEEK body and D shell, source: drawing, confidence: high}
+  - {feature: 2 x 4-40 vented SHCS, source: drawing, confidence: high}
+  - {feature: Kapton ribbon with PEEK braid (drawn flat), source: drawing, confidence: medium}
+
+datums:
+  mating_face: {origin: [0, 0, 0], normal: [0, 0, 1]}
+  screws: {origin: [0, 0, -5.59], normal: [0, 0, 1], points: "x = +-12.45", note: "4-40, 3/32 in. hex key from the back"}
+  ribbon_exit: {origin: [0, 0, -18.11], normal: [0, 0, -1]}
+
+joints:
+  - "plugs onto the 9D-K40 (100201) vacuum-side pins; 2 x 4-40 vented screws into the feedthrough's insert"
+  - "ribbon wires spliced (crimp, PEEK-insulated butt splices) to the GSO-100 cable and the thermocouple's mating connector inside the KF50 tee"
+
+fidelity:
+  compared_to: "outline drawing only (no STEP): drawn dimensions reproduced exactly; render compared with the drawing's isometric"
+
+vendor_cad:
+  terms: none (the product page offers only the outline drawing)
+  files: []

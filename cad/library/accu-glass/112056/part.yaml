@@ -1,0 +1,82 @@
+vendor: Accu-Glass Products
+vendor_slug: accu-glass
+part_number: "112056"
+model: PHTL-K40-1
+description: "Manual push-pull linear motion feedthrough, 1 in. travel, welded-bellows sealed, 1/4 in. shaft, ISO NW40 KF flange; ball knob on the air side"
+link: https://www.accuglassproducts.com/motion-feedthroughs/push-pull-feedthroughs/phtl-k40-1
+bom: [design/mechanical/bom.csv M20 (in-situ probe bellows feedthrough)]
+price_usd: "906.00 (product page, read 2026-12-09)"
+units: mm
+frame: "axis z; z = 0 the KF40 seal face; +z the vacuum side (the 1/4 in. shaft), -z the air side (body and ball knob). own(stroke), 0..25.4: stroke 0 is the shaft fully withdrawn (shaft end 3.60 in. = 91.44 mm past the seal face), 25.4 fully pushed in (4.60 in.); the knob moves with the shaft"
+
+cad_source:
+  vendor_step:
+    url: https://api.swarm.accuglassproducts.com/sites/default/files/download/step/112056.zip
+    file: cad/vendor-cache/accu-glass/112056/112056.zip
+    sha256: d03339cb5c1bb6b04d198d1d593be2fbdef2484c65e02536139043be33ebf43f
+    contents: "112056.stp, sha256 8d75cb2a3227bf922541ee39217d0d908f12e63b0cda9be2ce67658888471413, one solid, drawn at about 4.84 mm of stroke (shaft end 96.28 mm past the seal face)"
+    fetched: 2026-12-10
+    terms: "the maker's drawing says reproduction without written permission is prohibited; cache only (gitignored), never committed"
+    transform: "none: the STEP is already in this frame"
+  drawing:
+    url: https://api.swarm.accuglassproducts.com/sites/default/files/download/outline/112056_1.pdf
+    title: "PHTL-K40-1, no. 112056, rev A, 2/19/2019"
+    sha256: 8112715eca3c7b2de68575c0c33d10c76b2582726064c172067c62daa2056b71
+    fetched: 2026-12-10
+    terms: "UNCONTROLLED WEB DRAWING, proprietary; not committed, cited by URL"
+  own_model: "build.py own(stroke): reconstruction from the drawing (2); the neck diameter and the flange profile measured on the maker's STEP (1)"
+
+dimensions:
+  - {name: flange OD (ISO NW40 KF), value_mm: 54.86, source: "STEP (2.16 in. on the 9D-K40 drawing of the same flange)", confidence: high}
+  - {name: shaft diameter, value_mm: 6.35, source: "drawing Detail A (.250)", confidence: high}
+  - {name: shaft end past the seal face, value_mm: "91.44 to 116.84", source: "drawing (3.60 ~ 4.60)", confidence: high}
+  - {name: travel, value_mm: 25.4, source: "drawing note 1 (1 in.)", confidence: high}
+  - {name: shaft flat, value_mm: "19.05 long, 5.33 to the flat", source: "drawing (.75, .21)", confidence: high}
+  - {name: "2 x #6-32 UNC cross holes", value_mm: "4.57 and 14.22 from the shaft end", source: "drawing (.18, .380 pitch)", confidence: high}
+  - {name: body diameter and length to the flange, value_mm: "40.13, 130.56", source: "drawing (1.58, 5.14)", confidence: high}
+  - {name: ball knob diameter and reach past the body, value_mm: "31.75, 91.95 to 66.55", source: "drawing (1.25, 3.62 ~ 2.62)", confidence: high}
+  - {name: neck diameter, value_mm: 19.05, source: STEP, confidence: high}
+  - {name: neck length, value_mm: 22.35, source: scaled from the drawing, confidence: medium}
+  - {name: knob-end cap, value_mm: "41.91 x 9.65", source: scaled from the drawing, confidence: medium}
+  - {name: knob stem diameter, value_mm: 12.7, source: scaled from the drawing, confidence: medium}
+  - {name: bellows effective diameter (for the pressure load), value_mm: 37.0, source: "upper bound: the body bore; not on the drawing", confidence: low}
+
+features:
+  - {feature: KF40 flange with 15 degree clamping taper, source: STEP profile, confidence: high}
+  - {feature: "shaft with flat and 2 x #6-32 cross holes", source: drawing, confidence: high}
+  - {feature: body, end cap, stem and ball knob, source: drawing, confidence: high}
+  - {feature: travel lock screw and scale window, source: "photo on the product page (cosmetic)", confidence: low}
+  - {feature: internal welded bellows, source: not modeled (internal), confidence: n/a}
+
+datums:   # at stroke 0; datums(stroke) gives them at any stroke
+  seal_face: {origin: [0, 0, 0], normal: [0, 0, 1], note: "mates a KF40 centering ring (QF40-150-SRV) and clamp (QF40-150-C)"}
+  shaft_end: {origin: [0, 0, 91.44], normal: [0, 0, 1]}
+  shaft_flat: {origin: [0, 2.16, 81.92], normal: [0, 1, 0], note: the load cell adapter seats on the flat}
+  shaft_hole_1: {origin: [0, 0, 86.87], normal: [0, 1, 0], note: "#6-32 UNC through"}
+  shaft_hole_2: {origin: [0, 0, 77.22], normal: [0, 1, 0], note: "#6-32 UNC through"}
+  body_back: {origin: [0, 0, -130.56], normal: [0, 0, -1]}
+  knob_end: {origin: [0, 0, -222.51], normal: [0, 0, -1], note: "the push actuator acts here (or on a pad that replaces the knob)"}
+
+joints:
+  - "vacuum flange: KF40 centering ring with Viton O-ring (Kurt J. Lesker QF40-150-SRV) and hinged clamp (QF40-150-C) to a QF50XQF40 reducer"
+  - "shaft to the load cell adapter: 2 x #6-32 UNC socket head screws through the shaft's cross holes into the adapter (McMaster 92196A146 or similar; see design/mechanical/bom.csv)"
+  - "knob end: the ball knob unscrews; a push pad threads on in its place for the DRV225 actuator (assumption: the knob's thread is not on the drawing)"
+
+fidelity:
+  compared_to: "maker's STEP, same frame, own at stroke 4.84 (the STEP's)"
+  envelope_own_mm: [54.86, 54.86, 313.94]
+  envelope_vendor_mm: [54.86, 54.86, 313.70]
+  envelope_pct_diff: [0.00, 0.00, 0.08]
+  volume_own_mm3: 171859
+  volume_vendor_mm3: 154422
+  volume_ratio_own_over_vendor: 1.113
+  note: "own body is solid (the maker's has the bellows cavity), hence the larger volume"
+
+vendor_cad:
+  terms: the maker's drawing says reproduction without written permission is prohibited; cache only (gitignored), never committed
+  files:
+  - file: 112056.stp
+    url: https://api.swarm.accuglassproducts.com/sites/default/files/download/step/112056.zip
+    sha256: 8d75cb2a3227bf922541ee39217d0d908f12e63b0cda9be2ce67658888471413
+    member: 112056.stp
+  frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)

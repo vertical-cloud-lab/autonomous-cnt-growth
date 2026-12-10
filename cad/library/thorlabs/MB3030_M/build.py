@@ -49,8 +49,16 @@ def vendor():
     return cq.Workplane("XY").newObject([raw.rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 90).translate(cq.Vector(0, 0, -T))])
 
 
-def build(prefer: str = "vendor", **kw):
-    return (vendor() if prefer == "vendor" else None) or own(**kw)
+def build(source: str = "auto", **kw):
+    """(workplane, source used), the cad/library/libcad.py convention: the maker's CAD from the cache
+    for "auto" or "vendor" when it is there, otherwise own(), the reconstruction ("drawing")."""
+    if source in ("auto", "vendor"):
+        v = vendor()
+        if v is not None:
+            return v, "vendor"
+        if source == "vendor":
+            raise FileNotFoundError("vendor CAD not cached: run cad/library/fetch_vendor_cad.py")
+    return own(**kw), "drawing"
 
 
 DATUMS = {

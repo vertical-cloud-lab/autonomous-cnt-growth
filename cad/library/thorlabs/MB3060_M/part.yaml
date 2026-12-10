@@ -1,0 +1,61 @@
+vendor: Thorlabs
+vendor_slug: thorlabs
+part_number: MB3060/M
+description: "Aluminum breadboard, 300 mm x 600 mm x 12.7 mm, M6 x 1.0 taps on 25 mm centers"
+link: https://www.thorlabs.com/thorproduct.cfm?partnumber=MB3060/M
+bom: [design/mechanical/bom.csv M11 (at-line base: the optical axis with the camera, lens, backlight and collimator is about 490 mm long, more than the 300 mm MB3030/M)]
+price_usd: "323.76 (item page, read 2026-12-10; out of stock locally, a 3 to 4 week transfer from another warehouse)"
+units: mm
+frame: "z up, origin at the center of the top face (bottom z = -12.7); x along the 600 mm length, y along the 300 mm width; tap (i, j) at x = -287.5 + 25 i, y = -137.5 + 25 j"
+
+cad_source:
+  vendor_step:
+    url: https://media.thorlabs.com/globalassets/items/m/mb/mb3/mb3060_m/6281-e0w.step
+    file: cad/vendor-cache/thorlabs/MB3060_M/6281-e0w.step
+    sha256: 1bb3891b3e177c6c3368794d328575c42da6f271f34842817831a7d9bb500fc3
+    fetched: 2026-12-10
+    terms: "Thorlabs grants no redistribution; cache only (gitignored), never committed"
+    transform: "build.py vendor() lays the plate flat (thickness along z), top face at z = 0, centered"
+  drawing:
+    url: https://media.thorlabs.com/globalassets/items/m/mb/mb3/mb3060_m/6281-e0w.pdf
+    title: "MB3060/M, 5.86 kg, copyright 2018 Thorlabs"
+    sha256: c1a5e286860c5b1704cf8e7fcb1a8114f5319470456212201e97a556cd31c3ae
+    fetched: 2026-12-10
+    terms: "FOR INFORMATION ONLY, NOT FOR MANUFACTURING PURPOSES; not committed, cited by URL"
+  own_model: "build.py own(): reconstruction from the drawing (2); hole diameters and counterbore depth from the MB3030/M STEP (same family)"
+
+dimensions:
+  - {name: length x width x thickness, value_mm: "600.0 x 300.0 x 12.7", source: drawing, confidence: high}
+  - {name: tap grid, value_mm: "25.0 pitch, first 12.5 from each edge, 24 x 12 = 288", source: drawing, confidence: high}
+  - {name: counterbored holes, value_mm: "(+-275, +-125) and (0, 0)", source: "drawing (550.0, 275.0, 250.0, 125.0, 5 places) and STEP (center hole)", confidence: high}
+  - {name: corner radius, value_mm: 3.0, source: drawing, confidence: high}
+  - {name: "tap drill, counterbore 11.0 x 6.2, clearance 6.6", value_mm: "5.0 / 11.0 / 6.6", source: "MB3030/M STEP (same family)", confidence: medium}
+
+features:
+  - {feature: plate with 288 M6 taps (drawn as 5.0 mm holes), source: drawing, confidence: high}
+  - {feature: 5 counterbored M6 clearance holes, source: "drawing and STEP (checked at all five positions)", confidence: high}
+
+datums:
+  top_face: {origin: [0, 0, 0], normal: [0, 0, 1]}
+  bottom_face: {origin: [0, 0, -12.7], normal: [0, 0, -1]}
+  hole_grid: {origin: [-287.5, -137.5, 0], normal: [0, 0, 1], note: "pitch 25, count (24, 12), M6 x 1.0 through"}
+  counterbores: {origin: [0, 0, 0], normal: [0, 0, 1], points: "(+-275, +-125), (0, 0)", note: M6 socket head cap screws}
+
+joints:
+  - "on 4 x AV4/M Sorbothane feet (M6 studs into the bottom of the taps at (+-262.5, +-112.5))"
+  - "everything on top: M6 socket head cap screws into the taps (Thorlabs SH6MS* packs)"
+
+fidelity:
+  compared_to: "maker's STEP, same frame"
+  envelope_own_mm: [600.0, 300.0, 12.7]
+  envelope_vendor_mm: [600.0, 300.0, 12.7]
+  envelope_pct_diff: [0.0, 0.0, 0.0]
+  volume_own_mm3: 2210027
+  volume_vendor_mm3: 2204723
+  volume_ratio_own_over_vendor: 1.002
+
+vendor_cad:
+  terms: "Thorlabs grants no redistribution; cache only (gitignored), never committed"
+  files:
+  - {file: 6281-e0w.step, url: "https://media.thorlabs.com/globalassets/items/m/mb/mb3/mb3060_m/6281-e0w.step", sha256: 1bb3891b3e177c6c3368794d328575c42da6f271f34842817831a7d9bb500fc3}
+  frame: "build.py vendor() moves the file into the part frame"

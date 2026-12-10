@@ -20,11 +20,11 @@ import library as L  # noqa: E402
 
 MECH = [
     "transducer-techniques/GSO-100", "transducer-techniques/GSO-1K",
-    "accu-glass/112056", "accu-glass/100201",
+    "accu-glass/112056", "accu-glass/100201", "accu-glass/100791", "accu-glass/100330", "accu-glass/101040",
     "kurt-j-lesker/QF40-150-C", "kurt-j-lesker/QF40-150-SRV", "kurt-j-lesker/QF50-200-T",
     "kurt-j-lesker/QF50-200-C", "kurt-j-lesker/QF50-200-SRV", "kurt-j-lesker/QF50XQF40",
     "omega/KMQIN-062U-24",
-    "thorlabs/MTS25_M-Z8", "thorlabs/DRV225", "thorlabs/PAS005", "thorlabs/KB25_M", "thorlabs/MB3030_M",
+    "thorlabs/MTS25_M-Z8", "thorlabs/DRV225", "thorlabs/PAS005", "thorlabs/KB25_M", "thorlabs/MB3030_M", "thorlabs/MB3060_M",
     "thorlabs/AV4_M", "thorlabs/CS165MU_M", "thorlabs/M530L4", "thorlabs/SM2F32-A",
     "edmund-optics/63-729", "panasonic/HL-G103-S-J",
 ]

@@ -56,3 +56,11 @@ fidelity:
   valid: true
 
 render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: Thorlabs grants no redistribution; cache only (gitignored), never committed
+  files:
+  - file: etn017397-e0w.step
+    url: https://media.thorlabs.com/globalassets/items/a/av/av4/av4_m/etn017397-e0w.step
+    sha256: 44b058413998df27d981038c633b10cac8b5583beaaabe5e23544ee0d46ce407
+  frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)

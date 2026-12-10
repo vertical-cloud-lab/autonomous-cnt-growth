@@ -1,0 +1,105 @@
+vendor: Panasonic Industry (sold as Panasonic Industrial Automation Sales)
+vendor_slug: panasonic
+part_number: HL-G103-S-J
+description: "HL-G1 compact laser displacement sensor, high-function type (RS-422/485), diffuse reflection, measurement center 30 mm, measuring range +/-4 mm, resolution 0.5 um, red 655 nm Class 2 laser, IP67, 0.5 m cable with connector"
+link: https://www.digikey.com/en/products/detail/panasonic-industrial-automation-sales/HL-G103-S-J/3899284
+maker_page: https://industry.panasonic.eu/products/automation-devices-solutions/sensors-factory-automation/measurement-sensors/hl-g1-measurement-sensor
+bom: [design/mechanical/bom.csv M05 (at-line displacement sensor; DigiKey 1110-1751-ND)]
+price_usd: 1314.40 (DigiKey, read 2026-12-09)
+units: mm
+frame: "z along the laser beam, the beam leaving toward -z (down onto the target); origin at the beam exit, the center of the emitter window on the measuring face; body above, z = 0 to 57; y along the 60 mm side (receiver window on -y, operator panel on the +y face); x across the 20.4 mm width (mounting holes through along x)"
+
+performance:   # data sheet ds_hlg1_en.pdf (No. CE-HLG1A-4, Dec. 2013), specifications table, HL-G103-S-J column
+  measurement_center_mm: 30
+  measuring_range_mm: "+/-4 (26 to 34 mm from the measuring face); not +/-5: the BOM's 8 mm span is right"
+  resolution_um: 0.5
+  linearity: "+/-0.1 % F.S."
+  temperature_characteristic: "+/-0.08 % F.S./degC"
+  beam_diameter_mm: "0.1 x 0.1 at the measurement center (1/e2)"
+  light_source: "red semiconductor laser 655 nm, Class 2 (IEC/JIS/FDA), 1 mW max"
+  sampling: "200 us, 500 us, 1 ms, 2 ms"
+  interface: "RS-422 or RS-485 (9 600 to 921 600 bps), analog 0-10 V or 4-20 mA, three NPN/PNP outputs"
+  supply: "24 V DC +/-10 %, 100 mA max"
+  protection: IP67
+  ambient: "-10 to +45 degC, no condensation"
+  cable: "0.5 m, 14-core, with connector; the high-function type needs an HL-G1CCJ2/5/10/20 extension cable (2-20 m, sold separately)"
+  weight_g: "70 without cable, 110 with"
+  mounting: "two 4.5 mm holes lined with metal sleeves, tighten to 0.8 N m max"
+
+cad_source:
+  vendor_step:
+    url: "https://industry.panasonic.eu/storage/custom-upload/Factory%20%26%20Automation/Sensors%20for%20Factory%20Automation/CAD/gr_hlg1_sj_3d.zip (inner hl-g103-s-j_st.zip -> hl-g103-s-j.STEP)"
+    file: cad/vendor-cache/panasonic/HL-G103-S-J/hl-g103-s-j.STEP
+    sha256: b308260f7d84a20539723cc0ff992a0398794a25112e8393eea89d705f33955d
+    zip_sha256: 924329bfe40e28204f0fbf7af106c8015a0e8e52a678a5115967b9dce1ce0b87
+    fetched: 2026-12-10
+    terms: "Panasonic Industry CAD data ('CAD data for dimensional diagrams can be downloaded from our website', data sheet); no redistribution license found: cached, not committed"
+    load_time_s: 0.05
+  drawing:
+    url: "https://industry.panasonic.eu/storage/custom-upload/Factory%20%26%20Automation/Sensors%20for%20Factory%20Automation/CAD/gr_hlg1_sj_2d.zip (inner hl-g103-s-j.zip -> hl-g103-s-j.dxf)"
+    title: "HL-G103-S-J 2D data (DXF, three views, geometry only, no dimensions)"
+    sha256: d9f0376ec1ee188b931ebafc366d24cdbb0d7c6ea1352e3902d37c54e3c43393
+    zip_sha256: 61e0fcccaa363d7684b855cba425d2eb67cde818a0ae30496fb4cbd385254905
+    fetched: 2026-12-10
+    terms: "Panasonic CAD data; not committed, cited by URL"
+  data_sheet:
+    url: https://industry.panasonic.eu/storage/download-files/import/ds_hlg1_en.pdf
+    sha256: 9e3e4e14c234765cf634dc02445f9cca12fc2bad198e66c2fe6ad187814ebb58
+    note: "'All Rights Reserved'; it dimensions only other HL-G1 heads and refers to the CAD data for the HL-G103; body 20.4 x 60 x 57 mm and the 2 x 4.5 mm holes on 51.4 x 49.4 mm agree with the STEP"
+  own_model: build.py own(), reconstruction from the vendor STEP (1), the 2D data and the data sheet (2)
+
+dimensions:
+  - {name: width (x), value_mm: 20.4, source: "data sheet 20.4; STEP", confidence: high}
+  - {name: length (y), value_mm: 60.0, source: "data sheet 60; STEP y -47.5 to 12.5", confidence: high}
+  - {name: height along the beam (z), value_mm: 57.0, source: "data sheet 57; STEP", confidence: high}
+  - {name: beam exit from the +y end, value_mm: 12.5, source: STEP, confidence: high}
+  - {name: mounting holes, value_mm: 4.5, source: "data sheet 2 x 4.5; STEP (y, z) = (8.2, 53.2) and (-43.2, 3.8)", confidence: high}
+  - {name: hole spacing (y, z), value_mm: [51.4, 49.4], source: "STEP; data sheet (same body, HL-G125)", confidence: high}
+  - {name: emitter window, value_mm: [8.0, 5.0], source: STEP (oval at the origin), confidence: high}
+  - {name: receiver window, value_mm: [11.8, 27.0], source: "STEP (x +/-5.9, y -34.4 to -7.4)", confidence: high}
+  - {name: cable corner chamfer, value_mm: 65.097, source: "STEP plane -0.726 y + 0.688 z = 65.097", confidence: high}
+  - {name: cable and connector, value_mm: [6.85, 12.5], source: "data sheet (cable 6.85, connector 12.5); STEP (shortened to 93 mm)", confidence: high}
+
+features:
+  - {feature: "PBT body with the chamfered cable corner", source: STEP, confidence: high}
+  - {feature: "two 4.5 mm through holes along x (metal sleeves)", source: "STEP, data sheet", confidence: high}
+  - {feature: "emitter (oval) and receiver windows on the measuring face, recessed 0.1 mm", source: STEP, confidence: high}
+  - {feature: "operator panel on +y: display recessed 0.1 mm, keys 0.1 mm proud", source: STEP, confidence: high}
+  - {feature: "boot, cable stub and connector (taper, body, nut, end) on the corner, as the vendor STEP shows them (the real cable is 0.5 m)", source: STEP, confidence: high (as drawn)}
+
+datums:
+  beam_exit: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  measuring_center: {origin: [0, 0, -30], normal: [0, 0, -1]}
+  range_near: {origin: [0, 0, -26], normal: [0, 0, -1]}
+  range_far: {origin: [0, 0, -34], normal: [0, 0, -1]}
+  receiver_window: {origin: [0, -20.9, 0], normal: [0, 0, -1], note: "the return light comes back from the spot to this window (about 12 to 53 degrees off the beam over the range): keep the y < 0 side between the window and the target clear"}
+  mount_holes: {origin: [10.2, 8.2, 53.2], normal: [1, 0, 0], points: [[10.2, 8.2, 53.2], [10.2, -43.2, 3.8]], note: "4.5 mm through along x, 20.4 mm long; M4 screws, 0.8 N m max"}
+  mount_face_pos_x: {origin: [10.2, 0, 28.5], normal: [1, 0, 0]}
+  mount_face_neg_x: {origin: [-10.2, 0, 28.5], normal: [-1, 0, 0]}
+  cable_or_connector: {origin: [0, -43.763, 52.82], normal: [0, -0.726, 0.688], note: "boot face on the chamfer; connector end at [0, -111.28, 116.80] in the STEP's shortened cable"}
+
+joints:
+  - "bracket: two M4 screws through mount_holes into a bracket face mated to mount_face_pos_x or mount_face_neg_x, 0.8 N m max"
+  - "target: a diffuse (matte) surface at measuring_center, 26 to 34 mm below the beam exit, normal to the beam"
+  - "cable: the 0.5 m lead ends in a connector; route an HL-G1CCJ extension (not in the BOM yet) from the corner, about 45 degrees up and back"
+
+fidelity:
+  compared_to: vendor STEP (in our frame) and the data sheet
+  envelope: "own 20.400 x 127.148 x 120.251 mm vs vendor 20.400 x 127.140 x 120.232 mm (max +0.016 %, from the connector taper); max corner shift 0.019 mm; body 20.4 x 60 x 57 = data sheet"
+  volume: "own 74 489 mm3 vs vendor 74 364 mm3 (+0.17 %)"
+  mating_features: "beam exit at the vendor origin (emitter slot centers x = +/-1.5, the oval centered); measuring face z = 0.000 = vendor; both mounting-hole datum points on the vendor hole axes (0.000 mm)"
+  not_faithful: "the indicator LEDs and the 0.1 mm boot details are omitted; the cable is the vendor's shortened stub, not the real 0.5 m lead"
+  timing: "own() 0.15 s; vendor() 0.05 s"
+
+render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: 'Panasonic Industry CAD data (''CAD data for dimensional diagrams can be downloaded from our website'', data sheet); no redistribution license found: cached, not committed'
+  files: []
+  manual_fetch:
+    url: https://industry.panasonic.eu/storage/custom-upload/Factory%20%26%20Automation/Sensors%20for%20Factory%20Automation/CAD/gr_hlg1_sj_3d.zip
+    inside: gr_hlg1_sj_3d.zip -> hl-g103-s-j_st.zip -> hl-g103-s-j.STEP
+    file: hl-g103-s-j.STEP
+    sha256: b308260f7d84a20539723cc0ff992a0398794a25112e8393eea89d705f33955d
+    note: 'a zip inside a zip, which fetch_vendor_cad.py does not unpack: download, unzip twice, put the STEP in cad/vendor-cache/panasonic/HL-G103-S-J/'
+  frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)

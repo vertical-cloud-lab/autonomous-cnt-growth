@@ -1,0 +1,75 @@
+vendor: Thorlabs
+vendor_slug: thorlabs
+part_number: M530L4
+description: 530 nm mounted LED, 370 mW (min), 1000 mA, on a finned 30.5 mm heat sink with an SM1 internal thread in front and a side cable feedthrough
+link: https://www.thorlabs.com/thorproduct.cfm?partnumber=M530L4
+bom: [design/mechanical/bom.csv M10 (at-line backlight)]
+price_usd: 348.27 (product page, read 2026-12-09)
+units: mm
+frame: "z along the emission axis, toward the scene; origin on the axis at the housing's front face (the SM1-threaded face); the LED core, board and emitter stand proud of it in +z (to z = 10.31); heat sink back to z = -50; y toward the cable feedthrough"
+
+cad_source:
+  vendor_step:
+    url: https://media.thorlabs.com/globalassets/items/m/m5/m53/m530l4/mtn010931-e0w.step
+    file: cad/vendor-cache/thorlabs/M530L4/mtn010931-e0w.step
+    sha256: c184d31674941ae714751916c3fb8ea8efbe1b1c62485f488c215c3abb6fc43c
+    fetched: 2026-12-09
+    terms: "Thorlabs CAD; no redistribution license (the drawings say reproduction is prohibited): cached, not committed"
+    load_time_s: 0.5
+  drawing:
+    url: https://media.thorlabs.com/globalassets/items/m/m5/m53/m530l4/mtn010931-e0w.pdf
+    title: "530nm MOUNTED LED, item M530L4, rev A (2018-11-13), section A-A"
+    sha256: a888c8a4684c3373dc3f491a4e0a9362ea8c81121a2ccd9d1ab6b75c732bd6f1
+    fetched: 2026-12-10
+    terms: "copyright Thorlabs, for information only; not committed, cited by URL"
+  own_model: build.py own(), reconstruction from the drawing (1) and the vendor STEP (2)
+
+dimensions:
+  - {name: housing and fin diameter, value_mm: 30.5, inch: 1.20, source: drawing, confidence: high}
+  - {name: housing face to back of heat sink, value_mm: 50.0, inch: 1.97, source: drawing, confidence: high}
+  - {name: overall length (emitter tip to back), value_mm: 60.3, inch: 2.37, source: "drawing (STEP 60.311)", confidence: high}
+  - {name: LED core, board and emitter proud of the housing face, value_mm: 10.3, inch: 0.41, source: "drawing (6.5 core + 3.8 board and emitter)", confidence: high}
+  - {name: SM1 internal thread depth, value_mm: 6.0, inch: 0.24, source: "drawing (STEP bore 8 mm, with a relief groove at 8-10 mm)", confidence: high}
+  - {name: core diameter inside the thread, value_mm: 22.0, source: STEP, confidence: high}
+  - {name: cable feedthrough from the back, value_mm: 35.0, inch: 1.38, source: drawing, confidence: high}
+  - {name: cable boot tip from the axis, value_mm: 34.925, source: STEP, confidence: high}
+  - {name: fins, value_mm: 0.9, source: "STEP: 12 fins, 0.9 mm (last 1.0 mm), 2.4 mm pitch, root diameter 13.5 mm", confidence: high}
+  - {name: emitting surface above the housing face, value_mm: 8.53, source: "STEP (top of the 3 x 3 mm LED base)", confidence: medium}
+
+features:
+  - {feature: "housing sleeve (21.1 mm) and twelve heat-sink fins with a 13.5 mm root", source: "drawing (envelope), STEP (fins)", confidence: high}
+  - {feature: "SM1 internal thread 6 mm deep, as an annular pocket around the 22 mm core (modeled at the major diameter)", source: "drawing, STEP", confidence: high}
+  - {feature: "core, LED board, 3 x 3 mm emitter with dome, two board screws, EEPROM", source: "STEP, drawing end view", confidence: high (core, board, emitter), medium (screws, EEPROM)}
+  - {feature: "tapered cable feedthrough boot on +y, 15 mm behind the housing face, with the cable hole", source: "drawing, STEP", confidence: high (position), medium (taper)}
+  - {feature: "no post-mounting tap: none on the drawing or in the STEP", source: "drawing, STEP", confidence: high}
+
+datums:
+  front_face: {origin: [0, 0, 0], normal: [0, 0, 1], note: "SM1 internal thread, 6 mm deep; the SM2F32-A led_side_face seats here"}
+  back_face: {origin: [0, 0, -50], normal: [0, 0, -1]}
+  sm1_thread: {origin: [0, 0, 0], normal: [0, 0, 1], note: "SM1 1.035-40 internal, 6 mm deep; male SM1 parts must have a bore over 22 mm to clear the core"}
+  emitter: {origin: [0, 0, 8.53], normal: [0, 0, 1], note: emitting surface, medium}
+  emitter_tip: {origin: [0, 0, 10.31], normal: [0, 0, 1]}
+  cable_exit: {origin: [0, 34.925, -15.0], normal: [0, 1, 0]}
+  post_mount: "none: the LED has no tapped mounting hole; hold it by the SM1 thread (SM1 lens tube, 30 mm cage plate, or the SM2F32-A) or clamp the 30.5 mm housing (a 1.2 in. ring clamp)"
+
+joints:
+  - "collimator: SM2F32-A SM1A2 thread (3.05 mm) into the 6 mm SM1 internal thread, flange face on front_face"
+  - "mounting: by the SM1 thread or a clamp on the 30.5 mm housing; keep the fins free (natural convection) and the boot clear on +y"
+
+fidelity:
+  compared_to: vendor STEP (in our frame) and the drawing
+  envelope: "own 30.500 x 50.175 x 60.310 mm vs vendor 30.500 x 50.175 x 60.311 mm (max -0.002 %); max corner shift 0.001 mm; drawing 30.5 x 60.3"
+  volume: "own 29 032 mm3 vs vendor 27 453 mm3 (+5.8 %): the core flat, the center screw bore and the cable path inside are not modeled"
+  mating_features: "front face 0.000 and back -50.000 = vendor housing solid; emitter 8.530 vs 8.531; tip 10.310 vs 10.311; boot tip y 34.925 and axis z -15.000 = vendor; SM1 bore on the axis (0.000 mm)"
+  not_faithful: "thread modeled at the major diameter, without the helix and the relief groove; vendor bore runs 8 mm before its relief, the drawing's 6 mm thread depth is used; the core's cable flat and the small SMD parts are omitted; the attached cable is not modeled"
+  timing: "own() 0.3 s; vendor() 0.5 s"
+
+render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: 'Thorlabs CAD; no redistribution license (the drawings say reproduction is prohibited): cached, not committed'
+  files:
+  - file: mtn010931-e0w.step
+    url: https://media.thorlabs.com/globalassets/items/m/m5/m53/m530l4/mtn010931-e0w.step
+    sha256: c184d31674941ae714751916c3fb8ea8efbe1b1c62485f488c215c3abb6fc43c
+  frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)

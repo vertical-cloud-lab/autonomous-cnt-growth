@@ -58,3 +58,7 @@ fidelity:
   not_faithful: "the flexure's internal slot shape and the counterbore are from the photo, not dimensioned; they carry no load path in the model"
 
 render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: none published (product, support and download pages checked 2026-12-10)
+  files: []
