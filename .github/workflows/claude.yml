@@ -98,6 +98,23 @@ jobs:
           fetch-depth: 0        # all history, all branches
           filter: blob:none     # ...without historical blobs (i.e., low total size)
 
+      # Vendor CAD cache: the private repo vertical-cloud-lab/cnt-vendor-cad,
+      # cloned read-only (deploy key) into the gitignored cad/vendor-cache/.
+      # Most makers' terms forbid redistribution: never commit, upload or
+      # publish these files (CLAUDE.md, "Vendor CAD"). The key exists only in
+      # this step and its file is deleted before the session starts.
+      - name: Fetch the vendor CAD cache
+        continue-on-error: true
+        env:
+          VENDOR_CAD_DEPLOY_KEY: ${{ secrets.VENDOR_CAD_DEPLOY_KEY }}
+        run: |
+          if [ -z "$VENDOR_CAD_DEPLOY_KEY" ]; then echo "no deploy key; skipping"; exit 0; fi
+          k=$(mktemp); printf '%s\n' "$VENDOR_CAD_DEPLOY_KEY" > "$k"; chmod 600 "$k"
+          GIT_SSH_COMMAND="ssh -i $k -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+            git clone --depth 1 -q git@github.com:vertical-cloud-lab/cnt-vendor-cad.git cad/vendor-cache || true
+          rm -f "$k"
+          echo "vendor CAD files: $(find cad/vendor-cache -type f -not -path '*/.git/*' 2>/dev/null | wc -l)"
+
       # Join the lab tailnet as an ephemeral node (removed at job end) carrying
       # tag:rpi-5-des4, the CubXL Pi's tag, so a session can SSH to that Pi and
       # route a browser through it when a site blocks datacenter IPs (CLAUDE.md,
