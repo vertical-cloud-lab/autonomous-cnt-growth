@@ -30,6 +30,10 @@ and never committed.
 The maker's YouTube channel has three videos, none showing a GSO. eBay item pages return error pages
 through both the runner and the lab Pi, so listing photos were found through a Bing image search run
 in a browser through the Pi (exit network: Brigham Young University) and fetched from the image CDN.
+A second search for a sharper GSO-1K photo (a plain web search, then one Bing image search through the
+Pi, 2026-12-10) found none: a refurbisher's GSO-1K page has no photo, and a distributor image titled
+GSO-1K shows a GSO-50 (S/N 472432) beside a steel rule, its original blocked (403) from both networks
+and its 474 px thumbnail too coarse to improve on the caliper readings (P7).
 
 ## What the photos show (and the old model got wrong)
 
