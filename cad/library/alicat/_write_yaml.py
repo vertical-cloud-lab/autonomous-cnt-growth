@@ -25,7 +25,7 @@ SPEC = "https://documents.alicat.com/specifications/DOC-SPECS-MC-MID.pdf"
 
 SOURCES = [
     {"id": "S1", "what": "Alicat DOC-SPECS-MC-MID rev 6 (July 2025), table and p. 2 drawing (vector artwork: 1808 paths, "
-                         "four orthographic views read at 1 pt = 1 mm)", "url": SPEC},
+                         "five orthographic views read at 1 pt = 1 mm)", "url": SPEC},
     {"id": "S2", "what": "Alicat DOC-SPECS-MC-LOW, M-MID, MW-MID, MC-HIGH (same artwork family; meter body width 60.3)",
      "url": "https://documents.alicat.com/specifications/DOC-SPECS-M-MID.pdf"},
     {"id": "S3", "what": "Alicat operating manual DOC-MANUAL-MPL rev 2, pp. 9, 10, 60 (power jack or top connector; DB9M pinout)",

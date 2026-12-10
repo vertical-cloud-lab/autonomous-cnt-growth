@@ -9,7 +9,7 @@ Sources (read 2026-12-10):
 - Alicat DOC-SPECS-MC-MID rev 6 (July 2025), https://documents.alicat.com/specifications/DOC-SPECS-MC-MID.pdf.
   Its table gives W 91.1, D 26.7, H 103.3, A 8.9, B 13.3, the mounting holes (C, E, F, G) and the 1/8 NPT
   ports: these are matched exactly. Page 2's drawing is vector artwork (1808 paths, every circle round), so
-  its four views read at 1 pt = 1 mm to about 0.05 mm; the horizontal views are scaled to W and D (SX, SY).
+  its five views read at 1 pt = 1 mm to about 0.05 mm; the horizontal views are scaled to W and D (SX, SY).
 - The drawing's height is 100.39 mm against the table's 103.3. Two calibrated product photos (camera fits
   with focal length, pose and principal point free; IoU 0.993 and 0.994) put the top of the lower flow-body
   tier at 17.55 to 17.58 mm, not the drawn 14.69, with the port at its mid-height. So the lower tier is

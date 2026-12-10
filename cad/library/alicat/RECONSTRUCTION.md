@@ -43,7 +43,7 @@ University's network), one at a time at 3 MB/s, into `/tmp`.
 ## Method
 
 1. **Sources** (stage 1). The drawing on p. 2 of S1 is vector artwork, so every line and circle was read
-   from its paths with PyMuPDF (`get_drawings`), not scaled from pixels. Its four views (top, front, both
+   from its paths with PyMuPDF (`get_drawings`), not scaled from pixels. Its five views (top, front, both
    ends, bottom, third-angle) give each feature to about 0.05 mm at 1 pt = 1 mm; horizontals are scaled to
    the table's W and D (SX = 91.1/91.253, SY = 26.7/26.658).
 2. **Camera fits** (stage 2). Each reference photo gets a pinhole camera: focal length, pose and principal
