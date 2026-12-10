@@ -28,3 +28,32 @@ from them is committed. Confidence: how much a dimension read from the source ca
 | yt-mc250 | [DAS, "Mobile Cobot MC250"](https://www.youtube.com/watch?v=zzPiGlGcVpg) | MC250 in use (portrait, 480p) |
 | yt-unbox-ai | [Automation, Inc., "Unboxing a MiR250"](https://www.youtube.com/watch?v=jCEVxatnM_s) | static wide-angle camera; low value |
 | yt-achema | [Enabled Robotics, ACHEMA 2022](https://www.youtube.com/watch?v=l9rIZwjuWFA) | older white ER-FLEX (not the current module) |
+
+## Views used in the fits (ids in `results_erflex_renders.json` and `validation.json`)
+
+| id | image | size (px) |
+|---|---|---|
+| erspec | ER-FLEX spec sheet render | 1680 x 2240 |
+| br001 | ER-FLEX brochure p. 1 (pdfimages image 1) | 1299 x 1613 |
+| br004 | ER-FLEX brochure p. 2 (pdfimages image 4) | 1500 x 2195 |
+| br019 | ER-FLEX brochure p. 4 (pdfimages image 19) | 1023 x 1292 |
+| ef250 | MiR's exploded MC250 render (`ef-250-ur16e-front-right-split.png`) | 1680 x 2240 |
+| charging | MiR's docked MiR250 render (`charging.png`) | 1675 x 808 |
+| ug side, ug front | MiR250 User Guide 2.1 Fig. 19.1 (p. 170) and Fig. 19.3 (p. 172), orthographic; Fig. 19.5 (p. 174) for the top view | 2.76 to 2.78 mm per pixel |
+| real g33 | yt-erflex-unbox at 0:33 | 1920 x 1080 |
+
+Other real footage that was read but not fitted: yt-erflex-unbox 0:20 to 0:24 (teach pendant docked on the tower's
+rear face) and 0:29 to 0:35 (the deck comes down the ramp first, the tower follows); yt-mir250 at about 1:45 ("3D
+cameras and proximity sensors located in the corners of the robot").
+
+## Tools (CPU, on the runner)
+
+- **Segmentation:** SAM 2.1 hiera-small through transformers 5.27 (`Sam2Model`), with a box and four point
+  prompts. The real frame's mask scored 0.921.
+- **Intrinsics:** VGGT-1B on eight frames of yt-erflex-unbox (0:30 to 0:35) at 518 px wide, scaled to
+  1920 px: fx 1491 to 1526, median 1503 ([`vggt_intrinsics.py`](vggt_intrinsics.py)).
+- **Fitting and rendering:** OpenCV for the rasterized silhouettes and contours; SciPy Nelder-Mead.
+- **Installed but not run:** pycolmap 4.2 and COLMAP. The only real footage shows the robot driving (and its arm
+  moving), and any structure-from-motion result would be scale-free. MiR's to-scale drawings and the calibrated
+  renders pin the dimensions more tightly.
+- **Not installed:** LightGlue, MASt3R and Depth Anything V2.

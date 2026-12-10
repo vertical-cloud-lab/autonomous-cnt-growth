@@ -68,9 +68,9 @@ payload_com_envelopes:   # UG Fig 19.1 (1.2 m/s, no incline), robot frame (x, z)
 
 intrinsics_and_views:   # pinhole, principal point at the image center, renders without distortion; look-at camera (az, el in deg from +x toward +y)
   - {view: "ER-FLEX spec-sheet render (1680 x 2240)", f_px: 4049, az_deg: 44.0, el_deg: 3.4, iou: 0.969, contour_px: 5.8, note: "MiR250 + ER-FLEX CAD, camera refit; joint-fit camera 0.966"}
-  - {view: "brochure render p. 1 (1299 x 1613)", f_px: 3622, az_deg: 242.2, el_deg: 5.1, iou: 0.959, contour_px: 5.8}
-  - {view: "brochure render p. 4 (1500 x 2195)", f_px: 4503, az_deg: 82.3, el_deg: 6.5, iou: 0.957, contour_px: 9.4}
-  - {view: "brochure render p. 19 (1023 x 1292)", f_px: 2591, az_deg: 324.1, el_deg: 1.9, iou: 0.944, contour_px: 5.6}
+  - {view: "ER-FLEX brochure br001, p. 1 (1299 x 1613)", f_px: 3622, az_deg: 242.2, el_deg: 5.1, iou: 0.959, contour_px: 5.8}
+  - {view: "ER-FLEX brochure br004, p. 2 (1500 x 2195)", f_px: 4503, az_deg: 82.3, el_deg: 6.5, iou: 0.957, contour_px: 9.4}
+  - {view: "ER-FLEX brochure br019, p. 4 (1023 x 1292)", f_px: 2591, az_deg: 324.1, el_deg: 1.9, iou: 0.944, contour_px: 5.6}
   - {view: "MiR's exploded MC250 render (1680 x 2240)", f_px: 4563, az_deg: 328.1, el_deg: 2.0, iou: 0.930, contour_px: 9.3, note: "drop shadow in the alpha"}
   - {view: "MiR docked side render charging.png (1675 x 808)", f_px: 3478, iou: 0.954, contour_px: 25.4, note: "robot's rear end hidden by a second robot; focal length not determined (IoU flat over 0.8x to 1.25x)"}
   - {view: "UG Fig 19.1 side view (orthographic, 0.36 px/mm)", iou: 0.934, note: "DFKI mesh 0.937; registered by the drawing's 0 mm marks, best 0.5 px shift"}

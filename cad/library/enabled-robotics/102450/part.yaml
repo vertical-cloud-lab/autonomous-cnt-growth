@@ -19,7 +19,7 @@ cad_source:
   own_model: "build.py parts(), build(detail), mass_budget(); fitting scripts in ../../mobile-industrial-robots/recon/"
 sources:   # third-party images and video are cited, never committed (../../mobile-industrial-robots/recon/SOURCES.md)
   - {id: SPEC, source: "ER-FLEX spec sheet, https://www.enabled-robotics.com/_files/ugd/cbc0bc_6034fc5be6dc431a9b1f52ee2f4aa48e.pdf (Wayback copy 20251015155725; the live URL returns 403)", gives: "footprint 80 x 58 cm, load space 51.6 x 56 cm, drawing heights 836 and 357, weight 209 to 229 kg over arm options UR7e to UR15 and UR8 Long, product numbers (102450/102550 = UR12e), transport payload up to 165 kg, alpha-masked render", confidence: high}
-  - {id: BRO, source: "ER-FLEX brochure 2024, https://a.storyblok.com/f/230581/x/d0ca6fe97f/er-flex-brochure-2024_digital.pdf", gives: "three alpha-masked renders (pp. 1, 4, 19 of the extracted images)", confidence: high}
+  - {id: BRO, source: "ER-FLEX brochure 2024, https://a.storyblok.com/f/230581/x/d0ca6fe97f/er-flex-brochure-2024_digital.pdf", gives: "three alpha-masked renders: br001 on p. 1, br004 on p. 2 and br019 on p. 4 (pdfimages image numbers 1, 4 and 19)", confidence: high}
   - {id: MIR, source: "MiR MC250 page, https://mobile-industrial-robots.com/products/mir-go/enabled-robotics-MC250", gives: "'Fixing plate with M6 threads'; exploded render ef-250-ur16e-front-right-split.png", confidence: high}
   - {id: UG, source: "MiR250 User Guide 2.1 Fig 15.1", gives: "4 x M8 at (+/-235, +/-145) into the MiR250", confidence: high}
   - {id: VID, source: "Enabled Robotics 'Unboxing the ER-FLEX', https://www.youtube.com/watch?v=iJVw1z8hCdw (1080p, 63 s), fetched through the lab Pi", gives: "real robot: deck in front and tower behind while it drives off the pallet (0:29 to 0:35); teach pendant docked on the tower's rear face with the two power buttons (0:20 to 0:24); frame 0:33 used for a calibrated fit", confidence: high}
@@ -36,7 +36,7 @@ method: >-
   view with the camera refit (recon/validate.py) and into a real video frame segmented with SAM 2.
 
 fitted_dimensions:   # value +/- 1 sigma; spread = range over views and +/- 1 px edge perturbation
-  tower_length: {value: 297.5, sigma: 3.0, basis: "joint fit; independent fits of the two opposite views 297.6 and 297.5; br004 283 and br019 306 (weaker views)"}
+  tower_length: {value: 297.5, sigma: 3.0, basis: "joint fit; independent fits of the two opposite views 297.6 and 297.5; br004 (p. 2) 283 and br019 (p. 4) 306 (weaker views)"}
   tower_width: {value: 520.7, sigma: 5.0, basis: "joint fit; erspec 519.6 +/- 1.7"}
   tower_rear_x: {value: -389.8, sigma: 2.0, basis: "joint fit (flush with the deck's rear edge)"}
   tower_front_x: {value: -92.3, sigma: 4.0, basis: "rear x + length"}
@@ -69,9 +69,9 @@ mass_properties:
 
 intrinsics_and_views:   # pinhole, principal point at the image center; renders have no lens distortion
   - {view: "spec-sheet render (1680 x 2240)", f_px: 4052, joint_fit_iou: 0.986, joint_fit_contour_px: 2.8, final_cad_iou: 0.969, final_cad_contour_px: 5.8}
-  - {view: "brochure p. 1 (1299 x 1613)", f_px: 3634, joint_fit_iou: 0.976, joint_fit_contour_px: 3.7, final_cad_iou: 0.959, final_cad_contour_px: 5.8}
-  - {view: "brochure p. 4 (1500 x 2195)", f_px: 4520, joint_fit_iou: 0.966, joint_fit_contour_px: 7.3, final_cad_iou: 0.957, final_cad_contour_px: 9.4}
-  - {view: "brochure p. 19 (1023 x 1292)", f_px: 2586, joint_fit_iou: 0.959, joint_fit_contour_px: 4.6, final_cad_iou: 0.944, final_cad_contour_px: 5.6}
+  - {view: "brochure br001, p. 1 (1299 x 1613)", f_px: 3634, joint_fit_iou: 0.976, joint_fit_contour_px: 3.7, final_cad_iou: 0.959, final_cad_contour_px: 5.8}
+  - {view: "brochure br004, p. 2 (1500 x 2195)", f_px: 4520, joint_fit_iou: 0.966, joint_fit_contour_px: 7.3, final_cad_iou: 0.957, final_cad_contour_px: 9.4}
+  - {view: "brochure br019, p. 4 (1023 x 1292)", f_px: 2586, joint_fit_iou: 0.959, joint_fit_contour_px: 4.6, final_cad_iou: 0.944, final_cad_contour_px: 5.6}
   - {view: "MiR exploded render (1680 x 2240)", f_px: 4566, joint_fit_iou: 0.944, joint_fit_contour_px: 8.5, final_cad_iou: 0.930, final_cad_contour_px: 9.3, note: "module lifted 147 mm in the render; drop shadow in the alpha"}
   - {view: "real frame, unboxing video 0:33 (1920 x 1080)", f_px: 3057, final_cad_iou: 0.954, final_cad_contour_px: 11.0, note: "SAM 2.1 hiera-small mask (score 0.92); VGGT-1B gives f = 1503 px (1491 to 1526 over 8 frames), and with it IoU 0.947; the arm hides the tower's front face here, so this view does not fit the tower length"}
 reprojection:
