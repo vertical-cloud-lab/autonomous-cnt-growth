@@ -1,11 +1,12 @@
 {
-  "generated_utc": "2026-12-09T08:35:03Z",
-  "git_commit": "2d785cad24b218ec006238b6cb50f191c2486d83",
+  "generated_utc": "2026-12-10T02:36:15Z",
+  "git_commit": "1bdc7d66fb329ecd666372e04d93edf825156100",
   "git_dirty": false,
   "sources": [
-    "design/safety/cad"
+    "design/safety/cad",
+    "cad/library"
   ],
-  "command": "xvfb-run -a -s \"-screen 0 1920x1080x24\" /tmp/cadvenv/bin/python design/safety/cad/model.py --render",
+  "command": "xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/safety/cad/panel.py --render && xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/safety/cad/model.py --render",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -18,38 +19,63 @@
   "files": [
     {
       "path": "SOURCES.md",
-      "bytes": 1811,
-      "sha256": "e527eb623357ad2451bcf3362489162c0cfc36b546574c85ef5dd7bff43f81cd"
+      "bytes": 3147,
+      "sha256": "5e3db9148a88ed26d2df3278942eb63beb18ba69b82a3579565d454bd4bd9d43"
     },
     {
       "path": "checks.md",
-      "bytes": 2939,
-      "sha256": "f8d858dd459696be627027d9763754ae274b9e304319b6533601d66c92875925"
+      "bytes": 3949,
+      "sha256": "a70708b66caa82aaba6dbf5cf5b6af6c56f72b23d5043a734d94372f7d8dd286"
+    },
+    {
+      "path": "panel_checks.md",
+      "bytes": 11954,
+      "sha256": "e64d1687545809a61805ec5ceb3b28c7684856fa605ecdd566d6cfdb9c717f72"
+    },
+    {
+      "path": "panel_parts.txt",
+      "bytes": 5426,
+      "sha256": "40c2064773b500bcb35bbdc8bacda995a69751771d0221bce66b7608c583f48d"
+    },
+    {
+      "path": "panel_still.png",
+      "bytes": 198136,
+      "sha256": "fef60adb2dcbef03967aa79b5a1e8fe3fa17318dae82096ccce480ba01afb716"
+    },
+    {
+      "path": "panel_turntable.gif",
+      "bytes": 910104,
+      "sha256": "c1c2268c3afc31570e3074a24cd33292a68d42d70ff2eba2fda859b266a6fff2"
+    },
+    {
+      "path": "panel_turntable.mp4",
+      "bytes": 270880,
+      "sha256": "f8241ddeb38e14a274bb98eeea3006a37b43927346f8dd33c44767fcc5db8e75"
     },
     {
       "path": "parts.txt",
-      "bytes": 374,
-      "sha256": "1a9a7f6fe1be1ac365237dce892f7027fbd6875bfeaeff81d0a1fcf205f45332"
+      "bytes": 844,
+      "sha256": "94bcb7c0f6ff4ec44110bfc68a7cf522020e8eba22a68cfbf36ffaec46b72102"
     },
     {
-      "path": "safety_layout_revA.step",
-      "bytes": 382137,
-      "sha256": "1c6975ddfb897067c9192b4c192b698457bf402a7d29552685a070b07f1c99fb"
+      "path": "safety_layout_revB.step",
+      "bytes": 6495940,
+      "sha256": "67cf31b947752d3e066391ff3a603ed1bb142b5467c8e774197cc2c45011ee54"
     },
     {
       "path": "safety_layout_still.png",
-      "bytes": 196852,
-      "sha256": "e1a423dbf5fa8ad7915f238eb97c22479650545fc82c2dfb6f248ac9d0df20e6"
+      "bytes": 228012,
+      "sha256": "eaf9c696170af2a5ea363679939a9687d9bbb966f6005178ba3974ddbacfe8b7"
     },
     {
       "path": "safety_layout_turntable.gif",
-      "bytes": 964568,
-      "sha256": "76283b805406613cdb73650d329246cf5ed73c3c4c34aded855aadc01c9b7179"
+      "bytes": 1033064,
+      "sha256": "e12408c0e0269541b370c6308be8da1e4293cc3240aca1931f305c40670e4269"
     },
     {
       "path": "safety_layout_turntable.mp4",
-      "bytes": 202676,
-      "sha256": "0097412074ef9a4962f094a17e12e25f2764065656eec1135952f2ff2c4abb35"
+      "bytes": 213996,
+      "sha256": "c900482765405ee4cce056cbccee51ed9fdd4a26189099009ed1811b0e33b71c"
     }
   ]
 }
