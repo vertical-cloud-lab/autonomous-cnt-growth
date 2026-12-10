@@ -40,7 +40,8 @@ The earlier model was a 101.6 x 114.3 x 54.0 box with a TEST button on the front
    plugs; depth split), the 6-series manuals' rear-view figure, and the cover-off frames of Macurco's own videos
    ([`Ny-sYd2jNUs`](https://www.youtube.com/watch?v=Ny-sYd2jNUs) t 110-186 s,
    [`BPpNrOWH9Cc`](https://www.youtube.com/watch?v=BPpNrOWH9Cc) t 75-220 s).
-6. **Parametric model** in CadQuery: 33 named parts, no pairwise interference (exact booleans, 4S box included).
+6. **Parametric model** in CadQuery: 31 named parts plus the optional 4S box, no pairwise interference (exact
+   booleans, box included).
 7. **Validation:** the model projected through each registered camera against SAM 2.1 masks: IoU, contour
    distance, per-edge offsets in front-plane millimeters, and keypoint reprojection (window corners, cover screw).
    Nine of Macurco's product photos add the views the bench video lacks (rear, sides, three-quarter): with the shape
@@ -128,7 +129,9 @@ wall looks about twice as deep, relative to the front, as in every other photo a
   [`macurco_gd6_turntable.mp4`](../recon/renders/macurco_gd6_turntable.mp4) /
   [`.gif`](../recon/renders/macurco_gd6_turntable.gif).
 - Unlisted clip: <https://www.youtube.com/watch?v=sQc3EvQhZRg> (for the playlist "Autonomous CNT growth instrument:
-  design progression"; rendered at the stage-4 depth of 55.4 mm, 1.4 mm deeper than the final model).
+  design progression"). It was rendered at stage 4, before three corrections: the depth was 55.4 mm (now 53.975),
+  the collar and plate opening were 55.5 x 101 and 52 x 95 (now 59.2 x 102.1 and 49 x 88.7), and DO NOT PAINT sat
+  7.8 mm low. The committed turntable above is the final geometry.
 
 ![GD-6 with the cover off](../recon/renders/gd6_cover_off.png)
 
