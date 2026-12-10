@@ -237,6 +237,7 @@ def clip(p, out_mp4: Path, out_gif: Path, rev: str, fps=24):
     pl = plotter(W, H)
     add(pl, mf)
     actors = {k: pl.add_mesh(m.copy(), color=c, **LOOK) for k, (m, c) in mm.items()}
+    turns = {k: k.startswith(B.SWIVEL) for k in actors}       # the tower only lifts
     col = pl.add_mesh(pv.Cylinder(center=(sx, sy, z_b + 0.5), direction=(0, 0, 1), radius=col_d / 2, height=1.0,
                                   resolution=60), color=(0.74, 0.75, 0.77), **LOOK)
     seq = []
@@ -262,8 +263,10 @@ def clip(p, out_mp4: Path, out_gif: Path, rev: str, fps=24):
         ang = math.radians(sv)
         c, s = math.cos(ang), math.sin(ang)
         M = np.array([[c, -s, 0, sx - c * sx + s * sy], [s, c, 0, sy - s * sx - c * sy], [0, 0, 1, lf], [0, 0, 0, 1]])
-        for a in actors.values():
-            a.user_matrix = M
+        Ml = np.eye(4)
+        Ml[2, 3] = lf
+        for k, a in actors.items():
+            a.user_matrix = M if turns[k] else Ml
         h = max(lf, 0.01)   # lift column: 1 mm cylinder on the base block, stretched to the lift
         col.user_matrix = np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, h, z_b - h * z_b], [0, 0, 0, 1]])
         col.SetVisibility(lf > 0.5)

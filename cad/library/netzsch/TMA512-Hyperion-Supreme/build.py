@@ -55,6 +55,7 @@ TEAL = (0.20, 0.85, 0.80)
 GUARD = (0.10, 0.45, 0.42)
 GRAYTUBE = (0.62, 0.63, 0.64)
 QUARTZ = (0.85, 0.90, 0.92)
+SAMPLEG = (0.20, 0.62, 0.55)   # green sample container in the holder (S5 7:50)
 
 
 class Part:
@@ -172,9 +173,12 @@ def furnace_sic(p: P, x: float, y: float, dz: float = 0.0) -> dict:
     ring_b = ring_b.cut(box(x - 16, x + 16, y - p.f_d_ring / 2 - 1, y - p.f_d_ring / 2 + 6, z0 + 18, z0 + 30))
     ring_b = ring_b.cut(cyl_z(62, z0 - 1, z1 + 1, x + p.mh_dx, y))   # bore for the sample holder, eccentric
     out["f1_ring_bot"] = Part(ring_b.val(), WHITE, "f1_ring_bot")
+    # stainless neck under the bore (S5 7:50: Ø28 x 25 below the lower ring, the holder enters it)
+    out["f1_stub"] = Part(cyl_z(p.stub_d, z0 - p.stub_h, z0 + 1, x + p.mh_dx, y)
+                          .cut(cyl_z(20, z0 - p.stub_h - 1, z0 + 2, x + p.mh_dx, y)).val(), STEEL, "f1_stub")
     out["f1_handle"] = Part(box(x - 15, x + 15, y - p.f_d_ring / 2 + 0.5, y - p.f_d_ring / 2 + 5, z0 + 19, z0 + 29).val(),
                             DARK, "f1_handle")
-    out["f1_band"] = Part(cyl_z(p.f_d_band, z1, z2, x, y).cut(cyl_z(62, z1 - 1, z2 - 30, x + p.mh_dx, y)).val(), CHARCOAL, "f1_band")
+    out["f1_band"] = Part(cyl_z(p.f_d_band, z1, z2, x, y).cut(cyl_z(62, z1 - 1, z2 - 10, x + p.mh_dx, y)).val(), CHARCOAL, "f1_band")
     out["f1_ring_top"] = Part(cyl_z(p.f_d_ring, z2, z3, x, y).val(), WHITE, "f1_ring_top")
     cx = x + p.sic_cap_dx
     cap = cyl_z(p.sic_cap_d, z3, z4 - 10, cx, y)
@@ -195,10 +199,12 @@ def furnace_steel(p: P, x: float, y: float, dz: float = 0.0) -> dict:
     z0, z1, z2, z3 = (v + dz for v in geom.f2_levels(p))
     out = {}
     out["f2_ring_bot"] = Part(cyl_z(p.f2_d_ring, z0, z1, x, y).cut(cyl_z(60, z0 - 1, z1 + 1, x, y)).val(), WHITE, "f2_ring_bot")
-    # fitting under the parked furnace, hanging clear of the deck (S1 p.1, S5 13:43.6)
-    out["f2_stub"] = Part(cyl_z(26, z0 - 24, z0 + 1, x, y).union(cyl_z(32, z0 - 24, z0 - 14, x, y)).val(), STEEL, "f2_stub")
-    out["f2_band"] = Part(cyl_z(p.f2_d_band, z1, z2, x, y).val(), CHARCOAL, "f2_band")
-    out["f2_ring_top"] = Part(cyl_z(p.f2_d_ring, z2, z3, x, y).edges(">Z").fillet(4.0).val(), WHITE, "f2_ring_top")
+    # neck under the bore, hanging clear of the deck when parked (S1 p.1, S5 7:50, 13:43.6); hollow for the holder
+    out["f2_stub"] = Part(cyl_z(26, z0 - 24, z0 + 1, x, y).union(cyl_z(32, z0 - 24, z0 - 14, x, y))
+                          .cut(cyl_z(20, z0 - 25, z0 + 2, x, y)).val(), STEEL, "f2_stub")
+    out["f2_band"] = Part(cyl_z(p.f2_d_band, z1, z2, x, y).cut(cyl_z(60, z1 - 1, z2 + 1, x, y)).val(), CHARCOAL, "f2_band")
+    out["f2_ring_top"] = Part(cyl_z(p.f2_d_ring, z2, z3, x, y).edges(">Z").fillet(4.0).cut(cyl_z(60, z2 - 1, z2 + 25, x, y)).val(),
+                              WHITE, "f2_ring_top")
     # gas outlet: ball valve with lever and a vertical outlet tube (S1 p.1)
     xv = x - 25                                                     # valve body left of the axis (S1 p.1)
     v = cyl_z(10, z3, z3 + 30, xv, y).union(box(xv - 11, xv + 11, y - 9, y + 9, z3 + 28, z3 + 50))
@@ -225,11 +231,19 @@ def column_parts(p: P, dz: float = 0.0, parked: bool = True) -> dict:
     # dark measuring head housing up to the furnace's underside (S1 p.1: Ø fitted from its limbs), stainless
     # flange in front of it and above (S1 p.1, S5 13:43.6), the furnace's bore closes over the flange
     xa, ya = sample_axis(p)
-    out["meas_head"] = Part(cyl_z(p.mh_d, z0 - 2, p.f_z_bot - 2, xa, ya).val(), DARK, "meas_head")
-    out["flange"] = Part(cyl_z(56, p.f_z_bot - 2, p.f_z_bot + 4, xa, ya)
+    recess = cyl_z(34, p.f_z_bot - p.stub_h - 2, p.f_z_bot + 10, xa, ya)   # the furnace necks sit in it when closed
+    out["meas_head"] = Part(cyl_z(p.mh_d, z0 - 2, p.f_z_bot - 2, xa, ya).cut(recess).val(), DARK, "meas_head")
+    out["flange"] = Part(cyl_z(56, p.f_z_bot - 2, p.f_z_bot + 4, xa, ya).cut(recess)
                          .union(cyl_z(80, z0 + p.mh_h - 30, z0 + p.mh_h - 16, xa, ya - 22)).val(), STEEL, "flange")
-    # support tube (fused silica) with the sample at its top: inside the furnace's bore when it is closed
-    out["support_tube"] = Part(cyl_z(16, p.f_z_bot + 4, p.f_z_bot + 4 + 150, xa, ya).val(), QUARTZ, "support_tube")
+    # sample holder (S5 7:50): fused-silica tube with the green sample container at its top and the pushrod's dark
+    # tip above the rim; its rim sits sh_below_raised under the raised furnace, so it is inside the bore when closed
+    z_rim = p.f_z_bot + p.hoist_travel - p.sh_below_raised
+    z_hb = p.f_z_bot - p.stub_h - 2
+    out["support_tube"] = Part(cyl_z(p.sh_d, z_hb, z_rim, xa, ya).cut(cyl_z(p.sh_d - 3, z_rim - 30, z_rim + 1, xa, ya)).val(),
+                               QUARTZ, "support_tube")
+    out["sample_container"] = Part(cyl_z(p.sh_d - 6, z_rim - 26, z_rim - 12, xa, ya).val(), SAMPLEG, "sample_container")
+    out["pushrod"] = Part(cyl_z(4, z_rim - 30, z_rim - 4, xa, ya).union(cyl_z(7, z_rim - 4, z_rim + p.pr_tip, xa, ya)).val(),
+                          DARK, "pushrod")
     return out
 
 
@@ -339,7 +353,8 @@ def h2_column(p: P) -> dict:
 
 
 # ------------------------------------------------------------------------------------------- assembly
-CARRIER = ("f1_", "f2_", "tower", "tower_cap", "bracket_")   # parts that lift and swivel with the hoist
+CARRIER = ("f1_", "f2_", "tower", "tower_cap", "bracket_")   # parts that lift with the hoist
+SWIVEL = ("f1_", "f2_", "bracket_")   # parts that also turn: the tower lifts without turning (S5 0:09, fit/v9_silhouette.py)
 STATES = {"closed": (0.0, 0.0), "raised": (1.0, 0.0), "raised_swapped": (1.0, -1.0), "swapped": (0.0, -1.0)}
 
 
@@ -370,7 +385,7 @@ def build_parts(p: P = P(), state: str = "closed", h2: bool = False, config: str
         for k, v in parts.items():
             if k.startswith(CARRIER):
                 sh = v.shape
-                if swivel:
+                if swivel and k.startswith(SWIVEL):
                     sh = sh.rotate(cq.Vector(sx, sy, 0), cq.Vector(sx, sy, 1), swivel)
                 if lift:
                     sh = sh.translate(cq.Vector(0, 0, lift))
@@ -485,26 +500,36 @@ def run_checks(p: P = P(), verbose: bool = True):
     check("swapped: the SiC furnace parked over the left side clears the body", v_fb < 1.0,
           f"overlap {v_fb:.1f} mm3; it overhangs the left side to x = {fl.BoundingBox().xmin:.1f} mm")
     # swing at full lift: furnaces clear the guard, the base block and the measuring head in 11 steps
-    fixed = cq.Compound.makeCompound([parts[k].shape for k in ("guard", "tower_base", "meas_head", "flange", "support_tube")])
+    fixed = cq.Compound.makeCompound([parts[k].shape for k in ("guard", "tower_base", "meas_head", "flange", "support_tube",
+                                                                 "pushrod")])
     worst = 0.0
     for k in range(11):
         mid = build_parts(p, lift=p.hoist_travel, swivel=sw["swap_deg"] * -k / 10)
         moving = cq.Compound.makeCompound([mid[n].shape for n in mid if n.startswith(("f1_", "f2_"))])
-        worst = max(worst, moving.intersect(fixed).Volume())
-    check("swing at full lift clears the guard, base block, measuring head and sample holder", worst < 1.0,
+        lifted = cq.Compound.makeCompound([fixed] + [mid[n].shape for n in ("tower", "tower_cap", "lift_column")])
+        worst = max(worst, moving.intersect(lifted).Volume())
+    check("swing at full lift clears the guard, base block, measuring head, holder, lifted tower and column", worst < 1.0,
           f"worst overlap {worst:.1f} mm3 over 11 steps of {sw['swap_deg']:.1f} deg")
     check("guard clears the furnace ring", p.gd_d / 2 - p.gd_wire / 2 > p.f_d_ring / 2,
           f"radial clearance {p.gd_d / 2 - p.gd_wire / 2 - p.f_d_ring / 2:.1f} mm")
     xa, ya = sample_axis(p)
     check("sample axis inside the deck plate", p.dp_x0 + 60 < xa < p.dp_x1 - 60 and p.dp_y0 + 60 < ya < p.dp_y1 - 60,
           f"({xa:.1f}, {ya:.1f})")
-    hole = math.hypot(xa - p.xs, 0) + 8 < 31
-    check("sample holder (Ø16) fits the eccentric furnace bore (Ø62)", hole, f"bore offset {xa - p.xs:.1f} mm")
+    hole = math.hypot(xa - p.xs, 0) + p.sh_d / 2 < 31
+    check("sample holder (Ø%.0f) fits the eccentric furnace bore (Ø62)" % p.sh_d, hole, f"bore offset {xa - p.xs:.1f} mm")
+    closed_hit = cq.Compound.makeCompound([parts[k].shape for k in parts if k.startswith(("f1_",))]).intersect(
+        cq.Compound.makeCompound([parts[k].shape for k in ("support_tube", "pushrod", "sample_container", "meas_head", "flange")])).Volume()
+    check("closed: the holder, the measuring head and the flange clear the SiC furnace and its neck", closed_hit < 1.0,
+          f"overlap {closed_hit:.1f} mm3")
+    sw_parts = build_parts(p, "swapped")
+    sw_hit = cq.Compound.makeCompound([sw_parts[k].shape for k in sw_parts if k.startswith("f2_")]).intersect(
+        cq.Compound.makeCompound([sw_parts[k].shape for k in ("support_tube", "pushrod", "sample_container", "meas_head", "flange")])).Volume()
+    check("swapped: the steel furnace closes over the holder", sw_hit < 1.0, f"overlap {sw_hit:.1f} mm3")
     raised = build_parts(p, "raised")
-    sup_top = p.f_z_bot + 4 + 150
-    under = geom.f1_levels(p)[0] + p.hoist_travel
-    check("raised furnace clears the sample holder top", under > sup_top + 20,
-          f"furnace underside {under:.1f} mm, holder top {sup_top:.1f} mm")
+    sup_top = p.f_z_bot + p.hoist_travel - p.sh_below_raised + p.pr_tip
+    under = geom.f1_levels(p)[0] + p.hoist_travel - p.stub_h
+    check("raised: the furnace necks clear the pushrod tip", under > sup_top + 5,
+          f"neck bottom {under:.1f} mm, pushrod tip {sup_top:.1f} mm (S5 7:50 shows the same small gap)")
     return ok, rows
 
 

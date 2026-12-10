@@ -104,6 +104,12 @@ class P:
     piv_x: float = -99.6        # swivel (lift column) axis, +/- 9 (S5 0:09: column x and the parked SiC furnace)
     piv_y: float = 442.6        # +/- 11; the build snaps it onto the bisector that lands the steel furnace's bore
     lc_d: float = 106.5         # lift column diameter, +/- 6 (S5 0:09, limbs under the raised carrier)
+    # ---- sample holder and furnace neck (S5 7:50 close-up, scaled by the SiC lower ring's 158.2 mm)
+    sh_d: float = 15.0          # fused-silica holder tube, +/- 1.5
+    sh_below_raised: float = 40.0   # its rim below the raised furnace's underside, +/- 3 (lift there taken as at 0:09)
+    pr_tip: float = 6.0         # pushrod's dark tip above the rim
+    stub_d: float = 28.2        # stainless neck under each furnace's bore, +/- 1
+    stub_h: float = 25.4        # its length below the lower ring, +/- 1
     # ---- teal wire guard around the active furnace's lower ring
     gd_d: float = 174.6
     gd_z: float = 382.0

@@ -1,0 +1,147 @@
+{
+ "source": {
+  "id": "V9",
+  "url": "https://youtu.be/vyrlophdTXE?t=9",
+  "time_s": 9.0,
+  "size": [
+   1920,
+   1080
+  ],
+  "state": "raised, swapped (steel furnace over the sample, SiC furnace parked left)"
+ },
+ "frame_sha256": "650ce5af352bfba1d351c3d83579ad2ba3413ab5436f2ccc406d6669e4633b29",
+ "state": "raised_swapped",
+ "lift_mm": 200.9,
+ "sam2": {
+  "box": [
+   1080,
+   212,
+   1402,
+   606
+  ],
+  "pos": [
+   [
+    1250,
+    530
+   ],
+   [
+    1150,
+    520
+   ],
+   [
+    1350,
+    520
+   ],
+   [
+    1247,
+    488
+   ],
+   [
+    1217,
+    300
+   ],
+   [
+    1217,
+    262
+   ],
+   [
+    1217,
+    345
+   ],
+   [
+    1213,
+    240
+   ],
+   [
+    1150,
+    320
+   ],
+   [
+    1140,
+    280
+   ],
+   [
+    1226,
+    420
+   ],
+   [
+    1300,
+    470
+   ]
+  ],
+  "neg": [
+   [
+    1100,
+    240
+   ],
+   [
+    1290,
+    250
+   ],
+   [
+    1330,
+    380
+   ],
+   [
+    1095,
+    420
+   ],
+   [
+    1385,
+    300
+   ],
+   [
+    1290,
+    330
+   ]
+  ],
+  "close_px": 5,
+  "fill_holes": true
+ },
+ "sam2_score": 0.776,
+ "roi_uv": [
+  1075,
+  1405,
+  205,
+  612
+ ],
+ "px_per_mm_at_sample_axis": 0.41,
+ "per_focal_length": {
+  "1500": {
+   "pose_rms_px": 0.57,
+   "iou": 0.8959,
+   "iou_above_deck": 0.8131,
+   "outline_mean_px": 6.75,
+   "outline_p95_px": 28.53,
+   "model_px": 50421,
+   "ref_px": 50361
+  },
+  "2000": {
+   "pose_rms_px": 0.74,
+   "iou": 0.8799,
+   "iou_above_deck": 0.8003,
+   "outline_mean_px": 7.96,
+   "outline_p95_px": 35.98,
+   "model_px": 52635,
+   "ref_px": 50882
+  },
+  "2500": {
+   "pose_rms_px": 0.9,
+   "iou": 0.8703,
+   "iou_above_deck": 0.7942,
+   "outline_mean_px": 8.1,
+   "outline_p95_px": 35.32,
+   "model_px": 54613,
+   "ref_px": 51643
+  },
+  "3000": {
+   "pose_rms_px": 1.0,
+   "iou": 0.8575,
+   "iou_above_deck": 0.7843,
+   "outline_mean_px": 8.29,
+   "outline_p95_px": 33.98,
+   "model_px": 55640,
+   "ref_px": 51771
+  }
+ }
+}
