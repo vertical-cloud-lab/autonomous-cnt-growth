@@ -19,7 +19,7 @@ does not tighten them. Nothing in the model rests on it.**
 The ± 0.03 on depth / width is a systematic one: in the same depth map the top face comes out 5 to 8.5 % wider
 than the back face, although both are W wide. The 13 frames span 3 s, so their scatter (sd 0.015) understates
 the error; an independent subset gives 0.42 from back views and 0.54 from front views. The height / width
-values all sit 3 to 12 % above 1.26 to 1.27, which reads as VGGT's per-frame shape distortion; this height is
+values all sit 2 to 12 % above 1.26 to 1.27, which reads as VGGT's per-frame shape distortion; this height is
 taken to the housing / flow body mask boundary.
 
 ## Runs
