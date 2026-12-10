@@ -14,7 +14,7 @@ Orthographic views at one scale, with the published W, D, H and A dimensioned fr
 
 ![orthographic views](views.png)
 
-Video (unlisted, our renders only: turntable, then front, top, outlet-end and bottom views): https://www.youtube.com/watch?v=v6XxqSNSKHw (video ID `v6XxqSNSKHw`, for the playlist "Autonomous CNT growth instrument: design progression"). Made with `python _render.py turntable` and `python _render.py still --parallel`. It replaces the preliminary cut `dg8ztLiRevw`, which shows the DB-9 at its old place and a turntable that does not turn (the renderer needed a render call before each off-screen screenshot). It predates the later sub-millimeter corrections (end screws, label), which are not visible at its resolution.
+Video (unlisted, our renders only: turntable, then front, top, outlet-end and bottom views): https://www.youtube.com/watch?v=v6XxqSNSKHw (video ID `v6XxqSNSKHw`, for the playlist "Autonomous CNT growth instrument: design progression"). Made with `python _render.py turntable` and `python _render.py still --parallel`. It replaces the preliminary cut `dg8ztLiRevw`, which shows the DB-9 at its old place and a turntable that does not turn (the renderer needed a render call before each off-screen screenshot). It predates the later corrections: the sub-millimeter ones (end screws, label) are not visible at its resolution, but its outlet-end plug is still half a cap (fixed since; [`views.png`](views.png) shows the full one).
 
 Alicat publishes no CAD: alicat.com/support/cad-files/ returned 404 on 2026-12-10, the product pages link
 no STEP file, and the unsent draft [`outreach/vendors/55-alicat-scientific.txt`](../../../outreach/vendors/55-alicat-scientific.txt)
