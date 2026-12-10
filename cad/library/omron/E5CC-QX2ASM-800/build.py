@@ -91,7 +91,7 @@ def drawing(panel_t: float = PANEL_T, cover: bool = False) -> cq.Workplane:
     for x in KEY_X:
         bezel = bezel.union(_rrect(x - KEY_W / 2, x + KEY_W / 2, KEY_Y - KEY_H / 2, KEY_Y + KEY_H / 2,
                                    zf - FACE_RECESS - 0.3, zf - FACE_RECESS + KEY_PROUD, 1.0))
-    packing = _rrect(-h + 0.6, h - 0.6, -h + 0.6, h - 0.6, 0.0, zb, R_BEZEL).cut(
+    packing = _rrect(-h + 0.6, h - 0.6, -h + 0.6, h - 0.6, 0.0, zb, R_BEZEL - 1.2).cut(   # one closed ring
         box(-BODY / 2 - 0.1, BODY / 2 + 0.1, -BODY / 2 - 0.1, BODY / 2 + 0.1, -1, zb + 1))
     b = BODY / 2
     front = box(-b, b, -b, b, zb - FRONT_HOUSING, zb)

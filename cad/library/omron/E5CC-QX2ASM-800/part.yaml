@@ -2,22 +2,82 @@ part_number: "E5CC-QX2ASM-800"
 vendor: DigiKey
 manufacturer: Omron Automation and Safety
 description: >-
-  Omron E5CC-QX2ASM-800: 48 x 48 mm (1/16 DIN) temperature controller, used as an independent over-temperature limit (DigiKey E5CC-QX2ASM-800-ND). Door mounted.
+  Omron E5CC-QX2ASM-800: 48 x 48 mm (1/16 DIN) temperature controller, screw terminals, used as an independent
+  over-temperature limit (DigiKey E5CC-QX2ASM-800-ND). Door mounted.
 link: https://www.digikey.com/en/products/detail/omron-automation-and-safety/E5CC-QX2ASM-800/7495140
 price_usd: {value: 355.32, unit: each, basis: fetched, date: 2026-12-09, note: "BOM G83"}
 used_in: [design/growth controls (groups/controls.py)]
+units: mm
 frame: >-
-  Panel frame: the door's outer face at z = 0, +Z out of the door (toward the operator), the body behind the panel at z < 0; X, Y across the face.
+  Panel frame: the panel's (door's) outer face at z = 0, +Z out of the panel toward the operator, X to the right
+  and Y up when facing the front; the body is behind the panel at z < 0.
 vendor_cad:
   terms: >-
-    No vendor STEP read for this part (DigiKey and the maker block the runner, or none found); the reconstruction is from the drawing or data listed below.
+    No vendor STEP read for this part: Omron's CAD downloads need a sign-in and its dimension page returns 403 to
+    the runner; runs never sign in. The reconstruction is from the datasheet's vector drawing and a video frame below.
   files: []
   reference: []
   drawing:
-    url: https://www.ia.omron.com/products/family/3101/dimension.html
-reconstruction:
-  - {feature: "front", value_mm: "48 x 48", source: "Omron (48 x 48 mm DIN size)", confidence: high}
-  - {feature: "body depth", value_mm: "60 (Omron feature page) / 72.1 panel depth (RS listing); 72.1 drawn", source: "search snippets of Omron and RS pages (Omron's dimension page returns 403 to the runner)", confidence: medium}
-  - {feature: "cutout", value_mm: "45 x 45", source: "Omron E5 family manuals", confidence: medium}
-  - {feature: "bezel thickness, body section", value_mm: "4.0, 44.8", source: "agent estimates", confidence: low}
-datums: "see build.py DATUMS (same numbers)"
+    url: https://baa.vn/document/e5cc-800-series-omron-bo-dieu-khien-nhiet-do-267-datasheet.pdf
+    page: 14
+    note: Omron datasheet CSM_E5_C-800_H179-E1_5_5 (E5CC-800), Dimensions, vector PDF
+sources:
+- {id: S1, what: "Omron E5CC-800/E5CC-B-800/E5CC-U-800 datasheet (CSM_E5_C-800_H179-E1_5_5, 20 pp.), Dimensions p. 14", url: "https://baa.vn/document/e5cc-800-series-omron-bo-dieu-khien-nhiet-do-267-datasheet.pdf",
+  sha256: 64e0dfb17ccd167f10ff1122aa3cdff1268f7eb302b9c7c1f6e711b6358b1114,
+  gives: "front, side (with the E53-COV17 terminal cover) and rear views as vector paths; 48 x 48, 4, 1 (packing), 60, 73.1 (with cover), 44.8, 48.8 (cover), 58 (adapter), panel cutout 45 +0.6/0, 60 min. vertical pitch, panel 1 to 5 thick; terminal numbering", confidence: high}
+- {id: S2, what: "Omron E5_C series brochure", url: "https://www.farnell.com/datasheets/2962629.pdf", gives: "same 48 x 48 front and key set across the family; not used for numbers", confidence: medium}
+- {id: S3, what: DigiKey E5CC-QX2ASM-800-ND, url: "https://www.digikey.com/en/products/detail/omron-automation-and-safety/E5CC-QX2ASM-800/7495140", gives: "price, stock; 48 x 48 attributes", confidence: high}
+- {id: V1, what: "Omron, E5CC getting-started video", url: "https://www.youtube.com/watch?v=uhs0oq_tD6c",
+  gives: "straight-on front of a panel-mounted E5CC throughout (854 x 480, about 4 px/mm); frame at 0:36 used", confidence: medium,
+  frames: ["0:36 front_straight"]}
+dimensions:
+- {name: bezel, value_mm: "48.0 x 48.0", source: S1, confidence: high}
+- {name: bezel thickness, value_mm: 4.0, source: S1, confidence: high}
+- {name: packing (Y92S-P8, in the box), value_mm: 1.0, source: S1, confidence: high}
+- {name: bezel back face to the rear of the terminal block, value_mm: 60.0, source: S1, confidence: high, note: "59.0 behind the panel's outer face"}
+- {name: bezel back face to the rear of the E53-COV17 cover, value_mm: 73.1, source: S1, confidence: high, note: "72.1 behind the panel's outer face; the cover is sold separately (not in BOM G83)"}
+- {name: body section, value_mm: "44.8 x 44.8", source: S1, confidence: high}
+- {name: terminal cover section, value_mm: "48.8 x 48.8", source: S1, confidence: high}
+- {name: adapter height over its bars, value_mm: 58.0, source: S1, confidence: high}
+- {name: panel cutout, value_mm: "45.0 +0.6/0 square", source: S1, confidence: high}
+- {name: bezel corner radius, value_mm: 3.2, uncertainty_mm: 0.3, source: "S1 front view (best IoU of 2.6, 3.2)", confidence: medium}
+- {name: "face inset (left, right, top, bottom from the center)", value_mm: "22.55, 22.55, 22.7, 20.0", uncertainty_mm: 0.3, source: "S1 front view, vector paths", confidence: high, photo_check: "V1: 22.29, 22.46, 22.38, 19.88"}
+- {name: display window, value_mm: "x -18.9 to 17.55, y -10.9 to 16.9", uncertainty_mm: 0.3, source: "S1 front view", confidence: high, photo_check: "V1 rectified: lands on the photo's window"}
+- {name: "keys: five, x pitch, center height, size, proud", value_mm: "8.5 at x = -17 to 17, y = -17.15, 4.5 x 3.4, 0.35", uncertainty_mm: 0.3, source: "S1 front and side views", confidence: high, photo_check: "V1: x centers within 0.3 mm"}
+- {name: adapter, value_mm: "48.0 wide, 19.1 deep from the panel's back face, bars 3.4, top bar x -12.9 to 17.1 (bottom bar point-mirrored), screws at (-20.6, 26.0) and (20.95, -26.2), heads 5.0 x 2.5 standing 4.9 behind the adapter", uncertainty_mm: 0.5, source: "S1 front, side and rear views (adapter width not dimensioned)", confidence: medium}
+- {name: "housing steps behind the bezel: full section, mid housing, terminal block start", value_mm: "26.5, 44.1 tall, 53.1", uncertainty_mm: 0.4, source: "S1 side view", confidence: medium}
+- {name: "terminals: columns x, top row y, pitch, M3 head", value_mm: "13.2, -0.3, -13.3; 17.4; 7.04 +/- 0.15; 5.5", source: "S1 rear view (its scale is 2 % off the front view's; values from the rear view's own scale)", confidence: medium}
+fidelity:
+  compared_to: "S1's published dimensions, measured on the built solids (bounding boxes per solid)"
+  checks:
+  - {name: bezel, stated_mm: "48.0 x 48.0", model_mm: "48.0 x 48.0", diff_pct: 0.0, mating: true}
+  - {name: bezel thickness, stated_mm: 4.0, model_mm: 4.0, diff_pct: 0.0, mating: false}
+  - {name: packing, stated_mm: 1.0, model_mm: 1.0, diff_pct: 0.0, mating: true}
+  - {name: depth from the bezel back face, stated_mm: 60.0, model_mm: 60.0, diff_pct: 0.0, mating: true}
+  - {name: depth with the cover, stated_mm: 73.1, model_mm: 73.1, diff_pct: 0.0, mating: true}
+  - {name: body section, stated_mm: 44.8, model_mm: 44.8, diff_pct: 0.0, mating: true, note: "fits the 45.0 cutout with 0.2 clearance"}
+  - {name: cover section, stated_mm: 48.8, model_mm: 48.8, diff_pct: 0.0, mating: false}
+  - {name: adapter height, stated_mm: 58.0, model_mm: 58.0, diff_pct: 0.0, mating: true}
+  result: every published dimension matched exactly
+validation:
+  drawing_silhouettes:
+    method: "S1 p. 14 rasterized per view at that view's own scale (front 0.99396, side 0.9965, rear 0.97589 pt/mm), outlines filled and opened (0.35 mm), compared with the CAD's orthographic silhouette; registration by whole-pixel shifts within 1 mm (recon/check_drawing.py). The side view is checked with the cover on and the panel drawn 2.9 thick, as Omron draws it."
+    views:
+    - {view: "side (cover on)", iou: 0.9517, boundary_mean_mm: 1.027, boundary_p95_mm: 4.917, shift_mm: [-0.08, -0.17], note: "the p95 is the leader arrowheads that touch the outline"}
+    - {view: front, iou: 0.943, boundary_mean_mm: 0.357, boundary_p95_mm: 1.083, shift_mm: [-0.08, -0.5], note: "includes the adapter bars and screws above and below the bezel"}
+    - {view: rear, iou: 0.9436, boundary_mean_mm: 0.392, boundary_p95_mm: 0.833, shift_mm: [0.33, -0.33]}
+  video_frames:
+    method: "recon/check_photos.py with the corners in recon/photo_points.json: face rectified by the corner homography; keys measured by threshold (their lit upper part, so centers sit high) and the face-inset line by its brightest pixels; pinhole camera (principal point at the frame center, square pixels, no distortion) by a focal-length scan with PnP on the corners and keys; IoU of the CAD in front of the panel (z >= 0) against a SAM 2.1 mask of the bezel"
+    views:
+    - {view: "V1 0:36 front_straight", f_px: "not constrained (a straight-on, panel-mounted unit: within 0.5 px RMS from 340 to 10250)", reprojection_rms_px: 1.13, reprojection_max_px: 1.94, n_points: 9, iou: 0.9411, iou_at_short_f: 0.9606, boundary_mean_px: 2.35, scale_px_per_mm: 4.03,
+       face_features_mm: "face-inset line edges within 0.32 mm; key x centers within 0.3 mm; key y centers 0.4 to 0.5 mm high (lit upper part; key 5 merges with its arrow legend, 0.86)"}
+  targets: "envelope and mating features within 1 %: met (exact); visible features within 2 %: met (drawing IoU 0.94 to 0.95, frame features within 0.3 mm)"
+  not_faithful: "legends, LCD segments and the label are not drawn; the terminal screws are simplified; the adapter's latch springs are drawn as plain bars; the frame comes from a 480p video, so it cannot resolve features under 0.5 mm"
+datums:
+  panel_face: {origin: [0, 0, 0], normal: [0, 0, -1], cutout_mm: "45.0 +0.6/0", panel_t: "1 to 5 recommended; drawn for 1.9 (enclosure door)", note: "packing (1 mm) between the bezel and this face; 60 mm min. vertical center pitch when mounted separately"}
+  bezel_front: {origin: [0, 0, 5.0], normal: [0, 0, 1]}
+  rear_terminals: {origin: [0, 0, -59.0], normal: [0, 0, -1], note: "rear of the screw terminals; wiring needs room behind this"}
+  rear_with_cover: {origin: [0, 0, -72.1], normal: [0, 0, -1], note: "with the E53-COV17 terminal cover (not in BOM G83)"}
+  terminals: {columns_x: [13.2, -0.3, -13.3], rows_y: [17.4, 10.36, 3.32, -3.72, -10.76, -17.8], numbering: "x = +13.2: 1 to 6; x = -0.3: 13 to 18; x = -13.3: 7 to 12 (top to bottom)", screw: M3}
+render: render.png, made by cad/library/render_library.py
+reconstruction_note: RECONSTRUCTION.md
