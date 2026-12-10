@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Renders of the HeatWave 102746 reconstruction and its stage (pyvista, headless).
 
-    xvfb-run -a -s "-screen 0 1920x1080x24" python cad/library/heatwave-labs/102746/render.py --out cad/library/heatwave-labs/102746
-    ... --turntable /tmp/hw-turntable.mp4     # also the turntable clip (and a GIF next to it)
-    ... --ortho /tmp/hw-ortho                 # orthographic face and side views at 2:1 for the fidelity overlay
+    xvfb-run -a -s "-screen 0 1920x1080x24" python cad/library/heatwave-labs/102746/render.py
+    ... --turntable /tmp/turntable.mp4   # also the turntable clip; its GIF goes to out/turntable.gif
+    ... --ortho /tmp/hw-ortho            # bare orthographic views at 2:1 for the fidelity overlay (/tmp only)
 
-Writes render.png (the heater), stage.png (the heater on its stage in the cell's -Z port) and views.png
-(face and side views with the drawing's dimensions as measured on the model). Every image is a render
-of a reconstruction, not a photo, and says so.
+Writes render.png (the heater, the library's thumbnail) into --out (default: this folder) and
+out/stage.png (the heater on its stage in the cell's -Z port) and out/views.png (face and side views
+with the dimensions as built) below it. Every image is a render of a reconstruction, not a photo, and
+says so.
 """
 from __future__ import annotations
 
@@ -87,6 +88,9 @@ def caption(img: Image.Image, lines: list[str], size=22) -> Image.Image:
     return img
 
 
+LOOK = dict(smooth_shading=True, specular=0.25, specular_power=20, ambient=0.28, diffuse=0.75)   # stills and clip
+
+
 def plotter(w=1600, h=1000):
     pl = pv.Plotter(off_screen=True, window_size=(w, h))
     pl.set_background("white")
@@ -100,8 +104,7 @@ def add_parts(pl, parts, opacity=None, tol=0.02):
         if m.n_points == 0:
             continue
         op = opacity.get(n, d.get("opacity", 1.0)) if opacity else d.get("opacity", 1.0)
-        pl.add_mesh(m, color=d["color"], smooth_shading=True, opacity=op, specular=0.25, specular_power=20,
-                    ambient=0.28, diffuse=0.75)
+        pl.add_mesh(m, color=d["color"], opacity=op, **LOOK)
 
 
 def render_heater(out: Path, dash="-01"):
@@ -148,7 +151,7 @@ def render_stage(out: Path):
                   "Split clamp on the stem's groove, Mo shields, 316 plate, 1/4 in. posts, Accu-Glass 15D-4TC2P-450 flange, "
                   "101470-03 connectors, beaded 16 AWG copper and the Type K pair to the in-vacuum D-type connector.",
                   f"Render of a reconstruction, not a photo. stage.py at {commit()}; custom parts agent-proposed."], 26)
-    img.save(out / "stage.png")
+    img.save(out / "out" / "stage.png")
 
 
 def ortho(parts, view: str, px_per_mm: float, size=(1400, 1000), center=(0, 0, 0)):
@@ -198,13 +201,15 @@ def render_views(out: Path, ortho_dir: Path | None, dash="-01"):
                   "Dimensions as built in build.py (z = 0 at the heating surface). Render of a reconstruction, not a photo; "
                   "HeatWave's own drawing is cited by URL in part.yaml, not reproduced.",
                   f"build.py at {commit()}"], 26)
-    img.save(out / "views.png")
+    img.save(out / "out" / "views.png")
 
 
-def turntable(path: Path, seconds=24, fps=30):
-    """Heater alone (one turn), then the stage assembling from below, then one turn of the stage."""
+def turntable(path: Path, seconds=24, fps=30, gif: Path | None = None):
+    """Heater alone (one turn), then the stage assembling from below, then one turn of the stage.
+
+    Every mesh is added once and its actor moved or hidden per frame: clearing the plotter each frame
+    loses the light kit and renders the parts flat."""
     import imageio.v2 as imageio
-    import cadquery as cq
     w, h = 1280, 720
     heater = H.heater("-01")
     tc = {k: dict(v, shape=v["shape"].translate((0, 0, H.datums("-01")["tc_bore"]["top_z"])))
@@ -213,48 +218,41 @@ def turntable(path: Path, seconds=24, fps=30):
     stage = S.build()
     for k in list(heater):
         stage.pop(k, None)
-    hm = {n: (mesh(d["shape"], 0.01), d["color"]) for n, d in heater.items()}
-    sm = {n: (mesh(d["shape"], 0.03), d["color"]) for n, d in stage.items()}
     order = ["stage_flange", "feedthrough_pins", "uhv_connector", "post_studs", "posts", "mount_plate", "shield_lower",
              "stem_clamp_px", "stem_clamp_mx", "screws_4_40", "shield_upper", "inline_connectors", "power_wires",
              "tc_extension", "beads"]
+    assert sorted(order) == sorted(stage), set(order) ^ set(stage)
+    pl = plotter(w, h)
+    ha = [pl.add_mesh(mesh(d["shape"], 0.01), color=d["color"], **LOOK) for d in heater.values()]
+    sa = {n: pl.add_mesh(mesh(stage[n]["shape"], 0.03), color=stage[n]["color"], **LOOK) for n in order}
     n1, n2, n3 = int(fps * seconds * 0.33), int(fps * seconds * 0.34), int(fps * seconds * 0.33)
     writer = imageio.get_writer(str(path), fps=fps, codec="libx264", quality=8, macro_block_size=16)
     frames_gif = []
-    pl = pv.Plotter(off_screen=True, window_size=(w, h))
-    pl.set_background("white")
-    pl.enable_anti_aliasing("ssaa")
-    title = ImageDraw.Draw
     for i in range(n1 + n2 + n3):
-        pl.clear()
-        if i < n1:     # heater alone, one turn, the heater placed at its part frame (heating surface z = 0)
+        if i < n1:     # heater alone, one turn, at its part frame (heating surface z = 0)
             a = 2 * math.pi * i / n1
-            for n, (m, c) in hm.items():
-                pl.add_mesh(m, color=c, smooth_shading=True, specular=0.25)
+            for act in ha:
+                act.SetPosition(0, 0, 0)
+            for act in sa.values():
+                act.SetVisibility(False)
             r = 95
             pl.camera_position = [(r * math.cos(a - 1.1), r * math.sin(a - 1.1), 40), (0, 0, -18), (0, 0, 1)]
             label = "HeatWave 102746-01 button heater + 101689-01 thermocouple (reconstruction)"
-        else:
+        else:          # heater at the stage's z_face; stage parts rise into place in turn, then one turn
             j = i - n1
-            k = min(1.0, j / n2) if j < n2 else 1.0
-            for n, (m, c) in hm.items():
-                pl.add_mesh(m.translate((0, 0, -12.0), inplace=False), color=c, smooth_shading=True, specular=0.25)
+            k = min(1.0, j / n2)
+            for act in ha:
+                act.SetPosition(0, 0, S.S.z_face)
             for idx, n in enumerate(order):
-                if n not in sm:
-                    continue
-                m, c = sm[n]
-                # each part rises into place in turn
-                t0 = idx / len(order)
-                u = min(1.0, max(0.0, (k - t0) * len(order) / 2.0))
-                dz = -120 * (1 - u) ** 2
-                if u <= 0:
-                    continue
-                pl.add_mesh(m.translate((0, 0, dz), inplace=False), color=c, smooth_shading=True, specular=0.2)
+                u = min(1.0, max(0.0, (k - idx / len(order)) * len(order) / 2.0))
+                sa[n].SetVisibility(u > 0)
+                sa[n].SetPosition(0, 0, -120 * (1 - u) ** 2)
             a = -1.0 + (2 * math.pi * (j - n2) / n3 if j >= n2 else 0.0)
-            r = 230
-            pl.camera_position = [(r * math.cos(a), r * math.sin(a), 30), (0, 0, -62), (0, 0, 1)]
+            r = 330   # the whole CF 4.5 flange (z down to -122) stays in frame below the caption
+            pl.camera_position = [(r * math.cos(a), r * math.sin(a), 60), (0, 0, -66), (0, 0, 1)]
             label = ("Stage builds up: flange, posts, plate, shields, groove clamp, connectors, wiring" if j < n2
                      else "102746-01 on its stage: Accu-Glass 15D-4TC2P-450 flange, groove clamp, Mo shields")
+        pl.render()   # screenshot() renders only on its first call; actor moves need an explicit render
         img = Image.fromarray(pl.screenshot(return_img=True))
         caption(img, [label, f"Render of a reconstruction from HeatWave's drawings, not a photo. {commit()}"], 22)
         writer.append_data(np.asarray(img))
@@ -262,7 +260,7 @@ def turntable(path: Path, seconds=24, fps=30):
             frames_gif.append(img.resize((640, 360)))
     writer.close()
     pl.close()
-    frames_gif[0].save(path.with_suffix(".gif"), save_all=True, append_images=frames_gif[1:], duration=100, loop=0)
+    frames_gif[0].save(gif or path.with_suffix(".gif"), save_all=True, append_images=frames_gif[1:], duration=100, loop=0)
 
 
 def main() -> int:
@@ -272,7 +270,7 @@ def main() -> int:
     ap.add_argument("--ortho", type=Path, help="also save the bare orthographic views here (fidelity overlay)")
     ap.add_argument("--turntable", type=Path, help="write the turntable MP4 here (and a GIF next to it)")
     a = ap.parse_args()
-    a.out.mkdir(parents=True, exist_ok=True)
+    (a.out / "out").mkdir(parents=True, exist_ok=True)
     todo = a.only or ["heater", "stage", "views"]
     if "heater" in todo:
         render_heater(a.out)
@@ -281,7 +279,7 @@ def main() -> int:
     if "views" in todo:
         render_views(a.out, a.ortho)
     if a.turntable:
-        turntable(a.turntable)
+        turntable(a.turntable, gif=a.out / "out" / "turntable.gif")
     print("done")
     return 0
 

@@ -6,7 +6,12 @@
 # (drawn 2:1, but the title block says "do not scale drawing"); low = read from a photo or agent-proposed.
 
 vendor: HeatWave Labs, Inc.
+manufacturer: HeatWave Labs, Inc.
 part_number: "102746"
+bom_line: "design/growth/bom.csv G11 (qty 1)"
+frame: >-
+  origin at the center of the heating surface (the top of the alumina rim); +Z out of the heating
+  surface; the stem along -Z; the two leads on the -Y side; the element runs parallel to Y
 dash_numbers:
   "-01": {stem_length_in: 1.00, body_thickness_in: 0.30, groove_to_stem_end_in: 0.46, note: "default here: long stem, clamp at its groove"}
   "-02": {stem_length_in: 0.40, body_thickness_in: 0.32, groove_to_stem_end_in: 0.06, note: "short stem, made to sit in HeatWave's 101251 or 101491 shield housings"}

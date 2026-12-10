@@ -9,7 +9,7 @@ HeatWave's product photo on https://www.cathode.com/h_uhv.htm for what the drawi
 HeatWave's drawings say they may not be reproduced, so none is committed: cite them by URL.
 
     python cad/library/heatwave-labs/102746/build.py               # self-check, exit 1 on a failure
-    python cad/library/heatwave-labs/102746/build.py --export DIR  # also STEP and STL of each dash
+    python cad/library/heatwave-labs/102746/build.py --export DIR  # also a STEP of each dash (--stl adds STL)
 
 Part frame (mm): origin at the center of the heating surface (the top of the alumina rim, where a
 carrier or sample rests), +Z out of the heating surface, the stem along -Z, the two power leads on
@@ -196,11 +196,32 @@ def datums(dash: str = "-01", p: Params = P) -> dict:
     }
 
 
+def build(source: str = "auto", dash: str = "-01"):
+    """The parts library's API (cad/library/libcad.py): (Workplane, source used). HeatWave publishes no
+    CAD for this heater, so the reconstruction is the only source and "vendor" raises."""
+    if source == "vendor":
+        raise FileNotFoundError("HeatWave publishes no CAD for the 102746; build.py's reconstruction is the source")
+    if source not in ("auto", "drawing"):
+        raise ValueError(source)
+    return heater_solid(dash), "drawing"
+
+
+def _libcad_datums(dash: str = "-01") -> dict:
+    """datums() in the library's DATUMS form: 'point' becomes 'origin', lists become tuples."""
+    out = {}
+    for k, v in datums(dash).items():
+        out[k] = {("origin" if kk == "point" else kk): (tuple(vv) if isinstance(vv, list) else vv) for kk, vv in v.items()}
+    return out
+
+
 def placed(shape: cq.Workplane, origin=(0.0, 0.0, 0.0), rot_z_deg: float = 0.0) -> cq.Workplane:
     """Put a part-frame shape into a subsystem frame: rotate about +Z, then move the heating surface's
     center to `origin`. The growth cell uses origin (0, 0, -12) and no rotation (leads toward the front, -Y)."""
     s = shape.rotate((0, 0, 0), (0, 0, 1), rot_z_deg) if rot_z_deg else shape
     return s.translate(cq.Vector(*origin))
+
+
+DATUMS = _libcad_datums("-01")   # the library's form, for the default dash; datums(dash) for either
 
 
 # ------------------------------------------------------------------------------- thermocouple 101689
@@ -337,19 +358,23 @@ def check_yaml(p: Params = P) -> list[tuple[str, bool, str]]:
     return R
 
 
-def export(out: Path) -> None:
+def export(out: Path, stl: bool = False) -> None:
+    """STEP of each dash number (body, element, leads as named solids); STL of the merged solid with stl=True."""
     out.mkdir(parents=True, exist_ok=True)
     for dash in DASHES:
         assy = cq.Assembly(name=f"heatwave_102746{dash}")
         for n, d in heater(dash).items():
             assy.add(d["shape"], name=n, color=cq.Color(d["color"]))
         assy.export(str(out / f"heatwave_102746{dash}.step"))
-        cq.exporters.export(heater_solid(dash), str(out / f"heatwave_102746{dash}.stl"), tolerance=0.02, angularTolerance=0.1)
+        if stl:
+            cq.exporters.export(heater_solid(dash), str(out / f"heatwave_102746{dash}.stl"), tolerance=0.02,
+                                angularTolerance=0.1)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--export", type=Path, help="write STEP and STL of each dash number here")
+    ap.add_argument("--export", type=Path, help="write a STEP of each dash number here")
+    ap.add_argument("--stl", action="store_true", help="with --export, also write an STL of each dash number")
     ap.add_argument("--datums", action="store_true", help="print the datums as YAML (to paste into part.yaml)")
     a = ap.parse_args()
     if a.datums:
@@ -360,8 +385,8 @@ def main() -> int:
     for c, ok, m in res:
         print(f"{'pass' if ok else 'FAIL'}  {c}: {m}")
     if a.export:
-        export(a.export)
-        print(f"wrote STEP and STL to {a.export}")
+        export(a.export, stl=a.stl)
+        print(f"wrote STEP{' and STL' if a.stl else ''} to {a.export}")
     return 0 if all(ok for _, ok, _ in res) else 1
 
 
