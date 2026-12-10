@@ -37,8 +37,12 @@ HERE = Path(__file__).resolve().parent
 @dataclass(frozen=True)
 class P:
     # --- Envelope and utilities: TA DMA 850 Site Preparation Guide, Rev K (Jan 2024), p. 5 and 6. HIGH.
-    width: float = 380.0            # "Width: 38 cm (15 in)"
-    depth: float = 470.0            # "Depth: 47 cm (18.5 in)"
+    site_width: float = 380.0       # "Width: 38 cm (15 in)": kept as the site envelope for bench layout (datum)
+    width: float = 310.0            # body at its widest (the base), from TA's own CAD: the front wireframe in S4 at
+                                    #   0:33.8 with a camera fitted to 7 landmarks (fidelity.py, rms 3 mm). TA's photo
+                                    #   (S1 p.5) and ghost render (S3) agree (300 to 316). 380 cannot be the body: at
+                                    #   TA's 535 mm height the images would then be 658 mm tall. MEDIUM, +/-8
+    depth: float = 470.0            # "Depth: 47 cm (18.5 in)". No TA side view checks it (LOW for the body itself)
     height_closed: float = 535.0    # "Height with furnace CLOSED: 53.5 cm (21 in)"
     height_open: float = 685.0      # "Height with furnace OPEN: 68.5 cm (27 in)"
     mass_kg: float = 34.0           # "Weight: 34 kg (75 lbs)"
@@ -47,30 +51,35 @@ class P:
     foot_d: float = 32.0            # photo estimate (LOW)
     base_top: float = 135.0         # seam between the base band and the side covers (MEDIUM, +/-15)
     deck_z: float = 372.0           # body top under the furnace = top of the bronze panel (MEDIUM, +/-10)
-    body_taper_deg: float = 3.0     # side covers lean in, photo estimate (LOW)
+    body_taper_deg: float = 2.3     # side covers lean in: wireframe 309 at the base, 291 at the shoulders (MEDIUM)
     corner_r: float = 45.0          # plan-view corner radius, photo estimate (LOW)
-    panel_top_w: float = 300.0      # bronze front panel, width at its top edge (MEDIUM, +/-10)
-    panel_waist_w: float = 236.0    # narrowest width, at about z=215 (MEDIUM)
-    panel_bottom_w: float = 262.0   # near the bottom (MEDIUM)
+    panel_top_w: float = 215.0      # bronze front panel at its top edge: TA wireframe 211 to 217, ghost 237 (MEDIUM, +/-12)
+    panel_top_z: float = 367.0      # its top edge, a dark strip of shell above it: wireframe 361, ghost 369 (MEDIUM)
+    panel_half_w: tuple = ((320.0, 104.0), (259.0, 102.0), (200.0, 97.0), (136.0, 91.0), (90.0, 83.0),
+                           (46.0, 74.0), (28.0, 60.0), (21.0, 34.0))   # (z, half-width) down the sides, wireframe
     panel_t: float = 16.0           # how far the panel stands proud of the body (LOW)
     screen_w: float = 115.2         # 5.7 in 4:3 touch screen, active area; site-guide front image gives
     screen_h: float = 86.4          #   119 x 84 mm (MEDIUM: the diagonal is inferred, not stated by TA)
     screen_zc: float = 275.0        # screen center height (MEDIUM, +/-8)
-    hood_w: float = 160.0           # recessed bronze hood around the screen (MEDIUM)
-    hood_h: float = 146.0
-    hood_depth: float = 10.0        # shallow bezel: TA's front image shows the screen nearly flush with a short
-                                    #   overhang at the top (LOW). Must stay in front of the shell (checked).
+    hood_w: float = 164.0           # bezel opening, top edge width (wireframe 163.8; MEDIUM)
+    hood_w_bottom: float = 149.0    # bottom edge width (wireframe; MEDIUM)
+    hood_top_z: float = 348.0       # opening top edge (wireframe and ghost agree within 3 mm)
+    hood_bottom_z: float = 214.0    # opening bottom edge (wireframe 214 to 217; the screen sits low under a deep visor)
+    hood_depth: float = 22.0        # screen recess: the GCA photo and ghost render show a deep bronze visor (LOW);
+                                    #   the pocket is cut through the shell too, so the screen sits in it (checked)
     logo_zc: float = 168.0          # oval TA badge under the screen (MEDIUM)
     badge_zc: float = 46.0          # "DISCOVERY DMA850" plate (MEDIUM)
-    power_zc: float = 128.0         # green-ringed power button, right side near the front (MEDIUM)
+    power_zc: float = 136.0         # green-ringed power button, right side near the front: ghost fit (MEDIUM)
     power_y: float = 40.0
     gasport_zc: float = 362.0       # 1/8 in tube fitting on the left shoulder (MEDIUM); TA supplies 1/8 in
-    gasport_y: float = 60.0         #   polyethylene tubing (site guide p. 6); function not stated by TA
+    gasport_y: float = 95.0         #   polyethylene tubing (site guide p. 6); function not stated by TA. Depth from
+                                    #   two views: the front wireframe fixes x and z, the 3/4 render gives 90 to 105
+    gasport_reach: float = 56.0     # tube end beyond the body side (wireframe 51 to 57: two hexes and a tube end)
     # --- Furnace (hinged hood: collar + box). Hinge at the back, opened by hand: TA video egR8QpDcZOg
     #     at 3:52-3:57 and the clamp videos (bore faces the camera behind the clamp). MEDIUM-LOW.
     furn_front_y: float = 45.0      # collar front face behind the panel top (MEDIUM, +/-10)
-    collar_w0: float = 220.0        # collar width at its base, front view (MEDIUM, +/-8)
-    collar_w1: float = 196.0        # at its top
+    collar_w0: float = 212.0        # collar width at its base, front view: TA wireframe 210 (MEDIUM, +/-6)
+    collar_w1: float = 184.0        # at its top: wireframe 179, ghost 189
     collar_top: float = 448.0       # collar/box seam (MEDIUM, +/-8)
     collar_rear_y: float = 265.0    # (LOW, +/-25)
     chamfer_start_y: float = 215.0  # rear corners chamfered in plan (TA wireframe at 0:26) (LOW)
@@ -91,7 +100,8 @@ class P:
     hinge_y: float = 283.0          # hinge pin axis: set so that the open height is 685 mm with the
     hinge_z: float = 452.0          #   bore standing just behind the clamp, as TA's videos show (LOW, +/-25)
     knob_d: float = 26.0            # knurled knob on the collar's right side (MEDIUM); function unconfirmed
-    knob_zc: float = 420.0
+    knob_zc: float = 425.0          # fidelity.py: front wireframe 427.5, ghost 421 (MEDIUM)
+    knob_reach: float = 12.5        # stem plus knurled disc beyond the collar side (wireframe: faces 219 mm apart)
     knob_y: float = 95.0
     notch_w: float = 44.0           # front notch with the black latch (MEDIUM)
     notch_h: float = 34.0
@@ -230,24 +240,28 @@ def body_parts(p: P) -> dict:
     except Exception:
         pass
     # Front panel (bronze), waisted outline in front view.
-    tw, ww, bw = p.panel_top_w / 2, p.panel_waist_w / 2, p.panel_bottom_w / 2
     zt = p.deck_z
-    right = [(tw, zt), (tw, zt - 40), (ww + 10, 280), (ww, 215), (ww + 4, 150), (bw, 80),
-             (bw - 6, 40), (bw - 30, 22)]
+    right = [(p.panel_top_w / 2, p.panel_top_z)] + [(hw_, z) for (z, hw_) in p.panel_half_w]
     pts = right + [(-x, z) for (x, z) in reversed(right)]
     panel = _front_extrude(pts, 0.0, p.panel_t + 12)
     # Screen hood: tapered pocket in the panel.
     hz = p.screen_zc
-    hood_cut = (cq.Workplane("XZ").workplane(offset=0.5).center(0, hz).rect(p.hood_w, p.hood_h)
-                .workplane(offset=p.hood_depth).rect(p.screen_w + 14, p.screen_h + 12).loft())
-    hood_cut = hood_cut.translate((0, 0, 0))
-    hb = hood_cut.val().BoundingBox()
-    hood_cut = hood_cut.translate((0, -hb.ymin, 0))   # pocket from y=0 into the panel
-    panel = panel.cut(hood_cut)
+
+    def bezel(grow: float, depth: float) -> cq.Workplane:
+        front = [(-p.hood_w / 2 - grow, p.hood_top_z + grow), (p.hood_w / 2 + grow, p.hood_top_z + grow),
+                 (p.hood_w_bottom / 2 + grow, p.hood_bottom_z - grow),
+                 (-p.hood_w_bottom / 2 - grow, p.hood_bottom_z - grow)]
+        w = (cq.Workplane("XZ").polyline(front).close()
+             .workplane(offset=depth).center(0, hz).rect(p.screen_w + 14 + 2 * grow, p.screen_h + 12 + 2 * grow)
+             .loft())
+        return w.mirror("XZ")      # XZ lofts toward -y; mirrored, the pocket runs from y=0 back to y=depth
+
+    panel = panel.cut(bezel(0.0, p.hood_depth))
+    shell = shell.cut(bezel(1.0, p.hood_depth + 3.0))   # 1 mm larger, hidden behind the panel's walls
     parts["front_panel"] = Part(panel.val(), BRONZE, "body", note="bronze panel; shape from TA images")
     parts["body_shell"] = Part(shell.val(), CHARCOAL, "body", note="base band, side covers, back")
-    screen = _box(-p.screen_w / 2, p.screen_w / 2, p.hood_depth - 1.0, p.hood_depth + 1.0,
-                  hz - p.screen_h / 2, hz + p.screen_h / 2)
+    screen = _box(-p.screen_w / 2, p.screen_w / 2, p.hood_depth - 2.0, p.hood_depth,
+                  hz - p.screen_h / 2, hz + p.screen_h / 2)   # sits on the pocket floor
     parts["touch_screen"] = Part(screen.val(), GLASS, "body", note="5.7 in class color touch screen")
     logo = cq.Workplane("XZ").center(0, p.logo_zc).ellipse(17, 10).extrude(2.0).translate((0, 0.6, 0))
     parts["ta_badge"] = Part(logo.val(), STEEL, "body")
@@ -260,7 +274,10 @@ def body_parts(p: P) -> dict:
     side_x = -(hw - (p.gasport_zc - p.base_top) * math.tan(math.radians(p.body_taper_deg)))
     hexb = (cq.Workplane("YZ").polygon(6, 11.1 / math.cos(math.pi / 6)).extrude(14.0)
             .translate((side_x - 14.0, p.gasport_y, p.gasport_zc)))
-    stub = _cyl_x(3.175, side_x - 34.0, side_x - 14.0, p.gasport_y, p.gasport_zc)
+    nut = (cq.Workplane("YZ").polygon(6, 11.1 / math.cos(math.pi / 6)).extrude(10.0)
+           .translate((side_x - 30.0, p.gasport_y, p.gasport_zc)))
+    stub = _cyl_x(3.175, side_x - p.gasport_reach, side_x - 14.0, p.gasport_y, p.gasport_zc)
+    hexb = hexb.union(nut)
     parts["gas_port"] = Part(hexb.union(stub).val(), STEEL, "body",
                              note="1/8 in tube fitting; TA supplies 1/8 in tubing (site guide p. 6)")
     # Deck seat ring around the shield stack, with screw heads.
@@ -326,10 +343,12 @@ def furnace_parts(p: P) -> dict:
     parts["furnace_latch"] = Part(latch.val(), DARK, "furnace", "furnace",
                                   note="black latch in the front notch (function inferred from video 3:57)")
     kx = p.collar_w0 / 2 - inset * (p.knob_zc - zp) / (p.collar_top - zp)
-    knob = _cyl_x(10.0, kx - 2, kx + 6, p.knob_y, p.knob_zc).union(
-        cq.Workplane("YZ").polygon(30, p.knob_d).extrude(14.0).translate((kx + 6, p.knob_y, p.knob_zc)))
+    knob = _cyl_x(10.0, kx - 2, kx + 3, p.knob_y, p.knob_zc).union(
+        cq.Workplane("YZ").polygon(30, p.knob_d).extrude(p.knob_reach - 3.0).translate((kx + 3, p.knob_y, p.knob_zc)))
     parts["furnace_knob"] = Part(knob.val(), STEEL, "furnace", "furnace",
-                                 note="knurled knob; function not stated by TA")
+                                 note="knurled knob, right; function not stated by TA")
+    parts["furnace_knob_left"] = Part(knob.mirror("YZ").val(), STEEL, "furnace", "furnace",
+                                      note="knurled knob, left: TA wireframe S4 0:33.8 (hidden in the 3/4 images)")
     arms = None
     for sx in (-1, 1):
         x0, x1 = sorted((sx * 54.0, sx * 66.0))
@@ -581,6 +600,9 @@ def datums(p: P = P(), theta_open: float | None = None) -> dict:
         "frame": "x right (from the front), y back from the front face, z up from the bench top",
         "feet_plane": {"z": 0.0},
         "footprint": {"x": [-p.width / 2, p.width / 2], "y": [0.0, p.depth]},
+        "site_envelope": {"x": [-p.site_width / 2, p.site_width / 2], "y": [0.0, p.depth],
+                          "z_closed": p.height_closed, "z_open": p.height_open,
+                          "note": "TA's site-guide figures; reserve this on the bench (the body is narrower)"},
         "front_face": {"y": 0.0, "normal": [0, -1, 0]},
         "clamp_axis": {"point": [0.0, p.axis_y, stack_top_z(p)], "dir": [0, 0, 1],
                        "uncertainty_mm": {"y": 30.0, "x": 5.0}},
@@ -606,7 +628,7 @@ def datums(p: P = P(), theta_open: float | None = None) -> dict:
         },
         "loading_window_open": {
             "note": "space clear of the instrument with the furnace open (checked in build.py)",
-            "x": [-p.width / 2, p.width / 2], "y": [0.0, p.axis_y + 25.0],
+            "x": [-p.site_width / 2, p.site_width / 2], "y": [0.0, p.axis_y + 25.0],
             "z": [round(zs + 2.0, 3), p.height_open]},
         "service": {"wall_gap_min": p.wall_gap, "table": [p.table_w, p.table_d],
                     "power_control_box": [p.pcb_w, p.pcb_d, p.pcb_h]},
@@ -635,6 +657,7 @@ ALLOWED = {
     frozenset({"body_shell", "hinge_brackets"}), frozenset({"body_shell", "deck_seat_ring"}),
     frozenset({"furnace_hood", "furnace_plate"}), frozenset({"furnace_hood", "furnace_heater"}),
     frozenset({"furnace_hood", "furnace_latch"}), frozenset({"furnace_hood", "furnace_knob"}),
+    frozenset({"furnace_hood", "furnace_knob_left"}),
     frozenset({"furnace_hood", "hinge_arms"}), frozenset({"furnace_plate", "furnace_heater"}),
     frozenset({"furnace_plate", "furnace_latch"}),
     frozenset({"shield_stack", "stack_top_plate"}), frozenset({"stack_top_plate", "clamp_posts"}),
@@ -676,12 +699,16 @@ def run_checks(p: P = P(), verbose: bool = True) -> tuple[bool, list]:
     allshapes = [v.shape for k, v in closed.items() if not k.startswith("_") and k != "gas_port"]
     x0, y0, z0, x1, y1, z1 = tight_bbox(cq.Compound.makeCompound(allshapes))
     gp = tight_bbox(closed["gas_port"].shape)
-    row("side gas fitting protrudes past TA's width (excluded from it)", round(-(gp[0] - x0), 1), "report", "",
-        "mm", True, "left shoulder; TA's 38 cm is taken as the body")
-    for nm, val, tgt in (("width", x1 - x0, p.width), ("depth", y1 - y0, p.depth),
-                         ("height closed", z1, p.height_closed)):
+    row("side gas fitting protrudes past the body (excluded from its width)", round(-(gp[0] - x0), 1), "report",
+        "", "mm", True, "left shoulder")
+    for nm, val, tgt, src in (("body width", x1 - x0, p.width, "TA's CAD (S4 0:33.8)"),
+                              ("depth", y1 - y0, p.depth, "TA site guide"),
+                              ("height closed", z1, p.height_closed, "TA site guide")):
         dev = abs(val - tgt) / tgt * 100
-        row(f"envelope {nm} vs TA site guide", round(val, 1), tgt, "2 %", "mm", dev <= 2.0, f"{dev:.2f} %")
+        row(f"envelope {nm} vs {src}", round(val, 1), tgt, "2 %", "mm", dev <= 2.0, f"{dev:.2f} %")
+    overall = max(x1, gp[3]) - min(x0, gp[0])
+    row("site guide's 38 cm width vs the body with its fittings (not a pass/fail)", round(overall, 1), p.site_width,
+        "report", "mm", True, f"{overall - p.site_width:+.0f} mm; the site_envelope datum keeps TA's figure for layout")
     th = open_angle(p)
     opened = build_parts(p, "open", "3pb", theta=th)
     zmax_open = tight_bbox(cq.Compound.makeCompound(
@@ -761,20 +788,39 @@ def run_checks(p: P = P(), verbose: bool = True) -> tuple[bool, list]:
     stroke_needed = (win[1] - (zs + p.foil_t))
     row("drive travel reaches the 25 um foil from loading position", round(stroke_needed, 2),
         f"<= {p.travel / 2:g}", "", "mm", stroke_needed <= p.travel / 2)
+    # Fidelity against TA's CAD images (fidelity.py): camera fitted to centerline and hood landmarks,
+    # every other landmark and key length measured in that view.
+    import fidelity as FID  # noqa: WPS433 (imports build; loaded here to avoid a cycle at import time)
+    fres, fworst = FID.run(p, verbose=False)
+    row("fidelity: worst key length vs TA's CAD wireframe and ghost render", round(fworst, 2),
+        "<= 1", "", "x tol", fworst <= 1.0,
+        f"camera fit rms {fres['front']['camera']['fit_rms_mm']} mm (front), "
+        f"{fres['ghost']['camera']['fit_rms_mm']} mm (3/4); tol = max(2 %, 2-sigma pick band)")
     # part.yaml datums in sync with the code.
     try:
         import yaml  # noqa: WPS433
         y = yaml.safe_load((HERE / "part.yaml").read_text())
         dy = y.get("datums", {})
         diffs = []
-        for key, path in (("sample_plane_3pb", ("z",)), ("stack_top", ("z",))):
-            v_yaml = dy.get(key, {}).get(path[0])
-            v_code = d[key][path[0]]
-            if v_yaml is None or abs(float(v_yaml) - float(v_code)) > 0.1:
-                diffs.append(f"{key}: yaml {v_yaml} vs code {v_code}")
-        h = dy.get("furnace_hinge_axis", {})
-        if abs(float(h.get("open_deg", -1)) - d["furnace_hinge_axis"]["open_deg"]) > 0.2:
-            diffs.append(f"open_deg: yaml {h.get('open_deg')} vs code {d['furnace_hinge_axis']['open_deg']}")
+
+        def leaves(v, path=""):
+            if isinstance(v, dict):
+                for k2, v2 in v.items():
+                    yield from leaves(v2, f"{path}.{k2}")
+            elif isinstance(v, (list, tuple)):
+                for i, v2 in enumerate(v):
+                    yield from leaves(v2, f"{path}[{i}]")
+            elif isinstance(v, (int, float)) and not isinstance(v, bool):
+                yield path, float(v)
+
+        for key in ("feet_plane", "footprint", "site_envelope", "front_face", "clamp_axis", "stack_top",
+                    "clamp_plate_top", "sample_plane_3pb", "supports_3pb_x", "loop_window", "furnace_hinge_axis",
+                    "loading_path_3pb", "loading_window_open"):
+            code = dict(leaves(d[key]))
+            yml = dict(leaves(dy.get(key, {})))
+            for path, v in code.items():
+                if path not in yml or abs(yml[path] - v) > 0.1:
+                    diffs.append(f"{key}{path}: yaml {yml.get(path)} vs code {round(v, 3)}")
         row("part.yaml datums match the code", len(diffs), 0, "0.1 mm", "diffs", not diffs, "; ".join(diffs))
     except FileNotFoundError:
         row("part.yaml datums match the code", "missing", 0, "", "", False)
@@ -805,7 +851,7 @@ def export_step(p: P, out: Path) -> list:
 
 
 # ---------------------------------------------------------------- library interface (cad/library/libcad.py)
-OPEN_DEG = 84.64   # open_angle(P()) to 0.01 deg; run_checks fails if the solver and this drift apart
+OPEN_DEG = 86.14   # open_angle(P()) to 0.01 deg; run_checks fails if the solver and this drift apart
 
 
 def build(source: str = "auto", p: P = P(), state: str = "closed", clamp: str = "3pb"):

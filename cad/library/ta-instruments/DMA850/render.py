@@ -4,7 +4,7 @@ and a clip (turntable, the hood opening, a foil threaded through the 3-point loo
 
     xvfb-run -a -s "-screen 0 1920x1080x24" python render.py --out out            # stills
     xvfb-run -a -s "-screen 0 1920x1080x24" python render.py --out out --video    # also MP4 and GIF
-    ... python render.py --compare TA_IMAGE.jpg --out /tmp/cmp                     # side-by-side, /tmp only
+    (comparisons with TA's images: fidelity.py)
 
 Every image says it is a render of a reconstruction, not a photo and not TA's CAD. The motion in the
 clip is replayed against the same interference rules as build.py before any frame is drawn.
@@ -183,7 +183,7 @@ def stills(out: Path, p: B.P) -> list:
     img.paste(left, (0, 0))
     img.paste(right, (900, 0))
     label(img, "TA Instruments Discovery DMA 850 (BOM M91): reconstruction",
-          "Left: furnace closed (535 mm tall). Right: hood swung up by hand to 84.6 deg (685 mm, TA's figure), "
+          f"Left: furnace closed (535 mm tall). Right: hood swung up by hand to {th:.1f} deg (685 mm, TA's figure), "
           "3-point bending clamp at 20 mm span with a foil specimen.")
     img.save(HERE / "render.png")
     made.append(HERE / "render.png")
@@ -311,39 +311,13 @@ def video(out: Path, p: B.P, fps=24) -> list:
     return [mp4, gif, report]
 
 
-def compare(ta_image: Path, out: Path, p: B.P, az: float, el: float, dist: float, focal_z: float) -> Path:
-    """Side by side with a TA image at about the same view (written to `out`, keep it in /tmp)."""
-    ta = Image.open(ta_image).convert("RGB")
-    W, H = 800, int(800 * ta.size[1] / ta.size[0])
-    ta = ta.resize((W, H))
-    sc = Scene(p, "3pb", size=(W, H))
-    sc.pose(0.0)
-    f = (0, 235, focal_z)
-    sc.camera(cam_orbit(az, el, dist, f), f)
-    im = sc.shot()
-    sc.pl.close()
-    both = Image.new("RGB", (2 * W, H), "white")
-    both.paste(ta, (0, 0))
-    both.paste(im, (W, 0))
-    fn = out / f"compare_{ta_image.stem}.png"
-    out.mkdir(parents=True, exist_ok=True)
-    both.save(fn)
-    return fn
-
-
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=HERE / "out")
     ap.add_argument("--video", action="store_true")
     ap.add_argument("--no-stills", action="store_true")
-    ap.add_argument("--compare", type=Path, default=None)
-    ap.add_argument("--cam", type=float, nargs=4, default=(24.0, 8.0, 1900.0, 270.0),
-                    help="az el dist focal_z for --compare")
     a = ap.parse_args(argv)
     p = B.P()
-    if a.compare:
-        print(compare(a.compare, a.out, p, *a.cam))
-        return 0
     if not a.no_stills:
         for f in stills(a.out, p):
             print("wrote", f)
