@@ -239,8 +239,10 @@ def main() -> int:
                        "height (100.39) disagrees with the table (103.3): camera fits to three product photos (focal length, pose and "
                        "principal point free) show the lower flow-body tier 2.9 mm taller than drawn, so everything above it is raised "
                        "by DZ = 2.913; structure from motion on video V2 confirms the housing's drawn height (76.6 +- 0.5 against "
-                       "76.14). Features the drawing lacks (end-screw heights, FLOW recess) are back-projected from the fitted "
-                       "photos, and the DB-9's position from five units in S6 and S8 (S5's connector is pasted in). Validation: "
+                       "76.14); VGGT on CPU agrees at the 5 to 10 % level. Features the drawing does not settle (end-screw heights, "
+                       "FLOW label, housing bottom) are back-projected from the fitted photos and corrected for each photo's bias, "
+                       "measured on edges of known position; the DB-9's position comes from five units in S6 and S8 (S5's "
+                       "connector is pasted in). Validation: "
                        "each reference photo refitted with the final mesh (shape fixed). "
                        "See ../RECONSTRUCTION.md."),
             "reconstruction": recon,
@@ -250,8 +252,17 @@ def main() -> int:
                 "views": views,
                 "previous_model_S5": {"iou": s5_prev["iou"], "kp_rms_px": s5_prev["kp_rms_px"], "sil_rms_px": s5_prev["sil_rms_px"]},
             },
-            "intrinsics": {v["id"]: {"f_px": v["f_px"], "f_sd_px": v["f_sd_px"], "principal_point_px": v["principal_point_px"],
-                                     "image_px": v["image_px"], "distortion": "none fitted (product photos)"} for v in val["views"]},
+            "intrinsics": {**{v["id"]: {"f_px": v["f_px"], "f_sd_px": v["f_sd_px"], "principal_point_px": v["principal_point_px"],
+                                        "image_px": v["image_px"], "distortion": "none fitted (product photos)"} for v in val["views"]},
+                           "V2 (video, pycolmap self-calibrated)": {
+                               "f_px": {"back face and top model (28 images, 0.429 px)": 885.4, "front face model (34 images, 0.757 px)": 894.0},
+                               "k1": {"back face and top model": -0.0060, "front face model": -0.0083}, "camera_model": "SIMPLE_RADIAL",
+                               "principal_point_px": "fixed at the image center", "image_px": [1920, 1080],
+                               "record": "validation/sfm/README.md"},
+                           "V2 (VGGT-1B on CPU, not used)": {
+                               "f_px_median_full_frames": 978, "f_px_range_full_frames": [969, 997],
+                               "note": "7 to 10 % longer than pycolmap's; 1695 to 2015 px with the background blanked",
+                               "record": "validation/sfm/vggt/README.md"}},
             "datums": json.loads(json.dumps(m.DATUMS, default=float)),
             "joints": ["Process ports: Swagelok SS-400-1-2 (1/8 NPT male) made up 7.39 mm into the tapered port, PTFE tape.",
                        "Mounting: 2 x 8-32 socket head screws from behind the panel through a 6061 spacer (G77) into the base holes (8.89 mm thread).",

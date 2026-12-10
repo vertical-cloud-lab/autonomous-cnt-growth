@@ -71,10 +71,11 @@ sources:
 method: 'Every feature read from the drawing''s vector paths (1 pt = 1 mm; horizontals scaled to W and D). The drawing''s
   height (100.39) disagrees with the table (103.3): camera fits to three product photos (focal length, pose and
   principal point free) show the lower flow-body tier 2.9 mm taller than drawn, so everything above it is raised
-  by DZ = 2.913; structure from motion on video V2 confirms the housing''s drawn height (76.6 +- 0.5 against 76.14).
-  Features the drawing lacks (end-screw heights, FLOW recess) are back-projected from the fitted photos, and the
-  DB-9''s position from five units in S6 and S8 (S5''s connector is pasted in). Validation: each reference photo
-  refitted with the final mesh (shape fixed). See ../RECONSTRUCTION.md.'
+  by DZ = 2.913; structure from motion on video V2 confirms the housing''s drawn height (76.6 +- 0.5 against 76.14);
+  VGGT on CPU agrees at the 5 to 10 % level. Features the drawing does not settle (end-screw heights, FLOW label,
+  housing bottom) are back-projected from the fitted photos and corrected for each photo''s bias, measured on edges
+  of known position; the DB-9''s position comes from five units in S6 and S8 (S5''s connector is pasted in). Validation:
+  each reference photo refitted with the final mesh (shape fixed). See ../RECONSTRUCTION.md.'
 reconstruction:
 - feature: overall W x D x H
   value_mm: 91.1 x 26.7 x 103.3
@@ -630,6 +631,26 @@ intrinsics:
     principal_point_px: *id005
     image_px: *id006
     distortion: none fitted (product photos)
+  V2 (video, pycolmap self-calibrated):
+    f_px:
+      back face and top model (28 images, 0.429 px): 885.4
+      front face model (34 images, 0.757 px): 894.0
+    k1:
+      back face and top model: -0.006
+      front face model: -0.0083
+    camera_model: SIMPLE_RADIAL
+    principal_point_px: fixed at the image center
+    image_px:
+    - 1920
+    - 1080
+    record: validation/sfm/README.md
+  V2 (VGGT-1B on CPU, not used):
+    f_px_median_full_frames: 978
+    f_px_range_full_frames:
+    - 969
+    - 997
+    note: 7 to 10 % longer than pycolmap's; 1695 to 2015 px with the background blanked
+    record: validation/sfm/vggt/README.md
 datums:
   ports:
     inlet:
