@@ -5,7 +5,16 @@
 #   S1  : KLA brochure (part.yaml S1), embedded image 15, 3000 x 2400 px, lid open (open-lid render)
 #   S2c : KLA product page (S2/S15) g200x-closed.jpg, 620 x 450 px, lid closed
 #   N1  : NSYSU lab sheet (S14), page 1 image 0, 653 x 511 px, photograph of an installed G200X, lid closed
+#   V1_f*: KLA's video (S10, youtu.be/bgJf_GvulJA) at 1920 x 1080, frames 4688 to 4762 (3:07.5 to 3:10.5, a
+#         slider shot of the closed instrument from the front right). Frame n is at n / 25 s. The clip's camera
+#         (focal, principal point, k1) and the relative pose of every frame come from structure from motion
+#         (sfm_clip.py: pycolmap, SIFT, 75 frames, 3126 points, 0.74 px mean reprojection error); the fit adds one
+#         similarity transform for the whole clip and refines the focal length with a 3 % prior. Lines on the
+#         lid/cabinet seam (cFLt-cFRt, L1L-L1R, L1R-L6R, cFRb-cFRt) carry 6 px: which edge of the seam band is
+#         which is uncertain. Line endpoints in four frames were transferred from f04762 by transfer_lines.py.
 # feet_h is held at 44 mm (the plinth, from the earlier S1 fit) to anchor z; W = 813 mm (model_points.W) sets the scale.
+# Tried and left out: the lid-up shot (0:57.5 to 1:00.4, frame 1470): its camera fit stays at 18 to 24 px rms even
+# with the model held, so its feature labels are not reliable (see ../RECONSTRUCTION.md).
 fixed: {feet_h: 44.0}
 views:
   S1:
@@ -105,3 +114,137 @@ views:
       cRRt: [311.5, 275.2, 2.5]
       L3R: [208.3, 104.9, 2.0]
       L2R: [120.2, 210.6, 2.5]
+  V1_f04762:
+    clip: V1
+    frame: f04762
+    size: [1920, 1080]
+    lid: 0
+    sigma: 2.0
+    line_sigma: 1.5
+    points:
+      T2R: [435.53, 327.01, 2.0]
+      L2R: [399.23, 314.74, 2.0]
+      winTR: [217.42, 369.89, 2.0]
+      winBR: [231.89, 525.09, 2.5]
+      T1R: [482.29, 920.29, 2.5]
+    lines:
+      L2R-L3R: [397.8, 316.6, 641.9, -0.3, 1.5]
+      T2R-T3R: [434.7, 328.1, 684.3, -0.4, 1.5]
+      L1R-L2R: [450.5, 960.5, 399.2, 314.3, 1.5]
+      T1R-T2R: [482.2, 919.2, 435.6, 327.9, 1.5]
+      winTR-winBR: [217.7, 372.9, 231.6, 522.0, 1.5]
+      winTL-winTR: [0.5, 348.2, 214.5, 369.6, 1.5]
+      winBL-winBR: [161.9, 513.0, 46.7, 493.1, 2.0]
+      cFLt-cFRt: [175.7, 887.8, 467.6, 988.4, 6.0]
+      L1L-L1R: [304.1, 911.4, 468.0, 983.6, 6.0]
+      T1R-T6R: [603.7, 885.0, 482.6, 920.2, 2.0]
+      L1R-L6R: [471.8, 953.0, 580.0, 922.9, 6.0]
+      cFRb-cFRt: [447.0, 1078.3, 442.3, 1000.7, 6.0]
+  V1_f04743:
+    clip: V1
+    frame: f04743
+    size: [1920, 1080]
+    lid: 0
+    sigma: 2.0
+    line_sigma: 1.5
+    points:
+      T2R: [470.39, 352.79, 2.0]
+      L2R: [434.41, 340.68, 2.0]
+      winTR: [254.11, 394.73, 2.0]
+      winBR: [268.02, 549.37, 2.5]
+      T1R: [515.45, 944.9, 2.5]
+    lines:
+      L2R-L3R: [436.7, 337.7, 695.0, 1.4, 1.5]
+      T2R-T3R: [469.4, 354.1, 738.0, -0.4, 1.5]
+      L1R-L2R: [483.8, 984.3, 434.7, 344.4, 1.5]
+      T1R-T2R: [515.4, 944.2, 470.5, 354.2, 1.5]
+      winTR-winBR: [254.3, 396.8, 267.8, 546.9, 1.5]
+      winTL-winTR: [38.0, 372.3, 251.9, 394.5, 1.5]
+      winBL-winBR: [198.3, 536.9, 85.4, 516.7, 2.0]
+      cFLt-cFRt: [501.5, 1013.1, 313.7, 947.7, 6.0]
+      T1R-T6R: [641.0, 908.2, 515.1, 945.0, 2.0]
+      L1R-L6R: [504.3, 977.7, 619.7, 945.6, 6.0]
+      cFRb-cFRt: [478.7, 1078.2, 475.6, 1026.9, 6.0]
+  V1_f04725:
+    clip: V1
+    frame: f04725
+    size: [1920, 1080]
+    lid: 0
+    sigma: 2.0
+    line_sigma: 1.5
+    points:
+      T2R: [465.89, 395.22, 2.0]
+      L2R: [429.47, 383.94, 2.0]
+      winTR: [251.3, 435.74, 2.0]
+      winBR: [265.85, 589.81, 2.5]
+      T1R: [514.2, 987.94, 2.5]
+    lines:
+      L2R-L3R: [429.8, 383.5, 720.8, -0.2, 1.5]
+      T2R-T3R: [465.3, 396.0, 762.0, -0.2, 1.5]
+      L1R-L2R: [482.6, 1028.1, 429.9, 389.2, 1.5]
+      T1R-T2R: [514.2, 987.9, 465.9, 395.4, 1.5]
+      winTR-winBR: [251.5, 437.9, 265.7, 588.2, 1.5]
+      winTL-winTR: [36.7, 410.9, 249.2, 435.5, 1.5]
+      winBL-winBR: [196.9, 576.7, 85.4, 555.5, 2.0]
+      cFLt-cFRt: [360.7, 1005.3, 224.3, 954.6, 6.0]
+      T1R-T6R: [640.7, 949.7, 514.0, 988.0, 2.0]
+      L1R-L6R: [503.2, 1020.8, 618.7, 987.5, 6.0]
+  V1_f04706:
+    clip: V1
+    frame: f04706
+    size: [1920, 1080]
+    lid: 0
+    sigma: 2.0
+    line_sigma: 1.5
+    points:
+      T2R: [417.75, 447.19, 2.0]
+      L2R: [380.54, 436.57, 2.0]
+      winTR: [204.11, 486.17, 2.0]
+      winBR: [220.24, 640.75, 2.5]
+      T1R: [472.29, 1041.51, 2.5]
+    lines:
+      L2R-L3R: [378.8, 438.9, 706.2, 0.1, 1.5]
+      T2R-T3R: [417.6, 447.4, 747.7, -0.6, 1.5]
+      L1R-L2R: [440.1, 1078.2, 380.9, 440.5, 1.5]
+      T1R-T2R: [472.2, 1040.5, 417.7, 446.6, 1.5]
+      winTR-winBR: [204.2, 487.0, 220.1, 639.4, 1.5]
+      winTL-winTR: [0.5, 460.3, 202.0, 485.9, 1.5]
+      winBL-winBR: [150.9, 626.8, 34.6, 603.4, 2.0]
+      cFLt-cFRt: [373.7, 1078.6, 132.1, 985.2, 6.0]
+      T1R-T6R: [595.9, 1001.6, 471.4, 1041.8, 2.0]
+      L1R-L6R: [463.4, 1074.1, 573.3, 1040.1, 6.0]
+  V1_f04688:
+    clip: V1
+    frame: f04688
+    size: [1920, 1080]
+    lid: 0
+    sigma: 2.0
+    line_sigma: 1.5
+    points:
+      T2R: [359.98, 486.13, 2.0]
+      L2R: [324.28, 475.85, 2.0]
+      winTR: [147.56, 522.0, 2.0]
+      winBR: [164.74, 673.11, 2.5]
+    lines:
+      L2R-L3R: [452.8, 299.2, 670.7, -0.3, 1.5]
+      T2R-T3R: [360.0, 486.1, 698.3, 18.8, 1.5]
+      L1R-L2R: [383.9, 1078.2, 350.1, 736.7, 1.5]
+      T1R-T2R: [406.5, 930.8, 359.9, 485.4, 1.5]
+      winTR-winBR: [147.7, 523.2, 164.9, 674.5, 1.5]
+      winTL-winTR: [0.5, 500.6, 145.5, 521.7, 1.5]
+      winBL-winBR: [9.3, 639.5, 94.4, 657.9, 2.0]
+      cFLt-cFRt: [196.7, 1067.3, 101.9, 1029.3, 6.0]
+clips:
+  V1:
+    f: 2103.95
+    cx: 960.0
+    cy: 540.0
+    k1: -0.09356
+    fit_f: true
+    f_sigma: 63.0
+    poses:
+      f04762: [0.0676793, 0.0384299, -0.0219424, 1.2195045, -3.6884886, 1.0898743]
+      f04743: [0.0593155, 0.0523687, -0.0215845, 1.7582791, -2.8112052, 1.1353791]
+      f04725: [0.0530598, 0.0557059, -0.026751, 0.9806666, -0.1179552, 0.2486371]
+      f04706: [0.0447651, 0.0484128, -0.035938, -2.0052138, 2.6821776, -1.278287]
+      f04688: [0.0427001, 0.0342603, -0.0427747, -4.1370004, 5.3904728, -2.61687]

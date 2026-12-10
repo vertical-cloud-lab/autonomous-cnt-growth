@@ -80,13 +80,13 @@ def points(p: dict, lid_deg: float = 0.0) -> dict:
         P[f"cR{n}t"] = (s * hx, D, zc)              # rear corner at the cabinet top (side face, cabinet/wall line)
         P[f"eF{n}b"] = (s * hx, p["fy"], zc)        # enclosure front-bottom corner (lid lip foot when closed)
         # fixed side wall below the split line
-        P[f"w{n}6"] = (s * hx, p["y6"], zc)          # lower end of the split line
+        P[f"w{n}6"] = (s * hx, p["wy0"], zc)         # foot of the fixed wall's front edge
         P[f"w{n}5"] = (s * hx, p["hy"], p["wsz"])    # upper end of the fixed wall's split edge
         P[f"w{n}4"] = (s * hx, p["hy"], p["tz"])     # top of the fixed wall at the hinge line
-        P[f"w{n}6b"] = (s * hx, p["y6"], zc + p["sv"])  # top of the fixed wall's short vertical front edge
+        P[f"w{n}6b"] = (s * hx, p["wy1"], zc + p["sv"])  # top of the fixed wall's short front edge (start of its split edge)
         xi = s * (hx - p["t_wall"])                  # inner face of the fixed wall
         P[f"w{n}5i"] = (xi, p["hy"], p["wsz"])
-        P[f"w{n}6bi"] = (xi, p["y6"], zc + p["sv"])
+        P[f"w{n}6bi"] = (xi, p["wy1"], zc + p["sv"])
         # lid hexagon, rotated
         for k, yz in _lid_hex(p).items():
             y, z = rot_lid(p, yz, lid_deg)

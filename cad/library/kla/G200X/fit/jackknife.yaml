@@ -1,0 +1,123 @@
+note: Leave-one-view-out refits of fit_result.yaml (no_V1 drops all five V1 frames), plus a refit with a free pixel aspect ratio for S1 (asp 1.0117
+  +- 0.0051). sys is half the largest departure from the full fit among these refits where the remaining views still determine the parameter;
+  total = sqrt(stat^2 + sys^2).
+params:
+  D:
+    fit: [870.86, 5.92]
+    refits: {no_S1: 828.7, no_S2c: 866.5, no_N1: 871.8, no_V1: 861.8, free_aspect_S1: 861.6}
+    sys: 21.1
+    total: 21.9
+  zc:
+    fit: [887.74, 3.29]
+    refits: {no_S1: 868.5, no_S2c: 889.6, no_N1: 888.1, no_V1: 887.7, free_aspect_S1: 879.0}
+    sys: 9.6
+    total: 10.2
+  fy:
+    fit: [17.23, 1.81]
+    refits: {no_S1: 19.6, no_S2c: 14.6, no_N1: 17.2, no_V1: 13.1, free_aspect_S1: 17.9}
+    sys: 2.1
+    total: 2.7
+  lip_z:
+    fit: [1309.86, 4.29]
+    refits: {no_S1: 1284.7, no_S2c: 1311.0, no_N1: 1310.7, no_V1: 1309.0, free_aspect_S1: 1297.1}
+    sys: 12.6
+    total: 13.3
+  slant_y:
+    fit: [320.61, 2.72]
+    refits: {no_S1: 314.9, no_S2c: 320.9, no_N1: 320.3, no_V1: 320.1, free_aspect_S1: 317.4}
+    sys: 2.9
+    total: 3.9
+  tz:
+    fit: [1599.36, 4.76]
+    refits: {no_S1: 1569.7, no_S2c: 1597.6, no_N1: 1600.0, no_V1: 1592.5, free_aspect_S1: 1583.2}
+    sys: 14.8
+    total: 15.6
+  hy:
+    fit: [793.76, 3.57]
+    refits: {no_S1: 755.2, no_S2c: 793.0, no_N1: 793.8, no_V1: 785.6, free_aspect_S1: 784.5}
+    sys: 19.3
+    total: 19.6
+  sz:
+    fit: [1429.69, 5.06]
+    refits: {no_S1: 1397.2, no_S2c: 1433.6, no_N1: 1430.1, no_V1: 1426.2, free_aspect_S1: 1415.2}
+    sys: 16.2
+    total: 17.0
+  y6:
+    fit: [197.8, 3.51]
+    refits: {no_S1: 191.6, no_S2c: 196.6, no_N1: 196.2, no_V1: 191.6, free_aspect_S1: 195.9}
+    sys: 3.1
+    total: 4.7
+  tile_b:
+    fit: [24.96, 0.37]
+    refits: {no_S1: 24.6, no_S2c: 25.3, no_N1: 25.0, no_V1: 22.1, free_aspect_S1: 24.7}
+    sys: 1.4
+    total: 1.5
+  hdy:
+    fit: [14.3, 2.53]
+    refits: {no_S1: null, no_S2c: 13.3, no_N1: 14.4, no_V1: 17.7, free_aspect_S1: 14.4}
+    sys: 1.7
+    total: 3.0
+  hdz:
+    fit: [4.72, 3.36]
+    refits: {no_S1: null, no_S2c: 4.9, no_N1: 4.5, no_V1: 5.9, free_aspect_S1: 2.8}
+    sys: 1.0
+    total: 3.5
+  wsz:
+    fit: [1484.63, 5.46]
+    refits: {no_S1: null, no_S2c: 1483.7, no_N1: 1485.4, no_V1: 1479.9, free_aspect_S1: 1469.4}
+    sys: 7.6
+    total: 9.4
+  win_x0:
+    fit: [-165.32, 4.13]
+    refits: {no_S1: -163.4, no_S2c: -129.0, no_N1: -165.5, no_V1: -167.0, free_aspect_S1: -162.3}
+    sys: 18.2
+    total: 18.6
+  win_x1:
+    fit: [173.15, 2.73]
+    refits: {no_S1: 171.9, no_S2c: 186.7, no_N1: 172.8, no_V1: 162.0, free_aspect_S1: 174.6}
+    sys: 6.8
+    total: 7.3
+  win_z0:
+    fit: [1156.83, 3.86]
+    refits: {no_S1: 1133.2, no_S2c: 1160.2, no_N1: 1157.5, no_V1: 1157.7, free_aspect_S1: 1145.4}
+    sys: 11.8
+    total: 12.4
+  win_z1:
+    fit: [1266.54, 4.14]
+    refits: {no_S1: 1242.1, no_S2c: 1268.0, no_N1: 1267.3, no_V1: 1261.2, free_aspect_S1: 1254.2}
+    sys: 12.2
+    total: 12.9
+  latch_x:
+    fit: [328.54, 8.92]
+    refits: {no_S1: 328.7, no_S2c: null, no_N1: 328.4, no_V1: 324.6, free_aspect_S1: 328.6}
+    sys: 2.0
+    total: 9.1
+  latch_z:
+    fit: [525.73, 8.17]
+    refits: {no_S1: 514.8, no_S2c: null, no_N1: 526.0, no_V1: 522.7, free_aspect_S1: 520.7}
+    sys: 5.5
+    total: 9.8
+  iso_w:
+    fit: [456.51, 3.76]
+    refits: {no_S1: null, no_S2c: 456.2, no_N1: 456.6, no_V1: 455.7, free_aspect_S1: 456.7}
+    sys: 0.4
+    total: 3.8
+  iso_h:
+    fit: [105.4, 2.03]
+    refits: {no_S1: null, no_S2c: 105.4, no_N1: 105.4, no_V1: 105.3, free_aspect_S1: 104.1}
+    sys: 0.7
+    total: 2.1
+  iso_yf:
+    fit: [237.66, 6.17]
+    refits: {no_S1: null, no_S2c: 233.5, no_N1: 237.9, no_V1: 230.8, free_aspect_S1: 233.7}
+    sys: 3.4
+    total: 7.1
+  iso_x:
+    fit: [-18.03, 2.99]
+    refits: {no_S1: null, no_S2c: -16.1, no_N1: -18.1, no_V1: -15.4, free_aspect_S1: -17.5}
+    sys: 1.3
+    total: 3.3
+S1_lid_deg:
+  fit: [80.44, 0.31]
+  refits: [80.58, 80.39, 80.69, 80.32]
+  sys: 0.12
