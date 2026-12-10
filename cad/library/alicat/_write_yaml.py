@@ -46,7 +46,7 @@ SOURCES = [
     {"id": "V1", "what": "Alicat, 'How To - Connect Fitting and Check for Leaks' (2012, older housing), 1:16 to 3:30",
      "url": "https://www.youtube.com/watch?v=LzN7iJQWUos"},
     {"id": "V2", "what": "ART by ALFA unboxing (2024): current housing on a larger body; back label 2:39, top with mini-DIN "
-                         "and DC jack 2:45 to 2:51, turned in hand 1:40 to 3:05", "url": "https://www.youtube.com/watch?v=J_Qvs3gdSlY"},
+                         "and DC jack 2:40 to 2:51 (square-on at 2:40 and 2:41), turned in hand 1:37 to 3:07 (structure from motion)", "url": "https://www.youtube.com/watch?v=J_Qvs3gdSlY"},
     {"id": "V3", "what": "Alicat, 'Tutorial - Rolamite Valve Swap' (2017): T-8 Torx housing screws, 9/64 in. hex valve screws",
      "url": "https://www.youtube.com/watch?v=7kTbmwezEU8"},
 ]
