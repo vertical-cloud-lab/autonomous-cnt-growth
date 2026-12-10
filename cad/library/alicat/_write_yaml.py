@@ -78,8 +78,9 @@ def recon_features() -> list[dict]:
     add("main block up to the housing (band), housing bottom", r3(M.Z_HB), "drawn 24.244 + DZ; S4/S5 fits 27.15 / 26.72", "medium-high")
     add("FLOW recess on the main block front: rounded rectangle, 0.2 deep, with the arrow and FLOW lettering engraved 0.1",
         {"recess": list(M.FLOW_RECESS), "arrow": M.FLOW_ARROW, "text": M.FLOW_TEXT},
-        "S4, S5 and S7 back-projected on y = 0 with their validated cameras (validation/label_check.json): means of the "
-        "three (x) and of the two current units (z; S7's older label sits 4 mm lower)", "medium (+-0.5)")
+        "S4, S5 and S7 back-projected on y = 0 with their validated cameras (validation/label_check.json), less each "
+        "photo's bias fitted to edges of known position (validation/label_bias.json): means of the three (x) and of the "
+        "two current units (z; S7's older label sits 4 mm lower)", "medium (+-0.5)")
     add("end-face socket screws in the flow body (head 4.27), inlet (y, z) and outlet (y, z)",
         {k: [[r3(a), r3(b)] for a, b in v] for k, v in M.END_SCREWS.items()},
         "y from S1 side views; z back-projected from S5 (inlet: 4.2, 13.7), S4 (outlet: 4.2, 14.3) and S7 (inlet: 3.8, 14.1, "
@@ -123,6 +124,7 @@ def fitted_table(fits: dict) -> list[dict]:
     db9 = {r["id"]: r for r in json.loads((HERE / "validation" / "db9_check.json").read_text())["results"]}
     s5, s4, sh, dr = F["S5_free"]["free_shape"], F["S4_free"]["free_shape"], F["S5_shift"]["free_shape"], F["S5_drawn"]["free_shape"]
     s7 = F["S7_free"]["free_shape"]
+    lb = json.loads((HERE / "validation" / "label_bias.json").read_text())
     M = _mc
 
     def fmt(v):
@@ -179,8 +181,11 @@ def fitted_table(fits: dict) -> list[dict]:
             "left as drawn, within 2 % of D; S4 runs the outlet seam through the plug (y 13.35), and the drawn inlet seam "
             "mirrors the outlet one about mid-depth, so one side view may show it mirrored"),
         row("FLOW recess (x0, x1, z0, z1)", None, None,
-            {"S4": [39.1, 81.18, 8.5, 17.0], "S5": [39.01, 82.36, 8.99, 17.25], "S7 (older label, 4 mm lower)": [39.46, 81.91, 4.24, 12.93]},
-            list(M.FLOW_RECESS[:4]), "+-0.5", "back-projected on y = 0 with the validated cameras (validation/label_check.json)"),
+            {("S7 (older label, 4 mm lower)" if k == "S7" else k): [v["recess"][c] for c in ("x0", "x1", "z0", "z1")]
+             for k, v in lb["views"].items()},
+            list(M.FLOW_RECESS[:4]), "+-0.5", "back-projected on y = 0 with the validated cameras (validation/label_check.json), "
+            "less each photo's bias fitted to the block seam, outlet edge, tier seam and bottom edge (x: -0.04 to -0.88, "
+            "z: +0.09 to +0.39; validation/label_bias.json); the means' spread is 0.06 to 1.6"),
     ]
 
 

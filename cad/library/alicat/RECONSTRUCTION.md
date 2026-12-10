@@ -155,8 +155,11 @@ one shared camera. Full record: [`validation/sfm/README.md`](validation/sfm/READ
   two 8-32 holes are 8.89 deep with a drill point. The bottom carries the 12.95 mm square plate. Each end face
   has two flush socket screws (z from the photos), and the main block's front has the FLOW recess with the
   arrow and lettering engraved (photos S4, S5, S7, back-projected with their validated cameras:
-  [`validation/label_check.py`](validation/label_check.py)). The first reading, from S5 in stage 2, had the
-  recess 1 mm short at the left and 0.9 mm low at the top; the three-photo means replace it.
+  [`validation/label_check.py`](validation/label_check.py)). Each photo's own bias is subtracted first: it is
+  fitted on the same face to edges of known position (block seam, outlet edge, tier seam, bottom edge), and runs
+  −0.04 to −0.88 in x and +0.09 to +0.39 in z ([`validation/label_bias.py`](validation/label_bias.py)). The
+  recess spans x 39.7 to 82.1 and z 8.55 to 16.65, with the arrow from 41.6 to 79.8 at z 11.1. The first
+  reading, from S5 alone in stage 2 (40.2 to 82.8, 8.8 to 16.2), was within 0.5 mm of these.
 - **Valve**: can Ø 26.56 at x = 20.02, flat at x = 30.37 (0.47 clear of the housing), top 56.14, cap seam
   6.99 below the top, two socket screws on top.
 - **Housing** (black): 60.26 x 26.7 x 76.14 with r 2.47 vertical edges and full-height channels at the front
@@ -223,7 +226,7 @@ dark to settle it (12.8 to 15.3). Both stay as drawn, inside 2 % of D.
 | Flow-body end screws z | | 3.4, 11.2 (short tier) | S5 4.2, 13.7; S4 4.2, 14.3; S7 3.8, 14.1 | 4.2, 13.9 | ± 0.4 |
 | Housing outlet end: Torx z, plug z | | 99.42, 31.06; 50.70 (side view, stretched) | S4 99.49, 30.88; 50.67 (less the face's 0.5 to 0.8 bias) | 99.42, 31.06; 50.70 | ± 0.2 |
 | Housing end seams y (inlet, outlet) | | 12.785, 13.86 | S4 outlet 13.4 (through the plug); S7 inlet 12.8 to 15.3 | 12.785, 13.86 | ± 0.5 |
-| FLOW recess x0, x1, z0, z1 | | not drawn | S4 39.1, 81.2, 8.5, 17.0; S5 39.0, 82.4, 9.0, 17.25; S7 39.5, 81.9 (older label, z 4.2 to 12.9) | 39.2, 81.8, 8.65, 17.1 | ± 0.5 |
+| FLOW recess x0, x1, z0, z1 | | not drawn | less each photo's bias: S4 39.3, 81.25, 8.2, 16.6; S5 39.8, 82.9, 8.85, 16.7; S7 39.8, 82.3 (older label, z 4.1 to 12.8) | 39.7, 82.1, 8.55, 16.65 | ± 0.5 |
 
 ## What the evidence pins down, and what is still guessed
 

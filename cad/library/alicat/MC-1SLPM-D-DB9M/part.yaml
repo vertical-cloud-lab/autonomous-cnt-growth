@@ -116,24 +116,25 @@ reconstruction:
     engraved 0.1'
   value_mm:
     recess:
-    - 39.2
-    - 81.8
-    - 8.65
-    - 17.1
+    - 39.7
+    - 82.1
+    - 8.55
+    - 16.65
     - 2.5
     arrow:
-      z: 11.35
-      x0: 41.2
-      x_head: 73.7
-      x_tip: 79.5
+      z: 11.1
+      x0: 41.6
+      x_head: 74.0
+      x_tip: 79.8
       shaft_w: 0.9
       head_h: 3.2
     text:
       x_c: 60.0
-      z0: 12.7
-      cap: 3.0
-  source: 'S4, S5 and S7 back-projected on y = 0 with their validated cameras (validation/label_check.json): means
-    of the three (x) and of the two current units (z; S7''s older label sits 4 mm lower)'
+      z0: 12.4
+      cap: 2.8
+  source: 'S4, S5 and S7 back-projected on y = 0 with their validated cameras (validation/label_check.json), less
+    each photo''s bias fitted to edges of known position (validation/label_bias.json): means of the three (x) and
+    of the two current units (z; S7''s older label sits 4 mm lower)'
   confidence: medium (+-0.5)
 - feature: end-face socket screws in the flow body (head 4.27), inlet (y, z) and outlet (y, z)
   value_mm:
@@ -485,27 +486,29 @@ fitted:
   drawn_S1: null
   photo_fits:
     S4:
-    - 39.1
-    - 81.18
-    - 8.5
-    - 17.0
+    - 39.31
+    - 81.25
+    - 8.22
+    - 16.62
     S5:
-    - 39.01
-    - 82.36
-    - 8.99
-    - 17.25
+    - 39.84
+    - 82.87
+    - 8.85
+    - 16.68
     S7 (older label, 4 mm lower):
-    - 39.46
-    - 81.91
-    - 4.24
-    - 12.93
+    - 39.82
+    - 82.29
+    - 4.06
+    - 12.8
   model:
-  - 39.2
-  - 81.8
-  - 8.65
-  - 17.1
+  - 39.7
+  - 82.1
+  - 8.55
+  - 16.65
   uncertainty: +-0.5
-  basis: back-projected on y = 0 with the validated cameras (validation/label_check.json)
+  basis: 'back-projected on y = 0 with the validated cameras (validation/label_check.json), less each photo''s bias
+    fitted to the block seam, outlet edge, tier seam and bottom edge (x: -0.04 to -0.88, z: +0.09 to +0.39; validation/label_bias.json);
+    the means'' spread is 0.06 to 1.6'
 validation:
   tool: '_validate.py validation/views.json (photos not committed: their URLs are in sources and views.json)'
   views:
