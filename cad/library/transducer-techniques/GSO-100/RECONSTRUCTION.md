@@ -21,7 +21,7 @@ and never committed.
 | P6 | GSO-10 S/N 243101-HTI ([eBay 164314357671](https://www.ebay.com/itm/164314357671)) | both long faces with the load stem, end views | high |
 | P7 | GSO-25 S/N 6622 and unit B with digital calipers ([eBay 186118234404](https://www.ebay.com/itm/186118234404), [174250270425](https://www.ebay.com/itm/174250270425)) | seller's readings: length 1.35, height 0.62, width 0.89 in. (plastic caliper, about +-0.008 in.) | medium |
 | P8 | GSO-30 ([eBay 293209948674](https://www.ebay.com/itm/293209948674)), GSO-50-C ([eBay 316730444884](https://www.ebay.com/itm/316730444884)), GSO-10 ([eBay catalog 1065977617](https://www.ebay.com/p/1065977617)), GSO-250 ([eBay 222119964108](https://www.ebay.com/itm/222119964108)) | further views, cable exit, load buttons | medium |
-| P9 | GSO-1K listing photo ([store page mirroring eBay 178105491227](https://www.electronic-circuits-diagrams.com/store/TRANSDUCER-TECHNIQUES-GS0-SERIES-1K-GRAM-CELL-GSO-UNIVERSAL-LOAD-CELL-1000_178105491227.html), 1280 x 960, sha256 80c09020...), found late through the lab Pi | the GSO-1K has the same layout (labels, counterbore and set screws, U-notch, window with lock-up pins); soft, about 8 px/mm, not calibrated | medium |
+| P9 | GSO-1K listing photo ([store page mirroring eBay 178105491227](https://www.electronic-circuits-diagrams.com/store/TRANSDUCER-TECHNIQUES-GS0-SERIES-1K-GRAM-CELL-GSO-UNIVERSAL-LOAD-CELL-1000_178105491227.html), 1280 x 960, sha256 80c09020...), found late through the lab Pi | the GSO-1K has the same layout (labels, counterbore and set screws, U-notch, window with lock-up pins); nine point features fit the model's layout at 2.1 px RMS (IoU 0.928), but no dimensions can be fitted (see Results) | medium |
 | V1 | YouTube [qnTizOj1Zik](https://www.youtube.com/watch?v=qnTizOj1Zik) "GSO Load Cell" (2013, 720 x 480, 22 s), fetched through the lab Pi | a GSO on a bench at 17 to 20 s; the cell is about 50 px wide, so it confirms the cable end and the lock-up pins only | low |
 | L1 | Papers and theses that photograph GSO cells in use: Abusomwan, CMU PhD 2014 ([doi:10.1184/R1/6720551](https://doi.org/10.1184/R1/6720551), Fig. 4.4b); Franklin, Virginia Tech MS 2003 ([hdl:10919/33303](http://hdl.handle.net/10919/33303)); arXiv 2107.01504 Fig. 3b (GSO-1K, 2 cm scale bar); Sci. Rep. 5, 13482 (2015) Supp. Fig. S2; Bioinspir. Biomim. 8, 044002 (2013) Fig. 7 | the two labels on opposite long faces, clear and black anodize, load stems and fixtures in use; cells 75 to 270 px, not measured | medium |
 | S2 | Maker's FAQ on the [GSO page](https://www.transducertechniques.com/gso-load-cell.aspx) (read 2026-12-10) | safe overload 150 % of R.O.; protect the cell with a hard stop on the fixture | high |
@@ -116,6 +116,14 @@ the three units whose rotations agree within 10 deg; spread 0.638 to 0.663 and 0
 0.667 and 0.464 from the per-view fits: 2.5 and 4 % low, the direction the mask erosion and the
 99th-percentile height cut push them. That rules out a gross proportion error; at about ten times the
 per-view fits' uncertainty it is a check, not an input.
+
+The GSO-1K listing photo (P9, `fit/fit_i53.py`) was calibrated in a second pass from nine point
+features: the four top corners, the counterbore, both top set screws and both lock-up pin holes. They
+fit the GSO-100 model's layout at 2.1 px RMS (about 0.3 mm at 6 to 7 px/mm; f 866 px). The drawing's
+box at the edge-refined camera gives silhouette IoU 0.928 (edge median 1.66 px). Its dimensions cannot
+be fitted: the bottom edges are white on white (the clear lines near the bottom are the plate seam and
+the label) and the cable hides the top face's far edge, so free fits wander (H 0.622 to 0.655 in., W
+unconstrained). It shows the GSO-1K's layout matches, but it is not a measurement.
 
 The per-view height scatter is +-0.005 in. (two views of the same unit give 0.620 and 0.631), so the
 photos cannot tell the current drawing's 0.630 from the older drawing's 0.625; the model keeps 0.630.
