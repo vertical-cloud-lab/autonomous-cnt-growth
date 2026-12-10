@@ -26,7 +26,8 @@ L_FRONT, L_FLARE, L_MID, L_IRIS, L_REAR = 30.72, 25.97, 35.01, 12.60, 68.56
 STEP_BACK = OAL - (L_FRONT + L_FLARE + L_MID + L_IRIS + L_REAR)   # 2.00, inferred
 FILTER_THREAD_D, FILTER_THREAD_DEPTH = 46.0, 5.50                 # M46 x 0.75-6g female
 FRONT_ELEMENT_DEPTH = 7.00
-IRIS_SCREW_PROTRUSION = 5.33
+IRIS_SCREW_PROTRUSION = 5.33   # above the 33.0 iris ring (Edmund STEP: tip at r 21.9)
+Z_IRIS_SCREW = 75.6            # Edmund STEP: screw head spans z 73.6 to 77.6 on +Y
 WD = 173.0              # working distance, Edmund page (in air, from the front face)
 
 Z_REAR0 = STEP_BACK
@@ -59,8 +60,8 @@ def drawing() -> cq.Workplane:
     body = body.cut(L.cyl(FILTER_THREAD_D / 2, OAL - FILTER_THREAD_DEPTH, OAL + 1))
     body = body.cut(L.cyl(21.0, OAL - FRONT_ELEMENT_DEPTH, OAL - FILTER_THREAD_DEPTH + 0.01))  # inferred aperture
     body = body.cut(L.cyl(10.5, -CMOUNT_LEN - 1, -0.5))                                         # rear opening, inferred
-    zi = Z_IRIS0 + L_IRIS / 2
-    screw = cq.Workplane("XZ").circle(2.0).extrude(-(r + IRIS_SCREW_PROTRUSION)).translate((0, 0, zi))
+    zi = Z_IRIS_SCREW                                                   # Edmund STEP (the drawing gives no axial spot)
+    screw = cq.Workplane("XZ").circle(2.0).extrude(-(16.5 + IRIS_SCREW_PROTRUSION)).translate((0, 0, zi))  # from the ring
     return body.union(screw.translate((0, 0, 0)).rotate((0, 0, 0), (0, 0, 1), 0)).clean()
 
 

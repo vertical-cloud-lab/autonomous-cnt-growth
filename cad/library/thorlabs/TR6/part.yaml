@@ -24,3 +24,4 @@ datums:
   tap_end: {origin: [0, 0, 0], normal: [0, 0, -1], thread: '1/4-20, 8.6 deep', mates: 'thorlabs/SS25S050 (setscrew) into edmund-optics/63-442 post_tap'}
   stud_end: {origin: [0, 0, 152.4], normal: [0, 0, 1], thread: '8-32 setscrew SS8E50D'}
   axis: {origin: [0, 0, 0], normal: [0, 0, 1], diameter: 12.7, mates: 'thorlabs/PH6 bore'}
+fidelity_note: "Thorlabs' STEP shows the 8-32 setscrew 1.6 mm proud; Thorlabs' drawing TR6 rev F gives 4.6 to 5.3 mm, which the reconstruction follows (5.0) so the backlight bracket's 8-32 tap gets 5 mm of thread. The post body matches the STEP to 0.1 %."

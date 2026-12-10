@@ -14,7 +14,7 @@ vendor_cad:
 reconstruction:
   - {feature: "106.7 L x 106.7 W x 19.1 T", source: "Edmund page; drawing: unit = active + 2.20 in.", confidence: "high"}
   - {feature: "window 49.3 square", source: "drawing: window = active - 0.06 in.", confidence: "high"}
-  - {feature: "M6 nut channel on all four sides", source: "drawing note; channel profile 6.6 open x 6.0 deep is agent-assumed for M6 hex nuts", confidence: "medium"}
+  - {feature: "M6 nut channel on all four sides", source: "drawing note; profile 6.6 open, 1.5 lip, 10.5 x 7.0 inside and running out at both ends is agent-assumed so M6 hex nuts slide in (confirm on a part)", confidence: "medium"}
   - {feature: "tabs on +/-X: 27.2 wide, 23.9 out, 3.0 thick, 6.4 from the back; 2 x 5.1 x 7.9 obround slots 19.1 apart, 9.1 from the free end", source: "drawing detail A (NTS; dimensions as printed)", confidence: "medium"}
   - {feature: "cable entry at +Y center", source: "drawing", confidence: "high"}
   - {feature: "corner blocks, fins, window recess 1 mm", source: "agent-drawn from the drawing's views", confidence: "low"}

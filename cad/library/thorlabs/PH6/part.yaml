@@ -13,7 +13,7 @@ vendor_cad:
       url: https://media.thorlabs.com/globalassets/items/p/ph/ph6/ph6/0499-e0w.step
       sha256: f2ad951139db6ccb48d140387bab2b102067764884894c93a1431383df94c850
       bytes: 2124785
-      to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}, {axis: [0, 0, 1], deg: -90}], translate: [10.414, 0, 76.2]}
+      to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}, {axis: [0, 0, 1], deg: 90}], translate: [0, 0, 76.2]}   # fixed 2026-12-10: was 10.4 off-axis with the thumbscrew mirrored
   drawing: {url: "https://media.thorlabs.com/globalassets/items/p/ph/ph6/ph6/0499-e0w.pdf"}
 reconstruction:
   - {feature: "body", value_mm: "25.0 dia x 152.4", source: "Thorlabs drawing PH6 rev E", confidence: "high"}

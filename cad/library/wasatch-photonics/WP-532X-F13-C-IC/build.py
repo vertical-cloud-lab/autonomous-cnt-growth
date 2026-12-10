@@ -29,7 +29,11 @@ def drawing():
     sma = cq.Workplane("YZ").circle(3.15).extrude(-4.26).translate(SMA)
     for x, y in HOLES:
         body = body.cut(L.cyl(2.5, -0.1, 8.0, x, y))
-    return body.union(sma)
+    for x in (-105.0, 105.0):                     # four feet, read off Wasatch's STEP (not on the drawing)
+        for y in (-77.0, 77.0):
+            body = body.union(L.cyl(4.4, -1.73, 0.3, x, y))
+    conn = L.box(107.2, 123.1, 0.4, 11.5, 9.5, 20.5)  # +X end connector, read off Wasatch's STEP
+    return body.union(sma).union(conn)
 
 
 def build(source: str = "auto"):

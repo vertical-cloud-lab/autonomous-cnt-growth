@@ -34,6 +34,7 @@ reconstruction:   # what build.py draws when the cache is empty; every feature w
   - {feature: "front element recess", value_mm: "7.00", source: "Edmund drawing 62932", confidence: "high"}
   - {feature: "iris ring knurl diameter", value_mm: "33.0", source: "measured on Edmund STEP (drawing shows the knurl, no diameter)", confidence: "medium"}
   - {feature: "iris locking screw protrusion", value_mm: "5.33", source: "Edmund drawing 62932", confidence: "high"}
+  - {feature: "iris locking screw on +Y at z = 75.6 (head z 73.6 to 77.6), tip at r 21.9", source: "sectioned Edmund STEP 2026-12-10 (was drawn at the ring's middle, z 76.9)", confidence: "high"}
   - {feature: "flare outline", value_mm: "S-curve 33.5 to 50 over 25.97", source: "drawing outline; within 0.7 mm of Edmund STEP radius", confidence: "medium"}
   - {feature: "rear opening and front aperture bore", value_mm: "21 / 42 dia", source: "agent-assumed (render only, no mating role)", confidence: "low"}
 optics:   # Edmund page, 2026-12-10

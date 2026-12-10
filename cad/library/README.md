@@ -20,7 +20,11 @@ python cad/library/fetch_vendor_cad.py                       # all parts, or nam
 `build("auto")` uses the cached vendor file when its hash matches and otherwise the reconstruction
 that `build.py` draws from the maker's dimensioned drawing (`build("drawing")` forces it), so checks
 and renders run on a fresh checkout. `check_fidelity.py` compares the two wherever the vendor file is
-cached (bounding box, volume and the mating datums) and writes `FIDELITY.md`.
+cached (bounding box and its faces, outlines of 12 sections along the part, volume) and writes a markdown
+table with `--out` (the in-situ one is [`design/in-situ/cad/FIDELITY.md`](../../design/in-situ/cad/FIDELITY.md)).
+A `fidelity_note` in `part.yaml` records why a part may differ, for example when the maker's drawing and
+STEP disagree. `render_library.py` writes each part's `render.png`; with `--vendor <dir outside the repo>`
+it also renders the maker's file beside it for checking by eye (never commit those).
 
 ```python
 import sys; sys.path.insert(0, "cad/library"); import libcad

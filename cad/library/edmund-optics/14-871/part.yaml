@@ -8,7 +8,7 @@ price_usd: {value: 610.00, basis: fetched, date: 2026-12-10}
 used_in: ["design/in-situ C2 (height camera)"]
 frame: >-
   +Z toward the lens and object, origin on the optical axis at the front face of the C-Mount boss (the
-  lens flange seats here); housing back at z = -30.3, fins at z = -38.2; +Y is the top face.
+  lens flange seats here); housing back at z = -29.75 (STEP; data sheet 30.3 +0.5/-0.8), USB housing to z = -38.2; +Y is the top face.
 vendor_cad:
   terms: >-
     Allied Vision publishes STEP components on its "Alvium STEP file downloads" page without sign-in and
@@ -36,17 +36,17 @@ vendor_cad:
 reconstruction:
   - {feature: "29.35 square housing", source: "Allied Vision data sheet drawing", confidence: "high"}
   - {feature: "38.2 overall, 30.3 (+0.5/-0.8) housing", source: "Allied Vision data sheet drawing", confidence: "high"}
-  - {feature: "27.8 drafted middle band (1 deg draft) on both sides", source: "Allied Vision data sheet drawing (band ends agent-placed)", confidence: "medium"}
-  - {feature: "C-Mount boss 7.5 long, OD 28.6", source: "read off Allied Vision's large-filter front-housing STEP", confidence: "high"}
+  - {feature: "27.6 square waist from z = -13.25 to -21.8, all four sides", source: "Allied Vision STEP sections (the 1 deg drafts, up to 0.22 mm, are not modeled)", confidence: "high"}
+  - {feature: "square front 29.35 from the lens face (no round boss); C-Mount thread 7.5 deep", source: "Allied Vision STEP, sectioned at z = -1 to -12.5 (2026-12-10; an earlier read as a 28.6 round boss was wrong)", confidence: "high"}
   - {feature: "C-Mount 1x32 TPI-UNS-2B", source: "data sheet drawing", confidence: "high"}
   - {feature: "M3 x 3.7 (2x) top and bottom, 20 apart, 13 from the front", source: "data sheet drawing", confidence: "high"}
   - {feature: "M2 x 2.6 (4x) on a 24 square (front)", source: "data sheet drawing", confidence: "high"}
   - {feature: "sensor plane 17.526 behind the front face", source: "C-Mount flange focal distance; Allied Vision gives ML = 19.929 mm (sensor mounting area to flange) for the 319", confidence: "high"}
-  - {feature: "fins and connectors", source: "agent-drawn envelope from the data sheet's rear view", confidence: "low"}
+  - {feature: "square cover to z = -29.75, then an off-center USB Micro-B housing to -38.2 (x -4.4 to 14.5, y -11.5 to 9.8, narrowing)", source: "Allied Vision USB180 cover STEP sections", confidence: "high"}
 mass_g: 60
 datums:
   front_face: {origin: [0, 0, 0], normal: [0, 0, 1], thread: "C-Mount 1-32 UNS-2B female", mates: "edmund-optics/62-932 cmount_flange"}
   sensor_plane: {origin: [0, 0, -17.526], normal: [0, 0, 1], note: "Sony IMX265, 2064 x 1544, 3.45 um pixels (7.1 x 5.3 mm)"}
   m3_top: {origin: [0, 14.675, -13.0], normal: [0, 1, 0], thread: "M3 x 3.7, two holes at x = +/-10"}
   m3_bottom: {origin: [0, -14.675, -13.0], normal: [0, -1, 0], thread: "M3 x 3.7, two holes at x = +/-10"}
-  usb: {origin: [0, 0, -38.2], normal: [0, 0, -1], connector: "USB 3.1 Gen 1 Micro-B with M2 screw locks 18 apart"}
+  usb: {origin: [5.0, -2.8, -38.2], normal: [0, 0, -1], connector: "USB 3.1 Gen 1 Micro-B with M2 screw locks 18 apart"}
