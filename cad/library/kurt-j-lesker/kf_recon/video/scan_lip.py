@@ -39,7 +39,9 @@ def holes(m):
     k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))  # the largest hole: the clamp's opening
     return lab == k
 
-masks = {r["view"]: cv2.imread(os.path.join(BASE, mask_of[r["view"]]), 0) > 0 for r in J["frames"]}
+MASKDIR = os.environ.get("MASKDIR")                 # another mask set (vNN.png) instead of cameras.json's
+masks = {r["view"]: cv2.imread(os.path.join(MASKDIR, f"v{r['view']:02d}.png") if MASKDIR else
+                               os.path.join(BASE, mask_of[r["view"]]), 0) > 0 for r in J["frames"]}
 mh = {v: holes(m) for v, m in masks.items()}
 out = {"candidates": []}
 lips = [float(x) for x in sys.argv[2].split(",")]

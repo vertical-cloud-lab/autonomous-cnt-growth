@@ -108,7 +108,7 @@
   },
   "QF25-100-C": {
    "model_lip_r": 15.9,
-   "model_lip_basis": "Lesker's QF25 envelope bore; groove by QF16 rule (0.5 mm)",
+   "model_lip_basis": "31.8 mm, +-0.5 mm in radius: Lesker's QF25 file is an envelope with only a plain bore there",
    "masks": "SAM 2.1 large",
    "candidates": [
     {
@@ -281,5 +281,28 @@
    }
   }
  },
- "reading": "not conclusive: on QF16, whose lip Lesker's detailed CAD pins at 11.20, the photos read 0.35 mm to more than 0.6 mm smaller in radius (most views fall below the scanned range); on QF25 they read 0.4 to 0.6 mm larger than the rule's 15.90 (front-on views 16.34 to 16.54). The two clips' masks came from different SAM 2.1 settings, and a few pixels of mask bias around the hole (about 0.1 mm per pixel) is that size, so the method cannot pin the lip below about 0.5 mm in radius; QF25-100-C keeps 15.90 +- 0.5 (rule) and the model is unchanged."
+ "reading": "not conclusive. QF16, whose lip Lesker's detailed CAD pins at 11.20, reads 10.68 to 10.76 with either mask set (0.44 to 0.52 mm smaller in radius); QF25 reads 16.08 to 16.45 against the model's 15.90 (Lesker's QF25 file has only a plain bore there) (0.18 to 0.55 mm larger), depending on the mask set. Swapping the SAM settings moves each reading by up to 0.4 mm but does not remove the QF16 offset, so either the photographed clamps are not dimensionally Lesker's castings or the hole edge carries a bias of that size. The test bounds QF25's lip within the stated 15.90 +- 0.5 but not tighter; the model is unchanged.",
+ "mask_swap": {
+  "note": "the same scan with the other clip's SAM 2.1 setting (MASKDIR=<clip>/masks2_large or masks2_small); cameras unchanged",
+  "QF16-075-C": {
+   "masks": "SAM 2.1 large, negative points in the hole",
+   "front_on_lip_r_median": 10.76,
+   "front_on_lip_r_range": [
+    10.69,
+    10.93
+   ],
+   "all_views_area_match_lip_r": 10.74,
+   "views": 14
+  },
+  "QF25-100-C": {
+   "masks": "SAM 2.1 small, no negative points",
+   "front_on_lip_r_median": 16.27,
+   "front_on_lip_r_range": [
+    16.03,
+    16.56
+   ],
+   "all_views_area_match_lip_r": 16.08,
+   "views": 22
+  }
+ }
 }

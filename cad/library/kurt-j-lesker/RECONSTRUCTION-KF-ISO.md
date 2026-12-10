@@ -173,12 +173,13 @@ Readings:
   scores' `QF25-100-C:nut90` turns our nut to Lesker's pose instead).
 - Edge-on views still score lowest on QF25 because their silhouettes are thin, so a few pixels of edge error is a
   large share of the area.
-- The QF25 clamp's opening (groove lip, 31.8 mm by rule, ±0.5 mm in radius) was tested against the photos: the clamp
-  rebuilt at seven lip radii and its see-through hole compared with the photographed hole through the same cameras
-  ([`lip_scan.json`](kf_recon/video/lip_scan.json), `scan_lip.py`). The front-on views read lip radius 16.34 to
-  16.54 mm. The same test on QF16, whose lip Lesker's detailed CAD pins at 11.20 mm, reads 0.35 to more than 0.6 mm
-  smaller, the other way. The two clips' masks came from different SAM 2.1 settings, and a few pixels of mask bias
-  around the hole is that size, so the test is not conclusive and the QF25 model is unchanged.
+- The QF25 clamp's opening (groove lip 31.8 mm, ±0.5 mm in radius; Lesker's QF25 file has only a plain bore there) was tested
+  against the photos: the clamp rebuilt at seven lip radii and its see-through hole compared with the photographed hole
+  through the same cameras ([`lip_scan.json`](kf_recon/video/lip_scan.json), `scan_lip.py`). QF25 reads lip radius
+  16.08 to 16.45 mm, depending on the mask set. The control, QF16, whose lip Lesker's detailed CAD pins at 11.20 mm,
+  reads 10.68 to 10.76 mm with either mask set. Both clips differ from Lesker's CAD by about 0.5 mm, in opposite
+  directions: either the photographed clamps are not dimensionally Lesker's castings, or the hole edge carries a bias
+  of that size. The test bounds QF25's lip within its stated ±0.5 mm but not tighter, so the model is unchanged.
 
 **Silhouette fallback (earlier, kept for comparison).** Before LightGlue, SIFT structure from motion broke into
 fragments on the polished aluminum, so the first cameras came from a uniform-step turntable (11.19° per photo) fitted to

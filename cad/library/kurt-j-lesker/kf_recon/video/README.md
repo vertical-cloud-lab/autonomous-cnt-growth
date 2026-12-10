@@ -57,10 +57,10 @@ half resolution. Intrinsics and relative poses are left as SfM found them. Score
 
 ### Clamp opening from the photos (`scan_lip.py`, `lip_scan.json`)
 The clamp is rebuilt at a series of lip radii and drawn through the independent cameras; per view, the see-through
-hole is compared with the photographed hole. QF25 (lip 15.90 by rule) reads 16.34 to 16.54 in its front-on views, but
-the QF16 control (lip 11.20 from Lesker's detailed CAD) reads 0.35 to more than 0.6 mm smaller. The two clips' masks
-came from different SAM 2.1 settings and a few pixels of mask bias around the hole is that size, so the test does not
-pin the lip below about 0.5 mm in radius; no model was changed.
+hole is compared with the photographed hole (`MASKDIR` swaps in another mask set). QF25 (lip 15.90; Lesker's QF25 file
+has only a plain bore there) reads 16.08 to 16.45 depending on the mask set; the QF16 control (lip 11.20 from Lesker's detailed CAD)
+reads 10.68 to 10.76 with either set. Both clips differ from Lesker's CAD by about 0.5 mm in radius, in opposite
+directions, so the test bounds the QF25 lip within its stated 0.5 mm and no model was changed.
 
 ### SfM (pycolmap 4.2.1, SIFT) - failed to span the turn
 `scripts/sfm.py`: SIFT restricted to the dilated masks (overlays removed), one SIMPLE_RADIAL camera,
