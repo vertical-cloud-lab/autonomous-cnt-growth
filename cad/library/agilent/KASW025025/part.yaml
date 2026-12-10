@@ -1,4 +1,6 @@
-# Written by cad/library/swagelok/_write_yaml.py from build.py and design/growth/bom.csv; edit those, not this file.
+# First written by cad/library/swagelok/_write_yaml.py; edited by hand in reconstruction 17 (the 1.47 in. body length
+# and the _swagelok API fix). Before that writer is rerun for agilent/KASW025025, its _evidence.py entry needs the
+# evidence below, or it will restore the old 34 mm estimate.
 part_number: KASW025025
 vendor: Agilent
 vendor_slug: agilent
@@ -16,12 +18,24 @@ used_in:
 units: mm
 frame: KF sealing face at z = 0 facing +Z, adapter body below, 1/4 in. tube port pointing -Z.
 vendor_cad:
-  terms: 'No vendor CAD or drawing reachable: agilent.com returned HTTP 403 to the runner (store page and the Swagelok-adapter
-    family page). Envelope reconstruction.'
+  terms: 'No vendor CAD or drawing reachable: agilent.com returns HTTP 403 to the runner and to the lab tunnel (store page,
+    Swagelok-adapter family page); the Wayback copies of the vacuum-components catalog (2019, 2022 captures) stop at
+    1 MiB, directly and through the tunnel. Envelope reconstruction with the listed length.'
   files: []
 drawing:
   url: https://www.agilent.com/store/productDetail.jsp?catalogId=KASW025025
   note: Agilent store page (HTTP 403 to the runner on 2026-12-10)
+sources:
+- what: Agilent product listing for KASW025025 (search-engine copy of the store page, 2026-12-10)
+  url: https://www.agilent.com/store/en_US/Prod-KASW025025/KASW025025
+  gives: KF (NW25) flange to 0.25 in. Swagelok adapter, 304L, 1.47 in. long; KASW025040 (NW40) also 1.47 in.;
+    KASW050025 (1/2 in. Swagelok on NW25) 1.77 in.
+- what: Agilent Swagelok-adapter family page
+  url: https://www.agilent.com/en/product/vacuum-technologies/vacuum-components/adapters/swagelok-adapters
+  gives: HTTP 403 to the runner and the lab tunnel
+- what: Agilent vacuum components catalog (Wayback captures 2019-09-18, 2022-01-20, 2025-05-05, 2025-12-11)
+  url: https://www.agilent.com/cs/library/catalogs/public/11_Vacuum_Components.pdf
+  gives: not read; every download stops at 1 MiB
 reconstruction:
 - feature: 'KF25 flange: OD 1.57 in., rim 0.12 in., 15 deg clamp taper, ring-lip counterbore 1.04 in. x 2.0'
   value_mm: 39.88; 3.05; -; 26.4 x 2.0
@@ -32,13 +46,20 @@ reconstruction:
   value_mm: 15.24
   source: MS-01-140
   confidence: high
+- feature: overall length, KF sealing face to the back of the finger-tight nut
+  value_mm: 37.34
+  uncertainty_mm: +7.2 / -0.5 (the listing does not say whether the nut is included; without it the body ends at the
+    length and everything behind the flange moves 7.2 mm out)
+  source: Agilent listing, 1.47 in. long
+  confidence: medium
 - feature: KF face to the tube stop
-  value_mm: 34.0
-  source: agent estimate
-  confidence: low
-- feature: hub 19.05 dia to z = -20, then the 1/2 in. hex of the Swagelok end
-  value_mm: 19.05; 20
-  source: agent estimate
+  value_mm: 22.10
+  source: 1.47 in. - D 0.60 in. (MS-01-140)
+  confidence: medium (follows the overall length)
+- feature: neck 19.05 dia from the flange taper to z = -9.40, then the 1/2 in. hex to the Swagelok body face at
+    z = -19.40 (2.7 behind the stop, _swagelok.BODY_FACE)
+  value_mm: 19.05; 9.40; 10.0
+  source: agent estimate (neck and hex lengths); the body face offset from the Swagelok calibrated art
   confidence: low
 datums:
   ports:
@@ -46,7 +67,7 @@ datums:
       stop:
       - 0.0
       - 0.0
-      - -34.0
+      - -22.1
       axis:
       - 0.0
       - 0.0
@@ -55,7 +76,7 @@ datums:
       nut_back:
       - 0.0
       - 0.0
-      - -49.24
+      - -37.34
   kf_face:
     point:
     - 0.0
@@ -78,7 +99,12 @@ fidelity:
     model_mm: 39.878
     diff_pct: 0.0
     measured: slice through the flange
+  - feature: overall length (KF face to the nut's back face, finger-tight)
+    catalog_mm: 37.338
+    model_mm: 37.338
+    diff_pct: 0.0
+    measured: bounding box of the built solid
   visual: render compared with the catalog drawing at the same view in /tmp (drawings not committed)
-not_faithful: body length and hub are estimates; fetch Agilent's drawing through the lab Pi (blocked-site-search)
-  and redraw
+not_faithful: the neck and hex split is estimated, and whether the 1.47 in. includes the nut is assumed; a person
+  can save Agilent's drawing (or the catalog's adapter table) in cad/vendor-cache/agilent/KASW025025/ to settle both
 render: render.png (cad/library/swagelok/_write_yaml.py --render)
