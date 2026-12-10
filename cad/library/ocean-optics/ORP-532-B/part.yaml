@@ -1207,12 +1207,12 @@ intrinsics:
     P1: 1573.2
     P3: 1133.4
     P4: 1317.0
-  product_photos_vggt_reading: 'P1: the silhouette fits as well at VGGT''s f as at its own (IoU 0.9856 against 0.9857), so
-    the two agree. P3: at VGGT''s f the fit drops to IoU 0.925. Of the principal points where the fit converged, the image
+  product_photos_vggt_reading: 'P1: the silhouette fits as well at VGGT''s f as at its own (IoU 0.9851 against 0.9857), so
+    the two agree. P3: at VGGT''s f the fit drops to IoU 0.926. Of the principal points where the fit converged, the image
     center is best (0.972; a quarter-width shift to the left gives 0.969 at f 740); two positions did not converge from the
-    look-at start (IoU 0.76) and say nothing. The photo as delivered fits better than any vertical rescale. So VGGT''s single-image
-    f for P3 is not supported. VGGT gives about 48.6 deg for both cut-outs, which looks like its prior: a weak check only.
-    P3''s f changes no dimension of the model.'
+    look-at start (IoU 0.76 and 0.75) and say nothing. The photo as delivered fits better than any vertical rescale (best
+    0.960 at x1.15). So VGGT''s single-image f for P3 is not supported. VGGT gives about 48.6 deg for both cut-outs (48.55
+    and 48.62), which looks like its prior: a weak check only. P3''s f changes no dimension of the model.'
 cross_checks:
   P5_side_on:
     source: TB-RamanProbesAccessories-VersionA-Oct2025.pdf, page 6, the only image (391 x 88 px JPEG, 56 ppi)

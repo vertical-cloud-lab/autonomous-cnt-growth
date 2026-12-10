@@ -1,6 +1,6 @@
 """Checks of the product photographs' intrinsics against single-image VGGT.
 
-    python recon/intrinsics_checks.py        # writes recon/intrinsics_checks.json (about 6 minutes)
+    python recon/intrinsics_checks.py        # writes recon/intrinsics_checks.json (about 9 minutes on the runner)
 
 recon/vggt_intrinsics.json holds VGGT-1B's single-image estimates for P1, P3 and P4 (tags *_single; run
 recon/vggt_intrinsics.py P1_single /tmp/views/P1.png, and so on). They agree with the silhouette for P1
@@ -30,6 +30,32 @@ def row(r, **extra):
                 boundary_p90_px=r["boundary_p90_px"], contour_rms_px=round(r["contour"]["rms_px"], 2))
 
 
+def reading(out):
+    """The plain-language reading, with every number taken from the results (P1's own fit from fit_report.json)."""
+    own = json.load(open(HERE / "fit_report.json"))["P1"]["iou"]
+    p1, p3 = out["f_fixed_at_vggt"]
+    pp = out["p3_principal_point"]; center = pp[0]
+    conv = [r for r in pp if r["iou"] > 0.9]; bad = [r for r in pp if r["iou"] <= 0.9]
+    best = max(conv, key=lambda r: r["iou"]); left = next(r for r in pp if r["pp"] == [256.0, 288.0])
+    resc = out["p3_vertical_rescale"]; best_resc = max(resc, key=lambda r: r["iou"])
+    same = abs(p1["iou"] - own) < 0.001
+    txt = (f"P1: the silhouette fits {'as well' if same else 'differently'} at VGGT's f as at its own (IoU {p1['iou']:.4f} "
+           f"against {own:.4f}){', so the two agree' if same else ''}. P3: at VGGT's f the fit drops to IoU {p3['iou']:.3f}. ")
+    txt += (f"Of the principal points where the fit converged, the image center is "
+            f"{'best' if best is center else 'not best'} ({center['iou']:.3f}; a quarter-width shift to the left gives "
+            f"{left['iou']:.3f} at f {left['f']:.0f})")
+    if bad:
+        n = ("no", "one", "two", "three", "four", "five")[len(bad)]
+        txt += (f"; {n} position{'s' if len(bad) > 1 else ''} did not converge from the look-at start (IoU "
+                + " and ".join(f"{r['iou']:.2f}" for r in bad) + ") and say nothing")
+    txt += (f". The photo as delivered fits {'better than any' if center['iou'] > best_resc['iou'] else 'worse than a'} "
+            f"vertical rescale (best {best_resc['iou']:.3f} at x{best_resc['y_scale']}). ")
+    vg = json.load(open(HERE / "vggt_intrinsics.json")); h = [vg[f"{v}_single"]["hfov_deg"] for v in ("P1", "P3")]
+    txt += (f"So VGGT's single-image f for P3 is not supported. VGGT gives about {sum(h) / 2:.1f} deg for both cut-outs "
+            f"({h[0]:.2f} and {h[1]:.2f}), which looks like its prior: a weak check only. P3's f changes no dimension of the model.")
+    return txt
+
+
 def main():
     b = load_build()
     cfgs = yaml.safe_load(open(HERE / "views.yaml"))["views"]
@@ -53,7 +79,7 @@ def main():
         cfg["exclude"] = [[[x, y * s] for x, y in poly] for poly in c0.get("exclude", [])]
         out["p3_vertical_rescale"].append(row(FV.fit(f"P3_ys{s}", cfg, b, cache={}), y_scale=s))
         print(out["p3_vertical_rescale"][-1], flush=True)
-    out["reading"] = ("P1: the silhouette fits as well at VGGT's f as at its own (IoU 0.9856 against 0.9857), so the two agree. P3: at VGGT's f the fit drops to IoU 0.925. Of the principal points where the fit converged, the image center is best (0.972; a quarter-width shift to the left gives 0.969 at f 740); two positions did not converge from the look-at start (IoU 0.76) and say nothing. The photo as delivered fits better than any vertical rescale. So VGGT's single-image f for P3 is not supported. VGGT gives about 48.6 deg for both cut-outs, which looks like its prior: a weak check only. P3's f changes no dimension of the model.")
+    out["reading"] = reading(out)
     json.dump(out, open(HERE / "intrinsics_checks.json", "w"), indent=1)
 
 

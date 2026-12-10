@@ -125,8 +125,8 @@ An 88 px shift of the principal point moves f by 17 %. With the principal point 
 two masks (Ocean's cut-out, SAM 2) differ by 2.7 % in f. P1 and P2 show the opposite case: the same
 photograph, fitted with principal points 58 and 56 px apart (in P1 pixels), gives f within 1.2 %.
 Single-image VGGT ([`recon/intrinsics_checks.py`](recon/intrinsics_checks.py)) agrees for P1 (1573 px;
-the silhouette fits as well there, IoU 0.9856 against 0.9857) but not for P3. There it gives 1133 px (P4:
-1174 in P3 pixels), and the fit at that f drops to IoU 0.925. P3's principal point and aspect were also
+the silhouette fits as well there, IoU 0.9851 against 0.9857) but not for P3. There it gives 1133 px (P4:
+1174 in P3 pixels), and the fit at that f drops to IoU 0.926. P3's principal point and aspect were also
 tested: the image center and the photo as delivered fit best. VGGT returns about 48.6° for both cut-outs,
 which looks like its prior, so it is a weak check here. P3's f stays uncertain, but it changes no
 dimension of the model: P3 only checks the LWD-47's drawn geometry. Distortion isn't modeled.
