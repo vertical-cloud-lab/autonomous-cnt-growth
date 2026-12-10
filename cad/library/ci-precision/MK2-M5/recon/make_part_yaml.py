@@ -30,7 +30,7 @@ def dim(name, value, unc, source, confidence):
             "source": source, "confidence": confidence}
 
 
-def main(video_id: str = "nTkYbxwiYeU") -> None:
+def main(video_id: str = "iDwOWcwFxcA") -> None:
     S, J, RC, F = R("scale.json"), R("joint_disbal.json"), R("ring_circles.json"), R("p1_features.json")
     NW, DG, P7, V, MC = R("nw10_silhouette.json"), R("dog_azimuth.json"), R("p7_movement.json"), R("validation.json"), \
         R("model_check.json")
@@ -219,12 +219,14 @@ def main(video_id: str = "nTkYbxwiYeU") -> None:
         "render": "render.png, render_open.png, render_underside.png and turntable.gif, made by recon/render.py; render.png's caption "
                   "names the commit of the model it shows",
         "youtube": {"video_id": video_id, "url": f"https://www.youtube.com/watch?v={video_id}", "privacy": "unlisted",
-                    "title": "CI Precision MK2-M5 microbalance head: reconstruction from the maker's photos (render)",
+                    "title": "CI Precision MK2-M5 microbalance head: reconstruction from the maker's photos (render, final model)",
                     "uploaded": "2026-12-10",
-                    "made_by": "recon/render.py clip at 153f4e3 (covered turntable, cover and ring lifting, movement turntable, underside; "
+                    "made_by": "recon/render.py clip at d1a736c (covered turntable, cover and ring lifting, movement turntable, underside; "
                                "17 s, 1280 x 720)",
-                    "note": "rendered before the P7 movement measurements (745ac89): the beam's arms are drawn rectangular and the "
-                            "movement block 1.7 mm taller than in the final model",
+                    "supersedes": {"video_id": "nTkYbxwiYeU", "made_by": "recon/render.py clip at 153f4e3",
+                                   "why": "rendered before the P7 movement measurements (745ac89) and the connector standoff (d1a736c): "
+                                          "rectangular beam arms, a movement block 1.7 mm taller, connectors 12 mm off the face; "
+                                          "the upload token cannot delete or unlist it"},
                     "playlist": "Autonomous CNT growth instrument: design progression (to be added by Sterling; the upload token "
                                 "cannot edit playlists)"},
         "vendor_cad": {"terms": "CI publishes no CAD or drawing; nothing in cad/vendor-cache/ for this part", "files": []},

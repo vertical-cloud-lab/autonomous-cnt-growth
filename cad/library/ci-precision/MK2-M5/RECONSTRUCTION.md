@@ -77,5 +77,6 @@ xvfb-run -a python recon/render.py stills .; xvfb-run -a python recon/render.py 
 
 Renders: [`render.png`](render.png), [`render_open.png`](render_open.png),
 [`render_underside.png`](render_underside.png), [`turntable.gif`](turntable.gif); clip (unlisted):
-https://www.youtube.com/watch?v=nTkYbxwiYeU. Context: Mangel (2003), J. Therm. Anal. Calorim. 71, 107-111,
+https://www.youtube.com/watch?v=iDwOWcwFxcA (rendered at d1a736c; it supersedes nTkYbxwiYeU, made before
+the cover-off measurements). Context: Mangel (2003), J. Therm. Anal. Calorim. 71, 107-111,
 [doi:10.1023/A:1022214200511](https://doi.org/10.1023/A:1022214200511) (no drawing of the head).
