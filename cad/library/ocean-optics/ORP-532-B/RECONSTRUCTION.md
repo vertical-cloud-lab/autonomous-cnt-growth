@@ -1,0 +1,208 @@
+# ORP-532-B Raman probe and ORP-LWD-47 barrel: reconstruction record
+
+Ocean Optics publishes no CAD for the probe, but its sampling-accessories page links dimensioned
+customer drawings as vector PDFs: `CD_ORP-XXX` for the probe and `CD_ORP-LWD-47` for the barrel. The
+model is built from those drawings, edge by edge. Ocean's product photos and two of its tutorial
+videos then do two jobs. They check the drawings, and they measure what the drawings leave out: the FC/PC
+plugs and armored cables of the -B fiber set, the engraving, the kit label and the shaft's window.
+The general guide is [`../../RECONSTRUCTION.md`](../../RECONSTRUCTION.md); the sources, with URLs and
+timestamps, are in [`recon/sources.yaml`](recon/sources.yaml); every number below is in
+[`part.yaml`](part.yaml), which [`recon/write_part_yaml.py`](recon/write_part_yaml.py) writes from
+`build.py` and the fit outputs.
+
+![render](render.png)
+
+Turntable: [`turntable.gif`](turntable.gif); clip (unlisted): https://www.youtube.com/watch?v=TCz0WtCuGBs
+
+## Method
+
+1. **Drawings** ([`recon/measure_drawings.py`](recon/measure_drawings.py)). The PDFs are SolidWorks
+   vector output at 1.5:1 and 1:1, so every edge is read from its path coordinates to about 0.02 mm and
+   checked against the printed dimensions (117.331, 66.530, 50.801, 23.238, 14.738, 9.525; 98.370, 25.400,
+   28.575, 11.113). This gives the body's single 10.02 mm chamfer, R2 fillets and R0.5 edge breaks, the
+   cover seam, the shaft axis 4.86 mm off center, the boss, the FC receptacles, and the LWD-47 profile.
+2. **Silhouettes.** P1, P2 and P4 are cut-outs with an alpha channel (P1 and P2 use their own alpha; P4
+   uses Ocean's cut-out); for P3 and the video frames, SAM 2.1 (hiera-large, CPU, box and point prompts).
+   Video frames were fetched through the lab Pi (exit network BYU) and kept in `/tmp`.
+3. **Cameras** ([`recon/fit_views.py`](recon/fit_views.py), [`recon/contour.py`](recon/contour.py)).
+   Each camera is a pinhole with the principal point at the image center and no distortion. Pose and focal
+   length f come from keypoints or a look-at start, then a coarse IoU search, then **contour least
+   squares**. The contour generators of the drawn model are sampled every 1.5 px, only samples on the
+   visible outer boundary are kept, and each contributes its signed distance to the photo's silhouette,
+   with a soft-L1 loss. f is profiled from −50 % to +50 % with the pose re-solved at each value. Image
+   regions the model does not contain (cables beyond the plugs, the plugs themselves during
+   calibration) are excluded.
+4. **Measurements in the calibrated views**:
+   - [`recon/plug_profile.py`](recon/plug_profile.py): radius profiles along each plug axis, read from the
+     outer limb. The two plugs are the same part, so r_exc + r_col cancels a shared pose error. A blurred
+     step model then gives the diameters and step positions.
+   - [`recon/side_residuals.py`](recon/side_residuals.py): signed residuals along each body edge test the
+     drawing's width and length against the product sheet.
+   - Back-projection onto the top face for the engraving (P1, top-hat filtered, mapped at 0.1 mm) and the
+     kit label (V2).
+   - A radial intensity profile on the shaft's tip plane for the window.
+5. **Cross-checks.** VGGT-1B on five frames per video estimates the video focal lengths. P4 tests the
+   principal-point assumption (P4 is the P3 photograph, scaled 1.1213 and cropped differently;
+   SIFT + RANSAC, 0.48 px rms). Limb-to-limb readings of drawn diameters in the calibrated photos test
+   the whole chain: the Ø9.525 shaft reads 9.463 (P1, −0.7 %) and 9.511 (P2, −0.1 %), and the Ø25.4
+   barrel 25.63 (P3, +0.9 %). The photos therefore carry no edge bias at the 1 % level. The video frame
+   V2 reads 9.29 ± 0.36 (−2.4 %), so V2 serves only as a check.
+6. **Side-by-sides** ([`recon/sidebyside.py`](recon/sidebyside.py)) render the model through each fitted
+   camera next to the reference. They stay in `/tmp`, because the references are Ocean's images.
+
+## Reference views
+
+The reprojection error is the silhouette's: the mean and 90th-percentile boundary distance, and the
+RMS of the contour residuals. Keypoint RMS is given where keypoints were picked as measurements. In V1
+and V2 the keypoints were rough starting points, weight 0.05.
+
+| View | What | f (px) | f range | IoU | Boundary mean / p90 (px) | Contour RMS (px) | Keypoints (px) | Used for |
+|---|---|---|---|---|---|---|---|---|
+| P1 | product-sheet photo, 1419 x 935 | 1612 | peak 1602; IoU drops 0.006 at ±5 %; keypoints alone 1384 ± 63 | 0.986 | 1.07 / 2.0 | 2.60 | 5 points: 1.78 alone, 6.0 after | calibration, width and length, plugs, engraving, window |
+| P2 | series-page photo, 1024 x 576 | 637 | 606 to 637 | 0.984 | 0.44 / 1.0 | 1.13 | 5 points: 1.44 alone, 4.1 after | calibration, width and length, plugs |
+| P3 | LWD-47 photo, 1024 x 576 | 545 | 464 to 570 | 0.972 | 1.15 / 2.8 | 1.43 | none | LWD-47 configuration, barrel diameter check |
+| P4 | P3 recropped (x1.1213), Ocean's mask | 734 (655 in P3 px) | 674 to 784 | 0.970 | 1.40 / 2.8 | 1.73 | 8 mapped from P3's camera (not independent): 0.52 alone, 3.1 after | principal-point test |
+| P4, P3's principal point | as above | 628 (560 in P3 px) | 552 to 708 | 0.971 | 1.34 / 2.8 | 1.60 | same 8: 0.03 alone, 0.94 after | mask test: Ocean's cut-out vs P3's SAM 2 mask, +2.8 % in f |
+| V2 0:06.5 | video frame, 1920 x 1080 | 1836 (VGGT); 1663 free | IoU flat over 1600 to 2740 | 0.973 (0.971 free) | 1.28 / 2.2 | 4.7 (median 0.8) | 4 rough starts | plugs (check), kit label, width and length |
+| V1 0:22.5 | video frame, 1920 x 1080 | 1898 (VGGT); free fit runs to orthographic | none | 0.896 (0.948 free) | 4.85 / 10.8 | 6.3 (median 3.9) | 4 rough starts | not used: no dimension taken |
+
+**Intrinsics.** VGGT gives 1868 px for V2 (five frames, spread 88) and 1898 px for V1 (spread 71), a
+horizontal field of view of 54°. V2's silhouette IoU profile peaks at 1852 px, in agreement. In the
+product photos, f can't be separated from the principal point. P4 fitted about its own center gives
+f = 655 px in P3 pixels; P4 with P3's center gives 560; P3 gives 545. IoU is 0.970 to 0.972 every time.
+An 88 px shift of the principal point moves f by 17 %. With the principal point held consistent, the
+two masks (Ocean's cut-out, SAM 2) differ by 2.8 % in f.
+The dimensions don't depend on that choice, because they come from silhouettes that fit equally well
+either way. Distortion isn't modeled.
+
+## Fitted dimensions
+
+Values are in mm. "Drawn" means Ocean's drawing; the model keeps every printed dimension exactly.
+
+| Dimension | Drawn | Photos | Model | ± | Note |
+|---|---|---|---|---|---|
+| body width | 23.238 | P1 23.28, P2 23.29, V2 23.16; mean 23.24 ± 0.07 | 23.238 | 0.07 | Were the body the product sheet's 0.96 in. (24.4), the drawn model would sit 0.58 mm inside the photo's outline on both sides; it doesn't. P3, the far view at about 3 px/mm, reads 22.56 and is left out. |
+| body length (no boss) | 54.00 | 53.91, 53.91, 53.78; mean 53.87 ± 0.08 | 54.00 | 0.13 | 0.25 % short of the drawing; the sheet's 2.25 in. (57.2) is ruled out. P3 reads 53.72. |
+| body height | 14.738 | not testable | 14.738 | exact | Top and bottom edges are rarely on the silhouette. |
+| shaft diameter | 9.525 | P1 9.463, P2 9.511 (V2 9.29) | 9.525 | exact | method check |
+| LWD-47 barrel diameter | 25.400 | P3 25.627 | 25.400 | exact | method check |
+| FC plug knurled grip diameter | none | P1 8.50, P2 8.27, V2 8.59 | 8.49 | 0.16 (1.9 %) | |
+| FC plug nut length | none | step at z = −80.62, −80.50, −80.08 | 17.8 | 0.4 | Nut face placed at the receptacle neck. |
+| plug sleeve diameter | none | 6.75, 6.85, 6.68 | 6.76 | 0.07 (1.0 %) | |
+| sleeve length with taper | none | armor starts at z = −101.3 (P1), −103.2 (P2) | 21.1 | 2.0 | The taper is shorter than the 2.6 mm edge blur. |
+| armored cable diameter | none | P1 4.00, P2 4.17 | 4.00 | 0.12 (3 %) | Over the 2 % target: the cables leave the axis within a few mm. |
+| kit label (video unit) | none | V2: X −13.9 to 4.9, Z −57.2 to −14.0 | 43.2 x 18.8 | 0.3 | It ends where the chamfer starts and covers the engraving and both screws. |
+| engraving | none | P1 map (part.yaml `fitted`) | `MARK_POS` | 0.3 | Fonts and the logo are stand-ins at the measured size and place. |
+| shaft window diameter | none | P1: dark ring at r 3.05 on the tip plane | 6.2 | 0.3 | The ring's outer edge lands on the drawn chamfer. |
+
+Against the guide's targets: the envelope and mating features (body, boss, M7 seat, shaft, receptacles,
+barrel, collar) are Ocean's drawn values, and the photos agree within 0.3 %. Of the visible features
+that are not drawn, the plug grip and sleeve meet the 2 % target. The armor (3 %) and the estimates
+below don't.
+
+## What the evidence pins down, and what is still guessed
+
+**Pinned down:**
+- Everything on the two drawings.
+- The drawn body is the real one; the product sheet's box is not.
+- Fiber assignment: EXCITATION is on the chamfered side (X = −10.36) and COLLECTION on the straight side
+  (X = +0.64). Both are engraved in P1.
+- Plug and cable diameters, and the step from the nut to the sleeve.
+- Engraving layout; the kit label's place and size; the window bore.
+- The video focal length (VGGT and the silhouette agree).
+
+**Still guessed** (EST in `build.py`):
+- The nut's plain threaded front band, Ø9.3 x 4.4. The body hides it in every view; the M8 thread forces
+  Ø ≥ 9.0.
+- Taper length (2.0, bounded below 4).
+- Armor pitch (1.3), with the ridges drawn as rings rather than a helix.
+- Knurl count (40) and the sleeve's radial hole (Ø1.1).
+- Shaft window recess (0.6).
+- LWD-47 lens recess (3.0 ± 2). P3 shows the bore wall, but its bottom edge doesn't resolve: picks
+  scatter from 1 to 12 mm.
+- Fonts and the logo.
+- The bottom face, assumed plain because no view shows it.
+- Cable route and minimum bend radius (50; not published).
+- Whether the 47 mm working distance is measured from the barrel's front face.
+
+**What didn't work** (kept for the record):
+- A joint contour fit of the plug sizes: the plugs overlap, and the cables bend, so the fit ran to its
+  bounds.
+- A free-scale test of the body: scale is degenerate with pose and f, so the views scatter by ±5 %.
+
+Both outcomes are recorded in `recon/fit_dims.json`. The plug profiles and the edge residuals replaced
+them.
+
+## Frame and datums
+
+The frame is: +Z along the optical axis toward the sample; the origin on the axis at the boss's front
+face (the M7 x 0.5 seat); +Y toward the engraved top face; +X toward the straight side. **The previous
+revision put the origin at the shaft's front, so old coordinates move by +50.80 mm in Z.** The datums,
+from `build.DATUMS`:
+
+| Datum | Value |
+|---|---|
+| `focus` (LWD-47) | (0, 0, 145.37) |
+| `focus_standard` | (0, 0, 57.80) |
+| `shaft` | origin, M7 seat |
+| `lwd_barrel` | Ø25.400 clamping surface, rear face at z = 31.98 (a Ø9.52 stalk runs from the boss to it) |
+| `lwd_collar_rear` | Ø28.575 shoulder at z = 77.06, an axial stop for a 1 in. bore |
+| `lwd_front` | z = 98.37 |
+| `body_top`, `body_bottom` | top and bottom faces |
+| `fiber_excitation`, `fiber_collection` | receptacle ends at z = −66.53 |
+
+## Hand-offs for integration (not edited here)
+
+- **BOM C22b** ([`design/in-situ/bom.csv`](../../../../design/in-situ/bom.csv) line 31, rolled up to
+  `bom/bom.csv` line 174). Replace "body 57.2 x 24.4 x 14.7 mm, shaft 9.5 x 50.8 mm" with "body 54.0 x
+  23.24 x 14.74 mm plus a Ø9.5 x 4.5 mm boss, axis 4.86 mm off center toward the straight side". Replace
+  the barrel with "ORP-LWD-47 in place of the 2 in. shaft: Ø9.52 x 32.0 mm stalk, Ø25.4 barrel to 98.4 mm
+  from the boss, Ø28.575 x 11.1 mm collar 10.2 mm behind its front, focus 145.4 mm from the boss". Then
+  run `python bom/rollup.py`.
+- **Manual downloads.** [`cad/library/MANUAL_DOWNLOADS.md`](../../MANUAL_DOWNLOADS.md) line 194 asks for
+  the LWD-47 drawing. It is public:
+  https://www.oceanoptics.com/wp-content/uploads/2026/05/CD_ORP-LWD-47.pdf
+- **Geometry sources.** [`design/integrated/fidelity/geometry_sources.py`](../../../../design/integrated/fidelity/geometry_sources.py)
+  line 127 and [`design/in-situ/cad/FIDELITY.md`](../../../../design/in-situ/cad/FIDELITY.md) line 81:
+  "product sheet; LWD barrel assumed" becomes "Ocean drawings CD_ORP-XXX and CD_ORP-LWD-47, plus
+  calibrated photo fits".
+- **Frame.** Nothing in `design/` imports this part's `DATUMS` (checked 2026-12-10). Any placement that
+  used the old origin or `focus` (0, 0, 57.0) must move.
+- **Space claim.**
+  - The assembly runs 199.9 mm from where the armor leaves the plugs (z = −101.5) to the barrel's
+    front, and 246.9 mm to the focus.
+  - Behind the body's rear face, the plugs take 43.0 mm. Allow a 50 mm bend radius for the two Ø4.0
+    armored cables (estimated), which exit along −Z at X = −10.36 and +0.64: about 93 mm.
+- **Mounting and viewport.**
+  - Clamp on the Ø25.4 barrel: 44.1 mm of length between the rear chamfer (z = 32.98) and the collar
+    (z = 77.06).
+  - The collar's rear shoulder is the axial stop.
+  - The barrel's front sits 47 mm from the focus, so the re-entrant viewport (C22b's note: about
+    30 to 40 mm above the substrate) must fit between the barrel's front and the substrate. If the
+    collar goes inside the re-entrant tube, the tube must clear Ø28.6.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `build.py` | The model: `build()`, `parts()`, `P` with per-parameter source and uncertainty, `DATUMS` |
+| `part.yaml` | The record, generated |
+| `render.png` | Still render |
+| `turntable.gif` | Turntable |
+| `recon/sources.yaml` | Every source |
+| `recon/drawing_measurements.json` | Edges read from the drawings |
+| `recon/views.yaml` | View configuration. Images live in `/tmp`; only the URL is committed |
+| `recon/fit_report.json` | Per-view cameras and scores |
+| `recon/plug_profile.json` | Plug radius profiles and step fits |
+| `recon/side_residuals.json` | Width and length test |
+| `recon/vggt_intrinsics.json` | Video focal lengths from VGGT |
+| `recon/fit_dims.json` | The abandoned attempts |
+| `recon/youtube.json` | The clip |
+
+To rebuild the renders:
+
+```bash
+xvfb-run -a python recon/render.py still render.png --view iso --zoom 1.6
+xvfb-run -a python recon/render.py clip /tmp/orp_clip.mp4 --gif turntable.gif
+gifsicle -O3 --lossy=60 -b turntable.gif   # to about 3 MB
+```

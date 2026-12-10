@@ -182,7 +182,7 @@ def main():
                           "bottom face: plain (never seen)", "cable route and minimum bend radius (50, not published)",
                           "working distance measured from the barrel face (Ocean gives WD 47 without its reference)"],
         "datums": {k: {kk: (list(vv) if isinstance(vv, tuple) else vv) for kk, vv in d.items()} for k, d in b.DATUMS.items()},
-        "renders": {"still": "render.png", "turntable": "turntable.gif (and turntable.mp4 on YouTube)"},
+        "renders": {"still": "render.png", "turntable": "turntable.gif (640 x 360, every third frame of the 1280 x 720 clip on YouTube; RECONSTRUCTION.md gives the commands)"},
     }
     if yt:
         out["youtube"] = yt

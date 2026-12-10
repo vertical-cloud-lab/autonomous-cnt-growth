@@ -1061,4 +1061,12 @@ datums:
     note: FC/PC receptacle, 600 um collection fiber to the spectrometer (SMA 905)
 renders:
   still: render.png
-  turntable: turntable.gif (and turntable.mp4 on YouTube)
+  turntable: turntable.gif (640 x 360, every third frame of the 1280 x 720 clip on YouTube; RECONSTRUCTION.md gives the commands)
+youtube:
+  video_id: TCz0WtCuGBs
+  url: https://www.youtube.com/watch?v=TCz0WtCuGBs
+  privacy: unlisted
+  title: 'Ocean Optics ORP-532-B Raman probe with ORP-LWD-47: reconstruction render'
+  uploaded: '2026-12-10'
+  made_by: recon/render.py clip at c015ea4 (turntable with the LWD-47, barrel swap, kit-label variant; 15 s, 1280 x 720)
+  playlist: 'Autonomous CNT growth instrument: design progression (to be added by Sterling; the upload token cannot edit playlists)'

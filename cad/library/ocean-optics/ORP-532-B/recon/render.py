@@ -56,6 +56,7 @@ def set_view(pl, ms, view, zoom=1.0, center=None):
     pl.camera.view_angle = 30.0
     pl.reset_camera_clipping_range()
     pl.camera.zoom(zoom)
+    pl.render()          # off-screen plotters keep the last frame until told to render again
 
 
 def commit():
@@ -148,7 +149,7 @@ def clip(out, gif, stub, sha, size=(1280, 720)):
     for i in range(n1):
         th = 2 * np.pi * i / n1 - 0.9
         d = (np.sin(th) * 0.8, 0.45, np.cos(th) * 0.8)
-        set_view(pl, ms, (d, (0, 1, 0)), 1.15, center=c)
+        set_view(pl, ms, (d, (0, 1, 0)), 1.7, center=c)
         im = caption(pl.screenshot(return_img=True), "ORP-532-B + ORP-LWD-47 (BOM C22b option)", sub, NOTE)
         w.append_data(np.asarray(im))
         if i % 3 == 0:
@@ -173,7 +174,7 @@ def clip(out, gif, stub, sha, size=(1280, 720)):
                 cur[k] = dict(ms_s[k], V=ms_s[k]["V"] + np.array([0, 0, dz]))
             label = "Standard 3/8 x 2 in. shaft with the 10 mm lens (WD 7 mm)"
         pl = scene(cur, size=size)
-        set_view(pl, cur, (d, (0, 1, 0)), 1.15, center=c)
+        set_view(pl, cur, (d, (0, 1, 0)), 1.7, center=c)
         im = caption(pl.screenshot(return_img=True), label, sub, NOTE)
         pl.close()
         w.append_data(np.asarray(im))
@@ -188,7 +189,7 @@ def clip(out, gif, stub, sha, size=(1280, 720)):
     for i in range(n3):
         th = -0.9 + np.pi * i / n3
         d3 = (np.sin(th) * 0.7, 0.62, np.cos(th) * 0.7)
-        set_view(pl, ms, (d3, (0, 1, 0)), 1.25, center=c2)
+        set_view(pl, ms, (d3, (0, 1, 0)), 1.8, center=c2)
         im = caption(pl.screenshot(return_img=True), "Kit label variant, as on the unit in Ocean's videos", sub, NOTE)
         w.append_data(np.asarray(im))
         if i % 3 == 0:
