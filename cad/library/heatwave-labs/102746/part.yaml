@@ -156,10 +156,11 @@ accu_glass_questions:   # for the Accu-Glass quote (drafted only; nothing sent)
   - "100970 overall height and width: the outline says 0.99 x 0.50 in., the STEP 0.96 x 0.475 in."
 
 video:
-  url: https://www.youtube.com/watch?v=_r_K6R3EEwI
-  id: _r_K6R3EEwI
+  url: https://www.youtube.com/watch?v=pF-udSdBcPk
+  id: pF-udSdBcPk
   privacy: unlisted (preliminary)
-  what: "24 s: the -01 with its 101689-01 thermocouple turns once, the stage builds up from the flange, the stage turns; rendered at commit a76eb4c, before the stage took its vented catalog hardware, 21 mm clamp, seated connector, contacts and new wire routes; out/turntable.gif is the same sequence re-rendered with all of them (see out/MANIFEST.json for its commit)"
+  what: "24 s: the -01 with its 101689-01 thermocouple turns once, the stage builds up from the 100800 flange (connector and sockets, posts, plate, shields, clamp, wiring), the stage turns; rendered at commit c1a4a45 from the reconstructions, the same sequence as out/turntable.gif"
+  earlier: {id: _r_K6R3EEwI, url: "https://www.youtube.com/watch?v=_r_K6R3EEwI", what: "the same sequence at a76eb4c, before the vented catalog hardware, the 21 mm clamp, the seated connector, its contacts and the new wire routes"}
   playlist: "Autonomous CNT growth instrument: design progression (add by hand; the upload token cannot edit playlists)"
 
 # Named mating datums in the part frame (origin: center of the heating surface; +Z out of it; leads on -Y).

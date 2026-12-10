@@ -96,10 +96,10 @@ The checks (36 with the reconstructions, all pass; the same set passes on Accu-G
 ![Turntable: the heater, then the stage building up](out/turntable.gif)
 
 The 24 s clip in full resolution is on YouTube, unlisted while preliminary:
-[`_r_K6R3EEwI`](https://www.youtube.com/watch?v=_r_K6R3EEwI) (for the playlist "Autonomous CNT growth
-instrument: design progression"). It was rendered at a76eb4c, before the stage took its vented catalog
-hardware, the 21 mm clamp, the seated connector, its contacts and the new wire routes. The GIF above is
-the same sequence with all of them (its commit is in `out/MANIFEST.json`).
+[`pF-udSdBcPk`](https://www.youtube.com/watch?v=pF-udSdBcPk), rendered at c1a4a45 like the GIF above.
+The earlier cut, [`_r_K6R3EEwI`](https://www.youtube.com/watch?v=_r_K6R3EEwI) (a76eb4c), predates the
+vented hardware, the 21 mm clamp, the seated connector, its contacts and the new wire routes. Both
+are for the playlist "Autonomous CNT growth instrument: design progression".
 
 To use it in `design/growth/cad/model.py` (integration pass): replace the stand-in `heater` and
 `stage_flange` parts with `stage.build()` (same frame: heating surface at z = -12, flange face at
