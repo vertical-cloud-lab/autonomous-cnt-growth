@@ -107,7 +107,7 @@ class, maker, model, serial, firmware, interface, calibration date, country of m
 
 | Stream | When | Keys |
 |---|---|---|
-| `process` | Every 1 s in `REDUCE` and `GROW`, every 10 s otherwise | `state`; `furnace_T_C`, `furnace_monitor_T_C` (each with `_sigma`); `furnace_sp_C`; `ar_sccm`, `h2_sccm`, `c2h4_sccm` (each with `_sigma`) and their `_sp_sccm`; `tube_p_kPa` (with `_sigma`); `tube_purged_volumes`; the safety chain's inputs (`estop_ok`, `exhaust_ok`, `gas_ok`, `overtemp_ok`, `endcap_closed`, `watchdog_ok`) and outputs (`latched_next`, `heater_enable`, `flammable_enable`, `purge_open`) |
+| `process` | Every 1 s in `REDUCE` and `GROW`, every 10 s otherwise | `state`; `furnace_T_C`, `furnace_monitor_T_C` (each with `_sigma`); `furnace_sp_C`; `ar_sccm`, `h2_sccm`, `c2h4_sccm` (each with `_sigma`) and their `_sp_sccm`; `tube_p_kPa` (with `_sigma`); `tube_purged_volumes`; the safety chain's inputs (`estop_ok`, `exhaust_ok`, `gas_ok`, `overtemp_ok`, `supply_ok`, `purge_supply_ok`, `endcap_closed`, `cooling_ok`, `doors_closed`, `watchdog_ok`) and outputs (`latched_next`, `heater_enable`, `flammable_enable`, `purge_open`) |
 | `insitu` | At the recipe's `height_every_s` during `grow` | `height_um`, `height_um_sigma` (later: images by reference, spectra) |
 | `states` | On every transition | `from_state`, `to_state`, `reason` |
 | `commands` | Every command sent or refused | `device`, `command`, `value`, `unit`, `origin` (`recipe`, `supervisor`, `steer:<actor>`), `accepted`, `reason` |

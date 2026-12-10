@@ -182,7 +182,7 @@ watchdog. EHS's review rests on it.
 
 | Criterion | Limit | Source of the limit |
 |---|---|---|
-| Agreement with `chain()` on each single-input flip from idle, heating and growing (11 inputs × 3 states) | 33 of 33 | `interlocks.py` |
+| Agreement with `chain()` on each single-input flip from idle, heating and growing (15 inputs × 3 states; 11 before the integration pass added `supply_ok`, `purge_supply_ok`, `cooling_ok` and `doors_closed`) | 45 of 45 | `interlocks.py` |
 | Planted single faults (each contactor and valve welded, each feedback open) | relay refuses to re-arm, or hazard output stays off | `check_single_faults`; ISO/TR 24119 masking |
 | Outputs re-energize without a reset press | never | REQ-801 |
 | Heartbeat stopped to outputs off | ≤ 5.5 s (5 s plus relay time) | REQ-802 |

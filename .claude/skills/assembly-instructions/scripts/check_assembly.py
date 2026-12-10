@@ -3,6 +3,7 @@
 
     python check_assembly.py steps.json                          # structure only (standard library)
     python check_assembly.py steps.json --bom bom/bom.csv        # + every BOM line used, quantities add up
+                                                                 #   (a callout's "pieces_per_unit" counts packs)
     python check_assembly.py steps.json --model design/growth/cad/model.py   # + CAD replay (needs cadquery)
 
 CAD replay, in step order, with only the parts fitted so far:
@@ -18,6 +19,7 @@ import argparse
 import csv
 import importlib.util
 import json
+import math
 import sys
 from collections import Counter
 from pathlib import Path
@@ -60,17 +62,30 @@ def bom_check(doc: dict, bom_path: Path) -> list[str]:
     wanted = set(doc.get("bom_ids") or [i for i, r in rows.items()
                                          if r.get("subsystem", "").strip() == doc.get("bom_subsystem")])
     used = Counter()
+    per_unit = {}            # BOM id -> pieces per BOM unit (callout "pieces_per_unit", e.g. 25 for a pack of 25)
     for s in doc.get("steps", []):
         mult = s.get("repeat", 1)
         for p in s.get("parts", []):
             c = doc["callouts"].get(p.get("callout"), {})
-            used[c.get("bom_id")] += p.get("qty", 1) * mult
+            b = c.get("bom_id")
+            if not b:        # context parts (other tasks' hardware, interface envelopes) carry no BOM line
+                continue
+            used[b] += p.get("qty", 1) * mult
+            if c.get("pieces_per_unit"):
+                per_unit[b] = float(c["pieces_per_unit"])
     for b in sorted(wanted):
         need = float(rows[b]["qty"]) if b in rows else None
         if need is None:
             errs.append(f"BOM line {b} not found in {bom_path}")
-        elif used[b] != need:
-            errs.append(f"BOM line {b} ({rows[b]['item']}): steps use {used[b]:g}, BOM says {need:g}")
+            continue
+        got = used[b]
+        if b in per_unit:    # packs: pieces fitted, rounded up to whole packs; a pack line may carry spare packs
+            got = math.ceil(got / per_unit[b] - 1e-9)
+            if got > need:
+                errs.append(f"BOM line {b} ({rows[b]['item']}): steps use {used[b]:g} pieces = {got:g} packs of "
+                            f"{per_unit[b]:g}, BOM buys {need:g}")
+        elif got != need:
+            errs.append(f"BOM line {b} ({rows[b]['item']}): steps use {got:g}, BOM says {need:g}")
     for b in sorted(set(used) - wanted):
         errs.append(f"steps use BOM line {b}, which is not in this assembly's BOM lines")
     return errs

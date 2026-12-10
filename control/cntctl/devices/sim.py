@@ -119,7 +119,8 @@ class SimWorld:
     def __post_init__(self):
         self.rng = random.Random(self.seed)
         self.t = 0.0
-        self.inputs = {"estop_ok": True, "exhaust_ok": True, "gas_ok": True, "overtemp_ok": True, "endcap_closed": True}
+        self.inputs = {"estop_ok": True, "exhaust_ok": True, "gas_ok": True, "overtemp_ok": True, "supply_ok": True,
+                       "purge_supply_ok": True, "endcap_closed": True, "cooling_ok": True, "doors_closed": True}
         self.latched = False
         self.reset_pressed = False
         self.req = {"heat": False, "flam": False, "purge_close": False}

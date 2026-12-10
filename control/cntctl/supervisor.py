@@ -258,7 +258,8 @@ class Supervisor:
         for g in GASES:
             proc[f"{g}_sccm"] = {"dtype": "number", "source": dev(f"mfc-{g}")}
             proc[f"{g}_sp_sccm"] = {"dtype": "number", "source": "supervisor"}
-        for k in ("estop_ok", "exhaust_ok", "gas_ok", "overtemp_ok", "endcap_closed", "watchdog_ok",
+        for k in ("estop_ok", "exhaust_ok", "gas_ok", "overtemp_ok", "supply_ok", "purge_supply_ok", "endcap_closed",
+                  "cooling_ok", "doors_closed", "watchdog_ok",
                   "latched_next", "heater_enable", "flammable_enable", "purge_open"):
             proc[k] = {"dtype": "boolean", "source": dev("io-node")}
         r.declare("process", proc)

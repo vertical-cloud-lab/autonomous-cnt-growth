@@ -76,8 +76,8 @@
         "basis": "AP; discharge coefficient of a sharp RFO"
       },
       "cabinet_exhaust_cfm": {
-        "value": 300,
-        "basis": "AP; single exhausted gas cabinet, typical 150-300 cfm"
+        "value": 450,
+        "basis": "PUB; Matheson 1179F three-cylinder cabinet, 8 in. stack, 450 scfm required (cad/library/matheson/1179F/part.yaml; fidelity task 7). Was 300 cfm (AP); REQ-931"
       },
       "enclosure_exhaust_cfm": {
         "value": 150,
@@ -103,12 +103,12 @@
         "basis": "AP; detector warn and trip as fractions of LFL"
       },
       "tube_id_mm": {
-        "value": 47.0,
-        "basis": "AP; 2 in. OD quartz tube; 22 mm ID for a 1 in. tube"
+        "value": 60.2,
+        "basis": "REPO; equivalent cylinder at the 2.5 in. CF cross bore (Lesker C6-0450 63.5 mm OD; 1.65 mm wall as in growth Params), for the growth module's free gas volume. Was 47 mm, a 2 in. quartz tube"
       },
       "tube_len_m": {
-        "value": 1.2,
-        "basis": "AP"
+        "value": 1.41,
+        "basis": "AP; equivalent length: 60.2 mm x 1.41 m = 4.0 L, rounded up from the growth module's hand estimate of about 3.6 L (cross, preheat tube, gate, nipple, 6-way exhaust, inlet, pump line). Was 1.2 m"
       },
       "line_dead_volume_l": {
         "value": 0.3,
@@ -234,11 +234,11 @@
     "cabinet": {
       "hydrogen": {
         "release_slpm": 48.8,
-        "pct_of_LFL_in_cabinet_exhaust": 14.3
+        "pct_of_LFL_in_cabinet_exhaust": 9.5
       },
       "ethylene": {
         "release_slpm": 25.9,
-        "pct_of_LFL_in_cabinet_exhaust": 11.3
+        "pct_of_LFL_in_cabinet_exhaust": 7.5
       }
     },
     "room": {
@@ -274,10 +274,10 @@
       }
     },
     "purge": {
-      "volume_l": 2.38,
+      "volume_l": 4.31,
       "volume_changes_ideal": 3.04,
       "volume_changes_with_1.5x_mixing_factor": 4.56,
-      "minutes_at_purge_flow": 10.9
+      "minutes_at_purge_flow": 19.7
     },
     "lasers": {
       "laser_raman": {

@@ -68,13 +68,24 @@ BASE = {
     "z_c2h4_full": (0.33, "AP; ethylene near its critical point at 84 bar, 20 C (Tr 1.04, Pr 1.65)"),
     "rfo_in": ({"hydrogen": 0.004, "ethylene": 0.006}, "AP; restrictive flow orifice in the cylinder valve. Round 1 used 0.006 in. for hydrogen and failed the cabinet margin (32 % LFL); round 2 uses 0.004 in."),
     "orifice_cd": (0.85, "AP; discharge coefficient of a sharp RFO"),
-    "cabinet_exhaust_cfm": (300, "AP; single exhausted gas cabinet, typical 150-300 cfm"),
+    "cabinet_exhaust_cfm": (450, "PUB; Matheson 1179F three-cylinder cabinet, 8 in. stack, 450 scfm required "
+                                 "(cad/library/matheson/1179F/part.yaml; fidelity task 7). Was 300 cfm (AP); REQ-931"),
     "enclosure_exhaust_cfm": (150, "AP; exhausted instrument enclosure"),
     "room_m": ((7.0, 6.0, 3.0), "AP; candidate room 7 m x 6 m x 3 m (42 m2), not yet chosen"),
     "room_ach": (6.0, "AP; typical occupied lab air changes per hour (ANSI/ASSP Z9.5 practice)"),
     "alarm_lel_frac": ((0.10, 0.25), "AP; detector warn and trip as fractions of LFL"),
-    "tube_id_mm": (47.0, "AP; 2 in. OD quartz tube; 22 mm ID for a 1 in. tube"),
-    "tube_len_m": (1.2, "AP"),
+    # Purge volume (IF-12, integration pass 2026-12-10). The growth module is a CF cross, not one tube, so these two
+    # keys describe an equivalent cylinder at the cross bore whose volume covers the module's free gas volume, and
+    # design/integrated/check_interfaces.py (IF-12) reads them as they are. Hand estimate from growth Params, liters:
+    # cross 1.48 + preheat tube 0.25 + gate valve and adapter 0.60 + top nipple 0.12 (IF-12's own sum, 2.62 with the
+    # old KF40 tee) + KF40 6-way exhaust cross with its adapter and branches about 0.6 (replaces the tee's 0.20) +
+    # KF40 inlet adapters about 0.1 + pump line (angle valve, 24 in. KF25 bellows, reducer) about 0.4 when the pump
+    # valve is open = about 3.6 L. Rounded up to 4.0 L: 60.2 mm x 1.41 m = 4.01 L. Lines stay in line_dead_volume_l.
+    "tube_id_mm": (60.2, "REPO; equivalent cylinder at the 2.5 in. CF cross bore (Lesker C6-0450 63.5 mm OD; 1.65 mm "
+                         "wall as in growth Params), for the growth module's free gas volume. Was 47 mm, a 2 in. quartz tube"),
+    "tube_len_m": (1.41, "AP; equivalent length: 60.2 mm x 1.41 m = 4.0 L, rounded up from the growth module's "
+                         "hand estimate of about 3.6 L (cross, preheat tube, gate, nipple, 6-way exhaust, inlet, "
+                         "pump line). Was 1.2 m"),
     "line_dead_volume_l": (0.3, "AP; tubing, MFCs and fittings between the purge valve and the tube"),
     "purge_slpm": (1.0, "AP; inert purge flow"),
     "purge_o2_target_pct": (1.0, "AP; O2 at the exhaust before any flammable gas opens"),

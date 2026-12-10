@@ -11,7 +11,8 @@ Finds what exists and runs the matching check:
   control/bom-control.csv            writes a parts list (design/<subsystem>/cad/out or out/parts.txt)
   design/<subsystem>/cad/model.py -> the model's own checks (interference, clearance, line of sight)
   build/<subsystem>/steps.json,   -> assembly-instructions   check_assembly.py (replayed on the model,
-  design/<subsystem>/build/steps.json                        against that subsystem's own BOM)
+  design/<subsystem>/build/steps.json,                       against that subsystem's own BOM)
+  design/<subsystem>/cad/build/steps.json
   design/integrated/check_interfaces.py -> the interfaces between subsystems (docs/interfaces.md)
   vendors/, design/safety/, science/literature/, control/ -> each task's own self-check script
   **/MANIFEST.json                -> provenance              manifest.py check
@@ -91,9 +92,11 @@ def main() -> int:
                     root, results, a.tail)
             else:
                 results.append((f"CAD checks: {sub}", "skipped (no CadQuery environment)", 0.0))
-    for steps in sorted(root.glob("build/*/steps.json")) + sorted(root.glob("design/*/build/steps.json")):
-        in_design = steps.parts[-4] == "design" if len(steps.parts) >= 4 else False
-        sub = steps.parents[1].name if in_design else steps.parent.name
+    for steps in (sorted(root.glob("build/*/steps.json")) + sorted(root.glob("design/*/build/steps.json"))
+                  + sorted(root.glob("design/*/cad/build/steps.json"))):
+        rel = steps.relative_to(root).parts
+        in_design = rel[0] == "design"
+        sub = rel[1] if in_design else steps.parent.name
         model = root / "design" / sub / "cad" / "model.py"
         own_bom = root / "design" / sub / "bom.csv"
         use_bom = (own_bom if own_bom.exists() else None) if in_design else (bom if bom.exists() else None)

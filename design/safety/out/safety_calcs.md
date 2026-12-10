@@ -47,7 +47,7 @@ Screening estimates for BYU EHS review. Inputs and their basis are at the end. P
 | ethylene 0.010 in. | 71.9 | 376 |
 | ethylene 0.014 in. | 141.0 | 738 |
 
-Chosen RFOs in the cabinet: {"hydrogen": {"release_slpm": 48.8, "pct_of_LFL_in_cabinet_exhaust": 14.3}, "ethylene": {"release_slpm": 25.9, "pct_of_LFL_in_cabinet_exhaust": 11.3}}
+Chosen RFOs in the cabinet: {"hydrogen": {"release_slpm": 48.8, "pct_of_LFL_in_cabinet_exhaust": 9.5}, "ethylene": {"release_slpm": 25.9, "pct_of_LFL_in_cabinet_exhaust": 7.5}}
 
 ## The same release into the room, without a cabinet
 
@@ -64,7 +64,7 @@ Chosen RFOs in the cabinet: {"hydrogen": {"release_slpm": 48.8, "pct_of_LFL_in_c
 
 ## Inert purge before any flammable gas
 
-- {"volume_l": 2.38, "volume_changes_ideal": 3.04, "volume_changes_with_1.5x_mixing_factor": 4.56, "minutes_at_purge_flow": 10.9}
+- {"volume_l": 4.31, "volume_changes_ideal": 3.04, "volume_changes_with_1.5x_mixing_factor": 4.56, "minutes_at_purge_flow": 19.7}
 
 ## In-situ lasers (screening)
 
@@ -96,13 +96,13 @@ Chosen RFOs in the cabinet: {"hydrogen": {"release_slpm": 48.8, "pct_of_LFL_in_c
 | z_c2h4_full | `0.33` | AP; ethylene near its critical point at 84 bar, 20 C (Tr 1.04, Pr 1.65) |
 | rfo_in | `{"hydrogen": 0.004, "ethylene": 0.006}` | AP; restrictive flow orifice in the cylinder valve. Round 1 used 0.006 in. for hydrogen and failed the cabinet margin (32 % LFL); round 2 uses 0.004 in. |
 | orifice_cd | `0.85` | AP; discharge coefficient of a sharp RFO |
-| cabinet_exhaust_cfm | `300` | AP; single exhausted gas cabinet, typical 150-300 cfm |
+| cabinet_exhaust_cfm | `450` | PUB; Matheson 1179F three-cylinder cabinet, 8 in. stack, 450 scfm required (cad/library/matheson/1179F/part.yaml; fidelity task 7). Was 300 cfm (AP); REQ-931 |
 | enclosure_exhaust_cfm | `150` | AP; exhausted instrument enclosure |
 | room_m | `[7.0, 6.0, 3.0]` | AP; candidate room 7 m x 6 m x 3 m (42 m2), not yet chosen |
 | room_ach | `6.0` | AP; typical occupied lab air changes per hour (ANSI/ASSP Z9.5 practice) |
 | alarm_lel_frac | `[0.1, 0.25]` | AP; detector warn and trip as fractions of LFL |
-| tube_id_mm | `47.0` | AP; 2 in. OD quartz tube; 22 mm ID for a 1 in. tube |
-| tube_len_m | `1.2` | AP |
+| tube_id_mm | `60.2` | REPO; equivalent cylinder at the 2.5 in. CF cross bore (Lesker C6-0450 63.5 mm OD; 1.65 mm wall as in growth Params), for the growth module's free gas volume. Was 47 mm, a 2 in. quartz tube |
+| tube_len_m | `1.41` | AP; equivalent length: 60.2 mm x 1.41 m = 4.0 L, rounded up from the growth module's hand estimate of about 3.6 L (cross, preheat tube, gate, nipple, 6-way exhaust, inlet, pump line). Was 1.2 m |
 | line_dead_volume_l | `0.3` | AP; tubing, MFCs and fittings between the purge valve and the tube |
 | purge_slpm | `1.0` | AP; inert purge flow |
 | purge_o2_target_pct | `1.0` | AP; O2 at the exhaust before any flammable gas opens |
