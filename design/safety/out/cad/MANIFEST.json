@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-10T03:57:59Z",
-  "git_commit": "282b5737ef876ecbee454bb148de34aaaf32e8a8",
+  "generated_utc": "2026-12-10T08:12:28Z",
+  "git_commit": "ddf272183b590810d994b1b4e038b92d3e914131",
   "git_dirty": false,
   "sources": [
     "design/safety/cad",
@@ -63,7 +63,7 @@
     "imageio": "2.38.2",
     "imageio-ffmpeg": "0.8.2",
     "pyyaml": "6.0.4",
-    "shapely": "2.2.0"
+    "shapely": "not installed"
   },
   "files": [
     {
@@ -74,7 +74,7 @@
     {
       "path": "checks.md",
       "bytes": 3949,
-      "sha256": "9345c000cb73efb9d5ecef3194d4afbc2e5c37ea63b62b7444e618b1ebfa30d0"
+      "sha256": "f446df178386063f32516cc08923bff7c405a81902c508505bf6643c1ae1281a"
     },
     {
       "path": "library_fidelity.md",
@@ -89,7 +89,7 @@
     {
       "path": "panel_checks.md",
       "bytes": 13767,
-      "sha256": "869318502c8aef84af88b4256d0da4b384d8cfa209fcdb9d436414c7e0132d8c"
+      "sha256": "144c5a1d07c6a71d81c9815c3e60210720303b731f4a45a957504bad60328089"
     },
     {
       "path": "panel_parts.txt",
@@ -98,18 +98,18 @@
     },
     {
       "path": "panel_still.png",
-      "bytes": 199405,
-      "sha256": "08eb4a39a7ff21dda755f681ff1b27df81743c38a51f57eedc955576397ef084"
+      "bytes": 199002,
+      "sha256": "3cee22f20c3a6fd4d7d008ad84e83eec61a9ba5459101bf7cdebb24396902492"
     },
     {
       "path": "panel_turntable.gif",
-      "bytes": 910444,
-      "sha256": "9294f457f0d5bb966b37ed5910dcd88db81100f36bc842c0cb03fef4f3e9a35b"
+      "bytes": 909282,
+      "sha256": "660df09492bb80ae1ebcfad84d9dec44861dbbb78cefad1864701118919db7f6"
     },
     {
       "path": "panel_turntable.mp4",
-      "bytes": 268606,
-      "sha256": "97c52c06ba1ec1c9c3af400b1b78ea16c94dbf85cd305ebef597ad6af2ba690f"
+      "bytes": 268558,
+      "sha256": "5f50dd01a2fa954bae3540aebd479b03196576f98ec3475dce1ad1ce670afb7a"
     },
     {
       "path": "parts.txt",
@@ -119,22 +119,22 @@
     {
       "path": "safety_layout_revB.step",
       "bytes": 6495940,
-      "sha256": "4eaf5f884d47ab255663a2192c4cc3404be1e1548ae5a6f0eb8881b739e7832a"
+      "sha256": "d97feafd2b57a8afb3e1100f4eb9c9cc7058d9f81594ff3581c90e5ef8db6479"
     },
     {
       "path": "safety_layout_still.png",
-      "bytes": 228783,
-      "sha256": "06e386ff7212392af93048350a33f0aab8af61d07a5b58c81ace65ad5987e681"
+      "bytes": 228018,
+      "sha256": "63fdd9629a371233a81c0ee263d6a912ce63d91ec7205cc1a3d7c8efdb5ebac1"
     },
     {
       "path": "safety_layout_turntable.gif",
-      "bytes": 1221906,
-      "sha256": "f13501839a29757c78e6ff96f71d04e1a889af7da1b13c2b71d0e870ac8d1fd8"
+      "bytes": 1221028,
+      "sha256": "7a7a0f6c33b34286d5becaa3fa4e647f9a81de1504ebfff664b16caeb1986215"
     },
     {
       "path": "safety_layout_turntable.mp4",
-      "bytes": 232789,
-      "sha256": "93a1860e0fc4ecad6d50a871f1bc02a024188572e4a9c2152b8e0c6ea95fd694"
+      "bytes": 232743,
+      "sha256": "e23351954676b9b68bd2caa32078008b642a1e72efb51d75b7daccb72d230e77"
     }
   ]
 }
