@@ -1,0 +1,44 @@
+{
+ "i02,i04": {
+  "matches_on_body": 20,
+  "model_epipolar_median_px": 60.14722941672001,
+  "model_epipolar_median_on_ransac_inliers_px": 60.14722941672001,
+  "ransac_inliers": 10,
+  "free_F_median_px": 3.8977713155267556e-08
+ },
+ "i06,i22": {
+  "matches_on_body": 1,
+  "model_epipolar_median_px": 96.83669236970155,
+  "model_epipolar_median_on_ransac_inliers_px": null,
+  "ransac_inliers": null,
+  "free_F_median_px": null
+ },
+ "i06,i16": {
+  "matches_on_body": 0,
+  "model_epipolar_median_px": null,
+  "model_epipolar_median_on_ransac_inliers_px": null,
+  "ransac_inliers": null,
+  "free_F_median_px": null
+ },
+ "i11,i16": {
+  "matches_on_body": 2,
+  "model_epipolar_median_px": 4.490126171616309,
+  "model_epipolar_median_on_ransac_inliers_px": null,
+  "ransac_inliers": null,
+  "free_F_median_px": null
+ },
+ "i33,i40": {
+  "matches_on_body": 0,
+  "model_epipolar_median_px": null,
+  "model_epipolar_median_on_ransac_inliers_px": null,
+  "ransac_inliers": null,
+  "free_F_median_px": null
+ },
+ "i22,i16": {
+  "matches_on_body": 0,
+  "model_epipolar_median_px": null,
+  "model_epipolar_median_on_ransac_inliers_px": null,
+  "ransac_inliers": null,
+  "free_F_median_px": null
+ }
+}

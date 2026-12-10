@@ -1,0 +1,4 @@
+{"img": "/tmp/recon/src/img/i16.jpg",
+ "corners": {"x0ypz1": [336.4, 584.4], "x0ymz1": [585.3, 545.8], "x0ymz0": [577.8, 691.1], "x0ypz0": [342.2, 732.4], "x1ypz1": [242.2, 406.7], "x1ymz1": [465.3, 377.8], "x1ypz0": [250.2, 528.9]},
+ "edges": [["x0ypz1", "x0ymz1", null, 8], ["x0ymz1", "x0ymz0", null, 8], ["x0ymz0", "x0ypz0", [[0.0, 0.4]], 8], ["x0ypz0", "x0ypz1", null, 8],
+           ["x0ypz1", "x1ypz1", null, 8], ["x0ymz1", "x1ymz1", null, 8], ["x1ypz1", "x1ymz1", [[0.3, 0.7]], 8], ["x1ypz1", "x1ypz0", null, 8], ["x1ypz0", "x0ypz0", null, 8]]}
