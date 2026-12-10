@@ -56,13 +56,16 @@ drive shaft), which is what the renders and the motion replay use.
 Envelope against TA's numbers (body width from TA's CAD, depth and closed and open heights from the
 site guide, within 2 %), fidelity against TA's CAD images (below), interference
 in the closed state with the 3-point clamp at 10, 20 and 50 mm and the film clamp at 5 and 30 mm
-with the drive raised, a hinge sweep from closed to open in 5 degree steps, the robot loading path
+with the drive raised, a hinge sweep from closed to open in 1 degree steps, the robot loading path
 (foil, gripper fingers and body along the datum waypoints, furnace open), the loop window against
 TA's 7 mm thickness limit, the drive stroke needed to reach a 25 um foil, and part.yaml's datums
 against the code.
 
-The sweep check is what forced the 140 mm counterbore at the furnace mouth: with a plain 104 mm
-bore, the hood's rear wall swings into the shield stack within 5 degrees of opening. The
+The sweep check is what forced the 150 mm counterbore at the furnace mouth: with a plain 104 mm
+bore, the hood's rear wall swings into the shield stack within 5 degrees of opening, and with 140 mm
+the plate's rear mouth edge crosses the stack's top plate between 17 and 19 degrees. The second
+was found by render.py's motion replay (1 degree steps) after the 5 degree sweep had passed, so the
+sweep now runs in 1 degree steps too. The
 interference check also caught a 22 mm deep screen bezel whose floor sat behind the tapered body
 shell; the bezel pocket is now cut through the shell as well, so the screen sits 22 mm deep as TA's
 photos show.

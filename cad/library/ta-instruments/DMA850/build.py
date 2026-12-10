@@ -93,7 +93,7 @@ class P:
     plate_t: float = 8.0            # silver bottom plate of the furnace (LOW)
     bore_d: float = 104.0           # heated bore, clears the shield stack (MEDIUM, +/-8)
     bore_top: float = 500.0         # top of the heated cavity (LOW, +/-10)
-    mouth_d: float = 140.0          # counterbore at the furnace mouth around the shield stack: needed so the
+    mouth_d: float = 150.0          # counterbore at the furnace mouth around the shield stack: needed so the
     mouth_top: float = 406.0        #   hinged hood clears the stack (build.py sweep check); matches the large
                                     #   ring on the furnace face (S5 2:45, S4 0:26) (LOW)
     ring_od: float = 150.0          # bore ring on the furnace's bottom face (MEDIUM)
@@ -736,20 +736,29 @@ def run_checks(p: P = P(), verbose: bool = True) -> tuple[bool, list]:
         lab = f"3-point {span:g} mm" if clamp_kind == "3pb" else f"film {fl:g} mm long"
         row(f"interference, closed, {lab}, drive at +{up:g} mm", len(bad), 0, "0.5 mm3",
             "pairs", not bad, "; ".join(f"{a}/{b}: {v:.1f}" for a, b, v in bad[:6]))
-    # Hinge sweep: the hood must clear the clamp, stack and body at every angle.
+    # Hinge sweep: the hood must clear the clamp, stack and body at every angle. 1 degree steps: a
+    # 5 degree grid missed the plate's mouth edge crossing the stack top plate between 17 and 19
+    # degrees (found by render.py's motion replay). Boxes first, exact booleans only where they overlap.
     furn = furnace_parts(p)
     fixed = {k: v for k, v in closed.items() if not k.startswith("_") and v.moves != "furnace"}
+    fbox = {k: tight_bbox(v.shape) for k, v in fixed.items()}
+
+    def _boxes_meet(a, b, pad=0.5):
+        return all(a[i] - pad <= b[i + 3] and b[i] - pad <= a[i + 3] for i in range(3))
+
     sweep_bad = []
-    for t in [5.0 * i for i in range(1, int(th // 5) + 1)] + [th]:
+    for t in [float(i) for i in range(1, int(th) + 1)] + [th]:
         for fk, fv in furn.items():
             s = rotate_furnace(fv.shape, p, t)
+            sb = s.BoundingBox()
+            sbox = (sb.xmin, sb.ymin, sb.zmin, sb.xmax, sb.ymax, sb.zmax)
             for k, v in fixed.items():
-                if frozenset({fk, k}) in ALLOWED:
+                if frozenset({fk, k}) in ALLOWED or not _boxes_meet(sbox, fbox[k]):
                     continue
                 vol = _vol_common(s, v.shape)
                 if vol != vol or vol > 0.5:
                     sweep_bad.append((round(t, 1), fk, k, round(vol, 1)))
-    row("hinge sweep 0 to open: no collision", len(sweep_bad), 0, "0.5 mm3", "hits", not sweep_bad,
+    row("hinge sweep 0 to open in 1 deg steps: no collision", len(sweep_bad), 0, "0.5 mm3", "hits", not sweep_bad,
         "; ".join(str(s) for s in sweep_bad[:5]))
     # Loading path: the foil (span + 2 x overhang) held by its left overhang in a parallel gripper
     # (fingers 3 mm thick above and below the foil, 12 mm wide, 10 mm bite; gripper body 40 x 40 x 50
