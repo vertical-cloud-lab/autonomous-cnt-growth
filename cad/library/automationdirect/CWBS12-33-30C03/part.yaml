@@ -1,0 +1,28 @@
+part_number: "CWBS12-33-30C03"
+vendor: AutomationDirect
+manufacturer: WEG Electric
+description: >-
+  WEG CWBS12-33-30C03: IEC safety contactor, 12 A, 3 NO power poles, 3 NO / 3 NC mirror auxiliary contacts, 24 VDC coil, DIN rail (AutomationDirect).
+link: https://www.automationdirect.com/pn/CWBS12-33-30C03
+price_usd: {value: 120.00, unit: each, basis: fetched, date: 2026-11-22, note: "safety task's SF9 price (BOM G85)"}
+used_in: [design/growth controls (groups/controls.py)]
+frame: >-
+  DIN-rail device frame: X along the rail (width centered on x = 0), Y up the panel (the rail's center line at y = 0), Z out of the panel; z = 0 is the rail's front (top-hat) face, where the device's back seats.
+vendor_cad:
+  terms: >-
+    AutomationDirect serves its STEP and 2-D drawings at direct URLs without sign-in (ftp.automationdirect.com); no redistribution grant found, so the files are not committed. They are listed under `reference` (not `files`) because their axes differ from this part's frame; cad/library/fidelity_controls.py downloads them into cad/vendor-cache/ and compares extents and volume with the reconstruction.
+  files: []
+  reference:
+    - file: CWBS12-33-30C03.STEP
+      url: https://ftp.automationdirect.com/support/drawings/3d/step/CWBS12-33-30C03.STEP
+      sha256: 7084a5713613833957b2ac678c07056569d025c2efa1d0a9f101d16b7d0cf7e3
+      bytes: 12828236
+      fetched: 2026-12-10
+  drawing:
+    url: https://ftp.automationdirect.com/support/drawings/2d/CWBS12-33-30C03.zip
+reconstruction:
+  - {feature: "width", value_mm: "44.8", source: "AD drawing", confidence: high}
+  - {feature: "height", value_mm: "78.4 (base 78.0, mounting holes 4.5 on 35 x 70)", source: "AD drawing", confidence: high}
+  - {feature: "depth", value_mm: "101.2 from the rail face, 7.0 base", source: "AD drawing", confidence: high}
+  - {feature: "vendor STEP extents", value_mm: "44.8 x 78.4 x 137.5: the STEP is 36 mm deeper than the drawing (likely an added front block); the drawing is used", source: "vendor STEP vs AD drawing", confidence: medium}
+datums: "see build.py DATUMS (same numbers)"

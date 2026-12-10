@@ -447,7 +447,10 @@ def _controls_group():
 
 def _controls_footprint(p):
     g = _controls_group()
-    return [g.footprint(p)] if hasattr(g, "footprint") else []
+    if not hasattr(g, "footprint"):
+        return []
+    fp = g.footprint(p)
+    return list(fp) if fp and isinstance(fp[0], (tuple, list)) else ([fp] if fp else [])
 
 
 def _controls_holes(p, z0, z1, f):

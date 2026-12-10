@@ -1,0 +1,32 @@
+part_number: "SCE-16H1208LP"
+vendor: AutomationDirect
+manufacturer: Saginaw Control & Engineering
+description: >-
+  Saginaw SCE-16H1208LP: NEMA 3R/4/12/13 wall-mount enclosure, 16 x 12 x 8 in., carbon steel, ANSI 61 gray, single door, two clamps (AutomationDirect).
+link: https://www.automationdirect.com/pn/SCE-16H1208LP
+price_usd: {value: 326.00, unit: each, basis: fetched, date: 2026-12-10, note: "5 available; direct ship from Saginaw"}
+used_in: [design/growth controls (groups/controls.py)]
+frame: >-
+  Vendor STEP frame: X across the width (+-152.4), Y up the height (+-201.3 body; feet to +-235.0), Z out through the door; back wall outer face z = -101.6, foot back faces z = -107.06 (they bear on the wall or rails), door outer face about z = 122.2.
+vendor_cad:
+  terms: >-
+    AutomationDirect serves its STEP and 2-D drawings at direct URLs without sign-in (ftp.automationdirect.com); no redistribution grant found, so the files are not committed. They are listed under `reference` (not `files`) because their axes differ from this part's frame; cad/library/fidelity_controls.py downloads them into cad/vendor-cache/ and compares extents and volume with the reconstruction.
+  files: []
+  reference:
+    - file: SCE-16H1208LP.STEP
+      url: https://ftp.automationdirect.com/support/drawings/3d/step/SCE-16H1208LP.STEP
+      sha256: 6d0cfb898df12babf4613a4cffd5b76c35cac74eb66d88cc0d9ddd48bd82f190
+      bytes: 21423370
+      fetched: 2026-12-10
+  drawing:
+    url: https://ftp.automationdirect.com/support/drawings/2d/SCE-16H1208LP.zip
+    sha256: 58d9583ad620413e1f2ac7b6c27baeac134d02100d0176e46c3bf8c0f5bbd6bc
+reconstruction:
+  - {feature: "body", value_mm: "12.00 x 15.85 x 8.20 in. (304.8 x 402.6 x 209.5)", source: "vendor STEP; drawing 12.00 x 16.00 x 8.00 nominal", confidence: high}
+  - {feature: "door", value_mm: "10.80 x 14.06 in.", source: "drawing", confidence: high}
+  - {feature: "mounting feet", value_mm: "4 tabs, 0.44 in. holes on 9.50 x 17.19 in.", source: "drawing", confidence: high}
+  - {feature: "subpanel studs", value_mm: "7.25 x 11.25 in.", source: "drawing", confidence: high}
+  - {feature: "usable depth", value_mm: "8.30 in. (210.8)", source: "drawing", confidence: high}
+  - {feature: "wall thickness", value_mm: "1.9 (14 gauge)", source: "agent estimate", confidence: low}
+  - {feature: "clamps and hinges", value_mm: "blocks at the vendor STEP's positions", source: "vendor STEP", confidence: medium}
+datums: "see build.py DATUMS (same numbers)"

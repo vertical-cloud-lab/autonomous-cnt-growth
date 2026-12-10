@@ -1,0 +1,23 @@
+part_number: "E5CC-QX2ASM-800"
+vendor: DigiKey
+manufacturer: Omron Automation and Safety
+description: >-
+  Omron E5CC-QX2ASM-800: 48 x 48 mm (1/16 DIN) temperature controller, used as an independent over-temperature limit (DigiKey E5CC-QX2ASM-800-ND). Door mounted.
+link: https://www.digikey.com/en/products/detail/omron-automation-and-safety/E5CC-QX2ASM-800/7495140
+price_usd: {value: 355.32, unit: each, basis: fetched, date: 2026-12-09, note: "BOM G83"}
+used_in: [design/growth controls (groups/controls.py)]
+frame: >-
+  Panel frame: the door's outer face at z = 0, +Z out of the door (toward the operator), the body behind the panel at z < 0; X, Y across the face.
+vendor_cad:
+  terms: >-
+    No vendor STEP read for this part (DigiKey and the maker block the runner, or none found); the reconstruction is from the drawing or data listed below.
+  files: []
+  reference: []
+  drawing:
+    url: https://www.ia.omron.com/products/family/3101/dimension.html
+reconstruction:
+  - {feature: "front", value_mm: "48 x 48", source: "Omron (48 x 48 mm DIN size)", confidence: high}
+  - {feature: "body depth", value_mm: "60 (Omron feature page) / 72.1 panel depth (RS listing); 72.1 drawn", source: "search snippets of Omron and RS pages (Omron's dimension page returns 403 to the runner)", confidence: medium}
+  - {feature: "cutout", value_mm: "45 x 45", source: "Omron E5 family manuals", confidence: medium}
+  - {feature: "bezel thickness, body section", value_mm: "4.0, 44.8", source: "agent estimates", confidence: low}
+datums: "see build.py DATUMS (same numbers)"

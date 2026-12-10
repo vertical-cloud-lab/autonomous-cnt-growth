@@ -1,0 +1,28 @@
+part_number: "FAZ-C20-2-NA-L"
+vendor: AutomationDirect
+manufacturer: Eaton
+description: >-
+  Eaton FAZ-C20-2-NA-L: miniature circuit breaker, 2-pole, 20 A, C curve, 240 VAC/96 VDC, 14 kA, DIN rail (AutomationDirect). Furnace branch.
+link: https://www.automationdirect.com/pn/FAZ-C20-2-NA-L
+price_usd: {value: 59.00, unit: each, basis: fetched, date: 2026-12-10, note: "104 available"}
+used_in: [design/growth controls (groups/controls.py)]
+frame: >-
+  DIN-rail device frame: X along the rail (width centered on x = 0), Y up the panel (the rail's center line at y = 0), Z out of the panel; z = 0 is the rail's front (top-hat) face, where the device's back seats.
+vendor_cad:
+  terms: >-
+    AutomationDirect serves its STEP and 2-D drawings at direct URLs without sign-in (ftp.automationdirect.com); no redistribution grant found, so the files are not committed. They are listed under `reference` (not `files`) because their axes differ from this part's frame; cad/library/fidelity_controls.py downloads them into cad/vendor-cache/ and compares extents and volume with the reconstruction.
+  files: []
+  reference:
+    - file: FAZ-C20-2-NA-L.STEP
+      url: https://ftp.automationdirect.com/support/drawings/3d/step/FAZ-C20-2-NA-L.STEP
+      sha256: 5b10e31dd2dafc5f913dad17d8c17c4dbcf01f6406820ecb74849c46c8248887
+      bytes: 6448017
+      fetched: 2026-12-10
+  drawing:
+    url: https://ftp.automationdirect.com/support/drawings/2d/FAZ-C20-2-NA-L.zip
+reconstruction:
+  - {feature: "width", value_mm: "35.4 (2 x 17.7)", source: "AD drawing", confidence: high}
+  - {feature: "height", value_mm: "105.0", source: "AD drawing", confidence: high}
+  - {feature: "body depth / front step", value_mm: "44.0 / 45.0 tall to 60.0", source: "AD drawing", confidence: high}
+  - {feature: "handle", value_mm: "to 67.5 (7.5 past the front)", source: "AD drawing", confidence: medium}
+datums: "see build.py DATUMS (same numbers)"

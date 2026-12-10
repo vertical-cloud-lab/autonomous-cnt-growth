@@ -1,0 +1,21 @@
+part_number: "Z20-10-U"
+vendor: DigiKey
+manufacturer: TDK-Lambda
+description: >-
+  TDK-Lambda Z20-10-U (Z+ series): programmable bench DC supply, 0-20 V, 0-10 A, 200 W, RS-232/RS-485/USB (DigiKey 285-2199-ND). Stage (button) heater supply.
+link: https://www.digikey.com/en/products/detail/tdk-lambda-americas-inc/Z20-10-U/3542997
+price_usd: {value: 1688.30, unit: each, basis: fetched, date: 2026-12-10, note: "DigiKey 285-2199-ND, 11 in stock; manufacturer lead time 14 weeks"}
+used_in: [design/growth controls (groups/controls.py)]
+frame: >-
+  X across the width, Y front to back (front panel at y = 0, back at y = 350), Z up from the feet (z = 0).
+vendor_cad:
+  terms: >-
+    No vendor STEP read for this part (DigiKey and the maker block the runner, or none found); the reconstruction is from the drawing or data listed below.
+  files: []
+  reference: []
+  drawing:
+    url: https://www.digikey.com/en/products/detail/tdk-lambda-americas-inc/Z20-10-U/3542997
+reconstruction:
+  - {feature: "width x depth x height", value_mm: "70 x 350 x 83", source: "DigiKey product attributes", confidence: high}
+  - {feature: "front panel", value_mm: "3 mm proud, 2 mm inset", source: "agent estimate (no drawing read; TDK-Lambda's site blocks the runner)", confidence: low}
+datums: "see build.py DATUMS (same numbers)"

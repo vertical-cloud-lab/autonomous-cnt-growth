@@ -1,0 +1,22 @@
+part_number: "HDR-150-24"
+vendor: DigiKey
+manufacturer: Mean Well USA
+description: >-
+  Mean Well HDR-150-24: 150 W, 24 V 6.25 A step-shape DIN-rail supply (DigiKey 1866-5578-ND).
+link: https://www.digikey.com/en/products/detail/mean-well-usa-inc/HDR-150-24/9764639
+price_usd: {value: 37.60, unit: each, basis: fetched, date: 2026-12-09, note: "BOM G82"}
+used_in: [design/growth controls (groups/controls.py)]
+frame: >-
+  DIN-rail device frame: X along the rail (width centered on x = 0), Y up the panel (the rail's center line at y = 0), Z out of the panel; z = 0 is the rail's front (top-hat) face, where the device's back seats.
+vendor_cad:
+  terms: >-
+    No vendor STEP read for this part (DigiKey and the maker block the runner, or none found); the reconstruction is from the drawing or data listed below.
+  files: []
+  reference: []
+  drawing:
+    url: https://www.meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF
+reconstruction:
+  - {feature: "width x height x depth", value_mm: "105 x 90 x 54.5 (58.4 with the clip)", source: "Mean Well HDR-150 spec, mechanical page", confidence: high}
+  - {feature: "steps", value_mm: "90 / 63.65 / 45.15 tall", source: "Mean Well drawing", confidence: high}
+  - {feature: "step depths", value_mm: "30.0 / 41.5 / 54.5 from the rail", source: "read off the drawing at its scale", confidence: medium}
+datums: "see build.py DATUMS (same numbers)"
