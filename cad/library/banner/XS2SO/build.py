@@ -18,7 +18,8 @@ import cadquery as cq  # noqa: E402
 import libcad as L  # noqa: E402
 
 WIDTH = 25.0          # housing width along the rail (mm), x from -12.38 to 12.62: the stacking pitch
-SIDE_FEATURES = [[-19.13, -12.38, -55.08, 55.08, -4.32, 124.03]]  # material outside the housing (bus plugs, latches): [x0, x1, y0, y1, z0, z1] boxes
+SIDE_FEATURES = [[-19.13, -12.38, -10.41, 10.41, 11.7, 14.11]]  # material outside the housing (bus plugs, latches): [x0, x1, y0, y1, z0, z1] boxes
+RIM = [-15.5, -12.38, 1.1]  # [x0, x1, width]: a rim around the body outline outside the housing, or None
 SILHOUETTES = [
 [
         (-55.08, 99.3), (-54.49, 101.65), (-45.14, 119.14), (-43.67, 120.5), (-39.03, 123.28), (-37.13, 123.95),
@@ -114,6 +115,11 @@ def drawing() -> cq.Workplane:
         out = prof if out is None else out.union(prof)
     for x0, x1, y0, y1, z0, z1 in SIDE_FEATURES:
         out = out.union(L.box(x0, x1, y0, y1, z0, z1))
+    if RIM:
+        x0, x1, w = RIM
+        ring = cq.Workplane("YZ", origin=(x0, 0, 0)).polyline(SILHOUETTES[0]).close().extrude(x1 - x0)
+        ring = ring.cut(cq.Workplane("YZ", origin=(x0, 0, 0)).polyline(SILHOUETTES[0]).close().offset2D(-w).extrude(x1 - x0))
+        out = out.union(ring)
     return out
 
 

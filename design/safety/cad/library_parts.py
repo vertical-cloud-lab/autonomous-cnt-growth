@@ -147,6 +147,7 @@ import libcad as L  # noqa: E402
 
 WIDTH = {width}          # housing width along the rail (mm), x from {xmin} to {xmax}: the stacking pitch
 SIDE_FEATURES = {side}  # material outside the housing (bus plugs, latches): [x0, x1, y0, y1, z0, z1] boxes
+RIM = {rim}  # [x0, x1, width]: a rim around the body outline outside the housing, or None
 SILHOUETTES = {sil}  # (y, z) outlines seen along X (body first, then clips and tabs)
 DATUMS = {datums}
 {drop}
@@ -158,6 +159,11 @@ def drawing() -> cq.Workplane:
         out = prof if out is None else out.union(prof)
     for x0, x1, y0, y1, z0, z1 in SIDE_FEATURES:
         out = out.union(L.box(x0, x1, y0, y1, z0, z1))
+    if RIM:
+        x0, x1, w = RIM
+        ring = cq.Workplane("YZ", origin=(x0, 0, 0)).polyline(SILHOUETTES[0]).close().extrude(x1 - x0)
+        ring = ring.cut(cq.Workplane("YZ", origin=(x0, 0, 0)).polyline(SILHOUETTES[0]).close().offset2D(-w).extrude(x1 - x0))
+        out = out.union(ring)
     return out
 
 
@@ -269,6 +275,8 @@ def regenerate(only=None):
         if p["kind"] == "din":
             sil, area = side_silhouette(P, T)
             bx0, bx1, side = body_x_range(P, T)
+            if p.get("side_features") is not None:
+                side = p["side_features"]
             datums = {
                 "rail_seat": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, -1.0),
                                "note": "rail centerline at the rail's front face; " + p.get("rail_conf", "seat and centerline from slicing the vendor file (gap of the 35 mm rail groove)")},
@@ -279,7 +287,7 @@ def regenerate(only=None):
                 "bottom": {"origin": (0.0, round(float(mn[1]), 2), 0.0), "normal": (0.0, -1.0, 0.0)},
             }
             src = DIN_BUILD.format(
-                title=f"{p['manufacturer']} {p['pn']}: {p['desc']}.", ref=ref, width=round(bx1 - bx0, 2), side=json.dumps(side),
+                title=f"{p['manufacturer']} {p['pn']}: {p['desc']}.", ref=ref, width=round(bx1 - bx0, 2), side=json.dumps(side), rim=json.dumps(p.get("rim")).replace("null", "None"),
                 xmin=bx0, xmax=bx1, sil="[\n" + ",\n".join(fmt_list(o, indent="        ") for o in sil) + ",\n]", datums=json.dumps(datums, indent=4).replace("[", "(").replace("]", ")"),
                 drop=DROP_RAIL if p.get("drop_rail") else "",
                 post="if used == \"vendor\":\n        wp = _drop_rail(wp)" if p.get("drop_rail") else "pass")
@@ -290,6 +298,8 @@ def regenerate(only=None):
                  "source": "measured on the vendor STEP, simplified to 0.25 mm", "confidence": "high for the outline; the front detail (terminals, LEDs, ports) is not reproduced"},
                 {"feature": "housing width (stacking pitch) and side features", "value_mm": f"{bx1 - bx0:.2f} wide (x {bx0:.2f} to {bx1:.2f}); {len(side)} side feature box(es) outside it",
                  "source": "vendor STEP: slices whose Y-Z extent is at least 60 % of the largest", "confidence": "medium (the bus plug of one module enters its neighbor)"},
+            ] + ([{"feature": "bus blade and side rim (left face)", "value_mm": p["side_note"], "source": "vendor STEP split outside the housing (2026-12-10)",
+                   "confidence": "high for the blade; medium for the rim (width from its volume)"}] if p.get("side_note") else []) + [
                 {"feature": "rail centerline and seat", "value_mm": f"rail center {-mn[1]:.2f} above the bottom edge; seat {-mn[2]:.2f} in front of the rearmost point",
                  "source": "vendor STEP: center of the 35 mm gap in the groove or clip, found by slicing", "confidence": p.get("rail_conf", "medium")},
                 {"feature": "drawing check", "value_mm": f"drawing W {p['drawing']['width']} H {p['drawing']['height']} D {p['drawing']['depth']}",

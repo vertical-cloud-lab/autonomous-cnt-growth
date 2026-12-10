@@ -491,7 +491,23 @@
     "height": 110.2,
     "depth": 128.3,
     "note": "Drawing 174026: body 25.0 x 110.2 x 128.3 mm; the side bus plug protrudes about 6.6 mm on the left and seats in the left neighbor's socket, so the file's width (31.65) includes it. Product page: https://www.bannerengineering.com/us/en/products/part.85069.html. Instruction manual 174868: https://info.bannerengineering.com/cs/groups/public/documents/literature/174868.pdf"
-   }
+   },
+   "side_features": [
+    [
+     -19.13,
+     -12.38,
+     -10.41,
+     10.41,
+     11.7,
+     14.11
+    ]
+   ],
+   "rim": [
+    -15.5,
+    -12.38,
+    1.1
+   ],
+   "side_note": "Banner's STEP, split outside the 25.0 mm housing: a bus blade 6.75 x 20.8 x 2.4 mm (283 mm3) at z 11.7-14.1 and a 3.1 mm rim around the left face (1672 mm3, drawn 1.1 mm wide from that volume); both nest in the left neighbor's right side"
   },
   {
    "slug": "banner",
@@ -525,7 +541,23 @@
     "height": 110.2,
     "depth": 128.3,
     "note": "Drawing 174028: body 25.0 x 110.2 x 128.3 mm; the side bus plug protrudes about 6.6 mm on the left and seats in the left neighbor's socket, so the file's width (31.65) includes it. Product page: https://www.bannerengineering.com/us/en/products/part.85072.html. Instruction manual 174868: https://info.bannerengineering.com/cs/groups/public/documents/literature/174868.pdf"
-   }
+   },
+   "side_features": [
+    [
+     -19.13,
+     -12.38,
+     -10.41,
+     10.41,
+     11.7,
+     14.11
+    ]
+   ],
+   "rim": [
+    -15.5,
+    -12.38,
+    1.1
+   ],
+   "side_note": "Banner's STEP, split outside the 25.0 mm housing: a bus blade 6.75 x 20.8 x 2.4 mm (283 mm3) at z 11.7-14.1 and a 3.1 mm rim around the left face (1672 mm3, drawn 1.1 mm wide from that volume); both nest in the left neighbor's right side"
   },
   {
    "slug": "automationdirect",
