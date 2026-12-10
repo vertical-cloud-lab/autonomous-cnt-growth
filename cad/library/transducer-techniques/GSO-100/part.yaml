@@ -70,8 +70,10 @@ reconstruction:
     0.080. The counterbore wall shows a seam at 0.075 +- 0.006 in. (five views): the counterbore passes
     through the 0.080 in. top plate into the fixed block, so its floor is deeper than 0.08 in. The floor
     edges themselves (wall junction, clearance-hole rim) give 0.05 to 0.19 in. from view to view, so the
-    floor is not resolved. The set screws sit about 0.06 in. below the face on the GSO-30 (i02, both
-    screws, clear peaks) and are not resolved on the others. Near-vertical views (i06, i40, i47, i45) have
+    floor is not resolved (the clear peaks, in i03, put the hole rim at 0.150 and the wall junction at 0.192
+    in., which disagree). Scanned below the plate's underside, the load hole's rim on the free block fits
+    at 0.090 in. in i11 (clear peak) and 0.092 in. in i16 and i02 (weak), as modeled (plate plus a 0.010
+    in. gap). How far the set screws sit below the face is not resolved (0.00 to 0.09 in. by view). Near-vertical views (i06, i40, i47, i45) have
     no depth sensitivity and are not used. (2) Depth Anything V2: the network's disparity fitted on the
     top face with an affine function of pixel position (a plane's inverse depth is affine in the image), the
     scale taken from the top face's own depth gradient in oblique views. Large at 518 px reads the
@@ -267,8 +269,8 @@ dimensions:   # inches as published or modeled; fit = value +- (standard error o
   - {name: set screws y, model_in: 0.275, model_mm: 6.99, source: fit, fit_in: "0.276 +- 0.003", views: 9, confidence: high}
   - {name: set screw hole, model_in: 0.112, model_mm: 2.84, source: "#4-40 major diameter; fit", fit_in: "0.118 +- 0.006 (the visible ring includes the hole's edge break)", views: 9, confidence: medium}
   - {name: set screw depth, model_in: 0.150, model_mm: 3.81, source: guessed, confidence: low}
-  - {name: set screw recess below the face, model_in: "0.002 (top), 0.030 (bottom)", source: guessed, fit_in: "about 0.06 on the GSO-30 (i02, both screws); not resolved on the GSO-25s; set screws are adjusted per unit", confidence: low}
-  - {name: load seat below the top face (plate T plus the free-block gap), model_in: 0.090, model_mm: 2.29, source: "T (drawing) plus the guessed gap", fit_in: "edge scan: second peak at 0.090 to 0.092 in three views (weak)", confidence: medium}
+  - {name: set screw recess below the face, model_in: "0.002 (top), 0.030 (bottom)", source: guessed, fit_in: "not resolved: 0.00 to 0.09 from view to view (0.060 and 0.066 in i02 but 0.028 in i04 for the same GSO-30); set screws are adjusted per unit", confidence: low}
+  - {name: load seat below the top face (plate T plus the free-block gap), model_in: 0.090, model_mm: 2.29, source: "T (drawing) plus the guessed gap", fit_in: "0.090 (i11, clear peak) and 0.092 (i16 and i02, weak): the load hole's rim, edge-scanned below the plate's underside (d >= 0.084)", confidence: medium}
   - {name: lock-up pin holes y, model_in: 0.250, model_mm: 6.35, source: fit, fit_in: "0.247 +- 0.002", views: 2, confidence: medium}
   - {name: lock-up pin holes z, model_in: 0.326, model_mm: 8.28, source: fit, fit_in: "0.326 +- 0.003 (0.011 above mid-height)", views: "3 (3 units)", confidence: medium}
   - {name: lock-up pin hole diameter, model_in: 0.125, model_mm: 3.18, source: fit, fit_in: "0.121 +- 0.003", views: 2, confidence: medium}

@@ -102,7 +102,8 @@ units) was calibrated on its own:
 | Counterbore floor, edge scan | 0.120 (drawing, scaled) | 0.05 to 0.19 from view to view: not resolved | 7 |
 | Notch recess, Depth Anything V2 Large (control) | 0.090 (model) | 0.083 +- 0.014 | 5 |
 | Counterbore floor, Depth Anything V2 Large | 0.120 | 0.095 +- 0.019 (Small, and both at 1036 px, scatter by 30 to 80 %) | 5 |
-| Set screws below the face | 0.002 | about 0.06 on the GSO-30 (i02); not resolved on the others | 1 |
+| Load hole rim on the free block, scanned below the plate | 0.090 (plate plus gap) | 0.090 (i11, clear peak); 0.092 (i16, i02, weak) | 3 |
+| Set screws below the face | 0.002 | 0.00 to 0.09 from view to view: not resolved | 7 |
 
 VGGT's relative rotations between photos of one unit agree with the per-view cameras within 2.9 to 8.3
 deg in five of six pairs (18.8 deg for a near-180 deg pair of a nearly symmetric box); its focal lengths
@@ -155,8 +156,8 @@ from occluders (a load stem in i01, a load button in i45) and i01's shallow dept
   at least 3 g, so the 0.004 in. (quoted for every capacity) is most likely an upper bound.
 - Depths: the counterbore floor (0.120 in., scaled from the drawing's side view; Depth Anything V2 suggests
   0.095 +- 0.019 in., a weak prior), the set screw holes (0.150 in.) and how far the screws sit below the
-  face (about 0.06 in. on one GSO-30, modeled flush), the lock-up pin holes (0.40 in.), and the free
-  block's gaps (0.010 in., which set the load seat at 0.090 in. below the top).
+  face (not resolved, modeled flush), the lock-up pin holes (0.40 in.), and the free block's gaps (0.010
+  in.; the load hole's rim fits 0.090 in. below the top in one clear view, which agrees).
 - The cable's internal anchoring (any strain relief is inside the panel).
 
 ## Hand-offs for the integration pass (not changed here)
