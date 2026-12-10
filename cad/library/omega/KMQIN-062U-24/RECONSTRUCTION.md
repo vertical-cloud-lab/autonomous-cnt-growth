@@ -90,7 +90,7 @@ molded plug itself). Omega publishes no CAD and no drawing of the straight molde
    | 4500 | 0.9597 | 20.70 | 0.9578 | 19.47 |
 
    P2a, the 0.062 in. probe, peaks at 3200 px: 19.69 mm, 19.14 to 20.05 mm where IoU stays within 0.005
-   of the peak. P2b's plug comes out 1.2 to 1.7 mm shorter at every f; it is a 1/8 in. probe and may
+   of the peak (item 6 narrows this with the CAD silhouette and the groove). P2b's plug comes out 1.2 to 1.7 mm shorter at every f; it is a 1/8 in. probe and may
    use a different mold, so it checks shape, not length. The older plug design without a boss (P1, P3,
    frontal) has length over width 1.21 to 1.24, 20.2 to 21.1 mm long, within 1.5 mm of the current 22.25
    mm (boss included).
@@ -99,7 +99,7 @@ molded plug itself). Omega publishes no CAD and no drawing of the straight molde
 
    | View | f (px) | Scale (px/mm) | IoU | Mean edge error (px), model to photo / photo to model | Pin-tip apex error (px), + / - |
    |---|---|---|---|---|---|
-   | P2a | 3200 | 7.92 | 0.967 | 0.48 / 0.46 | 1.78 / 6.31 |
+   | P2a | 2800 (item 6) | 8.05 | 0.974 | 0.35 / 0.34 | 1.61 / 4.87 |
    | P2b | 3700 | 8.02 | 0.952 | 0.87 / 0.84 | 2.57 / 6.77 |
 
    The SMPW option, fitted frame by frame into V1 at the phone-prior f = 1387 px (`recon/v1_validate.py`;
@@ -120,7 +120,7 @@ molded plug itself). Omega publishes no CAD and no drawing of the straight molde
    Mean IoU 0.958 and mean edge error 1.34 px (0.11 mm), although V1 shows a newer SMPW-E-M (brass inserts,
    ribs across the cap) than the drawing.
 
-   The negative pin's tip lies 0.55 to 0.65 mm further out along its axis in both photos than the
+   The negative pin's tip lies 0.46 to 0.55 mm further out along its axis in both photos than the
    published 12.7 mm puts it; that could be a real difference or a small pose error, and the published
    length is kept. Side-by-side overlays of the photos stay out of the repo.
 5. **Details along the plug from two box photos** (`recon/box_photos.py`, results in
@@ -142,6 +142,23 @@ molded plug itself). Omega publishes no CAD and no drawing of the straight molde
    mm "over ribs" thickness; P2a shows five of them right behind the groove (about 55 % of the rear narrow
    face). The "+" and "-" sit in line with the clip hole, about 3.7 mm either side of the center line.
    These are 2014 and 2015 plugs; P2a (2024) shows the same layout.
+6. **Focal length and length from the CAD silhouette and the groove together**
+   (`recon/p2a_texture_check.py`, results in `recon/fits/p2a_texture_grid.json`). The soft fit's profile
+   is flat enough that its peak (3200 px) is not decisive. Over a grid of f x body length, the CAD (edge
+   radius 0.7, boss from that f's fit) is reprojected with its pose refined at fixed f, and the photo is
+   sampled along the ribbed narrow face:
+
+   | f (px) | IoU at 19.2 / 19.6 / 20.0 mm | Best length (parabola) | Groove on the photo at 19.6 mm (box photos 7.95 to 9.1) |
+   |---|---|---|---|
+   | 2400 | 0.9687 / **0.9735** / 0.9683 | 19.59 | 7.96 to 8.98 |
+   | 2800 | 0.9697 / **0.9744** / 0.9727 | 19.69 | 8.16 to 9.16 |
+   | 3200 | 0.9614 / 0.9679 / **0.9696** | 19.94 | 8.48 to 9.48 |
+   | 3700 | 0.9601 / **0.9668** / 0.9608 | 19.61 | 8.68 to 9.62 |
+
+   The best cell is f = 2800 px at 19.6 mm (IoU 0.974); the free-f soft fit had also converged at 2803 px
+   (19.51 mm). There the groove sits within 0.13 mm of the box photos and the rib crests keep their pitch
+   with a uniform 0.25 mm offset (the light catches the other flank); at 3200 px the groove is 0.45 mm too
+   far back. So P2a's camera is taken at 2800 px and the body at 19.6 +- 0.3 mm.
 
 ## Fit table
 
@@ -150,10 +167,10 @@ molded plug itself). Omega publishes no CAD and no drawing of the straight molde
 | Sheath diameter x length | 1.575 x 609.6 | published | S1 | high |
 | Plug width over body / over ribs | 16.662 / 17.018 | published | S4 | high |
 | Plug thickness over body / over ribs | 7.924 / 8.280 | published | S4 (ribs on the broad faces: P5a, P5b) | high |
-| Body length | 19.6 | +-0.5 | P2a fit | medium |
+| Body length | 19.6 | +-0.3 | P2a fits (soft profile, CAD grid), groove P5a/P5b | medium |
 | Boss diameter x length | 7.5 x 2.65 | +-0.2, +-0.1 | P2a fit | medium |
-| Plug, boss back to mating face | 22.25 | +-0.5 | P2a fit | medium |
-| Plug with pins | 34.95 | +-0.5 | P2a fit + S4 | medium |
+| Plug, boss back to mating face | 22.25 | +-0.3 | P2a fit | medium |
+| Plug with pins | 34.95 | +-0.3 | P2a fit + S4 | medium |
 | Long-edge radius | 0.7 | +-0.3 | P2a fit | low |
 | Marked-panel frame (behind the face) | 0.25 to 7.1 | +-0.3 | P5a, P5b | medium |
 | Groove across the narrow faces | 7.95 to 9.1, 0.5 deep | +-0.2; depth guessed | P5a, P5b | medium |
@@ -167,15 +184,15 @@ molded plug itself). Omega publishes no CAD and no drawing of the straight molde
 | SMPW-K-M option (style="smpw") | 20.6 x 16.8 x 7.9 | published outline | S3 | high |
 | SMPW-K-F jack envelope | 25.4 x 16.8 x 7.9 | published | S3 | high |
 
-Targets from the guide: mating features and published numbers are exact; the silhouette is within 0.06
-mm on average (0.47 px at 7.92 px/mm) and the details along the marking face within 0.16 mm (ribs) to 0.3
-mm (frame, groove) of P5a and P5b; the plug length (+-2.2%) misses the 1% envelope target because no
-drawing of the straight plug exists and no photo has a known focal length. One caliper reading of the
+Targets from the guide: mating features and published numbers are exact; the silhouette is within 0.04
+mm on average (0.35 px at 8.05 px/mm) and the details along the marking face within 0.16 mm (ribs) to 0.3
+mm (frame, groove) of P5a and P5b; the plug length (+-0.3 mm, +-1.3%) still misses the 1% envelope target
+because no drawing of the straight plug exists and no photo has a known focal length. One caliper reading of the
 delivered probe closes it.
 
 ## Still guessed
 
-- the body length to +-0.5 mm, and whether the boss is really 7.5 x 2.65 (the angled version's is 6.35 x 1.397)
+- the body length to +-0.3 mm, and whether the boss is really 7.5 x 2.65 (the angled version's is 6.35 x 1.397)
 - the pin offset, the chisel tip, and whether the negative pin is longer than 12.7 mm
 - relief depths, mark heights, edge radius, groove depth, rib width and the label recess's back edge
   (visible only)
@@ -231,7 +248,9 @@ xvfb-run -a -s "-screen 0 1920x1080x24" python cad/library/omega/KMQIN-062U-24/r
 
 The fits need the photos (download them from the URLs above into a local folder and point the configs in
 `recon/fits/` at them), PyTorch and OpenCV: `recon/run_par4.sh recon/fits/b022_p3200.cfg.json`, then
-`recon/cq_validate.py build.py <out> '[{"cfg": ..., "res": ..., "ds": 1.575}]'`. The box-photo
-measurement fetches its two photos into a folder outside the repo: `python recon/box_photos.py /tmp/box`. The scripts are as run, with the runner's /tmp paths for frames and masks. The V1 method check uses
+`recon/cq_validate.py build.py <out> '[{"cfg": ..., "res": ..., "ds": 1.575}]'` (P2a from its 2800 px
+profile fit). The box-photo measurement fetches its two photos into a folder outside the repo:
+`python recon/box_photos.py /tmp/box`; the focal-length x length grid takes the P2a photo's local path:
+`python recon/p2a_texture_check.py /tmp/b022.jpg`. The scripts are as run, with the runner's /tmp paths for frames and masks. The V1 method check uses
 `recon/smpw_masks.py`, `recon/sam_plug_masks.py` (SAM 2.1 through transformers), `recon/smpw_sfm.py`
 (pycolmap) and `recon/mvfit.py`.

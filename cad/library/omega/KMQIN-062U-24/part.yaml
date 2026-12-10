@@ -72,7 +72,9 @@ method: >-
   55 SAM 2.1-masked frames, and the same silhouette fit. Details along the plug (panel frame, groove, ribs,
   marks) are read off P5a and P5b, two near-frontal photos of a mated plug and jack, with the scale set by the
   drawings' 11.99 mm clip-hole spacing and the origin by the plug's clip hole (4.826 mm from its face;
-  recon/box_photos.py): there the measured mating line falls at -0.04 mm (P5a) and -0.22 mm (P5b).
+  recon/box_photos.py): there the measured mating line falls at -0.04 mm (P5a) and -0.22 mm (P5b). Finally the
+  focal length of P2a is chosen where the CAD silhouette and the groove agree, over a grid of focal length and
+  body length with the pose refined on the CAD each time (recon/p2a_texture_check.py).
 
 dimensions:
   - {name: sheath diameter, value: 1.575, unit: mm, uncertainty: "published (0.062 in.)", source: S1, confidence: high}
@@ -81,11 +83,11 @@ dimensions:
   - {name: plug width over ribs, value: 17.018, unit: mm, uncertainty: published, source: S4, confidence: high}
   - {name: plug thickness over body, value: 7.924, unit: mm, uncertainty: published, source: "S4 (S3: 7.9)", confidence: high}
   - {name: plug thickness over ribs, value: 8.280, unit: mm, uncertainty: "published for the angled version; P5a and P5b show the straight plug's ribs running onto the broad faces' edges, so the model carries them there (1.2 mm in from each long edge)", source: "S4, P5a, P5b", confidence: "high (value), medium (wrap width)"}
-  - {name: plug body length (mating face to back face), value: 19.6, unit: mm, uncertainty: "+-0.5 (P2a: 19.69 at the IoU peak, f = 3200 px; 19.14 to 20.05 over f = 2400 to 3700 px; free-f fit 19.51)", source: "fit P2a", confidence: medium}
+  - {name: plug body length (mating face to back face), value: 19.6, unit: mm, uncertainty: "+-0.3: over a focal-length x length grid the CAD silhouette peaks at 19.59 to 19.69 mm for f = 2400 to 2800 px, where P2a's groove lands within 0.13 mm of the box photos' (best cell f = 2800 px, 19.6 mm, IoU 0.974; recon/p2a_texture_check.py); the soft-fit profile gave 19.69 at its peak (3200 px), 19.14 to 20.05 over 2400 to 3700 px, and the free-f soft fit 19.51 at 2803 px", source: "fits P2a (soft-fit profile, CAD grid), groove position P5a and P5b", confidence: medium}
   - {name: boss diameter, value: 7.5, unit: mm, uncertainty: "+-0.2 (P2a 7.41 to 7.53 over the profile; P2b 7.26 to 7.89)", source: "fit P2a, P2b", confidence: medium}
   - {name: boss length, value: 2.65, unit: mm, uncertainty: "+-0.1 (P2a 2.59 to 2.75; P2b 2.37 to 2.42)", source: "fit P2a", confidence: medium}
-  - {name: plug length, boss back to mating face, value: 22.25, unit: mm, uncertainty: "+-0.5", source: "fit P2a", confidence: medium}
-  - {name: overall plug length with pins, value: 34.95, unit: mm, uncertainty: "+-0.5", source: "fit P2a + S4 pins", confidence: medium}
+  - {name: plug length, boss back to mating face, value: 22.25, unit: mm, uncertainty: "+-0.3", source: "fit P2a", confidence: medium}
+  - {name: overall plug length with pins, value: 34.95, unit: mm, uncertainty: "+-0.3", source: "fit P2a + S4 pins", confidence: medium}
   - {name: long-edge radius, value: 0.7, unit: mm, uncertainty: "+-0.3 (P2a 0.44 to 0.89)", source: "fit P2a", confidence: low}
   - {name: rib band, value: "5 ribs 0.6 wide at 1.21 pitch, centers 10.40 to 15.24 behind the mating face, 0.178 high round both narrow faces and 1.2 onto the broad faces", unit: mm, uncertainty: "+-0.2 on positions (crests P5a 10.55, 11.74, 12.87, 14.06; P5b 10.24, 11.47, 12.71, 14.01, 15.25; lighting shifts a crest by about 0.2), width by eye", source: "P5a, P5b; count P2a (about 55 % of the rear narrow face ribbed); height S4", confidence: "medium (positions), low (width)"}
   - {name: marked-panel frame, value: "0.25 to 7.1 behind the mating face", unit: mm, uncertainty: "+-0.3 (P5a 0.16 to 0.29 and 7.04 to 7.24; P5b 0.29 and 6.82 to 7.11)", source: "P5a, P5b", confidence: medium}
@@ -94,7 +96,7 @@ dimensions:
   - {name: "+ and - marks", value: "2.2 across, centers 5.0 behind the mating face and 3.7 either side of the center line", unit: mm, uncertainty: "+-0.3 (in line with the clip hole in both photos)", source: "P5a, P5b, P2a", confidence: medium}
   - {name: pin widths, value: "2.286 (+), 3.175 (-)", unit: mm, uncertainty: published, source: "S4 (S3: 2.3, 3.3; S6 limits)", confidence: high}
   - {name: pin thickness, value: 0.793, unit: mm, uncertainty: published, source: "S4 (S3: 0.8)", confidence: high}
-  - {name: pin length beyond the face, value: 12.7, unit: mm, uncertainty: "published; the photos put the negative pin's tip 0.49 to 0.63 mm further out in both views (see views), not adopted", source: "S3, S4", confidence: high}
+  - {name: pin length beyond the face, value: 12.7, unit: mm, uncertainty: "published; the photos put the negative pin's tip 0.46 to 0.55 mm further out in both views (see views), not adopted", source: "S3, S4", confidence: high}
   - {name: pin pitch, value: 7.924, unit: mm, uncertainty: published, source: "S4 (S3: 7.9)", confidence: high}
   - {name: pin offset toward the marking face, value: 0.32, unit: mm, uncertainty: "+-0.1 (S3 implies 0.25, S4 0.39; which face is inferred from third-angle projection)", source: "S3, S4", confidence: low}
   - {name: pin tip, value: "full radius in plan; chisel over the last 2.0 mm to 0.35 thick", unit: mm, uncertainty: "chisel guessed from S4's side view and photos", source: "P2a, P2b, S4", confidence: low}
@@ -121,12 +123,13 @@ views:
   # the final CadQuery model projected through each photo's fitted camera, pose refined on the CAD silhouette
   - id: P2a
     image_px: [1000, 1000]
-    intrinsics: {model: pinhole, f_px: 3200, cx: 500, cy: 500, distortion: none, basis: "f at the IoU peak of the focal-length profile (2000 to 4500 px); principal point assumed at the center"}
-    scale_px_per_mm: 7.92
-    iou: 0.967
-    boundary_error_px: {model_to_photo: 0.48, photo_to_model: 0.46}
-    pin_tip_apex_error_px: {positive: 1.78, negative: 6.31, note: "negative tip 5.2 px (0.65 mm) further out along its axis in the photo"}
-    soft_fit_iou: 0.967
+    intrinsics: {model: pinhole, f_px: 2800, cx: 500, cy: 500, distortion: none, basis: "best CAD silhouette over a grid of f (2400 to 3700 px) x body length (19.2 to 20.0 mm), where the groove also matches the box photos (recon/p2a_texture_check.py); the free-f soft fit converged at 2803 px; the soft-fit profile alone peaked at 3200 px; principal point assumed at the center"}
+    scale_px_per_mm: 8.05
+    iou: 0.974
+    boundary_error_px: {model_to_photo: 0.35, photo_to_model: 0.34}
+    pin_tip_apex_error_px: {positive: 1.61, negative: 4.87, note: "negative tip 3.7 px (0.46 mm) further out along its axis in the photo"}
+    soft_fit_iou: 0.962
+    texture_check: "at f = 2800 px and 19.6 mm the groove's half-depth band on the photo is 8.16 to 9.16 mm behind the face (box photos 7.95 to 9.1) and the rib crests 10.14, 11.36, 12.58, 13.80 (box photos 10.40, 11.61, 12.82, 14.03: same pitch, 0.25 mm offset, the light catching the other flank); at 3200 px the groove lands 0.45 mm further back"
   - id: P2b
     image_px: [1000, 1000]
     intrinsics: {model: pinhole, f_px: 3700, cx: 500, cy: 500, distortion: none, basis: "IoU peak of the profile (flat from 2800 to 4500 px)"}
@@ -154,11 +157,11 @@ views:
     note: "documents the previous design; the 22.25 mm current plug (boss included) is within 1.5 mm of it"
 
 intrinsics:
-  photos: "P2a f = 3200 px, P2b f = 3700 px for 1000 px images (horizontal field of view 17.8 and 15.4 degrees), principal point at the center, no distortion: fitted, see views"
+  photos: "P2a f = 2800 px, P2b f = 3700 px for 1000 px images (horizontal field of view 20.2 and 15.4 degrees), principal point at the center, no distortion: fitted, see views"
   video_V1:
     sfm_self_calibration: {model: SIMPLE_RADIAL, f_px: 1897.35, cx: 960, cy: 540, k1: -0.355, images: 55, points: 2424, mean_reprojection_px: 0.757, tool: "pycolmap 4.2.1, SIFT on SAM 2.1 masks, exhaustive matching"}
     phone_prior: {f_px: 1387, basis: "26 mm full-frame equivalent at 1920 px width"}
-    finding: "Self-calibrated f is biased for a small centered object: with it the SMPW body fits 18.86 to 18.99 mm against the drawing's 20.6 (-8%); at the phone prior 20.4 (-1%); at f = 1300 px 20.76 (+0.8%). In close-up video IoU stays 0.959 to 0.965 from f = 1300 to 3500 px, so it cannot fix f; in the product photos it can (P2a IoU falls from 0.967 at 3200 px to 0.960 at 2000 and 4500 px)."
+    finding: "Self-calibrated f is biased for a small centered object: with it the SMPW body fits 18.86 to 18.99 mm against the drawing's 20.6 (-8%); at the phone prior 20.4 (-1%); at f = 1300 px 20.76 (+0.8%). In close-up video IoU stays 0.959 to 0.965 from f = 1300 to 3500 px, so it cannot fix f; in the product photos it can, within a few hundred px (P2a's soft-fit IoU falls from 0.967 at 3200 px to 0.960 at 2000 and 4500 px; the CAD silhouette peaks at 0.974 at 2800 px)."
 
 validation_V1_smpw:
   # method check on a plug of known size (S3), not a check of this part
@@ -168,12 +171,12 @@ validation_V1_smpw:
 
 targets:
   mating_features_within_1pct: "met: pins, pitch, clip hole and cross-section are published values"
-  envelope_within_1pct: "not met for the plug length: 22.25 +- 0.5 mm is +-2.2%; width and thickness are published"
-  visible_within_2pct: "met for the silhouette (IoU 0.967, mean edge error 0.47 px = 0.06 mm on P2a) and for positions along the marking face (ribs within 0.16 mm, frame and groove within 0.3 mm of P5a and P5b, 1.5 % of the 19.6 mm body at most); relief heights are not measured"
+  envelope_within_1pct: "not met for the plug length: 22.25 +- 0.3 mm is +-1.3%; width and thickness are published"
+  visible_within_2pct: "met for the silhouette (IoU 0.974, mean edge error 0.35 px = 0.04 mm on P2a) and for positions along the marking face (ribs within 0.16 mm, frame and groove within 0.3 mm of P5a and P5b, 1.5 % of the 19.6 mm body at most); relief heights are not measured"
   published_exact: "met"
 
 still_guessed:
-  - "plug body length to +-0.5 mm: no drawing of the straight molded plug and no photo at a known focal length; one caliper reading on the delivered probe settles it"
+  - "plug body length to +-0.3 mm: no drawing of the straight molded plug and no photo at a known focal length (the groove and the CAD silhouette narrow it from +-0.5); one caliper reading on the delivered probe settles it"
   - "boss: fitted, but Omega's angled version has a 6.35 x 1.397 boss; the straight plug's fits agree on 7.5 x 2.65"
   - "pin offset toward the marking face (0.32 mm), the chisel tip, and whether the negative pin is 0.5 mm longer than 12.7"
   - "label recess depth and back edge, mark relief, edge radius, groove depth, rib width (visible only); the rib and panel positions come from 2014 and 2015 production (P5a, P5b), which P2a (2024) matches by eye"
@@ -211,5 +214,5 @@ renders:
 youtube: {note: "rendered from 4268a3b, before the detent notches and the SMPW option", video_id: 5W9tGuU-A78, url: "https://www.youtube.com/watch?v=5W9tGuU-A78", privacy: unlisted, playlist: "Autonomous CNT growth instrument: design progression (to be added by Sterling)"}
 
 fidelity:
-  compared_to: "Omega's dimensioned drawings (S3, S4) for every published number; silhouettes of P2a and P2b for the rest (IoU 0.967 and 0.952); P5a and P5b for positions along the marking face (within 0.16 mm for the ribs); V1 frames for the SMPW option (IoU 0.958 mean)"
-  not_faithful: "plug length +-0.5 mm, relief details, jack internals; measure a delivered probe to close"
+  compared_to: "Omega's dimensioned drawings (S3, S4) for every published number; silhouettes of P2a and P2b for the rest (IoU 0.974 and 0.952); P5a and P5b for positions along the marking face (within 0.16 mm for the ribs); V1 frames for the SMPW option (IoU 0.958 mean)"
+  not_faithful: "plug length +-0.3 mm, relief details, jack internals; measure a delivered probe to close"

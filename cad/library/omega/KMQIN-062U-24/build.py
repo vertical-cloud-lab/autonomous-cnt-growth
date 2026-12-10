@@ -41,7 +41,8 @@ BODY_W = 16.662                  # HGJMQIN drawing: 0.656 in. over body
 RIB_W = 17.018                   # HGJMQIN drawing: 0.670 in. over ribs
 RIB_T = 8.280                    # HGJMQIN drawing: 0.326 in. over ribs (the ribs wrap onto the broad faces' edges)
 BODY_T = 7.924                   # HGJMQIN drawing: 0.312 in. over body (SMPW drawing 7.9)
-BODY_L = 19.6                    # fitted (b022, 0.062 in. probe): 19.7 at the best focal length, 19.1 to 20.1 over its range
+BODY_L = 19.6                    # fitted +-0.3 (P2a): CAD silhouette and groove agree at f = 2800 px
+                                 # (recon/p2a_texture_check.py); the soft-fit profile alone gave 19.1 to 20.1
 BOSS_D, BOSS_L = 7.5, 2.65       # fitted: 7.41 to 7.53 dia, 2.59 to 2.75 long over the focal-length profile
 EDGE_R = 0.7                     # fitted 0.44 to 0.89 (b022): radius of the four long edges
 BACK_R = 1.2                     # visible: rounded back edges (b021)
