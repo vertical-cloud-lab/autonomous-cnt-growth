@@ -5,6 +5,8 @@ CAD is reachable:
 
 - agilent.com returns 403 to the runner and to the lab tunnel, for the store page and the Swagelok-adapter family page.
 - Every Wayback copy of Agilent's vacuum-components catalog stops at 1 MiB, downloaded directly or through the tunnel.
+- The Wayback capture of the family page (2026-04-21) loads its product table by script, and its one image is not
+  archived, so there is no photo to fit either.
 
 ## What the evidence pins down
 

@@ -32,7 +32,8 @@ sources:
     KASW050025 (1/2 in. Swagelok on NW25) 1.77 in.
 - what: Agilent Swagelok-adapter family page
   url: https://www.agilent.com/en/product/vacuum-technologies/vacuum-components/adapters/swagelok-adapters
-  gives: HTTP 403 to the runner and the lab tunnel
+  gives: HTTP 403 to the runner and the lab tunnel; the Wayback capture of 2026-04-21 loads its product table by script
+    (no part numbers or dimensions in the page) and its one image, kf-to-swagelok-adapter-agilent.jpg, is not archived
 - what: Agilent vacuum components catalog (Wayback captures 2019-09-18, 2022-01-20, 2025-05-05, 2025-12-11)
   url: https://www.agilent.com/cs/library/catalogs/public/11_Vacuum_Components.pdf
   gives: not read; every download stops at 1 MiB
@@ -104,7 +105,8 @@ fidelity:
     model_mm: 37.338
     diff_pct: 0.0
     measured: bounding box of the built solid
-  visual: render compared with the catalog drawing at the same view in /tmp (drawings not committed)
+  visual: no drawing or photo of this part was reachable (the family page's only image is not archived), so the
+    render is checked against the KF25 and Swagelok standard profiles only
 not_faithful: the neck and hex split is estimated, and whether the 1.47 in. includes the nut is assumed; a person
   can save Agilent's drawing (or the catalog's adapter table) in cad/vendor-cache/agilent/KASW025025/ to settle both
-render: render.png (cad/library/swagelok/_write_yaml.py --render)
+render: render.png, made by cad/library/render_library.py at 845c4f1 (the 1.47 in. model)
