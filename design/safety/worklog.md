@@ -4,6 +4,48 @@ Newest at the top. One entry per working session or agent run. Entries record wo
 decisions; they are not approvals. Approvals, when people give them, are quoted in
 [`decisions.csv`](../../decisions/decisions.csv).
 
+## 2026-12-10: fidelity task 7 of 11, control and safety hardware ([Actions run 48443854694](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443854694))
+
+- **Asked for:** Sterling's PR 38 comment: model the `control and safety` lines and every `safety-*`
+  line as real parts (vendor CAD first, then drawings), lay them out on real DIN rail and panels, place
+  them in the room, give every catalog line an exact part number and product link, and report fidelity.
+- **Library (43 folders):**
+  - 18 reconstructions measured from the makers' STEP files (`cad/library_parts.py --regenerate`):
+    PLC and modules, switch, contactors, Banner safety modules, Mean Well supplies, terminals, pressure
+    switch.
+  - 25 drawn from drawings and tables: enclosure, subpanel, rail, duct, breakers, Pi case, tower light,
+    detectors, E-stop and boxes, gas cabinet, valves, check valve, brackets, signs, HEPA enclosure and
+    canopy, battery.
+  - No vendor STEP is committed (AutomationDirect, Banner, Mean Well, Matheson and McMaster forbid
+    redistribution); `cad/vendor-cache/` holds them locally.
+  - Fidelity (`out/cad/library_fidelity.md`): reconstruction vs vendor STEP at most 0.31 %; hand
+    reconstructions vs their drawings at most 0.30 %.
+- **Panel (`cad/panel.py`):** rev A in the 30 x 24 x 8 in. enclosure, with three rails, duct and the
+  battery tray.
+  - Joints modeled: DIN clips on the rail flanges, Banner bus plugs in their neighbors, screws through
+    free rail slots and duct holes into tapped subpanel holes (the thread engagement is a listed joint),
+    and the tray on its flange.
+  - All 9 checks pass: 79 joints and 0 clashes; 37.8 C inside at 72 W.
+- **Room (`cad/model.py`) rev B:** library parts placed by their datums.
+  - New checks: NEC 110.26 working space, reach to E-stops, and O2 monitor height; 11 of 11 pass.
+  - The turntable now swings only over the open walls.
+- **BOMs:** `bom.csv` SF1 to SF38 and `control/bom-control.csv` E801 to E831 carry exact part numbers,
+  links, prices and lead times, plus model part names in `cad_part`.
+  - Panel screws are Thorlabs SH6MS10, the same part as the in-situ line C26.
+  - Still open: SF32 (4S boxes), SF33 (no link), SF35 (base stand), SF38 (battery fuse) and E828 (the
+    custom tray).
+- **Working decisions (not approvals):**
+  - The WMZ breakers' DIN clip slider is drawn flush with the drawn 80 mm height.
+  - The PSD25 hex corners are kept out of its revolved profile.
+  - M6 screws are used because the head must span the rail's 6.3 mm slot.
+- **Video:** [zJQVRgogjak](https://www.youtube.com/watch?v=zJQVRgogjak) (unlisted, preliminary): the
+  panel and room stills and turntables. Its frames cite 1f99374, the pre-rebase hash of 3684419
+  (identical `design/safety/`).
+- **For the integration pass** (files this task may not edit), see the PR 38 report:
+  - the `bom/bom.csv` rollup of E817 to E831 and SF31 to SF38;
+  - REQ-931's exhaust total (750 cfm);
+  - each library part's `used_in`.
+
 ## 2026-12-09: agent run for issue 25 ([Actions run 48254369675](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48254369675))
 
 - **Asked for:** Task 9 of the issue 9 kickoff ([issue 25](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/25)):

@@ -288,14 +288,16 @@ them.
 | [`questions.yaml`](../../requirements/questions.yaml) | empty: the science questions are in `requirements/` | same |
 | [`safety_calcs.py`](safety_calcs.py) | every number above, from tagged inputs; 6 margins; `--plant-fault` must exit 1 | `python design/safety/safety_calcs.py` |
 | [`out/`](out/) | generated: `safety_calcs.md/json`, `bom-summary.md`, `trace.md` | regenerate, never edit |
-| [`bom.csv`](bom.csv) | 32 lines of safety hardware and services | `bom_check.py` (0 errors) |
+| [`bom.csv`](bom.csv) | 40 lines of safety hardware and services (SF1 to SF38, plus services XS1 and XS2), each line naming its model parts in `cad_part` | `bom_check.py` (0 errors); `--model-parts` against `out/cad/parts.txt` and `panel_parts.txt` |
 | [`interlocks.md`](interlocks.md) | cause and effect matrix for the safety controller | the control task's exhaustive chain check, once its inputs are added |
 | [`poc-plan.md`](poc-plan.md) | POC-901 to POC-906 | criteria set before running |
 | [`dfx-review.md`](dfx-review.md) | design-for-X review table | — |
 | [`sources.md`](sources.md) | every source, how it was read, and the date | — |
 | [`worklog.md`](worklog.md), [`decisions.csv`](../../decisions/decisions.csv) | rounds 1 to 3, decisions DEC-970 onward | — |
 | [`edison/`](edison/) | literature queries; the Edison API returned 403, not run | — |
-| [`cad/model.py`](cad/model.py), [`out/cad/`](out/cad/) | room layout concept: gas cabinet, exhaust, detectors, enclosure, HEPA station, robot path; 8 checks (interference, path, cylinder-change zone, detector height, exhaust total, area, cabinet at the wall, service gap); still, turntable, STEP | `model.py` exits 1 on a failed check; `--plant-fault` must exit 1; `MANIFEST.json` |
+| [`cad/model.py`](cad/model.py), [`out/cad/`](out/cad/) | room layout rev B: the library's gas cabinet, cylinder valves, detectors, flow switches, E-stops, signs, HEPA enclosure and canopy, placed by their datums, plus the panel; 11 checks (interference, robot path, cylinder-change zone, detector height, exhaust total, area, cabinet at the wall, service gap, NEC 110.26 working space, reach to E-stops, O2 monitor height); still, turntable, STEP | `model.py` exits 1 on a failed check; `--plant-fault` must exit 1; `MANIFEST.json` |
+| [`cad/panel.py`](cad/panel.py) | safety and control panel rev A: SCE-30H2408LP enclosure and SCE-30P24 subpanel, three DN-R35S1 rails with every DIN device from the control and safety BOMs, T1 duct, Thorlabs SH6MS10 screws threaded into the subpanel, the battery tray; 9 checks (door depth, outline, exact interference with 79 listed joints, rail seat, rail fill and screws, duct room, batteries, heat rise, screw heads) | `panel.py` exits 1 on a failed check; `out/cad/panel_checks.md` |
+| [`cad/library_parts.py`](cad/library_parts.py), [`cad/vendor_parts.json`](cad/vendor_parts.json) | the 43 library folders of this hardware (`cad/library/<vendor>/<part>/`): generates the 18 reconstructions measured from the makers' STEP files, renders every `render.png`, and compares each reconstruction with the maker's STEP and drawing | `library_parts.py --check` exits 1 above 2 %; `out/cad/library_fidelity.md` |
 
 ## How to regenerate
 
@@ -310,6 +312,10 @@ python .claude/skills/requirements-and-risks/scripts/trace_check.py --dir requir
     --bom design/safety/bom.csv --md design/safety/out/trace.md
 /tmp/cadvenv/bin/python design/safety/cad/model.py                  # layout checks (CadQuery venv)
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/model.py --render
+/tmp/cadvenv/bin/python design/safety/cad/panel.py                  # panel checks
+xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/panel.py --render
+python cad/library/fetch_vendor_cad.py                              # optional: the makers' STEP files into cad/vendor-cache/
+/tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check  # library fidelity (vendor columns need the cache)
 ```
 
 Checks that must pass: all six margins in `safety_calcs.py`, the planted fault failing, 0 errors from

@@ -11,12 +11,13 @@ placeholder unless the parameter tables in [`checks.md`](checks.md) and
 | File | Tag | What it shows |
 |---|---|---|
 | `safety_layout_still.png` | **Render** | Labeled view of the room. It shows the Matheson 1179F gas cabinet with two cylinders and their RFO valves, the instrument enclosure (placeholder) with the furnace and quartz tube, and the Labconco nano enclosure on its bench. Also shown: the exhaust main and branches, three GD-6 detectors and the OX-6 O2 monitor on 4S boxes, the ADPS flow switches, the E-stops and reset button, the TL50 tower light, the signs, two inert cylinders in their brackets, the safety and control panel, a MiR250-sized mobile base envelope, and its 1.2 m path |
-| `safety_layout_turntable.mp4`, `.gif` | **Render** | The same scene turning through about 110 degrees and back, without labels |
+| `safety_layout_turntable.mp4`, `.gif` | **Render** | The same scene turning through 80 degrees and back over the two open walls (from facing the back wall to facing the left wall), without labels |
 | `safety_layout_revB.step` | CAD export | The room assembly (the path strip is left out; the panel is its enclosure only). A layout concept, not for fabrication |
 | `checks.md` | generated | The eleven layout checks and the parameter table |
 | `parts.txt` | generated | Part names from `build()`, for `bom_check.py --model-parts` |
 | `panel_still.png` | **Render** | The safety and control panel with the door removed: three rails (power, control, terminals), duct, every DIN device, the battery tray |
 | `panel_turntable.mp4`, `.gif` | **Render** | The panel turning through about 100 degrees and back, enclosure shown faintly |
+| `library_fidelity.md` | generated | Every library part of this task (43): its reconstruction's extents against the maker's STEP (cached, not committed) and the maker's drawing, from `library_parts.py --check` |
 | `panel_checks.md` | generated | The nine panel checks, the joints that overlap by design, rail contents, BOM counts and parameters |
 | `panel_parts.txt` | generated | Every panel part with its library reference and BOM role |
 
@@ -30,9 +31,27 @@ Regenerate with:
 ```bash
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/panel.py --render
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/model.py --render
+/tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check     # library_fidelity.md
+xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --render
 ```
 
+The last line rewrites each library folder's `render.png` (the committed reconstruction alone) and
+writes side-by-sides with the maker's STEP to `/tmp/fid7-compare/` for the fidelity check. Those
+side-by-sides are never committed, because the makers' terms do not allow redistributing their CAD.
+
 ## Video
+
+Rev B room and rev A panel (fidelity task 7):
+
+[YouTube, unlisted (preliminary)](https://www.youtube.com/watch?v=zJQVRgogjak), video ID
+`zJQVRgogjak`: **Render**. 38 s at 1280 x 720: the labeled panel still (3 s), a 240-frame panel
+turntable (16 s), the labeled room still (3 s) and a 192-frame room turntable (16 s), rendered by
+`panel.render()` and `model.render()` with more frames than the committed cuts (not committed) and
+joined with ffmpeg. Uploaded 2026-12-10 to the BYU Vertical Cloud Lab channel. Its frames and
+description cite commit 1f99374, which was the local hash before the rebase onto the integration
+branch; the pushed commit is 3684419, and `git diff 1f99374 3684419` is empty for `design/safety/`,
+`control/` and this task's library folders (the rebase only added another task's robotics commit
+underneath). For the playlist "Autonomous CNT growth instrument: design progression".
 
 Rev A (the earlier room concept, before the library parts):
 
