@@ -26,6 +26,8 @@ block's side silhouette with both latch arms, and the two M3.5 terminal screws w
    the green push-in version, with the same bezel and button. A SAM 2.1 mask of the head, cut in front of the
    locking ring; a 6-DoF pose fitted by silhouette IoU at each focal length of a profile; and seven points on
    the near arc of the green face's edge (the button rim) held out as an independent check.
+6. `recon/sfm_check.py` runs pycolmap on the same handheld shot (3:16.6 to 3:23.3, between two cuts; 36
+   frames) for a focal length independent of the silhouette, with and without a radial distortion term.
 
 **What the evidence pins down.** Every printed dimension (matched to 0.05 mm on the solid), the bezel, button
 and barrel profiles, the ring, the housing behind it, the lever lock's outline and the block's latch arms.
@@ -37,12 +39,17 @@ housing as 29.2 x 25.7 with R1.5 corners.
 - The drawing's front view leaves out the ø29 bezel circle (a drafting simplification); the side view has it.
 - The video frame shows the push-in variant, so only the bezel and button are checked in perspective; the ring,
   lever lock, housing and contact block are checked against the drawing only.
+- The video frame's focal length. The silhouette profile peaks at 1400 px (1250 to 1550). SfM on the same shot
+  registers 35 of 36 frames at 1.0 px but puts f at 1952 to 1962 px with no distortion term and 2236 to 2364 px
+  with one (k1 0.16 to 0.28, varying between runs); the silhouette IoU there is 0.973 and 0.968. The shot is
+  short, with 1.4k to 1.8k points, and the camera may refocus or zoom as it moves, so the two are not
+  reconciled. The fit at 1400 px is kept; the model's dimensions do not depend on f.
 
 **Validation.** Side 0.981 IoU (boundary mean 0.15 mm, 95th percentile 0.62), front 0.982 (0.14, 0.18),
 one-block rear 0.985 (0.12, 0.50). The earlier estimate scored 0.754, 0.706 and 0.747. Video frame (bezel and
 button): IoU 0.983, boundary mean 1.3 px (0.09 mm), 95th percentile 7.0 px (0.48 mm, along SAM's soft upper
 edge); held-out rim points 3.5 px RMS (0.24 mm), 4.5 px worst; focal 1400 px (the IoU drops by 0.004 at 1250
-and 1550). The earlier estimate fits that silhouette as well (0.985), because pose and scale absorb an
+and 1550; SfM on the shot gives 1952 to 2364, where the IoU is 0.973 to 0.968). The earlier estimate fits that silhouette as well (0.985), because pose and scale absorb an
 axisymmetric head's proportions, but misses the held-out rim by 24 px RMS.
 
 **Integration.** `button_front` moves from z 9.0 to 13.0 (the bezel's front; the button face is at 12.8).

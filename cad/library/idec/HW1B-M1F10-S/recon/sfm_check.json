@@ -1,0 +1,133 @@
+{
+ "part": "idec/HW1B-M1F10-S",
+ "video": "https://www.youtube.com/watch?v=FVfrPDwLAFQ",
+ "method": "pycolmap incremental SfM on one handheld shot, with and without a radial term (see the docstring)",
+ "photo_committed": {
+  "f_px": 1400.0,
+  "profile": [
+   [
+    1100.0,
+    0.9188
+   ],
+   [
+    1250.0,
+    0.9792
+   ],
+   [
+    1400.0,
+    0.983
+   ],
+   [
+    1550.0,
+    0.9791
+   ],
+   [
+    1700.0,
+    0.9777
+   ],
+   [
+    1900.0,
+    0.9738
+   ]
+  ],
+  "iou": 0.983,
+  "boundary_mean_px": 1.27,
+  "boundary_p95_px": 7.0,
+  "reprojection_rms_px": 3.51,
+  "reprojection_max_px": 4.49
+ },
+ "shots": {
+  "SIMPLE_RADIAL": {
+   "frames": 36,
+   "registered": 35,
+   "points": 1370,
+   "mean_reprojection_px": 1.059,
+   "f_px": 2363.7,
+   "k1": 0.1831,
+   "models": 2,
+   "t_s": [
+    196.6,
+    203.3
+   ],
+   "silhouette_iou_at_sfm_f": 0.9681,
+   "silhouette_profile_chain": [
+    [
+     1100.0,
+     0.9188
+    ],
+    [
+     1250.0,
+     0.9792
+    ],
+    [
+     1400.0,
+     0.983
+    ],
+    [
+     1550.0,
+     0.9791
+    ],
+    [
+     1700.0,
+     0.9777
+    ],
+    [
+     1900.0,
+     0.9738
+    ],
+    [
+     2200.0,
+     0.97
+    ],
+    [
+     2363.7,
+     0.9681
+    ]
+   ]
+  },
+  "SIMPLE_PINHOLE": {
+   "frames": 36,
+   "registered": 35,
+   "points": 1722,
+   "mean_reprojection_px": 0.995,
+   "f_px": 1961.6,
+   "k1": 0.0,
+   "models": 1,
+   "t_s": [
+    196.6,
+    203.3
+   ],
+   "silhouette_iou_at_sfm_f": 0.9727,
+   "silhouette_profile_chain": [
+    [
+     1100.0,
+     0.9188
+    ],
+    [
+     1250.0,
+     0.9792
+    ],
+    [
+     1400.0,
+     0.983
+    ],
+    [
+     1550.0,
+     0.9791
+    ],
+    [
+     1700.0,
+     0.9777
+    ],
+    [
+     1900.0,
+     0.9738
+    ],
+    [
+     1961.6,
+     0.9727
+    ]
+   ]
+  }
+ }
+}
