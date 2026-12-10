@@ -121,7 +121,7 @@ def stills(out_dir):
     pl, _ = scene(meshes("open"), size)
     look(pl, -100, 18, center=(0, 0, 45), dist=560)
     caption(pl.screenshot(return_img=True), "MK2-M5 head, cover and base ring lifted 70 mm",
-            "Movement block, coil, gold lattice beam and the two hang-down wires 80 mm apart (published arm radius 40 mm)"
+            "Movement plate 62.6 x 10.5 x 50.5 mm with coil and two posts, gold lattice beam; wires 80 mm apart (published)"
             ).save(out / "render_open.png")
     pl.close()
     pl, _ = scene(meshes("covered"), size)
@@ -170,7 +170,7 @@ def clip(out):
                                          "Four clamp blocks hold the ring's flange; the movement stays on the plate")))
     for f in turntable_frames(pl, 150, 18, (0, 0, 52), 600, az0=-125.0):
         w.append_data(np.asarray(caption(f, "Movement and balance beam (cover off)",
-                                         "Hang-down wires 80 mm apart: published arm radius 40 mm")))
+                                         "Measured on CI's cover-off photo; hang-down wires 80 mm apart (published arm radius 40 mm)")))
     pl.close()
     pl, _ = scene(meshes("covered"), size)
     for i in range(90):
