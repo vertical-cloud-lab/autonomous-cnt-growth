@@ -1,15 +1,17 @@
 {
-  "generated_utc": "2026-12-10T02:40:23Z",
-  "git_commit": "c1a4a452c8f3e97902a940cc0d3dc9b2bd8e947c",
+  "generated_utc": "2026-12-10T16:13:41Z",
+  "git_commit": "46dbb682c52065243ce485dd42504f6e947987f4",
   "git_dirty": false,
   "sources": [
     "cad/library/heatwave-labs/102746/build.py",
     "cad/library/heatwave-labs/102746/stage.py",
-    "cad/library/heatwave-labs/102746/render.py"
+    "cad/library/heatwave-labs/102746/render.py",
+    "cad/library/heatwave-labs/102746/recon/results/p1_calibration.json",
+    "cad/library/heatwave-labs/102746/recon/results/p1_segmentation.json"
   ],
-  "command": "python cad/library/heatwave-labs/102746/build.py --export cad/library/heatwave-labs/102746/out && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/heatwave-labs/102746/render.py --turntable /tmp/turntable.mp4 && gifsicle -O3 --lossy=60 --colors 128 cad/library/heatwave-labs/102746/out/turntable.gif -o cad/library/heatwave-labs/102746/out/turntable.gif",
+  "command": "python cad/library/heatwave-labs/102746/build.py --export cad/library/heatwave-labs/102746/out && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/heatwave-labs/102746/render.py --turntable /tmp/turntable.mp4",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
@@ -17,43 +19,66 @@
     "vtk": "9.6.2",
     "pillow": "13.0.0",
     "imageio": "2.38.2",
-    "imageio-ffmpeg": "0.8.2"
+    "imageio-ffmpeg": "0.8.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "opencv-python-headless": "5.1.0.95"
   },
   "files": [
     {
       "path": "README.md",
-      "bytes": 2285,
-      "sha256": "8425c00724f8128cb146072aad49531e1d9744c1a8c03b997b2bce7f77052746"
+      "bytes": 3566,
+      "sha256": "7c2056f726f761e7b07737128f9cc2f9fc13b897a30f8a67dec285c86adf998d"
     },
     {
       "path": "connector_joint.png",
-      "bytes": 394224,
-      "sha256": "fce4c9b473eb53b55780081719d98de30f50c96f73db071e55615d581cf862e2"
+      "bytes": 394528,
+      "sha256": "3613947c01d85c6819d756ee3ab4b9283db5c552907fbc501bd6b8d4e9402189"
+    },
+    {
+      "path": "cutaway.png",
+      "bytes": 307823,
+      "sha256": "5dd8b6ba9b6411f08539e0663db04cea936c2a43784e5dda8aa7c362704d092c"
     },
     {
       "path": "heatwave_102746-01.step",
-      "bytes": 584791,
-      "sha256": "67a5fa3b442c8b3675de5a8886159e093b15599eebfeded977eba2c19d88f6c7"
+      "bytes": 5022916,
+      "sha256": "5307a71f2a1f5858c12f9817d9eb6124afc4d4f75d3635d2d12ad5747112e8c5"
     },
     {
       "path": "heatwave_102746-02.step",
-      "bytes": 584851,
-      "sha256": "4f1dd229a56416ba52bbfb15ef8620aee7b20e39a4c07265481b81ddab277536"
+      "bytes": 5023022,
+      "sha256": "668b21318f53c6ced6fe43c857f5335adbf0376831b6b5e7884d6b651a5d81cd"
+    },
+    {
+      "path": "heatwave_102746_photo-2000.step",
+      "bytes": 4787504,
+      "sha256": "c51184f9c148325835864dfc45503195ccb5771886c40e8084340edfef0245ce"
+    },
+    {
+      "path": "p1_view.png",
+      "bytes": 677564,
+      "sha256": "b4eb04a90fd00b8d62a3b552a982bd5d8981a4b40023d808edfd67c4fdb93977"
     },
     {
       "path": "stage.png",
-      "bytes": 170765,
-      "sha256": "a8d7f7471757754286f57dc80eab92ea0c500d0fb30e9eb059ca2855ce42a2a2"
+      "bytes": 171588,
+      "sha256": "5ab4972107edaa630dff4aee42340b7a1a44a151dc8ef41e20e32bd2e67aee7a"
     },
     {
       "path": "turntable.gif",
-      "bytes": 1709943,
-      "sha256": "a54dc5b55e8b59344fc6d1e5388ae59d1e6542e59fb53dc1d6251f243fd871fe"
+      "bytes": 1974854,
+      "sha256": "7cb738cc7d14fc5276dfc97d28d7e33123f138af441c15017e026b556de1b704"
     },
     {
       "path": "views.png",
-      "bytes": 114669,
-      "sha256": "7fdf9773eb6d94f1df3584371663125b9a5e12d11296e29311bbe8f1fde19bc3"
+      "bytes": 173744,
+      "sha256": "ba226c4c7a753ea7850b59c06eac6b38531210c89cede90945335c1d9f63648f"
+    },
+    {
+      "path": "views_photo-2000.png",
+      "bytes": 164187,
+      "sha256": "2f26fc0947954b0d13fb2688aa7d20977282e1b95d4011dab9d1fd95d1d6055d"
     }
   ]
 }
