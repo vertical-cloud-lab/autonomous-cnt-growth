@@ -10,13 +10,17 @@ them, section by section:
   front cowl  (exhaust end, Y 0 to 93.47)   side x plan x end silhouettes, then the top-corner round cut along
                                               the measured edge curves; 3 x 10 grille, 4 M5 screws, exhaust
                                               recess with the 1/4 in. NPT x 10 mm barb, gas ballast port
-  frame       (Y 93.47 to 207.78)           drafted cast frame with elliptical top rounds, the D windows with
-                                              11 fins and the hex head bolt on each side, the NW16 inlet, the
-                                              loop handle in its channel
+  frame       (Y 93.47 to 207.78)           drafted cast frame with elliptical top rounds, the D panel on each
+                                              side (variant "agilent": flush, seam and bolt cap; "varian": window
+                                              with 11 fins and the hex head bolt), the NW16 inlet, the loop handle
   rear cowl   (power end, Y 207.78 to 357.91) side x plan silhouettes, then lofted upper and lower chamfer cuts
                                               through the measured edge curves; 3 x 8 top grille, 3 x 8 end grille,
                                               the IEC 320 inlet and rocker switch, 4 M5 screws, hour meter
   base plate  (Y 93.73 to 262.14)           1/8 in. plate, 4 slots 7 x 17 on 127 x 102, holes, 4 rubber feet
+
+Variants: reconstruction("agilent") (default; current units, 2023 manual Figure 17 lower render, 2026 teardown
+video: flush D panel, exhaust fitting 13.3 mm longer) and reconstruction("varian") (S5215 as drawn); datums(variant).
+The model was then fitted to the manual's renders, two video frames and a VGGT reconstruction (fit/views.json).
 
 Agilent publishes a 3D model without a sign-in, but its site terms forbid public redistribution and its zip
 returns 403 to runners and to the lab tunnel, so it is never committed: a person can save it in

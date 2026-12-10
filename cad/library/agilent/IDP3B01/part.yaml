@@ -1,63 +1,551 @@
+# Written by fit/make_part_yaml.py from build.py and fit/views.json; edit those and rerun, not this file.
 vendor: Agilent
 vendor_slug: agilent
 part_number: IDP3B01
 description: IDP-3 dry scroll vacuum pump, 115 V 60 Hz, NW16 inlet, 1/4 in. NPT exhaust with 10 mm barb
 link: https://www.agilent.com/store/en_US/Prod-IDP3B01/IDP3B01
 price_usd: 3,609.00 (ChemTech Scientific store data, 2026-12-09) to 3,718.00 (Agilent list, archived 2025-12-09); agilent.com blocks the runner
-bom: [design/growth/bom.csv, G40]
+bom:
+- design/growth/bom.csv
+- G40
 units: mm
-frame: origin on the base plane (bottom of the feet), on the long centerline, at the exhaust-end face; +y toward the fan end, +z up; the NW16
-  inlet on the -x side
+frame: origin on the base plane (bottom of the feet), on the long centerline, at the exhaust-end cowl face; +y toward the power end, +z up; the
+  NW16 inlet on the -x side
+variants:
+  agilent: 'default: current units (2023 manual Figure 17 lower render, 2026 teardown video): flush D panel with a seam and a bolt cap, exhaust
+    fitting 13.3 mm longer than S5215''s'
+  varian: 'drawing S5215 and Varian units (Figure 17 upper renders, AcmeDevice video of a Varian unit): finned D windows with the hex head bolt,
+    S5215''s 1/4 in. NPT x 10 mm barb'
+  build: build.py reconstruction(variant) and datums(variant); build() returns the default
 cad_source:
   vendor_step: Agilent's '3D model' page (https://www.agilent.com/en/promotions/download-idp-3-dry-scroll-pump-3d-model) offers 'IDP-3 3D Drawing.zip'
-    without a sign-in; the site-wide terms of use forbid public redistribution, so it is never committed. agilent.com refuses the zip (https://www.agilent.com/cs/library/downloads/IDP-3%203D%20Drawing.zip)
-    to the runner and, on 2026-12-10, also to a real Chrome on BYU's network through the lab tunnel (the page loads, the file returns 403), so
-    its format and hash are not recorded. A person can download it from the page in a normal browser, save the model in cad/vendor-cache/agilent/IDP3B01/
-    and list it here (file, sha256, to_part_frame); build('auto') then uses it
-  drawing: Agilent interface drawing S5215 rev 2 (IDP-3 manual 699904350, Figure 1; same numbers in data sheet 5991-7601EN)
-  own_model: build.py reconstruction(), from the drawing and spec table; every number below
-dimensions:
-- {name: length x width x height to the NW16 face, value_mm: 358 x 140 x 181, source: 'drawing S5215: stated', confidence: high}
-- {name: inlet position, value_mm: '32 off the centerline (left, seen from the exhaust end); 121 from the exhaust end', source: 'drawing: stated
-    32; 128 - 7 from the stated slot dimensions; side from the end view', confidence: high}
-- {name: mounting slots, value_mm: '4 x 7 x 17 on 127 x 102, first row 128 from the exhaust end', source: 'drawing: stated', confidence: high}
-- {name: exhaust port, value_mm: '42 above the base, on the centerline, in a recess 131 wide x 34 deep x z 14 to 65; barb tip 4 beyond the end
-    face', source: '42 stated; recess and barb read to scale off the side, end and bottom views (0.68 mm per pixel)', confidence: 'high (height),
-    medium (recess, barb)'}
-- {name: 'housing shapes (scroll housing, motor, cowl, handle, corner rounding)', value_mm: see build.py, source: read to scale off the drawing's
-    views, confidence: medium}
-- {name: feet, value_mm: 8 high, source: 'agent-proposed (drawn, not dimensioned)', confidence: low}
+    without a sign-in, but agilent.com returns 403 for the zip (and on 2026-12-10 for the whole site) to the runner and to a real Chrome on BYU's
+    network through the lab tunnel; its terms forbid public redistribution. A person can save it in cad/vendor-cache/agilent/IDP3B01/ and list
+    it under vendor_cad.files; build('auto') then uses it.
+  drawing: Agilent (Varian) interface drawing S5215 rev 2 ('Callisto interface & installation'), manual 699904350 Figure 1 (2023 edition Figure
+    15)
+  own_model: build.py, section by section from s5215_profiles.json, then checked against every reference view (fit/views.json)
+sources:
+- what: IDP-3 manual 699904350 Rev D
+  url: https://cdn.shopify.com/s/files/1/0598/4021/files/Agilent_IDP-3_Manual.pdf
+  gives: 'drawing S5215 rev 2 as vector paths on PDF page 11 (D-size sheet at 1:2 printed at 25 %: 0.354331 pt/mm); spec table'
+- what: IDP-3 manual 699904350 Rev B
+  url: https://www.idealvac.com/files/brochures/Varian_IDP3_InstructionManual.pdf
+  gives: the same S5215 vectors (cross-check)
+- what: Agilent IDP-3 user manual, 2023 edition
+  url: https://www.idealvac.com/files/manuals/Agilent-IDP3-Dry-Scroll-Vacuum-Pump-User-Manual_2023.pdf
+  gives: 'Figure 15 (S5215 as a raster) and Figure 17 ''Principal Items'' on PDF page 159: three orthographic SolidWorks renders of the maker''s
+    model (two Varian, one Agilent revision)'
+- what: IDP-3 manual (DigiVac copy)
+  url: https://cdn.digivac.com/wp-content/uploads/2020/07/Agilent-IDP-3-Dry-Scroll-vacuum-Pump-Manual.pdf
+  gives: raster copy of the drawing (cross-check only)
+- what: Agilent, 'IDP-3 Dry Scroll Pump Intro' (2022, 122 s)
+  url: https://www.youtube.com/watch?v=AY9F0BXvagA
+  gives: product shots of the current unit (watched; not fitted)
+- what: AcmeDevice, Varian IDP-3 test, 12445 hours (2026-06-09, 140 s, 1920 x 1080)
+  url: https://www.youtube.com/watch?v=U1OKkm2S5sw
+  gives: 'Varian unit from all sides: t = 9 s and 16 s fitted (photos below); t = 0.5, 4, 9, 14, 16, 30, 32, 46, 136 s for the VGGT reconstruction;
+    hour meter, finned D window, badges'
+- what: AcmeDevice, Agilent IDP-3 teardown (2026-08-01, 255 s)
+  url: https://www.youtube.com/watch?v=9I14A71PsGg
+  gives: 'current Agilent unit: flush D panel and bolt cap (t = 148, 196, 205 s), hour meter close-ups (t = 158 to 168 s), exhaust fitting on
+    the removed cowl (t = 1 s)'
+- what: Agilent, IDP-3 installation for the 597x GC/MSD (2017, 327 s)
+  url: https://www.youtube.com/watch?v=ocnygWVIO-Y
+  gives: installed unit, hose routing (watched; not fitted)
+- what: Cascade Sciences, IDP3 tip seal replacement (2019, 730 s)
+  url: https://www.youtube.com/watch?v=1M0PRT79TV8
+  gives: cowl screws and cowl removal (watched; not fitted)
+sources_note: PDFs and videos were read in /tmp only (videos fetched through the lab Pi at a person's pace); no frames, crops or renders of them
+  are committed
+method: 'S5215''s five views are exact projections of the maker''s CAD, so the outline, cowl edges, rounds, chamfers, grilles, handle, ports and
+  plate were measured from the vector paths (fit/s5215_profiles.py) and built section by section as visual hulls with lofted cuts along the measured
+  edge curves. The model was then fitted to every other reference view: orthographic silhouettes against S5215 (IoU and contour distance), the
+  manual''s three renders (PnP on hand-picked landmarks, then silhouette IoU + landmark refinement), two photo frames (perspective silhouette
+  fit, focal length free) and a VGGT-1B object reconstruction from nine masked frames (similarity ICP). Shaded-model overlays on the renders found
+  a barb-shaped slab the visual hull had left across the exhaust notch (removed), placed the hour meter, and measured the Agilent revision''s
+  longer exhaust fitting.'
+fitted_dimensions:
+- name: length, exhaust cowl face to the IEC module face
+  value_mm: 357.91
+  uncertainty_mm: 0.05
+  source: drawing S5215 vector paths (fit/s5215_profiles.py); stated 14.09 in. (357.89)
+  confidence: high
+- name: rear cowl end face
+  value_mm: 357.52
+  uncertainty_mm: 0.05
+  source: drawing S5215 vector paths (fit/s5215_profiles.py)
+  confidence: high
+- name: width (base plate)
+  value_mm: 139.7
+  uncertainty_mm: 0.05
+  source: drawing S5215 vector paths (fit/s5215_profiles.py); stated 5.50 in.
+  confidence: high
+- name: base plane to the NW16 sealing face (H)
+  value_mm: 181.12
+  uncertainty_mm: 0.05
+  source: drawing S5215 vector paths (fit/s5215_profiles.py); stated 7.13 in. (181.10)
+  confidence: high
+- name: NW16 inlet off the long centerline (-X)
+  value_mm: -31.75
+  uncertainty_mm: 0.05
+  source: stated 1.25 in.; end and top views
+  confidence: high
+- name: NW16 inlet from the exhaust face
+  value_mm: 121.41
+  uncertainty_mm: 0.1
+  source: slot row 128.35 minus the stated .27 in. (6.94)
+  confidence: high
+- name: exhaust axis above the base
+  value_mm: 42.47
+  uncertainty_mm: 0.05
+  source: drawing S5215 vector paths (fit/s5215_profiles.py); stated 1.67 in. (42.42)
+  confidence: high
+- name: exhaust barb tip beyond the exhaust face (variant varian)
+  value_mm: 2.54
+  uncertainty_mm: 0.1
+  source: drawing S5215 vector paths (fit/s5215_profiles.py) (side and bottom views)
+  confidence: high
+- name: exhaust barb tip beyond the exhaust face (variant agilent)
+  value_mm: 15.84
+  uncertainty_mm: 3.0
+  source: manual 2023 Figure 17 lower render, fitted orthographic camera (fit/views.json fig17C)
+  confidence: medium
+- name: 'mounting slots: across, along, first row from the exhaust face'
+  value_mm:
+  - 127.0
+  - 101.6
+  - 128.35
+  uncertainty_mm: 0.05
+  source: stated 5.00, 4.00, 5.05 in.
+  confidence: high
+- name: mounting slot width x length
+  value_mm:
+  - 7.11
+  - 16.76
+  uncertainty_mm: 0.05
+  source: stated .28 x .66 in.
+  confidence: high
+- name: cowl and frame joints (Y)
+  value_mm:
+  - 93.47
+  - 207.78
+  uncertainty_mm: 0.05
+  source: drawing S5215 vector paths (fit/s5215_profiles.py) (side and top views)
+  confidence: high
+- name: base plate Y extent, Z extent, corner radius
+  value_mm:
+  - 93.73
+  - 262.14
+  - 3.8
+  - 6.97
+  - 9.5
+  uncertainty_mm:
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.5
+  source: drawing S5215 vector paths (fit/s5215_profiles.py) (side and bottom views); radius read from the bottom view
+  confidence: high (extent), medium (radius)
+- name: 'feet: Y, X, bottom and top diameter, height'
+  value_mm:
+  - - 111.48
+    - 244.83
+  - 63.5
+  - 9.9
+  - 12.34
+  - 2.78
+  uncertainty_mm: 0.1
+  source: drawing S5215 vector paths (fit/s5215_profiles.py) (bottom and side views)
+  confidence: high
+  note: render C (Agilent revision) puts the near feet 5 to 6 mm further toward the plate ends (landmark residuals 12.7, 15.0 px); not applied
+- name: frame half-width at the front and rear joints; top at the joints; side edge
+  value_mm:
+  - 62.22
+  - 60.22
+  - 167.26
+  - 165.27
+  - 158.87
+  uncertainty_mm: 0.05
+  source: drawing S5215 vector paths (fit/s5215_profiles.py) (top view, side view)
+  confidence: high
+- name: front cowl top at its joint
+  value_mm: 174.52
+  uncertainty_mm: 0.05
+  source: drawing S5215 vector paths (fit/s5215_profiles.py)
+  confidence: high
+- name: 'grilles: slot width; pitch exhaust end, top, power end'
+  value_mm:
+  - 5.45
+  - 9.144
+  - 9.143
+  - 9.145
+  uncertainty_mm: 0.05
+  source: 'drawing S5215 vector paths (fit/s5215_profiles.py) (end and top views): 3 x 10 exhaust end, 3 x 8 top, 3 x 8 power end'
+  confidence: high
+- name: 'exhaust notch: wall Y, ceiling Z'
+  value_mm:
+  - 29.97
+  - - 56.5
+    - 64.5
+  uncertainty_mm: 0.1
+  source: drawing S5215 vector paths (fit/s5215_profiles.py) (side, bottom and end views)
+  confidence: high
+- name: 'D window (variant varian): Y 104.6 to the arc at 179.6, Z 40.2 to 148.0; 11 fins at 10.06 pitch; recess depth'
+  value_mm:
+  - 104.6
+  - 179.6
+  - 40.2
+  - 148.0
+  - 10.06
+  - 5.0
+  uncertainty_mm:
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.05
+  - 1.5
+  source: drawing S5215 vector paths (fit/s5215_profiles.py) (side view); depth from render shading
+  confidence: high (outline, fins), low (depth)
+- name: 'side bolt (both variants): Y, Z, head diameter'
+  value_mm:
+  - 131.33
+  - 94.12
+  - 13.88
+  uncertainty_mm: 0.1
+  source: drawing S5215 vector paths (fit/s5215_profiles.py) (side view); landmark in all three renders
+  confidence: high
+- name: 'loop handle: bar diameter, grip Y, pivot Y, pivot X'
+  value_mm:
+  - 6.3
+  - 162.28
+  - 196.5
+  - 40.87
+  uncertainty_mm: 0.1
+  source: drawing S5215 vector paths (fit/s5215_profiles.py) (top and side views)
+  confidence: high
+- name: NW16 boss diameter
+  value_mm: 25.35
+  uncertainty_mm: 0.1
+  source: drawing S5215 vector paths (fit/s5215_profiles.py) (end view)
+  confidence: high
+- name: IEC 320 inlet recess (W x H at Z), module (W x H)
+  value_mm:
+  - 44.6
+  - 43.1
+  - 32.15
+  - 27.18
+  - 31.2
+  uncertainty_mm: 0.1
+  source: drawing S5215 vector paths (fit/s5215_profiles.py) (power end view)
+  confidence: high
+- name: 'gas ballast port: Y, Z, diameter'
+  value_mm:
+  - 55.3
+  - 172.6
+  - 11.2
+  uncertainty_mm: 0.1
+  source: drawing S5215 vector paths (fit/s5215_profiles.py) (top and side views)
+  confidence: high
+- name: 'hour meter bezel: Y, Z (on the lower -X face, which leans out 13 deg)'
+  value_mm:
+  - - 247.0
+    - 290.0
+  - - 13.0
+    - 45.0
+  uncertainty_mm: 3.0
+  source: render B, corners back-projected onto the model through the fitted camera; not on S5215
+  confidence: medium
+- name: 'Agilent side panel: seam on the D outline, cap diameter'
+  value_mm:
+  - 0.7
+  - 14.0
+  uncertainty_mm:
+  - 0.3
+  - 1.0
+  source: 'render C (item 14) and the 2026 teardown video (t = 148 s): flush panel, round cap over the bolt'
+  confidence: medium
+reference_views:
+  drawing_s5215_orthographic:
+  - view: side (from +X)
+    iou: 0.9983
+    contour_mean_mm: 0.106
+    contour_p95_mm: 0.5
+    contour_max_mm: 2.42
+  - view: top (from +Z)
+    iou: 0.9986
+    contour_mean_mm: 0.129
+    contour_p95_mm: 0.425
+    contour_max_mm: 3.87
+  - view: exhaust end (from -Y)
+    iou: 0.9982
+    contour_mean_mm: 0.066
+    contour_p95_mm: 0.1
+    contour_max_mm: 2.2
+  - view: power end (from +Y)
+    iou: 0.9982
+    contour_mean_mm: 0.066
+    contour_p95_mm: 0.1
+    contour_max_mm: 2.2
+  drawing_note: 'S5215 draws the Varian revision: variant "varian" is the comparison. Variant "agilent" differs in silhouette only by its 13.3
+    mm longer exhaust fitting (side and top views: IoU 0.996, max contour distance 13.2 mm at the barb).'
+  renders_figure_17:
+  - view: fig17A
+    what: 'Figure 17 upper image, top view: +X side, exhaust end at left (items 1 to 8)'
+    source: https://www.idealvac.com/files/manuals/Agilent-IDP3-Dry-Scroll-Vacuum-Pump-User-Manual_2023.pdf p. 159, crop [532, 499, 1245, 1097]
+      at 300 dpi
+    variant: varian
+    camera: orthographic, 1.565 px/mm (pinhole f 35000 px), view az 340.71 deg, el 16.07 deg
+    iou: 0.9831
+    contour_rms_px: 3.15
+    contour_p95_px: 7.0
+    landmarks: 7
+    landmark_rms_px: 3.19
+    landmark_max_px: 5.89
+  - view: fig17B
+    what: 'Figure 17 upper image, bottom view: -X side, power end at left (items 9 to 13)'
+    source: https://www.idealvac.com/files/manuals/Agilent-IDP3-Dry-Scroll-Vacuum-Pump-User-Manual_2023.pdf p. 159, crop [532, 1100, 1245, 1696]
+      at 300 dpi
+    variant: varian
+    camera: orthographic, 1.5597 px/mm (pinhole f 35000 px), view az 159.67 deg, el 13.17 deg
+    iou: 0.9856
+    contour_rms_px: 2.32
+    contour_p95_px: 5.0
+    landmarks: 6
+    landmark_rms_px: 2.29
+    landmark_max_px: 3.56
+  - view: fig17C
+    what: 'Figure 17 lower image: +X side, Agilent revision with the flush D panel and bolt cap (items 12, 14)'
+    source: https://www.idealvac.com/files/manuals/Agilent-IDP3-Dry-Scroll-Vacuum-Pump-User-Manual_2023.pdf p. 159, crop [549, 1720, 1241, 2215]
+      at 300 dpi
+    variant: agilent
+    camera: orthographic, 1.6899 px/mm (pinhole f 35000 px), view az 318.3 deg, el 22.11 deg
+    iou: 0.9841
+    contour_rms_px: 2.47
+    contour_p95_px: 5.0
+    landmarks: 7
+    landmark_rms_px: 7.63
+    landmark_max_px: 14.97
+    landmark_rms_px_without_feet: 2.09
+  photos:
+  - view: U1O t=9.0s
+    source: https://www.youtube.com/watch?v=U1OKkm2S5sw&t=9s
+    what: Varian unit, -X side, power end left, finned D window, hour meter
+    camera: pinhole f 2081.4 px at 1920 x 1080 (HFOV 49.52 deg), az 152.63, el 17.85, 640.4 mm
+    iou: 0.9401
+    contour_rms_px: 18.51
+    contour_p95_px: 51.07
+    note: hands cover parts of both outlines; about 3 px per mm at the pump
+  - view: U1O t=16.0s
+    source: https://www.youtube.com/watch?v=U1OKkm2S5sw&t=16s
+    what: Varian unit, +X side, power end right, finned D window
+    camera: pinhole f 2091.9 px at 1920 x 1080 (HFOV 49.3 deg), az 354.2, el 24.06, 614.4 mm
+    iou: 0.9267
+    contour_rms_px: 23.61
+    contour_p95_px: 54.0
+    note: hands cover parts of both outlines; about 3 px per mm at the pump
+  sfm_vggt:
+    source: https://www.youtube.com/watch?v=U1OKkm2S5sw
+    views: 9
+    points: 614559
+    scale_mm_per_unit: 644.04
+    cloud_to_cad_mm_excluding_t0_5:
+      median: 4.264
+      p75: 7.572
+      p90: 10.825
+      within_5mm: 0.562
+      within_10mm: 0.868
+    per_view_median_mm:
+      f_000.5.jpg: 62.92
+      f_004.0.jpg: 4.8
+      f_009.0.jpg: 3.5
+      f_014.0.jpg: 5.74
+      f_016.0.jpg: 2.96
+      f_030.0.jpg: 3.15
+      f_032.0.jpg: 3.87
+      f_046.0.jpg: 5.13
+      f_136.0.jpg: 5.53
+    note: VGGT places the t = 0.5 s view 63 mm off (median); the other eight agree with the CAD at a 3.0 to 5.7 mm median, which is the feed-forward
+      depth noise at 0.6 m. The cloud confirms the overall form but cannot resolve features under about 5 mm; the drawing does that.
+  details: fit/views.json (cameras, landmarks with pixel and model coordinates, per-point residuals, crop boxes and prompts)
+intrinsics:
+  renders: 'orthographic: a free-focal fit of render A converges to f = 35,300 px (HFOV 1.2 deg) and f = 1,500 or 4,000 px fit worse, so all three
+    are fitted with f fixed at 35,000 px; scale 1.56 to 1.70 px/mm; principal point at the crop center'
+  phone_video: '1920 x 1080, square pixels, principal point at the center, no distortion: f = 2081 and 2092 px from the silhouette fits (HFOV
+    49.4 deg); VGGT per-frame estimates 1836 to 2301 px (median 2124)'
+  drawing: orthographic, 0.354331 pt/mm exactly (1:2 sheet printed at 25 %)
 datums:
-  inlet: {origin: [-32.0, 121.0, 181.0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'NW16 (KF16) sealing face, pointing up'}
-  base: {origin: [0, 179.0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: bottom of the feet}
-  exhaust: {origin: [0, -4.0, 42.0], normal: [0, -1, 0], xref: [1, 0, 0], note: tip of the 10 mm hose barb (1/4 in. NPT fitting in the exhaust-end
-      recess)}
-  slots: {origin: [0, 128.0, 8.0], normal: [0, 0, -1], xref: [1, 0, 0], note: '4 slots 7 x 17 (long axis along +Y) at x = +-63.5, y = 128 and
-      230; 1/4 in. or M6'}
+  agilent (default):
+    inlet:
+      origin:
+      - -31.75
+      - 121.41
+      - 181.12
+      normal:
+      - 0
+      - 0
+      - 1
+      xref:
+      - 1
+      - 0
+      - 0
+      note: NW16 (KF16) sealing face, pointing up
+    base:
+      origin:
+      - 0
+      - 178.955
+      - 0
+      normal:
+      - 0
+      - 0
+      - -1
+      xref:
+      - 1
+      - 0
+      - 0
+      note: bottom of the feet
+    exhaust:
+      origin:
+      - 0
+      - -15.84
+      - 42.47
+      normal:
+      - 0
+      - -1
+      - 0
+      xref:
+      - 1
+      - 0
+      - 0
+      note: 'tip of the 10 mm hose barb (1/4 in. NPT fitting in the exhaust-end recess); Agilent units: 13.3 +- 3 mm further out than S5215 (manual
+        Figure 17 lower render)'
+    slots:
+      origin:
+      - 0
+      - 128.35
+      - 3.8
+      normal:
+      - 0
+      - 0
+      - -1
+      xref:
+      - 1
+      - 0
+      - 0
+      note: 4 slots 7.1 x 16.8 (long axis along +Y) at x = +-63.5, y = 128.35 and 229.93; 1/4 in. or M6
+    power:
+      origin:
+      - 0
+      - 357.91
+      - 26.0
+      normal:
+      - 0
+      - 1
+      - 0
+      xref:
+      - -1
+      - 0
+      - 0
+      note: IEC 320 C14 inlet face (rocker switch above it) on the rear cowl end
+    gas_ballast:
+      origin:
+      - 0
+      - 55.3
+      - 172.6
+      normal:
+      - 0
+      - 0
+      - 1
+      xref:
+      - 1
+      - 0
+      - 0
+      note: gas ballast port, 1/8 in. NPT adapter supplied (manual Figure 17 item 6)
+  varian:
+    exhaust:
+      origin:
+      - 0
+      - -2.54
+      - 42.47
+      normal:
+      - 0
+      - -1
+      - 0
+      xref:
+      - 1
+      - 0
+      - 0
+      note: tip of the 10 mm hose barb (1/4 in. NPT fitting in the exhaust-end recess)
+    note: other datums as the default
 joints:
 - 'NW16 inlet: QF16-075-SRV ring and QF16-075-C clamp to QF25XQF16'
-- stands on the shelf on its feet; 4 slots for 1/4 in. or M6 hold-downs
-- 'exhaust barb: 10 mm hose to the lab exhaust (safety task)'
+- stands on the shelf on its four feet; 4 slots 7.1 x 16.8 on 127.0 x 101.6 for 1/4 in. or M6 hold-downs
+- 'exhaust barb: 10 mm hose to the lab exhaust (safety task); its tip is 15.84 mm beyond the cowl face on Agilent units (2.54 on Varian units)'
+- 'power: IEC 320 C14 inlet on the power end with the rocker switch above it'
 fidelity:
-  compared_to: the numbers printed on the maker's drawing, measured on the reconstruction by /tmp-only script fidelity.py (bounding box, sections,
-    cylinder faces, hole axes)
+  compared_to: the numbers stated on drawing S5215 (no vendor CAD reachable); measured on the built solid
   checks:
-  - {name: length (body), stated_mm: 358.0, model_mm: 358.0, diff_pct: 0.0, mating: false}
-  - {name: width, stated_mm: 140.0, model_mm: 140.0, diff_pct: 0.0, mating: false}
-  - {name: height to the NW16 face, stated_mm: 181.0, model_mm: 181.0, diff_pct: 0.0, mating: true}
-  - {name: inlet off the long centerline, stated_mm: 32.0, model_mm: 32.0, diff_pct: 0.0, mating: true}
-  - {name: inlet from the exhaust-end face (128 - 7), stated_mm: 121.0, model_mm: 121.0, diff_pct: 0.0, mating: true}
-  - {name: exhaust port above the base, stated_mm: 42.0, model_mm: 42.0, diff_pct: 0.0, mating: true}
-  - {name: mounting slots across, stated_mm: 127.0, model_mm: 127.0, diff_pct: 0.0, mating: true}
-  result: 7 stated dimensions, largest difference 0.00 % (target under 2 %)
-  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
-  not_faithful: housing curves, fins and the fan grille are simplified; Agilent's 3D model could not be fetched (403 from the runner and from
-    the lab tunnel), so the reconstruction is checked only against drawing S5215
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+  - name: length (exhaust face to IEC module face)
+    stated_mm: 357.89
+    model_mm: 357.91
+    diff_pct: 0.006
+    mating: false
+  - name: width
+    stated_mm: 139.7
+    model_mm: 139.7
+    diff_pct: 0.0
+    mating: false
+  - name: height to the NW16 face
+    stated_mm: 181.1
+    model_mm: 181.12
+    diff_pct: 0.011
+    mating: true
+  - name: inlet off the long centerline
+    stated_mm: 31.75
+    model_mm: 31.75
+    diff_pct: 0.0
+    mating: true
+  - name: inlet from the exhaust face (5.05 - .27 in.)
+    stated_mm: 121.41
+    model_mm: 121.41
+    diff_pct: 0.0
+    mating: true
+  - name: exhaust axis above the base
+    stated_mm: 42.42
+    model_mm: 42.47
+    diff_pct: 0.118
+    mating: true
+  - name: mounting slots across
+    stated_mm: 127.0
+    model_mm: 127.0
+    diff_pct: 0.0
+    mating: true
+  - name: mounting slots along
+    stated_mm: 101.6
+    model_mm: 101.6
+    diff_pct: 0.0
+    mating: true
+  result: '8 stated dimensions, largest difference 0.12 % (exhaust height: the vector paths give 42.47 against the rounded 1.67 in.)'
+  silhouettes: S5215 views IoU 0.998 to 0.999 (variant varian); Figure 17 renders IoU 0.983, 0.986, 0.984; photo frames 0.940, 0.927 (hands);
+    VGGT cloud median 4.3 mm
+not_faithful: 'Internal parts (scroll, motor, fan) are not modeled: the solid is the closed housing. Labels, badges and the HOURS legend are not
+  modeled. The D-window recess depth (5 mm) and the Agilent fitting''s body are estimates. The feet follow S5215; render C suggests they sit 5
+  to 6 mm further toward the plate ends on current units. Agilent''s 3D model could not be fetched, so no vendor comparison.'
+render: render.png, made by cad/library/render_library.py at 00ef48a
+youtube:
+  video_id: bJy7soKk3Gw
+  url: https://www.youtube.com/watch?v=bJy7soKk3Gw
+  privacy: unlisted
+  title: 'Agilent IDP-3 dry scroll pump and KASW025025 adapter: reconstruction render'
+  uploaded: '2026-12-10'
+  made_by: render_clip.py at 6494ae7 (turntable of both variants, -X side with the hour meter, the adapter; 19 s, 1280 x 720)
+  playlist: 'Autonomous CNT growth instrument: design progression (to be added by Sterling; the upload token cannot edit playlists)'
+  note: 'rendered before the Agilent variant''s longer exhaust fitting (dc3c51f): the clip shows S5215''s barb on both variants'
 vendor_cad:
-  terms: Agilent's '3D model' page (https://www.agilent.com/en/promotions/download-idp-3-dry-scroll-pump-3d-model) offers 'IDP-3 3D Drawing.zip'
-    without a sign-in; the site-wide terms of use forbid public redistribution, so it is never committed. agilent.com refuses the zip (https://www.agilent.com/cs/library/downloads/IDP-3%203D%20Drawing.zip)
-    to the runner and, on 2026-12-10, also to a real Chrome on BYU's network through the lab tunnel (the page loads, the file returns 403), so
-    its format and hash are not recorded. A person can download it from the page in a normal browser, save the model in cad/vendor-cache/agilent/IDP3B01/
-    and list it here (file, sha256, to_part_frame); build('auto') then uses it
+  terms: Agilent's '3D model' page offers 'IDP-3 3D Drawing.zip' without a sign-in; the site-wide terms of use forbid public redistribution, so
+    it is never committed. agilent.com refuses the zip (https://www.agilent.com/cs/library/downloads/IDP-3%203D%20Drawing.zip) to the runner and
+    through the lab tunnel. A person can download it in a normal browser, save it in cad/vendor-cache/agilent/IDP3B01/ and list it here (file,
+    sha256, to_part_frame); build('auto') then uses it
   files: []
