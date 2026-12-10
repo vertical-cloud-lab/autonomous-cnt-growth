@@ -94,6 +94,25 @@ def closeups(out: Path):
                f"{B.PIN_W_POS}/{B.PIN_W_NEG} x {B.PIN_T} x {B.PIN_L} mm at {B.PIN_PITCH} mm; sheath {B.SHEATH_D:.3f} mm",
                "render of our CAD (not a photo, not vendor CAD); left: marking face, middle: back and boss, right: mating face")
     im.save(out / "plug_closeup.png")
+    # the SMPW-K-M option (style="smpw"), same views
+    body, pins = B.plug("smpw")
+    MS = {"body": mesh(body), "pins": mesh(pins)}
+    shots = []
+    for v, up in (((0.55, 0.85, 0.45), (0, 1, 0)), ((-0.6, 0.6, -0.75), (0, 1, 0))):
+        pl = plotter((900, 760))
+        add(pl, MS["body"], YELLOW)
+        add(pl, MS["pins"], PIN, specular=0.7)
+        add(pl, M["sheath"], SHEATH, specular=0.5)
+        v = np.array(v) / np.linalg.norm(v)
+        pl.camera_position = [tuple(c + 70.0 * v), tuple(c), up]
+        pl.camera.view_angle = 30.0
+        shots.append(pl.screenshot(return_img=True))
+        pl.close()
+    im = label(np.hstack(shots), "Option: SMPW-K-M field-installable plug (style=\"smpw\")",
+               f"{B.SMPW_W} x {B.SMPW_T} x {B.SMPW_L} mm with screw cap, rib grooves, clip hole, wire hole "
+               f"{B.SMPW_WIRE_D} mm; same pins",
+               "render of our CAD (not a photo, not vendor CAD); from Omega's SMPW drawing; checked against V1 frames")
+    im.save(out / "plug_smpw.png")
     # mated with the SMPW-K-F jack, cut open
     M2 = scene_meshes(cut_jack=True)
     pl = plotter((1400, 800))

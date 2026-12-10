@@ -55,10 +55,19 @@ PIN_T = 0.793                    # 0.031 in.
 PIN_L = 12.7                     # 0.500 in. beyond the mating face
 PIN_Y = 0.32                     # drawings: pins sit 3.2 to 3.3 mm from the marking face side (low-medium)
 PIN_CHISEL = (2.0, 0.35)         # visible: tip tapers over 2.0 mm to 0.35 mm thick (low)
+NOTCH_Z, NOTCH_R = 4.2, 0.4      # SMPW drawing and V1/P2b photos: detent notches on the negative pin's edges,
+                                 # 4.1 to 4.4 mm from its tip (radius by eye)
 
 PLUG_FACE_Z = BOSS_L + BODY_L    # mating face in the plug frame
 PLUG_L = PLUG_FACE_Z + PIN_L     # boss back face to pin tips
 CONNECTOR_L = PLUG_L             # kept for older callers
+
+# ---- SMPW-K-M field-installable plug, style="smpw" (SMPW/HMPW data sheet drawing) -----------------
+SMPW_L, SMPW_W, SMPW_T = 20.6, 16.8, 7.9         # drawing: back face to mating face, width, thickness
+SMPW_CAP = 5.75                  # drawing proportion: screw cap at the back (two cross-recessed screws)
+SMPW_RIB = (6.3, 11.8)           # drawing proportion: rib grooves on the narrow faces, from the back
+SMPW_HOLE_D, SMPW_HOLE_Z = 2.5, 4.8               # drawing: clip hole, from the mating face
+SMPW_WIRE_D = 4.93               # drawing: wire hole in the back face (the sheath enters here)
 
 # ---- SMPW-K-F jack (SMPW/HMPW data sheet drawing) -------------------------------------------------
 JACK_L, JACK_W, JACK_T = 25.4, 16.8, 7.9
@@ -72,10 +81,12 @@ def _box(x0, x1, y0, y1, z0, z1):
     return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
 
 
-def _pin(x, w):
-    """One flat prong in the plug frame: full-radius tip in plan, chisel taper in thickness."""
-    z0 = PLUG_FACE_Z - 4.0                      # embedded 4 mm in the body (hidden)
-    z1 = PLUG_FACE_Z + PIN_L
+def _pin(x, w, face=None, notch=False):
+    """One flat prong in the plug frame: full-radius tip in plan, chisel taper in thickness, optional
+    detent notches on both edges (the negative pin)."""
+    face = PLUG_FACE_Z if face is None else face
+    z0 = face - 4.0                             # embedded 4 mm in the body (hidden)
+    z1 = face + PIN_L
     r = w / 2
     plan = (cq.Workplane("XZ").center(x, 0)
             .moveTo(-r, z0).lineTo(r, z0).lineTo(r, z1 - r)
@@ -86,7 +97,16 @@ def _pin(x, w):
             .polyline([(-PIN_T / 2, z0), (PIN_T / 2, z0), (PIN_T / 2, z1 - lc), (tc / 2, z1),
                        (-tc / 2, z1), (-PIN_T / 2, z1 - lc)]).close()
             .extrude(r + 0.5, both=True).translate((x, 0, 0)))
-    return plan.intersect(side).translate((0, PIN_Y, 0))
+    pin = plan.intersect(side)
+    if notch:
+        for sx in (-1, 1):
+            pin = pin.cut(cq.Workplane("XZ").center(x + sx * r, z1 - NOTCH_Z).circle(NOTCH_R).extrude(1.0, both=True))
+    return pin.translate((0, PIN_Y, 0))
+
+
+def pin_set(face=None):
+    """Both pins: positive (narrow) at -x, negative (wide, notched) at +x."""
+    return _pin(-PIN_PITCH / 2, PIN_W_POS, face).union(_pin(PIN_PITCH / 2, PIN_W_NEG, face, notch=True))
 
 
 def _mark_plus(x, z, s=1.6, t=0.35):
@@ -106,8 +126,17 @@ def _text(txt, x, z, h):
         return None
 
 
-def plug():
-    """Molded plug, current design, with its pins, in the plug frame."""
+def face_z(style="molded"):
+    """Mating face's z in the plug frame (z = 0 where the sheath enters)."""
+    return SMPW_L if style == "smpw" else PLUG_FACE_Z
+
+
+def plug(style="molded"):
+    """(body, pins) in the plug frame: style "molded" (as ordered, current design) or "smpw" (SMPW-K-M)."""
+    if style == "smpw":
+        return _plug_smpw()
+    if style != "molded":
+        raise ValueError(style)
     z0, z1 = BOSS_L, PLUG_FACE_Z
     body = (cq.Workplane("XY").workplane(offset=z0).rect(BODY_W, BODY_T).extrude(BODY_L)
             .edges("|Z").fillet(EDGE_R))
@@ -153,13 +182,53 @@ def plug():
     body = body.union(boss)
     # sheath entry bore (shows the sheath disappearing into the boss in cutaways)
     body = body.cut(cq.Workplane("XY").circle(SHEATH_D / 2 + 0.02).extrude(6.0))
-    pins = _pin(-PIN_PITCH / 2, PIN_W_POS).union(_pin(PIN_PITCH / 2, PIN_W_NEG))
-    return body, pins
+    return body, pin_set()
 
 
-def jack():
+def _plug_smpw():
+    """Omega SMPW-K-M field-installable miniature plug from its drawing, sheath entering the wire hole."""
+    z1, W, T = SMPW_L, SMPW_W, SMPW_T
+    body = cq.Workplane("XY").rect(W, T).extrude(z1).edges("|Z").fillet(1.0)
+    body = body.faces("<Z").edges().fillet(1.4)
+    body = body.faces(">Z").edges().fillet(0.35)
+    # cap seam all around, and the two cap screws (cross recess) on the marking face
+    seam = _box(-W / 2 - 1, W / 2 + 1, -T / 2 - 1, T / 2 + 1, SMPW_CAP - 0.15, SMPW_CAP + 0.15).cut(
+        _box(-W / 2 + 0.2, W / 2 - 0.2, -T / 2 + 0.2, T / 2 - 0.2, SMPW_CAP - 1, SMPW_CAP + 1))
+    body = body.cut(seam)
+    for x in (-4.8, 4.8):
+        zc = SMPW_CAP / 2
+        body = body.cut(cq.Workplane("XZ").center(x, zc).circle(1.45).extrude(-0.25).translate((0, T / 2 - 0.25, 0)))
+        body = body.union(cq.Workplane("XZ").center(x, zc).circle(1.3).extrude(-0.2).translate((0, T / 2 - 0.25, 0)))
+        for hx, hz in ((1.0, 0.18), (0.18, 1.0)):
+            body = body.cut(_box(x - hx, x + hx, T / 2 - 0.3, T / 2 + 0.1, zc - hz, zc + hz))
+    # rib grooves on both narrow faces
+    for i in range(6):
+        z = SMPW_RIB[0] + 0.45 + i * (SMPW_RIB[1] - SMPW_RIB[0] - 0.9) / 5
+        for sx in (-1, 1):
+            xa, xb = sorted((sx * (W / 2 - 0.25), sx * (W / 2 + 1)))
+            body = body.cut(_box(xa, xb, -T / 2 + 1.0, T / 2 - 1.0, z - 0.2, z + 0.2))
+    # label window between the cap and the front panel, marked front panel, clip hole, wire hole
+    body = body.cut(_box(-6.0, 6.0, T / 2 - 0.25, T / 2 + 0.1, SMPW_RIB[0], SMPW_RIB[1]))
+    g, xa, xb, zA, zB = 0.3, -W / 2 + 1.0, W / 2 - 1.0, z1 - 7.7, z1 - 0.6
+    body = body.cut(_box(xa, xb, T / 2 - 0.12, T / 2 + 0.1, zA, zB).cut(
+        _box(xa + g, xb - g, T / 2 - 0.2, T / 2 + 0.2, zA + g, zB - g)))
+    body = body.cut(cq.Workplane("XZ").center(0, z1 - SMPW_HOLE_Z).circle(SMPW_HOLE_D / 2).extrude(T, both=True))
+    body = body.cut(cq.Workplane("XY").circle(SMPW_WIRE_D / 2).extrude(8.0))
+    yt = T / 2
+    body = body.union(_mark_plus(-4.7, z1 - SMPW_HOLE_Z).translate((0, yt - 0.02, 0)))
+    body = body.union(_box(3.2, 4.8, yt - 0.02, yt + MARK_H, z1 - SMPW_HOLE_Z - 0.175, z1 - SMPW_HOLE_Z + 0.175))
+    txt = _text("OMEGA", 0.0, z1 - 1.9, 1.6)
+    if txt is not None:
+        try:
+            body = body.union(txt.translate((0, yt - 0.02, 0)))
+        except Exception:          # noqa: BLE001
+            pass
+    return body, pin_set(z1)
+
+
+def jack(face=None):
     """Omega SMPW-K-F miniature jack in the plug frame, mated: its face on the plug's mating face."""
-    zf = PLUG_FACE_Z
+    zf = PLUG_FACE_Z if face is None else face
     b = (cq.Workplane("XY").workplane(offset=zf).rect(JACK_W, JACK_T).extrude(JACK_L)
          .edges("|Z").fillet(1.0))
     b = b.faces(">Z").edges().fillet(0.8)
@@ -307,28 +376,28 @@ def _route(path, r):
     return segs, end, d
 
 
-def own(path=None, bend_r=None, roll=0.0, mate=False, pins=True):
+def own(path=None, bend_r=None, roll=0.0, mate=False, pins=True, style="molded"):
     """The whole probe in the caller's frame: sheath along `path` (bent at bend_r), plug at its end."""
     path = path or [(0.0, 0.0, 0.0), (0.0, 0.0, SHEATH_L)]
     segs, end, d = _route(path, BEND_R if bend_r is None else bend_r)
     sheath = _sheath(segs)
-    body, pin_set = plug()
-    shp = body.union(pin_set) if pins else body
+    body, pset = plug(style)
+    shp = body.union(pset) if pins else body
     if mate:
-        shp = shp.union(jack())
+        shp = shp.union(jack(face_z(style)))
     con = _orient(shp, d, roll, end)
     return cq.Workplane("XY").add(sheath).union(con)
 
 
-def parts(path=None, bend_r=None, roll=0.0):
+def parts(path=None, bend_r=None, roll=0.0, style="molded"):
     """Named solids for renders: sheath, plug body, pins and the mated jack, in the caller's frame."""
     path = path or [(0.0, 0.0, 0.0), (0.0, 0.0, SHEATH_L)]
     segs, end, d = _route(path, BEND_R if bend_r is None else bend_r)
-    body, pin_set = plug()
+    body, pset = plug(style)
     return {"sheath": cq.Workplane("XY").add(_sheath(segs)),
             "plug": _orient(body, d, roll, end),
-            "pins": _orient(pin_set, d, roll, end),
-            "jack": _orient(jack(), d, roll, end)}
+            "pins": _orient(pset, d, roll, end),
+            "jack": _orient(jack(face_z(style)), d, roll, end)}
 
 
 def vendor():

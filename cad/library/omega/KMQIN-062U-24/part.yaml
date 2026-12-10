@@ -15,9 +15,12 @@ frame: >-
   (corners filleted at bend_r) and puts the plug where the 609.6 mm sheath ends along that bent route.
   plug() and jack() are in the plug frame: z = 0 at the boss's back face, mating face at z = 22.25.
 configurations:
-  own: "own(path=None, bend_r=4.72, roll=0, mate=False, pins=True): the probe; mate=True adds the SMPW-K-F jack"
+  own: "own(path=None, bend_r=4.72, roll=0, mate=False, pins=True, style='molded'): the probe; mate=True adds the SMPW-K-F jack"
+  style:
+    molded: "as ordered: the current molded plug (default)"
+    smpw: "Omega SMPW-K-M field-installable plug from its drawing (20.6 x 16.8 x 7.9), the sheath entering its 4.93 mm wire hole; for a probe ordered with a removable connector"
   parts: "parts(path, bend_r, roll): named solids sheath, plug, pins, jack for renders and checks"
-  plug: "plug(): (body, pins) of the current molded design in the plug frame"
+  plug: "plug(style): (body, pins) in the plug frame; face_z(style) gives the mating face (22.25 molded, 20.6 smpw)"
   jack: "jack(): Omega SMPW-K-F miniature jack, mated, in the plug frame (envelope from the SMPW drawing; sockets assumed)"
   route_tools: "bent_route(points, r) -> (segments, arc length); check_route(points, r) -> (ok, notes)"
 
@@ -75,11 +78,13 @@ dimensions:
   - {name: side rib band, value: "9.2 to 12.2 behind the mating face, 5 ribs at 0.6 pitch, 0.178 high", unit: mm, uncertainty: "+-0.5 on the band edges", source: "fit P2b (9.0 to 12.0 at f = 2800 px), rib height S4, rib count by eye", confidence: low}
   - {name: pin widths, value: "2.286 (+), 3.175 (-)", unit: mm, uncertainty: published, source: "S4 (S3: 2.3, 3.3; S6 limits)", confidence: high}
   - {name: pin thickness, value: 0.793, unit: mm, uncertainty: published, source: "S4 (S3: 0.8)", confidence: high}
-  - {name: pin length beyond the face, value: 12.7, unit: mm, uncertainty: "published; the photos put the negative pin's tip 0.5 to 0.65 mm further out in both views (see views), not adopted", source: "S3, S4", confidence: high}
+  - {name: pin length beyond the face, value: 12.7, unit: mm, uncertainty: "published; the photos put the negative pin's tip 0.49 to 0.63 mm further out in both views (see views), not adopted", source: "S3, S4", confidence: high}
   - {name: pin pitch, value: 7.924, unit: mm, uncertainty: published, source: "S4 (S3: 7.9)", confidence: high}
   - {name: pin offset toward the marking face, value: 0.32, unit: mm, uncertainty: "+-0.1 (S3 implies 0.25, S4 0.39; which face is inferred from third-angle projection)", source: "S3, S4", confidence: low}
   - {name: pin tip, value: "full radius in plan; chisel over the last 2.0 mm to 0.35 thick", unit: mm, uncertainty: "chisel guessed from S4's side view and photos", source: "P2a, P2b, S4", confidence: low}
   - {name: clip through-hole, value: "2.54 dia, center 4.826 from the mating face", unit: mm, uncertainty: published, source: "S4 (S3: 2.5 at 4.8)", confidence: high}
+  - {name: negative-pin detent notches, value: "0.4 radius on both edges, 4.2 from the tip", unit: mm, uncertainty: "position from S3 (4.1) and V1 frames (4.4); radius by eye", source: "S3, V1, P2b", confidence: low}
+  - {name: SMPW-K-M option body, value: "20.6 x 16.8 x 7.9; cap 5.75 from the back; clip hole 2.5 at 4.8 from the face; wire hole 4.93", unit: mm, uncertainty: "published outline; cap, rib and window positions scaled from the drawing", source: S3, confidence: "high (outline), medium (details)"}
   - {name: minimum bend radius used, value: 4.72, unit: mm, uncertainty: "agent rule (3 x sheath diameter; MgO cable is usually bent no tighter than 2 x)", source: assumed, confidence: medium}
   - {name: junction depth inside the tip, value: 1.6, unit: mm, uncertainty: "not published", source: assumed, confidence: low}
   - {name: SMPW-K-F jack, value: "25.4 x 16.8 x 7.9; clip hole 7.16 from its face; wire hole 4.93", unit: mm, uncertainty: "published envelope; socket depth 13.2 and cap screws assumed", source: S3, confidence: "high (envelope), low (inside)"}
@@ -92,6 +97,7 @@ features:
   - {feature: "recessed label panel on the back half of both broad faces", source: "P2a, P2b", confidence: "high (exists), low (depth 0.25)"}
   - {feature: "framed front panel on the marking face with + by the positive pin, - by the negative pin, the clip hole and the maker's mark", source: "P2a, P2b, S3", confidence: "high (layout), low (relief 0.12)"}
   - {feature: "flat miniature pins, positive narrow, negative wide", source: "S3, S4, S6", confidence: high}
+  - {feature: "detent notches on the negative pin", source: "S3, V1, P2b", confidence: "high (exists), low (size)"}
   - {feature: "pin stamps (CH / AL) and the ejector and parting marks", source: "P2a, P2b", confidence: "not modeled"}
 
 views:
@@ -99,20 +105,28 @@ views:
   - id: P2a
     image_px: [1000, 1000]
     intrinsics: {model: pinhole, f_px: 3200, cx: 500, cy: 500, distortion: none, basis: "f at the IoU peak of the focal-length profile (2000 to 4500 px); principal point assumed at the center"}
-    scale_px_per_mm: 7.92
-    iou: 0.965
-    boundary_error_px: {model_to_photo: 0.52, photo_to_model: 0.50}
-    pin_tip_apex_error_px: {positive: 1.84, negative: 6.45, note: "negative tip 5.3 px (0.67 mm) further out along its axis in the photo"}
+    scale_px_per_mm: 7.93
+    iou: 0.966
+    boundary_error_px: {model_to_photo: 0.50, photo_to_model: 0.48}
+    pin_tip_apex_error_px: {positive: 1.72, negative: 6.15, note: "negative tip 5.0 px (0.63 mm) further out along its axis in the photo"}
     soft_fit_iou: 0.967
   - id: P2b
     image_px: [1000, 1000]
     intrinsics: {model: pinhole, f_px: 3700, cx: 500, cy: 500, distortion: none, basis: "IoU peak of the profile (flat from 2800 to 4500 px)"}
-    scale_px_per_mm: 8.03
+    scale_px_per_mm: 8.02
     iou: 0.953
-    boundary_error_px: {model_to_photo: 0.84, photo_to_model: 0.81}
-    pin_tip_apex_error_px: {positive: 2.31, negative: 6.14, note: "negative tip 3.8 px (0.48 mm) further out along its axis"}
+    boundary_error_px: {model_to_photo: 0.84, photo_to_model: 0.80}
+    pin_tip_apex_error_px: {positive: 1.70, negative: 6.30, note: "negative tip 3.9 px (0.49 mm) further out along its axis"}
     soft_fit_iou: 0.959
     note: "0.125 in. probe; its body is 1.2 to 1.7 mm shorter than P2a's at every focal length, so this view checks shape, not length"
+  - id: V1 (SMPW option)
+    what: "plug(style='smpw') from the drawing, pose fitted per frame (recon/v1_validate.py), SAM 2.1 masks eroded 4 px"
+    intrinsics: {model: pinhole, f_px: 1387, cx: 960, cy: 540, distortion: none, basis: "phone prior, 26 mm full-frame equivalent"}
+    scale_px_per_mm: "11.6 to 12.6"
+    iou_per_frame: "041: 0.964, 045: 0.964, 050: 0.965, 055: 0.964, 060: 0.960, 064: 0.959, 068: 0.952, 076: 0.948, 080: 0.941"
+    edge_error_px_per_frame: "1.03, 1.12, 1.06, 1.08, 1.27, 1.32, 1.60, 1.65, 1.97"
+    summary: "nine frames IoU 0.941 to 0.965 (mean 0.958), mean edge error 1.34 px (0.11 mm); frame 86 left out (a subtitle covers the plug)"
+    note: "V1 shows a newer SMPW-E-M (brass inserts, ribs across the cap); the drawing's outline still fits within 0.16 mm on average"
   - id: P1, P3
     measure: "older molded plug (no boss), frontal: length / width 1.237 (P1 face), 1.21 (P1 back), 1.24 (P3), so 20.2 to 21.1 mm long"
     note: "documents the previous design; the 22.25 mm current plug (boss included) is within 1.5 mm of it"
@@ -133,7 +147,7 @@ validation_V1_smpw:
 targets:
   mating_features_within_1pct: "met: pins, pitch, clip hole and cross-section are published values"
   envelope_within_1pct: "not met for the plug length: 22.25 +- 0.5 mm is +-2.2%; width and thickness are published"
-  visible_within_2pct: "met for the silhouette (IoU 0.965, mean edge error 0.5 px = 0.07 mm on P2a); relief details are not measured"
+  visible_within_2pct: "met for the silhouette (IoU 0.966, mean edge error 0.49 px = 0.06 mm on P2a); relief details are not measured"
   published_exact: "met"
 
 still_guessed:
@@ -168,8 +182,10 @@ renders:
   - {file: plug_closeup.png, what: "marking face, back and boss, mating face (recon/render.py)"}
   - {file: mated.png, what: "plug on the SMPW-K-F jack, jack cut open (recon/render.py)"}
   - {file: turntable.gif, what: "plug end turning, then the jack sliding on (recon/render.py)"}
-youtube: {video_id: 5W9tGuU-A78, url: "https://www.youtube.com/watch?v=5W9tGuU-A78", privacy: unlisted, playlist: "Autonomous CNT growth instrument: design progression (to be added by Sterling)"}
+  - {file: plug_smpw.png, what: "the SMPW-K-M option, two views (recon/render.py)"}
+  - {file: in_tee.png, what: "cutaway of the plug and mated jack in the mechanical module's KF50 tee (recon/render_in_tee.py)"}
+youtube: {note: "rendered from 4268a3b, before the detent notches and the SMPW option", video_id: 5W9tGuU-A78, url: "https://www.youtube.com/watch?v=5W9tGuU-A78", privacy: unlisted, playlist: "Autonomous CNT growth instrument: design progression (to be added by Sterling)"}
 
 fidelity:
-  compared_to: "Omega's dimensioned drawings (S3, S4) for every published number; silhouettes of P2a and P2b for the rest (IoU 0.965 and 0.953)"
+  compared_to: "Omega's dimensioned drawings (S3, S4) for every published number; silhouettes of P2a and P2b for the rest (IoU 0.966 and 0.953); V1 frames for the SMPW option (IoU 0.958 mean)"
   not_faithful: "plug length +-0.5 mm, relief details, jack internals; measure a delivered probe to close"

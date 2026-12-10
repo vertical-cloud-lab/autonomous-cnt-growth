@@ -20,11 +20,16 @@ transition, 8 mm pins), all assumed. What is there now:
   length, boss, edge radius and rib band are fitted to product photos.
 - **Pins:** 2.286 (+) and 3.175 (-) wide, 0.793 thick, 12.7 long, 7.924 apart (published, inside ASTM
   E1684's limits), full-radius tips with a chisel, offset 0.32 mm toward the marking face (read from both
-  drawings, low confidence).
+  drawings, low confidence); the negative pin carries the detent notches that the SMPW drawing, V1 and P2b show.
+- **Plug option `style="smpw"`:** the SMPW-K-M field-installable plug from Omega's drawing (20.6 x 16.8 x 7.9,
+  screw cap, rib grooves, label window, clip hole, 4.93 mm wire hole that the sheath enters), for a probe
+  ordered with a removable connector. Checked against V1's frames (below).
 - **Mating jack:** `jack()` models the SMPW-K-F from Omega's drawing (25.4 x 16.8 x 7.9, clip hole 7.16
   from its face, 4.93 mm cable hole), seated on the plug's face; sockets assumed.
 
 ![the plug mated to the SMPW-K-F, jack cut open](mated.png)
+
+![the SMPW-K-M option](plug_smpw.png)
 
 ## Sources
 
@@ -86,10 +91,28 @@ publishes no CAD and no drawing of the straight molded plug.
 
    | View | f (px) | Scale (px/mm) | IoU | Mean edge error (px), model to photo / photo to model | Pin-tip apex error (px), + / - |
    |---|---|---|---|---|---|
-   | P2a | 3200 | 7.92 | 0.965 | 0.52 / 0.50 | 1.84 / 6.45 |
-   | P2b | 3700 | 8.03 | 0.953 | 0.84 / 0.81 | 2.31 / 6.14 |
+   | P2a | 3200 | 7.93 | 0.966 | 0.50 / 0.48 | 1.72 / 6.15 |
+   | P2b | 3700 | 8.02 | 0.953 | 0.84 / 0.80 | 1.70 / 6.30 |
 
-   The negative pin's tip lies 0.48 to 0.67 mm further out along its axis in both photos than the
+   The SMPW option, fitted frame by frame into V1 at the phone-prior f = 1387 px (`recon/v1_validate.py`;
+   frame 86 left out, a subtitle covers the plug):
+
+   | V1 frame | IoU | Mean edge error (px), model to video / video to model | Scale (px/mm) |
+   |---|---|---|---|
+   | 041 | 0.964 | 1.06 / 1.00 | 11.6 |
+   | 045 | 0.964 | 1.13 / 1.10 | 11.8 |
+   | 050 | 0.965 | 1.09 / 1.03 | 12.0 |
+   | 055 | 0.964 | 1.12 / 1.03 | 12.5 |
+   | 060 | 0.960 | 1.31 / 1.23 | 12.4 |
+   | 064 | 0.959 | 1.36 / 1.29 | 12.6 |
+   | 068 | 0.952 | 1.64 / 1.55 | 12.6 |
+   | 076 | 0.948 | 1.68 / 1.62 | 12.4 |
+   | 080 | 0.941 | 1.99 / 1.96 | 12.5 |
+
+   Mean IoU 0.958 and mean edge error 1.34 px (0.11 mm), although V1 shows a newer SMPW-E-M (brass inserts,
+   ribs across the cap) than the drawing.
+
+   The negative pin's tip lies 0.49 to 0.63 mm further out along its axis in both photos than the
    published 12.7 mm puts it; that could be a real difference or a small pose error, and the published
    length is kept. Side-by-side overlays of the photos stay out of the repo.
 
@@ -109,10 +132,12 @@ publishes no CAD and no drawing of the straight molded plug.
 | Pins (+ / -) | 2.286 / 3.175 x 0.793 x 12.7 at 7.924 | published | S4 (S3, S6) | high |
 | Pin offset toward the marking face | 0.32 | +-0.1 | S3, S4 | low |
 | Clip hole | 2.54 at 4.826 from the face | published | S4 | high |
+| Negative-pin detent notches | 0.4 radius, 4.2 from the tip | position +-0.3 | S3, V1 | low |
+| SMPW-K-M option (style="smpw") | 20.6 x 16.8 x 7.9 | published outline | S3 | high |
 | SMPW-K-F jack envelope | 25.4 x 16.8 x 7.9 | published | S3 | high |
 
-Targets from the guide: mating features and published numbers are exact; the silhouette is within 0.07
-mm on average (0.5 px at 7.9 px/mm); the plug length (+-2.2%) misses the 1% envelope target because no
+Targets from the guide: mating features and published numbers are exact; the silhouette is within 0.06
+mm on average (0.49 px at 7.93 px/mm); the plug length (+-2.2%) misses the 1% envelope target because no
 drawing of the straight plug exists and no photo has a known focal length. One caliper reading of the
 delivered probe closes it.
 
@@ -131,6 +156,8 @@ delivered probe closes it.
   first bend starts 4.1 mm from the tip at r = 4.72 mm, right by the junction: move it 10 mm or more from
   the tip, or confirm Omega's limit. The thermocouple check sums the polyline; use `bent_route()` and
   `check_route()` from `build.py` instead (the bent sheath is 2.05 mm shorter over the same corners).
+![the probe's plug end and the mated jack in the KF50 tee, cut away](in_tee.png)
+
 - **Mated jack in the tee:** on the default route the SMPW-K-F spans x = 620.6 to 646.0, y = 12.0 to 20.4:
   no overlap with any module part, 2.39 mm from the tee wall and 4.05 mm from the cell hub. Add
   `parts(path)["jack"]` and its leads to the module and to the moving-probe sweep. The leads leave along +x,
@@ -146,7 +173,8 @@ delivered probe closes it.
 ## Renders and clip
 
 Renders of our CAD only: [`render.png`](render.png) (library render), [`plug_closeup.png`](plug_closeup.png),
-[`mated.png`](mated.png), [`turntable.gif`](turntable.gif). Clip (unlisted):
+[`mated.png`](mated.png), [`plug_smpw.png`](plug_smpw.png), [`turntable.gif`](turntable.gif), [`in_tee.png`](in_tee.png)
+(`recon/render_in_tee.py`). Clip (unlisted, rendered from `4268a3b`, before the detent notches and the SMPW option):
 [5W9tGuU-A78](https://www.youtube.com/watch?v=5W9tGuU-A78), for the playlist "Autonomous CNT growth
 instrument: design progression" (Sterling adds it; the upload token cannot edit playlists).
 
