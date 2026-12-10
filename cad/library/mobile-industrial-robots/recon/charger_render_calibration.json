@@ -82,7 +82,7 @@
   "width_over_overall_height": "1.7 to 1.8, also in the operating guide's rear view (Fig. 3.1) and front view (Fig. 4.1); IDEC's 622/287 = 2.17"
  },
  "docked_render_check": "Not decisive. Read by eye against the MiR250's 300 mm height, the charger's end face looks about 265 to 300 mm tall, but a calibrated measurement fails: in the robot-calibrated cameras the end face and the floor are seen at grazing angles (rays within 5 to 10 deg of the planes), and the end face's position comes out anywhere from 300 to 1500 mm from the robot's centerline (charger_render/dock_measure.py). The left foot looks flush with the front face.",
- "conclusion": "The product render fixes the unit's proportions but not its size: the top is 0.29 times the width deep (IDEC's 237/622 = 0.38), and the front face is about twice as wide as it is tall. IDEC's 237 x 622 x 287 (487 with the plate) cannot all describe the rendered unit (IDEC's photo also shows a differently styled unit). Anchored on the 287 mm height with the foot on the floor, the front face would be about 510 wide and 147 from the wall, with the plate's tip about 390 from the wall; anchored on the 622 mm width or the 487 mm length, the front face is 175 to 180 from the wall and the height 340 to 347. Either way the front face is 140 to 190 mm from the wall, not 237. The model keeps IDEC's envelope until a measurement or MiR's drawing decides; only the anchor-independent contact layout was taken from the render.",
+ "conclusion": "The product render fixes the unit's proportions but not its size: the top is 0.29 times the width deep (IDEC's 237/622 = 0.38), and the front face is about twice as wide as it is tall. IDEC's 237 x 622 x 287 (487 with the plate) cannot all describe the rendered unit (IDEC's photo also shows a differently styled unit). The silhouette check (silhouette_check) settles the scale: with the width held at IDEC's 622, the plate tip lands at IDEC's 487, the height is 345 and the front face is 179 from the wall; the operating guide's front view, measured at the same width, gives 347 high with the V window at the same height. build.py now follows this reading; IDEC's envelope is kept as IDEC_ENVELOPE.",
  "height_anchor_solution": {
   "W": {
    "value": 509.3,
@@ -203,6 +203,116 @@
    "short_length": 0.385,
    "short_width": 0.144,
    "short_offset": 0.106
+  }
+ },
+ "silhouette_check": {
+  "target": "SAM 2.1 hiera-small mask of the unit (score 0.965) plus the copper strips, holes filled (charger_render/sil_fit.py)",
+  "camera": "rotation, focal length (3604 px) and principal point fixed from the vanishing points; camera center fitted (Nelder-Mead on 1 - IoU); rotation freed as a check",
+  "idec_envelope": {
+   "iou": 0.8462,
+   "contour_px": 35.36,
+   "rotation_freed": {
+    "iou": 0.8911,
+    "contour_px": 24.66,
+    "rotation_change_deg": 9.36
+   }
+  },
+  "free_proportions_box": {
+   "iou": 0.9684,
+   "contour_px": 11.59,
+   "held": "width 622, plate 22 thick, 85 mm front ramp, left foot y -226 to -192",
+   "fitted_mm": {
+    "H": 345.6,
+    "D": 177.9,
+    "bh": 38.6,
+    "tip": 485.1,
+    "pw": 213.1,
+    "py": 189.6
+   },
+   "with_a_14_mm_chamfer_instead_of_the_ramp": {
+    "iou": 0.9677,
+    "contour_px": 11.55,
+    "fitted_mm": {
+     "H": 344.5,
+     "D": 178.9,
+     "bh": 36.7,
+     "tip": 488.7,
+     "pw": 212.2,
+     "py": 191.8
+    }
+   }
+  },
+  "committed_model": {
+   "iou": 0.9625,
+   "contour_px": 12.01,
+   "rotation_freed": {
+    "iou": 0.9627,
+    "rotation_change_deg": 0.12
+   },
+   "dimensions_mm": {
+    "width": 622.0,
+    "height": 345.0,
+    "body_depth": 179.0,
+    "base_h": 37.0,
+    "plate_total": 487.0,
+    "plate_w": 212.0,
+    "plate_y": 192.0,
+    "plate_ramp": 85.0
+   }
+  },
+  "reading": "With the width held at 622, the free fit's plate tip (485.1; 488.7 with a 14 mm chamfer for the ramp) matches IDEC's 487, so IDEC's width and length agree at one scale while its 237 depth and 287 height do not. Its height (345.6) and front face (177.9) match the line-based anchor test (340 to 347, 175 to 180). Freeing the rotation leaves the fitted model where it is (0.12 deg) but has to turn IDEC's envelope by 9 deg against the vanishing points.",
+  "residuals": "the plate base's corner at the right end (model only), the plate's front-left corner (model only) and its back-left edge (image only): the plate's left edge seems to taper toward the front"
+ },
+ "operating_guide_fig_4_1": {
+  "image": "operating guide v1.3 p. 18, Fig. 4.1 front view (520 x 384 px)",
+  "pixels": {
+   "face_x": [
+    56.5,
+    466.5
+   ],
+   "face_top_y": 26,
+   "face_bottom_y": 234,
+   "foot": {
+    "x": [
+     116,
+     145
+    ],
+    "y": [
+     235,
+     254
+    ]
+   },
+   "window": {
+    "x": [
+     90,
+     266
+    ],
+    "y": [
+     85,
+     168
+    ]
+   },
+   "scan_line_y": 137.5
+  },
+  "scale": "622 mm over 410 px = 1.517 mm/px on the front face; floor at the foot bottom (y 254.5); nearly frontal view",
+  "mm": {
+   "overall_height": 347,
+   "body_bottom": 31,
+   "window_y": [
+    -260,
+    7
+   ],
+   "window_z": [
+    131,
+    257
+   ],
+   "scan_line_z": 178,
+   "foot_width": 44
+  },
+  "at_height_287_instead": {
+   "scale_mm_per_px": 1.256,
+   "width": 515,
+   "scan_line_z": 147
   }
  }
 }

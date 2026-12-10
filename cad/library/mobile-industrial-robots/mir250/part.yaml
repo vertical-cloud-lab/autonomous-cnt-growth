@@ -80,7 +80,7 @@ intrinsics_and_views:   # pinhole, principal point at the image center, renders 
 datums:
   floor_center: {point: [0, 0, 0], axis: [0, 0, 1], note: robot frame origin, +x forward}
   top_surface: {point: [0, 0, 300], axis: [0, 0, 1], note: "top-module interface: 4 x M8 at (+/-235, +/-145), 470 x 290 mm, 18 Nm, 23 to 33 mm engagement (UG Fig 15.1); mates enabled-robotics/102450 mir_interface"}
-  scan_plane: {point: [0, 0, 191.4], axis: [0, 0, 1], note: "nanoScan3 scan plane (DFKI); the charger's V recess spans z 58 to 204"}
+  scan_plane: {point: [0, 0, 191.4], axis: [0, 0, 1], note: "nanoScan3 scan plane (DFKI); the charger's V recess spans z 132 to 259"}
 
 fidelity:   # against independent references (see intrinsics_and_views for silhouettes)
   - {feature: footprint, model: "800 x 580 (bumpers)", reference: "SPEC 800 x 580; DFKI 800.3 x 580.3", difference: "0.05 %"}

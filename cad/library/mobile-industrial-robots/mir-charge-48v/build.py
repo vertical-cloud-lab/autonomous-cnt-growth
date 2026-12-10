@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """MiR Charge 48V charging station (Mobile Industrial Robots), reconstructed from MiR's renders and operating guide,
-the distributor's dimensioned image and the calibrated docked-robot render (reconstruction 16, 2026-12-10).
+the distributor's dimensioned image and the calibrated docked-robot render (reconstruction 16, 2026-12-10). Sized by
+a silhouette fit of MiR's product render at the distributor's 622 mm width, which the guide's front view confirms.
 
     build()   CadQuery solid: wall unit (body on a base, wall brackets on the back face with M8 holes reached through
               notches in the end faces, vents), the VL-marker V recess
@@ -14,37 +15,54 @@ a sign-in; not used). Per-feature sources and confidence are in part.yaml.
 """
 from __future__ import annotations
 
-K = dict(depth=237.0, width=622.0, height=287.0,   # IDEC: 237 x 622 x 286 (text 287)
-         body_depth=237.0,                           # wall to the body's front face: IDEC's 237 read as the body depth
-         base_h=20.0,                                # body bottom above the floor (docked render, end panel)
-         plate_total=487.0,                          # IDEC "237 (with charging plate: 487)"
-         plate_w=198.0, plate_y=194.0,               # plate width and its center right of the unit center (MiR render)
-         plate_t=22.0, plate_chamfer=14.0,           # plate thickness and edge chamfer (renders; estimate)
+K = dict(depth=179.0, width=622.0, height=345.0,   # MiR's product render and guide figures at IDEC's 622 width (see below)
+         body_depth=179.0,                           # wall to the body's front face
+         base_h=37.0,                                # body bottom above the floor
+         plate_total=487.0,                          # IDEC "237 (with charging plate: 487)"; the silhouette fit gives 485 to 489
+         plate_w=212.0, plate_y=192.0,               # plate width at the floor and its center right of the unit center
+         plate_t=22.0, plate_chamfer=14.0,           # plate thickness and side bevels (renders; estimate)
+         plate_ramp=85.0,                            # front ramp: top edge 85 mm behind the tip, down to a 2 mm lip
+         # Envelope: the silhouette of MiR's product render (SAM 2.1 mask, camera fixed by three vanishing points) is
+         # fitted with the width held at IDEC's 622: height 345.6, front face 177.9 from the wall, body bottom 38.6,
+         # plate tip 485.1 (IDEC's 487), plate 213 wide centered at 190; IoU 0.968, 11.6 px contour error (with a 14 mm
+         # chamfer for the ramp: 344.5, 178.9, 36.7, 488.7, 212, 192). This model: 0.962, 12.0 px. IDEC's 237 x 622 x 287
+         # envelope (IDEC_ENVELOPE below) reaches only 0.846, or 0.891 if the camera is turned 9 deg off the vanishing points.
+         # The operating guide's front view (Fig. 4.1), measured at the 622 width (1.517 mm/px), agrees: overall
+         # height 347, body bottom 31, V window y -260 to 7 and z 131 to 257, its drawn scan line at z 178.
          v_side=150.0, v_angle=120.0,                # MiR VL-marker V: 120 deg, 150 mm sides (MiR user guides)
-         v_apex_y=-111.0,                            # apex 200 mm from the left end (operating guide Fig 4.1)
-         recess=(-248.0, 17.0, 58.0, 204.0),         # V recess opening y0, y1, z0, z1 (Fig 4.1, scaled by the 622 width)
+         v_apex_y=-125.0,                            # apex at the window's center, 186 mm from the left end
+         recess=(-258.0, 8.0, 132.0, 259.0),         # V recess opening y0, y1, z0, z1: mean of Fig 4.1 (-260, 7, 131,
+                                                     # 257) and the calibrated render (-257, 8, 133, 261); contains the
+                                                     # MiR250 scan plane at z 191.4
          # contact strips (y from the plate center, length, width): two long outer (+ and -), two short inner (CAN H, L).
-         # MiR's product render, calibrated (../recon/charger_render_calibration.json), as ratios of the plate's top width
-         # (long: offset 0.316, length 0.868, width 0.178; short: 0.106, 0.385, 0.144) applied to plate_w; front ends
-         # at the top edge of the plate's front chamfer
-         contacts=((-62.6, 171.9, 35.2), (-21.0, 76.2, 28.5), (21.0, 76.2, 28.5), (62.6, 171.9, 35.2)),
-         contacts_front_x=473.0,                     # plate_total - plate_chamfer
-         contacts_x=387.0,                           # center of the long strips along x (charging_plate datum)
+         # MiR's product render, calibrated (../recon/charger_render_calibration.json), as ratios of the plate's top
+         # width (plate_w - 2 x plate_chamfer = 184; long: offset 0.316, length 0.868, width 0.178; short: 0.106,
+         # 0.385, 0.144); front ends at the top edge of the plate's front ramp
+         contacts=((-58.1, 159.7, 32.8), (-19.5, 70.8, 26.5), (19.5, 70.8, 26.5), (58.1, 159.7, 32.8)),
+         contacts_front_x=402.0,                     # plate_total - plate_ramp
+         contacts_x=322.0,                           # center of the long strips along x (charging_plate datum)
+         foot=(-226.0, -192.0, 15.0),                # left foot y0, y1 and set-back from the front face: mean of the
+                                                     # calibrated render (-230 to -206) and Fig 4.1 (-221 to -177)
          # wall brackets: vertical channels on the back face at both ends, inside the 622 width, with the four M8 holes
          # in the corners (guide Fig 3.1, rear view), reached from the front through notches in the end faces' back
          # corners (MiR's product render); channel width, notch depth and height read off the two figures (+/- 10)
          bracket=dict(t=4.0, width=45.0, notch_depth=40.0, notch_h=55.0, inset=10.0, hole=9.0),
-         vent=dict(x0=70.0, x1=175.0, z0=60.0, z1=250.0, slots=8),  # vent panels on both ends (docked render)
+         vent=dict(x0=45.0, x1=150.0, z0=75.0, z1=305.0, slots=8),  # vent panels on both ends (renders; estimate)
          mount="4 x M8 wall holes, one in each corner",  # operating guide v1.3 p. 13 (Fig 3.1)
-         dock_front_from_wall=250.0,                 # docked MiR250's front from the wall: 237 + 13 (design/robotics); the
-                                                     # docked render allows 145 to 285 (calibrations in part.yaml): +/- 50
-         dock_center_from_wall=650.0,                # docked MiR250's center from the wall (= front + 400)
-         mass_kg=20.0)
+         dock_front_from_wall=192.0,                 # docked MiR250's front from the wall: body_depth + 13 (design/robotics);
+                                                     # the docked render allows 145 to 285 (calibrations in part.yaml): +/- 50
+         dock_center_from_wall=592.0,                # docked MiR250's center from the wall (= front + 400)
+         mass_kg=20.0)                               # IDEC
+# IDEC's listed envelope (L x W x H 237 (487 with the plate) x 622 x 287 mm), the model before the silhouette check.
+# MiR's renders and guide figures do not fit it; kept so integration can test the other reading: K.update(IDEC_ENVELOPE)
+IDEC_ENVELOPE = dict(depth=237.0, height=287.0, body_depth=237.0, base_h=20.0, plate_w=198.0, plate_y=194.0,
+                     v_apex_y=-111.0, recess=(-248.0, 17.0, 58.0, 204.0), dock_front_from_wall=250.0,
+                     dock_center_from_wall=650.0)
 DATUMS = {"wall_face": ((0, 0, 0), (-1, 0, 0)),
           "dock_face": ((K["body_depth"], K["plate_y"], 0), (1, 0, 0)),
           "charging_plate": ((K["contacts_x"], K["plate_y"], K["plate_t"]), (0, 0, 1)),
           "docked_robot_center": ((K["dock_center_from_wall"], K["plate_y"], 0), (1, 0, 0)),
-          "vl_marker_apex": ((K["body_depth"] - 75.0, K["v_apex_y"], 131.0), (1, 0, 0))}
+          "vl_marker_apex": ((K["body_depth"] - 100.0, K["v_apex_y"], 191.4), (1, 0, 0))}   # at the MiR250 scan plane
 
 
 def _box(x0, x1, y0, y1, z0, z1):
@@ -89,12 +107,17 @@ def parts() -> dict:
             plate = plate.cut(hole)
         br = plate if br is None else br.union(plate)
     out["brackets"] = (br, "#c9cccf")
-    base = _box(0.0, K["depth"], -Wd / 2 + 10.0, -Wd / 2 + 160.0, 0.0, bh).union(   # left foot under the V recess
-        _box(0.0, K["depth"], K["plate_y"] - K["plate_w"] / 2 - 20.0, K["plate_y"] + K["plate_w"] / 2 + 20.0, 0.0, bh))  # plate base
+    fy0, fy1, fsb = K["foot"]
+    base = _box(0.0, D - fsb, fy0, fy1, 0.0, bh).union(   # left foot under the V recess
+        _box(0.0, D, K["plate_y"] - K["plate_w"] / 2 - 20.0, min(Wd / 2, K["plate_y"] + K["plate_w"] / 2 + 20.0), 0.0, bh))  # plate base
     out["base"] = (base, "#3a3c3e")
-    pl0, pl1, pw, pt, pc = K["body_depth"], K["plate_total"], K["plate_w"], K["plate_t"], K["plate_chamfer"]
-    plate = _box(pl0, pl1, K["plate_y"] - pw / 2, K["plate_y"] + pw / 2, 0.0, pt)
-    plate = plate.faces(">Z").edges("not(<X)").chamfer(pc)
+    pl0, pl1, pw, pt, pc, pr = K["body_depth"], K["plate_total"], K["plate_w"], K["plate_t"], K["plate_chamfer"], K["plate_ramp"]
+    py0, py1 = K["plate_y"] - pw / 2, K["plate_y"] + pw / 2
+    side = (cq.Workplane("XZ", origin=(0, py1, 0)).polyline([(pl0, 0), (pl1, 0), (pl1, 2.0), (pl1 - pr, pt), (pl0, pt)])
+            .close().extrude(pw))                                    # side profile with the front ramp, swept across y
+    front = (cq.Workplane("YZ", origin=(pl0, 0, 0)).polyline([(py0, 0), (py1, 0), (py1, pt - pc), (py1 - pc, pt), (py0 + pc, pt), (py0, pt - pc)])
+             .close().extrude(pl1 - pl0))                            # front profile with the side bevels, swept along x
+    plate = side.intersect(front)
     out["charging_plate"] = (plate, "#dfe1e3")
     con = None
     for yr, ln, wd in K["contacts"]:
