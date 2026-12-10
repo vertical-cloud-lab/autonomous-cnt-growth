@@ -155,6 +155,11 @@ one shared camera. Full record: [`validation/sfm/README.md`](validation/sfm/READ
   against 885 to 894. ALIKED + LightGlue + pycolmap folded or split the same frames, except the back face
   alone (f = 886.6 px, as COLMAP). So VGGT agrees at the 5 to 10 % level and does not tighten the numbers
   above; nothing in the model rests on it ([`validation/sfm/vggt/`](validation/sfm/vggt/README.md)).
+- **Not run: Depth Anything V2 and MASt3R.** Monocular depth (Depth Anything V2), which the method allows only
+  as a prior, had nothing left to inform: every dimension is published, drawn or fixed by the calibrated photo fits,
+  and VGGT's per-frame depth maps already gave the single-image check. MASt3R was the alternative to VGGT in
+  the brief, and VGGT ran. What stopped every method here was the video itself: the unit is flipped fast, so
+  few frames see both faces, and a matching-based method would likely hit the same gap.
 
 ![per-view housing height / width](validation/sfm/hw_ratio_per_view.png)
 
