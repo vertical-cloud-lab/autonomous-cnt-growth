@@ -176,7 +176,7 @@ def render_views(p, out: Path, rev: str):
     img, pl, px = shot(ms, [(-40, 300, 4000), (-40, 300, 0), (0, 1, 0)], W, H, parallel=430, floor=False)
     d = ImageDraw.Draw(img)
     sx, sy = sw["axis"]
-    r_out = sw["radius"] + p.f_d_ring / 2
+    r_out = sw["radius"] + max(p.f_d_ring, p.f2_d_ring) / 2
     a0, a1 = sw["angle_active"] - sw["swap_deg"], sw["angle_parked"]
     arc = [px((sx + r_out * math.cos(math.radians(a)), sy + r_out * math.sin(math.radians(a)), 700))
            for a in np.linspace(a0, a1, 40)]
@@ -184,19 +184,19 @@ def render_views(p, out: Path, rev: str):
     for a in (a0, a1):
         d.line([px((sx, sy, 700)), px((sx + r_out * math.cos(math.radians(a)), sy + r_out * math.sin(math.radians(a)), 700))],
                fill=(40, 90, 200), width=2)
-    for (x, y, t) in [(sx, sy, "swivel axis"), (p.xs, p.ys, "sample axis"), (*sw["parked_left"], "SiC parked (swapped)")]:
+    for (x, y, t) in [(sx, sy, "swivel axis"), (*B.sample_axis(p), "sample axis"), (*sw["parked_left"], "SiC parked (swapped)")]:
         q = px((x, y, 700))
         d.ellipse([q[0] - 5, q[1] - 5, q[0] + 5, q[1] + 5], fill=(40, 90, 200))
         d.text((q[0] + 8, q[1] - 8), t, fill=(40, 90, 200), font=font(16))
     dim(d, px((-300, -20, 700)), px((sw["parked_left"][0] - p.f_d_ring / 2, -20, 700)),
         f"overhang {-300 - (sw['parked_left'][0] - p.f_d_ring / 2):.0f}", color=(40, 90, 200))
     pl.close()
-    tiles.append(stamp(img, "Top", [f"blue: swing envelope at full lift, R {r_out:.0f} mm, {sw['swap_deg']:.0f} deg about the inferred axis"], 22))
+    tiles.append(stamp(img, "Top", [f"blue: swing envelope at full lift, R {r_out:.0f} mm, {sw['swap_deg']:.0f} deg about the fitted axis"], 22))
     # raised 3/4
     ms_r = meshes(B.build_parts(p, "raised"))
     img, pl, px = shot(ms_r, orbit(-35, 18, d=2900), W, H)
     pl.close()
-    tiles.append(stamp(img, "Furnace raised", [f"lift {p.hoist_travel:.0f} mm (estimate); sample holder exposed"], 22))
+    tiles.append(stamp(img, "Furnace raised", [f"lift {p.hoist_travel:.0f} mm as at 0:09 of NETZSCH's video (full travel at least {p.travel_min_full:.0f})"], 22))
     sheet = Image.new("RGB", (2 * W, 2 * H + 70), "white")
     for i, t in enumerate(tiles):
         sheet.paste(t, ((i % 2) * W, 70 + (i // 2) * H))
@@ -232,7 +232,7 @@ def clip(p, out_mp4: Path, out_gif: Path, rev: str, fps=24):
     moving = {k: v for k, v in base.items() if k.startswith(B.CARRIER)}
     mf, mm = meshes(fixed), meshes(moving)
     x0, x1, y0, y1, z_b, *_ = geom.tower_box(p)
-    col_d = 0.6 * min(p.tw_w, p.tw_d)
+    col_d = p.lc_d                      # lift column, fitted from S5 0:09
     W, H = 1280, 720
     pl = plotter(W, H)
     add(pl, mf)
@@ -246,7 +246,7 @@ def clip(p, out_mp4: Path, out_gif: Path, rev: str, fps=24):
     ease = lambda t: 0.5 - 0.5 * math.cos(math.pi * t)  # noqa: E731
     T = p.hoist_travel
     S = -sw["swap_deg"]
-    for n, f in [(int(1.5 * fps), lambda t: (T * ease(t), 0.0, "Lift (travel is an estimate)")),
+    for n, f in [(int(1.5 * fps), lambda t: (T * ease(t), 0.0, f"Lift {T:.0f} mm (as at 0:09 of NETZSCH's video)")),
                  (2 * fps, lambda t: (T, S * ease(t), "Swivel: the parked furnace comes over the sample")),
                  (int(1.5 * fps), lambda t: (T * (1 - ease(t)), S, "Lower: steel furnace active")),
                  (fps // 2, lambda t: (0.0, S, "Lower: steel furnace active")),

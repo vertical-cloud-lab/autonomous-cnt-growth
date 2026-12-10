@@ -10,8 +10,8 @@ from the bench).
 | File | What | Made by |
 |---|---|---|
 | `TMA512_supreme_closed_recon_revA.step` | Supreme, SiC furnace down over the sample, steel furnace parked at the right rear; one named, colored solid per part | `build.py --step` |
-| `TMA512_supreme_raised_recon_revA.step` | carrier lifted by the hoist travel (250 mm, an estimate); lift column shown | `build.py --step` |
-| `TMA512_supreme_swapped_recon_revA.step` | carrier turned 55.2 deg: steel furnace over the sample, SiC furnace parked over the left side | `build.py --step` |
+| `TMA512_supreme_raised_recon_revA.step` | carrier lifted 200.9 mm, the lift seen at S5 0:09 (the full travel is at least 214 mm); lift column Ø106.5 shown | `build.py --step` |
+| `TMA512_supreme_swapped_recon_revA.step` | carrier turned 70.1 deg about the fitted swivel axis: steel furnace over the sample, SiC furnace parked 55 mm beyond the left side | `build.py --step` |
 | `TMA512_select_closed_h2_recon_revA.step` | Select with one SiC furnace, the arm over its cap and the H2Secure gas column | `build.py --step` |
 | `views.png` | front, left and top orthographic views with the fitted dimensions and the swing envelope, and the raised state | `render.py` |
 | `states.png` | closed, raised, swapped and the Select | `render.py` |
