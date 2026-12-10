@@ -19,6 +19,7 @@ import cv2
 import numpy as np
 from scipy.ndimage import map_coordinates
 from scipy.optimize import least_squares
+from scipy.spatial import cKDTree
 
 import camfit as C
 
@@ -104,7 +105,7 @@ def sample_contour(con, ms, p, cx, cy, shape, roi, step=1.5, vis_tol=1.2):
 
 
 def solve(con, ms, mask, roi, p0, cx, cy, X_kp=None, uv_kp=None, w_kp=1.0, fit_f=True, outer=8, step=1.5,
-          loss_scale=2.0, affine=None, d0=None, d_scale=None, verbose=False):
+          loss_scale=2.0, affine=None, d0=None, d_scale=None, verbose=False, d_bounds=None, rev_region=None, w_rev=1.0):
     """Least squares over pose (+ f) (+ model parameters d).
 
     affine(d) -> {part name: (M 3x3, b 3)} maps each part's vertices for parameter vector d (a diameter
@@ -119,6 +120,14 @@ def solve(con, ms, mask, roi, p0, cx, cy, X_kp=None, uv_kp=None, w_kp=1.0, fit_f
     uv_kp = np.zeros((0, 2)) if uv_kp is None else np.asarray(uv_kp, float)
     hist = []
     r = None
+    rev_pts = None
+    if rev_region is not None:
+        m8 = mask.astype(np.uint8)
+        e = ((m8 - cv2.erode(m8, np.ones((3, 3), np.uint8))) > 0) & rev_region & roi
+        ys, xs_ = np.nonzero(e)
+        rev_pts = np.stack([xs_, ys], 1).astype(float)
+        if len(rev_pts) > 600:
+            rev_pts = rev_pts[np.linspace(0, len(rev_pts) - 1, 600).astype(int)]
 
     def apply(dd, X, tags):
         if dd is None:
@@ -164,9 +173,22 @@ def solve(con, ms, mask, roi, p0, cx, cy, X_kp=None, uv_kp=None, w_kp=1.0, fit_f
                 rr = np.r_[rr, w_kp * (pk - uv_kp).ravel()]
             return rr
 
+        if rev_pts is not None:
+            base = resid
+
+            def resid(z, base=base):
+                q = p.copy(); q[:nf] = z[:nf]
+                X = apply(z[nf:] if nd else None, X0, tags)
+                u, _ = C.project(X, q[:3], q[3:6], q[6], cx, cy)
+                dist, _ = cKDTree(u).query(rev_pts)
+                return np.r_[base(z), w_rev * dist]
         z0 = np.r_[p[:nf], d if nd else []]
         xs = np.r_[0.002, 0.002, 0.002, 0.05, 0.05, 0.5, [p[6] * 0.01] if fit_f else [], d_scale if nd else []]
-        r = least_squares(resid, z0, x_scale=xs, loss="soft_l1", f_scale=loss_scale, max_nfev=300)
+        lb = np.full(len(z0), -np.inf); ub = np.full(len(z0), np.inf)
+        if nd and d_bounds is not None:
+            lb[nf:], ub[nf:] = np.asarray(d_bounds, float).T
+            z0 = np.clip(z0, lb + 1e-9, ub - 1e-9)
+        r = least_squares(resid, z0, x_scale=xs, loss="soft_l1", f_scale=loss_scale, max_nfev=300, bounds=(lb, ub))
         moved = float(np.abs((r.x - z0) / xs).max())
         p = p.copy(); p[:nf] = r.x[:nf]
         if nd:

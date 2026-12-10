@@ -692,5 +692,129 @@
   "kp_rms_after_px": 16.850941267952585,
   "roi_fraction": 0.965,
   "seconds": 43.5
+ },
+ "V1_22.5_vggt_f": {
+  "image": "V1 at 0:22.5 with f fixed at VGGT's estimate for this frame (the silhouette alone runs to orthographic)",
+  "size": [
+   1920,
+   1080
+  ],
+  "pp": [
+   960.0,
+   540.0
+  ],
+  "config": {
+   "barrel": "standard",
+   "stub": 1.0
+  },
+  "keypoints": {
+   "n": 4,
+   "f": 1898.0,
+   "f_sigma": 0.0,
+   "rms_px": 7.543977238885309,
+   "per_point_px": {
+    "top_rear_chamf": 7.46,
+    "top_rear_straight": 9.26,
+    "top_front_straight": 8.84,
+    "shaft_tip": 2.83
+   }
+  },
+  "f_source": "VGGT-1B, V1 frames 7.0, 19.0, 22.5, 27.5, 29.0 s",
+  "contour": {
+   "rms_px": 6.329190241514068,
+   "median_abs_px": 3.902303457260132,
+   "p90_abs_px": 10.83031167984009,
+   "n_samples": 918,
+   "per_part_rms_px": {
+    "body_cover": 5.71,
+    "body_housing": 4.28,
+    "shaft": 8.1
+   }
+  },
+  "rvec": [
+   -1.104473351899288,
+   -0.1329863417830749,
+   -0.6521996196806548
+  ],
+  "t": [
+   -59.66549146509405,
+   -15.27302839338784,
+   357.25414790940977
+  ],
+  "f": 1897.6,
+  "camera_center_mm": [
+   -105.46,
+   317.65,
+   -139.28
+  ],
+  "iou": 0.8963,
+  "boundary_mean_px": 4.85,
+  "boundary_p90_px": 10.79,
+  "kp_rms_after_px": 19.575926579854563,
+  "roi_fraction": 0.965,
+  "seconds": 10.1
+ },
+ "V2_6.5_vggt_f": {
+  "image": "V2 at 0:06.5 with f fixed at VGGT's estimate for this frame (recon/vggt_intrinsics.json)",
+  "size": [
+   1920,
+   1080
+  ],
+  "pp": [
+   960.0,
+   540.0
+  ],
+  "config": {
+   "barrel": "standard",
+   "stub": 1.0
+  },
+  "keypoints": {
+   "n": 4,
+   "f": 1836.0,
+   "f_sigma": 0.0,
+   "rms_px": 7.243863064077664,
+   "per_point_px": {
+    "top_rear_chamf": 9.12,
+    "top_rear_straight": 10.07,
+    "top_front_straight": 3.56,
+    "shaft_tip": 3.56
+   }
+  },
+  "f_source": "VGGT-1B, V2 frames 6.5, 9.0, 21.0, 22.0, 28.0 s",
+  "contour": {
+   "rms_px": 4.708021542641726,
+   "median_abs_px": 0.8046154975891113,
+   "p90_abs_px": 2.7120914459228516,
+   "n_samples": 1151,
+   "per_part_rms_px": {
+    "body_cover": 1.09,
+    "body_housing": 3.57,
+    "fc_receptacle_collection": 6.16,
+    "fc_receptacle_excitation": 23.09,
+    "shaft": 1.41
+   }
+  },
+  "rvec": [
+   -2.21311336220354,
+   0.21854270854242885,
+   -0.5276052150858437
+  ],
+  "t": [
+   -56.60501955504167,
+   -12.526481657355617,
+   275.0347562561241
+  ],
+  "f": 1835.8,
+  "camera_center_mm": [
+   -35.26,
+   204.34,
+   189.75
+  ],
+  "iou": 0.9726,
+  "boundary_mean_px": 1.28,
+  "boundary_p90_px": 2.2,
+  "kp_rms_after_px": 17.657864788948277,
+  "roi_fraction": 0.961,
+  "seconds": 12.8
  }
 }

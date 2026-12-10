@@ -227,6 +227,24 @@ def fit(name, cfg, b, overlay_only=False, no_refine=False, cache={}):
             r = K.solve(con, ms, mask, roi, q, cx, cy, X, uv, w_kp=wk, fit_f=False)
             return r["p"], score(ms, mask, roi, r["p"], cx, cy)[1]
 
+        if "f_fixed" in cfg:     # f from an independent estimate (VGGT on the whole frame sequence)
+            p = at_f(p, float(cfg["f_fixed"]))
+            p, _ = refine(ms, mask, roi, X, uv, cx, cy, p, fit_f=False, w_kp=0.02, iters=600, scale=0.5, rounds=2)
+            r = K.solve(con, ms, mask, roi, p, cx, cy, X, uv, w_kp=wk, fit_f=False)
+            p = r["p"]
+            res["f_source"] = cfg.get("f_source", "fixed")
+            res["contour"] = {"rms_px": r["rms_px"], "median_abs_px": r.get("median_abs_px"), "p90_abs_px": r.get("p90_abs_px"),
+                              "n_samples": r["n_samples"],
+                              "per_part_rms_px": {k: round(v, 2) for k, v in r.get("per_part_rms_px", {}).items()}}
+            sil, j, md, p90 = score(ms, mask, roi, p, cx, cy)
+            pr, _ = C.project(X, p[:3], p[3:6], p[6], cx, cy) if len(X) else (np.zeros((0, 2)), None)
+            res.update({"rvec": p[:3].tolist(), "t": p[3:6].tolist(), "f": float(p[6]),
+                        "camera_center_mm": camera_center(p[:3], p[3:6]).round(2).tolist(),
+                        "iou": round(j, 4), "boundary_mean_px": round(md, 2), "boundary_p90_px": round(p90, 2),
+                        "kp_rms_after_px": float(np.sqrt(((pr - uv) ** 2).sum(1).mean())) if len(X) else None,
+                        "roi_fraction": round(float(roi.mean()), 3), "seconds": round(time.time() - t0, 1)})
+            overlay(img, sil, mask, roi, pr if len(X) else None, uv if len(X) else None, names, OUT / f"{name}_overlay.png")
+            return res
         # coarse global step: IoU/Powell at the starting f, so the contour solver starts in the basin
         if cfg.get("powell_first", True):
             p, _ = refine(ms, mask, roi, X, uv, cx, cy, p, fit_f=False, w_kp=0.02, iters=600, scale=0.5, rounds=2)

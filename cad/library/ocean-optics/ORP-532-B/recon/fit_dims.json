@@ -1,0 +1,131 @@
+{
+ "plugs": {
+  "status": "abandoned",
+  "why": "the two plugs overlap in every view and the armored cables bend within a few mm of the sleeves, so the contour fit ran to its bounds (nut length 21000 mm before bounds were added); recon/plug_profile.py measures the plugs instead"
+ },
+ "body": {
+  "per_view": {
+   "P1": {
+    "value": {
+     "body_w_scale": 1.0271,
+     "body_h_scale": 0.9575,
+     "body_len_scale": 1.0072
+    },
+    "sigma": {
+     "body_w_scale": 0.0001,
+     "body_h_scale": 0.0001,
+     "body_len_scale": 0.0001
+    },
+    "f": 1583.722182526605,
+    "contour_rms_px": 3.12,
+    "iou": 0.987,
+    "iou_before": 0.9828,
+    "boundary_mean_px": 0.94,
+    "n_samples": 1840,
+    "per_part_rms_px": {
+     "body_cover": 1.22,
+     "body_housing": 2.9,
+     "fc_receptacle_excitation": 27.97,
+     "shaft": 1.03
+    }
+   },
+   "P2": {
+    "value": {
+     "body_w_scale": 0.9693,
+     "body_h_scale": 0.9558,
+     "body_len_scale": 0.9355
+    },
+    "sigma": {
+     "body_w_scale": 0.0001,
+     "body_h_scale": 0.0003,
+     "body_len_scale": 0.0001
+    },
+    "f": 699.4403693489536,
+    "contour_rms_px": 2.62,
+    "iou": 0.9827,
+    "iou_before": 0.9615,
+    "boundary_mean_px": 0.58,
+    "n_samples": 891,
+    "per_part_rms_px": {
+     "body_cover": 0.71,
+     "body_housing": 3.78,
+     "fc_receptacle_collection": 6.41,
+     "fc_receptacle_excitation": 3.26,
+     "shaft": 0.5
+    }
+   },
+   "P3": {
+    "value": {
+     "body_w_scale": 0.9224,
+     "body_h_scale": 0.9132,
+     "body_len_scale": 0.9281
+    },
+    "sigma": {
+     "body_w_scale": 0.0001,
+     "body_h_scale": 0.0002,
+     "body_len_scale": 0.0001
+    },
+    "f": 619.4920399664085,
+    "contour_rms_px": 1.29,
+    "iou": 0.9756,
+    "iou_before": 0.9632,
+    "boundary_mean_px": 1.01,
+    "n_samples": 965,
+    "per_part_rms_px": {
+     "body_cover": 1.19,
+     "body_housing": 1.26,
+     "fc_receptacle_collection": 1.15,
+     "lwd47_barrel": 1.32
+    }
+   },
+   "V2_6.5": {
+    "value": {
+     "body_w_scale": 1.0234,
+     "body_h_scale": 1.0212,
+     "body_len_scale": 1.0447
+    },
+    "sigma": {
+     "body_w_scale": 0.0002,
+     "body_h_scale": 0.0007,
+     "body_len_scale": 0.0003
+    },
+    "f": 1363.5296140822336,
+    "contour_rms_px": 6.52,
+    "iou": 0.9693,
+    "iou_before": 0.954,
+    "boundary_mean_px": 1.44,
+    "n_samples": 1190,
+    "per_part_rms_px": {
+     "body_cover": 0.79,
+     "body_housing": 5.58,
+     "fc_receptacle_collection": 11.13,
+     "fc_receptacle_excitation": 28.55,
+     "shaft": 1.22
+    }
+   }
+  },
+  "combined": {
+   "body_w_scale": {
+    "mean": 0.9768,
+    "sigma_weighted": 0.0001,
+    "scatter_between_views": 0.0497,
+    "sigma_used": 0.0497,
+    "views": 4
+   },
+   "body_h_scale": {
+    "mean": 0.9503,
+    "sigma_weighted": 0.0001,
+    "scatter_between_views": 0.0445,
+    "sigma_used": 0.0445,
+    "views": 4
+   },
+   "body_len_scale": {
+    "mean": 0.9601,
+    "sigma_weighted": 0.0001,
+    "scatter_between_views": 0.0566,
+    "sigma_used": 0.0566,
+    "views": 4
+   }
+  }
+ }
+}

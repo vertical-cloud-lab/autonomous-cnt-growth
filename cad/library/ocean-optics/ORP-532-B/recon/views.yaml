@@ -75,3 +75,39 @@ views:
     f_init: 1600
     exclude:
       - [[300, 0], [700, 0], [700, 155], [590, 158], [455, 185], [430, 200], [300, 200]]   # FC plugs and cables
+  V2_6.5_vggt_f:
+    source: "V2 at 0:06.5 with f fixed at VGGT's estimate for this frame (recon/vggt_intrinsics.json)"
+    image: /tmp/views/V2_6.5.png
+    mask: /tmp/views/V2_6.5_mask.png
+    barrel: standard
+    stub: 1.0
+    hide: [fc_nut, fc_plug, armor]
+    keypoints:
+      top_rear_chamf: [362, 218]
+      top_rear_straight: [497, 178]
+      top_front_straight: [606, 425]
+      shaft_tip: [700, 700]
+    w_kp: 0.05
+    f_init: 1836
+    f_fixed: 1835.8
+    f_source: "VGGT-1B, V2 frames 6.5, 9.0, 21.0, 22.0, 28.0 s"
+    exclude:
+      - [[200, 0], [600, 0], [600, 168], [500, 172], [360, 210], [340, 230], [200, 230]]
+  V1_22.5_vggt_f:
+    source: "V1 at 0:22.5 with f fixed at VGGT's estimate for this frame (the silhouette alone runs to orthographic)"
+    image: /tmp/views/V1_22.5.png
+    mask: /tmp/views/V1_22.5_mask.png
+    barrel: standard
+    stub: 1.0
+    hide: [fc_nut, fc_plug, armor]
+    keypoints:
+      top_rear_chamf: [458, 192]
+      top_rear_straight: [590, 165]
+      top_front_straight: [672, 410]
+      shaft_tip: [710, 660]
+    w_kp: 0.05
+    f_init: 1898
+    f_fixed: 1897.6
+    f_source: "VGGT-1B, V1 frames 7.0, 19.0, 22.5, 27.5, 29.0 s"
+    exclude:
+      - [[300, 0], [700, 0], [700, 155], [590, 158], [455, 185], [430, 200], [300, 200]]

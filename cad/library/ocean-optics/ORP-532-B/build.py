@@ -60,8 +60,8 @@ P = {
     "shaft_d": (9.525, 0.0, "CD", "3/8 in., 316 SS"),
     "shaft_len": (50.801, 0.0, "CD", "2.000 in."),
     "shaft_chamfer": (0.38, 0.02, "CDm", "both ends"),
-    "shaft_window_d": (6.2, 0.4, "FIT", "clear bore at the tip, product photo P1"),
-    "shaft_window_recess": (0.6, 0.4, "FIT", "window set back from the tip face"),
+    "shaft_window_d": (6.2, 0.3, "FIT", "clear bore at the tip: dark ring at r 3.05 on the tip plane, P1 (outer edge lands on the drawn chamfer)"),
+    "shaft_window_recess": (0.6, 0.4, "EST", "window set back from the tip face; not resolved in P1"),
     "wd_standard": (7.0, 0.5, "PS", "working distance of the standard lens, from the tip"),
     # FC receptacles (two, stainless)
     "fc_x": ((-5.50, 5.50), 0.02, "CDm", "receptacle centers from the body's width center (EXCITATION on the chamfered side)"),
@@ -74,13 +74,17 @@ P = {
     "fc_bore_d": (6.08, 0.02, "CDm", ""),
     "fc_key_w": (2.15, 0.0, "STD", "keyway, IEC 61754-13"),
     # FC/PC plugs, crimp sleeves and armored cables (fibers of the -B set); FIT values from P1, P2, P5, V1
-    "plug_nut_d": (9.6, 0.4, "FIT", "knurled coupling nut"),
-    "plug_nut_len": (7.6, 0.6, "FIT", "nut length; it covers the receptacle thread"),
-    "plug_body_d": (6.4, 0.5, "FIT", "plug body behind the nut"),
-    "plug_body_len": (6.5, 1.0, "FIT", ""),
-    "crimp_d": (5.2, 0.5, "FIT", "crimp sleeve / strain relief"),
-    "crimp_len": (13.0, 1.5, "FIT", ""),
-    "cable_d": (4.2, 0.4, "FIT", "stainless steel armor (monocoil), 1 m"),
+    "plug_nut_d": (8.49, 0.16, "FIT", "knurled grip; r_exc + r_col outer limbs, P1 8.50 and P2 8.27 (V2 8.59 as a check)"),
+    "plug_nut_front_d": (9.3, 0.4, "EST", "plain threaded front band; must clear M8 x 0.75 (so >= 9.0); the body hides it in every view"),
+    "plug_nut_front_len": (4.4, 1.0, "EST", "plain front band, about a quarter of the nut in V2"),
+    "plug_nut_len": (17.8, 0.4, "FIT", "nut face at the receptacle neck to the step onto the sleeve (z -80.4 +/- 0.3, P1, P2, V2)"),
+    "plug_knurl_n": (40, 8, "EST", "straight knurl flutes, counted on P1 (about 10 across the visible half)"),
+    "plug_sleeve_d": (6.76, 0.07, "FIT", "smooth connector sleeve (strain relief), P1 6.75, P2 6.85 (V2 6.68)"),
+    "plug_sleeve_len": (21.1, 2.0, "FIT", "step to the start of the armor (z -80.4 to -101.5), taper included"),
+    "plug_taper_len": (2.0, 1.5, "EST", "tapered rear end; shorter than the profiles' 2.6 mm edge blur, so only bounded (< 4)"),
+    "plug_hole_d": (1.1, 0.4, "EST", "radial hole in the sleeve (P1, P2), set screw or potting port"),
+    "cable_d": (4.00, 0.12, "FIT", "stainless steel interlocked armor over the ridges, P1 4.00, P2 4.17"),
+    "armor_pitch": (1.3, 0.3, "EST", "armor ridge pitch, P1"),
     "cable_stub": (120.0, 0.0, "EST", "length of armored cable drawn behind each plug; route the rest in the assembly"),
     "cable_min_bend_r": (50.0, 20.0, "EST", "typical for stainless-armored 600 um fiber; not published for the ORP"),
     # ORP-LWD-47, drawing CD_ORP-LWD-47 (x from the barrel's front face)
@@ -95,7 +99,7 @@ P = {
     "lwd_rear_chamfer": (1.00, 0.03, "CDm", "rear edge, 1.02 x 0.99"),
     "lwd_stalk_d": (9.52, 0.02, "CDm", "3/8 in. stalk, 32.0 long"),
     "lwd_aperture_d": (20.10, 0.05, "CDm", "front bore (two circles, 20.02 and 20.12, in the front view)"),
-    "lwd_lens_recess": (3.0, 1.0, "FIT", "lens set back from the front face, photos P3 and P4"),
+    "lwd_lens_recess": (3.0, 2.0, "EST", "lens set back from the front face; P3 shows the bore wall but its edge picks scatter 1 to 12 mm"),
     "wd_lwd": (47.0, 1.0, "PS", "working distance; measured from the barrel's front face (assumed)"),
 }
 
@@ -225,7 +229,7 @@ def body_parts(markings: bool = True) -> dict:
     for i, s in enumerate(screws):
         out[f"cover_screw_{i + 1}"] = (s, STEEL, "stainless steel")
     if markings:
-        out.update(_markings())
+        out.update(_markings("label" if markings == "label" else "engraved"))
     return out
 
 
@@ -242,43 +246,51 @@ def _text_top(s, size, x, z, y, thick=0.03):
     return w.val().rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), 180.0).translate(cq.Vector(x, y, z))
 
 
-# Text on the bottom label, read along the body (letter tops toward +X when the probe lies label up).
-def _text_bottom(s, size, x, z, y, thick=0.03):
-    w = cq.Workplane(cq.Plane(origin=(0, 0, 0), xDir=(1, 0, 0), normal=(0, -1, 0))).text(
+# Text read along the body on the top face (letter tops toward +X, reading toward +Z): the kit label.
+def _text_top_axial(s, size, x, z, y, thick=0.03):
+    w = cq.Workplane(cq.Plane(origin=(x, y, z), xDir=(0, 0, 1), normal=(0, 1, 0))).text(
         s, size, thick, kind="regular", halign="center", valign="center")
-    return w.val().rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), 90.0).translate(cq.Vector(x, y, z))
+    return w.val()
 
 
-MARK_POS = {   # positions on the top face (FIT to photo P1; +/- 1 mm)
-    "labels_z": Z_REAR + 1.6, "labels_size": 0.95,
-    "warn_z0": -33.5, "warn_pitch": 1.75, "warn_size": 1.15, "warn_x": X_BODY_C + 1.0,
-    "logo_z": -17.5, "logo_size": 2.0, "logo_x": X_BODY_C - 1.0,
-    "label_x": (X_BODY_C - 9.0, X_BODY_C + 9.0), "label_z": (Z_REAR + 4.0, Z_REAR + 40.0),
+MARK_POS = {   # top face, mm in the part frame: engraving mapped from P1 (recon/RECONSTRUCTION.md), label from V2
+    "labels_z": -56.9, "labels_size": 1.1,                       # COLLECTION / EXCITATION over each receptacle
+    "warn_title_z": -34.75, "warn_title_size": 1.9,              # WARNING
+    "warn_z0": -39.0, "warn_pitch": 2.7, "warn_size": 1.6,       # five lines, AVOID EXPOSURE (front) to PROBE APERTURE (rear)
+    "warn_x": -4.6,
+    "word_z": -23.8, "word_size": 2.9, "word_x": -4.55,          # wordmark, 17.7 mm long in P1
+    "logo_xz": (-4.0, -17.0), "logo_d": 7.5,                     # spiral logo (a stand-in ring of the same size)
+    "kit_label_x": (-13.9, 4.9), "kit_label_z": (-57.2, -14.0),  # the kit label seen on the video unit (V2 0:06.5)
+    "kit_text_x": (0.0, -5.4, -10.9), "kit_text_size": 4.1,
 }
 
 
-def _markings() -> dict:
-    """Engraved warning and port labels on the top face, and the serial label on the bottom (positions FIT)."""
+def _markings(style: str = "engraved") -> dict:
+    """Engraved warning, wordmark, logo and port labels on the top face; style "label" adds the white kit
+    label that the unit in Ocean's videos carries over them (it covers the engraving and both screws)."""
     m = MARK_POS
     yt = Y_TOP
     shapes = [_text_top("COLLECTION", m["labels_size"], FC_X["collection"], m["labels_z"], yt),
-              _text_top("EXCITATION", m["labels_size"], FC_X["excitation"], m["labels_z"], yt)]
-    warn = ["WARNING", "AVOID EXPOSURE", "VISIBLE/INVISIBLE", "LASER RADIATION", "IS EMITTED FROM", "PROBE APERTURE"]
+              _text_top("EXCITATION", m["labels_size"], FC_X["excitation"], m["labels_z"], yt),
+              _text_top("WARNING", m["warn_title_size"], m["warn_x"], m["warn_title_z"], yt)]
+    warn = ["AVOID EXPOSURE", "VISIBLE/INVISIBLE", "LASER RADIATION", "IS EMITTED FROM", "PROBE APERTURE"]
     for i, line in enumerate(warn):
         shapes.append(_text_top(line, m["warn_size"], m["warn_x"], m["warn_z0"] - i * m["warn_pitch"], yt))
-    shapes.append(_text_top("OceanOptics", m["logo_size"], m["logo_x"], m["logo_z"], yt))
-    logo = L.ring(1.6, 1.1, 0, 0.03).val().rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), -90).translate(
-        cq.Vector(m["logo_x"] + 9.0, yt, m["logo_z"]))
+    shapes.append(_text_top("OceanOptics", m["word_size"], m["word_x"], m["word_z"], yt))
+    lx, lz = m["logo_xz"]
+    ro = m["logo_d"] / 2
+    logo = L.ring(ro, ro - 1.1, 0, 0.03).val().fuse(L.ring(ro * 0.45, ro * 0.45 - 0.6, 0, 0.03).val())
+    logo = logo.rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), -90).translate(cq.Vector(lx, yt, lz))
     shapes.append(logo)
-    eng = cq.Compound.makeCompound(shapes)
-    yb = Y_BOT - 0.08
-    (x0, x1), (z0, z1) = m["label_x"], m["label_z"]
-    label = L.box(x0, x1, yb, Y_BOT, z0, z1).val()
-    xc, zc = (x0 + x1) / 2, (z0 + z1) / 2
-    txt = cq.Compound.makeCompound([_text_bottom(t, 1.9, xc + dx, zc, yb) for t, dx in
-                                    (("ORP-532-B-KIT01", 4.2), ("ORP-532-B", 0.0), ("SN:ORP-000145", -4.2))])
-    return {"markings": (eng, MARK, "engraving (color fill)"), "bottom_label": (label, LABEL, "printed label"),
-            "bottom_label_text": (txt, BLACK, "print")}
+    out = {"markings": (cq.Compound.makeCompound(shapes), MARK, "engraving (color fill)")}
+    if style == "label":
+        (x0, x1), (z0, z1) = m["kit_label_x"], m["kit_label_z"]
+        out["kit_label"] = (L.box(x0, x1, yt, yt + 0.10, z0, z1).val(), LABEL, "printed label")
+        zc = (z0 + z1) / 2
+        txt = [_text_top_axial(t, m["kit_text_size"], x, zc, yt + 0.10) for t, x in
+               zip(("ORP-532-B-KIT01", "ORP-532-B", "SN:ORP-XXXXXX"), m["kit_text_x"])]
+        out["kit_label_text"] = (cq.Compound.makeCompound(txt), BLACK, "print")
+    return out
 
 
 def fc_receptacle(x: float) -> cq.Shape:
@@ -301,23 +313,41 @@ def fc_receptacle(x: float) -> cq.Shape:
 
 
 def fc_plug_and_cable(x: float, stub: float) -> dict:
-    """FC/PC plug (knurled nut, body, crimp sleeve) and a straight stub of armored cable, going -Z."""
+    """FC/PC plug on stainless armored cable, going -Z: knurled coupling nut, smooth connector sleeve with
+    a radial hole and a tapered rear end, then a straight stub of armor (ridges as rings, pitch armor_pitch)."""
     z_nut_front = Z_THREAD_END + v("fc_thread_len") + 0.2     # nut face just short of the neck
     z_nut_rear = z_nut_front - v("plug_nut_len")
-    rn = v("plug_nut_d") / 2
-    nut = L.ring(rn, v("fc_thread_d") / 2, z_nut_rear + 1.2, z_nut_front).val().fuse(L.ring(rn, 1.6, z_nut_rear, z_nut_rear + 1.2).val())
-    nut = nut.cut(L.ring(rn + 1, rn - 0.3, z_nut_rear + 1.0, z_nut_rear + 1.5).val())      # grip groove
-    for k in range(24):                                                                    # knurl flutes
-        a = 2 * math.pi * k / 24
-        nut = nut.cut(L.cyl(0.28, z_nut_rear + 1.6, z_nut_front - 0.3, x=rn * math.cos(a), y=rn * math.sin(a)).val())
-    z_body_rear = z_nut_rear - v("plug_body_len")
-    body = L.revolve_profile([(0, z_body_rear), (v("plug_body_d") / 2, z_body_rear), (v("plug_body_d") / 2, z_nut_rear), (0, z_nut_rear)]).val()
-    z_crimp_rear = z_body_rear - v("crimp_len")
-    crimp = L.revolve_profile([(0, z_crimp_rear), (v("cable_d") / 2 + 0.2, z_crimp_rear), (v("crimp_d") / 2, z_crimp_rear + 2.0),
-                               (v("crimp_d") / 2, z_body_rear), (0, z_body_rear)]).val()
-    cable = L.cyl(v("cable_d") / 2, z_crimp_rear - stub, z_crimp_rear).val()
+    rn, rf, rt = v("plug_nut_d") / 2, v("plug_nut_front_d") / 2, v("fc_thread_d") / 2
+    zb = z_nut_front - v("plug_nut_front_len")                 # end of the plain front band
+    c = 0.35
+    nut = L.revolve_profile([(rt, z_nut_front), (rf - c, z_nut_front), (rf, z_nut_front - c), (rf, zb + 0.3), (rn, zb),
+                             (rn, z_nut_rear + c), (rn - c, z_nut_rear), (rt - 0.6, z_nut_rear), (rt - 0.6, zb), (rt, zb)]).val()
+    n = int(v("plug_knurl_n"))
+    zk0, zk1 = z_nut_rear + 0.8, zb - 0.6                       # straight knurl on the grip
+    for k in range(n):
+        a = 2 * math.pi * (k + 0.5) / n
+        nut = nut.cut(L.cyl(0.16, zk0, zk1, x=(rn + 0.04) * math.cos(a), y=(rn + 0.04) * math.sin(a)).val())
+    rs, ra = v("plug_sleeve_d") / 2, v("cable_d") / 2
+    z_sl_rear = z_nut_rear - v("plug_sleeve_len")
+    sleeve = L.revolve_profile([(0, z_nut_rear), (rs - 0.2, z_nut_rear), (rs, z_nut_rear - 0.2), (rs, z_sl_rear + v("plug_taper_len")),
+                                (ra + 0.35, z_sl_rear), (0, z_sl_rear)]).val()
+    zh = z_nut_rear - 0.45 * v("plug_sleeve_len")
+    hole = cq.Workplane(cq.Plane(origin=(0, 0, zh), xDir=(1, 0, 0), normal=(0, 1, 0))).circle(v("plug_hole_d") / 2).extrude(rs + 1).val()
+    sleeve = sleeve.cut(hole)
+    z_c0, z_c1 = z_sl_rear - stub, z_sl_rear
+    cable = L.cyl(ra, z_c0, z_c1).val()
+    pitch = v("armor_pitch")
+    if stub > 2 * pitch:
+        nr = int((z_c1 - z_c0) / pitch)
+        rings = None
+        for k in range(nr):
+            z = z_c1 - (k + 0.5) * pitch
+            g = L.ring(ra + 0.1, ra - 0.22, z - 0.18, z + 0.18).val()
+            rings = g if rings is None else rings.fuse(g)
+        if rings is not None:
+            cable = cable.cut(rings)
     t = cq.Vector(x, 0, 0)
-    return {"nut": nut.translate(t), "plug": body.fuse(crimp).translate(t), "cable": cable.translate(t)}
+    return {"nut": nut.translate(t), "plug": sleeve.translate(t), "cable": cable.translate(t)}
 
 
 def standard_shaft() -> cq.Shape:
