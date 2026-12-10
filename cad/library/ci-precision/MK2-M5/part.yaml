@@ -109,6 +109,9 @@ sources:
 - id: P11
   what: 'AGH Krakow head on a bracket from below: S35 clips, flasks, serial label (press release p. 2)'
   url: https://www.ciprecision.com/wp-content/uploads/2018/05/AGH-University-Krakow-Poland-Press-Release-for-Website.pdf
+  gives: 'checked for a second view of the NW10 port: a metal gas line with fittings drops behind the sample flask, between the hang-downs on
+    the sample side; the port itself is hidden behind the sample-side fitting and its clip, and, read by eye against the fittings, the line''s
+    parts sit anywhere from X 16 to 27, which spans the whole +-17 mm band along P1''s ray, so it is not used'
 - id: P12
   what: Jagiellonian Krakow head inside a copper mesh box (press release p. 2)
   url: https://www.ciprecision.com/wp-content/uploads/2018/05/Jagiellonian-Univ-Krakow-Press-Release-for-Website.pdf
@@ -332,7 +335,8 @@ fitted_dimensions:
 - name: NW10 flange top center X
   value_mm: 21.74
   uncertainty_mm: +-17 along the P1 ray (0.35, 0.83, -0.43), +-1.5 across
-  source: fit_nw10_silhouette.py t 0.28 (IoU 0.895), constrained to clear the +X fitting
+  source: fit_nw10_silhouette.py t 0.28 (IoU 0.895), constrained to clear the +X fitting; P11 and V1 (2:45.4) show a gas line dropping between
+    the hang-downs on the sample side, as here, but hide the port behind that fitting, so neither narrows the band
   confidence: low
 - name: NW10 flange top center Y
   value_mm: 8.67
@@ -520,7 +524,8 @@ reference_views:
   V1:
     what: Zaragoza interview video, 2:42.6 to 2:50.2
     iou: null
-    note: 'a covered head on a wall bracket, about 150 px across and hand-held: watched, too small to fit'
+    note: 'a covered head on a wall bracket, hand-held and uncalibrated (the plate is about 400 px across at 2:45.4): watched, not fitted; the
+      NW10 port is hidden behind the sample-side fitting, its clip and the glassware'
 intrinsics:
   P1:
     f_px: 5351.1

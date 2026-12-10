@@ -106,7 +106,9 @@ def main(video_id: str = "ZTEqvWVmfxQ") -> None:
             "18.93 mm plate (inside it from 9.8 to 14.3); the flanges, where each axis meets the plate's face, read 12.1 and 12.9; "
             "the silhouette cannot separate it (fit_connector_standoff.py)", "medium"),
         dim("NW10 flange top center X", B.NW_XY[0], "+-17 along the P1 ray (0.35, 0.83, -0.43), +-1.5 across",
-            f"fit_nw10_silhouette.py t {NW['t_best']} (IoU {NW['iou']}), constrained to clear the +X fitting", "low"),
+            f"fit_nw10_silhouette.py t {NW['t_best']} (IoU {NW['iou']}), constrained to clear the +X fitting; P11 and V1 (2:45.4) "
+            "show a gas line dropping between the hang-downs on the sample side, as here, but hide the port behind that fitting, so "
+            "neither narrows the band", "low"),
         dim("NW10 flange top center Y", B.NW_XY[1], "see X", "fit_nw10_silhouette.py", "low"),
         dim("NW10 flange top below the mounting face", -B.Z_NW_TOP, "+-7 (along the ray)", "fit_nw10_silhouette.py", "low"),
         dim("NW10 tube outer diameter", B.NW_TUBE_D, 1.0, "tube-to-flange width ratio 0.444 in P1 times the published 30 mm", "medium"),
@@ -187,7 +189,7 @@ def main(video_id: str = "ZTEqvWVmfxQ") -> None:
         "P3": {"what": "2011 underside close-up (EXIF 70 mm)", "iou": None,
                "note": "used for the flange disc, flange O-ring and clamp dogs, scaled by the 32 mm disc; no camera fitted"},
         "V1": {"what": "Zaragoza interview video, 2:42.6 to 2:50.2", "iou": None,
-               "note": "a covered head on a wall bracket, about 150 px across and hand-held: watched, too small to fit"},
+               "note": "a covered head on a wall bracket, hand-held and uncalibrated (the plate is about 400 px across at 2:45.4): watched, not fitted; the NW10 port is hidden behind the sample-side fitting, its clip and the glassware"},
     }
     intr = {
         "P1": {"f_px": r2(J1["f"], 1), "f_sd_px": r2(J["P1_camera_sd"]["f"], 1), "cx": r2(J1["cx"], 1), "cy": r2(J1["cy"], 1),

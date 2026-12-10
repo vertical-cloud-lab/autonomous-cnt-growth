@@ -116,6 +116,7 @@ photos:
     url: "https://www.ciprecision.com/wp-content/uploads/2018/05/AGH-University-Krakow-Poland-Press-Release-for-Website.pdf"
     size: [500, 375]
     sha256_16: b9c41215cb609ef5
+    gives: "checked for a second view of the NW10 port: a metal gas line with fittings drops behind the sample flask, between the hang-downs on the sample side; the port itself is hidden behind the sample-side fitting and its clip, and, read by eye against the fittings, the line's parts sit anywhere from X 16 to 27, which spans the whole +-17 mm band along P1's ray, so it is not used"
   - id: P12
     what: "Jagiellonian Krakow head inside a copper mesh box (press release p. 2)"
     url: "https://www.ciprecision.com/wp-content/uploads/2018/05/Jagiellonian-Univ-Krakow-Press-Release-for-Website.pdf"
@@ -132,7 +133,7 @@ video:
     url: "https://www.youtube.com/watch?v=-bojdB_QKbo"
     file: "1440 x 1080 (format 270, 29.97 fps), 16:9 picture letterboxed to rows 135 to 944; fetched through the lab Pi (exit network: Brigham Young University)"
     sha256_16: 80f7707d814cb07a
-    timestamps: "2:42.6 to 2:50.2: hand-held views of a covered head on a blue wall bracket with the universal attachment below"
+    timestamps: "2:42.6 to 2:50.2: hand-held views of a covered head on a blue wall bracket with the universal attachment below; at 2:45.4 the plate is about 400 px across, both plugs sit in the -X face with their cables leading off, and a metal line drops between the hang-downs on the sample side, but the NW10 port is hidden behind that fitting, its clip and the glassware"
     searched: "YouTube searches 'CI Precision microbalance', 'CI microbalance head', 'CI Electronics microbalance', 'recording microbalance MK2', 'microbalanza CI Precision', 'Robal microbalance thermogravimetric' found no other video of a CI head; the maker's homepage video (2023/06/home-header-v6.mp4) shows weight sorters only"
 searched_2026_12_10_late: "Wayback CDX for cimicrobalances.com (a parked domain, no product images), ciprecision.com (2012 and 2015 carousel images: copies of P2, P5 and the hand-held movement) and cielec.com (CI Electronics, 2001 to 2009: an older head with glass hang-downs, a 2001 covered head 'within a metal vacuum enclosure' about 130 px across, and P8's frame as microbalance_closup.jpg); Zaragoza repository theses (S15)"
 not_found:

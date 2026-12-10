@@ -72,7 +72,9 @@ inside the movement block, how far the coil disc stands proud of it (4 mm), and 
 everything of it below the sliver (a 1.6 mm card standing on the plate). The NW10 port's depth along its camera ray is loose: the
 back-projection from its 30 mm OD and an arc fit land 33 mm apart on one ray; the silhouette fit, constrained
 to clear the +X fitting that hides the flange's right side, places it at (21.7, 8.7, -51.8), +-17 mm along the
-ray. That is the weakest mating feature; a dimensioned drawing from CI would settle it.
+ray. That is the weakest mating feature. P11 (AGH, from below) and V1 at 2:45.4 (Zaragoza) both show a gas line
+dropping between the hang-downs on the sample side, as the fit has it, but both hide the port behind that fitting, so
+neither narrows the band; a dimensioned drawing from CI would settle it.
 
 ## Validation
 
@@ -83,7 +85,7 @@ ray. That is the weakest mating feature; a dimensioned drawing from CI would set
 | P8 cover off (from P1's tripod) | P1's camera and a similarity (x 2.548, 0.05 deg) | 0.9 P1 px (registration) | 0.949 (movement 0.975, connectors 0.97, board 0.91, posts 0.98 and 0.86, plate 0.95, fittings 0.91 and 0.89, NW10 0.86) | 2.1 px, 1.3 mm |
 | P7 cover off | 4.81 px/mm across at the wires; camera 0.78 m from the block, 0.2 m above the plate | measured directly | movement 0.952, beam 0.945 | |
 | P3 underside close-up | EXIF 70 mm; 2D scaling by the 32 mm disc | | | |
-| V1 Zaragoza video, 2:42.6 to 2:50.2 | head about 150 px across, hand-held | watched, not fitted | | |
+| V1 Zaragoza video, 2:42.6 to 2:50.2 | hand-held, uncalibrated; the plate about 400 px across at 2:45.4 | watched, not fitted | | |
 
 `recon/check_model.py` finds no interference above 0.5 mm3 in the covered or open state, the interior (block,
 coil, beam, posts) fits inside the cover, ring and gasket with the cover on, and the 80 mm
