@@ -9,17 +9,32 @@ geometry, and no TA file is committed.
 ```bash
 python build.py                    # build and run the self-checks (exit 1 on a failure)
 python build.py --out out --step   # also write STEP: closed and open with the 3-point clamp, open with the film clamp
-python render.py --out out         # render.png, views and the fidelity comparison (needs pyvista, xvfb)
+xvfb-run -a python render.py --out out            # render.png, orthographic views, clamp close-ups
+xvfb-run -a python render.py --out out --video    # motion replay, then the turntable/opening/loading MP4 and GIF
+xvfb-run -a python render.py --out /tmp/cmp --compare /tmp/ta_front.jpg   # side by side with a TA image kept outside the repo
 ```
 
-Import it from a subsystem model:
+From another model, through the library helper (the whole instrument as one compound, closed, with
+the 3-point clamp; `used` is `"drawing"` because TA publishes no CAD):
 
 ```python
-import sys; sys.path.insert(0, "cad/library/ta-instruments/DMA850")
-from build import P, build, datums
-parts = build(P(span=20.0), state="open", clamp="3pb")   # name -> Part(shape, color, group, moves)
-d = datums()                                             # clamp axis, sample plane, hinge, loading path
+import sys; sys.path.insert(0, "cad/library")
+import libcad
+wp, DATUMS, used = libcad.part("ta-instruments/DMA850")
 ```
+
+Named parts, other states and other spans:
+
+```python
+sys.path.insert(0, "cad/library/ta-instruments/DMA850")
+import build as dma
+p = dma.P(span=10.0)
+parts = dma.build_parts(p, state="open", clamp="3pb")   # name -> Part(shape, color, group, moves, ...)
+d = dma.datums(p, theta_open=dma.OPEN_DEG)              # clamp axis, sample plane, hinge, loading path
+```
+
+`moves` is `fixed`, `furnace` (rotates about the hinge datum) or `drive` (translates in z with the
+drive shaft), which is what the renders and the motion replay use.
 
 ## What it models
 
@@ -44,7 +59,9 @@ TA's 7 mm thickness limit, the drive stroke needed to reach a 25 um foil, and pa
 against the code.
 
 The sweep check is what forced the 140 mm counterbore at the furnace mouth: with a plain 104 mm
-bore, the hood's rear wall swings into the shield stack within 5 degrees of opening.
+bore, the hood's rear wall swings into the shield stack within 5 degrees of opening. The
+interference check also caught a 22 mm deep screen bezel whose floor sat behind the tapered body
+shell; TA's front image shows a nearly flush screen, and the bezel is now 10 mm.
 
 ## Largest uncertainties
 
