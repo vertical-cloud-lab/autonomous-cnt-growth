@@ -12,6 +12,8 @@ Units: mm.
 Run 13's cut is on YouTube, unlisted. The first upload (oUq5jw7CHN0) has caption errors (the gate stroke credited to
 Lesker's 3D view, "checked, not used" for views that were also measured, two 248D photos instead of three);
 the corrected cut replaces it: https://www.youtube.com/watch?v=8gZcnBgB4gs
+(The vent valve's caption here was updated after that upload, for the LightGlue pose cross-check; the uploaded
+caption gives the earlier 0.959 lower bound and f 2398 +- 9 px.)
 """
 from __future__ import annotations
 
@@ -39,8 +41,8 @@ PARTS = [
      "Lesker's drawing and manual, measured on and checked against Lesker's 3D view (not committed):\n"
      "mean IoU 0.9957 over 14 views, 96 % of the surface within 0.5 mm; the gate's stroke is proposed"),
     ("kurt-j-lesker/ASVQF25-24DC", "Kurt J. Lesker ASVQF25-24DC vent valve (MKS 145 Vacuum Sentry, KF25)",
-     "drawing plus MKS's rebuild video (youtu.be/K1dXmRcYOm8): IoU 0.959 to 0.974 in four frames,\n"
-     "one fixed camera (f 2398 +- 9 px); boss, side plate, label and the diaphragm actuator measured there"),
+     "drawing plus MKS's rebuild video (youtu.be/K1dXmRcYOm8): IoU 0.961 to 0.974 in four frames, f 2398 +- 10 px;\n"
+     "poses cross-checked by LightGlue matches (5.2 and 7.2 px); boss, side plate, label and actuator measured there"),
     ("kurt-j-lesker/C41411000", "Kurt J. Lesker C41411000 angle valve (Edwards PV40PKA, KF40)",
      "Edwards manual Table 2, the rest measured on Lesker's 3D view (not committed): IoU 0.999 over\n"
      "14 views with the 3D view's heights; poppet, bellows and 10 mm stroke are proposed (no internals published)"),
