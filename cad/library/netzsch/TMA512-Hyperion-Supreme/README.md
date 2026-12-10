@@ -6,13 +6,15 @@ A parametric CadQuery model of NETZSCH's thermomechanical analyzer, reconstructe
 
 - the body, bezel and tilted touch screen;
 - the SiC and steel furnaces on the motorized hoist: the carrier lifts, then the furnaces swivel about the
-  lift column while the tower only lifts;
+  lift column while the tower only lifts. A `video` configuration has the unit in NETZSCH's videos: two
+  SiC-type housings with the real unit's caps;
 - the measuring head, the sample holder, pushrod and furnace necks, and the wire guard;
 - the H2Secure option: the gas column (Select), and the H2Secure box with its H2/O2 sensor and the tube
   to the left-side port;
 - the Select variant.
 
-It is fitted to two brochure renders and four frames from NETZSCH's own videos, scaled by the only
+It is fitted to two brochure renders and to frames from NETZSCH's own videos (V7, V8, V9, S5 7:50 and
+S10 27:07, cited by URL and time), scaled by the only
 published size (600 x 600 x 650 mm, 86 kg; NETZSCH Japan TMA brochure 2026-07, p.25). The 20 checks in
 `build.py` all pass. The silhouette IoU against the four closed reference views is 0.92 to 0.97; against
 the raised-and-swapped frame it is 0.87 to 0.92 over its unpinned focal length.
