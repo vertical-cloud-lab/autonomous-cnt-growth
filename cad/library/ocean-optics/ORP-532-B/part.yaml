@@ -2,7 +2,7 @@ part_number: "ORP-532-B"
 vendor: Ocean Optics
 manufacturer: Ocean Optics
 description: "Raman probe, 532 nm, with the ORP-LWD-47 non-contact long-working-distance lens barrel"
-link: https://www.oceanoptics.com/accessories/fibers-and-probes/raman-probes/
+link: https://www.oceanoptics.com/accessories/fibers-and-probes/raman-probes/   # ORP series page; its Available Items table lists ORP-532-B (no per-part page, 2026-12-10)
 link_note: "Ocean's Raman-probe page lists the probes and the accessory; no per-part page"
 price_usd: {basis: "quote only", date: 2026-12-10}
 used_in: ["design/in-situ C22b (option)"]
