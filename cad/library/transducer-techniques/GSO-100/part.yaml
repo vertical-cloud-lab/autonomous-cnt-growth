@@ -280,6 +280,8 @@ dimensions:   # inches as published or modeled; fit = value +- (standard error o
   - {name: cable exit z, model_in: 0.145, model_mm: 3.68, source: "rectified cable-end face (i16)", fit_in: "0.131 +- 0.007 (edge fit, same caveat)", confidence: medium}
   - {name: cable diameter, model_in: 0.100, model_mm: 2.54, source: "photos 2.5 to 2.7 mm", confidence: medium}
   - {name: labels, model_in: "x 0.03 to 1.03, z 0.145 to 0.590, 0.003 thick, both long faces", source: "rectified faces", confidence: medium}
+  - {name: flexure web thickness, model_in: "0.00427 (GSO-100), 0.01349 (GSO-1K)", model_mm: "0.108, 0.343", source: "sized: eps = 1.5 F a / (E b t^2) = 500 microstrain at R.O. (1 mV/V, four gauges, gauge factor 2.0; E 73.1 GPa, 2024-T351 assumed; b 0.720 in., a 0.210 in.)", confidence: low}
+  - {name: flexure holes and pitch, model_in: "0.200 holes at 0.210 pitch; bar 0.209 (GSO-100) and 0.227 (GSO-1K) tall", source: guessed, confidence: low}
   - {name: free-block gap, model_in: 0.010, model_mm: 0.25, source: "photos show a dark line under 0.4 mm", confidence: low}
   - {name: deflection at rated output, value_in: 0.004, value_mm: 0.10, source: S1, confidence: high}
 
@@ -287,7 +289,7 @@ features:   # what is modeled, from what, and how sure
   - {feature: "U housing: top plate and both side walls in one piece, 0.080 in. walls, edges broken 0.008 in.", source: "P2, P3, P4 (the bottom-plate joint line on both long faces; the end windows)", confidence: high}
   - {feature: "separate 0.080 in. bottom plate", source: "joint line 0.08 in. above the bottom in i02, i04, i33", confidence: high}
   - {feature: "inner element: fixed block at the cable end, flexure, free block at the load end", source: "load-end window (P1, P2, i11): the free block shows inside a 0.080 in. frame with a thin gap", confidence: high (blocks), low (flexure)}
-  - {feature: "flexure cut-outs: two cross holes joined by a slot (binocular beam), between x 0.45 and 0.90 in.", source: "inferred; enclosed by the housing in every photo, not in the drawing, no patent found", confidence: low}
+  - {feature: "flexure cut-outs: a binocular bar (two 0.200 in. holes at 0.210 in. pitch joined by a slot) between x 0.45 and 0.90 in., its webs sized per capacity for 1 mV/V at R.O. (500 microstrain): 0.0043 in. (GSO-100), 0.0135 in. (GSO-1K)", source: "topology inferred (enclosed by the housing in every photo, not in the drawing, no patent found); webs from S1 (rated output) with parallelogram bending, build.py flexure_sizing()", confidence: "low (topology), medium (web scale: the sized flexure meets the published deflection bound and rings within a factor of 1.6 of the published frequencies)"}
   - {feature: "6-32 load point tapped through the free block, recessed 0.090 in. (the 0.080 in. plate and the 0.010 in. gap) below the top and bottom faces", source: "D1 (LOAD POINT 6-32 TAPPED THRU), photos", confidence: high}
   - {feature: "1/4 in. U-notches in the top and bottom plates, round end 0.012 in. beyond the load point", source: "D1, fit", confidence: high (notch), medium (offset)}
   - {feature: "6-32 SHCS bolt-down: clearance hole through, counterbore from the top", source: "D1 (BOLT DOWN VIA 6-32 SOCKET HEAD CAP SCREW, TORQUE 7.5 TO 9.5 in-lb), photos", confidence: high (position), medium (diameter), low (depth)}
@@ -319,9 +321,9 @@ fidelity:
   envelope: "34.29 x 22.86 x 16.00 mm, the drawing's 1.350 x 0.900 x 0.630 in. exactly; photo fits L -0.1 %, W -0.1 %, H -0.6 % (within the 1 % target)"
   mating_features: "bolt-down and load point at the drawing's positions (photo fits -0.002 and 0.000 in.); notch width +1 %; counterbore +1 %"
   visible_features: "set screws, pin holes, window, notch offset, cable exit and labels within 2 % of L where fitted"
-  mass: "29.0 g modeled (aluminum 2.70 g/cm3, steel set screws) vs 28.35 g (1 oz) specified: +2 %"
-  stiffness_check: "the specs' 0.004 in. at R.O. and 610 Hz (GSO-100) or 2000 Hz (GSO-1K) imply about 0.6 g of moving mass, but the free block visible in the window and notch is at least 3 g; the 0.004 in. (the same for every capacity) is most likely an upper bound, so the cells are probably stiffer than 9.65 N/mm (GSO-100) and 96.5 N/mm (GSO-1K). Calibrate the stiffness in place"
-  not_faithful: "the flexure's cut-outs are inferred and carry no load path in the model; hole depths of the set screws and pins are guessed; the counterbore is known to pass the top plate (seam at 0.075 in.) but its floor depth (0.120 in.) is scaled from the drawing"
+  mass: "25.6 g modeled (GSO-100; 25.9 g GSO-1K; aluminum 2.70 g/cm3, steel set screws, no cable) vs the specification's round 1 oz (28.35 g): -10 %. The earlier full-height placeholder flexure gave 29.0 g; the round figure does not tell the two apart"
+  stiffness_check: "with the webs sized for 1 mV/V, the flexure (circular-notch hinges, Paros and Weisbord) is 32 N/mm (GSO-100) and 573 N/mm (GSO-1K): 0.030 and 0.017 mm at R.O., inside the published 0.004 in. (0.10 mm), which is an upper bound; with the modeled 5.7 g free block it rings at 377 and 1590 Hz against the published 610 and 2000 Hz (0.62 and 0.80). Calibrate the stiffness in place"
+  not_faithful: "the flexure's topology is inferred (its webs are sized from the published output, not seen); hole depths of the set screws and pins are guessed; the counterbore is known to pass the top plate (seam at 0.075 in.) but its floor depth (0.120 in.) is scaled from the drawing"
 
 render: render.png, made by design/mechanical/cad/render_library.py
 

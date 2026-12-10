@@ -42,7 +42,7 @@ tapped through the free block, so the **load seat is recessed 0.090 in.** (the p
 reached through **1/4 in. U-notches** in the top and bottom plates. Two **lock-up pins** go into holes in
 the free block's end face for handling and setup. The cable leaves the fixed block's end panel low and
 toward -y with **no external strain relief**. The old model's through slot, step reliefs and molded
-strain relief appear in no photo. Modeled mass: 29.0 g against 28.35 g (1 oz) specified.
+strain relief appear in no photo. Modeled mass: 25.6 g against the specification's round "1 oz" (28.35 g).
 
 ## Method (stages 2 and 3)
 
@@ -149,11 +149,17 @@ from occluders (a load stem in i01, a load button in i45) and i01's shallow dept
 
 ## What is still guessed
 
-- The flexure inside (modeled as two cross holes joined by a slot, between x 0.45 and 0.90 in.): no photo,
-  drawing or patent shows it, and its section differs with capacity. A consistency check says the cell is
-  probably stiffer than its datasheet implies: 0.004 in. at R.O. with 610 Hz (GSO-100) or 2000 Hz
-  (GSO-1K) ringing implies about 0.6 g of moving mass, but the free block seen in the window and notch is
-  at least 3 g, so the 0.004 in. (quoted for every capacity) is most likely an upper bound.
+- The flexure's topology. It is modeled as a binocular bar (two 0.200 in. holes at 0.210 in. pitch joined
+  by a slot, between x 0.45 and 0.90 in.) because no photo, drawing or patent shows it. Its webs are
+  not guessed but sized per capacity from the published output: 1 mV/V from a full bridge of four gauges
+  (gauge factor 2.0) is 500 microstrain at R.O., which, with parallelogram bending in an aluminum element as
+  wide as the cell's interior, gives webs of 0.0043 in. (0.108 mm, GSO-100) and 0.0135 in. (0.343 mm, GSO-1K;
+  `flexure_sizing()` in `build.py`). That flexure is 32 N/mm and 573 N/mm stiff (0.030 and 0.017 mm at
+  R.O., inside the published 0.004 in., which is an upper bound) and, with the modeled 5.7 g free
+  block, rings at 377 and 1590 Hz against the published 610 and 2000 Hz. The published numbers are
+  consistent with a thin-web binocular of this size to within a factor of 1.6 in frequency, but other
+  topologies would fit as well. In this form the GSO-10 would need a 0.034 mm web for 1 mV/V and would
+  ring at 89 Hz, not the published 260 Hz, so the lowest capacities are probably built differently.
 - Depths: the counterbore floor (0.120 in., scaled from the drawing's side view; Depth Anything V2 suggests
   0.095 +- 0.019 in., a weak prior), the set screw holes (0.150 in.) and how far the screws sit below the
   face (not resolved, modeled flush), the lock-up pin holes (0.40 in.), and the free block's gaps (0.010
@@ -174,16 +180,17 @@ from occluders (a load stem in i01, a load button in i45) and i01's shallow dept
 - **Overload stop:** the cell has none inside (safe overload 150 % of R.O.); the maker asks for a hard
   stop on the fixture. The instrument's fixtures should stop the load at no more than 150 % of R.O.
   (0.006 in. of travel at the datasheet's 0.004 in. per R.O., or less if the cell is stiffer).
-- **Stiffness:** the datasheet's 0.004 in. at R.O. gives 9.65 N/mm (GSO-100) and 96.5 N/mm (GSO-1K),
-  but the ringing frequencies suggest the real cells are stiffer; calibrate stiffness in place before
-  using it for machine-compliance correction.
+- **Stiffness:** the datasheet's 0.004 in. at R.O. gives 9.65 N/mm (GSO-100) and 96.5 N/mm (GSO-1K) as
+  a lower bound; a flexure sized for the published output gives 32 and 573 N/mm, and the ringing
+  frequencies agree with that. Calibrate stiffness in place before using it for machine-compliance
+  correction.
 - **Lock-up pins:** two 0.125 in. pins in the free block's end face lock it for handling; they must be
   out before loading (`lockup_pin_ym`, `lockup_pin_yp`, z 8.28 mm). Leave clearance to pull them in place.
 - **Cable:** the exit moved to the cable-end panel, low and toward -y (`cable_exit` at y -4.06, z 3.68
   mm, 2.5 mm cable), with no external strain relief; clamp the cable on the fixture near the cell.
 - **Envelope:** 34.29 x 22.86 x 16.00 mm body; the labels add 0.08 mm on each long face (own() is 23.01
-  mm wide) and the cable stub adds 25 mm at the cable end. Mechanical report volume 10.46 -> 10.79 cm3;
-  mass 29.0 g modeled.
+  mm wide) and the cable stub adds 25 mm at the cable end. Mechanical report volume 10.46 -> 9.51 cm3
+  (the sized flexure is a thin bar); mass 25.6 g modeled.
 - **BOM M02/M03:** link the per-model pages
   (https://www.transducertechniques.com/gso-100-compression-load-cell.aspx,
   https://www.transducertechniques.com/gso-1k-compression-load-cell.aspx); price 745.00 USD each

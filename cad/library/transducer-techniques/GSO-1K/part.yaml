@@ -18,7 +18,8 @@ dimensions: "identical to GSO-100 (drawing: 1.350 x 0.900 x 0.630 in.; fitted va
 capacity_specifics:
   rated_capacity: "1000 g (9.81 N)"
   natural_ringing_frequency_hz: 2000   # GSO-100: 610
-  deflection_at_rated_output: "0.004 in. (0.10 mm), so about 96.5 N/mm against 9.65 N/mm for the GSO-100"
+  deflection_at_rated_output: "0.004 in. (0.10 mm) published, an upper bound (96.5 N/mm or more; GSO-100 9.65 N/mm or more)"
+  flexure: "webs 0.0135 in. (0.343 mm) sized for 1 mV/V at 9.81 N (GSO-100: 0.0043 in.); 573 N/mm, 0.017 mm at R.O., rings at 1590 Hz with the modeled 5.7 g free block against the published 2000 Hz (../GSO-100/build.py flexure_sizing('GSO-1K'))"
   safe_overload: "150 % of R.O. (1500 g); no internal overload stop, the maker asks for a hard stop on the fixture"
   label: "capacity label reads 1000 GRAMS on the -y face"
 
@@ -26,8 +27,8 @@ datums: as ../GSO-100/part.yaml (build.py re-exports DATUMS, LOAD_NOSE_MAX_D_MM 
 joints:
   - "the same 6-32 bolt-down and 6-32 tapped load point as the GSO-100, so the at-line tip holder and mount take either cell"
 fidelity:
-  compared_to: "the maker's drawing and the GSO-100 reconstruction's ten calibrated photos (other capacities, same body)"
-  result: "envelope and hole positions exact to the drawing; photo fits within 1 % (see ../GSO-100/part.yaml); the flexure is inferred (low confidence) and its section differs by capacity, which the model does not show"
+  compared_to: "the maker's drawing and the GSO-100 reconstruction's twelve calibrated photos (other capacities, same body)"
+  result: "envelope and hole positions exact to the drawing; photo fits within 1 % (see ../GSO-100/part.yaml); the flexure's topology is inferred (low confidence); its webs are sized for this capacity (0.0135 in.), so the section differs from the GSO-100's"
 render: render.png, made by design/mechanical/cad/render_library.py
 
 vendor_cad:

@@ -9,11 +9,11 @@ What the photos show, and the old model got wrong: the GSO is not a slotted beam
 plate, around an internal element. At the load end the element's free end (the "inner block") sits in
 the housing's window with a small gap on all four sides and carries the 6-32 load point; a 1/4 in.
 U-notch through the top plate and one through the bottom plate give a stud or load stem access to it.
-So the load is taken on the inner block's faces, 0.080 in. inside the top and bottom faces, never on the
-housing. At the cable end the element's fixed block is clamped by the 6-32 bolt-down screw and two #4-40
+So the load is taken on the inner block's faces, 0.090 in. inside the top and bottom faces (the plate and
+a 0.010 in. gap), never on the housing. At the cable end the element's fixed block is clamped by the 6-32 bolt-down screw and two #4-40
 set screws in each of the top and bottom plates. The flexure between them is hidden by the side walls:
-it is modeled as a plausible parallelogram (binocular) flexure only so sections look right
-(confidence: inferred, not observed).
+it is modeled as a binocular bar (two holes joined by a slot) whose webs are sized per capacity from
+the published output, 1 mV/V at rated load (flexure_sizing()); the topology is inferred, not observed.
 
 Frame: x along the 1.350 in. length from the cable end, y across the 0.900 in. width (centered; +y is
 the "Transducer Techniques" label face, -y the capacity and serial label), z up the 0.630 in. height
@@ -48,6 +48,8 @@ GAP = 0.010                        # gap between the inner block and the housing
 END_RECESS = 0.010                 # inner block's end face and the fixed block's panel sit about 0.25 mm in, low
 X_FREE0 = 0.90                     # inner block starts here (hidden; inferred)
 X_FIXED1 = 0.45                    # fixed block ends here (hidden; inferred)
+FLEX_HOLE_D = 0.200                # binocular holes of the hidden flexure (inferred)
+FLEX_PITCH = 0.210                 # their center spacing, the parallelogram's link length (inferred)
 CABLE_D = 0.100                    # 4-conductor shielded cable: photos 2.5 to 2.7 mm
 CABLE_Y, CABLE_Z = -0.160, 0.145   # cable exit through a notch in the fixed block's panel (photos), toward -y, just above the bottom plate
 CABLE_STUB = 25.0                  # mm of cable drawn (the cable is 10 ft)
@@ -55,6 +57,14 @@ LABEL = dict(x0=0.03, x1=1.03, z0=0.145, z1=0.590, t=0.003)   # both long faces,
 EDGE = 0.008                       # edge break on the housing and bottom plate (anodized, photos)
 
 DIMENSIONS_IN = {k: v for k, v in dict(globals()).items() if k.isupper() and isinstance(v, float)}
+
+# flexure sizing inputs (not inches): S1 gives 1 mV/V nominal from a bonded-foil full bridge; four active
+# gauges with gauge factor 2.0 then see 500 microstrain at rated load. Alloy assumed 2024-T351.
+E_AL_PA = 73.1e9
+GAUGE_FACTOR, RO_MV_PER_V = 2.0, 1.0
+CAPACITY_G = {"GSO-10": 10, "GSO-25": 25, "GSO-30": 30, "GSO-50": 50, "GSO-100": 100, "GSO-150": 150,
+              "GSO-250": 250, "GSO-500": 500, "GSO-1K": 1000}
+RINGING_HZ = {"GSO-100": 610, "GSO-1K": 2000}   # S1, for the check in flexure_sizing()
 
 
 def _box(x0, x1, y0, y1, z0, z1):
@@ -88,6 +98,29 @@ def _hex_socket(x, y, z_face, down, across=SET_HEX, depth=0.045):
     return w.translate((x * IN, y * IN, z * IN))
 
 
+def flexure_sizing(capacity: str = "GSO-100", moving_mass_g: float | None = None) -> dict:
+    """Web thickness of the binocular flexure for a capacity, and what it implies (SI inside, inches out).
+
+    Parallelogram bending: each of the four webs carries M = F a / 4 (a = FLEX_PITCH), so the gauge strain
+    is eps = 1.5 F a / (E b t^2), with b the element's width. Solving for t at 500 microstrain gives the web.
+    Stiffness from circular-notch hinges (Paros and Weisbord, k_theta = 2 E b t^2.5 / (9 pi R^0.5)),
+    k = 4 k_theta / a^2; with a moving mass, the ringing frequency to compare with the maker's."""
+    import math
+    F = CAPACITY_G[capacity] * 9.80665e-3
+    eps = RO_MV_PER_V * 1e-3 / GAUGE_FACTOR
+    b = 2 * (W / 2 - T - GAP) * IN / 1000
+    a = FLEX_PITCH * IN / 1000
+    R = FLEX_HOLE_D / 2 * IN / 1000
+    t = math.sqrt(1.5 * F * a / (E_AL_PA * b * eps))
+    k = 4 * (2 * E_AL_PA * b * t ** 2.5 / (9 * math.pi * math.sqrt(R))) / a ** 2
+    out = dict(web_in=t * 1000 / IN, bar_height_in=FLEX_HOLE_D + 2 * t * 1000 / IN, strain_at_ro=eps,
+               k_n_per_mm=k / 1000, deflection_at_ro_mm=F / k * 1000)
+    if moving_mass_g:
+        out["ringing_hz"] = math.sqrt(k / (moving_mass_g / 1000)) / (2 * math.pi)
+        out["ringing_hz_published"] = RINGING_HZ.get(capacity)
+    return out
+
+
 def parts(capacity: str = "GSO-100") -> dict[str, cq.Workplane]:
     """The cell as named solids (housing, bottom plate, element, set screws, labels, cable)."""
     e = EDGE * IN
@@ -102,12 +135,14 @@ def parts(capacity: str = "GSO-100") -> dict[str, cq.Workplane]:
     # element: fixed block (cable end), flexure (hidden, inferred), inner block (free end, load end)
     yi, zi0, zi1 = W / 2 - T, T, H - T
     fixed = _box(END_RECESS, X_FIXED1, -yi, yi, zi0, zi1)
-    flex = _box(X_FIXED1, X_FREE0, -yi + GAP, yi - GAP, zi0 + GAP, zi1 - GAP)
-    hb = 0.20                                             # binocular holes and the slot between them (inferred)
+    # binocular bar: two holes joined by a slot, webs sized for 1 mV/V at this capacity's rated load
     zc = (zi0 + zi1) / 2
-    for xc in (X_FIXED1 + 0.12, X_FREE0 - 0.12):
-        flex = flex.cut(_cyl_y(hb, -yi - 0.1, yi + 0.1, xc, zc))
-    flex = flex.cut(_box(X_FIXED1 + 0.12, X_FREE0 - 0.12, -yi - 0.1, yi + 0.1, zc - 0.03, zc + 0.03))
+    hf = flexure_sizing(capacity)["bar_height_in"]
+    flex = _box(X_FIXED1, X_FREE0, -yi + GAP, yi - GAP, zc - hf / 2, zc + hf / 2)
+    xm = (X_FIXED1 + X_FREE0) / 2
+    for xc in (xm - FLEX_PITCH / 2, xm + FLEX_PITCH / 2):
+        flex = flex.cut(_cyl_y(FLEX_HOLE_D, -yi - 0.1, yi + 0.1, xc, zc))
+    flex = flex.cut(_box(xm - FLEX_PITCH / 2, xm + FLEX_PITCH / 2, -yi - 0.1, yi + 0.1, zc - 0.03, zc + 0.03))
     free = _box(X_FREE0, L - END_RECESS, -yi + GAP, yi - GAP, zi0 + GAP, zi1 - GAP)
     element = fixed.union(flex).union(free)
     # pin holes for the lock-up pins (handling and setup), in the inner block's end face
