@@ -148,8 +148,7 @@
    "tube cutter, deburring tool, 1/4 in. hand tube bender (Swagelok MS-HTB-4, G74)",
    "gap inspection gauge for 1/4 in. Swagelok fittings (MS-IG-468, G75)",
    "torque-limited hex drivers for T-slot fasteners",
-   "4 mm and 9/64 in. hex keys (M5 and 8-32 socket heads on the gas panel and deck)",
-   "9/16 in. stubby combination wrench (three nuts in the Ar column, where the furnace limits a standard wrench's swing)"
+   "4 mm and 9/64 in. hex keys (M5 and 8-32 socket heads on the gas panel and deck)"
   ],
   "consumables": [
    "nitrile gloves, lint-free wipes, isopropanol",
@@ -2028,7 +2027,8 @@
      "d": 17,
      "length": 100
     }
-   ]
+   ],
+   "checks": []
   },
   {
    "n": 11,
@@ -2678,7 +2678,7 @@
     "Which gas goes to which MFC: trace each line from cylinder to MFC before opening any valve",
     "Gap-gauge every Swagelok nut (MS-IG-468): the gauge must not enter the gap",
     "Every tube end is bottomed in its fitting before the nut is tightened (mark the tube 15.2 mm from the end)",
-    "Wrench room: every tube nut has a clear 60 deg swing for a 9/16 in. combination wrench, except three in the Ar column (TP's lower nut and the Ar MFC's inlet and outlet nuts), where the furnace's back corner 140 mm in front of them leaves room only for a stubby 9/16 in. wrench (groups/gas.py --wrench)"
+    "Wrench room: every tube nut (80) has a clear 60 deg swing for a 9/16 in. combination wrench (groups/gas.py --wrench); the real MTI furnace stands 67 mm further toward +X than its stand-in, so no nut needs the stubby wrench any more"
    ],
    "notes": [
     "Swagelok 1/4 in. tube fittings: 1-1/4 turns past finger-tight, holding the body with a second wrench (9/16 in. nuts, 1/2 in. or 9/16 in. body hexes).",
@@ -2763,7 +2763,8 @@
      "qty": 1
     }
    ],
-   "render": "img/step19.png"
+   "render": "img/step19.png",
+   "checks": []
   }
  ]
 }

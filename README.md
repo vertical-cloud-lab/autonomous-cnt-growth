@@ -32,9 +32,9 @@ render per subsystem, cost, the schedule against BYU's Kuali and NSF's dates, th
 fit, and every open question for Rob and Brian.
 
 - Animated assembly, rendered from the CAD: [YouTube (unlisted)](https://www.youtube.com/watch?v=hOU6FQiWI-M) or [`design/integrated/out/assembly.mp4`](design/integrated/out/assembly.mp4)
-- Baseline parts $214,417 to $354,794 ([`bom/cost.md`](bom/cost.md)); the science-case MRI request is
-  about $0.70M to $1.06M with placeholder personnel rates
-- Interfaces between the subsystems, 13 still open: [`docs/interfaces.md`](docs/interfaces.md)
+- Baseline parts $246,472 to $367,625 ([`bom/cost.md`](bom/cost.md), 2026-12-10); the science-case MRI
+  request is about $0.74M to $1.07M with placeholder personnel rates
+- Interfaces between the subsystems, 13 still open (8 checked by script, 5 noted): [`docs/interfaces.md`](docs/interfaces.md)
 - Every check: `python .claude/skills/autonomous-prototyping/scripts/check_all.py`
 
 ## Layout

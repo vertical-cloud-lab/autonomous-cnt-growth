@@ -1,7 +1,7 @@
 # Growth module: architecture, CAD and BOM
 
 For [issue 19](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/19), task 3 of the
-issue 9 kickoff. Drafted by Claude (agent) on 2026-12-09. **Status: concept, round 2.** Nothing here has
+issue 9 kickoff. Drafted by Claude (agent) on 2026-12-09. **Status: concept, round 3 (integration pass, 2026-12-10).** Nothing here has
 been accepted by Rob or Sterling: every science question is `proposed`, every limit marked
 `agent-proposed` waits for a person, and no part has been quoted or ordered.
 
@@ -9,6 +9,7 @@ been accepted by Rob or Sterling: every science question is `proposed`, every li
 |---|---|---|---|
 | 1 | 2026-12-09 | Parametric model from agent-proposed envelopes. Fixed in the round: cell stands overlapped the bottom flanges; robot fork tines hit a 50 mm heater, which led to a 1 in. button heater and an overhanging carrier | 12 of 12 pass |
 | 2 | 2026-12-09 | Vendor dimensions read from Lesker, MTI, Alicat and Agilent pages: cross center-to-face 104.6 mm (not 76.2), 2.5 in. gate valve with a CF-to-ISO63 nipple (Lesker has no CF pneumatic gate valve), 130 mm KF40 tee, MTI furnace and 25 mm tube (the Mini-Mite is discontinued), IDP-3 pump; deck lengthened 70 mm | 12 of 12 pass ([report](cad/out/report.md)) |
+| 3 | 2026-12-10 | Fidelity runs and their integration (PR 38): the cell, exhaust, gas panel, bench and controls built from library parts; at integration the MTI OTF-1200X-S reconstruction (tube axis 282.8 mm above its feet, 26 mm liner channel) and its 25 mm tube, and the HeatWave 102746-01 stage on the Accu-Glass 100800 flange with the CF joint drawn, replace the stand-ins. The deck comes down 40 mm to z = -300 (legs 710 mm; floor, shelf and cell height unchanged) and the furnace stands on a flat 12.7 mm platform with 4.5 mm shims (DEC-324, agent-proposed); the controls enclosure drops 20 mm (DEC-325); the gas panel plate reaches z = 280 and the interim extension is gone | 19 of 19 model checks; assembly replay 0 failures; 80 of 80 tube nuts take a standard wrench ([report](cad/out/report.md)) |
 
 ![Growth module overview](cad/img/overview.png)
 
@@ -43,8 +44,10 @@ been accepted by Rob or Sterling: every science question is `proposed`, every li
   hardware, pump, heater and instruments are catalog parts; only the deck, stands, carrier and gas
   panel plate are made. No commercial CVD core checked offers separate preheat and substrate set
   points, a side view and top access at growth temperature, and a robot load port (section 3).
-- **Cost:** $37.7k to $56.0k for 70 BOM lines on 8 vendors ([`bom-summary.md`](bom-summary.md)); 30 lines
-  have prices read from vendor pages today, 39 are estimates, and the heater is a placeholder until quoted.
+- **Cost:** $53.0k to $68.4k for 141 BOM lines with qty > 0 on 13 vendors ([`bom-summary.md`](bom-summary.md),
+  2026-12-10, integration pass); the heater (HeatWave 102746-01) and its thermocouple, connectors and beads
+  are placeholders until quoted, and the stage flange (Accu-Glass 100800) needs a quote for its three
+  added holes.
 
 ## 2. Why this instrument (Rob's question)
 

@@ -43,6 +43,8 @@ VENDOR_RULES = {
     "thorlabs.com": lambda u, pn: "partnumber=" in u.query.lower(),
     "swagelok.com": lambda u, pn: "/p/" in u.path,
     "automationdirect.com": lambda u, pn: "/pn/" in u.path.lower(),
+    # Thermo Fisher's single-product pages live under /order/catalog/product/<catalog number>
+    "thermofisher.com": lambda u, pn: bool(pn) and u.path.rstrip("/").lower().endswith("/order/catalog/product/" + pn.lower()),
 }
 
 
@@ -77,8 +79,9 @@ def check_link(row, where, errors, warnings):
     low = link.lower()
     hint = next((h for h in FAMILY_HINTS if h in low), None)
     rule = next((r for d, r in VENDOR_RULES.items() if host.endswith(d)), None)
-    if rule is not None and not rule(u, pn):
-        errors.append(f"{where}: {host} link is not a single-part page for {pn or '(no vendor_pn)'}: {link}")
+    if rule is not None:     # a vendor rule knows that vendor's single-part URLs better than the generic hints
+        if not rule(u, pn):
+            errors.append(f"{where}: {host} link is not a single-part page for {pn or '(no vendor_pn)'}: {link}")
     elif hint and (pn or mpn):
         errors.append(f"{where}: link looks like a family, search or configurator page ({hint!r}): {link}")
     elif (pn or mpn) and rule is None and norm(pn) not in norm(link) and norm(mpn) not in norm(link):

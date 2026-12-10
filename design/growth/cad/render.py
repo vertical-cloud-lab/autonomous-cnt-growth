@@ -47,7 +47,8 @@ LABELS = {
     "pressure_gauge": "pressure gauge",
     "pump": "dry pump",
     "controls_box": "controls",
-    "gas_lines": "run/vent manifold",
+    "gas_valves_deck": "run/vent valves",
+    "gas_manual_valves": "lockable manual valves",
 }
 
 
@@ -110,7 +111,8 @@ def overview(parts, meshes, out: Path, tagline: str):
     img = pl.screenshot(return_img=True)
     pl.close()
     imageio.imwrite(out / "overview.png", caption(img, ["Growth module, concept model: render, not a photo. Bought parts are "
-                                                         "envelopes until vendor drawings replace them.", tagline]))
+                                                         "reconstructions from the makers' drawings, STEP files and photos "
+                                                         "(cad/library).", tagline]))
 
 
 def cutaway(parts, meshes, out: Path, tagline: str, name="cutaway.png", size=(1920, 1080), extra=None):
@@ -244,7 +246,10 @@ def main() -> int:
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     p = M.Params()
-    tag = f"Model at commit {commit()} (all 12 model checks pass; see cad/out/report.md)."
+    rep = (HERE / "out" / "report.md").read_text() if (HERE / "out" / "report.md").exists() else ""
+    n_pass, n_fail = rep.count("| pass |"), rep.count("| FAIL |")    # from the model's last run (cad/out/report.md)
+    tag = (f"Model at commit {commit()} ({n_pass} of {n_pass + n_fail} model checks pass; see cad/out/report.md)."
+           if rep else f"Model at commit {commit()} (see cad/out/report.md).")
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         if a.only in ("stills", "all"):

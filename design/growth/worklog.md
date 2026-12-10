@@ -2,6 +2,33 @@
 
 Newest at the top. Records work and working decisions; approvals go in `decisions.csv` (none yet).
 
+## 2026-12-10: Claude (integration pass, [Actions run 48481344973](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48481344973))
+
+- **Asked for:** Sterling's "Fidelity integration pass" on PR 38: swap the real furnace, tube and stage
+  into the growth model, apply the hand-offs, re-run every check, re-render.
+- **Changed:** `cad/model.py` builds the MTI OTF-1200X-S from `cad/library/mti/OTF-1200X-S` (base, chamber,
+  lid), the 25 mm tube from `mti/TQ25D1000`, and the HeatWave stage from `heatwave-labs/102746/stage.py`
+  (`source="drawing"`, 21 parts) with the cell's CF joint drawn (`stage_joint`). `groups/frame.py`: deck
+  at z = -300 and 710 mm legs, a flat 12.7 mm furnace platform sized to the feet (fits the G71 offcut),
+  four M6 screws into tapped deck holes, 4.5 mm shims; exhaust hole at the bellows' x; panel top at
+  z = 280. `groups/controls.py`: enclosure center z = -620. `groups/gas.py`: the interim extension is
+  gone. BOM: G11a to G11c and G12a to G12o for the stage (Accu-Glass and Thermo part numbers from the
+  heater task), G12 is the 100800, G61 and G61a are the platform and shims, G61b, G61c and G95 are
+  dropped. `build/steps.json`: steps 6 and 8 rewritten; the stage and the furnace are offered up as
+  sub-assemblies (`as_unit`, new in `check_assembly.py`), V9's slide is checked over its last 100 mm.
+- **Found and fixed:** the real furnace's axis is 282.8 mm above its feet, more than the 260 mm from
+  the old deck to the cell axis, so the deck came down (DEC-324). The first run then failed on: the
+  furnace feet copied into the frame compound (a variable name reused in `frame.py`), the controls
+  hanger rail 6 mm into the lowered top ring's corner brackets (enclosure lowered 20 mm), and the
+  Accu-Glass flange's knife edge in the uncrushed gasket (90 mm3; allowed up to 150 mm3 as the seal).
+  The replay's first run failed nine sweeps: stage parts swept one by one through each other, the
+  furnace's chamber through its base, and V9's 400 mm slide through the new platform.
+- **Result:** 19 of 19 model checks pass, the replay has 0 failures, all 80 tube nuts take a standard
+  9/16 in. wrench (the stubby wrench of DEC-318 is no longer needed: DEC-326), BOM check passes.
+- **Open:** the inlet cap (G15) is still a stand-in; the in-situ camera's shelf and its deck taps
+  (IF-20); the KLA loading, furnace lid sweep and top port items (IF-18, IF-19, IF-07); every
+  agent-proposed number and decision waits for Sterling or Rob.
+
 ## 2026-12-09: Claude (agent run, [Actions run 48254340006](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48254340006))
 
 - **Asked for:** [issue 19](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/19),

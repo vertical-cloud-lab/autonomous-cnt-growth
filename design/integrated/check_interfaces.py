@@ -180,7 +180,7 @@ def main() -> int:
 
     # IF-10 interlock inputs: safety matrix vs control I/O list
     matrix = (ROOT / "design/safety/interlocks.md").read_text()
-    inputs = sorted(set(re.findall(r"^\| `([a-z_]+)` \|", matrix, re.M)))
+    inputs = sorted(set(re.findall(r"^\| `([a-z0-9_]+)` \|", matrix, re.M)))   # digits too (o2_room_ok)
     io = {r["signal"].strip() for r in bom_rows("control/io-list.csv")}
     missing = [s for s in inputs if s not in io]
     add("IF-10", "every safety-matrix input is in the control I/O list", not missing,

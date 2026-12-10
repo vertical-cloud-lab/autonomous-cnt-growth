@@ -38,18 +38,18 @@
  {
   "id": "IF-05",
   "check": "telecentric lens working distance reaches the forest through the growth viewport",
-  "ok": false,
-  "value": "lens front 123.0 mm from the forest; needs 144.9 (flange face 117.9 + filters 12 + standoff 15)",
-  "limit": ">= 144.9 mm",
+  "ok": true,
+  "value": "lens front 176.0 mm from the forest; needs 145.8 (flange face 117.9 + filters 12.84 + standoff 15)",
+  "limit": ">= 145.8 mm",
   "source": "in-situ Params (lens_wd, filters, indices, min_standoff); growth build()",
-  "status": "open"
+  "status": "pass"
  },
  {
   "id": "IF-06",
   "check": "camera field (forest 0 to 6 mm) inside the growth viewport's clear aperture",
   "ok": true,
-  "value": "camera axis at z = -6.1 mm; field reaches 16.4 mm of a 31.6 mm aperture radius; 9.2 mm of forest in view",
-  "limit": "<= 31.6 mm and >= 6 mm",
+  "value": "camera axis at z = -6.1 mm; field reaches 18.6 mm of a 35.5 mm aperture radius; 9.2 mm of forest in view",
+  "limit": "<= 35.5 mm and >= 6 mm",
   "source": "in-situ Params (fov_z, bottom_margin, lens_na, h_req); growth build() (substrate, viewport)",
   "status": "pass"
  },
@@ -57,7 +57,7 @@
   "id": "IF-07",
   "check": "tools that need the vertical port above the substrate vs ports",
   "ok": false,
-  "value": "1 top port; claimed by in-situ C20 (option), in-situ C22 (option), mechanical in-situ probe (15 lines, baseline)",
+  "value": "1 top port; claimed by in-situ C20 (option), in-situ C22 (option), mechanical in-situ probe (22 lines, baseline)",
   "limit": "<= 1 claimant",
   "source": "growth build() (top_blank); design/in-situ/bom.csv C20, C22; design/mechanical/bom.csv",
   "status": "open"
@@ -83,11 +83,11 @@
  {
   "id": "IF-10",
   "check": "every safety-matrix input is in the control I/O list",
-  "ok": false,
-  "value": "13 inputs; missing from control/io-list.csv: cooling_ok, doors_closed, laser_cover_ok, purge_supply_ok, robot_clear, supply_ok",
+  "ok": true,
+  "value": "14 inputs; missing from control/io-list.csv: none",
   "limit": "none missing",
   "source": "design/safety/interlocks.md; control/io-list.csv",
-  "status": "open"
+  "status": "pass"
  },
  {
   "id": "IF-11",
@@ -110,17 +110,17 @@
  {
   "id": "IF-12",
   "check": "the purge calculation's gas volume covers the growth module's",
-  "ok": false,
-  "value": "safety calc 2.38 L (47 mm ID x 1.2 m tube + 0.3 L lines); growth module about 2.92 L with the same lines (cross 1.48, preheat tube 0.25, gate 0.60, exhaust 0.20, top nipple 0.10)",
+  "ok": true,
+  "value": "safety calc 4.31 L (60.2 mm ID x 1.41 m tube + 0.3 L lines); growth module about 2.95 L with the same lines (cross 1.48, preheat tube 0.25, gate 0.60, exhaust 0.20, top nipple 0.12)",
   "limit": ">= growth volume",
   "source": "design/safety/safety_calcs.py BASE (tube_id_mm, tube_len_m, line_dead_volume_l); growth Params (hand estimate)",
-  "status": "open"
+  "status": "pass"
  },
  {
   "id": "IF-17",
   "check": "the at-line seat is open above for the robot's top-down place",
   "ok": false,
-  "value": "parts within 54 x 70 mm over the seat, up to 100 mm: atline_arm, atline_carriage, atline_flag, atline_laser_sensor, atline_load_cell_1n, atline_piezo, atline_punch, atline_tip_holder",
+  "value": "parts within 54 x 70 mm over the seat, up to 100 mm: atline_cell_bracket, atline_flag, atline_laser_sensor, atline_load_cell_1n, atline_piezo, atline_punch, atline_tip_holder, laser_bracket, screw_cell_atline, screw_piezo_tip",
   "limit": "none",
   "source": "mechanical build('transfer'); robotics P (carrier) and stations() vias; design/integrated/out/motion_check.md",
   "status": "open"
