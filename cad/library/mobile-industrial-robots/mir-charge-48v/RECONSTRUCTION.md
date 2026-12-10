@@ -78,3 +78,5 @@ Sources, confidence, the docking calibrations and the datums are in [`part.yaml`
 - The docked robot's distance from the wall: ±50 mm.
 
 Render: [`render.png`](render.png); turntable: [`turntable.gif`](turntable.gif).
+Clip (unlisted, with the MiR250 and the ER-FLEX module): https://www.youtube.com/watch?v=A6H0J-ENZhU. The first cut,
+https://www.youtube.com/watch?v=v2lVWOY2Ejg, shows the charger before the silhouette check (IDEC's envelope).

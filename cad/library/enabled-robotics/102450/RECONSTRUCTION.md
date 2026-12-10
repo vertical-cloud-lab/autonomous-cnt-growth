@@ -48,4 +48,5 @@ are in [`../../mobile-industrial-robots/recon/`](../../mobile-industrial-robots/
 - **Smaller features:** the pendant position, the light band's height, and the details on the tower's faces.
 
 Render: [`render.png`](render.png); turntable: [`turntable.gif`](turntable.gif). Clip (unlisted, with the
-MiR250 and the charger): https://www.youtube.com/watch?v=v2lVWOY2Ejg.
+MiR250 and the charger): https://www.youtube.com/watch?v=A6H0J-ENZhU (replaces the first cut,
+https://www.youtube.com/watch?v=v2lVWOY2Ejg, which shows the charger before its silhouette check).

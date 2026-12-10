@@ -52,7 +52,7 @@ features:   # value, source, confidence
   ports: {value: "round ports in the slot: front and rear at y +/-104, z 196; sides at x +/-190, z 192; diameter 12", source: "UG front and side views (purpose not stated)", confidence: medium}
   control_panel: {value: "70 x 50 plate with 3 buttons on the rear-left 45 deg face, z 217 to 267", source: "UG side view and Fig 2.6 items 9, 10", confidence: medium}
   foot_guards: {value: "4, trapezoids at |y| 248 to 268, from |x| 318..392 at z 125 to 322..372 at z 40", source: "UG front and side views (+/- 5 mm)", confidence: low}
-  charging_pads: {value: "4 strips 80 x 14 under the nose at x 250 to 330, y -60, -20, 20, 60", source: "guess placed over the charger's contacts when docked", confidence: low}
+  charging_pads: {value: "4 strips 60 x 14 under the front half at x 195 to 255, y -58, -20, 20, 58", source: "guess placed over all four of the charger's contacts when docked (robot x 190 to 261 over the short strips; ../mir-charge-48v)", confidence: low}
   drive_wheels: {value: "diameter 200 x 38 at y +/-201.5, 4.485 forward of the footprint center", source: "DFKI mir_act_wheel_*", confidence: medium}
   casters: {value: "diameter 125 x 32; swivel axes x +303.7 / -296.0, y +/-188, trail 38.2", source: "DFKI; UG side view wheel centers +260 / -337 (DFKI +265.5 / -334.2)", confidence: medium}
   mass: {value: 94, unit: kg, source: "SPEC (DFKI mir_base_mass 97)", confidence: high}

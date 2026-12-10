@@ -52,4 +52,5 @@ stay in `/tmp` and are cited in [`../recon/SOURCES.md`](../recon/SOURCES.md).
 - The robot's own center of mass, taken as (0, 0, 150) in the tip-over check.
 
 Render: [`render.png`](render.png); turntable: [`turntable.gif`](turntable.gif). Clip (unlisted, with the
-charger and the ER-FLEX module): https://www.youtube.com/watch?v=v2lVWOY2Ejg.
+charger and the ER-FLEX module): https://www.youtube.com/watch?v=A6H0J-ENZhU (replaces the first cut,
+https://www.youtube.com/watch?v=v2lVWOY2Ejg, which shows the charger before its silhouette check).

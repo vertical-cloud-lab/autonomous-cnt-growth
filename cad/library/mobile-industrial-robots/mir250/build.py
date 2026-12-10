@@ -135,7 +135,8 @@ F = dict(
     scanner=dict(x=315.0, y=205.0, z=191.4, w=106.6, d=117.5, h=80.0, head_d=86.0),  # DFKI xacro + SICK datasheet
     panel=dict(w=70.0, h=50.0, z=242.0),  # control panel on the rear-left 45 deg face (UG side view z 217 to 267)
     foot_guard=dict(y_in=248.0, y_out=268.0),  # caster foot guards (UG front and side views, +/-5 mm)
-    charge_pads=dict(x0=250.0, x1=330.0, ys=(-60.0, -20.0, 20.0, 60.0), w=14.0),  # under the nose: guessed
+    charge_pads=dict(x0=195.0, x1=255.0, ys=(-58.0, -20.0, 20.0, 58.0), w=14.0),  # guessed: over all four charger
+    # contacts when docked (robot x 190 to 261 over the short strips, 190 to 350 over the long; ../mir-charge-48v)
 )
 
 
