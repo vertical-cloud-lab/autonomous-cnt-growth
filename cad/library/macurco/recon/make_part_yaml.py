@@ -99,6 +99,10 @@ for k, (w, h, cx, cy) in M.TEXT.items():
          "half-contrast boxes on the orthophoto (+/-0.2)", "high (box), medium (font: DejaVu Sans stands in)", None)
 feat("DO NOT PAINT (embossed)", f"{M.TEXT_DNP['w']} x {M.TEXT_DNP['h']} at ({M.TEXT_DNP['x']:.2f}, {M.TEXT_DNP['y']:.2f}), raised {M.TEXT_DNP['emboss']}",
      "orthophoto text rows and columns; photo-1 with its fitted camera (6.6 below the window). Corrected from y -20.3 after the photo side-by-side", "high (position), medium (font, emboss height)", "text_do_not_paint")
+feat("printed rating text, left side wall (GD-6 only)",
+     f"{len(M.SIDE_PRINT)} lines and marks, y {min(r[2] - r[4] / 2 for r in M.SIDE_PRINT):.1f} to {max(r[2] + r[4] / 2 for r in M.SIDE_PRINT):.1f}, z {min(r[3] - r[5] / 2 for r in M.SIDE_PRINT):.1f} to {max(r[3] + r[5] / 2 for r in M.SIDE_PRINT):.1f}; ETL ring dia {M.SIDE_PRINT_ETL['d']}",
+     "photo-7 read at 4x (text); each line's box back-projected through photo-7's fitted camera onto the tapered wall (recon/val_photo_side_print.py, validation/side_print.json)",
+     "high (text, line boxes +/-0.4); medium (font); one blurred French line left out; the OX-6's side print (photo-8) too faint, not drawn", "side_print")
 feat("cover screw (one Phillips)", f"head dia {M.SCREW['d']} at ({M.SCREW['x']:.2f}, {M.SCREW['y']:.2f}), counterbore {M.SCREW['cb']} x {M.SCREW['depth']}",
      "Hough circle r 3.83 in the bench views; gd6-manual-2015 p. 12 and 17 ('the single screw in the middle of the front cover')",
      "high (position), medium (head), low (length)", "cover_screw")

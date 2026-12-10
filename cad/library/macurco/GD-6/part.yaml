@@ -71,6 +71,8 @@ sources:
   - Dimensions 4 1/2 x 4 x 2 1/8 in.; Color White or Dark Gray; 'The device mounts on a 4" square (or 4x4) electrical box';
     'Use 12 to 22 AWG wire'
   - 'Figure 1 ''Low Voltage Detector (6 Series) Rear View and Connectors'': same two plugs and keyhole'
+  - '''ETL LISTED to UL 61010-1, Certified to CSA C22.2#61010-1'' and ''ETL LISTED to UL 2075, ULC S588 - Models: CM-6, CM-12,
+    GD-6 only'' (p. 1)'
   confidence: high
 - id: macurco-commercial-series-2023
   kind: document
@@ -118,9 +120,12 @@ sources:
   confidence: medium (474 x 338 px, near orthographic, perspective +/-1.5 mm off the reference plane)
 - id: photo-7
   kind: photo (Macurco product page)
-  what: GD-6 right side with rating label
+  what: GD-6 left side (as seen from the room; fitted camera az -88 deg) with the printed rating text
   url: https://macurco.com/wp-content/uploads/2018/07/GD-6-Side-View-UL-Listing-1.jpg
-  gives: depth split housing vs raised plate, side slot heights, label area
+  gives: 'depth split housing vs raised plate, side slot heights; printed text, legible at 4x: ''MACURCO GD-6 / DETECTOR,
+    CONTROLLER AND TRANSDUCER. / FOR COMBUSTIBLE GAS DETECTION ONLY. / NOT SUITABLE FOR HAZARDOUS LOCATIONS. / RATED FOR 12
+    TO 48 VDC (3.0 W MAX.). / 12 TO 24 VAC (47 TO 63 HZ, 5VA MAX.). USE CLASS 2 POWER SUPPLY ONLY.'', a CE mark, and ''ETL
+    LISTED / Conforms to Std. UL 2075 and ULC S588 / Methane (NG) Only'' beside the ETL mark (Intertek 4006280)'
   confidence: medium (474 x 338 px, near orthographic, perspective +/-1.5 mm off the reference plane)
 - id: photo-8
   kind: photo (Macurco product page)
@@ -328,6 +333,13 @@ reconstruction:
     after the photo side-by-side
   confidence: high (position), medium (font, emboss height)
   model_part: text_do_not_paint
+- feature: printed rating text, left side wall (GD-6 only)
+  value_mm: 14 lines and marks, y -47.9 to 49.7, z 20.7 to 40.0; ETL ring dia 10.1
+  source: photo-7 read at 4x (text); each line's box back-projected through photo-7's fitted camera onto the tapered wall
+    (recon/val_photo_side_print.py, validation/side_print.json)
+  confidence: high (text, line boxes +/-0.4); medium (font); one blurred French line left out; the OX-6's side print (photo-8)
+    too faint, not drawn
+  model_part: side_print
 - feature: cover screw (one Phillips)
   value_mm: head dia 7.7 at (-0.40, 0.95), counterbore 8.6 x 2.2
   source: Hough circle r 3.83 in the bench views; gd6-manual-2015 p. 12 and 17 ('the single screw in the middle of the front

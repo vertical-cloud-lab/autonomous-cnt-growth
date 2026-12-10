@@ -20,7 +20,8 @@ GD-6, so [`build.py`](build.py) loads [`../GD-6/build.py`](../GD-6/build.py) wit
 - **Model:** 77.4 x 109.7 mm front face tapering to 82.0 x 114.3 mm at the back, on a 104 mm square 4S raised
   cover with a 5/8 in. raise; 53.975 mm total depth (published).
 - **Guessed for the OX-6 only:** the electrochemical O2 sensor and its holder are drawn as the GD-6's; no OX-6
-  was seen with the cover off.
+  was seen with the cover off. The OX-6's printed side text is too faint in its side photo to transcribe, so unlike
+  the GD-6 the model has none.
 - **Hand-off:** the manual mounts the OX-6 "at breathing level, about 5 feet (1.5 meters) above the floor" and
   gives about 900 sq. ft. of coverage per unit (p. 7); the safety model's 1450 mm agrees. Keep the grille and slots
   unobstructed and leave about 40 mm in front for pulling the cover.

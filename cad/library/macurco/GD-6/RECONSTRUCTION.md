@@ -24,6 +24,10 @@ The earlier model was a 101.6 x 114.3 x 54.0 box with a TEST button on the front
   through the raised cover's 49 x 88.7 mm opening from the box. The raised cover's collar (59.2 x 102.1 mm where it
   leaves the flange) and opening come from Macurco's rear photo with a fitted camera; the first pass had them 3-7 mm
   off (55.5 x 101 and 52 x 95).
+- The GD-6's left side carries printed rating text (model, ratings, CE, "ETL LISTED ... UL 2075 and ULC S588 ...
+  Methane (NG) Only", the ETL mark, Intertek 4006280). It is transcribed from Macurco's side photo and each line
+  is placed by back-projecting its box through that photo's fitted camera onto the drafted wall (± 0.4 mm). One
+  blurred French line is left out, and the OX-6's print is too faint in its photo to draw.
 
 ## Method
 
@@ -40,8 +44,8 @@ The earlier model was a 101.6 x 114.3 x 54.0 box with a TEST button on the front
    plugs; depth split), the 6-series manuals' rear-view figure, and the cover-off frames of Macurco's own videos
    ([`Ny-sYd2jNUs`](https://www.youtube.com/watch?v=Ny-sYd2jNUs) t 110-186 s,
    [`BPpNrOWH9Cc`](https://www.youtube.com/watch?v=BPpNrOWH9Cc) t 75-220 s).
-6. **Parametric model** in CadQuery: 31 named parts plus the optional 4S box, no pairwise interference (exact
-   booleans, box included).
+6. **Parametric model** in CadQuery: 32 named parts (31 for the OX-6) plus the optional 4S box, no pairwise
+   interference (exact booleans, box included, both variants).
 7. **Validation:** the model projected through each registered camera against SAM 2.1 masks: IoU, contour
    distance, per-edge offsets in front-plane millimeters, and keypoint reprojection (window corners, cover screw).
    Nine of Macurco's product photos add the views the bench video lacks (rear, sides, three-quarter): with the shape
@@ -112,7 +116,7 @@ wall looks about twice as deep, relative to the front, as in every other photo a
   and side-slot positions (keypoints 0.52-0.73 mm RMS); the published height and depth; the plate's size and raise;
   the device-screw spacing and terminal pitch (standards).
 - **Within 2 %:** the back width (taper), the plate opening and collar, corner slots, keyhole and plug footprints
-  (rear photo with a fitted camera, ± 0.6-1.5 mm).
+  (rear photo with a fitted camera, ± 0.6-1.5 mm); the GD-6's side print (± 0.4 mm per line; the font is a stand-in).
 - **Guessed:** wall, base and flange thicknesses, plug height, everything inside the cover except positions
   (± 3 mm, from TX-6 and CM-6 videos), and the GD-6 sensor's shape.
 - **Bench residual, explained:** in the bench video the bottom wall's projected outline sits 1.3-1.75 mm below the
@@ -158,6 +162,13 @@ wall looks about twice as deep, relative to the front, as in every other photo a
   them, add four next to SF13 and SF16 (three GD-6, one OX-6). The detector's plate is the box cover, so no
   separate cover is needed.
 - Decision log: the plate is drawn at its measured 104.0 mm, not the size line's nominal 4 in. (+2.36 %).
+- **Listing scope (for REQ-906, DEC-973 and the BYU EHS review):** the rating text printed on the GD-6's left side
+  in Macurco's side photo reads "ETL LISTED / Conforms to Std. UL 2075 and ULC S588 / Methane (NG) Only". The GD-6
+  manual's features list only "ETL Listed to UL 61010-1 and CAN/CSA C22.2 No 61010-1" (electrical safety; PDF p. 6)
+  beside "Selectable target gas - Methane(NG), Propane(LP) or Hydrogen(H2)", and the 2024 installation manual says
+  "ETL LISTED to UL 2075, ULC S588 - Models: CM-6, CM-12, GD-6 only" (p. 1). So the gas-detector performance listing
+  appears to cover methane, not the hydrogen setting SF13 uses. If EHS or the code official asks for a UL 2075
+  listed hydrogen detector, this needs Macurco's confirmation (a draft for Sterling to send) or another detector.
 - Keep the grille, the 10 side slots and the 5 bottom slots unobstructed, and leave about 40 mm in front of the
   cover for service (buttons and calibration are under the cover).
 - `design/integrated/fidelity/geometry_sources.py` lists macurco as "D r7 manual size line; photos for the front";

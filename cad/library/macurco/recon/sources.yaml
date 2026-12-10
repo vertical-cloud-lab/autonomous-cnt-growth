@@ -28,6 +28,7 @@ documents:
     gives:
       - "Dimensions 4 1/2 x 4 x 2 1/8 in.; Color White or Dark Gray; 'The device mounts on a 4\" square (or 4x4) electrical box'; 'Use 12 to 22 AWG wire'"
       - "Figure 1 'Low Voltage Detector (6 Series) Rear View and Connectors': same two plugs and keyhole"
+      - "'ETL LISTED to UL 61010-1, Certified to CSA C22.2#61010-1' and 'ETL LISTED to UL 2075, ULC S588 - Models: CM-6, CM-12, GD-6 only' (p. 1)"
     confidence: high
   - id: macurco-commercial-series-2023
     url: https://cdn.shopify.com/s/files/1/0269/1088/3897/files/CM-6.pdf
@@ -41,7 +42,7 @@ photos:   # Macurco product pages https://macurco.com/product/gd-6/ and https://
   - {url: "https://macurco.com/wp-content/uploads/2018/05/face-view-14.jpg", view: "OX-12 front (same housing)", gives: "front layout cross-check"}
   - {url: "https://macurco.com/wp-content/uploads/2019/03/h3-4-view-2.jpg", view: "GD-6 three-quarter", gives: "side slots, depth, plate edge"}
   - {url: "https://macurco.com/wp-content/uploads/2018/07/h3-4-view.jpg", view: "OX-6 three-quarter", gives: "side slots, depth, plate edge"}
-  - {url: "https://macurco.com/wp-content/uploads/2018/07/GD-6-Side-View-UL-Listing-1.jpg", view: "GD-6 right side with rating label", gives: "depth split housing vs raised plate, side slot heights, label area"}
+  - {url: "https://macurco.com/wp-content/uploads/2018/07/GD-6-Side-View-UL-Listing-1.jpg", view: "GD-6 left side (as seen from the room; fitted camera az -88 deg) with the printed rating text", gives: "depth split housing vs raised plate, side slot heights; printed text, legible at 4x: 'MACURCO GD-6 / DETECTOR, CONTROLLER AND TRANSDUCER. / FOR COMBUSTIBLE GAS DETECTION ONLY. / NOT SUITABLE FOR HAZARDOUS LOCATIONS. / RATED FOR 12 TO 48 VDC (3.0 W MAX.). / 12 TO 24 VAC (47 TO 63 HZ, 5VA MAX.). USE CLASS 2 POWER SUPPLY ONLY.', a CE mark, and 'ETL LISTED / Conforms to Std. UL 2075 and ULC S588 / Methane (NG) Only' beside the ETL mark (Intertek 4006280)"}
   - {url: "https://macurco.com/wp-content/uploads/2018/07/label-view.jpg", view: "OX-6 side with label", gives: "same, cross-check"}
   - {url: "https://macurco.com/wp-content/uploads/2019/03/rear-view.jpg", view: "6-series rear", gives: "4 in. square raised one-device cover: flange with four corner slots, raised collar, two device-screw tabs; keyhole recess; 4-way and 5-way green plugs"}
   - {url: "https://macurco.com/wp-content/uploads/2018/06/macurco-whitehousing.jpg", view: "CM-6 white housing three-quarter, 1195 x 841 px", gives: "highest-resolution still of the housing; excluded from validation (no camera fits it, see validation/photos.json)"}

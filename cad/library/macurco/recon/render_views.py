@@ -88,9 +88,9 @@ VIEWS = {   # name: (azimuth about +Y from +Z, elevation, hide, offsets, title)
     "front": (0, 0, (), None, "front"),
     "rear_34": (148, 22, (), None, "rear three-quarter: 4 in. square raised cover, plugs, keyhole"),
     "cover_off": (-28, 20, ("cover", "window_panel", "cover_screw", "text_model", "text_gas_detector", "text_logo",
-                            "power_symbol", "status_led", "display_digits", "text_do_not_paint"), None,
+                            "power_symbol", "status_led", "display_digits", "text_do_not_paint", "side_print"), None,
                   "cover off: MENU/NEXT and ENTER/TEST buttons, display, LED, sensor"),
-    "side": (90, 0, (), None, "right side"),
+    "side": (-90, 0, (), None, "left side"),
 }
 
 
@@ -104,6 +104,8 @@ def stills(out_dir: Path, variant="GD-6"):
         add_all(pl, ms, offs, hide)
         cam(pl, az, el, dist=300)
         img = pl.screenshot(return_img=True); pl.close()
+        if name == "side" and "side_print" in ms:
+            title += ": printed rating text, CE and ETL marks"
         img = label(img, f"Macurco {variant}: {title}", f"render of the reconstruction at {c} (not a photo, not vendor CAD); mm")
         iio.imwrite(out_dir / f"{variant.lower().replace('-', '')}_{name}.png", img)
         print("wrote", out_dir / f"{variant.lower().replace('-', '')}_{name}.png")
@@ -116,7 +118,7 @@ def clip(out_dir: Path, variant="GD-6", fps=30):
     c = commit()
     frames = []
     cover_parts = ("cover", "window_panel", "cover_screw", "text_model", "text_gas_detector", "text_logo", "power_symbol",
-                   "status_led", "display_digits", "text_do_not_paint")
+                   "status_led", "display_digits", "text_do_not_paint", "side_print")
     pl = plotter((1280, 720))
     acts = add_all(pl, ms)
     base_pts = {k: ms[k][0].points.copy() for k in ms}
@@ -131,6 +133,8 @@ def clip(out_dir: Path, variant="GD-6", fps=30):
         f = min(i, n_lift) / n_lift
         s = 0.5 - 0.5 * math.cos(math.pi * f)
         for k in cover_parts:
+            if k not in acts:                                 # the OX-6 has no side print
+                continue
             ds = acts[k].mapper.dataset
             ds.points = base_pts[k] + np.array([0.0, 0.0, 75.0 * s])
             ds.Modified()

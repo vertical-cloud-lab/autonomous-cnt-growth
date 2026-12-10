@@ -46,9 +46,9 @@ MEAS_TO_PART = (-0.4, -2.15)   # measurement frame (window center line; top edge
 R_PLAN = 3.5              # plan-view corner radius [orthophoto, +/- 1.0]
 R_FRONT = 1.5             # front-edge round-over [orthophoto rim, +/- 0.7]
 T_WALL = 2.0              # cover wall thickness [estimate, low]
-D_TOTAL = 2.125 * IN      # 53.975 flange back to front face [size line 2 1/8 in.; side photos 54.5-55.6 +/- 1.5]
-Z_BACK = 0.625 * IN       # 15.875 housing back face = raised face of the 5/8 in. raised cover [side photos 14.5-16.0]
-D_HOUSING = D_TOTAL - Z_BACK   # 38.1 housing back face to front face [side photos 39.2-40.0 +/- 1.5]
+D_TOTAL = 2.125 * IN      # 53.975 flange back to front face [size line 2 1/8 in.; side photos, camera fitted, depth free: 53.2, 54.0 +/- 1.5]
+Z_BACK = 0.625 * IN       # 15.875 housing back face = raised face of the 5/8 in. raised cover [side photos, camera fitted: 15.0, 15.3]
+D_HOUSING = D_TOTAL - Z_BACK   # 38.1 housing back face to front face [side photos, camera fitted: 38.2, 38.75 +/- 1.5]
 T_BASE = 4.0              # base plate (housing back) thickness [estimate, low]
 # 4 in. square one-device raised cover (galvanized steel)
 FLANGE = 104.0            # flange square [side photos 104.1 / 104.2; SfM 103.4 if centered]
@@ -74,6 +74,27 @@ TEXT = {   # (w, h, cx, cy) of each printed item: half-contrast extents on the k
         "logo": (17.3, 5.2, 15.8, 45.35), "model": (12.2, 3.7, 0.15, 19.7), "gas_detector": (18.7, 1.9, -0.2, 15.8),
         "power": (4.6, 5.3, -17.75, 45.0)}.items()}
 TEXT_DNP = dict(text="DO NOT PAINT", x=-0.6 + _dx, y=-10.35 + _dy, w=32.9, h=3.0, emboss=0.3)   # [orthophoto rows -8.85 to -11.85, columns -17.05 to 15.85; Macurco front photo: 6.6 below the window]
+# Rating text printed on the left side wall (GD-6 only), transcribed from Macurco's GD-6 side photo (photo-7, legible at
+# 4x) and placed by back-projecting each line's ink box through that photo's fitted camera onto the tapered wall
+# [recon/val_photo_side_print.py, recon/validation/side_print.json; +/-0.4, one photo pixel]. Each entry: text, weight,
+# center (y, z) on the wall, w along -Y (the reading direction, top to bottom) and h up the wall toward the front.
+# Left out: one French line above "ETL LISTED" (too blurred to transcribe), the trademark sign and the small "c" and
+# "us" beside the ETL ring. The OX-6's side print (photo-8) is too faint to read, so the OX-6 has none.
+SIDE_PRINT = [
+    ("MACURCO", "bold", 43.45, 37.64, 12.43, 3.51), ("GD-6", "bold", 29.36, 37.79, 9.81, 3.49),
+    ("DETECTOR, CONTROLLER AND TRANSDUCER.", "bold", 25.37, 33.70, 48.50, 2.77),
+    ("FOR COMBUSTIBLE GAS DETECTION ONLY.", "bold", 27.04, 31.25, 45.11, 3.11),
+    ("NOT SUITABLE FOR HAZARDOUS LOCATIONS.", "bold", 25.88, 28.26, 47.37, 3.13),
+    ("RATED FOR 12 TO 48 VDC (3.0 W MAX.).", "bold", 29.60, 25.03, 39.85, 3.42),
+    ("12 TO 24 VAC (47 TO 63 HZ, 5VA MAX.). USE CLASS 2 POWER SUPPLY ONLY.", "bold", 9.27, 22.24, 80.44, 3.09),
+    ("CE", "regular", -0.52, 37.54, 7.19, 4.97),
+    ("ETL LISTED", "bold", -20.11, 34.18, 14.69, 2.41),
+    ("Conforms to Std. UL", "regular", -20.51, 31.74, 22.97, 2.87),
+    ("2075 and ULC S588", "regular", -20.54, 28.74, 22.97, 2.87),
+    ("Methane (NG) Only", "regular", -20.20, 25.55, 22.22, 3.24),
+    ("Intertek", "bold", -42.75, 26.91, 10.18, 2.36), ("4006280", "bold", -42.40, 23.90, 10.93, 2.37),
+]
+SIDE_PRINT_ETL = dict(y=-42.68, z=34.89, d=10.1, line=0.6)   # ETL mark: ring (10.35 x 9.78 measured) with ETL inside
 # rear (front-frame x, y)
 KEYHOLE_RECESS = dict(x=0.0, y=21.0, w=23.4, h=26.0, depth=3.0)  # [rear photo; depth estimate]
 KEYHOLE = dict(x=0.0, y=17.2, d=9.0, slot_w=3.7, y_top=30.6)      # [rear photo; head 9.1 x 8.9 with the fitted camera]
@@ -95,7 +116,7 @@ HOLDER = dict(x=(-15.0 + _dx, 15.0 + _dx), y=(-36.0 + _dy, 21.0 + _dy), h=10.0) 
 SENSOR = dict(x=0.0 + _dx, y=-35.5 + _dy, d=20.0, h=16.5, cap_d=22.0, cap_h=5.0)   # 20 mm sensor can in its socket, black cap
 STANDOFF_TOP = Z_PCB + PCB["t"] + HOLDER["h"] + 7.5                # hex standoff the cover screw threads into
 
-VARIANTS = {"GD-6": dict(model="GD-6", digits="0"), "OX-6": dict(model="OX-6", digits="20.9"),
+VARIANTS = {"GD-6": dict(model="GD-6", digits="0", side_print=True), "OX-6": dict(model="OX-6", digits="20.9"),
             "CM-6": dict(model="CM-6", digits="0"), "TX-6": dict(model="TX-6", digits="0.0")}
 
 DATUMS = {
@@ -433,7 +454,32 @@ def graphics(variant: str = "GD-6") -> dict[str, cq.Workplane]:
     for i in range(GRILLE["n"]):                    # keep the lettering off the top vent slot
         dnp = dnp.cut(_stadium(GRILLE["x"], GRILLE["y_top"] - i * GRILLE["pitch"], GRILLE["l"] + 0.6, GRILLE["w"] + 0.6, z - 1, z + 1))
     g["text_do_not_paint"] = dnp
+    if v.get("side_print"):
+        g["side_print"] = side_print()
     return g
+
+
+def _on_left_wall(wp: cq.Workplane, y: float, z: float, lift: float = 0.005) -> list:
+    """Move a flat solid built on XY (reading along +X, letters up +Y, thickness +Z) onto the left side wall of the
+    drafted cover, centered at (y, z): +X goes to -Y, +Y up the wall toward the front, +Z out of the wall."""
+    t = (W_BACK - W_FRONT) / 2 / D_HOUSING
+    s = math.sqrt(1 + t * t)
+    n, xd, yd = (-1 / s, 0.0, t / s), (0.0, -1.0, 0.0), (t / s, 0.0, 1 / s)
+    o = (-outline_at(z)[0] / 2 + n[0] * lift, y, z + n[2] * lift)
+    pln = cq.Plane(origin=o, xDir=xd, normal=n)          # its yDir, normal x xDir, is yd: up the wall
+    return [v.transformShape(pln.rG) for v in wp.vals() if isinstance(v, cq.Shape)]
+
+
+def side_print() -> cq.Workplane:
+    """The GD-6's printed rating text, CE mark and ETL mark on the left side wall (thin solids, 0.05 mm proud)."""
+    shapes = []
+    for text, kind, y, z, w, h in SIDE_PRINT:
+        shapes += _on_left_wall(_text(text, w, h, 0.0, 0.0, 0.0, 0.05, kind), y, z)
+    e = SIDE_PRINT_ETL
+    ring = cq.Workplane("XY").circle(e["d"] / 2).circle(e["d"] / 2 - e["line"]).extrude(0.05)
+    shapes += _on_left_wall(ring, e["y"], e["z"])
+    shapes += _on_left_wall(_text("ETL", 0.62 * e["d"], 0.36 * e["d"], 0.0, 0.0, 0.0, 0.05, "bold"), e["y"], e["z"])
+    return cq.Workplane("XY").add(cq.Compound.makeCompound(shapes))
 
 
 PART_STYLE = {   # name: (color, confidence)
@@ -466,6 +512,7 @@ PART_STYLE = {   # name: (color, confidence)
     "text_logo": ("#f2f2f2", "medium: box; low: wordmark shape"), "power_symbol": ("#f2f2f2", "high"),
     "status_led": ("#58d468", "high"), "display_digits": ("#ff2a2a", "high: digit field (OX-6 photo); reading illustrative"),
     "text_do_not_paint": ("#55585b", "high: position; medium: font"),
+    "side_print": ("#d6c9a0", "high: line positions and sizes (side photo, fitted camera, +/-0.4); medium: font"),
 }
 
 
