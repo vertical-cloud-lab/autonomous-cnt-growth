@@ -1,0 +1,90 @@
+# UR12e-1300 arm. Library layout: cad/library/<vendor-slug>/<part-number>/ (part.yaml, build.py, render.png)
+vendor: Universal Robots (sold by an authorized distributor; in this cell it comes inside MiR's MC250 package)
+part_number: UR12e-1300
+bom_lines: [R1, R1a]
+link: https://www.universal-robots.com/products/ur12e-1300/
+model_part: ur12e_arm
+summary: >
+  6-axis cobot, 12.5 kg payload, 1300 mm reach. UR calls it the UR10e renamed and mechanically unchanged, and
+  UR's own ROS 2 description points config/ur12e at meshes/ur10e. The link geometry is UR's meshes; the two
+  mating interfaces (tool flange, base) are reconstructed from UR's dimensioned drawings so the parts bolted to
+  them can be checked against real hole patterns.
+
+cad_source:
+  - id: ur-ros2-description
+    what: link meshes (visual .dae, collision .stl), kinematics, masses and centers of mass
+    url: https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/d2d53bb3dd80ff343852c01464474fd2aee18453
+    files: meshes/ur10e/visual/*.dae, meshes/ur10e/collision/*.stl, config/ur12e/*.yaml
+    terms: BSD-3-Clause (redistribution allowed with UR's copyright notice). Fetched at run time into
+      cad/vendor-cache/ and not committed, the same as before this revision.
+    sha256:
+      meshes/ur10e/visual/base.dae: 28226d95af8c1579a49fe69b62a00d9133a2a05258dad550bb9b583c80dc938f
+      meshes/ur10e/collision/base.stl: 8a214f3f650e703fa081bd4bd8b1caeb0667598bec22d8b0e572efb97d06e957
+      meshes/ur10e/visual/shoulder.dae: 1c38a6afedfb8f064117da87b60c2dcb9ccd107f957e4c5e0a198f4c2bb63d36
+      meshes/ur10e/collision/shoulder.stl: 3f7c5f7ee742cf2d57130829be9f20b25625b3513d676ac5e20ca46ae84fd528
+      meshes/ur10e/visual/upperarm.dae: f9d2380d14127440f4a50ed79ab4e7562f86289cd6131016c3d49a3e7483e6ed
+      meshes/ur10e/collision/upperarm.stl: 663a935951c802b1c16ad7478e7ce754b2d48efb828bbe5d3915fb6bb51cd7db
+      meshes/ur10e/visual/forearm.dae: 24d909834c380cceb0490181dae40bcdfcfa4a7fb0c6807d6e58794cdfadcf6e
+      meshes/ur10e/collision/forearm.stl: 7005ed835336ec03ce6a299a356c774bfe2ba989051e37b2a66406173dcb3c96
+      meshes/ur10e/visual/wrist1.dae: 643717d042920313dd9daa81511bd9afa66a877625967e6dd8d359ec851b4237
+      meshes/ur10e/collision/wrist1.stl: 1408c3a0a29385fefe30ed44fceca56d2254f51ea93c75c404976816992324cc
+      meshes/ur10e/visual/wrist2.dae: b820e8c8a4488563c7a21fe73bf2fa4038ec9f882dcf9db12e2d1df928253793
+      meshes/ur10e/collision/wrist2.stl: 4b9e74eab991af3dc9d38c3dfaad2c5bc69591fadc855f7966627ba4d0956579
+      meshes/ur10e/visual/wrist3.dae: 52ace7588f131dc43b49ba88d1c83c1f871e6d00659ea84b1f437e2a7f1ab7fe
+      meshes/ur10e/collision/wrist3.stl: 7038904dd03dfea56212191ac61d26746b379dbddfd517b905e13c01e1c12e6a
+      config/ur12e/default_kinematics.yaml: 4bf9a0dfdeb73d7a8b43171fd8a2cedffa9eaf6e342857df44229380e4ad2e49
+      config/ur12e/physical_parameters.yaml: 677931caf9cbaec19eedf7671b8070f345ca409de9ab4a99a4c11b75f918655a
+      config/ur12e/visual_parameters.yaml: 0e58b93fdce20ef92bf7321d6eb5eaf17aacdf8c146a7b0bf96deb37e0f68cdc
+  - id: ur10e-user-manual
+    what: dimensioned drawings of the tool flange (section 9.2) and the base mounting (section 6.1)
+    url: https://www.universal-robots.com/manuals/EN/PDF/SW5_26/user-manual-UR10e-PDF_online/711-039-00_UR10e_User_Manual_en_Global.pdf
+    document: UR10e User Manual 711-039-00, SW 5.26; printed pages 42 (base) and 99 (tool flange); read 2026-12-10
+    terms: Universal Robots copyright; dimensions cited here, the PDF is not committed
+  - id: ur-tech-sheet
+    what: payload, reach, mass, IP rating
+    url: https://www.universal-robots.com/products/ur12e-1300/
+    note: tech sheet updated Nov 2026, read 2026-12-09 (robotics README section 4.6)
+
+dimensions:  # value, unit, source id and location, confidence (high = maker's drawing or file)
+  tool_flange_standard: {value: ISO 9409-1-50-4-M6, source: ur10e-user-manual 9.2, confidence: high}
+  tool_flange_boss_od: {value: 63.0, unit: mm, tol: h8, source: ur10e-user-manual 9.2, confidence: high}
+  tool_flange_boss_height: {value: 6.5, unit: mm, source: ur10e-user-manual 9.2 section A-A, confidence: high}
+  tool_flange_recess: {value: 31.5, unit: mm, tol: H7, depth: 6.2, source: ur10e-user-manual 9.2, confidence: high}
+  tool_flange_pcd: {value: 50.0, unit: mm, tol: "±0.1", source: ur10e-user-manual 9.2, confidence: high}
+  tool_flange_bolts: {value: "4 x M6-6H, thread depth 8, Ø5 drill depth 8, at 45 deg to the pin", source: ur10e-user-manual 9.2, confidence: high}
+  tool_flange_pin_hole: {value: 6.0, unit: mm, tol: H7, depth: "6.20 ±0.20", position: "on the Ø50 circle, toward the tool connector", source: ur10e-user-manual 9.2, confidence: high}
+  tool_flange_bolt_rule: {value: "M6 strength class 8.8 (ISO 4762), 8 Nm, no bolt more than 8 mm into the flange", source: ur10e-user-manual 9.2 caution, confidence: high}
+  wrist3_od: {value: 90.0, unit: mm, tol: "±0.1", source: ur10e-user-manual 9.2, confidence: high}
+  wrist3_length: {value: 48.75, unit: mm, source: ur10e-user-manual 9.2 section A-A, confidence: high}
+  tool_connector: {value: "Lumberg RKMW 8-354 (M8, 8 pin), axis 35.65 mm behind the flange face", source: ur10e-user-manual 9.2, confidence: high}
+  tool_connector_direction: {value: "-y in tool0 (same side as the pin hole)", source: "UR wrist3 visual mesh: bump at -90.1 deg, 35.67 mm behind the face", confidence: high}
+  base_od: {value: 190.0, unit: mm, source: "UR base mesh (r = 94.98), not on the drawing", confidence: medium}
+  base_pcd: {value: 170.0, unit: mm, holes: "4 x Ø8.4 at 45 deg", source: ur10e-user-manual 6.1, confidence: high}
+  base_bolts: {value: "4 x M8 strength class 8.8, 20 Nm", source: ur10e-user-manual 6.1 (torque updated SW 5.18), confidence: high}
+  base_bolt_seat_height: {value: 16.0, unit: mm, source: "UR base visual mesh, pocket floor at z = 16.0", confidence: medium}
+  base_locating: {value: "Ø8 FG8 hole and 8 FG8 x 13 slot, 120 mm apart, 10 mm off the center line, depth 8.5 min; ISO 2338 Ø8 h6 pins standing 5 ±1 mm", source: ur10e-user-manual 6.1, confidence: high}
+  base_mounting_flatness: {value: 0.05, unit: mm, source: ur10e-user-manual 6.1, confidence: high}
+  base_locating_orientation: {value: "pin and slot toward -y of the base frame", source: "drawing shows them toward the base cable; the cable's angle in UR's base_link frame is not in the meshes", confidence: low}
+  mass: {value: 33.5, unit: kg, note: with cable, source: ur-tech-sheet, confidence: high}
+
+datums:  # point (mm) and axis in the frame named in build.py
+  tool_flange_face: {frame: tool0, point: [0, 0, 0], axis: [0, 0, 1]}
+  tool_flange_pcd_50: {frame: tool0, point: [0, 0, 0], axis: [0, 0, 1], note: "M6 holes at 45, 135, 225, 315 deg from +x"}
+  tool_flange_pin_6h7: {frame: tool0, point: [0, -25.0, 0], axis: [0, 0, 1]}
+  tool_flange_recess_31_5h7: {frame: tool0, point: [0, 0, -6.2], axis: [0, 0, 1]}
+  tool_connector_m8: {frame: tool0, point: [0, -45.0, -35.65], axis: [0, -1, 0]}
+  base_mount_face: {frame: base, point: [0, 0, 0], axis: [0, 0, -1]}
+  base_pcd_170: {frame: base, point: [0, 0, 0], axis: [0, 0, -1], note: "Ø8.4 holes at 45, 135, 225, 315 deg"}
+  base_pin_8fg8: {frame: base, point: [60.0, -10.0, 0], axis: [0, 0, -1]}
+  base_slot_8fg8x13: {frame: base, point: [-60.0, -10.0, 0], axis: [0, 0, -1], note: slot along x}
+
+fidelity:  # reconstruction against the maker's data at the same view; the figures are in design/robotics/out/fidelity.md
+  - feature: wrist 3 outer diameter
+    model: 90.0
+    reference: "UR mesh 89.68; drawing Ø90 ±0.1"
+  - feature: tool connector axis behind the flange face
+    model: 35.65
+    reference: "UR mesh 35.67; drawing 35.65"
+  - feature: wrist 3 length
+    model: 48.75
+    reference: "UR mesh 48.85; drawing 48.75"
