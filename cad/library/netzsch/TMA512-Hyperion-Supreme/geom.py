@@ -98,7 +98,10 @@ class P:
     tb_ext: float = 25.0        # base block runs this far right of the tower (hidden under the furnace in S1 p.1)
     arm_dy0: float = -55.0      # Select: arm front end, relative to the sample axis
     sel_dh: float = 16.8         # Select's SiC furnace (S1 p.9, S6): lower ring reaches this much lower
-    hoist_travel: float = 250.0 # furnace lift (TMA 402 platform: 650 -> 900 mm with the furnace open)
+    hoist_travel: float = 200.9 # furnace lift, +/- 3.2 (S5 0:09, fit/v9_hoist.py; the 250 mm prior is replaced)
+    piv_x: float = -99.6        # swivel (lift column) axis, +/- 9 (S5 0:09: column x and the parked SiC furnace)
+    piv_y: float = 442.6        # +/- 11; the build snaps it onto the bisector that lands the steel furnace's bore
+    lc_d: float = 106.5         # lift column diameter, +/- 6 (S5 0:09, limbs under the raised carrier)
     # ---- teal wire guard around the active furnace's lower ring
     gd_d: float = 174.6
     gd_z: float = 382.0

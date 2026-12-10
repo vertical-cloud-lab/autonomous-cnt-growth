@@ -264,31 +264,33 @@ def bar_xy(a, b, w, z0, z1) -> cq.Workplane:
 
 def swivel_axis(p: P):
     """Swivel (lift column) axis. S5 7:45: "I just have to move up the furnace and then swivel it to the right and
-    then we have the silicon carbide furnace which becomes active", so both furnace positions lie on one circle
-    about the axis: it is on the perpendicular bisector of the two fitted furnace axes, taken at the point
-    nearest the tower's center (it falls inside the tower's footprint, under the carrier as in S5 7:50)."""
-    x0, x1, y0, y1, *_ = geom.tower_box(p)
-    tx, ty = (x0 + x1) / 2, (y0 + y1) / 2
-    ax, ay = p.xs, p.ys
+    then we have the silicon carbide furnace which becomes active". The turn must bring the steel furnace's axis
+    from its parking spot onto the sample axis, so the axis lies on the perpendicular bisector of the two; where
+    on it comes from S5 0:09 (raised and swapped): the lift column's x under the carrier and the parked SiC
+    furnace's position, fitted in fit/v9_hoist.py to (piv_x, piv_y). This snaps that point onto the bisector."""
+    sx, sy = sample_axis(p)
     bx, by = p.xs + p.f2_dx, p.ys + p.f2_dy
-    mx, my = (ax + bx) / 2, (ay + by) / 2
-    dx, dy = -(by - ay), bx - ax
+    mx, my = (sx + bx) / 2, (sy + by) / 2
+    dx, dy = -(sy - by), sx - bx
     n = math.hypot(dx, dy)
     dx, dy = dx / n, dy / n
-    t = (tx - mx) * dx + (ty - my) * dy
+    t = (p.piv_x - mx) * dx + (p.piv_y - my) * dy
     return mx + t * dx, my + t * dy
 
 
 def swivel_geometry(p: P) -> dict:
-    """Radius, the angle between the two furnace positions, and the swapped (other furnace active) layout."""
-    sx, sy = swivel_axis(p)
-    a1 = math.degrees(math.atan2(p.ys - sy, p.xs - sx))
-    a2 = math.degrees(math.atan2(p.ys + p.f2_dy - sy, p.xs + p.f2_dx - sx))
-    r = math.hypot(p.xs - sx, p.ys - sy)
-    swap = a2 - a1                       # carrier turns by -swap to bring the parked furnace over the sample
-    a_left = math.radians(a1 - swap)     # the active furnace's parking spot after the swap
-    return {"axis": (sx, sy), "radius": r, "angle_active": a1, "angle_parked": a2, "swap_deg": swap,
-            "parked_left": (sx + r * math.cos(a_left), sy + r * math.sin(a_left))}
+    """Radii, the turn between the two furnace positions, and the swapped (steel furnace active) layout."""
+    ax, ay = swivel_axis(p)
+    sx, sy = sample_axis(p)
+    ang = lambda x, y: math.degrees(math.atan2(y - ay, x - ax))
+    a1 = ang(p.xs, p.ys)                                  # SiC furnace (active) housing axis
+    a2 = ang(p.xs + p.f2_dx, p.ys + p.f2_dy)              # steel furnace parked
+    swap = a2 - ang(sx, sy)                               # carrier turns by -swap: steel furnace onto the sample
+    r1 = math.hypot(p.xs - ax, p.ys - ay)
+    r2 = math.hypot(p.xs + p.f2_dx - ax, p.ys + p.f2_dy - ay)
+    a_left = math.radians(a1 - swap)                      # the SiC furnace's parking spot after the swap
+    return {"axis": (ax, ay), "radius": max(r1, r2), "r_sic": r1, "r_steel": r2, "angle_active": a1,
+            "angle_parked": a2, "swap_deg": swap, "parked_left": (ax + r1 * math.cos(a_left), ay + r1 * math.sin(a_left))}
 
 
 def hoist_parts(p: P, dz: float = 0.0, config: str = "supreme") -> dict:
@@ -373,10 +375,9 @@ def build_parts(p: P = P(), state: str = "closed", h2: bool = False, config: str
                 if lift:
                     sh = sh.translate(cq.Vector(0, 0, lift))
                 v.shape = sh
-    if lift > 0:   # the lift column shows under the raised carrier (S5 7:48-7:54)
+    if lift > 0:   # the lift column shows under the raised carrier (S5 0:09, 7:48-7:54); Ø from S5 0:09
         x0, x1, y0, y1, z_b, *_ = geom.tower_box(p)
-        parts["lift_column"] = Part(cyl_z(0.6 * min(p.tw_w, p.tw_d), z_b - 1, z_b + lift + 1, sx, sy).val(),
-                                    STEEL, "lift_column")
+        parts["lift_column"] = Part(cyl_z(p.lc_d, z_b - 1, z_b + lift + 1, sx, sy).val(), STEEL, "lift_column")
     if h2:
         parts.update(h2_column(p))
     return parts
@@ -399,15 +400,18 @@ def datums(p: P = P()) -> dict:
                         "note": "bore axis; the furnace housing's axis is 9.3 mm to the left (x = %.1f)" % p.xs},
         "furnace_closed_underside": {"z": round(z[0], 1)},
         "furnace_closed_top_sic": {"z": round(z[4], 1)},
-        "furnace_raised_underside": {"z": round(z[0] + p.hoist_travel, 1), "note": "hoist travel is an estimate"},
+        "furnace_raised_underside": {"z": round(z[0] + p.hoist_travel, 1),
+                                     "note": "hoist travel %.1f +/- 3.2 mm (S5 0:09, fit/v9_hoist.py)" % p.hoist_travel},
         "parked_furnace_axis": {"point": [round(p.xs + p.f2_dx, 1), round(p.ys + p.f2_dy, 1)]},
         "swivel_axis": {"point": [round(sw["axis"][0], 1), round(sw["axis"][1], 1)], "dir": [0, 0, 1],
                         "radius": round(sw["radius"], 1), "swap_deg": round(sw["swap_deg"], 1),
-                        "note": "inferred: equal-radius point inside the tower footprint (S5 7:45 lift then swivel)"},
+                        "lift_column_d": round(p.lc_d, 1),
+                        "note": "fitted (S5 0:09): lift column x and the parked SiC furnace, on the bisector that "
+                                "lands the steel furnace on the sample axis; +/- 9 mm in x, 11 mm in y"},
         "swapped_parking_axis": {"point": [round(sw["parked_left"][0], 1), round(sw["parked_left"][1], 1)],
                                  "note": "where the SiC furnace hangs when the other furnace is active"},
         "swing_envelope": {"center": [round(sw["axis"][0], 1), round(sw["axis"][1], 1)],
-                           "r_outer": round(sw["radius"] + p.f_d_ring / 2, 1),
+                           "r_outer": round(sw["radius"] + max(p.f_d_ring, p.f2_d_ring) / 2, 1),
                            "angles_deg": [round(sw["angle_active"] - sw["swap_deg"], 1), round(sw["angle_parked"], 1)],
                            "z": [round(z[0], 1), round(z[4] + p.hoist_travel, 1)],
                            "note": "keep clear: furnaces swing through this sector at full lift"},
@@ -467,8 +471,9 @@ def run_checks(p: P = P(), verbose: bool = True):
           f"y {y0:.1f}..{y1:.1f}")
     sp = build_parts(p, "swapped")
     bb2 = cq.Compound.makeCompound([sp[k].shape for k in ("f2_ring_bot",)]).BoundingBox()
-    off = math.hypot(bb2.center.x - p.xs, bb2.center.y - p.ys)
-    check("swapped: the parked furnace lands where the active one was", off < 0.5, f"{off:.2f} mm off")
+    xa, ya = sample_axis(p)
+    off = math.hypot(bb2.center.x - xa, bb2.center.y - ya)
+    check("swapped: the steel furnace lands on the sample axis", off < 0.5, f"{off:.2f} mm off")
     body = parts["body"].shape
     fl = cq.Compound.makeCompound([sp[k].shape for k in ("f1_ring_bot", "f1_band", "f1_ring_top", "f1_cap")])
     v_fb = fl.intersect(body).Volume()
