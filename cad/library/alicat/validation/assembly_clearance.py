@@ -5,8 +5,6 @@
 
 Builds design/growth/cad/model.py (run configuration) and sweeps a keep-out column up from each connector along the
 MFC's local +z (40 x 18 mm for a DB-9 cable hood, 14 x 14 mm for the DC jack plug), reporting the first part it meets.
-While _swagelok.HEX_TOP is missing (removed in ed87684, still used by cad/library/agilent/KASW025025/build.py) it
-supplies the old value, 2.2, at run time.
 """
 import importlib.util
 import json
@@ -15,10 +13,6 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(ROOT / "cad/library/swagelok"))
-import _swagelok  # noqa: E402
-if not hasattr(_swagelok, "HEX_TOP"):
-    _swagelok.HEX_TOP = 2.2
 spec = importlib.util.spec_from_file_location("growth_model", ROOT / "design/growth/cad/model.py")
 m = importlib.util.module_from_spec(spec)
 sys.modules["growth_model"] = m

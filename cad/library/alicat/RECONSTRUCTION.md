@@ -147,7 +147,8 @@ one shared camera. Full record: [`validation/sfm/README.md`](validation/sfm/READ
 [`_mc.py`](_mc.py) draws, from the drawing unless noted (full per-feature provenance and confidence in each
 `part.yaml` under `reconstruction`):
 
-- **Flow body** (316 SS): three blocks, the inlet end block (x 0 to 14.31), the valve block (to 30.84) and
+- **Flow body** (316L stainless: S1's wetted materials are 302, 303, 304, 316L and 430FR stainless with no
+  aluminum): three blocks, the inlet end block (x 0 to 14.31), the valve block (to 30.84) and
   the main block (to 91.1), each with a 0.25 mm edge break so the seams read as they do in the photos. The
   main block rises to the housing (27.16) with a seam at 17.66. The 1/8-27 NPT ports are drawn as their thread
   envelope (1:16 taper, 10.23 at the face, 10 deep) with a 90° countersink and the 7.47 mm bore beyond. The
@@ -246,21 +247,19 @@ dark to settle it (12.8 to 15.3). Both stay as drawn, inside 2 % of D.
    to [`_write_yaml.py`](_write_yaml.py) here).
 2. `design/integrated/fidelity/geometry_sources.py` lines 57 to 59 (Alicat, `D r2 DOC-SPECS drawing`):
    update to a reconstruction from the vector drawing, calibrated photos and video SfM (IoU 0.994 to 0.996).
-3. `design/growth/cad/groups/gas.py`: no change needed. Clearance note: the DB-9 now sits at x = 71.8
+3. `design/growth/cad/groups/gas.py`: placement unchanged. Line 526 labels the MFCs "aluminum body, 316
+   wetted", but S1 p. 1 lists no aluminum among the wetted materials (302, 303, 304, 316L and 430FR stainless;
+   FKM, alumina ceramic, brass, glass, gold, epoxy, silicone rubber, polyamide, silicon), so the flow body is
+   stainless: "316L SS flow body" would be right. The report lists their mass as not modeled; S1 gives 1.2 lb
+   (`mass_g: 544` in each part.yaml). Clearance note: the DB-9 now sits at x = 71.8
    (19.2 mm further along the flow than the old model's 52.6, so 19.2 mm lower in the assembly, where x maps
    to -Z) and rises 5.1 mm above the top (was 6.9); the keys stand 0.25 proud of the front face and the
    outlet-end plug 1.6 mm past the outlet face. A DB-9 cable hood and its bend need about 60 mm above each
    MFC's top face, which the layout does not model yet, but there is room: sweeping a 40 x 18 mm column up from
    each DB-9 (and a 14 mm one from each DC jack) through the built assembly, the first part met is at least
    173 mm away (Ar MFC: the preheat tube at 173; He and O2 mix: the inlet cap at 176; C2H4 and H2: nothing
-   within 400 mm; [`validation/assembly_clearance.py`](validation/assembly_clearance.py)). `design/growth/cad/model.py` with this model: no MFC in any interference pair; the
-   run-configuration interference check currently fails on parts from other reconstructions (cell cross with
-   the stage and gate hardware, gate adapter, viewport flange and top reducer, metering valve with its
-   brackets).
-7. Branch state, not Alicat: since commit ed87684 (Swagelok DP valves) `_swagelok.py` no longer defines
-   `HEX_TOP`, which `cad/library/agilent/KASW025025/build.py` line 37 still uses, so the gas group, and with it
-   `design/growth/cad/model.py` and `design/integrated/check_interfaces.py`, stop with an AttributeError. The
-   clearance sweep above supplied the old value (2.2) at run time; nothing was changed outside this folder.
+   within 400 mm; [`validation/assembly_clearance.py`](validation/assembly_clearance.py), same numbers on
+   the branch at 144c03a).
 4. Control and wiring (`control/`, interfaces): the DB9M pinout from S3 p. 60 (1 analog current, 2 analog
    out 2, 3 RX or B, 4 analog in, 5 TX or A, 6 analog out, 7 power in, 8 and 9 ground) and power through
    either the DC jack (2.1 mm, center positive) or pin 7. Each store kit (BOM link) includes a USB232-6-DB9M
@@ -273,6 +272,12 @@ dark to settle it (12.8 to 15.3). Both stay as drawn, inside 2 % of D.
    and `gas.py` hard-codes `W_MFC = 91.1` for the run length, so the panel layout would change too.
 6. `cad/library/MANUAL_DOWNLOADS.md`: nothing to add; Alicat publishes no model. The unsent draft in
    `outreach/vendors/55-alicat-scientific.txt` asks for one.
+7. Branch state, not Alicat: the `HEX_TOP` break (`_swagelok.py` dropped it in ed87684) is fixed by 6494ae7
+   (KASW025025 rebuilt for the `_swagelok` API), so the clearance sweep no longer patches it at run time.
+   `design/growth/cad/model.py` builds; with this model no MFC is in any interference pair, but its
+   run-configuration interference check still fails on parts from other reconstructions (cell cross with the
+   stage and gate hardware, gate adapter with the gate, viewport flange, top reducer and top nipple with the
+   heater top, metering valve with its brackets).
 
 ## Reproduce
 
