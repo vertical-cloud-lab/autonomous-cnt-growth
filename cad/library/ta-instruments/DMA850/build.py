@@ -42,7 +42,9 @@ class P:
                                     #   0:33.8 with a camera fitted to 7 landmarks (fidelity.py, rms 3 mm). TA's photo
                                     #   (S1 p.5) and ghost render (S3) agree (300 to 316). 380 cannot be the body: at
                                     #   TA's 535 mm height the images would then be 658 mm tall. MEDIUM, +/-8
-    depth: float = 470.0            # "Depth: 47 cm (18.5 in)". No TA side view checks it (LOW for the body itself)
+    depth: float = 470.0            # "Depth: 47 cm (18.5 in)". Not measured directly: the pinhole fit of TA's 3/4 render
+                                    #   (validate_views.py, free principal point) fits as well at 430-580 and worse
+                                    #   below 400, so it bounds D >= ~420 only (LOW for the body itself)
     height_closed: float = 535.0    # "Height with furnace CLOSED: 53.5 cm (21 in)"
     height_open: float = 685.0      # "Height with furnace OPEN: 68.5 cm (27 in)"
     mass_kg: float = 34.0           # "Weight: 34 kg (75 lbs)"
@@ -77,8 +79,9 @@ class P:
                                     #   the pocket is cut through the shell too, so the screen sits in it (checked)
     logo_zc: float = 168.0          # oval TA badge under the screen (MEDIUM)
     badge_zc: float = 46.0          # "DISCOVERY DMA850" plate (MEDIUM)
-    power_zc: float = 136.0         # green-ringed power button, right side near the front: ghost fit (MEDIUM)
-    power_y: float = 40.0
+    power_zc: float = 136.0         # green-ringed power button, right side near the front: 3/4 render 138 (MEDIUM)
+    power_y: float = 30.0           # 3/4 render pinhole fits 13-36 (two camera solutions); TA's 4:05 shot about 40
+                                    #   (on the front corner's curve, which ends at y 45) (LOW, +/-12)
     gasport_zc: float = 362.0       # furnace cooling-gas inlet on the left shoulder: S8 Fig 20 (Swagelok fitting; the
     gasport_y: float = 95.0         #   factory tube comes from the rear COOLING GAS OUTLET, Fig 21) and S9 Figs 28-29 (the
                                     #   GCA/ACS hose lands here). Depth from two views: the front wireframe fixes x and z,
@@ -124,7 +127,8 @@ class P:
     knob_d: float = 26.0            # knurled knob on the collar's right side (MEDIUM); function unconfirmed
     knob_zc: float = 425.0          # fidelity.py: front wireframe 427.5, ghost 421 (MEDIUM)
     knob_reach: float = 12.5        # stem plus knurled disc beyond the collar side (wireframe: faces 219 mm apart)
-    knob_y: float = 95.0
+    knob_y: float = 175.0           # 3/4 render pinhole fits put the knob face at y 173-193 for every depth tried; TA's
+                                    #   4:05 studio shot shows it about 60 % back along the collar side (LOW, +/-20)
     notch_w: float = 44.0           # front notch with the black latch (MEDIUM)
     notch_h: float = 34.0
     # --- Clamp axis, deck seat, shield stack, posts: TA clamp images and 3-point video. MEDIUM-LOW.
