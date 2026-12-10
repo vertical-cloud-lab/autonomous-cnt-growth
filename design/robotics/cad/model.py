@@ -1240,8 +1240,8 @@ def render(out: Path, frames, robot: Robot, sts, extra, parts_tm, commit: str, a
         d.rectangle((0, 0, W, 34), fill=(255, 255, 255))
         d.text((12, 6), title, fill=(20, 20, 20), font=font)
         d.rectangle((0, H - 30, W, H), fill=(255, 255, 255))
-        d.text((12, H - 26), f"Render, not a photo. Rev B at {commit}; stations are other tasks' placeholders. "
-                             f"Meshes: Universal Robots, DFKI (BSD-3-Clause); Robotiq parts from their drawings.",
+        d.text((12, H - 26), f"Render, not a photo. Rev B at {commit}; other tasks' stations are placeholders. "
+                             f"Meshes: UR, DFKI (BSD-3); Robotiq parts redrawn.",
                fill=(60, 60, 60), font=small)
         if caption:
             d.rectangle((0, 36, W, 66), fill=(255, 255, 240))
