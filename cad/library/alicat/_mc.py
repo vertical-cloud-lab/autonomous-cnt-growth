@@ -61,11 +61,13 @@ NPT_FACE_D = 10.29 - (9.96 - 7.39) / 16 + 0.1   # male OD at the face when made 
 NPT_CSK_D = 11.0            # 90 deg countersink at the port mouth (photos: bright ring)
 PORT_DRILL_D = 7.47         # bore beyond the thread (drawing's bold circle)
 
-# end-face socket screws in the flow body: y from the drawing's side views; z from the two photos
-# (back-projected on the end faces: 4.2 and 13.7 / 14.3), since the drawn 3.4 / 11.2 belong to the short tier
+# end-face socket screws in the flow body: y from the drawing's side views; z from three photos back-projected on
+# the end faces, less each face's bias from its bottom edge and port center (validation/label_bias.json):
+# lower S4 3.79, S5 3.75, S7 3.89; upper S4 13.94, S5 13.69, S7 14.17; symmetric about the port axis (8.9).
+# The drawn 3.4 / 11.2 belong to the short tier.
 END_SCREW_D = 4.27
-END_SCREWS = {"inlet": [(22.81 * SY, 13.9), (3.76 * SY, 4.2)],
-              "outlet": [(3.99 * SY, 13.9), (23.03 * SY, 4.2)]}
+END_SCREWS = {"inlet": [(22.81 * SY, 13.9), (3.76 * SY, 3.8)],
+              "outlet": [(3.99 * SY, 13.9), (23.03 * SY, 3.8)]}
 
 # FLOW label, back-projected onto y = 0 with each photo's validated camera (validation/label_check.json), then
 # corrected for each photo's bias, fitted to edges of known position (block seam, outlet edge, tier seam, bottom

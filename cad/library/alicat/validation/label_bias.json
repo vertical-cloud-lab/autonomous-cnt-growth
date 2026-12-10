@@ -267,5 +267,55 @@
    "x_tip": 1.2,
    "z": 0.26
   }
+ },
+ "end_screws": {
+  "S7 x = 0.0": {
+   "lower_z": 3.89,
+   "upper_z": 14.17,
+   "raw": [
+    3.83,
+    14.11
+   ],
+   "checks": 1,
+   "bias_at_screws": [
+    -0.06,
+    -0.06
+   ]
+  },
+  "S5 x = 0.0": {
+   "lower_z": 3.75,
+   "upper_z": 13.69,
+   "raw": [
+    3.12,
+    14.22
+   ],
+   "checks": 3,
+   "bias_at_screws": [
+    -0.63,
+    0.53
+   ]
+  },
+  "S4 x = 91.1": {
+   "lower_z": 3.79,
+   "upper_z": 13.94,
+   "raw": [
+    3.83,
+    14.14
+   ],
+   "checks": 3,
+   "bias_at_screws": [
+    0.04,
+    0.2
+   ]
+  },
+  "mean": {
+   "lower_z": 3.81,
+   "upper_z": 13.93,
+   "spread": [
+    0.14,
+    0.48
+   ],
+   "midpoint": 8.87
+  }
  }
 }

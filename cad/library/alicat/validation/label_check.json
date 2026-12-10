@@ -286,6 +286,34 @@
    }
   },
   {
+   "id": "S5",
+   "plane": "x = 0.0",
+   "points": {
+    "inlet end screw, upper (model y 22.85, z 13.9)": {
+     "y": 22.76,
+     "z": 14.22
+    },
+    "inlet end screw, lower (model y 3.77, z 4.2)": {
+     "y": 5.5,
+     "z": 3.12
+    }
+   },
+   "check": {
+    "port center y 13.35 z 8.9 (thread outline, vertical extent)": {
+     "y": 14.07,
+     "z": 8.85
+    },
+    "flow-body bottom edge z 0 (u 115, alpha)": {
+     "y": 22.94,
+     "z": 0.46
+    },
+    "flow-body bottom edge z 0 (u 145, alpha)": {
+     "y": 8.3,
+     "z": -0.47
+    }
+   }
+  },
+  {
    "id": "S4",
    "plane": "x = 91.1",
    "points": {
@@ -308,6 +336,14 @@
     "outlet end plug (outline center)": {
      "y": 13.34,
      "z": 51.41
+    },
+    "flow-body end screw, upper (model y 4.0, z 13.9)": {
+     "y": 3.96,
+     "z": 14.14
+    },
+    "flow-body end screw, lower (model y 23.07, z 4.2)": {
+     "y": 23.17,
+     "z": 3.83
     }
    },
    "check": {
@@ -334,6 +370,18 @@
     "housing bottom seam z 27.16 (u 507)": {
      "y": 17.87,
      "z": 27.93
+    },
+    "port center y 13.35 z 8.9 (thread outline, vertical extent)": {
+     "y": 13.43,
+     "z": 9.02
+    },
+    "flow-body bottom edge z 0 (u 475)": {
+     "y": 5.87,
+     "z": 0.04
+    },
+    "flow-body bottom edge z 0 (u 505)": {
+     "y": 17.34,
+     "z": 0.01
     }
    }
   }

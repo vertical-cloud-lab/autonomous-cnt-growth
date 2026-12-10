@@ -10,7 +10,8 @@ a + b x + c z (least squares), and subtracted from the label points. The edge br
 chamfer S4 shows at the block seam leave about +-0.15 in each check, which is the floor of the result.
 S7 shows an older label 4 mm lower, so it counts for the x values only. The housing's bottom edge (the black
 housing over the main block, z 27.16 in the model) is read the same way; its z bias is extrapolated from z 0 and
-17.66, so it carries about +-0.2.
+17.66, so it carries about +-0.2. The flow body's end-face screws are corrected the same way on the end faces
+(end_screws below).
 """
 from __future__ import annotations
 
@@ -30,6 +31,40 @@ def fit(rows, cols):
     coef, *_ = np.linalg.lstsq(A, e, rcond=None)
     resid = e - A @ coef
     return coef, float(np.sqrt(np.mean(resid ** 2))) if len(rows) > len(cols) + 1 else None
+
+
+def end_screws(res):
+    """The flow body's end-face screws (planes x = 0 and 91.1): z error fitted as a + b y + c z to the face's own
+    checks (its bottom edge at z 0 and the port center at y 13.35, z 8.9), or a constant with one check."""
+    out = {}
+    for r in res:
+        if not r["plane"].startswith("x"):
+            continue
+        pts = {k: v for k, v in r["points"].items() if "flow-body end screw" in k or k.startswith("inlet end screw")}
+        if not pts:
+            continue
+        chk = []
+        for name, p in r["check"].items():
+            if name.startswith("flow-body bottom edge z 0"):
+                chk.append({"y": p["y"], "z": p["z"], "e": p["z"]})
+            elif "port center" in name:
+                chk.append({"y": p["y"], "z": p["z"], "e": p["z"] - 8.9})
+        cols = ["y", "z"] if len(chk) >= 3 else []
+        coef, _ = fit(chk, cols)
+        bias = lambda y, z: coef[0] + (coef[1] * y + coef[2] * z if cols else 0.0)
+        lower = [k for k in pts if "lower" in k][0]
+        upper = [k for k in pts if "upper" in k][0]
+        out[f"{r['id']} {r['plane']}"] = {
+            "lower_z": round(float(pts[lower]["z"] - bias(pts[lower]["y"], pts[lower]["z"])), 2),
+            "upper_z": round(float(pts[upper]["z"] - bias(pts[upper]["y"], pts[upper]["z"])), 2),
+            "raw": [pts[lower]["z"], pts[upper]["z"]], "checks": len(chk),
+            "bias_at_screws": [round(float(bias(pts[k]["y"], pts[k]["z"])), 2) for k in (lower, upper)]}
+    lo = [v["lower_z"] for v in out.values()]
+    up = [v["upper_z"] for v in out.values()]
+    out["mean"] = {"lower_z": round(float(np.mean(lo)), 2), "upper_z": round(float(np.mean(up)), 2),
+                   "spread": [round(float(np.ptp(lo)), 2), round(float(np.ptp(up)), 2)],
+                   "midpoint": round(float((np.mean(lo) + np.mean(up)) / 2), 2)}
+    return out
 
 
 def main() -> int:
@@ -86,8 +121,9 @@ def main() -> int:
     out["spread"] = {"recess": {"x0": spread(xs, "recess", "x0"), "x1": spread(xs, "recess", "x1"),
                                 "z0": spread(zs, "recess", "z0"), "z1": spread(zs, "recess", "z1")},
                      "arrow": {"x0": spread(xs, "arrow", "x0"), "x_tip": spread(xs, "arrow", "x_tip"), "z": spread(zs, "arrow", "z")}}
+    out["end_screws"] = end_screws(res)
     txt = json.dumps(out, indent=1)
-    print(json.dumps({k: out[k] for k in ("mean", "spread")}, indent=1))
+    print(json.dumps({k: out[k] for k in ("mean", "spread", "end_screws")}, indent=1))
     for k, v in V.items():
         print(k, "x bias", v["x_bias"], "z bias", v["z_bias"], "recess", v["recess"], "arrow", v["arrow"])
     if len(sys.argv) > 2:

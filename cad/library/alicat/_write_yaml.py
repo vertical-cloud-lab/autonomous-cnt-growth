@@ -84,9 +84,10 @@ def recon_features() -> list[dict]:
         "two current units (z; S7's older label sits 4 mm lower)", "medium (+-0.5)")
     add("end-face socket screws in the flow body (head 4.27), inlet (y, z) and outlet (y, z)",
         {k: [[r3(a), r3(b)] for a, b in v] for k, v in M.END_SCREWS.items()},
-        "y from S1 side views; z back-projected from S5 (inlet: 4.2, 13.7), S4 (outlet: 4.2, 14.3) and S7 (inlet: 3.8, 14.1, "
-        "y 4.2 and 22.7 against the drawn 3.8 and 22.8), since the drawn 3.4 and 11.2 belong to the short tier",
-        "medium (z +-0.4)")
+        "y from S1 side views; z back-projected from S4 (outlet), S5 and S7 (inlet), less each end face's bias from its "
+        "bottom edge and port center (validation/label_bias.json): lower 3.79, 3.75, 3.89, upper 13.94, 13.69, 14.17, "
+        "symmetric about the port axis; the drawn 3.4 and 11.2 belong to the short tier",
+        "medium-high (z +-0.25)")
     add("bottom square plate outline (seam), 12.95 square", [r3(v) for v in M.BOTTOM_PLATE], "S1 bottom view; V2 shows a plate there", "medium")
     add("valve can: diameter, axis x, flat toward the housing, top, cap seam 6.99 below the top, two socket screws on top",
         {"d": 2 * M.VALVE_R, "x": r3(M.VALVE_X), "flat_x": r3(M.VALVE_FLAT), "top": r3(M.VALVE_TOP), "screws": [[r3(a), r3(b)] for a, b in M.VALVE_SCREWS]},
@@ -175,8 +176,11 @@ def fitted_table(fits: dict) -> list[dict]:
         row("DB-9 shell top above H", None, None, {"S5 free": s5["h_db"], "S5 shift": sh["h_db"]}, M.DB9_SHELL_TOP, "+-0.3", "S5 fits"),
         row("DB-9 jack post top above H", None, None, {"S5 free": s5["h_post"], "S5 shift": sh["h_post"]}, M.DB9_POST_TOP, "+-0.3", "S5 fits"),
         row("flow-body end screws z (lower, upper)", None, "3.38, 11.18 (inlet); 3.18, 10.98 (outlet)",
-            {"S5 inlet": [4.2, 13.7], "S4 outlet": [4.2, 14.3], "S7 inlet": [3.83, 14.11]}, "4.2, 13.9", "+-0.4",
-            "back-projected on the end faces (validation/label_check.json for S7)"),
+            {f"{k.split()[0]} {'outlet' if '91.1' in k else 'inlet'}, less its bias": [v["lower_z"], v["upper_z"]]
+             for k, v in lb["end_screws"].items() if k != "mean"},
+            f"{M.END_SCREWS['inlet'][1][1]}, {M.END_SCREWS['inlet'][0][1]}", "+-0.25",
+            "back-projected on the end faces, less each face's bias fitted to its bottom edge and port center "
+            "(validation/label_bias.json); means 3.81 and 13.93, centered on the port axis (8.9)"),
         row("housing outlet end: Torx z (upper, lower), plug z", None, "99.42, 31.06; 50.70 (side view, heights mapped between the tier top and H)",
             {"S4 (less the face's bias: its top edge and bottom seam read 0.52 to 0.82 high)": [99.49, 30.88, 50.67]},
             "99.42, 31.06; 50.70", "+-0.2",

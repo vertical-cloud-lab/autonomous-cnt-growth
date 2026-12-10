@@ -211,6 +211,12 @@ photo's bias (from the same edge checks as the FLOW label, extrapolated from z 0
 (S4), 27.15 (S5) and 27.09 (S7). Their mean, 27.12, is 0.04 from the model; raw, they read 27.64, 27.42 and
 27.12 ([`validation/label_bias.json`](validation/label_bias.json)).
 
+**Flow-body end screws.** Read the same way on the end faces, with each face's bias fitted to its own bottom
+edge and port center, the lower screws sit at z 3.79 (S4, outlet), 3.75 (S5) and 3.89 (S7, inlet), and the upper
+ones at 13.94, 13.69 and 14.17. Their means, 3.81 and 13.93, are centered on the port axis (8.87 against 8.9).
+The model's lower pair moves from 4.2, an earlier reading without the bias check, to 3.8. S5 needed the check
+most: its inlet end tilts, reading 0.47 low at the front and 0.46 high at the back.
+
 ## Per-dimension fit (model against the evidence)
 
 | Dimension | Published (S1 table) | Drawn (S1) | Photo fits | Model | Uncertainty |
@@ -230,7 +236,7 @@ photo's bias (from the same edge checks as the FLOW label, extrapolated from z 0
 | DC jack x | | 41.10 | S8 41.03, S6 41.08, S8 41.49 (back-projected; the DB-9 check's pose test) | 41.10 | ± 0.3 |
 | DB-9 center x | | zone 48.0 to 77.7 (connector callout) | S8 72.15 (jack ratio 72.11), S8 71.13, S6 72.21; S6 keypoints only 70.58, 71.43; S5 66.38 (pasted in) | 71.8 | ± 0.7 |
 | DB-9 shell, post tops above H | | | S5 4.58 ± 0.04, 5.10 ± 0.04; other units' posts 4.5 to 5.2 | 4.6, 5.1 | ± 0.3 |
-| Flow-body end screws z | | 3.4, 11.2 (short tier) | S5 4.2, 13.7; S4 4.2, 14.3; S7 3.8, 14.1 | 4.2, 13.9 | ± 0.4 |
+| Flow-body end screws z | | 3.4, 11.2 (short tier) | less each end face's bias: S4 3.79, 13.94; S5 3.75, 13.69; S7 3.89, 14.17 | 3.8, 13.9 | ± 0.25 |
 | Housing outlet end: Torx z, plug z | | 99.42, 31.06; 50.70 (side view, stretched) | S4 99.49, 30.88; 50.67 (less the face's 0.5 to 0.8 bias) | 99.42, 31.06; 50.70 | ± 0.2 |
 | Housing end seams y (inlet, outlet) | | 12.785, 13.86 | S4 outlet 13.4 (through the plug); S7 inlet 12.8 to 15.3 | 12.785, 13.86 | ± 0.5 |
 | FLOW recess x0, x1, z0, z1 | | not drawn | less each photo's bias: S4 39.3, 81.25, 8.2, 16.6; S5 39.8, 82.9, 8.85, 16.7; S7 39.8, 82.3 (older label, z 4.1 to 12.8) | 39.7, 82.1, 8.55, 16.65 | ± 0.5 |
@@ -244,7 +250,7 @@ photo's bias (from the same edge checks as the FLOW label, extrapolated from z 0
   layout (keypoint errors 0.3 to 0.6 mm); the heights of the outlet end's Torx screws and plug (S4, ± 0.2);
   the housing's bottom edge (27.16; its edge in three photos, bias-corrected, 27.09 to 27.15).
 - **Measured, medium confidence**: the DB-9's position (± 0.7, five units) and heights (± 0.3), the
-  flow-body end screws' heights (± 0.4, three photos), the FLOW label (± 0.5, three photos); the end seams' y (± 0.5: drawn, and S4 reads the outlet one 0.46 nearer mid-depth).
+  flow-body end screws' heights (± 0.25, three photos, centered on the port axis), the FLOW label (± 0.5, three photos); the end seams' y (± 0.5: drawn, and S4 reads the outlet one 0.46 nearer mid-depth).
 - **Guessed**: which side of the DB-9 the D's wide face is on, its flange thickness (0.8), the display
   recess (0.4), the logo key's height (0.1), the keys' 0.25 (drawn 0.22 to 0.29), the 0.25 edge breaks, seam
   and groove depths, the NPT thread depth (10, above the ASME minimum), and everything inside (flow path,

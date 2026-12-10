@@ -34,12 +34,19 @@
   {"id": "S7", "plane": [0, 0.0], "points": {
     "inlet end screw, upper": [83.3, 830.0], "inlet end screw, lower": [127.3, 933.3]},
    "check": {"inlet port center (y 13.35, z 8.9)": [108.3, 883.3]}},
+  {"id": "S5", "plane": [0, 0.0], "points": {
+    "inlet end screw, upper (model y 22.85, z 13.9)": [114.5, 469.7], "inlet end screw, lower (model y 3.77, z 4.2)": [150.7, 532.0]},
+   "check": {"port center y 13.35 z 8.9 (thread outline, vertical extent)": [132.5, 499.8],
+             "flow-body bottom edge z 0 (u 115, alpha)": [115, 524.25], "flow-body bottom edge z 0 (u 145, alpha)": [145, 543.5]}},
   {"id": "S4", "plane": [0, 91.1], "points": {
     "outlet end screw, upper front": [484.4, 68.1], "outlet end screw, upper back": [507.5, 62.8],
     "outlet end screw, lower front": [483.8, 453.0], "outlet end screw, lower back": [506.0, 447.1],
-    "outlet end plug (outline center)": [495.6, 340.0]},
+    "outlet end plug (outline center)": [495.6, 340.0],
+    "flow-body end screw, upper (model y 4.0, z 13.9)": [470.2, 555.8], "flow-body end screw, lower (model y 23.07, z 4.2)": [520.2, 593.8]},
    "check": {"end seam y 13.86 (upper)": [496.6, 75.0], "end seam y 13.86 (lower)": [495.6, 430.0],
              "end face top edge z 103.3 (u 478)": [478, 47.69], "end face top edge z 103.3 (u 507)": [507, 41.56],
-             "housing bottom seam z 27.16 (u 478)": [478, 476.29], "housing bottom seam z 27.16 (u 507)": [507, 466.43]}}
+             "housing bottom seam z 27.16 (u 478)": [478, 476.29], "housing bottom seam z 27.16 (u 507)": [507, 466.43],
+             "port center y 13.35 z 8.9 (thread outline, vertical extent)": [495.0, 574.85],
+             "flow-body bottom edge z 0 (u 475)": [475, 631.74], "flow-body bottom edge z 0 (u 505)": [505, 620.42]}}
  ]
 }
