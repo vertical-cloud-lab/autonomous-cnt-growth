@@ -1,0 +1,185 @@
+# HeatWave Labs 102746: 1.0 in. 1200 C O2/UHV button heater (growth BOM line G11).
+# Reconstruction: HeatWave publishes no CAD for it. Model: build.py (heater, 101689 thermocouple,
+# 101470 inline connector, 101471 beads); stage.py (how it mounts in the growth cell); render.py.
+# Units: mm in the model and the datums; inches where HeatWave's drawings give inches (marked "in").
+# Confidence: high = dimensioned on HeatWave's drawing; medium = measured off the drawing's views
+# (drawn 2:1, but the title block says "do not scale drawing"); low = read from a photo or agent-proposed.
+
+vendor: HeatWave Labs, Inc.
+part_number: "102746"
+dash_numbers:
+  "-01": {stem_length_in: 1.00, body_thickness_in: 0.30, groove_to_stem_end_in: 0.46, note: "default here: long stem, clamp at its groove"}
+  "-02": {stem_length_in: 0.40, body_thickness_in: 0.32, groove_to_stem_end_in: 0.06, note: "short stem, made to sit in HeatWave's 101251 or 101491 shield housings"}
+order_as: "102746-01 (the BOM's G11 line says only 102746; the dash must be on the quote)"
+description: >-
+  1.0 in. diameter button heater, all-alumina body and mounting stem, exposed Ø0.020 in. Pt/Rh element
+  in 14 runs across a recessed face, two power leads, a Ø0.11 in. bore up the stem for HeatWave's
+  101689 Type K thermocouple. Rated 1200 C in oxidizing atmosphere (O2) and UHV.
+link: https://www.cathode.com/h_uhv.htm   # the 102746 entry on HeatWave's substrate-heater page (no per-part page exists)
+price: {low_usd: 2000, high_usd: 5000, basis: quote-placeholder (no public price; growth BOM G11, 2026-12-09)}
+lead_time: {low_days: 42, high_days: 98, basis: estimate (no lead time published)}
+electrical:
+  estimated_operation:   # 102746 rev A1 note 1 (in vacuum; 1 atm H2 needs more: POC-302)
+    - {temperature_c: 800, volts: 6.0, amps: 8.3, watts: 49.8}
+    - {temperature_c: 1000, volts: 7.2, amps: 8.9, watts: 64.1}
+    - {temperature_c: 1200, volts: 9.3, amps: 9.5, watts: 88.4}
+  hot_resistance_ohm_at_1200c: 0.98
+  supply_note: "DC or phase-angle supply of at least 10 V and 10 A with a current limit (cold Pt/Rh resistance is several times lower than hot); HeatWave's 101303 controller has 8/16/32 V taps"
+
+cad_source:
+  rank: "2 (reconstruction from the dimensioned drawing), 3 (photo) for what the drawing does not show"
+  vendor_cad: none published (HeatWave's site, checked 2026-12-10)
+  terms: >-
+    HeatWave's drawings carry "This document is the property of HeatWave Labs. Its contents may not be
+    reproduced or distributed without express written permission of HeatWave Labs." So no drawing,
+    rendering of a drawing, overlay or photo is committed: they are cited by URL with their sha256. The
+    reconstruction (build.py and its outputs) is this repo's own work.
+  sources:   # all fetched with a plain request on 2026-12-10; files kept in /tmp only
+    - {id: D1, what: "drawing 102746 rev A1 (2004, rev A1 2007-01-29): views, Table A, note 1", url: "https://www.cathode.com/pdf/102746a1.pdf", sha256: 6ae970a15903c17d328af2ddece7f5d740b48ab84c11ace447547e3f63753cd7}
+    - {id: D2, what: "drawing 101275 rev K (2013), substrate heater family: dash -40 = 102746-01, -41 = 102746-02", url: "https://www.cathode.com/pdf/101275K.pdf", sha256: cbb482f13f41eb11f8119a395b77a90847e9aab562667ba5a594e6ad2a40ff82}
+    - {id: D3, what: "catalog page 3.1.2: 101251 and 101491 shield assemblies the 102746 fits", url: "https://www.cathode.com/pdf/3.1.2.pdf", sha256: 5ed27e2f6c61e7211f2e47b9161a180dab6129bf3c7c9cf3df24abb0cd530b29}
+    - {id: D4, what: "catalog page 7.1.1: 101471 beads, 101470 inline connector, 101466, 101467, 101468", url: "https://www.cathode.com/pdf/7.1.1.pdf", sha256: 3de2bf6f9ed819a1194dac6141ce61b126af825b39dd872c845ac6263d5a621e}
+    - {id: D5, what: "drawing 101689 rev A: Type K thermocouple, Table A", url: "https://www.cathode.com/pdf/101689a.pdf", sha256: 9fdba88fffd7e83db0cc79953174dabeaa3a795ced802ad2b72670f350859623}
+    - {id: D6, what: "catalog page 3.1.1: UHV button heaters 101136-8, sample clips 101479, caps 101028", url: "https://www.cathode.com/pdf/3.1.1.pdf", sha256: a43d9b68418ae7a0116c126cc2b9eb2b9461f3babe84096f25453bd5211f0a60}
+    - {id: P1, what: "HeatWave's product photo shown with the 102746 entry (camera EXIF date 2000-07-15, so it predates the 2004 drawing)", url: "https://www.cathode.com/1graphics/Image011%20(1)trimwhite.jpg", sha256: 1f7d34b918afaac0ef8ea4435f04be3e5fca184ff6b8cba67e3412490d9b3341}
+  video: none found (no HeatWave setup or unboxing video for this heater on YouTube or HeatWave's site, searched 2026-12-10)
+
+features:   # every feature, its source and confidence
+  button: {what: "Ø1.00 in. disc, 0.30 in. (-01) or 0.32 in. (-02) thick, all alumina", source: "D1 Ø1.00, Table A 'A'; D2 'A', 'B'", confidence: high}
+  element_field: {what: "recess Ø0.84 in., 0.040 in. deep, inside a rim; the rim top is the heating surface", source: "diameter measured on D1's face view (0.839 of the OD); depth from P1", confidence: "medium (diameter), low (depth)"}
+  element: {what: "14 straight runs of Ø0.020 in. Pt/Rh wire at 0.060 in. pitch, parallel to Y, in grooves 0.026 in. wide and 0.015 in. deep; the turns between runs pass inside the alumina and are not drawn", source: "wire from D1 note; count and pitch (0.0598) measured on D1's face view; grooves from P1", confidence: "high (wire), medium (count, pitch), low (grooves)"}
+  wire_end_holes: {what: "two Ø0.030 in. holes where the element ends dive to the leads, at x = ±0.38, y = -0.152 in.", source: "measured on D1's face view (±0.379, 0.152)", confidence: medium}
+  stem: {what: "Ø0.25 in. alumina stem, 1.00 in. (-01) or 0.40 in. (-02) below the button", source: "D1 Ø.25, Table A 'L'; D2 'C' = 'B' + 'L'", confidence: high}
+  clip_groove: {what: "0.03 in. wide, 0.02 in. deep (bottom Ø0.21 in.), far edge 0.46 in. (-01) or 0.06 in. (-02) from the stem end", source: "D1 '.03', '.02', Table A 'B'", confidence: "high (as tabulated); the view draws it 0.025 in. (0.64 mm) farther from the stem end than B = .46: confirm on the part"}
+  tc_bore: {what: "Ø0.11 in., open at the stem end, blind 0.080 in. under the heating surface", source: "D1 'Ø.11 Thru'; depth agent-proposed (D3 brings its thermocouple to within 0.05 in. of the sample)", confidence: "high (diameter), low (depth)"}
+  leads: {what: "two leads parallel to the stem, 1.25 in. below the button at x = ±0.38, y = -0.152 in.; a Ø0.020 in. core wrapped with a fine coil to Ø0.042 in., bare for the last 0.075 in.", source: "D1 '1.25', side view; positions and diameters measured", confidence: "high (length), medium (rest); material Pt/Rh assumed (D1 says only 'Power Lead')"}
+
+fidelity:   # model against HeatWave's drawing; overlays of the model's edges on the drawing's views were made in /tmp and not committed
+  method: >-
+    build.py --check measures the solid (sections and bounding boxes) against every dimension HeatWave
+    puts on D1 and D2 (limit 2 %). The model's B-rep edges were projected onto D1's face and side
+    views at the drawing's measured scale (38.82 px/mm at 500 dpi, the view is drawn 1.4 % under 2:1)
+    and the residuals read off the overlay.
+  dimensioned: {result: "0.00 % on OD, thickness, stem diameter and length, groove, bore and lead length (built to the numbers)"}
+  measured_on_views:
+    - {feature: button thickness (side view), drawing_mm: 7.60, model_mm: 7.62, diff_pct: 0.3}
+    - {feature: stem length (side view), drawing_mm: 25.40, model_mm: 25.40, diff_pct: 0.0}
+    - {feature: stem diameter (side view), drawing_mm: 6.39, model_mm: 6.35, diff_pct: -0.6}
+    - {feature: thermocouple bore (side view), drawing_mm: 2.83, model_mm: 2.79, diff_pct: -1.3}
+    - {feature: lead length (side view), drawing_mm: 31.74, model_mm: 31.75, diff_pct: 0.0}
+    - {feature: element field diameter (face view), drawing_mm: 21.30, model_mm: 21.34, diff_pct: 0.2}
+    - {feature: run pitch (face view), drawing_mm: 1.520, model_mm: 1.524, diff_pct: 0.3}
+    - {feature: wire-end hole x (face view), drawing_mm: 9.63, model_mm: 9.65, diff_pct: 0.2}
+    - {feature: lead offset y (face view 3.86, side view 3.94), drawing_mm: 3.90, model_mm: 3.86, diff_pct: -1.0}
+    - {feature: lead coil end to lead end (side view), drawing_mm: 1.88, model_mm: 1.91, diff_pct: 1.4}
+    - {feature: clip groove far edge to stem end (side view, as drawn), drawing_mm: 12.34, model_mm: 11.68, diff_pct: -5.3, note: "model follows Table A (B = .46 in.); the view is not to scale here"}
+  photo_check: "P1 agrees on the raised rim, the recessed grooved field, the stem and the two leads near the rim on one side; P1 shows a shorter stem than the -01's (it predates the dash numbers)"
+
+mating:   # what the heater joins, with this repo's choice for the growth cell (stage.py)
+  carrier: "the 44 x 32 x 1.6 mm fused quartz carrier (G30) rests on the rim top (datum heating_surface); the runs sit 0.9 mm below it"
+  stem_clamp: "split 316 stainless clamp whose 0.60 mm rib sits in the clip groove (stage.py; custom, BYU shop)"
+  thermocouple: {part: "HeatWave 101689-01", insulator: "Ø0.094 in. alumina double bore (ADB-094025), 1.50 in. long", wires: "Type K 24 AWG bare, 60 in.", fit: "0.20 mm radial gap in the Ø0.11 in. bore", source: D5}
+  power: {part: "HeatWave 101470-03 inline power connection (BeCu, 0.50 in. long, 0.072 in. bore, 20 A, 400 C in vacuum)", joins: "the lead's bare end to 16 AWG OFE copper", source: D4}
+  insulation: {part: "HeatWave 101471-01 fish-spine beads (95 % alumina, 450 C, 0.100 in. OD, 0.053 in. ID)", source: D4}
+  feedthrough: {part: "Accu-Glass 15D-4TC2P-450 (Accu-Glass part 100800)", what: "4.50 in. CF flange, D-type insert with 2 Type K pairs and 2 power pins (20 A); 250 C max", link: "https://www.accuglassproducts.com/15d-4tc2p-450", price_usd: 514.00, read: 2026-12-10}
+  in_vacuum_connector: {part: "Accu-Glass 100970 (2 TC pair and 2 power, female, PEEK)", link: "https://www.accuglassproducts.com/thermocouple/uhv-components/2-tc-2-power-connector-female", price_usd: 203.00, read: 2026-12-10}
+  air_side_cable: {part: "Accu-Glass 100840 (2 TC pairs and 2 power, Delrin D-type, 96 in.)", link: "https://www.accuglassproducts.com/thermocouple/air-cables-components/2-tc-2-power-air-service-cable-assembly", price_usd: 349.00, read: 2026-12-10}
+  alternatives:
+    - "HeatWave 101251 shield housing with the 102746-02 (D3: SST body Ø1.10 x 1.35 in., Mo rear shields, threaded holes in the back): better efficiency, but its Ø1.10 in. body leaves the robot fork's tines 2.2 mm, under the 3 mm limit"
+    - "HeatWave 102006 power and thermocouple feedthrough on a CF flange (custom, quote only; no drawing published)"
+
+open_questions:   # for the quote (drafted by the vendor task; nothing sent)
+  - "Dash number: -01 (1.00 in. stem) for the clamp at the groove"
+  - "Clip groove position on the -01: Table A gives 0.46 in. from the stem end; the view draws it at about 0.49 in."
+  - "Depth of the recess and of the thermocouple bore; lead material (Pt/Rh?)"
+  - "Use in 1 atm H2 with C2H4 at 750 to 950 C: rating, expected life, power (POC-302)"
+  - "Maximum lead and stem temperature at the clamp in 1 atm H2, so the stage and the 101470 connectors (400 C) can be checked"
+
+# Named mating datums in the part frame (origin: center of the heating surface; +Z out of it; leads on -Y).
+# Generated by 'python build.py --datums'; build.py's self-check fails if they drift from the code.
+datums:
+  '-01':
+    heating_surface:
+      point: [0, 0, 0]
+      normal: [0, 0, 1]
+      note: top of the alumina rim; a carrier or sample rests here
+    element_field:
+      point: [0, 0, -1.016]
+      normal: [0, 0, 1]
+      diameter: 21.336
+      note: floor of the recess holding the exposed runs
+    button_od:
+      diameter: 25.4
+      z: [-7.62, 0]
+    back_face:
+      point: [0, 0, -7.62]
+      normal: [0, 0, -1]
+    stem_axis:
+      point: [0, 0, 0]
+      direction: [0, 0, -1]
+      diameter: 6.35
+    stem_end:
+      point: [0, 0, -33.02]
+      normal: [0, 0, -1]
+    clip_groove:
+      z: [-21.336, -20.574]
+      bottom_diameter: 5.334
+      note: 'mounting point: the stage clamps the stem here'
+    tc_bore:
+      entry: [0, 0, -33.02]
+      direction: [0, 0, 1]
+      diameter: 2.794
+      top_z: -2.032
+    lead_exit_+x:
+      point: [9.652, -3.861, -7.62]
+      direction: [0, 0, -1]
+    lead_exit_-x:
+      point: [-9.652, -3.861, -7.62]
+      direction: [0, 0, -1]
+    lead_end_+x:
+      point: [9.652, -3.861, -39.37]
+    lead_end_-x:
+      point: [-9.652, -3.861, -39.37]
+  '-02':
+    heating_surface:
+      point: [0, 0, 0]
+      normal: [0, 0, 1]
+      note: top of the alumina rim; a carrier or sample rests here
+    element_field:
+      point: [0, 0, -1.016]
+      normal: [0, 0, 1]
+      diameter: 21.336
+      note: floor of the recess holding the exposed runs
+    button_od:
+      diameter: 25.4
+      z: [-8.128, 0]
+    back_face:
+      point: [0, 0, -8.128]
+      normal: [0, 0, -1]
+    stem_axis:
+      point: [0, 0, 0]
+      direction: [0, 0, -1]
+      diameter: 6.35
+    stem_end:
+      point: [0, 0, -18.288]
+      normal: [0, 0, -1]
+    clip_groove:
+      z: [-16.764, -16.002]
+      bottom_diameter: 5.334
+      note: 'mounting point: the stage clamps the stem here'
+    tc_bore:
+      entry: [0, 0, -18.288]
+      direction: [0, 0, 1]
+      diameter: 2.794
+      top_z: -2.032
+    lead_exit_+x:
+      point: [9.652, -3.861, -8.128]
+      direction: [0, 0, -1]
+    lead_exit_-x:
+      point: [-9.652, -3.861, -8.128]
+      direction: [0, 0, -1]
+    lead_end_+x:
+      point: [9.652, -3.861, -39.878]
+    lead_end_-x:
+      point: [-9.652, -3.861, -39.878]
+
