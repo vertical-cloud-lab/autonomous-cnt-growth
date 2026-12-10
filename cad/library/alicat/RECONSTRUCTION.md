@@ -204,6 +204,13 @@ residual (3.3 px at 0.18 mm per px). Less that bias, the four Torx screws sit at
 seam (12.785) mirrors that about mid-depth, so one side view may show it mirrored, but S7's inlet end is too
 dark to settle it (12.8 to 15.3). Both stay as drawn, inside 2 % of D.
 
+**Housing bottom, from its edge.** The shape-free fits of stage 2 put the housing's bottom at 26.72 (S5) and
+26.76 (S7), 0.4 below the drawn 27.16, but that height barely moves their silhouettes. Read directly instead,
+the edge between the black housing and the main block, back-projected onto y = 0 and corrected for each
+photo's bias (from the same edge checks as the FLOW label, extrapolated from z 0 and 17.66), sits at 27.13
+(S4), 27.15 (S5) and 27.09 (S7). Their mean, 27.12, is 0.04 from the model; raw, they read 27.64, 27.42 and
+27.12 ([`validation/label_bias.json`](validation/label_bias.json)).
+
 ## Per-dimension fit (model against the evidence)
 
 | Dimension | Published (S1 table) | Drawn (S1) | Photo fits | Model | Uncertainty |
@@ -215,7 +222,7 @@ dark to settle it (12.8 to 15.3). Both stay as drawn, inside 2 % of D.
 | B, port from the front | 13.3 mm and 0.53 in. (both roundings hold for 13.335 to 13.35) | 13.33 to 13.38 | | 13.35 (D/2, centered) | ± 0.05 |
 | C, E, F, G (mounting holes) | 3.2, 23.5, 3.8, 56.5 | 3.38, 23.49, 3.84, 56.68 | | 3.2, 23.5, 3.8, 56.5 | exact |
 | Lower tier top | | 14.69 | S5 17.58 ± 0.08, S4 17.55 ± 0.11, S7 17.59 ± 0.08 | 17.60 | ± 0.15 |
-| Housing bottom | | 24.24 | S5 26.72 ± 0.15, S4 27.15 ± 0.20, S7 26.76 ± 0.09 | 27.16 | ± 0.4 |
+| Housing bottom | | 24.24 | edge, less each photo's bias: S4 27.13, S5 27.15, S7 27.09 (shape fits, weakly constrained: S5 26.72 ± 0.15, S4 27.15 ± 0.20, S7 26.76 ± 0.09) | 27.16 | ± 0.2 |
 | Housing height | 60.3 wide (meter, S2) | 76.14 | SfM (V2) 76.6 ± 0.5; S7 76.25; S4 76.44; S5 78.08 | 76.14 | ± 0.5 |
 | Valve can top | | 53.23 | S5 56.32 ± 0.12, S7 55.82 ± 0.09 (S4 68.94, taller can) | 56.14 | ± 0.3 |
 | Valve can diameter | | 26.56 | | 26.56 | ± 0.1 |
@@ -234,10 +241,10 @@ dark to settle it (12.8 to 15.3). Both stay as drawn, inside 2 % of D.
   every horizontal feature position and size (housing, channels, plates, display, keys, logo key, valve can,
   screws, DC jack, plug) to about 0.1 mm; the lower tier's height (three photos from two sources within 0.04 mm),
   and with it H; the housing's height (drawn 76.14; structure from motion 76.6 ± 0.5); the display and key
-  layout (keypoint errors 0.3 to 0.6 mm); the heights of the outlet end's Torx screws and plug (S4, ± 0.2).
+  layout (keypoint errors 0.3 to 0.6 mm); the heights of the outlet end's Torx screws and plug (S4, ± 0.2);
+  the housing's bottom edge (27.16; its edge in three photos, bias-corrected, 27.09 to 27.15).
 - **Measured, medium confidence**: the DB-9's position (± 0.7, five units) and heights (± 0.3), the
-  flow-body end screws' heights (± 0.4, three photos), the FLOW label (± 0.5, three photos), the housing's
-  bottom edge (± 0.4: S5 and S7 put it 0.4 below the drawn 27.16, S4 on it); the end seams' y (± 0.5: drawn, and S4 reads the outlet one 0.46 nearer mid-depth).
+  flow-body end screws' heights (± 0.4, three photos), the FLOW label (± 0.5, three photos); the end seams' y (± 0.5: drawn, and S4 reads the outlet one 0.46 nearer mid-depth).
 - **Guessed**: which side of the DB-9 the D's wide face is on, its flange thickness (0.8), the display
   recess (0.4), the logo key's height (0.1), the keys' 0.25 (drawn 0.22 to 0.29), the 0.25 edge breaks, seam
   and groove depths, the NPT thread depth (10, above the ASME minimum), and everything inside (flow path,

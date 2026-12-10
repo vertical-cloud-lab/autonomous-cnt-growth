@@ -75,7 +75,8 @@ def recon_features() -> list[dict]:
         "(302, 303, 304, 316L, 430FR stainless, no aluminum)", "high (x), medium (edge break)")
     add("lower flow-body tier top (inlet and valve blocks; main-block seam 0.06 higher)", f"{r3(M.Z_BLK)}; {r3(M.Z_SEAM)}",
         "S4 and S5 camera fits 17.55 +- 0.11 and 17.58 +- 0.08 (drawn 14.69): see fitted", "high (photo fits agree)")
-    add("main block up to the housing (band), housing bottom", r3(M.Z_HB), "drawn 24.244 + DZ; S4/S5 fits 27.15 / 26.72", "medium-high")
+    add("main block up to the housing (band), housing bottom", r3(M.Z_HB),
+        "drawn 24.244 + DZ; the edge in S4, S5 and S7, bias-corrected: 27.13, 27.15, 27.09 (validation/label_bias.json)", "high")
     add("FLOW recess on the main block front: rounded rectangle, 0.2 deep, with the arrow and FLOW lettering engraved 0.1",
         {"recess": list(M.FLOW_RECESS), "arrow": M.FLOW_ARROW, "text": M.FLOW_TEXT},
         "S4, S5 and S7 back-projected on y = 0 with their validated cameras (validation/label_check.json), less each "
@@ -148,7 +149,12 @@ def fitted_table(fits: dict) -> list[dict]:
         row("mounting C, E, F, G", "3.2, 23.5, 3.8, 56.5", "3.38, 23.49, 3.84, 56.68", None, "3.2, 23.5, 3.8, 56.5", "exact", "table (mm)"),
         row("lower tier top (z_fb)", None, 14.685, {"S5": s5["z_fb"], "S4": s4["z_fb"], "S7 (used in no earlier fit)": s7["z_fb"], "S5 shift model": round(14.716 + sh["dz"][0], 3)},
             r3(M.Z_BLK), "+-0.15", "photo fits; the drawing's tier is 2.9 short (the one correction to the drawing)"),
-        row("housing bottom (z_ub)", None, 24.244, {"S5": s5["z_ub"], "S4": s4["z_ub"], "S7": s7["z_ub"]}, r3(M.Z_HB), "+-0.3", "drawn + DZ"),
+        row("housing bottom (z_ub)", None, 24.244,
+            {"S5 shape fit": s5["z_ub"], "S4 shape fit": s4["z_ub"], "S7 shape fit": s7["z_ub"],
+             **{f"{k} edge, less its bias": v["housing_bottom"]["z"] for k, v in lb["views"].items()}},
+            r3(M.Z_HB), "+-0.2", "drawn + DZ; the edge between the black housing and the main block, back-projected on y = 0 and "
+            "corrected for each photo's bias (validation/label_bias.json), agrees across the three photos to 0.06; the shape "
+            "fits constrain this height only weakly"),
         row("housing height (z_top - z_ub)", None, 76.143, {"S5": round(s5["z_top"][0] - s5["z_ub"][0], 2), "S4": round(s4["z_top"][0] - s4["z_ub"][0], 2), "S7": round(s7["z_top"][0] - s7["z_ub"][0], 2), "SfM (V2)": [76.6, 0.5]},
             r3(M.H - M.Z_HB), "+-0.5", "drawn; SfM on video V2 gives 76.6 +- 0.5 (validation/sfm), S4 agrees within 0.3; S5 1.9 "
             "taller, but its free H, 104.8, contradicts the table"),

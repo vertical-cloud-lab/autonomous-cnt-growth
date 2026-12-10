@@ -108,8 +108,8 @@ reconstruction:
   confidence: high (photo fits agree)
 - feature: main block up to the housing (band), housing bottom
   value_mm: 27.157
-  source: drawn 24.244 + DZ; S4/S5 fits 27.15 / 26.72
-  confidence: medium-high
+  source: 'drawn 24.244 + DZ; the edge in S4, S5 and S7, bias-corrected: 27.13, 27.15, 27.09 (validation/label_bias.json)'
+  confidence: high
 - feature: 'FLOW recess on the main block front: rounded rectangle, 0.2 deep, with the arrow and FLOW lettering
     engraved 0.1'
   value_mm:
@@ -352,12 +352,17 @@ fitted:
   published: null
   drawn_S1: 24.244
   photo_fits:
-    S5: 26.72 +- 0.15
-    S4: 27.15 +- 0.20
-    S7: 26.76 +- 0.09
+    S5 shape fit: 26.72 +- 0.15
+    S4 shape fit: 27.15 +- 0.20
+    S7 shape fit: 26.76 +- 0.09
+    S4 edge, less its bias: 27.13
+    S5 edge, less its bias: 27.15
+    S7 edge, less its bias: 27.09
   model: 27.157
-  uncertainty: +-0.3
-  basis: drawn + DZ
+  uncertainty: +-0.2
+  basis: drawn + DZ; the edge between the black housing and the main block, back-projected on y = 0 and corrected
+    for each photo's bias (validation/label_bias.json), agrees across the three photos to 0.06; the shape fits constrain
+    this height only weakly
 - dimension: housing height (z_top - z_ub)
   published: null
   drawn_S1: 76.143

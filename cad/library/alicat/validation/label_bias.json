@@ -53,6 +53,18 @@
     "text bottom-right": {
      "x": 67.58,
      "z": 12.41
+    },
+    "housing bottom edge (u 206)": {
+     "x": 40.29,
+     "z": 27.03
+    },
+    "housing bottom edge (u 305)": {
+     "x": 60.25,
+     "z": 27.13
+    },
+    "housing bottom edge (u 404)": {
+     "x": 80.05,
+     "z": 27.23
     }
    },
    "recess": {
@@ -65,6 +77,11 @@
     "x0": 40.99,
     "x_tip": 79.26,
     "z": 11.0
+   },
+   "housing_bottom": {
+    "z": 27.13,
+    "raw": 27.64,
+    "n": 3
    },
    "text": {
     "x_c": 60.03,
@@ -112,6 +129,18 @@
     "arrow tip": {
      "x": 80.46,
      "z": 11.25
+    },
+    "housing bottom edge (u 304)": {
+     "x": 40.75,
+     "z": 27.22
+    },
+    "housing bottom edge (u 370)": {
+     "x": 60.49,
+     "z": 27.14
+    },
+    "housing bottom edge (u 433)": {
+     "x": 80.24,
+     "z": 27.1
     }
    },
    "recess": {
@@ -124,6 +153,11 @@
     "x0": 42.47,
     "x_tip": 80.46,
     "z": 11.26
+   },
+   "housing_bottom": {
+    "z": 27.15,
+    "raw": 27.42,
+    "n": 3
    }
   },
   "S7": {
@@ -170,6 +204,18 @@
     "arrow tip": {
      "x": 79.76,
      "z": 7.34
+    },
+    "housing bottom edge (u 460)": {
+     "x": 40.44,
+     "z": 27.11
+    },
+    "housing bottom edge (u 612)": {
+     "x": 60.36,
+     "z": 27.08
+    },
+    "housing bottom edge (u 760)": {
+     "x": 80.46,
+     "z": 27.08
     }
    },
    "recess": {
@@ -182,6 +228,11 @@
     "x0": 41.46,
     "x_tip": 79.76,
     "z": 7.77
+   },
+   "housing_bottom": {
+    "z": 27.09,
+    "raw": 27.12,
+    "n": 3
    }
   }
  },
@@ -201,7 +252,8 @@
    "x_c": 60.03,
    "z0": 12.41,
    "cap": 2.82
-  }
+  },
+  "housing_bottom": 27.12
  },
  "spread": {
   "recess": {

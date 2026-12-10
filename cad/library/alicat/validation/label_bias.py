@@ -8,7 +8,9 @@ sit on edges whose position is known: the block seam (x 30.84) and outlet edge (
 z 17.66 and the bottom edge (z 0) for z. Per photo, the x error is fitted as a + b x, and the z error as
 a + b x + c z (least squares), and subtracted from the label points. The edge breaks (0.25) and the bright
 chamfer S4 shows at the block seam leave about +-0.15 in each check, which is the floor of the result.
-S7 shows an older label 4 mm lower, so it counts for the x values only.
+S7 shows an older label 4 mm lower, so it counts for the x values only. The housing's bottom edge (the black
+housing over the main block, z 27.16 in the model) is read the same way; its z bias is extrapolated from z 0 and
+17.66, so it carries about +-0.2.
 """
 from __future__ import annotations
 
@@ -63,6 +65,10 @@ def main() -> int:
                         "z1": round(np.mean([P[k]["z"] for k in P if k.startswith("recess top")]), 2)},
              "arrow": {"x0": P["arrow shaft start"]["x"], "x_tip": P["arrow tip"]["x"],
                        "z": round((P["arrow shaft start"]["z"] + P["arrow tip"]["z"]) / 2, 2)}}
+        hb = [P[k]["z"] for k in P if k.startswith("housing bottom edge")]
+        if hb:
+            v["housing_bottom"] = {"z": round(float(np.mean(hb)), 2), "raw": round(float(np.mean(
+                [r["points"][k]["z"] for k in r["points"] if k.startswith("housing bottom edge")])), 2), "n": len(hb)}
         if "text top-left" in P:
             v["text"] = {"x_c": round((P["text top-left"]["x"] + P["text bottom-right"]["x"]) / 2, 2),
                          "z0": P["text bottom-right"]["z"], "cap": round(P["text top-left"]["z"] - P["text bottom-right"]["z"], 2)}
@@ -75,7 +81,8 @@ def main() -> int:
     out["mean"] = {"recess": {"x0": mean(xs, "recess", "x0"), "x1": mean(xs, "recess", "x1"),
                               "z0": mean(zs, "recess", "z0"), "z1": mean(zs, "recess", "z1")},
                    "arrow": {"x0": mean(xs, "arrow", "x0"), "x_tip": mean(xs, "arrow", "x_tip"), "z": mean(zs, "arrow", "z")},
-                   "text": V["S4"].get("text")}
+                   "text": V["S4"].get("text"),
+                   "housing_bottom": round(float(np.mean([V[i]["housing_bottom"]["z"] for i in xs if "housing_bottom" in V[i]])), 2)}
     out["spread"] = {"recess": {"x0": spread(xs, "recess", "x0"), "x1": spread(xs, "recess", "x1"),
                                 "z0": spread(zs, "recess", "z0"), "z1": spread(zs, "recess", "z1")},
                      "arrow": {"x0": spread(xs, "arrow", "x0"), "x_tip": spread(xs, "arrow", "x_tip"), "z": spread(zs, "arrow", "z")}}
