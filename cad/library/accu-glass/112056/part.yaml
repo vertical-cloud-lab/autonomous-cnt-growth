@@ -80,3 +80,4 @@ vendor_cad:
     sha256: 8d75cb2a3227bf922541ee39217d0d908f12e63b0cda9be2ce67658888471413
     member: 112056.stp
   frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)
+fidelity_compare: {stroke: 4.839}   # the maker's STEP is drawn with the shaft 4.84 mm into its 1 in. stroke (bounding box z -217.42 to 96.28)

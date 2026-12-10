@@ -1,21 +1,29 @@
 """Renders for the mechanical-testing module (imported by model.py --render; needs xvfb-run).
 
-Stills: overview, in-situ hot-end cutaway, in-situ cold-end cutaway, at-line station. Animation:
-the forest growing against the in-situ punch with the reeds vibrating (motion exaggerated), an
-at-line compression and oscillation, and the robot transfer along the corridor that model.py
-checks. Every frame is tagged as a render of a concept, not a photo.
+Stills: overview, in-situ hot-end cutaway, in-situ cold end (KF chain, bellows, DRV225), the load
+cell inside the KF50 tee (cutaway), at-line station. Animation: the forest growing against the
+in-situ punch with the reeds vibrating (motion exaggerated), an at-line compression and oscillation,
+and the robot transfer along the corridor that model.py checks. Turntable: the in-situ cold end and
+the at-line station. Every frame says it is a render, not a photo.
 """
 from __future__ import annotations
 
 import math
+import os
 import tempfile
 from pathlib import Path
 
 import numpy as np
 
 CUT = {"reactor_tube", "reactor_furnace", "reactor_end_cap", "probe_sheath", "probe_spider",
-       "probe_heat_shield", "probe_bellows"}
-TAG = "Render of a concept (round 2, KF40), not a photo; bought parts are envelopes"
+       "probe_heat_shield", "probe_bellows", "probe_kf_tee", "probe_reducer_reactor", "probe_reducer_bellows",
+       "probe_reducer_branch"}
+CUT_PREFIX = ("kf_ring_", "kf_oring_", "kf_clamp_")
+TAG = "Render, not a photo: revision B, bought parts from cad/library (reconstructed from the makers' drawings)"
+
+
+def _is_cut(n):
+    return n in CUT or n.startswith(CUT_PREFIX)
 
 
 def _meshes(build, p, config, tmp: Path):
@@ -30,7 +38,7 @@ def _meshes(build, p, config, tmp: Path):
     return parts, meshes
 
 
-def _plot(parts, meshes, cam, size, labels=None, cut=False, override=None, hide=()):
+def _plot(parts, meshes, cam, size, labels=None, cut=False, override=None, hide=(), normal=(0, 1, 0)):
     import pyvista as pv
     pl = pv.Plotter(off_screen=True, window_size=size)
     pl.set_background("white")
@@ -40,11 +48,11 @@ def _plot(parts, meshes, cam, size, labels=None, cut=False, override=None, hide=
         m = (override or {}).get(n, meshes[n])
         if m is None:
             continue
-        if cut and n in CUT:
-            m = m.clip(normal=(0, 1, 0), origin=(0, 0, 0), invert=False)
+        if cut and _is_cut(n):
+            m = m.clip(normal=normal, origin=(0, 0, 0), invert=False)
             if m.n_points == 0:
                 continue
-        op = d["opacity"] if not (cut and n in CUT and n != "reactor_furnace") else max(d["opacity"], 0.6)
+        op = d["opacity"] if not (cut and _is_cut(n) and n != "reactor_furnace") else max(d["opacity"], 0.6)
         pl.add_mesh(m, color=d["color"], opacity=op, smooth_shading=True, split_sharp_edges=True)
     if labels:
         pts = np.array([xyz for xyz, _ in labels], dtype=float)
@@ -80,15 +88,16 @@ def render_all(build, p, out: Path) -> list[str]:
     c = lambda n: ((bb[n].xmin + bb[n].xmax) / 2, (bb[n].ymin + bb[n].ymax) / 2, (bb[n].zmin + bb[n].zmax) / 2)
     top = lambda n: ((bb[n].xmin + bb[n].xmax) / 2, (bb[n].ymin + bb[n].ymax) / 2, bb[n].zmax)
     ox, oy, oz = p.atline_at
+    sx, sy, sz = ox + p.x_spec, oy + p.y_spec, oz + p.opt_z      # the at-line forest
     written = []
 
     # 1. overview
     lab = [(top("reactor_furnace"), "growth reactor (placeholder, growth child)"),
-           (c("probe_bellows"), "in-situ probe: bellows feedthrough"),
-           (top("probe_stage"), "probe stage"),
+           (c("probe_kf_tee"), "in-situ probe: KF50 tee with the load cell"),
+           (top("probe_stage"), "DRV225 actuator"),
            (top("atline_column"), "at-line test station"),
            (top("reed_sensor"), "reed readout (laser)")]
-    img = _plot(parts, meshes, [(-250, -1650, 950), (230, -180, -20), (0, 0, 1)], (1600, 900), lab)
+    img = _plot(parts, meshes, [(-150, -1900, 1100), (330, -200, -40), (0, 0, 1)], (1600, 900), lab)
     imageio.imwrite(out / "overview.png", _caption(img, [TAG]))
     written.append("overview.png")
 
@@ -103,26 +112,40 @@ def render_all(build, p, out: Path) -> list[str]:
     written.append("insitu_hot_end.png")
 
     # 3. in-situ cold end
-    lab = [(c("probe_load_cell"), "load cell (inside the gas, cold end)"), (c("probe_spider"), "sheath mount"),
-           (c("probe_heat_shield"), "radiation shield"), (c("probe_bellows"), "bellows feedthrough (KF40)"),
-           (c("probe_feedthrough"), "electrical feedthrough (load cell, thermocouple)"),
-           (c("probe_kf_tee"), "KF40 tee"),
-           (top("probe_stage"), "stage outside the gas"), (c("reactor_end_cap"), "end cap (placeholder)")]
-    cam = [(520, -700, 300), (560, 0, -10), (0, 0, 1)]
-    img = _plot(parts, meshes, cam, (1600, 900), lab, cut=True)
-    imageio.imwrite(out / "insitu_cold_end.png", _caption(img, ["In-situ probe, cold end, cut at the tube axis", TAG]))
+    lab = [(top("kf_clamp_j2"), "QF50-200-C clamp, QF50-200-SRV ring"), (c("probe_feedthrough"), "9D-K40 feedthrough"),
+           (top("probe_bellows"), "PHTL-K40-1 bellows push-pull"), (top("probe_return_spring"), "1986K22 return spring"),
+           (top("probe_stage"), "DRV225 actuator"), (c("probe_air_cable"), "9D air cable"),
+           (top("probe_frame"), "frame: collar on the PHTL body, cheeks for the DRV225"),
+           (top("kf_clamp_j1"), "QF40-150-C on the end cap's KF40 port"), (c("reactor_end_cap"), "end cap (placeholder)")]
+    cam = [(560, -760, 420), (760, -40, -10), (0, 0, 1)]
+    img = _plot(parts, meshes, cam, (1600, 900), lab)
+    imageio.imwrite(out / "insitu_cold_end.png", _caption(img, ["In-situ probe, cold end: KF chain, bellows, actuator", TAG]))
     written.append("insitu_cold_end.png")
 
+    # 3b. the load cell inside the KF50 tee, cut at z = 0 (looking down)
+    lab = [(c("probe_load_cell"), "GSO-100 (1 N) in the tee's branch"), (c("probe_cell_hub"), "hub on the PHTL shaft"),
+           (c("probe_cell_plate"), "cell plate"), (c("probe_overload_cartridge"), "overload cartridge"),
+           (c("probe_vac_cable"), "PEEK 9D cable"), (c("probe_thermocouple"), "thermocouple plug"),
+           (c("probe_reducer_branch"), "QF50XQF40 reducer")]
+    cam = [(560, -40, 330), (600, -45, 0), (0, 1, 0)]
+    img = _plot(parts, meshes, cam, (1600, 900), lab, cut=True, normal=(0, 0, -1))
+    imageio.imwrite(out / "insitu_tee_cell.png", _caption(img, ["In-situ probe: load cell in the KF50 tee, cut at the axis (top view)", TAG]))
+    written.append("insitu_tee_cell.png")
+
     # 4. at-line station
-    lab = [(c("atline_z_stage"), "Z stage"), (c("atline_load_cell_1n"), "load cell"), (c("atline_piezo"), "piezo"),
-           (c("atline_lens"), "telecentric lens"), (c("atline_backlight"), "backlight"),
-           (c("atline_laser_sensor"), "displacement sensor"), (c("specimen_carrier"), "carrier on kinematic mount"),
-           (top("bend_fixture"), "four-point bend fixture"), (c("atline_punch"), "flat punch")]
-    cam = [(ox - 330, oy - 420, oz + 260), (ox + 10, oy, oz + 60), (0, 0, 1)]
+    lab = [(c("atline_z_stage"), "MTS25/M-Z8 stage"), (c("atline_load_cell_1n"), "GSO-100 load cell"),
+           (c("atline_piezo"), "PAS005 piezo"), (c("atline_lens"), "63-729 telecentric lens"),
+           (c("atline_camera"), "CS165MU/M camera"), (c("atline_backlight"), "M530L4 LED + SM2F32-A"),
+           (c("atline_laser_sensor"), "HL-G103-S-J displacement sensor"), (c("specimen_carrier"), "carrier on KB25/M"),
+           (top("bend_fixture"), "four-point bend fixture"), (c("atline_base"), "MB3060/M breadboard")]
+    cam = [(sx - 260, sy - 560, sz + 330), (sx + 90, sy + 20, sz - 20), (0, 0, 1)]
     not_atline = {n for n, d in parts.items() if d["group"] != "atline"}
     img = _plot(parts, meshes, cam, (1600, 900), lab, hide=not_atline)
     imageio.imwrite(out / "atline_station.png", _caption(img, ["At-line test station beside the reactor", TAG]))
     written.append("atline_station.png")
+
+    if os.environ.get("MECH_STILLS_ONLY"):       # quick look at the stills before the frames
+        return written
 
     # 5. animation
     frames = []
@@ -158,7 +181,7 @@ def render_all(build, p, out: Path) -> list[str]:
     at_moving = [n for n, d in parts.items() if d.get("moves") == "atline"]
     robot = [n for n, d in parts.items() if d.get("moves") == "robot"]
     pb = bb["forest_atline"]
-    cam2 = [(ox - 70, oy - 95, oz + 75), (ox, oy, oz + 50), (0, 0, 1)]
+    cam2 = [(sx - 75, sy - 110, sz + 40), (sx, sy, sz + 8), (0, 0, 1)]
     for i in range(48):
         if i < 16:
             dz, hh, msg = -p.atline_gap * i / 15, p.pillar_h, "approach"
@@ -176,7 +199,7 @@ def render_all(build, p, out: Path) -> list[str]:
         ov["forest_atline"] = pv.Box((pb.xmin, pb.xmax, pb.ymin, pb.ymax, pb.zmin, pb.zmin + hh))
         img = _plot(parts, meshes, cam2, size, override=ov, hide=not_atline)
         frames.append(_caption(img, [f"At-line: flat-punch test, {msg}", TAG]))
-    cam3 = [(ox - 330, oy - 420, oz + 260), (ox + 10, oy - 60, oz + 50), (0, 0, 1)]
+    cam3 = [(sx - 260, sy - 520, sz + 260), (sx + 20, sy - 60, sz), (0, 0, 1)]
     for i in range(48):
         k = i / 47
         lift = p.robot_lift * min(1.0, k * 4)
@@ -195,4 +218,23 @@ def render_all(build, p, out: Path) -> list[str]:
              for fr in frames[::2]]
     imageio.mimsave(out / "animation.gif", small, duration=160, loop=0)
     written.append("animation.gif")
+
+    # 6. turntable (for the design-progression video): in-situ cold end, then the at-line station
+    frames = []
+    insitu = {n for n, d in parts.items() if d["group"] == "insitu" and bb[n].xmin > 380}
+    fc = (740.0, -40.0, 0.0)
+    for i in range(72):
+        a = 2 * math.pi * i / 72
+        cam = [(fc[0] + 520 * math.cos(a), fc[1] + 520 * math.sin(a), 260), fc, (0, 0, 1)]
+        img = _plot(parts, meshes, cam, size, hide=set(parts) - insitu)
+        frames.append(_caption(img, ["In-situ probe cold end: KF50 tee, PHTL-K40-1, DRV225 (library parts)", TAG]))
+    for i in range(72):
+        a = 2 * math.pi * i / 72 - math.pi / 2
+        cam = [(sx + 120 + 600 * math.cos(a), sy + 600 * math.sin(a), sz + 330), (sx + 120, sy, sz), (0, 0, 1)]
+        img = _plot(parts, meshes, cam, size, hide=not_atline)
+        frames.append(_caption(img, ["At-line station on the MB3060/M (library parts)", TAG]))
+    with imageio.get_writer(out / "turntable.mp4", fps=24, codec="libx264", quality=7) as w:
+        for fr in frames:
+            w.append_data(fr)
+    written.append("turntable.mp4")
     return written
