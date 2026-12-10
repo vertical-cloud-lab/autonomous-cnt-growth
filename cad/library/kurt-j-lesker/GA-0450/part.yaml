@@ -80,7 +80,7 @@ deviation_3d:
   lesker_surface_to_ours_mm: {mean: 0.0273, p95: 0.2121, max: 0.3757}
   bbox_ours_mm: 2.032 x 82.293 x 82.319
   bbox_lesker_mm: 2.032 x 82.321 x 82.321
-  remaining: under 0.06 mm everywhere
+  remaining: no Lesker vertex is more than 0.07 mm from ours (GA-0275 0.047, GA-0450 0.063)
 joints:
 - {joint: cross -x (rotatable) to F0450XQF40 inlet adapter, knives: rotatable / fixed, penetration_mm: 0.356 / 0.356, copper_between_tips_mm: '1.321',
   crush_pct: '35.0', knife_offset_mm: '0.000', gasket_to_wall_mm: '0.114', hand_tight_gap_mm: '0.711', ok: 'yes'}

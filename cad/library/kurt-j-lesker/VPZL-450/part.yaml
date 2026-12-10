@@ -94,7 +94,9 @@ deviation_3d:
   lesker_surface_to_ours_mm: {mean: 0.0886, p95: 0.3428, max: 0.8494}
   bbox_ours_mm: 17.272 x 114.300 x 114.300
   bbox_lesker_mm: 17.272 x 114.300 x 114.300
-  remaining: under 0.78 mm; the largest are at the Kovar sleeve's neck and lip, which Lesker's model draws with a fillet
+  remaining: '3.5 % of Lesker''s vertices are more than 0.3 mm from ours: on the Kovar sleeve''s neck (r 34.5, z -8.5: 290 vertices,
+    mean 0.49) and around it (r 34 to 35, z -5 to -8), and in one leak-check groove (up to 0.75): Lesker''s grooves sit at 135
+    and 315 deg in this registration, one hole pitch from ours (90 and 270), the same flange turned by the 8-fold hole symmetry'
 joints:
 - {joint: cross +y (fixed) to VPZL-450 viewport, gasket: GA-0450, knives: fixed / VPZL-450, penetration_mm: 0.356 / 0.356, copper_between_tips_mm: '1.321',
   crush_pct: '35.0', knife_offset_mm: '0.240', gasket_to_wall_mm: '0.114', hand_tight_gap_mm: '0.711', ok: 'yes'}

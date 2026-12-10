@@ -33,7 +33,7 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 ## Validation
 
 - **Lesker's render** ([F0450XQF40.png](https://www.lesker.com/inline3D/F0450XQF40.png), 1000 x 1000, check-only): orthographic camera, 5.9461 px/mm (0.1682 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.999, ours 0.9912 (0.9989 with the features Lesker's model leaves out turned off). Contour error of ours: mean 1.12 px, p95 2.2 px, max 2.8 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.1095, p95 0.3628, max 0.8211 mm; 48.3 % within 0.1 mm. Envelope ours 49.657 x 113.538 x 113.538, Lesker's 49.657 x 113.538 x 113.538 mm. Lesker's model of this part leaves out the knife edge and recess profile and the OD chamfers and groove; drawn that way, ours is within 0.25 mm of 95 % of Lesker's vertices (p95 0.246).
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.1095, p95 0.3628, max 0.8211 mm; 48.3 % within 0.1 mm. Envelope ours 49.657 x 113.538 x 113.538, Lesker's 49.657 x 113.538 x 113.538 mm. Lesker's model of this part leaves out the knife edge and recess profile and the OD chamfers and groove; drawn that way, 95 % of Lesker's vertices are within 0.25 mm of ours (p95 0.246) and only 15 are more than 0.3 mm away: 12 at the tube-to-flange joint on the back (r 19, z -17.5, 0.36) and single vertices at the OD and recess edges (up to 0.82).
 - Drawn the way Lesker's model simplifies it: mean 0.0415, p95 0.2458, max 0.7974 mm; 82.3 % within 0.1 mm.
 
 ## Joints (faces meet)

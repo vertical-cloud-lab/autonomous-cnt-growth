@@ -39,7 +39,7 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 ## Validation
 
 - **Lesker's render** ([RF450X275.png](https://www.lesker.com/inline3D/RF450X275.png), 1000 x 1000, check-only): orthographic camera, 6.1871 px/mm (0.1616 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.9982, ours 0.9979. Contour error of ours: mean 0.23 px, p95 1.0 px, max 1.4 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0147, p95 0.0928, max 0.8067 mm; 95.8 % within 0.1 mm. Envelope ours 17.272 x 113.538 x 113.538, Lesker's 17.272 x 113.538 x 113.538 mm. Under 0.81 mm; the largest are the tapped holes' thread band, which Lesker's model draws at the major diameter and ours at the tap drill.
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0147, p95 0.0928, max 0.8067 mm; 95.8 % within 0.1 mm. Envelope ours 17.272 x 113.538 x 113.538, Lesker's 17.272 x 113.538 x 113.538 mm. Only 22 of Lesker's 15,105 vertices are more than 0.3 mm from ours: at the DN63 recess wall's edge (r 41.5, z 0 to -1.5, up to 0.80), on the DN63 knife's inner flank (r 38.5, z -1.0, up to 0.53) and at the DN40 knife and recess (r 21 to 24, z -16 to -16.5, up to 0.43). The leak-check grooves (90 and 270 deg) and the tapped holes match.
 
 ## Joints (faces meet)
 

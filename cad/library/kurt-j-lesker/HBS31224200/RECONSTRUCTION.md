@@ -23,7 +23,7 @@ Every size is read from Lesker's model of the set (S3): head, nut and washers, t
 ## Validation
 
 - **Lesker's render** ([HBS31224200.png](https://www.lesker.com/inline3D/HBS31224200.png), 1000 x 1000, check-only): orthographic camera, 16.7136 px/mm (0.0598 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.998, ours 0.9969. Contour error of ours: mean 0.2 px, p95 1.0 px, max 2.0 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0076, p95 0.0153, max 0.164 mm; 97.0 % within 0.1 mm. Envelope ours 14.549 x 14.665 x 55.956, Lesker's 14.550 x 14.665 x 55.959 mm. Under 0.21 mm everywhere after the chamfer fix (the hex chamfers' bearing circle is AF x cos 30, measured; the earlier model started the cone at the across-flats circle and left the 5/16-24 set unchamfered).
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0076, p95 0.0153, max 0.164 mm; 97.0 % within 0.1 mm. Envelope ours 14.549 x 14.665 x 55.956, Lesker's 14.550 x 14.665 x 55.959 mm. No Lesker vertex is more than 0.17 mm and no point on its surface more than 0.22 mm from ours after the chamfer fix (the hex chamfers' bearing circle is AF x cos 30, measured; the earlier model started the cone at the across-flats circle and left the 5/16-24 set unchamfered).
 
 ## Joints (faces meet)
 

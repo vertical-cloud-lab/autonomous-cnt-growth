@@ -109,7 +109,8 @@ deviation_3d:
   remaining: 'every planar level matches Lesker''s (0.00 to 109.60). The 0.1 to 0.25 mm band (36 % of Lesker''s vertices) is the
     bolt holes'' edge breaks: this part''s model breaks both hole edges by about 0.25 mm (levels every 0.05 mm) where ours has
     the 0.508 x 45 deg chamfers of Lesker''s other DN63 flanges. Up to 0.69 mm at the tube socket''s weld prep (r 31 to 32, z -9.3
-    to -10.6)'
+    to -10.6). Lesker''s leak-check grooves are at 0 and 180 deg in this registration, two hole pitches from ours (90 and 270),
+    the same flange turned by the 8-fold hole symmetry'
 joints:
 - {joint: cross -y (rotatable) to F0450XQF63 gate adapter, gasket: GA-0450, knives: rotatable / fixed, penetration_mm: 0.356 /
     0.356, copper_between_tips_mm: '1.321', crush_pct: '35.0', knife_offset_mm: '0.000', gasket_to_wall_mm: '0.114', hand_tight_gap_mm: '0.711',

@@ -20,7 +20,7 @@ The free gasket's OD, ID and thickness are Lesker's (model and page). The instal
 ## Validation
 
 - **Lesker's render** ([GA-0275.png](https://www.lesker.com/inline3D/GA-0275.png), 1000 x 1000, check-only): orthographic camera, 14.6725 px/mm (0.0682 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.9959, ours 0.9931. Contour error of ours: mean 0.25 px, p95 1.0 px, max 2.0 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0149, p95 0.0411, max 0.0465 mm; 100.0 % within 0.1 mm. Envelope ours 2.032 x 48.121 x 48.136, Lesker's 2.032 x 48.133 x 48.133 mm. Under 0.06 mm everywhere.
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0149, p95 0.0411, max 0.0465 mm; 100.0 % within 0.1 mm. Envelope ours 2.032 x 48.121 x 48.136, Lesker's 2.032 x 48.133 x 48.133 mm. No Lesker vertex is more than 0.07 mm from ours (GA-0275 0.047, GA-0450 0.063).
 
 ## Joints (faces meet)
 

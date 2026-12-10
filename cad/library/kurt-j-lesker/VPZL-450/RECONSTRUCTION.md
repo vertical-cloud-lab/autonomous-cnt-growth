@@ -27,7 +27,7 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 ## Validation
 
 - **Lesker's render** ([VPZL-450.png](https://www.lesker.com/inline3D/VPZL-450.png), 1000 x 1000, check-only): orthographic camera, 6.1423 px/mm (0.1628 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.9984, ours 0.9982. Contour error of ours: mean 0.25 px, p95 1.0 px, max 1.4 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0418, p95 0.2265, max 0.7784 mm; 89.0 % within 0.1 mm. Envelope ours 17.272 x 114.300 x 114.300, Lesker's 17.272 x 114.300 x 114.300 mm. Under 0.78 mm; the largest are at the Kovar sleeve's neck and lip, which Lesker's model draws with a fillet.
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0418, p95 0.2265, max 0.7784 mm; 89.0 % within 0.1 mm. Envelope ours 17.272 x 114.300 x 114.300, Lesker's 17.272 x 114.300 x 114.300 mm. 3.5 % of Lesker's vertices are more than 0.3 mm from ours: on the Kovar sleeve's neck (r 34.5, z -8.5: 290 vertices, mean 0.49) and around it (r 34 to 35, z -5 to -8), and in one leak-check groove (up to 0.75): Lesker's grooves sit at 135 and 315 deg in this registration, one hole pitch from ours (90 and 270), the same flange turned by the 8-fold hole symmetry.
 
 ## Joints (faces meet)
 

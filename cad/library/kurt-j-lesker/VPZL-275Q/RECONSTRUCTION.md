@@ -29,7 +29,7 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 ## Validation
 
 - **Lesker's render** ([VPZL-275Q.png](https://www.lesker.com/inline3D/VPZL-275Q.png), 1000 x 1000, check-only): orthographic camera, 10.0182 px/mm (0.0998 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.9973, ours 0.997. Contour error of ours: mean 0.37 px, p95 1.0 px, max 2.8 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0218, p95 0.1491, max 0.6635 mm; 92.8 % within 0.1 mm. Envelope ours 12.700 x 69.826 x 69.848, Lesker's 12.700 x 69.850 x 69.850 mm. Under 0.66 mm; the largest are at the sleeve's membrane, which Lesker's model draws as a curved cone.
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0218, p95 0.1491, max 0.6635 mm; 92.8 % within 0.1 mm. Envelope ours 12.700 x 69.826 x 69.848, Lesker's 12.700 x 69.850 x 69.850 mm. Only 9 of Lesker's 10,782 vertices are more than 0.3 mm from ours: at the recess wall's edge (r 24, z 0 to 0.5, up to 0.66) and at the sleeve's step (r 20 to 21, z 2 to 7, up to 0.41). Lesker's leak-check grooves are at 90 and 270 deg.
 
 ## Joints (faces meet)
 

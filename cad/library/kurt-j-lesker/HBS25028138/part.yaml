@@ -79,8 +79,9 @@ deviation_3d:
   lesker_surface_to_ours_mm: {mean: 0.0131, p95: 0.0273, max: 0.1678}
   bbox_ours_mm: 12.696 x 12.832 x 38.887
   bbox_lesker_mm: 12.686 x 12.789 x 38.894
-  remaining: under 0.21 mm everywhere after the chamfer fix (the hex chamfers' bearing circle is AF x cos 30, measured; the earlier
-    model started the cone at the across-flats circle and left the 5/16-24 set unchamfered)
+  remaining: no Lesker vertex is more than 0.17 mm and no point on its surface more than 0.22 mm from ours after the chamfer fix
+    (the hex chamfers' bearing circle is AF x cos 30, measured; the earlier model started the cone at the across-flats circle and
+    left the 5/16-24 set unchamfered)
 joints:
 - {joint: FN-0275 fixed end to F0275X000N blank, hardware: 6 x HBS25028138, grip_mm: '25.400', past_nut_mm: '2.34', threads_past: '2.6',
   engagement: 'through, nut', ok: 'yes'}

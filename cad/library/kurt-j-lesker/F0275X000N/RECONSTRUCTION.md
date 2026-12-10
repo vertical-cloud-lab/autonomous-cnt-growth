@@ -27,7 +27,7 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 ## Validation
 
 - **Lesker's render** ([F0275X000N.png](https://www.lesker.com/inline3D/F0275X000N.png), 1000 x 1000, check-only): orthographic camera, 10.1472 px/mm (0.0985 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.999, ours 0.9987. Contour error of ours: mean 0.17 px, p95 1.0 px, max 1.0 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0084, p95 0.0189, max 0.286 mm; 97.4 % within 0.1 mm. Envelope ours 12.700 x 69.088 x 69.088, Lesker's 12.700 x 69.094 x 69.099 mm. The clocking of the hole pattern (ours straddles +x, Lesker's has a hole on +x) is undone by the registration's turn; nothing left over 0.3 mm.
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0084, p95 0.0189, max 0.286 mm; 97.4 % within 0.1 mm. Envelope ours 12.700 x 69.088 x 69.088, Lesker's 12.700 x 69.094 x 69.099 mm. The clocking of the hole pattern (ours straddles +x, Lesker's has a hole on +x) is undone by the registration's turn; no Lesker vertex is more than 0.29 mm from ours.
 
 ## Joints (faces meet)
 

@@ -37,7 +37,7 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 ## Validation
 
 - **Lesker's render** ([FN-0275.png](https://www.lesker.com/inline3D/FN-0275.png), 1000 x 1000, check-only): orthographic camera, 6.2932 px/mm (0.1589 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.9991, ours 0.9986. Contour error of ours: mean 0.15 px, p95 1.0 px, max 2.8 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.041, p95 0.2532, max 0.7908 mm; 86.2 % within 0.1 mm. Envelope ours 69.088 x 69.088 x 125.197, Lesker's 69.094 x 69.099 x 125.197 mm. Under 0.8 mm everywhere; the largest are at the knife ring's back chamfers, where Lesker's rotatable models disagree with each other by 0.5 mm.
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.041, p95 0.2532, max 0.7908 mm; 86.2 % within 0.1 mm. Envelope ours 69.088 x 69.088 x 125.197, Lesker's 69.094 x 69.099 x 125.197 mm. 2.6 % of Lesker's vertices are more than 0.3 mm from ours: at the tube ends inside both sockets (r 19.5, z -5.5 to -6 and -119 to -119.5: 490 vertices, mean 0.35, max 0.64, where Lesker's model shapes the tube end and socket floor differently) and in the fixed flange's leak-check grooves (up to 0.80): Lesker's grooves sit at 60 and 240 deg in this registration, one hole pitch from ours, which is the same flange turned by the 6-fold hole symmetry.
 
 ## Joints (faces meet)
 

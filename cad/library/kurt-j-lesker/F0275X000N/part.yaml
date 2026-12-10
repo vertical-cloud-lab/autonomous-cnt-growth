@@ -119,7 +119,7 @@ deviation_3d:
   bbox_ours_mm: 12.700 x 69.088 x 69.088
   bbox_lesker_mm: 12.700 x 69.094 x 69.099
   remaining: the clocking of the hole pattern (ours straddles +x, Lesker's has a hole on +x) is undone by the registration's turn;
-    nothing left over 0.3 mm
+    no Lesker vertex is more than 0.29 mm from ours
 joints:
 - {joint: FN-0275 fixed end to F0275X000N blank, gasket: GA-0275, knives: fixed / fixed, penetration_mm: 0.356 / 0.356, copper_between_tips_mm: '1.321',
   crush_pct: '35.0', knife_offset_mm: '0.000', gasket_to_wall_mm: '0.062', hand_tight_gap_mm: '0.711', ok: 'yes'}
