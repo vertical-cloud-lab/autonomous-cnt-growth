@@ -883,6 +883,10 @@ class Movie:
                             outline=(90, 90, 90, 255))
                 d.text((x - tw / 2, y - 18 * s), txt, fill=(20, 20, 20), font=self.f_bold)
         if title:
+            if d.textlength(title, font=self.f_title) > W - 28 * s:      # a long step title: cut it to the frame
+                while title and d.textlength(title + "...", font=self.f_title) > W - 28 * s:
+                    title = title[:-1]
+                title = title.rstrip(" ,:;") + "..."
             d.rectangle((0, 0, W, 40 * s), fill=(255, 255, 255, 235))
             d.text((14 * s, 7 * s), title, fill=(20, 20, 20), font=self.f_title)
             tt = d.textlength(title, font=self.f_title)
@@ -1378,8 +1382,9 @@ def render(L: Layout, first_fail, preview: bool, out: Path):
         caption = growth_wait if (f.station == "growth" and f.phase == "wait") else (f.caption or "Driving")
         img = mv.frame("B. One sample's path, as the robotics task planned it", f"frame {i} of {len(L.frames)}",
                        None, f"Robotics module: {krange(rlo, rhi)}", caption=caption)
+        # fingers open at the growth tray (the robotics model's own test; the real Hand-E pair opens to 34 mm)
         if img is not None and f.station == "growth" and f.phase == "arm" and f.carrier_in_hand is False \
-                and f.opening > 35 and "still_cell.png" not in stills:
+                and f.opening > rob.P["grip_gap"] + 1.0 and "still_cell.png" not in stills:
             stills["still_cell.png"] = img
     last = L.frames[sub[-1]] if sub else f0
     if fails_cap:
