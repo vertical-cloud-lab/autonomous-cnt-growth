@@ -201,20 +201,20 @@ datums:
     axis: [0, 0, 1]
     note: center of the lower cabinet's front face, on the floor
   footprint:
-    box: [-406.5, 406.5, 0, 915.0, 0, 0]
+    box: [-406.5, 406.5, 0, 871.0, 0, 0]
     note: outer footprint of the cabinet
   feet:
     points:
     - [-356.5, 50, 0]
     - [356.5, 50, 0]
-    - [-356.5, 865.0, 0]
-    - [356.5, 865.0, 0]
-  overall_height_closed: {value: 1566.0, note: 'top of the hinge knuckles, lid closed'}
-  lid_swing_peak: {value: 2534.2, at_deg: 110.0, rendered: 2262.6, note: highest point of the lid with its handle and fittings}
+    - [-356.5, 821.0, 0]
+    - [356.5, 821.0, 0]
+  overall_height_closed: {value: 1611.1, note: 'top of the hinge knuckles, lid closed'}
+  lid_swing_peak: {value: 2656.9, at_deg: 110.0, rendered: 2334.9, note: highest point of the lid with its handle and fittings}
   lid_hinge_axis:
-    point: [0, 795.0, 1559.0]
+    point: [0, 808.1, 1604.1]
     axis: [1, 0, 0]
-    open_deg: 80.0
+    open_deg: 80.4
     max_deg_assumed: 110.0
     note: positive rotation lifts the front edge; open_deg is the angle in KLA's render
   door_hinge_axis:
@@ -222,56 +222,60 @@ datums:
     axis: [0, 0, 1]
     note: door swings to the operator's left, radius about 800 mm
   loading_opening:
-    plane_y: 22.0
-    box: [-394.5, 394.5, 22.0, 22.0, 852.0, 1987.0]
-    note: 'front of the isolation enclosure with the lid at the rendered angle: open over the full inner width from the enclosure
-      floor to the lid''s lowest point above the front plane; the sides are open in front of the split lines; nothing is open
-      with the lid down'
+    plane_y: 17.2
+    box: [-340.5, 340.5, 17.2, 17.2, 887.7, 1955.2]
+    note: 'front of the isolation enclosure with the lid at the rendered angle: open over the inner width between the 66 mm side walls,
+      from the enclosure floor to the lid''s lowest point above the front plane; the sides are open in front of the walls'' split edges;
+      nothing is open with the lid down'
   split_line_left:
-    from: [-406.5, 22.0, 852.0]
-    to: [-406.5, 795.0, 1385.0]
-    note: front edge of the fixed side wall; the lid's side panel closes on it
+    from: [-406.5, 197.8, 887.7]
+    to: [-406.5, 793.8, 1429.7]
+    note: lower edge of the lid's side panel (closed); the panel laps the fixed wall's rebate above it
   split_line_right:
-    from: [406.5, 22.0, 852.0]
-    to: [406.5, 795.0, 1385.0]
+    from: [406.5, 197.8, 887.7]
+    to: [406.5, 793.8, 1429.7]
+  wall_split_edge_right:
+    from: [406.5, 70.4, 1012.9]
+    to: [406.5, 793.8, 1484.6]
+    note: top edge of the fixed side wall (66 mm thick), seen with the lid up; mirrored at -x
   arch_opening:
-    box: [-250.0, 250.0, 230.0, 590.0, 1009.0, 1237.0]
+    box: [-284.5, 276.5, 326.0, 686.0, 1033.1, 1249.5]
     note: gantry tunnel the tray moves through
   isolator_top:
-    point: [0, 400.0, 969.0]
+    point: [-18.0, 491.7, 993.1]
     axis: [0, 0, 1]
   frame_inner_floor:
-    point: [0, 410.0, 1009.0]
+    point: [-4.0, 506.0, 1033.1]
     axis: [0, 0, 1]
   tip_axis:
-    point: [-45.0, 410.0, 1195.0]
+    point: [-49.0, 506.0, 1207.5]
     axis: [0, 0, -1]
     note: retracted tip; XP total travel 1.5 mm
   objective_axis:
-    point: [45.0, 410.0, 1194.0]
+    point: [41.0, 506.0, 1206.5]
     axis: [0, 0, -1]
   sample_surface:
-    point: [-45.0, 410.0, 1194.0]
+    point: [-49.0, 506.0, 1206.5]
     axis: [0, 0, 1]
     note: height every sample surface is set to before loading
   stage_travel:
-    box: [-50.0, 50.0, 360.0, 460.0, 1194.0, 1194.0]
-    note: 100 x 100 mm useable surface area (data sheet)
+    box: [-99.0, 1.0, 456.0, 556.0, 1206.5, 1206.5]
+    note: 100 x 100 mm useable surface area (data sheet), centered on the tip
   tray_top_test:
-    point: [-45.0, 410.0, 1185.0]
+    point: [-49.0, 506.0, 1197.5]
     axis: [0, 0, 1]
   tray_load_position:
-    point: [0, 275.0, 1157.5]
+    point: [-4.0, 371.0, 1170.0]
     axis: [0, -1, 0]
     note: tray center with the stage at its front travel limit and the tray at the plate's front end
   loading_path:
-    from: [0, -400.0, 1157.5]
-    to: [0, 275.0, 1157.5]
+    from: [-4.0, -400.0, 1170.0]
+    to: [-4.0, 371.0, 1170.0]
     section: [130.0, 85.0]
     note: horizontal, along +y; lid must be up; the robot holds the tray by a front tab
-  service_clearance: {front: 900, rear: 300, left: 300, right: 300, ceiling_min: 2591, note: 'agent-proposed from the door
-      swing (813 mm door) and operator access; the lid stays within the footprint plus 300 mm at the rear; ceiling from the
-      G200 guide (102 in), above this model''s swing peak'}
+  service_clearance: {front: 900, rear: 300, left: 300, right: 300, ceiling_min: 2591, note: 'agent-proposed from the door swing (813
+      mm door) and operator access; the lid stays within the footprint plus 300 mm at the rear; ceiling from the G200 guide (102 in),
+      above this model''s swing peak'}
 fidelity:
   method: >-
     The model rendered from the camera fitted to S1 (lid at the fitted 80 deg) against S1 at 1500 x 1200 px,
