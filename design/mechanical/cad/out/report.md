@@ -1,6 +1,6 @@
 # CAD report: mechanical testing module, revision B (vendor part library)
 
-Built by `design/mechanical/cad/model.py --cad own` at commit `501e5d5` (the commit before these outputs).
+Built by `design/mechanical/cad/model.py --cad own` at commit `63a128e` (the commit before these outputs).
 Bought parts come from `cad/library/` (see `../LIBRARY.md`); the reactor is a placeholder for the growth child's.
 Units: millimeters.
 
@@ -9,7 +9,7 @@ Units: millimeters.
 | reactor_tube | context | fused quartz | 341.41 | 751.1 | growth child (placeholder) | drawn here |
 | reactor_furnace | context | bought | 26841.89 | not modeled | growth child (placeholder) | drawn here |
 | reactor_end_cap | context | stainless 304 | 129.30 | 1034.4 | growth child (placeholder) | drawn here |
-| kf_ring_j1 | insitu | stainless 304 | 3.05 | 24.4 | kurt-j-lesker/QF40-150-SRV | kurt-j-lesker/QF40-150-SRV |
+| kf_ring_j1 | insitu | stainless 304 | 2.83 | 22.7 | kurt-j-lesker/QF40-150-SRV | kurt-j-lesker/QF40-150-SRV |
 | kf_oring_j1 | insitu | bought | 2.09 | not modeled | kurt-j-lesker/QF40-150-SRV | kurt-j-lesker/QF40-150-SRV |
 | kf_clamp_j1 | insitu | aluminum 6061 | 33.10 | 89.4 | kurt-j-lesker/QF40-150-C | kurt-j-lesker/QF40-150-C |
 | kf_ring_j2 | insitu | stainless 304 | 3.82 | 30.6 | kurt-j-lesker/QF50-200-SRV | kurt-j-lesker/QF50-200-SRV |
@@ -18,13 +18,13 @@ Units: millimeters.
 | kf_ring_j3 | insitu | stainless 304 | 3.82 | 30.6 | kurt-j-lesker/QF50-200-SRV | kurt-j-lesker/QF50-200-SRV |
 | kf_oring_j3 | insitu | bought | 2.82 | not modeled | kurt-j-lesker/QF50-200-SRV | kurt-j-lesker/QF50-200-SRV |
 | kf_clamp_j3 | insitu | aluminum 6061 | 48.97 | 132.2 | kurt-j-lesker/QF50-200-C | kurt-j-lesker/QF50-200-C |
-| kf_ring_j4 | insitu | stainless 304 | 3.05 | 24.4 | kurt-j-lesker/QF40-150-SRV | kurt-j-lesker/QF40-150-SRV |
+| kf_ring_j4 | insitu | stainless 304 | 2.83 | 22.7 | kurt-j-lesker/QF40-150-SRV | kurt-j-lesker/QF40-150-SRV |
 | kf_oring_j4 | insitu | bought | 2.09 | not modeled | kurt-j-lesker/QF40-150-SRV | kurt-j-lesker/QF40-150-SRV |
 | kf_clamp_j4 | insitu | aluminum 6061 | 33.10 | 89.4 | kurt-j-lesker/QF40-150-C | kurt-j-lesker/QF40-150-C |
 | kf_ring_j5 | insitu | stainless 304 | 3.82 | 30.6 | kurt-j-lesker/QF50-200-SRV | kurt-j-lesker/QF50-200-SRV |
 | kf_oring_j5 | insitu | bought | 2.82 | not modeled | kurt-j-lesker/QF50-200-SRV | kurt-j-lesker/QF50-200-SRV |
 | kf_clamp_j5 | insitu | aluminum 6061 | 48.97 | 132.2 | kurt-j-lesker/QF50-200-C | kurt-j-lesker/QF50-200-C |
-| kf_ring_j6 | insitu | stainless 304 | 3.05 | 24.4 | kurt-j-lesker/QF40-150-SRV | kurt-j-lesker/QF40-150-SRV |
+| kf_ring_j6 | insitu | stainless 304 | 2.83 | 22.7 | kurt-j-lesker/QF40-150-SRV | kurt-j-lesker/QF40-150-SRV |
 | kf_oring_j6 | insitu | bought | 2.09 | not modeled | kurt-j-lesker/QF40-150-SRV | kurt-j-lesker/QF40-150-SRV |
 | kf_clamp_j6 | insitu | aluminum 6061 | 33.10 | 89.4 | kurt-j-lesker/QF40-150-C | kurt-j-lesker/QF40-150-C |
 | probe_reducer_reactor | insitu | stainless 304 | 26.76 | 214.0 | kurt-j-lesker/QF50XQF40 | kurt-j-lesker/QF50XQF40 |
@@ -162,6 +162,6 @@ Library geometry used: accu-glass/100201: own, accu-glass/100330: own, accu-glas
 
 Parameters: tube_od=50.8, tube_wall=2.5, tube_len=900.0, furnace_len=450.0, furnace_w=250.0, furnace_bore=60.0, sight_hole_d=12.0, sight_hole_x=-40.0, cap_od=80.0, cap_len=35.0, cap_recess=17.0, cap_bore=34.8, cap_port_len=10.0, cell_reach=11.6, stroke_ret=5.0, drv_contact_ext=17.0, drv_ext_max=30.5, bellows_axial_max_N=22.2, min_reactor_kPa=80.0, ambient_kPa=86.0, spring_free=67.4624, spring_solid=30.0482, spring_rate=0.8230551181102364, spring_od=15.875, spring_id=13.1318, spring_seat=14.8, min_preload_margin_N=3.0, sheath_od=14.0, sheath_id=10.0, cup_od=24.0, cup_id=20.0, cup_len=34.0, cup_bottom_x=-14.0, pushrod_d=6.0, tip_d=1.0, tip_len=1.5, shank_d=1.9811999999999999, shank_out=2.0, shank_in=4.5, cart_d=9.5, cart_len=24.0, cart_socket=10.0, spider_x=400.0, shield_x=300.0, substrate=8.0, substrate_t=0.5, forest_side=4.0, forest_h=1.0, tip_gap=0.3, indent=0.3, tc_y=12.8, tc_y2=16.0, tc_tip=(-4.0, 4.0), reed_len=15.0, reed_w=4.0, reed_t_draw=0.1, reed_patch=5.0, reed_sensor_gap=40.0, min_rod_clearance=1.0, min_cup_wall_clearance=5.0, min_cell_from_hot=150.0, min_bore_margin=2.5, x_spec=-87.5, y_spec=-37.5, opt_z=60.0, carrier_d=25.4, carrier_t=5.0, pillar=1.5, pillar_h=1.0, punch_d=1.9811999999999999, punch_out=6.0, atline_gap=2.0, atline_squash=0.5, atline_park=10.0, stage_mid=12.5, laser_range=(26.0, 34.0), flag_dx=-25.0, lens_obj_tol=0.95, backlight_gap=55.0, robot_lift=3.0, robot_reach=160.0, atline_at=(250.0, -430.0, -150.0), base=600.0, base_t=12.7
 
-Files: mechanical_module_revB.step.gz, parts.txt, report.md, overview.png, insitu_hot_end.png, insitu_cold_end.png, insitu_tee_cell.png, atline_station.png, animation.mp4, animation.gif, turntable.mp4
+Files: mechanical_module_revB.step.gz, parts.txt, report.md, overview.png, insitu_hot_end.png, insitu_cold_end.png, insitu_tee_cell.png, atline_station.png, atline_options.png, animation.mp4, animation.gif, turntable.mp4
 
 Versions: cadquery 2.8.0, cadquery-ocp 7.9.3.1.1, pyvista 0.49.3, vtk 9.6.2, numpy 2.5.5, imageio 2.38.2, imageio-ffmpeg 0.8.2
