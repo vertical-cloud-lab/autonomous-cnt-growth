@@ -73,3 +73,6 @@ datums:
   button_front: {origin: [0, 0, 32], normal: [0, 0, 1], stroke_mm: 4.5}
   terminal_rear: {origin: [0, 0, -48.7], normal: [0, 0, -1], note: "rear of the XW9Z-VL2M terminal cover (48.7 from the panel FRONT face); wiring leaves here"}
   terminal_screws: {points: [[12, 4, -47.2], [12, -4, -47.2], [-12, 4, -47.2], [-12, -4, -47.2], [4, 12, -47.2], [-4, 12, -47.2], [4, -12, -47.2], [-4, -12, -47.2]], axis: [0, 0, -1], thread: "M3"}
+render: render.png, made by cad/library/render_library.py
+turntable: {gif: turntable.gif, made_by: "cad/library/tdk-lambda/turntable_panel_devices.py, cut to one GIF per part", video: "https://www.youtube.com/watch?v=HEcjbvFEUXs (unlisted, all six panel devices)"}
+reconstruction_note: RECONSTRUCTION.md

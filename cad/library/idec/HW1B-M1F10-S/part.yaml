@@ -68,3 +68,6 @@ datums:
   button_front: {origin: [0, 0, 13], normal: [0, 0, 1], note: "bezel front face (drawing 13); the flush button face is 0.2 mm behind it"}
   terminal_rear: {origin: [0, 0, -49.4], normal: [0, 0, -1], note: "rear of the contact block (49.4 from the panel FRONT face); M3.5 screws face the rear, wires enter from the top and bottom"}
   terminal_screws: {points: [[-10.4, 16.8, -46.8], [-10.4, -16.8, -46.8]], axis: [0, 0, -1], thread: "M3.5"}
+render: render.png, made by cad/library/render_library.py
+turntable: {gif: turntable.gif, made_by: "cad/library/tdk-lambda/turntable_panel_devices.py, cut to one GIF per part", video: "https://www.youtube.com/watch?v=HEcjbvFEUXs (unlisted, all six panel devices)"}
+reconstruction_note: RECONSTRUCTION.md

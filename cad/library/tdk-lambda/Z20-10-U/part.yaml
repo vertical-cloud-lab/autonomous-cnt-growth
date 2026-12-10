@@ -104,4 +104,5 @@ datums:
   comm_rj45_usb: {origin: [15.7, 350, 38.3], normal: [0, 1, 0], note: "J4 RS-232/RS-485 IN/OUT (RJ-45); J5 USB-B below at x = +22.4"}
   analog_j1: {origin: [24.3, 350, 77.3], normal: [0, 1, 0], note: "J1 Samtec IPL1-106 (mates IPD1-06-D-K); J2 sense below, J3 signals below that"}
 render: render.png, made by cad/library/render_library.py
+turntable: {gif: turntable.gif, made_by: "cad/library/tdk-lambda/turntable_panel_devices.py, cut to one GIF per part", video: "https://www.youtube.com/watch?v=HEcjbvFEUXs (unlisted, all six panel devices)"}
 reconstruction_note: RECONSTRUCTION.md
