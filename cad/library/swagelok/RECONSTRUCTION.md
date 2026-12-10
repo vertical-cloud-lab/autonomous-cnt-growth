@@ -79,6 +79,7 @@ only, cited by URL, page and timestamp, never committed.
 | SS-4FW-7 | photo SS-4FW-15 | az 25.0, el -1.4 deg; f 7,000 px (5,300 to 10,600) | 0.981 | 3.0 px = 0.17 mm |
 | SS-CHS8-1/3 | MS-01-176 p. 12 drawing | ortho, 13.22 x 13.42 px/mm | 0.966 | 5.4 px = 0.40 mm |
 | SS-SS4 | photo SS-SS4 | az 24.3, el 26.3 deg; orthographic best | 0.917 | 8.8 px = 0.65 mm |
+| SS-SS4 | photo SS-SS4, panel nut's angle, height and size fitted | az 24.2, el 26.3 deg; orthographic best | 0.927 | 7.8 px = 0.57 mm |
 | 6LVV-DPS4-C, -O, -CM-2 | MS-01-165 p. 5 pneumatic drawing | ortho, 10.22 x 10.23 px/mm | 0.986 | 2.3 px = 0.22 mm |
 | 6LVV-DPS4-C, -O, -CM-2 | photo 6LVV-DPS4-C | az 28.5, el 10.2 deg; f >= 9,000 px | 0.976 | 4.1 px = 0.44 mm |
 | 6LVV-DPLS4 | MS-01-165 p. 5 lockout drawing (locked) | ortho, 10.28 x 10.35 px/mm | 0.969 | 5.2 px = 0.50 mm |
@@ -102,9 +103,11 @@ close-range shots with shadow halos and blown highlights, and their size is infe
   photos of a cross at IoU 0.93 and 0.90); the SS-SS4 body block, bonnet and
   handle split (photo only; its drawing is the angle pattern); the 1/2 in. joint of SS-CHS8-1/3 (the 1/4 in.
   joint scaled, no 1/2 in. cutaway read); the SS-400-1-2 hex position (+-0.5 mm: the p. 17 art and the p. 45
-  photo of the 1/4 NPT sibling agree within 0.3 mm; the rule is carried over to the 1/8 NPT body).
-- **Guessed:** the SS-SS4 panel nut size and the panel thickness its thread allows (3.2 mm estimate, no catalog
-  value; the photo's nut reads larger than 9/16 in.); the -CM-2 switch's shape (photo proportions, +-3 mm;
+  photo of the 1/4 NPT sibling agree within 0.3 mm; the rule is carried over to the 1/8 NPT body); the SS-SS4
+  panel nut, 9/16 in. (a size scan on the exact-part photo with the nut's angle and height free: IoU 0.927,
+  against 0.919 for 5/8 in.).
+- **Guessed:** the panel thickness the SS-SS4's thread allows (3.2 mm estimate, no catalog value; the photo's
+  nut sits 2.4 to 3.6 mm above the hex, as if run up to the top of its thread); the -CM-2 switch's shape (photo proportions, +-3 mm;
   no drawing); internal poppets, elements, diaphragms and seats (bores only).
 - **Conflicts recorded, not resolved:** (1) the camming-mouth half-angle is 16.7 deg in the catalog art and
   20 deg in the patents' preferred form; the art is used. (2) The lockout handle's open top: the product

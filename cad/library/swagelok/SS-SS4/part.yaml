@@ -124,8 +124,9 @@ reconstruction:
 - feature: bonnet hex 9/16 in. to N; panel nut 9/16 in. x 4.6
   value_mm: 14.29; 4.6
   sd_mm: 0.8
-  source: photo (the photo's panel nut may be larger)
-  confidence: low to medium
+  source: 'photo, refitted with the panel nut''s angle, size and height free: the size scan peaks at 9/16 in. (IoU
+    0.927; 5/8 in. 0.919) with the nut 2.4 to 3.6 mm above the hex'
+  confidence: medium
 - feature: 'handle: 36-groove straight knurl 17 long, cap 9 with a 2 mm edge fillet'
   value_mm: 17; 9
   sd_mm: 1.0
@@ -134,7 +135,8 @@ reconstruction:
 - feature: panel thickness the thread leaves under the nut
   value_mm: 3.2
   sd_mm: 1.5
-  source: estimate (no catalog value)
+  source: estimate (no catalog value); the photo's nut sits 2.4 to 3.6 mm above the hex (best 3.2), as if run up
+    to the top of its thread
   confidence: low
 - feature: 'joint: insertion D, tube stop to nut back face (finger-tight)'
   value_mm: 15.24
@@ -215,7 +217,31 @@ validation:
     outline_rms_mm: 0.645
     outline_p95_px: 17.0
     mask: SAM 2.1 hiera-small, box prompt; threshold mask vs SAM IoU 0.888 (the threshold mask takes in the shadow)
-    note: 'residuals: the photo''s panel nut reads larger than 9/16 in., and the model''s body block reaches lower'
+    note: 'residuals: the photo''s panel nut reads larger than 9/16 in. (its angle: see the next view), and the
+      model''s body block reaches lower'
+  - id: photo SS-SS4, panel nut refitted
+    kind: 'the same photo; the panel nut''s angle about the bonnet axis, its height above the hex (0 to 4.2 mm)
+      and its size (radial scale g: 9/16 in. 1.00, 5/8 in. 1.11) fitted'
+    image_px:
+    - 1024
+    - 1024
+    camera:
+      model: perspective (weak)
+      az_deg: 24.21
+      el_deg: 26.27
+      roll_deg: 0.12
+      scale_px_per_mm: 13.68
+      f_px: orthographic best (IoU 0.003 lower at f 27,000 px)
+    nut_angles_deg:
+    - 16.0
+    iou: 0.927
+    outline_rms_px: 7.79
+    outline_rms_mm: 0.57
+    outline_p95_px: 15.81
+    mask: SAM 2.1 hiera-small, box prompt; threshold mask vs SAM IoU 0.888 (the threshold mask takes in the shadow)
+    note: 'best IoU by nut height: 0.919 at 0 mm (g 1.11), 0.924 at 1.6 (g 1.06 to 1.11), 0.926 at 2.4 (g 1.00),
+      0.927 at 3.175 (g 1.00; 0.919 at g 1.11), 0.925 at 3.6, 0.923 at 4.2. A lower nut fits better when larger,
+      but the best fit overall is a 9/16 in. nut about 3 mm up.'
   joint:
     reference: MS-01-140 p. 17 joint cutaway (vector art)
     camera:
@@ -255,6 +281,12 @@ intrinsics:
   model: perspective (weak)
   scale_px_per_mm: 13.68
   f_px: orthographic best (IoU within 0.003 for f >= 27,000 px)
+  distortion: taken as zero (not identifiable from one silhouette)
+  principal_point: not separable from the part's image offset (weak perspective); not reported
+- view: photo SS-SS4, panel nut refitted
+  model: perspective (weak)
+  scale_px_per_mm: 13.68
+  f_px: orthographic best (IoU 0.003 lower at f 27,000 px)
   distortion: taken as zero (not identifiable from one silhouette)
   principal_point: not separable from the part's image offset (weak perspective); not reported
 datums:
