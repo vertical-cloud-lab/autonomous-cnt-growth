@@ -114,6 +114,53 @@ def far_wall_depth(gray, cam, rf, az_sign=1, d_max=3.0):
     return zs, prof
 
 
+def stripe_angle(rect, xs):
+    """Angle of the runs from the Y axis in the rectified face (structure tensor over the field)."""
+    X, Y = np.meshgrid(xs, -xs)
+    m = (X ** 2 + Y ** 2) < 7.5 ** 2
+    gx = cv2.Sobel(rect.astype(np.float32), cv2.CV_32F, 1, 0)
+    gy = cv2.Sobel(rect.astype(np.float32), cv2.CV_32F, 0, 1)
+    J = np.array([[np.sum(gx[m] ** 2), np.sum(gx[m] * gy[m])], [np.sum(gx[m] * gy[m]), np.sum(gy[m] ** 2)]])
+    w, v = np.linalg.eigh(J)
+    n = v[:, 1]  # gradient direction across the runs, in (col, row) image axes
+    # image col = +X, image row = -Y: the run direction is perpendicular to n
+    ang = np.degrees(np.arctan2(-n[1], n[0]))  # direction of n in the (X, Y) plane
+    a = (ang + 90) % 180 - 90
+    return float(a)  # 0 when the runs are parallel to Y
+
+
+def floor_depth(gray, cam, rf):
+    """Depth of the field floor below the rim top: the darkest point (the wall-floor corner) of the far-wall profile."""
+    zs, prof = far_wall_depth(gray, cam, rf, az_sign=1)
+    sm = np.convolve(prof, np.ones(9) / 9, mode="same")
+    k = np.argmin(sm[10:-10]) + 10
+    return float(-zs[k])
+
+
+def run_extents(rect, xs, pos, rf, px_mm=PX_MM):
+    """Y extent of each run: where its darkness (local background minus the run's value) falls to half of its
+    middle-band level, walking out from the middle in both directions."""
+    ys = -xs
+    out = []
+    for x in pos:
+        c = int(round(np.interp(x, xs, np.arange(len(xs)))))
+        core = rect[:, c - 1:c + 2].mean(1)
+        bg = 0.5 * (rect[:, c - 16:c - 9].mean(1) + rect[:, c + 10:c + 17].mean(1))  # 0.5-0.8 mm either side
+        dark = cv2.GaussianBlur((bg - core).reshape(-1, 1).astype(np.float32), (0, 0), 2.0).ravel()
+        mid = (np.abs(ys) > 1.8) & (np.abs(ys) < 4.0)
+        level = np.median(dark[mid])
+        ends = []
+        for sgn in (1, -1):
+            order = np.argsort(sgn * ys)
+            order = order[(sgn * ys[order]) > 4.0]
+            stop = next((ys[i] for i in order if dark[i] < 0.5 * level), np.nan)
+            ends.append(float(stop))
+        out.append(dict(x_mm=round(float(x), 3), y_top_mm=round(ends[0], 3), y_bottom_mm=round(ends[1], 3),
+                        darkness=round(float(level), 1),
+                        field_chord_half_mm=round(float(np.sqrt(max(rf ** 2 - x ** 2, 0))), 3)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--calib", default=str(HERE / "results" / "p1_calibration.json"))
@@ -123,10 +170,15 @@ def main():
     cam, s = load_cam(a.calib)
     rf = s["shape_mm"]["rf"]
     res = {}
-    for z0 in (0.0, -0.5, -1.0, -1.5):
+    depth = floor_depth(gray, cam, rf)
+    res["floor_depth_mm"] = round(depth, 3)
+    for z0 in (0.0, -0.5, -1.0, -1.5, -depth):
         rect, xs = rectify(gray, cam, z0)
-        cv2.imwrite(str(OUT / f"face_rect_z{z0:+.1f}.png"), np.clip(rect, 0, 255).astype(np.uint8))
+        cv2.imwrite(str(OUT / f"face_rect_z{z0:+.2f}.png"), np.clip(rect, 0, 255).astype(np.uint8))
         pos, w, prof, sm = stripes(rect, xs)
+        keep = np.abs(pos) < rf - 0.3  # dark lines outside the field are its wall, not runs
+        pos = pos[keep]
+        w = w[keep] if len(w) == len(keep) else w
         if len(pos) >= 3:
             i = np.arange(len(pos))
             A = np.c_[i, np.ones_like(i)]
@@ -137,10 +189,14 @@ def main():
             pitch = center = np.nan
             fitres = np.array([np.nan])
         h = hole(rect, xs)
-        res[f"z{z0:+.1f}"] = dict(n_stripes=int(len(pos)), positions_mm=[round(float(v), 3) for v in pos],
+        key = "floor" if z0 == -depth else f"z{z0:+.1f}"
+        res[key] = dict(run_angle_deg=round(stripe_angle(rect, xs), 2),n_stripes=int(len(pos)), positions_mm=[round(float(v), 3) for v in pos],
                                   pitch_mm=round(float(pitch), 4), pattern_center_x_mm=round(float(center), 3),
                                   pitch_fit_rms_mm=round(float(np.sqrt(np.nanmean(fitres ** 2))), 4),
                                   stripe_fwhm_mm=round(float(np.median(w)), 3) if len(w) else None, hole=h)
+    rect, xs = rectify(gray, cam, -depth)
+    pos = stripes(rect, xs)[0]
+    res["floor"]["runs"] = run_extents(rect, xs, pos[np.abs(pos) < rf - 0.3], rf)
     zs, prof = far_wall_depth(gray, cam, rf, az_sign=1 if s["camera"]["azimuth_deg"] > -90 and s["camera"]["azimuth_deg"] < 90 else -1)
     res["far_wall_profile"] = dict(z_mm=[round(float(v), 3) for v in zs[::6]], gray=[round(float(v), 1) for v in prof[::6]])
     (HERE / "results" / "p1_face.json").write_text(json.dumps(res, indent=1))
