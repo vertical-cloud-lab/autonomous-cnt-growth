@@ -40,7 +40,7 @@ class Dash:
     """The three dimensions that differ between the dash numbers (102746 rev A1, Table A)."""
     body_t: float      # "A": button thickness, in.
     stem_len: float    # "L": stem length below the button, in.
-    groove_to_end: float  # "B": far edge of the clip groove to the end of the stem, in.
+    groove_to_end: float  # "B": from the stem end to the clip groove's near edge (the one toward the stem end), in.
 
 
 # 102746 rev A1 Table A; the 101275 rev K table agrees: dash -40 = 102746-01 (B .30, C 1.30 = .30 + 1.00)
@@ -82,8 +82,8 @@ class Params:
                                  #   0.05 in., low). None = through to the field, as P1 shows
     lead_len: float = 1.25       # D1 "1.25", from the back of the button to the lead end (high)
     lead_x: float = 0.38         # D1 face view: element ends dive at x = +-0.380 and +-0.378 (medium)
-    lead_y: float = -0.152       # D1 face view 0.152 and side view 0.153 to the same side (medium)
-    lead_core_d: float = 0.020   # D1 side view 0.018; taken as the 0.020 element wire (medium)
+    lead_y: float = -0.152       # D1 face view 0.152, side view 0.155 (at its fitted scale), to the same side (medium)
+    lead_core_d: float = 0.020   # D1 side view 0.020 between the line centers (0.018 between inner edges): the element wire (medium)
     lead_coil_od: float = 0.042  # D1 side view 0.042 (medium); P1 1.02 mm = 0.040 (low)
     lead_coil_pitch: float = 0.0112  # close-wound: coil wire (0.042 - 0.020) / 2 = 0.011 in. plus 2 % (low)
     lead_bare_end: float = 0.075  # D1 side view: the wrap stops 0.074-0.076 short of the core end (medium)
@@ -100,14 +100,16 @@ P = Params()
 # The photographed unit (P1, camera date 2000-07-15, before D1's 2004 drawing and its 2007 dash numbers), as
 # measured in recon/. Where P1 agrees with D1 within D1's +-.020 in. general tolerance the measured value is
 # still used, so this variant is the photographed part; what differs beyond tolerance is the field (Ø0.720
-# in. against 0.84), 12 runs, the open bore and no clip groove.
+# in. against 0.84), 12 runs, the open bore, no clip groove, the leads' y (4.87 mm against 3.86, low: one view
+# trades it against the lead length) and the -x lead, 1.03 mm short of 1.25 in.
 PHOTO = replace(
     P,
     rim_id=18.30 / IN,        # P1 field circle at the rim top, 18.30 mm (16-84 %: 18.23-18.41) (medium)
     n_runs=12,                # P1 rectified floor: 12 runs (all 40 refits) (high: counted)
     run_pitch=1.509 / IN,     # P1: 1.509 mm (1.507-1.511) (medium)
-    stem_d=6.23 / IN,         # P1: 6.22 mm from the fit, 6.23 mm mean sub-pixel width 13-25.7 mm below the button (medium)
-    clip_groove=False,        # P1: stem outline 6.19-6.27 mm wide 13.0-25.7 mm below the button, no groove (medium)
+    stem_d=6.23 / IN,         # P1: 6.222 mm (6.189-6.250, p1_mc.py); 6.23 is a first-pass reading, 0.1 % above (medium)
+    clip_groove=False,        # P1: no notch in the stem outline, 6.19-6.27 mm wide 13.0-25.7 mm below the button (a
+                              # first-pass width reading, not in recon/results) (medium)
     tc_bore_top=None,         # P1: a dark hole Ø2.35 mm (2.62 mm at a 0.3 threshold), 0.14, 0.36 mm off axis (p1_mc.py):
                               # the open Ø2.79 mm bore seen 47 deg off its axis (medium)
     lead_len=31.42 / IN,      # P1: 30.72 and 32.12 mm (mean; the +x lead is bent out 2.6 mm), with D1's length as prior (low)
@@ -117,9 +119,9 @@ PHOTO = replace(
     lead_coil_pitch=(1.02 / IN - 0.020) / 2 * 1.02,
     run_offset=0.122 / IN,    # P1: the run pattern sits 0.12 mm toward +x (0.10-0.16; the reference camera 0.084) (low)
     lead_len_pm=(30.72 / IN, 32.12 / IN),   # P1: -x and +x leads 30.72 and 32.12 mm below the button (low)
-    lead_end_dx=(0.667 / IN, 2.557 / IN),   # P1: both lead ends sit toward +x, by 0.67 and 2.56 mm: bent in handling (medium)
+    lead_end_dx=(0.667 / IN, 2.557 / IN),   # P1: both lead ends sit toward +x, by 0.67 and 2.56 mm: bent in handling (low: 11 % and 3 % spread)
 )
-PHOTO_BODY = Dash(7.24 / IN, 25.68 / IN, 0.46)   # P1: thickness 7.24 mm (7.20-7.30), stem 25.68 mm (25.38-25.97) (medium)
+PHOTO_BODY = Dash(7.24 / IN, 25.68 / IN, 0.46)   # P1: thickness 7.24 mm (7.20-7.30) (medium), stem 25.68 mm (25.38-25.97) (low: 1.2 %)
 
 VARIANTS = {"photo-2000": (PHOTO_BODY, PHOTO)}
 
@@ -385,7 +387,7 @@ def body(dash: str = "-01", p: Params | None = None, detail: str = "full") -> cq
     # lead holes from the back face up to the turn level
     for sx in (1, -1):
         tools.append(cyl(mm(p.lead_hole_d) / 2, (sx * mm(p.lead_x), mm(p.lead_y), -t - 1), (0, 0, 1), 1 + t + z["turn"]))
-    # clip groove on the stem: width .03, depth .02, its far edge "B" from the stem end
+    # clip groove on the stem: width .03, depth .02, its near edge "B" above the stem end (D1's side view)
     z_end = -t - L
     if p.clip_groove:
         z0 = z_end + mm(d.groove_to_end)
@@ -612,9 +614,24 @@ def check(p: Params | None = None) -> list[tuple[str, bool, str]]:
         meas["thermocouple bore (drawing .11)"] = (hole, mm(pp.tc_bore_d))
         lb = leads(dash, pp, "light").BoundingBox()
         meas["lead length below the button (drawing 1.25)"] = (-t - lb.zmin, mm(pp.lead_len))
+        # thickness "A" and stem length "L" on their own: a section through the rim, outside the field and
+        # inside the OD's edge break, runs from the heating surface to the button's back face
+        rim = b.intersect(cq.Solid.makeBox(1.2, 1.0, t + 2, cq.Vector(11.0, -0.5, -t - 1))).BoundingBox()
+        meas[f"button thickness (Table A 'A' {d.body_t:.2f})"] = (rim.zmax - rim.zmin, t)
+        meas[f"stem length (Table A 'L' {d.stem_len:.2f})"] = (rim.zmin - bb.zmin, L)
+        if pp.clip_groove:
+            # the groove's two bottom circles: its width, and "B" from the stem end to its near edge (D1's side view)
+            rg = mm(pp.stem_d) / 2 - mm(pp.clip_groove_d)
+            zs = sorted(e_.Center().z for e_ in W(b).edges("%CIRCLE").vals() if abs(e_.radius() - rg) < 1e-3)
+            meas["clip groove width (drawing .03)"] = (zs[-1] - zs[0], mm(pp.clip_groove_w))
+            meas[f"clip groove position (Table A 'B' {d.groove_to_end:.2f})"] = (zs[0] - bb.zmin, mm(d.groove_to_end))
+        # wire diameter, from a cut across the middle run clear of the bore
+        xm = min(run_x(pp), key=abs)
+        wc = element(dash, pp).intersect(cq.Solid.makeBox(2.0, 0.05, 8.0, cq.Vector(xm - 1.0, 3.0, -6.0))).BoundingBox()
+        meas["element wire diameter (drawing .020)"] = (wc.xlen, mm(pp.wire_d))
         for k, (m_, ref) in meas.items():
             err = abs(m_ - ref) / ref * 100
-            R.append((f"{dash} {k}", err <= 2.0, f"model {m_:.3f} mm, drawing {ref:.3f} mm, {err:.2f} %"))
+            R.append((f"{dash} {k}", err <= 0.1, f"model {m_:.3f} mm, drawing {ref:.3f} mm, {err:.2f} % (limit 0.1 %: exact)"))
         v = b.Volume()
         R.append((f"{dash} body volume is positive and one solid", v > 0 and len(W(b).solids().vals()) == 1 and b.isValid(),
                   f"{v / 1000:.3f} cm3, alumina 3.9 g/cm3 -> {v / 1000 * 3.9:.1f} g"))

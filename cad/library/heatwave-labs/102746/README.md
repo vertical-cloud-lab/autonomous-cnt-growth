@@ -41,11 +41,12 @@ the drawing's views or on the calibrated photo, and each view is scored with the
 | D1 side view (-01) | 0.976 | outline 0.061 mm RMS |
 | D1 face view (-01) | 0.987; visible wire 0.892 | run centers 0.030 mm RMS |
 
-The element is modeled as the one wire D1's face view draws. Each run dives into the alumina at one end
-and passes under the rim at the other, and buried turns join them. The recess depth (1.35 mm ±0.06) comes
+The element is modeled as the one wire D1's face view draws. Each inner run dives into the alumina at one
+end and passes under the rim at the other, the outer two start at the lead holes, and buried turns join
+them. The recess depth (1.35 mm ±0.06) comes
 from the photo. The photographed unit (2000) differs from the drawing (2004) beyond tolerance: Ø18.3 mm
-field, 12 runs, an open bore and no clip groove. It is kept as the `photo-2000` variant, and the
-differences are questions for the quote. The side view also draws the clip groove 0.64 mm farther from the
+field, 12 runs, an open bore, no clip groove, and leads placed and bent differently. It is kept as the `photo-2000` variant, and the
+differences are questions for the quote. The side view also draws the clip groove 0.66 mm farther from the
 stem end than its tabulated B = 0.46 in.; the model follows the table. The per-dimension table with
 uncertainties is in [`RECONSTRUCTION.md`](RECONSTRUCTION.md) and `part.yaml` (`fidelity`).
 

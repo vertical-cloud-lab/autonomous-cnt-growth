@@ -2,8 +2,8 @@
 """Where is the field's rim edge in the photo (P1), side by side? A test of the near-rim residual.
 
 The calibrated camera (p1_calib.py) puts the field circle at the rim top (z = 0) at r = rf. The near-side run
-ends, though, vanish 0.97 mm inside that circle instead of the 1.31 mm a sharp rim edge would give
-(p1_face.json), so the near rim's occluding edge sits farther out than rf. Two explanations fit that: a chamfer
+ends, though, vanish a median 0.95 mm inside that circle (the middle eight runs) instead of the 1.31 mm a sharp
+rim edge would give (p1_face.json), so the near rim's occluding edge sits farther out than rf. Two explanations fit that: a chamfer
 or round on the field's top edge, or a field that is off center toward the camera. This script measures the
 rim edge by sector to see which the photo supports.
 

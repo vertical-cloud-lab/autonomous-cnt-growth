@@ -27,7 +27,7 @@ python $D/build.py --export $D/out                       # STEP files (STEP head
 xvfb-run -a -s "-screen 0 1920x1080x24" python $D/render.py --turntable /tmp/turntable.mp4   # stills, MP4 and GIF
 ```
 
-The STEP files are about 5 MB each because the two lead coils are swept helices (about 110 turns each)
+The STEP files are about 5 MB each because the two lead coils are swept helices (about 104 turns each on -01 and -02)
 and the body carries the element's swept channel; they compress to about 1.1 MB. For fit checks in the
 stage and the growth cell, `build.heater(dash, detail="light")` gives the same envelope with the coils
 as plain cylinders and no element channel.
