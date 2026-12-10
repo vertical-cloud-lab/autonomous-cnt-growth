@@ -5,11 +5,11 @@ the same mid-range body (100 SCCM to 20 SLPM full scale, 1/8 in. NPT female port
 model, [`_mc.py`](_mc.py), draws all three; each part's `build.py` and `part.yaml` point to it. Method:
 [`../RECONSTRUCTION.md`](../RECONSTRUCTION.md) (Sterling's brief of 2026-12-10). Run 18 of 18 on PR 40.
 
-**Result.** One parametric model with every feature in Alicat's drawing. Its height is corrected by camera fits to two product photos, the housing's drawn height is confirmed by structure from motion on a video (76.6 ± 0.5 mm against 76.14), and the DB-9's position is measured on five units in two more Alicat photos (x = 71.8 ± 0.7). Validated against three reference photos with the final mesh, shape fixed: IoU 0.994 to 0.996, keypoint reprojection error 1.7 to 3.3 px rms (0.3 to 0.6 mm at the part), silhouette error 0.9 to 1.9 px rms. The previous model scored IoU 0.893 and 4.9 px on S5. All published dimensions are matched exactly, and so are the datums `design/growth/cad/groups/gas.py` uses.
+**Result.** One parametric model with every feature in Alicat's drawing. Its height is corrected by camera fits to three product photos, the housing's drawn height is confirmed by structure from motion on a video (76.6 ± 0.5 mm against 76.14), and the DB-9's position is measured on five units in two more Alicat photos (x = 71.8 ± 0.7). Features the drawing does not settle (FLOW label, end-face screws, housing bottom, the outlet end's stretched side view) are back-projected from the photos and corrected for each photo's own bias, measured on edges of known position. Validated against three reference photos with the final mesh, shape fixed: IoU 0.994 to 0.996, keypoint reprojection error 1.7 to 3.3 px rms (0.3 to 0.6 mm at the part), silhouette error 0.9 to 1.9 px rms. The previous model scored IoU 0.893 and 4.9 px on S5. All published dimensions are matched exactly, and so are the datums `design/growth/cad/groups/gas.py` uses.
 
 ![render](MC-1SLPM-D-DB9M/render.png)
 
-Video (unlisted, our renders only: turntable, then front, top, outlet-end and bottom views): https://www.youtube.com/watch?v=v6XxqSNSKHw (video ID `v6XxqSNSKHw`, for the playlist "Autonomous CNT growth instrument: design progression"). Made with `python _render.py turntable` and `python _render.py still --parallel`. It replaces the preliminary cut `dg8ztLiRevw`, which shows the DB-9 at its old place and a turntable that does not turn (the renderer needed a render call before each off-screen screenshot).
+Video (unlisted, our renders only: turntable, then front, top, outlet-end and bottom views): https://www.youtube.com/watch?v=v6XxqSNSKHw (video ID `v6XxqSNSKHw`, for the playlist "Autonomous CNT growth instrument: design progression"). Made with `python _render.py turntable` and `python _render.py still --parallel`. It replaces the preliminary cut `dg8ztLiRevw`, which shows the DB-9 at its old place and a turntable that does not turn (the renderer needed a render call before each off-screen screenshot). It predates the later sub-millimeter corrections (end screws, label), which are not visible at its resolution.
 
 Alicat publishes no CAD: alicat.com/support/cad-files/ returned 404 on 2026-12-10, the product pages link
 no STEP file, and the unsent draft [`outreach/vendors/55-alicat-scientific.txt`](../../../outreach/vendors/55-alicat-scientific.txt)
@@ -48,10 +48,13 @@ University's network), one at a time at 3 MB/s, into `/tmp`.
    channel, or its white background), compared with the projected model by signed distance in both
    directions. Shape parameters were free in this stage; this is where the drawing's height error showed.
 3. **Reconstruction** (stage 3): structure from motion on video V2 (pycolmap, SIFT, SAM 2 masks) measures
-   the housing's height to width ratio; see [`validation/sfm/`](validation/sfm/README.md).
+   the housing's height to width ratio; see [`validation/sfm/`](validation/sfm/README.md). VGGT and ALIKED +
+   LightGlue were tried as a third check ([`validation/sfm/vggt/`](validation/sfm/vggt/README.md)).
 4. **Parametric CAD** (stage 4): [`_mc.py`](_mc.py), CadQuery. Features the drawing does not show (the
    DB-9's position and heights, the flow-body screws' heights, the FLOW recess) were back-projected from
-   the fitted photos onto their model planes; the DB-9's position from five units in S6 and S8
+   the fitted photos onto their model planes, less each photo's bias on that face, fitted to edges of known
+   position ([`validation/label_check.py`](validation/label_check.py),
+   [`validation/label_bias.py`](validation/label_bias.py)); the DB-9's position from five units in S6 and S8
    ([`validation/db9_check.py`](validation/db9_check.py)).
 5. **Validation** (stage 5): [`_validate.py`](_validate.py) refits each reference photo's camera with the
    final mesh, shape fixed, and reports the IoU of the full mesh silhouette, the reprojection error of each
@@ -160,7 +163,7 @@ one shared camera. Full record: [`validation/sfm/README.md`](validation/sfm/READ
   main block rises to the housing (27.16) with a seam at 17.66. The 1/8-27 NPT ports are drawn as their thread
   envelope (1:16 taper, 10.23 at the face, 10 deep) with a 90° countersink and the 7.47 mm bore beyond. The
   two 8-32 holes are 8.89 deep with a drill point. The bottom carries the 12.95 mm square plate. Each end face
-  has two flush socket screws (z from the photos), and the main block's front has the FLOW recess with the
+  has two flush socket screws (z 3.8 and 13.9, from three photos; stage 5), and the main block's front has the FLOW recess with the
   arrow and lettering engraved (photos S4, S5, S7, back-projected with their validated cameras:
   [`validation/label_check.py`](validation/label_check.py)). Each photo's own bias is subtracted first: it is
   fitted on the same face to edges of known position (block seam, outlet edge, tier seam, bottom edge), and runs
@@ -178,8 +181,10 @@ one shared camera. Full record: [`validation/sfm/README.md`](validation/sfm/READ
   pins, 4-40 jack posts 24.99 apart; shell top 4.6 and posts 5.1 above the top face (photo S5).
 
 `HOLES`, the port datums (inlet (0, 13.35, 8.9), outlet (91.1, 13.35, 8.9)), the frame and W = 91.1 are
-unchanged, so `gas.py` places the MFCs as before; `design/growth/cad/model.py` passes all 19 checks
-(interference over 8778 pairs: no overlap). New datums: `connector` now carries an axis, and `power_jack`.
+unchanged, so `gas.py` places the MFCs as before. Built with this model, `design/growth/cad/model.py` puts no
+MFC in any of its 8778 interference pairs (all 19 checks passed at stage 4; on the branch at 144c03a its
+run-configuration check fails on other reconstructions' parts, hand-off 7). New datums: `connector` now
+carries an axis, and `power_jack`.
 
 ## Stage 5: validation against the reference photos
 
