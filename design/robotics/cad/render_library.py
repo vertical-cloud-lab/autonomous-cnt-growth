@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Render every robotics library part and drawn part to its folder's render.png, and write the fidelity table.
+"""Render every robotics library part and drawn part to its folder's render.png (the fidelity table is fidelity.py's).
 
     xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/robotics/cad/render_library.py
-        [--only <rel> ...] [--fidelity design/robotics/out/fidelity.md]
+        [--only <rel> ...]
 
-Each render.png shows the reconstruction (left, committed geometry) next to the maker's own geometry where one
-is published (right, fetched to cad/vendor-cache/), at the same view and scale. Units mm.
+Each render.png shows the reconstruction (left, committed geometry) next to the maker's own geometry where the
+maker's license allows publishing it (right, fetched to cad/vendor-cache/: UR and DFKI BSD-3, Intel Apache-2.0),
+at the same view and scale. Robotiq parts show the reconstruction only. Units mm.
 """
 from __future__ import annotations
 
@@ -75,20 +76,17 @@ def main() -> int:
     job("intel-realsense/82635dsd405", "RealSense D405: reconstruction (gray) and Intel's mesh (blue), back face toward the viewer",
         d405_items, view=(0.6, -0.8, -1.2))
 
-    def robotiq_items(rel, tol_v):
+    def robotiq_items(rel):
+        # reconstruction only: Robotiq's site terms forbid publishing its materials, so its STEP files feed only
+        # the numbers in out/fidelity.md (fidelity.py), not a committed image
         def fn():
             m = cl.load(rel)
-            d = cl.to_trimesh(m.build("drawing")[0], 0.2)
-            try:
-                v = cl.to_trimesh(m.build("vendor")[0], tol_v)
-            except FileNotFoundError:
-                v = None
-            return side_by_side(d, v, 15.0)
+            return [(cl.to_trimesh(m.build("drawing")[0], 0.2), "#9aa4ad", 1.0)]
         return fn
-    job("robotiq/grp-es-cpl-077", "Robotiq GRP-ES-CPL-077: reconstruction (gray) and Robotiq's STEP (blue), flange side down",
-        robotiq_items("robotiq/grp-es-cpl-077", 0.6), view=(0.8, -1.2, -0.6))
-    job("robotiq/hnd-grp", "Robotiq Hand-E (HND-GRP): reconstruction (gray) and Robotiq's STEP (blue)",
-        robotiq_items("robotiq/hnd-grp", 0.4), view=(1.0, -1.3, 0.5))
+    job("robotiq/grp-es-cpl-077", "Robotiq GRP-ES-CPL-077 from the manual's drawings, flange side down",
+        robotiq_items("robotiq/grp-es-cpl-077"), view=(0.8, -1.2, -0.6))
+    job("robotiq/hnd-grp", "Robotiq Hand-E (HND-GRP) from the manual's drawings",
+        robotiq_items("robotiq/hnd-grp"), view=(1.0, -1.3, 0.5))
 
     def erf_items():
         e = cl.load("enabled-robotics/102450")
@@ -145,10 +143,10 @@ def main() -> int:
             cm.apply_transform(seat @ t)
             out.append((cm, "#222222", 1.0))
         return out
-    job("fingers", "End effector: GRP-ES-CPL-077, Hand-E, custom fingers holding a carrier, D405 on its bracket (flange frame)",
-        ee_assembly, view=(1.0, -0.75, 0.3))
+    job("fingers", "End effector: coupling, Hand-E, custom fingers holding a carrier, D405 on its bracket",
+        ee_assembly, view=(1.0, -0.75, 0.3), zoom=0.78)
     job("camera_bracket", "Camera bracket on the Hand-E's M4 accessory holes, D405 looking along the fingers",
-        ee_assembly, view=(-0.55, 1.0, 0.25))
+        ee_assembly, view=(-0.55, 1.0, 0.25), zoom=0.78)
 
     def single(rel, color, which=None, tol=0.2):
         def fn():

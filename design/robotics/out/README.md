@@ -13,25 +13,35 @@ says whether they still match the model.
 | [`mechanical_handoff.png`](mechanical_handoff.png) | Render | Placing the carrier on the mechanical test stage through the enclosure door |
 | [`sample_path.mp4`](sample_path.mp4) | Render (animation) | One sample's path: charger, hotel, balance, growth, balance, mechanical test, hotel, charger. 15 frames a second from every second frame of the 1346-frame motion replay, so time is compressed |
 | [`sample_path.gif`](sample_path.gif) | Render (animation) | The same at 640 x 360, every third frame of the MP4 |
-| [`checks.md`](checks.md) | Simulation | The six checks: reach, interference (1.5 mm), keep-out, tip-over, placement clearance, route; with the vendor mesh hashes and every parameter |
-| [`ik.json`](ik.json) | Simulation | Joint angles at every via point |
-| [`ur7e-reach.md`](ur7e-reach.md) | Simulation | The same checks with a UR7e-920 (`--arm ur7e`): reach fails at the hotel, which is why DEC-702 picks the UR12e-1300 |
+| [`checks.md`](checks.md) | Simulation | The seven checks on the rev B geometry: reach, interference (1.5 mm), keep-out, pockets (every hotel and pod pocket), tip-over, placement clearance, route; with the vendor mesh hashes and every parameter |
+| [`fidelity.md`](fidelity.md) | Simulation | Each library part's reconstruction against its maker's CAD or mesh (bounding box, volume, sampled surface deviation), from `../cad/fidelity.py` |
+| [`ik.json`](ik.json) | Simulation | Joint angles at every via point and every pocket |
+| [`ur7e-reach.md`](ur7e-reach.md) | Simulation | Rev A: the same checks with a UR7e-920 (`--arm ur7e`): reach fails at the hotel, which is why DEC-702 picks the UR12e-1300. Not re-run on the rev B geometry |
 | [`parts.txt`](parts.txt) | | Model part names, for `bom_check.py --model-parts` |
-| [`parts/`](parts/) | CAD | Custom parts, revision A, as STEP (and STL for the printed camera bracket). Not checked by a person; no drawings yet |
+| [`parts/`](parts/) | CAD | Custom parts, revision B, as STEP (and an STL of the camera bracket for a printed trial fit; the part itself is bent 5052 sheet). Not checked by a person; no drawings yet |
 
 Station shapes (growth enclosure, balance, optical bench, test enclosure, gas cabinet) are
 placeholders until the growth, characterization, mechanical testing and safety tasks (issues 19, 20,
-21 and 25) set them. The arm uses Universal Robots' collision meshes (BSD-3-Clause), fetched at run
-time from `UniversalRobots/Universal_Robots_ROS2_Description` at `d2d53bb`; they aren't committed here.
+21 and 25) set them. The arm uses Universal Robots' meshes (BSD-3-Clause), fetched at run time from
+`UniversalRobots/Universal_Robots_ROS2_Description` at `d2d53bb`, and the base DFKI's MiR250 mesh
+(BSD-3-Clause); neither is committed here. The Robotiq coupling and Hand-E in the model are this project's
+reconstructions; Robotiq's STEP files are used only by `fidelity.py`.
 
 ## How these were made
 
 ```bash
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/robotics/cad/model.py \
     --out design/robotics/out --render --animate --stride 2
+/tmp/cadvenv/bin/python design/robotics/cad/fidelity.py        # fidelity.md
 /tmp/cadvenv/bin/python design/robotics/cad/model.py --out /tmp/ur7e --arm ur7e   # exits 1 (reach fails)
 cp /tmp/ur7e/checks.md design/robotics/out/ur7e-reach.md
 ```
 
 The animation frames use FXAA anti-aliasing; the stills use SSAA, which took 4.3 s a frame on the
 4-core runner, too slow for 673 frames.
+
+Rev B was made in two passes: the checks, `checks.md`, `ik.json` and `parts.txt` by `model.py --out` at
+`ccbbc0d`; then the stills, the animation and `parts/` by the same `render()` and `export_parts()` at
+`c2a68bb`. The commits between changed only the finger's unused middle hole, the ER-FLEX tower's arm
+holes, the render's frame pick (for the real 34 mm open gap) and its footer, none of which the checks see.
+
