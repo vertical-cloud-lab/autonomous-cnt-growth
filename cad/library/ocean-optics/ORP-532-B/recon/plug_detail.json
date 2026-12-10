@@ -1,0 +1,300 @@
+{
+ "view": "P1",
+ "box_px": [
+  154,
+  0,
+  487,
+  226
+ ],
+ "model_zones_used": [
+  [
+   "band",
+   -66.99,
+   -62.59,
+   4.65
+  ],
+  [
+   "nut",
+   -80.59,
+   -66.99,
+   4.245
+  ],
+  [
+   "sleeve",
+   -98.59,
+   -80.59,
+   3.38
+  ],
+  [
+   "taper",
+   -100.59,
+   -98.59,
+   2.69
+  ],
+  [
+   "armor",
+   -140.0,
+   -100.59,
+   2.0
+  ]
+ ],
+ "per_plug": {
+  "excitation": {
+   "pixels": 11799,
+   "knurl": {
+    "flutes_best": 30,
+    "flutes_top3": [
+     30,
+     29,
+     28
+    ],
+    "knurl_slices_z": [
+     -80.25,
+     -74.25,
+     -67.75
+    ],
+    "best_n_per_slice": {
+     "-80.25": 27,
+     "-74.25": 31,
+     "-67.75": 22
+    }
+   },
+   "armor": {
+    "window_z": [
+     -112.0,
+     -102.0
+    ],
+    "period_per_theta_band": [
+     [
+      60,
+      2.501
+     ],
+     [
+      70,
+      2.501
+     ],
+     [
+      80,
+      2.487
+     ],
+     [
+      90,
+      2.506
+     ],
+     [
+      100,
+      2.455
+     ],
+     [
+      110,
+      2.497
+     ],
+     [
+      120,
+      2.874
+     ],
+     [
+      130,
+      2.601
+     ],
+     [
+      140,
+      2.56
+     ],
+     [
+      150,
+      2.659
+     ],
+     [
+      160,
+      3.027
+     ]
+    ],
+    "median_full_period": 2.506,
+    "half_period_bands": []
+   },
+   "sleeve_dark_blobs": [
+    {
+     "z": -93.35,
+     "theta_deg": 170.6,
+     "z_extent": 2.0,
+     "cells": 136,
+     "contrast": 41.0
+    }
+   ]
+  },
+  "collection": {
+   "pixels": 10688,
+   "knurl": {
+    "flutes_best": 30,
+    "flutes_top3": [
+     30,
+     31,
+     29
+    ],
+    "knurl_slices_z": [
+     -73.75,
+     -73.25,
+     -72.75,
+     -72.25,
+     -71.75,
+     -71.25,
+     -70.75,
+     -70.25,
+     -69.75,
+     -69.25,
+     -68.75,
+     -67.75
+    ],
+    "best_n_per_slice": {
+     "-73.75": 31,
+     "-73.25": 32,
+     "-72.75": 31,
+     "-72.25": 32,
+     "-71.75": 31,
+     "-71.25": 31,
+     "-70.75": 30,
+     "-70.25": 30,
+     "-69.75": 29,
+     "-69.25": 29,
+     "-68.75": 29,
+     "-67.75": 33
+    }
+   },
+   "armor": {
+    "window_z": [
+     -112.0,
+     -102.0
+    ],
+    "period_per_theta_band": [
+     [
+      60,
+      2.237
+     ],
+     [
+      70,
+      2.241
+     ],
+     [
+      80,
+      2.295
+     ],
+     [
+      90,
+      2.272
+     ],
+     [
+      100,
+      2.295
+     ],
+     [
+      110,
+      2.349
+     ],
+     [
+      120,
+      1.174
+     ],
+     [
+      130,
+      1.2
+     ],
+     [
+      140,
+      1.226
+     ],
+     [
+      150,
+      2.516
+     ],
+     [
+      160,
+      2.606
+     ]
+    ],
+    "median_full_period": 2.295,
+    "half_period_bands": [
+     120,
+     130,
+     140
+    ]
+   },
+   "sleeve_dark_blobs": [
+    {
+     "z": -93.44,
+     "theta_deg": 73.0,
+     "z_extent": 1.2,
+     "cells": 68,
+     "contrast": 39.3
+    },
+    {
+     "z": -82.53,
+     "theta_deg": 145.3,
+     "z_extent": 0.6,
+     "cells": 40,
+     "contrast": 38.8
+    }
+   ]
+  }
+ },
+ "per_plug_steps_P1": {
+  "excitation": {
+   "z_step": -82.14,
+   "z_armor_start": -102.35,
+   "blur_mm": 1.6,
+   "diameters_with_pose_offset": [
+    7.25,
+    5.7,
+    3.75
+   ]
+  },
+  "collection": {
+   "z_step": -80.56,
+   "z_armor_start": -100.55,
+   "blur_mm": 2.88,
+   "diameters_with_pose_offset": [
+    9.54,
+    7.77,
+    4.27
+   ]
+  }
+ },
+ "same_photograph": {
+  "P1_to_P2": {
+   "matches": 138,
+   "inliers": 115,
+   "rms_px": 0.3,
+   "scale": 0.4,
+   "rotation_deg": -0.01,
+   "shift_px": [
+    204.8,
+    123.5
+   ]
+  },
+  "P3_to_P4": {
+   "matches": 72,
+   "inliers": 64,
+   "rms_px": 0.55,
+   "scale": 1.1221,
+   "rotation_deg": -0.01,
+   "shift_px": [
+    0.9,
+    18.3
+   ]
+  }
+ },
+ "closed_loop_on_render": {
+  "model": {
+   "flutes": 30,
+   "armor_pitch": 2.4
+  },
+  "excitation": {
+   "flutes_best": 31,
+   "armor_median_full_period": 2.398
+  },
+  "collection": {
+   "flutes_best": 31,
+   "armor_median_full_period": 2.403
+  }
+ }
+}

@@ -74,17 +74,21 @@ P = {
     "fc_bore_d": (6.08, 0.02, "CDm", ""),
     "fc_key_w": (2.15, 0.0, "STD", "keyway, IEC 61754-13"),
     # FC/PC plugs, sleeves and armored cables (the -B fiber set); FIT values from P1 and P2, V2 as a check
-    "plug_nut_d": (8.49, 0.16, "FIT", "knurled grip; r_exc + r_col outer limbs, P1 8.50 and P2 8.27 (V2 8.59 as a check)"),
+    "plug_nut_d": (8.49, 0.16, "FIT", "knurled grip; r_exc + r_col outer limbs, P1 8.50, V2 8.59 (P2, the P1 photograph at 0.4 scale, 8.27)"),
     "plug_nut_front_d": (9.3, 0.4, "EST", "plain threaded front band; must clear M8 x 0.75 (so >= 9.0); the body hides it in every view"),
-    "plug_nut_front_len": (4.4, 1.0, "EST", "plain front band, about a quarter of the nut in V2"),
-    "plug_nut_len": (17.8, 0.4, "FIT", "nut face at the receptacle neck to the step onto the sleeve (z -80.4 +/- 0.3, P1, P2, V2)"),
-    "plug_knurl_n": (40, 8, "EST", "straight knurl flutes, counted on P1 (about 10 across the visible half)"),
-    "plug_sleeve_d": (6.76, 0.07, "FIT", "smooth connector sleeve (strain relief), P1 6.75, P2 6.85 (V2 6.68)"),
-    "plug_sleeve_len": (21.1, 2.0, "FIT", "step to the start of the armor (z -80.4 to -101.5), taper included"),
+    "plug_nut_front_len": (4.4, 0.5, "FIT", "plain front band: the seated (collection) nut's knurl ends at z -67.0 (P1, unwrapped onto the model surface)"),
+    "plug_knurl_len": (9.5, 0.7, "FIT", "knurl between its chamfer highlights, P1: collection z -76.5 to -67.0, excitation -80 to -71 (that nut sits 3.5 mm further back)"),
+    "plug_nut_len": (18.0, 0.5, "FIT", "nut face at the receptacle neck to the step onto the sleeve: the collection plug's own step at z -80.56 (P1, recon/plug_detail.py); a plain ring behind the knurl. The excitation connector sits 1.6 mm further back"),
+    "plug_knurl_n": (30, 2, "FIT", "straight flutes: theta periodogram of the unwrapped knurl, P1 collection 30 (29 to 32 per 0.5 mm slice), excitation 28 to 30"),
+    "plug_sleeve_d": (6.76, 0.07, "FIT", "smooth connector sleeve (strain relief), P1 6.75, V2 6.68 (P2, the P1 photograph at 0.4 scale, 6.85)"),
+    "plug_sleeve_len": (20.0, 1.5, "FIT", "step to the start of the armor, taper included: per-plug step fits in P1, collection z -80.7 to -100.5, excitation -82.0 to -102.3"),
     "plug_taper_len": (2.0, 1.5, "EST", "tapered rear end; shorter than the profiles' 2.6 mm edge blur, so only bounded (< 4)"),
-    "plug_hole_d": (1.1, 0.4, "EST", "radial hole in the sleeve (P1, P2), set screw or potting port"),
-    "cable_d": (4.00, 0.12, "FIT", "stainless steel interlocked armor over the ridges, P1 4.00, P2 4.17"),
-    "armor_pitch": (1.3, 0.3, "EST", "armor ridge pitch, P1"),
+    "plug_hole_d": (1.5, 0.5, "FIT", "radial hole in the sleeve (set screw or potting port): dark spots 1.2 and 2.0 long in z (P1)"),
+    "plug_hole_from_step": (12.8, 0.7, "FIT", "hole center behind the nut step: z -93.35 (excitation) and -93.44 (collection), P1"),
+    "plug_hole_theta_excitation": (171.0, 5.0, "FIT", "hole angle about the plug axis from +X (+Y = 90), P1; the sleeves turn with the cable, so this is the photographed state"),
+    "plug_hole_theta_collection": (73.0, 5.0, "FIT", "as above, collection plug, P1"),
+    "cable_d": (4.00, 0.12, "FIT", "stainless steel interlocked armor over the ridges, P1 4.00 (P2, the same photograph at 0.4 scale, 4.17)"),
+    "armor_pitch": (2.4, 0.2, "FIT", "ridge period along z on the unwrapped armor, P1: collection 2.27, excitation 2.52; two crests per period (the half period, 1.2, dominates at some angles), as in interlocked armor"),
     "cable_stub": (120.0, 0.0, "EST", "length of armored cable drawn behind each plug; route the rest in the assembly"),
     "cable_min_bend_r": (50.0, 20.0, "EST", "typical for stainless-armored 600 um fiber; not published for the ORP"),
     # ORP-LWD-47, drawing CD_ORP-LWD-47 (x from the barrel's front face)
@@ -312,9 +316,10 @@ def fc_receptacle(x: float) -> cq.Shape:
     return sh.fuse(sleeve).translate(cq.Vector(x, 0, 0))
 
 
-def fc_plug_and_cable(x: float, stub: float) -> dict:
-    """FC/PC plug on stainless armored cable, going -Z: knurled coupling nut, smooth connector sleeve with
-    a radial hole and a tapered rear end, then a straight stub of armor (ridges as rings, pitch armor_pitch)."""
+def fc_plug_and_cable(x: float, stub: float, name: str = "collection") -> dict:
+    """FC/PC plug on stainless armored cable, going -Z: coupling nut (plain front band, straight knurl, plain
+    rear ring), smooth connector sleeve with a radial hole and a tapered rear end, then a straight stub of
+    interlocked armor (two grooves per pitch, as rings). Modeled seated, as the collection plug in P1."""
     z_nut_front = Z_THREAD_END + v("fc_thread_len") + 0.2     # nut face just short of the neck
     z_nut_rear = z_nut_front - v("plug_nut_len")
     rn, rf, rt = v("plug_nut_d") / 2, v("plug_nut_front_d") / 2, v("fc_thread_d") / 2
@@ -323,16 +328,20 @@ def fc_plug_and_cable(x: float, stub: float) -> dict:
     nut = L.revolve_profile([(rt, z_nut_front), (rf - c, z_nut_front), (rf, z_nut_front - c), (rf, zb + 0.3), (rn, zb),
                              (rn, z_nut_rear + c), (rn - c, z_nut_rear), (rt - 0.6, z_nut_rear), (rt - 0.6, zb), (rt, zb)]).val()
     n = int(v("plug_knurl_n"))
-    zk0, zk1 = z_nut_rear + 0.8, zb - 0.6                       # straight knurl on the grip
+    zk1 = zb - 0.6                                             # straight knurl behind the band
+    zk0 = max(zb - v("plug_knurl_len") + 0.4, z_nut_rear + 0.8)
     for k in range(n):
         a = 2 * math.pi * (k + 0.5) / n
         nut = nut.cut(L.cyl(0.16, zk0, zk1, x=(rn + 0.04) * math.cos(a), y=(rn + 0.04) * math.sin(a)).val())
+    if zk0 - 0.6 > z_nut_rear + 0.8:                           # chamfer groove at the knurl's rear end
+        nut = nut.cut(L.ring(rn + 0.1, rn - 0.25, zk0 - 0.55, zk0 - 0.15).val())
     rs, ra = v("plug_sleeve_d") / 2, v("cable_d") / 2
     z_sl_rear = z_nut_rear - v("plug_sleeve_len")
     sleeve = L.revolve_profile([(0, z_nut_rear), (rs - 0.2, z_nut_rear), (rs, z_nut_rear - 0.2), (rs, z_sl_rear + v("plug_taper_len")),
                                 (ra + 0.35, z_sl_rear), (0, z_sl_rear)]).val()
-    zh = z_nut_rear - 0.45 * v("plug_sleeve_len")
-    hole = cq.Workplane(cq.Plane(origin=(0, 0, zh), xDir=(1, 0, 0), normal=(0, 1, 0))).circle(v("plug_hole_d") / 2).extrude(rs + 1).val()
+    zh = z_nut_rear - v("plug_hole_from_step")
+    th = math.radians(v(f"plug_hole_theta_{name}") if f"plug_hole_theta_{name}" in P else 90.0)
+    hole = cq.Workplane(cq.Plane(origin=(0, 0, zh), xDir=(0, 0, 1), normal=(math.cos(th), math.sin(th), 0))).circle(v("plug_hole_d") / 2).extrude(rs + 1).val()
     sleeve = sleeve.cut(hole)
     z_c0, z_c1 = z_sl_rear - stub, z_sl_rear
     cable = L.cyl(ra, z_c0, z_c1).val()
@@ -342,7 +351,8 @@ def fc_plug_and_cable(x: float, stub: float) -> dict:
         rings = None
         for k in range(nr):
             z = z_c1 - (k + 0.5) * pitch
-            g = L.ring(ra + 0.1, ra - 0.22, z - 0.18, z + 0.18).val()
+            g = L.ring(ra + 0.1, ra - 0.3, z - 0.45, z + 0.45).val()             # main groove (P1: wide, dark)
+            g = g.fuse(L.ring(ra + 0.1, ra - 0.08, z - 0.5 * pitch - 0.1, z - 0.5 * pitch + 0.1).val())  # faint interlock lip
             rings = g if rings is None else rings.fuse(g)
         if rings is not None:
             cable = cable.cut(rings)
@@ -381,7 +391,7 @@ def parts(barrel: str = "lwd47", fibers: bool = True, markings: bool = True, stu
     for name, x in FC_X.items():
         out[f"fc_receptacle_{name}"] = (fc_receptacle(x), STEEL, "stainless steel")
         if fibers:
-            p = fc_plug_and_cable(x, v("cable_stub") if stub is None else stub)
+            p = fc_plug_and_cable(x, v("cable_stub") if stub is None else stub, name)
             out[f"fc_nut_{name}"] = (p["nut"], STEEL, "stainless steel")
             out[f"fc_plug_{name}"] = (p["plug"], STEEL, "stainless steel")
             out[f"armor_{name}"] = (p["cable"], (0.66, 0.67, 0.69), "stainless steel armor")

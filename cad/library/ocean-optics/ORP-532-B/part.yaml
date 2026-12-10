@@ -357,7 +357,7 @@ reconstruction:
   plus_minus_mm: 0.16
   source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
   confidence: medium-high (fitted in calibrated photos)
-  note: knurled grip; r_exc + r_col outer limbs, P1 8.50 and P2 8.27 (V2 8.59 as a check)
+  note: knurled grip; r_exc + r_col outer limbs, P1 8.50, V2 8.59 (P2, the P1 photograph at 0.4 scale, 8.27)
 - parameter: plug_nut_front_d
   value_mm: 9.3
   plus_minus_mm: 0.4
@@ -366,34 +366,44 @@ reconstruction:
   note: plain threaded front band; must clear M8 x 0.75 (so >= 9.0); the body hides it in every view
 - parameter: plug_nut_front_len
   value_mm: 4.4
-  plus_minus_mm: 1.0
-  source: agent estimate
-  confidence: low (estimated, not measured)
-  note: plain front band, about a quarter of the nut in V2
-- parameter: plug_nut_len
-  value_mm: 17.8
-  plus_minus_mm: 0.4
+  plus_minus_mm: 0.5
   source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
   confidence: medium-high (fitted in calibrated photos)
-  note: nut face at the receptacle neck to the step onto the sleeve (z -80.4 +/- 0.3, P1, P2, V2)
+  note: 'plain front band: the seated (collection) nut''s knurl ends at z -67.0 (P1, unwrapped onto the model surface)'
+- parameter: plug_knurl_len
+  value_mm: 9.5
+  plus_minus_mm: 0.7
+  source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
+  confidence: medium-high (fitted in calibrated photos)
+  note: 'knurl between its chamfer highlights, P1: collection z -76.5 to -67.0, excitation -80 to -71 (that nut sits 3.5 mm
+    further back)'
+- parameter: plug_nut_len
+  value_mm: 18.0
+  plus_minus_mm: 0.5
+  source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
+  confidence: medium-high (fitted in calibrated photos)
+  note: 'nut face at the receptacle neck to the step onto the sleeve: the collection plug''s own step at z -80.56 (P1, recon/plug_detail.py);
+    a plain ring behind the knurl. The excitation connector sits 1.6 mm further back'
 - parameter: plug_knurl_n
-  value_mm: 40
-  plus_minus_mm: 8
-  source: agent estimate
-  confidence: low (estimated, not measured)
-  note: straight knurl flutes, counted on P1 (about 10 across the visible half)
+  value_mm: 30
+  plus_minus_mm: 2
+  source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
+  confidence: medium-high (fitted in calibrated photos)
+  note: 'straight flutes: theta periodogram of the unwrapped knurl, P1 collection 30 (29 to 32 per 0.5 mm slice), excitation
+    28 to 30'
 - parameter: plug_sleeve_d
   value_mm: 6.76
   plus_minus_mm: 0.07
   source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
   confidence: medium-high (fitted in calibrated photos)
-  note: smooth connector sleeve (strain relief), P1 6.75, P2 6.85 (V2 6.68)
+  note: smooth connector sleeve (strain relief), P1 6.75, V2 6.68 (P2, the P1 photograph at 0.4 scale, 6.85)
 - parameter: plug_sleeve_len
-  value_mm: 21.1
-  plus_minus_mm: 2.0
+  value_mm: 20.0
+  plus_minus_mm: 1.5
   source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
   confidence: medium-high (fitted in calibrated photos)
-  note: step to the start of the armor (z -80.4 to -101.5), taper included
+  note: 'step to the start of the armor, taper included: per-plug step fits in P1, collection z -80.7 to -100.5, excitation
+    -82.0 to -102.3'
 - parameter: plug_taper_len
   value_mm: 2.0
   plus_minus_mm: 1.5
@@ -401,23 +411,43 @@ reconstruction:
   confidence: low (estimated, not measured)
   note: tapered rear end; shorter than the profiles' 2.6 mm edge blur, so only bounded (< 4)
 - parameter: plug_hole_d
-  value_mm: 1.1
-  plus_minus_mm: 0.4
-  source: agent estimate
-  confidence: low (estimated, not measured)
-  note: radial hole in the sleeve (P1, P2), set screw or potting port
+  value_mm: 1.5
+  plus_minus_mm: 0.5
+  source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
+  confidence: medium-high (fitted in calibrated photos)
+  note: 'radial hole in the sleeve (set screw or potting port): dark spots 1.2 and 2.0 long in z (P1)'
+- parameter: plug_hole_from_step
+  value_mm: 12.8
+  plus_minus_mm: 0.7
+  source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
+  confidence: medium-high (fitted in calibrated photos)
+  note: 'hole center behind the nut step: z -93.35 (excitation) and -93.44 (collection), P1'
+- parameter: plug_hole_theta_excitation
+  value_mm: 171.0
+  plus_minus_mm: 5.0
+  source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
+  confidence: medium-high (fitted in calibrated photos)
+  note: hole angle about the plug axis from +X (+Y = 90), P1; the sleeves turn with the cable, so this is the photographed
+    state
+- parameter: plug_hole_theta_collection
+  value_mm: 73.0
+  plus_minus_mm: 5.0
+  source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
+  confidence: medium-high (fitted in calibrated photos)
+  note: as above, collection plug, P1
 - parameter: cable_d
   value_mm: 4.0
   plus_minus_mm: 0.12
   source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
   confidence: medium-high (fitted in calibrated photos)
-  note: stainless steel interlocked armor over the ridges, P1 4.00, P2 4.17
+  note: stainless steel interlocked armor over the ridges, P1 4.00 (P2, the same photograph at 0.4 scale, 4.17)
 - parameter: armor_pitch
-  value_mm: 1.3
-  plus_minus_mm: 0.3
-  source: agent estimate
-  confidence: low (estimated, not measured)
-  note: armor ridge pitch, P1
+  value_mm: 2.4
+  plus_minus_mm: 0.2
+  source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
+  confidence: medium-high (fitted in calibrated photos)
+  note: 'ridge period along z on the unwrapped armor, P1: collection 2.27, excitation 2.52; two crests per period (the half
+    period, 1.2, dominates at some angles), as in interlocked armor'
 - parameter: cable_stub
   value_mm: 120.0
   plus_minus_mm: 0.0
@@ -518,7 +548,8 @@ fitted:
     V2_6.5_vggt_f: 23.158
     P3: 22.564
   model: 23.238
-  uncertainty: +-0.07 (P1, P2, V2; P3 is the far, 3 px/mm view and reads 0.7 low)
+  uncertainty: +-0.07 (P1 and V2 are independent; P2 is the P1 photograph at 0.4 scale; P3 is the far, 3 px/mm view and reads
+    0.7 low)
   basis: signed silhouette residuals on both long sides (recon/side_residuals.py); the sheet's 24.4 would show as +0.58 mm
     a side and is ruled out
 - dimension: body length (Z, without the boss)
@@ -548,7 +579,8 @@ fitted:
     V2_6.5: 9.212
   model: 9.525
   uncertainty: exact
-  basis: 'limb-to-limb in the calibrated views; P1 -0.6 %, P2 -0.15 %: the silhouettes carry no edge bias'
+  basis: 'limb-to-limb in the calibrated views; P1 -0.6 %, P2 (the same photograph at 0.4 scale) -0.15 %: the photos carry
+    no edge bias at the 1 % level; the video frame V2 reads -3 %'
 - dimension: ORP-LWD-47 barrel diameter (method check)
   published: 25.4 (1 in.)
   drawn: 25.4
@@ -567,17 +599,42 @@ fitted:
   model: 8.49
   uncertainty: +-0.16 (1.9 %)
   basis: 'recon/plug_profile.py: r_exc + r_col outer limbs along each plug axis (a common pose error cancels), blurred step
-    model; P1 and P2 combined, V2 as a check'
+    model; P1, with V2 as the independent check (P2 is P1''s photograph at 0.4 scale: a resolution check)'
 - dimension: FC plug nut length (receptacle neck to the step)
   published: null
   drawn: null
   photo_fits:
-    P1: step at z = -80.623
-    P2: step at z = -80.5
-    V2_6.5: step at z = -80.08
-  model: 17.8
-  uncertainty: +-0.4
-  basis: step position in the same profiles; nut face placed at the receptacle neck
+    P1: 'summed profile: step at z = -80.623'
+    P2: 'summed profile: step at z = -80.5'
+    V2_6.5: 'summed profile: step at z = -80.08'
+    P1 excitation: 'own profile: step at z = -82.14, armor from -102.35'
+    P1 collection: 'own profile: step at z = -80.56, armor from -100.55'
+  model: 18.0
+  uncertainty: +-0.5
+  basis: 'recon/plug_detail.py: each plug''s own step; modeled seated, as the collection plug (the excitation connector sits
+    1.6 mm further back in P1, its nut 3.5 mm)'
+- dimension: 'FC nut: plain front band and knurl'
+  published: null
+  drawn: null
+  photo_fits:
+    P1 collection: knurl z -76.5 to -67.0 between two chamfer highlights; plain band to the body
+    P1 excitation: knurl z -80 to -71, plain band forward of it (nut backed off)
+  model:
+    front_band: 4.4
+    knurl: 9.5
+    rear_plain_ring: 4.1
+  uncertainty: +-0.5 (band), +-0.7 (knurl)
+  basis: P1 pixels back-projected onto the model's stepped plug surface (recon/plug_detail.py)
+- dimension: FC nut knurl flute count
+  published: null
+  drawn: null
+  photo_fits:
+    P1 excitation: 30 (top three [30, 29, 28])
+    P1 collection: 30 (top three [30, 31, 29])
+  model: 30
+  uncertainty: +-2
+  basis: periodogram in theta of the unwrapped knurl, 0.5 mm slices; on the model's own render through P1's camera the method
+    returns 31 for 30
 - dimension: FC plug sleeve diameter
   published: null
   drawn: null
@@ -592,11 +649,24 @@ fitted:
   published: null
   drawn: null
   photo_fits:
-    P1: armor starts at z = -101.25
-    P2: armor starts at z = -103.223
-  model: 21.1
-  uncertainty: +-2.0
-  basis: the taper is shorter than the 2.6 mm edge blur, so only its end is located
+    P1 excitation: z -82.14 to -102.35
+    P1 collection: z -80.56 to -100.55
+  model: 20.0
+  uncertainty: +-1.5
+  basis: per-plug step fits; the taper is shorter than the 2.6 mm edge blur, so only its end is located
+- dimension: sleeve hole
+  published: null
+  drawn: null
+  photo_fits:
+    P1 excitation: z -93.35, theta 170.6 deg, dark spot 2.0 long
+    P1 collection: z -93.44, theta 73.0 deg, dark spot 1.2 long
+  model:
+    d: 1.5
+    behind_step: 12.8
+    theta_excitation: 171.0
+    theta_collection: 73.0
+  uncertainty: +-0.5 (d), +-0.7 (z), +-5 deg
+  basis: dark blobs on the unwrapped sleeves
 - dimension: armored cable diameter
   published: null
   drawn: null
@@ -605,7 +675,17 @@ fitted:
     P2: 4.17 +- 0.276
   model: 4.0
   uncertainty: '+-0.12 (3 %, over the 2 % target: the cables leave the plug axis within a few mm)'
-  basis: as above, the straight run just behind the sleeves
+  basis: as above, the straight run just behind the sleeves (P2 is the same photograph at 0.4 scale)
+- dimension: armor pitch
+  published: null
+  drawn: null
+  photo_fits:
+    P1 excitation: 2.506 (half period dominant in theta bands [])
+    P1 collection: 2.295 (half period dominant in theta bands [120, 130, 140])
+  model: 2.4
+  uncertainty: +-0.2
+  basis: periodogram in z of the unwrapped armor, 10 deg theta bands, z -112 to -102; two crests per period, as in interlocked
+    armor; on the model's own render the method returns 2.403 for 2.4
 - dimension: kit label on the top face (video unit SN ORP-000145)
   published: null
   drawn: null
@@ -736,7 +816,8 @@ views:
     f_keypoint_only_px: 523.7
     rms_px_after_silhouette_fit: 4.08
   distortion: none modeled (cut-out product photos; 1080p video, distortion not resolved)
-  used_for: calibration, body width/length, plugs
+  used_for: 'the P1 photograph at 0.400 scale (SIFT similarity, 0.30 px rms; recon/plug_detail.json): a resolution check,
+    not an independent view'
 - view: V2_6.5
   source: 'V2 at 0:06.5 (sources.yaml): the probe on the bench, label up, standard shaft'
   size_px:
@@ -876,7 +957,7 @@ views:
     f_keypoint_only_px: 746.3
     rms_px_after_silhouette_fit: 3.12
   distortion: none modeled (cut-out product photos; 1080p video, distortion not resolved)
-  used_for: 'check: the P3 photograph cropped differently (x1.1213), principal point at P4''s center: f 734 px = 655 in P3
+  used_for: 'check: the P3 photograph cropped differently (x1.122), principal point at P4''s center: f 734 px = 655 in P3
     pixels (P3: 545)'
 - view: P4_pp_from_P3
   source: 'P4 with the principal point where P3''s image center falls (575.6, 341.4): isolates the mask difference from the
@@ -934,21 +1015,22 @@ intrinsics:
   agreement: 'V2 0:06.5: silhouette IoU profile peaks at f = 1852 px, VGGT 1836 px; at VGGT''s f IoU 0.973 and 1.28 px mean
     boundary error'
   product_photos: 'f is not separable from the principal point in a single cut-out photo: P4 (the P3 photograph, cropped and
-    scaled 1.1213 by Ocean) fitted with its own center as principal point gives f = 655 px in P3 pixels, with P3''s mapped
+    scaled 1.122 by Ocean) fitted with its own center as principal point gives f = 655 px in P3 pixels, with P3''s mapped
     center 560 px, against P3''s 545 px; IoU 0.970 to 0.972 in every case. The dimensions do not depend on it (they come from
-    the silhouettes, which fit equally well).'
+    the silhouettes, which fit equally well). P1 and P2 are one photograph too (P2 = P1 x 0.400): their fits, made with different
+    assumed principal points (58 and 56 px apart in P1 pixels), give f within 1.2 % of each other.'
 targets:
   envelope and mating features (1 %): 'met: body, boss, shaft, receptacles, LWD barrel and collar are Ocean''s drawn values;
     photos agree within 0.3 %'
-  visible features (2 %): met for the plug grip (1.9 %) and sleeve (1.0 %); not met for the armor (3 %), taper length, front
-    band, lens recess (estimates)
+  visible features (2 %): met for the plug grip (1.9 %) and sleeve (1.0 %); knurl, front band, armor pitch and sleeve hole
+    now fitted (5 to 10 %); not met for the armor diameter (3 %), taper length, front band diameter, lens recess (estimates)
   published dimensions exact: 'yes: 23.238, 14.738, 9.525, 50.801, 66.530, 117.331, 25.400, 28.575, 98.370, 11.113'
 still_guessed:
-- 'plug nut''s plain front band (dia 9.3, 4.4 long): hidden by the body in every view; dia >= 9.0 forced by the M8 thread'
+- 'plug nut''s plain front band diameter (9.3): its limb is hidden by the body or the other plug in every view; dia >= 9.0
+  forced by the M8 thread (its length, 4.4, is fitted)'
 - sleeve taper length (2.0, bounded < 4)
-- armor ridge pitch (1.3) and the ridges drawn as rings, not a helix
-- knurl flute count (40)
-- radial hole in the sleeve (dia 1.1, on top)
+- armor ridges drawn as rings (main groove and interlock lip), not a helix; the pitch (2.4) is fitted
+- whether the plain ring behind the knurl (4.0 long in the model) is part of the nut or the connector body
 - shaft window recess (0.6)
 - 'ORP-LWD-47 lens recess (3.0 +- 2): P3 resolves the bore wall but not its bottom edge'
 - fonts and the logo (stand-ins at the measured positions and sizes)
