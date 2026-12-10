@@ -74,9 +74,15 @@ DOG_AZ = 40.0                  # first dog of the +X fitting, deg from +X (+-15;
 NECK_D, Z_NECK_BOT = 15.3, Z_JUNCTION + 10.8   # neck and cone (2011 close-up proportions, +-1.5)
 Z_BALL_BOT = Z_ORING_BOT - 2.7     # rounded end below the O-ring (estimated)
 CONN_STANDOFF = 12.0     # connector front face from the -X face (estimated +-4)
-MOVEMENT = (62.0, 2 * (YC - YB) - 3.0, 50.2)   # movement block W x D x H: cover-off photo at the 80 mm scale; depth from YB and YC
-Z_BEAM = T + 25.3        # beam center height (cover-off photo)
-BEAM_L, BEAM_H = 67.8, 11.4     # lattice beam length and center height (cover-off photo)
+MOVEMENT = (62.0, 2 * (YC - YB) - 3.0, 48.5)   # movement block W x H from P7 (+-0.4, +-0.5); depth from YB and YC (guessed)
+# movement and beam, from the cover-off front view P7 scaled by the hang-down wires (80 mm = 385.1 px, 4.81 px/mm),
+# recon/measure_p7.py -> results/p7_movement.json (+-0.4 mm across, +-0.5 mm in height)
+Z_BEAM = T + 28.1        # height of the beam's ends, where the wire arms leave
+BEAM_L = 68.1            # lattice beam length
+BEAM_END_H, BEAM_MID_H = 7.0, 13.0   # arm depth at the end and at the pivot; the top chord is straight
+Z_COIL, R_COIL = T + 24.05, 19.5     # coil disc center and radius (39.1 mm across)
+STRIP_W, Z_STRIP = 5.6, (T + 7.0, T + 45.1)   # vertical pivot strip and its three screws
+Z_STRIP_SCREWS = (T + 41.5, T + 35.1, T + 10.7)
 
 COLORS = {"plate": "#c4c7cb", "cover": "#d0d3d7", "ring": "#c3c6ca", "blocks": "#b0b3b7", "screws": "#6e7175",
           "connectors": "#b9b9b2", "fittings": "#c8cbcf", "orings_black": "#202020", "gasket": "#1a1a1a", "oring_green": "#2f7d4f",
@@ -204,25 +210,32 @@ def nw10_port() -> cq.Workplane:
 def _lattice_beam() -> cq.Workplane:
     """Gold lattice beam (P7, cover off, front view): two rectangular arms with an X-braced inner panel and an open
     outer panel, joined by continuous chords; local frame with the pivot at the origin, 1 mm thick in +Y."""
-    h, t = BEAM_H / 2, 1.2
-    x_in, x_post, x_end = 10.3, 25.8, BEAM_L / 2
-    beam = cq.Workplane("XZ").rect(BEAM_L, BEAM_H).extrude(-1.0)
+    t, top = 1.2, BEAM_END_H / 2
+    x_in, x_post, x_end = 10.5, 25.1, BEAM_L / 2
+
+    def zb(x):                                            # bottom chord: deepest at the pivot, sloping to the ends
+        u = (abs(x) - x_in) / (x_end - x_in)
+        return top - BEAM_MID_H + u * (BEAM_MID_H - BEAM_END_H) if abs(x) > x_in else top - BEAM_MID_H
+    outline = [(-x_end, top), (x_end, top), (x_end, zb(x_end)), (x_in, zb(x_in)), (-x_in, zb(x_in)), (-x_end, zb(x_end))]
+    beam = cq.Workplane("XZ").polyline(outline).close().extrude(-1.0)
     cut = None
     for sx in (-1, 1):
         x0, x1 = sorted((sx * (x_in + t), sx * (x_post - t / 2)))
         xm = (x0 + x1) / 2
-        inner = [(x0, -h + t), (x1, -h + t), (x1, h - t), (x0, h - t)]
+        inner = [(x0, zb(x0) + t), (x1, zb(x1) + t), (x1, top - t), (x0, top - t)]
+        zm = np.mean([q[1] for q in inner])
         for i in range(4):                                            # four openings between the X diagonals
-            tri = [inner[i], inner[(i + 1) % 4], (xm, 0.0)]
+            tri = [inner[i], inner[(i + 1) % 4], (xm, zm)]
             c = np.mean(tri, axis=0)
             tri = [tuple(c + 0.72 * (np.array(v) - c)) for v in tri]
             o = cq.Workplane("XZ").polyline(tri).close().extrude(-3.0).translate((0, -1.0, 0))
             cut = o if cut is None else cut.union(o)
         x2, x3 = sorted((sx * (x_post + t / 2), sx * (x_end - t)))
-        o = L.box(x2, x3, -1.0, 2.0, -h + t, h - t)                   # open end panel
+        quad = [(x2, zb(x2) + t), (x3, zb(x3) + t), (x3, top - t), (x2, top - t)]
+        o = cq.Workplane("XZ").polyline(quad).close().extrude(-3.0).translate((0, -1.0, 0))   # open end panel
         cut = cut.union(o)
     beam = beam.cut(cut)
-    beam = beam.cut(L.box(-x_in + t / 2, x_in - t / 2, -1.0, 2.0, -h + t, h - t))   # behind the pivot strip
+    beam = beam.cut(L.box(-x_in + t / 2, x_in - t / 2, -1.0, 2.0, zb(0) + t, top - t))   # behind the pivot strip
     return beam
 
 
@@ -230,14 +243,14 @@ def movement() -> dict[str, cq.Workplane]:
     mw, md, mh = MOVEMENT
     y_front = YC - md / 2
     blk = L.box(XC - mw / 2, XC + mw / 2, y_front, YC + md / 2, T, T + mh).edges("|Y").fillet(1.0)
-    blk = blk.cut(cq.Workplane("XZ").circle(19.0).extrude(-4.0).translate((XC, y_front, Z_BEAM)))
+    blk = blk.cut(cq.Workplane("XZ").circle(R_COIL + 0.4).extrude(-4.0).translate((XC, y_front, Z_COIL)))
     blk = blk.cut(L.cyl(4.0, T + mh - 3, T + mh + 1, XC - mw / 2 + 9, YC)).cut(L.cyl(4.0, T + mh - 3, T + mh + 1, XC + mw / 2 - 9, YC))
-    coil = cq.Workplane("XZ").circle(18.7).extrude(-3.5).translate((XC, y_front + 0.5, Z_BEAM))   # in the recess (P7: 37 mm)
+    coil = cq.Workplane("XZ").circle(R_COIL).extrude(-3.5).translate((XC, y_front + 0.5, Z_COIL))   # in the recess
     yb = YB + 0.5
     beam = _lattice_beam().translate((XB, yb, Z_BEAM))
-    strip = L.box(XB - 2.3, XB + 2.3, YB - 0.5, YB + 0.5, Z_BEAM - 16.9, Z_BEAM + 19.5)     # pivot strip (P7)
-    for dz in (16.4, 9.7, -13.3):
-        strip = strip.union(cq.Workplane("XZ").circle(2.0).extrude(1.0).translate((XB, YB - 0.5, Z_BEAM + dz)))
+    strip = L.box(XB - STRIP_W / 2, XB + STRIP_W / 2, YB - 0.5, YB + 0.5, *Z_STRIP)          # pivot strip (P7)
+    for zs in Z_STRIP_SCREWS:
+        strip = strip.union(cq.Workplane("XZ").circle(2.25).extrude(1.0).translate((XB, YB - 0.5, zs)))
     wires = None
     for sx in (-1, 1):
         xw = XB + sx * S_HANG / 2
