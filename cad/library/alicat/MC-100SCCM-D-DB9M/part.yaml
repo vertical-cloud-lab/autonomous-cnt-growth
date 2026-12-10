@@ -105,7 +105,7 @@ reconstruction:
   confidence: high (x), medium (edge break)
 - feature: lower flow-body tier top (inlet and valve blocks; main-block seam 0.06 higher)
   value_mm: 17.598; 17.66
-  source: 'S4 and S5 camera fits 17.55 +- 0.11 and 17.58 +- 0.08 (drawn 14.69): see fitted'
+  source: 'S4, S5 and S7 camera fits 17.55 +- 0.11, 17.58 +- 0.08 and 17.59 +- 0.08 (drawn 14.69): see fitted'
   confidence: high (photo fits agree)
 - feature: main block up to the housing (band), housing bottom
   value_mm: 27.157
@@ -240,8 +240,9 @@ reconstruction:
   - 41.1
   - 13.471
   - 9.581
-  source: S1 top view (S5 suggests x 39.6 +- 1.5); S3 (2.1 mm center-positive plug)
-  confidence: medium-high
+  source: S1 top view; back-projected on three DB-9 units at 41.03 to 41.49 (validation/db9_check.json); S3 (2.1
+    mm center-positive plug)
+  confidence: high (x), medium-high (bezel, pin)
 - feature: housing end seams (y), Torx T8 screws (y, z) on both ends, lower inlet pair hidden by the valve
   value_mm:
     seam_y:
@@ -283,9 +284,9 @@ reconstruction:
     posts_top_above_H: 5.1
   source: 'x: four DB-9 units in S6 and S8 (validation/db9_check.py: keypoint camera fits, post tops back-projected
     onto the connector''s mid-plane, DC jack as a check), mean of the three whose jack lands on its drawn x (72.15,
-    71.13, 72.21); S5''s connector is pasted in (66.4). Heights: S5 camera fit (4.58 and 5.10), post tops on the
-    other units 4.5 to 5.2. D-sub standard sizes. The drawing shows the mini-DIN option with a connector window
-    centered at 62.7'
+    71.13, 72.21); S5''s connector is pasted in (66.4). Heights: S5 camera fit (4.58 and 5.10); the four real units''
+    post tops 4.53 to 5.37 (mean 4.88 +- 0.10). D-sub standard sizes. The drawing shows the mini-DIN option with
+    a connector window centered at 62.7'
   confidence: medium (x +-0.7, heights +-0.3), low (which side the D's wide face is on)
 fitted:
 - dimension: overall width W

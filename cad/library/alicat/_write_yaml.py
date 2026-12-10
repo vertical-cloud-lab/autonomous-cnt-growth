@@ -74,7 +74,7 @@ def recon_features() -> list[dict]:
         f"{r3(M.X_B1)}; {r3(M.X_H)}", "S1 front view segment lines; S5 photo (seams); S1 p. 1 wetted materials "
         "(302, 303, 304, 316L, 430FR stainless, no aluminum; the body's grade is not given)", "high (x), medium (edge break)")
     add("lower flow-body tier top (inlet and valve blocks; main-block seam 0.06 higher)", f"{r3(M.Z_BLK)}; {r3(M.Z_SEAM)}",
-        "S4 and S5 camera fits 17.55 +- 0.11 and 17.58 +- 0.08 (drawn 14.69): see fitted", "high (photo fits agree)")
+        "S4, S5 and S7 camera fits 17.55 +- 0.11, 17.58 +- 0.08 and 17.59 +- 0.08 (drawn 14.69): see fitted", "high (photo fits agree)")
     add("main block up to the housing (band), housing bottom", r3(M.Z_HB),
         "drawn 24.244 + DZ; the edge in S4, S5 and S7, bias-corrected: 27.13, 27.15, 27.09 (validation/label_bias.json)", "high")
     add("FLOW recess on the main block front: rounded rectangle, 0.2 deep, with the arrow and FLOW lettering engraved 0.1",
@@ -104,7 +104,8 @@ def recon_features() -> list[dict]:
     add("logo key (backlight), 31.4 x 7.56, 0.1 proud", [r3(v) for v in M.LOGO_KEY], "S1 front view; proud height guessed", "high (outline), low (height)")
     add("top cap seam (rounded rectangle r 0.45)", [r3(v) for v in M.TOP_PANEL], "S1 top view", "high")
     add("DC power jack: bezel d 9.58, 6.4 bore, 2.0 center pin", [r3(v) for v in M.DC_JACK],
-        "S1 top view (S5 suggests x 39.6 +- 1.5); S3 (2.1 mm center-positive plug)", "medium-high")
+        "S1 top view; back-projected on three DB-9 units at 41.03 to 41.49 (validation/db9_check.json); "
+        "S3 (2.1 mm center-positive plug)", "high (x), medium-high (bezel, pin)")
     add("housing end seams (y), Torx T8 screws (y, z) on both ends, lower inlet pair hidden by the valve",
         {"seam_y": M.END_SEAM_Y, "torx": {k: [[r3(a), r3(b)] for a, b in v] for k, v in M.TORX.items()}},
         "S1 side views (heights mapped between the tier top and H); V3 (T-8 Torx); lower inlet pair inferred by symmetry; "
@@ -115,7 +116,8 @@ def recon_features() -> list[dict]:
         {"x": M.DB9_X, "shell_top_above_H": M.DB9_SHELL_TOP, "posts_top_above_H": M.DB9_POST_TOP},
         "x: four DB-9 units in S6 and S8 (validation/db9_check.py: keypoint camera fits, post tops back-projected onto the "
         "connector's mid-plane, DC jack as a check), mean of the three whose jack lands on its drawn x (72.15, 71.13, 72.21); "
-        "S5's connector is pasted in (66.4). Heights: S5 camera fit (4.58 and 5.10), post tops on the other units 4.5 to 5.2. "
+        "S5's connector is pasted in (66.4). Heights: S5 camera fit (4.58 and 5.10); the four real units' post tops 4.53 to 5.37 "
+        "(mean 4.88 +- 0.10). "
         "D-sub standard sizes. The drawing shows the mini-DIN option with a connector window centered at 62.7",
         "medium (x +-0.7, heights +-0.3), low (which side the D's wide face is on)")
     return f
