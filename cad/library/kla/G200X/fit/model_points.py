@@ -14,6 +14,7 @@ START = dict(
     D=915.0, feet_h=44.0, zc=852.0,                 # depth, plinth top (body bottom), enclosure floor (cabinet top)
     fy=22.0, lip_z=1227.0, slant_y=330.0, tz=1559.0, hy=795.0, sz=1385.0, y6=180.0,   # lid hexagon
     sv=60.0, t_wall=50.0,                           # fixed wall: front edge height, wall thickness
+    w_in=12.0,                                      # fixed wall: top face's outer edge inside the cabinet's side
     wy0=30.0, wy1=60.0,                             # fixed wall front edge: y at the floor and at its top (zc + sv)
     wsz=1385.0,                                     # fixed wall: z of the split line's top at y = hy (the lid's skirt laps it)
     tile_b=22.0,                                    # white border around the purple panels (lid and fixed wall)
@@ -87,6 +88,9 @@ def points(p: dict, lid_deg: float = 0.0) -> dict:
         xi = s * (hx - p["t_wall"])                  # inner face of the fixed wall
         P[f"w{n}5i"] = (xi, p["hy"], p["wsz"])
         P[f"w{n}6bi"] = (xi, p["wy1"], zc + p["sv"])
+        xo = s * (hx - p["w_in"])                    # outer edge of the wall's top face (under the closed lid's skirt)
+        P[f"w{n}5o"] = (xo, p["hy"], p["wsz"])
+        P[f"w{n}6bo"] = (xo, p["wy1"], zc + p["sv"])
         # lid hexagon, rotated
         for k, yz in _lid_hex(p).items():
             y, z = rot_lid(p, yz, lid_deg)

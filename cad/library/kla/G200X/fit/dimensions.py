@@ -9,6 +9,10 @@ sys:  half the largest departure of the dimension among the refits in jackknife.
 total = sqrt(stat^2 + sys^2). pct: total as a percentage of the dimension, or, for a position, of the envelope
 dimension along that axis (x: W, y: D, z: closed height). Targets: 1 % for the envelope and mating features,
 2 % for the other visible features.
+
+Every length is in the scale of W = 813 mm (the G200 site guide's 32 in), whose own uncertainty (0.82 %, from the
+isolator cross-check) is common to all of them. total and pct leave it out (it cancels in ratios and in fits to
+other KLA drawings at the same scale); total_with_scale and pct_with_scale add it (lengths and positions, not angles).
 """
 from __future__ import annotations
 
@@ -23,7 +27,6 @@ sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
 import model_points as mp  # noqa: E402
 
 W = 813.0
-WALL_T, WALL_T_SD = 66.0, 4.0       # S1 back-projection, 62 to 70 mm along the wall's split edge (README.md)
 
 
 def lid_peak(p, deg):
@@ -40,15 +43,18 @@ DIMS = {   # name: (formula of the parameter dict p, kind, axis for positions, t
     "top_z": (lambda p: p["tz"], "envelope", None, 1, "joint fit: top of the lid and the fixed strip"),
     "height_closed": (lambda p: p["tz"] + 11.7, "envelope", None, 1, "top_z plus the hinge knuckles (build.py)"),
     "lid_peak_at_fitted_angle": (lambda p: lid_peak(p, p["_lid"]), "envelope", None, 1,
-                                 "the fitted lid outline rotated to the fitted 80.4 deg (build.py, with fittings: 2334.9)"),
+                                 "the fitted lid outline rotated to the fitted 80.4 deg (build.py, with fittings: 2335.9)"),
     "enclosure_floor_z": (lambda p: p["zc"], "mating", "z", 1, "joint fit: isolator seat, cabinet top"),
     "hinge_axis_y": (lambda p: p["hy"] + p["hdy"], "mating", "y", 1, "joint fit"),
     "hinge_axis_z": (lambda p: p["tz"] + p["hdz"], "mating", "z", 1, "joint fit"),
     "isolator_top_z": (lambda p: p["zc"] + p["iso_h"], "mating", "z", 1, "joint fit: frame seat"),
     "isolator_x": (lambda p: p["iso_x"], "mating", "x", 1, "joint fit"),
     "isolator_front_y": (lambda p: p["iso_yf"], "mating", "y", 1, "joint fit"),
-    "loading_opening_inner_width": (lambda p: W - 2 * WALL_T, "mating", None, 1,
-                                    "W less two walls (wall thickness by back-projection, 66 +- 4 mm)"),
+    "loading_opening_inner_width": (lambda p: W - 2 * p["t_wall"], "mating", None, 1,
+                                    "W less two fixed walls (joint fit: S1's wall top-face edges)"),
+    "wall_thickness": (lambda p: p["t_wall"], "visible", None, 2, "joint fit: S1's wall top-face edges"),
+    "wall_top_outer_inset": (lambda p: p["w_in"], "visible", "x", 2,
+                             "joint fit: the wall's outer face inside the cabinet's side (build.py: 12 mm, the lid panel)"),
     "lid_open_angle_S1_deg": (lambda p: p["_lid"], "visible", None, 2, "joint fit, S1 camera"),
     "lid_lip_height": (lambda p: p["lip_z"] - p["zc"], "visible", None, 2, "joint fit"),
     "lid_slant_length": (lambda p: math.hypot(p["slant_y"] - p["fy"], p["tz"] - p["lip_z"]), "visible", None, 2, "joint fit"),
@@ -100,8 +106,6 @@ def main():
             p1 = dict(p0); p1[k] = p0[k] + s
             var += (float(f(p1)) - v0) ** 2
         stat = math.sqrt(var)
-        if name == "loading_opening_inner_width":
-            stat = 2 * WALL_T_SD
         deps = [d for d in (abs(float(f(p)) - v0) for p in refits.values()) if not math.isnan(d)]
         sys_ = 0.5 * max(deps) if deps else 0.0
         tot = math.hypot(stat, sys_)
@@ -110,23 +114,37 @@ def main():
         res[name] = {"value": round(v0, 2), "stat": round(stat, 2), "sys": round(sys_, 2), "total": round(tot, 2),
                      "pct": round(pct, 2), "pct_of": f"envelope {axis}" if axis else "value",
                      "class": kind, "target_pct": target, "meets": bool(pct <= target), "source": prov}
-    # frame: back-projected through the five fitted cameras (half-spread) plus the scale's 0.8 %
+        res[name]["_ref"] = ref
+    # frame: back-projected through the five fitted cameras (half-spread)
     for k, lab in [("base_width", "frame_base_width"), ("front_arc_radius", "frame_front_arc_radius"),
                    ("arch_width", "frame_arch_width"), ("arch_top_above_platform", "frame_arch_height_above_platform")]:
         v, hs = fr[k]
-        tot = math.hypot(hs, 0.008 * v)
-        res[lab] = {"value": v, "stat": hs, "sys": round(0.008 * v, 2), "total": round(tot, 2), "pct": round(100 * tot / v, 2),
-                    "pct_of": "value", "class": "visible", "target_pct": 2, "meets": bool(100 * tot / v <= 2),
-                    "source": "measure_frame.py: S1 back-projected through five fitted cameras (half-spread); sys = scale (0.8 %)"}
+        res[lab] = {"value": v, "stat": hs, "sys": 0.0, "total": hs, "pct": round(100 * hs / v, 2),
+                    "pct_of": "value", "class": "visible", "target_pct": 2, "meets": bool(100 * hs / v <= 2),
+                    "source": "measure_frame.py: S1 back-projected through five fitted cameras (half-spread)", "_ref": v}
+    # the scale: W's relative uncertainty (the isolator cross-check's), common to every length and position
+    c = res["width_check_from_isolator"]
+    scale = c["total"] / c["value"]
+    for name, r in res.items():
+        ref = r.pop("_ref")
+        if name.endswith("_deg") or name.startswith("width_"):
+            continue
+        tws = math.hypot(r["total"], scale * abs(r["value"]))
+        pws = 100 * tws / ref if ref else float("nan")
+        r.update(total_with_scale=round(tws, 2), pct_with_scale=round(pws, 2), meets_with_scale=bool(pws <= r["target_pct"]))
     # W is the input scale; its uncertainty is the isolator cross-check's
     w, c = res["width_W"], res["width_check_from_isolator"]
     w.update(total=c["total"], pct=c["pct"], meets=c["meets"],
              source=w["source"] + "; uncertainty from the isolator cross-check")
     hdr = ("# Generated by dimensions.py. value, stat, sys, total in mm (degrees for angles); pct = total as a percentage of\n"
-           "# the value (or, for positions, of the envelope along that axis); meets = pct <= target_pct.\n")
+           "# the value (or, for positions, of the envelope along that axis); meets = pct <= target_pct. *_with_scale add W's\n"
+           f"# own {100 * scale:.2f} % (the isolator cross-check), common to every length and position.\n")
     out.write_text(hdr + yaml.safe_dump(res, sort_keys=False, width=200, default_flow_style=None))
     for k, r in res.items():
-        print(f"{k:36s} {r['value']:9.1f} +- {r['total']:6.1f}  {r['pct']:5.2f} %  ({r['class']}, {r['target_pct']} %)  {'ok' if r['meets'] else 'MISS'}")
+        ws = (f"  | with scale +- {r['total_with_scale']:6.1f} {r['pct_with_scale']:5.2f} % {'ok' if r['meets_with_scale'] else 'MISS'}"
+              if "pct_with_scale" in r else "")
+        print(f"{k:36s} {r['value']:9.1f} +- {r['total']:6.1f}  {r['pct']:5.2f} %  ({r['class']}, {r['target_pct']} %)  "
+              f"{'ok' if r['meets'] else 'MISS'}{ws}")
 
 
 if __name__ == "__main__":

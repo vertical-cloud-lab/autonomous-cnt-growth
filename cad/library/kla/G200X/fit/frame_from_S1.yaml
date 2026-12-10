@@ -1,36 +1,36 @@
 frame_from_S1:
   front_arc_center_x:
-  - -20.5
+  - -21.0
   - 1.4
   front_arc_center_y:
-  - 850.1
-  - 2.8
+  - 849.9
+  - 2.9
   front_arc_radius:
-  - 524.3
-  - 1.7
+  - 524.2
+  - 1.6
   front_y_at_center:
-  - 326.0
+  - 326.1
   - 4.4
   base_width:
-  - 599.7
+  - 599.8
   - 1.4
   center_x:
-  - -3.9
-  - 1.8
+  - -4.2
+  - 1.7
   side_y_at_base:
-  - 397.9
-  - 5.2
+  - 398.0
+  - 5.1
   arch_top_z:
-  - 1249.6
-  - 7.6
+  - 1249.7
+  - 7.4
   arch_top_above_platform:
-  - 256.4
+  - 256.5
   - 1.6
   arch_width:
-  - 560.9
-  - 1.6
+  - 561.1
+  - 1.5
   platform_top_z:
-  - 993.1
-  - 6.0
+  - 993.3
+  - 5.9
 note: '[value, half-spread over the cameras given]'
 

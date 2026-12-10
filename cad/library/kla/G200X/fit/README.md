@@ -10,9 +10,9 @@ in `../part.yaml` into `/tmp` and keep every overlay there.
 | `annotations.yaml` | the main fit's observations: points `[u, v, sigma]` and edge lines `[u0, v0, u1, v1, sigma]` per view, and the video clip's SfM camera and poses |
 | `fit_views.py` | joint least-squares fit of the model parameters and every view's camera (pinhole, optional principal point, k1, aspect, focal prior; clips share SfM intrinsics and relative poses) |
 | `fit_result.yaml` | the main fit: parameters `[value, sigma]`, per-view camera, reprojection rms and max, line rms |
-| `fit_result_free_aspect_S1.yaml` | the same with a free pixel aspect for S1 (1.0117 ± 0.0051), one of the systematic refits |
-| `jackknife.yaml` | leave-one-view-out refits per parameter: sys = half the largest departure, total = sqrt(stat² + sys²) |
-| `dimensions.py`, `dimensions.yaml` | the fit table: every reported dimension (including derived ones) with stat, sys, total, % and its target |
+| `fit_result_free_aspect_S1.yaml` | the same with a free pixel aspect for S1 (1.0114 ± 0.0051), one of the systematic refits |
+| `jackknife.py`, `jackknife.yaml` | leave-one-view-out refits per parameter: sys = half the largest departure, total = sqrt(stat² + sys²) |
+| `dimensions.py`, `dimensions.yaml` | the fit table: every reported dimension (including derived ones) with stat, sys, total, % and its target, with and without the scale's own 0.81 % |
 | `sfm_clip.py` | structure from motion on a video clip's frames (pycolmap: SIFT, sequential matching, SIMPLE_RADIAL) |
 | `transfer_lines.py` | carries line annotations from one clip frame to the others by homography |
 | `measure_frame.py`, `frame_from_S1.yaml` | the gantry frame back-projected from S1 through the five fitted cameras onto the isolator's top plane and the frame's front cylinder |
@@ -23,10 +23,14 @@ in `../part.yaml` into `/tmp` and keep every overlay there.
 
 ## Notes
 
-- **Wall thickness.** `build.py`'s `wall_t = 66` comes from back-projecting the inner and outer edges of
-  the right wall's split edge in S1 onto the wall planes. They are 62 to 70 mm apart along the edge
-  (66 ± 4 in `dimensions.yaml`).
+- **Wall thickness.** The fit measures it (`t_wall`, 67.4 ± 1.3 mm) from three edge-refined lines in S1,
+  each 0.15 px rms along its length:
+  - both walls' inner top edges, where they stand against the dark interior;
+  - the left wall's outer top edge, against the black background.
+  The outer edge sits 11.2 ± 2.2 mm (`w_in`) inside the cabinet's side, which matches `build.py`'s
+  12 mm lid panel lapping the wall. The earlier back-projection gave 66 ± 4.
 - **Scale.** W = 813 mm (32 in, the G200 site guide) is the only scale. The isolator's fitted
-  width/cabinet ratio puts the Minus K BM-8's catalog 457 mm at 813.9 ± 6.7 mm of cabinet width.
+  width/cabinet ratio puts the Minus K BM-8's catalog 457 mm at 813.7 ± 6.6 mm of cabinet width (0.81 %).
+  `dimensions.yaml` gives every length with and without that common scale term.
 - **Requirements.** Python 3.12 with CadQuery, OpenCV, SciPy, pycolmap, torch (CPU) and transformers
   (SAM 2.1 small, `facebook/sam2.1-hiera-small`). Renders need a display: set `DISPLAY` to an Xvfb.

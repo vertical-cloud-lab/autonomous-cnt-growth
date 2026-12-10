@@ -36,9 +36,9 @@
     closed height. Only the width comes from a document. The G200 guide's 70 in height conflicts with
     KLA's G200X renders. The depth is the one envelope number the images can't settle to 1 %.
   - Question 2 replaces the assumed 110° swing envelope. KLA's render shows the lid at 80.4 ± 0.3°. At
-    110° the model's lid peaks 66 mm above the G200 guide's 102 in, so the real stop matters.
+    110° the model's lid peaks 68 mm above the G200 guide's 102 in, so the real stop matters.
   - Not asked yet (worth adding to the KLA draft at the integration pass): the isolator's model and size.
-    It measures 456.5 x 105.4 mm against the Minus K BM-8 catalog's 457 x 117, so the OEM unit is lower,
+    It measures 456.6 x 105.4 mm against the Minus K BM-8 catalog's 457 x 117, so the OEM unit is lower,
     and the frame's 600 mm base overhangs it.
   - Questions 3 to 5 settle robot loading. The model finds 22 mm of headroom between the tray and the
     head, so a robot can't place samples top-down at the test position. It would have to slide the

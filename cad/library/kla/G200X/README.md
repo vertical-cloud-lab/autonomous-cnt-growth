@@ -35,10 +35,16 @@ Units are mm. The frame's origin is on the floor at the center of the lower cabi
 - 0.944 against NSYSU's photo.
 - 0.92 to 0.96 against the video frames, with the operator left out.
 
-The reprojection errors are 1.3 to 4.0 px rms. The width (32 in, from the G200 site guide) is the scale,
-and the Minus K isolator's catalog width confirms it to 0.8 %. Heights, the hinge axis and the isolator's
-position and width are within 1 %, and the isolator's height is 105.4 ± 2.1 mm (2 %). The depth is not: 871 ± 22 mm (2.5 %), because KLA's renders disagree, and the footprint
-is a vendor question. The stage, tray and head come from video close-ups and have low confidence.
+The reprojection errors are 1.3 to 4.3 px rms. The width (32 in, from the G200 site guide) is the scale,
+and the Minus K isolator's catalog width confirms it to 0.8 %. In that scale, these are all within 1 %:
+
+- the heights and the hinge axis;
+- the isolator's position and width;
+- the robot-loading opening between the fixed walls, 678.2 ± 2.6 mm (walls 67.4 ± 1.3 mm thick).
+
+The isolator's height is 105.4 ± 2.1 mm (2 %). With the scale's own 0.81 % added, the opening still
+meets 1 % (0.90 %), but the heights and the hinge axis reach 1.02 to 1.28 %. The depth does not meet
+1 %: 871 ± 22 mm (2.5 %), because KLA's renders disagree, and the footprint is a vendor question. The stage, tray and head come from video close-ups and have low confidence.
 
 **For the robot.** With the lid up, the front of the enclosure is open across its whole inner width.
 The tray, however, sits 22 mm under the head at the test position, so a robot can't place samples

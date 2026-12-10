@@ -12,6 +12,9 @@
 #         similarity transform for the whole clip and refines the focal length with a 3 % prior. Lines on the
 #         lid/cabinet seam (cFLt-cFRt, L1L-L1R, L1R-L6R, cFRb-cFRt) carry 6 px: which edge of the seam band is
 #         which is uncertain. Line endpoints in four frames were transferred from f04762 by transfer_lines.py.
+# S1 wall lines (wL5i-wL6bi, wR5i-wR6bi, wL5o-wL6bo): the fixed walls' top faces along their split edges, edge-refined
+# (0.15 px rms) where they stand against the dark interior (inner edges) or the black background (left outer edge); they
+# give the wall thickness t_wall and the top face's outer edge inset w_in.
 # feet_h is held at 44 mm (the plinth, from the earlier S1 fit) to anchor z; W = 813 mm (model_points.W) sets the scale.
 # Tried and left out: the lid-up shot (0:57.5 to 1:00.4, frame 1470): its camera fit stays at 18 to 24 px rms even
 # with the model held, so its feature labels are not reliable (see ../RECONSTRUCTION.md).
@@ -61,6 +64,9 @@ views:
       L6L-L5L: [1105.6, 483.5, 1329.3, 817.3, 1.5]
       iFLt-iFRt: [1340.0, 1399.0, 1700.0, 1433.9, 2.0]
       iFLb-iFRb: [1360.0, 1489.6, 1684.0, 1521.0, 1.5]
+      wL5i-wL6bi: [1333.5, 1125.0, 1218.1, 1400.3, 1.5]
+      wR5i-wR6bi: [1961.2, 944.2, 1780.9, 1444.4, 1.5]
+      wL5o-wL6bo: [1381.6, 901.9, 1171.6, 1398.5, 1.5]
   S2c:
     size: [620, 450]
     lid: 0

@@ -8,44 +8,44 @@
 #   reprojection_*            from the joint fit: named feature points (rms, max) and edge lines (rms)
 #   open_lid_iou              S1 only: the IoU over the rows above the projected hinge axis, where only the open lid is
 S1:
-  iou: 0.9771
+  iou: 0.9768
   model_to_ref_median_px: 3.0
-  model_to_ref_p95_px: 163.86
+  model_to_ref_p95_px: 162.96
   boundary_median_px: 3.0
   boundary_mean_px: 13.79
   boundary_p95_px: 36.79
   reference_mask: threshold on black
   region: whole image
-  reprojection_rms_px: 3.99
-  reprojection_max_px: 11.12
-  line_rms_px: 1.61
-  open_lid_iou: 0.9918
+  reprojection_rms_px: 4.34
+  reprojection_max_px: 11.16
+  line_rms_px: 1.46
+  open_lid_iou: 0.9917
   open_lid_region: rows above v = 782 (the hinge axis)
   open_lid_height_px:
     model: 216
     reference: 216
   note: 'model_to_ref_p95 and the lower outline: the render''s dark plinth on its black background drops out of the threshold mask (the model''s feet sit
-    80 to 120 px below it)'
+    80 to 120 px below it). Largest point errors: the fixed wall''s front tile corners FaR and FbR (weighted at 8 px, partly hidden), 11.2 and 7.4 px'
 S2c:
-  iou: 0.9716
+  iou: 0.972
   model_to_ref_median_px: 1.0
   model_to_ref_p95_px: 10.0
   boundary_median_px: 1.0
-  boundary_mean_px: 2.3
+  boundary_mean_px: 2.27
   boundary_p95_px: 10.0
   reference_mask: SAM 2.1 small, box prompt
   region: whole image
   sam_score: 0.976
-  reprojection_rms_px: 1.79
-  reprojection_max_px: 3.37
+  reprojection_rms_px: 1.78
+  reprojection_max_px: 3.36
   line_rms_px: 1.14
 N1:
-  iou: 0.9438
-  model_to_ref_median_px: 1.4
-  model_to_ref_p95_px: 22.83
+  iou: 0.9435
+  model_to_ref_median_px: 1.0
+  model_to_ref_p95_px: 22.81
   boundary_median_px: 1.4
-  boundary_mean_px: 5.24
-  boundary_p95_px: 35.77
+  boundary_mean_px: 5.26
+  boundary_p95_px: 35.75
   reference_mask: SAM 2.1 small, box prompt
   region: whole image
   sam_score: 0.984
@@ -54,45 +54,46 @@ N1:
   line_rms_px: null
   note: the desk in front of the cabinet's rear corner hides part of it (model there, photo not)
 V1_f04762:
-  iou: 0.9603
-  model_to_ref_median_px: 37.58
+  iou: 0.9602
+  model_to_ref_median_px: 37.96
   model_to_ref_p95_px: 52.44
-  boundary_median_px: 69.98
-  boundary_mean_px: 180.84
+  boundary_median_px: 70.0
+  boundary_mean_px: 180.95
   boundary_p95_px: 494.44
   reference_mask: SAM 2.1 small, 4 positive and 4 negative points
   region: 'whole image less the operator (35 % of the frame: SAM box-prompt mask grown 7 px)'
   sam_score: 0.958
-  reprojection_rms_px: 1.98
-  reprojection_max_px: 3.11
-  line_rms_px: 5.64
+  reprojection_rms_px: 1.97
+  reprojection_max_px: 3.1
+  line_rms_px: 5.66
   note: 'most reference-outline pixels are SAM artifacts (the strap, the bottom row, near the operator''s hair); model_to_ref measures the lid''s top-left
     edge, the only real outline in the frame: about 35 px (about 20 mm) at the frame corner'
 V1_f04725:
   iou: 0.9573
-  model_to_ref_median_px: 32.59
+  model_to_ref_median_px: 32.78
   model_to_ref_p95_px: 59.76
-  boundary_median_px: 43.0
-  boundary_mean_px: 85.5
-  boundary_p95_px: 225.98
+  boundary_median_px: 42.79
+  boundary_mean_px: 85.72
+  boundary_p95_px: 226.0
   reference_mask: SAM 2.1 small, 4 positive and 4 negative points
   region: 'whole image less the operator (33 % of the frame: SAM box-prompt mask grown 7 px)'
   sam_score: 0.967
-  reprojection_rms_px: 2.11
+  reprojection_rms_px: 2.1
   reprojection_max_px: 2.68
-  line_rms_px: 5.04
+  line_rms_px: 5.01
   note: as V1_f04762
 V1_f04688:
-  iou: 0.919
-  model_to_ref_median_px: 32.87
+  iou: 0.9189
+  model_to_ref_median_px: 33.0
   model_to_ref_p95_px: 47.98
-  boundary_median_px: 65.0
-  boundary_mean_px: 165.93
-  boundary_p95_px: 501.42
+  boundary_median_px: 65.76
+  boundary_mean_px: 171.44
+  boundary_p95_px: 501.38
   reference_mask: SAM 2.1 small, 4 positive and 4 negative points
   region: 'whole image less the operator (31 % of the frame: SAM box-prompt mask grown 7 px)'
   sam_score: 0.938
   reprojection_rms_px: 3.45
   reprojection_max_px: 4.88
-  line_rms_px: 4.8
-  note: as V1_f04762; the enclosure's rear-right edge, visible beside the operator's head, sits about 60 px right of the model's (see crosschecks.yaml, rear_edge)
+  line_rms_px: 4.76
+  note: as V1_f04762; the enclosure's rear-right edge, visible beside the operator's head, sits about 60 px right of the model's (see crosschecks.yaml,
+    rear_edge)
