@@ -106,7 +106,8 @@ Reading the low ones:
 - **QF25-100-C (0.872; 0.952 with the nut turned).** Lesker's QF25 file is an envelope: a plain bore with no V-groove,
   no hinge link, and a single-wing nut turned 90° from ours. The ring body matches; the rest of our mechanism follows
   Lesker's detailed QF16 and QF50 models, and the turntable video of the real part shows a two-wing nut and the
-  link hinge (our model scores IoU 0.886 on the video against 0.825 for Lesker's own QF25 file).
+  link hinge (through the independent video cameras our model scores IoU 0.923 against 0.844 for Lesker's own QF25
+  file).
 - **Rings (0.918 to 0.985).** Lesker's KF16, KF40 and KF50 files draw the free O-ring at its free AS568 ID, which
   runs through the metal web (an overlap no real ring has); their KF25 file stretches it onto the web's groove, as
   ours does for every size. With the O-ring removed the metal scores 0.969 to 0.985 (thin parts: the outline means
