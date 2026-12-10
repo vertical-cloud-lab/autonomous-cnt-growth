@@ -31,8 +31,8 @@
 ## Notes for Sterling (delete before sending)
 
 - What each answer changes in the model (`part.yaml`):
-  - Question 1 replaces the fitted 813 x 886 mm footprint (depth ± 19 mm: KLA's two renders disagree,
-    and the real instrument's rear edge in KLA's video favors 900 to 908 mm) and the 1623 ± 6 mm
+  - Question 1 replaces the fitted 813 x 886 mm footprint (depth ± 16 mm: KLA's two renders disagree,
+    and the real instrument's rear edge in KLA's video favors 899 to 907 mm) and the 1623 ± 5 mm
     closed height. Only the width comes from a document. The G200 guide's 70 in height conflicts with
     KLA's G200X renders. The depth is the one envelope number the images can't settle to 1 %.
   - Question 2 replaces the assumed 110° swing envelope. KLA's render shows the lid at 80.0 ± 0.3°. At
