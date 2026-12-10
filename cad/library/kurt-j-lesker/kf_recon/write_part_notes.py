@@ -62,7 +62,34 @@ def note(pn: str) -> str:
         vd = fid["video"]
         i, t, o, lc = vd["intrinsics"], vd["turntable"], vd["ours"], vd["lesker_cad_same_cameras"]
         fp = vd["feature_points"]
-        L += ["", f"## Video: {vd['url']}", "",
+        L += ["", f"## Video: {vd['url']}", ""]
+        ic = vd.get("independent_cameras")
+        if ic:
+            ii, io_, il_ = ic["intrinsics"], ic["ours"], ic["lesker_cad"]
+            L += ["### Independent cameras (from the photos alone)", "",
+                  f"{ic['method']}. Registered {ic['registered']} views, {ic['points']} points, mean reprojection "
+                  f"error {ic['mean_reprojection_px']} px, mean track length {ic['mean_track_length']}. Intrinsics: "
+                  f"{ii['model']}, f = {ii['f_px']} px, principal point ({ii['cx']:.0f}, {ii['cy']:.0f}) fixed at the "
+                  f"image center. Loop: {ic['loop_check']}. Placement: {ic['placement']}.", "",
+                  f"Over all 32 views, this model: IoU mean {io_['iou_mean']}, median {io_['iou_median']}, min "
+                  f"{io_['iou_min']}; contour (reprojection) error {io_['contour_mean_px']} px mean "
+                  f"({io_['contour_mean_mm']} mm), 95th percentile {io_['contour_p95_px_mean']} px (mean over views); "
+                  f"the {ic['points']} SfM points lie {io_['sfm_points_to_model_median_mm']} mm (median) and "
+                  f"{io_['sfm_points_to_model_p90_mm']} mm (90th percentile) from this model. Lesker's CAD, placed "
+                  f"the same way: IoU mean {il_['iou_mean']}, min {il_['iou_min']}, contour {il_['contour_mean_px']} "
+                  f"px ({il_['contour_mean_mm']} mm), points {il_['sfm_points_to_model_median_mm']} / "
+                  f"{il_['sfm_points_to_model_p90_mm']} mm.", "",
+                  "| Reference view | Timestamp (s) | IoU | Reprojection, contour mean / p95 (px) | Contour mean (mm) | "
+                  "Lesker's CAD IoU / contour (px) |", "|---|---|---|---|---|---|"]
+            for r in ic["reference_views"]:
+                L.append(f"| {r['view']} | {r['timestamp_s']:.2f} | {r['iou']} | {r['reprojection_contour_mean_px']} / "
+                         f"{r['reprojection_contour_p95_px']} | {r['contour_mean_mm']} | {r['iou_lesker_cad']} / "
+                         f"{r['contour_mean_px_lesker_cad']} |")
+            fb = ic["fallback_cameras_vs_sfm_deg"]
+            L += ["", "### Silhouette-fitted cameras (the earlier fallback, kept for comparison)", "",
+                  f"These differ from the independent cameras by {fb['median']} deg (median) and {fb['max']} deg (max) "
+                  "in orientation after the best common rotation."]
+        L += ["",
               f"{vd['name']}, {vd['image']}. Cameras: {vd['calibration']}. Intrinsics: f = {i['f_px']} px (range "
               f"{i['f_range_px'][0]} to {i['f_range_px'][1]}), principal point ({i['cx']:.0f}, {i['cy']:.0f}), k1 = 0 "
               f"({i['note']}); turntable step {t['step_deg']} deg, elevation {t['elevation_deg']} deg, distance "

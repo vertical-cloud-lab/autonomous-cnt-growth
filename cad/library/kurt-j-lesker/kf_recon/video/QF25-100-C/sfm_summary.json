@@ -1,0 +1,126 @@
+{
+ "run": "lg4k",
+ "args": {
+  "pn_dir": "<work folder>/video/QF25-100-C (views and masks, not committed)",
+  "run": "lg4k",
+  "k": 4,
+  "max_kp": 4096,
+  "resize": 1600,
+  "dilate": 10,
+  "focal": 4400.0,
+  "init_angle": 4.0,
+  "fix_k1": true,
+  "min_inliers": 15
+ },
+ "pairs": 128,
+ "matches_per_pair": {
+  "min": 8,
+  "median": 327.5,
+  "max": 549
+ },
+ "keypoints_per_image": {
+  "min": 336,
+  "median": 711.0
+ },
+ "models": [
+  {
+   "id": 0,
+   "registered": 32,
+   "points": 3185,
+   "mean_reproj_px": 1.3947640327327921,
+   "mean_track_length": 5.022919937205652,
+   "camera": "SIMPLE_RADIAL",
+   "params": [
+    4766.789292713862,
+    960.0,
+    540.0,
+    0.0
+   ],
+   "images": [
+    "v00.png",
+    "v01.png",
+    "v02.png",
+    "v03.png",
+    "v04.png",
+    "v05.png",
+    "v06.png",
+    "v07.png",
+    "v08.png",
+    "v09.png",
+    "v10.png",
+    "v11.png",
+    "v12.png",
+    "v13.png",
+    "v14.png",
+    "v15.png",
+    "v16.png",
+    "v17.png",
+    "v18.png",
+    "v19.png",
+    "v20.png",
+    "v21.png",
+    "v22.png",
+    "v23.png",
+    "v24.png",
+    "v25.png",
+    "v26.png",
+    "v27.png",
+    "v28.png",
+    "v29.png",
+    "v30.png",
+    "v31.png"
+   ]
+  }
+ ],
+ "loop_check": {
+  "steps_deg_view_i_to_next": [
+   9.28,
+   8.91,
+   8.78,
+   8.84,
+   18.12,
+   8.87,
+   8.84,
+   8.8,
+   17.99,
+   8.97,
+   8.94,
+   8.87,
+   18.22,
+   9.04,
+   8.89,
+   8.8,
+   18.35,
+   8.9,
+   8.87,
+   8.92,
+   18.19,
+   8.74,
+   9.05,
+   8.92,
+   18.13,
+   8.85,
+   8.84,
+   8.85,
+   18.54,
+   9.0,
+   8.94,
+   18.94
+  ],
+  "sum_deg": 360.2,
+  "small_steps": {
+   "n": 24,
+   "mean_deg": 8.9
+  },
+  "large_steps": {
+   "n": 8,
+   "mean_deg": 18.31
+  },
+  "reading": "the 32 relative rotations (including the wrap from the last photo to the first) add up to a full turn, so the loop closes; the steps are not uniform: about 8.9 deg, with every fourth or fifth about 18.3 deg, as if the spin had 40 positions 9 deg apart and the clip shows 32 of them. The silhouette fallback's turntable model assumed 32 equal steps (11.19 deg), so its cameras are superseded by these for scoring."
+ },
+ "fallback_cameras_vs_sfm": {
+  "orientation_diff_deg_median": 2.93,
+  "orientation_diff_deg_max": 5.64,
+  "note": "after the best common rotation; the fallback assumed equal turntable steps, which the SfM loop shows the clip does not have"
+ }
+}

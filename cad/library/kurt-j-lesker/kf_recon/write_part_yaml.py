@@ -96,8 +96,10 @@ def video_entry(pn):
                            "note": "f trades off with distance (near weak perspective); k1 not observable"},
             "turntable": {"step_deg": round(t["step_deg"], 2), "elevation_deg": round(t["elevation_deg"], 1),
                           "distance_mm": round(t["distance_mm"])},
-            "calibration": "silhouette fit to Lesker's mesh over all 32 masks (SAM 2.1); SfM (pycolmap) fragmented on "
-                           "the polished part, so the cameras are not independent of Lesker's CAD",
+            "calibration": "silhouette fallback: a uniform-step turntable fitted to Lesker's mesh over all 32 masks "
+                           "(SAM 2.1), not independent of Lesker's CAD; superseded for scoring by the independent SfM "
+                           "cameras below (SIFT SfM had fragmented on the polished part; SuperPoint + LightGlue "
+                           "registers all 32 views)",
             "feature_points": {"n": s["points_to_mesh_mm"]["n"], "to_model_median_mm": s["points_to_mesh_mm"]["median"],
                                "to_model_p90_mm": s["points_to_mesh_mm"]["p90"],
                                "two_view_reprojection_mean_px": r3(c["triangulated_points"].get("mean_reproj_px"), 2)
@@ -108,7 +110,53 @@ def video_entry(pn):
             "lesker_cad_same_cameras": {k: sl[k] for k in ("iou_mean", "iou_median", "iou_min", "contour_mean_mm")
                                         if k in sl},
             "reference_views": ref,
-            "files": f"kf_recon/video/{pn}/ (cameras.json, score_ours.json, score_lesker.json); frames and masks in /tmp only"}
+            "independent_cameras": independent_entry(pn, c),
+            "files": f"kf_recon/video/{pn}/ (cameras.json, score_ours.json, score_lesker.json, sfm_summary.json, "
+                     "independent_ours.json, independent_lesker.json); frames and masks in /tmp only"}
+
+
+def independent_entry(pn, c):
+    """Cameras from the photos alone (SuperPoint + LightGlue + COLMAP), each model placed by a 7-DoF silhouette fit."""
+    d = HERE / "video" / pn
+    sm = json.loads((d / "sfm_summary.json").read_text())
+    io, il = (json.loads((d / f"independent_{w}.json").read_text()) for w in ("ours", "lesker"))
+    m, lc, fb = sm["models"][0], sm["loop_check"], sm["fallback_cameras_vs_sfm"]
+    ref = []
+    for name, rv in io["reference_views"].items():
+        rl = il["reference_views"][name]
+        ref.append({"view": f"v{rv['view']:02d} ({name.replace('_', '-')})", "timestamp_s": rv["timestamp_s"],
+                    "iou": rv["iou"], "reprojection_contour_mean_px": rv["contour_mean_px"],
+                    "reprojection_contour_p95_px": rv["contour_p95_px"], "contour_mean_mm": rv["contour_mean_mm"],
+                    "iou_lesker_cad": rl["iou"], "contour_mean_px_lesker_cad": rl["contour_mean_px"]})
+
+    def summ(x):
+        return {"iou_mean": x["summary"]["iou_mean"], "iou_median": x["summary"]["iou_median"],
+                "iou_min": x["summary"]["iou_min"], "contour_mean_px": x["summary"]["contour_mean_px"],
+                "contour_mean_mm": x["summary"]["contour_mean_mm"],
+                "contour_p95_px_mean": x["summary"]["contour_p95_px_mean"],
+                "sfm_points_to_model_median_mm": x["points_to_mesh_mm"]["median"],
+                "sfm_points_to_model_p90_mm": x["points_to_mesh_mm"]["p90"],
+                "scale_mm_per_sfm_unit": x["alignment"]["scale_mm_per_sfm_unit"]}
+    a = sm["args"]
+    return {"method": f"SuperPoint ({a['max_kp']} keypoints at {a['resize']} px, inside the SAM 2.1 masks dilated "
+                      f"{a['dilate']} px) and LightGlue matches between each view and its {a['k']} neighbors on both "
+                      f"sides of the loop ({sm['pairs']} pairs), COLMAP incremental mapping and bundle adjustment "
+                      "(pycolmap 4.2.1); nothing from either CAD model enters the cameras",
+            "registered": f"{m['registered']} / 32", "points": m["points"],
+            "mean_reprojection_px": round(m["mean_reproj_px"], 3), "mean_track_length": round(m["mean_track_length"], 2),
+            "intrinsics": {"model": "SIMPLE_RADIAL, k1 fixed at 0", "f_px": round(m["params"][0], 1),
+                           "cx": m["params"][1], "cy": m["params"][2], "k1": m["params"][3]},
+            "loop_check": f"{lc['sum_deg']} deg over the 32 steps (the loop closes); {lc['small_steps']['n']} steps of "
+                          f"{lc['small_steps']['mean_deg']} deg and {lc['large_steps']['n']} of "
+                          f"{lc['large_steps']['mean_deg']} deg, as if the spin had 40 positions 9 deg apart and the "
+                          "clip shows 32",
+            "placement": "each model gets one 7-DoF placement of the whole SfM model (rotation, translation, scale), "
+                         "fitted to 16 of the 32 silhouettes at half resolution (Nelder-Mead), started from the "
+                         "fallback cameras' centers scaled by the focal-length ratio; intrinsics and the cameras' "
+                         "poses relative to each other stay as SfM found them",
+            "fallback_cameras_vs_sfm_deg": {"median": fb["orientation_diff_deg_median"],
+                                            "max": fb["orientation_diff_deg_max"]},
+            "ours": summ(io), "lesker_cad": summ(il), "reference_views": ref}
 
 
 def check(name, stated, model, mating, src=None):

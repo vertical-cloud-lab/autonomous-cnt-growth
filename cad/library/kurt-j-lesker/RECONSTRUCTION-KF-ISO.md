@@ -129,11 +129,55 @@ Reading the low ones:
 ## Video check (two clamps)
 
 John Morris Group's turntable clips of QF16-075-C (<https://www.youtube.com/watch?v=2Os3C5cARsw>) and QF25-100-C
-(<https://www.youtube.com/watch?v=yZifIk3e-po>) are 32-photo spins (11.25° per photo) shown as video, so each gives
-exactly 32 views. Silhouettes from SAM 2.1; structure from motion (pycolmap) broke into fragments on the polished
-aluminum, so the cameras come from a silhouette fit to Lesker's mesh over all 32 views, and SIFT matches triangulated
-with those cameras are the independent check. Frames and masks stay in `/tmp`; the scripts, cameras and scores are in
+(<https://www.youtube.com/watch?v=yZifIk3e-po>) are product spins of 32 photos shown as video, so each gives exactly 32
+views. Silhouettes come from SAM 2.1. Frames and masks stay in `/tmp`; the scripts, cameras and scores are in
 [`kf_recon/video/`](kf_recon/video/README.md).
+
+**Independent cameras (used for the scores).** SuperPoint keypoints inside the masks, LightGlue matches between each
+view and its four neighbors on both sides of the loop, then COLMAP incremental mapping and bundle adjustment (pycolmap
+4.2.1). All 32 views register on both clips, and nothing from either CAD model enters the cameras. The loop closes (the
+32 relative rotations add up to a full turn), but the steps are not equal: 24 of about 8.9° and 8 of about 18.3°, as if
+the spin had 40 positions 9° apart and the clip shows 32 of them. SfM leaves one placement of the whole scene open
+(rotation, translation and scale: 7 numbers for 32 views). Each model gets its own, fitted to 16 of the 32 silhouettes
+at half resolution; the intrinsics and the cameras' poses relative to each other stay as SfM found them.
+
+| | QF16-075-C | QF25-100-C |
+|---|---|---|
+| Image | 1920 x 1080 (4K stream, area-downscaled) | same |
+| Registered views, SfM points, mean reprojection error | 32 / 32, 2618, 1.38 px | 32 / 32, 3185, 1.39 px |
+| f, principal point, k1 | 4492 px, (960, 540) fixed, 0 fixed | 4767 px, same, same |
+| Loop: sum of the 32 steps; steps | 360.0°; 24 of 8.89°, 8 of 18.32° | 360.2°; 24 of 8.9°, 8 of 18.31° |
+| Our model: IoU mean / median / min | 0.944 / 0.944 / 0.927 | 0.923 / 0.933 / 0.777 |
+| Our model: contour (reprojection) error, mean | 5.02 px (0.52 mm) | 6.51 px (0.65 mm) |
+| SfM points to our model, median / 90th percentile | 0.66 / 2.13 mm | 0.54 / 1.90 mm |
+| Lesker's CAD: IoU mean / min | 0.948 / 0.932 | 0.844 / 0.634 |
+| Lesker's CAD: contour error, mean | 4.80 px (0.50 mm) | 12.78 px (1.26 mm) |
+| SfM points to Lesker's CAD, median / 90th percentile | 0.64 / 2.10 mm | 0.71 / 4.42 mm |
+| Fallback cameras vs these (orientation, median / max) | 2.7° / 5.18° | 2.93° / 5.64° |
+
+| Reference view | QF16: view, timestamp: IoU, contour mean / p95 (px) [Lesker's CAD: IoU, contour mean] | QF25: same |
+|---|---|---|
+| front-on | v29, 3.19 s: 0.933, 4.7 / 13.0 [0.938, 4.4] | v29, 3.19 s: 0.927, 5.1 / 14.6 [0.826, 11.9] |
+| oblique | v01, 0.17 s: 0.951, 4.1 / 11.6 [0.952, 4.0] | v01, 0.17 s: 0.931, 6.4 / 18.2 [0.918, 7.8] |
+| edge-on | v05, 0.58 s: 0.937, 4.0 / 11.7 [0.937, 4.0] | v06, 0.71 s: 0.812, 13.4 / 78.6 [0.659, 23.9] |
+
+Readings:
+
+- QF16: our model and Lesker's CAD fit the photos equally well (IoU 0.944 against 0.948, contour 0.52 against 0.50 mm,
+  SfM points 0.66 against 0.64 mm median). The remaining contour error, about 5 px at 0.10 mm per pixel, is at the level
+  of the mask edges on polished aluminum, so the photos do not tell the two apart below about 0.5 mm.
+- QF25: our model fits the photos better than Lesker's file (IoU 0.923 against 0.844; SfM points 1.90 against 4.42 mm at
+  the 90th percentile). Most of the gap is in the edge-on views: Lesker's QF25 file is an envelope with a single-wing
+  nut turned 90° and no hinge link, while the photographed clamp has a two-wing nut posed as in our model (the CAD
+  scores' `QF25-100-C:nut90` turns our nut to Lesker's pose instead).
+- Edge-on views still score lowest on QF25 because their silhouettes are thin, so a few pixels of edge error is a
+  large share of the area.
+
+**Silhouette fallback (earlier, kept for comparison).** Before LightGlue, SIFT structure from motion broke into
+fragments on the polished aluminum, so the first cameras came from a uniform-step turntable (11.19° per photo) fitted to
+Lesker's mesh over all 32 views, with SIFT matches triangulated through those cameras as the check. Those cameras are
+not independent of Lesker's CAD, and their equal steps are wrong (above), so the independent cameras supersede them.
+Their numbers:
 
 | | QF16-075-C | QF25-100-C |
 |---|---|---|
@@ -153,9 +197,8 @@ with those cameras are the independent check. Frames and masks stay in `/tmp`; t
 | oblique (v01) | 0.17 s, 0.955, 3.7 / 13.0 | 0.17 s, 0.876, 11.3 / 30.4 |
 | edge-on (v05 for QF16, v06 for QF25) | 0.58 s, 0.839, 10.3 / 24.0 | 0.71 s, 0.765, 16.6 / 88.5 |
 
-Edge-on views score lowest because their silhouettes are thin, so a 2 to 3 px edge error is a large share of the area.
-Because the cameras were fitted to Lesker's QF16 file, the QF16 video numbers say our model is as consistent with the
-photos as Lesker's own CAD is; they do not independently confirm it below about 0.5 mm.
+With those cameras fitted to Lesker's QF16 file, the QF16 numbers could only say that our model is as consistent with
+the photos as Lesker's own CAD is; the independent cameras above now say so without that dependence.
 
 ## Instrument model checks (before and after this reconstruction)
 

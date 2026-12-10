@@ -176,8 +176,9 @@ fidelity:
       step_deg: 11.19
       elevation_deg: 35.4
       distance_mm: 359
-    calibration: silhouette fit to Lesker's mesh over all 32 masks (SAM 2.1); SfM (pycolmap) fragmented on the polished
-      part, so the cameras are not independent of Lesker's CAD
+    calibration: 'silhouette fallback: a uniform-step turntable fitted to Lesker''s mesh over all 32 masks (SAM 2.1), not
+      independent of Lesker''s CAD; superseded for scoring by the independent SfM cameras below (SIFT SfM had fragmented
+      on the polished part; SuperPoint + LightGlue registers all 32 views)'
     feature_points:
       n: 7125
       to_model_median_mm: 0.857
@@ -217,7 +218,75 @@ fidelity:
       reprojection_contour_p95_px: 24.0
       contour_mean_mm: 1.074
       iou_lesker_cad: 0.8371
-    files: kf_recon/video/QF16-075-C/ (cameras.json, score_ours.json, score_lesker.json); frames and masks in /tmp only
+    independent_cameras:
+      method: SuperPoint (4096 keypoints at 1600 px, inside the SAM 2.1 masks dilated 10 px) and LightGlue matches between
+        each view and its 4 neighbors on both sides of the loop (128 pairs), COLMAP incremental mapping and bundle adjustment
+        (pycolmap 4.2.1); nothing from either CAD model enters the cameras
+      registered: 32 / 32
+      points: 2618
+      mean_reprojection_px: 1.38
+      mean_track_length: 5.27
+      intrinsics:
+        model: SIMPLE_RADIAL, k1 fixed at 0
+        f_px: 4491.6
+        cx: 960.0
+        cy: 540.0
+        k1: 0.0
+      loop_check: 360.0 deg over the 32 steps (the loop closes); 24 steps of 8.89 deg and 8 of 18.32 deg, as if the spin
+        had 40 positions 9 deg apart and the clip shows 32
+      placement: each model gets one 7-DoF placement of the whole SfM model (rotation, translation, scale), fitted to 16
+        of the 32 silhouettes at half resolution (Nelder-Mead), started from the fallback cameras' centers scaled by the
+        focal-length ratio; intrinsics and the cameras' poses relative to each other stay as SfM found them
+      fallback_cameras_vs_sfm_deg:
+        median: 2.7
+        max: 5.18
+      ours:
+        iou_mean: 0.9444
+        iou_median: 0.9442
+        iou_min: 0.9268
+        contour_mean_px: 5.02
+        contour_mean_mm: 0.524
+        contour_p95_px_mean: 19.24
+        sfm_points_to_model_median_mm: 0.66
+        sfm_points_to_model_p90_mm: 2.126
+        scale_mm_per_sfm_unit: 103.57278
+      lesker_cad:
+        iou_mean: 0.948
+        iou_median: 0.9494
+        iou_min: 0.9321
+        contour_mean_px: 4.8
+        contour_mean_mm: 0.497
+        contour_p95_px_mean: 19.11
+        sfm_points_to_model_median_mm: 0.64
+        sfm_points_to_model_p90_mm: 2.105
+        scale_mm_per_sfm_unit: 103.22772
+      reference_views:
+      - view: v29 (front-on)
+        timestamp_s: 3.1875
+        iou: 0.9327
+        reprojection_contour_mean_px: 4.74
+        reprojection_contour_p95_px: 13.0
+        contour_mean_mm: 0.494
+        iou_lesker_cad: 0.9377
+        contour_mean_px_lesker_cad: 4.39
+      - view: v01 (oblique)
+        timestamp_s: 0.1667
+        iou: 0.9507
+        reprojection_contour_mean_px: 4.1
+        reprojection_contour_p95_px: 11.59
+        contour_mean_mm: 0.429
+        iou_lesker_cad: 0.9518
+        contour_mean_px_lesker_cad: 3.98
+      - view: v05 (edge-on)
+        timestamp_s: 0.5833
+        iou: 0.9372
+        reprojection_contour_mean_px: 3.96
+        reprojection_contour_p95_px: 11.74
+        contour_mean_mm: 0.416
+        iou_lesker_cad: 0.9373
+        contour_mean_px_lesker_cad: 3.96
+    files: kf_recon/video/QF16-075-C/ (cameras.json, score_ours.json, score_lesker.json, sfm_summary.json, independent_ours.json,
+      independent_lesker.json); frames and masks in /tmp only
   result: mean IoU 0.9890 against Lesker's CAD over 14 views
   not_faithful: 'corner views 0.984: a band of about 0.15 mm along one side of the outline, at the ears'' split faces: Lesker
     draws the halves 0.10 to 0.17 mm further closed (half rings to Lesker''s surface: median 0.003, p95 0.18 mm; the pins,

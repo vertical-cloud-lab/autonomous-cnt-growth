@@ -37,7 +37,25 @@ points (up to 2 rounds); then union with touching rough blobs and fill of small 
   edges carry a few px of uncertainty everywhere; checked by eye on contact sheets of all 64 masks.
 
 ## Cameras
-### SfM (pycolmap 4.2.1) - failed to span the turn
+### Independent: SuperPoint + LightGlue + COLMAP (`scripts/sfm_lightglue.py`, `score_independent.py`)
+SuperPoint keypoints (up to 4096 per view at 1600 px, kept inside the masks dilated 10 px, so the overlay text and
+logos never match), LightGlue matches between each view and its 4 neighbors on both sides of the loop (128 pairs, wrap
+included), geometric verification and incremental mapping with bundle adjustment in pycolmap 4.2.1: one SIMPLE_RADIAL
+camera, principal point fixed at (960, 540), k1 fixed at 0 (`--fix-k1`; free k1 fragmented QF25), initial pair at
+least 4 deg apart, 15 inliers minimum. No CAD enters the cameras. Results (`<pn>/sfm_summary.json`):
+
+- QF16-075-C: 32/32 registered, 2618 points, 1.38 px, f = 4492 px; loop 360.0 deg (24 steps of 8.89 deg, 8 of 18.32 deg). Ours: IoU 0.9444 (min 0.9268), contour 5.02 px (0.524 mm), points 0.66 / 2.126 mm; Lesker's mesh: IoU 0.948 (min 0.9321), contour 4.8 px (0.497 mm), points 0.64 / 2.105 mm.
+- QF25-100-C: 32/32 registered, 3185 points, 1.39 px, f = 4767 px; loop 360.2 deg (24 steps of 8.9 deg, 8 of 18.31 deg). Ours: IoU 0.9232 (min 0.7773), contour 6.51 px (0.651 mm), points 0.537 / 1.903 mm; Lesker's mesh: IoU 0.8438 (min 0.6344), contour 12.78 px (1.257 mm), points 0.71 / 4.418 mm.
+
+The loop closes on both clips, but the steps are not equal: as if the spin had 40 positions 9 deg apart and the clip
+shows 32. `score_independent.py` places each mesh by one similarity transform of the whole SfM scene (7 numbers):
+started from the silhouette fallback's camera centers, scaled by the focal-length ratio (without that the QF16 start
+is 28 % too large and ICP on the sparse points does not recover), then Nelder-Mead on the mean IoU of 16 views at
+half resolution. Intrinsics and relative poses are left as SfM found them. Scores per view and per reference view:
+`<pn>/independent_ours.json`, `<pn>/independent_lesker.json`. The fallback's cameras differ from these by a median
+2.7 deg (QF16) and 2.9 deg (QF25) in orientation, max 5.2 and 5.6 deg.
+
+### SfM (pycolmap 4.2.1, SIFT) - failed to span the turn
 `scripts/sfm.py`: SIFT restricted to the dilated masks (overlays removed), one SIMPLE_RADIAL camera,
 principal point fixed at (960, 540), exhaustive matching, incremental mapping. The polished aluminum gives few
 stable features (QF25: 442-1874 keypoints per view, median 1292) and the highlights stay with the lights while
@@ -117,6 +135,11 @@ Per-view numbers are in each `cameras.json` (`iou_lesker`, `contour_*`). Edge-on
 
 ## Reproduce (venv `/tmp/visvenv`, OMP_NUM_THREADS=2)
 ```
+# independent cameras (LightGlue from github.com/cvg/LightGlue, pip-installed); --focal is the start value (4400 for QF25)
+python scripts/sfm_lightglue.py <pn> lg4k --k 4 --max-kp 4096 --resize 1600 --dilate 10 --focal 4300 --init-angle 4 --fix-k1 --min-inliers 15
+python score_independent.py --pn <pn> --sfm <pn>/sfm/lg4k/sparse/0 --mesh <mesh in Lesker's frame, mm> --base <pn> \
+    --out x.json --icp-iters 0 --sil-refine 250       # about 3 min per mesh
+# silhouette fallback
 python scripts/extract_frames.py <pn>; python scripts/frame_diffs.py <pn>; python scripts/find_stills.py <pn>
 python scripts/build_views.py <pn> 32
 python scripts/segment_sam2.py QF25-100-C large;  NONEG=1 python scripts/segment_sam2.py QF16-075-C small
@@ -128,9 +151,10 @@ python score_mesh.py --pn <pn> --mesh <pn>/lesker_mm.stl; python scripts/merge_s
 ```
 
 ## What went wrong / caveats
-- SfM fragmented on both clips (shiny part, 32 views, lighting fixed to the camera); cameras come from the
-  silhouette fallback with Lesker's mesh, so they are not independent of Lesker's geometry. The feature
-  triangulation (about 1 px reprojection, median 0.9 mm from the mesh on QF16) is the independent check.
+- SIFT SfM fragmented on both clips (shiny part, 32 views, lighting fixed to the camera), so the first cameras came
+  from the silhouette fallback with Lesker's mesh and were not independent of Lesker's geometry; its turntable also
+  assumed equal steps, which the clips do not have. SuperPoint + LightGlue registers all 32 views on both clips and
+  supersedes it for scoring (above); `cameras.json`, `score_ours.json` and `score_lesker.json` keep the fallback.
 - QF25 cameras are less certain than QF16 because Lesker's QF25 mesh does not match the photographed wing nut
   and hinge; its turntable fit carries that error (mean IoU 0.83).
 - f is loosely constrained (ranges above); k1 is fixed at 0.

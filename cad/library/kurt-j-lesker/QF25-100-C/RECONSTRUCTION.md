@@ -42,7 +42,23 @@ Per view (wing nut turned 90 deg on its bolt to Lesker's pose; 0.05 mm per pixel
 
 ## Video: https://www.youtube.com/watch?v=yZifIk3e-po
 
-turntable video, 32 distinct views (one turn), 1920 x 1080 (4K stream, area-downscaled). Cameras: silhouette fit to Lesker's mesh over all 32 masks (SAM 2.1); SfM (pycolmap) fragmented on the polished part, so the cameras are not independent of Lesker's CAD. Intrinsics: f = 5000 px (range 3500 to 7000), principal point (960, 540), k1 = 0 (f trades off with distance (near weak perspective); k1 not observable); turntable step 11.23 deg, elevation 25.3 deg, distance 489 mm. Feature check: 5213 triangulated points (two-view reprojection 1.06 px mean) lie 1.179 mm (median) and 4.284 mm (90th percentile) from this model.
+### Independent cameras (from the photos alone)
+
+SuperPoint (4096 keypoints at 1600 px, inside the SAM 2.1 masks dilated 10 px) and LightGlue matches between each view and its 4 neighbors on both sides of the loop (128 pairs), COLMAP incremental mapping and bundle adjustment (pycolmap 4.2.1); nothing from either CAD model enters the cameras. Registered 32 / 32 views, 3185 points, mean reprojection error 1.395 px, mean track length 5.02. Intrinsics: SIMPLE_RADIAL, k1 fixed at 0, f = 4766.8 px, principal point (960, 540) fixed at the image center. Loop: 360.2 deg over the 32 steps (the loop closes); 24 steps of 8.9 deg and 8 of 18.31 deg, as if the spin had 40 positions 9 deg apart and the clip shows 32. Placement: each model gets one 7-DoF placement of the whole SfM model (rotation, translation, scale), fitted to 16 of the 32 silhouettes at half resolution (Nelder-Mead), started from the fallback cameras' centers scaled by the focal-length ratio; intrinsics and the cameras' poses relative to each other stay as SfM found them.
+
+Over all 32 views, this model: IoU mean 0.9232, median 0.9328, min 0.7773; contour (reprojection) error 6.51 px mean (0.651 mm), 95th percentile 23.61 px (mean over views); the 3185 SfM points lie 0.537 mm (median) and 1.903 mm (90th percentile) from this model. Lesker's CAD, placed the same way: IoU mean 0.8438, min 0.6344, contour 12.78 px (1.257 mm), points 0.71 / 4.418 mm.
+
+| Reference view | Timestamp (s) | IoU | Reprojection, contour mean / p95 (px) | Contour mean (mm) | Lesker's CAD IoU / contour (px) |
+|---|---|---|---|---|---|
+| v29 (front-on) | 3.19 | 0.9273 | 5.1 / 14.58 | 0.511 | 0.8256 / 11.86 |
+| v01 (oblique) | 0.17 | 0.9311 | 6.38 / 18.2 | 0.639 | 0.9179 / 7.78 |
+| v06 (edge-on) | 0.71 | 0.8121 | 13.45 / 78.62 | 1.34 | 0.6595 / 23.94 |
+
+### Silhouette-fitted cameras (the earlier fallback, kept for comparison)
+
+These differ from the independent cameras by 2.93 deg (median) and 5.64 deg (max) in orientation after the best common rotation.
+
+turntable video, 32 distinct views (one turn), 1920 x 1080 (4K stream, area-downscaled). Cameras: silhouette fallback: a uniform-step turntable fitted to Lesker's mesh over all 32 masks (SAM 2.1), not independent of Lesker's CAD; superseded for scoring by the independent SfM cameras below (SIFT SfM had fragmented on the polished part; SuperPoint + LightGlue registers all 32 views). Intrinsics: f = 5000 px (range 3500 to 7000), principal point (960, 540), k1 = 0 (f trades off with distance (near weak perspective); k1 not observable); turntable step 11.23 deg, elevation 25.3 deg, distance 489 mm. Feature check: 5213 triangulated points (two-view reprojection 1.06 px mean) lie 1.179 mm (median) and 4.284 mm (90th percentile) from this model.
 
 Over all 32 views: IoU mean 0.8862, median 0.9052, min 0.6593; contour (reprojection) error 9.97 px mean (0.979 mm), 95th percentile 3.026 mm (mean over views). Lesker's CAD through the same cameras: IoU mean 0.825, contour 1.441 mm.
 
@@ -52,7 +68,7 @@ Over all 32 views: IoU mean 0.8862, median 0.9052, min 0.6593; contour (reprojec
 | v01 (oblique) | 0.17 | 0.8758 | 11.25 / 30.36 | 1.101 | 0.8751 |
 | v06 (edge-on) | 0.71 | 0.765 | 16.57 / 88.48 | 1.625 | 0.6333 |
 
-Files: kf_recon/video/QF25-100-C/ (cameras.json, score_ours.json, score_lesker.json); frames and masks in /tmp only.
+Files: kf_recon/video/QF25-100-C/ (cameras.json, score_ours.json, score_lesker.json, sfm_summary.json, independent_ours.json, independent_lesker.json); frames and masks in /tmp only.
 
 ## Result
 

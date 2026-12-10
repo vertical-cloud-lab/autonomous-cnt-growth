@@ -194,8 +194,9 @@ fidelity:
       step_deg: 11.23
       elevation_deg: 25.3
       distance_mm: 489
-    calibration: silhouette fit to Lesker's mesh over all 32 masks (SAM 2.1); SfM (pycolmap) fragmented on the polished
-      part, so the cameras are not independent of Lesker's CAD
+    calibration: 'silhouette fallback: a uniform-step turntable fitted to Lesker''s mesh over all 32 masks (SAM 2.1), not
+      independent of Lesker''s CAD; superseded for scoring by the independent SfM cameras below (SIFT SfM had fragmented
+      on the polished part; SuperPoint + LightGlue registers all 32 views)'
     feature_points:
       n: 5213
       to_model_median_mm: 1.179
@@ -235,7 +236,75 @@ fidelity:
       reprojection_contour_p95_px: 88.48
       contour_mean_mm: 1.625
       iou_lesker_cad: 0.6333
-    files: kf_recon/video/QF25-100-C/ (cameras.json, score_ours.json, score_lesker.json); frames and masks in /tmp only
+    independent_cameras:
+      method: SuperPoint (4096 keypoints at 1600 px, inside the SAM 2.1 masks dilated 10 px) and LightGlue matches between
+        each view and its 4 neighbors on both sides of the loop (128 pairs), COLMAP incremental mapping and bundle adjustment
+        (pycolmap 4.2.1); nothing from either CAD model enters the cameras
+      registered: 32 / 32
+      points: 3185
+      mean_reprojection_px: 1.395
+      mean_track_length: 5.02
+      intrinsics:
+        model: SIMPLE_RADIAL, k1 fixed at 0
+        f_px: 4766.8
+        cx: 960.0
+        cy: 540.0
+        k1: 0.0
+      loop_check: 360.2 deg over the 32 steps (the loop closes); 24 steps of 8.9 deg and 8 of 18.31 deg, as if the spin
+        had 40 positions 9 deg apart and the clip shows 32
+      placement: each model gets one 7-DoF placement of the whole SfM model (rotation, translation, scale), fitted to 16
+        of the 32 silhouettes at half resolution (Nelder-Mead), started from the fallback cameras' centers scaled by the
+        focal-length ratio; intrinsics and the cameras' poses relative to each other stay as SfM found them
+      fallback_cameras_vs_sfm_deg:
+        median: 2.93
+        max: 5.64
+      ours:
+        iou_mean: 0.9232
+        iou_median: 0.9328
+        iou_min: 0.7773
+        contour_mean_px: 6.51
+        contour_mean_mm: 0.651
+        contour_p95_px_mean: 23.61
+        sfm_points_to_model_median_mm: 0.537
+        sfm_points_to_model_p90_mm: 1.903
+        scale_mm_per_sfm_unit: 113.74824
+      lesker_cad:
+        iou_mean: 0.8438
+        iou_median: 0.8584
+        iou_min: 0.6344
+        contour_mean_px: 12.78
+        contour_mean_mm: 1.257
+        contour_p95_px_mean: 55.17
+        sfm_points_to_model_median_mm: 0.71
+        sfm_points_to_model_p90_mm: 4.418
+        scale_mm_per_sfm_unit: 112.01384
+      reference_views:
+      - view: v29 (front-on)
+        timestamp_s: 3.1875
+        iou: 0.9273
+        reprojection_contour_mean_px: 5.1
+        reprojection_contour_p95_px: 14.58
+        contour_mean_mm: 0.511
+        iou_lesker_cad: 0.8256
+        contour_mean_px_lesker_cad: 11.86
+      - view: v01 (oblique)
+        timestamp_s: 0.1667
+        iou: 0.9311
+        reprojection_contour_mean_px: 6.38
+        reprojection_contour_p95_px: 18.2
+        contour_mean_mm: 0.639
+        iou_lesker_cad: 0.9179
+        contour_mean_px_lesker_cad: 7.78
+      - view: v06 (edge-on)
+        timestamp_s: 0.7083
+        iou: 0.8121
+        reprojection_contour_mean_px: 13.45
+        reprojection_contour_p95_px: 78.62
+        contour_mean_mm: 1.34
+        iou_lesker_cad: 0.6595
+        contour_mean_px_lesker_cad: 23.94
+    files: kf_recon/video/QF25-100-C/ (cameras.json, score_ours.json, score_lesker.json, sfm_summary.json, independent_ours.json,
+      independent_lesker.json); frames and masks in /tmp only
   result: mean IoU 0.8723 against Lesker's CAD over 14 views (0.9524 with the nut in Lesker's pose)
   not_faithful: the hinge link reaches about 1.5 mm further than Lesker's envelope; Lesker's nut is a single wing
   scores_file: kf_recon/scores_vs_cad.json (score_vs_cad.py)
