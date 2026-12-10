@@ -1,0 +1,35 @@
+{
+ "note": "Oblique rear view of a Z+ 200 W in TDK-Lambda UK's Z+ series video (not committed; cite by URL and time). Pixel coordinates (x right, y down) in the 1280 x 720 frame, read by hand on 3x and 6x zooms. Face (u, v) in mm as for the rear: u from the left edge as seen from behind, v up from the body bottom; d is the depth behind the rear panel. The four face corners are not read by hand: check_rear_oblique.py fits lines to the four sides of a SAM 2.1 mask of the face and intersects them.",
+ "video": "iKamWG-IFc4",
+ "url": "https://www.youtube.com/watch?v=iKamWG-IFc4&t=55s",
+ "t_s": 55.0,
+ "unit": "Z+ 200 W (70 mm body), without the LAN option",
+ "sam_box": [670, 95, 1045, 530],
+ "points": [
+  ["iec_frame_left_mid", [39.9, 24.55, 2.5], [879.3, 400.0]],
+  ["iec_frame_right_mid", [63.6, 24.55, 2.5], [995.0, 400.0]],
+  ["iec_frame_top_mid", [51.75, 40.0, 2.5], [936.7, 320.7]],
+  ["iec_frame_bottom_mid", [51.75, 9.1, 2.5], [936.7, 475.7]],
+  ["usb_housing_tl", [6.3, 22.8, 1.4], [709.3, 425.0]],
+  ["usb_housing_tr", [18.3, 22.8, 1.4], [765.0, 424.0]],
+  ["usb_housing_bl", [6.3, 9.8, 1.4], [710.7, 488.3]],
+  ["usb_housing_br", [18.3, 9.8, 1.4], [765.0, 486.7]],
+  ["lan_blank_tl", [20.2, 22.9, 0.8], [781.0, 417.3]],
+  ["lan_blank_tr", [37.6, 22.9, 0.8], [863.3, 415.0]],
+  ["lan_blank_bl", [20.2, 8.2, 0.8], [781.0, 488.3]],
+  ["lan_blank_br", [37.6, 8.2, 0.8], [863.3, 486.0]],
+  ["rj45_left_inner_edge_mid", [18.3, 32.45, 1.4], [761.7, 378.3]],
+  ["rj45_left_top_mid", [14.15, 38.7, 1.4], [740.0, 346.7]],
+  ["rj45_left_bottom_mid", [14.15, 26.2, 1.4], [740.0, 410.0]],
+  ["rj45_right_inner_edge_mid", [20.6, 32.45, 1.4], [791.0, 375.0]],
+  ["rj45_right_top_mid", [24.75, 38.7, 1.4], [813.3, 343.3]],
+  ["rj45_right_bottom_mid", [24.75, 26.2, 1.4], [813.3, 406.0]],
+  ["ground_screw_upper", [36.2, 38.2, 2.8], [865.7, 345.7]],
+  ["ground_screw_lower", [36.0, 29.3, 2.8], [858.3, 382.3]]
+ ],
+ "held_out": [
+  ["busbar_hole_left", [29.0, 69.1, 16.0], [860.0, 217.0]],
+  ["busbar_hole_right", [53.0, 69.1, 16.0], [980.0, 206.7]]
+ ],
+ "held_out_note": "the bright ring on each busbar is the edge of its M6 hole seen from above (no screw fitted in the video), so the point is the hole's center on the plate's top face: 16.0 behind the rear panel (S1) at v 66.5 + 2.6"
+}
