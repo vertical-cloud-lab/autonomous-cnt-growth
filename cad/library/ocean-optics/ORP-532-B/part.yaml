@@ -305,7 +305,8 @@ reconstruction:
   plus_minus_mm: 0.3
   source: photo fits (recon/fit_views.py, plug_profile.py, plug_detail.py, side_residuals.py)
   confidence: medium-high (fitted in calibrated photos)
-  note: 'clear bore at the tip: dark ring at r 3.05 on the tip plane, P1 (outer edge lands on the drawn chamfer)'
+  note: 'clear bore at the tip: dark ring at r 3.08 on the tip plane, P1 (recon/window_profile.py; the outer rise at r 4.40
+    lands on the drawn chamfer)'
 - parameter: shaft_window_recess
   value_mm: 0.5
   plus_minus_mm: 0.25
@@ -898,10 +899,11 @@ fitted:
   published: null
   drawn: null
   photo_fits:
-    P1: dark bore ring at r 3.05 on the tip plane; the tip's outer edge at r 4.40 (drawn 4.38)
+    P1: dark bore ring at r 3.075 on the tip plane (Ø6.15); the tip's outer rise at r 4.4, on the drawn chamfer (4.383 to
+      4.763)
   model: 6.2
   uncertainty: +-0.3
-  basis: radial intensity profile on the tip plane
+  basis: radial intensity profile on the tip plane (recon/window_profile.py)
 views:
 - view: P3
   source: 'P3 (sources.yaml): ORP-LWD-47 product photo on a probe'

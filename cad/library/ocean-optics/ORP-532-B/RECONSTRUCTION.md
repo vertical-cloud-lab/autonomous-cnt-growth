@@ -80,7 +80,8 @@ details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch, an 18 mm nu
    - Back-projection onto the top face for the engraving (P1, top-hat filtered, mapped at 0.1 mm; the
      marking positions were read off the map by eye) and the kit label's four corners, picked in V2
      ([`recon/top_face_map.py`](recon/top_face_map.py)).
-   - A radial intensity profile on the shaft's tip plane for the window. Its recess comes from the bore's
+   - A radial intensity profile on the shaft's tip plane for the window
+     ([`recon/window_profile.py`](recon/window_profile.py)). Its recess comes from the bore's
      far wall, which P1 sees as a dark band between the tip face and the window: 8.45 px along the
      projected axis, at 17.7 px per mm of depth, so 0.48 mm
      ([`recon/window_recess.py`](recon/window_recess.py)).
@@ -157,7 +158,7 @@ Values are in mm. "Drawn" means Ocean's drawing; the model keeps every printed d
 | armor pitch | none | P1, unwrapped at Ø5.0: 2.38 (collection), 2.55 (excitation) | 2.45 | 0.2 | Two crests per pitch, as in interlocked BX armor; at some angles the half period (1.2) dominates. The earlier estimate of 1.3 was the crest spacing. The video unit's armor reads 2.0 (below). |
 | kit label (video unit) | none | V2: X −13.9 to 4.9, Z −57.2 to −14.0 | 43.2 x 18.8 | 0.3 | It ends where the chamfer starts and covers the engraving and both screws. |
 | engraving | none | P1 map (part.yaml `fitted`) | `MARK_POS` | 0.3 | Fonts and the logo are stand-ins at the measured size and place. |
-| shaft window diameter | none | P1: dark ring at r 3.05 on the tip plane | 6.2 | 0.3 | The ring's outer edge lands on the drawn chamfer. |
+| shaft window diameter | none | P1: dark ring at r 3.08 on the tip plane (Ø6.15) | 6.2 | 0.3 | The tip's outer rise (r 4.40) lands on the drawn chamfer. |
 | shaft window recess | none | P1: the bore's far wall, 8.45 px at 17.7 px/mm: 0.48 | 0.5 | 0.25 | Was 0.6 ± 0.4 (estimated). The near side also has a dark band at the bore's mouth, so part of the far band may be an edge break. |
 
 **Two connector sets.** The unit in Ocean's 2026 video (V2, SN ORP-000145) carries different fiber
@@ -308,6 +309,7 @@ from `build.DATUMS`:
 | `recon/top_face_map.py`, `.json` | The engraving map (P1, written to `/tmp` only) and the kit label's corners (V2) on the top face |
 | `recon/lwd_bore_picks.py`, `.json` | The LWD-47 lens recess tried from P3's bore wall (not resolved) |
 | `recon/helix_stripes.py`, `.json` | The face-stripe helix test (photo and the model's rings, through P1's camera) |
+| `recon/window_profile.py`, `.json` | The shaft window's diameter, from the tip plane's radial profile in P1 |
 | `recon/shaft_check.py`, `.json` | Method check: the shaft and the LWD-47 barrel read limb to limb in the stored cameras |
 | `recon/drawing_bottom_view.py`, `.json` | Which faces the drawing's isometrics show; the bottom cover's screws |
 | `recon/fit_dims.json` | The abandoned attempts |
@@ -328,11 +330,13 @@ PDFs in `/tmp` (their URLs are in `recon/views.yaml` and `recon/sources.yaml`):
   `part.yaml` byte for byte.
 - These rewrite their json byte for byte: `measure_drawings.py`, `drawing_bottom_view.py` (with
   `CD_ORP-XXX.pdf`), `p5_side_check.py` (with the Oct 2025 brochure), `plug_profile.py`, `plug_detail.py`,
-  `side_residuals.py`, `armor_check.py`, `window_recess.py` and `rescore_views.py`. Three checks that had
+  `side_residuals.py`, `armor_check.py`, `window_recess.py` and `rescore_views.py`. Four checks that had
   run from scratch scripts are now in the tree: `recon/shaft_check.py` reproduces the shaft readings
   exactly, and P3's barrel reads 25.621 in the stored camera (25.627 before the 16:16 re-fit of every
   view); `recon/top_face_map.py` reproduces the kit label's corners exactly and redraws the engraving map;
-  `recon/lwd_bore_picks.py` reproduces the bore picks' 1.25 to 12.27 mm.
+  `recon/lwd_bore_picks.py` reproduces the bore picks' 1.25 to 12.27 mm; `recon/window_profile.py` puts
+  the window's dark ring at r 3.08 (the scratch run's printout was read as 3.05; the model's Ø6.2 ± 0.3
+  holds).
 - The three fit-based tests (`intrinsics_checks.py`, `plug_f_sensitivity.py`, `closed_loop_width.py --all`)
   had been run before the model's last changes (nut length, sleeve taper, armor, bottom screws, cables,
   recess). Re-run on the final model, their results move by at most 0.03 mm and 0.001 in IoU, and no

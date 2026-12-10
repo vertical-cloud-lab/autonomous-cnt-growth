@@ -47,6 +47,7 @@ def main():
     wr = json.load(open(HERE / "window_recess.json"))
     sc = json.load(open(HERE / "shaft_check.json"))
     tf = json.load(open(HERE / "top_face_map.json"))
+    wp = json.load(open(HERE / "window_profile.json"))
     yt = json.load(open(HERE / "youtube.json")) if (HERE / "youtube.json").exists() else {}
 
     sources = []
@@ -151,8 +152,9 @@ def main():
          "model": {k: (list(v) if isinstance(v, tuple) else v) for k, v in b.MARK_POS.items() if not k.startswith("kit")},
          "uncertainty": "+-0.3 (positions), font and logo artwork are stand-ins", "basis": "top-hat filtered P1 pixels back-projected onto the top face (0.1 mm map)"},
         {"dimension": "standard shaft window (clear bore at the tip)", "published": None, "drawn": None,
-         "photo_fits": {"P1": "dark bore ring at r 3.05 on the tip plane; the tip's outer edge at r 4.40 (drawn 4.38)"},
-         "model": b.v("shaft_window_d"), "uncertainty": "+-0.3", "basis": "radial intensity profile on the tip plane"},
+         "photo_fits": {"P1": (f"dark bore ring at r {wp['dark_ring_r_mm']} on the tip plane (Ø{wp['window_d_from_ring_mm']}); the tip's "
+                               f"outer rise at r {wp['outer_rise_steepest_r_mm']}, on the drawn chamfer ({wp['drawn_chamfer_r_mm'][0]} to {wp['drawn_chamfer_r_mm'][1]})")},
+         "model": b.v("shaft_window_d"), "uncertainty": "+-0.3", "basis": "radial intensity profile on the tip plane (recon/window_profile.py)"},
     ]
 
     views = []
