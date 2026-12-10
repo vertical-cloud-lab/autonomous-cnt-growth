@@ -90,6 +90,7 @@ dr = V["drawing_s5215"]
 drawing_views = [{"view": k, "iou": r["iou"], "contour_mean_mm": r["contour_mean_mm"], "contour_p95_mm": r["contour_p95_mm"], "contour_max_mm": r["contour_max_mm"]}
                  for k, r in dr["varian"].items()]
 sfm = V["sfm"]
+C = V["sfm_colmap"]
 
 doc = {
     "vendor": "Agilent", "vendor_slug": "agilent", "part_number": "IDP3B01",
@@ -117,7 +118,7 @@ doc = {
         {"what": "IDP-3 manual (DigiVac copy)", "url": M_DIGI, "gives": "raster copy of the drawing (cross-check only)"},
         {"what": "Agilent, 'IDP-3 Dry Scroll Pump Intro' (2022, 122 s)", "url": YT + "AY9F0BXvagA", "gives": "product shots of the current unit (watched; not fitted)"},
         {"what": "AcmeDevice, Varian IDP-3 test, 12445 hours (2026-06-09, 140 s, 1920 x 1080)", "url": YT + "U1OKkm2S5sw",
-         "gives": "Varian unit from all sides: t = 9 s and 16 s fitted (photos below); t = 0.5, 4, 9, 14, 16, 30, 32, 46, 136 s for the VGGT reconstruction; hour meter, finned D window, badges"},
+         "gives": "Varian unit from all sides: t = 9 s and 16 s fitted (photos below); t = 0.5, 4, 9, 14, 16, 30, 32, 46, 136 s for the VGGT reconstruction; those and t = 10 and 48 s for the COLMAP reconstruction; hour meter, finned D window, badges"},
         {"what": "AcmeDevice, Agilent IDP-3 teardown (2026-08-01, 255 s)", "url": YT + "9I14A71PsGg",
          "gives": "current Agilent unit: flush D panel and bolt cap (t = 148, 196, 205 s), hour meter close-ups (t = 158 to 168 s), exhaust fitting on the removed cowl (t = 1 s)"},
         {"what": "Agilent, IDP-3 installation for the 597x GC/MSD (2017, 327 s)", "url": YT + "ocnygWVIO-Y", "gives": "installed unit, hose routing (watched; not fitted)"},
@@ -128,7 +129,8 @@ doc = {
                "plate were measured from the vector paths (fit/s5215_profiles.py) and built section by section as visual hulls with lofted cuts along "
                "the measured edge curves. The model was then fitted to every other reference view: orthographic silhouettes against S5215 (IoU and "
                "contour distance), the manual's three renders (PnP on hand-picked landmarks, then silhouette IoU + landmark refinement), two photo "
-               "frames (perspective silhouette fit, focal length free) and a VGGT-1B object reconstruction from nine masked frames (similarity ICP). "
+               "frames (perspective silhouette fit), a COLMAP structure-from-motion reconstruction from eleven masked frames and a VGGT-1B object "
+               "reconstruction from nine (both aligned by similarity ICP). "
                "Shaded-model overlays on the renders found a barb-shaped slab the visual hull had left across the exhaust notch (removed), placed the "
                "hour meter, and measured the Agilent revision's longer exhaust fitting."),
     "fitted_dimensions": dims,
@@ -140,11 +142,12 @@ doc = {
         "sfm_vggt": {"source": sfm["source"], "views": 9, "points": sfm["n_points"], "scale_mm_per_unit": sfm["scale_mm_per_vggt_unit"],
                      "cloud_to_cad_mm_excluding_t0_5": {k: sfm["excluding_view_t0_5"][k] for k in ("median", "p75", "p90", "within_5mm", "within_10mm")},
                      "per_view_median_mm": sfm["per_view_median_mm"], "note": sfm["note"]},
+        "sfm_colmap": {k: C[k] for k in ("source", "registered_images", "points", "points_used", "mean_reprojection_error_px", "camera", "cloud_to_cad_mm", "per_section_mm", "note")},
         "details": "fit/views.json (cameras, landmarks with pixel and model coordinates, per-point residuals, crop boxes and prompts)",
     },
     "intrinsics": {
         "renders": "orthographic: a free-focal fit of render A converges to f = 35,300 px (HFOV 1.2 deg) and f = 1,500 or 4,000 px fit worse, so all three are fitted with f fixed at 35,000 px; scale 1.56 to 1.70 px/mm; principal point at the crop center",
-        "phone_video": "1920 x 1080, square pixels, principal point at the center, no distortion: f = 2081 and 2092 px from the silhouette fits (HFOV 49.4 deg); VGGT per-frame estimates 1836 to 2301 px (median 2124)",
+        "phone_video": ("1920 x 1080, square pixels, principal point at the center: COLMAP's shared SIMPLE_RADIAL camera gives f = 1635.3 px, k1 = 0.033 (HFOV 60.8 deg, 0.96 px mean reprojection error over 11 frames). The photo silhouettes fit best with f held there (IoU 0.946 and 0.936; with f free they stop near their 2112 px start, at 2081 and 2092 px, IoU 0.940 and 0.927). f is only loosely pinned: holding it anywhere from 1450 to 2300 px in COLMAP moves the CAD distances by under 0.3 mm. VGGT's per-frame estimates run high (1836 to 2301 px)."),
         "drawing": "orthographic, 0.354331 pt/mm exactly (1:2 sheet printed at 25 %)",
     },
     "datums": {"agilent (default)": B.datums("agilent"), "varian": {"exhaust": B.datums("varian")["exhaust"], "note": "other datums as the default"}},
@@ -165,7 +168,7 @@ doc = {
             {"name": "mounting slots along", "stated_mm": 101.6, "model_mm": 101.6, "diff_pct": 0.0, "mating": True},
         ],
         "result": "8 stated dimensions, largest difference 0.12 % (exhaust height: the vector paths give 42.47 against the rounded 1.67 in.)",
-        "silhouettes": "S5215 views IoU 0.998 to 0.999 (variant varian); Figure 17 renders IoU 0.983, 0.986, 0.984; photo frames 0.940, 0.927 (hands); VGGT cloud median 4.3 mm",
+        "silhouettes": "S5215 views IoU 0.998 to 0.999 (variant varian); Figure 17 renders IoU 0.983, 0.986, 0.984; photo frames 0.946, 0.936 (hands); COLMAP cloud median 1.9 mm (frame 1.5, rear cowl 1.7); VGGT cloud median 4.3 mm",
     },
     "not_faithful": ("Internal parts (scroll, motor, fan) are not modeled: the solid is the closed housing. Labels, badges and the HOURS legend are not "
                      "modeled. The D-window recess depth (5 mm) and the Agilent fitting's body are estimates. The feet follow S5215; render C suggests "

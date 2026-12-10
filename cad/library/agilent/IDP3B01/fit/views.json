@@ -546,22 +546,29 @@
    "mask": "SAM 2.1 hiera-base-plus, point + box prompts (fit/sam_batch.py); the black base the pump sits on and the hands are outside the mask",
    "model": "reconstruction(variant=\"varian\") above Z = 7 (the plate and feet hide in the black base)",
    "camera": {
-    "model": "pinhole, square pixels, principal point at the image center, no distortion",
-    "f_px": 2081.4,
-    "hfov_deg": 49.52,
-    "view_az_deg": 152.63,
-    "view_el_deg": 17.85,
-    "roll_deg": -1.06,
-    "distance_mm": 640.4
+    "model": "pinhole, square pixels, principal point at the image center, no distortion; f held at the COLMAP value (sfm_colmap)",
+    "f_px": 1635.1,
+    "hfov_deg": 60.84,
+    "view_az_deg": 155.42,
+    "view_el_deg": 20.0,
+    "roll_deg": -0.49,
+    "distance_mm": 512.2
    },
    "silhouette": {
-    "iou": 0.9401,
-    "contour_rms_px": 18.51,
-    "contour_mean_px": 11.03,
-    "contour_p95_px": 51.07,
+    "iou": 0.9456,
+    "contour_rms_px": 18.37,
+    "contour_mean_px": 10.39,
+    "contour_p95_px": 47.0,
     "note": "hands cover parts of both outlines; about 3 px per mm at the pump"
    },
-   "method": "fit/posefit_silhouette.py: grid over azimuth and elevation, then Nelder-Mead on 1 - IoU with focal length free"
+   "method": "fit/posefit_silhouette.py: grid over azimuth and elevation, then Nelder-Mead on 1 - IoU; run once with f free and once with f held at the COLMAP value (--fixf 851.6, per 1000 px of width)",
+   "free_focal_fit": {
+    "f_px": 2081.4,
+    "iou": 0.9401,
+    "contour_rms_px": 18.51,
+    "distance_mm": 640.4,
+    "note": "Nelder-Mead with f free, started at 2112 px, stops here; holding f at 1635 px fits better, so single silhouettes barely constrain f (f trades against distance)"
+   }
   },
   {
    "view": "U1O t=16.0s",
@@ -574,22 +581,29 @@
    "mask": "SAM 2.1 hiera-base-plus, point + box prompts (fit/sam_batch.py); the black base the pump sits on and the hands are outside the mask",
    "model": "reconstruction(variant=\"varian\") above Z = 7 (the plate and feet hide in the black base)",
    "camera": {
-    "model": "pinhole, square pixels, principal point at the image center, no distortion",
-    "f_px": 2091.9,
-    "hfov_deg": 49.3,
-    "view_az_deg": 354.2,
-    "view_el_deg": 24.06,
-    "roll_deg": -2.03,
-    "distance_mm": 614.4
+    "model": "pinhole, square pixels, principal point at the image center, no distortion; f held at the COLMAP value (sfm_colmap)",
+    "f_px": 1635.1,
+    "hfov_deg": 60.84,
+    "view_az_deg": 357.15,
+    "view_el_deg": 31.5,
+    "roll_deg": -1.47,
+    "distance_mm": 488.9
    },
    "silhouette": {
-    "iou": 0.9267,
-    "contour_rms_px": 23.61,
-    "contour_mean_px": 14.64,
-    "contour_p95_px": 54.0,
+    "iou": 0.9359,
+    "contour_rms_px": 22.7,
+    "contour_mean_px": 13.0,
+    "contour_p95_px": 55.0,
     "note": "hands cover parts of both outlines; about 3 px per mm at the pump"
    },
-   "method": "fit/posefit_silhouette.py: grid over azimuth and elevation, then Nelder-Mead on 1 - IoU with focal length free"
+   "method": "fit/posefit_silhouette.py: grid over azimuth and elevation, then Nelder-Mead on 1 - IoU; run once with f free and once with f held at the COLMAP value (--fixf 851.6, per 1000 px of width)",
+   "free_focal_fit": {
+    "f_px": 2091.9,
+    "iou": 0.9267,
+    "contour_rms_px": 23.61,
+    "distance_mm": 614.4,
+    "note": "Nelder-Mead with f free, started at 2112 px, stops here; holding f at 1635 px fits better, so single silhouettes barely constrain f (f trades against distance)"
+   }
   }
  ],
  "sfm": {
@@ -654,6 +668,104 @@
    "f_046.0.jpg": 1961.0,
    "f_136.0.jpg": 1973.1
   },
-  "note": "VGGT places the t = 0.5 s view 63 mm off (median); the other eight agree with the CAD at a 3.0 to 5.7 mm median, which is the feed-forward depth noise at 0.6 m. The cloud confirms the overall form but cannot resolve features under about 5 mm; the drawing does that."
+  "note": "VGGT places the t = 0.5 s view 63 mm off (median); the other eight agree with the CAD at a 3.0 to 5.7 mm median, which is the feed-forward depth noise at half a meter. The cloud confirms the overall form but cannot resolve features under about 5 mm; the drawing does that."
+ },
+ "sfm_colmap": {
+  "method": "pycolmap 4.2.1: SIFT (8192 per image, domain-size pooling) on 11 masked frames (t = 0.5, 4, 9, 10, 14, 16, 30, 32, 46, 48, 136 s; background whitened, mask eroded 5 px), exhaustive matching (ratio 0.85, guided), incremental mapping with one shared SIMPLE_RADIAL camera (fit/colmap_sfm.py); then points with reprojection error under 2 px and track length 3 or more are aligned to reconstruction(variant=\"varian\") by trimmed similarity ICP from 24 PCA frames, each focal length's alignment carried to the others (fit/colmap_fscan.py)",
+  "source": "https://www.youtube.com/watch?v=U1OKkm2S5sw",
+  "registered_images": 11,
+  "points": 1331,
+  "points_used": 784,
+  "mean_reprojection_error_px": 0.957,
+  "camera": {
+   "model": "SIMPLE_RADIAL",
+   "f_px": 1635.3,
+   "cx": 960.0,
+   "cy": 540.0,
+   "k1": 0.033,
+   "hfov_deg": 60.84,
+   "note": "principal point held at the image center (COLMAP default)"
+  },
+  "cloud_to_cad_mm": {
+   "trimmed_rms_mm": 3.409,
+   "median_mm": 1.9,
+   "p75_mm": 4.174,
+   "p90_mm": 12.582,
+   "within_2mm": 0.515,
+   "within_5mm": 0.779
+  },
+  "per_section_mm": {
+   "front cowl": {
+    "points": 119,
+    "median": 12.116,
+    "p75": 40.542
+   },
+   "frame": {
+    "points": 255,
+    "median": 1.482,
+    "p75": 3.062
+   },
+   "rear cowl": {
+    "points": 410,
+    "median": 1.684,
+    "p75": 2.983
+   }
+  },
+  "against_agilent_variant": {
+   "median_mm": 2.073,
+   "per_section_median_mm": {
+    "front cowl": 9.023,
+    "frame": 1.202,
+    "rear cowl": 2.027
+   }
+  },
+  "focal_scan": [
+   {
+    "f_px": 1450.0,
+    "k1": -0.0316,
+    "mean_reprojection_error_px": 1.0244,
+    "cad_median_mm": 2.11,
+    "cad_trimmed_rms_mm": 3.571,
+    "frame_median_mm": 1.493,
+    "rear_cowl_median_mm": 1.912
+   },
+   {
+    "f_px": 1635.3,
+    "k1": 0.0331,
+    "mean_reprojection_error_px": 0.9566,
+    "cad_median_mm": 1.9,
+    "cad_trimmed_rms_mm": 3.409,
+    "frame_median_mm": 1.482,
+    "rear_cowl_median_mm": 1.684
+   },
+   {
+    "f_px": 1850.0,
+    "k1": 0.117,
+    "mean_reprojection_error_px": 1.0171,
+    "cad_median_mm": 1.853,
+    "cad_trimmed_rms_mm": 3.282,
+    "frame_median_mm": 1.509,
+    "rear_cowl_median_mm": 1.64
+   },
+   {
+    "f_px": 2085.0,
+    "k1": 0.2181,
+    "mean_reprojection_error_px": 1.1651,
+    "cad_median_mm": 1.916,
+    "cad_trimmed_rms_mm": 3.183,
+    "frame_median_mm": 1.594,
+    "rear_cowl_median_mm": 1.493
+   },
+   {
+    "f_px": 2300.0,
+    "k1": 0.3185,
+    "mean_reprojection_error_px": 1.3143,
+    "cad_median_mm": 1.861,
+    "cad_trimmed_rms_mm": 3.135,
+    "frame_median_mm": 1.624,
+    "rear_cowl_median_mm": 1.455
+   }
+  ],
+  "note": "The frame and rear cowl, seen from many directions, sit 1.5 and 1.7 mm (median) from the CAD. The front cowl's points sit about 12 mm off: its end face is seen only at grazing angles (most frames look at the fan end and the sides) and the operator's hands hold its corners, and about 40 points float well off the pump (background that survived the masks). Holding f anywhere from 1450 to 2300 px and re-running the bundle adjustment changes the CAD distances by under 0.3 mm (k1 absorbs the change; reprojection error 0.96 to 1.31 px), so the cloud validates the shape but pins f only loosely; the free optimum is 1635 px."
  }
 }

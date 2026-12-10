@@ -18,8 +18,11 @@ reconstructed from public sources and checked against every view of the pump we 
 3. **Check against every other view.**
    - S5215's views: silhouette IoU and contour distance (`fit/ortho_iou.py`).
    - The 2023 manual's Figure 17 renders: PnP on hand-picked landmarks, then a joint silhouette and landmark fit (`fit/posefit.py`).
-   - Two frames of a video of a Varian unit: a perspective silhouette fit with the focal length free (`fit/posefit_silhouette.py`).
-   - A VGGT-1B reconstruction from nine SAM 2 masked frames, aligned by similarity ICP (`fit/vggt_object.py`, `fit/cloud_to_cad.py`).
+   - Two frames of a video of a Varian unit: a perspective silhouette fit, run with the focal length free and with it
+     held at the COLMAP value (`fit/posefit_silhouette.py`).
+   - A COLMAP reconstruction from eleven SAM 2 masked frames (SIFT, one shared SIMPLE_RADIAL camera), aligned by
+     similarity ICP, with a focal-length scan (`fit/colmap_sfm.py`, `fit/colmap_fscan.py`).
+   - A VGGT-1B reconstruction from nine of the frames, aligned the same way (`fit/vggt_object.py`, `fit/cloud_to_cad.py`).
 4. **Overlay the shaded model on the renders** (`fit/overlay.py`) to see what silhouettes cannot.
 
 ## What the evidence pins down
@@ -40,10 +43,19 @@ reconstructed from public sources and checked against every view of the pump we 
   - Varian units have the finned D window of S5215.
   - Render C puts the Agilent exhaust barb tip 13.3 mm further out than S5215's. The exhaust datum moves to
     Y -15.84 (±3) on the default variant.
-- **Camera of the phone video:** f = 2081 and 2092 px at 1920 x 1080 (HFOV 49.4 deg) from the silhouette fits.
-  VGGT's per-frame estimates are 1836 to 2301 px.
+- **COLMAP cloud.** All 11 frames register, with 1331 points at a 0.96 px mean reprojection error. The 784 points
+  under 2 px with tracks of three or more sit 1.9 mm (median) from the CAD.
+  - The frame and the rear cowl, seen from many directions, sit at 1.5 and 1.7 mm.
+  - The front cowl's points sit about 12 mm off. Its end face is seen only at grazing angles and the operator's
+    hands hold its corners, so these points do not test the model.
+- **Camera of the phone video.** COLMAP's shared camera has f = 1635 px and k1 = 0.033 at 1920 x 1080 (HFOV 60.8 deg).
+  - Both photo silhouettes fit better with f held there: IoU 0.946 and 0.936. With f free, the fits stop near
+    their start at 2081 and 2092 px (IoU 0.940 and 0.927).
+  - f is only loosely pinned. Holding it anywhere from 1450 to 2300 px moves the cloud-to-CAD distances by under
+    0.3 mm, because k1 absorbs the change.
 - **VGGT cloud.** Eight of the nine views agree with the CAD at a 3.0 to 5.7 mm median (overall 4.3 mm, p90 10.8 mm).
-  That is VGGT's depth noise at 0.6 m: it confirms the overall form but resolves nothing under about 5 mm.
+  It confirms the overall form but resolves nothing under about 5 mm; its per-frame focal estimates run high
+  (1836 to 2301 px).
 
 ## What is still guessed
 
