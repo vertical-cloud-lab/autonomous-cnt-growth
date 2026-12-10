@@ -77,7 +77,7 @@ def boundary_distance(a, b, roi=None):
     return float(s.mean()) if s.size else float("nan"), float(np.percentile(s, 90)) if s.size else float("nan")
 
 
-def solve_keypoints(X, uv, cx, cy, f_grid, r0=None, t0=None):
+def solve_keypoints(X, uv, cx, cy, f_grid, r0=None, t0=None, fit_f=True):
     """Pose and f from 3D-2D keypoints. Returns dict with rvec, t, f, rms, cov."""
     X, uv = np.asarray(X, float), np.asarray(uv, float)
     best = None
@@ -97,19 +97,22 @@ def solve_keypoints(X, uv, cx, cy, f_grid, r0=None, t0=None):
     e, f, rv, tv = best
 
     def res(p):
-        pr, _ = project(X, p[:3], p[3:6], p[6], cx, cy)
+        pr, _ = project(X, p[:3], p[3:6], p[6] if fit_f else f, cx, cy)
         return (pr - uv).ravel()
-    p0 = np.r_[rv, tv, f]
-    r = least_squares(res, p0, x_scale=np.r_[0.01, 0.01, 0.01, 1, 1, 10, max(f, 100) * 0.05])
+    p0 = np.r_[rv, tv, f] if fit_f else np.r_[rv, tv]
+    r = least_squares(res, p0, x_scale=np.r_[0.01, 0.01, 0.01, 1, 1, 10, max(f, 100) * 0.05][: len(p0)])
     J = r.jac
     dof = max(len(r.fun) - len(p0), 1)
     s2 = (r.fun ** 2).sum() / dof
     try:
         cov = np.linalg.inv(J.T @ J) * s2
     except np.linalg.LinAlgError:
-        cov = np.full((7, 7), np.nan)
+        cov = np.full((len(p0), len(p0)), np.nan)
+    if not fit_f:
+        c7 = np.zeros((7, 7)); c7[:6, :6] = cov; cov = c7
+    fx = float(r.x[6]) if fit_f else float(f)
     rms = float(np.sqrt((r.fun ** 2).reshape(-1, 2).sum(1).mean()))
-    return {"rvec": r.x[:3], "t": r.x[3:6], "f": float(r.x[6]), "rms": rms, "cov": cov,
+    return {"rvec": r.x[:3], "t": r.x[3:6], "f": fx, "rms": rms, "cov": cov,
             "per_point_px": np.sqrt((r.fun ** 2).reshape(-1, 2).sum(1)).tolist(), "grid_best": (float(e), float(f))}
 
 

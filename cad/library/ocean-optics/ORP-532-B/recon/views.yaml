@@ -1,0 +1,77 @@
+# Reference views for the camera fits (recon/fit_views.py). Images and masks live in /tmp only:
+# Ocean's photos and YouTube frames are cited by URL and timestamp in recon/sources.yaml, never committed.
+# Keypoints: named model points (fit_views.named_points) -> pixel (u, v), picked on gridded crops.
+# exclude: image polygons of what the model does not contain (the far run of the armored cables, hands).
+views:
+  P1:
+    source: "P1 (sources.yaml): ORP-532-B product photo, standard shaft"
+    image: /tmp/views/P1.png
+    mask: /tmp/views/P1_mask.png
+    barrel: standard
+    stub: 1.0
+    hide: [fc_nut, fc_plug, armor]          # the plugs are fitted separately, with the pose fixed
+    exclude:
+      - [[0, 0], [470, 0], [470, 70], [462, 112], [440, 120], [352, 148], [292, 152], [0, 160]]   # FC plugs and cables
+    keypoints:
+      screw_rear: [432, 142]
+      screw_front: [550, 232]
+      top_front_straight: [807, 288]
+      top_rear_straight: [505.4, 91.5]
+      shaft_tip: [1307, 817]
+  P3:
+    source: "P3 (sources.yaml): ORP-LWD-47 product photo on a probe"
+    image: /tmp/views/P3.png
+    mask: /tmp/views/P3_mask.png
+    barrel: lwd47
+    stub: 20.0
+    init: {eye: [-75, 75, 165], target: [0, 0, 55], up: [0, 1, 0], f: 700}
+    exclude:
+      - [[0, 0], [262, 0], [262, 108], [228, 140], [0, 140]]   # armored cables beyond the plugs
+      - [[228, 100], [275, 100], [275, 135], [246, 178], [228, 178]]   # the plugs and boots: not ORP-532-B's FC/PC set in this photo
+  P2:
+    source: "P2 (sources.yaml): ORP-532-B product photo (RamanProbe_ORP), standard shaft"
+    image: /tmp/views/P2.png
+    mask: /tmp/views/P2_mask.png
+    barrel: standard
+    stub: 1.0
+    hide: [fc_nut, fc_plug, armor]
+    keypoints:
+      top_rear_straight: [408, 161]
+      top_front_straight: [527, 238]
+      screw_rear: [377, 178]
+      screw_front: [425, 215]
+      shaft_tip: [731, 456]
+    exclude:
+      - [[0, 0], [400, 0], [400, 150], [372, 165], [330, 185], [318, 200], [0, 200]]   # FC plugs and cables
+  V2_6.5:
+    source: "V2 at 0:06.5 (sources.yaml): the probe on the bench, label up, standard shaft"
+    image: /tmp/views/V2_6.5.png
+    mask: /tmp/views/V2_6.5_mask.png
+    barrel: standard
+    stub: 1.0
+    hide: [fc_nut, fc_plug, armor]
+    keypoints:
+      top_rear_chamf: [362, 218]
+      top_rear_straight: [497, 178]
+      top_front_straight: [606, 425]
+      shaft_tip: [700, 700]
+    w_kp: 0.05
+    f_init: 1600
+    exclude:
+      - [[200, 0], [600, 0], [600, 168], [500, 172], [360, 210], [340, 230], [200, 230]]   # FC plugs and cables
+  V1_22.5:
+    source: "V1 at 0:22.5 (sources.yaml): the probe on the bench, label up, standard shaft"
+    image: /tmp/views/V1_22.5.png
+    mask: /tmp/views/V1_22.5_mask.png
+    barrel: standard
+    stub: 1.0
+    hide: [fc_nut, fc_plug, armor]
+    keypoints:
+      top_rear_chamf: [458, 192]
+      top_rear_straight: [590, 165]
+      top_front_straight: [672, 410]
+      shaft_tip: [710, 660]
+    w_kp: 0.05
+    f_init: 1600
+    exclude:
+      - [[300, 0], [700, 0], [700, 155], [590, 158], [455, 185], [430, 200], [300, 200]]   # FC plugs and cables
