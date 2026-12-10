@@ -138,7 +138,7 @@ def _build(p, cell_info: dict) -> tuple[dict, dict]:
     b = get(KJL, "QF40-150-SB")
     hw["hw_exhaust_kf"] += kf_joint("KF40", (X6, 0, -a6 - G / 2), (0, 0, -1), (-1, 0, 0))
     P["exhaust_blank"] = _part(place(b.build()[0], b.DATUMS["face"], at=(X6, 0, -a6 - G), normal=(0, 0, 1)),
-                               "stainless 304", "#8fa0ae", "G93", 15, explode=(240, 0, -160))
+                               "stainless 304", "#8fa0ae", "G113", 15, explode=(240, 0, -160))
 
     # -Y: hygrometer on Vaisala's NW40 flange
     hf = get("vaisala", "225220SP")
@@ -146,18 +146,18 @@ def _build(p, cell_info: dict) -> tuple[dict, dict]:
     hw["hw_exhaust_kf"] += kf_joint("KF40", (X6, -a6 - G / 2, 0), (0, -1, 0), (0, 0, -1))
     y_f = -a6 - G                                              # flange's KF40 face
     P["hygrometer_flange"] = _part(place(hf.build()[0], hf.DATUMS["kf_face"], at=(X6, y_f, 0), normal=(0, 1, 0)),
-                                   "stainless 316", "#a9b6c2", "G94", 15, explode=(240, -200, 0))
+                                   "stainless 316", "#a9b6c2", "G119", 15, explode=(240, -200, 0))
     y_t = y_f - hf.OAL                                         # G1/2 mounting face
     ring = (cq.Workplane("XZ").circle(14.0).circle(10.5).extrude(hm.SEAL_T).translate((X6, y_t, 0)))   # 221524SP
     dmt = place(hm.build()[0], hm.DATUMS["seal_face"], at=(X6, y_t - hm.SEAL_T, 0), normal=(0, 1, 0))
-    P["hygrometer"] = _part(_compound([dmt, ring]), None, "#3f6f4f", "G44; G95", 15, explode=(240, -280, 0))
+    P["hygrometer"] = _part(_compound([dmt, ring]), None, "#3f6f4f", "G44; G120", 15, explode=(240, -280, 0))
     info["hygrometer_tip_y"] = y_t - hm.SEAL_T + hm.INSERT
 
     # +Y: vent branch to the building exhaust
     r = get(KJL, "QF40XQF25")
     hw["hw_vent_kf"] += kf_joint("KF40", (X6, a6 + G / 2, 0), (0, 1, 0), (1, 0, 0))
     P["vent_reducer"] = _part(place(r.build()[0], r.DATUMS["large_face"], at=(X6, a6 + G, 0), normal=(0, -1, 0)),
-                              "stainless 304", "#b8c4ce", "G96", 15, explode=(0, 200, 0))
+                              "stainless 304", "#b8c4ce", "G47", 15, explode=(0, 200, 0))
     y_s = a6 + G + r.L                                         # reducer's KF25 face
     hw["hw_vent_kf"] += kf_joint("KF25", (X6, y_s + G / 2, 0), (0, 1, 0), (1, 0, 0))
     av = get(KJL, "ASVQF25-24DC")
@@ -167,12 +167,12 @@ def _build(p, cell_info: dict) -> tuple[dict, dict]:
     z_v = -av.A                                                # its axial (outlet) face, pointing down
     hw["hw_vent_kf"] += kf_joint("KF25", (X6, y_v, z_v - G / 2), (0, 0, -1), (1, 0, 0))
     P["vent_reducer_2"] = _part(place(r.build()[0], r.DATUMS["small_face"], at=(X6, y_v, z_v - G), normal=(0, 0, 1)),
-                                "stainless 304", "#b8c4ce", "G96", 15, explode=(0, 260, -100))
+                                "stainless 304", "#b8c4ce", "G47", 15, explode=(0, 260, -100))
     z_r = z_v - G - r.L                                        # its KF40 face, pointing down
     hw["hw_vent_kf"] += kf_joint("KF40", (X6, y_v, z_r - G / 2), (0, 0, -1), (1, 0, 0))
     cv = get(KJL, "CV0150SVQF")
     P["vent_check_valve"] = _part(place(cv.build()[0], cv.DATUMS["inlet_face"], at=(X6, y_v, z_r - G), normal=(0, 0, 1)),
-                                  "stainless 304", "#7f8c99", "G97", 15, explode=(0, 260, -180))
+                                  "stainless 304", "#7f8c99", "G112", 15, explode=(0, 260, -180))
     info["vent_outlet"] = (X6, y_v, z_r - G - cv.L)
 
     # +X: pump isolation valve (angle valve), its axial port down
@@ -191,7 +191,7 @@ def _build(p, cell_info: dict) -> tuple[dict, dict]:
     # drop: KF40 to KF25 reducer, bellows, KF25 to KF16 reducer, pump inlet
     hw["hw_drop_kf"] += kf_joint("KF40", (x_d, 0, z_d - G / 2), (0, 0, -1), (0, 1, 0))
     P["drop_reducer"] = _part(place(r.build()[0], r.DATUMS["large_face"], at=(x_d, 0, z_d - G), normal=(0, 0, 1)),
-                              "stainless 304", "#b8c4ce", "G98", 15, explode=(300, 0, 0))
+                              "stainless 304", "#b8c4ce", "G47", 15, explode=(300, 0, 0))
     z_top = z_d - G - r.L - G                                  # bellows' upper KF25 face
     hw["hw_drop_kf"] += kf_joint("KF25", (x_d, 0, z_top + G / 2), (0, 0, -1), (0, 1, 0))
 
@@ -207,7 +207,7 @@ def _build(p, cell_info: dict) -> tuple[dict, dict]:
     hw["hw_drop_kf"] += kf_joint("KF16", (x_in, 0, z_in + G / 2), (0, 0, 1), (0, 1, 0))
     r2 = get(KJL, "QF25XQF16")
     P["pump_reducer"] = _part(place(r2.build()[0], r2.DATUMS["small_face"], at=(x_in, 0, z_in + G), normal=(0, 0, -1)),
-                              "stainless 304", "#b8c4ce", "G99", 15, explode=(0, 0, -120))
+                              "stainless 304", "#b8c4ce", "G111", 15, explode=(0, 0, -120))
     z_bot = z_in + G + r2.L + G                                # bellows' lower KF25 face
     hw["hw_drop_kf"] += kf_joint("KF25", (x_in, 0, z_bot - G / 2), (0, 0, 1), (0, 1, 0))
 
@@ -219,7 +219,7 @@ def _build(p, cell_info: dict) -> tuple[dict, dict]:
                            min_bend_r=round(min_bend_radius(fine), 1), limit=bl.MIN_BEND_R,
                            drop=round(z_top - z_bot, 1), offset=round(x_d - x_in, 1))
 
-    boms = {"hw_exhaust_kf": "G49", "hw_vent_kf": "G49", "hw_drop_kf": "G49"}
+    boms = {"hw_exhaust_kf": "G49; G114", "hw_vent_kf": "G49; G114; G115; G116", "hw_drop_kf": "G49; G114; G115; G116; G117; G118"}
     for k, v in hw.items():
         P[k] = _part(_compound(v), "stainless 304", "#9fb0bf", boms[k], 15)
     return P, info

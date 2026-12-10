@@ -67,7 +67,18 @@
   "G82",
   "G83",
   "G84",
-  "G85"
+  "G85",
+  "G110",
+  "G111",
+  "G112",
+  "G113",
+  "G114",
+  "G115",
+  "G116",
+  "G117",
+  "G118",
+  "G119",
+  "G120"
  ],
  "before": {
   "tools": [
@@ -107,7 +118,7 @@
   },
   "B1": {
    "bom_id": "G40",
-   "label": "Dry scroll pump, Agilent IDP-3",
+   "label": "Dry scroll pump, Agilent IDP-3 (IDP3B01)",
    "cad_parts": [
     "pump"
    ]
@@ -194,11 +205,11 @@
   },
   "H1": {
    "bom_id": "G63",
-   "label": "Copper gasket, 4.5 in. CF (pack of 10)"
+   "label": "Copper gaskets, 4.5 in. CF, Lesker GA-0450 (pack of 10)"
   },
   "H2": {
    "bom_id": "G64",
-   "label": "Bolt set, 5/16-24 x 2 in., stainless (pack of 25)"
+   "label": "Bolt sets, 5/16-24 x 2 in., stainless, Lesker HBS31224200 (pack of 25)"
   },
   "B12": {
    "bom_id": "G17",
@@ -217,36 +228,36 @@
   },
   "G2": {
    "bom_id": "G19",
-   "label": "Nipple, 2.75 in. CF, about 100 mm",
+   "label": "Nipple, 2.75 in. CF full, 4.93 in., Lesker FN-0275",
    "cad_parts": [
     "top_nipple"
    ]
   },
   "G3": {
    "bom_id": "G20",
-   "label": "Blank, 2.75 in. CF",
+   "label": "Blank, 2.75 in. CF, Lesker F0275X000N (12 mm probe hole for now)",
    "cad_parts": [
     "top_blank"
    ]
   },
   "H3": {
    "bom_id": "G65",
-   "label": "Copper gasket, 2.75 in. CF (pack of 10)"
+   "label": "Copper gaskets, 2.75 in. CF, Lesker GA-0275 (pack of 10)"
   },
   "H4": {
    "bom_id": "G66",
-   "label": "Bolt set, 1/4-28, for 2.75 in. CF"
+   "label": "Bolt sets, 1/4-28 x 1-3/8 in., Lesker HBS25028138 (pack of 25)"
   },
   "G4": {
    "bom_id": "G13",
-   "label": "Adapter, 4.5 in. CF to KF25 (tube inlet)",
+   "label": "Adapter, 4.5 in. CF to KF40 (tube inlet), Lesker F0450XQF40",
    "cad_parts": [
     "inlet_adapter"
    ]
   },
   "G5": {
    "bom_id": "G21",
-   "label": "Adapter, 4.5 in. CF to KF40 (exhaust)",
+   "label": "Adapter, 4.5 in. CF to KF40 (exhaust), Lesker F0450XQF40",
    "cad_parts": [
     "exhaust_adapter"
    ]
@@ -278,22 +289,22 @@
   },
   "G6": {
    "bom_id": "G35",
-   "label": "Nipple, 4.5 in. CF to ISO63-K, 4.31 in.",
+   "label": "Nipple, 4.5 in. CF to ISO63-K, 4.31 in., Lesker F0450XQF63",
    "cad_parts": [
     "gate_adapter"
    ]
   },
   "H5": {
    "bom_id": "G37",
-   "label": "Centering ring, ISO63, FKM"
+   "label": "Centering ring, ISO63, Lesker QF63-SAVR"
   },
   "H6": {
    "bom_id": "G38",
-   "label": "Claw clamps, ISO63-K to tapped ISO63-F (set of 4)"
+   "label": "Claw clamp, ISO63-K to tapped ISO63-F, M8, Lesker QF-SSC-ALM"
   },
   "B16": {
    "bom_id": "G16",
-   "label": "Gate valve, 2.5 in., pneumatic, ISO63-F",
+   "label": "Gate valve, 2.5 in., pneumatic, ISO63-F, Lesker AGV0250PVIF",
    "cad_parts": [
     "gate_valve",
     "gate_valve_gate"
@@ -301,7 +312,7 @@
   },
   "G7": {
    "bom_id": "G14",
-   "label": "Tube coupling, KF25 to 1 in. O-ring (cell side)",
+   "label": "Tube coupling, KF40 to 1 in. O-ring (cell side), Lesker QF40XVC100",
    "cad_parts": [
     "tube_seal"
    ]
@@ -333,9 +344,9 @@
   },
   "G10": {
    "bom_id": "G22",
-   "label": "Tee, KF40 (exhaust)",
+   "label": "Cross, KF40 6-way (exhaust), Lesker QF40-150-6X",
    "cad_parts": [
-    "exhaust_tee"
+    "exhaust_cross"
    ]
   },
   "B19": {
@@ -347,37 +358,46 @@
   },
   "G11": {
    "bom_id": "G23",
-   "label": "Bellows, KF25, 20 in.",
+   "label": "Bellows, KF25, 24 in., Lesker MH-QF-B24",
    "cad_parts": [
     "exhaust_line"
    ]
   },
   "B20": {
    "bom_id": "G39",
-   "label": "Angle valve, KF25, pneumatic, normally closed"
+   "label": "Angle valve, KF40, pneumatic, normally closed, Lesker C41411000",
+   "cad_parts": [
+    "pump_valve"
+   ]
   },
   "B21": {
    "bom_id": "G41",
-   "label": "Pilot solenoid, 24 V DC, for B20"
+   "label": "Pilot solenoid, 3-way, 24 V DC, Lesker SE024D3XX",
+   "cad_parts": [
+    "pump_valve_solenoid"
+   ]
   },
   "G12": {
    "bom_id": "G47",
-   "label": "Reducers, KF40 to KF25 and KF25 to KF16"
+   "label": "Reducing nipple, KF40 to KF25, Lesker QF40XQF25"
   },
   "H7": {
    "bom_id": "G49",
-   "label": "KF clamps and centering rings (8 joints)"
+   "label": "Clamp, KF40, Lesker QF40-150-C"
   },
   "B22": {
    "bom_id": "G44",
-   "label": "Hygrometer, dew point to -80 C",
+   "label": "Hygrometer, Vaisala DMT153 (DMT153A2AA1A1A0A0N)",
    "cad_parts": [
     "hygrometer"
    ]
   },
   "G13": {
    "bom_id": "G42",
-   "label": "Vent branch: NC valve, check valve, KF25 fittings"
+   "label": "Vent valve, KF25, 24 V DC, Lesker ASVQF25-24DC",
+   "cad_parts": [
+    "vent_valve"
+   ]
   },
   "B23": {
    "bom_id": "G24",
@@ -478,6 +498,62 @@
   "B34": {
    "bom_id": "G68",
    "label": "316 foil, 0.002 in., 6 x 50 in. roll"
+  },
+  "H8": {
+   "bom_id": "G110",
+   "label": "Stud set, 1/4-28 x 1.25 in., blind-tapped 2.75 in. CF, Lesker HSS25028125P-7"
+  },
+  "H9": {
+   "bom_id": "G114",
+   "label": "Centering ring, KF40, Lesker QF40-150-SRV"
+  },
+  "H10": {
+   "bom_id": "G115",
+   "label": "Centering ring, KF25, Lesker QF25-100-SRV"
+  },
+  "H11": {
+   "bom_id": "G116",
+   "label": "Clamp, KF25, Lesker QF25-100-C"
+  },
+  "H12": {
+   "bom_id": "G117",
+   "label": "Centering ring, KF16, Lesker QF16-075-SRV"
+  },
+  "H13": {
+   "bom_id": "G118",
+   "label": "Clamp, KF16, Lesker QF16-075-C"
+  },
+  "G20": {
+   "bom_id": "G111",
+   "label": "Reducing nipple, KF25 to KF16, Lesker QF25XQF16",
+   "cad_parts": [
+    "pump_reducer"
+   ]
+  },
+  "G21": {
+   "bom_id": "G112",
+   "label": "Check valve, KF40 (vent), Lesker CV0150SVQF",
+   "cad_parts": [
+    "vent_check_valve"
+   ]
+  },
+  "G22": {
+   "bom_id": "G113",
+   "label": "Blank, KF40, Lesker QF40-150-SB",
+   "cad_parts": [
+    "exhaust_blank"
+   ]
+  },
+  "B35": {
+   "bom_id": "G119",
+   "label": "NW40 mounting flange for the hygrometer, Vaisala 225220SP",
+   "cad_parts": [
+    "hygrometer_flange"
+   ]
+  },
+  "B36": {
+   "bom_id": "G120",
+   "label": "Copper sealing rings for the hygrometer, Vaisala 221524SP (set of 3)"
   }
  },
  "allowed_contact": [
@@ -569,7 +645,7 @@
    ],
    "render": "img/step03.png",
    "checks": [
-    "Pump inlet (NW16) directly under the deck's exhaust hole",
+    "Pump NW16 inlet 15 mm toward -X from the deck hole's axis (the bellows takes up the offset)",
     "Mains wiring stays inside the enclosure; no wiring yet (issue 24 wires it)"
    ]
   },
@@ -692,7 +768,7 @@
     },
     {
      "callout": "H2",
-     "qty": 2
+     "qty": 1
     }
    ],
    "render": "img/step08.png",
@@ -718,13 +794,14 @@
     }
    ],
    "notes": [
-    "CF bolts: tighten in a star pattern in small steps until the flanges meet (Lesker's CF instructions)."
+    "CF bolts: tighten in a star pattern in small steps until the flanges meet (Lesker's CF instructions).",
+    "The model draws this joint's gasket and bolts once the heater task's stage flange (with its bolt holes) replaces the concept flange (groups/cell.py, stage_joint)."
    ]
   },
   {
    "n": 9,
    "title": "Close the side and top ports",
-   "action": "Bolt the viewport to the back (+Y) port, then the reducer, nipple and blank on top, each with a new gasket.",
+   "action": "Bolt the viewport to the back (+Y) port and the zero-length reducer to the top port, each with a new 4.5 in. gasket and 8 bolt sets. Thread 6 studs 9 mm into the reducer's blind holes, drop the nipple's rotatable flange over them with a 2.75 in. gasket and nut them down; bolt the blank on the nipple with 6 bolt sets and a gasket.",
    "parts": [
     {
      "callout": "B12",
@@ -764,22 +841,31 @@
     },
     {
      "callout": "H3",
-     "qty": 1
+     "qty": 1,
+     "cad_parts": [
+      "hw_top"
+     ]
     },
     {
      "callout": "H4",
+     "qty": 1
+    },
+    {
+     "callout": "H8",
      "qty": 1
     }
    ],
    "render": "img/step09.png",
    "checks": [
-    "Viewport faces the front gate across the stage"
+    "Viewport faces the front gate across the stage",
+    "Every CF joint: flanges meet all round (feeler gauge), bolts torqued in a star pattern",
+    "Top blank bolts show 0.7 mm past the nut (1-3/8 in. bolts); use 1-1/2 in. if a nut does not start"
    ]
   },
   {
    "n": 10,
    "title": "Fit the inlet and exhaust adapters",
-   "action": "Bolt the KF25 adapter to the left (-X) port and the KF40 adapter to the right (+X) port, new gaskets.",
+   "action": "Bolt the KF40 adapters to the left (-X, tube inlet) and right (+X, exhaust) ports, new gaskets, 8 bolt sets each, heads on the cross side.",
    "parts": [
     {
      "callout": "G4",
@@ -797,6 +883,13 @@
       -1,
       0,
       0
+     ]
+    },
+    {
+     "callout": "H2",
+     "qty": 1,
+     "cad_parts": [
+      "hw_ports"
      ]
     }
    ],
@@ -873,7 +966,7 @@
   {
    "n": 13,
    "title": "Fit the gate valve",
-   "action": "Bolt the CF-ISO63 nipple to the front port, then clamp the gate valve to it with the centering ring and claw clamps.",
+   "action": "Bolt the CF-to-ISO63 nipple to the front port (new gasket, 8 bolt sets). Set the ISO63 centering ring on its ISO-K face, offer up the gate valve and pull it on with 4 claw clamps, M8 into the valve's tapped face, tightened evenly.",
    "parts": [
     {
      "callout": "G6",
@@ -886,11 +979,18 @@
     },
     {
      "callout": "H5",
-     "qty": 1
+     "qty": 1,
+     "cad_parts": [
+      "gate_ring",
+      "hw_gate"
+     ]
     },
     {
      "callout": "H6",
-     "qty": 1
+     "qty": 4,
+     "cad_parts": [
+      "gate_claws"
+     ]
     },
     {
      "callout": "B16",
@@ -921,6 +1021,17 @@
       0,
       0
      ]
+    },
+    {
+     "callout": "H9",
+     "qty": 1,
+     "cad_parts": [
+      "hw_inlet_kf"
+     ]
+    },
+    {
+     "callout": "H7",
+     "qty": 1
     },
     {
      "callout": "B17",
@@ -970,7 +1081,7 @@
   {
    "n": 15,
    "title": "Fit the exhaust",
-   "action": "Clamp the KF40 tee and gauge, then the reducer, angle valve, bellows and pump inlet; fit the hygrometer and the vent branch to the building exhaust.",
+   "action": "Clamp the KF40 6-way to the exhaust adapter. On its ports: the gauge on top, the blank underneath, the hygrometer's NW40 flange in front with the DMT153 (copper ring, 25 N m on its 30 mm hex), the vent branch behind (reducer, vent valve side port first, reducer, check valve pointing down) and the angle valve on the +X port with its axial port down. Under the angle valve fit a reducer, feed the 24 in. bellows down through the deck hole and clamp it to the KF25-to-KF16 reducer on the pump inlet. Every KF joint gets a centering ring and a clamp, wing nuts finger tight.",
    "parts": [
     {
      "callout": "G10",
@@ -991,32 +1102,50 @@
      ]
     },
     {
-     "callout": "G11",
+     "callout": "G22",
      "qty": 1,
      "insert": [
       0,
-      0,
-      -1
+      1,
+      0
      ]
     },
     {
-     "callout": "B20",
-     "qty": 1
+     "callout": "B35",
+     "qty": 1,
+     "insert": [
+      0,
+      1,
+      0
+     ]
     },
     {
-     "callout": "B21",
+     "callout": "B22",
+     "qty": 1,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "B36",
      "qty": 1
     },
     {
      "callout": "G12",
-     "qty": 1
+     "qty": 1,
+     "insert": [
+      0,
+      -1,
+      0
+     ],
+     "cad_parts": [
+      "vent_reducer"
+     ]
     },
     {
-     "callout": "H7",
-     "qty": 1
-    },
-    {
-     "callout": "B22",
+     "callout": "G13",
      "qty": 1,
      "insert": [
       0,
@@ -1025,14 +1154,112 @@
      ]
     },
     {
-     "callout": "G13",
+     "callout": "G12",
+     "qty": 1,
+     "insert": [
+      0,
+      -1,
+      0
+     ],
+     "cad_parts": [
+      "vent_reducer_2"
+     ]
+    },
+    {
+     "callout": "G21",
+     "qty": 1,
+     "insert": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "callout": "B20",
+     "qty": 1,
+     "insert": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "callout": "B21",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "G12",
+     "qty": 1,
+     "insert": [
+      -1,
+      0,
+      0
+     ],
+     "cad_parts": [
+      "drop_reducer"
+     ]
+    },
+    {
+     "callout": "G20",
+     "qty": 1,
+     "insert": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "callout": "G11",
+     "qty": 1
+    },
+    {
+     "callout": "H9",
+     "qty": 8,
+     "cad_parts": [
+      "hw_exhaust_kf"
+     ]
+    },
+    {
+     "callout": "H7",
+     "qty": 8,
+     "cad_parts": [
+      "hw_vent_kf"
+     ]
+    },
+    {
+     "callout": "H10",
+     "qty": 4,
+     "cad_parts": [
+      "hw_drop_kf"
+     ]
+    },
+    {
+     "callout": "H11",
+     "qty": 4
+    },
+    {
+     "callout": "H12",
+     "qty": 1
+    },
+    {
+     "callout": "H13",
      "qty": 1
     }
    ],
    "render": "img/step15.png",
    "checks": [
-    "Angle valve arrow points toward the pump",
-    "Vent branch check valve points away from the cell"
+    "Angle valve's arrow points toward the pump",
+    "Vent check valve points away from the cell (flow down)",
+    "Bellows bends no tighter than 51 mm radius (66 mm in the model) and is not twisted",
+    "Every clamp's wing nut can be turned by hand"
+   ],
+   "notes": [
+    "The bellows is threaded down through the deck hole by hand, so the replay does not sweep it."
    ]
   },
   {

@@ -153,7 +153,7 @@ def _build(p, config: str, stage_joint: bool) -> tuple[dict, dict]:
     x_kf = -c - ad.A                                           # adapter's KF40 face
     x_mid = x_kf - V.KF_GAP / 2
     P["hw_inlet_kf"] = _part(_compound(list(kf_joint("KF40", (x_mid, 0, 0), (-1, 0, 0), (0, 1, 0)))),
-                             "aluminum 6061", "#9fb0bf", "G49", 14,
+                             "aluminum 6061", "#9fb0bf", "G49; G114", 14,
                              explode=(-200, 0, 0))
     cpl = get(KJL, "QF40XVC100")
     x_cpl = x_kf - V.KF_GAP
@@ -234,7 +234,7 @@ def _build(p, config: str, stage_joint: bool) -> tuple[dict, dict]:
     cf45("+x", "hw_ports")
     info["x_exhaust_face"] = c
 
-    boms = {"hw_stage": "G63; G64", "hw_top": "G63; G64; G65; G66; G88", "hw_ports": "G63; G64",
+    boms = {"hw_stage": "G63; G64", "hw_top": "G63; G64; G65; G66; G110", "hw_ports": "G63; G64",
             "hw_gate": "G63; G64"}
     steps = {"hw_stage": 8, "hw_top": 9, "hw_ports": 10, "hw_gate": 13}
     for k, v in hw.items():
