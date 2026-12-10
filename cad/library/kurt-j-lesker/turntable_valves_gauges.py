@@ -9,7 +9,9 @@ the check valve's poppet and spring), then each of the eight parts turning once 
 fit scores (from part.yaml). Moving parts are drawn in orange. Needs ffmpeg (FFMPEG env var, or on PATH).
 Units: mm.
 
-Run 13's cut (at 9e961e5, 41.5 s) is on YouTube, unlisted: https://www.youtube.com/watch?v=oUq5jw7CHN0
+Run 13's cut is on YouTube, unlisted. The first upload (oUq5jw7CHN0) has caption errors (the gate stroke credited to
+Lesker's 3D view, "checked, not used" for views that were also measured, two 248D photos instead of three);
+the corrected cut replaces it: https://www.youtube.com/watch?v=8gZcnBgB4gs
 """
 from __future__ import annotations
 
@@ -34,26 +36,26 @@ FOOT = "render of a reconstruction (not a photo, not vendor CAD); mm; moving par
 # (library ref, title, two lines of evidence); the numbers are the ones recorded in each part.yaml
 PARTS = [
     ("kurt-j-lesker/AGV0250PVIF", "Kurt J. Lesker AGV0250PVIF pneumatic gate valve (ISO63-F)",
-     "manual drawing and Lesker's 3D view (checked, not used): mean IoU 0.9957 over 14 views,\n"
-     "96 % of the surface within 0.5 mm; switch holders, cables and 3M plugs from the same model"),
+     "Lesker's drawing and manual, measured on and checked against Lesker's 3D view (not committed):\n"
+     "mean IoU 0.9957 over 14 views, 96 % of the surface within 0.5 mm; the gate's stroke is proposed"),
     ("kurt-j-lesker/ASVQF25-24DC", "Kurt J. Lesker ASVQF25-24DC vent valve (MKS 145 Vacuum Sentry, KF25)",
      "drawing plus MKS's rebuild video (youtu.be/K1dXmRcYOm8): IoU 0.959 to 0.974 in four frames,\n"
      "one fixed camera (f 2398 +- 9 px); boss, side plate, label and the diaphragm actuator measured there"),
     ("kurt-j-lesker/C41411000", "Kurt J. Lesker C41411000 angle valve (Edwards PV40PKA, KF40)",
-     "Edwards manual Table 2 and Lesker's 3D view (checked, not used): IoU 0.999 over 14 views;\n"
-     "poppet, bellows and 10 mm stroke are proposed (no internals published)"),
+     "Edwards manual Table 2, the rest measured on Lesker's 3D view (not committed): IoU 0.999 over\n"
+     "14 views with the 3D view's heights; poppet, bellows and 10 mm stroke are proposed (no internals published)"),
     ("kurt-j-lesker/CV0150SVQF", "Kurt J. Lesker CV0150SVQF check valve (KF40, 316L)",
-     "drawing, stated weight and Lesker's 3D view (checked, not used): mean IoU 0.9976 over 14 views,\n"
-     "outside surface p95 0.20 mm; chambers, poppet and spring proposed to match the 0.75 kg"),
+     "Lesker's drawing and stated weight, ports measured on Lesker's 3D view (not committed): mean IoU\n"
+     "0.9976 over 14 views, outside surface p95 0.20 mm; chambers, poppet and spring proposed to match the 0.75 kg"),
     ("kurt-j-lesker/SE024D3XX", "Kurt J. Lesker SE024D3XX 3-way solenoid valve (Humphrey 310, 24 VDC)",
-     "Lesker drawing (18 dimensions within 0.22 %) and Lesker's 3D view (checked, not used):\n"
-     "mean IoU 0.9995 over 14 views, surface p95 0.022 mm; port depths measured on sections"),
+     "Lesker's drawing (18 dimensions within 0.22 %), port depths measured on sections of Lesker's 3D view\n"
+     "(not committed); against that view: mean IoU 0.9995 over 14 views, surface p95 0.022 mm"),
     ("kurt-j-lesker/KJL275808", "Kurt J. Lesker KJL275808 275i convection gauge (KF40)",
      "275i manual section 1.3 and three calibrated product photos (SAM 2.1 masks):\n"
      "IoU 0.965, 0.962 and 0.955 (0.971 uncropped part), DE-9P connector placed from the photos"),
     ("mks-instruments/0248D-10000SV", "MKS 0248D-10000SV proportional control valve (1/4 in. Swagelok)",
-     "manual Figure 3 (IoU 0.978 front, 0.991 bottom) and two product photos with fitted cameras\n"
-     "(IoU 0.971 and 0.970); fittings and nuts from Swagelok's catalog"),
+     "manual Figure 3 (IoU 0.978 front, 0.991 bottom) and three product photos with fitted cameras\n"
+     "(IoU 0.971, 0.970 and 0.981); fittings and nuts from Swagelok's catalog"),
     ("mks-instruments/AA01A13TGAS3B00000", "MKS AA01A13TGAS3B00000 alpha-Baratron (1000 Torr, KF16)",
      "Lesker drawing end and side views (IoU 0.994 and 0.990) and two product images with fitted\n"
      "cameras (IoU 0.971 and 0.951); D-sub flange and ribs from the end view"),
@@ -165,8 +167,8 @@ def motion_segments(fps: int):
         o = (k >= n // 4) and (k < 3 * n // 4)
         img = shot(static + states[o], c, 1.6 * L, -90 - 18 + 36 * k / n, 12)
         yield img, "AGV0250PVIF gate valve, half section", (
-            ("gate retracted into the bonnet (valve open)" if o else "gate shut across the 63 mm bore") +
-            "\nthe gate's lift off the seat and its 80 mm travel follow Lesker's 3D view; seals and linkage not drawn")
+            ("gate retracted into the bonnet (valve open)" if o else "gate shut across the 65.4 mm bore") +
+            "\nthe 80 mm stroke and 3 mm seal stroke are proposed (the manual gives the L-motion, not numbers)")
     # vent valve: section on y = 0, viewed from -y; the diaphragm actuator lifts STROKE
     m = load("kurt-j-lesker/ASVQF25-24DC")
     static = meshes(cut(solids(m.reconstruction(part="body")) + solids(m.reconstruction(part="solenoid")), "y"))
@@ -194,7 +196,7 @@ def motion_segments(fps: int):
         img = shot(static + cache[f], c, 2.1 * L, -15 + 30 * k / n, 10)
         yield img, "C41411000 angle valve (Edwards PV40PKA), half section", (
             f"poppet at {f:.1f} of its stroke (lift {m.poppet_pose(f)['lift_mm']:.1f} mm); air opens, the spring closes"
-            "\nthe envelope is checked against Edwards' CAD; pad, bellows and stroke are proposed")
+            "\nthe envelope matches Lesker's 3D view of the valve; pad, bellows and stroke are proposed")
     # check valve: section on y = 0, static (closed)
     m = load("kurt-j-lesker/CV0150SVQF")
     static = meshes(cut(solids(m.reconstruction()), "y"))
