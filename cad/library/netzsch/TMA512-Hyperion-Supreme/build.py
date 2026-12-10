@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""NETZSCH TMA 512 Hyperion Supreme (BOM M92): parametric reconstruction from NETZSCH's renders and video.
+
+    python build.py                 # build, run the checks, print the datums
+    python build.py --step out/     # also export STEP files (closed and furnace-raised states)
+
+Every number comes from geom.P: NETZSCH's published 600 x 600 x 650 mm (W x D x H) sets the scale, and
+fit/fit.py fitted the rest to landmarks in NETZSCH's renders (brochure) and video (cameras solved per
+view; part.yaml lists the views, the reprojection errors and the uncertainty of each dimension).
+NETZSCH publishes no CAD, so build("vendor") raises and build("auto") returns this reconstruction.
+
+Frame: x to the right seen from the front, y from the front panels toward the back, z up from the bench;
+origin on the bench at the body's left-right center, in the plane of the white front panels.
+Configuration modeled: Supreme with the double hoist, the SiC furnace over the sample and the steel
+furnace parked (S1 p.1), the H2Secure option's gas column at the left rear (S1 p.9; optional).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from dataclasses import asdict
+from pathlib import Path
+
+import cadquery as cq
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import geom  # noqa: E402
+from geom import P  # noqa: E402
+
+# colors (r, g, b) for renders
+WHITE = (0.93, 0.93, 0.92)
+GRAYP = (0.80, 0.81, 0.82)      # side panels (slightly darker than the front in every source)
+CHARCOAL = (0.20, 0.21, 0.23)
+DARK = (0.10, 0.11, 0.12)
+STEEL = (0.74, 0.75, 0.77)
+GLASS = (0.08, 0.12, 0.16)
+TEAL = (0.20, 0.85, 0.80)
+GUARD = (0.10, 0.45, 0.42)
+GRAYTUBE = (0.62, 0.63, 0.64)
+QUARTZ = (0.85, 0.90, 0.92)
+
+
+class Part:
+    def __init__(self, shape: cq.Shape, color, name: str):
+        self.shape, self.color, self.name = shape, color, name
+
+
+def _wp(shape: cq.Shape) -> cq.Workplane:
+    return cq.Workplane("XY").add(shape)
+
+
+def box(x0, x1, y0, y1, z0, z1) -> cq.Workplane:
+    return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
+
+
+def cyl_z(d, z0, z1, x=0.0, y=0.0) -> cq.Workplane:
+    return cq.Workplane("XY").circle(d / 2).extrude(z1 - z0).translate((x, y, z0))
+
+
+def cyl_x(d, x0, x1, y, z) -> cq.Workplane:
+    return cq.Workplane("YZ").circle(d / 2).extrude(x1 - x0).translate((x0, y, z))
+
+
+def cyl_y(d, y0, y1, x, z) -> cq.Workplane:
+    return cq.Workplane("XZ").circle(d / 2).extrude(-(y1 - y0)).translate((x, y0, z))
+
+
+# ------------------------------------------------------------------------------------------- body
+def body_parts(p: P) -> dict:
+    W2 = p.W / 2
+    parts = {}
+    # white body: rounded vertical edges; three front panels with joints; side panels gray
+    shell = box(-W2, W2, 0, p.D, p.z_plinth_top, p.Hb).edges("|Z").fillet(p.corner_r)
+    # top cover: the stainless deck plate sits in a 2 mm recess
+    shell = shell.cut(box(p.dp_x0, p.dp_x1, p.dp_y0, p.dp_y1, p.Hb - 2.0, p.Hb + 1))
+    # front panel joints (1.2 mm wide, 1 mm deep)
+    for z in p.seam_z:
+        shell = shell.cut(box(-W2 + p.corner_r, W2 - p.corner_r, -0.1, 1.0, z - 0.6, z + 0.6))
+    # side panel joint near the front of the left and right sides (S5 13:43.6, 13:45)
+    for sx in (-1, 1):
+        x = sx * W2
+        shell = shell.cut(box(x - 1.0, x + 1.0, 118.0, 119.2, p.z_plinth_top + 4, p.Hb - 4) if sx < 0
+                          else box(x - 1.0, x + 1.0, 118.0, 119.2, p.z_plinth_top + 4, p.Hb - 4))
+    # recess the light bar into the front top edge, and the bezel opening
+    shell = shell.cut(box(-W2 + p.corner_r, W2 - p.corner_r, -0.1, 3.0, p.Hb - p.bar_h, p.Hb + 0.1))
+    parts["body"] = Part(shell.val(), WHITE, "body")
+    parts["deck_plate"] = Part(box(p.dp_x0 + 0.5, p.dp_x1 - 0.5, p.dp_y0 + 0.5, p.dp_y1 - 0.5,
+                                   p.Hb - 2.0, p.Hb - 0.2).edges("|Z").fillet(4.0).val(), STEEL, "deck_plate")
+    # LED light bar (status), left and right of the bezel
+    xb = p.bz_w_top / 2
+    for nm, (x0, x1) in (("bar_L", (-W2 + p.corner_r + 2, -xb)), ("bar_R", (xb, W2 - p.corner_r - 2))):
+        parts[nm] = Part(box(x0, x1, 0.5, 3.0, p.Hb - p.bar_h + 0.4, p.Hb - 0.4).val(), TEAL, nm)
+    # plinth (dark band), set back, with a chamfered lower front edge (S5 13:43.6)
+    pl = box(-W2 + p.plinth_inset, W2 - p.plinth_inset, p.plinth_inset, p.D - p.plinth_inset,
+             p.h_foot, p.z_plinth_top + 0.01)
+    pl = pl.edges("|Z").fillet(p.corner_r).faces("<Z").edges("<Y").chamfer(14.0, 8.0)
+    parts["plinth"] = Part(pl.val(), CHARCOAL, "plinth")
+    # leveling feet
+    for nm, (x, y) in {
+        "foot_FL": (-W2 + p.foot_dx, p.foot_dy), "foot_FR": (W2 - p.foot_dx, p.foot_dy),
+        "foot_BL": (-W2 + p.foot_dx, p.D - p.foot_dy), "foot_BR": (W2 - p.foot_dx, p.D - p.foot_dy),
+    }.items():
+        f = cyl_z(p.foot_d, 0, 7, x, y).union(cyl_z(14, 7, p.h_foot + 0.5, x, y))
+        parts[nm] = Part(f.val(), STEEL, nm)
+    # vacuum port on the left side: KF flange with clamp (S5 13:43.6, S6 1:50.5)
+    x = -W2
+    kf = cyl_x(p.kf_d, x - 16, x, p.kf_y, p.kf_z).union(cyl_x(26, x - 30, x - 16, p.kf_y, p.kf_z))
+    kf = kf.union(box(x - 22, x - 10, p.kf_y - 4, p.kf_y + 4, p.kf_z + p.kf_d / 2 - 2, p.kf_z + p.kf_d / 2 + 10))
+    parts["kf_port"] = Part(kf.val(), STEEL, "kf_port")
+    # two round buttons on the left side near the front corner (S5 13:43.6; function not stated)
+    for i, z in enumerate((150.0, 112.0)):
+        parts[f"side_button_{i}"] = Part(cyl_x(16, x - 4, x, 26.0, z).val(), STEEL, f"side_button_{i}")
+    return parts
+
+
+def bezel_parts(p: P) -> dict:
+    parts = {}
+    yb = -p.bz_prot
+    depth = p.bz_prot + 30.0
+    wt, wb = p.bz_w_top, p.bz_w_bot
+    pts = [(-wb / 2, p.bz_z_bot), (wb / 2, p.bz_z_bot), (wt / 2, p.bz_z_top), (-wt / 2, p.bz_z_top)]
+    bz = (cq.Workplane("XZ").polyline(pts).close().extrude(-depth).translate((0, yb, 0)))
+    bz = bz.edges("|Y and <Z").fillet(p.bz_r)
+    # the top of the bezel slopes back into the top cover (the light bar steps up around it)
+    cutter = (cq.Workplane("YZ").polyline([(yb - 1, p.bz_z_top + 1), (yb + 14, p.bz_z_top + 1),
+                                          (yb - 1, p.bz_z_top - 6)]).close()
+              .extrude(wt + 20).translate((-(wt + 20) / 2, 0, 0)))
+    bz = bz.cut(cutter)
+    # tilted screen recess: a wedge whose back face is the screen plane (leans back scr_tilt)
+    TL, TR, BL, BR = geom.screen_corners(p)
+    m = 12.0  # recess frame margin around the screen window
+    t = math.radians(p.scr_tilt)
+    zt, zb = TL[2] + m * math.cos(t), BL[2] - m * math.cos(t)
+    yt, ybot = TL[1] + m * math.sin(t), BL[1] - m * math.sin(t)
+    wedge = (cq.Workplane("YZ").polyline([(yb - 1, zb), (ybot, zb), (yt, zt), (yb - 1, zt)]).close()
+             .extrude(p.scr_w + 2 * m).translate((p.scr_x - p.scr_w / 2 - m, 0, 0)))
+    bz = bz.cut(wedge)
+    parts["bezel"] = Part(bz.val(), DARK, "bezel")
+    # screen (glass) in the tilted plane, 1 mm proud of the recess floor
+    scr = (cq.Workplane("XY").box(p.scr_w, 1.2, p.scr_h).rotate((0, 0, 0), (1, 0, 0), -p.scr_tilt)
+           .translate(((TL[0] + BR[0]) / 2, (TL[1] + BR[1]) / 2 - 0.8, (TL[2] + BR[2]) / 2)))
+    parts["screen"] = Part(scr.val(), GLASS, "screen")
+    return parts
+
+
+# ------------------------------------------------------------------------------------------- furnaces
+def furnace_sic(p: P, x: float, y: float, dz: float = 0.0) -> dict:
+    """SiC furnace (RT to 1500/1600 C): white rings, dark band, finned cap, handle slot at the front."""
+    z0, z1, z2, z3, z4 = (v + dz for v in geom.f1_levels(p))
+    out = {}
+    ring_b = cyl_z(p.f_d_ring, z0, z1, x, y)
+    ring_b = ring_b.cut(box(x - 16, x + 16, y - p.f_d_ring / 2 - 1, y - p.f_d_ring / 2 + 6, z0 + 18, z0 + 30))
+    ring_b = ring_b.cut(cyl_z(62, z0 - 1, z0 + 6, x, y))   # bore opening at the underside
+    out["f1_ring_bot"] = Part(ring_b.val(), WHITE, "f1_ring_bot")
+    out["f1_handle"] = Part(box(x - 15, x + 15, y - p.f_d_ring / 2 + 0.5, y - p.f_d_ring / 2 + 5, z0 + 19, z0 + 29).val(),
+                            DARK, "f1_handle")
+    out["f1_band"] = Part(cyl_z(p.f_d_band, z1, z2, x, y).val(), CHARCOAL, "f1_band")
+    out["f1_ring_top"] = Part(cyl_z(p.f_d_ring, z2, z3, x, y).val(), WHITE, "f1_ring_top")
+    cx = x + p.sic_cap_dx
+    cap = cyl_z(p.sic_cap_d, z3, z4 - 10, cx, y)
+    for k in range(9):                                        # cooling fins (grooves)
+        zz = z3 + 8 + k * 6.2
+        cap = cap.cut(cyl_z(p.sic_cap_d + 2, zz, zz + 2.6, cx, y).cut(cyl_z(p.sic_cap_d - 8, zz - 1, zz + 4, cx, y)))
+    out["f1_cap"] = Part(cap.val(), STEEL, "f1_cap")
+    lid = cyl_z(p.sic_cap_d + 6, z4 - 10, z4, cx, y).edges(">Z").fillet(3.0)
+    out["f1_lid"] = Part(lid.val(), DARK, "f1_lid")
+    out["f1_label"] = Part(box(cx - 26, cx + 26, y - p.sic_cap_d / 2 - 1.5, y - p.sic_cap_d / 2 + 2, z3 + 50, z3 + 62).val(),
+                           WHITE, "f1_label")
+    return out
+
+
+def furnace_steel(p: P, x: float, y: float, dz: float = 0.0) -> dict:
+    """Steel furnace (-150 to 1000 C) parked: white rings, dark band, flat lid, top valve and outlet."""
+    z0, z1, z2, z3 = (v + dz for v in geom.f2_levels(p))
+    out = {}
+    out["f2_ring_bot"] = Part(cyl_z(p.f2_d_ring, z0, z1, x, y).cut(cyl_z(60, z0 - 1, z0 + 6, x, y)).val(), WHITE, "f2_ring_bot")
+    out["f2_band"] = Part(cyl_z(p.f2_d_band, z1, z2, x, y).val(), CHARCOAL, "f2_band")
+    out["f2_ring_top"] = Part(cyl_z(p.f2_d_ring, z2, z3, x, y).edges(">Z").fillet(4.0).val(), WHITE, "f2_ring_top")
+    # gas outlet: ball valve with lever and a vertical outlet tube (S1 p.1)
+    v = cyl_z(10, z3, z3 + 32, x - 40, y).union(box(x - 52, x - 28, y - 9, y + 9, z3 + 32, z3 + 52))
+    v = v.union(cyl_x(9, x - 75, x - 52, y, z3 + 42)).union(box(x - 50, x - 10, y - 3, y + 3, z3 + 55, z3 + 60))
+    v = v.union(cyl_z(12, z3, z3 + 75, x + 10, y))
+    out["f2_valve"] = Part(v.val(), STEEL, "f2_valve")
+    return out
+
+
+def column_parts(p: P, dz: float = 0.0) -> dict:
+    """Measuring head on the deck, the furnace flange above it, the sample holder (support tube) and the
+    parked furnace's stub."""
+    out = {}
+    z0 = p.Hb
+    out["meas_head"] = Part(cyl_z(p.mh_d, z0 - 2, z0 + p.mh_h, p.xs, p.ys).val(), DARK, "meas_head")
+    out["flange"] = Part(cyl_z(56, z0 + p.mh_h, p.f_z_bot + 4, p.xs, p.ys)
+                         .union(cyl_z(70, z0 + p.mh_h, z0 + p.mh_h + 14, p.xs, p.ys)).val(), STEEL, "flange")
+    # support tube (fused silica) with the sample at its top: inside the furnace when it is closed
+    out["support_tube"] = Part(cyl_z(16, p.f_z_bot + 4, p.f_z_bot + 4 + 150, p.xs, p.ys).val(), QUARTZ, "support_tube")
+    x2, y2 = p.xs + p.f2_dx, p.ys + p.f2_dy
+    out["park_stub"] = Part(cyl_z(40, z0, p.f2_z_bot + 3 + dz * 0, x2, y2).val(), STEEL, "park_stub")
+    return out
+
+
+def guard(p: P) -> Part:
+    """Teal wire guard: an arc around the front of the active furnace's lower ring, legs to the deck."""
+    r = p.gd_d / 2
+    a0, a1 = math.radians(200), math.radians(340)    # arc around the front (y < ys)
+    n = 14
+    pts = [(p.xs + r * math.cos(a0 + (a1 - a0) * i / n), p.ys + r * math.sin(a0 + (a1 - a0) * i / n), p.gd_z)
+           for i in range(n + 1)]
+    path = cq.Workplane("XY").spline([cq.Vector(*q) for q in pts])
+    prof = cq.Workplane(cq.Plane(origin=pts[0], xDir=(0, 0, 1), normal=(
+        pts[1][0] - pts[0][0], pts[1][1] - pts[0][1], 0))).circle(p.gd_wire / 2)
+    arc = prof.sweep(path)
+    legs = [cyl_z(p.gd_wire, p.Hb, p.gd_z, q[0], q[1]) for q in (pts[0], pts[-1])]
+    g = arc
+    for leg in legs:
+        g = g.union(leg)
+    for q in (pts[0], pts[-1]):
+        g = g.union(cyl_z(12, p.Hb, p.Hb + 5, q[0], q[1]))
+    return Part(g.val(), GUARD, "guard")
+
+
+def hoist_parts(p: P, dz: float = 0.0) -> dict:
+    """Motorized double hoist: white tower behind the active furnace (lift and swivel), dark cap and base."""
+    tx, ty = p.xs + p.tw_dx, p.ys + p.tw_dy
+    zt = p.Hb + p.tw_h_above_deck
+    x0, x1, y0, y1 = tx - p.tw_w / 2, tx + p.tw_w / 2, ty - p.tw_d / 2, ty + p.tw_d / 2
+    out = {}
+    t = box(x0, x1, y0, y1, p.Hb + 34, zt - 16).edges("|Z").fillet(10.0)
+    out["tower"] = Part(t.val(), WHITE, "tower")
+    out["tower_base"] = Part(box(x0 - 2, x1 + 2, y0 - 2, y1 + 2, p.Hb, p.Hb + 34).edges("|Z").fillet(8.0).val(), DARK, "tower_base")
+    cap = box(x0 - 1, x1 + 1, y0 - 6, y1 + 1, zt - 16, zt).edges("|Z").fillet(6.0)
+    out["tower_cap"] = Part(cap.val(), DARK, "tower_cap")
+    # carrier arm from the tower to the furnaces, under their top rings (mostly hidden)
+    z2 = geom.f1_levels(p)[2] + dz
+    out["arm"] = Part(box(x1 - 2, p.xs + 10, y0 + 10, y0 + 40, z2 + 10, z2 + 40).val(), STEEL, "arm")
+    return out
+
+
+def h2_column(p: P) -> dict:
+    """H2Secure option: gray gas-line column at the left rear with dark end blocks (S1 p.9)."""
+    cx, cy = p.xs + p.col_dx, p.ys + p.col_dy
+    zt = p.Hb + p.tw_h_above_deck - 4
+    out = {}
+    out["h2_column"] = Part(cyl_z(p.col_d, p.Hb + 40, zt - 22, cx, cy).val(), GRAYTUBE, "h2_column")
+    out["h2_column_base"] = Part(box(cx - p.col_d / 2 - 3, cx + p.col_d / 2 + 3, cy - p.col_d / 2 - 3, cy + p.col_d / 2 + 3,
+                                     p.Hb, p.Hb + 40).edges("|Z").fillet(6).val(), DARK, "h2_column_base")
+    out["h2_column_top"] = Part(box(cx - p.col_d / 2 - 3, cx + p.col_d / 2 + 3, cy - p.col_d / 2 - 3, cy + p.col_d / 2 + 3,
+                                    zt - 22, zt).edges("|Z").fillet(6).val(), DARK, "h2_column_top")
+    return out
+
+
+# ------------------------------------------------------------------------------------------- assembly
+def build_parts(p: P = P(), state: str = "closed", h2: bool = True) -> dict:
+    """state: 'closed' (furnaces down) or 'raised' (both furnaces lifted by p.hoist_travel)."""
+    dz = p.hoist_travel if state == "raised" else 0.0
+    parts = {}
+    parts.update(body_parts(p))
+    parts.update(bezel_parts(p))
+    parts.update(column_parts(p, dz))
+    parts.update(furnace_sic(p, p.xs, p.ys, dz))
+    parts.update(furnace_steel(p, p.xs + p.f2_dx, p.ys + p.f2_dy, dz))
+    parts["guard"] = guard(p)
+    parts.update(hoist_parts(p, dz))
+    if h2:
+        parts.update(h2_column(p))
+    return parts
+
+
+def bbox(parts: dict):
+    bb = cq.Compound.makeCompound([v.shape for v in parts.values()]).BoundingBox()
+    return bb
+
+
+def datums(p: P = P()) -> dict:
+    z = geom.f1_levels(p)
+    return {
+        "feet_plane": {"z": 0.0},
+        "footprint": {"x": [-p.W / 2, p.W / 2], "y": [0.0, p.D], "note": "white body; KF port, bezel and rear connectors stick out"},
+        "front_face": {"y": 0.0, "normal": [0, -1, 0]},
+        "deck": {"z": round(p.Hb, 1), "note": "top cover and stainless deck plate (plate 2 mm lower)"},
+        "sample_axis": {"point": [round(p.xs, 1), round(p.ys, 1), round(p.Hb, 1)], "dir": [0, 0, 1]},
+        "furnace_closed_underside": {"z": round(z[0], 1)},
+        "furnace_closed_top_sic": {"z": round(z[4], 1)},
+        "furnace_raised_underside": {"z": round(z[0] + p.hoist_travel, 1), "note": "hoist travel is an estimate"},
+        "parked_furnace_axis": {"point": [round(p.xs + p.f2_dx, 1), round(p.ys + p.f2_dy, 1)]},
+        "tower_top": {"z": round(p.Hb + p.tw_h_above_deck, 1)},
+        "kf_port": {"point": [-p.W / 2 - 16.0, round(p.kf_y, 1), round(p.kf_z, 1)], "dir": [-1, 0, 0], "size": "KF25 (estimate)"},
+        "screen_center": {"point": [round(p.scr_x, 1),
+                                    round((geom.screen_corners(p)[0][1] + geom.screen_corners(p)[2][1]) / 2, 1),
+                                    round((geom.screen_corners(p)[0][2] + geom.screen_corners(p)[2][2]) / 2, 1)],
+                          "tilt_deg": round(p.scr_tilt, 1)},
+    }
+
+
+def run_checks(p: P = P(), verbose: bool = True):
+    rows = []
+    ok = True
+
+    def check(name, cond, detail):
+        nonlocal ok
+        ok &= bool(cond)
+        rows.append({"check": name, "pass": bool(cond), "detail": detail})
+        if verbose:
+            print(("PASS " if cond else "FAIL ") + name + ": " + detail)
+
+    parts = build_parts(p, "closed")
+    bb = bbox(parts)
+    body = parts["body"].shape.BoundingBox()
+    check("body width = published 600 mm", abs(body.xlen - 600.0) < 0.5, f"{body.xlen:.1f} mm")
+    check("body depth = published 600 mm", abs(body.ylen - 600.0) < 0.5, f"{body.ylen:.1f} mm")
+    top_fixed = p.Hb + p.tw_h_above_deck
+    check("tower top within 3 % of the published 650 mm height", abs(top_fixed - 650) / 650 < 0.03,
+          f"{top_fixed:.1f} mm (the SiC furnace's finned cap reaches {geom.f1_levels(p)[4]:.1f} mm)")
+    check("overall height with the SiC furnace closed under 700 mm", bb.zmax < 700, f"{bb.zmax:.1f} mm")
+    # furnaces must not touch each other or the tower
+    f1 = cq.Compound.makeCompound([parts[k].shape for k in ("f1_ring_bot", "f1_band", "f1_ring_top")])
+    f2 = cq.Compound.makeCompound([parts[k].shape for k in ("f2_ring_bot", "f2_band", "f2_ring_top")])
+    tw = parts["tower"].shape
+    v12 = f1.intersect(f2).Volume()
+    v1t = f1.intersect(tw).Volume()
+    gap12 = math.hypot(p.f2_dx, p.f2_dy) - p.f_d_ring / 2 - p.f2_d_ring / 2
+    check("active and parked furnaces clear", v12 < 1.0 and gap12 > 0, f"overlap {v12:.1f} mm3, gap {gap12:.1f} mm")
+    check("active furnace clears the tower", v1t < 1.0, f"overlap {v1t:.1f} mm3")
+    check("guard clears the furnace ring", p.gd_d / 2 - p.gd_wire / 2 > p.f_d_ring / 2,
+          f"radial clearance {p.gd_d / 2 - p.gd_wire / 2 - p.f_d_ring / 2:.1f} mm")
+    check("sample axis inside the deck plate", p.dp_x0 + 60 < p.xs < p.dp_x1 - 60 and p.dp_y0 + 60 < p.ys < p.dp_y1 - 60,
+          f"({p.xs:.1f}, {p.ys:.1f})")
+    raised = build_parts(p, "raised")
+    sup_top = p.f_z_bot + 4 + 150
+    under = geom.f1_levels(p)[0] + p.hoist_travel
+    check("raised furnace clears the sample holder top", under > sup_top + 20,
+          f"furnace underside {under:.1f} mm, holder top {sup_top:.1f} mm")
+    return ok, rows
+
+
+def build(source: str = "auto", p: P = P(), state: str = "closed"):
+    """(cadquery.Workplane of the instrument, source used), as libcad.part() expects."""
+    if source == "vendor":
+        raise FileNotFoundError("NETZSCH publishes no CAD for the TMA 512; only the reconstruction exists")
+    if source not in ("auto", "drawing"):
+        raise ValueError(source)
+    parts = build_parts(p, state)
+    comp = cq.Compound.makeCompound([v.shape for v in parts.values()])
+    return cq.Workplane("XY").add(comp), "drawing"
+
+
+DATUMS = datums(P())
+
+
+def export_step(p: P, out: Path) -> list:
+    out.mkdir(parents=True, exist_ok=True)
+    files = []
+    for state in ("closed", "raised"):
+        wp, _ = build("drawing", p, state)
+        f = out / f"TMA512_Supreme_{state}_recon_revA.step"
+        cq.exporters.export(wp, str(f))
+        files.append(f)
+    return files
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--step", type=Path, default=None)
+    ap.add_argument("--json", type=Path, default=None)
+    a = ap.parse_args(argv)
+    p = P()
+    ok, rows = run_checks(p)
+    print(json.dumps(datums(p), indent=1))
+    if a.json:
+        a.json.write_text(json.dumps({"ok": ok, "rows": rows, "params": asdict(p), "datums": datums(p)}, indent=1))
+    if a.step:
+        for f in export_step(p, a.step):
+            print("wrote", f)
+    print("ALL CHECKS PASS" if ok else "CHECKS FAILED")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,187 @@
+# Landmarks measured in NETZSCH's renders and video frames (pixels, origin top-left, x right, y down).
+# Our measurements only: the images are cited in ../part.yaml and are not in the repository.
+# How they were measured: alpha-mask silhouettes (brochure renders carry an alpha channel) and intensity
+# transitions along scanlines (scripts in fit/measure.py), read at subpixel precision where the edge is
+# sharp; a few were read by eye on 2x to 4x zoomed crops with a pixel grid (marked "eye").
+# Observation types: {id: point, uv} ; {line: name, uv} (any point on that edge's image) ;
+# {limb: cylinder, side: L|R, frac: height fraction, uv} (silhouette edge of a vertical cylinder, u only).
+sigma_px: 1.5
+views:
+  V1:
+    source: "S1 p.1 cover render (TMA 512 Hyperion Supreme, SiC furnace active, steel furnace parked), 1058 x 1015 px, image xref 2143"
+    size: [1058, 1015]
+    init: {f: 3545, az: 0.0, el: 6.4, dist: 3400, target: [0, 300, 300]}
+    obs:
+      - {id: body_ff_top_L, uv: [167.5, 498.5]}
+      - {id: body_ff_top_R, uv: [857.5, 498.5]}
+      - {id: body_ff_bot_L, uv: [170.5, 734.5]}
+      - {id: body_ff_bot_R, uv: [854.5, 734.5]}
+      - {line: back_top, uv: [300, 434.5]}
+      - {line: back_top, uv: [760, 434.5]}
+      - {line: top_left_edge, uv: [234, 440]}
+      - {line: top_left_edge, uv: [223, 450]}
+      - {line: top_left_edge, uv: [212, 460]}
+      - {line: top_right_edge, uv: [802, 440]}
+      - {line: top_right_edge, uv: [811, 450]}
+      - {line: top_right_edge, uv: [820, 460]}
+      - {line: top_right_edge, uv: [829, 470]}
+      - {line: top_right_edge, uv: [838, 480]}
+      - {line: ff_bar_bottom, uv: [250, 506.5]}
+      - {line: ff_bar_bottom, uv: [760, 506.5]}
+      - {line: ff_bottom, uv: [250, 734.5]}
+      - {line: ff_bottom, uv: [760, 734.5]}
+      - {line: plinth_bottom, uv: [250, 788.5]}
+      - {line: plinth_bottom, uv: [760, 788.5]}
+      - {line: ff_seam1, uv: [250, 557.5]}
+      - {line: ff_seam1, uv: [760, 557.5]}
+      - {line: ff_seam2, uv: [250, 616.5]}
+      - {line: ff_seam2, uv: [760, 616.5]}
+      - {line: bz_left, uv: [345.5, 530]}
+      - {line: bz_left, uv: [345.5, 640]}
+      - {line: bz_right, uv: [679.5, 530]}
+      - {line: bz_right, uv: [678.5, 640]}
+      - {line: bz_bottom, uv: [512, 668.5]}
+      - {line: bz_top, uv: [512, 486.5]}
+      - {line: scr_left, uv: [419.5, 560]}
+      - {line: scr_right, uv: [604.5, 560]}
+      - {line: scr_top, uv: [512, 512.5]}
+      - {line: scr_bottom, uv: [512, 613.5]}
+      - {limb: f1_ring_top, side: L, frac: 0.79, uv: [328.5, 150]}
+      - {limb: f1_ring_top, side: R, frac: 0.79, uv: [496.5, 150]}
+      - {limb: f1_band, side: L, frac: 0.70, uv: [334.5, 250]}
+      - {limb: f1_band, side: L, frac: 0.31, uv: [334.5, 300]}
+      - {limb: f1_ring_bot, side: L, frac: 0.40, uv: [330.5, 390]}
+      - {limb: f1_cap, side: L, frac: 0.5, uv: [363.0, 100]}
+      - {limb: f1_cap, side: R, frac: 0.5, uv: [481.5, 100]}
+      - {id: f1_front_b2, use: v, uv: [413, 210.5]}
+      - {id: f1_cap_bottom_front, use: v, uv: [422, 133.5], sigma: 2.0}
+      - {id: f1_cap_top_back, use: v, uv: [422, 52.5], sigma: 2.5}
+      - {id: f1_front_b1, use: v, uv: [413, 340.5]}
+      - {id: f1_front_bot, use: v, uv: [413, 422.5], sigma: 4.0}  # the handle slot sits at the ring's front
+      - {limb: f2_ring_top, side: R, frac: 0.6, uv: [676.5, 200]}
+      - {limb: f2_band, side: R, frac: 0.42, uv: [676.5, 300]}
+      - {limb: f2_ring_bot, side: R, frac: 0.29, uv: [675.5, 390]}
+      - {id: f2_front_b2, use: v, uv: [640, 236.5], sigma: 2.5}
+      - {id: f2_front_b1, use: v, uv: [640, 345.5], sigma: 2.5}
+      - {id: f2_front_bot, use: v, uv: [640, 408.5], sigma: 2.5}
+      - {id: f2_top_back, use: v, uv: [640, 170.5], sigma: 2.5}
+      - {limb: mh, side: L, frac: 0.5, uv: [338.5, 420], sigma: 3.0}
+      - {limb: guard, side: L, frac: 0.75, uv: [322.0, 390], sigma: 2.0}
+      - {id: foot_front_L, uv: [220, 808.5], sigma: 2.5}
+      - {id: foot_front_R, uv: [805, 808.5], sigma: 2.5}
+  V7:
+    source: "S5 youtu.be/vyrlophdTXE at 13:43.6 (b-roll, front-left close-up of the body), 1920 x 1080 px"
+    size: [1920, 1080]
+    fit_k1: true
+    init: {f: 1600, az: -30.0, el: 18.0, dist: 1100, target: [0, 200, 250]}
+    obs:
+      - {line: bz_left, uv: [937.5, 450]}
+      - {line: bz_left, uv: [935.5, 550]}
+      - {line: bz_left, uv: [934.5, 650]}
+      - {line: bz_right, uv: [1569.5, 450]}
+      - {line: bz_right, uv: [1564.5, 550]}
+      - {line: bz_right, uv: [1559.5, 650]}
+      - {line: scr_left, uv: [1062.5, 450], sigma: 2.5}
+      - {line: scr_left, uv: [1077.5, 550], sigma: 2.5}
+      - {line: scr_right, uv: [1406.5, 450], sigma: 2.5}
+      - {line: scr_right, uv: [1420.5, 550], sigma: 2.5}
+      - {line: scr_top, uv: [1200, 370.5]}
+      - {line: scr_top, uv: [1300, 365.5]}
+      - {line: scr_bottom, uv: [1200, 602.5]}
+      - {line: scr_bottom, uv: [1300, 592.5]}
+      - {line: ff_bottom, uv: [700, 951.5]}
+      - {line: ff_bottom, uv: [1000, 905.5]}
+      - {line: ff_bottom, uv: [1300, 858.5]}
+      - {line: ff_bottom, uv: [1700, 794.5]}
+      - {line: ff_bottom, uv: [1800, 778.5]}
+      - {line: ff_top, uv: [700, 363.5], sigma: 2.5}
+      - {line: ff_top, uv: [800, 358.5], sigma: 2.5}
+      - {line: ff_top, uv: [1780, 305], sigma: 3.0}
+      - {line: ff_bar_bottom, uv: [550, 396], sigma: 2.5}
+      - {line: ff_bar_bottom, uv: [700, 391], sigma: 2.5}
+      - {line: ff_bar_bottom, uv: [1780, 330], sigma: 3.0}
+      - {line: ff_left, uv: [530, 420], sigma: 2.5}
+      - {line: ff_left, uv: [530, 460], sigma: 2.5}
+      - {line: ff_right, uv: [1827, 380], sigma: 2.5}
+      - {line: ff_right, uv: [1826, 440], sigma: 2.5}
+      - {limb: f1_ring_bot, side: R, frac: 0.3, uv: [929.5, 60], sigma: 3.0}
+      - {id: f1_front_bot, use: v, uv: [740, 179.5], sigma: 2.5}
+      - {limb: f2_ring_bot, side: R, frac: 0.3, uv: [1110.5, 90], sigma: 3.0}
+      - {id: kf_center, uv: [230, 350], sigma: 5.0}
+  V2:
+    source: "S1 p.9 render (TMA 512 Hyperion Select with the H2Secure box), 755 x 535 px, image xref 105"
+    size: [755, 535]
+    init: {f: 1800, az: -25.0, el: 8.0, dist: 3000, target: [0, 300, 300]}
+    obs:
+      - {line: side_L_back_vert, uv: [247.0, 310]}
+      - {line: side_L_back_vert, uv: [247.5, 350]}
+      - {line: ff_left, uv: [304.5, 330]}
+      - {line: ff_left, uv: [304.5, 380]}
+      - {line: bz_left, uv: [379.5, 310]}
+      - {line: bz_left, uv: [379.5, 350]}
+      - {line: bz_right, uv: [517.5, 310]}
+      - {line: bz_right, uv: [517.5, 350]}
+      - {line: bz_top, uv: [440, 294.5], sigma: 2.0}
+      - {line: bz_bottom, uv: [440, 370.5], sigma: 2.0}
+      - {line: scr_left, uv: [406.5, 310]}
+      - {line: scr_left, uv: [408.5, 330]}
+      - {line: scr_right, uv: [483.5, 310]}
+      - {line: scr_right, uv: [485.5, 330]}
+      - {line: scr_top, uv: [440, 303.5]}
+      - {line: scr_bottom, uv: [440, 346.5]}
+      - {line: ff_bottom, uv: [330, 404.5]}
+      - {line: ff_bottom, uv: [420, 399.5]}
+      - {line: ff_bottom, uv: [500, 396.5]}
+      - {line: plinth_bottom, uv: [330, 427.5], sigma: 2.0}
+      - {line: plinth_bottom, uv: [420, 423.5], sigma: 2.0}
+      - {line: plinth_bottom, uv: [500, 419.5], sigma: 2.0}
+      - {line: back_top, uv: [420, 261.5], sigma: 2.0}
+      - {line: back_top, uv: [500, 259.5], sigma: 2.0}
+      - {limb: column, side: L, frac: 0.5, uv: [275.5, 200], sigma: 2.0}
+      - {limb: column, side: R, frac: 0.5, uv: [303.5, 200], sigma: 2.0}
+  V8:
+    source: "S6 youtu.be/voRa1muFE5o at 1:50.5 (NETZSCH animation: Select with SiC furnace and the H2Secure box, 3/4 view from the front left and above), 1920 x 1080 px"
+    size: [1920, 1080]
+    init: {f: 3000, az: -30.0, el: 12.0, dist: 3500, target: [0, 300, 300]}
+    obs:
+      - {line: side_L_back_vert, uv: [843.5, 700]}
+      - {line: side_L_back_vert, uv: [843.5, 750]}
+      - {line: ff_left, uv: [938.5, 760]}
+      - {line: ff_left, uv: [938.5, 840]}
+      - {line: ff_right, uv: [1337.5, 760]}
+      - {line: ff_right, uv: [1337.5, 840]}
+      - {line: bz_left, uv: [1043.5, 730]}
+      - {line: bz_left, uv: [1043.5, 800]}
+      - {line: bz_right, uv: [1237.5, 730]}
+      - {line: bz_right, uv: [1237.5, 800]}
+      - {line: scr_left, uv: [1083.5, 760], sigma: 2.0}
+      - {line: scr_left, uv: [1087.5, 800], sigma: 2.0}
+      - {line: scr_right, uv: [1191.5, 760], sigma: 2.0}
+      - {line: scr_top, uv: [1100, 737.5]}
+      - {line: scr_bottom, uv: [1100, 799.5]}
+      - {line: bz_top, uv: [1100, 720.5], sigma: 2.0}
+      - {line: bz_top, uv: [1200, 719.5], sigma: 2.0}
+      - {line: ff_bottom, uv: [1000, 878.5]}
+      - {line: ff_bottom, uv: [1100, 874.5]}
+      - {line: ff_bottom, uv: [1250, 867.5]}
+      - {line: ff_bottom, uv: [1330, 863.5]}
+      - {line: back_top, uv: [900, 684.5]}
+      - {line: back_top, uv: [1100, 677.5]}
+      - {line: back_top, uv: [1200, 674.5]}
+      - {line: top_right_edge, uv: [1250, 689.5]}
+      - {line: top_right_edge, uv: [1280, 700.5]}
+      - {line: top_right_edge, uv: [1320, 714.5]}
+      - {limb: f1_band, side: L, frac: 0.37, uv: [979.5, 600]}
+      - {limb: f1_band, side: R, frac: 0.37, uv: [1077.5, 600]}
+      - {limb: f1_ring_bot, side: L, frac: 0.83, uv: [966.5, 640], sigma: 3.0}
+      - {limb: f1_ring_bot, side: R, frac: 0.83, uv: [1081.5, 640]}
+      - {id: f1_front_b2, use: v, uv: [1030, 550.5]}
+      - {id: f1_cap_bottom_front, use: v, uv: [1030, 499.5], sigma: 2.5}
+      - {id: f1_cap_top_back, use: v, uv: [1030, 455.5], sigma: 3.0}
+      - {id: f1_front_b1, use: v, uv: [1030, 629.5]}
+      - {id: f1_front_bot, use: v, uv: [1060, 692.5], sigma: 4.0}
+      - {line: tw_FL_vert, uv: [932.5, 520], sigma: 2.0}
+      - {line: tw_FL_vert, uv: [932.5, 600], sigma: 2.0}
+      - {id: tw_top_FL, uv: [935, 455.5], sigma: 4.0}
+      - {id: foot_front_L, uv: [955, 924], sigma: 4.0}
+      - {id: foot_front_R, uv: [1298, 906], sigma: 4.0}

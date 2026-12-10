@@ -1,0 +1,540 @@
+{
+ "views": [
+  "V1",
+  "V2",
+  "V7",
+  "V8"
+ ],
+ "cost": 26.914054167257433,
+ "dof": 138,
+ "residual_sd_norm": 0.625,
+ "params": {
+  "W": {
+   "value": 597.97,
+   "sd": 4.8,
+   "start": 600.0,
+   "prior_sd": 5.0,
+   "constrained": false
+  },
+  "D": {
+   "value": 601.88,
+   "sd": 4.88,
+   "start": 600.0,
+   "prior_sd": 5.0,
+   "constrained": false
+  },
+  "h_foot": {
+   "value": 27.92,
+   "sd": 3.89,
+   "start": 27.0,
+   "prior_sd": 30.0,
+   "constrained": true
+  },
+  "z_plinth_top": {
+   "value": 76.88,
+   "sd": 3.24,
+   "start": 76.0,
+   "prior_sd": 30.0,
+   "constrained": true
+  },
+  "Hb": {
+   "value": 285.67,
+   "sd": 3.97,
+   "start": 284.0,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "deck_drop_back": {
+   "value": 1.75,
+   "sd": 9.79,
+   "start": -0.7,
+   "prior_sd": 30.0,
+   "constrained": true
+  },
+  "plinth_inset": {
+   "value": 3.95,
+   "sd": 9.91,
+   "start": 4.0,
+   "prior_sd": 10.0,
+   "constrained": false
+  },
+  "bar_h": {
+   "value": 8.46,
+   "sd": 0.66,
+   "start": 8.4,
+   "prior_sd": 10.0,
+   "constrained": true
+  },
+  "foot_dx": {
+   "value": 36.92,
+   "sd": 1.99,
+   "start": 37.2,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "foot_dy": {
+   "value": 51.44,
+   "sd": 12.97,
+   "start": 49.3,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "bz_w_top": {
+   "value": 291.3,
+   "sd": 2.77,
+   "start": 290.8,
+   "prior_sd": 60.0,
+   "constrained": true
+  },
+  "bz_w_bot": {
+   "value": 291.39,
+   "sd": 2.77,
+   "start": 290.9,
+   "prior_sd": 60.0,
+   "constrained": true
+  },
+  "bz_z_top": {
+   "value": 296.06,
+   "sd": 4.18,
+   "start": 294.5,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "bz_z_bot": {
+   "value": 136.43,
+   "sd": 3.6,
+   "start": 135.3,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "bz_prot": {
+   "value": 4.75,
+   "sd": 1.8,
+   "start": 5.3,
+   "prior_sd": 30.0,
+   "constrained": true
+  },
+  "scr_w": {
+   "value": 159.14,
+   "sd": 1.66,
+   "start": 158.8,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "scr_h": {
+   "value": 87.52,
+   "sd": 1.08,
+   "start": 87.1,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "scr_z_top": {
+   "value": 268.51,
+   "sd": 3.86,
+   "start": 267.0,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "scr_tilt": {
+   "value": 16.26,
+   "sd": 2.39,
+   "start": 16.2,
+   "prior_sd": 20.0,
+   "constrained": true
+  },
+  "scr_recess": {
+   "value": 6.42,
+   "sd": 1.8,
+   "start": 6.2,
+   "prior_sd": 15.0,
+   "constrained": true
+  },
+  "xs": {
+   "value": -96.27,
+   "sd": 1.27,
+   "start": -96.0,
+   "prior_sd": 80.0,
+   "constrained": true
+  },
+  "ys": {
+   "value": 251.5,
+   "sd": 5.39,
+   "start": 248.5,
+   "prior_sd": 80.0,
+   "constrained": true
+  },
+  "mh_d": {
+   "value": 143.44,
+   "sd": 6.05,
+   "start": 142.8,
+   "prior_sd": 50.0,
+   "constrained": true
+  },
+  "f_d_ring": {
+   "value": 158.75,
+   "sd": 2.12,
+   "start": 158.5,
+   "prior_sd": 50.0,
+   "constrained": true
+  },
+  "f_d_band": {
+   "value": 147.62,
+   "sd": 2.4,
+   "start": 147.3,
+   "prior_sd": 50.0,
+   "constrained": true
+  },
+  "f_z_bot": {
+   "value": 332.2,
+   "sd": 4.56,
+   "start": 330.3,
+   "prior_sd": 60.0,
+   "constrained": true
+  },
+  "f_h_ring_bot": {
+   "value": 79.13,
+   "sd": 2.84,
+   "start": 80.1,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "f_h_band": {
+   "value": 118.62,
+   "sd": 1.92,
+   "start": 118.3,
+   "prior_sd": 60.0,
+   "constrained": true
+  },
+  "f_h_ring_top": {
+   "value": 71.12,
+   "sd": 2.13,
+   "start": 71.0,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "sic_cap_d": {
+   "value": 111.1,
+   "sd": 2.21,
+   "start": 110.8,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "sic_cap_h": {
+   "value": 73.96,
+   "sd": 3.31,
+   "start": 74.3,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "sic_cap_dx": {
+   "value": 9.58,
+   "sd": 1.27,
+   "start": 9.5,
+   "prior_sd": 20.0,
+   "constrained": true
+  },
+  "f2_dx": {
+   "value": 176.84,
+   "sd": 16.89,
+   "start": 177.0,
+   "prior_sd": 60.0,
+   "constrained": true
+  },
+  "f2_dy": {
+   "value": 133.17,
+   "sd": 7.83,
+   "start": 130.7,
+   "prior_sd": 80.0,
+   "constrained": true
+  },
+  "f2_d_ring": {
+   "value": 156.38,
+   "sd": 33.91,
+   "start": 160.0,
+   "prior_sd": 50.0,
+   "constrained": false
+  },
+  "f2_d_band": {
+   "value": 157.42,
+   "sd": 33.92,
+   "start": 154.0,
+   "prior_sd": 50.0,
+   "constrained": false
+  },
+  "f2_z_bot": {
+   "value": 337.19,
+   "sd": 6.3,
+   "start": 337.1,
+   "prior_sd": 60.0,
+   "constrained": true
+  },
+  "f2_h_ring_bot": {
+   "value": 61.21,
+   "sd": 3.48,
+   "start": 61.0,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "f2_h_band": {
+   "value": 105.08,
+   "sd": 3.56,
+   "start": 104.8,
+   "prior_sd": 60.0,
+   "constrained": true
+  },
+  "f2_h_ring_top": {
+   "value": 62.82,
+   "sd": 4.37,
+   "start": 63.2,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "col_dx": {
+   "value": -146.0,
+   "sd": 20.77,
+   "start": -137.2,
+   "prior_sd": 80.0,
+   "constrained": true
+  },
+  "col_dy": {
+   "value": 152.94,
+   "sd": 96.44,
+   "start": 150.0,
+   "prior_sd": 100.0,
+   "constrained": false
+  },
+  "col_d": {
+   "value": 59.85,
+   "sd": 6.1,
+   "start": 60.5,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "tw_dx": {
+   "value": -69.21,
+   "sd": 35.9,
+   "start": -73.7,
+   "prior_sd": 80.0,
+   "constrained": true
+  },
+  "tw_dy": {
+   "value": 148.15,
+   "sd": 96.03,
+   "start": 150.0,
+   "prior_sd": 100.0,
+   "constrained": false
+  },
+  "tw_w": {
+   "value": 108.74,
+   "sd": 56.53,
+   "start": 110.0,
+   "prior_sd": 60.0,
+   "constrained": false
+  },
+  "tw_d": {
+   "value": 120.33,
+   "sd": 59.78,
+   "start": 120.0,
+   "prior_sd": 60.0,
+   "constrained": false
+  },
+  "tw_h_above_deck": {
+   "value": 376.02,
+   "sd": 10.23,
+   "start": 377.6,
+   "prior_sd": 120.0,
+   "constrained": true
+  },
+  "gd_d": {
+   "value": 173.79,
+   "sd": 4.5,
+   "start": 173.4,
+   "prior_sd": 60.0,
+   "constrained": true
+  },
+  "gd_z": {
+   "value": 382.01,
+   "sd": 59.99,
+   "start": 382.0,
+   "prior_sd": 60.0,
+   "constrained": false
+  },
+  "kf_y": {
+   "value": 327.44,
+   "sd": 14.65,
+   "start": 313.9,
+   "prior_sd": 60.0,
+   "constrained": true
+  },
+  "kf_z": {
+   "value": 257.11,
+   "sd": 5.29,
+   "start": 256.6,
+   "prior_sd": 60.0,
+   "constrained": true
+  },
+  "kf_d": {
+   "value": 55.0,
+   "sd": 30.0,
+   "start": 55.0,
+   "prior_sd": 30.0,
+   "constrained": false
+  },
+  "seam_z0": {
+   "value": 233.36,
+   "sd": 3.84,
+   "start": 231.9,
+   "prior_sd": 40.0,
+   "constrained": true
+  },
+  "seam_z1": {
+   "value": 181.48,
+   "sd": 3.63,
+   "start": 180.2,
+   "prior_sd": 40.0,
+   "constrained": true
+  }
+ },
+ "cameras": {
+  "V1": {
+   "n_obs": 57,
+   "rms_px": 0.94,
+   "max_px": 4.03,
+   "f_px": 2865.1,
+   "fov_h_deg": 20.92,
+   "cx": 529.0,
+   "cy": 507.5,
+   "k1": 0.0,
+   "azimuth_deg": 0.29,
+   "elevation_deg": 6.84,
+   "camera_center_mm": [
+    27.2,
+    -2466.8,
+    572.9
+   ],
+   "worst": [
+    [
+     4.03,
+     "f1_cap_top_back"
+    ],
+    [
+     3.66,
+     "f1_front_bot"
+    ],
+    [
+     1.75,
+     "scr_left"
+    ],
+    [
+     1.61,
+     "bz_left"
+    ]
+   ]
+  },
+  "V2": {
+   "n_obs": 26,
+   "rms_px": 0.5,
+   "max_px": 1.73,
+   "f_px": 2863.8,
+   "fov_h_deg": 15.02,
+   "cx": 377.5,
+   "cy": 267.5,
+   "k1": 0.0,
+   "azimuth_deg": -13.61,
+   "elevation_deg": 7.09,
+   "camera_center_mm": [
+    -1494.7,
+    -5564.5,
+    1063.8
+   ],
+   "worst": [
+    [
+     1.73,
+     "bz_top"
+    ],
+    [
+     0.91,
+     "scr_left"
+    ],
+    [
+     0.9,
+     "scr_right"
+    ],
+    [
+     0.59,
+     "scr_top"
+    ]
+   ]
+  },
+  "V7": {
+   "n_obs": 33,
+   "rms_px": 1.16,
+   "max_px": 3.34,
+   "f_px": 3376.8,
+   "fov_h_deg": 31.74,
+   "cx": 960.0,
+   "cy": 540.0,
+   "k1": -0.4313,
+   "azimuth_deg": -30.28,
+   "elevation_deg": 10.26,
+   "camera_center_mm": [
+    -728.6,
+    -1019.4,
+    430.5
+   ],
+   "worst": [
+    [
+     3.34,
+     "ff_top"
+    ],
+    [
+     2.61,
+     "scr_left"
+    ],
+    [
+     2.18,
+     "ff_bar_bottom"
+    ],
+    [
+     1.96,
+     "scr_right"
+    ]
+   ]
+  },
+  "V8": {
+   "n_obs": 41,
+   "rms_px": 2.54,
+   "max_px": 9.22,
+   "f_px": 3468.0,
+   "fov_h_deg": 30.95,
+   "cx": 960.0,
+   "cy": 540.0,
+   "k1": 0.0,
+   "azimuth_deg": -14.72,
+   "elevation_deg": 4.57,
+   "camera_center_mm": [
+    -1501.0,
+    -4699.2,
+    949.9
+   ],
+   "worst": [
+    [
+     9.22,
+     "f1_cap_top_back"
+    ],
+    [
+     8.69,
+     "f1_front_bot"
+    ],
+    [
+     8.19,
+     "f1_ring_bot"
+    ],
+    [
+     2.78,
+     "foot_front_R"
+    ]
+   ]
+  }
+ }
+}
