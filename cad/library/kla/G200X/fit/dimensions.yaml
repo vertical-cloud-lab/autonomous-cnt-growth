@@ -45,11 +45,11 @@ lid_front_setback_fy: {value: 17.4, stat: 1.78, sys: 1.46, total: 2.31, pct: 0.2
 wall_split_top_above_floor: {value: 595.82, stat: 6.27, sys: 3.21, total: 7.04, pct: 1.18, pct_of: value, class: visible, target_pct: 2, meets: true, source: joint fit, total_with_scale: 8.55, pct_with_scale: 1.43,
   meets_with_scale: true}
 tile_border: {value: 24.96, stat: 0.37, sys: 1.39, total: 1.44, pct: 5.76, pct_of: value, class: visible, target_pct: 2, meets: false, source: joint fit, total_with_scale: 1.45, pct_with_scale: 5.83, meets_with_scale: false}
-window_width: {value: 338.51, stat: 4.91, sys: 10.96, total: 12.02, pct: 3.55, pct_of: value, class: visible, target_pct: 2, meets: false, source: 'joint fit (S2c, V1)', total_with_scale: 12.33, pct_with_scale: 3.64,
+window_width: {value: 338.51, stat: 4.91, sys: 4.69, total: 6.79, pct: 2.01, pct_of: value, class: visible, target_pct: 2, meets: false, source: 'joint fit (S2c, V1)', total_with_scale: 7.33, pct_with_scale: 2.16,
   meets_with_scale: false}
 window_height: {value: 109.74, stat: 5.62, sys: 3.07, total: 6.4, pct: 5.84, pct_of: value, class: visible, target_pct: 2, meets: false, source: 'joint fit (S2c, V1)', total_with_scale: 6.46, pct_with_scale: 5.89,
   meets_with_scale: false}
-window_center_x: {value: 3.84, stat: 2.46, sys: 12.21, total: 12.46, pct: 1.53, pct_of: envelope x, class: visible, target_pct: 2, meets: true, source: 'joint fit (S2c, V1)', total_with_scale: 12.46, pct_with_scale: 1.53,
+window_center_x: {value: 3.84, stat: 2.46, sys: 3.32, total: 4.13, pct: 0.51, pct_of: envelope x, class: visible, target_pct: 2, meets: true, source: 'joint fit (S2c, V1)', total_with_scale: 4.13, pct_with_scale: 0.51,
   meets_with_scale: true}
 isolator_width: {value: 456.61, stat: 3.73, sys: 0.36, total: 3.75, pct: 0.82, pct_of: value, class: visible, target_pct: 2, meets: true, source: 'joint fit (catalog BM-8: 457)', total_with_scale: 5.28,
   pct_with_scale: 1.16, meets_with_scale: true}

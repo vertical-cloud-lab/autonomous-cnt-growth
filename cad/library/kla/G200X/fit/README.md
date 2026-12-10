@@ -11,7 +11,7 @@ in `../part.yaml` into `/tmp` and keep every overlay there.
 | `fit_views.py` | joint least-squares fit of the model parameters and every view's camera (pinhole, optional principal point, k1, aspect, focal prior; clips share SfM intrinsics and relative poses) |
 | `fit_result.yaml` | the main fit: parameters `[value, sigma]`, per-view camera, reprojection rms and max, line rms |
 | `fit_result_free_aspect_S1.yaml` | the same with a free pixel aspect for S1 (1.0114 ± 0.0051), one of the systematic refits |
-| `jackknife.py`, `jackknife.yaml` | leave-one-view-out refits per parameter: sys = half the largest departure, total = sqrt(stat² + sys²) |
+| `jackknife.py`, `jackknife.yaml` | leave-one-view-out refits per parameter: sys = half the largest departure among the refits that determine it (sigma within 5 times the full fit's), total = sqrt(stat² + sys²) |
 | `dimensions.py`, `dimensions.yaml` | the fit table: every reported dimension (including derived ones) with stat, sys, total, % and its target, with and without the scale's own 0.81 % |
 | `sfm_clip.py` | structure from motion on a video clip's frames (pycolmap: SIFT, sequential matching, SIMPLE_RADIAL) |
 | `transfer_lines.py` | carries line annotations from one clip frame to the others by homography |

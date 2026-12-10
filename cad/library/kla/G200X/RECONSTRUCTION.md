@@ -37,8 +37,9 @@ the intrinsics and the per-view checks are in [`part.yaml`](part.yaml). The scri
      width checks the scale to 0.81 %. That uncertainty is common to every length, so the fit table gives
      each dimension with and without it.
 4. **Uncertainty.** The statistical part comes from the Jacobian. The systematic part is half the largest
-   change among leave-one-view-out refits and a free-aspect refit of S1 (`jackknife.py`). `dimensions.py`
-   carries both through to every reported dimension.
+   change among leave-one-view-out refits and a free-aspect refit of S1 (`jackknife.py`). A refit that
+   leaves a parameter out, or determines it more than 5 times worse than the full fit, does not count for
+   it. `dimensions.py` carries both through to every reported dimension.
 5. **Frame.** The gantry frame was back-projected from S1 through the five fitted cameras onto the
    isolator's top plane and the frame's front cylinder (`measure_frame.py`). This gives an arc front of
    radius 524 mm, a 600 mm base, and an arch 561 mm wide and 256 mm tall.
@@ -76,7 +77,8 @@ Against the targets (1 % envelope and mating, 2 % other visible features):
 - **Not within target:**
   - Depth: 871 ± 22 mm, 2.5 %.
   - Lid top depth, rear-edge height and bottom edge: 3 to 4 %.
-  - Window: 4 to 6 %.
+  - Window: width 338.5 ± 6.8 mm (2.01 %, on the line; KLA's closed render and the video disagree on its
+    right edge by 25 mm), height 5.8 %.
   - Tile border: ± 1.4 mm.
   - Isolator height: 105.4 ± 2.1, 2.01 %, on the line.
 - **With the scale's 0.81 % added**, the loading opening still meets 1 % (± 6.1 mm, 0.90 %), as do the

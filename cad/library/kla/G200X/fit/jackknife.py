@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Leave-one-view-out refits of the joint fit (results in jackknife.yaml), plus a refit with a free pixel aspect
 ratio for S1 (saved as fit_result_free_aspect_S1.yaml). Each refit starts from fit_result.yaml and frees the same
-parameters, less those that only the dropped view determines (recorded as None).
+parameters, less those that only the dropped view determines. A refit does not determine a parameter (None) when it
+leaves it out or when its own sigma for it exceeds POOR times the full fit's (the remaining views barely see it).
 
     python jackknife.py [OUT.yaml] [--save DIR]     # --save: also write each refit's full result to DIR/<name>.yaml
 
@@ -30,6 +31,7 @@ ONLY = {"S1": {"hdy", "hdz", "wsz", "wy0", "wy1", "sv", "t_wall", "w_in", "iso_w
         "S2c": {"latch_x", "latch_z"}}
 # reported in jackknife.yaml (wy0, wy1 and sv, the wall's front edge, are too weakly determined to report)
 SKIP = {"wy0", "wy1", "sv"}
+POOR = 5.0
 
 
 def refit(ann, params, out=None):
@@ -68,14 +70,16 @@ def main():
     print("free_aspect_S1", runs["free_aspect_S1"][0]["chi2_reduced"], "asp", asp, flush=True)
     out = {"note": f"Leave-one-view-out refits of fit_result.yaml (jackknife.py; no_V1 drops all five V1 frames), plus a refit "
                    f"with a free pixel aspect ratio for S1 (asp {asp[0]} +- {asp[1]}). None: the remaining views do not "
-                   f"determine the parameter. sys is half the largest departure from the full fit among the other "
-                   f"refits; total = sqrt(stat^2 + sys^2).",
+                   f"determine the parameter (left out of the refit, or its sigma there over {POOR:g} times the full "
+                   f"fit's). sys is half the largest departure from the full fit among the other refits; "
+                   f"total = sqrt(stat^2 + sys^2).",
            "params": {}}
     for k in params:
         if k in SKIP:
             continue
         v0, s0 = fit["params"][k]
-        ref = {n: (round(float(r["params"][k][0]), 2) if k in keep else None) for n, (r, keep) in runs.items()}
+        ref = {n: (round(float(r["params"][k][0]), 2) if k in keep and r["params"][k][1] <= POOR * s0 else None)
+               for n, (r, keep) in runs.items()}
         deps = [abs(v - v0) for v in ref.values() if v is not None]
         sys_ = 0.5 * max(deps) if deps else 0.0
         out["params"][k] = {"fit": [v0, s0], "refits": ref, "sys": round(sys_, 2), "total": round(math.hypot(s0, sys_), 2)}

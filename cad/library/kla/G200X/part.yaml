@@ -169,9 +169,9 @@ key_dimensions:
     confidence: high}
   wall_split_top_above_floor: {value: 595.82, uncertainty: 7.04, pct: 1.18, target_pct: 2, class: visible, uncertainty_with_scale: 8.55, pct_with_scale: 1.43, source: joint fit, confidence: medium}
   tile_border: {value: 24.96, uncertainty: 1.44, pct: 5.76, target_pct: 2, class: visible, uncertainty_with_scale: 1.45, pct_with_scale: 5.83, source: joint fit, confidence: low}
-  window_width: {value: 338.51, uncertainty: 12.02, pct: 3.55, target_pct: 2, class: visible, uncertainty_with_scale: 12.33, pct_with_scale: 3.64, source: 'joint fit (S2c, V1)', confidence: low}
+  window_width: {value: 338.51, uncertainty: 6.79, pct: 2.01, target_pct: 2, class: visible, uncertainty_with_scale: 7.33, pct_with_scale: 2.16, source: 'joint fit (S2c, V1)', confidence: low}
   window_height: {value: 109.74, uncertainty: 6.4, pct: 5.84, target_pct: 2, class: visible, uncertainty_with_scale: 6.46, pct_with_scale: 5.89, source: 'joint fit (S2c, V1)', confidence: low}
-  window_center_x: {value: 3.84, uncertainty: 12.46, pct: 1.53, target_pct: 2, class: visible, uncertainty_with_scale: 12.46, pct_with_scale: 1.53, source: 'joint fit (S2c, V1)', confidence: medium}
+  window_center_x: {value: 3.84, uncertainty: 4.13, pct: 0.51, target_pct: 2, class: visible, uncertainty_with_scale: 4.13, pct_with_scale: 0.51, source: 'joint fit (S2c, V1)', confidence: high}
   isolator_width: {value: 456.61, uncertainty: 3.75, pct: 0.82, target_pct: 2, class: visible, uncertainty_with_scale: 5.28, pct_with_scale: 1.16, source: 'joint fit (catalog BM-8: 457)', confidence: high}
   isolator_height: {value: 105.41, uncertainty: 2.12, pct: 2.01, target_pct: 2, class: visible, uncertainty_with_scale: 2.29, pct_with_scale: 2.17, source: 'joint fit (catalog BM-8: 117; the 6 % of the old
       model)', confidence: low, note: 'the old model''s 6 % (catalog 117 mm); now 2.0 %, on the target line'}
@@ -399,7 +399,7 @@ fidelity:
     lid_open_angle_S1_deg, lid_lip_height, lid_slant_length, lid_front_setback_fy, wall_split_top_above_floor, window_center_x, isolator_width,
     door_latch_x, door_latch_z, frame_base_width, frame_front_arc_radius, frame_arch_width, frame_arch_height_above_platform. Not within
     target: depth_D (2.52 % vs 1 %); lid_top_depth (3.63 % vs 2 %); lid_rear_edge_height (4.36 % vs 2 %); lid_side_bottom_edge (3.23
-    % vs 2 %); tile_border (5.76 % vs 2 %); window_width (3.55 % vs 2 %); window_height (5.84 % vs 2 %); isolator_height (2.01 % vs
+    % vs 2 %); tile_border (5.76 % vs 2 %); window_width (2.01 % vs 2 %); window_height (5.84 % vs 2 %); isolator_height (2.01 % vs
     2 %). With W''s own 0.81 % scale added, these also go over: top_z (1.28 %), height_closed (1.27 %), lid_peak_at_fitted_angle (1.04
     %), hinge_axis_y (1.02 %), hinge_axis_z (1.03 %), wall_thickness (2.08 %). The two items the task named are fixed: the open lid
     (4 % before) now fits S1 at 80.38 +- 0.3 deg with IoU 0.992 above the hinge, and the isolator height (6 % before) is 105.41 +- 2.12
