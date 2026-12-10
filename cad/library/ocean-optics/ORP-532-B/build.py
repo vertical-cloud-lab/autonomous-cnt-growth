@@ -62,7 +62,7 @@ P = {
     "shaft_len": (50.801, 0.0, "CD", "2.000 in."),
     "shaft_chamfer": (0.38, 0.02, "CDm", "both ends"),
     "shaft_window_d": (6.2, 0.3, "FIT", "clear bore at the tip: dark ring at r 3.05 on the tip plane, P1 (outer edge lands on the drawn chamfer)"),
-    "shaft_window_recess": (0.6, 0.4, "EST", "window set back from the tip face; not resolved in P1"),
+    "shaft_window_recess": (0.5, 0.25, "FIT", "window set back from the tip face: in P1 the bore's far wall shows as a dark band 8.45 px wide along the projected axis (17.7 px per mm of depth), 0.48 mm (recon/window_recess.py). The near side has a dark band at the bore's mouth too, so part of the far band may be an edge break: +-0.25. Was 0.6 +- 0.4, estimated"),
     "wd_standard": (7.0, 0.5, "PS", "working distance of the standard lens, from the tip"),
     # FC receptacles (two, stainless)
     "fc_x": ((-5.50, 5.50), 0.02, "CDm", "receptacle centers from the body's width center (EXCITATION on the chamfered side)"),

@@ -307,11 +307,13 @@ reconstruction:
   confidence: medium-high (fitted in calibrated photos)
   note: 'clear bore at the tip: dark ring at r 3.05 on the tip plane, P1 (outer edge lands on the drawn chamfer)'
 - parameter: shaft_window_recess
-  value_mm: 0.6
-  plus_minus_mm: 0.4
-  source: agent estimate
-  confidence: low (estimated, not measured)
-  note: window set back from the tip face; not resolved in P1
+  value_mm: 0.5
+  plus_minus_mm: 0.25
+  source: P1, recon/window_recess.py
+  confidence: medium-high (fitted in calibrated photos)
+  note: 'window set back from the tip face: in P1 the bore''s far wall shows as a dark band 8.45 px wide along the projected
+    axis (17.7 px per mm of depth), 0.48 mm (recon/window_recess.py). The near side has a dark band at the bore''s mouth too,
+    so part of the far band may be an edge break: +-0.25. Was 0.6 +- 0.4, estimated'
 - parameter: wd_standard
   value_mm: 7.0
   plus_minus_mm: 0.5
@@ -830,6 +832,16 @@ fitted:
     mm along it; edges at the 50 % crossings; corrected for the cable''s tilt; scaled by the model cylinder''s projected width
     at the same z. The summed outer outlines (4.00, the earlier value) cancel only a sideways drift common to both cables;
     near the boots the excitation cable sits 0.6 mm and the collection cable 0.3 mm inward, which both methods show'
+- dimension: shaft window recess (window's front face behind the tip face)
+  published: null
+  drawn: null
+  photo_fits:
+    P1: 'far wall of the bore 8.45 px wide along the projected axis at 17.69 px/mm: 0.478'
+  model: 0.5
+  uncertainty: '+-0.25 (part of the band may be an edge break at the bore''s mouth: the near side, where no wall shows, has
+    a dark band too)'
+  basis: 'recon/window_recess.py: gray level along the projected shaft axis through the bore center; the band between the
+    tip face''s bore edge (photo 21.4 px, model 20.4) and the window'
 - dimension: armor pitch
   published: null
   drawn: null
@@ -1353,7 +1365,6 @@ still_guessed:
   a helix of unknown hand: in P1 the outline notches are under 0.3 px, too shallow to show a helix''s half-pitch offset between
   the two outlines (recon/armor_check.py). The pitch (2.45) is fitted'
 - whether the plain ring behind the knurl (2.1 long; P1 2.05 and 2.2, P5 1.2) belongs to the nut or to the connector body
-- shaft window recess (0.6)
 - 'which connector set a new unit ships with: the product photographs show round sleeves with a hole and a 2.45 mm armor pitch
   (modeled); the unit in Ocean''s 2026 video has hexagonal sleeves and a finer armor (2.0 mm in V2)'
 - 'ORP-LWD-47 lens recess (3.0 +- 2): P3 resolves the bore wall but not its bottom edge'

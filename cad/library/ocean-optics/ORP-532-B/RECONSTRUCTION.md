@@ -79,7 +79,10 @@ details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch, an 18 mm nu
      reads 56.10), while P1, with f free, keeps 7 %.
    - Back-projection onto the top face for the engraving (P1, top-hat filtered, mapped at 0.1 mm) and the
      kit label (V2).
-   - A radial intensity profile on the shaft's tip plane for the window.
+   - A radial intensity profile on the shaft's tip plane for the window. Its recess comes from the bore's
+     far wall, which P1 sees as a dark band between the tip face and the window: 8.45 px along the
+     projected axis, at 17.7 px per mm of depth, so 0.48 mm
+     ([`recon/window_recess.py`](recon/window_recess.py)).
 5. **Cross-checks.** VGGT-1B on five frames per video estimates the video focal lengths. P4 tests the
    principal-point assumption (P4 is the P3 photograph, scaled 1.122 and cropped differently;
    SIFT + RANSAC). Limb-to-limb readings of drawn diameters in the calibrated photos test
@@ -154,6 +157,7 @@ Values are in mm. "Drawn" means Ocean's drawing; the model keeps every printed d
 | kit label (video unit) | none | V2: X −13.9 to 4.9, Z −57.2 to −14.0 | 43.2 x 18.8 | 0.3 | It ends where the chamfer starts and covers the engraving and both screws. |
 | engraving | none | P1 map (part.yaml `fitted`) | `MARK_POS` | 0.3 | Fonts and the logo are stand-ins at the measured size and place. |
 | shaft window diameter | none | P1: dark ring at r 3.05 on the tip plane | 6.2 | 0.3 | The ring's outer edge lands on the drawn chamfer. |
+| shaft window recess | none | P1: the bore's far wall, 8.45 px at 17.7 px/mm: 0.48 | 0.5 | 0.25 | Was 0.6 ± 0.4 (estimated). The near side also has a dark band at the bore's mouth, so part of the far band may be an edge break. |
 
 **Two connector sets.** The unit in Ocean's 2026 video (V2, SN ORP-000145) carries different fiber
 connectors from the unit in the product photographs. Its sleeves are hexagonal: flat facets and lengthwise
@@ -183,7 +187,7 @@ target.
   stainless-steel BX jacket, which P1 reads as 4.87 ± 0.15 between each cable's own outlines.
 - The nut's layout: front band 4.4, knurl 9.5 with 30 flutes, then a 2.1 mm plain ring (16.0 in all). The
   armor pitch is 2.45, with two crests per pitch, and each sleeve has a hole 14.9 mm behind the step.
-- Engraving layout; the kit label's place and size; the window bore.
+- Engraving layout; the kit label's place and size; the window bore and its recess (0.5 ± 0.25).
 - The bottom cover's two screws, from the drawing's view from below.
 - The video focal length (VGGT and the silhouette agree).
 
@@ -194,7 +198,6 @@ target.
 - The armor's ridges, drawn as rings (a main groove and an interlock lip). BX armor is a helically wound
   strip, so the real ridges form a helix, of unknown hand: P1's outline notches (under 0.3 px) are too
   shallow to show a helix's half-pitch offset between the two outlines.
-- Shaft window recess (0.6).
 - LWD-47 lens recess (3.0 ± 2). P3 shows the bore wall, but its bottom edge doesn't resolve: picks
   scatter from 1 to 12 mm.
 - Fonts and the logo.
@@ -288,6 +291,7 @@ from `build.DATUMS`:
 | `recon/plug_profile.json` | Plug radius profiles and step fits |
 | `recon/plug_detail.py`, `.json` | Knurl, band, armor pitch, sleeve holes, per-plug steps; the same-photograph tests |
 | `recon/armor_check.py`, `.json` | Each cable's diameter between its own outlines, with the closed loop; the helix test |
+| `recon/window_recess.py`, `.json` | The shaft window's recess, from the bore's far wall in P1 |
 | `recon/side_residuals.json` | Width and length test |
 | `recon/closed_loop_width.py`, `.json` | The width and length tests' sensitivity, from bodies of known size |
 | `recon/plug_f_sensitivity.py`, `.json` | Plug diameters with P1's camera at f x 0.95, 1.00, 1.05 |

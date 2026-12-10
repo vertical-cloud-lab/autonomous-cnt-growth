@@ -24,7 +24,8 @@ SRC = {"CD": "CD_ORP-XXX / CD_ORP-LWD-47", "CDm": "CD_ORP-XXX / CD_ORP-LWD-47 ve
        "STD": "IEC-61754-13", "PS": "product-sheet, series-page, lens-barrel-page",
        "FIT": "photo fits (recon/fit_views.py, plug_profile.py, plug_detail.py, side_residuals.py)", "EST": "agent estimate"}
 SRC_PARAM = {"wd_lwd": "lens-barrel-page, brochure, applications-brochure", "wd_standard": "product-sheet",
-             "cable_d": "fiber-technical-page (jacket table); P1 check, recon/armor_check.py"}
+             "cable_d": "fiber-technical-page (jacket table); P1 check, recon/armor_check.py",
+             "shaft_window_recess": "P1, recon/window_recess.py"}
 
 
 def r(x, n=3):
@@ -43,6 +44,7 @@ def main():
     p5 = json.load(open(HERE / "p5_side_check.json"))
     dbv = json.load(open(HERE / "drawing_bottom_view.json"))
     ac = json.load(open(HERE / "armor_check.json"))
+    wr = json.load(open(HERE / "window_recess.json"))
     yt = json.load(open(HERE / "youtube.json")) if (HERE / "youtube.json").exists() else {}
 
     sources = []
@@ -127,6 +129,10 @@ def main():
                         "superseded: summed outer outlines (plug_profile.py)": {v: f"{pv[v]['value']['armor_d']} +- {pv[v]['sigma']['armor_d']}" for v in ("P1", "P2")}},
          "model": b.v("cable_d"), "uncertainty": "+-0.15 (3 %): P1 4.87 after the closed-loop correction; P1's focal length adds +-2.5 %",
          "basis": "recon/armor_check.py: gray level across each cable where it has white background on both sides, averaged over +-0.6 mm along it; edges at the 50 % crossings; corrected for the cable's tilt; scaled by the model cylinder's projected width at the same z. The summed outer outlines (4.00, the earlier value) cancel only a sideways drift common to both cables; near the boots the excitation cable sits 0.6 mm and the collection cable 0.3 mm inward, which both methods show"},
+        {"dimension": "shaft window recess (window's front face behind the tip face)", "published": None, "drawn": None,
+         "photo_fits": {"P1": f"far wall of the bore {wr['far_wall_width_px']} px wide along the projected axis at {wr['px_per_mm_of_depth']} px/mm: {wr['recess_mm']}"},
+         "model": b.v("shaft_window_recess"), "uncertainty": "+-0.25 (part of the band may be an edge break at the bore's mouth: the near side, where no wall shows, has a dark band too)",
+         "basis": "recon/window_recess.py: gray level along the projected shaft axis through the bore center; the band between the tip face's bore edge (photo 21.4 px, model 20.4) and the window"},
         {"dimension": "armor pitch", "published": None, "drawn": None,
          "photo_fits": {f"P1 {k}": f"{x['armor']['median_full_period']} (half period dominant in theta bands {x['armor']['half_period_bands']})" for k, x in detail["per_plug"].items()},
          "model": b.v("armor_pitch"), "uncertainty": "+-0.2", "basis": "periodogram in z of the unwrapped armor, 10 deg theta bands, 10 mm from 1.4 mm behind the armor start (z " + str(detail["per_plug"]["collection"]["armor"]["window_z"]) + "); two crests per period, as in interlocked armor; on the model's own render the method returns " + str(detail.get("closed_loop_on_render", {}).get("collection", {}).get("armor_median_full_period")) + " for " + str(b.v("armor_pitch"))},
@@ -230,7 +236,7 @@ def main():
                     "published dimensions exact": "yes: 23.238, 14.738, 9.525, 50.801, 66.530, 117.331, 25.400, 28.575, 98.370, 11.113"},
         "still_guessed": ["plug nut's plain front band diameter (9.3): its limb is hidden by the body or the other plug in every view; dia >= 9.0 forced by the M8 thread (its length, 4.4, is fitted)",
                           "armor ridges drawn as rings (main groove and interlock lip); BX armor is a helically wound strip, so the real ridges are a helix of unknown hand: in P1 the outline notches are under 0.3 px, too shallow to show a helix's half-pitch offset between the two outlines (recon/armor_check.py). The pitch (2.45) is fitted",
-                          "whether the plain ring behind the knurl (2.1 long; P1 2.05 and 2.2, P5 1.2) belongs to the nut or to the connector body", "shaft window recess (0.6)",
+                          "whether the plain ring behind the knurl (2.1 long; P1 2.05 and 2.2, P5 1.2) belongs to the nut or to the connector body",
                           "which connector set a new unit ships with: the product photographs show round sleeves with a hole and a 2.45 mm armor pitch (modeled); the unit in Ocean's 2026 video has hexagonal sleeves and a finer armor (2.0 mm in V2)",
                           "ORP-LWD-47 lens recess (3.0 +- 2): P3 resolves the bore wall but not its bottom edge",
                           "fonts and the logo (stand-ins at the measured positions and sizes)",
