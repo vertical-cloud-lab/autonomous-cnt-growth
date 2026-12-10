@@ -28,7 +28,7 @@ VIEWS = {  # direction from the part's center to the camera (part frame), up = +
     "back-left": (-0.7, 1.0, 0.5), "top": (0.0, -0.25, 1.0), "front": (0.0, -1.0, 0.0),
     "outlet-end": (1.0, -0.15, 0.2), "inlet-end": (-1.0, -0.15, 0.2), "bottom": (0.2, -0.4, -1.0),
     "front-ortho": (0.0, -1.0, 0.0), "top-ortho": (0.0, -0.001, 1.0), "outlet-ortho": (1.0, 0.0, 0.0), "bottom-ortho": (0.0, 0.001, -1.0)}
-METAL = ("SS", "DB-9")
+METAL = ("stainless", "DB-9")   # part names in _mc.parts() that get metallic shading
 
 
 def meshes(tol: float = 0.01) -> list[tuple[str, pv.PolyData, str]]:
