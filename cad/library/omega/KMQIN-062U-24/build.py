@@ -4,10 +4,11 @@
 Reconstructed 2026-12-10 (see RECONSTRUCTION.md and part.yaml for every number's source and confidence):
 - sheath: diameter and length from the product page (exact); closed, rounded tip (shape visible in
   photos, radius assumed); bends follow the caller's route with fillets of at least BEND_R.
-- molded plug, current design (yellow, glass-filled nylon): cross-section, pin set, through-hole and rib
-  height from Omega's dimensioned molded-connector drawing (HGJMQIN sheet) and the SMPW drawing; body
-  length, boss, rib band and edge radius fitted to silhouettes of three-quarter product photos
-  (soft-silhouette fit, IoU 0.96); molded marks and recesses are visible-only details.
+- molded plug, current design (yellow, glass-filled nylon): cross-section, over-rib size, pin set and
+  through-hole from Omega's dimensioned molded-connector drawing (HGJMQIN sheet) and the SMPW drawing; body
+  length, boss and edge radius fitted to silhouettes of three-quarter product photos (soft-silhouette fit,
+  CAD IoU 0.967); panel frame, groove, rib and mark positions measured on two near-frontal box photos of a
+  mated plug (scale from the drawings' clip-hole spacing); relief heights are visible-only details.
 - the pins follow the published miniature (SMP) pin set, so the probe mates Omega's SMPW-K-F; jack()
   models that jack from the SMPW drawing for mating and envelope checks (not part of this BOM line).
 

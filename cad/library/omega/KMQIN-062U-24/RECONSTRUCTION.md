@@ -75,7 +75,8 @@ molded plug itself). Omega publishes no CAD and no drawing of the straight molde
 2. **Silhouette fits of the product photos** (`recon/softfit.py`): a differentiable soft-silhouette
    renderer in PyTorch (convex parts, signed distance, sigmoid, soft union, IoU loss, Adam with annealed
    edge width), pose started by SQPnP on clicked points. Free: pose, f, body length, boss, edge radius,
-   rib band; fixed: the published cross-section and pins.
+   rib band (later replaced by the box-photo measurement, item 5); fixed: the published cross-section and
+   pins.
 3. **Focal-length profile.** Each photo refit at f = 2000, 2400, 2800, 3200, 3700 and 4500 px from the
    free fit's pose (`recon/fits/*_p*.json`):
 

@@ -60,8 +60,8 @@ sources:
   - {id: V3, kind: video, url: "https://www.youtube.com/watch?v=ZKzeLKD9-Bk", timestamps: "0:36 to 0:51", gives: "fine-wire probe with a screwed SMPW plug in hand", confidence: low}
 
 method: >-
-  Published numbers are used exactly. The straight molded plug's own length, boss, edge radius and rib band are
-  fitted to product-photo silhouettes with a differentiable soft-silhouette renderer (recon/softfit.py, PyTorch,
+  Published numbers are used exactly. The straight molded plug's own length, boss and edge radius are
+  fitted to product-photo silhouettes (the fit's rib band was later replaced by the P5a and P5b measurement) with a differentiable soft-silhouette renderer (recon/softfit.py, PyTorch,
   Adam with annealed edge width): body, ribs, boss, sheath stub and stadium pins as convex parts, white-background
   masks, pose from SQPnP on clicked start points, then pose, focal length and shape refined together. Because one
   photo cannot fix the focal length, each photo was refit at six fixed focal lengths (2000 to 4500 px) from the
