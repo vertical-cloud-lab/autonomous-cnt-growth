@@ -14,7 +14,7 @@ timestamps, are in [`recon/sources.yaml`](recon/sources.yaml); every number belo
 
 Turntable: [`turntable.gif`](turntable.gif) (the still and the turntable show the final geometry). Clip
 (unlisted): https://www.youtube.com/watch?v=TCz0WtCuGBs. It is an earlier render (c015ea4), made before the plug
-details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch and an 18 mm nut.
+details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch, an 18 mm nut and Ø4.0 cables.
 
 ## Method
 
@@ -47,7 +47,9 @@ details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch and an 18 mm
    - [`recon/plug_profile.py`](recon/plug_profile.py): radius profiles along each plug axis, read from the
      outer limb. The two plugs are the same part, so r_exc + r_col cancels a shared pose error. A blurred
      step model then gives the diameters. Its step positions average the two plugs, which sit 3.6 mm
-     apart in P1, so the steps come from each plug's own profile instead (next item).
+     apart in P1, so the steps come from each plug's own profile instead (next item). The sum also
+     assumes the two cables drift sideways alike, which they don't, so the cable diameter comes from
+     `armor_check.py` (below).
    - [`recon/plug_detail.py`](recon/plug_detail.py): every P1 pixel on the plugs is back-projected onto the
      model's stepped plug surfaces (ray-cylinder intersections, the other plug and the body as occluders)
      and unwrapped to (z, θ). Periodograms of the unwrapped intensity give the knurl's flute count and
@@ -57,6 +59,16 @@ details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch and an 18 mm
      (`taper_fit`). As a closed-loop check, the same analyses run on the model's render
      through P1's camera return 31 flutes (model 30) and a 2.45 mm pitch (model 2.45). The armor window
      starts 1.4 mm behind the armor; one that reaches into the taper reads the render's pitch 2 % long.
+   - [`recon/armor_check.py`](recon/armor_check.py): each cable's diameter between its own two outlines,
+     where it has white background on both sides (z −103 to −122). The gray level is sampled across the
+     cable and averaged over ±0.6 mm along it. The edges are the 50 % crossings, the width is corrected
+     for the cable's bend (6° and 13° off the plug axis) and scaled by the model cylinder's projected width
+     at the same z. (f/d at the axis point is 8 % short there, because the cables sit 22° off the optical
+     axis.) P1 gives 4.93 (excitation, 29 positions) and 4.89 (collection, 14). The model's own render
+     reads its Ø5.0 as 5.04 and 5.05, and the earlier Ø4.0 as 4.03 and 4.04, so the photo gives
+     4.87 ± 0.15. That matches the 5.0 mm stainless-steel BX in Ocean's jacket table. The script also
+     tests helix against rings from the ridge notches on the two outlines (in phase for rings, half a
+     pitch apart for a helix). P1's notches are under 0.3 px, so the test is not resolved.
    - [`recon/side_residuals.py`](recon/side_residuals.py): signed residuals along each body edge test the
      drawing's width and length against the product sheet. The test is weak:
      [`recon/closed_loop_width.py`](recon/closed_loop_width.py) renders a body of known width through
@@ -137,8 +149,8 @@ Values are in mm. "Drawn" means Ocean's drawing; the model keeps every printed d
 | sleeve length with taper | none | P1 collection: nut step −78.55 to the armor at −101.89 (taper fit) | 23.3 | 1.0 | The excitation's armor starts about 2.9 mm further back while its hole is level with the collection's: its connector body is about 3 mm longer at the rear. P5 reads 18.7 between step centers (P1 21.6). |
 | sleeve taper length | none | P1 collection: 3.39 ± 0.29, a linear ramp blurred like the same plug's nut step | 3.4 | 1.0 | The rms is within 5 % of its minimum from 2.5 to 4.5. The excitation plug's step blur is too wide to tell. |
 | sleeve hole | none | P1: z = −93.44 at 73° (collection), −93.35 at 171° (excitation); dark spots 1.2 and 2.0 long | Ø1.5, 14.9 behind the step | 0.5, 0.7 | 34.9 behind the body's rear face on both plugs. The angles are as photographed: the sleeves turn with the cables. |
-| armored cable diameter | none | P1 4.00 (P2 4.17) | 4.00 | 0.13 (3 %) | Over the 2 % target: the cables leave the axis within a few mm. |
-| armor pitch | none | P1: 2.37 (collection), 2.52 (excitation) | 2.45 | 0.2 | Two crests per pitch, as in interlocked armor; at some angles the half period (1.2) dominates. The earlier estimate of 1.3 was the crest spacing. The video unit's armor reads 2.0 (below). |
+| armored cable diameter | 5.0 (Ocean's jacket table, stainless-steel BX) | P1, each cable's own outlines: 4.93, 4.89; 4.87 after the closed loop | 5.0 | 0.15 (3 %) | Was 4.00, from the summed outer outlines (P1 4.00, P2 4.17). That sum cancels only a sideways drift common to both cables, and near the boots the excitation cable sits 0.6 mm inward and the collection cable 0.3 mm. |
+| armor pitch | none | P1, unwrapped at Ø5.0: 2.38 (collection), 2.55 (excitation) | 2.45 | 0.2 | Two crests per pitch, as in interlocked BX armor; at some angles the half period (1.2) dominates. The earlier estimate of 1.3 was the crest spacing. The video unit's armor reads 2.0 (below). |
 | kit label (video unit) | none | V2: X −13.9 to 4.9, Z −57.2 to −14.0 | 43.2 x 18.8 | 0.3 | It ends where the chamfer starts and covers the engraving and both screws. |
 | engraving | none | P1 map (part.yaml `fitted`) | `MARK_POS` | 0.3 | Fonts and the logo are stand-ins at the measured size and place. |
 | shaft window diameter | none | P1: dark ring at r 3.05 on the tip plane | 6.2 | 0.3 | The ring's outer edge lands on the drawn chamfer. |
@@ -155,7 +167,8 @@ barrel, collar) are Ocean's drawn values. The photos are consistent with them, t
 that are not drawn, the plug grip and sleeve meet the 2 % target, counting P1's ±3 % focal-length
 uncertainty ([`recon/plug_f_sensitivity.py`](recon/plug_f_sensitivity.py)). The knurl, the band length,
 the armor pitch, the plain ring, the taper and the holes are now measured, to between 5 and 30 %. The
-armor diameter (3 %) and the estimates below don't meet the target.
+armor diameter is Ocean's 5.0 mm jacket, which P1 confirms to 3 %; the estimates below don't meet the
+target.
 
 ## What the evidence pins down, and what is still guessed
 
@@ -166,7 +179,8 @@ armor diameter (3 %) and the estimates below don't meet the target.
   23.1 ± 0.4 mm once the closed-loop sensitivity is applied, which puts the sheet's 24.4 about 3σ away.
 - Fiber assignment: EXCITATION is on the chamfered side (X = −10.36) and COLLECTION on the straight side
   (X = +0.64). Both are engraved in P1.
-- Plug and cable diameters, and each plug's step from the nut to the sleeve.
+- Plug diameters, and each plug's step from the nut to the sleeve. The cable diameter: Ocean's 5.0 mm
+  stainless-steel BX jacket, which P1 reads as 4.87 ± 0.15 between each cable's own outlines.
 - The nut's layout: front band 4.4, knurl 9.5 with 30 flutes, then a 2.1 mm plain ring (16.0 in all). The
   armor pitch is 2.45, with two crests per pitch, and each sleeve has a hole 14.9 mm behind the step.
 - Engraving layout; the kit label's place and size; the window bore.
@@ -177,7 +191,9 @@ armor diameter (3 %) and the estimates below don't meet the target.
 - The diameter of the nut's front band (9.3). Its limb is hidden by the body or the other plug in every
   view; the M8 thread forces Ø ≥ 9.0.
 - Whether the 2.1 mm plain ring behind the knurl belongs to the nut or to the connector body.
-- The armor's ridges, drawn as rings (a main groove and an interlock lip) rather than a helix.
+- The armor's ridges, drawn as rings (a main groove and an interlock lip). BX armor is a helically wound
+  strip, so the real ridges form a helix, of unknown hand: P1's outline notches (under 0.3 px) are too
+  shallow to show a helix's half-pitch offset between the two outlines.
 - Shaft window recess (0.6).
 - LWD-47 lens recess (3.0 ± 2). P3 shows the bore wall, but its bottom edge doesn't resolve: picks
   scatter from 1 to 12 mm.
@@ -196,6 +212,12 @@ armor diameter (3 %) and the estimates below don't meet the target.
   to 3.77 over 15 mm), which pulled that plug's step 2 mm back (z −80.56, with a 2.88 mm blur) and made
   the nut 18.0 long with a 4.0 mm plain ring. Local fits with sloped levels put the step at −78.55 (blur
   1.24), 2.05 behind the knurl, like the excitation plug's 2.2; P5 agrees. Kept in `plug_detail.json`.
+- The cable diameter from the summed outer outlines (4.00, P2 4.17). That cancels a pose error shared by
+  the two plugs, but the cables bend independently once they leave the boots. Each cable measured
+  between its own two outlines reads 4.9 (`armor_check.py`).
+- Telling a helix from rings on the lit face. Unwrapped at the plug axis, the photo's ridge lines drift by
+  3.4 mm across the visible arc, five times what a helix would give. The cable's bend and the lighting
+  both shift them, so only the outline test is free of both, and it doesn't resolve.
 
 The first two are recorded in `recon/fit_dims.json`; the plug profiles and the edge residuals replaced
 them.
@@ -239,9 +261,10 @@ from `build.DATUMS`:
   - The assembly runs 200.3 mm from where the armor leaves the plugs (z = −101.9) to the barrel's
     front, and 247.3 mm to the focus.
   - Behind the body's rear face, the plugs take 43.4 mm. The excitation plug in P1 reaches about
-    46.3 mm: its connector body is about 3 mm longer at the rear. Allow a 50 mm bend radius for the
-    two Ø4.0 armored cables (estimated), which exit along −Z at X = −10.36 and +0.64: about 93 mm
-    (96 mm for the excitation cable).
+    46.3 mm: its connector body is about 3 mm longer at the rear. Allow a 50 mm bend radius (not
+    published) for the two Ø5.0 armored cables, which exit along −Z at X = −10.36 and +0.64: about 93 mm
+    to the cable's centerline, 96 mm at its outside (96 and 99 mm for the excitation cable). The cables
+    were Ø4.0 before 2026-12-10.
 - **Mounting and viewport.**
   - Clamp on the Ø25.4 barrel: 44.1 mm of length between the rear chamfer (z = 32.98) and the collar
     (z = 77.06).
@@ -264,6 +287,7 @@ from `build.DATUMS`:
 | `recon/fit_report.json` | Per-view cameras and scores |
 | `recon/plug_profile.json` | Plug radius profiles and step fits |
 | `recon/plug_detail.py`, `.json` | Knurl, band, armor pitch, sleeve holes, per-plug steps; the same-photograph tests |
+| `recon/armor_check.py`, `.json` | Each cable's diameter between its own outlines, with the closed loop; the helix test |
 | `recon/side_residuals.json` | Width and length test |
 | `recon/closed_loop_width.py`, `.json` | The width and length tests' sensitivity, from bodies of known size |
 | `recon/plug_f_sensitivity.py`, `.json` | Plug diameters with P1's camera at f x 0.95, 1.00, 1.05 |

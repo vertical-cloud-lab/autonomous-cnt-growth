@@ -23,7 +23,8 @@ CONF = {"CD": "high (printed on Ocean's drawing)", "CDm": "high (measured from t
 SRC = {"CD": "CD_ORP-XXX / CD_ORP-LWD-47", "CDm": "CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)",
        "STD": "IEC-61754-13", "PS": "product-sheet, series-page, lens-barrel-page",
        "FIT": "photo fits (recon/fit_views.py, plug_profile.py, plug_detail.py, side_residuals.py)", "EST": "agent estimate"}
-SRC_PARAM = {"wd_lwd": "lens-barrel-page, brochure, applications-brochure", "wd_standard": "product-sheet"}
+SRC_PARAM = {"wd_lwd": "lens-barrel-page, brochure, applications-brochure", "wd_standard": "product-sheet",
+             "cable_d": "fiber-technical-page (jacket table); P1 check, recon/armor_check.py"}
 
 
 def r(x, n=3):
@@ -41,6 +42,7 @@ def main():
     cl = json.load(open(HERE / "closed_loop_width.json"))
     p5 = json.load(open(HERE / "p5_side_check.json"))
     dbv = json.load(open(HERE / "drawing_bottom_view.json"))
+    ac = json.load(open(HERE / "armor_check.json"))
     yt = json.load(open(HERE / "youtube.json")) if (HERE / "youtube.json").exists() else {}
 
     sources = []
@@ -119,10 +121,12 @@ def main():
          "photo_fits": {f"P1 {k}": (lambda h: f"z {h['z']}, theta {h['theta_deg']} deg, dark spot {h['z_extent']} long" if h else None)((x["sleeve_dark_blobs"] or [None])[0]) for k, x in detail["per_plug"].items()},
          "model": {"d": b.v("plug_hole_d"), "behind_step": b.v("plug_hole_from_step"), "theta_excitation": b.v("plug_hole_theta_excitation"), "theta_collection": b.v("plug_hole_theta_collection")},
          "uncertainty": "+-0.5 (d), +-0.7 (z), +-5 deg", "basis": "dark blobs on the unwrapped sleeves"},
-        {"dimension": "armored cable diameter", "published": None, "drawn": None,
-         "photo_fits": {v: f"{pv[v]['value']['armor_d']} +- {pv[v]['sigma']['armor_d']}" for v in ("P1", "P2")},
-         "model": b.v("cable_d"), "uncertainty": "+-0.13 (3 %, over the 2 % target: the cables leave the plug axis within a few mm; P1's focal length adds +-0.05)",
-         "basis": "as above, the straight run just behind the sleeves (P2 is the same photograph at 0.4 scale)"},
+        {"dimension": "armored cable diameter", "published": "5.0 (Ocean's jacket table: stainless-steel BX; fully interlocked BX 7.0, silicone monocoil 5.6)", "drawn": None,
+         "photo_fits": {**{f"P1 {n}, own two outlines": f"{ac['photo'][n]['width']['D_median_mm']} (IQR {ac['photo'][n]['width']['D_iqr_mm'][0]} to {ac['photo'][n]['width']['D_iqr_mm'][1]}, {ac['photo'][n]['width']['n']} positions, z {ac['photo'][n]['width']['z_range'][0]} to {ac['photo'][n]['width']['z_range'][1]}, cable {abs(ac['photo'][n]['width']['tilt_deg'])} deg off the plug axis)" for n in ("excitation", "collection")},
+                        "closed loop (model's render through P1's camera)": f"model {ac['model_cable_d']} reads {ac['closed_loop_render']['excitation']['width']['D_median_mm']} and {ac['closed_loop_render']['collection']['width']['D_median_mm']}",
+                        "superseded: summed outer outlines (plug_profile.py)": {v: f"{pv[v]['value']['armor_d']} +- {pv[v]['sigma']['armor_d']}" for v in ("P1", "P2")}},
+         "model": b.v("cable_d"), "uncertainty": "+-0.15 (3 %): P1 4.87 after the closed-loop correction; P1's focal length adds +-2.5 %",
+         "basis": "recon/armor_check.py: gray level across each cable where it has white background on both sides, averaged over +-0.6 mm along it; edges at the 50 % crossings; corrected for the cable's tilt; scaled by the model cylinder's projected width at the same z. The summed outer outlines (4.00, the earlier value) cancel only a sideways drift common to both cables; near the boots the excitation cable sits 0.6 mm and the collection cable 0.3 mm inward, which both methods show"},
         {"dimension": "armor pitch", "published": None, "drawn": None,
          "photo_fits": {f"P1 {k}": f"{x['armor']['median_full_period']} (half period dominant in theta bands {x['armor']['half_period_bands']})" for k, x in detail["per_plug"].items()},
          "model": b.v("armor_pitch"), "uncertainty": "+-0.2", "basis": "periodogram in z of the unwrapped armor, 10 deg theta bands, 10 mm from 1.4 mm behind the armor start (z " + str(detail["per_plug"]["collection"]["armor"]["window_z"]) + "); two crests per period, as in interlocked armor; on the model's own render the method returns " + str(detail.get("closed_loop_on_render", {}).get("collection", {}).get("armor_median_full_period")) + " for " + str(b.v("armor_pitch"))},
@@ -222,10 +226,10 @@ def main():
                                                            "read_mm", "reading")},
                          "stored_cameras_on_final_geometry": json.load(open(HERE / "rescore_views.json"))},
         "targets": {"envelope and mating features (1 %)": "met: body, boss, shaft, receptacles, LWD barrel and collar are Ocean's drawn values; the photos are consistent with them (drawn diameters to 1 %, the body's width only to +-0.4 mm: closed-loop test)",
-                    "visible features (2 %)": "met for the plug grip (1.9 %) and sleeve (1.8 %), counting P1's focal-length uncertainty; knurl, front band length, plain ring, taper, armor pitch and sleeve hole now fitted (5 to 30 %); not met for the armor diameter (3 %), front band diameter, lens recess (estimates)",
+                    "visible features (2 %)": "met for the plug grip (1.9 %) and sleeve (1.8 %), counting P1's focal-length uncertainty; knurl, front band length, plain ring, taper, armor pitch and sleeve hole now fitted (5 to 30 %); armor diameter 3 % (Ocean's 5.0 mm jacket, P1 4.87 +- 0.15); not met for the front band diameter and lens recess (estimates)",
                     "published dimensions exact": "yes: 23.238, 14.738, 9.525, 50.801, 66.530, 117.331, 25.400, 28.575, 98.370, 11.113"},
         "still_guessed": ["plug nut's plain front band diameter (9.3): its limb is hidden by the body or the other plug in every view; dia >= 9.0 forced by the M8 thread (its length, 4.4, is fitted)",
-                          "armor ridges drawn as rings (main groove and interlock lip), not a helix; the pitch (2.45) is fitted",
+                          "armor ridges drawn as rings (main groove and interlock lip); BX armor is a helically wound strip, so the real ridges are a helix of unknown hand: in P1 the outline notches are under 0.3 px, too shallow to show a helix's half-pitch offset between the two outlines (recon/armor_check.py). The pitch (2.45) is fitted",
                           "whether the plain ring behind the knurl (2.1 long; P1 2.05 and 2.2, P5 1.2) belongs to the nut or to the connector body", "shaft window recess (0.6)",
                           "which connector set a new unit ships with: the product photographs show round sleeves with a hole and a 2.45 mm armor pitch (modeled); the unit in Ocean's 2026 video has hexagonal sleeves and a finer armor (2.0 mm in V2)",
                           "ORP-LWD-47 lens recess (3.0 +- 2): P3 resolves the bore wall but not its bottom edge",

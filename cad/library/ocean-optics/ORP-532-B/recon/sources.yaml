@@ -50,6 +50,12 @@ documents:
     url: https://www.oceanoptics.com/accessories/sampling-accessories/lens-barrels-for-raman-probes/
     gives: "ORP-LWD-47: 1 in. diameter, 3.9 in. long, 316 SS, WD 47 mm (20 to 100 mm available), NA 0.20, 0-125 C, 15 psi; photo 4_NonContactLongWorkingDistanceLensBarrel_ORP-LWD-47_1024x576.jpg"
     confidence: high
+  - id: fiber-technical-page
+    what: "Optical Fiber Technical Information page, jacket table"
+    url: https://www.oceanoptics.com/accessories/fibers-and-probes/optical-fiber-technical-information/
+    fetched: "2026-12-10, plain fetch (HTML sha256 c51f8e372385286acca8ec05558c8898cabe8bd134fcb9ea343994c895ead584)"
+    gives: "jacket outer diameters: stainless-steel BX 5.0 mm (optional polyolefin heatshrink overcoat), stainless-steel fully interlocked BX 7.0, silicone monocoil 5.6, PVDF zip tube 3.8 or 5.0, PVC monocoil 3.4. The product sheet gives the ORP cable only as 1 m stainless steel armor; P1's bare armor reads 4.87 +- 0.15 (recon/armor_check.py), so the 5.0 mm BX"
+    confidence: "high (the table); medium (that the ORP uses the BX jacket, inferred from the measured diameter)"
 photos:
   - id: P1
     what: "product-sheet photo (probe from the front left and above, fibers attached), 1419 x 935 with an alpha (soft) mask"

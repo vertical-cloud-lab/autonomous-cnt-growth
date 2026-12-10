@@ -97,7 +97,7 @@
    "boundary_p90_px": 2.8
   },
   "current_geometry": {
-   "iou": 0.9693,
+   "iou": 0.9694,
    "boundary_mean_px": 1.42,
    "boundary_p90_px": 2.8
   },
@@ -110,8 +110,8 @@
    "boundary_p90_px": 2.8
   },
   "current_geometry": {
-   "iou": 0.9697,
-   "boundary_mean_px": 1.4,
+   "iou": 0.9698,
+   "boundary_mean_px": 1.39,
    "boundary_p90_px": 2.8
   },
   "plugs": "drawn, inside exclusion polygons"

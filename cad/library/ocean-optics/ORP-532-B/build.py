@@ -88,8 +88,8 @@ P = {
     "plug_hole_from_step": (14.9, 0.7, "FIT", "hole center behind the seated nut's step: z -93.44 (collection, step -78.55) and -93.35 (excitation), P1; both holes sit 34.9 behind the body's rear face"),
     "plug_hole_theta_excitation": (171.0, 5.0, "FIT", "hole angle about the plug axis from +X (+Y = 90), P1; the sleeves turn with the cable, so this is the photographed state"),
     "plug_hole_theta_collection": (73.0, 5.0, "FIT", "as above, collection plug, P1"),
-    "cable_d": (4.00, 0.13, "FIT", "stainless steel interlocked armor over the ridges, P1 4.00 +- 0.06 (fit) +- 0.05 (P1's f) (P2, the same photograph at 0.4 scale, 4.17)"),
-    "armor_pitch": (2.45, 0.2, "FIT", "ridge period along z on the unwrapped armor, P1: collection 2.37, excitation 2.52 (10 mm window from 1.4 mm behind the armor start; on the model's own render the method returns the model's pitch to 0.5 %); two crests per period (the half period, 1.2, dominates at some angles), as in interlocked armor. The video unit's finer armor reads 2.0 (V2)"),
+    "cable_d": (5.0, 0.15, "PS", "stainless-steel BX armor over the ridges: Ocean's jacket table (optical-fiber technical information page) gives 5.0 mm (fully interlocked BX 7.0, silicone monocoil 5.6). P1, each cable between its own two outlines on white background (recon/armor_check.py): 4.93 (excitation, 29 positions over 14.5 mm) and 4.89 (collection, 14), 4.87 +- 0.15 after the closed loop (the model's Ø4.00 render reads 4.03 to 4.04). The earlier 4.00 summed the two plugs' outer outlines, which cancels only a sideways drift common to both cables; near the boots the excitation cable sits 0.6 mm and the collection cable 0.3 mm inward"),
+    "armor_pitch": (2.45, 0.2, "FIT", "ridge period along z on the armor unwrapped at Ø5.0, P1: collection 2.38, excitation 2.55 (2.37 and 2.52 at the earlier Ø4.0; 10 mm window from 1.4 mm behind the armor start; on the model's own render the method returns the model's pitch to 0.2 %); two crests per period (the half period, 1.2, dominates at some angles), as in interlocked BX armor, a helically wound strip (drawn as rings: the hand isn't resolved). The video unit's finer armor reads 2.0 (V2)"),
     "cable_stub": (120.0, 0.0, "EST", "length of armored cable drawn behind each plug; route the rest in the assembly"),
     "cable_min_bend_r": (50.0, 20.0, "EST", "typical for stainless-armored 600 um fiber; not published for the ORP"),
     # ORP-LWD-47, drawing CD_ORP-LWD-47 (x from the barrel's front face)
@@ -335,7 +335,8 @@ def fc_receptacle(x: float) -> cq.Shape:
 def fc_plug_and_cable(x: float, stub: float, name: str = "collection") -> dict:
     """FC/PC plug on stainless armored cable, going -Z: coupling nut (plain front band, straight knurl, plain
     rear ring), smooth connector sleeve with a radial hole and a tapered rear end, then a straight stub of
-    interlocked armor (two grooves per pitch, as rings). Modeled seated, as the collection plug in P1."""
+    stainless-steel BX armor, Ø5.0 (two grooves per pitch; the real strip is wound as a helix of unknown
+    hand, drawn here as rings). Modeled seated, as the collection plug in P1."""
     z_nut_front = Z_THREAD_END + v("fc_thread_len") + 0.2     # nut face just short of the neck
     z_nut_rear = z_nut_front - v("plug_nut_len")
     rn, rf, rt = v("plug_nut_d") / 2, v("plug_nut_front_d") / 2, v("fc_thread_d") / 2
