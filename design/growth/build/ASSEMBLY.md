@@ -35,7 +35,7 @@ Time: not estimated until a build has been timed.
 |---|---|---|---|
 | A1 | Bench frame, 30 mm T-slot, 1470 x 600 x 750 mm | 1 | G70 |
 | A2 | Shelf plate, 6061, 1/4 in. | 1 | G72 |
-| B1 | Dry scroll pump, Agilent IDP-3 | 1 | G40 |
+| B1 | Dry scroll pump, Agilent IDP-3 (IDP3B01) | 1 | G40 |
 | B2 | Controls enclosure with DIN rail | 1 | G80 |
 | B3 | DAQ, LabJack T7 | 1 | G81 |
 | B4 | 24 V DC DIN-rail supply, Mean Well HDR-150-24 | 1 | G82 |
@@ -50,38 +50,38 @@ Time: not estimated until a build has been timed.
 | B9 | Button heater, 1 in., with post and shield | 1 | G11 |
 | B10 | Stage flange, 4.5 in. CF, power and TC feedthroughs | 1 | G12 |
 | B11 | Thermocouple probe, Type K, 1/16 in. Inconel | 3 | G3 |
-| H1 | Copper gasket, 4.5 in. CF (pack of 10) | 2 | G63 |
-| H2 | Bolt set, 5/16-24 x 2 in., stainless (pack of 25) | 2 | G64 |
+| H1 | Copper gaskets, 4.5 in. CF, Lesker GA-0450 (pack of 10) | 2 | G63 |
+| H2 | Bolt sets, 5/16-24 x 2 in., stainless, Lesker HBS31224200 (pack of 25) | 2 | G64 |
 | B12 | Viewport, 4.5 in. CF zero-length, Kodial | 1 | G17 |
 | G1 | Reducer, 4.5 in. to 2.75 in. CF | 1 | G18 |
-| G2 | Nipple, 2.75 in. CF, about 100 mm | 1 | G19 |
-| G3 | Blank, 2.75 in. CF | 1 | G20 |
-| H3 | Copper gasket, 2.75 in. CF (pack of 10) | 1 | G65 |
-| H4 | Bolt set, 1/4-28, for 2.75 in. CF | 1 | G66 |
-| G4 | Adapter, 4.5 in. CF to KF25 (tube inlet) | 1 | G13 |
-| G5 | Adapter, 4.5 in. CF to KF40 (exhaust) | 1 | G21 |
+| G2 | Nipple, 2.75 in. CF full, 4.93 in., Lesker FN-0275 | 1 | G19 |
+| G3 | Blank, 2.75 in. CF, Lesker F0275X000N (12 mm probe hole for now) | 1 | G20 |
+| H3 | Copper gaskets, 2.75 in. CF, Lesker GA-0275 (pack of 10) | 1 | G65 |
+| H4 | Bolt sets, 1/4-28 x 1-3/8 in., Lesker HBS25028138 (pack of 25) | 1 | G66 |
+| G4 | Adapter, 4.5 in. CF to KF40 (tube inlet), Lesker F0450XQF40 | 1 | G13 |
+| G5 | Adapter, 4.5 in. CF to KF40 (exhaust), Lesker F0450XQF40 | 1 | G21 |
 | B13 | Cooling coil, 1/4 in. soft copper, 10 ft | 2 | G50 |
 | B14 | Cooling water flow switch | 1 | G51 |
 | A7 | Carrier, fused quartz, 44 x 32 x 1.6 mm | 1 | G30 |
 | B15 | Si wafer, 100 mm (coupons 20 x 20 mm) | 1 | G31 |
-| G6 | Nipple, 4.5 in. CF to ISO63-K, 4.31 in. | 1 | G35 |
-| H5 | Centering ring, ISO63, FKM | 1 | G37 |
-| H6 | Claw clamps, ISO63-K to tapped ISO63-F (set of 4) | 1 | G38 |
-| B16 | Gate valve, 2.5 in., pneumatic, ISO63-F | 1 | G16 |
-| G7 | Tube coupling, KF25 to 1 in. O-ring (cell side) | 1 | G14 |
+| G6 | Nipple, 4.5 in. CF to ISO63-K, 4.31 in., Lesker F0450XQF63 | 1 | G35 |
+| H5 | Centering ring, ISO63, Lesker QF63-SAVR | 1 | G37 |
+| H6 | Claw clamp, ISO63-K to tapped ISO63-F, M8, Lesker QF-SSC-ALM | 4 | G38 |
+| B16 | Gate valve, 2.5 in., pneumatic, ISO63-F, Lesker AGV0250PVIF | 1 | G16 |
+| G7 | Tube coupling, KF40 to 1 in. O-ring (cell side), Lesker QF40XVC100 | 1 | G14 |
 | B17 | Tube furnace, MTI OTF-1200X-S, 1 in. | 1 | G1 |
 | B18 | Quartz tube, 25 x 20.5 mm, cut to 750 mm | 1 | G2 |
 | G8 | Tube coupling, KF25 to 1 in. O-ring (inlet) | 1 | G15 |
 | G9 | Tee, KF25 (gas in, thermocouple) | 1 | G36 |
-| G10 | Tee, KF40 (exhaust) | 1 | G22 |
+| G10 | Cross, KF40 6-way (exhaust), Lesker QF40-150-6X | 1 | G22 |
 | B19 | Convection gauge, KF40, Lesker KJL275808 | 1 | G43 |
-| G11 | Bellows, KF25, 20 in. | 1 | G23 |
-| B20 | Angle valve, KF25, pneumatic, normally closed | 1 | G39 |
-| B21 | Pilot solenoid, 24 V DC, for B20 | 1 | G41 |
-| G12 | Reducers, KF40 to KF25 and KF25 to KF16 | 1 | G47 |
-| H7 | KF clamps and centering rings (8 joints) | 1 | G49 |
-| B22 | Hygrometer, dew point to -80 C | 1 | G44 |
-| G13 | Vent branch: NC valve, check valve, KF25 fittings | 1 | G42 |
+| G11 | Bellows, KF25, 24 in., Lesker MH-QF-B24 | 1 | G23 |
+| B20 | Angle valve, KF40, pneumatic, normally closed, Lesker C41411000 | 1 | G39 |
+| B21 | Pilot solenoid, 3-way, 24 V DC, Lesker SE024D3XX | 1 | G41 |
+| G12 | Reducing nipple, KF40 to KF25, Lesker QF40XQF25 | 3 | G47 |
+| H7 | Clamp, KF40, Lesker QF40-150-C | 9 | G49 |
+| B22 | Hygrometer, Vaisala DMT153 (DMT153A2AA1A1A0A0N) | 1 | G44 |
+| G13 | Vent valve, KF25, 24 V DC, Lesker ASVQF25-24DC | 1 | G42 |
 | B23 | MFC, C2H4, 1 SLPM, Alicat MC | 1 | G24 |
 | B24 | MFC, H2, 1 SLPM, Alicat MC | 1 | G25 |
 | B25 | MFC, Ar, 2 SLPM, Alicat MC | 1 | G26 |
@@ -101,6 +101,17 @@ Time: not estimated until a build has been timed.
 | B32 | Si wafers, stock for catalyst coupons | 24 | G31 |
 | B33 | 316 foil, 0.001 in., 6 x 50 in. roll | 1 | G67 |
 | B34 | 316 foil, 0.002 in., 6 x 50 in. roll | 1 | G68 |
+| H8 | Stud set, 1/4-28 x 1.25 in., blind-tapped 2.75 in. CF, Lesker HSS25028125P-7 | 1 | G110 |
+| H9 | Centering ring, KF40, Lesker QF40-150-SRV | 9 | G114 |
+| H10 | Centering ring, KF25, Lesker QF25-100-SRV | 4 | G115 |
+| H11 | Clamp, KF25, Lesker QF25-100-C | 4 | G116 |
+| H12 | Centering ring, KF16, Lesker QF16-075-SRV | 1 | G117 |
+| H13 | Clamp, KF16, Lesker QF16-075-C | 1 | G118 |
+| G20 | Reducing nipple, KF25 to KF16, Lesker QF25XQF16 | 1 | G111 |
+| G21 | Check valve, KF40 (vent), Lesker CV0150SVQF | 1 | G112 |
+| G22 | Blank, KF40, Lesker QF40-150-SB | 1 | G113 |
+| B35 | NW40 mounting flange for the hygrometer, Vaisala 225220SP | 1 | G119 |
+| B36 | Copper sealing rings for the hygrometer, Vaisala 221524SP (set of 3) | 1 | G120 |
 
 Parts cards with a picture of each part come with the vendor drawings; for now the BOM ([`../bom.csv`](../bom.csv)) carries the part numbers and links.
 
@@ -129,9 +140,9 @@ Lower the shelf plate onto the lower rails and fasten it.
 
 **Parts:** B1 x1, B2 x1, B3 x1, B4 x1, B5 x2, B6 x1, B7 x4
 
-Slide the pump and the controls enclosure onto the shelf from the front; mount the DAQ, supplies, limit controllers and contactors on the enclosure's DIN rail.
+Slide the pump onto the shelf from the front, exhaust end first (hose barb to the back, NW16 inlet right of its centerline), and the controls enclosure beside it; mount the DAQ, supplies, limit controllers and contactors on the enclosure's DIN rail.
 
-- [ ] **Check:** Pump inlet (NW16) directly under the deck's exhaust hole
+- [ ] **Check:** Pump NW16 inlet 15 mm toward -X from the deck hole's axis (the bellows takes up the offset)
 - [ ] **Check:** Mains wiring stays inside the enclosure; no wiring yet (issue 24 wires it)
 
 ## 4. Lay the deck
@@ -177,7 +188,7 @@ Lower the 6-way cross onto the stands, one arm pointing front (-Y) for the gate 
 
 ![Step 8](img/step08.png)
 
-**Parts:** B9 x1, B10 x1, B11 x2, H1 x1, H2 x2
+**Parts:** B9 x1, B10 x1, B11 x2, H1 x1, H2 x1
 
 **Tools:** 1/2 in. socket on extension (assumed size)
 
@@ -186,26 +197,29 @@ On the bench, fit the heater and both thermocouples to the stage flange. Raise t
 - [ ] **Check:** Button centered in the bore (8.1 mm radial clearance in the model)
 - [ ] **Check:** Thermocouple polarity: yellow (+) and red (-) for Type K
 - Note: CF bolts: tighten in a star pattern in small steps until the flanges meet (Lesker's CF instructions).
+- Note: The model draws this joint's gasket and bolts once the heater task's stage flange (with its bolt holes) replaces the concept flange (groups/cell.py, stage_joint).
 
 ## 9. Close the side and top ports
 
 ![Step 9](img/step09.png)
 
-**Parts:** B12 x1, G1 x1, G2 x1, G3 x1, H3 x1, H4 x1
+**Parts:** B12 x1, G1 x1, G2 x1, G3 x1, H3 x1, H4 x1, H8 x1
 
-Bolt the viewport to the back (+Y) port, then the reducer, nipple and blank on top, each with a new gasket.
+Bolt the viewport to the back (+Y) port and the zero-length reducer to the top port, each with a new 4.5 in. gasket and 8 bolt sets. Thread 6 studs 9 mm into the reducer's blind holes, drop the nipple's rotatable flange over them with a 2.75 in. gasket and nut them down; bolt the blank on the nipple with 6 bolt sets and a gasket.
 
 - [ ] **Check:** Viewport faces the front gate across the stage
+- [ ] **Check:** Every CF joint: flanges meet all round (feeler gauge), bolts torqued in a star pattern
+- [ ] **Check:** Top blank bolts show 0.7 mm past the nut (1-3/8 in. bolts); use 1-1/2 in. if a nut does not start
 
 ## 10. Fit the inlet and exhaust adapters
 
 ![Step 10](img/step10.png)
 
-**Parts:** G4 x1, G5 x1
+**Parts:** G4 x1, G5 x1, H2 x1
 
 **Tools:** 1/2 in. combination wrench (assumed size)
 
-Bolt the KF25 adapter to the left (-X) port and the KF40 adapter to the right (+X) port, new gaskets.
+Bolt the KF40 adapters to the left (-X, tube inlet) and right (+X, exhaust) ports, new gaskets, 8 bolt sets each, heads on the cross side.
 
 
 ## 11. Wind the cooling coil
@@ -233,9 +247,9 @@ Slide a carrier with a coupon through the open front port and set it on the butt
 
 ![Step 13](img/step13.png)
 
-**Parts:** G6 x1, H5 x1, H6 x1, B16 x1
+**Parts:** G6 x1, H5 x1, H6 x4, B16 x1
 
-Bolt the CF-ISO63 nipple to the front port, then clamp the gate valve to it with the centering ring and claw clamps.
+Bolt the CF-to-ISO63 nipple to the front port (new gasket, 8 bolt sets). Set the ISO63 centering ring on its ISO-K face, offer up the gate valve and pull it on with 4 claw clamps, M8 into the valve's tapped face, tightened evenly.
 
 - [ ] **Check:** Gate valve's sealing side faces the cell's vacuum per the valve manual
 - [ ] **Check:** Position indicators read 'closed' with no air
@@ -244,7 +258,7 @@ Bolt the CF-ISO63 nipple to the front port, then clamp the gate valve to it with
 
 ![Step 14](img/step14.png)
 
-**Parts:** G7 x1, B17 x1, B18 x1, G8 x1, G9 x1, B11 x1
+**Parts:** G7 x1, H9 x1, H7 x1, B17 x1, B18 x1, G8 x1, G9 x1, B11 x1
 
 Clamp the cell-side tube coupling to the inlet adapter. Lower the furnace onto the riser. Slide the tube through the furnace and the couplings until its end is 10 mm short of the carrier. Fit the inlet coupling and tee upstream, with a thermocouple through the tee.
 
@@ -256,12 +270,15 @@ Clamp the cell-side tube coupling to the inlet adapter. Lower the furnace onto t
 
 ![Step 15](img/step15.png)
 
-**Parts:** G10 x1, B19 x1, G11 x1, B20 x1, B21 x1, G12 x1, H7 x1, B22 x1, G13 x1
+**Parts:** G10 x1, B19 x1, G22 x1, B35 x1, B22 x1, B36 x1, G12 x1, G13 x1, G12 x1, G21 x1, B20 x1, B21 x1, G12 x1, G20 x1, G11 x1, H9 x8, H7 x8, H10 x4, H11 x4, H12 x1, H13 x1
 
-Clamp the KF40 tee and gauge, then the reducer, angle valve, bellows and pump inlet; fit the hygrometer and the vent branch to the building exhaust.
+Clamp the KF40 6-way to the exhaust adapter. On its ports: the gauge on top, the blank underneath, the hygrometer's NW40 flange in front with the DMT153 (copper ring, 25 N m on its 30 mm hex), the vent branch behind (reducer, vent valve side port first, reducer, check valve pointing down) and the angle valve on the +X port with its axial port down. Under the angle valve fit a reducer, feed the 24 in. bellows down through the deck hole and clamp it to the KF25-to-KF16 reducer on the pump inlet. Every KF joint gets a centering ring and a clamp, wing nuts finger tight.
 
-- [ ] **Check:** Angle valve arrow points toward the pump
-- [ ] **Check:** Vent branch check valve points away from the cell
+- [ ] **Check:** Angle valve's arrow points toward the pump
+- [ ] **Check:** Vent check valve points away from the cell (flow down)
+- [ ] **Check:** Bellows bends no tighter than 51 mm radius (66 mm in the model) and is not twisted
+- [ ] **Check:** Every clamp's wing nut can be turned by hand
+- Note: The bellows is threaded down through the deck hole by hand, so the replay does not sweep it.
 
 ## 16. Mount the MFCs and shutoff valves
 

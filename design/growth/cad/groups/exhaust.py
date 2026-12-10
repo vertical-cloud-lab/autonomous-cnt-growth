@@ -198,11 +198,12 @@ def _build(p, cell_info: dict) -> tuple[dict, dict]:
     pump = get("agilent", "IDP3B01")
     z_shelf = p.shelf_z + 6.35
     ix, iy = pump.INLET
-    at_pump = (PUMP_X, -iy, z_shelf)                            # inlet on y = 0; exhaust end toward -Y
-    pw = place(pump.build()[0], dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0]), at=at_pump, normal=(0, 0, 1))
+    at_pump = (PUMP_X, iy, z_shelf)                             # turned 180 deg: inlet on y = 0, exhaust end toward +Y
+    pw = place(pump.build()[0], dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0]), at=at_pump, normal=(0, 0, 1),
+               xref=(-1, 0, 0))
     P["pump"] = _part(pw, None, "#3d5a80", "G40", 3, explode=(0, 0, -200))
     z_in = z_shelf + pump.H                                    # NW16 face
-    x_in = PUMP_X + ix
+    x_in = PUMP_X - ix                                         # the inlet is on the pump's -X side (end view)
     info["pump_inlet"] = (x_in, 0.0, z_in)
     hw["hw_drop_kf"] += kf_joint("KF16", (x_in, 0, z_in + G / 2), (0, 0, 1), (0, 1, 0))
     r2 = get(KJL, "QF25XQF16")
