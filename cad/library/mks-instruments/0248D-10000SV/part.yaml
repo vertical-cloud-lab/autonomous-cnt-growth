@@ -2,8 +2,8 @@ vendor: MKS Instruments
 vendor_slug: mks-instruments
 part_number: 0248D-10000SV
 description: 248D proportional solenoid control valve, 10,000 sccm N2 full scale, 1/4 in. Swagelok, Viton (option, not placed)
-link: https://www.mks.com/p/248D
-price_usd: 826 (mks.com web price, 2026-12-10); the link is MKS's 248D page because MKS configures the order code there (no single-code page found)
+link: https://www.mks.com/p/0248D-10000SV
+price_usd: 826 (MKS part page, read 2026-12-10; the page classes it as an Upstream Flow Control Valve)
 bom: [design/growth/bom.csv, G46]
 units: mm
 frame: base (mounting face) at z = 0 facing -z, centered; flow along +x (IN at -x, OUT at +x); coil on top
