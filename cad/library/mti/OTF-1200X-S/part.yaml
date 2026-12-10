@@ -1,0 +1,163 @@
+# MTI OTF-1200X-S compact split tube furnace, 1 in. tube option, 110 V (SKU OTF1200XS25V110). Units: mm.
+# A reconstruction: MTI publishes no CAD for this furnace. Frame: origin on the tube axis at the center of the
+# heated zone; +X along the tube (left to right seen from the control panel); +Y front (control panel, -Y) to
+# rear (hinges, +Y); +Z up; the feet stand on z = -282.8.
+vendor: MTI Corporation
+manufacturer: MTI Corporation
+part_number: OTF-1200X-S
+sku: OTF1200XS25V110   # 1 in. (25 mm) tube option, 110 V
+bom_line: "design/growth/bom.csv G1 (qty 1)"
+link: https://mtixtl.com/products/otf-1200x-s?variant=44631001071864
+page_title: "Compact Split Tube Furnace (1200C) with 1\" or 2\" Quartz Tube & Vacuum Flanges - OTF-1200X-S"
+read: 2026-12-10   # through the lab Pi's browser (mtixtl.com blocks the runner); CDN images fetched directly
+
+cad_source:
+  vendor_cad: none   # the product, heating-module and accessory pages and MTI's downloads have no STEP/IGES (checked 2026-12-10)
+  method: >-
+    reconstruction (rank 2 of the task's order): MTI's dimensioned drawings and page dimensions first,
+    then a pinhole-camera fit to MTI's high-resolution front photo for what the drawings do not give
+    (chamber height and split, bevel, base width and heights, panel incline), then the rear and open-lid
+    photos and two MTI videos for the hinge, latch, liner, vents, inlet and cable exits
+  terms: own reconstruction, committed under the repo's license; no vendor file is committed
+  downloaded_files:   # fetched to /tmp only for measurement; third-party images, never committed
+    - {url: "https://mtixtl.com/cdn/shop/files/OTF1200XS25_fb962bc9-1630-48c1-b5cb-3f46ebefe0f6.png?v=1782776172", what: "front product photo, 5712 x 3808, 1 in. tube with flanges (camera fit)", sha256: 124dfd765372049e48a87f32c5d1055bd3487ea3e6b5605de711f8ff29bebb54}
+    - {url: "https://cdn.shopify.com/s/files/1/0638/4664/6008/files/OTF1200_ModuleSize.jpg?v=1706131697", what: "heating-module drawing: 330 x 270 chamber, I.D 50 mm end-cap bore", sha256: 6fdc6b3cf9becec5389161554a55cd1b3f45fa6382463120dd06de25a1d41b1b}
+    - {url: "https://cdn.shopify.com/s/files/1/0638/4664/6008/files/OTF-1200X--S-dimension1.jpg", what: "module dimension drawing: liner 280 x 190, cavity 85, tube channel", sha256: 18dd599d39aa45d3840a7475a3f952b173c38577fc65bf9fc0f98056f516aed0}
+    - {url: "https://cdn.shopify.com/s/files/1/0638/4664/6008/files/OTF1200_ModuleB.jpg?ts=129549967951462500", what: "module rear photo: two butt hinges, power inlet, vents", sha256: e5744a5fc4bfffe531f5a5d845896b92b9d03e93c29e1d09153a5ed07ed4aea6}
+    - {url: "https://cdn.shopify.com/s/files/1/0638/4664/6008/files/OTF1200_ModuleS.jpg", what: "module photo (older style): thermocouple connector on the lid's end cap", sha256: f9323e1131ec1915c976a652356562064e4d5147eac137a675c46ebab4ff4740}
+    - {url: "https://mtixtl.com/cdn/shop/files/OTF-1200X-S_dim_close_1.jpg?v=1757570343", what: "dimension tab photo, lid closed: 350 x 390 x 400 mm", sha256: df5ff415b19c352fed4f35df65cf0f71d531169e23e1f97aa79279dc870095da}
+    - {url: "https://mtixtl.com/cdn/shop/files/OTF-1200X-S_dim_open_1_ee6c4d02-588d-4c59-acbb-fad0e1677126.jpg?v=1757570343", what: "dimension tab photo, lid open: 350 x 440 x 560 mm", sha256: 1f94a912b1ae40b6cbb72854eacf2ac97bcf760f29ab26474870aa24f5cc0e95}
+    - {url: "https://www.mse.ucr.edu/media/466/download", what: "MTI operational manual, OTF-1200X-S50-LVT (same chamber family; tube and flange installation)", sha256: 50ae6e51fdfe4e694a8896470a0bca49d94b3e795e5eb5a99f90028fde43f705}
+  videos:   # watched through the lab Pi's tunnel; frames extracted to /tmp only
+    - {url: "https://www.youtube.com/watch?v=Uo0_dhBIlvo", what: "MTI's video on the product page", used: "13 to 16 s: the lid swings up on its rear hinges to about 90 deg; front latch released first"}
+    - {url: "https://www.youtube.com/watch?v=r3pVeXJMQyE", what: "open split chamber", used: "56 to 76 s: liner halves with the tube channel, heating coils in grooves, hinge side"}
+    - {url: "https://www.youtube.com/watch?v=ZYyXnjpdl3k", what: "MTI flange installation", used: "how the 1 in. flange collar slides over the tube end and clamps on an O-ring (flanges not modeled)"}
+
+dimensions:   # every parameter of build.py's P, with its source and confidence (generated from build.py's SRC)
+  overall_closed: {value: [350.0, 390.0, 400.0], source: "MTI product page, DIMENSION tab: 350 x 390 x 400 mm (L x W x H), lid closed", confidence: high}
+  overall_open: {value: [350.0, 440.0, 560.0], source: "MTI product page, DIMENSION tab: 350 x 440 x 560 mm, lid open", confidence: high}
+  ch_L: {value: 330.0, source: "MTI heating-module page, drawing OTF1200_ModuleSize.jpg: 330 mm", confidence: high}
+  ch_D: {value: 270.0, source: "MTI heating-module page, drawing: 270 mm", confidence: high}
+  ch_H: {value: 216.4, source: "pinhole-camera fit to MTI's front photo (12 points, rms 4.2 px = 0.9 mm, max 6.9 px = 1.5 mm): 216.4 mm; MTI's older module drawing says 230 (fits at 15 px rms)", confidence: medium}
+  ch_split: {value: 99.2, source: "camera fit: 99.2 mm, giving the tube axis 282.8 mm above the floor (282.7 to 282.8 for setbacks of 40 to 60 mm); cross-checks: MTI open height 560 - 270 depth - 5 hinge = 285; flange silhouettes in the same photo put the tube 3.0 to 4.2 mm higher (286)", confidence: medium}
+  ch_chamfer: {value: 20.8, source: "camera fit: 20.8 mm (the bright bevel band)", confidence: medium}
+  ch_bot_chamfer: {value: 5.0, source: "front photo crop, bottom edge band", confidence: low}
+  endcap_t: {value: 35.0, source: "front photo: end cap 206 px of 1920 px across the chamber", confidence: medium}
+  endcap_bore_d: {value: 50.0, source: "MTI module drawing: I.D 50 mm (2 in. standard module; the 1 in. module's end-cap bore is not shown)", confidence: medium}
+  wall: {value: 1.5, source: "agent-proposed (typical sheet-metal gauge; not visible)", confidence: low}
+  liner_L: {value: 280.0, source: "MTI module page drawing OTF-1200X--S-dimension1.jpg: 280 mm", confidence: high}
+  liner_D: {value: 190.0, source: "same drawing: 190 mm", confidence: high}
+  cavity_d: {value: 85.0, source: "same drawing: 85 mm", confidence: high}
+  heated_L: {value: 200.0, source: "MTI product page: heating zone 8 in. (200 mm), single zone", confidence: high}
+  uniform_L: {value: 60.0, source: "MTI product page: uniform temp zone 2.3 in. (60 mm) (+/-2 C) at 600 C", confidence: high}
+  liner_channel_d: {value: 26.0, source: "drawing labels 25 mm (1 in. option); 26 mm modeled for the tube's 25.5 mm max OD", confidence: medium}
+  base_W: {value: 347.7, source: "camera fit with the inclined panel face: 347.7 mm (342.9 to 352.4 for setbacks of 60 to 40 mm); MTI L 350", confidence: medium}
+  base_D: {value: 390.0, source: "MTI closed W 390 mm less 5 mm of front protrusions (bezel, lip): agent split of MTI's number", confidence: medium}
+  ch_setback: {value: 50.0, source: "MTI open W 440 = setback + 270 + 5 (hinge) + 117 (lid at 90 deg) -> 48; photo shows the plate's top in front of the chamber", confidence: medium}
+  front_incline_top: {value: 24.0, source: "camera fit: the control-panel face leans back 24.0 mm over its height (11.1 deg); rms fell from 6.5 to 4.2 px when added", confidence: medium}
+  foot_h: {value: 23.5, source: "front photo: feet set back and partly hidden below the base; camera fit puts the base front's lower edge at 23.7 mm", confidence: low}
+  foot_d: {value: 30.0, source: "front photo: feet set back and partly hidden below the base; camera fit puts the base front's lower edge at 23.7 mm", confidence: low}
+  foot_inset: {value: 32.0, source: "front photo: feet set back and partly hidden below the base; camera fit puts the base front's lower edge at 23.7 mm", confidence: low}
+  plate_top: {value: 162.1, source: "camera fit: 162.1 mm; panel face 23.7 to 145.8 mm, leaning back 24 mm (11 deg)", confidence: medium}
+  plate_t: {value: 1.5, source: "camera fit: 162.1 mm; panel face 23.7 to 145.8 mm, leaning back 24 mm (11 deg)", confidence: medium}
+  plate_lip: {value: 16.3, source: "camera fit: lip from the plate top (162.1) down to the panel face's top edge (145.8)", confidence: medium}
+  standoff_h: {value: 21.5, source: "closed height 400 - chamber 216.4 - plate 162.1 = 21.5; standoffs visible in the front photo", confidence: medium}
+  standoff_d: {value: 12.0, source: "closed height 400 - chamber 216.4 - plate 162.1 = 21.5; standoffs visible in the front photo", confidence: medium}
+  panel_inset_x: {value: 21.5, source: "front photo, positions scaled from the base width; controller 96 x 48 by aspect", confidence: low}
+  panel_top_below: {value: 19.0, source: "front photo, positions scaled from the base width; controller 96 x 48 by aspect", confidence: low}
+  panel_h: {value: 76.0, source: "front photo, positions scaled from the base width; controller 96 x 48 by aspect", confidence: low}
+  panel_depth: {value: 4.0, source: "front photo, positions scaled from the base width; controller 96 x 48 by aspect", confidence: low}
+  ctrl_w: {value: 96.0, source: "front photo, positions scaled from the base width; controller 96 x 48 by aspect", confidence: low}
+  ctrl_h: {value: 48.0, source: "front photo, positions scaled from the base width; controller 96 x 48 by aspect", confidence: low}
+  hinge_x: {value: 80.0, source: "MTI module rear photo OTF1200_ModuleB.jpg: two butt hinges, 4 screws each, at about +/-80 mm, 56 x 68 mm", confidence: medium}
+  hinge_w: {value: 56.0, source: "MTI module rear photo OTF1200_ModuleB.jpg: two butt hinges, 4 screws each, at about +/-80 mm, 56 x 68 mm", confidence: medium}
+  hinge_leaf_h: {value: 34.0, source: "MTI module rear photo OTF1200_ModuleB.jpg: two butt hinges, 4 screws each, at about +/-80 mm, 56 x 68 mm", confidence: medium}
+  hinge_axis_back: {value: 5.0, source: "MTI module rear photo OTF1200_ModuleB.jpg: two butt hinges, 4 screws each, at about +/-80 mm, 56 x 68 mm", confidence: medium}
+  latch_w: {value: 33.0, source: "front and open photos: chrome draw latch, lever on the lid, keeper on the lower half", confidence: medium}
+  latch_up: {value: 39.0, source: "front and open photos: chrome draw latch, lever on the lid, keeper on the lower half", confidence: medium}
+  latch_down: {value: 28.0, source: "front and open photos: chrome draw latch, lever on the lid, keeper on the lower half", confidence: medium}
+  latch_proud: {value: 13.0, source: "front and open photos: chrome draw latch, lever on the lid, keeper on the lower half", confidence: medium}
+  tbox: {value: [22.9, 52.6, 66.3], source: "front photo: blue box on the +X end cap, corrugated conduit to the base's +X side", confidence: low}
+  tbox_front_y: {value: -158.4, source: "front photo: blue box on the +X end cap, corrugated conduit to the base's +X side", confidence: low}
+  tbox_bottom_z: {value: -45.6, source: "front photo: blue box on the +X end cap, corrugated conduit to the base's +X side", confidence: low}
+  conduit_d: {value: 16.0, source: "front photo: blue box on the +X end cap, corrugated conduit to the base's +X side", confidence: low}
+  estop_d: {value: 40.0, source: "front photo: red mushroom button on the base's +X side face", confidence: low}
+  tube_od: {value: 25.0, source: "MTI product page: 1 in. option, 25 mm OD x 20.5 mm ID x 450 mm L quartz tube", confidence: high}
+  tube_id: {value: 20.5, source: "MTI product page: 1 in. option, 25 mm OD x 20.5 mm ID x 450 mm L quartz tube", confidence: high}
+  tube_L: {value: 450.0, source: "MTI product page: 1 in. option, 25 mm OD x 20.5 mm ID x 450 mm L quartz tube", confidence: high}
+
+derived:   # from the parameters (geometry() in build.py)
+  tube_axis_above_floor: {value: 282.8, uncertainty: "+4 / -1", note: "split plane from the camera fit (282.7 to 282.8 over the plausible setbacks); MTI's open height gives 285; the flange silhouettes in the same photo give 286 (3.0 to 4.2 mm above the model axis)"}
+  closed_envelope_casing: {L: 349.7, W: 393.0, H: 400.0, note: "W includes the 3 mm controller bezel and front lip"}
+  closed_envelope_all: {L: 405.3, W: 393.0, H: 400.0, note: "L includes the thermocouple connector (-X) and the terminal box, conduit and E-stop (+X)"}
+  open_envelope_90deg: {W: 442.2, H_casing: 557.8, H_with_latch_lever: 570.8}
+
+datums:   # furnace frame, mm; build.py datums() returns the same, computed from the parameters
+  tube_axis: {"point": [0.0, 0.0, 0.0], "direction": [1.0, 0.0, 0.0], "height_above_floor": 282.8}
+  heated_zone: {"x": [-100.0, 100.0], "center": [0.0, 0.0, 0.0]}
+  uniform_zone_600C: {"x": [-30.0, 30.0]}
+  tube_port_left: {"point": [-165.0, 0.0, 0.0], "normal": [-1.0, 0.0, 0.0], "bore_d": 50.0, "liner_channel_d": 26.0}
+  tube_port_right: {"point": [165.0, 0.0, 0.0], "normal": [1.0, 0.0, 0.0], "bore_d": 50.0, "liner_channel_d": 26.0}
+  shipped_tube_ends: {"x": [-225.0, 225.0], "note": "450 mm tube centered (MTI); spare here"}
+  feet: [[-141.85, -153.0, -282.8], [-141.85, 173.0, -282.8], [141.85, -153.0, -282.8], [141.85, 173.0, -282.8]]
+  foot_d: 30.0
+  floor_plane_z: -282.8
+  base_footprint: {"x": [-173.85, 173.85], "y": [-185.0, 205.0]}
+  base_front_face_y: -185.0
+  chamber_box: {"x": [-165.0, 165.0], "y": [-135.0, 135.0], "z": [-99.2, 117.2]}
+  split_plane_z: 0.0
+  hinge_axis: {"point": [0.0, 140.0, 0.0], "direction": [1.0, 0.0, 0.0], "open_angle_max_deg": 90.0}
+  latch: {"point": [0.0, -148.0, 0.0]}
+  power_inlet: {"point": [93.85, 205.0, -207.3], "type": "IEC C14"}
+  conduit_entry_base: {"point": [173.85, -145.0, -149.2]}
+  terminal_box: {"x": [165.0, 187.9], "y": [-158.4, -105.8], "z": [-45.6, 20.7]}
+
+joints_and_interfaces:
+  - "Split hinge: two butt hinges on the rear face, knuckle axis along X at y = 140, z = 0 (on the split plane, 5 mm behind the chamber); the lid group (shell, end caps, liner, latch lever, thermocouple connector) rotates about it, 0 to 90 deg (build(open_deg=...))."
+  - "Front draw latch: lever on the lid, keeper on the lower half, centered at x = 0 on the front face; 39 mm above and 28 mm below the split."
+  - "Tube ports: 50 mm bore through each blue end cap (x = -165 and +165), 26 mm channel through the liner ends; the tube rests in the lower half's channel and the lid closes over it."
+  - "Chamber to base: four standoffs (x +/-103, y -100 / +100, 21.5 mm tall) leave a cooling-air gap over the base's top plate."
+  - "Cable exits: terminal box on the +X end cap, flexible conduit down to a gland on the base's +X side; thermocouple connector on the lid's -X end cap; IEC power inlet with fuse on the rear, +X side; E-stop on the +X side."
+  - "Feet: four rubber feet, 30 mm diameter, 23.5 mm tall, 32 mm in from the base faces."
+
+fidelity:   # compared at the same view in /tmp (renders and overlays not committed: they contain MTI's photo)
+  method: "pinhole camera fitted to 12 points on MTI's front photo (rms 4.2 px = 0.9 mm, max 6.9 px = 1.5 mm); the model rendered through the fitted camera and its edges overlaid on the photo; envelopes compared with MTI's page"
+  envelope:
+    - {item: "closed L (casing)", model: 349.7, vendor: 350, error_pct: -0.1}
+    - {item: "closed W", model: 393.0, vendor: 390, error_pct: 0.8}
+    - {item: "closed H", model: 400.0, vendor: 400, error_pct: 0.0}
+    - {item: "open W", model: 442.2, vendor: 440, error_pct: 0.5}
+    - {item: "open H (casing)", model: 557.8, vendor: 560, error_pct: -0.4}
+  mating_features:
+    - {item: "chamber L x D", model: "330 x 270", vendor: "330 x 270 (module drawing)", error_pct: 0.0}
+    - {item: "end-cap bore", model: 50, vendor: "50 (module drawing, 2 in. module)", error_pct: 0.0, note: "the 1 in. module's bore is not shown"}
+    - {item: "heated zone", model: 200, vendor: 200, error_pct: 0.0}
+    - {item: "tube axis above floor", model: 282.8, vendor: "285 (from MTI's open height) / 286 (flanges in the photo)", error_pct: "-0.8 / -1.1"}
+    - {item: "chamber H", model: 216.4, vendor: "230 (older module drawing)", error_pct: -5.9, note: "the current photo fits 216.4 at 4.2 px rms; 230 fits at 15 px; the drawing may show an older casing"}
+  photo_overlay_residuals_mm: {max: 1.5, rms: 0.9}
+
+not_faithful:
+  - "No vendor CAD: every dimension not on MTI's drawings comes from one front photo (camera fit) or from photos without a scale."
+  - "Chamber height 216.4 mm (photo fit) disagrees with MTI's older module drawing (230 mm); the photo is the current product, so the fit is used."
+  - "Tube-axis height: 282.8 mm modeled; independent estimates 285 and 286 mm, so treat it as 283 +4/-1 mm until measured."
+  - "The 1 in. module's end-cap bore is not dimensioned by MTI (50 mm is the 2 in. module's drawing); the liner channel is 26 mm (drawing says 25 mm for the 1 in. option)."
+  - "Terminal box, E-stop and conduit are from one view (ray-cast fit, low confidence); the conduit is corrugated but drawn smooth."
+  - "Thermocouple connector position is from an older module photo; it is hidden in the current front photo."
+  - "Heating coils are drawn as grooves in the liner; the liner's insulation and the steel can inside the casing are simplified."
+  - "Controller, buttons and switches are generic shapes at the photo's positions (no part numbers on MTI's page)."
+  - "The 1 in. stainless flange set that ships with the furnace (kept as spares here) is not modeled; the growth module has its own seals."
+
+findings_for_integration:
+  - "Furnace envelope: replace the growth model's agent-proposed 406 x 279 x 330 box (bore 165 mm above the base, bore 32 mm) with this part: base footprint 347.7 x 390 on four feet, casing 350 x 393 x 400 closed, tube axis 282.8 mm above the feet (+4/-1), end-cap bore 50 mm and liner channel 26 mm."
+  - "Lid swing: the open lid reaches 557.8 mm (570.8 with the latch lever) and 442 mm front to back; keep the robot's paths and the growth module's parts above the furnace out of that volume, or open the lid only in a service state."
+  - "Tube supports: design the growth module's tube supports and flange clamps with at least +/-5 mm of height adjustment, and measure the axis on arrival."
+  - "The heated zone is 200 mm long with a 60 mm uniform zone (+/-2 C at 600 C); the substrate holder and the in-situ sensors should be centered on x = 0 of this frame."
+  - "MTI's manual (OTF-1200X-S50-LVT, same furnace family): \"No explosion-proof, do not put any flammable and explosive materials into the chamber.\" and \"MTI never suggest you put any noxious, explosive or flammable gas into the tube. Please remember that the inside air pressure ≤ 0.05 Mpa and over pressure use is forbidden when applying quartz tube or corundum tube at high temperature> 1000C.\" The hydrogen and ethylene growth gases need the safety review (design-for-x) to state how the sealed tube, gas detection, purge and exhaust make this acceptable, and the hazard register should cite these lines."
+  - "Power: MTI's page lists 120VAC, 20 A, 50/60 Hz, single phase, 1.2 KW for the 110 V model: a dedicated 20 A circuit at the instrument's location."
+  - "Keep the base's cooling gap: the chamber sits on 21.5 mm standoffs and the base's fan and vents cool it."
+
+build:
+  script: build.py
+  function: "build(open_deg=0.0, include_tube=False) -> cadquery.Workplane; build_parts(open_deg) -> named parts; datums()"
+  requires: "CadQuery 2.8 on Python 3.12 (see the cad-and-visualization skill)"
+  render: render.png
