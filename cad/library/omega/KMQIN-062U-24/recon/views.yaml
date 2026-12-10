@@ -1,0 +1,31 @@
+# Reference views used to fit and check the reconstruction. Third-party images are cited by URL (and
+# timestamp for video), never committed; recon/fits/*.cfg.json hold each view's ROI, clicked start points
+# and settings, with the local file name only.
+- id: P2a
+  file: b022.jpg
+  url: https://us.rs-online.com/product/omega-engineering/kmqxl-062u-6/74750056/
+  what: RS product photo of a KMQXL-062U-6 (type K, 0.062 in. sheath), current molded plug, three-quarter view of the marking face
+  size_px: [1000, 1000]
+  use: fit (body length, boss, edge radius, rib band) and validation of the CAD
+- id: P2b
+  file: b021.jpg
+  url: https://us.rs-online.com/product/omega-engineering/kmqin-062u-6/74749515/
+  what: RS product photo used on the KMQIN-062U-6 listing; it shows a type J probe with a 0.125 in. sheath and the same plug design
+  size_px: [1000, 1000]
+  use: fit and validation; its body comes out 1.2 to 1.7 mm shorter than P2a at every focal length (possibly a different mold for 1/8 in. sheaths), so it is not used for the length
+- id: P1
+  file: ll_2.jpg, ll_3.jpg
+  url: https://store.labliquidators.com/products/omega-thermocouple-junction-probe-kmqss-125u-6-type-k-6-long-rod
+  what: both faces of an older molded plug (no boss), near frontal, 1600 px
+  use: legacy-design aspect ratio (length over width 1.21 to 1.24)
+- id: P3
+  file: b007.jpg
+  url: https://www.electrical.com/Products/Automation-OMEGA-ENGINEERING/KMQSS-062U-12
+  what: full-length product photo of a KMQSS-062U-12, plug seen from its marking face (older design)
+  size_px: [1000, 7692]
+  use: legacy-design aspect ratio (1.24)
+- id: V1
+  url: https://www.youtube.com/watch?v=3YsysXa7tQ4
+  timestamps: 0:04.5 to 0:24.8
+  what: SMPW-E-M plug on a turntable, 1080p
+  use: method validation (structure from motion, SAM 2.1 masks, silhouette fit against Omega's SMPW drawing)

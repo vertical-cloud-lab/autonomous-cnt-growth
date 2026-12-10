@@ -1,29 +1,164 @@
-# KMQIN-062U-24 reconstruction (work in progress)
+# KMQIN-062U-24 reconstruction
 
-Ultra-high-fidelity reconstruction run for BOM M26, following
-[`cad/library/RECONSTRUCTION.md`](../../RECONSTRUCTION.md). Started 2026-12-10 14:04 UTC. This file is
-rewritten at the end of the run with the method, the fit and what is still guessed.
+Ultra-high-fidelity reconstruction of BOM M26, the in-situ specimen thermocouple, following
+[`cad/library/RECONSTRUCTION.md`](../../RECONSTRUCTION.md). Run on 2026-12-10, 14:04 to 19:35 UTC. Every
+number's source, uncertainty and confidence is in [`part.yaml`](part.yaml); the model is
+[`build.py`](build.py); scripts and fit results are in [`recon/`](recon/).
 
-## Sources found (stage 1)
+![close-up renders of the molded plug](plug_closeup.png)
 
-No third-party image, frame or video is committed; each is cited by URL (and timestamp for video).
+What was there before: a generic miniature-connector envelope (19 x 8 x 25 mm body on a 6 to 8 mm
+transition, 8 mm pins), all assumed. What is there now:
 
-| Id | Source | What it gives | Confidence |
-|---|---|---|---|
-| S1 | [Omega product page, KMQIN-062U-24](https://www.dwyeromega.com/en-us/thermocouple-probes-with-molded-miniature-connectors/JMQSS/p/KMQIN-062U-24) (read through the lab Pi, 2026-12-10) | type K, ungrounded, 0.062 in., 24 in., Inconel 600; miniature male connector; mating connector miniature female; cable clamp PCLM-SMP; connector 0 to 180 C; one product photo | high |
-| S2 | [JMQSS data sheet](https://assets.dwyeromega.com/0/datasheets/2017_JMQSS_EN_Datasheet.pdf) (sha256 09a2cc32...) | 0.040 in. and larger probes have the connector molded to the probe; glass-filled nylon body; mating SMPW-K-F, clamp PCLM-SMP, safety clip SMCL; photos of molded plugs | high (facts), photos only |
-| S3 | [Omega SMPW/HMPW data sheet](https://assets.rs-online.com/v1696590529/Datasheets/db3b36d3548ec172b6b510991ef123c6.pdf) (RS copy) | dimensioned SMPW male and female: body 16.8 x 7.9, pins 12.7 long, 7.9 apart, 0.8 thick, 2.3 and 3.3 wide; female 25.4 long | high |
-| S4 | [Omega HGJMQIN data sheet](https://br.omega.com/omegaFiles/temperature/pdf/HGJMQIN.pdf) | dimensioned molded probe-side miniature connector (GMQ family): 32.486 long, 16.662 over body, 17.018 over ribs, 7.924 thick, 8.280 over ribs, 6.35 dia boss 1.397 long, pins 12.7 x 3.175 / 2.286 x 0.793 at 7.924, 2.54 through-hole | high for that connector; family evidence for the standard molded plug |
-| S5 | [Omega xMQSS catalog page A-57](https://web.mst.edu/cottrell/ME240/Homework/transducers/Temperature/xMQSS.pdf) (2007) | same series; molded from 0.032 in. then; photos | medium |
-| S6 | [ASTM E1684](https://store.astm.org/e1684_e1684m-19.html) (table rows from the public preview, via search) | miniature plug prongs: positive 2.28 to 2.49 wide, negative 3.07 to 3.27, 0.73 to 0.86 thick, 7.80 to 8.05 apart | medium (secondary) |
-| P1 | [Lab Liquidators listing, KMQSS-125U-6](https://store.labliquidators.com/products/omega-thermocouple-junction-probe-kmqss-125u-6-type-k-6-long-rod), 4 photos at 1600 px | both faces of a real molded yellow plug, near frontal; the whole probe in its cartridge | high (shape), photos |
-| P2 | RS product photos, [KMQXL-062U-6](https://us.rs-online.com/product/omega-engineering/kmqxl-062u-6/74750056/) and [KMQIN-062U-6](https://us.rs-online.com/product/omega-engineering/kmqin-062u-6/74749515/) | three-quarter views of the 0.062 in. molded plug (neck, ribs, window, hole, chisel pins) | high (shape) |
-| P3 | [electrical.com, KMQSS-062U-12](https://www.electrical.com/Products/Automation-OMEGA-ENGINEERING/KMQSS-062U-12) full-length photo | plug against a known 12 in. sheath | medium |
-| P4 | [Artisan Technology Group, EMQSS-062U-6/C](https://www.artisantg.com/TestMeasurement/47769-1/OMEGA-EMQSS-062U-6-C-Subminature-Quick-Disconnect-Molded-Thermocouple-Probe), 4 views at 600 px | side and end views of a 0.062 in. molded plug | medium (low resolution) |
-| V1 | [YouTube 3YsysXa7tQ4](https://www.youtube.com/watch?v=3YsysXa7tQ4), 0:04.5 to 0:24.8 | SMPW-E-M male plug on a turntable, 1080p: structure from motion of the standard miniature plug (same mating face and pins) | high (geometry), not the molded body |
-| V2 | [YouTube tnxK5Jr2Xwo](https://www.youtube.com/watch?v=tnxK5Jr2Xwo), 0:15 to 0:17 | DwyerOmega's own illustration of a probe with a miniature plug (side view) | low (illustration) |
-| V3 | [YouTube ZKzeLKD9-Bk](https://www.youtube.com/watch?v=ZKzeLKD9-Bk), 0:36 to 0:51 | an Omega fine-wire probe with an SMPW plug in hand (screwed plug, not molded) | low |
+- **Sheath:** 1.575 x 609.6 mm Inconel 600 (published) with a closed, rounded tip. `own(path)` bends it along
+  the caller's polyline with real fillets (4.72 mm, three sheath diameters) and puts the plug where the
+  609.6 mm sheath actually ends, which is 2.05 mm past the polyline's end on the mechanical model's route.
+- **Molded plug, current design** (the one on the 0.062 in. probes Omega ships now): rectangular glass-filled
+  nylon body with a cylindrical boss where the sheath enters, rounded back edges, a side rib band, a recessed
+  label panel on both broad faces, a framed front panel with "+", "-", the clip hole and the maker's mark.
+  Cross-section, rib height, pin set and clip hole are Omega's published numbers (HGJMQIN and SMPW sheets);
+  length, boss, edge radius and rib band are fitted to product photos.
+- **Pins:** 2.286 (+) and 3.175 (-) wide, 0.793 thick, 12.7 long, 7.924 apart (published, inside ASTM
+  E1684's limits), full-radius tips with a chisel, offset 0.32 mm toward the marking face (read from both
+  drawings, low confidence).
+- **Mating jack:** `jack()` models the SMPW-K-F from Omega's drawing (25.4 x 16.8 x 7.9, clip hole 7.16
+  from its face, 4.93 mm cable hole), seated on the plug's face; sockets assumed.
 
-Searched without a usable result: McMaster-Carr (product pages restricted to the lab Pi's browser on
-2026-12-10), DigiKey (Cloudflare check), eBay listings (ended), YouTube searches for KMQSS, KMQIN and
-KMQXL probes (no video of the molded plug itself).
+![the plug mated to the SMPW-K-F, jack cut open](mated.png)
+
+## Sources
+
+No third-party photo, frame or video is committed; each is cited by URL (and timestamp for video), and the
+fit configs keep only local file names. The list with what each gives is in `part.yaml` `sources`.
+
+| Id | Source | Used for |
+|---|---|---|
+| S1 | [Omega product page](https://www.dwyeromega.com/en-us/thermocouple-probes-with-molded-miniature-connectors/JMQSS/p/KMQIN-062U-24) (read through the lab Pi) | sheath, junction, connector type and rating |
+| S2 | [JMQSS data sheet](https://assets.dwyeromega.com/0/datasheets/2017_JMQSS_EN_Datasheet.pdf) | molded from 0.040 in.; mating parts |
+| S3 | [SMPW/HMPW data sheet](https://assets.rs-online.com/v1696590529/Datasheets/db3b36d3548ec172b6b510991ef123c6.pdf) | SMPW male and female drawings: pin set, jack envelope, the method check |
+| S4 | [HGJMQIN data sheet](https://br.omega.com/omegaFiles/temperature/pdf/HGJMQIN.pdf) | molded connector drawing: cross-section, ribs, pins, clip hole |
+| S5 | [xMQSS catalog page](https://web.mst.edu/cottrell/ME240/Homework/transducers/Temperature/xMQSS.pdf) (2007) | series history |
+| S6 | [ASTM E1684](https://store.astm.org/e1684_e1684m-19.html) | prong limits |
+| P1 | [Lab Liquidators KMQSS-125U-6](https://store.labliquidators.com/products/omega-thermocouple-junction-probe-kmqss-125u-6-type-k-6-long-rod) | older plug, frontal ratio |
+| P2a | [RS KMQXL-062U-6](https://us.rs-online.com/product/omega-engineering/kmqxl-062u-6/74750056/) product photo | **main fit** (0.062 in. probe, current plug) |
+| P2b | [RS KMQIN-062U-6](https://us.rs-online.com/product/omega-engineering/kmqin-062u-6/74749515/) product photo (a 1/8 in. J probe) | shape check |
+| P3 | [electrical.com KMQSS-062U-12](https://www.electrical.com/Products/Automation-OMEGA-ENGINEERING/KMQSS-062U-12) | older plug, frontal ratio |
+| P4 | [Artisan EMQSS-062U-6/C](https://www.artisantg.com/TestMeasurement/47769-1/OMEGA-EMQSS-062U-6-C-Subminature-Quick-Disconnect-Molded-Thermocouple-Probe) | checked by eye |
+| V1 | [YouTube 3YsysXa7tQ4](https://www.youtube.com/watch?v=3YsysXa7tQ4), 0:04.5 to 0:24.8 | SMPW plug on a turntable: method check |
+| V2, V3 | [tnxK5Jr2Xwo](https://www.youtube.com/watch?v=tnxK5Jr2Xwo) 0:15 to 0:17; [ZKzeLKD9-Bk](https://www.youtube.com/watch?v=ZKzeLKD9-Bk) 0:36 to 0:51 | context only |
+
+Searched without a usable result: McMaster-Carr (product pages restricted to the lab Pi's browser),
+DigiKey (Cloudflare check), eBay (ended listings), YouTube (no video of the molded plug itself). Omega
+publishes no CAD and no drawing of the straight molded plug.
+
+## Method
+
+1. **Method check on a part of known size (V1).** 1080p turntable frames of an SMPW plug (fetched through
+   the lab Pi), SAM 2.1 masks of the plug, COLMAP (pycolmap 4.2.1) on 55 masked frames: 2424 points, mean
+   reprojection 0.757 px, self-calibrated SIMPLE_RADIAL f = 1897 px, k1 = -0.355. The silhouette fit with
+   that f gives the SMPW body as 18.86 to 18.99 mm against the drawing's 20.6 (-8%); with a phone prior
+   (26 mm equivalent, f = 1387 px) 20.4 (-1%); at f = 1300 px 20.76. IoU stays 0.959 to 0.965 over f = 1300
+   to 3500 px, so in close-up video the silhouette cannot fix f and SfM self-calibration on a small object
+   is biased. Lesson kept: intrinsics from known objects or the camera.
+2. **Silhouette fits of the product photos** (`recon/softfit.py`): a differentiable soft-silhouette
+   renderer in PyTorch (convex parts, signed distance, sigmoid, soft union, IoU loss, Adam with annealed
+   edge width), pose started by SQPnP on clicked points. Free: pose, f, body length, boss, edge radius,
+   rib band; fixed: the published cross-section and pins.
+3. **Focal-length profile.** Each photo refit at f = 2000, 2400, 2800, 3200, 3700 and 4500 px from the
+   free fit's pose (`recon/fits/*_p*.json`):
+
+   | f (px) | P2a IoU | P2a body length (mm) | P2b IoU | P2b body length (mm) |
+   |---|---|---|---|---|
+   | 2000 | 0.9601 | 18.91 | 0.9507 | 17.16 |
+   | 2400 | 0.9634 | 19.14 | 0.9526 | 17.62 |
+   | 2800 | 0.9620 | 19.29 | 0.9551 | 17.98 |
+   | 3200 | **0.9673** | **19.69** | 0.9568 | 18.31 |
+   | 3700 | 0.9642 | 20.05 | **0.9588** | **18.72** |
+   | 4500 | 0.9597 | 20.70 | 0.9578 | 19.47 |
+
+   P2a, the 0.062 in. probe, peaks at 3200 px: 19.69 mm, 19.14 to 20.05 mm where IoU stays within 0.005
+   of the peak. P2b's plug comes out 1.2 to 1.7 mm shorter at every f; it is a 1/8 in. probe and may
+   use a different mold, so it checks shape, not length. The older plug design without a boss (P1, P3,
+   frontal) has length over width 1.21 to 1.24, 20.2 to 21.1 mm long, within 1.5 mm of the current 22.25
+   mm (boss included).
+4. **The CadQuery model projected through each fitted camera** (`recon/cq_validate.py`), pose refined on
+   the CAD silhouette:
+
+   | View | f (px) | Scale (px/mm) | IoU | Mean edge error (px), model to photo / photo to model | Pin-tip apex error (px), + / - |
+   |---|---|---|---|---|---|
+   | P2a | 3200 | 7.92 | 0.965 | 0.52 / 0.50 | 1.84 / 6.45 |
+   | P2b | 3700 | 8.03 | 0.953 | 0.84 / 0.81 | 2.31 / 6.14 |
+
+   The negative pin's tip lies 0.48 to 0.67 mm further out along its axis in both photos than the
+   published 12.7 mm puts it; that could be a real difference or a small pose error, and the published
+   length is kept. Side-by-side overlays of the photos stay out of the repo.
+
+## Fit table
+
+| Dimension | Value (mm) | Uncertainty | Source | Confidence |
+|---|---|---|---|---|
+| Sheath diameter x length | 1.575 x 609.6 | published | S1 | high |
+| Plug width over body / over ribs | 16.662 / 17.018 | published | S4 | high |
+| Plug thickness | 7.924 | published | S4 | high |
+| Body length | 19.6 | +-0.5 | P2a fit | medium |
+| Boss diameter x length | 7.5 x 2.65 | +-0.2, +-0.1 | P2a fit | medium |
+| Plug, boss back to mating face | 22.25 | +-0.5 | P2a fit | medium |
+| Plug with pins | 34.95 | +-0.5 | P2a fit + S4 | medium |
+| Long-edge radius | 0.7 | +-0.3 | P2a fit | low |
+| Side rib band (behind the face) | 9.2 to 12.2 | +-0.5 | P2b fit, by eye | low |
+| Pins (+ / -) | 2.286 / 3.175 x 0.793 x 12.7 at 7.924 | published | S4 (S3, S6) | high |
+| Pin offset toward the marking face | 0.32 | +-0.1 | S3, S4 | low |
+| Clip hole | 2.54 at 4.826 from the face | published | S4 | high |
+| SMPW-K-F jack envelope | 25.4 x 16.8 x 7.9 | published | S3 | high |
+
+Targets from the guide: mating features and published numbers are exact; the silhouette is within 0.07
+mm on average (0.5 px at 7.9 px/mm); the plug length (+-2.2%) misses the 1% envelope target because no
+drawing of the straight plug exists and no photo has a known focal length. One caliper reading of the
+delivered probe closes it.
+
+## Still guessed
+
+- the body length to +-0.5 mm, and whether the boss is really 7.5 x 2.65 (the angled version's is 6.35 x 1.397)
+- ribs on the broad faces (the drawing's 8.280 "over ribs"); modeled on the narrow faces only
+- the pin offset, the chisel tip, and whether the negative pin is longer than 12.7 mm
+- relief depths, mark heights, edge radius and rib positions (visible only)
+- the junction's depth inside the tip (1.6 mm assumed) and the tip's exact shape
+- the jack's sockets and contacts
+
+## Hand-offs for integration (not made here; this run edits only this folder)
+
+- **Mechanical model** (`design/mechanical/cad/model.py`): all 23 checks pass with this part. The route's
+  first bend starts 4.1 mm from the tip at r = 4.72 mm, right by the junction: move it 10 mm or more from
+  the tip, or confirm Omega's limit. The thermocouple check sums the polyline; use `bent_route()` and
+  `check_route()` from `build.py` instead (the bent sheath is 2.05 mm shorter over the same corners).
+- **Mated jack in the tee:** on the default route the SMPW-K-F spans x = 620.6 to 646.0, y = 12.0 to 20.4:
+  no overlap with any module part, 2.39 mm from the tee wall and 4.05 mm from the cell hub. Add
+  `parts(path)["jack"]` and its leads to the module and to the moving-probe sweep. The leads leave along +x,
+  away from the 9D branch at x = 601, so they U-turn inside the tee.
+- **BOM M26:** describe the connector as "molded miniature male (current design, 16.66 x 7.92 x 19.6 mm
+  body plus a 7.5 mm boss), mates SMPW-K-F"; check whether the SMPW-K-F jack, PCLM-SMP clamp and SMCL clip
+  come with the probe (the 2007 catalog page says they do) before adding lines for them.
+- **Interfaces and requirements:** an interface entry for the plug-to-jack joint (mating face and clip-hole
+  datums, 17.02 x 8.04 x 34.95 mm plug, 47.65 mm mated); a temperature limit for the plug and jack at the
+  tee (Omega rates the connector 0 to 180 C) for the thermal model; glass-filled nylon outgassing in the
+  tee for the risk register.
+
+## Renders and clip
+
+Renders of our CAD only: [`render.png`](render.png) (library render), [`plug_closeup.png`](plug_closeup.png),
+[`mated.png`](mated.png), [`turntable.gif`](turntable.gif). Clip (unlisted):
+[5W9tGuU-A78](https://www.youtube.com/watch?v=5W9tGuU-A78), for the playlist "Autonomous CNT growth
+instrument: design progression" (Sterling adds it; the upload token cannot edit playlists).
+
+## Rebuild
+
+```bash
+python -c "import sys; sys.path.insert(0, 'cad/library'); import libcad as L; print(L.part('omega/KMQIN-062U-24')[2])"
+xvfb-run -a -s "-screen 0 1920x1080x24" python cad/library/omega/KMQIN-062U-24/recon/render.py --clip /tmp/kmqin.mp4
+```
+
+The fits need the photos (download them from the URLs above into a local folder and point the configs in
+`recon/fits/` at them), PyTorch and OpenCV: `recon/run_par4.sh recon/fits/b022_p3200.cfg.json`, then
+`recon/cq_validate.py build.py <out> '[{"cfg": ..., "res": ..., "ds": 1.575}]'`. The scripts are as run, with the runner's /tmp paths for frames and masks. The V1 method check uses
+`recon/smpw_masks.py`, `recon/sam_plug_masks.py` (SAM 2.1 through transformers), `recon/smpw_sfm.py`
+(pycolmap) and `recon/mvfit.py`.
