@@ -68,7 +68,8 @@ views:
       - {id: f2_front_b1, use: v, uv: [640, 345.5], sigma: 2.5}
       - {id: f2_front_bot, use: v, uv: [640, 408.5], sigma: 2.5}
       - {id: f2_top_back, use: v, uv: [640, 170.5], sigma: 2.5}
-      - {limb: mh, side: L, frac: 0.5, uv: [338.5, 420], sigma: 3.0}
+      - {limb: mh, side: L, frac: 0.9, uv: [361.5, 427], sigma: 1.5}   # dark measuring head under the furnace (alpha, scanline)
+      - {limb: mh, side: R, frac: 0.9, uv: [485.5, 427], sigma: 1.5}
       - {limb: guard, side: L, frac: 0.75, uv: [322.0, 390], sigma: 2.0}
       - {id: foot_front_L, uv: [220, 808.5], sigma: 2.5}
       - {id: foot_front_R, uv: [805, 808.5], sigma: 2.5}

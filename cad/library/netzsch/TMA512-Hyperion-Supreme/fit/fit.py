@@ -46,7 +46,7 @@ FREE = {
     "f2_dx": 60.0, "f2_dy": 80.0, "f2_d_ring": 50.0, "f2_d_band": 50.0, "f2_z_bot": 60.0,
     "f2_h_ring_bot": 40.0, "f2_h_band": 60.0, "f2_h_ring_top": 40.0,
     "col_dx": 80.0, "col_dy": 100.0, "col_d": 40.0, "tw_dx": 80.0, "tw_dy": 100.0, "tw_w": 60.0, "tw_d": 60.0, "tw_h_above_deck": 120.0,
-    "tw_cap_t": 15.0, "tb_h": 20.0, "tb_ext": 60.0, "arm_dy0": 40.0, "sel_dh": 30.0,
+    "tw_cap_t": 15.0, "tb_h": 20.0, "tb_ext": 60.0, "arm_dy0": 40.0, "sel_dh": 30.0, "mh_dx": 20.0,
     "gd_d": 60.0, "gd_z": 60.0, "kf_y": 60.0, "kf_z": 60.0, "kf_d": 30.0,
     "seam_z0": 40.0, "seam_z1": 40.0,
 }
@@ -54,7 +54,7 @@ PUBLISHED = {"W": 600.0, "D": 600.0}
 # Prior centers: the first reading of the sources (scaled by eye from the renders), fixed here so that a
 # re-run starting from the fitted geom.P defaults does not count the fit twice.
 PRIOR_CENTER = {
-    "tw_cap_t": 33.0, "tb_h": 40.0, "tb_ext": 60.0, "arm_dy0": -55.0, "sel_dh": 0.0,
+    "tw_cap_t": 33.0, "tb_h": 40.0, "tb_ext": 60.0, "arm_dy0": -55.0, "sel_dh": 0.0, "mh_dx": 0.0,
     "h_foot": 21.0, "z_plinth_top": 67.5, "Hb": 272.0, "deck_drop_back": 0.0, "plinth_inset": 4.0,
     "bar_h": 7.0, "foot_dx": 52.0, "foot_dy": 48.0, "bz_w_top": 290.0, "bz_w_bot": 279.0, "bz_z_top": 282.0,
     "bz_z_bot": 124.0, "bz_prot": 24.0, "scr_w": 160.0, "scr_h": 88.0, "scr_z_top": 260.0, "scr_tilt": 15.0,

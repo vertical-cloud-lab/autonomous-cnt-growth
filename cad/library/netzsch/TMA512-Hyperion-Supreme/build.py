@@ -98,8 +98,11 @@ def body_parts(p: P) -> dict:
         x = sx * W2
         shell = shell.cut(box(x - 1.0, x + 1.0, 118.0, 119.2, p.z_plinth_top + 4, p.Hb - 4) if sx < 0
                           else box(x - 1.0, x + 1.0, 118.0, 119.2, p.z_plinth_top + 4, p.Hb - 4))
-    # recess the light bar into the front top edge, and the bezel opening
+    # recess the light bar into the front top edge, and the pocket the bezel sits in
     shell = shell.cut(box(-W2 + p.corner_r, W2 - p.corner_r, -0.1, 3.0, p.Hb - p.bar_h, p.Hb + 0.1))
+    pts = [(-p.bz_w_bot / 2, p.bz_z_bot), (p.bz_w_bot / 2, p.bz_z_bot), (p.bz_w_top / 2, p.bz_z_top + 5),
+           (-p.bz_w_top / 2, p.bz_z_top + 5)]
+    shell = shell.cut(cq.Workplane("XZ").polyline(pts).close().extrude(-31.0).translate((0, -1.0, 0)))
     parts["body"] = Part(shell.val(), WHITE, "body")
     parts["deck_plate"] = Part(box(p.dp_x0 + 0.5, p.dp_x1 - 0.5, p.dp_y0 + 0.5, p.dp_y1 - 0.5,
                                    p.Hb - 2.0, p.Hb - 0.2).edges("|Z").fillet(4.0).val(), STEEL, "deck_plate")
@@ -167,11 +170,11 @@ def furnace_sic(p: P, x: float, y: float, dz: float = 0.0) -> dict:
     out = {}
     ring_b = cyl_z(p.f_d_ring, z0, z1, x, y)
     ring_b = ring_b.cut(box(x - 16, x + 16, y - p.f_d_ring / 2 - 1, y - p.f_d_ring / 2 + 6, z0 + 18, z0 + 30))
-    ring_b = ring_b.cut(cyl_z(62, z0 - 1, z1 + 1, x, y))   # bore for the sample holder
+    ring_b = ring_b.cut(cyl_z(62, z0 - 1, z1 + 1, x + p.mh_dx, y))   # bore for the sample holder, eccentric
     out["f1_ring_bot"] = Part(ring_b.val(), WHITE, "f1_ring_bot")
     out["f1_handle"] = Part(box(x - 15, x + 15, y - p.f_d_ring / 2 + 0.5, y - p.f_d_ring / 2 + 5, z0 + 19, z0 + 29).val(),
                             DARK, "f1_handle")
-    out["f1_band"] = Part(cyl_z(p.f_d_band, z1, z2, x, y).cut(cyl_z(62, z1 - 1, z2 - 30, x, y)).val(), CHARCOAL, "f1_band")
+    out["f1_band"] = Part(cyl_z(p.f_d_band, z1, z2, x, y).cut(cyl_z(62, z1 - 1, z2 - 30, x + p.mh_dx, y)).val(), CHARCOAL, "f1_band")
     out["f1_ring_top"] = Part(cyl_z(p.f_d_ring, z2, z3, x, y).val(), WHITE, "f1_ring_top")
     cx = x + p.sic_cap_dx
     cap = cyl_z(p.sic_cap_d, z3, z4 - 10, cx, y)
@@ -208,16 +211,25 @@ def furnace_steel(p: P, x: float, y: float, dz: float = 0.0) -> dict:
     return out
 
 
+def sample_axis(p: P):
+    """The sample (bore) axis: the measuring head and the SiC furnace's cap sit 9.3 and 9.5 (+/- 1.3) mm right of
+    the furnace housing's axis (fitted separately in S1 p.1), so the housing is eccentric to its bore."""
+    return p.xs + p.mh_dx, p.ys
+
+
 def column_parts(p: P, dz: float = 0.0, parked: bool = True) -> dict:
     """Measuring head on the deck, the furnace flange above it, the sample holder (support tube) and the
     parked furnace's stub."""
     out = {}
     z0 = p.Hb
-    out["meas_head"] = Part(cyl_z(p.mh_d, z0 - 2, z0 + p.mh_h, p.xs, p.ys).val(), DARK, "meas_head")
-    out["flange"] = Part(cyl_z(56, z0 + p.mh_h, p.f_z_bot + 4, p.xs, p.ys)
-                         .union(cyl_z(70, z0 + p.mh_h, z0 + p.mh_h + 14, p.xs, p.ys)).val(), STEEL, "flange")
-    # support tube (fused silica) with the sample at its top: inside the furnace when it is closed
-    out["support_tube"] = Part(cyl_z(16, p.f_z_bot + 4, p.f_z_bot + 4 + 150, p.xs, p.ys).val(), QUARTZ, "support_tube")
+    # dark measuring head housing up to the furnace's underside (S1 p.1: Ø fitted from its limbs), stainless
+    # flange in front of it and above (S1 p.1, S5 13:43.6), the furnace's bore closes over the flange
+    xa, ya = sample_axis(p)
+    out["meas_head"] = Part(cyl_z(p.mh_d, z0 - 2, p.f_z_bot - 2, xa, ya).val(), DARK, "meas_head")
+    out["flange"] = Part(cyl_z(56, p.f_z_bot - 2, p.f_z_bot + 4, xa, ya)
+                         .union(cyl_z(80, z0 + p.mh_h - 30, z0 + p.mh_h - 16, xa, ya - 22)).val(), STEEL, "flange")
+    # support tube (fused silica) with the sample at its top: inside the furnace's bore when it is closed
+    out["support_tube"] = Part(cyl_z(16, p.f_z_bot + 4, p.f_z_bot + 4 + 150, xa, ya).val(), QUARTZ, "support_tube")
     return out
 
 
@@ -251,10 +263,32 @@ def bar_xy(a, b, w, z0, z1) -> cq.Workplane:
 
 
 def swivel_axis(p: P):
-    """Swivel axis of the hoist: taken at the carrier tower's center (S5 7:45: 'move up the furnace and then
-    swivel it to the right'); the lift column is under the tower."""
+    """Swivel (lift column) axis. S5 7:45: "I just have to move up the furnace and then swivel it to the right and
+    then we have the silicon carbide furnace which becomes active", so both furnace positions lie on one circle
+    about the axis: it is on the perpendicular bisector of the two fitted furnace axes, taken at the point
+    nearest the tower's center (it falls inside the tower's footprint, under the carrier as in S5 7:50)."""
     x0, x1, y0, y1, *_ = geom.tower_box(p)
-    return (x0 + x1) / 2, (y0 + y1) / 2
+    tx, ty = (x0 + x1) / 2, (y0 + y1) / 2
+    ax, ay = p.xs, p.ys
+    bx, by = p.xs + p.f2_dx, p.ys + p.f2_dy
+    mx, my = (ax + bx) / 2, (ay + by) / 2
+    dx, dy = -(by - ay), bx - ax
+    n = math.hypot(dx, dy)
+    dx, dy = dx / n, dy / n
+    t = (tx - mx) * dx + (ty - my) * dy
+    return mx + t * dx, my + t * dy
+
+
+def swivel_geometry(p: P) -> dict:
+    """Radius, the angle between the two furnace positions, and the swapped (other furnace active) layout."""
+    sx, sy = swivel_axis(p)
+    a1 = math.degrees(math.atan2(p.ys - sy, p.xs - sx))
+    a2 = math.degrees(math.atan2(p.ys + p.f2_dy - sy, p.xs + p.f2_dx - sx))
+    r = math.hypot(p.xs - sx, p.ys - sy)
+    swap = a2 - a1                       # carrier turns by -swap to bring the parked furnace over the sample
+    a_left = math.radians(a1 - swap)     # the active furnace's parking spot after the swap
+    return {"axis": (sx, sy), "radius": r, "angle_active": a1, "angle_parked": a2, "swap_deg": swap,
+            "parked_left": (sx + r * math.cos(a_left), sy + r * math.sin(a_left))}
 
 
 def hoist_parts(p: P, dz: float = 0.0, config: str = "supreme") -> dict:
@@ -268,8 +302,6 @@ def hoist_parts(p: P, dz: float = 0.0, config: str = "supreme") -> dict:
     out["tower_base"] = Part(box(x0, x1 + p.tb_ext, y0, y1, p.Hb, z_b).edges("|Z").fillet(6.0).val(), CHARCOAL,
                              "tower_base")
     sx, sy = swivel_axis(p)
-    if dz > 0:
-        out["lift_column"] = Part(cyl_z(0.6 * min(p.tw_w, p.tw_d), z_b - 1, z_b + dz + 1, sx, sy).val(), DARK, "lift_column")
     t = box(x0, x1, y0, y1, z_b + dz, z_wt + dz).edges("|Z").fillet(8.0)
     t = t.cut(box(x0 + 12, x1 - 12, y0 - 1, y0 + 4, z_b + dz + 8, z_b + dz + 40))      # carriage slot (S5 13:43.6)
     out["tower"] = Part(t.val(), WHITE, "tower")
@@ -305,22 +337,46 @@ def h2_column(p: P) -> dict:
 
 
 # ------------------------------------------------------------------------------------------- assembly
-def build_parts(p: P = P(), state: str = "closed", h2: bool = False, config: str = "supreme") -> dict:
-    """state: 'closed' (furnaces down) or 'raised' (furnaces lifted by p.hoist_travel).
+CARRIER = ("f1_", "f2_", "tower", "tower_cap", "bracket_")   # parts that lift and swivel with the hoist
+STATES = {"closed": (0.0, 0.0), "raised": (1.0, 0.0), "raised_swapped": (1.0, -1.0), "swapped": (0.0, -1.0)}
+
+
+def build_parts(p: P = P(), state: str = "closed", h2: bool = False, config: str = "supreme",
+                lift: float | None = None, swivel: float | None = None) -> dict:
+    """state: 'closed' (SiC furnace down over the sample), 'raised' (lifted by p.hoist_travel), 'raised_swapped'
+    and 'swapped' (carrier turned so the parked furnace is over the sample; Supreme). lift (mm) and swivel (deg,
+    about swivel_axis) override the state, for animation.
     config: 'supreme' (double hoist: SiC furnace over the sample, steel furnace parked; S1 p.1) or
-    'select' (one SiC furnace on a single hoist; S1 p.9, S6). h2: the H2Secure option's gas column."""
+    'select' (one SiC furnace; S1 p.9, S6). h2: the H2Secure option's gas column."""
     if config not in ("supreme", "select"):
         raise ValueError(config)
-    dz = p.hoist_travel if state == "raised" else 0.0
+    fl, fs = STATES[state]
+    sw = swivel_geometry(p)
+    lift = fl * p.hoist_travel if lift is None else lift
+    swivel = fs * sw["swap_deg"] if swivel is None else swivel
     parts = {}
     parts.update(body_parts(p))
     parts.update(bezel_parts(p))
-    parts.update(column_parts(p, dz, parked=(config == "supreme")))
-    parts.update(furnace_sic(geom.for_config(p, config), p.xs, p.ys, dz))
+    parts.update(column_parts(geom.for_config(p, config), 0.0, parked=(config == "supreme")))
+    parts.update(furnace_sic(geom.for_config(p, config), p.xs, p.ys, 0.0))
     if config == "supreme":
-        parts.update(furnace_steel(p, p.xs + p.f2_dx, p.ys + p.f2_dy, dz))
+        parts.update(furnace_steel(p, p.xs + p.f2_dx, p.ys + p.f2_dy, 0.0))
     parts["guard"] = guard(p)
-    parts.update(hoist_parts(p, dz, config))
+    parts.update(hoist_parts(p, 0.0, config))
+    sx, sy = sw["axis"]
+    if lift or swivel:
+        for k, v in parts.items():
+            if k.startswith(CARRIER):
+                sh = v.shape
+                if swivel:
+                    sh = sh.rotate(cq.Vector(sx, sy, 0), cq.Vector(sx, sy, 1), swivel)
+                if lift:
+                    sh = sh.translate(cq.Vector(0, 0, lift))
+                v.shape = sh
+    if lift > 0:   # the lift column shows under the raised carrier (S5 7:48-7:54)
+        x0, x1, y0, y1, z_b, *_ = geom.tower_box(p)
+        parts["lift_column"] = Part(cyl_z(0.6 * min(p.tw_w, p.tw_d), z_b - 1, z_b + lift + 1, sx, sy).val(),
+                                    STEEL, "lift_column")
     if h2:
         parts.update(h2_column(p))
     return parts
@@ -333,16 +389,31 @@ def bbox(parts: dict):
 
 def datums(p: P = P()) -> dict:
     z = geom.f1_levels(p)
+    sw = swivel_geometry(p)
     return {
         "feet_plane": {"z": 0.0},
         "footprint": {"x": [-p.W / 2, p.W / 2], "y": [0.0, p.D], "note": "white body; KF port, bezel and rear connectors stick out"},
         "front_face": {"y": 0.0, "normal": [0, -1, 0]},
         "deck": {"z": round(p.Hb, 1), "note": "top cover and stainless deck plate (plate 2 mm lower)"},
-        "sample_axis": {"point": [round(p.xs, 1), round(p.ys, 1), round(p.Hb, 1)], "dir": [0, 0, 1]},
+        "sample_axis": {"point": [round(sample_axis(p)[0], 1), round(p.ys, 1), round(p.Hb, 1)], "dir": [0, 0, 1],
+                        "note": "bore axis; the furnace housing's axis is 9.3 mm to the left (x = %.1f)" % p.xs},
         "furnace_closed_underside": {"z": round(z[0], 1)},
         "furnace_closed_top_sic": {"z": round(z[4], 1)},
         "furnace_raised_underside": {"z": round(z[0] + p.hoist_travel, 1), "note": "hoist travel is an estimate"},
         "parked_furnace_axis": {"point": [round(p.xs + p.f2_dx, 1), round(p.ys + p.f2_dy, 1)]},
+        "swivel_axis": {"point": [round(sw["axis"][0], 1), round(sw["axis"][1], 1)], "dir": [0, 0, 1],
+                        "radius": round(sw["radius"], 1), "swap_deg": round(sw["swap_deg"], 1),
+                        "note": "inferred: equal-radius point inside the tower footprint (S5 7:45 lift then swivel)"},
+        "swapped_parking_axis": {"point": [round(sw["parked_left"][0], 1), round(sw["parked_left"][1], 1)],
+                                 "note": "where the SiC furnace hangs when the other furnace is active"},
+        "swing_envelope": {"center": [round(sw["axis"][0], 1), round(sw["axis"][1], 1)],
+                           "r_outer": round(sw["radius"] + p.f_d_ring / 2, 1),
+                           "angles_deg": [round(sw["angle_active"] - sw["swap_deg"], 1), round(sw["angle_parked"], 1)],
+                           "z": [round(z[0], 1), round(z[4] + p.hoist_travel, 1)],
+                           "note": "keep clear: furnaces swing through this sector at full lift"},
+        "tower_footprint": {"x": [round(geom.tower_box(p)[0], 1), round(geom.tower_box(p)[1], 1)],
+                            "y": [round(geom.tower_box(p)[2], 1), round(geom.tower_box(p)[3], 1)],
+                            "z_top": round(p.Hb + p.tw_h_above_deck, 1)},
         "tower_top": {"z": round(p.Hb + p.tw_h_above_deck, 1)},
         "kf_port": {"point": [-p.W / 2 - 16.0, round(p.kf_y, 1), round(p.kf_z, 1)], "dir": [-1, 0, 0], "size": "KF25 (estimate)"},
         "screen_center": {"point": [round(p.scr_x, 1),
@@ -388,15 +459,37 @@ def run_checks(p: P = P(), verbose: bool = True):
     f2t = parts["tower"].shape
     v2t = f2.intersect(f2t).Volume()
     check("parked furnace clears the tower", v2t < 1.0, f"overlap {v2t:.1f} mm3")
-    sx, sy = swivel_axis(p)
-    r1 = math.hypot(p.xs - sx, p.ys - sy)
-    r2 = math.hypot(p.xs + p.f2_dx - sx, p.ys + p.f2_dy - sy)
-    check("swivel radii to the two furnace axes agree within 40 mm (fit uncertainty about 20 mm)", abs(r1 - r2) < 40,
-          f"active {r1:.1f} mm, parked {r2:.1f} mm about the tower center ({sx:.1f}, {sy:.1f})")
+    sw = swivel_geometry(p)
+    sx, sy = sw["axis"]
+    x0, x1, y0, y1, *_ = geom.tower_box(p)
+    check("swivel axis lies inside the carrier tower's footprint", x0 < sx < x1 and y0 < sy < y1,
+          f"axis ({sx:.1f}, {sy:.1f}), radius {sw['radius']:.1f} mm, swap {sw['swap_deg']:.1f} deg; tower x {x0:.1f}..{x1:.1f}, "
+          f"y {y0:.1f}..{y1:.1f}")
+    sp = build_parts(p, "swapped")
+    bb2 = cq.Compound.makeCompound([sp[k].shape for k in ("f2_ring_bot",)]).BoundingBox()
+    off = math.hypot(bb2.center.x - p.xs, bb2.center.y - p.ys)
+    check("swapped: the parked furnace lands where the active one was", off < 0.5, f"{off:.2f} mm off")
+    body = parts["body"].shape
+    fl = cq.Compound.makeCompound([sp[k].shape for k in ("f1_ring_bot", "f1_band", "f1_ring_top", "f1_cap")])
+    v_fb = fl.intersect(body).Volume()
+    check("swapped: the SiC furnace parked over the left side clears the body", v_fb < 1.0,
+          f"overlap {v_fb:.1f} mm3; it overhangs the left side to x = {fl.BoundingBox().xmin:.1f} mm")
+    # swing at full lift: furnaces clear the guard, the base block and the measuring head in 11 steps
+    fixed = cq.Compound.makeCompound([parts[k].shape for k in ("guard", "tower_base", "meas_head", "flange", "support_tube")])
+    worst = 0.0
+    for k in range(11):
+        mid = build_parts(p, lift=p.hoist_travel, swivel=sw["swap_deg"] * -k / 10)
+        moving = cq.Compound.makeCompound([mid[n].shape for n in mid if n.startswith(("f1_", "f2_"))])
+        worst = max(worst, moving.intersect(fixed).Volume())
+    check("swing at full lift clears the guard, base block, measuring head and sample holder", worst < 1.0,
+          f"worst overlap {worst:.1f} mm3 over 11 steps of {sw['swap_deg']:.1f} deg")
     check("guard clears the furnace ring", p.gd_d / 2 - p.gd_wire / 2 > p.f_d_ring / 2,
           f"radial clearance {p.gd_d / 2 - p.gd_wire / 2 - p.f_d_ring / 2:.1f} mm")
-    check("sample axis inside the deck plate", p.dp_x0 + 60 < p.xs < p.dp_x1 - 60 and p.dp_y0 + 60 < p.ys < p.dp_y1 - 60,
-          f"({p.xs:.1f}, {p.ys:.1f})")
+    xa, ya = sample_axis(p)
+    check("sample axis inside the deck plate", p.dp_x0 + 60 < xa < p.dp_x1 - 60 and p.dp_y0 + 60 < ya < p.dp_y1 - 60,
+          f"({xa:.1f}, {ya:.1f})")
+    hole = math.hypot(xa - p.xs, 0) + 8 < 31
+    check("sample holder (Ø16) fits the eccentric furnace bore (Ø62)", hole, f"bore offset {xa - p.xs:.1f} mm")
     raised = build_parts(p, "raised")
     sup_top = p.f_z_bot + 4 + 150
     under = geom.f1_levels(p)[0] + p.hoist_travel

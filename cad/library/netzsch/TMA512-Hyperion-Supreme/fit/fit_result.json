@@ -5,12 +5,12 @@
   "V2",
   "V8"
  ],
- "cost": 36.054158269587234,
- "dof": 162,
- "residual_sd_norm": 0.667,
+ "cost": 36.13052637564602,
+ "dof": 163,
+ "residual_sd_norm": 0.666,
  "params": {
   "W": {
-   "value": 598.35,
+   "value": 598.39,
    "sd": 4.81,
    "prior_center": 600.0,
    "prior_sd": 5.0,
@@ -31,14 +31,14 @@
    "constrained": true
   },
   "z_plinth_top": {
-   "value": 75.84,
+   "value": 75.85,
    "sd": 3.12,
    "prior_center": 67.5,
    "prior_sd": 30.0,
    "constrained": true
   },
   "Hb": {
-   "value": 284.78,
+   "value": 284.8,
    "sd": 3.76,
    "prior_center": 272.0,
    "prior_sd": 40.0,
@@ -52,7 +52,7 @@
    "constrained": true
   },
   "plinth_inset": {
-   "value": 4.09,
+   "value": 4.08,
    "sd": 9.95,
    "prior_center": 4.0,
    "prior_sd": 10.0,
@@ -73,35 +73,35 @@
    "constrained": true
   },
   "foot_dy": {
-   "value": 50.31,
+   "value": 50.3,
    "sd": 12.62,
    "prior_center": 48.0,
    "prior_sd": 40.0,
    "constrained": true
   },
   "bz_w_top": {
-   "value": 291.99,
+   "value": 292.01,
    "sd": 2.74,
    "prior_center": 290.0,
    "prior_sd": 60.0,
    "constrained": true
   },
   "bz_w_bot": {
-   "value": 292.36,
+   "value": 292.38,
    "sd": 2.71,
    "prior_center": 279.0,
    "prior_sd": 60.0,
    "constrained": true
   },
   "bz_z_top": {
-   "value": 294.98,
+   "value": 295.01,
    "sd": 3.97,
    "prior_center": 282.0,
    "prior_sd": 40.0,
    "constrained": true
   },
   "bz_z_bot": {
-   "value": 135.38,
+   "value": 135.39,
    "sd": 3.45,
    "prior_center": 124.0,
    "prior_sd": 40.0,
@@ -115,21 +115,21 @@
    "constrained": true
   },
   "scr_w": {
-   "value": 159.86,
+   "value": 159.88,
    "sd": 1.62,
    "prior_center": 160.0,
    "prior_sd": 40.0,
    "constrained": true
   },
   "scr_h": {
-   "value": 88.6,
+   "value": 88.61,
    "sd": 1.0,
    "prior_center": 88.0,
    "prior_sd": 40.0,
    "constrained": true
   },
   "scr_z_top": {
-   "value": 268.56,
+   "value": 268.58,
    "sd": 3.71,
    "prior_center": 260.0,
    "prior_sd": 40.0,
@@ -150,84 +150,84 @@
    "constrained": true
   },
   "xs": {
-   "value": -96.52,
+   "value": -96.5,
    "sd": 1.26,
    "prior_center": -95.0,
    "prior_sd": 80.0,
    "constrained": true
   },
   "ys": {
-   "value": 253.82,
+   "value": 253.9,
    "sd": 4.36,
    "prior_center": 250.0,
    "prior_sd": 80.0,
    "constrained": true
   },
   "mh_d": {
-   "value": 143.72,
-   "sd": 6.06,
+   "value": 118.33,
+   "sd": 2.27,
    "prior_center": 128.0,
    "prior_sd": 50.0,
    "constrained": true
   },
   "f_d_ring": {
-   "value": 158.22,
+   "value": 158.25,
    "sd": 2.17,
    "prior_center": 158.0,
    "prior_sd": 50.0,
    "constrained": true
   },
   "f_d_band": {
-   "value": 148.08,
+   "value": 148.12,
    "sd": 2.4,
    "prior_center": 151.0,
    "prior_sd": 50.0,
    "constrained": true
   },
   "f_z_bot": {
-   "value": 336.58,
+   "value": 336.61,
    "sd": 4.13,
    "prior_center": 340.0,
    "prior_sd": 60.0,
    "constrained": true
   },
   "f_h_ring_bot": {
-   "value": 75.22,
+   "value": 75.23,
    "sd": 1.86,
    "prior_center": 70.0,
    "prior_sd": 40.0,
    "constrained": true
   },
   "f_h_band": {
-   "value": 118.86,
+   "value": 118.87,
    "sd": 1.91,
    "prior_center": 118.0,
    "prior_sd": 60.0,
    "constrained": true
   },
   "f_h_ring_top": {
-   "value": 71.58,
+   "value": 71.59,
    "sd": 2.1,
    "prior_center": 70.0,
    "prior_sd": 40.0,
    "constrained": true
   },
   "sic_cap_d": {
-   "value": 111.62,
+   "value": 111.63,
    "sd": 2.21,
    "prior_center": 108.0,
    "prior_sd": 40.0,
    "constrained": true
   },
   "sic_cap_h": {
-   "value": 79.32,
+   "value": 79.33,
    "sd": 3.08,
    "prior_center": 72.0,
    "prior_sd": 40.0,
    "constrained": true
   },
   "sic_cap_dx": {
-   "value": 9.5,
+   "value": 9.48,
    "sd": 1.27,
    "prior_center": 8.0,
    "prior_sd": 20.0,
@@ -241,7 +241,7 @@
    "constrained": true
   },
   "f2_dy": {
-   "value": 136.05,
+   "value": 136.01,
    "sd": 7.68,
    "prior_center": 30.0,
    "prior_sd": 80.0,
@@ -262,70 +262,70 @@
    "constrained": false
   },
   "f2_z_bot": {
-   "value": 338.63,
+   "value": 338.64,
    "sd": 4.86,
    "prior_center": 352.0,
    "prior_sd": 60.0,
    "constrained": true
   },
   "f2_h_ring_bot": {
-   "value": 61.37,
+   "value": 61.38,
    "sd": 3.49,
    "prior_center": 56.0,
    "prior_sd": 40.0,
    "constrained": true
   },
   "f2_h_band": {
-   "value": 105.52,
+   "value": 105.53,
    "sd": 3.57,
    "prior_center": 100.0,
    "prior_sd": 60.0,
    "constrained": true
   },
   "f2_h_ring_top": {
-   "value": 64.45,
+   "value": 64.46,
    "sd": 3.65,
    "prior_center": 60.0,
    "prior_sd": 40.0,
    "constrained": true
   },
   "col_dx": {
-   "value": -135.16,
-   "sd": 21.03,
+   "value": -135.18,
+   "sd": 21.04,
    "prior_center": -10.0,
    "prior_sd": 80.0,
    "constrained": true
   },
   "col_dy": {
-   "value": 192.7,
+   "value": 192.71,
    "sd": 96.54,
    "prior_center": 150.0,
    "prior_sd": 100.0,
    "constrained": false
   },
   "col_d": {
-   "value": 61.15,
+   "value": 61.16,
    "sd": 6.23,
    "prior_center": 70.0,
    "prior_sd": 40.0,
    "constrained": true
   },
   "tw_dx": {
-   "value": -13.89,
+   "value": -13.91,
    "sd": 28.12,
    "prior_center": -95.0,
    "prior_sd": 80.0,
    "constrained": true
   },
   "tw_dy": {
-   "value": 259.04,
-   "sd": 7.21,
+   "value": 258.98,
+   "sd": 7.2,
    "prior_center": 150.0,
    "prior_sd": 100.0,
    "constrained": true
   },
   "tw_w": {
-   "value": 87.95,
+   "value": 87.96,
    "sd": 56.18,
    "prior_center": 110.0,
    "prior_sd": 60.0,
@@ -339,7 +339,7 @@
    "constrained": true
   },
   "tw_h_above_deck": {
-   "value": 398.91,
+   "value": 398.94,
    "sd": 5.32,
    "prior_center": 420.0,
    "prior_sd": 120.0,
@@ -374,14 +374,21 @@
    "constrained": false
   },
   "sel_dh": {
-   "value": 16.77,
+   "value": 16.78,
    "sd": 5.97,
    "prior_center": 0.0,
    "prior_sd": 30.0,
    "constrained": true
   },
+  "mh_dx": {
+   "value": 9.27,
+   "sd": 1.29,
+   "prior_center": 0.0,
+   "prior_sd": 20.0,
+   "constrained": true
+  },
   "gd_d": {
-   "value": 174.49,
+   "value": 174.56,
    "sd": 4.49,
    "prior_center": 196.0,
    "prior_sd": 60.0,
@@ -402,7 +409,7 @@
    "constrained": true
   },
   "kf_z": {
-   "value": 261.12,
+   "value": 261.15,
    "sd": 4.47,
    "prior_center": 238.0,
    "prior_sd": 60.0,
@@ -416,14 +423,14 @@
    "constrained": false
   },
   "seam_z0": {
-   "value": 232.43,
+   "value": 232.44,
    "sd": 3.65,
    "prior_center": 210.0,
    "prior_sd": 40.0,
    "constrained": true
   },
   "seam_z1": {
-   "value": 180.54,
+   "value": 180.56,
    "sd": 3.46,
    "prior_center": 159.0,
    "prior_sd": 40.0,
@@ -432,11 +439,11 @@
  },
  "cameras": {
   "V1": {
-   "n_obs": 61,
-   "rms_px": 0.57,
+   "n_obs": 62,
+   "rms_px": 0.56,
    "max_px": 1.78,
-   "f_px": 2859.5,
-   "fov_h_deg": 20.96,
+   "f_px": 2859.0,
+   "fov_h_deg": 20.97,
    "cx": 529.0,
    "cy": 507.5,
    "k1": 0.0,
@@ -444,20 +451,20 @@
    "elevation_deg": 6.34,
    "camera_center_mm": [
     27.7,
-    -2468.3,
+    -2468.1,
     550.6
    ],
    "rvec": [
-    1.681482,
-    0.004117,
-    -0.004176
+    1.681502,
+    0.004109,
+    -0.004185
    ],
    "C_exact": [
-    27.681,
-    -2468.341,
-    550.568
+    27.685,
+    -2468.094,
+    550.611
    ],
-   "f_exact": 2859.452,
+   "f_exact": 2858.961,
    "k1_exact": 0.0,
    "cx_exact": 529.0,
    "cy_exact": 507.5,
@@ -484,7 +491,7 @@
    "n_obs": 41,
    "rms_px": 1.39,
    "max_px": 4.51,
-   "f_px": 3134.1,
+   "f_px": 3134.2,
    "fov_h_deg": 34.06,
    "cx": 960.0,
    "cy": 540.0,
@@ -492,22 +499,22 @@
    "azimuth_deg": -29.47,
    "elevation_deg": 9.35,
    "camera_center_mm": [
-    -680.4,
-    -967.0,
+    -680.5,
+    -967.1,
     398.7
    ],
    "rvec": [
-    1.692674,
-    -0.440964,
-    0.381005
+    1.692671,
+    -0.440973,
+    0.381014
    ],
    "C_exact": [
-    -680.43,
-    -966.967,
-    398.708
+    -680.52,
+    -967.083,
+    398.745
    ],
-   "f_exact": 3134.051,
-   "k1_exact": -0.27015356610932584,
+   "f_exact": 3134.222,
+   "k1_exact": -0.2702155923498424,
    "cx_exact": 960.0,
    "cy_exact": 540.0,
    "worst": [
@@ -533,8 +540,8 @@
    "n_obs": 36,
    "rms_px": 0.51,
    "max_px": 1.88,
-   "f_px": 2304.8,
-   "fov_h_deg": 18.6,
+   "f_px": 2304.5,
+   "fov_h_deg": 18.61,
    "cx": 377.5,
    "cy": 267.5,
    "k1": 0.0,
@@ -542,20 +549,20 @@
    "elevation_deg": 6.6,
    "camera_center_mm": [
     -1281.7,
-    -4453.6,
+    -4453.2,
     881.5
    ],
    "rvec": [
-    1.676026,
-    -0.212067,
-    0.185187
+    1.676033,
+    -0.212085,
+    0.185205
    ],
    "C_exact": [
-    -1281.66,
-    -4453.65,
-    881.477
+    -1281.654,
+    -4453.166,
+    881.489
    ],
-   "f_exact": 2304.849,
+   "f_exact": 2304.451,
    "k1_exact": 0.0,
    "cx_exact": 377.5,
    "cy_exact": 267.5,
@@ -581,36 +588,36 @@
   "V8": {
    "n_obs": 44,
    "rms_px": 1.52,
-   "max_px": 8.01,
-   "f_px": 3708.1,
-   "fov_h_deg": 29.03,
+   "max_px": 8.0,
+   "f_px": 3707.2,
+   "fov_h_deg": 29.04,
    "cx": 960.0,
    "cy": 540.0,
    "k1": 0.0,
    "azimuth_deg": -14.8,
    "elevation_deg": 4.26,
    "camera_center_mm": [
-    -1599.1,
-    -5039.6,
+    -1599.0,
+    -5038.7,
     948.5
    ],
    "rvec": [
-    1.634714,
-    -0.214473,
-    0.195192
+    1.634716,
+    -0.21449,
+    0.195208
    ],
    "C_exact": [
-    -1599.068,
-    -5039.574,
-    948.524
+    -1598.96,
+    -5038.673,
+    948.516
    ],
-   "f_exact": 3708.136,
+   "f_exact": 3707.246,
    "k1_exact": 0.0,
    "cx_exact": 960.0,
    "cy_exact": 540.0,
    "worst": [
     [
-     8.01,
+     8.0,
      "f1_ring_bot"
     ],
     [

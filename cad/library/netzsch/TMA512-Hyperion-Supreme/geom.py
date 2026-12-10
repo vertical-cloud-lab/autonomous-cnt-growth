@@ -31,7 +31,7 @@ class P:
     deck_drop_back: float = -3.7 # the top cover's back edge sits this much lower than its front edge
     plinth_inset: float = 4.0   # the plinth is set back from the body faces
     bar_h: float = 8.5          # LED light bar height (the teal strip along the top front edge)
-    seam_z: tuple = (232.4, 180.5)  # horizontal joints between the three front panels
+    seam_z: tuple = (232.4, 180.6)  # horizontal joints between the three front panels
     corner_r: float = 6.0       # vertical edge radius of the body
     foot_d: float = 42.0        # leveling foot pad diameter
     foot_dx: float = 37.1       # foot center inset from the body's side faces
@@ -54,12 +54,14 @@ class P:
     dp_x1: float = 90.0
     dp_y0: float = 40.0
     dp_y1: float = 420.0
-    # ---- measuring position: the sample axis (vertical)
+    # ---- measuring position: (xs, ys) is the active furnace housing's axis; the sample (bore) axis is mh_dx
+    # to its right (the measuring head and the SiC cap both sit there; build.sample_axis)
     xs: float = -96.5
-    ys: float = 253.8
+    ys: float = 253.9
     # measuring head (dark round housing on the deck, under the active furnace) and furnace flange
-    mh_d: float = 143.7
-    mh_h: float = 34.0
+    mh_d: float = 118.3
+    mh_h: float = 34.0          # stainless flange collar starts this far above the deck
+    mh_dx: float = 9.3          # sample (bore) axis and measuring head: x offset from the housing axis (S1 p.1)
     # ---- active furnace F1 (SiC in the brochure render; the parameters are the furnace body's)
     f_d_ring: float = 158.2     # white end rings
     f_d_band: float = 148.1     # dark middle band
@@ -72,7 +74,7 @@ class P:
     sic_cap_dx: float = 9.5     # the finned cap sits right of the furnace axis in S1's render
     # ---- parked furnace F2 (steel furnace with a top valve, in the render)
     f2_dx: float = 178.5        # its axis relative to the sample axis, in x and y
-    f2_dy: float = 136.1
+    f2_dy: float = 136.0
     f2_d_ring: float = 160.0
     f2_d_band: float = 154.0
     f2_z_bot: float = 338.6
@@ -82,7 +84,7 @@ class P:
     # ---- H2Secure option: gray gas-line column at the left rear (S1 p.9), not part of the hoist
     col_dx: float = -135.2       # column axis relative to the sample axis
     col_dy: float = 150.0
-    col_d: float = 61.1
+    col_d: float = 61.2
     # ---- furnace hoist (vyrlophdTXE 7:45-7:54): a white carrier tower behind and left of the active furnace
     # lifts the furnace(s) on a dark column and swivels about it; dark cap on top; on the Select a dark arm
     # runs forward from the cap over the furnace's finned cap (S1 p.9, S6 1:50.5). Dark base block on the deck.
@@ -98,7 +100,7 @@ class P:
     sel_dh: float = 16.8         # Select's SiC furnace (S1 p.9, S6): lower ring reaches this much lower
     hoist_travel: float = 250.0 # furnace lift (TMA 402 platform: 650 -> 900 mm with the furnace open)
     # ---- teal wire guard around the active furnace's lower ring
-    gd_d: float = 174.5
+    gd_d: float = 174.6
     gd_z: float = 382.0
     gd_wire: float = 6.0
     # ---- vacuum port on the left side panel (KF flange with clamp)
@@ -255,7 +257,7 @@ def limbs(p: P) -> dict:
         "f2_ring_bot": (x2, y2, p.f2_d_ring / 2, w0, w1),
         "f2_band": (x2, y2, p.f2_d_band / 2, w1, w2),
         "f2_ring_top": (x2, y2, p.f2_d_ring / 2, w2, w3),
-        "mh": (p.xs, p.ys, p.mh_d / 2, p.Hb, p.Hb + p.mh_h),
+        "mh": (p.xs + p.mh_dx, p.ys, p.mh_d / 2, p.Hb, p.f_z_bot - 2.0),   # dark measuring head, up to the furnace
         "guard": (p.xs, p.ys, p.gd_d / 2, p.Hb, p.gd_z),
         "column": (cx, cy, p.col_d / 2, p.Hb, p.Hb + p.tw_h_above_deck),
     }
