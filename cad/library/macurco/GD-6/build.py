@@ -44,9 +44,9 @@ MEAS_TO_PART = (-0.4, -2.15)   # measurement frame (window center line; top edge
 R_PLAN = 3.5              # plan-view corner radius [orthophoto, +/- 1.0]
 R_FRONT = 1.5             # front-edge round-over [orthophoto rim, +/- 0.7]
 T_WALL = 2.0              # cover wall thickness [estimate, low]
-D_TOTAL = 55.4            # flange back to front face [side photos 55.4 / 55.6; published 2 1/8 in. = 53.975]
-D_HOUSING = 39.5          # housing back face to front face [side photos 39.2 / 39.8]
-Z_BACK = D_TOTAL - D_HOUSING   # 15.9: housing back face = raised face of the 5/8 in. raised cover
+D_TOTAL = 2.125 * IN      # 53.975 flange back to front face [size line 2 1/8 in.; side photos 54.5-55.6 +/- 1.5]
+Z_BACK = 0.625 * IN       # 15.875 housing back face = raised face of the 5/8 in. raised cover [side photos 14.5-16.0]
+D_HOUSING = D_TOTAL - Z_BACK   # 38.1 housing back face to front face [side photos 39.2-40.0 +/- 1.5]
 T_BASE = 4.0              # base plate (housing back) thickness [estimate, low]
 # 4 in. square one-device raised cover (galvanized steel)
 FLANGE = 104.0            # flange square [side photos 104.1 / 104.2; SfM 103.4 if centered]
@@ -148,7 +148,7 @@ def outline_at(z: float) -> tuple[float, float]:
     return W_BACK + (W_FRONT - W_BACK) * f, H + (H_FRONT - H) * f
 
 
-DRAFT = math.degrees(math.atan((H - H_FRONT) / 2 / D_HOUSING))   # about 3.3 deg per side
+DRAFT = math.degrees(math.atan((H - H_FRONT) / 2 / D_HOUSING))   # about 3.5 deg per side
 
 
 def inner_at(z: float) -> tuple[float, float]:
@@ -455,7 +455,7 @@ PART_STYLE = {   # name: (color, confidence)
     "contact_strip": ("#1f8a4c", "low"),
     "sensor_holder": ("#1b1b1b", "medium: outline (video); low: height"),
     "center_standoff": ("#c0c4c8", "medium"),
-    "sensor": ("#e8e8f0", "medium: position (video, +/-3 mm); low: GD-6 sensor type and size"),
+    "sensor": ("#8a8f96", "medium: position (video, +/-3 mm); low: GD-6 sensor type and size"),
     "sensor_cap": ("#1b1b1b", "low"),
     "sensor_socket": ("#1f8a4c", "low"),
     "box_4s": ("#c7ccd1", "trade standard (accessory, contractor-supplied)"),

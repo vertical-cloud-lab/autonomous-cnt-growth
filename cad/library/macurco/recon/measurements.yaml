@@ -21,9 +21,9 @@ envelope:
   housing_draft_deg_per_side_superseded: {value: 1.0, sd: 0.6, superseded_by: front_outline.taper_deg_per_side, from: "side photo height 303 px at the back vs 297 px at the front (1.8 deg); kbd front height vs published (<0.7 deg)"}
   plan_corner_radius: {value: 3.5, sd: 1.0, from: "kbd orthophoto, 1 mm grid at the two clean top corners"}
   front_edge_roundover: {value: 1.5, sd: 0.7, from: "lighter rim along the front edges in the orthophoto"}
-  housing_depth: {value: 39.5, sd: 0.5, from: "side photos (H-scaled): GD-6 39.2, OX-6 39.8, front face to the housing's back face"}
-  plate_raise: {value: 15.9, sd: 0.3, from: "side photos: flange back to housing back 16.0 and 15.7 = a 5/8 in. raised one-device 4 in. square cover (15.875)"}
-  total_depth: {value: 55.4, sd: 0.7, from: "side photos 55.4 and 55.6; bench SfM 57.2 +/- 2 (bench plane tilted 2.4 deg); flange-plane sweep 51-55", published: "2 1/8 in. = 53.975 (55.4 rounds to 2 1/8 in. at the size line's 1/8 in. resolution)"}
+  housing_depth: {value: 38.1, sd: 1.5, adopted: "2 1/8 in. total - 5/8 in. plate raise = 38.1", measured: "side photos (H-scaled): GD-6 39.2, OX-6 39.8, front face to the housing's back face; +/-1.5 for the photos' perspective (camera 470-600 mm away, features at other depths)"}
+  plate_raise: {value: 15.875, sd: 0.5, from: "side photos: flange back to housing back 16.0 and 15.7 = a 5/8 in. raised one-device 4 in. square cover (15.875)"}
+  total_depth: {value: 53.975, sd: 0.8, adopted: "published 2 1/8 in. (size line resolution 1/8 in.; metric 5.3 cm GD-6, 5.4 cm OX-6)", measured: "side photos 55.4 and 55.6 +/- 1.5 (perspective); bench SfM 57.2 +/- 2 (bench plane tilted 2.4 deg); flange-plane sweep 51-55", silhouettes: "bench housing IoU rises as the housing gets shallower (0.966 at 41 mm, 0.971 at 38.1, 0.978 at 34) with no optimum: near-frontal views do not constrain depth, so the size line sets it (recon/validation/depth_sweep_v2.json)"}
   flange_square: {value: 104.0, sd: 0.5, from: "side photos (H-scaled) 104.1, 104.2 tall; kbd flange-plane orthophoto right edge 51.5-51.7 from the housing center line in 3 frames (103.4 if centered)", published: "the size line's '4' (in.) is the plate, the widest part"}
   flange_thickness: {value: 1.0, sd: 0.4, from: "estimate for a drawn 4S cover; not resolved in any image"}
 front:   # kbd-scaled orthophoto of the bench GD-6 (frame t 7.23 s), 0.1 mm/px; +/-0.5 unless noted
@@ -72,6 +72,7 @@ inside_cover_off:   # Macurco video Ny-sYd2jNUs t 145 s (TX-6, same chassis); PC
   sensor_socket: {center: [0.0, -35.5], note: "behind the lower grille and the bottom slots"}
   board: "white PCB about 70 x 104 on four nylon snap standoffs; black sensor holder carrying the hex standoff the cover screw threads into; RT1-type power relay (29.0 x 12.7 x 15.7), small signal relay, electrolytic capacitor, header"
 validation_bench:   # recon/val_validate_v1.py, val_keypoints.py; SAM 2.1 masks (holes filled) in 8 registered bench views
+  final_model: "published depth (53.975 total, 38.1 housing): housing IoU 0.960-0.975 (t000-t008), 0.947 at t009; unit IoU 0.963-0.970, 0.935 at t009; window IoU 0.948-0.959; housing contour rms 5.6-12.6 px; bottom-edge residual +1.3 to +1.75 mm (was +1.5 to +2.0); recon/validation/val_v2.json"
   housing_iou: {old_model: "0.935-0.939 (t000-t008)", new_model: "0.957-0.971 (t000-t008), 0.947 at t009 (housing cut by the frame edge)"}
   housing_contour_rms_px: {old_model: "14.5-17.9", new_model: "6.8-13.1"}
   unit_iou_with_plate: {old_model: "0.926-0.940", new_model: "0.961-0.970"}
