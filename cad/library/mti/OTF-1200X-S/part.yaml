@@ -89,7 +89,7 @@ dimensions:   # every parameter of build.py's P, with its source and confidence 
 derived:   # from the parameters (geometry() in build.py)
   tube_axis_above_floor: {value: 282.8, uncertainty: "+4 / -1", note: "split plane from the camera fit (282.7 to 282.8 over the plausible setbacks); MTI's open height gives 285; the flange silhouettes in the same photo give 286 (3.0 to 4.2 mm above the model axis)"}
   closed_envelope_casing: {L: 349.7, W: 393.0, H: 400.0, note: "W includes the 3 mm controller bezel and front lip"}
-  closed_envelope_all: {L: 405.3, W: 393.0, H: 400.0, note: "L includes the thermocouple connector (-X) and the terminal box, conduit and E-stop (+X)"}
+  closed_envelope_all: {L: 406.0, W: 393.0, H: 400.0, note: "L includes the thermocouple connector (-X) and the terminal box, conduit and E-stop (+X)"}
   open_envelope_90deg: {W: 442.2, H_casing: 557.8, H_with_latch_lever: 570.8}
 
 datums:   # furnace frame, mm; build.py datums() returns the same, computed from the parameters
@@ -114,11 +114,16 @@ datums:   # furnace frame, mm; build.py datums() returns the same, computed from
 
 joints_and_interfaces:
   - "Split hinge: two butt hinges on the rear face, knuckle axis along X at y = 140, z = 0 (on the split plane, 5 mm behind the chamber); the lid group (shell, end caps, liner, latch lever, thermocouple connector) rotates about it, 0 to 90 deg (build(open_deg=...))."
-  - "Front draw latch: lever on the lid, keeper on the lower half, centered at x = 0 on the front face; 39 mm above and 28 mm below the split."
+  - "Hinge knuckles: each hinge's knuckle is split at its center with a 0.5 mm gap (body leaf -X half, lid leaf +X half), and each leaf is relieved around the other's knuckle, so the lid turns without touching the body."
+  - "Front draw latch: lever on the lid, keeper on the lower half, centered at x = 0 on the front face, 39 mm above and 28 mm below the split; the strap's lower end bears on the keeper's top face."
   - "Tube ports: 50 mm bore through each blue end cap (x = -165 and +165), 26 mm channel through the liner ends; the tube rests in the lower half's channel and the lid closes over it."
   - "Chamber to base: four standoffs (x +/-103, y -100 / +100, 21.5 mm tall) leave a cooling-air gap over the base's top plate."
   - "Cable exits: terminal box on the +X end cap, flexible conduit down to a gland on the base's +X side; thermocouple connector on the lid's -X end cap; IEC power inlet with fuse on the rear, +X side; E-stop on the +X side."
   - "Feet: four rubber feet, 30 mm diameter, 23.5 mm tall, 32 mm in from the base faces."
+
+checks:
+  interference: "python build.py --check: exact OpenCascade booleans over every pair of parts closed, then the lid group against everything else at 15, 30, 45, 60, 75 and 90 deg with the tube in place: no overlap above 1 mm3 (pass, 2026-12-10). It first found the hinge leaves crossing the other leaf's knuckle, the latch strap inside its keeper, the panel overlay's square corners in its rounded recess and the conduit's tilted end inside its gland; all four fixed."
+  envelope: "python build.py prints the closed and 90 deg envelopes"
 
 fidelity:   # compared at the same view in /tmp (renders and overlays not committed: they contain MTI's photo)
   method: "pinhole camera fitted to 12 points on MTI's front photo (rms 4.2 px = 0.9 mm, max 6.9 px = 1.5 mm); the model rendered through the fitted camera and its edges overlaid on the photo; envelopes compared with MTI's page"

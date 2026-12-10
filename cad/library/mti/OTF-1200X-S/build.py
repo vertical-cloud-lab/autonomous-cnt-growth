@@ -227,8 +227,14 @@ def _hinges(p: P, g: dict) -> dict:
                     leaf_b = leaf_b.union(head)
                 else:
                     leaf_t = leaf_t.union(head)
-        out[f"hinge_{side}_body"] = (leaf_b.union(knuckle.intersect(box(x0, xc, yh - 5, yh + 5, -5, 5))), "chrome", "steel")
-        out[f"hinge_{side}_lid"] = (leaf_t.union(knuckle.intersect(box(xc, x1, yh - 5, yh + 5, -5, 5))), "chrome", "steel")
+        # the knuckle is split at the hinge center with a 0.5 mm gap: the body leaf carries the -X half,
+        # the lid leaf the +X half; each leaf is relieved 0.5 mm around the other leaf's knuckle
+        k_body = knuckle.intersect(box(x0, xc - 0.25, yh - 5, yh + 5, -5, 5))
+        k_lid = knuckle.intersect(box(xc + 0.25, x1, yh - 5, yh + 5, -5, 5))
+        leaf_b = leaf_b.cut(cyl(4.5, (xc - 0.25, yh, 0.0), (1, 0, 0), p.hinge_w / 2 + 0.25))
+        leaf_t = leaf_t.cut(cyl(4.5, (x0, yh, 0.0), (1, 0, 0), p.hinge_w / 2 + 0.25))
+        out[f"hinge_{side}_body"] = (leaf_b.union(k_body), "chrome", "steel")
+        out[f"hinge_{side}_lid"] = (leaf_t.union(k_lid), "chrome", "steel")
     return out
 
 
@@ -237,7 +243,8 @@ def _latch(p: P, g: dict) -> dict:
     w = p.latch_w
     lever = (box(-w / 2, w / 2, y0 - p.latch_proud, y0, 4.0, p.latch_up)
              .edges("|Y").fillet(3.0)
-             .union(box(-w / 2 + 6, w / 2 - 6, y0 - p.latch_proud + 2, y0 - 2, -p.latch_down + 6, 6.0)))
+             .union(box(-w / 2 + 6, w / 2 - 6, y0 - p.latch_proud + 2, y0 - 2, -p.latch_down + 9.0, 6.0)))
+    # the strap's lower end bears on the keeper's top face (the draw latch pulls the lid down on it)
     keeper = box(-w / 2 + 4, w / 2 - 4, y0 - 6.0, y0, -p.latch_down, -p.latch_down + 9.0)
     return {"latch_lever": (lever, "chrome", "stainless steel"), "latch_keeper": (keeper, "chrome", "stainless steel")}
 
@@ -273,7 +280,7 @@ def _base(p: P, g: dict) -> dict:
             xx = x0 + 62.0 + k * 14.0
             body = body.cut(box(xx - 2.5, xx + 2.5, yr - 2, yr + 1, zc - 18, zc + 18))
     out["base_body"] = (body, "beige", "painted steel")
-    out["base_panel"] = (on_face(box(px0, px1, p.panel_depth - 1.0, p.panel_depth, s_bot, s_top), 0.0),
+    out["base_panel"] = (on_face(box(px0, px1, p.panel_depth - 1.0, p.panel_depth, s_bot, s_top).edges("|Y").fillet(8.0), 0.0),
                          "panel", "printed overlay")
     plate = box(x0 - 1.0, x1 + 1.0, yf + dy - 3.0, yr, zt - p.plate_t, zt)
     plate = plate.union(box(x0 - 1.0, x1 + 1.0, yf + dy - 3.0, yf + dy - 1.5, zft, zt))
@@ -326,10 +333,9 @@ def _chamber_extras(p: P, g: dict) -> dict:
     pts = [(xe + 12.0, by0 + 22.0, bz0 - 16.0), (xe + 20.0, by0 + 32.0, bz0 - 52.0),
            (x_side + 45.0, -103.0, -144.0), (x_side + 30.0, g["base_front"] + 40.0, g["floor"] + 133.6),
            (x_side + 14.0, g["base_front"] + 40.0, g["floor"] + 133.6)]
-    path = cq.Workplane("XY").spline(pts, includeCurrent=False)
-    v0 = cq.Vector(*pts[0]); t0 = (cq.Vector(*pts[1]) - v0).normalized()
-    prof = cq.Workplane(cq.Plane(origin=v0, xDir=cq.Vector(1, 0, 0).cross(t0).normalized()
-                                 if abs(t0.x) < 0.9 else cq.Vector(0, 1, 0), normal=t0)).circle(p.conduit_d / 2)
+    path = cq.Workplane("XY").spline(pts, tangents=[(0, 0, -1), (-1, 0, 0)], includeCurrent=False)
+    v0 = cq.Vector(*pts[0])
+    prof = cq.Workplane(cq.Plane(origin=v0, xDir=cq.Vector(1, 0, 0), normal=cq.Vector(0, 0, -1))).circle(p.conduit_d / 2)
     try:
         conduit = prof.sweep(path, transition="round")
         assert conduit.val().isValid()
@@ -427,6 +433,28 @@ def datums(p: P = P()) -> dict:
     }
 
 
+def check_interference(angles=(0, 15, 30, 45, 60, 75, 90), p: P = P(), tol_mm3: float = 1.0) -> list:
+    """Exact OpenCascade booleans: every pair of parts closed, then the lid group against everything else
+    through the swing, with the shipped tube in place. Returns [(angle, a, b, overlap_mm3)]; empty is a pass."""
+    import itertools
+    hits = []
+    for ang in angles:
+        parts = build_parts(ang, p, include_tube=True)
+        sol = {k: v["shape"].val() for k, v in parts.items()}
+        bb = {k: s.BoundingBox() for k, s in sol.items()}
+        for a, b in itertools.combinations(parts, 2):
+            if ang and (parts[a]["group"] == "lid") == (parts[b]["group"] == "lid"):
+                continue                      # only the lid moves after the closed check
+            A, B = bb[a], bb[b]
+            if (A.xmax < B.xmin or B.xmax < A.xmin or A.ymax < B.ymin or B.ymax < A.ymin
+                    or A.zmax < B.zmin or B.zmax < A.zmin):
+                continue
+            v = sol[a].intersect(sol[b]).Volume()
+            if v > tol_mm3:
+                hits.append((ang, a, b, round(v, 1)))
+    return hits
+
+
 def envelope(open_deg: float = 0.0, p: P = P()) -> tuple:
     """(L, W, H) bounding box of the drawn model, for the check against MTI's numbers."""
     bb = build(open_deg, p).val().BoundingBox()
@@ -468,10 +496,15 @@ def render(path: Path, p: P = P(), size=(1600, 900)) -> None:
     out.paste(tiles[0], (0, 60)); out.paste(tiles[1], (size[0] // 2, 60))
     d = ImageDraw.Draw(out)
     g = geometry(p)
-    d.text((14, 10), "MTI OTF-1200X-S (1 in. tube, 110 V): reconstruction from MTI's drawings, page dimensions and photos. "
-                     "Render, not a photo.", fill="black")
-    d.text((14, 30), f"Closed (left) and lid open 90 deg (right). Tube axis {g['axis_z']:.1f} mm above the floor; "
-                     f"heated zone 200 mm; 25 x 20.5 x 450 mm tube as shipped.", fill="black")
+    try:
+        from PIL import ImageFont
+        font = ImageFont.truetype("DejaVuSans.ttf", 17)
+    except OSError:
+        font = None
+    d.text((14, 8), "MTI OTF-1200X-S (1 in. tube, 110 V): reconstruction from MTI's drawings, page dimensions and photos. "
+                    "Render, not a photo.", fill="black", font=font)
+    d.text((14, 32), f"Closed (left) and lid open 90 deg (right). Tube axis {g['axis_z']:.1f} mm above the floor; "
+                     f"heated zone 200 mm; 25 x 20.5 x 450 mm tube as shipped.", fill="black", font=font)
     out.save(path)
 
 
@@ -480,6 +513,7 @@ if __name__ == "__main__":
     ap.add_argument("--open", type=float, default=0.0)
     ap.add_argument("--step", type=Path)
     ap.add_argument("--render", type=Path)
+    ap.add_argument("--check", action="store_true", help="interference closed and through the lid swing; exit 1 on overlap")
     a = ap.parse_args()
     for od in (0.0, 90.0):
         L, W, H, bb = envelope(od)
@@ -490,3 +524,7 @@ if __name__ == "__main__":
         cq.exporters.export(build(a.open), str(a.step))
     if a.render:
         render(a.render)
+    if a.check:
+        hits = check_interference()
+        print("interference, closed and lid at 15 to 90 deg, tube in place:", hits if hits else "none (pass)")
+        raise SystemExit(1 if hits else 0)
