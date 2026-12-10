@@ -43,6 +43,7 @@ fit configs keep only local file names. The list with what each gives is in `par
 | S3 | [SMPW/HMPW data sheet](https://assets.rs-online.com/v1696590529/Datasheets/db3b36d3548ec172b6b510991ef123c6.pdf) | SMPW male and female drawings: pin set, jack envelope, the method check |
 | S4 | [HGJMQIN data sheet](https://br.omega.com/omegaFiles/temperature/pdf/HGJMQIN.pdf) | molded connector drawing: cross-section, ribs, pins, clip hole |
 | S5 | [xMQSS catalog page](https://web.mst.edu/cottrell/ME240/Homework/transducers/Temperature/xMQSS.pdf) (2007) | series history |
+| S5b | [xMQSS catalog page, 2018 rev. 2022](https://www.farnell.com/datasheets/3767926.pdf) (Farnell's copy) | molded from 0.040 in.; connector body to 220 C; jack, clamp and clip sold separately |
 | S6 | [ASTM E1684](https://store.astm.org/e1684_e1684m-19.html) | prong limits |
 | S7 | [WIKA, sheathed thermocouples](https://www.wika.com/en-in/lp_sheathed_thermocouples.WIKA) (read through the lab Pi) | minimum bend radius, five sheath diameters |
 | P1 | [Lab Liquidators KMQSS-125U-6](https://store.labliquidators.com/products/omega-thermocouple-junction-probe-kmqss-125u-6-type-k-6-long-rod) | older plug, frontal ratio |
@@ -168,11 +169,14 @@ delivered probe closes it.
   `parts(path)["jack"]` and its leads to the module and to the moving-probe sweep. The leads leave along +x,
   away from the 9D branch at x = 601, so they U-turn inside the tee.
 - **BOM M26:** describe the connector as "molded miniature male (current design, 16.66 x 7.92 x 19.6 mm
-  body plus a 7.5 mm boss), mates SMPW-K-F"; check whether the SMPW-K-F jack, PCLM-SMP clamp and SMCL clip
-  come with the probe (the 2007 catalog page says they do) before adding lines for them.
+  body plus a 7.5 mm boss), mates SMPW-K-F". Omega's current catalog page (S5b) lists the SMPW-K-F jack,
+  PCLM-SMP cable clamp and SMCL safety clip as sold separately (the 2007 page said included), so the BOM
+  needs a line for the in-tee SMPW-K-F and probably one for the SMCL clip; the clamp only if the jack's leads
+  need strain relief in the tee.
 - **Interfaces and requirements:** an interface entry for the plug-to-jack joint (mating face and clip-hole
   datums, 17.02 x 8.04 x 34.95 mm plug, 47.65 mm mated); a temperature limit for the plug and jack at the
-  tee (Omega rates the connector 0 to 180 C) for the thermal model; glass-filled nylon outgassing in the
+  tee (the product page gives the connector 0 to 180 C; the catalog page rates the body to 220 C; use 180 C) for
+  the thermal model; glass-filled nylon outgassing in the
   tee for the risk register.
 
 ## Renders and clip
