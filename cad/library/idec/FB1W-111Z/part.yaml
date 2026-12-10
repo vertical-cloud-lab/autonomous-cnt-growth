@@ -5,7 +5,7 @@ manufacturer: IDEC
 description: FB series control box, 76 type, one 22.3 mm hole, beige polycarbonate (the reset pushbutton's box, kept out of E-stop yellow)
 link: https://www.digikey.com/en/products/detail/idec/FB1W-111Z/8344501
 price_usd: {value: 22.58, basis: fetched, date: 2026-12-10, note: "DigiKey US page, qty 1; 0 in stock, 6-week factory lead (page estimate 1 unit on 2027-01-20)"}
-used_in: [design/safety SF5 (reset pushbutton station, next to the E-stop box)]
+used_in: ["control/bom-control.csv E829 (reset pushbutton station, E815)"]
 color_note: >-
   The coordinator asked for gray. IDEC's FB series datasheet lists the one-hole box only as FB1W-111Y
   (yellow) and FB1W-111Z (beige); DigiKey lists FB1W-111Z as "1 hole box beige". Beige is the

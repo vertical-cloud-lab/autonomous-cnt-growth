@@ -5,7 +5,7 @@ manufacturer: null
 description: OSHA Danger header sign, legend 'Danger - Hydrogen', 10 in. wide x 7 in. high, 0.04 in. aluminum, 4 x 3/16 in. mounting holes
 link: https://www.mcmaster.com/7592T663/
 price_usd: {low: 15, high: 40, basis: estimate, date: 2026-12-10, note: "McMaster price not readable without JS; research estimate"}
-used_in: [design/safety SF30 (gas cabinet and lab door)]
+used_in: [design/safety/bom.csv SF37 (gas cabinet and lab door)]
 frame: >-
   Origin on the wall at the center of the sign's back face; +Z out of the wall; +Y up; +X to the
   right facing the sign (right-handed).

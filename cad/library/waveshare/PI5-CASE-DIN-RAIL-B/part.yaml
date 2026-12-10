@@ -1,0 +1,23 @@
+part_number: PI5-CASE-DIN-RAIL-B
+vendor: Waveshare
+manufacturer: Waveshare
+description: ABS DIN-rail (TS35) case for a Raspberry Pi 5 with room for one HAT, 4 modules (71 mm) wide
+link: https://www.waveshare.com/pi5-case-din-rail-b.htm
+price_usd: {value: 3.99, basis: fetched, date: 2026-12-10, note: "research subagent reading of the product page; SKU 26682"}
+used_in: [control/bom-control.csv E831]
+frame: DIN-rail library frame (X along the rail, Y up, Z out of the panel; origin on the rail centerline at the rail's front face).
+vendor_cad:
+  terms: "Waveshare publishes no CAD for this case (checked 2026-12-10)."
+  files: []
+drawing:
+  url: https://www.waveshare.com/img/devkit/accessories/PI5-CASE-DIN-RAIL-B/PI5-CASE-DIN-RAIL-B-details-size.jpg
+reconstruction:
+  - {feature: "width x height x depth", value_mm: "71 x 90 x 62", source: "Waveshare dimension image (product page, 'Outline dimensions')", confidence: "high"}
+  - {feature: "shoulder depth", value_mm: "48.3", source: "Waveshare dimension image", confidence: "high"}
+  - {feature: "front section height", value_mm: "45", source: "agent estimate: standard modular DIN front; the image shows the step but no value", confidence: "medium"}
+  - {feature: "rail centerline", value_mm: "mid-height", source: "agent assumption", confidence: "medium"}
+  - {feature: "side vents", value_mm: "7 slots 2 x 16", source: "product photo (vents on the side face)", confidence: "low"}
+fidelity: "Key dimensions equal Waveshare's (0 % on 71, 90, 62, 48.3); vents, rail lock and port openings are not modeled."
+datums:
+  rail_seat: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  front: {origin: [0, 0, 62], normal: [0, 0, 1]}

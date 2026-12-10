@@ -4,7 +4,7 @@ manufacturer: Eaton
 description: Eaton WMZT miniature circuit breaker, UL 489, 2-pole, 10 A, C curve, current limiting, 10 kA, 35 mm rail
 link: https://www.automationdirect.com/pn/WMZT2C10
 price_usd: {value: 35.00, basis: fetched, date: 2026-12-10}
-used_in: [control/bom-control.csv E824]
+used_in: [control/bom-control.csv E819]
 frame: DIN-rail library frame (X along the rail, Y up, Z out of the panel; origin on the rail centerline at the rail's front face).
 vendor_cad:
   terms: "AutomationDirect lists a 2D drawing (DWG/PDF) but no STEP for WMZT2C10 (checked 2026-12-10)."

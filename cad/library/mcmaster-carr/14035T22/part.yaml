@@ -5,7 +5,7 @@ manufacturer: null
 description: Blank NFPA 704 diamond sign, blue/red/yellow/white fields, 11 x 11 in., 0.1 in. fiberglass, 4 x 7/32 in. mounting holes (ratings written on or applied; BYU EHS assigns them)
 link: https://www.mcmaster.com/14035T22/
 price_usd: {low: 25, high: 60, basis: estimate, date: 2026-12-10, note: "McMaster price not readable without JS; research estimate"}
-used_in: [design/safety SF30 (lab door placard)]
+used_in: [design/safety/bom.csv SF30 (lab door placard)]
 frame: >-
   Origin on the wall at the center of the sign's back face; +Z out of the wall; +Y up; +X to the
   right facing the sign (right-handed).

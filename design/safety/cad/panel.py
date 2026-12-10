@@ -51,7 +51,7 @@ PARAMS = {
     "screw_head": ((8.2, 2.8), "ASME B18.6.3 8-32 pan head: 0.322 in. diameter, 0.110 in. high (nominal)"),
     "tap_drill": (3.45, "#29 drill for 8-32; threads drawn at the tap drill diameter"),
     "battery_tray_t": (1.9, "agent-proposed: 14 ga steel, bent"),
-    "heat_load_w": (40.0, "agent estimate, see heat_budget() (supplies' losses at about 30 % load, PLC, "
+    "heat_load_w": (48.0, "agent estimate (supplies' losses at about 30 % load, PLC, Pi 5 about 8 W, "
                     "switch, safety controller, two contactor coils)"),
     "heat_margin": (1.5, "agent-proposed factor on the heat load"),
     "k_enclosure": (5.5, "W/(m2 K), painted steel enclosure, free convection (common enclosure-maker value)"),
@@ -111,8 +111,9 @@ ROWS = {
     "R3 terminals": (
         [("EB5", EB, "end bracket", 0.0)]
         + [(f"PE{i}", "automationdirect/DN-QG12", "protective earth terminal", 0.0) for i in range(1, 5)]
-        + [(f"X{i}", "automationdirect/DN-T12-A", "feed-through terminal", 0.0) for i in range(1, 41)]
-        + [("EB6", EB, "end bracket", None)]
+        + [(f"X{i}", "automationdirect/DN-T12-A", "feed-through terminal", 0.0) for i in range(1, 29)]
+        + [("EB6", EB, "end bracket", 4.0)]
+        + [("PC", "waveshare/PI5-CASE-DIN-RAIL-B", "supervisor computer, Raspberry Pi 5 in a DIN case (E814, E832)", None)]
     ),
 }
 # Banner expansion modules: the drawings (174026, 174028) give a 25.0 mm body; the side bus plug
@@ -120,7 +121,7 @@ ROWS = {
 BUS_PLUG_BODY = {"banner/XS16SI": 25.0, "banner/XS2SO": 25.0}
 COLORS = {"automationdirect/DN-EB35": "#3a3a3a", "automationdirect/DN-QG12": "#d8c81c", "automationdirect/DN-T12-A": "#b8b8b8",
           "mean-well": "#c9ccd1", "automationdirect/P1": "#4d5560", "banner/XS": "#e3b505", "automationdirect/WMZ": "#ececec",
-          "automationdirect/CWBS9": "#5b6b7c", "automationdirect/SE3": "#2f6f9f"}
+          "automationdirect/CWBS9": "#5b6b7c", "automationdirect/SE3": "#2f6f9f", "waveshare": "#eeeeea"}
 
 
 def color_for(ref):
@@ -160,7 +161,7 @@ def build() -> dict:
                            rail=rail, seat=seat)
 
     enc = lib("automationdirect/SCE-30H2408LP")
-    add("enclosure", enc, "#9aa0a6", "enclosure", "automationdirect/SCE-30H2408LP", "SCE-30H2408LP enclosure",
+    add("panel enclosure", enc, "#9aa0a6", "enclosure", "automationdirect/SCE-30H2408LP", "SCE-30H2408LP enclosure",
         opacity=0.18, bom="control E817")
     sub = lib("automationdirect/SCE-30P24").moved(cq.Location(cq.Vector(0, 0, SUB_Z)))
     screws = []           # (x, y, z_seat, through) screw seats; holes are cut later
@@ -214,7 +215,7 @@ def build() -> dict:
     tray_screws = [(tray_x0 + tray_w * f, tray_base_y - t - 7.0) for f in (0.25, 0.75)]   # in the tab, below the batteries
     for sx, sy in tray_screws:
         tray = tray.cut(L.cyl(2.25, SUB_Z - 1, SUB_Z + t + 1, sx, sy))
-    add("battery tray", tray.val(), "#5f6670", "custom", None, "battery tray (custom, 14 ga)", bom="control E829")
+    add("battery tray", tray.val(), "#5f6670", "custom", None, "battery tray (custom, 14 ga)", bom="control E828")
     for i, s in enumerate((-1, 1)):
         xc = (tray_x0 + tray_x1) / 2 + s * ((by1 - by0) + gap_b) / 2
         # battery frame -> enclosure: length X_b -> +Z, width Y_b -> +X, height Z_b -> +Y (rotation about (1,1,1) by -120 deg)
@@ -222,7 +223,7 @@ def build() -> dict:
         c = b.BoundingBox()
         b = b.moved(cq.Location(cq.Vector(xc - c.center.x, tray_base_y - c.ymin, SUB_Z + t + 0.5 - c.zmin)))
         add(f"BT{i + 1}", b, "#2b2b2b", "battery", "power-sonic/PS-1270F2", "PS-1270 F2 battery" if i == 0 else None,
-            bom="SF12 (control E828)")
+            bom="SF31")
     batt_top = max(parts[n]["shape"].BoundingBox().ymax for n in ("BT1", "BT2"))
     # ---- terminal rail: left of the tray
     r3 = rails["R3 terminals"]
@@ -234,7 +235,7 @@ def build() -> dict:
         rail = L.load_module("automationdirect/DN-R35S1").cut(r["length"]).val()
         rail = rail.moved(cq.Location(cq.Vector(X_LEFT, r["y"], RAIL_Z)))
         add(f"{row.split()[0]} rail", rail, "#b0b4b8", "rail", "automationdirect/DN-R35S1",
-            f"DN-R35S1 rail, {r['length']:.0f} mm" if row.startswith("R1") else None, bom="control E818")
+            f"DN-R35S1 rail, {r['length']:.0f} mm" if row.startswith("R1") else None, bom="control E821")
         spans = [(it[3].BoundingBox().xmin, it[3].BoundingBox().xmax) for it in r["items"]]
         slots = [X_LEFT + 12.5 + 25.0 * k for k in range(int(r["length"] // 25) + 1) if 12.5 + 25.0 * k + 9.0 <= r["length"] - 2]
         free = [s for s in slots if all(s + SCREW_HEAD_D / 2 + 1.0 < a or s - SCREW_HEAD_D / 2 - 1.0 > b for a, b in spans)]
@@ -271,7 +272,7 @@ def build() -> dict:
         scr = L.cyl(TAP / 2, SUB_Z - 3.04, zseat, sx, sy).union(L.cyl(SCREW_HEAD_D / 2, zseat, zseat + SCREW_HEAD_H, sx, sy))
         # shank runs through the rail slot, duct hole or tray hole: those are cut, so the shank only fills its tapped hole
         add(name, scr.val(), "#6b6f73", "screw", None, None, bom="control E827")
-    add("subpanel", sub, "#f4f4f0", "subpanel", "automationdirect/SCE-30P24", "SCE-30P24 subpanel", bom="control E818")
+    add("panel subpanel", sub, "#f4f4f0", "subpanel", "automationdirect/SCE-30P24", "SCE-30P24 subpanel", bom="control E818")
     parts["_meta"] = dict(rails=rails, ducts=ducts, batt_top=batt_top, tray=(tray_x0, tray_x1, tray_base_y, tray_d),
                           role="meta", shape=None)
     return parts
@@ -331,11 +332,11 @@ def checks(parts) -> list[dict]:
         elif v > 1.0 or math.isnan(v):
             bad.append((a, b, v))
     # enclosure against everything: the enclosure is a hollow shell, so test against it too
-    enc = real["enclosure"]["shape"]
+    enc = real["panel enclosure"]["shape"]
     for n in names:
         v = vol(enc, real[n]["shape"])
         if v > 1.0:
-            bad.append(("enclosure", n, v))
+            bad.append(("panel enclosure", n, v))
     rec("C3 interference (exact booleans, every pair whose boxes meet)", "0 mm3 except listed joints",
         f"{n_pairs} pairs tested; {len(bad)} clashes {[(a, b, round(v)) for a, b, v in bad[:5]]}; "
         f"{len(engaged)} joints within their limits", not bad)
@@ -443,7 +444,7 @@ def render(parts, out: Path, commit: str, frames: int = 60):
 
     real = {n: p for n, p in parts.items() if n != "_meta" and p["shape"] is not None}
 
-    def scene(w, h, hide=("enclosure",)):
+    def scene(w, h, hide=("panel enclosure",)):
         pl = pv.Plotter(off_screen=True, window_size=(w, h))
         pl.set_background("white")
         pl.enable_anti_aliasing("ssaa")
@@ -461,7 +462,7 @@ def render(parts, out: Path, commit: str, frames: int = 60):
         dr.text((16 * s, img.height - 34 * s), sub, fill=(60, 60, 60), font=font(int(16 * s)))
         return img
 
-    def labels(pl, img, w, h, hide=("enclosure",)):
+    def labels(pl, img, w, h, hide=("panel enclosure",)):
         dr = ImageDraw.Draw(img)
         s = w / 1600
         f = font(int(15 * s))

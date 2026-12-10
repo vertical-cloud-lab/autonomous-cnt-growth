@@ -9,7 +9,7 @@ price_usd:
   date: '2026-12-10'
   note: package of 100
 used_in:
-- control/bom-control.csv E821
+- control/bom-control.csv E822
 frame: 'DIN-rail library frame: X along the rail, Y up the panel, Z out of the panel (toward the door); origin on
   the rail centerline at the rail''s front (top-hat) face, centered along the rail. Place on a 35 x 7.5 mm rail
   with the rail''s front face at the part''s z = 0.'

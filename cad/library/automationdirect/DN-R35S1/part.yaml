@@ -4,7 +4,7 @@ manufacturer: AutomationDirect (DINnector)
 description: DIN rail, 35 mm x 7.5 mm, slotted, 1 m, steel (package of 10)
 link: https://www.automationdirect.com/pn/DN-R35S1
 price_usd: {value: 42.50, basis: fetched, date: 2026-12-10, note: "package of 10 one-meter rails"}
-used_in: [control/bom-control.csv E819]
+used_in: [control/bom-control.csv E821]
 frame: >-
   X along the rail from x = 0; Y across it (centerline y = 0); Z out of the panel. Back on the panel at
   z = -7.5, front (top-hat) face at z = 0, where devices' rail_seat datums land.

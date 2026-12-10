@@ -8,7 +8,7 @@ link_note: >-
   Reseller page titled 'Canopy Connection, 3' Labconco Enclosure' (Terra Universal print view of the same item gives
   Manufacturer SKU 3924401); not fetched in this pass. Labconco's own canopy page shows only the 2 ft 3924400.
 price_usd: {value: 1152, basis: search-snippet, date: 2026-12-10, note: "about 1152 USD at Fisher (research search snippet); not fetched"}
-used_in: [design/safety SF28 (duct connection to building exhaust)]
+used_in: [design/safety/bom.csv SF34 (duct connection to building exhaust)]
 frame: Identical to labconco/3887320 (placed at identity on the enclosure).
 vendor_cad:
   terms: No CAD published for the 3 ft canopy. Modeled from the enclosure manual's Figure B-2 collar dimensions.

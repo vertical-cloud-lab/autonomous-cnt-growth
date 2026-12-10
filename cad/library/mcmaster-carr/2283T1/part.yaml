@@ -5,7 +5,7 @@ manufacturer: null
 description: Wall-mount single-cylinder rack, green painted steel, chain lock, for 7 to 9 1/2 in. (178-241 mm) OD cylinders; 11 x 1 1/2 x 6 in.; 2 x 3/8 in. mounting holes; fasteners not included
 link: https://www.mcmaster.com/2283T1/
 price_usd: {low: 30, high: 60, basis: estimate, date: 2026-12-10, note: "McMaster price not readable without JS; research estimate"}
-used_in: [design/safety SF22/SF26 cylinder restraint (qty 4: two racks per cylinder, upper and lower third, for two cylinders)]
+used_in: ["design/safety/bom.csv SF26 (qty 4, two racks per inert cylinder, upper and lower third)"]
 frame: >-
   Origin on the wall face at the center of the back strip; +Z out of the wall toward the cylinder;
   +Y up; +X to the right facing the wall (right-handed).

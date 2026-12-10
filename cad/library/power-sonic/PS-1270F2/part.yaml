@@ -5,7 +5,7 @@ manufacturer: Power Sonic Corporation
 description: 12 V 7 Ah (20 h) sealed lead-acid VRLA/AGM battery, ABS case, F2 0.250 in. quick-connect terminals
 link: https://www.digikey.com/en/products/detail/power-sonic-corporation/PS-1270-F2/13577478
 price_usd: {value: 33.36, basis: fetched, date: 2026-12-10, note: "DigiKey page read by the sourcing research: 166 in stock; factory lead 16 weeks"}
-used_in: [design/safety SF12 (qty 2 in series, 24 V backup on the DRC-100B)]
+used_in: ["design/safety/bom.csv SF31 (qty 2 in series, 24 V backup on the DRC-100B, SF12)"]
 frame: >-
   Origin at the center of the case bottom; +Z up; +X along the length (positive terminal at +X, low);
   +Y across the width toward the terminal edge (right-handed).
