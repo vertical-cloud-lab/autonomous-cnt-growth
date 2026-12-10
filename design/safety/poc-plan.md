@@ -15,7 +15,7 @@ cleanly.
 |---|---|---|---|
 | One catalytic detector type (hydrogen setting) covers both hydrogen and ethylene | medium (detectors, mounts, wiring, set points) | high: ethylene response on the hydrogen setting not found in a public datasheet | **POC-901** |
 | Hardwired chain closes the flammable valves within 1 s, and planted single faults block reset | medium to high once the panel is built and listed | medium: datasheet times exist, but not for the whole chain with real tubing | **POC-902** |
-| Purge length (5 volumes, about 11 min at 1 slpm) reaches 1 % O2 | low in hardware, but it sets every run's length (two purges a run) | medium: the 1.5 mixing factor is a guess | **POC-903** |
+| Purge length (5 volumes, about 22 min at 1 slpm) reaches 1 % O2 | low in hardware, but it sets every run's length (two purges a run) | medium: the 1.5 mixing factor is a guess | **POC-903** |
 | An automated pressure-decay test closes the gap below what the exhaust detectors can see (17 slpm hydrogen warn at 150 cfm) | low | high: no data for this manifold | **POC-904** |
 | 150 cfm enclosure exhaust captures a leak and keeps the enclosure negative | high: sets duct size and the request to BYU facilities | medium | **POC-905** |
 | Unloading and tube cleaning need the HEPA enclosure (SF28); which PPE | medium | high: no exposure data for this process | **POC-906** |
@@ -124,15 +124,16 @@ input.
 **Decision.** The purge volume count and time in every recipe, and whether an inline O2 sensor at
 the reactor exhaust is needed for every run (or only at commissioning).
 
-**Hypothesis.** In a 47 mm ID, 1.2 m tube (2.38 L with the lines), O2 at the exhaust falls below
-1 % after about 4.6 volume changes. That is ln(20.9/1) = 3.04 ideal changes times a mixing factor of
-1.5, which takes 10.9 min at 1 slpm argon (`safety_calcs.py`). REQ-905's 5 volumes (11.9 min) adds a
-small margin.
+**Hypothesis.** In the 4.31 L the purge calculation now uses (a 60.2 mm ID, 1.41 m equivalent tube at the
+growth cell's CF cross bore plus 0.3 L of lines, which covers the growth module's 2.95 L; DEC-983, IF-12),
+O2 at the exhaust falls below 1 % after about 4.6 volume changes. That is ln(20.9/1) = 3.04 ideal changes
+times a mixing factor of 1.5, which takes 19.7 min at 1 slpm argon (`safety_calcs.py`). REQ-905's 5
+volumes (21.6 min) adds a small margin. It was 10.9 min for the 2.38 L hot-wall tube first assumed.
 
 | Criterion | Limit | Source |
 |---|---|---|
-| O2 at the exhaust at the recipe's purge time | ≤ 1 % at 10.9 min, room temperature and at 775 °C, 3 of 3 each | REQ-905 |
-| Time to 1 % against the calculation | within ±50 % of 10.9 min | agent-proposed |
+| O2 at the exhaust at the recipe's purge time | ≤ 1 % at 19.7 min, room temperature and at 775 °C, 3 of 3 each | REQ-905 |
+| Time to 1 % against the calculation | within ±50 % of 19.7 min | agent-proposed |
 
 **Setup.**
 - An existing tube furnace in Rob's group, running argon only.

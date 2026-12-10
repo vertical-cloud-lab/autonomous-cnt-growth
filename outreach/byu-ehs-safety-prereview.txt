@@ -20,8 +20,8 @@ github.com/vertical-cloud-lab/autonomous-cnt-growth (design/safety/ and facility
   with restrictive flow orifices, normally closed shutoff valves at the source and at the point of
   use, three catalytic detectors, and a hardwired safety controller that shuts off gas and heat on a
   detector alarm, exhaust loss, over-temperature, E-stop and similar trips.
-- The room would need about 600 cfm of non-recirculating exhaust, one 208/240 V 50 A circuit and
-  four 120 V 20 A circuits, and sprinklers.
+- The room would need about 750 cfm of non-recirculating exhaust (450 cfm of it for the gas cabinet),
+  six 120 V 20 A circuits, and sprinklers.
 
 Our questions:
 
@@ -45,9 +45,15 @@ Our questions:
    its inert purge as well as its flammable gas?
 10. Nanotube exposure: could your industrial hygiene staff sample during our current manual unloading
     and tube cleaning, so we can size the controls for the new instrument?
-11. Facilities: which candidate rooms have 600 cfm of exhaust to spare, can exhaust fan status be
+11. Facilities: which candidate rooms have 750 cfm of exhaust to spare, can exhaust fan status be
     wired to the instrument as a dry contact, and is there a building alarm path we could use for
     paging?
+12. Gas cabinet: the one we have priced (Matheson 1179F) claims no UL or FM listing, and its page does
+    not say that its access ports close themselves (IFC 5003.8.6). Is an unlisted cabinet acceptable?
+13. Exhaust flow switches: Dwyer rates the differential-pressure switches we plan for the three exhaust
+    branches (ADPS series) for air and noncombustible gases only. Is that acceptable on the gas
+    cabinet's branch, which could carry hydrogen after a leak, or should that branch have a switch
+    rated for flammable gas?
 
 A 30-minute meeting in the next two weeks would help us a great deal, and we are glad to come to
 you. Nothing will be ordered or installed before your review.

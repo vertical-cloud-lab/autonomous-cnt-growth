@@ -337,7 +337,10 @@
   verification: test
   verified_by: "TP-301 (planned, commissioning)"
   result: null
-  result_note: null
+  result_note: "Integration pass, 2026-12-10: with the 4.31 L purge volume (DEC-983, IF-12), a flow purge to
+    REQ-905's 1 % O2 takes 19.7 min at 1 slpm (21.6 min for 5 volumes), and two a run would take most of
+    the 45 min. The run time therefore rests on REQ-306's pump and backfill (under 3 min) counting as the
+    purge; question 78 in docs/overview.md, for Sterling and BYU EHS. Not resolved here."
   evidence: null
 
 - id: REQ-311

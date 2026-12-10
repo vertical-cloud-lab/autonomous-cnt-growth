@@ -42,10 +42,12 @@ Status (2026-12-09, round 3): **agent-proposed, not reviewed.**
 
    Software can only drop permits. It can never reset a trip, and a person resets it at the
    instrument ([`interlocks.md`](interlocks.md)).
-5. **The safety hardware costs $24,006 to $51,810** (32 BOM lines, 7 vendors; [`bom.csv`](bom.csv),
-   [`out/bom-summary.md`](out/bom-summary.md)). Most of that range is quote-only items: the gas cabinet
-   at $8,000 to $18,000, the HEPA enclosure, and field evaluation. The building work is BYU's: about
-   600 cfm of exhaust, a furnace circuit, and the room. MRI does not fund it
+5. **The safety hardware costs $29,742 to $44,553** (36 BOM lines with qty > 0, 14 named vendors, at the
+   integration pass of 2026-12-10; [`bom.csv`](bom.csv), [`out/bom-summary.md`](out/bom-summary.md)).
+   The gas cabinet is now a list price ($7,014, the Matheson 1179F); most of the range is the HEPA
+   enclosure ($2,793 to $11,021), the field evaluation and the qualified-person review (estimates). The
+   building work is BYU's: about 750 cfm of exhaust, six 120 V 20 A circuits, and the room. MRI does
+   not fund it
    ([`facility/requirements.md`](../../facility/requirements.md)).
 6. **Six proof-of-concept tests, none with flammable gas**, check the parts the design rests on
    ([`poc-plan.md`](poc-plan.md)):
@@ -210,8 +212,8 @@ From the Fulton College *Laboratory & Shop Safety Plan* (March 26, 2024; copy in
 - **Purge.**
   - At least 5 reactor volumes, and an O2 reading of 1 % or less at the reactor exhaust before any
     flammable valve is enabled (REQ-905).
-  - The calculation gives 4.56 volume changes (with a 1.5 mixing factor), or 10.9 min at 1 slpm, for
-    the 2.38 L tube and lines. POC-903 measures it.
+  - The calculation gives 4.56 volume changes (with a 1.5 mixing factor), or 19.7 min at 1 slpm, for
+    4.31 L, which covers the growth module's 2.95 L with its lines (DEC-983, IF-12). POC-903 measures it.
 
 ### Inert gas and oxygen
 

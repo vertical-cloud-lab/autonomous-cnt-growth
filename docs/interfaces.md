@@ -126,6 +126,10 @@ re-entrant viewport; front lighting through the same window (lower contrast, so 
 it); a telecentric lens with about 150 mm or more of working distance (same field). The in-situ task
 should re-run its model on the growth cell's geometry once the chamber is chosen.
 
+**Since then:** IF-05 is fixed (section 2): the Edmund 62-932, with 173 mm of working distance, puts the lens
+front 176.0 mm from the forest at focus and leaves the filter cell 45.2 mm off the viewport flange (at least
+15 mm needed). IF-04, the missing backlight window, is still open.
+
 ### IF-07 The single top port
 
 The growth cell has one port above the substrate (a 2.75 in. CF blank on a 100 mm nipple, with a 12 mm
@@ -229,6 +233,21 @@ it on a drawn shelf screwed to the deck (agent-proposed, no BOM line). The deck 
 tapped holes (`groups/frame.py`) once the mount is accepted. The integration pass lowered the deck
 40 mm (z = -300, DEC-324) for the MTI furnace, so the in-situ post stacks are 40 mm taller (`axis_h`
 294 mm; the TR6 still goes at least 20 mm into its PH6). **Owner:** in-situ, with growth.
+
+The animation's check (fidelity integration pass) gives the numbers, in growth coordinates (deck top z = -300 mm,
+its +y edge at y = 300 mm):
+
+- the BA2 base spans x = -25.4 to 25.4 mm and y = 279.3 to 355.5 mm, bottom at z = -287.3 mm; its two 1/4-20
+  slot-screw taps fall at (0, 292.0) and (0, 342.8), so the outer one is off the deck;
+- the drawn shelf is 1/2 in. 6061, x = -60 to 60 mm, y = 180.0 to 365.5 mm, screwed to the deck over 120 mm
+  (four 1/4-20 taps in the deck, not yet in `groups/frame.py`), with pockets over any deck-screw heads;
+- the TR6 goes 77.5 mm into its PH6 (at least 20 mm) and stops 63.0 mm above the bore's bottom;
+- the camera's back reaches 51 mm past the growth model's camera envelope (which ends at y = 341.9 mm) and,
+  in the animation's room layout, stands 33 mm from the robotics room's north wall, tight for its cable.
+
+**Options:** add the shelf to the growth BOM and frame (120 x 185.5 x 12.7 mm, about 0.8 kg, from what is left
+of the G71 offcut after the furnace platform); the deck itself cannot widen, since G71's 600 mm already uses the
+24 in. stock's width. Either way the growth model's camera envelope should grow to the real train.
 
 ### Placement used by the animation (agent-proposed)
 

@@ -27,7 +27,7 @@ cost sharing is prohibited (NSF 27-500, V.B).
 
 **Decide early (RISK-952):** BYU's routing deadline comes before the January 29, 2027 NSF deadline.
 Facilities should confirm the room and the exhaust capacity before then, because a proposal that names
-a room which cannot take 600 cfm of exhaust is a weak proposal.
+a room which cannot take 750 cfm of exhaust is a weak proposal.
 
 ## Requirements
 
@@ -47,12 +47,12 @@ a room which cannot take 600 cfm of exhaust is a weak proposal.
 
 | Item | Requirement | Basis |
 |---|---|---|
-| Gas cabinet | At least 300 cfm, continuous, with negative pressure | `safety_calcs.py`: a full release through the 0.004 in. hydrogen orifice reaches 14.3 % of LFL at 300 cfm |
+| Gas cabinet | At least 450 cfm, continuous, with negative pressure | the Matheson 1179F's own requirement (SF22, DEC-981); `safety_calcs.py` keeps REQ-902's 300 cfm floor for its release check: a full release through the 0.004 in. hydrogen orifice reaches 14.3 % of LFL at 300 cfm, about 9.5 % at 450 |
 | Instrument enclosure | At least 150 cfm, continuous | captures a line break near the hot zone and dilutes the process exhaust. Both MFCs failed open reach 2.0 % of LFL; 12.3 cfm is the minimum for 25 % |
 | HEPA or snorkel station | About 150 cfm | NIOSH CIB 65 controls for nanotube handling (REQ-919) |
-| Total | At least 600 cfm of non-recirculating laboratory exhaust | NFPA 45 (2024) 7.3.1, 7.4.1 |
+| Total | At least 750 cfm of non-recirculating laboratory exhaust | NFPA 45 (2024) 7.3.1, 7.4.1 |
 | Fan status | A dry contact per exhaust branch (or a flow switch the instrument supplies, BOM SF19) wired to the safety controller | REQ-909 |
-| Room | Negative to the corridor, with make-up air for the 600 cfm; at least 6 air changes an hour used in the calculations | NFPA 45; EHS |
+| Room | Negative to the corridor, with make-up air for the 750 cfm; at least 6 air changes an hour used in the calculations | NFPA 45; EHS |
 | Emergency power | Exhaust fans on emergency or standby power if the building has it | lets the purge vent safely during an outage (ask Facilities) |
 
 ### Electrical (REQ-932)
@@ -102,7 +102,7 @@ return and the flow switch into the safety controller (REQ-912).
 
 ## Open questions for BYU (in the outreach draft)
 
-1. Which room, and does its exhaust system have 600 cfm spare? Is the building sprinklered, and on
+1. Which room, and does its exhaust system have 750 cfm spare? Is the building sprinklered, and on
    which code edition is it permitted?
 2. Can exhaust fan status be brought to the instrument as a dry contact?
 3. Can the gas cabinet's sprinkler head connect to the building system, and who does the work?

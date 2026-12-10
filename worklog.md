@@ -4,13 +4,43 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
-## 2026-12-10: integration pass of the eleven fidelity runs (in progress)
+## 2026-12-10: integration pass of the eleven fidelity runs ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48481344973))
 
 - **Asked for:** Sterling's "Fidelity integration pass" comment on PR 38: fold the eleven fidelity reports
   into the shared files (BOM rollup, CAD swaps, interfaces, requirements, risks, decisions, outreach, logs).
-- **State:** in progress. The CAD swaps (furnace, stage, gas and exhaust groups in the growth model,
-  integrated animation) are the main session's; batch 1 (7c3b2ff) merged duplicate BOM lines and re-rolled
-  `bom/bom.csv`.
+- **State:** done; every result below is agent-proposed and waits for Sterling or Rob. Commits 7c3b2ff
+  (duplicate BOM lines merged, roll-up), ef388f6 and 0090953 (real furnace, tube and stage in the growth
+  model; records), fec02da (growth outputs), 3871cb0 and 931b16c (in-situ), 63a128e and 5925ec2
+  (mechanical), 4b1c645 (safety outputs), 06573a7 (animation code), then the animation outputs.
+- **Main session, after batch 1:**
+  - Growth: 19 of 19 model checks; the replay offers the stage and the furnace up as sub-assemblies
+    (`as_unit`, new in `check_assembly.py`), 0 failures; all 80 gas nuts take a standard 9/16 in.
+    wrench (DEC-326 replaces DEC-318's stubby wrench).
+  - In-situ: outputs redrawn with the post stacks 40 mm taller; the replay's bracket screws now slide
+    60 mm (the 400 mm default ran into the lowered post base); step images under their own manifest.
+  - Mechanical: outputs regenerated against the KF40 ring-lip change; `atline_options.png` draws the
+    G200X and DMA 850 beside the custom station to scale (`commercial_options()` was never called).
+    Vendor STEPs for the 14 compared parts were fetched to the ignored cache so the fidelity table
+    could be re-run (unchanged).
+  - Safety: CAD outputs regenerated (stale only through SH6MS10's `used_in`); 22 vendor comparisons re-run.
+  - Animation (fork): real fingers, the camera train on its own post stack and a drawn shelf (IF-20),
+    the DMA 850 option, the G200X outside the room (no clear floor beside the station), the safety
+    panel and 1179F (reconstructions only), money captions read from the BOM. Restricted vendor files
+    were moved out of `cad/vendor-cache/` during the render. Video: {{VIDEO_ID}} (unlisted).
+  - `design/integrated/fidelity/`: the PR's fidelity tables and the two scripts that make them.
+  - Numbers carried into the documents that quote them: 750 cfm of exhaust (REQ-931) and six 120 V 20 A
+    circuits in `facility/requirements.md`, the safety README and the unsent EHS draft; the 19.7 min purge
+    (4.31 L, DEC-983) in the safety README and POC-903's plan; the safety README's cost line. The EHS draft
+    gains questions 12 (the 1179F's listing) and 13 (the ADPS switches' gas rating). REQ-310 gets a note and
+    `docs/overview.md` question 78: two flow purges would take most of the 45 min run unless REQ-306's pump
+    and backfill counts as the purge.
+  - `docs/interfaces.md`: IF-05's section says it is fixed; IF-20 has the camera base, tap and shelf numbers.
+- **Checks:** `check_all.py` (08:00 run): every model check (growth, in-situ, mechanical, robotics with
+  reach and tip-over, safety), the growth replay, interfaces (6 pass, 8 known open), BOM, roll-up, trace,
+  control tests, memo quotes pass; it found the in-situ replay failure (fixed) and two stale manifests
+  (safety, integrated; regenerated), and a manifest scan before it the mechanical one (regenerated).
+  The animation's motion check still fails at frame 964,
+  the known IF-17 clash at the at-line station, so the path stops before it.
 - **Growth bench (main session, DEC-324 and DEC-325, both proposed):**
   - The real MTI furnace's tube axis is 282.8 mm above its feet, so the deck came down to z = -300 mm
     and the legs to 710 mm (40 mm shorter). The floor, the shelf and the cell height do not move.
