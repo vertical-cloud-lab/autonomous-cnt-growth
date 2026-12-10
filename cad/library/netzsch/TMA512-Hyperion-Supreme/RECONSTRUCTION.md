@@ -54,7 +54,14 @@ URL and timestamp.
    is 0.79: the turned tower fills sky left of the lift column, where the frame shows none. With the
    tower only lifted it is 0.88 (0.86 to 0.90 over f = 1500 to 3000 px). So the model lifts the tower
    with the furnaces but turns only the furnaces and their brackets. `fit/v9_furnace.py` measures the
-   raised furnace itself, from its limbs and the edges of its rings (see below).
+   raised furnace itself, from its limbs and the edges of its rings (see below). It is a second
+   SiC-type housing, not the render's steel furnace, so `build.py` has a third configuration, `video`:
+   the unit in S5 and S10, whose second housing is the first one's parts turned by the swap about the
+   swivel axis. The swap then puts that housing where the first one sits closed, its eccentric bore on
+   the sample axis. With it, V9's IoU at f = 2000 px rises from 0.880 to 0.890, and above the deck from
+   0.800 to 0.825. It is higher at every focal length tried (0.86 to 0.91 over 1500 to 3000 px). V7,
+   which shows only the parked furnace's lower ring, cannot tell the two layouts apart (0.9731 and
+   0.9733); it now uses the `video` layout too.
 
    S5 at 7:50 shows the SiC furnace raised over the sample, scaled by the furnace's ring:
    - the holder tube, Ø15 ± 1.5 mm, with its rim 40 ± 3 mm under the furnace's underside;
@@ -110,8 +117,10 @@ URL and timestamp.
    screen, KF port, SiC furnace, steel furnace, furnace necks, measuring head, wire guard, hoist tower,
    base block, lift column, sample holder, sample container, pushrod, the H2Secure gas column, the
    H2Secure box with its sensor and tube are solids, each with its own name and color.
-   The model has four states (closed, raised, swapped, raised and swapped) and two configurations
-   (Supreme, and the Select with the arm over its cap). `run_checks` runs 19 checks, among them:
+   The model has four states (closed, raised, swapped, raised and swapped) and three configurations:
+   the Supreme as in the S1 p.1 render (SiC furnace and steel furnace), the Select with the arm over its
+   cap, and `video`, the Supreme in NETZSCH's videos, with two SiC-type housings. `run_checks` runs 20
+   checks, among them:
    - the published footprint;
    - the furnaces clearing each other and the tower;
    - the swivel axis inside the tower;
@@ -122,19 +131,22 @@ URL and timestamp.
    - the raised furnace's neck clearing the pushrod tip (8.6 mm, the small gap seen at 7:50);
    - a vertical loading corridor over the holder with the furnaces turned part way (radius 37.9 mm at
      33°);
-   - the H2Secure box clearing the instrument, closed and swapped, with its tube ending at the port.
+   - the H2Secure box clearing the instrument, closed and swapped, with its tube ending at the port;
+   - for the `video` layout, the second housing landing where the first one sits closed, and both
+     housings clearing each other, the tower, the body and the holder in every state and through the
+     swing at full lift.
 
-   All 19 pass.
+   All 20 pass.
 
 ## Per-view results
 
 | View | Source | Camera f (px), k1 | Azimuth, elevation | Observations | RMS (max) px | Silhouette reference | IoU | Mean outline distance |
 |---|---|---|---|---|---|---|---|---|
 | V1 | S1 p.1 render (Supreme) | 2859, 0.000 | 0.3°, 6.3° | 62 | 0.56 (1.78) | alpha mask | 0.962 | 6.9 px = 6.6 mm |
-| V7 | S5 13:43.6 frame (Supreme) | 3134, -0.270 | -29.5°, 9.3° | 41 | 1.39 (4.51) | SAM 2.1 mask | 0.973 | 19.0 px = 8.2 mm |
+| V7 | S5 13:43.6 frame (Supreme, `video` layout) | 3134, -0.270 | -29.5°, 9.3° | 41 | 1.39 (4.51) | SAM 2.1 mask | 0.973 | 19.0 px = 8.2 mm |
 | V2 | S1 p.9 render (Select + H2Secure) | 2304, 0.000 | -14.3°, 6.6° | 36 | 0.51 (1.88) | alpha mask | 0.957 | 3.0 px = 6.5 mm |
 | V8 | S6 1:50.5 frame (Select) | 3707, 0.000 | -14.8°, 4.3° | 44 | 1.52 (8.00) | SAM 2.1 mask | 0.922 | 8.8 px = 13.1 mm |
-| V9 | S5 0:09 frame (raised, swapped) | 1500 to 3000 (not pinned), 0 | front-on | 10 | 0.57 to 1.00 | SAM 2.1 mask | 0.86 to 0.90 (0.880 at f 2000) | 6.8 to 8.3 px = 16 to 20 mm |
+| V9 | S5 0:09 frame (raised, swapped; `video` layout) | 1500 to 3000 (not pinned), 0 | front-on | 10 | 0.57 to 1.00 | SAM 2.1 mask | 0.86 to 0.91 (0.890 at f 2000; 0.880 with the render's steel furnace) | 6.2 to 8.4 px = 15 to 20 mm |
 
 The renders fit to about 0.5 px RMS and the video frames to 1.4 to 1.5 px. The worst residuals are the
 front top edge (4.5 px) and the base block's back-left edge (2.9 px) in V7, and the bottom of the
@@ -143,7 +155,8 @@ the lowest IoU: the Select's H2Secure column and the cable bundle behind it are 
 the SAM mask. V9 (the raised frame) fits the body to 0.57 to 1.0 px RMS, depending on the focal length;
 its pose comes from ten body landmarks alone, so it is not part of the joint fit. Its outline distance is
 large in millimeters because the unit fills only 0.41 px/mm of that frame. What remains in V9 is the
-real unit's taller second furnace and its hose, which the model does not have.
+hose between the furnaces and the caps' fittings, which the model does not have, and the unpinned focal
+length.
 
 ## Fitted dimensions (selection; all in `part.yaml`)
 
@@ -240,7 +253,7 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
   - "To the right" matches the model's turn: going back from the steel furnace to the SiC one, the
     steel furnace swings to the right rear.
   - The tower lifts with the furnaces but does not turn: the V9 silhouette rises from 0.79 to 0.88
-    IoU when it only lifts.
+    IoU when it only lifts (0.89 with the `video` layout's second SiC-type housing).
   - The swivel is turned by hand, in S5 7:46 to 7:54 and again in S10 27:01 to 27:07. Only the lift is
     motorized (S2).
 - The sample holder and the furnace necks (S5 7:50). The holder's rim is at z 497.5, the pushrod tip at
@@ -260,7 +273,11 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
 
   Its axis is at x = −105.3 ± 4.2, left of the sample axis, as an eccentric housing like the SiC
   furnace's would sit. The heights rule out the render's steel furnace by 2.3 to 4.7 sd. NETZSCH's
-  demonstration unit in S10 (27:04) carries the same pair of SiC-sized housings.
+  demonstration unit in S10 (27:04) carries the same pair of SiC-sized housings. In the `video` layout
+  the swap puts the second housing's axis at x = −96.5, 2.1 sd from this measurement; the render's
+  concentric steel furnace lands at −87.2, 4.3 sd off. The swap is then 72.9° about (−99.4, 442.8)
+  instead of 70.1° about (−99.6, 442.6). `out/states.png` shows the layout in its lower row, and
+  `out/TMA512_video_raised_swapped_recon_revA.step` holds it in the 0:09 state.
 
 ## What is still guessed
 
@@ -279,10 +296,11 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
 - **Swivel axis**, (−99.6, 442.6) ± (9, 11) mm. The two 0:09 observations pull against each other
   (normalized residuals 1.7 and −2.0). The axis falls 11 mm inside the tower's front face, and how the
   furnace brackets ride on the column while the tower stays square is not visible.
-- **Which second furnace.** The model keeps the S1 render's steel furnace (diameter prior-dominated, a
-  ball valve and an outlet on top). NETZSCH's video unit carries a second furnace of the SiC housing's
-  size, with a finned cap and a black hose. Which furnaces a unit ships with is an ordering option; a
-  second furnace of the SiC type is about 42 mm taller than the render's.
+- **Which second furnace.** The default configuration keeps the S1 render's steel furnace (diameter
+  prior-dominated, a ball valve and an outlet on top). NETZSCH's video unit carries a second housing of
+  the SiC type, with a finned cap and a black hose, modeled as the `video` configuration. Which furnace
+  is inside it is not stated, and which furnaces a unit ships with is an ordering option. A second
+  furnace of the SiC type is about 42 mm taller than the render's. The hose is not modeled.
 - **Measuring head and the holder's length.** The dark Ø118 measuring head under the closed furnace in
   S1 p.1 does not appear under the raised furnace at 0:09 or 7:50, where the real unit shows the
   stainless flange and the holder. The holder's length below the flange, the sample container and the
@@ -311,6 +329,7 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
 | Left-side port | (−316, 350, 261.1), facing −x; KF25 (clamp ring 54.8 ± 1.3), blanked on the video unit; most likely the gas outlet, to the H2/O2 sensor with H2Secure |
 | H2 inlet | rear panel, with integrated safety valves (S1 p.9); position not shown |
 | H2Secure box | controller 269 x 296 mm, 221 mm tall on its feet, 342 mm with the sensor box; in the render 123 mm left of the body |
+| If the unit has two SiC-type housings (`video`) | highest point 688.6 closed, 889.5 at the 200.9 mm lift (2 mm higher); swapped, the parked SiC furnace reaches x −358.6 (3.6 mm further left); swap 72.9° about (−99.4, 442.8) |
 
 The full list, with the feet plane, the front face and the screen center, is under `datums` in
 `part.yaml`.

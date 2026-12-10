@@ -85,7 +85,7 @@ views:
       kind: sam2
       file: t0823.60.png
       sha256: 3294f26075da2e8e6b7e5dad204c8ba9c896056f2e765ae2b74273cdcb2bc617
-      config: supreme
+      config: video          # the unit in S5: second furnace a SiC-type housing (build.py, fit/v9_silhouette.py)
       h2: false
       sam2:
         box: [40, 0, 1835, 1079]

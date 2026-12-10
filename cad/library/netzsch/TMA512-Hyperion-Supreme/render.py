@@ -206,19 +206,22 @@ def render_views(p, out: Path, rev: str):
 
 def render_states(p, out: Path, rev: str):
     W, H = 900, 760
-    rows = [("closed", "supreme", False, "Closed (S1 p.1)"), ("raised", "supreme", False, "Raised"),
-            ("swapped", "supreme", False, "Swapped: steel furnace active, SiC parked left"),
-            ("closed", "select", True, "Select with H2Secure: gas column, box and sensor (S1 p.9)")]
+    std, wide, front = (orbit(-30, 20, d=2500, c=(-60, 300, 330)), orbit(-30, 20, d=3000, c=(-230, 300, 300)),
+                        orbit(-8, 10, d=2700, c=(-90, 300, 430)))
+    rows = [("closed", "supreme", False, "Closed (S1 p.1)", std), ("raised", "supreme", False, "Raised", std),
+            ("swapped", "supreme", False, "Swapped: steel furnace active, SiC parked left", std),
+            ("closed", "select", True, "Select with H2Secure: gas column, box and sensor (S1 p.9)", wide),
+            ("closed", "video", False, "Unit in the videos (S5, S10): two SiC-type housings", std),
+            ("raised_swapped", "video", False, "Unit in the videos, raised and swapped as at S5 0:09", front)]
     tiles = []
-    for st, cfg, h2, label in rows:
+    for st, cfg, h2, label, cam in rows:
         ms = meshes(B.build_parts(p, st, h2=h2, config=cfg))
-        cam = orbit(-30, 20, d=3000, c=(-230, 300, 300)) if h2 else orbit(-30, 20, d=2500, c=(-60, 300, 330))
         img, pl, _ = shot(ms, cam, W, H)
         pl.close()
         tiles.append(stamp(img, label, [], 22))
-    sheet = Image.new("RGB", (4 * W, H + 70), "white")
+    sheet = Image.new("RGB", (3 * W, 2 * H + 70), "white")
     for i, t in enumerate(tiles):
-        sheet.paste(t, (i * W, 70))
+        sheet.paste(t, ((i % 3) * W, 70 + (i // 3) * H))
     stamp(sheet, TITLE + ": hoist states", [NOTE + f" Commit {rev}."], 26)
     sheet.save(out)
 

@@ -123,6 +123,8 @@
    "h_band": 105.5,
    "h_ring_top": 64.5
   },
-  "model_axis_x_swapped": -87.2
+  "model_axis_x_swapped": -87.2,
+  "video_model_axis_x_swapped": -96.5,
+  "note": "after the swap the render layout's concentric steel furnace has its axis on the sample axis (xs + mh_dx); the 'video' layout's SiC-type housing has the first housing's eccentric bore, so its axis lands where the first one's sits closed (xs)"
  }
 }

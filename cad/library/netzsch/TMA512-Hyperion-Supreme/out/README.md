@@ -14,9 +14,10 @@ from the bench).
 | `TMA512_supreme_swapped_recon_revA.step` | furnaces turned 70.1 deg about the fitted swivel axis (the tower does not turn): steel furnace over the sample holder, SiC furnace parked 55 mm beyond the left side | `build.py --step` |
 | `TMA512_supreme_closed_h2_recon_revA.step` | Supreme closed with the H2Secure box (controller, ZIROX H2/O2 sensor, tube to the left-side port), placed as in S1 p.9; no gas column, which no source shows on the Supreme | `build.py --step` |
 | `TMA512_select_closed_h2_recon_revA.step` | Select with one SiC furnace, the arm over its cap, the H2Secure gas column and the H2Secure box | `build.py --step` |
+| `TMA512_video_raised_swapped_recon_revA.step` | the unit in NETZSCH's videos (config `video`: a second SiC-type housing mounted like the first), lifted 200.9 mm and turned 72.9 deg as at S5 0:09, the second housing over the sample | `build.py --step` |
 | `views.png` | front, left and top orthographic views with the fitted dimensions and the swing envelope, and the raised state | `render.py` |
-| `states.png` | closed, raised, swapped and the Select | `render.py` |
-| `turntable.gif` | 480 x 270 GIF of the clip's turntable. The 1280 x 720, 16.5 s MP4 (turntable, then lift, swivel, lower and back) is the unlisted YouTube video [YFbTELANdCY](https://www.youtube.com/watch?v=YFbTELANdCY), rendered at 3de760e; it supersedes 5I7HTiqa9GA (b5c4339, in which the tower turned with the furnaces) and the preliminary cut x5mMgsvByOk | `render.py --clip` |
+| `states.png` | closed, raised, swapped and the Select; lower row: the unit in the videos, closed and raised-and-swapped as at S5 0:09 | `render.py` |
+| `turntable.gif` | 480 x 270 GIF of the clip's turntable. The 1280 x 720, 16.5 s MP4 (turntable, then lift, swivel, lower and back) is the unlisted YouTube video [YFbTELANdCY](https://www.youtube.com/watch?v=YFbTELANdCY), rendered at 3de760e; it supersedes 5I7HTiqa9GA (b5c4339, in which the tower turned with the furnaces) and the preliminary cut x5mMgsvByOk. The clip shows the default configuration; it predates the H2Secure box (not in the clip), the KF25 port size and the `video` configuration | `render.py --clip` |
 
 Commands, from the repository root, with Python 3.12 and CadQuery 2.8 (cad-and-visualization skill):
 

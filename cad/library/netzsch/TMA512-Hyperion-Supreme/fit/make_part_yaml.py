@@ -190,6 +190,12 @@ for vid in lm["views"]:
                        "outline_mean_mm": s["outline_mean_mm"], "px_per_mm_at_sample_axis": s["px_per_mm_at_sample_axis"],
                        "reference_sha256": s["reference_sha256"]},
     }
+views["V7"]["config_note"] = ("the unit in S5, so its silhouette uses the 'video' layout (IoU %.4f; 0.9731 with the "
+                              "render's steel furnace parked, same frame and mask). The joint fit's landmarks do not "
+                              "depend on the layout except one limb of the parked furnace's lower ring (Ø158.2 vs "
+                              "Ø160.0 mm)" % sil["V7"]["iou"])
+vsw, rsw = build.swivel_geometry(p, "video"), build.swivel_geometry(p)
+v9r = v9s["render_layout_per_focal_length"]
 views["V9"] = {"source": "S5 youtu.be/vyrlophdTXE at 0:09 (raised and swapped), 1920 x 1080 px",
                "use": "hoist travel, lift column, parked SiC furnace, swivel axis, the raised furnace's size (not in "
                       "the joint fit: the carrier is lifted and the furnaces turned)",
@@ -199,18 +205,31 @@ views["V9"] = {"source": "S5 youtu.be/vyrlophdTXE at 0:09 (raised and swapped), 
                                 "per_f": v9["per_focal_length"]},
                "silhouette": {"reference": "SAM 2.1 hiera-small mask (score %.3f) in the ROI u %d..%d, v %d..%d; the "
                                            "floor under the body excluded" % (v9s["sam2_score"], *v9s["roi_uv"]),
-                              "model_state": "raised %.1f mm and swapped (fit/v9_silhouette.py)" % v9s["lift_mm"],
+                              "model_state": "raised %.1f mm and swapped, config 'video' (the unit in the frame: the "
+                                             "second furnace a SiC-type housing mounted like the first; "
+                                             "fit/v9_silhouette.py)" % v9s["lift_mm"],
                               "iou": {k: r["iou"] for k, r in v9s["per_focal_length"].items()},
                               "iou_above_deck": {k: r["iou_above_deck"] for k, r in v9s["per_focal_length"].items()},
                               "outline_mean_px": {k: r["outline_mean_px"] for k, r in v9s["per_focal_length"].items()},
                               "outline_p95_px": {k: r["outline_p95_px"] for k, r in v9s["per_focal_length"].items()},
                               "px_per_mm_at_sample_axis": v9s["px_per_mm_at_sample_axis"],
                               "frame_sha256": v9s["frame_sha256"],
+                              "render_layout": {"what": "config 'supreme': the S1 p.1 render's concentric steel furnace "
+                                                        "swapped onto the sample axis",
+                                                "iou": {k: r["iou"] for k, r in v9r.items()},
+                                                "iou_above_deck": {k: r["iou_above_deck"] for k, r in v9r.items()}},
                               "finding": "the carrier tower lifts but does not turn: with the tower turned with the "
                                          "furnaces the IoU at f = 2000 px was 0.79 (it fills sky left of the column "
-                                         "where the frame shows none); with it only lifted, 0.88",
-                              "remaining_misfit": "the real unit's raised furnace is taller than the render's steel "
-                                                  "furnace (second_furnace_on_the_real_unit) and its hose is not modeled"}}
+                                         "where the frame shows none); with it only lifted, %.2f. The unit's second "
+                                         "furnace is a SiC-type housing mounted like the first: IoU %.3f against %.3f "
+                                         "for the render's steel furnace at f = 2000 px (above the deck %.3f against "
+                                         "%.3f), higher at every focal length tried" % (
+                                             v9r["2000"]["iou"], v9s["per_focal_length"]["2000"]["iou"], v9r["2000"]["iou"],
+                                             v9s["per_focal_length"]["2000"]["iou_above_deck"], v9r["2000"]["iou_above_deck"]),
+                              "remaining_misfit": "the hose between the furnaces and the cap fittings are not modeled; "
+                                                  "f is not pinned (IoU %.3f at 1500 px to %.3f at 3000 px)" % (
+                                                      v9s["per_focal_length"]["1500"]["iou"],
+                                                      v9s["per_focal_length"]["3000"]["iou"])}}
 
 datums = build.datums(p)
 ok, checks = build.run_checks(p, verbose=False)
@@ -403,8 +422,9 @@ doc = {
         "sic_furnace": {"provenance": "rings, band and finned cap fitted in V1, V2, V7, V8; eccentric to its bore by "
                                       "mh_dx (cap and measuring head agree: 9.5 and 9.3 +/- 1.3 mm)", "confidence": "high"},
         "steel_furnace": {"provenance": "parked position fitted (V1, V7), heights from the S1 render (V1); its diameter is "
-                                        "prior-dominated; top valve from the S1 render. The real unit's second furnace is "
-                                        "taller (second_furnace_on_the_real_unit), with a finned cap and a black hose",
+                                        "prior-dominated; top valve from the S1 render. The unit in the videos has a "
+                                        "second SiC-type housing instead, with a finned cap and a black hose "
+                                        "(second_furnace_on_the_real_unit; config 'video')",
                           "confidence": "medium (position) / low (diameter, top fittings, which furnace a unit ships with)"},
         "furnace_necks": {"provenance": "stainless neck under each furnace's bore, Ø28.2 x 25.4 mm (S5 7:50); hollow, "
                                         "so the holder passes when the furnace closes", "confidence": "medium"},
@@ -421,7 +441,10 @@ doc = {
                                           "shows the Supreme's H2Secure gas path", "confidence": "medium (Select)"},
         "hoist_kinematics": {"provenance": "travel, lift column and swivel axis from S5 0:09; lift-then-swivel from S5 7:45; "
                                            "the tower lifts with the furnaces but does not turn (V9 silhouette); the "
-                                           "furnaces are turned by hand (S5 7:46-7:54, S10 27:01-27:07)",
+                                           "furnaces are turned by hand (S5 7:46-7:54, S10 27:01-27:07). Swap %.1f deg "
+                                           "about (%.1f, %.1f) for the render layout; %.1f deg about (%.1f, %.1f) for the "
+                                           "unit in the videos, whose second housing lands where the first sits "
+                                           "closed" % (rsw["swap_deg"], *rsw["axis"], vsw["swap_deg"], *vsw["axis"]),
                              "confidence": "medium"},
         "sample_holder": {"provenance": "Ø15 fused-silica tube whose rim sits 40 mm under the raised furnace (z %.1f), "
                                         "pushrod Ø4 with a Ø7 dark tip 6 mm above the rim (S5 7:50); the length below "
@@ -451,10 +474,24 @@ doc = {
         "reading": "its heights match the SiC housing (75.2/118.9/71.6 mm, within 1.2 sd) and not the S1 render's steel "
                    "furnace (61.4/105.5/64.5 mm, 2.3 to 4.7 sd off); the diameters are within 1 sd of the SiC housing. "
                    "Its axis is at x = %.1f +/- %.1f, left of the sample axis (%.1f), as an eccentric housing like the "
-                   "SiC furnace's would sit. The model keeps the render's steel furnace, because which furnaces a unit "
-                   "ships with is NETZSCH's option; a second furnace of the SiC type adds about 42 mm to the steel "
-                   "furnace's height and its finned cap stands higher still." % (
-                       v9f["axis_x"]["value"], v9f["axis_x"]["sd"], v9f["compare"]["model_axis_x_swapped"]),
+                   "SiC furnace's would sit. build.py models this unit as config 'video': the second housing is the "
+                   "first's parts turned by the swap about the swivel axis, so the swap puts its axis at x = %.1f "
+                   "(%.1f sd from the measurement; the render layout's concentric steel furnace lands at %.1f, %.1f sd). "
+                   "V9's silhouette IoU at f = 2000 px rises from %.3f to %.3f (above the deck %.3f to %.3f), higher at "
+                   "every focal length; V7, which shows only the parked furnace's lower ring, is indifferent (0.9731 "
+                   "to %.4f). The default config 'supreme' keeps the render's steel furnace, because which furnaces a "
+                   "unit ships with is NETZSCH's option; a second furnace of the SiC type adds about 42 mm to the "
+                   "steel furnace's height and its finned cap stands higher still. Which furnace is inside the "
+                   "video unit's second housing is not stated." % (
+                       v9f["axis_x"]["value"], v9f["axis_x"]["sd"], v9f["compare"]["model_axis_x_swapped"],
+                       v9f["compare"]["video_model_axis_x_swapped"],
+                       abs(v9f["compare"]["video_model_axis_x_swapped"] - v9f["axis_x"]["value"]) / v9f["axis_x"]["sd"],
+                       v9f["compare"]["model_axis_x_swapped"],
+                       abs(v9f["compare"]["model_axis_x_swapped"] - v9f["axis_x"]["value"]) / v9f["axis_x"]["sd"],
+                       v9r["2000"]["iou"], v9s["per_focal_length"]["2000"]["iou"], v9r["2000"]["iou_above_deck"],
+                       v9s["per_focal_length"]["2000"]["iou_above_deck"], sil["V7"]["iou"]),
+        "model": "config 'video' (build.build_parts(p, state, config='video')); STEP "
+                 "out/TMA512_video_raised_swapped_recon_revA.step; out/states.png, lower row",
         "confidence": "medium"},
     "needed": [
         "NETZSCH's installation or site-preparation sheet: external dimensions, mass, height with the furnace raised, rear "
@@ -492,7 +529,7 @@ doc = {
         "build": "build.py (CadQuery; python build.py --step --json)",
         "step": ["out/TMA512_supreme_closed_recon_revA.step", "out/TMA512_supreme_raised_recon_revA.step",
                  "out/TMA512_supreme_swapped_recon_revA.step", "out/TMA512_supreme_closed_h2_recon_revA.step",
-                 "out/TMA512_select_closed_h2_recon_revA.step"],
+                 "out/TMA512_select_closed_h2_recon_revA.step", "out/TMA512_video_raised_swapped_recon_revA.step"],
         "renders": ["render.png", "out/views.png", "out/states.png", "out/turntable.gif"],
         "fit": ["fit/fit.py", "fit/landmarks.yaml", "fit/fit_result.json", "fit/silhouette.py", "fit/silhouette.json",
                 "fit/v9_hoist.py", "fit/v9_hoist.json", "fit/v9_silhouette.py", "fit/v9_silhouette.json",

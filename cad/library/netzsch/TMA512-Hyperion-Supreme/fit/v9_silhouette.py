@@ -2,7 +2,9 @@
 
 The model is built in the 'raised_swapped' state (lift p.hoist_travel, carrier turned by the fitted swap angle
 about the fitted swivel axis), projected through the V9 pose from fit/v9_hoist.py at each focal length, and
-compared with a SAM 2.1 mask of the frame (prompts below, full-resolution pixels). This tests the whole raised
+compared with a SAM 2.1 mask of the frame (prompts below, full-resolution pixels). Two layouts: 'video' (the unit
+in the frame: second furnace a SiC-type housing mounted like the first; the headline) and 'supreme' (the S1 p.1
+render's concentric steel furnace, kept for comparison). This tests the whole raised
 layout at once: lift, swivel axis and angle, tower, lift column and both furnaces. It is not independent of
 fit/v9_hoist.py (same frame), but that fit used only six edge positions; the silhouette uses every outline pixel.
 
@@ -48,7 +50,20 @@ def main(argv=None) -> int:
     rgb = np.array(img)
     h, w = rgb.shape[:2]
     ref, score = S.sam2_mask(rgb, SAM)
-    parts = B.build_parts(p, "raised_swapped")
+    by_config = {}
+    for config in ("video", "supreme"):
+        by_config[config] = score_config(p, config, rgb, ref, a.overlay if config == "video" else None)
+    out = {"source": V.SOURCE, "frame_sha256": hashlib.sha256(a.frame.read_bytes()).hexdigest(),
+           "state": "raised_swapped", "lift_mm": p.hoist_travel, "sam2": SAM, "sam2_score": round(score, 3), "roi_uv": ROI,
+           "px_per_mm_at_sample_axis": 0.41, "config": "video", "per_focal_length": by_config["video"],
+           "render_layout_per_focal_length": by_config["supreme"]}
+    (HERE / "v9_silhouette.json").write_text(json.dumps(out, indent=1) + "\n")
+    return 0
+
+
+def score_config(p, config, rgb, ref, overlay=None):
+    h, w = rgb.shape[:2]
+    parts = B.build_parts(p, "raised_swapped", config=config)
     meshes = [S.tess(v.shape) for k, v in parts.items() if not k.startswith("foot_")]
     rows = {}
     for f in V.F_RANGE:
@@ -73,20 +88,16 @@ def main(argv=None) -> int:
                         "iou_above_deck": round(float(ti / tu), 4),
                         "outline_mean_px": round(float(np.nanmean(dd)), 2), "outline_p95_px": round(float(np.nanpercentile(dd, 95)), 2),
                         "model_px": int((model & roi).sum()), "ref_px": int((ref & roi).sum())}
-        if a.overlay and f == 2000.0:
+        if overlay and f == 2000.0:
             g = rgb.copy()
             g[~roi] = (g[~roi] * 0.5).astype(np.uint8)
             g[model & ~ref & roi] = (0.5 * g[model & ~ref & roi] + 0.5 * np.array([255, 60, 60])).astype(np.uint8)
             g[ref & ~model & roi] = (0.5 * g[ref & ~model & roi] + 0.5 * np.array([60, 120, 255])).astype(np.uint8)
             crop = g[ROI[2]:ROI[3], ROI[0]:ROI[1]]
-            Image.fromarray(crop).resize((crop.shape[1] * 2, crop.shape[0] * 2)).save(a.overlay)
-        print(f"f {f:.0f}: IoU {rows[int(f)]['iou']:.3f} (above deck {rows[int(f)]['iou_above_deck']:.3f}), "
+            Image.fromarray(crop).resize((crop.shape[1] * 2, crop.shape[0] * 2)).save(overlay)
+        print(f"{config} f {f:.0f}: IoU {rows[int(f)]['iou']:.3f} (above deck {rows[int(f)]['iou_above_deck']:.3f}), "
               f"outline mean {rows[int(f)]['outline_mean_px']} px, p95 {rows[int(f)]['outline_p95_px']} px")
-    out = {"source": V.SOURCE, "frame_sha256": hashlib.sha256(a.frame.read_bytes()).hexdigest(),
-           "state": "raised_swapped", "lift_mm": p.hoist_travel, "sam2": SAM, "sam2_score": round(score, 3), "roi_uv": ROI,
-           "px_per_mm_at_sample_axis": 0.41, "per_focal_length": rows}
-    (HERE / "v9_silhouette.json").write_text(json.dumps(out, indent=1) + "\n")
-    return 0
+    return rows
 
 
 if __name__ == "__main__":

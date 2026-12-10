@@ -13,9 +13,9 @@ A parametric CadQuery model of NETZSCH's thermomechanical analyzer, reconstructe
 - the Select variant.
 
 It is fitted to two brochure renders and four frames from NETZSCH's own videos, scaled by the only
-published size (600 x 600 x 650 mm, 86 kg; NETZSCH Japan TMA brochure 2026-07, p.25). The 19 checks in
+published size (600 x 600 x 650 mm, 86 kg; NETZSCH Japan TMA brochure 2026-07, p.25). The 20 checks in
 `build.py` all pass. The silhouette IoU against the four closed reference views is 0.92 to 0.97; against
-the raised-and-swapped frame it is 0.86 to 0.90 over its unpinned focal length.
+the raised-and-swapped frame it is 0.86 to 0.91 over its unpinned focal length.
 
 - [`RECONSTRUCTION.md`](RECONSTRUCTION.md): method, per-view results, fitted dimensions, what is pinned
   down and what is still guessed, and the hand-offs for integration.
@@ -48,8 +48,11 @@ from the bench):
 published 650 mm, well outside the fit's uncertainty. Measured from the plinth's underside it is 1.5 %
 above, the likeliest reading. See `RECONSTRUCTION.md`.
 
-**Second furnace:** NETZSCH's video unit carries a second furnace of the SiC housing's size (77, 123 and
-73 ± 4 mm tall sections), not the shorter steel furnace of the brochure render that the model keeps.
+**Second furnace:** NETZSCH's video unit carries a second housing of the SiC type (77, 123 and 73 ± 4 mm
+tall sections), not the shorter steel furnace of the brochure render. The default configuration keeps the
+render's steel furnace; the `video` configuration models the unit in the videos, with the second housing
+mounted like the first. That layout fits the raised-and-swapped frame better at every focal length (IoU
+0.890 against 0.880 at f = 2000 px).
 
 Nothing of NETZSCH's is committed. PDFs are cited by URL and sha256, and video frames by URL and
 timestamp. Every image here is a render of the reconstruction. The DMA option (M91) is reconstructed in

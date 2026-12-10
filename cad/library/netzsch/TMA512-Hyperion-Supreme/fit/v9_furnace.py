@@ -7,8 +7,9 @@ two limbs. Heights: the front generator (y = ys - r) at the profile column's edg
 
 The S1 render's second furnace is a shorter steel furnace (rings 61/65 mm, band 106 mm, see geom.f2_*). The
 furnace in V9 matches the SiC housing's heights and, within the pose spread, its diameters, so the real
-unit's second furnace is a housing of the SiC type. The model keeps the render's steel furnace (BOM M92
-asks for the SiC furnace; the second furnace is NETZSCH's option) and records this difference in part.yaml.
+unit's second furnace is a housing of the SiC type. build.py models that unit as config 'video' (a second
+SiC-type housing mounted like the first; fit/v9_silhouette.py compares both layouts); the default 'supreme'
+keeps the render's steel furnace (BOM M92 asks for the SiC furnace; the second furnace is NETZSCH's option).
 
 Run:  python fit/v9_furnace.py      (writes fit/v9_furnace.json)
 """
@@ -96,7 +97,11 @@ def main():
                                      "h_band": p.f_h_band, "h_ring_top": p.f_h_ring_top},
                "render_steel_furnace_model": {"ring_d": p.f2_d_ring, "band_d": p.f2_d_band, "h_ring_bot": p.f2_h_ring_bot,
                                               "h_band": p.f2_h_band, "h_ring_top": p.f2_h_ring_top},
-               "model_axis_x_swapped": round(p.xs + p.mh_dx, 1)}}
+               "model_axis_x_swapped": round(p.xs + p.mh_dx, 1),
+               "video_model_axis_x_swapped": round(p.xs, 1),
+               "note": "after the swap the render layout's concentric steel furnace has its axis on the sample axis "
+                       "(xs + mh_dx); the 'video' layout's SiC-type housing has the first housing's eccentric bore, so "
+                       "its axis lands where the first one's sits closed (xs)"}}
     (HERE / "v9_furnace.json").write_text(json.dumps(out, indent=1) + "\n")
     for k in ("band_d", "ring_d", "axis_x", "h_ring_bot", "h_band", "h_ring_top"):
         print(k, out[k])

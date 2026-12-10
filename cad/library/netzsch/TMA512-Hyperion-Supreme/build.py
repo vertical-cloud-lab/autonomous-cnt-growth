@@ -276,13 +276,21 @@ def bar_xy(a, b, w, z0, z1) -> cq.Workplane:
             .rotate((0, 0, 0), (0, 0, 1), ang).translate((ax, ay, z0)))
 
 
-def swivel_axis(p: P):
+def swap_target(p: P, config: str = "supreme"):
+    """Where the swap puts the second furnace's housing axis. Render ('supreme'): the steel furnace's bore is
+    concentric, so its axis goes onto the sample axis. 'video' (the unit in S5 and S10): the second housing is of
+    the SiC type with the same eccentric bore, mounted alike, so it goes where the first housing sits closed."""
+    return (p.xs, p.ys) if config == "video" else sample_axis(p)
+
+
+def swivel_axis(p: P, config: str = "supreme"):
     """Swivel (lift column) axis. S5 7:45: "I just have to move up the furnace and then swivel it to the right and
-    then we have the silicon carbide furnace which becomes active". The turn must bring the steel furnace's axis
-    from its parking spot onto the sample axis, so the axis lies on the perpendicular bisector of the two; where
-    on it comes from S5 0:09 (raised and swapped): the lift column's x under the carrier and the parked SiC
-    furnace's position, fitted in fit/v9_hoist.py to (piv_x, piv_y). This snaps that point onto the bisector."""
-    sx, sy = sample_axis(p)
+    then we have the silicon carbide furnace which becomes active". The turn must bring the second furnace's axis
+    from its parking spot onto its measuring place (swap_target), so the axis lies on the perpendicular bisector
+    of the two; where on it comes from S5 0:09 (raised and swapped): the lift column's x under the carrier and the
+    parked SiC furnace's position, fitted in fit/v9_hoist.py to (piv_x, piv_y). This snaps that point onto the
+    bisector."""
+    sx, sy = swap_target(p, config)
     bx, by = p.xs + p.f2_dx, p.ys + p.f2_dy
     mx, my = (sx + bx) / 2, (sy + by) / 2
     dx, dy = -(sy - by), sx - bx
@@ -292,10 +300,10 @@ def swivel_axis(p: P):
     return mx + t * dx, my + t * dy
 
 
-def swivel_geometry(p: P) -> dict:
-    """Radii, the turn between the two furnace positions, and the swapped (steel furnace active) layout."""
-    ax, ay = swivel_axis(p)
-    sx, sy = sample_axis(p)
+def swivel_geometry(p: P, config: str = "supreme") -> dict:
+    """Radii, the turn between the two furnace positions, and the swapped (second furnace active) layout."""
+    ax, ay = swivel_axis(p, config)
+    sx, sy = swap_target(p, config)
     ang = lambda x, y: math.degrees(math.atan2(y - ay, x - ax))
     a1 = ang(p.xs, p.ys)                                  # SiC furnace (active) housing axis
     a2 = ang(p.xs + p.f2_dx, p.ys + p.f2_dy)              # steel furnace parked
@@ -317,7 +325,7 @@ def hoist_parts(p: P, dz: float = 0.0, config: str = "supreme") -> dict:
     out = {}
     out["tower_base"] = Part(box(x0, x1 + p.tb_ext, y0, y1, p.Hb, z_b).edges("|Z").fillet(6.0).val(), CHARCOAL,
                              "tower_base")
-    sx, sy = swivel_axis(p)
+    sx, sy = swivel_axis(p, config)
     t = box(x0, x1, y0, y1, z_b + dz, z_wt + dz).edges("|Z").fillet(8.0)
     t = t.cut(box(x0 + 12, x1 - 12, y0 - 1, y0 + 4, z_b + dz + 8, z_b + dz + 40))      # carriage slot (S5 13:43.6)
     out["tower"] = Part(t.val(), WHITE, "tower")
@@ -326,15 +334,21 @@ def hoist_parts(p: P, dz: float = 0.0, config: str = "supreme") -> dict:
     else:
         cap = box(x0, x1, y0, y1, z_wt + dz, z_top + dz).edges("|Z").fillet(8.0)
     out["tower_cap"] = Part(cap.val(), DARK, "tower_cap")
-    if config == "supreme":
+    if config in TWO_FURNACE:
         z2 = geom.f1_levels(p)[2] + dz
-        targets = {"bracket_f1": (p.xs, p.ys, p.f_d_ring), "bracket_f2": (p.xs + p.f2_dx, p.ys + p.f2_dy, p.f2_d_ring)}
+        d2 = p.f_d_ring if config == "video" else p.f2_d_ring
+        targets = {"bracket_f1": (p.xs, p.ys, p.f_d_ring), "bracket_f2": (p.xs + p.f2_dx, p.ys + p.f2_dy, d2)}
         for nm, (fx, fy, fd) in targets.items():
             d = math.hypot(fx - sx, fy - sy)
             ux, uy = (fx - sx) / d, (fy - sy) / d
             a = (sx + ux * (p.tw_d / 2 - 5), sy + uy * (p.tw_d / 2 - 5))
             b = (fx - ux * (fd / 2 - 1), fy - uy * (fd / 2 - 1))
-            zz = z2 + 12 if nm == "bracket_f1" else geom.f2_levels(p)[2] + dz + 12
+            if nm == "bracket_f1":
+                zz = z2 + 12
+            elif config == "video":
+                zz = z2 + p.f2_z_bot - p.f_z_bot + 12
+            else:
+                zz = geom.f2_levels(p)[2] + dz + 12
             out[nm] = Part(bar_xy(a, b, 30, zz, zz + 26).val(), STEEL, nm)
     return out
 
@@ -399,9 +413,25 @@ def h2_box(p: P) -> dict:
 
 
 # ------------------------------------------------------------------------------------------- assembly
+CONFIGS = ("supreme", "select", "video")
+TWO_FURNACE = ("supreme", "video")   # both furnaces hang from the swivel carrier
 CARRIER = ("f1_", "f2_", "tower", "tower_cap", "bracket_")   # parts that lift with the hoist
 SWIVEL = ("f1_", "f2_", "bracket_")   # parts that also turn: the tower lifts without turning (S5 0:09, fit/v9_silhouette.py)
 STATES = {"closed": (0.0, 0.0), "raised": (1.0, 0.0), "raised_swapped": (1.0, -1.0), "swapped": (0.0, -1.0)}
+
+
+def furnace_second_sic(p: P, sw: dict) -> dict:
+    """Second furnace of the unit in the videos (S5 0:09, S10 27:04): a housing of the SiC type (fit/v9_furnace.py:
+    its heights and diameters match the SiC housing, not the render's steel furnace), mounted on the carrier like
+    the first, so the swap puts it where the first sits closed, its eccentric bore on the sample axis. Built as the
+    first furnace's parts turned by the swap about the swivel axis, at the parked furnace's height (f2_z_bot). The
+    furnace inside is not known (the render's second furnace is the steel one, -150 to 1000 C)."""
+    ax, ay = sw["axis"]
+    out = {}
+    for k, v in furnace_sic(p, p.xs, p.ys, p.f2_z_bot - p.f_z_bot).items():
+        nk = "f2_" + k[3:]
+        out[nk] = Part(v.shape.rotate(cq.Vector(ax, ay, 0), cq.Vector(ax, ay, 1), sw["swap_deg"]), v.color, nk)
+    return out
 
 
 def build_parts(p: P = P(), state: str = "closed", h2: bool = False, config: str = "supreme",
@@ -409,22 +439,25 @@ def build_parts(p: P = P(), state: str = "closed", h2: bool = False, config: str
     """state: 'closed' (SiC furnace down over the sample), 'raised' (lifted by p.hoist_travel), 'raised_swapped'
     and 'swapped' (carrier turned so the parked furnace is over the sample; Supreme). lift (mm) and swivel (deg,
     about swivel_axis) override the state, for animation.
-    config: 'supreme' (double hoist: SiC furnace over the sample, steel furnace parked; S1 p.1) or
-    'select' (one SiC furnace; S1 p.9, S6). h2: the H2Secure option: its box (controller, sensor, tube to the
-    left-side port) and, on the Select, the gas-path column."""
-    if config not in ("supreme", "select"):
+    config: 'supreme' (double hoist: SiC furnace over the sample, steel furnace parked; S1 p.1), 'select' (one
+    SiC furnace; S1 p.9, S6) or 'video' (the Supreme in NETZSCH's videos S5 and S10: the second furnace is a
+    second SiC-type housing mounted like the first; fit/v9_furnace.py, fit/v9_silhouette.py). h2: the H2Secure
+    option: its box (controller, sensor, tube to the left-side port) and, on the Select, the gas-path column."""
+    if config not in CONFIGS:
         raise ValueError(config)
     fl, fs = STATES[state]
-    sw = swivel_geometry(p)
+    sw = swivel_geometry(p, config)
     lift = fl * p.hoist_travel if lift is None else lift
     swivel = fs * sw["swap_deg"] if swivel is None else swivel
     parts = {}
     parts.update(body_parts(p))
     parts.update(bezel_parts(p))
-    parts.update(column_parts(geom.for_config(p, config), 0.0, parked=(config == "supreme")))
+    parts.update(column_parts(geom.for_config(p, config), 0.0, parked=(config in TWO_FURNACE)))
     parts.update(furnace_sic(geom.for_config(p, config), p.xs, p.ys, 0.0))
     if config == "supreme":
         parts.update(furnace_steel(p, p.xs + p.f2_dx, p.ys + p.f2_dy, 0.0))
+    elif config == "video":
+        parts.update(furnace_second_sic(p, sw))
     parts["guard"] = guard(p)
     parts.update(hoist_parts(p, 0.0, config))
     sx, sy = sw["axis"]
@@ -652,6 +685,31 @@ def run_checks(p: P = P(), verbose: bool = True):
     check("H2Secure: the box and its sensor, placed as in S1 p.9, clear the instrument closed and swapped; the tube "
           "ends at the left-side port", max(h2_hits) < 1.0 and abs(tube_end - (-p.W / 2 - 30.0)) < 0.5,
           f"overlap {max(h2_hits):.1f} mm3; tube end x {tube_end:.1f} (port stub end {-p.W / 2 - 30.0:.1f})")
+    # the unit in the videos: second SiC-type housing mounted like the first (fit/v9_furnace.py, fit/v9_silhouette.py)
+    vw = swivel_geometry(p, "video")
+    vx, vy = vw["axis"]
+    t = math.radians(-vw["swap_deg"])
+    hx, hy = p.xs + p.f2_dx - vx, p.ys + p.f2_dy - vy
+    land = math.hypot(vx + hx * math.cos(t) - hy * math.sin(t) - p.xs, vy + hx * math.sin(t) + hy * math.cos(t) - p.ys)
+    v_hits = []
+    for st in ("closed", "raised_swapped", "swapped"):
+        vp = build_parts(p, st, config="video")
+        a_ = cq.Compound.makeCompound([vp[k].shape for k in ("f1_ring_bot", "f1_band", "f1_ring_top", "f1_cap")])
+        b_ = cq.Compound.makeCompound([vp[k].shape for k in ("f2_ring_bot", "f2_band", "f2_ring_top", "f2_cap")])
+        rest = cq.Compound.makeCompound([vp[k].shape for k in ("tower", "body", "support_tube", "pushrod",
+                                                                "sample_container", "meas_head", "flange")])
+        v_hits.append(a_.intersect(b_).Volume() + a_.intersect(rest).Volume() + b_.intersect(rest).Volume())
+    for k in range(11):      # the swing at full lift, as for the render layout
+        mid = build_parts(p, lift=p.hoist_travel, swivel=vw["swap_deg"] * -k / 10, config="video")
+        moving = cq.Compound.makeCompound([mid[n].shape for n in mid if n.startswith(("f1_", "f2_"))])
+        lifted = cq.Compound.makeCompound([fixed] + [mid[n].shape for n in ("tower", "tower_cap", "lift_column")])
+        v_hits.append(moving.intersect(lifted).Volume())
+    check("video unit (two SiC-type housings): the swap puts the second housing where the first sits closed, and "
+          "the furnaces clear each other, the tower, the body and the holder closed, raised and swapped, and the "
+          "swing at full lift",
+          land < 0.5 and max(v_hits) < 1.0,
+          f"landing {land:.2f} mm off; worst overlap {max(v_hits):.1f} mm3; axis ({vx:.1f}, {vy:.1f}), swap "
+          f"{vw['swap_deg']:.1f} deg (render layout {sw['swap_deg']:.1f})")
     return ok, rows
 
 
@@ -674,7 +732,7 @@ def export_step(p: P, out: Path) -> list:
     out.mkdir(parents=True, exist_ok=True)
     files = []
     for state, cfg, h2 in (("closed", "supreme", False), ("raised", "supreme", False), ("swapped", "supreme", False),
-                           ("closed", "supreme", True), ("closed", "select", True)):
+                           ("closed", "supreme", True), ("closed", "select", True), ("raised_swapped", "video", False)):
         parts = build_parts(p, state, h2=h2, config=cfg)
         assy = cq.Assembly(name=f"TMA512_{cfg}_{state}")
         for k, v in parts.items():
