@@ -54,6 +54,8 @@ findings_for_integration:
   - "OD tolerance is +/-0.5 mm: the growth model's tube seal (G14) assumes 0.25 mm radial clearance on a 25.0 mm tube; a 25.5 mm tube does not enter it. Size the O-ring compression fitting for 24.5 to 25.5 mm."
   - "MTI limits gas flow through this tube to < 200 sccm for thermal shock; REQ-302 and the growth sizing use 1200 sccm through the preheater. Ask MTI, or preheat the gas before the tube, or test it in POC-301."
   - "MTI limits pressure to < 0.2 bar and vacuum to <= 1000 C: the purge and leak-check plans must stay within that."
+  - "2026-12-10 (OTF-1200X-S reconstruction): MTI's FL25 flanges, which ship with the furnace, accept 25 to 26 mm OD (cad/library/mti/FL25); this tube's 24.5 to 25.5 mm range overlaps it only from 25.0 up, so a tube at the low end of the tolerance needs the growth module's own seal (or a check of the FL25's O-ring squeeze)."
+  - "2026-12-10: in the furnace the tube runs through the liner's 26 mm channel and the end caps' 50 mm bores; MTI's thermal blocks (19.5 mm, inside the tube at both ends of the chamber) keep radiant heat off the seals. The furnace model places them at x = +/-140 (cad/library/mti/OTF-1200X-S, blocks())."
 
 build:
   script: build.py

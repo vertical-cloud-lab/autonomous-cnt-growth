@@ -1,5 +1,5 @@
 {
- "method": "SAM 2.1 hiera-base+ whole-furnace mask (box prompt, sam_prompts.json); CAD silhouette rasterized from the tessellated model (internal parts skipped) with OpenCV's projection; pose (and f for MTI's photos, the lid angle for 'open') by Nelder-Mead on 1 - IoU from a landmark PnP (front, wsu) or a look-at grid (close, open); IoU reported at full or half resolution; landmark errors under the silhouette camera and after a landmark-only pose refit (same f). Intrinsics: principal point at the image center, square pixels; wsu f and k1 from the SfM self-calibration (154 frames, 1.21 px).",
+ "method": "SAM 2.1 hiera-base+ whole-furnace mask (box prompt, sam_prompts.json); CAD silhouette rasterized from the tessellated model (internal parts skipped) with OpenCV's projection; pose (and f for MTI's photos, the lid angle for 'open') by Nelder-Mead on 1 - IoU from a landmark PnP (front, wsu) or a look-at grid (close, open); IoU reported at full or half resolution; landmark errors under the silhouette camera and after a landmark-only refit (pose, and f where the view's f is free). Intrinsics: principal point at the image center, square pixels; wsu f and k1 from the SfM self-calibration (154 frames, 1.21 px).",
  "sam_prompts": {
   "front": {
    "all": {
@@ -218,6 +218,16 @@
     "outline_dist_px": {
      "mean": 15.793249130249023,
      "p90": 42.0
+    },
+    "outline_external": {
+     "mean_px": 13.4,
+     "median_px": 4.0,
+     "p90_px": 28.8,
+     "rms_px": 29.1,
+     "px_per_mm_at_target": 4.84,
+     "median_mm": 0.8,
+     "p90_mm": 5.9,
+     "iou": 0.9719
     }
    }
   },
@@ -274,6 +284,16 @@
     "outline_dist_px": {
      "mean": 14.434643745422363,
      "p90": 37.97209548950195
+    },
+    "outline_external": {
+     "mean_px": 14.2,
+     "median_px": 9.0,
+     "p90_px": 37.0,
+     "rms_px": 20.1,
+     "px_per_mm_at_target": 2.33,
+     "median_mm": 3.9,
+     "p90_mm": 15.9,
+     "iou": 0.9447
     }
    }
   },
@@ -330,6 +350,16 @@
     "outline_dist_px": {
      "mean": 85.51038360595703,
      "p90": 212.057373046875
+    },
+    "outline_external": {
+     "mean_px": 13.4,
+     "median_px": 8.8,
+     "p90_px": 30.2,
+     "rms_px": 18.8,
+     "px_per_mm_at_target": 1.84,
+     "median_mm": 4.8,
+     "p90_mm": 16.4,
+     "iou": 0.927
     }
    }
   },
@@ -426,8 +456,19 @@
     "outline_dist_px": {
      "mean": 10.254179954528809,
      "p90": 30.0
+    },
+    "outline_external": {
+     "mean_px": 10.1,
+     "median_px": 6.6,
+     "p90_px": 29.0,
+     "rms_px": 14.8,
+     "px_per_mm_at_target": 1.15,
+     "median_mm": 5.7,
+     "p90_mm": 25.2,
+     "iou": 0.9223
     }
    }
   }
- }
+ },
+ "outline_method": "Outline error: symmetric distance between the external outlines of the CAD silhouette and the SAM mask (outline_distance.py), px at full resolution and mm at the fitted camera distance"
 }

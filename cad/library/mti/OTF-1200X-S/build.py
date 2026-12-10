@@ -129,10 +129,10 @@ class P:
     tube_L: float = 450.0      # MTI page: 25 OD x 20.5 ID x 450 L
 
 
-UNCERTAINTY = {   # +/- mm (or deg), 2026-12-10 fits; see part.yaml fit_table
-    "ch_H": 5.0, "ch_split": 4.0, "ch_chamfer": 1.2, "endcap_t": 0.9, "base_W": 8.0, "plate_top": 4.0,
-    "front_incline_top": 6.0, "hinge_axis_back": 3.0, "hinge_axis_up": 3.0, "vent_pitch": 0.3, "vent_rows_y": 1.5,
-    "vent_len": 1.0, "panel_positions": 1.5, "tube_axis_above_floor": 4.0,
+UNCERTAINTY = {   # +/- mm (or deg), 2026-12-10 fits and validation; see part.yaml fit_table
+    "ch_H": 3.0, "ch_split": 2.0, "ch_chamfer": 1.5, "endcap_t": 0.9, "base_W": 4.0, "plate_top": 4.0, "standoff_h": 4.0,
+    "front_incline_top": 6.0, "hinge_axis_back": 3.0, "hinge_axis_up": 3.0, "lid_rest_deg": 4.0, "vent_pitch": 0.3,
+    "vent_rows_y": 1.5, "vent_len": 1.0, "panel_positions": 2.0, "tube_axis_above_floor": 3.0,
 }
 
 SRC = {   # dimension -> (source, confidence)
@@ -140,8 +140,8 @@ SRC = {   # dimension -> (source, confidence)
     "overall_open": ("MTI product page, DIMENSION tab: 350 x 440 x 560 mm, lid open", "high"),
     "ch_L": ("MTI heating-module page, drawing OTF1200_ModuleSize.jpg: 330 mm", "high"),
     "ch_D": ("MTI heating-module page, drawing: 270 mm", "high"),
-    "ch_H": ("216.4 kept: 24-corner fit to MTI's 5712 px photo gives 211 to 222 by landmark subset; the WSU unit's end cap 212.4 to 221.7 (two single-view methods, D = 270 for scale); MTI's older module drawing 230", "medium"),
-    "ch_split": ("99.2 kept: 24-corner fit 95.7 to 104.3 by subset; tube axis 282.8 above the floor; MTI's open height gives 285", "medium"),
+    "ch_H": ("223.0 (2026-12-10 validation): MTI's 5712 px front photo, its landmarks back-projected through the silhouette-fitted camera (IoU 0.972): top corners 116.9 to 119.5 above the split, bottom-front corners 104.7 to 107.2 below; earlier free fit 221.7; WSU end cap 221.7 by vanishing points (older 2 in. unit); MTI's older module drawing 230; the previous 216.4 left the photo's bottom corners 5 to 8 mm low", "medium-high"),
+    "ch_split": ("105.5: the chamber's bottom-front corners at z = -104.7 to -107.2 in the fitted front-photo camera; the tube axis stays 282.5 above the floor (MTI's open height 560 gives 285 with the 5 mm hinge offset)", "medium"),
     "ch_chamfer": ("24-corner fit: 20.6 to 22.7 mm (the bright bevel band)", "medium"),
     "ch_bot_chamfer": ("front photo crop, bottom edge band", "low"),
     "endcap_t": ("24-corner fit: cap/shell boundary at x = +/-129.2 +/- 0.9 -> 35.8 mm", "high"),
@@ -152,13 +152,13 @@ SRC = {   # dimension -> (source, confidence)
     "blocks": ("MTI product page: a pair of fibrous ceramic thermal blocks ships with the furnace; howto-tube.pdf: always inserted at both ends of the chamber; length agent-proposed", "low"),
     "heated_L": ("MTI product page: heating zone 8 in. (200 mm), single zone; temperature distribution chart: 20 cm", "high"),
     "uniform_L": ("MTI product page: uniform temp zone 2.3 in. (60 mm) (+/-2 C) at 600 C", "high"),
-    "base_W": ("2026-12-10: base front width against the chamber front in MTI's photo with the fitted perspective, 330 to 334; the 96 mm DIN controller bezel on the rectified panel, 343; earlier one-photo fit 347.7; MTI's 350 includes the E-stop or terminal box. 340 +/- 8", "medium-low"),
+    "base_W": ("350: MTI's dimension photo draws the 350 mm arrow along the base's front edge; the front photo's base corners back-projected through the fitted camera are 347.7 to 350.2 apart; earlier fit 347.7; the 96 mm DIN bezel on the rectified panel suggests 343; the WSU unit's base is another version", "medium-high"),
     "base_D": ("MTI closed W 390 mm", "medium"),
     "ch_setback": ("MTI open W 440 = setback + 270 + 5 (hinge) + 117 (lid at 90 deg) -> 48", "medium"),
     "foot_h": ("front photo: feet set back and partly hidden below the base", "low"),
     "plate_top": ("camera fit: 162.1 mm", "medium"),
     "plate_lip": ("camera fit: lip from the plate top (162.1) down to the panel face's top edge (145.8)", "medium"),
-    "standoff_h": ("closed height 400 - chamber 216.4 - plate 162.1 = 21.5; standoffs visible in the front photo", "medium"),
+    "standoff_h": ("400 - 223.0 - 162.1 = 14.9 mm cooling-air gap; standoffs visible in the front photo, gap about 12 to 15 mm there", "medium"),
     "front_incline_top": ("camera fit: the control-panel face leans back 24.0 mm over its height (11.1 deg)", "medium"),
     "vents": ("rectified top face of MTI's 5712 px photo: 28 slots, 28 x 2.7 mm, along Y, x pitch 15.8 (15.5 to 16.1), rows at y = 64.7, 9.8, -42.4; the middle row omits the two center slots", "high"),
     "front_panel": ("rectified panel face of MTI's 5712 px photo (W = 332 rectification, scaled to base_W): recess 22.9 to 312.5 x 39 to 109; controller bezel center 74.0, 72.4; DE-9 at 143.8; buttons at 173.6, 211.0, 247.7 (37 mm pitch); rocker 284.8; legend plates at s = 98.5", "high"),
@@ -581,7 +581,7 @@ def datums(p: P = P()) -> dict:
             for sx in (-1, 1) for y in (g["base_front"] + p.foot_inset, g["base_rear"] - p.foot_inset)]
     return {
         "tube_axis": {"point": (0.0, 0.0, 0.0), "direction": (1.0, 0.0, 0.0), "height_above_floor": round(g["axis_z"], 1),
-                      "uncertainty": "+4 / -4"},
+                      "uncertainty": "+/-3"},
         "heated_zone": {"x": (-p.heated_L / 2, p.heated_L / 2), "center": (0.0, 0.0, 0.0)},
         "uniform_zone_600C": {"x": (-p.uniform_L / 2, p.uniform_L / 2)},
         "tube_port_left": {"point": (-xe, 0.0, 0.0), "normal": (-1.0, 0.0, 0.0), "bore_d": p.endcap_bore_d,
@@ -600,7 +600,7 @@ def datums(p: P = P()) -> dict:
         "chamber_box": {"x": (-xe, xe), "y": (g["ch_front"], g["ch_rear"]), "z": (g["ch_bot"], g["ch_top"])},
         "split_plane_z": 0.0,
         "hinge_axis": {"point": (0.0, g["hinge_y"], g["hinge_z"]), "direction": (1.0, 0.0, 0.0),
-                       "open_angle_max_deg": 95.0, "lid_support": "none (no gas spring); rests open on the hinges"},
+                       "open_angle_max_deg": 104.0, "lid_support": "none (no gas spring); the lid rests open at about 104 deg (MTI's open photo, fitted)"},
         "latch": {"point": (0.0, g["ch_front"] - p.latch_proud, 0.0)},
         "power_inlet": {"point": (p.base_W / 2 - 80.0, g["base_rear"], g["floor"] + p.foot_h + 52.0), "type": "IEC C14"},
         "conduit_entry_base": {"point": (p.base_W / 2, g["base_front"] + 40.0, g["floor"] + 133.6)},
@@ -610,7 +610,7 @@ def datums(p: P = P()) -> dict:
     }
 
 
-def check_interference(angles=(0, 15, 30, 45, 60, 75, 90), p: P = P(), tol_mm3: float = 1.0, flanges_on: bool = True) -> list:
+def check_interference(angles=(0, 15, 30, 45, 60, 75, 90, 104), p: P = P(), tol_mm3: float = 1.0, flanges_on: bool = True) -> list:
     """Exact OpenCascade booleans: every pair of parts closed, then the lid group against everything else
     through the swing, with the shipped tube, blocks and flanges in place. Returns [(angle, a, b, mm3)]."""
     import itertools
@@ -830,5 +830,5 @@ if __name__ == "__main__":
         turntable(a.turntable)
     if a.check:
         hits = check_interference()
-        print("interference, closed and lid at 15 to 90 deg, tube, blocks and flanges in place:", hits if hits else "none (pass)")
+        print("interference, closed and lid at 15 to 104 deg (its fitted rest angle), tube, blocks and flanges in place:", hits if hits else "none (pass)")
         raise SystemExit(1 if hits else 0)
