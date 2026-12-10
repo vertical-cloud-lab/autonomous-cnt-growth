@@ -292,10 +292,11 @@ fitted:
   photo_fits:
     S5: 104.80 +- 0.15
     S4: 103.59 +- 0.44
+    S7: 103.01 +- 0.10
   model: 103.3
-  uncertainty: +-0.3 (table rounding)
+  uncertainty: exact (103.3 mm and 4.07 in. bound it to 103.25 to 103.35)
   model_vs_published_pct: 0.0
-  basis: table; reproduced by raising everything above the lower tier by DZ = 2.913
+  basis: table; reproduced by raising everything above the lower tier by DZ = 2.913 (free photo fits 103.0 to 104.8)
 - dimension: port height A
   published: 8.9
   drawn_S1: 8.883
@@ -325,6 +326,7 @@ fitted:
   photo_fits:
     S5: 17.58 +- 0.08
     S4: 17.55 +- 0.11
+    S7 (used in no earlier fit): 17.59 +- 0.08
     S5 shift model: 16.891
   model: 17.598
   uncertainty: +-0.15
@@ -335,6 +337,7 @@ fitted:
   photo_fits:
     S5: 26.72 +- 0.15
     S4: 27.15 +- 0.20
+    S7: 26.76 +- 0.09
   model: 27.157
   uncertainty: +-0.3
   basis: drawn + DZ
@@ -344,6 +347,8 @@ fitted:
   photo_fits:
     S5: 78.08
     S4: 76.44
+    S7: 76.25
+    SfM (V2): 76.60 +- 0.50
   model: 76.143
   uncertainty: +-0.5
   basis: drawn; SfM on video V2 gives 76.6 +- 0.5 (validation/sfm), S4 agrees within 0.3; S5 1.9 taller, but its
@@ -353,6 +358,7 @@ fitted:
   drawn_S1: 53.229
   photo_fits:
     S5: 56.32 +- 0.12
+    S7: 55.82 +- 0.09
     S4 (taller can variant): 68.94 +- 0.33
   model: 56.142
   uncertainty: +-0.3

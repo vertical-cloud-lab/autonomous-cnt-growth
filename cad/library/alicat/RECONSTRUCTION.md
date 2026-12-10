@@ -68,10 +68,14 @@ table's H = 103.3 mm. Its port height A (8.88) matches the table's 8.9.
 | S5 (DB-9 unit) | 1835 ± 17 px | 2.9 px | 0.88 px | 0.994 | 17.58 ± 0.08 | 26.72 ± 0.15 | 104.80 ± 0.15 | 56.32 ± 0.12 |
 | S4 (store image) | 10495 ± 450 px (telephoto) | 2.9 px | 1.36 px | 0.993 | 17.55 ± 0.11 | 27.15 ± 0.20 | 103.59 ± 0.44 | 68.9 (taller can) |
 | S5, drawing as drawn | 1691 ± 18 px | 3.8 px | 1.21 px | 0.990 | 14.72 (fixed) | 24.24 | 100.39 | 52.70 |
+| S7 (Instrumart; used in no earlier fit) | 3637 ± 46 px | 5.6 px | 1.28 px | 0.995 | **17.59 ± 0.08** | 26.76 ± 0.09 | 103.01 ± 0.10 | 55.82 ± 0.09 |
+| S7, drawing as drawn | 2852 ± 38 px | 8.5 px | 1.96 px | 0.993 | 14.72 (fixed) | 24.24 | 100.39 | 53.23 |
 
 (± is the statistical standard deviation from the fit's covariance.) Both photos put the top of the lower
 flow-body tier at about 17.6 mm, not the drawn 14.69, and in both the port sits at mid-height of the end
-face (8.9 = 17.6 / 2 within 0.1 mm). So the real body is the drawing with the lower tier 2.913 mm taller
+face (8.9 = 17.6 / 2 within 0.1 mm). A third photo, S7, used in no fit until the end of the run, gives
+17.59 ± 0.08 with its heights free and fits worse as drawn (keypoints 8.5 against 5.6 px rms): three
+photos from two sources within 0.04 mm. So the real body is the drawing with the lower tier 2.913 mm taller
 and everything above it raised by the same amount: H = 100.387 + 2.913 = 103.3 mm, the table value. The
 housing keeps its drawn height (76.14); S4 agrees within 0.3 mm, while S5's free fit makes it 1.9 mm taller
 but then overshoots H by 1.5 mm, which the table rules out.
@@ -181,14 +185,14 @@ housing's silhouette fit on the S6 right unit reaches IoU 0.995.
 |---|---|---|---|---|---|
 | W | 91.1 (3.59 in.) | 91.253 | | 91.1 | exact |
 | D | 26.7 (1.05 in.) | 26.658 | | 26.7 | exact |
-| H | 103.3 (4.07 in.) | 100.387 | S5 104.80 ± 0.15, S4 103.59 ± 0.44 | 103.3 | ± 0.3 |
+| H | 103.3 (4.07 in.) | 100.387 | S5 104.80 ± 0.15, S4 103.59 ± 0.44, S7 103.01 ± 0.10 | 103.3 | exact (both roundings: 103.25 to 103.35) |
 | A, port height | 8.9 (0.35 in.) | 8.883 | | 8.9 | exact |
 | B, port from the front | 13.3 mm and 0.53 in. (both roundings hold for 13.335 to 13.35) | 13.33 to 13.38 | | 13.35 (D/2, centered) | ± 0.05 |
 | C, E, F, G (mounting holes) | 3.2, 23.5, 3.8, 56.5 | 3.38, 23.49, 3.84, 56.68 | | 3.2, 23.5, 3.8, 56.5 | exact |
-| Lower tier top | | 14.69 | S5 17.58 ± 0.08, S4 17.55 ± 0.11 | 17.60 | ± 0.15 |
-| Housing bottom | | 24.24 | S5 26.72 ± 0.15, S4 27.15 ± 0.20 | 27.16 | ± 0.3 |
-| Housing height | 60.3 wide (meter, S2) | 76.14 | SfM (V2) 76.6 ± 0.5; S4 76.44; S5 78.08 | 76.14 | ± 0.5 |
-| Valve can top | | 53.23 | S5 56.32 ± 0.12 (S4 68.94, taller can) | 56.14 | ± 0.3 |
+| Lower tier top | | 14.69 | S5 17.58 ± 0.08, S4 17.55 ± 0.11, S7 17.59 ± 0.08 | 17.60 | ± 0.15 |
+| Housing bottom | | 24.24 | S5 26.72 ± 0.15, S4 27.15 ± 0.20, S7 26.76 ± 0.09 | 27.16 | ± 0.4 |
+| Housing height | 60.3 wide (meter, S2) | 76.14 | SfM (V2) 76.6 ± 0.5; S7 76.25; S4 76.44; S5 78.08 | 76.14 | ± 0.5 |
+| Valve can top | | 53.23 | S5 56.32 ± 0.12, S7 55.82 ± 0.09 (S4 68.94, taller can) | 56.14 | ± 0.3 |
 | Valve can diameter | | 26.56 | | 26.56 | ± 0.1 |
 | Display window | | 44.035 x 32.915 | keypoints 1.7 px rms on S5 | 43.96 x 32.92 | ± 0.1 |
 | DB-9 center x | | window at 62.72 (mini-DIN drawing) | S8 72.15 (jack ratio 72.11), S8 71.13, S6 72.21; S6 keypoints only 70.58, 71.43; S5 66.38 (pasted in) | 71.8 | ± 0.7 |
@@ -200,7 +204,7 @@ housing's silhouette fit on the S6 right unit reaches IoU 0.995.
 
 - **Pinned** (published, or vector-drawn and confirmed by photos): the envelope, ports and mounting holes;
   every horizontal feature position and size (housing, channels, plates, display, keys, logo key, valve can,
-  screws, DC jack, plug) to about 0.1 mm; the lower tier's height (two independent photos within 0.03 mm),
+  screws, DC jack, plug) to about 0.1 mm; the lower tier's height (three photos from two sources within 0.04 mm),
   and with it H; the housing's height (drawn 76.14; structure from motion 76.6 ± 0.5); the display and key
   layout (keypoint errors 0.3 to 0.6 mm).
 - **Measured, medium confidence**: the DB-9's position (± 0.7, five units) and heights (± 0.3), the

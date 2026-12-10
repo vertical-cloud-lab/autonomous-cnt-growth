@@ -198,6 +198,83 @@
     "h_post": 5.124,
     "h_fl": 1.0
    }
+  },
+  "S7_free": {
+   "note": "S7 (Instrumart, locking connector; used in no earlier fit): heights free; focal length, pose and principal point free",
+   "free_shape": {
+    "z_top": [
+     103.009,
+     0.098
+    ],
+    "z_ub": [
+     26.763,
+     0.088
+    ],
+    "z_fb": [
+     17.587,
+     0.078
+    ],
+    "z_vt": [
+     55.816,
+     0.086
+    ]
+   },
+   "f_px": 3636.6,
+   "f_sd_px": 45.7,
+   "principal_point_px": [
+    811.7,
+    113.2
+   ],
+   "image_px": [
+    928,
+    990
+   ],
+   "kp_rms_px": 5.6,
+   "sil_rms_px": 1.28,
+   "iou": 0.9954,
+   "params": {
+    "dz": 0.0,
+    "z_top": 103.009,
+    "z_ub": 26.763,
+    "z_fb": 17.587,
+    "z_vt": 55.816,
+    "x_v": 20.1,
+    "r_v": 13.28,
+    "x_db": 62.8,
+    "h_db": 6.0,
+    "h_post": 6.0,
+    "h_fl": 1.0
+   }
+  },
+  "S7_drawn": {
+   "note": "S7 with the drawing as drawn (no height correction): camera free, shape fixed",
+   "free_shape": {},
+   "f_px": 2852.2,
+   "f_sd_px": 38.4,
+   "principal_point_px": [
+    428.3,
+    -71.1
+   ],
+   "image_px": [
+    928,
+    990
+   ],
+   "kp_rms_px": 8.52,
+   "sil_rms_px": 1.96,
+   "iou": 0.9927,
+   "params": {
+    "dz": 0.0,
+    "z_top": 100.387,
+    "z_ub": 24.244,
+    "z_fb": 14.716,
+    "z_vt": 53.229,
+    "x_v": 20.1,
+    "r_v": 13.28,
+    "x_db": 62.8,
+    "h_db": 6.0,
+    "h_post": 6.0,
+    "h_fl": 1.0
+   }
   }
  }
 }

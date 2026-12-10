@@ -116,6 +116,7 @@ def fitted_table(fits: dict) -> list[dict]:
     F = fits["fits"]
     db9 = {r["id"]: r for r in json.loads((HERE / "validation" / "db9_check.json").read_text())["results"]}
     s5, s4, sh, dr = F["S5_free"]["free_shape"], F["S4_free"]["free_shape"], F["S5_shift"]["free_shape"], F["S5_drawn"]["free_shape"]
+    s7 = F["S7_free"]["free_shape"]
     M = _mc
 
     def fmt(v):
@@ -131,18 +132,19 @@ def fitted_table(fits: dict) -> list[dict]:
     return [
         row("overall width W", 91.1, 91.253, None, M.W, "exact", "table; the drawing's horizontal scale reference"),
         row("overall depth D", 26.7, 26.658, None, M.D, "exact", "table; the side views' scale reference"),
-        row("overall height H (top face)", 103.3, 100.387, {"S5": s5["z_top"], "S4": s4["z_top"]}, M.H, "+-0.3 (table rounding)",
-            "table; reproduced by raising everything above the lower tier by DZ = 2.913"),
+        row("overall height H (top face)", 103.3, 100.387, {"S5": s5["z_top"], "S4": s4["z_top"], "S7": s7["z_top"]}, M.H,
+            "exact (103.3 mm and 4.07 in. bound it to 103.25 to 103.35)",
+            "table; reproduced by raising everything above the lower tier by DZ = 2.913 (free photo fits 103.0 to 104.8)"),
         row("port height A", 8.9, 8.883, None, M.PORT_Z, "exact", "table (0.35 in.)"),
         row("port from the front B", 13.3, 13.33, None, M.PORT_Y, "+-0.05", "table 13.3 mm vs 0.53 in. (13.46); centered"),
         row("mounting C, E, F, G", "3.2, 23.5, 3.8, 56.5", "3.38, 23.49, 3.84, 56.68", None, "3.2, 23.5, 3.8, 56.5", "exact", "table (mm)"),
-        row("lower tier top (z_fb)", None, 14.685, {"S5": s5["z_fb"], "S4": s4["z_fb"], "S5 shift model": round(14.716 + sh["dz"][0], 3)},
+        row("lower tier top (z_fb)", None, 14.685, {"S5": s5["z_fb"], "S4": s4["z_fb"], "S7 (used in no earlier fit)": s7["z_fb"], "S5 shift model": round(14.716 + sh["dz"][0], 3)},
             r3(M.Z_BLK), "+-0.15", "photo fits; the drawing's tier is 2.9 short (the one correction to the drawing)"),
-        row("housing bottom (z_ub)", None, 24.244, {"S5": s5["z_ub"], "S4": s4["z_ub"]}, r3(M.Z_HB), "+-0.3", "drawn + DZ"),
-        row("housing height (z_top - z_ub)", None, 76.143, {"S5": round(s5["z_top"][0] - s5["z_ub"][0], 2), "S4": round(s4["z_top"][0] - s4["z_ub"][0], 2)},
+        row("housing bottom (z_ub)", None, 24.244, {"S5": s5["z_ub"], "S4": s4["z_ub"], "S7": s7["z_ub"]}, r3(M.Z_HB), "+-0.3", "drawn + DZ"),
+        row("housing height (z_top - z_ub)", None, 76.143, {"S5": round(s5["z_top"][0] - s5["z_ub"][0], 2), "S4": round(s4["z_top"][0] - s4["z_ub"][0], 2), "S7": round(s7["z_top"][0] - s7["z_ub"][0], 2), "SfM (V2)": [76.6, 0.5]},
             r3(M.H - M.Z_HB), "+-0.5", "drawn; SfM on video V2 gives 76.6 +- 0.5 (validation/sfm), S4 agrees within 0.3; S5 1.9 "
             "taller, but its free H, 104.8, contradicts the table"),
-        row("valve can top (z_vt)", None, 53.229, {"S5": s5["z_vt"], "S4 (taller can variant)": s4["z_vt"]}, r3(M.VALVE_TOP), "+-0.3",
+        row("valve can top (z_vt)", None, 53.229, {"S5": s5["z_vt"], "S7": s7["z_vt"], "S4 (taller can variant)": s4["z_vt"]}, r3(M.VALVE_TOP), "+-0.3",
             "drawn + DZ (S5 56.32 within 0.18)"),
         row("valve can diameter", None, 26.56, None, 2 * M.VALVE_R, "+-0.1", "drawn (top view circle)"),
         row("housing length along x", 60.3, 60.364, None, r3(M.W - M.X_H), "+-0.1", "S2 meter width 60.3; drawn 60.364 x SX"),
