@@ -8,7 +8,7 @@ Coordinates as in model.py: mm, origin at the cross center, +X along the gas flo
 
 Frame (McMaster-Carr 30 mm T-slotted framing, all from one vendor):
   rails 5537T902 (30 mm square, 8 mm slot, cut to length), six legs on 5537T983 leveling mounts threaded
-  into the tapped leg ends (tap 8305A39), a shelf ring and a top ring of rails joined to the legs with
+  into the leg ends (tapped M8 x 1.25 in the 7 mm center hole), a shelf ring and a top ring of rails joined to the legs with
   5537T536 open gusset brackets (M6 x 12 screws and drop-in nuts included), two cross rails under the cell,
   5537T67 end-feed T-nuts preloaded in the slots for the deck, shelf and gas-panel screws (18-8 button
   head 92095A226 M6 x 12 through 1/4 in. plates, 92095A240 M6 x 20 through the 1/2 in. deck).
@@ -27,25 +27,16 @@ from pathlib import Path
 
 import cadquery as cq
 
-LIB = Path(__file__).resolve().parents[1] / "library"
+ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT / "cad" / "library"))
+import libcad  # noqa: E402  shared parts library (cad/library/README.md)
 
-
-def lib(vendor: str, pn: str):
-    """Load library/<vendor>/<pn>/build.py by path (cached)."""
-    key = f"growth_lib_{vendor}_{pn}"
-    if key not in sys.modules:
-        spec = importlib.util.spec_from_file_location(key, LIB / vendor / pn / "build.py")
-        mod = importlib.util.module_from_spec(spec)
-        sys.modules[key] = mod
-        spec.loader.exec_module(mod)
-    return sys.modules[key]
-
-
-RAIL = lib("mcmaster", "5537T902")
-BRACKET = lib("mcmaster", "5537T536")
-TNUT = lib("mcmaster", "5537T67")
-FOOT = lib("mcmaster", "5537T983")
-SCREW = lib("mcmaster", "92095A226")
+RAIL = libcad.load_module("mcmaster/5537T902")
+BRACKET = libcad.load_module("mcmaster/5537T536")
+TNUT = libcad.load_module("mcmaster/5537T67")
+FOOT = libcad.load_module("mcmaster/5537T983")
+SCREW = libcad.load_module("mcmaster/92095A226")     # builds 92095A240 and 92095A242 too (same family)
+SCREW8 = libcad.load_module("mcmaster/92095A286")    # M8 button heads: 92095A286 (x 25) and 92095A290 (x 30)
 
 
 @dataclass
@@ -55,8 +46,12 @@ class FrameParams:
     cut_step: float = 2.5              # McMaster cuts 5537T902 in 0.25 cm steps (product page, 2026-12-10)
     x_mid: float = -330.0              # middle legs: between the controls enclosure (to x = -360) and the
                                        #   pump, so both slide in from the front (agent-proposed)
-    x_cross: tuple = (-150.0, 150.0)   # cross rails under the deck, either side of the 150 mm stage hole and
-                                       #   outside the cell stands (agent-proposed)
+    x_cross: tuple = (-195.0, -165.0, 150.0)  # top-ring cross rails: a touching pair under the deck seam and one
+                                       #   right of the stage hole, all clear of the cell-stand screws (agent-proposed)
+    x_cross_shelf: tuple = (-195.0, -165.0)   # shelf-ring cross rails: the same pair under the shelf seam
+    x_seam: float = -180.0             # deck and shelf seam: McMaster's largest stocked 6061 plate is 24 x 48 in.
+                                       #   (89155K137, 1/2 in.; 89155K117, 1/4 in.), shorter than the 1470 mm
+                                       #   bench, so each is two plates: 870 x 600 left, 600 x 600 right
     foot_gap: float = 5.5              # exposed M8 stem between the mount's hex and its jam nut: leg ends
                                        #   32.5 mm above the floor, legs 717.5 mm, +-5 mm of leveling left
     lip: float = 2.0                   # rail face to the underside of the slot lip (5537T902 viewer model)
@@ -78,7 +73,11 @@ class FrameParams:
     riser_t: float = 12.7              # furnace riser platform, 1/2 in. 6061
     riser_margin: float = 10.0         # platform beyond the furnace footprint (agent-proposed)
     riser_post_inset: float = 40.0     # riser post centers from the platform corners (agent-proposed)
-    tap_depth: float = 22.0            # M8 thread tapped into rail ends (8305A39), drawn at 8.0 mm (agent-proposed)
+    tap_depth: float = 22.0            # M8 x 1.25 tapped into rail ends (shop, X2), drawn at 8.0 mm (agent-proposed)
+    riser_cb: tuple = (15.0, 6.0)      # counterbore for the M8 button head (14 x 4.4): head sits 1.6 mm below
+                                       #   the platform top, under the furnace feet (agent-proposed)
+    riser_screw_top: float = 25.0      # 92095A286 M8 x 25 through the platform into the post top
+    riser_screw_bottom: float = 30.0   # 92095A290 M8 x 30 up through the deck into the post bottom
     panel_hole_d: float = 4.5          # default MFC and valve bracket holes, M4 clearance: agent-proposed
                                        #   until the gas task gives `panel_holes` on its parts
     mfc_hole_dz: float = 25.0          # default MFC holes, +-25 mm about the MFC center (agent-proposed)
@@ -151,13 +150,13 @@ def tnut(at, normal, along) -> cq.Shape:
     return _place(TNUT.solid(), ex, ey, ez, t)
 
 
-def screw(at, axis_in, length) -> cq.Shape:
-    """M6 button head (92095A2xx): bearing face at `at`, shank along `axis_in`."""
+def screw(at, axis_in, length, m8: bool = False) -> cq.Shape:
+    """Button head, M6 (92095A226/240/242) or M8 (92095A286/290): bearing face at `at`, shank along `axis_in`."""
     ez = tuple(-v for v in axis_in)
     ex = (1, 0, 0) if abs(ez[0]) < 0.9 else (0, 1, 0)
     ey = _cross(ez, ex)
     ex = _cross(ey, ez)
-    return _place(SCREW.solid(length), ex, ey, ez, at)
+    return _place((SCREW8 if m8 else SCREW).solid(length), ex, ey, ez, at)
 
 
 def cut_len(L: float) -> float:
@@ -170,6 +169,7 @@ class Layout:
     legs: list = field(default_factory=list)          # (x, y)
     rails: list = field(default_factory=list)         # (name, axis, length, group)
     joints: list = field(default_factory=list)        # screw joints: (what, screw length, grip, part)
+    tapped: list = field(default_factory=list)        # (what, thread d, screw length, grip, tapped depth)
     brackets: int = 0
     tnuts: int = 0
     screws: dict = field(default_factory=dict)        # length -> count
@@ -211,6 +211,8 @@ def build(p, P: dict, part) -> dict:
         "cell_stand": ("aluminum 6061", "#9aa6b2", "G60", 5, (0, 0, -150)),
         "cell_stand_screws": ("stainless 18-8", "#8c939a", "G60a", 5, (0, 0, -260)),
         "furnace_riser": ("aluminum 6061", "#9aa6b2", "G61", 5, (0, 0, 150)),
+        "furnace_riser_screws": ("stainless 18-8", "#8c939a", "G61b", 5, (0, 0, 220)),
+        "furnace_riser_screws_low": ("stainless 18-8", "#8c939a", "G61c", 5, (0, 0, -160)),
     }
     for n, (mat, col, bom, step, ex) in spec.items():
         out[n] = part(shapes[n], mat, col, bom, step, explode=ex)
@@ -242,10 +244,12 @@ def _build(p, P: dict):
     for x, y in lay.legs:
         low.append(rail("z", x, y, leg_z0, zd0).cut(_cyl(4.0, (x, y, leg_z0 - 1), (0, 0, 1), f.tap_depth + 1)))
         lay.rails.append(("leg", "z", leg_len, "frame"))
-        feet.append(FOOT.build(f.foot_gap).val().translate(cq.Vector(x, y, z_floor)))
+        feet.append(FOOT.solid(f.foot_gap).translate(cq.Vector(x, y, z_floor)))
         lay.feet += 1
+        stem_in = FOOT.OVERALL - FOOT.rail_end_z(f.foot_gap)          # stem length inside the leg
+        lay.tapped.append(("leveling mount stem in the leg end", 8.0, stem_in, 0.0, f.tap_depth))
 
-    def ring(zc, bucket, group, cross: bool):
+    def ring(zc, bucket, group, cross):
         """X rails between legs, Y rails at each leg line, cross rails (top ring only), and a bracket under
         every rail end."""
         zb = zc - h
@@ -257,23 +261,23 @@ def _build(p, P: dict):
                     bucket.extend(bracket((xe, y, zb), (0, 0, 1), (sg, 0, 0)))
                     lay.brackets += 1
         y0, y1 = ys[0] + h, ys[1] - h
-        for x in xs + (list(f.x_cross) if cross else []):
+        for x in xs + list(cross):
             bucket.append(rail("y", x, zc, y0, y1))
             lay.rails.append(("Y rail" if x in xs else "cross rail", "y", y1 - y0, group))
             for ye, sg in ((y0, -1), (y1, 1)):
                 bucket.extend(bracket((x, ye, zb), (0, 0, 1), (0, sg, 0)))
                 lay.brackets += 1
 
-    ring(p.shelf_z - h, low, "frame", cross=False)
-    ring(zd0 - h, top, "frame_top", cross=True)
+    ring(p.shelf_z - h, low, "frame", f.x_cross_shelf)
+    ring(zd0 - h, top, "frame_top", f.x_cross)
 
     # ---------------------------------------------------------------- shelf and its screws (top slots of the shelf ring)
     zs0, zs1 = p.shelf_z, p.shelf_z + f.plate_t_shelf
-    shelf = _box(p.deck_x0, p.deck_x1, -p.deck_y, p.deck_y, zs0, zs1)
+    shelf = _box(p.deck_x0, p.deck_x1, -p.deck_y, p.deck_y, zs0, zs1)   # split at the seam after drilling
     nc = f.notch_clear
     for x, y in lay.legs:
         shelf = shelf.cut(_box(x - h - nc, x + h + nc, y - h - nc, y + h + nc, zs0 - 1, zs1 + 1))
-    shelf_pts = _plate_screw_points(p, xs, ys, ring_top=p.shelf_z, avoid=_controls_footprint(p))
+    shelf_pts = _plate_screw_points(p, xs + list(f.x_cross_shelf), ys, ring_top=p.shelf_z, avoid=_controls_footprint(p))
     sh_scr = []
     for (x, y, along) in shelf_pts:
         shelf = shelf.cut(_cyl(f.clear_m6 / 2, (x, y, zs0 - 1), (0, 0, 1), f.plate_t_shelf + 2))
@@ -318,6 +322,7 @@ def _build(p, P: dict):
             hx, hy = corner[0] + 15 * away[0], corner[1] + 15 * away[1]
             deck = deck.cut(_cyl(3.0, (hx, hy, zd0 + 2.0), (0, 0, 1), p.deck_t))   # 6.0 = screw major diameter
             lay.joints.append(("post bracket to tapped deck", 12.0, 5.0, "gas_panel_posts"))
+            lay.tapped.append(("post bracket M6 x 12 in the deck", 6.0, 12.0, BRACKET.T_SEAT, p.deck_t - 2.0))
     yp0, yp1 = p.deck_y, p.deck_y + f.plate_t_panel
     zpl0 = zd0 - s                                   # plate covers the back top rail's back face
     panel = _box(f.panel_x[0], f.panel_x[1], yp0, yp1, zpl0, zp1)
@@ -349,6 +354,7 @@ def _build(p, P: dict):
                 deck = deck.cut(_cyl(f.clear_m6 / 2, (hx, hy, zd0 - 1), (0, 0, 1), p.deck_t + 2))
                 st_scr.append(screw((hx, hy, zd0), (0, 0, 1), 25.0))
                 lay.joints.append(("deck to stand (tapped)", 25.0, p.deck_t, "cell_stand_screws"))
+                lay.tapped.append(("deck to cell stand, M6 x 25", 6.0, 25.0, p.deck_t, 15.0))
         stands.append(blk)
     lay.screws[25.0] = lay.screws.get(25.0, 0) + len(st_scr)
 
@@ -359,7 +365,7 @@ def _build(p, P: dict):
     zr1 = fb.zmin
     zr0 = zr1 - f.riser_t
     plat = _box(rx0, rx1, ry0, ry1, zr0, zr1)
-    riser = []
+    riser, ri_scr, ri_scr_low = [], [], []
     post_len = zr0 - p.z_deck                         # faced to length in the shop from a cut_len() piece
     ins = f.riser_post_inset
     for x in (rx0 + ins, rx1 - ins):
@@ -370,16 +376,21 @@ def _build(p, P: dict):
             riser.append(post)
             lay.rails.append(("riser post", "z", post_len, "furnace_riser"))
             plat = plat.cut(_cyl(f.clear_m8 / 2, (x, y, zr0 - 1), (0, 0, 1), f.riser_t + 2))
-            plat = plat.cut(_cyl(7.5, (x, y, zr1 - 6.0), (0, 0, 1), 7.0))           # counterbore for the M8 head
+            cb_d, cb_h = f.riser_cb
+            plat = plat.cut(_cyl(cb_d / 2, (x, y, zr1 - cb_h), (0, 0, 1), cb_h + 1))     # counterbore for the M8 head
             deck = deck.cut(_cyl(f.clear_m8 / 2, (x, y, zd0 - 1), (0, 0, 1), p.deck_t + 2))
+            ri_scr.append(screw((x, y, zr1 - cb_h), (0, 0, -1), f.riser_screw_top, m8=True))
+            ri_scr_low.append(screw((x, y, zd0), (0, 0, 1), f.riser_screw_bottom, m8=True))
+            lay.tapped.append(("riser platform to post top, M8 x 25", 8.0, f.riser_screw_top, f.riser_t - cb_h, f.tap_depth))
+            lay.tapped.append(("deck to riser post bottom, M8 x 30", 8.0, f.riser_screw_bottom, p.deck_t, f.tap_depth))
     riser.append(plat)
 
     shapes = {
         "frame": _compound(low + feet + tn_low),
         "frame_top": _compound(top + tn_top),
-        "shelf": shelf.clean(),
+        "shelf": _split(shelf.clean(), f.x_seam),
         "shelf_screws": _compound(sh_scr),
-        "deck": deck.clean(),
+        "deck": _split(deck.clean(), f.x_seam),
         "deck_screws": _compound(dk_scr),
         "gas_panel_posts": _compound(posts),
         "gas_panel": panel.clean(),
@@ -387,9 +398,19 @@ def _build(p, P: dict):
         "cell_stand": _compound(stands),
         "cell_stand_screws": _compound(st_scr),
         "furnace_riser": _compound(riser),
+        "furnace_riser_screws": _compound(ri_scr),
+        "furnace_riser_screws_low": _compound(ri_scr_low),
     }
     lay.tnuts = len(tn_low) + len(tn_top) + sum(1 for _, what in panel_pts if what == "post")
     return shapes, lay
+
+
+def _split(plate: cq.Shape, x_seam: float) -> cq.Shape:
+    """Two plates meeting at x = x_seam (the seam lies over the touching pair of cross rails)."""
+    bb = plate.BoundingBox()
+    left = plate.intersect(_box(bb.xmin - 1, x_seam, bb.ymin - 1, bb.ymax + 1, bb.zmin - 1, bb.zmax + 1))
+    right = plate.intersect(_box(x_seam, bb.xmax + 1, bb.ymin - 1, bb.ymax + 1, bb.zmin - 1, bb.zmax + 1))
+    return _compound([s for part in (left, right) for s in part.Solids()])
 
 
 def _plate_screw_points(p, xs, ys, ring_top, avoid):
@@ -471,6 +492,16 @@ def check(p, P: dict) -> list[tuple[str, bool, str]]:
     R.append(("frame: every slot screw passes its nut and stops 0.5 mm short of the slot floor", not bad,
               f"{len(lay.joints)} joints; window {f.lip + f.nut_t:.1f} to {f.slot_floor - 0.5:.1f} mm below the face"
               + ("" if not bad else "; " + "; ".join(sorted(set(bad))[:4]))))
+    short, deep = [], []
+    for what, d, L, grip, depth in lay.tapped:
+        eng = L - grip
+        if eng < 1.0 * d:
+            short.append(f"{what}: {eng:.1f} mm engaged")
+        if eng > depth - 0.5:
+            deep.append(f"{what}: {eng:.1f} mm in a {depth:.1f} mm thread")
+    R.append(("frame: tapped joints engage at least one diameter and stop 0.5 mm short of the thread bottom",
+              not short and not deep, f"{len(lay.tapped)} joints, min engagement "
+              f"{min(L - g for _, _, L, g, _ in lay.tapped):.1f} mm" + ("" if not (short or deep) else "; " + "; ".join((short + deep)[:4]))))
     hits, n_pairs = [], 0
     for name, shape in _CACHE[_key(p, P)][0].items():
         sols = list(shape.Solids()) if hasattr(shape, "Solids") else [shape]

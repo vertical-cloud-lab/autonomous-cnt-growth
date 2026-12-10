@@ -1,0 +1,49 @@
+part_number: "5537T902"
+vendor: McMaster-Carr
+manufacturer: McMaster-Carr (country of origin per page; 6560-T6 anodized aluminum)
+description: T-slotted framing rail, single 4-slot, silver, 30 mm square, hollow, 8 mm slot, cut to length (5.00 to 599.00 cm in 0.25 cm steps)
+link: https://www.mcmaster.com/5537T902/
+price_usd: {value: 0.25, unit: per cm, basis: fetched, date: 2026-12-10, note: "page: 1-59 cm $0.30 per cm, 60 cm or more $0.25 per cm; delivers in 2 weeks (cut to length)"}
+used_in: [design/growth G70 to G70d legs, rings, cross rails and gas-panel posts; G61a riser posts]
+frame: >-
+  Rail along +Z from z = 0 to its cut length, centered on the Z axis; the four slot faces are the planes
+  x = +-15 and y = +-15; slot center lines on the face centers.
+vendor_cad:
+  terms: >-
+    McMaster-Carr offers STEP, IGES and SOLIDWORKS files from the product page's CAD menu (a browser
+    download with no direct URL) and a 3-D viewer model on the page; no redistribution grant found, so
+    nothing from McMaster is committed. The viewer file (glTF binary, meshopt-compressed; decoded by
+    cad/library/mcmaster/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
+    compares against when it is in cad/vendor-cache/mcmaster/<part number>/ (fetched through the
+    blocked-site-search browser: open the product page, the viewer loads the file).
+  files: []          # no STEP with a direct URL; build('auto') uses the reconstruction
+  viewer:
+    file: 5537T902_T-Slotted_Framing.WEBC
+    page: https://www.mcmaster.com/5537T902/
+    sha256: ad8d5740166d6a16db02d2e4e8cc42a84a52e0f8dfda115fba2ed13db09a01fa
+    bytes: 23064
+    fetched: 2026-12-10
+  drawing:
+    url: https://www.mcmaster.com/5537T902/   # 2-D PDF link on the page
+reconstruction:
+  - {feature: "profile", value_mm: "30 x 30", source: "McMaster drawing", confidence: high}
+  - {feature: "slot opening / face to slot floor / undercut width", value_mm: "8.0 / 9.0 / 16.5", source: "McMaster drawing; page lists slot 8 mm wide, 9 mm deep", confidence: high}
+  - {feature: "center hole", value_mm: "7.0", source: "McMaster drawing and page (center hole diameter 7 mm)", confidence: high}
+  - {feature: "outer corner radius", value_mm: "2.0", source: "viewer model", confidence: high}
+  - {feature: "lip (face to underside)", value_mm: "2.0", source: "viewer model, section at mid-length", confidence: high}
+  - {feature: "mouth recess", value_mm: "9.1 wide x 0.333 deep", source: "viewer model", confidence: medium}
+  - {feature: "undercut wall, slot floor width", value_mm: "3.336 straight then 45 deg to a 9.172 floor", source: "viewer model", confidence: high}
+  - {feature: "drill-mark notch in each slot floor", value_mm: "1.072 wide x 0.375 deep", source: "viewer model", confidence: medium}
+  - {feature: "corner cavities", value_mm: "square 9.25 to 14.0 from the axis, R1 corners", source: "viewer model", confidence: high}
+  - {feature: "center-hole ears", value_mm: "2.0 wide, reach 5.354 from the axis, at 45 deg", source: "viewer model", confidence: medium}
+key_dimensions:   # reconstruction vs the viewer model (fidelity.py)
+  section_area_mm2: {reconstruction: 281.48, viewer_model: 281.59, difference_pct: -0.04}
+  volume_304_8_mm_mm3: {reconstruction: 85794, viewer_model: 85830, difference_pct: -0.04}
+  envelope_mm: {reconstruction: "30.00 x 30.00", viewer_model: "30.00 x 30.00"}
+datums:   # same numbers as build.py DATUMS
+  end_low: {origin: [0, 0, 0], normal: [0, 0, -1], note: "cut end; tapped M8 x 1.25 in the 7 mm center hole for 5537T983 or riser screws (shop)"}
+  face_px: {origin: [15, 0, 0], normal: [1, 0, 0], slot_w: 8.0, slot_floor: 9.0, mates: "mcmaster/5537T67 plate_top under the lip; mcmaster/5537T536 leg faces"}
+  face_nx: {origin: [-15, 0, 0], normal: [-1, 0, 0]}
+  face_py: {origin: [0, 15, 0], normal: [0, 1, 0]}
+  face_ny: {origin: [0, -15, 0], normal: [0, -1, 0]}
+  lip_underside: {depth_below_face: 2.0}

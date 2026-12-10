@@ -1,0 +1,27 @@
+part_number: "92095A240"
+vendor: McMaster-Carr
+manufacturer: McMaster-Carr (18-8 stainless steel, 70,000 psi; ISO 7380 shape)
+description: 18-8 stainless steel button head hex-drive screw, M6 x 1 mm thread, 20 mm long, fully threaded, pack of 25
+link: https://www.mcmaster.com/92095A240/
+price_usd: {value: 9.33, unit: pack of 25, basis: fetched, date: 2026-12-10, note: "McMaster listing, stainless steel button head hex-drive screws, M6"}
+used_in: [design/growth G70i: deck to the top rails through 1/2 in. plate (28)]
+frame: Bearing face (under the head) at z = 0, shank along -Z to z = -20.
+vendor_cad:
+  terms: >-
+    McMaster-Carr offers STEP, IGES and SOLIDWORKS files from the product page's CAD menu (a browser
+    download with no direct URL) and a 3-D viewer model on the page; no redistribution grant found, so
+    nothing from McMaster is committed. The viewer file (glTF binary, meshopt-compressed; decoded by
+    cad/library/mcmaster/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
+    compares against when it is in cad/vendor-cache/mcmaster/<part number>/ (fetched through the
+    blocked-site-search browser: open the product page, the viewer loads the file).
+  files: []
+reconstruction:
+  - {feature: "head diameter x height", value_mm: "10.5 x 3.3", source: "McMaster listing table", confidence: high}
+  - {feature: "length under the head", value_mm: "20", source: "McMaster listing table", confidence: high}
+  - {feature: "hex socket", value_mm: "4 across flats", source: "ISO 7380", confidence: high}
+  - {feature: "thread", value_mm: "6 dia cylinder (major diameter; thread form not drawn)", source: "agent convention, so tapped holes drawn at major diameter touch without overlap", confidence: high}
+family: drawn by mcmaster/92095A226/build.py at 20 mm
+datums:
+  bearing_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  tip: {origin: [0, 0, -20]}
+  drive: {origin: [0, 0, 3.3], hex_af: 4, axis: [0, 0, -1]}

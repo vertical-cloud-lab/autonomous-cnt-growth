@@ -1,0 +1,40 @@
+part_number: "5537T67"
+vendor: McMaster-Carr
+manufacturer: McMaster-Carr (made in China per page; zinc-plated steel)
+description: End-feed single nut for 30 mm T-slotted rail, M6 x 1 thread, offset mounting hole, 0.177 in. thick, pack of 10
+link: https://www.mcmaster.com/5537T67/
+price_usd: {value: 5.29, unit: pack of 10, basis: fetched, date: 2026-12-10, note: "delivers tomorrow (page)"}
+used_in: [design/growth G70f: 55 nuts for the shelf, deck and gas-panel screws (6 packs)]
+frame: >-
+  Boss up (+Z) with its top at z = 0 (toward the slot opening); plate from z = -1.5 to -4.5; length along X,
+  the hole at x = 0 and the long end toward +X.
+vendor_cad:
+  terms: >-
+    McMaster-Carr offers STEP, IGES and SOLIDWORKS files from the product page's CAD menu (a browser
+    download with no direct URL) and a 3-D viewer model on the page; no redistribution grant found, so
+    nothing from McMaster is committed. The viewer file (glTF binary, meshopt-compressed; decoded by
+    cad/library/mcmaster/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
+    compares against when it is in cad/vendor-cache/mcmaster/<part number>/ (fetched through the
+    blocked-site-search browser: open the product page, the viewer loads the file).
+  files: []          # no STEP with a direct URL; build('auto') uses the reconstruction
+  viewer:
+    file: 5537T67_T-Slotted_Framing.WEBC
+    page: https://www.mcmaster.com/5537T67/
+    sha256: 0d9fe34d4db99558eef306865782f6d02a90d78159a045478b87583da7a32d63
+    bytes: 48332
+    fetched: 2026-12-10
+  drawing:
+    url: https://www.mcmaster.com/5537T67/   # 2-D PDF link on the page
+reconstruction:
+  - {feature: "length x width", value_mm: "20.5 x 15.0", source: "McMaster drawing", confidence: high}
+  - {feature: "overall thickness", value_mm: "4.50 (0.177 in.)", source: "page and drawing", confidence: high}
+  - {feature: "hole position", value_mm: "12.5 from one end (offset hole)", source: "McMaster drawing", confidence: high}
+  - {feature: "plate / boss", value_mm: "plate 3.0; boss 7.78 dia x 1.5", source: "viewer model", confidence: high}
+  - {feature: "end arcs", value_mm: "R30 (shallow)", source: "agent estimate from the drawing", confidence: low}
+key_dimensions:
+  envelope_mm: {reconstruction: "20.50 x 15.00 x 4.50", viewer_model: "20.5 x 15.0 x 4.5"}
+  volume_mm3: {reconstruction: 867, viewer_model: 857, difference_pct: 1.2}
+datums:
+  boss_top: {origin: [0, 0, 0], normal: [0, 0, 1], note: "faces the slot opening, 0.5 mm below the rail face when tight"}
+  plate_top: {origin: [0, 0, -1.5], normal: [0, 0, 1], mates: "mcmaster/5537T902 lip_underside"}
+  thread: {origin: [0, 0, 0], axis: [0, 0, -1], size: "M6 x 1"}
