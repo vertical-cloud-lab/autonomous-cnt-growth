@@ -27,13 +27,64 @@ MKS's service video shows the same body, bonnet and plates on a 145-0025K (KF25)
 - The bonnet screws on the hex corners.
 - The plates' square shape and four screws.
 
-**What is still guessed.**
-- Port plate sizes (± 3 mm). The side pad's saddle depth comes from Lesker's end view.
-- Port cones and necks. Lesker's drawing draws these at KF40 size, so they are not used.
+**What is still guessed** (after the second pass below).
+- The heights inside: the seat lip, the chamber floor, the funnel, the bonnet's piston space and spring
+  pocket, the piston's height, the diaphragm's membrane shape and the 10 mm stroke. The diameters are measured.
+- The side plate's extent along the axis, the axial plate's size, and the port cones and necks.
 - The solenoid assembly. The video unit has its coil off, so it follows the schematic drawing (± 2 mm),
-  and only its stated reach (31 mm) and height (33 mm) are exact.
-- The inside (piston, spring, seals). The body is drawn solid.
+  and only its stated reach (31 mm) and height (33 mm) are exact. The pilot passages are not modeled.
 
 **Integration.** `port_axial` and `port_side` are unchanged, so the exhaust group places it as before. The
 side-port pad now stands 3.8 mm proud of the flat and is 73 mm square. The solenoid's DIN connector at
 x = -78 needs cable room on the -x side, above z = 140. New datums: `bonnet_top`, `solenoid_connector`.
+
+## Second pass: the rebuild video measured (run 13 resume)
+
+MKS's video is a rebuild of a 145-0025K: the bonnet comes off, the diaphragm, piston and spring come out,
+and the side-port plate is unbolted. A fixed overhead camera films it all on one table. The frames stay in
+/tmp; they are cited by time.
+
+**Camera.** SAM 2.1 (small, CPU) masks of four frames; one pinhole camera per frame fitted to the model's
+silhouette (roll scan about the valve axis, then Powell and Nelder-Mead on 1 - IoU plus an outline term).
+The four fits agree on f = 2398 ± 9 px (1920 x 1080, 43.6 degrees across), so the zoom never changed.
+SfM was not used: the camera is fixed and gloved hands move the valve, so there is no static scene.
+
+**What the video settled** (the outside):
+- The body is an extrusion with a boss on the side-port side. The boss is 80.6 mm wide, flush with
+  the hex flat at x = 47, and meets the diagonal faces at x = 24.7. It shows end-on at 3:53, scaled by the
+  hex face (6.913 px/mm from two pairs of flats).
+- The side-port plate is a separate 73.2 mm plate, 6.9 mm thick like the axial plate, with brass screws.
+  The first pass had merged the boss and plate into one pad 3.8 mm proud.
+- The part-number label sits on the boss's side face (22.3 mm deep), with its 57 mm length along the axis.
+  The first pass put it on the 60-degree flat, which the boss half covers.
+- The six tapped holes in the body face are on R 46.4.
+
+**Inside and the actuator** (diameters measured, heights agent-proposed):
+- It is a diaphragm actuator. A 54 mm plate on the seat side clamps the diaphragm to a 61 mm piston, and
+  the rubber ring between them seals on an annular seat lip (about 59 mm).
+- The lip sits in a 75 mm bore, below an 84 mm counterbore that holds the diaphragm's flange under the
+  bonnet. Inside the lip, a funnel leads to the 22 mm orifice and the axial port.
+- The diaphragm is 89.5 mm across laid flat (1:49, scaled from the fitted camera) and 75 to 76 mm rolled
+  on its piston (5:30, scaled from the bonnet's hex).
+- The return spring is 42.7 mm OD and 147 mm long free, with about 10 turns (5:30, on the table).
+- `actuator_pose(f)` lifts the plate, diaphragm center and piston by up to `STROKE` (10 mm,
+  agent-proposed).
+- `reconstruction("actuator", actuator_at=f)` gives the moving parts, and `"assembly"` gives the valve
+  with them. Over the stroke they overlap nothing (0.000 mm3 at five poses).
+
+**Scores** (same fitter and masks for both models):
+
+| Frame | f, px | IoU first pass | IoU now | Outline median, px | Outline rms, px | Reprojection |
+|---|---|---|---|---|---|---|
+| 0:14 | 2393 | 0.9669 | 0.9689 | 2.0 | 9.1 | |
+| 1:49 | 2406 | 0.9552 | 0.9592 | 6.0 | 43.5 (stray mask pieces) | |
+| 2:56 | 2406 | 0.9606 | 0.9621 | 2.8 | 12.5 | six bonnet screws, rms 12.5 px (about 1.9 mm), independent |
+| 9:42 | 2386 | 0.9687 | 0.9737 | 2.0 | 7.8 | label corners 11.5 px rms (label fitted here) |
+
+**Hand-offs for integration.**
+- `port_axial`, `port_side` and the other datums are unchanged. There is a new `seat` datum.
+- The side plate's face moved from x = 50.8 to 53.9, so the side port's neck is 3.1 mm shorter. The KF25
+  face is still at x = 70.
+- The boss widens the body to ±40.3 on the side-port side, over the body's whole length.
+- The growth cell's exhaust group places the valve by `port_side`. Its interference check should be rerun
+  with this model.

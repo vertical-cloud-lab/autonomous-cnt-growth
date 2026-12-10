@@ -21,8 +21,11 @@ sources:
 - {id: S2, what: MKS Vacuum Sentry manual on Lesker's site, url: 'https://www.lesker.com/newweb/valves/pdf/manuals/mks-vacuumsentry-manual.pdf',
   gives: 'the design: extruded hex body, piston with spring, bonnet, KF ports on bolted plates', confidence: medium}
 - {id: V1, what: 'MKS, "MKS Series 145 Vacuum Sentry Safety Isolation valve" (service video, 1080p, 10:19)', url: 'https://www.youtube.com/watch?v=K1dXmRcYOm8',
-  frames: ['0:14 (top view, valve on its side; used for the fit)', '2:56 (bonnet end on; used for the fit)', '3:44 (bonnet off, body end
-      with six holes)', '7:00 to 9:36 (side-port plate face up, unbolted and refitted: square, four screws, O-ring groove, port cone)'], gives: 'body length and bonnet, cone and plate proportions; screw positions; label face; the unit
+  frames: ['0:14 (top view, valve on its side; fit)', '1:49 (internals kit beside the valve: diaphragm with its plate, spring, O-rings; fit
+      and table-plane measurements)', '2:56 (bonnet end on; fit, bonnet screws as landmarks)', '3:53 (bonnet off, body end on: hex face, boss,
+      side plate, six tapped holes, counterbore, bore, seat lip, orifice)', '5:30 (bonnet, piston with mounted diaphragm and free spring on the
+      table)', '7:00 to 9:36 (side-port plate face up, unbolted and refitted: square, four screws, O-ring groove, port cone)', '9:42 (reassembled,
+      on its side; fit and label)'], gives: 'body length and bonnet, cone and plate proportions; screw positions; label face; the unit
     in the video has its solenoid coil removed (bare armature tube on the axis), so the solenoid follows S1', confidence: medium}
 dimensions:
 - {name: side-port face to main axis, value_mm: 70.0, source: 'S1, 2.76 in.', confidence: high}
@@ -40,19 +43,45 @@ dimensions:
 - {name: bonnet screws, value_mm: '6 x M5 socket head on the hex corners, 46.8 from the axis', uncertainty_mm: 1.0, source: V1 at 2:56, confidence: medium}
 - {name: axial-port plate, value_mm: '81.2 square x 6.9, four counterbored M5 screws', uncertainty_mm: 3.0, source: 'V1 fit (edge-on at 0:14 with a
     corner screw); shape assumed like the side-port plate', confidence: low}
-- {name: side-port pad, value_mm: '73.2 square face 3.8 proud of the flat, saddling the flat to x = 28.8; four counterbored M5 screws', uncertainty_mm: 3.0,
-  source: 'V1 fit (face), S1 end view (saddle depth), V1 at 7:00 to 9:36', confidence: low}
+- {name: '+x boss of the extrusion (run 13 second pass)', value_mm: 'full body length, 80.6 wide flat face at x = 47 (the flat''s level),
+    meeting the hex''s diagonal faces at x = 24.7 (side faces 22.3 deep)', uncertainty_mm: 0.8, source: 'V1 at 3:53, end-on view of the open
+    body: 557 px at 6.913 px/mm from two pairs of hex flats (646.9 and 652.7 px for 94.0)', confidence: high}
+- {name: side-port plate, value_mm: '73.2 wide x 6.9 thick on the boss face (x 47 to 53.9), taken square (73.2 along z, centered on the port
+    axis); four counterbored M5 screws (brass)', uncertainty_mm: 1.0, source: 'V1 at 3:53: 507 px wide (73.3) and 48 px thick (7.0) at its
+    top end; first-pass fit 73.2; the z extent stays the first-pass fit', confidence: 'high (width, thickness), low (z extent)'}
 - {name: port cones and necks, value_mm: 'cone 48 to the 28.6 neck over 6.1; neck 28.6; bore 22', uncertainty_mm: 4.0, source: 'V1 at 9:20 (cone),
     neck agent-proposed (S1 draws these at KF40 size, so it is not used)', confidence: low}
 - {name: KF25 flanges, value_mm: 'OD 39.88, rim 3.05, 15 degree taper', source: 'Lesker KF technical note (KF standard)', confidence: high}
 - {name: solenoid assembly, value_mm: 'coil 32.5 x 29 x 29.4, DIN connector 24.6 x 27 x 25.8 with gland below, override bump, armature tube
     12 diameter, fitting hex 17, 1/8 NPT street elbow into the boss at x = +14', uncertainty_mm: 2.0, source: S1 read at 5.45 px/mm, confidence: low}
-- {name: label, value_mm: 52 x 20 on the flat next to the side port (normal 60 degrees from +x toward +y), source: V1 at 0:14, confidence: medium}
+- {name: label, value_mm: '57 x 18.5 on the boss''s +y side face, long side along the axis, centered at x 37.0, z 68.5', uncertainty_mm: 2.0,
+    source: 'V1 at 9:42 with the fitted camera (corners within 11.5 px rms after the fit); at 1:49 it sits on a face about 21 wide, which
+    is the boss side face (the first pass put it on the 60-degree flat, which the boss half covers)', confidence: medium}
+- {name: 'bonnet screw holes in the body face', value_mm: '6 x M5 tapped on R 46.4', uncertainty_mm: 0.3, source: 'V1 at 3:53, mean of six hole
+    centers (320.7 px at 6.913 px/mm); the bonnet''s screws on the first-pass R 46.8 are kept', confidence: high}
+- {name: 'chamber (inside)', value_mm: 'diaphragm-flange counterbore 84 x 1.5 deep; 75 bore; annular seat lip 59 OD / 55.5 ID; funnel to the 22
+    orifice and the axial port; side passage 22 into the annulus. Heights agent-proposed: lip top z 84, floor z 60, funnel to z 55', uncertainty_mm: 1.5,
+    source: 'V1 at 3:53: edge circles at the face scale 82.5 to 84.8, 72.3 to 74.9 (bore), 55.0 to 57.9 (lip, deeper so a little larger) and the
+    orifice 17.6 (deep; the 22 port bore); heights not visible', confidence: 'medium (diameters), low (heights)'}
+- {name: 'diaphragm', value_mm: '89.5 OD laid flat (molded flange clamped in the counterbore by the bonnet); 75 to 76 OD as mounted (the
+    rolled wall against the bore); its ring between plate and piston seals on the lip', uncertainty_mm: 1.5, source: 'V1 at 1:49 (flat, on
+    the table, scale from the fitted camera: 455.3 px at Z 475.6 to 477.5 mm) and 5:30 (mounted, scale from the bonnet hex: 424.8 px)',
+    confidence: medium}
+- {name: 'piston and plate', value_mm: 'piston 61 OD (cup 47 x 12 for the spring, 20 guide boss, height 15 agent-proposed); plate 54 OD x 3 on
+    the seat side, two screws through the diaphragm', uncertainty_mm: 2.0, source: 'V1 at 5:30 (piston, 357.9 px) and 1:49 (plate, 275.5 px)',
+    confidence: 'medium (diameters), low (heights)'}
+- {name: 'return spring', value_mm: '42.7 OD, free length 147, about 10 turns (14.6 pitch free), wire about 1.6; 45 long when closed, 35 open',
+    uncertainty_mm: 1.0, source: 'V1 at 5:30, on the table: 248 x 855 px at the coil-side height, axis tilt 2.4 degrees; installed length from
+    the agent-proposed piston and pocket heights', confidence: 'medium (OD, free length), low (installed length)'}
+- {name: 'stroke', value_mm: '10 (agent-proposed; the plate clears the lip by 10, more than the 5.5 a 22 orifice needs, and the piston stops 2
+    short of the bonnet''s step)', confidence: low}
 datums:
   port_axial: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF25 face, end of the body'}
   port_side: {origin: [70, 0, 70], normal: [1, 0, 0], xref: [0, 1, 0], note: KF25 face on the +x flat}
   bonnet_top: {origin: [0, 0, 144], normal: [0, 0, 1], xref: [1, 0, 0], note: top of the bonnet boss}
   solenoid_connector: {origin: [-78, 0, 159.1], normal: [-1, 0, 0], xref: [0, 1, 0], note: DIN connector face}
+  seat: {origin: [0, 0, 84.0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'top of the annular seat lip; the actuator lifts along +z by
+      actuator_pose(f), STROKE 10 when open (agent-proposed height)'}
 joints:
 - side KF25 to the exhaust line (design/growth/cad/groups/exhaust.py places port_side at A)
 fidelity:
@@ -76,9 +105,39 @@ fidelity:
     views:
     - {view: 'V1 0:14', f_px: 2250, px_per_mm_at_axis: 5.74, iou: 0.969, outline_mean_px: 7.8, outline_rms_px: 14.4, outline_median_px: 3.6}
     - {view: 'V1 2:56', f_px: 2500, px_per_mm_at_axis: 6.49, iou: 0.975, outline_mean_px: 4.6, outline_rms_px: 7.9, outline_median_px: 2.0}
-  visual_check: CAD silhouettes overlaid on the two frames at the fitted cameras (kept in /tmp; third-party frames are not committed)
-  not_faithful: 'internal piston, spring and seals not drawn (solid body); port cones, necks and plate sizes low confidence; solenoid layout
-    from the schematic drawing (the video unit has its coil off); the two KF25 red caps are shipping caps and are not modeled'
+  video_fit_2:
+    method: 'run 13 second pass: SAM 2.1 (hiera small, CPU) masks of four V1 frames (red caps, elbow and gloves excluded from scoring); one
+      pinhole camera per frame (f, rotation, translation) fitted to the committed model''s silhouette by a 10-degree roll scan about the valve
+      axis, Powell then Nelder-Mead on (1 - IoU) + 0.002 x mean outline distance, at half resolution. The same fitter and masks scored the
+      first-pass model for comparison. No SfM: the camera is fixed overhead and the valve is moved by gloved hands, so there is no static
+      scene to match; the four independent fits share one focal length instead'
+    intrinsics: '1920 x 1080; f 2398 +/- 9 px (2386 to 2406 over the four frames; horizontal field of view 43.6 degrees), so one fixed zoom
+      for the whole video; principal point at the center, square pixels, no distortion modeled'
+    views:
+    - {view: 'V1 0:14', f_px: 2393, iou: 0.9689, iou_first_pass_model: 0.9669, outline_mean_px: 5.3, outline_median_px: 2.0, outline_rms_px: 9.1}
+    - {view: 'V1 1:49', f_px: 2406, iou: 0.9592, iou_first_pass_model: 0.9552, outline_mean_px: 24.1, outline_median_px: 6.0, outline_rms_px: 43.5,
+      notes: 'mask carries stray pieces near the diaphragm and the elbow; the median is the fair number'}
+    - {view: 'V1 2:56', f_px: 2406, iou: 0.9621, iou_first_pass_model: 0.9606, outline_mean_px: 6.7, outline_median_px: 2.8, outline_rms_px: 12.5,
+      reprojection: 'six bonnet screw heads (brass, found near their projections): 7.3 to 18.0 px, rms 12.5 px (about 1.9 mm); independent of the
+        silhouette'}
+    - {view: 'V1 9:42', f_px: 2386, iou: 0.9737, iou_first_pass_model: 0.9687, outline_mean_px: 4.5, outline_median_px: 2.0, outline_rms_px: 7.8,
+      reprojection: 'label corners 11.5 px rms, center 10.8 px, after the label''s size and place were taken from this view (not independent)'}
+    scales: 'table and face planes for the internals: 3:53, hex face 6.913 px/mm from two pairs of flats (646.9 and 652.7 px for 94.0); 5:30,
+      bonnet hex 543.6 px for 94.0 (two pairs, 542.0 and 545.2), table 434 mm from the camera at f 2398; 1:49, table 475.6 to 477.5 mm from two
+      camera fits'
+  visual_check: CAD silhouettes overlaid on the frames at the fitted cameras (kept in /tmp; third-party frames are not committed)
+  actuator_check: 'part="assembly" at actuator_at 0, 0.25, 0.5, 0.75, 1: 0.000 mm3 overlap between the body and the plate, diaphragm, piston and
+    spring, and between those parts; the closed seal ring touches the lip, the open piston stops 2 mm short of the bonnet step'
+  not_faithful: 'the chamber''s and actuator''s heights, the diaphragm''s membrane shape (drawn as a straight cone) and the stroke are
+    agent-proposed around measured diameters; the pilot passages from the solenoid to the bonnet are not modeled; port cones and necks and
+    the axial plate''s size are low confidence; solenoid layout from the schematic drawing (the video unit has its coil off); the two KF25 red
+    caps are shipping caps and are not modeled'
+still_guessed:
+- heights inside: seat lip top (z 84), chamber floor (z 60), funnel, bonnet piston space (to z 112) and spring pocket (to z 133)
+- piston height and cup, the diaphragm membrane's shape, the 10 mm stroke, the spring's installed length (45 closed)
+- the side plate's extent along the axis (73.2, centered on the port axis, from the first-pass fit)
+- the axial plate's size (81.2 square, first-pass fit) and the port cones and necks
+- the solenoid (the video unit has its coil off) and the pilot passages
 render: render.png, made by cad/library/render_library.py
 vendor_cad:
   terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
