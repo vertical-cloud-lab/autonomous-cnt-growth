@@ -13,6 +13,7 @@ holes straddle +x; the leak-check grooves are on +-y. part: 'flange' (flange and
 from __future__ import annotations
 
 import importlib.util
+import math
 import sys
 from pathlib import Path
 
@@ -42,6 +43,7 @@ VIEW, VIEW_SPEC = GLASS_D, CF._in(2.56)
 SLEEVE_OD, SLEEVE_ID = CF._in(2.927), CF._in(2.843)                # Kovar sleeve, 0.042 in. wall
 NECK_OD, NECK_ID, LIP_ID, LIP_T = CF._in(2.7604), CF._in(2.7209), CF._in(2.5009), CF._in(0.020)
 SLEEVE_Z0 = -(T - CF._in(0.031))                                   # -16.485: the sleeve's air-side end
+BEND_R = (1.393, 1.376)                                            # neck-to-lip bend: outer, inner arc radii
 SLOT_R, SLOT_DEPTH = 1.865, 0.75                                   # leak-check grooves, 2.99 wide on the model
 DATUMS = dict(cf_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0],
                            note="DN63CF knife-edge face (vacuum side); 8 clearance holes straddle xref"),
@@ -62,13 +64,21 @@ def flange_body() -> cq.Workplane:
 
 
 def sleeve() -> cq.Workplane:
-    """Kovar sleeve: a 0.042 in. wall in the air-side bore, a neck that fits the vacuum-side bore, and a lip
-    sealed to the glass edge (the bend radius, about 1.3 mm on the model, is drawn as a cone)."""
-    zg = GLASS_Z
-    return CF._rev([(SLEEVE_ID / 2, SLEEVE_Z0), (SLEEVE_OD / 2, SLEEVE_Z0), (SLEEVE_OD / 2, -8.2),
-                    (NECK_OD / 2 - 0.013, -7.6), (NECK_OD / 2 - 0.013, zg), (LIP_ID / 2, zg),
-                    (LIP_ID / 2, zg - LIP_T), (NECK_ID / 2, zg - LIP_T), (NECK_ID / 2, -7.9),
-                    (SLEEVE_ID / 2, -8.5)])
+    """Kovar sleeve, as Lesker's model draws it: a 0.042 in. wall in the air-side bore up to a flat shoulder level
+    with the glass's air face (0.020 in. thick), a 0.020 in. neck, and a lip over the glass's vacuum face. The neck
+    turns into the lip through two arcs fitted on the model (outer r 1.393, inner r 1.376, rms 0.002 mm). The neck's
+    OD is drawn 0.013 smaller than the model's 70.122, so it does not touch the 70.132 vacuum-side bore."""
+    zg, zs = GLASS_Z, GLASS_Z - GLASS_T                    # lip top (glass vacuum face); shoulder (glass air face)
+    ro, ri, rw, rl = NECK_OD / 2 - 0.013, NECK_ID / 2, SLEEVE_OD / 2, SLEEVE_ID / 2
+    c45 = math.cos(math.pi / 4)
+    co, ci = (ro - BEND_R[0], zg - BEND_R[0]), (ri - BEND_R[1], zg - LIP_T - BEND_R[1])
+    prof = (cq.Workplane("XZ").moveTo(rl, SLEEVE_Z0).lineTo(rw, SLEEVE_Z0).lineTo(rw, zs + LIP_T)
+            .lineTo(ro, zs + LIP_T).lineTo(ro, co[1])
+            .threePointArc((co[0] + BEND_R[0] * c45, co[1] + BEND_R[0] * c45), (co[0], zg))
+            .lineTo(LIP_ID / 2, zg).lineTo(LIP_ID / 2, zg - LIP_T).lineTo(ci[0], zg - LIP_T)
+            .threePointArc((ci[0] + BEND_R[1] * c45, ci[1] + BEND_R[1] * c45), (ri, ci[1]))
+            .lineTo(ri, zs).lineTo(rl, zs).close())
+    return prof.revolve(360, (0, 0, 0), (0, 1, 0))
 
 
 def glass() -> cq.Workplane:

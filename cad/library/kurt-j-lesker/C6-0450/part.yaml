@@ -89,9 +89,17 @@ dimensions:
     fixed flanges), source: S3, confidence: high}
 - {name: bolt ring back bore, value: 72.392, unit: mm, inch: 2.8501, uncertainty: +-0.01 (S3), source: S3, confidence: high}
 - {name: knife ring tube socket, value: 64.008 x 3.175 deep, unit: mm, uncertainty: +-0.01 (S3), source: S3, confidence: high}
+- {name: 'knife ring socket: relief groove at the floor', value: 'an arc r 0.378 centered on the socket wall 0.378 below the floor,
+    then a 32 deg flank tangent to it back to the wall, 1.09 below the floor (0.378 deep radially); the same on DN40 and DN63',
+  unit: mm, uncertainty: '+-0.005 (circle fits to S3 vertices, rms 0.003); flank +-2 deg', source: 'S3 (FN-0275''s sockets, F0450XQF63''s
+    CF socket)', confidence: high}
 - {name: bolt ring leak-check grooves, value: '2 across the bolt ring''s face, as on the fixed flange (round floor r 2.070, 0.787
     deep)', unit: mm, uncertainty: '+-0.02 (S3: FN-0275''s rotatable ring, 0.785 deep)', source: S3, confidence: high on DN40 (FN-0275's
     model); DN63 by the same rule (Lesker's C6-0450 model simplifies its rings)}
+- {name: 'CF tube sockets (every port): relief groove at the floor', value: 'an arc r 0.378 centered on the socket wall 0.378 below
+    the floor, then a 32 deg flank tangent to it back to the wall, 1.09 below the floor (0.378 deep radially); the same on DN40
+    and DN63', unit: mm, uncertainty: '+-0.005 (circle fits to S3 vertices, rms 0.003); flank +-2 deg', source: 'S3 (FN-0275''s
+    sockets, F0450XQF63''s CF socket)', confidence: high}
 features:
 - {feature: 'three 2.500 in. tubes crossing at the center, socket-welded', source: S3, confidence: high}
 - {feature: 'rotatable flanges on -x, -y, -z (one per axis), fixed on +x, +y, +z', source: 'S3, S2', confidence: high}
@@ -107,8 +115,8 @@ views:
       = 1,200 to 40,000 px (e.g. C6-0450 0.907 to 0.993) and the orthographic limit gives 0.998; camera fitted on Lesker''s mesh
       only (soft IoU, Powell)'}
   pose: {view_dir_in_lesker_frame: [-0.7497, 0.5017, 0.4316], rotvec: [0.47616, 1.02327, 0.27521]}
-  iou: {lesker_mesh: 0.9976, ours: 0.9932, ours_drawn_as_lesker_simplifies: 0.9972}
-  contour_error_px: {ours: {mean: 0.84, rms: 1.1, p95: 1.4, max: 6.39}, lesker_mesh: {mean: 0.28, rms: 0.81, p95: 1.0, max: 6.2},
+  iou: {lesker_mesh: 0.9976, ours: 0.9933, ours_drawn_as_lesker_simplifies: 0.9972}
+  contour_error_px: {ours: {mean: 0.82, rms: 1.09, p95: 1.4, max: 6.39}, lesker_mesh: {mean: 0.28, rms: 0.81, p95: 1.0, max: 6.2},
     ours_drawn_as_lesker_simplifies: {mean: 0.33, rms: 0.84, p95: 1.0, max: 6.2}}
   note: 'ours_drawn_as_lesker_simplifies: the same build with the fixed flanges drawn like Lesker''s cube model (flat recess floor,
     no knife edge, square OD edges, no OD groove)'
@@ -118,16 +126,17 @@ deviation_3d:
   method: our build() tessellated and registered onto Lesker's mesh (S3) by point-to-plane ICP after a coarse search over axis
     flips and turns; distances from Lesker's mesh vertices (on the true surface) and from 200,000 points sampled on Lesker's triangles
     (faceting adds up to the chord sagitta) to our surface
-  lesker_vertices_to_ours_mm: {mean: 0.128, rms: 0.2122, p95: 0.3707, max: 1.7875, within_0p05: 0.4852, within_0p1: 0.5414}
-  lesker_surface_to_ours_mm: {mean: 0.142, p95: 0.3794, max: 2.1693}
+  lesker_vertices_to_ours_mm: {mean: 0.1277, rms: 0.2108, p95: 0.3722, max: 1.75, within_0p05: 0.4828, within_0p1: 0.5428}
+  lesker_surface_to_ours_mm: {mean: 0.141, p95: 0.3806, max: 2.192}
   bbox_ours_mm: 209.550 x 209.550 x 209.550
   bbox_lesker_mm: 209.550 x 209.550 x 209.550
   remaining: 'Lesker''s cube model simplifies its fixed flanges (flat recess floor at the inner-floor depth, no knife edge, square
     OD edges, no OD groove) and its rotatable bolt rings (square edges, no grooves); drawn that way, 69 % of Lesker''s vertices
     are within 0.1 mm of ours and 87 % within 0.25 mm. What is left is at every port''s knife edge and recess (r 38.5 to 42 from
-    the port''s axis, within 1.5 mm of its face: 0.5 to 1.2 mm, where Lesker''s cube draws simplified faces and rings) and at the
-    tube-to-flange joints (r 31 to 32: 0.35 to 1.8 mm, weld preps); ours follows Lesker''s detailed DN63 flange models there'
-  ours_drawn_as_lesker_simplifies_mm: {mean: 0.0954, p95: 0.2636, max: 1.7941, within_0p1: 0.6867}
+    the port''s axis, within 1.5 mm of its face: 0.5 to 1.2 mm, where Lesker''s cube draws simplified faces and rings) and where
+    the tubes enter the flanges (r 31 to 32 from the port''s axis: up to 1.8 mm), which the cube also draws differently from Lesker''s
+    detailed flange models; ours follows the detailed models there (sockets with the relief groove)'
+  ours_drawn_as_lesker_simplifies_mm: {mean: 0.0914, p95: 0.2586, max: 1.6628, within_0p1: 0.6879}
 joints:
 - {joint: cross -x (rotatable) to F0450XQF40 inlet adapter, gasket: GA-0450, knives: rotatable / fixed, penetration_mm: 0.356 /
     0.356, copper_between_tips_mm: '1.321', crush_pct: '35.0', knife_offset_mm: '0.000', gasket_to_wall_mm: '0.114', hand_tight_gap_mm: '0.711',

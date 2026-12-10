@@ -84,6 +84,10 @@ dimensions:
 - {name: CF face OD edge chamfers and OD groove, value: '0.508 x 45 deg both edges; groove at mid-thickness: an arc r 1.016 cut
     0.254 deep (1.344 wide)', unit: mm, uncertainty: '+-0.01 (S3); the groove +-0.005 (circle fit to S3 vertices, rms 0.001 to
     0.003)', source: S3, confidence: high (Lesker's detailed models); absent on its simplified ones}
+- {name: 'CF flange tube socket: relief groove at the floor', value: 'an arc r 0.378 centered on the socket wall 0.378 below the
+    floor, then a 32 deg flank tangent to it back to the wall, 1.09 below the floor (0.378 deep radially); the same on DN40 and
+    DN63', unit: mm, uncertainty: '+-0.005 (circle fits to S3 vertices, rms 0.003); flank +-2 deg', source: 'S3 (FN-0275''s sockets,
+    F0450XQF63''s CF socket)', confidence: high}
 features:
 - {feature: 'CF face with knife edge, chamfered holes, leak-check grooves, OD groove', source: 'S3, S6', confidence: high}
 - {feature: 'ISO63-K flange: counterbore for the centering ring, claw groove on its back face', source: S3, confidence: high}
@@ -96,7 +100,7 @@ views:
       = 1,200 to 40,000 px (e.g. C6-0450 0.907 to 0.993) and the orthographic limit gives 0.998; camera fitted on Lesker''s mesh
       only (soft IoU, Powell)'}
   pose: {view_dir_in_lesker_frame: [-0.003, -0.8664, 0.4994], rotvec: [-0.00292, -1.5731, 2.72253]}
-  iou: {lesker_mesh: 0.9983, ours: 0.9982}
+  iou: {lesker_mesh: 0.9983, ours: 0.9981}
   contour_error_px: {ours: {mean: 0.24, rms: 0.49, p95: 1.0, max: 1.4}, lesker_mesh: {mean: 0.22, rms: 0.47, p95: 1.0, max: 1.0}}
 intrinsics:
   lesker_render: orthographic (see views)
@@ -105,17 +109,17 @@ deviation_3d:
     flips and turns, then the turn by whole hole pitches (45 deg steps) with the smallest mean distance, so the leak-check grooves
     line up as well as the holes; distances from Lesker's mesh vertices (on the true surface) and from 200,000 points sampled on
     Lesker's triangles (faceting adds up to the chord sagitta) to our surface
-  lesker_vertices_to_ours_mm: {mean: 0.0443, rms: 0.1, p95: 0.2491, max: 0.8912, within_0p05: 0.7832, within_0p1: 0.8432}
-  lesker_surface_to_ours_mm: {mean: 0.1105, p95: 0.2983, max: 0.9862}
+  lesker_vertices_to_ours_mm: {mean: 0.041, rms: 0.0896, p95: 0.2116, max: 0.8057, within_0p05: 0.7898, within_0p1: 0.8505}
+  lesker_surface_to_ours_mm: {mean: 0.1104, p95: 0.3005, max: 1.1479}
   bbox_ours_mm: 109.601 x 113.538 x 113.538
   bbox_lesker_mm: 109.601 x 113.538 x 113.538
   remaining: 'every planar level matches Lesker''s (0.00 to 109.60), and so do the holes'' 0.254 x 45 deg chamfers, which are this
-    part''s own (Lesker''s other DN63 flanges have 0.508). 2.2 % of Lesker''s vertices are more than 0.3 mm from ours: at the tube
-    socket''s floor (r 31 to 32.5, z -9.5 to -10.5: 262 vertices, mean 0.38, max 0.68), where Lesker''s socket has a relief groove
-    0.178 deep radially and 0.6 tall that ours leaves out (internal weld prep); on the knife''s inner flank and the recess wall''s
-    edge (r 38.5 to 41.5, z 0 to -1.5: 38, up to 0.86); and at the claw groove''s corners on the ISO flange''s back (r 39.5 to
-    45.5, z -97.5 to -99.5: 25, 0.38 to 0.40), whose rounds ours draws as 0.38 chamfers. The leak-check grooves line up once the
-    registration takes the best hole-pitch turn'
+    part''s own (Lesker''s other DN63 flanges have 0.508). Only 150 of Lesker''s 16,044 vertices (0.9 %) are more than 0.3 mm from
+    ours: at the tube socket''s floor (r 31 to 32.5, z -9.5 to -10.5: 54 vertices, up to 0.65), where the relief groove ours now
+    draws (the same arc and flank as on the DN40 sockets) and the tube''s end differ slightly from Lesker''s; on the knife''s inner
+    flank and the recess wall''s edge (r 38.5 to 41.5, z 0 to -1.5: 40, up to 0.80); at the claw groove''s corners on the ISO flange''s
+    back (r 39.5 to 45.5, z -97.5 to -99.5: 24, 0.38 to 0.39), whose rounds ours draws as 0.38 chamfers; and at the socket''s entry
+    chamfer (r 32, z -17: 8, up to 0.41). The leak-check grooves line up once the registration takes the best hole-pitch turn'
 joints:
 - {joint: cross -y (rotatable) to F0450XQF63 gate adapter, gasket: GA-0450, knives: rotatable / fixed, penetration_mm: 0.356 /
     0.356, copper_between_tips_mm: '1.321', crush_pct: '35.0', knife_offset_mm: '0.000', gasket_to_wall_mm: '0.114', hand_tight_gap_mm: '0.711',

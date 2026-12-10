@@ -147,6 +147,24 @@ def recess_cutter(k: dict, bore_r: float, bore_round: float = 0.0, top: float = 
     return _rev(pts)
 
 
+RELIEF_R, RELIEF_FLANK = 0.378, 32.0   # socket-floor relief groove: arc radius, lower flank from the axis (deg)
+
+
+def relief_cutter(r_wall: float, z_floor: float) -> cq.Workplane:
+    """Relief groove where a tube socket's wall meets its floor (the socket opens toward -z). On Lesker's detailed
+    models (FN-0275's sockets, F0450XQF63's CF socket; same on DN40 and DN63): an arc of radius 0.378 centered on the
+    wall line 0.378 below the floor, from the floor corner out to 0.378 deep, then a 32 degree flank tangent to it back
+    to the wall, 1.09 below the floor. Circle fit rms 0.003 mm; the flank +-2 degrees."""
+    R, th = RELIEF_R, math.radians(RELIEF_FLANK)
+    cz = z_floor - R
+    p1 = (r_wall + R * math.cos(th), cz - R * math.sin(th))
+    z_end = p1[1] - (p1[0] - r_wall) / math.tan(th)
+    mid = (r_wall + R * math.cos(math.radians(29.0)), cz + R * math.sin(math.radians(29.0)))
+    prof = (cq.Workplane("XZ").moveTo(r_wall - 0.05, z_floor).lineTo(r_wall, z_floor).threePointArc(mid, p1)
+            .lineTo(r_wall, z_end).lineTo(r_wall - 0.05, z_end).close())
+    return prof.revolve(360, (0, 0, 0), (0, 1, 0))
+
+
 def _hole_cutter(r: float, ch: float, z_top: float, z_bot: float, x: float, y: float) -> cq.Solid:
     """Through hole from z_top down to z_bot with ch x 45 degree chamfers at both ends."""
     h = z_top - z_bot
@@ -245,6 +263,8 @@ def fixed(size: str, bore: float | None = None, t: float | None = None, od: floa
             sc = s["socket_ch"]
             body = body.cut(_rev([(bore_r - 0.5, -t - 1), (sd / 2 + sc + 1, -t - 1), (sd / 2, -t + sc),
                                   (sd / 2, -t + sl), (bore_r - 0.5, -t + sl)]))
+            if not simplified:
+                body = body.cut(relief_cutter(sd / 2, -t + sl))
     if groove:
         body = body.cut(od_groove(od, t, s["od_groove_r"], s["od_groove_depth"]))
     if holes == "clear":
@@ -295,6 +315,8 @@ def rotatable(size: str, bore: float | None = None, socket: bool = True, groove:
         pts.append((bore_r, zb))
     pts.append((bore_r, -k["floor_z"] - s["bore_round"]))
     ring = _rev(pts)
+    if socket and not simplified:
+        ring = ring.cut(relief_cutter(r["sock_d"] / 2, zb + r["sock_l"]))
     if parts == "bolt_ring":
         return bolt_ring
     if parts == "ring":

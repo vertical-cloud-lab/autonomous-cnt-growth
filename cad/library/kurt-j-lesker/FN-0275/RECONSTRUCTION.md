@@ -16,6 +16,7 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 | tube OD x wall | 38.100 x 1.651 |  | +-0.01 (S3); S1 1-1/2 in. | S3, S1 | high |
 | fixed flange bore | 36.576 | 1.44 | +-0.01 (S3) | S3 | high |
 | fixed flange tube socket | 38.356 x 7.391 deep |  | +-0.01 (S3) | S3 | high |
+| fixed flange tube socket: relief groove at the floor | an arc r 0.378 centered on the socket wall 0.378 below the floor, then a 32 deg flank tangent to it back to the wall, 1.09 below the floor (0.378 deep radially); the same on DN40 and DN63 |  | +-0.005 (circle fits to S3 vertices, rms 0.003); flank +-2 deg | S3 (FN-0275's sockets, F0450XQF63's CF socket) | high |
 | fixed flange knife-edge (tip) diameter | 41.91 | 1.65 | +-0.01 (S3 vertex cluster); ISO/TS 3669-2 41.90 +-0.1 | S3, S6 | high |
 | fixed flange knife tip below the face | 0.66 | 0.026 | +-0.005 (S3 planar level); ISO 0.65 +-0.05 | S3, S6 | high |
 | fixed flange inner floor below the face | 1.168 | 0.046 | +-0.005 (S3); ISO 1.2 +-0.1 | S3, S6 | high |
@@ -33,12 +34,13 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 | knife ring tip below the face | 0.635 | 0.025 | +-0.005 (S3; 0.025 in. against 0.026 on fixed flanges) | S3 | high |
 | bolt ring back bore | 45.212 | 1.78 | +-0.01 (S3) | S3 | high |
 | knife ring tube socket | 38.608 x 2.311 deep |  | +-0.01 (S3) | S3 | high |
+| knife ring socket: relief groove at the floor | an arc r 0.378 centered on the socket wall 0.378 below the floor, then a 32 deg flank tangent to it back to the wall, 1.09 below the floor (0.378 deep radially); the same on DN40 and DN63 |  | +-0.005 (circle fits to S3 vertices, rms 0.003); flank +-2 deg | S3 (FN-0275's sockets, F0450XQF63's CF socket) | high |
 | bolt ring leak-check grooves | 2 across the bolt ring's face, as on the fixed flange (round floor r 2.362, 0.787 deep) |  | +-0.02 (S3: FN-0275's rotatable ring, 0.785 deep) | S3 | high on DN40 (FN-0275's model); DN63 by the same rule (Lesker's C6-0450 model simplifies its rings) |
 
 ## Validation
 
 - **Lesker's render** ([FN-0275.png](https://www.lesker.com/inline3D/FN-0275.png), 1000 x 1000, check-only): orthographic camera, 6.2932 px/mm (0.1589 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.9991, ours 0.9986. Contour error of ours: mean 0.15 px, p95 1.0 px, max 1.0 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0349, p95 0.2093, max 0.6866 mm; 88.1 % within 0.1 mm. Envelope ours 69.088 x 69.088 x 125.197, Lesker's 69.094 x 69.099 x 125.197 mm. 2.1 % of Lesker's vertices are more than 0.3 mm from ours, nearly all at the tube ends inside both sockets (r 18.5 to 19.5, z -5.5 to -6, -12.5 and -119 to -120: 525 vertices, mean 0.36, max 0.65): Lesker's sockets have a relief groove at the floor, 0.377 deep radially and 1.0 tall (a 32 deg lower flank and a rounded top), which ours leaves out (internal weld prep, nothing mates on it). The leak-check grooves of both faces line up at 0 and 180 deg once the registration takes the hole-pitch turn that fits best: Lesker's rotatable bolt ring has the fixed flange's two grooves (0.785 deep), and so does ours.
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0284, p95 0.1937, max 0.7242 mm; 90.2 % within 0.1 mm. Envelope ours 69.088 x 69.088 x 125.197, Lesker's 69.094 x 69.099 x 125.197 mm. Only 123 of Lesker's 27,451 vertices (0.45 %) are more than 0.3 mm from ours, in small groups: at the socket-floor relief grooves, which ours now draws from Lesker's detailed models (r 18.5 to 19.5, z -5.5 to -6 and -120: 36 vertices, up to 0.56, where the drawn arc and flank differ slightly), at the socket entry chamfer on the back (r 19.5, z -12.5: 9, up to 0.64), and around the knife edges and recesses of both flanges (r 21 to 24: about 50, up to 0.63). The leak-check grooves of both faces line up at 0 and 180 deg once the registration takes the hole-pitch turn that fits best: Lesker's rotatable bolt ring has the fixed flange's two grooves (0.785 deep), and so does ours.
 
 ## Joints (faces meet)
 

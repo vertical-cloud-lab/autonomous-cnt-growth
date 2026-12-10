@@ -24,7 +24,7 @@ reconstruction ([`RECONSTRUCTION-KF-ISO.md`](RECONSTRUCTION-KF-ISO.md)).
 | S5 validation | 15:40 to 16:22 | 3D deviation from Lesker's meshes, orthographic cameras of Lesker's renders, hex chamfers fixed |
 | S6 renders, clip | 16:23 to 16:33 | [`render_cf.py`](render_cf.py), 15 `render.png` and an unlisted clip |
 | S7 records | 16:35 to 17:00 | 15 `part.yaml`, 15 part notes and this file |
-| S8 refinement | 17:12 to 17:35 | Four details where a part's own mesh disagreed with ours, each measured and fixed (below); records, renders and this file regenerated |
+| S8 refinement | 17:12 to 17:45 | Six details where a part's own mesh disagreed with ours, each measured and fixed (below); records, renders and this file regenerated |
 
 ## Sources
 
@@ -91,6 +91,7 @@ No third-party photo, frame, video, mesh or render is committed. Each one is cit
 | Seal recess diameter | 48.260 (VPZL-275Q 48.311) | 82.550 | +-0.01 | S3; ISO 48.30 +0.2/0, 82.50; V1 1.902 to 1.904 in. |
 | Recess depth at the wall | 1.816 | 1.631 | derived | S3, S6 |
 | Leak-check grooves | 2 on +-x, r 2.362, 0.787 deep; the same two on a rotatable bolt ring | 2 on +-y, r 2.070, 0.787 deep | +-0.02 | S3, S6; FN-0275's rotatable ring 0.785 deep |
+| Socket-floor relief groove | an arc r 0.378 centered on the socket wall 0.378 below the floor, then a 32 deg flank back to the wall, 1.09 below the floor | same | +-0.005; flank +-2 deg | S3 circle fits (FN-0275's sockets, F0450XQF63's), rms 0.003 |
 | OD groove at mid-thickness | an arc r 0.508 cut 0.254 deep (0.883 wide) | an arc r 1.016 cut 0.254 deep (1.344 wide); VPZL-450 r 1.041; VPZL-275Q none | +-0.005 | S3 circle fits, rms 0.001 to 0.007 |
 | Bore; tube socket | 36.576; 38.357 x 7.391 | 61.976; 63.754 x 7.747 | +-0.01 | S3 |
 | Tube OD x wall | 38.100 x 1.651 | 63.500 x 1.651 | +-0.01 | S3, S1 |
@@ -110,7 +111,9 @@ Center-to-face and overall lengths come from S3 planar levels (+-0.005); the cat
 | F0450XQF63 | 109.601 | 4.315 | 4.31 |
 
 The viewports' glass:
-- VPZL-450: glass 63.477 x 3.632, its vacuum face 4.801 behind the knife face.
+- VPZL-450: glass 63.477 x 3.632, its vacuum face 4.801 behind the knife face. The Kovar sleeve has a flat shoulder level with
+  the glass's air face, a 0.508 neck and a 0.508 lip over the glass's vacuum face. The neck turns into the lip through arcs of
+  r 1.393 (outer) and 1.376 (inner), fitted on Lesker's model.
 - VPZL-275Q: window 44.323 x 3.175 at z 8.915 to 12.090; view bore 36.068 (the catalog's view area of 1.40 in.
   is 35.56).
 
@@ -122,18 +125,18 @@ Lesker's own mesh. Contour error is the symmetric distance between silhouette ed
 
 | Part | Render scale (mm/px) | IoU, Lesker's own mesh | IoU, ours | Contour error, ours: mean / p95 / max (px) | 3D: Lesker's vertices to ours, mean / p95 / max (mm) | Within 0.1 mm |
 |---|---|---|---|---|---|---|
-| C6-0450 | 0.363 | 0.9976 | 0.9932 (0.9972 simplified as Lesker's) | 0.84 / 1.40 / 6.4 | 0.128 / 0.371 / 1.79 (0.095 / 0.264 / 1.79) | 54.1 % |
+| C6-0450 | 0.363 | 0.9976 | 0.9933 (0.9972 simplified as Lesker's) | 0.82 / 1.40 / 6.4 | 0.128 / 0.372 / 1.75 (0.091 / 0.259 / 1.66) | 54.3 % |
 | F0275X000N | 0.099 | 0.9990 | 0.9987 | 0.18 / 1.00 / 1.0 | 0.005 / 0.013 / 0.28 | 99.2 % |
-| F0450XQF40 | 0.168 | 0.9990 | 0.9914 (0.9989 simplified as Lesker's) | 1.11 / 2.20 / 2.8 | 0.045 / 0.363 / 0.79 (0.020 / 0.130 / 0.82) | 85.0 % |
-| F0450XQF63 | 0.195 | 0.9983 | 0.9982 | 0.24 / 1.00 / 1.4 | 0.044 / 0.249 / 0.89 | 84.3 % |
-| FN-0275 | 0.159 | 0.9991 | 0.9986 | 0.15 / 1.00 / 1.0 | 0.035 / 0.209 / 0.69 | 88.1 % |
+| F0450XQF40 | 0.168 | 0.9990 | 0.9913 (0.9989 simplified as Lesker's) | 1.12 / 2.20 / 2.8 | 0.048 / 0.363 / 0.80 (0.021 / 0.132 / 0.79) | 84.2 % |
+| F0450XQF63 | 0.195 | 0.9983 | 0.9981 | 0.24 / 1.00 / 1.4 | 0.041 / 0.212 / 0.81 | 85.0 % |
+| FN-0275 | 0.159 | 0.9991 | 0.9986 | 0.15 / 1.00 / 1.0 | 0.028 / 0.194 / 0.72 | 90.2 % |
 | GA-0275 | 0.068 | 0.9959 | 0.9931 | 0.25 / 1.00 / 2.0 | 0.015 / 0.041 / 0.05 | 100.0 % |
 | GA-0450 | 0.117 | 0.9945 | 0.9926 | 0.24 / 1.00 / 2.0 | 0.019 / 0.057 / 0.06 | 100.0 % |
 | HBS25028138 | 0.043 | 0.9983 | 0.9941 | 0.44 / 1.40 / 2.8 | 0.010 / 0.023 / 0.11 | 96.8 % |
 | HBS31224200 | 0.060 | 0.9980 | 0.9969 | 0.20 / 1.00 / 2.0 | 0.008 / 0.015 / 0.16 | 97.0 % |
 | RF450X275 | 0.162 | 0.9982 | 0.9979 | 0.23 / 1.00 / 1.4 | 0.013 / 0.062 / 0.79 | 96.9 % |
 | VPZL-275Q | 0.100 | 0.9973 | 0.9970 | 0.38 / 1.00 / 2.8 | 0.022 / 0.148 / 0.66 | 92.8 % |
-| VPZL-450 | 0.163 | 0.9984 | 0.9985 | 0.21 / 1.00 / 1.0 | 0.037 / 0.180 / 0.76 | 90.9 % |
+| VPZL-450 | 0.163 | 0.9984 | 0.9985 | 0.21 / 1.00 / 1.4 | 0.016 / 0.048 / 0.77 | 97.0 % |
 | VZCUA38 | 0.068 | 0.9954 | 0.8826 | 4.05 / 12.06 / 16.6 | 0.441 / 1.095 / 1.10 | 61.2 % |
 
 Reading the table:
@@ -147,23 +150,29 @@ Reading the table:
   AF x cos 30. The earlier model started the cone on the across-flats circle and left the 5/16-24 set plain.
   The fix took the bolt sets' IoU from 0.976 and 0.975 to 0.994 and 0.997. It also took the p95 distance from
   Lesker's surface to ours from 0.115 and 0.119 mm to 0.027 and 0.033 mm.
-- **Refinement (S8).** Reading each remaining difference off Lesker's meshes found four details the first build had wrong:
+- **Refinement (S8).** Reading each remaining difference off Lesker's meshes found six details the first build had wrong or
+  left out:
   - The two adapters' holes have 0.254 x 45 deg chamfers, not the 0.508 of Lesker's other DN63 flanges.
   - The OD groove is a shallow arc, 0.254 deep: radius 0.508 on DN40 and 1.016 on DN63. The first build had a 0.445 semicircle.
   - A rotatable bolt ring has the fixed flange's two leak-check grooves (FN-0275).
   - The VPZL-275Q has no OD groove.
+  - The VPZL-450's glass sleeve has flat shoulders and two arcs at its neck. The first build had cones and a square corner
+    there, 0.5 mm off over about 390 of Lesker's vertices.
+  - Every tube socket has a relief groove at its floor, the same on DN40 and DN63: an arc r 0.378, then a 32 deg flank.
+    Earlier notes put the DN63 one at 0.178 x 0.6; the direct profile corrects that.
 
   The registration now also takes the turn by whole hole pitches that fits best, so the leak-check grooves line up as well as the
   holes (before, they could sit one or two pitches apart). Share of Lesker's vertices within 0.1 mm of ours:
-  - F0450XQF63: 64 to 84 %
-  - F0450XQF40: 48 to 85 % (83 to 92 % drawn as Lesker simplifies it)
+  - F0450XQF63: 64 to 85 %
+  - F0450XQF40: 48 to 84 % (82 to 92 % drawn as Lesker simplifies it)
   - F0275X000N: 97 to 99 %
-  - FN-0275: 86 to 88 %
+  - FN-0275: 86 to 90 %
   - RF450X275: 96 to 97 %
-  - VPZL-450: 89 to 91 %
+  - VPZL-450: 89 to 97 % (p95 0.227 to 0.048 mm)
 
-  F0450XQF63's IoU rose from 0.9976 to 0.9982. The joint table did not change.
-- **Remaining 3D differences** are listed, with where they are, in each `part.yaml` (`deviation_3d.remaining`). Nearly all are the socket relief grooves, the VPZL-450 sleeve's neck and the features Lesker's simplified models leave out.
+  F0450XQF63's IoU rose from 0.9976 to 0.9981. The joint table did not change, and all 23 in-situ checks pass.
+- **Remaining 3D differences** are listed, with where they are, in each `part.yaml` (`deviation_3d.remaining`). Outside the features Lesker's simplified models leave out (C6-0450, F0450XQF40), no part has more than 0.9 % of Lesker's
+  vertices more than 0.3 mm from ours.
 
 ## Intrinsics
 
@@ -213,16 +222,15 @@ at 19:38.67 are filmed too obliquely to measure the gap, and no clip shows a bol
 - The blind tapped holes: drill, point and full-thread depth.
 - The bolt-set hardware, including the hex chamfers and Lesker's 0.032 in. washers.
 - The edge details part by part: hole chamfers (0.508, 0.254 or none), the OD groove's arc (or none) and which faces carry leak-check grooves.
+- The tube sockets' relief grooves, and the VPZL-450 glass sleeve's shoulders and bend.
 - The viewports' own flange profiles, and their glass and window sizes and positions.
 
 ## Still guessed
 
 - **OD of a delivered DN40 flange.** Lesker models 2.720 in. and four video flanges measure 2.713 to 2.719 in.,
   but its catalog and one product photo say 2.75 in. No physical part was measured. Nothing mates on the OD.
-- **What is not modeled:** the thread form (drawn at the major diameter, as Lesker's models do), weld beads,
-  seal fillets, and the relief groove at the tube-socket floor of Lesker's detailed models (0.377 mm deep and
-  1.0 mm tall on DN40, 0.178 mm and 0.6 mm on DN63). The relief groove is internal weld prep, and nothing mates
-  on it.
+- **What is not modeled:** the thread form (drawn at the major diameter, as Lesker's models do), weld beads and
+  the glass-to-metal seal fillets. No mating part depends on them.
 - **HSS25028125P-7 and HCUU2528-175S4:** socket depth and cup point. Lesker has no model of these; they follow
   the ASME B18.3 form.
 - **VPZL-450 clear view.** The modeled glass is 63.48 across; the page says 65.0 (kept as `VIEW_SPEC`).
@@ -265,7 +273,8 @@ at 19:38.67 are filmed too obliquely to measure the gap, and no clip shows a bol
   - Two failures are unrelated to this folder: gas_metering_valve against gas_brackets (234 mm3), and the robotics check, which
     needs the FCL library.
   - Interfaces: 6 pass, 8 open, 0 unexpected.
-  - The S8 refinement only removes material (chamfers and grooves), so it cannot add an interference.
+  - The S8 refinement only removes material (chamfers and grooves), except the VPZL-450's sleeve, which stays inside its
+    own bore, clear of the flange and the glass. So it cannot add an interference.
 - **BOM:** no part number changes. The VZCUA38 and VPZL-275Q lines can link their own part pages (now in their
   `part.yaml`). No requirement or interface record was changed here.
 
