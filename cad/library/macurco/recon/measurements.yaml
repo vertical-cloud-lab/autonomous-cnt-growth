@@ -1,0 +1,50 @@
+# Measured geometry of the Macurco 6-series housing (GD-6, OX-6), 2026-12-10. Millimeters.
+# Front frame: origin at the housing's center on the front face, +x right and +y up as seen from the
+# room, +z out of the wall. Uncertainties are 1 sigma. "kbd" = scaled by the keyboard's 19.05 mm key
+# pitch in the bench SfM model (independent of the detector); "H" = scaled by the published 4 1/2 in.
+cameras:
+  bench_video_50c9_BTBOJA:
+    image: [1080, 1920]
+    model: SIMPLE_RADIAL, principal point fixed at the image center
+    focal_px: {value: 1894, sd: 5, from: "pycolmap SIFT 1898.2 (36/36 frames, 10,214 pts, 0.55 px), ALIKED+LightGlue 1889.2 (36/36, 6,708 pts, 1.10 px), VGGT-1B fx 1888 +/- 29 and fy 1906 +/- 30 per frame (10 frames)"}
+    k1: {value: -0.002, sd: 0.010, from: "SIFT -0.012, ALIKED +0.008"}
+    hfov_deg_long_side: 53.7
+    vggt_vs_colmap_relative_rotation_deg: {median: 0.21, note: "one frame (t 10.23 s, 51 SfM points, camera swung away) disagrees; excluded"}
+    rear_sequence: "30/30 frames registered (1,984 pts, 1.02 px) but self-calibrated focal 2194 px; weak parallax, so the front sequence's intrinsics are the reference"
+  macurco_product_photos: "474 x 338 px, near orthographic (long lens); scaled per photo by a known feature (housing height 114.3 or flange 104.0); perspective adds about +/-1.5 mm on features 15-55 mm off the reference plane"
+scale:
+  keyboard_key_pitch: {units: 3.452, sd_units: 0.015, mm_per_unit: 5.518, sd_pct: 0.5, from: "autocorrelation of two key rows on the keyboard-plane orthophoto (first and second peaks); full-size keyboard pitch 19.05 mm"}
+  check_vs_size_line: "housing height by kbd scale 113.8 +/- 1.2 (top edge clean; bottom edge corrected 2.5 mm for the visible bottom wall) vs 114.3 published: -0.4 %"
+envelope:
+  housing_height: {value: 114.3, sd: 0.6, from: "size line 4 1/2 in. (published); kbd 113.8 +/- 1.2"}
+  housing_width_front: {value: 75.7, sd: 0.8, from: "kbd: left silhouette edge to the center line of the window, screw, grille and bottom slots (right edge smeared 1.6 mm by the visible right wall)"}
+  housing_draft_deg_per_side: {value: 1.0, sd: 0.6, from: "side photo height 303 px at the back vs 297 px at the front (1.8 deg); kbd front height vs published (<0.7 deg)"}
+  plan_corner_radius: {value: 3.5, sd: 1.0, from: "kbd orthophoto, 1 mm grid at the two clean top corners"}
+  front_edge_roundover: {value: 1.5, sd: 0.7, from: "lighter rim along the front edges in the orthophoto"}
+  housing_depth: {value: 39.5, sd: 0.5, from: "side photos (H-scaled): GD-6 39.2, OX-6 39.8, front face to the housing's back face"}
+  plate_raise: {value: 15.9, sd: 0.3, from: "side photos: flange back to housing back 16.0 and 15.7 = a 5/8 in. raised one-device 4 in. square cover (15.875)"}
+  total_depth: {value: 55.4, sd: 0.7, from: "side photos 55.4 and 55.6; bench SfM 57.2 +/- 2 (bench plane tilted 2.4 deg); flange-plane sweep 51-55", published: "2 1/8 in. = 53.975 (55.4 rounds to 2 1/8 in. at the size line's 1/8 in. resolution)"}
+  flange_square: {value: 104.0, sd: 0.5, from: "side photos (H-scaled) 104.1, 104.2 tall; kbd flange-plane orthophoto right edge 51.5-51.7 from the housing center line in 3 frames (103.4 if centered)", published: "the size line's '4' (in.) is the plate, the widest part"}
+  flange_thickness: {value: 1.0, sd: 0.4, from: "estimate for a drawn 4S cover; not resolved in any image"}
+front:   # kbd-scaled orthophoto of the bench GD-6 (frame t 7.23 s), 0.1 mm/px; +/-0.5 unless noted
+  window_panel: {x: [-28.5, 28.5], y: [-3.75, 53.45], corner_r: 2.5, from: "SAM 2.1 mask 57.0 x 57.2 mm; Macurco OX-6 photo gives 57 x 56 (scaled by width)"}
+  led: {center: [-23.9, 45.0], dia: 3.5, from: "kbd (-23.6, 45.2) dia 3.9; OX-6 photo (-24.2, 44.9) dia 3.5"}
+  power_symbol: {center: [-17.75, 44.8], size: [5.3, 6.0]}
+  logo_macurco: {center: [15.75, 45.4], size: [18.1, 5.9]}
+  model_text: {center: [-0.1, 19.8], size: [13.0, 4.6], text: "GD-6 / OX-6"}
+  model_subtext: {center: [-0.25, 15.85], size: [19.5, 2.7], text: "GAS DETECTOR"}
+  display_digits: {center: [0.0, 29.5], size: [19.8, 7.1], from: "OX-6 photo, '20.9' relative to the window (red segments)"}
+  cover_screw: {center: [0.0, 3.1], head_dia: 7.7, from: "Hough circle r 3.83; 'single screw in the middle of the front cover' (manual p. 17)"}
+  do_not_paint: {center: [0.0, -18.15], size: [34.2, 3.5], style: embossed}
+  grille_slots: {n: 5, length: 12.5, width: 2.1, pitch: 3.68, y_top: -20.45, x: 0.0, from: "slot centers -20.43, -23.93, -27.85, -31.61, -35.16; stadium ends"}
+  side_slots: {n_per_side: 5, y: [-35.7, -23.2, -10.8, 13.85, 38.9], width: 3.0, into_front: 5.6, along_side: 10.3, from: "kbd (left side unsmeared); side photos 9.8 and 10.9 along the side wall"}
+  bottom_slots: {n: 5, x: [-24.6, -12.3, 0.0, 12.3, 24.6], width: 2.7, into_front: 9.0, along_bottom: 10.0, sd: 1.5, from: "kbd: centers -25.5, -13.05, -0.85, 11.15, 23.65 (pitch 12.3)"}
+  top_slots: none
+rear:    # Macurco rear photo scaled by the 104 mm flange; +/-1.5 (perspective); front-frame coordinates (rear view mirrored)
+  flange_corner_slots: {centers: [[-44.85, 43.6], [44.85, 43.6], [-44.85, -43.6], [44.85, -43.6]], width: 4.5, open_to: "side edges", from: "photo 7.2 / 8.4 from the corner; 4S box cover screws on a diagonal"}
+  collar_opening: {size: [52.0, 95.0], from: "photo 50.2 x 91.3 at the raised face, +4 % for its depth"}
+  device_screws: {y: [41.67, -41.67], spacing: 83.34, thread: "6-32", from: "standard wiring-device spacing 3 9/32 in.; photo +42.3 / -40.5"}
+  keyhole_recess: {center: [0.0, 21.0], size: [23.4, 26.0], depth: 3.0, depth_note: estimate}
+  keyhole: {head_center: [0.0, 17.2], head_dia: 7.5, slot_width: 3.7, slot_to_y: 30.6}
+  plug_4way: {x: [2.2, 18.4], y: [-33.0, -9.5], pitch: 5.08, height_above_back: 14.0, height_note: "estimate from oblique video frames (low)"}
+  plug_5way: {x: [-19.0, -2.8], y: [-33.8, -5.4], pitch: 5.08, height_above_back: 14.0}
