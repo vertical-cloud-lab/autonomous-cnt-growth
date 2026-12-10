@@ -38,7 +38,7 @@ fidelity:
   result: 3 stated dimensions, largest difference 0.00 % (target under 2 %)
   visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
   not_faithful: rotatable-flange inner ring drawn after Lesker's technical note Figure 3, proportions agent-proposed
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+render: render.png, made by design/growth/cad/render_library.py
 vendor_cad:
   terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
     lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/FN-0275/ and list it under vendor_cad.files (file, sha256, to_part_frame);

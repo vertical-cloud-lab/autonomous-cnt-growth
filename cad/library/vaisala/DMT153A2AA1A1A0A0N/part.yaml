@@ -61,7 +61,7 @@ fidelity:
       model (datums 0 and -40.7)
   visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
   not_faithful: thread drawn as a plain cylinder at the major diameter; connector detail simplified
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+render: render.png, made by design/growth/cad/render_library.py
 vendor_cad:
   terms: 'Vaisala''s DMT153 3D models (DOC260920-A) download without a sign-in, but the enclosed ''Disclaimer for 3D models and drawings'' (DOC227726-B)
     forbids publishing or redistributing them: cache only'

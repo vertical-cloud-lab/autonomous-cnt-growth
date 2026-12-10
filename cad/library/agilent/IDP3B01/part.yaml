@@ -10,8 +10,10 @@ frame: origin on the base plane (bottom of the feet), on the long centerline, at
   inlet on the -x side
 cad_source:
   vendor_step: Agilent's '3D model' page (https://www.agilent.com/en/promotions/download-idp-3-dry-scroll-pump-3d-model) offers 'IDP-3 3D Drawing.zip'
-    without a sign-in; the site-wide terms of use forbid public redistribution, so it is never committed. agilent.com returns 403 to the runner,
-    so the file, its format and its hash are not recorded yet
+    without a sign-in; the site-wide terms of use forbid public redistribution, so it is never committed. agilent.com refuses the zip (https://www.agilent.com/cs/library/downloads/IDP-3%203D%20Drawing.zip)
+    to the runner and, on 2026-12-10, also to a real Chrome on BYU's network through the lab tunnel (the page loads, the file returns 403), so
+    its format and hash are not recorded. A person can download it from the page in a normal browser, save the model in cad/vendor-cache/agilent/IDP3B01/
+    and list it here (file, sha256, to_part_frame); build('auto') then uses it
   drawing: Agilent interface drawing S5215 rev 2 (IDP-3 manual 699904350, Figure 1; same numbers in data sheet 5991-7601EN)
   own_model: build.py reconstruction(), from the drawing and spec table; every number below
 dimensions:
@@ -49,11 +51,13 @@ fidelity:
   - {name: mounting slots across, stated_mm: 127.0, model_mm: 127.0, diff_pct: 0.0, mating: true}
   result: 7 stated dimensions, largest difference 0.00 % (target under 2 %)
   visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
-  not_faithful: housing curves are simplified; Agilent's 3D model was not fetched (agilent.com blocks the runner) so the reconstruction is not
-    yet checked against it
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+  not_faithful: housing curves, fins and the fan grille are simplified; Agilent's 3D model could not be fetched (403 from the runner and from
+    the lab tunnel), so the reconstruction is checked only against drawing S5215
+render: render.png, made by design/growth/cad/render_library.py
 vendor_cad:
   terms: Agilent's '3D model' page (https://www.agilent.com/en/promotions/download-idp-3-dry-scroll-pump-3d-model) offers 'IDP-3 3D Drawing.zip'
-    without a sign-in; the site-wide terms of use forbid public redistribution, so it is never committed. agilent.com returns 403 to the runner,
-    so the file, its format and its hash are not recorded yet
+    without a sign-in; the site-wide terms of use forbid public redistribution, so it is never committed. agilent.com refuses the zip (https://www.agilent.com/cs/library/downloads/IDP-3%203D%20Drawing.zip)
+    to the runner and, on 2026-12-10, also to a real Chrome on BYU's network through the lab tunnel (the page loads, the file returns 403), so
+    its format and hash are not recorded. A person can download it from the page in a normal browser, save the model in cad/vendor-cache/agilent/IDP3B01/
+    and list it here (file, sha256, to_part_frame); build('auto') then uses it
   files: []

@@ -20,6 +20,9 @@ VENDOR, PN = "kurt-j-lesker", "CV0150SVQF"
 
 L = 80.0             # flange face to flange face, 3.15 in. (drawing, stated)
 BODY_D = 66.0        # body OD, 2.60 in. (drawing, stated)
+# Body sections along the axis, read off the drawing to scale (80 mm = 525 px, 0.152 mm per pixel): a 66 mm section
+# (with the nut ring) from 9.9 to 30.5 mm below the inlet face, then 62.3 mm to 69.3 mm; short necks to the flanges.
+BODY = [(-9.9, -30.5, BODY_D), (-30.5, -69.3, 62.3)]
 NECK_OD = 41.0       # port tubes: the drawing reads 41.3 +- 0.4; drawn at 41.0 so the shared QF40-150-C clamp lip (41.2) clears it
 FLOW = "inlet_face -> outlet_face"
 DATUMS = dict(inlet_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0], note="KF40, flow enters here"),
@@ -31,8 +34,9 @@ def reconstruction() -> cq.Workplane:
     kd = V.kf_flange_depth("KF40", NECK_OD)
     a = V.kf_flange("KF40", NECK_OD, bore)
     b = V.flip(V.kf_flange("KF40", NECK_OD, bore), -L)
-    body = V.tube(BODY_D, bore, -kd - 8.0, -L + kd + 8.0)
-    necks = V.tube(NECK_OD, bore, -kd + 0.01, -kd - 8.0).union(V.tube(NECK_OD, bore, -L + kd + 8.0, -L + kd - 0.01))
+    body = V.tube(BODY[0][2], bore, BODY[0][0], BODY[0][1] - 0.01).union(V.tube(BODY[1][2], bore, BODY[1][0], BODY[1][1]))
+    necks = (V.tube(NECK_OD, bore, -kd + 0.01, BODY[0][0] - 0.01)
+             .union(V.tube(NECK_OD, bore, BODY[1][1] + 0.01, -L + kd - 0.01)))
     return a.union(b).union(body).union(necks)
 
 
