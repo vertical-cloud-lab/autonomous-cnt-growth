@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-10T17:40:02Z",
-  "git_commit": "db02c27449885b2d0669857fdf507c3d191cd1c4",
+  "generated_utc": "2026-12-10T17:47:14Z",
+  "git_commit": "950915f328f054f3a31c02a16f90abe1a1eec7a8",
   "git_dirty": false,
   "sources": [
     "cad/library/netzsch/TMA512-Hyperion-Supreme/build.py",
@@ -8,7 +8,7 @@
     "cad/library/netzsch/TMA512-Hyperion-Supreme/render.py",
     "cad/library/netzsch/TMA512-Hyperion-Supreme/fit"
   ],
-  "command": "python cad/library/netzsch/TMA512-Hyperion-Supreme/build.py --step cad/library/netzsch/TMA512-Hyperion-Supreme/out && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/netzsch/TMA512-Hyperion-Supreme/render.py --clip /tmp/tma512_clip.mp4  # turntable.gif and the YouTube clip YFbTELANdCY at 3de760e, the rest at fed34e8",
+  "command": "python cad/library/netzsch/TMA512-Hyperion-Supreme/build.py --step cad/library/netzsch/TMA512-Hyperion-Supreme/out && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/netzsch/TMA512-Hyperion-Supreme/render.py --clip /tmp/tma512_clip.mp4  # turntable.gif and the YouTube clip YFbTELANdCY at 3de760e, the rest at 1715cbb",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -34,37 +34,37 @@
     {
       "path": "TMA512_select_closed_h2_recon_revA.step",
       "bytes": 1442610,
-      "sha256": "75151758cc9dbfacae79730e7a4718baac51ac9abbf4b775322e17c75a406004"
+      "sha256": "92ad88db590f5337884c7cc0b78b3ac20d5c2a4343a431859903336f6ca1d3e7"
     },
     {
       "path": "TMA512_supreme_closed_h2_recon_revA.step",
       "bytes": 1609960,
-      "sha256": "fd6de5028f9486c9b7d536ae7fede34e8fe858be61981c855963e57d557cd5e7"
+      "sha256": "c05e5fb6c72b1df7be1b74dd49bc502238ea48f58ab8dbe6fc43340cbe4271d4"
     },
     {
       "path": "TMA512_supreme_closed_recon_revA.step",
       "bytes": 1302927,
-      "sha256": "e0697200f6dffa11de84ad9276202ff036ca8c23778e0d773481dd1451ac847e"
+      "sha256": "2e81d39670e371b57e7399ef9a91e93c85023dfaecb2ccf314e891d517c7e7ff"
     },
     {
       "path": "TMA512_supreme_raised_recon_revA.step",
       "bytes": 1307990,
-      "sha256": "68b0ffb8a118a3f3e387b7a8f7162eeb45904d3e570d101f7fdd4ebbe0f9480d"
+      "sha256": "aeab0150a5c988257ed2eae310205388887f3d9b71007579f99cd746c1330dc2"
     },
     {
       "path": "TMA512_supreme_swapped_recon_revA.step",
       "bytes": 1318737,
-      "sha256": "7b41d82880cfd1a5a566e7a55947758fbf159546bbda83db67bb2b10642d1188"
+      "sha256": "bdeeb7814d80c338a1b38d96b76bcc1211081d70ebd61ba936a84c5afb58e606"
     },
     {
       "path": "TMA512_video_raised_swapped_recon_revA.step",
       "bytes": 1323579,
-      "sha256": "6324fa3e0c30acb6ca53e1d4e9900c491e0f04f274fa83cd7df7490d1f43b6a2"
+      "sha256": "909064b2eea268f6c13fd27db14de5aaa89b0657d37cfa53239388fad92a5d33"
     },
     {
       "path": "states.png",
-      "bytes": 351513,
-      "sha256": "f9a9fda11af2ddb6a8fd28013183b04006adcea610b393e95dadfac5dfbe67b9"
+      "bytes": 351245,
+      "sha256": "57bc27566bdd6f2955b90b492b5e44731f033a6b2a33e93edfd53534d18da821"
     },
     {
       "path": "turntable.gif",
@@ -73,8 +73,8 @@
     },
     {
       "path": "views.png",
-      "bytes": 223877,
-      "sha256": "ad25e75a57c2f8aaabe537d6d559aca369cb2ce67a306affee8fc1e00f8ff2a4"
+      "bytes": 223688,
+      "sha256": "5c1aed6a9324b28ed3b90f7a28425f7a63bfc53160ecb078a257b404430bc0b1"
     }
   ]
 }
