@@ -34,7 +34,9 @@ WIDTH = 16.891
 BOLT_X = 9.073                              # bolt axis from the heel's outer face
 NOSE_DROP = 10.541 + 3.048                  # heel underside to nose underside, 13.589
 NOTCH_STEP = 12.573 - 10.541                # nose underside to the notch roof, 2.032 (= the K groove depth)
-K_GROOVE = dict(r_in=40.005, r_out=44.983, depth=2.032)     # ISO63-K back-face groove (reconstruction 11)
+K_GROOVE = dict(r_in=40.005, r_out=44.983, depth=2.032, corner=0.38)   # ISO63-K back-face groove and its corner
+                                                            # chamfers (F0450XQF63, reconstruction 11)
+F_BC = 110.0                                # ISO63-F bolt circle (ISO 1609; the M8 tapped holes)
 BOLT = dict(d=7.96, tip_y=-13.208, tip_chamfer=0.68, head_af=12.548, head_h=5.715, head_y=21.717,
             washer_od=16.22, washer_id=8.4, washer_t=1.016)
 SCREW_L = BOLT["head_y"] - BOLT["tip_y"]    # 34.925 under the head (Lesker's bolt; its bolted kit HBKM8X30-4 is 30)
@@ -49,9 +51,28 @@ def groove_z(gap: float, k_t: float) -> float:
     return gap + k_t - K_GROOVE["depth"]
 
 
+def seat(f_bc: float = F_BC) -> tuple:
+    """(radial shift of the claw, height of the nose above the groove floor). The nose is straight and 16.891
+    wide but the groove is curved, so the nose spans r 40.20 (tip, centerline) to 45.06 (outer corners at the side
+    faces) against a groove 40.005 to 44.983 whose floor corners are chamfered 0.38: it cannot sit on the floor.
+    The claw shifts inward within its bolt-hole play (8.4 hole, 7.96 bolt) until it rests on both chamfers."""
+    import math
+    gi, go, c = K_GROOVE["r_in"], K_GROOVE["r_out"], K_GROOVE["corner"]
+    rb, hw = f_bc / 2, WIDTH / 2
+    h_in = lambda s: (gi + c) - (rb - (23.876 - BOLT_X) + s)                                # noqa: E731
+    h_out = lambda s: math.hypot(rb - (19.812 - BOLT_X) + s, hw) - (go - c)                 # noqa: E731
+    lo, hi = -(HOLE_D - BOLT["d"]) / 2, (HOLE_D - BOLT["d"]) / 2
+    for _ in range(60):                       # h_in falls and h_out rises with s: balance them
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if h_in(mid) > h_out(mid) else (lo, mid)
+    s = (lo + hi) / 2
+    return s, max(h_in(s), h_out(s), 0.0)
+
+
 def lift(gap: float = 8.0, k_t: float = 11.938) -> float:
-    """How far the heel stands off the F face when the nose seats (0.23 for the 3.914 ISO63 web)."""
-    return groove_z(gap, k_t) - NOSE_DROP
+    """How far the heel stands off the F face when the nose rests in the groove (0.56 for the 3.914 ISO63 web;
+    Lesker's assembly draws 0.23, the nose on the groove floor through the corner chamfers)."""
+    return groove_z(gap, k_t) + seat()[1] - NOSE_DROP
 
 
 def engagement(gap: float = 8.0, k_t: float = 11.938) -> float:
@@ -62,11 +83,12 @@ def engagement(gap: float = 8.0, k_t: float = 11.938) -> float:
 def fit(gap: float = 8.0, k_t: float = 11.938, reach: float = 7.5, f_bc: float = 110.0) -> dict:
     """Clearances of the seated claw: notch wall to the K rim, nose to the groove walls (radii)."""
     r_bolt = f_bc / 2
-    return dict(lift=lift(gap, k_t), engagement=engagement(gap, k_t),
-                rim_clear=reach - (16.256 - BOLT_X),
-                nose_r=(r_bolt - (23.876 - BOLT_X), r_bolt - (19.812 - BOLT_X)),
-                nose_clear_in=(r_bolt - (23.876 - BOLT_X)) - K_GROOVE["r_in"],
-                nose_clear_out=K_GROOVE["r_out"] - (r_bolt - (19.812 - BOLT_X)))
+    import math
+    sh, h = seat(f_bc)
+    r_tip, r_out = r_bolt - (23.876 - BOLT_X) + sh, math.hypot(r_bolt - (19.812 - BOLT_X) + sh, WIDTH / 2)
+    return dict(lift=lift(gap, k_t), engagement=engagement(gap, k_t), radial_shift=sh, nose_above_floor=h,
+                rim_clear=reach - (16.256 - BOLT_X) + sh, nose_r=(r_tip, r_out),
+                nose_clear_in=r_tip - K_GROOVE["r_in"], nose_clear_out=K_GROOVE["r_out"] - r_out)
 
 
 def _lesker_parts() -> dict:
@@ -101,9 +123,11 @@ def _lesker_parts() -> dict:
 def own_parts(gap: float = 8.0, k_t: float = 11.938, reach: float = 7.5) -> dict:
     """Claw, washer and bolt in the joint frame, the nose seated on the K groove floor for faces `gap` apart."""
     dz = 3.048 + lift(gap, k_t)
+    sh = seat()[0]
     out = {}
     for k, w in _lesker_parts().items():
-        w = w.rotate((0, 0, 0), (1, 0, 0), 90).rotate((0, 0, 0), (0, 0, 1), 180).translate((BOLT_X, 0, dz))
+        dx = BOLT_X + (sh if k == "claw" else 0.0)            # the claw sits off the bolt axis within its hole
+        w = w.rotate((0, 0, 0), (1, 0, 0), 90).rotate((0, 0, 0), (0, 0, 1), 180).translate((dx, 0, dz))
         if k == "bolt":       # below the F face the thread is drawn at the tap drill so it fits the drilled face
             below = cq.Workplane("XY").box(40, 40, 40).translate((0, 0, -20))
             w = w.cut(below).union(w.intersect(below).intersect(
