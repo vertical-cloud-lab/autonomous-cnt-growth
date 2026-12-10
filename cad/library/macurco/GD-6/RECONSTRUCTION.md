@@ -154,8 +154,10 @@ wall looks about twice as deep, relative to the front, as in every other photo a
   ignores `fidelity_note`, which `cad/library/check_fidelity.py` honors. Either honor the note there or accept the
   row, then regenerate `design/safety/out/cad/library_fidelity.md` (its GD-6 and OX-6 rows go from 103.1 to
   104.0 wide).
-- The box (4S, 2 1/8 in. deep, conduit knockouts) is contractor-supplied and not in the BOM; add it next to SF13
-  and SF16 if the build buys it.
+- The box (4S, 2 1/8 in. deep, conduit knockouts) is contractor-supplied and not in the BOM; if the build buys
+  them, add four next to SF13 and SF16 (three GD-6, one OX-6). The detector's plate is the box cover, so no
+  separate cover is needed.
+- Decision log: the plate is drawn at its measured 104.0 mm, not the size line's nominal 4 in. (+2.36 %).
 - Keep the grille, the 10 side slots and the 5 bottom slots unobstructed, and leave about 40 mm in front of the
   cover for service (buttons and calibration are under the cover).
 - `design/integrated/fidelity/geometry_sources.py` lists macurco as "D r7 manual size line; photos for the front";
