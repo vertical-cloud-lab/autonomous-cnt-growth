@@ -15,7 +15,9 @@ drawn filter cell in the lens's M46 thread holding #65-205 and #19-346 behind a 
 Edmund #63-442 clamp on a Thorlabs SS25S050 / TR6 / PH6 / BA2 post stack. The backlight (#73-830)
 sits on a drawn bracket in its M6 nut channel, on the same post stack. Cold-wall side ports are
 2.75 in. CF: port flange, VZCUA38 gasket, drawn purge spacer (tapped both faces), gasket, Lesker
-VPZL-275Q, with Lesker HBS25028138 bolts.
+VPZL-275Q. The viewport bolts into the spacer with Lesker HBS25028138 bolts; the port side uses Lesker
+HCUU2528-175S4 studs screwed into the spacer with nuts behind the port flange, because a 1-3/8 in. bolt
+cannot be fed in from the 24 mm gap between that flange and the chamber wall.
 
     python model.py --out out                      build both, export STEP/STL, run the checks (exit 1 on a failure)
     xvfb-run -a -s "-screen 0 1920x1080x24" python model.py --out out --render   also renders stills
@@ -66,7 +68,8 @@ def _load(name: str):
 FC, BB, PS = _load("filter_cell"), _load("backlight_bracket"), _load("purge_spacer")
 LENS, CAM, CLAMP = (LIB.load_module(r) for r in ("edmund-optics/62-932", "edmund-optics/14-871", "edmund-optics/63-442"))
 TR6, PH6, BA2 = (LIB.load_module(r) for r in ("thorlabs/TR6", "thorlabs/PH6", "thorlabs/BA2"))
-VP, GASKET, CFB = (LIB.load_module(r) for r in ("kurt-j-lesker/VPZL-275Q", "kurt-j-lesker/VZCUA38", "kurt-j-lesker/HBS25028138"))
+VP, GASKET, CFB, STUD = (LIB.load_module(r) for r in ("kurt-j-lesker/VPZL-275Q", "kurt-j-lesker/VZCUA38", "kurt-j-lesker/HBS25028138",
+                                                       "kurt-j-lesker/HCUU2528-175S4"))
 BLT = LIB.load_module("edmund-optics/73-830")
 
 
@@ -166,6 +169,7 @@ ENGAGED = [
     ("filter_cell", "telecentric_lens", 40.0),     # M46 x 0.75 drawn at the major diameter in both parts
     ("camera", "telecentric_lens", 40.0),          # C-Mount 1-32 drawn at the major diameter in both parts
     ("lens_clamp", "telecentric_lens", 40.0),      # 33.5 clamp bore on the 33.5 barrel (clamped)
+    ("cf_stud_", "cf_nut_", 5.0),                  # 1/4-28 nut on its stud (both drawn at the major diameter)
 ]
 
 
@@ -207,22 +211,22 @@ def part(shape, bom: str, color: str, material=None, opacity: float = 1.0, group
     return dict(shape=shape, material=material, color=color, opacity=opacity, bom=bom, group=group)
 
 
-def post_stack(parts: dict, tag: str, x: float, z_deck: float, z_top: float, inverted: bool, bom: str) -> dict:
+def post_stack(parts: dict, tag: str, x: float, z_deck: float, z_top: float, inverted: bool) -> dict:
     """BA2 on the deck, PH6 on the BA2, TR6 in the PH6 reaching z_top (tap end up if inverted, else stud end up)."""
     ph_z0 = z_deck + BA2.T
-    parts[f"base_{tag}"] = part(put(lib("thorlabs/BA2"), (x, 0, z_deck), X, Z), bom, "#3a3d42", "aluminum (Thorlabs)")
-    parts[f"post_holder_{tag}"] = part(put(lib("thorlabs/PH6"), (x, 0, ph_z0), NY, Z), bom, "#3a3d42", "aluminum (Thorlabs)")
+    parts[f"base_{tag}"] = part(put(lib("thorlabs/BA2"), (x, 0, z_deck), X, Z), "C17", "#3a3d42", "aluminum (Thorlabs)")
+    parts[f"post_holder_{tag}"] = part(put(lib("thorlabs/PH6"), (x, 0, ph_z0), NY, Z), "C16", "#3a3d42", "aluminum (Thorlabs)")
     if inverted:   # 1/4-20 tap end up at z_top, joined to the mount above by an SS25S050 setscrew
         post = put(lib("thorlabs/TR6"), (x, 0, z_top), X, NZ)
         z_post_bottom = z_top - TR6.LEN
     else:          # 8-32 stud end up, threaded into the mount above
         post = put(lib("thorlabs/TR6"), (x, 0, z_top - TR6.LEN), X, Z)
         z_post_bottom = z_top - TR6.LEN
-    parts[f"post_{tag}"] = part(post, bom, "#c9ccd1", "stainless 303 (Thorlabs)")
+    parts[f"post_{tag}"] = part(post, "C8", "#c9ccd1", "stainless 303 (Thorlabs)")
     # BA2 to PH6: SH25S050 up through the center counterbore (head on its floor, 6.4 above the bottom)
-    parts[f"base_screw_{tag}"] = part(put(lib("thorlabs/SH25S050"), (x, 0, z_deck + 6.4), X, Z), bom, "#8f949a", "stainless")
+    parts[f"base_screw_{tag}"] = part(put(lib("thorlabs/SH25S050"), (x, 0, z_deck + 6.4), X, Z), "C19", "#8f949a", "stainless")
     for i, dx in enumerate((-25.4, 25.4)):   # BA2 to the deck: SH25S075 down through the slots
-        parts[f"deck_screw_{tag}_{i+1}"] = part(put(lib("thorlabs/SH25S075"), (x + dx, 0, z_deck + BA2.T), X, NZ), bom, "#8f949a", "stainless")
+        parts[f"deck_screw_{tag}_{i+1}"] = part(put(lib("thorlabs/SH25S075"), (x + dx, 0, z_deck + BA2.T), X, NZ), "C25", "#8f949a", "stainless")
     return dict(ph_top=ph_z0 + PH6.H, bore_bottom=ph_z0 + PH6.H - PH6.BORE_DEPTH, post_bottom=z_post_bottom,
                 stud_low=z_post_bottom - (TR6.STUD if inverted else 0.0))
 
@@ -241,26 +245,29 @@ def optics(p: Params, parts: dict, zax: float, vp_face: float, shift: float, pos
     parts["filter_cell"] = part(on_axis(FC.drawing(p.filt_ca), x_front), "C7", "#2b2b2b", "aluminum 6061, black anodized")
     parts["bandpass_filter"] = part(on_axis(lib("edmund-optics/65-205"), x_front + FC.Z_BP), "C6", "#6f8fd8", opacity=0.55)
     parts["kg3_filter"] = part(on_axis(lib("edmund-optics/19-346"), x_front + FC.Z_KG3), "C5", "#5fb3a1", opacity=0.55)
-    parts["retaining_ring"] = part(on_axis(lib("thorlabs/SM2RR"), x_front + FC.Z_RR), "C7", "#2b2b2b", "aluminum (Thorlabs)")
+    parts["retaining_ring"] = part(on_axis(lib("thorlabs/SM2RR"), x_front + FC.Z_RR), "C15", "#2b2b2b", "aluminum (Thorlabs)")
     x_clamp = x_cm + p.clamp_at
-    parts["lens_clamp"] = part(on_axis(lib("edmund-optics/63-442"), x_clamp), "C9", "#2f3236", "aluminum (Edmund)")
+    clamp = on_axis(lib("edmund-optics/63-442"), x_clamp)
+    upper = box(x_clamp - 60, x_clamp + 60, -60, 60, zax, zax + 60)       # the 63-442's rings split at the bore axis
+    parts["lens_clamp"] = part(clamp.cut(upper), "C9", "#2f3236", "aluminum (Edmund)")
+    parts["lens_clamp_caps"] = part(clamp.intersect(upper), "C9", "#2f3236", "aluminum (Edmund)")
     meta.update(x_lens_front=x_front, x_cmount=x_cm)
     xb = vp_face + p.bl_gap
     # backlight: emission toward -X, part +Y up (its nut channel on the bottom face)
     parts["backlight"] = part(put(lib("edmund-optics/73-830"), (xb, 0.0, zax), NY, NX), "C3", "#3d6fe0")
     z_bl_bottom = zax - BLT.W / 2
     x_ch = xb - BLT.DATUMS["channel_bottom"]["origin"][2]            # channel centerline (9.55 behind the face)
-    parts["backlight_bracket"] = part(put(BB.drawing(), (x_ch, 0.0, z_bl_bottom), X, Z), "C9", "#9aa3ad", "aluminum 6061")
+    parts["backlight_bracket"] = part(put(BB.drawing(), (x_ch, 0.0, z_bl_bottom), X, Z), "C24", "#9aa3ad", "aluminum 6061")
     for i, y in enumerate((-BB.SCREW_Y, BB.SCREW_Y)):
-        parts[f"bracket_screw_{i+1}"] = part(put(lib("thorlabs/SH6MS10"), (x_ch, y, z_bl_bottom - 2.0), X, Z), "C9", "#8f949a", "stainless")
-        parts[f"bracket_nut_{i+1}"] = part(put(lib("mcmaster-carr/91828A251"), (x_ch, y, z_bl_bottom + BLT.CH_LIP), Y, Z), "C9", "#8f949a", "stainless 18-8")
+        parts[f"bracket_screw_{i+1}"] = part(put(lib("thorlabs/SH6MS10"), (x_ch, y, z_bl_bottom - 2.0), X, Z), "C26", "#8f949a", "stainless")
+        parts[f"bracket_nut_{i+1}"] = part(put(lib("mcmaster-carr/91828A251"), (x_ch, y, z_bl_bottom + BLT.CH_LIP), Y, Z), "C27", "#8f949a", "stainless 18-8")
     if not posts:
         return
     z_deck = zax - p.axis_h
     z_clamp_base = zax + CLAMP.Y_BASE
-    parts["clamp_setscrew"] = part(put(lib("thorlabs/SS25S050"), (x_clamp, 0.0, z_clamp_base + CLAMP.BASE_T), X, NZ), "C8", "#8f949a", "stainless")
-    cam = post_stack(parts, "cam", x_clamp, z_deck, z_clamp_base, inverted=True, bom="C8")
-    bl = post_stack(parts, "bl", x_ch, z_deck, z_bl_bottom - BB.T, inverted=False, bom="C8")
+    parts["clamp_setscrew"] = part(put(lib("thorlabs/SS25S050"), (x_clamp, 0.0, z_clamp_base + CLAMP.BASE_T), X, NZ), "C18", "#8f949a", "stainless")
+    cam = post_stack(parts, "cam", x_clamp, z_deck, z_clamp_base, inverted=True)
+    bl = post_stack(parts, "bl", x_ch, z_deck, z_bl_bottom - BB.T, inverted=False)
     meta.update(z_deck=z_deck, posts={"cam": cam, "bl": bl}, z_clamp_base=z_clamp_base)
 
 
@@ -300,18 +307,25 @@ def cf_side_port(p: Params, parts: dict, name: str, s: int, zax: float, bom_vp: 
     parts[f"window_{name}"] = part(put(VP.window(), at(x_vp), clock(ax, 0), ax), bom_vp, "#cfe8f3", "fused silica", 0.3)
     r = VP.BC / 2
     heads = []
-    for k in range(VP.N_BOLT):   # port side: heads on the port flange's back face, into the spacer's taps
+    stud_in = PS.VARIANTS["275"]["depth"] - 1.0          # studs run into the spacer's port-face taps, 1 mm short of the bottom
+    for k in range(VP.N_BOLT):   # port side: studs in the spacer's taps, nuts on the port flange's back face
         u = clock(ax, 30 + 60 * k)
-        o = (x_pf - s * 12.7, u[1] * r, zax + u[2] * r)
-        parts[f"cf_bolt_{name}_port_{k+1}"] = part(put(CFB.bolt(), o, clock(ax, 0), ax), "C10", "#8f949a", "stainless")
-        heads.append(f"cf_bolt_{name}_port_{k+1}")
+        yz = (u[1] * r, zax + u[2] * r)
+        tip_in = s * (p.port_face + g + stud_in)
+        parts[f"cf_stud_{name}_port_{k+1}"] = part(put(lib("kurt-j-lesker/HCUU2528-175S4"), (tip_in, *yz), clock(ax, 0), (-ax[0], 0.0, 0.0)),
+                                                   "C31", "#8f949a", "stainless")
+        parts[f"cf_nut_{name}_port_{k+1}"] = part(put(CFB.nut(0.0), (x_pf - s * 12.7, *yz), clock(ax, 0), (-ax[0], 0.0, 0.0)),
+                                                  "C28", "#8f949a", "stainless")
+        heads.append(f"cf_nut_{name}_port_{k+1}")
     for k in range(VP.N_BOLT):   # viewport side: heads on the viewport's air face, into the spacer's other taps
         u = clock(ax, 60 * k)
         o = (s * vp_face, u[1] * r, zax + u[2] * r)
-        parts[f"cf_bolt_{name}_vp_{k+1}"] = part(put(CFB.bolt(), o, clock(ax, 0), (-ax[0], 0.0, 0.0)), "C10", "#8f949a", "stainless")
-    engage_port = CFB.LEN - 12.7 - g
+        parts[f"cf_bolt_{name}_vp_{k+1}"] = part(put(CFB.bolt(), o, clock(ax, 0), (-ax[0], 0.0, 0.0)), "C28", "#8f949a", "stainless")
+    engage_port = stud_in
     engage_vp = CFB.LEN - VP.T - g
-    return dict(vp_face=vp_face, heads=heads, engage=(engage_port, engage_vp), hole_depth=PS.VARIANTS["275"]["depth"])
+    stud_past_nut = STUD.LEN - stud_in - g - 12.7 - CFB.NUT_H
+    return dict(vp_face=vp_face, heads=heads, engage=(engage_port, engage_vp), hole_depth=PS.VARIANTS["275"]["depth"],
+                stud_past_nut=stud_past_nut)
 
 
 def substrates(p: Params, parts: dict, top: float, forests: bool = True) -> None:
@@ -362,8 +376,8 @@ def build_coldwall(p: Params) -> tuple[dict, dict]:
     for k in range(VP.N_BOLT):
         u = clock(Z, 30 + 60 * k)
         o = (u[0] * r, u[1] * r, z_vp0 + VP.T)
-        parts[f"cf_bolt_top_{k+1}"] = part(put(CFB.bolt(), o, X, NZ), "C10", "#8f949a", "stainless")
-        parts[f"cf_nut_top_{k+1}"] = part(put(CFB.nut(grip), o, X, NZ), "C10", "#8f949a", "stainless")
+        parts[f"cf_bolt_top_{k+1}"] = part(put(CFB.bolt(), o, X, NZ), "C28", "#8f949a", "stainless")
+        parts[f"cf_nut_top_{k+1}"] = part(put(CFB.nut(grip), o, X, NZ), "C28", "#8f949a", "stainless")
     parts["heater_stage"] = part(box(-p.stage_x / 2, p.stage_x / 2, -p.stage_y / 2, p.stage_y / 2, -p.stage_h, 0.0),
                                  "(growth-reactor task)", "#e8e2d0", "boron nitride")
     posts = cyl_z(3.0, p.ch_z0, -p.stage_h, y=-7).union(cyl_z(3.0, p.ch_z0, -p.stage_h, y=7))
@@ -398,6 +412,11 @@ def build_tube(p: Params) -> tuple[dict, dict]:
                 plate_shift=shift, cf={})
     optics(p, parts, zax, p.fur_x / 2, shift, meta=meta)
     return parts, meta
+
+
+def build(p: Params | None = None) -> dict:
+    """Cold-wall assembly parts, for the assembly-instructions replay (design/in-situ/cad/build/steps.json)."""
+    return build_coldwall(p or Params())[0]
 
 
 def vol(wp: cq.Workplane) -> float:
@@ -453,7 +472,7 @@ def check(parts: dict, meta: dict, p: Params) -> list[tuple[str, bool, str]]:
           .workplane(offset=L).rect(p.fov_y + 2 * L * p.lens_na, p.fov_z + 2 * L * p.lens_na)
           .loft().translate((0, 0, zax)).mirror("YZ"))
     vv = vv.intersect(box(x_lens_front, -p.sub_x / 2 - 0.5, -200, 200, -200, 200))
-    vig = [n for n in opaque if n not in ("telecentric_lens", "camera", "heater_stage", "quartz_boat", "stage_posts", "lens_clamp")
+    vig = [n for n in opaque if n not in ("telecentric_lens", "camera", "heater_stage", "quartz_boat", "stage_posts", "lens_clamp", "lens_clamp_caps")
            and vol(vv.intersect(parts[n]["shape"])) > 1e-3]
     res.append(("view volume through ports, windows and filter apertures (no vignetting)", not vig, "clear" if not vig else "clipped by " + ", ".join(vig)))
     # 4. field of view and depth of field
@@ -515,9 +534,11 @@ def check(parts: dict, meta: dict, p: Params) -> list[tuple[str, bool, str]]:
                 ok_e &= need <= e <= c["hole_depth"] - 0.5
                 e_msgs.append(f"{name} {side} {e:.1f}")
         prot = meta["top_nut_far"] - meta["top_bolt_tip"]
-        ok_e &= prot >= 0.9
-        res.append(("CF bolts engage the purge spacers' taps; top bolts clear their nuts", ok_e,
-                    f"engagement (mm) {', '.join(e_msgs)} (>= {need:.1f}, <= {c['hole_depth'] - 0.5:.1f}); top bolts {prot:.1f} mm past the nut (>= 0.9)"))
+        studs = min(c["stud_past_nut"] for c in meta["cf"].values())
+        ok_e &= prot >= 0.9 and studs >= 0.9
+        res.append(("CF studs and bolts engage the purge spacers' taps and clear their nuts", ok_e,
+                    f"engagement (mm) {', '.join(e_msgs)} (>= {need:.1f}, <= {c['hole_depth'] - 0.5:.1f}); port studs {studs:.1f} mm past their nuts, "
+                    f"top bolts {prot:.1f} mm past theirs (>= 0.9)"))
         room = []
         for name, c in meta["cf"].items():
             for h in c["heads"]:

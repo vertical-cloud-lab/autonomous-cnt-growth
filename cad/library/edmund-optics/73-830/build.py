@@ -21,7 +21,7 @@ import libcad as L  # noqa: E402
 
 W, T, WIN = 106.7, 19.1, 49.3
 CH_OPEN, CH_LIP, CH_IN_W, CH_IN_D = 6.6, 1.5, 10.5, 7.0   # M6 nut T-channel: opening x lip, interior width x depth
-                                                          # (agent-assumed so a 10 AF x 5 M6 nut slides in; not on the drawing)
+                                                          # (agent-assumed so a 10 AF x 5 M6 nut slides in from a channel end; not on the drawing)
 TAB_OUT, TAB_T, TAB_W, TAB_BACK, SLOT_PITCH = 23.9, 3.0, 27.2, 6.4, 19.1
 
 DATUMS = {
@@ -42,8 +42,8 @@ def drawing():
         lip = sorted((f + sgn * 1.0, f - sgn * CH_LIP))
         inner = sorted((f - sgn * (CH_LIP - 0.01), f - sgn * (CH_LIP + CH_IN_D)))
         for y0, y1, h in ((lip[0], lip[1], o), (inner[0], inner[1], w)):
-            body = body.cut(L.box(-W / 2 + 12, W / 2 - 12, y0, y1, zc - h, zc + h))
-            body = body.cut(L.box(y0, y1, -W / 2 + 12, W / 2 - 12, zc - h, zc + h))
+            body = body.cut(L.box(-W / 2 - 1, W / 2 + 1, y0, y1, zc - h, zc + h))      # channels run out at the ends
+            body = body.cut(L.box(y0, y1, -W / 2 - 1, W / 2 + 1, zc - h, zc + h))      # (agent-assumed: nuts slide in there)
     for sx in (-1, 1):                                                                  # mounting tabs on +/-X
         xa, xb = sorted((sx * W / 2, sx * (W / 2 + TAB_OUT)))
         tab = L.box(xa, xb, -TAB_W / 2, TAB_W / 2, -T + TAB_BACK - TAB_T, -T + TAB_BACK)

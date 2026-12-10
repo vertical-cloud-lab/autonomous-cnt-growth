@@ -46,8 +46,8 @@ def meshes(parts: dict, out: Path, tag: str) -> dict:
 
 LABELS = {
     "coldwall": {
-        "camera": "camera (Alvium 1800 U-319m)", "telecentric_lens": "0.5X telecentric lens", "filter_tube": "KG3 + 470/10 nm filters",
-        "viewport_cam": "side viewport (purged)", "heater_stage": "heated stage, 3 substrates", "backlight": "470 nm collimated backlight",
+        "camera": "camera (Alvium 1800 U-319m)", "telecentric_lens": "0.5X telecentric lens", "filter_cell": "filter cell: 470/10 nm + KG3", "lens_clamp": "lens clamp on a 1/2 in. post",
+        "viewport_cam": "side viewport (purged)", "heater_stage": "heated stage, 3 substrates", "backlight": "470 nm backlight",
         "viewport_top": "top viewport: TRR or Raman", "aux_blank_kf40": "reserved port: balance or probe",
     },
     "tube": {
@@ -127,7 +127,7 @@ def section(parts, ms, meta, p, out: Path, tag: str, size=(1600, 900)) -> str:
 def closeup(parts, ms, meta, p, out: Path, tag: str, size=(1400, 900)) -> str:
     pl = pv.Plotter(off_screen=True, window_size=size)
     pl.set_background("white")
-    keep = [n for n in parts if n.startswith(("substrate_", "forest_")) or n in ("heater_stage", "stage_posts", "quartz_boat", "purge_ring_cam", "window_cam")]
+    keep = [n for n in parts if n.startswith(("substrate_", "forest_")) or n in ("heater_stage", "stage_posts", "quartz_boat", "purge_spacer_cam", "window_cam")]
     for n in keep:
         d = parts[n]
         pl.add_mesh(ms[n], color=d["color"], opacity=d["opacity"], smooth_shading=True, split_sharp_edges=True)

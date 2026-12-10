@@ -1,0 +1,15 @@
+part_number: "HCUU2528-175S4"
+vendor: Kurt J. Lesker
+manufacturer: Kurt J. Lesker
+description: "Socket set screw (stud), stainless, 1/4-28 UNF x 1-3/4 in., sold singly"
+link: https://www.lesker.com/flanges/hardware-cf-studs/part/hcuu2528-175s4
+price_usd: {value: 1.00, per: each, basis: fetched, date: 2026-12-10, note: "2 weeks on Lesker's stud table"}
+used_in: ["design/in-situ C31: 6 per purge spacer, screwed into its port-face taps; nuts on the port flange's back face"]
+frame: "+Z along the stud from the socket end; tip at z = 44.45."
+vendor_cad: {terms: "No drawing on the page; sizes from the description and ASME B18.3.", files: []}
+reconstruction:
+  - {feature: "1/4-28 x 44.45", source: "Lesker page (1/4 in., 28 TPI, 1.75 in.)", confidence: "high"}
+  - {feature: "1/8 in. hex socket 3.2 deep", source: "ASME B18.3 nominal, agent-applied", confidence: "medium"}
+datums:
+  socket_end: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  tip: {origin: [0, 0, 44.45], normal: [0, 0, 1]}
