@@ -1,0 +1,67 @@
+{
+  "generated_utc": "2026-12-10T15:31:05Z",
+  "git_commit": "d2f4b7d4f87f75fdaef5368e475819018a0a3d23",
+  "git_dirty": false,
+  "sources": [
+    "cad/library/netzsch/TMA512-Hyperion-Supreme/build.py",
+    "cad/library/netzsch/TMA512-Hyperion-Supreme/geom.py",
+    "cad/library/netzsch/TMA512-Hyperion-Supreme/render.py",
+    "cad/library/netzsch/TMA512-Hyperion-Supreme/fit"
+  ],
+  "command": "python cad/library/netzsch/TMA512-Hyperion-Supreme/build.py --step cad/library/netzsch/TMA512-Hyperion-Supreme/out && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/netzsch/TMA512-Hyperion-Supreme/render.py --clip /tmp/tma512_clip.mp4",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "cadquery": "not installed",
+    "cadquery-ocp": "not installed",
+    "pyvista": "not installed",
+    "pillow": "not installed",
+    "scipy": "not installed",
+    "numpy": "not installed",
+    "opencv-python": "not installed",
+    "sam2": "not installed",
+    "torch": "not installed"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2202,
+      "sha256": "0ce573ff8f8238a89956cfcb885697f1d609b9f87efd613e461ae9e57c0b7ac6"
+    },
+    {
+      "path": "TMA512_select_closed_h2_recon_revA.step",
+      "bytes": 1091179,
+      "sha256": "54f8b84187375d149157eeae883ab85b3af019ec80283ec50298ff06b6a25897"
+    },
+    {
+      "path": "TMA512_supreme_closed_recon_revA.step",
+      "bytes": 1243066,
+      "sha256": "d7b388cbda4abc74c7f98543d0bc84d08e6d6e5701a9e9a2645ff98d51f845e2"
+    },
+    {
+      "path": "TMA512_supreme_raised_recon_revA.step",
+      "bytes": 1247985,
+      "sha256": "1bff700cfd75cbbc3b70e4cfb0c20538717e742ab4d18016e9a2d650cf525027"
+    },
+    {
+      "path": "TMA512_supreme_swapped_recon_revA.step",
+      "bytes": 1263546,
+      "sha256": "8637047316fad8db45a21e52d21bcc21a4ffd6a2eaf4fcb6cf3ac72f252bb515"
+    },
+    {
+      "path": "states.png",
+      "bytes": 185290,
+      "sha256": "da2db7853b8a9570a82bd6b30662eff173758e7784fbad9565989606d68f317d"
+    },
+    {
+      "path": "turntable.gif",
+      "bytes": 527059,
+      "sha256": "92d145ac45345e285133ea8a038895d09f8d8383983050fd8c4e8337302a775c"
+    },
+    {
+      "path": "views.png",
+      "bytes": 224257,
+      "sha256": "5d322df717b52b62a32c81bf8ab56fccf80342d61a6516437cf49f3020b97835"
+    }
+  ]
+}
