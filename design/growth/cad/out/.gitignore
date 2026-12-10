@@ -1,2 +1,3 @@
-# STL files are regenerated for renders; the STEP and report are the committed outputs
+# STL files are regenerated for renders; the gzipped STEP and the report are the committed outputs
 *.stl
+*.step

@@ -1,25 +1,30 @@
 {
-  "generated_utc": "2026-12-10T05:28:41Z",
-  "git_commit": "a60632055867bad3c421a20e1a59d5f7be118893",
+  "generated_utc": "2026-12-10T07:10:03Z",
+  "git_commit": "0090953b1e75b8195c374c20ee621b7c35649049",
   "git_dirty": false,
-  "sources": [],
-  "command": "python design/growth/cad/model.py --out design/growth/cad/out && rm design/growth/cad/out/*.stl && python design/growth/cad/groups/gas.py --cut-list design/growth/cad/out/gas_cut_list.csv --wrench design/growth/cad/out/gas_wrench_access.csv",
-  "python": "3.12.16",
+  "sources": [
+    "design/growth/cad/model.py",
+    "design/growth/cad/groups",
+    "cad/library"
+  ],
+  "command": "python design/growth/cad/model.py --out design/growth/cad/out --parts-list design/growth/cad/out/parts.txt && rm design/growth/cad/out/*.stl && gzip -9 -n -f design/growth/cad/out/growth_module.step && python design/growth/cad/groups/gas.py --cut-list design/growth/cad/out/gas_cut_list.csv --wrench design/growth/cad/out/gas_wrench_access.csv; bench_turntable_still.png: xvfb-run -a python design/growth/cad/turntable_bench.py /tmp/bench.mp4 2 && cp /tmp/bench_still.png design/growth/cad/out/bench_turntable_still.png; cell_exhaust_turntable_still.png and fidelity_frame_controls.md from fidelity tasks 1 and 3 (unchanged)",
+  "python": "3.14.4",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
-    "cadquery": "2.8.0",
-    "cadquery-ocp": "7.9.3.1.1"
+    "cadquery": "not installed",
+    "cadquery-ocp": "not installed",
+    "pyvista": "not installed"
   },
   "files": [
     {
       "path": ".gitignore",
-      "bytes": 93,
-      "sha256": "3ab51e17f6ed5f78d2aea625b68a8ac4ca7424688f47c94770ead3e5377877c6"
+      "bytes": 112,
+      "sha256": "fbf56c6359d2db29c3ff3f4e649173f24c1a2e368005e494677006b5268b2ed2"
     },
     {
       "path": "bench_turntable_still.png",
-      "bytes": 93962,
-      "sha256": "63acc467cbedece623413b01573d2b4850b19e6e59e1cb771ae2d23cd9727d8f"
+      "bytes": 182377,
+      "sha256": "f3b6022bc79beed8758a4d035062e08c15d2a35ad8489583bad205f6633f6b4f"
     },
     {
       "path": "cell_exhaust_turntable_still.png",
@@ -33,28 +38,28 @@
     },
     {
       "path": "gas_cut_list.csv",
-      "bytes": 2131,
-      "sha256": "32c812d450f1fb13fcf590eb106dd1f227961a445660124ecc47917029c535e2"
+      "bytes": 2132,
+      "sha256": "739d3a9f1b3ec7980bb7448544cc07202ad0bc9494c56877d442132a1ec70adf"
     },
     {
       "path": "gas_wrench_access.csv",
-      "bytes": 4291,
-      "sha256": "5b1063d8181855414ac391f98079d3bf8e97cf9d35f6e1e383f8264d252af218"
+      "bytes": 4191,
+      "sha256": "6f97430cec6d91af0cc410f139592003e1040d0c307ef06b71a3c41c0110c789"
     },
     {
-      "path": "growth_module.step",
-      "bytes": 68387942,
-      "sha256": "e3135cc2bd793b8a7cc3f90f0d6a118a8ea240f43796129d714ca824b5be03b2"
+      "path": "growth_module.step.gz",
+      "bytes": 10941822,
+      "sha256": "28d5aa83d33280cb28870ffee8ee1bc8b81cf3e76d21eba8f9f4fc84c5d07045"
     },
     {
       "path": "parts.txt",
-      "bytes": 1398,
-      "sha256": "f5df8f1b7542b4c5afedce64bd2c337c8d82844fc65c6f090c4bc16c06b317d8"
+      "bytes": 1722,
+      "sha256": "32d0c3fa5ecdbd13e094537df6b10423bad4e7f38bce825c50d2480458c7adf3"
     },
     {
       "path": "report.md",
-      "bytes": 9997,
-      "sha256": "2f6a6f155b9d9e4b53d3e3eb7764fdda2162dacdd1147d0031cdae85756e99ba"
+      "bytes": 11590,
+      "sha256": "42a575cec36c6784964957461ceb47aeb22cea2152a3b0d74c586d41d3472a71"
     }
   ]
 }

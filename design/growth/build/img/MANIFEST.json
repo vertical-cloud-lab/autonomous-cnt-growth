@@ -1,22 +1,23 @@
 {
-  "generated_utc": "2026-12-09T19:19:56Z",
-  "git_commit": "776a4ba8aa52275a76fff7d6acad44b352b685b8",
+  "generated_utc": "2026-12-10T07:08:24Z",
+  "git_commit": "0090953b1e75b8195c374c20ee621b7c35649049",
   "git_dirty": false,
   "sources": [
     "design/growth/cad/model.py",
+    "design/growth/cad/groups",
+    "cad/library",
     "design/growth/cad/render.py",
     "design/growth/build/steps.json",
     "design/growth/build/make_build_doc.py"
   ],
-  "command": "xvfb-run -a python design/growth/build/make_build_doc.py  # SOURCES.md is written by hand",
-  "python": "3.12.16",
+  "command": "xvfb-run -a python design/growth/build/make_build_doc.py",
+  "python": "3.14.4",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
-    "cadquery": "2.8.0",
-    "cadquery-ocp": "7.9.3.1.1",
-    "pyvista": "0.49.3",
-    "vtk": "9.6.2",
-    "pillow": "13.0.0"
+    "cadquery": "not installed",
+    "cadquery-ocp": "not installed",
+    "pyvista": "not installed",
+    "imageio": "not installed"
   },
   "files": [
     {
@@ -26,98 +27,98 @@
     },
     {
       "path": "step01.png",
-      "bytes": 74018,
-      "sha256": "fa4c802f1d624bcf17597294dc5ad0c75ba790bc35972b4c2771e9f06d1136ab"
+      "bytes": 100472,
+      "sha256": "3fe4aba190fb22e6d28da6eaa87226709fb5add6d589bad414ebf62ece9196b4"
     },
     {
       "path": "step02.png",
-      "bytes": 92778,
-      "sha256": "1b53aa5208d833be75f134967ed2834d9376618ff8dbb7701d9e75d975f61569"
+      "bytes": 78611,
+      "sha256": "e50e800b915eaaeb58c4a6fce36c7d77c7c970cae897955b5736ab6d624ec51a"
     },
     {
       "path": "step03.png",
-      "bytes": 153620,
-      "sha256": "f4fa1ea211e17439034b2a9dfcbd09f0f92c550284db458372aabe211e2a5695"
+      "bytes": 152603,
+      "sha256": "ae7dd1879e369ad719742d69b3efbc4b936ffd679006875df84769fe9c6d69c6"
     },
     {
       "path": "step04.png",
-      "bytes": 114830,
-      "sha256": "12a22823dc98f15f257fd08f852e88a704653b16a2999b670425e2b3f7f3123e"
+      "bytes": 155038,
+      "sha256": "6e2b8c6c185d2e9430da425b4cb950310a2493e5c90f5a3562aa9cba8911bb1f"
     },
     {
       "path": "step05.png",
-      "bytes": 121377,
-      "sha256": "2e9fbf0fc3a3aad6811769acf6311db9ff7c6e9ebdee06d6469b079fd06e74ce"
+      "bytes": 265718,
+      "sha256": "533cd663b66f34e3a4ad933c77d5e8d60032af9a133346b1a295ee9d281aa2b8"
     },
     {
       "path": "step06.png",
-      "bytes": 234239,
-      "sha256": "b48ad03a221ca828cee504a220c74314c6de05516342672eebd4bebfb3838966"
+      "bytes": 448262,
+      "sha256": "ae00cd82df2a1328e871a65040066cc0a6f39f6e6b647aab2040fe496103e80e"
     },
     {
       "path": "step07.png",
-      "bytes": 212398,
-      "sha256": "ef254a19b47b7f17a4349da25eeb942ab42e9204381a85036f8ec567d386e311"
+      "bytes": 304813,
+      "sha256": "21817382a60cff738178450b9ff1d2d13345205988d7efd7694d7454bd4b2fe6"
     },
     {
       "path": "step08.png",
-      "bytes": 318845,
-      "sha256": "5229ec9cf11d2c656c649e1a4d6f9a550feab7425ea49776152f0767055f50ea"
+      "bytes": 445778,
+      "sha256": "d6de03ae453d555f8734a3611bfd79db64c2d9350e25d38991c2e527bdc7ea10"
     },
     {
       "path": "step09.png",
-      "bytes": 193425,
-      "sha256": "d006f5704cf2c81f42c4f4c5dbc3ce53bb7957201fb441e45b1842881b1fdfa7"
+      "bytes": 255388,
+      "sha256": "bfd7ecf43055e46317dff54487ac327de76fec15b46e7fb6579ceca39ccbdbc9"
     },
     {
       "path": "step10.png",
-      "bytes": 296178,
-      "sha256": "eb2f257add433ece27756da8d280e7cddf0bb3e489f600ad11323b0dcd23b72e"
+      "bytes": 409415,
+      "sha256": "905b3b1d111a4559c8bf1e7e986a8cb7184f9218ef46e53b91cc0e6556cb7147"
     },
     {
       "path": "step11.png",
-      "bytes": 311516,
-      "sha256": "9713b0185f73dcf25dbabd8beaa24de11ae47918c4c630b5069a093b6bb57f7c"
+      "bytes": 417138,
+      "sha256": "2299c1b71a1b81daa1ec35edf89f9fa2bf4599736684231138fa7135a4783781"
     },
     {
       "path": "step12.png",
-      "bytes": 318773,
-      "sha256": "c652041a571ae398225012dfff02f9d9aa0ce787fd6fa94d2c06f861ac21fb56"
+      "bytes": 429783,
+      "sha256": "4ef890a950aa97dd6b2f20e7b8c3ca64a643cef7442292938237ad1ab77674d2"
     },
     {
       "path": "step13.png",
-      "bytes": 184566,
-      "sha256": "10bee8ae010c96694945266be19970d12954779513791d438bdee08f9e818f24"
+      "bytes": 276286,
+      "sha256": "90d8b7f49608b315e0ffa39f1ac93babb7d036ad84f6f5d1550381e2213c3a72"
     },
     {
       "path": "step14.png",
-      "bytes": 240662,
-      "sha256": "465b8d95fa6b7fac5bfaecf80f202017930b4611ca90f6271a4789bcbef51141"
+      "bytes": 447925,
+      "sha256": "ccef76ac7de60b53de25465865c0a1eb869866ec735d276dfa3dfcc9a6e9e9d4"
     },
     {
       "path": "step15.png",
-      "bytes": 312513,
-      "sha256": "f1468c56bc7285a399dcb2fcf3496e0bc82d6af88ca95797bc671cc4e5a8e933"
+      "bytes": 462262,
+      "sha256": "3c6fe9b01c157c429f3ce306c9b7445677827a2f4f66e2f04b381aa4eb9b5c50"
     },
     {
       "path": "step16.png",
-      "bytes": 230446,
-      "sha256": "51941894ddec8ce7f7a152f13a03304d871a699deb629c7021bc74a6cca9a848"
+      "bytes": 445831,
+      "sha256": "a280625e8c15f5873fd05a5cdbca2fea4cc752a6fe8cf76f046a7fd3fac7b8b4"
     },
     {
       "path": "step17.png",
-      "bytes": 341836,
-      "sha256": "57f195a98fa2afc3f6b21355a296a7fb87ec454c7dd6173c3697c16f9f597e64"
+      "bytes": 520638,
+      "sha256": "bedb0b8cbb1368d1a92addc3e230d995d5753194fec3ad105f1004533d9e6fb4"
     },
     {
       "path": "step18.png",
-      "bytes": 325993,
-      "sha256": "c7e84e7ade6ecb645a3f56aa262c33e4a400f355372fb53b631db5f16649691e"
+      "bytes": 534925,
+      "sha256": "5a6726ee658a6af7dec29f3a854a85c3e607ffa7bbb9852e24b69c174ddb2e28"
     },
     {
       "path": "step19.png",
-      "bytes": 325737,
-      "sha256": "3613298fc946fcf595a96c8b52881d05e55af42030e0c2a0e2be2e1ecf19e095"
+      "bytes": 534617,
+      "sha256": "ce0d8c8b2e3cff0dc0f6cb77ee43d7586e369aa84498fd06cbd6c51625df62d9"
     }
   ]
 }

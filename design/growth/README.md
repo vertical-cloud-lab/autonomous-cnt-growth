@@ -166,7 +166,7 @@ to their lead (DAL's record notes a purchase order above $3,500, to confirm with
 - Model: [`cad/model.py`](cad/model.py) (CadQuery, every dimension in `Params` with its source:
   vendor page and date, or `agent-proposed`). Run
   `python design/growth/cad/model.py --out design/growth/cad/out`; it writes the STEP
-  ([`cad/out/growth_module.step`](cad/out/growth_module.step)), STLs (not committed), the parts list and
+  ([`cad/out/growth_module.step.gz`](cad/out/growth_module.step.gz), gzipped), STLs (not committed), the parts list and
   [`cad/out/report.md`](cad/out/report.md).
 - Checks (all pass in round 2): interference over all 903 part pairs; robot load path at 41 positions;
   minimum transit clearance 3.6 mm; gate clears the bore; fork retracts with 3.3 mm; tube outlet 10 mm
