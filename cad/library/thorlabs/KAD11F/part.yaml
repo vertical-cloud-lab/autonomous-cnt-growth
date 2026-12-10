@@ -1,0 +1,25 @@
+part_number: "KAD11F"
+vendor: Thorlabs
+manufacturer: Thorlabs
+description: "SM1-threaded kinematic pitch/yaw mount for 11 mm collimators"
+link: https://www.thorlabs.com/item/KAD11F
+price_usd: {value: 81.97, basis: fetched, date: 2026-12-10, note: "Available: Lead Time"}
+used_in: ["design/in-situ C21b (option)"]
+frame: "Same as Thorlabs' STEP: +Z is the beam direction; origin on the axis at the front face of the SM1 body."
+vendor_cad:
+  terms: "Thorlabs STEP on the item page without sign-in; no redistribution grant found (2026-12-10): cached, not committed."
+  files:
+    - file: TTN021739-E0W.step
+      url: https://media.thorlabs.com/globalassets/items/k/ka/kad/kad11f/TTN021739-E0W.step
+      sha256: 80f35728a494f2b62450c5542db4ac5ed3f77e1e9a13a23d3529989ff8a461e3
+      bytes: 4252138
+      to_part_frame: {}
+  drawing: {url: "https://media.thorlabs.com/globalassets/items/k/ka/kad/kad11f/TTN021739-E0W.pdf"}
+reconstruction:
+  - {feature: "SM1 body 26.3 x 11.43", source: "Thorlabs drawing (0.45 in.) and STEP", confidence: "high"}
+  - {feature: "SM1NT ring 31.8 x 2.8 at z = -7.11", source: "Thorlabs drawing (1.25 in.) and STEP slices", confidence: "high"}
+  - {feature: "kinematic plate 23.6 x 5.7, 11.0 bore", source: "Thorlabs drawing (0.93 in., 0.23 in.) and STEP", confidence: "high"}
+  - {feature: "adjuster pins and link ring", source: "agent-drawn to the STEP's extents", confidence: "low"}
+datums:
+  sm1_thread: {origin: [0, 0, -11.43], normal: [0, 0, 1], thread: "SM1 (1.035-40) external"}
+  bore: {origin: [0, 0, -19.69], normal: [0, 0, 1], diameter: 11.0, mates: "thorlabs/CPS635R barrel"}

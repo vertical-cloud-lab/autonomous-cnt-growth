@@ -1,0 +1,17 @@
+part_number: "ORP-532-B"
+vendor: Ocean Optics
+manufacturer: Ocean Optics
+description: "Raman probe, 532 nm, with the ORP-LWD-47 non-contact long-working-distance lens barrel"
+link: https://www.oceanoptics.com/accessories/fibers-and-probes/raman-probes/
+link_note: "Ocean's Raman-probe page lists the probes and the accessory; no per-part page"
+price_usd: {basis: "quote only", date: 2026-12-10}
+used_in: ["design/in-situ C22b (option)"]
+frame: "+Z toward the sample along the probe axis; origin at the front of the 3/8 in. shaft."
+vendor_cad: {terms: "No CAD published (2026-12-10).", files: [],
+             drawing: {url: "https://www.oceanoptics.com/wp-content/uploads/2025/04/Raman_Probe_ProductSheet.pdf"}}
+reconstruction:
+  - {feature: "body 57.2 x 24.4 x 14.7", source: "Ocean product sheet (2.25 x 0.96 x 0.58 in.)", confidence: "high"}
+  - {feature: "shaft 9.5 dia x 50.8", source: "Ocean product sheet (3/8 x 2 in.)", confidence: "high"}
+  - {feature: "LWD-47 barrel 12.7 dia x 25 over the shaft", source: "agent-assumed (not published); WD 47 and NA 0.20 from the accessory sheet", confidence: "low"}
+datums:
+  focus: {origin: [0, 0, 57.0], normal: [0, 0, 1]}
