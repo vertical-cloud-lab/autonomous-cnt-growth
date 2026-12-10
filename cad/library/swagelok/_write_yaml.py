@@ -161,6 +161,8 @@ def dp_part(variant: str, lock: bool):
                     else "Pneumatic: 1/8 NPT air inlet on top of the actuator (pilot valve G76).")]
                   + (["Indicator switch: allow about 60 mm above the actuator top for the boot and the cable's bend (top of the stub at z 130.7)."] if variant == "CM-2" else []),
         "not_faithful": ("indicator switch drawn from the photo's proportions (no drawing); " if variant == "CM-2" else "")
+                        + ("open handle's top: the product photo shows a full-width rounded top where the model has the locked-state "
+                           "drawing's narrower tab (upper 11 mm uncertain, +-3 mm in width; heights are the catalog's); " if lock else "")
                         + "internal diaphragm, seat and passages not drawn (bores only); threads drawn as rings",
     }
 

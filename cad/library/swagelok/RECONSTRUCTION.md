@@ -1,42 +1,132 @@
 # Swagelok parts: ultra-high-fidelity reconstruction (run 14 of 18, 2026-12-10)
 
-Status: **in progress** (sources and drawing calibration done; CAD, fit and validation to follow). This
-file is the method record for every part in this folder; each part's `part.yaml` carries its own
-numbers.
+Status: **done** for all 13 parts (SS-400-1-2, SS-400-3, SS-400-4, SS-400-9, SS-400-61, SS-4C-1/3,
+SS-CHS8-1/3, SS-4FW-7, SS-SS4, 6LVV-DPS4-C, -O, -CM-2 and 6LVV-DPLS4). This file is the method record;
+each part's `part.yaml` carries its own sources, per-feature values with uncertainty, intrinsics and
+per-view fits (written by `_write_yaml.py` from `build.py`, `_evidence.py` and the BOM). Progress clip
+(unlisted): [bHD-Eoygjn4](https://www.youtube.com/watch?v=bHD-Eoygjn4), for the playlist "Autonomous
+CNT growth instrument: design progression"; turntable: [`out/turntable.gif`](out/turntable.gif).
 
 ## Why no vendor CAD
 
 Swagelok serves 2D and 3D CAD through a configurator and TraceParts, both behind an account. Runs
 never sign in. Everything here is rebuilt from Swagelok's public catalogs, product photos, video and
-standards. The catalogs are Swagelok's copyright: read and rendered in `/tmp` only, cited by page.
+standards. The catalogs, photos and video frames are Swagelok's copyright: read and rendered in `/tmp`
+only, cited by URL, page and timestamp, never committed.
 
-## Sources (fetched 2026-12-10 with a plain fetch; no lab-Pi route needed)
+## Sources
 
 | Source | What it gives | Confidence |
 |---|---|---|
-| [MS-01-140 rev AJ](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf), Gaugeable Tube Fittings | Tables: A, Ax, D, E, F per fitting (p. 14 union, p. 16 bulkhead union, p. 17 male connector, p. 33 union elbow, p. 40 union tee, p. 46 union cross); nut G and L (p. 57); ferrule part numbers (p. 58); installation, 1-1/4 turns (p. 70). **The cutaways are vector art** (p. 17: 742 paths, no raster), so the nut, both ferrules, camming mouth, tube stop and threads come out as exact polygons | tables: exact; art: see calibration |
-| [MS-13-151 rev P](https://www.swagelok.com/downloads/webcatalogs/en/ms-13-151.pdf), Installer's Pocket Guide | Real side-view product photos (p. 40 union, p. 44 bulkhead unions, p. 45 male connector): reference views for the silhouette check (kept in `/tmp`) | photos: real parts |
-| [MS-01-176 rev N](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-176.pdf), Check Valves | C and CH series dimensions and art | exact |
-| [MS-01-92 rev N](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-92.pdf), Filters | FW series dimensions and art | exact |
-| [MS-01-165 rev P](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-165.pdf), DP Series Diaphragm Valves | DP dimensions, actuator, handle, switch option | exact |
-| [MS-01-142 rev P](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-142.pdf), Metering Valves | S series dimensions | exact |
-| [MS-01-107 rev W](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-107.pdf), [MS-01-179 rev M](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-179.pdf) | Straight length before a bend; bender radius | exact |
-| ASME B1.1 (7/16-20 UNF), ASME B1.20.1 (1/8-27 NPT) | Thread forms | standard |
+| [MS-01-140 rev AJ](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf), Gaugeable Tube Fittings | Tables: A, Ax, D, E, F (p. 14 union, p. 16 bulkhead union, p. 17 male connector, p. 33 elbow, p. 40 tee, p. 46 cross); nut G and L; 1-1/4 turns (p. 70). **The cutaways are vector art**, so the nut, both ferrules, camming mouth, tube stop, threads and the tee, elbow and bulkhead bodies come out as exact polygons | tables exact; art calibrated, below |
+| [MS-13-151 rev P](https://www.swagelok.com/downloads/webcatalogs/en/ms-13-151.pdf), Installer's Pocket Guide | Product photos (p. 44 bulkhead union in a panel: a silhouette check) | real part |
+| [MS-01-176 rev N](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-176.pdf), Check Valves | C (p. 11) and CH (p. 12) tables and side views | exact; views +-0.3 to 0.4 mm |
+| [MS-01-92 rev N](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-92.pdf), Filters | FW table and side view (p. 6) | exact; view +-0.3 mm |
+| [MS-01-165 rev P](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-165.pdf), DP valves | H, actuator, handle, mounting (p. 5 table and two side views); options -C, -O, -CM-2, L (p. 8) | exact; views +-0.5 mm |
+| [MS-01-142 rev P](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-142.pdf), Metering Valves | S series A, B, E, G, N (p. 5); the drawing is the angle pattern | exact |
+| [MS-01-107 rev W](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-107.pdf) | Straight length before a bend | exact |
+| Swagelok product images, `swagelok.com/assets/images/product_images/large/<name>.jpg?impolicy=product` (1024 x 1024) | 6LVV-DPS4-C, SS-SS4, SS-4C-1, SS-4FW-15 (same exteriors as the parts), 6LVV-DPLFR4-P (the lockout handle, VCR ends) | silhouette checks |
+| YouTube, Swagelok channels, fetched through the lab Pi (exit network BYU) | [0bjBZNxof6w](https://www.youtube.com/watch?v=0bjBZNxof6w) FEA section, finger-tight at 0:12.5, made up at 0:20.0; [jB_Nyje_HNE](https://www.youtube.com/watch?v=jB_Nyje_HNE) male-connector cutaway render at 2:07.1, "1-1/4 turns" at 2:31.7; [_7IOLogypSM](https://www.youtube.com/watch?v=_7IOLogypSM) nut and ferrules laid out at 0:31.2 and 0:36.2; [c5z9CBRar-Y](https://www.youtube.com/watch?v=c5z9CBRar-Y) gap gauge at 0:38.8 | qualitative: no video states a 1/4 in. fitting, so none sets a dimension |
+| US3103373A, US7066496B2 (two-ferrule patents) | Camming-mouth and ferrule angles | angles only |
+| ASME B1.1 (7/16-20 UNF, 3/4-20 UNEF), ASME B1.20.1 (1/8-27 NPT) | Thread diameters and NPT lengths | standard |
 
-## Drawing calibration (the catalog art as an orthographic camera)
+## Method
 
-A vector cutaway is an orthographic projection, so its "intrinsics" are a scale per axis. For the
-1/4 in. joint (MS-01-140 p. 17; the same art is pasted into pp. 14, 16, 33, 40), fitting the scale
-by least squares to the table and standard dimensions gives:
+1. **Tables first.** Every dimension a catalog table gives (A, Ax, B, D, E, F, G, H, N, panel hole and
+   thickness, hex sizes) is matched exactly; `part.yaml` `fidelity` re-measures each on the built solid
+   (worst: 0.25 %, the metering valve's knurled handle against E).
+2. **Catalog art as a calibrated orthographic camera.** A cutaway is an orthographic projection, so its
+   intrinsics are one scale per axis. For the joint (p. 17), least squares on the table dimensions gives
+   2.3974 pt/mm axially (D, nut L; residuals +0.023, -0.028 mm) and 2.2804 pt/mm radially (nut across
+   corners, tube OD, thread major; +0.021, -0.101, +0.026 mm): the art is 5.1 % longer axially, like a
+   non-square pixel. Check not in the fit: the 20 TPI pitch comes out at 1.26 mm against 1.27. Raster
+   drawings (500 or 600 dpi renders) were read the same way with a fitted two-scale camera.
+3. **Model** (CadQuery, `_swagelok.py` shared joint; one `build.py` per part): threads as 60 deg rings on
+   the ASME diameters, the nut's ridges set in the body's grooves; `drawing(advance=1.5875)` gives the
+   made-up state (1-1/4 turns), with the ferrules trimmed by the nut's advance rather than deformed. All 13
+   parts are valid solids with zero overlap finger-tight and made up.
+4. **Validation against every reference view the model was not drawn from.** Sections against the
+   cutaway polygons (IoU and outline distance); silhouettes against the drawings (orthographic camera);
+   silhouettes against the product photos through a perspective camera (azimuth, elevation, roll, scale,
+   offset and 1/distance, coarse grid then Nelder-Mead; masks from SAM 2.1 hiera-small with a box prompt,
+   bounded by a threshold mask). Outline (reprojection) error is the symmetric outline distance.
 
-| Axis | Scale (pt/mm) | Fitted to | Residuals (mm) |
-|---|---|---|---|
-| Axial | 2.3974 | D 0.60 in., nut L 0.50 in. | +0.023, -0.028 |
-| Radial | 2.2804 | nut across corners (9/16 in. hex), tube OD 1/4 in., 7/16-20 major diameter | +0.021, -0.101, +0.026 |
+## Results per reference view
 
-The art is 5.1 % longer axially than radially (an aspect ratio, like a non-square pixel). An isotropic
-scale misses the tube OD by 6 % and the thread by 5 %, so the two-scale model is the one used. Its
-check: the 20 TPI thread pitch, which isn't in the fit, comes out at 1.26 mm against 1.27 mm.
-The fitting bodies (tee, elbow, bulkhead) are drawn at 2.32 to 2.34 pt/mm against their own A or Ax,
-2.7 % smaller than the joint art, so body features taken from the art carry about 0.5 mm of uncertainty.
-Table dimensions are always matched exactly; the art only places what the tables don't dimension.
+| Part | Reference view | Camera | IoU | Outline RMS |
+|---|---|---|---|---|
+| joint (all 1/4 in. ports) | MS-01-140 p. 17 cutaway: nut / front ferrule / back ferrule / body socket | ortho, 2.3974 x 2.2804 pt/mm | 0.943 / 0.904 / 0.913 / 0.876 | 0.165 / 0.049 / 0.045 / 0.105 mm |
+| SS-400-3 (and -4 by construction) | p. 40 tee cutaway, body section | ortho, 2.286 x 2.249 pt/mm | 0.860 | 0.21 mm (p95 0.40) |
+| SS-400-9 | p. 33 elbow cutaway, body section | ortho, 2.240 x 2.229 pt/mm | 0.872 | 0.25 mm (p95 0.40) |
+| SS-400-61 | p. 16 cutaway: body / locknut | ortho, 2.333 x 2.283 pt/mm | 0.868 / 0.816 | 0.18 / 0.26 mm |
+| SS-400-61 | MS-13-151 p. 44 photo (397 x 143 px), 7.8 mm panel | weak perspective, orthographic best | 0.948 | 2.3 px = 0.36 mm |
+| SS-400-1-2 | p. 17 connector body (a 1/4 NPT connector; only the tube end applies) | as the joint | 0.59 | 1.16 mm |
+| SS-4C-1/3 | MS-01-176 p. 11 drawing | ortho, 17.94 x 17.49 px/mm | 0.974 | 3.3 px = 0.19 mm |
+| SS-4C-1/3 | photo SS-4C-1 | az 34.8, el 13.4 deg; f 15,700 px (6,200 to 31,000) | 0.957 | 5.4 px = 0.35 mm |
+| SS-4FW-7 | MS-01-92 p. 6 drawing | ortho, 15.97 x 15.52 px/mm | 0.969 | 4.2 px = 0.26 mm |
+| SS-4FW-7 | photo SS-4FW-15 | az 25.0, el -1.4 deg; f 7,000 px (5,300 to 10,600) | 0.981 | 3.0 px = 0.17 mm |
+| SS-CHS8-1/3 | MS-01-176 p. 12 drawing | ortho, 13.22 x 13.42 px/mm | 0.966 | 5.4 px = 0.40 mm |
+| SS-SS4 | photo SS-SS4 | az 24.3, el 26.3 deg; orthographic best | 0.917 | 8.8 px = 0.65 mm |
+| 6LVV-DPS4-C, -O, -CM-2 | MS-01-165 p. 5 pneumatic drawing | ortho, 10.22 x 10.23 px/mm | 0.986 | 2.3 px = 0.22 mm |
+| 6LVV-DPS4-C, -O, -CM-2 | photo 6LVV-DPS4-C | az 28.5, el 10.2 deg; f >= 9,000 px | 0.976 | 4.1 px = 0.44 mm |
+| 6LVV-DPLS4 | MS-01-165 p. 5 lockout drawing (locked) | ortho, 10.28 x 10.35 px/mm | 0.969 | 5.2 px = 0.50 mm |
+| 6LVV-DPLS4 | photo 6LVV-DPLFR4-P (open; VCR ends excluded) | az 22.5, el 6.0 deg; f not identified | 0.931 | 14.1 px = 1.53 mm |
+
+The ferrules' IoU is low only because they are thin: their outlines sit 0.05 mm off the art, the
+deliberate radial clearance that keeps tube, ferrules and body from touching in the model. Photo
+intrinsics: no EXIF; f is profiled over the camera distance and reported with the range within 0.002 IoU
+of the best; distortion is taken as zero and the principal point is not separable from the part's image
+offset, so neither is reported. Mask uncertainty (threshold vs SAM IoU): 0.86 to 0.97 per photo.
+
+## What the evidence pins down, and what is still guessed
+
+- **Pinned (exact or within 0.1 to 0.3 mm):** every catalog dimension; the joint's nut, ferrules, mouth,
+  socket and stop (p. 17 art); the tee, elbow and bulkhead bodies (their own cutaways); the C, CH and FW
+  bodies and the DP valve's body, bonnet and actuator (drawings, confirmed by the photos); made-up nut
+  travel 1.5875 mm (p. 70 and MS-05-62).
+- **Medium (0.5 to 1 mm):** SS-400-4's arms (the tee's, no cross art); the SS-SS4 body block, bonnet and
+  handle split (photo only; its drawing is the angle pattern); the 1/2 in. joint of SS-CHS8-1/3 (the 1/4 in.
+  joint scaled, no 1/2 in. cutaway read).
+- **Guessed:** the SS-400-1-2 hex position (taken from the larger 1/4 NPT connector the p. 17 art shows,
+  +-1 mm); the SS-SS4 panel nut size and the panel thickness its thread allows (3.2 mm estimate, no catalog
+  value; the photo's nut reads larger than 9/16 in.); the -CM-2 switch's shape (photo proportions, +-3 mm;
+  no drawing); internal poppets, elements, diaphragms and seats (bores only).
+- **Conflicts recorded, not resolved:** (1) the camming-mouth half-angle is 16.7 deg in the catalog art and
+  20 deg in the patents' preferred form; the art is used. (2) The lockout handle's open top: the product
+  photo shows a full-width rounded top, the closed-and-locked drawing a narrower tapered tab; the model
+  follows the drawing, so the upper 11 mm of the open handle is uncertain (heights are the catalog's).
+
+## Rebuild
+
+```bash
+/tmp/cadvenv/bin/python cad/library/swagelok/SS-400-3/build.py --step /tmp/SS-400-3.step   # any part
+xvfb-run -a /tmp/cadvenv/bin/python cad/library/swagelok/_write_yaml.py --render             # part.yaml + render.png
+FFMPEG=$(which ffmpeg) xvfb-run -a /tmp/cadvenv/bin/python cad/library/swagelok/_turntable.py \
+    --gif cad/library/swagelok/out/turntable.gif --mp4 /tmp/swagelok.mp4
+```
+
+The camera-fit and section scripts ran in `/tmp` against the catalogs and photos (not committed: they need
+the third-party images); their results are kept in `_evidence.py`.
+
+## Hand-offs for integration (this run edits only this folder)
+
+- **Bulkhead SS-400-61:** the body hex's panel face is now at z = -5.09 from the center (was about -9.41);
+  groups/gas.py reads `PANEL_FACE`, so the vent angle moved with it (no interference). Its 6.35 mm default
+  panel equals the angle (ANGLE_T).
+- **Metering valve SS-SS4:** `drawing()` now defaults to a 1/8 in. panel, so the panel nut sits on the
+  bracket's front face; the old default put it inside the bracket (234.37 mm3, the only Swagelok pair in the
+  growth model's all-pairs check).
+- **Wrench access:** the hex-flats datum (`nut_flats`) is where a wrench bites (z 3.11 to 11.85 from the stop
+  finger-tight, 1.59 mm closer made up). `gas.py --wrench`: 80 nuts, 0 fail, smallest arc 60 deg; four arcs
+  widened (V1, V2, V3 outlets by 30 deg, TP.c by 45 deg). Cut list unchanged except M7 (243 to 255 mm), which
+  comes from the Agilent KF25 adapter's new stop (another run), not from these parts.
+- **-CM-2 indicator switch:** the boot and cable stub reach z 130.7 above the flow axis, 56 mm above the
+  actuator; allow about 60 mm plus the cable's bend radius above V1 and V2 (and 24 in. of lead to the
+  control box).
+- **SS-CHS8-1/3:** frame kept (+X along the flow), but the hex flats are now normal to Y; datums gained
+  `ports` with the tube stops; insertion D is 22.86 mm.
+- **Envelopes changed** (all within the catalog's A): SS-4C-1/3, SS-4FW-7, the tee and elbow arm faces, the
+  DP lockout handle (open 83.56, locked 92.2 above the flow axis).
+- **Not from this run, seen while checking:** `design/safety/cad/library_parts.py --check` stops with
+  `KeyError: 'drawing_mm'` on macurco/GD-6 and OX-6 (their rows now say `published_mm`); manifests under
+  design/*/out are stale because cad/library changed on this branch.

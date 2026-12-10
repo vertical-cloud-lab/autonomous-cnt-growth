@@ -330,4 +330,12 @@ DP_VIEWS_LOCK = [
      "camera": {"model": "orthographic, two scales", "sx_px_per_mm": 10.2754, "sy_px_per_mm": 10.3472, "aspect": 0.9931},
      "iou": 0.969, "outline_rms_px": 5.15, "outline_rms_mm": 0.499, "outline_p95_px": 15.0,
      "note": "residual: the bonnet hex sits about 1 mm lower in this drawing than in the pneumatic one (the model follows the pneumatic drawing)"},
+    {"id": "photo 6LVV-DPLFR4-P", "kind": "product photo of the same lockout handle on a valve with VCR ends (ends excluded on both sides: "
+     "model |x| > 13.6 mm below z 12, and the photo's pixels where that region projects)", "image_px": [1024, 1024],
+     "camera": {"model": "perspective (weak)", "az_deg": 22.46, "el_deg": 6.04, "roll_deg": -0.11, "scale_px_per_mm": 9.211,
+                "f_px": "not identified (IoU 0.928 to 0.931 from f 1,800 px to orthographic)"},
+     "iou": 0.931, "outline_rms_px": 14.08, "outline_rms_mm": 1.528, "outline_p95_px": 37.0, "mask": _mask(0.910),
+     "note": "handle open. Conflict: the photo's open handle ends in a full-width rounded top with the padlock slot near it, where the "
+             "model (drawn from the closed-and-locked drawing) has a narrower tapered tab above a block that stops at z 72.7. The upper "
+             "11 mm of the open handle is uncertain (+-3 mm in width); its height (83.56) is the catalog's."},
 ]
