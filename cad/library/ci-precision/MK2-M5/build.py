@@ -1,13 +1,21 @@
-"""CI Precision MK2-M5 recording microbalance head (hang-down): SPACE-CLAIM ENVELOPE ONLY.
+"""CI Precision MK2-M5 recording microbalance head: photo reconstruction (no drawing or CAD is published).
 
-CI Precision publishes no dimensions, drawing or CAD for the head (archived product pages read
-2026-12-10; the live site returned 502). The archived page says: vacuum-tight cylindrical aluminum
-enclosure, two hang-down ports and a vacuum (purge) port. Everything below is agent-assumed to claim
-space above the top port, and must be replaced from the maker's drawing before any design use.
-Part frame: +Z up; origin at the center of the bottom face; the sample hang-down port at x = +25.
+Every number below was measured from the maker's photos by the scripts in recon/ (camera calibration
+against the DISBAL controller, a joint fit of two views, and the published 80 mm hang-down spacing for the
+absolute scale), or is a published value, or is marked as estimated or guessed. RECONSTRUCTION.md and
+part.yaml give the method, the uncertainty of each value and what is still guessed.
+
+Part frame: origin at the center of the base plate's underside (the mounting face), +Z up, X along the
+plate's long side and the balance beam (the sample hang-down at +X, the counterweight at -X), the two
+connectors on the -X face, +Y toward the plate's back (the NW10 port side).
+
+    build("auto") -> (workplane, "drawing")     the covered head, as installed
+    drawing_open()                              the cover lifted 70 mm, movement and beam visible
+    parts(state)                                {name: (workplane, color)} for colored renders
 """
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -16,18 +24,260 @@ sys.path.insert(0, str(HERE.parents[1]))
 import cadquery as cq  # noqa: E402
 import libcad as L  # noqa: E402
 
-D, H, PORT_D, PORT_L, PORT_X = 160.0, 180.0, 25.0, 30.0, 25.0     # all agent-assumed
-DATUMS = {"sample_port": {"origin": (PORT_X, 0.0, -PORT_L), "normal": (0.0, 0.0, -1.0), "note": "assumed position"},
-          "counter_port": {"origin": (-PORT_X, 0.0, -PORT_L), "normal": (0.0, 0.0, -1.0), "note": "assumed position"}}
+# ---------------------------------------------------------------- published values (matched exactly)
+S_HANG = 80.0          # hang-down spacing: datasheet DataRM V1.0 (Aug 2012) arm radius 40 mm
+NW10_OD = 30.0         # Edwards NW10 vacuum flange (ISO 2861 KF10): 30 mm OD, 10 mm bore
+NW10_BORE = 10.0
+
+# ---------------------------------------------------------------- measured (recon/results/*.json; 1-sigma in brackets)
+W, D, T = 169.67, 125.84, 18.93          # base plate (+-1.0, +-0.9, +-0.16)
+XC, YC = -0.40, 0.41                     # cover axis (+-0.2; Y fixed by the clamp blocks' symmetry, +-1.5)
+R_COVER, Z_COVER_TOP = 59.45, 79.93      # cover outer radius (+-0.4) and top height above the mounting face (+-0.5)
+Z_COVER_BOT = T + 10.10                  # cover's lower edge (+-0.3; joint fit 10.18, circle fit 10.05)
+R_RING, H_RING = 60.2, 5.2               # base ring flange: outer radius (+-0.8) and height above the plate (+-0.3)
+R_SPIGOT = 56.3                          # band between the flange top and the cover (+-0.7), ring_circles.json
+XB, YB = -0.35, -18.29                   # beam center: X on the cover axis (+-2, assumed), Y +-0.4
+HOLES = [(-74.95, -51.22), (-74.95, 30.56), (74.95, -51.22), (74.95, 30.56)]  # -X pair measured (+-1); +X mirrored
+HOLE_D = 7.3                             # (+-0.4) through, for M6
+BLOCK_L, BLOCK_W, BLOCK_H = 15.9, 12.1, 9.0   # clamp blocks: radial length, width, height (+-0.8, +-0.6, +-0.3)
+BLOCK_R_IN = 62.6                        # inner end from the cover axis (+-1.0)
+BLOCK_AZ = (-132.2, -47.8, 41.0, 139.0)  # about the cover axis: front pair and back-left measured, back-right mirrored
+CONN_YZ = [(37.94, 11.74), (4.64, 11.25)]  # connector axes on the -X face (Y +-1.5, Z +-1.5)
+CONN_FACE_D = 17.0                       # connector face diameter (+-0.8)
+# NW10 port: the back-projection from the flange's 30 mm OD (18.5, 0.9, -47.7) and the arc fit (30.2, 28.6, -62.1)
+# lie on the same camera ray 33 mm apart; the model takes their mean, which also clears the +X fitting.
+NW_XY = (24.32, 14.76)                   # (+-17 along the P1 ray (0.35, 0.83, -0.43), +-1.5 across it)
+Z_NW_TOP, NW_RIM = -54.91, 3.28          # flange top (+-7 along the ray) and rim thickness (+-1)
+NW_TUBE_D = 13.3                         # (+-1; from the tube-to-flange width ratio 0.444)
+# S35 male fittings (P1 limb and arc fit at the final scale, scale.json "fittings")
+Z_JUNCTION, R_BALL = -38.15, 15.99       # cone-to-body junction height and body radius (+-0.4, +-0.4)
+Z_ORING_TOP, Z_ORING_BOT, R_ORING = -48.65, -53.12, 15.89   # O-ring band and outer radius (+-0.3, +-0.3, +-0.2)
+S35_R = 17.5                             # published: S35 socket sphere, 35 mm; the O-ring meets it 24.8 deg below
+Z_S35_CENTER = (Z_ORING_TOP + Z_ORING_BOT) / 2 + math.sqrt(S35_R ** 2 - R_ORING ** 2)   # its equator (derived)
+
+# ---------------------------------------------------------------- estimated or guessed (see part.yaml)
+COVER_WALL = 4.15        # guessed so the cover's rim rests on the spigot (bore 55.3 under the spigot's 56.3)
+RING_RI = 50.0           # guessed: the ring's bore
+GASKET_CS = 1.6          # black line at the ring's foot: modeled as a 1.6 mm cord, 0.5 mm proud (estimated)
+DISC_D, DISC_T = 32.0, 4.5     # fitting flange disc: 2011 close-up at the 80 mm scale (+-1.5)
+DISC_GAP = 2.5                 # green flange O-ring squeezed between the plate and the disc (estimated)
+NECK_D, Z_NECK_BOT = 15.3, Z_JUNCTION + 10.8   # neck and cone (2011 close-up proportions, +-1.5)
+Z_BALL_BOT = Z_ORING_BOT - 2.7     # rounded end below the O-ring (estimated)
+CONN_STANDOFF = 12.0     # connector front face from the -X face (estimated +-4)
+MOVEMENT = (62.0, 2 * (YC - YB) - 3.0, 50.2)   # movement block W x D x H: cover-off photo at the 80 mm scale; depth from YB and YC
+Z_BEAM = T + 25.3        # beam center height (cover-off photo)
+BEAM_L, BEAM_H = 67.8, 11.4     # lattice beam length and center height (cover-off photo)
+
+COLORS = {"plate": "#b9bcc0", "cover": "#cfd2d6", "ring": "#c3c6ca", "blocks": "#b0b3b7", "screws": "#6e7175",
+          "connectors": "#a99a6a", "fittings": "#c8cbcf", "orings_black": "#202020", "gasket": "#1a1a1a", "oring_green": "#2f7d4f",
+          "dogs": "#8a8d91", "nw10": "#c0c3c7", "movement": "#a4a7ab", "beam": "#d4af37", "coil": "#b08d57",
+          "wires": "#444444"}
 
 
-def drawing():
-    body = L.cyl(D / 2, 0.0, H)
-    for x in (-PORT_X, PORT_X):
-        body = body.union(L.ring(PORT_D / 2, PORT_D / 2 - 3.0, -PORT_L, 0.0).translate((x, 0, 0)))
-    vac = cq.Workplane("YZ").circle(10.0).extrude(25.0).translate((D / 2 - 1.0, 0, H * 0.7))
-    return body.union(vac)
+def _torus(r_mean: float, r_cs: float, z: float, x: float = 0.0, y: float = 0.0) -> cq.Workplane:
+    s = cq.Solid.makeTorus(r_mean, r_cs, cq.Vector(x, y, z), cq.Vector(0, 0, 1))
+    return cq.Workplane("XY").add(s)
+
+
+def _rot_about(wp: cq.Workplane, az_deg: float, cx: float, cy: float) -> cq.Workplane:
+    return wp.rotate((0, 0, 0), (0, 0, 1), az_deg).translate((cx, cy, 0))
+
+
+def plate() -> cq.Workplane:
+    p = L.box(-W / 2, W / 2, -D / 2, D / 2, 0.0, T).edges("|Z").chamfer(0.5)
+    for x, y in HOLES:
+        p = p.cut(L.cyl(HOLE_D / 2, -1, T + 1, x, y))
+    for x in (XB - S_HANG / 2, XB + S_HANG / 2):        # hang-down wire bores
+        p = p.cut(L.cyl(3.0, -1, T + 1, x, YB))
+    p = p.cut(L.cyl(NW10_BORE / 2, -1, T + 1, *NW_XY))   # NW10 port bore
+    for y, z in CONN_YZ:                                 # connector cut-outs in the -X face
+        p = p.cut(cq.Workplane("YZ").circle(6.5).extrude(10.0).translate((-W / 2, y, z)))
+    return p
+
+
+def ring() -> cq.Workplane:
+    """Base ring: a flange on the plate and a narrower spigot that carries the cover (P1 circles)."""
+    flange = L.ring(R_RING, RING_RI, T, T + H_RING).edges(">Z").chamfer(0.4)
+    spigot = L.ring(R_SPIGOT, RING_RI, T + H_RING, Z_COVER_BOT)
+    r = flange.union(spigot)
+    r = r.cut(L.ring(R_RING + 0.1, R_RING - 1.1, T - 0.1, T + GASKET_CS))       # gasket groove at the foot
+    return r.translate((XC, YC, 0))
+
+
+def gasket() -> cq.Workplane:
+    return _torus(R_RING - 0.3, GASKET_CS / 2, T + GASKET_CS / 2, XC, YC)
+
+
+def cover() -> cq.Workplane:
+    c = L.cyl(R_COVER, Z_COVER_BOT, Z_COVER_TOP, XC, YC).faces(">Z").edges().fillet(1.2)
+    return c.cut(L.cyl(R_COVER - COVER_WALL, Z_COVER_BOT - 1, Z_COVER_TOP - 3.0, XC, YC))
+
+
+def clamp_blocks() -> tuple[cq.Workplane, cq.Workplane]:
+    """Four blocks on the plate's diagonals about the cover axis, each with a slotted screw and washer (P1).
+    How they hold the ring is not seen; the measured inner end stands 2.4 mm off the ring's flange."""
+    blocks, screws = None, None
+    r_in = BLOCK_R_IN
+    for az in BLOCK_AZ:
+        b = L.box(r_in, r_in + BLOCK_L, -BLOCK_W / 2, BLOCK_W / 2, T, T + BLOCK_H).edges("|Z").fillet(0.4)
+        b = b.cut(L.box(r_in + 9.0, r_in + 13.5, -1.6, 1.6, T + BLOCK_H - 2.0, T + BLOCK_H + 1))  # slot (P1)
+        s = L.cyl(4.5, T + BLOCK_H, T + BLOCK_H + 0.8, r_in + 5.5, 0.0)          # washer
+        s = s.union(L.cyl(3.5, T + BLOCK_H + 0.8, T + BLOCK_H + 3.4, r_in + 5.5, 0.0).faces(">Z").edges().fillet(0.8))
+        s = s.cut(L.box(r_in + 5.5 - 0.5, r_in + 5.5 + 0.5, -4, 4, T + BLOCK_H + 2.6, T + BLOCK_H + 4))
+        b, s = _rot_about(b, az, XC, YC), _rot_about(s, az, XC, YC)
+        blocks = b if blocks is None else blocks.union(b)
+        screws = s if screws is None else screws.union(s)
+    return blocks, screws
+
+
+def connectors() -> cq.Workplane:
+    out = None
+    x0 = -W / 2
+    for y, z in CONN_YZ:
+        nut = cq.Workplane("YZ").polygon(6, 19.6).extrude(-2.5)
+        body = cq.Workplane("YZ").circle(6.5).extrude(-CONN_STANDOFF + 3.0).translate((-2.5, 0, 0))
+        stem = cq.Workplane("YZ").circle(6.5).extrude(10.0)                       # threaded body in the plate
+        coup = cq.Workplane("YZ").circle(CONN_FACE_D / 2).extrude(-7.0).translate((-CONN_STANDOFF + 7.0, 0, 0))
+        knurl = None
+        for i in range(24):
+            a = 2 * math.pi * i / 24
+            g = cq.Workplane("YZ").circle(0.45).extrude(-5.0).translate(
+                (-CONN_STANDOFF + 6.0, (CONN_FACE_D / 2) * math.cos(a), (CONN_FACE_D / 2) * math.sin(a)))
+            knurl = g if knurl is None else knurl.union(g)
+        insert = cq.Workplane("YZ").circle(5.5).extrude(1.0).translate((-CONN_STANDOFF, 0, 0))
+        c = nut.union(body).union(stem).union(coup).cut(knurl).cut(insert)
+        c = c.translate((x0, y, z))
+        out = c if out is None else out.union(c)
+    return out
+
+
+def s35_fitting(x: float) -> dict[str, cq.Workplane]:
+    """One S35 male O-ring ball fitting, its flange O-ring and its two clamp dogs, on the axis (x, YB)."""
+    z_d = -DISC_GAP                                     # disc top; the green O-ring fills the gap to the plate
+    r_groove = R_ORING - (Z_ORING_TOP - Z_ORING_BOT)    # O-ring groove floor (the cord sits on it)
+    prof = [(3.0, z_d), (DISC_D / 2, z_d), (DISC_D / 2, z_d - DISC_T), (NECK_D / 2, z_d - DISC_T),
+            (NECK_D / 2, Z_NECK_BOT), (R_BALL, Z_JUNCTION), (R_BALL, Z_ORING_TOP), (r_groove, Z_ORING_TOP),
+            (r_groove, Z_ORING_BOT), (R_BALL - 1.5, Z_ORING_BOT), (6.0, Z_BALL_BOT), (3.0, Z_BALL_BOT)]
+    body = L.revolve_profile(prof).translate((x, YB, 0))
+    o_black = _torus(R_ORING - (Z_ORING_TOP - Z_ORING_BOT) / 2, (Z_ORING_TOP - Z_ORING_BOT) / 2,
+                     (Z_ORING_TOP + Z_ORING_BOT) / 2, x, YB)
+    o_green = _torus(DISC_D / 2 - 1.25 - 0.25, DISC_GAP / 2, -DISC_GAP / 2, x, YB)
+    dogs = None
+    for sgn in (-1, 1):
+        z_lip = -DISC_GAP - DISC_T                      # the disc's lower face: the dog's lip pushes it up
+        claw = L.box(13.5, 23.5, -4.5, 4.5, z_lip - 2.5, 0.0)
+        claw = claw.cut(L.box(13.0, 16.5, -5, 5, z_lip, 0.1))                 # room for the disc and the O-ring
+        bolt = cq.Workplane("XY").polygon(6, 8.1).extrude(-3.0).translate((19.5, 0, z_lip - 2.5))
+        dog = claw.union(bolt)
+        if sgn < 0:
+            dog = dog.rotate((0, 0, 0), (0, 0, 1), 180)
+        dog = dog.translate((x, YB, 0))
+        dogs = dog if dogs is None else dogs.union(dog)
+    hook = L.cyl(0.4, Z_BALL_BOT - 9.0, Z_BALL_BOT, x, YB).union(_torus(1.8, 0.4, Z_BALL_BOT - 10.6, x + 1.8, YB)
+                                                                .rotate((x, YB, 0), (x, YB + 1, 0), 0))
+    return {"fittings": body, "orings_black": o_black, "oring_green": o_green, "dogs": dogs, "wires": hook}
+
+
+def nw10_port() -> cq.Workplane:
+    z_seal = Z_NW_TOP - NW_RIM
+    prof = [(NW10_BORE / 2, 0.0), (10.0, 0.0), (10.0, -3.0), (NW_TUBE_D / 2, -3.0), (NW_TUBE_D / 2, Z_NW_TOP + 4.2),
+            (8.6, Z_NW_TOP + 4.2), (NW10_OD / 2, Z_NW_TOP), (NW10_OD / 2, z_seal), (NW10_BORE / 2 + 2.5, z_seal),
+            (NW10_BORE / 2 + 2.5, z_seal + 0.5), (NW10_BORE / 2, z_seal + 0.5)]
+    return L.revolve_profile(prof).translate((NW_XY[0], NW_XY[1], 0))
+
+
+def movement() -> dict[str, cq.Workplane]:
+    mw, md, mh = MOVEMENT
+    y_front = YC - md / 2
+    blk = L.box(XC - mw / 2, XC + mw / 2, y_front, YC + md / 2, T, T + mh).edges("|Y").fillet(1.0)
+    blk = blk.cut(cq.Workplane("XZ").circle(19.0).extrude(-4.0).translate((XC, y_front, Z_BEAM)))
+    blk = blk.cut(L.cyl(4.0, T + mh - 3, T + mh + 1, XC - mw / 2 + 9, YC)).cut(L.cyl(4.0, T + mh - 3, T + mh + 1, XC + mw / 2 - 9, YC))
+    coil = cq.Workplane("XZ").circle(15.0).extrude(-3.5).translate((XC, y_front + 0.5, Z_BEAM))   # in the recess
+    yb = YB + 0.5
+    beam = (cq.Workplane("XZ").polyline([(-BEAM_L / 2, -3.0), (-8, -BEAM_H / 2), (8, -BEAM_H / 2), (BEAM_L / 2, -3.0),
+                                          (BEAM_L / 2, 3.0), (8, BEAM_H / 2), (-8, BEAM_H / 2), (-BEAM_L / 2, 3.0)])
+            .close().extrude(-1.0).translate((XB, yb, Z_BEAM)))
+    for sx in (-1, 1):
+        for i in range(3):
+            cx = sx * (12.0 + 7.0 * i)
+            tri = (cq.Workplane("XZ").polyline([(cx - 2.6, -2.4), (cx + 2.6, -2.4), (cx, 2.4)]).close()
+                   .extrude(-3.0).translate((XB, yb + 1.0, Z_BEAM)))
+            beam = beam.cut(tri)
+    wires = None
+    for sx in (-1, 1):
+        xw = XB + sx * S_HANG / 2
+        arm = cq.Workplane("YZ").circle(0.35).extrude(sx * 6.0).translate((XB + sx * BEAM_L / 2, YB, Z_BEAM))
+        loop = _torus(1.6, 0.35, 0.0).rotate((0, 0, 0), (1, 0, 0), 90).translate((xw, YB, Z_BEAM - 1.6))
+        wire = L.cyl(0.25, -2.0, Z_BEAM - 3.2, xw, YB)
+        w = arm.union(loop).union(wire)
+        wires = w if wires is None else wires.union(w)
+    return {"movement": blk, "coil": coil, "beam": beam, "wires": wires}
+
+
+def parts(state: str = "covered") -> dict[str, tuple[cq.Workplane, str]]:
+    """Colored sub-assemblies. state: 'covered' (as installed) or 'open' (cover lifted 70 mm)."""
+    blocks, screws = clamp_blocks()
+    out = {"plate": plate(), "ring": ring(), "gasket": gasket(), "blocks": blocks, "screws": screws, "connectors": connectors(),
+           "nw10": nw10_port()}
+    for x in (XB - S_HANG / 2, XB + S_HANG / 2):
+        for k, v in s35_fitting(x).items():
+            out[k] = v if k not in out else out[k].union(v)
+    cov = cover()
+    if state == "open":
+        cov = cov.translate((0, 0, 70.0))
+        for k, v in movement().items():
+            out[k] = v if k not in out else out[k].union(v)
+    out["cover"] = cov
+    return {k: (v, COLORS[k]) for k, v in out.items()}
+
+
+def _assemble(state: str) -> cq.Workplane:
+    shapes = []
+    for wp, _ in parts(state).values():
+        shapes += [v for v in wp.vals() if isinstance(v, cq.Shape)]
+    return cq.Workplane("XY").add(cq.Compound.makeCompound(shapes))
+
+
+def drawing() -> cq.Workplane:
+    return _assemble("covered")
+
+
+def drawing_open() -> cq.Workplane:
+    return _assemble("open")
 
 
 def build(source: str = "auto"):
     return L.choose(HERE, drawing, source)
+
+
+Z_S35 = Z_ORING_BOT
+DATUMS = {
+    "sample_port": {"origin": (XB + S_HANG / 2, YB, Z_BALL_BOT), "normal": (0.0, 0.0, -1.0),
+                    "note": "S35 O-ring ball (male) on the sample hang-down axis; the glass socket seats on the O-ring "
+                            f"(band Z {Z_ORING_TOP} to {Z_ORING_BOT}); axis 80 mm from counter_port (published)"},
+    "counter_port": {"origin": (XB - S_HANG / 2, YB, Z_BALL_BOT), "normal": (0.0, 0.0, -1.0),
+                     "note": "S35 O-ring ball (male) on the counterweight hang-down axis"},
+    "sample_s35_seat": {"origin": (XB + S_HANG / 2, YB, Z_S35_CENTER), "normal": (0.0, 0.0, -1.0),
+                        "note": f"center of the S35 socket's 35 mm sphere when seated (published size); the O-ring "
+                                f"(outer radius {R_ORING}) meets it {math.degrees(math.asin((Z_S35_CENTER - (Z_ORING_TOP + Z_ORING_BOT) / 2) / S35_R)):.1f} deg below its equator"},
+    "counter_s35_seat": {"origin": (XB - S_HANG / 2, YB, Z_S35_CENTER), "normal": (0.0, 0.0, -1.0),
+                         "note": "as sample_s35_seat, on the counterweight side"},
+    "vacuum_port": {"origin": (NW_XY[0], NW_XY[1], Z_NW_TOP - NW_RIM), "normal": (0.0, 0.0, -1.0),
+                    "note": "NW10 (KF10) sealing face, 30 mm OD (published flange type; position measured +-4 mm)"},
+    "mounting_face": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, -1.0),
+                      "note": "base plate underside; the fittings and the NW10 port hang below it"},
+    **{f"mount_hole_{i + 1}": {"origin": (x, y, 0.0), "normal": (0.0, 0.0, -1.0),
+                               "note": f"through hole {HOLE_D} mm (M6); " + ("measured" if x < 0 else "mirrored, not seen")}
+       for i, (x, y) in enumerate(HOLES)},
+    "cover_top": {"origin": (XC, YC, Z_COVER_TOP), "normal": (0.0, 0.0, 1.0),
+                  "note": "lifts straight up off the ring's spigot; allow 70 mm above it (the cover is 69.8 mm tall)"},
+    "connector_a": {"origin": (-W / 2 - CONN_STANDOFF, CONN_YZ[0][0], CONN_YZ[0][1]), "normal": (-1.0, 0.0, 0.0),
+                    "note": "circular DIN-style socket, about 17 mm face; balance or temperature-control cable"},
+    "connector_b": {"origin": (-W / 2 - CONN_STANDOFF, CONN_YZ[1][0], CONN_YZ[1][1]), "normal": (-1.0, 0.0, 0.0),
+                    "note": "circular DIN-style socket, about 17 mm face; the other of the two DISBAL cables"},
+}
+
+
+if __name__ == "__main__":
+    wp, used = build("drawing")
+    print(used, [round(v, 1) for v in L.bbox_dims(wp)])

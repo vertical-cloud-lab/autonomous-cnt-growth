@@ -3,8 +3,12 @@
 P1 alone is ill-conditioned: only part of the plate is in the frame and the photo has no EXIF, so focal
 length, principal point and plate size trade off (calib_p1.py shows the spread). P2's camera is pinned by
 the DISBAL's published box (calib_p2.py, 1.1 px rms), so fitting both views to one set of head parameters
-carries P2's absolute scale and plate proportions into P1. The base ring's arcs pin the cover's position on
-the plate. The underside (S35 fittings, NW10 port) is fitted afterwards in P1's camera (fit_underside.py).
+carries P2's absolute scale and plate proportions into P1. The cover's axis is held at the Y that makes
+the front-left and back-left clamp blocks symmetric about it (0.42 mm at the DISBAL scale, measure_p1.py):
+the base ring's front arcs alone pull it 7 mm back, which would hang the cover 4 mm and the ring 13 mm past
+the plate's back edge, and the blocks would then sit at radii 10 mm apart. Without the ring arcs and with
+the axis held there the fit is better (0.88 px against 1.18 px). The underside (S35 fittings, NW10 port) is
+fitted afterwards in P1's camera (fit_underside.py).
 
     python joint_fit.py [--scale disbal|free] [--pp-sigma 150]   # writes results/joint_<scale>.json
 """
@@ -132,12 +136,22 @@ def main():
                     help="disbal: P2's head stands on the DISBAL's table (absolute scale); free: head height free")
     ap.add_argument("--tag", default="")
     ap.add_argument("--pp-sigma", type=float, default=150.0, help="P1 principal point prior (px) about the panel center")
+    ap.add_argument("--yc", type=float, default=0.42,
+                    help="cover axis Y (mm, DISBAL scale) from the clamp blocks' symmetry (measure_p1.py); 'nan' frees it")
+    ap.add_argument("--with-ring", action="store_true", help="also fit the base ring's front arcs (biased; see docstring)")
     a = ap.parse_args()
     MODE.update(scale=a.scale, pp_sigma=a.pp_sigma)
-    ann1, ann2 = {k: v for k, v in c1.ANN.items() if k.startswith(UPPER)}, p2_ann()
+    keep = UPPER if a.with_ring else ("plate", "cover")
+    ann1, ann2 = {k: v for k, v in c1.ANN.items() if k.startswith(keep)}, p2_ann()
     x0 = start()
     use_p2 = True
-    sol = least_squares(residuals, x0, args=(ann1, ann2, use_p2), x_scale="jac", max_nfev=40000)
+    iyc = 9 + 7 + 3 + 4 + SHARED.index("yc")
+    fix_yc = not np.isnan(a.yc)
+
+    def fun(x):
+        r = residuals(x, ann1, ann2, use_p2)
+        return np.r_[r, (x[iyc] - a.yc) * 20.0] if fix_yc else r
+    sol = least_squares(fun, x0, x_scale="jac", max_nfev=40000)
     r, tags = residuals(sol.x, ann1, ann2, use_p2, detail=True)
     J = sol.jac
     dof = max(1, len(r) - len(sol.x))
@@ -166,8 +180,9 @@ def main():
            "P2_camera_sd": {"f": float(sd[9])},
            "P2_head_pose": {k: float(v) for k, v in pose2.items()},
            "disbal": {"h1": float(dis[0]), "s": float(dis[1]), "zf": float(dis[2])},
-           "mode": dict(MODE),
-           "params": {n: float(p[n]) for n in SHARED}, "params_sd": {n: float(sdn.get(n, 0.0)) for n in SHARED},
+           "mode": dict(MODE, yc_fixed=(a.yc if fix_yc else None), ring_arcs=a.with_ring),
+           "params": {n: float(p[n]) for n in SHARED if a.with_ring or n != "R_ring"},
+           "params_sd": {n: float(sdn.get(n, 0.0)) for n in SHARED if a.with_ring or n != "R_ring"},
            "fixed": {"S_hangdown": hm.S_HANGDOWN, "R_nw10": hm.R_NW10},
            "rms_px": float(np.sqrt(np.mean(r ** 2))), "n_res": int(len(r)),
            "rms_by_feature_px": {k: float(np.sqrt(np.mean(np.square(v)))) for k, v in per.items() if not k.startswith("prior")},

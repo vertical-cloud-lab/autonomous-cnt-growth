@@ -25,7 +25,7 @@ from fitlib import Cam
 
 HERE = Path(__file__).resolve().parent
 C = fu.C
-LENGTHS = ["W", "D", "T", "Rc", "Hc", "xc", "yc", "R_ring", "h_ring"]
+LENGTHS = [n for n in ["W", "D", "T", "Rc", "Hc", "xc", "yc", "R_ring", "h_ring"] if n in fu.J["params"]]
 FIT_FREE = ["xb", "yb", "z_j", "R_cyl", "R_or", "z_ot", "z_ob"]
 
 

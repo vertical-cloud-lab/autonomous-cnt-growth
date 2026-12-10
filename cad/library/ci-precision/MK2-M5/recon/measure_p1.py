@@ -36,7 +36,7 @@ PICKS = {  # full-resolution pixels in P1 (x, y)
                          "top": [(1337.5, 613.0), (1390.5, 620.5), (1416.5, 589.0)]},
     "block_right": {"bottom": [(1769.0, 585.0), (1830.0, 593.0), (1848.0, 592.0)],
                     "top": [(1769.0, 547.0), (1818.0, 534.0), (1850.0, 539.0)]},
-    "block_back_left": {"bottom": [(1173.0, 516.0), (1231.0, 521.0)], "top": [(1172.0, 478.0), (1231.0, 484.0)]},
+    "block_back_left": {"bottom": [(1173.3, 498.3), (1228.0, 500.0)], "top": [(1173.3, 461.7), (1228.0, 464.0)]},
     "connector_back": {"center": (1035.0, 566.0), "top": (1035.0, 532.5), "bottom": (1035.0, 600.0)},
     "connector_front": {"center": (1082.0, 618.0), "top": (1082.0, 582.5), "bottom": (1082.0, 653.8)},
     # the flange's right side is hidden behind the right fitting: width = 2 x (tube axis - left extreme)
