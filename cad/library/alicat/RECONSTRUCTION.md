@@ -9,6 +9,11 @@ model, [`_mc.py`](_mc.py), draws all three; each part's `build.py` and `part.yam
 
 ![render](MC-1SLPM-D-DB9M/render.png)
 
+Orthographic views at one scale, with the published W, D, H and A dimensioned from the views' own projection
+([`views.png`](views.png), `python _render.py sheet`):
+
+![orthographic views](views.png)
+
 Video (unlisted, our renders only: turntable, then front, top, outlet-end and bottom views): https://www.youtube.com/watch?v=v6XxqSNSKHw (video ID `v6XxqSNSKHw`, for the playlist "Autonomous CNT growth instrument: design progression"). Made with `python _render.py turntable` and `python _render.py still --parallel`. It replaces the preliminary cut `dg8ztLiRevw`, which shows the DB-9 at its old place and a turntable that does not turn (the renderer needed a render call before each off-screen screenshot). It predates the later sub-millimeter corrections (end screws, label), which are not visible at its resolution.
 
 Alicat publishes no CAD: alicat.com/support/cad-files/ returned 404 on 2026-12-10, the product pages link
@@ -177,7 +182,9 @@ one shared camera. Full record: [`validation/sfm/README.md`](validation/sfm/READ
   (1.02 deep) and back (1.09) holding the face plate and back plate (r 3.14). It carries the display window
   (r 0.88, recess 0.4), six keys (rounded frustums, 0.25 proud) and the logo (backlight) key, the top cap
   seam, the DC jack (bezel Ø 9.58, 2.0 mm center pin), the end seams, the T8 Torx screws (four per end;
-  the lower inlet pair sits behind the valve) and the outlet-end plug (spherical cap, 1.6 proud).
+  the lower inlet pair sits behind the valve) and the outlet-end plug (spherical cap, 1.6 proud; until the
+  orthographic sheet showed it, only its upper half was modeled, because CadQuery's `makeSphere` defaults to a
+  hemisphere; the full cap adds 14 mm³ and changes no validation number).
 - **DB-9 male** at x = 71.8 (five units in S6 and S8): flange 30.81 x 12.55, D shell 16.92 x 8.36 with 9
   pins, 4-40 jack posts 24.99 apart; shell top 4.6 and posts 5.1 above the top face (photo S5).
 
@@ -315,6 +322,7 @@ cd cad/library/alicat
 python MC-1SLPM-D-DB9M/build.py --step /tmp/mc.step          # the model (any of the three)
 python _render.py still MC-1SLPM-D-DB9M/render.png --label "Alicat MC-1SLPM-D-DB9M (reconstruction)"
 python _render.py turntable /tmp/mc_turntable.mp4             # needs ffmpeg (and a display, or xvfb-run)
+python _render.py sheet views.png --label "Alicat MC-100SCCM, -1SLPM, -2SLPM-D-DB9M"   # orthographic views
 python _validate.py validation/views.json --images <folder with the S4, S5, S7 photos> --json validation/validation.json
 python _write_yaml.py                                         # the three part.yaml
 ```

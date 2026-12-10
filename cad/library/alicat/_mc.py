@@ -288,7 +288,8 @@ def _housing() -> cq.Shape:
             cb, head = _socket_head((x0, y, z), n, TORX_HEAD, kind="torx")
             hb = hb.cut(_cyl(TORX_CBORE / 2, tuple(cq.Vector(x0, y, z) - cq.Vector(*n) * 0.35), n, 0.36)).cut(cb)
             hb = hb.fuse(head)
-    dome = cq.Solid.makeSphere(DOME["R"], cq.Vector(W - DOME["inset"], DOME["y"], DOME["z"]))
+    dome = cq.Solid.makeSphere(DOME["R"], cq.Vector(W - DOME["inset"], DOME["y"], DOME["z"]), cq.Vector(0, 0, 1),
+                               -90, 90, 360)      # full sphere (the defaults, 0 to 90, make only the upper half)
     hb = hb.fuse(dome.intersect(_box(W - 0.05, W + 5, 0, D, Z_HB, H)))
     return hb.clean()
 
