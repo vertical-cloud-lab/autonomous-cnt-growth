@@ -1,13 +1,9 @@
 {
-  "generated_utc": "2026-12-10T02:11:20Z",
-  "git_commit": "c6a0b6e9deee4e9daa22d0387b0f0be7647bec15",
+  "generated_utc": "2026-12-10T16:40:07Z",
+  "git_commit": "9f5e16f85ff67c68e6bce7495fc93d7898c00fe6",
   "git_dirty": false,
-  "sources": [
-    "cad/library/ta-instruments/DMA850/build.py",
-    "cad/library/ta-instruments/DMA850/render.py",
-    "cad/library/ta-instruments/DMA850/fidelity.py"
-  ],
-  "command": "python cad/library/ta-instruments/DMA850/build.py --out cad/library/ta-instruments/DMA850/out --step && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/ta-instruments/DMA850/render.py --out /tmp/dma_out --video (then the views, clamp close-ups and the GIF copied into cad/library/ta-instruments/DMA850/out)",
+  "sources": [],
+  "command": "python cad/library/ta-instruments/DMA850/build.py --out cad/library/ta-instruments/DMA850/out --step && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/ta-instruments/DMA850/render.py --out /tmp/dma_out --video (then the views, clamp close-ups and the clip GIF, as turntable.gif, copied into cad/library/ta-instruments/DMA850/out)",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -20,54 +16,59 @@
   },
   "files": [
     {
-      "path": "DMA850_closed_3pb20_recon_revA.step",
-      "bytes": 1343340,
-      "sha256": "912eb500d0a6465f0b9379573b50eae288b868730a885ea00f8a0ffe02f17907"
+      "path": "DMA850_closed_3pb20_recon_revB.step",
+      "bytes": 5971270,
+      "sha256": "ff0948890c0397a83773bb77efcf4f539a65fab4a8c418c66aa7d52e3b0864f8"
     },
     {
-      "path": "DMA850_open_3pb20_recon_revA.step",
-      "bytes": 1358046,
-      "sha256": "6d5234cbdf4257c8b856a5eb79774599cc00d49051ced60dccd440690ecd2988"
+      "path": "DMA850_open_3pb20_recon_revB.step",
+      "bytes": 5985443,
+      "sha256": "366a0e45e3f5127943ee0182d88e16096193b4daa338fc5f7dc260017645e55c"
     },
     {
-      "path": "DMA850_open_film_recon_revA.step",
-      "bytes": 1305318,
-      "sha256": "5bc4a1d498d0c296a162bb344a6d1c408833ee13d94c4db0b58940707aea4109"
+      "path": "DMA850_open_film_recon_revB.step",
+      "bytes": 5930470,
+      "sha256": "451d60547b74dfc0b347dfb160e344f24e4cf8704d0958ec412ce7c621c26f65"
     },
     {
       "path": "README.md",
-      "bytes": 2066,
-      "sha256": "02b2cf34517fba2abcc2114b1368cd4c68261d152786ff6c6e9720f95399d0fd"
+      "bytes": 2221,
+      "sha256": "3fdf64e69b55db5de500007df574520c55c114d24b90ca55d041d9b88a99563a"
     },
     {
       "path": "clamp_3pb.png",
-      "bytes": 179830,
-      "sha256": "e4f5e2fc76490a2e57d41688d2ce5515707ad8dada59ecae07e0cebb438c9442"
+      "bytes": 171840,
+      "sha256": "27fb024b3267af844d0bb655c422e92e393dd1035f627420f41f91e92ab404aa"
     },
     {
       "path": "clamp_film.png",
-      "bytes": 171905,
-      "sha256": "fcd36c1bea847cf9e7b4b4d148f58913431800f09bb9daf8adb409403a975f52"
+      "bytes": 163683,
+      "sha256": "66d01c0e0b95194f5548e5d1562d4146318d4f2aae4630d4d2a3b4fb68288d9a"
     },
     {
       "path": "turntable.gif",
-      "bytes": 940137,
-      "sha256": "1d14ea8d5875e6ebdd068251cc6e236ce5d38135c61fe0de78a4647ba0a3564a"
+      "bytes": 1034626,
+      "sha256": "3343b9063c1aa00a81e3056adf8889815cfbe62a6c453c79511a8918a2294839"
     },
     {
       "path": "view_front.png",
-      "bytes": 48308,
-      "sha256": "fce6f470225556b2ae8bbd74aff2b284cb130a0f484d46e52c9a096f3193fe52"
+      "bytes": 49434,
+      "sha256": "858bf37adf8857f68b62464bda8526fc5b967ab539a3dbe3936297cbfc0fba01"
+    },
+    {
+      "path": "view_right.png",
+      "bytes": 36785,
+      "sha256": "813ffcf41f5426c4c8ac9fa4e03cec2db8c47570ce18db436b2fac8989d48632"
     },
     {
       "path": "view_right_open.png",
-      "bytes": 41536,
-      "sha256": "779c656cbd8ee2504667baa34cc81f0e30c2af6931ded5adea931833fb310047"
+      "bytes": 44596,
+      "sha256": "4a91167365a82cc44c127dbc43c2f191994d153b234a560df70f100453451e8b"
     },
     {
       "path": "view_top.png",
-      "bytes": 44473,
-      "sha256": "1edcda26d77fd914df06f6945e58ee0aad23b56e94b500409ad7471be1566bfe"
+      "bytes": 42363,
+      "sha256": "52b6491216c09e60fa54098a665ec2a539c25242487129bf4b7d493120e47a46"
     }
   ]
 }
