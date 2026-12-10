@@ -4,6 +4,38 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-10: agent run, fidelity task 3 of 11, growth frame, controls and services ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443813268))
+
+- **Asked for:** Sterling's comment on PR 38: make the `growth: frame`, `growth: controls` and `growth: services`
+  BOM lines faithful (exact McMaster, AutomationDirect and DigiKey parts, drawn plates with real hole patterns,
+  real joints), with library parts, a fidelity comparison, a passing assembly replay and an unlisted clip.
+- **Frame:** `design/growth/cad/groups/frame.py` builds the bench from `cad/library/mcmaster-carr/` parts
+  (5537T902 rails cut in McMaster's 2.5 mm steps, 5537T536 brackets with their screws and drop-in nuts, 5537T67
+  end-feed T-nuts, 5537T983 leveling mounts in tapped leg ends, 92095A M6 and M8 button heads). Deck and shelf
+  are two plates each (McMaster's largest stocked 6061 plate is 24 x 48 in.) with the seam on a doubled cross
+  rail; riser platform from the deck offcut on four tapped rail posts, which now step clear of the top-ring
+  rails and the enclosure (the furnace moved 42 mm with fidelity task 1). Checks: screw reach in every slot
+  joint (window 5.0 to 8.5 mm), thread engagement in every tapped joint, no overlap inside the compounds, cut
+  steps.
+- **Controls:** `groups/controls.py` hangs a Saginaw SCE-16H1208LP (AutomationDirect) on two 675 mm rails
+  between the back legs (M6 x 12 with 91116A150 oversized washers into T-nuts), SCE-16P12 subpanel, three DIN
+  rows (4 WEG CWBS12-33-30C03; Eaton FAZ-C20/C6 and Mean Well HDR-150-24; 16 DN-T12-A, end cover, 2 DN-G10),
+  two Omron E5CC in door cutouts, TDK-Lambda Z20-10-U (DigiKey 285-2199-ND) and LabJack T7 on the shelf.
+  Contactor, breakers, ground block and end cover are side outlines measured on the makers' STEP files
+  (AutomationDirect downloads, not committed); DN-T12-A and DN-EB35 reuse the safety run's models.
+- **Working decisions (agent-proposed, for Sterling):** enclosure center x = -830 mm (left bay, clear of the
+  riser screws); step 3 lowers the pump, heater supply and DAQ before the deck goes on (it used to slide the
+  pump in over the shelf screw heads); CWBS12 drawn to its STEP (137.45 mm deep) rather than the PDF drawing
+  (101.2 mm).
+- **BOM:** G60 to G61c, G70 to G73 and G80 to G85 rewritten with exact part numbers, links, prices and lead
+  times; X2 shop work listed (26 h). Open: 92095A190 (M4 x 10 for the T7) is from a reseller's cross-reference
+  because McMaster throttled the lab Pi; confirm it.
+- **Checks:** model.py 16 pass; exact pairwise interference over all 79 growth parts: none; bom_check: no
+  errors; check_assembly structure, BOM quantities and CAD replay: 0 failures (replay 2 min 52 s with the new
+  bounding-box prefilter in check_assembly.py, over 25 min without).
+- **Outputs:** `design/growth/cad/out/fidelity_frame_controls.md`, a render.png per library part,
+  turntable clip [I9pqTwAadwE](https://www.youtube.com/watch?v=I9pqTwAadwE) (unlisted).
+
 ## 2026-12-09: agent run, issue 9 integration ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48380935322))
 
 - **Asked for:** Sterling's comment on [issue 9](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/9):
