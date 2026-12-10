@@ -1,16 +1,18 @@
 """Kurt J. Lesker CV0150SVQF: EXHAUST CHECK VALVE, 316L SS, KF40 (1.5 IN.), VITON SEAL, 7 MBAR MINIMUM RELIEF.
 
-Reconstruction run 13 (2026-12-10) from Lesker's to-scale vector drawing CV0150SVQF.svg (one side view; 80 mm
-face to face and 66 mm OD stated) and the part page (316L, Viton, KF40, 0.75 kg, any orientation). The drawing
-is to scale at 0.28551 mm per drawing unit (80 mm between the extension lines at x = 71.9 and 352.1; the stated
-66 mm OD then reads 66.01), so every outer section below is read from the drawing's own coordinates (third-party
-file, not committed; part.yaml gives each number's source and confidence). The drawing shows no internals:
-the bores, the poppet and the spring are agent-proposed, sized so the solid weighs what Lesker states.
+Reconstruction run 13 (2026-12-10). Outer profile from Lesker's to-scale vector drawing CV0150SVQF.svg (one side
+view; 80 mm face to face and 66 mm OD stated) at 0.28551 mm per drawing unit (80 mm between the extension lines at
+x = 71.9 and 352.1; the stated 66 mm OD then reads 66.01). Checked against, and completed from, the mesh behind
+Lesker's product-page 3D viewer (the maker's CAD; decoded in /tmp, check only, not committed): flow arrow and
+"KF40" marks, four wrench flats on the thin ring, port bores and the 32 mm seat hole. The CAD's arrow points from
+the six-pad end to the 66 mm nut end, so the six-pad end is the inlet: the drawing-frame profile below (nut end at
+z' = 0) is turned end for end by _flip(). Chambers, poppet and spring stay agent-proposed (the CAD is an open
+shell inside), sized so the solid weighs what Lesker states. part.yaml gives each number's source and confidence.
 Lesker's STEP is behind a login, so it is not used here: a person can save it in
 cad/vendor-cache/kurt-j-lesker/<part number>/, list it in part.yaml `vendor_cad.files` (file and sha256), and
 build() will return it instead.
-Frame: mm; axis along z, inlet KF40 face at z = 0 facing +z, outlet face at z = -L facing -z; the drawing's
-"up" is +x (one of the six wrench pads points along +x). See DATUMS.
+Frame: mm; axis along z, inlet KF40 face (six-pad end) at z = 0 facing +z, outlet face (66 mm nut end) at z = -L
+facing -z, flow along -z; one of the six wrench pads points along +x. See DATUMS.
 """
 import math
 import sys
@@ -34,7 +36,8 @@ NECK_OD = 41.0
 FLOW = "inlet_face -> outlet_face"
 TAPER = 15.0           # KF back taper, degrees from the face plane (drawing: 14.95)
 
-# outer sections, z from the inlet face (negative into the valve), radii in mm, read off the drawing
+# outer sections in the DRAWING frame (z' from the 66 mm nut end, negative into the valve), radii in mm, read off the
+# drawing; _flip() turns them end for end into the part frame
 RIM = dict(face_r=26.981, od_z=(-0.485, -2.198), taper_r=26.752, taper_z=-3.198,
            face_arc=(27.323, -0.200), back_arc=(27.266, -2.798))          # flange rim with its two edge rounds
 NECK_Z = -9.993                       # inlet neck ends at the thin ring
@@ -43,16 +46,28 @@ NUT = dict(r=33.005, z=(-15.475, -29.979), cham_r=32.491)               # 66.0 s
 CH45_Z = -31.635                      # 45-degree chamfer from 66.0 down to the 62.7 body
 BODY_R = 31.349                       # 62.70 dia body
 CONE = dict(z0=-68.009, z1=-70.007, r1=27.866)                           # 60-degree end cone, end face at z1
-# six raised wrench pads (a hex seat, 64.70 across flats) on the body's outlet end, 10.0 wide, 60-degree ends
+# six raised wrench pads (a hex seat, 64.70 across flats) on the body's far end in the drawing frame (the inlet end
+# in the part frame), 10.0 wide, 60-degree ends
 PADS = dict(n=6, flat_r=32.348, half_w=4.996, z0=-60.414, z_flat0=-60.985, z_flat1=-67.409)
 KF_CB = (41.40, 2.0)                  # face counterbore for the centering ring lip (Lesker KF note Fig. 6C; depth proposed)
 
-# internals (not on the drawing; agent-proposed, sized to the stated 0.75 kg)
-BORE = 35.0                           # KF40 bore, 1.5 in. tube ID class
-POPPET_CHAMBER = dict(d=52.0, z=(-12.0, -31.0))    # seat at z = -12 (end of the inlet bore)
+# four wrench flats on the thin ring (CAD: 64.50 across flats, 15.5 wide, over the ring's full 5.0 height); phi0 is
+# the first flat's angle in the drawing frame
+RING_FLATS = dict(flat_r=32.25, half_w=7.74, phi0=22.5)
+
+# raised marks on the body (CAD), part frame: a flow arrow pointing to the outlet and "KF40" reading along the flow
+MARK = dict(arrow_theta=-90.0, arrow_z=(-25.75, -35.75, -40.0), shaft_w=2.41, head_w=4.8, arrow_top=31.65,
+            text="KF40", text_theta=-79.55, text_z=-32.875, text_len=11.75, base_r=31.30)
+
+# flow path, part frame (inlet = six-pad end at z = 0). Ports from the CAD's mesh; chambers agent-proposed (the
+# CAD's body is an open shell inside), sized so the solid weighs what Lesker states
+PORT_IN = dict(cb=(41.1, 2.6), bore=38.8, cone_z=(-6.0, -9.0), seat_d=32.0)    # seat hole 32 dia to z = -12.5
+PORT_OUT = dict(cb=(42.0, 2.3), bore=38.4)                                      # nut piece, outlet end
+BORE = 35.0                           # legacy name: KF40 tube ID class (no longer cut)
+POPPET_CHAMBER = dict(d=52.0, z=(-12.5, -31.0))    # seat at z = -12.5 (end of the 32 mm hole), CAD
 SPRING_CHAMBER = dict(d=50.7, z=(-31.0, -66.0))
 POPPET = dict(d=46.0, t=3.0, stem_d=10.0, stem_len=22.0, oring_cs=2.5)
-SPRING = dict(d=36.0, wire=1.0, turns=6, z=(-15.0, -66.0))
+SPRING = dict(d=44.0, wire=1.0, turns=6, z=(-15.0, -66.0))
 
 DATUMS = dict(inlet_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0], note="KF40, flow enters here"),
               outlet_face=dict(origin=[0, 0, -L], normal=[0, 0, -1], xref=[1, 0, 0], note="KF40, flow leaves here"))
@@ -97,16 +112,78 @@ def _pads() -> cq.Workplane:
 
 
 def _cavity() -> cq.Workplane:
-    c = libcad.cyl(BORE / 2, -L - 1, 1)
+    """Flow path in the part frame (inlet, the six-pad end, at z = 0): the CAD's inlet port (face counterbore,
+    bore, cone down to the 32 mm seat hole), then the agent-proposed poppet and spring chambers, then the CAD's
+    outlet bore through the nut piece."""
+    pi, po = PORT_IN, PORT_OUT
+    c = libcad.revolve_profile([(0, 1.0), (pi["cb"][0] / 2, 1.0), (pi["cb"][0] / 2, -pi["cb"][1]), (pi["bore"] / 2, -pi["cb"][1]),
+                                (pi["bore"] / 2, pi["cone_z"][0]), (pi["seat_d"] / 2, pi["cone_z"][1]),
+                                (pi["seat_d"] / 2, POPPET_CHAMBER["z"][0] + 0.01), (0, POPPET_CHAMBER["z"][0] + 0.01)])
     c = c.union(libcad.cyl(POPPET_CHAMBER["d"] / 2, POPPET_CHAMBER["z"][1], POPPET_CHAMBER["z"][0]))
     c = c.union(libcad.cyl(SPRING_CHAMBER["d"] / 2, SPRING_CHAMBER["z"][1], SPRING_CHAMBER["z"][0] + 0.01))
-    c = c.union(libcad.cyl(KF_CB[0] / 2, -KF_CB[1], 1.0))              # inlet face counterbore
-    c = c.union(libcad.cyl(KF_CB[0] / 2, -L - 1.0, -L + KF_CB[1]))      # outlet face counterbore
+    c = c.union(libcad.cyl(po["bore"] / 2, -L + po["cb"][1] - 0.01, SPRING_CHAMBER["z"][1] + 0.01))
+    c = c.union(libcad.cyl(po["cb"][0] / 2, -L - 1.0, -L + po["cb"][1]))
     return c
 
 
-def body(neck_od: float = NECK_OD) -> cq.Workplane:
-    return _outer(neck_od).union(_pads()).cut(_cavity())
+def _ring_flats() -> tuple:
+    """Four wrench flats on the thin ring (the CAD's; they are the drawing's three 'unexplained' line pairs):
+    (cut, add) in the drawing frame."""
+    f = RING_FLATS
+    z0, z1 = RING["z"][1], RING["z"][0]
+    cut = add = None
+    for i in range(4):
+        a = f["phi0"] + 90.0 * i
+        c = libcad.box(f["flat_r"] - 8.0, f["flat_r"] + 8.0, -f["half_w"], f["half_w"], z0, z1).rotate((0, 0, 0), (0, 0, 1), a)
+        d = libcad.box(f["flat_r"] - 8.0, f["flat_r"], -f["half_w"], f["half_w"], z0, z1).rotate((0, 0, 0), (0, 0, 1), a)
+        cut = c if cut is None else cut.union(c)
+        add = d if add is None else add.union(d)
+    return cut, add
+
+
+def _flip(w: cq.Workplane) -> cq.Workplane:
+    """Drawing frame (66 mm nut end at z = 0) to the part frame (six-pad end, the inlet, at z = 0): 180 degrees
+    about x through z = -L/2."""
+    return w.rotate((0, 0, -L / 2), (1, 0, -L / 2), 180)
+
+
+def _tangent_plane(theta_deg: float, z: float) -> cq.Plane:
+    """Plane tangent to the body at angle theta, origin at MARK base radius; x toward -z (the flow), y toward +theta."""
+    t = math.radians(theta_deg)
+    r0 = MARK["base_r"]
+    return cq.Plane(origin=(r0 * math.cos(t), r0 * math.sin(t), z), xDir=(0, 0, -1), normal=(math.cos(t), math.sin(t), 0))
+
+
+def marks() -> cq.Workplane:
+    """Flow arrow and "KF40", raised to one flat top 0.30 above the body on the arrow's center line (the CAD
+    extrudes both to the same plane, so the text stands 0.5 to 1.25 proud as the body curves away)."""
+    m = MARK
+    z0, z1, z2 = m["arrow_z"]
+    a, b, hw, sw = z0 - z1, z0 - z2, m["head_w"] / 2, m["shaft_w"] / 2
+    arrow = (cq.Workplane(_tangent_plane(m["arrow_theta"], z0))
+             .polyline([(0, -sw), (a, -sw), (a, -hw), (b, 0), (a, hw), (a, sw), (0, sw)]).close()
+             .extrude(m["arrow_top"] - m["base_r"]))
+    t = math.radians(m["arrow_theta"])
+    n = (math.cos(t), math.sin(t), 0.0)                    # arrow plane normal
+    tang = (-math.sin(t), math.cos(t), 0.0)                # +theta direction on that plane
+    off = m["arrow_top"] * math.tan(math.radians(m["text_theta"] - m["arrow_theta"]))
+    base = 29.5                                            # text base inside the body, top on the arrow's plane
+    org = (n[0] * base + tang[0] * off, n[1] * base + tang[1] * off, m["text_z"])
+    fs = 5.02   # font size giving the CAD's 11.75 mm text length with the runner's fallback sans font
+    try:
+        text = cq.Workplane(cq.Plane(origin=org, xDir=(0, 0, -1), normal=n)).text(
+            m["text"], fs, m["arrow_top"] - base, halign="center", valign="center")
+        return arrow.union(text)
+    except Exception:          # no font available: arrow only
+        return arrow
+
+
+def body(neck_od: float = NECK_OD, with_marks: bool = True) -> cq.Workplane:
+    cut, add = _ring_flats()
+    outer = _flip(_outer(neck_od).cut(cut).union(add).union(_pads()))
+    if with_marks:
+        outer = outer.union(marks())
+    return outer.cut(_cavity())
 
 
 def poppet() -> cq.Workplane:
@@ -115,14 +192,15 @@ def poppet() -> cq.Workplane:
     p, z = POPPET, POPPET_CHAMBER["z"][0]
     disc = libcad.cyl(p["d"] / 2, z - p["t"], z - 0.3)
     stem = libcad.cyl(p["stem_d"] / 2, z - p["t"] - p["stem_len"], z - p["t"] + 0.01)
-    r_or, cs = BORE / 2 + 2.5, p["oring_cs"] / 2      # O-ring just touching the seat face at z
+    r_or, cs = PORT_IN["seat_d"] / 2 + 2.5, p["oring_cs"] / 2   # O-ring just touching the seat face at z
     ring = cq.Workplane("XY").newObject([cq.Solid.makeTorus(r_or, cs, pnt=cq.Vector(0, 0, z - 0.05 - cs),
                                                             dir=cq.Vector(0, 0, 1))])
     return disc.union(stem).union(ring)
 
 
 def spring() -> cq.Workplane:
-    """Compression spring between the poppet and the outlet end wall (agent-proposed: 1.0 wire, 36 coil dia)."""
+    """Compression spring between the poppet and the outlet end wall (agent-proposed: 1.0 wire, 44 coil dia, bearing on the
+    step into the 38.4 outlet bore)."""
     s = SPRING
     z0 = POPPET_CHAMBER["z"][0] - POPPET["t"]          # poppet back face
     h = z0 - s["z"][1] - 1.2 * s["wire"]                # wire centerline clear of both seats
