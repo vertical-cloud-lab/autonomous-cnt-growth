@@ -311,3 +311,19 @@ xvfb-run -a python recon/render.py still render.png --view iso --zoom 1.6
 xvfb-run -a python recon/render.py clip /tmp/orp_clip.mp4 --gif turntable.gif
 gifsicle -O3 --lossy=60 -b turntable.gif   # to about 3 MB
 ```
+
+**Reproducing the record.** Checked from a clean checkout of 7dc7484, with the views' images and Ocean's
+PDFs in `/tmp` (their URLs are in `recon/views.yaml` and `recon/sources.yaml`):
+
+- `build.py` builds both configurations as valid solids, and `recon/write_part_yaml.py` rewrites
+  `part.yaml` byte for byte.
+- These rewrite their json byte for byte: `measure_drawings.py`, `drawing_bottom_view.py` (with
+  `CD_ORP-XXX.pdf`), `p5_side_check.py` (with the Oct 2025 brochure), `plug_profile.py`, `plug_detail.py`,
+  `side_residuals.py`, `armor_check.py`, `window_recess.py` and `rescore_views.py`.
+- The three fit-based tests (`intrinsics_checks.py`, `plug_f_sensitivity.py`, `closed_loop_width.py --all`)
+  had been run before the model's last changes (nut length, sleeve taper, armor, bottom screws, cables,
+  recess). Re-run on the final model, their results move by at most 0.03 mm and 0.001 in IoU. The only
+  quoted numbers that changed are P1 at VGGT's f (IoU 0.9856 to 0.9851) and P3 at VGGT's f (0.925 to
+  0.926). The fits are deterministic: two runs of `plug_f_sensitivity.py` give the same file.
+- Not re-run: `fit_views.py` (the stored cameras, which `rescore_views.py` scores on the final model),
+  `vggt_intrinsics.py`, `segment_sam2.py` and `fit_dims.py` (the abandoned attempts).

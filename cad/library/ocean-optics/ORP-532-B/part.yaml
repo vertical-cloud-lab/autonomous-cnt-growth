@@ -593,7 +593,7 @@ fitted:
   closed_loop:
     sensitivity:
       P1: 0.221
-      V2_6.5_vggt_f: 0.156
+      V2_6.5_vggt_f: 0.155
     runs:
     - view: P1
       w_true: 23.238
@@ -609,10 +609,10 @@ fitted:
       w_true: 23.238
       width_reported_mm: 23.249
       fit_f: 1835.8
-      fit_iou: 0.9868
+      fit_iou: 0.9875
     - view: V2_6.5_vggt_f
       w_true: 24.4
-      width_reported_mm: 23.43
+      width_reported_mm: 23.429
       fit_f: 1835.8
       fit_iou: 0.9743
   basis: signed silhouette residuals on both long sides (recon/side_residuals.py). A re-fitted camera absorbs 78 to 84 % of
@@ -630,8 +630,8 @@ fitted:
   uncertainty: drawn; V2 gives 53.6 +- 0.2 after the closed-loop correction
   closed_loop:
     sensitivity:
-      P1: 0.067
-      V2_6.5_vggt_f: 0.653
+      P1: 0.065
+      V2_6.5_vggt_f: 0.654
     runs:
     - view: P1
       w_true: 54.0
@@ -640,19 +640,19 @@ fitted:
       fit_iou: 0.9934
     - view: P1
       w_true: 57.2
-      length_reported_mm: 54.212
-      fit_f: 1925.7
+      length_reported_mm: 54.206
+      fit_f: 1928.3
       fit_iou: 0.9764
     - view: V2_6.5_vggt_f
       w_true: 54.0
-      length_reported_mm: 54.015
+      length_reported_mm: 54.016
       fit_f: 1835.8
-      fit_iou: 0.9868
+      fit_iou: 0.9875
     - view: V2_6.5_vggt_f
       w_true: 57.2
-      length_reported_mm: 56.104
+      length_reported_mm: 56.11
       fit_f: 1835.8
-      fit_iou: 0.9651
+      fit_iou: 0.9656
   basis: rear and front face residuals; V2, with f fixed at VGGT's value, keeps 65 % of a length change (a 57.2 mm body would
     read 56.10, so the sheet's length is ruled out); P1, with f free, keeps 7 %
 - dimension: body height (Y)
