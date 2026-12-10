@@ -1,43 +1,69 @@
-"""Kurt J. Lesker QF40XQF25: NIPPLE,FULL,REDUCING,SS,QF40 TO QF25.
+"""Kurt J. Lesker QF40XQF25: REDUCING NIPPLE, QF40 TO QF25, 304 SS (1 in. tube).
 
-Reconstruction from Lesker's public part page (spec table and dimensional drawing QF40XQF25.svg); every dimension's source and
-confidence is in part.yaml. Lesker's own STEP is behind a login, so it is not used here: a person can save
-it in cad/vendor-cache/kurt-j-lesker/<part number>/, list it in part.yaml `vendor_cad.files` (file and
-sha256), and build() will return it instead.
-Frame: mm; see DATUMS (origin, outward normal, xref) for the mating faces.
+Reconstruction 12 (KF and ISO hardware). Measured on Lesker's own CAD (the product page's 3D viewer model, decoded and measured in /tmp; never committed or
+rendered) and checked against Lesker's spec table (overall length 1.70 in.).
+Every dimension's source, uncertainty and the measured-versus-rule split are in part.yaml and
+../kf_recon/measured.yaml; ../RECONSTRUCTION-KF-ISO.md has the method and the fit to Lesker's own models.
+Frame: axis z, the KF40 face at z = 0 (body toward -z), the KF25 face at z = -L.
 """
+from __future__ import annotations
+
+import importlib.util
 import sys
 from pathlib import Path
 
 import cadquery as cq
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "standards"))
-import vacuum_flanges as V  # noqa: E402
+_s = importlib.util.spec_from_file_location("lesker_kf", Path(__file__).resolve().parent.parent / "_kf.py")
+kf = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(kf)
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import libcad  # noqa: E402
 
 VENDOR, PN = "kurt-j-lesker", "QF40XQF25"
 
-L = 43.18            # overall length 1.70 in. (Lesker spec table)
-TUBE_OD, BORE = 25.4, 22.225   # nominal tube and bore (Lesker spec table)
-DATUMS = dict(large_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0], note="KF40 face"),
-              small_face=dict(origin=[0, 0, -L], normal=[0, 0, -1], xref=[1, 0, 0], note="KF25 face"))
+
+def _compound(*wps):
+    sol = []
+    for w in wps:
+        sol += list(w.solids().vals())
+    return cq.Workplane("XY").newObject([cq.Compound.makeCompound(sol)])
+
+L = 43.18               # overall length 1.70 in. (spec table; Lesker's model 43.180)
+LARGE, SMALL = "KF40", "KF25"
+TUBE_OD, BORE = 25.4, 22.225
+
+
+def parts() -> dict:
+    """Lesker's two bodies: the KF25 flange with its tube, and the KF40 plate (socket and weld lip)."""
+    plate = kf.lip_style(LARGE)                                         # KF40 face at z = 0, body toward -z
+    t_end = -(kf.PLATE_T - kf.LIP_SOCKET_DEPTH)                         # tube end on the socket floor (-3.048)
+    d = kf.depth(SMALL, TUBE_OD)
+    small = kf.flange(SMALL, bore=BORE, tube_od=TUBE_OD).rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 0, -L))
+    small = small.union(kf._tube(TUBE_OD / 2, BORE / 2, -L + d - 0.01, t_end))
+    return {"plate_kf40": plate, "flange_kf25_tube": small}
 
 
 def reconstruction() -> cq.Workplane:
-    a = V.kf_flange("KF40", TUBE_OD, BORE)
-    b = V.flip(V.kf_flange("KF25", TUBE_OD, BORE), -L)
-    da, db = V.kf_flange_depth("KF40", TUBE_OD), V.kf_flange_depth("KF25", TUBE_OD)
-    return a.union(V.tube(TUBE_OD, BORE, -da + 0.01, -L + db - 0.01)).union(b)
+    return _compound(*parts().values())
+
+
+own = reconstruction
+DATUMS = dict(large_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0], note="KF40 face"),
+              small_face=dict(origin=[0, 0, -L], normal=[0, 0, -1], xref=[1, 0, 0], note="KF25 face"))
+
+def vendor():
+    return None
 
 
 def build(source: str = "auto", **kw):
-    """(Workplane, source used). Lesker's STEP from cad/vendor-cache/ when part.yaml lists it and the hash
-    matches, otherwise the reconstruction from Lesker's drawing. Options (kw) always use the reconstruction."""
+    """(workplane, source used), the cad/library/libcad.py convention: Lesker's STEP from cad/vendor-cache/ when
+    part.yaml lists it and the hash matches, otherwise the reconstruction ("drawing"). Options (kw) always use the
+    reconstruction."""
     if kw:
         return reconstruction(**kw), "drawing"
     return libcad.choose(Path(__file__).parent, reconstruction, source)
 
 
 if __name__ == "__main__":
-    print(PN, round(build()[0].val().Volume() / 1000, 2), "cm3")
+    print(PN, round(sum(s.Volume() for s in build()[0].solids().vals()) / 1000, 3), "cm3")

@@ -29,14 +29,14 @@ centering_rings_kf:               # QFxx-SRV: metal ring (lip and web) plus O-ri
   oring_cord: {value: 5.334, in: 0.210, u: 0.01, note: "AS568 -3xx; Lesker O-V314, -V320, -V326, -V330"}
   oring_center_d_in_mesh: {QF16: 23.749, QF25: 34.188, QF40: 45.974, QF50: 58.674, u: 0.01, note: "free AS568 IDs 0.725, 1.136, 1.600, 2.100 in. plus the cord; QF16, QF40 and QF50 overlap the metal web in Lesker's model"}
 iso63_centering_ring:             # QF63-SAVR
-  lip_id: {value: 66.802, u: 0.01, note: "Lesker ISO note Table 1: 66.8"}
+  lip_id: {value: 66.802, u: 0.01, note: "Lesker ISO note Table 1: 66.8; at the lip ends: the lip's ID is 66.388 between lead-in tapers (S3 section)"}
   lip_od: {value: 69.596, in: 2.740, u: 0.01, note: "Table 1 prints 70 nominal; fits F0450XQF63's 70.004 counterbore with 0.20 radial clearance"}
   lip_length: {value: 7.925, in: 0.312, u: 0.01}
   web_thickness: {value: 3.914, in: 0.154, u: 0.01, note: "Table 1 0.154 in. (3.9); the closed ISO joint's gap"}
-  inner_web_od: {value: 78.064, u: 0.02}
-  oring_center_d: {value: 81.27, u: 0.03}
+  inner_web_od: {value: null, note: "S2 read 78.064, but that is where the free O-ring crosses the web faces: the model is one merged shell, so the web OD and the outer ring ID lie inside the O-ring and are not measurable; the build sets them by rule (75.80, 87.60: the O-ring squeezed to the web fills 98 % of the gland)"}
+  oring_center_d: {value: 81.686, u: 0.02, note: "from the O-ring section's axial extremes (S2's 81.27 was a vertex-level artifact)"}
   oring_cord: {value: 5.32, u: 0.03, note: "Lesker O-V336 (AS568-336, 2.850 x 0.210 in.) stretched about 5 %"}
-  outer_ring: {id: 85.308, od: 94.996, thickness: 3.914, spring_groove: {depth: 1.14, width: 1.96, u: 0.05}}
+  outer_ring: {id: null, od: 94.996, thickness: 3.914, od_groove: {radius: 0.978, center_r: 47.503, bottom_r: 46.525, u: 0.02}, od_relief: {r: 47.204, z: [1.07, 1.76], u: 0.03}, note: "S2's id 85.308 was the O-ring crossing the face plane (see inner_web_od)"}
 iso63_k_flange_back_groove:       # from reconstruction 11 (F0450XQF63), used by the claw
   {k_t: 11.938, groove_inner_r: 40.005, groove_outer_r: 44.983, groove_depth: 2.032}
 claw_qf_ssc_alm:                  # profile in the clamp's own frame: x radial (outward = -x), y axial
@@ -64,7 +64,7 @@ bellows_mh_qf_b24:
   end_flange: {kf25_od: 39.878, bore: 24.000, cb: 26.416, cb_depth: 2.667, neck_od: 27.200, cuff_od: 37.500, length: 19.996,
                from_face: {rim_end: 3.048, taper_end: 4.746, neck_end: 15.520, cone_end: 18.493, cuff_end: 19.996},
                note: "a stub KF25 flange: 15 deg taper onto a 27.2 neck, a 30 deg cone out to the 37.5 cuff the end convolution is welded to"}
-  bend_radius: {centerline_min_single: 80.7, centerline_min_repeated: 120.7, rule: "Leybold p. 27 DN25 hose inside radius (63 single, 103 repeated) plus half the 36.0 OD; Lesker publishes none"}
+  bend_radius: {centerline_min_single: 81.0, centerline_min_repeated: 121.0, rule: "Leybold p. 27 DN25 hose inside radius (63 single, 103 repeated) plus half the 36.0 OD; Lesker publishes none (S2 wrote 80.7 and 120.7, an arithmetic slip corrected in S3)"}
 clamps:                           # common design (QF16, QF50 detailed; QF40 different maker; QF25 Lesker envelope only)
   groove_flank_deg: {value: 14.5, u: 0.2, note: "QF16 and QF50 both 0.2586 slope; contact at the flange's outer corner"}
   QF16-075-C: {ring_od: 42.400, width: 16.000, lip_r: 11.200, lip_flank_z: 5.893, bottom_r: 16.200, bottom_z: 4.600, gap: 2.0,
