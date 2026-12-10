@@ -248,9 +248,10 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
   bar, the panel joints, the bezel and the screen are fitted to within 1 to 4 mm. The screen leans back
   15.7° in its recess, and its 160 x 89 mm window agrees with a 7 in. 16:9 panel.
 - The measuring position. The active furnace's housing axis is at (−96.5 ± 1.3, 253.9 ± 4.4). The sample
-  (bore) axis is 9.3 ± 1.3 mm to its right, at x = −87.2. Two features locate it independently, the
-  measuring head and the SiC furnace's finned cap (9.5 ± 1.3 mm), so the furnace housing is eccentric to
-  its bore.
+  (bore) axis is 9.3 ± 1.3 mm to its right, at x = −87.2. Two features in the S1 p.1 render locate it
+  independently, the measuring head and the SiC furnace's finned cap (9.5 ± 1.3 mm), so the furnace
+  housing is eccentric to its bore. On the real unit the caps are not a guide to the bore: V9 sees the
+  second housing's cap centered in x (`fit/caps_video.py`).
 - The SiC furnace's rings, band and cap; the steel furnace's parked position and heights. The Select's
   SiC furnace sits 16.8 ± 6 mm lower than the Supreme's.
 - The hoist tower's depth, height, cap and base block, fitted in three views.
