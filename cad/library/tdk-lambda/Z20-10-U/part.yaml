@@ -77,6 +77,10 @@ validation:
     - {view: rear, iou: 0.9913, boundary_mean_mm: 0.127, boundary_p95_mm: 0.667, shift_mm: [-0.08, 0.17]}
   video_frames:
     method: "recon/check_photos.py with the hand-read points in recon/photo_points.json: pinhole camera (principal point at the frame center, square pixels, no distortion); straight-on views by a focal-length scan with PnP; the 3/4 view by a joint fit to 20 panel points and the SAM 2.1 outline of the case and knobs, profiled over f; silhouette IoU of the full CAD against the SAM 2.1 mask inside the prompt box"
+    intrinsics: {model: "pinhole", frame_px: [1280, 720], principal_point_px: [640, 360], pixels: square, distortion: none,
+      f_px: {"V2 0:23 front_three_quarter": "1300 (1100 to 1600); 1375 from the vanishing points", "V2 0:55 rear_oblique": "4564 (2150 to 15360); 3190 to 4560 from the face corners, 3996 from their homography",
+             "V1 0:40 front_straight": "not constrained (4540 and up)", "V1 1:42 rear_straight": "not constrained (2830 and up)"},
+      note: "V2 changes zoom between shots, so each frame has its own f; YouTube frames carry no lens metadata"}
     views:
     - {view: "V1 0:40 front_straight", f_px: "not constrained (within 0.5 px RMS from 4540 up)", reprojection_rms_px: 1.33, reprojection_max_px: 1.98, n_points: 9, reprojection_rms_independent_px: 1.4, iou: 0.973, iou_at_short_f: 0.9744, boundary_mean_px: 2.74, scale_px_per_mm: 6.1, note: "the three vent points are not independent (the vent openings were taken from this frame); without them 1.4 px RMS over the 4 corners and 2 display windows. Before the vents were taken from the frame: 3.67 px RMS, the vents off by up to 2 mm"}
     - {view: "V1 1:42 rear_straight", f_px: "not constrained (within 0.5 px RMS from 2830 up)", reprojection_rms_px: 3.23, reprojection_max_px: 4.89, n_points: 10, iou: 0.9634, iou_at_short_f: 0.9876, boundary_mean_px: 4.5, scale_px_per_mm: 6.5}
