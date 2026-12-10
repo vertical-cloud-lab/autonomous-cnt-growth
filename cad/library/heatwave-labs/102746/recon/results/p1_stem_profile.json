@@ -4,35 +4,37 @@
   "diameter": 6.254,
   "length": 25.699
  },
- "visible_below_button_mm": [
+ "sides_visible_below_button_mm": [
   13.3,
   25.1
  ],
- "note": "the button hides the stem's silhouette for its first 13.3 mm below the back face (0.3 mm margin); only heights seen past the button are used",
+ "note": "the button hides the stem's sides for its first 13.0 mm below the back face; heights from 13.3 mm (0.3 mm margin) to 25.1 mm are used",
  "diameter_mm": {
   "median": 6.234,
   "p5": 6.173,
   "p95": 6.307,
   "rms_about_median": 0.044,
-  "from_13_to_25_7_mm": [
-   6.167,
-   6.355
-  ]
+  "min": 6.167,
+  "max": 6.355
  },
- "narrowest_0p8mm_window": {
-  "below_button_mm": 21.05,
-  "mean_diameter_mm": 6.176
- },
- "where_the_01_groove_would_be": {
-  "below_button_mm": [
+ "clip_groove": {
+  "outline": "cannot show it: the groove's upper lip hides it from the silhouette at this camera's elevation",
+  "where_the_01_groove_would_be_below_button_mm": [
    13.25,
    14.02
   ],
-  "diameter_within_1p5mm": [
-   6.167,
-   6.305
+  "front_visible_below_button_mm": [
+   10.4,
+   25.1
   ],
-  "a_groove_would_give_mm": 5.334
+  "front_gray_there": [
+   172.5,
+   174.7
+  ],
+  "front_max_abs_dev_from_2mm_median_there": 2.1,
+  "front_max_abs_dev_from_2mm_median_anywhere": 2.2,
+  "front_dev_rms_anywhere": 0.79,
+  "reading": "no band where the groove would be; the face's run grooves show as dark stripes 60-80 gray levels deep in the same photo, but the stem's lighting differs, so this is low-confidence evidence"
  },
  "px_per_mm_at_the_stem": 7.85,
  "profile": [
@@ -2752,6 +2754,1243 @@
     70.5,
     60.7
    ]
+  }
+ ],
+ "front_profile": [
+  {
+   "below_button_mm": 0.5,
+   "visible": false,
+   "gray": 252.0
+  },
+  {
+   "below_button_mm": 0.6,
+   "visible": false,
+   "gray": 252.0
+  },
+  {
+   "below_button_mm": 0.7,
+   "visible": false,
+   "gray": 252.1
+  },
+  {
+   "below_button_mm": 0.8,
+   "visible": false,
+   "gray": 252.2
+  },
+  {
+   "below_button_mm": 0.9,
+   "visible": false,
+   "gray": 251.7
+  },
+  {
+   "below_button_mm": 1.0,
+   "visible": false,
+   "gray": 251.0
+  },
+  {
+   "below_button_mm": 1.1,
+   "visible": false,
+   "gray": 251.6
+  },
+  {
+   "below_button_mm": 1.2,
+   "visible": false,
+   "gray": 252.0
+  },
+  {
+   "below_button_mm": 1.3,
+   "visible": false,
+   "gray": 251.7
+  },
+  {
+   "below_button_mm": 1.4,
+   "visible": false,
+   "gray": 250.6
+  },
+  {
+   "below_button_mm": 1.5,
+   "visible": false,
+   "gray": 248.9
+  },
+  {
+   "below_button_mm": 1.6,
+   "visible": false,
+   "gray": 247.6
+  },
+  {
+   "below_button_mm": 1.7,
+   "visible": false,
+   "gray": 246.3
+  },
+  {
+   "below_button_mm": 1.8,
+   "visible": false,
+   "gray": 243.1
+  },
+  {
+   "below_button_mm": 1.9,
+   "visible": false,
+   "gray": 239.4
+  },
+  {
+   "below_button_mm": 2.0,
+   "visible": false,
+   "gray": 234.8
+  },
+  {
+   "below_button_mm": 2.1,
+   "visible": false,
+   "gray": 229.9
+  },
+  {
+   "below_button_mm": 2.2,
+   "visible": false,
+   "gray": 224.8
+  },
+  {
+   "below_button_mm": 2.3,
+   "visible": false,
+   "gray": 218.6
+  },
+  {
+   "below_button_mm": 2.4,
+   "visible": false,
+   "gray": 212.6
+  },
+  {
+   "below_button_mm": 2.5,
+   "visible": false,
+   "gray": 209.2
+  },
+  {
+   "below_button_mm": 2.6,
+   "visible": false,
+   "gray": 205.5
+  },
+  {
+   "below_button_mm": 2.7,
+   "visible": false,
+   "gray": 201.4
+  },
+  {
+   "below_button_mm": 2.8,
+   "visible": false,
+   "gray": 198.5
+  },
+  {
+   "below_button_mm": 2.9,
+   "visible": false,
+   "gray": 196.4
+  },
+  {
+   "below_button_mm": 3.0,
+   "visible": false,
+   "gray": 193.8
+  },
+  {
+   "below_button_mm": 3.1,
+   "visible": false,
+   "gray": 191.1
+  },
+  {
+   "below_button_mm": 3.2,
+   "visible": false,
+   "gray": 188.8
+  },
+  {
+   "below_button_mm": 3.3,
+   "visible": false,
+   "gray": 186.3
+  },
+  {
+   "below_button_mm": 3.4,
+   "visible": false,
+   "gray": 183.8
+  },
+  {
+   "below_button_mm": 3.5,
+   "visible": false,
+   "gray": 182.8
+  },
+  {
+   "below_button_mm": 3.6,
+   "visible": false,
+   "gray": 182.7
+  },
+  {
+   "below_button_mm": 3.7,
+   "visible": false,
+   "gray": 181.0
+  },
+  {
+   "below_button_mm": 3.8,
+   "visible": false,
+   "gray": 179.4
+  },
+  {
+   "below_button_mm": 3.9,
+   "visible": false,
+   "gray": 179.0
+  },
+  {
+   "below_button_mm": 4.0,
+   "visible": false,
+   "gray": 178.7
+  },
+  {
+   "below_button_mm": 4.1,
+   "visible": false,
+   "gray": 178.4
+  },
+  {
+   "below_button_mm": 4.2,
+   "visible": false,
+   "gray": 177.7
+  },
+  {
+   "below_button_mm": 4.3,
+   "visible": false,
+   "gray": 176.9
+  },
+  {
+   "below_button_mm": 4.4,
+   "visible": false,
+   "gray": 176.0
+  },
+  {
+   "below_button_mm": 4.5,
+   "visible": false,
+   "gray": 175.1
+  },
+  {
+   "below_button_mm": 4.6,
+   "visible": false,
+   "gray": 174.4
+  },
+  {
+   "below_button_mm": 4.7,
+   "visible": false,
+   "gray": 173.8
+  },
+  {
+   "below_button_mm": 4.8,
+   "visible": false,
+   "gray": 173.3
+  },
+  {
+   "below_button_mm": 4.9,
+   "visible": false,
+   "gray": 173.1
+  },
+  {
+   "below_button_mm": 5.0,
+   "visible": false,
+   "gray": 173.1
+  },
+  {
+   "below_button_mm": 5.1,
+   "visible": false,
+   "gray": 172.6
+  },
+  {
+   "below_button_mm": 5.2,
+   "visible": false,
+   "gray": 172.0
+  },
+  {
+   "below_button_mm": 5.3,
+   "visible": false,
+   "gray": 172.1
+  },
+  {
+   "below_button_mm": 5.4,
+   "visible": false,
+   "gray": 172.2
+  },
+  {
+   "below_button_mm": 5.5,
+   "visible": false,
+   "gray": 172.2
+  },
+  {
+   "below_button_mm": 5.6,
+   "visible": false,
+   "gray": 172.3
+  },
+  {
+   "below_button_mm": 5.7,
+   "visible": false,
+   "gray": 172.6
+  },
+  {
+   "below_button_mm": 5.8,
+   "visible": false,
+   "gray": 172.4
+  },
+  {
+   "below_button_mm": 5.9,
+   "visible": false,
+   "gray": 172.2
+  },
+  {
+   "below_button_mm": 6.0,
+   "visible": false,
+   "gray": 172.3
+  },
+  {
+   "below_button_mm": 6.1,
+   "visible": false,
+   "gray": 172.4
+  },
+  {
+   "below_button_mm": 6.2,
+   "visible": false,
+   "gray": 172.0
+  },
+  {
+   "below_button_mm": 6.3,
+   "visible": false,
+   "gray": 171.9
+  },
+  {
+   "below_button_mm": 6.4,
+   "visible": false,
+   "gray": 172.2
+  },
+  {
+   "below_button_mm": 6.5,
+   "visible": false,
+   "gray": 171.7
+  },
+  {
+   "below_button_mm": 6.6,
+   "visible": false,
+   "gray": 170.6
+  },
+  {
+   "below_button_mm": 6.7,
+   "visible": false,
+   "gray": 170.4
+  },
+  {
+   "below_button_mm": 6.8,
+   "visible": false,
+   "gray": 170.3
+  },
+  {
+   "below_button_mm": 6.9,
+   "visible": false,
+   "gray": 170.0
+  },
+  {
+   "below_button_mm": 7.0,
+   "visible": false,
+   "gray": 169.8
+  },
+  {
+   "below_button_mm": 7.1,
+   "visible": false,
+   "gray": 169.9
+  },
+  {
+   "below_button_mm": 7.2,
+   "visible": false,
+   "gray": 169.6
+  },
+  {
+   "below_button_mm": 7.3,
+   "visible": false,
+   "gray": 169.0
+  },
+  {
+   "below_button_mm": 7.4,
+   "visible": false,
+   "gray": 168.7
+  },
+  {
+   "below_button_mm": 7.5,
+   "visible": false,
+   "gray": 168.6
+  },
+  {
+   "below_button_mm": 7.6,
+   "visible": false,
+   "gray": 167.9
+  },
+  {
+   "below_button_mm": 7.7,
+   "visible": false,
+   "gray": 167.2
+  },
+  {
+   "below_button_mm": 7.8,
+   "visible": false,
+   "gray": 167.4
+  },
+  {
+   "below_button_mm": 7.9,
+   "visible": false,
+   "gray": 167.5
+  },
+  {
+   "below_button_mm": 8.0,
+   "visible": false,
+   "gray": 167.5
+  },
+  {
+   "below_button_mm": 8.1,
+   "visible": false,
+   "gray": 167.6
+  },
+  {
+   "below_button_mm": 8.2,
+   "visible": false,
+   "gray": 167.8
+  },
+  {
+   "below_button_mm": 8.3,
+   "visible": false,
+   "gray": 167.0
+  },
+  {
+   "below_button_mm": 8.4,
+   "visible": false,
+   "gray": 165.8
+  },
+  {
+   "below_button_mm": 8.5,
+   "visible": false,
+   "gray": 165.3
+  },
+  {
+   "below_button_mm": 8.6,
+   "visible": false,
+   "gray": 164.9
+  },
+  {
+   "below_button_mm": 8.7,
+   "visible": false,
+   "gray": 164.6
+  },
+  {
+   "below_button_mm": 8.8,
+   "visible": false,
+   "gray": 164.3
+  },
+  {
+   "below_button_mm": 8.9,
+   "visible": false,
+   "gray": 164.2
+  },
+  {
+   "below_button_mm": 9.0,
+   "visible": false,
+   "gray": 163.9
+  },
+  {
+   "below_button_mm": 9.1,
+   "visible": false,
+   "gray": 163.6
+  },
+  {
+   "below_button_mm": 9.2,
+   "visible": false,
+   "gray": 163.0
+  },
+  {
+   "below_button_mm": 9.3,
+   "visible": false,
+   "gray": 162.4
+  },
+  {
+   "below_button_mm": 9.4,
+   "visible": false,
+   "gray": 162.6
+  },
+  {
+   "below_button_mm": 9.5,
+   "visible": false,
+   "gray": 162.9
+  },
+  {
+   "below_button_mm": 9.6,
+   "visible": false,
+   "gray": 162.3
+  },
+  {
+   "below_button_mm": 9.7,
+   "visible": false,
+   "gray": 161.7
+  },
+  {
+   "below_button_mm": 9.8,
+   "visible": false,
+   "gray": 160.9
+  },
+  {
+   "below_button_mm": 9.9,
+   "visible": false,
+   "gray": 160.8
+  },
+  {
+   "below_button_mm": 10.0,
+   "visible": false,
+   "gray": 161.7
+  },
+  {
+   "below_button_mm": 10.1,
+   "visible": false,
+   "gray": 163.1
+  },
+  {
+   "below_button_mm": 10.2,
+   "visible": false,
+   "gray": 165.1
+  },
+  {
+   "below_button_mm": 10.3,
+   "visible": false,
+   "gray": 166.2
+  },
+  {
+   "below_button_mm": 10.4,
+   "visible": true,
+   "gray": 167.0
+  },
+  {
+   "below_button_mm": 10.5,
+   "visible": true,
+   "gray": 167.3
+  },
+  {
+   "below_button_mm": 10.6,
+   "visible": true,
+   "gray": 167.6
+  },
+  {
+   "below_button_mm": 10.7,
+   "visible": true,
+   "gray": 168.1
+  },
+  {
+   "below_button_mm": 10.8,
+   "visible": true,
+   "gray": 168.4
+  },
+  {
+   "below_button_mm": 10.9,
+   "visible": true,
+   "gray": 168.1
+  },
+  {
+   "below_button_mm": 11.0,
+   "visible": true,
+   "gray": 167.9
+  },
+  {
+   "below_button_mm": 11.1,
+   "visible": true,
+   "gray": 167.8
+  },
+  {
+   "below_button_mm": 11.2,
+   "visible": true,
+   "gray": 167.6
+  },
+  {
+   "below_button_mm": 11.3,
+   "visible": true,
+   "gray": 167.4
+  },
+  {
+   "below_button_mm": 11.4,
+   "visible": true,
+   "gray": 167.4
+  },
+  {
+   "below_button_mm": 11.5,
+   "visible": true,
+   "gray": 167.5
+  },
+  {
+   "below_button_mm": 11.6,
+   "visible": true,
+   "gray": 167.2
+  },
+  {
+   "below_button_mm": 11.7,
+   "visible": true,
+   "gray": 167.0
+  },
+  {
+   "below_button_mm": 11.8,
+   "visible": true,
+   "gray": 166.8
+  },
+  {
+   "below_button_mm": 11.9,
+   "visible": true,
+   "gray": 166.6
+  },
+  {
+   "below_button_mm": 12.0,
+   "visible": true,
+   "gray": 166.4
+  },
+  {
+   "below_button_mm": 12.1,
+   "visible": true,
+   "gray": 166.5
+  },
+  {
+   "below_button_mm": 12.2,
+   "visible": true,
+   "gray": 167.1
+  },
+  {
+   "below_button_mm": 12.3,
+   "visible": true,
+   "gray": 167.5
+  },
+  {
+   "below_button_mm": 12.4,
+   "visible": true,
+   "gray": 167.8
+  },
+  {
+   "below_button_mm": 12.5,
+   "visible": true,
+   "gray": 167.9
+  },
+  {
+   "below_button_mm": 12.6,
+   "visible": true,
+   "gray": 167.9
+  },
+  {
+   "below_button_mm": 12.7,
+   "visible": true,
+   "gray": 169.3
+  },
+  {
+   "below_button_mm": 12.8,
+   "visible": true,
+   "gray": 171.1
+  },
+  {
+   "below_button_mm": 12.9,
+   "visible": true,
+   "gray": 172.5
+  },
+  {
+   "below_button_mm": 13.0,
+   "visible": true,
+   "gray": 173.7
+  },
+  {
+   "below_button_mm": 13.1,
+   "visible": true,
+   "gray": 174.2
+  },
+  {
+   "below_button_mm": 13.2,
+   "visible": true,
+   "gray": 174.5
+  },
+  {
+   "below_button_mm": 13.3,
+   "visible": true,
+   "gray": 174.7
+  },
+  {
+   "below_button_mm": 13.4,
+   "visible": true,
+   "gray": 174.7
+  },
+  {
+   "below_button_mm": 13.5,
+   "visible": true,
+   "gray": 174.4
+  },
+  {
+   "below_button_mm": 13.6,
+   "visible": true,
+   "gray": 174.2
+  },
+  {
+   "below_button_mm": 13.7,
+   "visible": true,
+   "gray": 174.0
+  },
+  {
+   "below_button_mm": 13.8,
+   "visible": true,
+   "gray": 173.7
+  },
+  {
+   "below_button_mm": 13.9,
+   "visible": true,
+   "gray": 173.3
+  },
+  {
+   "below_button_mm": 14.0,
+   "visible": true,
+   "gray": 172.5
+  },
+  {
+   "below_button_mm": 14.1,
+   "visible": true,
+   "gray": 171.8
+  },
+  {
+   "below_button_mm": 14.2,
+   "visible": true,
+   "gray": 172.2
+  },
+  {
+   "below_button_mm": 14.3,
+   "visible": true,
+   "gray": 172.6
+  },
+  {
+   "below_button_mm": 14.4,
+   "visible": true,
+   "gray": 172.3
+  },
+  {
+   "below_button_mm": 14.5,
+   "visible": true,
+   "gray": 171.8
+  },
+  {
+   "below_button_mm": 14.6,
+   "visible": true,
+   "gray": 170.5
+  },
+  {
+   "below_button_mm": 14.7,
+   "visible": true,
+   "gray": 169.6
+  },
+  {
+   "below_button_mm": 14.8,
+   "visible": true,
+   "gray": 169.6
+  },
+  {
+   "below_button_mm": 14.9,
+   "visible": true,
+   "gray": 170.0
+  },
+  {
+   "below_button_mm": 15.0,
+   "visible": true,
+   "gray": 170.8
+  },
+  {
+   "below_button_mm": 15.1,
+   "visible": true,
+   "gray": 171.3
+  },
+  {
+   "below_button_mm": 15.2,
+   "visible": true,
+   "gray": 171.4
+  },
+  {
+   "below_button_mm": 15.3,
+   "visible": true,
+   "gray": 171.4
+  },
+  {
+   "below_button_mm": 15.4,
+   "visible": true,
+   "gray": 171.4
+  },
+  {
+   "below_button_mm": 15.5,
+   "visible": true,
+   "gray": 171.9
+  },
+  {
+   "below_button_mm": 15.6,
+   "visible": true,
+   "gray": 172.5
+  },
+  {
+   "below_button_mm": 15.7,
+   "visible": true,
+   "gray": 172.8
+  },
+  {
+   "below_button_mm": 15.8,
+   "visible": true,
+   "gray": 173.2
+  },
+  {
+   "below_button_mm": 15.9,
+   "visible": true,
+   "gray": 172.9
+  },
+  {
+   "below_button_mm": 16.0,
+   "visible": true,
+   "gray": 172.5
+  },
+  {
+   "below_button_mm": 16.1,
+   "visible": true,
+   "gray": 171.9
+  },
+  {
+   "below_button_mm": 16.2,
+   "visible": true,
+   "gray": 171.4
+  },
+  {
+   "below_button_mm": 16.3,
+   "visible": true,
+   "gray": 171.0
+  },
+  {
+   "below_button_mm": 16.4,
+   "visible": true,
+   "gray": 170.9
+  },
+  {
+   "below_button_mm": 16.5,
+   "visible": true,
+   "gray": 171.1
+  },
+  {
+   "below_button_mm": 16.6,
+   "visible": true,
+   "gray": 171.4
+  },
+  {
+   "below_button_mm": 16.7,
+   "visible": true,
+   "gray": 171.7
+  },
+  {
+   "below_button_mm": 16.8,
+   "visible": true,
+   "gray": 172.3
+  },
+  {
+   "below_button_mm": 16.9,
+   "visible": true,
+   "gray": 173.3
+  },
+  {
+   "below_button_mm": 17.0,
+   "visible": true,
+   "gray": 173.4
+  },
+  {
+   "below_button_mm": 17.1,
+   "visible": true,
+   "gray": 173.2
+  },
+  {
+   "below_button_mm": 17.2,
+   "visible": true,
+   "gray": 173.1
+  },
+  {
+   "below_button_mm": 17.3,
+   "visible": true,
+   "gray": 173.1
+  },
+  {
+   "below_button_mm": 17.4,
+   "visible": true,
+   "gray": 173.0
+  },
+  {
+   "below_button_mm": 17.5,
+   "visible": true,
+   "gray": 172.9
+  },
+  {
+   "below_button_mm": 17.6,
+   "visible": true,
+   "gray": 172.9
+  },
+  {
+   "below_button_mm": 17.7,
+   "visible": true,
+   "gray": 173.0
+  },
+  {
+   "below_button_mm": 17.8,
+   "visible": true,
+   "gray": 172.4
+  },
+  {
+   "below_button_mm": 17.9,
+   "visible": true,
+   "gray": 171.9
+  },
+  {
+   "below_button_mm": 18.0,
+   "visible": true,
+   "gray": 172.2
+  },
+  {
+   "below_button_mm": 18.1,
+   "visible": true,
+   "gray": 172.4
+  },
+  {
+   "below_button_mm": 18.2,
+   "visible": true,
+   "gray": 172.3
+  },
+  {
+   "below_button_mm": 18.3,
+   "visible": true,
+   "gray": 172.2
+  },
+  {
+   "below_button_mm": 18.4,
+   "visible": true,
+   "gray": 172.2
+  },
+  {
+   "below_button_mm": 18.5,
+   "visible": true,
+   "gray": 172.3
+  },
+  {
+   "below_button_mm": 18.6,
+   "visible": true,
+   "gray": 172.6
+  },
+  {
+   "below_button_mm": 18.7,
+   "visible": true,
+   "gray": 172.8
+  },
+  {
+   "below_button_mm": 18.8,
+   "visible": true,
+   "gray": 172.6
+  },
+  {
+   "below_button_mm": 18.9,
+   "visible": true,
+   "gray": 172.7
+  },
+  {
+   "below_button_mm": 19.0,
+   "visible": true,
+   "gray": 173.1
+  },
+  {
+   "below_button_mm": 19.1,
+   "visible": true,
+   "gray": 173.1
+  },
+  {
+   "below_button_mm": 19.2,
+   "visible": true,
+   "gray": 173.0
+  },
+  {
+   "below_button_mm": 19.3,
+   "visible": true,
+   "gray": 172.9
+  },
+  {
+   "below_button_mm": 19.4,
+   "visible": true,
+   "gray": 172.9
+  },
+  {
+   "below_button_mm": 19.5,
+   "visible": true,
+   "gray": 172.9
+  },
+  {
+   "below_button_mm": 19.6,
+   "visible": true,
+   "gray": 172.9
+  },
+  {
+   "below_button_mm": 19.7,
+   "visible": true,
+   "gray": 172.7
+  },
+  {
+   "below_button_mm": 19.8,
+   "visible": true,
+   "gray": 172.5
+  },
+  {
+   "below_button_mm": 19.9,
+   "visible": true,
+   "gray": 172.8
+  },
+  {
+   "below_button_mm": 20.0,
+   "visible": true,
+   "gray": 173.2
+  },
+  {
+   "below_button_mm": 20.1,
+   "visible": true,
+   "gray": 172.9
+  },
+  {
+   "below_button_mm": 20.2,
+   "visible": true,
+   "gray": 172.6
+  },
+  {
+   "below_button_mm": 20.3,
+   "visible": true,
+   "gray": 172.6
+  },
+  {
+   "below_button_mm": 20.4,
+   "visible": true,
+   "gray": 172.7
+  },
+  {
+   "below_button_mm": 20.5,
+   "visible": true,
+   "gray": 173.1
+  },
+  {
+   "below_button_mm": 20.6,
+   "visible": true,
+   "gray": 173.6
+  },
+  {
+   "below_button_mm": 20.7,
+   "visible": true,
+   "gray": 174.3
+  },
+  {
+   "below_button_mm": 20.8,
+   "visible": true,
+   "gray": 174.8
+  },
+  {
+   "below_button_mm": 20.9,
+   "visible": true,
+   "gray": 174.8
+  },
+  {
+   "below_button_mm": 21.0,
+   "visible": true,
+   "gray": 174.7
+  },
+  {
+   "below_button_mm": 21.1,
+   "visible": true,
+   "gray": 174.6
+  },
+  {
+   "below_button_mm": 21.2,
+   "visible": true,
+   "gray": 174.6
+  },
+  {
+   "below_button_mm": 21.3,
+   "visible": true,
+   "gray": 174.8
+  },
+  {
+   "below_button_mm": 21.4,
+   "visible": true,
+   "gray": 174.8
+  },
+  {
+   "below_button_mm": 21.5,
+   "visible": true,
+   "gray": 174.3
+  },
+  {
+   "below_button_mm": 21.6,
+   "visible": true,
+   "gray": 174.2
+  },
+  {
+   "below_button_mm": 21.7,
+   "visible": true,
+   "gray": 174.3
+  },
+  {
+   "below_button_mm": 21.8,
+   "visible": true,
+   "gray": 174.5
+  },
+  {
+   "below_button_mm": 21.9,
+   "visible": true,
+   "gray": 174.8
+  },
+  {
+   "below_button_mm": 22.0,
+   "visible": true,
+   "gray": 175.0
+  },
+  {
+   "below_button_mm": 22.1,
+   "visible": true,
+   "gray": 175.1
+  },
+  {
+   "below_button_mm": 22.2,
+   "visible": true,
+   "gray": 175.4
+  },
+  {
+   "below_button_mm": 22.3,
+   "visible": true,
+   "gray": 175.8
+  },
+  {
+   "below_button_mm": 22.4,
+   "visible": true,
+   "gray": 176.1
+  },
+  {
+   "below_button_mm": 22.5,
+   "visible": true,
+   "gray": 176.2
+  },
+  {
+   "below_button_mm": 22.6,
+   "visible": true,
+   "gray": 176.1
+  },
+  {
+   "below_button_mm": 22.7,
+   "visible": true,
+   "gray": 175.9
+  },
+  {
+   "below_button_mm": 22.8,
+   "visible": true,
+   "gray": 175.8
+  },
+  {
+   "below_button_mm": 22.9,
+   "visible": true,
+   "gray": 175.8
+  },
+  {
+   "below_button_mm": 23.0,
+   "visible": true,
+   "gray": 175.8
+  },
+  {
+   "below_button_mm": 23.1,
+   "visible": true,
+   "gray": 175.8
+  },
+  {
+   "below_button_mm": 23.2,
+   "visible": true,
+   "gray": 175.6
+  },
+  {
+   "below_button_mm": 23.3,
+   "visible": true,
+   "gray": 175.4
+  },
+  {
+   "below_button_mm": 23.4,
+   "visible": true,
+   "gray": 175.2
+  },
+  {
+   "below_button_mm": 23.5,
+   "visible": true,
+   "gray": 175.0
+  },
+  {
+   "below_button_mm": 23.6,
+   "visible": true,
+   "gray": 174.8
+  },
+  {
+   "below_button_mm": 23.7,
+   "visible": true,
+   "gray": 174.6
+  },
+  {
+   "below_button_mm": 23.8,
+   "visible": true,
+   "gray": 174.7
+  },
+  {
+   "below_button_mm": 23.9,
+   "visible": true,
+   "gray": 174.8
+  },
+  {
+   "below_button_mm": 24.0,
+   "visible": true,
+   "gray": 174.8
+  },
+  {
+   "below_button_mm": 24.1,
+   "visible": true,
+   "gray": 174.8
+  },
+  {
+   "below_button_mm": 24.2,
+   "visible": true,
+   "gray": 175.0
+  },
+  {
+   "below_button_mm": 24.3,
+   "visible": true,
+   "gray": 175.2
+  },
+  {
+   "below_button_mm": 24.4,
+   "visible": true,
+   "gray": 174.6
+  },
+  {
+   "below_button_mm": 24.5,
+   "visible": true,
+   "gray": 173.8
+  },
+  {
+   "below_button_mm": 24.6,
+   "visible": true,
+   "gray": 173.1
+  },
+  {
+   "below_button_mm": 24.7,
+   "visible": true,
+   "gray": 172.6
+  },
+  {
+   "below_button_mm": 24.8,
+   "visible": true,
+   "gray": 173.1
+  },
+  {
+   "below_button_mm": 24.9,
+   "visible": true,
+   "gray": 173.7
+  },
+  {
+   "below_button_mm": 25.0,
+   "visible": true,
+   "gray": 173.2
+  },
+  {
+   "below_button_mm": 25.1,
+   "visible": true,
+   "gray": 172.5
   }
  ]
 }

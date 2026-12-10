@@ -73,7 +73,7 @@ class Params:
     dive_hole_d: float = 0.024   # holes and tunnels the wire takes inside the alumina: wire + 0.002 in. on the radius
                                  #   (kept off the groove's 0.026 so the solids are not tangent) (low)
     stem_d: float = 0.25         # D1 "Ø.25"; 101275 table "D" .250 (high)
-    clip_groove: bool = True     # D1 has it; P1 (2000) shows none (stem outline 13-25.7 mm below the button)
+    clip_groove: bool = True     # D1 has it; P1 (2000) shows no band on the stem's front where it would be (low)
     clip_groove_w: float = 0.03  # D1 ".03" (high)
     clip_groove_d: float = 0.02  # D1 ".02", radial; groove bottom 0.21 in. measured (high)
     tc_bore_d: float = 0.11      # D1 "Ø.11 Thru" (high)
@@ -100,7 +100,7 @@ P = Params()
 # The photographed unit (P1, camera date 2000-07-15, before D1's 2004 drawing and its 2007 dash numbers), as
 # measured in recon/. Where P1 agrees with D1 within D1's +-.020 in. general tolerance the measured value is
 # still used, so this variant is the photographed part; what differs beyond tolerance is the field (Ø0.720
-# in. against 0.84), 12 runs, the open bore, no clip groove, the leads' y (4.87 mm against 3.86, low: one view
+# in. against 0.84), 12 runs, the open bore, probably no clip groove, the leads' y (4.87 mm against 3.86, low: one view
 # trades it against the lead length) and the -x lead, 1.03 mm short of 1.25 in.
 PHOTO = replace(
     P,
@@ -108,8 +108,9 @@ PHOTO = replace(
     n_runs=12,                # P1 rectified floor: 12 runs (all 40 refits) (high: counted)
     run_pitch=1.509 / IN,     # P1: 1.509 mm (1.507-1.511) (medium)
     stem_d=6.23 / IN,         # P1: 6.222 mm (6.189-6.250, p1_mc.py); the width profile's median 6.234 (p1_stem_profile.py) (medium)
-    clip_groove=False,        # P1: Ø6.17-6.36 mm wherever the stem is seen past the button (13.3-25.1 mm below it), also
-                              # at 13.3-14.0 mm, where a -01 groove would narrow it to 5.33 (p1_stem_profile.py) (medium)
+    clip_groove=False,        # P1: the stem's front is smooth where a -01 groove would be (13.3-14.0 mm below the button,
+                              # within 2.1 gray levels of its running median); the outline cannot show one from this
+                              # view (p1_stem_profile.py) (low)
     tc_bore_top=None,         # P1: a dark hole Ø2.35 mm (2.62 mm at a 0.3 threshold), 0.14, 0.36 mm off axis (p1_mc.py):
                               # the open Ø2.79 mm bore seen 47 deg off its axis (medium)
     lead_len=31.42 / IN,      # P1: 30.72 and 32.12 mm (mean; the +x lead is bent out 2.6 mm), with D1's length as prior (low)
@@ -590,7 +591,7 @@ def _interference(a: cq.Shape, b: cq.Shape) -> float:
 
 def check(p: Params | None = None) -> list[tuple[str, bool, str]]:
     """Fidelity and sanity checks: every dimension HeatWave puts on its drawings, measured on the model,
-    against the drawing (limit 2 %, the fidelity rule for mating and envelope dimensions); the photo
+    against the drawing (limit 0.1 %: published dimensions are built exactly); the photo
     variant against its measurements (recon/results/p1_mc.json); the element as one wire from lead to
     lead, clear of the alumina; and the datums in part.yaml against the code."""
     R = []
@@ -699,7 +700,7 @@ def _arc_radius(pc) -> float:
 
 def _photo_checks() -> list[tuple[str, bool, str]]:
     """The photo-2000 variant reproduces what recon/ measured on P1 (median of the 40 refits), within 2 %
-    or the refits' 16-84 % range, whichever is wider."""
+    or half the refits' 16-84 % range, whichever is wider."""
     import json
     f = Path(__file__).with_name("recon") / "results" / "p1_mc.json"
     if not f.exists():

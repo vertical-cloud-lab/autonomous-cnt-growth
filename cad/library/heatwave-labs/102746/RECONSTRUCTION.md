@@ -74,7 +74,7 @@ and sha256, and every overlay or side-by-side that shows them stays in `/tmp`.
 |---|---|---|---|---|
 | P1 photo, 258 × 356 px | photo-2000 | f 1872 px (σ 43; MC 1869–2185), pp (128.5, 177.5), no distortion; 224 mm away, 42.8° above the face | 0.978 vs the outline mask, 0.961 vs SAM 2.1; button 0.990, stem 0.973, leads 0.80 and 0.86 | outline 0.83 px RMS; rim crease 0.27 px; field circle 1.18 px; runs 0.80 px |
 | P1 photo | drawn -01 | same | 0.925 | outline 6.4 px RMS: the size of the photo-vs-drawing difference |
-| D1 side view | -01 | orthographic, 31.06 px/mm at 400 dpi (1.37 % under 2:1) | 0.976; button 0.993, stem 0.971, lead 0.895 | outline 0.061 mm RMS, 0.52 mm max (the clip groove, drawn 0.66 mm off its table value) |
+| D1 side view | -01 | orthographic, 31.06 px/mm at 400 dpi (1.37 % under 2:1) | 0.976; button 0.993, stem 0.971, lead 0.895 | outline 0.061 mm RMS, 0.52 mm max (the clip groove, drawn about 0.64 mm off its table value) |
 | D1 face view | -01 | orthographic, 31.18 px/mm (0.99 % under 2:1) | 0.987; visible wire 0.892 | 14 runs in both; run centers 0.030 mm RMS |
 
 ## Fit per dimension (photo-2000 against P1)
@@ -111,8 +111,8 @@ spread, and one view cannot do better there.
   under the rim, alternating, and the outer two start at the lead holes. D1's face view matches the model's run centers to 0.030 mm RMS.
 - **The photographed unit's envelope,** field, runs, leads and recess depth, to the spreads above.
 - **The photo and drawing really differ in places.** The photographed unit has a Ø18.30 mm field against the
-  drawn 0.84 in., 12 runs against 14, an open bore against none drawn, no clip groove (the stem's width profile, `recon/p1_stem_profile.py`,
-  stays at Ø6.17–6.27 mm where a -01's groove would narrow it to 5.33), and bent leads of
+  drawn 0.84 in., 12 runs against 14, an open bore against none drawn, probably no clip groove (low confidence: the stem's front is smooth where a -01's
+  groove would be, `recon/p1_stem_profile.py`; the outline cannot show a groove from this view), and bent leads of
   unequal length (the −x lead 1.03 mm short). Its leads also leave the button 1.0 mm (0.040 in.) farther off
   the axis in y, though one view trades that against the lead length (low confidence). Its thickness, stem
   and lead x are inside D1's ±0.020 in.
@@ -130,7 +130,7 @@ spread, and one view cannot do better there.
 - **The lead coil's pitch** (close-wound assumed) **and the lead material** (Pt/Rh assumed).
 - **One unexplained residual on the photo.** On the near side, the rim hides the floor. In the face rectified at
   the floor's depth (1.31 mm), a sharp rim edge on the fitted Ø18.20 mm circle would cut the runs off 1.31 mm
-  inside it. The middle eight of the 12 runs end a median 0.95 mm (0.69–1.06) inside it instead
+  inside it. The middle eight of the 12 runs end a median 0.95 mm (0.69–1.06 across the eight) inside it instead
   (`recon/results/p1_face.json`, `floor.runs`). So the near rim's occluding edge sits about 0.36 mm farther
   out than the fitted circle.
   Measured directly by sector (`recon/p1_field_edge.py`), the near rim's edge at the rim top is at r 9.36 mm
@@ -161,7 +161,7 @@ python $D/recon/p1_calib.py && python $D/recon/p1_refine.py
 python $D/recon/p1_mc.py --n 40 --seed 1 --procs 4
 python $D/recon/p1_rectify.py && python $D/recon/p1_segment.py
 python $D/recon/p1_field_edge.py             # the near-rim residual by sector
-python $D/recon/p1_stem_profile.py           # the stem's diameter along its length: no clip groove
+python $D/recon/p1_stem_profile.py           # the stem's diameter, and its front where a groove would be
 python $D/build.py                          # 58 checks, exit 1 on a failure
 xvfb-run -a -s "-screen 0 1920x1080x24" python $D/recon/p1_validate.py
 xvfb-run -a -s "-screen 0 1920x1080x24" python $D/recon/d1_validate.py

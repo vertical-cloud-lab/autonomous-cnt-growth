@@ -43,11 +43,10 @@ the drawing's views or on the calibrated photo, and each view is scored with the
 
 The element is modeled as the one wire D1's face view draws. Each inner run dives into the alumina at one
 end and passes under the rim at the other, the outer two start at the lead holes, and buried turns join
-them. The recess depth (1.35 mm ±0.06) comes
-from the photo. The photographed unit (2000) differs from the drawing (2004) beyond tolerance: Ø18.3 mm
-field, 12 runs, an open bore, no clip groove, and leads placed and bent differently. It is kept as the `photo-2000` variant, and the
-differences are questions for the quote. The side view also draws the clip groove 0.66 mm farther from the
-stem end than its tabulated B = 0.46 in.; the model follows the table. The per-dimension table with
+them. The recess depth (1.35 mm ±0.06) comes from the photo. The photographed unit (2000) differs from the drawing (2004) beyond tolerance: Ø18.3 mm
+field, 12 runs, an open bore, probably no clip groove, and leads placed and bent differently. It is kept
+as the `photo-2000` variant, and the differences are questions for the quote. The side view also draws the
+clip groove about 0.64 mm farther from the stem end than its tabulated B = 0.46 in.; the model follows the table. The per-dimension table with
 uncertainties is in [`RECONSTRUCTION.md`](RECONSTRUCTION.md) and `part.yaml` (`fidelity`).
 
 ![Orthographic views](out/views.png)
