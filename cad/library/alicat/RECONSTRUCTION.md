@@ -239,7 +239,7 @@ housing's silhouette fit on the S6 right unit reaches IoU 0.995.
    MFC's top face, which the layout does not model yet, but there is room: sweeping a 40 x 18 mm column up from
    each DB-9 (and a 14 mm one from each DC jack) through the built assembly, the first part met is at least
    173 mm away (Ar MFC: the preheat tube at 173; He and O2 mix: the inlet cap at 176; C2H4 and H2: nothing
-   within 400 mm). `design/growth/cad/model.py` with this model: no MFC in any interference pair; the
+   within 400 mm; [`validation/assembly_clearance.py`](validation/assembly_clearance.py)). `design/growth/cad/model.py` with this model: no MFC in any interference pair; the
    run-configuration interference check currently fails on parts from other reconstructions (cell cross with
    the stage and gate hardware, gate adapter, viewport flange and top reducer, metering valve with its
    brackets).
