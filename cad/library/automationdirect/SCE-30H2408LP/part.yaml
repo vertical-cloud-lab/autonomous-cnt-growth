@@ -1,0 +1,36 @@
+part_number: SCE-30H2408LP
+vendor: AutomationDirect
+manufacturer: Saginaw Control & Engineering
+description: Wall-mount enclosure, 30 x 24 x 8 in., carbon steel, NEMA 4/12, hinged door with quarter-turn latches
+link: https://www.automationdirect.com/pn/SCE-30H2408LP
+price_usd: {value: 650.00, basis: fetched, date: 2026-12-10}
+used_in: [control/bom-control.csv E817]
+frame: >-
+  Origin at the center of the outside back face (on the wall); X right facing the door, Y up, Z toward
+  the door. Subpanel front face at z = 30.5; door inside face at z = 228.5.
+vendor_cad:
+  terms: "AutomationDirect's drawings page says it 'retains the exclusive rights to all information included in these documents' and that it is 'provided for the exclusive use of Automationdirect.com customers' (https://support.automationdirect.com/docs/drawings.html); its terms of sale forbid copying its publications without written consent (https://cdn.automationdirect.com/static/legal/termsandconditionsofsale.pdf). Read 2026-12-10. Not committed."
+  files:
+    - file: SCE-30H2408LP.STEP
+      url: https://ftp.automationdirect.com/support/drawings/3d/step/SCE-30H2408LP.STEP
+      sha256: 1b72f2f984373856beb4eb3a20357a45da568fa7c69f4fb0124a53d6e3cdb3e1
+      bytes: 27933157
+      to_part_frame: {translate: [0, 0, 101.6]}
+drawing:
+  url: https://ftp.automationdirect.com/support/drawings/2d/SCE-30H2408LP.zip (SCE-30H2408LP.pdf)
+reconstruction:
+  - {feature: "body", value_mm: "609.6 x 762.0 x 203.2 (24.00 x 30.00 x 8.00 in.)", source: "drawing", confidence: "high"}
+  - {feature: "sheet thickness", value_mm: "1.9 (14 gauge)", source: "measured on Saginaw's STEP (back and door faces 1.9 apart)", confidence: "high"}
+  - {feature: "door", value_mm: "579.1 x 712.7 (22.80 x 28.06 in.), inside face at z 228.5", source: "drawing (size), STEP (position)", confidence: "high"}
+  - {feature: "door return flange", value_mm: "25.3 (meets the body's front edge)", source: "agent estimate", confidence: "low"}
+  - {feature: "latch protrusion", value_mm: "7.0", source: "measured on Saginaw's STEP", confidence: "medium"}
+  - {feature: "usable depth", value_mm: "198.1 (7.80 in.) from the subpanel face", source: "drawing; matches the STEP (228.5 - 30.5)", confidence: "high"}
+  - {feature: "hinges right, latches left", value_mm: "2 each", source: "drawing front view (hinge knuckles on the right)", confidence: "medium"}
+  - {feature: "wall-mount slots", value_mm: "0.44 in. slots on 457.2 x 792.2 (18.00 x 31.19 in.)", source: "drawing (bottom and rear views)", confidence: "high"}
+  - {feature: "feet overall", value_mm: "825.5 (32.50 in.)", source: "measured on Saginaw's STEP", confidence: "high"}
+  - {feature: "collar studs", value_mm: "19.25 x 25.25 in. pattern", source: "drawing (external rear view)", confidence: "high"}
+datums:
+  wall_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  mount_slots: {points: [[-228.6, -396.1, 0], [-228.6, 396.1, 0], [228.6, -396.1, 0], [228.6, 396.1, 0]], normal: [0, 0, -1]}
+  subpanel_face: {origin: [0, 0, 30.5], normal: [0, 0, 1]}
+  door_inside: {origin: [0, 0, 228.5], normal: [0, 0, -1]}

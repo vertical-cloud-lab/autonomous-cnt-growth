@@ -1,0 +1,24 @@
+part_number: WMZT2C10
+vendor: AutomationDirect
+manufacturer: Eaton
+description: Eaton WMZT miniature circuit breaker, UL 489, 2-pole, 10 A, C curve, current limiting, 10 kA, 35 mm rail
+link: https://www.automationdirect.com/pn/WMZT2C10
+price_usd: {value: 35.00, basis: fetched, date: 2026-12-10}
+used_in: [control/bom-control.csv E824]
+frame: DIN-rail library frame (X along the rail, Y up, Z out of the panel; origin on the rail centerline at the rail's front face).
+vendor_cad:
+  terms: "AutomationDirect lists a 2D drawing (DWG/PDF) but no STEP for WMZT2C10 (checked 2026-12-10)."
+  files: []
+drawing:
+  url: https://ftp.automationdirect.com/support/drawings/2d/WMZT2C10.zip (WMZT2C10.pdf)
+reconstruction:
+  - {feature: "width", value_mm: "35.4", source: "drawing WMZT2C10", confidence: "high"}
+  - {feature: "body height x depth to the front section", value_mm: "80.0 x 49.5", source: "drawing (WMZ series side view)", confidence: "high"}
+  - {feature: "front section height x depth", value_mm: "45.0 x 64.7 (71.1 with the toggle)", source: "drawing", confidence: "high"}
+  - {feature: "terminal screw pitch", value_mm: "66.0", source: "drawing", confidence: "high"}
+  - {feature: "rail centerline", value_mm: "mid-height", source: "agent assumption (not dimensioned)", confidence: "medium"}
+  - {feature: "toggle size, clip tab", value_mm: "12 x 10 x 6.4; 8 x 6", source: "6.4 protrusion from the drawing; the rest estimated", confidence: "low"}
+datums:
+  rail_seat: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  line_terminal: {origin: [0, 33.0, 43.5], normal: [0, 0, 1]}
+  load_terminal: {origin: [0, -33.0, 43.5], normal: [0, 0, 1]}

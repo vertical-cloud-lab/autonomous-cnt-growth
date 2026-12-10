@@ -1,0 +1,112 @@
+part_number: CWBS9-33-30C03
+vendor: AutomationDirect
+manufacturer: WEG
+description: WEG CWBS9 IEC safety contactor, 9 A, 24 VDC coil, 3 NO main plus mirror auxiliary contacts
+link: https://www.automationdirect.com/pn/CWBS9-33-30C03
+price_usd:
+  value: 108.0
+  basis: fetched
+  date: '2026-12-10'
+  note: in stock on the page
+used_in:
+- design/safety/bom.csv SF10
+frame: 'DIN-rail library frame: X along the rail, Y up the panel, Z out of the panel (toward the door); origin on
+  the rail centerline at the rail''s front (top-hat) face, centered along the rail. Place on a 35 x 7.5 mm rail
+  with the rail''s front face at the part''s z = 0.'
+vendor_cad:
+  terms: AutomationDirect's drawings page says it 'retains the exclusive rights to all information included in these
+    documents' and that it is 'provided for the exclusive use of Automationdirect.com customers' (https://support.automationdirect.com/docs/drawings.html);
+    its terms of sale say no part of its publications may be copied or reproduced without written consent (https://cdn.automationdirect.com/static/legal/termsandconditionsofsale.pdf).
+    Read 2026-12-10. Not committed; fetched into cad/vendor-cache/ by cad/library/fetch_vendor_cad.py.
+  files:
+  - file: CWBS9-33-30C03.STEP
+    url: https://cdn.automationdirect.com/static/drawings/3d/step/cwbs9-33-30c03.step
+    sha256: 77824fc385383890d1afff7438863a68aedcb7d5c51293e73c87ffdeff5894d9
+    bytes: 12827941
+    to_part_frame:
+      translate:
+      - 0.36
+      - -4.77
+      - 77.62
+drawing:
+  url: https://cdn.automationdirect.com/static/drawings/2d/CWBS9-33-30C03.zip (CWBS9-33-30C03.pdf)
+  note: screw-mount holes 4 x 4.5 mm on 35.0 x 70.0 mm; 98.7 mm to the base contactor's front
+reconstruction:
+- feature: envelope width x height x depth
+  value_mm: 44.80 x 78.40 x 137.45
+  source: measured on the vendor STEP in the part frame (2026-12-10)
+  confidence: high
+- feature: side silhouette (Y-Z outlines seen along X), extruded across the width
+  value_mm: 1 outline(s), 77 points, area 8079 mm2
+  source: measured on the vendor STEP, simplified to 0.25 mm
+  confidence: high for the outline; the front detail (terminals, LEDs, ports) is not reproduced
+- feature: housing width (stacking pitch) and side features
+  value_mm: 44.75 wide (x -22.40 to 22.35); 0 side feature box(es) outside it
+  source: 'vendor STEP: slices whose Y-Z extent is at least 60 % of the largest'
+  confidence: medium (the bus plug of one module enters its neighbor)
+- feature: rail centerline and seat
+  value_mm: rail center 37.07 above the bottom edge; seat 4.55 in front of the rearmost point
+  source: 'vendor STEP: center of the 35 mm gap in the groove or clip, found by slicing'
+  confidence: medium
+- feature: drawing check
+  value_mm: drawing W 45.0 H 78.4 D 137.5
+  source: https://cdn.automationdirect.com/static/drawings/2d/CWBS9-33-30C03.zip (CWBS9-33-30C03.pdf)
+  confidence: drawing values; see design/safety/out/cad/library_fidelity.md
+datums:
+  rail_seat:
+    origin:
+    - 0.0
+    - 0.0
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: rail centerline at the rail's front face; seat and centerline from slicing the vendor file (gap of the
+      35 mm rail groove)
+  front:
+    origin:
+    - 0.0
+    - 2.13
+    - 132.9
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+  left_side:
+    origin:
+    - -22.4
+    - 0.0
+    - 0.0
+    normal:
+    - -1.0
+    - 0.0
+    - 0.0
+    note: housing face; stacking pitch is the housing width
+  right_side:
+    origin:
+    - 22.35
+    - 0.0
+    - 0.0
+    normal:
+    - 1.0
+    - 0.0
+    - 0.0
+  top:
+    origin:
+    - 0.0
+    - 41.33
+    - 0.0
+    normal:
+    - 0.0
+    - 1.0
+    - 0.0
+  bottom:
+    origin:
+    - 0.0
+    - -37.07
+    - 0.0
+    normal:
+    - 0.0
+    - -1.0
+    - 0.0

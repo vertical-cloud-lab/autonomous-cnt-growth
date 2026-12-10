@@ -1,0 +1,71 @@
+part_number: PSD25-0P-0145H
+vendor: AutomationDirect
+manufacturer: ProSense
+description: ProSense PSD25 electronic pressure switch, 7.5-145 psig set point, 316 SS wetted, PNP, 1/4 in. male
+  NPT, M12
+link: https://www.automationdirect.com/pn/PSD25-0P-0145H
+price_usd:
+  value: 127.0
+  basis: fetched
+  date: '2026-12-10'
+  note: in stock on the page; made in Romania
+used_in:
+- design/safety/bom.csv SF17
+frame: +Z along the part's axis; origin on the axis at the reference face named in `datums`.
+vendor_cad:
+  terms: AutomationDirect's drawings page says it 'retains the exclusive rights to all information included in these
+    documents' and that it is 'provided for the exclusive use of Automationdirect.com customers' (https://support.automationdirect.com/docs/drawings.html);
+    its terms of sale say no part of its publications may be copied or reproduced without written consent (https://cdn.automationdirect.com/static/legal/termsandconditionsofsale.pdf).
+    Read 2026-12-10. Not committed; fetched into cad/vendor-cache/ by cad/library/fetch_vendor_cad.py.
+  files:
+  - file: PSD25-0P-0145H.STEP
+    url: https://ftp.automationdirect.com/support/drawings/3d/step/PSD25-0P-0145H.STEP
+    sha256: 989fd1e027da2f5e23567f417dffd5236ad9aeabdecf7019f8bd9c3e1047f426
+    bytes: 571680
+    to_part_frame:
+      rotate:
+      - axis:
+        - 1
+        - 0
+        - 0
+        deg: 90
+      translate:
+      - 0
+      - 0
+      - 0
+drawing:
+  url: https://ftp.automationdirect.com/support/drawings/2d/PSD25-0P-0145H.zip
+  note: origin at the tip of the 1/4 in. NPT thread; +Z toward the M12 connector; 27 mm hex
+reconstruction:
+- feature: envelope (diameter x length)
+  value_mm: 30.00 x 70.35
+  source: measured on the vendor STEP in the part frame (2026-12-10)
+  confidence: high
+- feature: radius profile along the axis, revolved
+  value_mm: 44 points
+  source: measured on the vendor STEP (max radius in 0.5 mm bins)
+  confidence: high for the outline; flats, threads and connector keys are round
+- feature: drawing check
+  value_mm: drawing 30.0 x 70.35 x 27.0
+  source: https://ftp.automationdirect.com/support/drawings/2d/PSD25-0P-0145H.zip
+  confidence: drawing values
+datums:
+  axis_origin:
+    origin:
+    - 0.0
+    - 0.0
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: origin at the tip of the 1/4 in. NPT thread; +Z toward the M12 connector; 27 mm hex
+  top:
+    origin:
+    - 0.0
+    - 0.0
+    - 70.35
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0

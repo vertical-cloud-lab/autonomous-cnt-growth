@@ -1,0 +1,122 @@
+part_number: SDR-120-24
+vendor: TRC Electronics
+manufacturer: MEAN WELL
+description: MEAN WELL SDR-120-24 DIN-rail supply, 24 VDC 5 A, PFC, DC-OK relay
+link: https://www.trcelectronics.com/products/mean-well-sdr-120-24
+price_usd:
+  value: 62.14
+  basis: fetched
+  date: '2026-12-10'
+  note: in stock on the page
+used_in:
+- design/safety/bom.csv SF11
+frame: 'DIN-rail library frame: X along the rail, Y up the panel, Z out of the panel (toward the door); origin on
+  the rail centerline at the rail''s front (top-hat) face, centered along the rail. Place on a 35 x 7.5 mm rail
+  with the rail''s front face at the part''s z = 0.'
+vendor_cad:
+  terms: MEAN WELL posts the 3D model as a zip on the product's datasheet path without sign-in; no redistribution
+    grant found on meanwell.com (checked 2026-12-10). Not committed; fetched into cad/vendor-cache/.
+  files:
+  - file: SDR-120.stp
+    url: https://www.meanwell.com/Upload/PDF/SDR-120/SDR-120-3D.zip
+    sha256: 110a97d82ac7937237f32a7a74cff4dc3b36a38685db4520be758257a0273947
+    bytes: 14731394
+    to_part_frame:
+      rotate:
+      - axis:
+        - 0
+        - 0
+        - 1
+        deg: 90
+      - axis:
+        - 1
+        - 0
+        - 0
+        deg: -90
+      translate:
+      - 32.74
+      - -11.4
+      - 105.5
+    member: SDR-120/SDR-120.stp
+drawing:
+  url: https://www.meanwell.com/Upload/PDF/SDR-120/SDR-120-SPEC.PDF (case 992A)
+  note: ''
+reconstruction:
+- feature: envelope width x height x depth
+  value_mm: 40.00 x 128.96 x 125.92
+  source: measured on the vendor STEP in the part frame (2026-12-10)
+  confidence: high
+- feature: side silhouette (Y-Z outlines seen along X), extruded across the width
+  value_mm: 1 outline(s), 64 points, area 14423 mm2
+  source: measured on the vendor STEP, simplified to 0.25 mm
+  confidence: high for the outline; the front detail (terminals, LEDs, ports) is not reproduced
+- feature: housing width (stacking pitch) and side features
+  value_mm: 40.00 wide (x -20.00 to 20.00); 0 side feature box(es) outside it
+  source: 'vendor STEP: slices whose Y-Z extent is at least 60 % of the largest'
+  confidence: medium (the bus plug of one module enters its neighbor)
+- feature: rail centerline and seat
+  value_mm: rail center 65.76 above the bottom edge; seat 6.86 in front of the rearmost point
+  source: 'vendor STEP: center of the 35 mm gap in the groove or clip, found by slicing'
+  confidence: 'medium: taken from the SDR-240 file (same case family), whose model includes the rail'
+- feature: drawing check
+  value_mm: drawing W 40.0 H 125.2 D 113.5
+  source: https://www.meanwell.com/Upload/PDF/SDR-120/SDR-120-SPEC.PDF (case 992A)
+  confidence: drawing values; see design/safety/out/cad/library_fidelity.md
+datums:
+  rail_seat:
+    origin:
+    - 0.0
+    - 0.0
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: 'rail centerline at the rail''s front face; medium: taken from the SDR-240 file (same case family), whose
+      model includes the rail'
+  front:
+    origin:
+    - 0.0
+    - -1.28
+    - 119.06
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+  left_side:
+    origin:
+    - -20.0
+    - 0.0
+    - 0.0
+    normal:
+    - -1.0
+    - 0.0
+    - 0.0
+    note: housing face; stacking pitch is the housing width
+  right_side:
+    origin:
+    - 20.0
+    - 0.0
+    - 0.0
+    normal:
+    - 1.0
+    - 0.0
+    - 0.0
+  top:
+    origin:
+    - 0.0
+    - 63.2
+    - 0.0
+    normal:
+    - 0.0
+    - 1.0
+    - 0.0
+  bottom:
+    origin:
+    - 0.0
+    - -65.76
+    - 0.0
+    normal:
+    - 0.0
+    - -1.0
+    - 0.0

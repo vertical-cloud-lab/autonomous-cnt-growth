@@ -1,0 +1,123 @@
+part_number: DN-T12-A
+vendor: AutomationDirect
+manufacturer: AutomationDirect (DINnector)
+description: DINnector screw feedthrough terminal block, 24-12 AWG, 20 A, gray, 35 mm rail (package of 100)
+link: https://www.automationdirect.com/pn/DN-T12-A
+price_usd:
+  value: 75.0
+  basis: fetched
+  date: '2026-12-10'
+  note: package of 100
+used_in:
+- control/bom-control.csv E821
+frame: 'DIN-rail library frame: X along the rail, Y up the panel, Z out of the panel (toward the door); origin on
+  the rail centerline at the rail''s front (top-hat) face, centered along the rail. Place on a 35 x 7.5 mm rail
+  with the rail''s front face at the part''s z = 0.'
+vendor_cad:
+  terms: AutomationDirect's drawings page says it 'retains the exclusive rights to all information included in these
+    documents' and that it is 'provided for the exclusive use of Automationdirect.com customers' (https://support.automationdirect.com/docs/drawings.html);
+    its terms of sale say no part of its publications may be copied or reproduced without written consent (https://cdn.automationdirect.com/static/legal/termsandconditionsofsale.pdf).
+    Read 2026-12-10. Not committed; fetched into cad/vendor-cache/ by cad/library/fetch_vendor_cad.py.
+  files:
+  - file: DN-T12-A.STEP
+    url: https://ftp.automationdirect.com/support/drawings/3d/step/DN-T12-A.STEP
+    sha256: c9b6b81221237b4dc06ac948659e7f2b240d32b515a74dc754b248fa04b11fb0
+    bytes: 404589
+    to_part_frame:
+      rotate:
+      - axis:
+        - 0
+        - 0
+        - 1
+        deg: 90
+      - axis:
+        - 0
+        - 1
+        - 0
+        deg: 90
+      translate:
+      - -2.5
+      - 0
+      - 0
+drawing:
+  url: https://cdn.automationdirect.com/static/specs/dinfeedthru.pdf
+  note: origin of AutomationDirect's file is on the rail centerline at the rail face
+reconstruction:
+- feature: envelope width x height x depth
+  value_mm: 5.00 x 46.98 x 41.20
+  source: measured on the vendor STEP in the part frame (2026-12-10)
+  confidence: high
+- feature: side silhouette (Y-Z outlines seen along X), extruded across the width
+  value_mm: 1 outline(s), 71 points, area 1297 mm2
+  source: measured on the vendor STEP, simplified to 0.25 mm
+  confidence: high for the outline; the front detail (terminals, LEDs, ports) is not reproduced
+- feature: housing width (stacking pitch) and side features
+  value_mm: 5.00 wide (x -2.50 to 2.50); 0 side feature box(es) outside it
+  source: 'vendor STEP: slices whose Y-Z extent is at least 60 % of the largest'
+  confidence: medium (the bus plug of one module enters its neighbor)
+- feature: rail centerline and seat
+  value_mm: rail center 24.78 above the bottom edge; seat 5.20 in front of the rearmost point
+  source: 'vendor STEP: center of the 35 mm gap in the groove or clip, found by slicing'
+  confidence: medium
+- feature: drawing check
+  value_mm: drawing W 5.2 H 47.0 D 41.2
+  source: https://cdn.automationdirect.com/static/specs/dinfeedthru.pdf
+  confidence: drawing values; see design/safety/out/cad/library_fidelity.md
+datums:
+  rail_seat:
+    origin:
+    - 0.0
+    - 0.0
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: rail centerline at the rail's front face; seat and centerline from slicing the vendor file (gap of the
+      35 mm rail groove)
+  front:
+    origin:
+    - 0.0
+    - -1.29
+    - 36.0
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+  left_side:
+    origin:
+    - -2.5
+    - 0.0
+    - 0.0
+    normal:
+    - -1.0
+    - 0.0
+    - 0.0
+    note: housing face; stacking pitch is the housing width
+  right_side:
+    origin:
+    - 2.5
+    - 0.0
+    - 0.0
+    normal:
+    - 1.0
+    - 0.0
+    - 0.0
+  top:
+    origin:
+    - 0.0
+    - 22.2
+    - 0.0
+    normal:
+    - 0.0
+    - 1.0
+    - 0.0
+  bottom:
+    origin:
+    - 0.0
+    - -24.78
+    - 0.0
+    normal:
+    - 0.0
+    - -1.0
+    - 0.0

@@ -1,0 +1,31 @@
+part_number: TL50GYRAQ
+vendor: DigiKey
+manufacturer: Banner Engineering
+description: TL50 tower light, 50 mm, green/yellow/red with standard audible element, 18-30 VDC, integral 5-pin M12 QD
+link: https://www.digikey.com/en/products/detail/banner-engineering-corporation/TL50GYRAQ/10653538
+price_usd: {value: 231.00, basis: fetched, date: 2026-12-10, note: "DigiKey (2170-TL50GYRAQ-ND), 163 in stock, Active, 6-week factory lead; read by the sourcing research run (DigiKey blocks this runner)"}
+used_in: [design/safety/bom.csv SF6]
+frame: >-
+  +Z up the light's axis; origin on the axis at the mounting face (top of the M30 x 1.5 threaded base).
+vendor_cad:
+  terms: >-
+    Banner publishes no STEP for TL50GYRAQ that could be found (2026-12-10); its current TL50B-GYRAQ has one
+    (212915_sm01_stp.stp, 186.2 mm tall, so a different model) and was used only for the base housing diameter.
+  files: []
+drawing:
+  url: https://info.bannerengineering.com/cs/groups/public/documents/literature/142406.pdf (Dimensions, page 5)
+reconstruction:
+  - {feature: "diameter", value_mm: "50.0", source: "datasheet 142406", confidence: "high"}
+  - {feature: "tower height H (3 colors, standard audible)", value_mm: "173.4", source: "datasheet 142406 table", confidence: "high"}
+  - {feature: "color segment height", value_mm: "40.7", source: "datasheet table: 142.6 - 101.9 (non-audible)", confidence: "high"}
+  - {feature: "base housing", value_mm: "44 dia x 10.5", source: "TL50B-GYRAQ STEP base (sibling model)", confidence: "medium"}
+  - {feature: "audible module and cap", value_mm: "40.8 (H minus base and three segments)", source: "datasheet table", confidence: "high"}
+  - {feature: "M30 x 1.5 threaded base", value_mm: "30 dia x 19", source: "datasheet 142406 drawing", confidence: "high"}
+  - {feature: "M12 QD connector below the base", value_mm: "14 dia x 8.3", source: "datasheet (8.3 length); diameter estimated", confidence: "medium"}
+  - {feature: "mounting nut", value_mm: "36 A/F x 6", source: "agent estimate (nut included, size not on the datasheet)", confidence: "low"}
+  - {feature: "color order", value_mm: "green, yellow, red from the base up", source: "model code order; confirm on delivery", confidence: "medium"}
+  - {feature: "segment grooves, sound-port slots", value_mm: "1.0 groove; six 1.2 mm slots", source: "Banner product photos (cited, not committed)", confidence: "low"}
+datums:
+  mounting_face: {origin: [0, 0, 0], normal: [0, 0, -1], note: "seats on the roof or bracket; 30.5 mm hole"}
+  qd_connector: {origin: [0, 0, -27.3], normal: [0, 0, -1], thread: "M12 x 1, 5-pin"}
+  top: {origin: [0, 0, 173.4], normal: [0, 0, 1]}
