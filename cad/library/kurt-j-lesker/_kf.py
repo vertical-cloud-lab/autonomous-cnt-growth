@@ -17,6 +17,9 @@ TAPER = 15.0          # degrees between the clamping taper and the face plane (I
 RIM = 3.0             # cylindrical rim at the flange OD, mm (measured on the Accu-Glass STEP)
 GAP = 4.0             # face-to-face gap set by the centering ring's metal ring, mm (assumed from the standard ring, medium)
 LIP_DEPTH = 2.5       # depth of the face groove/counterbore that takes the ring's lip (Accu-Glass 9D-K40 STEP)
+# ring lip outer diameter cap: KF40 lips must enter Lesker's 41.40 mm counterbore (Figure 6C) and Vaisala's 41.2 mm
+# seat as well as Accu-Glass's 42.0 mm groove (fidelity task 1 report; integration pass 2026-12-10)
+LIP_OD_MAX = {"KF40": 41.0}
 
 SIZES = {
     # od: Lesker page; hub_r: where the taper meets the tube; cb: ring-lip seat (outer, inner) diameters
@@ -62,7 +65,7 @@ def ring(size: str):
     flanges' seats, and the fluoroelastomer O-ring compressed to the gap (drawn as its compressed band)."""
     s = SIZES[size]
     cbo, cbi = s["cb"]
-    lip_o, lip_i = cbo - 0.3, cbi + 0.4
+    lip_o, lip_i = min(cbo - 0.3, LIP_OD_MAX.get(size, cbo)), cbi + 0.4
     lip_len = GAP + 2 * (LIP_DEPTH - 0.3)
     metal = cq.Workplane("XY").circle(lip_o / 2).circle(lip_i / 2).extrude(lip_len).translate((0, 0, -lip_len / 2))
     band_o = cbo + 3.0

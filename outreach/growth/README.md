@@ -1,0 +1,24 @@
+# Growth outreach drafts (integration pass, 2026-12-10)
+
+Drafts only. Nothing here has been sent; Sterling reviews and sends.
+
+| File | To (role) | BOM lines | What the answer settles |
+|---|---|---|---|
+| [`heatwave-102746-stage-heater.txt`](heatwave-102746-stage-heater.txt) | HeatWave Labs sales and applications | G11 (102746-01, 101689-01, 2 x 101470-03, 101471-01) | The dash number and clip groove for the stem clamp, the recess and bore depths, use and life in 1 atm H2 with C2H4 (POC-302), the lead and stem temperature at the clamp (RISK-309), price and lead time |
+| [`accu-glass-stage-feedthrough.txt`](accu-glass-stage-feedthrough.txt) | Accu-Glass Products sales | G12 and its split lines (custom 100800, 100970, contacts, crimp tools, 100840, vented hardware and stock) | The three blind holes in the 100800, whether the 100970 ships with contacts, the 16 AWG crimp and its pull force (POC-302), the contact seats, the 100970's outline against its STEP, the 250 °C ratings in hydrogen, price and lead time |
+
+## Notes for Sterling (not part of the messages)
+
+- **Source of the questions:** `open_questions` and `accu_glass_questions` in
+  [`cad/library/heatwave-labs/102746/part.yaml`](../../cad/library/heatwave-labs/102746/part.yaml)
+  (fidelity task 9), plus the in-gas rating of the 250 °C parts (RISK-309).
+- **Not in `outreach/vendors/`:** these are part quotes for one subsystem, like
+  `outreach/robotics/` and `outreach/mechanical/`, so `vendors/check_vendors.py` and
+  `vendors/vendors.csv` do not cover them. They still carry its asks: product, custom work, price,
+  capabilities, precedent (HeatWave), lead time, where made, and "not a purchase order".
+- **HeatWave has no per-part page:** the 102746 is listed on its substrate-heater page
+  (`https://www.cathode.com/h_uhv.htm`), so the draft names the website only.
+- **Accu-Glass's files:** its outline drawings are marked proprietary, so nothing of theirs is
+  committed; the questions cite only part numbers and dimensions.
+- **Dates:** the reply dates match the other drafts (December 22, January 8). Change them if BYU's
+  internal routing deadline needs the answers sooner.

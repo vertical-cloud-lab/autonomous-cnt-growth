@@ -46,7 +46,8 @@ Y_L = 280.0                # tube centerline plane on the panel (DP valve flow a
 X_COL = {"C2H4": -957.0, "H2": -897.0, "O2mix": -837.0, "He": -777.0, "Ar": -717.0, "purge": -658.0}
 Z_H = -188.0               # header centerline
 T_LINK = 42.0              # stop-to-stop tube between in-line parts in a column (>= 2 x 20.6)
-PANEL_TOP_NEEDED = 280.0   # G73 must reach this z (now 220): integration item; interim plate below
+PANEL_TOP_NEEDED = 280.0   # G73 reaches this z (groups/frame.py panel_top, integration pass 2026-12-10; the interim
+                           #   extension plate G95 is gone)
 X_INLET_TEE = X_COL["He"]  # assumed center of the inlet KF25 tee (G36), inside the inlet cap's x span; branch points -Z
 Z_INLET_FACE = -50.04      # tee center to KF25 face, Lesker QF25-100-T listing "A 1.97 in." (medium)
 KF_RING_GAP = 4.0          # face-to-face gap across a KF25 centering ring (agent estimate)
@@ -315,8 +316,8 @@ def _hole_y(x, z, d, y0, y1):
 
 
 def customs(L: dict, p) -> dict:
-    """Spacers, brackets, interim panel extension and fasteners, from the placed items."""
-    out = {"gas_spacers": [], "gas_brackets": [], "gas_panel_ext": [], "screws_m5x20": [], "screws_m5x18": [],
+    """Spacers, brackets and fasteners, from the placed items."""
+    out = {"gas_spacers": [], "gas_brackets": [], "screws_m5x20": [], "screws_m5x18": [],
            "screws_832": [], "screws_m5x16": [], "nuts_m5": [], "gas_brackets_deck": [], "screws_m5x12_deck": [], "gas_spacers_mfc": [], "gas_spacers_hv": [],
            "gas_spacers_deck": [], "screws_m5x8": [], "screws_m5x16_deck": []}
     holes = []      # (where, x, y or z, z, d, purpose)
@@ -409,8 +410,6 @@ def customs(L: dict, p) -> dict:
         out["screws_m5x12_deck"].append(_shcs_z_top(xs_, ys_, 12.0, p.z_deck + ANGLE_T))
         holes.append(("deck", round(xs_, 2), round(ys_, 2), 4.2, "V9 bracket M5, tapped in the deck"))
     out["gas_brackets_deck"].append(br9)
-    # interim panel extension: G73 reaches z = 220; the columns need PANEL_TOP_NEEDED
-    out["gas_panel_ext"].append(_box(-1010, -300, Y_PANEL, Y_PANEL + PANEL_T, 220.0, PANEL_TOP_NEEDED))
     return {k: v for k, v in out.items() if v}, holes
 
 
@@ -481,7 +480,6 @@ GROUP_STYLE = {   # model part -> (material, color, BOM, step)
     "gas_spacers_mfc": ("aluminum 6061", "#c9ced3", "G77", 16),
     "gas_spacers_hv": ("aluminum 6061", "#c9ced3", "G93", 16),
     "gas_brackets": ("aluminum 5052 / 6061", "#c9ced3", "G94", 16),
-    "gas_panel_ext": ("aluminum 6061", "#c9ced3", "G95", 16),
     "screws_m5x20": ("18-8 SS", "#5a5f64", "G96", 16),
     "screws_m5x18": ("18-8 SS", "#5a5f64", "G97", 17),
     "screws_m5x8": ("18-8 SS", "#5a5f64", "G59", 17),
@@ -522,7 +520,6 @@ def build(p, P: dict, part) -> dict:
                 sh = sh.cut(c)
             out[key] = part(sh, d0["material"], d0["color"], d0["bom"], d0["step"], explode=d0["explode"],
                             opacity=d0.get("opacity", 1.0))
-    groups["gas_panel_ext"] = [g.cut(cq.Compound.makeCompound(drill["panel"])) for g in groups.get("gas_panel_ext", [])]
     for name, shapes in groups.items():
         comp = cq.Compound.makeCompound([s for sh in shapes for s in (sh.Solids() if hasattr(sh, "Solids") else [sh])])
         if name in MFC_GROUPS:

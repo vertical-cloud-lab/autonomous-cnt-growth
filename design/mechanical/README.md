@@ -145,8 +145,8 @@ record of a BYU nanoindenter was found; ask Rob and Brian
 
 Two stations (DEC-502), modeled in [`cad/model.py`](cad/model.py):
 
-**In-situ probe** (DEC-503, DEC-504). It mounts on a KF40 tee on the reactor's downstream end
-cap.
+**In-situ probe** (DEC-503, DEC-504, DEC-513). It hangs from the KF40 port of the reactor's downstream
+end cap; its load cell sits in a KF50 tee (Lesker QF50-200-T) between KF50-to-KF40 reducers.
 - **Actuation.** A Thorlabs DRV225 actuator outside the gas pushes the shaft of an Accu-Glass
   PHTL-K40-1 bellows feedthrough.
 - **Load cell.** A 1 N load cell sits inside the gas envelope at the cold end, 190 mm beyond the
@@ -218,14 +218,18 @@ analysis and a person's review before any gas is turned on:
 | Kind | Dimensions |
 |---|---|
 | Measured | none yet |
-| Maker's page or standard | KF40 flange (ISO 2861), tee tube OD (McMaster 4518K22), bellows travel and axial limit (Accu-Glass PHTL-K40-1), breadboard (Thorlabs MB3030/M), pushrod diameter (bought rod) |
-| Envelope, unconfirmed (replace with the maker's STEP or drawing) | tee length and branch, bellows length and OD, shaft, load cell, Z stage, kinematic base, telecentric lens |
+| Maker's STEP (rev B; every axis within 2 %, [`cad/out/library_fidelity.md`](cad/out/library_fidelity.md)) | bellows push-pull feedthrough (Accu-Glass 112056, PHTL-K40-1), the KF40 9-pin and thermocouple feedthroughs (100201, 100791), actuator (Thorlabs DRV225), Z stage (MTS25/M-Z8), piezo (PAS005), kinematic base (KB25/M), breadboard (MB3060/M, 600 x 300 mm, for the 490 mm optical axis), bumper feet (AV4/M), camera (CS165MU/M), LED and collimator (M530L4, SM2F32-A), telecentric lens (Edmund 63-729), displacement sensor (Panasonic HL-G103-S-J) |
+| Maker's page, drawing or standard | KF40 and KF50 flanges (ISO 2861); KF50 tee that holds the load cell (Lesker QF50-200-T: center to face 70.10 mm from the product page, wall and flange medium confidence; Lesker's STEP needs a login); KF50-to-KF40 reducers (QF50XQF40); thermocouple (Omega KMQIN-062U-24, 24 in.: sheath 1.575 x 609.6 mm from the product page, molded plug an envelope, low confidence); load cell (Transducer Techniques GSO-100 drawing); PEEK 9D cable (Accu-Glass 100330 drawing, corner chamfers assumed); pushrod diameter (bought rod) |
+| Envelope, unconfirmed (replace with the maker's STEP or drawing) | return spring (McMaster 1986K22: OD, ID, free and solid lengths from a search listing, because the page did not render; confirm them); McMaster and Thorlabs screws (sizes from the makers' tables) |
+| Model check | probe reach: the load cell travels 13.5 mm inside the tee's branch with 2.5 mm clearance at both ends, 8.5 mm past the working start (REQ-502); the DRV225's ball meets the push pad at 17 mm extension (agent-proposed) |
 | Placeholder from other modules | reactor tube, furnace, end cap and the reed view port (growth and in-situ children) |
 | Agent-proposed | sheath and cup, spider, radiation shield, substrate and forest sizes, tips, clearance limits, column, carrier, riser |
 
-No vendor STEP has been fetched yet: McMaster-Carr's CAD links return 403 to the runner. The
-fit-critical vendor parts (bellows feedthrough, tee, stage, load cell) need their STEP files before
-detailed design.
+Rev B (fidelity task 5, 2026-12-10) compares 14 parts against the maker's STEP from
+`cad/vendor-cache/` (cached, not committed); the other 22 library parts have no vendor CAD, and each
+one's `part.yaml` records the drawing or page it follows and the confidence of each feature. Lesker's
+and McMaster's files need a sign-in or do not reach the runner; see
+[`cad/library/MANUAL_DOWNLOADS.md`](../../cad/library/MANUAL_DOWNLOADS.md).
 
 ## 6. Phased plan
 
@@ -270,10 +274,11 @@ Change log:
 |---|---|---|
 | probe_bellows, probe_shaft | M20 | Accu-Glass PHTL-K40-1 (112056) |
 | probe_feedthrough | M23 | Accu-Glass 9D-K40 (100201) |
-| probe_kf_tee | M27 | McMaster-Carr 4518K22 |
+| probe_kf_tee | M27 | Kurt J. Lesker QF50-200-T (KF50 tee holding the load cell) |
+| probe_reducer_reactor, probe_reducer_bellows, probe_reducer_branch | M27b | Kurt J. Lesker QF50XQF40 (KF50 to KF40) |
 | probe_stage | M21 | Thorlabs DRV225 |
 | probe_load_cell | M02 | Transducer Techniques GSO-100 (1 N), with the M42 overload cartridge |
-| probe_pushrod | M24 | McMaster-Carr 1357T137 fused quartz rod |
+| probe_pushrod | M24 | McMaster-Carr 1357T137 fused quartz rod (12 in.; the probe needs 579 mm, RISK-522) |
 | probe_sheath | M30 | custom glasswork (14/10 mm tube and cup) |
 | atline_z_stage, atline_carriage | M01 | Thorlabs MTS25/M-Z8 |
 | atline_load_cell_1n | M02 | Transducer Techniques GSO-100 |
@@ -281,7 +286,7 @@ Change log:
 | atline_laser_sensor | M05 | Panasonic HL-G103-S-J (DigiKey 1110-1751-ND) |
 | atline_camera, atline_lens, atline_backlight | M08, M09, M10 | Thorlabs CS165MU/M, Edmund 63-729, Thorlabs M530L4 |
 | kinematic_base | M16 | Thorlabs KB25/M |
-| atline_base, iso_feet | M11, M17 | Thorlabs MB3030/M, AV4/M |
+| atline_base, iso_feet | M11, M17 | Thorlabs MB3060/M, AV4/M |
 
 The full list is in [`cad/out/parts.txt`](cad/out/parts.txt) and the `cad_part` column of the BOM.
 
@@ -313,7 +318,7 @@ xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/mechanica
     --out design/mechanical/cad/out --render
 ```
 
-Units are millimeters throughout the model and the STEP export (`cad/out/mechanical_module_revA.step`,
+Units are millimeters throughout the model and the STEP export (`cad/out/mechanical_module_revB.step.gz`,
 which excludes the reactor placeholders and the specimens).
 
 ## Checks that must pass

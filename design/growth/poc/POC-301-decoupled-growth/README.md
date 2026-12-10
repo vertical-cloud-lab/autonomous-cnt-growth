@@ -5,7 +5,7 @@
 | Subsystem | growth |
 | Status | planned |
 | Owner | a person in Rob Davis's group (to be named); plan drafted by Claude (agent), 2026-12-09 |
-| Traces to | SQ-31, REQ-301, REQ-302, REQ-311, RISK-301, DEC-301 |
+| Traces to | SQ-31, REQ-301, REQ-302, REQ-311, RISK-301, RISK-310, DEC-301, DEC-322 |
 
 ## Decision this de-risks
 
@@ -43,6 +43,8 @@ cold-wall reactor with an added alkyne.
 | Raman G/D ratio, decoupled vs reference | within +-20 % | REQ-311 (agent-proposed) |
 | Area of the 16 x 16 mm catalyst square covered by aligned forest | at least 80 % | agent-proposed |
 | Growth-rate change between preheat off and preheat 800 C at the same substrate temperature | at least 20 % | agent-proposed from Meshot et al. 2009 |
+| Gas temperature on the tube axis at the heated zone's exit, 1200 sccm, zone at 750 and 1000 C | within 25 C of the zone set point | REQ-302 (agent-proposed tolerance) |
+| Growth rate at 1200 sccm against 600 sccm at the same composition, preheat 800 C | records whether the shorter residence changes growth; no limit until Rob sets one | REQ-302 (open, docs/overview.md section 7a) |
 
 ## Setup
 
@@ -63,6 +65,22 @@ cold-wall reactor with an added alkyne.
   rotameters can't hold the recipe.
 - Time: stage A two days; stage B one week to build and two days to run.
 
+### REQ-302 residence (added 2026-12-10, integration pass)
+
+The chosen preheater falls short of REQ-302 on paper (fidelity task 8, RISK-310). The MTI OTF-1200X-S heats
+200 mm and the TQ25D1000 tube is 20.5 mm ID: 66.0 cm3, so 0.88 s at 750 C and 0.71 s at 1000 C at 1200 sccm,
+against the 1 s that REQ-302 asks (its source, sizing S2, assumed a 22 mm ID tube heated over 305 mm). MTI's
+tube page also says "The flow rate for gases should be limited to<200 SCCM (or 200ml/min) to reduce thermal
+shocks to the tube". This POC measures what the shortfall does before anyone changes the furnace, the tube,
+the flow or the requirement:
+
+- Rob's furnace stands in for the MTI unit in stage A; note its heated length and tube ID, and compute the
+  residence at each flow (heated volume x 273.15 / T(K) / flow at standard conditions).
+- A bare Type K thermocouple on the tube axis at the heated zone's exit reads the gas temperature at 200, 600
+  and 1200 sccm of the growth mixture (Ar in its place for the first pass), zone at 750 and 1000 C.
+- Run 1200 sccm only in a spare tube (G2 has one) that is inspected for cracks after each run, because of
+  MTI's flow limit.
+
 ## Method
 
 1. Reference: three 10 min growths at 750 C in the hot-wall furnace with BYU's recipe (H2 ramp, then
@@ -72,6 +90,8 @@ cold-wall reactor with an added alkyne.
 3. Stage B: three growths with the strip at 750 C and the furnace at 800 C; three with the furnace off.
 4. Measure height (SEM cross-section or optical side view), Raman G/D at three spots, and the covered
    area from a top photo.
+5. REQ-302 residence: log the exit gas temperature at 200, 600 and 1200 sccm with the zone at 750 and 1000 C,
+   then three growths at 600 sccm against the three at 1200 sccm (same composition, preheat 800 C).
 
 Repeats: 3 per condition. Held constant: catalyst batch, gas flows, growth time, substrate temperature,
 tube-to-sample gap.
@@ -82,6 +102,7 @@ tube-to-sample gap.
 |---|---|---|---|---|
 | Fire and explosion: H2 and C2H4 leak or air in a hot tube | 1-3 deaths | A | II | Existing lab SOP for Rob's furnace; leak check before heating; purge with Ar before H2; exhaust to the building exhaust; safety task (issue 25) reviews stage B before first heat |
 | Elevated temperature: furnace shell, hot strip, quartz | moderate injury | C | I | Guards, gloves, cool to below 200 C under Ar before opening |
+| Cutting: quartz tube cracks from thermal shock at 1200 sccm (above MTI's 200 sccm limit) | moderate injury | B | I | Spare tube only, inspected after each run; tube covered by the furnace lid and end shields; flow ramped, not stepped |
 | Shock: strip power supply | serious injury | A | I | Low-voltage DC supply (under 30 V), covered terminals |
 | Exposure: CNT handling | moderate injury | B | I | NIOSH REL 1 ug/m3 (CIB 65): handle forests in a hood, wet wipe, nitrile gloves |
 

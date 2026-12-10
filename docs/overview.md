@@ -142,6 +142,104 @@ fixed at integration, and 13 need a decision before design freeze. In short:
 8. **Robot's place at the mechanical station** (IF-17, found by the animation's replay): the robot's
    top-down place hits the at-line station's parked punch.
 
+## 7a. Conflicts that need Rob's or Sterling's decision
+
+The eleven fidelity runs of 2026-12-10 replaced placeholders with real parts. Seven results conflict
+with a requirement, a maker's own limits or another subsystem. Each is written up below with its options
+and what they cost; none is decided here. Prices come from the BOMs, and "no price yet" means no source
+gives one.
+
+1. **Preheat residence (REQ-302) against the MTI furnace.** REQ-302 asks for at least 1 s of residence
+   at 1200 sccm. The MTI OTF-1200X-S (G1) heats 200 mm of the 20.5 mm ID TQ25D1000 tube (G2), or
+   66.0 cm3: 0.88 s at 750 C and 0.71 s at 1000 C (0.99 s at 1000 C counting the whole 280 mm liner).
+   The requirement's sizing assumed a 22 mm ID tube heated over 305 mm. MTI also limits flow through this
+   tube: "The flow rate for gases should be limited to<200 SCCM (or 200ml/min) to reduce thermal shocks
+   to the tube". Its manual for this furnace family adds "MTI never suggest you put any noxious,
+   explosive or flammable gas into the tube" (RISK-924, for EHS). Options:
+   - a furnace with a longer heated zone: meets 1 s, but the deck layout and the gas inlet move (no price
+     yet);
+   - a larger tube (MTI sells this furnace with a 1 in. or a 2 in. tube): more gas per unit length, but
+     new flanges, a new tube seal (G14) and a new inlet (no price yet);
+   - a lower flow: 1 s needs about 1,050 sccm or less at 750 C and 850 sccm or less at 1000 C in the
+     present tube, below the 1200 sccm BYU flow the requirement copies; no hardware cost;
+   - a revised REQ-302 (its 1 s is agent-proposed): no cost, but SQ-31 assumes the gas reaches the set
+     preheat temperature, so the number should come from Rob.
+
+   With any of them, the "<200 SCCM" limit stands until MTI answers (no draft yet) or POC-301 shows the
+   tube survives. POC-301 now measures the exit gas temperature at 1200 and 600 sccm. **Rob** (the number)
+   **and Sterling** (the hardware). Records: [`requirements/requirements.yaml:202`](../requirements/requirements.yaml),
+   [`requirements/risks.csv:14`](../requirements/risks.csv), [`design/growth/poc/POC-301-decoupled-growth/README.md:68`](../design/growth/poc/POC-301-decoupled-growth/README.md)
+2. **Robot loading of the commercial nanoindenter (KLA G200X, M90).** The G200X is the fallback at-line
+   indenter (qty 0, $185,000 to $455,000 from NSF award totals; DEC-519 proposes the model). As sold, its
+   lid lifts by hand and the tray lock and thumb screws are manual. At the test position the tray sits
+   22 mm under the head, so nothing can be placed from above, and the Hand-E gripper's 50 mm stroke cannot
+   hold the 100 mm tray. No API was found. So the G200X misses REQ-510 (the robot places carriers) and
+   REQ-511 (the instrument's own code runs every channel) (RISK-520). The DMA option (M91) has the same
+   problem: its furnace hood opens by hand (RISK-519). Options:
+   - the custom at-line station (the present design, about $12k, question 26): meets both by design, with
+     IF-17 still open;
+   - the G200X with a custom tray that carries a gripper tab and slides in along +y at the stage's front
+     limit, plus a lid actuator (no price yet). It needs KLA's answers (questions 6 to 8 of
+     `outreach/vendors/13-kla-nano-indenter.txt`, unsent) and either an API or a REQ-101 exception
+     (question 58);
+   - the G200X loaded by a person: no added hardware, but at-line tests then need someone present.
+
+   **Rob and Sterling**, with question 26. Records: [`requirements/risks.csv:38`](../requirements/risks.csv),
+   [`requirements/risks.csv:34`](../requirements/risks.csv), [`requirements/requirements.yaml:609`](../requirements/requirements.yaml)
+3. **The in-situ probe's cold end: connector clearance and pushrod length.** The PEEK 9D connector
+   (Accu-Glass 100330, M23b, body 1.26 x 0.48 in.) must pass the 33.91 mm bore of the KF50-to-KF40
+   reducer (QF50XQF40, M27b). With square corners it hits by 0.17 mm. With 1 mm corner chamfers, which
+   its drawing does not show, it clears by 0.16 mm, less than the uncertainty (RISK-521). Separately, the
+   cold-end chain needs a 579 mm quartz pushrod, and the listed rod (M24, McMaster 1357T137) is 12 in.
+   (305 mm) long (RISK-522). Options:
+   - connector: check the part when it arrives (no added cost if it passes), or put a KF40 nipple with a
+     1.37 in. bore behind the 9D-K40 (not priced; it lengthens the chain);
+   - pushrod: a 24 in. rod (no source or price yet) or two rods joined by a sleeve (POC-502 then
+     measures the joint's compliance and drift against REQ-503's 1 um/min).
+
+   **Sterling** (and Rob if the joint costs resolution). Records: [`requirements/risks.csv:39`](../requirements/risks.csv),
+   [`requirements/risks.csv:40`](../requirements/risks.csv), [`design/mechanical/bom.csv:30`](../design/mechanical/bom.csv)
+4. **Wiring room in the growth controls enclosure.** The 16 x 12 x 8 in. enclosure (AutomationDirect
+   SCE-16H1208LP, G80) has no wire duct: its DIN rows leave 10 to 29 mm between them. It hangs in the
+   left bay with about 52 mm of height to spare (14 mm under the top ring's corner brackets, 38 mm above
+   the shelf ring; DEC-325). Options (from fidelity task 3):
+   - a 20 x 16 in. box with 1.5 in. duct (no price yet). A box 4 in. taller does not fit the bay upright, so
+     the shelf or the deck moves or the box goes elsewhere on the frame (not modeled);
+   - point-to-point wiring in the present box: no added parts, but slower to build, inspect and service,
+     and harder to show at the field evaluation that REQ-918 asks for.
+
+   **Sterling**, with whoever wires it (the control and data layer, issue 24). Records:
+   [`decisions/decisions.csv:125`](../decisions/decisions.csv), [`design/growth/bom.csv:126`](../design/growth/bom.csv)
+5. **The room (IF-08).** The safety layout draws 7 x 6 m (42 m2); the robotics layout draws 7 x 5 m
+   (35 m2, under REQ-930's 40 m2). The runs have since added space claims: the control panel's NEC 110.26
+   working space (914 mm in front of the back-wall panel, clear of the robot path); the G200X fallback,
+   813 x 915 mm plus 300 mm at the sides and rear and 900 mm in front, with its lid peaking at 2534 mm or
+   less (under the 2700 mm below the 0.3 m detector zone); and the DMA option, 38 x 47 cm with 31 cm to
+   the wall and 686 mm of headroom. The exhaust need is now 750 cfm (REQ-931). Options:
+   - a room of 42 m2 or more, as the safety layout draws: both models take its dimensions;
+   - a 35 m2 room with REQ-930 lowered: the claims above are not yet checked against it.
+
+   The building work is BYU's to fund (DEC-980), so neither option is in the MRI budget, and neither has a price.
+   **Rob**, with BYU (questions 44 and 45). Records: [`requirements/requirements.yaml:1303`](../requirements/requirements.yaml),
+   [`requirements/requirements.yaml:1316`](../requirements/requirements.yaml)
+6. **The exhaust flow switches' gas rating, for BYU EHS.** Three Dwyer ADPS-08-2-N switches (SF19,
+   $31.97 to $46.04 each) watch the cabinet, enclosure and process exhaust branches. Dwyer rates the ADPS
+   for air and noncombustible gases only, and the cabinet branch could carry hydrogen after a leak.
+   Options:
+   - EHS accepts the ADPS on all three branches: no added cost;
+   - a switch rated for flammable gas on the cabinet branch (no part chosen and no price yet).
+
+   **BYU EHS**, asked through Sterling (not yet in `outreach/byu-ehs-safety-prereview.txt`; nothing
+   sent). Record: [`design/safety/bom.csv:20`](../design/safety/bom.csv)
+7. **The growth bench lowered 40 mm for the real furnace (DEC-324).** The MTI furnace's tube axis is
+   282.8 mm above its feet, so the integration pass lowered the deck to z = -300 mm and shortened the legs
+   to 710 mm; the floor, the shelf and the cell height do not move. The furnace stands on a flat 12.7 mm
+   platform with 4.5 mm shims under its feet (+/-4.5 mm of adjustment), and the controls enclosure moved
+   down 20 mm (DEC-325). The other options were raising the cell 40 mm (it moves the robot's load height
+   and the gate) and cutting the furnace's feet (it voids MTI's hardware). Cost: none beyond shop time;
+   the deck sits 40 mm lower; REQ-930 is unaffected. Agent-proposed, awaiting **Sterling**. Records:
+   [`decisions/decisions.csv:124`](../decisions/decisions.csv), [`design/growth/cad/model.py:101`](../design/growth/cad/model.py)
+
 ## 8. Open questions for Rob and Brian
 
 Collected from every subsystem document after the merge and de-duplicated. Each item says who
@@ -235,6 +333,29 @@ Needed first, by the dates in [`proposal/timeline.md`](../proposal/timeline.md):
 58. Will you set the agent-proposed numbers in 73 of the 89 requirements, starting with REQ-101 to REQ-107, and record any REQ-101 exception as a DEC row (for example a nanoindenter with no interface)? **Rob and Sterling.** Sources: [`requirements/requirements.yaml:9`](../requirements/requirements.yaml), [`requirements/trace.md:29`](../requirements/trace.md), [`requirements/requirements.yaml:38`](../requirements/requirements.yaml)
 59. Will you or Sterling accept the agent-proposed POC pass criteria and approve the operating envelope's process limits before any hardware use? **Rob and Sterling.** Sources: [`design/growth/poc/README.md:4`](../design/growth/poc/README.md), [`design/mechanical/poc/README.md:6`](../design/mechanical/poc/README.md), [`control/envelope.yaml:9`](../control/envelope.yaml)
 60. Will you review the decision log? Of its 87 rows, only DEC-901 carries a person's approval (Sterling's) and 20 wait on Rob by name; 54 are plain agent-proposed, for example DEC-301 to DEC-311 (growth) and DEC-801 to DEC-807 (autonomy). **Rob and Sterling.** Sources: [`decisions/decisions.csv:14`](../decisions/decisions.csv), [`design/growth/README.md:4`](../design/growth/README.md)
+
+### Added at the integration pass of the fidelity runs (2026-12-10)
+
+Raised by the eleven fidelity runs and not already above. Low-pressure growth (options G45 and G46) is
+question 19, the commercial indenter is question 26, and the seven conflicts are in section 7a.
+
+61. Vaisala publishes no DMT153 price (G44's range starts from the discontinued DMT152's $2,767): should the quote request ask for one? **Sterling.** Source: [`design/growth/bom.csv:84`](../design/growth/bom.csv)
+62. If low-pressure growth stays in (question 19), would MKS confirm that the 248D valve (G46) works downstream of the cell? MKS's own page classes the 0248D-10000SV as an upstream flow control valve. **Sterling** (to ask MKS; no draft yet). Sources: [`cad/library/mks-instruments/0248D-10000SV/part.yaml:6`](../cad/library/mks-instruments/0248D-10000SV/part.yaml), [`design/growth/bom.csv:83`](../design/growth/bom.csv)
+63. The convection gauge (G43, KJL275808) comes without a power supply and takes 24 V from the controls supply (G82, 6.25 A): does the control layer's power budget allow it? **Sterling** (control layer). Sources: [`design/growth/bom.csv:81`](../design/growth/bom.csv), [`design/growth/bom.csv:138`](../design/growth/bom.csv)
+64. Does the MTI furnace's nameplate (MTI lists 120 VAC, 20 A, 1.2 kW) match the 20 A furnace breaker (G80c) and REQ-932's circuit? Check it when the furnace arrives. **Sterling** (with BYU's electrical review). Sources: [`design/growth/bom.csv:129`](../design/growth/bom.csv), [`requirements/requirements.yaml:1329`](../requirements/requirements.yaml)
+65. Do the stage-heater supply's rear-panel enable (Z20-10-U, G84) and the two AC-side contactors per heater (G85) together meet the interlock design? **Sterling** (safety and control). Sources: [`design/growth/bom.csv:140`](../design/growth/bom.csv), [`design/growth/bom.csv:141`](../design/growth/bom.csv)
+66. Should the frame's left panel post move about 36 mm left, or the furnace about 10 mm toward +X, so that a standard 9/16 in. wrench reaches the three Ar-column nuts, or does the stubby wrench (DEC-318) stay? **Sterling.** Sources: [`decisions/decisions.csv:95`](../decisions/decisions.csv), [`design/growth/cad/out/gas_wrench_access.csv`](../design/growth/cad/out/gas_wrench_access.csv)
+67. Where do the clean dry air (60 to 100 psig) for the gas valves' actuators and their six pilot solenoids (G76, no part number yet) come from? **Sterling** (with the control layer). Source: [`design/growth/bom.csv:119`](../design/growth/bom.csv)
+68. Where do the inlet KF25 tee's branch (assumed at x = -777 mm, pointing down) and the vent stub (M6, a field run to the exhaust) actually go? The preheater and exhaust layouts should confirm both. **Sterling.** Sources: [`design/growth/cad/groups/gas.py:51`](../design/growth/cad/groups/gas.py), [`design/growth/cad/groups/gas.py:281`](../design/growth/cad/groups/gas.py)
+69. `growth_module.step` grew to 68 MB, over GitHub's 50 MB warning, and is in a606320's history: should it become a release asset (with a `.gitignore` entry) or an export with envelopes for the small parts? **Sterling.** Source: [`worklog.md:117`](../worklog.md)
+70. The TQ25D1000 tube's OD is 25 +/- 0.5 mm: will the tube seal (G14, QF40XVC100) seal across 24.5 to 25.5 mm, or does the cell need a coupling made for that range? **Sterling** (ask Lesker with the quote, or POC-304's leak check). Sources: [`cad/library/mti/TQ25D1000/part.yaml:54`](../cad/library/mti/TQ25D1000/part.yaml), [`design/growth/bom.csv:6`](../design/growth/bom.csv)
+71. Is an unlisted gas cabinet acceptable? The Matheson 1179F (SF22) claims no UL or FM listing, its page does not say the access ports close themselves (IFC 5003.8.6), and it needs 450 scfm of exhaust (DEC-981). **BYU EHS**, asked through Sterling (not yet in the EHS draft). Sources: [`cad/library/matheson/1179F/part.yaml:57`](../cad/library/matheson/1179F/part.yaml), [`decisions/decisions.csv:121`](../decisions/decisions.csv)
+72. Three safety lines are still open: SF32's McMaster 71695K14 came from a search-result copy of McMaster's table and needs confirming on its page, SF35 (the Labconco base stand) is by quote, and E828 (the battery tray) has no drawing. Who confirms, quotes and draws them? **Sterling.** Sources: [`design/safety/bom.csv:35`](../design/safety/bom.csv), [`design/safety/bom.csv:38`](../design/safety/bom.csv), [`control/bom-control.csv:29`](../control/bom-control.csv)
+73. Would MiR share the MiR250's center-of-gravity chart (not public)? The tip-over check uses DFKI's wheel geometry and an estimate of the module instead. **Sterling** (to ask MiR; no draft yet). Source: [`design/robotics/out/checks.md:161`](../design/robotics/out/checks.md)
+74. Do Robotiq's terms, which forbid redistributing its STEP files, cover renders? If so, the unlisted clip `UAZUd5hCEa8` (its right half rendered from Robotiq's STEP) should be deleted by hand, since the upload token cannot delete. **Sterling.** Source: [`worklog.md:91`](../worklog.md)
+75. KLA's public G200X brochure carries a "KLA Confidential | Need-to-Know Only" footer on every page. Is citing it for specifications acceptable, or should the proposal cite only KLA's product page? **Sterling.** Source: [`cad/library/kla/G200X/part.yaml:45`](../cad/library/kla/G200X/part.yaml)
+76. The upload token cannot edit playlists: will you add the fidelity runs' unlisted clips to "Autonomous CNT growth instrument: design progression" by hand? Their IDs are in the 2026-12-10 entries of the work log; add the earlier rev A room clip `akDC7QfWnTM` too, and leave out `wuyqzIKba0g` (made before the camera was corrected). **Sterling.** Sources: [`worklog.md:46`](../worklog.md), [`worklog.md:130`](../worklog.md)
+77. Will you send the new vendor drafts: HeatWave and Accu-Glass on the stage heater, TA on the DMA 850's automation, the two added Netzsch questions, and the KLA draft with the G200X questions merged in? Nothing has been sent. **Sterling.** Sources: [`outreach/growth/README.md:1`](../outreach/growth/README.md), [`outreach/mechanical/ta-dma850-automation.txt:1`](../outreach/mechanical/ta-dma850-automation.txt), [`outreach/vendors/13-kla-nano-indenter.txt:1`](../outreach/vendors/13-kla-nano-indenter.txt)
 
 ### For BYU offices (in unsent drafts)
 

@@ -206,13 +206,13 @@
   traces_to: [SQ-31, SQ-01, SQ-02]
   enabling: null
   subsystem: growth
-  source: "agent-proposed; residence from sizing S2 (1.5 s at 750 C and 1200 sccm in a 22 mm ID, 305 mm heated tube)"
+  source: "agent-proposed; residence from sizing S2 (1.5 s at 750 C and 1200 sccm in a 22 mm ID, 305 mm heated tube). The chosen parts differ: MTI OTF-1200X-S, 200 mm heated zone; TQ25D1000 tube, 20.5 mm ID (fidelity task 8, 2026-12-10)"
   standard: null
   verification: test
   verified_by: POC-301
-  result: null
-  result_note: null
-  evidence: null
+  result: not verified
+  result_note: "Not met on paper by the parts as specified (fidelity task 8): 66.0 cm3 heated, so 0.88 s at 750 C and 0.71 s at 1000 C at 1200 sccm (0.99 s at 1000 C counting the whole 280 mm liner). MTI also limits flow through this tube to \"<200 SCCM\" for thermal shock (TQ25D1000 page). Open for Rob and Sterling (docs/overview.md, section 7a): a longer heated zone, a larger tube, a lower flow or a revised requirement. POC-301 measures it."
+  evidence: "cad/library/mti/OTF-1200X-S/part.yaml (findings_for_integration); cad/library/mti/TQ25D1000/part.yaml"
 
 - id: REQ-303
   statement: >-
@@ -403,9 +403,9 @@
   standard: null
   verification: test
   verified_by: POC-IS-01
-  result: null
-  result_note: null
-  evidence: null
+  result: not verified
+  result_note: "Basis for verification (fidelity task 4, 2026-12-10): the Edmund 62-932 bi-telecentric lens (DEC-407) has +/-2.1 mm depth of field and the substrates sit within +/-2.0 mm of focus (CAD check); its scale error of about 2e-4 at +/-2 mm defocus is removed by calibration. POC-IS-01 measures the 2 um noise at temperature."
+  evidence: "design/in-situ/cad/out/report.md (depth of field, working distance)"
 
 - id: REQ-402
   statement: >-
@@ -511,9 +511,9 @@
   standard: null
   verification: test
   verified_by: POC-502
-  result: null
-  result_note: null
-  evidence: null
+  result: not verified
+  result_note: "CAD check passes (fidelity task 5, 2026-12-10): the DRV225 has 13.5 mm of reach, limited by the KF50 tee's branch with 2.5 mm clearance at both ends (DEC-513, DEC-514), so 8.5 mm past the 5.0 mm working start against 5 mm; closest approach in the sweep 2.51 mm. POC-502 verifies speed, positioning and the position reading."
+  evidence: "design/mechanical/cad/out/report.md (reach, sweep and spring checks)"
 
 - id: REQ-503
   statement: "Keep the drift of the in-situ position reading below 1 um/min after 10 min at a steady growth temperature."
@@ -537,8 +537,8 @@
   standard: null
   verification: inspection
   verified_by: review
-  result: null
-  result_note: null
+  result: not verified
+  result_note: "The at-line 2 mm flat punch is 1.98 mm, cut from McMaster 8446K22 alumina rod; the 2.38 mm carbide rod is dropped (DEC-518, fidelity task 5). Four in-situ spots per substrate still need a lateral move, not modeled yet."
   evidence: null
 
 - id: REQ-505
@@ -576,8 +576,8 @@
   standard: null
   verification: test
   verified_by: POC-503
-  result: null
-  result_note: null
+  result: not verified
+  result_note: "Commercial option (DMA 850, M91; fidelity task 11): meets the three-point part, with spans of 10 and 20 mm, 0.01 mN force resolution (0.05 mN needed) and 0.1 nm displacement resolution (1 um needed). It has no four-point fixture, and its supports and nose touch the full width, so bare-foil contact needs bare stripes at the three contact lines. The four-point mode stays with the in-house fixture (POC-503)."
   evidence: null
 
 - id: REQ-508
@@ -602,9 +602,9 @@
   standard: null
   verification: test
   verified_by: POC-501
-  result: null
-  result_note: null
-  evidence: null
+  result: not verified
+  result_note: "The at-line lens's 110 mm working distance (Edmund 63-729) puts the object plane on the forest in the CAD check (fidelity task 5, 2026-12-10); pixel size, frame rate and time stamps wait for POC-501."
+  evidence: "design/mechanical/cad/out/report.md"
 
 - id: REQ-510
   statement: "Specimen carriers are placed on and removed from the at-line station by the robot arm, on a kinematic mount that repeats to 10 um, with no tool change and a carrier id the station reads."
@@ -615,8 +615,8 @@
   standard: null
   verification: test
   verified_by: TP-510
-  result: null
-  result_note: null
+  result: not verified
+  result_note: "Custom station: modeled, but IF-17 is open (at-line parts stand over the seat in the robot's top-down place). The commercial fallbacks cannot meet it as sold (fidelity tasks 10 and 11): the KLA G200X's lid and tray lock are manual and the tray sits 22 mm under the head, so a robot would slide a custom tray with a gripper tab in along +y at the stage's front limit, and the lid needs an actuator (RISK-520); the DMA 850's furnace opens by hand (RISK-519)."
   evidence: null
 
 - id: REQ-511
@@ -629,8 +629,8 @@
   standard: null
   verification: review
   verified_by: review
-  result: null
-  result_note: null
+  result: not verified
+  result_note: "Open for the commercial options: KLA publishes no API for the G200X (asked in outreach/vendors/13-kla-nano-indenter.txt); TA's DMA 850 exports JSON from TRIOS, and whether TRIOS can start a stored procedure from outside is asked in outreach/mechanical/ta-dma850-automation.txt; Netzsch is asked in outreach/mechanical/netzsch-tma-growth-gas.txt. RISK-516 stays open until they answer."
   evidence: null
 
 - id: REQ-512
@@ -714,11 +714,11 @@
   evidence: design/robotics/out/checks.md
 
 - id: REQ-705
-  statement: "Pick a carrier only when its surface is at or below 60 C (fingers with PEEK or alumina inserts), measured or inferred by the growth system before it presents the tray."
+  statement: "Pick a carrier only when its surface is at or below 60 C (fingers with PEEK V-inserts, BOM R3b, rated 249 C), measured or inferred by the growth system before it presents the tray."
   traces_to: []
   enabling: safety
   subsystem: robotics
-  source: "agent-proposed; UR12e ambient 0-50 C, reduced performance above 35 C (tech sheet, Nov 2026)"
+  source: "agent-proposed; UR12e ambient 0-50 C, reduced performance above 35 C (tech sheet, Nov 2026); PEEK 480 F (249 C) rating from McMaster 9089K124 (robotics BOM R3b; fidelity task 6, 2026-12-10)"
   standard: null
   verification: test
   verified_by: POC-704
@@ -727,12 +727,12 @@
   evidence: null
 
 - id: REQ-706
-  statement: "Carriers with forests travel and wait only in lidded holders (hotel, transport pod); lids closed except while the arm picks or places."
+  statement: "Carriers with forests travel and wait only in lidded holders (hotel, transport pod); lids closed except while the arm picks or places; the arm opens and closes the pod lid, which is hinged on its long side."
   pass_fail: true
   traces_to: []
   enabling: safety
   subsystem: robotics
-  source: "agent-proposed; NIOSH REL for carbon nanotubes 1 ug/m3 elemental carbon (to confirm with EHS)"
+  source: "agent-proposed; NIOSH REL for carbon nanotubes 1 ug/m3 elemental carbon (to confirm with EHS); pod lid from fidelity task 6 (2026-12-10)"
   standard: null
   verification: inspection
   verified_by: TP-701
@@ -767,7 +767,7 @@
   evidence: null
 
 - id: REQ-709
-  statement: "Serve stations up to 7 m apart in one room on docking lanes with 100 mm side gap; turn only where 100 mm clearance remains around the 494 mm turning circle."
+  statement: "Serve stations up to 7 m apart in one room on docking lanes with 100 mm side gap; turn only where 100 mm clearance remains around the 494 mm turning circle; no VL-marker stands in a lane, so a station partway along a lane docks facing its bench."
   traces_to: [SQ-71, SQ-04]
   enabling: null
   subsystem: robotics
@@ -776,7 +776,7 @@
   verification: analysis
   verified_by: TP-703
   result: not verified
-  result_note: "the model's route check passes (out/checks.md)"
+  result_note: "the model's route check passes (out/checks.md); at rev B (fidelity task 6, 2026-12-10) the optical station docks facing the bench, which took its VL-marker out of the west lane"
   evidence: design/robotics/out/checks.md
 
 - id: REQ-710
@@ -1061,7 +1061,7 @@
   traces_to: []
   enabling: safety
   subsystem: gas
-  source: "agent-proposed; safety_calcs.py gives 4.6 volume changes (11 min at 1 slpm for a 2 in. tube)"
+  source: "agent-proposed; safety_calcs.py gives 4.6 volume changes (19.7 min at 1 slpm for the growth module's 4.0 L plus 0.3 L of lines, DEC-983; was 11 min for a 2 in. tube)"
   standard: null
   verification: test
   verified_by: "POC-903; TP-905"
@@ -1309,21 +1309,21 @@
   standard: null
   verification: inspection
   verified_by: "facility survey (facility/requirements.md)"
-  result: null
-  result_note: null
+  result: not verified
+  result_note: "Room not chosen (IF-08): the safety layout uses 7 x 6 m (42 m2), the robotics layout 7 x 5 m (35 m2, under this requirement). Space claims so far: the control panel's NEC 110.26 working space (914 mm in front of the back-wall panel, clear of the robot path); the KLA G200X fallback, 813 x 915 mm plus 300 mm at the sides and rear and 900 mm in front, lid peak 2534 mm or less, under the 2700 mm below the 0.3 m detector zone; the DMA option, 38 x 47 cm, 31 cm to the wall, 686 mm of headroom (fidelity tasks 7, 10 and 11)."
   evidence: null
 
 - id: REQ-931
-  statement: "Provide at least 600 cfm of non-recirculating laboratory exhaust for the instrument (300 cfm gas cabinet, 150 cfm enclosure, 150 cfm HEPA or snorkel station) with fan status available to the interlocks, and make-up air that keeps the room negative to the corridor."
+  statement: "Provide at least 750 cfm of non-recirculating laboratory exhaust for the instrument (450 cfm gas cabinet, 150 cfm enclosure, 150 cfm HEPA or snorkel station) with fan status available to the interlocks, and make-up air that keeps the room negative to the corridor."
   traces_to: []
   enabling: facility
   subsystem: facility
-  source: "agent-proposed; from REQ-902, REQ-908, REQ-919"
+  source: "agent-proposed; from REQ-902, REQ-908, REQ-919. Cabinet 450 scfm: the Matheson 1179F's requirement (cad/library/matheson/1179F/part.yaml; fidelity task 7, 2026-12-10); was 600 cfm with a 300 cfm cabinet"
   standard: "NFPA 45 (2024) chapter 7"
   verification: test
   verified_by: "BYU Physical Facilities balancing report"
   result: null
-  result_note: null
+  result_note: "Raised from 600 to 750 cfm at the integration pass (2026-12-10); the room check C5 already used 750 cfm. safety_calcs.py keeps REQ-902's 300 cfm floor for the cabinet release check (14.3 % of LFL for hydrogen; about 9.5 % at the 1179F's 450 scfm)."
   evidence: null
 
 - id: REQ-932
@@ -1331,12 +1331,12 @@
   traces_to: []
   enabling: facility
   subsystem: facility
-  source: "agent-proposed; the growth circuits follow design/growth/bom.csv G1 and G84 (integration, issue 9, 2026-12-09), replacing the 208/240 V 50 A placeholder"
+  source: "agent-proposed; the growth circuits follow design/growth/bom.csv G1 and G84 (integration, issue 9, 2026-12-09), replacing the 208/240 V 50 A placeholder. MTI's page lists 120VAC, 20 A, 1.2 kW, single phase for the 110 V OTF-1200X-S (fidelity task 8, 2026-12-10)"
   standard: "NFPA 70 (NEC)"
   verification: inspection
   verified_by: "BYU Physical Facilities"
   result: null
-  result_note: null
+  result_note: "The furnace's 20 A circuit and its 20 A breaker (G80c) are to be checked against the furnace nameplate when it arrives (fidelity task 3)."
   evidence: null
 
 # ---------------------------------------------------------------- shared use (details in proposal/shared-use-plan.md)

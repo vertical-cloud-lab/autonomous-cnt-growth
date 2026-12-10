@@ -40,6 +40,7 @@ G = V.KF_GAP
 PUMP_X = 310.0          # pump centerline: 10 mm from the frame leg at x = 390 (agent-proposed)
 SOLENOID_AT = (310.0, 120.0)   # pilot solenoid on the deck (agent-proposed)
 BOW_Z = (-300.0, -630.0)       # the bellows runs straight through the deck, bows toward +Y between these heights
+                               #   (build() starts the bow 10 mm under the deck: z_deck moved to -300 at integration)
 
 
 def _compound(wps) -> cq.Workplane:
@@ -213,9 +214,10 @@ def _build(p, cell_info: dict) -> tuple[dict, dict]:
     hw["hw_drop_kf"] += kf_joint("KF25", (x_in, 0, z_bot - G / 2), (0, 0, 1), (0, 1, 0))
 
     bl = get(KJL, "MH-QF-B24")
-    path, amp, plen = bellows_path((x_d, 0, z_top), (x_in, 0, z_bot), bl.L)
+    bow = (p.z_deck - p.deck_t - 10.0, BOW_Z[1])               # straight through the deck, bow below it
+    path, amp, plen = bellows_path((x_d, 0, z_top), (x_in, 0, z_bot), bl.L, bow_z=bow)
     P["exhaust_line"] = _part(bl.build(path=path)[0], "stainless 304", "#b8c4ce", "G23", 15, explode=(360, 0, 0))
-    fine, _, _ = bellows_path((x_d, 0, z_top), (x_in, 0, z_bot), bl.L, n=240)
+    fine, _, _ = bellows_path((x_d, 0, z_top), (x_in, 0, z_bot), bl.L, bow_z=bow, n=240)
     info["bellows"] = dict(length=round(plen, 1), rated=bl.L, bow_mm=round(amp, 1),
                            min_bend_r=round(min_bend_radius(fine), 1), limit=bl.MIN_BEND_R,
                            drop=round(z_top - z_bot, 1), offset=round(x_d - x_in, 1))

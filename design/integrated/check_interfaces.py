@@ -29,19 +29,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "out"
 
-# Mismatches found at integration (2026-12-09) that need a design decision, not a script edit.
+# Mismatches found at integration (2026-12-09) that need a design decision, not a script edit. IF-05, IF-10 and
+# IF-12 closed in the fidelity integration pass (2026-12-10): docs/interfaces.md section 2.
 # Each one is explained, with options and an owner, in docs/interfaces.md.
 KNOWN_OPEN = {
     "IF-01": "four carrier formats; one carrier standard needed (growth, robotics, mechanical, in-situ)",
     "IF-02": "no BOM line moves the carrier the last stretch into the cell (fork or load-lock transfer)",
     "IF-03": "hand-off height differs between the robot's tray and the growth cell's carrier seat",
     "IF-04": "the growth cell has one side window; shadow imaging needs a window opposite it",
-    "IF-05": "the in-situ lens's working distance does not reach past the growth cell's viewport",
     "IF-07": "more tools want the cell's single top port than it has",
     "IF-08": "the safety and robotics tasks drew different rooms (facility sets the real one)",
-    "IF-10": "interlock inputs in the safety matrix that the control I/O list does not have",
     "IF-11": "run-record keys the integrated hardware needs that control/data-format.md lacks",
-    "IF-12": "the safety purge calculation uses a smaller gas volume than the growth module has",
     "IF-17": "the at-line station's parked punch sits over its seat, in the robot's top-down place",
 }
 

@@ -1,0 +1,27 @@
+To: Sales and applications, TA Instruments (website: https://www.tainstruments.com/)
+Subject: Discovery DMA 850: robot loading, remote start and a four-point fixture (BYU, NSF instrumentation proposal)
+
+Hello,
+
+At Brigham Young University we're designing an instrument that grows carbon nanotube forests and
+tests them mechanically, with a robot arm moving samples between stations. We're considering a
+Discovery DMA 850 as one station, for three-point bending of 25 and 50 µm stainless foil strips, 3 to
+5 mm wide, with and without a forest on them, loaded by the robot between growth runs. Could you
+tell us:
+
+1. Is the furnace motorized or opened by hand? May a robot arm open and close it without affecting
+   the warranty, or can you fit a motorized lid?
+2. Is there a furnace-open signal that TRIOS or an outside program can read?
+3. Can TRIOS start a stored procedure from a command line or an API once the robot has loaded a
+   sample? We've seen the TRIOS JSON export and the TA Data Kit for the raw data.
+4. An installation drawing: the body's width and depth, the three-point clamp's axis position from
+   the front face, and where the furnace hinge is.
+5. The site requirements give 38 x 47 cm: is 38 cm the instrument's width or the space it needs?
+6. Is a four-point bending fixture available, or could you make one?
+7. A budgetary price range, the lead time and where the DMA 850 is made.
+
+This is an early technical inquiry for a grant proposal, not a purchase order.
+
+Thank you,
+Sterling Baird
+Brigham Young University

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Draft for Sterling. The agent has not contacted anyone. Add these questions to the existing KLA draft, [`outreach/vendors/13-kla-nano-indenter.txt`](../../../../outreach/vendors/13-kla-nano-indenter.txt), instead of sending a second message. That draft already asks for the system choice, a budgetary quote, the external software interface, where it is made, and STEP files. Kept here because fidelity task 10 may only write to `cad/library/kla/G200X/`. |
+| Status | **Merged** into [`outreach/vendors/13-kla-nano-indenter.txt`](../../../../outreach/vendors/13-kla-nano-indenter.txt) as its questions 6 to 8 (integration pass, 2026-12-10): send that draft, not this list. Original note: draft for Sterling. The agent has not contacted anyone. Add these questions to the existing KLA draft, [`outreach/vendors/13-kla-nano-indenter.txt`](../../../../outreach/vendors/13-kla-nano-indenter.txt), instead of sending a second message. That draft already asks for the system choice, a budgetary quote, the external software interface, where it is made, and STEP files. Kept here because fidelity task 10 may only write to `cad/library/kla/G200X/`. |
 | To | KLA Instruments nanomechanical testing sales (the same channel as the existing draft) |
 | BOM line | M90 (commercial at-line nanoindenter, the fallback for the custom tester) |
 | Drafted | 2026-12-10, PR 38, fidelity task 10 |

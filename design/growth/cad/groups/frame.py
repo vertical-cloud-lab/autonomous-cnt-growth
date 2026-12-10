@@ -60,19 +60,26 @@ class FrameParams:
     clear_m6: float = 6.6              # M6 clearance hole, medium fit (ISO 273)
     clear_m8: float = 9.0              # M8 clearance hole, medium fit (ISO 273)
     deck_hole_stage: float = 150.0     # stage hole (concept model; heater and feedthroughs drop through it)
-    deck_hole_exhaust: float = 60.0    # exhaust drop to the pump (concept model)
+    deck_hole_exhaust: float = 60.0    # exhaust drop to the pump, centered where the bellows passes the deck
+                                       #   (groups/exhaust.py x_drop; integration pass, 2026-12-10)
     plate_t_shelf: float = 6.35        # 1/4 in. 6061 (BOM G72)
     plate_t_panel: float = 6.35        # 1/4 in. 6061 (BOM G73)
     notch_clear: float = 0.5           # shelf notch around each leg, per side (agent-proposed)
     panel_x: tuple = (-1010.0, -300.0)  # gas panel plate in X (concept model, BOM G73: 710 mm)
-    panel_top: float = 220.0           # gas panel plate top (concept model)
+    panel_top: float = 280.0           # gas panel plate top: groups/gas.py PANEL_TOP_NEEDED (was 220 plus an interim
+                                       #   extension, G95; integration pass, 2026-12-10)
     stand_w: float = 50.8              # cell stand block, 2 x 4 in. 6061 bar (stock size, X)
     stand_d: float = 101.6             # (stock size, Y)
     stand_top: float = -40.0           # block top: leaves 9.8 mm horns beside the cradle (agent-proposed)
     cradle_clear: float = 0.5          # cradle radius over the 4.5 in. CF flange radius (agent-proposed)
-    riser_t: float = 12.7              # furnace riser platform, 1/2 in. 6061
-    riser_margin: float = 10.0         # platform beyond the furnace footprint (agent-proposed)
-    riser_post_inset: float = 40.0     # riser post centers from the platform corners (agent-proposed)
+    riser_t: float = 12.7              # furnace platform, 1/2 in. 6061, flat on the deck (the MTI furnace's tube axis
+                                       #   is 282.8 mm above its feet, so there is no room for posts; model.py z_deck)
+    riser_margin: float = 10.0         # platform beyond the shims under the furnace's feet (agent-proposed)
+    riser_post_inset: float = 20.0     # platform screw centers in from the middle of each edge (agent-proposed)
+    riser_screw: float = 20.0          # 92095A240 M6 x 20 (G70i's packs) down through the platform into tapped deck holes
+    riser_cb6: tuple = (11.5, 4.0)     # counterbore for the M6 button head (10.5 x 3.3)
+    shim_d: float = 32.0               # shims under the furnace's 30 mm feet: faced 6061 discs from the G72 offcut,
+                                       #   nominal thickness = what puts the tube axis on the cell axis (task 8: +-5 mm)
     tap_depth: float = 22.0            # M8 x 1.25 tapped into rail ends (shop, X2), drawn at 8.0 mm (agent-proposed)
     riser_cb: tuple = (15.0, 6.0)      # counterbore for the M8 button head (14 x 4.4): head sits 1.6 mm below
                                        #   the platform top, under the furnace feet (agent-proposed)
@@ -174,7 +181,9 @@ class Layout:
     tnuts: int = 0
     screws: dict = field(default_factory=dict)        # length -> count
     feet: int = 0
-    riser_posts: list = field(default_factory=list)   # (x, y) of the furnace-riser posts (tool checks in steps.json)
+    riser_posts: list = field(default_factory=list)   # (x, y) of the furnace-platform screws (tool checks in steps.json)
+    furnace_shim: float = 0.0                         # shim under each furnace foot (mm)
+    riser_size: tuple = (0.0, 0.0)                    # furnace platform, x by y (mm): fits the G71 offcut
 
 
 # ------------------------------------------------------------------------------------------- builder
@@ -188,11 +197,18 @@ def _key(p, P):
         b = P[n]["shape"].val().BoundingBox()
         return tuple(round(v, 3) for v in (b.xmin, b.xmax, b.ymin, b.ymax, b.zmin, b.zmax))
     mounted = tuple((n, bb(n)) for n in sorted(P) if n.startswith(("mfc_", "gas_valves", "furnace", "exhaust_line")))
-    return (p.z_deck, p.deck_t, p.deck_x0, p.deck_x1, p.deck_y, p.leg_h, p.shelf_z, p.cross_c2f, p.cf45_od, mounted)
+    return (p.z_deck, p.deck_t, p.deck_x0, p.deck_x1, p.deck_y, p.leg_h, p.shelf_z, p.cross_c2f, p.cf45_od, mounted,
+            _INFO.get("x_drop"))
 
 
-def build(p, P: dict, part) -> dict:
-    """Return the bench parts. p: model Params; P: the parts built so far; part: model.part()."""
+_INFO: dict = {}
+
+
+def build(p, P: dict, part, exhaust_info: dict | None = None) -> dict:
+    """Return the bench parts. p: model Params; P: the parts built so far; part: model.part(); exhaust_info: the
+    exhaust group's info (x_drop: where the bellows passes the deck)."""
+    if exhaust_info:
+        _INFO["x_drop"] = exhaust_info.get("x_drop")
     key = _key(p, P)
     if key not in _CACHE:
         _CACHE.clear()
@@ -212,8 +228,8 @@ def build(p, P: dict, part) -> dict:
         "cell_stand": ("aluminum 6061", "#9aa6b2", "G60", 5, (0, 0, -150)),
         "cell_stand_screws": ("stainless 18-8", "#8c939a", "G60a", 5, (0, 0, -260)),
         "furnace_riser": ("aluminum 6061", "#9aa6b2", "G61", 5, (0, 0, 150)),
-        "furnace_riser_screws": ("stainless 18-8", "#8c939a", "G61b", 5, (0, 0, 220)),
-        "furnace_riser_screws_low": ("stainless 18-8", "#8c939a", "G61c", 5, (0, 0, -160)),
+        "furnace_riser_screws": ("stainless 18-8", "#8c939a", "G70i", 5, (0, 0, 220)),
+        "furnace_shims": ("aluminum 6061", "#b9c1c9", "G61a", 5, (0, 0, 190)),
     }
     for n, (mat, col, bom, step, ex) in spec.items():
         out[n] = part(shapes[n], mat, col, bom, step, explode=ex)
@@ -291,11 +307,23 @@ def _build(p, P: dict):
     # ---------------------------------------------------------------- deck and its screws (top slots of the top ring)
     deck = _box(p.deck_x0, p.deck_x1, -p.deck_y, p.deck_y, zd0, p.z_deck)
     deck = deck.cut(_cyl(f.deck_hole_stage / 2, (0, 0, zd0 - 1), (0, 0, 1), p.deck_t + 2))
-    xv = P["exhaust_line"]["shape"].val().BoundingBox().center.x if "exhaust_line" in P else 304.75
+    xv = _INFO.get("x_drop")
+    if xv is None:
+        xv = P["exhaust_line"]["shape"].val().BoundingBox().center.x if "exhaust_line" in P else 357.226
     deck = deck.cut(_cyl(f.deck_hole_exhaust / 2, (xv, 0, zd0 - 1), (0, 0, 1), p.deck_t + 2))
     post_x = (f.panel_x[0] + h, f.panel_x[1] - h)
     post_y = p.deck_y - h
     avoid_deck = [(px - h - 32, px + h + 32, post_y - h - 32, post_y + h + 1) for px in post_x]
+    fb = P["furnace"]["shape"].val().BoundingBox()          # MTI base and feet: the platform lies flat on the deck
+    # the platform carries the four feet (on their shims) with a margin, not the whole base: that keeps it inside the
+    # 349 x 610 mm offcut of the left deck plate (G71)
+    ffeet = [sv for sv in P["furnace"]["shape"].val().Solids() if abs(sv.BoundingBox().zmin - fb.zmin) < 0.05]
+    fc = [sv.BoundingBox().center for sv in ffeet]
+    m = f.riser_margin + f.shim_d / 2
+    rx0, rx1 = min(c.x for c in fc) - m, max(c.x for c in fc) + m
+    ry0, ry1 = min(c.y for c in fc) - m, max(c.y for c in fc) + m
+    lay.riser_size = (rx1 - rx0, ry1 - ry0)
+    avoid_deck.append((rx0 - 8, rx1 + 8, ry0 - 8, ry1 + 8))   # no deck-screw head under the platform
     deck_pts = _plate_screw_points(p, xs + list(f.x_cross), ys, ring_top=zd0, avoid=avoid_deck)
     dk_scr = []
     for (x, y, along) in deck_pts:
@@ -359,53 +387,28 @@ def _build(p, P: dict):
         stands.append(blk)
     lay.screws[25.0] = lay.screws.get(25.0, 0) + len(st_scr)
 
-    # ---------------------------------------------------------------- furnace riser: platform on four short rails
-    fb = P["furnace"]["shape"].val().BoundingBox()
-    m = f.riser_margin
-    rx0, rx1, ry0, ry1 = fb.xmin - m, fb.xmax + m, fb.ymin - m, fb.ymax + m
-    zr1 = fb.zmin
-    zr0 = zr1 - f.riser_t
+    # ---------------------------------------------------------------- furnace platform on the deck, shims under the feet
+    # MTI's tube axis is 282.8 mm above its feet (cad/library/mti/OTF-1200X-S), the cell's 300 mm above the deck top:
+    # the 1/2 in. platform plus a faced shim under each foot make up the rest, and the shims set the axis (+-4.5 mm).
+    zr0, zr1 = p.z_deck, p.z_deck + f.riser_t
+    lay.furnace_shim = fb.zmin - zr1
     plat = _box(rx0, rx1, ry0, ry1, zr0, zr1)
-    riser, ri_scr, ri_scr_low = [], [], []
-    post_len = zr0 - p.z_deck                         # faced to length in the shop from a cut_len() piece
+    riser, ri_scr, shims = [], [], []
+    for ft in ffeet:
+        c0 = ft.BoundingBox().center
+        if lay.furnace_shim > 0.01:
+            shims.append(_cyl(f.shim_d / 2, (c0.x, c0.y, zr1), (0, 0, 1), lay.furnace_shim))
     ins = f.riser_post_inset
-    under_deck_x = [p.deck_x0 + h, f.x_mid, p.deck_x1 - h, *f.x_cross]     # top-ring Y and cross rails
-    head_r = SCREW8.HEAD_D / 2 if hasattr(SCREW8, "HEAD_D") else 7.0
-
-    post_ys = (ry0 + ins, ry1 - ins)
-    keep = _controls_keepout(p)                       # the controls enclosure under the deck, if it is there
-    if keep and not any(keep[2] <= y <= keep[3] for y in post_ys):
-        keep = None
-
-    def clear_of_rails(x, toward):
-        """Step a post toward the platform center until its deck screw head clears every top-ring rail under the
-        deck by 1 mm, and the controls enclosure below by 5 mm (room for the hex key coming up from under the deck);
-        the furnace position comes from the cell group and moves."""
-        for _ in range(400):
-            ok = all(abs(x - xr) >= h + head_r + 1.0 for xr in under_deck_x)
-            if keep:
-                ok = ok and (x + head_r + 5.0 <= keep[0] or x - head_r - 5.0 >= keep[1])
-            if ok:
-                return x
-            x += toward * 0.5
-        raise ValueError("furnace riser: no post position clears the top-ring rails and the controls enclosure")
-
-    for x in (clear_of_rails(rx0 + ins, 1), clear_of_rails(rx1 - ins, -1)):
-        for y in post_ys:
+    cb_d, cb_h = f.riser_cb6
+    xm, ym = (rx0 + rx1) / 2, (ry0 + ry1) / 2
+    for x, y in ((rx0 + ins, ym), (rx1 - ins, ym), (xm, ry0 + ins), (xm, ry1 - ins)):   # edge midpoints, clear of
+        if True:                                                                          # the feet and their shims
             lay.riser_posts.append((x, y))
-            post = rail("z", x, y, p.z_deck, zr0)
-            for z0 in (p.z_deck - 1, zr0 - f.tap_depth):
-                post = post.cut(_cyl(4.0, (x, y, z0), (0, 0, 1), f.tap_depth + 1))
-            riser.append(post)
-            lay.rails.append(("riser post", "z", post_len, "furnace_riser"))
-            plat = plat.cut(_cyl(f.clear_m8 / 2, (x, y, zr0 - 1), (0, 0, 1), f.riser_t + 2))
-            cb_d, cb_h = f.riser_cb
-            plat = plat.cut(_cyl(cb_d / 2, (x, y, zr1 - cb_h), (0, 0, 1), cb_h + 1))     # counterbore for the M8 head
-            deck = deck.cut(_cyl(f.clear_m8 / 2, (x, y, zd0 - 1), (0, 0, 1), p.deck_t + 2))
-            ri_scr.append(screw((x, y, zr1 - cb_h), (0, 0, -1), f.riser_screw_top, m8=True))
-            ri_scr_low.append(screw((x, y, zd0), (0, 0, 1), f.riser_screw_bottom, m8=True))
-            lay.tapped.append(("riser platform to post top, M8 x 25", 8.0, f.riser_screw_top, f.riser_t - cb_h, f.tap_depth))
-            lay.tapped.append(("deck to riser post bottom, M8 x 30", 8.0, f.riser_screw_bottom, p.deck_t, f.tap_depth))
+            plat = plat.cut(_cyl(f.clear_m6 / 2, (x, y, zr0 - 1), (0, 0, 1), f.riser_t + 2))
+            plat = plat.cut(_cyl(cb_d / 2, (x, y, zr1 - cb_h), (0, 0, 1), cb_h + 1))     # counterbore for the M6 head
+            deck = deck.cut(_cyl(3.0, (x, y, zd0), (0, 0, 1), p.deck_t + 1))             # tapped M6 through the deck
+            ri_scr.append(screw((x, y, zr1 - cb_h), (0, 0, -1), f.riser_screw))
+            lay.tapped.append(("furnace platform to deck, M6 x 20", 6.0, f.riser_screw, f.riser_t - cb_h, p.deck_t))
     riser.append(plat)
 
     shapes = {
@@ -422,7 +425,7 @@ def _build(p, P: dict):
         "cell_stand_screws": _compound(st_scr),
         "furnace_riser": _compound(riser),
         "furnace_riser_screws": _compound(ri_scr),
-        "furnace_riser_screws_low": _compound(ri_scr_low),
+        "furnace_shims": _compound(shims),
     }
     lay.tnuts = len(tn_low) + len(tn_top) + sum(1 for _, what in panel_pts if what == "post")
     return shapes, lay
@@ -548,6 +551,13 @@ def check(p, P: dict) -> list[tuple[str, bool, str]]:
                 v = sols[i].intersect(sols[j]).Volume()
                 if v > 1e-3:
                     hits.append(f"{name}: solids {i}/{j} {v:.2f} mm3")
+    lo, hi = getattr(p, "furnace_shim_range", (0.0, 9.0))
+    t = lay.furnace_shim
+    R.append(("frame: furnace feet on shims that can set the tube axis +-4.5 mm", lo <= t <= hi and t - lo >= 4.0
+              and hi - t >= 4.0, f"shim {t:.2f} mm under each foot (range {lo:g} to {hi:g} mm)"))
+    a, b = sorted(lay.riser_size)
+    R.append(("frame: furnace platform fits the left deck plate's offcut (349 x 610 mm, G71)", a <= 349.0 and b <= 609.0,
+              f"{lay.riser_size[0]:.1f} x {lay.riser_size[1]:.1f} mm"))
     R.append(("frame: no overlap inside the frame's multi-solid parts (rails, brackets, nuts, screws, feet)",
               not hits, f"{n_pairs} touching or near pairs tested" + ("" if not hits else "; " + "; ".join(hits[:5]))))
     odd = [r for r in lay.rails if r[0] != "riser post" and abs(r[2] - cut_len(r[2])) > 1e-6]

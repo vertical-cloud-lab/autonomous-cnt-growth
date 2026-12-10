@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Growth module of the autonomous CNT forest instrument: parametric CadQuery model with checks.
 
-Concept (README section 4): a hot-wall preheater (1 in. quartz tube through an MTI OTF-1200X-S-class tube
-furnace) feeds a cold-wall reaction cell (a 4.5 in. CF 6-way cross) whose substrate sits on a
-radiatively heated stage. The quartz tube runs on through an O-ring compression seal into the cell
+Concept (README section 4): a hot-wall preheater (1 in. quartz tube through an MTI OTF-1200X-S split tube
+furnace, cad/library/mti/OTF-1200X-S) feeds a cold-wall reaction cell (a 4.5 in. CF 6-way cross) whose
+substrate sits on a radiatively heated stage (HeatWave 102746 button heater on an Accu-Glass feedthrough
+flange, cad/library/heatwave-labs/102746/stage.py). The quartz tube runs on through an O-ring compression seal into the cell
 and ends 10 mm upstream of the substrate, so preheated gas reaches it within about 2 s (sizing S2).
 The robot loads a quartz carrier through a gate valve on the front arm; a side viewport (in-situ
 camera, issue 20) and a top port (probe or laser, issues 20 and 21) see the growing forest.
@@ -48,16 +49,10 @@ class Params:
     cf275_od: float = 69.85          # 2.75 in. CF flange OD (CF standard)
     cf275_t: float = 12.7            # 0.50 in. (CF standard)
     cf275_tube_od: float = 38.1      # 1.5 in. tube (CF standard)
-    # --- stage: radiative substrate heater on the bottom flange (HeatWave/tectra class; vendor drawing needed)
-    heater_d: float = 25.4           # 1 in. button heater (HeatWave/tectra class; agent-proposed until the drawing)
-    heater_h: float = 12.7           # button height (agent-proposed)
-    shield_d: float = 44.0           # radiation shield disc under the button (agent-proposed)
-    shield_gap: float = 5.0          # button bottom to shield top
-    shield_t: float = 3.0
-    heater_post_d: float = 10.0      # support post (agent-proposed)
-    z_platen: float = -12.0          # platen top, below the cell center so the forest sits on the viewport axis (agent-proposed)
-    ft_d: float = 20.0               # power/thermocouple feedthrough body below the flange (agent-proposed)
-    ft_len: float = 50.0
+    # --- stage: HeatWave 102746-01 button heater on its stem clamp, posts and Accu-Glass 100800 flange (fidelity
+    #     task 9, cad/library/heatwave-labs/102746/stage.py, built in this model's frame from its own drawing)
+    z_platen: float = -12.0          # heating surface, below the cell center so the forest sits on the viewport axis
+                                     #   (agent-proposed; stage.py StageParams.z_face uses the same number)
     # --- carrier and substrate
     carrier_wx: float = 44.0         # fused quartz carrier, 44 (X) x 32 (Y) x 1.6 mm: overhangs the 1 in. button
     carrier_wy: float = 32.0         #   in X so fork tines pass beside the button (agent-proposed; issue 23 to confirm)
@@ -71,21 +66,17 @@ class Params:
     sub_t: float = 0.5
     forest_w: float = 16.0           # patterned catalyst square (agent-proposed)
     forest_h: float = 1.0            # forest height drawn (BYU growth: 15 um in 10 s to mm scale)
-    # --- preheater: Mini-Mite-class tube furnace and 1 in. quartz tube
+    # --- preheater: MTI OTF-1200X-S split tube furnace and MTI TQ25D1000 quartz tube (fidelity task 8, library
+    #     parts cad/library/mti/: tube axis 282.8 mm above the feet, 50 mm end-cap bore, 26 mm liner channel)
     tube_od: float = 25.0            # MTI TQ25D1000 quartz tube, 25 OD x 20.5 ID x 1000 mm (MTI page, 2026-12-09)
     tube_id: float = 20.5            # MTI TQ25D1000
     tube_len: float = 750.0          # cut from the 1000 mm tube by a glass shop (agent-proposed)
     tube_gap_to_carrier: float = 10.0  # tube outlet to the carrier's upstream edge (agent-proposed, POC-301 variable)
-    furnace_len: float = 406.0       # MTI OTF-1200X-S (1 in. option): 200 mm heated zone (MTI page); body
-                                     #   envelope agent-proposed until MTI's drawing (Mini-Mite body was 406 mm)
-    furnace_d: float = 279.0         # agent-proposed envelope
-    furnace_h: float = 330.0         # agent-proposed envelope
-    furnace_bore_h: float = 165.0    # tube axis above the furnace base (agent-proposed)
-    furnace_bore_d: float = 32.0     # agent-proposed: clears a 1 in. tube
+    furnace_open_deg: float = 0.0    # lid angle (0 closed; MTI's lid opens to 90 deg about its rear hinge)
     seal_len: float = 45.0           # O-ring compression seal for the tube (Ultra-Torr class, agent-proposed)
     seal_od: float = 44.0
     seal_bore_clear: float = 0.25    # radial, tube to seal bore (agent-proposed)
-    furnace_to_seal: float = 100.0   # cool length of tube between furnace and the O-ring (agent-proposed rule)
+    furnace_to_seal: float = 100.0   # cool length of tube from the furnace's cell-side end cap to the O-ring (agent-proposed rule)
     # --- front: gate valve, 4.5 in. CF (vendor drawing needed)
     gv_adapter_len: float = 109.5    # 4.5 in. CF to ISO63-K full nipple, 4.31 in. OAL: Lesker F0450XQF63, 2026-12-09
     iso63_od: float = 95.0           # ISO63-K flange OD (ISO 1609)
@@ -107,18 +98,22 @@ class Params:
     nipple_len: float = 125.222      # 2.75 in. CF full nipple, 4.93 in. OAL: Lesker FN-0275 (groups/cell.py)
     probe_hole_d: float = 12.0       # placeholder hole in the top blank (mechanical task replaces it)
     # --- bench
-    z_deck: float = -260.0           # deck top, 30 in. table height puts the cell center about 1.02 m up
+    z_deck: float = -300.0           # deck top: the MTI furnace's tube axis is 282.8 mm above its feet, so the deck sits
+                                     #   300 mm under the cell center (12.7 mm platform + 4.5 mm shims under the feet);
+                                     #   was -260 with the concept furnace (integration pass, 2026-12-10)
     deck_t: float = 12.7             # 1/2 in. aluminum plate
     deck_x0: float = -1050.0
     deck_x1: float = 420.0           # round 2: room for the 130 mm KF40 tee and the exhaust drop
     deck_y: float = 300.0            # deck from -300 to +300
-    leg_h: float = 750.0
+    leg_h: float = 710.0             # 40 mm shorter with the lower deck, so the cell center stays about 1.02 m up
+                                     #   (the robot's hand-off height, IF-03) and the floor and shelf do not move
     shelf_z: float = -900.0
     # --- checks (agent-proposed limits, each with its reason in README section 7)
     min_load_clearance: float = 3.0  # fork and carrier to anything fixed while loading (mobile-base placement error)
     min_tube_to_carrier: float = 5.0
     min_seal_from_furnace: float = 80.0   # Viton O-ring kept in the cool part of the tube
     min_glass_from_heater: float = 50.0
+    furnace_shim_range: tuple = (0.0, 9.0)  # shims under the furnace feet: the axis can be set +-4.5 mm (DEC, task 8)
     min_gate_from_heater: float = 60.0
     min_insert_clearance: float = 3.0     # heater body to the cross bore while it goes in
 
@@ -127,6 +122,31 @@ class Params:
 DENSITY = {"fused quartz": 2.2, "stainless 304": 8.0, "silicon": 2.33, "aluminum 6061": 2.70,
            "copper": 8.96, "molybdenum": 10.2}
 TRANSPARENT = {"preheat_tube", "viewport_glass", "carrier"}
+LIB = Path(__file__).resolve().parents[3] / "cad" / "library"
+# stage parts (stage.py names) -> (this model's name, growth BOM line); stage.py's own BOM tags map to G11 and G12 rows
+STAGE_PARTS = {
+    "heater_body": ("heater_body", "G11"), "heater_element": ("heater_element", "G11"),
+    "heater_leads": ("heater_leads", "G11"),
+    "tc_insulator": ("heater_tc", "G11a"), "tc_wires": ("heater_tc_wires", "G11a"), "tc_extension": ("heater_tc_extension", "G11a"),
+    "inline_connectors": ("heater_inline_connectors", "G11b"), "beads": ("heater_beads", "G11c"),
+    "stem_clamp_px": ("stage_clamp_px", "G12m"), "stem_clamp_mx": ("stage_clamp_mx", "G12m"),
+    "screws_4_40": ("stage_screws", "G12h; G12i"), "post_studs": ("stage_post_studs", "G12j"),
+    "mount_plate": ("stage_plate", "G12l"), "shield_lower": ("stage_shield_lower", "G12o"),
+    "shield_upper": ("stage_shield_upper", "G12o"), "posts": ("stage_posts", "G12k"),
+    "stage_flange": ("stage_flange", "G12"), "feedthrough_pins": ("stage_feedthrough_pins", "G12"),
+    "uhv_connector": ("stage_connector", "G12a"), "contacts": ("stage_contacts", "G12b; G12c; G12d"),
+    "power_wires": ("heater_power_wires", "G12n"),
+}
+# stage.py check(): designed contacts between its parts (stage.py names)
+STAGE_CONTACTS = [
+    ("heater_leads", "inline_connectors"), ("power_wires", "inline_connectors"), ("tc_insulator", "tc_wires"),
+    ("tc_wires", "tc_extension"), ("power_wires", "beads"), ("tc_extension", "beads"), ("power_wires", "contacts"),
+    ("tc_extension", "contacts"), ("stage_flange", "contacts"), ("feedthrough_pins", "contacts"),
+    ("stage_flange", "uhv_connector"), ("posts", "post_studs"), ("stage_flange", "post_studs"),
+    ("screws_4_40", "stem_clamp_px"), ("screws_4_40", "stem_clamp_mx"), ("screws_4_40", "posts"),
+    ("heater_element", "heater_body"),
+]
+HEATER = "heater_body"           # the button the carrier rests on (was the concept 'heater')
 ENVELOPES = {"forest", "camera_envelope", "probe_envelope", "fork_envelope"}
 
 
@@ -168,6 +188,40 @@ def load_pose(p: "Params", t: float) -> tuple[float, float, float]:
     return y_off, z_off, z_fork
 
 
+def load_lib(rel: str, key: str):
+    """A library module (cad/library/<vendor>/<part>/<file>.py), loaded once by path."""
+    if key not in sys.modules:
+        spec = importlib.util.spec_from_file_location(key, LIB / rel)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[key] = mod
+        spec.loader.exec_module(mod)
+    return sys.modules[key]
+
+
+_STAGE: dict = {}
+_FURNACE: dict = {}
+
+
+def stage_parts() -> dict:
+    """HeatWave stage in this model's frame (reconstructions only, so committed renders carry no vendor file)."""
+    if not _STAGE:
+        _STAGE.update(load_lib("heatwave-labs/102746/stage.py", "growth_lib_hw_stage").build(source="drawing"))
+    return _STAGE
+
+
+def furnace_parts(open_deg: float = 0.0) -> dict:
+    """MTI OTF-1200X-S parts in the furnace's own frame (origin on the tube axis at the heated-zone center)."""
+    if open_deg not in _FURNACE:
+        _FURNACE[open_deg] = load_lib("mti/OTF-1200X-S/build.py", "growth_lib_mti_furnace").build_parts(open_deg)
+    return _FURNACE[open_deg]
+
+
+def furnace_x(p: "Params", x_seal0: float) -> float:
+    """Heated-zone center: the cell-side end-cap face sits furnace_to_seal short of the O-ring coupling."""
+    D = load_lib("mti/OTF-1200X-S/build.py", "growth_lib_mti_furnace").DATUMS
+    return x_seal0 - p.furnace_to_seal - D["tube_port_right"]["point"][0]
+
+
 def load_group(name: str):
     """groups/<name>.py, loaded by path so the model imports the same way from every caller."""
     path = Path(__file__).resolve().parent / "groups" / f"{name}.py"
@@ -190,22 +244,17 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
 
     # ---------------------------------------------------------------- reaction cell (fidelity task 1)
     # groups/cell.py: cross, port hardware, inlet adapter and tube seal, gate valve, viewport, top stack, coil.
-    # stage_joint=False until the heater task's stage flange (with bolt holes) replaces the concept one below.
-    cell, cell_info = load_group("cell").build(p, config, stage_joint=False)
+    # stage_joint: the HeatWave stage's Accu-Glass 100800 flange (below) carries the CF bolt holes for the -Z joint
+    cell, cell_info = load_group("cell").build(p, config, stage_joint=True)
     P.update(cell)
 
-    # ---------------------------------------------------------------- stage on the bottom flange
-    zb = -c
-    sf = cyl(R45, (0, 0, zb - ft), (0, 0, 1), ft)
-    for dx in (-22, 22):
-        sf = sf.fuse(cyl(p.ft_d / 2, (dx, 0, zb - ft - p.ft_len), (0, 0, 1), p.ft_len))
-    P["stage_flange"] = part(sf.clean(), "stainless 304", "#a9b6c2", "G12", 6, explode=(0, 0, -260))
-    zh0 = p.z_platen - p.heater_h
-    heater = cyl(p.heater_d / 2, (0, 0, zh0), (0, 0, 1), p.heater_h)
-    zsh1 = zh0 - p.shield_gap
-    heater = heater.fuse(cyl(p.shield_d / 2, (0, 0, zsh1 - p.shield_t), (0, 0, 1), p.shield_t))
-    heater = heater.fuse(cyl(p.heater_post_d / 2, (0, 0, zb), (0, 0, 1), zh0 - zb))
-    P["heater"] = part(heater.clean(), "molybdenum", "#c27c4a", "G11", 6, explode=(0, 0, -260))
+    # ---------------------------------------------------------------- stage on the bottom flange (fidelity task 9)
+    # HeatWave 102746-01 on a groove clamp, plate, Mo shields and posts on the Accu-Glass 100800 feedthrough flange,
+    # with the 100970 in-vacuum connector, its contacts and the wiring; the flange face meets the cross at z = -c
+    for n, d in stage_parts().items():
+        name, bom = STAGE_PARTS[n]
+        P[name] = dict(shape=d["shape"], material=d["material"], color=d["color"], opacity=d.get("opacity", 1.0),
+                       bom=bom, step=6, explode=(0, 0, -260))
 
     # carrier (overhangs the button in X) and the substrate; in 'load' the fork carries both
     zc0 = p.z_platen
@@ -219,22 +268,27 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
     P["substrate"] = part(sub.translate(mv), "silicon", "#3a4a8a", "G31", 12, explode=(0, -380, 0))
     hw = hy  # carrier half-depth (Y)
 
-    # ---------------------------------------------------------------- preheater: tube, seal, furnace
+    # ---------------------------------------------------------------- preheater: tube, seal, furnace (fidelity task 8)
     x_tube_end = -hx - p.tube_gap_to_carrier
     x_tube_start = x_tube_end - p.tube_len
     tro, tri = p.tube_od / 2, p.tube_id / 2
-    tube = cyl(tro, (x_tube_start, 0, 0), (1, 0, 0), p.tube_len).cut(
-        cyl(tri, (x_tube_start, 0, 0), (1, 0, 0), p.tube_len))
+    tq = load_lib("mti/TQ25D1000/build.py", "growth_lib_mti_tube")
+    tube = tq.shape(length=p.tube_len, od=p.tube_od, id_=p.tube_id).val().translate(cq.Vector(x_tube_start, 0, 0))
     P["preheat_tube"] = part(tube, "fused quartz", "#cfe8f3", "G2", 8, explode=(-700, 0, 0), opacity=0.35)
 
     x_seal0 = cell_info["x_seal0"]               # where the tube enters the O-ring coupling (groups/cell.py)
 
-    xf1 = x_seal0 - p.furnace_to_seal
-    xf0 = xf1 - p.furnace_len
-    fz0 = -p.furnace_bore_h
-    fur = box(xf0, xf1, -p.furnace_d / 2, p.furnace_d / 2, fz0, fz0 + p.furnace_h).cut(
-        cyl(p.furnace_bore_d / 2, (xf0 - 1, 0, 0), (1, 0, 0), p.furnace_len + 2))
-    P["furnace"] = part(fur, None, "#e0e3e6", "G1", 7, explode=(0, 0, 420), opacity=0.8)
+    # MTI's frame: origin on the tube axis at the heated-zone center, +X along the tube, +Y front (control panel) to
+    # rear (hinges), +Z up, so it drops in with a translation: control panel toward the robot side (-Y), lid hinged
+    # at the back, its terminal box and conduit on the cell side. The feet stand on shims on the riser (groups/frame.py).
+    xf = furnace_x(p, x_seal0)
+    groups = {"furnace": ("base",), "furnace_chamber": ("chamber_body",), "furnace_lid": ("lid",)}
+    colors = {"furnace": "#ddd2b4", "furnace_chamber": "#5f8fc4", "furnace_lid": "#d6cba9"}
+    fparts = furnace_parts(p.furnace_open_deg)
+    for name, grp in groups.items():
+        sol = [v["shape"].val() for v in fparts.values() if v["group"] in grp]
+        comp = cq.Compound.makeCompound(sol).translate(cq.Vector(xf, 0, 0))
+        P[name] = part(comp, None, colors[name], "G1", 7, explode=(0, 0, 420 + (60 if name == "furnace_lid" else 0)))
 
     # upstream inlet cap (KF-25 compression adapter and tee): the tube end seats 15 mm deep
     cap = cyl(22.0, (x_tube_start - 60, 0, 0), (1, 0, 0), 75).cut(
@@ -247,7 +301,7 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
     P.update(exhaust)
 
     # ---------------------------------------------------------------- bench and controls (fidelity task 3)
-    P.update(load_group("frame").build(p, P, part))       # groups/frame.py: frame, plates, stands, riser
+    P.update(load_group("frame").build(p, P, part, exhaust_info))   # groups/frame.py: frame, plates, stands, riser
     P.update(load_group("controls").build(p, P, part))    # groups/controls.py: enclosure, DIN rail, supplies
     P.update(load_group("gas").build(p, P, part))         # groups/gas.py: gas panel, run/vent block, feed (task 2)
 
@@ -284,7 +338,14 @@ def dist(a: cq.Workplane, b: cq.Workplane) -> float:
 def check(p: Params) -> list[tuple[str, bool, str]]:
     R = []
     parts = build(p, envelopes=True, config="run")
-    allowed = {frozenset(x) for x in [("carrier", "heater"), ("forest", "substrate"), ("probe_envelope", "top_blank")]}
+    allowed = {frozenset(x) for x in [("carrier", HEATER), ("forest", "substrate"), ("probe_envelope", "top_blank")]}
+    # designed contacts inside the HeatWave stage, as stage.py's own check lists them (wires in their bores, crimps,
+    # threaded joints drawn at major diameter), under this model's names
+    allowed |= {frozenset(STAGE_PARTS[n][0] for n in x) for x in STAGE_CONTACTS}
+    # bounded: the Accu-Glass flange's knife edge (tip 0.55 mm below its face, stage.py from the STEP section) bites
+    # into the uncrushed 2.0 mm GA-0450 gasket drawn in hw_stage; that is the seal, about 90 mm3, not a clash.
+    # A misplaced bolt or a flange in the wrong place gives thousands of mm3 and still fails.
+    bounded = {frozenset(("hw_stage", "stage_flange")): 150.0}
     names = list(parts)
     overl = []
     for a, b in itertools.combinations(names, 2):
@@ -295,14 +356,15 @@ def check(p: Params) -> list[tuple[str, bool, str]]:
                 or bb_a.zmax < bb_b.zmin or bb_b.zmax < bb_a.zmin):
             continue
         v = vol(parts[a]["shape"].intersect(parts[b]["shape"]))
-        if v > 1e-3:
+        if v > bounded.get(frozenset((a, b)), 1e-3):
             overl.append(f"{a}/{b} {v:.2f} mm3")
     R.append(("interference, run configuration (all pairs)", not overl,
               f"{len(names) * (len(names) - 1) // 2} pairs; " + ("no overlap" if not overl else "; ".join(overl))))
 
     # robot load path: fork, carrier and substrate through the open gate valve
     worst, worst_at = 1e9, None
-    fixed = ["cell_cross", "gate_adapter", "gate_valve", "gate_valve_gate", "heater", "viewport_flange", "viewport_glass",
+    fixed = ["cell_cross", "gate_adapter", "gate_valve", "gate_valve_gate", HEATER, "heater_tc", "stage_clamp_px",
+             "stage_clamp_mx", "stage_shield_upper", "stage_screws", "viewport_flange", "viewport_glass",
              "preheat_tube", "inlet_adapter", "top_reducer", "stage_flange", "cooling_coil"]
     hits = []
     for i in range(0, 41):
@@ -311,7 +373,7 @@ def check(p: Params) -> list[tuple[str, bool, str]]:
         movers = ["fork_envelope", "carrier", "substrate"]
         for m in movers:
             for f in fixed:
-                if t >= 0.85 and frozenset((m, f)) == frozenset(("carrier", "heater")):
+                if t >= 0.85 and frozenset((m, f)) == frozenset(("carrier", HEATER)):
                     continue
                 v = vol(q[m]["shape"].intersect(q[f]["shape"]))
                 if v > 1e-3:
@@ -343,18 +405,35 @@ def check(p: Params) -> list[tuple[str, bool, str]]:
     # clearances and thermal distances in the run configuration
     d = dist(parts["preheat_tube"]["shape"], parts["carrier"]["shape"])
     R.append(("preheat tube outlet to carrier", d >= p.min_tube_to_carrier, f"{d:.1f} mm; limit {p.min_tube_to_carrier} mm"))
-    d = dist(parts["furnace"]["shape"], parts["tube_seal"]["shape"])
+    # the hot body is the chamber (shells, liner, end caps); the terminal box and conduit beside it stay cool
+    hot = [v["shape"].val() for k, v in furnace_parts(0.0).items()
+           if k.startswith(("endcap_", "shell_", "liner_", "split_plates_"))]
+    xf = furnace_x(p, load_group("cell").build(p, "run")[1]["x_seal0"])
+    hot = W(cq.Compound.makeCompound(hot).translate(cq.Vector(xf, 0, 0)))
+    d = dist(hot, parts["tube_seal"]["shape"])
     R.append(("tube O-ring seal kept out of the hot zone", d >= p.min_seal_from_furnace,
-              f"{d:.1f} mm from the furnace body; limit {p.min_seal_from_furnace} mm"))
-    d = dist(parts["heater"]["shape"], parts["viewport_glass"]["shape"])
+              f"{d:.1f} mm from the furnace's end cap; limit {p.min_seal_from_furnace} mm"))
+    v = sum(vol(parts["preheat_tube"]["shape"].intersect(parts[n]["shape"])) for n in ("furnace_chamber", "furnace_lid"))
+    ch = load_lib("mti/OTF-1200X-S/build.py", "growth_lib_mti_furnace").DATUMS["tube_port_right"]["liner_channel_d"]
+    R.append(("quartz tube runs through the furnace's liner channel and end-cap bores", v < 1e-3,
+              f"tube {p.tube_od} mm OD (MTI: +-0.5 mm) in the {ch} mm liner channel; overlap {v:.3f} mm3"))
+    d = dist(parts[HEATER]["shape"], parts["viewport_glass"]["shape"])
     R.append(("viewport glass distance from the heater", d >= p.min_glass_from_heater,
               f"{d:.1f} mm; limit {p.min_glass_from_heater} mm"))
-    d = dist(parts["heater"]["shape"], parts["gate_valve_gate"]["shape"])
+    d = dist(parts[HEATER]["shape"], parts["gate_valve_gate"]["shape"])
     R.append(("gate seal distance from the heater", d >= p.min_gate_from_heater,
               f"{d:.1f} mm; limit {p.min_gate_from_heater} mm"))
-    rad = (p.cross_tube_od / 2 - p.cross_wall) - max(p.heater_d, p.shield_d) / 2
-    R.append(("heater body passes the cross bore", rad >= p.min_insert_clearance,
-              f"{rad:.1f} mm radial; limit {p.min_insert_clearance} mm"))
+    # the stage goes in from below: everything above the flange face must pass the cross's bore
+    r_max = 0.0
+    for name, _ in STAGE_PARTS.values():
+        if name in ("stage_flange", "stage_feedthrough_pins"):
+            continue
+        for vx in parts[name]["shape"].vertices().vals():
+            if vx.Z > -p.cross_c2f + 0.01:
+                r_max = max(r_max, math.hypot(vx.X, vx.Y))
+    rad = (p.cross_tube_od / 2 - p.cross_wall) - r_max
+    R.append(("stage passes the cross bore", rad >= p.min_insert_clearance,
+              f"{rad:.1f} mm radial (widest {2 * r_max:.1f} mm); limit {p.min_insert_clearance} mm"))
 
     # line of sight: side camera to the forest's side face, and the top port to the forest top
     zf0 = p.z_platen + p.carrier_t + p.sub_t

@@ -68,11 +68,11 @@
 - REQ-702: Place the carrier at any station within 0.5 mm and 0.5 deg of its nominal pose, after docking (MiR: +/-3 mm, +/-0.5 deg to a VL-marker) and a camera correction from the station fiducial.
 - REQ-703: Reach every hand-off (heights 850 to 1210 mm, up to 300 mm inside an enclosure door) with the gripper vertical, with the base anywhere within three times MiR's docking tolerance, without collision at a 1.5 mm threshold.
 - REQ-704: No robot part crosses the growth enclosure's face plane (20 mm margin) or comes within 500 mm of the gas cabinet; hand-off only to a tray the growth system presents outside its face, with the face plane also set as a UR safety plane.
-- REQ-705: Pick a carrier only when its surface is at or below 60 C (fingers with PEEK or alumina inserts), measured or inferred by the growth system before it presents the tray.
-- REQ-706: Carriers with forests travel and wait only in lidded holders (hotel, transport pod); lids closed except while the arm picks or places.
+- REQ-705: Pick a carrier only when its surface is at or below 60 C (fingers with PEEK V-inserts, BOM R3b, rated 249 C), measured or inferred by the growth system before it presents the tray.
+- REQ-706: Carriers with forests travel and wait only in lidded holders (hotel, transport pod); lids closed except while the arm picks or places; the arm opens and closes the pod lid, which is hinged on its long side.
 - REQ-707: Keep the mobile cobot's center of mass inside the wheel polygon at every pose of every sample path with 0.3 g lateral acceleration; for payloads over 2 kg, limit speed or reach so the same holds.
 - REQ-708: Run 8 h without a person, including automatic charging; one full sample path (hotel, balance, growth, balance, test, hotel) in at most 15 min of robot time excluding growth and test.
-- REQ-709: Serve stations up to 7 m apart in one room on docking lanes with 100 mm side gap; turn only where 100 mm clearance remains around the 494 mm turning circle.
+- REQ-709: Serve stations up to 7 m apart in one room on docking lanes with 100 mm side gap; turn only where 100 mm clearance remains around the 494 mm turning circle; no VL-marker stands in a lane, so a station partway along a lane docks facing its bench.
 - REQ-710: Log every transfer: carrier code (read by the wrist camera), station, time, dock pose, fiducial correction, gripper width and force, into the run record (format owned by the autonomy task).
 - REQ-711: Operate as a collaborative application under a written risk assessment: the arm stops or slows when a person enters the docked work zone (MiR scanners or an added scanner), and no hot, sharp or CNT-laden payload moves at speed near a person.
 - REQ-712: Keep the robot, its charger and its route in unclassified (non-hazardous) locations; neither the UR arm nor the MiR base is rated for Class I locations.
@@ -97,7 +97,7 @@
 - REQ-921: Reach the safe state (flammable valves closed, heaters off, flow-limited inert purge on, robot stopped) on loss of mains power, network or the controlling process, and stay there until a person resets it on site.
 - REQ-922: Keep the room's O2 at or above 19.5 % after a full release of the largest inert-gas cylinder, or install a fixed O2 monitor that alarms at 19.5 %.
 - REQ-930: Provide a laboratory of at least 40 m2 with 3 m ceiling, level floor without thresholds on the mobile base's path, automatic sprinklers, card access, and room for the gas cabinet against an outside or shaft wall.
-- REQ-931: Provide at least 600 cfm of non-recirculating laboratory exhaust for the instrument (300 cfm gas cabinet, 150 cfm enclosure, 150 cfm HEPA or snorkel station) with fan status available to the interlocks, and make-up air that keeps the room negative to the corridor.
+- REQ-931: Provide at least 750 cfm of non-recirculating laboratory exhaust for the instrument (450 cfm gas cabinet, 150 cfm enclosure, 150 cfm HEPA or snorkel station) with fan status available to the interlocks, and make-up air that keeps the room negative to the corridor.
 - REQ-932: Provide two dedicated 120 V 20 A circuits for the growth module (tube furnace G1 and stage-heater supply G84), four more 120 V 20 A dedicated circuits, a lockable disconnect at the instrument, and at least 30 min of UPS for the safety controller, detectors and alarms.
 - REQ-940: Grant independent hands-on use only after BYU lab safety training, the instrument's SOP training and two supervised runs; remote users submit recipes only, each checked against the operating envelope and loaded by staff or the robot.
 - REQ-941: Log every session's user, group, affiliation, recipe, hours and downtime automatically, so usage and downtime can be reported to NSF each year.
@@ -122,42 +122,43 @@
 - RISK-919 (level II): The robot hits the gas manifold, the quartz tube or the cabinet's lines
 - RISK-920 (level II): A fault during an unattended run goes unnoticed
 - RISK-921 (level II): The AI planner, a bug or a remote user submits an unsafe recipe
+- RISK-924 (level II): Hydrogen and ethylene flow through a tube furnace and quartz tube whose maker excludes flammable gas and limits the tube's pressure
 
 ## BOM cost by science question
 
 | Serves | Lines | Low (USD) | High (USD) | Unpriced lines |
 |---|---|---|---|---|
-| SQ-01 | 1 | 0 | 0 | 0 |
-| SQ-08 | 3 | 20 | 60 | 0 |
-| enabling: facility, operation | 1 | 150 | 350 | 0 |
-| enabling: operation, safety | 6 | 977 | 2,377 | 0 |
+| SQ-01 | 7 | 0 | 0 | 0 |
+| SQ-08 | 5 | 123 | 123 | 0 |
+| enabling: facility, operation | 3 | 160 | 240 | 0 |
+| enabling: operation | 2 | 7 | 7 | 0 |
+| enabling: operation, safety | 6 | 1,061 | 1,061 | 0 |
 | enabling: proposal | 2 | 0 | 0 | 0 |
 | enabling: regulatory | 3 | 5,000 | 14,000 | 0 |
-| enabling: safety | 50 | 29,072 | 62,077 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 | 3 | 2,115 | 2,365 | 0 |
+| enabling: safety | 95 | 43,194 | 66,395 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-04 + SQ-08 | 3 | 2,625 | 2,735 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-33 + SQ-34 + SQ-35 | 1 | 760 | 760 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 6 | 5,037 | 10,837 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-31 + SQ-32 + SQ-33 | 9 | 4,134 | 6,344 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-34 + SQ-35 | 11 | 10,005 | 11,325 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-31 + SQ-32 + SQ-34 | 4 | 554 | 704 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-08 | 10 | 2,686 | 3,341 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-03 + SQ-31 + SQ-32 | 18 | 7,538 | 9,346 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-07 + SQ-31 + SQ-32 + SQ-33 + SQ-34 | 6 | 6,126 | 10,526 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-06 + SQ-31 + SQ-32 + SQ-33 | 23 | 5,825 | 6,865 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-08 + SQ-31 + SQ-32 + SQ-34 + SQ-35 | 25 | 11,244 | 12,793 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-07 + SQ-31 + SQ-32 + SQ-34 | 4 | 582 | 582 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-08 | 23 | 5,360 | 6,271 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-03 + SQ-31 + SQ-32 | 27 | 8,995 | 9,904 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-04 | 1 | 0 | 0 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-06 + SQ-07 + SQ-31 + SQ-33 + SQ-34 | 1 | 500 | 1,500 | 0 |
 | shared: SQ-01 + SQ-02 + SQ-07 + SQ-31 + SQ-34 | 1 | 3,396 | 3,396 | 0 |
-| shared: SQ-01 + SQ-02 + SQ-31 | 6 | 789 | 999 | 0 |
+| shared: SQ-01 + SQ-02 + SQ-31 | 12 | 856 | 956 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-07 + SQ-51 + SQ-52 + SQ-53 + SQ-54 + SQ-55 | 1 | 1,490 | 1,490 | 0 |
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-07 + SQ-51 + SQ-52 + SQ-54 + SQ-55 | 1 | 60 | 200 | 0 |
-| shared: SQ-01 + SQ-04 + SQ-05 + SQ-51 + SQ-52 | 9 | 2,998 | 4,968 | 2 |
+| shared: SQ-01 + SQ-04 + SQ-05 + SQ-51 + SQ-52 | 13 | 3,430 | 5,365 | 1 |
 | shared: SQ-01 + SQ-04 + SQ-05 + SQ-51 + SQ-52 + SQ-53 | 7 | 4,231 | 6,881 | 0 |
-| shared: SQ-01 + SQ-04 + SQ-52 + SQ-53 | 4 | 75 | 220 | 0 |
+| shared: SQ-01 + SQ-04 + SQ-52 + SQ-53 | 3 | 55 | 165 | 0 |
 | shared: SQ-01 + SQ-06 + SQ-07 + SQ-33 + SQ-34 | 2 | 40 | 140 | 0 |
-| shared: SQ-02 + SQ-03 + SQ-08 + SQ-32 + SQ-35 | 2 | 2,650 | 5,450 | 0 |
-| shared: SQ-02 + SQ-03 + SQ-32 | 1 | 300 | 900 | 0 |
-| shared: SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 2 | 110,240 | 170,337 | 0 |
-| shared: SQ-02 + SQ-04 + SQ-06 + SQ-71 + SQ-72 | 7 | 6,260 | 12,280 | 0 |
+| shared: SQ-02 + SQ-03 + SQ-08 + SQ-32 + SQ-35 | 4 | 3,052 | 4,160 | 0 |
+| shared: SQ-02 + SQ-04 + SQ-06 + SQ-08 + SQ-71 + SQ-72 + SQ-73 | 3 | 110,369 | 170,369 | 0 |
+| shared: SQ-02 + SQ-04 + SQ-06 + SQ-71 + SQ-72 | 8 | 10,043 | 14,247 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-53 + SQ-54 + SQ-55 | 2 | 2,491 | 2,491 | 0 |
 | shared: SQ-04 + SQ-07 + SQ-54 + SQ-55 | 6 | 738 | 4,645 | 0 |
 | shared: SQ-04 + SQ-08 + SQ-71 + SQ-73 | 1 | 3,000 | 6,000 | 0 |
-| shared: SQ-04 + SQ-53 | 14 | 6,280 | 6,280 | 0 |
-| shared: SQ-04 + SQ-71 | 6 | 830 | 2,730 | 1 |
+| shared: SQ-04 + SQ-53 | 27 | 6,538 | 6,559 | 0 |
+| shared: SQ-04 + SQ-71 | 12 | 1,727 | 3,557 | 1 |

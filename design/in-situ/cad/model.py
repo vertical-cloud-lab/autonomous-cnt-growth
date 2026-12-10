@@ -103,7 +103,8 @@ class Params:
     bl_gap: float = 20.0           # agent-proposed: backlight face to viewport face; >= min_standoff because the
                                    # backlight is rated 0 to 35 C (Edmund #73-830 page); round 2 had 10 (fault 'backlight')
     clamp_at: float = 37.43        # agent-proposed: #63-442 center at lens z = 2.0 (rear step) + 0.5 + 34.925
-    axis_h: float = 254.0          # deck top to the optical axis: the growth module's G17 axis (design/growth), used
+    axis_h: float = 294.0          # deck top to the optical axis: the growth module's G17 axis (design/growth; 254 until
+                                   # the integration pass lowered the growth deck 40 mm for the MTI furnace), used
                                    # for both placeholders so the post stack is the one the integrated build needs
     # --- substrates (agent-proposed; REQ-402 asks for >= 3 in view) ---
     n_sub: int = 3

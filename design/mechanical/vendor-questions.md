@@ -33,3 +33,32 @@ these questions to its nanoindentation and motion drafts rather than sending a s
 
 1. Stainless versions of the GSO-100 and GSO-1K; temperature-compensated range; behavior in dry
    hydrogen and ethylene at room temperature.
+
+## TA Instruments (Discovery DMA 850, BOM M91; fidelity task 11)
+
+Draft: [`outreach/mechanical/ta-dma850-automation.txt`](../../outreach/mechanical/ta-dma850-automation.txt)
+(not sent). The same company has [`outreach/vendors/43-ta-instruments.txt`](../../outreach/vendors/43-ta-instruments.txt)
+(TGA and magnetic suspension balance for the in-situ mass): Sterling may send the two together.
+
+1. Is the furnace motorized or opened by hand, may a robot open it without affecting the warranty,
+   and can TA fit a motorized lid? (RISK-519)
+2. Is there a furnace-open signal that TRIOS or an outside program can read?
+3. Can TRIOS start a stored procedure from a command line or API once a robot has loaded a sample?
+   (REQ-511; RISK-516)
+4. The installation drawing: body width and depth, the three-point clamp's axis depth from the front
+   face, and the furnace hinge location (the model's largest uncertainties, 30 and 25 mm).
+5. Is the 38 cm site figure the body or the clearance? (The bench reserves 38 x 47 cm, 31 cm to the
+   wall and 686 mm of headroom: DEC-521.)
+6. Is a four-point bending fixture available? (REQ-507's four-point mode)
+
+## KLA (Nano Indenter G200X, BOM M90; fidelity task 10)
+
+The G200X site, lid and robot-loading questions are merged into
+[`outreach/vendors/13-kla-nano-indenter.txt`](../../outreach/vendors/13-kla-nano-indenter.txt) as its
+questions 6 to 8 (not sent). (RISK-520; RISK-516)
+
+## NETZSCH (TMA 512 Hyperion Supreme, BOM M92; fidelity task 11)
+
+[`outreach/mechanical/netzsch-tma-growth-gas.txt`](../../outreach/mechanical/netzsch-tma-growth-gas.txt)
+now also asks for the external dimensions or site-preparation sheet (hoist travel, sample height with
+the furnace raised) and whether Proteus or an outside program can raise the hoist and start a method.

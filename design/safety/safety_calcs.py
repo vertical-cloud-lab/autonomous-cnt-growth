@@ -68,8 +68,9 @@ BASE = {
     "z_c2h4_full": (0.33, "AP; ethylene near its critical point at 84 bar, 20 C (Tr 1.04, Pr 1.65)"),
     "rfo_in": ({"hydrogen": 0.004, "ethylene": 0.006}, "AP; restrictive flow orifice in the cylinder valve. Round 1 used 0.006 in. for hydrogen and failed the cabinet margin (32 % LFL); round 2 uses 0.004 in."),
     "orifice_cd": (0.85, "AP; discharge coefficient of a sharp RFO"),
-    "cabinet_exhaust_cfm": (450, "PUB; Matheson 1179F three-cylinder cabinet, 8 in. stack, 450 scfm required "
-                                 "(cad/library/matheson/1179F/part.yaml; fidelity task 7). Was 300 cfm (AP); REQ-931"),
+    "cabinet_exhaust_cfm": (300, "AP; REQ-902's floor, kept as the conservative screening value. The chosen Matheson "
+                                 "1179F needs 450 scfm through its 8 in. stack (cad/library/matheson/1179F/part.yaml; "
+                                 "fidelity task 7), so REQ-931 totals 750 cfm and the real margin is larger"),
     "enclosure_exhaust_cfm": (150, "AP; exhausted instrument enclosure"),
     "room_m": ((7.0, 6.0, 3.0), "AP; candidate room 7 m x 6 m x 3 m (42 m2), not yet chosen"),
     "room_ach": (6.0, "AP; typical occupied lab air changes per hour (ANSI/ASSP Z9.5 practice)"),

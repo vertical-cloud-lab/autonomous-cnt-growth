@@ -76,8 +76,8 @@
         "basis": "AP; discharge coefficient of a sharp RFO"
       },
       "cabinet_exhaust_cfm": {
-        "value": 450,
-        "basis": "PUB; Matheson 1179F three-cylinder cabinet, 8 in. stack, 450 scfm required (cad/library/matheson/1179F/part.yaml; fidelity task 7). Was 300 cfm (AP); REQ-931"
+        "value": 300,
+        "basis": "AP; REQ-902's floor, kept as the conservative screening value. The chosen Matheson 1179F needs 450 scfm through its 8 in. stack (cad/library/matheson/1179F/part.yaml; fidelity task 7), so REQ-931 totals 750 cfm and the real margin is larger"
       },
       "enclosure_exhaust_cfm": {
         "value": 150,
@@ -234,11 +234,11 @@
     "cabinet": {
       "hydrogen": {
         "release_slpm": 48.8,
-        "pct_of_LFL_in_cabinet_exhaust": 9.5
+        "pct_of_LFL_in_cabinet_exhaust": 14.3
       },
       "ethylene": {
         "release_slpm": 25.9,
-        "pct_of_LFL_in_cabinet_exhaust": 7.5
+        "pct_of_LFL_in_cabinet_exhaust": 11.3
       }
     },
     "room": {

@@ -5,7 +5,7 @@
 | Subsystem | growth |
 | Status | planned |
 | Owner | to be named; plan drafted by Claude (agent), 2026-12-09 |
-| Traces to | REQ-301, REQ-312, REQ-313, RISK-302, DEC-305 |
+| Traces to | REQ-301, REQ-312, REQ-313, RISK-302, RISK-309, DEC-305, DEC-323 |
 
 ## Decision this de-risks
 
@@ -37,6 +37,10 @@ for the 1 in. button when the drawing arrives).
 | Substrate surface vs heater thermocouple offset at 750 C, three runs | offset below 30 C, repeatable within +-5 C | REQ-301 (+-5 C); offset limit agent-proposed |
 | Element resistance drift over 20 cycles to 900 C, including 2 h total at growth composition | below 5 % | agent-proposed |
 | Carbon deposit on the heater after the cycles | none that changes insulation resistance below 1 MOhm | agent-proposed |
+| Accu-Glass 100800 feedthrough (vacuum face) and 100970 PEEK connector body, steady state with the substrate at 950 C in 1 atm 50 % H2/Ar | at or below 250 C | Accu-Glass ratings (cad/library/heatwave-labs/102746/part.yaml, mating) |
+| HeatWave 101470 inline power connections, same condition | at or below 400 C | HeatWave rating, given for vacuum (same part.yaml) |
+| Stem clamp and post temperatures, same condition | logged; no published limit (asked of HeatWave in outreach/growth/) | fidelity task 9 |
+| Pull test of the 101000 T-3 socket crimped on 16 AWG OFE copper folded double, three samples, before installation | holds Accu-Glass's stated pull force; if Accu-Glass gives none, the pull-out force a wire-connector standard (UL 486A-486B) gives for 16 AWG, read from the standard before the test | Accu-Glass asked in outreach/growth/; agent-proposed until then |
 
 ## Setup
 
@@ -48,12 +52,20 @@ for the 1 in. button when the drawing arrives).
 - Temperature: a Type K thermocouple cemented to a Si coupon on the carrier, cross-checked against the
   melting point of an aluminum dot (660.3 C) seen through the viewport, and an optical pyrometer
   (borrow).
+- Stage as modeled (DEC-323, `cad/library/heatwave-labs/102746/stage.py`): the 102746-01 in its groove clamp on
+  three posts on the custom 100800 flange, 100970 connector, 101470 power connections in 101471-01 beads.
+  Fine-gauge Type K thermocouples (spot-welded or cemented) on the stem clamp, one post, the 100970 body, the
+  100800's vacuum face and each 101470, logged with the rest (added 2026-12-10, integration pass).
 - Estimated cost: the heater itself (quote) plus about $300 in thermocouples and cement; two weeks.
 
 ## Method
 
-1. Bake out in Ar; record power vs temperature in Ar at 1 atm (100 C steps to 950 C).
-2. Repeat in 50 % H2/Ar; then with growth composition (BYU recipe C2H4 fraction) for 10 min at 750 C.
+0. Pull-test three crimped 101000 samples (16 AWG folded double); install only if all three hold.
+1. Bake out in Ar; record power vs temperature in Ar at 1 atm (100 C steps to 950 C), with the clamp,
+   connector and flange temperatures at each step; stop a step if the 100800 or 100970 reaches 230 C or a
+   101470 reaches 380 C (20 C under the ratings, agent-proposed).
+2. Repeat in 50 % H2/Ar, holding 950 C until the connector and flange temperatures change by less than 2 C in
+   10 min; then with growth composition (BYU recipe C2H4 fraction) for 10 min at 750 C.
 3. Calibrate the substrate offset at 650, 750 and 900 C (three runs each).
 4. Cycle 20 times to 900 C; measure element resistance and insulation resistance cold after every five
    cycles; photograph the heater.

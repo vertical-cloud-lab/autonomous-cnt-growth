@@ -1,5 +1,5 @@
 To: Sales, KLA Instruments nanomechanical testing (product page: https://www.kla.com/products/nanomechanical-testers)
-Subject: Nano Indenter or InSEM HT head for CNT forests at growth temperature (BYU, NSF instrumentation proposal)
+Subject: Nano Indenter G200X or InSEM HT head for CNT forests at growth temperature, with robot loading (BYU, NSF instrumentation proposal)
 
 Hello,
 
@@ -34,7 +34,15 @@ Could you tell us:
    tests and stream data: is there a documented interface (API, SDK or command protocol), at what
    cost, and can raw data be exported in an open format?
 5. Where it is made.
-6. Whether STEP models and dimensioned drawings are available.
+6. For a G200X with the XP head, High Load and CSM: the site preparation guide (footprint, height,
+   module masses, crates, power, and floor vibration, acoustic and temperature limits) and an
+   envelope STEP model or dimensioned drawing of the cabinet, and of the heads if available.
+7. The G200X lid's full opening angle and the ceiling height it needs (the G200 guide gave
+   102 in.), and whether the window in its front is a hinged hatch, and its clear opening.
+8. Robot loading: has a G200X been loaded by a robot arm or a sample changer? Is there a lid
+   actuator, a lid-closed signal or a remote start input, and can software send the stage to its
+   loading position? Could we fit a custom tray with a tab for a robot gripper, and is there a
+   drawing of the standard tray and how it locks to the stage?
 
 A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
 

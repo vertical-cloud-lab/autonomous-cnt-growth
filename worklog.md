@@ -4,6 +4,131 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-10: integration pass of the eleven fidelity runs (in progress)
+
+- **Asked for:** Sterling's "Fidelity integration pass" comment on PR 38: fold the eleven fidelity reports
+  into the shared files (BOM rollup, CAD swaps, interfaces, requirements, risks, decisions, outreach, logs).
+- **State:** in progress. The CAD swaps (furnace, stage, gas and exhaust groups in the growth model,
+  integrated animation) are the main session's; batch 1 (7c3b2ff) merged duplicate BOM lines and re-rolled
+  `bom/bom.csv`.
+- **Growth bench (main session, DEC-324 and DEC-325, both proposed):**
+  - The real MTI furnace's tube axis is 282.8 mm above its feet, so the deck came down to z = -300 mm
+    and the legs to 710 mm (40 mm shorter). The floor, the shelf and the cell height do not move.
+  - The furnace stands on a flat 12.7 mm platform (335.7 x 378.0 mm, cut from the G71 offcut) with
+    4.5 mm shims under its feet (0 to 9 mm range, so the axis adjusts by +/-4.5 mm).
+  - The M8 riser screws (G61b, G61c) and the T-slot riser posts are gone.
+  - The controls enclosure moved down 20 mm (center z = -620 mm) to clear the top ring.
+  - The interim gas-panel extension (G95) is merged into the panel plate (G73, top at z = 280 mm).
+- **Records (this entry's part):**
+  - 37 agent-proposed decisions DEC-312 to DEC-325, DEC-407 to DEC-410, DEC-513 to DEC-521, DEC-707 to
+    DEC-709, DEC-808 to DEC-811 and DEC-981 to DEC-983, none accepted.
+  - Requirement notes or changes for REQ-302, 401, 502, 504, 507, 509, 510, 511, 705, 706, 709, 905, 930,
+    931 (750 cfm) and 932.
+  - New risks RISK-309, 310, 519 to 522 and 924 (MTI's own words on flammable gas); RISK-904, 906 and 516
+    updated, all still open.
+  - IF-10 closed in `control/io-list.csv` and the simulated chain; IF-12 closed in `safety_calcs.py`
+    (4.3 L purge volume, DEC-983). Its cabinet release check keeps REQ-902's 300 cfm floor (batch 1 had
+    450 cfm, the 1179F's own need, which is less conservative).
+  - Outreach drafts in `outreach/growth/` (HeatWave, Accu-Glass), `outreach/mechanical/ta-dma850-automation.txt`,
+    Netzsch additions, the G200X questions merged into the KLA draft. Nothing sent.
+  - `cad/library/MANUAL_DOWNLOADS.md`: the vendor CAD the runs could not fetch.
+  - `docs/overview.md`: section 7a (seven conflicts, none resolved) and questions 61 to 77 in section 8.
+  - `design/mechanical/README.md`: rev B's measured-versus-assumed table, parts table and STEP name.
+- **Checks:** trace check 0 errors (2 old warnings); control tests 82 passed; `safety_calcs.py` passes its
+  margins and matches its committed outputs; all 191 `part.yaml` files parse; vendor drafts pass (the KLA
+  draft warns at 562 words); memo quotes 0 errors; cringe-filter clean on section 7a and the new questions.
+
+## 2026-12-10: agent run, fidelity task 11 of 11, TA Instruments DMA 850 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443894090))
+
+- **Done:** DMA 850 reconstruction (M91) in `cad/library/ta-instruments/DMA850/` at d47aa93; 20 checks
+  against TA's CAD images pass and found the body is 31 cm wide, not 38. Netzsch TMA (M92): sources only.
+- **Proposed (recorded at the integration pass):** DEC-520, DEC-521; RISK-519 (hood opens by hand).
+- **Video:** [Qtq85vf1gns](https://www.youtube.com/watch?v=Qtq85vf1gns) (unlisted, preliminary). Details in `design/mechanical/worklog.md`.
+
+## 2026-12-10: agent run, fidelity task 10 of 11, KLA Nano Indenter G200X ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443882198))
+
+- **Done:** G200X with XP head, High Load and CSM (M90) in `cad/library/kla/G200X/` at 53b8a4b,
+  reconstructed by a camera fit to KLA's renders (no CAD published); 13 checks pass.
+- **Proposed:** DEC-519; RISK-520 (no robot loading as sold); the site and loading questions, now merged
+  into `outreach/vendors/13-kla-nano-indenter.txt`.
+- **Video:** [94gC0-G-V4o](https://www.youtube.com/watch?v=94gC0-G-V4o) (unlisted). Details in `design/mechanical/worklog.md`.
+
+## 2026-12-10: agent run, fidelity task 9 of 11, HeatWave 102746 button heater and stage ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443873523))
+
+- **Done:** heater reconstructed from HeatWave's drawing (22 checks) and mounted on a stage of Accu-Glass
+  catalog parts with modeled joints (36 checks, on Accu-Glass's STEP files and on the reconstructions);
+  Accu-Glass files fetched by `stage.py --fetch`, never committed. Commits c1a4a45, 90e315f, 3d71f80.
+- **Proposed:** DEC-323 (groove clamp and posts); RISK-309 (connector ratings 250 C and 400 C); POC-302
+  temperature logging and crimp pull test; HeatWave and Accu-Glass questions, now drafts in `outreach/growth/`.
+- **Video:** [pF-udSdBcPk](https://www.youtube.com/watch?v=pF-udSdBcPk) and the earlier [_r_K6R3EEwI](https://www.youtube.com/watch?v=_r_K6R3EEwI) (unlisted).
+
+## 2026-12-10: agent run, fidelity task 8 of 11, MTI OTF-1200X-S furnace and TQ25D1000 tube ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443862906))
+
+- **Done:** both reconstructed in `cad/library/mti/` (7633373); MTI publishes no CAD. Casing within 0.8 %
+  of MTI's closed and open sizes; edges within 0.9 mm rms of MTI's front photo. MTI's site read through
+  the lab Pi's browser.
+- **Found:** REQ-302's 1 s residence at 1200 sccm is not met (0.88 s at 750 C, 0.71 s at 1000 C) and MTI
+  limits the tube to under 200 sccm; MTI's manual excludes flammable gas from the chamber and tube.
+- **Proposed:** DEC-322 (locate on the feet and tube axis, supports +/-5 mm); RISK-310, RISK-924; REQ-302
+  conflict in `docs/overview.md` section 7a.
+- **Video:** [GMMlsgx45PM](https://www.youtube.com/watch?v=GMMlsgx45PM) (unlisted).
+
+## 2026-12-10: agent run, fidelity task 7 of 11, control and safety hardware ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443854694))
+
+- **Done:** 43 library parts (reconstructions within 0.31 % of the makers' STEP; hand reconstructions within
+  0.30 % of their drawings); panel rev A in a 30 x 24 x 8 in. enclosure (9 of 9 checks); room rev B (11 of
+  11). Every catalog line has a part number and link.
+- **Proposed:** DEC-808 to DEC-810, DEC-981, DEC-982; REQ-931 to 750 cfm; IF-10 and IF-12 inputs (closed at
+  the integration pass). The Dwyer ADPS-08-2-N is rated for air and noncombustible gases only: EHS question.
+- **Video:** [zJQVRgogjak](https://www.youtube.com/watch?v=zJQVRgogjak) (unlisted, preliminary). Details in `design/safety/worklog.md`.
+
+## 2026-12-10: agent run, fidelity task 6 of 11, robotics cell rev B ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443841817))
+
+- **Done:** UR12e-1300, MiR250, ER-FLEX 250, MiR Charge 48V, Hand-E and coupling, D405 in the library
+  (within 0.4 % of the makers' geometry); reach, interference, keep-out (23 mm), pockets (30 of 30),
+  tip-over (24 mm margin), clearance and route all pass on the real geometry.
+- **Proposed:** DEC-707 to DEC-709; REQ-705, REQ-706 and REQ-709 wording.
+- **Video:** [UAZUd5hCEa8](https://www.youtube.com/watch?v=UAZUd5hCEa8) (unlisted; its right half shows Robotiq's STEP, so Sterling may
+  want to remove it). Details in `design/robotics/worklog.md`.
+
+## 2026-12-10: agent run, fidelity task 5 of 11, mechanical testing module rev B ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443832819))
+
+- **Done:** in-situ probe and at-line station from library parts with real joints; 23 checks pass, four
+  planted faults fail as they should.
+- **Proposed:** DEC-513 to DEC-518 (KF50 tee, 13.5 mm reach, return spring, 24 in. thermocouple, MB3060/M,
+  1.98 mm punch); RISK-521 (PEEK 9D clearance), RISK-522 (579 mm pushrod).
+- **Video:** [Hij8SPk-qTc](https://www.youtube.com/watch?v=Hij8SPk-qTc) (unlisted, preliminary). Details in `design/mechanical/worklog.md`.
+
+## 2026-12-10: agent run, fidelity task 4 of 11, in-situ characterization optics (run link not in its report)
+
+- **Done:** every in-situ line is an exact part or a drawn part that mates with real ones; 13 bought parts
+  match their makers' STEP within 2 % (TR6 explained); 12-step assembly replay and 23 model checks pass
+  (last commit 7f114a3). IF-05 now passes (lens front 176.0 mm from the forest; 145.8 needed).
+- **Proposed:** DEC-407 to DEC-410 (62-932 lens, Alicat purge, studs on the port face, 4.5 in. spacer
+  variant); REQ-401 verification basis.
+- **Video:** [i9W1bcMf8IA](https://www.youtube.com/watch?v=i9W1bcMf8IA) (unlisted).
+
+## 2026-12-10: agent run, fidelity task 2 of 11, growth gas handling ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443802477))
+
+- **Done:** gas panel and deck run/vent block from Swagelok, Alicat, Agilent and Lesker library parts; 37
+  bent 1/4 in. tube routes with a cut list; interference (6216 pairs), routes, wrench access (80 nuts),
+  replay of steps 16 and 17 and BOM reconciliation all pass (a606320, c57380f). Regulators, cylinders and
+  cylinder valves not done.
+- **Proposed:** DEC-316 to DEC-318 (valve spacers, V8 base plate, stubby wrench). `growth_module.step`
+  grew to 68 MB, over GitHub's 50 MB warning: a release asset or envelope export is suggested.
+- **Video:** [zRd8Uy0UH6U](https://www.youtube.com/watch?v=zRd8Uy0UH6U) (unlisted).
+
+## 2026-12-10: agent run, fidelity task 1 of 11, growth reaction cell, exhaust and vacuum ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443792908))
+
+- **Done:** cell and exhaust in `groups/cell.py` and `groups/exhaust.py` from 34 library parts (32 placed,
+  MKS G45 and G46 options not placed); model checks 16 of 16, assembly replay 0 failures, `bom_check.py`
+  no errors (3eb6630). All reconstructions: Lesker's STEP needs a login, MKS's a sign-in, Agilent's
+  download was refused (also through the lab tunnel); the DMT153 checked against Vaisala's STEP.
+- **Proposed:** DEC-312 to DEC-315 (IDP3B01, KF40 inlet route, 6-way exhaust cross, 24 in. bellows and the
+  pump turned 180 deg). Questions for Rob or Sterling: DMT153 price, low-pressure scope (G45, G46), MKS
+  248D downstream, KJL275808's 24 V (now in `docs/overview.md` section 8).
+- **Video:** [TQ9IsdOJDV8](https://www.youtube.com/watch?v=TQ9IsdOJDV8) (unlisted).
+
 ## 2026-12-10: agent run, fidelity task 3 of 11, growth frame, controls and services ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443813268))
 
 - **Asked for:** Sterling's comment on PR 38: make the `growth: frame`, `growth: controls` and `growth: services`

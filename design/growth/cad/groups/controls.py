@@ -31,9 +31,10 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "cad" / "library"))
 import libcad  # noqa: E402
 
-ENCL = (-830.0, -600.0)      # enclosure center x, z (agent-proposed): x keeps the box 28 mm clear of the furnace riser's
-                             #   lower M8 screws and their hex keys (x = -642.9); feet clear the shelf ring and the top
-                             #   ring by 58 and 63 mm
+ENCL = (-830.0, -620.0)      # enclosure center x, z (agent-proposed): x as before (the furnace now stands on a flat
+                             #   platform, so no riser screws below the deck); z 20 mm lower than rev A because the deck
+                             #   came down 40 mm for the MTI furnace: the upper hanger rail stays 14 mm under the top
+                             #   ring's corner brackets and the lower feet 38 mm above the shelf ring
 Y_RAIL_FACE = 270.0          # front face of the back legs and hanger rails (frame: legs at y = 285)
 FOOT_BACK = -107.06          # foot back face in the enclosure frame (vendor STEP)
 WASHER = (18.0, 6.4, 1.6)    # M6 large-OD washer OD, ID, thickness (ISO 7093; McMaster part to confirm)

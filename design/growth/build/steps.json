@@ -8,7 +8,25 @@
   "G3",
   "G10",
   "G11",
+  "G11a",
+  "G11b",
+  "G11c",
   "G12",
+  "G12a",
+  "G12b",
+  "G12c",
+  "G12d",
+  "G12e",
+  "G12f",
+  "G12g",
+  "G12h",
+  "G12i",
+  "G12j",
+  "G12k",
+  "G12l",
+  "G12m",
+  "G12n",
+  "G12o",
   "G13",
   "G14",
   "G15",
@@ -81,8 +99,6 @@
   "G120",
   "G60a",
   "G61a",
-  "G61b",
-  "G61c",
   "G70a",
   "G70b",
   "G70c",
@@ -116,7 +132,6 @@
   "G92",
   "G93",
   "G94",
-  "G95",
   "G96",
   "G97",
   "G98",
@@ -207,16 +222,19 @@
   },
   "B9": {
    "bom_id": "G11",
-   "label": "Button heater, 1 in., with post and shield",
+   "label": "Button heater, HeatWave 102746-01, with its element and leads",
    "cad_parts": [
-    "heater"
+    "heater_body",
+    "heater_element",
+    "heater_leads"
    ]
   },
   "B10": {
    "bom_id": "G12",
-   "label": "Stage flange, 4.5 in. CF, power and TC feedthroughs",
+   "label": "Stage flange, Accu-Glass 15D-4TC2P-450 (100800), with its pins",
    "cad_parts": [
-    "stage_flange"
+    "stage_flange",
+    "stage_feedthrough_pins"
    ]
   },
   "B11": {
@@ -341,7 +359,9 @@
    "bom_id": "G1",
    "label": "Tube furnace, MTI OTF-1200X-S, 1 in.",
    "cad_parts": [
-    "furnace"
+    "furnace",
+    "furnace_chamber",
+    "furnace_lid"
    ]
   },
   "B18": {
@@ -628,7 +648,7 @@
   },
   "A6": {
    "bom_id": "G61",
-   "label": "Furnace riser platform, 1/2 in. 6061, counterbored",
+   "label": "Furnace platform, 1/2 in. 6061, four counterbored M6 holes",
    "cad_parts": [
     "furnace_riser"
    ]
@@ -661,7 +681,10 @@
   },
   "B75": {
    "bom_id": "G61a",
-   "label": "T-slot rail 30 mm, 82.3 mm riser post, tapped M8 both ends (5537T902)"
+   "label": "Furnace foot shims, 32 mm 6061 discs, 4.5 mm nominal",
+   "cad_parts": [
+    "furnace_shims"
+   ]
   },
   "B76": {
    "bom_id": "G70g",
@@ -697,17 +720,10 @@
    ]
   },
   "H76": {
-   "bom_id": "G61b",
-   "label": "M8 x 25 button head, 18-8, pack of 10 (92095A286)",
+   "bom_id": "G70i",
+   "label": "M6 x 20 button head, 18-8 (from the G70i packs)",
    "cad_parts": [
     "furnace_riser_screws"
-   ]
-  },
-  "H77": {
-   "bom_id": "G61c",
-   "label": "M8 x 30 button head, 18-8, pack of 10 (92095A290)",
-   "cad_parts": [
-    "furnace_riser_screws_low"
    ]
   },
   "B80": {
@@ -764,13 +780,6 @@
   "H81": {
    "bom_id": "G80i",
    "label": "Oversized washer M6, 18 mm OD, 18-8, pack of 50 (91116A150)"
-  },
-  "A40": {
-   "bom_id": "G95",
-   "label": "Gas panel extension, 6061 (interim, merge into A4)",
-   "cad_parts": [
-    "gas_panel_ext"
-   ]
   },
   "A41": {
    "bom_id": "G93",
@@ -938,6 +947,118 @@
    "label": "Screw, M5 x 16 mm socket head, 18-8 SS (V8 base plate to the deck, from above)",
    "cad_parts": [
     "screws_m5x16_deck"
+   ]
+  },
+  "B95": {
+   "bom_id": "G11a",
+   "label": "Heater thermocouple, Type K, HeatWave 101689-01",
+   "cad_parts": [
+    "heater_tc",
+    "heater_tc_wires",
+    "heater_tc_extension"
+   ]
+  },
+  "B96": {
+   "bom_id": "G11b",
+   "label": "Inline power connections, HeatWave 101470-03",
+   "cad_parts": [
+    "heater_inline_connectors"
+   ]
+  },
+  "B97": {
+   "bom_id": "G11c",
+   "label": "Fish-spine beads, HeatWave 101471-01",
+   "cad_parts": [
+    "heater_beads"
+   ]
+  },
+  "B98": {
+   "bom_id": "G12a",
+   "label": "In-vacuum connector, Accu-Glass 100970",
+   "cad_parts": [
+    "stage_connector"
+   ]
+  },
+  "B99": {
+   "bom_id": "G12b",
+   "label": "T-1 sockets, Chromel, Accu-Glass 100980 (pack of 5)",
+   "cad_parts": [
+    "stage_contacts"
+   ]
+  },
+  "B100": {
+   "bom_id": "G12c",
+   "label": "T-1 sockets, Alumel, Accu-Glass 100990 (pack of 5)"
+  },
+  "B101": {
+   "bom_id": "G12d",
+   "label": "T-3 power sockets, Accu-Glass 101000 (pack of 5)"
+  },
+  "B102": {
+   "bom_id": "G12e",
+   "label": "Crimp tool, T-1 contacts (Accu-Glass 100190)"
+  },
+  "B103": {
+   "bom_id": "G12f",
+   "label": "Crimp tool, T-3 contacts (Accu-Glass 101080)"
+  },
+  "B104": {
+   "bom_id": "G12g",
+   "label": "Air-side cable, 2 TC pairs and 2 power, 96 in. (Accu-Glass 100840)"
+  },
+  "H98": {
+   "bom_id": "G12h",
+   "label": "Vented 4-40 x 1/4 in. socket head screws, 18-8 (Accu-Glass 210003, pack of 10)",
+   "cad_parts": [
+    "stage_screws"
+   ]
+  },
+  "H99": {
+   "bom_id": "G12i",
+   "label": "Vented 4-40 x 3/8 in. socket head screws, 18-8 (Accu-Glass 210005, pack of 10)"
+  },
+  "H100": {
+   "bom_id": "G12j",
+   "label": "Vented 4-40 x 1/2 in. set screws, 18-8 (Accu-Glass 210426, pack of 10)",
+   "cad_parts": [
+    "stage_post_studs"
+   ]
+  },
+  "A47": {
+   "bom_id": "G12k",
+   "label": "Stage posts, 3 x 2.50 in., 304 (from Accu-Glass 111309 rod)",
+   "cad_parts": [
+    "stage_posts"
+   ]
+  },
+  "A48": {
+   "bom_id": "G12l",
+   "label": "Stage plate, 54 mm, 304 (from Accu-Glass 111307 sheet)",
+   "cad_parts": [
+    "stage_plate"
+   ]
+  },
+  "A49": {
+   "bom_id": "G12m",
+   "label": "Stem clamp halves, 304 (from Accu-Glass 111301 bar)",
+   "cad_parts": [
+    "stage_clamp_px",
+    "stage_clamp_mx"
+   ]
+  },
+  "B105": {
+   "bom_id": "G12n",
+   "label": "OFE copper, 16 AWG, 2 ft (Accu-Glass 111321)",
+   "cad_parts": [
+    "heater_power_wires"
+   ]
+  },
+  "A50": {
+   "bom_id": "G12o",
+   "label": "Mo radiation shields, 2 x 40 mm (from Thermo 010044.GH foil)",
+   "cad_parts": [
+    "stage_shield_lower",
+    "stage_shield_upper"
    ]
   }
  },
@@ -1171,7 +1292,7 @@
      "at": [
       -950.65,
       262.44,
-      -818.3
+      -838.3
      ],
      "axis": [
       0,
@@ -1186,7 +1307,7 @@
      "at": [
       -950.65,
       262.44,
-      -381.7
+      -401.7
      ],
      "axis": [
       0,
@@ -1201,7 +1322,7 @@
      "at": [
       -709.35,
       262.44,
-      -818.3
+      -838.3
      ],
      "axis": [
       0,
@@ -1216,7 +1337,7 @@
      "at": [
       -709.35,
       262.44,
-      -381.7
+      -401.7
      ],
      "axis": [
       0,
@@ -1363,8 +1484,8 @@
   },
   {
    "n": 6,
-   "title": "Set the stands and the riser",
-   "action": "Set the two cell stands either side of the stage hole and screw them down from under the deck (8 M6 x 25). Screw the four riser posts to the deck from below (M8 x 30) and the platform to the posts from above (M8 x 25, heads in the counterbores).",
+   "title": "Set the stands and the furnace platform",
+   "action": "Set the two cell stands either side of the stage hole and screw them down from under the deck (8 M6 x 25). Lay the furnace platform on the deck over its four tapped holes and screw it down (4 M6 x 20, heads in the counterbores). Set a shim on the platform under each of the furnace's four feet (positions marked from the furnace).",
    "parts": [
     {
      "callout": "A5",
@@ -1385,10 +1506,6 @@
      ]
     },
     {
-     "callout": "B75",
-     "qty": 4
-    },
-    {
      "callout": "A6",
      "qty": 1,
      "insert": [
@@ -1398,17 +1515,17 @@
      ]
     },
     {
-     "callout": "H77",
-     "qty": 1,
+     "callout": "H76",
+     "qty": 0,
      "insert": [
       0,
       0,
-      1
+      -1
      ]
     },
     {
-     "callout": "H76",
-     "qty": 1,
+     "callout": "B75",
+     "qty": 4,
      "insert": [
       0,
       0,
@@ -1422,7 +1539,7 @@
      "at": [
       91.95,
       -35.0,
-      -276.0
+      -316.0
      ],
      "axis": [
       0,
@@ -1437,7 +1554,7 @@
      "at": [
       91.95,
       35.0,
-      -276.0
+      -316.0
      ],
      "axis": [
       0,
@@ -1452,7 +1569,7 @@
      "at": [
       117.35,
       -35.0,
-      -276.0
+      -316.0
      ],
      "axis": [
       0,
@@ -1467,7 +1584,7 @@
      "at": [
       117.35,
       35.0,
-      -276.0
+      -316.0
      ],
      "axis": [
       0,
@@ -1482,7 +1599,7 @@
      "at": [
       -117.35,
       -35.0,
-      -276.0
+      -316.0
      ],
      "axis": [
       0,
@@ -1497,7 +1614,7 @@
      "at": [
       -117.35,
       35.0,
-      -276.0
+      -316.0
      ],
      "axis": [
       0,
@@ -1512,7 +1629,7 @@
      "at": [
       -91.95,
       -35.0,
-      -276.0
+      -316.0
      ],
      "axis": [
       0,
@@ -1527,7 +1644,7 @@
      "at": [
       -91.95,
       35.0,
-      -276.0
+      -316.0
      ],
      "axis": [
       0,
@@ -1538,70 +1655,70 @@
      "length": 120.0
     },
     {
-     "tool": "5 mm hex key (M8 button head)",
+     "tool": "4 mm hex key (M6 button head in its counterbore)",
      "at": [
-      -665.48,
-      -109.5,
-      -277.1
+      -621.83,
+      10.0,
+      -288.0
      ],
      "axis": [
       0,
       0,
-      1
+      -1
      ],
-     "d": 14.0,
+     "d": 8.0,
      "length": 120.0
     },
     {
-     "tool": "5 mm hex key (M8 button head)",
+     "tool": "4 mm hex key (M6 button head in its counterbore)",
      "at": [
-      -665.48,
-      109.5,
-      -277.1
+      -326.13,
+      10.0,
+      -288.0
      ],
      "axis": [
       0,
       0,
-      1
+      -1
      ],
-     "d": 14.0,
+     "d": 8.0,
      "length": 120.0
     },
     {
-     "tool": "5 mm hex key (M8 button head)",
+     "tool": "4 mm hex key (M6 button head in its counterbore)",
      "at": [
-      -353.48,
-      -109.5,
-      -277.1
+      -473.98,
+      -159.0,
+      -288.0
      ],
      "axis": [
       0,
       0,
-      1
+      -1
      ],
-     "d": 14.0,
+     "d": 8.0,
      "length": 120.0
     },
     {
-     "tool": "5 mm hex key (M8 button head)",
+     "tool": "4 mm hex key (M6 button head in its counterbore)",
      "at": [
-      -353.48,
-      109.5,
-      -277.1
+      -473.98,
+      179.0,
+      -288.0
      ],
      "axis": [
       0,
       0,
-      1
+      -1
      ],
-     "d": 14.0,
+     "d": 8.0,
      "length": 120.0
     }
    ],
    "render": "img/step06.png",
    "checks": [
     "Cradle bottoms coplanar within 0.1 mm (straightedge)",
-    "Riser top 95.0 mm above the deck; measure both deck plates and shim the riser if they differ"
+    "Shim thickness from the measured furnace: the tube axis must sit 300.0 mm above the deck top; the platform is 12.7 mm and MTI's axis 282.8 mm above the feet, so 4.5 mm nominal (0 to 9 mm available)"
    ]
   },
   {
@@ -1630,25 +1747,129 @@
   {
    "n": 8,
    "title": "Raise the stage into the bottom port",
-   "action": "On the bench, fit the heater and both thermocouples to the stage flange. Raise the stage through the deck hole into the bottom port with a new gasket and bolt it.",
+   "action": "On the bench, build the stage on the flange in the heater task's order (cad/library/heatwave-labs/102746/README.md): sockets crimped onto the thermocouple and copper and seated in the 100970, the connector on the insert, studs and posts, plate, shields, the clamp on the heater's stem groove, beads on the copper runs. Raise the stage through the deck hole into the bottom port with a new gasket and bolt it (8 bolt sets, heads up).",
    "parts": [
     {
      "callout": "B9",
      "qty": 1,
-     "insert": [
-      0,
-      0,
-      1
-     ]
+     "cad_parts": []
+    },
+    {
+     "callout": "B95",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "A49",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "H98",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "H99",
+     "qty": 1
+    },
+    {
+     "callout": "B96",
+     "qty": 2,
+     "cad_parts": []
+    },
+    {
+     "callout": "A50",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "A48",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "A47",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "H100",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "B97",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "B105",
+     "qty": 2,
+     "cad_parts": []
+    },
+    {
+     "callout": "B99",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "B100",
+     "qty": 1
+    },
+    {
+     "callout": "B101",
+     "qty": 1
+    },
+    {
+     "callout": "B98",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "B102",
+     "qty": 1
+    },
+    {
+     "callout": "B103",
+     "qty": 1
+    },
+    {
+     "callout": "B104",
+     "qty": 1
     },
     {
      "callout": "B10",
      "qty": 1,
+     "cad_parts": [
+      "heater_body",
+      "heater_element",
+      "heater_leads",
+      "heater_tc",
+      "heater_tc_wires",
+      "heater_tc_extension",
+      "stage_clamp_px",
+      "stage_clamp_mx",
+      "stage_screws",
+      "heater_inline_connectors",
+      "stage_shield_lower",
+      "stage_shield_upper",
+      "stage_plate",
+      "stage_posts",
+      "stage_post_studs",
+      "heater_beads",
+      "heater_power_wires",
+      "stage_contacts",
+      "stage_connector",
+      "stage_flange",
+      "stage_feedthrough_pins"
+     ],
      "insert": [
       0,
       0,
       1
-     ]
+     ],
+     "as_unit": true
     },
     {
      "callout": "B11",
@@ -1660,13 +1881,17 @@
     },
     {
      "callout": "H2",
-     "qty": 1
+     "qty": 1,
+     "cad_parts": [
+      "hw_stage"
+     ]
     }
    ],
    "render": "img/step08.png",
    "checks": [
-    "Button centered in the bore (8.1 mm radial clearance in the model)",
-    "Thermocouple polarity: yellow (+) and red (-) for Type K"
+    "Button centered in the bore; the 54 mm plate clears the bore by 3.1 mm radial (model)",
+    "Thermocouple polarity: Chromel (+) in the 100980, Alumel (-, magnetic) in the 100990",
+    "Every blind tapped hole vents (vented screws, vented studs, cross-drilled posts)"
    ],
    "tools_at": [
     {
@@ -1687,7 +1912,8 @@
    ],
    "notes": [
     "CF bolts: tighten in a star pattern in small steps until the flanges meet (Lesker's CF instructions).",
-    "The model draws this joint's gasket and bolts once the heater task's stage flange (with its bolt holes) replaces the concept flange (groups/cell.py, stage_joint)."
+    "The replay raises the built stage as one sub-assembly (\"as_unit\") from 400 mm below, through the deck hole and the stands into the port; the heater task's stage.py checks the bench build itself (36 checks).",
+    "Open: the two G3 probes were for the concept stage. The real stage reads the heater's own 101689-01 on one of the 100800's two Type K pairs; the second pair is free for one probe."
    ]
   },
   {
@@ -1932,7 +2158,8 @@
       0,
       0,
       -1
-     ]
+     ],
+     "as_unit": true
     },
     {
      "callout": "B18",
@@ -2157,17 +2384,8 @@
   {
    "n": 16,
    "title": "Build the gas panel",
-   "action": "Bolt the interim extension to the top of the panel and screw the spacers on from behind. Working up each column, set the diaphragm valves and then the MFCs on their spacers (flow arrows down) and screw them from behind: the normally closed valves V1, V2, V3 and the purge valves V7 and V6 first, then the MFCs (C2H4, H2, O2 mix, He, Ar from left to right), then the lockable manual valves at the top. Fit NV6 through the metering-valve channel's front flange (panel nut) on the bench, then screw the channel to the panel above V6.",
+   "action": "Screw the spacers on from behind. Working up each column, set the diaphragm valves and then the MFCs on their spacers (flow arrows down) and screw them from behind: the normally closed valves V1, V2, V3 and the purge valves V7 and V6 first, then the MFCs (C2H4, H2, O2 mix, He, Ar from left to right), then the lockable manual valves at the top. Fit NV6 through the metering-valve channel's front flange (panel nut) on the bench, then screw the channel to the panel above V6.",
    "parts": [
-    {
-     "callout": "A40",
-     "qty": 1,
-     "insert": [
-      0,
-      0,
-      -1
-     ]
-    },
     {
      "callout": "A41",
      "qty": 5,
@@ -2393,7 +2611,8 @@
       -1,
       0,
       -0.03
-     ]
+     ],
+     "sweep": 100
     },
     {
      "callout": "H92",
@@ -2467,7 +2686,8 @@
     "The KF25 clamp is hinged and closes around the two flanges, so the replay does not sweep it.",
     "The KF25 adapter and its centering ring go up onto the inlet tee's branch from below, a path the straight 400 mm sweep cannot follow (the deck is 206 mm below the flange); the tools_at check clears a 41 mm cylinder 190 mm down from the flange instead, before the clamp and the tubing.",
     "V8's four M5 x 8 go into it through its base plate at the bench, before the plate goes on the deck, so the replay does not sweep them.",
-    "The tubing and the inline fittings are made up in place, so the replay does not sweep them."
+    "The tubing and the inline fittings are made up in place, so the replay does not sweep them.",
+    "V9 is lowered onto the deck beside its tee and slid onto its fittings from +X; the replay checks the last 100 mm of that slide (further out, the furnace platform is in the way)."
    ],
    "tools_at": [
     {
