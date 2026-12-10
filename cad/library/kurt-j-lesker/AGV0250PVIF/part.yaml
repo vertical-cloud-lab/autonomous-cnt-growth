@@ -6,40 +6,144 @@ link: https://www.lesker.com/valves/gate-valves-pneumatic-aluminum/part/agv0250p
 price_usd: 1,715.00 (Lesker page, read 2026-12-10)
 bom: [design/growth/bom.csv, G16]
 units: mm
-frame: bore axis along z, faces at z = +-30 (face_a, face_b); bonnet and actuator along +y; origin on the bore axis at mid-body
+frame: bore axis along z, faces at z = +-30 (face_a +z, face_b -z); bonnet and actuator along +y; origin on the bore axis at mid-body;
+  solenoid valve on +x, position switches on -x. Drawing front view looks along -z; its side view is a third-angle right side view
+  (seen from +x, drawing x = -z)
+reconstruction_run: 13 (2026-12-10)
 cad_source:
   vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
   drawing: https://www.lesker.com/part/api/AGV0250PVIF.svg
   spec_table: https://www.lesker.com/valves/gate-valves-pneumatic-aluminum/part/agv0250pvif
-  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+  manual: https://www.lesker.com/NewWeb/Valves/pdf/manuals/Manual-KJLC-AGVSeries.pdf
+  own_model: build.py reconstruction(), every outline written in the drawing's SVG coordinates (FX, FY, SZ; 1.04542 mm per unit)
+sources:
+- {url: 'https://www.lesker.com/part/api/AGV0250PVIF.svg', gives: 'to-scale vector drawing, front and side views and a break-out of the
+    gate; every outline of the body, bonnet, actuator, switches and solenoid stack, read from its coordinates', confidence: high}
+- {url: 'https://www.lesker.com/valves/gate-valves-pneumatic-aluminum/part/agv0250pvif', gives: 'spec table: ISO63-F (130.05 mm OD),
+    M8 thread, double-acting pneumatic, FKM bonnet, shaft and valve seals, 200,000 cycles, bakeable 60 C, 1e-7 Torr to 760 Torr, 5.00 kg,
+    solenoid kit and position indicators included; accessories HBKM8X30-4, QF63-SAVR', confidence: high}
+- {url: 'https://www.lesker.com/NewWeb/Valves/pdf/manuals/Manual-KJLC-AGVSeries.pdf', gives: 'dimension table (A 425.0, B 60.0, C 130.0,
+    M8 x 1.25, 5.00 kg); materials and finishes (6061 housing and bonnet white anodized, 304 gate buffed, 304 shaft); part names; L-motion
+    sequence; SAIA XCG3-J1Z1 switches with 3M 37103-3122-000FL 3-pin plugs; SMC SY3140-5MZ 24 VDC pilot valve with silencer and 4 mm main-air
+    elbow; blade sealing side; mounting side to the vacuum system; 22.5 Torr maximum differential at opening', confidence: high}
 dimensions:
-- {name: face to face, value_mm: '60.0', source: 'Lesker drawing AGV0250PVIF.svg: 2.36 in. / 60 mm', confidence: high}
-- {name: flange bottom to the top of the actuator, value_mm: '425.0', source: 'drawing: 16.73 in. / 425 mm', confidence: high}
-- {name: through bore, value_mm: '66.8', source: 'drawing, read to scale (0.367 mm per pixel; the stated 425 mm checks the scale to 0.3 %)', confidence: medium}
-- {name: 'bonnet, actuator housing, cylinder, cap, indicator and solenoid outlines', value_mm: 'see build.py (BONNET, HOUSING, CYL, CAP, INDICATOR,
-    SOLENOID)', source: 'drawing, read to scale; solenoid depth agent-proposed', confidence: medium}
-- {name: gate disc and stroke, value_mm: 80 dia x 9; 80 travel, source: agent-proposed (internals not on the drawing), confidence: low}
-- {name: ISO63-F flange OD, value_mm: '130.05', source: 'Lesker AGV0250PVIF spec table: ISO63-F (5.12 in.)', confidence: high}
-- {name: ISO63-F tapped holes, value_mm: '4 x M8 on 110, 12 deep', source: circle and thread as vendors list for ISO63-F (Lesker's bolt kit HBKM8X30-4
-    is M8); depth agent-proposed, confidence: 'medium (circle, thread), low (depth)'}
+- {name: face to face, value_mm: 60.0, uncertainty_mm: 0.1, source: 'drawing 2.36 in./60 mm; manual dim B; side view u 277.3..334.7', confidence: high}
+- {name: ISO63-F flange OD, value_mm: 130.05, uncertainty_mm: 0.1, source: 'spec table; manual dim C 130.0; front circle r 62.2 units', confidence: high}
+- {name: flange bottom to actuator top, value_mm: 425.28, uncertainty_mm: 0.3, source: 'drawing v 0.5..407.3 at the flange scale; stated
+    425.0 (16.73 in.)', confidence: high}
+- {name: 'tapped holes, bolt circle', value_mm: '4 x M8 x 1.25 on 110.0 at 45 deg, drawn at the 6.8 tap drill', uncertainty_mm: 0.1, source: 'red
+    circle r 52.6 units (reads 109.98), hole circles r 3.2; manual thread M8 x 1.25; the model uses the ISO 1609 value 110.0', confidence: high}
+- {name: tapped hole depth, value_mm: 12.0, uncertainty_mm: 3.0, source: '1.5 d thread, not on the drawing', confidence: low}
+- {name: through bore, value_mm: 65.44, uncertainty_mm: 0.2, source: 'front circle r 31.3 units; break-out lines v 313.7/376.4 (65.5)', confidence: high}
+- {name: centering-ring counterbore, value_mm: '70.04 dia x 4.91 deep, both faces (default build 70.7 dia, see source)', uncertainty_mm: 0.3,
+  source: 'front circle r 33.5 units; break-out step u 277.3..282.0 (depth); face_b assumed the same. The default build opens it to 70.7 to
+    clear the shared ISO63 centering-ring model (vacuum_flanges ring_lip 70.5, agent-proposed); build(cb_d=CB_D_DRAWN) is drawing-true',
+  confidence: 'high (dia), medium (depth)'}
+- {name: body width (flat sides), value_mm: 130.15, uncertainty_mm: 0.3, source: 'front u 61.1 and 185.6 (left and right differ 0.27 mm; model symmetric)', confidence: high}
+- {name: neck (top housing) thickness, value_mm: 38.05, uncertainty_mm: 0.2, source: 'side u 287.8..324.2', confidence: high}
+- {name: bottom to top housing parting line, value_mm: 66.07, uncertainty_mm: 0.2, source: 'line v 281.9 in both views; manual: bolts join top and bottom housing', confidence: high}
+- {name: bonnet top (actuator housing seat), value_mm: 156.08, uncertainty_mm: 0.2, source: 'front v 195.8', confidence: high}
+- {name: wing profile, value_mm: 'vertical to y 121.8, r 9.6, slant to (52.0, 151.8), r 4.7 onto the 94.1 seat', uncertainty_mm: 0.3, source: 'front
+    lines 62.0,224.6 -> 73.6,199.9 and mirror; arcs 17, 46, 47', confidence: high}
+- {name: neck vertical edge fillets, value_mm: 5.0, uncertainty_mm: 0.3, source: 'tangent lines 4.8 units inside the outline in both views', confidence: medium}
+- {name: flat under the body between the flange rims, value_mm: 'y -62.31, rims 4.5 thick', uncertainty_mm: 0.3, source: 'side v 404.7, u 281.6/286.8', confidence: medium}
+- {name: bonnet screw slots, value_mm: '4 x U-slot r 7.0 at x +-59.1, z +-13.1, floor y 96.07, open to face and side', uncertainty_mm: 0.2, source: 'front
+    u 66.9/73.6, side u 293.5/300.2 and the slot-slant curve (fits r 6.7 units); floor v 253.2', confidence: high}
+- {name: bonnet screws, value_mm: 'M6 socket head (10.0 x 6.1 head) with 12 x 1.5 washer', uncertainty_mm: 0.3, source: 'heads v 246.0..251.8, washers
+    251.8..253.2; thread size from the head (ISO 4762)', confidence: medium}
+- {name: actuator housing block, value_mm: '94.1 (x) x 46.1 (y 156.1..202.2) x 72.0 (z), corners broken 5.4 x 7.4', uncertainty_mm: 0.2, source: 'front
+    u 78.4..168.4, v 151.7..195.8; side u 271.5..340.4; corner lines u 83.6, 278.6', confidence: 'high (outline), medium (chamfer vs round)'}
+- {name: actuator cylinder, value_mm: '72.0 dia, y 202.2..339.2', uncertainty_mm: 0.2, source: 'front u 88.9..157.8, v 20.6..151.7; side the same', confidence: high}
+- {name: actuator end cap, value_mm: '72.0 dia, y 339.2..360.3, open-switch step x < -15.8, y > 347.7', uncertainty_mm: 0.2, source: 'front v 0.5..20.6, u 108.3, v 12.5', confidence: high}
+- {name: end-cap ports, value_mm: '2 x 11 dia plugged ports at x 10, z +-14.5', uncertainty_mm: 3.0, source: 'manual p. 7 photos (not on the drawing)', confidence: low}
+- {name: open-position switch holder, value_mm: 'x -42.7..-16.2, y 347.7..359.7, end proud to x -60.3', uncertainty_mm: 0.2, source: 'front u 65.7..107.9, v 1.0..12.5;
+    z width 24 (holder) and 12 (end) guessed from the manual photos', confidence: 'high (x, y), low (z)'}
+- {name: closed-position switch, value_mm: 'end x -60.3..-47.0, y 181.6..193.6; pocket y 176..198, z +-14, 12 deep', uncertainty_mm: 2.0, source: 'front
+    u 65.7..78.4, v 159.9..171.4; pocket from the manual p. 7 photo', confidence: 'high (end), low (pocket)'}
+- {name: small port on the housing top, value_mm: '9.9 dia on a 12.2 base, y 202.2..209.6, x 40.0', uncertainty_mm: 0.2, source: 'front u 155.8..167.5,
+    v 144.6..151.7; z 14 chosen to clear the cylinder (hidden in the side view)', confidence: 'medium (x, y), low (z)'}
+- {name: pilot-valve base blocks, value_mm: 'x 47.0..69.0, y 160.2..194.1, z -32.0..+8.1 (lower block z -32.0..0)', uncertainty_mm: 0.2, source: 'front
+    u 168.4..189.4, v 159.4..191.9; side u 298.3..336.6', confidence: high}
+- {name: SMC SY3140-5MZ valve, pilot, coil and M-plug, value_mm: 'body x 51.2..62.8, y 194.7..213.2, z -34.5..+3.6; coil and M-plug to z +32.5,
+    y 234.3', uncertainty_mm: 0.3, source: 'front u 172.4..183.5; side u 274.9..339.0, v 121.0..158.9', confidence: 'high (outline), low (internal details)'}
+- {name: exhaust silencer, value_mm: '16.1 dia at (57.0, 168.1), z 0..30.0', uncertainty_mm: 0.2, source: 'front circle r 7.7 at (177.9, 184.3);
+    side u 277.3..306.0 with 7 x 2 slot rows', confidence: high}
+- {name: main-air push-in elbow (4 mm tube), value_mm: 'leg axis x 81.1, z -11.9, tube end y 199.5; body 8.8 dia', uncertainty_mm: 0.3, source: 'front
+    u 189.4..204.9, v 154.3..171.8; side u 312.7..322.2', confidence: high}
+- {name: solenoid flying leads, value_mm: '2 x 1.46 dia at x 55.7 and 58.2, z 27.6, ends at y 289.3', uncertainty_mm: 0.2, source: 'front u 176.0..179.8,
+    v 68.4..121.0; side u 278.9..280.4 (drawn straight; real leads are flexible)', confidence: high}
+- {name: gate seat plane, value_mm: 'z +12.0 (face_a side)', uncertainty_mm: 0.3, source: 'side break-out line u 294.5; manual p. 8 "Blade Sealing side"', confidence: medium}
+- {name: gate blade, value_mm: '84 dia x 10, FKM O-ring 76 x 3.5 on the seat side, tab 30 wide, 10 dia rod', uncertainty_mm: 4.0, source: 'not drawn;
+    sized to cover the bore with an O-ring land and to fit the 38 mm neck', confidence: low}
+- {name: gate stroke, value_mm: '80 up (open), 3 sideways seal stroke toward +z', uncertainty_mm: 5.0, source: 'manual p. 6 L-motion sequence; numbers
+    chosen so the open blade clears the bore by 5.3 mm', confidence: low}
+- {name: internal gate pocket, value_mm: 'stadium, half-width 44, y -44..124, z -12.0..+12.0, tab slot and 14 dia rod bore', uncertainty_mm: 4.0, source: 'not drawn; clears the blade by 2 mm', confidence: low}
 datums:
-  face_a: {origin: [0, 0, 30.0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'ISO63-F tapped face, 4 x M8 on 110 at 45 deg from xref; open side'}
-  face_b: {origin: [0, 0, -30.0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'ISO63-F tapped face, 4 x M8 on 110 at 45 deg from xref'}
-  bonnet_up: {origin: [0, 0, 0], normal: [0, 1, 0], xref: [1, 0, 0], note: bore axis is z; bonnet and actuator along +y}
+  face_a: {origin: [0, 0, 30.0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'ISO63-F tapped face, 4 x M8 on 110 at 45 deg from xref; blade sealing
+      side (seat at z = +12); the KJLC manual (p. 8) mounts this side toward the chamber'}
+  face_b: {origin: [0, 0, -30.0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'ISO63-F tapped face, 4 x M8 on 110 at 45 deg from xref; pump side in the KJLC manual'}
+  bonnet_up: {origin: [0, 0, 0], normal: [0, 1, 0], xref: [1, 0, 0], note: bore axis is z; bonnet and actuator along +y; gate travels +y to open}
+  seat: {origin: [0, 0, 12.02], normal: [0, 0, -1], xref: [1, 0, 0], note: gate seat plane; the blade presses toward +z by SEAL_STROKE at the end of closing}
+  air_inlet: {origin: [81.12, 199.47, -11.92], normal: [0, 1, 0], xref: [1, 0, 0], note: 'main air: push-in elbow for 4 mm OD tube, 0.45-0.6 MPa; tube enters along -y'}
+  exhaust: {origin: [56.98, 168.16, 30.0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'pilot-valve exhaust silencer, 16 mm dia; keep 20 mm clear'}
+  solenoid_leads: {origin: [56.98, 289.27, 27.55], normal: [0, 1, 0], xref: [1, 0, 0], note: SMC SY3140-5MZ 24 VDC coil, M-plug with two flying leads}
+  switch_open: {origin: [-60.32, 353.72, 0], normal: [-1, 0, 0], xref: [0, 1, 0], note: open-position microswitch holder end (cable to 3M 3-pin plug)}
+  switch_closed: {origin: [-60.32, 187.6, 0], normal: [-1, 0, 0], xref: [0, 1, 0], note: closed-position microswitch holder end (cable to 3M 3-pin plug)}
 joints:
 - 'face_b to the F0450XQF63 ISO63-K flange: QF63-SAVR ring, 4 QF-SSC-ALM claws with M8 screws in the tapped face'
 - face_a open toward the robot; its 4 M8 holes stay free for a guard or a load-lock later
+- 'note: the KJLC manual mounts the blade sealing side (face_a here) toward the chamber; the growth cell mounts face_b on the cell (hand-off)'
 fidelity:
-  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
-    box, sections, cylinder faces, hole axes)
+  compared_to: the numbers printed on Lesker's drawing, the manual's dimension table and the spec table, measured on the reconstruction
+    (faces, circle edges, hole axes, bounding box), and both views of the drawing by silhouette and by line (scripts in /tmp, not committed)
   checks:
   - {name: face to face, stated_mm: 60.0, model_mm: 60.0, diff_pct: 0.0, mating: true}
-  - {name: ISO63-F flange OD, stated_mm: 130.0, model_mm: 130.05, diff_pct: 0.04, mating: true}
-  - {name: 'overall height, flange bottom to actuator top', stated_mm: 425.0, model_mm: 425.0, diff_pct: 0.0, mating: false}
-  result: 3 stated dimensions, largest difference 0.04 % (target under 2 %)
-  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
-  not_faithful: the gate, its seal and the internal linkage are not on the drawing and are drawn as a plain disc; Lesker's STEP is behind a login
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+  - {name: ISO63-F flange OD, stated_mm: 130.05, model_mm: 130.05, diff_pct: 0.0, mating: true}
+  - {name: 'ISO63-F bolt circle, 4 x M8 at 45 deg (the drawing reads 109.98, -0.02 %)', stated_mm: 110.0, model_mm: 110.0, diff_pct: 0.0,
+    mating: true}
+  - {name: 'overall height, flange bottom to actuator top', stated_mm: 425.0, model_mm: 425.28, diff_pct: 0.07, mating: false}
+  - {name: 'through bore (drawn circle, no printed value; 2.5 in. size class)', stated_mm: 65.44, model_mm: 65.44, diff_pct: 0.0, mating: true}
+  result: 5 dimensions, largest difference 0.07 % (target under 2 %)
+  views:
+  - name: front (looking along -z)
+    source: https://www.lesker.com/part/api/AGV0250PVIF.svg
+    iou: 0.9973
+    outline_mean_mm: 0.14
+    outline_p95_mm: 0.56
+    lines: {drawing_lines_within_0p5_mm: 0.886, model_lines_within_0p5_mm: 0.981}
+    previous_model: {iou: 0.970, outline_mean_mm: 2.09, outline_p95_mm: 19.0, drawing_lines_within_0p5_mm: 0.308}
+    notes: silhouette at 0.2 mm per pixel; residual is mostly the 1 mm gap between the two flying leads (the drawing mask closes it) and
+      the drawing's 0.27 mm left-right asymmetry of the body sides. Line check (OCC hidden-line edges against every black drawing line,
+      hatching excluded); unmatched drawing lines are the sealing-surface circle (95 mm, a finish zone, not modeled) and fine details of
+      the SMC coil, M-plug and elbow
+  - name: side (third-angle right side view, seen from +x)
+    source: https://www.lesker.com/part/api/AGV0250PVIF.svg
+    iou: 0.9993
+    outline_mean_mm: 0.02
+    outline_p95_mm: 0.20
+    lines: {drawing_lines_within_0p5_mm: 0.895, model_lines_within_0p5_mm: 0.906}
+    previous_model: {iou: 0.9925, outline_mean_mm: 0.19, outline_p95_mm: 0.80, drawing_lines_within_0p5_mm: 0.315}
+    notes: the outer silhouette is symmetric in z and cannot tell the side; the line check pins the z positions of the solenoid stack,
+      silencer, elbow, plugs, leads and bonnet slots (the model mirrored in z drops to 0.62 of drawing lines within 0.5 mm). The gate
+      break-out (a partial section) is left out of the line check; its seat, counterbore and bore lines set SEAT_Z, CB_DEPTH and BORE
+  gate_motion: 'build(part="gate") in 6 poses (sealed, retracted, lift 20/40/60, open): 0.000 mm3 overlap with the body, blade inside the
+    internal pocket, open blade 5.28 mm above the bore, sealed O-ring touching the seat, retracted gap 3.0 mm'
+  growth_cell_check: 'design/growth/cad/model.py with this model, 2026-12-10: all 19 checks pass, including interference over 8778 pairs
+    (centering ring, claws and gate) and the robot load path through the open gate'
+  not_faithful: gate blade, O-ring, rod, pocket and stroke are not on the drawing (sized, not measured); actuator internals (piston, cams,
+    switch levers) are not modeled; the default counterbore is 70.7 instead of the drawn 70.04 so the shared centering-ring model fits; cable and 3M plug positions are nominal; z widths of the switch holders and the closed-switch pocket
+    are guessed from photos; Lesker's STEP is behind a login
+still_guessed:
+- gate blade diameter, thickness, O-ring size, rod, internal pocket (not drawn)
+- vertical stroke 80 mm and sideways seal stroke 3 mm (manual gives the L-motion, not numbers); the seal motion is modeled as a translation,
+  the real mechanism may tilt the rod about a pivot
+- tapped-hole depth 12 mm
+- switch holder widths along z, closed-switch pocket size, 3M plug positions (cable length not given)
+- end-cap port positions and size
+- z position of the small port on the housing top
+- face_b counterbore assumed the same as face_a
+- housing corner form (chamfer drawn; could be an elliptic round)
+render: render.png, made by cad/library/render_library.py (reconstruction run 13)
 vendor_cad:
   terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
     lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/AGV0250PVIF/ and list it under vendor_cad.files (file, sha256,
