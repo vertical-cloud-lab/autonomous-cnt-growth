@@ -1,0 +1,59 @@
+# MTI TQ25D1000: fused quartz tube, 25 OD x 20.5 ID x 1000 mm. Units: mm.
+vendor: MTI Corporation
+manufacturer: MTI Corporation
+part_number: TQ25D1000
+bom_line: "design/growth/bom.csv G2 (qty 2: one installed, one spare; cut to 750 mm by a glass shop, X1)"
+link: https://mtixtl.com/products/qztube-25ge-1000
+page_title: "Quartz Tube: 25 OD x 20.5 IDx 1000 L mm (1\" D x 40\" L) for DIY Tube Furnace -TQ25D1000"
+read: 2026-12-10   # through the lab Pi's browser (the store blocks the runner)
+
+cad_source:
+  vendor_cad: none   # MTI publishes no CAD for its tubes (store page and downloads checked 2026-12-10)
+  method: reconstruction from the dimensioned product page (rank 2 of the task's order)
+  terms: own reconstruction, committed under the repo's license; no vendor file downloaded or committed
+  downloaded_files: []
+
+dimensions:   # value, source, confidence
+  od: {value: 25.0, tolerance: "+/-0.5", source: "MTI page, SPECIFICATIONS: O.D 25mm +/-0.5mm (0.98\")", confidence: high}
+  id: {value: 20.5, tolerance: "+/-0.75", source: "MTI page: I.D 20.5mm +/-0.75mm (0.81\")", confidence: high}
+  length_as_sold: {value: 1000.0, source: "MTI page: Tube Length 1000mm (39.4\")", confidence: high}
+  length_installed: {value: 750.0, source: "design/growth/cad/model.py tube_len (agent-proposed cut; BOM X1)", confidence: medium}
+  end_finish: {value: "cut and fire-polished, modeled as a 0.6 mm edge round", source: agent-proposed (cosmetic), confidence: low}
+  wall_nominal: {value: 2.25, source: "(OD - ID) / 2", confidence: high}
+
+material:
+  name: fused quartz
+  density_g_cm3: 2.2
+  max_operating_c: 1200   # MTI page
+  mass_1000mm_g: 354      # from the model volume, 160788 mm3
+
+ratings_from_page:   # quoted from MTI's page; these constrain the growth recipe and the seals
+  - "Max. Operating Temperature 1200ºC"
+  - "Vacuum pressures may only be safely used up to 1000°C"
+  - "The flow rate for gases should be limited to<200 SCCM (or 200ml/min) to reduce thermal shocks to the tube"
+  - "Quartz tubes are designed for use under vacuum and low pressure < 0.2 bars / 3 psi / 0.02 MPa"
+
+datums:   # tube frame: axis +X from the inlet end face (x = 0) to the outlet end face (x = length)
+  axis: {point: [0, 0, 0], direction: [1, 0, 0]}
+  inlet_end_face: {point: [0, 0, 0], normal: [-1, 0, 0]}
+  outlet_end_face: {point: [length, 0, 0], normal: [1, 0, 0]}
+  mid_length: {point: [length/2, 0, 0]}
+  seal_diameter_range: {min: 24.5, max: 25.5, note: "every O-ring seal on this tube must seal across the OD tolerance"}
+
+fidelity:
+  compared_against: "MTI page dimensions (no drawing or photo with a scale)"
+  od_error_pct: 0.0
+  id_error_pct: 0.0
+  length_error_pct: 0.0
+  model_volume_vs_analytic_pct: -0.01   # the fire-polish round removes 22 mm3
+
+findings_for_integration:
+  - "OD tolerance is +/-0.5 mm: the growth model's tube seal (G14) assumes 0.25 mm radial clearance on a 25.0 mm tube; a 25.5 mm tube does not enter it. Size the O-ring compression fitting for 24.5 to 25.5 mm."
+  - "MTI limits gas flow through this tube to < 200 sccm for thermal shock; REQ-302 and the growth sizing use 1200 sccm through the preheater. Ask MTI, or preheat the gas before the tube, or test it in POC-301."
+  - "MTI limits pressure to < 0.2 bar and vacuum to <= 1000 C: the purge and leak-check plans must stay within that."
+
+build:
+  script: build.py
+  function: "build(length=1000.0) -> cadquery.Workplane"
+  requires: "CadQuery 2.8 on Python 3.12 (see the cad-and-visualization skill)"
+  render: render.png
