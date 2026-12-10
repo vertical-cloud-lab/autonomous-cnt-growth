@@ -1,0 +1,103 @@
+# Written by cad/library/swagelok/_write_yaml.py from build.py and design/growth/bom.csv; edit those, not this file.
+part_number: SS-400-61
+vendor: Swagelok
+vendor_slug: swagelok
+manufacturer: Swagelok
+description: 'Bulkhead union, vent outlet: Swagelok bulkhead union, 316, 1/4 in. Swagelok tube fitting both ends,
+  panel hole 29/64 in., max panel 0.40 in.; vent line exit on the deck bracket'
+link: https://products.swagelok.com/en/p/SS-400-61
+price_usd:
+  low: 45.0
+  high: 75.0
+  basis: estimate
+  date: '2026-12-10'
+used_in:
+- design/growth/bom.csv G54
+units: mm
+frame: Axis Z; port 'top' at +Z, 'bottom' at -Z; the body hex's panel face at z = PANEL_FACE, the panel on its +Z
+  side, clamped by the locknut.
+vendor_cad:
+  terms: 'No vendor STEP: Swagelok serves its 2D/3D CAD through TraceParts (swagelok.navigator.traceparts.com, named
+    on every product page), which needs an account to download, and runs never sign in. The catalog drawings are
+    Swagelok''s copyright: read and rendered in /tmp only, never committed.'
+  files: []
+drawing:
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
+  note: Swagelok MS-01-140 rev AJ, Gaugeable Tube Fittings and Adapter Fittings (en-US)
+reconstruction:
+- feature: end to end A, nuts finger-tight
+  value_mm: 57.66
+  source: MS-01-140 'Bulkhead Union', 2.27 in.
+  confidence: high
+- feature: body hex and locknut F
+  value_mm: 15.88
+  source: MS-01-140, 5/8 in.
+  confidence: high
+- feature: panel hole
+  value_mm: 11.51
+  source: MS-01-140, 29/64 in.
+  confidence: high
+- feature: maximum panel thickness
+  value_mm: 10.16
+  source: MS-01-140, 0.40 in.
+  confidence: high
+- feature: body hex length 6.4, locknut 4.8, bulkhead thread 11.1 dia
+  value_mm: 6.4; 4.8; 11.1
+  source: estimated from the catalog drawing
+  confidence: medium
+datums:
+  ports:
+    top:
+      stop:
+      - 0.0
+      - 0.0
+      - 13.589
+      axis:
+      - 0.0
+      - 0.0
+      - 1.0
+      kind: swagelok-1/4
+      nut_back:
+      - 0.0
+      - 0.0
+      - 28.829
+    bottom:
+      stop:
+      - 0.0
+      - 0.0
+      - -13.589
+      axis:
+      - 0.0
+      - 0.0
+      - -1.0
+      kind: swagelok-1/4
+      nut_back:
+      - 0.0
+      - 0.0
+      - -28.829
+  panel_face: -9.389
+  panel_far_face: -3.039
+  panel_hole_d: 11.509
+  panel_max: 10.16
+joints:
+- '1/4 in. Swagelok tube fitting: tube bottomed on the stop, D = 0.60 in. (15.24 mm) from the stop to the nut''s
+  back face (MS-01-140), nuts finger-tight as drawn, then 1-1/4 turns; gap-gauge with MS-IG-468.'
+- 'Panel: through a 29/64 in. hole in the vent angle (G94), clamped between the body hex and the locknut; panel
+  up to 0.40 in.'
+fidelity:
+  compared_to: Swagelok MS-01-140 rev AJ, Gaugeable Tube Fittings and Adapter Fittings (en-US)
+  source_used: drawing
+  result:
+  - feature: end to end A
+    catalog_mm: 57.658
+    model_mm: 57.658
+    diff_pct: 0.0
+    measured: bbox along the axis
+  - feature: body hex F (across flats)
+    catalog_mm: 15.875
+    model_mm: 15.875
+    diff_pct: 0.0
+    measured: slice through the body hex
+  visual: render compared with the catalog drawing at the same view in /tmp (drawings not committed)
+not_faithful: internal flow passages, ferrule shapes and threads drawn as simple solids; none sets a fit
+render: render.png (cad/library/swagelok/_write_yaml.py --render)

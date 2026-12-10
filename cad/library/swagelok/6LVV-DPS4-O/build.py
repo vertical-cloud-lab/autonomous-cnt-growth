@@ -13,7 +13,7 @@ import _swagelok as S  # noqa: E402
 VARIANT = "O"
 
 
-def build():
+def drawing():
     return _dp.build(VARIANT)
 
 
@@ -21,5 +21,13 @@ def datums():
     return _dp.datums(VARIANT)
 
 
+def build(source: str = "auto"):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
+    return S.lib_build(HERE, drawing, source)
+
+
+DATUMS = datums()
+
+
 if __name__ == "__main__":
-    S.cli(build, "Swagelok 6LVV-DPS4-O diaphragm valve (reconstruction from MS-01-165)", datums)
+    S.cli(drawing, "Swagelok 6LVV-DPS4-O diaphragm valve (reconstruction from MS-01-165)", datums)

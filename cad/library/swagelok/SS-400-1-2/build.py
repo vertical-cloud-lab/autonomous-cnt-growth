@@ -24,7 +24,7 @@ ENGAGE = 0.180 * S.IN + 3 / 27 * S.IN   # L1 + 3 turns = 7.39 mm made up into a 
 STOP = A - S.INSERT_D              # 17.53 from the thread end
 
 
-def build() -> cq.Workplane:
+def drawing() -> cq.Workplane:
     thread = S.npt_male().translate(cq.Vector(0, 0, L4))   # z 0..L4
     hexb = S.hex_prism(HEX, L4, STOP + S.HEX_TOP - L4)
     body = S.fuse([thread, hexb])
@@ -39,5 +39,13 @@ def datums() -> dict:
             "seat_face_offset": L4 - ENGAGE}   # female port face sits this far from the thread end
 
 
+def build(source: str = "auto"):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
+    return S.lib_build(HERE, drawing, source)
+
+
+DATUMS = datums()
+
+
 if __name__ == "__main__":
-    S.cli(build, "Swagelok SS-400-1-2 male connector, 1/4 in. x 1/8 NPT (reconstruction from MS-01-140)", datums)
+    S.cli(drawing, "Swagelok SS-400-1-2 male connector, 1/4 in. x 1/8 NPT (reconstruction from MS-01-140)", datums)

@@ -246,30 +246,10 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
     exhaust, exhaust_info = load_group("exhaust").build(p, cell_info)
     P.update(exhaust)
 
-    # ---------------------------------------------------------------- gas panel components (back of the bench)
-    mfc_names = ["mfc_c2h4", "mfc_h2", "mfc_ar", "mfc_he", "mfc_o2mix"]
-    mfc_bom = ["G24", "G25", "G26", "G27", "G28"]
-    xs = [-950 + 70 * i for i in range(5)]
-    for nm, b, x in zip(mfc_names, mfc_bom, xs):
-        P[nm] = part(box(x - 13.35, x + 13.35, p.deck_y - 91.1, p.deck_y, -50, 53.3), None, "#20639b", b, 13,
-                     explode=(0, 160, 0))
-    vb = [box(x - 15, x + 15, p.deck_y - 50, p.deck_y, 70, 115) for x in xs]
-    P["gas_valves"] = part(fuse(*vb), "stainless 304", "#8a8f94", "G32", 13, explode=(0, 160, 0))
-    # tubing: MFC drops, manifold along X, run line along -Y to the run/vent valve, then up to the cap
-    yl, zm, xm = p.deck_y - 60, -180.0, x_tube_start - 45
-    r6 = 3.175
-    segs = [cyl(r6, (x, yl, -50), (0, 0, -1), -50 - zm) for x in xs]
-    segs.append(cyl(r6, (xs[-1] + r6, yl, zm), (-1, 0, 0), xs[-1] + r6 - xm + r6))
-    segs.append(cyl(r6, (xm, yl + r6, zm), (0, -1, 0), yl + r6 - 160))
-    segs.append(cyl(r6, (xm, 120, zm), (0, -1, 0), 120 + r6))
-    segs.append(cyl(r6, (xm, 0, zm - r6), (0, 0, 1), -22.0 - zm + r6))
-    P["gas_lines"] = part(fuse(*segs), "stainless 304", "#9da4aa", "G33", 14, explode=(0, 0, -120))
-    P["run_vent_valve"] = part(box(xm - 20, xm + 20, 120, 160, zm - 20, zm + 20), "stainless 304", "#6c757d",
-                               "G34", 14, explode=(0, 0, -120))
-
     # ---------------------------------------------------------------- bench and controls (fidelity task 3)
     P.update(load_group("frame").build(p, P, part))       # groups/frame.py: frame, plates, stands, riser
     P.update(load_group("controls").build(p, P, part))    # groups/controls.py: enclosure, DIN rail, supplies
+    P.update(load_group("gas").build(p, P, part))         # groups/gas.py: gas panel, run/vent block, feed (task 2)
 
     if envelopes:
         zf0 = zs0 + p.sub_t

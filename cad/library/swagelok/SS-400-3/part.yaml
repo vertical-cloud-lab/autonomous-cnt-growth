@@ -1,0 +1,119 @@
+# Written by cad/library/swagelok/_write_yaml.py from build.py and design/growth/bom.csv; edit those, not this file.
+part_number: SS-400-3
+vendor: Swagelok
+vendor_slug: swagelok
+manufacturer: Swagelok
+description: 'Union tees, 1/4 in. tube: Swagelok union tee, 316, 1/4 in. Swagelok tube fitting all ends: header
+  (2), Ar purge tap, run/vent split, purge join'
+link: https://products.swagelok.com/en/p/SS-400-3
+price_usd:
+  low: 45.0
+  high: 75.0
+  basis: estimate
+  date: '2026-12-10'
+used_in:
+- design/growth/bom.csv G52
+units: mm
+frame: Run along X (port a at -X, b at +X), branch c along +Z, body flats normal to Y; origin at the body center.
+vendor_cad:
+  terms: 'No vendor STEP: Swagelok serves its 2D/3D CAD through TraceParts (swagelok.navigator.traceparts.com, named
+    on every product page), which needs an account to download, and runs never sign in. The catalog drawings are
+    Swagelok''s copyright: read and rendered in /tmp only, never committed.'
+  files: []
+drawing:
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
+  note: Swagelok MS-01-140 rev AJ, Gaugeable Tube Fittings and Adapter Fittings (en-US)
+reconstruction:
+- feature: end to end A, nuts finger-tight
+  value_mm: 53.85
+  source: MS-01-140 'Union Tee', 2.12 in.
+  confidence: high
+- feature: center to branch nut back face
+  value_mm: 26.92
+  source: MS-01-140, 1.06 in.
+  confidence: high
+- feature: body flats F
+  value_mm: 12.7
+  source: MS-01-140, 1/2 in.
+  confidence: high
+- feature: insertion D, stop to nut back face
+  value_mm: 15.24
+  source: MS-01-140, 0.60 in.
+  confidence: high
+- feature: nut SS-402-1, 9/16 in. hex x 0.50 in.; ferrule shapes
+  value_mm: 14.29 AF
+  source: MS-01-140 nut; ferrules estimated (internal)
+  confidence: high (hex), low (ferrules)
+datums:
+  ports:
+    a:
+      stop:
+      - -11.684
+      - 0.0
+      - 0.0
+      axis:
+      - -1.0
+      - 0.0
+      - 0.0
+      kind: swagelok-1/4
+      nut_back:
+      - -26.924
+      - 0.0
+      - 0.0
+    b:
+      stop:
+      - 11.684
+      - 0.0
+      - 0.0
+      axis:
+      - 1.0
+      - 0.0
+      - 0.0
+      kind: swagelok-1/4
+      nut_back:
+      - 26.924
+      - 0.0
+      - 0.0
+    c:
+      stop:
+      - 0.0
+      - 0.0
+      - 11.684
+      axis:
+      - 0.0
+      - 0.0
+      - 1.0
+      kind: swagelok-1/4
+      nut_back:
+      - 0.0
+      - 0.0
+      - 26.924
+  center:
+  - 0.0
+  - 0.0
+  - 0.0
+joints:
+- '1/4 in. Swagelok tube fitting: tube bottomed on the stop, D = 0.60 in. (15.24 mm) from the stop to the nut''s
+  back face (MS-01-140), nuts finger-tight as drawn, then 1-1/4 turns; gap-gauge with MS-IG-468.'
+fidelity:
+  compared_to: Swagelok MS-01-140 rev AJ, Gaugeable Tube Fittings and Adapter Fittings (en-US)
+  source_used: drawing
+  result:
+  - feature: end to end A
+    catalog_mm: 53.848
+    model_mm: 53.848
+    diff_pct: 0.0
+    measured: bbox along the run
+  - feature: center to branch nut back
+    catalog_mm: 26.924
+    model_mm: 26.924
+    diff_pct: 0.0
+    measured: bbox top
+  - feature: body flats F
+    catalog_mm: 12.7
+    model_mm: 12.7
+    diff_pct: 0.0
+    measured: slice through the run arm, clear of the nuts
+  visual: render compared with the catalog drawing at the same view in /tmp (drawings not committed)
+not_faithful: internal flow passages, ferrule shapes and threads drawn as simple solids; none sets a fit
+render: render.png (cad/library/swagelok/_write_yaml.py --render)

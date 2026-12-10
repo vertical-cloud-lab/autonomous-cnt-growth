@@ -1,0 +1,96 @@
+# Written by cad/library/swagelok/_write_yaml.py from build.py and design/growth/bom.csv; edit those, not this file.
+part_number: SS-4C-1/3
+vendor: Swagelok
+vendor_slug: swagelok
+manufacturer: Swagelok
+description: 'Check valves, 1/3 psig (CV1 to CV6): Swagelok C series poppet check valve, 316, fixed 1/3 psig cracking
+  pressure, 1/4 in. Swagelok tube fittings; one per gas before the header and one on the purge'
+link: https://products.swagelok.com/en/p/SS-4C-1%252F3
+price_usd:
+  low: 90.0
+  high: 160.0
+  basis: estimate
+  date: '2026-12-10'
+used_in:
+- design/growth/bom.csv G55
+units: mm
+frame: Axis Z, flow from 'inlet' (-Z) to 'outlet' (+Z); the folder name uses '_' for the '/' in the ordering number.
+vendor_cad:
+  terms: 'No vendor STEP: Swagelok serves its 2D/3D CAD through TraceParts (swagelok.navigator.traceparts.com, named
+    on every product page), which needs an account to download, and runs never sign in. The catalog drawings are
+    Swagelok''s copyright: read and rendered in /tmp only, never committed.'
+  files: []
+drawing:
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-176.pdf
+  note: Swagelok MS-01-176, Check Valves (en-US)
+reconstruction:
+- feature: end to end A, nuts finger-tight
+  value_mm: 59.69
+  source: MS-01-176 C series, 1/4 in. tube fitting, 2.35 in.
+  confidence: high
+- feature: body hex B
+  value_mm: 15.88
+  source: MS-01-176, 5/8 in.
+  confidence: high
+- feature: nut hex C
+  value_mm: 14.29
+  source: MS-01-176, 9/16 in.
+  confidence: high
+- feature: cracking pressure 1/3 psig, Cv 0.47
+  value_mm: '-'
+  source: MS-01-176
+  confidence: high
+datums:
+  ports:
+    inlet:
+      stop:
+      - 0.0
+      - 0.0
+      - -14.605
+      axis:
+      - 0.0
+      - 0.0
+      - -1.0
+      kind: swagelok-1/4
+      nut_back:
+      - 0.0
+      - 0.0
+      - -29.845
+    outlet:
+      stop:
+      - 0.0
+      - 0.0
+      - 14.605
+      axis:
+      - 0.0
+      - 0.0
+      - 1.0
+      kind: swagelok-1/4
+      nut_back:
+      - 0.0
+      - 0.0
+      - 29.845
+  flow:
+  - 0.0
+  - 0.0
+  - 1.0
+joints:
+- '1/4 in. Swagelok tube fitting: tube bottomed on the stop, D = 0.60 in. (15.24 mm) from the stop to the nut''s
+  back face (MS-01-140), nuts finger-tight as drawn, then 1-1/4 turns; gap-gauge with MS-IG-468.'
+fidelity:
+  compared_to: Swagelok MS-01-176, Check Valves (en-US)
+  source_used: drawing
+  result:
+  - feature: end to end A
+    catalog_mm: 59.69
+    model_mm: 59.69
+    diff_pct: 0.0
+    measured: bbox along the axis
+  - feature: body hex B (across flats)
+    catalog_mm: 15.875
+    model_mm: 15.875
+    diff_pct: 0.0
+    measured: slice at the center
+  visual: render compared with the catalog drawing at the same view in /tmp (drawings not committed)
+not_faithful: internal flow passages, ferrule shapes and threads drawn as simple solids; none sets a fit
+render: render.png (cad/library/swagelok/_write_yaml.py --render)

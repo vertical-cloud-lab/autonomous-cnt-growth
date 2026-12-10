@@ -21,7 +21,7 @@ F = 0.50 * S.IN
 STOP = A - S.INSERT_D
 
 
-def build() -> cq.Workplane:
+def drawing() -> cq.Workplane:
     arm = STOP + S.HEX_TOP
     body = S.fuse([S.box(-F / 2, arm, -F / 2, F / 2, -F / 2, F / 2), S.box(-F / 2, F / 2, -F / 2, F / 2, -F / 2, arm)])
     return cq.Workplane().add(S.assemble(body, [S.tube_port(STOP, (1, 0, 0)), S.tube_port(STOP, (0, 0, 1))]))
@@ -31,5 +31,13 @@ def datums() -> dict:
     return {"ports": {"a": S.port_datum(STOP, (1, 0, 0)), "b": S.port_datum(STOP, (0, 0, 1))}}
 
 
+def build(source: str = "auto"):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
+    return S.lib_build(HERE, drawing, source)
+
+
+DATUMS = datums()
+
+
 if __name__ == "__main__":
-    S.cli(build, "Swagelok SS-400-9 union elbow, 1/4 in. (reconstruction from MS-01-140)", datums)
+    S.cli(drawing, "Swagelok SS-400-9 union elbow, 1/4 in. (reconstruction from MS-01-140)", datums)

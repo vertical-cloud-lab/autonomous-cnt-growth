@@ -37,7 +37,7 @@ def ports():
             "c": S.port_datum(STOP, (0, 0, 1))}
 
 
-def build() -> cq.Workplane:
+def drawing() -> cq.Workplane:
     ps = [S.tube_port(STOP, ax) for ax in ((-1, 0, 0), (1, 0, 0), (0, 0, 1))]
     return cq.Workplane().add(S.assemble(_body(), ps))
 
@@ -46,5 +46,13 @@ def datums() -> dict:
     return {"ports": ports(), "center": (0.0, 0.0, 0.0)}
 
 
+def build(source: str = "auto"):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
+    return S.lib_build(HERE, drawing, source)
+
+
+DATUMS = datums()
+
+
 if __name__ == "__main__":
-    S.cli(build, "Swagelok SS-400-3 union tee, 1/4 in. (reconstruction from MS-01-140)", datums)
+    S.cli(drawing, "Swagelok SS-400-3 union tee, 1/4 in. (reconstruction from MS-01-140)", datums)

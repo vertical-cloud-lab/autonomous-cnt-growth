@@ -22,7 +22,7 @@ B = 5 / 8 * S.IN
 STOP = A / 2 - S.INSERT_D        # 14.61
 
 
-def build() -> cq.Workplane:
+def drawing() -> cq.Workplane:
     z0, z1 = -STOP - S.HEX_TOP, STOP + S.HEX_TOP
     body = S.fuse([S.zcyl(B, z0, (z1 - z0) * 0.68), S.hex_prism(B, z0 + (z1 - z0) * 0.68 - 0.1, (z1 - z0) * 0.32 + 0.1)])
     # body-half joint groove (two threaded halves): cosmetic
@@ -35,5 +35,13 @@ def datums() -> dict:
             "flow": (0.0, 0.0, 1.0)}
 
 
+def build(source: str = "auto"):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
+    return S.lib_build(HERE, drawing, source)
+
+
+DATUMS = datums()
+
+
 if __name__ == "__main__":
-    S.cli(build, "Swagelok SS-4C-1/3 check valve, 1/4 in. (reconstruction from MS-01-176)", datums)
+    S.cli(drawing, "Swagelok SS-4C-1/3 check valve, 1/4 in. (reconstruction from MS-01-176)", datums)

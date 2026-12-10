@@ -103,7 +103,26 @@
   "G80g",
   "G80h",
   "G80i",
-  "G81a"
+  "G81a",
+  "G59",
+  "G77",
+  "G79",
+  "G86",
+  "G87",
+  "G88",
+  "G89",
+  "G90",
+  "G91",
+  "G92",
+  "G93",
+  "G94",
+  "G95",
+  "G96",
+  "G97",
+  "G98",
+  "G99",
+  "G58",
+  "G93b"
  ],
  "before": {
   "tools": [
@@ -111,13 +130,16 @@
    "7/16 in. wrench (1/4-28 bolts)",
    "13 mm wrench (M8 claw clamps)",
    "9/16 in. and 1/2 in. wrenches (1/4 in. compression fittings)",
-   "tube cutter, deburring tool, tube bender",
-   "gap gauge for compression fittings",
-   "torque-limited hex drivers for T-slot fasteners"
+   "tube cutter, deburring tool, 1/4 in. hand tube bender (Swagelok MS-HTB-4, G74)",
+   "gap inspection gauge for 1/4 in. Swagelok fittings (MS-IG-468, G75)",
+   "torque-limited hex drivers for T-slot fasteners",
+   "4 mm and 9/64 in. hex keys (M5 and 8-32 socket heads on the gas panel and deck)",
+   "9/16 in. stubby combination wrench (three nuts in the Ar column, where the furnace limits a standard wrench's swing)"
   ],
   "consumables": [
    "nitrile gloves, lint-free wipes, isopropanol",
-   "anti-seize for CF bolts (stainless on stainless)"
+   "anti-seize for CF bolts (stainless on stainless)",
+   "PTFE tape for the 1/8 NPT MFC connectors (two wraps, none on the first thread)"
   ],
   "safety": [
    "No gas connected until step 18; cylinders stay closed at the cabinet.",
@@ -434,43 +456,58 @@
   },
   "B28": {
    "bom_id": "G32",
-   "label": "Shutoff valve, NC, 24 V DC, H2 and C2H4 rated",
+   "label": "Shutoff valve, NC, Swagelok 6LVV-DPS4-C (V3, V6)",
    "cad_parts": [
     "gas_valves"
    ]
   },
   "G14": {
    "bom_id": "G33",
-   "label": "Tube, 1/4 in. 316, 6 ft",
+   "label": "Tube, 1/4 x 0.035 in. 316 SS, 6 ft (McMaster 89785K824)",
    "cad_parts": [
     "gas_lines"
    ]
   },
   "G15": {
    "bom_id": "G52",
-   "label": "Tee, 1/4 in. tube, 316"
+   "label": "Union tee, Swagelok SS-400-3 (header, Ar purge tap)",
+   "cad_parts": [
+    "gas_tees"
+   ]
   },
   "G16": {
    "bom_id": "G53",
-   "label": "Adapter, 1/8 NPT male to 1/4 in. tube, 316"
+   "label": "Male connector, 1/4 in. tube x 1/8 NPT, Swagelok SS-400-1-2",
+   "cad_parts": [
+    "gas_mfc_connectors"
+   ]
   },
   "G17": {
    "bom_id": "G54",
-   "label": "Union or elbow, 1/4 in. tube, 316"
+   "label": "Bulkhead union, Swagelok SS-400-61 (vent outlet)",
+   "cad_parts": [
+    "gas_bulkhead"
+   ]
   },
   "G18": {
    "bom_id": "G55",
-   "label": "Check valve, 1/4 in. tube, 316"
+   "label": "Check valve, 1/3 psig, Swagelok SS-4C-1/3",
+   "cad_parts": [
+    "gas_check_valves"
+   ]
   },
   "G19": {
    "bom_id": "G56",
-   "label": "Inline filter, 1/4 in. tube, 316"
+   "label": "Inline filter, 7 um, Swagelok SS-4FW-7",
+   "cad_parts": [
+    "gas_filters"
+   ]
   },
   "B29": {
    "bom_id": "G34",
-   "label": "Run/vent valve, 3-way, 1/4 in., actuated",
+   "label": "Purge valve, NO, Swagelok 6LVV-DPS4-O (V7)",
    "cad_parts": [
-    "run_vent_valve"
+    "gas_valves_no"
    ]
   },
   "B30": {
@@ -727,6 +764,181 @@
   "H81": {
    "bom_id": "G80i",
    "label": "Oversized washer M6, 18 mm OD, 18-8, pack of 50 (91116A150)"
+  },
+  "A40": {
+   "bom_id": "G95",
+   "label": "Gas panel extension, 6061 (interim, merge into A4)",
+   "cad_parts": [
+    "gas_panel_ext"
+   ]
+  },
+  "A41": {
+   "bom_id": "G93",
+   "label": "Valve spacer, 6061 (V1 to V3, V6, V7)",
+   "cad_parts": [
+    "gas_spacers"
+   ]
+  },
+  "A42": {
+   "bom_id": "G94",
+   "label": "Metering-valve bracket, 5052 channel",
+   "cad_parts": [
+    "gas_brackets"
+   ]
+  },
+  "A43": {
+   "bom_id": "G94",
+   "label": "Vent bulkhead angle and V9 bracket, 6061",
+   "cad_parts": [
+    "gas_brackets_deck"
+   ]
+  },
+  "A44": {
+   "bom_id": "G77",
+   "label": "MFC spacer, 6061 (5)",
+   "cad_parts": [
+    "gas_spacers_mfc"
+   ]
+  },
+  "A45": {
+   "bom_id": "G93",
+   "label": "Valve spacer, 6061 (HV1 to HV5)",
+   "cad_parts": [
+    "gas_spacers_hv"
+   ]
+  },
+  "A46": {
+   "bom_id": "G93b",
+   "label": "V8 base plate, 6061 (on the deck)",
+   "cad_parts": [
+    "gas_spacers_deck"
+   ]
+  },
+  "B90": {
+   "bom_id": "G32",
+   "label": "Run valve, NC, Swagelok 6LVV-DPS4-C (V8)",
+   "cad_parts": [
+    "gas_valves_deck"
+   ]
+  },
+  "B91": {
+   "bom_id": "G34",
+   "label": "Vent valve, NO, Swagelok 6LVV-DPS4-O (V9)",
+   "cad_parts": [
+    "gas_valves_no_deck"
+   ]
+  },
+  "B92": {
+   "bom_id": "G86",
+   "label": "Shutoff valve, NC, position switch, Swagelok 6LVV-DPS4-CM-2 (V1 H2, V2 C2H4)",
+   "cad_parts": [
+    "gas_valves_sw"
+   ]
+  },
+  "B93": {
+   "bom_id": "G87",
+   "label": "Manual valve, lockable, Swagelok 6LVV-DPLS4 (HV1 to HV5)",
+   "cad_parts": [
+    "gas_manual_valves"
+   ]
+  },
+  "B94": {
+   "bom_id": "G89",
+   "label": "Purge metering valve, Swagelok SS-SS4 (NV6)",
+   "cad_parts": [
+    "gas_metering_valve"
+   ]
+  },
+  "G40": {
+   "bom_id": "G52",
+   "label": "Union tee, Swagelok SS-400-3 (run/vent split, purge join)",
+   "cad_parts": [
+    "gas_tees_deck"
+   ]
+  },
+  "G41": {
+   "bom_id": "G88",
+   "label": "Union cross, Swagelok SS-400-4 (header)",
+   "cad_parts": [
+    "gas_cross"
+   ]
+  },
+  "G42": {
+   "bom_id": "G90",
+   "label": "KF25 to 1/4 in. tube adapter, Agilent KASW025025",
+   "cad_parts": [
+    "gas_kf_adapter"
+   ]
+  },
+  "G43": {
+   "bom_id": "G91",
+   "label": "KF25 centering ring, Lesker QF25-100-SRV",
+   "cad_parts": [
+    "gas_kf_ring"
+   ]
+  },
+  "G44": {
+   "bom_id": "G92",
+   "label": "KF25 clamp, Lesker QF25-100-C",
+   "cad_parts": [
+    "gas_kf_clamp"
+   ]
+  },
+  "H90": {
+   "bom_id": "G96",
+   "label": "Screw, M5 x 20 mm socket head, 18-8 SS (panel valves, from behind)",
+   "cad_parts": [
+    "screws_m5x20"
+   ]
+  },
+  "H91": {
+   "bom_id": "G98",
+   "label": "Screw, 8-32 x 7/8 in. socket head, 18-8 SS (MFCs, from behind)",
+   "cad_parts": [
+    "screws_832"
+   ]
+  },
+  "H92": {
+   "bom_id": "G97",
+   "label": "Screw, M5 x 18 mm socket head, 18-8 SS (V9, from the front)",
+   "cad_parts": [
+    "screws_m5x18"
+   ]
+  },
+  "H93": {
+   "bom_id": "G58",
+   "label": "Screw, M5 x 16 mm socket head, 18-8 SS (metering-valve channel, with H95 nuts)",
+   "cad_parts": [
+    "screws_m5x16"
+   ]
+  },
+  "H94": {
+   "bom_id": "G99",
+   "label": "Screw, M5 x 12 mm socket head, 18-8 SS (vent angle and V9 bracket, tapped deck)",
+   "cad_parts": [
+    "screws_m5x12_deck"
+   ]
+  },
+  "H95": {
+   "bom_id": "G79",
+   "label": "Locknut, M5 nylon insert, 18-8 SS",
+   "cad_parts": [
+    "nuts_m5"
+   ]
+  },
+  "H96": {
+   "bom_id": "G59",
+   "label": "Screw, M5 x 8 mm socket head, 18-8 SS (V8 to its base plate, from below, at the bench)",
+   "cad_parts": [
+    "screws_m5x8"
+   ]
+  },
+  "H97": {
+   "bom_id": "G58",
+   "label": "Screw, M5 x 16 mm socket head, 18-8 SS (V8 base plate to the deck, from above)",
+   "cad_parts": [
+    "screws_m5x16_deck"
+   ]
   }
  },
  "allowed_contact": [
@@ -1944,9 +2156,63 @@
   },
   {
    "n": 16,
-   "title": "Mount the MFCs and shutoff valves",
-   "action": "Lower each MFC onto its bracket on the gas panel in the order C2H4, H2, Ar, He, O2 mix (left to right), then the shutoff valve above each.",
+   "title": "Build the gas panel",
+   "action": "Bolt the interim extension to the top of the panel and screw the spacers on from behind. Working up each column, set the diaphragm valves and then the MFCs on their spacers (flow arrows down) and screw them from behind: the normally closed valves V1, V2, V3 and the purge valves V7 and V6 first, then the MFCs (C2H4, H2, O2 mix, He, Ar from left to right), then the lockable manual valves at the top. Fit NV6 through the metering-valve channel's front flange (panel nut) on the bench, then screw the channel to the panel above V6.",
    "parts": [
+    {
+     "callout": "A40",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "A41",
+     "qty": 5,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B29",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B28",
+     "qty": 2,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B92",
+     "qty": 2,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "A44",
+     "qty": 5,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
     {
      "callout": "B23",
      "qty": 1,
@@ -1993,67 +2259,238 @@
      ]
     },
     {
-     "callout": "B28",
+     "callout": "H91",
+     "qty": 10,
+     "insert": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "callout": "A45",
      "qty": 5,
      "insert": [
       0,
       0,
       -1
      ]
-    }
-   ],
-   "render": "img/step16.png",
-   "checks": [
-    "Each MFC's flow arrow points down toward the manifold",
-    "Label each line with its gas at both ends"
-   ]
-  },
-  {
-   "n": 17,
-   "title": "Run the gas lines",
-   "action": "Cut, deburr and bend the 1/4 in. tubing; fit filters ahead of each MFC and check valves after; join the five lines at the manifold to the run/vent valve and up to the inlet tee.",
-   "parts": [
-    {
-     "callout": "G14",
-     "qty": 4
     },
     {
-     "callout": "G15",
-     "qty": 6
+     "callout": "B93",
+     "qty": 5,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
     },
     {
-     "callout": "G16",
-     "qty": 10
-    },
-    {
-     "callout": "G17",
-     "qty": 10
-    },
-    {
-     "callout": "G18",
-     "qty": 5
-    },
-    {
-     "callout": "G19",
-     "qty": 5
-    },
-    {
-     "callout": "B29",
+     "callout": "A42",
      "qty": 1,
      "insert": [
       0,
       0,
       -1
      ]
+    },
+    {
+     "callout": "H95",
+     "qty": 2,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H93",
+     "qty": 2,
+     "insert": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "callout": "B94",
+     "qty": 1
+    },
+    {
+     "callout": "H90",
+     "qty": 40,
+     "insert": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "render": "img/step16.png",
+   "checks": [
+    "Each MFC's and valve's flow arrow points down (toward the header)",
+    "Lockable valves HV1 to HV5 closed and locked before any line is pressurized",
+    "Label each column with its gas at the top and the bottom"
+   ],
+   "notes": [
+    "M5 screws to 2.5 N m into the valve bodies' tapped holes (6.4 mm thread depth); 8-32 into the MFC base.",
+    "Panel parts are lowered into place up each column in this order, so nothing already fitted is in the way."
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Fit the inline parts and the run/vent block, then run the tubing",
+   "action": "Set the vent angle and the V9 bracket on the deck and fit the bulkhead union through the angle. At the bench, screw V8 to its base plate from below (four M5 x 8 in the counterbores); set the plate on the deck and screw it down from above (two M5 x 16 into tapped holes). Set V9 behind its bracket, actuator toward the panel, sliding it in from the right just above the deck's screw heads (its actuator hangs 1 mm off the deck), and screw it from the front; then screw the angle and the bracket to the deck (the bracket's foot screws sit under V9's screw heads, so they go in last). Wrap the MFC connectors' threads with PTFE tape and screw them into the MFC ports. Seat the centering ring on the KF25 adapter's flange, raise the adapter from below onto the inlet tee's branch and close the clamp. Then cut the tubing to the cut list, deburr, bend with the MS-HTB-4 at the marks, and make up each fitting: filters above the MFCs, check valves below the shutoff valves, header tees and cross, the run/vent tees, and the feed into the adapter last.",
+   "parts": [
+    {
+     "callout": "A43",
+     "qty": 2,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "G17",
+     "qty": 1
+    },
+    {
+     "callout": "A46",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B90",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H96",
+     "qty": 4
+    },
+    {
+     "callout": "H97",
+     "qty": 2,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B91",
+     "qty": 1,
+     "insert": [
+      -1,
+      0,
+      -0.03
+     ]
+    },
+    {
+     "callout": "H92",
+     "qty": 4,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "H94",
+     "qty": 4,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "G16",
+     "qty": 10
+    },
+    {
+     "callout": "G19",
+     "qty": 5
+    },
+    {
+     "callout": "G18",
+     "qty": 6
+    },
+    {
+     "callout": "G15",
+     "qty": 3
+    },
+    {
+     "callout": "G41",
+     "qty": 1
+    },
+    {
+     "callout": "G40",
+     "qty": 2
+    },
+    {
+     "callout": "G42",
+     "qty": 1
+    },
+    {
+     "callout": "G43",
+     "qty": 1
+    },
+    {
+     "callout": "G44",
+     "qty": 1
+    },
+    {
+     "callout": "G14",
+     "qty": 12
     }
    ],
    "render": "img/step17.png",
    "checks": [
-    "Which gas goes to which MFC: trace each line from cylinder to MFC before opening any valve"
+    "Which gas goes to which MFC: trace each line from cylinder to MFC before opening any valve",
+    "Gap-gauge every Swagelok nut (MS-IG-468): the gauge must not enter the gap",
+    "Every tube end is bottomed in its fitting before the nut is tightened (mark the tube 15.2 mm from the end)",
+    "Wrench room: every tube nut has a clear 60 deg swing for a 9/16 in. combination wrench, except three in the Ar column (TP's lower nut and the Ar MFC's inlet and outlet nuts), where the furnace's back corner 140 mm in front of them leaves room only for a stubby 9/16 in. wrench (groups/gas.py --wrench)"
    ],
    "notes": [
-    "Compression fittings: follow the maker's instructions (Swagelok gives 1-1/4 turns past finger-tight for 1/4 in. tube); gap-gauge every fitting.",
-    "The tubing is routed in place, so the replay does not sweep it."
+    "Swagelok 1/4 in. tube fittings: 1-1/4 turns past finger-tight, holding the body with a second wrench (9/16 in. nuts, 1/2 in. or 9/16 in. body hexes).",
+    "Cut list and bend marks: design/growth/cad/out/gas_cut_list.csv; every straight is at least 20.6 mm from a bend to a fitting (Swagelok MS-01-107).",
+    "The KF25 clamp is hinged and closes around the two flanges, so the replay does not sweep it.",
+    "The KF25 adapter and its centering ring go up onto the inlet tee's branch from below, a path the straight 400 mm sweep cannot follow (the deck is 206 mm below the flange); the tools_at check clears a 41 mm cylinder 190 mm down from the flange instead, before the clamp and the tubing.",
+    "V8's four M5 x 8 go into it through its base plate at the bench, before the plate goes on the deck, so the replay does not sweep them.",
+    "The tubing and the inline fittings are made up in place, so the replay does not sweep them."
+   ],
+   "tools_at": [
+    {
+     "tool": "KF25 adapter with its centering ring, raised from below onto the inlet tee's branch",
+     "at": [
+      -777.0,
+      0.0,
+      -54.04
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 41.0,
+     "length": 190.0,
+     "ignore": [
+      "gas_kf_adapter",
+      "gas_kf_ring",
+      "gas_kf_clamp",
+      "gas_lines"
+     ]
+    }
    ]
   },
   {

@@ -31,7 +31,7 @@ STOP = B / 2 - S.INSERT_D        # 10.66
 PANEL_MAX = 3.2                  # agent estimate (thread length above the hex); not in the catalog table
 
 
-def build(panel_t: float = 3.2) -> cq.Workplane:
+def drawing(panel_t: float = 3.2) -> cq.Workplane:
     body = S.box(-8.0, 8.0, -6.35, 6.35, -7.0, 9.5)
     stubs = S.box(-STOP - S.HEX_TOP, STOP + S.HEX_TOP, -5.5, 5.5, -5.5, 5.5)
     hexb = S.hex_prism(9 / 16 * S.IN, 9.5, N - 9.5)
@@ -51,5 +51,13 @@ def datums(panel_t: float = 3.2) -> dict:
             "handle_top": A}
 
 
+def build(source: str = "auto"):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
+    return S.lib_build(HERE, drawing, source)
+
+
+DATUMS = datums()
+
+
 if __name__ == "__main__":
-    S.cli(build, "Swagelok SS-SS4 metering valve, 1/4 in. (reconstruction from MS-01-142)", datums)
+    S.cli(drawing, "Swagelok SS-SS4 metering valve, 1/4 in. (reconstruction from MS-01-142)", datums)

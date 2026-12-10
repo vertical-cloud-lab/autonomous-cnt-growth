@@ -1,6 +1,6 @@
 # Growth module CAD report
 
-Built by `design/growth/cad/model.py` at commit `b81ba46` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
+Built by `design/growth/cad/model.py` at commit `3bf49b5` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
 
 | Part | Material | Volume (cm3) | Mass (g) | BOM line | Assembly step |
 |---|---|---|---|---|---|
@@ -48,22 +48,14 @@ Built by `design/growth/cad/model.py` at commit `b81ba46` (the commit before the
 | hw_exhaust_kf | stainless 304 | 146.3 | 1171 | G49; G114 | 15 |
 | hw_vent_kf | stainless 304 | 127.5 | 1020 | G49; G114; G115; G116 | 15 |
 | hw_drop_kf | stainless 304 | 149.8 | 1198 | G49; G114; G115; G116; G117; G118 | 15 |
-| mfc_c2h4 | envelope | 251.3 | not modeled | G24 | 13 |
-| mfc_h2 | envelope | 251.3 | not modeled | G25 | 13 |
-| mfc_ar | envelope | 251.3 | not modeled | G26 | 13 |
-| mfc_he | envelope | 251.3 | not modeled | G27 | 13 |
-| mfc_o2mix | envelope | 251.3 | not modeled | G28 | 13 |
-| gas_valves | stainless 304 | 337.5 | 2700 | G32 | 13 |
-| gas_lines | stainless 304 | 36.8 | 294 | G33 | 14 |
-| run_vent_valve | stainless 304 | 64.0 | 512 | G34 | 14 |
 | frame | aluminum 6061 | 3033.1 | 8189 | G70 | 0 |
 | frame_top | aluminum 6061 | 1955.3 | 5279 | G70 | 3 |
 | shelf | aluminum 6061 | 5560.1 | 15012 | G72 | 1 |
 | shelf_screws | stainless 18-8 | 10.9 | not modeled | G70e | 1 |
-| deck | aluminum 6061 | 10920.1 | 29484 | G71 | 3 |
+| deck | aluminum 6061 | 10919.1 | 29481 | G71 | 3 |
 | deck_screws | stainless 18-8 | 21.7 | not modeled | G70f | 3 |
 | gas_panel_posts | aluminum 6061 | 320.1 | 864 | G70 | 4 |
-| gas_panel | aluminum 6061 | 2352.6 | 6352 | G73 | 4 |
+| gas_panel | aluminum 6061 | 2350.3 | 6346 | G73 | 4 |
 | gas_panel_screws | stainless 18-8 | 4.5 | not modeled | G70e | 4 |
 | cell_stand | aluminum 6061 | 2169.0 | 5856 | G60 | 5 |
 | cell_stand_screws | stainless 18-8 | 6.9 | not modeled | G60a | 5 |
@@ -77,16 +69,54 @@ Built by `design/growth/cad/model.py` at commit `b81ba46` (the commit before the
 | controls_din | steel | 26.9 | not modeled | G80b | 3 |
 | contactors | envelope | 1447.8 | not modeled | G85 | 3 |
 | breakers | envelope | 404.3 | not modeled | G80c | 3 |
-| psu_24v | envelope | 443.1 | not modeled | G82 | 3 |
+| psu_24v | envelope | 422.0 | not modeled | G82 | 3 |
 | terminal_blocks | envelope | 215.4 | not modeled | G80e | 3 |
 | limit_controllers | envelope | 307.8 | not modeled | G83 | 3 |
 | heater_supply | envelope | 2031.7 | not modeled | G84 | 3 |
 | daq | envelope | 371.1 | not modeled | G81 | 3 |
 | daq_screws | stainless 18-8 | 0.5 | not modeled | G81a | 3 |
+| gas_manual_valves | 316 SS, blue handle | 417.1 | not modeled | G87 | 16 |
+| gas_filters | 316L SS | 76.6 | not modeled | G56 | 17 |
+| mfc_c2h4 | aluminum body, 316 wetted | 196.3 | not modeled | G24 | 16 |
+| gas_mfc_connectors | 316 SS | 33.9 | not modeled | G53 | 17 |
+| gas_valves_sw | 316L SS, actuator with switch | 161.0 | not modeled | G86 | 16 |
+| gas_check_valves | 316 SS | 56.7 | not modeled | G55 | 17 |
+| mfc_h2 | aluminum body, 316 wetted | 196.3 | not modeled | G25 | 16 |
+| mfc_o2mix | aluminum body, 316 wetted | 196.3 | not modeled | G28 | 16 |
+| gas_valves | 316L SS, aluminum actuator | 154.9 | not modeled | G32 | 16 |
+| mfc_he | aluminum body, 316 wetted | 196.3 | not modeled | G27 | 16 |
+| gas_tees | 316 SS | 29.1 | not modeled | G52 | 17 |
+| mfc_ar | aluminum body, 316 wetted | 196.3 | not modeled | G26 | 16 |
+| gas_cross | 316 SS | 12.4 | not modeled | G88 | 17 |
+| gas_metering_valve | 316 SS | 12.6 | not modeled | G89 | 16 |
+| gas_valves_no | 316L SS, NO actuator (green ring) | 77.4 | not modeled | G34 | 16 |
+| gas_tees_deck | 316 SS | 19.4 | not modeled | G52 | 17 |
+| gas_valves_deck | 316L SS, aluminum actuator | 77.5 | not modeled | G32 | 17 |
+| gas_valves_no_deck | 316L SS, NO actuator (green ring) | 77.4 | not modeled | G34 | 17 |
+| gas_bulkhead | 316 SS | 7.0 | not modeled | G54 | 17 |
+| gas_kf_adapter | 304L SS | 12.0 | not modeled | G90 | 17 |
+| gas_kf_ring | SS ring, FKM O-ring | 2.3 | not modeled | G91 | 17 |
+| gas_kf_clamp | aluminum | 24.9 | not modeled | G92 | 17 |
+| gas_lines | 316 SS tube 1/4 x 0.035 in. | 43.6 | not modeled | G33 | 17 |
+| gas_spacers | aluminum 6061 | 27.8 | 75 | G93 | 16 |
+| gas_brackets | aluminum 5052 / 6061 | 10.4 | not modeled | G94 | 16 |
+| gas_panel_ext | aluminum 6061 | 267.5 | 722 | G95 | 16 |
+| screws_m5x20 | 18-8 SS | 20.6 | not modeled | G96 | 16 |
+| screws_m5x18 | 18-8 SS | 2.0 | not modeled | G97 | 17 |
+| screws_832 | 18-8 SS | 3.3 | not modeled | G98 | 16 |
+| screws_m5x16 | 18-8 SS | 1.1 | not modeled | G58 | 16 |
+| nuts_m5 | 18-8 SS | 0.3 | not modeled | G79 | 16 |
+| gas_brackets_deck | aluminum 6061 | 45.8 | 124 | G94 | 17 |
+| screws_m5x12_deck | 18-8 SS | 1.8 | not modeled | G99 | 17 |
+| gas_spacers_mfc | aluminum 6061 | 88.2 | 238 | G77 | 16 |
+| gas_spacers_hv | aluminum 6061 | 27.8 | 75 | G93 | 16 |
+| gas_spacers_deck | aluminum 6061 | 13.4 | 36 | G93b | 17 |
+| screws_m5x8 | 18-8 SS | 1.6 | not modeled | G59 | 17 |
+| screws_m5x16_deck | 18-8 SS | 1.0 | not modeled | G58 | 17 |
 
 | Check | Result | Detail |
 |---|---|---|
-| interference, run configuration (all pairs) | pass | 3321 pairs; no overlap |
+| interference, run configuration (all pairs) | pass | 6216 pairs; no overlap |
 | robot load path: no collision (41 positions, gate open) | pass | clear |
 | robot load path: minimum clearance in transit | pass | 3.6 mm (fork_envelope to heater at t=0.80); limit 3.0 mm |
 | gate valve: open gate clears the bore | pass | gate/carrier overlap 0.000 mm3 |

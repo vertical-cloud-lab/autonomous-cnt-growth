@@ -1,0 +1,84 @@
+# Written by cad/library/swagelok/_write_yaml.py from build.py and design/growth/bom.csv; edit those, not this file.
+part_number: KASW025025
+vendor: Agilent
+vendor_slug: agilent
+manufacturer: Agilent
+description: 'KF25 to 1/4 in. Swagelok adapter (feed into the inlet tee): KF25 (NW25) flange to 1/4 in. Swagelok
+  tube fitting, 304L'
+link: https://www.agilent.com/store/en_US/Prod-KASW025025/KASW025025
+price_usd:
+  low: 88.03
+  high: 88.03
+  basis: search-snippet
+  date: '2026-12-10'
+used_in:
+- design/growth/bom.csv G90
+units: mm
+frame: KF sealing face at z = 0 facing +Z, adapter body below, 1/4 in. tube port pointing -Z.
+vendor_cad:
+  terms: 'No vendor CAD or drawing reachable: agilent.com returned HTTP 403 to the runner (store page and the Swagelok-adapter
+    family page). Envelope reconstruction.'
+  files: []
+drawing:
+  url: https://www.agilent.com/store/productDetail.jsp?catalogId=KASW025025
+  note: Agilent store page (HTTP 403 to the runner on 2026-12-10)
+reconstruction:
+- feature: 'KF25 flange: OD 1.57 in., rim 0.12 in., 15 deg clamp taper, ring-lip counterbore 1.04 in. x 2.0'
+  value_mm: 39.88; 3.05; -; 26.4 x 2.0
+  source: shared ISO-KF profile cad/library/standards/vacuum_flanges.py (Lesker KF note Figure 6C), the same one
+    the QF25-100-SRV ring and QF25-100-C clamp use
+  confidence: high (OD, taper), medium (counterbore)
+- feature: 'Swagelok end: D 0.60 in., 9/16 in. nut'
+  value_mm: 15.24
+  source: MS-01-140
+  confidence: high
+- feature: KF face to the tube stop
+  value_mm: 34.0
+  source: agent estimate
+  confidence: low
+- feature: hub 19.05 dia to z = -20, then the 1/2 in. hex of the Swagelok end
+  value_mm: 19.05; 20
+  source: agent estimate
+  confidence: low
+datums:
+  ports:
+    tube:
+      stop:
+      - 0.0
+      - 0.0
+      - -34.0
+      axis:
+      - 0.0
+      - 0.0
+      - -1.0
+      kind: swagelok-1/4
+      nut_back:
+      - 0.0
+      - 0.0
+      - -49.24
+  kf_face:
+    point:
+    - 0.0
+    - 0.0
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+    size: KF25
+joints:
+- '1/4 in. Swagelok tube fitting: tube bottomed on the stop, D = 0.60 in. (15.24 mm) from the stop to the nut''s
+  back face (MS-01-140), nuts finger-tight as drawn, then 1-1/4 turns; gap-gauge with MS-IG-468.'
+fidelity:
+  compared_to: Agilent store page (HTTP 403 to the runner on 2026-12-10)
+  source_used: drawing
+  result:
+  - feature: KF25 flange OD
+    catalog_mm: 39.878
+    model_mm: 39.878
+    diff_pct: 0.0
+    measured: slice through the flange
+  visual: render compared with the catalog drawing at the same view in /tmp (drawings not committed)
+not_faithful: body length and hub are estimates; fetch Agilent's drawing through the lab Pi (blocked-site-search)
+  and redraw
+render: render.png (cad/library/swagelok/_write_yaml.py --render)

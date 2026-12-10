@@ -24,6 +24,8 @@ from __future__ import annotations
 
 import math
 
+import sys
+
 import cadquery as cq
 
 IN = 25.4
@@ -174,14 +176,32 @@ def render_png(shape, path, color="#b9c2ca", size=(900, 700), view=(1, -1.3, 0.8
         L = max(mesh.bounds[1] - mesh.bounds[0], mesh.bounds[3] - mesh.bounds[2], mesh.bounds[5] - mesh.bounds[4])
         v = [x / math.sqrt(sum(y * y for y in view)) for x in view]
         pl.camera_position = [tuple(c[i] + 2.0 * L * v[i] for i in range(3)), tuple(c), up]
+        pl.reset_camera()          # keep the view direction, fit the whole part in the frame
+        pl.camera.zoom(0.92)
         pl.enable_anti_aliasing("ssaa")
         img = pl.screenshot(return_img=True)
         pl.close()
     im = Image.fromarray(img)
     d = ImageDraw.Draw(im)
-    d.text((12, 10), label, fill=(20, 20, 20))
-    d.text((12, size[1] - 22), "render from a reconstruction (not a photo, not vendor CAD); mm", fill=(90, 90, 90))
+    try:
+        from PIL import ImageFont
+        f1, f2 = ImageFont.load_default(size=17), ImageFont.load_default(size=14)
+    except TypeError:          # Pillow < 10.1
+        f1 = f2 = None
+    d.text((12, 10), label, fill=(20, 20, 20), font=f1)
+    d.text((12, size[1] - 24), "render from a reconstruction (not a photo, not vendor CAD); mm", fill=(90, 90, 90), font=f2)
     im.save(path)
+
+
+def lib_build(here, drawing, source: str = "auto"):
+    """The parts library's convention (cad/library/libcad.py): build(source) -> (cadquery.Workplane, source
+    used). No vendor STEP is cached for these parts, so "auto" returns the reconstruction (`drawing`)."""
+    from pathlib import Path as _P
+    lib = str(_P(here).resolve().parents[1])
+    if lib not in sys.path:
+        sys.path.insert(0, lib)
+    import libcad
+    return libcad.choose(_P(here), drawing, source)
 
 
 def cli(build_fn, label: str, datums_fn=None, view=(1, -1.3, 0.8)) -> None:

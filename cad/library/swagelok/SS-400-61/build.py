@@ -28,7 +28,7 @@ SHANK_D = 11.1             # bulkhead thread through the panel (fits the 11.5 mm
 PANEL_FACE = -STOP - S.HEX_TOP + HEX_L   # body hex top face = panel contact face
 
 
-def build(panel_t: float = 6.35) -> cq.Workplane:
+def drawing(panel_t: float = 6.35) -> cq.Workplane:
     z0, z1 = -STOP - S.HEX_TOP, STOP + S.HEX_TOP
     body = S.fuse([S.hex_prism(F, z0, HEX_L), S.zcyl(SHANK_D, z0 + HEX_L - 0.1, z1 - z0 - HEX_L + 0.1)])
     nut = S.hex_prism(F, PANEL_FACE + panel_t, NUT_T).cut(S.zcyl(SHANK_D + 0.2, PANEL_FACE + panel_t - 1, NUT_T + 2))
@@ -42,5 +42,13 @@ def datums(panel_t: float = 6.35) -> dict:
             "panel_max": PANEL_MAX}
 
 
+def build(source: str = "auto"):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
+    return S.lib_build(HERE, drawing, source)
+
+
+DATUMS = datums()
+
+
 if __name__ == "__main__":
-    S.cli(build, "Swagelok SS-400-61 bulkhead union, 1/4 in. (reconstruction from MS-01-140)", datums)
+    S.cli(drawing, "Swagelok SS-400-61 bulkhead union, 1/4 in. (reconstruction from MS-01-140)", datums)
