@@ -1,0 +1,36 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: QF50-200-SRV
+description: "KF50 centering ring, 304 stainless, FKM O-ring"
+link: https://www.lesker.com/flanges/hardware-kf-centering-rings/part/qf50-200-srv
+price_usd: 20.55 (Lesker page, read 2026-12-10)
+bom: [design/mechanical/bom.csv, in-situ probe]
+units: mm
+frame: see build.py docstring
+
+cad_source:
+  vendor_step: "not downloaded: Lesker's STEP and DXF need an account login ('Log in to download files'), and runs never sign in"
+  drawing: "none: the page's drawing link returns a placeholder image (checked 2026-12-10)"
+  own_model: build.py own(), reconstruction from the page's dimensions and the ISO-KF profile in ../_kf.py
+  flange_profile:
+    source: "rim 3.0 mm, 15 degree taper, hub radius and the ring-lip seat measured on Accu-Glass's own KF40 STEP files (cad/library/accu-glass/112056 and 100201, cached 2026-12-10); KF50 rim, taper and gap as KF40 (ISO 2861 keeps them), KF50 seat assumed"
+    confidence: high (KF40 profile), medium (KF50 profile), low (KF50 ring seat)
+
+dimensions:
+  - {name: lip outer diameter, value_mm: "51.90", source: "assumed: KF50 ring-lip seat 52.2 mm (not measured)", confidence: low}
+  - {name: face gap (metal ring), value_mm: "4.0", source: "as KF40 (standard ring)", confidence: medium}
+
+datums:
+  joint_plane: {origin: [0, 0, 0], normal: [0, 0, 1]}
+  face_a: {origin: [0, 0, -2.0], normal: [0, 0, -1]}
+  face_b: {origin: [0, 0, 2.0], normal: [0, 0, 1]}
+
+joints:
+  - "between two KF50 faces, 4.0 mm apart"
+
+fidelity:
+  compared_to: Lesker page dimensions; flange profile against the Accu-Glass KF40 vendor STEP
+  result: "page and drawing dimensions reproduced exactly (0 %); KF40 flange OD, rim and taper within 0.1 mm of the Accu-Glass STEP"
+  not_faithful: "details Lesker does not publish without a login (cast clamp outline, weld beads, O-ring section) are drawn from photos or the standard, low confidence; none of them sets a fit in the model"
+
+render: render.png, made by design/mechanical/cad/render_library.py

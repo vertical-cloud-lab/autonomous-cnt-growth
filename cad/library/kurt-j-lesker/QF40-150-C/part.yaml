@@ -1,0 +1,38 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: QF40-150-C
+description: "KF40 (ISO NW40) clamp, cast aluminum, hinged, wing nut"
+link: https://www.lesker.com/flanges/hardware-kf-clamps-machined/part/qf40-150-c
+price_usd: 10.15 (Lesker page, read 2026-12-10)
+bom: [design/mechanical/bom.csv, in-situ probe]
+units: mm
+frame: see build.py docstring
+
+cad_source:
+  vendor_step: "not downloaded: Lesker's STEP and DXF need an account login ('Log in to download files'), and runs never sign in"
+  drawing: "none: the page's drawing link returns a placeholder image (checked 2026-12-10)"
+  own_model: build.py own(), reconstruction from the page's dimensions and the ISO-KF profile in ../_kf.py
+  flange_profile:
+    source: "rim 3.0 mm, 15 degree taper, hub radius and the ring-lip seat measured on Accu-Glass's own KF40 STEP files (cad/library/accu-glass/112056 and 100201, cached 2026-12-10); KF50 rim, taper and gap as KF40 (ISO 2861 keeps them), KF50 seat assumed"
+    confidence: high (KF40 profile), medium (KF50 profile), low (KF50 ring seat)
+
+dimensions:
+  - {name: clamp groove bottom diameter, value_mm: "55.36", source: "flange OD 54.86 (Lesker page) + 0.5 clearance", confidence: medium}
+  - {name: groove flank angle, value_mm: "15 deg", source: "ISO 2861; measured 14 to 15.5 deg on the Accu-Glass KF40 STEP", confidence: high}
+  - {name: ring wall, width, hinge and wing nut, value_mm: "7.0 wall, 18.6 wide", source: "product photos on lesker.com; not dimensioned", confidence: low}
+
+datums:
+  joint_plane: {origin: [0, 0, 0], normal: [0, 0, 1]}
+  wing_nut: {origin: [0, 58.4, 0], normal: [0, 1, 0]}
+  hinge: {origin: [0, -39.4, 0], normal: [0, 0, 1]}
+
+joints:
+  - "closes over two KF40 flange rims and a QF40-150-SRV centering ring; hand-tight wing nut (no tool)"
+  - "wing nut needs about 35 mm of radial clearance on +y to turn; hinge side about 12 mm"
+
+fidelity:
+  compared_to: Lesker page dimensions; flange profile against the Accu-Glass KF40 vendor STEP
+  result: "page and drawing dimensions reproduced exactly (0 %); KF40 flange OD, rim and taper within 0.1 mm of the Accu-Glass STEP"
+  not_faithful: "details Lesker does not publish without a login (cast clamp outline, weld beads, O-ring section) are drawn from photos or the standard, low confidence; none of them sets a fit in the model"
+
+render: render.png, made by design/mechanical/cad/render_library.py

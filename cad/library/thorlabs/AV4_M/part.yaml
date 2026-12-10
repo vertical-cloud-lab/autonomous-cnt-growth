@@ -1,0 +1,58 @@
+vendor: Thorlabs
+vendor_slug: thorlabs
+part_number: AV4/M
+description: "Sorbothane bumper (vibration-damping foot), dia 27.0 x 25.4 mm, M6 threaded insert 10.0 mm deep; sold as a set of 4, one foot modeled"
+link: https://www.thorlabs.com/thorproduct.cfm?partnumber=AV4/M
+bom: [design/mechanical/bom.csv M17 (vibration-isolation feet, 1 set of 4)]
+price_usd: "28.60 per set of 4 (design/mechanical/bom.csv, product page read 2026-12-09, Available Today, lead 1-3 days)"
+units: mm
+frame: "z up, origin at the center of the bottom (floor-side) face; the M6 insert opens on the top face"
+
+cad_source:
+  vendor_step:
+    url: https://media.thorlabs.com/globalassets/items/a/av/av4/av4_m/etn017397-e0w.step
+    file: cad/vendor-cache/thorlabs/AV4_M/etn017397-e0w.step
+    sha256: 44b058413998df27d981038c633b10cac8b5583beaaabe5e23544ee0d46ce407
+    fetched: 2026-12-10
+    terms: "Thorlabs grants no redistribution; cache only (gitignored), never committed"
+    contents: "2 solids: the bumper and the threaded insert"
+    transform: "x = x_m, y = -z_m, z = y_m + 16.4 (a 90 degree turn about x, then a move)"
+  drawing:
+    url: https://media.thorlabs.com/globalassets/items/a/av/av4/av4_m/etn017397-e0w.pdf
+    title: "SORBOTHANE BUMPER 27mm (SET OF 4), item AV4/M, rev A, 0.1 kg"
+    sha256: a122754787c2a93ece2b7fe22f5b3ee19858a17fd2a1fa63e6493af74fa3d0ae
+    fetched: 2026-12-10
+    terms: "FOR INFORMATION ONLY, NOT FOR MANUFACTURING PURPOSES, copyright Thorlabs; not committed, cited by URL"
+  own_model: "build.py own(), reconstruction from the drawing (2)"
+
+dimensions:
+  - {name: diameter, value_mm: 27.0, source: drawing, confidence: high}
+  - {name: height, value_mm: 25.4, source: drawing, confidence: high}
+  - {name: M6 thread depth, value_mm: 10.0, source: "drawing (section A-A)", confidence: high}
+  - {name: insert outside diameter, value_mm: 7.5, source: STEP, confidence: high}
+
+features:
+  - {feature: Sorbothane cylinder, source: drawing, confidence: high}
+  - {feature: "M6 thread in the top face, 10.0 deep (modeled as a dia 6.0 bore; insert merged)", source: "drawing and STEP", confidence: high}
+
+datums:
+  bottom_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  top_face: {origin: [0, 0, 25.4], normal: [0, 0, 1], thread: "M6 x 1.0 insert, 10.0 mm deep"}
+
+joints:
+  - "to the breadboard (M11): an M6 setscrew from the foot's insert into one of the breadboard's through taps from below; 4 feet per board"
+
+fidelity:
+  compared_to: "maker's STEP in this frame"
+  envelope_own_mm: [27.0, 27.0, 25.4]
+  envelope_vendor_mm: [27.0, 27.0, 25.4]
+  envelope_pct_diff: [0.00, 0.00, 0.00]
+  volume_own_mm3: 14260.2
+  volume_vendor_mm3: 14260.2
+  volume_ratio_own_over_vendor: 1.000
+  mating_features: "thread axis on the maker's insert axis (0.000 mm); top and bottom faces exact"
+  over_2_pct: none
+  own_build_s: 0.01
+  valid: true
+
+render: render.png, made by design/mechanical/cad/render_library.py

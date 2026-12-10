@@ -1,0 +1,46 @@
+"""Thorlabs AV4/M Sorbothane bumper (vibration-damping foot), dia 27.0 x 25.4 mm, M6 insert: our reconstruction and the vendor STEP.
+
+Sources: the maker's drawing etn017397-e0w.pdf (rev A, "SORBOTHANE BUMPER 27mm (SET OF 4)") for the
+diameter, height and the 10.0 mm M6 thread, and the maker's STEP etn017397-e0w.step (cached, not
+committed) for the insert (see part.yaml). One foot; the BOM line buys a set of 4.
+
+Frame: z up, origin at the center of the bottom (floor-side) face; the M6 insert opens on the top face,
+where a breadboard's M6 tap is fastened to it with an M6 setscrew or cap screw.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import cadquery as cq
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+STEP = ROOT / "cad" / "vendor-cache" / "thorlabs" / "AV4_M" / "etn017397-e0w.step"
+
+D, H = 27.0, 25.4              # drawing, high
+D_M6, DEPTH = 6.0, 10.0        # drawing: M6 thread, 10.0 mm (modeled at the 6.0 mm major diameter), high
+D_INSERT = 7.5                 # STEP: threaded insert outside diameter, high
+
+
+def own():
+    foot = cq.Workplane("XY").circle(D / 2).extrude(H)
+    return foot.cut(cq.Workplane("XY").workplane(offset=H).circle(D_M6 / 2).extrude(-DEPTH))
+
+
+def vendor():
+    if not STEP.exists():
+        return None
+    raw = cq.importers.importStep(str(STEP)).val()
+    # maker's frame: axis along y, bottom face at y = -16.4, insert at y = +9.0. Ours: x = x_m, y = -z_m,
+    # z = y_m + 16.4, a 90 degree turn about x.
+    return cq.Workplane("XY").newObject([raw.rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 90).translate(cq.Vector(0, 0, 16.4))])
+
+
+def build(prefer: str = "vendor", **kw):
+    return (vendor() if prefer == "vendor" else None) or own(**kw)
+
+
+DATUMS = {
+    "bottom_face": dict(origin=(0.0, 0.0, 0.0), normal=(0, 0, -1)),
+    "top_face": dict(origin=(0.0, 0.0, H), normal=(0, 0, 1), thread="M6 x 1.0 insert, 10.0 mm deep"),
+}

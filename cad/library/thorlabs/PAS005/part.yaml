@@ -1,0 +1,71 @@
+vendor: Thorlabs
+vendor_slug: thorlabs
+part_number: PAS005
+description: "Preloaded piezoelectric actuator, 20 um travel, 0-75 V, 1/2 in (12.7 mm) barrel, removable tip (PAA-series compatible), stainless steel"
+link: https://www.thorlabs.com/thorproduct.cfm?partnumber=PAS005
+bom: [design/mechanical/bom.csv M06 (preloaded piezo actuator for oscillatory loading)]
+price_usd: "587.24 (design/mechanical/bom.csv, product page read 2026-12-09, Available Today, lead 1-3 days)"
+units: mm
+frame: "z along the actuation axis, origin on the axis at the fixed (base) end face, tip toward +z; y toward the side tube (lead exit); x completes a right-handed frame. The 20 um stroke is not modeled"
+
+cad_source:
+  vendor_step:
+    url: https://media.thorlabs.com/globalassets/items/p/pa/pas/pas005/12763-e0w.step
+    file: cad/vendor-cache/thorlabs/PAS005/12763-e0w.step
+    sha256: c0aa7f115f3b86a78206447810bee77e2e081aa781e468b0087c615b9e4b23ab
+    fetched: 2026-12-10
+    terms: "Thorlabs grants no redistribution; cache only (gitignored), never committed"
+    contents: "6 open shells, no solids (volume estimated by closing each shell); housing hollow inside"
+    transform: "x = -(x_m + 25.378), y = y_m + 12.828, z = 18.332 - z_m (a 180 degree turn about y, then a move)"
+  drawing:
+    url: https://media.thorlabs.com/globalassets/items/p/pa/pas/pas005/12763-e0w.pdf
+    title: "PIEZOELECTRIC ACTUATOR WITH FEEDBACK, DWG 12763-E01 rev A, stainless steel, inches (mm)"
+    sha256: e230ec118a33276a6127169cb01e14d74b3f19ad601a14838d62ae8ee5abc15f
+    fetched: 2026-12-10
+    terms: "Thorlabs proprietary drawing (reproduction without permission prohibited); not committed, cited by URL"
+  own_model: "build.py own(), reconstruction from the drawing (2), with section lengths read from the maker's STEP (1)"
+
+dimensions:
+  - {name: base face to tip face, value_mm: 60.0, inch: 2.36, source: drawing, confidence: high}
+  - {name: base face to the tip's shoulder, value_mm: 57.0, inch: 2.24, source: drawing, confidence: high}
+  - {name: barrel diameter, value_mm: 12.7, inch: 0.50, source: "drawing (13 mm), STEP 12.70", confidence: high}
+  - {name: neck under the tip, value_mm: 5.1, inch: 0.20, source: drawing, confidence: high}
+  - {name: removable tip disk, value_mm: "dia 11.0 x 3.0", source: STEP, confidence: high}
+  - {name: side tube, value_mm: "dia 4.0, end 17.23 from the axis, 12.5 from the base face", source: "drawing (dia 0.16 in, 0.93 in = 24 mm across body and tube), STEP (position)", confidence: high}
+  - {name: base section / output collar, value_mm: "dia 12.6, z 0..15 / dia 12.6, z 43.7..51.2", source: STEP, confidence: high}
+  - {name: "#6-32 tapped hole in the base face", value_mm: "tap drill dia 2.71, 8.0 deep (thread 7.5 deep)", source: "drawing (#6-32 UNC, 0.30 in deep), STEP (drill)", confidence: high}
+
+features:
+  - {feature: stepped cylindrical housing (base section, barrel, groove, output collar), source: "drawing and STEP", confidence: high}
+  - {feature: neck and removable tip disk, source: "drawing and STEP", confidence: high}
+  - {feature: side tube for the lead with its bore, source: "drawing and STEP", confidence: high}
+  - {feature: "#6-32 tapped hole in the base face (modeled at the tap drill)", source: "drawing and STEP", confidence: high}
+  - {feature: "second #6-32 (the drawing says 2 places; the other is taken to be under the removable tip)", source: drawing, confidence: low, note: not modeled}
+  - {feature: "piezo stack and preload spring inside", source: not modeled, confidence: n/a}
+
+datums:
+  base_face: {origin: [0, 0, 0], normal: [0, 0, -1], thread: "#6-32 UNC-2B, 7.5 mm deep"}
+  tip_face: {origin: [0, 0, 60.0], normal: [0, 0, 1]}
+  tip_shoulder: {origin: [0, 0, 57.0], normal: [0, 0, 1]}
+  barrel: {origin: [0, 0, 15.0], normal: [0, 0, 1], diameter: 12.7, length: 27.0, note: "clamping surface z = 15..42"}
+  cable_exit: {origin: [0, 17.23, 12.5], normal: [0, 1, 0]}
+
+joints:
+  - "base: #6-32 UNC thread, 7.5 mm deep (drawing), to a #6-32 screw or stud on the fixed side"
+  - "barrel: 1/2 in (12.7 mm) clamp, z = 15..42 mm"
+  - "tip: removable PAA-series tip (PAA001 fitted; drawing); flat 11 mm disk face as modeled"
+
+fidelity:
+  compared_to: "maker's STEP in this frame"
+  envelope_own_mm: [12.70, 23.58, 60.00]
+  envelope_vendor_mm: [12.70, 23.579, 60.00]
+  envelope_pct_diff: [0.00, 0.00, 0.00]
+  volume_own_mm3: 6836
+  volume_vendor_mm3: 5092
+  volume_ratio_own_over_vendor: 1.343
+  mating_features: "base face z = 0, tip face z = 60.0 and the #6-32 hole axis on the maker's faces and axis (0.000 mm); side tube axis on the maker's within 0.000 mm"
+  over_2_pct: "volume only: the maker's STEP is open shells of a hollow housing (bores of dia 9.55 and more inside, no stack), so its closed-shell volume is low; own() is solid. Outside shape matches"
+  own_build_s: 0.10
+  valid: true
+
+render: render.png, made by design/mechanical/cad/render_library.py

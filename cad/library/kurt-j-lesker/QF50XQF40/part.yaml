@@ -1,0 +1,37 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: QF50XQF40
+description: "Full reducing nipple, KF50 to KF40, 304L stainless, 1.5 in. OD tube"
+link: https://www.lesker.com/flanges/fittings-kf-reducers/part/qf50xqf40
+price_usd: 115.00 (Lesker page, read 2026-12-10)
+bom: [design/mechanical/bom.csv, in-situ probe]
+units: mm
+frame: see build.py docstring
+
+cad_source:
+  vendor_step: "not downloaded: Lesker's STEP and DXF need an account login ('Log in to download files'), and runs never sign in"
+  drawing: "https://www.lesker.com/part/api/QF50XQF40.svg"
+  own_model: build.py own(), reconstruction from the page's dimensions and the ISO-KF profile in ../_kf.py
+  flange_profile:
+    source: "rim 3.0 mm, 15 degree taper, hub radius and the ring-lip seat measured on Accu-Glass's own KF40 STEP files (cad/library/accu-glass/112056 and 100201, cached 2026-12-10); KF50 rim, taper and gap as KF40 (ISO 2861 keeps them), KF50 seat assumed"
+    confidence: high (KF40 profile), medium (KF50 profile), low (KF50 ring seat)
+
+dimensions:
+  - {name: overall length, value_mm: "43.18", source: "Lesker page: 1.70 in. / 43.180 mm", confidence: high}
+  - {name: bore, value_mm: "33.909", source: "Lesker page: 1.335 in. / 33.909 mm", confidence: high}
+  - {name: flange ODs, value_mm: "74.93 and 54.86", source: "Lesker page", confidence: high}
+  - {name: tube OD, value_mm: "38.1", source: "Lesker page: 1-1/2 in.", confidence: high}
+
+datums:
+  face_kf50: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  face_kf40: {origin: [0, 0, 43.18], normal: [0, 0, 1]}
+
+joints:
+  - "KF50 joint (QF50-200-SRV, QF50-200-C) at z = 0; KF40 joint (QF40-150-SRV, QF40-150-C) at z = 43.18"
+
+fidelity:
+  compared_to: Lesker page dimensions and drawing; flange profile against the Accu-Glass KF40 vendor STEP
+  result: "page and drawing dimensions reproduced exactly (0 %); KF40 flange OD, rim and taper within 0.1 mm of the Accu-Glass STEP"
+  not_faithful: "details Lesker does not publish without a login (cast clamp outline, weld beads, O-ring section) are drawn from photos or the standard, low confidence; none of them sets a fit in the model"
+
+render: render.png, made by design/mechanical/cad/render_library.py

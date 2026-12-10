@@ -1,0 +1,65 @@
+vendor: Thorlabs
+vendor_slug: thorlabs
+part_number: MB3030/M
+description: "Aluminum breadboard 300 x 300 x 12.7 mm, 144 M6 x 1.0 taps on 25 mm centers, 4 counterbored M6 mounting holes"
+link: https://www.thorlabs.com/thorproduct.cfm?partnumber=MB3030/M
+bom: [design/mechanical/bom.csv M11 (at-line base)]
+price_usd: "184.49 (design/mechanical/bom.csv, product page read 2026-12-09, Available Today, lead 1-3 days)"
+units: mm
+frame: "z up, origin at the center of the TOP face (bottom at z = -12.7); x, y along the edges; tap (i, j), i, j = 0..11, at x = -137.5 + 25 i, y = -137.5 + 25 j"
+
+cad_source:
+  vendor_step:
+    url: https://media.thorlabs.com/globalassets/items/m/mb/mb3/mb3030_m/0738-e0w.step
+    file: cad/vendor-cache/thorlabs/MB3030_M/0738-e0w.step
+    sha256: 5cfc926180fb606b0a3b9f51475d86f40034068405e61b68ca25b57c2f65c6d9
+    fetched: 2026-12-10
+    terms: "Thorlabs grants no redistribution; cache only (gitignored), never committed"
+    contents: 1 solid
+    transform: "x = x_m, y = -z_m, z = y_m - 12.7 (a 90 degree turn about x, then a move)"
+  drawing:
+    url: https://media.thorlabs.com/globalassets/items/m/mb/mb3/mb3030_m/0738-e0w.pdf
+    title: "ALUMINIUM BREADBOARD 300 X 300 X 12.7mm, item MB3030/M, rev B, 2.93 kg"
+    sha256: 9375575b227cd075d497487289e52eabc0554b530d696946088d3146a7239ec0
+    fetched: 2026-12-10
+    terms: "FOR INFORMATION ONLY, NOT FOR MANUFACTURING PURPOSES, copyright Thorlabs; not committed, cited by URL"
+  own_model: "build.py own(), reconstruction from the drawing (2), hole diameters and counterbore depth from the maker's STEP (1)"
+
+dimensions:
+  - {name: size, value_mm: "300.0 x 300.0 x 12.7", source: drawing, confidence: high}
+  - {name: corner radius, value_mm: 3.0, source: "drawing (4 x R3.0)", confidence: high}
+  - {name: tap grid, value_mm: "25.0 pitch, 12 x 12, first tap 12.5 from each edge", source: "drawing (144 x M6 x 1.0, detail A)", confidence: high}
+  - {name: tap drill, value_mm: "dia 5.0 through, 1.0 mm countersinks both faces", source: STEP, confidence: high}
+  - {name: counterbored holes, value_mm: "4 at (+-125, +-125): 25.0 from the edges, 250.0 apart", source: drawing, confidence: high}
+  - {name: counterbore, value_mm: "dia 11.0 x 6.2 deep from the top, dia 6.6 clearance", source: STEP, confidence: high}
+
+features:
+  - {feature: plate with R3.0 corners, source: drawing, confidence: high}
+  - {feature: "144 M6 taps (modeled as dia 5.0 through holes, no countersinks)", source: "drawing and STEP", confidence: high}
+  - {feature: "4 counterbored holes for M6 socket head cap screws, from the top", source: "drawing and STEP", confidence: high}
+  - {feature: engraved part number on the edge, source: not modeled, confidence: n/a}
+
+datums:
+  top_face: {origin: [0, 0, 0], normal: [0, 0, 1]}
+  bottom_face: {origin: [0, 0, -12.7], normal: [0, 0, -1]}
+  hole_grid: {origin: [-137.5, -137.5, 0], normal: [0, 0, 1], pitch: 25.0, count: [12, 12], first_from_edge: 12.5, thread: "M6 x 1.0", points: "144 points, TAPS in build.py"}
+  counterbores: {origin: [0, 0, 0], normal: [0, 0, 1], seat_z: -6.2, points: [[-125, -125, 0], [-125, 125, 0], [125, -125, 0], [125, 125, 0]], screw: M6 socket head cap screw}
+
+joints:
+  - "to the table or frame: 4 x M6 socket head cap screws through the counterbores (drawing)"
+  - "everything on top: M6 x 1.0 into the 25 mm grid; the taps go through, so the AV4/M feet (M17) screw into the same taps from below with M6 setscrews"
+
+fidelity:
+  compared_to: "maker's STEP in this frame"
+  envelope_own_mm: [300.0, 300.0, 12.7]
+  envelope_vendor_mm: [300.0, 300.0, 12.7]
+  envelope_pct_diff: [0.00, 0.00, 0.00]
+  volume_own_mm3: 1103747
+  volume_vendor_mm3: 1101064
+  volume_ratio_own_over_vendor: 1.002
+  mating_features: "all 144 tap axes and 4 counterbore axes on the maker's within 0.000 mm; top and bottom faces exact"
+  over_2_pct: none
+  own_build_s: 0.43
+  valid: true
+
+render: render.png, made by design/mechanical/cad/render_library.py

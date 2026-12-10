@@ -1,0 +1,87 @@
+vendor: Thorlabs
+vendor_slug: thorlabs
+part_number: MTS25/M-Z8
+description: "25 mm motorized translation stage, metric, Z8 brushed DC servo with Hall encoder; needs a KDC101 controller (BOM M01b) and a KPS201 supply (M01c)"
+link: https://www.thorlabs.com/thorproduct.cfm?partnumber=MTS25/M-Z8
+bom: [design/mechanical/bom.csv M01 (at-line motorized vertical compression stage)]
+price_usd: "1177.03 (design/mechanical/bom.csv, product page read 2026-12-09, Available Today, lead 1-3 days)"
+units: mm
+frame: "z up, z = 0 the base's bottom (mounting) face; x along the travel axis, motor housing toward +x; y across, centered; origin under the carriage center at mid travel. own(travel) and vendor(travel), 0..25 mm: carriage center at x = travel - 12.5 (0 = front limit, carriage overhanging the base front by 12.25 mm; 25 = the limit next to the motor housing, where the drawing and the maker's STEP show it)"
+
+cad_source:
+  vendor_step:
+    url: https://media.thorlabs.com/globalassets/items/m/mt/mts/mts25_m-z8/19759-e0w.step
+    file: cad/vendor-cache/thorlabs/MTS25_M-Z8/19759-e0w.step
+    sha256: ebad1877f5a88f0764e1739e97b754d45b843a93f4085fcf11c4031268f9b286
+    fetched: 2026-12-10
+    terms: "Thorlabs grants no redistribution; cache only (gitignored), never committed"
+    contents: "40 open shells, no solids (volume estimated by closing each shell); carriage modeled at the motor-side limit of travel"
+    transform: "x = -z_m - 21.75, y = -x_m, z = y_m (a 120 degree turn about (1, -1, -1), then a move); vendor(travel) then moves the carriage plate and its slot screws by travel - 25 along x"
+  drawing:
+    url: https://media.thorlabs.com/globalassets/items/m/mt/mts/mts25_m-z8/19759-e0w.pdf
+    title: "MOTORISED 25MM TRAVEL STAGE METRIC, item MTS25/M-Z8, rev 2, 0.31 kg"
+    sha256: c78fb5a96ae4103f249b77cc1a3a01ecac55a54d72ff66cf0d829a1d0a056ca2
+    fetched: 2026-12-10
+    terms: "FOR INFORMATION ONLY, NOT FOR MANUFACTURING PURPOSES, copyright Thorlabs; not committed, cited by URL"
+  own_model: "build.py own(travel), reconstruction from the drawing (2), with levels and positions the drawing leaves out read from the maker's STEP (1)"
+
+dimensions:
+  - {name: base length, value_mm: 134.8, source: drawing, confidence: high}
+  - {name: width (base and carriage), value_mm: 43.0, source: drawing, confidence: high}
+  - {name: overall height (carriage top), value_mm: 22.04, source: "STEP 22.036 (drawing 22.0)", confidence: high}
+  - {name: overall length with the front knob, value_mm: 137.45, source: STEP, confidence: high}
+  - {name: travel, value_mm: 25.0, source: drawing, confidence: high}
+  - {name: carriage length, value_mm: 43.0, source: drawing, confidence: high}
+  - {name: carriage edge to motor end at the motor-side limit, value_mm: 79.0, source: "drawing (79 mm, calculated)", confidence: high}
+  - {name: base top, value_mm: 10.5, source: STEP, confidence: high}
+  - {name: rail seat and rail top, value_mm: "9.7 / 13.4", source: STEP, confidence: high}
+  - {name: carriage plate underside / skirt bottom, value_mm: "15.74 / 11.04", source: STEP, confidence: high}
+  - {name: motor housing, value_mm: "x 40.05..113.05, z 9.5..22.0", source: "STEP (drawing: 22.0 high)", confidence: high}
+  - {name: base M3 holes from the motor end, value_mm: "131.0, 122.8, 97.4, 79.0", source: "drawing (131.0, 97.4, 79.0, 25.4 pitch)", confidence: high}
+  - {name: base M3 holes across, value_mm: "14.8, 16.2, 16.2, 25.8", source: drawing, confidence: high}
+  - {name: carriage M3 grid, value_mm: "x 12.7/25.0/37.5, y 12.5/25.0/37.5", source: drawing, confidence: high}
+  - {name: alignment pin holes, value_mm: "dia 3.0 on a 25 mm diamond", source: "drawing (4 places, 25 mm spacing), STEP diameter", confidence: high}
+
+features:
+  - {feature: base with rail seats and center channel, source: STEP, confidence: high}
+  - {feature: "underside relief 0.75 mm under the motor and 6 mm cable slot from the front end", source: "drawing bottom view and STEP", confidence: high}
+  - {feature: two guide rails, source: STEP, confidence: high}
+  - {feature: carriage plate with side skirts, source: "drawing and STEP", confidence: high}
+  - {feature: "carriage top: 18 x M3 (tap drill dia 2.5), 1 x M4 (dia 3.3), 4 alignment pin holes, 2 counterbored slots", source: "drawing (counts) and STEP (positions)", confidence: high}
+  - {feature: "base: 8 x M3 tapped from the bottom (tap drill dia 2.5, 9.2 deep)", source: "drawing (8 places) and STEP", confidence: high}
+  - {feature: rail and housing screw counterbores on the underside, source: STEP, confidence: high}
+  - {feature: motor housing block and drive coupling block, source: STEP, confidence: high}
+  - {feature: lead screw and front knob, source: STEP, confidence: high}
+  - {feature: "rail blocks, crossed-roller detail, PCB and limit switches", source: not modeled, confidence: n/a}
+  - {feature: "motor cable and its connector (not in the maker's STEP either)", source: not modeled, confidence: n/a}
+
+datums:   # at mid travel (travel = 12.5); datums(travel) gives them at any travel
+  base_bottom: {origin: [0, 0, 0], normal: [0, 0, -1], note: "mounting plane; the point sits over the 0.75 mm cable slot, the plane is what mates"}
+  carriage_top: {origin: [0, 0, 22.04], normal: [0, 0, 1], note: center of the moving platform's top face}
+  carriage_m3_holes: {origin: [0, 0, 22.04], normal: [0, 0, 1], points: "18 points, CAR_M3 in build.py: (+-18.75, -18.75/0/18.75), (+-12.5, +-6.25), (+-12.5, +-12.5), (+-6.35, +-12.7) about the carriage center", note: M3 tapped}
+  carriage_m4_hole: {origin: [0, 0, 22.04], normal: [0, 0, 1], note: M4 tapped at the carriage center}
+  carriage_pin_holes: {origin: [0, 0, 22.04], normal: [0, 0, 1], points: "(+-12.5, 0), (0, +-12.5)", note: dia 3 alignment pin holes}
+  base_m3_holes: {origin: [0, 0, 0], normal: [0, 0, -1], points: "(-17.95, +-7.40), (-9.75, +-8.10), (15.65, +-8.10), (34.05, +-12.90) at z = 0", note: "M3 tapped up into the base from the bottom face"}
+  travel_axis: {origin: [0, 0, 22.04], normal: [1, 0, 0], note: "+x is +travel, toward the motor housing"}
+  motor_end: {origin: [113.05, 0, 11.0], normal: [1, 0, 0]}
+
+joints:
+  - "base to a plate: 8 x M3 screws up through a counterbored adapter or column into the base's bottom-tapped holes (drawing: M3 MOUNTING HOLES, 8 PLACES)"
+  - "payload to carriage: M3 (18 places) or M4 (1 place) screws into the carriage top; 2 alignment pins in the 25 mm diamond of dia 3 holes"
+  - "vertical use: the at-line module needs travel along z. The drawing shows only the horizontal stage; it says nothing about a right-angle bracket, so none is modeled here (BOM M01 note mentions the MTS25C-Z8 bracket or bolting the base to the machined column M12)"
+
+fidelity:
+  compared_to: "maker's STEP, in this frame, both at mid travel (vendor carriage group moved by -12.5 mm); also checked at travel = 25 (STEP as modeled): same numbers"
+  envelope_own_mm: [137.45, 43.00, 22.04]
+  envelope_vendor_mm: [137.45, 43.00, 22.036]
+  envelope_pct_diff: [0.00, 0.00, 0.02]
+  volume_own_mm3: 107882
+  volume_vendor_mm3: 95006
+  volume_ratio_own_over_vendor: 1.136
+  mating_features: "all 30 hole points (18 carriage M3, 4 alignment pin holes, 8 base M3) on the maker's hole axes within 0.000 mm; carriage top 22.04 vs 22.036 mm (0.02 %); base bottom z = 0 exact"
+  over_2_pct: "volume only: own() is solid where the maker's base has an internal electronics bay (floor at z = 3.5) and the housing a 1 mm pocket underneath; neither is visible from outside or touches a mating face"
+  own_build_s: 0.56
+  solids: "2 (base group and carriage): the maker's STEP has no rail blocks, so its carriage also floats, 0.54 mm above the base and 2.34 mm above the rails"
+  valid: true
+
+render: render.png, made by design/mechanical/cad/render_library.py
