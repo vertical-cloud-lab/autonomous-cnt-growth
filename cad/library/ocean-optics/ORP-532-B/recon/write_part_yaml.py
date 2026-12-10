@@ -58,7 +58,7 @@ def main():
     fitted = [
         {"dimension": "body width (X)", "published": "24.4 (product sheet 0.96 in.)", "drawn": 23.238,
          "photo_fits": {v: sv[v]["width_mm"] for v in ("P1", "P2", "V2_6.5_vggt_f", "P3") if "width_mm" in sv.get(v, {})},
-         "model": b.v("body_w"), "uncertainty": "+-0.07 (P1 and V2 are independent; P2 is the P1 photograph at 0.4 scale; P3 is the far, 3 px/mm view and reads 0.7 low)",
+         "model": b.v("body_w"), "uncertainty": "+-0.07 (P1 and V2 are independent; P2 is the P1 photograph at 0.4 scale; P3 is the far, 3 px/mm view and reads 0.8 low)",
          "basis": "signed silhouette residuals on both long sides (recon/side_residuals.py); the sheet's 24.4 would show as +0.58 mm a side and is ruled out"},
         {"dimension": "body length (Z, without the boss)", "published": "57.2 (product sheet 2.25 in.; matches neither 54.0 nor 58.5 with the boss)", "drawn": 54.00,
          "photo_fits": {v: sv[v]["length_mm"] for v in ("P1", "P2", "V2_6.5_vggt_f", "P3") if "length_mm" in sv.get(v, {})},
@@ -125,8 +125,8 @@ def main():
            "V2_6.5_vggt_f": "V2 with f from VGGT: body width/length",
            "V1_22.5": "weak: f runs toward orthographic; no dimensions taken",
            "V1_22.5_vggt_f": "weak even at VGGT's f; no dimensions taken",
-           "P4": "check: the P3 photograph cropped differently (x1.122), principal point at P4's center: f 734 px = 655 in P3 pixels (P3: 545)",
-           "P4_pp_from_P3": "check: P4 with P3's principal point: f 628 px = 560 in P3 pixels (+2.8 %); Ocean's cut-out mask vs SAM 2"}
+           "P4": "check: the P3 photograph cropped differently (x1.122), principal point at P4's center: f 736 px = 656 in P3 pixels (P3: 546)",
+           "P4_pp_from_P3": "check: P4 with P3's principal point: f 629 px = 561 in P3 pixels (+2.7 %); Ocean's cut-out mask vs SAM 2"}
     for k, v in rep.items():
         e = {"view": k, "source": v.get("image"), "size_px": v.get("size"), "principal_point_px": v.get("pp"),
              "f_px": r(v.get("f"), 1), "f_source": v.get("f_source", "silhouette IoU profile, then contour least squares with f free"),
@@ -185,8 +185,8 @@ def main():
                                "frames": v["frames"]} for k, v in vg.items()},
             "agreement": "V2 0:06.5: silhouette IoU profile peaks at f = 1852 px, VGGT 1836 px; at VGGT's f IoU 0.973 and 1.28 px mean boundary error",
             "product_photos": ("f is not separable from the principal point in a single cut-out photo: P4 (the P3 photograph, cropped "
-                               "and scaled 1.122 by Ocean) fitted with its own center as principal point gives f = 655 px in P3 pixels, "
-                               "with P3's mapped center 560 px, against P3's 545 px; IoU 0.970 to 0.972 in every case. The dimensions "
+                               "and scaled 1.122 by Ocean) fitted with its own center as principal point gives f = 656 px in P3 pixels, "
+                               "with P3's mapped center 561 px, against P3's 546 px; IoU 0.969 to 0.972 in every case. The dimensions "
                                "do not depend on it (they come from the silhouettes, which fit equally well). P1 and P2 are one "
                                "photograph too (P2 = P1 x 0.400): their fits, made with different assumed principal points "
                                "(58 and 56 px apart in P1 pixels), give f within 1.2 % of each other."),

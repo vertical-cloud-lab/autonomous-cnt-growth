@@ -15,52 +15,56 @@
   },
   "f_profile": [
    [
+    378.25,
+    0.0004
+   ],
+   [
     398.16,
-    0.2194
+    0.9558
    ],
    [
     419.12,
-    0.9607
+    0.9612
    ],
    [
     441.17,
-    0.9666
+    0.9648
    ],
    [
     464.39,
-    0.9696
+    0.9695
    ],
    [
     488.84,
-    0.9718
+    0.9712
    ],
    [
     514.56,
-    0.9721
+    0.9718
    ],
    [
     541.65,
-    0.9729
+    0.9724
    ],
    [
     570.15,
-    0.9714
+    0.971
    ],
    [
     600.16,
-    0.9677
+    0.9684
    ],
    [
     631.75,
-    0.9645
+    0.9649
    ],
    [
     665.0,
-    0.9625
+    0.9624
    ],
    [
     700.0,
-    0.96
+    0.9597
    ],
    [
     735.0,
@@ -68,42 +72,39 @@
    ],
    [
     771.75,
-    0.9531
+    0.9536
    ],
    [
     810.34,
-    0.9478
+    0.9479
    ],
    [
     850.85,
-    0.9454
+    0.9447
    ],
    [
     893.4,
-    0.942
-   ],
-   [
-    938.07,
-    0.2274
+    0.4585
    ]
   ],
   "f_interval_iou_within_0.005": [
    464.39,
-   570.15
+   600.16
   ],
   "contour": {
-   "rms_px": 1.4321985244750977,
-   "median_abs_px": 1.0125765800476074,
-   "p90_abs_px": 2.429159164428711,
-   "n_samples": 962,
-   "f_free": 545.3168682717655,
-   "iou_free": 0.9723,
-   "f_sigma_gn": 39.084553341793686,
+   "rms_px": 1.455644965171814,
+   "median_abs_px": 0.9678071141242981,
+   "p90_abs_px": 2.461787223815918,
+   "n_samples": 987,
+   "f_free": 546.0475090128349,
+   "iou_free": 0.9716,
+   "f_sigma_gn": 37.219474261078346,
    "per_part_rms_px": {
-    "body_cover": 1.23,
-    "body_housing": 2.07,
-    "fc_nut_collection": 0.9,
-    "lwd47_barrel": 1.36
+    "body_cover": 1.25,
+    "body_housing": 2.21,
+    "fc_nut_collection": 0.93,
+    "fc_nut_excitation": 3.54,
+    "lwd47_barrel": 1.34
    }
   },
   "pose_sigma": {
@@ -115,31 +116,31 @@
    "t_mm": [
     0.01,
     0.006,
-    0.722
+    0.693
    ]
   },
   "rvec": [
-   -2.3930960848214453,
-   0.42687643293506156,
-   -0.8484937973122407
+   -2.389109466734668,
+   0.4327021444859185,
+   -0.8469821724169194
   ],
   "t": [
-   -37.897478909062514,
-   -26.00212005224594,
-   146.2523075067327
+   -37.92802535580717,
+   -26.05835670609626,
+   146.32673773428644
   ],
-  "f": 545.3168682717655,
+  "f": 546.0475090128349,
   "camera_center_mm": [
-   -53.17,
-   63.06,
-   129.23
+   -52.95,
+   63.56,
+   129.17
   ],
-  "iou": 0.9723,
-  "boundary_mean_px": 1.15,
+  "iou": 0.9716,
+  "boundary_mean_px": 1.24,
   "boundary_p90_px": 2.8,
   "kp_rms_after_px": null,
   "roi_fraction": 0.934,
-  "seconds": 20.1
+  "seconds": 38.2
  },
  "P1": {
   "image": "P1 (sources.yaml): ORP-532-B product photo, standard shaft",
@@ -258,7 +259,7 @@
   "boundary_p90_px": 2.0,
   "kp_rms_after_px": 6.04166508216221,
   "roi_fraction": 0.947,
-  "seconds": 28.7
+  "seconds": 15.2
  },
  "P2": {
   "image": "P2 (sources.yaml): ORP-532-B product photo (RamanProbe_ORP), standard shaft",
@@ -378,7 +379,7 @@
   "boundary_p90_px": 1.0,
   "kp_rms_after_px": 4.079985911691309,
   "roi_fraction": 0.867,
-  "seconds": 28.2
+  "seconds": 14.6
  },
  "V2_6.5": {
   "image": "V2 at 0:06.5 (sources.yaml): the probe on the bench, label up, standard shaft",
@@ -549,7 +550,7 @@
   "boundary_p90_px": 2.2,
   "kp_rms_after_px": 18.498575580176258,
   "roi_fraction": 0.961,
-  "seconds": 42.4
+  "seconds": 28.8
  },
  "V1_22.5": {
   "image": "V1 at 0:22.5 (sources.yaml): the probe on the bench, label up, standard shaft",
@@ -691,7 +692,7 @@
   "boundary_p90_px": 5.0,
   "kp_rms_after_px": 16.850941267952585,
   "roi_fraction": 0.965,
-  "seconds": 43.5
+  "seconds": 29.4
  },
  "V1_22.5_vggt_f": {
   "image": "V1 at 0:22.5 with f fixed at VGGT's estimate for this frame (the silhouette alone runs to orthographic)",
@@ -752,7 +753,7 @@
   "boundary_p90_px": 10.79,
   "kp_rms_after_px": 19.575926579854563,
   "roi_fraction": 0.965,
-  "seconds": 10.1
+  "seconds": 10.0
  },
  "V2_6.5_vggt_f": {
   "image": "V2 at 0:06.5 with f fixed at VGGT's estimate for this frame (recon/vggt_intrinsics.json)",
@@ -815,7 +816,7 @@
   "boundary_p90_px": 2.2,
   "kp_rms_after_px": 17.657864788948277,
   "roi_fraction": 0.961,
-  "seconds": 12.8
+  "seconds": 12.5
  },
  "P4": {
   "image": "P4 (sources.yaml): the P3 photograph as cropped for Ocean's brochure, with Ocean's own cut-out mask (a check of the SAM 2 mask and of the principal-point assumption)",
@@ -850,51 +851,55 @@
   "f_profile": [
    [
     548.63,
-    0.9478
+    0.947
    ],
    [
     577.5,
-    0.9534
+    0.9524
    ],
    [
     607.9,
-    0.9596
+    0.9567
    ],
    [
     639.89,
-    0.9643
+    0.9631
    ],
    [
     673.57,
-    0.9674
+    0.9661
    ],
    [
     709.02,
-    0.971
+    0.9687
    ],
    [
     746.34,
-    0.9702
+    0.9695
    ],
    [
     783.65,
-    0.9673
+    0.9671
    ],
    [
     822.84,
-    0.9645
+    0.9642
    ],
    [
     863.98,
-    0.9602
+    0.9603
    ],
    [
     907.18,
-    0.9561
+    0.9565
    ],
    [
     952.54,
-    0.9261
+    0.9526
+   ],
+   [
+    1000.16,
+    0.9491
    ]
   ],
   "f_interval_iou_within_0.005": [
@@ -902,21 +907,21 @@
    783.65
   ],
   "contour": {
-   "rms_px": 1.7280409341477125,
-   "median_abs_px": 1.2824671268463135,
-   "p90_abs_px": 2.7940895557403564,
-   "n_samples": 1201,
-   "f_free": 733.9539762939141,
-   "iou_free": 0.9696,
-   "f_sigma_gn": 89.19806494180058,
+   "rms_px": 1.7985239285691434,
+   "median_abs_px": 1.2937389612197876,
+   "p90_abs_px": 2.9767717123031616,
+   "n_samples": 1206,
+   "f_free": 735.6429781005488,
+   "iou_free": 0.9692,
+   "f_sigma_gn": 92.00399412197652,
    "per_part_rms_px": {
-    "armor_excitation": 4.31,
-    "body_cover": 2.07,
-    "body_housing": 1.73,
-    "fc_nut_collection": 1.02,
-    "fc_nut_excitation": 1.07,
-    "fc_plug_excitation": 1.61,
-    "lwd47_barrel": 1.67
+    "armor_excitation": 4.01,
+    "body_cover": 2.15,
+    "body_housing": 1.54,
+    "fc_nut_collection": 0.79,
+    "fc_nut_excitation": 1.95,
+    "fc_plug_excitation": 1.76,
+    "lwd47_barrel": 1.73
    }
   },
   "pose_sigma": {
@@ -928,31 +933,31 @@
    "t_mm": [
     0.011,
     0.007,
-    0.998
+    1.02
    ]
   },
   "rvec": [
-   -2.5365458628742457,
-   0.421532226468851,
-   -0.7536836863030143
+   -2.5361984219228955,
+   0.42435732412109894,
+   -0.7536837595241767
   ],
   "t": [
-   -20.841172980006686,
-   -13.619427808831029,
-   173.21706246936589
+   -20.848378226156868,
+   -13.561988642667847,
+   173.50038528029458
   ],
-  "f": 733.9539762939141,
+  "f": 735.6429781005488,
   "camera_center_mm": [
-   -64.07,
-   72.81,
-   145.66
+   -64.11,
+   73.03,
+   145.87
   ],
-  "iou": 0.9696,
-  "boundary_mean_px": 1.4,
+  "iou": 0.9692,
+  "boundary_mean_px": 1.43,
   "boundary_p90_px": 2.8,
-  "kp_rms_after_px": 3.1191534070456206,
+  "kp_rms_after_px": 3.1813713035861975,
   "roi_fraction": 0.915,
-  "seconds": 47.0
+  "seconds": 59.0
  },
  "P4_pp_from_P3": {
   "image": "P4 with the principal point where P3's image center falls (575.6, 341.4): isolates the mask difference from the principal-point assumption",
@@ -987,27 +992,27 @@
   "f_profile": [
    [
     449.44,
-    0.9488
+    0.9474
    ],
    [
     473.09,
-    0.9533
+    0.9522
    ],
    [
     497.99,
-    0.9598
+    0.9586
    ],
    [
     524.2,
-    0.9633
+    0.9618
    ],
    [
     551.79,
-    0.9669
+    0.9644
    ],
    [
     580.84,
-    0.9699
+    0.9688
    ],
    [
     611.41,
@@ -1015,56 +1020,57 @@
    ],
    [
     641.98,
-    0.9707
+    0.9698
    ],
    [
     674.08,
-    0.9689
+    0.9688
    ],
    [
     707.78,
-    0.9672
+    0.9666
    ],
    [
     743.17,
-    0.964
+    0.9638
    ],
    [
     780.33,
-    0.9598
+    0.9601
    ],
    [
     819.34,
-    0.9569
+    0.9572
    ],
    [
     860.31,
-    0.9532
+    0.9534
    ],
    [
     903.33,
-    0.4782
+    0.4944
    ]
   ],
   "f_interval_iou_within_0.005": [
-   551.79,
+   580.84,
    707.78
   ],
   "contour": {
-   "rms_px": 1.6003578622714956,
-   "median_abs_px": 1.1858456134796143,
-   "p90_abs_px": 2.6268473148345954,
-   "n_samples": 1197,
-   "f_free": 628.3978164796541,
-   "iou_free": 0.9708,
-   "f_sigma_gn": 70.54235454612021,
+   "rms_px": 1.7697173524091623,
+   "median_abs_px": 1.2379800081253052,
+   "p90_abs_px": 2.918323516845703,
+   "n_samples": 1181,
+   "f_free": 629.322486613512,
+   "iou_free": 0.9697,
+   "f_sigma_gn": 78.16978347085457,
    "per_part_rms_px": {
-    "body_cover": 1.78,
-    "body_housing": 1.82,
-    "fc_nut_collection": 1.05,
-    "fc_nut_excitation": 1.0,
-    "fc_plug_excitation": 1.82,
-    "lwd47_barrel": 1.62
+    "armor_excitation": 4.21,
+    "body_cover": 1.95,
+    "body_housing": 1.68,
+    "fc_nut_collection": 0.81,
+    "fc_nut_excitation": 1.96,
+    "fc_plug_excitation": 1.5,
+    "lwd47_barrel": 1.71
    }
   },
   "pose_sigma": {
@@ -1074,32 +1080,32 @@
     0.001
    ],
    "t_mm": [
-    0.013,
-    0.008,
-    1.003
+    0.014,
+    0.009,
+    1.104
    ]
   },
   "rvec": [
-   -2.4129354660891,
-   0.3943178295994742,
-   -0.8580290957868207
+   -2.3975273820852756,
+   0.4413593327751824,
+   -0.8413556819225078
   ],
   "t": [
-   -37.689535944496924,
-   -25.725387881518994,
-   148.87139268121754
+   -37.732501532939764,
+   -25.67715678119395,
+   148.97164563933444
   ],
-  "f": 628.3978164796541,
+  "f": 629.322486613512,
   "camera_center_mm": [
-   -55.97,
-   62.23,
-   131.3
+   -53.53,
+   64.39,
+   131.39
   ],
-  "iou": 0.9708,
-  "boundary_mean_px": 1.34,
+  "iou": 0.9697,
+  "boundary_mean_px": 1.4,
   "boundary_p90_px": 2.8,
-  "kp_rms_after_px": 0.9373652025957728,
+  "kp_rms_after_px": 1.3685507545415412,
   "roi_fraction": 0.915,
-  "seconds": 48.4
+  "seconds": 41.8
  }
 }

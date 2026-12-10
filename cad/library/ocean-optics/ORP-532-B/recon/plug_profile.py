@@ -10,7 +10,8 @@ straight side). With the calibrated pose (recon/fit_report.json), for each z alo
      from the anti-aliased mask value where available);
   3. invert the projection: the radius r whose circle at z projects its outermost point at that distance.
 The result is r(z) per plug and view; nut, sleeve, taper and armor appear as plateaus and steps.
-Writes recon/plug_profile.json and a plot in /tmp/fit-orp.
+Writes recon/plug_profile.json (per-plug profiles, the summed profile and its step fits, `_steps`) and a
+plot in /tmp/fit-orp. recon/plug_detail.py fits each plug's own profile.
 """
 from __future__ import annotations
 
@@ -113,10 +114,6 @@ def main():
     fig.tight_layout(); fig.savefig("/tmp/fit-orp/plug_profile.png", dpi=110)
 
 
-if __name__ == "__main__":
-    main()
-
-
 def step_model(z, Dn, Ds, Da, z1, z2, z3, sb):
     """Nut (z > z1), sleeve (z2 < z < z1), linear taper (z3 < z < z2), armor (z < z3), Gaussian-blurred."""
     from scipy.ndimage import gaussian_filter1d
@@ -157,11 +154,14 @@ def fit_steps(path=HERE / "plug_profile.json", zmin=-112.0, zmax=-69.0):
         sc = float(x.std(ddof=1)) if len(x) > 1 else 0.0
         comb[n] = {"mean": round(m, 3), "sigma": round(max(se, sc), 3), "views": good}
     res["_steps"] = {"per_view": out, "combined": comb,
-                     "note": "V2_6.5 left out of the combination: its cables bend within 5 mm of the sleeve (armor and taper unreliable); "
-                             "its nut and sleeve values are listed per view as a check"}
+                     "note": "V2_6.5 left out of the combination: its cables bend within 5 mm of the sleeve (armor and taper unreliable) "
+                             "and the video's unit carries a different connector set (hexagonal sleeves); its nut and sleeve "
+                             "values are listed per view as a check. P2 is the P1 photograph at 0.4 scale, so P1 and P2 are "
+                             "not independent; P1 dominates the weighted mean"}
     json.dump(res, open(path, "w"))
     return res["_steps"]
 
 
-if __name__ == "__main__" and False:
-    pass
+if __name__ == "__main__":
+    main()
+    fit_steps()

@@ -69,18 +69,18 @@ and V2 the keypoints were rough starting points, weight 0.05.
 |---|---|---|---|---|---|---|---|---|
 | P1 | product-sheet photo, 1419 x 935 | 1612 | peak 1602; IoU drops 0.006 at ±5 %; keypoints alone 1384 ± 63 | 0.986 | 1.07 / 2.0 | 2.60 | 5 points: 1.78 alone, 6.0 after | calibration, width and length, plugs, engraving, window |
 | P2 | series-page photo, 1024 x 576: P1 at 0.400 scale | 637 (1592 in P1 px) | 606 to 637 | 0.984 | 0.44 / 1.0 | 1.13 | 5 points: 1.44 alone, 4.1 after | resolution check only |
-| P3 | LWD-47 photo, 1024 x 576 | 545 | 464 to 570 | 0.972 | 1.15 / 2.8 | 1.43 | none | LWD-47 configuration, barrel diameter check |
-| P4 | P3 recropped (x1.122), Ocean's mask | 734 (655 in P3 px) | 674 to 784 | 0.970 | 1.40 / 2.8 | 1.73 | 8 mapped from P3's camera (not independent): 0.52 alone, 3.1 after | principal-point test |
-| P4, P3's principal point | as above | 628 (560 in P3 px) | 552 to 708 | 0.971 | 1.34 / 2.8 | 1.60 | same 8: 0.03 alone, 0.94 after | mask test: Ocean's cut-out vs P3's SAM 2 mask, +2.8 % in f |
+| P3 | LWD-47 photo, 1024 x 576 | 546 | 464 to 600 | 0.972 | 1.24 / 2.8 | 1.46 | none | LWD-47 configuration, barrel diameter check |
+| P4 | P3 recropped (x1.122), Ocean's mask | 736 (656 in P3 px) | 674 to 784 | 0.969 | 1.43 / 2.8 | 1.80 | 8 mapped from P3's camera (not independent): 0.52 alone, 3.2 after | principal-point test |
+| P4, P3's principal point | as above | 629 (561 in P3 px) | 581 to 708 | 0.970 | 1.40 / 2.8 | 1.77 | same 8: 0.03 alone, 1.4 after | mask test: Ocean's cut-out vs P3's SAM 2 mask, +2.7 % in f |
 | V2 0:06.5 | video frame, 1920 x 1080 | 1836 (VGGT); 1663 free | IoU flat over 1600 to 2740 | 0.973 (0.971 free) | 1.28 / 2.2 | 4.7 (median 0.8) | 4 rough starts | plugs (check), kit label, width and length |
 | V1 0:22.5 | video frame, 1920 x 1080 | 1898 (VGGT); free fit runs to orthographic | none | 0.896 (0.948 free) | 4.85 / 10.8 | 6.3 (median 3.9) | 4 rough starts | not used: no dimension taken |
 
 **Intrinsics.** VGGT gives 1868 px for V2 (five frames, spread 88) and 1898 px for V1 (spread 71), a
 horizontal field of view of 54°. V2's silhouette IoU profile peaks at 1852 px, in agreement. In the
 product photos, f can't be separated from the principal point. P4 fitted about its own center gives
-f = 655 px in P3 pixels; P4 with P3's center gives 560; P3 gives 545. IoU is 0.970 to 0.972 every time.
+f = 656 px in P3 pixels; P4 with P3's center gives 561; P3 gives 546. IoU is 0.969 to 0.972 every time.
 An 88 px shift of the principal point moves f by 17 %. With the principal point held consistent, the
-two masks (Ocean's cut-out, SAM 2) differ by 2.8 % in f. P1 and P2 show the opposite case: the same
+two masks (Ocean's cut-out, SAM 2) differ by 2.7 % in f. P1 and P2 show the opposite case: the same
 photograph, fitted with principal points 58 and 56 px apart (in P1 pixels), gives f within 1.2 %.
 The dimensions don't depend on that choice, because they come from silhouettes that fit equally well
 either way. Distortion isn't modeled.
@@ -91,8 +91,8 @@ Values are in mm. "Drawn" means Ocean's drawing; the model keeps every printed d
 
 | Dimension | Drawn | Photos | Model | ± | Note |
 |---|---|---|---|---|---|
-| body width | 23.238 | P1 23.28, V2 23.16 (P2 23.29); mean 23.24 ± 0.07 | 23.238 | 0.07 | Were the body the product sheet's 0.96 in. (24.4), the drawn model would sit 0.58 mm inside the photo's outline on both sides; it doesn't. P3, the far view at about 3 px/mm, reads 22.56 and is left out. |
-| body length (no boss) | 54.00 | P1 53.91, V2 53.78 (P2 53.91); mean 53.87 ± 0.08 | 54.00 | 0.13 | 0.25 % short of the drawing; the sheet's 2.25 in. (57.2) is ruled out. P3 reads 53.72. |
+| body width | 23.238 | P1 23.28, V2 23.16 (P2 23.29); mean 23.24 ± 0.07 | 23.238 | 0.07 | Were the body the product sheet's 0.96 in. (24.4), the drawn model would sit 0.58 mm inside the photo's outline on both sides; it doesn't. P3, the far view at about 3 px/mm, reads 22.47 and is left out. |
+| body length (no boss) | 54.00 | P1 53.91, V2 53.78 (P2 53.91); mean 53.87 ± 0.08 | 54.00 | 0.13 | 0.25 % short of the drawing; the sheet's 2.25 in. (57.2) is ruled out. P3 reads 53.50. |
 | body height | 14.738 | not testable | 14.738 | exact | Top and bottom edges are rarely on the silhouette. |
 | shaft diameter | 9.525 | P1 9.463, P2 9.511 (V2 9.29) | 9.525 | exact | method check |
 | LWD-47 barrel diameter | 25.400 | P3 25.627 | 25.400 | exact | method check |

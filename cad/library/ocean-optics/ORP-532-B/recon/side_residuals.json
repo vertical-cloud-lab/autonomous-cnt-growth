@@ -108,55 +108,55 @@
  "P3": {
   "straight side (X=+6.76)": {
    "n": 55,
-   "mean_px": 2.07,
-   "median_px": 2.06,
-   "median_mm": 0.651,
-   "px_per_mm": 3.16
+   "mean_px": 2.33,
+   "median_px": 2.45,
+   "median_mm": 0.773,
+   "px_per_mm": 3.17
   },
   "chamfered side (X=-16.48)": {
-   "n": 53,
-   "mean_px": -0.04,
-   "median_px": 0.08,
-   "median_mm": 0.023,
-   "px_per_mm": 3.36
+   "n": 57,
+   "mean_px": -0.1,
+   "median_px": -0.03,
+   "median_mm": -0.008,
+   "px_per_mm": 3.37
   },
   "top edges (Y=+6.63)": {
    "n": 13,
-   "mean_px": 0.35,
-   "median_px": 0.12,
-   "median_mm": 0.039,
-   "px_per_mm": 2.99
+   "mean_px": 0.98,
+   "median_px": 0.68,
+   "median_mm": 0.226,
+   "px_per_mm": 3.0
   },
   "bottom edges (Y=-8.11)": {
    "n": 50,
-   "mean_px": -0.38,
-   "median_px": -0.45,
-   "median_mm": -0.129,
+   "mean_px": -0.6,
+   "median_px": -0.61,
+   "median_mm": -0.173,
    "px_per_mm": 3.52
   },
   "rear face (Z=-58.49)": {
-   "n": 25,
-   "mean_px": 0.92,
-   "median_px": 0.47,
-   "median_mm": 0.155,
-   "px_per_mm": 3.0
+   "n": 23,
+   "mean_px": 1.65,
+   "median_px": 1.4,
+   "median_mm": 0.469,
+   "px_per_mm": 2.99
   },
   "front face (Z=-4.49)": {
    "n": 19,
-   "mean_px": 0.37,
-   "median_px": 0.42,
-   "median_mm": 0.121,
+   "mean_px": 0.09,
+   "median_px": 0.1,
+   "median_mm": 0.03,
    "px_per_mm": 3.45
   },
   "lwd barrel": {
-   "n": 689,
-   "mean_px": 0.05,
+   "n": 686,
+   "mean_px": 0.04,
    "median_px": 0.1,
-   "median_mm": 0.021,
-   "px_per_mm": 4.6
+   "median_mm": 0.022,
+   "px_per_mm": 4.61
   },
-  "width_mm": 22.564,
-  "length_mm": 53.724
+  "width_mm": 22.473,
+  "length_mm": 53.501
  },
  "V2_6.5": {
   "straight side (X=+6.76)": {
