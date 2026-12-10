@@ -52,6 +52,10 @@ if __name__ == '__main__':
         ms = meshes_of(P_chg); four(ms, ROOT + 'mobile-industrial-robots/mir-charge-48v/render.png', 'MiR Charge 48V reconstruction',
                                      views=((30, 22, 'front, from the right'), (-30, 22, 'front, from the left'), (150, 25, 'back, from the right'), (0, 8, 'front'))); gif(ms, ROOT + 'mobile-industrial-robots/mir-charge-48v/turntable.gif')
         print('parts done')
+    if 'charger' in what and 'parts' not in what:   # the charger alone (after a change to its build only)
+        ms = meshes_of(P_chg); four(ms, ROOT + 'mobile-industrial-robots/mir-charge-48v/render.png', 'MiR Charge 48V reconstruction',
+                                     views=((30, 22, 'front, from the right'), (-30, 22, 'front, from the left'), (150, 25, 'back, from the right'), (0, 8, 'front'))); gif(ms, ROOT + 'mobile-industrial-robots/mir-charge-48v/turntable.gif')
+        print('charger done')
     if 'scene' in what:
         T = np.eye(4); c, s = math.cos(math.pi), math.sin(math.pi); T[:2, :2] = [[c, -s], [s, c]]
         T[:3, 3] = (chgm.K['dock_center_from_wall'], chgm.K['plate_y'], 0.0)

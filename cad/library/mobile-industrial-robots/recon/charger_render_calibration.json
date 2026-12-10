@@ -1,0 +1,208 @@
+{
+ "what": "MiR Charge 48V product render (MiR, https://a.storyblok.com/f/230581/4096x4096/175e1da639/charger-48v.png, served as 2000 x 1287, no alpha), calibrated from three vanishing points of LSD line segments. Third-party image not committed.",
+ "vanishing_points_px": {
+  "x_depth": [
+   3956.4,
+   -317.3
+  ],
+  "y_width": [
+   -3637.6,
+   -313.4
+  ],
+  "z_vertical": [
+   955.0,
+   15040.6
+  ]
+ },
+ "segment_residuals_deg": "width 0.00 to 0.32 (12 segments); depth 0.02 to 0.62 (10, one outlier at 1.77 dropped from the check); vertical 0.01 to 0.28 (11)",
+ "intrinsics": {
+  "principal_point_at_vp_orthocenter": {
+   "cx": 947.6,
+   "cy": 582.7,
+   "f_px": 3604.1,
+   "note": "all three VP pairs give 3604"
+  },
+  "principal_point_at_image_center": {
+   "cx": 1000.0,
+   "cy": 643.5,
+   "f_px_pairs": [
+    3576.5,
+    3737.0,
+    3683.4
+   ],
+   "f_px": 3665.6
+  },
+  "hfov_deg": 30.6,
+  "check": "vertical edges off the front face (bracket tab, foot) point to the same vertical VP within 0.2 to 1.0 deg: the front face is vertical"
+ },
+ "anchor_tests": {
+  "basis": "rotation and focal length fixed by the VPs; camera center plus the free dimensions fitted to the top-front corners (493.0, 134.9) and (1482.8, 242.5), the top's back corner at the wall (1680.5, 206.0, checked against the silhouette's back edge), the plate's floor contact line, and the left foot's floor corner (633.5, 779.6)",
+  "rows": [
+   {
+    "hypothesis": "IDEC as modeled: front face 622 wide, 237 from the wall, top 287, plate tip 487",
+    "rms_px": 70
+   },
+   {
+    "hypothesis": "width free; 237, 287, 487",
+    "rms_px": 33,
+    "width": 500
+   },
+   {
+    "hypothesis": "front-face depth free; 622, 287, 487",
+    "rms_px": 22,
+    "front_face_x": 127
+   },
+   {
+    "hypothesis": "D: width and depth free; height 287, tip 487 (foot not used)",
+    "rms_px": 2.1,
+    "width": 561,
+    "front_face_x": 161,
+    "conflict": "puts the body's bottom 6 mm above the floor and the foot 62 mm in front of the face, whose top would then be visible (it is not)"
+   },
+   {
+    "hypothesis": "height 287, foot on the floor flush with the face (0 to 30 mm set back), tip free",
+    "rms_px": 2.7,
+    "width": "491 to 520",
+    "front_face_x": "142 to 149",
+    "tip": "362 to 411"
+   },
+   {
+    "hypothesis": "width 622 or tip 487, foot flush, height free",
+    "rms_px": 2.7,
+    "width": "615 to 622",
+    "front_face_x": "175 to 180",
+    "tip": "487 to 492",
+    "height": "340 to 347"
+   }
+  ]
+ },
+ "robust_ratios": {
+  "top_depth_over_width": "0.288 +/- 0.01 in every fitting solution (IDEC's 237/622 = 0.381)",
+  "front_face_height_over_width": "0.50 (IDEC with a body 20 to 30 mm above the floor: 0.41 to 0.43)",
+  "width_over_overall_height": "1.7 to 1.8, also in the operating guide's rear view (Fig. 3.1) and front view (Fig. 4.1); IDEC's 622/287 = 2.17"
+ },
+ "docked_render_check": "Not decisive. Read by eye against the MiR250's 300 mm height, the charger's end face looks about 265 to 300 mm tall, but a calibrated measurement fails: in the robot-calibrated cameras the end face and the floor are seen at grazing angles (rays within 5 to 10 deg of the planes), and the end face's position comes out anywhere from 300 to 1500 mm from the robot's centerline (charger_render/dock_measure.py). The left foot looks flush with the front face.",
+ "conclusion": "The product render fixes the unit's proportions but not its size: the top is 0.29 times the width deep (IDEC's 237/622 = 0.38), and the front face is about twice as wide as it is tall. IDEC's 237 x 622 x 287 (487 with the plate) cannot all describe the rendered unit (IDEC's photo also shows a differently styled unit). Anchored on the 287 mm height with the foot on the floor, the front face would be about 510 wide and 147 from the wall, with the plate's tip about 390 from the wall; anchored on the 622 mm width or the 487 mm length, the front face is 175 to 180 from the wall and the height 340 to 347. Either way the front face is 140 to 190 mm from the wall, not 237. The model keeps IDEC's envelope until a measurement or MiR's drawing decides; only the anchor-independent contact layout was taken from the render.",
+ "height_anchor_solution": {
+  "W": {
+   "value": 509.3,
+   "sd": 12.1,
+   "lo": 484.3,
+   "hi": 532.9
+  },
+  "xf": {
+   "value": 146.5,
+   "sd": 4.2,
+   "lo": 136.1,
+   "hi": 156.3
+  },
+  "tip": {
+   "value": 390.2,
+   "sd": 14.3,
+   "lo": 358.6,
+   "hi": 416.3
+  },
+  "rms": {
+   "value": 3.0,
+   "sd": 1.2,
+   "lo": 0.5,
+   "hi": 6.1
+  },
+  "body_bottom_z": {
+   "value": 33.9,
+   "sd": 3.8,
+   "lo": 27.4,
+   "hi": 41.7
+  },
+  "win_TL_y": {
+   "value": -210.7,
+   "sd": 5.3,
+   "lo": -220.2,
+   "hi": -198.7
+  },
+  "win_TL_z": {
+   "value": 217.5,
+   "sd": 4.5,
+   "lo": 210.3,
+   "hi": 225.5
+  },
+  "win_BL_z": {
+   "value": 111.1,
+   "sd": 3.3,
+   "lo": 104.1,
+   "hi": 120.3
+  },
+  "win_BR_y": {
+   "value": 6.9,
+   "sd": 1.3,
+   "lo": 4.4,
+   "hi": 10.5
+  },
+  "foot_x": {
+   "value": 133.8,
+   "sd": 10.3,
+   "lo": 110.4,
+   "hi": 150.5
+  },
+  "foot_y0": {
+   "value": -188.4,
+   "sd": 7.4,
+   "lo": -207.3,
+   "hi": -177.4
+  },
+  "foot_y1": {
+   "value": -168.5,
+   "sd": 7.7,
+   "lo": -189.7,
+   "hi": -155.1
+  },
+  "foot_top_z": {
+   "value": 27.6,
+   "sd": 1.1,
+   "lo": 25.0,
+   "hi": 30.0
+  },
+  "plate_top_front_x": {
+   "value": 316.9,
+   "sd": 12.7,
+   "lo": 289.1,
+   "hi": 340.4
+  },
+  "plate_top_y0": {
+   "value": 49.5,
+   "sd": 7.7,
+   "lo": 32.0,
+   "hi": 65.3
+  },
+  "plate_top_y1": {
+   "value": 217.3,
+   "sd": 10.0,
+   "lo": 197.9,
+   "hi": 238.1
+  }
+ },
+ "contacts_D_frame": {
+  "basis": "strips segmented by color (orange), back-projected onto the plate top (z = 22.5) in solution D; ratios to the plate's top width (174 there) are the same in every solution",
+  "plate_top_width": 174,
+  "plate_top_center_y": 199,
+  "long_strips": {
+   "length": 151,
+   "width": 31,
+   "center_offset": 55
+  },
+  "short_strips": {
+   "length": 67,
+   "width": 25,
+   "center_offset": 18.5
+  },
+  "front_ends": "at the top edge of the front ramp (long 410, short 406; ramp top 411)",
+  "ratios_to_plate_top_width": {
+   "long_length": 0.868,
+   "long_width": 0.178,
+   "long_offset": 0.316,
+   "short_length": 0.385,
+   "short_width": 0.144,
+   "short_offset": 0.106
+  }
+ }
+}

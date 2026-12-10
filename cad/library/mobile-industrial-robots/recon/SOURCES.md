@@ -39,6 +39,8 @@ from them is committed. Confidence: how much a dimension read from the source ca
 | br019 | ER-FLEX brochure p. 4 (pdfimages image 19) | 1023 x 1292 |
 | ef250 | MiR's exploded MC250 render (`ef-250-ur16e-front-right-split.png`) | 1680 x 2240 |
 | charging | MiR's docked MiR250 render (`charging.png`) | 1675 x 808 |
+| chg product | MiR Charge 48V product render (`charger-48v.png`, served at 2000 x 1287 with no alpha), calibrated from vanishing points (`charger_render/`) | 2000 x 1287 |
+| og Fig. 3.1, 4.1 | MiRCharge 48V operating guide v1.3, rear view (p. 12) and front view (p. 18): proportions and the bracket arrangement | page renders |
 | ug side, ug front | MiR250 User Guide 2.1 Fig. 19.1 (p. 170) and Fig. 19.3 (p. 172), orthographic; Fig. 19.5 (p. 174) for the top view | 2.76 to 2.78 mm per pixel |
 | real g33 | yt-erflex-unbox at 0:33 | 1920 x 1080 |
 
@@ -53,6 +55,9 @@ cameras and proximity sensors located in the corners of the robot").
 - **Intrinsics:** VGGT-1B on eight frames of yt-erflex-unbox (0:30 to 0:35) at 518 px wide, scaled to
   1920 px: fx 1491 to 1526, median 1503 ([`vggt_intrinsics.py`](vggt_intrinsics.py)).
 - **Fitting and rendering:** OpenCV for the rasterized silhouettes and contours; SciPy Nelder-Mead.
+- **Vanishing points:** OpenCV's line segment detector (LSD) on the charger's product render. Segments were grouped
+  by the unit's three axes. The focal length and principal point come from the three vanishing points, and the
+  camera center from known corners, by least squares (`charger_render/`).
 - **Installed but not run:** pycolmap 4.2 and COLMAP. The only real footage shows the robot driving (and its arm
   moving), and any structure-from-motion result would be scale-free. MiR's to-scale drawings and the calibrated
   renders pin the dimensions more tightly.

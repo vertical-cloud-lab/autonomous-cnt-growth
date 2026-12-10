@@ -27,17 +27,35 @@ Sources, confidence, the docking calibrations and the datums are in [`part.yaml`
    sits 545 to 685 mm from the robot's center. A second robot in the render hides this robot's rear end, so
    the render does not fix the scale along the robot.
 
+5. **Product render, calibrated** ([`../recon/charger_render_calibration.json`](../recon/charger_render_calibration.json),
+   scripts in [`../recon/charger_render/`](../recon/charger_render/)). Line segments (LSD) along the unit's width, depth
+   and height give three vanishing points. From them: f = 3604 px, with the principal point at their orthocenter;
+   the segments fit within 0.6 deg. The camera center then comes from the body's corners and the plate's floor line
+   (2 to 3 px RMS). The contacts were segmented by color and back-projected onto the plate's top.
+   - The render fixes the unit's proportions, not its size. Its top is 0.29 times its width deep, against 0.38
+     for IDEC's 237/622.
+   - So IDEC's numbers cannot all describe the rendered unit. Every scale anchor tried puts the front face 140 to
+     190 mm from the wall, not 237.
+   - The model keeps IDEC's envelope until a measurement decides, because the robotics cell is placed from it.
+   - Two things don't depend on the scale anchor, and the model takes both from the render: the contact layout and
+     the brackets. The brackets are channels on the back face with notches in the end faces, as in the guide's rear
+     view (Fig. 3.1), not tabs out to the sides.
+
 ## What the evidence pins down
 
 - Overall size and the 487 mm length with the plate.
 - The V recess on the left and the plate on the right, offset 194 mm from the unit's center.
 - The VL-marker's V: 120 deg, 150 mm sides.
-- Four contacts, in the order +, CAN H, CAN L, -.
+- Four contacts, in the order +, CAN H, CAN L, -. Two long outer strips and two short inner ones; their sizes and
+  spacing relative to the plate come from the calibrated render.
+- The wall brackets: on the back face inside the width, with the M8 holes reached through notches in the end faces.
 
 ## What is still guessed
 
-- Plate thickness (22) and chamfer.
-- Contact sizes, and their position along the plate.
+- **The absolute body depth.** The renders say the front face is 140 to 190 mm from the wall; IDEC's numbers say 237.
+  One tape measurement settles it.
+- Plate thickness (22). The front ramp: the render shows about 90 mm, the model has a 14 mm chamfer.
+- The contacts' position along the plate.
 - The vents, the base and the bracket details.
 - The docked robot's distance from the wall: the model keeps 650 mm to its center (237 + 13 + 400), and the
   render allows ±50.

@@ -2,7 +2,8 @@
 """MiR Charge 48V charging station (Mobile Industrial Robots), reconstructed from MiR's renders and operating guide,
 the distributor's dimensioned image and the calibrated docked-robot render (reconstruction 16, 2026-12-10).
 
-    build()   CadQuery solid: wall unit (body on a base, end brackets with M8 tabs, vents), the VL-marker V recess
+    build()   CadQuery solid: wall unit (body on a base, wall brackets on the back face with M8 holes reached through
+              notches in the end faces, vents), the VL-marker V recess
               in the left part of the front face, and the floor charging plate under the right part with its
               four contacts (+, CAN H, CAN L, -)
     parts()   the same as named, colored solids for renders and checks
@@ -22,9 +23,17 @@ K = dict(depth=237.0, width=622.0, height=287.0,   # IDEC: 237 x 622 x 286 (text
          v_side=150.0, v_angle=120.0,                # MiR VL-marker V: 120 deg, 150 mm sides (MiR user guides)
          v_apex_y=-111.0,                            # apex 200 mm from the left end (operating guide Fig 4.1)
          recess=(-248.0, 17.0, 58.0, 204.0),         # V recess opening y0, y1, z0, z1 (Fig 4.1, scaled by the 622 width)
-         contacts=((-66.0, 150.0, 14.0), (-22.0, 70.0, 12.0), (22.0, 70.0, 12.0), (66.0, 150.0, 14.0)),  # (y rel, length, width)
-         contacts_x=340.0,                           # contact strip centers along x (estimate; under the MiR250's pads)
-         bracket=dict(t=4.0, depth=40.0, tab=30.0, hole=9.0),  # end brackets with M8 tabs, top and bottom (guide Fig 3.1)
+         # contact strips (y from the plate center, length, width): two long outer (+ and -), two short inner (CAN H, L).
+         # MiR's product render, calibrated (../recon/charger_render_calibration.json), as ratios of the plate's top width
+         # (long: offset 0.316, length 0.868, width 0.178; short: 0.106, 0.385, 0.144) applied to plate_w; front ends
+         # at the top edge of the plate's front chamfer
+         contacts=((-62.6, 171.9, 35.2), (-21.0, 76.2, 28.5), (21.0, 76.2, 28.5), (62.6, 171.9, 35.2)),
+         contacts_front_x=473.0,                     # plate_total - plate_chamfer
+         contacts_x=387.0,                           # center of the long strips along x (charging_plate datum)
+         # wall brackets: vertical channels on the back face at both ends, inside the 622 width, with the four M8 holes
+         # in the corners (guide Fig 3.1, rear view), reached from the front through notches in the end faces' back
+         # corners (MiR's product render); channel width, notch depth and height read off the two figures (+/- 10)
+         bracket=dict(t=4.0, width=45.0, notch_depth=40.0, notch_h=55.0, inset=10.0, hole=9.0),
          vent=dict(x0=70.0, x1=175.0, z0=60.0, z1=250.0, slots=8),  # vent panels on both ends (docked render)
          mount="4 x M8 wall holes, one in each corner",  # operating guide v1.3 p. 13 (Fig 3.1)
          dock_front_from_wall=250.0,                 # docked MiR250's front from the wall: 237 + 13 (design/robotics); the
@@ -57,6 +66,11 @@ def parts() -> dict:
     vwall = (cq.Workplane("XY").polyline([(D - 25.0 - deep, ay), (D - 25.0, ay - half), (D - 25.0, ay - half - 5),
                                           (D - 25.0 - deep - 5, ay), (D - 25.0, ay + half + 5), (D - 25.0, ay + half)])
              .close().extrude(z1 - z0).translate((0, 0, z0)))
+    b = K["bracket"]
+    for sy in (1, -1):   # notches at the back corners of both end faces, top and bottom, over the M8 holes
+        for z0 in (bh + b["inset"], H - b["inset"] - b["notch_h"]):
+            y0, y1 = sorted((sy * (Wd / 2 - b["width"]), sy * (Wd / 2 + 1.0)))
+            body = body.cut(_box(3.0, 4.0 + b["notch_depth"], y0, y1, z0, z0 + b["notch_h"]))
     out = {"body": (body.union(vwall), "#e9eaeb")}
     s = K["vent"]
     vents = None
@@ -66,15 +80,13 @@ def parts() -> dict:
             sl = _box(s["x0"], s["x1"], sy * Wd / 2 - 0.5 if sy > 0 else -Wd / 2 - 1.0, sy * Wd / 2 + 1.0 if sy > 0 else -Wd / 2 + 0.5, zc - 4.0, zc + 4.0)
             vents = sl if vents is None else vents.union(sl)
     out["vents"] = (vents, "#b9bcbf")
-    b = K["bracket"]
     br = None
-    for sy in (1, -1):
-        y_in, y_out = sy * Wd / 2, sy * (Wd / 2 + b["t"])
-        plate = _box(0.0, b["depth"], min(y_in, y_out), max(y_in, y_out), bh, H)
-        for zt in (bh, H - b["tab"]):  # M8 tabs at the top and bottom, flat on the wall
-            tab = _box(0.0, b["t"], min(y_out, y_out + sy * b["tab"]), max(y_out, y_out + sy * b["tab"]), zt, zt + b["tab"])
-            hole = (cq.Workplane("YZ", origin=(-1.0, y_out + sy * b["tab"] / 2, zt + b["tab"] / 2)).circle(b["hole"] / 2).extrude(b["t"] + 2))
-            plate = plate.union(tab.cut(hole))
+    for sy in (1, -1):   # channel on the back face: a 4 mm plate against the wall with two M8 holes (axis along x)
+        y0, y1 = sorted((sy * (Wd / 2 - b["width"]), sy * Wd / 2))
+        plate = _box(0.0, b["t"], y0, y1, bh, H)
+        for zc in (bh + b["inset"] + b["notch_h"] / 2, H - b["inset"] - b["notch_h"] / 2):
+            hole = cq.Workplane("YZ", origin=(-1.0, 0.5 * (y0 + y1), zc)).circle(b["hole"] / 2).extrude(b["t"] + 2)
+            plate = plate.cut(hole)
         br = plate if br is None else br.union(plate)
     out["brackets"] = (br, "#c9cccf")
     base = _box(0.0, K["depth"], -Wd / 2 + 10.0, -Wd / 2 + 160.0, 0.0, bh).union(   # left foot under the V recess
@@ -86,7 +98,8 @@ def parts() -> dict:
     out["charging_plate"] = (plate, "#dfe1e3")
     con = None
     for yr, ln, wd in K["contacts"]:
-        c = _box(K["contacts_x"] - ln / 2, K["contacts_x"] + ln / 2, K["plate_y"] + yr - wd / 2, K["plate_y"] + yr + wd / 2, pt - 0.5, pt + 1.0)
+        x1 = K["contacts_front_x"]
+        c = _box(x1 - ln, x1, K["plate_y"] + yr - wd / 2, K["plate_y"] + yr + wd / 2, pt - 0.5, pt + 1.0)
         con = c if con is None else con.union(c)
     out["contacts"] = (con, "#c87533")
     return out
