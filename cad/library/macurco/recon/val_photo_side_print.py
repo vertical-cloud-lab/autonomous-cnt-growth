@@ -23,7 +23,8 @@ CAM = dict(az=-88.12, el=0.89, roll=0.6, f=4161.9, px_per_mm=2.5937, offset=(9.9
 WF, WB, D, ZB = 77.4, 82.0, 53.975, 15.875                                                   # build.py envelope
 REGION = (222, 286, 22, 312)                                                                 # side wall in the photo
 ITEMS = [   # (text, weight, image x0, x1 across the depth, y0, y1 along the height): runs from step 1, read at 4x
-    ("MACURCO", "bold", 269.5, 277.5, 39, 71), ("GD-6", "bold", 269.5, 277.5, 80, 105),
+    ("MACURCO", "bold", 269.5, 277.5, 39, 68),   # the trademark sign (y 69-74, top) is left out
+    ("GD-6", "bold", 269.5, 277.5, 80, 105),
     ("DETECTOR, CONTROLLER AND TRANSDUCER.", "bold", 260, 265, 39, 167),
     ("FOR COMBUSTIBLE GAS DETECTION ONLY.", "bold", 253, 259, 39, 158),
     ("NOT SUITABLE FOR HAZARDOUS LOCATIONS.", "bold", 245, 251, 39, 164),
@@ -67,10 +68,30 @@ def find_runs(img):
     return ink
 
 
+def refine(ink, a, b, ya, yb, frac=0.3):
+    """Across-the-depth extent of one line: the contiguous columns around its peak whose ink count (within the line's
+    own run along the height) is above frac of the peak, with linear sub-pixel edges. The band edges from step 1 include
+    anti-aliasing and the neighbors' bleed, so they overstate the letter height (the pitch is only about 7.6 px)."""
+    x0, _, y0, _ = REGION
+    lo, hi = int(a) - 3, int(np.ceil(b)) + 3
+    prof = ink[ya - y0:yb - y0 + 1, lo - x0:hi - x0 + 1].sum(0).astype(float)
+    ka, kb = int(np.floor(a)) - lo, int(np.ceil(b)) - lo          # the peak must lie in the line's own band
+    k = ka + int(np.argmax(prof[ka:kb + 1])); thr = frac * prof[k]
+    i = k
+    while i > 0 and prof[i - 1] >= thr:
+        i -= 1
+    j = k
+    while j < len(prof) - 1 and prof[j + 1] >= thr:
+        j += 1
+    left = lo + i - (0.5 if i == 0 else (prof[i] - thr) / max(prof[i] - prof[i - 1], 1e-9)) + 0.5
+    right = lo + j + (0.5 if j == len(prof) - 1 else (prof[j] - thr) / max(prof[j] - prof[j + 1], 1e-9)) - 0.5
+    return left, right
+
+
 def main(photo):
     img = np.asarray(Image.open(photo).convert("RGB")).astype(float)
     h, w = img.shape[:2]
-    find_runs(img)
+    ink = find_runs(img)
     R, cdir = cam_axes(CAM["az"], CAM["el"], CAM["roll"])
     f, du, dv = CAM["f"], *CAM["offset"]
     C = TARGET + f / CAM["px_per_mm"] * cdir
@@ -83,9 +104,11 @@ def main(photo):
 
     out = []
     for text, kind, a, b, ya, yb in ITEMS:
-        P = [hit(u, v) for u in (a - 0.5, b + 0.5) for v in (ya - 0.5, yb + 0.5)]
+        ra, rb = refine(ink, a, b, ya, yb, frac=0.15 if any(ch.islower() for ch in text) else 0.3)   # thin ascenders
+        P = [hit(u, v) for u in (ra, rb) for v in (ya - 0.5, yb + 0.5)]
         ys, zs = [p[1] for p in P], [p[2] for p in P]
-        out.append(dict(text=text, weight=kind, y=round((max(ys) + min(ys)) / 2, 2), z=round((max(zs) + min(zs)) / 2, 2),
+        out.append(dict(text=text, weight=kind, band_px=[a, b], refined_px=[round(ra, 2), round(rb, 2)],
+                        y=round((max(ys) + min(ys)) / 2, 2), z=round((max(zs) + min(zs)) / 2, 2),
                         w=round(max(ys) - min(ys), 2), h=round((max(zs) - min(zs)) * np.sqrt(1 + t * t), 2)))
     a, b, ya, yb = ETL_RING
     cen, top, bot = hit((a + b) / 2, (ya + yb) / 2), hit(b, (ya + yb) / 2), hit(a, (ya + yb) / 2)

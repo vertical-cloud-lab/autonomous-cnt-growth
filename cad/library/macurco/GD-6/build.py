@@ -77,22 +77,25 @@ TEXT_DNP = dict(text="DO NOT PAINT", x=-0.6 + _dx, y=-10.35 + _dy, w=32.9, h=3.0
 # Rating text printed on the left side wall (GD-6 only), transcribed from Macurco's GD-6 side photo (photo-7, legible at
 # 4x) and placed by back-projecting each line's ink box through that photo's fitted camera onto the tapered wall
 # [recon/val_photo_side_print.py, recon/validation/side_print.json; +/-0.4, one photo pixel]. Each entry: text, weight,
-# center (y, z) on the wall, w along -Y (the reading direction, top to bottom) and h up the wall toward the front.
+# center (y, z) on the wall, w along -Y (the reading direction, top to bottom) and h up the wall toward the front
+# (each line's own ink extent, above 30 % of its peak; 15 % for mixed case, whose ascenders are thin).
 # Left out: one French line above "ETL LISTED" (too blurred to transcribe), the trademark sign and the small "c" and
 # "us" beside the ETL ring. The OX-6's side print (photo-8) is too faint to read, so the OX-6 has none.
 SIDE_PRINT = [
-    ("MACURCO", "bold", 43.45, 37.64, 12.43, 3.51), ("GD-6", "bold", 29.36, 37.79, 9.81, 3.49),
-    ("DETECTOR, CONTROLLER AND TRANSDUCER.", "bold", 25.37, 33.70, 48.50, 2.77),
-    ("FOR COMBUSTIBLE GAS DETECTION ONLY.", "bold", 27.04, 31.25, 45.11, 3.11),
-    ("NOT SUITABLE FOR HAZARDOUS LOCATIONS.", "bold", 25.88, 28.26, 47.37, 3.13),
-    ("RATED FOR 12 TO 48 VDC (3.0 W MAX.).", "bold", 29.60, 25.03, 39.85, 3.42),
-    ("12 TO 24 VAC (47 TO 63 HZ, 5VA MAX.). USE CLASS 2 POWER SUPPLY ONLY.", "bold", 9.27, 22.24, 80.44, 3.09),
-    ("CE", "regular", -0.52, 37.54, 7.19, 4.97),
-    ("ETL LISTED", "bold", -20.11, 34.18, 14.69, 2.41),
-    ("Conforms to Std. UL", "regular", -20.51, 31.74, 22.97, 2.87),
-    ("2075 and ULC S588", "regular", -20.54, 28.74, 22.97, 2.87),
-    ("Methane (NG) Only", "regular", -20.20, 25.55, 22.22, 3.24),
-    ("Intertek", "bold", -42.75, 26.91, 10.18, 2.36), ("4006280", "bold", -42.40, 23.90, 10.93, 2.37),
+    ("MACURCO", "bold", 44.02, 37.66, 11.31, 3.54),
+    ("GD-6", "bold", 29.36, 37.40, 9.80, 2.85),
+    ("DETECTOR, CONTROLLER AND TRANSDUCER.", "bold", 25.37, 33.67, 48.49, 1.84),
+    ("FOR COMBUSTIBLE GAS DETECTION ONLY.", "bold", 27.03, 30.98, 45.10, 1.83),
+    ("NOT SUITABLE FOR HAZARDOUS LOCATIONS.", "bold", 25.87, 28.09, 47.35, 1.81),
+    ("RATED FOR 12 TO 48 VDC (3.0 W MAX.).", "bold", 29.60, 25.07, 39.83, 1.76),
+    ("12 TO 24 VAC (47 TO 63 HZ, 5VA MAX.). USE CLASS 2 POWER SUPPLY ONLY.", "bold", 9.27, 22.13, 80.43, 2.23),
+    ("CE", "regular", -0.52, 37.56, 7.19, 4.65),
+    ("ETL LISTED", "bold", -20.10, 34.89, 14.69, 2.20),
+    ("Conforms to Std. UL", "regular", -20.51, 31.55, 22.96, 2.34),
+    ("2075 and ULC S588", "regular", -20.54, 28.39, 22.96, 2.65),
+    ("Methane (NG) Only", "regular", -20.20, 25.13, 22.21, 2.33),
+    ("Intertek", "bold", -42.75, 26.74, 10.17, 1.90),
+    ("4006280", "bold", -42.41, 23.75, 10.93, 1.80),
 ]
 SIDE_PRINT_ETL = dict(y=-42.68, z=34.89, d=10.1, line=0.6)   # ETL mark: ring (10.35 x 9.78 measured) with ETL inside
 # rear (front-frame x, y)

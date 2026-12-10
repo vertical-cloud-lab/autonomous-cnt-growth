@@ -334,7 +334,7 @@ reconstruction:
   confidence: high (position), medium (font, emboss height)
   model_part: text_do_not_paint
 - feature: printed rating text, left side wall (GD-6 only)
-  value_mm: 14 lines and marks, y -47.9 to 49.7, z 20.7 to 40.0; ETL ring dia 10.1
+  value_mm: 14 lines and marks, y -47.9 to 49.7, z 21.0 to 39.9; ETL ring dia 10.1
   source: photo-7 read at 4x (text); each line's box back-projected through photo-7's fitted camera onto the tapered wall
     (recon/val_photo_side_print.py, validation/side_print.json)
   confidence: high (text, line boxes +/-0.4); medium (font); one blurred French line left out; the OX-6's side print (photo-8)
