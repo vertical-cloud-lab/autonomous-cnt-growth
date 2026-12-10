@@ -26,7 +26,7 @@ Side-by-sides with the photos were made in `/tmp` and are not committed.
 | Base ring flange (comes off with the cover) | 120.4 x 5.2 | 1.6, 0.3 | five fitted circles; P7 shows a bare plate |
 | Hang-down axes | Y -18.29, 80 apart | 0.4 | S35 fittings fitted in P1 at the published spacing |
 | S35 fitting body and O-ring OD | 31.98, 31.78 | 1.0, 0.7 | P1 limbs; O-ring band 48.65 to 53.12 below the mounting face |
-| Mounting holes (M6 clearance) | 7.3 at X +-74.95, Y -51.22 and 30.56 | 0.4, 1.0 | back-projected in P1 (the +X pair is mirrored) |
+| Mounting holes (M6 clearance) | 7.3 at X +-74.95, Y -51.22 and 30.56 | 0.4, 1.0 | back-projected in P1; +X pair mirrored, the back one confirmed in P8 to about 1 mm |
 | Clamp blocks | 15.9 x 12.1 x 9.0, inner end r 62.6 | 0.8, 0.6, 0.3, 1.0 | back-projected in P1 |
 | Connectors (two, on the -X face) | Y 43.07 and 9.61 (33.5 apart), Z 9.7 and 9.2, face 17.1 | 1.5 across the ray, 0.8 | back-projected in P1 at a 10.4 mm standoff |
 | Movement block (an upright plate) | 62.6 wide, 10.5 deep, 50.5 tall; face at Y -10.8 | 0.4, 1.0, 0.6, 0.6 | P8 through P1's camera; width from P7 |
@@ -58,8 +58,8 @@ P7's own unit has no posts.
 ## What is still guessed
 
 The cover's wall (4.15 mm) and the role of the band under it; the ring's bore (102 mm, at least 100.4 so the posts
-pass through it); the block toes over the ring's flange (stepped in P7, depth not seen); the connector standoff (10.4 +- 2.1 mm: the 13 mm bodies must clear the 18.93 mm plate, and the silhouette IoU stays within 0.01 from 6 to 20 mm), which slides both connectors along the P1 ray (Y -3.2 and Z +1.27 per mm), and their type; the +X mounting
-holes and the back-right block (mirrored); the S35 fitting's end below the O-ring and the hook wires; everything
+pass through it); the block toes over the ring's flange (stepped in P7, depth not seen); the connector standoff (10.4 +- 2.1 mm: the 13 mm bodies must clear the 18.93 mm plate, and the silhouette IoU stays within 0.01 from 6 to 20 mm), which slides both connectors along the P1 ray (Y -3.2 and Z +1.27 per mm), and their type; the +X front mounting
+hole and the back-right block (mirrored; P8 shows the +X back hole where the mirror puts it, to about 1 mm); the S35 fitting's end below the O-ring and the hook wires; everything
 inside the movement block, how far the coil disc stands proud of it (4 mm), and the yellow board's thickness and
 everything of it below the sliver (a 1.6 mm card standing on the plate). The NW10 port's depth along its camera ray is loose: the
 back-projection from its 30 mm OD and an arc fit land 33 mm apart on one ray; the silhouette fit, constrained

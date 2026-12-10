@@ -39,7 +39,8 @@ Z_COVER_BOT = T + 10.10                  # cover's lower edge (+-0.3; joint fit 
 R_RING, H_RING = 60.2, 5.2               # base ring flange: outer radius (+-0.8) and height above the plate (+-0.3)
 R_SPIGOT = 56.3                          # band between the flange top and the cover (+-0.7), ring_circles.json
 XB, YB = -0.35, -18.29                   # beam center: X on the cover axis (+-2, assumed), Y +-0.4
-HOLES = [(-74.95, -51.22), (-74.95, 30.56), (74.95, -51.22), (74.95, 30.56)]  # -X pair measured (+-1); +X mirrored
+HOLES = [(-74.95, -51.22), (-74.95, 30.56), (74.95, -51.22), (74.95, 30.56)]  # -X pair measured in P1 (+-1); +X mirrored
+# (P8 shows the +X back hole at X 74.1 to 74.8, Y 30.2 to 31.2: measure_p8.py mount_holes; the +X front one is unseen)
 HOLE_D = 7.3                             # (+-0.4) through, for M6
 BLOCK_L, BLOCK_W, BLOCK_H = 15.9, 12.1, 9.0   # clamp blocks: radial length, width, height (+-0.8, +-0.6, +-0.3)
 BLOCK_R_IN = 62.6                        # inner end from the cover axis (+-1.0)
@@ -342,7 +343,7 @@ DATUMS = {
     "mounting_face": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, -1.0),
                       "note": "base plate underside; the fittings and the NW10 port hang below it"},
     **{f"mount_hole_{i + 1}": {"origin": (x, y, 0.0), "normal": (0.0, 0.0, -1.0),
-                               "note": f"through hole {HOLE_D} mm (M6); " + ("measured" if x < 0 else "mirrored, not seen")}
+                               "note": f"through hole {HOLE_D} mm (M6); " + ("measured" if x < 0 else "mirrored; P8 confirms it to about 1 mm" if y > 0 else "mirrored, not seen")}
        for i, (x, y) in enumerate(HOLES)},
     "cover_top": {"origin": (XC, YC, Z_COVER_TOP), "normal": (0.0, 0.0, 1.0),
                   "note": "the cover with its base ring lifts straight up once the four block screws are loosened; "

@@ -83,7 +83,11 @@ def main(video_id: str = "ZTEqvWVmfxQ") -> None:
             f"fit_dog_azimuth.py: P1 silhouette IoU in the fitting boxes {DG['iou_fitting_boxes']}", "medium"),
         dim("mounting hole diameter (M6 clearance)", B.HOLE_D, 0.4, "measure_p1.py back-projection onto the plate top (7.13 and 7.46)",
             "medium"),
-        dim("mounting holes X (-X pair; +X pair mirrored)", B.HOLES[0][0], 1.0, "measure_p1.py", "medium"),
+        dim("mounting holes X (-X pair; +X pair mirrored)", B.HOLES[0][0], 1.0,
+            f"measure_p1.py; P8 shows the +X back hole at X {P8['mount_holes']['plus_x_back']['xy'][0]} (directly) or "
+            f"{P8['mount_holes']['plus_x_back_relative_to_minus_x'][0]} (relative to the -X back hole), Y "
+            f"{P8['mount_holes']['plus_x_back']['xy'][1]} or {P8['mount_holes']['plus_x_back_relative_to_minus_x'][1]}: the mirror "
+            "holds to about 1 mm (measure_p8.py)", "medium"),
         dim("mounting holes Y (front / back)", B.HOLES[0][1], 1.0, f"measure_p1.py (back hole at Y {B.HOLES[1][1]})", "medium"),
         dim("clamp block radial length", B.BLOCK_L, 0.8, "measure_p1.py front-left block corners", "medium"),
         dim("clamp block width", B.BLOCK_W, 0.6, "measure_p1.py (11.7 and 12.6)", "medium"),
@@ -247,7 +251,7 @@ def main(video_id: str = "ZTEqvWVmfxQ") -> None:
         "datums": datums,
         "joints": [
             f"mounting: four M6 clearance holes {B.HOLE_D} mm through the {B.T} mm plate onto the user's bracket (P9, P11, P13 show "
-            "brackets); the -X pair is measured, the +X pair mirrored",
+            "brackets); the -X pair is measured, the +X pair mirrored (P8 confirms the back one to about 1 mm)",
             "hang-downs: an S35 glass socket seats on each fitting's black O-ring and is held by an S35 clip (S2); the glass tubes are the "
             "user's (not modeled)",
             "vacuum: NW10 (KF10) flange, sealing face down: centering ring and clamp to the pumping line",
@@ -262,7 +266,7 @@ def main(video_id: str = "ZTEqvWVmfxQ") -> None:
                           {"name": "S35 seat sphere", "stated_mm": 35.0, "model_mm": MC["published"]["s35_seat_sphere_d_mm"]}],
             "envelope_1pct": "plate 169.7 x 125.8 (+-0.6 % and +-0.7 %), height 79.9 (+-0.6 %), cover 118.9 (+-0.7 %): inside 1 %",
             "mating": "hang-down axes +-0.4 mm in Y and on the published 80 mm; S35 O-ring OD +-1.3 %; mounting holes +-1 mm (the +X pair "
-                      "unseen); the NW10 port's position is the weak point: +-17 mm along one camera ray",
+                      "mirrored, the back one confirmed in P8); the NW10 port's position is the weak point: +-17 mm along one camera ray",
             "silhouettes": f"P1 IoU {vv['P1']['iou']} (cover {vv['P1']['iou_by_region']['cover']}), P2 {vv['P2']['iou']}, P8 (cover off) "
                            f"{vv['P8']['iou']}, P7 movement {P7['iou_by_region']['movement']} and beam {P7['iou_by_region']['beam']}",
             "self_check": "recon/check_model.py: no interference above 0.5 mm3 in either state; published sizes exact",
@@ -273,7 +277,8 @@ def main(video_id: str = "ZTEqvWVmfxQ") -> None:
             "the block toes over the ring's flange (stepped in P7, depth not seen)",
             "the connector standoff (10.4 +- 2.1 mm, from the plate thickness) and the connector type (circular, DIN-style look); "
             "nothing behind the -X face",
-            "the +X mounting holes and the back-right clamp block (mirrored, not seen)",
+            "the +X front mounting hole and the back-right clamp block (mirrored, not seen; the +X back hole is seen in P8 and agrees with "
+            "the mirror to about 1 mm)",
             "the S35 fitting below the O-ring (2.7 mm rounded end) and the hook wires' shape",
             "everything inside the movement block; how far the coil disc stands proud of it (4 mm)",
             "the yellow board's thickness (1.6 mm) and everything of it below the sliver seen above the block (modeled standing on "

@@ -71,6 +71,33 @@
   ],
   "note": "seen in P7 too; measure_p7.py takes P7's camera height from its drop below the block"
  },
+ "mount_holes": {
+  "minus_x_back": {
+   "p8_px": [
+    70.54,
+    126.25
+   ],
+   "xy": [
+    -74.27,
+    29.55
+   ]
+  },
+  "plus_x_back": {
+   "p8_px": [
+    306.1,
+    94.01
+   ],
+   "xy": [
+    74.78,
+    30.23
+   ]
+  },
+  "plus_x_back_relative_to_minus_x": [
+   74.1,
+   31.24
+  ],
+  "note": "the +X front hole falls in the collage's next photo; 0.5 P8 px moves a center by up to 0.4 mm in X and 0.8 mm in Y"
+ },
  "block": {
   "x_center": -0.3,
   "front_y": -10.84,

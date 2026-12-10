@@ -6,6 +6,8 @@ by one similarity (SIFT matches, RANSAC; about 0.4 P8 px median residual), so th
 two shots and P1's calibrated camera, at the final scale, serves P8 too: P8 pixel -> P1 pixel -> ray.
 
 Measured here:
+* the +X back mounting hole, hidden by the cover in P1 (the model mirrors the -X pair): the darkness-weighted center of
+  each back hole, back-projected onto Z = T, compared with the -X back hole measured the same way;
 * the sample-side hang-down hole in the plate top (where the wire enters), back-projected onto Z = T: an independent
   check of the hang-down axis (X, Y) and so of the scale k (the counter-side hole is hidden by a clamp block);
 * two vertical posts beside the movement (not in the model before): bases on Z = T, heights from the vertical line
@@ -114,6 +116,31 @@ def yellow_strip(src: Path) -> np.ndarray:
     return cv2.dilate(m, np.ones((3, 3), np.uint8))
 
 
+MOUNT_HOLE_BOXES = {"minus_x_back": (58, 120, 80, 132), "plus_x_back": (296, 88, 318, 100)}   # P8 px (x0, y0, x1, y1)
+MODEL_MINUS_X_BACK = (-74.95, 30.56)    # build.py HOLES, measured in P1
+
+
+def mount_holes(cam: P8Cam, src: Path) -> dict:
+    """Darkness-weighted centers of the two back mounting holes, back-projected onto the plate top. The estimator is
+    biased (the dark part of a hole seen from above is its far wall), so the +X hole is also placed relative to the -X
+    one, measured the same way: the two readings bracket it."""
+    g = cv2.cvtColor(cv2.imread(str(find_p1_file(src, P8_FILE))), cv2.COLOR_BGR2GRAY).astype(float)
+    res = {}
+    for name, (x0, y0, x1, y1) in MOUNT_HOLE_BOXES.items():
+        p = g[y0:y1, x0:x1]
+        bg = float(np.median(g[y0 - 4:y1 + 4, x0 - 6:x1 + 6]))
+        thr = 0.5 * (p.min() + bg)
+        ys, xs = np.nonzero(p < thr)
+        w = thr - p[ys, xs]
+        uv = (x0 + float((xs * w).sum() / w.sum()), y0 + float((ys * w).sum() / w.sum()))
+        res[name] = {"p8_px": [round(uv[0], 2), round(uv[1], 2)], "xy": [round(float(v), 2) for v in cam.on_top(uv)[:2]]}
+    d = np.subtract(res["plus_x_back"]["xy"], res["minus_x_back"]["xy"])
+    res["plus_x_back_relative_to_minus_x"] = [round(MODEL_MINUS_X_BACK[0] + float(d[0]), 2), round(MODEL_MINUS_X_BACK[1] + float(d[1]), 2)]
+    res["note"] = ("the +X front hole falls in the collage's next photo; 0.5 P8 px moves a center by up to 0.4 mm in X and "
+                   "0.8 mm in Y")
+    return res
+
+
 def block_fit(cam: P8Cam, sam_dir: Path, src: Path) -> dict:
     sam = np.load(sam_dir / "P8_movement_mask.npy").astype(np.uint8)
     x0, y0, x1, y1 = BLOCK_ROI
@@ -195,6 +222,7 @@ def main(src_root: str, sam_dir: str) -> None:
     sc = cam.on_top(PICKS["screw_on_plate"])
     out["screw_on_plate"] = {"xyz": [round(float(v), 2) for v in sc], "note": "seen in P7 too; measure_p7.py takes P7's camera "
                              "height from its drop below the block"}
+    out["mount_holes"] = mount_holes(cam, src)
     out["block"] = block_fit(cam, Path(sam_dir), src)
     (HERE / "results/p8_interior.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items() if k != "registration_p8_to_p1"}, indent=1))
