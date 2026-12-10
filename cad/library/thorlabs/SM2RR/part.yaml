@@ -1,0 +1,25 @@
+part_number: "SM2RR"
+vendor: Thorlabs
+manufacturer: Thorlabs
+description: "SM2 retaining ring for 2 in. lens tubes and mounts"
+link: https://www.thorlabs.com/item/SM2RR
+price_usd: {value: 8.15, basis: fetched, date: 2026-12-10}
+used_in: ["design/in-situ C7 (retains the two 50 mm filters in the filter cell)"]
+frame: "+Z along the axis, origin at the center of the face that bears on the optic; spanner-slot face at z = 2.54"
+vendor_cad:
+  terms: "Thorlabs offers STEP, DXF, SolidWorks and PDF drawings on the item page without sign-in; no redistribution grant found (2026-12-10): cached, not committed."
+  files:
+    - file: SM2RR-0029-e0w.step
+      url: https://media.thorlabs.com/globalassets/items/s/sm/sm2/sm2rr/0029-e0w.step
+      sha256: f818ad422c6732125d3d2206d7ebf01e06ffdf9a2bcddf9f52e5a6dc83e80b7f
+      bytes: 60227
+      to_part_frame: {translate: [93.411, 0.249, -48.191]}
+  drawing: {url: "https://media.thorlabs.com/globalassets/items/s/sm/sm2/sm2rr/0029-e0w.pdf"}
+reconstruction:
+  - {feature: "external thread", value_mm: "SM2 (2.035-40), 51.69 major dia", source: "Thorlabs drawing SM2RR rev A", confidence: "high"}
+  - {feature: "thickness", value_mm: "2.5 (0.10 in.)", source: "Thorlabs drawing", confidence: "high"}
+  - {feature: "bore", value_mm: "48.3 (1.90 in.)", source: "Thorlabs drawing", confidence: "high"}
+  - {feature: "spanner slots for SPW801 and SPW604", value_mm: "width and depth agent-drawn", source: "Thorlabs drawing (no dimensions)", confidence: "low"}
+datums:
+  bearing_face: {origin: [0, 0, 0], normal: [0, 0, -1], thread: 'SM2 2.035-40 external', mates: 'edmund-optics/19-346 face_object_side'}
+  spanner_face: {origin: [0, 0, 2.54], normal: [0, 0, 1]}

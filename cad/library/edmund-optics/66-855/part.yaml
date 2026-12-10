@@ -1,0 +1,13 @@
+part_number: "66-855"
+vendor: Edmund Optics
+manufacturer: Edmund Optics
+description: "24 V power supply with tinned leads (USA), for the #73-830 backlight"
+link: https://www.edmundoptics.com/p/24v-power-supply-with-tinned-leads-cdeb26f1/21360/
+price_usd: {value: 95.00, basis: fetched, date: 2026-12-10}
+used_in: ["design/in-situ C4 (backlight supply; not placed in the model)"]
+frame: "Envelope only: base at z = 0."
+vendor_cad: {terms: "No STEP or dimensions on Edmund's page (2026-12-10). Envelope only.", files: []}
+reconstruction:
+  - {feature: "60 x 45 x 35 wall-plug body with US blades", source: "agent-assumed envelope (no dimensions published)", confidence: "low"}
+datums:
+  base: {origin: [0, 0, 0], normal: [0, 0, -1]}
