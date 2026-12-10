@@ -27,7 +27,7 @@ fidelity:
   result: mating features (KF profile, ring and clamp seats) from the standard; body outline not checked against a drawing
   visual_check: render compared with Lesker's product photo
   not_faithful: the claw body is drawn from photos without dimensions; only the screw and the grip line set fits
-render: render.png, made by design/growth/cad/render_library.py
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
 vendor_cad:
   terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
     lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/QF-SSC-ALM/ and list it under vendor_cad.files (file, sha256,

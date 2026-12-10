@@ -1,0 +1,47 @@
+vendor: MKS Instruments
+vendor_slug: mks-instruments
+part_number: AA01A13TGAS3B00000
+description: alpha-Baratron AA01A capacitance manometer, 1000 Torr full scale, 0.25 % of reading, KF16, 15-30 VDC in, 0-10 VDC out (option, not
+  placed)
+link: https://www.lesker.com/gauges/mks-aa01a-abaratron-capacitance-manometer/part/aa01a13tgas3b00000
+price_usd: 1,506.00 (Lesker page, 2026-12-10); 1,405 at MKS (2026-12-10)
+bom: [design/growth/bom.csv, G45]
+units: mm
+frame: KF16 sealing face at z = 0 facing -z; port, body and connector along +z
+cad_source:
+  vendor_step: neither MKS nor Lesker lists a 3D model for the AA01A (checked 2026-12-10)
+  drawing: MKS dimensional drawing a-baratron-AA01-DIM.pdf (https://api.p1.mks.com/medias/sys_master/resources/h42/he6/9954651734046/a-baratron-AA01-DIM/a-baratron-AA01-DIM.pdf),
+    the same as Lesker's DWG-IG-a-baratron-AA01.svg
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: body diameter x length, value_mm: 65.0 x 74.7, source: 'MKS drawing: 2.56 in., 2.94 in.', confidence: high}
+- {name: body face to the KF16 sealing face, value_mm: '40.4', source: 'MKS drawing: 1.59 in.', confidence: high}
+- {name: connector protrusion, value_mm: 5.0 (15-pin D-sub), source: 'MKS drawing: 0.20 in.; shell size from the DE-15 standard', confidence: 'high
+    (protrusion), medium (shell)'}
+- {name: port tube OD, value_mm: '12.7', source: agent-proposed (not dimensioned), confidence: low}
+- {name: KF16 flange OD, value_mm: '29.97', source: 'Lesker spec table: KF16 (1.18 in.)', confidence: high}
+- {name: KF16 face counterbore for the ring lip, value_mm: 17.53 x 2.0 deep, source: 'diameter: Lesker KF technical note Figure 6C (0.69 in.);
+    depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
+datums:
+  kf_face: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: KF16 sealing face; body along +z}
+  rear: {origin: [0, 0, 115.1], normal: [0, 0, 1], xref: [1, 0, 0], note: 'rear face: D-sub, RUN LED and ZERO button; leave about 60 mm for the
+      plug and cable bend'}
+joints:
+- KF16 joint (QF16-075-SRV ring, QF16-075-C clamp); if G45 is taken it would sit on the exhaust 6-way's -z port through KF40-to-KF16 reducing
+  (G45 note), replacing the QF40-150-SB blank
+- rear face needs about 60 mm for the D-sub plug and its cable bend; mount any way except upside down (Lesker spec table)
+fidelity:
+  compared_to: the numbers printed on the maker's drawing, measured on the reconstruction by /tmp-only script fidelity.py (bounding box, sections,
+    cylinder faces, hole axes)
+  checks:
+  - {name: 'overall length, KF16 face to connector', stated_mm: 120.1, model_mm: 120.09, diff_pct: -0.01, mating: false}
+  - {name: body diameter, stated_mm: 65.0, model_mm: 65.0, diff_pct: 0.0, mating: false}
+  - {name: KF16 face to the rear face (40.4 + 74.7), stated_mm: 115.1, model_mm: 115.1, diff_pct: 0.0, mating: true}
+  - {name: KF16 flange OD, stated_mm: 29.97, model_mm: 29.972, diff_pct: 0.01, mating: true}
+  result: 4 stated dimensions, largest difference 0.01 % (target under 2 %)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: the two flats or ridges at the body's split line are drawn as a thin band; port tube OD assumed
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: neither MKS nor Lesker lists a 3D model for the AA01A (checked 2026-12-10)
+  files: []

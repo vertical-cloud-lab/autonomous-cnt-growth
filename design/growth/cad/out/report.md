@@ -1,6 +1,6 @@
 # Growth module CAD report
 
-Built by `design/growth/cad/model.py` at commit `439f224` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
+Built by `design/growth/cad/model.py` at commit `3882fca` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
 
 | Part | Material | Volume (cm3) | Mass (g) | BOM line | Assembly step |
 |---|---|---|---|---|---|
@@ -9,7 +9,7 @@ Built by `design/growth/cad/model.py` at commit `439f224` (the commit before the
 | hw_inlet_kf | aluminum 6061 | 36.6 | 99 | G49; G114 | 14 |
 | tube_seal | stainless 304 | 43.7 | 350 | G14 | 14 |
 | gate_adapter | stainless 304 | 189.8 | 1519 | G35 | 13 |
-| gate_ring | aluminum 6061 | 27.9 | 75 | G37 | 13 |
+| gate_ring | aluminum 6061 | 25.1 | 68 | G37 | 13 |
 | gate_valve | aluminum | 2005.4 | not modeled | G16 | 13 |
 | gate_valve_gate | aluminum | 45.2 | not modeled | G16 | 13 |
 | gate_claws | aluminum 6061 | 22.2 | 60 | G38 | 13 |
@@ -33,16 +33,16 @@ Built by `design/growth/cad/model.py` at commit `439f224` (the commit before the
 | exhaust_cross | stainless 304 | 80.5 | 644 | G22 | 15 |
 | pressure_gauge | envelope | 139.1 | not modeled | G43 | 15 |
 | exhaust_blank | stainless 304 | 8.1 | 65 | G113 | 15 |
-| hygrometer_flange | stainless 316 | 16.5 | not modeled | G119 | 15 |
-| hygrometer | envelope | 54.1 | not modeled | G44; G120 | 15 |
+| hygrometer_flange | stainless 316 | 15.5 | not modeled | G119 | 15 |
+| hygrometer | envelope | 54.6 | not modeled | G44; G120 | 15 |
 | vent_reducer | stainless 304 | 14.7 | 118 | G47 | 15 |
-| vent_valve | stainless 304 | 402.3 | 3219 | G42 | 15 |
+| vent_valve | stainless 304 | 1006.3 | 8050 | G42 | 15 |
 | vent_reducer_2 | stainless 304 | 14.7 | 118 | G47 | 15 |
-| vent_check_valve | stainless 304 | 149.2 | 1193 | G112 | 15 |
+| vent_check_valve | stainless 304 | 145.7 | 1165 | G112 | 15 |
 | pump_valve | aluminum | 858.4 | not modeled | G39 | 15 |
 | pump_valve_solenoid | aluminum | 42.5 | not modeled | G41 | 15 |
 | drop_reducer | stainless 304 | 14.7 | 118 | G47 | 15 |
-| pump | envelope | 6356.9 | not modeled | G40 | 3 |
+| pump | envelope | 6399.7 | not modeled | G40 | 3 |
 | pump_reducer | stainless 304 | 8.7 | 69 | G111 | 15 |
 | exhaust_line | stainless 304 | 250.8 | 2006 | G23 | 15 |
 | hw_exhaust_kf | stainless 304 | 146.3 | 1171 | G49; G114 | 15 |

@@ -39,7 +39,7 @@ fidelity:
   not_faithful: Vaisala publishes no CAD for this flange; the wrench flats' orientation is assumed. Figure 20 shows the face recess 1.0 deep and
     the rim 3.5 thick; the shared KF40 profile draws 2.0 and 3.05 (the centering-ring lip enters 1.8 mm), to reconcile with the KF profile measured
     on Accu-Glass's STEP
-render: render.png, made by design/growth/cad/render_library.py
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
 vendor_cad:
   terms: Vaisala publishes no CAD for the 225220SP (checked 2026-12-10)
   files: []

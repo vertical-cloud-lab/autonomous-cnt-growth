@@ -53,7 +53,7 @@ fidelity:
   visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
   not_faithful: housing curves, fins and the fan grille are simplified; Agilent's 3D model could not be fetched (403 from the runner and from
     the lab tunnel), so the reconstruction is checked only against drawing S5215
-render: render.png, made by design/growth/cad/render_library.py
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
 vendor_cad:
   terms: Agilent's '3D model' page (https://www.agilent.com/en/promotions/download-idp-3-dry-scroll-pump-3d-model) offers 'IDP-3 3D Drawing.zip'
     without a sign-in; the site-wide terms of use forbid public redistribution, so it is never committed. agilent.com refuses the zip (https://www.agilent.com/cs/library/downloads/IDP-3%203D%20Drawing.zip)

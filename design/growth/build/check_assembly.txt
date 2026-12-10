@@ -1,10 +1,42 @@
 ok   step 2: shelf slides in along [0, 0, -1] clear
-ok   step 3: pump slides in along [0, 1, 0] clear
+ok   step 2: shelf_screws slides in along [0, 0, -1] clear
+ok   step 3: controls_hangers slides in along [0, 0, -1] clear
 ok   step 3: controls_box slides in along [0, 1, 0] clear
+ok   step 3: controls_hanger_screws slides in along [0, 1, 0] clear
+ok   step 3: limit_controllers slides in along [0, 1, 0] clear
+ok   step 3: pump slides in along [0, 0, -1] clear
+ok   step 3: heater_supply slides in along [0, 0, -1] clear
+ok   step 3: daq slides in along [0, 0, -1] clear
+ok   step 3: daq_screws slides in along [0, 0, -1] clear
+ok   step 3: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 3: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 3: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 3: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 3: tool '2.5 mm hex key (M4 button head)' has room
+ok   step 3: tool '2.5 mm hex key (M4 button head)' has room
+ok   step 4: frame_top slides in along [0, 0, -1] clear
 ok   step 4: deck slides in along [0, 0, -1] clear
-ok   step 5: gas_panel slides in along [0, 0, -1] clear
+ok   step 4: deck_screws slides in along [0, 0, -1] clear
+ok   step 5: gas_panel_posts slides in along [0, 0, -1] clear
+ok   step 5: gas_panel slides in along [0, -1, 0] clear
+ok   step 5: gas_panel_screws slides in along [0, -1, 0] clear
 ok   step 6: cell_stand slides in along [0, 0, -1] clear
+ok   step 6: cell_stand_screws slides in along [0, 0, 1] clear
 ok   step 6: furnace_riser slides in along [0, 0, -1] clear
+ok   step 6: furnace_riser_screws_low slides in along [0, 0, 1] clear
+ok   step 6: furnace_riser_screws slides in along [0, 0, -1] clear
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '5 mm hex key (M8 button head)' has room
+ok   step 6: tool '5 mm hex key (M8 button head)' has room
+ok   step 6: tool '5 mm hex key (M8 button head)' has room
+ok   step 6: tool '5 mm hex key (M8 button head)' has room
 ok   step 7: cell_cross slides in along [0, 0, -1] clear
 ok   step 8: heater slides in along [0, 0, 1] clear
 ok   step 8: stage_flange slides in along [0, 0, 1] clear

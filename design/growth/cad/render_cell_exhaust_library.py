@@ -29,8 +29,9 @@ GROWTH = [
     "kurt-j-lesker/CV0150SVQF", "kurt-j-lesker/C41411000", "kurt-j-lesker/SE024D3XX", "kurt-j-lesker/MH-QF-B24",
     "kurt-j-lesker/QF25XQF16", "kurt-j-lesker/QF25-100-SRV", "kurt-j-lesker/QF25-100-C", "kurt-j-lesker/QF16-075-SRV",
     "kurt-j-lesker/QF16-075-C", "agilent/IDP3B01", "vaisala/225220SP", "vaisala/DMT153A2AA1A1A0A0N",
+    "mks-instruments/AA01A13TGAS3B00000", "mks-instruments/0248D-10000SV",   # options G45, G46 (not placed)
 ]
-COLOR = {"agilent": "#3d5a80", "vaisala": "#8d99ae"}
+COLOR = {"agilent": "#3d5a80", "vaisala": "#8d99ae", "mks-instruments": "#6c757d"}
 
 
 def render(rel: str, size=(1200, 700)) -> Path:
