@@ -21,7 +21,7 @@ H_BODY, D_SHOULDER = 80.0, 49.5          # drawing: 3.15 in. high; 1.95 in. to t
 H_FRONT, D_FRONT = 45.0, 71.1 - 6.4      # drawing: 1.77 in. high front section; 2.80 in. less the toggle
 TOGGLE = (12.0, 10.0, 6.4)               # toggle width per pole (estimate), height (estimate), protrusion 0.25 in. (drawing)
 TERM_PITCH = 66.0                        # drawing: 2.60 in. between terminal screws
-CLIP = (8.0, 6.0)                        # DIN clip tab below the body: height, depth (estimate)
+CLIP_SLOT = (4.0, 4.0, 3.0)               # screwdriver slot in the flush DIN clip slider: width, height, depth (estimate)
 
 DATUMS = {
     "rail_seat": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, -1.0), "note": "rail centerline at mid-height (medium confidence)"},
@@ -42,7 +42,8 @@ def drawing() -> cq.Workplane:
         body = body.union(L.box(xc - TOGGLE[0] / 2 + 0.5, xc + TOGGLE[0] / 2 - 0.5, -TOGGLE[1] / 2, TOGGLE[1] / 2, D_FRONT, D_FRONT + TOGGLE[2]))
         for s in (1, -1):  # terminal screw access holes
             body = body.cut(L.cyl(2.6, D_SHOULDER - 8.0, D_SHOULDER + 1.0, xc, s * TERM_PITCH / 2))
-    body = body.union(L.box(-W / 2 + 2, W / 2 - 2, -H_BODY / 2 - CLIP[0], -H_BODY / 2, 0.0, CLIP[1]))
+    # the clip slider sits flush with the bottom face (the drawing's 3.15 in. is the overall height): only its slot is drawn
+    body = body.cut(L.box(-CLIP_SLOT[0] / 2, CLIP_SLOT[0] / 2, -H_BODY / 2 - 1.0, -H_BODY / 2 + CLIP_SLOT[1], 1.5, 1.5 + CLIP_SLOT[2]))
     return body
 
 

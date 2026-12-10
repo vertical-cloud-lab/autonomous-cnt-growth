@@ -33,6 +33,31 @@ DATA = json.loads((HERE / "vendor_parts.json").read_text())
 OUT = HERE.parent / "out" / "cad"
 # Parts whose build.py is written by hand (reconstructions from drawings), rendered and checked here too
 HAND = ["banner/TL50GYRAQ"]
+# The rest of this task's library folders: written by hand from drawings and tables (enclosure, rail, duct,
+# breakers, Pi case) or by the safety-parts fork (detectors, e-stop, gas cabinet, valves, signs, HEPA, battery)
+OWN = [
+    "automationdirect/WMZS1C04", "automationdirect/WMZT2C10", "automationdirect/SCE-30P24", "automationdirect/SCE-30H2408LP",
+    "automationdirect/DN-R35S1", "automationdirect/T1-1515W-1", "waveshare/PI5-CASE-DIN-RAIL-B",
+    "idec/XW1E-BV402M-R", "idec/FB1W-111Y", "idec/FB1W-111Z", "idec/HW1B-M1F10-S", "macurco/GD-6", "macurco/OX-6",
+    "dwyer/ADPS-08-2-N", "matheson/1179F", "sherwood/807435065", "swagelok/SS-CHS8-1-3", "mcmaster-carr/2283T1",
+    "mcmaster-carr/14035T22", "mcmaster-carr/7592T663", "accuform/MCHL273VA", "labconco/3887320", "labconco/3924401",
+    "power-sonic/PS-1270F2",
+]
+# Parts whose frame has +Z up (cabinets, enclosures, the battery) or along a round part's axis: rendered Z up
+Z_UP = {"matheson/1179F", "labconco/3887320", "labconco/3924401", "power-sonic/PS-1270F2", "sherwood/807435065",
+        "banner/TL50GYRAQ", "automationdirect/PSD25-0P-0145H"}
+# Overall dimensions on the maker's drawing, datasheet or table, in the part frame (X, Y, Z); None where the drawing
+# gives no overall on that axis or the frame's extent includes features the drawing's overall leaves out.
+KEYDIMS = {
+    "banner/TL50GYRAQ": ((50.0, 50.0, 200.7), "datasheet 142406: 50 dia; H 173.4 above the base, plus the 19 mm M30 base and the 8.3 mm M12 QD"),
+    "automationdirect/WMZS1C04": ((17.8, 80.0, 71.1), "drawing WMZS1C04.pdf: 0.70 x 3.15 x 2.80 in."),
+    "automationdirect/WMZT2C10": ((35.4, 80.0, 71.1), "drawing WMZT2C10.pdf: 1.39 x 3.15 x 2.80 in."),
+    "automationdirect/SCE-30P24": ((533.4, 685.8, None), "drawing SCE-30P24.pdf: 21 x 27 in. nominal; the plate measures 531.8 x 684.2 on Saginaw's STEP"),
+    "automationdirect/SCE-30H2408LP": ((609.6, None, None), "drawing: 24 x 30 x 8 in. body; the frame's Y includes the mounting feet (825.5) and Z the door and latch (237.4)"),
+    "automationdirect/DN-R35S1": ((None, 35.0, 7.5), "drawing DN-R35S1.pdf: 35 x 7.5 x 1.0 rail; X is the cut length"),
+    "automationdirect/T1-1515W-1": ((2000.0, 40.0, 40.0), "cutsheet: 2 m piece; 40 x 40 mm channel on AutomationDirect's STEP"),
+    "waveshare/PI5-CASE-DIN-RAIL-B": ((71.0, 90.0, 62.0), "Waveshare outline-dimension image: 71 x 90 x 62"),
+}
 
 DIN_FRAME = ("DIN-rail library frame: X along the rail, Y up the panel, Z out of the panel (toward the door); "
              "origin on the rail centerline at the rail's front (top-hat) face, centered along the rail. "
@@ -43,7 +68,7 @@ ROUND_FRAME = "+Z along the part's axis; origin on the axis at the reference fac
 def mesh_points(wp, tol=0.15):
     pts, tris = [], []
     for v in wp.vals():
-        for s in (v.Solids() if hasattr(v, "Solids") else [v]):
+        for s in ((v.Solids() if hasattr(v, "Solids") else []) or [v]):  # shells-only vendor files too
             vv, ff = s.tessellate(tol, 0.3)
             off = len(pts)
             pts += [(p.x, p.y, p.z) for p in vv]
@@ -306,6 +331,15 @@ def regenerate(only=None):
                  "source": p["drawing"]["url"], "confidence": "drawing values; see design/safety/out/cad/library_fidelity.md"},
             ]
         else:
+            if p.get("hex"):
+                # the hex is drawn separately; its corners and corner chamfers must not leak into the round
+                # profile in the bins that straddle its ends (PSD25: 28.3 instead of 27.0 just above the flats)
+                af, z0, z1, _ = p["hex"]
+                P = P.copy()
+                rr = np.hypot(P[:, 0], P[:, 1])
+                k = (P[:, 2] >= z0 - 1.5) & (P[:, 2] <= z1 + 1.5) & (rr > af / 2)
+                P[k, 0] *= (af / 2) / rr[k]
+                P[k, 1] *= (af / 2) / rr[k]
             prof = radius_profile(P)
             datums = {"axis_origin": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, -1.0), "note": p["drawing"].get("note", "")},
                       "top": {"origin": (0.0, 0.0, round(float(mx[2]), 2)), "normal": (0.0, 0.0, 1.0)}}
@@ -342,104 +376,169 @@ def solids_volume(wp):
     return tot
 
 
+def mesh_dims(wp, tol=None):
+    """Extents from the tessellation (OCC's bounding box is unbounded on some vendor files, e.g. P1-540)."""
+    if tol is None:
+        b = wp.val().BoundingBox() if len(wp.vals()) == 1 else None
+        span = max(b.xlen, b.ylen, b.zlen) if b is not None and b.xlen < 1e6 else 500.0
+        tol = max(0.05, span / 3000)
+    P, _ = mesh_points(wp, tol)
+    return tuple(float(x) for x in (P.max(axis=0) - P.min(axis=0)))
+
+
+def all_refs():
+    return [f"{p['slug']}/{p['pn']}" for p in DATA["parts"]] + HAND + OWN
+
+
+def pct(a, b):
+    return 100.0 * (a - b) / b
+
+
 def check():
-    rows = []
-    refs = [f"{p['slug']}/{p['pn']}" for p in DATA["parts"]] + HAND
-    for ref in refs:
+    rows, worst_v, worst_d = [], 0.0, 0.0
+    for ref in all_refs():
         m = load(ref)
         dwg, _ = m.build("drawing")
-        bd = L.bbox_dims(dwg)
-        row = {"ref": ref, "recon": bd, "vendor": None}
+        row = {"ref": ref, "recon": mesh_dims(dwg), "vendor": None, "dwg": None, "dwg_src": "", "rows": []}
         try:
             ven, _ = m.build("vendor")
-            row["vendor"] = L.bbox_dims(ven)
+            row["vendor"] = mesh_dims(ven)
         except FileNotFoundError:
             pass
         p = next((q for q in DATA["parts"] if f"{q['slug']}/{q['pn']}" == ref), None)
-        row["drawing"] = (p["drawing"]["width"], p["drawing"]["height"], p["drawing"]["depth"]) if p else None
+        if p:
+            w, h, dp = (p["drawing"][k] for k in ("width", "height", "depth"))
+            order = (w, dp, h) if p["kind"] == "revolve" else (w, h, dp)  # a round part's height runs along its Z axis
+            row["dwg"] = tuple(float(x) if isinstance(x, (int, float)) else None for x in order)
+            row["dwg_src"] = p["drawing"].get("note", "") or "maker's drawing"
+            row["dwg_ref"] = "vendor"  # the generated reconstruction copies the vendor file; the drawing checks the file
+        elif ref in KEYDIMS:
+            row["dwg"], row["dwg_src"] = KEYDIMS[ref]
+            row["dwg_ref"] = "recon"
+        y = yaml.safe_load((LIB / ref / "part.yaml").read_text())
+        row["rows"] = y.get("fidelity") or []
         rows.append(row)
-    lines = ["# Library parts of the control and safety hardware: fidelity (generated by `design/safety/cad/library_parts.py --check`)", "",
-             "Bounding boxes in each part's frame (mm). `vendor` is the maker's STEP (cached, not committed); `reconstruction` is the committed",
-             "build(\"drawing\"); `drawing` is the maker's dimensioned drawing or datasheet. Differences are reconstruction minus reference, in percent.", "",
-             "| Part | Reconstruction (X x Y x Z) | Vendor STEP | Recon vs vendor | Drawing (W x H x D) | Vendor vs drawing |",
-             "|---|---|---|---|---|---|"]
-    worst = 0.0
+
+    def fmt(t):
+        return " x ".join("-" if x is None else f"{x:.1f}" for x in t)
+
+    lines = ["# Control and safety library parts: fidelity", "",
+             "Generated by `design/safety/cad/library_parts.py --check`. Extents in each part's own frame (mm, X x Y x Z), "
+             "measured on the tessellated solid.", "",
+             "- **Reconstruction** is the committed `build(\"drawing\")`.",
+             "- **Vendor STEP** is the maker's file, cached in `cad/vendor-cache/` and never committed (the makers' terms "
+             "do not allow redistribution); \"not published\" means the maker offers none, or none was reachable without "
+             "signing in.",
+             "- **Drawing** is the maker's dimensioned drawing, datasheet or catalog table; a dash means that axis is not "
+             "dimensioned, or the part's frame includes features the drawing's overall leaves out (see the note).",
+             "- Differences are in percent. For a part rebuilt from its vendor file the drawing is compared with the vendor "
+             "file; for a part drawn by hand it is compared with the reconstruction.", "",
+             "| Part | Reconstruction | Vendor STEP | Recon vs vendor | Drawing | vs drawing | Note |",
+             "|---|---|---|---|---|---|---|"]
     for r in rows:
-        rc = " x ".join(f"{x:.1f}" for x in r["recon"])
         if r["vendor"]:
-            vd = " x ".join(f"{x:.1f}" for x in r["vendor"])
-            diff = [100 * (a - b) / b for a, b in zip(r["recon"], r["vendor"])]
-            worst = max(worst, max(abs(x) for x in diff))
-            dv = ", ".join(f"{x:+.1f}" for x in diff)
+            dv = [pct(a, b) for a, b in zip(r["recon"], r["vendor"])]
+            worst_v = max(worst_v, max(abs(x) for x in dv))
+            vtxt, dvt = fmt(r["vendor"]), ", ".join(f"{x:+.2f}" for x in dv)
         else:
-            vd, dv = "not cached", "n/a"
-        if r["drawing"]:
-            dw = " x ".join(str(x) for x in r["drawing"])
-            ref = r["vendor"] or r["recon"]
-            vdd = []
-            for a, b in zip(ref, r["drawing"]):
-                try:
-                    vdd.append(f"{100 * (a - float(b)) / float(b):+.1f}")
-                except (TypeError, ValueError):
-                    vdd.append("n/a")
-            vdd = ", ".join(vdd)
+            vtxt, dvt = "not published", "n/a"
+        if r["dwg"]:
+            base = r["vendor"] if (r.get("dwg_ref") == "vendor" and r["vendor"]) else r["recon"]
+            dd = [None if b is None else pct(a, b) for a, b in zip(base, r["dwg"])]
+            dtxt = fmt(r["dwg"])
+            ddt = ", ".join("-" if x is None else f"{x:+.2f}" for x in dd)
+            if r.get("dwg_ref") == "recon":
+                worst_d = max([worst_d] + [abs(x) for x in dd if x is not None])
+        elif r["rows"]:
+            dtxt = "; ".join(f"{q['feature'][:48]}: {q['drawing_mm']}" for q in r["rows"][:2])
+            dims = [q for q in r["rows"] if q.get("diff_pct") is not None and "volume" not in q["feature"]]
+            ddt = ", ".join(f"{float(q['diff_pct']):+.2f}" for q in dims) or "n/a"
+            worst_d = max([worst_d] + [abs(float(q["diff_pct"])) for q in dims])
+            vols = [q for q in r["rows"] if "volume" in q["feature"]]
+            if vols:  # a volume row is not a key dimension: report it in the note
+                r["dwg_src"] = "; ".join(f"volume {q['model_mm']} vs {q['drawing_mm']} ({q['diff_pct']} %): {q.get('note', '')[:120]}" for q in vols)
         else:
-            dw, vdd = "see part.yaml", "n/a"
-        lines.append(f"| `{r['ref']}` | {rc} | {vd} | {dv} | {dw} | {vdd} |")
-    lines += ["", f"Largest reconstruction-vs-vendor difference: {worst:.2f} %.",
-              "Vendor-vs-drawing differences above 2 % come from what each one includes (DIN clips, latch tabs, terminal plugs and",
-              "connectors that the drawing's overall dimension leaves out); the part.yaml `drawing.note` says which."]
+            dtxt, ddt = "see part.yaml", "n/a"
+        note = r["dwg_src"] if (r["dwg"] or r["dwg_src"]) else ("rows from part.yaml `fidelity`" if r["rows"] else "")
+        lines.append(f"| `{r['ref']}` | {fmt(r['recon'])} | {vtxt} | {dvt} | {dtxt} | {ddt} | {note} |")
+    lines += ["", f"Largest reconstruction-vs-vendor difference: {worst_v:.2f} % (limit 2 %).",
+              f"Largest hand-reconstruction-vs-drawing difference on a dimensioned axis: {worst_d:.2f} % (limit 2 %).", "",
+              "A drawing value differs from the vendor file where the two measure different things (DIN clips, latch tabs, "
+              "terminal plugs and connectors that the drawing's overall dimension leaves out); the part.yaml `drawing.note` or "
+              "the Note column says which. A hand reconstruction is built from its drawing, so agreement there checks the "
+              "build against its own inputs; only the parts with a cached vendor STEP have an independent check. "
+              "Low-confidence features (estimates) are listed in each part.yaml."]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "library_fidelity.md").write_text("\n".join(lines) + "\n")
-    print("\n".join(lines))
-    return 0 if worst <= 2.0 else 1
+    print("\n".join(lines[-6:]))
+    return 0 if (worst_v <= 2.0 and worst_d <= 2.0) else 1
 
 
-def render():
+def render(only=None, compare_dir=Path("/tmp/fid7-compare")):
+    """render.png (committed): the reconstruction alone. The side-by-side with the vendor STEP goes to /tmp only."""
     import pyvista as pv
     from PIL import Image, ImageDraw, ImageFont
     F = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-    refs = [f"{p['slug']}/{p['pn']}" for p in DATA["parts"]] + HAND
+    compare_dir.mkdir(parents=True, exist_ok=True)
 
-    def mesh(wp):
-        P, T = mesh_points(wp, 0.1)
-        return pv.PolyData(P, np.hstack([[3, *t] for t in T]))
+    def shot(wp, title, W=640, H=600, zup=False):
+        b0 = wp.val().BoundingBox() if len(wp.vals()) == 1 else None
+        span = max(b0.xlen, b0.ylen, b0.zlen) if b0 is not None and b0.xlen < 1e6 else 300.0
+        P, T = mesh_points(wp, max(0.05, span / 3000))
+        msh = pv.PolyData(P, np.hstack([[3, *t] for t in T]))
+        b = msh.bounds
+        c = np.array([(b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[4] + b[5]) / 2])
+        r = max(b[1] - b[0], b[3] - b[2], b[5] - b[4])
+        pl = pv.Plotter(off_screen=True, window_size=(W, H))
+        pl.set_background("white")
+        pl.enable_anti_aliasing("ssaa")
+        pl.add_mesh(msh, color="#c3ccd5", smooth_shading=False, specular=0.15, ambient=0.25)
+        pl.add_mesh(msh.extract_feature_edges(35), color="#2c3e50", line_width=1)
+        pl.camera.focal_point = c
+        # wall and DIN parts: Y up, Z toward the viewer; cabinets, batteries and round parts on their axis: Z up
+        pl.camera.position = c + (np.array([0.9, 1.25, 0.55]) if zup else np.array([0.9, 0.55, 1.25])) * r * 3
+        pl.camera.up = (0, 0, 1) if zup else (0, 1, 0)
+        pl.enable_parallel_projection()
+        pl.camera.parallel_scale = r * 0.62
+        im = Image.fromarray(pl.screenshot(return_img=True))
+        pl.close()
+        dr = ImageDraw.Draw(im)
+        dr.text((10, 8), title, fill=(20, 20, 20), font=ImageFont.truetype(F, 17))
+        dr.text((10, H - 26), f"{b[1]-b[0]:.1f} x {b[3]-b[2]:.1f} x {b[5]-b[4]:.1f} mm (X x Y x Z)", fill=(60, 60, 60),
+                font=ImageFont.truetype(F, 15))
+        return im
 
-    for ref in refs:
+    for ref in all_refs():
+        if only and ref.split("/")[1] not in only and ref not in only:
+            continue
         m = load(ref)
-        panes = [("reconstruction (committed)", m.build("drawing")[0])]
+        y = yaml.safe_load((LIB / ref / "part.yaml").read_text())
+        cut = getattr(m, "cut", None)
+        if cut is not None:      # rail and duct: show a short piece so the slots read
+            wp, note = cut(250.0), "shown cut to 250 mm"
+        else:
+            wp, note = m.build("drawing")[0], ""
+        zup = ref in Z_UP
+        im = shot(wp, "reconstruction (committed build.py)" + (f", {note}" if note else ""), zup=zup)
+        head = f"{ref}: render, not a photo"
+        sub = str(y.get("description", ""))[:95]
+        out = Image.new("RGB", (im.width, im.height + 62), "white")
+        out.paste(im, (0, 62))
+        dr = ImageDraw.Draw(out)
+        dr.text((10, 8), head, fill=(10, 10, 10), font=ImageFont.truetype(F, 19))
+        dr.text((10, 36), sub, fill=(70, 70, 70), font=ImageFont.truetype(F, 13))
+        out.save(LIB / ref / "render.png")
         try:
-            panes.insert(0, ("maker's STEP (not committed)", m.build("vendor")[0]))
+            ven = m.build("vendor")[0]
+            if cut is None:
+                cmp_ = Image.new("RGB", (im.width * 2, im.height + 40), "white")
+                cmp_.paste(shot(ven, "maker's STEP (cache, not committed)", zup=zup), (0, 40))
+                cmp_.paste(im, (im.width, 40))
+                ImageDraw.Draw(cmp_).text((10, 8), f"{ref}: comparison for the fidelity check (not committed)",
+                                          fill=(10, 10, 10), font=ImageFont.truetype(F, 19))
+                cmp_.save(compare_dir / (ref.replace("/", "__") + ".png"))
         except FileNotFoundError:
             pass
-        W, H = 560, 560
-        ims = []
-        for title, wp in panes:
-            msh = mesh(wp)
-            b = msh.bounds
-            c = np.array([(b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[4] + b[5]) / 2])
-            r = max(b[1] - b[0], b[3] - b[2], b[5] - b[4])
-            pl = pv.Plotter(off_screen=True, window_size=(W, H))
-            pl.set_background("white")
-            pl.enable_anti_aliasing("ssaa")
-            pl.add_mesh(msh, color="#9aa7b4", smooth_shading=False, specular=0.2)
-            pl.add_mesh(msh.extract_feature_edges(35), color="#2c3e50", line_width=1)
-            pl.camera.focal_point = c
-            pl.camera.position = c + np.array([0.9, 0.55, 1.25]) * r * 3
-            pl.camera.up = (0, 1, 0)
-            pl.enable_parallel_projection()
-            pl.camera.parallel_scale = r * 0.62
-            im = Image.fromarray(pl.screenshot(return_img=True))
-            pl.close()
-            dr = ImageDraw.Draw(im)
-            dr.text((10, 8), title, fill=(20, 20, 20), font=ImageFont.truetype(F, 17))
-            dr.text((10, H - 26), f"{b[1]-b[0]:.1f} x {b[3]-b[2]:.1f} x {b[5]-b[4]:.1f} mm (X x Y x Z)", fill=(60, 60, 60), font=ImageFont.truetype(F, 15))
-            ims.append(im)
-        out = Image.new("RGB", (W * len(ims), H + 40), "white")
-        for i, im in enumerate(ims):
-            out.paste(im, (i * W, 40))
-        ImageDraw.Draw(out).text((10, 8), f"{ref}: render, not a photo", fill=(10, 10, 10), font=ImageFont.truetype(F, 20))
-        out.save(LIB / ref / "render.png")
         print("rendered", ref, flush=True)
 
 
@@ -456,7 +555,7 @@ def main():
     if a.check:
         rc = check()
     if a.render:
-        render()
+        render(a.only)
     return rc
 
 

@@ -17,7 +17,7 @@ reconstruction:
   - {feature: "front section height x depth", value_mm: "45.0 x 64.7 (71.1 with the toggle)", source: "drawing", confidence: "high"}
   - {feature: "terminal screw pitch", value_mm: "66.0", source: "drawing", confidence: "high"}
   - {feature: "rail centerline", value_mm: "mid-height", source: "agent assumption (not dimensioned)", confidence: "medium"}
-  - {feature: "toggle size, clip tab", value_mm: "12 x 10 x 6.4; 8 x 6", source: "6.4 protrusion from the drawing; the rest estimated", confidence: "low"}
+  - {feature: "toggle size; DIN clip slider", value_mm: "12 x 10 x 6.4; slider flush with the bottom face, screwdriver slot 4 x 4 x 3", source: "6.4 protrusion from the drawing; the rest estimated (the drawing gives 3.15 in. as the overall height, so nothing is drawn below it)", confidence: "low"}
 datums:
   rail_seat: {origin: [0, 0, 0], normal: [0, 0, -1]}
   line_terminal: {origin: [0, 33.0, 43.5], normal: [0, 0, 1]}
