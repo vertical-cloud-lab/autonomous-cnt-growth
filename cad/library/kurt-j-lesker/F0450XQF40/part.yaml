@@ -1,0 +1,52 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: F0450XQF40
+description: Adapter, 304 stainless, DN63CF (4.50 in. OD) fixed flange to KF40, 1.5 in. tube, 1.95 in. face to face
+link: https://www.lesker.com/flanges/adapters-flanged-1/part/f0450xqf40
+price_usd: 165.75 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G13, G21]
+units: mm
+frame: DN63CF face at z = 0 facing +z; KF40 face at z = -49.53 facing -z
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: 'none: the page has no dimensional drawing (its drawing link returns Lesker''s placeholder image)'
+  spec_table: https://www.lesker.com/flanges/adapters-flanged-1/part/f0450xqf40
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: CF face to KF face (Dim A), value_mm: '49.53', source: 'Lesker spec table: 1.95 in.', confidence: high}
+- {name: tube OD x wall, value_mm: 38.1 x 1.651, source: spec table (1.5 in. tube); 0.065 in. wall as on Lesker's KF40 fittings (QF40-150-T page),
+  confidence: 'high (OD), medium (wall)'}
+- {name: DN63CF flange OD, value_mm: '114.30', source: 'Lesker spec table: DN63CF (4.50 in. / 114.30 mm OD)', confidence: high}
+- {name: DN63CF flange thickness, value_mm: '17.272', source: 'Lesker F0450X000N and RF450X275 spec tables: 0.68 in.', confidence: high}
+- {name: 'DN63CF bolt circle, clearance holes', value_mm: '92.151; 8 x 8.433, straddling the axes', source: Lesker F0450X000N spec table, confidence: high}
+- {name: CF knife edge and gasket recess, value_mm: 'recess = gasket OD + 0.30, 1.0 deep; 90 deg knife 0.5 high', source: 'agent-proposed: Lesker''s
+    CF technical note shows the geometry without numbers', confidence: low}
+- {name: KF40 flange OD, value_mm: '54.86', source: 'Lesker spec table: KF40 (2.16 in.)', confidence: high}
+- {name: KF40 face counterbore for the ring lip, value_mm: 41.40 x 2.0 deep, source: 'diameter: Lesker KF technical note Figure 6C (1.63 in.);
+    depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
+- {name: KF rim and back taper, value_mm: rim 3.05; 15 deg taper, source: 'Lesker KF technical note Figure 6C (0.12 in., 15 deg); the mechanical
+    run measured 3.0 mm and 14 to 15.5 deg on Accu-Glass''s KF40 STEP', confidence: high}
+- {name: clamped KF face-to-face gap, value_mm: '4.0', source: agent-proposed (set by the centering ring), confidence: low}
+datums:
+  cf_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'DN63CF, holes straddle xref'}
+  kf_face: {origin: [0, 0, -49.53], normal: [0, 0, -1], xref: [1, 0, 0], note: KF40 face}
+joints:
+- DN63CF knife-edge joint to the cross (GA-0450, 8 x HBS31224200)
+- 'KF40 joint: QF40-150-SRV ring and QF40-150-C clamp'
+fidelity:
+  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
+    box, sections, cylinder faces, hole axes)
+  checks:
+  - {name: CF face to KF face (Dim A), stated_mm: 49.53, model_mm: 49.53, diff_pct: 0.0, mating: true}
+  - {name: DN63CF flange OD, stated_mm: 114.3, model_mm: 114.3, diff_pct: 0.0, mating: true}
+  - {name: KF40 flange OD, stated_mm: 54.86, model_mm: 54.864, diff_pct: 0.01, mating: true}
+  - {name: DN63CF bolt circle, stated_mm: 92.151, model_mm: 92.151, diff_pct: 0.0, mating: true}
+  result: 4 stated dimensions, largest difference 0.01 % (target under 2 %)
+  visual_check: render compared with Lesker's product photo
+  not_faithful: the page has no drawing; the tube-to-flange welds and the KF neck length are drawn to the standard, not measured
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/F0450XQF40/ and list it under vendor_cad.files (file, sha256,
+    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  files: []

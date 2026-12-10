@@ -1,0 +1,51 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: ASVQF25-24DC
+description: Vent valve / foreline shutoff, aluminum body, KF25 ports, 24 VDC solenoid, Viton seal
+link: https://www.lesker.com/valves/ventvalves-forelineshutoff/part/asvqf25-24dc
+price_usd: 945.60 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G42]
+units: mm
+frame: axial KF25 face at z = 0 facing -z; side KF25 face at x = 70, z = 70 facing +x; solenoid head on top toward -x
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: https://www.lesker.com/part/api/ASVQF25-24DC.svg
+  spec_table: https://www.lesker.com/valves/ventvalves-forelineshutoff/part/asvqf25-24dc
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: side-port face to body axis; side-port axis above the axial face, value_mm: 70; 70, source: 'Lesker drawing ASVQF25-24DC.svg: 2.76 in.
+    each', confidence: high}
+- {name: body top above the side-port axis; solenoid head height, value_mm: 74; 33, source: 'drawing: 2.92 in., 1.29 in.', confidence: high}
+- {name: 'hexagonal body: across corners, axis to flat', value_mm: 108 (108.5 for a regular hexagon); 47, source: 'drawing: 4.27 in. (top view),
+    1.85 in. (side view)', confidence: high}
+- {name: solenoid reach beyond the flat, value_mm: '31', source: 'drawing: 1.20 in.', confidence: high}
+- {name: 'base plate, hex height, top cap', value_mm: '100 dia, z 12.5 to 19; hex z 19 to 134; cap 74 dia', source: 'drawing, read to scale (about
+    0.53 mm per pixel)', confidence: medium}
+- {name: KF25 flange OD, value_mm: '39.88', source: 'Lesker spec table: KF25 (1.57 in.)', confidence: high}
+- {name: KF25 face counterbore for the ring lip, value_mm: 26.42 x 2.0 deep, source: 'diameter: Lesker KF technical note Figure 6C (1.04 in.);
+    depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
+datums:
+  port_axial: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF25 face, bottom'}
+  port_side: {origin: [70.0, 0, 70.0], normal: [1, 0, 0], xref: [0, 1, 0], note: 'KF25 face, side'}
+joints:
+- side port to the 6-way's +y reducer (vent inlet); axial port down to the check valve through a QF40XQF25
+fidelity:
+  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
+    box, sections, cylinder faces, hole axes)
+  checks:
+  - {name: side-port face to body axis, stated_mm: 70.0, model_mm: 70.0, diff_pct: 0.0, mating: true}
+  - {name: side-port axis above the axial face, stated_mm: 70.0, model_mm: 70.0, diff_pct: 0.0, mating: true}
+  - {name: axial face to the top of the body (70 + 74), stated_mm: 144.0, model_mm: 144.0, diff_pct: 0.0, mating: false}
+  - {name: overall height (70 + 74 + 33), stated_mm: 177.0, model_mm: 177.0, diff_pct: 0.0, mating: false}
+  - {name: hexagonal body across corners (top view), stated_mm: 108.0, model_mm: 108.542, diff_pct: 0.5, mating: false}
+  - {name: body axis to the flat (side view), stated_mm: 47.0, model_mm: 47.0, diff_pct: 0.0, mating: false}
+  - {name: solenoid reach beyond the flat, stated_mm: 31.0, model_mm: 31.0, diff_pct: 0.0, mating: false}
+  result: 7 stated dimensions, largest difference 0.50 % (target under 2 %)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: the solenoid's connector and the top fitting are drawn as boxes; Lesker's STEP is behind a login
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/ASVQF25-24DC/ and list it under vendor_cad.files (file, sha256,
+    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  files: []

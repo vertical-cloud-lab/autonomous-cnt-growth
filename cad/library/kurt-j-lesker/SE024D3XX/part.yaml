@@ -1,0 +1,31 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: SE024D3XX
+description: Humphrey 3-way solenoid valve, 24 VDC, 1/8 NPSF ports, pilot for the pneumatic angle valve
+link: https://www.lesker.com/gas-liquid-management/compressedair-solenoid-humphrey-solenoids/part/se024d3xx
+price_usd: 68.00 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G41]
+units: mm
+frame: mounting face at z = 0 facing -z; body and coil along +z
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: 'none: the page has no dimensional drawing (its drawing link returns Lesker''s placeholder image)'
+  spec_table: https://www.lesker.com/gas-liquid-management/compressedair-solenoid-humphrey-solenoids/part/se024d3xx
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: body and coil, value_mm: '40 x 30 base, 62 tall', source: agent-proposed (no drawing on the page; 4.5 W coil), confidence: low}
+datums:
+  base: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: mounting face}
+joints:
+- stands on the deck next to the angle valve; 1/8 in. tube to the valve's pilot port (not drawn)
+fidelity:
+  compared_to: no dimensioned drawing published; the mating features come from the standard tables above
+  result: mating features (KF profile, ring and clamp seats) from the standard; body outline not checked against a drawing
+  visual_check: render compared with Lesker's product photo
+  not_faithful: 'envelope only: Lesker shows no drawing and Humphrey''s catalog page was not read in this run'
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/SE024D3XX/ and list it under vendor_cad.files (file, sha256,
+    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  files: []

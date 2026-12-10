@@ -209,10 +209,12 @@ def iso_centering_ring(size: str) -> cq.Workplane:
     g = s["gap"]
     lip = g + 2 * 1.8
     inner = cq.Workplane("XY").workplane(offset=-lip / 2).circle(s["ring_lip"] / 2).circle(s["ring_id"] / 2).extrude(lip)
-    web = cq.Workplane("XY").workplane(offset=-1.5).circle(s["ring_lip"] / 2 + 6).circle(s["ring_lip"] / 2 - 0.5).extrude(3.0)
+    web_r = s["ring_lip"] / 2 + 1.5                   # O-ring seat (agent-proposed)
+    web = cq.Workplane("XY").workplane(offset=-1.5).circle(web_r).circle(s["ring_lip"] / 2 - 0.5).extrude(3.0)
     cord = g / 2 - 0.02
-    oring = cq.Solid.makeTorus(s["ring_lip"] / 2 + 6 + cord, cord, pnt=cq.Vector(0, 0, 0), dir=cq.Vector(0, 0, 1))
-    outer_r0 = s["ring_lip"] / 2 + 6 + 2 * cord + 0.3
+    oring = cq.Solid.makeTorus(web_r + cord, cord, pnt=cq.Vector(0, 0, 0), dir=cq.Vector(0, 0, 1))
+    # aluminum outer support ring, inside the ISO-K flange OD so the claws grip the flange rim, not the ring
+    outer_r0 = web_r + 2 * cord + 0.3
     outer = cq.Workplane("XY").workplane(offset=-g / 2 + 0.02).circle(s["k_od"] / 2 - 0.5).circle(outer_r0).extrude(g - 0.04)
     return inner.union(web).union(cq.Workplane("XY").newObject([oring])).union(outer)
 

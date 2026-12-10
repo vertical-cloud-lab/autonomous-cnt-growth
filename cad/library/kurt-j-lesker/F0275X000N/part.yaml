@@ -1,0 +1,40 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: F0275X000N
+description: Blank flange, 304L, DN40CF (2.75 in. OD), fixed, 0.50 in. thick
+link: https://www.lesker.com/flanges/flanges-cf-304ss/part/f0275x000n
+price_usd: 26.85 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G20]
+units: mm
+frame: DN40CF face at z = 0 facing +z; back face at z = -12.7
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: https://www.lesker.com/part/api/F0275X000N.svg
+  spec_table: https://www.lesker.com/flanges/flanges-cf-304ss/part/f0275x000n
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: DN40CF flange OD, value_mm: '69.85', source: 'Lesker spec table: DN35CF-DN40CF (2.75 in. / 69.85 mm OD)', confidence: high}
+- {name: DN40CF flange thickness, value_mm: '12.700', source: 'Lesker F0275X000N spec table and drawing: 0.50 in.', confidence: high}
+- {name: 'DN40CF bolt circle, clearance holes', value_mm: 58.725; 6 x 6.731, source: Lesker F0275X000N spec table and drawing, confidence: high}
+- {name: probe hole, value_mm: '12 dia through, on the axis', source: 'added by this design for the probe or laser (cell.py), not a Lesker feature',
+  confidence: high}
+datums:
+  face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'DN40CF face, 6 clearance holes 6.731 on 58.725, thickness 12.7'}
+joints:
+- DN40CF joint on top of FN-0275 (GA-0275, 6 x HBS25028138)
+fidelity:
+  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
+    box, sections, cylinder faces, hole axes)
+  checks:
+  - {name: flange OD, stated_mm: 69.85, model_mm: 69.85, diff_pct: 0.0, mating: true}
+  - {name: thickness, stated_mm: 12.7, model_mm: 12.7, diff_pct: 0.0, mating: true}
+  - {name: bolt circle, stated_mm: 58.725, model_mm: 58.725, diff_pct: 0.0, mating: true}
+  result: 3 stated dimensions, largest difference 0.00 % (target under 2 %)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: none at the drawing's level; the probe hole is ours
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/F0275X000N/ and list it under vendor_cad.files (file, sha256,
+    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  files: []

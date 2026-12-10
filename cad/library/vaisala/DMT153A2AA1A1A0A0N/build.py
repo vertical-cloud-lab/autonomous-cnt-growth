@@ -20,8 +20,10 @@ BODY = 85.1          # connector end of the body to the hex sealing face (data s
 INSERT = 40.7        # sealing face to the filter tip (data sheet)
 BODY_D, TIP_D = 25.0, 12.0     # body and filter diameters (data sheet)
 HEX_AF, HEX_L = 30.0, 11.5     # AW30 hex (data sheet); length about 11-12 (read off Vaisala's model)
+HEX_AC = 33.0                  # corners turned to 33.0 across (Vaisala's STEP, checked 2026-12-10)
 THREAD_L, RELIEF = 10.5, 2.0   # G1/2 thread length incl. the relief groove (read off Vaisala's model)
-G12_MINOR = 18.631             # thread drawn at the minor diameter, as the tapped hole it engages
+G12_MAJOR = 20.955             # thread drawn at the G1/2 major diameter, as in Vaisala's STEP (20.95)
+G12_MINOR = 18.631             # ISO 228-1 minor diameter (the relief groove is drawn below it)
 CONNECTOR_D = 16.0             # M12 connector (12 mm thread, coupling body): agent-proposed
 SEAL_T = 1.5                   # copper ring D21/28 x 1.5 (221524SP), between the hex and the mounting face
 DATUMS = dict(seal_face=dict(origin=[0, 0, 0], normal=[0, 0, -1], xref=[1, 0, 0],
@@ -31,11 +33,12 @@ DATUMS = dict(seal_face=dict(origin=[0, 0, 0], normal=[0, 0, -1], xref=[1, 0, 0]
 
 def reconstruction() -> cq.Workplane:
     import math
-    hexw = cq.Workplane("XY").polygon(6, HEX_AF / math.cos(math.radians(30))).extrude(HEX_L)
+    hexw = (cq.Workplane("XY").polygon(6, HEX_AF / math.cos(math.radians(30))).extrude(HEX_L)
+            .intersect(cq.Workplane("XY").circle(HEX_AC / 2).extrude(HEX_L)))
     body = cq.Workplane("XY").circle(BODY_D / 2).extrude(BODY - HEX_L + 0.01).translate((0, 0, HEX_L - 0.01))
     conn = cq.Workplane("XY").circle(CONNECTOR_D / 2).extrude(OAL - INSERT - BODY + 0.01).translate((0, 0, BODY - 0.01))
     relief = cq.Workplane("XY").circle(G12_MINOR / 2 - 0.8).extrude(-RELIEF - 0.01).translate((0, 0, 0.01))
-    thread = cq.Workplane("XY").circle(G12_MINOR / 2 - 0.01).extrude(-(THREAD_L - RELIEF)).translate((0, 0, -RELIEF))
+    thread = cq.Workplane("XY").circle(G12_MAJOR / 2 - 0.01).extrude(-(THREAD_L - RELIEF)).translate((0, 0, -RELIEF))
     tip = cq.Workplane("XY").circle(TIP_D / 2).extrude(-(INSERT - THREAD_L) - 0.01).translate((0, 0, -THREAD_L + 0.01))
     return hexw.union(body).union(conn).union(relief).union(thread).union(tip)
 

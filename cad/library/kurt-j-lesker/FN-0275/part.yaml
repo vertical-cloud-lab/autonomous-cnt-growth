@@ -1,0 +1,46 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: FN-0275
+description: Full nipple, 304 stainless, DN40CF (2.75 in. OD) fixed and rotatable flanges, 1.5 in. tube, 4.93 in. overall
+link: https://www.lesker.com/flanges/fittings-cf-nipples/part/fn-0275
+price_usd: 121.85 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G19]
+units: mm
+frame: fixed DN40CF face at z = 0 facing +z; rotatable DN40CF face at z = -125.222 facing -z
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: https://www.lesker.com/part/api/FN-0275.svg
+  spec_table: https://www.lesker.com/flanges/fittings-cf-nipples/part/fn-0275
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: overall length, value_mm: '125.222', source: 'Lesker spec table and drawing FN-0275.svg: 4.93 in.', confidence: high}
+- {name: tube OD x wall, value_mm: 38.1 x 1.651, source: spec table (1-1/2 in.); 0.065 in. wall as Lesker's KF40 fittings, confidence: 'high (OD),
+    medium (wall)'}
+- {name: rotatable flange, value_mm: bottom (z = -125.222), source: drawing FN-0275.svg, confidence: medium}
+- {name: DN40CF flange OD, value_mm: '69.85', source: 'Lesker spec table: DN35CF-DN40CF (2.75 in. / 69.85 mm OD)', confidence: high}
+- {name: DN40CF flange thickness, value_mm: '12.700', source: 'Lesker F0275X000N spec table and drawing: 0.50 in.', confidence: high}
+- {name: 'DN40CF bolt circle, clearance holes', value_mm: 58.725; 6 x 6.731, source: Lesker F0275X000N spec table and drawing, confidence: high}
+- {name: CF knife edge and gasket recess, value_mm: 'recess = gasket OD + 0.30, 1.0 deep; 90 deg knife 0.5 high', source: 'agent-proposed: Lesker''s
+    CF technical note shows the geometry without numbers', confidence: low}
+datums:
+  fixed_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: DN40CF fixed flange}
+  rotatable_face: {origin: [0, 0, -125.222], normal: [0, 0, -1], xref: [1, 0, 0], note: DN40CF rotatable flange (drawing)}
+joints:
+- 'bottom: DN40CF to the reducer''s blind tapped face (GA-0275, HSS25028125P-7)'
+- 'top: DN40CF to the F0275X000N blank (GA-0275, 6 x HBS25028138)'
+fidelity:
+  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
+    box, sections, cylinder faces, hole axes)
+  checks:
+  - {name: overall length, stated_mm: 125.222, model_mm: 125.222, diff_pct: 0.0, mating: true}
+  - {name: DN40CF flange OD, stated_mm: 69.85, model_mm: 69.85, diff_pct: 0.0, mating: true}
+  - {name: tube OD (1-1/2 in.), stated_mm: 38.1, model_mm: 38.1, diff_pct: 0.0, mating: false}
+  result: 3 stated dimensions, largest difference 0.00 % (target under 2 %)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: rotatable-flange inner ring drawn after Lesker's technical note Figure 3, proportions agent-proposed
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/FN-0275/ and list it under vendor_cad.files (file, sha256, to_part_frame);
+    build(''auto'') then returns it instead of the reconstruction'
+  files: []

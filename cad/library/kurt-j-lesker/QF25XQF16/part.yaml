@@ -1,0 +1,45 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: QF25XQF16
+description: Full reducing nipple, stainless, KF25 to KF16, 1.70 in. overall
+link: https://www.lesker.com/flanges/fittings-kf-nipples/part/qf25xqf16
+price_usd: 66.50 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G111]
+units: mm
+frame: KF25 face at z = 0 facing +z; KF16 face at z = -43.18 facing -z
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: https://www.lesker.com/part/api/QF25XQF16.svg
+  spec_table: https://www.lesker.com/flanges/fittings-kf-nipples/part/qf25xqf16
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: overall length, value_mm: '43.18', source: 'Lesker spec table and drawing QF25XQF16.svg: 1.70 in.', confidence: high}
+- {name: tube OD and bore, value_mm: 19.05; 15.875, source: 'spec table and drawing: 0.625 in. bore', confidence: high}
+- {name: KF25 flange OD, value_mm: '39.88', source: 'Lesker spec table: KF25 (1.57 in.)', confidence: high}
+- {name: KF25 face counterbore for the ring lip, value_mm: 26.42 x 2.0 deep, source: 'diameter: Lesker KF technical note Figure 6C (1.04 in.);
+    depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
+- {name: KF16 flange OD, value_mm: '29.97', source: 'Lesker spec table: KF16 (1.18 in.)', confidence: high}
+- {name: KF16 face counterbore for the ring lip, value_mm: 17.53 x 2.0 deep, source: 'diameter: Lesker KF technical note Figure 6C (0.69 in.);
+    depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
+datums:
+  large_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: KF25 face}
+  small_face: {origin: [0, 0, -43.18], normal: [0, 0, -1], xref: [1, 0, 0], note: KF16 face}
+joints:
+- bellows KF25 end to the pump's NW16 inlet
+fidelity:
+  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
+    box, sections, cylinder faces, hole axes)
+  checks:
+  - {name: overall length, stated_mm: 43.18, model_mm: 43.18, diff_pct: 0.0, mating: true}
+  - {name: bore, stated_mm: 15.875, model_mm: 15.875, diff_pct: 0.0, mating: false}
+  - {name: KF25 flange OD, stated_mm: 39.88, model_mm: 39.878, diff_pct: -0.01, mating: true}
+  - {name: KF16 flange OD, stated_mm: 29.97, model_mm: 29.972, diff_pct: 0.01, mating: true}
+  result: 4 stated dimensions, largest difference 0.01 % (target under 2 %)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: none at the drawing's level
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/QF25XQF16/ and list it under vendor_cad.files (file, sha256,
+    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  files: []

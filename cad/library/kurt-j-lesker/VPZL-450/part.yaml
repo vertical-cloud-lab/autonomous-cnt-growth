@@ -1,0 +1,45 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: VPZL-450
+description: Viewport, zero-length, Kodial glass, DN63CF (4.50 in. OD), 65 mm clear view
+link: https://www.lesker.com/viewports/viewports-cf-flanged-kodial-glass/part/vpzl-450
+price_usd: 270.00 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G17]
+units: mm
+frame: DN63CF vacuum face at z = 0 facing +z; air-side face at z = -17.272
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: 'none: the page has no dimensional drawing (its drawing link returns Lesker''s placeholder image)'
+  spec_table: https://www.lesker.com/viewports/viewports-cf-flanged-kodial-glass/part/vpzl-450
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: clear view, value_mm: '65.0', source: 'Lesker spec table: 2.56 in.', confidence: high}
+- {name: window thickness, value_mm: '3.5', source: 'Lesker spec table: 0.140 in.', confidence: high}
+- {name: 'window disc, Kovar sleeve, window depth', value_mm: 71.0; 75.0; 12.0 below the face, source: agent-proposed (no drawing), confidence: low}
+- {name: DN63CF flange OD, value_mm: '114.30', source: 'Lesker spec table: DN63CF (4.50 in. / 114.30 mm OD)', confidence: high}
+- {name: DN63CF flange thickness, value_mm: '17.272', source: 'Lesker F0450X000N and RF450X275 spec tables: 0.68 in.', confidence: high}
+- {name: 'DN63CF bolt circle, clearance holes', value_mm: '92.151; 8 x 8.433, straddling the axes', source: Lesker F0450X000N spec table, confidence: high}
+- {name: CF knife edge and gasket recess, value_mm: 'recess = gasket OD + 0.30, 1.0 deep; 90 deg knife 0.5 high', source: 'agent-proposed: Lesker''s
+    CF technical note shows the geometry without numbers', confidence: low}
+datums:
+  cf_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: DN63CF face (vacuum side)}
+  air_face: {origin: [0, 0, -17.272], normal: [0, 0, -1], xref: [1, 0, 0], note: 'air-side face, camera side'}
+  window: {origin: [0, 0, -12.0], normal: [0, 0, 1], xref: [1, 0, 0], note: vacuum face of the glass}
+joints:
+- DN63CF joint to the cross's +y port (GA-0450, 8 x HBS31224200)
+fidelity:
+  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
+    box, sections, cylinder faces, hole axes)
+  checks:
+  - {name: DN63CF flange OD, stated_mm: 114.3, model_mm: 114.3, diff_pct: 0.0, mating: true}
+  - {name: clear view, stated_mm: 65.0, model_mm: 65.0, diff_pct: 0.0, mating: false}
+  - {name: DN63CF bolt circle, stated_mm: 92.151, model_mm: 92.151, diff_pct: 0.0, mating: true}
+  result: 3 stated dimensions, largest difference 0.00 % (target under 2 %)
+  visual_check: render compared with Lesker's product photo
+  not_faithful: zero-length body thickness taken as a standard DN63CF flange; the glass seat is not published
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/VPZL-450/ and list it under vendor_cad.files (file, sha256, to_part_frame);
+    build(''auto'') then returns it instead of the reconstruction'
+  files: []

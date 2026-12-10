@@ -1,0 +1,59 @@
+vendor: Agilent
+vendor_slug: agilent
+part_number: IDP3B01
+description: IDP-3 dry scroll vacuum pump, 115 V 60 Hz, NW16 inlet, 1/4 in. NPT exhaust with 10 mm barb
+link: https://www.agilent.com/store/en_US/Prod-IDP3B01/IDP3B01
+price_usd: 3,609.00 (ChemTech Scientific store data, 2026-12-09) to 3,718.00 (Agilent list, archived 2025-12-09); agilent.com blocks the runner
+bom: [design/growth/bom.csv, G40]
+units: mm
+frame: origin on the base plane (bottom of the feet), on the long centerline, at the exhaust-end face; +y toward the fan end, +z up; the NW16
+  inlet on the -x side
+cad_source:
+  vendor_step: Agilent's '3D model' page (https://www.agilent.com/en/promotions/download-idp-3-dry-scroll-pump-3d-model) offers 'IDP-3 3D Drawing.zip'
+    without a sign-in; the site-wide terms of use forbid public redistribution, so it is never committed. agilent.com returns 403 to the runner,
+    so the file, its format and its hash are not recorded yet
+  drawing: Agilent interface drawing S5215 rev 2 (IDP-3 manual 699904350, Figure 1; same numbers in data sheet 5991-7601EN)
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: length x width x height to the NW16 face, value_mm: 358 x 140 x 181, source: 'drawing S5215: stated', confidence: high}
+- {name: inlet position, value_mm: '32 off the centerline (left, seen from the exhaust end); 121 from the exhaust end', source: 'drawing: stated
+    32; 128 - 7 from the stated slot dimensions; side from the end view', confidence: high}
+- {name: mounting slots, value_mm: '4 x 7 x 17 on 127 x 102, first row 128 from the exhaust end', source: 'drawing: stated', confidence: high}
+- {name: exhaust port, value_mm: '42 above the base, on the centerline, in a recess 131 wide x 34 deep x z 14 to 65; barb tip 4 beyond the end
+    face', source: '42 stated; recess and barb read to scale off the side, end and bottom views (0.68 mm per pixel)', confidence: 'high (height),
+    medium (recess, barb)'}
+- {name: 'housing shapes (scroll housing, motor, cowl, handle, corner rounding)', value_mm: see build.py, source: read to scale off the drawing's
+    views, confidence: medium}
+- {name: feet, value_mm: 8 high, source: 'agent-proposed (drawn, not dimensioned)', confidence: low}
+datums:
+  inlet: {origin: [-32.0, 121.0, 181.0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'NW16 (KF16) sealing face, pointing up'}
+  base: {origin: [0, 179.0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: bottom of the feet}
+  exhaust: {origin: [0, -4.0, 42.0], normal: [0, -1, 0], xref: [1, 0, 0], note: tip of the 10 mm hose barb (1/4 in. NPT fitting in the exhaust-end
+      recess)}
+  slots: {origin: [0, 128.0, 8.0], normal: [0, 0, -1], xref: [1, 0, 0], note: '4 slots 7 x 17 (long axis along +Y) at x = +-63.5, y = 128 and
+      230; 1/4 in. or M6'}
+joints:
+- 'NW16 inlet: QF16-075-SRV ring and QF16-075-C clamp to QF25XQF16'
+- stands on the shelf on its feet; 4 slots for 1/4 in. or M6 hold-downs
+- 'exhaust barb: 10 mm hose to the lab exhaust (safety task)'
+fidelity:
+  compared_to: the numbers printed on the maker's drawing, measured on the reconstruction by /tmp-only script fidelity.py (bounding box, sections,
+    cylinder faces, hole axes)
+  checks:
+  - {name: length (body), stated_mm: 358.0, model_mm: 358.0, diff_pct: 0.0, mating: false}
+  - {name: width, stated_mm: 140.0, model_mm: 140.0, diff_pct: 0.0, mating: false}
+  - {name: height to the NW16 face, stated_mm: 181.0, model_mm: 181.0, diff_pct: 0.0, mating: true}
+  - {name: inlet off the long centerline, stated_mm: 32.0, model_mm: 32.0, diff_pct: 0.0, mating: true}
+  - {name: inlet from the exhaust-end face (128 - 7), stated_mm: 121.0, model_mm: 121.0, diff_pct: 0.0, mating: true}
+  - {name: exhaust port above the base, stated_mm: 42.0, model_mm: 42.0, diff_pct: 0.0, mating: true}
+  - {name: mounting slots across, stated_mm: 127.0, model_mm: 127.0, diff_pct: 0.0, mating: true}
+  result: 7 stated dimensions, largest difference 0.00 % (target under 2 %)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: housing curves are simplified; Agilent's 3D model was not fetched (agilent.com blocks the runner) so the reconstruction is not
+    yet checked against it
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: Agilent's '3D model' page (https://www.agilent.com/en/promotions/download-idp-3-dry-scroll-pump-3d-model) offers 'IDP-3 3D Drawing.zip'
+    without a sign-in; the site-wide terms of use forbid public redistribution, so it is never committed. agilent.com returns 403 to the runner,
+    so the file, its format and its hash are not recorded yet
+  files: []

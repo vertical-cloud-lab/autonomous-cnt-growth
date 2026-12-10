@@ -20,7 +20,8 @@ BOSS_L = 14.0        # boss length (Fig. 20)
 BOSS_D, BOSS_AF = 33.0, 30.0   # boss diameter and the width across its two flats (Fig. 20)
 BORE = 17.8          # through-bore (Fig. 20)
 THREAD_DEPTH = 13.0  # G1/2 (ISO 228-1) female, depth (Fig. 20)
-G12_MINOR = 18.631   # ISO 228-1 G1/2 minor diameter: the tapped hole is drawn at this size
+G12_MAJOR = 20.955   # ISO 228-1 G1/2 major diameter: the tapped hole is drawn at this size, so the transmitter's thread,
+                     # drawn at its major diameter as in Vaisala's own DMT153 model, fits it without overlap
 FLANGE_OD = 55.0     # KF40 (Fig. 20; ISO-KF 55)
 CB = 41.2            # centering-ring counterbore (Fig. 20)
 DATUMS = dict(kf_face=dict(origin=[0, 0, 0], normal=[0, 0, -1], xref=[1, 0, 0], note="KF40 sealing face"),
@@ -39,7 +40,7 @@ def reconstruction() -> cq.Workplane:
         (0, 0, V.kf_flange_depth("KF40", BOSS_D) - 0.01))
     body = fl.union(web).union(boss)
     body = body.cut(cq.Workplane("XY").circle(BORE / 2).extrude(OAL + 2).translate((0, 0, -1)))
-    return body.cut(cq.Workplane("XY").circle(G12_MINOR / 2).extrude(THREAD_DEPTH + 0.01).translate((0, 0, OAL - THREAD_DEPTH)))
+    return body.cut(cq.Workplane("XY").circle(G12_MAJOR / 2).extrude(THREAD_DEPTH + 0.01).translate((0, 0, OAL - THREAD_DEPTH)))
 
 
 def build(source: str = "auto", **kw):
