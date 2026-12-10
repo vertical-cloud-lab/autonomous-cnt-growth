@@ -156,7 +156,7 @@ def fitted_table(fits: dict) -> list[dict]:
              "S8 lower-left unit (pose)": db9["S8 lower-left unit"]["db9_center_x"],
              "S6 right unit (silhouette fit; keypoints only)": [db9["S6 right unit"]["silhouette_fit"]["db9_center_x"], db9["S6 right unit"]["db9_center_x"]],
              "S6 middle unit (keypoints only)": db9["S6 middle unit"]["db9_center_x"],
-             "S5 (connector pasted in)": [s5["x_db"], db9["S5"]["db9_center_x"]]},
+             "S5 (connector pasted in; free fit, keypoints only)": [s5["x_db"][0], db9["S5"]["db9_center_x"]]},
             M.DB9_X, "+-0.7", "mean of the three units whose DC jack back-projects onto its drawn x (validation/db9_check.json); "
             "S5's connector is a pasted-in block, 5.4 mm left of the real units'"),
         row("DB-9 shell top above H", None, None, {"S5 free": s5["h_db"], "S5 shift": sh["h_db"]}, M.DB9_SHELL_TOP, "+-0.3", "S5 fits"),
@@ -204,7 +204,7 @@ def main() -> int:
             "drawing": {"url": SPEC, "note": "Alicat DOC-SPECS-MC-MID rev 6 (July 2025), MC series mid-range body, dimensioned drawing p. 2 (vector)"},
             "sources": SOURCES,
             "method": ("Every feature read from the drawing's vector paths (1 pt = 1 mm; horizontals scaled to W and D). The drawing's "
-                       "height (100.39) disagrees with the table (103.3): camera fits to two product photos (focal length, pose and "
+                       "height (100.39) disagrees with the table (103.3): camera fits to three product photos (focal length, pose and "
                        "principal point free) show the lower flow-body tier 2.9 mm taller than drawn, so everything above it is raised "
                        "by DZ = 2.913; structure from motion on video V2 confirms the housing's drawn height (76.6 +- 0.5 against "
                        "76.14). Features the drawing lacks (end-screw heights, FLOW recess) are back-projected from the fitted "

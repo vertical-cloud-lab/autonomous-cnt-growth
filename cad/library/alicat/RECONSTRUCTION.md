@@ -227,11 +227,10 @@ housing's silhouette fit on the S6 right unit reaches IoU 0.995.
 
 ## Hand-offs for integration (outside this folder)
 
-1. `cad/library/swagelok/_write_yaml.py` still lists the three Alicat parts (and an `MC` dict): remove
-   them, or running it with no arguments overwrites these `part.yaml` files with the old record. Their writer
-   is now [`_write_yaml.py`](_write_yaml.py) here.
+1. `cad/library/swagelok/_write_yaml.py`: done on the branch (it no longer lists the Alicat parts and points
+   to [`_write_yaml.py`](_write_yaml.py) here).
 2. `design/integrated/fidelity/geometry_sources.py` lines 57 to 59 (Alicat, `D r2 DOC-SPECS drawing`):
-   update to a reconstruction from the vector drawing and calibrated photos (IoU 0.993 to 0.996).
+   update to a reconstruction from the vector drawing, calibrated photos and video SfM (IoU 0.994 to 0.996).
 3. `design/growth/cad/groups/gas.py`: no change needed. Clearance note: the DB-9 now sits at x = 71.8
    (19.2 mm further along the flow than the old model's 52.6, so 19.2 mm lower in the assembly, where x maps
    to -Z) and rises 5.1 mm above the top (was 6.9); the keys stand 0.25 proud of the front face and the
@@ -242,7 +241,9 @@ housing's silhouette fit on the S6 right unit reaches IoU 0.995.
    top reducer, metering valve with its brackets).
 4. Control and wiring (`control/`, interfaces): the DB9M pinout from S3 p. 60 (1 analog current, 2 analog
    out 2, 3 RX or B, 4 analog in, 5 TX or A, 6 analog out, 7 power in, 8 and 9 ground) and power through
-   either the DC jack (2.1 mm, center positive) or pin 7. Worth an interface entry for the cable.
+   either the DC jack (2.1 mm, center positive) or pin 7. Each store kit (BOM link) includes a USB232-6-DB9M
+   USB-to-serial cable and a PVPS24U 24 V supply, so the cable's DB-9 female hood and the jack plug set the
+   clearance above each MFC. Worth an interface entry for the cable.
 5. BOM (`design/growth/bom.csv` G24 to G28): no part-number change. A note that the valve can's height
    varies by build (56 or 69 mm, inside the envelope) would help whoever checks a delivered unit. **If G28
    becomes a 50 SCCM unit** (its BOM note, for the low end of REQ-303), Alicat's table puts 10 to 50 SCCM on a

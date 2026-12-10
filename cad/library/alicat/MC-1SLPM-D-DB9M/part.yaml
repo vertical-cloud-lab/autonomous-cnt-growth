@@ -69,12 +69,12 @@ sources:
   what: 'Alicat, ''Tutorial - Rolamite Valve Swap'' (2017): T-8 Torx housing screws, 9/64 in. hex valve screws'
   url: https://www.youtube.com/watch?v=7kTbmwezEU8
 method: 'Every feature read from the drawing''s vector paths (1 pt = 1 mm; horizontals scaled to W and D). The drawing''s
-  height (100.39) disagrees with the table (103.3): camera fits to two product photos (focal length, pose and principal
-  point free) show the lower flow-body tier 2.9 mm taller than drawn, so everything above it is raised by DZ = 2.913;
-  structure from motion on video V2 confirms the housing''s drawn height (76.6 +- 0.5 against 76.14). Features the
-  drawing lacks (end-screw heights, FLOW recess) are back-projected from the fitted photos, and the DB-9''s position
-  from five units in S6 and S8 (S5''s connector is pasted in). Validation: each reference photo refitted with the
-  final mesh (shape fixed). See ../RECONSTRUCTION.md.'
+  height (100.39) disagrees with the table (103.3): camera fits to three product photos (focal length, pose and
+  principal point free) show the lower flow-body tier 2.9 mm taller than drawn, so everything above it is raised
+  by DZ = 2.913; structure from motion on video V2 confirms the housing''s drawn height (76.6 +- 0.5 against 76.14).
+  Features the drawing lacks (end-screw heights, FLOW recess) are back-projected from the fitted photos, and the
+  DB-9''s position from five units in S6 and S8 (S5''s connector is pasted in). Validation: each reference photo
+  refitted with the final mesh (shape fixed). See ../RECONSTRUCTION.md.'
 reconstruction:
 - feature: overall W x D x H
   value_mm: 91.1 x 26.7 x 103.3
@@ -400,9 +400,8 @@ fitted:
     - 72.21
     - 70.58
     S6 middle unit (keypoints only): 71.43
-    S5 (connector pasted in):
-    - - 66.429
-      - 0.045
+    S5 (connector pasted in; free fit, keypoints only):
+    - 66.429
     - 66.38
   model: 71.8
   uncertainty: +-0.7
