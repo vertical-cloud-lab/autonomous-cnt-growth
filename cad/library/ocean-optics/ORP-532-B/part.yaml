@@ -858,7 +858,8 @@ fitted:
   published: null
   drawn: null
   photo_fits:
-    V2_6.5: 'corners back-projected onto Y = 6.63: X -14.03/-13.79 to 5.28/4.52, Z -56.97/-57.49 to -14.01/-13.94'
+    V2_6.5: 'corners back-projected onto Y = 6.63 (recon/top_face_map.py): X -14.03, Z -56.97; X 5.28, Z -57.49; X 4.52, Z
+      -14.01; X -13.79, Z -13.94'
   model:
     x:
     - -13.9

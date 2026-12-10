@@ -46,6 +46,7 @@ def main():
     ac = json.load(open(HERE / "armor_check.json"))
     wr = json.load(open(HERE / "window_recess.json"))
     sc = json.load(open(HERE / "shaft_check.json"))
+    tf = json.load(open(HERE / "top_face_map.json"))
     yt = json.load(open(HERE / "youtube.json")) if (HERE / "youtube.json").exists() else {}
 
     sources = []
@@ -142,7 +143,7 @@ def main():
          "photo_fits": {f"P1 {k}": f"{x['armor']['median_full_period']} (half period dominant in theta bands {x['armor']['half_period_bands']})" for k, x in detail["per_plug"].items()},
          "model": b.v("armor_pitch"), "uncertainty": "+-0.2", "basis": "periodogram in z of the unwrapped armor, 10 deg theta bands, 10 mm from 1.4 mm behind the armor start (z " + str(detail["per_plug"]["collection"]["armor"]["window_z"]) + "); two crests per period, as in interlocked armor; on the model's own render the method returns " + str(detail.get("closed_loop_on_render", {}).get("collection", {}).get("armor_median_full_period")) + " for " + str(b.v("armor_pitch"))},
         {"dimension": "kit label on the top face (video unit SN ORP-000145)", "published": None, "drawn": None,
-         "photo_fits": {"V2_6.5": "corners back-projected onto Y = 6.63: X -14.03/-13.79 to 5.28/4.52, Z -56.97/-57.49 to -14.01/-13.94"},
+         "photo_fits": {"V2_6.5": "corners back-projected onto Y = 6.63 (recon/top_face_map.py): " + "; ".join(f"X {x}, Z {z}" for x, z in tf["kit_label"]["corners_mm"])},
          "model": {"x": list(b.MARK_POS["kit_label_x"]), "z": list(b.MARK_POS["kit_label_z"]), "size": "43.2 x 18.8 x 0.1"},
          "uncertainty": "+-0.3", "basis": "four corners picked on a 3x crop of V2 at 0:06.5; it ends where the chamfer starts (Z -14.51)"},
         {"dimension": "engraving layout on the top face", "published": None, "drawn": None,

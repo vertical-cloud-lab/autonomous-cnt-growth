@@ -77,8 +77,9 @@ details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch, an 18 mm nu
      and 23.43. A re-fitted camera absorbs 78 % (P1) and 84.5 % (V2) of a width change (sensitivity 0.221
      and 0.155). For the length the views differ: V2, with f fixed at VGGT's value, keeps 65 % of a change
      (a 57.2 mm body reads 56.11), while P1, with f free, keeps 6.5 %.
-   - Back-projection onto the top face for the engraving (P1, top-hat filtered, mapped at 0.1 mm) and the
-     kit label (V2).
+   - Back-projection onto the top face for the engraving (P1, top-hat filtered, mapped at 0.1 mm; the
+     marking positions were read off the map by eye) and the kit label's four corners, picked in V2
+     ([`recon/top_face_map.py`](recon/top_face_map.py)).
    - A radial intensity profile on the shaft's tip plane for the window. Its recess comes from the bore's
      far wall, which P1 sees as a dark band between the tip face and the window: 8.45 px along the
      projected axis, at 17.7 px per mm of depth, so 0.48 mm
@@ -300,6 +301,7 @@ from `build.DATUMS`:
 | `recon/intrinsics_checks.py`, `.json` | P1 and P3 at VGGT's f; P3's principal point and aspect |
 | `recon/p5_side_check.py`, `.json` | The brochure's side-on photo P5: proportions and the plug layout, no camera fit |
 | `recon/rescore_views.py`, `.json` | Every stored camera scored on the final geometry |
+| `recon/top_face_map.py`, `.json` | The engraving map (P1, written to `/tmp` only) and the kit label's corners (V2) on the top face |
 | `recon/shaft_check.py`, `.json` | Method check: the shaft and the LWD-47 barrel read limb to limb in the stored cameras |
 | `recon/drawing_bottom_view.py`, `.json` | Which faces the drawing's isometrics show; the bottom cover's screws |
 | `recon/fit_dims.json` | The abandoned attempts |
@@ -320,9 +322,10 @@ PDFs in `/tmp` (their URLs are in `recon/views.yaml` and `recon/sources.yaml`):
   `part.yaml` byte for byte.
 - These rewrite their json byte for byte: `measure_drawings.py`, `drawing_bottom_view.py` (with
   `CD_ORP-XXX.pdf`), `p5_side_check.py` (with the Oct 2025 brochure), `plug_profile.py`, `plug_detail.py`,
-  `side_residuals.py`, `armor_check.py`, `window_recess.py` and `rescore_views.py`. The shaft check, run
-  from a scratch script until now, is `recon/shaft_check.py`: it reproduces the shaft readings exactly, and
-  P3's barrel reads 25.621 in the stored camera (25.627 before the 16:16 re-fit of every view).
+  `side_residuals.py`, `armor_check.py`, `window_recess.py` and `rescore_views.py`. Two checks that had
+  run from scratch scripts are now in the tree: `recon/shaft_check.py` reproduces the shaft readings
+  exactly, and P3's barrel reads 25.621 in the stored camera (25.627 before the 16:16 re-fit of every
+  view); `recon/top_face_map.py` reproduces the kit label's corners exactly and redraws the engraving map.
 - The three fit-based tests (`intrinsics_checks.py`, `plug_f_sensitivity.py`, `closed_loop_width.py --all`)
   had been run before the model's last changes (nut length, sleeve taper, armor, bottom screws, cables,
   recess). Re-run on the final model, their results move by at most 0.03 mm and 0.001 in IoU, and no

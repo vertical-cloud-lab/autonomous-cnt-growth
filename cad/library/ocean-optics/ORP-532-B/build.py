@@ -273,7 +273,7 @@ def _text_top_axial(s, size, x, z, y, thick=0.03):
     return w.val()
 
 
-MARK_POS = {   # top face, mm in the part frame: engraving mapped from P1 (recon/RECONSTRUCTION.md), label from V2
+MARK_POS = {   # top face, mm in the part frame: engraving mapped from P1, label from V2 (recon/top_face_map.py)
     "labels_z": -56.9, "labels_size": 1.1,                       # COLLECTION / EXCITATION over each receptacle
     "warn_title_z": -34.75, "warn_title_size": 1.9,              # WARNING
     "warn_z0": -39.0, "warn_pitch": 2.7, "warn_size": 1.6,       # five lines, AVOID EXPOSURE (front) to PROBE APERTURE (rear)
