@@ -86,5 +86,11 @@ SfM was not used: the camera is fixed and gloved hands move the valve, so there 
 - The side plate's face moved from x = 50.8 to 53.9, so the side port's neck is 3.1 mm shorter. The KF25
   face is still at x = 70.
 - The boss widens the body to ±40.3 on the side-port side, over the body's whole length.
-- The growth cell's exhaust group places the valve by `port_side`. Its interference check should be rerun
-  with this model.
+- The growth cell's exhaust group places the valve by `port_side`. Its checks were rerun with this model
+  on 2026-12-10. The valve's bounding box meets only its own KF25 joint hardware (`hw_vent_kf`), with zero
+  overlap. 18 of the cell's 19 checks pass. The one failure, interference, lists only the CF joints
+  already handed off (cell cross, stage flange, top, gate adapter) and nothing in the exhaust group.
+  - That run drew the bellows hose (MH-QF-B24, run 12) as its crest-OD envelope. The hose is now 103
+    separate convolutions, so each Boolean with it takes about 55 s and the full check no longer
+    finishes in 28 min.
+  - The real hose was checked separately against its KF clamps and has zero overlap.

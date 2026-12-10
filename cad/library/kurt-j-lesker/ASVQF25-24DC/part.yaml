@@ -128,6 +128,9 @@ fidelity:
   visual_check: CAD silhouettes overlaid on the frames at the fitted cameras (kept in /tmp; third-party frames are not committed)
   actuator_check: 'part="assembly" at actuator_at 0, 0.25, 0.5, 0.75, 1: 0.000 mm3 overlap between the body and the plate, diaphragm, piston and
     spring, and between those parts; the closed seal ring touches the lip, the open piston stops 2 mm short of the bonnet step'
+  growth_cell_check: 'design/growth/cad/model.py rerun 2026-12-10 with this valve, the MH-QF-B24 hose drawn as its crest-OD envelope (run
+    12''s 103-convolution hose takes 55 s per Boolean); 18 of 19 pass; the vent valve meets only hw_vent_kf (0.000 mm3); the interference
+    failure lists only the CF joints already handed off'
   not_faithful: 'the chamber''s and actuator''s heights, the diaphragm''s membrane shape (drawn as a straight cone) and the stroke are
     agent-proposed around measured diameters; the pilot passages from the solenoid to the bonnet are not modeled; port cones and necks and
     the axial plate''s size are low confidence; solenoid layout from the schematic drawing (the video unit has its coil off); the two KF25 red
