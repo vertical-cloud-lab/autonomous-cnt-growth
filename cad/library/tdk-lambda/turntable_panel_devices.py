@@ -27,12 +27,13 @@ SIZE = (1280, 720)
 FPS = 25
 TURN_FRAMES = 100          # one full turn
 HOLD_FRAMES = 20           # still frame with the title before the turn
+ZOOM = {"tdk-lambda/Z20-10-U": 1.3}   # a long box: its bounding sphere is much bigger than its height
 
 CAPTIONS = {
     "tdk-lambda/Z20-10-U": ("TDK-Lambda Z20-10-U (Z+ 200 W)",
                             "drawing IoU 0.99 (3 views); video frames 0.96 to 0.99; f = 1300 px from a 3/4 view"),
     "omron/E5CC-QX2ASM-800": ("Omron E5CC-QX2ASM-800 limit controller",
-                              "drawing IoU 0.94 to 0.95 (3 views); video frame 0.94, 1.1 px RMS"),
+                              "drawing IoU 0.97 to 0.99 (3 views); video frame 0.94, 1.1 px RMS"),
     "idec/FB1W-111Y": ("IDEC FB1W-111Y one-hole box (E-stop)",
                        "22 published dimensions exact; drawing IoU 0.99 (front, top, back); holes read from the vectors"),
     "idec/FB1W-111Z": ("IDEC FB1W-111Z one-hole box (reset)", "same molding as the FB1W-111Y, beige"),
@@ -137,7 +138,7 @@ def render_part(ref, frames_dir, start, caption):
     view = np.array((1.0, -1.4, 0.75)) if up[2] else np.array((1.1, 0.75, 1.4))
     pl.view_vector(view, viewup=tuple(up))
     pl.reset_camera()
-    pl.camera.zoom(0.8)
+    pl.camera.zoom(ZOOM.get(ref, 0.8))
     k = start
     for i in range(HOLD_FRAMES + TURN_FRAMES):
         if i > HOLD_FRAMES:
