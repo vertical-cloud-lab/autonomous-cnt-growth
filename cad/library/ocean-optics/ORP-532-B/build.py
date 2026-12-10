@@ -1,35 +1,375 @@
-"""Ocean Optics ORP-532-B Raman probe with the ORP-LWD-47 long-working-distance lens barrel.
+"""Ocean Optics ORP-532-B Raman probe (with its two armored fibers) and the ORP-LWD-47 lens barrel.
 
-Part frame: +Z along the probe axis toward the sample; origin at the front of the 3/8 in. shaft; the
-body is behind. From Ocean's Raman probe product sheet: body 2.25 x 0.96 x 0.58 in. (57.2 x 24.4 x 14.7),
-shaft 3/8 in. dia x 2 in. (9.5 x 50.8), 316 SS; ORP-LWD-47 accessory sheet: working distance 47 mm,
-NA 0.20, 0-125 C. The LWD barrel's own size is not published: drawn 12.7 dia x 25 over the shaft end
-(agent-assumed), so the focus sits 47 mm beyond its front face.
+Part frame (part.yaml `frame`): +Z along the probe's optical axis toward the sample; origin on that
+axis at the boss's front face, the shoulder that the standard 3/8 in. shaft or the ORP-LWD-47 barrel
+screws against (M7 x 0.5); +Y toward the top face (the face with the two screws, the engraved warning
+and the COLLECTION / EXCITATION labels); +X = Y x Z, toward the body's straight (unchamfered) side.
+Units: mm.
+
+Geometry comes from Ocean's own customer drawings (vector SolidWorks PDFs, measured edge by edge by
+recon/measure_drawings.py): CD_ORP-XXX for the body, boss, shaft and FC receptacles, CD_ORP-LWD-47 for
+the barrel. Features the drawings do not show (the FC/PC plugs, crimp sleeves and armored cables of the
+-B fiber set, the shaft's tip window, the barrel's lens recess, the bottom label) were fitted to Ocean's
+photos and video (recon/fit_views.py); P below records each value's source and uncertainty.
+
+    build(source="auto", barrel="lwd47", fibers=True, markings=True) -> (cadquery.Workplane, source)
+    parts(barrel=..., fibers=..., markings=...) -> {name: (cadquery.Shape, color, material)}
+
+barrel: "lwd47" (BOM line C22b: ORP-532-B with ORP-LWD-47), "standard" (the 2 in. shaft with the
+10 mm lens) or "none" (the boss bare).
 """
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
+
+import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 import libcad as L  # noqa: E402
 
-BODY = (57.2, 24.4, 14.7)
-SHAFT_D, SHAFT_L, BARREL_D, BARREL_L, BARREL_OVER, WD = 9.53, 50.8, 12.7, 25.0, 15.0, 47.0
-Z_BARREL_FRONT = BARREL_L - BARREL_OVER
-DATUMS = {"focus": {"origin": (0.0, 0.0, Z_BARREL_FRONT + WD), "normal": (0.0, 0.0, 1.0), "note": "WD 47 from the LWD barrel"},
-          "shaft": {"origin": (0.0, 0.0, -SHAFT_L), "normal": (0.0, 0.0, 1.0), "diameter": SHAFT_D}}
+# ------------------------------------------------------------------------------------------------
+# Parameters: name -> (value mm, +/- mm, source, note). Sources: CD = Ocean customer drawing printed
+# dimension; CDm = measured from the drawing's vectors (about 0.02 mm); PS = product sheet;
+# FIT = fitted to Ocean's photos and video (recon/fit_report.json); STD = connector standard;
+# EST = estimated, not measured.
+P = {
+    # body (black hard-anodized aluminum), drawing CD_ORP-XXX
+    "body_w": (23.238, 0.0, "CD", "0.915 in.; the product sheet's 0.96 in. is not the drawn width"),
+    "body_h": (14.738, 0.0, "CD", "0.580 in."),
+    "body_len": (54.00, 0.03, "CDm", "rear face to front face, without the boss"),
+    "rear_to_boss_front": (66.530, 0.0, "CD", "2.619 in., rear end of the FC threads to the boss's front face"),
+    "fc_thread_proud": (8.04, 0.03, "CDm", "rear end of the FC threads to the body's rear face"),
+    "axis_off_x": (4.86, 0.02, "CDm", "shaft axis from the body's width center, toward the straight side"),
+    "axis_off_y": (0.74, 0.02, "CDm", "shaft axis above the body's mid-height"),
+    "chamfer_leg": (10.02, 0.03, "CDm", "45 deg chamfer on one front corner"),
+    "r_vertical": (2.00, 0.02, "CDm", "fillets on the vertical front edges (arc fit, residual 0.006)"),
+    "r_edge": (0.50, 0.02, "CDm", "edge break on every edge of the top and bottom faces except the rear"),
+    "cover_t": (1.48, 0.02, "CDm", "bottom cover plate; seam 1.48 above the bottom on all sides"),
+    "wall_side": (1.62, 0.02, "CDm", "side walls, read in the rear view"),
+    "wall_top": (1.48, 0.02, "CDm", "top wall, read in the rear view"),
+    "rear_gap_h": (1.36, 0.03, "CDm", "slot under the connector plate, rear view"),
+    "screw_z": ((14.53, 38.53), 0.03, "CDm", "screw centers from the rear end of the FC threads, on the body's width center"),
+    "screw_head_d": (4.40, 0.03, "CDm", "flat Phillips heads, flush"),
+    # boss and standard shaft
+    "boss_d": (9.50, 0.02, "CDm", "black boss, part of the body"),
+    "boss_len": (4.49, 0.02, "CDm", "front face to the boss's front face (4.12 straight + 0.37 chamfer)"),
+    "boss_chamfer": (0.37, 0.02, "CDm", ""),
+    "shaft_d": (9.525, 0.0, "CD", "3/8 in., 316 SS"),
+    "shaft_len": (50.801, 0.0, "CD", "2.000 in."),
+    "shaft_chamfer": (0.38, 0.02, "CDm", "both ends"),
+    "shaft_window_d": (6.2, 0.4, "FIT", "clear bore at the tip, product photo P1"),
+    "shaft_window_recess": (0.6, 0.4, "FIT", "window set back from the tip face"),
+    "wd_standard": (7.0, 0.5, "PS", "working distance of the standard lens, from the tip"),
+    # FC receptacles (two, stainless)
+    "fc_x": ((-5.50, 5.50), 0.02, "CDm", "receptacle centers from the body's width center (EXCITATION on the chamfered side)"),
+    "fc_base_d": (9.00, 0.02, "CDm", ""),
+    "fc_base_len": (3.20, 0.02, "CDm", ""),
+    "fc_neck_d": (6.98, 0.02, "CDm", ""),
+    "fc_neck_len": (1.10, 0.02, "CDm", ""),
+    "fc_thread_d": (8.00, 0.02, "CDm", "M8 x 0.75 (IEC 61754-13)"),
+    "fc_thread_len": (3.74, 0.02, "CDm", ""),
+    "fc_bore_d": (6.08, 0.02, "CDm", ""),
+    "fc_key_w": (2.15, 0.0, "STD", "keyway, IEC 61754-13"),
+    # FC/PC plugs, crimp sleeves and armored cables (fibers of the -B set); FIT values from P1, P2, P5, V1
+    "plug_nut_d": (9.6, 0.4, "FIT", "knurled coupling nut"),
+    "plug_nut_len": (7.6, 0.6, "FIT", "nut length; it covers the receptacle thread"),
+    "plug_body_d": (6.4, 0.5, "FIT", "plug body behind the nut"),
+    "plug_body_len": (6.5, 1.0, "FIT", ""),
+    "crimp_d": (5.2, 0.5, "FIT", "crimp sleeve / strain relief"),
+    "crimp_len": (13.0, 1.5, "FIT", ""),
+    "cable_d": (4.2, 0.4, "FIT", "stainless steel armor (monocoil), 1 m"),
+    "cable_stub": (120.0, 0.0, "EST", "length of armored cable drawn behind each plug; route the rest in the assembly"),
+    "cable_min_bend_r": (50.0, 20.0, "EST", "typical for stainless-armored 600 um fiber; not published for the ORP"),
+    # ORP-LWD-47, drawing CD_ORP-LWD-47 (x from the barrel's front face)
+    "lwd_total": (98.370, 0.0, "CD", "3.873 in., front face to the stalk's shoulder"),
+    "lwd_thread": (6.0, 0.0, "CD", "M7 x 0.5 external, into the boss"),
+    "lwd_d": (25.400, 0.0, "CD", "1.000 in."),
+    "lwd_collar_d": (28.575, 0.0, "CD", "1.125 in."),
+    "lwd_collar_from_front": (10.20, 0.02, "CDm", "printed 10.168 to the collar edge; 10.20 where its chamfer starts"),
+    "lwd_collar_len": (11.11, 0.02, "CD", "0.438 in. (11.113)"),
+    "lwd_chamfer": (0.78, 0.02, "CDm", "front edge and both collar edges, 45 deg"),
+    "lwd_barrel_len": (66.39, 0.02, "CDm", "front face to the barrel's rear face"),
+    "lwd_rear_chamfer": (1.00, 0.03, "CDm", "rear edge, 1.02 x 0.99"),
+    "lwd_stalk_d": (9.52, 0.02, "CDm", "3/8 in. stalk, 32.0 long"),
+    "lwd_aperture_d": (20.10, 0.05, "CDm", "front bore (two circles, 20.02 and 20.12, in the front view)"),
+    "lwd_lens_recess": (3.0, 1.0, "FIT", "lens set back from the front face, photos P3 and P4"),
+    "wd_lwd": (47.0, 1.0, "PS", "working distance; measured from the barrel's front face (assumed)"),
+}
 
 
-def drawing(lwd: bool = True):
-    body = L.box(-BODY[1] / 2, BODY[1] / 2, -BODY[2] / 2, BODY[2] / 2, -SHAFT_L - BODY[0], -SHAFT_L)
-    shaft = L.cyl(SHAFT_D / 2, -SHAFT_L, 0.0)
-    out = body.union(shaft)
-    if lwd:
-        out = out.union(L.ring(BARREL_D / 2, SHAFT_D / 2, -BARREL_OVER, Z_BARREL_FRONT)).union(L.cyl(BARREL_D / 2, 0.0, Z_BARREL_FRONT))
+def v(name):
+    return P[name][0]
+
+
+# Derived frame numbers (drawing x is from the rear end of the FC threads)
+Z_THREAD_END = -v("rear_to_boss_front")                     # -66.53
+Z_REAR = Z_THREAD_END + v("fc_thread_proud")                # -58.49, body rear face
+Z_FRONT = Z_REAR + v("body_len")                            # -4.49, body front face
+X_STRAIGHT = v("body_w") / 2 - v("axis_off_x")              # +6.759, straight side
+X_CHAMF = -v("body_w") / 2 - v("axis_off_x")                # -16.479, chamfered side
+Y_TOP = v("body_h") / 2 - v("axis_off_y")                   # +6.629
+Y_BOT = -v("body_h") / 2 - v("axis_off_y")                  # -8.109
+X_BODY_C = -v("axis_off_x")                                 # body width center
+FC_X = {"excitation": X_BODY_C - v("fc_x")[1], "collection": X_BODY_C + v("fc_x")[1]}   # -10.36, +0.64
+Z_LWD_FRONT = v("lwd_total")                                # 98.37
+Z_SHAFT_TIP = v("shaft_len")                                # 50.80
+
+DATUMS = {
+    "focus": {"origin": (0.0, 0.0, Z_LWD_FRONT + v("wd_lwd")), "normal": (0.0, 0.0, 1.0),
+              "note": "ORP-LWD-47 focus, WD 47 from the barrel's front face (BOM C22b configuration)"},
+    "focus_standard": {"origin": (0.0, 0.0, Z_SHAFT_TIP + v("wd_standard")), "normal": (0.0, 0.0, 1.0),
+                       "note": "standard 2 in. shaft and lens, WD 7 from the tip"},
+    "shaft": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, 1.0), "diameter": v("shaft_d"),
+              "note": "probe axis; the boss's front face, where a shaft or barrel seats (M7 x 0.5)"},
+    "lwd_barrel": {"origin": (0.0, 0.0, Z_LWD_FRONT - v("lwd_barrel_len")), "normal": (0.0, 0.0, 1.0),
+                   "diameter": v("lwd_d"), "length": v("lwd_barrel_len"),
+                   "note": "1.000 in. clamping surface, rear face of the barrel at the origin"},
+    "lwd_collar_rear": {"origin": (0.0, 0.0, Z_LWD_FRONT - v("lwd_collar_from_front") - v("lwd_collar_len")),
+                        "normal": (0.0, 0.0, 1.0), "diameter": v("lwd_collar_d"),
+                        "note": "rear shoulder of the 1.125 in. collar: an axial stop for a 1 in. bore mount"},
+    "lwd_front": {"origin": (0.0, 0.0, Z_LWD_FRONT), "normal": (0.0, 0.0, 1.0), "diameter": v("lwd_d")},
+    "body_bottom": {"origin": (X_BODY_C, Y_BOT, (Z_REAR + Z_FRONT) / 2), "normal": (0.0, -1.0, 0.0),
+                    "note": "bottom cover (label side); flat 54.0 x 23.2 face"},
+    "body_top": {"origin": (X_BODY_C, Y_TOP, (Z_REAR + Z_FRONT) / 2), "normal": (0.0, 1.0, 0.0)},
+    "fiber_excitation": {"origin": (FC_X["excitation"], 0.0, Z_THREAD_END), "normal": (0.0, 0.0, -1.0),
+                         "note": "FC/PC receptacle, 105 um excitation fiber to the laser (FC/PC)"},
+    "fiber_collection": {"origin": (FC_X["collection"], 0.0, Z_THREAD_END), "normal": (0.0, 0.0, -1.0),
+                         "note": "FC/PC receptacle, 600 um collection fiber to the spectrometer (SMA 905)"},
+}
+
+BLACK = (0.10, 0.10, 0.11)
+STEEL = (0.74, 0.75, 0.77)
+MARK = (0.80, 0.80, 0.80)
+LABEL = (0.96, 0.96, 0.95)
+GLASS = (0.55, 0.70, 0.80)
+
+
+# ------------------------------------------------------------------------------------------------
+def _plan_outline() -> cq.Workplane:
+    """Body plan (X, Z) with the chamfer and R2 vertical fillets, extruded over the full height (Y)."""
+    c, r = v("chamfer_leg"), v("r_vertical")
+    pts = [(X_STRAIGHT, Z_REAR), (X_STRAIGHT, Z_FRONT), (X_CHAMF + c, Z_FRONT), (X_CHAMF, Z_FRONT - c), (X_CHAMF, Z_REAR)]
+    # sketch on XZ: local x = X, local y = Z only if we use a plane with xDir=X and normal=-Y
+    pl = cq.Plane(origin=(0, Y_BOT, 0), xDir=(1, 0, 0), normal=(0, 1, 0))   # local (x, y) -> (X, -Z)
+    loc = [(x, -z) for x, z in pts]
+    w = cq.Workplane(pl).polyline(loc).close().extrude(v("body_h"))
+    w = w.edges("|Y").edges(cq.selectors.BoxSelector((X_STRAIGHT - 30, Y_BOT - 1, Z_FRONT - c - 1),
+                                                     (X_STRAIGHT + 1, Y_TOP + 1, Z_FRONT + 1))).fillet(r)
+    return w
+
+
+def _edge_break(solid: cq.Shape) -> cq.Shape:
+    """R0.5 on the edges of the top and bottom faces, except along the rear face."""
+    edges = []
+    for e in solid.Edges():
+        bb = e.BoundingBox()
+        on_cap = abs(bb.ymax - Y_TOP) < 1e-3 and abs(bb.ymin - Y_TOP) < 1e-3 or \
+            abs(bb.ymax - Y_BOT) < 1e-3 and abs(bb.ymin - Y_BOT) < 1e-3
+        at_rear = abs(bb.zmax - Z_REAR) < 1e-3 and abs(bb.zmin - Z_REAR) < 1e-3
+        if on_cap and not at_rear:
+            edges.append(e)
+    try:
+        return solid.fillet(v("r_edge"), edges)
+    except Exception:  # pragma: no cover - keep the sharp body if OCC cannot fillet
+        return solid
+
+
+def body_parts(markings: bool = True) -> dict:
+    outer = _edge_break(_plan_outline().val())
+    y_seam = Y_BOT + v("cover_t")
+    big = 200.0
+    housing = outer.cut(L.box(-big, big, Y_BOT - 1, y_seam, -big, big).val())
+    cover = outer.intersect(L.box(-big, big, Y_BOT - 1, y_seam, -big, big).val())
+    # rear: the connector plate's outline (0.15 groove) and the slot under it
+    x_in0, x_in1 = X_CHAMF + v("wall_side"), X_STRAIGHT - v("wall_side")
+    y_plate_top = Y_TOP - v("wall_top")
+    y_plate_bot = y_seam + v("rear_gap_h")
+    slot = L.box(x_in0, x_in1, y_seam, y_plate_bot, Z_REAR - 1, Z_REAR + 1.0).val()
+    housing = housing.cut(slot)
+    for (a0, a1, b0, b1) in [(x_in0, x_in0 + 0.15, y_plate_bot, y_plate_top), (x_in1 - 0.15, x_in1, y_plate_bot, y_plate_top),
+                             (x_in0, x_in1, y_plate_top - 0.15, y_plate_top)]:
+        housing = housing.cut(L.box(a0, a1, b0, b1, Z_REAR - 1, Z_REAR + 0.3).val())
+    # boss (part of the housing): straight, then a 45 deg chamfer to the shoulder at Z = 0
+    rb, cb = v("boss_d") / 2, v("boss_chamfer")
+    boss = L.revolve_profile([(0, Z_FRONT - 0.5), (rb, Z_FRONT - 0.5), (rb, -cb), (rb - cb, 0.0), (0, 0.0)]).val()
+    housing = housing.fuse(boss)
+    # flat-head Phillips screws, flush with the top, on the body's width center
+    screws = []
+    for zd in v("screw_z"):
+        z = Z_THREAD_END + zd
+        rh = v("screw_head_d") / 2
+        housing = housing.cut(_ycyl(rh + 0.05, Y_TOP - 0.4, Y_TOP + 1, X_BODY_C, z))
+        screw = _ycyl(rh, Y_TOP - 0.4, Y_TOP - 0.01, X_BODY_C, z)
+        for ang in (45.0, 135.0):
+            slot = L.box(-1.2, 1.2, Y_TOP - 0.7, Y_TOP + 1, -0.28, 0.28).val()
+            slot = slot.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), ang).translate(cq.Vector(X_BODY_C, 0, z))
+            screw = screw.cut(slot)
+        screws.append(screw)
+    out = {"body_housing": (housing, BLACK, "aluminum, hard anodized"),
+           "body_cover": (cover, BLACK, "aluminum, hard anodized")}
+    for i, s in enumerate(screws):
+        out[f"cover_screw_{i + 1}"] = (s, STEEL, "stainless steel")
+    if markings:
+        out.update(_markings())
     return out
 
 
-def build(source: str = "auto"):
-    return L.choose(HERE, drawing, source)
+def _ycyl(r, y0, y1, x, z):
+    """Cylinder along +Y."""
+    return cq.Workplane(cq.Plane(origin=(x, y0, z), xDir=(1, 0, 0), normal=(0, 1, 0))).circle(r).extrude(y1 - y0).val()
+
+
+# Text on the top face, read from behind the probe (the reader at -Z looking toward +Z): baseline along -X,
+# letter tops toward +Z. TOP_PLANE has normal +Y, local x = +X, local y = -Z; a 180 deg turn about Y gives that.
+def _text_top(s, size, x, z, y, thick=0.03):
+    w = cq.Workplane(cq.Plane(origin=(0, 0, 0), xDir=(1, 0, 0), normal=(0, 1, 0))).text(
+        s, size, thick, kind="regular", halign="center", valign="center")
+    return w.val().rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), 180.0).translate(cq.Vector(x, y, z))
+
+
+# Text on the bottom label, read along the body (letter tops toward +X when the probe lies label up).
+def _text_bottom(s, size, x, z, y, thick=0.03):
+    w = cq.Workplane(cq.Plane(origin=(0, 0, 0), xDir=(1, 0, 0), normal=(0, -1, 0))).text(
+        s, size, thick, kind="regular", halign="center", valign="center")
+    return w.val().rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), 90.0).translate(cq.Vector(x, y, z))
+
+
+MARK_POS = {   # positions on the top face (FIT to photo P1; +/- 1 mm)
+    "labels_z": Z_REAR + 1.6, "labels_size": 0.95,
+    "warn_z0": -33.5, "warn_pitch": 1.75, "warn_size": 1.15, "warn_x": X_BODY_C + 1.0,
+    "logo_z": -17.5, "logo_size": 2.0, "logo_x": X_BODY_C - 1.0,
+    "label_x": (X_BODY_C - 9.0, X_BODY_C + 9.0), "label_z": (Z_REAR + 4.0, Z_REAR + 40.0),
+}
+
+
+def _markings() -> dict:
+    """Engraved warning and port labels on the top face, and the serial label on the bottom (positions FIT)."""
+    m = MARK_POS
+    yt = Y_TOP
+    shapes = [_text_top("COLLECTION", m["labels_size"], FC_X["collection"], m["labels_z"], yt),
+              _text_top("EXCITATION", m["labels_size"], FC_X["excitation"], m["labels_z"], yt)]
+    warn = ["WARNING", "AVOID EXPOSURE", "VISIBLE/INVISIBLE", "LASER RADIATION", "IS EMITTED FROM", "PROBE APERTURE"]
+    for i, line in enumerate(warn):
+        shapes.append(_text_top(line, m["warn_size"], m["warn_x"], m["warn_z0"] - i * m["warn_pitch"], yt))
+    shapes.append(_text_top("OceanOptics", m["logo_size"], m["logo_x"], m["logo_z"], yt))
+    logo = L.ring(1.6, 1.1, 0, 0.03).val().rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), -90).translate(
+        cq.Vector(m["logo_x"] + 9.0, yt, m["logo_z"]))
+    shapes.append(logo)
+    eng = cq.Compound.makeCompound(shapes)
+    yb = Y_BOT - 0.08
+    (x0, x1), (z0, z1) = m["label_x"], m["label_z"]
+    label = L.box(x0, x1, yb, Y_BOT, z0, z1).val()
+    xc, zc = (x0 + x1) / 2, (z0 + z1) / 2
+    txt = cq.Compound.makeCompound([_text_bottom(t, 1.9, xc + dx, zc, yb) for t, dx in
+                                    (("ORP-532-B-KIT01", 4.2), ("ORP-532-B", 0.0), ("SN:ORP-000145", -4.2))])
+    return {"markings": (eng, MARK, "engraving (color fill)"), "bottom_label": (label, LABEL, "printed label"),
+            "bottom_label_text": (txt, BLACK, "print")}
+
+
+def fc_receptacle(x: float) -> cq.Shape:
+    z0 = Z_THREAD_END
+    rt, rn, rb = v("fc_thread_d") / 2, v("fc_neck_d") / 2, v("fc_base_d") / 2
+    z1 = z0 + v("fc_thread_len")
+    z2 = z1 + v("fc_neck_len")
+    prof = [(v("fc_bore_d") / 2, z0), (rt - 0.35, z0), (rt, z0 + 0.35), (rt, z1), (rn, z1), (rn, z2), (rb, z2), (rb, Z_REAR + 0.5),
+            (v("fc_bore_d") / 2, Z_REAR + 0.5)]
+    sh = L.revolve_profile(prof).val()
+    # thread crests (M8 x 0.75) as shallow grooves, so renders read as a thread
+    for k in range(4):
+        zc = z0 + 0.6 + 0.75 * k
+        sh = sh.cut(L.ring(rt + 1, rt - 0.25, zc, zc + 0.3).val())
+    key = L.box(-v("fc_key_w") / 2, v("fc_key_w") / 2, 0, rt + 1, z0 - 1, z0 + 1.2).val()
+    key = key.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), -140.0)   # keyway at -50 deg (rear view)
+    sh = sh.cut(key)
+    sleeve = L.ring(1.78, 1.25, z0 + 0.8, Z_REAR).val()
+    return sh.fuse(sleeve).translate(cq.Vector(x, 0, 0))
+
+
+def fc_plug_and_cable(x: float, stub: float) -> dict:
+    """FC/PC plug (knurled nut, body, crimp sleeve) and a straight stub of armored cable, going -Z."""
+    z_nut_front = Z_THREAD_END + v("fc_thread_len") + 0.2     # nut face just short of the neck
+    z_nut_rear = z_nut_front - v("plug_nut_len")
+    rn = v("plug_nut_d") / 2
+    nut = L.ring(rn, v("fc_thread_d") / 2, z_nut_rear + 1.2, z_nut_front).val().fuse(L.ring(rn, 1.6, z_nut_rear, z_nut_rear + 1.2).val())
+    nut = nut.cut(L.ring(rn + 1, rn - 0.3, z_nut_rear + 1.0, z_nut_rear + 1.5).val())      # grip groove
+    for k in range(24):                                                                    # knurl flutes
+        a = 2 * math.pi * k / 24
+        nut = nut.cut(L.cyl(0.28, z_nut_rear + 1.6, z_nut_front - 0.3, x=rn * math.cos(a), y=rn * math.sin(a)).val())
+    z_body_rear = z_nut_rear - v("plug_body_len")
+    body = L.revolve_profile([(0, z_body_rear), (v("plug_body_d") / 2, z_body_rear), (v("plug_body_d") / 2, z_nut_rear), (0, z_nut_rear)]).val()
+    z_crimp_rear = z_body_rear - v("crimp_len")
+    crimp = L.revolve_profile([(0, z_crimp_rear), (v("cable_d") / 2 + 0.2, z_crimp_rear), (v("crimp_d") / 2, z_crimp_rear + 2.0),
+                               (v("crimp_d") / 2, z_body_rear), (0, z_body_rear)]).val()
+    cable = L.cyl(v("cable_d") / 2, z_crimp_rear - stub, z_crimp_rear).val()
+    t = cq.Vector(x, 0, 0)
+    return {"nut": nut.translate(t), "plug": body.fuse(crimp).translate(t), "cable": cable.translate(t)}
+
+
+def standard_shaft() -> cq.Shape:
+    r, c, L0 = v("shaft_d") / 2, v("shaft_chamfer"), v("shaft_len")
+    rw, rec = v("shaft_window_d") / 2, v("shaft_window_recess")
+    tube = L.revolve_profile([(rw, 0.0), (r - c, 0.0), (r, c), (r, L0 - c), (r - c, L0), (rw, L0)]).val()
+    window = L.cyl(rw, L0 - rec - 1.5, L0 - rec).val()
+    return tube, window
+
+
+def lwd47() -> tuple:
+    zf = Z_LWD_FRONT
+    R, Rc, c = v("lwd_d") / 2, v("lwd_collar_d") / 2, v("lwd_chamfer")
+    zc0 = zf - v("lwd_collar_from_front")
+    zc1 = zc0 - v("lwd_collar_len")
+    zb = zf - v("lwd_barrel_len")
+    rs, ra = v("lwd_stalk_d") / 2, v("lwd_aperture_d") / 2
+    rec = v("lwd_lens_recess")
+    cr = v("lwd_rear_chamfer")
+    prof = [(ra, zf), (R - c, zf), (R, zf - c), (R, zc0), (Rc - c, zc0), (Rc, zc0 - c), (Rc, zc1 + c), (Rc - c, zc1),
+            (R, zc1), (R, zb + cr), (R - cr, zb), (rs, zb), (rs, 0.0), (0.0, 0.0), (0.0, zf - rec - 4.0), (ra - 1.2, zf - rec - 4.0),
+            (ra - 1.2, zf - rec), (ra, zf - rec)]
+    barrel = L.revolve_profile(prof).val()
+    lens = L.cyl(ra - 1.2, zf - rec - 3.0, zf - rec - 0.6).val()
+    ring = L.ring(ra, ra - 1.2, zf - rec, zf - rec + 0.8).val()
+    return barrel.fuse(ring), lens
+
+
+def parts(barrel: str = "lwd47", fibers: bool = True, markings: bool = True, stub: float | None = None) -> dict:
+    out = body_parts(markings=markings)
+    for name, x in FC_X.items():
+        out[f"fc_receptacle_{name}"] = (fc_receptacle(x), STEEL, "stainless steel")
+        if fibers:
+            p = fc_plug_and_cable(x, v("cable_stub") if stub is None else stub)
+            out[f"fc_nut_{name}"] = (p["nut"], STEEL, "stainless steel")
+            out[f"fc_plug_{name}"] = (p["plug"], STEEL, "stainless steel")
+            out[f"armor_{name}"] = (p["cable"], (0.66, 0.67, 0.69), "stainless steel armor")
+    if barrel == "standard":
+        tube, window = standard_shaft()
+        out["shaft"] = (tube, STEEL, "316 stainless steel")
+        out["shaft_window"] = (window, GLASS, "sapphire window / lens")
+    elif barrel == "lwd47":
+        b, lens = lwd47()
+        out["lwd47_barrel"] = (b, STEEL, "316 stainless steel")
+        out["lwd47_lens"] = (lens, GLASS, "focusing lens")
+    elif barrel != "none":
+        raise ValueError(barrel)
+    return out
+
+
+def drawing(barrel: str = "lwd47", fibers: bool = True, markings: bool = True):
+    shapes = [s for s, _, _ in parts(barrel, fibers, markings).values()]
+    return cq.Workplane("XY").add(cq.Compound.makeCompound(shapes))
+
+
+def build(source: str = "auto", barrel: str = "lwd47", fibers: bool = True, markings: bool = True):
+    return L.choose(HERE, lambda: drawing(barrel, fibers, markings), source)
+
+
+if __name__ == "__main__":
+    import time
+    t = time.time()
+    for cfg in ("lwd47", "standard"):
+        wp, used = build(barrel=cfg)
+        bb = wp.val().BoundingBox()
+        print(cfg, used, "bbox X %.2f..%.2f Y %.2f..%.2f Z %.2f..%.2f" % (bb.xmin, bb.xmax, bb.ymin, bb.ymax, bb.zmin, bb.zmax),
+              "valid", wp.val().isValid(), "%.1f s" % (time.time() - t))
