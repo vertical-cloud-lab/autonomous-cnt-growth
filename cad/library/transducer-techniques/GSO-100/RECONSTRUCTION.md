@@ -36,7 +36,7 @@ in a browser through the Pi (exit network: Brigham Young University) and fetched
 The GSO is not a machined block with a through slot. It is an anodized-aluminum **U housing** (top
 plate and both side walls, 0.080 in. walls, the drawing's ".080 TYP") closed by a separate **0.080 in.
 bottom plate** (a joint line 0.08 in. above the bottom on both long faces). Inside sits the **element**:
-a fixed block at the cable end, clamped by **four #4-40 set screws** (two in the top, two in the
+a fixed block at the cable end, clamped by **four No. 4-40 set screws** (two in the top, two in the
 bottom, beside the bolt-down hole), a hidden flexure, and a **free block** at the load end that shows
 through a 0.080 in. frame in the load-end window with a thin gap all round. The 6-32 load point is
 tapped through the free block, so the **load seat is recessed 0.090 in.** (the plate and a 0.010 in. gap) below the top and bottom faces,
@@ -91,7 +91,7 @@ units) was calibrated on its own:
 | U-notch round-end center | 1.237 | 1.236 +- 0.002 (0.012 +- 0.004 beyond the load hole, paired) | 6 | fit |
 | Counterbore diameter | 0.250 | 0.250 +- 0.004 | 7 | fit |
 | Set screws y | +-0.275 | 0.276 +- 0.003 | 9 | fit |
-| Set screw holes (visible ring) | 0.112 | 0.118 +- 0.006 | 9 | fit (#4-40) |
+| Set screw holes (visible ring) | 0.112 | 0.118 +- 0.006 | 9 | fit (No. 4-40) |
 | Lock-up pin holes y | +-0.250 | 0.247 +- 0.002 | 2 | fit |
 | Lock-up pin holes z | 0.326 | 0.326 +- 0.003 (0.011 above mid-height) | 3 | fit |
 | Lock-up pin hole diameter | 0.125 | 0.121 +- 0.003 | 2 | fit |
@@ -190,7 +190,8 @@ from occluders (a load stem in i01, a load button in i45) and i01's shallow dept
   (1.47 N for the GSO-100, 14.7 N for the GSO-1K), set by force or from the stiffness calibrated in
   place, not from the datasheet's travel: 150 % of R.O. is 0.006 in. (0.15 mm) at 0.004 in. per R.O.
   but only 0.046 mm (GSO-100) and 0.026 mm (GSO-1K) with the sized flexure, so a travel stop at 0.15 mm
-  could let about 5 times R.O. through. The in-situ probe already has this as REQ-513 (force above 1.5
+  could let about 5 times R.O. through on the GSO-100 and about 9 times on the GSO-1K, where its webs
+  would yield. The in-situ probe already has this as REQ-513 (force above 1.5
   times range stops the actuator within 50 ms) and the overload cartridge M42; the at-line station
   (M01 stage with M02 or M03) has no matching requirement yet.
 - **Stiffness:** the datasheet's 0.004 in. at R.O. gives 9.65 N/mm (GSO-100) and 96.5 N/mm (GSO-1K) as

@@ -10,8 +10,8 @@ plate, around an internal element. At the load end the element's free end (the "
 the housing's window with a small gap on all four sides and carries the 6-32 load point; a 1/4 in.
 U-notch through the top plate and one through the bottom plate give a stud or load stem access to it.
 So the load is taken on the inner block's faces, 0.090 in. inside the top and bottom faces (the plate and
-a 0.010 in. gap), never on the housing. At the cable end the element's fixed block is clamped by the 6-32 bolt-down screw and two #4-40
-set screws in each of the top and bottom plates. The flexure between them is hidden by the side walls:
+a 0.010 in. gap), never on the housing. At the cable end the element's fixed block is clamped by the
+6-32 bolt-down screw and two No. 4-40 set screws in each of the top and bottom plates. The flexure between them is hidden by the side walls:
 it is modeled as a binocular bar (two holes joined by a slot) whose webs are sized per capacity from
 the published output, 1 mV/V at rated load (flexure_sizing()); the topology is inferred, not observed.
 
@@ -38,9 +38,9 @@ CLR_D = 0.1495                     # 6-32 clearance (No. 25 drill); drawing 0.15
 TAP_D = 0.138                      # 6-32 UNC-2B, modeled at the major diameter so studs do not read as interference
 NOTCH_W = 0.250                    # U-notch width (1/4 in. end mill): drawing 0.25; fit 0.253 +- 0.003 (7 views)
 X_NOTCH = X_LOAD + 0.012           # notch's round end: fit 1.236 +- 0.002; 0.012 +- 0.004 beyond the load hole (paired, 4 views)
-SET_Y, SET_D, SET_DEPTH = 0.275, 0.112, 0.150   # #4-40 set screws at x = X_BOLT, top and bottom: fit y 0.276 +- 0.003,
+SET_Y, SET_D, SET_DEPTH = 0.275, 0.112, 0.150   # No. 4-40 set screws at x = X_BOLT, top and bottom: fit y 0.276 +- 0.003,
                                                  # visible ring 0.118 +- 0.006 (9 views); depth guessed
-SET_HEX = 0.050                    # #4-40 socket set screw hex key
+SET_HEX = 0.050                    # No. 4-40 socket set screw hex key
 PIN_Y, PIN_D, PIN_DEPTH = 0.250, 0.125, 0.40     # lock-up pin holes in the free block's end face: fit y 0.247 +- 0.002,
                                                  # dia 0.121 +- 0.003 (2 views); depth guessed
 PIN_Z = 0.326                      # pin-hole height: fit 0.326 +- 0.003 (3 views, 3 units), 0.011 above mid-height
@@ -159,7 +159,7 @@ def parts(capacity: str = "GSO-100") -> dict[str, cq.Workplane]:
     clr = _cyl_z(CLR_D, -0.1, H + 0.1, X_BOLT)
     cb = _cyl_z(CB_D, H - CB_DEPTH, H + 0.1, X_BOLT)
     housing, bottom, element = housing.cut(clr).cut(cb), bottom.cut(clr), element.cut(clr).cut(cb)
-    # #4-40 set screws, top and bottom, flush, into the fixed block
+    # No. 4-40 set screws, top and bottom, flush, into the fixed block
     screws = None
     for s in (-1, 1):
         for top in (True, False):

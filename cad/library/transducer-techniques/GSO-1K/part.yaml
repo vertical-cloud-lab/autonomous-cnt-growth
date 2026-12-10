@@ -20,7 +20,7 @@ capacity_specifics:
   natural_ringing_frequency_hz: 2000   # GSO-100: 610
   deflection_at_rated_output: "0.004 in. (0.10 mm) published, an upper bound (96.5 N/mm or more; GSO-100 9.65 N/mm or more)"
   flexure: "webs 0.0135 in. (0.343 mm) sized for 1 mV/V at 9.81 N (GSO-100: 0.0043 in.); 573 N/mm, 0.017 mm at R.O., rings at 1590 Hz with the modeled 5.7 g free block against the published 2000 Hz (../GSO-100/build.py flexure_sizing('GSO-1K'))"
-  safe_overload: "150 % of R.O. (1500 g); no internal overload stop, the maker asks for a hard stop on the fixture"
+  safe_overload: "150 % of R.O. (1500 g); no internal overload stop, the maker asks for a hard stop on the fixture. With the sized flexure (0.017 mm per R.O.) the free block's 0.010 in. gaps would close only at about 15 times R.O., past the webs' yield at about 9 times, and a travel stop at the datasheet's 0.006 in. (0.15 mm) for 150 % would let about 9 times R.O. through: set the stop by force (14.7 N)"
   label: "capacity label reads 1000 GRAMS on the -y face"
 
 datums: as ../GSO-100/part.yaml (build.py re-exports DATUMS, LOAD_NOSE_MAX_D_MM and LOAD_NOSE_MIN_LEN_MM)
