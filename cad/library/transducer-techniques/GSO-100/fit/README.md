@@ -26,6 +26,7 @@ SciPy (and PyTorch with SAM 2.1 for `iou.py`, LightGlue for `lgcheck.py`):
 | summary of both depth checks | `depth_summary.py` | `data/depth_checks.json` |
 | counterbore floor by its shadow line (darkest wall-floor arc below the seam) | `darkscan.py` | `data/darkscan.json` |
 | SAM 2.1 masks for VGGT, then VGGT-1B per unit vs the fitted cameras | `sammask.py`, `vggt_check.py` | `data/vggt.json` |
+| Box proportions (W/L, H/L) from VGGT's point maps alone | `vggt_box.py` | `data/vggt_box.json` |
 | zoom and intensity profiles through the counterbore with predicted edges (kept in /tmp) | `cbzoom.py`, `cbprofile.py` | not committed (they contain the photos) |
 | summary figure of the fits and the depth checks (our numbers only) | `fit_figure.py` | `../out/fit_summary.png` |
 

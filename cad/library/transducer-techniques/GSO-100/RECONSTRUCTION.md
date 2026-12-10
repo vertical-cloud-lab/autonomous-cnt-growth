@@ -74,7 +74,8 @@ units) was calibrated on its own:
    for the best fit to the photo's gradient; and Depth Anything V2's disparity is fitted on the top face
    (a plane's inverse depth is affine in the image) and read on the recessed floors.
 6. Multi-view cross-check (`fit/vggt_check.py`): VGGT-1B on the photos of each unit with the background
-   masked by the SAM 2.1 silhouettes, compared with the per-view cameras.
+   masked by the SAM 2.1 silhouettes, compared with the per-view cameras; its point maps alone are then
+   measured for the box's proportions (`fit/vggt_box.py`).
 
 ## Results
 
@@ -110,6 +111,11 @@ units) was calibrated on its own:
 VGGT's relative rotations between photos of one unit agree with the per-view cameras within 2.9 to 8.3
 deg in five of six pairs (18.8 deg for a near-180 deg pair of a nearly symmetric box); its focal lengths
 on these tight crops pull toward a typical field of view (0.2 to 1.1 times ours) and do not constrain f.
+Its point maps alone, with no input from our cameras or the model, give W/L 0.650 and H/L 0.447 (median of
+the three units whose rotations agree within 10 deg; spread 0.638 to 0.663 and 0.442 to 0.449) against
+0.667 and 0.464 from the per-view fits: 2.5 and 4 % low, the direction the mask erosion and the
+99th-percentile height cut push them. That rules out a gross proportion error; at about ten times the
+per-view fits' uncertainty it is a check, not an input.
 
 The per-view height scatter is +-0.005 in. (two views of the same unit give 0.620 and 0.631), so the
 photos cannot tell the current drawing's 0.630 from the older drawing's 0.625; the model keeps 0.630.

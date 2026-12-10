@@ -89,8 +89,13 @@ reconstruction:
     with the independent per-view calibrations within 2.9, 4.1 and 6.6 deg (GSO-25 unit B, three views),
     6.8 deg (GSO-30) and 8.3 deg (GSO-10); the near-180 deg pair of unit A (a top view and an end view of a
     nearly symmetric box) differs by 18.8 deg. VGGT's focal lengths on these tight crops are 0.2 to 1.1
-    times the fitted ones (they pull toward a typical field of view) and do not constrain f. MASt3R was not
-    run.
+    times the fitted ones (they pull toward a typical field of view) and do not constrain f. VGGT's point
+    maps alone (no input from the per-view cameras or the model; fit/vggt_box.py, fit/data/vggt_box.json)
+    give W/L 0.650 and H/L 0.447 (median of the three units whose rotations agree within 10 deg; spread
+    0.638 to 0.663 and 0.442 to 0.449), against 0.667 and 0.464 from the per-view fits: 2.5 and 4 % low,
+    the direction the mask erosion and the 99th-percentile height cut push them. That rules out a gross
+    proportion error but is about ten times looser than the per-view fits, so it is a check, not an
+    input. MASt3R was not run.
   views:
     - view: i02
       unit: "GSO-30 S/N 116890 (P2)"
