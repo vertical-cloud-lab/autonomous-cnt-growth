@@ -7,41 +7,69 @@ alternative: {vendor: DigiKey, vendor_pn: 1885-1002-ND, link: "https://www.digik
 price_usd: {value: 36.62, basis: fetched, date: 2026-11-22, note: "Wolf Automation price read by digital-alloy-lab (DAL electrical-bom.csv E5-04), not re-read here; DigiKey shows 50.65 on 2026-12-10"}
 used_in: [design/safety SF4, control E803]
 frame: >-
-  Origin on the button axis at the front face of the mounting panel; +Z toward the operator, +Y up,
-  +X to the right facing the button. Drawn for a 3.0 mm panel (the FB1W-111Y cover); the parts behind
-  the panel start at z = -3.0.
+  Origin on the button axis at the front face of the mounting panel (the gasket face; IDEC measures 32, 47.2
+  and 48.7 from it); +Z toward the operator, +Y up, +X to the right facing the button. Drawn for a 3.0 mm
+  panel (the FB1W-111Y cover); only the locking ring moves with PANEL_T in build.py. The release latch of the
+  operator base is on -X.
 vendor_cad:
   terms: >-
     IDEC lists a 3D STEP ("XW1E-BV4xxMx-rev10.STEP", 4.04 MB) on its product page, but the download is
     marked secure (sign-in required; checked 2026-12-10 on idec.com/en-in), so it is not fetched and no
-    file is recorded. The reconstruction below is from IDEC's dimensioned drawing.
+    file is recorded. Reconstruction 15 reads IDEC's vector drawing.
   files: []
 drawing:
   url: https://cdn.shopify.com/s/files/1/1381/0993/files/IDC-XW1E-BV402M-R.pdf
-  note: IDEC "22mm XW E-Stops" datasheet (distributor copy), Dimensions (mm), XW Non-Illuminated (with terminal cover), and Mounting Hole Layout
+  note: >-
+    IDEC "22mm XW E-Stops" datasheet (distributor copy), page 4: Dimensions (mm), XW Non-Illuminated (with
+    terminal cover), side, top and rear views, and the Mounting Hole Layout. Vector drawing, 1.1827 pt/mm in
+    all three views.
+sources:
+  - {url: "https://cdn.shopify.com/s/files/1/1381/0993/files/IDC-XW1E-BV402M-R.pdf", what: "IDEC 22mm XW E-Stops datasheet, distributor copy", pages: "4", gives: "every published dimension; vector outlines of the side, top (third-angle: +X up) and rear views", confidence: "high"}
+  - {url: "https://www.youtube.com/watch?v=-z-Z4rhkGzE", what: "Galco TV, IDEC XW Series E-Stops", time_s: "0:25", gives: "perspective check: middle unit (XW1E, ø40 head) standing on a table, 1280 x 720; head to operator base (its contact block has no terminal cover)", confidence: "medium"}
+  - {url: "https://www.youtube.com/watch?v=yMc37nrjNuI", what: "IDEC, XW E-stop mounting (Japanese, 1080p)", time_s: "0:06-0:27, 0:51-1:03", gives: "parts by name (operator unit, gasket, locking ring, contact unit), the release latch and the 45 deg twist that removes the contact unit; side views occluded by gloves (not measured)", confidence: "medium"}
+  - {url: "https://www.youtube.com/watch?v=D_5Zna_7ttg", what: "Galco TV, IDEC XW E-stops", time_s: "0:36-1:03", gives: "close three-quarter views of the head, operator and contact block (looked at, not measured)", confidence: "low"}
 reconstruction:
-  - {feature: "button diameter", value_mm: "40.0", source: "IDEC drawing (ø40mm Button)", confidence: "high"}
-  - {feature: "panel front face to button front", value_mm: "32.0", source: "IDEC drawing", confidence: "high"}
-  - {feature: "panel back face to rear of terminal cover", value_mm: "48.7", source: "IDEC drawing (47.2 to the block, 48.7 with cover)", confidence: "high"}
-  - {feature: "contact block height", value_mm: "37.0", source: "IDEC drawing", confidence: "high"}
-  - {feature: "contact block width left/right of the axis", value_mm: "18.5 / 20.1", source: "IDEC drawing rear view", confidence: "high"}
-  - {feature: "panel hole", value_mm: "22.3 +0.4/0, 70 min spacing", source: "IDEC Mounting Hole Layout", confidence: "high"}
-  - {feature: "panel thickness range", value_mm: "0.8 to 6", source: "IDEC drawing", confidence: "high"}
-  - {feature: "gasket thickness at the panel", value_mm: "0.5", source: "IDEC drawing", confidence: "high"}
-  - {feature: "mushroom head cylinder length", value_mm: "17.7", source: "scaled from the IDEC side view (2.65 px/mm against the 48.7 dimension)", confidence: "medium"}
-  - {feature: "operator ring diameter between panel and head", value_mm: "29.0", source: "scaled from the IDEC side view", confidence: "medium"}
-  - {feature: "operator base behind the panel before the contact block", value_mm: "23.0 long, 31 dia", source: "scaled from the IDEC side view", confidence: "medium"}
-  - {feature: "locking ring behind the panel", value_mm: "33 dia x 2.5", source: "scaled from the IDEC side view", confidence: "low"}
-  - {feature: "dome on the button face", value_mm: "2.0", source: "IDEC photo", confidence: "low"}
-  - {feature: "terminal screw recesses (4, M3)", value_mm: "5.2 dia at +/-9, +/-11", source: "IDEC rear view (positions scaled)", confidence: "low"}
-datums:
-  panel_front: {origin: [0, 0, 0], normal: [0, 0, 1]}
-  panel_hole: {origin: [0, 0, 0], normal: [0, 0, 1], diameter: 22.3, note: "+0.4/0; 70 mm min center spacing"}
-  panel_back: {origin: [0, 0, -3.0], normal: [0, 0, -1], panel_thickness_range: [0.8, 6.0]}
-  button_front: {origin: [0, 0, 32.0], normal: [0, 0, 1], stroke_mm: 4.5}
-  terminal_rear: {origin: [0, 0, -51.7], normal: [0, 0, -1]}
+  - {feature: "head (r, z)", value_mm: "ø40 (published) from z 21.6 to 28.7, dome to z 32 (published), skirt ø34.1 from z 7.4 to 18.9", source: "vector side view, line half-width 0.12 removed", confidence: "high"}
+  - {feature: "head grooves", value_mm: "18 U-grooves 2.3 wide, 0.8 deep, z 22.3 to 29.6", source: "vector side view; count from the visible grooves, depth estimated", confidence: "medium"}
+  - {feature: "bezel", value_mm: "ø29.7 from z 0.5 to 6.7, 16 notches 2.4 wide at the front edge", source: "vector side view; notch count estimated", confidence: "medium"}
+  - {feature: "gasket", value_mm: "0.5 thick (published), ø22.3 to ø29.1", source: "vector side view", confidence: "high"}
+  - {feature: "barrel", value_mm: "ø22.2 to z -10.5, ø20.6 to the base", source: "vector side view", confidence: "high"}
+  - {feature: "locking ring", value_mm: "ø28.6 x 5.37 with 12 ribs; drawn 1.4 to 6.77 behind the panel face, built at PANEL_T", source: "vector side and top views; rib count estimated", confidence: "medium"}
+  - {feature: "operator base", value_mm: "ø30 revolve z -11.4 to -21.45, +X shoulder to 17.4, release latch on -X to 20.1 (published)", source: "vector side and top views; latch Y extent from the rear view", confidence: "medium"}
+  - {feature: "contact block and terminal cover", value_mm: "37 high (published), X ±16.1 to ±16.8 along z (top view), side tabs to 18.5 (published) between z -42.6 and -38.1, rear at -48.7 (published), neck ±13.6 at z -27.5 to -24.4", source: "three-view visual hull: side and top outlines (vector) and the rear view's boxes", confidence: "high"}
+  - {feature: "cover corners", value_mm: "upper corners inside the head's ø40 outline, lower corners square", source: "vector rear view", confidence: "medium"}
+  - {feature: "terminal screws", value_mm: "8 cross-recess M3 at (±12, ±4), (±4, ±12), 2 slotted at (±12, -12), heads ø6.5 at z -47.2 (published)", source: "vector rear view", confidence: "high"}
+  - {feature: "screw head height and center recess depth", value_mm: "1.6 and 0.5", source: "estimate", confidence: "low"}
 fidelity:
-  - {feature: "button diameter", drawing_mm: 40.0, model_mm: 40.0, diff_pct: 0.0}
-  - {feature: "overall length (32 front + 3 panel + 48.7 behind)", drawing_mm: 83.7, model_mm: 83.7, diff_pct: 0.0}
-  - {feature: "contact block extent left/right of the axis", drawing_mm: "18.5 / 20.1", model_mm: "18.5 / 20.1 (sets the 40.1 X envelope)", diff_pct: 0.0}
-  - {feature: "panel hole", drawing_mm: 22.3, model_mm: 22.3, diff_pct: 0.0}
+  - {feature: "button (head) diameter", drawing_mm: 40, model_mm: 40, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  - {feature: "panel front face to the button front (side view)", drawing_mm: 32, model_mm: 32, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  - {feature: "panel front face to the rear of the terminal cover (side view)", drawing_mm: 48.7, model_mm: 48.7, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  - {feature: "panel front face to the rear of the contact block (terminal screw heads, side view)", drawing_mm: 47.2, model_mm: 47.2, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  - {feature: "contact block height (side view)", drawing_mm: 37, model_mm: 37, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  - {feature: "rear view, axis to the -X side (the release latch of the operator base)", drawing_mm: 20.1, model_mm: 20.1, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  - {feature: "rear view, axis to the +X side (the cover tab)", drawing_mm: 18.5, model_mm: 18.5, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  - {feature: "gasket thickness (side view)", drawing_mm: 0.5, model_mm: 0.5, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05, note: "measured as the bezel's rear face, z = 0.5"}
+  - {feature: "panel cutout (ø22.3 +0.4/0) and the barrel that passes through it", drawing_mm: "cutout ø22.3", model_mm: "barrel ø22.20", diff_mm: null, diff_pct: null, uncertainty_mm: 0.05, note: "clearance 0.05 mm a side; not a matched pair"}
+validation:
+  method: >-
+    Orthographic silhouette IoU of build("drawing") against each drawing view (rasterized at 20 px/mm, outlines
+    filled, registered by a shift of at most 0.4 mm), with the boundary distance; the locking ring is placed
+    where the drawing shows it (1.4 behind the panel face). Perspective check: SAM 2 silhouette and named
+    points in a video frame (recon/photo.py). "before" is the earlier model (rear at -51.7, X extents swapped).
+  drawing_views:
+    - {view: "side (p. 4)", source: "1.1827 pt/mm", iou: 0.9819, boundary_mean_mm: 0.146, boundary_p95_mm: 0.27, registration_shift_mm: [-0.05, 0], before: {iou: 0.8978, boundary_mean_mm: 1.08, boundary_p95_mm: 2.7}}
+    - {view: "rear (p. 4)", source: "1.1827 pt/mm", iou: 0.9859, boundary_mean_mm: 0.107, boundary_p95_mm: 0.3, registration_shift_mm: [-0.05, 0.15], before: {iou: 0.8765, boundary_mean_mm: 1.27, boundary_p95_mm: 4.25}}
+    - {view: "top (p. 4, +X up)", source: "1.1827 pt/mm", iou: 0.9774, boundary_mean_mm: 0.176, boundary_p95_mm: 0.65, registration_shift_mm: [-0.05, 0], model: "with -X up the IoU is 0.9469", before: {iou: 0.8701, boundary_mean_mm: 1.33, boundary_p95_mm: 3.8}}
+  photo_views:
+    - {source: "https://www.youtube.com/watch?v=-z-Z4rhkGzE", time_s: 25, frame_px: [1280, 720], region: "rows above y 478 (head to the top of the operator base)", segmentation: "SAM 2.1 hiera small, box prompt, score 0.986", intrinsics: {focal_px: 2700, focal_range_px: [1500, 3600], principal_point: "image center", distortion: "none", method: "6-DoF pose fitted by silhouette IoU at each focal of a profile; best IoU, range within 0.002"}, pose: {rvec: [1.4051, -1.5063, 1.0912], tvec_mm: [-12.83, 10.27, 692.78]}, iou: 0.9766, boundary_mean_px: 0.61, boundary_p95_px: 2.8, boundary_mean_mm: 0.157, boundary_p95_mm: 0.718, named_points: 12, reprojection_rms_px: 1.5, reprojection_max_px: 3.5, worst_point: "black ring to yellow barrel (3.5 px): the ring sits where it was screwed, not on a panel", before: {iou: 0.9425, boundary_mean_px: 1.94, boundary_p95_px: 8.59}}
+  uncertainty: >-
+    Published dimensions: measured on the solid to 0.05 mm (recon/fit.py `published`). Traced outlines: ±0.15 mm
+    (drawn line 0.24 mm wide; one scale fits 48.7, 47.2, 32, 37 and 18.5 + 20.1 to 0.05 %). In the video frame
+    one pixel is 0.26 mm at the part; the bezel reads 0.5 mm larger in radius there than in the drawing.
+datums:
+  panel_front: {origin: [0, 0, 0], normal: [0, 0, 1], note: "operator gasket seats here; 32, 47.2 and 48.7 are measured from this face"}
+  panel_hole: {origin: [0, 0, 0], normal: [0, 0, 1], diameter: 22.3, note: "ø22.3 +0.4/0 hole, no anti-rotation notch on the XW layout; 70 mm min spacing"}
+  panel_back: {origin: [0, 0, -3], normal: [0, 0, -1], panel_thickness_range: [0.8, 6]}
+  button_front: {origin: [0, 0, 32], normal: [0, 0, 1], stroke_mm: 4.5}
+  terminal_rear: {origin: [0, 0, -48.7], normal: [0, 0, -1], note: "rear of the XW9Z-VL2M terminal cover (48.7 from the panel FRONT face); wiring leaves here"}
+  terminal_screws: {points: [[12, 4, -47.2], [12, -4, -47.2], [-12, 4, -47.2], [-12, -4, -47.2], [4, 12, -47.2], [-4, 12, -47.2], [4, -12, -47.2], [-4, -12, -47.2]], axis: [0, 0, -1], thread: "M3"}
