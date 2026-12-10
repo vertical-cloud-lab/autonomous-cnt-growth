@@ -88,6 +88,9 @@ class Params:
     lead_coil_pitch: float = 0.0112  # close-wound: coil wire (0.042 - 0.020) / 2 = 0.011 in. plus 2 % (low)
     lead_bare_end: float = 0.075  # D1 side view: the wrap stops 0.074-0.076 short of the core end (medium)
     lead_hole_d: float = 0.030   # D1 face view: wire-end holes about 0.025-0.03 (low)
+    run_offset: float = 0.0      # x shift of the whole run pattern (D1: symmetric)
+    lead_len_pm: tuple | None = None   # per-lead length (-x, +x), in., where the two differ (photo-2000)
+    lead_end_dx: tuple = (0.0, 0.0)    # x offset (in.) of the (-x, +x) lead ends: a straight bend from the back face
     edge_r: float = 0.005        # D1 title block "EDGES AND CORNERS .005 R MAX": outer edges broken at the maximum
                                  #   (high, as a limit)
 
@@ -111,6 +114,9 @@ PHOTO = replace(
     lead_y=-4.96 / IN,        # P1: -4.87 (-5.07 to -4.62), traded against the lead length (low)
     lead_coil_od=1.02 / IN,   # P1: 1.020 mm (1.016-1.024) (medium)
     lead_coil_pitch=(1.02 / IN - 0.020) / 2 * 1.02,
+    run_offset=0.122 / IN,    # P1: the run pattern sits 0.12 mm toward +x (0.10-0.16; the reference camera 0.084) (low)
+    lead_len_pm=(30.72 / IN, 32.12 / IN),   # P1: -x and +x leads 30.72 and 32.12 mm below the button (low)
+    lead_end_dx=(0.667 / IN, 2.557 / IN),   # P1: both lead ends sit toward +x, by 0.67 and 2.56 mm: bent in handling (medium)
 )
 PHOTO_BODY = Dash(7.24 / IN, 25.68 / IN, 0.46)   # P1: thickness 7.24 mm (7.20-7.30), stem 25.68 mm (25.38-25.97) (medium)
 
@@ -155,7 +161,7 @@ def break_edges(s: cq.Shape, r: float, circles) -> cq.Shape:
 def run_x(p: Params = P) -> list[float]:
     """x of each element run (mm): n runs at the pitch, symmetric about the axis (half a pitch off it)."""
     n = p.n_runs
-    return [mm((i - (n - 1) / 2) * p.run_pitch) for i in range(n)]
+    return [mm((i - (n - 1) / 2) * p.run_pitch + p.run_offset) for i in range(n)]
 
 
 def levels(dash: str = "-01", p: Params | None = None) -> dict:
@@ -343,7 +349,7 @@ def wire_length(dash: str = "-01", p: Params | None = None) -> dict:
             L = 0.0
         tot += L
     return dict(element_mm=round(tot, 2), exposed_runs_mm=round(exposed, 2),
-                leads_mm=round(2 * (mm(p.lead_len) + 0.2), 2))
+                leads_mm=round(sum(lead_geometry(p, sx)[0] + 0.2 for sx in (-1, 1)), 2))
 
 
 def body(dash: str = "-01", p: Params | None = None, detail: str = "full") -> cq.Solid:
@@ -391,6 +397,13 @@ def body(dash: str = "-01", p: Params | None = None, detail: str = "full") -> cq
     return s.clean()
 
 
+def lead_geometry(p: Params, sx: int) -> tuple[float, float]:
+    """(length below the back face, x offset of the end) of the lead on side sx (mm)."""
+    i = 0 if sx < 0 else 1
+    L = mm(p.lead_len_pm[i]) if p.lead_len_pm else mm(p.lead_len)
+    return L, mm(p.lead_end_dx[i])
+
+
 def leads(dash: str = "-01", p: Params | None = None, detail: str = "full") -> cq.Shape:
     """Two power leads: a straight core wrapped with a close-wound wire coil (a helix swept with the coil
     wire's section; detail="light" draws the coil as its envelope), bare for the last 0.075 in. The core
@@ -403,14 +416,18 @@ def leads(dash: str = "-01", p: Params | None = None, detail: str = "full") -> c
     sols = []
     for sx in (1, -1):
         x, y = sx * mm(p.lead_x), mm(p.lead_y)
-        sols.append(cyl(rc, (x, y, -t - L), (0, 0, 1), L + 0.2))
-        z0 = -t - Lc
+        Li, dx = lead_geometry(p, sx)
+        top = cq.Vector(x, y, -t + 0.2)
+        end = cq.Vector(x + dx, y, -t - Li)
+        ax = (top - end).normalized()
+        sols.append(cq.Solid.makeCylinder(rc, (top - end).Length, end, ax))
+        Lc_i = (Li - mm(p.lead_bare_end)) / abs(ax.z)          # coil length along the (bent) lead
+        c0 = end + ax * (mm(p.lead_bare_end) / abs(ax.z))       # where the coil starts, measured along z like D1
         if detail == "light":
-            sols.append(cyl(mm(p.lead_coil_od) / 2, (x, y, z0), (0, 0, 1), Lc - 0.05).cut(
-                cyl(rc, (x, y, z0 - 1), (0, 0, 1), Lc + 2)))
+            env = cq.Solid.makeCylinder(mm(p.lead_coil_od) / 2, Lc_i - 0.05, c0, ax)
+            sols.append(env.cut(cq.Solid.makeCylinder(rc, Lc_i + 2, c0 - ax, ax)))
             continue
-        helix = cq.Wire.makeHelix(mm(p.lead_coil_pitch), Lc - 0.05 - 2 * rw, rc + rw * 0.995,
-                                  center=cq.Vector(x, y, z0 + rw), dir=cq.Vector(0, 0, 1))
+        helix = cq.Wire.makeHelix(mm(p.lead_coil_pitch), Lc_i - 0.05 - 2 * rw, rc + rw * 0.995, center=c0 + ax * rw, dir=ax)
         prof = cq.Wire.makeCircle(rw, helix.startPoint(), helix.tangentAt(0))
         sols.append(cq.Solid.sweep(prof, [], helix, makeSolid=True, isFrenet=True))
     return cq.Compound.makeCompound(sols)
@@ -458,8 +475,10 @@ def datums(dash: str = "-01", p: Params | None = None) -> dict:
     out.update({
         "lead_exit_+x": dict(point=[round(mm(p.lead_x), 3), round(mm(p.lead_y), 3), round(-t, 3)], direction=[0, 0, -1]),
         "lead_exit_-x": dict(point=[round(-mm(p.lead_x), 3), round(mm(p.lead_y), 3), round(-t, 3)], direction=[0, 0, -1]),
-        "lead_end_+x": dict(point=[round(mm(p.lead_x), 3), round(mm(p.lead_y), 3), round(-t - mm(p.lead_len), 3)]),
-        "lead_end_-x": dict(point=[round(-mm(p.lead_x), 3), round(mm(p.lead_y), 3), round(-t - mm(p.lead_len), 3)]),
+        "lead_end_+x": dict(point=[round(mm(p.lead_x) + lead_geometry(p, 1)[1], 3), round(mm(p.lead_y), 3),
+                                   round(-t - lead_geometry(p, 1)[0], 3)]),
+        "lead_end_-x": dict(point=[round(-mm(p.lead_x) + lead_geometry(p, -1)[1], 3), round(mm(p.lead_y), 3),
+                                   round(-t - lead_geometry(p, -1)[0], 3)]),
     })
     return out
 
