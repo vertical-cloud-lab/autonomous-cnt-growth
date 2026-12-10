@@ -65,6 +65,8 @@ INT_MAJOR_R, INT_MINOR_R = 5.60, 4.875    # 7/16-20 UNF-2B: major >= 11.11, mino
 THREAD_RUNOUT = -0.68          # body thread ends 0.68 mm behind the stop (art)
 RELIEF_R = 4.65                # thread relief between the thread and the body face (art 4.66)
 BODY_FACE = -2.7               # typical body hex/block face behind the stop (art: -2.48 to -3.4 by body)
+HEX_TOP = 2.2                  # legacy: the old box bodies' face ahead of the stop; no part here uses it, but
+                               # mks-instruments/0248D-10000SV/build.py does (keep until that build drops it)
 
 # ferrules, finger-tight (art, with 0.03 to 0.06 mm clearances to their neighbors)
 FRONT_FERRULE = [(10.74, 4.10), (10.74, 4.62), (9.99, 4.62), (5.49, 3.32), (5.49, 3.175 + CLR),
