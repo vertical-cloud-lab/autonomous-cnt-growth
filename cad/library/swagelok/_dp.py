@@ -16,7 +16,7 @@ Measured on the p. 5 vector drawings (pneumatic: 1.227 pt/mm, fitted to the 1.06
 height; lockout: 1.235 pt/mm), +-0.5 mm: body top z 10.0; neck 24.0 dia to 12.0; plate 28.3 dia to 14.9;
 bonnet hex 27.9 mm across flats (32.2 across corners), 14.9 to 26.7, 1.2 mm vent hole on the front flat at
 z 21.4; ring 28.1 dia to 29.6; actuator from 29.6. Lockout: neck 19.0 dia to 30.7; double-D lower block
-37.8 x 26 to 58.5; upper block 29.4 wide to 72.5; lock tab 18 wide to 83.5 (open) or 92.2 (locked).
+37.8 x 26 from 39.6 to 58.4 over a 30.0 skirt; upper block 31.0 wide to 72.7; lock tab 17.6 wide, tapered,\nto 83.5 (open) or 92.2 (locked).
 From the product photos (swagelok.com product images 6LVV-DPS4-C and 6LVV-DPLFR4-P; cited by URL in part.yaml),
 +-1.5 mm: actuator cap seam 9 mm below the top, top fillet 2.5 mm, two 3 mm holes beside the air inlet, the
 lockout handle's raised front insert and side slot.
@@ -105,18 +105,27 @@ def _pneumatic(switch: bool) -> cq.Shape:
 
 
 def _lockout(locked: bool = False) -> cq.Shape:
-    neck = S.zcyl(19.0, Z_HEX1 - 0.05, 30.7 - Z_HEX1 + 0.1)
-    lower = S.zcyl(ACT_D, 30.7, 58.5 - 30.7).intersect(S.box(-30, 30, -13.0, 13.0, 30, 60))
-    upper = cq.Workplane("XY").box(29.4, 26.0, 72.5 - 58.4).translate((0, 0, (72.5 + 58.4) / 2)) \
-        .edges("|Z").fillet(4.0).faces(">Z").edges().fillet(1.5).val()
+    """Integral lockout handle as the p. 5 drawing's width profile (fitted camera, +-0.3 mm): neck 19.0 dia to
+    30.4, skirt 30.0 wide to 39.6, lower block 37.8 wide (double-D, 26 deep) to 58.4, upper block 31.0 wide to
+    72.7, lock tab 17.6 wide with a 6 mm taper to 6.2 at the top (83.56 open, 92.2 closed and locked). The
+    padlock hole (8.4 dia) is drawn blind from both faces: the metal lock plate fills its middle (photo)."""
+    neck = S.zcyl(19.0, Z_HEX1 - 0.05, 30.4 - Z_HEX1 + 0.1)
+    dd = lambda w, z0, z1: S.zcyl(ACT_D, z0, z1 - z0).intersect(S.box(-w / 2, w / 2, -13.0, 13.0, z0 - 1, z1 + 1))
+    skirt = dd(30.0, 30.3, 39.7)
+    lower = dd(37.8, 39.6, 58.5)
+    upper = cq.Workplane("XY").box(31.0, 26.0, 72.7 - 58.4).translate((0, 0, (72.7 + 58.4) / 2)) \
+        .edges("|Z").fillet(4.0).faces(">Z").edges().chamfer(1.0).val()
     top = Z_LOCK_TOP_LOCKED if locked else Z_LOCK_TOP
-    tab = cq.Workplane("XY").box(18.0, 10.0, top - 72.4).translate((0, 0, (top + 72.4) / 2)) \
-        .edges("|Y").chamfer(2.0).val()
+    zt = top - 6.0
+    tab = cq.Workplane("XZ").polyline([(-8.8, 72.6), (8.8, 72.6), (8.8, zt), (3.1, top), (-3.1, top), (-8.8, zt)]) \
+        .close().extrude(5.0, both=True).val()
     boss = S.box(-9.0, 9.0, -13.8, -12.9, 44.0, 56.0)                     # raised lockout insert (photo)
-    body = S.fuse([neck, lower, upper, tab, boss])
-    hole = S.zcyl(8.4, -20, 40).rotate((0, 0, 0), (1, 0, 0), 90).translate(cq.Vector(0, 0, 66.0))   # padlock hole
-    slot = S.box(13.0, 16.0, -1.5, 1.5, 34.0, 70.0)                       # side slot (+X, photo)
-    return body.cut(hole).cut(slot)
+    body = S.fuse([neck, skirt, lower, upper, tab, boss])
+    for sgn in (-1, 1):                                                   # padlock hole, blind from each face
+        h = S.zcyl(8.4, 0, 6.0).rotate((0, 0, 0), (1, 0, 0), 90 * sgn).translate(cq.Vector(0, sgn * 13.5, 66.0))
+        body = body.cut(h)
+    slot = S.box(14.0, 16.0, -1.5, 1.5, 40.0, 70.0)                       # side slot (+X, photo)
+    return body.cut(slot)
 
 
 def build(variant: str = "C", advance: float = 0.0, locked: bool = False) -> cq.Workplane:
