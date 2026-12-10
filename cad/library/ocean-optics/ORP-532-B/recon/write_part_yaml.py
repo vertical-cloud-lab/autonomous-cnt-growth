@@ -228,7 +228,7 @@ def main():
                           "bottom face: plain (never seen)", "cable route and minimum bend radius (50, not published)",
                           "working distance measured from the barrel face (the drawing, the lens-barrel page and both brochures give WD 47 mm without its reference face)"],
         "datums": {k: {kk: (list(vv) if isinstance(vv, tuple) else vv) for kk, vv in d.items()} for k, d in b.DATUMS.items()},
-        "renders": {"still": "render.png", "turntable": "turntable.gif (640 x 360, every third frame of the 1280 x 720 clip on YouTube; RECONSTRUCTION.md gives the commands)"},
+        "renders": {"still": "render.png", "turntable": "turntable.gif (640 x 360, every third frame of a 1280 x 720 clip, both rendered at ebf10da; the clip on YouTube is an earlier render, see youtube.note; RECONSTRUCTION.md gives the commands)"},
     }
     if yt:
         out["youtube"] = yt

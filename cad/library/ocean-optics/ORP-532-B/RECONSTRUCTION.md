@@ -12,7 +12,9 @@ timestamps, are in [`recon/sources.yaml`](recon/sources.yaml); every number belo
 
 ![render](render.png)
 
-Turntable: [`turntable.gif`](turntable.gif); clip (unlisted): https://www.youtube.com/watch?v=TCz0WtCuGBs
+Turntable: [`turntable.gif`](turntable.gif) (the still and the turntable show the final geometry). Clip
+(unlisted): https://www.youtube.com/watch?v=TCz0WtCuGBs. It is an earlier render (c015ea4), made before the plug
+details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch and an 18 mm nut.
 
 ## Method
 
