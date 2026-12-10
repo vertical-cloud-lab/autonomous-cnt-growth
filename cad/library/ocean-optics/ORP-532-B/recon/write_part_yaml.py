@@ -73,7 +73,7 @@ def main():
          "photo_fits": {v: sv[v]["length_mm"] for v in ("P1", "P2", "V2_6.5_vggt_f", "P3") if "length_mm" in sv.get(v, {})},
          "model": b.v("body_len"), "uncertainty": "drawn; V2 gives 53.6 +- 0.2 after the closed-loop correction",
          "closed_loop": {"sensitivity": cl["length"]["sensitivity"], "runs": [{k: r_[k] for k in ("view", "w_true", "length_reported_mm", "fit_f", "fit_iou")} for r_ in cl["length"]["runs"]]},
-         "basis": "rear and front face residuals; V2, with f fixed at VGGT's value, keeps 65 % of a length change (a 57.2 mm body would read 56.10, so the sheet's length is ruled out); P1, with f free, keeps 7 %"},
+         "basis": "rear and front face residuals; V2, with f fixed at VGGT's value, keeps 65 % of a length change (a 57.2 mm body would read 56.11, so the sheet's length is ruled out); P1, with f free, keeps 6.5 %"},
         {"dimension": "body height (Y)", "published": "14.7 (0.58 in.)", "drawn": 14.738, "photo_fits": None,
          "model": b.v("body_h"), "uncertainty": "exact (published)", "basis": "drawing; the photos see the top and bottom edges too rarely to test it"},
         {"dimension": "shaft diameter (method check)", "published": "9.525 (3/8 in.)", "drawn": 9.525,

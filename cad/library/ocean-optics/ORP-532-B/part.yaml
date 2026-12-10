@@ -654,7 +654,7 @@ fitted:
       fit_f: 1835.8
       fit_iou: 0.9656
   basis: rear and front face residuals; V2, with f fixed at VGGT's value, keeps 65 % of a length change (a 57.2 mm body would
-    read 56.10, so the sheet's length is ruled out); P1, with f free, keeps 7 %
+    read 56.11, so the sheet's length is ruled out); P1, with f free, keeps 6.5 %
 - dimension: body height (Y)
   published: 14.7 (0.58 in.)
   drawn: 14.738

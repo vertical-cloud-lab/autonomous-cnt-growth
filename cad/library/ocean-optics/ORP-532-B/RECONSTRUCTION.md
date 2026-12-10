@@ -76,7 +76,7 @@ details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch, an 18 mm nu
      width back. The drawn 23.238 reads 23.225 (P1) and 23.249 (V2), but a 24.4 mm body reads only 23.48
      and 23.43. A re-fitted camera absorbs 78 to 84 % of a width change (sensitivity 0.22 and 0.16). For
      the length the views differ: V2, with f fixed at VGGT's value, keeps 65 % of a change (a 57.2 mm body
-     reads 56.10), while P1, with f free, keeps 7 %.
+     reads 56.11), while P1, with f free, keeps 6.5 %.
    - Back-projection onto the top face for the engraving (P1, top-hat filtered, mapped at 0.1 mm) and the
      kit label (V2).
    - A radial intensity profile on the shaft's tip plane for the window. Its recess comes from the bore's
