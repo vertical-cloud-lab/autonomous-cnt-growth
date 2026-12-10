@@ -10,8 +10,8 @@ total = sqrt(stat^2 + sys^2). pct: total as a percentage of the dimension, or, f
 dimension along that axis (x: W, y: D, z: closed height). Targets: 1 % for the envelope and mating features,
 2 % for the other visible features.
 
-Every length is in the scale of W = 813 mm (the G200 site guide's 32 in), whose own uncertainty (0.82 %, from the
-isolator cross-check) is common to all of them. total and pct leave it out (it cancels in ratios and in fits to
+Every length is in the scale of W = 813 mm (the G200 site guide's 32 in), whose own uncertainty (from the
+isolator cross-check, 0.74 % in this fit) is common to all of them. total and pct leave it out (it cancels in ratios and in fits to
 other KLA drawings at the same scale); total_with_scale and pct_with_scale add it (lengths and positions, not angles).
 """
 from __future__ import annotations
@@ -27,6 +27,9 @@ sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
 import model_points as mp  # noqa: E402
 
 W = 813.0
+# The frame's numbers depend on the S1 camera, which moved when the model put the fixed enclosure's outer face
+# 10 mm inside the cabinet's side (stage 6c; before, ac045a0): half that change, as a model-dependence term
+FRAME_MODEL = {"base_width": 0.8, "front_arc_radius": 4.8, "arch_width": 0.2, "arch_top_above_platform": 0.1}
 
 
 def lid_peak(p, deg):
@@ -41,9 +44,10 @@ DIMS = {   # name: (formula of the parameter dict p, kind, axis for positions, t
                                   "W implied by the BM-8 catalog width (457 mm, S13) and the measured isolator/cabinet ratio"),
     "depth_D": (lambda p: p["D"], "envelope", None, 1, "joint fit"),
     "top_z": (lambda p: p["tz"], "envelope", None, 1, "joint fit: top of the lid and the fixed strip"),
-    "height_closed": (lambda p: p["tz"] + 11.7, "envelope", None, 1, "top_z plus the hinge knuckles (build.py)"),
+    "height_closed": (lambda p: p["tz"] + p["hdz"] + 7.0, "envelope", None, 1,
+                      "top of the hinge knuckles: the fitted hinge axis plus their 7 mm radius (build.py)"),
     "lid_peak_at_fitted_angle": (lambda p: lid_peak(p, p["_lid"]), "envelope", None, 1,
-                                 "the fitted lid outline rotated to the fitted 80.4 deg (build.py, with fittings: 2335.9)"),
+                                 "the fitted lid outline rotated to the fitted 80.1 deg (build.py, with fittings: 2336.0)"),
     "enclosure_floor_z": (lambda p: p["zc"], "mating", "z", 1, "joint fit: isolator seat, cabinet top"),
     "hinge_axis_y": (lambda p: p["hy"] + p["hdy"], "mating", "y", 1, "joint fit"),
     "hinge_axis_z": (lambda p: p["tz"] + p["hdz"], "mating", "z", 1, "joint fit"),
@@ -88,6 +92,8 @@ def main():
     refits = {}
     for k, v in jk["params"].items():
         for name, val in v["refits"].items():   # None: the refit's views do not determine the parameter
+            if name in (v.get("noise") or []):  # departure within the refit's own scatter: no systematic
+                val = p0[k]
             refits.setdefault(name, dict(p0))[k] = float("nan") if val is None else val
     if "S1_lid_deg" in jk:
         lr = jk["S1_lid_deg"].get("refits") or {}
@@ -95,7 +101,7 @@ def main():
             lr = dict(zip([n for n in refits if n != "no_S1"], lr))
         for name, val in lr.items():
             refits.setdefault(name, dict(p0))["_lid"] = val
-    envelope = {"x": W, "y": p0["D"], "z": p0["tz"] + 11.7}
+    envelope = {"x": W, "y": p0["D"], "z": p0["tz"] + p0["hdz"] + 7.0}
     res = {}
     for name, (f, kind, axis, target, prov) in DIMS.items():
         v0 = float(f(p0))
@@ -115,13 +121,16 @@ def main():
                      "pct": round(pct, 2), "pct_of": f"envelope {axis}" if axis else "value",
                      "class": kind, "target_pct": target, "meets": bool(pct <= target), "source": prov}
         res[name]["_ref"] = ref
-    # frame: back-projected through the five fitted cameras (half-spread)
+    # frame: back-projected through the five fitted cameras (half-spread) and the platform plane's height
     for k, lab in [("base_width", "frame_base_width"), ("front_arc_radius", "frame_front_arc_radius"),
                    ("arch_width", "frame_arch_width"), ("arch_top_above_platform", "frame_arch_height_above_platform")]:
-        v, hs = fr[k]
-        res[lab] = {"value": v, "stat": hs, "sys": 0.0, "total": hs, "pct": round(100 * hs / v, 2),
-                    "pct_of": "value", "class": "visible", "target_pct": 2, "meets": bool(100 * hs / v <= 2),
-                    "source": "measure_frame.py: S1 back-projected through five fitted cameras (half-spread)", "_ref": v}
+        v, hs, pl = fr[k]
+        sys_ = round(math.hypot(pl, FRAME_MODEL[k]), 2)
+        tot = round(math.hypot(hs, sys_), 2)
+        res[lab] = {"value": v, "stat": hs, "sys": sys_, "total": tot, "pct": round(100 * tot / v, 2),
+                    "pct_of": "value", "class": "visible", "target_pct": 2, "meets": bool(100 * tot / v <= 2),
+                    "source": "measure_frame.py: S1 back-projected through five fitted cameras (stat: half-spread; sys: "
+                              "the platform plane's height at +- 1 sigma and the model dependence)", "_ref": v}
     # the scale: W's relative uncertainty (the isolator cross-check's), common to every length and position
     c = res["width_check_from_isolator"]
     scale = c["total"] / c["value"]

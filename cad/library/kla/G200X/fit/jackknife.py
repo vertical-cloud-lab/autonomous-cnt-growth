@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Leave-one-view-out refits of the joint fit (results in jackknife.yaml), plus a refit with a free pixel aspect
 ratio for S1 (saved as fit_result_free_aspect_S1.yaml). Each refit starts from fit_result.yaml and frees the same
-parameters, less those that only the dropped view determines. A refit does not determine a parameter (None) when it
-leaves it out or when its own sigma for it exceeds POOR times the full fit's (the remaining views barely see it).
+parameters, less those that only the dropped view determines (None). A departure that lies within the scatter
+expected from dropping the view, sqrt(sigma_refit^2 - sigma_full^2), is statistical, not systematic: such refits are
+listed under "noise" and count as no departure (dimensions.py does the same for derived dimensions).
 
     python jackknife.py [OUT.yaml] [--save DIR]     # --save: also write each refit's full result to DIR/<name>.yaml
 
@@ -31,7 +32,6 @@ ONLY = {"S1": {"hdy", "hdz", "wsz", "wy0", "wy1", "sv", "t_wall", "w_in", "iso_w
         "S2c": {"latch_x", "latch_z"}}
 # reported in jackknife.yaml (wy0, wy1 and sv, the wall's front edge, are too weakly determined to report)
 SKIP = {"wy0", "wy1", "sv"}
-POOR = 5.0
 
 
 def refit(ann, params, out=None):
@@ -70,19 +70,22 @@ def main():
     print("free_aspect_S1", runs["free_aspect_S1"][0]["chi2_reduced"], "asp", asp, flush=True)
     out = {"note": f"Leave-one-view-out refits of fit_result.yaml (jackknife.py; no_V1 drops all five V1 frames), plus a refit "
                    f"with a free pixel aspect ratio for S1 (asp {asp[0]} +- {asp[1]}). None: the remaining views do not "
-                   f"determine the parameter (left out of the refit, or its sigma there over {POOR:g} times the full "
-                   f"fit's). sys is half the largest departure from the full fit among the other refits; "
-                   f"total = sqrt(stat^2 + sys^2).",
+                   f"determine the parameter. noise: refits whose departure lies within the scatter expected from "
+                   f"dropping the view, sqrt(sigma_refit^2 - sigma_full^2); they count as no departure. sys is half "
+                   f"the largest departure from the full fit among the other refits; total = sqrt(stat^2 + sys^2).",
            "params": {}}
     for k in params:
         if k in SKIP:
             continue
         v0, s0 = fit["params"][k]
-        ref = {n: (round(float(r["params"][k][0]), 2) if k in keep and r["params"][k][1] <= POOR * s0 else None)
-               for n, (r, keep) in runs.items()}
-        deps = [abs(v - v0) for v in ref.values() if v is not None]
+        ref = {n: (round(float(r["params"][k][0]), 2) if k in keep else None) for n, (r, keep) in runs.items()}
+        noise = [n for n, (r, keep) in runs.items() if k in keep
+                 and abs(r["params"][k][0] - v0) <= math.sqrt(max(r["params"][k][1] ** 2 - s0 ** 2, 0.0))]
+        deps = [abs(v - v0) for n, v in ref.items() if v is not None and n not in noise]
         sys_ = 0.5 * max(deps) if deps else 0.0
         out["params"][k] = {"fit": [v0, s0], "refits": ref, "sys": round(sys_, 2), "total": round(math.hypot(s0, sys_), 2)}
+        if noise:
+            out["params"][k]["noise"] = noise
     lid0 = fit["views"]["S1"]["lid_deg"]
     lr = {n: float(r["views"]["S1"]["lid_deg"][0]) for n, (r, _) in runs.items() if "S1" in r["views"]}
     out["S1_lid_deg"] = {"fit": lid0, "refits": lr, "sys": round(0.5 * max(abs(v - lid0[0]) for v in lr.values()), 2)}

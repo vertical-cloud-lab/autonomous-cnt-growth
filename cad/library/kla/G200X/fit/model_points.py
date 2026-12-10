@@ -77,7 +77,6 @@ def points(p: dict, lid_deg: float = 0.0) -> dict:
         P[f"cF{n}b"] = (s * hx, 0.0, fh)            # front corner at the body bottom (top of the recessed plinth)
         P[f"cF{n}t"] = (s * hx, 0.0, zc)            # front corner at the cabinet top (enclosure floor level)
         P[f"cR{n}b"] = (s * hx, D, fh)              # rear corner at the body bottom
-        P[f"eR{n}t"] = (s * hx, D, p["tz"])         # enclosure rear-top corner
         P[f"cR{n}t"] = (s * hx, D, zc)              # rear corner at the cabinet top (side face, cabinet/wall line)
         P[f"eF{n}b"] = (s * hx, p["fy"], zc)        # enclosure front-bottom corner (lid lip foot when closed)
         # fixed side wall below the split line
@@ -88,9 +87,11 @@ def points(p: dict, lid_deg: float = 0.0) -> dict:
         xi = s * (hx - p["t_wall"])                  # inner face of the fixed wall
         P[f"w{n}5i"] = (xi, p["hy"], p["wsz"])
         P[f"w{n}6bi"] = (xi, p["wy1"], zc + p["sv"])
-        xo = s * (hx - p["w_in"])                    # outer edge of the wall's top face (under the closed lid's skirt)
+        xo = s * (hx - p["w_in"])                    # the fixed enclosure's outer face (under the closed lid's skirt)
         P[f"w{n}5o"] = (xo, p["hy"], p["wsz"])
         P[f"w{n}6bo"] = (xo, p["wy1"], zc + p["sv"])
+        P[f"eR{n}t"] = (xo, D, p["tz"])              # fixed enclosure's rear-top corner
+        P[f"eR{n}b"] = (xo, D, zc)                   # and its rear-bottom corner, on the cabinet's top
         # lid hexagon, rotated
         for k, yz in _lid_hex(p).items():
             y, z = rot_lid(p, yz, lid_deg)
@@ -100,7 +101,7 @@ def points(p: dict, lid_deg: float = 0.0) -> dict:
             y, z = rot_lid(p, yz, lid_deg)
             P[f"{k}{n}"] = (s * hx, y, z)
         for k, yz in zip(("Fa", "F2", "F3", "F4", "F5", "Fb"), inset(fixed_wall(p), p["tile_b"])):
-            P[f"{k}{n}"] = (s * hx, yz[0], yz[1])
+            P[f"{k}{n}"] = (xo, yz[0], yz[1])        # on the wall's outer face, w_in inside the cabinet's side
     # window on the lip (closed: plane y = fy)
     for nm, x, z in (("winTL", p["win_x0"], p["win_z1"]), ("winTR", p["win_x1"], p["win_z1"]),
                      ("winBL", p["win_x0"], p["win_z0"]), ("winBR", p["win_x1"], p["win_z0"])):

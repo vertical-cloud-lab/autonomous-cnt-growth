@@ -30,21 +30,22 @@ Units are mm. The frame's origin is on the floor at the center of the lower cabi
 
 **How faithful it is.** Through the fitted cameras, the model's silhouette has these IoUs:
 
-- 0.977 against KLA's open render, and 0.992 over the open lid alone.
-- 0.972 against the closed render.
-- 0.944 against NSYSU's photo.
+- 0.981 against KLA's open render, and 0.992 over the open lid alone.
+- 0.968 against the closed render.
+- 0.940 against NSYSU's photo.
 - 0.92 to 0.96 against the video frames, with the operator left out.
 
-The reprojection errors are 1.3 to 4.3 px rms. The width (32 in, from the G200 site guide) is the scale,
-and the Minus K isolator's catalog width confirms it to 0.8 %. In that scale, these are all within 1 %:
+The reprojection errors are 1.3 to 3.4 px rms. The width (32 in, from the G200 site guide) is the scale,
+and the Minus K isolator's catalog width confirms it to 0.74 %. In that scale, these are all within 1 %:
 
 - the heights and the hinge axis;
 - the isolator's position and width;
-- the robot-loading opening between the fixed walls, 678.2 ± 2.6 mm (walls 67.4 ± 1.3 mm thick).
+- the robot-loading opening between the fixed walls, 676.9 ± 2.4 mm (walls 68.1 ± 1.2 mm thick, their
+  outer face 10.2 mm inside the cabinet's side).
 
-The isolator's height is 105.4 ± 2.1 mm (2 %). With the scale's own 0.81 % added, the opening still
-meets 1 % (0.90 %), but the heights and the hinge axis reach 1.02 to 1.28 %. The depth does not meet
-1 %: 871 ± 22 mm (2.5 %), because KLA's renders disagree, and the footprint is a vendor question. The stage, tray and head come from video close-ups and have low confidence.
+The isolator's height is 105.3 ± 1.9 mm (1.8 %). With the scale's own 0.74 % added, all of these still
+meet their targets except the lid's top surface (1.04 %). The depth does not meet 1 %: 884 ± 18 mm
+(2.1 %), because KLA's renders disagree, and the footprint is a vendor question. The stage, tray and head come from video close-ups and have low confidence.
 
 **For the robot.** With the lid up, the front of the enclosure is open across its whole inner width.
 The tray, however, sits 22 mm under the head at the test position, so a robot can't place samples

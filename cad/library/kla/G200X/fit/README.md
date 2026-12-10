@@ -10,12 +10,12 @@ in `../part.yaml` into `/tmp` and keep every overlay there.
 | `annotations.yaml` | the main fit's observations: points `[u, v, sigma]` and edge lines `[u0, v0, u1, v1, sigma]` per view, and the video clip's SfM camera and poses |
 | `fit_views.py` | joint least-squares fit of the model parameters and every view's camera (pinhole, optional principal point, k1, aspect, focal prior; clips share SfM intrinsics and relative poses) |
 | `fit_result.yaml` | the main fit: parameters `[value, sigma]`, per-view camera, reprojection rms and max, line rms |
-| `fit_result_free_aspect_S1.yaml` | the same with a free pixel aspect for S1 (1.0114 ± 0.0051), one of the systematic refits |
-| `jackknife.py`, `jackknife.yaml` | leave-one-view-out refits per parameter: sys = half the largest departure among the refits that determine it (sigma within 5 times the full fit's), total = sqrt(stat² + sys²) |
-| `dimensions.py`, `dimensions.yaml` | the fit table: every reported dimension (including derived ones) with stat, sys, total, % and its target, with and without the scale's own 0.81 % |
+| `fit_result_free_aspect_S1.yaml` | the same with a free pixel aspect for S1 (1.0067 ± 0.0047), one of the systematic refits |
+| `jackknife.py`, `jackknife.yaml` | leave-one-view-out refits per parameter: sys = half the largest departure beyond the scatter expected from dropping the view, total = sqrt(stat² + sys²) |
+| `dimensions.py`, `dimensions.yaml` | the fit table: every reported dimension (including derived ones) with stat, sys, total, % and its target, with and without the scale's own 0.74 % |
 | `sfm_clip.py` | structure from motion on a video clip's frames (pycolmap: SIFT, sequential matching, SIMPLE_RADIAL) |
 | `transfer_lines.py` | carries line annotations from one clip frame to the others by homography |
-| `measure_frame.py`, `frame_from_S1.yaml` | the gantry frame back-projected from S1 through the five fitted cameras onto the isolator's top plane and the frame's front cylinder |
+| `measure_frame.py`, `frame_from_S1.yaml` | the gantry frame back-projected from S1 through the five fitted cameras onto the isolator's top plane and the frame's front cylinder, with the plane's height varied by its 1-sigma |
 | `validate_views.py`, `validation_prompts.yaml`, `validation.yaml` | silhouette IoU and outline distance of the `build.py` model through every fitted camera (threshold or SAM 2.1 masks) |
 | `crosschecks.py`, `annotations_crosschecks.yaml`, `crosschecks.yaml` | refits with the evidence the main fit leaves out (seam lines dropped, the video's rear-right edge, the lid-up frame) |
 | `render_views.py` | our render of the model through any fitted camera (`../render_kla_camera.png`) |
@@ -23,14 +23,17 @@ in `../part.yaml` into `/tmp` and keep every overlay there.
 
 ## Notes
 
-- **Wall thickness.** The fit measures it (`t_wall`, 67.4 ± 1.3 mm) from three edge-refined lines in S1,
+- **Wall thickness.** The fit measures it (`t_wall`, 68.1 ± 1.2 mm) from three edge-refined lines in S1,
   each 0.15 px rms along its length:
   - both walls' inner top edges, where they stand against the dark interior;
   - the left wall's outer top edge, against the black background.
-  The outer edge sits 11.2 ± 2.2 mm (`w_in`) inside the cabinet's side, which matches `build.py`'s
-  12 mm lid panel lapping the wall. The earlier back-projection gave 66 ± 4.
+  The earlier back-projection gave 66 ± 4.
+- **Enclosure inset.** The fixed enclosure's outer face sits `w_in` = 10.2 ± 1.1 mm inside the cabinet's
+  side. That face carries the walls' purple tiles (F points) and the rear corner (`eR*`). `build.py`'s
+  `panel_t` follows it. With these points on the cabinet's plane instead, the fit's reduced chi-square is
+  1.44, not 1.19, and S1's rms is 4.3 px, not 2.9.
 - **Scale.** W = 813 mm (32 in, the G200 site guide) is the only scale. The isolator's fitted
-  width/cabinet ratio puts the Minus K BM-8's catalog 457 mm at 813.7 ± 6.6 mm of cabinet width (0.81 %).
+  width/cabinet ratio puts the Minus K BM-8's catalog 457 mm at 813.5 ± 6.0 mm of cabinet width (0.74 %).
   `dimensions.yaml` gives every length with and without that common scale term.
 - **Requirements.** Python 3.12 with CadQuery, OpenCV, SciPy, pycolmap, torch (CPU) and transformers
   (SAM 2.1 small, `facebook/sam2.1-hiera-small`). Renders need a display: set `DISPLAY` to an Xvfb.
