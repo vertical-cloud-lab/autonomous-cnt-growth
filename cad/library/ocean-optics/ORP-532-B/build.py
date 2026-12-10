@@ -104,7 +104,7 @@ P = {
     "lwd_stalk_d": (9.52, 0.02, "CDm", "3/8 in. stalk, 32.0 long"),
     "lwd_aperture_d": (20.10, 0.05, "CDm", "front bore (two circles, 20.02 and 20.12, in the front view)"),
     "lwd_lens_recess": (3.0, 2.0, "EST", "lens set back from the front face; P3 shows the bore wall but its edge picks scatter 1 to 12 mm"),
-    "wd_lwd": (47.0, 1.0, "PS", "working distance; measured from the barrel's front face (assumed)"),
+    "wd_lwd": (47.0, 1.0, "PS", "working distance (20 to 100 mm available): lens-barrel page, Oct 2025 brochure p. 9 and Feb 2026 Raman applications brochure p. 6; none of them, nor CD_ORP-LWD-47 (dimensions only), names the reference face. Measured from the barrel's front face (assumed)"),
 }
 
 

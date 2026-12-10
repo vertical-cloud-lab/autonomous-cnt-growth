@@ -23,6 +23,7 @@ CONF = {"CD": "high (printed on Ocean's drawing)", "CDm": "high (measured from t
 SRC = {"CD": "CD_ORP-XXX / CD_ORP-LWD-47", "CDm": "CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)",
        "STD": "IEC-61754-13", "PS": "product-sheet, series-page, lens-barrel-page",
        "FIT": "photo fits (recon/fit_views.py, plug_profile.py, plug_detail.py, side_residuals.py)", "EST": "agent estimate"}
+SRC_PARAM = {"wd_lwd": "lens-barrel-page, brochure, applications-brochure", "wd_standard": "product-sheet"}
 
 
 def r(x, n=3):
@@ -52,7 +53,7 @@ def main():
     recon = []
     for name, (val, tol, code, note) in b.P.items():
         recon.append({"parameter": name, "value_mm": list(val) if isinstance(val, tuple) else val, "plus_minus_mm": tol,
-                      "source": SRC[code], "confidence": CONF[code], "note": note})
+                      "source": SRC_PARAM.get(name, SRC[code]), "confidence": CONF[code], "note": note})
 
     pv = plug["per_view"]
     sv = {k: v for k, v in side.items()}
@@ -207,7 +208,7 @@ def main():
                           "ORP-LWD-47 lens recess (3.0 +- 2): P3 resolves the bore wall but not its bottom edge",
                           "fonts and the logo (stand-ins at the measured positions and sizes)",
                           "bottom face: plain (never seen)", "cable route and minimum bend radius (50, not published)",
-                          "working distance measured from the barrel face (Ocean gives WD 47 without its reference)"],
+                          "working distance measured from the barrel face (the drawing, the lens-barrel page and both brochures give WD 47 mm without its reference face)"],
         "datums": {k: {kk: (list(vv) if isinstance(vv, tuple) else vv) for kk, vv in d.items()} for k, d in b.DATUMS.items()},
         "renders": {"still": "render.png", "turntable": "turntable.gif (640 x 360, every third frame of the 1280 x 720 clip on YouTube; RECONSTRUCTION.md gives the commands)"},
     }

@@ -74,9 +74,18 @@ sources:
   kind: document
   what: Raman Probes and Accessories brochure, Version A, Oct 2025 (12 pages)
   url: https://www.oceanoptics.com/wp-content/uploads/2025/10/TB-RamanProbesAccessories-VersionA-Oct2025.pdf
-  gives: the ORP table again (same numbers as the product sheet); the ORP-532-B fiber set; ORP-LWD-47 spec (316 SS, WD 47
-    mm, 20 to 100 mm available, NA 0.20, 0-125 C, 15 psi); a near-side-on photo of the probe with its coiled fibers (p. 6);
-    cut-out photos of the LWD-47 on a probe (p. 8)
+  gives: the ORP table again (same numbers as the product sheet, 1 m armor cable; the 3 m cable in its tables is the ORP-DW-532-785's
+    and ORP-P785-6's); the ORP-532-B fiber set; ORP-LWD-47 spec on p. 9 (316 SS, WD 47 mm, 20 to 100 mm available, NA 0.20,
+    0-125 C, 15 psi); a near-side-on photo of the probe with its coiled fibers (p. 6); cut-out photos of the LWD-47 on a probe
+    (p. 8)
+  confidence: high
+- id: applications-brochure
+  kind: document
+  what: Raman applications brochure, Feb 2026
+  url: https://www.oceanoptics.com/wp-content/uploads/2026/02/BR_RamanApplication_Feb2026.pdf
+  gives: 'p. 6 (section 05) Lens Barrels table: ORP-LWD-47 316 SS, Focusing Lens Working Distance 47 mm (20 to 100 mm available),
+    1 in. diameter x 3.9 in. length, NA 0.20, 0-125 C, 15 psi; no reference face for the working distance (checked 2026-12-10,
+    as were the CD_ORP-LWD-47 text layer and the Oct 2025 brochure)'
   confidence: high
 - id: series-page
   kind: document
@@ -293,7 +302,7 @@ reconstruction:
 - parameter: wd_standard
   value_mm: 7.0
   plus_minus_mm: 0.5
-  source: product-sheet, series-page, lens-barrel-page
+  source: product-sheet
   confidence: medium (product sheet or series page)
   note: working distance of the standard lens, from the tip
 - parameter: fc_x
@@ -538,9 +547,11 @@ reconstruction:
 - parameter: wd_lwd
   value_mm: 47.0
   plus_minus_mm: 1.0
-  source: product-sheet, series-page, lens-barrel-page
+  source: lens-barrel-page, brochure, applications-brochure
   confidence: medium (product sheet or series page)
-  note: working distance; measured from the barrel's front face (assumed)
+  note: 'working distance (20 to 100 mm available): lens-barrel page, Oct 2025 brochure p. 9 and Feb 2026 Raman applications
+    brochure p. 6; none of them, nor CD_ORP-LWD-47 (dimensions only), names the reference face. Measured from the barrel''s
+    front face (assumed)'
 fitted:
 - dimension: body width (X)
   published: 24.4 (product sheet 0.96 in.)
@@ -1123,7 +1134,8 @@ still_guessed:
 - fonts and the logo (stand-ins at the measured positions and sizes)
 - 'bottom face: plain (never seen)'
 - cable route and minimum bend radius (50, not published)
-- working distance measured from the barrel face (Ocean gives WD 47 without its reference)
+- working distance measured from the barrel face (the drawing, the lens-barrel page and both brochures give WD 47 mm without
+  its reference face)
 datums:
   focus:
     origin:

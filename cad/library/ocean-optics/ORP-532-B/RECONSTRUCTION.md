@@ -163,7 +163,9 @@ below don't meet the target.
 - Fonts and the logo.
 - The bottom face, assumed plain because no view shows it.
 - Cable route and minimum bend radius (50; not published).
-- Whether the 47 mm working distance is measured from the barrel's front face.
+- Whether the 47 mm working distance is measured from the barrel's front face. The drawing's text layer
+  holds dimensions only, and the lens-barrel page and both brochures (Oct 2025, Feb 2026) give "47 mm,
+  20 to 100 mm available" with no reference face.
 - Which connector set a new unit ships with (see "Two connector sets").
 
 **What didn't work** (kept for the record):
