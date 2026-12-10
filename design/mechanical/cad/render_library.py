@@ -27,6 +27,9 @@ MECH = [
     "thorlabs/MTS25_M-Z8", "thorlabs/DRV225", "thorlabs/PAS005", "thorlabs/KB25_M", "thorlabs/MB3030_M", "thorlabs/MB3060_M",
     "thorlabs/AV4_M", "thorlabs/CS165MU_M", "thorlabs/M530L4", "thorlabs/SM2F32-A",
     "edmund-optics/63-729", "panasonic/HL-G103-S-J",
+    "mcmaster-carr/92196A146", "mcmaster-carr/92196A148", "mcmaster-carr/92196A151", "mcmaster-carr/91292A113",
+    "thorlabs/SH4MS06", "thorlabs/SH4MS10", "thorlabs/SH4MS16", "thorlabs/SH4MS30", "thorlabs/SH4MS40",
+    "thorlabs/SH6MS16", "thorlabs/SH6MS20",
 ]
 
 
@@ -45,8 +48,16 @@ def render(rel: str, size=(1200, 700)) -> Path:
     vendor, pn = rel.split("/", 1)
     m = L.module(vendor, pn)
     tmp = Path(tempfile.mkdtemp(prefix="librender-"))
-    views = [("our reconstruction", m.own())]
-    v = m.vendor()
+    if hasattr(m, "own"):
+        views = [("our reconstruction", m.own())]
+        v = m.vendor()
+    else:                                    # cad/library/libcad.py convention: build(source) -> (wp, used)
+        views = [("our reconstruction", m.build("drawing")[0])]
+        try:
+            v, used = m.build("vendor")
+            v = v if used == "vendor" else None
+        except (FileNotFoundError, ValueError):
+            v = None
     if v is not None:
         views.append(("vendor STEP (cached, not committed)", v))
     w = size[0] // len(views)
