@@ -26,9 +26,23 @@ from pathlib import Path
 import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import geom  # noqa: E402
-from geom import P  # noqa: E402
+
+
+def _load_geom():
+    """geom.py under a unique module name, so this part can load next to others that also have a geom.py."""
+    import importlib.util
+    name = "netzsch_tma512_geom"
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, HERE / "geom.py")
+    m = importlib.util.module_from_spec(spec)
+    sys.modules[name] = m
+    spec.loader.exec_module(m)
+    return m
+
+
+geom = _load_geom()
+P = geom.P
 
 # colors (r, g, b) for renders
 WHITE = (0.93, 0.93, 0.92)
@@ -153,11 +167,11 @@ def furnace_sic(p: P, x: float, y: float, dz: float = 0.0) -> dict:
     out = {}
     ring_b = cyl_z(p.f_d_ring, z0, z1, x, y)
     ring_b = ring_b.cut(box(x - 16, x + 16, y - p.f_d_ring / 2 - 1, y - p.f_d_ring / 2 + 6, z0 + 18, z0 + 30))
-    ring_b = ring_b.cut(cyl_z(62, z0 - 1, z0 + 6, x, y))   # bore opening at the underside
+    ring_b = ring_b.cut(cyl_z(62, z0 - 1, z1 + 1, x, y))   # bore for the sample holder
     out["f1_ring_bot"] = Part(ring_b.val(), WHITE, "f1_ring_bot")
     out["f1_handle"] = Part(box(x - 15, x + 15, y - p.f_d_ring / 2 + 0.5, y - p.f_d_ring / 2 + 5, z0 + 19, z0 + 29).val(),
                             DARK, "f1_handle")
-    out["f1_band"] = Part(cyl_z(p.f_d_band, z1, z2, x, y).val(), CHARCOAL, "f1_band")
+    out["f1_band"] = Part(cyl_z(p.f_d_band, z1, z2, x, y).cut(cyl_z(62, z1 - 1, z2 - 30, x, y)).val(), CHARCOAL, "f1_band")
     out["f1_ring_top"] = Part(cyl_z(p.f_d_ring, z2, z3, x, y).val(), WHITE, "f1_ring_top")
     cx = x + p.sic_cap_dx
     cap = cyl_z(p.sic_cap_d, z3, z4 - 10, cx, y)
@@ -165,7 +179,8 @@ def furnace_sic(p: P, x: float, y: float, dz: float = 0.0) -> dict:
         zz = z3 + 8 + k * 6.2
         cap = cap.cut(cyl_z(p.sic_cap_d + 2, zz, zz + 2.6, cx, y).cut(cyl_z(p.sic_cap_d - 8, zz - 1, zz + 4, cx, y)))
     out["f1_cap"] = Part(cap.val(), STEEL, "f1_cap")
-    lid = cyl_z(p.sic_cap_d + 6, z4 - 10, z4, cx, y).edges(">Z").fillet(3.0)
+    lid = cyl_z(p.sic_cap_d, z4 - 10, z4, cx, y).edges(">Z").fillet(6.0)
+    lid = lid.union(cyl_z(14, z4, z4 + 5, cx, y))                    # knob (S1 p.1, S5 7:50)
     out["f1_lid"] = Part(lid.val(), DARK, "f1_lid")
     out["f1_label"] = Part(box(cx - 26, cx + 26, y - p.sic_cap_d / 2 - 1.5, y - p.sic_cap_d / 2 + 2, z3 + 50, z3 + 62).val(),
                            WHITE, "f1_label")
@@ -176,18 +191,24 @@ def furnace_steel(p: P, x: float, y: float, dz: float = 0.0) -> dict:
     """Steel furnace (-150 to 1000 C) parked: white rings, dark band, flat lid, top valve and outlet."""
     z0, z1, z2, z3 = (v + dz for v in geom.f2_levels(p))
     out = {}
-    out["f2_ring_bot"] = Part(cyl_z(p.f2_d_ring, z0, z1, x, y).cut(cyl_z(60, z0 - 1, z0 + 6, x, y)).val(), WHITE, "f2_ring_bot")
+    out["f2_ring_bot"] = Part(cyl_z(p.f2_d_ring, z0, z1, x, y).cut(cyl_z(60, z0 - 1, z1 + 1, x, y)).val(), WHITE, "f2_ring_bot")
+    # fitting under the parked furnace, hanging clear of the deck (S1 p.1, S5 13:43.6)
+    out["f2_stub"] = Part(cyl_z(26, z0 - 24, z0 + 1, x, y).union(cyl_z(32, z0 - 24, z0 - 14, x, y)).val(), STEEL, "f2_stub")
     out["f2_band"] = Part(cyl_z(p.f2_d_band, z1, z2, x, y).val(), CHARCOAL, "f2_band")
     out["f2_ring_top"] = Part(cyl_z(p.f2_d_ring, z2, z3, x, y).edges(">Z").fillet(4.0).val(), WHITE, "f2_ring_top")
     # gas outlet: ball valve with lever and a vertical outlet tube (S1 p.1)
-    v = cyl_z(10, z3, z3 + 32, x - 40, y).union(box(x - 52, x - 28, y - 9, y + 9, z3 + 32, z3 + 52))
-    v = v.union(cyl_x(9, x - 75, x - 52, y, z3 + 42)).union(box(x - 50, x - 10, y - 3, y + 3, z3 + 55, z3 + 60))
-    v = v.union(cyl_z(12, z3, z3 + 75, x + 10, y))
+    xv = x - 25                                                     # valve body left of the axis (S1 p.1)
+    v = cyl_z(10, z3, z3 + 30, xv, y).union(box(xv - 11, xv + 11, y - 9, y + 9, z3 + 28, z3 + 50))
+    v = v.union(cyl_x(9, xv - 36, xv + 36, y, z3 + 39))               # pipe through the valve, with nuts
+    for xn in (xv - 30, xv + 22):
+        v = v.union(cyl_x(14, xn, xn + 8, y, z3 + 39))
+    v = v.union(box(xv - 2, xv + 2, y - 2, y + 2, z3 + 50, z3 + 58)).union(box(xv - 25, xv + 25, y - 3, y + 3, z3 + 58, z3 + 63))
+    v = v.union(cyl_z(11, z3, z3 + 75, x + 6, y))                     # vertical outlet tube
     out["f2_valve"] = Part(v.val(), STEEL, "f2_valve")
     return out
 
 
-def column_parts(p: P, dz: float = 0.0) -> dict:
+def column_parts(p: P, dz: float = 0.0, parked: bool = True) -> dict:
     """Measuring head on the deck, the furnace flange above it, the sample holder (support tube) and the
     parked furnace's stub."""
     out = {}
@@ -197,8 +218,6 @@ def column_parts(p: P, dz: float = 0.0) -> dict:
                          .union(cyl_z(70, z0 + p.mh_h, z0 + p.mh_h + 14, p.xs, p.ys)).val(), STEEL, "flange")
     # support tube (fused silica) with the sample at its top: inside the furnace when it is closed
     out["support_tube"] = Part(cyl_z(16, p.f_z_bot + 4, p.f_z_bot + 4 + 150, p.xs, p.ys).val(), QUARTZ, "support_tube")
-    x2, y2 = p.xs + p.f2_dx, p.ys + p.f2_dy
-    out["park_stub"] = Part(cyl_z(40, z0, p.f2_z_bot + 3 + dz * 0, x2, y2).val(), STEEL, "park_stub")
     return out
 
 
@@ -222,20 +241,53 @@ def guard(p: P) -> Part:
     return Part(g.val(), GUARD, "guard")
 
 
-def hoist_parts(p: P, dz: float = 0.0) -> dict:
-    """Motorized double hoist: white tower behind the active furnace (lift and swivel), dark cap and base."""
-    tx, ty = p.xs + p.tw_dx, p.ys + p.tw_dy
-    zt = p.Hb + p.tw_h_above_deck
-    x0, x1, y0, y1 = tx - p.tw_w / 2, tx + p.tw_w / 2, ty - p.tw_d / 2, ty + p.tw_d / 2
+def bar_xy(a, b, w, z0, z1) -> cq.Workplane:
+    """Horizontal bar of width w from point a to point b (x, y), between heights z0 and z1."""
+    (ax, ay), (bx, by) = a, b
+    L = math.hypot(bx - ax, by - ay)
+    ang = math.degrees(math.atan2(by - ay, bx - ax))
+    return (cq.Workplane("XY").box(L, w, z1 - z0, centered=(False, True, False))
+            .rotate((0, 0, 0), (0, 0, 1), ang).translate((ax, ay, z0)))
+
+
+def swivel_axis(p: P):
+    """Swivel axis of the hoist: taken at the carrier tower's center (S5 7:45: 'move up the furnace and then
+    swivel it to the right'); the lift column is under the tower."""
+    x0, x1, y0, y1, *_ = geom.tower_box(p)
+    return (x0 + x1) / 2, (y0 + y1) / 2
+
+
+def hoist_parts(p: P, dz: float = 0.0, config: str = "supreme") -> dict:
+    """Furnace hoist (S5 7:45-7:54): white carrier tower at the left rear of the active furnace with a dark cap,
+    on a dark base block on the deck; the carrier rises on a dark lift column (exposed when raised, S5 7:48)
+    and swivels about it. Select: the dark cap continues forward as an arm over the furnace's finned cap
+    (S1 p.9, S6 1:50.5). Supreme: both furnaces hang from the carrier (the brackets are not visible in any
+    source; modeled as bars under the top rings)."""
+    x0, x1, y0, y1, z_b, z_wt, z_top = geom.tower_box(p)
     out = {}
-    t = box(x0, x1, y0, y1, p.Hb + 34, zt - 16).edges("|Z").fillet(10.0)
+    out["tower_base"] = Part(box(x0, x1 + p.tb_ext, y0, y1, p.Hb, z_b).edges("|Z").fillet(6.0).val(), CHARCOAL,
+                             "tower_base")
+    sx, sy = swivel_axis(p)
+    if dz > 0:
+        out["lift_column"] = Part(cyl_z(0.6 * min(p.tw_w, p.tw_d), z_b - 1, z_b + dz + 1, sx, sy).val(), DARK, "lift_column")
+    t = box(x0, x1, y0, y1, z_b + dz, z_wt + dz).edges("|Z").fillet(8.0)
+    t = t.cut(box(x0 + 12, x1 - 12, y0 - 1, y0 + 4, z_b + dz + 8, z_b + dz + 40))      # carriage slot (S5 13:43.6)
     out["tower"] = Part(t.val(), WHITE, "tower")
-    out["tower_base"] = Part(box(x0 - 2, x1 + 2, y0 - 2, y1 + 2, p.Hb, p.Hb + 34).edges("|Z").fillet(8.0).val(), DARK, "tower_base")
-    cap = box(x0 - 1, x1 + 1, y0 - 6, y1 + 1, zt - 16, zt).edges("|Z").fillet(6.0)
+    if config == "select":
+        cap = box(x0, x1, p.ys + p.arm_dy0, y1, z_wt + dz, z_top + dz).edges("|Z").fillet(6.0)
+    else:
+        cap = box(x0, x1, y0, y1, z_wt + dz, z_top + dz).edges("|Z").fillet(8.0)
     out["tower_cap"] = Part(cap.val(), DARK, "tower_cap")
-    # carrier arm from the tower to the furnaces, under their top rings (mostly hidden)
-    z2 = geom.f1_levels(p)[2] + dz
-    out["arm"] = Part(box(x1 - 2, p.xs + 10, y0 + 10, y0 + 40, z2 + 10, z2 + 40).val(), STEEL, "arm")
+    if config == "supreme":
+        z2 = geom.f1_levels(p)[2] + dz
+        targets = {"bracket_f1": (p.xs, p.ys, p.f_d_ring), "bracket_f2": (p.xs + p.f2_dx, p.ys + p.f2_dy, p.f2_d_ring)}
+        for nm, (fx, fy, fd) in targets.items():
+            d = math.hypot(fx - sx, fy - sy)
+            ux, uy = (fx - sx) / d, (fy - sy) / d
+            a = (sx + ux * (p.tw_d / 2 - 5), sy + uy * (p.tw_d / 2 - 5))
+            b = (fx - ux * (fd / 2 - 1), fy - uy * (fd / 2 - 1))
+            zz = z2 + 12 if nm == "bracket_f1" else geom.f2_levels(p)[2] + dz + 12
+            out[nm] = Part(bar_xy(a, b, 30, zz, zz + 26).val(), STEEL, nm)
     return out
 
 
@@ -253,17 +305,22 @@ def h2_column(p: P) -> dict:
 
 
 # ------------------------------------------------------------------------------------------- assembly
-def build_parts(p: P = P(), state: str = "closed", h2: bool = True) -> dict:
-    """state: 'closed' (furnaces down) or 'raised' (both furnaces lifted by p.hoist_travel)."""
+def build_parts(p: P = P(), state: str = "closed", h2: bool = False, config: str = "supreme") -> dict:
+    """state: 'closed' (furnaces down) or 'raised' (furnaces lifted by p.hoist_travel).
+    config: 'supreme' (double hoist: SiC furnace over the sample, steel furnace parked; S1 p.1) or
+    'select' (one SiC furnace on a single hoist; S1 p.9, S6). h2: the H2Secure option's gas column."""
+    if config not in ("supreme", "select"):
+        raise ValueError(config)
     dz = p.hoist_travel if state == "raised" else 0.0
     parts = {}
     parts.update(body_parts(p))
     parts.update(bezel_parts(p))
-    parts.update(column_parts(p, dz))
-    parts.update(furnace_sic(p, p.xs, p.ys, dz))
-    parts.update(furnace_steel(p, p.xs + p.f2_dx, p.ys + p.f2_dy, dz))
+    parts.update(column_parts(p, dz, parked=(config == "supreme")))
+    parts.update(furnace_sic(geom.for_config(p, config), p.xs, p.ys, dz))
+    if config == "supreme":
+        parts.update(furnace_steel(p, p.xs + p.f2_dx, p.ys + p.f2_dy, dz))
     parts["guard"] = guard(p)
-    parts.update(hoist_parts(p, dz))
+    parts.update(hoist_parts(p, dz, config))
     if h2:
         parts.update(h2_column(p))
     return parts
@@ -312,8 +369,12 @@ def run_checks(p: P = P(), verbose: bool = True):
     check("body width = published 600 mm", abs(body.xlen - 600.0) < 0.5, f"{body.xlen:.1f} mm")
     check("body depth = published 600 mm", abs(body.ylen - 600.0) < 0.5, f"{body.ylen:.1f} mm")
     top_fixed = p.Hb + p.tw_h_above_deck
-    check("tower top within 3 % of the published 650 mm height", abs(top_fixed - 650) / 650 < 0.03,
-          f"{top_fixed:.1f} mm (the SiC furnace's finned cap reaches {geom.f1_levels(p)[4]:.1f} mm)")
+    z = geom.f1_levels(p)
+    # S3 gives H 650 mm without saying to what; at the published 600 mm width nothing modeled tops out at 650
+    # (README, "Height conflict"). Consistency bound only: 650 must lie between the furnace's top ring and the top.
+    check("published 650 mm height lies between the furnace top ring and the highest point", z[3] <= 650.0 <= bb.zmax,
+          f"top ring {z[3]:.1f}, hoist cap {top_fixed:.1f}, SiC cap {z[4]:.1f} mm; highest {bb.zmax:.1f} mm "
+          f"= {100 * (bb.zmax / 650 - 1):+.1f} % vs 650")
     check("overall height with the SiC furnace closed under 700 mm", bb.zmax < 700, f"{bb.zmax:.1f} mm")
     # furnaces must not touch each other or the tower
     f1 = cq.Compound.makeCompound([parts[k].shape for k in ("f1_ring_bot", "f1_band", "f1_ring_top")])
@@ -324,6 +385,14 @@ def run_checks(p: P = P(), verbose: bool = True):
     gap12 = math.hypot(p.f2_dx, p.f2_dy) - p.f_d_ring / 2 - p.f2_d_ring / 2
     check("active and parked furnaces clear", v12 < 1.0 and gap12 > 0, f"overlap {v12:.1f} mm3, gap {gap12:.1f} mm")
     check("active furnace clears the tower", v1t < 1.0, f"overlap {v1t:.1f} mm3")
+    f2t = parts["tower"].shape
+    v2t = f2.intersect(f2t).Volume()
+    check("parked furnace clears the tower", v2t < 1.0, f"overlap {v2t:.1f} mm3")
+    sx, sy = swivel_axis(p)
+    r1 = math.hypot(p.xs - sx, p.ys - sy)
+    r2 = math.hypot(p.xs + p.f2_dx - sx, p.ys + p.f2_dy - sy)
+    check("swivel radii to the two furnace axes agree within 40 mm (fit uncertainty about 20 mm)", abs(r1 - r2) < 40,
+          f"active {r1:.1f} mm, parked {r2:.1f} mm about the tower center ({sx:.1f}, {sy:.1f})")
     check("guard clears the furnace ring", p.gd_d / 2 - p.gd_wire / 2 > p.f_d_ring / 2,
           f"radial clearance {p.gd_d / 2 - p.gd_wire / 2 - p.f_d_ring / 2:.1f} mm")
     check("sample axis inside the deck plate", p.dp_x0 + 60 < p.xs < p.dp_x1 - 60 and p.dp_y0 + 60 < p.ys < p.dp_y1 - 60,
@@ -336,13 +405,13 @@ def run_checks(p: P = P(), verbose: bool = True):
     return ok, rows
 
 
-def build(source: str = "auto", p: P = P(), state: str = "closed"):
+def build(source: str = "auto", p: P = P(), state: str = "closed", config: str = "supreme", h2: bool = False):
     """(cadquery.Workplane of the instrument, source used), as libcad.part() expects."""
     if source == "vendor":
         raise FileNotFoundError("NETZSCH publishes no CAD for the TMA 512; only the reconstruction exists")
     if source not in ("auto", "drawing"):
         raise ValueError(source)
-    parts = build_parts(p, state)
+    parts = build_parts(p, state, h2=h2, config=config)
     comp = cq.Compound.makeCompound([v.shape for v in parts.values()])
     return cq.Workplane("XY").add(comp), "drawing"
 

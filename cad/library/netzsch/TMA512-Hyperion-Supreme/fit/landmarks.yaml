@@ -1,7 +1,7 @@
 # Landmarks measured in NETZSCH's renders and video frames (pixels, origin top-left, x right, y down).
 # Our measurements only: the images are cited in ../part.yaml and are not in the repository.
 # How they were measured: alpha-mask silhouettes (brochure renders carry an alpha channel) and intensity
-# transitions along scanlines (scripts in fit/measure.py), read at subpixel precision where the edge is
+# transitions along scanlines (fit/measure.py), read at subpixel precision where the edge is
 # sharp; a few were read by eye on 2x to 4x zoomed crops with a pixel grid (marked "eye").
 # Observation types: {id: point, uv} ; {line: name, uv} (any point on that edge's image) ;
 # {limb: cylinder, side: L|R, frac: height fraction, uv} (silhouette edge of a vertical cylinder, u only).
@@ -10,6 +10,9 @@ views:
   V1:
     source: "S1 p.1 cover render (TMA 512 Hyperion Supreme, SiC furnace active, steel furnace parked), 1058 x 1015 px, image xref 2143"
     size: [1058, 1015]
+    silhouette:   # alpha mask of the render itself (the maker's exact outline); file = our PyMuPDF extraction
+      {kind: alpha, file: alpha/p01_x2143_rgba.png, sha256: a7e89a130a48dff98447877c2177060ff743f4a7c74f3ffcc740fa02b7535ee3,
+       config: supreme, h2: false}
     init: {f: 3545, az: 0.0, el: 6.4, dist: 3400, target: [0, 300, 300]}
     obs:
       - {id: body_ff_top_L, uv: [167.5, 498.5]}
@@ -69,9 +72,27 @@ views:
       - {limb: guard, side: L, frac: 0.75, uv: [322.0, 390], sigma: 2.0}
       - {id: foot_front_L, uv: [220, 808.5], sigma: 2.5}
       - {id: foot_front_R, uv: [805, 808.5], sigma: 2.5}
+      # the hoist tower is hidden behind the SiC furnace's cap in this view (alpha mask: nothing beside the cap)
+      - {id: tw_top_FL, u_min: 363.0, sigma: 1.5}
+      - {id: tw_top_BL, u_min: 363.0, sigma: 1.5}
+      - {id: tw_top_FR, u_max: 481.5, sigma: 1.5}
+      - {id: tw_top_BR, u_max: 481.5, sigma: 1.5}
   V7:
     source: "S5 youtu.be/vyrlophdTXE at 13:43.6 (b-roll, front-left close-up of the body), 1920 x 1080 px"
     size: [1920, 1080]
+    silhouette:   # SAM 2.1 hiera-small; prompts picked by hand on the frame (full-resolution pixels)
+      kind: sam2
+      file: t0823.60.png
+      sha256: 3294f26075da2e8e6b7e5dad204c8ba9c896056f2e765ae2b74273cdcb2bc617
+      config: supreme
+      h2: false
+      sam2:
+        box: [40, 0, 1835, 1079]
+        pos: [[720, 600], [360, 600], [1200, 880], [1120, 690], [1240, 490], [600, 280], [740, 100], [1020, 80], [1700, 500],
+              [800, 1010], [1300, 940], [1650, 860], [430, 60], [470, 210], [760, 240]]
+        neg: [[1600, 120], [200, 1000], [1860, 840], [80, 200], [1400, 1060], [250, 900]]
+        close_px: 9
+        fill_holes: true
     fit_k1: true
     init: {f: 1600, az: -30.0, el: 18.0, dist: 1100, target: [0, 200, 250]}
     obs:
@@ -108,9 +129,21 @@ views:
       - {id: f1_front_bot, use: v, uv: [740, 179.5], sigma: 2.5}
       - {limb: f2_ring_bot, side: R, frac: 0.3, uv: [1110.5, 90], sigma: 3.0}
       - {id: kf_center, uv: [230, 350], sigma: 5.0}
+      # hoist tower at the top left of the frame and its dark base block (scanline transitions)
+      - {line: tw_BL_vert, uv: [365.5, 40], sigma: 1.5}
+      - {line: tw_BL_vert, uv: [366.5, 100], sigma: 1.5}
+      - {line: tw_BL_vert, uv: [367.5, 140], sigma: 1.5}
+      - {line: tw_left_bottom, uv: [400, 166.5], sigma: 1.5}
+      - {line: tw_left_bottom, uv: [440, 172.5], sigma: 1.5}
+      - {line: base_FL_vert, uv: [475.5, 200], sigma: 2.0}
+      - {line: base_BL_vert, uv: [363.5, 200], sigma: 2.0}
+      - {line: base_front_bottom, uv: [520, 269.5], sigma: 2.5}
   V2:
     source: "S1 p.9 render (TMA 512 Hyperion Select with the H2Secure box), 755 x 535 px, image xref 105"
     size: [755, 535]
+    silhouette:   # alpha mask; the humidity generator and the gray box beside the instrument are cut by roi_x
+      {kind: alpha, file: alpha/p09_x105_rgba.png, sha256: 16357de35a97721a02b3dbde3f77ac0f07825bf1e0ac82dbaada8acaf697b69d,
+       config: select, h2: true, roi_x: [245, 561]}
     init: {f: 1800, az: -25.0, el: 8.0, dist: 3000, target: [0, 300, 300]}
     obs:
       - {line: side_L_back_vert, uv: [247.0, 310]}
@@ -139,9 +172,33 @@ views:
       - {line: back_top, uv: [500, 259.5], sigma: 2.0}
       - {limb: column, side: L, frac: 0.5, uv: [275.5, 200], sigma: 2.0}
       - {limb: column, side: R, frac: 0.5, uv: [303.5, 200], sigma: 2.0}
+      # hoist tower and arm (alpha-mask and scanline transitions)
+      - {line: tw_BL_vert, uv: [309.5, 150], sigma: 1.0}
+      - {line: tw_BL_vert, uv: [309.5, 200], sigma: 1.0}
+      - {line: tw_BL_vert, uv: [309.5, 230], sigma: 1.0}
+      - {line: tw_left_top, uv: [320, 106.5], sigma: 1.0}
+      - {line: tw_left_top, uv: [330, 106.5], sigma: 1.0}
+      - {line: cap_top_back, uv: [320, 89.5], sigma: 1.0}
+      - {line: cap_top_back, uv: [330, 89.5], sigma: 1.0}
+      - {line: arm_top_left, uv: [320, 92.5], sigma: 2.0}
+      - {line: tw_left_bottom, uv: [318, 251.5], sigma: 1.0}
+      - {line: base_left_bottom, uv: [318, 270.5], sigma: 1.5}
   V8:
     source: "S6 youtu.be/voRa1muFE5o at 1:50.5 (NETZSCH animation: Select with SiC furnace and the H2Secure box, 3/4 view from the front left and above), 1920 x 1080 px"
     size: [1920, 1080]
+    silhouette:   # SAM 2.1 hiera-small; the humidity generator at the left is cut by roi_x
+      kind: sam2
+      file: V8_vora_110p5.png
+      sha256: 9c26cb8c273bb80c2048d2834fe1a9b407dd7ad4b9dce6200c3f346693455454
+      config: select
+      h2: true
+      roi_x: [870, 1920]
+      sam2:
+        box: [850, 410, 1360, 936]
+        pos: [[1120, 860], [1130, 770], [890, 800], [1040, 600], [1040, 510], [940, 500], [1050, 430]]
+        neg: [[760, 840], [740, 690], [1400, 600], [1140, 1000], [560, 540]]
+        close_px: 5
+        fill_holes: true
     init: {f: 3000, az: -30.0, el: 12.0, dist: 3500, target: [0, 300, 300]}
     obs:
       - {line: side_L_back_vert, uv: [843.5, 700]}
@@ -173,15 +230,20 @@ views:
       - {line: top_right_edge, uv: [1320, 714.5]}
       - {limb: f1_band, side: L, frac: 0.37, uv: [979.5, 600]}
       - {limb: f1_band, side: R, frac: 0.37, uv: [1077.5, 600]}
-      - {limb: f1_ring_bot, side: L, frac: 0.83, uv: [966.5, 640], sigma: 3.0}
+      - {limb: f1_ring_bot, side: L, frac: 0.83, uv: [966.5, 640], sigma: 8.0}  # the guard's leg runs along this limb
       - {limb: f1_ring_bot, side: R, frac: 0.83, uv: [1081.5, 640]}
       - {id: f1_front_b2, use: v, uv: [1030, 550.5]}
       - {id: f1_cap_bottom_front, use: v, uv: [1030, 499.5], sigma: 2.5}
-      - {id: f1_cap_top_back, use: v, uv: [1030, 455.5], sigma: 3.0}
+      # (the edge at v 455.5 above the cap is the arm's underside, fitted as tw_left_top)
       - {id: f1_front_b1, use: v, uv: [1030, 629.5]}
       - {id: f1_front_bot, use: v, uv: [1060, 692.5], sigma: 4.0}
-      - {line: tw_FL_vert, uv: [932.5, 520], sigma: 2.0}
-      - {line: tw_FL_vert, uv: [932.5, 600], sigma: 2.0}
-      - {id: tw_top_FL, uv: [935, 455.5], sigma: 4.0}
+      # hoist tower (scanline transitions): leftmost edge = back-left corner seen from the front left
+      - {line: tw_BL_vert, uv: [932.5, 520], sigma: 1.5}
+      - {line: tw_BL_vert, uv: [932.5, 600], sigma: 1.5}
+      - {line: tw_BL_vert, uv: [932.5, 630], sigma: 1.5}
+      - {line: tw_left_top, uv: [950, 455.5], sigma: 1.5}
+      - {line: cap_top_back, uv: [990, 433.5], sigma: 2.5}
+      - {line: tw_left_bottom, uv: [955, 667.5], sigma: 1.5}
+      - {line: base_left_bottom, uv: [955, 693.5], sigma: 2.0}
       - {id: foot_front_L, uv: [955, 924], sigma: 4.0}
       - {id: foot_front_R, uv: [1298, 906], sigma: 4.0}

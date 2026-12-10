@@ -46,10 +46,26 @@ FREE = {
     "f2_dx": 60.0, "f2_dy": 80.0, "f2_d_ring": 50.0, "f2_d_band": 50.0, "f2_z_bot": 60.0,
     "f2_h_ring_bot": 40.0, "f2_h_band": 60.0, "f2_h_ring_top": 40.0,
     "col_dx": 80.0, "col_dy": 100.0, "col_d": 40.0, "tw_dx": 80.0, "tw_dy": 100.0, "tw_w": 60.0, "tw_d": 60.0, "tw_h_above_deck": 120.0,
+    "tw_cap_t": 15.0, "tb_h": 20.0, "tb_ext": 60.0, "arm_dy0": 40.0, "sel_dh": 30.0,
     "gd_d": 60.0, "gd_z": 60.0, "kf_y": 60.0, "kf_z": 60.0, "kf_d": 30.0,
     "seam_z0": 40.0, "seam_z1": 40.0,
 }
 PUBLISHED = {"W": 600.0, "D": 600.0}
+# Prior centers: the first reading of the sources (scaled by eye from the renders), fixed here so that a
+# re-run starting from the fitted geom.P defaults does not count the fit twice.
+PRIOR_CENTER = {
+    "tw_cap_t": 33.0, "tb_h": 40.0, "tb_ext": 60.0, "arm_dy0": -55.0, "sel_dh": 0.0,
+    "h_foot": 21.0, "z_plinth_top": 67.5, "Hb": 272.0, "deck_drop_back": 0.0, "plinth_inset": 4.0,
+    "bar_h": 7.0, "foot_dx": 52.0, "foot_dy": 48.0, "bz_w_top": 290.0, "bz_w_bot": 279.0, "bz_z_top": 282.0,
+    "bz_z_bot": 124.0, "bz_prot": 24.0, "scr_w": 160.0, "scr_h": 88.0, "scr_z_top": 260.0, "scr_tilt": 15.0,
+    "scr_recess": 4.0, "xs": -95.0, "ys": 250.0, "mh_d": 128.0, "f_d_ring": 158.0, "f_d_band": 151.0,
+    "f_z_bot": 340.0, "f_h_ring_bot": 70.0, "f_h_band": 118.0, "f_h_ring_top": 70.0, "sic_cap_d": 108.0,
+    "sic_cap_h": 72.0, "sic_cap_dx": 8.0, "f2_dx": 172.0, "f2_dy": 30.0, "f2_d_ring": 160.0,
+    "f2_d_band": 154.0, "f2_z_bot": 352.0, "f2_h_ring_bot": 56.0, "f2_h_band": 100.0, "f2_h_ring_top": 60.0,
+    "col_dx": -10.0, "col_dy": 150.0, "col_d": 70.0, "tw_dx": -95.0, "tw_dy": 150.0, "tw_w": 110.0,
+    "tw_d": 120.0, "tw_h_above_deck": 420.0, "gd_d": 196.0, "gd_z": 382.0, "kf_y": 75.0, "kf_z": 238.0,
+    "kf_d": 55.0, "seam_z0": 210.0, "seam_z1": 159.0,
+}
 
 
 def get_param(p, name):
@@ -160,6 +176,11 @@ def cam_init_vec(view):
 # ---------------------------------------------------------------------------------- residuals
 def obs_residual(ob, cam, L, LN, LM, sigma_px):
     w = 1.0 / (ob.get("sigma", sigma_px))
+    if "id" in ob and ("u_min" in ob or "u_max" in ob):   # one-sided: the point is hidden behind something
+        u = cam.project(L[ob["id"]])[0]
+        if "u_min" in ob:
+            return [min(0.0, u - ob["u_min"]) * w]
+        return [max(0.0, u - ob["u_max"]) * w]
     if "id" in ob:
         uv = cam.project(L[ob["id"]])
         r = uv - np.array(ob["uv"], float)
@@ -193,7 +214,7 @@ def build_problem(cfg, view_names, free_names, p0):
     for v in views:
         x0 += list(cam_init_vec(v))
     x0 = np.array(x0, float)
-    prior0 = np.array([PUBLISHED.get(n, get_param(p0, n)) for n in free_names])
+    prior0 = np.array([PUBLISHED.get(n, PRIOR_CENTER.get(n, get_param(p0, n))) for n in free_names])
     sig = np.array([FREE[n] for n in free_names])
     sigma_px = cfg.get("sigma_px", 1.5)
 
@@ -207,9 +228,10 @@ def build_problem(cfg, view_names, free_names, p0):
 
     def fun(x):
         p, cams = unpack(x)
-        L, LN, LM = geom.landmarks(p), geom.lines(p), geom.limbs(p)
         res = list((x[: len(free_names)] - prior0) / sig)
         for v, cam in zip(views, cams):
+            pv = geom.for_config(p, view_config(v))
+            L, LN, LM = geom.landmarks(pv), geom.lines(pv), geom.limbs(pv)
             for ob in v["obs"]:
                 res += obs_residual(ob, cam, L, LN, LM, sigma_px)
         return np.array(res, float)
@@ -217,10 +239,15 @@ def build_problem(cfg, view_names, free_names, p0):
     return x0, fun, unpack, views
 
 
+def view_config(v) -> str:
+    return v.get("config") or v.get("silhouette", {}).get("config", "supreme")
+
+
 def per_view_errors(views, cams, p, sigma_px):
-    L, LN, LM = geom.landmarks(p), geom.lines(p), geom.limbs(p)
     out = {}
     for v, cam in zip(views, cams):
+        pv = geom.for_config(p, view_config(v))
+        L, LN, LM = geom.landmarks(pv), geom.lines(pv), geom.limbs(pv)
         errs = []
         for ob in v["obs"]:
             r = np.array(obs_residual(ob | {"sigma": 1.0}, cam, L, LN, LM, 1.0))
@@ -234,6 +261,9 @@ def per_view_errors(views, cams, p, sigma_px):
             "cx": round(cam.cx, 1), "cy": round(cam.cy, 1), "k1": round(cam.k1, 4),
             "azimuth_deg": round(az, 2), "elevation_deg": round(el, 2),
             "camera_center_mm": [round(float(c), 1) for c in cam.C],
+            "rvec": [round(float(c), 6) for c in rot_to_vec(cam.R)],
+            "C_exact": [round(float(c), 3) for c in cam.C], "f_exact": round(cam.f, 3),
+            "k1_exact": float(cam.k1), "cx_exact": float(cam.cx), "cy_exact": float(cam.cy),
             "worst": sorted(
                 [(round(e_, 2), ob.get("id") or ob.get("line") or ob.get("limb")) for e_, ob in zip(errs, v["obs"])],
                 reverse=True)[:4],
@@ -268,7 +298,7 @@ def main(argv=None):
     for i, nme in enumerate(free):
         prior_sd = FREE[nme]
         table[nme] = {"value": round(float(sol.x[i]), 2), "sd": round(float(sd[i]), 2),
-                      "start": round(float(get_param(p0, nme)), 2), "prior_sd": prior_sd,
+                      "prior_center": PUBLISHED.get(nme, PRIOR_CENTER.get(nme)), "prior_sd": prior_sd,
                       "constrained": bool(sd[i] < 0.5 * prior_sd)}
     errs = per_view_errors(views, cams, p, cfg.get("sigma_px", 1.5))
     result = {"views": names, "cost": float(sol.cost), "dof": dof, "residual_sd_norm": round(math.sqrt(s2), 3),
@@ -279,7 +309,7 @@ def main(argv=None):
         print(f"  {k}: rms {e['rms_px']} px  max {e['max_px']}  f {e['f_px']} px  az {e['azimuth_deg']}  el {e['elevation_deg']}  worst {e['worst']}")
     for k, t in table.items():
         flag = "" if t["constrained"] else "   (prior-dominated)"
-        print(f"  {k:16s} {t['value']:9.2f} +/- {t['sd']:6.2f}   start {t['start']}{flag}")
+        print(f"  {k:16s} {t['value']:9.2f} +/- {t['sd']:6.2f}   prior {t['prior_center']}{flag}")
     return result
 
 

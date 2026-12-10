@@ -25,77 +25,85 @@ class P:
     D: float = 600.0            # body depth
     H_pub: float = 650.0        # published height (furnace closed); a check, not a modeling input
     # ---- body (fitted)
-    h_foot: float = 27.0        # bench to the plinth's underside (leveling feet)
-    z_plinth_top: float = 76.0  # dark plinth band, top edge = bottom of the white front panels
-    Hb: float = 284.0           # top of the front face (top of the light bar) = deck front edge
-    deck_drop_back: float = -0.7 # the top cover's back edge sits this much lower than its front edge
+    h_foot: float = 27.1        # bench to the plinth's underside (leveling feet)
+    z_plinth_top: float = 75.8  # dark plinth band, top edge = bottom of the white front panels
+    Hb: float = 284.8           # top of the front face (top of the light bar) = deck front edge
+    deck_drop_back: float = -3.7 # the top cover's back edge sits this much lower than its front edge
     plinth_inset: float = 4.0   # the plinth is set back from the body faces
-    bar_h: float = 8.4          # LED light bar height (the teal strip along the top front edge)
-    seam_z: tuple = (231.9, 180.2)  # horizontal joints between the three front panels
+    bar_h: float = 8.5          # LED light bar height (the teal strip along the top front edge)
+    seam_z: tuple = (232.4, 180.5)  # horizontal joints between the three front panels
     corner_r: float = 6.0       # vertical edge radius of the body
     foot_d: float = 42.0        # leveling foot pad diameter
-    foot_dx: float = 37.2       # foot center inset from the body's side faces
-    foot_dy: float = 49.3       # foot center inset from the front and back faces
+    foot_dx: float = 37.1       # foot center inset from the body's side faces
+    foot_dy: float = 50.3       # foot center inset from the front and back faces
     # ---- display bezel (dark, trapezoidal, stands proud of the front panels)
-    bz_w_top: float = 290.8
-    bz_w_bot: float = 290.9
-    bz_z_top: float = 294.5     # it rises above the deck front edge (the light bar steps up around it)
-    bz_z_bot: float = 135.3
-    bz_prot: float = 5.3       # how far its face stands in front of the panels (y = -bz_prot)
+    bz_w_top: float = 292.0
+    bz_w_bot: float = 292.4
+    bz_z_top: float = 295.0     # it rises above the deck front edge (the light bar steps up around it)
+    bz_z_bot: float = 135.4
+    bz_prot: float = 4.3       # how far its face stands in front of the panels (y = -bz_prot)
     bz_r: float = 14.0          # its lower corner radius
-    scr_w: float = 158.8        # visible screen window (a 7 in. 16:9 panel is 155 x 87 active)
-    scr_h: float = 87.1
-    scr_z_top: float = 267.0
+    scr_w: float = 159.9        # visible screen window (a 7 in. 16:9 panel is 155 x 87 active)
+    scr_h: float = 88.6
+    scr_z_top: float = 268.6
     scr_x: float = 0.0
-    scr_tilt: float = 16.2      # the screen leans back in the bezel's recess (top edge deeper), degrees
-    scr_recess: float = 6.2     # depth of the screen's bottom edge behind the bezel face
+    scr_tilt: float = 15.7      # the screen leans back in the bezel's recess (top edge deeper), degrees
+    scr_recess: float = 6.5     # depth of the screen's bottom edge behind the bezel face
     # ---- stainless deck plate (inset in the white top cover, around the measuring position)
     dp_x0: float = -215.0
     dp_x1: float = 90.0
     dp_y0: float = 40.0
     dp_y1: float = 420.0
     # ---- measuring position: the sample axis (vertical)
-    xs: float = -96.0
-    ys: float = 248.5
+    xs: float = -96.5
+    ys: float = 253.8
     # measuring head (dark round housing on the deck, under the active furnace) and furnace flange
-    mh_d: float = 142.8
+    mh_d: float = 143.7
     mh_h: float = 34.0
     # ---- active furnace F1 (SiC in the brochure render; the parameters are the furnace body's)
-    f_d_ring: float = 158.5     # white end rings
-    f_d_band: float = 147.3     # dark middle band
-    f_z_bot: float = 330.3      # underside of the furnace (closed)
-    f_h_ring_bot: float = 80.1
-    f_h_band: float = 118.3
-    f_h_ring_top: float = 71.0
-    sic_cap_d: float = 110.8    # SiC furnace: finned top (cooling)
-    sic_cap_h: float = 74.3
+    f_d_ring: float = 158.2     # white end rings
+    f_d_band: float = 148.1     # dark middle band
+    f_z_bot: float = 336.6      # underside of the furnace (closed)
+    f_h_ring_bot: float = 75.2
+    f_h_band: float = 118.9
+    f_h_ring_top: float = 71.6
+    sic_cap_d: float = 111.6    # SiC furnace: finned top (cooling)
+    sic_cap_h: float = 79.3
     sic_cap_dx: float = 9.5     # the finned cap sits right of the furnace axis in S1's render
     # ---- parked furnace F2 (steel furnace with a top valve, in the render)
-    f2_dx: float = 177.0        # its axis relative to the sample axis, in x and y
-    f2_dy: float = 130.7
+    f2_dx: float = 178.5        # its axis relative to the sample axis, in x and y
+    f2_dy: float = 136.1
     f2_d_ring: float = 160.0
     f2_d_band: float = 154.0
-    f2_z_bot: float = 337.1
-    f2_h_ring_bot: float = 61.0
-    f2_h_band: float = 104.8
-    f2_h_ring_top: float = 63.2
-    # ---- furnace hoist: column (the swivel axis) and tower housing behind the active furnace
-    col_dx: float = -137.2       # column axis relative to the sample axis
+    f2_z_bot: float = 338.6
+    f2_h_ring_bot: float = 61.4
+    f2_h_band: float = 105.5
+    f2_h_ring_top: float = 64.5
+    # ---- H2Secure option: gray gas-line column at the left rear (S1 p.9), not part of the hoist
+    col_dx: float = -135.2       # column axis relative to the sample axis
     col_dy: float = 150.0
-    col_d: float = 60.5
-    tw_dx: float = -73.7        # tower housing center relative to the sample axis
-    tw_dy: float = 150.0
-    tw_w: float = 110.0         # tower housing
-    tw_d: float = 120.0
-    tw_h_above_deck: float = 377.6
+    col_d: float = 61.1
+    # ---- furnace hoist (vyrlophdTXE 7:45-7:54): a white carrier tower behind and left of the active furnace
+    # lifts the furnace(s) on a dark column and swivels about it; dark cap on top; on the Select a dark arm
+    # runs forward from the cap over the furnace's finned cap (S1 p.9, S6 1:50.5). Dark base block on the deck.
+    tw_dx: float = -13.9        # tower center relative to the sample axis
+    tw_dy: float = 259.0
+    tw_w: float = 88.0          # tower width (x; upper bound: hidden behind the cap in S1 p.1) and depth (y)
+    tw_d: float = 162.1
+    tw_h_above_deck: float = 398.9   # top of the dark cap / arm
+    tw_cap_t: float = 30.1      # dark cap and arm thickness
+    tb_h: float = 44.4          # dark base block height (white tower starts on it)
+    tb_ext: float = 25.0        # base block runs this far right of the tower (hidden under the furnace in S1 p.1)
+    arm_dy0: float = -55.0      # Select: arm front end, relative to the sample axis
+    sel_dh: float = 16.8         # Select's SiC furnace (S1 p.9, S6): lower ring reaches this much lower
     hoist_travel: float = 250.0 # furnace lift (TMA 402 platform: 650 -> 900 mm with the furnace open)
     # ---- teal wire guard around the active furnace's lower ring
-    gd_d: float = 173.4
+    gd_d: float = 174.5
     gd_z: float = 382.0
     gd_wire: float = 6.0
     # ---- vacuum port on the left side panel (KF flange with clamp)
-    kf_y: float = 313.9
-    kf_z: float = 256.6
+    kf_y: float = 350.0
+    kf_z: float = 261.1
     kf_d: float = 55.0          # clamp ring outer diameter (KF25: flange 40 mm, clamp about 55 mm)
 
     def d(self) -> dict:
@@ -169,12 +177,20 @@ def landmarks(p: P) -> dict:
     L["f2_front_b2"] = (x2, y2 - p.f2_d_band / 2, w2)
     L["f2_top_back"] = (x2, y2 + p.f2_d_ring / 2, w3)
     L["kf_center"] = (-W2, p.kf_y, p.kf_z)
-    tx, ty = p.xs + p.tw_dx, p.ys + p.tw_dy
-    zt = p.Hb + p.tw_h_above_deck
-    L["tw_top_FL"] = (tx - p.tw_w / 2, ty - p.tw_d / 2, zt)
-    L["tw_top_FR"] = (tx + p.tw_w / 2, ty - p.tw_d / 2, zt)
-    L["tw_top_BL"] = (tx - p.tw_w / 2, ty + p.tw_d / 2, zt)
+    x0, x1, y0, y1, z_b, z_wt, z_top = tower_box(p)
+    L["tw_top_FL"] = (x0, y0, z_top)
+    L["tw_top_FR"] = (x1, y0, z_top)
+    L["tw_top_BL"] = (x0, y1, z_top)
+    L["tw_top_BR"] = (x1, y1, z_top)
     return {k: np.array(v, float) for k, v in L.items()}
+
+
+def tower_box(p: P):
+    """(x0, x1, y0, y1, base top z, white tower top z, cap top z) of the hoist tower."""
+    x0 = p.xs + p.tw_dx - p.tw_w / 2
+    y0 = p.ys + p.tw_dy - p.tw_d / 2
+    z_top = p.Hb + p.tw_h_above_deck
+    return x0, x0 + p.tw_w, y0, y0 + p.tw_d, p.Hb + p.tb_h, z_top - p.tw_cap_t, z_top
 
 
 def lines(p: P) -> dict:
@@ -202,13 +218,26 @@ def lines(p: P) -> dict:
         "scr_right": (screen_corners(p)[1], screen_corners(p)[3]),
         "scr_top": (screen_corners(p)[0], screen_corners(p)[1]),
         "scr_bottom": (screen_corners(p)[2], screen_corners(p)[3]),
-        "tw_FL_vert": ((p.xs + p.tw_dx - p.tw_w / 2, p.ys + p.tw_dy - p.tw_d / 2, p.Hb),
-                       (p.xs + p.tw_dx - p.tw_w / 2, p.ys + p.tw_dy - p.tw_d / 2, p.Hb + p.tw_h_above_deck)),
-        "tw_BL_vert": ((p.xs + p.tw_dx - p.tw_w / 2, p.ys + p.tw_dy + p.tw_d / 2, p.Hb),
-                       (p.xs + p.tw_dx - p.tw_w / 2, p.ys + p.tw_dy + p.tw_d / 2, p.Hb + p.tw_h_above_deck)),
-        "tw_top_front": ((p.xs + p.tw_dx - p.tw_w / 2, p.ys + p.tw_dy - p.tw_d / 2, p.Hb + p.tw_h_above_deck),
-                         (p.xs + p.tw_dx + p.tw_w / 2, p.ys + p.tw_dy - p.tw_d / 2, p.Hb + p.tw_h_above_deck)),
     }
+    x0, x1, y0, y1, z_b, z_wt, z_top = tower_box(p)
+    xb1 = x1 + p.tb_ext
+    ya0 = p.ys + p.arm_dy0
+    Ls.update({
+        "tw_BL_vert": ((x0, y1, z_b), (x0, y1, z_wt)),        # leftmost silhouette from the front left
+        "tw_FL_vert": ((x0, y0, z_b), (x0, y0, z_wt)),
+        "tw_left_bottom": ((x0, y0, z_b), (x0, y1, z_b)),     # = base block top edge on the (flush) left face
+        "tw_left_top": ((x0, y0, z_wt), (x0, y1, z_wt)),      # cap / arm underside on the left face
+        "cap_top_back": ((x0, y1, z_top), (x1, y1, z_top)),
+        "cap_top_left": ((x0, y0, z_top), (x0, y1, z_top)),
+        "arm_top_left": ((x0, ya0, z_top), (x0, y1, z_top)),  # Select: the arm continues forward
+        "arm_FR_vert": ((x1, ya0, z_wt), (x1, ya0, z_top)),
+        "tw_top_front": ((x0, y0, z_top), (x1, y0, z_top)),
+        "base_left_bottom": ((x0, y0, p.Hb), (x0, y1, p.Hb)),
+        "base_BL_vert": ((x0, y1, p.Hb), (x0, y1, z_b)),
+        "base_FL_vert": ((x0, y0, p.Hb), (x0, y0, z_b)),
+        "base_front_bottom": ((x0, y0, p.Hb), (xb1, y0, p.Hb)),
+        "base_front_top": ((x0, y0, z_b), (xb1, y0, z_b)),
+    })
     return {k: (np.array(a, float), np.array(b, float)) for k, (a, b) in Ls.items()}
 
 
@@ -244,3 +273,11 @@ def limb_point(cyl, side: str, frac: float, cam_center: np.ndarray) -> np.ndarra
     # the two tangent points; pick the one that projects left or right
     pts = [np.array([xc + r * math.cos(base + s * a), yc + r * math.sin(base + s * a), z]) for s in (1, -1)]
     return pts, side
+
+
+def for_config(p: P, config: str) -> P:
+    """Dimensions as seen in a view of the given configuration ('supreme' or 'select')."""
+    from dataclasses import replace
+    if config == "select":
+        return replace(p, f_z_bot=p.f_z_bot - p.sel_dh, f_h_ring_bot=p.f_h_ring_bot + p.sel_dh)
+    return p
