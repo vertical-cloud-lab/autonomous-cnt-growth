@@ -4,6 +4,57 @@ Newest at the top. One entry per session or agent run. This log records work and
 approvals are quoted in [`decisions.csv`](../../decisions/decisions.csv) once a person gives them. It is kept inside
 `design/robotics/` while other tasks run in parallel, to merge into the shared log later.
 
+## 2026-12-10: Claude, agent run, fidelity task 6 of 11 ([Actions run 48443841817](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443841817))
+
+- **Asked for:** Sterling, PR 38: make every robotics BOM line faithful (UR12e-1300 and MiR250 from the
+  makers' CAD, the MC250's own top module, Hand-E and its UR coupling, MiR Charge 48V, tool changer and
+  screwdriver options, and the hotel, carriers, pod, camera bracket and fiducials as drawn parts that mate
+  with the real fingers and flanges), model the ISO 9409 flange and the top-module mounting, and re-run the
+  reach, tip-over and sample-path checks on the real geometry.
+- **Changed:**
+  - `cdb0ed3`: library parts for the UR12e-1300 (UR's ROS 2 meshes; flange and base from UR's drawings),
+    MiR250 (DFKI mesh and URDF wheel geometry) and D405 (Intel mesh).
+  - `ce79992`: Robotiq Hand-E (HND-GRP) and GRP-ES-CPL-077 from the manual's drawings, checked against
+    Robotiq's STEP (cached, not committed: Robotiq's site terms forbid redistribution); fingers on the
+    Hand-E racks; camera bracket on its M4 accessory holes.
+  - `81ab25e`: transport pod on the ER-FLEX deck's M6 grid; hotel finger reliefs widened for the real fingers.
+  - `ccbbc0d`: ER-FLEX 250 and MiR Charge 48V part files, the MiR250's 4 x M8 top interface, BOM part
+    numbers (McMaster, DigiKey), `cad/fidelity.py`, and the model fixes below. `3c7ddf3`: `cad/turntable.py`.
+  - `6efb383`, `c2a68bb`: fingers on the rack's two outer screws (the fastener-access check found the web over
+    the middle hole), UR base holes on the ER-FLEX tower top, render fixes. `61aee83`: library renders (the
+    Robotiq ones as reconstructions only, since Robotiq's terms forbid publishing its materials) and
+    `out/fidelity.md`. The commit with this entry: rev B outputs in `out/` and README rev B.
+  - Clip on YouTube, unlisted: <https://www.youtube.com/watch?v=UAZUd5hCEa8> (end effector rebuilt from
+    drawings beside the makers' CAD, including Robotiq's STEP; uploaded before the renders were switched to
+    reconstruction only, so Sterling may want to remove it).
+- **Found:**
+  - Fidelity: every bounding-box axis within 0.4 % of the maker's geometry (UR flange 0.36 %, D405 0.21 %,
+    MiR250 0.06 %, Hand-E 0.05 %, coupling 0.01 %). The coupling reconstruction is solid where Robotiq's
+    part is pocketed (53.1 against 41.4 cm³).
+  - The real Hand-E closes along the coupling's dowel axis (UR tool0 x), so the model's tool frame is
+    tool0 turned −90° about z; TCP 153.2 mm from the flange (11.0 seat + 100.7 to the racks + 45 fingers, less
+    3.5 from the fingertips up to the carrier's mid-plane).
+  - With the real geometry the first full run failed interference, keep-out and pockets: an IK branch
+    through the bench (fixed with elbow-up joint limits), a VL-marker standing in the west lane (the
+    optical station now docks facing the bench), a 6 mm wrist bow toward the growth face during a
+    joint-space approach (straight-line moves between vias), and pod pockets too close under the arm
+    (pod moved 108 mm back, lid hinged on its long side). Details in README 4.4.
+  - Rev B checks all pass: reach (wrist at most 696 mm from the shoulder, limit 1125, with the dock off by
+    ±9 mm and ±1.5°), interference (1,346 frames at 1.5 mm), keep-out (23 mm from the growth face), pockets
+    (30 of 30; fingers 2.3 mm or more from plates and carriers), tip-over (24 mm margin on the path;
+    still −74 mm with 12.5 kg straight out sideways at 0.3 g), clearance (the camera correction is still
+    required), route. Planted faults at rev B: `--plant-fault keepout` fails keep-out (−117 mm) and interference;
+    `--plant-fault pocket` fails clearance (0.1 mm margin); the reach fault was not re-run.
+- **Decided (working):** the reconstructions, not the makers' files, go into the model, so a fresh clone
+  runs offline; makers' files only feed the fidelity check and renders. Elbow-up IK limits.
+- **Unsure / blocked:** the UR12e's female tool connector is in no public UR mesh (UR's meshes are the
+  UR10e's older male connector); the ER-FLEX module's mass split and deck grid pitch are estimates; MiR's
+  dimensioned charger drawing and Enabled Robotics' CAD are behind sign-ins (not used); the tool changer
+  (R13) and screwdriver (R14) options are not modeled; the pod lid's opening motion is not simulated.
+- **Next:** the integration pass applies the BOM rollup and requirement/decision changes listed in the
+  PR 38 report; MiR's tip-over chart for the MC250 would replace the module mass estimate.
+- **Time:** agent about 3.3 h of wall-clock (00:55 to about 04:15 UTC); person 0 h.
+
 ## 2026-12-09: Claude, agent run ([Actions run 48254358578](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48254358578))
 
 - **Asked for:** task 7 of the issue 9 kickoff, handed off in issue 23 (the super-Claude workflow,
