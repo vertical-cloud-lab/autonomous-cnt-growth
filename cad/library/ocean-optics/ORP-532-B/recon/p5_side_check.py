@@ -147,7 +147,10 @@ def main(pdf):
                     "collection plug, so this unit's connector body may be shorter. One pixel is 1.25 mm, the body's rear "
                     "edge is itself uncertain by a pixel (its rear face may show as a sliver), and the unit and its "
                     "connector set are not known: a consistency check, which agrees on the knurl, the nut's step and the "
-                    "short plain ring. Not used to change the model."),
+                    "short plain ring. The outline's radius drops at the two steps "
+                    f"({read['step_radii_drop'][0]:.2f} and {read['step_radii_drop'][1]:.2f}; model {model['step_radii_drop'][0]:.2f} "
+                    f"and {model['step_radii_drop'][1]:.2f}) are one or two pixels each, too coarse to check the diameters. "
+                    "Not used to change the model."),
     }
     (HERE / "p5_side_check.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({k: out[k] for k in ("edges_px", "mm_per_px", "model_mm", "read_mm")}, indent=1))
