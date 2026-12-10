@@ -19,7 +19,7 @@ from libcad import box  # noqa: E402
 
 W, H = 304.8, 402.6          # body 12.00 x 15.85 in. (vendor STEP; drawing 12.00 x 16.00 nominal)
 Z_BACK, Z_FRONT = -101.6, 107.9   # body back face and the door seat (vendor STEP)
-T = 1.9                      # 14 gauge walls (agent estimate)
+T = 1.9                      # 14 gauge walls (vendor STEP sliced: side and back walls 1.91)
 DOOR = (-144.1, 130.2, -178.6, 178.6, 107.9, 122.2)   # door tray (vendor STEP; drawing 10.80 x 14.06 in.)
 FOOT_HOLE = 11.2             # 0.44 in. (drawing)
 FOOT_PITCH = (241.3, 436.6)  # 9.50 x 17.19 in. (drawing)
@@ -30,7 +30,8 @@ STUD_Z = (-99.7, -87.0)      # stud from the back wall to the subpanel seat (ven
 def drawing() -> cq.Workplane:
     body = box(-W / 2, W / 2, -H / 2, H / 2, Z_BACK, Z_FRONT).cut(
         box(-W / 2 + T, W / 2 - T, -H / 2 + T, H / 2 - T, Z_BACK + T, Z_FRONT + 1))
-    door = box(*DOOR)
+    x0, x1, y0, y1, z0, z1 = DOOR
+    door = box(*DOOR).cut(box(x0 + T, x1 - T, y0 + T, y1 - T, z0 - 1, z1 - T))   # pressed pan: 1.9 mm face and rim
     parts = [body.val(), door.val()]
     for sx in (-1, 1):
         for sy in (-1, 1):
