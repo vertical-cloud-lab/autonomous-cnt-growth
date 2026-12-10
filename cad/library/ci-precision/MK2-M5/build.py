@@ -10,7 +10,7 @@ plate's long side and the balance beam (the sample hang-down at +X, the counterw
 connectors on the -X face, +Y toward the plate's back (the NW10 port side).
 
     build("auto") -> (workplane, "drawing")     the covered head, as installed
-    drawing_open()                              the cover lifted 70 mm, movement and beam visible
+    drawing_open()                              the cover and its base ring lifted 70 mm, movement and beam visible
     parts(state)                                {name: (workplane, color)} for colored renders
 """
 from __future__ import annotations
@@ -41,13 +41,15 @@ HOLES = [(-74.95, -51.22), (-74.95, 30.56), (74.95, -51.22), (74.95, 30.56)]  # 
 HOLE_D = 7.3                             # (+-0.4) through, for M6
 BLOCK_L, BLOCK_W, BLOCK_H = 15.9, 12.1, 9.0   # clamp blocks: radial length, width, height (+-0.8, +-0.6, +-0.3)
 BLOCK_R_IN = 62.6                        # inner end from the cover axis (+-1.0)
+TOE_R_IN = 59.0                          # toe over the ring's flange (guessed: the flange's top is 4 mm wide)
 BLOCK_AZ = (-132.2, -47.8, 41.0, 139.0)  # about the cover axis: front pair and back-left measured, back-right mirrored
 CONN_YZ = [(37.94, 11.74), (4.64, 11.25)]  # connector axes on the -X face (Y +-1.5, Z +-1.5)
 CONN_FACE_D = 17.0                       # connector face diameter (+-0.8)
-# NW10 port: the back-projection from the flange's 30 mm OD (18.5, 0.9, -47.7) and the arc fit (30.2, 28.6, -62.1)
-# lie on the same camera ray 33 mm apart; the model takes their mean, which also clears the +X fitting.
-NW_XY = (24.32, 14.76)                   # (+-17 along the P1 ray (0.35, 0.83, -0.43), +-1.5 across it)
-Z_NW_TOP, NW_RIM = -54.91, 3.28          # flange top (+-7 along the ray) and rim thickness (+-1)
+# NW10 port: its depth along the P1 camera ray is loose (back-projection from the 30 mm OD at t = 0, arc fit at t = 1,
+# 33.3 mm apart). The silhouette fit against SAM 2.1's mask, constrained to clear the +X fitting that hides the
+# flange's right side, gives t = 0.28 (recon/results/nw10_silhouette.json).
+NW_XY = (21.74, 8.67)                    # (+-17 along the P1 ray (0.35, 0.83, -0.43), +-1.5 across it)
+Z_NW_TOP, NW_RIM = -51.75, 3.28          # flange top (+-7 along the ray) and rim thickness (+-1, back-projection)
 NW_TUBE_D = 13.3                         # (+-1; from the tube-to-flange width ratio 0.444)
 # S35 male fittings (P1 limb and arc fit at the final scale, scale.json "fittings")
 Z_JUNCTION, R_BALL = -38.15, 15.99       # cone-to-body junction height and body radius (+-0.4, +-0.4)
@@ -60,7 +62,13 @@ COVER_WALL = 4.15        # guessed so the cover's rim rests on the spigot (bore 
 RING_RI = 50.0           # guessed: the ring's bore
 GASKET_CS = 1.6          # black line at the ring's foot: modeled as a 1.6 mm cord, 0.5 mm proud (estimated)
 DISC_D, DISC_T = 32.0, 4.5     # fitting flange disc: 2011 close-up at the 80 mm scale (+-1.5)
-DISC_GAP = 2.5                 # green flange O-ring squeezed between the plate and the disc (estimated)
+DISC_GAP = 3.5                 # green flange O-ring between the plate and the disc (P3 close-up, +-1)
+# clamp dogs (P3 close-up, 2011 shoot, scaled by the 32 mm disc; +-1.5): a stepped claw under the disc's rim, a
+# threaded stud from the plate through it and a round barrel nut below
+DOG_R_IN, DOG_R_OUT, DOG_W, DOG_H = 12.5, 29.5, 10.0, 11.2
+DOG_STUD_R, DOG_STUD_D = 20.4, 5.0
+DOG_NUT_D, DOG_NUT_H = 9.5, 6.0
+DOG_AZ = 40.0                  # first dog of the +X fitting, deg from +X (+-15; P1 silhouette, recon/fit_dog_azimuth.py)
 NECK_D, Z_NECK_BOT = 15.3, Z_JUNCTION + 10.8   # neck and cone (2011 close-up proportions, +-1.5)
 Z_BALL_BOT = Z_ORING_BOT - 2.7     # rounded end below the O-ring (estimated)
 CONN_STANDOFF = 12.0     # connector front face from the -X face (estimated +-4)
@@ -96,7 +104,8 @@ def plate() -> cq.Workplane:
 
 
 def ring() -> cq.Workplane:
-    """Base ring: a flange on the plate and a narrower spigot that carries the cover (P1 circles)."""
+    """Cover's base ring: a flange on the plate and a narrower band up to the cover's lower edge (P1 circles).
+    It comes off with the cover (the cover-off photo P7 shows a bare plate); the block toes clamp the flange."""
     flange = L.ring(R_RING, RING_RI, T, T + H_RING).edges(">Z").chamfer(0.4)
     spigot = L.ring(R_SPIGOT, RING_RI, T + H_RING, Z_COVER_BOT)
     r = flange.union(spigot)
@@ -114,12 +123,13 @@ def cover() -> cq.Workplane:
 
 
 def clamp_blocks() -> tuple[cq.Workplane, cq.Workplane]:
-    """Four blocks on the plate's diagonals about the cover axis, each with a slotted screw and washer (P1).
-    How they hold the ring is not seen; the measured inner end stands 2.4 mm off the ring's flange."""
+    """Four blocks on the plate's diagonals about the cover axis, each with a screw and washer (P1, P7). The body's
+    inner end stands 2.4 mm off the ring's flange (P1); a toe at the top reaches over the flange (stepped in P7)."""
     blocks, screws = None, None
     r_in = BLOCK_R_IN
     for az in BLOCK_AZ:
-        b = L.box(r_in, r_in + BLOCK_L, -BLOCK_W / 2, BLOCK_W / 2, T, T + BLOCK_H).edges("|Z").fillet(0.4)
+        b = L.box(r_in, r_in + BLOCK_L, -BLOCK_W / 2, BLOCK_W / 2, T, T + BLOCK_H)
+        b = b.union(L.box(TOE_R_IN, r_in + 0.5, -BLOCK_W / 2, BLOCK_W / 2, T + H_RING, T + BLOCK_H)).edges("|Z").fillet(0.4)
         b = b.cut(L.box(r_in + 9.0, r_in + 13.5, -1.6, 1.6, T + BLOCK_H - 2.0, T + BLOCK_H + 1))  # slot (P1)
         s = L.cyl(4.5, T + BLOCK_H, T + BLOCK_H + 0.8, r_in + 5.5, 0.0)          # washer
         s = s.union(L.cyl(3.5, T + BLOCK_H + 0.8, T + BLOCK_H + 3.4, r_in + 5.5, 0.0).faces(">Z").edges().fillet(0.8))
@@ -164,13 +174,16 @@ def s35_fitting(x: float) -> dict[str, cq.Workplane]:
     o_green = _torus(DISC_D / 2 - 1.25 - 0.25, DISC_GAP / 2, -DISC_GAP / 2, x, YB)
     dogs = None
     for sgn in (-1, 1):
-        z_lip = -DISC_GAP - DISC_T                      # the disc's lower face: the dog's lip pushes it up
-        claw = L.box(13.5, 23.5, -4.5, 4.5, z_lip - 2.5, 0.0)
-        claw = claw.cut(L.box(13.0, 16.5, -5, 5, z_lip, 0.1))                 # room for the disc and the O-ring
-        bolt = cq.Workplane("XY").polygon(6, 8.1).extrude(-3.0).translate((19.5, 0, z_lip - 2.5))
-        dog = claw.union(bolt)
-        if sgn < 0:
-            dog = dog.rotate((0, 0, 0), (0, 0, 1), 180)
+        z_lip = -DISC_GAP - DISC_T                      # the disc's lower face: the claw's lip pushes it up
+        z_bot = -DISC_GAP - DOG_H
+        claw = L.box(DOG_R_IN, DOG_R_OUT, -DOG_W / 2, DOG_W / 2, z_bot, -DISC_GAP)
+        claw = claw.cut(L.box(DOG_R_IN - 0.5, DISC_D / 2 + 0.5, -DOG_W, DOG_W, z_lip, 0.1))  # step over the disc's rim
+        claw = claw.edges("|Y").fillet(0.8)
+        stud = L.cyl(DOG_STUD_D / 2, z_bot - DOG_NUT_H, 0.0, DOG_STUD_R, 0.0)        # threaded stud into the plate
+        nut = L.cyl(DOG_NUT_D / 2, z_bot - DOG_NUT_H, z_bot, DOG_STUD_R, 0.0).edges("<Z").chamfer(0.6)  # barrel nut
+        dog = claw.union(stud).union(nut)
+        az = (DOG_AZ if x > XB else 180.0 - DOG_AZ) + (180.0 if sgn < 0 else 0.0)   # mirrored about the beam center
+        dog = dog.rotate((0, 0, 0), (0, 0, 1), az)
         dog = dog.translate((x, YB, 0))
         dogs = dog if dogs is None else dogs.union(dog)
     hook = L.cyl(0.4, Z_BALL_BOT - 9.0, Z_BALL_BOT, x, YB).union(_torus(1.8, 0.4, Z_BALL_BOT - 10.6, x + 1.8, YB)
@@ -225,6 +238,8 @@ def parts(state: str = "covered") -> dict[str, tuple[cq.Workplane, str]]:
     cov = cover()
     if state == "open":
         cov = cov.translate((0, 0, 70.0))
+        out["ring"] = out["ring"].translate((0, 0, 70.0))
+        out["gasket"] = out["gasket"].translate((0, 0, 70.0))
         for k, v in movement().items():
             out[k] = v if k not in out else out[k].union(v)
     out["cover"] = cov
@@ -270,7 +285,8 @@ DATUMS = {
                                "note": f"through hole {HOLE_D} mm (M6); " + ("measured" if x < 0 else "mirrored, not seen")}
        for i, (x, y) in enumerate(HOLES)},
     "cover_top": {"origin": (XC, YC, Z_COVER_TOP), "normal": (0.0, 0.0, 1.0),
-                  "note": "lifts straight up off the ring's spigot; allow 70 mm above it (the cover is 69.8 mm tall)"},
+                  "note": "the cover with its base ring lifts straight up once the four block screws are loosened; "
+                          "allow 70 mm (the cover-off photo P7 shows a bare plate)"},
     "connector_a": {"origin": (-W / 2 - CONN_STANDOFF, CONN_YZ[0][0], CONN_YZ[0][1]), "normal": (-1.0, 0.0, 0.0),
                     "note": "circular DIN-style socket, about 17 mm face; balance or temperature-control cable"},
     "connector_b": {"origin": (-W / 2 - CONN_STANDOFF, CONN_YZ[1][0], CONN_YZ[1][1]), "normal": (-1.0, 0.0, 0.0),
