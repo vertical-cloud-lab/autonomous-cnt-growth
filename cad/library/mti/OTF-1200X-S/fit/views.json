@@ -1,0 +1,433 @@
+{
+ "method": "SAM 2.1 hiera-base+ whole-furnace mask (box prompt, sam_prompts.json); CAD silhouette rasterized from the tessellated model (internal parts skipped) with OpenCV's projection; pose (and f for MTI's photos, the lid angle for 'open') by Nelder-Mead on 1 - IoU from a landmark PnP (front, wsu) or a look-at grid (close, open); IoU reported at full or half resolution; landmark errors under the silhouette camera and after a landmark-only pose refit (same f). Intrinsics: principal point at the image center, square pixels; wsu f and k1 from the SfM self-calibration (154 frames, 1.21 px).",
+ "sam_prompts": {
+  "front": {
+   "all": {
+    "box": [
+     1780,
+     740,
+     3960,
+     3180
+    ],
+    "neg": [
+     [
+      3930,
+      1515
+     ],
+     [
+      1760,
+      1515
+     ]
+    ]
+   }
+  },
+  "close": {
+   "all": {
+    "box": [
+     785,
+     150,
+     1790,
+     1365
+    ]
+   }
+  },
+  "open": {
+   "all": {
+    "box": [
+     700,
+     95,
+     1610,
+     1375
+    ]
+   }
+  },
+  "wsu": {
+   "all": {
+    "box": [
+     285,
+     320,
+     870,
+     935
+    ]
+   }
+  }
+ },
+ "views": {
+  "front": {
+   "source": "https://cdn.shopify.com/s/files/1/0638/4664/6008/files/OTF1200XS25_5135aca2-2dc2-4628-8dbf-d09ee8130483.png?v=1782776188",
+   "note": "MTI product page (otf-1200x-s), 1 in. 110 V photo, 5712 x 3808, sha256 124dfd76..., composited flanges excluded",
+   "W": 5712,
+   "H": 3808,
+   "before_update": {
+    "model": "ch_H 216.4, ch_split 99.2, base_W 340, standoff 21.5",
+    "f": 4931.647081216771,
+    "k1": 0.0,
+    "cx": 2856.0,
+    "cy": 1904.0,
+    "rvec": [
+     2.0084083818849554,
+     0.0075421082284004935,
+     0.0014634891884591464
+    ],
+    "tvec": [
+     -12.988267038082576,
+     -77.41755422457084,
+     1013.6146338035035
+    ],
+    "open_deg": 0.0,
+    "iou": 0.9718882485426603,
+    "iou_scale": 0.5,
+    "camera_distance_mm": 1016.6497915424845,
+    "landmark_err_px": {
+     "L_tr_o": 13.68,
+     "L_tr_i": 18.77,
+     "L_tf_o": 7.22,
+     "L_tf_i": 12.86,
+     "L_bb_o": 3.17,
+     "L_bb_i": 20.77,
+     "L_sp_o": 13.51,
+     "L_sp_i": 13.13,
+     "L_bo_o": 37.0,
+     "L_bo_i": 43.63,
+     "R_tr_o": 11.51,
+     "R_tr_i": 13.72,
+     "R_tf_o": 3.24,
+     "R_tf_i": 6.53,
+     "R_bb_o": 5.67,
+     "R_bb_i": 12.79,
+     "R_sp_o": 31.79,
+     "R_sp_i": 18.17,
+     "R_bo_o": 65.81,
+     "R_bo_i": 35.83,
+     "B_ft_L": 16.28,
+     "B_ft_R": 38.63,
+     "B_fb_L": 30.61,
+     "B_fb_R": 21.99
+    },
+    "landmark_rms_px": 25.437425675424123,
+    "landmark_refit_rms_px": 20.071955651828077,
+    "landmark_refit_err_px": {
+     "L_tr_o": 20.1,
+     "L_tr_i": 23.13,
+     "L_tf_o": 4.42,
+     "L_tf_i": 10.66,
+     "L_bb_o": 7.86,
+     "L_bb_i": 22.11,
+     "L_sp_o": 3.94,
+     "L_sp_i": 6.29,
+     "L_bo_o": 21.4,
+     "L_bo_i": 33.39,
+     "R_tr_o": 17.27,
+     "R_tr_i": 20.17,
+     "R_tf_o": 14.57,
+     "R_tf_i": 11.31,
+     "R_bb_o": 17.05,
+     "R_bb_i": 10.38,
+     "R_sp_o": 14.21,
+     "R_sp_i": 2.03,
+     "R_bo_o": 44.92,
+     "R_bo_i": 17.33,
+     "B_ft_L": 20.98,
+     "B_ft_R": 28.47,
+     "B_fb_L": 23.59,
+     "B_fb_R": 25.36
+    },
+    "landmark_refit_f": 5073.075976850086,
+    "iou_landmark_camera": 0.9630129217880334,
+    "outline_dist_px": {
+     "mean": 15.322958946228027,
+     "p90": 41.29023361206055
+    }
+   },
+   "final": {
+    "model": "ch_H 223.0, ch_split 105.5, base_W 350, standoff 14.9",
+    "f": 4940.448417052288,
+    "k1": 0.0,
+    "cx": 2856.0,
+    "cy": 1904.0,
+    "rvec": [
+     2.0170017250490675,
+     0.004950253776516063,
+     -0.0014534358490311996
+    ],
+    "tvec": [
+     -13.173298746094527,
+     -76.64433167401161,
+     1018.1965229850268
+    ],
+    "open_deg": 0.0,
+    "iou": 0.9718889505728194,
+    "iou_scale": 0.5,
+    "camera_distance_mm": 1021.1621070116182,
+    "landmark_err_px": {
+     "L_tr_o": 16.6,
+     "L_tr_i": 21.58,
+     "L_tf_o": 8.8,
+     "L_tf_i": 13.53,
+     "L_bb_o": 19.15,
+     "L_bb_i": 31.16,
+     "L_sp_o": 5.97,
+     "L_sp_i": 6.74,
+     "L_bo_o": 11.47,
+     "L_bo_i": 31.87,
+     "R_tr_o": 8.78,
+     "R_tr_i": 10.5,
+     "R_tf_o": 13.93,
+     "R_tf_i": 9.69,
+     "R_bb_o": 6.27,
+     "R_bb_i": 13.13,
+     "R_sp_o": 35.06,
+     "R_sp_i": 20.05,
+     "R_bo_o": 65.57,
+     "R_bo_i": 27.61,
+     "B_ft_L": 4.75,
+     "B_ft_R": 16.32,
+     "B_fb_L": 20.64,
+     "B_fb_R": 3.55
+    },
+    "landmark_rms_px": 22.05656679372457,
+    "landmark_refit_rms_px": 17.542299458859418,
+    "landmark_refit_err_px": {
+     "L_tr_o": 14.23,
+     "L_tr_i": 18.5,
+     "L_tf_o": 4.82,
+     "L_tf_i": 9.58,
+     "L_bb_o": 7.13,
+     "L_bb_i": 19.67,
+     "L_sp_o": 8.8,
+     "L_sp_i": 10.71,
+     "L_bo_o": 10.86,
+     "L_bo_i": 33.08,
+     "R_tr_o": 10.84,
+     "R_tr_i": 14.99,
+     "R_tf_o": 11.72,
+     "R_tf_i": 10.39,
+     "R_bb_o": 15.1,
+     "R_bb_i": 10.71,
+     "R_sp_o": 18.98,
+     "R_sp_i": 6.42,
+     "R_bo_o": 51.12,
+     "R_bo_i": 15.14,
+     "B_ft_L": 6.93,
+     "B_ft_R": 11.96,
+     "B_fb_L": 11.63,
+     "B_fb_R": 19.59
+    },
+    "landmark_refit_f": 4922.413345219589,
+    "iou_landmark_camera": 0.9660626684813548,
+    "outline_dist_px": {
+     "mean": 15.793249130249023,
+     "p90": 42.0
+    }
+   }
+  },
+  "close": {
+   "source": "https://cdn.shopify.com/s/files/1/0638/4664/6008/files/OTF-1200X-S_dim_close_1.jpg?v=1757570343",
+   "note": "MTI DIMENSION tab, lid closed, 2400 x 1600 (two-button panel variant; no terminal box, conduit or E-stop: excluded from the CAD silhouette)",
+   "W": 2400,
+   "H": 1600,
+   "before_update": {
+    "model": "ch_H 216.4, ch_split 99.2, base_W 340, standoff 21.5",
+    "f": 5007.092389839993,
+    "k1": 0.0,
+    "cx": 1200.0,
+    "cy": 800.0,
+    "rvec": [
+     2.029713015759811,
+     -0.25599106669074223,
+     0.22120191073769044
+    ],
+    "tvec": [
+     35.09212865886083,
+     -119.46127585113891,
+     2148.0507667308752
+    ],
+    "open_deg": 0.0,
+    "iou": 0.9494746427502454,
+    "iou_scale": 1.0,
+    "camera_distance_mm": 2151.6562342472116,
+    "outline_dist_px": {
+     "mean": 12.915872573852539,
+     "p90": 37.37519454956055
+    }
+   },
+   "final": {
+    "model": "ch_H 223.0, ch_split 105.5, base_W 350, standoff 14.9",
+    "f": 5136.234034479896,
+    "k1": 0.0,
+    "cx": 1200.0,
+    "cy": 800.0,
+    "rvec": [
+     2.1079851748973373,
+     -0.2458155728874934,
+     0.19103446073304498
+    ],
+    "tvec": [
+     34.78211931561467,
+     -114.92106585860353,
+     2200.9087133105277
+    ],
+    "open_deg": 0.0,
+    "iou": 0.9446538045612562,
+    "iou_scale": 1.0,
+    "camera_distance_mm": 2204.181437978363,
+    "outline_dist_px": {
+     "mean": 14.434643745422363,
+     "p90": 37.97209548950195
+    }
+   }
+  },
+  "open": {
+   "source": "https://cdn.shopify.com/s/files/1/0638/4664/6008/files/OTF-1200X-S_dim_open_1_ee6c4d02-588d-4c59-acbb-fad0e1677126.jpg?v=1757570343",
+   "note": "MTI DIMENSION tab, lid open, 2400 x 1600 (same variant as 'close'); lid angle fitted",
+   "W": 2400,
+   "H": 1600,
+   "before_update": {
+    "model": "ch_H 216.4, ch_split 99.2, base_W 340, standoff 21.5",
+    "f": 4772.740871649471,
+    "k1": 0.0,
+    "cx": 1200.0,
+    "cy": 800.0,
+    "rvec": [
+     1.9776637243562571,
+     0.3539500910105283,
+     -0.2392727959810933
+    ],
+    "tvec": [
+     -41.61698847954908,
+     -32.133756098675136,
+     2576.6421367758185
+    ],
+    "open_deg": 102.28190108226238,
+    "iou": 0.9272094811576259,
+    "iou_scale": 1.0,
+    "camera_distance_mm": 2577.1785450410243,
+    "outline_dist_px": {
+     "mean": 84.63624572753906,
+     "p90": 212.83631896972656
+    }
+   },
+   "final": {
+    "model": "ch_H 223.0, ch_split 105.5, base_W 350, standoff 14.9",
+    "f": 4708.482071656752,
+    "k1": 0.0,
+    "cx": 1200.0,
+    "cy": 800.0,
+    "rvec": [
+     1.9997104167998034,
+     0.3440575083577505,
+     -0.2183567730866453
+    ],
+    "tvec": [
+     -39.1235679743546,
+     -30.674637570317728,
+     2555.806477036632
+    ],
+    "open_deg": 104.13526323608568,
+    "iou": 0.9269754193991571,
+    "iou_scale": 1.0,
+    "camera_distance_mm": 2556.289955193564,
+    "outline_dist_px": {
+     "mean": 85.51038360595703,
+     "p90": 212.057373046875
+    }
+   }
+  },
+  "wsu": {
+   "source": "https://www.youtube.com/watch?v=XrDaBlwhtCU&t=230s",
+   "note": "WSU walk-around, 1080p, frame at t = 230.0 s (2 fps extraction, f_0461); older 2 in. unit, so a cross-version check; tube stub, cable and a hand are in the mask but not the CAD",
+   "W": 1920,
+   "H": 1080,
+   "before_update": {
+    "model": "ch_H 216.4, ch_split 99.2, base_W 340, standoff 21.5",
+    "f": 1917.1,
+    "k1": 0.0432,
+    "cx": 960.0,
+    "cy": 540.0,
+    "rvec": [
+     1.6928688569021522,
+     -0.8705244343932705,
+     0.6350040608451717
+    ],
+    "tvec": [
+     -333.35223100520363,
+     -42.47122828525744,
+     1627.2704042277337
+    ],
+    "open_deg": 0.0,
+    "iou": 0.9279575855406537,
+    "iou_scale": 1.0,
+    "camera_distance_mm": 1661.606597129326,
+    "landmark_err_px": {
+     "cap_top_rear": 8.16,
+     "cap_top_front": 69.09,
+     "cap_split_rear": 6.16,
+     "cap_split_front": 59.29,
+     "cap_bot_rear": 41.81,
+     "cap_bot_front": 57.1
+    },
+    "landmark_rms_px": 47.2632577987226,
+    "landmark_refit_rms_px": 10.234690362369008,
+    "landmark_refit_err_px": {
+     "cap_top_rear": 9.34,
+     "cap_top_front": 3.25,
+     "cap_split_rear": 19.54,
+     "cap_split_front": 5.34,
+     "cap_bot_rear": 10.52,
+     "cap_bot_front": 3.09
+    },
+    "landmark_refit_f": 1917.1,
+    "iou_landmark_camera": 0.7751498961465364,
+    "outline_dist_px": {
+     "mean": 9.448647499084473,
+     "p90": 30.509925842285156
+    }
+   },
+   "final": {
+    "model": "ch_H 223.0, ch_split 105.5, base_W 350, standoff 14.9",
+    "f": 1917.1,
+    "k1": 0.0432,
+    "cx": 960.0,
+    "cy": 540.0,
+    "rvec": [
+     1.6960778932719847,
+     -0.8656327688160785,
+     0.5662148092454131
+    ],
+    "tvec": [
+     -338.58341528110054,
+     -39.70131901356474,
+     1633.5035373148535
+    ],
+    "open_deg": 0.0,
+    "iou": 0.9223112901862444,
+    "iou_scale": 1.0,
+    "camera_distance_mm": 1668.6967160796385,
+    "landmark_err_px": {
+     "cap_top_rear": 18.61,
+     "cap_top_front": 93.9,
+     "cap_split_rear": 17.93,
+     "cap_split_front": 75.76,
+     "cap_bot_rear": 23.97,
+     "cap_bot_front": 64.88
+    },
+    "landmark_rms_px": 57.74700039470737,
+    "landmark_refit_rms_px": 9.503824597615694,
+    "landmark_refit_err_px": {
+     "cap_top_rear": 8.83,
+     "cap_top_front": 4.97,
+     "cap_split_rear": 16.75,
+     "cap_split_front": 8.36,
+     "cap_bot_rear": 8.44,
+     "cap_bot_front": 4.2
+    },
+    "landmark_refit_f": 1917.1,
+    "iou_landmark_camera": 0.8077379495962809,
+    "outline_dist_px": {
+     "mean": 10.254179954528809,
+     "p90": 30.0
+    }
+   }
+  }
+ }
+}

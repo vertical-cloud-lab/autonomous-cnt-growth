@@ -42,8 +42,8 @@ class P:
     # ---- heating chamber (the "heating module", O1200SMD / OTF1200X-S-H)
     ch_L: float = 330.0        # along the tube: MTI module drawing (330 mm)
     ch_D: float = 270.0        # front to back: MTI module drawing (270 mm)
-    ch_H: float = 216.4        # MTI photo fits 211 to 222 (2026-12-10), WSU end cap 212 to 222; +/-5
-    ch_split: float = 99.2     # split plane (= tube axis) above the chamber bottom: photo fits 96 to 104; +/-4
+    ch_H: float = 223.0        # 2026-12-10 validation: front photo back-projection T 117.5 + S 105.5 (+/-2); was 216.4
+    ch_split: float = 105.5    # split plane (= tube axis) above the chamber bottom: bottom corners at -104.7 to -107.2
     ch_chamfer: float = 21.0   # 45 deg bevel, top front edge: 24-corner fit 20.6 to 22.7
     ch_bot_chamfer: float = 5.0  # bottom front edge bevel: photo crop, low confidence
     endcap_t: float = 35.8     # blue end cap thickness along X: 24-corner fit, inner boundary at 129.2 +/- 0.9
@@ -68,7 +68,7 @@ class P:
     block_L: float = 60.0      # length (agent-proposed; MTI gives none for the 1 in. block)
     block_x: float = 140.0     # block center at the liner end (+/-), straddling the end cap
     # ---- base (controller box)
-    base_W: float = 340.0      # 2026-12-10: image ratios 330 to 334, controller as a 96 mm DIN bezel 343; +/-8
+    base_W: float = 350.0      # MTI 350 (dimension photo: along the base's front edge); front photo corners 347.7 to 350.2
     base_D: float = 390.0      # MTI closed W 390 mm, from the base's lower front edge to its rear
     ch_setback: float = 50.0   # chamber front face behind the base's lower front edge: MTI open W 440
     front_incline_top: float = 24.0   # control-panel face leans back 24 mm over its height (photo fit; 11 deg)
@@ -78,7 +78,7 @@ class P:
     plate_top: float = 162.1   # top of the base's blue top plate above the floor: photo fit
     plate_t: float = 1.5
     plate_lip: float = 16.3    # front lip of the top plate, down to the panel face's top edge (145.8): fit
-    standoff_h: float = 21.5   # chamber bottom above the plate: 400 - 216.4 - 162.1 (cooling-air gap)
+    standoff_h: float = 14.9   # chamber bottom above the plate: 400 - 223.0 - 162.1 (cooling-air gap)
     standoff_d: float = 12.0
     # ---- vents on the lid top (rectified top face of MTI's front photo): 3 rows x 10, middle row skips 2
     vent_rows_y: tuple = (64.7, 9.8, -42.4)
@@ -758,6 +758,7 @@ def turntable(path: Path, p: P = P(), size=(1280, 720), fps: int = 30) -> None:
         pl.camera_position = [tuple(tgt + np.array([r * math.sin(a), -r * math.cos(a), elev])), tuple(tgt), (0, 0, 1)]
         pl.camera.view_angle = va
         pl.reset_camera_clipping_range()
+        pl.render()
         w.append_data(pl.screenshot(return_img=True))
 
     def set_lid(deg):
@@ -770,6 +771,7 @@ def turntable(path: Path, p: P = P(), size=(1280, 720), fps: int = 30) -> None:
                 mm.rotate_x(-deg, inplace=True)
                 mm.translate((0, g["hinge_y"], g["hinge_z"]), inplace=True)
             actors[k].mapper.SetInputData(mm)
+            actors[k].mapper.Update()
 
     for i in range(fps * 8):                       # one turn, closed
         shot(-30 + 360 * i / (fps * 8))
@@ -801,6 +803,7 @@ def turntable(path: Path, p: P = P(), size=(1280, 720), fps: int = 30) -> None:
             pl.camera_position = cam_fn(i, n)
             pl.camera.view_angle = 30.0 if title == "x" else 24.0
             pl.reset_camera_clipping_range()
+            pl.render()
             w.append_data(pl.screenshot(return_img=True))
         pl.close()
     w.close()
