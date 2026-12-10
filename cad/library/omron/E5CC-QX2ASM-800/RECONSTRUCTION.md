@@ -29,6 +29,15 @@ Sources, numbers and every check result are in [`part.yaml`](part.yaml); the scr
    0:36, 480p, through the lab Pi) shows a panel-mounted unit straight on at about 4 px/mm. The face was
    rectified with a homography from the bezel corners. The display window, keys and face-inset line from the
    drawing land on the photo.
+6. **Oblique frame.** EPSTEC's product clip ([4DD5BkDlc2Q](https://www.youtube.com/watch?v=4DD5BkDlc2Q), 0:07.50,
+   frame 450, 1080p, through the lab Pi) shows a loose E5CC-RX2ASM-800 with its adapter and no panel, seen from
+   above the front-left corner at 66 deg to the bezel's normal: the bezel's 4 mm side, the body's top and the
+   terminal block are in one view. `recon/photo_oblique.py` (it reproduces `recon/photo_oblique.json` from its
+   defaults) takes a SAM 2.1 mask, searches orientations with the front toward the camera, and fits a 6-DoF pose
+   by silhouette IoU at each focal length of a profile (pinhole, principal point at the center, square pixels,
+   no distortion). The video's adapter does not match the model's (below), so it is clipped: a hand-traced outline,
+   grown 8 px, is left out of both masks and the model is the bezel, packing and body. The five key centers, read
+   by hand (±4 px), are held out.
 
 ## Results
 
@@ -37,9 +46,14 @@ Sources, numbers and every check result are in [`part.yaml`](part.yaml); the scr
 | Drawing, side (cover on) / front / rear | 0.974 / 0.994 / 0.973 | boundary mean 0.35 / 0.03 / 0.19 mm |
 | Same, before the adapter rework (side with the earlier erase) | 0.952 / 0.943 / 0.944 | boundary mean 1.03 / 0.36 / 0.39 mm |
 | Frame, front straight-on (V1 0:36) | 0.941 (0.961 at the short end of f) | reprojection 1.1 px RMS (0.28 mm); face-inset line within 0.32 mm, keys within 0.3 mm across |
+| Frame, oblique (V2 0:07.50), adapter clipped | 0.947 (0.956 with the adapter) | boundary mean 2.7 px (0.29 mm), 95th percentile 12.8 px (1.36 mm); keys 6.2 px RMS (0.66 mm), 1.3 / 2.2 / 4.4 / 7.8 / 10.2 px; f 1500 px (1500 to 1800) |
 
-The frame does not constrain the focal length: the unit is seen straight on and only its front stands
-out of the panel.
+The straight-on frame does not constrain the focal length: the unit is seen straight on and only its front
+stands out of the panel. The oblique frame does (f 1500 px, 1500 to 1800 within 0.002 IoU), and it checks the
+bezel's depth and the body to the terminal block: the bezel's side and the body's outline fit to 0.3 mm on
+average. The worst stretch is the terminal block's far corner, up to about 1.4 mm outside the silhouette, and the
+key errors grow along the row (the model's row reads about 2.6 % longer at 66 deg, which about 1.5 deg of pose
+covers), so neither is taken as a change.
 
 ## What the evidence pins down
 
@@ -56,4 +70,11 @@ out of the panel.
   0.5) and the terminal-screw recess.
 - The rear view's own scale is about 0.7 % smaller than the front view's, so the model's outline sits about
   0.3 mm outside the drawn rear view all round; the front view's scale (from the 48 bezel) is kept.
-- The video is 480p, so it checks nothing finer than 0.5 mm, and it cannot fix the focal length.
+- The straight-on video is 480p, so it checks nothing finer than 0.5 mm, and it cannot fix the focal length.
+- The adapter in the oblique frame has its visible screw at the upper right (back-projected x 20.7, y 24.6 mm):
+  the model's upper screw mirrored in x, (20.6, 26.0), reprojects 9.2 px from it, the modeled screws 235 and
+  375 px. The drawing's front and rear views agree with each other, so the reading stands. The screw's head is
+  at the rear (backed out on this loose unit), so the adapter is not on back to front; half a turn about the
+  unit's axis keeps the drawing's diagonal, and a quarter turn puts a screw 67 px from the one seen. So this
+  unit's adapter has its screws on the other diagonal. The model keeps the drawing; a second unit or Omron's
+  own adapter drawing would settle it. The video's adapter is white.

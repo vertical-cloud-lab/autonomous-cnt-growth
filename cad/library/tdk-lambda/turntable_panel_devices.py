@@ -33,7 +33,7 @@ CAPTIONS = {
     "tdk-lambda/Z20-10-U": ("TDK-Lambda Z20-10-U (Z+ 200 W)",
                             "drawing IoU 0.99 (3 views); video frames 0.96 to 0.99; f = 1300 px from a 3/4 view"),
     "omron/E5CC-QX2ASM-800": ("Omron E5CC-QX2ASM-800 limit controller",
-                              "drawing IoU 0.97 to 0.99 (3 views); video frame 0.94, 1.1 px RMS"),
+                              "drawing IoU 0.97 to 0.99 (3 views); video frames 0.94 straight-on, 0.95 oblique (f = 1500 px)"),
     "idec/FB1W-111Y": ("IDEC FB1W-111Y one-hole box (E-stop)",
                        "22 published dimensions exact; drawing IoU 0.99 (3 views); video frame 0.993, screws 4.4 px RMS"),
     "idec/FB1W-111Z": ("IDEC FB1W-111Z one-hole box (reset)", "same molding as the FB1W-111Y, in beige; same checks"),
@@ -78,7 +78,7 @@ def e5cc(m):
         elif b.zmax <= m.PACKING_T + 1e-6 and b.zmin >= -1e-6:
             c = "#101010"                       # packing
         elif b.zmax <= -1.0:
-            c = "#3c4044"                       # adapter
+            c = "#dedcd6"                       # adapter (white on the unit in the oblique frame)
         else:
             c = "#2a2d30"                       # body
         out.append((s, c))
