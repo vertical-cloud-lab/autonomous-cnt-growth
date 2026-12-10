@@ -42,9 +42,9 @@ class Params:
     # --- reaction cell: 4.5 in. CF 6-way cross (Lesker C6-0450 class; replace with the vendor drawing)
     cross_tube_od: float = 63.5      # 2.5 in. tube OD: Lesker C6-0450 part page, read 2026-12-09
     cross_wall: float = 1.65         # 0.065 in. wall (agent-proposed)
-    cross_c2f: float = 104.6         # center to flange face, Dim A 4.12 in.: Lesker C6-0450 part page, 2026-12-09
+    cross_c2f: float = 104.648       # center to flange face, Dim A 4.12 in.: Lesker C6-0450 part page (groups/cell.py)
     cf45_od: float = 114.3           # 4.5 in. CF flange OD (CF standard)
-    cf45_t: float = 17.3             # 0.68 in.: Lesker F0450X000N blank and RF450X275 reducer pages, 2026-12-09
+    cf45_t: float = 17.272           # 0.68 in.: Lesker F0450X000N blank and RF450X275 reducer pages, 2026-12-09
     cf275_od: float = 69.85          # 2.75 in. CF flange OD (CF standard)
     cf275_t: float = 12.7            # 0.50 in. (CF standard)
     cf275_tube_od: float = 38.1      # 1.5 in. tube (CF standard)
@@ -104,7 +104,7 @@ class Params:
     pump_l: float = 358.0            # Agilent IDP-3, 181 H x 140 W x 358 L mm (data sheet via Ideal Vacuum page)
     pump_w: float = 140.0
     pump_h: float = 181.0
-    nipple_len: float = 100.0        # 2.75 in. CF nipple on the top port (agent-proposed)
+    nipple_len: float = 125.222      # 2.75 in. CF full nipple, 4.93 in. OAL: Lesker FN-0275 (groups/cell.py)
     probe_hole_d: float = 12.0       # placeholder hole in the top blank (mechanical task replaces it)
     # --- bench
     z_deck: float = -260.0           # deck top, 30 in. table height puts the cell center about 1.02 m up
@@ -188,20 +188,11 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
     c, ft = p.cross_c2f, p.cf45_t
     R45 = p.cf45_od / 2
 
-    # ---------------------------------------------------------------- reaction cell
-    axes = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
-    body = None
-    for a in axes:
-        s = cyl(ro, tuple(-c * x for x in a), a, 2 * c)
-        body = s if body is None else body.fuse(s)
-    for a in axes:
-        for sg in (1, -1):
-            d = tuple(sg * x for x in a)
-            fl = cyl(R45, tuple((c - ft) * x for x in d), d, ft)
-            body = body.fuse(fl)
-    for a in axes:
-        body = body.cut(cyl(ri, tuple(-c * x for x in a), a, 2 * c))
-    P["cell_cross"] = part(body.clean(), "stainless 304", "#b8c4ce", "G10", 3)
+    # ---------------------------------------------------------------- reaction cell (fidelity task 1)
+    # groups/cell.py: cross, port hardware, inlet adapter and tube seal, gate valve, viewport, top stack, coil.
+    # stage_joint=False until the heater task's stage flange (with bolt holes) replaces the concept one below.
+    cell, cell_info = load_group("cell").build(p, config, stage_joint=False)
+    P.update(cell)
 
     # ---------------------------------------------------------------- stage on the bottom flange
     zb = -c
@@ -236,14 +227,7 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
         cyl(tri, (x_tube_start, 0, 0), (1, 0, 0), p.tube_len))
     P["preheat_tube"] = part(tube, "fused quartz", "#cfe8f3", "G2", 8, explode=(-700, 0, 0), opacity=0.35)
 
-    x_inlet_face = -c - ft                       # outer face of the inlet adapter flange
-    adp = cyl(R45, (x_inlet_face, 0, 0), (1, 0, 0), ft).cut(
-        cyl(tro + p.seal_bore_clear, (x_inlet_face, 0, 0), (1, 0, 0), ft))
-    P["inlet_adapter"] = part(adp, "stainless 304", "#a9b6c2", "G13", 4, explode=(-160, 0, 0))
-    x_seal0 = x_inlet_face - p.seal_len
-    seal = cyl(p.seal_od / 2, (x_seal0, 0, 0), (1, 0, 0), p.seal_len).cut(
-        cyl(tro + p.seal_bore_clear, (x_seal0, 0, 0), (1, 0, 0), p.seal_len))
-    P["tube_seal"] = part(seal, "stainless 304", "#8fa0ae", "G14", 5, explode=(-240, 0, 0))
+    x_seal0 = cell_info["x_seal0"]               # where the tube enters the O-ring coupling (groups/cell.py)
 
     xf1 = x_seal0 - p.furnace_to_seal
     xf0 = xf1 - p.furnace_len
@@ -257,80 +241,10 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
         cyl(tro + p.seal_bore_clear, (x_tube_start, 0, 0), (1, 0, 0), 15.1))
     P["inlet_cap"] = part(cap, "stainless 304", "#8fa0ae", "G15", 9, explode=(-200, 0, 0))
 
-    # ---------------------------------------------------------------- front: gate valve (load port)
-    ya0, ya1 = -c - p.gv_adapter_len, -c       # 4.5 in. CF to ISO63-K full nipple between cross and valve
-    gad = cyl(R45, (0, ya1, 0), (0, -1, 0), ft).fuse(cyl(ro, (0, ya1, 0), (0, -1, 0), p.gv_adapter_len))
-    gad = gad.fuse(cyl(p.iso63_od / 2, (0, ya0, 0), (0, 1, 0), 12.0)).cut(
-        cyl(ri, (0, ya0 - 1, 0), (0, 1, 0), p.gv_adapter_len + 2))
-    P["gate_adapter"] = part(gad.clean(), "stainless 304", "#a9b6c2", "G35", 10, explode=(0, -200, 0))
-    y_g0, y_g1 = ya0 - p.gv_f2f, ya0
-    gvb = box(-p.gv_body_w / 2, p.gv_body_w / 2, y_g0, y_g1, -R45 + 10, p.gv_bonnet_top)
-    for yf in (y_g0, y_g1 - 14.0):              # ISO63-F flanges on both faces
-        gvb = gvb.fuse(cyl(p.iso63f_od / 2, (0, yf, 0), (0, 1, 0), 14.0))
-    gvb = gvb.cut(cyl(ro, (0, y_g0 - 1, 0), (0, 1, 0), p.gv_f2f + 2))
-    ym = (y_g0 + y_g1) / 2
-    slot = box(-46, 46, ym - p.gv_gate_t / 2 - 0.5, ym + p.gv_gate_t / 2 + 0.5, -40, p.gv_bonnet_top - 25)
-    gvb = gvb.cut(slot)
-    gvb = gvb.fuse(cyl(p.gv_act_d / 2, (0, ym, p.gv_bonnet_top), (0, 0, 1), p.gv_act_len))
-    P["gate_valve"] = part(gvb.clean(), "aluminum", "#7f8c99", "G16", 10, explode=(0, -330, 0))
-    lift = p.gv_open_lift if config == "load" else 0.0
-    gate = box(-45, 45, ym - p.gv_gate_t / 2, ym + p.gv_gate_t / 2, -38 + lift, 38 + lift)
-    P["gate_valve_gate"] = part(gate, "aluminum", "#5e6b78", "G16", 10, explode=(0, -330, 0))
-
-    # ---------------------------------------------------------------- back: viewport for the side camera
-    vring = cyl(R45, (0, c, 0), (0, 1, 0), ft).cut(cyl(ro, (0, c - 1, 0), (0, 1, 0), ft + 2))
-    P["viewport_flange"] = part(vring, "stainless 304", "#a9b6c2", "G17", 4, explode=(0, 220, 0))
-    P["viewport_glass"] = part(cyl(ro - 0.2, (0, c + 9, 0), (0, 1, 0), 3.5), "Kodial glass", "#bfe3f0", "G17", 4,
-                               explode=(0, 220, 0), opacity=0.3)
-
-    # ---------------------------------------------------------------- top: reducer, nipple, blank
-    zt = c
-    red = cyl(R45, (0, 0, zt), (0, 0, 1), ft).cut(cyl(p.cf275_tube_od / 2 - 1.65, (0, 0, zt - 1), (0, 0, 1), ft + 2))
-    P["top_reducer"] = part(red, "stainless 304", "#a9b6c2", "G18", 4, explode=(0, 0, 160))
-    zn0 = zt + ft
-    nip = cyl(p.cf275_tube_od / 2, (0, 0, zn0), (0, 0, 1), p.nipple_len)
-    nip = nip.fuse(cyl(p.cf275_od / 2, (0, 0, zn0), (0, 0, 1), p.cf275_t))
-    nip = nip.fuse(cyl(p.cf275_od / 2, (0, 0, zn0 + p.nipple_len - p.cf275_t), (0, 0, 1), p.cf275_t))
-    nip = nip.cut(cyl(p.cf275_tube_od / 2 - 1.65, (0, 0, zn0 - 1), (0, 0, 1), p.nipple_len + 2))
-    P["top_nipple"] = part(nip.clean(), "stainless 304", "#b8c4ce", "G19", 4, explode=(0, 0, 230))
-    zb0 = zn0 + p.nipple_len
-    blank = cyl(p.cf275_od / 2, (0, 0, zb0), (0, 0, 1), p.cf275_t).cut(
-        cyl(p.probe_hole_d / 2, (0, 0, zb0 - 1), (0, 0, 1), p.cf275_t + 2))
-    P["top_blank"] = part(blank, "stainless 304", "#8fa0ae", "G20", 4, explode=(0, 0, 300))
-
-    # ---------------------------------------------------------------- exhaust: adapter, tee, line, gauge, hygrometer
-    xe = c + p.exh_adapter_len
-    ead = cyl(R45, (c, 0, 0), (1, 0, 0), ft).fuse(cyl(p.kf40_od / 2, (c, 0, 0), (1, 0, 0), p.exh_adapter_len))
-    ead = ead.cut(cyl(p.kf40_od / 2 - 1.6, (c - 1, 0, 0), (1, 0, 0), p.exh_adapter_len + 2))
-    P["exhaust_adapter"] = part(ead, "stainless 304", "#a9b6c2", "G21", 4, explode=(160, 0, 0))
-    rk = p.kf40_od / 2
-    tee = cyl(rk, (xe, 0, 0), (1, 0, 0), p.tee_len)
-    tee = tee.fuse(cyl(rk, (xe + p.tee_len / 2, 0, rk), (0, 0, 1), 40))
-    tee = tee.cut(cyl(rk - 1.6, (xe - 1, 0, 0), (1, 0, 0), p.tee_len + 2))
-    P["exhaust_tee"] = part(tee.clean(), "stainless 304", "#b8c4ce", "G22", 11, explode=(240, 0, 0))
-    P["pressure_gauge"] = part(cyl(25, (xe + p.tee_len / 2, 0, rk + 40), (0, 0, 1), 70), None, "#2f4f6f", "G43", 11,
-                               explode=(240, 0, 180))
-    xv = xe + p.tee_len + rk
-    z_pump_top = p.shelf_z + 6.35 + p.pump_h
-    line = cyl(rk, (xv, 0, rk), (0, 0, -1), rk - (z_pump_top + 1.0))   # bellows and valve drawn as one line
-    P["exhaust_line"] = part(line, "stainless 304", "#b8c4ce", "G23", 11, explode=(360, 0, 0))
-    P["hygrometer"] = part(cyl(15, (xv, rk, -150), (0, 1, 0), 120), None, "#3f6f4f", "G44", 11,
-                           explode=(360, 200, 0))
-
-    # ---------------------------------------------------------------- water-cooling coil (two turns per arm)
-    coil = None
-    rt = 3.175
-    for a in [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1)]:
-        for dist in (40.0, 48.0):
-            tor = cq.Solid.makeTorus(ro + rt, rt, cq.Vector(*(dist * x for x in a)), cq.Vector(*a))
-            coil = tor if coil is None else coil.fuse(tor)
-    P["cooling_coil"] = part(coil.clean(), "copper", "#c8794a", "G50", 5, explode=(0, 0, 0))
-
-    # ---------------------------------------------------------------- pump on the shelf
-    zs = p.shelf_z + 6.35
-    P["pump"] = part(box(xv - p.pump_w / 2, xv + p.pump_w / 2, -p.pump_l / 2, p.pump_l / 2, zs, zs + p.pump_h),
-                     None, "#3d5a80", "G40", 11,
-                     explode=(0, 0, -200))
+    # ---------------------------------------------------------------- exhaust and vacuum (fidelity task 1)
+    # groups/exhaust.py: adapter, KF40 6-way, gauge, hygrometer, vent branch, angle valve, bellows, pump
+    exhaust, exhaust_info = load_group("exhaust").build(p, cell_info)
+    P.update(exhaust)
 
     # ---------------------------------------------------------------- gas panel components (back of the bench)
     mfc_names = ["mfc_c2h4", "mfc_h2", "mfc_ar", "mfc_he", "mfc_o2mix"]
@@ -364,6 +278,7 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
                                zf0 + p.forest_h).translate(mv), None, "#1b1b1b", None, 99)
         P["camera_envelope"] = part(cyl(35, (0, c + ft + 40, 0), (0, 1, 0), 180), None, "#f4a259", None, 99)
         z_top = zf0 + p.forest_h
+        zb0 = cell_info["z_top_blank"] - p.cf275_t
         P["probe_envelope"] = part(cyl(5, (0, 0, z_top + 0.5), (0, 0, 1), zb0 + p.cf275_t + 120 - z_top - 0.5),
                                    None, "#e15759", None, 99)
         if config == "load":
