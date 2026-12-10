@@ -194,6 +194,8 @@ def main():
                                "do not depend on it (they come from the silhouettes, which fit equally well). P1 and P2 are one "
                                "photograph too (P2 = P1 x 0.400): their fits, made with different assumed principal points "
                                "(58 and 56 px apart in P1 pixels), give f within 1.2 % of each other."),
+            "product_photos_vggt_single": {k.replace("_single", ""): vg[k]["f_median_px"] for k in vg if k.endswith("_single")},
+            "product_photos_vggt_reading": json.load(open(HERE / "intrinsics_checks.json"))["reading"],
         },
         "targets": {"envelope and mating features (1 %)": "met: body, boss, shaft, receptacles, LWD barrel and collar are Ocean's drawn values; the photos are consistent with them (drawn diameters to 1 %, the body's width only to +-0.4 mm: closed-loop test)",
                     "visible features (2 %)": "met for the plug grip (1.9 %) and sleeve (1.8 %), counting P1's focal-length uncertainty; knurl, front band, armor pitch and sleeve hole now fitted (5 to 10 %); not met for the armor diameter (3 %), taper length, front band diameter, lens recess (estimates)",

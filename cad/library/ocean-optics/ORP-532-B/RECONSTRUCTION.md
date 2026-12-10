@@ -88,6 +88,12 @@ f = 656 px in P3 pixels; P4 with P3's center gives 561; P3 gives 546. IoU is 0.9
 An 88 px shift of the principal point moves f by 17 %. With the principal point held consistent, the
 two masks (Ocean's cut-out, SAM 2) differ by 2.7 % in f. P1 and P2 show the opposite case: the same
 photograph, fitted with principal points 58 and 56 px apart (in P1 pixels), gives f within 1.2 %.
+Single-image VGGT ([`recon/intrinsics_checks.py`](recon/intrinsics_checks.py)) agrees for P1 (1573 px;
+the silhouette fits as well there, IoU 0.9856 against 0.9857) but not for P3. There it gives 1133 px (P4:
+1174 in P3 pixels), and the fit at that f drops to IoU 0.925. P3's principal point and aspect were also
+tested: the image center and the photo as delivered fit best. VGGT returns about 48.6° for both cut-outs,
+which looks like its prior, so it is a weak check here. P3's f stays uncertain, but it changes no
+dimension of the model: P3 only checks the LWD-47's drawn geometry.
 The dimensions don't depend on that choice, because they come from silhouettes that fit equally well
 either way. Distortion isn't modeled.
 
@@ -234,7 +240,8 @@ from `build.DATUMS`:
 | `recon/side_residuals.json` | Width and length test |
 | `recon/closed_loop_width.py`, `.json` | The width and length tests' sensitivity, from bodies of known size |
 | `recon/plug_f_sensitivity.py`, `.json` | Plug diameters with P1's camera at f x 0.95, 1.00, 1.05 |
-| `recon/vggt_intrinsics.json` | Video focal lengths from VGGT |
+| `recon/vggt_intrinsics.json` | Focal lengths from VGGT: the videos, and single product photos |
+| `recon/intrinsics_checks.py`, `.json` | P1 and P3 at VGGT's f; P3's principal point and aspect |
 | `recon/fit_dims.json` | The abandoned attempts |
 | `recon/youtube.json` | The clip |
 

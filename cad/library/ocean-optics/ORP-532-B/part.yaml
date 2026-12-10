@@ -1068,6 +1068,24 @@ intrinsics:
       - V1_22.5
       - V1_27.5
       - V1_29.0
+    P1_single:
+      f_median_px: 1573.2
+      f_spread_px: 0.0
+      hfov_deg: 48.55
+      frames:
+      - P1
+    P3_single:
+      f_median_px: 1133.4
+      f_spread_px: 0.0
+      hfov_deg: 48.62
+      frames:
+      - P3
+    P4_single:
+      f_median_px: 1317.0
+      f_spread_px: 0.0
+      hfov_deg: 41.84
+      frames:
+      - P4
   agreement: 'V2 0:06.5: silhouette IoU profile peaks at f = 1852 px, VGGT 1836 px; at VGGT''s f IoU 0.973 and 1.28 px mean
     boundary error'
   product_photos: 'f is not separable from the principal point in a single cut-out photo: P4 (the P3 photograph, cropped and
@@ -1075,6 +1093,16 @@ intrinsics:
     center 561 px, against P3''s 546 px; IoU 0.969 to 0.972 in every case. The dimensions do not depend on it (they come from
     the silhouettes, which fit equally well). P1 and P2 are one photograph too (P2 = P1 x 0.400): their fits, made with different
     assumed principal points (58 and 56 px apart in P1 pixels), give f within 1.2 % of each other.'
+  product_photos_vggt_single:
+    P1: 1573.2
+    P3: 1133.4
+    P4: 1317.0
+  product_photos_vggt_reading: 'P1: the silhouette fits as well at VGGT''s f as at its own (IoU 0.9856 against 0.9857), so
+    the two agree. P3: at VGGT''s f the fit drops to IoU 0.925. Of the principal points where the fit converged, the image
+    center is best (0.972; a quarter-width shift to the left gives 0.969 at f 740); two positions did not converge from the
+    look-at start (IoU 0.76) and say nothing. The photo as delivered fits better than any vertical rescale. So VGGT''s single-image
+    f for P3 is not supported. VGGT gives about 48.6 deg for both cut-outs, which looks like its prior: a weak check only.
+    P3''s f changes no dimension of the model.'
 targets:
   envelope and mating features (1 %): 'met: body, boss, shaft, receptacles, LWD barrel and collar are Ocean''s drawn values;
     the photos are consistent with them (drawn diameters to 1 %, the body''s width only to +-0.4 mm: closed-loop test)'

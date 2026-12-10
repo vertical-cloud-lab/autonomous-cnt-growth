@@ -6,7 +6,9 @@ The frames of one video share a camera (Ocean's bench shots, fixed zoom), so VGG
 and predicts one camera per frame from the whole scene (bench, holder, SERS card), not just the probe.
 Its field of view is converted to f in pixels of the 1920 x 1080 frame and written to
 recon/vggt_intrinsics.json, as a cross-check of the silhouette fits (recon/fit_report.json), whose f
-is weakly constrained in these near-orthographic views. CPU, about a minute per video.
+is weakly constrained in these near-orthographic views. CPU, about a minute per video. Single product
+photos were run the same way (tags P1_single, P3_single, P4_single) for recon/intrinsics_checks.py; with
+one cut-out image VGGT has little to go on, and those estimates are a weak check only.
 """
 from __future__ import annotations
 
