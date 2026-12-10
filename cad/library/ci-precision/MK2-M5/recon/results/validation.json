@@ -9,7 +9,8 @@
    "contour_p95_px": 17.0,
    "px_per_mm_at_cover": 4.148,
    "contour_mean_mm": 1.07,
-   "reprojection_rms_px": 0.759,
+   "reprojection_rms_px": 0.722,
+   "reprojection_n": 117,
    "reprojection_by_feature_px": {
     "plate_top_front": 0.505,
     "plate_bottom_front": 0.444,
@@ -43,7 +44,8 @@
    "contour_p95_px": 2.0,
    "px_per_mm_at_cover": 1.11,
    "contour_mean_mm": 0.55,
-   "reprojection_rms_px": 1.169,
+   "reprojection_rms_px": 1.088,
+   "reprojection_n": 68,
    "reprojection_by_feature_px": {
     "disbal": 1.04,
     "plate_bottom_front": 1.607,
@@ -69,6 +71,22 @@
     "orings_black",
     "wires"
    ]
+  }
+ },
+ "reprojection": {
+  "all": {
+   "rms_px": 0.883,
+   "n": 187
+  },
+  "P1": {
+   "rms_px": 0.722,
+   "n": 117,
+   "max_px": 2.15
+  },
+  "P2": {
+   "rms_px": 1.088,
+   "n": 68,
+   "max_px": 2.72
   }
  }
 }

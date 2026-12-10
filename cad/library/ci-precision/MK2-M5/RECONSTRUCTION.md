@@ -1,35 +1,80 @@
-# CI Precision MK2-M5 recording microbalance head: ultra-high-fidelity reconstruction (no vendor CAD)
+# CI Precision MK2-M5 recording microbalance head: reconstruction from the maker's photos
 
-BOM C20 (OPT-2 option, in-situ mass). Method: [`../../RECONSTRUCTION.md`](../../RECONSTRUCTION.md) (Sterling's
-brief of 2026-12-10). Run 10 of 10 of the first batch on PR 40.
+BOM C20 (option, in-situ mass). Method: [`../../RECONSTRUCTION.md`](../../RECONSTRUCTION.md). Run 10 of 10 of
+the first batch on PR 40 (resumed 2026-12-10).
 
-CI Precision publishes no drawing, no dimensions and no CAD for the head. The live site
-(www.ciprecision.com) returned HTTP 502 on 2026-12-10 both from the runner and through the lab Pi (the
-tunnel exits through Brigham Young University's network), so the maker's own pages, photos and PDFs were
-read from the Internet Archive. Third-party photos, frames and video stay in `/tmp` on the runner and are
-cited here by URL and timestamp only. Nothing was read behind a sign-in.
+CI Precision publishes no drawing, no envelope and no CAD for the head; its brochure gives dimensions on request.
+The model is built from the maker's own photos, three published sizes and two calibrated cameras. Every number in
+[`build.py`](build.py) is traced in [`part.yaml`](part.yaml) to a fit, a published value or a guess. Photos, PDFs
+and the video were read in `/tmp` only and are cited by URL (and timestamp) in
+[`recon/sources.yaml`](recon/sources.yaml); `recon/fetch_sources.py` re-downloads them and checks their hashes.
+Side-by-sides with the photos were made in `/tmp` and are not committed.
 
-## Sources
+![render](render.png)
 
-Archive links are `https://web.archive.org/web/<timestamp>/<original URL>`; the timestamp is the capture
-used.
+## What the evidence pins down
 
-| Id | Source | What it gives | Confidence |
+| Feature | Value (mm) | 1 sigma | From |
 |---|---|---|---|
-| S1 | Maker's MK2-M5 Head page, capture 20170605143216 of `http://www.ciprecision.com:80/br/view-recording-microbalance-product/mk2-m5-head/` | "a microbalance movement mounted on a rigid aluminium block which incorporates two hang-down ports and a vacuum port"; "covered by a vacuum-tight cylindrical aluminium enclosure (also available in stainless steel)"; double-sided movement, two rigid lattice arms, optical position detector, force coil; "suitable fixing points for mounting"; 5 g capacity, 1 g dynamic range; to 10^-6 torr | high (text) |
-| S2 | Maker's accessory pages, 2017 captures: head cover O-ring (20170606051741), flange O-ring (20170606052011), S35 joint O-ring (20170606051811), S35 joint clips (20170609102426), counterbalance flask 110 mm (20170608042148), standard universal attachment (20170608051126), connection cables (20170608050632), MK2 head on bracket (20170605130604), all under `.../br/view-recording-microbalance-product/` | The cover is O-ring sealed to the base plate; the three ports are separate flange fittings O-ring sealed to the base plate (two hang-down, one vacuum); the hang-down fittings are **S35 spherical joints** (ISO 641 S 35: 35 mm sphere) with an O-ring, held to the glassware by S35 clips; counterbalance flask 110 mm long, sample flask 300 mm; two cables from the head to the DISBAL (balance, and the head's temperature control) | high (text) |
-| S3 | DISBAL control unit, technical specification tab, capture 20120920054329 of `http://www.ciprecision.com:80/en/view-recording-microbalance-product/disbal-control-unit/technical-specification/` | DISBAL **260 W x 285 D x 100 H mm**: the scale reference for S4 | high |
-| S4 | Stellenbosch University case study PDF, capture 20240526132256 of `https://www.ciprecision.com/wp-content/uploads/2018/05/Stellenbosch-Univ-S-Africa-Case-Study.pdf`, p. 1 and p. 3 (660 x 405 px photo) | p. 1: "MK2-M5 weigh head with PTFE coating and fixed temperature control, DISBAL control unit". p. 3: the covered head **and the DISBAL on one table**, front-left view from above: the reference view for the envelope, with the DISBAL as a calibrated box | reference view |
-| S5 | RM kit photo, capture 20191211113157 of `https://www.ciprecision.com/wp-content/uploads/2018/04/RM-kit-pic-1-1024x614.jpg` (right half, about 480 x 614 px) | Covered head from the front left and above, **with the underside visible**: base plate, four corner clamp blocks, cover and its base ring, two circular connectors on the left edge, two S35 ball fittings with O-rings, the central vacuum port | reference view |
-| S6 | Maker's product image, capture 20240420035143 of `https://www.ciprecision.com/wp-content/uploads/2023/05/products-microbalances-v2.png` (432 x 320 px) | Head **with the cover off**: movement block on the base plate, two vertical posts, clamp blocks, connectors, ports below | reference view |
-| S7 | Maker's product image, capture 20230610041657 of `https://www.ciprecision.com/wp-content/uploads/2018/05/MK2-M5-microbalance.jpg` (519 x 417 px) | Movement seen face-on (cover off): torque motor, lattice arms with end hooks, hang-down wires, clamp blocks on the base plate | reference view |
-| S8 | Maker's photo of a head at the University of Aberdeen, capture 20230610041453 of `https://www.ciprecision.com/wp-content/uploads/2018/05/Univ-of-Aberdeen-MB.jpg` (589 x 441 px) | Covered head on a stainless bracket seen from above: base plate screws, clamp blocks, cover | reference view |
-| S9 | Maker's photos of the movement held in a hand: `https://www.ciprecision.com/wp-content/uploads/2017/10/RT.CI-6073-1-1024x683.jpg` (capture 20190928213648) and `http://www.ciprecision.com/public/backend/uploads/carousel/36/file1/microbalance-movement.jpg` (capture 20151003004400) | Movement block, beam and cable to a circular connector | reference view (no scale) |
-| S10 | Maker's glassware photo, capture 20230610041351 of `https://www.ciprecision.com/wp-content/uploads/2018/04/standard_kit_3.jpg` | Universal attachment main body with its S35 sockets, centre tube, flasks, silica rods | context |
-| V1 | YouTube `-bojdB_QKbo`, CI PRECISION TV, "Professor Antonio Monzon interviewed by CI Precision" (2016-04-25; 1440 x 1080 file with a 16:9 picture, 1440 x 810 active, letterboxed), **2:42.8 to 2:50.2** | Hand-held views of a CI head on a wall bracket at the University of Zaragoza (a carbon-growth thermobalance) with the counterbalance flask and the universal attachment hung below: several views of one head for structure from motion | reference views |
-| V2 | YouTube `zsW3yq2bphw`, CI PRECISION TV (Spanish version, 640 x 480) | Same lab; head only in the far background | not used |
-| P1 | Mangel, A. (2003), Applications of CI microbalances, *J. Therm. Anal. Calorim.* 71, 107-111, [doi:10.1023/A:1022214200511](https://doi.org/10.1023/A:1022214200511) (read through BYU's library access) | No drawing of the head; capacity "approximately 5 g" (an older generation) | context |
+| Hang-down spacing | 80.0 | published | datasheet S11: arm radius 40 mm |
+| NW10 (KF10) flange OD and bore | 30.0, 10.0 | published | S11 "Edwards NW10 flange"; ISO 2861 |
+| S35 socket sphere | 35.0 | published | S11 "S35 greaseless O-ring joint"; seat datum derived from the O-ring |
+| Base plate | 169.67 x 125.84 x 18.93 | 1.0, 0.9, 0.16 | joint fit of P1 and P2 |
+| Cover diameter, top above the mounting face | 118.91, 79.93 | 0.8, 0.5 | joint fit |
+| Cover's lower edge above the plate top | 10.10 | 0.3 | joint fit and circle fit |
+| Base ring flange (comes off with the cover) | 120.4 x 5.2 | 1.6, 0.3 | five fitted circles; P7 shows a bare plate |
+| Hang-down axes | Y -18.29, 80 apart | 0.4 | S35 fittings fitted in P1 at the published spacing |
+| S35 fitting body and O-ring OD | 31.98, 31.78 | 1.0, 0.7 | P1 limbs; O-ring band 48.65 to 53.12 below the mounting face |
+| Mounting holes (M6 clearance) | 7.3 at X +-74.95, Y -51.22 and 30.56 | 0.4, 1.0 | back-projected in P1 (the +X pair is mirrored) |
+| Clamp blocks | 15.9 x 12.1 x 9.0, inner end r 62.6 | 0.8, 0.6, 0.3, 1.0 | back-projected in P1 |
+| Connectors (two, on the -X face) | Y 37.94 and 4.64, Z 11.7 and 11.3, face 17.0 | 1.5, 0.8 | back-projected in P1 |
+| Movement block, beam, coil | 62.0 x 48.5; beam 68.1; coil 39.1 | 0.4 to 0.5 | P7 scaled by the 80 mm wires |
 
-Not found: any dimensioned drawing or published envelope of the head. The 2018 brochure
-(`/wp-content/uploads/2018/04/RM-Brochure-v1.3.pdf`, linked from the 2019 pages) was never archived and the
-live site is down. The maker's other YouTube videos (31 on the channel) are about weight sorters.
+The absolute scale is the one judgment call. The DISBAL controller (S3: 260 x 285 x 100 mm) calibrates P2,
+and P1 shares the head with it; at that scale the two S35 fittings, fitted at the published 80 mm spacing,
+would sit 84 mm from the cover's axis, outside the cover. Requiring the beam to sit on the cover's axis in X (P7
+shows it centered on the movement) gives k = 0.967 +- 0.0045 of the DISBAL scale. So either the DISBAL in the
+kit photo is 3.3 % smaller than its 2012 specification or the head stands that much nearer the camera.
+
+## What is still guessed
+
+The cover's wall (4.15 mm) and the role of the band under it; the ring's bore; the block toes over the
+ring's flange (stepped in P7, depth not seen); the connector standoff (12 mm, +-4) and type; the +X mounting
+holes and the back-right block (mirrored); the S35 fitting's end below the O-ring and the hook wires; the
+movement block's depth and everything inside it. The NW10 port's depth along its camera ray is loose: the
+back-projection from its 30 mm OD and an arc fit land 33 mm apart on one ray; the silhouette fit, constrained
+to clear the +X fitting that hides the flange's right side, places it at (21.7, 8.7, -51.8), +-17 mm along the
+ray. That is the weakest mating feature; a dimensioned drawing from CI would settle it.
+
+## Validation
+
+| View | Camera | Reprojection rms | Silhouette IoU (SAM 2.1 masks) | Contour mean |
+|---|---|---|---|---|
+| P1 kit photo | f 5351 +- 73 px, pp (1742, 624), joint fit | 0.72 px (117 residuals) | 0.972 (cover 0.994, plate 0.975, connectors 0.90, fittings 0.89 and 0.87, NW10 0.82) | 4.4 px, 1.1 mm |
+| P2 head and DISBAL | f 1369 +- 11 px, pp at the center | 1.09 px (68 residuals) | 0.971 (no fittings in this photo) | 0.6 px, 0.55 mm |
+| P7 cover off | scaled orthographic, 4.81 px/mm, 3.8 deg down | measured directly | movement 0.933, beam 0.942 | |
+| P3 underside close-up | EXIF 70 mm; 2D scaling by the 32 mm disc | | | |
+| V1 Zaragoza video, 2:42.6 to 2:50.2 | head about 150 px across, hand-held | watched, not fitted | | |
+
+`recon/check_model.py` finds no interference above 0.5 mm3 in the covered or open state, and the 80 mm
+spacing, the NW10 30/10 mm and the S35 35 mm seat are exact in the model.
+
+## Rerun
+
+```
+python recon/fetch_sources.py                                          # photos to /tmp/src
+python recon/calib_p2.py; python recon/joint_fit.py --scale disbal      # cameras and head (vision env)
+python recon/scale_from_hangdowns.py; python recon/measure_p1.py; python recon/fit_ring_circles.py
+python recon/measure_p7.py
+python recon/export_mesh.py /tmp/work/mesh                             # CadQuery env
+python recon/sam_masks.py /tmp/src recon/annotations/sam_prompts.json /tmp/work/sam
+python recon/fit_nw10_silhouette.py /tmp/work/mesh /tmp/work/sam; python recon/fit_dog_azimuth.py /tmp/work/sam
+python recon/validate_views.py /tmp/work/mesh /tmp/work/sam; python recon/measure_p7.py --iou /tmp/work/mesh /tmp/work/sam
+python recon/check_model.py; python recon/make_part_yaml.py
+xvfb-run -a python recon/render.py stills .; xvfb-run -a python recon/render.py gif turntable.gif
+```
+
+Renders: [`render.png`](render.png), [`render_open.png`](render_open.png),
+[`render_underside.png`](render_underside.png), [`turntable.gif`](turntable.gif); clip (unlisted):
+https://www.youtube.com/watch?v=nTkYbxwiYeU. Context: Mangel (2003), J. Therm. Anal. Calorim. 71, 107-111,
+[doi:10.1023/A:1022214200511](https://doi.org/10.1023/A:1022214200511) (no drawing of the head).

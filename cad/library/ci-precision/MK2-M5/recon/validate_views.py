@@ -57,6 +57,28 @@ def contour_dist(a, b):
     return float(d.mean()), float(np.percentile(d, 95))
 
 
+def reprojection_by_view(J):
+    """Rebuild the joint fit's parameter vector from results/joint_disbal.json and split its residuals by view."""
+    import calib_p1 as c1
+    import headmodel as hm
+    jf.MODE.update({k: v for k, v in J["mode"].items() if k in ("scale", "pp_sigma")})
+    C1, C2 = J["P1_camera"], J["P2_camera"]
+    p = dict(hm.DEFAULTS, **J["params"])
+    x = ([C1["f"], C1["cx"], C1["cy"], *C1["rvec"], *C1["tvec"]] + [C2["f"], *C2["rvec"], *C2["tvec"]]
+         + [J["disbal"][k] for k in ("h1", "s", "zf")] + [J["P2_head_pose"][k] for k in jf.P2_HEAD]
+         + [p[n] for n in jf.SHARED])
+    keep = jf.UPPER if J["mode"].get("ring_arcs") else ("plate", "cover")
+    ann1 = {k: v for k, v in c1.ANN.items() if k.startswith(keep)}
+    r, tags = jf.residuals(np.array(x, float), ann1, jf.p2_ann(), True, detail=True)
+    tags = np.array(tags)
+    out = {"all": {"rms_px": round(float(np.sqrt(np.mean(r ** 2))), 3), "n": int(len(r))}}
+    for v in ("P1", "P2"):
+        sel = np.char.startswith(tags.astype(str), v + ":")
+        out[v] = {"rms_px": round(float(np.sqrt(np.mean(r[sel] ** 2))), 3), "n": int(sel.sum()),
+                  "max_px": round(float(np.abs(r[sel]).max()), 2)}
+    return out
+
+
 def main(mesh_dir: str, sam_dir: str, overlay_dir: str | None = None) -> None:
     J = json.loads((HERE / "results/joint_disbal.json").read_text())
     S = json.loads((HERE / "results/scale.json").read_text())
@@ -69,7 +91,8 @@ def main(mesh_dir: str, sam_dir: str, overlay_dir: str | None = None) -> None:
     mesh = load_mesh(Path(mesh_dir) / "mk2m5_covered.npz")
     # reprojection error of the fitted features, per view (the joint fit's residuals at its optimum)
     x = np.array(J["_x"]) if "_x" in J else None
-    out = {"k": k, "views": {}}
+    out = {"k": k, "views": {}, "reprojection": reprojection_by_view(J)}
+    print("reprojection", out["reprojection"])
     rb = J["rms_by_feature_px"]
     for v, cfg in VIEWS.items():
         cam = cams[v]
@@ -92,8 +115,8 @@ def main(mesh_dir: str, sam_dir: str, overlay_dir: str | None = None) -> None:
         out["views"][v] = {"iou": round(inter / union, 4), "model_px": int(a.sum()), "photo_mask_px": int(b.sum()),
                            "contour_mean_px": round(md, 2), "contour_p95_px": round(p95, 2),
                            "px_per_mm_at_cover": round(px_mm, 3), "contour_mean_mm": round(md / px_mm, 2),
-                           "reprojection_rms_px": round(float(np.sqrt(np.mean(np.square(list(feats.values()))))), 3)
-                           if feats else None,
+                           "reprojection_rms_px": out["reprojection"][v]["rms_px"],
+                           "reprojection_n": out["reprojection"][v]["n"],
                            "reprojection_by_feature_px": feats,
                            "iou_by_region": regions,
                            "parts_left_out": sorted(cfg["drop"])}
