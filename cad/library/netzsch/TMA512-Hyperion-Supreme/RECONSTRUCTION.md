@@ -1,0 +1,220 @@
+# TMA 512 Hyperion Supreme: how the reconstruction was made
+
+NETZSCH publishes no CAD, drawing or site-preparation sheet for the TMA 512. The only published size is
+600 x 600 x 650 mm (W x D x H), 86 kg, in NETZSCH Japan's July 2026 TMA brochure (S3 p.25). This model
+is fitted to two brochure renders and three frames from two NETZSCH videos, with the published width
+and depth as its scale. Sources, every fitted number, the cameras and the datums are in
+[`part.yaml`](part.yaml), which `fit/make_part_yaml.py` regenerates from the fit outputs. No NETZSCH
+image or video frame is in this repository: renders are cited by brochure page and image xref, frames by
+URL and timestamp.
+
+## Method
+
+1. **Sources** (`part.yaml` `sources`). The English and German brochures, the specification sheet and
+   the Japanese TMA brochure come from NETZSCH's site. Two NETZSCH YouTube videos were fetched through
+   the lab Pi, because YouTube blocks the runner: S5
+   [vyrlophdTXE](https://www.youtube.com/watch?v=vyrlophdTXE) and S6
+   [voRa1muFE5o](https://www.youtube.com/watch?v=voRa1muFE5o). Frames were picked by sharpness and
+   view angle and kept in `/tmp`.
+2. **Cameras.** Each reference view gets its own pinhole camera, with its principal point at the image
+   center. The focal length and pose are solved for every view; on the two video frames a single radial
+   term k1 is solved as well (it was significant only on V7). These are the intrinsics in the table
+   below. Video frames have no EXIF data, and the zoom changes between shots, so no two frames share
+   intrinsics.
+3. **Joint fit** (`fit/fit.py`, observations in `fit/landmarks.yaml`). About 60 dimensions and the four
+   cameras are solved together by weighted least squares (scipy `least_squares`). The data are 183
+   hand-measured image features, read with the scanline tool `fit/measure.py` at ±1 px:
+   - corner and edge points;
+   - edge lines (the distance from a point to a projected 3D edge);
+   - cylinder limbs;
+   - one-sided bounds on features hidden behind something. In V1, for example, the hoist tower must stay
+     hidden behind the furnace.
+
+   Weak priors come from a first reading of the sources (frozen in `PRIOR_CENTER`, so a rerun does not
+   count the fit twice). The published W and D enter as 600 ± 5 mm. The fit returns W 598.4 ± 4.8 and
+   D 599.5 ± 4.9, and the model then uses 600 exactly. Over 163 degrees of freedom the normalized
+   residual SD is 0.67, so the ±1 px measurement noise is, if anything, conservative. Each sd comes from
+   the Jacobian at the solution.
+4. **Silhouette check** (`fit/silhouette.py`). The CadQuery model is tessellated and projected through
+   each fitted camera, including k1. It is compared with one of two masks: the alpha channel of the
+   brochure render, or a SAM 2.1 (hiera-small, CPU) mask of the video frame, prompted with boxes and
+   points and then hole-filled. Floor, cables and neighboring instruments are masked out of the
+   comparison. The check reports the IoU and the mean and 95th-percentile outline distance.
+5. **Raised state** (`fit/v9_hoist.py`). S5 at 0:09 shows the carrier lifted and turned: the steel
+   furnace is over the sample and the SiC furnace is parked behind it on the left. The joint fit models
+   the closed state only, so this frame gets its own pose. `cv2.solvePnP` solves it from ten body
+   landmarks over f = 1500 to 3000 px, because a near-planar front face does not pin the focal length.
+   It yields the hoist travel, the lift column's diameter and x, and the parked furnace's axis. The
+   swivel axis is then the point on the bisector that lands the steel furnace on the sample axis and
+   best fits both observations.
+6. **Structure from motion** (parallel job, outputs in `/tmp` only). COLMAP (SIFT features, sequential matching, no masks) ran on 44 frames of the V7 shot (S5 13:43.6 to
+   13:47.9 at 10 fps). It registered them with 2948 points and 44833 observations. A full bundle
+   adjustment with one shared SIMPLE_RADIAL camera gave f = 2710.5 px and k1 = −0.13, at 0.33 px mean
+   reprojection error. A rotation-only adjustment gave f = 2728 px and k1 = −0.30; the move is mostly
+   a pan. GLOMAP did not produce a model. The two adjustments agree on f but not on k1, so the SfM
+   pins the focal length, but not the distortion or the depth.
+
+   The SfM focal length is 13 % below the landmark fit's V7 camera (f 3134 px, k1 −0.27).
+   `fit/sfm_check.py` refits with an intrinsics prior on V7 in three variants: f only; f and k1 from
+   the full adjustment; f and k1 from the rotation-only one. The joint residual SD rises from 0.67 to
+   0.78, 0.82 and 0.88, and V7's RMS from 1.4 to 1.8 to 2.3 px. The landmark cameras are therefore
+   kept. Each dimension's largest shift across the variants is carried as a systematic in its
+   uncertainty (`sys_camera` in `part.yaml`).
+7. **Model and checks** (`build.py`, `geom.py`). The body, plinth, feet, light bar, bezel, tilted
+   screen, KF port, SiC furnace, steel furnace, measuring head, wire guard, hoist tower, base block,
+   lift column, sample holder and the H2Secure gas column are solids, each with its own name and color.
+   The model has four states (closed, raised, swapped, raised and swapped) and two configurations
+   (Supreme, and the Select with the arm over its cap). `run_checks` runs 15 checks, among them:
+   - the published footprint;
+   - the furnaces clearing each other and the tower;
+   - the swivel axis inside the tower;
+   - the steel furnace landing on the sample axis;
+   - the swing at full lift, checked for interference in 11 steps;
+   - the raised furnace clearing the sample holder.
+
+   All 15 pass.
+
+## Per-view results
+
+| View | Source | Camera f (px), k1 | Azimuth, elevation | Observations | RMS (max) px | Silhouette reference | IoU | Mean outline distance |
+|---|---|---|---|---|---|---|---|---|
+| V1 | S1 p.1 render (Supreme) | 2859, 0.000 | 0.3°, 6.3° | 62 | 0.56 (1.78) | alpha mask | 0.962 | 6.9 px = 6.6 mm |
+| V7 | S5 13:43.6 frame (Supreme) | 3134, -0.270 | -29.5°, 9.3° | 41 | 1.39 (4.51) | SAM 2.1 mask | 0.973 | 19.0 px = 8.2 mm |
+| V2 | S1 p.9 render (Select + H2Secure) | 2304, 0.000 | -14.3°, 6.6° | 36 | 0.51 (1.88) | alpha mask | 0.957 | 3.0 px = 6.5 mm |
+| V8 | S6 1:50.5 frame (Select) | 3707, 0.000 | -14.8°, 4.3° | 44 | 1.52 (8.00) | SAM 2.1 mask | 0.922 | 8.8 px = 13.1 mm |
+
+The renders fit to about 0.5 px RMS and the video frames to 1.4 to 1.5 px. The worst residuals are the
+front top edge (4.5 px) and the base block's back-left edge (2.9 px) in V7, and the bottom of the
+Select furnace's lower ring (8.0 px) in V8. V8 has
+the lowest IoU: the Select's H2Secure column and the cable bundle behind it are hard to separate in
+the SAM mask. V9 (the raised frame) fits the body to 0.57 to 1.0 px RMS, depending on the focal length.
+
+## Fitted dimensions (selection; all in `part.yaml`)
+
+| Dimension | Feature | Value (mm) | 1σ fit | Camera systematic | 1σ total | Relative | Class (target) | Basis |
+|---|---|---|---|---|---|---|---|---|
+| `W` | body: body width (published 600; fitted free as a check) | 600.0 | (free fit 598.39 ± 7.7) | | 0 | exact ✓ | envelope (1 %) | published (S3), matched exactly |
+| `D` | body: body depth (published 600; fitted free as a check) | 600.0 | (free fit 599.47 ± 7.64) | | 0 | exact ✓ | envelope (1 %) | published (S3), matched exactly |
+| `Hb` | body: deck front edge (top of the front face) | 284.8 | 3.76 | 3.36 | 5.04 | 1.8 % ✗ | envelope (1 %) | data |
+| `h_foot` | feet: bench to the plinth's underside | 27.1 | 3.78 | 0.27 | 3.79 | 14.0 % ✗ | envelope (1 %) | data |
+| `tw_h_above_deck` | hoist tower: cap top above the deck | 398.9 | 5.32 | 3.84 | 6.56 | 1.6 % ✗ | envelope (1 %) | data |
+| `xs` | measuring position: active furnace housing axis x | -96.5 | 1.26 | 0.82 | 1.5 | 0.2 % ✓ | mating (1 %) | data |
+| `ys` | measuring position: active furnace housing axis y (behind the front face) | 253.9 | 4.36 | 4.97 | 6.61 | 1.1 % ✗ | mating (1 %) | data |
+| `mh_dx` | measuring position: sample (bore) axis right of the housing axis | 9.3 | 1.29 | 0.04 | 1.29 | 0.2 % ✓ | mating (1 %) | data |
+| `f_z_bot` | SiC furnace: underside, closed | 336.6 | 4.13 | 3.8 | 5.61 | 0.9 % ✓ | mating (1 %) | data |
+| `f_d_ring` | SiC furnace: white ring diameter | 158.2 | 2.17 | 1.29 | 2.52 | 1.6 % ✓ | visible (2 %) | data |
+| `f_h_ring_bot` | SiC furnace: lower ring height | 75.2 | 1.86 | 1.07 | 2.15 | 2.9 % ✗ | visible (2 %) | data |
+| `f_h_band` | SiC furnace: band height | 118.9 | 1.91 | 1.0 | 2.16 | 1.8 % ✓ | visible (2 %) | data |
+| `f_h_ring_top` | SiC furnace: upper ring height | 71.6 | 2.1 | 0.51 | 2.16 | 3.0 % ✗ | visible (2 %) | data |
+| `sic_cap_d` | SiC furnace: finned cap diameter | 111.6 | 2.21 | 0.95 | 2.41 | 2.2 % ✗ | visible (2 %) | data |
+| `sic_cap_h` | SiC furnace: finned cap height incl. lid | 79.3 | 3.08 | 0.45 | 3.11 | 3.9 % ✗ | envelope (1 %) | data |
+| `mh_d` | measuring head: measuring head diameter | 118.3 | 2.27 | 1.14 | 2.54 | 2.1 % ✗ | visible (2 %) | data |
+| `f2_dx` | steel furnace: parked axis, x from the active axis | 178.5 | 16.9 | 2.48 | 17.08 | 2.9 % ✗ | mating (1 %) | data + prior |
+| `f2_dy` | steel furnace: parked axis, y from the active axis | 136.0 | 7.68 | 9.52 | 12.23 | 2.0 % ✗ | mating (1 %) | data |
+| `f2_z_bot` | steel furnace: underside, parked | 338.6 | 4.86 | 1.59 | 5.11 | 0.8 % ✓ | visible (2 %) | data |
+| `f2_d_ring` | steel furnace: white ring diameter | 160.0 | 33.92 | 0.28 | 33.92 | 21.9 % ✗ | visible (2 %) | prior |
+| `tw_dx` | hoist tower: tower center x from the active axis | -13.9 | 28.12 | 2.3 | 28.21 | 4.7 % ✗ | mating (1 %) | data + prior |
+| `tw_dy` | hoist tower: tower center y from the active axis | 259.0 | 7.2 | 20.41 | 21.64 | 3.6 % ✗ | mating (1 %) | data |
+| `tw_w` | hoist tower: tower width (x) | 88.0 | 56.18 | 1.05 | 56.19 | 63.9 % ✗ | mating (1 %) | prior |
+| `tw_d` | hoist tower: tower depth (y) | 162.1 | 4.36 | 12.74 | 13.47 | 8.3 % ✗ | mating (1 %) | data |
+| `bz_w_top` | bezel: bezel width at its top | 292.0 | 2.74 | 2.25 | 3.55 | 1.2 % ✓ | visible (2 %) | data |
+| `scr_w` | screen: screen window width | 159.9 | 1.62 | 1.07 | 1.94 | 1.2 % ✓ | visible (2 %) | data |
+| `scr_h` | screen: screen window height | 88.6 | 1.0 | 0.79 | 1.27 | 1.4 % ✓ | visible (2 %) | data |
+| `scr_tilt` | screen: screen lean-back angle (deg) | 15.7 | 2.35 | 1.03 | 2.57 | n/a | visible (2 %) | data |
+| `kf_y` | KF port: KF port y on the left side | 350.0 | 9.81 | 14.31 | 17.35 | 2.9 % ✗ | mating (1 %) | data |
+| `kf_z` | KF port: KF port height | 261.1 | 4.47 | 5.32 | 6.95 | 1.2 % ✗ | mating (1 %) | data |
+| `kf_d` | KF port: clamp ring diameter | 55.0 | 30.0 | 0.0 | 30.0 | 54.5 % ✗ | mating (1 %) | prior |
+| `gd_d` | guard: wire guard diameter | 174.6 | 4.49 | 1.94 | 4.89 | 2.8 % ✗ | visible (2 %) | data |
+| `sel_dh` | SiC furnace (Select): Select's lower ring reaches lower by | 16.8 | 5.97 | 1.22 | 6.09 | 1.0 % ✓ | visible (2 %) | data |
+| `hoist_travel` | hoist: furnace lift, raised minus closed underside | 200.9 | 3.2 |  | 3.2 | 1.6 % | envelope (1 %) | medium (one frame; a lower bound if 0:09 is not the end of travel) |
+| `lc_d` | hoist: lift column diameter | 106.5 | 5.8 |  | 5.8 | 5.4 % | visible (2 %) | data + prior |
+
+Each 1σ total combines the fit's own 1σ with a camera-model systematic, in quadrature. The fit's 1σ
+comes from the Jacobian, scaled by max(1, χ²/dof). The systematic is the largest shift a dimension
+makes when V7's intrinsics are tied to the structure-from-motion calibration (method step 6,
+`fit/sfm_check.py`). Relative 1σ is taken against the dimension itself for sizes, and against the
+600 mm body for positions.
+
+With the systematic included, 23 of the 60 fitted dimensions meet the target (1 % for envelope and
+mating features, 2 % for visible ones). W and D count as met because the model uses the published
+values exactly.
+
+Most of the misses fall into three groups:
+- **Small features.** Their absolute 1σ is a few millimeters, but large relative to their size (the
+  light bar is 8.5 ± 0.7 mm).
+- **Depth-sensitive positions seen mainly in V7.** The tower's depth and y position carry 13 and
+  20 mm of camera systematic.
+- **Prior-dominated dimensions** (8): the steel furnace's two diameters, the gas column's depth, the
+  tower's width, the base block's extension, the Select arm's front end, the guard's height and the
+  KF clamp.
+
+The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ between 6.5 and 9.1 mm
+(1.0 to 1.3 %) depending on how the two fitted heights correlate.
+
+## What the evidence pins down
+
+- The footprint: 600 x 600 mm, published and matched exactly. The front face, the plinth, the light
+  bar, the panel joints, the bezel and the screen are fitted to within 1 to 4 mm. The screen leans back
+  15.7° in its recess, and its 160 x 89 mm window agrees with a 7 in. 16:9 panel.
+- The measuring position. The active furnace's housing axis is at (−96.5 ± 1.3, 253.9 ± 4.4). The sample
+  (bore) axis is 9.3 ± 1.3 mm to its right, at x = −87.2. Two features locate it independently, the
+  measuring head and the SiC furnace's finned cap (9.5 ± 1.3 mm), so the furnace housing is eccentric to
+  its bore.
+- The SiC furnace's rings, band and cap; the steel furnace's parked position and heights. The Select's
+  SiC furnace sits 16.8 ± 6 mm lower than the Supreme's.
+- The hoist tower's depth, height, cap and base block, fitted in three views.
+- The hoist travel, 200.9 ± 3.2 mm, and the lift column, Ø106.5 ± 5.8 mm, from S5 at 0:09. The lift and
+  then the swivel follow the S5 7:45 transcript: "I just have to move up the furnace and then swivel it
+  to the right and then we have the silicon carbide furnace which becomes active".
+
+## What is still guessed
+
+- **Height conflict.** At the published 600 mm width, the fitted heights put the highest point at
+  686.6 mm (the hoist cap, and the SiC cap's knob), 5.6 % above S3's 650 mm. That is several times the
+  fit's height uncertainty. S3 does not say what 650 is measured to. The furnace's top ring is at
+  602 mm, and the screen cross-check would make W about 580 to 585 mm if 650 were the true top. The model
+  keeps W = 600, and `build.py` checks only that 650 lies between the top ring and the highest point.
+- **Hoist travel.** 200.9 mm is the lift seen at 0:09. If that frame does not show the end of travel, it
+  is a lower bound. The predecessor TMA 402 opens 250 mm (S4: 650 (900) mm).
+- **Swivel axis**, (−99.6, 442.6) ± (9, 11) mm. The two 0:09 observations pull against each other
+  (normalized residuals 1.7 and −2.0). The axis falls 11 mm inside the tower's front face, and whether
+  the tower turns with the carrier is not visible.
+- **Steel furnace diameter** (prior-dominated) **and its top fittings.** The S1 render shows a ball valve
+  and an outlet. The real unit in S5 has a finned cap and a black hose.
+- **Measuring head and sample holder.** The dark Ø118 measuring head under the closed furnace in S1 p.1
+  does not appear under the raised furnace at 0:09. The Ø16 x 150 mm fused-silica holder is a
+  placeholder; S5 at 7:50 shows a thin holder under the active position.
+- **Rear panel, gas inlets, power, coolant and the H2Secure plumbing.** No source shows the back.
+  Nothing is modeled there; the KF port on the left side is the only connection with a position.
+- **Small items:** the side buttons (seen in V7 only), the feet (small in every view), the KF clamp size
+  (KF25 by eye), and the Select arm's front end.
+
+## Hand-offs for integration
+
+| Datum | Value (instrument frame, mm) |
+|---|---|
+| Sample (bore) axis | x −87.2, y 253.9; deck at z 284.8 |
+| Furnace underside | z 336.6 closed; 537.5 raised |
+| Highest point | 686.6 closed; 887.5 raised (900 if the travel is 250 as on the TMA 402) |
+| Swing envelope | center (−99.6, 442.6), outer radius 269.1, from −159° to −16°; z 336.6 to 882.5 |
+| Swapped parking | SiC furnace axis at (−275.9, 375.3); it overhangs the left side by 55 mm |
+| Tower footprint | x −154.4 to −66.4, y 431.8 to 593.9, top z 683.7 closed |
+| KF port | (−316, 350, 261.1), facing −x, KF25 (estimate) |
+
+The full list, with the feet plane, the front face and the screen center, is under `datums` in
+`part.yaml`.
+
+## Rebuild
+
+From the repository root, with Python 3.12 and CadQuery 2.8:
+
+```bash
+D=cad/library/netzsch/TMA512-Hyperion-Supreme
+python $D/fit/fit.py --out $D/fit/fit_result.json     # joint fit (needs no images)
+python $D/fit/silhouette.py --refs /tmp/refs           # needs the reference images in /tmp (not committed)
+python $D/fit/v9_hoist.py                              # raised-state pose and hoist
+python $D/fit/sfm_check.py                             # camera-model systematic (SfM intrinsics on V7)
+python $D/fit/make_part_yaml.py                        # part.yaml
+python $D/build.py --step $D/out --json                # checks, STEP files
+xvfb-run -a -s "-screen 0 1920x1080x24" python $D/render.py --clip /tmp/tma512_clip.mp4
+```

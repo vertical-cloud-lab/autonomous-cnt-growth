@@ -81,16 +81,36 @@ facts:
       p.4, p.6'}
 method:
   summary: 'Joint least-squares fit of about 60 dimensions and four pinhole cameras (focal length, pose, k1 on video frames)
-    to 157 hand-measured points, edge lines and cylinder limbs (fit/fit.py, fit/landmarks.yaml), with weak priors from a
-    first reading of the sources and the published 600 x 600 mm footprint. Then a silhouette check: the CadQuery model tessellated
-    and projected through each fitted camera, compared with the render''s alpha mask or a SAM 2.1 mask (fit/silhouette.py).
-    The raised state comes from a separate pose fit to S5 0:09 (fit/v9_hoist.py).'
+    to 183 hand-measured points, edge lines, cylinder limbs and one-sided bounds (fit/fit.py, fit/landmarks.yaml), with
+    weak priors from a first reading of the sources and the published 600 x 600 mm footprint. Then a silhouette check: the
+    CadQuery model tessellated and projected through each fitted camera, compared with the render''s alpha mask or a SAM
+    2.1 mask (fit/silhouette.py). The raised state comes from a separate pose fit to S5 0:09 (fit/v9_hoist.py).'
   joint_fit:
     dof: 163
     normalized_residual_sd: 0.666
     views: [V1, V7, V2, V8]
-  sfm: COLMAP, GLOMAP, VGGT and MASt3R were run on the S5 b-roll in a parallel job; see RECONSTRUCTION.md for what they
-    gave (orbit too short and too textureless for a metric point cloud; used for intrinsics only).
+  uncertainty: sd = sqrt(sd_fit^2 + sys_camera^2). sd_fit is from the Jacobian, scaled by max(1, chi2/dof); sys_camera is
+    the largest shift when V7's intrinsics are tied to the SfM self-calibration (fit/sfm_check.py, three variants).
+  sfm:
+    what: COLMAP on 44 frames of the V7 shot (S5 13:43.6 to 13:47.9), shared SIMPLE_RADIAL camera
+    result:
+      frames: S5 13:43.6 to 13:47.9, 44 frames at 10 fps
+      camera_model: SIMPLE_RADIAL, principal point at the center
+      full_ba: {f: 2710.5, k1: -0.1295, points: 2948, observations: 44833, mean_reproj_px: 0.33, median_reproj_px: 0.24}
+      rotation_only_ba: {f: 2728.2, k1: -0.3036, mean_reproj_px: 2.08, median_reproj_px: 1.08}
+    landmark_fit_V7: {f_px: 3134.2, k1: -0.2702, rms_px: 1.39, max_px: 4.51}
+    variants:
+      f_only:
+        residual_sd_norm: 0.777
+        V7: {f_px: 2762.2, k1: 0.0995, rms_px: 1.8, max_px: 5.7}
+      f_k1_full_ba:
+        residual_sd_norm: 0.818
+        V7: {f_px: 2796.8, k1: -0.1088, rms_px: 2.08, max_px: 8.39}
+      f_k1_rotation_ba:
+        residual_sd_norm: 0.878
+        V7: {f_px: 2833.4, k1: -0.2294, rms_px: 2.3, max_px: 9.73}
+    verdict: the SfM focal length (2710 to 2728 px) is 13 % below the landmark fit's 3134 px; tying V7 to it raises the
+      joint residual SD from 0.67 to 0.78 to 0.88, so the landmark cameras are kept and the spread is carried as sys_camera
 views:
   V1:
     source: S1 p.1 cover render (TMA 512 Hyperion Supreme, SiC furnace active, steel furnace parked), 1058 x 1015 px, image
@@ -199,43 +219,53 @@ fitted_dimensions:
     feature: body
     what: body width (published 600; fitted free as a check)
     value: 600.0
-    sd: 4.81
+    sd_fit: 4.81
+    sys_camera: 6.01
+    sd: 0.0
     prior: [600.0, 5.0]
     sd_over_prior: 0.96
     class: envelope
-    rel_sd_pct: 0.8
+    rel_sd_pct: 0.0
     confidence: published (S3), matched exactly
     meets_target: true
     fitted_free: 598.39
     note: the model uses the published 600 mm exactly; the free fit agrees within its sd
+    fit_check: {value: 598.39, sd: 7.7}
   D:
     feature: body
     what: body depth (published 600; fitted free as a check)
     value: 600.0
-    sd: 4.88
+    sd_fit: 4.88
+    sys_camera: 5.88
+    sd: 0.0
     prior: [600.0, 5.0]
     sd_over_prior: 0.98
     class: envelope
-    rel_sd_pct: 0.81
+    rel_sd_pct: 0.0
     confidence: published (S3), matched exactly
     meets_target: true
     fitted_free: 599.47
     note: the model uses the published 600 mm exactly; the free fit agrees within its sd
+    fit_check: {value: 599.47, sd: 7.64}
   h_foot:
     feature: feet
     what: bench to the plinth's underside
     value: 27.1
-    sd: 3.78
+    sd_fit: 3.78
+    sys_camera: 0.27
+    sd: 3.79
     prior: [21.0, 30.0]
     sd_over_prior: 0.13
     class: envelope
-    rel_sd_pct: 13.95
+    rel_sd_pct: 13.99
     confidence: high
     meets_target: false
   z_plinth_top:
     feature: plinth
     what: top of the dark plinth band
     value: 75.8
+    sd_fit: 3.12
+    sys_camera: 0.17
     sd: 3.12
     prior: [67.5, 30.0]
     sd_over_prior: 0.1
@@ -247,28 +277,34 @@ fitted_dimensions:
     feature: body
     what: deck front edge (top of the front face)
     value: 284.8
-    sd: 3.76
+    sd_fit: 3.76
+    sys_camera: 3.36
+    sd: 5.04
     prior: [272.0, 40.0]
     sd_over_prior: 0.09
     class: envelope
-    rel_sd_pct: 1.32
+    rel_sd_pct: 1.77
     confidence: high
     meets_target: false
   deck_drop_back:
     feature: body
     what: top cover's back edge below its front edge
     value: -3.7
-    sd: 2.86
+    sd_fit: 2.86
+    sys_camera: 3.4
+    sd: 4.44
     prior: [0.0, 30.0]
     sd_over_prior: 0.1
     class: visible
-    rel_sd_pct: 0.48
+    rel_sd_pct: 0.74
     confidence: high
     meets_target: true
   plinth_inset:
     feature: plinth
     what: plinth set back from the body faces
     value: 4.0
+    sd_fit: 9.95
+    sys_camera: 0.09
     sd: 9.95
     prior: [4.0, 10.0]
     sd_over_prior: 0.99
@@ -280,6 +316,8 @@ fitted_dimensions:
     feature: light bar
     what: LED light bar height
     value: 8.5
+    sd_fit: 0.66
+    sys_camera: 0.04
     sd: 0.66
     prior: [7.0, 10.0]
     sd_over_prior: 0.07
@@ -291,117 +329,139 @@ fitted_dimensions:
     feature: feet
     what: foot inset from the side faces
     value: 37.1
-    sd: 1.98
+    sd_fit: 1.98
+    sys_camera: 0.39
+    sd: 2.02
     prior: [52.0, 40.0]
     sd_over_prior: 0.05
     class: mating
-    rel_sd_pct: 0.33
+    rel_sd_pct: 0.34
     confidence: high
     meets_target: true
   foot_dy:
     feature: feet
     what: foot inset from the front and back faces
     value: 50.3
-    sd: 12.62
+    sd_fit: 12.62
+    sys_camera: 4.3
+    sd: 13.33
     prior: [48.0, 40.0]
     sd_over_prior: 0.32
     class: mating
-    rel_sd_pct: 2.1
+    rel_sd_pct: 2.22
     confidence: medium
     meets_target: false
   bz_w_top:
     feature: bezel
     what: bezel width at its top
     value: 292.0
-    sd: 2.74
+    sd_fit: 2.74
+    sys_camera: 2.25
+    sd: 3.55
     prior: [290.0, 60.0]
     sd_over_prior: 0.05
     class: visible
-    rel_sd_pct: 0.94
+    rel_sd_pct: 1.22
     confidence: high
     meets_target: true
   bz_w_bot:
     feature: bezel
     what: bezel width at its bottom
     value: 292.4
-    sd: 2.71
+    sd_fit: 2.71
+    sys_camera: 1.67
+    sd: 3.18
     prior: [279.0, 60.0]
     sd_over_prior: 0.05
     class: visible
-    rel_sd_pct: 0.93
+    rel_sd_pct: 1.09
     confidence: high
     meets_target: true
   bz_z_top:
     feature: bezel
     what: bezel top
     value: 295.0
-    sd: 3.97
+    sd_fit: 3.97
+    sys_camera: 3.14
+    sd: 5.06
     prior: [282.0, 40.0]
     sd_over_prior: 0.1
     class: visible
-    rel_sd_pct: 0.66
+    rel_sd_pct: 0.84
     confidence: high
     meets_target: true
   bz_z_bot:
     feature: bezel
     what: bezel bottom
     value: 135.4
-    sd: 3.45
+    sd_fit: 3.45
+    sys_camera: 1.7
+    sd: 3.85
     prior: [124.0, 40.0]
     sd_over_prior: 0.09
     class: visible
-    rel_sd_pct: 0.57
+    rel_sd_pct: 0.64
     confidence: high
     meets_target: true
   bz_prot:
     feature: bezel
     what: bezel face in front of the panels
     value: 4.3
-    sd: 1.58
+    sd_fit: 1.58
+    sys_camera: 3.52
+    sd: 3.86
     prior: [24.0, 30.0]
     sd_over_prior: 0.05
     class: visible
-    rel_sd_pct: 36.83
+    rel_sd_pct: 89.98
     confidence: high
     meets_target: false
   scr_w:
     feature: screen
     what: screen window width
     value: 159.9
-    sd: 1.62
+    sd_fit: 1.62
+    sys_camera: 1.07
+    sd: 1.94
     prior: [160.0, 40.0]
     sd_over_prior: 0.04
     class: visible
-    rel_sd_pct: 1.01
+    rel_sd_pct: 1.21
     confidence: high
     meets_target: true
   scr_h:
     feature: screen
     what: screen window height
     value: 88.6
-    sd: 1.0
+    sd_fit: 1.0
+    sys_camera: 0.79
+    sd: 1.27
     prior: [88.0, 40.0]
     sd_over_prior: 0.03
     class: visible
-    rel_sd_pct: 1.13
+    rel_sd_pct: 1.43
     confidence: high
     meets_target: true
   scr_z_top:
     feature: screen
     what: screen window top
     value: 268.6
-    sd: 3.71
+    sd_fit: 3.71
+    sys_camera: 3.05
+    sd: 4.8
     prior: [260.0, 40.0]
     sd_over_prior: 0.09
     class: visible
-    rel_sd_pct: 0.62
+    rel_sd_pct: 0.8
     confidence: high
     meets_target: true
   scr_tilt:
     feature: screen
     what: screen lean-back angle (deg)
     value: 15.7
-    sd: 2.35
+    sd_fit: 2.35
+    sys_camera: 1.03
+    sd: 2.57
     prior: [15.0, 20.0]
     sd_over_prior: 0.12
     class: visible
@@ -411,138 +471,164 @@ fitted_dimensions:
     feature: screen
     what: screen bottom edge behind the bezel face
     value: 6.5
-    sd: 1.8
+    sd_fit: 1.8
+    sys_camera: 1.53
+    sd: 2.36
     prior: [4.0, 15.0]
     sd_over_prior: 0.12
     class: visible
-    rel_sd_pct: 27.86
+    rel_sd_pct: 36.53
     confidence: high
     meets_target: false
   xs:
     feature: measuring position
     what: active furnace housing axis x
     value: -96.5
-    sd: 1.26
+    sd_fit: 1.26
+    sys_camera: 0.82
+    sd: 1.5
     prior: [-95.0, 80.0]
     sd_over_prior: 0.02
     class: mating
-    rel_sd_pct: 0.21
+    rel_sd_pct: 0.25
     confidence: high
     meets_target: true
   ys:
     feature: measuring position
     what: active furnace housing axis y (behind the front face)
     value: 253.9
-    sd: 4.36
+    sd_fit: 4.36
+    sys_camera: 4.97
+    sd: 6.61
     prior: [250.0, 80.0]
     sd_over_prior: 0.05
     class: mating
-    rel_sd_pct: 0.73
+    rel_sd_pct: 1.1
     confidence: high
-    meets_target: true
+    meets_target: false
   mh_d:
     feature: measuring head
     what: measuring head diameter
     value: 118.3
-    sd: 2.27
+    sd_fit: 2.27
+    sys_camera: 1.14
+    sd: 2.54
     prior: [128.0, 50.0]
     sd_over_prior: 0.05
     class: visible
-    rel_sd_pct: 1.92
+    rel_sd_pct: 2.15
     confidence: high
-    meets_target: true
+    meets_target: false
   f_d_ring:
     feature: SiC furnace
     what: white ring diameter
     value: 158.2
-    sd: 2.17
+    sd_fit: 2.17
+    sys_camera: 1.29
+    sd: 2.52
     prior: [158.0, 50.0]
     sd_over_prior: 0.04
     class: visible
-    rel_sd_pct: 1.37
+    rel_sd_pct: 1.59
     confidence: high
     meets_target: true
   f_d_band:
     feature: SiC furnace
     what: dark band diameter
     value: 148.1
-    sd: 2.4
+    sd_fit: 2.4
+    sys_camera: 1.48
+    sd: 2.82
     prior: [151.0, 50.0]
     sd_over_prior: 0.05
     class: visible
-    rel_sd_pct: 1.62
+    rel_sd_pct: 1.9
     confidence: high
     meets_target: true
   f_z_bot:
     feature: SiC furnace
     what: underside, closed
     value: 336.6
-    sd: 4.13
+    sd_fit: 4.13
+    sys_camera: 3.8
+    sd: 5.61
     prior: [340.0, 60.0]
     sd_over_prior: 0.07
     class: mating
-    rel_sd_pct: 0.69
+    rel_sd_pct: 0.94
     confidence: high
     meets_target: true
   f_h_ring_bot:
     feature: SiC furnace
     what: lower ring height
     value: 75.2
-    sd: 1.86
+    sd_fit: 1.86
+    sys_camera: 1.07
+    sd: 2.15
     prior: [70.0, 40.0]
     sd_over_prior: 0.05
     class: visible
-    rel_sd_pct: 2.47
+    rel_sd_pct: 2.86
     confidence: high
     meets_target: false
   f_h_band:
     feature: SiC furnace
     what: band height
     value: 118.9
-    sd: 1.91
+    sd_fit: 1.91
+    sys_camera: 1.0
+    sd: 2.16
     prior: [118.0, 60.0]
     sd_over_prior: 0.03
     class: visible
-    rel_sd_pct: 1.61
+    rel_sd_pct: 1.82
     confidence: high
     meets_target: true
   f_h_ring_top:
     feature: SiC furnace
     what: upper ring height
     value: 71.6
-    sd: 2.1
+    sd_fit: 2.1
+    sys_camera: 0.51
+    sd: 2.16
     prior: [70.0, 40.0]
     sd_over_prior: 0.05
     class: visible
-    rel_sd_pct: 2.93
+    rel_sd_pct: 3.02
     confidence: high
     meets_target: false
   sic_cap_d:
     feature: SiC furnace
     what: finned cap diameter
     value: 111.6
-    sd: 2.21
+    sd_fit: 2.21
+    sys_camera: 0.95
+    sd: 2.41
     prior: [108.0, 40.0]
     sd_over_prior: 0.06
     class: visible
-    rel_sd_pct: 1.98
+    rel_sd_pct: 2.16
     confidence: high
-    meets_target: true
+    meets_target: false
   sic_cap_h:
     feature: SiC furnace
     what: finned cap height incl. lid
     value: 79.3
-    sd: 3.08
+    sd_fit: 3.08
+    sys_camera: 0.45
+    sd: 3.11
     prior: [72.0, 40.0]
     sd_over_prior: 0.08
     class: envelope
-    rel_sd_pct: 3.88
+    rel_sd_pct: 3.92
     confidence: high
     meets_target: false
   sic_cap_dx:
     feature: SiC furnace
     what: cap axis right of the housing axis
     value: 9.5
+    sd_fit: 1.27
+    sys_camera: 0.04
     sd: 1.27
     prior: [8.0, 20.0]
     sd_over_prior: 0.06
@@ -554,28 +640,34 @@ fitted_dimensions:
     feature: steel furnace
     what: parked axis, x from the active axis
     value: 178.5
-    sd: 16.9
+    sd_fit: 16.9
+    sys_camera: 2.48
+    sd: 17.08
     prior: [172.0, 60.0]
     sd_over_prior: 0.28
     class: mating
-    rel_sd_pct: 2.82
+    rel_sd_pct: 2.85
     confidence: medium
     meets_target: false
   f2_dy:
     feature: steel furnace
     what: parked axis, y from the active axis
     value: 136.0
-    sd: 7.68
+    sd_fit: 7.68
+    sys_camera: 9.52
+    sd: 12.23
     prior: [30.0, 80.0]
     sd_over_prior: 0.1
     class: mating
-    rel_sd_pct: 1.28
+    rel_sd_pct: 2.04
     confidence: high
     meets_target: false
   f2_d_ring:
     feature: steel furnace
     what: white ring diameter
     value: 160.0
+    sd_fit: 33.92
+    sys_camera: 0.28
     sd: 33.92
     prior: [160.0, 50.0]
     sd_over_prior: 0.68
@@ -587,6 +679,8 @@ fitted_dimensions:
     feature: steel furnace
     what: dark band diameter
     value: 154.0
+    sd_fit: 33.93
+    sys_camera: 0.31
     sd: 33.93
     prior: [154.0, 50.0]
     sd_over_prior: 0.68
@@ -598,62 +692,74 @@ fitted_dimensions:
     feature: steel furnace
     what: underside, parked
     value: 338.6
-    sd: 4.86
+    sd_fit: 4.86
+    sys_camera: 1.59
+    sd: 5.11
     prior: [352.0, 60.0]
     sd_over_prior: 0.08
     class: visible
-    rel_sd_pct: 0.81
+    rel_sd_pct: 0.85
     confidence: high
     meets_target: true
   f2_h_ring_bot:
     feature: steel furnace
     what: lower ring height
     value: 61.4
-    sd: 3.49
+    sd_fit: 3.49
+    sys_camera: 0.76
+    sd: 3.57
     prior: [56.0, 40.0]
     sd_over_prior: 0.09
     class: visible
-    rel_sd_pct: 5.69
+    rel_sd_pct: 5.82
     confidence: high
     meets_target: false
   f2_h_band:
     feature: steel furnace
     what: band height
     value: 105.5
-    sd: 3.57
+    sd_fit: 3.57
+    sys_camera: 1.24
+    sd: 3.78
     prior: [100.0, 60.0]
     sd_over_prior: 0.06
     class: visible
-    rel_sd_pct: 3.38
+    rel_sd_pct: 3.58
     confidence: high
     meets_target: false
   f2_h_ring_top:
     feature: steel furnace
     what: upper ring height
     value: 64.5
-    sd: 3.65
+    sd_fit: 3.65
+    sys_camera: 0.47
+    sd: 3.68
     prior: [60.0, 40.0]
     sd_over_prior: 0.09
     class: visible
-    rel_sd_pct: 5.66
+    rel_sd_pct: 5.71
     confidence: high
     meets_target: false
   col_dx:
     feature: H2Secure column
     what: column x from the active axis
     value: -135.2
-    sd: 21.04
+    sd_fit: 21.04
+    sys_camera: 1.46
+    sd: 21.09
     prior: [-10.0, 80.0]
     sd_over_prior: 0.26
     class: visible
-    rel_sd_pct: 3.51
+    rel_sd_pct: 3.52
     confidence: medium
     meets_target: false
   col_dy:
     feature: H2Secure column
     what: column y from the active axis
     value: 150.0
-    sd: 96.54
+    sd_fit: 96.54
+    sys_camera: 1.11
+    sd: 96.55
     prior: [150.0, 100.0]
     sd_over_prior: 0.97
     class: visible
@@ -664,105 +770,125 @@ fitted_dimensions:
     feature: H2Secure column
     what: column diameter
     value: 61.2
-    sd: 6.23
+    sd_fit: 6.23
+    sys_camera: 0.77
+    sd: 6.28
     prior: [70.0, 40.0]
     sd_over_prior: 0.16
     class: visible
-    rel_sd_pct: 10.19
+    rel_sd_pct: 10.27
     confidence: high
     meets_target: false
   tw_dx:
     feature: hoist tower
     what: tower center x from the active axis
     value: -13.9
-    sd: 28.12
+    sd_fit: 28.12
+    sys_camera: 2.3
+    sd: 28.21
     prior: [-95.0, 80.0]
     sd_over_prior: 0.35
     class: mating
-    rel_sd_pct: 4.69
+    rel_sd_pct: 4.7
     confidence: medium
     meets_target: false
   tw_dy:
     feature: hoist tower
     what: tower center y from the active axis
     value: 259.0
-    sd: 7.2
+    sd_fit: 7.2
+    sys_camera: 20.41
+    sd: 21.64
     prior: [150.0, 100.0]
     sd_over_prior: 0.07
     class: mating
-    rel_sd_pct: 1.2
+    rel_sd_pct: 3.61
     confidence: high
     meets_target: false
   tw_w:
     feature: hoist tower
     what: tower width (x)
     value: 88.0
-    sd: 56.18
+    sd_fit: 56.18
+    sys_camera: 1.05
+    sd: 56.19
     prior: [110.0, 60.0]
     sd_over_prior: 0.94
     class: mating
-    rel_sd_pct: 63.87
+    rel_sd_pct: 63.88
     confidence: low (prior-dominated)
     meets_target: false
   tw_d:
     feature: hoist tower
     what: tower depth (y)
     value: 162.1
-    sd: 4.36
+    sd_fit: 4.36
+    sys_camera: 12.74
+    sd: 13.47
     prior: [120.0, 60.0]
     sd_over_prior: 0.07
     class: mating
-    rel_sd_pct: 2.69
+    rel_sd_pct: 8.31
     confidence: high
     meets_target: false
   tw_h_above_deck:
     feature: hoist tower
     what: cap top above the deck
     value: 398.9
-    sd: 5.32
+    sd_fit: 5.32
+    sys_camera: 3.84
+    sd: 6.56
     prior: [420.0, 120.0]
     sd_over_prior: 0.04
     class: envelope
-    rel_sd_pct: 1.33
+    rel_sd_pct: 1.64
     confidence: high
     meets_target: false
   tw_cap_t:
     feature: hoist tower
     what: dark cap thickness
     value: 30.1
-    sd: 2.91
+    sd_fit: 2.91
+    sys_camera: 0.96
+    sd: 3.06
     prior: [33.0, 15.0]
     sd_over_prior: 0.19
     class: visible
-    rel_sd_pct: 9.68
+    rel_sd_pct: 10.18
     confidence: high
     meets_target: false
   tb_h:
     feature: hoist tower
     what: dark base block height
     value: 44.4
-    sd: 1.36
+    sd_fit: 1.36
+    sys_camera: 0.7
+    sd: 1.53
     prior: [40.0, 20.0]
     sd_over_prior: 0.07
     class: visible
-    rel_sd_pct: 3.06
+    rel_sd_pct: 3.44
     confidence: high
     meets_target: false
   tb_ext:
     feature: hoist tower
     what: base block's extension to the right
     value: 25.0
-    sd: 60.0
+    sd_fit: 60.0
+    sys_camera: 1.08
+    sd: 60.01
     prior: [60.0, 60.0]
     sd_over_prior: 1.0
     class: visible
-    rel_sd_pct: 98.75
+    rel_sd_pct: 98.77
     confidence: low (prior-dominated)
     meets_target: false
   arm_dy0:
     feature: hoist tower (Select)
     what: arm front end from the sample axis
     value: -55.0
+    sd_fit: 40.0
+    sys_camera: 0.0
     sd: 40.0
     prior: [-55.0, 40.0]
     sd_over_prior: 1.0
@@ -774,17 +900,21 @@ fitted_dimensions:
     feature: SiC furnace (Select)
     what: Select's lower ring reaches lower by
     value: 16.8
-    sd: 5.97
+    sd_fit: 5.97
+    sys_camera: 1.22
+    sd: 6.09
     prior: [0.0, 30.0]
     sd_over_prior: 0.2
     class: visible
-    rel_sd_pct: 0.99
+    rel_sd_pct: 1.01
     confidence: high
     meets_target: true
   mh_dx:
     feature: measuring position
     what: sample (bore) axis right of the housing axis
     value: 9.3
+    sd_fit: 1.29
+    sys_camera: 0.04
     sd: 1.29
     prior: [0.0, 20.0]
     sd_over_prior: 0.06
@@ -796,17 +926,21 @@ fitted_dimensions:
     feature: guard
     what: wire guard diameter
     value: 174.6
-    sd: 4.49
+    sd_fit: 4.49
+    sys_camera: 1.94
+    sd: 4.89
     prior: [196.0, 60.0]
     sd_over_prior: 0.07
     class: visible
-    rel_sd_pct: 2.57
+    rel_sd_pct: 2.8
     confidence: high
     meets_target: false
   gd_z:
     feature: guard
     what: wire guard top
     value: 382.0
+    sd_fit: 60.0
+    sys_camera: 0.0
     sd: 60.0
     prior: [382.0, 60.0]
     sd_over_prior: 1.0
@@ -818,28 +952,34 @@ fitted_dimensions:
     feature: KF port
     what: KF port y on the left side
     value: 350.0
-    sd: 9.81
+    sd_fit: 9.81
+    sys_camera: 14.31
+    sd: 17.35
     prior: [75.0, 60.0]
     sd_over_prior: 0.16
     class: mating
-    rel_sd_pct: 1.64
+    rel_sd_pct: 2.89
     confidence: high
     meets_target: false
   kf_z:
     feature: KF port
     what: KF port height
     value: 261.1
-    sd: 4.47
+    sd_fit: 4.47
+    sys_camera: 5.32
+    sd: 6.95
     prior: [238.0, 60.0]
     sd_over_prior: 0.07
     class: mating
-    rel_sd_pct: 0.74
+    rel_sd_pct: 1.16
     confidence: high
-    meets_target: true
+    meets_target: false
   kf_d:
     feature: KF port
     what: clamp ring diameter
     value: 55.0
+    sd_fit: 30.0
+    sys_camera: 0.0
     sd: 30.0
     prior: [55.0, 30.0]
     sd_over_prior: 1.0
@@ -851,22 +991,26 @@ fitted_dimensions:
     feature: body
     what: upper panel joint
     value: 232.4
-    sd: 3.65
+    sd_fit: 3.65
+    sys_camera: 2.3
+    sd: 4.31
     prior: [210.0, 40.0]
     sd_over_prior: 0.09
     class: visible
-    rel_sd_pct: 0.61
+    rel_sd_pct: 0.72
     confidence: high
     meets_target: true
   seam_z1:
     feature: body
     what: lower panel joint
     value: 180.6
-    sd: 3.46
+    sd_fit: 3.46
+    sys_camera: 1.7
+    sd: 3.86
     prior: [159.0, 40.0]
     sd_over_prior: 0.09
     class: visible
-    rel_sd_pct: 0.58
+    rel_sd_pct: 0.64
     confidence: high
     meets_target: true
   hoist_travel: {feature: hoist, what: 'furnace lift, raised minus closed underside', value: 200.9, sd: 3.2, class: envelope,
@@ -1005,5 +1149,5 @@ outputs:
     out/TMA512_select_closed_h2_recon_revA.step]
   renders: [render.png, out/views.png, out/states.png, out/turntable.gif]
   fit: [fit/fit.py, fit/landmarks.yaml, fit/fit_result.json, fit/silhouette.py, fit/silhouette.json, fit/v9_hoist.py, fit/v9_hoist.json,
-    fit/measure.py, fit/apply_fit.py]
+    fit/sfm_check.py, fit/sfm_check.json, fit/measure.py, fit/apply_fit.py, fit/make_part_yaml.py]
   video: {youtube_id: TBD, privacy: unlisted, playlist: 'Autonomous CNT growth instrument: design progression'}

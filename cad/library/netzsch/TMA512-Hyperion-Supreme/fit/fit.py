@@ -230,6 +230,11 @@ def build_problem(cfg, view_names, free_names, p0):
         p, cams = unpack(x)
         res = list((x[: len(free_names)] - prior0) / sig)
         for v, cam in zip(views, cams):
+            ip = v.get("intrinsics_prior")      # e.g. SfM self-calibration of the same shot
+            if ip:
+                res.append((math.log(cam.f) - math.log(ip["f"])) / (ip["f_sd"] / ip["f"]))
+                if v.get("fit_k1") and "k1" in ip:
+                    res.append((cam.k1 - ip["k1"]) / ip["k1_sd"])
             pv = geom.for_config(p, view_config(v))
             L, LN, LM = geom.landmarks(pv), geom.lines(pv), geom.limbs(pv)
             for ob in v["obs"]:

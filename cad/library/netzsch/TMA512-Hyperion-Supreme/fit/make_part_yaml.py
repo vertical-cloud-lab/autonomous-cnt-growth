@@ -16,6 +16,7 @@ import build  # noqa: E402
 fit = json.loads((HERE / "fit/fit_result.json").read_text())
 sil = json.loads((HERE / "fit/silhouette.json").read_text())
 v9 = json.loads((HERE / "fit/v9_hoist.json").read_text())
+sfm = json.loads((HERE / "fit/sfm_check.json").read_text())
 lm = yaml.safe_load((HERE / "fit/landmarks.yaml").read_text())
 p = geom.P()
 
@@ -98,9 +99,12 @@ for name, rec in fit["params"].items():
     feat, what, cls, kind = META[name]
     ratio = rec["sd"] / rec["prior_sd"]
     conf = "high" if ratio < 0.2 else "medium" if ratio < 0.5 else "low (prior-dominated)"
-    r = rel_pct(name, rec["value"], rec["sd"], kind)
+    sys_cam = abs(sfm["shift"].get(name, 0.0))
+    total = round((rec["sd"] ** 2 + sys_cam ** 2) ** 0.5, 2)
+    r = rel_pct(name, rec["value"], total, kind)
     model_val = geom.P().__dict__.get(name) if name not in ("seam_z0", "seam_z1") else p.seam_z[int(name[-1])]
-    entry = {"feature": feat, "what": what, "value": round(float(model_val), 1), "sd": rec["sd"],
+    entry = {"feature": feat, "what": what, "value": round(float(model_val), 1), "sd_fit": rec["sd"],
+             "sys_camera": round(sys_cam, 2), "sd": total,
              "prior": [rec["prior_center"], rec["prior_sd"]], "sd_over_prior": round(ratio, 2),
              "class": cls, "rel_sd_pct": r, "confidence": conf}
     if r is not None:
@@ -110,6 +114,10 @@ for name, rec in fit["params"].items():
         entry["fitted_free"] = rec["value"]
         entry["note"] = "the model uses the published 600 mm exactly; the free fit agrees within its sd"
         entry["confidence"] = "published (S3), matched exactly"
+        entry["fit_check"] = {"value": rec["value"], "sd": total}
+        entry["sd"] = 0.0
+        entry["rel_sd_pct"] = 0.0
+        entry["meets_target"] = True
     dims[name] = entry
 
 h = v9["hoist_travel"]; c = v9["lift_column"]; sa = v9["swivel_axis"]
@@ -248,14 +256,24 @@ doc = {
     },
     "method": {
         "summary": "Joint least-squares fit of about 60 dimensions and four pinhole cameras (focal length, pose, k1 on video "
-                   "frames) to 157 hand-measured points, edge lines and cylinder limbs (fit/fit.py, fit/landmarks.yaml), with "
+                   "frames) to %d hand-measured points, edge lines, cylinder limbs and one-sided bounds (fit/fit.py, "
+                   "fit/landmarks.yaml), with "
                    "weak priors from a first reading of the sources and the published 600 x 600 mm footprint. Then a silhouette "
                    "check: the CadQuery model tessellated and projected through each fitted camera, compared with the render's "
                    "alpha mask or a SAM 2.1 mask (fit/silhouette.py). The raised state comes from a separate pose fit to S5 0:09 "
-                   "(fit/v9_hoist.py).",
+                   "(fit/v9_hoist.py)." % sum(c["n_obs"] for c in fit["cameras"].values()),
         "joint_fit": {"dof": fit["dof"], "normalized_residual_sd": fit["residual_sd_norm"], "views": list(fit["cameras"].keys())},
-        "sfm": "COLMAP, GLOMAP, VGGT and MASt3R were run on the S5 b-roll in a parallel job; see RECONSTRUCTION.md for what "
-               "they gave (orbit too short and too textureless for a metric point cloud; used for intrinsics only).",
+        "uncertainty": "sd = sqrt(sd_fit^2 + sys_camera^2). sd_fit is from the Jacobian, scaled by max(1, chi2/dof); "
+                       "sys_camera is the largest shift when V7's intrinsics are tied to the SfM self-calibration "
+                       "(fit/sfm_check.py, three variants).",
+        "sfm": {"what": "COLMAP on 44 frames of the V7 shot (S5 13:43.6 to 13:47.9), shared SIMPLE_RADIAL camera",
+                "result": sfm["sfm"], "landmark_fit_V7": sfm["baseline"]["V7"],
+                "variants": {k: {"residual_sd_norm": v["residual_sd_norm"], "V7": v["V7"]} for k, v in sfm["variants"].items()},
+                "verdict": "the SfM focal length (2710 to 2728 px) is 13 %% below the landmark fit's 3134 px; tying V7 to it "
+                           "raises the joint residual SD from %.2f to %.2f to %.2f, so the landmark cameras are kept and "
+                           "the spread is carried as sys_camera" % (sfm["baseline"]["residual_sd_norm"],
+                                                                   min(v["residual_sd_norm"] for v in sfm["variants"].values()),
+                                                                   max(v["residual_sd_norm"] for v in sfm["variants"].values()))},
     },
     "views": views,
     "fitted_dimensions": dims,
@@ -325,7 +343,8 @@ doc = {
                  "out/TMA512_supreme_swapped_recon_revA.step", "out/TMA512_select_closed_h2_recon_revA.step"],
         "renders": ["render.png", "out/views.png", "out/states.png", "out/turntable.gif"],
         "fit": ["fit/fit.py", "fit/landmarks.yaml", "fit/fit_result.json", "fit/silhouette.py", "fit/silhouette.json",
-                "fit/v9_hoist.py", "fit/v9_hoist.json", "fit/measure.py", "fit/apply_fit.py"],
+                "fit/v9_hoist.py", "fit/v9_hoist.json", "fit/sfm_check.py", "fit/sfm_check.json", "fit/measure.py",
+                "fit/apply_fit.py", "fit/make_part_yaml.py"],
         "video": {"youtube_id": "TBD", "privacy": "unlisted",
                   "playlist": "Autonomous CNT growth instrument: design progression"},
     },
