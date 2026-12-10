@@ -22,7 +22,7 @@ CONF = {"CD": "high (printed on Ocean's drawing)", "CDm": "high (measured from t
         "FIT": "medium-high (fitted in calibrated photos)", "EST": "low (estimated, not measured)"}
 SRC = {"CD": "CD_ORP-XXX / CD_ORP-LWD-47", "CDm": "CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)",
        "STD": "IEC-61754-13", "PS": "product-sheet, series-page, lens-barrel-page",
-       "FIT": "photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)", "EST": "agent estimate"}
+       "FIT": "photo fits (recon/fit_views.py, plug_profile.py, plug_detail.py, side_residuals.py)", "EST": "agent estimate"}
 
 
 def r(x, n=3):
@@ -37,6 +37,7 @@ def main():
     side = json.load(open(HERE / "side_residuals.json"))
     vg = json.load(open(HERE / "vggt_intrinsics.json"))
     detail = json.load(open(HERE / "plug_detail.json"))
+    cl = json.load(open(HERE / "closed_loop_width.json"))
     yt = json.load(open(HERE / "youtube.json")) if (HERE / "youtube.json").exists() else {}
 
     sources = []
@@ -58,11 +59,12 @@ def main():
     fitted = [
         {"dimension": "body width (X)", "published": "24.4 (product sheet 0.96 in.)", "drawn": 23.238,
          "photo_fits": {v: sv[v]["width_mm"] for v in ("P1", "P2", "V2_6.5_vggt_f", "P3") if "width_mm" in sv.get(v, {})},
-         "model": b.v("body_w"), "uncertainty": "+-0.07 (P1 and V2 are independent; P2 is the P1 photograph at 0.4 scale; P3 is the far, 3 px/mm view and reads 0.8 low)",
-         "basis": "signed silhouette residuals on both long sides (recon/side_residuals.py); the sheet's 24.4 would show as +0.58 mm a side and is ruled out"},
+         "model": b.v("body_w"), "uncertainty": "drawn (0.915 in.); the photos give 23.1 +- 0.4 after the closed-loop correction (P1 23.5, V2 22.7; P2 is the P1 photograph at 0.4 scale; P3, the far 3 px/mm view, is left out)",
+         "closed_loop": {"sensitivity": cl["sensitivity"], "runs": [{k: r_[k] for k in ("view", "w_true", "width_reported_mm", "fit_f", "fit_iou")} for r_ in cl["runs"]]},
+         "basis": "signed silhouette residuals on both long sides (recon/side_residuals.py). A re-fitted camera absorbs 78 to 84 % of a width change (recon/closed_loop_width.py), so the photos are consistent with the drawing and put the sheet's 24.4 about 3 sigma away, but do not rule it out on their own"},
         {"dimension": "body length (Z, without the boss)", "published": "57.2 (product sheet 2.25 in.; matches neither 54.0 nor 58.5 with the boss)", "drawn": 54.00,
          "photo_fits": {v: sv[v]["length_mm"] for v in ("P1", "P2", "V2_6.5_vggt_f", "P3") if "length_mm" in sv.get(v, {})},
-         "model": b.v("body_len"), "uncertainty": "+-0.13", "basis": "rear and front face residuals"},
+         "model": b.v("body_len"), "uncertainty": "drawn; the photos are consistent (not closed-loop tested)", "basis": "rear and front face residuals; the width test's low sensitivity probably applies"},
         {"dimension": "body height (Y)", "published": "14.7 (0.58 in.)", "drawn": 14.738, "photo_fits": None,
          "model": b.v("body_h"), "uncertainty": "exact (published)", "basis": "drawing; the photos see the top and bottom edges too rarely to test it"},
         {"dimension": "shaft diameter (method check)", "published": "9.525 (3/8 in.)", "drawn": 9.525,
@@ -191,7 +193,7 @@ def main():
                                "photograph too (P2 = P1 x 0.400): their fits, made with different assumed principal points "
                                "(58 and 56 px apart in P1 pixels), give f within 1.2 % of each other."),
         },
-        "targets": {"envelope and mating features (1 %)": "met: body, boss, shaft, receptacles, LWD barrel and collar are Ocean's drawn values; photos agree within 0.3 %",
+        "targets": {"envelope and mating features (1 %)": "met: body, boss, shaft, receptacles, LWD barrel and collar are Ocean's drawn values; the photos are consistent with them (drawn diameters to 1 %, the body's width only to +-0.4 mm: closed-loop test)",
                     "visible features (2 %)": "met for the plug grip (1.9 %) and sleeve (1.0 %); knurl, front band, armor pitch and sleeve hole now fitted (5 to 10 %); not met for the armor diameter (3 %), taper length, front band diameter, lens recess (estimates)",
                     "published dimensions exact": "yes: 23.238, 14.738, 9.525, 50.801, 66.530, 117.331, 25.400, 28.575, 98.370, 11.113"},
         "still_guessed": ["plug nut's plain front band diameter (9.3): its limb is hidden by the body or the other plug in every view; dia >= 9.0 forced by the M8 thread (its length, 4.4, is fitted)",

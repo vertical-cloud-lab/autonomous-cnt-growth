@@ -4,8 +4,10 @@
 
 Each view was calibrated with the drawing's body (54.0 x 23.238 x 14.738 mm) and shaft. If the real body
 were wider (the product sheet says 0.96 in. = 24.4 mm), the model's contour along both long sides would
-sit inside the photo's silhouette by about (24.4 - 23.238) / 2 = 0.58 mm, the same sign on both sides;
-the pose cannot absorb it without also misfitting the shaft. Residual > 0: model outside the photo.
+sit inside the photo's silhouette, the same sign on both sides. The camera fit absorbs most of that, though:
+recon/closed_loop_width.py shows that a 24.4 mm body re-fitted with the drawn model reads 23.48 (P1) and
+23.43 (V2), not 24.4 (sensitivity 0.22 and 0.16; the control reads 23.225 and 23.249). Divide a reading's
+departure from the control by the sensitivity to get the true width. Residual > 0: model outside the photo.
 Writes recon/side_residuals.json.
 """
 import sys, json
