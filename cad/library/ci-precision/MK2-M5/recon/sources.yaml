@@ -1,0 +1,132 @@
+# Sources for the CI Precision MK2-M5 head reconstruction (run 10 of PR 40, resumed 2026-12-10).
+# Nothing third-party is committed: images, PDFs and video stay in /tmp/src on the runner.
+# fetch_sources.py re-downloads every file below into /tmp/src and checks its sha256 (first 16 hex).
+# Live-site URLs were read on 2026-12-10, when www.ciprecision.com answered again (it returned 502
+# earlier the same day). Archive URLs: https://web.archive.org/web/<timestamp>/<original>.
+documents:
+  - id: S1
+    what: "Maker's MK2-M5 Head page (2017 capture 20170605143216)"
+    url: "http://www.ciprecision.com:80/br/view-recording-microbalance-product/mk2-m5-head/"
+    gives: "movement on a rigid aluminum block with two hang-down ports and a vacuum port; vacuum-tight cylindrical aluminum enclosure (stainless optional); double-sided movement, two lattice arms, optical position detector, force coil; 'suitable fixing points for mounting'; 5 g capacity; to 1e-6 torr"
+    confidence: high (text)
+  - id: S2
+    what: "Maker's 2017 accessory pages: head cover O-ring, flange O-ring, S35 joint O-ring, S35 joint clips, connection cables, standard universal attachment"
+    url: "http://www.ciprecision.com/br/view-recording-microbalance-product/<page>/ (captures 20170606051741, 20170606052011, 20170606051811, 20170609102426, 20170608050632, 20170608051126)"
+    gives: "cover O-ring sealed to the base plate; each port fitting O-ring sealed to the plate (flange O-ring); hang-down joints are S35 spherical O-ring joints held by S35 clips; two cables from the head to the DISBAL (balance, and the head's temperature control)"
+    confidence: high (text)
+  - id: S3
+    what: "DISBAL control unit technical specification (capture 20120920054329)"
+    url: "http://www.ciprecision.com:80/en/view-recording-microbalance-product/disbal-control-unit/technical-specification/"
+    gives: "DISBAL 260 W x 285 D x 100 H mm: the calibrated box in P2 and P10"
+    confidence: high
+  - id: S11
+    what: "Maker's datasheet 'CI Microbalance Kits MK2-M5, Technical details, DataRM V1.0 Aug12' (PowerPoint, 2 slides)"
+    url: "https://www.ciprecision.com/wp-content/uploads/2018/04/RM-Datasheet-final-version-5Sept12.pptx"
+    sha256_16: ed56f51e2e90426f
+    gives: "symmetrical beam, 2-pan; aluminum vacuum enclosure, thermally stabilized option; ARM RADIUS 40 mm (so the two hang-downs are 80 mm apart); capacity 5 g + 5 g counterweight; range +-100 or +-500 mg; 'Vacuum Flange / Joints: Edwards NW10 flange fitting / S35 greaseless O-ring joint'; enclosure temperature 27 or 32 C; movement max 80 C; vacuum limit 1e-6 torr"
+    confidence: high (published numbers)
+  - id: S12
+    what: "Recording Microbalance brochure v1.3 (PDF, 4 pages, created 2017-08, modified 2021-03)"
+    url: "https://www.ciprecision.com/wp-content/uploads/2018/04/RM-Brochure-v1.3.pdf"
+    sha256_16: 47f4fba131fc21b6
+    gives: "no dimensions ('Contact us for more product information, specifications, dimensions and prices'); p. 3 system schematic (MK2 balance head, universal attachment, furnace, DISBAL), not to scale; photos of P1, P9 and lab views"
+    confidence: high (text); schematic not to scale
+  - id: S13
+    what: "Live product page, Recording Microbalances (read 2026-12-10)"
+    url: "https://www.ciprecision.com/products/recording-microbalances/"
+    gives: "load capacity up to 5 g; the head is a free-standing instrument connected to the DISBAL; brochure behind a contact form (not used)"
+    confidence: high (text)
+  - id: S14
+    what: "Maker's press releases and case studies (PDFs, 2018/05 uploads): Aberdeen, AGH Krakow, Jagiellonian Krakow, Stellenbosch, Zaragoza, Lisbon, UNSW, Birmingham, Seville, Delft"
+    url: "https://www.ciprecision.com/wp-content/uploads/2018/05/<name>-Press-Release-for-Website.pdf"
+    gives: "lab photos of MK2-M5 heads on brackets (P9, P11, P12); Jagiellonian: 'the weigh head and flasks have been surrounded by copper mesh'"
+    confidence: context
+photos:
+  - id: P1
+    what: "Covered head from the front left and slightly above, underside visible (right half of a two-photo composite with the DISBAL)"
+    url: "https://www.ciprecision.com/wp-content/uploads/2018/04/RM-kit-pic-1.jpg"
+    size: [1881, 1127]
+    head_crop_x: [940, 1881]
+    sha256_16: a25ef72aaaf9b480
+    gives: "base plate, cover and its base ring, four diagonal clamp blocks, two circular connectors on the -X face, two mounting holes, two S35 ball fittings with O-rings and hang-down hooks, the NW10 vacuum port: the main reference view"
+    exif: none
+  - id: P2
+    what: "Covered head and DISBAL on one white sweep, front view from slightly above (same photo: datasheet image3, 583 x 198; 2023 cut-out PNG, 458 x 241)"
+    url: "https://www.ciprecision.com/wp-content/uploads/2018/04/standard_kit_1.jpg"
+    size: [744, 388]
+    sha256_16: c7b63450ee8dbe0a
+    gives: "camera from the DISBAL box (S3), so an independent scale for the plate and cover; the plate rests on the sweep"
+    exif: none
+  - id: P3
+    what: "Underside close-up of a head: two S35 fittings, flange O-rings, clamp dogs, an S35 clip on a glass flask, a circular connector, the mounting bracket"
+    url: "https://www.ciprecision.com/wp-content/uploads/2018/04/RT.CI-6140.jpg"
+    size: [3500, 2333]
+    sha256_16: 418d1c9c586b5a21
+    exif: "Canon EOS 5D Mark II (36 x 24 mm sensor), 70 mm, f/10, 1/125 s, 2011-05-26 18:35:30"
+    gives: "S35 fitting profile (flange, neck, ball), clamp dogs, flange O-ring section, clip"
+  - id: P4
+    what: "Same scene as P3, 14 s earlier"
+    url: "https://www.ciprecision.com/wp-content/uploads/2018/04/RT.CI-6138-scaled.jpg"
+    size: [2560, 1706]
+    sha256_16: 375beecb7efab3d9
+    exif: "Canon EOS 5D Mark II, 70 mm, f/10, 2011-05-26 18:35:16"
+  - id: P5
+    what: "Movement block held in a hand, face-on (also RT.CI-6073-copy.jpg and RT.CI-6181-RM-1.jpg, 1601 x 1067)"
+    url: "https://www.ciprecision.com/wp-content/uploads/2017/10/RT.CI-6073-1.jpg"
+    size: [1505, 1004]
+    sha256_16: 09d4f1f9f0328aa5
+    exif: "Canon EOS 5D Mark II, 70 mm, f/13, 2011-05-26 17:45:19"
+    gives: "movement block face: frame, round coil housing, lattice arms (arm radius 40 mm from S11 gives the scale), cable"
+  - id: P6
+    what: "Movement parts laid out: block, a mushroom-shaped part, the movement with arms, etched arm sheet, connector"
+    url: "https://www.ciprecision.com/wp-content/uploads/2018/04/RT.CI-5894.jpg"
+    size: [3500, 2333]
+    sha256_16: bc535715a74bbf88
+    exif: "Canon EOS 5D Mark II, 64 mm, f/22, 2011-05-26 12:29:46"
+  - id: P7
+    what: "Movement face-on, cover off, on the base plate between two clamp blocks"
+    url: "https://www.ciprecision.com/wp-content/uploads/2018/05/MK2-M5-microbalance.jpg"
+    size: [519, 417]
+    sha256_16: 45a11702a2cd49a2
+    exif: "FUJI SLP1000SE (a print scanner, so no camera data)"
+  - id: P8
+    what: "Head with the cover off from the front left (website collage)"
+    url: "https://www.ciprecision.com/wp-content/uploads/2023/05/products-microbalances-v2.png"
+    size: [432, 320]
+    sha256_16: ddebe73d15effe4f
+    gives: "movement block standing on the plate, two vertical posts, connectors, clamps"
+  - id: P9
+    what: "University of Aberdeen head on a stainless bracket, from above (press release p. 3, embedded image; site copy 589 x 441)"
+    url: "https://www.ciprecision.com/wp-content/uploads/2018/05/Univ-of-Aberdeen-Press-Release-for-Website.pdf"
+    size: [1378, 1034]
+    sha256_16: dbda622df382bd73
+  - id: P10
+    what: "Stellenbosch: covered head and DISBAL on one table (case study p. 3; also Stellenbosch-U-3919 537 x 398)"
+    url: "https://web.archive.org/web/20240526132256/https://www.ciprecision.com/wp-content/uploads/2018/05/Stellenbosch-Univ-S-Africa-Case-Study.pdf"
+    sha256_16: 6ee4783bc5a82d82
+  - id: P11
+    what: "AGH Krakow head on a bracket from below: S35 clips, flasks, serial label (press release p. 2)"
+    url: "https://www.ciprecision.com/wp-content/uploads/2018/05/AGH-University-Krakow-Poland-Press-Release-for-Website.pdf"
+    size: [500, 375]
+    sha256_16: b9c41215cb609ef5
+  - id: P12
+    what: "Jagiellonian Krakow head inside a copper mesh box (press release p. 2)"
+    url: "https://www.ciprecision.com/wp-content/uploads/2018/05/Jagiellonian-Univ-Krakow-Press-Release-for-Website.pdf"
+    size: [450, 600]
+    sha256_16: 87f04257f6d73bc2
+  - id: P13
+    what: "NCSU head on an aluminum bracket, side view"
+    url: "https://www.ciprecision.com/wp-content/uploads/2018/05/NCSU2526.jpg"
+    size: [360, 480]
+    sha256_16: 7e76ba643037e92b
+video:
+  - id: V1
+    what: "CI PRECISION TV, 'Professor Antonio Monzon interviewed by CI Precision' (University of Zaragoza; carbon-growth thermobalance)"
+    url: "https://www.youtube.com/watch?v=-bojdB_QKbo"
+    file: "1440 x 1080 (format 270, 29.97 fps), 16:9 picture letterboxed to rows 135 to 944; fetched through the lab Pi (exit network: Brigham Young University)"
+    sha256_16: 80f7707d814cb07a
+    timestamps: "2:42.6 to 2:50.2: hand-held views of a covered head on a blue wall bracket with the universal attachment below"
+    searched: "YouTube searches 'CI Precision microbalance', 'CI microbalance head', 'CI Electronics microbalance', 'recording microbalance MK2', 'microbalanza CI Precision', 'Robal microbalance thermogravimetric' found no other video of a CI head; the maker's homepage video (2023/06/home-header-v6.mp4) shows weight sorters only"
+not_found:
+  - "A dimensioned drawing, published envelope or CAD of the head (the brochure says dimensions are on request)"
+  - "Distributor pages with dimensions"
