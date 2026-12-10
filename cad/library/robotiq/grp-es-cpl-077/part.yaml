@@ -1,0 +1,54 @@
+part_number: GRP-ES-CPL-077
+vendor: Robotiq (in kit HND-ES-UR-KIT)
+manufacturer: Robotiq
+description: >-
+  End-effector coupling for UR e-Series wrists with the female tool connector (UR12e and later), ISO
+  9409-1-50-4-M6 on the robot side, Ø71 F8 seat and 4 x M5 for the Hand-E on the tool side, with the wrist plug
+  that carries power and RS-485 from the tool connector
+link: https://robotiq.com/products/hand-e-adaptive-robot-gripper
+kit: "HND-ES-UR-KIT: HND-GRP, HND-TIP-START-KIT, GRP-ES-CPL-077, HND-SCREW-KIT, USB stick (Hand-E UR manual 2026-07-12 p.129)"
+which_coupling: >-
+  "All UR12, UR15, UR20 and UR30 robots are equipped with female connectors by default", so the UR12e takes
+  GRP-ES-CPL-077; GRP-ES-CPL-062 is the male-connector version
+  (https://blog.robotiq.com/knowledge/how-to-identify-the-type-of-connector-at-the-flange-of-universal-robots-e-series-robot-5-1736280763712)
+used_in: [design/robotics R3 (Hand-E kit)]
+frame: >-
+  The UR tool flange frame (tool0): origin at the center of the ISO 9409 face, +Z out of the flange, -Y toward
+  the wrist's tool connector and the flange's Ø6 pin hole at (0, -25). Robot-side rim at z = -3.0 (the Ø63 x 3.0
+  recess sits over the flange boss), gripper seat at z = 11.0, gripper-side face at z = 13.9.
+vendor_cad:
+  terms: >-
+    STEP listed on robotiq.com/support with no sign-in (fetched 2026-12-10). No CAD license and blank STEP
+    headers; robotiq.com/terms: materials "may not be distributed, published, made available ... without
+    Robotiq's express prior written permission". Cached, not committed.
+  files:
+    - file: GRP-ES-CPL-077.step
+      url: https://blog.robotiq.com/hubfs/support-files/GRP-ES-CPL-077.step
+      sha256: d1fd8e4fd601324c9aeb2dc426d604beda2feb7ae55f764d5526149dafb3c509
+      bytes: 10805293
+      # Robotiq's file: axis along +y, robot-side rim at y = 0, plug toward -z; (X, Y, Z) = (-x, z, y - 3.0)
+      to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}, {axis: [0, 0, 1], deg: 180}], translate: [0, 0, -3.0]}
+  drawing:
+    url: https://blog.robotiq.com/hubfs/support-files/Hand-E_Hand-E%20P7L_Manual_UniversalRobots_2026-07-12.pdf
+    note: "Fig. 5-5 (p.110), Hand-E UR manual rev. 2026-07-12; same drawing as the 2024-04-02 edition"
+reconstruction:
+  - {feature: "Ø75 x 16.9 body", source: "manual Fig. 5-5", confidence: high}
+  - {feature: "Ø71 F8 (+0.030/+0.076) seat 2.9 deep", source: "manual Fig. 5-5", confidence: high}
+  - {feature: "4 x Ø6.4 thru, Ø11.4 counterbore 7.5 deep, P.C.D. Ø50 at 45°", source: "manual Fig. 5-5", confidence: high}
+  - {feature: "Ø6 dowel hole at (0, -25) for the ISO 9409 pin", source: "manual Fig. 5-5 ('(1) M6 dowel pin'); position from the STEP", confidence: high}
+  - {feature: "robot-side recess Ø63 x 3.0 over the flange boss", source: "Robotiq STEP (cylinder faces)", confidence: high}
+  - {feature: "4 x M5 tapped on 54 x 32 and Ø4 dowel at (30.5, 0) on the seat", source: "Robotiq STEP; drawing D-A01 (4x Ø5.3, Ø4 N7 at 30.5)", confidence: high}
+  - {feature: "wrist plug housing and radial plug (axis 25.3 below the flange face, r 28.5 to 45.9)", source: "Robotiq STEP extents; housing simplified to boxes", confidence: medium}
+hardware:
+  - {item: "4 x M6-1.0 low-head socket cap screw (DIN 7984) and 1 x Ø6 dowel pin, coupling to flange", source: "manual p.110; supplied in the coupling kit (quick-start guide)", length: "M6 x 10: the counterbore floor is 3.5 above the flange and UR allows 8 mm of thread (UR article 'end-effector mounting on tool output flange'); derived"}
+  - {item: "4 x M5-0.8 x 25 socket head cap screws and tooth lock washers, gripper to coupling", source: "HND-SCREW-KIT, manual pp.125, 131"}
+key_dimensions:
+  - {name: bounding box, drawing: [75.0, 86.1, 45.2], vendor: [75.0, 86.1, 45.2], unit: mm}
+datums:
+  robot_flange: {origin: [0, 0, 0], normal: [0, 0, -1], mates: "universal-robots/ur12e-1300 tool_flange"}
+  gripper_seat: {origin: [0, 0, 11.0], normal: [0, 0, 1], diameter: 71.0, mates: "robotiq/hnd-grp base"}
+  wrist_plug: {origin: [0.5, -45.9, -25.3], normal: [0, 1, 0], mates: "UR e-Series female tool connector"}
+open_items:
+  - >-
+    The UR12e-1300 library part uses UR's UR10e wrist meshes, which show the older male tool connector; the
+    UR12e's female connector (where this plug enters) is not in any public UR mesh found.
