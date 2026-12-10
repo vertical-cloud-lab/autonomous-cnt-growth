@@ -102,6 +102,7 @@ def turntable(out: Path, label: str, frames: int = 120, fps: int = 30, size=(960
             pos = c + r * np.array([math.cos(a) * math.cos(el), math.sin(a) * math.cos(el), math.sin(el)])
             pl.camera_position = [tuple(pos), tuple(c), (0, 0, 1)]
             pl.camera.view_angle = 26
+            pl.render()                     # screenshot() alone returns the previous frame's buffer off screen
             img = pl.screenshot(return_img=True)
             _caption(img, label, NOTE).save(Path(td) / f"f{i:04d}.png")
         pl.close()

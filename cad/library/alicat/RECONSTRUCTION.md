@@ -9,7 +9,7 @@ model, [`_mc.py`](_mc.py), draws all three; each part's `build.py` and `part.yam
 
 ![render](MC-1SLPM-D-DB9M/render.png)
 
-Video (unlisted, our renders only: turntable, then front, top, outlet-end and bottom views): https://www.youtube.com/watch?v=dg8ztLiRevw (video ID `dg8ztLiRevw`, for the playlist "Autonomous CNT growth instrument: design progression"). Made with `python _render.py turntable` and `python _render.py still --parallel`.
+Video (unlisted, our renders only: turntable, then front, top, outlet-end and bottom views): https://www.youtube.com/watch?v=v6XxqSNSKHw (video ID `v6XxqSNSKHw`, for the playlist "Autonomous CNT growth instrument: design progression"). Made with `python _render.py turntable` and `python _render.py still --parallel`. It replaces the preliminary cut `dg8ztLiRevw`, which shows the DB-9 at its old place and a turntable that does not turn (the renderer needed a render call before each off-screen screenshot).
 
 Alicat publishes no CAD: alicat.com/support/cad-files/ returned 404 on 2026-12-10, the product pages link
 no STEP file, and the unsent draft [`outreach/vendors/55-alicat-scientific.txt`](../../../outreach/vendors/55-alicat-scientific.txt)
@@ -205,7 +205,8 @@ housing's silhouette fit on the S6 right unit reaches IoU 0.995.
 | Valve can top | | 53.23 | S5 56.32 ± 0.12, S7 55.82 ± 0.09 (S4 68.94, taller can) | 56.14 | ± 0.3 |
 | Valve can diameter | | 26.56 | | 26.56 | ± 0.1 |
 | Display window | | 44.035 x 32.915 | keypoints 1.7 px rms on S5 | 43.96 x 32.92 | ± 0.1 |
-| DB-9 center x | | window at 62.72 (mini-DIN drawing) | S8 72.15 (jack ratio 72.11), S8 71.13, S6 72.21; S6 keypoints only 70.58, 71.43; S5 66.38 (pasted in) | 71.8 | ± 0.7 |
+| DC jack x | | 41.10 | S8 41.03, S6 41.08, S8 41.49 (back-projected; the DB-9 check's pose test) | 41.10 | ± 0.3 |
+| DB-9 center x | | zone 48.0 to 77.7 (connector callout) | S8 72.15 (jack ratio 72.11), S8 71.13, S6 72.21; S6 keypoints only 70.58, 71.43; S5 66.38 (pasted in) | 71.8 | ± 0.7 |
 | DB-9 shell, post tops above H | | | S5 4.58 ± 0.04, 5.10 ± 0.04; other units' posts 4.5 to 5.2 | 4.6, 5.1 | ± 0.3 |
 | Flow-body end screws z | | 3.4, 11.2 (short tier) | S5 4.2, 13.7; S4 4.2, 14.3 | 4.2, 13.9 | ± 0.4 |
 | FLOW recess x0, x1, z0, z1 | | not drawn | S5 40.2, 82.8, 8.8, 16.2 | same | ± 0.4 |
