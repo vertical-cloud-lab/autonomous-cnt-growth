@@ -35,10 +35,10 @@ CAPTIONS = {
     "omron/E5CC-QX2ASM-800": ("Omron E5CC-QX2ASM-800 limit controller",
                               "drawing IoU 0.97 to 0.99 (3 views); video frame 0.94, 1.1 px RMS"),
     "idec/FB1W-111Y": ("IDEC FB1W-111Y one-hole box (E-stop)",
-                       "22 published dimensions exact; drawing IoU 0.99 (front, top, back); holes read from the vectors"),
-    "idec/FB1W-111Z": ("IDEC FB1W-111Z one-hole box (reset)", "same molding as the FB1W-111Y, beige"),
+                       "22 published dimensions exact; drawing IoU 0.99 (3 views); video frame 0.993, screws 4.4 px RMS"),
+    "idec/FB1W-111Z": ("IDEC FB1W-111Z one-hole box (reset)", "same molding as the FB1W-111Y, in beige; same checks"),
     "idec/HW1B-M1F10-S": ("IDEC HW1B-M1F10-S blue reset pushbutton",
-                          "published dimensions exact; drawing IoU 0.98 (side, front, rear)"),
+                          "published dimensions exact; drawing IoU 0.98 (3 views); video frame 0.983, rim 3.5 px RMS"),
     "idec/XW1E-BV402M-R": ("IDEC XW1E-BV402M-R emergency stop",
                            "drawing IoU 0.98 (3 views); video frame IoU 0.977, 1.5 px RMS on held-out points"),
 }
