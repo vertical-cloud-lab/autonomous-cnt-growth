@@ -669,10 +669,12 @@ fitted:
     P1: 9.463
     P2: 9.511
     V2_6.5: 9.212
+    V2_6.5_vggt_f: 9.294
   model: 9.525
   uncertainty: exact
-  basis: 'limb-to-limb in the calibrated views; P1 -0.6 %, P2 (the same photograph at 0.4 scale) -0.15 %: the photos carry
-    no edge bias at the 1 % level; the video frame V2 reads -3 %'
+  basis: 'limb-to-limb in the calibrated views (recon/shaft_check.py); P1 -0.65 %, P2 (the same photograph at 0.4 scale) -0.14
+    %: the photos carry no edge bias at the 1 % level; the video frame V2 reads -3.3 % with f free and -2.4 % at VGGT''s f
+    (sd along the shaft 0.328 and 0.356 mm)'
 - dimension: bottom cover screws
   published: null
   drawn: shown only in CD_ORP-XXX's second isometric (a raster image)
@@ -689,10 +691,10 @@ fitted:
   published: 25.4 (1 in.)
   drawn: 25.4
   photo_fits:
-    P3: 25.627
+    P3: 25.621
   model: 25.4
   uncertainty: exact
-  basis: limb-to-limb in P3 (+0.9 %)
+  basis: limb-to-limb in P3 (+0.87 %, recon/shaft_check.py)
 - dimension: FC plug knurled grip diameter
   published: null
   drawn: null

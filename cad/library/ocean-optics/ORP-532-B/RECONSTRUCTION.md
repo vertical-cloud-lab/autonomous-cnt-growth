@@ -87,7 +87,7 @@ details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch, an 18 mm nu
    principal-point assumption (P4 is the P3 photograph, scaled 1.122 and cropped differently;
    SIFT + RANSAC). Limb-to-limb readings of drawn diameters in the calibrated photos test
    the whole chain: the Ø9.525 shaft reads 9.463 (P1, −0.7 %) and 9.511 (P2, the same photograph, −0.1 %), and the Ø25.4
-   barrel 25.63 (P3, +0.9 %). The photos therefore carry no edge bias at the 1 % level. The video frame
+   barrel 25.62 (P3, +0.9 %). The photos therefore carry no edge bias at the 1 % level. The video frame
    V2 reads 9.29 ± 0.36 (−2.4 %), so V2 serves only as a check. The brochure's small side-on photo P5
    (391 x 88 px, 1.25 mm/px; [`recon/p5_side_check.py`](recon/p5_side_check.py)) needs no camera: with the
    body's drawn length as the scale, the shaft reads 49.1 (drawn 50.8), and the far plug's knurl ends
@@ -140,8 +140,8 @@ Values are in mm. "Drawn" means Ocean's drawing; the model keeps every printed d
 | body width | 23.238 | read as P1 23.28, V2 23.16 (P2 23.29); corrected for the test's sensitivity, P1 23.5 and V2 22.7, so 23.1 ± 0.4 | 23.238 | drawn | The photos are consistent with the drawing and put the product sheet's 0.96 in. (24.4) about 3σ away. They don't rule it out on their own: the width rests on Ocean's drawing. P3 (about 3 px/mm) reads 22.47 and is left out. |
 | body length (no boss) | 54.00 | read as V2 53.78, P1 53.91 (P2 53.91); corrected for V2's sensitivity (0.65), 53.6 ± 0.2 | 54.00 | drawn | The product sheet's 2.25 in. (57.2) is ruled out: V2 would read 56.10. P1's reading carries little weight (sensitivity 0.07). P3 reads 53.50. |
 | body height | 14.738 | not testable | 14.738 | exact | Top and bottom edges are rarely on the silhouette. |
-| shaft diameter | 9.525 | P1 9.463, P2 9.511 (V2 9.29) | 9.525 | exact | method check |
-| LWD-47 barrel diameter | 25.400 | P3 25.627 | 25.400 | exact | method check |
+| shaft diameter | 9.525 | P1 9.463, P2 9.511 (V2 9.29; 9.21 with f free) | 9.525 | exact | method check |
+| LWD-47 barrel diameter | 25.400 | P3 25.621 | 25.400 | exact | method check |
 | FC plug knurled grip diameter | none | P1 8.50, V2 8.59 (P2 8.27) | 8.49 | 0.16 (1.9 %) | Includes P1's focal length: ±5 % in f moves the grip ∓0.21. |
 | FC nut length, receptacle neck to the step | none | each plug's own profile in P1, local fit: collection step at z = −78.55 (P2 −78.97), excitation −82.18; P5 −78.5 | 16.0 | 0.5 | Modeled seated, as the collection plug. In P1 the excitation nut sits 3.6 mm further back, like its knurl: it is nearly unscrewed (the thread is 3.74 long). |
 | nut's plain front band, length | none | P1 collection: knurl ends at z = −67.0 | 4.4 | 0.5 | The band's diameter (9.3) is still estimated. |
@@ -300,6 +300,7 @@ from `build.DATUMS`:
 | `recon/intrinsics_checks.py`, `.json` | P1 and P3 at VGGT's f; P3's principal point and aspect |
 | `recon/p5_side_check.py`, `.json` | The brochure's side-on photo P5: proportions and the plug layout, no camera fit |
 | `recon/rescore_views.py`, `.json` | Every stored camera scored on the final geometry |
+| `recon/shaft_check.py`, `.json` | Method check: the shaft and the LWD-47 barrel read limb to limb in the stored cameras |
 | `recon/drawing_bottom_view.py`, `.json` | Which faces the drawing's isometrics show; the bottom cover's screws |
 | `recon/fit_dims.json` | The abandoned attempts |
 | `recon/youtube.json` | The clip |
@@ -319,7 +320,9 @@ PDFs in `/tmp` (their URLs are in `recon/views.yaml` and `recon/sources.yaml`):
   `part.yaml` byte for byte.
 - These rewrite their json byte for byte: `measure_drawings.py`, `drawing_bottom_view.py` (with
   `CD_ORP-XXX.pdf`), `p5_side_check.py` (with the Oct 2025 brochure), `plug_profile.py`, `plug_detail.py`,
-  `side_residuals.py`, `armor_check.py`, `window_recess.py` and `rescore_views.py`.
+  `side_residuals.py`, `armor_check.py`, `window_recess.py` and `rescore_views.py`. The shaft check, run
+  from a scratch script until now, is `recon/shaft_check.py`: it reproduces the shaft readings exactly, and
+  P3's barrel reads 25.621 in the stored camera (25.627 before the 16:16 re-fit of every view).
 - The three fit-based tests (`intrinsics_checks.py`, `plug_f_sensitivity.py`, `closed_loop_width.py --all`)
   had been run before the model's last changes (nut length, sleeve taper, armor, bottom screws, cables,
   recess). Re-run on the final model, their results move by at most 0.03 mm and 0.001 in IoU, and no

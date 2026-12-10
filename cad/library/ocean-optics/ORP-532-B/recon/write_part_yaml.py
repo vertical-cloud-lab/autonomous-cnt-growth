@@ -45,6 +45,7 @@ def main():
     dbv = json.load(open(HERE / "drawing_bottom_view.json"))
     ac = json.load(open(HERE / "armor_check.json"))
     wr = json.load(open(HERE / "window_recess.json"))
+    sc = json.load(open(HERE / "shaft_check.json"))
     yt = json.load(open(HERE / "youtube.json")) if (HERE / "youtube.json").exists() else {}
 
     sources = []
@@ -77,14 +78,18 @@ def main():
         {"dimension": "body height (Y)", "published": "14.7 (0.58 in.)", "drawn": 14.738, "photo_fits": None,
          "model": b.v("body_h"), "uncertainty": "exact (published)", "basis": "drawing; the photos see the top and bottom edges too rarely to test it"},
         {"dimension": "shaft diameter (method check)", "published": "9.525 (3/8 in.)", "drawn": 9.525,
-         "photo_fits": {"P1": 9.463, "P2": 9.511, "V2_6.5": 9.212}, "model": 9.525, "uncertainty": "exact",
-         "basis": "limb-to-limb in the calibrated views; P1 -0.6 %, P2 (the same photograph at 0.4 scale) -0.15 %: the photos carry no edge bias at the 1 % level; the video frame V2 reads -3 %"},
+         "photo_fits": {v: sc[v]["d_mean"] for v in ("P1", "P2", "V2_6.5", "V2_6.5_vggt_f")}, "model": 9.525, "uncertainty": "exact",
+         "basis": (f"limb-to-limb in the calibrated views (recon/shaft_check.py); P1 {sc['P1']['error_pct']:+.2f} %, P2 (the same photograph at "
+                   f"0.4 scale) {sc['P2']['error_pct']:+.2f} %: the photos carry no edge bias at the 1 % level; the video frame V2 reads "
+                   f"{sc['V2_6.5']['error_pct']:+.1f} % with f free and {sc['V2_6.5_vggt_f']['error_pct']:+.1f} % at VGGT's f "
+                   f"(sd along the shaft {sc['V2_6.5']['d_sd']} and {sc['V2_6.5_vggt_f']['d_sd']} mm)")},
         {"dimension": "bottom cover screws", "published": None, "drawn": "shown only in CD_ORP-XXX's second isometric (a raster image)",
          "photo_fits": {"CD_ORP-XXX isometric 2": "; ".join(f"{f['outline_centroid_px']} px, {f['difference_mm']} mm from the top screws' X and Z on the bottom face" for f in dbv["second"]["screw_check_in_best_view"])},
          "model": "two flush Phillips heads, Ø4.40, at the top screws' X and Z", "uncertainty": "+-0.15",
          "basis": dbv["reading"] + " Control: the first isometric fits a view from above (IoU " + str(dbv["first"]["hypotheses"][dbv["first"]["best"]]["iou"]) + ") and its top screws land within 0.09 mm."},
         {"dimension": "ORP-LWD-47 barrel diameter (method check)", "published": "25.4 (1 in.)", "drawn": 25.4,
-         "photo_fits": {"P3": 25.627}, "model": 25.4, "uncertainty": "exact", "basis": "limb-to-limb in P3 (+0.9 %)"},
+         "photo_fits": {"P3": sc["P3"]["d_mean"]}, "model": 25.4, "uncertainty": "exact",
+         "basis": f"limb-to-limb in P3 ({sc['P3']['error_pct']:+.2f} %, recon/shaft_check.py)"},
         {"dimension": "FC plug knurled grip diameter", "published": None, "drawn": None,
          "photo_fits": {v: f"{pv[v]['value']['nut_grip_d']} +- {pv[v]['sigma']['nut_grip_d']}" for v in pv},
          "model": b.v("plug_nut_d"), "uncertainty": "+-0.16 (1.9 %): fit +-0.05, P1's focal length +-0.13 (+-3 %; recon/plug_f_sensitivity.json), P1-P2 spread",
