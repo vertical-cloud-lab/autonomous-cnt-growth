@@ -1,17 +1,1064 @@
-part_number: "ORP-532-B"
+# Written by recon/write_part_yaml.py from build.py, recon/sources.yaml and recon/*.json; edit those, not this file.
+part_number: ORP-532-B
 vendor: Ocean Optics
+vendor_slug: ocean-optics
 manufacturer: Ocean Optics
-description: "Raman probe, 532 nm, with the ORP-LWD-47 non-contact long-working-distance lens barrel"
-link: https://www.oceanoptics.com/accessories/fibers-and-probes/raman-probes/   # ORP series page; its Available Items table lists ORP-532-B (no per-part page, 2026-12-10)
-link_note: "Ocean's Raman-probe page lists the probes and the accessory; no per-part page"
-price_usd: {basis: "quote only", date: 2026-12-10}
-used_in: ["design/in-situ C22b (option)"]
-frame: "+Z toward the sample along the probe axis; origin at the front of the 3/8 in. shaft."
-vendor_cad: {terms: "No CAD published (2026-12-10).", files: [],
-             drawing: {url: "https://www.oceanoptics.com/wp-content/uploads/2025/04/Raman_Probe_ProductSheet.pdf"}}
+description: Raman probe, 532 nm, with its two stainless-armored fibers (FC/PC at the probe), and the ORP-LWD-47 non-contact
+  long-working-distance lens barrel (BOM C22b option)
+link: https://www.oceanoptics.com/accessories/fibers-and-probes/raman-probes/
+link_note: Ocean's Raman-probe page lists the probes in its Available Items table; no per-part page (2026-12-10)
+price_usd:
+  basis: quote only
+  date: '2026-12-10'
+used_in:
+- design/in-situ C22b (option)
+units: mm
+frame: '+Z along the probe''s optical axis toward the sample; origin on that axis at the boss''s front face, the shoulder
+  that the 3/8 in. shaft or the ORP-LWD-47 screws against (M7 x 0.5); +Y toward the top face (two screws, engraved warning,
+  COLLECTION / EXCITATION); +X = Y x Z, toward the body''s straight (unchamfered) side. The previous revision put the origin
+  at the front of the shaft: points move by +50.80 mm in Z.'
+configurations:
+  barrel:
+    lwd47: ORP-LWD-47 on the boss (default; BOM C22b)
+    standard: the 2 in. shaft and 10 mm lens
+    none: boss bare
+  markings:
+    'True': engraved top face, as Ocean's photos
+    label: plus the white kit label of the video unit
+    'False': none
+  fibers: two FC/PC plugs and a straight 120 mm stub of armored cable each (route the rest in the assembly)
+vendor_cad:
+  terms: No STEP published (2026-12-10); Ocean publishes dimensioned customer drawings (vector PDFs), used here.
+  files: []
+drawing:
+  url: https://www.oceanoptics.com/wp-content/uploads/2026/05/CD_ORP-XXX.pdf
+  note: probe; the barrel is CD_ORP-LWD-47 (https://www.oceanoptics.com/wp-content/uploads/2026/05/CD_ORP-LWD-47.pdf)
+sources:
+- id: CD_ORP-XXX
+  kind: drawing
+  what: 'Ocean Optics customer drawing of the ORP probe (probe only): top, front and rear views at 1.5:1, two shaded isometrics'
+  url: https://www.oceanoptics.com/wp-content/uploads/2026/05/CD_ORP-XXX.pdf
+  gives: overall 117.331, rear of FC threads to boss front 66.530, shaft 50.801, body 23.238 x 14.738, shaft 9.525 (printed);
+    every other edge measured from the vectors (recon/measure_drawings.py)
+  sha256: ba4c59dd72b099bcc7eba09f3e8be2641fb72e21baf9b92319bf05249d93cd5c
+  confidence: high
+- id: CD_ORP-LWD-47
+  kind: drawing
+  what: Ocean Optics customer drawing of the ORP-LWD-47 non-contact long-working-distance lens barrel at 1:1
+  url: https://www.oceanoptics.com/wp-content/uploads/2026/05/CD_ORP-LWD-47.pdf
+  gives: 98.370 long plus a 6 mm M7 x 0.5 external thread, barrel 25.400, collar 28.575 x 11.113 at 10.168 from the front
+    (printed); chamfers, the 9.52 stalk, the thread relief and the 20.1 front aperture measured from the vectors
+  sha256: 4a082d080e6598ac581f38c85cf887516308db3c3f8932b05b69c87259e21a85
+  confidence: high
+- id: CD_ORP-LB-6
+  kind: drawing
+  what: ORP-LB-6 and ORP-SWD-LB immersion barrels (3/8 in. x 6 in.), for context only
+  url: https://www.oceanoptics.com/wp-content/uploads/2026/05/CD_ORP-LB-6.pdf
+  sha256: b896030c019d1172b4860c206b666760136813e8c59e18da6569d4b0dd813dc6
+  confidence: high
+- id: drawings-index
+  kind: drawing
+  what: Ocean's Sampling Accessories resources page, section Mechanical Drawings > Raman Probes, which links the five CD_ORP
+    drawings
+  url: https://www.oceanoptics.com/sampling-accessories-resources/
+- id: product-sheet
+  kind: document
+  what: General Purpose Raman Probe product sheet (rev 05222025)
+  url: https://www.oceanoptics.com/wp-content/uploads/2025/04/Raman_Probe_ProductSheet.pdf
+  gives: 'body 2.25 x 0.96 x 0.58 in. (the drawing gives 54.0 + 4.5 boss x 23.24 x 14.74 mm: the sheet''s width is 1.2 mm
+    over), shaft 3/8 x 2 in. 316 SS, hard anodized aluminum, 9 mm focal length / 7 mm working distance / NA 0.22 standard
+    lens, 0-85 C, 15 psi, FC standard (SMA optional), 1 m stainless steel armor cable; a 1419 x 935 cut-out photo with an
+    alpha mask'
+  confidence: high
+- id: brochure
+  kind: document
+  what: Raman Probes and Accessories brochure, Version A, Oct 2025 (12 pages)
+  url: https://www.oceanoptics.com/wp-content/uploads/2025/10/TB-RamanProbesAccessories-VersionA-Oct2025.pdf
+  gives: the ORP table again (same numbers as the product sheet); the ORP-532-B fiber set; ORP-LWD-47 spec (316 SS, WD 47
+    mm, 20 to 100 mm available, NA 0.20, 0-125 C, 15 psi); a near-side-on photo of the probe with its coiled fibers (p. 6);
+    cut-out photos of the LWD-47 on a probe (p. 8)
+  confidence: high
+- id: series-page
+  kind: document
+  what: ORP series page, Available Items table
+  url: https://www.oceanoptics.com/accessories/fibers-and-probes/raman-probes/
+  gives: ORP-532-B = 532 nm probe, hard anodized housing, 10 mm focal length lens, 1 m 105 um excitation fiber with FC/PC
+    connectors and 1 m 600 um collection fiber with FC/SMA connectors; hero photo RamanProbe_ORP_1024x576.png with an alpha
+    mask
+  confidence: high
+- id: lens-barrel-page
+  kind: document
+  what: Lens Barrels for Raman Probes page
+  url: https://www.oceanoptics.com/accessories/sampling-accessories/lens-barrels-for-raman-probes/
+  gives: 'ORP-LWD-47: 1 in. diameter, 3.9 in. long, 316 SS, WD 47 mm (20 to 100 mm available), NA 0.20, 0-125 C, 15 psi; photo
+    4_NonContactLongWorkingDistanceLensBarrel_ORP-LWD-47_1024x576.jpg'
+  confidence: high
+- id: P1
+  kind: photo
+  what: product-sheet photo (probe from the front left and above, fibers attached), 1419 x 935 with an alpha (soft) mask
+  url: https://www.oceanoptics.com/wp-content/uploads/2025/04/Raman_Probe_ProductSheet.pdf
+  where: page 1, image object 299 and its smask
+- id: P2
+  kind: photo
+  what: series-page hero photo (same probe and fibers, a second viewpoint), 1024 x 576 RGBA
+  url: https://www.oceanoptics.com/wp-content/uploads/2025/05/RamanProbe_ORP_1024x576.png
+- id: P3
+  kind: photo
+  what: ORP-LWD-47 on a probe, lens-barrel page photo, 1024 x 576 on white
+  url: https://www.oceanoptics.com/wp-content/uploads/2025/10/4_NonContactLongWorkingDistanceLensBarrel_ORP-LWD-47_1024x576.jpg
+- id: P4
+  kind: photo
+  what: ORP-LWD-47 on a probe, brochure cut-out, 1007 x 580 with an alpha mask
+  url: https://www.oceanoptics.com/wp-content/uploads/2025/10/TB-RamanProbesAccessories-VersionA-Oct2025.pdf
+  where: page 8, first image and its smask
+- id: P5
+  kind: photo
+  what: probe and coiled fibers seen nearly side-on (FC plugs, crimp sleeves, armored cable)
+  url: https://www.oceanoptics.com/wp-content/uploads/2025/10/TB-RamanProbesAccessories-VersionA-Oct2025.pdf
+  where: page 6, rendered at 400 dpi
+- id: V1
+  kind: video
+  what: Ocean Optics, 'How to Use the RM-SERS-SHS-MP Sample Holder with the RAM-SERS-LP-1 SERS Substrate (Quick Guide)', 2026-04-01,
+    36 s, 1920 x 1080 at 30 fps
+  url: https://www.youtube.com/watch?v=MVlMXMsSHco
+  gives: a probe labeled 'ORP-532-B-KIT01 / ORP-532-B / SN:ORP-000145' lying label side up at 0:22.5 (and 0:06-0:07, 0:19);
+    mounted shaft-down in the holder at 0:24-0:30
+  fetched: through the lab Pi (blocked-site-search), exit network BYU; kept in /tmp only
+- id: V2
+  kind: video
+  what: Ocean Optics, 'Tutorial - Using Standard Microscope Slide with the RM-SERS-SHS-MP Raman Sample Holder', 2026-04-01,
+    35 s, 1920 x 1080 at 30 fps
+  url: https://www.youtube.com/watch?v=APPPMRiltoU
+  gives: the same probe lying on the bench at 0:06-0:10 and 0:20.5-0:22, mounted at 0:23-0:29.5
+  fetched: through the lab Pi, kept in /tmp only
+- id: IEC-61754-13
+  kind: standard
+  what: 'FC connector interface: M8 x 0.75 coupling thread, 2.5 mm ferrule, keyway >= 2.15 mm'
+  url: https://webstore.iec.ch/en/publication/68353
+  confidence: high
+method: 'Model built from Ocean''s two vector drawings, edge by edge (recon/measure_drawings.py). Each reference view (three
+  product photos, two video frames) is calibrated against that model: SAM 2.1 or cut-out silhouettes, a pinhole camera with
+  the principal point at the image center, pose and f solved by contour least squares (the model''s occluding contour against
+  the silhouette''s signed distance field), f profiled over +-50 % with the pose re-solved at each value. The calibrated views
+  then measure what the drawings leave out: plug and cable radii profiles along each plug axis, the label and engraving by
+  back-projection onto the top face, the window by a radial profile on the tip plane. Signed residuals along each body edge
+  test the drawing against the product sheet. VGGT-1B on five frames per video cross-checks the video focal lengths. See RECONSTRUCTION.md.'
 reconstruction:
-  - {feature: "body 57.2 x 24.4 x 14.7", source: "Ocean product sheet (2.25 x 0.96 x 0.58 in.)", confidence: "high"}
-  - {feature: "shaft 9.5 dia x 50.8", source: "Ocean product sheet (3/8 x 2 in.)", confidence: "high"}
-  - {feature: "LWD-47 barrel 12.7 dia x 25 over the shaft", source: "agent-assumed (not published); WD 47 and NA 0.20 from the accessory sheet", confidence: "low"}
+- parameter: body_w
+  value_mm: 23.238
+  plus_minus_mm: 0.0
+  source: CD_ORP-XXX / CD_ORP-LWD-47
+  confidence: high (printed on Ocean's drawing)
+  note: 0.915 in.; the product sheet's 0.96 in. is not the drawn width
+- parameter: body_h
+  value_mm: 14.738
+  plus_minus_mm: 0.0
+  source: CD_ORP-XXX / CD_ORP-LWD-47
+  confidence: high (printed on Ocean's drawing)
+  note: 0.580 in.
+- parameter: body_len
+  value_mm: 54.0
+  plus_minus_mm: 0.03
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: rear face to front face, without the boss
+- parameter: rear_to_boss_front
+  value_mm: 66.53
+  plus_minus_mm: 0.0
+  source: CD_ORP-XXX / CD_ORP-LWD-47
+  confidence: high (printed on Ocean's drawing)
+  note: 2.619 in., rear end of the FC threads to the boss's front face
+- parameter: fc_thread_proud
+  value_mm: 8.04
+  plus_minus_mm: 0.03
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: rear end of the FC threads to the body's rear face
+- parameter: axis_off_x
+  value_mm: 4.86
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: shaft axis from the body's width center, toward the straight side
+- parameter: axis_off_y
+  value_mm: 0.74
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: shaft axis above the body's mid-height
+- parameter: chamfer_leg
+  value_mm: 10.02
+  plus_minus_mm: 0.03
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: 45 deg chamfer on one front corner
+- parameter: r_vertical
+  value_mm: 2.0
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: fillets on the vertical front edges (arc fit, residual 0.006)
+- parameter: r_edge
+  value_mm: 0.5
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: edge break on every edge of the top and bottom faces except the rear
+- parameter: cover_t
+  value_mm: 1.48
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: bottom cover plate; seam 1.48 above the bottom on all sides
+- parameter: wall_side
+  value_mm: 1.62
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: side walls, read in the rear view
+- parameter: wall_top
+  value_mm: 1.48
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: top wall, read in the rear view
+- parameter: rear_gap_h
+  value_mm: 1.36
+  plus_minus_mm: 0.03
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: slot under the connector plate, rear view
+- parameter: screw_z
+  value_mm:
+  - 14.53
+  - 38.53
+  plus_minus_mm: 0.03
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: screw centers from the rear end of the FC threads, on the body's width center
+- parameter: screw_head_d
+  value_mm: 4.4
+  plus_minus_mm: 0.03
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: flat Phillips heads, flush
+- parameter: boss_d
+  value_mm: 9.5
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: black boss, part of the body
+- parameter: boss_len
+  value_mm: 4.49
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: front face to the boss's front face (4.12 straight + 0.37 chamfer)
+- parameter: boss_chamfer
+  value_mm: 0.37
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: ''
+- parameter: shaft_d
+  value_mm: 9.525
+  plus_minus_mm: 0.0
+  source: CD_ORP-XXX / CD_ORP-LWD-47
+  confidence: high (printed on Ocean's drawing)
+  note: 3/8 in., 316 SS
+- parameter: shaft_len
+  value_mm: 50.801
+  plus_minus_mm: 0.0
+  source: CD_ORP-XXX / CD_ORP-LWD-47
+  confidence: high (printed on Ocean's drawing)
+  note: 2.000 in.
+- parameter: shaft_chamfer
+  value_mm: 0.38
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: both ends
+- parameter: shaft_window_d
+  value_mm: 6.2
+  plus_minus_mm: 0.3
+  source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
+  confidence: medium-high (fitted in calibrated photos)
+  note: 'clear bore at the tip: dark ring at r 3.05 on the tip plane, P1 (outer edge lands on the drawn chamfer)'
+- parameter: shaft_window_recess
+  value_mm: 0.6
+  plus_minus_mm: 0.4
+  source: agent estimate
+  confidence: low (estimated, not measured)
+  note: window set back from the tip face; not resolved in P1
+- parameter: wd_standard
+  value_mm: 7.0
+  plus_minus_mm: 0.5
+  source: product-sheet, series-page, lens-barrel-page
+  confidence: medium (product sheet or series page)
+  note: working distance of the standard lens, from the tip
+- parameter: fc_x
+  value_mm:
+  - -5.5
+  - 5.5
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: receptacle centers from the body's width center (EXCITATION on the chamfered side)
+- parameter: fc_base_d
+  value_mm: 9.0
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: ''
+- parameter: fc_base_len
+  value_mm: 3.2
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: ''
+- parameter: fc_neck_d
+  value_mm: 6.98
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: ''
+- parameter: fc_neck_len
+  value_mm: 1.1
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: ''
+- parameter: fc_thread_d
+  value_mm: 8.0
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: M8 x 0.75 (IEC 61754-13)
+- parameter: fc_thread_len
+  value_mm: 3.74
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: ''
+- parameter: fc_bore_d
+  value_mm: 6.08
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: ''
+- parameter: fc_key_w
+  value_mm: 2.15
+  plus_minus_mm: 0.0
+  source: IEC-61754-13
+  confidence: high (connector standard)
+  note: keyway, IEC 61754-13
+- parameter: plug_nut_d
+  value_mm: 8.49
+  plus_minus_mm: 0.16
+  source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
+  confidence: medium-high (fitted in calibrated photos)
+  note: knurled grip; r_exc + r_col outer limbs, P1 8.50 and P2 8.27 (V2 8.59 as a check)
+- parameter: plug_nut_front_d
+  value_mm: 9.3
+  plus_minus_mm: 0.4
+  source: agent estimate
+  confidence: low (estimated, not measured)
+  note: plain threaded front band; must clear M8 x 0.75 (so >= 9.0); the body hides it in every view
+- parameter: plug_nut_front_len
+  value_mm: 4.4
+  plus_minus_mm: 1.0
+  source: agent estimate
+  confidence: low (estimated, not measured)
+  note: plain front band, about a quarter of the nut in V2
+- parameter: plug_nut_len
+  value_mm: 17.8
+  plus_minus_mm: 0.4
+  source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
+  confidence: medium-high (fitted in calibrated photos)
+  note: nut face at the receptacle neck to the step onto the sleeve (z -80.4 +/- 0.3, P1, P2, V2)
+- parameter: plug_knurl_n
+  value_mm: 40
+  plus_minus_mm: 8
+  source: agent estimate
+  confidence: low (estimated, not measured)
+  note: straight knurl flutes, counted on P1 (about 10 across the visible half)
+- parameter: plug_sleeve_d
+  value_mm: 6.76
+  plus_minus_mm: 0.07
+  source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
+  confidence: medium-high (fitted in calibrated photos)
+  note: smooth connector sleeve (strain relief), P1 6.75, P2 6.85 (V2 6.68)
+- parameter: plug_sleeve_len
+  value_mm: 21.1
+  plus_minus_mm: 2.0
+  source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
+  confidence: medium-high (fitted in calibrated photos)
+  note: step to the start of the armor (z -80.4 to -101.5), taper included
+- parameter: plug_taper_len
+  value_mm: 2.0
+  plus_minus_mm: 1.5
+  source: agent estimate
+  confidence: low (estimated, not measured)
+  note: tapered rear end; shorter than the profiles' 2.6 mm edge blur, so only bounded (< 4)
+- parameter: plug_hole_d
+  value_mm: 1.1
+  plus_minus_mm: 0.4
+  source: agent estimate
+  confidence: low (estimated, not measured)
+  note: radial hole in the sleeve (P1, P2), set screw or potting port
+- parameter: cable_d
+  value_mm: 4.0
+  plus_minus_mm: 0.12
+  source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
+  confidence: medium-high (fitted in calibrated photos)
+  note: stainless steel interlocked armor over the ridges, P1 4.00, P2 4.17
+- parameter: armor_pitch
+  value_mm: 1.3
+  plus_minus_mm: 0.3
+  source: agent estimate
+  confidence: low (estimated, not measured)
+  note: armor ridge pitch, P1
+- parameter: cable_stub
+  value_mm: 120.0
+  plus_minus_mm: 0.0
+  source: agent estimate
+  confidence: low (estimated, not measured)
+  note: length of armored cable drawn behind each plug; route the rest in the assembly
+- parameter: cable_min_bend_r
+  value_mm: 50.0
+  plus_minus_mm: 20.0
+  source: agent estimate
+  confidence: low (estimated, not measured)
+  note: typical for stainless-armored 600 um fiber; not published for the ORP
+- parameter: lwd_total
+  value_mm: 98.37
+  plus_minus_mm: 0.0
+  source: CD_ORP-XXX / CD_ORP-LWD-47
+  confidence: high (printed on Ocean's drawing)
+  note: 3.873 in., front face to the stalk's shoulder
+- parameter: lwd_thread
+  value_mm: 6.0
+  plus_minus_mm: 0.0
+  source: CD_ORP-XXX / CD_ORP-LWD-47
+  confidence: high (printed on Ocean's drawing)
+  note: M7 x 0.5 external, into the boss
+- parameter: lwd_d
+  value_mm: 25.4
+  plus_minus_mm: 0.0
+  source: CD_ORP-XXX / CD_ORP-LWD-47
+  confidence: high (printed on Ocean's drawing)
+  note: 1.000 in.
+- parameter: lwd_collar_d
+  value_mm: 28.575
+  plus_minus_mm: 0.0
+  source: CD_ORP-XXX / CD_ORP-LWD-47
+  confidence: high (printed on Ocean's drawing)
+  note: 1.125 in.
+- parameter: lwd_collar_from_front
+  value_mm: 10.2
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: printed 10.168 to the collar edge; 10.20 where its chamfer starts
+- parameter: lwd_collar_len
+  value_mm: 11.11
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47
+  confidence: high (printed on Ocean's drawing)
+  note: 0.438 in. (11.113)
+- parameter: lwd_chamfer
+  value_mm: 0.78
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: front edge and both collar edges, 45 deg
+- parameter: lwd_barrel_len
+  value_mm: 66.39
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: front face to the barrel's rear face
+- parameter: lwd_rear_chamfer
+  value_mm: 1.0
+  plus_minus_mm: 0.03
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: rear edge, 1.02 x 0.99
+- parameter: lwd_stalk_d
+  value_mm: 9.52
+  plus_minus_mm: 0.02
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: 3/8 in. stalk, 32.0 long
+- parameter: lwd_aperture_d
+  value_mm: 20.1
+  plus_minus_mm: 0.05
+  source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
+  confidence: high (measured from the drawing's vectors, about 0.02 mm)
+  note: front bore (two circles, 20.02 and 20.12, in the front view)
+- parameter: lwd_lens_recess
+  value_mm: 3.0
+  plus_minus_mm: 2.0
+  source: agent estimate
+  confidence: low (estimated, not measured)
+  note: lens set back from the front face; P3 shows the bore wall but its edge picks scatter 1 to 12 mm
+- parameter: wd_lwd
+  value_mm: 47.0
+  plus_minus_mm: 1.0
+  source: product-sheet, series-page, lens-barrel-page
+  confidence: medium (product sheet or series page)
+  note: working distance; measured from the barrel's front face (assumed)
+fitted:
+- dimension: body width (X)
+  published: 24.4 (product sheet 0.96 in.)
+  drawn: 23.238
+  photo_fits:
+    P1: 23.278
+    P2: 23.286
+    V2_6.5_vggt_f: 23.158
+    P3: 22.564
+  model: 23.238
+  uncertainty: +-0.07 (P1, P2, V2; P3 is the far, 3 px/mm view and reads 0.7 low)
+  basis: signed silhouette residuals on both long sides (recon/side_residuals.py); the sheet's 24.4 would show as +0.58 mm
+    a side and is ruled out
+- dimension: body length (Z, without the boss)
+  published: 57.2 (product sheet 2.25 in.; matches neither 54.0 nor 58.5 with the boss)
+  drawn: 54.0
+  photo_fits:
+    P1: 53.908
+    P2: 53.913
+    V2_6.5_vggt_f: 53.778
+    P3: 53.724
+  model: 54.0
+  uncertainty: +-0.13
+  basis: rear and front face residuals
+- dimension: body height (Y)
+  published: 14.7 (0.58 in.)
+  drawn: 14.738
+  photo_fits: null
+  model: 14.738
+  uncertainty: exact (published)
+  basis: drawing; the photos see the top and bottom edges too rarely to test it
+- dimension: shaft diameter (method check)
+  published: 9.525 (3/8 in.)
+  drawn: 9.525
+  photo_fits:
+    P1: 9.463
+    P2: 9.511
+    V2_6.5: 9.212
+  model: 9.525
+  uncertainty: exact
+  basis: 'limb-to-limb in the calibrated views; P1 -0.6 %, P2 -0.15 %: the silhouettes carry no edge bias'
+- dimension: ORP-LWD-47 barrel diameter (method check)
+  published: 25.4 (1 in.)
+  drawn: 25.4
+  photo_fits:
+    P3: 25.627
+  model: 25.4
+  uncertainty: exact
+  basis: limb-to-limb in P3 (+0.9 %)
+- dimension: FC plug knurled grip diameter
+  published: null
+  drawn: null
+  photo_fits:
+    P1: 8.496 +- 0.045
+    P2: 8.269 +- 0.237
+    V2_6.5: 8.591 +- 0.141
+  model: 8.49
+  uncertainty: +-0.16 (1.9 %)
+  basis: 'recon/plug_profile.py: r_exc + r_col outer limbs along each plug axis (a common pose error cancels), blurred step
+    model; P1 and P2 combined, V2 as a check'
+- dimension: FC plug nut length (receptacle neck to the step)
+  published: null
+  drawn: null
+  photo_fits:
+    P1: step at z = -80.623
+    P2: step at z = -80.5
+    V2_6.5: step at z = -80.08
+  model: 17.8
+  uncertainty: +-0.4
+  basis: step position in the same profiles; nut face placed at the receptacle neck
+- dimension: FC plug sleeve diameter
+  published: null
+  drawn: null
+  photo_fits:
+    P1: 6.753 +- 0.035
+    P2: 6.854 +- 0.2
+    V2_6.5: 6.682 +- 0.106
+  model: 6.76
+  uncertainty: +-0.07 (1.0 %)
+  basis: as above
+- dimension: FC plug sleeve length incl. taper (to the armor)
+  published: null
+  drawn: null
+  photo_fits:
+    P1: armor starts at z = -101.25
+    P2: armor starts at z = -103.223
+  model: 21.1
+  uncertainty: +-2.0
+  basis: the taper is shorter than the 2.6 mm edge blur, so only its end is located
+- dimension: armored cable diameter
+  published: null
+  drawn: null
+  photo_fits:
+    P1: 3.998 +- 0.057
+    P2: 4.17 +- 0.276
+  model: 4.0
+  uncertainty: '+-0.12 (3 %, over the 2 % target: the cables leave the plug axis within a few mm)'
+  basis: as above, the straight run just behind the sleeves
+- dimension: kit label on the top face (video unit SN ORP-000145)
+  published: null
+  drawn: null
+  photo_fits:
+    V2_6.5: 'corners back-projected onto Y = 6.63: X -14.03/-13.79 to 5.28/4.52, Z -56.97/-57.49 to -14.01/-13.94'
+  model:
+    x:
+    - -13.9
+    - 4.9
+    z:
+    - -57.2
+    - -14.0
+    size: 43.2 x 18.8 x 0.1
+  uncertainty: +-0.3
+  basis: four corners picked on a 3x crop of V2 at 0:06.5; it ends where the chamfer starts (Z -14.51)
+- dimension: engraving layout on the top face
+  published: null
+  drawn: null
+  photo_fits:
+    P1: warning block Z -50.6 to -38.2, X -13.6 to 4.4; WARNING Z -34.75; wordmark Z -25.4 to -22.1, X -13.4 to 4.3; logo
+      center (-4.0, -17.0), dia 7.5; port labels Z -56.9
+  model:
+    labels_z: -56.9
+    labels_size: 1.1
+    warn_title_z: -34.75
+    warn_title_size: 1.9
+    warn_z0: -39.0
+    warn_pitch: 2.7
+    warn_size: 1.6
+    warn_x: -4.6
+    word_z: -23.8
+    word_size: 2.9
+    word_x: -4.55
+    logo_xz:
+    - -4.0
+    - -17.0
+    logo_d: 7.5
+  uncertainty: +-0.3 (positions), font and logo artwork are stand-ins
+  basis: top-hat filtered P1 pixels back-projected onto the top face (0.1 mm map)
+- dimension: standard shaft window (clear bore at the tip)
+  published: null
+  drawn: null
+  photo_fits:
+    P1: dark bore ring at r 3.05 on the tip plane; the tip's outer edge at r 4.40 (drawn 4.38)
+  model: 6.2
+  uncertainty: +-0.3
+  basis: radial intensity profile on the tip plane
+views:
+- view: P3
+  source: 'P3 (sources.yaml): ORP-LWD-47 product photo on a probe'
+  size_px:
+  - 1024
+  - 576
+  principal_point_px:
+  - 512.0
+  - 288.0
+  f_px: 545.3
+  f_source: silhouette IoU profile, then contour least squares with f free
+  f_interval_px:
+  - 464.39
+  - 570.15
+  f_sigma_gauss_newton_px: 39.1
+  camera_center_mm:
+  - -53.17
+  - 63.06
+  - 129.23
+  iou: 0.9723
+  boundary_mean_px: 1.15
+  boundary_p90_px: 2.8
+  contour_rms_px: 1.43
+  keypoints: null
+  distortion: none modeled (cut-out product photos; 1080p video, distortion not resolved)
+  used_for: calibration of the ORP-LWD-47 configuration; LWD diameter check
+- view: P1
+  source: 'P1 (sources.yaml): ORP-532-B product photo, standard shaft'
+  size_px:
+  - 1419
+  - 935
+  principal_point_px:
+  - 709.5
+  - 467.5
+  f_px: 1611.5
+  f_source: silhouette IoU profile, then contour least squares with f free
+  f_interval_px:
+  - 1601.97
+  - 1601.97
+  f_sigma_gauss_newton_px: 185.8
+  camera_center_mm:
+  - -55.44
+  - 75.43
+  - 86.19
+  iou: 0.9857
+  boundary_mean_px: 1.07
+  boundary_p90_px: 2.0
+  contour_rms_px: 2.6
+  keypoints:
+    n: 5
+    rms_px_keypoint_only: 1.78
+    f_keypoint_only_px: 1383.8
+    rms_px_after_silhouette_fit: 6.04
+  distortion: none modeled (cut-out product photos; 1080p video, distortion not resolved)
+  used_for: calibration, body width/length, plugs, engraving, shaft window
+- view: P2
+  source: 'P2 (sources.yaml): ORP-532-B product photo (RamanProbe_ORP), standard shaft'
+  size_px:
+  - 1024
+  - 576
+  principal_point_px:
+  - 512.0
+  - 288.0
+  f_px: 636.6
+  f_source: silhouette IoU profile, then contour least squares with f free
+  f_interval_px:
+  - 606.31
+  - 636.62
+  f_sigma_gauss_newton_px: 43.8
+  camera_center_mm:
+  - -55.78
+  - 74.05
+  - 84.58
+  iou: 0.9839
+  boundary_mean_px: 0.44
+  boundary_p90_px: 1.0
+  contour_rms_px: 1.13
+  keypoints:
+    n: 5
+    rms_px_keypoint_only: 1.44
+    f_keypoint_only_px: 523.7
+    rms_px_after_silhouette_fit: 4.08
+  distortion: none modeled (cut-out product photos; 1080p video, distortion not resolved)
+  used_for: calibration, body width/length, plugs
+- view: V2_6.5
+  source: 'V2 at 0:06.5 (sources.yaml): the probe on the bench, label up, standard shaft'
+  size_px:
+  - 1920
+  - 1080
+  principal_point_px:
+  - 960.0
+  - 540.0
+  f_px: 1663.2
+  f_source: silhouette IoU profile, then contour least squares with f free
+  f_interval_px:
+  - 1600.0
+  - 2736.54
+  f_sigma_gauss_newton_px: 2651.9
+  camera_center_mm:
+  - -32.29
+  - 184.4
+  - 174.03
+  iou: 0.971
+  boundary_mean_px: 1.34
+  boundary_p90_px: 2.2
+  contour_rms_px: 5.13
+  keypoints:
+    n: 4
+    rms_px_keypoint_only: 6.69
+    f_keypoint_only_px: 1600.0
+    rms_px_after_silhouette_fit: 18.5
+  distortion: none modeled (cut-out product photos; 1080p video, distortion not resolved)
+  used_for: calibration, plugs (check), kit label
+- view: V1_22.5
+  source: 'V1 at 0:22.5 (sources.yaml): the probe on the bench, label up, standard shaft'
+  size_px:
+  - 1920
+  - 1080
+  principal_point_px:
+  - 960.0
+  - 540.0
+  f_px: 17816.3
+  f_source: silhouette IoU profile, then contour least squares with f free
+  f_interval_px: null
+  f_sigma_gauss_newton_px: 187768.8
+  camera_center_mm:
+  - 8.19
+  - 2200.97
+  - -1751.38
+  iou: 0.9483
+  boundary_mean_px: 2.28
+  boundary_p90_px: 5.0
+  contour_rms_px: 3.02
+  keypoints:
+    n: 4
+    rms_px_keypoint_only: 7.58
+    f_keypoint_only_px: 1600.0
+    rms_px_after_silhouette_fit: 16.85
+  distortion: none modeled (cut-out product photos; 1080p video, distortion not resolved)
+  used_for: 'weak: f runs toward orthographic; no dimensions taken'
+- view: V1_22.5_vggt_f
+  source: V1 at 0:22.5 with f fixed at VGGT's estimate for this frame (the silhouette alone runs to orthographic)
+  size_px:
+  - 1920
+  - 1080
+  principal_point_px:
+  - 960.0
+  - 540.0
+  f_px: 1897.6
+  f_source: VGGT-1B, V1 frames 7.0, 19.0, 22.5, 27.5, 29.0 s
+  f_interval_px: null
+  f_sigma_gauss_newton_px: null
+  camera_center_mm:
+  - -105.46
+  - 317.65
+  - -139.28
+  iou: 0.8963
+  boundary_mean_px: 4.85
+  boundary_p90_px: 10.79
+  contour_rms_px: 6.33
+  keypoints:
+    n: 4
+    rms_px_keypoint_only: 7.54
+    f_keypoint_only_px: 1898.0
+    rms_px_after_silhouette_fit: 19.58
+  distortion: none modeled (cut-out product photos; 1080p video, distortion not resolved)
+  used_for: weak even at VGGT's f; no dimensions taken
+- view: V2_6.5_vggt_f
+  source: V2 at 0:06.5 with f fixed at VGGT's estimate for this frame (recon/vggt_intrinsics.json)
+  size_px:
+  - 1920
+  - 1080
+  principal_point_px:
+  - 960.0
+  - 540.0
+  f_px: 1835.8
+  f_source: VGGT-1B, V2 frames 6.5, 9.0, 21.0, 22.0, 28.0 s
+  f_interval_px: null
+  f_sigma_gauss_newton_px: null
+  camera_center_mm:
+  - -35.26
+  - 204.34
+  - 189.75
+  iou: 0.9726
+  boundary_mean_px: 1.28
+  boundary_p90_px: 2.2
+  contour_rms_px: 4.71
+  keypoints:
+    n: 4
+    rms_px_keypoint_only: 7.24
+    f_keypoint_only_px: 1836.0
+    rms_px_after_silhouette_fit: 17.66
+  distortion: none modeled (cut-out product photos; 1080p video, distortion not resolved)
+  used_for: 'V2 with f from VGGT: body width/length'
+- view: P4
+  source: 'P4 (sources.yaml): the P3 photograph as cropped for Ocean''s brochure, with Ocean''s own cut-out mask (a check
+    of the SAM 2 mask and of the principal-point assumption)'
+  size_px:
+  - 1007
+  - 580
+  principal_point_px:
+  - 503.5
+  - 290.0
+  f_px: 734.0
+  f_source: silhouette IoU profile, then contour least squares with f free
+  f_interval_px:
+  - 673.57
+  - 783.65
+  f_sigma_gauss_newton_px: 89.2
+  camera_center_mm:
+  - -64.07
+  - 72.81
+  - 145.66
+  iou: 0.9696
+  boundary_mean_px: 1.4
+  boundary_p90_px: 2.8
+  contour_rms_px: 1.73
+  keypoints:
+    n: 8
+    rms_px_keypoint_only: 0.52
+    f_keypoint_only_px: 746.3
+    rms_px_after_silhouette_fit: 3.12
+  distortion: none modeled (cut-out product photos; 1080p video, distortion not resolved)
+  used_for: 'check: the P3 photograph cropped differently (x1.1213), principal point at P4''s center: f 734 px = 655 in P3
+    pixels (P3: 545)'
+- view: P4_pp_from_P3
+  source: 'P4 with the principal point where P3''s image center falls (575.6, 341.4): isolates the mask difference from the
+    principal-point assumption'
+  size_px:
+  - 1007
+  - 580
+  principal_point_px:
+  - 575.6
+  - 341.4
+  f_px: 628.4
+  f_source: silhouette IoU profile, then contour least squares with f free
+  f_interval_px:
+  - 551.79
+  - 707.78
+  f_sigma_gauss_newton_px: 70.5
+  camera_center_mm:
+  - -55.97
+  - 62.23
+  - 131.3
+  iou: 0.9708
+  boundary_mean_px: 1.34
+  boundary_p90_px: 2.8
+  contour_rms_px: 1.6
+  keypoints:
+    n: 8
+    rms_px_keypoint_only: 0.03
+    f_keypoint_only_px: 611.4
+    rms_px_after_silhouette_fit: 0.94
+  distortion: none modeled (cut-out product photos; 1080p video, distortion not resolved)
+  used_for: 'check: P4 with P3''s principal point: f 628 px = 560 in P3 pixels (+2.8 %); Ocean''s cut-out mask vs SAM 2'
+intrinsics:
+  model: pinhole, square pixels, principal point at the image center, no distortion
+  video_vggt:
+    V2:
+      f_median_px: 1867.8
+      f_spread_px: 88.2
+      hfov_deg: 54.4
+      frames:
+      - V2_6.5
+      - V2_9.0
+      - V2_21.0
+      - V2_22.0
+      - V2_28.0
+    V1:
+      f_median_px: 1897.6
+      f_spread_px: 71.4
+      hfov_deg: 53.67
+      frames:
+      - V1_7.0
+      - V1_19.0
+      - V1_22.5
+      - V1_27.5
+      - V1_29.0
+  agreement: 'V2 0:06.5: silhouette IoU profile peaks at f = 1852 px, VGGT 1836 px; at VGGT''s f IoU 0.973 and 1.28 px mean
+    boundary error'
+  product_photos: 'f is not separable from the principal point in a single cut-out photo: P4 (the P3 photograph, cropped and
+    scaled 1.1213 by Ocean) fitted with its own center as principal point gives f = 655 px in P3 pixels, with P3''s mapped
+    center 560 px, against P3''s 545 px; IoU 0.970 to 0.972 in every case. The dimensions do not depend on it (they come from
+    the silhouettes, which fit equally well).'
+targets:
+  envelope and mating features (1 %): 'met: body, boss, shaft, receptacles, LWD barrel and collar are Ocean''s drawn values;
+    photos agree within 0.3 %'
+  visible features (2 %): met for the plug grip (1.9 %) and sleeve (1.0 %); not met for the armor (3 %), taper length, front
+    band, lens recess (estimates)
+  published dimensions exact: 'yes: 23.238, 14.738, 9.525, 50.801, 66.530, 117.331, 25.400, 28.575, 98.370, 11.113'
+still_guessed:
+- 'plug nut''s plain front band (dia 9.3, 4.4 long): hidden by the body in every view; dia >= 9.0 forced by the M8 thread'
+- sleeve taper length (2.0, bounded < 4)
+- armor ridge pitch (1.3) and the ridges drawn as rings, not a helix
+- knurl flute count (40)
+- radial hole in the sleeve (dia 1.1, on top)
+- shaft window recess (0.6)
+- 'ORP-LWD-47 lens recess (3.0 +- 2): P3 resolves the bore wall but not its bottom edge'
+- fonts and the logo (stand-ins at the measured positions and sizes)
+- 'bottom face: plain (never seen)'
+- cable route and minimum bend radius (50, not published)
+- working distance measured from the barrel face (Ocean gives WD 47 without its reference)
 datums:
-  focus: {origin: [0, 0, 57.0], normal: [0, 0, 1]}
+  focus:
+    origin:
+    - 0.0
+    - 0.0
+    - 145.37
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+    note: ORP-LWD-47 focus, WD 47 from the barrel's front face (BOM C22b configuration)
+  focus_standard:
+    origin:
+    - 0.0
+    - 0.0
+    - 57.801
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+    note: standard 2 in. shaft and lens, WD 7 from the tip
+  shaft:
+    origin:
+    - 0.0
+    - 0.0
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+    diameter: 9.525
+    note: probe axis; the boss's front face, where a shaft or barrel seats (M7 x 0.5)
+  lwd_barrel:
+    origin:
+    - 0.0
+    - 0.0
+    - 31.980000000000004
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+    diameter: 25.4
+    length: 66.39
+    note: 1.000 in. clamping surface; origin at the barrel's rear face
+  lwd_collar_rear:
+    origin:
+    - 0.0
+    - 0.0
+    - 77.06
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+    diameter: 28.575
+    note: 'rear shoulder of the 1.125 in. collar: an axial stop for a 1 in. bore mount'
+  lwd_front:
+    origin:
+    - 0.0
+    - 0.0
+    - 98.37
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+    diameter: 25.4
+  body_bottom:
+    origin:
+    - -4.86
+    - -8.109
+    - -31.490000000000002
+    normal:
+    - 0.0
+    - -1.0
+    - 0.0
+    note: bottom cover (label side); flat 54.0 x 23.2 face
+  body_top:
+    origin:
+    - -4.86
+    - 6.629
+    - -31.490000000000002
+    normal:
+    - 0.0
+    - 1.0
+    - 0.0
+  fiber_excitation:
+    origin:
+    - -10.36
+    - 0.0
+    - -66.53
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: FC/PC receptacle, 105 um excitation fiber to the laser (FC/PC)
+  fiber_collection:
+    origin:
+    - 0.6399999999999997
+    - 0.0
+    - -66.53
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: FC/PC receptacle, 600 um collection fiber to the spectrometer (SMA 905)
+renders:
+  still: render.png
+  turntable: turntable.gif (and turntable.mp4 on YouTube)

@@ -73,7 +73,7 @@ P = {
     "fc_thread_len": (3.74, 0.02, "CDm", ""),
     "fc_bore_d": (6.08, 0.02, "CDm", ""),
     "fc_key_w": (2.15, 0.0, "STD", "keyway, IEC 61754-13"),
-    # FC/PC plugs, crimp sleeves and armored cables (fibers of the -B set); FIT values from P1, P2, P5, V1
+    # FC/PC plugs, sleeves and armored cables (the -B fiber set); FIT values from P1 and P2, V2 as a check
     "plug_nut_d": (8.49, 0.16, "FIT", "knurled grip; r_exc + r_col outer limbs, P1 8.50 and P2 8.27 (V2 8.59 as a check)"),
     "plug_nut_front_d": (9.3, 0.4, "EST", "plain threaded front band; must clear M8 x 0.75 (so >= 9.0); the body hides it in every view"),
     "plug_nut_front_len": (4.4, 1.0, "EST", "plain front band, about a quarter of the nut in V2"),

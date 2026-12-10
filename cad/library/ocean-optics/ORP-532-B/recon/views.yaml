@@ -111,3 +111,42 @@ views:
     f_source: "VGGT-1B, V1 frames 7.0, 19.0, 22.5, 27.5, 29.0 s"
     exclude:
       - [[300, 0], [700, 0], [700, 155], [590, 158], [455, 185], [430, 200], [300, 200]]
+  P4:
+    source: "P4 (sources.yaml): the P3 photograph as cropped for Ocean's brochure, with Ocean's own cut-out mask (a check of the SAM 2 mask and of the principal-point assumption)"
+    image: /tmp/views/P4.png
+    mask: /tmp/views/P4_mask.png
+    barrel: lwd47
+    stub: 20.0
+    keypoints:            # P3's fitted projections mapped through the P3 -> P4 similarity (scale 1.1213, 0.48 px rms)
+      lwd_front: [770.2, 438.6]
+      lwd_rear: [492.9, 276.8]
+      lwd_collar_front: [710.4, 403.7]
+      top_front_straight: [425.2, 192.3]
+      top_rear_straight: [335.9, 148.7]
+      top_chamf_front: [376.0, 211.9]
+      screw_front: [341.2, 185.8]
+      bot_front_straight: [439.8, 246.2]
+    w_kp: 0.02
+    exclude:
+      - [[0, 0], [300, 0], [300, 140], [262, 158], [0, 158]]   # armored cables
+      - [[255, 120], [305, 120], [305, 160], [282, 200], [255, 200]]   # plugs and boots
+  P4_pp_from_P3:
+    source: "P4 with the principal point where P3's image center falls (575.6, 341.4): isolates the mask difference from the principal-point assumption"
+    pp: [575.6, 341.4]
+    image: /tmp/views/P4.png
+    mask: /tmp/views/P4_mask.png
+    barrel: lwd47
+    stub: 20.0
+    keypoints:            # P3's fitted projections mapped through the P3 -> P4 similarity (scale 1.1213, 0.48 px rms)
+      lwd_front: [770.2, 438.6]
+      lwd_rear: [492.9, 276.8]
+      lwd_collar_front: [710.4, 403.7]
+      top_front_straight: [425.2, 192.3]
+      top_rear_straight: [335.9, 148.7]
+      top_chamf_front: [376.0, 211.9]
+      screw_front: [341.2, 185.8]
+      bot_front_straight: [439.8, 246.2]
+    w_kp: 0.02
+    exclude:
+      - [[0, 0], [300, 0], [300, 140], [262, 158], [0, 158]]   # armored cables
+      - [[255, 120], [305, 120], [305, 160], [282, 200], [255, 200]]   # plugs and boots

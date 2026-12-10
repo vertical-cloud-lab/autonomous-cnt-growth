@@ -816,5 +816,290 @@
   "kp_rms_after_px": 17.657864788948277,
   "roi_fraction": 0.961,
   "seconds": 12.8
+ },
+ "P4": {
+  "image": "P4 (sources.yaml): the P3 photograph as cropped for Ocean's brochure, with Ocean's own cut-out mask (a check of the SAM 2 mask and of the principal-point assumption)",
+  "size": [
+   1007,
+   580
+  ],
+  "pp": [
+   503.5,
+   290.0
+  ],
+  "config": {
+   "barrel": "lwd47",
+   "stub": 20.0
+  },
+  "keypoints": {
+   "n": 8,
+   "f": 746.3379466555373,
+   "f_sigma": 8.10136189063274,
+   "rms_px": 0.5229279305365624,
+   "per_point_px": {
+    "lwd_front": 0.13,
+    "lwd_rear": 0.41,
+    "lwd_collar_front": 0.03,
+    "top_front_straight": 0.84,
+    "top_rear_straight": 0.52,
+    "top_chamf_front": 0.41,
+    "screw_front": 0.6,
+    "bot_front_straight": 0.7
+   }
+  },
+  "f_profile": [
+   [
+    548.63,
+    0.9478
+   ],
+   [
+    577.5,
+    0.9534
+   ],
+   [
+    607.9,
+    0.9596
+   ],
+   [
+    639.89,
+    0.9643
+   ],
+   [
+    673.57,
+    0.9674
+   ],
+   [
+    709.02,
+    0.971
+   ],
+   [
+    746.34,
+    0.9702
+   ],
+   [
+    783.65,
+    0.9673
+   ],
+   [
+    822.84,
+    0.9645
+   ],
+   [
+    863.98,
+    0.9602
+   ],
+   [
+    907.18,
+    0.9561
+   ],
+   [
+    952.54,
+    0.9261
+   ]
+  ],
+  "f_interval_iou_within_0.005": [
+   673.57,
+   783.65
+  ],
+  "contour": {
+   "rms_px": 1.7280409341477125,
+   "median_abs_px": 1.2824671268463135,
+   "p90_abs_px": 2.7940895557403564,
+   "n_samples": 1201,
+   "f_free": 733.9539762939141,
+   "iou_free": 0.9696,
+   "f_sigma_gn": 89.19806494180058,
+   "per_part_rms_px": {
+    "armor_excitation": 4.31,
+    "body_cover": 2.07,
+    "body_housing": 1.73,
+    "fc_nut_collection": 1.02,
+    "fc_nut_excitation": 1.07,
+    "fc_plug_excitation": 1.61,
+    "lwd47_barrel": 1.67
+   }
+  },
+  "pose_sigma": {
+   "rot_deg": [
+    0.001,
+    0.002,
+    0.001
+   ],
+   "t_mm": [
+    0.011,
+    0.007,
+    0.998
+   ]
+  },
+  "rvec": [
+   -2.5365458628742457,
+   0.421532226468851,
+   -0.7536836863030143
+  ],
+  "t": [
+   -20.841172980006686,
+   -13.619427808831029,
+   173.21706246936589
+  ],
+  "f": 733.9539762939141,
+  "camera_center_mm": [
+   -64.07,
+   72.81,
+   145.66
+  ],
+  "iou": 0.9696,
+  "boundary_mean_px": 1.4,
+  "boundary_p90_px": 2.8,
+  "kp_rms_after_px": 3.1191534070456206,
+  "roi_fraction": 0.915,
+  "seconds": 47.0
+ },
+ "P4_pp_from_P3": {
+  "image": "P4 with the principal point where P3's image center falls (575.6, 341.4): isolates the mask difference from the principal-point assumption",
+  "size": [
+   1007,
+   580
+  ],
+  "pp": [
+   575.6,
+   341.4
+  ],
+  "config": {
+   "barrel": "lwd47",
+   "stub": 20.0
+  },
+  "keypoints": {
+   "n": 8,
+   "f": 611.4065651065184,
+   "f_sigma": 0.6029978720633027,
+   "rms_px": 0.029083173609774665,
+   "per_point_px": {
+    "lwd_front": 0.01,
+    "lwd_rear": 0.02,
+    "lwd_collar_front": 0.01,
+    "top_front_straight": 0.05,
+    "top_rear_straight": 0.03,
+    "top_chamf_front": 0.03,
+    "screw_front": 0.01,
+    "bot_front_straight": 0.04
+   }
+  },
+  "f_profile": [
+   [
+    449.44,
+    0.9488
+   ],
+   [
+    473.09,
+    0.9533
+   ],
+   [
+    497.99,
+    0.9598
+   ],
+   [
+    524.2,
+    0.9633
+   ],
+   [
+    551.79,
+    0.9669
+   ],
+   [
+    580.84,
+    0.9699
+   ],
+   [
+    611.41,
+    0.9706
+   ],
+   [
+    641.98,
+    0.9707
+   ],
+   [
+    674.08,
+    0.9689
+   ],
+   [
+    707.78,
+    0.9672
+   ],
+   [
+    743.17,
+    0.964
+   ],
+   [
+    780.33,
+    0.9598
+   ],
+   [
+    819.34,
+    0.9569
+   ],
+   [
+    860.31,
+    0.9532
+   ],
+   [
+    903.33,
+    0.4782
+   ]
+  ],
+  "f_interval_iou_within_0.005": [
+   551.79,
+   707.78
+  ],
+  "contour": {
+   "rms_px": 1.6003578622714956,
+   "median_abs_px": 1.1858456134796143,
+   "p90_abs_px": 2.6268473148345954,
+   "n_samples": 1197,
+   "f_free": 628.3978164796541,
+   "iou_free": 0.9708,
+   "f_sigma_gn": 70.54235454612021,
+   "per_part_rms_px": {
+    "body_cover": 1.78,
+    "body_housing": 1.82,
+    "fc_nut_collection": 1.05,
+    "fc_nut_excitation": 1.0,
+    "fc_plug_excitation": 1.82,
+    "lwd47_barrel": 1.62
+   }
+  },
+  "pose_sigma": {
+   "rot_deg": [
+    0.001,
+    0.002,
+    0.001
+   ],
+   "t_mm": [
+    0.013,
+    0.008,
+    1.003
+   ]
+  },
+  "rvec": [
+   -2.4129354660891,
+   0.3943178295994742,
+   -0.8580290957868207
+  ],
+  "t": [
+   -37.689535944496924,
+   -25.725387881518994,
+   148.87139268121754
+  ],
+  "f": 628.3978164796541,
+  "camera_center_mm": [
+   -55.97,
+   62.23,
+   131.3
+  ],
+  "iou": 0.9708,
+  "boundary_mean_px": 1.34,
+  "boundary_p90_px": 2.8,
+  "kp_rms_after_px": 0.9373652025957728,
+  "roi_fraction": 0.915,
+  "seconds": 48.4
  }
 }
