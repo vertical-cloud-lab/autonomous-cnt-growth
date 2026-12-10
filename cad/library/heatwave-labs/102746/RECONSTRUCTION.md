@@ -41,20 +41,22 @@ and sha256, and every overlay or side-by-side that shows them stays in `/tmp`.
    scores and the face measurements use the reference camera. A re-run with the same seed reproduces the
    refits exactly.
 4. **The face, rectified** (`p1_rectify.py`). The photo is resampled onto the floor plane. The floor's depth
-   comes from the far wall's corner: 1.31 mm at the reference camera (the refits' median is 1.35). On that plane the script measures:
+   comes from the far wall's corner: 1.31 mm at the reference camera (the refits' median is 1.35). On that
+   plane the script measures:
    - the runs, by peaks across them;
    - their angle, by structure tensor;
    - the center hole, after closing the runs out of the image.
 
    SAM 2.1 (hiera-large) checks the outline, and Depth Anything V2 (Large) checks the recess depth
-   (`p1_segment.py`).
+   (`p1_segment.py`). Two follow-up scripts test what the fit left open. `p1_field_edge.py` finds the field's rim
+   edge by sector and compares the near run ends with a sharp rim edge, run by run. `p1_stem_profile.py`
+   measures the stem's diameter along its length, and its front shading where a clip groove would be.
 5. **CAD** ([`build.py`](build.py)): CadQuery, with -01, -02 and a `photo-2000` variant built from the photo's
    measurements.
    - **The element is one wire, swept from lead to lead.** D1's face view at 800 dpi draws each inner run ending
      in a rounded cap inside the field at one end and cut by the field circle at the other; the outer two start
-     at the lead holes. The model reads that
-     as a dive into the alumina and a pass under the rim. The pattern is mirror-symmetric, so the turns join
-     one run's tunnel to the next run's dive, buried in the body.
+     at the lead holes. The model reads that as a dive into the alumina and a pass under the rim. The pattern is
+     mirror-symmetric, so the turns join one run's tunnel to the next run's dive, buried in the body.
    - **Leads:** each lead is a core inside a swept close-wound helix.
    - **Edges:** edges are broken at D1's ".005 R MAX".
    - **Checks:** `build.py` runs 58 checks: every published dimension measured on the built solid (to 0.1 %),
@@ -108,20 +110,22 @@ spread, and one view cannot do better there.
 - **Every published dimension is exact:** OD, thickness, stem diameter and length, clip groove, bore, lead
   length, wire diameter. `build.py` measures each on the built solid.
 - **The drawn element's layout:** 14 runs at 0.060 in. The inner twelve each have one dive and one pass
-  under the rim, alternating, and the outer two start at the lead holes. D1's face view matches the model's run centers to 0.030 mm RMS.
+  under the rim, alternating, and the outer two start at the lead holes. D1's face view matches the model's
+  run centers to 0.030 mm RMS.
 - **The photographed unit's envelope,** field, runs, leads and recess depth, to the spreads above.
 - **The photo and drawing really differ in places.** The photographed unit has a Ø18.30 mm field against the
-  drawn 0.84 in., 12 runs against 14, an open bore against none drawn, probably no clip groove (low confidence: the stem's front is smooth where a -01's
-  groove would be, `recon/p1_stem_profile.py`; the outline cannot show a groove from this view), and bent leads of
-  unequal length (the −x lead 1.03 mm short). Its leads also leave the button 1.0 mm (0.040 in.) farther off
-  the axis in y, though one view trades that against the lead length (low confidence). Its thickness, stem
-  and lead x are inside D1's ±0.020 in.
+  drawn 0.84 in., 12 runs against 14, an open bore against none drawn, probably no clip groove (low confidence:
+  the stem's front is smooth where a -01's groove would be, `recon/p1_stem_profile.py`; the outline cannot show
+  a groove from this view), and bent leads of unequal length (the −x lead 1.03 mm short). Its leads also leave
+  the button 1.0 mm (0.040 in.) farther off the axis in y, though one view trades that against the lead length
+  (low confidence). Its thickness, stem and lead x are inside D1's ±0.020 in.
 - **The wire length agrees with the power note.** 297 mm of wire plus 64 mm of lead core gives 0.78–0.93 Ω at
   1200 °C, against D1's 9.3 V / 9.5 A = 0.98 Ω.
 
 ## What is still guessed
 
-- **The buried turns:** depth 1 mm under the groove floor and the path inside the alumina. Neither view shows them.
+- **The buried turns:** depth 1 mm under the groove floor and the path inside the alumina. Neither view shows
+  them.
 - **Groove and hole sizes:** the grooves' width and depth, and the dive holes. D1 draws only the wire.
 - **The bore on the -01:** blind under the field, with the depth agent-proposed. D1's face view draws no hole,
   but the 2000 unit is open.
@@ -129,15 +133,15 @@ spread, and one view cannot do better there.
   spread.
 - **The lead coil's pitch** (close-wound assumed) **and the lead material** (Pt/Rh assumed).
 - **One unexplained residual on the photo.** On the near side, the rim hides the floor. In the face rectified at
-  the floor's depth (1.31 mm), a sharp rim edge on the fitted Ø18.20 mm circle would cut each run off 1.09–1.50 mm
-  inside it, depending on the run's angle to the camera. The middle eight of the 12 runs reach 0.27–0.51 mm
-  farther than that (median 0.36; `recon/results/p1_face.json` `floor.runs`, compared in `p1_field_edge.py`).
-  So the near rim's occluding edge sits about 0.36 mm farther out than the fitted circle.
-  Measured directly by sector (`recon/p1_field_edge.py`), the near rim's edge at the rim top is at r 9.36 mm
-  (half-peak band 9.24–9.52), 0.26 mm (0.14–0.42) outside the fitted 9.10, which agrees. Two explanations fit,
-  and the photo cannot separate them because it shows no far-side rim edge. The far wall faces the camera and
-  darkens smoothly from the rim to the floor corner, so that sector's strongest edge (r 8.04 at the rim's
-  height) is shading partway down the wall. The outermost runs dominate the ±X sectors (8.36 and 8.72 mm).
+  the floor's depth (1.31 mm), a sharp rim edge on the fitted Ø18.20 mm circle would cut each run off 1.09–1.50
+  mm inside it, depending on the run's angle to the camera. The middle eight of the 12 runs reach 0.27–0.51 mm
+  farther than that (median 0.36; `recon/results/p1_face.json` `floor.runs`, compared in `p1_field_edge.py`). So
+  the near rim's occluding edge sits about 0.36 mm farther out than the fitted circle. Measured directly by
+  sector (`recon/p1_field_edge.py`), the near rim's edge at the rim top is at r 9.36 mm (half-peak band
+  9.24–9.52), 0.26 mm (0.14–0.42) outside the fitted 9.10, which agrees. Two explanations fit, and the photo
+  cannot separate them because it shows no far-side rim edge. The far wall faces the camera and darkens smoothly
+  from the rim to the floor corner, so that sector's strongest edge (r 8.04 at the rim's height) is shading
+  partway down the wall. The outermost runs dominate the ±X sectors (8.36 and 8.72 mm).
   - A chamfer or round of about 0.3 mm on the field's top edge, beyond D1's .005 in. limit.
   - The field about 0.25 mm off center toward the camera. A free-center fit puts it 0.23 mm toward −Y (rms
     1.35 → 1.22 px), and the recess would then be about 0.2 mm shallower than the far wall's 1.31 mm.
