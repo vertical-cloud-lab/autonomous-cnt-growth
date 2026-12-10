@@ -20,7 +20,7 @@ asks for one. Nothing below was downloaded behind a sign-in. Third-party photos,
 
 | Id | Source | What it gives | Confidence |
 |---|---|---|---|
-| S1 | Alicat DOC-SPECS-MC-MID rev 6 (July 2025), p. 2, https://documents.alicat.com/specifications/DOC-SPECS-MC-MID.pdf | Dimension table (W 91.1, D 26.7, H 103.3, A 8.9, B 13.3, C 3.2, E 23.5, F 3.8, G 56.5 mm; 2 x 8-32 UNC x 0.350 in. deep; 1/8 in. NPT female for 100 SCCM to 20 SLPM). The drawing is **vector artwork**, with no raster images in it: 1808 paths in four orthographic views (top, front, left and right side, bottom) plus a vector "representative example" (10 SLPM) in axonometric view. Every circle in it is round, so the scale is uniform, and the horizontal dimensions read at exactly **1 pt = 1 mm** (within 0.2 %). | table: high; artwork: high horizontally |
+| S1 | Alicat DOC-SPECS-MC-MID rev 6 (July 2025), p. 2, https://documents.alicat.com/specifications/DOC-SPECS-MC-MID.pdf | Dimension table, row 100 SCCM to 20 SLPM (W 91.1, D 26.7, H 103.3, A 8.9, B 13.3, C 3.2, E 23.5, F 3.8, G 56.5 mm; about 1.2 lb; 2 x 8-32 UNC x 0.350 in. deep; 1/8 in. NPT female). Its 10 to 50 SCCM row is a smaller body (84.8 x 26.7 x 99.0, A 8.5), not covered here. The drawing is **vector artwork**, with no raster images in it: 1808 paths in four orthographic views (top, front, left and right side, bottom) plus a vector "representative example" (10 SLPM) in axonometric view. Every circle in it is round, so the scale is uniform, and the horizontal dimensions read at exactly **1 pt = 1 mm** (within 0.2 %). | table: high; artwork: high horizontally |
 | S2 | Alicat DOC-SPECS-MC-LOW rev 5, DOC-SPECS-M-MID rev 6, DOC-SPECS-MW-MID, DOC-SPECS-MC-HIGH (same URL pattern) | The meter (no valve) has the same 60.3 mm wide body: so the valve block adds 30.8 mm. LOW reuses the MID artwork at another scale, so the artwork is generic for the family. | high |
 | S3 | Alicat operating manual DOC-MANUAL-MPL rev 2 (July 2026), https://documents.alicat.com/manuals/DOC-MANUAL-MPL.pdf, pp. 9, 10, 60 | Power through the power jack *or* the multi-pin connector on top; DB9M (male) pinout: 1 analog current, 2 analog out 2, 3 RX or B, 4 analog in, 5 TX or A, 6 analog out, 7 power in, 8 and 9 ground | high |
 | S4 | Alicat store product image MC-1SLPM-D, https://cdn.shopify.com/s/files/1/0353/2573/9139/products/MC-1SLPM-D_7b05c109-a0cd-4b98-968c-f429457100c1.png (552 x 665 px), from store.alicat.com/products/flow-controller.json | Current housing seen from the front, right and above: inset face plate, buttons, logo, valve can and cap, FLOW label recess, outlet port and its two small holes, DC jack | reference view |
@@ -183,7 +183,7 @@ housing's silhouette fit on the S6 right unit reaches IoU 0.995.
 | D | 26.7 (1.05 in.) | 26.658 | | 26.7 | exact |
 | H | 103.3 (4.07 in.) | 100.387 | S5 104.80 ± 0.15, S4 103.59 ± 0.44 | 103.3 | ± 0.3 |
 | A, port height | 8.9 (0.35 in.) | 8.883 | | 8.9 | exact |
-| B, port from the front | 13.3 (but 0.53 in. = 13.46) | 13.33 to 13.38 | | 13.35 (D/2) | ± 0.05 |
+| B, port from the front | 13.3 mm and 0.53 in. (both roundings hold for 13.335 to 13.35) | 13.33 to 13.38 | | 13.35 (D/2, centered) | ± 0.05 |
 | C, E, F, G (mounting holes) | 3.2, 23.5, 3.8, 56.5 | 3.38, 23.49, 3.84, 56.68 | | 3.2, 23.5, 3.8, 56.5 | exact |
 | Lower tier top | | 14.69 | S5 17.58 ± 0.08, S4 17.55 ± 0.11 | 17.60 | ± 0.15 |
 | Housing bottom | | 24.24 | S5 26.72 ± 0.15, S4 27.15 ± 0.20 | 27.16 | ± 0.3 |

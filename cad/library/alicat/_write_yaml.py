@@ -189,6 +189,10 @@ def main() -> int:
             "link": r["link"],
             "price_usd": {"low": float(r["unit_low_usd"]), "high": float(r["unit_high_usd"]), "basis": r["price_basis"], "date": r["price_date"]},
             "used_in": [f"design/growth/bom.csv {b}" for b in boms],
+            "mass_g": 544,
+            "mass_note": ("Alicat's table (S1 p. 2): about 1.2 lb (about 0.5 kg) for 100 SCCM to 20 SLPM. The model is solid inside, "
+                          "so its volume overstates the mass. The table's 10 to 50 SCCM row is a smaller body (84.8 x 26.7 x 99.0 mm, "
+                          "A 8.5, about 1.1 lb) that this model does not cover."),
             "units": "mm",
             "frame": ("The datasheet's front view: x along the flow, 0 at the inlet end face (valve side), 91.1 at the outlet end; "
                       "y from the front (display) face 0 to the back 26.7; z from the bottom (mounting face) 0 to the top 103.3."),
