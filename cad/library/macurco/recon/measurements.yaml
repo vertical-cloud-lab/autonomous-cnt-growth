@@ -17,8 +17,8 @@ scale:
   check_vs_size_line: "housing height by kbd scale 113.8 +/- 1.2 (top edge clean; bottom edge corrected 2.5 mm for the visible bottom wall) vs 114.3 published: -0.4 %"
 envelope:
   housing_height: {value: 114.3, sd: 0.6, from: "size line 4 1/2 in. (published); kbd 113.8 +/- 1.2"}
-  housing_width_front: {value: 75.7, sd: 0.8, from: "kbd: left silhouette edge to the center line of the window, screw, grille and bottom slots (right edge smeared 1.6 mm by the visible right wall)"}
-  housing_draft_deg_per_side: {value: 1.0, sd: 0.6, from: "side photo height 303 px at the back vs 297 px at the front (1.8 deg); kbd front height vs published (<0.7 deg)"}
+  housing_width_front_superseded: {value: 75.7, sd: 0.8, superseded_by: front_outline.width, from: "kbd: left silhouette edge to the center line of the window, screw, grille and bottom slots (right edge smeared 1.6 mm by the visible right wall)"}
+  housing_draft_deg_per_side_superseded: {value: 1.0, sd: 0.6, superseded_by: front_outline.taper_deg_per_side, from: "side photo height 303 px at the back vs 297 px at the front (1.8 deg); kbd front height vs published (<0.7 deg)"}
   plan_corner_radius: {value: 3.5, sd: 1.0, from: "kbd orthophoto, 1 mm grid at the two clean top corners"}
   front_edge_roundover: {value: 1.5, sd: 0.7, from: "lighter rim along the front edges in the orthophoto"}
   housing_depth: {value: 39.5, sd: 0.5, from: "side photos (H-scaled): GD-6 39.2, OX-6 39.8, front face to the housing's back face"}
@@ -48,3 +48,32 @@ rear:    # Macurco rear photo scaled by the 104 mm flange; +/-1.5 (perspective);
   keyhole: {head_center: [0.0, 17.2], head_dia: 7.5, slot_width: 3.7, slot_to_y: 30.6}
   plug_4way: {x: [2.2, 18.4], y: [-33.0, -9.5], pitch: 5.08, height_above_back: 14.0, height_note: "estimate from oblique video frames (low)"}
   plug_5way: {x: [-19.0, -2.8], y: [-33.8, -5.4], pitch: 5.08, height_above_back: 14.0}
+front_outline:   # stage 4: edges by gradient peaks on the front-face plane of the bench SfM model, views t001-t008 (median; spread between views)
+  frame_note: "same measurement frame as above (window center line; the top edge had been assumed at +57.15); build.py re-centers on the housing: part = measurement + (-0.4, -2.15)"
+  left_edge_x: {value: -38.35, sd: 0.1, per_row_sd: 0.3}
+  right_edge_x: {value: 39.15, sd: 0.1, per_row_sd: 0.7}
+  top_edge_y: {value: 57.0, sd: 0.3, from: "gradient 56.85-57.35 and the clean edge against the bench in the front-plane resample"}
+  flat_face_ends_y: {value: -51.2, sd: 0.3, from: "column profiles at 7 x positions in 3 views: the lit flat face ends here on the front plane (view-independent)"}
+  bottom_edge_y: {value: -52.7, sd: 0.6, from: "flat-face end plus the R1.5 round-over"}
+  width: {value: 77.4, sd: 0.4, note: "77.5 from both edges; 76.7 if symmetric about the window line; the window line sits 0.4 left of the housing center (+/-0.3)"}
+  height_front: {value: 109.7, sd: 0.7}
+  side_photo_check: "Macurco side photo scaled by the side-slot spacing (0.3826 mm/px): front end 111.3 tall, back end 114.8; lowest slot to bottom 16.1 (bench 17.0)"
+  taper_deg_per_side: {value: 3.3, sd: 1.5, from: "front 109.7 here vs the published 4 1/2 in. at the back; side photo back/front 1.031; rear photo housing back 80-83 mm wide behind the plate"}
+  width_back: {value: 82.0, sd: 1.5, from: "same taper as the height"}
+  bottom_outline_residual: "the bottom wall's back edge projects 1.5-2.0 mm lower than seen in every bench view; the plate's flange (a separate deep feature) is displaced 2-3 mm the same way, so most of it is attributed to the depth direction of this near-planar SfM model (forward camera motion), not to the housing"
+printed_graphics_half_contrast:   # w, h, center (measurement frame), +/-0.2; replaces the threshold boxes above, which ran 0.5-1 mm large
+  logo: {size: [17.3, 5.2], center: [15.8, 45.35]}
+  model_text: {size: [12.2, 3.7], center: [0.15, 19.7]}
+  gas_detector: {size: [18.7, 1.9], center: [-0.2, 15.8]}
+  power_symbol: {size: [4.6, 5.3], center: [-17.75, 45.0]}
+bottom_slot_tops_y: {value: -44.4, sd: 0.3, into_front_from_bottom_edge: 8.3}
+inside_cover_off:   # Macurco video Ny-sYd2jNUs t 145 s (TX-6, same chassis); PCB-plane positions read against the board edges; +/-3 mm; heights low
+  buttons: {MENU_NEXT: [-29.5, 34.4], ENTER_TEST: [-29.5, 20.8], type: "6 mm tactile switches, blue caps, left edge of the board"}
+  sensor_socket: {center: [0.0, -35.5], note: "behind the lower grille and the bottom slots"}
+  board: "white PCB about 70 x 104 on four nylon snap standoffs; black sensor holder carrying the hex standoff the cover screw threads into; RT1-type power relay (29.0 x 12.7 x 15.7), small signal relay, electrolytic capacitor, header"
+validation_bench:   # recon/val_validate_v1.py, val_keypoints.py; SAM 2.1 masks (holes filled) in 8 registered bench views
+  housing_iou: {old_model: "0.935-0.939 (t000-t008)", new_model: "0.957-0.971 (t000-t008), 0.947 at t009 (housing cut by the frame edge)"}
+  housing_contour_rms_px: {old_model: "14.5-17.9", new_model: "6.8-13.1"}
+  unit_iou_with_plate: {old_model: "0.926-0.940", new_model: "0.961-0.970"}
+  window_iou: "0.948-0.959 (contour rms 2.8-4.2 px)"
+  keypoints_rms: "4.6-6.6 px = 0.52-0.73 mm (4 window corners + cover screw), t000-t008; 9.6 px at t009"
