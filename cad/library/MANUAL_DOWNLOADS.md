@@ -5,8 +5,8 @@ a vendor that publishes none, so the runs reconstructed the part instead. **Ster
 obtained** (a person in a normal browser, an account, or a question to the vendor); no run signs in, accepts
 terms or contacts anyone.
 
-- **Where files go:** `cad/vendor-cache/<vendor-slug>/<part-number>/` (the library folder's names), which
-  `.gitignore` excludes. Vendor files are never committed (most makers' terms forbid redistribution); the
+- **Where files go:** the private repo `vertical-cloud-lab/cnt-vendor-cad`, as `<vendor-slug>/<part-number>/<file>`;
+  every run clones it read-only into `cad/vendor-cache/` (the library folder's names), which `.gitignore` excludes. Vendor files are never committed (most makers' terms forbid redistribution); the
   library's `build()` uses a cached file when present and falls back to the reconstruction otherwise, and
   `cad/library/check_fidelity.py` compares the two.
 - **Product pages** are copied from each part's `part.yaml` (`link`), never typed by hand. Where that link is
