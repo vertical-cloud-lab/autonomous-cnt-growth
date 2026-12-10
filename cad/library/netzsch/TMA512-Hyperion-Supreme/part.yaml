@@ -258,11 +258,11 @@ views:
     silhouette:
       reference: SAM 2.1 hiera-small mask (score 0.776) in the ROI u 1075..1405, v 205..612; the floor under the body excluded
       model_state: 'raised 200.9 mm and swapped, config ''video'' (the unit in the frame: the second furnace a SiC-type
-        housing mounted like the first; fit/v9_silhouette.py)'
-      iou: {'1500': 0.9081, '2000': 0.89, '2500': 0.8767, '3000': 0.8594}
-      iou_above_deck: {'1500': 0.8421, '2000': 0.8248, '2500': 0.8102, '3000': 0.7902}
-      outline_mean_px: {'1500': 6.19, '2000': 7.54, '2500': 8.01, '3000': 8.38}
-      outline_p95_px: {'1500': 27.71, '2000': 36.79, '2500': 35.58, '3000': 34.95}
+        housing mounted like the first, both with the caps measured on the real unit; fit/v9_silhouette.py)'
+      iou: {'1500': 0.9187, '2000': 0.904, '2500': 0.8905, '3000': 0.8726}
+      iou_above_deck: {'1500': 0.8649, '2000': 0.8556, '2500': 0.841, '3000': 0.8193}
+      outline_mean_px: {'1500': 5.77, '2000': 6.96, '2500': 7.39, '3000': 7.77}
+      outline_p95_px: {'1500': 28.27, '2000': 36.79, '2500': 35.35, '3000': 34.39}
       px_per_mm_at_sample_axis: 0.41
       frame_sha256: 650ce5af352bfba1d351c3d83579ad2ba3413ab5436f2ccc406d6669e4633b29
       render_layout:
@@ -271,10 +271,12 @@ views:
         iou_above_deck: {'1500': 0.8131, '2000': 0.8003, '2500': 0.7942, '3000': 0.7843}
       finding: 'the carrier tower lifts but does not turn: with the tower turned with the furnaces the IoU at f = 2000 px
         was 0.79 (it fills sky left of the column where the frame shows none); with it only lifted, 0.88. The unit''s second
-        furnace is a SiC-type housing mounted like the first: IoU 0.890 against 0.880 for the render''s steel furnace at
-        f = 2000 px (above the deck 0.825 against 0.800), higher at every focal length tried'
-      remaining_misfit: the hose between the furnaces and the cap fittings are not modeled; f is not pinned (IoU 0.908 at
-        1500 px to 0.859 at 3000 px)
+        furnace is a SiC-type housing mounted like the first, and both caps are the real unit''s (fit/caps_video.py): IoU
+        0.904 against 0.880 for the render''s layout at f = 2000 px (above the deck 0.856 against 0.800), higher at every
+        focal length tried. The layout alone, with the render''s caps, gave 0.890 (0.825 above the deck; fit/v9_silhouette.json
+        at 1715cbb)'
+      remaining_misfit: the hose between the furnaces and its fittings are not modeled; f is not pinned (IoU 0.919 at 1500
+        px to 0.873 at 3000 px)
 fitted_dimensions:
   W:
     feature: body
@@ -1103,6 +1105,15 @@ fitted_dimensions:
     confidence: 'medium (one render, V2''s fitted camera; its scale error is not propagated)', source: 'S1 p.9, fit/v2_h2box.py'}
   zx_h: {feature: h2secure_box, what: ZIROX sensor box height, value: 121.0, sd: 1.6, class: visible, rel_sd_pct: 1.3, meets_target: true,
     confidence: 'medium (one render, V2''s fitted camera; its scale error is not propagated)', source: 'S1 p.9, fit/v2_h2box.py'}
+  vid_cap1_d: {feature: furnace_caps_video_unit, what: SiC furnace's cap diameter (unit in the videos), value: 95.3, sd: 1.4,
+    class: visible, rel_sd_pct: 1.5, meets_target: true, confidence: medium, source: 'S5 7:50, S10 27:07, V9 (parked), fit/caps_video.py'}
+  vid_cap1_h: {feature: furnace_caps_video_unit, what: 'SiC furnace''s cap height, without the knob (unit in the videos)',
+    value: 57.0, sd: 2.0, class: visible, rel_sd_pct: 3.5, meets_target: false, confidence: medium, source: 'S5 7:50, V9
+      (parked); without the knob, fit/caps_video.py'}
+  vid_cap2_d: {feature: furnace_caps_video_unit, what: second housing's cap diameter (unit in the videos), value: 75.3,
+    sd: 5.0, class: visible, rel_sd_pct: 6.6, meets_target: false, confidence: low (one far frame), source: 'V9, fit/caps_video.py'}
+  vid_cap2_h: {feature: furnace_caps_video_unit, what: second housing's cap height (unit in the videos), value: 63.7, sd: 4.0,
+    class: visible, rel_sd_pct: 6.3, meets_target: false, confidence: low (one far frame), source: 'V9, fit/caps_video.py'}
   swivel_axis:
     feature: hoist
     what: swivel axis (x, y)
@@ -1152,6 +1163,9 @@ features:
   h2secure_column: {provenance: 'V2 (Select with H2Secure), S6 0:21: the "optimized gas path" (S1 p.9). Modeled on the Select
       only: at its Select position it would stand in the Supreme''s swing (the parked SiC furnace overlaps it by 610 cm3
       when swapped), and no source shows the Supreme''s H2Secure gas path', confidence: medium (Select)}
+  furnace_caps_video_unit: {provenance: 'config ''video'': slotted stainless caps without the render''s dark lid, measured
+      in S5 7:50 and S10 27:07 (SiC furnace) and V9 (both), fit/caps_video.py; centered on their housings', confidence: 'medium
+      (SiC furnace''s) / low (second housing''s, one far frame)'}
   hoist_kinematics: {provenance: 'travel, lift column and swivel axis from S5 0:09; lift-then-swivel from S5 7:45; the tower
       lifts with the furnaces but does not turn (V9 silhouette); the furnaces are turned by hand (S5 7:46-7:54, S10 27:01-27:07).
       Swap 70.1 deg about (-99.6, 442.6) for the render layout; 72.9 deg about (-99.4, 442.8) for the unit in the videos,
@@ -1310,7 +1324,9 @@ height_conflict: 'At the published 600 mm width, the fitted heights put the high
   686.6 mm, 5.6 % above S3''s 650 mm. Either 650 is measured to the furnace''s top ring (602 mm) or body + something shorter,
   or the published size is rounded (the screen cross-check reads W as about 580 to 585 mm). The model keeps W = 600 and
   reports the conflict; build.py checks only that 650 lies between the top ring and the highest point. Measured from the
-  plinth''s underside (without the 27 mm leveling feet) the top is at 659.5 mm, 1.5 % from 650: the likeliest reading.'
+  plinth''s underside (without the 27 mm leveling feet) the top is at 659.5 mm, 1.5 % from 650: the likeliest reading. On
+  the unit in the videos (config ''video'', with its smaller caps) the highest point is the hoist tower''s cap, 683.7 mm,
+  or 656.6 mm from the plinth''s underside, 1.0 % from 650.'
 second_furnace_on_the_real_unit:
   source: 'S5 0:09 (V9), fit/v9_furnace.py: limbs and profile edges of the furnace raised over the sample; S10 27:04 shows
     the same pair of SiC-sized housings on NETZSCH''s demonstration unit'
@@ -1334,11 +1350,17 @@ second_furnace_on_the_real_unit:
     +/- 4.2, left of the sample axis (-87.2), as an eccentric housing like the SiC furnace''s would sit. build.py models
     this unit as config ''video'': the second housing is the first''s parts turned by the swap about the swivel axis, so
     the swap puts its axis at x = -96.5 (2.1 sd from the measurement; the render layout''s concentric steel furnace lands
-    at -87.2, 4.3 sd). V9''s silhouette IoU at f = 2000 px rises from 0.880 to 0.890 (above the deck 0.800 to 0.825), higher
+    at -87.2, 4.3 sd). V9''s silhouette IoU at f = 2000 px rises from 0.880 to 0.904 (above the deck 0.800 to 0.856), higher
     at every focal length; V7, which shows only the parked furnace''s lower ring, is indifferent (0.9731 to 0.9733). The
     default config ''supreme'' keeps the render''s steel furnace, because which furnaces a unit ships with is NETZSCH''s
     option; a second furnace of the SiC type adds about 42 mm to the steel furnace''s height and its finned cap stands higher
     still. Which furnace is inside the video unit''s second housing is not stated.'
+  caps: 'the real unit''s caps are slotted stainless cylinders without the render''s dark lid (fit/caps_video.py): the SiC
+    furnace''s Ø95.3 +/- 1.4 x 57.0 +/- 2.0 mm with a dark knob (S5 7:50, S10 27:07, V9), the second housing''s Ø75.3 +/-
+    5.0 x 63.7 +/- 4.0 mm without one (V9), against the render''s Ø111.6 x 79.3 mm with its lid. The second housing''s cap
+    is centered on it in x (1.5 +/- 2.4 mm, V9); the SiC cap shows 8.5 and 9.6 mm left of its ring''s center from the front
+    left (S5 7:50, S10 27:07), an offset whose direction on the housing those views do not resolve, so the model centers
+    both'
   model: config 'video' (build.build_parts(p, state, config='video')); STEP out/TMA512_video_raised_swapped_recon_revA.step;
     out/states.png, lower row
   confidence: medium
@@ -1369,9 +1391,9 @@ outputs:
     out/TMA512_supreme_closed_h2_recon_revA.step, out/TMA512_select_closed_h2_recon_revA.step, out/TMA512_video_raised_swapped_recon_revA.step]
   renders: [render.png, out/views.png, out/states.png, out/turntable.gif]
   fit: [fit/fit.py, fit/landmarks.yaml, fit/fit_result.json, fit/silhouette.py, fit/silhouette.json, fit/v9_hoist.py, fit/v9_hoist.json,
-    fit/v9_silhouette.py, fit/v9_silhouette.json, fit/v9_furnace.py, fit/v9_furnace.json, fit/v2_h2box.py, fit/v2_h2box.json,
-    fit/v7_port.py, fit/v7_port.json, fit/lift_track.json, fit/sfm_check.py, fit/sfm_check.json, fit/measure.py, fit/apply_fit.py,
-    fit/make_part_yaml.py]
+    fit/v9_silhouette.py, fit/v9_silhouette.json, fit/v9_furnace.py, fit/v9_furnace.json, fit/caps_video.py, fit/caps_video.json,
+    fit/v2_h2box.py, fit/v2_h2box.json, fit/v7_port.py, fit/v7_port.json, fit/lift_track.json, fit/sfm_check.py, fit/sfm_check.json,
+    fit/measure.py, fit/apply_fit.py, fit/make_part_yaml.py]
   video:
     youtube_id: YFbTELANdCY
     url: https://www.youtube.com/watch?v=YFbTELANdCY

@@ -110,38 +110,38 @@
  "per_focal_length": {
   "1500": {
    "pose_rms_px": 0.57,
-   "iou": 0.9081,
-   "iou_above_deck": 0.8421,
-   "outline_mean_px": 6.19,
-   "outline_p95_px": 27.71,
-   "model_px": 51385,
+   "iou": 0.9187,
+   "iou_above_deck": 0.8649,
+   "outline_mean_px": 5.77,
+   "outline_p95_px": 28.27,
+   "model_px": 50330,
    "ref_px": 50361
   },
   "2000": {
    "pose_rms_px": 0.74,
-   "iou": 0.89,
-   "iou_above_deck": 0.8248,
-   "outline_mean_px": 7.54,
+   "iou": 0.904,
+   "iou_above_deck": 0.8556,
+   "outline_mean_px": 6.96,
    "outline_p95_px": 36.79,
-   "model_px": 53555,
+   "model_px": 52483,
    "ref_px": 50882
   },
   "2500": {
    "pose_rms_px": 0.9,
-   "iou": 0.8767,
-   "iou_above_deck": 0.8102,
-   "outline_mean_px": 8.01,
-   "outline_p95_px": 35.58,
-   "model_px": 55487,
+   "iou": 0.8905,
+   "iou_above_deck": 0.841,
+   "outline_mean_px": 7.39,
+   "outline_p95_px": 35.35,
+   "model_px": 54412,
    "ref_px": 51643
   },
   "3000": {
    "pose_rms_px": 1.0,
-   "iou": 0.8594,
-   "iou_above_deck": 0.7902,
-   "outline_mean_px": 8.38,
-   "outline_p95_px": 34.95,
-   "model_px": 56573,
+   "iou": 0.8726,
+   "iou_above_deck": 0.8193,
+   "outline_mean_px": 7.77,
+   "outline_p95_px": 34.39,
+   "model_px": 55474,
    "ref_px": 51771
   }
  },

@@ -72,6 +72,14 @@ class P:
     sic_cap_d: float = 111.6    # SiC furnace: finned top (cooling)
     sic_cap_h: float = 79.3
     sic_cap_dx: float = 9.5     # the finned cap sits right of the furnace axis in S1's render
+    # the caps on the unit in NETZSCH's videos (config 'video'; fit/caps_video.py): slotted stainless cylinders without
+    # the render's dark lid. SiC furnace: a dark knob on top (S5 7:50, S10 27:07); second housing: narrower, no knob (V9)
+    vid_cap1_d: float = 95.3    # +/- 1.4 (S5 7:50, S10 27:07, V9)
+    vid_cap1_h: float = 57.0    # +/- 2.0, without the knob (S5 7:50, V9)
+    vid_knob_d: float = 28.2    # +/- 3 (S5 7:50)
+    vid_knob_h: float = 11.5    # +/- 3
+    vid_cap2_d: float = 75.3    # +/- 5.0 (V9)
+    vid_cap2_h: float = 63.7    # +/- 4.0 (V9)
     # ---- parked furnace F2 (steel furnace with a top valve, in the render)
     f2_dx: float = 178.5        # its axis relative to the sample axis, in x and y
     f2_dy: float = 136.0

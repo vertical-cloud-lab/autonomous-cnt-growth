@@ -1,0 +1,273 @@
+{
+ "sources": {
+  "S5_7:50": "https://youtu.be/vyrlophdTXE?t=470",
+  "S10_27:07": "https://youtu.be/vs441l8hyrs?t=1627",
+  "V9": "https://youtu.be/vyrlophdTXE?t=9"
+ },
+ "edges": {
+  "S5_7:50": {
+   "cap_u": [
+    830.0,
+    1018.5
+   ],
+   "cap_u_sd": [
+    2.0,
+    2.5
+   ],
+   "ring_u": [
+    786.5,
+    1095.0
+   ],
+   "ring_u_sd": [
+    1.5,
+    1.0
+   ],
+   "knob_top_v": 126.0,
+   "cap_top_v": 148.5,
+   "cap_base_v": 259.0,
+   "cap_base_sd": 2.0,
+   "ring_top_front_v": 272.5,
+   "ring_band_v": 416.5,
+   "knob_u": [
+    890.0,
+    945.0
+   ],
+   "knob_u_sd": 3.0
+  },
+  "S10_27:07": {
+   "cap_u": [
+    276.5,
+    337.5
+   ],
+   "ring_u": [
+    261.5,
+    365.0
+   ],
+   "sd": 1.0
+  },
+  "V9": {
+   "f2": {
+    "rows": [
+     [
+      230.0,
+      1202.0,
+      1233.0
+     ],
+     [
+      240.0,
+      1202.0,
+      1233.0
+     ]
+    ],
+    "ring": [
+     [
+      255.0,
+      1185.5,
+      1248.5
+     ]
+    ],
+    "profile_u": 1218.0,
+    "cap_top_v": 226.5,
+    "ring_top_v": 247.0
+   },
+   "f1": {
+    "rows": [
+     [
+      258.0,
+      1141.0,
+      1176.5
+     ]
+    ],
+    "profile_u": 1154.0,
+    "cap_top_v": 247.5,
+    "ring_top_v": 267.5
+   }
+  }
+ },
+ "sic_cap_S5": {
+  "px_per_mm_limbs": 1.95,
+  "px_per_mm_ring_front": 2.011,
+  "camera_to_axis_mm": 2603,
+  "cap_d": 96.7,
+  "cap_d_sd": 1.7,
+  "cap_h": 55.6,
+  "cap_h_sd": 2.3,
+  "knob_d": 28.2,
+  "knob_h": 11.5,
+  "cap_center_in_image_mm": -8.5,
+  "note": "cap_h_sd includes 2 mm for the base's reading on the ring's top face; the cap's center sits 8.5 mm left of the ring's in this front-left view (direction on the housing not resolved)"
+ },
+ "sic_cap_S10": {
+  "cap_to_ring": 0.589,
+  "cap_d": 93.2,
+  "cap_d_sd": 2.5,
+  "cap_center_in_image_mm": -9.6
+ },
+ "V9": {
+  "per_focal_length": {
+   "1500": {
+    "f2": {
+     "cap_d": 76.5,
+     "cap_d_pix_sd": 4.9,
+     "cap_axis_x": -100.5,
+     "ring_d": 155.5,
+     "ring_axis_x": -102.1,
+     "cap_off_x": 1.6,
+     "cap_h_visible": 58.3,
+     "hidden_by_ring": 7.4,
+     "cap_h": 65.7
+    },
+    "f1": {
+     "cap_d": 92.3,
+     "cap_d_pix_sd": 5.2,
+     "cap_axis_x": -272.3,
+     "cap_h_visible": 57.5,
+     "hidden_by_ring": 5.5,
+     "cap_h": 63.1
+    }
+   },
+   "2000": {
+    "f2": {
+     "cap_d": 75.3,
+     "cap_d_pix_sd": 4.9,
+     "cap_axis_x": -103.5,
+     "ring_d": 153.1,
+     "ring_axis_x": -105.0,
+     "cap_off_x": 1.5,
+     "cap_h_visible": 56.9,
+     "hidden_by_ring": 6.8,
+     "cap_h": 63.7
+    },
+    "f1": {
+     "cap_d": 89.6,
+     "cap_d_pix_sd": 5.0,
+     "cap_axis_x": -271.7,
+     "cap_h_visible": 55.9,
+     "hidden_by_ring": 5.3,
+     "cap_h": 61.2
+    }
+   },
+   "2500": {
+    "f2": {
+     "cap_d": 74.6,
+     "cap_d_pix_sd": 4.8,
+     "cap_axis_x": -101.5,
+     "ring_d": 151.6,
+     "ring_axis_x": -102.9,
+     "cap_off_x": 1.4,
+     "cap_h_visible": 56.0,
+     "hidden_by_ring": 6.4,
+     "cap_h": 62.4
+    },
+    "f1": {
+     "cap_d": 87.9,
+     "cap_d_pix_sd": 5.0,
+     "cap_axis_x": -265.4,
+     "cap_h_visible": 54.8,
+     "hidden_by_ring": 5.1,
+     "cap_h": 59.9
+    }
+   },
+   "3000": {
+    "f2": {
+     "cap_d": 74.1,
+     "cap_d_pix_sd": 4.8,
+     "cap_axis_x": -98.7,
+     "ring_d": 150.6,
+     "ring_axis_x": -100.0,
+     "cap_off_x": 1.3,
+     "cap_h_visible": 55.4,
+     "hidden_by_ring": 6.1,
+     "cap_h": 61.5
+    },
+    "f1": {
+     "cap_d": 86.9,
+     "cap_d_pix_sd": 4.9,
+     "cap_axis_x": -258.9,
+     "cap_h_visible": 54.1,
+     "hidden_by_ring": 4.9,
+     "cap_h": 59.0
+    }
+   }
+  },
+  "f2_cap_d": {
+   "value": 75.3,
+   "sd": 5.0,
+   "sd_focal_length": 1.2
+  },
+  "f2_cap_h": {
+   "value": 63.7,
+   "sd": 4.0,
+   "sd_focal_length": 2.1
+  },
+  "f2_cap_off_x": {
+   "value": 1.5,
+   "sd": 2.4,
+   "sd_focal_length": 0.2
+  },
+  "f1_cap_d": {
+   "value": 89.6,
+   "sd": 6.7,
+   "sd_focal_length": 2.7
+  },
+  "f1_cap_h": {
+   "value": 61.2,
+   "sd": 4.0,
+   "sd_focal_length": 2.1
+  },
+  "parked_axis_used": [
+   -279.0,
+   384.4
+  ]
+ },
+ "combined": {
+  "sic_cap_d": {
+   "value": 95.3,
+   "sd": 1.4,
+   "sources": "S5 7:50, S10 27:07, V9 (parked)"
+  },
+  "sic_cap_h": {
+   "value": 57.0,
+   "sd": 2.0,
+   "sources": "S5 7:50, V9 (parked); without the knob"
+  },
+  "sic_knob": {
+   "d": 28.2,
+   "h": 11.5,
+   "sd": 3.0,
+   "sources": "S5 7:50"
+  },
+  "second_cap_d": {
+   "value": 75.3,
+   "sd": 5.0,
+   "sd_focal_length": 1.2,
+   "sources": "V9"
+  },
+  "second_cap_h": {
+   "value": 63.7,
+   "sd": 4.0,
+   "sd_focal_length": 2.1,
+   "sources": "V9"
+  },
+  "second_cap_off_x": {
+   "value": 1.5,
+   "sd": 2.4,
+   "sd_focal_length": 0.2,
+   "sources": "V9: centered on the housing in x"
+  }
+ },
+ "render_cap": {
+  "d": 111.6,
+  "h_with_lid": 79.3,
+  "dx": 9.5
+ },
+ "model": {
+  "vid_cap1_d": 95.3,
+  "vid_cap1_h": 57.0,
+  "vid_knob_d": 28.2,
+  "vid_knob_h": 11.5,
+  "vid_cap2_d": 75.3,
+  "vid_cap2_h": 63.7
+ },
+ "reading": "The SiC furnace's cap (S5 7:50, S10 27:07, and the parked one in V9) and the second housing's (V9) are slotted stainless cylinders without the render's dark lid, smaller than the render's cap; the second housing's is the narrower and shows no knob. In V9, front on, the second housing's cap is centered on its housing in x; S5 7:50 and S10 27:07 see the SiC cap's center left of its ring's from the front left, so it is offset on the housing in a direction those views do not resolve. The model centers both."
+}

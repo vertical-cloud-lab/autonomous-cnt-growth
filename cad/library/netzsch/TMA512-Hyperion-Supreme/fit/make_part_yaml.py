@@ -22,6 +22,7 @@ v9s = json.loads((HERE / "fit/v9_silhouette.json").read_text())
 v9f = json.loads((HERE / "fit/v9_furnace.json").read_text())
 h2b = json.loads((HERE / "fit/v2_h2box.json").read_text())
 v7p = json.loads((HERE / "fit/v7_port.json").read_text())
+caps = json.loads((HERE / "fit/caps_video.json").read_text())
 lm = yaml.safe_load((HERE / "fit/landmarks.yaml").read_text())
 p = geom.P()
 
@@ -157,6 +158,17 @@ for name, key, sub, cls in [("h2b_w", "W", "controller", "envelope"), ("h2b_d", 
                   "value": rec["value"], "sd": rec["sd"], "class": cls, "rel_sd_pct": r, "meets_target": bool(r <= TARGET[cls]),
                   "confidence": "medium (one render, V2's fitted camera; its scale error is not propagated)",
                   "source": "S1 p.9, fit/v2_h2box.py"}
+cc = caps["combined"]
+for name, key, what in [("vid_cap1_d", "sic_cap_d", "SiC furnace's cap diameter"),
+                        ("vid_cap1_h", "sic_cap_h", "SiC furnace's cap height, without the knob"),
+                        ("vid_cap2_d", "second_cap_d", "second housing's cap diameter"),
+                        ("vid_cap2_h", "second_cap_h", "second housing's cap height")]:
+    rec = cc[key]
+    r = round(100 * rec["sd"] / rec["value"], 1)
+    dims[name] = {"feature": "furnace_caps_video_unit", "what": what + " (unit in the videos)", "value": rec["value"],
+                  "sd": rec["sd"], "class": "visible", "rel_sd_pct": r, "meets_target": bool(r <= TARGET["visible"]),
+                  "confidence": "medium" if name.startswith("vid_cap1") else "low (one far frame)",
+                  "source": rec["sources"] + ", fit/caps_video.py"}
 kr = v7p["clamp_ring_d"]
 dims["kf_d"] = {"feature": "kf_port", "what": "left-side port: clamp ring outer diameter", "value": kr["value"], "sd": kr["sd"],
                 "class": "mating", "rel_sd_pct": round(100 * kr["sd"] / kr["value"], 1),
@@ -206,8 +218,8 @@ views["V9"] = {"source": "S5 youtu.be/vyrlophdTXE at 0:09 (raised and swapped), 
                "silhouette": {"reference": "SAM 2.1 hiera-small mask (score %.3f) in the ROI u %d..%d, v %d..%d; the "
                                            "floor under the body excluded" % (v9s["sam2_score"], *v9s["roi_uv"]),
                               "model_state": "raised %.1f mm and swapped, config 'video' (the unit in the frame: the "
-                                             "second furnace a SiC-type housing mounted like the first; "
-                                             "fit/v9_silhouette.py)" % v9s["lift_mm"],
+                                             "second furnace a SiC-type housing mounted like the first, both with the "
+                                             "caps measured on the real unit; fit/v9_silhouette.py)" % v9s["lift_mm"],
                               "iou": {k: r["iou"] for k, r in v9s["per_focal_length"].items()},
                               "iou_above_deck": {k: r["iou_above_deck"] for k, r in v9s["per_focal_length"].items()},
                               "outline_mean_px": {k: r["outline_mean_px"] for k, r in v9s["per_focal_length"].items()},
@@ -221,12 +233,14 @@ views["V9"] = {"source": "S5 youtu.be/vyrlophdTXE at 0:09 (raised and swapped), 
                               "finding": "the carrier tower lifts but does not turn: with the tower turned with the "
                                          "furnaces the IoU at f = 2000 px was 0.79 (it fills sky left of the column "
                                          "where the frame shows none); with it only lifted, %.2f. The unit's second "
-                                         "furnace is a SiC-type housing mounted like the first: IoU %.3f against %.3f "
-                                         "for the render's steel furnace at f = 2000 px (above the deck %.3f against "
-                                         "%.3f), higher at every focal length tried" % (
+                                         "furnace is a SiC-type housing mounted like the first, and both caps are the "
+                                         "real unit's (fit/caps_video.py): IoU %.3f against %.3f for the render's "
+                                         "layout at f = 2000 px (above the deck %.3f against %.3f), higher at every "
+                                         "focal length tried. The layout alone, with the render's caps, gave 0.890 "
+                                         "(0.825 above the deck; fit/v9_silhouette.json at 1715cbb)" % (
                                              v9r["2000"]["iou"], v9s["per_focal_length"]["2000"]["iou"], v9r["2000"]["iou"],
                                              v9s["per_focal_length"]["2000"]["iou_above_deck"], v9r["2000"]["iou_above_deck"]),
-                              "remaining_misfit": "the hose between the furnaces and the cap fittings are not modeled; "
+                              "remaining_misfit": "the hose between the furnaces and its fittings are not modeled; "
                                                   "f is not pinned (IoU %.3f at 1500 px to %.3f at 3000 px)" % (
                                                       v9s["per_focal_length"]["1500"]["iou"],
                                                       v9s["per_focal_length"]["3000"]["iou"])}}
@@ -439,6 +453,10 @@ doc = {
                                           "on the Select only: at its Select position it would stand in the Supreme's swing "
                                           "(the parked SiC furnace overlaps it by 610 cm3 when swapped), and no source "
                                           "shows the Supreme's H2Secure gas path", "confidence": "medium (Select)"},
+        "furnace_caps_video_unit": {"provenance": "config 'video': slotted stainless caps without the render's dark lid, "
+                                                  "measured in S5 7:50 and S10 27:07 (SiC furnace) and V9 (both), "
+                                                  "fit/caps_video.py; centered on their housings",
+                                    "confidence": "medium (SiC furnace's) / low (second housing's, one far frame)"},
         "hoist_kinematics": {"provenance": "travel, lift column and swivel axis from S5 0:09; lift-then-swivel from S5 7:45; "
                                            "the tower lifts with the furnaces but does not turn (V9 silhouette); the "
                                            "furnaces are turned by hand (S5 7:46-7:54, S10 27:01-27:07). Swap %.1f deg "
@@ -463,9 +481,14 @@ doc = {
                        "body + something shorter, or the published size is rounded (the screen cross-check reads W as about "
                        "580 to 585 mm). The model keeps W = 600 and reports the conflict; build.py checks only that 650 lies "
                        "between the top ring and the highest point. Measured from the plinth's underside (without the 27 mm leveling "
-                       "feet) the top is at %.1f mm, 1.5 %% from 650: the likeliest reading." % (build.bbox(build.build_parts(p, "closed")).zmax,
+                       "feet) the top is at %.1f mm, 1.5 %% from 650: the likeliest reading. On the unit in the videos "
+                       "(config 'video', with its smaller caps) the highest point is the hoist tower's cap, %.1f mm, or "
+                       "%.1f mm from the plinth's underside, %.1f %% from 650." % (build.bbox(build.build_parts(p, "closed")).zmax,
                                                                          100 * (build.bbox(build.build_parts(p, "closed")).zmax / 650 - 1),
-                                                                         build.bbox(build.build_parts(p, "closed")).zmax - p.h_foot),
+                                                                         build.bbox(build.build_parts(p, "closed")).zmax - p.h_foot,
+                                                                         build.bbox(build.build_parts(p, "closed", config="video")).zmax,
+                                                                         build.bbox(build.build_parts(p, "closed", config="video")).zmax - p.h_foot,
+                                                                         100 * ((build.bbox(build.build_parts(p, "closed", config="video")).zmax - p.h_foot) / 650 - 1)),
     "second_furnace_on_the_real_unit": {
         "source": "S5 0:09 (V9), fit/v9_furnace.py: limbs and profile edges of the furnace raised over the sample; "
                   "S10 27:04 shows the same pair of SiC-sized housings on NETZSCH's demonstration unit",
@@ -490,6 +513,17 @@ doc = {
                        abs(v9f["compare"]["model_axis_x_swapped"] - v9f["axis_x"]["value"]) / v9f["axis_x"]["sd"],
                        v9r["2000"]["iou"], v9s["per_focal_length"]["2000"]["iou"], v9r["2000"]["iou_above_deck"],
                        v9s["per_focal_length"]["2000"]["iou_above_deck"], sil["V7"]["iou"]),
+        "caps": "the real unit's caps are slotted stainless cylinders without the render's dark lid "
+                "(fit/caps_video.py): the SiC furnace's Ø%.1f +/- %.1f x %.1f +/- %.1f mm with a dark knob (S5 7:50, "
+                "S10 27:07, V9), the second housing's Ø%.1f +/- %.1f x %.1f +/- %.1f mm without one (V9), against the "
+                "render's Ø%.1f x %.1f mm with its lid. The second housing's cap is centered on it in x (%.1f +/- %.1f "
+                "mm, V9); the SiC cap shows %.1f and %.1f mm left of its ring's center from the front left (S5 7:50, "
+                "S10 27:07), an offset whose direction on the housing those views do not resolve, so the model "
+                "centers both" % (cc["sic_cap_d"]["value"], cc["sic_cap_d"]["sd"], cc["sic_cap_h"]["value"],
+                                  cc["sic_cap_h"]["sd"], cc["second_cap_d"]["value"], cc["second_cap_d"]["sd"],
+                                  cc["second_cap_h"]["value"], cc["second_cap_h"]["sd"], p.sic_cap_d, p.sic_cap_h,
+                                  cc["second_cap_off_x"]["value"], cc["second_cap_off_x"]["sd"],
+                                  -caps["sic_cap_S5"]["cap_center_in_image_mm"], -caps["sic_cap_S10"]["cap_center_in_image_mm"]),
         "model": "config 'video' (build.build_parts(p, state, config='video')); STEP "
                  "out/TMA512_video_raised_swapped_recon_revA.step; out/states.png, lower row",
         "confidence": "medium"},
@@ -535,7 +569,7 @@ doc = {
         "renders": ["render.png", "out/views.png", "out/states.png", "out/turntable.gif"],
         "fit": ["fit/fit.py", "fit/landmarks.yaml", "fit/fit_result.json", "fit/silhouette.py", "fit/silhouette.json",
                 "fit/v9_hoist.py", "fit/v9_hoist.json", "fit/v9_silhouette.py", "fit/v9_silhouette.json",
-                "fit/v9_furnace.py", "fit/v9_furnace.json", "fit/v2_h2box.py", "fit/v2_h2box.json", "fit/v7_port.py", "fit/v7_port.json", "fit/lift_track.json", "fit/sfm_check.py", "fit/sfm_check.json", "fit/measure.py",
+                "fit/v9_furnace.py", "fit/v9_furnace.json", "fit/caps_video.py", "fit/caps_video.json", "fit/v2_h2box.py", "fit/v2_h2box.json", "fit/v7_port.py", "fit/v7_port.json", "fit/lift_track.json", "fit/sfm_check.py", "fit/sfm_check.json", "fit/measure.py",
                 "fit/apply_fit.py", "fit/make_part_yaml.py"],
         "video": {"youtube_id": "YFbTELANdCY", "url": "https://www.youtube.com/watch?v=YFbTELANdCY", "privacy": "unlisted",
                   "rendered_at": "3de760e",

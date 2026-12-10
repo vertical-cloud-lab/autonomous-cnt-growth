@@ -165,8 +165,11 @@ def bezel_parts(p: P) -> dict:
 
 
 # ------------------------------------------------------------------------------------------- furnaces
-def furnace_sic(p: P, x: float, y: float, dz: float = 0.0) -> dict:
-    """SiC furnace (RT to 1500/1600 C): white rings, dark band, finned cap, handle slot at the front."""
+def furnace_sic(p: P, x: float, y: float, dz: float = 0.0, real_cap: str = "") -> dict:
+    """SiC furnace (RT to 1500/1600 C): white rings, dark band, finned cap, handle slot at the front. real_cap: the cap
+    of the unit in NETZSCH's videos instead of the render's (slotted stainless, no dark lid; geom.vid_cap*): 'f1' the
+    SiC furnace's, with a dark knob, or 'f2' the second housing's, narrower and without one. Centered on the housing
+    (V9 shows the second housing's cap centered in x to 1.2 +/- 2.4 mm; any offset in y is not seen)."""
     z0, z1, z2, z3, z4 = (v + dz for v in geom.f1_levels(p))
     out = {}
     ring_b = cyl_z(p.f_d_ring, z0, z1, x, y)
@@ -180,6 +183,19 @@ def furnace_sic(p: P, x: float, y: float, dz: float = 0.0) -> dict:
                             DARK, "f1_handle")
     out["f1_band"] = Part(cyl_z(p.f_d_band, z1, z2, x, y).cut(cyl_z(62, z1 - 1, z2 - 10, x + p.mh_dx, y)).val(), CHARCOAL, "f1_band")
     out["f1_ring_top"] = Part(cyl_z(p.f_d_ring, z2, z3, x, y).val(), WHITE, "f1_ring_top")
+    if real_cap:
+        cd, ch = (p.vid_cap1_d, p.vid_cap1_h) if real_cap == "f1" else (p.vid_cap2_d, p.vid_cap2_h)
+        cx, top = x, z3 + ch
+        cap = cyl_z(cd, z3, top, cx, y)
+        for k in range(int((ch - 12) / 6.2)):            # the slots, as grooves
+            zz = z3 + 6 + k * 6.2
+            cap = cap.cut(cyl_z(cd + 2, zz, zz + 2.6, cx, y).cut(cyl_z(cd - 8, zz - 1, zz + 4, cx, y)))
+        out["f1_cap"] = Part(cap.val(), STEEL, "f1_cap")
+        if real_cap == "f1":
+            out["f1_lid"] = Part(cyl_z(p.vid_knob_d, top, top + p.vid_knob_h, cx, y).val(), DARK, "f1_lid")
+            out["f1_label"] = Part(box(cx - 22, cx + 22, y - cd / 2 - 1.5, y - cd / 2 + 2, z3 + 30, z3 + 40).val(),
+                                   WHITE, "f1_label")     # "Silicon Carbide" (S5 7:50)
+        return out
     cx = x + p.sic_cap_dx
     cap = cyl_z(p.sic_cap_d, z3, z4 - 10, cx, y)
     for k in range(9):                                        # cooling fins (grooves)
@@ -428,7 +444,7 @@ def furnace_second_sic(p: P, sw: dict) -> dict:
     furnace inside is not known (the render's second furnace is the steel one, -150 to 1000 C)."""
     ax, ay = sw["axis"]
     out = {}
-    for k, v in furnace_sic(p, p.xs, p.ys, p.f2_z_bot - p.f_z_bot).items():
+    for k, v in furnace_sic(p, p.xs, p.ys, p.f2_z_bot - p.f_z_bot, real_cap="f2").items():
         nk = "f2_" + k[3:]
         out[nk] = Part(v.shape.rotate(cq.Vector(ax, ay, 0), cq.Vector(ax, ay, 1), sw["swap_deg"]), v.color, nk)
     return out
@@ -453,7 +469,7 @@ def build_parts(p: P = P(), state: str = "closed", h2: bool = False, config: str
     parts.update(body_parts(p))
     parts.update(bezel_parts(p))
     parts.update(column_parts(geom.for_config(p, config), 0.0, parked=(config in TWO_FURNACE)))
-    parts.update(furnace_sic(geom.for_config(p, config), p.xs, p.ys, 0.0))
+    parts.update(furnace_sic(geom.for_config(p, config), p.xs, p.ys, 0.0, real_cap="f1" if config == "video" else ""))
     if config == "supreme":
         parts.update(furnace_steel(p, p.xs + p.f2_dx, p.ys + p.f2_dy, 0.0))
     elif config == "video":

@@ -59,9 +59,18 @@ URL and timestamp.
    the unit in S5 and S10, whose second housing is the first one's parts turned by the swap about the
    swivel axis. The swap then puts that housing where the first one sits closed, its eccentric bore on
    the sample axis. With it, V9's IoU at f = 2000 px rises from 0.880 to 0.890, and above the deck from
-   0.800 to 0.825. It is higher at every focal length tried (0.86 to 0.91 over 1500 to 3000 px). V7,
-   which shows only the parked furnace's lower ring, cannot tell the two layouts apart (0.9731 and
-   0.9733); it now uses the `video` layout too.
+   0.800 to 0.825. It is higher at every focal length tried. V7, which shows only the parked furnace's
+   lower ring, cannot tell the two layouts apart (0.9731 and 0.9733); it now uses the `video` layout
+   too. The real unit's caps differ from the render's as well (`fit/caps_video.py`). They are slotted
+   stainless cylinders without the render's dark lid:
+   - the SiC furnace's is Ø95.3 ± 1.4 × 57.0 ± 2.0 mm, with a dark knob (S5 7:50, S10 27:07, V9);
+   - the second housing's is Ø75.3 ± 5.0 × 63.7 ± 4.0 mm (V9);
+   - the render's is Ø111.6 × 79.3 mm, with its lid.
+
+   With the real caps, V9's IoU is 0.904 at f = 2000 px (0.856 above the deck), and 0.87 to 0.92 over
+   the focal lengths. In V9 the second housing's cap sits centered on it in x (1.5 ± 2.4 mm). From the
+   front left, S5 7:50 and S10 see the SiC cap 8.5 and 9.6 mm left of its ring's center, which those
+   views cannot resolve into a direction on the housing. The model centers both caps.
 
    S5 at 7:50 shows the SiC furnace raised over the sample, scaled by the furnace's ring:
    - the holder tube, Ø15 ± 1.5 mm, with its rim 40 ± 3 mm under the furnace's underside;
@@ -146,7 +155,7 @@ URL and timestamp.
 | V7 | S5 13:43.6 frame (Supreme, `video` layout) | 3134, -0.270 | -29.5°, 9.3° | 41 | 1.39 (4.51) | SAM 2.1 mask | 0.973 | 19.0 px = 8.2 mm |
 | V2 | S1 p.9 render (Select + H2Secure) | 2304, 0.000 | -14.3°, 6.6° | 36 | 0.51 (1.88) | alpha mask | 0.957 | 3.0 px = 6.5 mm |
 | V8 | S6 1:50.5 frame (Select) | 3707, 0.000 | -14.8°, 4.3° | 44 | 1.52 (8.00) | SAM 2.1 mask | 0.922 | 8.8 px = 13.1 mm |
-| V9 | S5 0:09 frame (raised, swapped; `video` layout) | 1500 to 3000 (not pinned), 0 | front-on | 10 | 0.57 to 1.00 | SAM 2.1 mask | 0.86 to 0.91 (0.890 at f 2000; 0.880 with the render's steel furnace) | 6.2 to 8.4 px = 15 to 20 mm |
+| V9 | S5 0:09 frame (raised, swapped; `video` layout) | 1500 to 3000 (not pinned), 0 | front-on | 10 | 0.57 to 1.00 | SAM 2.1 mask | 0.87 to 0.92 (0.904 at f 2000; 0.880 with the render's layout) | 5.8 to 7.8 px = 14 to 19 mm |
 
 The renders fit to about 0.5 px RMS and the video frames to 1.4 to 1.5 px. The worst residuals are the
 front top edge (4.5 px) and the base block's back-left edge (2.9 px) in V7, and the bottom of the
@@ -155,8 +164,7 @@ the lowest IoU: the Select's H2Secure column and the cable bundle behind it are 
 the SAM mask. V9 (the raised frame) fits the body to 0.57 to 1.0 px RMS, depending on the focal length;
 its pose comes from ten body landmarks alone, so it is not part of the joint fit. Its outline distance is
 large in millimeters because the unit fills only 0.41 px/mm of that frame. What remains in V9 is the
-hose between the furnaces and the caps' fittings, which the model does not have, and the unpinned focal
-length.
+hose between the furnaces, which the model does not have, and the unpinned focal length.
 
 ## Fitted dimensions (selection; all in `part.yaml`)
 
@@ -205,6 +213,8 @@ length.
 | `h2b_d` | H2Secure controller: depth | 296.1 | 10.6 |  | 10.6 | 3.6 % ✗ | envelope (1 %) | S1 p.9 |
 | `h2b_h` | H2Secure controller: housing height (plus 12 ± 4 feet) | 209.4 | 1.6 |  | 1.6 | 0.8 % ✓ | envelope (1 %) | S1 p.9 |
 | `zx_w`, `zx_d`, `zx_h` | ZIROX sensor box: width, depth, height | 158.3, 276.0, 121.0 | 1.8, 17.7, 1.6 |  |  | 1.1, 6.4, 1.3 % ✓✗✓ | visible (2 %) | S1 p.9 |
+| `vid_cap1_d`, `vid_cap1_h` | video unit: SiC furnace's cap diameter, height (without the knob) | 95.3, 57.0 | 1.4, 2.0 |  |  | 1.5, 3.5 % ✓✗ | visible (2 %) | S5 7:50, S10 27:07, V9; `fit/caps_video.py` |
+| `vid_cap2_d`, `vid_cap2_h` | video unit: second housing's cap diameter, height | 75.3, 63.7 | 5.0, 4.0 |  |  | 6.6, 6.3 % ✗✗ | visible (2 %) | V9 |
 
 Each 1σ total combines the fit's own 1σ with a camera-model systematic, in quadrature. The fit's 1σ
 comes from the Jacobian, scaled by max(1, χ²/dof). The systematic is the largest shift a dimension
@@ -217,7 +227,8 @@ envelope and mating features, 2 % for visible ones). W and D count as met becaus
 published values exactly. None of the seven dimensions read from single video frames reaches its
 target: the hoist travel, the lift column, the holder's diameter and rim height, the neck's diameter
 and length, and the port's clamp ring. Each frame gives one view at 0.4 to 2.3 px/mm. Four of the six
-H2Secure box dimensions, read from the p.9 render, do; their depths do not.
+H2Secure box dimensions, read from the p.9 render, do; their depths do not. Of the video unit's four cap
+dimensions, the SiC cap's diameter, read in three frames, meets its target; the rest do not.
 
 Most of the misses fall into three groups:
 - **Small features.** Their absolute 1σ is a few millimeters, but large relative to their size (the
@@ -286,7 +297,8 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
   fit's height uncertainty. S3 does not say what 650 is measured to. The furnace's top ring is at
   602 mm. Measured from the plinth's underside (leaving out the 27 mm leveling feet), the top is at
   659.5 mm, 1.5 % from 650, which is about as close as the fit's uncertainty allows. That is the most
-  likely reading. Rescaling cannot close the gap on its own: the screen cross-check and VGGT's
+  likely reading. On the unit in the videos, whose caps are smaller, the highest point is the hoist
+  tower's cap at 683.7 mm: 656.6 mm from the plinth's underside, 1.0 % from 650. Rescaling cannot close the gap on its own: the screen cross-check and VGGT's
   edge-to-face ratio (2.81, against the model's 2.87) both hint that W is nearer 585 to 590 mm, and even
   at 585 mm the top would be at 669 mm. The model keeps W = 600, and `build.py` checks only that 650 lies
   between the top ring and the highest point.
@@ -296,6 +308,9 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
 - **Swivel axis**, (−99.6, 442.6) ± (9, 11) mm. The two 0:09 observations pull against each other
   (normalized residuals 1.7 and −2.0). The axis falls 11 mm inside the tower's front face, and how the
   furnace brackets ride on the column while the tower stays square is not visible.
+- **The caps' offset on the housing.** S5 7:50 and S10 27:07 see the SiC cap 8.5 to 9.6 mm left of its
+  ring's center from the front left; V9 sees the second housing's cap centered in x. The model centers
+  both, in the `video` configuration.
 - **Which second furnace.** The default configuration keeps the S1 render's steel furnace (diameter
   prior-dominated, a ball valve and an outlet on top). NETZSCH's video unit carries a second housing of
   the SiC type, with a finned cap and a black hose, modeled as the `video` configuration. Which furnace
@@ -329,7 +344,7 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
 | Left-side port | (−316, 350, 261.1), facing −x; KF25 (clamp ring 54.8 ± 1.3), blanked on the video unit; most likely the gas outlet, to the H2/O2 sensor with H2Secure |
 | H2 inlet | rear panel, with integrated safety valves (S1 p.9); position not shown |
 | H2Secure box | controller 269 x 296 mm, 221 mm tall on its feet, 342 mm with the sensor box; in the render 123 mm left of the body |
-| If the unit has two SiC-type housings (`video`) | highest point 688.6 closed, 889.5 at the 200.9 mm lift (2 mm higher); swapped, the parked SiC furnace reaches x −358.6 (3.6 mm further left); swap 72.9° about (−99.4, 442.8); loading corridor radius 36.4 mm at 32.8°, at least 10 mm from 29° to 40° |
+| The unit in the videos (`video`: two SiC-type housings, the real caps) | highest point 683.7 closed (the tower's cap; 656.6 from the plinth's underside, 1.0 % from 650), 884.6 at the 200.9 mm lift, 933.7 with a 250 mm travel; swapped, the parked SiC furnace reaches x −358.6 (3.6 mm further left); swap 72.9° about (−99.4, 442.8); loading corridor radius 36.4 mm at 32.8°, at least 10 mm from 29° to 40° |
 
 The full list, with the feet plane, the front face and the screen center, is under `datums` in
 `part.yaml`.
