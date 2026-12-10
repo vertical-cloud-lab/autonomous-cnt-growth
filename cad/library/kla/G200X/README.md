@@ -53,4 +53,4 @@ top-down. It has to slide the tray in along +y at the stage's front travel limit
 `loading_path` and `tray_load_position`). The lid, the tray lock and the thumb screws are all manual,
 and KLA publishes no API (RISK-516).
 
-Turntable (unlisted): https://www.youtube.com/watch?v=_93d5PPuw9A
+Turntable (unlisted): https://www.youtube.com/watch?v=yiVjjMAfZ4Q (final fit; the stage 6a clip _93d5PPuw9A is superseded)

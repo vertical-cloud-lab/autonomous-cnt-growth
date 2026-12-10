@@ -404,10 +404,12 @@ fidelity:
     added, these also go over: top_z (1.04 %). The two items the task named are fixed: the open lid (4 % before) now fits S1 at 80.1
     +- 0.26 deg with IoU 0.992 above the hinge, and the isolator height (6 % before) is 105.3 +- 1.88 mm (1.78 %).'
 video:
-  turntable: {id: _93d5PPuw9A, url: 'https://www.youtube.com/watch?v=_93d5PPuw9A', privacy: unlisted, model: 'build.py at stage 6a (commit
-      fe6cc07); the wall-edge refit since moved the fixed walls'' front corner by 26 mm and thickened them by 1.4 mm, and nothing else
-      by more than 1 mm', playlist: 'Autonomous CNT growth instrument: design progression (Sterling adds it)'}
-  superseded: {id: 94gC0-G-V4o, note: earlier turntable of the pre-fit model}
+  turntable: {id: yiVjjMAfZ4Q, url: 'https://www.youtube.com/watch?v=yiVjjMAfZ4Q', privacy: unlisted, model: 'build.py as committed
+      at stage 6d (b26dbbb), the final fit', playlist: 'Autonomous CNT growth instrument: design progression (Sterling adds it)'}
+  superseded:
+  - {id: _93d5PPuw9A, note: 'turntable of the stage 6a model (before the wall edges and the enclosure inset: depth 13 mm shallower,
+      hinge axis 9 mm lower)'}
+  - {id: 94gC0-G-V4o, note: turntable of the pre-fit model}
 files: {build.py: 'parametric model, datums and self-checks (python build.py --check)', render.png: 'lid open at the fitted 80.1 deg,
     tray at the test position', render_closed.png: lid closed, render_side_open.png: 'lid open, from the right', render_load_inside.png: 'stage
     at its front limit, tray at the loading position, seen through the open front', render_kla_camera.png: 'our model through the camera
