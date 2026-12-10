@@ -174,7 +174,10 @@ def fit_view(M, view: dict, images: Path, out: Path | None) -> dict:
     best = None                             # init: PnP over a focal-length scan, principal point at the center
     for f in np.geomspace(0.6 * Ww, 25 * Ww, 60):
         K = np.array([[f, 0, Ww / 2], [0, f, Hh / 2], [0, 0, 1]])
-        ok, rv, tv = cv2.solvePnP(X, x, K, None, flags=cv2.SOLVEPNP_SQPNP)
+        try:
+            ok, rv, tv = cv2.solvePnP(X, x, K, None, flags=cv2.SOLVEPNP_SQPNP)
+        except cv2.error:                   # degenerate at very long focal lengths
+            continue
         if not ok:
             continue
         rv, tv = cv2.solvePnPRefineLM(X, x, K, None, rv, tv)

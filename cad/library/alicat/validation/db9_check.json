@@ -1,0 +1,172 @@
+{
+ "about": "output of db9_check.py db9_views.json db9_check.json --images <photos>",
+ "results": [
+  {
+   "id": "S5",
+   "f_px": 1689.0,
+   "kp_rms_px": 1.08,
+   "n_kp": 10,
+   "post_x": [
+    53.82,
+    78.95
+   ],
+   "db9_center_x": 66.38,
+   "post_spacing": 25.13,
+   "post_top_z": [
+    108.22,
+    108.16
+   ],
+   "camera_mm": [
+    -179.6,
+    -340.3,
+    141.9
+   ],
+   "jack_xy": [
+    41.3,
+    16.59
+   ],
+   "db9_center_x_from_jack_ratio": 68.71
+  },
+  {
+   "id": "S6 right unit",
+   "f_px": 1644.0,
+   "kp_rms_px": 0.86,
+   "n_kp": 10,
+   "post_x": [
+    58.07,
+    83.09
+   ],
+   "db9_center_x": 70.58,
+   "post_spacing": 25.01,
+   "post_top_z": [
+    108.28,
+    107.98
+   ],
+   "camera_mm": [
+    472.7,
+    -688.0,
+    166.0
+   ],
+   "jack_xy": [
+    33.55,
+    23.46
+   ],
+   "db9_center_x_from_jack_ratio": 71.11,
+   "silhouette_fit": {
+    "f_px": 1683.7,
+    "principal_point_px": [
+     946.8,
+     479.2
+    ],
+    "kp_rms_px": 1.05,
+    "sil_rms_px": 0.33,
+    "iou_housing": 0.995,
+    "db9_center_x": 72.21,
+    "post_spacing": 24.83,
+    "jack_xy": [
+     41.08,
+     14.96
+    ]
+   }
+  },
+  {
+   "id": "S6 middle unit",
+   "f_px": 2285.0,
+   "kp_rms_px": 1.48,
+   "n_kp": 9,
+   "post_x": [
+    59.1,
+    83.75
+   ],
+   "db9_center_x": 71.43,
+   "post_spacing": 24.66,
+   "post_top_z": [
+    108.16,
+    108.52
+   ],
+   "camera_mm": [
+    557.8,
+    -927.6,
+    158.3
+   ],
+   "jack_xy": [
+    26.21,
+    38.3
+   ],
+   "db9_center_x_from_jack_ratio": 72.6
+  },
+  {
+   "id": "S8 top-center unit",
+   "f_px": 6393.0,
+   "kp_rms_px": 0.7,
+   "n_kp": 10,
+   "post_x": [
+    59.43,
+    84.86
+   ],
+   "db9_center_x": 72.15,
+   "post_spacing": 25.44,
+   "post_top_z": [
+    108.12,
+    107.83
+   ],
+   "camera_mm": [
+    -352.0,
+    -3343.7,
+    421.2
+   ],
+   "jack_xy": [
+    41.03,
+    17.05
+   ],
+   "db9_center_x_from_jack_ratio": 72.11
+  },
+  {
+   "id": "S8 lower-left unit",
+   "f_px": 2239.0,
+   "kp_rms_px": 0.61,
+   "n_kp": 9,
+   "post_x": [
+    58.55,
+    83.7
+   ],
+   "db9_center_x": 71.13,
+   "post_spacing": 25.15,
+   "post_top_z": [
+    108.67,
+    107.88
+   ],
+   "camera_mm": [
+    -597.7,
+    -1050.6,
+    210.9
+   ],
+   "jack_xy": [
+    41.49,
+    17.69
+   ],
+   "db9_center_x_from_jack_ratio": 73.53
+  },
+  {
+   "id": "S8 lower-right unit",
+   "f_px": 1749.0,
+   "kp_rms_px": 0.7,
+   "n_kp": 10,
+   "post_x": [
+    47.52,
+    82.64
+   ],
+   "db9_center_x": 65.08,
+   "post_spacing": 35.12,
+   "post_top_z": [
+    108.5,
+    108.04
+   ],
+   "camera_mm": [
+    650.2,
+    -859.8,
+    165.5
+   ]
+  }
+ ]
+}

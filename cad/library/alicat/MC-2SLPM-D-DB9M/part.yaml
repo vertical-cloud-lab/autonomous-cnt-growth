@@ -38,16 +38,18 @@ sources:
   what: 'Alicat store image for MC-1SLPM-D (552 x 665 px): mini-DIN, taller valve can'
   url: https://cdn.shopify.com/s/files/1/0353/2573/9139/products/MC-1SLPM-D_7b05c109-a0cd-4b98-968c-f429457100c1.png
 - id: S5
-  what: 'Alicat MC product image (600 x 600 px, alpha): DB-9 male on top, short valve can'
+  what: 'Alicat MC product image (600 x 600 px, alpha): DB-9 male on top (pasted in: the alpha channel has a separate
+    block there), short valve can'
   url: https://www.alicat.com/wp-content/uploads/2024/10/MC-prod-600px.webp
 - id: S6
-  what: 'Alicat MC family image (1200 x 653 px): mid-body MCs with DB-9s'
+  what: 'Alicat MC family image (1200 x 653 px): mid-body MCs with DB-9s; two used for the DB-9''s position'
   url: https://www.alicat.com/wp-content/uploads/2024/11/mc-model-prod-1200px.webp
 - id: S7
   what: 'Instrumart MC image (928 x 990 px): locking-connector variant, short valve can'
   url: https://www.instrumart.com/assets/mc-series-2020.jpg
 - id: S8
-  what: 'Alicat gas controller group image (1200 x 602 px): three mid-body MCs with DB-9s, near frontal'
+  what: 'Alicat gas controller group image (1200 x 602 px): three MCs seen nearly from the front; two DB-9 units
+    used for the DB-9''s position (the third has a 15-pin connector)'
   url: https://www.alicat.com/wp-content/uploads/2025/06/gas-controller-group-prod-1200px.webp
 - id: V1
   what: Alicat, 'How To - Connect Fitting and Check for Leaks' (2012, older housing), 1:16 to 3:30
@@ -61,9 +63,11 @@ sources:
   url: https://www.youtube.com/watch?v=7kTbmwezEU8
 method: 'Every feature read from the drawing''s vector paths (1 pt = 1 mm; horizontals scaled to W and D). The drawing''s
   height (100.39) disagrees with the table (103.3): camera fits to two product photos (focal length, pose and principal
-  point free) show the lower flow-body tier 2.9 mm taller than drawn, so everything above it is raised by DZ = 2.913.
-  Features the drawing lacks (DB-9 position, end-screw heights, FLOW recess) are back-projected from the fitted
-  photos. Validation: each reference photo refitted with the final mesh (shape fixed). See ../RECONSTRUCTION.md.'
+  point free) show the lower flow-body tier 2.9 mm taller than drawn, so everything above it is raised by DZ = 2.913;
+  structure from motion on video V2 confirms the housing''s drawn height (76.6 +- 0.5 against 76.14). Features the
+  drawing lacks (end-screw heights, FLOW recess) are back-projected from the fitted photos, and the DB-9''s position
+  from five units in S6 and S8 (S5''s connector is pasted in). Validation: each reference photo refitted with the
+  final mesh (shape fixed). See ../RECONSTRUCTION.md.'
 reconstruction:
 - feature: overall W x D x H
   value_mm: 91.1 x 26.7 x 103.3
@@ -252,12 +256,15 @@ reconstruction:
 - feature: 'DB-9 male: center x, flange 30.81 x 12.55, D shell 16.92 x 8.36 (wide side toward the back), 9 pins,
     4-40 jack posts 24.99 apart'
   value_mm:
-    x: 66.4
+    x: 71.8
     shell_top_above_H: 4.6
     posts_top_above_H: 5.1
-  source: S5 camera fit (x 66.39 +- 0.05, heights 4.58 and 5.10); S8 group photo (x 65 to 70, rough); D-sub standard
-    sizes. The drawing shows the mini-DIN option with a connector window centered at 62.7
-  confidence: medium (x +-1.5), low (which side the D's wide face is on)
+  source: 'x: five DB-9 units in S6 and S8 (validation/db9_check.py: keypoint camera fits, post tops back-projected
+    onto the connector''s mid-plane, DC jack as a check), mean of the three whose jack lands on its drawn x (72.15,
+    71.13, 72.21); S5''s connector is pasted in (66.4). Heights: S5 camera fit (4.58 and 5.10), post tops on the
+    other units 4.5 to 5.2. D-sub standard sizes. The drawing shows the mini-DIN option with a connector window
+    centered at 62.7'
+  confidence: medium (x +-0.7, heights +-0.3), low (which side the D's wide face is on)
 fitted:
 - dimension: overall width W
   published: 91.1
@@ -335,7 +342,8 @@ fitted:
     S4: 76.44
   model: 76.143
   uncertainty: +-0.5
-  basis: drawn (S4 agrees within 0.3; S5 1.9 taller, but its free H, 104.8, contradicts the table)
+  basis: drawn; SfM on video V2 gives 76.6 +- 0.5 (validation/sfm), S4 agrees within 0.3; S5 1.9 taller, but its
+    free H, 104.8, contradicts the table
 - dimension: valve can top (z_vt)
   published: null
   drawn_S1: 53.229
@@ -371,12 +379,22 @@ fitted:
   published: null
   drawn_S1: 62.72 (connector window, mini-DIN drawing)
   photo_fits:
-    S5 free: 66.43 +- 0.04
-    S5 shift: 66.39 +- 0.05
-    S5 drawn: 66.68 +- 0.07
-  model: 66.4
-  uncertainty: +-1.5
-  basis: 'S5 fits (statistical sd 0.05; systematic: the image is a composite at the connector); S8 65 to 70'
+    S8 top-center unit (pose; jack ratio):
+    - 72.15
+    - 72.11
+    S8 lower-left unit (pose): 71.13
+    S6 right unit (silhouette fit; keypoints only):
+    - 72.21
+    - 70.58
+    S6 middle unit (keypoints only): 71.43
+    S5 (connector pasted in):
+    - - 66.429
+      - 0.045
+    - 66.38
+  model: 71.8
+  uncertainty: +-0.7
+  basis: mean of the three units whose DC jack back-projects onto its drawn x (validation/db9_check.json); S5's
+    connector is a pasted-in block, 5.4 mm left of the real units'
 - dimension: DB-9 shell top above H
   published: null
   drawn_S1: null
@@ -431,30 +449,31 @@ validation:
     image_px: &id002
     - 600
     - 600
-    f_px: 2047.9
-    f_sd_px: 22.3
+    f_px: 2069.4
+    f_sd_px: 23.1
     principal_point_px: &id001
-    - 494.9
-    - 151.8
-    camera_distance_mm: 517.1
-    iou: 0.9934
-    kp_rms_px: 1.66
-    kp_max_px: 2.95
+    - 488.6
+    - 149.6
+    camera_distance_mm: 521.9
+    iou: 0.9944
+    kp_rms_px: 1.7
+    kp_max_px: 3.17
     kp_px:
-      disp_tl: 1.19
-      disp_tr: 2.95
-      disp_br: 1.92
+      disp_tl: 1.25
+      disp_tr: 3.17
+      disp_br: 1.87
       disp_bl: 2.09
-      btn_t1: 1.88
-      btn_t2: 1.27
-      btn_t3: 0.4
+      btn_t1: 1.87
+      btn_t2: 1.24
+      btn_t3: 0.19
       btn_b1: 1.97
-      btn_b2: 1.33
-      btn_b3: 0.57
-      port_in: 0.87
-    sil_rms_px: 1.36
-    sil_median_px: 0.54
-    excluded: []
+      btn_b2: 1.34
+      btn_b3: 0.72
+      port_in: 0.97
+    sil_rms_px: 1.26
+    sil_median_px: 0.49
+    excluded:
+    - DB-9 male
     overrides: {}
   - id: S4
     image_px: &id004
@@ -521,8 +540,8 @@ validation:
     sil_rms_px: 10.44
 intrinsics:
   S5:
-    f_px: 2047.9
-    f_sd_px: 22.3
+    f_px: 2069.4
+    f_sd_px: 23.1
     principal_point_px: *id001
     image_px: *id002
     distortion: none fitted (product photos)
@@ -581,7 +600,7 @@ datums:
   connector:
     type: DB-9 male
     point:
-    - 66.4
+    - 71.8
     - 13.35
     - 107.89999999999999
     axis:

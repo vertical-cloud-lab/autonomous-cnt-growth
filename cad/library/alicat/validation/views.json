@@ -6,7 +6,7 @@
    "url": "https://www.alicat.com/wp-content/uploads/2024/10/MC-prod-600px.webp",
    "file": "site/MC-prod-600px.png",
    "mask": "alpha:site/MC-prod-600px_mask.png",
-   "note": "DB-9 unit, short valve can: the configuration of this part",
+   "note": "DB-9 unit, short valve can: the configuration of this part. Its DB-9 is pasted in (the alpha channel has a separate block there) about 6 mm left of where four other units have it, so the connector is excluded and its region ignored, as for S4 and S7",
    "kp": {
     "disp_tl": [
      299.0,
@@ -54,7 +54,18 @@
     ]
    },
    "kp_sigma": 1.5,
-   "w_sil": 0.4
+   "w_sil": 0.4,
+   "exclude_parts": [
+    "DB-9 male"
+   ],
+   "ignore": [
+    [
+     300,
+     55,
+     420,
+     92
+    ]
+   ]
   },
   {
    "id": "S4",

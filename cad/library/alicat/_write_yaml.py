@@ -32,13 +32,15 @@ SOURCES = [
      "url": "https://documents.alicat.com/manuals/DOC-MANUAL-MPL.pdf"},
     {"id": "S4", "what": "Alicat store image for MC-1SLPM-D (552 x 665 px): mini-DIN, taller valve can",
      "url": "https://cdn.shopify.com/s/files/1/0353/2573/9139/products/MC-1SLPM-D_7b05c109-a0cd-4b98-968c-f429457100c1.png"},
-    {"id": "S5", "what": "Alicat MC product image (600 x 600 px, alpha): DB-9 male on top, short valve can",
+    {"id": "S5", "what": "Alicat MC product image (600 x 600 px, alpha): DB-9 male on top (pasted in: the alpha channel has a "
+                         "separate block there), short valve can",
      "url": "https://www.alicat.com/wp-content/uploads/2024/10/MC-prod-600px.webp"},
-    {"id": "S6", "what": "Alicat MC family image (1200 x 653 px): mid-body MCs with DB-9s",
+    {"id": "S6", "what": "Alicat MC family image (1200 x 653 px): mid-body MCs with DB-9s; two used for the DB-9's position",
      "url": "https://www.alicat.com/wp-content/uploads/2024/11/mc-model-prod-1200px.webp"},
     {"id": "S7", "what": "Instrumart MC image (928 x 990 px): locking-connector variant, short valve can",
      "url": "https://www.instrumart.com/assets/mc-series-2020.jpg"},
-    {"id": "S8", "what": "Alicat gas controller group image (1200 x 602 px): three mid-body MCs with DB-9s, near frontal",
+    {"id": "S8", "what": "Alicat gas controller group image (1200 x 602 px): three MCs seen nearly from the front; two DB-9 "
+                         "units used for the DB-9's position (the third has a 15-pin connector)",
      "url": "https://www.alicat.com/wp-content/uploads/2025/06/gas-controller-group-prod-1200px.webp"},
     {"id": "V1", "what": "Alicat, 'How To - Connect Fitting and Check for Leaks' (2012, older housing), 1:16 to 3:30",
      "url": "https://www.youtube.com/watch?v=LzN7iJQWUos"},
@@ -102,14 +104,17 @@ def recon_features() -> list[dict]:
     add("outlet-end plug: spherical cap R 4.085, 1.6 proud, at (y, z)", [r3(M.DOME['y']), r3(M.DOME['z'])], "S1 front, top and side views; S4", "high")
     add("DB-9 male: center x, flange 30.81 x 12.55, D shell 16.92 x 8.36 (wide side toward the back), 9 pins, 4-40 jack posts 24.99 apart",
         {"x": M.DB9_X, "shell_top_above_H": M.DB9_SHELL_TOP, "posts_top_above_H": M.DB9_POST_TOP},
-        "S5 camera fit (x 66.39 +- 0.05, heights 4.58 and 5.10); S8 group photo (x 65 to 70, rough); D-sub standard sizes. "
-        "The drawing shows the mini-DIN option with a connector window centered at 62.7",
-        "medium (x +-1.5), low (which side the D's wide face is on)")
+        "x: five DB-9 units in S6 and S8 (validation/db9_check.py: keypoint camera fits, post tops back-projected onto the "
+        "connector's mid-plane, DC jack as a check), mean of the three whose jack lands on its drawn x (72.15, 71.13, 72.21); "
+        "S5's connector is pasted in (66.4). Heights: S5 camera fit (4.58 and 5.10), post tops on the other units 4.5 to 5.2. "
+        "D-sub standard sizes. The drawing shows the mini-DIN option with a connector window centered at 62.7",
+        "medium (x +-0.7, heights +-0.3), low (which side the D's wide face is on)")
     return f
 
 
 def fitted_table(fits: dict) -> list[dict]:
     F = fits["fits"]
+    db9 = {r["id"]: r for r in json.loads((HERE / "validation" / "db9_check.json").read_text())["results"]}
     s5, s4, sh, dr = F["S5_free"]["free_shape"], F["S4_free"]["free_shape"], F["S5_shift"]["free_shape"], F["S5_drawn"]["free_shape"]
     M = _mc
 
@@ -135,15 +140,22 @@ def fitted_table(fits: dict) -> list[dict]:
             r3(M.Z_BLK), "+-0.15", "photo fits; the drawing's tier is 2.9 short (the one correction to the drawing)"),
         row("housing bottom (z_ub)", None, 24.244, {"S5": s5["z_ub"], "S4": s4["z_ub"]}, r3(M.Z_HB), "+-0.3", "drawn + DZ"),
         row("housing height (z_top - z_ub)", None, 76.143, {"S5": round(s5["z_top"][0] - s5["z_ub"][0], 2), "S4": round(s4["z_top"][0] - s4["z_ub"][0], 2)},
-            r3(M.H - M.Z_HB), "+-0.5", "drawn (S4 agrees within 0.3; S5 1.9 taller, but its free H, 104.8, contradicts the table)"),
+            r3(M.H - M.Z_HB), "+-0.5", "drawn; SfM on video V2 gives 76.6 +- 0.5 (validation/sfm), S4 agrees within 0.3; S5 1.9 "
+            "taller, but its free H, 104.8, contradicts the table"),
         row("valve can top (z_vt)", None, 53.229, {"S5": s5["z_vt"], "S4 (taller can variant)": s4["z_vt"]}, r3(M.VALVE_TOP), "+-0.3",
             "drawn + DZ (S5 56.32 within 0.18)"),
         row("valve can diameter", None, 26.56, None, 2 * M.VALVE_R, "+-0.1", "drawn (top view circle)"),
         row("housing length along x", 60.3, 60.364, None, r3(M.W - M.X_H), "+-0.1", "S2 meter width 60.3; drawn 60.364 x SX"),
         row("display window (w x h)", None, "44.035 x 32.915", None, f"{r3(M.DISP[1] - M.DISP[0])} x {r3(M.DISP[3] - M.DISP[2])}", "+-0.1",
             "drawn; keypoint rms 1.7 px on S5 (0.4 mm)"),
-        row("DB-9 center x", None, "62.72 (connector window, mini-DIN drawing)", {"S5 free": s5["x_db"], "S5 shift": sh["x_db"], "S5 drawn": dr["x_db"]},
-            M.DB9_X, "+-1.5", "S5 fits (statistical sd 0.05; systematic: the image is a composite at the connector); S8 65 to 70"),
+        row("DB-9 center x", None, "62.72 (connector window, mini-DIN drawing)",
+            {"S8 top-center unit (pose; jack ratio)": [db9["S8 top-center unit"]["db9_center_x"], db9["S8 top-center unit"]["db9_center_x_from_jack_ratio"]],
+             "S8 lower-left unit (pose)": db9["S8 lower-left unit"]["db9_center_x"],
+             "S6 right unit (silhouette fit; keypoints only)": [db9["S6 right unit"]["silhouette_fit"]["db9_center_x"], db9["S6 right unit"]["db9_center_x"]],
+             "S6 middle unit (keypoints only)": db9["S6 middle unit"]["db9_center_x"],
+             "S5 (connector pasted in)": [s5["x_db"], db9["S5"]["db9_center_x"]]},
+            M.DB9_X, "+-0.7", "mean of the three units whose DC jack back-projects onto its drawn x (validation/db9_check.json); "
+            "S5's connector is a pasted-in block, 5.4 mm left of the real units'"),
         row("DB-9 shell top above H", None, None, {"S5 free": s5["h_db"], "S5 shift": sh["h_db"]}, M.DB9_SHELL_TOP, "+-0.3", "S5 fits"),
         row("DB-9 jack post top above H", None, None, {"S5 free": s5["h_post"], "S5 shift": sh["h_post"]}, M.DB9_POST_TOP, "+-0.3", "S5 fits"),
         row("flow-body end screws z (lower, upper)", None, "3.38, 11.18 (inlet); 3.18, 10.98 (outlet)",
@@ -187,8 +199,10 @@ def main() -> int:
             "method": ("Every feature read from the drawing's vector paths (1 pt = 1 mm; horizontals scaled to W and D). The drawing's "
                        "height (100.39) disagrees with the table (103.3): camera fits to two product photos (focal length, pose and "
                        "principal point free) show the lower flow-body tier 2.9 mm taller than drawn, so everything above it is raised "
-                       "by DZ = 2.913. Features the drawing lacks (DB-9 position, end-screw heights, FLOW recess) are back-projected "
-                       "from the fitted photos. Validation: each reference photo refitted with the final mesh (shape fixed). "
+                       "by DZ = 2.913; structure from motion on video V2 confirms the housing's drawn height (76.6 +- 0.5 against "
+                       "76.14). Features the drawing lacks (end-screw heights, FLOW recess) are back-projected from the fitted "
+                       "photos, and the DB-9's position from five units in S6 and S8 (S5's connector is pasted in). Validation: "
+                       "each reference photo refitted with the final mesh (shape fixed). "
                        "See ../RECONSTRUCTION.md."),
             "reconstruction": recon,
             "fitted": table,

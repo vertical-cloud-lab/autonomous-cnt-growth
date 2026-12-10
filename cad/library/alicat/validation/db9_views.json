@@ -1,0 +1,400 @@
+{
+ "about": "DB-9 position check on every unit that shows one. Display corners and key centers by the same detector as views.json (S8 units: the same detector on crops of the group image); the jack-post tops read on 6 to 12x grids (S8 top unit: from the image's alpha channel, silhouette top + 1 px, for the top face's center); the DC jack's opening by dark-blob centroid. Photos are not committed; see the URLs.",
+ "views": [
+  {
+   "id": "S5",
+   "url": "https://www.alicat.com/wp-content/uploads/2024/10/MC-prod-600px.webp",
+   "image_px": [
+    600,
+    600
+   ],
+   "note": "composite: the alpha channel has a separate block at the connector",
+   "kp": {
+    "disp_tl": [
+     299.0,
+     167.4
+    ],
+    "disp_tr": [
+     442.0,
+     154.3
+    ],
+    "disp_br": [
+     442.0,
+     279.1
+    ],
+    "disp_bl": [
+     299.0,
+     299.5
+    ],
+    "btn_t1": [
+     326.0,
+     141.0
+    ],
+    "btn_t2": [
+     373.5,
+     137.0
+    ],
+    "btn_t3": [
+     420.0,
+     133.0
+    ],
+    "btn_b1": [
+     326.0,
+     319.5
+    ],
+    "btn_b2": [
+     373.0,
+     312.5
+    ],
+    "btn_b3": [
+     418.5,
+     306.0
+    ]
+   },
+   "post_left": [
+    319.0,
+    75.5
+   ],
+   "post_right": [
+    400.5,
+    71.0
+   ],
+   "jack": [
+    269.7,
+    97.1
+   ]
+  },
+  {
+   "id": "S6 right unit",
+   "url": "https://www.alicat.com/wp-content/uploads/2024/11/mc-model-prod-1200px.webp",
+   "image_px": [
+    1200,
+    653
+   ],
+   "kp": {
+    "disp_tl": [
+     1048.0,
+     302.2
+    ],
+    "disp_tr": [
+     1131.0,
+     306.3
+    ],
+    "disp_br": [
+     1131.0,
+     376.0
+    ],
+    "disp_bl": [
+     1048.0,
+     368.2
+    ],
+    "btn_t1": [
+     1061.5,
+     290.5
+    ],
+    "btn_t2": [
+     1088.5,
+     292.0
+    ],
+    "btn_t3": [
+     1116.0,
+     293.0
+    ],
+    "btn_b1": [
+     1062.0,
+     384.0
+    ],
+    "btn_b2": [
+     1088.5,
+     386.0
+    ],
+    "btn_b3": [
+     1116.0,
+     388.0
+    ]
+   },
+   "post_left": [
+    1098.0,
+    258.5
+   ],
+   "post_right": [
+    1146.5,
+    260.5
+   ],
+   "jack": [
+    1064.0,
+    266.0
+   ],
+   "silhouette": {
+    "file": "site/mc-model-prod-1200px.png",
+    "mask": "alpha:site/mc-model-prod-1200px_mask.png",
+    "kp_sigma": 1.5,
+    "w_sil": 0.4,
+    "exclude_parts": [
+     "DB-9 male",
+     "valve",
+     "flow body (316 SS)"
+    ],
+    "ignore": [
+     [
+      0,
+      0,
+      1036,
+      653
+     ],
+     [
+      0,
+      408,
+      1200,
+      653
+     ],
+     [
+      1086,
+      240,
+      1162,
+      270
+     ]
+    ],
+    "note": "housing only: valve, flow body (a larger body) and DB-9 left out, everything but the housing ignored"
+   }
+  },
+  {
+   "id": "S6 middle unit",
+   "url": "https://www.alicat.com/wp-content/uploads/2024/11/mc-model-prod-1200px.webp",
+   "image_px": [
+    1200,
+    653
+   ],
+   "kp": {
+    "disp_tl": [
+     820.0,
+     377.0
+    ],
+    "disp_tr": [
+     904.0,
+     381.0
+    ],
+    "disp_br": [
+     904.0,
+     453.5
+    ],
+    "disp_bl": [
+     820.0,
+     447.4
+    ],
+    "btn_b1": [
+     834.5,
+     462.0
+    ],
+    "btn_b2": [
+     861.5,
+     464.5
+    ],
+    "btn_b3": [
+     889.0,
+     466.5
+    ],
+    "btn_t2": [
+     861.5,
+     369.5
+    ],
+    "btn_t3": [
+     892.5,
+     368.5
+    ]
+   },
+   "post_left": [
+    873.0,
+    334.5
+   ],
+   "post_right": [
+    921.0,
+    335.5
+   ],
+   "jack": [
+    836.5,
+    340.5
+   ]
+  },
+  {
+   "id": "S8 top-center unit",
+   "url": "https://www.alicat.com/wp-content/uploads/2025/06/gas-controller-group-prod-1200px.webp",
+   "image_px": [
+    1200,
+    602
+   ],
+   "kp": {
+    "disp_tl": [
+     598.0,
+     179.0
+    ],
+    "disp_tr": [
+     680.0,
+     179.0
+    ],
+    "disp_br": [
+     680.0,
+     238.7
+    ],
+    "disp_bl": [
+     598.0,
+     240.4
+    ],
+    "btn_t1": [
+     612.5,
+     168.5
+    ],
+    "btn_t2": [
+     639.0,
+     168.5
+    ],
+    "btn_t3": [
+     665.5,
+     167.5
+    ],
+    "btn_b1": [
+     612.5,
+     252.5
+    ],
+    "btn_b2": [
+     639.0,
+     251.5
+    ],
+    "btn_b3": [
+     665.5,
+     251.5
+    ]
+   },
+   "post_left": [
+    633.0,
+    138.5
+   ],
+   "post_right": [
+    680.5,
+    138.5
+   ],
+   "jack": [
+    597.8,
+    147.3
+   ]
+  },
+  {
+   "id": "S8 lower-left unit",
+   "url": "https://www.alicat.com/wp-content/uploads/2025/06/gas-controller-group-prod-1200px.webp",
+   "image_px": [
+    1200,
+    602
+   ],
+   "kp": {
+    "disp_tl": [
+     369.0,
+     366.8
+    ],
+    "disp_tr": [
+     436.0,
+     362.3
+    ],
+    "disp_br": [
+     436.0,
+     419.7
+    ],
+    "disp_bl": [
+     369.0,
+     425.5
+    ],
+    "btn_t1": [
+     381.5,
+     355.5
+    ],
+    "btn_b1": [
+     381.5,
+     435.5
+    ],
+    "btn_b2": [
+     403.5,
+     433.5
+    ],
+    "btn_b3": [
+     425.0,
+     432.5
+    ],
+    "btn_t3": [
+     425.0,
+     352.5
+    ]
+   },
+   "post_left": [
+    386.6,
+    325.5
+   ],
+   "post_right": [
+    424.7,
+    324.9
+   ],
+   "jack": [
+    356.2,
+    336.0
+   ],
+   "note": "the detector's top-row keys are the first and third (the middle one was missed)"
+  },
+  {
+   "id": "S8 lower-right unit",
+   "url": "https://www.alicat.com/wp-content/uploads/2025/06/gas-controller-group-prod-1200px.webp",
+   "image_px": [
+    1200,
+    602
+   ],
+   "kp": {
+    "disp_tl": [
+     793.0,
+     352.3
+    ],
+    "disp_tr": [
+     854.0,
+     355.6
+    ],
+    "disp_br": [
+     854.0,
+     410.9
+    ],
+    "disp_bl": [
+     793.0,
+     405.2
+    ],
+    "btn_t1": [
+     803.5,
+     343.0
+    ],
+    "btn_t2": [
+     823.5,
+     344.0
+    ],
+    "btn_t3": [
+     844.0,
+     345.0
+    ],
+    "btn_b1": [
+     803.5,
+     417.5
+    ],
+    "btn_b2": [
+     823.0,
+     419.0
+    ],
+    "btn_b3": [
+     843.5,
+     420.5
+    ]
+   },
+   "post_left": [
+    817.5,
+    317.2
+   ],
+   "post_right": [
+    866.9,
+    320.0
+   ],
+   "note": "jack hidden behind the unit in front; posts 35 mm apart, so this is a 15-pin (DA-15, posts 33.32 apart) connector, not a DB-9: listed for completeness, not used"
+  }
+ ]
+}
