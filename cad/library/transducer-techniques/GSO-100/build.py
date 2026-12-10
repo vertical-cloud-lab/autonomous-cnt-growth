@@ -27,17 +27,22 @@ import cadquery as cq
 IN = 25.4
 
 # ---- dimensions (inches); source and confidence in part.yaml `dimensions` ----
-L, W, H = 1.350, 0.900, 0.630      # drawing (published); an older copy of the drawing gives H 0.625
-T = 0.080                          # housing walls and bottom plate: drawing ".080 TYP", photos 2.0 mm
-X_BOLT = 0.175                     # drawing: bolt-down hole from the cable end
-X_LOAD = X_BOLT + 1.050            # drawing: 1.050 hole to hole -> 1.225 from the cable end, 0.125 from the load end
-CB_D, CB_DEPTH = 0.250, 0.120      # counterbore for the No. 6 SHCS head: photos 6.2 to 6.5 mm; depth from the drawing's side view
+L, W, H = 1.350, 0.900, 0.630      # drawing (published). Photo fits: L 1.349 +- 0.004 (9 views), W 0.898 +- 0.003 (8),
+                                   # H 0.625 +- 0.005 over five units (0.618 to 0.631); older drawing H 0.625; caliper 0.62
+T = 0.080                          # housing walls and bottom plate: drawing ".080 TYP"; fit 0.082 +- 0.004 (end views)
+X_BOLT = 0.175                     # drawing: bolt-down hole from the cable end; fit 0.173 +- 0.003 (8 views)
+X_LOAD = X_BOLT + 1.050            # drawing: 1.050 hole to hole -> 1.225 from the cable end; load hole fit 1.225 +- 0.004
+CB_D, CB_DEPTH = 0.250, 0.120      # counterbore for the No. 6 SHCS head: fit 0.252 +- 0.004 (4 views at 11 to 27 px/mm);
+                                   # depth scaled from the drawing's side view (low)
 CLR_D = 0.1495                     # 6-32 clearance (No. 25 drill); drawing 0.15 to 0.16, photos 0.14 to 0.15
 TAP_D = 0.138                      # 6-32 UNC-2B, modeled at the major diameter so studs do not read as interference
-NOTCH_W = 0.250                    # U-notch width (1/4 in. end mill): drawing 0.25, photos 6.2 to 6.3 mm; centered on the load point
-SET_Y, SET_D, SET_DEPTH = 0.275, 0.112, 0.150   # #4-40 set screws at x = X_BOLT, y = +-0.275 (photos 7.0 mm), top and bottom
+NOTCH_W = 0.250                    # U-notch width (1/4 in. end mill): drawing 0.25; fit 0.253 +- 0.003 (7 views)
+X_NOTCH = X_LOAD + 0.012           # notch's round end: fit 1.237 +- 0.003; 0.012 +- 0.003 beyond the load hole (paired, 4 views)
+SET_Y, SET_D, SET_DEPTH = 0.275, 0.112, 0.150   # #4-40 set screws at x = X_BOLT, top and bottom: fit y 0.276 +- 0.003,
+                                                 # hole 0.114 +- 0.007 (8 views); depth guessed
 SET_HEX = 0.050                    # #4-40 socket set screw hex key
-PIN_Y, PIN_D, PIN_DEPTH = 0.250, 0.125, 0.40     # lock-up pin holes in the inner block's end face (photos)
+PIN_Y, PIN_D, PIN_DEPTH = 0.250, 0.125, 0.40     # lock-up pin holes in the inner block's end face: fit y 0.253 +- 0.005,
+                                                 # z 0.320 +- 0.006 (modeled H/2), dia 0.123 +- 0.003; depth guessed
 GAP = 0.010                        # gap between the inner block and the housing (photo: dark line under 0.4 mm), low
 END_RECESS = 0.010                 # inner block's end face and the fixed block's panel sit about 0.25 mm in, low
 X_FREE0 = 0.90                     # inner block starts here (hidden; inferred)
@@ -69,9 +74,9 @@ def _cyl_y(d, y0, y1, x, z):
 
 
 def _u_notch(z0, z1):
-    """Slot NOTCH_W wide from the load end to a semicircle centered on the load point."""
-    slot = _box(X_LOAD, L + 0.05, -NOTCH_W / 2, NOTCH_W / 2, z0, z1)
-    return slot.union(_cyl_z(NOTCH_W, z0, z1, X_LOAD))
+    """Slot NOTCH_W wide from the load end to a semicircle centered 0.012 in. beyond the load point."""
+    slot = _box(X_NOTCH, L + 0.05, -NOTCH_W / 2, NOTCH_W / 2, z0, z1)
+    return slot.union(_cyl_z(NOTCH_W, z0, z1, X_NOTCH))
 
 
 def _hex_socket(x, y, z_face, down, across=SET_HEX, depth=0.045):
@@ -178,7 +183,7 @@ def keypoints() -> dict[str, tuple[float, float, float]]:
         "set_top_ym": (X_BOLT * IN, -SET_Y * IN, H * IN), "set_top_yp": (X_BOLT * IN, SET_Y * IN, H * IN),
         "set_bot_ym": (X_BOLT * IN, -SET_Y * IN, 0.0), "set_bot_yp": (X_BOLT * IN, SET_Y * IN, 0.0),
         "notch_top_ym": (L * IN, -NOTCH_W / 2 * IN, H * IN), "notch_top_yp": (L * IN, NOTCH_W / 2 * IN, H * IN),
-        "notch_top_apex": ((X_LOAD - NOTCH_W / 2) * IN, 0.0, H * IN),
+        "notch_top_apex": ((X_NOTCH - NOTCH_W / 2) * IN, 0.0, H * IN),
         "notch_bot_ym": (L * IN, -NOTCH_W / 2 * IN, 0.0), "notch_bot_yp": (L * IN, NOTCH_W / 2 * IN, 0.0),
         "load_seat_top": (X_LOAD * IN, 0.0, (H - T) * IN), "load_seat_bottom": (X_LOAD * IN, 0.0, T * IN),
         "pin_ym": ((L - END_RECESS) * IN, -PIN_Y * IN, H / 2 * IN), "pin_yp": ((L - END_RECESS) * IN, PIN_Y * IN, H / 2 * IN),
@@ -210,5 +215,5 @@ DATUMS = {
 }
 
 # largest nose that reaches load_seat_top through the U-notch without touching the housing
-LOAD_NOSE_MAX_D_MM = NOTCH_W * IN - 2 * 0.25
+LOAD_NOSE_MAX_D_MM = 2 * (NOTCH_W / 2 - (X_NOTCH - X_LOAD)) * IN - 2 * 0.25   # 5.24 mm: 0.25 mm radial clearance
 LOAD_NOSE_MIN_LEN_MM = T * IN
