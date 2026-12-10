@@ -117,10 +117,10 @@ wall looks about twice as deep, relative to the front, as in every other photo a
   (± 3 mm, from TX-6 and CM-6 videos), and the GD-6 sensor's shape.
 - **Bench residual, explained:** in the bench video the bottom wall's projected outline sits 1.3-1.75 mm below the
   masks in every view while the other three edges are within 0.5 mm. The plate's flange is displaced the same way,
-  and Macurco's three-quarter, side and rear photos show no bottom offset (every edge within 0.4 mm, about 1 px), so
-  it comes from the depth direction of the near-planar bench SfM model, not from the housing. The near-frontal
-  views cannot fix depth on their own (a depth sweep improves monotonically toward shallower housings), so depth
-  follows the size line.
+  and Macurco's three-quarter, side and rear photos show no bottom offset (bottom edges within 0.4 mm, about 1 px;
+  the other edges within 0.75 mm, except the GD-12 front's left at -1.0), so it comes from the depth direction of
+  the near-planar bench SfM model, not from the housing. The near-frontal views cannot fix depth on their own (a
+  depth sweep improves monotonically toward shallower housings), so depth follows the size line.
 
 ## Renders and clip
 

@@ -10,8 +10,13 @@ GD-6, so [`build.py`](build.py) loads [`../GD-6/build.py`](../GD-6/build.py) wit
 
 - **Same housing:** the OX-6 manual gives the same size line (4 1/2 x 4 x 2 1/8 in.; metric 11.4 x 10.2 x 5.4 cm)
   and the same rear connectors; Macurco's OX-6 front photo shows the same window, LED, grille and slots (LED at
-  (-24.2, 44.9) dia 3.5 and window 57 x 56, within 0.5 mm of the bench GD-6), and its side photo gives a 39.8 mm
-  housing (GD-6 photo: 39.2) on the same 104 mm plate, within the fit's uncertainty.
+  (-24.2, 44.9) dia 3.5 and window 57 x 56, within 0.5 mm of the bench GD-6), and its side photo, with the camera
+  fitted and depth left free, gives 54.0 mm total (38.75 housing + 15.25 raise; GD-6 side photo 53.2) on the same
+  104 mm plate.
+- **Validated on the OX-6's own photos** (shape fixed, camera fitted; [`../recon/validation/photos.json`](../recon/validation/photos.json)):
+  front IoU 0.984, keypoint RMS 0.46 mm, held-out LED and cover screw 0.67 mm; three-quarter IoU 0.980, 1.08 mm,
+  held-out 0.75 mm; left side IoU 0.973. The front photo is the GD-6 front photo retouched, so it is not an
+  independent view of a second unit.
 - **Model:** 77.4 x 109.7 mm front face tapering to 82.0 x 114.3 mm at the back, on a 104 mm square 4S raised
   cover with a 5/8 in. raise; 53.975 mm total depth (published).
 - **Guessed for the OX-6 only:** the electrochemical O2 sensor and its holder are drawn as the GD-6's; no OX-6
