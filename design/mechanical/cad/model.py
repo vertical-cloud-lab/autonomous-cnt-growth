@@ -749,7 +749,8 @@ def build(p: Params, config: str = "retracted", fault: str | None = None) -> dic
 
 def commercial_options(p: Params) -> dict:
     """Placeholders for the commercial options (BOM M90, M91): the KLA G200X and the TA DMA 850 library
-    parts when their folders exist (other fidelity runs), placed on their own bench, never in the checks."""
+    parts when their folders exist (other fidelity runs), placed on their own bench, never in the checks or the
+    STEP; render.py draws them beside the custom station in atline_options.png."""
     out = {}
     sys.path.insert(0, str(L.LIB))
     import libcad  # noqa: E402
@@ -1070,7 +1071,7 @@ def main() -> int:
         files = ["mechanical_module_revB.step.gz", "parts.txt", "report.md"]
         if a.render:
             from render import render_all
-            files += render_all(build, p, a.out)
+            files += render_all(build, p, a.out, options=commercial_options(p))
         report(parts, results, p, a.out, files, a.cad)
     for c, ok, m in results:
         print(f"{'pass' if ok else 'FAIL'}  {c}: {m}")

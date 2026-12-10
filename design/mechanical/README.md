@@ -178,6 +178,12 @@ end cap; its load cell sits in a KF50 tee (Lesker QF50-200-T) between KF50-to-KF
 
 ![At-line station](cad/out/atline_station.png)
 
+The commercial fallbacks it would replace, the KLA G200X (M90) and the TA DMA 850 (M91), both at qty 0 and
+reconstructed from the makers' renders and video, are drawn beside it to scale (a size comparison, not a
+layout; loading either by robot is conflict 2 in [`docs/overview.md`](../../docs/overview.md), section 7a):
+
+![The custom at-line station beside the G200X and DMA 850 options, to scale](cad/out/atline_options.png)
+
 Specimens ([`specimen-prep.md`](specimen-prep.md), DEC-510):
 - Each specimen is grown to its final shape from patterned catalyst, so nothing is cut.
 - Foil strips and reeds are measured bare and then coated.

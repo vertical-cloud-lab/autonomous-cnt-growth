@@ -79,7 +79,7 @@ def _caption(img, lines):
     return np.asarray(im)
 
 
-def render_all(build, p, out: Path) -> list[str]:
+def render_all(build, p, out: Path, options=None) -> list[str]:
     import imageio.v2 as imageio
     import pyvista as pv
     tmp = Path(tempfile.mkdtemp(prefix="mech-render-"))
@@ -143,6 +143,41 @@ def render_all(build, p, out: Path) -> list[str]:
     img = _plot(parts, meshes, cam, (1600, 900), lab, hide=not_atline)
     imageio.imwrite(out / "atline_station.png", _caption(img, ["At-line test station beside the reactor", TAG]))
     written.append("atline_station.png")
+
+    # 4b. the custom station beside the commercial options it would replace (BOM M90, M91, qty 0), to scale on
+    #     one base plane: a size comparison, not a layout (the room layout is design/integrated's)
+    if options:
+        import cadquery as cq
+
+        def box(wp):
+            return cq.Compound.makeCompound([v for v in wp.vals() if isinstance(v, cq.Shape)]).BoundingBox()
+
+        atl = [n for n, d in parts.items() if d["group"] == "atline"]
+        x1, z0 = max(bb[n].xmax for n in atl), min(bb[n].zmin for n in atl)
+        yc = (min(bb[n].ymin for n in atl) + max(bb[n].ymax for n in atl)) / 2
+        side, sm = {n: parts[n] for n in atl}, {n: meshes[n] for n in atl}
+        lab = [(top("atline_column"), "custom at-line station (baseline, about $12k)")]
+        names = {"option_nanoindenter": "KLA G200X (M90, option, qty 0)", "option_dma": "TA DMA 850 (M91, option, qty 0)"}
+        for n, d in options.items():
+            ob = box(d["shape"])
+            shp = d["shape"].translate((x1 + 300.0 - ob.xmin, yc - (ob.ymin + ob.ymax) / 2, z0 - ob.zmin))
+            f = tmp / f"option_{n}.stl"
+            cq.exporters.export(shp, str(f), tolerance=0.05, angularTolerance=0.2)
+            side[n], sm[n] = dict(d, shape=shp), pv.read(str(f))
+            b2 = box(shp)
+            lab.append((((b2.xmin + b2.xmax) / 2, (b2.ymin + b2.ymax) / 2, b2.zmax), names.get(n, n)))
+            x1 = b2.xmax
+        lo = np.min([m.bounds[0::2] for m in sm.values()], axis=0)
+        hi = np.max([m.bounds[1::2] for m in sm.values()], axis=0)
+        ctr, span = (lo + hi) / 2, float(np.max(hi - lo))
+        aim = (ctr[0], ctr[1], ctr[2] - 0.05 * span)       # aim a little low so the caption clears the bases
+        cam = [(ctr[0] - 0.25 * span, ctr[1] - 1.95 * span, ctr[2] + 0.5 * span), aim, (0, 0, 1)]
+        img = _plot(side, sm, cam, (1600, 900), lab)
+        imageio.imwrite(out / "atline_options.png", _caption(img, [
+            "The custom at-line station beside the commercial options it would replace, to scale on one base plane "
+            "(not a layout)", "G200X and DMA 850: reconstructions from the makers' renders and video (cad/library/kla, "
+            "cad/library/ta-instruments); " + TAG.split(": ", 1)[0]]))
+        written.append("atline_options.png")
 
     if os.environ.get("MECH_STILLS_ONLY"):       # quick look at the stills before the frames
         return written
