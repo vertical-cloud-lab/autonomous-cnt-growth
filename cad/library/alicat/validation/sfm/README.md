@@ -34,8 +34,8 @@ band (SAM's did, by about 1.1 mm on average) gives height / width 1.29, the 78.1
 - **Software:** Python 3.12, torch 2.15 (CPU), pycolmap 4.2.1 (SIFT), SAM 2 (`sam2.1_hiera_tiny`, git
   2b90b9f), OpenCV 5.1, numpy, scipy, matplotlib, ffmpeg 8.0.1.
 - **Frames:** 6 fps from 97 to 187 s, the sharpest frame per 0.5 s (Laplacian variance), 175 keyframes.
-  The product montage (116.5 to 119.2 s) and 11 frames where a caption crosses the unit (119.2 to 124 s)
-  were dropped, leaving 163.
+  The product montage (116.5 to 119.2 s) was skipped at selection; the 11 keyframes where a caption crosses the
+  unit (119.3 to 124.0 s) and the first one (97.0 s, under the title) were dropped, leaving 163.
 - **Masks:** SAM 2 video predictor with two objects (housing; rest of the unit), positive and negative point
   prompts (hands, the other object). Where a manual page is overlaid (104.3 to 110.0 s, 162.8 to 168.7 s)
   the mask is cut. The 62 measurement frames were re-masked at 1024 px with the image predictor.
