@@ -30,13 +30,13 @@ cad_source: {level: '3: reconstruction by model-based bundle adjustment over KLA
     photo N1 (principal point and k1 free) and five frames of KLA''s closed-lid slider shot (S10, 3:07.5 to 3:10.5), whose intrinsics
     and relative poses come from structure from motion (sfm_clip.py, pycolmap: 75 frames, 3126 points, 0.74 px mean reprojection error)
     with one similarity per clip and a 3 % focal prior. 74 points and 109 edge lines (three of them the fixed walls'' top-face edges
-    in S1, which give the wall thickness; four the window''s edges in S1; 26 edges in N1 and S2c (purple panels, lid, cabinet and window),
-    edge-refined by refine_lines.py); the fixed enclosure''s outer face, its tiles and rear corner sit w_in inside the cabinet''s side;
-    reduced chi-square 1.078 on 309 degrees of freedom. W = 813 mm sets the scale and the 44 mm plinth anchors z. Uncertainty: statistical
-    from the Jacobian, systematic from leave-one-view-out refits (jackknife.py, jackknife.yaml), combined per dimension in dimensions.yaml.
-    The frame is back-projected from S1 through the fitted cameras (measure_frame.py). build.py takes the fitted values; validate_views.py
-    projects its triangles through every fitted camera and compares silhouettes (validation.yaml); crosschecks.py refits with the evidence
-    the main fit leaves out (crosschecks.yaml).'}
+    in S1, which give the wall thickness; four the window''s edges in S1; 26 edges in N1 and S2c of the purple panels, the lid, the
+    cabinet and the window, edge-refined by refine_lines.py); the fixed enclosure''s outer face, its tiles and rear corner sit w_in
+    inside the cabinet''s side; reduced chi-square 1.078 on 309 degrees of freedom. W = 813 mm sets the scale and the 44 mm plinth anchors
+    z. Uncertainty: statistical from the Jacobian, systematic from leave-one-view-out refits (jackknife.py, jackknife.yaml), combined
+    per dimension in dimensions.yaml. The frame is back-projected from S1 through the fitted cameras (measure_frame.py). build.py takes
+    the fitted values; validate_views.py projects its triangles through every fitted camera and compares silhouettes (validation.yaml);
+    crosschecks.py refits with the evidence the main fit leaves out (crosschecks.yaml).'}
 sources:
   - id: S1
     what: "KLA Nano Indenter G200X brochure (8 pages, created 2026-01-20)"
@@ -143,7 +143,7 @@ key_dimensions:
   width_check_from_isolator: {value: 812.84, uncertainty: 5.73, pct: 0.71, target_pct: 1, class: envelope, source: 'W implied by the BM-8 catalog width (457 mm, S13) and the measured isolator/cabinet ratio',
     confidence: medium}
   depth_D: {value: 885.07, uncertainty: 16.23, pct: 1.83, target_pct: 1, class: envelope, uncertainty_with_scale: 17.39, pct_with_scale: 1.96, source: joint fit, confidence: low, note: 'KLA''s renders disagree:
-      829 without S1; refits with the video''s rear-right edge give 885 to 896 but pull the clip''s focal length 5 % off its SfM value (crosschecks.yaml). Vendor question: footprint'}
+      854 without S1; refits with the video''s rear-right edge give 899 to 907 but pull the clip''s focal length 6 to 8 % off its SfM value (crosschecks.yaml). Vendor question: footprint'}
   top_z: {value: 1602.22, uncertainty: 9.62, pct: 0.6, target_pct: 1, class: envelope, uncertainty_with_scale: 14.84, pct_with_scale: 0.93, source: 'joint fit: top of the lid and the fixed strip', confidence: medium}
   height_closed: {value: 1624.24, uncertainty: 5.27, pct: 0.32, target_pct: 1, class: envelope, uncertainty_with_scale: 12.6, pct_with_scale: 0.78, source: 'top of the hinge knuckles: the fitted hinge axis
       plus their 7 mm radius (build.py)', confidence: high}
@@ -261,16 +261,16 @@ features:
   not_modeled: controller electronics in the lower bay, cables, the lid's inner liner, tile grid pattern, labels and logos, rear panel connectors (no source shows the rear)
 conflicts: {depth: 'KLA''s renders disagree on the depth: the fit without S1 gives 854 mm, with it 885 (total 1-sigma 16 mm, 1.83 %).
     The real instrument''s rear-right edge in KLA''s video (beside the operator''s head) favors 899 to 907 mm, but only by moving the
-    clip''s focal length 5 % off its SfM self-calibration (crosschecks.yaml). Not resolvable from public images; vendor question (footprint).',
-  isolator_height: 'Minus K''s BM-8 catalog gives 117 mm; the G200X''s isolator measures 105.37 +- 1.8 mm (OEM unit, lower).', frame_wider_than_isolator: 'The
-    frame''s base (599 mm, S1 back-projection) is wider than the isolator under it (457.09 mm): the model lets the frame overhang 71
-    mm a side, as S1 shows; how the frame is carried is not visible.', lid_up_frame_vs_render: 'In the lid-up video frame (0:58.8) the
-    right wall''s purple panel does not match KLA''s render: with its slanted front edge in the fit, the reduced chi-square rises to
-    3.974 (from 1.078), against S1''s wall edges and panel corners (S1 rms 8.41 px). The real panels may differ from the render (the
-    video shows plain panels, the render a tile grid).', height: 'S5 gives the assembled G200 cabinet as 70 in (1778 mm) tall; the G200X
-    fit gives 1602 mm to the top (1624 with the hinges). S5 describes the earlier Agilent G200 cabinet (S9), so the model uses the fit.',
-  ceiling: 'At the assumed 110 deg stop the lid peaks at 2671 mm, 80 mm above the G200 guide''s 102 in (2591 mm) and under REQ-930''s
-    2700 mm; at the fitted 80.0 deg it peaks at 2339 mm. The real stop is a vendor question.'}
+    clip''s focal length 6 to 8 % off its SfM self-calibration (crosschecks.yaml). Not resolvable from public images; vendor question
+    (footprint).', isolator_height: 'Minus K''s BM-8 catalog gives 117 mm; the G200X''s isolator measures 105.37 +- 1.8 mm (OEM unit,
+    lower).', frame_wider_than_isolator: 'The frame''s base (599 mm, S1 back-projection) is wider than the isolator under it (457.09
+    mm): the model lets the frame overhang 71 mm a side, as S1 shows; how the frame is carried is not visible.', lid_up_frame_vs_render: 'In
+    the lid-up video frame (0:58.8) the right wall''s purple panel does not match KLA''s render: with its slanted front edge in the
+    fit, the reduced chi-square rises to 3.974 (from 1.078), against S1''s wall edges and panel corners (S1 rms 8.41 px). The real panels
+    may differ from the render (the video shows plain panels, the render a tile grid).', height: 'S5 gives the assembled G200 cabinet
+    as 70 in (1778 mm) tall; the G200X fit gives 1602 mm to the top (1624 with the hinges). S5 describes the earlier Agilent G200 cabinet
+    (S9), so the model uses the fit.', ceiling: 'At the assumed 110 deg stop the lid peaks at 2671 mm, 80 mm above the G200 guide''s
+    102 in (2591 mm) and under REQ-930''s 2700 mm; at the fitted 80.0 deg it peaks at 2339 mm. The real stop is a vendor question.'}
 utilities:
   power: "110/220 V AC, 60/50 Hz, 2000 VA (S6 snippet, G200)"
   shipping: "three crates, about 1,100 lb (S5 snippet, G200)"
@@ -371,25 +371,25 @@ fidelity:
     video frames with the operator masked by a box prompt and left out). Overlays in /tmp only.'
   joint_fit: {chi2_reduced: 1.078, dof: 309, points: 74, lines: 109, free_parameters: 28}
   per_view:
-    S1: {iou: 0.9804, model_to_ref_median_px: 2.0, model_to_ref_p95_px: 33.0, reprojection_rms_px: 2.96, reprojection_max_px: 6.75,
+    S1: {iou: 0.9802, model_to_ref_median_px: 2.0, model_to_ref_p95_px: 33.56, reprojection_rms_px: 2.99, reprojection_max_px: 6.74,
       line_rms_px: 1.09, reference_mask: threshold on black, region: whole image, open_lid_iou: 0.992, note: 'the render''s dark plinth
         on its black background drops out of the threshold mask, so the model''s feet sit below the reference outline. Largest point
-        errors: FaR 6.75 px, F3R 6.46 px (the fixed wall''s tile corners, partly hidden)'}
-    S2c: {iou: 0.968, model_to_ref_median_px: 1.0, model_to_ref_p95_px: 10.0, reprojection_rms_px: 1.61, reprojection_max_px: 3.07,
-      line_rms_px: 0.93, reference_mask: 'SAM 2.1 small, box prompt', region: whole image}
-    N1: {iou: 0.9393, model_to_ref_median_px: 2.0, model_to_ref_p95_px: 23.54, reprojection_rms_px: 1.79, reprojection_max_px: 3.62,
-      line_rms_px: 0.85, reference_mask: 'SAM 2.1 small, box prompt', region: whole image, note: 'the desk in front of the cabinet''s
+        errors: FaR 6.74 px, F3R 6.71 px (the fixed wall''s tile corners, partly hidden)'}
+    S2c: {iou: 0.9678, model_to_ref_median_px: 1.0, model_to_ref_p95_px: 9.79, reprojection_rms_px: 1.64, reprojection_max_px: 3.57,
+      line_rms_px: 0.91, reference_mask: 'SAM 2.1 small, box prompt', region: whole image}
+    N1: {iou: 0.9388, model_to_ref_median_px: 2.0, model_to_ref_p95_px: 23.58, reprojection_rms_px: 1.76, reprojection_max_px: 3.39,
+      line_rms_px: 0.8, reference_mask: 'SAM 2.1 small, box prompt', region: whole image, note: 'the desk in front of the cabinet''s
         rear corner hides part of it (model there, photo not)'}
-    V1_f04762: {iou: 0.9571, model_to_ref_median_px: 43.16, model_to_ref_p95_px: 60.55, reprojection_rms_px: 1.95, reprojection_max_px: 2.89,
-      line_rms_px: 5.94, reference_mask: 'SAM 2.1 small, 4 positive and 4 negative points', region: 'whole image less the operator (35
+    V1_f04762: {iou: 0.9573, model_to_ref_median_px: 43.14, model_to_ref_p95_px: 60.64, reprojection_rms_px: 1.96, reprojection_max_px: 2.89,
+      line_rms_px: 5.91, reference_mask: 'SAM 2.1 small, 4 positive and 4 negative points', region: 'whole image less the operator (35
         % of the frame: SAM box-prompt mask grown 7 px)', note: 'most reference-outline pixels are SAM artifacts (the strap, the bottom
         row, near the operator''s hair); model_to_ref measures the lid''s top-left edge, the only real outline in the frame: about 45
         px (about 25 mm) at the frame corner'}
-    V1_f04725: {iou: 0.9529, model_to_ref_median_px: 38.6, model_to_ref_p95_px: 67.5, reprojection_rms_px: 2.07, reprojection_max_px: 2.67,
-      line_rms_px: 5.25, reference_mask: 'SAM 2.1 small, 4 positive and 4 negative points', region: 'whole image less the operator (33
+    V1_f04725: {iou: 0.9529, model_to_ref_median_px: 38.6, model_to_ref_p95_px: 69.17, reprojection_rms_px: 2.07, reprojection_max_px: 2.67,
+      line_rms_px: 5.29, reference_mask: 'SAM 2.1 small, 4 positive and 4 negative points', region: 'whole image less the operator (33
         % of the frame: SAM box-prompt mask grown 7 px)', note: as V1_f04762}
-    V1_f04688: {iou: 0.9224, model_to_ref_median_px: 37.8, model_to_ref_p95_px: 52.66, reprojection_rms_px: 3.39, reprojection_max_px: 4.78,
-      line_rms_px: 5.15, reference_mask: 'SAM 2.1 small, 4 positive and 4 negative points', region: 'whole image less the operator (31
+    V1_f04688: {iou: 0.9216, model_to_ref_median_px: 37.78, model_to_ref_p95_px: 52.97, reprojection_rms_px: 3.41, reprojection_max_px: 4.82,
+      line_rms_px: 5.2, reference_mask: 'SAM 2.1 small, 4 positive and 4 negative points', region: 'whole image less the operator (31
         % of the frame: SAM box-prompt mask grown 7 px)', note: 'as V1_f04762; the enclosure''s rear-right edge, visible beside the
         operator''s head, sits about 60 px right of the model''s (see crosschecks.yaml, rear_edge)'}
     V1_f04743: {reprojection_rms_px: 1.25, reprojection_max_px: 1.97, line_rms_px: 4.54, note: fit view; silhouette not computed (between
@@ -407,8 +407,8 @@ fidelity:
 video:
   turntable: {id: yiVjjMAfZ4Q, url: 'https://www.youtube.com/watch?v=yiVjjMAfZ4Q', privacy: unlisted, model: 'build.py as committed
       at stage 6d (b26dbbb); stages 6e to 6g (the window''s edges in S1, then N1''s and S2c''s edge lines) moved no edge by more than
-      4.2 mm (the lid''s top) and the lid by 0.1 deg, too little to see at the clip''s scale, so it was not re-uploaded',
-    playlist: 'Autonomous CNT growth instrument: design progression (Sterling adds it)'}
+      4.2 mm (the lid''s top) and the lid by 0.1 deg, too little to see at the clip''s scale, so it was not re-uploaded', playlist: 'Autonomous
+      CNT growth instrument: design progression (Sterling adds it)'}
   superseded:
   - {id: _93d5PPuw9A, note: 'turntable of the stage 6a model (before the wall edges and the enclosure inset: depth 13 mm shallower,
       hinge axis 10 mm lower)'}
