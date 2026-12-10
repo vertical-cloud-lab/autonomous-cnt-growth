@@ -11,7 +11,8 @@ Frame: the enclosure's. The origin is at the center of the outside back face, on
 committed reconstruction, so the STEP and renders written here carry no vendor geometry (AutomationDirect,
 Banner and Mean Well do not allow their files to be redistributed; see each part.yaml).
 
-    /tmp/cadvenv/bin/python design/safety/cad/panel.py               # checks, STEP, parts list
+    /tmp/cadvenv/bin/python design/safety/cad/panel.py               # checks and parts list
+    /tmp/cadvenv/bin/python design/safety/cad/panel.py --step        # also the 26 MB STEP (not committed)
     xvfb-run -a /tmp/cadvenv/bin/python design/safety/cad/panel.py --render
 """
 from __future__ import annotations
@@ -529,6 +530,7 @@ def render(parts, out: Path, commit: str, frames: int = 60):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--render", action="store_true", help="also render the still and the turntable (xvfb-run)")
+    ap.add_argument("--step", action="store_true", help="also write panel_revA.step (about 26 MB; not committed)")
     ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args()
     parts = build()
@@ -564,11 +566,12 @@ def main() -> int:
     (a.out / "panel_checks.md").write_text("\n".join(lines) + "\n")
     (a.out / "panel_parts.txt").write_text("\n".join(f"{n}\t{p['ref'] or p['role']}\t{p['bom'] or ''}"
                                                      for n, p in parts.items() if n != "_meta") + "\n")
-    asm = cq.Assembly()
-    for n, p in parts.items():
-        if n != "_meta":
-            asm.add(p["shape"], name=n.replace(" ", "_").replace("(", "").replace(")", "").replace(",", ""), color=cq.Color(p["color"]))
-    asm.export(str(a.out / "panel_revA.step"))
+    if a.step:
+        asm = cq.Assembly()
+        for n, p in parts.items():
+            if n != "_meta":
+                asm.add(p["shape"], name=n.replace(" ", "_").replace("(", "").replace(")", "").replace(",", ""), color=cq.Color(p["color"]))
+        asm.export(str(a.out / "panel_revA.step"))
     if not ok:
         return 1
     if a.render:
