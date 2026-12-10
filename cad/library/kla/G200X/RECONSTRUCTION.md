@@ -84,8 +84,8 @@ Against the targets (1 % envelope and mating, 2 % other visible features):
     thick.
   - Isolator height: 105.3 ± 1.8 mm (1.7 %).
   - Window width: 335.7 ± 3.7 mm (1.1 %; 2.4 % before the window's edges were added), and its center.
-  - Lid angle in S1 (80.01 ± 0.26°), lid lip and slant, the side's bottom edge (179.5 ± 3.4 mm, 1.9 %),
-    the wall's split edge, door latch, and the frame's width, arc and arch.
+  - Lid angle in S1 (80.01 ± 0.26°), lid lip and slant, the lid side's bottom edge (179.5 ± 3.4 mm,
+    1.9 %), the wall's split edge, door latch, and the frame's width, arc and arch.
 - **Not within target:**
   - Depth: 886 ± 16 mm, 1.8 % (2.5 % before the inset, 2.2 % before N1's and S2c's lines).
   - Lid top depth and rear-edge height: 2.8 and 3.6 %.
@@ -122,9 +122,10 @@ Against the targets (1 % envelope and mating, 2 % other visible features):
 
 - **Depth.** KLA's renders disagree: 856 mm without S1, 886 mm with it (829 and 871 before the inset, and
   849 without S1 before N1's and S2c's lines). In the video, the enclosure's rear-right edge shows beside
-  the operator's head and favors 899 to 907 mm. It only fits if the clip's focal length moves 6 to 8 % from
-  its self-calibration, and it raises the reduced chi-square to 1.3 to 1.6, so it is left out (`fit/crosschecks.yaml`). The vendor question (footprint)
-  settles it.
+  the operator's head and favors 899 to 907 mm. It only fits if the clip's focal length moves 6 to 8 %
+  from its self-calibration, and it raises the reduced chi-square to 1.3 to 1.6, so it is left out
+  (`fit/crosschecks.yaml`). The video's other rear edges are too blurred or hidden to refine (4.5 to 6 px
+  rms). The vendor question (footprint) settles it.
 - **Lid-up video frame (0:58.8).** It does not agree with KLA's render on the right wall's panel layout.
   The real panels are plain where the render's are tiled, and may differ in border too. It is a cross-check
   only, so the real lid's opening angle is not measured. With its slanted front edge added, the fit's
