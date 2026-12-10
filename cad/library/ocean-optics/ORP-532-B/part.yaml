@@ -247,7 +247,8 @@ reconstruction:
   plus_minus_mm: 0.03
   source: CD_ORP-XXX / CD_ORP-LWD-47 vectors (recon/measure_drawings.py)
   confidence: high (measured from the drawing's vectors, about 0.02 mm)
-  note: screw centers from the rear end of the FC threads, on the body's width center
+  note: 'screw centers from the rear end of the FC threads, on the body''s width center; the bottom cover has two more at
+    the same X and Z (the drawing''s second isometric, a view from below: recon/drawing_bottom_view.py)'
 - parameter: screw_head_d
   value_mm: 4.4
   plus_minus_mm: 0.03
@@ -656,6 +657,18 @@ fitted:
   uncertainty: exact
   basis: 'limb-to-limb in the calibrated views; P1 -0.6 %, P2 (the same photograph at 0.4 scale) -0.15 %: the photos carry
     no edge bias at the 1 % level; the video frame V2 reads -3 %'
+- dimension: bottom cover screws
+  published: null
+  drawn: shown only in CD_ORP-XXX's second isometric (a raster image)
+  photo_fits:
+    CD_ORP-XXX isometric 2: '[159.7, 197.1] px, [-0.07, 0.13] mm from the top screws'' X and Z on the bottom face; [280.1,
+      266.5] px, [-0.12, 0.07] mm from the top screws'' X and Z on the bottom face'
+  model: two flush Phillips heads, Ø4.40, at the top screws' X and Z
+  uncertainty: +-0.15
+  basis: 'The second isometric is a view from below (IoU 0.9821; the other hypotheses 0.1563, 0.6658, 0.1579). Its large face
+    is the bottom cover, and the two screw heads drawn on it sit within 0.13 mm of the top screws'' X and Z projected onto
+    the bottom face. The model adds them. Control: the first isometric fits a view from above (IoU 0.9861) and its top screws
+    land within 0.09 mm.'
 - dimension: ORP-LWD-47 barrel diameter (method check)
   published: 25.4 (1 in.)
   drawn: 25.4
@@ -1321,7 +1334,6 @@ still_guessed:
   (modeled); the unit in Ocean''s 2026 video has hexagonal sleeves and a finer armor (2.0 mm in V2)'
 - 'ORP-LWD-47 lens recess (3.0 +- 2): P3 resolves the bore wall but not its bottom edge'
 - fonts and the logo (stand-ins at the measured positions and sizes)
-- 'bottom face: plain (never seen)'
 - cable route and minimum bend radius (50, not published)
 - working distance measured from the barrel face (the drawing, the lens-barrel page and both brochures give WD 47 mm without
   its reference face)
@@ -1399,7 +1411,8 @@ datums:
     - 0.0
     - -1.0
     - 0.0
-    note: bottom cover (label side); flat 54.0 x 23.2 face
+    note: bottom cover plate; flat 54.0 x 23.2 face with two flush screws (no photo shows it; the drawing's view from below
+      does)
   body_top:
     origin:
     - -4.86

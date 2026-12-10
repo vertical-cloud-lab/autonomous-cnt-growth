@@ -9,8 +9,9 @@ Units: mm.
 Geometry comes from Ocean's own customer drawings (vector SolidWorks PDFs, measured edge by edge by
 recon/measure_drawings.py): CD_ORP-XXX for the body, boss, shaft and FC receptacles, CD_ORP-LWD-47 for
 the barrel. Features the drawings do not show (the FC/PC plugs, crimp sleeves and armored cables of the
--B fiber set, the shaft's tip window, the barrel's lens recess, the bottom label) were fitted to Ocean's
-photos and video (recon/fit_views.py); P below records each value's source and uncertainty.
+-B fiber set, the shaft's tip window, the barrel's lens recess, the engraving and the video unit's kit
+label on the top face) were fitted to Ocean's photos and video (recon/fit_views.py, recon/plug_profile.py,
+recon/plug_detail.py); P below records each value's source and uncertainty.
 
     build(source="auto", barrel="lwd47", fibers=True, markings=True) -> (cadquery.Workplane, source)
     parts(barrel=..., fibers=..., markings=...) -> {name: (cadquery.Shape, color, material)}
@@ -51,7 +52,7 @@ P = {
     "wall_side": (1.62, 0.02, "CDm", "side walls, read in the rear view"),
     "wall_top": (1.48, 0.02, "CDm", "top wall, read in the rear view"),
     "rear_gap_h": (1.36, 0.03, "CDm", "slot under the connector plate, rear view"),
-    "screw_z": ((14.53, 38.53), 0.03, "CDm", "screw centers from the rear end of the FC threads, on the body's width center"),
+    "screw_z": ((14.53, 38.53), 0.03, "CDm", "screw centers from the rear end of the FC threads, on the body's width center; the bottom cover has two more at the same X and Z (the drawing's second isometric, a view from below: recon/drawing_bottom_view.py)"),
     "screw_head_d": (4.40, 0.03, "CDm", "flat Phillips heads, flush"),
     # boss and standard shaft
     "boss_d": (9.50, 0.02, "CDm", "black boss, part of the body"),
@@ -141,7 +142,7 @@ def _derive():
                             "note": "rear shoulder of the 1.125 in. collar: an axial stop for a 1 in. bore mount"},
         "lwd_front": {"origin": (0.0, 0.0, Z_LWD_FRONT), "normal": (0.0, 0.0, 1.0), "diameter": v("lwd_d")},
         "body_bottom": {"origin": (X_BODY_C, Y_BOT, (Z_REAR + Z_FRONT) / 2), "normal": (0.0, -1.0, 0.0),
-                        "note": "bottom cover (label side); flat 54.0 x 23.2 face"},
+                        "note": "bottom cover plate; flat 54.0 x 23.2 face with two flush screws (no photo shows it; the drawing's view from below does)"},
         "body_top": {"origin": (X_BODY_C, Y_TOP, (Z_REAR + Z_FRONT) / 2), "normal": (0.0, 1.0, 0.0)},
         "fiber_excitation": {"origin": (FC_X["excitation"], 0.0, Z_THREAD_END), "normal": (0.0, 0.0, -1.0),
                              "note": "FC/PC receptacle, 105 um excitation fiber to the laser (FC/PC)"},
@@ -228,10 +229,25 @@ def body_parts(markings: bool = True) -> dict:
             slot = slot.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), ang).translate(cq.Vector(X_BODY_C, 0, z))
             screw = screw.cut(slot)
         screws.append(screw)
+    # the same two screws, flush, in the bottom cover: CD_ORP-XXX's second isometric is a view from below
+    # (recon/drawing_bottom_view.py), and their heads sit at the top screws' X and Z to 0.13 mm
+    bottom = []
+    for zd in v("screw_z"):
+        z = Z_THREAD_END + zd
+        rh = v("screw_head_d") / 2
+        cover = cover.cut(_ycyl(rh + 0.05, Y_BOT - 1, Y_BOT + 0.4, X_BODY_C, z))
+        screw = _ycyl(rh, Y_BOT + 0.01, Y_BOT + 0.4, X_BODY_C, z)
+        for ang in (45.0, 135.0):
+            slot = L.box(-1.2, 1.2, Y_BOT - 1, Y_BOT + 0.7, -0.28, 0.28).val()
+            slot = slot.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), ang).translate(cq.Vector(X_BODY_C, 0, z))
+            screw = screw.cut(slot)
+        bottom.append(screw)
     out = {"body_housing": (housing, BLACK, "aluminum, hard anodized"),
            "body_cover": (cover, BLACK, "aluminum, hard anodized")}
     for i, s in enumerate(screws):
         out[f"cover_screw_{i + 1}"] = (s, STEEL, "stainless steel")
+    for i, s in enumerate(bottom):
+        out[f"bottom_screw_{i + 1}"] = (s, STEEL, "stainless steel")
     if markings:
         out.update(_markings("label" if markings == "label" else "engraved"))
     return out

@@ -40,6 +40,7 @@ def main():
     detail = json.load(open(HERE / "plug_detail.json"))
     cl = json.load(open(HERE / "closed_loop_width.json"))
     p5 = json.load(open(HERE / "p5_side_check.json"))
+    dbv = json.load(open(HERE / "drawing_bottom_view.json"))
     yt = json.load(open(HERE / "youtube.json")) if (HERE / "youtube.json").exists() else {}
 
     sources = []
@@ -74,6 +75,10 @@ def main():
         {"dimension": "shaft diameter (method check)", "published": "9.525 (3/8 in.)", "drawn": 9.525,
          "photo_fits": {"P1": 9.463, "P2": 9.511, "V2_6.5": 9.212}, "model": 9.525, "uncertainty": "exact",
          "basis": "limb-to-limb in the calibrated views; P1 -0.6 %, P2 (the same photograph at 0.4 scale) -0.15 %: the photos carry no edge bias at the 1 % level; the video frame V2 reads -3 %"},
+        {"dimension": "bottom cover screws", "published": None, "drawn": "shown only in CD_ORP-XXX's second isometric (a raster image)",
+         "photo_fits": {"CD_ORP-XXX isometric 2": "; ".join(f"{f['outline_centroid_px']} px, {f['difference_mm']} mm from the top screws' X and Z on the bottom face" for f in dbv["second"]["screw_check_in_best_view"])},
+         "model": "two flush Phillips heads, Ø4.40, at the top screws' X and Z", "uncertainty": "+-0.15",
+         "basis": dbv["reading"] + " Control: the first isometric fits a view from above (IoU " + str(dbv["first"]["hypotheses"][dbv["first"]["best"]]["iou"]) + ") and its top screws land within 0.09 mm."},
         {"dimension": "ORP-LWD-47 barrel diameter (method check)", "published": "25.4 (1 in.)", "drawn": 25.4,
          "photo_fits": {"P3": 25.627}, "model": 25.4, "uncertainty": "exact", "basis": "limb-to-limb in P3 (+0.9 %)"},
         {"dimension": "FC plug knurled grip diameter", "published": None, "drawn": None,
@@ -225,7 +230,7 @@ def main():
                           "which connector set a new unit ships with: the product photographs show round sleeves with a hole and a 2.45 mm armor pitch (modeled); the unit in Ocean's 2026 video has hexagonal sleeves and a finer armor (2.0 mm in V2)",
                           "ORP-LWD-47 lens recess (3.0 +- 2): P3 resolves the bore wall but not its bottom edge",
                           "fonts and the logo (stand-ins at the measured positions and sizes)",
-                          "bottom face: plain (never seen)", "cable route and minimum bend radius (50, not published)",
+"cable route and minimum bend radius (50, not published)",
                           "working distance measured from the barrel face (the drawing, the lens-barrel page and both brochures give WD 47 mm without its reference face)"],
         "datums": {k: {kk: (list(vv) if isinstance(vv, tuple) else vv) for kk, vv in d.items()} for k, d in b.DATUMS.items()},
         "renders": {"still": "render.png", "turntable": "turntable.gif (640 x 360, every third frame of a 1280 x 720 clip of the final geometry, commit in the caption; the clip on YouTube is an earlier render, see youtube.note; RECONSTRUCTION.md gives the commands)"},

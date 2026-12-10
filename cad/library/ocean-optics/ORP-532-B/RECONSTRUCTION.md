@@ -23,6 +23,11 @@ details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch and an 18 mm
    checked against the printed dimensions (117.331, 66.530, 50.801, 23.238, 14.738, 9.525; 98.370, 25.400,
    28.575, 11.113). This gives the body's single 10.02 mm chamfer, R2 fillets and R0.5 edge breaks, the
    cover seam, the shaft axis 4.86 mm off center, the boss, the FC receptacles, and the LWD-47 profile.
+   The drawing's two shaded isometrics are raster images. Registered to the model as orthographic views
+   ([`recon/drawing_bottom_view.py`](recon/drawing_bottom_view.py)), the first is a view from above (IoU
+   0.986) and the second a view from below on the chamfered side (IoU 0.982; the other readings score
+   0.67 or less). That view shows two flush screws in the bottom cover, at the top screws' X and Z to
+   0.13 mm, so the model has four screws.
 2. **Silhouettes.** P1, P2 and P4 are cut-outs with an alpha channel (P1 and P2 use their own alpha; P4
    uses Ocean's cut-out); for P3 and the video frames, SAM 2.1 (hiera-large, CPU, box and point prompts).
    Video frames were fetched through the lab Pi (exit network BYU) and kept in `/tmp`. **There are two
@@ -165,6 +170,7 @@ armor diameter (3 %) and the estimates below don't meet the target.
 - The nut's layout: front band 4.4, knurl 9.5 with 30 flutes, then a 2.1 mm plain ring (16.0 in all). The
   armor pitch is 2.45, with two crests per pitch, and each sleeve has a hole 14.9 mm behind the step.
 - Engraving layout; the kit label's place and size; the window bore.
+- The bottom cover's two screws, from the drawing's view from below.
 - The video focal length (VGGT and the silhouette agree).
 
 **Still guessed** (EST in `build.py`):
@@ -176,7 +182,6 @@ armor diameter (3 %) and the estimates below don't meet the target.
 - LWD-47 lens recess (3.0 ± 2). P3 shows the bore wall, but its bottom edge doesn't resolve: picks
   scatter from 1 to 12 mm.
 - Fonts and the logo.
-- The bottom face, assumed plain because no view shows it.
 - Cable route and minimum bend radius (50; not published).
 - Whether the 47 mm working distance is measured from the barrel's front face. The drawing's text layer
   holds dimensions only, and the lens-barrel page and both brochures (Oct 2025, Feb 2026) give "47 mm,
@@ -266,6 +271,7 @@ from `build.DATUMS`:
 | `recon/intrinsics_checks.py`, `.json` | P1 and P3 at VGGT's f; P3's principal point and aspect |
 | `recon/p5_side_check.py`, `.json` | The brochure's side-on photo P5: proportions and the plug layout, no camera fit |
 | `recon/rescore_views.py`, `.json` | Every stored camera scored on the final geometry |
+| `recon/drawing_bottom_view.py`, `.json` | Which faces the drawing's isometrics show; the bottom cover's screws |
 | `recon/fit_dims.json` | The abandoned attempts |
 | `recon/youtube.json` | The clip |
 
