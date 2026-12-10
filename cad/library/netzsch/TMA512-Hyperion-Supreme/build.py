@@ -401,7 +401,12 @@ def datums(p: P = P()) -> dict:
         "furnace_closed_underside": {"z": round(z[0], 1)},
         "furnace_closed_top_sic": {"z": round(z[4], 1)},
         "furnace_raised_underside": {"z": round(z[0] + p.hoist_travel, 1),
-                                     "note": "hoist travel %.1f +/- 3.2 mm (S5 0:09, fit/v9_hoist.py)" % p.hoist_travel},
+                                     "note": "lift %.1f +/- 3.2 mm with the carrier turned (S5 0:09); the full travel is at "
+                                             "least %.0f +/- 10 mm (S5 13:47.9-13:56.3, still rising at the cut)"
+                                             % (p.hoist_travel, p.travel_min_full)},
+        "overhead_clearance": {"z": round(geom.f1_levels(p)[4] + 5.0 + p.travel_plan, 1),
+                               "note": "highest point with a %.0f mm travel (the TMA 402's figure, S4): plan for this until "
+                                       "NETZSCH's site sheet gives the TMA 512's" % p.travel_plan},
         "parked_furnace_axis": {"point": [round(p.xs + p.f2_dx, 1), round(p.ys + p.f2_dy, 1)]},
         "swivel_axis": {"point": [round(sw["axis"][0], 1), round(sw["axis"][1], 1)], "dir": [0, 0, 1],
                         "radius": round(sw["radius"], 1), "swap_deg": round(sw["swap_deg"], 1),

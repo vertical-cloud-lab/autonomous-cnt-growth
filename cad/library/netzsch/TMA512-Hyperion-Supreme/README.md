@@ -28,8 +28,8 @@ from the bench):
 | Item | Value |
 |---|---|
 | Sample (bore) axis | x −87.2, y 253.9; deck z 284.8 |
-| Furnace underside | z 336.6 closed, 537.5 raised (hoist travel 200.9 ± 3.2 mm) |
-| Highest point | 686.6 closed, 887.5 raised |
+| Furnace underside | z 336.6 closed; 537.5 at the 200.9 ± 3.2 mm lift seen at S5 0:09 (full travel at least 214 ± 10) |
+| Highest point | 686.6 closed; 887.5 as seen raised; plan for 936.6 (250 mm travel, as on the TMA 402) |
 | Swivel | axis (−99.6, 442.6), 70.1° turn; the SiC furnace parks 55 mm beyond the left side |
 
 **Height conflict:** at the published 600 mm width, the model's highest point is 5.6 % above the

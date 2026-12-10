@@ -47,19 +47,33 @@ URL and timestamp.
    It yields the hoist travel, the lift column's diameter and x, and the parked furnace's axis. The
    swivel axis is then the point on the bisector that lands the steel furnace on the sample axis and
    best fits both observations.
-6. **Structure from motion** (parallel job, outputs in `/tmp` only). COLMAP (SIFT features, sequential matching, no masks) ran on 44 frames of the V7 shot (S5 13:43.6 to
-   13:47.9 at 10 fps). It registered them with 2948 points and 44833 observations. A full bundle
-   adjustment with one shared SIMPLE_RADIAL camera gave f = 2710.5 px and k1 = −0.13, at 0.33 px mean
-   reprojection error. A rotation-only adjustment gave f = 2728 px and k1 = −0.30; the move is mostly
-   a pan. GLOMAP did not produce a model. The two adjustments agree on f but not on k1, so the SfM
-   pins the focal length, but not the distortion or the depth.
+6. **Structure from motion** (parallel job; clouds and frames kept in `/tmp`). COLMAP 3.12 ran on 44
+   frames of the V7 shot (S5 13:43.6 to 13:47.9 at 10 fps), with SIFT features, sequential matching and
+   no masks. The move is almost a pure tilt: 12.7° of pitch, while the camera center moves only about
+   2 % of the subject distance. The mapper therefore split the frames into five three-to-five-image
+   models, and GLOMAP failed. The cameras were then solved with a custom bundle adjustment, first
+   rotation-only, then with free camera centers, run through pycolmap's Ceres adjuster.
+   - **Result:** all 44 frames registered, with 2948 points; mean reprojection error 0.33 px.
+   - **Intrinsics:** one shared SIMPLE_RADIAL camera gives f = 2710.5 px and k1 = −0.13 with the
+     principal point at the center. The rotation-only adjustment gives f = 2728 and k1 = −0.30. Freeing
+     the principal point moves f to 2935 px at the same error, because a tilt cannot separate the two.
+   - **VGGT-1B** (8 frames, CPU) agrees on the rotations to within 0.3° and predicts fx ≈ 2824 px. Its
+     ratio of the front top edge to the white front face's height is 2.81 at 91.9°; the model's is
+     2.87 (600 / 209.0).
+   - **Depth:** the median triangulation angle is 0.21°, so the points smear by about ±20 % along the
+     rays. The clouds are not used for any dimension.
 
-   The SfM focal length is 13 % below the landmark fit's V7 camera (f 3134 px, k1 −0.27).
+   The landmark fit's V7 camera is f 3134 px, k1 −0.27, so the SfM focal length is 7 to 14 % lower.
    `fit/sfm_check.py` refits with an intrinsics prior on V7 in three variants: f only; f and k1 from
    the full adjustment; f and k1 from the rotation-only one. The joint residual SD rises from 0.67 to
    0.78, 0.82 and 0.88, and V7's RMS from 1.4 to 1.8 to 2.3 px. The landmark cameras are therefore
    kept. Each dimension's largest shift across the variants is carried as a systematic in its
    uncertainty (`sys_camera` in `part.yaml`).
+
+   The same job found that the furnace head starts rising at 13:47.93, with the white tower and both
+   furnaces moving together. `fit/lift_track.json` keeps the pixel tracks of the SiC furnace's ring
+   label against the static guard ring: the head rises at 61 px/s (25.7 mm/s) until the shot dissolves
+   at 13:56.3, and is still rising then. That is 214 ± 10 mm of lift.
 7. **Model and checks** (`build.py`, `geom.py`). The body, plinth, feet, light bar, bezel, tilted
    screen, KF port, SiC furnace, steel furnace, measuring head, wire guard, hoist tower, base block,
    lift column, sample holder and the H2Secure gas column are solids, each with its own name and color.
@@ -126,7 +140,7 @@ the SAM mask. V9 (the raised frame) fits the body to 0.57 to 1.0 px RMS, dependi
 | `kf_d` | KF port: clamp ring diameter | 55.0 | 30.0 | 0.0 | 30.0 | 54.5 % ✗ | mating (1 %) | prior |
 | `gd_d` | guard: wire guard diameter | 174.6 | 4.49 | 1.94 | 4.89 | 2.8 % ✗ | visible (2 %) | data |
 | `sel_dh` | SiC furnace (Select): Select's lower ring reaches lower by | 16.8 | 5.97 | 1.22 | 6.09 | 1.0 % ✓ | visible (2 %) | data |
-| `hoist_travel` | hoist: furnace lift, raised minus closed underside | 200.9 | 3.2 |  | 3.2 | 1.6 % | envelope (1 %) | medium (one frame; a lower bound if 0:09 is not the end of travel) |
+| `hoist_travel` | hoist: lift with the carrier turned (S5 0:09) | 200.9 | 3.2 |  | 3.2 | 1.6 % | envelope (1 %) | one frame; full travel at least 214 ± 10 |
 | `lc_d` | hoist: lift column diameter | 106.5 | 5.8 |  | 5.8 | 5.4 % | visible (2 %) | data + prior |
 
 Each 1σ total combines the fit's own 1σ with a camera-model systematic, in quadrature. The fit's 1σ
@@ -163,19 +177,30 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
 - The SiC furnace's rings, band and cap; the steel furnace's parked position and heights. The Select's
   SiC furnace sits 16.8 ± 6 mm lower than the Supreme's.
 - The hoist tower's depth, height, cap and base block, fitted in three views.
-- The hoist travel, 200.9 ± 3.2 mm, and the lift column, Ø106.5 ± 5.8 mm, from S5 at 0:09. The lift and
-  then the swivel follow the S5 7:45 transcript: "I just have to move up the furnace and then swivel it
-  to the right and then we have the silicon carbide furnace which becomes active".
+- The hoist geometry:
+  - At S5 0:09 the carrier has been turned at a lift of 200.9 ± 3.2 mm, and the lift column is
+    Ø106.5 ± 5.8 mm.
+  - The head lifts as one piece: white tower and both furnaces (S5 13:47.9).
+  - It lifts at 25.7 mm/s, and the lift continues past 214 ± 10 mm.
+  - It lifts, then swivels, as the S5 7:45 transcript says: "I just have to move up the furnace and then
+    swivel it to the right and then we have the silicon carbide furnace which becomes active".
+  - "To the right" matches the model's turn: going back from the steel furnace to the SiC one, the
+    steel furnace swings to the right rear.
 
 ## What is still guessed
 
 - **Height conflict.** At the published 600 mm width, the fitted heights put the highest point at
   686.6 mm (the hoist cap, and the SiC cap's knob), 5.6 % above S3's 650 mm. That is several times the
   fit's height uncertainty. S3 does not say what 650 is measured to. The furnace's top ring is at
-  602 mm, and the screen cross-check would make W about 580 to 585 mm if 650 were the true top. The model
-  keeps W = 600, and `build.py` checks only that 650 lies between the top ring and the highest point.
-- **Hoist travel.** 200.9 mm is the lift seen at 0:09. If that frame does not show the end of travel, it
-  is a lower bound. The predecessor TMA 402 opens 250 mm (S4: 650 (900) mm).
+  602 mm. Measured from the plinth's underside (leaving out the 27 mm leveling feet), the top is at
+  659.5 mm, 1.5 % from 650, which is about as close as the fit's uncertainty allows. That is the most
+  likely reading. Rescaling cannot close the gap on its own: the screen cross-check and VGGT's
+  edge-to-face ratio (2.81, against the model's 2.87) both hint that W is nearer 585 to 590 mm, and even
+  at 585 mm the top would be at 669 mm. The model keeps W = 600, and `build.py` checks only that 650 lies
+  between the top ring and the highest point.
+- **Full hoist travel.** No source shows the end of travel. The model's raised state is the 200.9 mm
+  seen at 0:09. The 13:47.9 shot shows at least 214 ± 10 mm, and the TMA 402 predecessor opens 250 mm
+  (S4: 650 (900) mm). Plan the overhead clearance for 250 mm.
 - **Swivel axis**, (−99.6, 442.6) ± (9, 11) mm. The two 0:09 observations pull against each other
   (normalized residuals 1.7 and −2.0). The axis falls 11 mm inside the tower's front face, and whether
   the tower turns with the carrier is not visible.
@@ -194,8 +219,8 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
 | Datum | Value (instrument frame, mm) |
 |---|---|
 | Sample (bore) axis | x −87.2, y 253.9; deck at z 284.8 |
-| Furnace underside | z 336.6 closed; 537.5 raised |
-| Highest point | 686.6 closed; 887.5 raised (900 if the travel is 250 as on the TMA 402) |
+| Furnace underside | z 336.6 closed; 537.5 at the 200.9 mm lift seen at S5 0:09 |
+| Highest point | 686.6 closed; 887.5 at the 200.9 mm lift seen; plan for 936.6 (a 250 mm travel, as on the TMA 402) |
 | Swing envelope | center (−99.6, 442.6), outer radius 269.1, from −159° to −16°; z 336.6 to 882.5 |
 | Swapped parking | SiC furnace axis at (−275.9, 375.3); it overhangs the left side by 55 mm |
 | Tower footprint | x −154.4 to −66.4, y 431.8 to 593.9, top z 683.7 closed |

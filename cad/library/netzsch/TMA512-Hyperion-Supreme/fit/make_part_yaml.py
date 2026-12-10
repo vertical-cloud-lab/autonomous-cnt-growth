@@ -17,6 +17,7 @@ fit = json.loads((HERE / "fit/fit_result.json").read_text())
 sil = json.loads((HERE / "fit/silhouette.json").read_text())
 v9 = json.loads((HERE / "fit/v9_hoist.json").read_text())
 sfm = json.loads((HERE / "fit/sfm_check.json").read_text())
+lift = json.loads((HERE / "fit/lift_track.json").read_text())
 lm = yaml.safe_load((HERE / "fit/landmarks.yaml").read_text())
 p = geom.P()
 
@@ -123,8 +124,12 @@ for name, rec in fit["params"].items():
 h = v9["hoist_travel"]; c = v9["lift_column"]; sa = v9["swivel_axis"]
 dims["hoist_travel"] = {"feature": "hoist", "what": "furnace lift, raised minus closed underside", "value": h["value"],
                         "sd": h["sd"], "class": "envelope", "rel_sd_pct": round(100 * h["sd"] / h["value"], 2),
-                        "confidence": "medium (one frame; a lower bound if 0:09 is not the end of travel)",
-                        "source": "S5 0:09, fit/v9_hoist.py"}
+                        "confidence": "medium: the lift at which the carrier is turned (one frame)",
+                        "source": "S5 0:09, fit/v9_hoist.py",
+                        "full_travel_at_least": {"value": lift["lift_at_end_mm"]["value"], "sd": lift["lift_at_end_mm"]["sd"],
+                                                 "source": "S5 13:47.9-13:56.3: the head rises at %.1f mm/s until the shot "
+                                                           "ends (fit/lift_track.json)" % lift["lift_rate_mm_s"]},
+                        "planning_value": {"value": p.travel_plan, "source": "S4: the TMA 402 opens 650 -> 900 mm"}}
 dims["lc_d"] = {"feature": "hoist", "what": "lift column diameter", "value": c["d"], "sd": c["d_sd"], "class": "visible",
                 "rel_sd_pct": round(100 * c["d_sd"] / c["d"], 1), "confidence": "medium", "source": "S5 0:09"}
 dims["swivel_axis"] = {"feature": "hoist", "what": "swivel axis (x, y)", "value": sa["value"], "sd": [9.0, 11.0],
@@ -281,6 +286,7 @@ doc = {
         "sample_axis_xy": [round(build.sample_axis(p)[0], 1), round(p.ys, 1)],
         "highest_point_closed": round(build.bbox(build.build_parts(p, "closed")).zmax, 1),
         "highest_point_raised": round(build.bbox(build.build_parts(p, "raised")).zmax, 1),
+        "highest_point_raised_planning": datums["overhead_clearance"]["z"],
         "swapped_parking_axis": datums["swapped_parking_axis"]["point"],
         "left_overhang_swapped": round(-300.0 - build.bbox({k: v for k, v in build.build_parts(p, "swapped").items()
                                                              if k.startswith("f1_")}).xmin, 1),
@@ -318,8 +324,10 @@ doc = {
                        "at %.1f mm, %.1f %% above S3's 650 mm. Either 650 is measured to the furnace's top ring (602 mm) or "
                        "body + something shorter, or the published size is rounded (the screen cross-check reads W as about "
                        "580 to 585 mm). The model keeps W = 600 and reports the conflict; build.py checks only that 650 lies "
-                       "between the top ring and the highest point." % (build.bbox(build.build_parts(p, "closed")).zmax,
-                                                                         100 * (build.bbox(build.build_parts(p, "closed")).zmax / 650 - 1)),
+                       "between the top ring and the highest point. Measured from the plinth's underside (without the 27 mm leveling "
+                       "feet) the top is at %.1f mm, 1.5 %% from 650: the likeliest reading." % (build.bbox(build.build_parts(p, "closed")).zmax,
+                                                                         100 * (build.bbox(build.build_parts(p, "closed")).zmax / 650 - 1),
+                                                                         build.bbox(build.build_parts(p, "closed")).zmax - p.h_foot),
     "needed": [
         "NETZSCH's installation or site-preparation sheet: external dimensions, mass, height with the furnace raised, rear "
         "panel connections (H2 inlet, purge and protective gas, vacuum, coolant, power) and service clearances.",
@@ -343,7 +351,7 @@ doc = {
                  "out/TMA512_supreme_swapped_recon_revA.step", "out/TMA512_select_closed_h2_recon_revA.step"],
         "renders": ["render.png", "out/views.png", "out/states.png", "out/turntable.gif"],
         "fit": ["fit/fit.py", "fit/landmarks.yaml", "fit/fit_result.json", "fit/silhouette.py", "fit/silhouette.json",
-                "fit/v9_hoist.py", "fit/v9_hoist.json", "fit/sfm_check.py", "fit/sfm_check.json", "fit/measure.py",
+                "fit/v9_hoist.py", "fit/v9_hoist.json", "fit/lift_track.json", "fit/sfm_check.py", "fit/sfm_check.json", "fit/measure.py",
                 "fit/apply_fit.py", "fit/make_part_yaml.py"],
         "video": {"youtube_id": "TBD", "privacy": "unlisted",
                   "playlist": "Autonomous CNT growth instrument: design progression"},

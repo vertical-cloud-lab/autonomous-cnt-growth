@@ -1013,9 +1013,18 @@ fitted_dimensions:
     rel_sd_pct: 0.64
     confidence: high
     meets_target: true
-  hoist_travel: {feature: hoist, what: 'furnace lift, raised minus closed underside', value: 200.9, sd: 3.2, class: envelope,
-    rel_sd_pct: 1.59, confidence: 'medium (one frame; a lower bound if 0:09 is not the end of travel)', source: 'S5 0:09,
-      fit/v9_hoist.py'}
+  hoist_travel:
+    feature: hoist
+    what: furnace lift, raised minus closed underside
+    value: 200.9
+    sd: 3.2
+    class: envelope
+    rel_sd_pct: 1.59
+    confidence: 'medium: the lift at which the carrier is turned (one frame)'
+    source: S5 0:09, fit/v9_hoist.py
+    full_travel_at_least: {value: 214.0, sd: 10.0, source: 'S5 13:47.9-13:56.3: the head rises at 25.7 mm/s until the shot
+        ends (fit/lift_track.json)'}
+    planning_value: {value: 250.0, source: 'S4: the TMA 402 opens 650 -> 900 mm'}
   lc_d: {feature: hoist, what: lift column diameter, value: 106.5, sd: 5.8, class: visible, rel_sd_pct: 5.4, confidence: medium,
     source: 'S5 0:09'}
   swivel_axis:
@@ -1032,6 +1041,7 @@ derived:
   sample_axis_xy: [-87.2, 253.9]
   highest_point_closed: 686.6
   highest_point_raised: 887.5
+  highest_point_raised_planning: 936.6
   swapped_parking_axis: &id001 [-275.9, 375.3]
   left_overhang_swapped: 55.0
 features:
@@ -1072,7 +1082,10 @@ datums:
     note: bore axis; the furnace housing's axis is 9.3 mm to the left (x = -96.5)
   furnace_closed_underside: {z: 336.6}
   furnace_closed_top_sic: {z: 681.6}
-  furnace_raised_underside: {z: 537.5, note: 'hoist travel 200.9 +/- 3.2 mm (S5 0:09, fit/v9_hoist.py)'}
+  furnace_raised_underside: {z: 537.5, note: 'lift 200.9 +/- 3.2 mm with the carrier turned (S5 0:09); the full travel is
+      at least 214 +/- 10 mm (S5 13:47.9-13:56.3, still rising at the cut)'}
+  overhead_clearance: {z: 936.6, note: 'highest point with a 250 mm travel (the TMA 402''s figure, S4): plan for this until
+      NETZSCH''s site sheet gives the TMA 512''s'}
   parked_furnace_axis:
     point: [82.0, 389.9]
   swivel_axis:
@@ -1127,10 +1140,11 @@ checks:
   - {check: sample holder (Ø16) fits the eccentric furnace bore (Ø62), pass: true, detail: bore offset 9.3 mm}
   - {check: raised furnace clears the sample holder top, pass: true, detail: 'furnace underside 537.5 mm, holder top 490.6
       mm'}
-height_conflict: At the published 600 mm width, the fitted heights put the highest point (hoist cap and SiC cap knob) at
-  686.6 mm, 5.6 % above S3's 650 mm. Either 650 is measured to the furnace's top ring (602 mm) or body + something shorter,
+height_conflict: 'At the published 600 mm width, the fitted heights put the highest point (hoist cap and SiC cap knob) at
+  686.6 mm, 5.6 % above S3''s 650 mm. Either 650 is measured to the furnace''s top ring (602 mm) or body + something shorter,
   or the published size is rounded (the screen cross-check reads W as about 580 to 585 mm). The model keeps W = 600 and
-  reports the conflict; build.py checks only that 650 lies between the top ring and the highest point.
+  reports the conflict; build.py checks only that 650 lies between the top ring and the highest point. Measured from the
+  plinth''s underside (without the 27 mm leveling feet) the top is at 659.5 mm, 1.5 % from 650: the likeliest reading.'
 needed: ['NETZSCH''s installation or site-preparation sheet: external dimensions, mass, height with the furnace raised,
     rear panel connections (H2 inlet, purge and protective gas, vacuum, coolant, power) and service clearances.', 'Whether
     S5 0:09 shows the end of the hoist travel (the TMA 402 predecessor opens 250 mm, S4).', A dimensioned view or CAD of
@@ -1149,5 +1163,5 @@ outputs:
     out/TMA512_select_closed_h2_recon_revA.step]
   renders: [render.png, out/views.png, out/states.png, out/turntable.gif]
   fit: [fit/fit.py, fit/landmarks.yaml, fit/fit_result.json, fit/silhouette.py, fit/silhouette.json, fit/v9_hoist.py, fit/v9_hoist.json,
-    fit/sfm_check.py, fit/sfm_check.json, fit/measure.py, fit/apply_fit.py, fit/make_part_yaml.py]
+    fit/lift_track.json, fit/sfm_check.py, fit/sfm_check.json, fit/measure.py, fit/apply_fit.py, fit/make_part_yaml.py]
   video: {youtube_id: TBD, privacy: unlisted, playlist: 'Autonomous CNT growth instrument: design progression'}
