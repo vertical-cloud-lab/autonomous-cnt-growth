@@ -38,15 +38,22 @@ JUNCTION_Z = 1.6                 # assumed: ungrounded junction about one diamet
 # ---- molded plug, current design --------------------------------------------------------------------
 BODY_W = 16.662                  # HGJMQIN drawing: 0.656 in. over body
 RIB_W = 17.018                   # HGJMQIN drawing: 0.670 in. over ribs
+RIB_T = 8.280                    # HGJMQIN drawing: 0.326 in. over ribs (the ribs wrap onto the broad faces' edges)
 BODY_T = 7.924                   # HGJMQIN drawing: 0.312 in. over body (SMPW drawing 7.9)
 BODY_L = 19.6                    # fitted (b022, 0.062 in. probe): 19.7 at the best focal length, 19.1 to 20.1 over its range
 BOSS_D, BOSS_L = 7.5, 2.65       # fitted: 7.41 to 7.53 dia, 2.59 to 2.75 long over the focal-length profile
 EDGE_R = 0.7                     # fitted 0.44 to 0.89 (b022): radius of the four long edges
 BACK_R = 1.2                     # visible: rounded back edges (b021)
-RIB_Z = (9.2, 12.2)              # fitted: side rib band, measured back from the mating face
-RIB_N, RIB_PITCH, RIB_TH = 5, 0.6, 0.3    # visible: five ribs
 HOLE_D, HOLE_Z = 2.54, 4.826     # HGJMQIN drawing: 0.100 in. through-hole, 0.190 in. from the mating face
-LABEL_DEPTH = 0.25               # visible: recessed label panel on the back half of the marking face
+# Marking-face and side details, measured on two near-frontal photos of mated plugs (P5a, P5b) in mm back
+# from the mating face, scaled by the 11.99 mm clip-hole spacing of the mated jack: about +-0.3 mm
+PANEL_Z = (0.25, 7.1)            # frame round the marked panel, front and back edges
+GROOVE_Z, GROOVE_D = (7.95, 9.1), 0.5     # groove across both narrow faces (depth guessed)
+LABEL_Z0 = 9.45                  # front edge of the label recess and of the ribbed rear section
+RIB_Z0, RIB_N, RIB_PITCH, RIB_TH = 10.40, 5, 1.21, 0.6   # first rib's center, count (P2a), pitch, width
+RIB_WRAP = 1.2                   # ribs run this far onto the broad faces from each long edge (visible)
+MARK_Z, MARK_X, MARK_S = 5.0, 3.7, 2.2    # "+" and "-": centers in line with the clip hole, size
+LABEL_DEPTH = 0.25               # visible: recessed label panel on the back half of both broad faces
 MARK_H = 0.12                    # visible: embossed "+", "-" and maker's mark height
 
 # ---- pins (HGJMQIN and SMPW drawings, inside the ASTM E1684 limits) ------------------------------
@@ -146,22 +153,29 @@ def plug(style="molded"):
     except Exception:              # noqa: BLE001
         body = body.faces("<Z").edges().fillet(0.6)
     body = body.faces(">Z").edges().fillet(0.35)
-    # side rib band (both narrow faces), ribs rise to RIB_W over the flat of the face
+    # groove across both narrow faces between the marked front block and the ribbed rear section
+    for s in (-1, 1):
+        xa, xb = sorted((s * (BODY_W / 2 - GROOVE_D), s * (BODY_W / 2 + 0.1)))
+        body = body.cut(_box(xa, xb, -BODY_T, BODY_T, z1 - GROOVE_Z[1], z1 - GROOVE_Z[0]))
+    # rib band: each rib runs round a narrow face and RIB_WRAP onto the broad faces, standing out to
+    # RIB_W x RIB_T (S4's over-rib dimensions)
+    rr = EDGE_R + (RIB_W - BODY_W) / 2
+    mid = BODY_W / 2 - RIB_WRAP
     for i in range(RIB_N):
-        zc = z1 - RIB_Z[0] - RIB_TH / 2 - i * RIB_PITCH
-        hy = BODY_T / 2 - EDGE_R + 0.2
-        for s in (-1, 1):
-            xa, xb = sorted((s * (BODY_W / 2 - 0.3), s * RIB_W / 2))
-            body = body.union(_box(xa, xb, -hy, hy, zc - RIB_TH / 2, zc + RIB_TH / 2))
+        zc = z1 - RIB_Z0 - i * RIB_PITCH
+        rib = (cq.Workplane("XY").workplane(offset=zc - RIB_TH / 2).rect(RIB_W, RIB_T).extrude(RIB_TH)
+               .edges("|Z").fillet(rr))
+        rib = rib.cut(_box(-mid, mid, -RIB_T, RIB_T, zc - RIB_TH, zc + RIB_TH))
+        body = body.union(rib)
     # recessed label panel on the back part of both broad faces
-    za, zb = z0 + 1.4, z1 - RIB_Z[0] - 0.4
+    za, zb = z0 + 1.4, z1 - LABEL_Z0
     for s in (-1, 1):
         y_out = s * BODY_T / 2
         ya, yb = sorted((y_out, y_out - s * LABEL_DEPTH))
         body = body.cut(_box(-BODY_W / 2 + 1.3, BODY_W / 2 - 1.3, ya, yb, za, zb))
     # front panel outline: a shallow groove frames the marked panel on the marking face
     g = 0.3
-    xa, xb, zA, zB = -BODY_W / 2 + 1.0, BODY_W / 2 - 1.0, z1 - RIB_Z[0] + 0.6, z1 - 0.9
+    xa, xb, zA, zB = -BODY_W / 2 + 1.0, BODY_W / 2 - 1.0, z1 - PANEL_Z[1], z1 - PANEL_Z[0]
     frame = _box(xa, xb, BODY_T / 2 - 0.12, BODY_T / 2 + 0.1, zA, zB).cut(
         _box(xa + g, xb - g, BODY_T / 2 - 0.2, BODY_T / 2 + 0.2, zA + g, zB - g))
     body = body.cut(frame)
@@ -170,8 +184,9 @@ def plug(style="molded"):
     body = body.cut(hole)
     # molded marks on the marking face (+y): "+" by the positive pin, "-" by the negative, maker's mark
     yt = BODY_T / 2
-    body = body.union(_mark_plus(-4.9, z1 - 4.2).translate((0, yt - 0.02, 0)))
-    body = body.union(_box(4.1, 5.9, yt - 0.02, yt + MARK_H, z1 - 5.6 - 0.175, z1 - 5.6 + 0.175))
+    body = body.union(_mark_plus(-MARK_X, z1 - MARK_Z, MARK_S).translate((0, yt - 0.02, 0)))
+    body = body.union(_box(MARK_X - MARK_S / 2, MARK_X + MARK_S / 2, yt - 0.02, yt + MARK_H,
+                           z1 - MARK_Z - 0.175, z1 - MARK_Z + 0.175))
     txt = _text("OMEGA", 0.0, z1 - 2.1, 1.7)
     if txt is not None:
         try:

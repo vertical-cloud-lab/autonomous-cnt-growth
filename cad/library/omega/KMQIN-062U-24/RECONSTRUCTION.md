@@ -14,10 +14,12 @@ transition, 8 mm pins), all assumed. What is there now:
   the caller's polyline with real fillets (4.72 mm, three sheath diameters) and puts the plug where the
   609.6 mm sheath actually ends, which is 2.05 mm past the polyline's end on the mechanical model's route.
 - **Molded plug, current design** (the one on the 0.062 in. probes Omega ships now): rectangular glass-filled
-  nylon body with a cylindrical boss where the sheath enters, rounded back edges, a side rib band, a recessed
-  label panel on both broad faces, a framed front panel with "+", "-", the clip hole and the maker's mark.
-  Cross-section, rib height, pin set and clip hole are Omega's published numbers (HGJMQIN and SMPW sheets);
-  length, boss, edge radius and rib band are fitted to product photos.
+  nylon body with a cylindrical boss where the sheath enters, rounded back edges, a framed front panel
+  ("OMEGA", then "+", the clip hole and "-" in one line), a groove across the narrow faces, five ribs that
+  wrap the narrow faces and the broad faces' edges, and a recessed label panel on both broad faces.
+  Cross-section, over-rib size, pin set and clip hole are Omega's published numbers (HGJMQIN and SMPW
+  sheets); length, boss and edge radius are fitted to product photos; the panel, groove, rib and mark
+  positions are measured on two near-frontal photos of a mated plug (P5a, P5b).
 - **Pins:** 2.286 (+) and 3.175 (-) wide, 0.793 thick, 12.7 long, 7.924 apart (published, inside ASTM
   E1684's limits), full-radius tips with a chisel, offset 0.32 mm toward the marking face (read from both
   drawings, low confidence); the negative pin carries the detent notches that the SMPW drawing, V1 and P2b show.
@@ -50,13 +52,16 @@ fit configs keep only local file names. The list with what each gives is in `par
 | P2a | [RS KMQXL-062U-6](https://us.rs-online.com/product/omega-engineering/kmqxl-062u-6/74750056/) product photo | **main fit** (0.062 in. probe, current plug) |
 | P2b | [RS KMQIN-062U-6](https://us.rs-online.com/product/omega-engineering/kmqin-062u-6/74749515/) product photo (a 1/8 in. J probe) | shape check |
 | P3 | [electrical.com KMQSS-062U-12](https://www.electrical.com/Products/Automation-OMEGA-ENGINEERING/KMQSS-062U-12) | older plug, frontal ratio |
+| P5a, P5b | eBay listing photos of new probes in Omega's box: [KMQXL-062U-6](https://i.ebayimg.com/images/g/q3QAAOSwJsFnXI6e/s-l1600.jpg) ([listing](https://www.ebay.com/itm/156580459170)), [KMQXL-062U-24](https://i.ebayimg.com/images/g/90YAAOSwy5ZXCu98/s-l1600.jpg) ([listing](https://www.ebay.com/itm/232326727125)) | positions along the marking face: frame, groove, ribs, marks |
 | P4 | [Artisan EMQSS-062U-6/C](https://www.artisantg.com/TestMeasurement/47769-1/OMEGA-EMQSS-062U-6-C-Subminature-Quick-Disconnect-Molded-Thermocouple-Probe) | checked by eye |
 | V1 | [YouTube 3YsysXa7tQ4](https://www.youtube.com/watch?v=3YsysXa7tQ4), 0:04.5 to 0:24.8 | SMPW plug on a turntable: method check |
 | V2, V3 | [tnxK5Jr2Xwo](https://www.youtube.com/watch?v=tnxK5Jr2Xwo) 0:15 to 0:17; [ZKzeLKD9-Bk](https://www.youtube.com/watch?v=ZKzeLKD9-Bk) 0:36 to 0:51 | context only |
 
 Searched without a usable result: McMaster-Carr (product pages restricted to the lab Pi's browser),
-DigiKey (Cloudflare check), eBay (ended listings), YouTube (no video of the molded plug itself). Omega
-publishes no CAD and no drawing of the straight molded plug.
+DigiKey (Cloudflare check), eBay pages (blocked for the runner and the lab Pi; P5a and P5b came from eBay's
+image server through a Bing image search), RS search (rate-limited the lab Pi's network on a second visit,
+so not retried), Omega's own product photo (an old catalog image, 1200 px upscaled), YouTube (no video of the
+molded plug itself). Omega publishes no CAD and no drawing of the straight molded plug.
 
 ## Method
 
@@ -93,8 +98,8 @@ publishes no CAD and no drawing of the straight molded plug.
 
    | View | f (px) | Scale (px/mm) | IoU | Mean edge error (px), model to photo / photo to model | Pin-tip apex error (px), + / - |
    |---|---|---|---|---|---|
-   | P2a | 3200 | 7.93 | 0.966 | 0.50 / 0.48 | 1.72 / 6.15 |
-   | P2b | 3700 | 8.02 | 0.953 | 0.84 / 0.80 | 1.70 / 6.30 |
+   | P2a | 3200 | 7.92 | 0.967 | 0.48 / 0.46 | 1.78 / 6.31 |
+   | P2b | 3700 | 8.02 | 0.952 | 0.87 / 0.84 | 2.57 / 6.77 |
 
    The SMPW option, fitted frame by frame into V1 at the phone-prior f = 1387 px (`recon/v1_validate.py`;
    frame 86 left out, a subtitle covers the plug):
@@ -114,9 +119,28 @@ publishes no CAD and no drawing of the straight molded plug.
    Mean IoU 0.958 and mean edge error 1.34 px (0.11 mm), although V1 shows a newer SMPW-E-M (brass inserts,
    ribs across the cap) than the drawing.
 
-   The negative pin's tip lies 0.49 to 0.63 mm further out along its axis in both photos than the
+   The negative pin's tip lies 0.55 to 0.65 mm further out along its axis in both photos than the
    published 12.7 mm puts it; that could be a real difference or a small pose error, and the published
    length is kept. Side-by-side overlays of the photos stay out of the repo.
+5. **Details along the plug from two box photos** (`recon/box_photos.py`, results in
+   `recon/fits/box_photos.json`). P5a and P5b show a new plug mated to an SMPW-K-F through the window of
+   Omega's box, near frontal, at 15.1 and 13.8 px/mm. The window crops the plug's back and edges, so they
+   give no length, but along the marking face they are a ruler: the drawings put the two clip holes 11.99
+   mm apart (7.16 + 4.826), which sets the scale, and the plug's hole (4.826 from its face) sets the
+   origin. As a check, the measured mating line then falls at -0.04 mm (P5a) and -0.22 mm (P5b). Read off
+   brightness profiles along the plug:
+
+   | Feature (mm behind the mating face) | P5a | P5b | Model |
+   |---|---|---|---|
+   | Marked-panel frame, back edge | 7.04 to 7.24 | 6.82 to 7.11 | 7.1 |
+   | Groove across the narrow faces | 7.84 to 8.96 | 8.06 to 9.29 | 7.95 to 9.1 |
+   | Label recess, front edge | 9.29 | 9.29 to 9.58 | 9.45 |
+   | Rib crests | 10.55, 11.74, 12.87, 14.06 | 10.24, 11.47, 12.71, 14.01, 15.25 | 10.40, 11.61, 12.82, 14.03, 15.24 |
+
+   The ribs wrap from the narrow faces onto the broad faces' edges, which accounts for the drawing's 8.280
+   mm "over ribs" thickness; P2a shows five of them right behind the groove (about 55 % of the rear narrow
+   face). The "+" and "-" sit in line with the clip hole, about 3.7 mm either side of the center line.
+   These are 2014 and 2015 plugs; P2a (2024) shows the same layout.
 
 ## Fit table
 
@@ -124,13 +148,17 @@ publishes no CAD and no drawing of the straight molded plug.
 |---|---|---|---|---|
 | Sheath diameter x length | 1.575 x 609.6 | published | S1 | high |
 | Plug width over body / over ribs | 16.662 / 17.018 | published | S4 | high |
-| Plug thickness | 7.924 | published | S4 | high |
+| Plug thickness over body / over ribs | 7.924 / 8.280 | published | S4 (ribs on the broad faces: P5a, P5b) | high |
 | Body length | 19.6 | +-0.5 | P2a fit | medium |
 | Boss diameter x length | 7.5 x 2.65 | +-0.2, +-0.1 | P2a fit | medium |
 | Plug, boss back to mating face | 22.25 | +-0.5 | P2a fit | medium |
 | Plug with pins | 34.95 | +-0.5 | P2a fit + S4 | medium |
 | Long-edge radius | 0.7 | +-0.3 | P2a fit | low |
-| Side rib band (behind the face) | 9.2 to 12.2 | +-0.5 | P2b fit, by eye | low |
+| Marked-panel frame (behind the face) | 0.25 to 7.1 | +-0.3 | P5a, P5b | medium |
+| Groove across the narrow faces | 7.95 to 9.1, 0.5 deep | +-0.2; depth guessed | P5a, P5b | medium |
+| Label recess, front edge | 9.45 | +-0.2 | P5a, P5b | medium |
+| Ribs: 5 x 0.6 wide, 1.21 pitch | centers 10.40 to 15.24 | +-0.2 | P5a, P5b; count P2a; height S4 | medium |
+| "+" and "-" marks | 5.0 behind the face, 3.7 off center | +-0.3 | P5a, P5b | medium |
 | Pins (+ / -) | 2.286 / 3.175 x 0.793 x 12.7 at 7.924 | published | S4 (S3, S6) | high |
 | Pin offset toward the marking face | 0.32 | +-0.1 | S3, S4 | low |
 | Clip hole | 2.54 at 4.826 from the face | published | S4 | high |
@@ -139,16 +167,17 @@ publishes no CAD and no drawing of the straight molded plug.
 | SMPW-K-F jack envelope | 25.4 x 16.8 x 7.9 | published | S3 | high |
 
 Targets from the guide: mating features and published numbers are exact; the silhouette is within 0.06
-mm on average (0.49 px at 7.93 px/mm); the plug length (+-2.2%) misses the 1% envelope target because no
+mm on average (0.47 px at 7.92 px/mm) and the details along the marking face within 0.16 mm (ribs) to 0.3
+mm (frame, groove) of P5a and P5b; the plug length (+-2.2%) misses the 1% envelope target because no
 drawing of the straight plug exists and no photo has a known focal length. One caliper reading of the
 delivered probe closes it.
 
 ## Still guessed
 
 - the body length to +-0.5 mm, and whether the boss is really 7.5 x 2.65 (the angled version's is 6.35 x 1.397)
-- ribs on the broad faces (the drawing's 8.280 "over ribs"); modeled on the narrow faces only
 - the pin offset, the chisel tip, and whether the negative pin is longer than 12.7 mm
-- relief depths, mark heights, edge radius and rib positions (visible only)
+- relief depths, mark heights, edge radius, groove depth, rib width and the label recess's back edge
+  (visible only)
 - the junction's depth inside the tip (1.6 mm assumed) and the tip's exact shape
 - the jack's sockets and contacts
 
@@ -174,7 +203,7 @@ delivered probe closes it.
   needs a line for the in-tee SMPW-K-F and probably one for the SMCL clip; the clamp only if the jack's leads
   need strain relief in the tee.
 - **Interfaces and requirements:** an interface entry for the plug-to-jack joint (mating face and clip-hole
-  datums, 17.02 x 8.04 x 34.95 mm plug, 47.65 mm mated); a temperature limit for the plug and jack at the
+  datums, 17.02 x 8.28 x 34.95 mm plug over ribs, 47.65 mm mated); a temperature limit for the plug and jack at the
   tee (the product page gives the connector 0 to 180 C; the catalog page rates the body to 220 C; use 180 C) for
   the thermal model; glass-filled nylon outgassing in the
   tee for the risk register.
@@ -183,7 +212,8 @@ delivered probe closes it.
 
 Renders of our CAD only: [`render.png`](render.png) (library render), [`plug_closeup.png`](plug_closeup.png),
 [`mated.png`](mated.png), [`plug_smpw.png`](plug_smpw.png), [`turntable.gif`](turntable.gif), [`in_tee.png`](in_tee.png)
-(`recon/render_in_tee.py`). Clip (unlisted, rendered from `4268a3b`, before the detent notches and the SMPW option):
+(`recon/render_in_tee.py`), all from the final model. Clip (unlisted, rendered from `4268a3b`, before the
+detent notches, the SMPW option and the measured panel and rib layout):
 [5W9tGuU-A78](https://www.youtube.com/watch?v=5W9tGuU-A78), for the playlist "Autonomous CNT growth
 instrument: design progression" (Sterling adds it; the upload token cannot edit playlists).
 
@@ -196,6 +226,7 @@ xvfb-run -a -s "-screen 0 1920x1080x24" python cad/library/omega/KMQIN-062U-24/r
 
 The fits need the photos (download them from the URLs above into a local folder and point the configs in
 `recon/fits/` at them), PyTorch and OpenCV: `recon/run_par4.sh recon/fits/b022_p3200.cfg.json`, then
-`recon/cq_validate.py build.py <out> '[{"cfg": ..., "res": ..., "ds": 1.575}]'`. The scripts are as run, with the runner's /tmp paths for frames and masks. The V1 method check uses
+`recon/cq_validate.py build.py <out> '[{"cfg": ..., "res": ..., "ds": 1.575}]'`. The box-photo
+measurement fetches its two photos into a folder outside the repo: `python recon/box_photos.py /tmp/box`. The scripts are as run, with the runner's /tmp paths for frames and masks. The V1 method check uses
 `recon/smpw_masks.py`, `recon/sam_plug_masks.py` (SAM 2.1 through transformers), `recon/smpw_sfm.py`
 (pycolmap) and `recon/mvfit.py`.
