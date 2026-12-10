@@ -1,45 +1,67 @@
-"""Kurt J. Lesker F0450XQF63: NIPPLE,FULL,SS,ADPT,4-1/2"UHV FXD,QF63K,2.5"OD TUBE,4.31"OAL.
+"""Kurt J. Lesker F0450XQF63: ADAPTER, 4-1/2" CF (DN63CF) TO ISO63-K, 2.5" TUBE, full nipple.
 
-Reconstruction from Lesker's public part page (spec table); every dimension's source and
-confidence is in part.yaml. Lesker's own STEP is behind a login, so it is not used here: a person can save
-it in cad/vendor-cache/kurt-j-lesker/<part number>/, list it in part.yaml `vendor_cad.files` (file and
-sha256), and build() will return it instead.
-Frame: mm; see DATUMS (origin, outward normal, xref) for the mating faces.
+Reconstruction 11 (2026-12-10) from Lesker's own tessellated model (inline 3D viewer, check-only, not committed)
+and ISO/TS 3669-2:2007; CF profile in ../_cf.py, every number's source and uncertainty in part.yaml.
+CF face to ISO face 109.601 mm (4.315 in.); the spec table's 4.31 in. is this rounded. A 2.500 x 0.065 in. tube
+runs from the CF flange's 0.305 in. socket into a 0.220 in. socket on the back of the ISO63-K flange. The ISO-K
+flange is Lesker's: OD 3.740 in., 0.470 in. thick, centering-ring counterbore 2.7561 x 0.110 in., and the
+groove the claw clamps hook into is on its back face (r 40.0 to 45.0, 2.03 deep), not on its rim.
+Frame: mm, axis z, the CF face at z = 0 facing +z (holes straddle +x), the ISO-K face at z = -A facing -z.
 """
+from __future__ import annotations
+
+import importlib.util
 import sys
 from pathlib import Path
 
 import cadquery as cq
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "standards"))
-import vacuum_flanges as V  # noqa: E402
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
 import libcad  # noqa: E402
 
-VENDOR, PN = "kurt-j-lesker", "F0450XQF63"
+_s = importlib.util.spec_from_file_location("lesker_cf", HERE.parent / "_cf.py")
+CF = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(CF)
 
-A = 109.474          # overall length 4.31 in. (Lesker spec table)
-TUBE_OD, WALL = 63.5, 1.651   # 2.5 in. tube (spec table); wall agent-proposed
-DATUMS = dict(cf_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0], note="DN63CF fixed flange"),
-              iso_face=dict(origin=[0, 0, -A], normal=[0, 0, -1], xref=[1, 0, 0], note="ISO63-K clamp flange"))
+VENDOR, PN = "kurt-j-lesker", "F0450XQF63"
+S = CF.SIZES["DN63CF"]
+A = CF._in(4.315)                       # 109.601 CF face to ISO face, measured
+TUBE_OD, WALL = CF._in(2.500), CF._in(0.065)
+ISO_OD, ISO_T, ISO_CB, ISO_CB_DEPTH = CF._in(3.740), CF._in(0.470), CF._in(2.7561), CF._in(0.110)
+ISO_BORE, ISO_SOCKET = CF._in(2.440), (CF._in(2.5101), CF._in(0.220))
+CLAW_GROOVE = (CF._in(1.575), CF._in(1.771), CF._in(0.080))   # back-face groove: inner r, outer r, depth
+DATUMS = dict(cf_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0],
+                           note="DN63CF fixed flange, 8 clearance holes straddle xref; back face at z = -17.272"),
+              iso_face=dict(origin=[0, 0, -A], normal=[0, 0, -1], xref=[1, 0, 0],
+                            note="ISO63-K face; centering-ring counterbore 70.004 x 2.794"),
+              iso_back=dict(origin=[0, 0, -A + ISO_T], normal=[0, 0, 1], xref=[1, 0, 0],
+                            note="ISO63-K back face: claw clamps hook into the groove r 40.0 to 45.0, 2.03 deep"))
 
 
 def reconstruction() -> cq.Workplane:
-    t = V.CF["DN63CF"]["t"]
-    bore = TUBE_OD - 2 * WALL
-    cf = V.cf_flange("DN63CF", bore=bore)
-    kt = V.ISO["ISO63"]["k_t"]
-    iso = V.flip(V.iso_k_flange("ISO63", TUBE_OD, bore), -A)
-    return cf.union(V.tube(TUBE_OD, bore, -t + 0.01, -A + kt - 0.01)).union(iso)
+    cf = CF.fixed("DN63CF")
+    z_top = -S["t"] + S["socket_l"]                          # tube end in the CF socket
+    z0 = -A
+    ri, ro, gd = CLAW_GROOVE
+    rr = 0.38                                                 # groove corner rounds, drawn as chamfers
+    sr, sl = ISO_SOCKET[0] / 2, ISO_SOCKET[1]
+    iso = CF._rev([(ISO_BORE / 2, z0 + ISO_CB_DEPTH), (ISO_CB / 2, z0 + ISO_CB_DEPTH), (ISO_CB / 2, z0),
+                   (ISO_OD / 2, z0), (ISO_OD / 2, z0 + ISO_T), (ro + rr, z0 + ISO_T), (ro, z0 + ISO_T - rr),
+                   (ro, z0 + ISO_T - gd + rr), (ro - rr, z0 + ISO_T - gd), (ri + rr, z0 + ISO_T - gd),
+                   (ri, z0 + ISO_T - gd + rr), (ri, z0 + ISO_T - rr), (ri - rr, z0 + ISO_T), (sr, z0 + ISO_T),
+                   (sr, z0 + ISO_T - sl), (ISO_BORE / 2, z0 + ISO_T - sl)])
+    tb = CF.tube(TUBE_OD, TUBE_OD - 2 * WALL, z_top, z0 + ISO_T - sl)
+    return cf.union(tb).union(iso)
 
 
 def build(source: str = "auto", **kw):
     """(Workplane, source used). Lesker's STEP from cad/vendor-cache/ when part.yaml lists it and the hash
-    matches, otherwise the reconstruction from Lesker's drawing. Options (kw) always use the reconstruction."""
+    matches, otherwise the reconstruction. Options (kw) always use the reconstruction."""
     if kw:
         return reconstruction(**kw), "drawing"
-    return libcad.choose(Path(__file__).parent, reconstruction, source)
+    return libcad.choose(HERE, reconstruction, source)
 
 
 if __name__ == "__main__":
-    print(PN, round(build()[0].val().Volume() / 1000, 2), "cm3")
+    print(PN, round(sum(s.Volume() for s in build()[0].solids().vals()) / 1000, 2), "cm3")
