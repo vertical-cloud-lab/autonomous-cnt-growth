@@ -271,7 +271,10 @@ most: its inlet end tilts, reading 0.47 low at the front and 0.46 high at the ba
   the housing's bottom edge (27.16; its edge in three photos, bias-corrected, 27.09 to 27.15).
 - **Measured, medium confidence**: the DB-9's position (± 0.7, five units) and heights (± 0.3), the
   flow-body end screws' heights (± 0.25, three photos, centered on the port axis), the FLOW label (± 0.5, three photos); the end seams' y (± 0.5: drawn, and S4 reads the outlet one 0.46 nearer mid-depth).
-- **Guessed**: which side of the DB-9 the D's wide face is on, its flange thickness (0.8), the display
+- **Guessed**: which side of the DB-9 the D's wide face is on (no source settles it: the five real units in S6
+  and S8 are seen from only 3 to 5° above the top, at 1.7 to 2.2 px per mm, so the two pin rows project within
+  half a pixel of each other; S5's connector is pasted in; none of the three videos shows a DB-9 from above;
+  and the manual's pinout figure is a bare connector face), its flange thickness (0.8), the display
   recess (0.4), the logo key's height (0.1), the keys' 0.25 (drawn 0.22 to 0.29), the 0.25 edge breaks, seam
   and groove depths, the NPT thread depth (10, above the ASME minimum), and everything inside (flow path,
   sensor, electronics). The valve can's height varies between builds: S1, S5 and S7 show a short can
