@@ -1,67 +1,87 @@
 {
-  "generated_utc": "2026-12-09T08:38:43Z",
-  "git_commit": "2348c4224e20d977b036b0bfeeeea3247b412548",
+  "generated_utc": "2026-12-10T03:08:48Z",
+  "git_commit": "501e5d5dfb3c410df0878d4cf8cc7223ee1cb533",
   "git_dirty": false,
   "sources": [
     "design/mechanical/cad/model.py",
-    "design/mechanical/cad/render.py"
+    "design/mechanical/cad/render.py",
+    "design/mechanical/cad/library.py",
+    "design/mechanical/cad/check_library.py",
+    "cad/library"
   ],
-  "command": "xvfb-run -a -s \"-screen 0 1920x1080x24\" /tmp/cadvenv/bin/python design/mechanical/cad/model.py --out design/mechanical/cad/out --render",
+  "command": "xvfb-run -a -s \"-screen 0 1920x1080x24\" /tmp/cadvenv/bin/python design/mechanical/cad/model.py --out design/mechanical/cad/out --render && /tmp/cadvenv/bin/python design/mechanical/cad/check_library.py --out design/mechanical/cad/out",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
     "pyvista": "0.49.3",
-    "pillow": "13.0.0",
+    "vtk": "9.6.2",
+    "numpy": "2.5.5",
     "imageio": "2.38.2",
-    "imageio-ffmpeg": "0.8.2"
+    "imageio-ffmpeg": "0.8.2",
+    "pyyaml": "6.0.4"
   },
   "files": [
     {
       "path": "animation.gif",
-      "bytes": 1755387,
-      "sha256": "5519a37134a582a020cb7469f993f942c94e470e9aff9482de3fafa61c501652"
+      "bytes": 2320417,
+      "sha256": "e2655e5791b303de2bb5e92102c4e293a4c76ca47fe703770f8cd811da842a97"
     },
     {
       "path": "animation.mp4",
-      "bytes": 202852,
-      "sha256": "607b42f3dfcff01265db265310fcb96f21fdd2be45e5ff64605744c14f9e2caf"
+      "bytes": 307173,
+      "sha256": "7a6a7aef65649bb8bf298309c0b0215362e2de62cf39d8e2708ca00cd45e2d41"
     },
     {
       "path": "atline_station.png",
-      "bytes": 119611,
-      "sha256": "f09b1c039e02254d6ab2f82a92811ecb661ed98f45d5cf668274c4491d7dd1b3"
+      "bytes": 286279,
+      "sha256": "9b8a18b25c4b707c47bc74a25807d20880bbbdd9a34aeab83697bb26939b5e50"
     },
     {
       "path": "insitu_cold_end.png",
-      "bytes": 107581,
-      "sha256": "911a45c07710bae809bb4f397c9e7d721aa6f311bc9c8d088fba28bb6a0c9007"
+      "bytes": 182687,
+      "sha256": "d4dd913ac9d855cd2532b1de059cfb1d91ae01befe9677d81054a58104b22f1e"
     },
     {
       "path": "insitu_hot_end.png",
-      "bytes": 306641,
-      "sha256": "492f79efad4627ebc4bd8cd851ccf6d7a7db2e205e96b7e2305d5a51232db6af"
+      "bytes": 324000,
+      "sha256": "9ddba9145feb36e292134e89a5b0461c172add0123380908de895775302b251a"
     },
     {
-      "path": "mechanical_module_revA.step",
-      "bytes": 878323,
-      "sha256": "5d7bfcb3cfc0f8d82d5ef10432ee7dd2036cf1872b233b1dc5a914e5f048dd7d"
+      "path": "insitu_tee_cell.png",
+      "bytes": 243729,
+      "sha256": "14817ffcb426b0079feec154f4447244a129d16a9c15e7efd9bb95e3c95a19e3"
+    },
+    {
+      "path": "library_fidelity.md",
+      "bytes": 4237,
+      "sha256": "7c4b8ede335680197a9104de07a87c03a262dd933b0d09fe30530314145150a4"
+    },
+    {
+      "path": "mechanical_module_revB.step.gz",
+      "bytes": 1699524,
+      "sha256": "279fadb1646f00bd6669f9ce6d24e2ef4ae579f8b0039f119d541ba5b8dda552"
     },
     {
       "path": "overview.png",
-      "bytes": 140275,
-      "sha256": "7829bf114a0eead504f593bcdabb5861ff6be7ac6a4b0a8ed4cd4c374e48d283"
+      "bytes": 195293,
+      "sha256": "144b82f76714e47e017f94810d61cc564ab5f379c807e28ed80ec36c4ece1883"
     },
     {
       "path": "parts.txt",
-      "bytes": 577,
-      "sha256": "f5acb1a66cd07862107f146aa402928e73ac8ff9fe15c361b04f9956e4506c90"
+      "bytes": 1767,
+      "sha256": "064fa7a15beafd1a3c9df2c9291a0107a15152a292b459941b7462cb77e3e70e"
     },
     {
       "path": "report.md",
-      "bytes": 6410,
-      "sha256": "efc8ccef7e5b903dc5cd53119dc8cccb5b7329f49a3157db17c267a52c493ab9"
+      "bytes": 17795,
+      "sha256": "bf2324f8b6bc4a8b31b68104d76b6c7bbe7d3078b8e382e0a852f994a636d6f5"
+    },
+    {
+      "path": "turntable.mp4",
+      "bytes": 1674388,
+      "sha256": "f449606454689235a35a0d621943558692350c13872a29420a0d0bf712ec87b6"
     }
   ]
 }
