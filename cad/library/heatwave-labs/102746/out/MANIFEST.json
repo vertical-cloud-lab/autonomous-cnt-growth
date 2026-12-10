@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-10T01:58:51Z",
-  "git_commit": "5d4b912b85fb42a52d7e788c2a0f0ce9722428fe",
+  "generated_utc": "2026-12-10T02:40:23Z",
+  "git_commit": "c1a4a452c8f3e97902a940cc0d3dc9b2bd8e947c",
   "git_dirty": false,
   "sources": [
     "cad/library/heatwave-labs/102746/build.py",
@@ -22,8 +22,13 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 1975,
-      "sha256": "9e9bbdbbbbe39ef6dd6937fc25a4d47b4da87e2e7674d6918df7f96344127c25"
+      "bytes": 2285,
+      "sha256": "8425c00724f8128cb146072aad49531e1d9744c1a8c03b997b2bce7f77052746"
+    },
+    {
+      "path": "connector_joint.png",
+      "bytes": 394224,
+      "sha256": "fce4c9b473eb53b55780081719d98de30f50c96f73db071e55615d581cf862e2"
     },
     {
       "path": "heatwave_102746-01.step",
@@ -37,18 +42,18 @@
     },
     {
       "path": "stage.png",
-      "bytes": 168804,
-      "sha256": "43a8bc9e8103bbc243ed1c3f435633ab7bf2afda5a343bb8c01392344c46664e"
+      "bytes": 170765,
+      "sha256": "a8d7f7471757754286f57dc80eab92ea0c500d0fb30e9eb059ca2855ce42a2a2"
     },
     {
       "path": "turntable.gif",
-      "bytes": 1723710,
-      "sha256": "d3c4dd6f9676d9d5e439fa817614a0f1c79f1f208da55861b7061392714df2ab"
+      "bytes": 1709943,
+      "sha256": "a54dc5b55e8b59344fc6d1e5388ae59d1e6542e59fb53dc1d6251f243fd871fe"
     },
     {
       "path": "views.png",
-      "bytes": 114924,
-      "sha256": "3eaf8c2a88f39e76a46d0942f76bc6fdcb495c17ac5b567239fe22dbc29356a2"
+      "bytes": 114669,
+      "sha256": "7fdf9773eb6d94f1df3584371663125b9a5e12d11296e29311bbe8f1fde19bc3"
     }
   ]
 }
