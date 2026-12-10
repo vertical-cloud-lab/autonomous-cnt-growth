@@ -126,8 +126,16 @@ spread, and one view cannot do better there.
   the floor's depth (1.31 mm), a sharp rim edge on the fitted Ø18.20 mm circle would cut the runs off 1.31 mm
   inside it. The middle eight runs end 0.97 mm (0.88–1.06) inside it instead (`recon/results/p1_face.json`,
   `floor.runs`). So the near rim's occluding edge sits about 0.34 mm farther out than the fitted circle.
-  Either explanation is outside D1's .005 in. limit: a chamfer or round on the field's top edge, or a field
-  wall wider at the top. Not modeled.
+  Measured directly by sector (`recon/p1_field_edge.py`), the near rim's edge at the rim top is at r 9.36 mm
+  (half-peak band 9.24–9.52), 0.26 mm (0.14–0.42) outside the fitted 9.10, which agrees. Two explanations fit,
+  and the photo cannot separate them because it shows no far-side rim edge. The far wall faces the camera and
+  darkens smoothly from the rim to the floor corner, so that sector's strongest edge (r 8.04 at the rim's
+  height) is shading partway down the wall. The outermost runs dominate the ±X sectors (8.36 and 8.72 mm).
+  - A chamfer or round of about 0.3 mm on the field's top edge, beyond D1's .005 in. limit.
+  - The field about 0.25 mm off center toward the camera. A free-center fit puts it 0.23 mm toward −Y (rms
+    1.35 → 1.22 px), and the recess would then be about 0.2 mm shallower than the far wall's 1.31 mm.
+
+  Neither is modeled.
 - **The runs' 1.4° tilt** against the lead line on the photo. It cannot be separated from the camera's turn
   about the axis with one view, so it is not modeled.
 - **Hypothesis (low confidence): the photographed unit may carry the 14-run element under a narrower rim.**
@@ -145,6 +153,7 @@ python $D/recon/fetch_sources.py            # D1, P1 and the rest into /tmp (nev
 python $D/recon/p1_calib.py && python $D/recon/p1_refine.py
 python $D/recon/p1_mc.py --n 40 --seed 1 --procs 4
 python $D/recon/p1_rectify.py && python $D/recon/p1_segment.py
+python $D/recon/p1_field_edge.py             # the near-rim residual by sector
 python $D/build.py                          # 48 checks, exit 1 on a failure
 xvfb-run -a -s "-screen 0 1920x1080x24" python $D/recon/p1_validate.py
 xvfb-run -a -s "-screen 0 1920x1080x24" python $D/recon/d1_validate.py
