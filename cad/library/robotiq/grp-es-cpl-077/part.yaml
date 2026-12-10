@@ -11,7 +11,7 @@ which_coupling: >-
   "All UR12, UR15, UR20 and UR30 robots are equipped with female connectors by default", so the UR12e takes
   GRP-ES-CPL-077; GRP-ES-CPL-062 is the male-connector version
   (https://blog.robotiq.com/knowledge/how-to-identify-the-type-of-connector-at-the-flange-of-universal-robots-e-series-robot-5-1736280763712)
-used_in: [design/robotics R3 (Hand-E kit)]
+used_in: [design/robotics R2 (Hand-E kit)]
 frame: >-
   The UR tool flange frame (tool0): origin at the center of the ISO 9409 face, +Z out of the flange, -Y toward
   the wrist's tool connector and the flange's Ø6 pin hole at (0, -25). Robot-side rim at z = -3.0 (the Ø63 x 3.0

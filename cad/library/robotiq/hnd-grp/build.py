@@ -70,8 +70,9 @@ def body() -> cq.Workplane:
         s = s.cut(L.box(-40, 40, y0, y1, G["flats_from"], 101))
     for x, z in G["acc_m4"]:
         for sgn in (1, -1):
+            # the XZ workplane's normal is -Y: the extrusion spans y in [-depth, 0] before the shift
             s = s.cut(cq.Workplane("XZ").center(x, z).circle(1.7).extrude(G["acc_depth"])
-                      .translate((0, sgn * G["flats"] / 2 + (G["acc_depth"] if sgn > 0 else 0), 0)))
+                      .translate((0, sgn * G["flats"] / 2 + (0 if sgn > 0 else G["acc_depth"]), 0)))
     return s
 
 

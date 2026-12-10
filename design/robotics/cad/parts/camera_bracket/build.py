@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Camera bracket (BOM R7), a drawn part: holds the RealSense D405 on the Hand-E's +Y flat, looking along +Z
+"""Camera bracket (BOM R5), a drawn part: holds the RealSense D405 on the Hand-E's +Y flat, looking along +Z
 (toward the fingertips), clear of the fingers.
 
-Part frame = the Hand-E frame (robotiq/hnd-grp). Machined from 1/8 in. 6061-T6 (an L: a 30 mm leg on the
-flat, a 46 mm shelf under the camera).
+Part frame = the Hand-E frame (robotiq/hnd-grp). Bent from 1/8 in. 5052-H32 sheet (an offcut of BOM R7a;
+5052 bends without cracking, 6061-T6 does not): an L with a 34 mm wide leg on the flat and a 46 mm wide shelf
+under the camera.
 
 Joints:
   - to the Hand-E: 2 x M4x0.7 x 8 socket head cap screws into the flat's accessory holes (x = +/-9, z = 76,

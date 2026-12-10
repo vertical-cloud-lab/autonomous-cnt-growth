@@ -3,8 +3,8 @@ vendor: Robotiq (in kit HND-ES-UR-KIT)
 manufacturer: Robotiq
 description: Hand-E adaptive gripper unit, 50 mm stroke, parallel fingers on two racks (fingertips not included)
 link: https://robotiq.com/products/hand-e-adaptive-robot-gripper
-kit: "HND-ES-UR-KIT (Hand-E UR manual 2026-07-12 p.129); BOM row R3"
-used_in: [design/robotics R3]
+kit: "HND-ES-UR-KIT (Hand-E UR manual 2026-07-12 p.129); BOM row R2"
+used_in: [design/robotics R2]
 frame: >-
   Origin at the center of the Ø71 h8 pilot's bottom face (seats in robotiq/grp-es-cpl-077 at z = 11.0 from the
   UR flange), +Z toward the fingers, +X along the stroke toward the coupling's Ø4 dowel; rack hole lines at

@@ -7,8 +7,10 @@ long axes along x. In the robot frame the pod sits at POD_XY on the deck top (z 
 
 Joints: 4 x M6 x 20 socket head cap screws (part number in bom.csv) in counterbores at (+/-100, +/-75), on the
 deck's 50 mm grid of M6 threads (ER-FLEX "fixing plate with M6 threads"; grid pitch assumed, see
-enabled-robotics/102450 part.yaml); a 1/4 in. polycarbonate lid on two hinges at the back edge (-x), held shut
-by its own weight while driving (the arm opens it with the fingers' outer face).
+enabled-robotics/102450 part.yaml); a 1/4 in. polycarbonate lid on two hinges (R9c) along the -y long edge, held shut
+by its own weight while driving; the arm swings it up to vertical with the fingers' outer face before a pick.
+A lid hinged at the back edge (-x) would stand 55 mm behind the back column's pockets, where the camera (77 mm
+off the tool axis) meets it; on the long edge it stands 67 mm from the nearer row, away from the camera.
 """
 from __future__ import annotations
 
@@ -32,7 +34,9 @@ def _hotel():
 
 POD = dict(nx=3, ny=2, lx=3 * 75.0 + 34.0, ly=200.0, bolts=[(100.0, 75.0), (100.0, -75.0), (-100.0, 75.0), (-100.0, -75.0)],
            lid_t=6.35)
-POD_XY = (-142.0, 0.0)      # center of the ER-FLEX load space (x = -tower_l / 2), on a deck hole column
+POD_XY = (-250.0, 0.0)      # toward the back of the ER-FLEX load space (x -400 to 116), on the deck's 50 mm grid:
+                            # at x = -142 the column nearest the tower was too close under the arm for the wrist to
+                            # fold down without the forearm meeting the tower (design/robotics/out/checks.md, pockets)
 DATUMS = {"deck_face": ((0, 0, 0), (0, 0, -1))}
 
 
@@ -49,6 +53,10 @@ def build(which: str = "plate"):
     if which == "lid":   # closed, 2 mm above the carriers (3 mm carriers 1.5 proud of the plate)
         return (cq.Workplane("XY").box(POD["lx"], POD["ly"], POD["lid_t"], centered=(True, True, False))
                 .translate((0, 0, h.H["t"] + 1.5 + 2.0 + 12.0)))
+    if which == "lid_open":   # swung up 90 deg about the hinge line on the -y long edge, standing beside the plate
+        z0 = h.H["t"] + 1.5 + 2.0 + 12.0
+        return (cq.Workplane("XY").box(POD["lx"], POD["lid_t"], POD["ly"], centered=(True, False, False))
+                .translate((0, -POD["ly"] / 2 - POD["lid_t"], z0)))
     raise ValueError(which)
 
 

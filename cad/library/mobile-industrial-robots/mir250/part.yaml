@@ -34,7 +34,7 @@ dimensions:
 
 datums:
   floor_center: {point: [0, 0, 0], axis: [0, 0, 1], note: robot frame origin, +x forward}
-  top_surface: {point: [0, 0, 300], axis: [0, 0, 1], note: "top-module interface; hole pattern from MiR's drawing (open item)"}
+  top_surface: {point: [0, 0, 300], axis: [0, 0, 1], note: "top-module interface: 4 x M8 at (+/-235, +/-145), 470 x 290 mm, 18 Nm (MiR250 User Guide 2.1 fig. 15.1, https://supportportal.mobile-industrial-robots.com/support-files/manuals/HTML/en/mir250_user_guide_2.1/Content/_Resources/pdf/MiR250%20User%20Guide%202.1_en.pdf); mates enabled-robotics/102450 mir_interface"}
 
 fidelity:
   - feature: footprint

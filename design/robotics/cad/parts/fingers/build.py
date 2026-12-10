@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Custom Hand-E fingers (BOM R4), a drawn part: a 6061 finger that bolts to one Hand-E rack with the rack's
+"""Custom Hand-E fingers (BOM R3), a drawn part: a 6061 finger that bolts to one Hand-E rack with the rack's
 own pattern, and a PEEK V-insert that seats in the carrier's 90° side notch.
 
 Part frame = the Hand-E frame (robotiq/hnd-grp): origin at the pilot face, +Z toward the fingertips, +X along

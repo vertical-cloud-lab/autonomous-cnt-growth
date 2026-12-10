@@ -19,7 +19,9 @@ cad_source:
     note: named by RealSense support (community post "RealSense D405 / D401 official CAD files now available"); not fetched
   - id: intel-product-page
     url: https://intelrealsense.com/depth-camera-d405/
-    note: "one 1/4-20 UNC thread mounting point and two M3 thread mounting points" (search snippet of the product page, 2026-12-10)
+    note: >-
+      "one 1/4-20 UNC thread mounting point and two M3 thread mounting points" (search snippet of the product
+      page, 2026-12-10)
 
 dimensions:
   body: {value: "42 x 42 x 23", unit: mm, source: "intel-ros-mesh (42.09 x 42.0 x 23.0); URDF d405_cam_width, _height, _depth", confidence: high}
