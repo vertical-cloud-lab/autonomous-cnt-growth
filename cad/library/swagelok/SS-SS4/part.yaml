@@ -14,8 +14,8 @@ price_usd:
 used_in:
 - design/growth/bom.csv G89
 units: mm
-frame: Flow axis X (inlet -X, outlet +X), stem and handle +Z; the panel's back face at z = N (23.37); drawing(panel_t=...)
-  places the panel nut.
+frame: 'Flow axis X (inlet -X, outlet +X), stem and handle +Z; the panel''s back face at z = N (23.37); drawing(panel_t=...)
+  places the panel nut on the panel''s front face (default 1/8 in., 3.175 mm: the gas panel''s bracket).'
 vendor_cad:
   terms: 'No vendor STEP: Swagelok serves its 2D/3D CAD through TraceParts (swagelok.navigator.traceparts.com, named
     on every product page), which needs an account to download, and runs never sign in. The catalog drawings and
@@ -341,8 +341,8 @@ datums:
   panel_hole_d: 11.43
   panel_max_est: 3.2
   panel_nut:
-  - 23.368
-  - 27.968
+  - 26.543
+  - 31.143
   handle:
     axis:
     - 0.0

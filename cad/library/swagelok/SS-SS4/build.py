@@ -41,6 +41,7 @@ Z_BOSS, NECK_D, Z_NECK = 9.0, 12.7, 17.3
 HEX_AF = 9 / 16 * S.IN
 NUT_T = 4.6
 PANEL_MAX = 3.2                  # thread left for a panel under the 4.6 mm nut (estimate; no catalog value)
+PANEL_T = 3.175                  # default panel: 1/8 in. sheet (the gas panel's metering-valve bracket, groups/gas.py BRACKET_T)
 Z_THREAD_TOP = N + PANEL_MAX + NUT_T + 0.6
 Z_HANDLE = A - 26.0              # handle bottom: knurl 17 + cap 9
 KNURL_L = 17.0
@@ -65,13 +66,13 @@ def _body():
     return S.fuse([blk, boss, neck, hexb, thread, ring, stem, knurl, cap])
 
 
-def drawing(panel_t: float = 0.0, advance: float = 0.0) -> cq.Workplane:
+def drawing(panel_t: float = PANEL_T, advance: float = 0.0) -> cq.Workplane:
     nut = S.locknut(HEX_AF, N + panel_t, NUT_T, 0.7)
     c = S.assemble(_body(), [S.tube_port(STOP, ax, face=FACE, advance=advance) for ax in AXES.values()])
     return cq.Workplane().add(cq.Compound.makeCompound(list(c.Solids()) + [nut]))
 
 
-def datums(panel_t: float = 0.0) -> dict:
+def datums(panel_t: float = PANEL_T) -> dict:
     return {"ports": {k: S.port_datum(STOP, ax, face=FACE) for k, ax in AXES.items()},
             "panel_back_face": {"point": (0.0, 0.0, N), "normal": (0.0, 0.0, 1.0)}, "panel_hole_d": G,
             "panel_max_est": PANEL_MAX, "panel_nut": [N + panel_t, N + panel_t + NUT_T],

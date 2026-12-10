@@ -227,7 +227,8 @@ PARTS = {
     },
     "swagelok/SS-SS4": {
         "bom": ("growth", "G89"), "drawing": "MS-01-142",
-        "frame": "Flow axis X (inlet -X, outlet +X), stem and handle +Z; the panel's back face at z = N (23.37); drawing(panel_t=...) places the panel nut.",
+        "frame": "Flow axis X (inlet -X, outlet +X), stem and handle +Z; the panel's back face at z = N (23.37); drawing(panel_t=...) places the panel nut "
+                 "on the panel's front face (default 1/8 in., 3.175 mm: the gas panel's bracket).",
         "meas": [("end to end B", 2.04 * IN, lambda s, d: bb(s).xlen, "bbox along the flow axis"),
                  ("centerline to handle top A", 2.34 * IN, lambda s, d: bb(s).zmax, "bbox top"),
                  ("handle diameter E", 0.38 * IN, lambda s, d: section_max(s, "z", d["handle"]["bottom"] + 5.0, d["handle"]["bottom"] + 7.0),
