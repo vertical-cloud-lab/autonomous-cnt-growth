@@ -11,6 +11,8 @@ The tower is drawn at the +x end; which end of the MiR250 it sits on is not dime
 """
 from __future__ import annotations
 
+import math
+
 E = dict(
     length=800.0, width=580.0,      # ER-FLEX spec sheet: "Foot print 80 x 58 cm"
     mir_top=300.0,                  # MiR250 height
@@ -60,6 +62,16 @@ def build(detail: bool = True):
         estop = (cq.Workplane("XY").workplane(offset=E["tower_top"]).center(L / 2 - 30.0, W / 2 - 50.0)
                  .circle(E["estop_d"] / 2).extrude(28.0))
         s = s.union(estop)
+        # UR base pattern on the tower top (UR10e/UR12e manual section 6.1, as universal-robots/ur12e-1300 base):
+        # 4 x M8 tapped (Ø6.8 x 16) on Ø170 at 45 deg, Ø8 pin hole and 8 x 13 slot 120 apart, 10 off the center
+        # line, 8.5 deep; the pin/slot side follows the UR part's (low-confidence) orientation
+        ax, ay = E["arm_mount"][0], E["arm_mount"][1]
+        pts = [(ax + 85.0 * math.cos(math.radians(45 + 90 * k)), ay + 85.0 * math.sin(math.radians(45 + 90 * k)))
+               for k in range(4)]
+        top = cq.Workplane("XY").workplane(offset=E["tower_top"])
+        s = s.cut(top.pushPoints(pts).circle(3.4).extrude(-16.0))
+        s = s.cut(top.center(ax + 60.0, ay - 10.0).circle(4.0).extrude(-8.5))
+        s = s.cut(top.center(ax - 60.0, ay - 10.0).slot2D(13.0, 8.0, 0).extrude(-8.5))
         # M8 screw heads into the MiR250 (UG 2.1 fig. 15.1), seated in counterbores in the deck
         s = s.cut(cq.Workplane("XY").workplane(offset=E["deck_top"]).pushPoints(list(E["mir_holes"]))
                   .circle(7.0).extrude(-12.0))

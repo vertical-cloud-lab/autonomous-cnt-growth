@@ -6,9 +6,13 @@ Part frame = the Hand-E frame (robotiq/hnd-grp): origin at the pilot face, +Z to
 the stroke. build(side, stroke) draws the finger for the +X (side=+1) or -X (side=-1) rack with its hole-group
 center at |x| = stroke; the -X finger is the +X one turned 180° about Z (one drawing, two parts).
 
-Joint to the rack (Hand-E manual Fig. 5-4): 3 x M3x0.5 x 8 socket head cap screws (supplied in
-HND-TIP-START-KIT) through counterbored holes on 9 mm pitch, 2 x Ø2 x 6 dowel pins (same kit) at +/-4.5. The foot
-is 6.0 thick with Ø5.7 x 3.1 counterbores, so an 8 mm screw engages 5 mm of the 6 mm thread.
+Joint to the rack (Hand-E manual Fig. 5-4): the rack has 3 x M3 holes on 9 mm pitch and 2 x Ø2 dowel holes at
++/-4.5. The finger uses the two outer M3 holes (M3x0.5 x 8 socket head cap screws, R3c) and both dowels (R3d):
+the blade's web stands over the middle hole, and a screw head there (Ø5.5) would meet the blade 0.5 mm before
+seating. Both outer screws have a straight vertical hex-key path (the blade ends 4.2 mm short of the nearer
+head, 1.4 mm short of its edge). The foot is 6.0 thick with Ø5.7 x 3.1 counterbores, so an 8 mm screw engages
+5 mm of the rack's 6 mm thread. Open: Robotiq's own fingertips use all three screws; check the two-screw joint
+against the Hand-E's 185 N grip force in POC-703, or move the blade off the middle hole.
 V-insert: PEEK, 90° V with a 0.3 mm flat, 3.2 proud of its 2.0 mm boss; each finger holds one, fixed by an
 M3 flat-head screw from the back of the blade (McMaster 92125A128 class, part number in bom.csv).
 Grip: blade faces 17.5 from the carrier center, V apex 12.3 (the notch apex is at 12.0); hole-group center
@@ -19,7 +23,7 @@ from __future__ import annotations
 F = dict(
     rack_top=100.7, rack_line=14.25,        # robotiq/hnd-grp
     foot_l=26.0, foot_w=13.9, foot_t=6.0,   # over the rack's 13.9 mm bar
-    m3=(-9.0, 0.0, 9.0), pins=(-4.5, 4.5),
+    m3=(-9.0, 9.0), pins=(-4.5, 4.5),        # the rack's outer M3 holes; the middle one (0.0) sits under the web
     cb_d=5.7, cb_depth=3.1, clear_d=3.4, pin_d=2.0,
     blade_t=6.35, blade_w=24.0, length=45.0,   # mount face to fingertip; 1/4 in. 6061-T6 plate
     face_offset=1.51,                        # blade inner face = hole-group center - 1.51 (like Robotiq's fingers)

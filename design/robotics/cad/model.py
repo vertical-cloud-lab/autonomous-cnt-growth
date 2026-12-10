@@ -1251,7 +1251,8 @@ def render(out: Path, frames, robot: Robot, sts, extra, parts_tm, commit: str, a
     out.mkdir(parents=True, exist_ok=True)
     stills = {}
     # 1. overview still with the robot docked at the growth load lock
-    k = next(i for i, f in enumerate(frames) if f.station == "growth" and f.phase == "arm" and f.opening > 35)
+    k = next(i for i, f in enumerate(frames)
+             if f.station == "growth" and f.phase == "arm" and f.opening > P["grip_gap"] + 1.0)  # fingers open
     views = {
         "cell_overview": ((9800, -4300, 7700), (3500, 2400, 400)),
         "cell_top": ((3500, 2500, 11000), (3500, 2500, 0)),
