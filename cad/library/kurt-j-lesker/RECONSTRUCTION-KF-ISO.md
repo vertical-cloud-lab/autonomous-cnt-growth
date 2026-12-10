@@ -172,6 +172,12 @@ Readings:
   scores' `QF25-100-C:nut90` turns our nut to Lesker's pose instead).
 - Edge-on views still score lowest on QF25 because their silhouettes are thin, so a few pixels of edge error is a
   large share of the area.
+- The QF25 clamp's opening (groove lip, 31.8 mm by rule, ±0.5 mm in radius) was tested against the photos: the clamp
+  rebuilt at seven lip radii and its see-through hole compared with the photographed hole through the same cameras
+  ([`lip_scan.json`](kf_recon/video/lip_scan.json), `scan_lip.py`). The front-on views read lip radius 16.34 to
+  16.54 mm. The same test on QF16, whose lip Lesker's detailed CAD pins at 11.20 mm, reads 0.35 to more than 0.6 mm
+  smaller, the other way. The two clips' masks came from different SAM 2.1 settings, and a few pixels of mask bias
+  around the hole is that size, so the test is not conclusive and the QF25 model is unchanged.
 
 **Silhouette fallback (earlier, kept for comparison).** Before LightGlue, SIFT structure from motion broke into
 fragments on the polished aluminum, so the first cameras came from a uniform-step turntable (11.19° per photo) fitted to
@@ -239,7 +245,7 @@ ears, hinge, swing bolt, washer and wing nut.
 Still guessed (each flagged in its part's `part.yaml`):
 
 - QF25-100-C's groove, hinge link, pins, swing bolt and nut (QF16 rules on Lesker's QF25 lines; the video agrees on
-  the layout).
+  the layout, and its hole test cannot settle the lip below about 0.5 mm).
 - The web groove on the KF16 and KF40 rings (from the KF25 and KF50 files), and the installed O-ring shapes (a
   stadium of the same cross-section area).
 - QF63-SAVR's inner web OD and outer-ring ID (inside Lesker's merged shell).

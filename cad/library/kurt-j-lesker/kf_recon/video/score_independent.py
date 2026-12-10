@@ -167,7 +167,8 @@ for fr in cams["frames"]:
         cv2.imwrite(a.overlay, im)
     rows.append({"view": fr["view"], "timestamp_s": fr["timestamp_s"], "iou": round(iou(sil, mask), 4),
                  "contour_mean_px": round(float(dd.mean()), 2), "contour_p95_px": round(float(np.percentile(dd, 95)), 2),
-                 "contour_mean_mm": round(float(dd.mean() * mmpp), 3), "mm_per_px": round(mmpp, 5)})
+                 "contour_mean_mm": round(float(dd.mean() * mmpp), 3), "mm_per_px": round(mmpp, 5),
+                 "R": np.round(R, 7).tolist(), "t_mm": np.round(t, 4).tolist()})   # world (mesh frame, mm) to camera
 ious = np.array([r["iou"] for r in rows])
 out = {"pn": a.pn, "mesh": os.path.basename(a.mesh), "sfm": {"registered": len(rows), "points": int(len(P)),
        "mean_reproj_px": round(float(rec.compute_mean_reprojection_error()), 3), "f_px": round(f, 1), "cx": 960.0,
