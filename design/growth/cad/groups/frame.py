@@ -31,12 +31,12 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "cad" / "library"))
 import libcad  # noqa: E402  shared parts library (cad/library/README.md)
 
-RAIL = libcad.load_module("mcmaster/5537T902")
-BRACKET = libcad.load_module("mcmaster/5537T536")
-TNUT = libcad.load_module("mcmaster/5537T67")
-FOOT = libcad.load_module("mcmaster/5537T983")
-SCREW = libcad.load_module("mcmaster/92095A226")     # builds 92095A240 and 92095A242 too (same family)
-SCREW8 = libcad.load_module("mcmaster/92095A286")    # M8 button heads: 92095A286 (x 25) and 92095A290 (x 30)
+RAIL = libcad.load_module("mcmaster-carr/5537T902")
+BRACKET = libcad.load_module("mcmaster-carr/5537T536")
+TNUT = libcad.load_module("mcmaster-carr/5537T67")
+FOOT = libcad.load_module("mcmaster-carr/5537T983")
+SCREW = libcad.load_module("mcmaster-carr/92095A226")     # builds 92095A240 and 92095A242 too (same family)
+SCREW8 = libcad.load_module("mcmaster-carr/92095A286")    # M8 button heads: 92095A286 (x 25) and 92095A290 (x 30)
 
 
 @dataclass
@@ -44,8 +44,8 @@ class FrameParams:
     """Frame and drawn-part dimensions (mm), each with its source."""
     s: float = 30.0                    # rail size (5537T902 drawing)
     cut_step: float = 2.5              # McMaster cuts 5537T902 in 0.25 cm steps (product page, 2026-12-10)
-    x_mid: float = -330.0              # middle legs: between the controls enclosure (to x = -360) and the
-                                       #   pump, so both slide in from the front (agent-proposed)
+    x_mid: float = -330.0              # middle legs: the left bay takes the controls enclosure (hung on the back
+                                       #   legs), the right bay the pump and the shelf supplies (agent-proposed)
     x_cross: tuple = (-195.0, -165.0, 150.0)  # top-ring cross rails: a touching pair under the deck seam and one
                                        #   right of the stage hole, all clear of the cell-stand screws (agent-proposed)
     x_cross_shelf: tuple = (-195.0, -165.0)   # shelf-ring cross rails: the same pair under the shelf seam
@@ -174,6 +174,7 @@ class Layout:
     tnuts: int = 0
     screws: dict = field(default_factory=dict)        # length -> count
     feet: int = 0
+    riser_posts: list = field(default_factory=list)   # (x, y) of the furnace-riser posts (tool checks in steps.json)
 
 
 # ------------------------------------------------------------------------------------------- builder
@@ -368,8 +369,30 @@ def _build(p, P: dict):
     riser, ri_scr, ri_scr_low = [], [], []
     post_len = zr0 - p.z_deck                         # faced to length in the shop from a cut_len() piece
     ins = f.riser_post_inset
-    for x in (rx0 + ins, rx1 - ins):
-        for y in (ry0 + ins, ry1 - ins):
+    under_deck_x = [p.deck_x0 + h, f.x_mid, p.deck_x1 - h, *f.x_cross]     # top-ring Y and cross rails
+    head_r = SCREW8.HEAD_D / 2 if hasattr(SCREW8, "HEAD_D") else 7.0
+
+    post_ys = (ry0 + ins, ry1 - ins)
+    keep = _controls_keepout(p)                       # the controls enclosure under the deck, if it is there
+    if keep and not any(keep[2] <= y <= keep[3] for y in post_ys):
+        keep = None
+
+    def clear_of_rails(x, toward):
+        """Step a post toward the platform center until its deck screw head clears every top-ring rail under the
+        deck by 1 mm, and the controls enclosure below by 5 mm (room for the hex key coming up from under the deck);
+        the furnace position comes from the cell group and moves."""
+        for _ in range(400):
+            ok = all(abs(x - xr) >= h + head_r + 1.0 for xr in under_deck_x)
+            if keep:
+                ok = ok and (x + head_r + 5.0 <= keep[0] or x - head_r - 5.0 >= keep[1])
+            if ok:
+                return x
+            x += toward * 0.5
+        raise ValueError("furnace riser: no post position clears the top-ring rails and the controls enclosure")
+
+    for x in (clear_of_rails(rx0 + ins, 1), clear_of_rails(rx1 - ins, -1)):
+        for y in post_ys:
+            lay.riser_posts.append((x, y))
             post = rail("z", x, y, p.z_deck, zr0)
             for z0 in (p.z_deck - 1, zr0 - f.tap_depth):
                 post = post.cut(_cyl(4.0, (x, y, z0), (0, 0, 1), f.tap_depth + 1))
@@ -443,6 +466,12 @@ def _controls_group():
         sys.modules[key] = mod
         spec.loader.exec_module(mod)
     return sys.modules[key]
+
+
+def _controls_keepout(p):
+    """(x0, x1, y0, y1) of the controls enclosure under the deck, or None."""
+    g = _controls_group()
+    return g.keepout(p) if hasattr(g, "keepout") else None
 
 
 def _controls_footprint(p):

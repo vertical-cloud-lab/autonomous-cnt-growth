@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 import libcad  # noqa: E402
 
-_FAMILY = libcad.load_module("mcmaster/92095A226")
+_FAMILY = libcad.load_module("mcmaster-carr/92095A226")
 LENGTH = 25.0
 
 

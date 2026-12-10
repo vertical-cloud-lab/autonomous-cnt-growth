@@ -13,8 +13,8 @@ vendor_cad:
     McMaster-Carr offers STEP, IGES and SOLIDWORKS files from the product page's CAD menu (a browser
     download with no direct URL) and a 3-D viewer model on the page; no redistribution grant found, so
     nothing from McMaster is committed. The viewer file (glTF binary, meshopt-compressed; decoded by
-    cad/library/mcmaster/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
-    compares against when it is in cad/vendor-cache/mcmaster/<part number>/ (fetched through the
+    cad/library/mcmaster-carr/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
+    compares against when it is in cad/vendor-cache/mcmaster-carr/<part number>/ (fetched through the
     blocked-site-search browser: open the product page, the viewer loads the file).
   files: []          # no STEP with a direct URL; build('auto') uses the reconstruction
   viewer:
@@ -36,5 +36,5 @@ key_dimensions:
   volume_mm3: {reconstruction: 867, viewer_model: 857, difference_pct: 1.2}
 datums:
   boss_top: {origin: [0, 0, 0], normal: [0, 0, 1], note: "faces the slot opening, 0.5 mm below the rail face when tight"}
-  plate_top: {origin: [0, 0, -1.5], normal: [0, 0, 1], mates: "mcmaster/5537T902 lip_underside"}
+  plate_top: {origin: [0, 0, -1.5], normal: [0, 0, 1], mates: "mcmaster-carr/5537T902 lip_underside"}
   thread: {origin: [0, 0, 0], axis: [0, 0, -1], size: "M6 x 1"}

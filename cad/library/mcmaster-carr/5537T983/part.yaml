@@ -11,8 +11,8 @@ vendor_cad:
     McMaster-Carr offers STEP, IGES and SOLIDWORKS files from the product page's CAD menu (a browser
     download with no direct URL) and a 3-D viewer model on the page; no redistribution grant found, so
     nothing from McMaster is committed. The viewer file (glTF binary, meshopt-compressed; decoded by
-    cad/library/mcmaster/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
-    compares against when it is in cad/vendor-cache/mcmaster/<part number>/ (fetched through the
+    cad/library/mcmaster-carr/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
+    compares against when it is in cad/vendor-cache/mcmaster-carr/<part number>/ (fetched through the
     blocked-site-search browser: open the product page, the viewer loads the file).
   files: []          # no STEP with a direct URL; build('auto') uses the reconstruction
   viewer:
@@ -34,5 +34,5 @@ key_dimensions:
   volume_mm3: {reconstruction: 8720, viewer_model: 8154, difference_pct: 6.9, note: "thread form and swivel ball interior not drawn"}
 datums:
   floor: {origin: [0, 0, 0], normal: [0, 0, -1]}
-  stem: {origin: [0, 0, 20.5], axis: [0, 0, 1], thread: "M8 x 1.25", length: 31.5, mates: "mcmaster/5537T902 end_low (tapped)"}
+  stem: {origin: [0, 0, 20.5], axis: [0, 0, 1], thread: "M8 x 1.25", length: 31.5, mates: "mcmaster-carr/5537T902 end_low (tapped)"}
   rail_end: {origin: [0, 0, 32.5], normal: [0, 0, 1], note: "jam nut top at the default 5.5 mm gap (rail_end_z(gap) for others); 19.5 mm of stem in the leg"}

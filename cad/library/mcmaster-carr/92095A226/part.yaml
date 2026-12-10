@@ -11,8 +11,8 @@ vendor_cad:
     McMaster-Carr offers STEP, IGES and SOLIDWORKS files from the product page's CAD menu (a browser
     download with no direct URL) and a 3-D viewer model on the page; no redistribution grant found, so
     nothing from McMaster is committed. The viewer file (glTF binary, meshopt-compressed; decoded by
-    cad/library/mcmaster/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
-    compares against when it is in cad/vendor-cache/mcmaster/<part number>/ (fetched through the
+    cad/library/mcmaster-carr/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
+    compares against when it is in cad/vendor-cache/mcmaster-carr/<part number>/ (fetched through the
     blocked-site-search browser: open the product page, the viewer loads the file).
   files: []
 reconstruction:

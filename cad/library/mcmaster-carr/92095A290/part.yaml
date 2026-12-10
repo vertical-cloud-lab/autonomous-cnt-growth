@@ -11,8 +11,8 @@ vendor_cad:
     McMaster-Carr offers STEP, IGES and SOLIDWORKS files from the product page's CAD menu (a browser
     download with no direct URL) and a 3-D viewer model on the page; no redistribution grant found, so
     nothing from McMaster is committed. The viewer file (glTF binary, meshopt-compressed; decoded by
-    cad/library/mcmaster/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
-    compares against when it is in cad/vendor-cache/mcmaster/<part number>/ (fetched through the
+    cad/library/mcmaster-carr/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
+    compares against when it is in cad/vendor-cache/mcmaster-carr/<part number>/ (fetched through the
     blocked-site-search browser: open the product page, the viewer loads the file).
   files: []
 reconstruction:
@@ -20,7 +20,7 @@ reconstruction:
   - {feature: "length under the head", value_mm: "30", source: "McMaster listing table", confidence: high}
   - {feature: "hex socket", value_mm: "5 across flats", source: "ISO 7380", confidence: high}
   - {feature: "thread", value_mm: "8 dia cylinder (major diameter; thread form not drawn)", source: "agent convention, so tapped holes drawn at major diameter touch without overlap", confidence: high}
-family: drawn by mcmaster/92095A286/build.py at 30 mm
+family: drawn by mcmaster-carr/92095A286/build.py at 30 mm
 datums:
   bearing_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
   tip: {origin: [0, 0, -30]}

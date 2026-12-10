@@ -14,8 +14,8 @@ vendor_cad:
     McMaster-Carr offers STEP, IGES and SOLIDWORKS files from the product page's CAD menu (a browser
     download with no direct URL) and a 3-D viewer model on the page; no redistribution grant found, so
     nothing from McMaster is committed. The viewer file (glTF binary, meshopt-compressed; decoded by
-    cad/library/mcmaster/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
-    compares against when it is in cad/vendor-cache/mcmaster/<part number>/ (fetched through the
+    cad/library/mcmaster-carr/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
+    compares against when it is in cad/vendor-cache/mcmaster-carr/<part number>/ (fetched through the
     blocked-site-search browser: open the product page, the viewer loads the file).
   files: []          # no STEP with a direct URL; build('auto') uses the reconstruction
   viewer:
@@ -41,6 +41,6 @@ key_dimensions:
   envelope_mm: {reconstruction: "27.0 x 30.0 x 30.0", viewer_model: "27.0 x 30.0 x 30.0"}
   body_volume_mm3: {reconstruction: 9197, viewer_model: 9838, difference_pct: -6.5, note: "window and wall blends simplified; mating faces and holes exact"}
 datums:
-  leg_a_face: {origin: [0, 0, -15], normal: [0, 0, -1], screw_axis: [0, 0, -1], mates: "mcmaster/5537T902 slot face of member A"}
-  leg_b_face: {origin: [0, -15, 0], normal: [0, -1, 0], screw_axis: [0, -1, 0], mates: "mcmaster/5537T902 slot face of member B"}
+  leg_a_face: {origin: [0, 0, -15], normal: [0, 0, -1], screw_axis: [0, 0, -1], mates: "mcmaster-carr/5537T902 slot face of member A"}
+  leg_b_face: {origin: [0, -15, 0], normal: [0, -1, 0], screw_axis: [0, -1, 0], mates: "mcmaster-carr/5537T902 slot face of member B"}
   corner: {origin: [0, -15, -15]}

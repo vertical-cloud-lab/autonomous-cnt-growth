@@ -1,11 +1,11 @@
 """Decode a McMaster-Carr 3-D viewer file (.WEBC: glTF binary with EXT_meshopt_compression) into a trimesh.
 
 McMaster's product pages load these files in their 3-D viewer. They are vendor data and are not committed:
-keep them in cad/vendor-cache/mcmaster/<part number>/ (ignored by git). Needs numpy, trimesh and
+keep them in cad/vendor-cache/mcmaster-carr/<part number>/ (ignored by git). Needs numpy, trimesh and
 meshoptimizer (pip install trimesh meshoptimizer). Units in the file are millimeters for metric parts.
 
     from webc import load_webc; mesh, gltf_json = load_webc(path)
-    python cad/library/mcmaster/webc.py FILE.WEBC          # bounds, faces, watertight, volume
+    python cad/library/mcmaster-carr/webc.py FILE.WEBC          # bounds, faces, watertight, volume
 """
 from __future__ import annotations
 

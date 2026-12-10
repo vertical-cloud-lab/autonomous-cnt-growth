@@ -78,7 +78,32 @@
   "G117",
   "G118",
   "G119",
-  "G120"
+  "G120",
+  "G60a",
+  "G61a",
+  "G61b",
+  "G61c",
+  "G70a",
+  "G70b",
+  "G70c",
+  "G70d",
+  "G70e",
+  "G70f",
+  "G70g",
+  "G70h",
+  "G70i",
+  "G71a",
+  "G72a",
+  "G80a",
+  "G80b",
+  "G80c",
+  "G80d",
+  "G80e",
+  "G80f",
+  "G80g",
+  "G80h",
+  "G80i",
+  "G81a"
  ],
  "before": {
   "tools": [
@@ -102,20 +127,6 @@
  },
  "time_estimate": null,
  "callouts": {
-  "A1": {
-   "bom_id": "G70",
-   "label": "Bench frame, 30 mm T-slot, 1470 x 600 x 750 mm",
-   "cad_parts": [
-    "frame"
-   ]
-  },
-  "A2": {
-   "bom_id": "G72",
-   "label": "Shelf plate, 6061, 1/4 in.",
-   "cad_parts": [
-    "shelf"
-   ]
-  },
   "B1": {
    "bom_id": "G40",
    "label": "Dry scroll pump, Agilent IDP-3 (IDP3B01)",
@@ -125,57 +136,44 @@
   },
   "B2": {
    "bom_id": "G80",
-   "label": "Controls enclosure with DIN rail",
+   "label": "Enclosure 16 x 12 x 8 in., wall mount (Saginaw SCE-16H1208LP)",
    "cad_parts": [
     "controls_box"
    ]
   },
   "B3": {
    "bom_id": "G81",
-   "label": "DAQ, LabJack T7"
+   "label": "DAQ, LabJack T7",
+   "cad_parts": [
+    "daq"
+   ]
   },
   "B4": {
    "bom_id": "G82",
-   "label": "24 V DC DIN-rail supply, Mean Well HDR-150-24"
+   "label": "24 V DC DIN-rail supply, Mean Well HDR-150-24",
+   "cad_parts": [
+    "psu_24v"
+   ]
   },
   "B5": {
    "bom_id": "G83",
-   "label": "Over-temperature limit controller, Omron E5CC"
+   "label": "Over-temperature limit controller, Omron E5CC-QX2ASM-800",
+   "cad_parts": [
+    "limit_controllers"
+   ]
   },
   "B6": {
    "bom_id": "G84",
-   "label": "Heater power supply (programmable DC)"
+   "label": "Heater power supply, TDK-Lambda Z20-10-U",
+   "cad_parts": [
+    "heater_supply"
+   ]
   },
   "B7": {
    "bom_id": "G85",
-   "label": "Heater safety contactor, two in series per heater"
-  },
-  "A3": {
-   "bom_id": "G71",
-   "label": "Deck plate, 6061, 1/2 in., 150 mm stage hole",
+   "label": "Safety contactor, WEG CWBS12-33-30C03",
    "cad_parts": [
-    "deck"
-   ]
-  },
-  "A4": {
-   "bom_id": "G73",
-   "label": "Gas panel plate, 6061, 1/4 in.",
-   "cad_parts": [
-    "gas_panel"
-   ]
-  },
-  "A5": {
-   "bom_id": "G60",
-   "label": "Cell stands, 6061 (pair)",
-   "cad_parts": [
-    "cell_stand"
-   ]
-  },
-  "A6": {
-   "bom_id": "G61",
-   "label": "Furnace riser, 6061",
-   "cad_parts": [
-    "furnace_riser"
+    "contactors"
    ]
   },
   "B8": {
@@ -554,6 +552,181 @@
   "B36": {
    "bom_id": "G120",
    "label": "Copper sealing rings for the hygrometer, Vaisala 221524SP (set of 3)"
+  },
+  "A2": {
+   "bom_id": "G72",
+   "label": "Shelf plate, left, 870 x 600 x 1/4 in., 6061 (from 89155K117)",
+   "cad_parts": [
+    "shelf"
+   ]
+  },
+  "A20": {
+   "bom_id": "G72a",
+   "label": "Shelf plate, right, 600 x 600 x 1/4 in., 6061 (from 89155K26)"
+  },
+  "A3": {
+   "bom_id": "G71",
+   "label": "Deck plate, left, 870 x 600 x 1/2 in., 6061 (from 89155K137)",
+   "cad_parts": [
+    "deck"
+   ]
+  },
+  "A30": {
+   "bom_id": "G71a",
+   "label": "Deck plate, right, 600 x 600 x 1/2 in., 6061, 150 mm stage hole (from 89155K46)"
+  },
+  "A4": {
+   "bom_id": "G73",
+   "label": "Gas panel plate, 710 x 523 x 1/4 in., 6061 (from 89155K116)",
+   "cad_parts": [
+    "gas_panel"
+   ]
+  },
+  "A5": {
+   "bom_id": "G60",
+   "label": "Cell stands, 2 x 4 in. 6061 blocks, cradle bored (pair, from 9008K68)",
+   "cad_parts": [
+    "cell_stand"
+   ]
+  },
+  "A6": {
+   "bom_id": "G61",
+   "label": "Furnace riser platform, 1/2 in. 6061, counterbored",
+   "cad_parts": [
+    "furnace_riser"
+   ]
+  },
+  "B70": {
+   "bom_id": "G70",
+   "label": "T-slot rail 30 mm, 717.5 mm (leg), tapped M8 one end (5537T902)",
+   "cad_parts": [
+    "frame"
+   ]
+  },
+  "B71": {
+   "bom_id": "G70a",
+   "label": "T-slot rail 30 mm, 705.0 mm (5537T902)"
+  },
+  "B72": {
+   "bom_id": "G70b",
+   "label": "T-slot rail 30 mm, 675.0 mm (5537T902)"
+  },
+  "B73": {
+   "bom_id": "G70c",
+   "label": "T-slot rail 30 mm, 540.0 mm (5537T902)"
+  },
+  "B74": {
+   "bom_id": "G70d",
+   "label": "T-slot rail 30 mm, 480.0 mm, gas-panel post (5537T902)",
+   "cad_parts": [
+    "gas_panel_posts"
+   ]
+  },
+  "B75": {
+   "bom_id": "G61a",
+   "label": "T-slot rail 30 mm, 82.3 mm riser post, tapped M8 both ends (5537T902)"
+  },
+  "B76": {
+   "bom_id": "G70g",
+   "label": "Leveling mount, M8 stem, 25 mm base (5537T983)"
+  },
+  "H70": {
+   "bom_id": "G70e",
+   "label": "Gusset bracket 30 mm with 2 M6 x 12 screws and drop-in nuts (5537T536)"
+  },
+  "H71": {
+   "bom_id": "G70f",
+   "label": "T-nut 30 mm, M6, end feed, pack of 10 (5537T67)"
+  },
+  "H73": {
+   "bom_id": "G70h",
+   "label": "M6 x 12 button head, 18-8, pack of 50 (92095A226)",
+   "cad_parts": [
+    "shelf_screws"
+   ]
+  },
+  "H74": {
+   "bom_id": "G70i",
+   "label": "M6 x 20 button head, 18-8, pack of 25 (92095A240)",
+   "cad_parts": [
+    "deck_screws"
+   ]
+  },
+  "H75": {
+   "bom_id": "G60a",
+   "label": "M6 x 25 button head, 18-8, pack of 25 (92095A242)",
+   "cad_parts": [
+    "cell_stand_screws"
+   ]
+  },
+  "H76": {
+   "bom_id": "G61b",
+   "label": "M8 x 25 button head, 18-8, pack of 10 (92095A286)",
+   "cad_parts": [
+    "furnace_riser_screws"
+   ]
+  },
+  "H77": {
+   "bom_id": "G61c",
+   "label": "M8 x 30 button head, 18-8, pack of 10 (92095A290)",
+   "cad_parts": [
+    "furnace_riser_screws_low"
+   ]
+  },
+  "B80": {
+   "bom_id": "G80a",
+   "label": "Subpanel 13 x 9 in. (Saginaw SCE-16P12)",
+   "cad_parts": [
+    "controls_subpanel"
+   ]
+  },
+  "B81": {
+   "bom_id": "G80b",
+   "label": "DIN rail 35 x 7.5 mm, cut to 3 x 200 mm (DN-R35S1-2)",
+   "cad_parts": [
+    "controls_din"
+   ]
+  },
+  "B82": {
+   "bom_id": "G80c",
+   "label": "Breaker, 2-pole 20 A C curve (Eaton FAZ-C20-2-NA-L)",
+   "cad_parts": [
+    "breakers"
+   ]
+  },
+  "B83": {
+   "bom_id": "G80d",
+   "label": "Breaker, 2-pole 6 A C curve (Eaton FAZ-C6-2-NA-L)"
+  },
+  "B84": {
+   "bom_id": "G80e",
+   "label": "Feed-through terminal, DN-T12-A, pack of 100 (16 used)",
+   "cad_parts": [
+    "terminal_blocks"
+   ]
+  },
+  "B85": {
+   "bom_id": "G80f",
+   "label": "Ground terminal, DN-G10-10, pack of 10 (2 used)"
+  },
+  "B86": {
+   "bom_id": "G80g",
+   "label": "End bracket, DN-EB35MN, pack of 20 (6 used)"
+  },
+  "B87": {
+   "bom_id": "G80h",
+   "label": "End cover, DN-EC1210MN, pack of 25 (1 used)"
+  },
+  "H80": {
+   "bom_id": "G81a",
+   "label": "M4 x 10 button head, 18-8 (92095A190)",
+   "cad_parts": [
+    "daq_screws"
+   ]
+  },
+  "H81": {
+   "bom_id": "G80i",
+   "label": "Oversized washer M6, 18 mm OD, 18-8, pack of 50 (91116A150)"
   }
  },
  "allowed_contact": [
@@ -569,23 +742,49 @@
  "steps": [
   {
    "n": 1,
-   "title": "Build the frame",
-   "action": "Assemble the T-slot frame on a flat floor and level it.",
+   "title": "Build the lower frame",
+   "action": "Thread a leveling mount into the tapped end of each leg and set 5.5 mm of stem showing under the jam nut. Stand the six legs up and join them with the shelf ring: 2 x 705 and 2 x 675 mm X rails, 3 Y rails and 2 cross rails (540 mm), one gusset bracket under each rail end (18). Before each rail is closed in, slide its end-feed T-nuts into the top slot (22 for the shelf screws, as the model's hole pattern). Open all T-nut packs now and keep the rest for steps 3, 4 and 5.",
    "parts": [
     {
-     "callout": "A1",
-     "qty": 1
+     "callout": "B70",
+     "qty": 6
+    },
+    {
+     "callout": "B76",
+     "qty": 6
+    },
+    {
+     "callout": "B71",
+     "qty": 2
+    },
+    {
+     "callout": "B72",
+     "qty": 2
+    },
+    {
+     "callout": "B73",
+     "qty": 5
+    },
+    {
+     "callout": "H70",
+     "qty": 18
+    },
+    {
+     "callout": "H71",
+     "qty": 7
     }
    ],
    "render": "img/step01.png",
    "checks": [
-    "Diagonals of the top rectangle equal within 2 mm"
+    "Diagonals of the shelf ring equal within 2 mm",
+    "Leg ends 32.5 mm above the floor; level within 1 mm over the bench",
+    "Count the T-nuts in each top slot before closing the rail (they cannot be added later)"
    ]
   },
   {
    "n": 2,
    "title": "Drop in the shelf",
-   "action": "Lower the shelf plate onto the lower rails and fasten it.",
+   "action": "Lower the two shelf plates over the legs (notches at the legs, seam over the cross-rail pair) and screw them down with 22 M6 x 12 button heads into the T-nuts. Keep the rest of the M6 x 12 pack for step 5.",
    "parts": [
     {
      "callout": "A2",
@@ -595,23 +794,46 @@
       0,
       -1
      ]
-    }
-   ],
-   "render": "img/step02.png"
-  },
-  {
-   "n": 3,
-   "title": "Slide in the pump and the controls box",
-   "action": "Slide the pump and the controls enclosure onto the shelf from the front; mount the DAQ, supplies, limit controllers and contactors on the enclosure's DIN rail.",
-   "parts": [
+    },
     {
-     "callout": "B1",
+     "callout": "A20",
+     "qty": 1
+    },
+    {
+     "callout": "H73",
      "qty": 1,
      "insert": [
       0,
-      1,
-      0
+      0,
+      -1
      ]
+    }
+   ],
+   "render": "img/step02.png",
+   "checks": [
+    "Each screw pulls its nut up against the slot lip (snug, 4 mm hex key)"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Hang the controls enclosure; set the pump, heater supply and DAQ",
+   "action": "Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (434.6 mm apart) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers into the door cutouts from the front and clamp them from behind. Lower the pump, the heater supply and the DAQ onto the right shelf plate (the deck is not on yet) and screw the DAQ down with two M4 x 10.",
+   "parts": [
+    {
+     "callout": "B72",
+     "qty": 2,
+     "cad_parts": [
+      "controls_hangers"
+     ],
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H70",
+     "qty": 4
     },
     {
      "callout": "B2",
@@ -623,7 +845,39 @@
      ]
     },
     {
-     "callout": "B3",
+     "callout": "H73",
+     "qty": 0,
+     "cad_parts": [
+      "controls_hanger_screws"
+     ],
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "H81",
+     "qty": 1
+    },
+    {
+     "callout": "B80",
+     "qty": 1
+    },
+    {
+     "callout": "B81",
+     "qty": 1
+    },
+    {
+     "callout": "B7",
+     "qty": 4
+    },
+    {
+     "callout": "B82",
+     "qty": 1
+    },
+    {
+     "callout": "B83",
      "qty": 1
     },
     {
@@ -631,32 +885,212 @@
      "qty": 1
     },
     {
-     "callout": "B5",
-     "qty": 2
-    },
-    {
-     "callout": "B6",
+     "callout": "B84",
      "qty": 1
     },
     {
-     "callout": "B7",
-     "qty": 4
+     "callout": "B85",
+     "qty": 1
+    },
+    {
+     "callout": "B86",
+     "qty": 1
+    },
+    {
+     "callout": "B87",
+     "qty": 1
+    },
+    {
+     "callout": "B5",
+     "qty": 2,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "B1",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B6",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B3",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H80",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
     }
    ],
    "render": "img/step03.png",
    "checks": [
     "Pump NW16 inlet 15 mm toward -X from the deck hole's axis (the bellows takes up the offset)",
+    "Enclosure feet flat on the rail faces, washers under every head; open the door to 90 deg and check it clears the front-left leg",
+    "Each DIN row closed by an end bracket at both ends; nothing hangs past the subpanel",
     "Mains wiring stays inside the enclosure; no wiring yet (issue 24 wires it)"
+   ],
+   "tools_at": [
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -950.65,
+      262.44,
+      -818.3
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -950.65,
+      262.44,
+      -381.7
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -709.35,
+      262.44,
+      -818.3
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -709.35,
+      262.44,
+      -381.7
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "2.5 mm hex key (M4 button head)",
+     "at": [
+      8.02,
+      -231.0,
+      -888.45
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "d": 8.0,
+     "length": 100.0
+    },
+    {
+     "tool": "2.5 mm hex key (M4 button head)",
+     "at": [
+      179.98,
+      -231.0,
+      -888.45
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "d": 8.0,
+     "length": 100.0
+    }
    ]
   },
   {
    "n": 4,
-   "title": "Lay the deck",
-   "action": "Lower the deck onto the top rails, stage hole to the right of center, and fasten it.",
+   "title": "Close the top ring and lay the deck",
+   "action": "Join the leg tops with the top ring: 2 x 705 and 2 x 675 mm X rails, 3 Y rails and 3 cross rails (540 mm), 20 gusset brackets, with 33 T-nuts slid into the top slots (30 for the deck, 3 in the back face of the back rail for the gas panel). Lower the two deck plates (stage hole right of the seam) and fasten them with 30 M6 x 20 button heads.",
    "parts": [
+    {
+     "callout": "B71",
+     "qty": 2,
+     "cad_parts": [
+      "frame_top"
+     ],
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B72",
+     "qty": 2
+    },
+    {
+     "callout": "B73",
+     "qty": 6
+    },
+    {
+     "callout": "H70",
+     "qty": 20
+    },
     {
      "callout": "A3",
      "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "A30",
+     "qty": 1
+    },
+    {
+     "callout": "H74",
+     "qty": 2,
      "insert": [
       0,
       0,
@@ -666,30 +1100,59 @@
    ],
    "render": "img/step04.png",
    "checks": [
-    "Stage hole (150 mm) and exhaust hole (60 mm) line up over the pump and the open shelf area"
+    "Stage hole (150 mm) and exhaust hole (60 mm) line up over the pump and the open shelf area",
+    "Seam step between the deck plates under 0.3 mm (shim under the thinner plate if not)"
    ]
   },
   {
    "n": 5,
    "title": "Stand up the gas panel",
-   "action": "Lower the gas panel plate onto the back edge of the deck and bolt it.",
+   "action": "Slide 3 T-nuts into the back slot of each 480 mm post from its top end. Bolt each post to the deck with two gusset brackets (deck-side screws into the tapped M6 holes; the spare drop-in nuts go in the parts bin). Hang the gas panel plate on the posts and the back top rail with 9 M6 x 12 button heads.",
    "parts": [
     {
-     "callout": "A4",
-     "qty": 1,
+     "callout": "B74",
+     "qty": 2,
      "insert": [
       0,
       0,
       -1
      ]
+    },
+    {
+     "callout": "H70",
+     "qty": 4
+    },
+    {
+     "callout": "A4",
+     "qty": 1,
+     "insert": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "callout": "H73",
+     "qty": 0,
+     "cad_parts": [
+      "gas_panel_screws"
+     ],
+     "insert": [
+      0,
+      -1,
+      0
+     ]
     }
    ],
-   "render": "img/step05.png"
+   "render": "img/step05.png",
+   "checks": [
+    "Posts plumb within 1 mm over their height"
+   ]
   },
   {
    "n": 6,
    "title": "Set the stands and the riser",
-   "action": "Bolt the two cell stands either side of the stage hole and the furnace riser on the left.",
+   "action": "Set the two cell stands either side of the stage hole and screw them down from under the deck (8 M6 x 25). Screw the four riser posts to the deck from below (M8 x 30) and the platform to the posts from above (M8 x 25, heads in the counterbores).",
    "parts": [
     {
      "callout": "A5",
@@ -701,7 +1164,38 @@
      ]
     },
     {
+     "callout": "H75",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "callout": "B75",
+     "qty": 4
+    },
+    {
      "callout": "A6",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H77",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "callout": "H76",
      "qty": 1,
      "insert": [
       0,
@@ -710,7 +1204,193 @@
      ]
     }
    ],
-   "render": "img/step06.png"
+   "tools_at": [
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      91.95,
+      -35.0,
+      -276.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      91.95,
+      35.0,
+      -276.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      117.35,
+      -35.0,
+      -276.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      117.35,
+      35.0,
+      -276.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -117.35,
+      -35.0,
+      -276.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -117.35,
+      35.0,
+      -276.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -91.95,
+      -35.0,
+      -276.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -91.95,
+      35.0,
+      -276.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "5 mm hex key (M8 button head)",
+     "at": [
+      -665.48,
+      -109.5,
+      -277.1
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 14.0,
+     "length": 120.0
+    },
+    {
+     "tool": "5 mm hex key (M8 button head)",
+     "at": [
+      -665.48,
+      109.5,
+      -277.1
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 14.0,
+     "length": 120.0
+    },
+    {
+     "tool": "5 mm hex key (M8 button head)",
+     "at": [
+      -353.48,
+      -109.5,
+      -277.1
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 14.0,
+     "length": 120.0
+    },
+    {
+     "tool": "5 mm hex key (M8 button head)",
+     "at": [
+      -353.48,
+      109.5,
+      -277.1
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 14.0,
+     "length": 120.0
+    }
+   ],
+   "render": "img/step06.png",
+   "checks": [
+    "Cradle bottoms coplanar within 0.1 mm (straightedge)",
+    "Riser top 95.0 mm above the deck; measure both deck plates and shim the riser if they differ"
+   ]
   },
   {
    "n": 7,

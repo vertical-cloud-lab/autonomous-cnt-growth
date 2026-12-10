@@ -31,8 +31,9 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "cad" / "library"))
 import libcad  # noqa: E402
 
-ENCL = (-682.5, -600.0)      # enclosure center x, z: midway between the back legs; feet clear the shelf ring and the
-                             #   top ring by 58 and 63 mm (agent-proposed)
+ENCL = (-830.0, -600.0)      # enclosure center x, z (agent-proposed): x keeps the box 28 mm clear of the furnace riser's
+                             #   lower M8 screws and their hex keys (x = -642.9); feet clear the shelf ring and the top
+                             #   ring by 58 and 63 mm
 Y_RAIL_FACE = 270.0          # front face of the back legs and hanger rails (frame: legs at y = 285)
 FOOT_BACK = -107.06          # foot back face in the enclosure frame (vendor STEP)
 WASHER = (18.0, 6.4, 1.6)    # M6 large-OD washer OD, ID, thickness (ISO 7093; McMaster part to confirm)
@@ -93,6 +94,23 @@ def footprint(p):
     dx, dy = DAQ
     return [(sx - 35 - 5, sx + 35 + 5, sy - 5, sy + 350 + 5),
             (dx - 94 - 5, dx + 94 + 5, dy - 39 - 5, dy + 39 + 5)]
+
+
+def frame_items(p):
+    """What the hangers take from the frame's BOM lines (G70b rails, G70e brackets, G70f T-nuts, G70h screws) and the
+    washer line G80i; bom and steps scripts add these to the frame's own counts."""
+    f = _frame().FP
+    x0, x1 = p.deck_x0 + f.s / 2, f.x_mid
+    rail_len = (x1 - f.s / 2) - (x0 + f.s / 2)
+    return {"rail_len": rail_len, "rails": 2, "brackets": 4, "tnuts": 4, "m6x12": 4, "washers": 4}
+
+
+def keepout(p):
+    """(x0, x1, y0, y1): the enclosure's plan outline (door shut), for frame.py's furnace-riser posts."""
+    xc, _ = ENCL
+    y_back = Y_RAIL_FACE
+    y_door = _encl_origin()[1] - 130.38                # door handle and latches, enclosure frame z = 130.38 (vendor STEP)
+    return (xc - 152.4, xc + 152.4, y_door, y_back)
 
 
 def shelf_holes(p):
