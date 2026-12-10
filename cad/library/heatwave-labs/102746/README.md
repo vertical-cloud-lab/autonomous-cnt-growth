@@ -41,13 +41,33 @@ depth of the thermocouple bore (from the photo or proposed).
 
 ![Stage](out/stage.png)
 
-`stage.py` holds the -01 by its stem: a split 316 clamp whose rib sits in the clip groove, 10 mm of
-free alumina stem above it as the heat path, two Mo shields, a 316 plate on three 1/4 in. standoffs
-from an Accu-Glass 15D-4TC2P-450 (100800) flange with three added blind 4-40 holes. The leads go
-through beads into HeatWave 101470-03 connectors, then 16 AWG OFE copper runs to Accu-Glass's 100970
-in-vacuum connector. The 101689-01 thermocouple's Type K pair goes to the same connector. Checks: no
-interference among the 20 parts, 3.1 mm to the cross bore while it goes in, the robot fork's tines clear
-by more than 3 mm, the clamp's rib inside the groove, the connectors' bore and current rating.
+`stage.py` holds the -01 by its stem: a split 304 clamp whose rib sits in the clip groove, 10 mm of
+free alumina stem above it as the heat path, two Mo shields, a 304 plate on three 1/4 in. posts from
+an Accu-Glass 15D-4TC2P-450 (100800) flange with three added blind 4-40 holes. The leads go into
+HeatWave 101470-03 connectors, then 16 AWG OFE copper in 101471-01 beads runs to Accu-Glass's 100970
+in-vacuum connector. The 101689-01 thermocouple's Type K pair goes to the same connector.
+
+Everything but the heater, the flange and its connector is cut from catalog stock or bought as is, and
+`part.yaml` (`mating.stage_stock_and_hardware`) lists each item with its part number, link and price:
+- Accu-Glass vented 18-8 screws: 210003 (4-40 x 1/4 in.) and 210005 (3/8 in.), and 210426 vented set
+  screws as the post studs;
+- Accu-Glass 304 rod 111309 (posts), sheet 111307 (plate) and bar 111301 (clamp);
+- OFE copper 111321;
+- Thermo Scientific Mo foil 010044.GH (shields).
+
+Every blind tapped hole vents to the chamber: through the vented screw, or the vented stud, then a
+cross-drilled hole in the post. Trapped air and water would leak back during growth as an
+uncontrolled variable.
+
+The checks (22, all pass):
+- no interference among the 20 parts;
+- 3.1 mm to the cross bore while the stage goes in;
+- the robot fork's tines clear by more than 3 mm;
+- the clamp's rib inside the groove;
+- the connectors' bore and current rating, and the beads' bore;
+- every vent path and thread engagement;
+- a 3/32 in. hex key straight onto each of the 7 screws with at least 1.1 mm clearance. The clamp is 21 mm
+  wide so the key for its -Y screw clears the -X heater lead.
 
 ![Turntable: the heater, then the stage building up](out/turntable.gif)
 

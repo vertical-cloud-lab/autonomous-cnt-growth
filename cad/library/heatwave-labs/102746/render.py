@@ -148,8 +148,8 @@ def render_stage(out: Path):
     img = Image.fromarray(pl.screenshot(return_img=True))
     pl.close()
     caption(img, ["102746-01 on its stage in the growth cell's -Z port (cross cut away, carrier translucent)",
-                  "Split clamp on the stem's groove, Mo shields, 316 plate, 1/4 in. posts, Accu-Glass 15D-4TC2P-450 flange, "
-                  "101470-03 connectors, beaded 16 AWG copper and the Type K pair to the in-vacuum D-type connector.",
+                  "Split 304 clamp on the stem's groove, Mo shields, 304 plate on vented 1/4 in. posts, Accu-Glass 15D-4TC2P-450 "
+                  "flange, vented Accu-Glass screws, 101470-03 connectors, beaded 16 AWG OFE copper, Type K pair to the D-type connector.",
                   f"Render of a reconstruction, not a photo. stage.py at {commit()}; custom parts agent-proposed."], 26)
     img.save(out / "out" / "stage.png")
 
