@@ -46,10 +46,13 @@ def measure_face(gray, cam, rf):
                    outer_run_x_mm=[float(pos[0]), float(pos[-1])],
                    stripe_fwhm_mm=float(np.median(w)) if len(w) else np.nan)
     out["run_angle_deg"] = RX.stripe_angle(rect, xs)
-    h = RX.hole(rect, xs)
+    h = RX.hole(rect, xs, rf)
     if h:
         out["hole_x_mm"], out["hole_y_mm"] = h["center_mm"]
         out["hole_eq_diameter_mm"] = h["equivalent_diameter_mm"]
+    h3 = RX.hole(rect, xs, rf, frac=0.3)
+    if h3:
+        out["hole_eq_diameter_frac03_mm"] = h3["equivalent_diameter_mm"]
     return out
 
 
@@ -99,7 +102,9 @@ def one(spec):
                sigma=round(sig, 2), prior=prior_mode, f_px=s["camera"]["f_px"], elevation_deg=s["camera"]["elevation_deg"],
                azimuth_deg=s["camera"]["azimuth_deg"], distance_mm=s["camera"]["distance_mm"],
                outline_rms_px=s["outline_rms_px"], model_to_outline_rms_px=s["model_to_outline_rms_px"],
-               interior=s["interior_edges"], seconds=round(time.time() - t0, 1), **s["shape_mm"],
+               interior=s["interior_edges"], seconds=round(time.time() - t0, 1),
+               camera=dict(rvec=[round(float(v), 6) for v in res.x[0:3]], tvec_mm=[round(float(v), 4) for v in res.x[3:6]],
+                           principal_point_px=[round(float(cx), 2), round(float(cy), 2)]), **s["shape_mm"],
                **{k2: (round(v, 4) if isinstance(v, float) else v) for k2, v in face.items()})
     print(f"[{k}] {rec['seconds']:5.0f}s f {rec['f_px']:.0f} el {rec['elevation_deg']:.2f} az {rec['azimuth_deg']:.2f} "
           f"t {rec['t']:.3f} rs {rec['rs']:.3f} ls {rec['ls']:.2f} xl {rec['xl']:.3f} yl {rec['yl']:.2f} rf {rec['rf']:.3f} "
@@ -130,7 +135,7 @@ def main():
     samples.sort(key=lambda r: r["sample"])
     keys = ["f_px", "elevation_deg", "azimuth_deg", "distance_mm", "t", "rs", "ls", "rc", "xl", "yl", "rl", "ll_nx", "ll_px",
             "rf", "tilt_nx", "tilt_px", "n_runs", "pitch_mm", "pattern_center_mm", "stripe_fwhm_mm", "run_angle_deg",
-            "hole_x_mm", "hole_y_mm", "hole_eq_diameter_mm", "far_wall_corner_depth_mm", "outline_rms_px",
+            "hole_x_mm", "hole_y_mm", "hole_eq_diameter_mm", "hole_eq_diameter_frac03_mm", "far_wall_corner_depth_mm", "outline_rms_px",
             "model_to_outline_rms_px"]
     stats = {}
     for key in keys:

@@ -108,7 +108,8 @@ PHOTO = replace(
     run_pitch=1.509 / IN,     # P1: 1.509 mm (1.507-1.511) (medium)
     stem_d=6.23 / IN,         # P1: 6.22 mm from the fit, 6.23 mm mean sub-pixel width 13-25.7 mm below the button (medium)
     clip_groove=False,        # P1: stem outline 6.19-6.27 mm wide 13.0-25.7 mm below the button, no groove (medium)
-    tc_bore_top=None,         # P1: a hole Ø2.4-2.6 mm at the field center (0.1, 0.2 mm off axis): the bore (medium)
+    tc_bore_top=None,         # P1: a dark hole Ø2.35 mm (2.62 mm at a 0.3 threshold), 0.14, 0.36 mm off axis (p1_mc.py):
+                              # the open Ø2.79 mm bore seen 47 deg off its axis (medium)
     lead_len=31.42 / IN,      # P1: 30.72 and 32.12 mm (mean; the +x lead is bent out 2.6 mm), with D1's length as prior (low)
     lead_x=9.95 / IN,         # P1: +-9.957 (9.928-9.972) (medium)
     lead_y=-4.96 / IN,        # P1: -4.87 (-5.07 to -4.62), traded against the lead length (low)

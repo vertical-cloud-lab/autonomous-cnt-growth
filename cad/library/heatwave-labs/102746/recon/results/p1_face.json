@@ -23,11 +23,17 @@
   "stripe_fwhm_mm": 0.5,
   "hole": {
    "center_mm": [
-    -0.901,
-    -2.167
+    -0.191,
+    -1.182
    ],
-   "equivalent_diameter_mm": 1.097,
-   "threshold": 174.79884338378906
+   "equivalent_diameter_mm": 2.331,
+   "extent_mm": [
+    2.35,
+    2.0
+   ],
+   "contrast": 73.4,
+   "frac": 0.5,
+   "method": "closing 21 px wide, then blob > 0.5 of the deepest darkening"
   }
  },
  "z-0.5": {
@@ -53,11 +59,17 @@
   "stripe_fwhm_mm": 0.5,
   "hole": {
    "center_mm": [
-    -0.806,
-    -1.903
+    -0.074,
+    -0.669
    ],
-   "equivalent_diameter_mm": 1.16,
-   "threshold": 174.1303253173828
+   "equivalent_diameter_mm": 2.353,
+   "extent_mm": [
+    2.35,
+    2.05
+   ],
+   "contrast": 73.2,
+   "frac": 0.5,
+   "method": "closing 21 px wide, then blob > 0.5 of the deepest darkening"
   }
  },
  "z-1.0": {
@@ -83,11 +95,17 @@
   "stripe_fwhm_mm": 0.5,
   "hole": {
    "center_mm": [
-    -0.702,
-    -1.443
+    0.034,
+    -0.122
    ],
-   "equivalent_diameter_mm": 1.201,
-   "threshold": 174.4074249267578
+   "equivalent_diameter_mm": 2.358,
+   "extent_mm": [
+    2.35,
+    2.05
+   ],
+   "contrast": 73.1,
+   "frac": 0.5,
+   "method": "closing 21 px wide, then blob > 0.5 of the deepest darkening"
   }
  },
  "z-1.5": {
@@ -113,11 +131,17 @@
   "stripe_fwhm_mm": 0.5,
   "hole": {
    "center_mm": [
-    -0.595,
-    -0.972
+    0.143,
+    0.382
    ],
-   "equivalent_diameter_mm": 1.218,
-   "threshold": 174.62258911132812
+   "equivalent_diameter_mm": 2.363,
+   "extent_mm": [
+    2.35,
+    2.05
+   ],
+   "contrast": 73.0,
+   "frac": 0.5,
+   "method": "closing 21 px wide, then blob > 0.5 of the deepest darkening"
   }
  },
  "floor": {
@@ -143,11 +167,17 @@
   "stripe_fwhm_mm": 0.5,
   "hole": {
    "center_mm": [
-    -0.636,
-    -1.183
+    0.103,
+    0.182
    ],
-   "equivalent_diameter_mm": 1.217,
-   "threshold": 174.60169982910156
+   "equivalent_diameter_mm": 2.359,
+   "extent_mm": [
+    2.35,
+    2.05
+   ],
+   "contrast": 73.0,
+   "frac": 0.5,
+   "method": "closing 21 px wide, then blob > 0.5 of the deepest darkening"
   },
   "runs": [
    {

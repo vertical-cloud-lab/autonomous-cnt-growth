@@ -81,21 +81,34 @@ def stripes(rect, xs, band_mm=(-3.5, 3.5), exclude_mm=(-1.8, 1.8), px_mm=PX_MM):
     return pos, np.array(widths), prof, sm
 
 
-def hole(rect, xs, px_mm=PX_MM, r_search=3.5):
+def hole(rect, xs, rf=9.15, px_mm=PX_MM, r_search=4.0, frac=0.5):
+    """The center hole on the rectified floor. The runs are thin dark lines along Y, so a grayscale closing with a
+    horizontal element a little wider than a run (1.05 mm) removes them first; otherwise the darkest pixels near the
+    axis are run segments, not the hole. The hole is then the largest blob within `r_search` mm of the axis that is
+    darker than the median floor (3 mm < r < rf - 1.5 mm) by more than `frac` of the deepest darkening there.
+    Returns its center, equal-area diameter and extent in mm, or None."""
+    kw = int(round(1.05 * px_mm)) | 1
+    clo = cv2.morphologyEx(rect.astype(np.float32), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (kw, 1)))
     X, Y = np.meshgrid(xs, -xs)
-    m = (X ** 2 + Y ** 2) < r_search ** 2
-    sm = cv2.GaussianBlur(rect.astype(np.float32), (0, 0), 1.0)
-    thr = np.percentile(sm[m], 8)
-    blob = (sm < thr) & m
+    R = np.hypot(X, Y)
+    bg = float(np.median(clo[(R > 3.0) & (R < rf - 1.5)]))
+    dark = bg - clo
+    m = R < r_search
+    dmax = float(dark[m].max())
+    if dmax <= 0:
+        return None
+    blob = (dark > frac * dmax) & m
     n, lab, st, cen = cv2.connectedComponentsWithStats(blob.astype(np.uint8))
     if n < 2:
         return None
-    k = 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])
+    k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
     area = st[k, cv2.CC_STAT_AREA] / px_mm ** 2
     cx_px, cy_px = cen[k]
     return dict(center_mm=[round(float(np.interp(cx_px, np.arange(len(xs)), xs)), 3),
                            round(float(np.interp(cy_px, np.arange(len(xs)), -xs)), 3)],
-                equivalent_diameter_mm=round(float(2 * np.sqrt(area / np.pi)), 3), threshold=float(thr))
+                equivalent_diameter_mm=round(float(2 * np.sqrt(area / np.pi)), 3),
+                extent_mm=[round(float(st[k, cv2.CC_STAT_WIDTH] / px_mm), 3), round(float(st[k, cv2.CC_STAT_HEIGHT] / px_mm), 3)],
+                contrast=round(dmax, 1), frac=frac, method=f"closing {kw} px wide, then blob > {frac} of the deepest darkening")
 
 
 def far_wall_depth(gray, cam, rf, az_sign=1, d_max=3.0):
@@ -188,7 +201,7 @@ def main():
         else:
             pitch = center = np.nan
             fitres = np.array([np.nan])
-        h = hole(rect, xs)
+        h = hole(rect, xs, rf)
         key = "floor" if z0 == -depth else f"z{z0:+.1f}"
         res[key] = dict(run_angle_deg=round(stripe_angle(rect, xs), 2),n_stripes=int(len(pos)), positions_mm=[round(float(v), 3) for v in pos],
                                   pitch_mm=round(float(pitch), 4), pattern_center_x_mm=round(float(center), 3),
