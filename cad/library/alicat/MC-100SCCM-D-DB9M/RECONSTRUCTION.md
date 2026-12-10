@@ -8,6 +8,9 @@ uncertainties, intrinsics and IoU per view are in [`part.yaml`](part.yaml).
 
 - Envelope 91.1 x 26.7 x 103.3 mm (published, exact); 1/8 in. NPT female ports at A 8.9, B 13.35; 2 x 8-32
   mounting holes in the bottom face at the published C, E, F and G.
+- Flow body 316L stainless (the spec sheet's wetted materials); 1.2 lb (published, `mass_g: 544`).
+- Features the drawing does not settle (FLOW label, end-face screw heights, housing bottom) are back-projected from
+  three photos and corrected for each photo's bias, measured on edges of known position (± 0.2 to 0.5 mm).
 - Validation (shape fixed, camera refitted): IoU 0.994 to 0.996 on three product photos, keypoints 1.7 to 3.3 px rms;
   the housing's height checked by structure from motion on a video (76.6 ± 0.5 mm against the drawn 76.14).
 - Least certain: the DB-9's position along the top (71.8 ± 0.7 mm, from five units), and the valve can's height, which varies by
