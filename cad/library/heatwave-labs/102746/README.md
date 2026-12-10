@@ -49,6 +49,12 @@ in-vacuum connector. The 101689-01 thermocouple's Type K pair goes to the same c
 interference among the 20 parts, 3.1 mm to the cross bore while it goes in, the robot fork's tines clear
 by more than 3 mm, the clamp's rib inside the groove, the connectors' bore and current rating.
 
+![Turntable: the heater, then the stage building up](out/turntable.gif)
+
+The 24 s clip in full resolution is on YouTube, unlisted while preliminary:
+[`_r_K6R3EEwI`](https://www.youtube.com/watch?v=_r_K6R3EEwI) (rendered at a76eb4c; for the playlist
+"Autonomous CNT growth instrument: design progression").
+
 To use it in `design/growth/cad/model.py` (integration pass): replace the stand-in `heater` and
 `stage_flange` parts with `stage.build()` (same frame: heating surface at z = -12, flange face at
 z = -104.6), and change the check `heater body passes the cross bore` to use the stage's widest part
