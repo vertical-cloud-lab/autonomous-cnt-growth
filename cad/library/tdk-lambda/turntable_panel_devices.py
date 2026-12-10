@@ -63,6 +63,7 @@ def z_plus(m):
     rear = m.rear()
     rc = ["#8c9094", "#d9c8a0", "#f0f0f0", "#d9c8a0", "#d4d6d8", "#e8792a", "#9a9c9e", "#1e1e1e", "#c8c8c8", "#c8c8c8"]
     rc += ["#c9a46a", "#b4b8bc", "#a0a4a8"] * 2
+    rc += ["#cc2a1f", "#2e3236"]                     # busbar insulators: + red, - dark gray
     out += [(p.val(), c) for p, c in zip(rear, rc)]
     out += [(p.val(), "#2a2a2a") for p in m.feet()]
     return out, (0.0, 0.0, 1.0)

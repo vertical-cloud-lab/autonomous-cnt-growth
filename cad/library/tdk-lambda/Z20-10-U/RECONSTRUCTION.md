@@ -58,4 +58,7 @@ Sources, numbers and every check result are in [`part.yaml`](part.yaml); the scr
 - The height of the lower rear connectors: the USB housing, LAN blank and IEC frame bottom read 1 to 2.5 mm
   lower than drawn against the face outline in both rear frames (V1 1:42 and V2 0:55). The drawing is
   kept; a caliper on a unit would settle it. Nothing mates to them, so integration is not affected.
-- Not modeled: label print, the busbar covers seen in the video, internal parts.
+- The busbar insulators (red +, dark gray −) fill the drawn windows (V1 1:42 puts the red one within 0.5 to
+  0.9 mm); how far they stand proud (2.0 ± 1.0 mm) comes from one oblique frame. The busbars are bare in
+  both videos, so the M6 hardware drawn in S1 probably ships loose; the model keeps it for clearance.
+- Not modeled: label print, the recess in the insulators' faces, internal parts.

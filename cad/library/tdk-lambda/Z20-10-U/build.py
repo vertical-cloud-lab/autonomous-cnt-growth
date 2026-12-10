@@ -87,6 +87,8 @@ SLOT_ROWS = ((73.9, 77.5), (60.7, 63.9), (56.1, 59.5), (51.6, 55.0), (47.1, 50.5
 REAR_PROUD_CONN = 1.4                           # connector faces behind the rear panel (side view)
 BUSBAR = (2.6, 10.8, 66.5)                      # thickness, width, bottom v (side and bottom views)
 BUSBAR_SCREW = (12.0, 4.2, 10.0, 5.2, 6.0)      # M6 pan head dia, head h, nut AF, nut h, thread dia
+INSULATOR_PROUD = 2.0                           # busbar window insulators (+ red, - dark gray) stand 2.0 +/-1.0
+                                                # proud; outline = the drawn window (V1 1:42, V2 0:55)
 
 
 def _f(u, v):
@@ -255,6 +257,13 @@ def rear():
         nut = (cq.Workplane("XY").polygon(6, af / math.cos(math.pi / 6)).extrude(nh)
                .translate((xb, BUSBAR_SCREW_Y, zb0 - 0.8 - nh)).union(libcad.cyl(5.5, zb0 - 0.8, zb0, xb, BUSBAR_SCREW_Y)))
         parts += [bar, screw, nut]
+    # busbar insulators: colored blocks filling the windows, the busbar leaving through a slot in each. Their face
+    # matches the drawn window to 0.5 mm in the straight-on rear frame; the oblique frame shows them about 2 mm proud
+    (wa, wb_), (wc, wd), wv0, wv1 = BUSBAR_WIN
+    for (u0, u1), xb in zip(((wa, wb_), (wc, wd)), BUSBAR_X):
+        ins = _rear_rect(u0, u1, wv0, wv1, y0 - 1.0, y0 + INSULATOR_PROUD)
+        ins = ins.cut(box(xb - wb / 2 - 0.1, xb + wb / 2 + 0.1, y0 - 1.1, y0 + INSULATOR_PROUD + 0.1, zb0 - 0.1, zb0 + t + 0.1))
+        parts.append(ins)
     return parts
 
 

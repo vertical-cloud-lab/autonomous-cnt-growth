@@ -47,6 +47,14 @@ def features(m, face):
             "usb_shell": (m.USB_SHELL[:4], "orange", 1.4), "j1": (m.J1[:4], "beige", 1.4), "j3": (m.J3[:4], "beige", 1.4)}
 
 
+def color_features(m, face):
+    """Measured for the record only, never used in the pose: the red (+) busbar insulator in its window."""
+    if face != "rear":
+        return {}
+    (u0, u1), _, v0, v1 = m.BUSBAR_WIN
+    return {"busbar_insulator_plus": ((u0, u1, v0, v1), "red", m.INSULATOR_PROUD)}
+
+
 def model_point(m, face, u, v, d):
     """Face (u, v) and depth d out of the face -> model (X, Y, Z)."""
     if face == "rear":
@@ -62,6 +70,8 @@ def measure(rect, canvas, box, kind, pad=2.0):
     hsv = cv2.cvtColor(sub, cv2.COLOR_BGR2HSV)
     if kind == "dark":
         mk = cv2.cvtColor(sub, cv2.COLOR_BGR2GRAY) < 60
+    elif kind == "red":
+        mk = ((hsv[..., 0] < 10) | (hsv[..., 0] > 170)) & (hsv[..., 1] > 120) & (hsv[..., 2] > 100)
     elif kind == "orange":
         mk = (hsv[..., 0] < 25) & (hsv[..., 1] > 120) & (hsv[..., 2] > 120)
     else:  # beige connector bodies
@@ -167,6 +177,15 @@ def main():
                 q = Hm @ np.array([cu, cv0, 1.0]); ipx.append((q[0] / q[2], q[1] / q[2]))
                 obj.append(model_point(m, p["face"], (box[0] + box[1]) / 2, (box[2] + box[3]) / 2, depth)); names.append(k)
                 for bb, col in ((box, (0, 0, 255)), (got, (0, 200, 0))):
+                    p0 = np.round(cv_.px(bb[0], bb[3])).astype(int); p1 = np.round(cv_.px(bb[1], bb[2])).astype(int)
+                    cv2.rectangle(vis, tuple(p0), tuple(p1), col, 1)
+            for k, (box, kind, depth) in color_features(m, p["face"]).items():
+                got = measure(rect, cv_, box, kind)
+                if got is None:
+                    continue
+                feat[k] = {"model_box": [round(x, 2) for x in box], "photo_box": [round(x, 2) for x in got],
+                           "edge_offsets_mm": [round(g - b, 2) for g, b in zip(got, box)], "in_pose_fit": False}
+                for bb, col in ((box, (255, 0, 255)), (got, (0, 200, 0))):
                     p0 = np.round(cv_.px(bb[0], bb[3])).astype(int); p1 = np.round(cv_.px(bb[1], bb[2])).astype(int)
                     cv2.rectangle(vis, tuple(p0), tuple(p1), col, 1)
             cv2.imwrite(str(ov / f"z_photo_{name}_rect.png"), vis)
