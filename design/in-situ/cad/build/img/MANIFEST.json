@@ -1,11 +1,10 @@
 {
-  "generated_utc": "2026-12-10T07:14:35Z",
-  "git_commit": "fec02da1330f2b93f2f40b44b00d20c07b96b799",
+  "generated_utc": "2026-12-10T08:04:36Z",
+  "git_commit": "15265be4a649defbd7f164ff315be3e4c0291ca6",
   "git_dirty": false,
   "sources": [
     "design/in-situ/cad/model.py",
     "design/in-situ/cad/render.py",
-    "design/in-situ/cad/orbit.py",
     "design/in-situ/cad/build/render_steps.py",
     "design/in-situ/cad/build/steps.json",
     "cad/library/"
@@ -24,63 +23,63 @@
   "files": [
     {
       "path": "step01.png",
-      "bytes": 112082,
-      "sha256": "169c671c12ad35b9ec388dd1453a80d2ce48842092c4fa0c99455589df7d82e1"
+      "bytes": 111948,
+      "sha256": "e963d85d4ee475b4dfb062cf3e551ecfa53354e99843a5412c318375d77332b4"
     },
     {
       "path": "step02.png",
-      "bytes": 333825,
-      "sha256": "a20593f202bf1e9eb9e529296eb2ece29c1894b624f0e923240b21ef17a7594e"
+      "bytes": 333675,
+      "sha256": "bf6a16002e92457d1ef3090932c5db5312fe8a8d6554fefb9894bd883ed1e7ec"
     },
     {
       "path": "step03.png",
-      "bytes": 340577,
-      "sha256": "875c773b1354cc6fc475ef584b6efa0b91dc964400691ae328e1be859ea65650"
+      "bytes": 340433,
+      "sha256": "3e96f05334dd44995bfd5c3c5060b7b8a069ade8fcf0196a7a39b712ac43906b"
     },
     {
       "path": "step04.png",
-      "bytes": 335420,
-      "sha256": "ec6c792d3866920f1ecb87a7d2026102ec0adcc843110435b734e978d7a4fc09"
+      "bytes": 335274,
+      "sha256": "8e8a775a293d23a23d1c7158a011d2cf641cf9ad5ab00343a4c5f45b740592db"
     },
     {
       "path": "step05.png",
-      "bytes": 427188,
-      "sha256": "b0f055d9e78d897ef0bc83462c666e5e1a25fbbe81a198555d629193778ee942"
+      "bytes": 427042,
+      "sha256": "01656c78d15822882bac3b963a0d461e6b3ed168b7c8281d1a8aab2cb5efd14e"
     },
     {
       "path": "step06.png",
-      "bytes": 407847,
-      "sha256": "1e05fd6f750e6f4def89a2dbbaf0986a8f8fdb698178446b6be4f0bc212301fe"
+      "bytes": 407619,
+      "sha256": "4675aab8637fed3d5728f45cd3dffb69ff7fdf87c521b356af2a2f2c43af4976"
     },
     {
       "path": "step07.png",
-      "bytes": 47140,
-      "sha256": "124ca696f58db2e18e3af91863447da2d9fcab905663226abbc9b1e44d15a250"
+      "bytes": 47004,
+      "sha256": "861b148abea0e21cb5c9c54872410fc337222af27c25ff48e5587d64f79f6eef"
     },
     {
       "path": "step08.png",
-      "bytes": 142019,
-      "sha256": "5b6e2f60cb2cda1254d5e848e66fed6ee7758720ff62f145d74bb215622523c0"
+      "bytes": 141853,
+      "sha256": "5223612917dc08ac36c122318d69cb862c4af723cb638c82d6020d1aa97f6829"
     },
     {
       "path": "step09.png",
-      "bytes": 302842,
-      "sha256": "f6e98e2dcf276ce51c6a6e4c7899d1ecea50007bdf330220a458edd017cf8c35"
+      "bytes": 302709,
+      "sha256": "019e7564917be4e22d93f6b307282e37855e36472623cba5651aab0eded017be"
     },
     {
       "path": "step10.png",
-      "bytes": 258429,
-      "sha256": "a2f69c57de6d939d03aabeeccd36e7154b2b0161daccc0e03a33477e57ee47a8"
+      "bytes": 258286,
+      "sha256": "d96c71e3ae9d4fbac872566d2b2932accf8f42d50adadfe0ae5a51c375790be6"
     },
     {
       "path": "step11.png",
-      "bytes": 144523,
-      "sha256": "623592adc32f9d9d300a77329c8ba3df6cc763182128a0927ac6ad5aa1907c77"
+      "bytes": 144378,
+      "sha256": "05dd5ad9dc5125b79bb3a2735faafc14eeb4880f660bba1e1038a9291fe5d98d"
     },
     {
       "path": "step12.png",
-      "bytes": 358938,
-      "sha256": "ee2e6f0ed0e72ed8515e321db39da009b8fd573241c5dff58455d05fffaab8a5"
+      "bytes": 358701,
+      "sha256": "f9b9ccaa558b5906ecebd11057a3317bdcf72ef8f3cb08452f722464ac9562d4"
     }
   ]
 }
