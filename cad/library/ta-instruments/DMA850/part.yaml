@@ -34,6 +34,7 @@ sources:
     what: "Discovery DMA 850 brochure (2024, 38 pages), copy hosted by the University of Mississippi"
     url: https://sites.olemiss.edu/files/cgri/files/TA-Instruments-Discovery-DMA850-Brochure-EN.pdf
     sha256: 7dfb1bd7130d8cee23e9d14551d6c70d234a0f0561da9411b5ad7274afdebf82
+    pages: "the brochure's printed page numbers (the PDF page is one less; the specification table is printed p.36)"
     used: "25 mm travel, 0.1 mN to 18 N, eight air bearings, clamp list and 3-point spans (5, 10, 15, 20, 50 mm; rollers on 20 and 50 mm), furnace -160 to 600 C, purge gases"
   - id: S3
     what: "TA product images on the DMA 850 page (ghosted CAD render, cutaway, clamp photos)"
@@ -103,9 +104,11 @@ key_dimensions:
   clamp_plate_3pb: {value: "span + 8 (min 40) x 30 x 8 mm", source: "S5 3:31: 58 mm long, 8.3 mm thick for the 50 mm clamp", confidence: medium}
   support_height: {value: 12.5, source: "S5 3:31", confidence: medium, uncertainty: 1.5}
   spans_3pb: {value: [5, 10, 15, 20, 50], source: "S2 p.18", confidence: high}
-  sample_limits_3pb: {value: "length = span (plus overhang), width <= 15, thickness <= 7", source: S7, confidence: high}
-  sample_limits_film: {value: "length 5 to 30, width <= 8, thickness <= 2", source: S7, confidence: high}
+  sample_limits_3pb: {value: "length = span (plus overhang), width <= 15, thickness <= 7", source: "S2 p.21, S7", confidence: high}
+  sample_limits_film: {value: "length 5 to 30, width <= 8, thickness <= 2", source: "S2 p.21, S7", confidence: high}
   travel: {value: 25.0, source: "S2 p.4", confidence: high}
+  force: {value: "0.1 mN to 18 N, resolution 0.00001 N (0.01 mN)", source: "S2 p.4, p.36", confidence: high}
+  displacement_resolution: {value: "0.1 nm (optical encoder)", source: "S2 p.4, p.36", confidence: high}
 features:
   # feature: source; confidence
   body_base_band_and_side_covers: {source: "S1 image, S3 ghost render", confidence: medium}
@@ -132,8 +135,8 @@ utilities:
   power: "100-240 VAC, 47-63 Hz, 1400 W (S1 p.6)"
   air_bearing_gas: "410-450 kPa (60-65 psig), 4 L/min, dry and oil-free (S1 p.6)"
   cooling_gas: "175-830 kPa (S1 p.6)"
-  purge_gases: "air, nitrogen, argon, helium (S1 p.6, S2): no hydrogen or hydrocarbon"
-  furnace: "-160 to 600 C, 20 C/min heating (S2)"
+  purge_gases: "air, nitrogen, argon, helium (S1 p.6, S2 p.36): no hydrogen or hydrocarbon"
+  furnace: "-160 to 600 C, 20 C/min heating, 10 C/min cooling (S2 p.36)"
 datums:
   # Values must match build.py's datums(); build.py fails if they drift.
   feet_plane: {z: 0.0}
