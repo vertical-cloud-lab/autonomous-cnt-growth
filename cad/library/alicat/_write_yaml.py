@@ -70,9 +70,9 @@ def recon_features() -> list[dict]:
         f"{r3(M.NPT_FACE_D)}; {M.NPT_DEPTH}", "ASME B1.20.1; S1 drawing (bold 7.47 circle); S4/S5 (bright countersink ring)", "medium")
     add("mounting holes: 2 x 8-32 UNC x 8.89 deep in the bottom face at (W-F, C) and (W-G, E)",
         [list(map(r3, h)) for h in M.HOLES], "S1 table C 3.2, E 23.5, F 3.8, G 56.5 (drawn 3.38, 23.49, 3.84, 56.68)", "high (published)")
-    add("flow body: three 316L SS blocks (inlet end x 0..14.31, valve block ..30.84, main block ..91.1), 0.25 edge breaks",
+    add("flow body: three stainless steel blocks (inlet end x 0..14.31, valve block ..30.84, main block ..91.1), 0.25 edge breaks",
         f"{r3(M.X_B1)}; {r3(M.X_H)}", "S1 front view segment lines; S5 photo (seams); S1 p. 1 wetted materials "
-        "(302, 303, 304, 316L, 430FR stainless, no aluminum)", "high (x), medium (edge break)")
+        "(302, 303, 304, 316L, 430FR stainless, no aluminum; the body's grade is not given)", "high (x), medium (edge break)")
     add("lower flow-body tier top (inlet and valve blocks; main-block seam 0.06 higher)", f"{r3(M.Z_BLK)}; {r3(M.Z_SEAM)}",
         "S4 and S5 camera fits 17.55 +- 0.11 and 17.58 +- 0.08 (drawn 14.69): see fitted", "high (photo fits agree)")
     add("main block up to the housing (band), housing bottom", r3(M.Z_HB),

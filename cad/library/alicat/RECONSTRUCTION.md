@@ -163,8 +163,8 @@ one shared camera. Full record: [`validation/sfm/README.md`](validation/sfm/READ
 [`_mc.py`](_mc.py) draws, from the drawing unless noted (full per-feature provenance and confidence in each
 `part.yaml` under `reconstruction`):
 
-- **Flow body** (316L stainless: S1's wetted materials are 302, 303, 304, 316L and 430FR stainless with no
-  aluminum): three blocks, the inlet end block (x 0 to 14.31), the valve block (to 30.84) and
+- **Flow body** (stainless steel: S1's wetted materials are 302, 303, 304, 316L and 430FR stainless with no
+  aluminum; it does not say which grade the body is): three blocks, the inlet end block (x 0 to 14.31), the valve block (to 30.84) and
   the main block (to 91.1), each with a 0.25 mm edge break so the seams read as they do in the photos. The
   main block rises to the housing (27.16) with a seam at 17.66. The 1/8-27 NPT ports are drawn as their thread
   envelope (1:16 taper, 10.23 at the face, 10 deep) with a 90° countersink and the 7.47 mm bore beyond. The
@@ -289,7 +289,7 @@ most: its inlet end tilts, reading 0.47 low at the front and 0.46 high at the ba
 3. `design/growth/cad/groups/gas.py`: placement unchanged. Line 526 labels the MFCs "aluminum body, 316
    wetted", but S1 p. 1 lists no aluminum among the wetted materials (302, 303, 304, 316L and 430FR stainless;
    FKM, alumina ceramic, brass, glass, gold, epoxy, silicone rubber, polyamide, silicon), so the flow body is
-   stainless: "316L SS flow body" would be right. The report lists their mass as not modeled; S1 gives 1.2 lb
+   stainless: "stainless flow body" would be right (S1 does not give the grade). The report lists their mass as not modeled; S1 gives 1.2 lb
    (`mass_g: 544` in each part.yaml). Clearance note: the DB-9 now sits at x = 71.8
    (19.2 mm further along the flow than the old model's 52.6, so 19.2 mm lower in the assembly, where x maps
    to -Z) and rises 5.1 mm above the top (was 6.9); the keys stand 0.25 proud of the front face and the

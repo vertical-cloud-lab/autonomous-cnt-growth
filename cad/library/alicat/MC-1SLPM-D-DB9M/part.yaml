@@ -99,11 +99,11 @@ reconstruction:
     - 23.5
   source: S1 table C 3.2, E 23.5, F 3.8, G 56.5 (drawn 3.38, 23.49, 3.84, 56.68)
   confidence: high (published)
-- feature: 'flow body: three 316L SS blocks (inlet end x 0..14.31, valve block ..30.84, main block ..91.1), 0.25
-    edge breaks'
+- feature: 'flow body: three stainless steel blocks (inlet end x 0..14.31, valve block ..30.84, main block ..91.1),
+    0.25 edge breaks'
   value_mm: 14.31; 30.837
   source: S1 front view segment lines; S5 photo (seams); S1 p. 1 wetted materials (302, 303, 304, 316L, 430FR stainless,
-    no aluminum)
+    no aluminum; the body's grade is not given)
   confidence: high (x), medium (edge break)
 - feature: lower flow-body tier top (inlet and valve blocks; main-block seam 0.06 higher)
   value_mm: 17.598; 17.66

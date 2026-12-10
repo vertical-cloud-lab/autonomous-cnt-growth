@@ -10,7 +10,7 @@ uncertainties, intrinsics and IoU per view are in [`part.yaml`](part.yaml).
   mounting holes in the bottom face at the published C, E, F and G.
 - Past that envelope the model reaches x 92.70 (outlet-end plug, 1.6 proud), y −0.25 (keys) and z 108.4
   (DB-9 posts, 5.1 above the top); `part.yaml` gives the bounding box.
-- Flow body 316L stainless (the spec sheet's wetted materials); 1.2 lb (published, `mass_g: 544`).
+- Flow body stainless steel (the spec sheet's wetted materials have no aluminum; the grade is not published); 1.2 lb (published, `mass_g: 544`).
 - Features the drawing does not settle (FLOW label, end-face screw heights, housing bottom) are back-projected from
   three photos and corrected for each photo's bias, measured on edges of known position (± 0.2 to 0.5 mm).
 - Validation (shape fixed, camera refitted): IoU 0.994 to 0.996 on three product photos, keypoints 1.7 to 3.3 px rms;

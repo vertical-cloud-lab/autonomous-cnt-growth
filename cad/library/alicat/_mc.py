@@ -48,7 +48,7 @@ def zf(z_drawn: float) -> float:
     return z_drawn + DZ
 
 
-# ------------------------------------------------------------------ flow body (316 SS), three blocks
+# ------------------------------------------------------------------ flow body (stainless), three blocks
 X_B1 = 14.334 * SX          # 14.31: inlet end block | valve block (front-view segment line)
 X_H = 30.889 * SX           # 30.84: valve block | main block, and the housing's inlet-side face
 Z_BLK = zf(14.685)          # 17.60: top of the inlet and valve blocks (photo fits 17.55 +- 0.11, 17.58 +- 0.08)
@@ -348,7 +348,7 @@ def _db9() -> cq.Shape:
 def parts() -> list[tuple[str, cq.Shape, str]]:
     """(name, shape, render color) for each visible part, in the part frame. build() fuses them."""
     front, back, keys = _face_plates()
-    return [("flow body (316 SS)", _flow_body(), "#c9ced3"),
+    return [("flow body (stainless)", _flow_body(), "#c9ced3"),
             ("FLOW marking (paint)", _flow_marking(), "#2b2e33"),
             ("valve", _valve(), "#1f2124"),
             ("housing (black anodized)", _housing(), "#232529"),
@@ -363,7 +363,7 @@ def build() -> cq.Workplane:
     """One solid: every part fused; the FLOW marking stays engraved."""
     ps = {n: s for n, s, _ in parts()}
     mark = ps.pop("FLOW marking (paint)")
-    body = ps.pop("flow body (316 SS)")
+    body = ps.pop("flow body (stainless)")
     body = body.fuse(*ps.values()).cut(mark).clean()
     return cq.Workplane().add(body)
 
