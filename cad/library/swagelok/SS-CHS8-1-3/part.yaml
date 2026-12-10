@@ -1,0 +1,33 @@
+part_number: SS-CHS8-1/3
+vendor: Swagelok (local authorized sales and service center)
+vendor_pn: SS-CHS8-1/3
+manufacturer: Swagelok
+description: 316 SS CH series poppet check valve, 1/2 in. Swagelok tube fitting both ends, 1/3 psig (0.03 bar) nominal cracking, FKM O-ring, 6000 psig
+link: https://products.swagelok.com/en/c/fixed-pressure/p/SS-CHS8-1%252F3
+price_usd: {low: 120, high: 250, basis: estimate, date: 2026-12-10, note: "No public price (Swagelok shows price after login; no reseller listing found). Range anchored on SS-8C-1/3 at $89.14 (reseller, fetched 2026-12-10) and CH being the heavier body; ask the Swagelok center"}
+used_in: [design/safety SF25 (preferred over SS-8C-1/3 for reseal against exhaust back pressure)]
+frame: >-
+  Origin on the flow axis at the middle of the valve; +X along the flow arrow (inlet -X, outlet +X);
+  +Z up through the body flat that carries the arrow; +Y = Z x X.
+vendor_cad:
+  terms: "Swagelok offers 2D/3D CAD behind a 'View CAD' button with no direct URL (login); CAD disclaimer: 'Template dimensions are for reference only and subject to change.' Not fetched."
+  files: []
+drawing:
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-176.pdf
+  note: Swagelok Check Valves catalog MS-01-176, p. 12, CH series, fractional tube fitting row SS-CHS8- (nuts finger-tight)
+reconstruction:
+  - {feature: "end-to-end A, nuts finger-tight", value_mm: "75.2 (2.96 in.)", source: "MS-01-176 p. 12", confidence: "high"}
+  - {feature: "body flat B", value_mm: "25.4 (1 in.)", source: "MS-01-176 p. 12", confidence: "high"}
+  - {feature: "nut hex, 1/2 in. tube fitting", value_mm: "22.2 (7/8 in.)", source: "Swagelok 1/2 in. nut (research, MS-01-176 C column for 8C)", confidence: "high"}
+  - {feature: "nut length", value_mm: "16.5", source: "estimate", confidence: "low"}
+  - {feature: "body hex length", value_mm: "40 (x -20..20)", source: "estimate", confidence: "low"}
+  - {feature: "tube insertion depth from nut face", value_mm: "17.5", source: "estimate", confidence: "low"}
+  - {feature: "flow bore", value_mm: "10 dia", source: "estimate (cosmetic)", confidence: "low"}
+  - {feature: "flow arrow", value_mm: "20 long, 0.3 deep, on the +Z flat", source: "cosmetic", confidence: "low"}
+datums:
+  inlet_port: {origin: [-37.59, 0, 0], normal: [-1, 0, 0], tube_od: 12.7, insertion_depth_est: 17.5}
+  outlet_port: {origin: [37.59, 0, 0], normal: [1, 0, 0], tube_od: 12.7, insertion_depth_est: 17.5}
+  flow_direction: {origin: [0, 0, 0], axis: [1, 0, 0]}
+fidelity:
+  - {feature: "end-to-end A", drawing_mm: 75.2, model_mm: 75.18, diff_pct: 0.0}
+  - {feature: "body flat B", drawing_mm: 25.4, model_mm: 25.4, diff_pct: 0.0}

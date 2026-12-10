@@ -1,0 +1,47 @@
+part_number: XW1E-BV402M-R
+vendor: Wolf Automation
+manufacturer: IDEC
+description: 22 mm XW E-stop, 40 mm red mushroom, push-lock turn-reset, 2NC direct-opening contacts, screw terminals with terminal cover, IP65 front
+link: https://wolfautomation.com/e-stop-22mm-non-illuminated-2nc
+alternative: {vendor: DigiKey, vendor_pn: 1885-1002-ND, link: "https://www.digikey.com/en/products/detail/idec/XW1E-BV402M-R/8344267", price_usd: 50.65, basis: fetched by the sourcing research, date: 2026-12-10, note: "576 in stock, 6-week factory lead"}
+price_usd: {value: 36.62, basis: fetched, date: 2026-11-22, note: "Wolf Automation price read by digital-alloy-lab (DAL electrical-bom.csv E5-04), not re-read here; DigiKey shows 50.65 on 2026-12-10"}
+used_in: [design/safety SF4, control E803]
+frame: >-
+  Origin on the button axis at the front face of the mounting panel; +Z toward the operator, +Y up,
+  +X to the right facing the button. Drawn for a 3.0 mm panel (the FB1W-111Y cover); the parts behind
+  the panel start at z = -3.0.
+vendor_cad:
+  terms: >-
+    IDEC lists a 3D STEP ("XW1E-BV4xxMx-rev10.STEP", 4.04 MB) on its product page, but the download is
+    marked secure (sign-in required; checked 2026-12-10 on idec.com/en-in), so it is not fetched and no
+    file is recorded. The reconstruction below is from IDEC's dimensioned drawing.
+  files: []
+drawing:
+  url: https://cdn.shopify.com/s/files/1/1381/0993/files/IDC-XW1E-BV402M-R.pdf
+  note: IDEC "22mm XW E-Stops" datasheet (distributor copy), Dimensions (mm), XW Non-Illuminated (with terminal cover), and Mounting Hole Layout
+reconstruction:
+  - {feature: "button diameter", value_mm: "40.0", source: "IDEC drawing (ø40mm Button)", confidence: "high"}
+  - {feature: "panel front face to button front", value_mm: "32.0", source: "IDEC drawing", confidence: "high"}
+  - {feature: "panel back face to rear of terminal cover", value_mm: "48.7", source: "IDEC drawing (47.2 to the block, 48.7 with cover)", confidence: "high"}
+  - {feature: "contact block height", value_mm: "37.0", source: "IDEC drawing", confidence: "high"}
+  - {feature: "contact block width left/right of the axis", value_mm: "18.5 / 20.1", source: "IDEC drawing rear view", confidence: "high"}
+  - {feature: "panel hole", value_mm: "22.3 +0.4/0, 70 min spacing", source: "IDEC Mounting Hole Layout", confidence: "high"}
+  - {feature: "panel thickness range", value_mm: "0.8 to 6", source: "IDEC drawing", confidence: "high"}
+  - {feature: "gasket thickness at the panel", value_mm: "0.5", source: "IDEC drawing", confidence: "high"}
+  - {feature: "mushroom head cylinder length", value_mm: "17.7", source: "scaled from the IDEC side view (2.65 px/mm against the 48.7 dimension)", confidence: "medium"}
+  - {feature: "operator ring diameter between panel and head", value_mm: "29.0", source: "scaled from the IDEC side view", confidence: "medium"}
+  - {feature: "operator base behind the panel before the contact block", value_mm: "23.0 long, 31 dia", source: "scaled from the IDEC side view", confidence: "medium"}
+  - {feature: "locking ring behind the panel", value_mm: "33 dia x 2.5", source: "scaled from the IDEC side view", confidence: "low"}
+  - {feature: "dome on the button face", value_mm: "2.0", source: "IDEC photo", confidence: "low"}
+  - {feature: "terminal screw recesses (4, M3)", value_mm: "5.2 dia at +/-9, +/-11", source: "IDEC rear view (positions scaled)", confidence: "low"}
+datums:
+  panel_front: {origin: [0, 0, 0], normal: [0, 0, 1]}
+  panel_hole: {origin: [0, 0, 0], normal: [0, 0, 1], diameter: 22.3, note: "+0.4/0; 70 mm min center spacing"}
+  panel_back: {origin: [0, 0, -3.0], normal: [0, 0, -1], panel_thickness_range: [0.8, 6.0]}
+  button_front: {origin: [0, 0, 32.0], normal: [0, 0, 1], stroke_mm: 4.5}
+  terminal_rear: {origin: [0, 0, -51.7], normal: [0, 0, -1]}
+fidelity:
+  - {feature: "button diameter", drawing_mm: 40.0, model_mm: 40.0, diff_pct: 0.0}
+  - {feature: "overall length (32 front + 3 panel + 48.7 behind)", drawing_mm: 83.7, model_mm: 83.7, diff_pct: 0.0}
+  - {feature: "contact block extent left/right of the axis", drawing_mm: "18.5 / 20.1", model_mm: "18.5 / 20.1 (sets the 40.1 X envelope)", diff_pct: 0.0}
+  - {feature: "panel hole", drawing_mm: 22.3, model_mm: 22.3, diff_pct: 0.0}

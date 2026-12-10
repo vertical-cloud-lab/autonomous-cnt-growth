@@ -1,0 +1,32 @@
+part_number: MCHL273VA
+vendor: Airgas
+vendor_pn: A81MCHL273VA
+manufacturer: Accuform
+description: OSHA Danger sign 'DANGER FLAMMABLE GAS NO SMOKING MATCHES OR OPEN LIGHTS', 10 x 14 in. aluminum, red/black/white (OSHA 29 CFR 1910.145, ANSI Z535)
+link: https://www.airgas.com/product/Safety-Products/Area-Protection/Safety-Signs/p/A81MCHL273VA
+price_usd: {low: 20, high: 45, basis: estimate, date: 2026-12-10, note: "Airgas shows no price without an account; research estimate"}
+used_in: [design/safety SF30 (gas cabinet and lab door)]
+frame: >-
+  Origin on the wall at the center of the sign's back face; +Z out of the wall; +Y up; +X to the
+  right facing the sign (right-handed). Landscape: 14 in. wide x 10 in. high.
+vendor_cad:
+  terms: "No CAD published (sign). Modeled from the listing size and Accuform's aluminum sign conventions."
+  files: []
+drawing:
+  url: https://www.airgas.com/product/Safety-Products/Area-Protection/Safety-Signs/p/A81MCHL273VA
+  note: >-
+    Airgas listing title gives 10 x 14 in. aluminum. Thickness 0.040 in. and 3/16 in. holes are from other Accuform
+    10 x 14 in. 'VA' aluminum listings (e.g. Ferguson AMEXT906VA: 0.040 in.; Zoro MCAW350VA: 3/16 in. holes), not this part's page.
+reconstruction:
+  - {feature: "width x height", value_mm: "355.6 x 254 (14 x 10 in.)", source: "Airgas listing (size); landscape from Accuform's height x width convention", confidence: "medium"}
+  - {feature: "thickness", value_mm: "1.016 (0.040 in.)", source: "other Accuform VA aluminum listings", confidence: "medium"}
+  - {feature: "mounting holes", value_mm: "4 x 4.76 dia (3/16 in.)", source: "other Accuform VA aluminum listings", confidence: "medium"}
+  - {feature: "hole positions", value_mm: "9.5 in from each edge at the corners", source: "estimate", confidence: "low"}
+  - {feature: "corner radius", value_mm: "6.35", source: "estimate", confidence: "low"}
+  - {feature: "Danger header band", value_mm: "top 25 % of the height, score line", source: "OSHA/ANSI layout; cosmetic", confidence: "low"}
+datums:
+  wall_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  front_face: {origin: [0, 0, 1.016], normal: [0, 0, 1]}
+  mounting_holes: {points: [[-168.3, -117.5, 0], [-168.3, 117.5, 0], [168.3, -117.5, 0], [168.3, 117.5, 0]], diameter: 4.76, screw: "#8 or M4, not included; positions estimated"}
+fidelity:
+  - {feature: "width x height x thickness", drawing_mm: "355.6 x 254 x 1.016", model_mm: "355.6 x 254.0 x 1.02", diff_pct: 0.0}

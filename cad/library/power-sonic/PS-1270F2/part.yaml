@@ -1,0 +1,30 @@
+part_number: PS-1270 F2
+vendor: DigiKey
+vendor_pn: 3164-PS-1270F2-ND
+manufacturer: Power Sonic Corporation
+description: 12 V 7 Ah (20 h) sealed lead-acid VRLA/AGM battery, ABS case, F2 0.250 in. quick-connect terminals
+link: https://www.digikey.com/en/products/detail/power-sonic-corporation/PS-1270-F2/13577478
+price_usd: {value: 33.36, basis: fetched, date: 2026-12-10, note: "DigiKey page read by the sourcing research: 166 in stock; factory lead 16 weeks"}
+used_in: [design/safety SF12 (qty 2 in series, 24 V backup on the DRC-100B)]
+frame: >-
+  Origin at the center of the case bottom; +Z up; +X along the length (positive terminal at +X, low);
+  +Y across the width toward the terminal edge (right-handed).
+vendor_cad:
+  terms: No CAD on Power-Sonic's datasheet page or DigiKey (none found). Reconstruction from the datasheet.
+  files: []
+drawing:
+  url: https://www.power-sonic.com/wp-content/uploads/datasheets/ps-1270-12701.pdf
+  note: PS-1270 datasheet, version 1.6 (updated 2025-10-29), Dimensions and Available Terminals (F2)
+reconstruction:
+  - {feature: "length x width x height (case)", value_mm: "151.0 x 65.0 x 94.0 (+/-2)", source: "datasheet", confidence: "high"}
+  - {feature: "height over terminals", value_mm: "100.0", source: "datasheet", confidence: "high"}
+  - {feature: "F2 tab", value_mm: "6.35 wide x 0.8 thick", source: "datasheet terminal drawing", confidence: "high"}
+  - {feature: "terminal positions", value_mm: "x +/-63.5, y 22.5 (12 in from the ends, 10 in from the long edge)", source: "product photo on the datasheet", confidence: "low"}
+  - {feature: "lid step", value_mm: "6 below the top, 1 inset", source: "product photo", confidence: "low"}
+  - {feature: "corner radius (vertical edges)", value_mm: "2", source: "estimate", confidence: "low"}
+datums:
+  bottom_face: {origin: [0, 0, 0], normal: [0, 0, -1], note: "shelf or bracket with a hold-down strap; not DIN-rail; 1.97 kg"}
+  terminal_pos: {origin: [63.5, 22.5, 100.0], axis: [0, 0, 1], tab: "0.250 x 0.032 in. FASTON", note: "photo reading (low)"}
+  terminal_neg: {origin: [-63.5, 22.5, 100.0], axis: [0, 0, 1], tab: "0.250 x 0.032 in. FASTON"}
+fidelity:
+  - {feature: "length x width x height over terminals", drawing_mm: "151.0 x 65.0 x 100.0", model_mm: "151.0 x 65.0 x 100.0", diff_pct: 0.0}

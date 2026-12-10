@@ -1,0 +1,31 @@
+part_number: '3924401'
+vendor: Labconco distributor (laboratory-equipment.com / Terra Universal, Fisher Scientific)
+vendor_pn: '3924401'
+manufacturer: Labconco Corporation
+description: 3 ft canopy (thimble) exhaust connection, 6 in. duct collar, for the 3 ft XPert Nano / Purifier enclosures
+link: https://www.laboratory-equipment.com/canopy-connection-3ft-labconco-enclosure-3642-72.html
+link_note: >-
+  Reseller page titled 'Canopy Connection, 3' Labconco Enclosure' (Terra Universal print view of the same item gives
+  Manufacturer SKU 3924401); not fetched in this pass. Labconco's own canopy page shows only the 2 ft 3924400.
+price_usd: {value: 1152, basis: search-snippet, date: 2026-12-10, note: "about 1152 USD at Fisher (research search snippet); not fetched"}
+used_in: [design/safety SF28 (duct connection to building exhaust)]
+frame: Identical to labconco/3887320 (placed at identity on the enclosure).
+vendor_cad:
+  terms: No CAD published for the 3 ft canopy. Modeled from the enclosure manual's Figure B-2 collar dimensions.
+  files: []
+drawing:
+  url: https://m.labconco.com/download/xpert-nano-enclosures-manual/7JIW2emUGIoKHD5jLMRCu
+  note: XPert Nano manual Figure B-2 (enclosure with exhaust collar), as read by the sourcing research
+reconstruction:
+  - {feature: "collar inside diameter", value_mm: "153.9 (accepts 6 in. nominal duct)", source: "Figure B-2", confidence: "high"}
+  - {feature: "collar top above the enclosure top", value_mm: "104.9 (overall 1076.5)", source: "Figure B-2", confidence: "high"}
+  - {feature: "collar centerline from the enclosure back", value_mm: "297.2", source: "Figure B-2", confidence: "high"}
+  - {feature: "collar centerline left-right", value_mm: "centered", source: "Figure B-2 front view, not dimensioned", confidence: "medium"}
+  - {feature: "collar wall", value_mm: "1.2", source: "estimate", confidence: "low"}
+  - {feature: "canopy skirt", value_mm: "260 dia, 40 high cone", source: "estimate (shape not dimensioned)", confidence: "low"}
+datums:
+  enclosure_top: {origin: [0, 297.2, 971.6], normal: [0, 0, -1], mates: "labconco/3887320 exhaust_outlet"}
+  duct_end: {origin: [0, 297.2, 1076.5], normal: [0, 0, 1], inside_diameter: 153.9}
+fidelity:
+  - {feature: "collar ID", drawing_mm: 153.9, model_mm: 153.9, diff_pct: 0.0}
+  - {feature: "collar top height (frame z)", drawing_mm: 1076.5, model_mm: 1076.5, diff_pct: 0.0}

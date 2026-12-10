@@ -1,0 +1,49 @@
+part_number: 807435065-XXX
+vendor: Airgas (special request on the H2 and C2H4 cylinder quote; the gas supplier owns and fits the valve and RFO)
+vendor_pn: null
+manufacturer: Sherwood Valve LLC
+description: >-
+  8074 series brass diaphragm packless cylinder valve, CGA 350 outlet (.825-14 NGO LH), 3/4-14 NGT
+  inlet, CGA S1.1 burst disc backed with 212 F fuse metal (XXX = burst pressure code set by the
+  filler); outlet bore tapped 5/16-24 UNF for a supplier-fitted 316L restrictive flow orifice
+link: https://sherwoodvalve.com/wp-content/uploads/8074-SERIES-BRASS-DIAPHRAGM-VALVES-1.pdf
+link_note: >-
+  Sherwood has no single-part web page; the datasheet's CGA 350 ordering table names 807435065-XXX.
+  The RFO-fitted cylinder has no public Airgas code (see design/safety SF23).
+price_usd: {low: 0, high: 150, basis: estimate, date: 2026-12-10, note: "No public price (Sherwood and Ray Murray: call for price); keep the BOM estimate until Airgas quotes"}
+used_in: [design/safety SF23]
+frame: >-
+  Origin on the valve axis at the small end of the inlet thread; +Z up the stem toward the
+  handwheel; +X out of the CGA 350 outlet; +Y = Z x X (right-handed).
+vendor_cad:
+  terms: "Not published: no STEP on Sherwood's pages (datasheet footer 'SWD0215 (c)2023 Sherwood Valve, LLC'). The datasheet PDF returned 403 to a plain fetch on 2026-12-10; the dimensions are the sourcing research's reading of p. 56."
+  files: []
+drawing:
+  url: https://sherwoodvalve.com/wp-content/uploads/8074-SERIES-BRASS-DIAPHRAGM-VALVES-1.pdf
+  note: 8074 series datasheet (Jan 2024), dimensioned drawing p. 56, CGA 350 ordering table p. 58
+reconstruction:
+  - {feature: "inlet bottom to outlet centerline", value_mm: "52.3 (2.06 in.)", source: "Sherwood drawing", confidence: "high"}
+  - {feature: "outlet centerline to handwheel top", value_mm: "74.7 (2.94 in.)", source: "Sherwood drawing", confidence: "high"}
+  - {feature: "overall height", value_mm: "127.0", source: "sum of the two drawing dimensions", confidence: "high"}
+  - {feature: "outlet face from the axis", value_mm: "29.5 (1.16 in.)", source: "Sherwood drawing", confidence: "high"}
+  - {feature: "PRD centerline height / end from the axis", value_mm: "42.7 / 33.8", source: "Sherwood drawing", confidence: "high"}
+  - {feature: "outlet thread major diameter", value_mm: "20.96 (.825-14 NGO LH)", source: "CGA 350 designation", confidence: "high"}
+  - {feature: "RFO tap", value_mm: "7.94 (5/16-24 UNF), 9.5 deep", source: "Ray Murray 5074 option text; Matheson RFO insert 'about 3/8 in. long'", confidence: "medium"}
+  - {feature: "inlet thread", value_mm: "26.67 OD at the large end, taper 1:16, 22 long", source: "3/4 in. pipe-thread OD; length estimate", confidence: "low"}
+  - {feature: "handwheel diameter / thickness", value_mm: "63.5 / 14", source: "diameter scaled from the drawing; thickness estimate", confidence: "low"}
+  - {feature: "body diameter and top", value_mm: "35 dia, top at z 68", source: "estimate", confidence: "low"}
+  - {feature: "bonnet nut", value_mm: "28.6 AF hex, z 68 to 90", source: "estimate", confidence: "low"}
+  - {feature: "stem", value_mm: "10 dia", source: "estimate", confidence: "low"}
+  - {feature: "PRD cap", value_mm: "15 dia", source: "estimate", confidence: "low"}
+datums:
+  inlet_bottom: {origin: [0, 0, 0], normal: [0, 0, -1], thread: "3/4-14 NGT"}
+  neck_seat: {origin: [0, 0, 22.0], normal: [0, 0, -1], note: "estimate; NGT makeup sets the real height"}
+  outlet_cga350: {origin: [29.46, 0, 52.32], normal: [1, 0, 0], thread: ".825-14 NGO LH external"}
+  rfo_tap: {origin: [29.46, 0, 52.32], axis: [-1, 0, 0], thread: "5/16-24 UNF", depth: 9.5}
+  prd: {origin: [-33.78, 0, 42.67], normal: [-1, 0, 0]}
+  handwheel_top: {origin: [0, 0, 127.0], normal: [0, 0, 1], diameter: 63.5}
+fidelity:
+  - {feature: "overall height", drawing_mm: 127.0, model_mm: 127.0, diff_pct: 0.0}
+  - {feature: "outlet centerline height", drawing_mm: 52.3, model_mm: 52.32, diff_pct: 0.0}
+  - {feature: "outlet face to PRD end (X extent of the body)", drawing_mm: 63.2, model_mm: 63.24, diff_pct: 0.0}
+  - {feature: "overall X extent (handwheel rim sets +X)", drawing_mm: "not dimensioned (65.3 if the 63.5 handwheel estimate holds)", model_mm: 65.33, diff_pct: null}

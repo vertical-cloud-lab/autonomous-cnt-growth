@@ -1,0 +1,29 @@
+part_number: 14035T22
+vendor: McMaster-Carr
+vendor_pn: 14035T22
+manufacturer: null
+description: Blank NFPA 704 diamond sign, blue/red/yellow/white fields, 11 x 11 in., 0.1 in. fiberglass, 4 x 7/32 in. mounting holes (ratings written on or applied; BYU EHS assigns them)
+link: https://www.mcmaster.com/14035T22/
+price_usd: {low: 25, high: 60, basis: estimate, date: 2026-12-10, note: "McMaster price not readable without JS; research estimate"}
+used_in: [design/safety SF30 (lab door placard)]
+frame: >-
+  Origin on the wall at the center of the sign's back face; +Z out of the wall; +Y up; +X to the
+  right facing the sign (right-handed).
+vendor_cad:
+  terms: "McMaster CAD terms forbid redistribution; not fetched. Modeled from the table."
+  files: []
+drawing:
+  url: https://www.mcmaster.com/products/nfpa-diamonds/
+  note: McMaster NFPA diamonds table (size, material, thickness, hole count and diameter); no readable drawing
+reconstruction:
+  - {feature: "vertex-to-vertex height x width", value_mm: "279.4 x 279.4 (11 x 11 in.)", source: "McMaster table (read as the diamond's extent)", confidence: "medium"}
+  - {feature: "thickness", value_mm: "2.54 (0.1 in.)", source: "McMaster table", confidence: "high"}
+  - {feature: "mounting holes", value_mm: "4 x 5.56 dia (7/32 in.)", source: "McMaster table", confidence: "high"}
+  - {feature: "hole positions", value_mm: "on the axes, 22 in from each vertex (117.7 from center)", source: "estimate", confidence: "low"}
+  - {feature: "field boundaries", value_mm: "two 1.0 wide x 0.2 deep score lines, edge midpoint to edge midpoint", source: "NFPA 704 layout; cosmetic for rendering", confidence: "medium"}
+datums:
+  wall_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  front_face: {origin: [0, 0, 2.54], normal: [0, 0, 1]}
+  mounting_holes: {points: [[0, 117.7, 0], [117.7, 0, 0], [0, -117.7, 0], [-117.7, 0, 0]], diameter: 5.56, screw: "#10 or M5, not included; positions estimated"}
+fidelity:
+  - {feature: "height x width x thickness", drawing_mm: "279.4 x 279.4 x 2.54", model_mm: "279.4 x 279.4 x 2.54", diff_pct: 0.0}

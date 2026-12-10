@@ -1,0 +1,40 @@
+part_number: '3887320'
+vendor: Labconco (quote) or a Labconco distributor (Fisher Scientific, VWR/Avantor, laboratory-equipment.com)
+vendor_pn: '3887320'
+manufacturer: Labconco Corporation
+description: 3 ft XPert Nano Enclosure, built-in blower, ULPA exhaust filter, no ionizer, 100/115 V 50/60 Hz; base stand required (not included)
+link: https://labconco.com/product/3-xpert-nano-enclosure/2208
+link_note: Labconco's 3 ft XPert Nano page lists the catalog numbers (3887320 is the no-ionizer 115 V version); it is a product page with variants, the closest Labconco has to a single-SKU page.
+price_usd: {low: 8228.00, high: 11020.99, basis: search-snippet, date: 2026-12-10, note: "laboratory-equipment.com snippet $8,228 (19-23 days); Zoro G3332710 snippet $11,020.99 + $120 delivery; Labconco: Request a Quote"}
+used_in: [design/safety SF28]
+frame: >-
+  Origin on the bench (base stand) top at the middle of the back face's bottom edge; +Z up; +Y out
+  through the front toward the operator; +X = Y x Z, the operator's LEFT when facing the sash
+  (right-handed; same convention as matheson/1179F).
+vendor_cad:
+  terms: "Labconco lists CAD only for the 5 ft and 6 ft XPert Nano, behind a site registration; none for 3 ft. Manual: 'Copyright (c) 2018 Labconco Corporation ... all rights reserved.' Modeled from Appendix B."
+  files: []
+drawing:
+  url: https://m.labconco.com/download/xpert-nano-enclosures-manual/7JIW2emUGIoKHD5jLMRCu
+  note: XPert Nano Enclosures manual, Part 3881800 Rev. J, Appendix B, Figure B-1 (p. 57) and Figure B-2 (p. 58), as read by the sourcing research (not re-read in this pass)
+reconstruction:
+  - {feature: "exterior width x depth x height", value_mm: "908.1 x 739.9 x 971.6", source: "Figure B-1", confidence: "high"}
+  - {feature: "interior width x depth x height", value_mm: "881.6 x 593.9 x 574.8", source: "Figure B-1", confidence: "high"}
+  - {feature: "sash (work opening) height", value_mm: "238.3 (9.38 in.)", source: "Figure B-1", confidence: "high"}
+  - {feature: "exhaust centerline from the back face", value_mm: "297.2", source: "Figure B-2", confidence: "high"}
+  - {feature: "exhaust centerline left-right", value_mm: "centered", source: "front view of Figure B-2, not dimensioned", confidence: "medium"}
+  - {feature: "exhaust outlet diameter in the top", value_mm: "153.9", source: "collar ID, Figure B-2", confidence: "medium"}
+  - {feature: "work surface above the stand top", value_mm: "38", source: "estimate", confidence: "low"}
+  - {feature: "rear plenum depth (interior starts at y)", value_mm: "110", source: "estimate", confidence: "low"}
+  - {feature: "front frame and glass depth", value_mm: "36", source: "follows from the two estimates and the drawing depths", confidence: "low"}
+  - {feature: "blower/filter housing", value_mm: "solid block z 612.8 to 971.6 with a 3 mm front recess", source: "estimate (no internal detail)", confidence: "low"}
+  - {feature: "side panels", value_mm: "13.25 each side (solid in the model; tempered glass on the real unit)", source: "follows from 908.1 - 881.6", confidence: "medium"}
+datums:
+  stand_top: {origin: [0, 0, 0], normal: [0, 0, -1], footprint_x: [-454.05, 454.05], footprint_y: [0, 739.9], note: "base stand required; 115.7 kg"}
+  work_surface: {origin: [0, 406.95, 38.0], normal: [0, 0, 1], size: [881.6, 593.9], note: "height estimated"}
+  sash_opening: {origin: [0, 739.9, 157.15], normal: [0, 1, 0], width: 881.6, height: 238.3}
+  exhaust_outlet: {origin: [0, 297.2, 971.6], normal: [0, 0, 1], diameter: 153.9, mates: "labconco/3924401 (identical frame)"}
+fidelity:
+  - {feature: "exterior width x depth x height", drawing_mm: "908.1 x 739.9 x 971.6", model_mm: "908.1 x 739.9 x 971.6", diff_pct: 0.0}
+  - {feature: "interior width x depth x height", drawing_mm: "881.6 x 593.9 x 574.8", model_mm: "881.6 x 593.9 x 574.8", diff_pct: 0.0}
+  - {feature: "overall height with the 3924401 collar", drawing_mm: 1076.5, model_mm: "1076.5 (3887320 + 3924401 at identity)", diff_pct: 0.0}

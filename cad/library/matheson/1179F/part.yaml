@@ -1,0 +1,65 @@
+part_number: 1179F
+vendor: Matheson (online store)
+vendor_pn: "1170F series, Number of Cylinders = 3 (model 1179F)"
+manufacturer: Matheson Tri-Gas
+description: Exhausted gas cabinet for three cylinders, 12 ga cold-rolled steel, two self-closing doors with 1/4 in. wire-reinforced safety-glass windows, lockable access panels, air-intake louvers, 8 in. exhaust stack (450 scfm required), integral 155 F sprinkler (1/2 in. NPT female water connection), welded U-channel cylinder supports with restraints, zinc-plated steel floor
+link: https://store.mathesongas.com/1170f-series-cylinder-cabinet/
+price_usd: {value: 7013.83, basis: fetched, date: 2026-12-10, note: "store price with the 3-cylinder option (read by the sourcing research); excludes options, freight and tax; quote needed for the proposal"}
+used_in: [design/safety SF22]
+frame: >-
+  Right-handed. Origin at floor level at the center of the back face; +Z up; +Y out through the doors
+  into the room; +X = Y x Z, the cabinet's own right side (the LEFT of a person facing the doors).
+  Body occupies X -508..508, Y 0..492.8, Z 0..1902.5.
+vendor_cad:
+  terms: >-
+    Matheson's drawing title block: "THIS DOCUMENT CONTAINS INFORMATION PROPRIETARY TO MATHESON TRI-GAS,
+    INC. AND SHALL NOT BE REPRODUCED OR DISCLOSED TO THIRD PARTIES WITHOUT PRIOR WRITTEN CONSENT"; store
+    terms 1(b) (https://store.mathesongas.com/terms-and-conditions/) forbid copying or distributing site
+    files. The STEP downloads without sign-in, so it is fetched into cad/vendor-cache/ and never committed.
+  files:
+    - file: 1179F.stp
+      url: https://store.mathesongas.com/content/1179F.stp
+      sha256: b751c0a5aff2a4986c016c01c698ba4ad1c3dfe6630d07f0c25d447812f49ec2
+      bytes: 1392795
+      to_part_frame:   # Matheson's file: x right facing the doors, y up, z toward the doors; floor y = -22.10, back z = -3.05, center x = 504.95
+        rotate: [{axis: [1, 0, 0], deg: 90}, {axis: [0, 0, 1], deg: 180}]
+        translate: [504.95, 3.05, 22.10]
+drawing:
+  url: https://store.mathesongas.com/content/1179F-OL.pdf
+  note: Matheson outline drawing MCAB-0425-OL rev B (2024), 1179F 3-cylinder cabinet; catalog Model 1170 page https://www.mathesongas.com/pdfs/gasequipment/Model-1170-Cylinder-Gas-Cabinets.pdf
+reconstruction:
+  - {feature: "body width x depth x height", value_mm: "1016.0 x 492.8 x 1902.5", source: "Matheson drawing 40.0 x 19.4 x 74.9 in.", confidence: "high"}
+  - {feature: "top of exhaust stack", value_mm: "1963.4", source: "Matheson drawing 77.3 in.", confidence: "high"}
+  - {feature: "exhaust stack diameter and position", value_mm: "203.2 dia, centered in X, 279.4 from the back", source: "Matheson drawing (8 in. stack, 11.0 in.); STEP stack center 279.4 from the back", confidence: "high"}
+  - {feature: "sprinkler water connection", value_mm: "1/2 in. NPT female on top, 139.7 from the back, centered", source: "Matheson drawing 5.5 in.; STEP fitting at the same place", confidence: "high"}
+  - {feature: "sheet thickness", value_mm: "2.66 (12 ga)", source: "Matheson drawing specifications", confidence: "high"}
+  - {feature: "door widths (viewer's left / right)", value_mm: "594.8 / 384.4, doors 22.1 thick, 6.4 to 1828.8 above the floor", source: "measured on Matheson's STEP; catalog gives 24 / 16 in. nominal", confidence: "high"}
+  - {feature: "window openings (1/4 in. wire glass)", value_mm: "436 x 280 and 240 x 280, 1394 to 1674 above the floor, centered in each door", source: "measured on Matheson's STEP; drawing scale gives 437 x 284 and 241 x 284", confidence: "high"}
+  - {feature: "lockable access panels", value_mm: "456 x 156 and 264 x 156, 1186 to 1342 above the floor", source: "measured on Matheson's STEP; drawing scale 460 x 160, 264 x 160", confidence: "high"}
+  - {feature: "air-intake louvers", value_mm: "330 x 305, 64 to 369 above the floor", source: "measured on Matheson's STEP", confidence: "high"}
+  - {feature: "paddle latches (non-protruding)", value_mm: "about 152 x 110 at 860 to 970 above the floor", source: "measured on Matheson's STEP", confidence: "high"}
+  - {feature: "proud hardware: access-panel pull knobs / latch lever handles / louver hoods", value_mm: "knobs 28.7 x 28.7 at z 1200 to 1229, 23.4 proud of the door face (overall depth 516.2); handles 6.2 proud; hoods 13.2 proud", source: "measured on Matheson's STEP", confidence: "high"}
+  - {feature: "floor anchor slots", value_mm: "4 x 12.7 x 20.8 at x +/-431.8, y 84.05 and 388.85", source: "measured on Matheson's STEP", confidence: "high"}
+  - {feature: "cylinder restraint height", value_mm: "762", source: "Matheson drawing 30.0 in.", confidence: "high"}
+  - {feature: "cylinder centers", value_mm: "viewer's x -328, -28, 305; 279.4 from the back", source: "scaled from Section 1-1 and Detail A", confidence: "low"}
+  - {feature: "header band", value_mm: "92 high at the top", source: "measured on Matheson's STEP", confidence: "medium"}
+  - {feature: "louver slot pattern", value_mm: "9 rows x 2 columns, 12 high", source: "drawing front view (pattern only)", confidence: "low"}
+  - {feature: "door hinges", value_mm: "left door hinged at the viewer's left edge, right door at the viewer's right edge", source: "drawing front view (latches meet at the center)", confidence: "medium"}
+datums:
+  floor: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  floor_anchors: {points: [[-431.8, 84.05, 0], [-431.8, 388.85, 0], [431.8, 84.05, 0], [431.8, 388.85, 0]], slot: "12.7 wide x 20.8 long along Y, 1/2 in. anchors", source: "Matheson STEP (drawing note: 4 x 1/2 in. holes)"}
+  back_face: {origin: [0, 0, 951.25], normal: [0, -1, 0]}
+  door_face: {origin: [0, 492.8, 951.25], normal: [0, 1, 0]}
+  exhaust_stack: {origin: [0, 279.4, 1963.4], normal: [0, 0, 1], diameter: 203.2, exhaust_scfm: 450}
+  sprinkler_water: {origin: [0, 139.7, 1902.5], normal: [0, 0, 1], thread: "1/2 in. NPT female"}
+  cylinder_positions: {points: [[328.0, 279.4, 0], [28.0, 279.4, 0], [-305.0, 279.4, 0]], restraint_height: 762.0, note: "scaled (low)"}
+notes: >-
+  Not listed (the research found no UL/FM listing claimed) and its page does not say the access ports
+  close themselves (IFC 5003.8.6): ask both on the quote. Exhaust required 450 scfm, more than the 300
+  cfm the safety calculations assume (REQ-931 total changes).
+fidelity:
+  - {feature: "width (drawing build vs catalog drawing)", drawing_mm: 1016.0, model_mm: 1016.0, diff_pct: 0.0}
+  - {feature: "body depth to the door face", drawing_mm: 492.8, model_mm: 492.8, diff_pct: 0.0}
+  - {feature: "overall depth incl. access-panel knobs (STEP vs drawing build)", drawing_mm: "516.23 (STEP)", model_mm: 516.2, diff_pct: 0.0, note: "the catalog's 19.4 in. is to the door face; knobs add 23.4 (4.7 %)"}
+  - {feature: "top of exhaust stack", drawing_mm: 1963.4, model_mm: 1963.42, diff_pct: 0.0, note: "STEP top 1962.15 (-0.06 %)"}
+  - {feature: "solid volume (drawing build vs STEP)", drawing_mm: "23.83 L (STEP)", model_mm: "18.9 L", diff_pct: -21, note: "internal channels, restraint brackets and the 22.1 base channel are not in the drawing build; envelope and every external feature match"}
