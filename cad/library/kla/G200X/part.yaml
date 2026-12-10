@@ -96,6 +96,11 @@ sources:
       "1:01-1:03": "X-Y stage: two stacked black linear stages under a slide plate"
       "1:05": "black sample tray, height about 0.55 of its width, small center pocket with the fused silica reference, brass thumb screws on the front and right faces, knurled lock knob at the front left"
       "1:24-1:56": "XP head's lower housing and the objective side by side under the bridge"
+      "0:04-0:30, 0:42-0:52, 1:09-1:24, 2:10-2:27, 3:22-3:30, 3:40-3:55": "real G200X behind the interview: closed lid's slant with the logo, purple side panel and its white border (two camera set-ups, fixed)"
+      "0:53-0:56": "real G200X, closed, front: lip with the window, two black fittings at its lower corners, the model label, the black pull handle"
+      "0:57.5-1:00.4": "real G200X, lid up, camera on a slider at the right: right side wall's split line and border, the white domed frame from the right, stage, black isolator box under the frame (used for structure from motion)"
+      "3:07-3:11": "real G200X, closed, front right on a slider: slant, logo, purple side panel, window, label, handle (used for structure from motion)"
+    video: "1920 x 1080, 25 fps, uploaded 2023-06-01; downloaded through the lab Pi 2026-12-10; frames in /tmp only"
   - id: S11
     what: "AZoNano video: Agilent G200 Nano Indenter, Features and Capabilities (3:03)"
     url: https://www.youtube.com/watch?v=APgQDW7gWyA
@@ -104,6 +109,29 @@ sources:
     what: "Case Western Reserve University, Swagelok Center nanoindenter page (G200)"
     url: https://engineering.case.edu/research/centers/swagelok-surface-analysis-materials/nanoindentator
     used: "sample tray with four sample positions on pucks"
+  - id: S14
+    what: "National Sun Yat-sen University (NSYSU) joint semiconductor lab, instrument sheet for its KLA G200X (2 pages, in Chinese)"
+    url: https://jls-sat.nsysu.edu.tw/static/file/372/1372/img/851388308.pdf
+    sha256: 72522a351f8b1dd9aab44967ac190a7ebcb58ac6e24a71f78ac2f690f2e0521c
+    used: >-
+      Two photographs of an installed G200X, the only independent real views found: page 1 image 0 (653 x 511 px,
+      sha256 427acc691df55c08d90b842b27f75a6c3e8c6e8644f3eba7639b58365b858b9b), the closed instrument from the front
+      left beside its desk; page 1 image 1 (508 x 563 px, sha256 0dfd64814a630b6b438d0a2cf2263f5e9794dc76eb5b91989b4ae076d3af1b65),
+      the frame, stage and tray from the front with the Minus K isolator's front panel ("Load Adjust", "Vertical
+      Stiffness Adjust", Minus K label) under the frame. Text: Z travel 1.5 mm, "stage range 200 x 200 mm2", 500 mN.
+    note: "photos read in /tmp only, never committed"
+  - id: S15
+    what: "KLA's own G200X product-page renders (620 x 450 px): closed, open and the frame alone"
+    url: https://www.kla.com/products/instruments/nanoindenters/nano-indenter-g200x
+    files:
+      - {name: g200x-closed.jpg, url: "https://www.kla.com/wp-content/uploads/g200x-closed.jpg", sha256: 1fcf1cc15b8cd4d6}
+      - {name: g200x-open.jpg, url: "https://www.kla.com/wp-content/uploads/g200x-open.jpg", sha256: d5247f6ceedb7c12}
+      - {name: instruments_nano-indenter-g200x.jpg, url: "https://www.kla.com/wp-content/uploads/instruments_nano-indenter-g200x.jpg", sha256: de6fbe47d509defd}
+    used: "the same renders as S2 at KLA's own address (sha256 prefixes shown; the files differ from the distributor's copies only in encoding); read through the lab Pi because kla.com serves a script challenge to runners"
+  - id: S16
+    what: "Virginia Commonwealth University Nanomaterials Core, KLA G200X page"
+    url: https://nano.vcu.edu/equipment/g200x-nanoindenter/
+    used: "KLA-Nanoindenter.png (851 x 1065 px, sha256 prefix f03e1cf4e6936285) is KLA's open render (S1) cropped; not an independent view"
 key_dimensions:
   # value: model value; source; confidence; uncertainty (mm or the stated unit) where the value is a measurement
   width: {value: 813.0, source: S5, confidence: medium, note: "32 in; the fit's proportions use it as the only scale"}
