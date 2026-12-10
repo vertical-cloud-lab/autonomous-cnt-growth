@@ -21,8 +21,8 @@ vendor_cad:
   drawing:
     url: https://ftp.automationdirect.com/support/drawings/2d/CWBS12-33-30C03.zip
 reconstruction:
-  - {feature: "width", value_mm: "44.8", source: "AD drawing", confidence: high}
-  - {feature: "height", value_mm: "78.4 (base 78.0, mounting holes 4.5 on 35 x 70)", source: "AD drawing", confidence: high}
-  - {feature: "depth", value_mm: "101.2 from the rail face, 7.0 base", source: "AD drawing", confidence: high}
-  - {feature: "vendor STEP extents", value_mm: "44.8 x 78.4 x 137.5: the STEP is 36 mm deeper than the drawing (likely an added front block); the drawing is used", source: "vendor STEP vs AD drawing", confidence: medium}
+  - {feature: "side outline (77 points)", value_mm: "measured on the WEG STEP from AutomationDirect, simplified to 0.25 mm, extruded across 44.8", source: "vendor STEP (CWBS12-33-30C03.STEP, sha256 above)", confidence: high}
+  - {feature: "envelope", value_mm: "44.8 x 78.3 x 137.45 (z -4.55 to 132.9 from the rail face): 137.45 includes the front mirror-contact block", source: "vendor STEP; the same frame and envelope as the safety run's CWBS9-33-30C03 (within 0.12 mm)", confidence: high}
+  - {feature: "AD drawing depth", value_mm: "101.2: the PDF drawing shows the contactor without the front block; the STEP governs (rev 2026-12-10, was 101.2)", source: "AD drawing vs vendor STEP", confidence: medium}
+  - {feature: "front detail (terminals, label, indicator)", value_mm: "not reproduced", source: "", confidence: n/a}
 datums: "see build.py DATUMS (same numbers)"

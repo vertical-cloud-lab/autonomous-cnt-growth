@@ -21,5 +21,6 @@ vendor_cad:
   drawing:
     url: https://ftp.automationdirect.com/support/drawings/2d/FAZ-C6-2-NA-L.zip
 reconstruction:
-  - {feature: "outline", value_mm: "same frame as FAZ-C20-2-NA-L (35.4 x 105 x 60, handle 67.5)", source: "AD drawing of the FAZ-C20-2-NA-L; the vendor STEPs of both have the same extents", confidence: high}
+  - {feature: "side outline (45 points)", value_mm: "measured on Eaton's STEP from AutomationDirect, simplified to 0.25 mm, extruded across 35.4", source: "vendor STEP (FAZ-C6-2-NA-L.STEP, sha256 above); the same outline as FAZ-C20-2-NA-L", confidence: high}
+  - {feature: "rail seat", value_mm: "the 35 mm channel bottom, 5.5 mm in from the housing back; handle tip 67.54 from the rail face (73.04 overall)", source: "vendor STEP sliced", confidence: high}
 datums: "see build.py DATUMS (same numbers)"

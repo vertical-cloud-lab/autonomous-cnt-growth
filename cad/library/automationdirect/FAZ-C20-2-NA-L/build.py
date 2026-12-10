@@ -1,6 +1,7 @@
 """Eaton FAZ-C20-2-NA-L: miniature circuit breaker, 2-pole, 20 A, C curve, 240 VAC/96 VDC, 14 kA, DIN rail (AutomationDirect). Furnace branch.
 
-Reconstruction from the maker's drawing and data (part.yaml lists every number with its source and
+Reconstruction: the side outline measured on the maker's STEP (AutomationDirect download; not committed), extruded
+across the housing width; numbers and sources in part.yaml (part.yaml lists every number with its source and
 confidence). Frame: DIN-rail device frame: X along the rail (width centered on x = 0), Y up the panel (the rail's center line at y = 0), Z out of the panel; z = 0 is the rail's front (top-hat) face, where the device's back seats.
 
     build(source="auto") -> (cq.Workplane, source used); drawing() -> cq.Workplane; DATUMS
@@ -17,24 +18,28 @@ sys.path.insert(0, str(HERE.parents[1]))
 import libcad  # noqa: E402
 from libcad import box  # noqa: E402
 WIDTH = 35.4
-BODY = (105.0, 44.0)            # (height, depth from the rail face)
-FRONT = (45.0, 43.99, 60.0)            # (height, z0, z1) front step, or None
-TOGGLE = (12.0, 10.0, 67.5)          # (width, height, z1) handle, or None
+SILHOUETTES = [
+    [
+        (-52.42, 1.49), (-52.5, 38.0), (-52.04, 40.1), (-50.2, 42.21), (-48.13, 42.96), (-40.02, 44.0),
+        (-22.63, 44.05), (-22.48, 58.27), (-22.02, 59.3), (-21.07, 59.92), (-11.66, 60.03), (-8.03, 63.78),
+        (0.41, 63.71), (3.48, 67.47), (4.18, 67.54), (6.52, 65.66), (6.59, 64.95), (3.21, 60.76),
+        (3.6, 60.05), (20.51, 60.0), (22.02, 59.3), (22.5, 58.01), (22.66, 44.04), (40.5, 44.0),
+        (48.16, 42.98), (50.75, 41.83), (52.09, 40.01), (52.5, 38.02), (52.45, 1.49), (51.31, -1.05),
+        (48.99, -2.59), (39.59, -5.5), (18.51, -5.5), (17.24, -4.81), (15.3, -1.47), (17.91, -0.79),
+        (17.76, 0.0), (-17.2, 0.0), (-17.46, -1.02), (-14.5, -4.0), (-14.5, -5.5), (-33.99, -5.5),
+        (-39.71, -4.79), (-49.43, -2.24), (-51.22, -0.96),
+    ],
+]  # (y, z) outlines seen along X, measured on the vendor STEP (X = STEP z + 8.85, Y = STEP x - 40, Z = STEP y - 5.5; the rail face is the 35 mm channel bottom, 5.5 mm in; points within 0.2 mm under it set on it), simplified to 0.25 mm
 
 
 def drawing() -> cq.Workplane:
-    w, (h, d) = WIDTH, BODY
-    s = box(-w / 2, w / 2, -h / 2, h / 2, 0.0, d)
-    if FRONT:
-        fh, z0, z1 = FRONT
-        s = s.union(box(-w / 2, w / 2, -fh / 2, fh / 2, z0, z1))
-    if TOGGLE:
-        tw, th, z1 = TOGGLE
-        z0 = (FRONT[2] if FRONT else d) - 0.01
-        s = s.union(box(-tw / 2, tw / 2, -th / 2, th / 2, z0, z1))
-    # DIN clip channel across the back (the rail's 35 mm crown sits in it)
-    s = s.cut(box(-w / 2 - 1, w / 2 + 1, -12.5, 12.5, -0.01, 0.0 + 0.01))
-    return s
+    """The measured side outline extruded across the housing width (front detail such as terminals and labels is
+    not reproduced)."""
+    out = None
+    for outline in SILHOUETTES:
+        prof = cq.Workplane("YZ", origin=(-WIDTH / 2, 0, 0)).polyline(outline).close().extrude(WIDTH)
+        out = prof if out is None else out.union(prof)
+    return out
 
 
 DATUMS = {"rail_seat": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, -1.0), "mates": "automationdirect/DN-R35S1-2 crown"},

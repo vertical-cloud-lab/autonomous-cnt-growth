@@ -21,6 +21,6 @@ vendor_cad:
   drawing:
     url: https://ftp.automationdirect.com/support/drawings/2d/DN-EB35.zip
 reconstruction:
-  - {feature: "width x height x depth", value_mm: "9.0 x 58.0 x 39.7", source: "vendor STEP extents (DN-EB35; the smaller pack is the same part)", confidence: high}
-  - {feature: "profile", value_mm: "drawn as a block", source: "agent simplification (no mating role beyond the rail and width)", confidence: low}
+  - {feature: "geometry", value_mm: "automationdirect/DN-EB35 (the safety run's outline measured on DN-EB35.STEP)", source: "same STEP for both part numbers (sha256 above equals DN-EB35's)", confidence: high}
+  - {feature: "envelope", value_mm: "9.0 x 58.0 x 39.7", source: "vendor STEP", confidence: high}
 datums: "see build.py DATUMS (same numbers)"

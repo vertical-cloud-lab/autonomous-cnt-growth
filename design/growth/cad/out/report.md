@@ -1,6 +1,6 @@
 # Growth module CAD report
 
-Built by `design/growth/cad/model.py` at commit `7069b12` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
+Built by `design/growth/cad/model.py` at commit `b198c10` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
 
 | Part | Material | Volume (cm3) | Mass (g) | BOM line | Assembly step |
 |---|---|---|---|---|---|
@@ -70,19 +70,19 @@ Built by `design/growth/cad/model.py` at commit `7069b12` (the commit before the
 | furnace_riser | aluminum 6061 | 1703.0 | 4598 | G61 | 5 |
 | furnace_riser_screws | stainless 18-8 | 6.5 | not modeled | G61b | 5 |
 | furnace_riser_screws_low | stainless 18-8 | 7.5 | not modeled | G61c | 5 |
-| controls_hangers | aluminum 6061 | 431.0 | 1164 | G70b | 1 |
-| controls_hanger_screws | stainless 18-8 | 3.4 | not modeled | G70h | 1 |
-| controls_box | steel, ANSI 61 gray | 2221.3 | not modeled | G80 | 1 |
-| controls_subpanel | steel, white | 198.9 | not modeled | G80a | 1 |
-| controls_din | steel | 26.9 | not modeled | G80b | 1 |
-| contactors | envelope | 1411.2 | not modeled | G85 | 1 |
-| breakers | envelope | 379.9 | not modeled | G80c | 1 |
-| psu_24v | envelope | 422.0 | not modeled | G82 | 1 |
-| terminal_blocks | envelope | 266.2 | not modeled | G80e | 1 |
-| limit_controllers | envelope | 307.8 | not modeled | G83 | 1 |
-| heater_supply | envelope | 2031.7 | not modeled | G84 | 1 |
-| daq | envelope | 371.1 | not modeled | G81 | 1 |
-| daq_screws | stainless 18-8 | 0.5 | not modeled | G81a | 1 |
+| controls_hangers | aluminum 6061 | 431.0 | 1164 | G70b | 3 |
+| controls_hanger_screws | stainless 18-8 | 3.4 | not modeled | G70h | 3 |
+| controls_box | steel, ANSI 61 gray | 2221.3 | not modeled | G80 | 3 |
+| controls_subpanel | steel, white | 198.9 | not modeled | G80a | 3 |
+| controls_din | steel | 26.9 | not modeled | G80b | 3 |
+| contactors | envelope | 1447.8 | not modeled | G85 | 3 |
+| breakers | envelope | 404.3 | not modeled | G80c | 3 |
+| psu_24v | envelope | 422.0 | not modeled | G82 | 3 |
+| terminal_blocks | envelope | 215.4 | not modeled | G80e | 3 |
+| limit_controllers | envelope | 307.8 | not modeled | G83 | 3 |
+| heater_supply | envelope | 2031.7 | not modeled | G84 | 3 |
+| daq | envelope | 371.1 | not modeled | G81 | 3 |
+| daq_screws | stainless 18-8 | 0.5 | not modeled | G81a | 3 |
 
 | Check | Result | Detail |
 |---|---|---|

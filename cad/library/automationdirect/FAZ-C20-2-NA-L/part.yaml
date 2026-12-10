@@ -21,8 +21,8 @@ vendor_cad:
   drawing:
     url: https://ftp.automationdirect.com/support/drawings/2d/FAZ-C20-2-NA-L.zip
 reconstruction:
-  - {feature: "width", value_mm: "35.4 (2 x 17.7)", source: "AD drawing", confidence: high}
-  - {feature: "height", value_mm: "105.0", source: "AD drawing", confidence: high}
-  - {feature: "body depth / front step", value_mm: "44.0 / 45.0 tall to 60.0", source: "AD drawing", confidence: high}
-  - {feature: "handle", value_mm: "to 67.5 (7.5 past the front)", source: "AD drawing", confidence: medium}
+  - {feature: "side outline (45 points)", value_mm: "measured on Eaton's STEP from AutomationDirect, simplified to 0.25 mm, extruded across 35.4", source: "vendor STEP (FAZ-C20-2-NA-L.STEP, sha256 above)", confidence: high}
+  - {feature: "rail seat", value_mm: "the 35 mm channel bottom, 5.5 mm in from the housing back; handle tip 67.54 from the rail face (73.04 overall)", source: "vendor STEP sliced", confidence: high}
+  - {feature: "body / front step / handle", value_mm: "105 tall to 43.5; 45 tall to 59.9; handle to 67.54 (from the rail face)", source: "vendor STEP sliced", confidence: high}
+  - {feature: "handle position", value_mm: "drawn as in the STEP (OFF or ON not checked)", source: "vendor STEP", confidence: medium}
 datums: "see build.py DATUMS (same numbers)"

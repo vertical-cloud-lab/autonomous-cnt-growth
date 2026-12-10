@@ -1,6 +1,7 @@
 """DINnector DN-EC1210MN: end cover for DN-T12/DN-T10, gray, pack of 25 (AutomationDirect).
 
-Reconstruction from the maker's drawing and data (part.yaml lists every number with its source and
+Reconstruction: the side outline measured on the maker's STEP (AutomationDirect download; not committed), extruded
+across the housing width; numbers and sources in part.yaml (part.yaml lists every number with its source and
 confidence). Frame: DIN-rail device frame: X along the rail (width centered on x = 0), Y up the panel (the rail's center line at y = 0), Z out of the panel; z = 0 is the rail's front (top-hat) face, where the device's back seats.
 
     build(source="auto") -> (cq.Workplane, source used); drawing() -> cq.Workplane; DATUMS
@@ -17,24 +18,22 @@ sys.path.insert(0, str(HERE.parents[1]))
 import libcad  # noqa: E402
 from libcad import box  # noqa: E402
 WIDTH = 3.5
-BODY = (44.0, 35.0)            # (height, depth from the rail face)
-FRONT = None            # (height, z0, z1) front step, or None
-TOGGLE = None          # (width, height, z1) handle, or None
+SILHOUETTES = [
+    [
+        (-22.0, 24.4), (-11.4, 35.0), (11.4, 35.0), (22.0, 24.4), (20.5, 9.02), (20.5, 3.7),
+        (14.16, 3.66), (14.0, 0.0), (-14.0, 0.0), (-14.16, 3.66), (-20.5, 3.7), (-20.5, 9.02),
+    ],
+]  # (y, z) outlines seen along X, measured on the vendor STEP (X = STEP z - 1.75, Y = STEP x, Z = STEP y, the DN-T12-A convention), simplified to 0.25 mm
 
 
 def drawing() -> cq.Workplane:
-    w, (h, d) = WIDTH, BODY
-    s = box(-w / 2, w / 2, -h / 2, h / 2, 0.0, d)
-    if FRONT:
-        fh, z0, z1 = FRONT
-        s = s.union(box(-w / 2, w / 2, -fh / 2, fh / 2, z0, z1))
-    if TOGGLE:
-        tw, th, z1 = TOGGLE
-        z0 = (FRONT[2] if FRONT else d) - 0.01
-        s = s.union(box(-tw / 2, tw / 2, -th / 2, th / 2, z0, z1))
-    # DIN clip channel across the back (the rail's 35 mm crown sits in it)
-    s = s.cut(box(-w / 2 - 1, w / 2 + 1, -12.5, 12.5, -0.01, 0.0 + 0.01))
-    return s
+    """The measured side outline extruded across the housing width (front detail such as terminals and labels is
+    not reproduced)."""
+    out = None
+    for outline in SILHOUETTES:
+        prof = cq.Workplane("YZ", origin=(-WIDTH / 2, 0, 0)).polyline(outline).close().extrude(WIDTH)
+        out = prof if out is None else out.union(prof)
+    return out
 
 
 DATUMS = {"rail_seat": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, -1.0), "mates": "automationdirect/DN-R35S1-2 crown"},

@@ -15,7 +15,7 @@ Layout (agent-proposed; every part from cad/library, numbers in each part.yaml):
     row C  16 DN-T12-A feed-through terminals, end cover, 2 DN-G10 ground blocks
     every row closed by two DN-EB35 end brackets
   Two Omron E5CC-QX2ASM-800 limit controllers in 45 mm cutouts in the door, in front of row C (they need
-  72 mm behind the door; row A's contactors leave only 59 mm there).
+  72 mm behind the door; row A's contactors, 132.9 mm deep with their front contact block, leave 64 mm there).
   TDK-Lambda Z20-10-U (stage heater supply) and the LabJack T7 sit on the right shelf plate, clear of the
   pump and of the shelf screws; the T7 is screwed down through its end slots (M4, tapped shelf).
 """
@@ -128,19 +128,19 @@ def build(p, P: dict, part) -> dict:
         _CACHE[key] = _build(p, P)
     shapes = _CACHE[key]
     spec = {  # name: (material, color, BOM line, step, explode)
-        "controls_hangers": ("aluminum 6061", "#d0d5da", "G70b", 1, (0, -150, 0)),
-        "controls_hanger_screws": ("stainless 18-8", "#8c939a", "G70h", 1, (0, -260, 0)),
-        "controls_box": ("steel, ANSI 61 gray", "#9a9c9e", "G80", 1, (0, -380, 0)),
-        "controls_subpanel": ("steel, white", "#f2f2f0", "G80a", 1, (0, -520, 0)),
-        "controls_din": ("steel", "#b8bcc0", "G80b", 1, (0, -560, 0)),
-        "contactors": (None, "#5b6670", "G85", 1, (0, -600, 0)),
-        "breakers": (None, "#e9e9e6", "G80c", 1, (0, -600, 0)),
-        "psu_24v": (None, "#c8ccd0", "G82", 1, (0, -600, 0)),
-        "terminal_blocks": (None, "#a7abaf", "G80e", 1, (0, -600, 0)),
-        "limit_controllers": (None, "#2b2b2b", "G83", 1, (0, -700, 0)),
-        "heater_supply": (None, "#d4d6d8", "G84", 1, (0, -300, 0)),
-        "daq": (None, "#cfd4c8", "G81", 1, (0, 0, 120)),
-        "daq_screws": ("stainless 18-8", "#8c939a", "G81a", 1, (0, 0, 200)),
+        "controls_hangers": ("aluminum 6061", "#d0d5da", "G70b", 3, (0, -150, 0)),
+        "controls_hanger_screws": ("stainless 18-8", "#8c939a", "G70h", 3, (0, -260, 0)),
+        "controls_box": ("steel, ANSI 61 gray", "#9a9c9e", "G80", 3, (0, -380, 0)),
+        "controls_subpanel": ("steel, white", "#f2f2f0", "G80a", 3, (0, -520, 0)),
+        "controls_din": ("steel", "#b8bcc0", "G80b", 3, (0, -560, 0)),
+        "contactors": (None, "#5b6670", "G85", 3, (0, -600, 0)),
+        "breakers": (None, "#e9e9e6", "G80c", 3, (0, -600, 0)),
+        "psu_24v": (None, "#c8ccd0", "G82", 3, (0, -600, 0)),
+        "terminal_blocks": (None, "#a7abaf", "G80e", 3, (0, -600, 0)),
+        "limit_controllers": (None, "#2b2b2b", "G83", 3, (0, -700, 0)),
+        "heater_supply": (None, "#d4d6d8", "G84", 3, (0, -300, 0)),
+        "daq": (None, "#cfd4c8", "G81", 3, (0, 0, 120)),
+        "daq_screws": ("stainless 18-8", "#8c939a", "G81a", 3, (0, 0, 200)),
     }
     return {n: part(shapes[n], mat, col, bom, step, explode=ex) for n, (mat, col, bom, step, ex) in spec.items()}
 

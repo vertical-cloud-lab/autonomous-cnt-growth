@@ -21,6 +21,7 @@ vendor_cad:
   drawing:
     url: https://ftp.automationdirect.com/support/drawings/2d/DN-EC1210.zip
 reconstruction:
-  - {feature: "width x height x depth", value_mm: "3.5 x 44.0 x 35.0", source: "vendor STEP extents (DN-EC1210; the smaller pack is the same part)", confidence: high}
-  - {feature: "profile", value_mm: "drawn as a block", source: "agent simplification (no mating role beyond the rail and width)", confidence: low}
+  - {feature: "outline (12 points)", value_mm: "measured on DN-EC1210.STEP, extruded across 3.5", source: "vendor STEP (sha256 above), DN-T12-A axis convention", confidence: high}
+  - {feature: "envelope", value_mm: "3.5 x 44.0 x 35.0", source: "vendor STEP", confidence: high}
+  - {feature: "ribs and recesses", value_mm: "not reproduced: the solid outline has 2.6 x the STEP's volume", source: "", confidence: n/a}
 datums: "see build.py DATUMS (same numbers)"

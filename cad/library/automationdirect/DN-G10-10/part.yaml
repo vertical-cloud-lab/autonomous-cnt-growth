@@ -21,6 +21,7 @@ vendor_cad:
   drawing:
     url: https://ftp.automationdirect.com/support/drawings/2d/DN-G10.zip
 reconstruction:
-  - {feature: "width x height x depth", value_mm: "7.0 x 58.0 x 40.0", source: "vendor STEP extents (DN-G10; the smaller pack is the same part)", confidence: high}
-  - {feature: "profile", value_mm: "drawn as a block", source: "agent simplification (no mating role beyond the rail and width)", confidence: low}
+  - {feature: "side outline (48 points)", value_mm: "measured on DN-G10.STEP, simplified to 0.25 mm, extruded across 7.0", source: "vendor STEP (sha256 above), DN-T12-A axis convention", confidence: high}
+  - {feature: "envelope", value_mm: "7.0 x 58.0 x 40.0 (z -5.5 to 34.5 from the rail face)", source: "vendor STEP", confidence: high}
+  - {feature: "ground spring", value_mm: "its 0.6 mm dip into the rail face drawn flat on it", source: "agent simplification", confidence: medium}
 datums: "see build.py DATUMS (same numbers)"

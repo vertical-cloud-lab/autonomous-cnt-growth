@@ -1,6 +1,7 @@
 """DINnector DN-EB35MN: screw-down end bracket, 9 mm wide, pack of 20 (AutomationDirect).
 
-Reconstruction from the maker's drawing and data (part.yaml lists every number with its source and
+Reconstruction: drawn by automationdirect/DN-EB35/build.py (the same bracket in a pack of 50; both part numbers
+link to the same STEP); numbers and sources in part.yaml (part.yaml lists every number with its source and
 confidence). Frame: DIN-rail device frame: X along the rail (width centered on x = 0), Y up the panel (the rail's center line at y = 0), Z out of the panel; z = 0 is the rail's front (top-hat) face, where the device's back seats.
 
     build(source="auto") -> (cq.Workplane, source used); drawing() -> cq.Workplane; DATUMS
@@ -16,25 +17,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 import libcad  # noqa: E402
 from libcad import box  # noqa: E402
-WIDTH = 9.0
-BODY = (58.0, 39.7)            # (height, depth from the rail face)
-FRONT = None            # (height, z0, z1) front step, or None
-TOGGLE = None          # (width, height, z1) handle, or None
+_SAME = libcad.load_module("automationdirect/DN-EB35")   # same bracket, pack of 50; AutomationDirect serves one STEP for both
+WIDTH = _SAME.WIDTH
 
 
 def drawing() -> cq.Workplane:
-    w, (h, d) = WIDTH, BODY
-    s = box(-w / 2, w / 2, -h / 2, h / 2, 0.0, d)
-    if FRONT:
-        fh, z0, z1 = FRONT
-        s = s.union(box(-w / 2, w / 2, -fh / 2, fh / 2, z0, z1))
-    if TOGGLE:
-        tw, th, z1 = TOGGLE
-        z0 = (FRONT[2] if FRONT else d) - 0.01
-        s = s.union(box(-tw / 2, tw / 2, -th / 2, th / 2, z0, z1))
-    # DIN clip channel across the back (the rail's 35 mm crown sits in it)
-    s = s.cut(box(-w / 2 - 1, w / 2 + 1, -12.5, 12.5, -0.01, 0.0 + 0.01))
-    return s
+    """DN-EB35's outline, measured on DN-EB35.STEP (sha256 266324a6...7389, the file both part numbers link to)."""
+    return _SAME.drawing()
 
 
 DATUMS = {"rail_seat": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, -1.0), "mates": "automationdirect/DN-R35S1-2 crown"},
