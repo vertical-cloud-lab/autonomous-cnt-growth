@@ -107,7 +107,8 @@ DATUMS = {
                       "note": "hold the housing to the raised cover; inserted from the box side"},
     "front_face": {"origin": (0.0, 0.0, D_TOTAL), "normal": (0.0, 0.0, 1.0)},
     "sensor_vent": {"origin": (GRILLE["x"], GRILLE["y_top"] - 2 * GRILLE["pitch"], D_TOTAL), "normal": (0.0, 0.0, 1.0),
-                    "note": "grille center; gas also enters through the 10 side and 5 bottom slots; keep unobstructed"},
+                    "note": "grille center; gas also enters through the 10 side and 5 bottom slots; keep unobstructed. "
+                            "For hydrogen or methane mount high, about 1 ft (0.3 m) below the ceiling (GD-6 manual p. 7)"},
     "display": {"origin": (DISPLAY["x"], DISPLAY["y"], D_TOTAL), "normal": (0.0, 0.0, 1.0), "note": "3-digit LED display behind the dark window"},
     "status_led": {"origin": (LED["x"], LED["y"], D_TOTAL), "normal": (0.0, 0.0, 1.0)},
     "cover_screw": {"origin": (SCREW["x"], SCREW["y"], D_TOTAL), "axis": (0.0, 0.0, 1.0),

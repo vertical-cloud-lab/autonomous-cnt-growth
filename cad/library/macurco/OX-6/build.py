@@ -17,8 +17,8 @@ import libcad as L  # noqa: E402
 
 _GD6 = L.load_module("macurco/GD-6")
 DATUMS = {k: dict(v) for k, v in _GD6.DATUMS.items()}
-DATUMS["sensor_vent"]["note"] = ("grille center; gas also enters through the 10 side and 5 bottom slots; mount at breathing "
-                                 "height (4 to 6 ft) and keep unobstructed")
+DATUMS["sensor_vent"]["note"] = ("grille center; gas also enters through the 10 side and 5 bottom slots; keep unobstructed. "
+                                 "Mount at breathing level, about 5 ft (1.5 m) above the floor (OX-6 manual p. 7)")
 PART_STYLE = _GD6.PART_STYLE
 
 
