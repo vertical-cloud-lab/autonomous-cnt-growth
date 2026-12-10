@@ -21,26 +21,26 @@
   ],
   [
    "sleeve",
-   -98.59,
+   -98.49,
    -78.59,
    3.38
   ],
   [
    "taper",
-   -100.59,
-   -98.59,
+   -101.89,
+   -98.49,
    2.69
   ],
   [
    "armor",
    -140.0,
-   -100.59,
+   -101.89,
    2.0
   ]
  ],
  "per_plug": {
   "excitation": {
-   "pixels": 11662,
+   "pixels": 11692,
    "knurl": {
     "flutes_best": 31,
     "flutes_top3": [
@@ -59,13 +59,13 @@
    },
    "armor": {
     "window_z": [
-     -112.0,
-     -102.0
+     -113.29,
+     -103.29
     ],
     "period_per_theta_band": [
      [
       60,
-      2.501
+      2.418
      ],
      [
       70,
@@ -73,42 +73,42 @@
      ],
      [
       80,
-      2.487
-     ],
-     [
-      90,
       2.506
      ],
      [
+      90,
+      2.521
+     ],
+     [
       100,
-      2.455
+      2.482
      ],
      [
       110,
-      2.497
+      2.436
      ],
      [
       120,
-      2.874
+      2.771
      ],
      [
       130,
-      2.601
+      2.703
      ],
      [
       140,
-      2.56
+      2.525
      ],
      [
       150,
-      2.659
+      2.686
      ],
      [
       160,
-      3.027
+      2.965
      ]
     ],
-    "median_full_period": 2.506,
+    "median_full_period": 2.521,
     "half_period_bands": []
    },
    "sleeve_dark_blobs": [
@@ -122,7 +122,7 @@
    ]
   },
   "collection": {
-   "pixels": 10550,
+   "pixels": 10583,
    "knurl": {
     "flutes_best": 30,
     "flutes_top3": [
@@ -161,56 +161,56 @@
    },
    "armor": {
     "window_z": [
-     -112.0,
-     -102.0
+     -113.29,
+     -103.29
     ],
     "period_per_theta_band": [
      [
       60,
-      2.237
+      2.648
      ],
      [
       70,
-      2.241
+      2.174
      ],
      [
       80,
-      2.295
+      2.374
      ],
      [
       90,
-      2.272
+      2.291
      ],
      [
       100,
-      2.295
+      2.308
      ],
      [
       110,
-      2.349
+      2.366
      ],
      [
       120,
-      1.174
+      1.179
      ],
      [
       130,
-      1.2
+      1.189
      ],
      [
       140,
-      1.226
+      1.225
      ],
      [
       150,
-      2.516
+      2.445
      ],
      [
       160,
-      2.606
+      2.56
      ]
     ],
-    "median_full_period": 2.295,
+    "median_full_period": 2.37,
     "half_period_bands": [
      120,
      130,
@@ -449,6 +449,53 @@
   },
   "note": "P2 is the P1 photograph at 0.400 scale (a resolution check). The flat-level fit above put the collection step at -80.56 with a 2.88 mm blur because that plug's sleeve profile slopes; the local fit is used."
  },
+ "taper_P1_collection": {
+  "view": "P1",
+  "plug": "collection",
+  "blur_fixed_mm": 1.24,
+  "taper_len": 3.39,
+  "taper_sigma_fit": 0.29,
+  "armor_start_z": -101.89,
+  "taper_start_z": -98.51,
+  "rms_mm": 0.0257,
+  "rms_profile_T_rms_armorstart": [
+   [
+    0.0,
+    0.0364,
+    -100.6
+   ],
+   [
+    1.0,
+    0.0303,
+    -100.79
+   ],
+   [
+    2.0,
+    0.028,
+    -101.26
+   ],
+   [
+    3.0,
+    0.026,
+    -101.72
+   ],
+   [
+    4.0,
+    0.0264,
+    -102.16
+   ],
+   [
+    5.0,
+    0.031,
+    -102.57
+   ],
+   [
+    6.0,
+    0.0389,
+    -102.95
+   ]
+  ]
+ },
  "same_photograph": {
   "P1_to_P2": {
    "matches": 138,
@@ -477,52 +524,52 @@
   "excitation": {
    "armor": {
     "window_z": [
-     -112.0,
-     -102.0
+     -113.29,
+     -103.29
     ],
     "period_per_theta_band": [
      [
       60,
-      1.942
+      1.933
      ],
      [
       70,
-      2.054
+      2.016
      ],
      [
       80,
-      1.995
+      2.054
      ],
      [
       90,
-      2.029
+      2.051
      ],
      [
       100,
-      2.02
-     ],
-     [
-      110,
-      1.992
-     ],
-     [
-      120,
-      2.032
-     ],
-     [
-      130,
-      2.013
-     ],
-     [
-      140,
       2.001
      ],
      [
+      110,
+      1.98
+     ],
+     [
+      120,
+      2.02
+     ],
+     [
+      130,
+      2.035
+     ],
+     [
+      140,
+      2.016
+     ],
+     [
       150,
-      2.058
+      2.074
      ]
     ],
-    "median_full_period": 2.016,
+    "median_full_period": 2.018,
     "half_period_bands": []
    },
    "knurl_flutes_best": 34,
@@ -535,8 +582,8 @@
   "collection": {
    "armor": {
     "window_z": [
-     -112.0,
-     -102.0
+     -113.29,
+     -103.29
     ],
     "period_per_theta_band": [
      [
@@ -549,38 +596,38 @@
      ],
      [
       80,
-      2.759
+      2.627
      ],
      [
       90,
-      3.996
+      2.825
      ],
      [
       100,
-      2.104
+      2.074
      ],
      [
       110,
-      1.93
+      1.936
      ],
      [
       120,
-      1.886
+      1.891
      ],
      [
       130,
-      1.916
+      1.913
      ],
      [
       140,
-      1.968
+      1.933
      ],
      [
       150,
-      2.023
+      1.977
      ]
     ],
-    "median_full_period": 2.064,
+    "median_full_period": 2.026,
     "half_period_bands": []
    },
    "knurl_flutes_best": 20,
@@ -595,15 +642,15 @@
  "closed_loop_on_render": {
   "model": {
    "flutes": 30,
-   "armor_pitch": 2.4
+   "armor_pitch": 2.45
   },
   "excitation": {
    "flutes_best": 31,
-   "armor_median_full_period": 2.398
+   "armor_median_full_period": 2.45
   },
   "collection": {
    "flutes_best": 31,
-   "armor_median_full_period": 2.403
+   "armor_median_full_period": 2.45
   }
  }
 }

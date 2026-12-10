@@ -47,7 +47,8 @@ details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch and an 18 mm
      extent and the armor's pitch. Dark blobs give the sleeve holes. The step model fitted to each plug's
      own profile gives its step positions, fitted in a window around each step with a sloped level on
      each side (`local_steps`). As a closed-loop check, the same analyses run on the model's render
-     through P1's camera return 31 flutes (model 30) and a 2.40 mm pitch (model 2.4).
+     through P1's camera return 31 flutes (model 30) and a 2.45 mm pitch (model 2.45). The armor window
+     starts 1.4 mm behind the armor; one that reaches into the taper reads the render's pitch 2 % long.
    - [`recon/side_residuals.py`](recon/side_residuals.py): signed residuals along each body edge test the
      drawing's width and length against the product sheet. The test is weak:
      [`recon/closed_loop_width.py`](recon/closed_loop_width.py) renders a body of known width through
@@ -126,10 +127,11 @@ Values are in mm. "Drawn" means Ocean's drawing; the model keeps every printed d
 | plain ring behind the knurl | none | P1: 2.05 (collection), 2.2 (excitation); P5 1.2 at 1.25 mm/px | 2.1 | 0.5 | Nut length less band and knurl. |
 | knurl flute count | none | P1: 30 on the collection nut (29 to 32 per 0.5 mm slice); the excitation nut gives 28 to 32 from two or three slices | 30 | 2 | The earlier estimate was 40. |
 | plug sleeve diameter | none | P1 6.75 (P2 6.85) | 6.76 | 0.12 (1.8 %) | The video unit's sleeve is hexagonal; its projected width in V2 is 6.68. |
-| sleeve length with taper | none | P1 collection: step −78.55 to the armor at −100.6 (armor step center −100.19 local, −100.55 with an explicit taper) | 22.0 | 1.0 | The excitation's armor starts 2.9 mm further back while its hole is level with the collection's: its connector body is about 3 mm longer at the rear. P5 reads 18.7 between step centers (P1 21.6). |
+| sleeve length with taper | none | P1 collection: nut step −78.55 to the armor at −101.89 (taper fit) | 23.3 | 1.0 | The excitation's armor starts about 2.9 mm further back while its hole is level with the collection's: its connector body is about 3 mm longer at the rear. P5 reads 18.7 between step centers (P1 21.6). |
+| sleeve taper length | none | P1 collection: 3.39 ± 0.29, a linear ramp blurred like the same plug's nut step | 3.4 | 1.0 | The rms is within 5 % of its minimum from 2.5 to 4.5. The excitation plug's step blur is too wide to tell. |
 | sleeve hole | none | P1: z = −93.44 at 73° (collection), −93.35 at 171° (excitation); dark spots 1.2 and 2.0 long | Ø1.5, 14.9 behind the step | 0.5, 0.7 | 34.9 behind the body's rear face on both plugs. The angles are as photographed: the sleeves turn with the cables. |
 | armored cable diameter | none | P1 4.00 (P2 4.17) | 4.00 | 0.13 (3 %) | Over the 2 % target: the cables leave the axis within a few mm. |
-| armor pitch | none | P1: 2.30 (collection), 2.51 (excitation) | 2.4 | 0.2 | Two crests per pitch, as in interlocked armor; at some angles the half period (1.2) dominates. The earlier estimate of 1.3 was the crest spacing. The video unit's armor reads 2.0 (below). |
+| armor pitch | none | P1: 2.37 (collection), 2.52 (excitation) | 2.45 | 0.2 | Two crests per pitch, as in interlocked armor; at some angles the half period (1.2) dominates. The earlier estimate of 1.3 was the crest spacing. The video unit's armor reads 2.0 (below). |
 | kit label (video unit) | none | V2: X −13.9 to 4.9, Z −57.2 to −14.0 | 43.2 x 18.8 | 0.3 | It ends where the chamfer starts and covers the engraving and both screws. |
 | engraving | none | P1 map (part.yaml `fitted`) | `MARK_POS` | 0.3 | Fonts and the logo are stand-ins at the measured size and place. |
 | shaft window diameter | none | P1: dark ring at r 3.05 on the tip plane | 6.2 | 0.3 | The ring's outer edge lands on the drawn chamfer. |
@@ -137,7 +139,7 @@ Values are in mm. "Drawn" means Ocean's drawing; the model keeps every printed d
 **Two connector sets.** The unit in Ocean's 2026 video (V2, SN ORP-000145) carries different fiber
 connectors from the unit in the product photographs. Its sleeves are hexagonal: flat facets and lengthwise
 edges show at 0:06.5 and 0:09.0, and no hole is visible. Its armor is finer, with a 2.0 mm period in V2
-(the same analysis gives 2.3 to 2.5 in P1). The model follows the product photographs. Which set a new
+(the same analysis gives 2.37 and 2.52 in P1). The model follows the product photographs. Which set a new
 unit ships with is not known. The envelope is the same either way, within the sleeve's 6.7 to 6.9 mm width.
 
 Against the guide's targets: the envelope and mating features (body, boss, M7 seat, shaft, receptacles,
@@ -145,7 +147,7 @@ barrel, collar) are Ocean's drawn values. The photos are consistent with them, t
 1 % (shaft, barrel), the body's width only to ±0.4 mm (the closed-loop test). Of the visible features
 that are not drawn, the plug grip and sleeve meet the 2 % target, counting P1's ±3 % focal-length
 uncertainty ([`recon/plug_f_sensitivity.py`](recon/plug_f_sensitivity.py)). The knurl, the band length, the armor
-pitch, the plain ring and the holes are now measured, to between 5 and 25 %. The armor diameter (3 %) and the estimates
+pitch, the plain ring, the taper and the holes are now measured, to between 5 and 30 %. The armor diameter (3 %) and the estimates
 below don't meet the target.
 
 ## What the evidence pins down, and what is still guessed
@@ -159,7 +161,7 @@ below don't meet the target.
   (X = +0.64). Both are engraved in P1.
 - Plug and cable diameters, and each plug's step from the nut to the sleeve.
 - The nut's layout: front band 4.4, knurl 9.5 with 30 flutes, then a 2.1 mm plain ring (16.0 in all). The
-  armor pitch is 2.4, with two crests per pitch, and each sleeve has a hole 14.9 mm behind the step.
+  armor pitch is 2.45, with two crests per pitch, and each sleeve has a hole 14.9 mm behind the step.
 - Engraving layout; the kit label's place and size; the window bore.
 - The video focal length (VGGT and the silhouette agree).
 
@@ -167,7 +169,6 @@ below don't meet the target.
 - The diameter of the nut's front band (9.3). Its limb is hidden by the body or the other plug in every
   view; the M8 thread forces Ø ≥ 9.0.
 - Whether the 2.1 mm plain ring behind the knurl belongs to the nut or to the connector body.
-- Taper length (2.0, bounded below 4).
 - The armor's ridges, drawn as rings (a main groove and an interlock lip) rather than a helix.
 - Shaft window recess (0.6).
 - LWD-47 lens recess (3.0 ± 2). P3 shows the bore wall, but its bottom edge doesn't resolve: picks
@@ -228,11 +229,12 @@ from `build.DATUMS`:
 - **Frame.** Nothing in `design/` imports this part's `DATUMS` (checked 2026-12-10). Any placement that
   used the old origin or `focus` (0, 0, 57.0) must move.
 - **Space claim.**
-  - The assembly runs 199.0 mm from where the armor leaves the plugs (z = −100.6) to the barrel's
-    front, and 246.0 mm to the focus.
-  - Behind the body's rear face, the plugs take 42.1 mm. The excitation plug in P1 reaches about
-    44.6 mm: its connector body is about 3 mm longer at the rear. Allow a 50 mm bend radius for the two Ø4.0 armored cables (estimated),
-    which exit along −Z at X = −10.36 and +0.64: about 92 mm.
+  - The assembly runs 200.3 mm from where the armor leaves the plugs (z = −101.9) to the barrel's
+    front, and 247.3 mm to the focus.
+  - Behind the body's rear face, the plugs take 43.4 mm. The excitation plug in P1 reaches about
+    46.3 mm: its connector body is about 3 mm longer at the rear. Allow a 50 mm bend radius for the
+    two Ø4.0 armored cables (estimated), which exit along −Z at X = −10.36 and +0.64: about 93 mm
+    (96 mm for the excitation cable).
 - **Mounting and viewport.**
   - Clamp on the Ø25.4 barrel: 44.1 mm of length between the rear chamfer (z = 32.98) and the collar
     (z = 77.06).

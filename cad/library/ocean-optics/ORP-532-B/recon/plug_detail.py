@@ -10,14 +10,16 @@ intensity on the surface as a function of (z, theta) per plug. theta is the angl
 - knurl: for each 0.5 mm slice in z, the intensity over the visible arc is resampled on a 0.5 deg grid,
   high-passed (15 deg box), and its periodogram evaluated at integer flute counts n = 20..60; the knurl's
   extent is where the peak power exceeds half its maximum;
-- armor: periodogram in z of the intensity in 10 deg theta bands over z -112 to -102 (just behind the
-  sleeve, where the cables still follow the plug axes);
+- armor: periodogram in z of the intensity in 10 deg theta bands over a 10 mm window starting 1.4 mm behind
+  the model's armor start (just behind the sleeve, where the cables still follow the plug axes; a window
+  that reaches the taper biases the render's own pitch by +2 %);
 - hole: dark blobs on the sleeve after subtracting a median background;
 - steps: the blurred step model of plug_profile.py fitted to each plug's own outer-limb profile (z positions
   only: each plug's radii carry the shared pose offset that the summed profile cancels). That model has flat
   levels; the collection sleeve's profile slopes (r 4.08 to 3.77 over 15 mm), which pulled its nut step 2 mm
   back with an inflated blur. local_steps() therefore fits each step again in a window around it, with a
   sloped level on each side, and reports how much the window's ends move it. Those are the values used.
+- taper: taper_fit() models the sleeve's rear end as a linear ramp blurred like the same plug's nut step.
 The images live in /tmp/views (Ocean's photographs are not committed; see sources.yaml). If
 /tmp/fit-orp/P1_sidebyside.png exists (xvfb-run -a python recon/sidebyside.py P1), the same analyses run on
 the model's render through the same camera as a closed-loop check of the method.
@@ -109,7 +111,17 @@ def knurl(q):
             "best_n_per_slice": {f"{a + 0.25:.2f}": int(ns[np.argmax(S[i])]) for i, a in enumerate(zb) if on[i]}}
 
 
-def armor_pitch(q, za=-112.0, zb=-102.0):
+ARMOR_GAP, ARMOR_WIN = 1.4, 10.0      # window from 1.4 to 11.4 mm behind the model's armor start
+
+
+def armor_window():
+    z_armor = zones()[-1][2]
+    return z_armor - ARMOR_GAP - ARMOR_WIN, z_armor - ARMOR_GAP
+
+
+def armor_pitch(q, za=None, zb=None):
+    if za is None or zb is None:
+        za, zb = armor_window()
     m = q["zone"] == 4
     z, th, I = q["z"][m], q["th"][m], q["I"][m]
     rows = []
@@ -208,6 +220,38 @@ def local_steps(view="P1"):
     return out
 
 
+def taper_fit(view="P1", name="collection", window=(-110.0, -90.0), z3=-101.0):
+    """The sleeve's rear taper: a linear ramp from the sleeve level to the armor level, convolved with a Gaussian
+    whose width is fixed at the same plug's nut-step blur (local_steps), both levels sloped. Fits the taper
+    length T and the armor start, and profiles the rms over T. Only the collection plug in P1 has a usable
+    nut-step blur (the excitation's is inflated to 2.7 mm, P2's is unstable)."""
+    from scipy.ndimage import gaussian_filter1d
+    from scipy.optimize import curve_fit
+    pp = json.load(open(HERE / "plug_profile.json"))
+    s_fix = local_steps(view)[name]["nut_step"]["blur_mm"]
+    a = np.array(pp[view][name], float)
+    ok = np.isfinite(a[:, 1]) & (a[:, 0] > window[0]) & (a[:, 0] < window[1])
+    z, r = a[ok, 0], a[ok, 1]
+    zz = np.arange(-130, -70, 0.02)
+
+    def model(z_, a1, b1, a2, b2, z3_, T):
+        w = np.clip((zz - z3_) / max(T, 1e-3), 0, 1)
+        D = w * (a1 + b1 * (zz - z3_)) + (1 - w) * (a2 + b2 * (zz - z3_))
+        return np.interp(z_, zz, gaussian_filter1d(D, s_fix / 0.02))
+    p0 = [r[z > z3 + 5].mean(), 0, r[z < z3 - 3].mean(), 0, z3, 2.0]
+    p, cov = curve_fit(model, z, r, p0=p0, bounds=([0, -1, 0, -1, z3 - 6, 0.0], [10, 1, 10, 1, z3 + 6, 10]))
+    prof = []
+    for T in (0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0):
+        q, _ = curve_fit(lambda z_, a1, b1, a2, b2, z3_: model(z_, a1, b1, a2, b2, z3_, T), z, r, p0=p[:5],
+                         bounds=([0, -1, 0, -1, z3 - 8], [10, 1, 10, 1, z3 + 8]))
+        prof.append([T, round(float(np.sqrt(np.mean((model(z, *q, T) - r) ** 2))), 4), round(float(q[4]), 2)])
+    return {"view": view, "plug": name, "blur_fixed_mm": s_fix, "taper_len": round(float(p[5]), 2),
+            "taper_sigma_fit": round(float(np.sqrt(cov[5, 5])), 2), "armor_start_z": round(float(p[4]), 2),
+            "taper_start_z": round(float(p[4] + p[5]), 2),
+            "rms_mm": round(float(np.sqrt(np.mean((model(z, *p) - r) ** 2))), 4),
+            "rms_profile_T_rms_armorstart": prof}
+
+
 def same_photo(a_path, b_path):
     import cv2
     a = cv2.imread(a_path, cv2.IMREAD_GRAYSCALE); b = cv2.imread(b_path, cv2.IMREAD_GRAYSCALE)
@@ -242,6 +286,7 @@ if __name__ == "__main__":
         res["per_plug"][name] = {"pixels": int(q["z"].size), "knurl": knurl(q), "armor": armor_pitch(q), "sleeve_dark_blobs": sleeve_holes(q)[:3]}
     res["per_plug_steps_P1"] = per_plug_steps("P1")
     res["per_plug_steps_local"] = {v: local_steps(v) for v in ("P1", "P2")}
+    res["taper_P1_collection"] = taper_fit("P1", "collection")
     res["per_plug_steps_local"]["note"] = ("P2 is the P1 photograph at 0.400 scale (a resolution check). The flat-level "
                                            "fit above put the collection step at -80.56 with a 2.88 mm blur because that "
                                            "plug's sleeve profile slopes; the local fit is used.")
