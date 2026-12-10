@@ -40,8 +40,10 @@ STEM_D = 0.50 * IN                   # scaled from the drawing, medium
 BELLOWS_EFF_D = 37.0                 # upper bound for the pressure area: the body bore (not on the drawing)
 
 
-def own(stroke: float = 0.0):
-    f = kf.flange(bore=SHAFT_D + 1.0, groove=False)
+def own(stroke: float = 0.0, knob: bool = True):
+    """knob=False leaves the ball knob off (it unscrews from the stem): the stem then ends at the
+    ball's center, where a push pad threads on (assumption: the knob's thread is not on the drawing)."""
+    f = kf.flange(bore=SHAFT_D + 1.0, groove=True)
     neck = cq.Workplane("XY").circle(NECK_D / 2).extrude(-(NECK_LEN + 1)).translate((0, 0, -kf.DEPTH + 0.5))
     z_body0 = -kf.DEPTH - NECK_LEN
     body = cq.Workplane("XY").circle(BODY_D / 2).extrude(-(BODY_END + z_body0) + 0.01).translate((0, 0, z_body0))
@@ -60,6 +62,9 @@ def own(stroke: float = 0.0):
         z = tip_z - HOLE_1 - k * HOLE_PITCH
         shaft = shaft.cut(cq.Workplane("XZ").center(0, z).circle(D_632 / 2).extrude(10, both=True))
     knob_end = -(BODY_END + KNOB_OUT - s)
+    if not knob:
+        stem = cq.Workplane("XY").circle(STEM_D / 2).extrude(-(KNOB_OUT - s - KNOB_D / 2) - 1).translate((0, 0, -BODY_END + 1))
+        return f.union(neck).union(body).union(cap).union(lock).union(shaft).union(stem)
     stem = cq.Workplane("XY").circle(STEM_D / 2).extrude(-(KNOB_OUT - s - KNOB_D / 2) - 2).translate((0, 0, -BODY_END + 1))
     ball = cq.Workplane("XY").sphere(KNOB_D / 2).translate((0, 0, knob_end + KNOB_D / 2))
     return f.union(neck).union(body).union(cap).union(lock).union(shaft).union(stem).union(ball)
@@ -93,6 +98,8 @@ def datums(stroke: float = 0.0) -> dict:
         "shaft_hole_2": dict(origin=(0.0, 0.0, tip - HOLE_1 - HOLE_PITCH), normal=(0, 1, 0)),
         "body_back": dict(origin=(0.0, 0.0, -BODY_END), normal=(0, 0, -1)),
         "knob_end": dict(origin=(0.0, 0.0, -(BODY_END + KNOB_OUT - stroke)), normal=(0, 0, -1)),
+        "stem_end": dict(origin=(0.0, 0.0, -(BODY_END + KNOB_OUT - stroke) + KNOB_D / 2), normal=(0, 0, -1),
+                         note="the stem's end with the knob off (own(knob=False)); stem dia 12.7"),
     }
 
 

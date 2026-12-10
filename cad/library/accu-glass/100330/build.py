@@ -25,17 +25,24 @@ BODY_T = 0.50 * IN - HEAD_H                 # drawing .50 from the screw heads t
 SHELL_A, SHELL_B, SHELL_T = 16.9, 14.4, 8.4  # DE-9 female shell outline (scaled, medium)
 RIBBON_W, RIBBON_T = 9 * 1.27, 0.6          # 9 wires at 0.05 in pitch (scaled, medium)
 RIBBON_LEN = 19.0 * IN                      # drawing
+SOCKET_D, SOCKET_DEPTH = 1.2, 4.0           # contact socket entry for the 1.0 mm pins (assumed, low)
 
 
 def own(ribbon: float = 60.0):
     z_front = -SHELL_LEN                     # the body's front face sits behind the shell
-    body = cq.Workplane("XY").rect(BODY_H, BODY_W).extrude(-BODY_T).translate((0, 0, z_front))
+    # 1 mm corner chamfers assumed (not on the drawing, low): with square corners the body's diagonal
+    # (34.2 mm) would not pass the 33.9 mm bore of a KF40 reducer behind the 9D-K40
+    body = cq.Workplane("XY").rect(BODY_H, BODY_W).extrude(-BODY_T).edges("|Z").chamfer(1.0).translate((0, 0, z_front))
     trap = cq.Workplane("XY").polyline([(-SHELL_A / 2, SHELL_T / 2), (SHELL_A / 2, SHELL_T / 2),
                                         (SHELL_B / 2, -SHELL_T / 2), (-SHELL_B / 2, -SHELL_T / 2)]).close()
     shell = trap.extrude(-SHELL_LEN)
     shell = shell.cut(cq.Workplane("XY").polyline([(-SHELL_A / 2 + 1.2, SHELL_T / 2 - 1.0), (SHELL_A / 2 - 1.2, SHELL_T / 2 - 1.0),
                                                     (SHELL_B / 2 - 1.2, -SHELL_T / 2 + 1.0), (-SHELL_B / 2 + 1.2, -SHELL_T / 2 + 1.0)])
                       .close().extrude(-4.0).translate((0, 0, 0.01)))
+    # contact sockets in the D's face, at the 9D-K40 pin positions of both rows (so either way up mates)
+    xs = [-5.54, -4.16, -2.77, -1.39, 0.0, 1.39, 2.77, 4.16, 5.54]
+    shell = shell.cut(cq.Workplane("XY").pushPoints([(x, y) for x in xs for y in (-1.42, 1.42)])
+                      .circle(SOCKET_D / 2).extrude(-SOCKET_DEPTH).translate((0, 0, 0.01)))
     part = body.union(shell)
     for x in (-SCREW_PITCH / 2, SCREW_PITCH / 2):
         head = cq.Workplane("XY").center(x, 0).circle(HEAD_D / 2).extrude(HEAD_H).translate((0, 0, z_front))

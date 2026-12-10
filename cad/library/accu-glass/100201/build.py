@@ -31,6 +31,7 @@ def own():
     # flange is 0.200 in. thick at the rim on this part; the hub continues as a plate to the shell
     plate = cq.Workplane("XY").circle(kf.HUB_R).extrude(-(FLANGE_T + 1.0))
     body = f.union(plate)
+    body = body.cut(cq.Workplane("XY").circle(21.0).circle(18.5).extrude(-2.5).translate((0, 0, 0.01)))  # keep the ring-lip groove open
     # vacuum-side oval recess with the pins (drawing left view)
     recess = cq.Workplane("XY").slot2D(OVAL_W * 0.78, OVAL_H * 0.62, 0).extrude(-2.0).translate((0, 0, 0.01))
     body = body.cut(recess)

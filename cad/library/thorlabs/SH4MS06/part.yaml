@@ -1,0 +1,15 @@
+part_number: "SH4MS06"
+vendor: Thorlabs
+manufacturer: Thorlabs
+description: "M4 x 0.7 stainless steel cap screw, 6 mm long, 50 pack"
+link: https://www.thorlabs.com/thorproduct.cfm?partnumber=SH4MS06
+price_usd: {value: 8.07, per: "pack of 50", basis: fetched, date: 2026-12-10}
+used_in: ["design/mechanical: at-line: KB25/M top plate to the specimen carrier disc (1 per carrier)"]
+frame: "+Z from the head toward the tip; origin at the bearing face under the head."
+vendor_cad: {terms: "Not fetched; drawn from the standard.", files: []}
+reconstruction:
+  - {feature: "thread and length", source: "vendor item title (read 2026-12-10 through a headless browser)", confidence: "high"}
+  - {feature: "head and socket", source: "ISO 4762 M4: head 7 x 4, 3 mm hex (agent-applied)", confidence: "medium"}
+datums:
+  head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  tip: {origin: [0, 0, 6.0], normal: [0, 0, 1]}

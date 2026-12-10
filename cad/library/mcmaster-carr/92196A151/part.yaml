@@ -1,0 +1,15 @@
+part_number: "92196A151"
+vendor: McMaster-Carr
+manufacturer: McMaster-Carr
+description: "18-8 stainless steel socket head screw, 6-32 thread, 3/4 in. long, fully threaded"
+link: https://www.mcmaster.com/92196A151/
+price_usd: {low: 6.00, high: 14.00, per: "pack of 100", basis: estimate, date: 2026-12-10}
+used_in: ["design/mechanical: GSO-100 bolt-down, in-situ and at-line (2); torque 7.5 to 9.5 in-lb (GSO drawing)"]
+frame: "+Z from the head toward the tip; origin at the bearing face under the head."
+vendor_cad: {terms: "Not fetched; drawn from the standard.", files: []}
+reconstruction:
+  - {feature: "thread and length", source: "vendor item title (read 2026-12-10 through a headless browser)", confidence: "high"}
+  - {feature: "head and socket", source: "ASME B18.3 No. 6 (agent-applied)", confidence: "medium"}
+datums:
+  head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  tip: {origin: [0, 0, 19.05], normal: [0, 0, 1]}

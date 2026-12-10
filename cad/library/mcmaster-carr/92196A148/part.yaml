@@ -1,0 +1,15 @@
+part_number: "92196A148"
+vendor: McMaster-Carr
+manufacturer: McMaster-Carr
+description: "18-8 stainless steel socket head screw, 6-32 thread, 1/2 in. long, fully threaded"
+link: https://www.mcmaster.com/92196A148/
+price_usd: {value: 8.29, per: "pack of 100", basis: fetched, date: 2026-12-10}
+used_in: ["design/mechanical: in-situ: cell plate lug to the hub (2); at-line: PAS005 base to the arm (1)"]
+frame: "+Z from the head toward the tip; origin at the bearing face under the head."
+vendor_cad: {terms: "Not fetched; drawn from the standard.", files: []}
+reconstruction:
+  - {feature: "thread and length", source: "vendor item title (read 2026-12-10 through a headless browser)", confidence: "high"}
+  - {feature: "head and socket", source: "ASME B18.3 No. 6 (agent-applied)", confidence: "medium"}
+datums:
+  head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  tip: {origin: [0, 0, 12.7], normal: [0, 0, 1]}
