@@ -22,7 +22,8 @@ import libcad as L  # noqa: E402
 M = L.load_module("macurco/GD-6")
 SRC = yaml.safe_load((HERE / "sources.yaml").read_text())
 MEAS = yaml.safe_load((HERE / "measurements.yaml").read_text())
-VAL = json.loads((HERE / "validation" / "val_v2.json").read_text())
+VAL = json.loads((HERE / "validation" / "val_v3.json").read_text())
+PHOTOS = json.loads((HERE / "validation" / "photos.json").read_text())
 KP = json.loads((HERE / "validation" / "keypoints.json").read_text())
 SWEEP = json.loads((HERE / "validation" / "depth_sweep_v2.json").read_text())
 VAL_OLD = json.loads((HERE / "validation" / "val_old.json").read_text())
@@ -116,14 +117,15 @@ feat("raised 4S cover (plate): flange", f"{M.FLANGE} square x {M.T_FLANGE}, corn
 feat("raised 4S cover (plate): raise", f"{M.Z_BACK} (5/8 in.)", "photo-7, photo-8: 16.0 and 15.7; std-2 lists 5/8 in. raised one-device covers",
      "high", "plate")
 feat("raised 4S cover: collar and opening", f"collar {M.COLLAR_BASE[0]} x {M.COLLAR_BASE[1]} at the flange, {M.COLLAR_TOP[0]} x {M.COLLAR_TOP[1]} at the raised face; "
-     f"opening {M.OPENING[0]} x {M.OPENING[1]}", "photo-9 (rear) 50.2 x 91.3 at the raised face +4 % for its depth", "medium (+/-1.5)", "plate")
+     f"opening {M.OPENING[0]} x {M.OPENING[1]}", "photo-9 (rear) with a camera fitted to its silhouette: gradient peaks along 3 rows and 2 columns, corrected to each feature's depth (was 55.5 x 101 / 54 x 99 / 52 x 95)",
+     "medium-high (opening +/-0.6, collar +/-0.8, rim +/-1.0)", "plate")
 feat("box cover-screw slots (corner)", f"{M.SLOT_W} wide at (+/-{M.SLOT_C[0]}, +/-{M.SLOT_C[1]}), open to the side edges",
      "photo-9 7.2 and 8.4 from the corner; 4S boxes take #8-32 cover screws on a diagonal", "medium (+/-1.5)", "plate")
 feat("device screws (housing to plate)", f"6-32 at y +/-{M.DEV_SCREW_Y} ({2 * M.DEV_SCREW_Y:.2f} apart)",
      "wiring-device standard 3 9/32 in.; photo-9 +42.3 / -40.5", "high (spacing), low (head)", "device_screws")
 feat("keyhole recess and keyhole (housing back)", f"recess {M.KEYHOLE_RECESS['w']} x {M.KEYHOLE_RECESS['h']} x {M.KEYHOLE_RECESS['depth']} deep at y {M.KEYHOLE_RECESS['y']}; "
      f"head dia {M.KEYHOLE['d']} at y {M.KEYHOLE['y']}, slot {M.KEYHOLE['slot_w']} to y {M.KEYHOLE['y_top']}",
-     "photo-9; gd6-manual-2015 p. 8 figure", "medium (outline), low (depth)", "base")
+     "photo-9 with the fitted camera (head 9.1 x 8.9, center within 0.6 mm); gd6-manual-2015 p. 8 figure", "medium-high (outline), low (depth)", "base")
 for k, p in M.PLUGS.items():
     feat(f"terminal plug {k.split('_')[1]} (pluggable, {M.PITCH_TB} mm pitch)", f"x {p['x'][0]} to {p['x'][1]}, y {p['y'][0]} to {p['y'][1]}, {p['n']} ways, {p['h']} above the housing back",
          "photo-9; gd6-manual-2015 p. 8 ('rear view with Modular Connectors': 4-way 4-20 mA and power, 5-way fan relay NC/COM/NO and alarm); "
@@ -146,7 +148,7 @@ FIT = [
     dict(dimension="plate (raised 4S cover) square (size line '4')", published=r(4 * IN), measured="104.0 +/- 0.5 (photo-7, photo-8, flange-plane orthophoto)",
          model=r(M.FLANGE), uncertainty="+/-0.5", model_vs_published_pct=pct(M.FLANGE, 4 * IN),
          note="the size line gives the 4S cover's trade size; 4 in. square covers measure 4.06-4.09 in. (103.1-103.9)"),
-    dict(dimension="total depth (size line '2 1/8')", published=r(2.125 * IN), measured="55.4 +/- 1.5 (photo-7 55.4, photo-8 55.6; perspective)",
+    dict(dimension="total depth (size line '2 1/8')", published=r(2.125 * IN), measured="camera-fitted side photos 53.2 (photo-7) and 54.0 (photo-8), +/-1.5; earlier scaled-photo reading 55.4",
          model=r(M.D_TOTAL), uncertainty="exact (published); +/-0.8 from the 1/8 in. rounding", model_vs_published_pct=pct(M.D_TOTAL, 2.125 * IN)),
     dict(dimension="front face width", published=None, measured=f"{MEAS['front_outline']['width']['value']} +/- {MEAS['front_outline']['width']['sd']}",
          model=r(M.W_FRONT), uncertainty="+/-0.4 (0.5 %)"),
@@ -160,7 +162,10 @@ FIT = [
     dict(dimension="window corners and cover screw (keypoints)", published=None, measured="reprojection 0.52-0.73 mm rms in 7 views", model="as drawn", uncertainty="+/-0.7"),
     dict(dimension="device screw spacing", published="3 9/32 in. = 83.34 (wiring-device standard)", measured="82.8 +/- 1.5 (photo-9)", model=r(2 * M.DEV_SCREW_Y, 2), uncertainty="exact (standard)"),
     dict(dimension="box cover-screw slot centers", published="#8-32 on a diagonal (4S)", measured="(+/-44.85, +/-43.6) +/- 1.5", model=r(list(M.SLOT_C)), uncertainty="+/-1.5"),
-    dict(dimension="plate opening", published=None, measured="52 x 95 +/- 1.5", model=r(list(M.OPENING)), uncertainty="+/-1.5"),
+    dict(dimension="plate opening", published=None, measured="49.0 x 88.7 (photo-9, fitted camera)", model=r(list(M.OPENING)), uncertainty="+/-0.6"),
+    dict(dimension="plate collar at the flange", published=None, measured="59.2 x 102.1 (photo-9, fitted camera)", model=r(list(M.COLLAR_BASE)), uncertainty="+/-0.8"),
+    dict(dimension="plate raise (side photos, camera fitted with depth free)", published="5/8 in. trade size", measured="15.0 (photo-7), 15.3 (photo-8)", model=r(M.Z_BACK), uncertainty="+/-0.8"),
+    dict(dimension="plug footprints (rear, px at 2.96 px/mm)", published=None, measured="4-way 48 x 69, 5-way 50 x 84 px", model="48.8 x 70.8, 48.9 x 85.6 px", uncertainty="+/-2 px (0.7 mm)"),
     dict(dimension="grille slot pitch", published=None, measured="3.68 +/- 0.1", model=M.GRILLE["pitch"], uncertainty="+/-0.1"),
     dict(dimension="bottom slot pitch", published=None, measured="12.3 +/- 0.3", model=12.3, uncertainty="+/-0.3"),
     dict(dimension="terminal block pitch", published="5.08 (0.2 in. pluggable blocks)", measured="consistent with 5.08 in photo-9", model=M.PITCH_TB, uncertainty="exact (standard)"),
@@ -189,6 +194,28 @@ def views():
         ))
         if rows[-1]["note"] is None:
             del rows[-1]["note"]
+    return rows
+
+
+def photo_views():
+    ids = {p["url"]: f"photo-{i}" for i, p in enumerate(SRC["photos"], 1)}
+    rows = []
+    for n, v in PHOTOS.items():
+        row = dict(id=ids.get(v["url"], n), photo=v["photo"], url=v["url"])
+        if "excluded" in v:
+            row["excluded"] = v["excluded"]; rows.append(row); continue
+        s = v["silhouette_fit"]; j = v.get("joint_fit")
+        row.update(image_px=v["image_px"], mask=v["mask"], iou_silhouette_fit=s["iou"], contour_rms_px=s["contour_rms_px"],
+                   camera=dict(f_px=(j or s)["f_px"], distance_mm=(j or s)["distance_mm"], az_el_roll_deg=(j or s)["az_el_roll_deg"],
+                               px_per_mm=(j or s)["px_per_mm_at_target"], principal_point="image center"))
+        if j:
+            row.update(iou_joint_fit=j["iou"], kp_fit_px=j["fit_keypoints_px"], kp_heldout_px=j["heldout_keypoints_px"],
+                       kp_rms_px=j["kp_rms_px"], kp_rms_mm=j["kp_rms_mm"], heldout_rms_mm=j["heldout_rms_mm"])
+        if "depth_free_fit" in v:
+            d = v["depth_free_fit"]
+            row["depth_free_fit"] = dict(total_depth=d["total_depth"], housing_depth=d["housing_depth"], plate_raise=d["plate_raise"],
+                                         iou_vs_housing_depth=d["iou_vs_housing_depth"])
+        rows.append(row)
     return rows
 
 
@@ -268,7 +295,7 @@ def gd6():
                 "from": MEAS["cameras"]["bench_video_50c9_BTBOJA"]["focal_px"]["from"],
             },
             "scale": {"mm_per_sfm_unit": 5.518, "sd_pct": 0.5, "from": "keyboard key pitch 19.05 mm (autocorrelation on the keyboard-plane orthophoto); reproduces the published 4 1/2 in. to -0.4 %"},
-            "macurco_product_photos": "474 x 338 px, near orthographic; no intrinsics fitted; each scaled by a known feature (114.3 height or 104.0 flange)",
+            "macurco_product_photos": "474 x 338 px; per-photo focal length, distance and pose fitted with the shape fixed (validation.photo_views[].camera); principal point at the image center, no distortion; front photos are near orthographic (f 3300-4200 px at 1.1-1.4 m), three-quarter views closer (f 1150-1470 px at 0.42-0.54 m), so f is loosely determined (+/-30 %)",
         },
         "reconstruction": F,
         "fitted": FIT,
@@ -283,6 +310,8 @@ def gd6():
                 "housing_edge_offsets_mm": "left -0.25 to -0.51, right +0.14 to +1.05, top -0.13 to -0.47, bottom +1.28 to +1.75 (positive = model outside the mask)",
             },
             "views": views(),
+            "photo_views": photo_views(),
+            "photo_summary": MEAS["validation_photos"],
             "depth_sweep": sweep_summary(),
             "held_out_fit": held_out(),
         },

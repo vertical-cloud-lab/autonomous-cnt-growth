@@ -54,9 +54,9 @@ T_FLANGE = 1.0            # [estimate]
 R_FLANGE = 1.5            # flange corner radius [photo, low]
 SLOT_C = (44.85, 43.6)    # corner slot centers (+/-x, +/-y) [rear photo 7.2 / 8.4 from the edges]
 SLOT_W = 4.5              # corner slot width [rear photo]
-COLLAR_BASE = (55.5, 101.0)   # raised portion where it leaves the flange [rear photo]
-COLLAR_TOP = (54.0, 99.0)     # raised portion at the raised face [rear photo, low]
-OPENING = (52.0, 95.0)    # device opening [rear photo 50.2 x 91.3 at depth, +4 % perspective]
+COLLAR_BASE = (59.2, 102.1)   # raised portion where it leaves the flange [rear photo, fitted camera: edge profiles; +/-0.8]
+COLLAR_TOP = (57.0, 98.0)     # outer edge of the raised rim [rear photo, fitted camera; +/-1.0]
+OPENING = (49.0, 88.7)    # device opening at the raised face [rear photo, fitted camera: dark-edge profiles at 3 rows and 2 columns; +/-0.6]
 DEV_SCREW_Y = 83.34 / 2   # 6-32 device screws, 3 9/32 in. apart [wiring-device standard; photo 42.3 / 40.5]
 _dx, _dy = MEAS_TO_PART
 # front (front frame: origin at the housing center on the front face, +y up)
@@ -74,7 +74,7 @@ TEXT = {   # (w, h, cx, cy) of each printed item: half-contrast extents on the k
 TEXT_DNP = dict(text="DO NOT PAINT", x=0.0 + _dx, y=-18.15 + _dy, w=34.2, h=3.5, emboss=0.3)            # [SfM]
 # rear (front-frame x, y)
 KEYHOLE_RECESS = dict(x=0.0, y=21.0, w=23.4, h=26.0, depth=3.0)  # [rear photo; depth estimate]
-KEYHOLE = dict(x=0.0, y=17.2, d=7.5, slot_w=3.7, y_top=30.6)      # [rear photo]
+KEYHOLE = dict(x=0.0, y=17.2, d=9.0, slot_w=3.7, y_top=30.6)      # [rear photo; head 9.1 x 8.9 with the fitted camera]
 PLUGS = {"plug_4way": dict(x=(2.2, 18.4), y=(-33.0, -9.5), n=4, h=14.0),     # [rear photo; height estimate]
          "plug_5way": dict(x=(-19.0, -2.8), y=(-33.8, -5.4), n=5, h=14.0)}
 PITCH_TB = 5.08           # pluggable terminal block pitch [photo: 4 and 5 ways over 20 and 28 mm]

@@ -44,7 +44,8 @@ photos:   # Macurco product pages https://macurco.com/product/gd-6/ and https://
   - {url: "https://macurco.com/wp-content/uploads/2018/07/GD-6-Side-View-UL-Listing-1.jpg", view: "GD-6 right side with rating label", gives: "depth split housing vs raised plate, side slot heights, label area"}
   - {url: "https://macurco.com/wp-content/uploads/2018/07/label-view.jpg", view: "OX-6 side with label", gives: "same, cross-check"}
   - {url: "https://macurco.com/wp-content/uploads/2019/03/rear-view.jpg", view: "6-series rear", gives: "4 in. square raised one-device cover: flange with four corner slots, raised collar, two device-screw tabs; keyhole recess; 4-way and 5-way green plugs"}
-  - {url: "https://macurco.com/wp-content/uploads/2018/06/macurco-whitehousing.jpg", view: "CM-6 white housing three-quarter, 1195 x 841 px", gives: "highest-resolution still of the housing"}
+  - {url: "https://macurco.com/wp-content/uploads/2018/06/macurco-whitehousing.jpg", view: "CM-6 white housing three-quarter, 1195 x 841 px", gives: "highest-resolution still of the housing; excluded from validation (no camera fits it, see validation/photos.json)"}
+  - {url: "https://macurco.com/wp-content/uploads/2018/05/h3-4-view-10.jpg", view: "GD-12 three-quarter (same housing)", gives: "validation view (camera fitted, shape fixed)"}
 video:    # fetched through the lab Pi (blocked-site-search skill), kept in /tmp only
   - id: Ny-sYd2jNUs
     url: https://www.youtube.com/watch?v=Ny-sYd2jNUs

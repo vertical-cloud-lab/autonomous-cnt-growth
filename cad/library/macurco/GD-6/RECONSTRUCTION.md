@@ -21,7 +21,9 @@ The earlier model was a 101.6 x 114.3 x 54.0 box with a TEST button on the front
 - The buttons (MENU/NEXT, ENTER/TEST) are **under the cover**, which comes off by one Phillips screw and slides
   straight off along +Z.
 - Wiring reaches two pluggable 5.08 mm terminal blocks (4-way: 4-20 mA and power; 5-way: fan relay and alarm)
-  through the raised cover's 52 x 95 mm opening from the box.
+  through the raised cover's 49 x 88.7 mm opening from the box. The raised cover's collar (59.2 x 102.1 mm where it
+  leaves the flange) and opening come from Macurco's rear photo with a fitted camera; the first pass had them 3-7 mm
+  off (55.5 x 101 and 52 x 95).
 
 ## Method
 
@@ -41,6 +43,9 @@ The earlier model was a 101.6 x 114.3 x 54.0 box with a TEST button on the front
 6. **Parametric model** in CadQuery: 33 named parts, no pairwise interference (exact booleans, 4S box included).
 7. **Validation:** the model projected through each registered camera against SAM 2.1 masks: IoU, contour
    distance, per-edge offsets in front-plane millimeters, and keypoint reprojection (window corners, cover screw).
+   Nine of Macurco's product photos add the views the bench video lacks (rear, sides, three-quarter): with the shape
+   fixed, a camera (pose, focal length, scale) is fitted to each photo's silhouette, then jointly to the window corners
+   or plug centers, and the LED, cover screw, keyhole and device screws are held out.
 
 ## Results
 
@@ -48,12 +53,14 @@ The earlier model was a 101.6 x 114.3 x 54.0 box with a TEST button on the front
 |---|---|---|---|---|
 | Height at the back | 114.3 (4 1/2 in.) | side photo 114.8 | 114.3 | exact |
 | Plate square | "4 in." trade size | 104.0 | 104.0 | ± 0.5 |
-| Total depth | 53.975 (2 1/8 in.) | 55.4 ± 1.5 (photos) | 53.975 | exact (± 0.8 rounding) |
+| Total depth | 53.975 (2 1/8 in.) | 53.2 and 54.0 (side photos, camera fitted, depth free) | 53.975 | exact (± 0.8 rounding) |
 | Front face width x height | | 77.4 x 109.7 | 77.4 x 109.7 | ± 0.4, ± 0.7 |
 | Back width | | 80-83 (rear photo) | 82.0 | ± 1.5 |
 | Plate raise / housing depth | 5/8 in. trade size | 15.7-16.0 / 39.2-39.8 | 15.875 / 38.1 | ± 0.5 / ± 1.0 |
 | Window panel | | 57.0 x 57.2 | 57.0 x 57.2 | ± 0.5 |
 | Device screw spacing | 83.34 (wiring-device standard) | 82.8 ± 1.5 | 83.34 | exact |
+| Plate opening / collar at the flange | | 49.0 x 88.7 / 59.2 x 102.1 (rear photo, fitted camera) | same | ± 0.6 / ± 0.8 |
+| Plug footprints (rear, px) | 5.08 mm pitch | 48 x 69, 50 x 84 | 48.8 x 70.8, 48.9 x 85.6 | ± 2 px (0.7 mm) |
 | Grille pitch / bottom slot pitch | | 3.68 / 12.3 | 3.68 / 12.3 | ± 0.1 / ± 0.3 |
 
 Per bench view (final geometry; frames are timestamps of `50c9_BTBOJA`):
@@ -71,13 +78,33 @@ Per bench view (final geometry; frames are timestamps of `50c9_BTBOJA`):
 
 The first model (101.6 wide, no taper) scored housing IoU 0.935-0.939 in the same views.
 
+Per Macurco product photo (474 x 338 px, about 0.34 mm per pixel; shape fixed, camera fitted; principal point at the
+image center; [`../recon/validation/photos.json`](../recon/validation/photos.json)). Front photos are cropped at the top,
+so their mask is the housing alone; the others include the plate. Joint fits use the window corners (rear: the plug
+centers); held-out points are the LED and cover screw (rear: keyhole head and device screws).
+
+| Photo | IoU (silhouette fit) | IoU (joint fit) | Contour RMS (px) | Keypoint RMS (px / mm) | Held-out RMS (mm) | Fitted camera | Note |
+|---|---|---|---|---|---|---|---|
+| [GD-6 front](https://macurco.com/wp-content/uploads/2019/03/gd-6.jpg) | 0.986 | 0.9871 | 3.13 | 3.15 / 1.07 | 1.39 | 4202 px, 1.43 m, az -2.7° |  |
+| [OX-6 front](https://macurco.com/wp-content/uploads/2018/07/ox-6.jpg) | 0.984 | 0.9829 | 2.9 | 1.38 / 0.46 | 0.67 | 4217 px, 1.41 m, az -0.8° |  |
+| [GD-12 front (same housing)](https://macurco.com/wp-content/uploads/2018/05/face-view-10.jpg) | 0.982 | 0.9793 | 3.29 | 4.0 / 1.36 | 0.96 | 3301 px, 1.12 m, az 1.9° |  |
+| [GD-6 three-quarter](https://macurco.com/wp-content/uploads/2019/03/h3-4-view-2.jpg) | 0.976 | 0.9753 | 2.7 | 1.84 / 0.67 | 0.48 | 1472 px, 0.54 m, az 27.2° |  |
+| [OX-6 three-quarter](https://macurco.com/wp-content/uploads/2018/07/h3-4-view.jpg) | 0.980 | 0.977 | 2.13 | 2.93 / 1.08 | 0.75 | 1149 px, 0.42 m, az 27.9° |  |
+| [GD-12 three-quarter](https://macurco.com/wp-content/uploads/2018/05/h3-4-view-10.jpg) | 0.976 | 0.9752 | 2.59 | 1.84 / 0.67 | 0.51 | 1461 px, 0.53 m, az 27.2° |  |
+| [GD-6 left side](https://macurco.com/wp-content/uploads/2018/07/GD-6-Side-View-UL-Listing-1.jpg) | 0.967 | - | 3.11 | - | - | 4162 px, 1.60 m, az -88.1° | depth free: total 53.17 |
+| [OX-6 left side](https://macurco.com/wp-content/uploads/2018/07/label-view.jpg) | 0.973 | - | 3.04 | - | - | 1908 px, 0.70 m, az -87.0° | depth free: total 54.0 |
+| [6-series rear](https://macurco.com/wp-content/uploads/2019/03/rear-view.jpg) | 0.978 | 0.9793 | 2.79 | 3.38 / 1.14 | 1.44 | 4115 px, 1.39 m, az 180.4° |  |
+
+Macurco's white CM-6 photo is excluded: no camera fits it (best IoU 0.93 over 54 starting poses), because its side
+wall looks about twice as deep, relative to the front, as in every other photo and video.
+
 ## What the evidence pins down, and what is still guessed
 
 - **Pinned (within 1 %):** the front outline, the window, LED, display field, graphics boxes, cover screw, grille
   and side-slot positions (keypoints 0.52-0.73 mm RMS); the published height and depth; the plate's size and raise;
   the device-screw spacing and terminal pitch (standards).
-- **Within 2 %:** the back width (taper), the plate opening, corner slots, keyhole and plug footprints
-  (photo-scaled, ± 1.5 mm).
+- **Within 2 %:** the back width (taper), the plate opening and collar, corner slots, keyhole and plug footprints
+  (rear photo with a fitted camera, ± 0.6-1.5 mm).
 - **Guessed:** wall, base and flange thicknesses, plug height, everything inside the cover except positions
   (± 3 mm, from TX-6 and CM-6 videos), and the GD-6 sensor's shape.
 - **Open residual:** the bottom wall's projected outline sits 1.3-1.75 mm below the masks in every view while the
@@ -102,7 +129,7 @@ The first model (101.6 wide, no taper) scored housing IoU 0.935-0.939 in the sam
 `box_cover_face` (origin, normal -Z) seats on a 4S box's front rim; `box_cover_screws` are two #8-32 at
 (-44.85, 43.6) and (44.85, -43.6); `device_screws` 6-32 at (0, ±41.67, 15.875); `front_face` z = 53.975;
 `sensor_vent` at the grille center; `cover_screw` with about 40 mm of +Z pull-off clearance needed;
-`wiring_opening` 52 x 95 in the plate.
+`wiring_opening` 49 x 88.7 in the plate.
 
 ## Hand-offs for integration (not changed here)
 
