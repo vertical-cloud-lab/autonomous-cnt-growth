@@ -81,7 +81,8 @@ face (8.9 = 17.6 / 2 within 0.1 mm). A third photo, S7, used in no fit until the
 photos from two sources within 0.04 mm. So the real body is the drawing with the lower tier 2.913 mm taller
 and everything above it raised by the same amount: H = 100.387 + 2.913 = 103.3 mm, the table value. The
 housing keeps its drawn height (76.14); S4 agrees within 0.3 mm, while S5's free fit makes it 1.9 mm taller
-but then overshoots H by 1.5 mm, which the table rules out.
+but then overshoots H by 1.5 mm, which the table rules out. The fits' housing-bottom heights (26.72, 27.15,
+26.76) are weakly constrained; read from the edge itself in stage 5, the bottom sits at 27.09 to 27.15.
 
 **The DB-9's position.** The drawing shows the mini-DIN option (connector window centered at x = 62.7), so
 the DB-9's place comes from photos. S5 puts its center at x = 66.4 (66.39 ± 0.05 in the shift model), but
