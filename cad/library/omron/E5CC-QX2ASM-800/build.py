@@ -42,7 +42,7 @@ PANEL_T_RANGE = (1.0, 5.0)   # recommended panel thickness
 PANEL_T = 1.9                # default panel: the SCE-16H1208LP door face (automationdirect/SCE-16H1208LP)
 
 # ---------------------------------------------------------------- read from the vector views (about +/-0.5 mm)
-R_BEZEL = 2.6                # bezel corner radius (front view)
+R_BEZEL = 3.2                # bezel corner radius (front view; 3.2 fits the drawn corners better than 2.6)
 FACE_INSET = (22.55, 22.55, 22.7, 20.0)    # operation-panel face: x -/+ and y +/- extents (front view)
 R_FACE = 2.7
 FACE_RECESS = 0.4            # face below the bezel rim (side view shows a stepped rim; depth estimated)
@@ -50,8 +50,8 @@ LCD = (-18.9, 17.55, -10.9, 16.9)          # display window x0, x1, y0, y1 (fron
 LCD_RECESS = 0.5
 KEY_STRIP = (-19.95, 19.9, -19.1, -14.65)  # rounded key strip
 KEY_X = (-17.0, -8.5, 0.0, 8.5, 17.0)      # five keys: level, mode, PF/shift, down, up (8.5 pitch)
-KEY_Y, KEY_W, KEY_H, KEY_PROUD = -17.15, 4.5, 3.4, 0.6
-ADAPTER_W = 48.8             # adapter frame width (assumed equal to the cover's 48.8; not dimensioned)
+KEY_Y, KEY_W, KEY_H, KEY_PROUD = -17.15, 4.5, 3.4, 0.35   # keys stand 0.35 proud of the strip (side view)
+ADAPTER_W = 48.0             # adapter frame width, read off the front and rear views (48.0 +/- 0.5; not dimensioned)
 ADAPTER_D = 19.1             # adapter depth from the panel's back face (side view u 3.9 to 23.0)
 ADAPTER_BAR_T = 3.4          # top and bottom bars to the 58 envelope (side view v 25.6 to 29.0)
 ADAPTER_TOP_X = (-12.9, 17.1)            # top bar span (front view); the bottom bar is its point mirror
@@ -59,7 +59,8 @@ ADAPTER_SCREWS = ((-20.6, 26.0), (20.95, -26.2))   # front view: upper left and 
 SCREW_HEAD = (5.0, 2.5)      # pan head diameter and height (side view)
 SCREW_PROUD = 4.9            # screw head's rear face behind the adapter's rear face (side view u 23.0 to 27.9)
 FRONT_HOUSING = 26.5         # full 44.8 section from the bezel back face (side view)
-MID_H = 41.7                 # mid housing height (side view v +/-20.85); width kept at 44.8 (not visible)
+MID_H = 44.1                 # mid housing height: the side view's outer line (44.1 +/- 0.4; an inner line at
+                             # +/-20.85 is a step on the flank, not the outline); width kept at 44.8 (not visible)
 TB_START = 53.1              # terminal block starts (side view)
 TERM_X = (13.2, -0.3, -13.3)             # terminal columns in the front frame (rear view mirrored): 1-6, 13-18, 7-12
 TERM_Y0, TERM_PITCH = 17.4, 7.04         # six rows, top to bottom
