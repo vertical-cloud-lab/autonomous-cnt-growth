@@ -1,0 +1,170 @@
+{
+ "about": "The previous model (cad/library/alicat/_mc.py on main before this reconstruction) run through the same validation. Only S5 converged: on S4 and S7 the old key and display positions are 45 to 140 px from the photo's, so the camera fit diverged (listed for completeness, not as IoU evidence).",
+ "views": [
+  {
+   "id": "S5",
+   "image_px": [
+    600,
+    600
+   ],
+   "f_px": 1911.7,
+   "f_sd_px": 171.6,
+   "principal_point_px": [
+    767.2,
+    -740.4
+   ],
+   "camera_distance_mm": 640.8,
+   "kp_rms_px": 4.86,
+   "kp_max_px": 8.77,
+   "kp_px": {
+    "disp_tl": 3.13,
+    "disp_tr": 6.52,
+    "disp_br": 6.75,
+    "disp_bl": 2.19,
+    "btn_t1": 1.86,
+    "btn_t2": 3.37,
+    "btn_t3": 5.01,
+    "btn_b1": 2.95,
+    "btn_b2": 3.31,
+    "btn_b3": 4.61,
+    "port_in": 8.77
+   },
+   "sil_rms_px": 10.44,
+   "sil_median_px": 2.07,
+   "iou": 0.8928,
+   "n_kp": 11,
+   "nfev": 42,
+   "excluded": [],
+   "overrides": {},
+   "ignored_px": [],
+   "camera": {
+    "rvec": [
+     1.1517096890667289,
+     -0.40577062548624415,
+     0.44462728500321247
+    ],
+    "tvec_mm": [
+     -159.86998341377068,
+     336.9721596662942,
+     498.5180548052788
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "image_px": [
+    552,
+    665
+   ],
+   "f_px": 5162.4,
+   "f_sd_px": 2534.4,
+   "principal_point_px": [
+    243.1,
+    -1421.0
+   ],
+   "camera_distance_mm": 1027.6,
+   "kp_rms_px": 45.46,
+   "kp_max_px": 54.06,
+   "kp_px": {
+    "disp_tl": 47.62,
+    "disp_tr": 54.06,
+    "disp_br": 53.2,
+    "disp_bl": 43.72,
+    "btn_t1": 42.97,
+    "btn_t2": 45.31,
+    "btn_t3": 47.01,
+    "btn_b1": 38.37,
+    "btn_b2": 41.74,
+    "btn_b3": 46.93,
+    "port_out": 35.68
+   },
+   "sil_rms_px": 12.31,
+   "sil_median_px": 2.42,
+   "iou": 0.9313,
+   "n_kp": 11,
+   "nfev": 54,
+   "excluded": [
+    "DB-9 male"
+   ],
+   "overrides": {
+    "VALVE_TOP": 68.9
+   },
+   "ignored_px": [
+    [
+     255,
+     0,
+     360,
+     40
+    ]
+   ],
+   "camera": {
+    "rvec": [
+     1.6366709573819915,
+     0.21993694097332642,
+     -0.249278346766248
+    ],
+    "tvec_mm": [
+     -38.38440352911484,
+     380.6939961567242,
+     978.4117326144769
+    ]
+   }
+  },
+  {
+   "id": "S7",
+   "image_px": [
+    928,
+    990
+   ],
+   "f_px": 470.9,
+   "f_sd_px": 156.6,
+   "principal_point_px": [
+    785.5,
+    346.4
+   ],
+   "camera_distance_mm": 84.9,
+   "kp_rms_px": 51.72,
+   "kp_max_px": 141.06,
+   "kp_px": {
+    "disp_tl": 20.99,
+    "disp_bl": 24.09,
+    "btn_t1": 28.03,
+    "btn_t2": 22.32,
+    "btn_t3": 15.67,
+    "btn_b1": 32.28,
+    "btn_b2": 21.59,
+    "btn_b3": 10.98,
+    "port_in": 141.06
+   },
+   "sil_rms_px": 20.21,
+   "sil_median_px": 2.1,
+   "iou": 0.9106,
+   "n_kp": 9,
+   "nfev": 41,
+   "excluded": [
+    "DB-9 male"
+   ],
+   "overrides": {},
+   "ignored_px": [
+    [
+     575,
+     0,
+     772,
+     108
+    ]
+   ],
+   "camera": {
+    "rvec": [
+     1.5263646298963245,
+     -0.047683938293958485,
+     0.02157429939953056
+    ],
+    "tvec_mm": [
+     -82.85914655465172,
+     72.8986531756458,
+     54.84001840574614
+    ]
+   }
+  }
+ ]
+}

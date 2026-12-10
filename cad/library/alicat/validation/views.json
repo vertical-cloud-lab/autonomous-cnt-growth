@@ -1,0 +1,187 @@
+{
+ "about": "Reference views for _validate.py. Pixel coordinates were read from the photos (display corners and key rings by _validate's companion detector, ports by hand on a 6-10x grid); the photos are third-party and are not in the repo: download them from the URLs into --images/<file>. S5's mask is its own alpha channel (webp), saved as a PNG; S4 and S7 are masked by their white background.",
+ "views": [
+  {
+   "id": "S5",
+   "url": "https://www.alicat.com/wp-content/uploads/2024/10/MC-prod-600px.webp",
+   "file": "site/MC-prod-600px.png",
+   "mask": "alpha:site/MC-prod-600px_mask.png",
+   "note": "DB-9 unit, short valve can: the configuration of this part",
+   "kp": {
+    "disp_tl": [
+     299.0,
+     167.4
+    ],
+    "disp_tr": [
+     442.0,
+     154.3
+    ],
+    "disp_br": [
+     442.0,
+     279.1
+    ],
+    "disp_bl": [
+     299.0,
+     299.5
+    ],
+    "btn_t1": [
+     326.0,
+     141.0
+    ],
+    "btn_t2": [
+     373.5,
+     137.0
+    ],
+    "btn_t3": [
+     420.0,
+     133.0
+    ],
+    "btn_b1": [
+     326.0,
+     319.5
+    ],
+    "btn_b2": [
+     373.0,
+     312.5
+    ],
+    "btn_b3": [
+     418.5,
+     306.0
+    ],
+    "port_in": [
+     133.0,
+     500.5
+    ]
+   },
+   "kp_sigma": 1.5,
+   "w_sil": 0.4
+  },
+  {
+   "id": "S4",
+   "url": "https://cdn.shopify.com/s/files/1/0353/2573/9139/products/MC-1SLPM-D_7b05c109-a0cd-4b98-968c-f429457100c1.png",
+   "file": "store/mc1slpm.png",
+   "mask": "white:250",
+   "note": "store image for these part numbers; mini-DIN connector and the taller valve can (variant), so the DB-9 is left out and VALVE_TOP set to the fitted 68.9",
+   "kp": {
+    "disp_tl": [
+     199.3,
+     116.8
+    ],
+    "disp_tr": [
+     419.0,
+     136.7
+    ],
+    "disp_br": [
+     419.0,
+     322.2
+    ],
+    "disp_bl": [
+     202.7,
+     299.9
+    ],
+    "btn_t1": [
+     239.0,
+     88.5
+    ],
+    "btn_t2": [
+     308.5,
+     94.5
+    ],
+    "btn_t3": [
+     379.0,
+     101.5
+    ],
+    "btn_b1": [
+     240.5,
+     336.5
+    ],
+    "btn_b2": [
+     309.0,
+     344.0
+    ],
+    "btn_b3": [
+     379.0,
+     348.5
+    ],
+    "port_out": [
+     491.0,
+     576.0
+    ]
+   },
+   "kp_sigma": 1.5,
+   "w_sil": 0.4,
+   "exclude_parts": [
+    "DB-9 male"
+   ],
+   "overrides": {
+    "VALVE_TOP": 68.9
+   },
+   "ignore": [
+    [
+     255,
+     0,
+     360,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "S7",
+   "url": "https://www.instrumart.com/assets/mc-series-2020.jpg",
+   "file": "instrumart/mc-series-2020.jpg",
+   "mask": "white:248",
+   "note": "locking industrial connector variant (ignored on top); short valve can; the display's right corners are left out (a shaded strip inside the window stops the detector, and hand readings were 4 to 9 px off)",
+   "kp": {
+    "disp_tl": [
+     451.0,
+     223.5
+    ],
+    "disp_bl": [
+     451.0,
+     493.4
+    ],
+    "btn_t1": [
+     513.0,
+     177.5
+    ],
+    "btn_t2": [
+     620.0,
+     180.0
+    ],
+    "btn_t3": [
+     723.5,
+     181.5
+    ],
+    "btn_b1": [
+     514.0,
+     538.5
+    ],
+    "btn_b2": [
+     619.5,
+     536.0
+    ],
+    "btn_b3": [
+     722.5,
+     533.0
+    ],
+    "port_in": [
+     106.0,
+     884.0
+    ]
+   },
+   "kp_sigma": 1.5,
+   "w_sil": 0.4,
+   "exclude_parts": [
+    "DB-9 male"
+   ],
+   "ignore": [
+    [
+     575,
+     0,
+     772,
+     108
+    ]
+   ]
+  }
+ ]
+}

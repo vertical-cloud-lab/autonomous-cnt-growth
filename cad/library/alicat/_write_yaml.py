@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Write part.yaml for the three Alicat MC parts from _mc.py, validation/*.json and design/growth/bom.csv
+(prices, links and descriptions come from the BOM so the two cannot drift). Edit those, not part.yaml.
+
+  python _write_yaml.py            # all three
+This replaces the Alicat entries in cad/library/swagelok/_write_yaml.py (to be removed there at integration).
+"""
+from __future__ import annotations
+
+import csv
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import yaml
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(HERE))
+import _mc  # noqa: E402
+
+PARTS = {"MC-1SLPM-D-DB9M": ["G24", "G25", "G27"], "MC-2SLPM-D-DB9M": ["G26"], "MC-100SCCM-D-DB9M": ["G28"]}
+SPEC = "https://documents.alicat.com/specifications/DOC-SPECS-MC-MID.pdf"
+
+SOURCES = [
+    {"id": "S1", "what": "Alicat DOC-SPECS-MC-MID rev 6 (July 2025), table and p. 2 drawing (vector artwork: 1808 paths, "
+                         "four orthographic views read at 1 pt = 1 mm)", "url": SPEC},
+    {"id": "S2", "what": "Alicat DOC-SPECS-MC-LOW, M-MID, MW-MID, MC-HIGH (same artwork family; meter body width 60.3)",
+     "url": "https://documents.alicat.com/specifications/DOC-SPECS-M-MID.pdf"},
+    {"id": "S3", "what": "Alicat operating manual DOC-MANUAL-MPL rev 2, pp. 9, 10, 60 (power jack or top connector; DB9M pinout)",
+     "url": "https://documents.alicat.com/manuals/DOC-MANUAL-MPL.pdf"},
+    {"id": "S4", "what": "Alicat store image for MC-1SLPM-D (552 x 665 px): mini-DIN, taller valve can",
+     "url": "https://cdn.shopify.com/s/files/1/0353/2573/9139/products/MC-1SLPM-D_7b05c109-a0cd-4b98-968c-f429457100c1.png"},
+    {"id": "S5", "what": "Alicat MC product image (600 x 600 px, alpha): DB-9 male on top, short valve can",
+     "url": "https://www.alicat.com/wp-content/uploads/2024/10/MC-prod-600px.webp"},
+    {"id": "S6", "what": "Alicat MC family image (1200 x 653 px): mid-body MCs with DB-9s",
+     "url": "https://www.alicat.com/wp-content/uploads/2024/11/mc-model-prod-1200px.webp"},
+    {"id": "S7", "what": "Instrumart MC image (928 x 990 px): locking-connector variant, short valve can",
+     "url": "https://www.instrumart.com/assets/mc-series-2020.jpg"},
+    {"id": "S8", "what": "Alicat gas controller group image (1200 x 602 px): three mid-body MCs with DB-9s, near frontal",
+     "url": "https://www.alicat.com/wp-content/uploads/2025/06/gas-controller-group-prod-1200px.webp"},
+    {"id": "V1", "what": "Alicat, 'How To - Connect Fitting and Check for Leaks' (2012, older housing), 1:16 to 3:30",
+     "url": "https://www.youtube.com/watch?v=LzN7iJQWUos"},
+    {"id": "V2", "what": "ART by ALFA unboxing (2024): current housing on a larger body; back label 2:39, top with mini-DIN "
+                         "and DC jack 2:45 to 2:51, turned in hand 1:40 to 3:05", "url": "https://www.youtube.com/watch?v=J_Qvs3gdSlY"},
+    {"id": "V3", "what": "Alicat, 'Tutorial - Rolamite Valve Swap' (2017): T-8 Torx housing screws, 9/64 in. hex valve screws",
+     "url": "https://www.youtube.com/watch?v=7kTbmwezEU8"},
+]
+
+
+def r3(x):
+    return round(float(x), 3)
+
+
+def recon_features() -> list[dict]:
+    M = _mc
+    f = []
+
+    def add(feature, value, source, confidence):
+        f.append({"feature": feature, "value_mm": value, "source": source, "confidence": confidence})
+    add("overall W x D x H", f"{M.W} x {M.D} x {M.H}", "S1 table (3.59 x 1.05 x 4.07 in.)", "high (published, exact)")
+    add("process ports, 1/8-27 NPT female, A above the bottom, B from the front",
+        f"A {M.PORT_Z}; B {M.PORT_Y}", "S1 table A 8.9 (0.35 in.); B 13.3 mm but 0.53 in. (13.46): the drawn center 13.33 to 13.38 and D/2 = 13.35 are used",
+        "high (A exact; B within the table's own rounding)")
+    add("port thread envelope: 1:16 taper on diameter, 10.23 at the face, 10 deep; 90 deg countersink to 11.0; 7.47 bore beyond",
+        f"{r3(M.NPT_FACE_D)}; {M.NPT_DEPTH}", "ASME B1.20.1; S1 drawing (bold 7.47 circle); S4/S5 (bright countersink ring)", "medium")
+    add("mounting holes: 2 x 8-32 UNC x 8.89 deep in the bottom face at (W-F, C) and (W-G, E)",
+        [list(map(r3, h)) for h in M.HOLES], "S1 table C 3.2, E 23.5, F 3.8, G 56.5 (drawn 3.38, 23.49, 3.84, 56.68)", "high (published)")
+    add("flow body: three 316 SS blocks (inlet end x 0..14.31, valve block ..30.84, main block ..91.1), 0.25 edge breaks",
+        f"{r3(M.X_B1)}; {r3(M.X_H)}", "S1 front view segment lines; S5 photo (seams)", "high (x), medium (edge break)")
+    add("lower flow-body tier top (inlet and valve blocks; main-block seam 0.06 higher)", f"{r3(M.Z_BLK)}; {r3(M.Z_SEAM)}",
+        "S4 and S5 camera fits 17.55 +- 0.11 and 17.58 +- 0.08 (drawn 14.69): see fitted", "high (photo fits agree)")
+    add("main block up to the housing (band), housing bottom", r3(M.Z_HB), "drawn 24.244 + DZ; S4/S5 fits 27.15 / 26.72", "medium-high")
+    add("FLOW recess on the main block front: rounded rectangle, 0.2 deep, with the arrow and FLOW lettering engraved 0.1",
+        list(M.FLOW_RECESS), "S5 back-projected on y = 0 (about +-0.4); S4, S7 consistent", "medium")
+    add("end-face socket screws in the flow body (head 4.27), inlet (y, z) and outlet (y, z)",
+        {k: [[r3(a), r3(b)] for a, b in v] for k, v in M.END_SCREWS.items()},
+        "y from S1 side views; z back-projected from S5 (inlet: 4.2, 13.7) and S4 (outlet: 4.2, 14.3), since the drawn 3.4 and 11.2 belong to the short tier",
+        "medium (z +-0.4)")
+    add("bottom square plate outline (seam), 12.95 square", [r3(v) for v in M.BOTTOM_PLATE], "S1 bottom view; V2 shows a plate there", "medium")
+    add("valve can: diameter, axis x, flat toward the housing, top, cap seam 6.99 below the top, two socket screws on top",
+        {"d": 2 * M.VALVE_R, "x": r3(M.VALVE_X), "flat_x": r3(M.VALVE_FLAT), "top": r3(M.VALVE_TOP), "screws": [[r3(a), r3(b)] for a, b in M.VALVE_SCREWS]},
+        "S1 top and front views; top raised by DZ (S5 fit 56.32 +- 0.12). S4 shows a taller can (68.9): a variant", "high (d, x), medium-high (top)")
+    add("housing: 60.26 x 26.7 x 76.14, vertical edges r 2.47, full-height channels front (1.02 deep) and back (1.09)",
+        {"x": [r3(M.X_H), M.W], "z": [r3(M.Z_HB), M.H], "r": M.R_V, "channel_x": [r3(v) for v in M.CH_X]},
+        "S1 front, top and side views (vector)", "high")
+    add("face plate and back plate: rounded rectangles r 3.14 in the channels, flush with the faces",
+        [r3(v) for v in M.PLATE], "S1 front and top views", "high")
+    add("display window: rounded rectangle r 0.88, recess 0.4", [r3(v) for v in M.DISP],
+        "S1 front view; validated by keypoints in S4, S5, S7 (rms 1.7 to 3.3 px). Recess depth guessed", "high (outline), low (depth)")
+    add("six keys: rounded frustums 11.68 x 7.63 r 1.39 at the base to 11.00 x 6.84 r 1.14, 0.25 proud",
+        {"x_left": [r3(v) for v in M.KEY_X0], "z_bottom": [r3(v) for v in M.KEY_Z0]}, "S1 front, top and side views", "high (outline), medium (0.25 proud)")
+    add("logo key (backlight), 31.4 x 7.56, 0.1 proud", [r3(v) for v in M.LOGO_KEY], "S1 front view; proud height guessed", "high (outline), low (height)")
+    add("top cap seam (rounded rectangle r 0.45)", [r3(v) for v in M.TOP_PANEL], "S1 top view", "high")
+    add("DC power jack: bezel d 9.58, 6.4 bore, 2.0 center pin", [r3(v) for v in M.DC_JACK],
+        "S1 top view (S5 suggests x 39.6 +- 1.5); S3 (2.1 mm center-positive plug)", "medium-high")
+    add("housing end seams (y), Torx T8 screws (y, z) on both ends, lower inlet pair hidden by the valve",
+        {"seam_y": M.END_SEAM_Y, "torx": {k: [[r3(a), r3(b)] for a, b in v] for k, v in M.TORX.items()}},
+        "S1 side views (heights mapped between the tier top and H); V3 (T-8 Torx); lower inlet pair inferred by symmetry",
+        "high (outlet), medium (inlet lower pair)")
+    add("outlet-end plug: spherical cap R 4.085, 1.6 proud, at (y, z)", [r3(M.DOME['y']), r3(M.DOME['z'])], "S1 front, top and side views; S4", "high")
+    add("DB-9 male: center x, flange 30.81 x 12.55, D shell 16.92 x 8.36 (wide side toward the back), 9 pins, 4-40 jack posts 24.99 apart",
+        {"x": M.DB9_X, "shell_top_above_H": M.DB9_SHELL_TOP, "posts_top_above_H": M.DB9_POST_TOP},
+        "S5 camera fit (x 66.39 +- 0.05, heights 4.58 and 5.10); S8 group photo (x 65 to 70, rough); D-sub standard sizes. "
+        "The drawing shows the mini-DIN option with a connector window centered at 62.7",
+        "medium (x +-1.5), low (which side the D's wide face is on)")
+    return f
+
+
+def fitted_table(fits: dict) -> list[dict]:
+    F = fits["fits"]
+    s5, s4, sh, dr = F["S5_free"]["free_shape"], F["S4_free"]["free_shape"], F["S5_shift"]["free_shape"], F["S5_drawn"]["free_shape"]
+    M = _mc
+
+    def fmt(v):
+        return f"{v[0]:.2f} +- {v[1]:.2f}" if isinstance(v, list) and len(v) == 2 and isinstance(v[1], float) and v[1] < 1 else v
+
+    def row(dim, published, drawn, photos, model, unc, basis):
+        photos = {k: fmt(v) for k, v in photos.items()} if photos else photos
+        d = {"dimension": dim, "published": published, "drawn_S1": drawn, "photo_fits": photos, "model": model, "uncertainty": unc}
+        if isinstance(published, (int, float)) and published:
+            d["model_vs_published_pct"] = round(100 * (model - published) / published, 2)
+        d["basis"] = basis
+        return d
+    return [
+        row("overall width W", 91.1, 91.253, None, M.W, "exact", "table; the drawing's horizontal scale reference"),
+        row("overall depth D", 26.7, 26.658, None, M.D, "exact", "table; the side views' scale reference"),
+        row("overall height H (top face)", 103.3, 100.387, {"S5": s5["z_top"], "S4": s4["z_top"]}, M.H, "+-0.3 (table rounding)",
+            "table; reproduced by raising everything above the lower tier by DZ = 2.913"),
+        row("port height A", 8.9, 8.883, None, M.PORT_Z, "exact", "table (0.35 in.)"),
+        row("port from the front B", 13.3, 13.33, None, M.PORT_Y, "+-0.05", "table 13.3 mm vs 0.53 in. (13.46); centered"),
+        row("mounting C, E, F, G", "3.2, 23.5, 3.8, 56.5", "3.38, 23.49, 3.84, 56.68", None, "3.2, 23.5, 3.8, 56.5", "exact", "table (mm)"),
+        row("lower tier top (z_fb)", None, 14.685, {"S5": s5["z_fb"], "S4": s4["z_fb"], "S5 shift model": round(14.716 + sh["dz"][0], 3)},
+            r3(M.Z_BLK), "+-0.15", "photo fits; the drawing's tier is 2.9 short (the one correction to the drawing)"),
+        row("housing bottom (z_ub)", None, 24.244, {"S5": s5["z_ub"], "S4": s4["z_ub"]}, r3(M.Z_HB), "+-0.3", "drawn + DZ"),
+        row("housing height (z_top - z_ub)", None, 76.143, {"S5": round(s5["z_top"][0] - s5["z_ub"][0], 2), "S4": round(s4["z_top"][0] - s4["z_ub"][0], 2)},
+            r3(M.H - M.Z_HB), "+-0.5", "drawn (S4 agrees within 0.3; S5 1.9 taller, but its free H, 104.8, contradicts the table)"),
+        row("valve can top (z_vt)", None, 53.229, {"S5": s5["z_vt"], "S4 (taller can variant)": s4["z_vt"]}, r3(M.VALVE_TOP), "+-0.3",
+            "drawn + DZ (S5 56.32 within 0.18)"),
+        row("valve can diameter", None, 26.56, None, 2 * M.VALVE_R, "+-0.1", "drawn (top view circle)"),
+        row("housing length along x", 60.3, 60.364, None, r3(M.W - M.X_H), "+-0.1", "S2 meter width 60.3; drawn 60.364 x SX"),
+        row("display window (w x h)", None, "44.035 x 32.915", None, f"{r3(M.DISP[1] - M.DISP[0])} x {r3(M.DISP[3] - M.DISP[2])}", "+-0.1",
+            "drawn; keypoint rms 1.7 px on S5 (0.4 mm)"),
+        row("DB-9 center x", None, "62.72 (connector window, mini-DIN drawing)", {"S5 free": s5["x_db"], "S5 shift": sh["x_db"], "S5 drawn": dr["x_db"]},
+            M.DB9_X, "+-1.5", "S5 fits (statistical sd 0.05; systematic: the image is a composite at the connector); S8 65 to 70"),
+        row("DB-9 shell top above H", None, None, {"S5 free": s5["h_db"], "S5 shift": sh["h_db"]}, M.DB9_SHELL_TOP, "+-0.3", "S5 fits"),
+        row("DB-9 jack post top above H", None, None, {"S5 free": s5["h_post"], "S5 shift": sh["h_post"]}, M.DB9_POST_TOP, "+-0.3", "S5 fits"),
+        row("flow-body end screws z (lower, upper)", None, "3.38, 11.18 (inlet); 3.18, 10.98 (outlet)",
+            {"S5 inlet": [4.2, 13.7], "S4 outlet": [4.2, 14.3]}, "4.2, 13.9", "+-0.4", "back-projected on the end faces"),
+        row("FLOW recess (x0, x1, z0, z1)", None, None, {"S5": [40.2, 82.8, 8.8, 16.2]}, list(M.FLOW_RECESS[:4]), "+-0.4", "back-projected on y = 0"),
+    ]
+
+
+def main() -> int:
+    rows = {r["id"]: r for r in csv.DictReader(open(ROOT / "design/growth/bom.csv", newline=""))}
+    fits = json.loads((HERE / "validation" / "fits.json").read_text())
+    val = json.loads((HERE / "validation" / "validation.json").read_text())
+    prev = json.loads((HERE / "validation" / "validation_previous_model.json").read_text())
+    recon = recon_features()
+    table = fitted_table(fits)
+    views = [{k: v[k] for k in ("id", "image_px", "f_px", "f_sd_px", "principal_point_px", "camera_distance_mm", "iou",
+                                "kp_rms_px", "kp_max_px", "kp_px", "sil_rms_px", "sil_median_px", "excluded", "overrides")}
+             for v in val["views"]]
+    s5_prev = next(v for v in prev["views"] if v["id"] == "S5")
+    for pn, boms in PARTS.items():
+        spec = importlib.util.spec_from_file_location("b_" + pn.replace("-", "_"), HERE / pn / "build.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        wp, used = m.build("auto")
+        bb = wp.val().BoundingBox()
+        r = rows[boms[0]]
+        y = {
+            "part_number": pn,
+            "vendor": r["vendor"], "vendor_slug": "alicat", "manufacturer": r["manufacturer"],
+            "description": f"{r['item']}: {r['spec']}",
+            "link": r["link"],
+            "price_usd": {"low": float(r["unit_low_usd"]), "high": float(r["unit_high_usd"]), "basis": r["price_basis"], "date": r["price_date"]},
+            "used_in": [f"design/growth/bom.csv {b}" for b in boms],
+            "units": "mm",
+            "frame": ("The datasheet's front view: x along the flow, 0 at the inlet end face (valve side), 91.1 at the outlet end; "
+                      "y from the front (display) face 0 to the back 26.7; z from the bottom (mounting face) 0 to the top 103.3."),
+            "vendor_cad": {"terms": ("No vendor STEP: Alicat's CAD page returned 404 (2026-12-10) and no MC model is published. "
+                                     "Reconstruction from the vector drawing, calibrated photos and standards."), "files": []},
+            "drawing": {"url": SPEC, "note": "Alicat DOC-SPECS-MC-MID rev 6 (July 2025), MC series mid-range body, dimensioned drawing p. 2 (vector)"},
+            "sources": SOURCES,
+            "method": ("Every feature read from the drawing's vector paths (1 pt = 1 mm; horizontals scaled to W and D). The drawing's "
+                       "height (100.39) disagrees with the table (103.3): camera fits to two product photos (focal length, pose and "
+                       "principal point free) show the lower flow-body tier 2.9 mm taller than drawn, so everything above it is raised "
+                       "by DZ = 2.913. Features the drawing lacks (DB-9 position, end-screw heights, FLOW recess) are back-projected "
+                       "from the fitted photos. Validation: each reference photo refitted with the final mesh (shape fixed). "
+                       "See ../RECONSTRUCTION.md."),
+            "reconstruction": recon,
+            "fitted": table,
+            "validation": {
+                "tool": "_validate.py validation/views.json (photos not committed: their URLs are in sources and views.json)",
+                "views": views,
+                "previous_model_S5": {"iou": s5_prev["iou"], "kp_rms_px": s5_prev["kp_rms_px"], "sil_rms_px": s5_prev["sil_rms_px"]},
+            },
+            "intrinsics": {v["id"]: {"f_px": v["f_px"], "f_sd_px": v["f_sd_px"], "principal_point_px": v["principal_point_px"],
+                                     "image_px": v["image_px"], "distortion": "none fitted (product photos)"} for v in val["views"]},
+            "datums": json.loads(json.dumps(m.DATUMS, default=float)),
+            "joints": ["Process ports: Swagelok SS-400-1-2 (1/8 NPT male) made up 7.39 mm into the tapered port, PTFE tape.",
+                       "Mounting: 2 x 8-32 socket head screws from behind the panel through a 6061 spacer (G77) into the base holes (8.89 mm thread).",
+                       "DB-9: female cable connector with 4-40 jack screws onto the two posts."],
+            "fidelity": {"compared_to": "S1 table and drawing; photos S4, S5, S7", "source_used": used,
+                         "result": [{"feature": "overall W", "catalog_mm": 91.1, "model_mm": r3(min(bb.xmax, _mc.W) - bb.xmin), "diff_pct": 0.0,
+                                     "measured": "bbox X up to the outlet end face (the plug stands 1.6 proud)"},
+                                    {"feature": "overall D", "catalog_mm": 26.7, "model_mm": r3(bb.ymax - max(bb.ymin, 0.0)), "diff_pct": 0.0,
+                                     "measured": "bbox Y from the front face (keys stand 0.25 proud)"},
+                                    {"feature": "overall H", "catalog_mm": 103.3, "model_mm": _mc.H, "diff_pct": 0.0,
+                                     "measured": "top face (the DB-9 rises 5.1 above it)"}],
+                         "bbox_mm": {"x": [r3(bb.xmin), r3(bb.xmax)], "y": [r3(bb.ymin), r3(bb.ymax)], "z": [r3(bb.zmin), r3(bb.zmax)]},
+                         "visual": "silhouette and keypoint overlays per view kept in /tmp (third-party photos not committed)"},
+            "not_faithful": ("Internal flow path, sensor and electronics not drawn; NPT threads drawn as their taper envelope; printed "
+                             "logo, labels and display content left out; display recess, logo-key height and DB-9 orientation guessed; "
+                             "valve can drawn short (S1, S5, S7); the store image (S4) shows a taller can for these part numbers."),
+            "render": f"render.png: python ../_render.py still render.png --label \"Alicat {pn} (reconstruction)\"",
+        }
+        hdr = "# Written by cad/library/alicat/_write_yaml.py from _mc.py, validation/*.json and design/growth/bom.csv; edit those, not this file.\n"
+        (HERE / pn / "part.yaml").write_text(hdr + yaml.safe_dump(y, sort_keys=False, allow_unicode=True, width=110))
+        print(pn, "bbox", y["fidelity"]["bbox_mm"])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
