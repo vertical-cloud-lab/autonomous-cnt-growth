@@ -24,6 +24,11 @@ configurations:
   jack: "jack(): Omega SMPW-K-F miniature jack, mated, in the plug frame (envelope from the SMPW drawing; sockets assumed)"
   route_tools: "bent_route(points, r) -> (segments, arc length); check_route(points, r) -> (ok, notes)"
 
+cad_source:
+  source: "reconstruction (2026-12-10): Omega's dimensioned drawings (HGJMQIN, SMPW) and silhouette fits of product photos; see RECONSTRUCTION.md"
+  vendor_step: "none (no CAD on the product page or the JMQSS pages, checked 2026-12-10)"
+  datasheet: {url: "https://assets.dwyeromega.com/0/datasheets/2017_JMQSS_EN_Datasheet.pdf", sha256: 09a2cc327c066fc25a1c856c15425a0d99f6bff74a16ad32f795284bb0b44fff, terms: "Omega copyright; cited by URL, not committed"}
+  own_model: "build.py own(path, bend_r, roll, mate, pins, style)"
 vendor_cad:
   terms: "No CAD on the product page or the JMQSS pages (checked 2026-12-10)."
   files: []
@@ -41,6 +46,7 @@ sources:
   - {id: S4, kind: dimensioned drawing, url: "https://br.omega.com/omegaFiles/temperature/pdf/HGJMQIN.pdf", gives: "molded connector: 16.662 over body, 17.018 over ribs, 7.924 thick, 8.280 over ribs, boss 6.35 dia x 1.397 (angled version), pins 2.286 / 3.175 x 0.793 x 12.7 at 7.924, pin face 3.175 from one broad face, clip hole 2.54 at 4.826", confidence: "high for that connector; family evidence for the straight plug"}
   - {id: S5, kind: catalog page, url: "https://web.mst.edu/cottrell/ME240/Homework/transducers/Temperature/xMQSS.pdf", gives: "2007 page A-57: molded from 0.032 in.; glass-filled nylon to 220 C; mating connector, cable clamp and locking clip included", confidence: medium (old)}
   - {id: S6, kind: standard, url: "https://store.astm.org/e1684_e1684m-19.html", gives: "ASTM E1684 miniature prongs: positive 2.28 to 2.49 wide, negative 3.07 to 3.27, 0.73 to 0.86 thick, 7.80 to 8.05 apart (table rows quoted from public previews)", confidence: medium (secondary)}
+  - {id: S7, kind: manufacturer page, url: "https://www.wika.com/en-in/lp_sheathed_thermocouples.WIKA", read: "2026-12-10 through the lab Pi", gives: "sheathed (MI) thermocouples may be bent to a minimum radius of five times the sheath diameter", confidence: "medium (another maker's guidance)"}
   - {id: P1, kind: photos, url: "https://store.labliquidators.com/products/omega-thermocouple-junction-probe-kmqss-125u-6-type-k-6-long-rod", gives: "both faces of an older molded plug (no boss), near frontal, 1600 px", confidence: "high (shape)"}
   - {id: P2a, kind: photo, url: "https://us.rs-online.com/product/omega-engineering/kmqxl-062u-6/74750056/", gives: "current molded plug on a 0.062 in. type K probe, three-quarter view, 1000 px: the main fit", confidence: "high (shape)"}
   - {id: P2b, kind: photo, url: "https://us.rs-online.com/product/omega-engineering/kmqin-062u-6/74749515/", gives: "same plug design on a 0.125 in. type J probe, three-quarter view, 1000 px", confidence: "high (shape), medium (size: 1/8 in. probe)"}
@@ -85,7 +91,7 @@ dimensions:
   - {name: clip through-hole, value: "2.54 dia, center 4.826 from the mating face", unit: mm, uncertainty: published, source: "S4 (S3: 2.5 at 4.8)", confidence: high}
   - {name: negative-pin detent notches, value: "0.4 radius on both edges, 4.2 from the tip", unit: mm, uncertainty: "position from S3 (4.1) and V1 frames (4.4); radius by eye", source: "S3, V1, P2b", confidence: low}
   - {name: SMPW-K-M option body, value: "20.6 x 16.8 x 7.9; cap 5.75 from the back; clip hole 2.5 at 4.8 from the face; wire hole 4.93", unit: mm, uncertainty: "published outline; cap, rib and window positions scaled from the drawing", source: S3, confidence: "high (outline), medium (details)"}
-  - {name: minimum bend radius used, value: 4.72, unit: mm, uncertainty: "agent rule (3 x sheath diameter; MgO cable is usually bent no tighter than 2 x)", source: assumed, confidence: medium}
+  - {name: bend radius used, value: 4.72, unit: mm, uncertainty: "agent choice, 3 x the sheath diameter; WIKA gives 5 x D (7.87 mm) as the minimum for sheathed thermocouples (https://www.wika.com/en-in/lp_sheathed_thermocouples.WIKA, read 2026-12-10 through the lab Pi); a web search attributes 2.5 x D to a Q&A on Omega's BLMI page, which could not be opened to confirm", source: assumed, confidence: medium}
   - {name: junction depth inside the tip, value: 1.6, unit: mm, uncertainty: "not published", source: assumed, confidence: low}
   - {name: SMPW-K-F jack, value: "25.4 x 16.8 x 7.9; clip hole 7.16 from its face; wire hole 4.93", unit: mm, uncertainty: "published envelope; socket depth 13.2 and cap screws assumed", source: S3, confidence: "high (envelope), low (inside)"}
 
@@ -173,7 +179,7 @@ joints:
   - "in the mechanical model's default route the mated jack spans x = 620.6 to 646.0 at y = 12.0 to 20.4: no overlap with any module part in the retracted or loaded state, 2.39 mm from the tee wall and 4.05 mm from the cell hub"
 
 integration_notes:
-  - "design/mechanical/cad/model.py: the route's first bend begins 4.1 mm from the tip at r = 4.72 mm, close to the junction; move the bend 10 mm or more from the tip, or confirm Omega's limit"
+  - "design/mechanical/cad/model.py: the route's first bend begins 4.1 mm from the tip at r = 4.72 mm, close to the junction; at WIKA's 5 x D minimum (7.87 mm) it would begin 0.9 mm from the tip. Lengthen the first leg to 18 mm or more (a 7.87 mm tangent plus 10 mm clear of the junction), or bring the junction in along the sheath's main run"
   - "the thermocouple check sums the polyline (609.6 mm); the bent sheath is 2.05 mm shorter along the same corners, so own() runs the last segment on by 2.05 mm. Check with bent_route() and check_route() from build.py"
   - "add the mated jack (parts(path)['jack']) and its leads to the module and to the moving-probe sweep check; its leads leave along +x, away from the branch at x = 601, so they need a U-turn inside the tee"
 

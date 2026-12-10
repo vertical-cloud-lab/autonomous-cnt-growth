@@ -31,7 +31,8 @@ IN = 25.4
 # ---- sheath (product page, exact) ------------------------------------------------------------------
 SHEATH_D = 0.062 * IN            # 1.575 mm
 SHEATH_L = 24.0 * IN             # 609.6 mm, tip to the plug's boss
-BEND_R = 3.0 * SHEATH_D          # 4.7 mm: agent rule, at least 2x the sheath diameter for MgO-insulated cable
+BEND_R = 3.0 * SHEATH_D          # 4.72 mm, agent choice: WIKA gives 5 x D as the minimum for sheathed
+                                 # thermocouples; Omega's own figure (2.5 x D) is unverified. Pass bend_r to change it
 JUNCTION_Z = 1.6                 # assumed: ungrounded junction about one diameter inside the tip (not published)
 
 # ---- molded plug, current design --------------------------------------------------------------------

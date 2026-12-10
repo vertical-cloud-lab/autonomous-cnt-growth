@@ -44,6 +44,7 @@ fit configs keep only local file names. The list with what each gives is in `par
 | S4 | [HGJMQIN data sheet](https://br.omega.com/omegaFiles/temperature/pdf/HGJMQIN.pdf) | molded connector drawing: cross-section, ribs, pins, clip hole |
 | S5 | [xMQSS catalog page](https://web.mst.edu/cottrell/ME240/Homework/transducers/Temperature/xMQSS.pdf) (2007) | series history |
 | S6 | [ASTM E1684](https://store.astm.org/e1684_e1684m-19.html) | prong limits |
+| S7 | [WIKA, sheathed thermocouples](https://www.wika.com/en-in/lp_sheathed_thermocouples.WIKA) (read through the lab Pi) | minimum bend radius, five sheath diameters |
 | P1 | [Lab Liquidators KMQSS-125U-6](https://store.labliquidators.com/products/omega-thermocouple-junction-probe-kmqss-125u-6-type-k-6-long-rod) | older plug, frontal ratio |
 | P2a | [RS KMQXL-062U-6](https://us.rs-online.com/product/omega-engineering/kmqxl-062u-6/74750056/) product photo | **main fit** (0.062 in. probe, current plug) |
 | P2b | [RS KMQIN-062U-6](https://us.rs-online.com/product/omega-engineering/kmqin-062u-6/74749515/) product photo (a 1/8 in. J probe) | shape check |
@@ -153,8 +154,12 @@ delivered probe closes it.
 ## Hand-offs for integration (not made here; this run edits only this folder)
 
 - **Mechanical model** (`design/mechanical/cad/model.py`): all 23 checks pass with this part. The route's
-  first bend starts 4.1 mm from the tip at r = 4.72 mm, right by the junction: move it 10 mm or more from
-  the tip, or confirm Omega's limit. The thermocouple check sums the polyline; use `bent_route()` and
+  first bend starts 4.1 mm from the tip at r = 4.72 mm (three sheath diameters), right by the junction. WIKA
+  gives five sheath diameters (7.87 mm) as the minimum bend radius for sheathed thermocouples
+  ([WIKA](https://www.wika.com/en-in/lp_sheathed_thermocouples.WIKA)); at that radius the bend would start
+  0.9 mm from the tip. Lengthen the first leg to 18 mm or more, or bring the junction in along the sheath's
+  main run. A web search attributes 2.5 diameters to a Q&A on Omega's BLMI page, which I could not open to
+  confirm. The thermocouple check sums the polyline; use `bent_route()` and
   `check_route()` from `build.py` instead (the bent sheath is 2.05 mm shorter over the same corners).
 ![the probe's plug end and the mated jack in the KF50 tee, cut away](in_tee.png)
 
