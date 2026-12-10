@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-10T16:40:20Z",
-  "git_commit": "3c389fb1841a810198b7ae060a453a0c146f5262",
+  "generated_utc": "2026-12-10T17:11:44Z",
+  "git_commit": "725ae65bc01407e9b6256f85fef01503f9e9afee",
   "git_dirty": false,
   "sources": [
     "cad/library/ta-instruments/DMA850/build.py",
     "cad/library/ta-instruments/DMA850/render.py",
     "cad/library/ta-instruments/DMA850/fidelity.py"
   ],
-  "command": "python cad/library/ta-instruments/DMA850/build.py --out cad/library/ta-instruments/DMA850/out --step && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/ta-instruments/DMA850/render.py --out /tmp/dma_out --video (then the views, clamp close-ups and the clip GIF, as turntable.gif, copied into cad/library/ta-instruments/DMA850/out)",
+  "command": "python cad/library/ta-instruments/DMA850/build.py --out cad/library/ta-instruments/DMA850/out --step && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/ta-instruments/DMA850/render.py --out /tmp/dma_out --video (then the views, clamp close-ups and the clip GIF, as turntable.gif, copied into cad/library/ta-instruments/DMA850/out; views and close-ups from bfc9f9b, same geometry)",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -22,22 +22,22 @@
     {
       "path": "DMA850_closed_3pb20_recon_revB.step",
       "bytes": 5971270,
-      "sha256": "ff0948890c0397a83773bb77efcf4f539a65fab4a8c418c66aa7d52e3b0864f8"
+      "sha256": "993cf198d7493d34943d7fee96a5103f17bd7a938b7e75474adee71197fdc32c"
     },
     {
       "path": "DMA850_open_3pb20_recon_revB.step",
       "bytes": 5985443,
-      "sha256": "366a0e45e3f5127943ee0182d88e16096193b4daa338fc5f7dc260017645e55c"
+      "sha256": "7d017dbaf81c426db10102da3cc354c6e050a2fb90f520c780085fe17d8242a6"
     },
     {
       "path": "DMA850_open_film_recon_revB.step",
       "bytes": 5930470,
-      "sha256": "451d60547b74dfc0b347dfb160e344f24e4cf8704d0958ec412ce7c621c26f65"
+      "sha256": "6c00fa09e19990cbd555c674ac879021e20f50643ce30f249b3464f3a158a94d"
     },
     {
       "path": "README.md",
-      "bytes": 2221,
-      "sha256": "3fdf64e69b55db5de500007df574520c55c114d24b90ca55d041d9b88a99563a"
+      "bytes": 2378,
+      "sha256": "3db6e057e8be5a7e024b8f58e24c7319e48dc3d613145562925763ab1322f958"
     },
     {
       "path": "clamp_3pb.png",
@@ -51,8 +51,8 @@
     },
     {
       "path": "turntable.gif",
-      "bytes": 1034626,
-      "sha256": "3343b9063c1aa00a81e3056adf8889815cfbe62a6c453c79511a8918a2294839"
+      "bytes": 1036672,
+      "sha256": "3726dea9e77bf2c02a3cc79dd0cdfd89309100bb96fcd09ba56e537d0e874fe9"
     },
     {
       "path": "view_front.png",
