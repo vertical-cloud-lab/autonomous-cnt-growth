@@ -62,13 +62,22 @@ BUTTON_V, BUTTON_D, BUTTON_PROUD = 35.1, 5.7, 1.5
 OUTPUT_BTN = (60.4, 35.1, 7.1, 2.1)             # OUTPUT: u, v, diameter, proud (side view)
 SWITCH_BEZEL = (4.7, 26.4, 4.1, 20.1)
 SWITCH_ROCKER = (7.6, 23.8, 6.1, 18.0)
-VENTS = ((2.0, 68.0, 23.9, 27.0), (30.5, 68.0, 14.9, 17.9), (30.5, 68.0, 6.6, 9.6))   # dark slots (front video, rectified)
+VENTS = ((2.4, 67.5, 22.2, 26.6), (28.5, 67.4, 14.3, 17.9), (28.5, 67.7, 6.3, 9.9))   # dark slots, measured on the
+                                                                                  # rectified front frame (recon/)
 # rear face, u from the left edge facing the rear (model X = 35 - u), v up from the body bottom
 J1 = (7.4, 14.0, 63.0, 78.6, 2, 6)               # Samtec IPL1-106 (2 x 6, 2.54 pitch): u0, u1, v0, v1, cols, rows
 J2 = (7.2, 14.0, 55.7, 61.1, 2, 2)               # sense plug IA710-81-06
 J3 = (7.2, 14.0, 42.9, 53.6, 2, 4)               # Samtec IPL1-104 (2 x 4)
-J4 = ((6.7, 18.6), (20.2, 32.0), 25.8, 39.0, (6.4, 32.2, 23.7, 40.7))   # RJ-45 OUT/IN: openings, v0, v1, housing
-USB = (8.1, 16.5, 11.4, 21.1, (6.4, 18.4, 9.6, 22.9))
+# J4: two RJ-45 jacks on their sides, latch notches facing outward, contacts along the inner sides (drawing vectors,
+# confirmed on the rectified rear photo)
+J4_HOUSING = (6.3, 32.2, 23.8, 40.7)
+J4_OPEN = ((10.0, 18.3, 7.15), (20.6, 28.9, 31.9))  # opening u0, u1 and the latch notch's outer edge
+J4_V, J4_NOTCH_V = (26.2, 38.7), (29.0, 35.7)
+RJ_CONTACTS = (28.7, 1.0, 8)                        # first finger v, pitch, count
+# J5: USB-B receptacle turned 90 degrees, chamfered corners to the right (facing the rear), tongue upright
+USB_HOUSING = (6.3, 18.3, 9.8, 22.8)
+USB_SHELL = (8.2, 17.0, 11.7, 21.1, 1.6)            # u0, u1, v0, v1, corner chamfer
+USB_TONGUE = (11.0, 14.2, 13.4, 19.4)
 LAN_BLANK = (20.2, 37.6, 8.2, 22.9)             # J6 LAN opening, blanked on models without the LAN option
 IEC = (39.9, 63.6, 9.1, 40.0, (43.4, 59.9, 12.3, 36.4))   # IEC 60320 C16 inlet frame and socket
 GND_SCREWS = ((36.2, 38.2, 7.0), (36.0, 29.3, 6.6))       # SEMS M4 heads: u, v, diameter
@@ -102,6 +111,11 @@ def _front_rect(u0, u1, v0, v1, y0, y1):
 def _rear_rect(u0, u1, v0, v1, y0, y1):
     (xa, za), (xb, zb) = _r(u0, v0), _r(u1, v1)
     return _xz_box(xa, xb, za, zb, y0, y1)
+
+
+def _rear_poly(pts, y0, y1):
+    """Prism from a rear-face (u, v) polygon, between y0 and y1."""
+    return cq.Workplane("XZ").polyline([_r(u, v) for u, v in pts]).close().extrude(-(y1 - y0)).translate((0, y0, 0))
 
 
 def _ycyl(r, x, z, y0, y1):
@@ -198,15 +212,20 @@ def rear():
                 hdr = hdr.cut(_rear_rect(pu - 0.8, pu + 0.8, pv - 0.8, pv + 0.8, y0 + 0.4, y0 + p + 0.1))
         parts.append(hdr)
     # RJ-45 pair (J4), USB-B (J5), blank LAN plate (J6)
-    (a0, a1), (c0, c1), jv0, jv1, (hu0, hu1, hv0, hv1) = J4
-    rj = _rear_rect(hu0, hu1, hv0, hv1, y0, y0 + p)
-    for u0, u1 in ((a0, a1), (c0, c1)):
-        rj = rj.cut(_rear_rect(u0, u1, jv0, jv1, y0 - 12.0, y0 + p + 0.1))
+    rj = _rear_rect(*J4_HOUSING, y0, y0 + p)
+    v0, dv, n = RJ_CONTACTS
+    for u0, u1, un in J4_OPEN:
+        rj = rj.cut(_rear_rect(u0, u1, *J4_V, y0 - 12.0, y0 + p + 0.1))
+        nu0, nu1 = (un, u0) if un < u0 else (u1, un)
+        rj = rj.cut(_rear_rect(nu0, nu1, *J4_NOTCH_V, y0 - 12.0, y0 + p + 0.1))
+        cu0, cu1 = (u1 - 2.3, u1 - 0.7) if un < u0 else (u0 + 0.7, u0 + 2.3)   # contacts opposite the latch
+        for k in range(n):
+            rj = rj.union(_rear_rect(cu0, cu1, v0 + k * dv, v0 + k * dv + 0.45, y0 - 6.0, y0 - 3.0))
     parts.append(rj)
-    u0, u1, v0, v1, (hu0, hu1, hv0, hv1) = USB
-    usb = _rear_rect(hu0, hu1, hv0, hv1, y0, y0 + p).cut(_rear_rect(u0, u1, v0, v1, y0 - 10.0, y0 + p + 0.1))
-    parts.append(usb.union(_rear_rect((u0 + u1) / 2 - 2.6, (u0 + u1) / 2 + 2.6, (v0 + v1) / 2 - 1.5,
-                                      (v0 + v1) / 2 + 1.5, y0 - 8.0, y0 + p - 1.0)))
+    u0, u1, v0, v1, c = USB_SHELL
+    shell = _rear_poly([(u0, v0), (u1 - c, v0), (u1, v0 + c), (u1, v1 - c), (u1 - c, v1), (u0, v1)], y0 - 10.0, y0 + p + 0.1)
+    usb = _rear_rect(*USB_HOUSING, y0, y0 + p).cut(shell)
+    parts.append(usb.union(_rear_rect(*USB_TONGUE, y0 - 8.0, y0 + p - 1.0)))
     parts.append(_rear_rect(*LAN_BLANK, y0, y0 + 0.8))
     # IEC 60320 C16 inlet: frame, socket recess with the hot-condition notch, three pins
     u0, u1, v0, v1, (s0, s1, t0, t1) = IEC
@@ -269,7 +288,7 @@ DATUMS = {
     "ac_inlet": {"origin": (*_r((IEC[0] + IEC[1]) / 2, (IEC[2] + IEC[3]) / 2)[:1], D, _r(0, (IEC[2] + IEC[3]) / 2)[1]),
                  "normal": (0.0, 1.0, 0.0), "type": "IEC 60320 C16 (takes a C15 cord set)"},
     "comm_rj45_usb": {"origin": (_r(19.3, 0)[0], D, _r(0, 31.8)[1]), "normal": (0.0, 1.0, 0.0),
-                      "note": "J4 RS-232/RS-485 IN/OUT (RJ-45), J5 USB-B below at x = +22.6"},
+                      "note": "J4 RS-232/RS-485 IN/OUT (RJ-45), J5 USB-B below at x = +22.4"},
     "analog_j1": {"origin": (_r(10.7, 0)[0], D, _r(0, 70.8)[1]), "normal": (0.0, 1.0, 0.0),
                   "note": "J1 Samtec IPL1-106 (mates IPD1-06-D-K); J2 sense below, J3 signals below that"},
 }

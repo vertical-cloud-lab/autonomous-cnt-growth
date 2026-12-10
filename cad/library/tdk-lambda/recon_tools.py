@@ -147,7 +147,7 @@ def K_of(f, w, h):
 def pnp(obj_pts, img_pts, K):
     obj = np.asarray(obj_pts, float).reshape(-1, 3)
     img = np.asarray(img_pts, float).reshape(-1, 2)
-    ok, rvec, tvec = cv2.solvePnP(obj, img, K, None, flags=cv2.SOLVEPNP_ITERATIVE if len(obj) > 5 else cv2.SOLVEPNP_SQPNP)
+    ok, rvec, tvec = cv2.solvePnP(obj, img, K, None, flags=cv2.SOLVEPNP_SQPNP)   # global, then refined
     rvec, tvec = cv2.solvePnPRefineLM(obj, img, K, None, rvec, tvec)
     proj, _ = cv2.projectPoints(obj, rvec, tvec, K, None)
     err = np.linalg.norm(proj.reshape(-1, 2) - img, axis=1)
@@ -282,3 +282,65 @@ def grid_overlay(img, canvas, out, step=1.0, major=5.0):
             cv2.putText(ov, f"{y:g}", (2, r - 2), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 90, 200), 1)
     o = cv2.addWeighted(ov, 0.45, im, 0.55, 0); o[img < 128] = (0, 0, 0)
     cv2.imwrite(str(out), o)
+
+
+# ------------------------------------------------------------------ joint point + silhouette camera fit
+def boundary_dt(mask):
+    e = cv2.morphologyEx(mask.astype(np.uint8), cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > 0
+    return cv2.distanceTransform((~e).astype(np.uint8), cv2.DIST_L2, 5), e
+
+def hull_polys(parts, K, rv, tv):
+    out = []
+    for P in parts:
+        q, _ = cv2.projectPoints(P, rv, tv, K, None)
+        out.append(cv2.convexHull(q.reshape(-1, 2).astype(np.float32)).reshape(-1, 2))
+    return out
+
+def union_mask(polys, w, h):
+    m = np.zeros((h, w), np.uint8)
+    for p in polys:
+        cv2.fillConvexPoly(m, np.round(p * 16).astype(np.int32), 255, shift=4)
+    return m > 0
+
+def sample_dt(dt, pts):
+    return cv2.remap(dt, pts[:, 0].astype(np.float32).reshape(-1, 1), pts[:, 1].astype(np.float32).reshape(-1, 1),
+                     cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).ravel()
+
+def fit_points_silhouette(obj, img, parts, sam, w, h, f0, rv0, tv0, sigma_px=1.5, wsil=1.0, fixed_f=None):
+    """Camera (f, pose) fitted jointly to point correspondences (sigma_px) and a SAM silhouette: parts are point
+    sets whose convex hulls make up the outline (a box, knobs); the silhouette term is the mean squared boundary
+    distance both ways (capped at 30 px). Powell, three restarts; fixed_f holds the focal length."""
+    dt, edge = boundary_dt(sam)
+    ey, ex = np.nonzero(edge)
+    sel = np.linspace(0, len(ex) - 1, min(1500, len(ex))).astype(int)
+    epts = np.c_[ex[sel], ey[sel]].astype(np.float64)
+    obj = np.asarray(obj, float); img = np.asarray(img, float)
+    def unpack(x):
+        f = fixed_f if fixed_f else np.exp(x[0]); return f, x[1:4].reshape(3, 1), x[4:7].reshape(3, 1)
+    def cost(x, detail=False):
+        f, rv, tv = unpack(x)
+        K = np.array([[f, 0, w / 2], [0, f, h / 2], [0, 0, 1.0]])
+        q, _ = cv2.projectPoints(obj, rv, tv, K, None); r = (q.reshape(-1, 2) - img) / sigma_px
+        polys = union_mask(hull_polys(parts, K, rv, tv), w, h)
+        dtc, ec = boundary_dt(polys)
+        d1 = sample_dt(dtc, epts)            # SAM boundary -> CAD hull boundary
+        cy, cx = np.nonzero(ec)
+        if len(cx) < 10:
+            return 1e12 if not detail else (1e12, np.full(len(obj), np.nan), np.nan, np.nan, K)
+        s2 = np.linspace(0, len(cx) - 1, min(1500, len(cx))).astype(int)
+        d2 = sample_dt(dt, np.c_[cx[s2], cy[s2]].astype(np.float64))   # CAD -> SAM
+        sil = 0.5 * (np.mean(np.minimum(d1, 30) ** 2) + np.mean(np.minimum(d2, 30) ** 2))
+        c = float(np.sum(r ** 2) + wsil * len(obj) * sil / sigma_px ** 2)
+        if detail:
+            return c, np.linalg.norm(q.reshape(-1, 2) - img, axis=1), float(np.mean(d1)), float(np.mean(d2)), K
+        return c
+    x0 = np.r_[np.log(f0), np.ravel(rv0), np.ravel(tv0)]
+    best = None
+    for it in range(3):
+        from scipy.optimize import minimize
+        res = minimize(cost, x0 if best is None else best.x, method="Powell", options={"maxiter": 6000, "xtol": 1e-4, "ftol": 1e-6})
+        if best is None or res.fun < best.fun - 1e-9:
+            best = res
+    c, err, d1, d2, K = cost(best.x, detail=True)
+    f, rv, tv = unpack(best.x)
+    return {"f": float(f), "rvec": rv, "tvec": tv, "K": K, "cost": c, "err": err, "sil_sam_to_cad": d1, "sil_cad_to_sam": d2}
