@@ -14,12 +14,19 @@ reconstruction from the maker's dimensioned drawing that build.py itself draws (
 checks and renders run on a fresh checkout). build("drawing") and build("vendor") force one of them.
 
 Units: millimeters. PyYAML is optional: without it, build("auto") uses the reconstruction.
+
+Vendor files are for checks only. Set CNT_VENDOR_CAD=off in the environment to make build("auto") use the
+reconstruction everywhere (every run that writes committed exports, renders or animations does this, since
+most makers' terms forbid redistributing or rendering their files). The cached copy may differ from the
+maker's download in line endings only (the private cache repo stores text files with LF), so the sha256
+check accepts the hash of the file as stored or of its CRLF form.
 """
 from __future__ import annotations
 
 import hashlib
 import importlib.util
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -56,6 +63,37 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def sha256_matches(path: Path, want: str) -> bool:
+    """True if the file, or its CRLF form (text files stored with LF by git), has the recorded sha256."""
+    data = Path(path).read_bytes()
+    if hashlib.sha256(data).hexdigest() == want:
+        return True
+    if b"\r\n" not in data[:65536]:
+        return hashlib.sha256(data.replace(b"\n", b"\r\n")).hexdigest() == want
+    return False
+
+
+VENDOR_USED: set[str] = set()      # refs whose vendor file a build("auto") or build("vendor") used in this process
+
+
+def vendor_allowed() -> bool:
+    """False when CNT_VENDOR_CAD=off (exports, renders, animations): build("auto") then uses the reconstruction."""
+    return os.environ.get("CNT_VENDOR_CAD", "on").strip().lower() not in ("off", "0", "no", "false")
+
+
+def _import_cad(f: Path) -> list:
+    """Shapes from a STEP or IGES file."""
+    if f.suffix.lower() in (".igs", ".iges"):
+        from OCP.IGESControl import IGESControl_Reader
+        from OCP.IFSelect import IFSelect_RetDone
+        r = IGESControl_Reader()
+        if r.ReadFile(str(f)) != IFSelect_RetDone:
+            raise ValueError(f"cannot read IGES {f}")
+        r.TransferRoots()
+        return [cq.Shape.cast(r.OneShape())]
+    return [v for v in cq.importers.importStep(str(f)).vals() if isinstance(v, cq.Shape)]
+
+
 def _place(shape: cq.Shape, tf: dict | None) -> cq.Shape:
     """Vendor frame -> part frame: rotations (in order) about the origin, then a translation."""
     tf = tf or {}
@@ -78,12 +116,12 @@ def vendor_shape(part_dir: Path) -> cq.Workplane | None:
         f = cache_dir(part_dir) / rec["file"]
         if not f.exists():
             return None
-        if rec.get("sha256") and sha256(f) != rec["sha256"]:
+        if rec.get("sha256") and not sha256_matches(f, rec["sha256"]):
             print(f"warning: {f} does not match part.yaml sha256; using the reconstruction", file=sys.stderr)
             return None
-        vals = cq.importers.importStep(str(f)).vals()
-        comp = cq.Compound.makeCompound([v for v in vals if isinstance(v, cq.Shape)])
+        comp = cq.Compound.makeCompound(_import_cad(f))
         shapes.append(_place(comp, rec.get("to_part_frame")))
+    VENDOR_USED.add(ref_of(part_dir))
     return cq.Workplane("XY").add(cq.Compound.makeCompound(shapes))
 
 
@@ -91,7 +129,7 @@ def choose(part_dir: Path, drawing, source: str = "auto"):
     """Return (workplane, source used) for build(source)."""
     if source not in ("auto", "vendor", "drawing"):
         raise ValueError(source)
-    if source in ("auto", "vendor"):
+    if source == "vendor" or (source == "auto" and vendor_allowed()):
         v = vendor_shape(part_dir)
         if v is not None:
             return v, "vendor"
