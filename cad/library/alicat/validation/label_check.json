@@ -179,6 +179,58 @@
      "z": 8.84
     }
    }
+  },
+  {
+   "id": "S4",
+   "plane": "x = 91.1",
+   "points": {
+    "outlet end screw, upper front": {
+     "y": 8.77,
+     "z": 100.19
+    },
+    "outlet end screw, upper back": {
+     "y": 17.46,
+     "z": 100.06
+    },
+    "outlet end screw, lower front": {
+     "y": 9.0,
+     "z": 31.82
+    },
+    "outlet end screw, lower back": {
+     "y": 17.46,
+     "z": 31.5
+    },
+    "outlet end plug (outline center)": {
+     "y": 13.34,
+     "z": 51.41
+    }
+   },
+   "check": {
+    "end seam y 13.86 (upper)": {
+     "y": 13.36,
+     "z": 98.41
+    },
+    "end seam y 13.86 (lower)": {
+     "y": 13.46,
+     "z": 35.23
+    },
+    "end face top edge z 103.3 (u 478)": {
+     "y": 6.35,
+     "z": 104.05
+    },
+    "end face top edge z 103.3 (u 507)": {
+     "y": 17.24,
+     "z": 103.82
+    },
+    "housing bottom seam z 27.16 (u 478)": {
+     "y": 6.83,
+     "z": 27.98
+    },
+    "housing bottom seam z 27.16 (u 507)": {
+     "y": 17.87,
+     "z": 27.93
+    }
+   }
   }
  ]
 }

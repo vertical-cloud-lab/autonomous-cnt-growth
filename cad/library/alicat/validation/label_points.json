@@ -1,5 +1,5 @@
 {
- "about": "Image points (px) on the reference photos, read on 3 to 6x grids, for label_check.py. Each point is back-projected with that photo's validated camera (validation.json) onto the plane given (axis 0 = x, 1 = y, value in mm). 'check' points sit on known model edges and show the back-projection's bias. Photos are not committed: see views.json for their URLs.",
+ "about": "Image points (px) on the reference photos, read on 3 to 8x grids (edges: edge_rows.py), for label_check.py. Each point is back-projected with that photo's validated camera (validation.json) onto the plane given (axis 0 = x, 1 = y, value in mm). 'check' points sit on known model edges and show the back-projection's bias. Photos are not committed: see views.json for their URLs.",
  "views": [
   {"id": "S4", "plane": [1, 0.0], "points": {
     "recess left end": [201.7, 537.5], "recess right end": [410.0, 560.0],
@@ -22,6 +22,13 @@
     "arrow shaft start": [468.3, 877.3], "arrow tip": [755.0, 865.0]}},
   {"id": "S7", "plane": [0, 0.0], "points": {
     "inlet end screw, upper": [83.3, 830.0], "inlet end screw, lower": [127.3, 933.3]},
-   "check": {"inlet port center (y 13.35, z 8.9)": [108.3, 883.3]}}
+   "check": {"inlet port center (y 13.35, z 8.9)": [108.3, 883.3]}},
+  {"id": "S4", "plane": [0, 91.1], "points": {
+    "outlet end screw, upper front": [484.4, 68.1], "outlet end screw, upper back": [507.5, 62.8],
+    "outlet end screw, lower front": [483.8, 453.0], "outlet end screw, lower back": [506.0, 447.1],
+    "outlet end plug (outline center)": [495.6, 340.0]},
+   "check": {"end seam y 13.86 (upper)": [496.6, 75.0], "end seam y 13.86 (lower)": [495.6, 430.0],
+             "end face top edge z 103.3 (u 478)": [478, 47.69], "end face top edge z 103.3 (u 507)": [507, 41.56],
+             "housing bottom seam z 27.16 (u 478)": [478, 476.29], "housing bottom seam z 27.16 (u 507)": [507, 466.43]}}
  ]
 }

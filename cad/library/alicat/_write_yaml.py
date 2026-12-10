@@ -103,7 +103,8 @@ def recon_features() -> list[dict]:
         "S1 top view (S5 suggests x 39.6 +- 1.5); S3 (2.1 mm center-positive plug)", "medium-high")
     add("housing end seams (y), Torx T8 screws (y, z) on both ends, lower inlet pair hidden by the valve",
         {"seam_y": M.END_SEAM_Y, "torx": {k: [[r3(a), r3(b)] for a, b in v] for k, v in M.TORX.items()}},
-        "S1 side views (heights mapped between the tier top and H); V3 (T-8 Torx); lower inlet pair inferred by symmetry",
+        "S1 side views (heights mapped between the tier top and H); V3 (T-8 Torx); lower inlet pair inferred by symmetry; "
+        "S4 puts the outlet four within 0.2 mm (validation/label_check.json)",
         "high (outlet), medium (inlet lower pair)")
     add("outlet-end plug: spherical cap R 4.085, 1.6 proud, at (y, z)", [r3(M.DOME['y']), r3(M.DOME['z'])], "S1 front, top and side views; S4", "high")
     add("DB-9 male: center x, flange 30.81 x 12.55, D shell 16.92 x 8.36 (wide side toward the back), 9 pins, 4-40 jack posts 24.99 apart",
@@ -167,6 +168,15 @@ def fitted_table(fits: dict) -> list[dict]:
         row("flow-body end screws z (lower, upper)", None, "3.38, 11.18 (inlet); 3.18, 10.98 (outlet)",
             {"S5 inlet": [4.2, 13.7], "S4 outlet": [4.2, 14.3], "S7 inlet": [3.83, 14.11]}, "4.2, 13.9", "+-0.4",
             "back-projected on the end faces (validation/label_check.json for S7)"),
+        row("housing outlet end: Torx z (upper, lower), plug z", None, "99.42, 31.06; 50.70 (side view, heights mapped between the tier top and H)",
+            {"S4 (less the face's bias: its top edge and bottom seam read 0.52 to 0.82 high)": [99.49, 30.88, 50.67]},
+            "99.42, 31.06; 50.70", "+-0.2",
+            "back-projected on x = 91.1 (validation/label_check.json); across the face the screws read y 8.77 to 9.00 and 17.46 "
+            "(model 9.02, 17.68), the plug 13.34 (13.35)"),
+        row("housing end seam y (inlet, outlet)", None, "12.785, 13.86",
+            {"S4 outlet": [13.36, 13.46], "S7 inlet (end too dark to settle)": "12.8 to 15.3"}, "12.785, 13.86", "+-0.5",
+            "left as drawn, within 2 % of D; S4 runs the outlet seam through the plug (y 13.35), and the drawn inlet seam "
+            "mirrors the outlet one about mid-depth, so one side view may show it mirrored"),
         row("FLOW recess (x0, x1, z0, z1)", None, None,
             {"S4": [39.1, 81.18, 8.5, 17.0], "S5": [39.01, 82.36, 8.99, 17.25], "S7 (older label, 4 mm lower)": [39.46, 81.91, 4.24, 12.93]},
             list(M.FLOW_RECESS[:4]), "+-0.5", "back-projected on y = 0 with the validated cameras (validation/label_check.json)"),

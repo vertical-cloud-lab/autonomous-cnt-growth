@@ -191,6 +191,15 @@ stops the detector, and my hand readings there were 4 to 9 px off. The four DB-9
 are keypoint-only views of the housing's face (0.6 to 1.5 px rms, `validation/db9_check.json`), and the
 housing's silhouette fit on the S6 right unit reaches IoU 0.995.
 
+**Outlet end, from S4.** The housing's outlet end was modeled by stretching the drawing's side view between the
+tier top and H, so S4's view of that face tests the stretch (`validation/label_points.json`, back-projected
+onto x = 91.1). The face's top edge and bottom seam read 0.52 to 0.82 mm high there, about S4's keypoint
+residual (3.3 px at 0.18 mm per px). Less that bias, the four Torx screws sit at z 99.49 and 30.88 (model
+99.42, 31.06) and the plug at 50.67 (50.70); across the face the screws read y 8.77 to 9.00 and 17.46 (9.02,
+17.68). The seam reads y 13.4 and runs through the plug, where the drawing puts it at 13.86. The drawn inlet
+seam (12.785) mirrors that about mid-depth, so one side view may show it mirrored, but S7's inlet end is too
+dark to settle it (12.8 to 15.3). Both stay as drawn, inside 2 % of D.
+
 ## Per-dimension fit (model against the evidence)
 
 | Dimension | Published (S1 table) | Drawn (S1) | Photo fits | Model | Uncertainty |
@@ -211,6 +220,8 @@ housing's silhouette fit on the S6 right unit reaches IoU 0.995.
 | DB-9 center x | | zone 48.0 to 77.7 (connector callout) | S8 72.15 (jack ratio 72.11), S8 71.13, S6 72.21; S6 keypoints only 70.58, 71.43; S5 66.38 (pasted in) | 71.8 | ± 0.7 |
 | DB-9 shell, post tops above H | | | S5 4.58 ± 0.04, 5.10 ± 0.04; other units' posts 4.5 to 5.2 | 4.6, 5.1 | ± 0.3 |
 | Flow-body end screws z | | 3.4, 11.2 (short tier) | S5 4.2, 13.7; S4 4.2, 14.3; S7 3.8, 14.1 | 4.2, 13.9 | ± 0.4 |
+| Housing outlet end: Torx z, plug z | | 99.42, 31.06; 50.70 (side view, stretched) | S4 99.49, 30.88; 50.67 (less the face's 0.5 to 0.8 bias) | 99.42, 31.06; 50.70 | ± 0.2 |
+| Housing end seams y (inlet, outlet) | | 12.785, 13.86 | S4 outlet 13.4 (through the plug); S7 inlet 12.8 to 15.3 | 12.785, 13.86 | ± 0.5 |
 | FLOW recess x0, x1, z0, z1 | | not drawn | S4 39.1, 81.2, 8.5, 17.0; S5 39.0, 82.4, 9.0, 17.25; S7 39.5, 81.9 (older label, z 4.2 to 12.9) | 39.2, 81.8, 8.65, 17.1 | ± 0.5 |
 
 ## What the evidence pins down, and what is still guessed
@@ -219,10 +230,10 @@ housing's silhouette fit on the S6 right unit reaches IoU 0.995.
   every horizontal feature position and size (housing, channels, plates, display, keys, logo key, valve can,
   screws, DC jack, plug) to about 0.1 mm; the lower tier's height (three photos from two sources within 0.04 mm),
   and with it H; the housing's height (drawn 76.14; structure from motion 76.6 ± 0.5); the display and key
-  layout (keypoint errors 0.3 to 0.6 mm).
+  layout (keypoint errors 0.3 to 0.6 mm); the heights of the outlet end's Torx screws and plug (S4, ± 0.2).
 - **Measured, medium confidence**: the DB-9's position (± 0.7, five units) and heights (± 0.3), the
   flow-body end screws' heights (± 0.4, three photos), the FLOW label (± 0.5, three photos), the housing's
-  bottom edge (± 0.4: S5 and S7 put it 0.4 below the drawn 27.16, S4 on it).
+  bottom edge (± 0.4: S5 and S7 put it 0.4 below the drawn 27.16, S4 on it); the end seams' y (± 0.5: drawn, and S4 reads the outlet one 0.46 nearer mid-depth).
 - **Guessed**: which side of the DB-9 the D's wide face is on, its flange thickness (0.8), the display
   recess (0.4), the logo key's height (0.1), the keys' 0.25 (drawn 0.22 to 0.29), the 0.25 edge breaks, seam
   and groove depths, the NPT thread depth (10, above the ASME minimum), and everything inside (flow path,

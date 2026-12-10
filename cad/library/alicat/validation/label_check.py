@@ -3,7 +3,8 @@
 
     python label_check.py label_points.json label_check.json
 
-Used for the FLOW label (recess, arrow, lettering) on the main block's front face (y = 0) and the flow-body end
+Used for the FLOW label (recess, arrow, lettering) on the main block's front face (y = 0), the housing's outlet end
+(x = 91.1: Torx screws, plug, seam) and the flow-body end
 screws on the inlet end face (x = 0). 'check' points sit on known edges, so their error is the back-projection's
 bias at that spot. Cameras come from validation.json (written by ../_validate.py).
 """

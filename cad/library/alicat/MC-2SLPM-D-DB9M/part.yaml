@@ -264,7 +264,7 @@ reconstruction:
       - - 17.684
         - 31.054
   source: S1 side views (heights mapped between the tier top and H); V3 (T-8 Torx); lower inlet pair inferred by
-    symmetry
+    symmetry; S4 puts the outlet four within 0.2 mm (validation/label_check.json)
   confidence: high (outlet), medium (inlet lower pair)
 - feature: 'outlet-end plug: spherical cap R 4.085, 1.6 proud, at (y, z)'
   value_mm:
@@ -453,6 +453,30 @@ fitted:
   model: 4.2, 13.9
   uncertainty: +-0.4
   basis: back-projected on the end faces (validation/label_check.json for S7)
+- dimension: 'housing outlet end: Torx z (upper, lower), plug z'
+  published: null
+  drawn_S1: 99.42, 31.06; 50.70 (side view, heights mapped between the tier top and H)
+  photo_fits:
+    'S4 (less the face''s bias: its top edge and bottom seam read 0.52 to 0.82 high)':
+    - 99.49
+    - 30.88
+    - 50.67
+  model: 99.42, 31.06; 50.70
+  uncertainty: +-0.2
+  basis: back-projected on x = 91.1 (validation/label_check.json); across the face the screws read y 8.77 to 9.00
+    and 17.46 (model 9.02, 17.68), the plug 13.34 (13.35)
+- dimension: housing end seam y (inlet, outlet)
+  published: null
+  drawn_S1: 12.785, 13.86
+  photo_fits:
+    S4 outlet:
+    - 13.36
+    - 13.46
+    S7 inlet (end too dark to settle): 12.8 to 15.3
+  model: 12.785, 13.86
+  uncertainty: +-0.5
+  basis: left as drawn, within 2 % of D; S4 runs the outlet seam through the plug (y 13.35), and the drawn inlet
+    seam mirrors the outlet one about mid-depth, so one side view may show it mirrored
 - dimension: FLOW recess (x0, x1, z0, z1)
   published: null
   drawn_S1: null
