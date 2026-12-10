@@ -384,30 +384,38 @@ reference_views:
       hfov_deg: 60.84
       note: principal point held at the image center (COLMAP default)
     cloud_to_cad_mm:
-      trimmed_rms_mm: 3.409
-      median_mm: 1.9
-      p75_mm: 4.174
-      p90_mm: 12.582
-      within_2mm: 0.515
-      within_5mm: 0.779
+      trimmed_rms_mm: 1.891
+      median_mm: 1.169
+      p75_mm: 2.345
+      p90_mm: 6.406
+      within_2mm: 0.709
+      within_5mm: 0.871
     per_section_mm:
       front cowl:
-        points: 119
-        median: 12.116
-        p75: 40.542
+        points: 46
+        median: 1.376
+        p75: 3.2
       frame:
-        points: 255
-        median: 1.482
-        p75: 3.062
+        points: 390
+        median: 1.259
+        p75: 2.296
       rear cowl:
-        points: 410
-        median: 1.684
-        p75: 2.983
-    note: 'The frame and rear cowl, seen from many directions, sit 1.5 and 1.7 mm (median) from the CAD. The front cowl''s points sit about 12
-      mm off: its end face is seen only at grazing angles (most frames look at the fan end and the sides) and the operator''s hands hold its corners,
-      and about 40 points float well off the pump (background that survived the masks). Holding f anywhere from 1450 to 2300 px and re-running
-      the bundle adjustment changes the CAD distances by under 0.3 mm (k1 absorbs the change; reprojection error 0.96 to 1.31 px), so the cloud
-      validates the shape but pins f only loosely; the free optimum is 1635 px.'
+        points: 348
+        median: 1.005
+        p75: 2.242
+    note: 'All three sections sit about 1 mm (median) from the CAD: front cowl 1.4, frame 1.3, rear cowl 1.0. Without the points outside the CAD''s
+      box the median is 1.1 mm and the p90 4.0 mm. Holding f anywhere from 1450 to 2300 px and re-running the bundle adjustment changes the median
+      by under 0.1 mm (k1 absorbs the change; reprojection error 0.96 to 1.31 px), so the cloud validates the shape but pins f only loosely; the
+      free optimum is 1635 px.'
+    far_points: 'Of the farthest tenth (79 points, over 6.4 mm), 48 lie outside the CAD''s box (background beyond the fan end that survived the
+      masks). Most of the rest lie inside the handle loop on the frame top (Y 160 to 200, X -10 to 20): about 55 points there sit at Z 159, 5
+      to 6 mm below the modeled top (165 to 166), while the top on either side matches to about 1 mm. The label area under the handle may be recessed.
+      S5215 shows the frame top only as its highest line (the cowls hide its cross-section in the end views), so the drawing cannot rule this
+      out. Not modeled.'
+    d_window: 108 points fall inside the -X D window. They sit at the skin level (median 0.7 mm below it; the skin around the window, 1.0 mm)
+      wherever they fall across the fin pitch, and only 9 are deeper than 2 mm (at most 4.1). SIFT finds the fin faces, not the grooves, so the
+      5 mm recess depth stays an estimate.
+    plot: fit/colmap_on_cad.png (points and CAD samples only; no video pixels)
   details: fit/views.json (cameras, landmarks with pixel and model coordinates, per-point residuals, crop boxes and prompts)
 intrinsics:
   renders: 'orthographic: a free-focal fit of render A converges to f = 35,300 px (HFOV 1.2 deg) and f = 1,500 or 4,000 px fit worse, so all three
@@ -415,7 +423,7 @@ intrinsics:
   phone_video: '1920 x 1080, square pixels, principal point at the center: COLMAP''s shared SIMPLE_RADIAL camera gives f = 1635.3 px, k1 = 0.033
     (HFOV 60.8 deg, 0.96 px mean reprojection error over 11 frames). The photo silhouettes fit best with f held there (IoU 0.946 and 0.936; with
     f free they stop near their 2112 px start, at 2081 and 2092 px, IoU 0.940 and 0.927). f is only loosely pinned: holding it anywhere from 1450
-    to 2300 px in COLMAP moves the CAD distances by under 0.3 mm. VGGT''s per-frame estimates run high (1836 to 2301 px).'
+    to 2300 px in COLMAP moves the median CAD distance by under 0.1 mm. VGGT''s per-frame estimates run high (1836 to 2301 px).'
   drawing: orthographic, 0.354331 pt/mm exactly (1:2 sheet printed at 25 %)
 datums:
   agilent (default):
@@ -570,11 +578,12 @@ fidelity:
     mating: true
   result: '8 stated dimensions, largest difference 0.12 % (exhaust height: the vector paths give 42.47 against the rounded 1.67 in.)'
   silhouettes: S5215 views IoU 0.998 to 0.999 (variant varian); Figure 17 renders IoU 0.983, 0.986, 0.984; photo frames 0.946, 0.936 (hands);
-    COLMAP cloud median 1.9 mm (frame 1.5, rear cowl 1.7); VGGT cloud median 4.3 mm
+    COLMAP cloud median 1.2 mm (front cowl 1.4, frame 1.3, rear cowl 1.0); VGGT cloud median 4.3 mm
 not_faithful: 'Internal parts (scroll, motor, fan) are not modeled: the solid is the closed housing. Labels, badges and the HOURS legend are not
   modeled. The D-window recess depth (5 mm) and the Agilent fitting''s body are estimates. The feet follow S5215; render C suggests they sit 5
-  to 6 mm further toward the plate ends on current units. Agilent''s 3D model could not be fetched, so no vendor comparison.'
-render: render.png, made by cad/library/render_library.py at 0b158c6
+  to 6 mm further toward the plate ends on current units. COLMAP points inside the handle loop sit 5 to 6 mm below the modeled frame top, so the
+  label area there may be recessed; not modeled. Agilent''s 3D model could not be fetched, so no vendor comparison.'
+render: render.png, made by cad/library/render_library.py at 1c46fe8
 youtube:
   video_id: bJy7soKk3Gw
   url: https://www.youtube.com/watch?v=bJy7soKk3Gw

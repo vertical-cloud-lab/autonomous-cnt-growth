@@ -671,7 +671,7 @@
   "note": "VGGT places the t = 0.5 s view 63 mm off (median); the other eight agree with the CAD at a 3.0 to 5.7 mm median, which is the feed-forward depth noise at half a meter. The cloud confirms the overall form but cannot resolve features under about 5 mm; the drawing does that."
  },
  "sfm_colmap": {
-  "method": "pycolmap 4.2.1: SIFT (8192 per image, domain-size pooling) on 11 masked frames (t = 0.5, 4, 9, 10, 14, 16, 30, 32, 46, 48, 136 s; background whitened, mask eroded 5 px), exhaustive matching (ratio 0.85, guided), incremental mapping with one shared SIMPLE_RADIAL camera (fit/colmap_sfm.py); then points with reprojection error under 2 px and track length 3 or more are aligned to reconstruction(variant=\"varian\") by trimmed similarity ICP from 24 PCA frames, each focal length's alignment carried to the others (fit/colmap_fscan.py)",
+  "method": "pycolmap 4.2.1: SIFT (8192 per image, domain-size pooling) on 11 masked frames (t = 0.5, 4, 9, 10, 14, 16, 30, 32, 46, 48, 136 s; background whitened, mask eroded 5 px), exhaustive matching (ratio 0.85, guided), incremental mapping with one shared SIMPLE_RADIAL camera (fit/colmap_sfm.py). Points with reprojection error under 2 px and track length 3 or more are aligned to reconstruction(variant=\"varian\") by trimmed similarity ICP: 24 PCA starts, each refined fully with the scale held within -30/+40 % of the PCA estimate, and each focal length's alignment carried to the others; the lowest trimmed RMS wins (fit/colmap_fscan.py)",
   "source": "https://www.youtube.com/watch?v=U1OKkm2S5sw",
   "registered_images": 11,
   "points": 1331,
@@ -687,36 +687,36 @@
    "note": "principal point held at the image center (COLMAP default)"
   },
   "cloud_to_cad_mm": {
-   "trimmed_rms_mm": 3.409,
-   "median_mm": 1.9,
-   "p75_mm": 4.174,
-   "p90_mm": 12.582,
-   "within_2mm": 0.515,
-   "within_5mm": 0.779
+   "trimmed_rms_mm": 1.891,
+   "median_mm": 1.169,
+   "p75_mm": 2.345,
+   "p90_mm": 6.406,
+   "within_2mm": 0.709,
+   "within_5mm": 0.871
   },
   "per_section_mm": {
    "front cowl": {
-    "points": 119,
-    "median": 12.116,
-    "p75": 40.542
+    "points": 46,
+    "median": 1.376,
+    "p75": 3.2
    },
    "frame": {
-    "points": 255,
-    "median": 1.482,
-    "p75": 3.062
+    "points": 390,
+    "median": 1.259,
+    "p75": 2.296
    },
    "rear cowl": {
-    "points": 410,
-    "median": 1.684,
-    "p75": 2.983
+    "points": 348,
+    "median": 1.005,
+    "p75": 2.242
    }
   },
   "against_agilent_variant": {
-   "median_mm": 2.073,
+   "median_mm": 1.048,
    "per_section_median_mm": {
-    "front cowl": 9.023,
-    "frame": 1.202,
-    "rear cowl": 2.027
+    "front cowl": 1.694,
+    "frame": 0.987,
+    "rear cowl": 1.027
    }
   },
   "focal_scan": [
@@ -724,48 +724,51 @@
     "f_px": 1450.0,
     "k1": -0.0316,
     "mean_reprojection_error_px": 1.0244,
-    "cad_median_mm": 2.11,
-    "cad_trimmed_rms_mm": 3.571,
-    "frame_median_mm": 1.493,
-    "rear_cowl_median_mm": 1.912
+    "cad_median_mm": 1.139,
+    "cad_trimmed_rms_mm": 2.004,
+    "cad_p90_mm": 7.004,
+    "scale_mm_per_unit": 40.115
    },
    {
     "f_px": 1635.3,
     "k1": 0.0331,
     "mean_reprojection_error_px": 0.9566,
-    "cad_median_mm": 1.9,
-    "cad_trimmed_rms_mm": 3.409,
-    "frame_median_mm": 1.482,
-    "rear_cowl_median_mm": 1.684
+    "cad_median_mm": 1.169,
+    "cad_trimmed_rms_mm": 1.891,
+    "cad_p90_mm": 6.406,
+    "scale_mm_per_unit": 47.079
    },
    {
     "f_px": 1850.0,
     "k1": 0.117,
     "mean_reprojection_error_px": 1.0171,
-    "cad_median_mm": 1.853,
-    "cad_trimmed_rms_mm": 3.282,
-    "frame_median_mm": 1.509,
-    "rear_cowl_median_mm": 1.64
+    "cad_median_mm": 1.076,
+    "cad_trimmed_rms_mm": 1.825,
+    "cad_p90_mm": 6.016,
+    "scale_mm_per_unit": 54.896
    },
    {
     "f_px": 2085.0,
     "k1": 0.2181,
     "mean_reprojection_error_px": 1.1651,
-    "cad_median_mm": 1.916,
-    "cad_trimmed_rms_mm": 3.183,
-    "frame_median_mm": 1.594,
-    "rear_cowl_median_mm": 1.493
+    "cad_median_mm": 1.133,
+    "cad_trimmed_rms_mm": 1.861,
+    "cad_p90_mm": 5.701,
+    "scale_mm_per_unit": 63.727
    },
    {
     "f_px": 2300.0,
     "k1": 0.3185,
     "mean_reprojection_error_px": 1.3143,
-    "cad_median_mm": 1.861,
-    "cad_trimmed_rms_mm": 3.135,
-    "frame_median_mm": 1.624,
-    "rear_cowl_median_mm": 1.455
+    "cad_median_mm": 1.183,
+    "cad_trimmed_rms_mm": 1.919,
+    "cad_p90_mm": 5.478,
+    "scale_mm_per_unit": 71.308
    }
   ],
-  "note": "The frame and rear cowl, seen from many directions, sit 1.5 and 1.7 mm (median) from the CAD. The front cowl's points sit about 12 mm off: its end face is seen only at grazing angles (most frames look at the fan end and the sides) and the operator's hands hold its corners, and about 40 points float well off the pump (background that survived the masks). Holding f anywhere from 1450 to 2300 px and re-running the bundle adjustment changes the CAD distances by under 0.3 mm (k1 absorbs the change; reprojection error 0.96 to 1.31 px), so the cloud validates the shape but pins f only loosely; the free optimum is 1635 px."
+  "note": "All three sections sit about 1 mm (median) from the CAD: front cowl 1.4, frame 1.3, rear cowl 1.0. Without the points outside the CAD's box the median is 1.1 mm and the p90 4.0 mm. Holding f anywhere from 1450 to 2300 px and re-running the bundle adjustment changes the median by under 0.1 mm (k1 absorbs the change; reprojection error 0.96 to 1.31 px), so the cloud validates the shape but pins f only loosely; the free optimum is 1635 px.",
+  "d_window": "108 points fall inside the -X D window. They sit at the skin level (median 0.7 mm below it; the skin around the window, 1.0 mm) wherever they fall across the fin pitch, and only 9 are deeper than 2 mm (at most 4.1). SIFT finds the fin faces, not the grooves, so the 5 mm recess depth stays an estimate.",
+  "alignment_basins": "The trimmed similarity ICP has two wrong basins. An upside-down pose (trimmed RMS 3.4 mm, its points on the base plate the camera never sees) wins if the best start is picked after a few iterations. A collapsed scale (about 3.5 mm per unit, every point on one patch, trimmed RMS 0.5 mm) wins if every start is refined without a scale bound. The upright pose has trimmed RMS 1.9 mm (see fit/colmap_on_cad.png).",
+  "far_points": "Of the farthest tenth (79 points, over 6.4 mm), 48 lie outside the CAD's box (background beyond the fan end that survived the masks). Most of the rest lie inside the handle loop on the frame top (Y 160 to 200, X -10 to 20): about 55 points there sit at Z 159, 5 to 6 mm below the modeled top (165 to 166), while the top on either side matches to about 1 mm. The label area under the handle may be recessed. S5215 shows the frame top only as its highest line (the cowls hide its cross-section in the end views), so the drawing cannot rule this out. Not modeled."
  }
 }

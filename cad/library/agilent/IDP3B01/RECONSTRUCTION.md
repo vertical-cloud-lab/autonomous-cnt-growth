@@ -44,15 +44,20 @@ reconstructed from public sources and checked against every view of the pump we 
   - Render C puts the Agilent exhaust barb tip 13.3 mm further out than S5215's. The exhaust datum moves to
     Y -15.84 (±3) on the default variant.
 - **COLMAP cloud.** All 11 frames register, with 1331 points at a 0.96 px mean reprojection error. The 784 points
-  under 2 px with tracks of three or more sit 1.9 mm (median) from the CAD.
-  - The frame and the rear cowl, seen from many directions, sit at 1.5 and 1.7 mm.
-  - The front cowl's points sit about 12 mm off. Its end face is seen only at grazing angles and the operator's
-    hands hold its corners, so these points do not test the model.
+  under 2 px with tracks of three or more sit 1.2 mm (median) from the CAD, p90 6.4 mm (`fit/colmap_on_cad.png`).
+  - By section: front cowl 1.4 mm, frame 1.3 mm, rear cowl 1.0 mm.
+  - Without the 48 points outside the CAD's box (background), the median is 1.1 mm and the p90 4.0 mm.
+  - Inside the handle loop (Y 160 to 200, X -10 to 20), about 55 points sit 5 to 6 mm below the modeled frame top.
+    The label area there may be recessed; the drawing shows the frame top only as its highest line. Not modeled.
+  - The 108 points on the -X D window sit at the skin level across fins and grooves. SIFT finds the fin faces, not
+    the grooves, so the recess depth stays an estimate.
+  - The similarity ICP has an upside-down basin (trimmed RMS 3.4 mm, points on the base the camera never sees) and
+    a collapsed-scale one. Every start is refined fully with the scale bounded; the upright pose wins at 1.9 mm.
 - **Camera of the phone video.** COLMAP's shared camera has f = 1635 px and k1 = 0.033 at 1920 x 1080 (HFOV 60.8 deg).
   - Both photo silhouettes fit better with f held there: IoU 0.946 and 0.936. With f free, the fits stop near
     their start at 2081 and 2092 px (IoU 0.940 and 0.927).
-  - f is only loosely pinned. Holding it anywhere from 1450 to 2300 px moves the cloud-to-CAD distances by under
-    0.3 mm, because k1 absorbs the change.
+  - f is only loosely pinned. Holding it anywhere from 1450 to 2300 px moves the median cloud-to-CAD distance by
+    under 0.1 mm, because k1 absorbs the change.
 - **VGGT cloud.** Eight of the nine views agree with the CAD at a 3.0 to 5.7 mm median (overall 4.3 mm, p90 10.8 mm).
   It confirms the overall form but resolves nothing under about 5 mm; its per-frame focal estimates run high
   (1836 to 2301 px).
@@ -63,6 +68,7 @@ reconstructed from public sources and checked against every view of the pump we 
 - The body of the Agilent exhaust fitting. Only its tip is measured.
 - The feet on current units. Render C puts them 5 to 6 mm further toward the plate ends than S5215, perhaps at the
   corner holes; they are not moved.
+- The frame top inside the handle loop: COLMAP puts it 5 to 6 mm below the model (above).
 - No internals, labels or badges are modeled: the solid is the closed housing.
 - Agilent's own model was never reachable, so there is no vendor comparison. A person can save it in
   `cad/vendor-cache/agilent/IDP3B01/`.
