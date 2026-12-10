@@ -129,10 +129,10 @@ spread, and one view cannot do better there.
   spread.
 - **The lead coil's pitch** (close-wound assumed) **and the lead material** (Pt/Rh assumed).
 - **One unexplained residual on the photo.** On the near side, the rim hides the floor. In the face rectified at
-  the floor's depth (1.31 mm), a sharp rim edge on the fitted Ø18.20 mm circle would cut the runs off 1.31 mm
-  inside it. The middle eight of the 12 runs end a median 0.95 mm (0.69–1.06 across the eight) inside it instead
-  (`recon/results/p1_face.json`, `floor.runs`). So the near rim's occluding edge sits about 0.36 mm farther
-  out than the fitted circle.
+  the floor's depth (1.31 mm), a sharp rim edge on the fitted Ø18.20 mm circle would cut each run off 1.09–1.50 mm
+  inside it, depending on the run's angle to the camera. The middle eight of the 12 runs reach 0.27–0.51 mm
+  farther than that (median 0.36; `recon/results/p1_face.json` `floor.runs`, compared in `p1_field_edge.py`).
+  So the near rim's occluding edge sits about 0.36 mm farther out than the fitted circle.
   Measured directly by sector (`recon/p1_field_edge.py`), the near rim's edge at the rim top is at r 9.36 mm
   (half-peak band 9.24–9.52), 0.26 mm (0.14–0.42) outside the fitted 9.10, which agrees. Two explanations fit,
   and the photo cannot separate them because it shows no far-side rim edge. The far wall faces the camera and

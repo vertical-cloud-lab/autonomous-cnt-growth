@@ -286,5 +286,107 @@
    8.037
   ],
   "stripe_fwhm_mm": 0.5
+ },
+ "near_run_ends": {
+  "floor_depth_mm": 1.312,
+  "per_run": [
+   {
+    "run": 0,
+    "x_mm": -8.192,
+    "sharp_edge_cut_mm": 1.843,
+    "seen_end_inset_mm": -0.085,
+    "farther_out_mm": 1.928
+   },
+   {
+    "run": 1,
+    "x_mm": -6.715,
+    "sharp_edge_cut_mm": 1.599,
+    "seen_end_inset_mm": 0.943,
+    "farther_out_mm": 0.656
+   },
+   {
+    "run": 2,
+    "x_mm": -5.21,
+    "sharp_edge_cut_mm": 1.501,
+    "seen_end_inset_mm": 1.062,
+    "farther_out_mm": 0.439
+   },
+   {
+    "run": 3,
+    "x_mm": -3.671,
+    "sharp_edge_cut_mm": 1.435,
+    "seen_end_inset_mm": 0.928,
+    "farther_out_mm": 0.508
+   },
+   {
+    "run": 4,
+    "x_mm": -2.216,
+    "sharp_edge_cut_mm": 1.385,
+    "seen_end_inset_mm": 1.027,
+    "farther_out_mm": 0.358
+   },
+   {
+    "run": 5,
+    "x_mm": -0.69,
+    "sharp_edge_cut_mm": 1.336,
+    "seen_end_inset_mm": 0.975,
+    "farther_out_mm": 0.362
+   },
+   {
+    "run": 6,
+    "x_mm": 0.816,
+    "sharp_edge_cut_mm": 1.289,
+    "seen_end_inset_mm": 1.014,
+    "farther_out_mm": 0.274
+   },
+   {
+    "run": 7,
+    "x_mm": 2.377,
+    "sharp_edge_cut_mm": 1.235,
+    "seen_end_inset_mm": 0.885,
+    "farther_out_mm": 0.35
+   },
+   {
+    "run": 8,
+    "x_mm": 3.859,
+    "sharp_edge_cut_mm": 1.174,
+    "seen_end_inset_mm": 0.892,
+    "farther_out_mm": 0.282
+   },
+   {
+    "run": 9,
+    "x_mm": 5.376,
+    "sharp_edge_cut_mm": 1.091,
+    "seen_end_inset_mm": 0.693,
+    "farther_out_mm": 0.397
+   },
+   {
+    "run": 10,
+    "x_mm": 6.897,
+    "sharp_edge_cut_mm": 0.955,
+    "seen_end_inset_mm": 0.588,
+    "farther_out_mm": 0.367
+   },
+   {
+    "run": 11,
+    "x_mm": 8.374,
+    "sharp_edge_cut_mm": 0.605,
+    "seen_end_inset_mm": -0.486,
+    "farther_out_mm": 1.091
+   }
+  ],
+  "middle_eight": {
+   "sharp_edge_cut_mm": [
+    1.091,
+    1.501
+   ],
+   "seen_end_inset_median_mm": 0.952,
+   "farther_out_median_mm": 0.36,
+   "farther_out_range_mm": [
+    0.274,
+    0.508
+   ]
+  },
+  "note": "the middle eight of 12 runs (index 2-9), the set the docs quote; the outer four are in per_run but not summarized"
  }
 }

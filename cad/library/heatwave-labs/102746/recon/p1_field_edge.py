@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Where is the field's rim edge in the photo (P1), side by side? A test of the near-rim residual.
 
-The calibrated camera (p1_calib.py) puts the field circle at the rim top (z = 0) at r = rf. The near-side run
-ends, though, vanish a median 0.95 mm inside that circle (the middle eight runs) instead of the 1.31 mm a sharp
-rim edge would give (p1_face.json), so the near rim's occluding edge sits farther out than rf. Two explanations fit that: a chamfer
-or round on the field's top edge, or a field that is off center toward the camera. This script measures the
-rim edge by sector to see which the photo supports.
+The calibrated camera (p1_calib.py) puts the field circle at the rim top (z = 0) at r = rf. The near-side run ends,
+though, reach 0.27-0.51 mm (median 0.36) farther onto the floor than a sharp rim edge on that circle would let them
+be seen (section 4 below, from p1_face.json), so the near rim's occluding edge sits farther out than rf. Two
+explanations fit that: a chamfer or round on the field's top edge, or a field that is off center toward the camera.
+This script measures the rim edge by sector to see which the photo supports, and the run ends run by run.
 
 For a circle of radius r at z = 0, centered on the axis, each of 720 points is projected into the photo and
 counts as supported when a Canny edge pixel lies within 1 px along the circle's image normal, with its gradient
@@ -126,6 +126,33 @@ def main():
                                      "smoothly from the rim top to the floor corner, with no step at the top edge")
     res["runs_at_z0_mm"] = dict(outermost=[face["z+0.0"]["positions_mm"][0], face["z+0.0"]["positions_mm"][-1]],
                                 stripe_fwhm_mm=face["z+0.0"]["stripe_fwhm_mm"])
+    # 4. per run: where a sharp rim edge on the fitted circle would cut the run off on the floor (the line of sight
+    #    from the camera over the near rim, down to the floor plane), against where the run is seen to end
+    dz = face["floor_depth_mm"]
+    C = cam.C
+    sc = (C[2] + dz) / C[2]                  # floor point = C + sc * (rim point - C), for a rim point at z = 0
+    per_run = []
+    for i, run in enumerate(face["floor"]["runs"]):
+        x = run["x_mm"]
+        c = ((x - C[0]) / sc + C[0]) / rf
+        if abs(c) > 1:
+            continue
+        th = -np.arccos(c)                   # the near side (y < 0)
+        yf = C[1] + sc * (rf * np.sin(th) - C[1])
+        chord = float(np.sqrt(rf ** 2 - x ** 2))
+        sharp = chord - abs(float(yf))
+        seen = chord - abs(run["y_bottom_mm"])
+        per_run.append(dict(run=i, x_mm=x, sharp_edge_cut_mm=round(sharp, 3), seen_end_inset_mm=round(seen, 3),
+                            farther_out_mm=round(sharp - seen, 3)))
+    mid = [r for r in per_run if 2 <= r["run"] <= 9]
+    fo = np.array([r["farther_out_mm"] for r in mid])
+    res["near_run_ends"] = dict(
+        floor_depth_mm=dz, per_run=per_run,
+        middle_eight=dict(sharp_edge_cut_mm=[min(r["sharp_edge_cut_mm"] for r in mid), max(r["sharp_edge_cut_mm"] for r in mid)],
+                          seen_end_inset_median_mm=round(float(np.median([r["seen_end_inset_mm"] for r in mid])), 3),
+                          farther_out_median_mm=round(float(np.median(fo)), 3), farther_out_range_mm=[round(float(fo.min()), 3), round(float(fo.max()), 3)]),
+        note="the middle eight of 12 runs (index 2-9), the set the docs quote; the outer four are in per_run but not summarized")
+    print("near run ends:", res["near_run_ends"]["middle_eight"])
     out = HERE / "results" / "p1_field_edge.json"
     out.write_text(json.dumps(res, indent=1) + "\n")
     for k, v in sect.items():
