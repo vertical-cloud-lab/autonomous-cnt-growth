@@ -70,7 +70,7 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 
 ## Hand-offs for integration
 
-- design/growth/cad/model.py: cross_c2f 104.648 -> 104.775 (the stage flange overlaps by 510 mm3 until then)
+- design/growth/cad/model.py: cross_c2f 104.648 -> 104.775 (the stage flange overlaps by 499 mm3 until then)
 - the rotatable ports are -x, -y, -z (the earlier model had -z and +x)
 - bolt grip per port: 19.05 through a rotatable bolt ring, 17.272 through a fixed flange (BOLT_T); the hardware groups in cell.py overlap the 19.05 rings by 1298 mm3 until they use it
 - gaskets per joint: kinds ('rotatable', 'fixed') on -x, -y, -z; ('fixed', 'VPZL-450') on +y

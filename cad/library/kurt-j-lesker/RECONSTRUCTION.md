@@ -241,7 +241,7 @@ at 19:38.67 are filmed too obliquely to measure the gap, and no clip shows a bol
 
 - **`design/growth/cad/model.py`:** `cross_c2f` 104.648 -> 104.775; nipple length 125.197; `gv_adapter_len`
   109.601; `exh_adapter_len` (and the inlet adapter) 49.657. Until then the growth model's interference check
-  fails: the stage flange overlaps the cross by 510 mm3.
+  fails: the stage flange overlaps the cross by 499 mm3.
 - **`design/growth/cad/groups/cell.py`:**
   - Bolt grip per port, from the C6-0450 DATUMS notes: 19.05 through the rotatable rings on -x, -y and -z,
     17.272 through fixed flanges. Until then the hardware groups overlap the rings by 1298 mm3.
@@ -266,13 +266,15 @@ at 19:38.67 are filmed too obliquely to measure the gap, and no clip shows a bol
   `design/integrated/out/interfaces.json` is outside this folder and was not committed.
 - **Other files using these lengths:** `design/integrated/check_interfaces.py` and
   `cad/library/heatwave-labs/102746/stage.py`.
-- **Self-check (`check_all.py`, run 16:50 to 17:10 UTC):**
+- **Self-check (`check_all.py`, last run 17:40 to 18:00 UTC, on `38865c4`):**
   - Every growth-CAD interference it reports is one of the hand-offs above: the hardware groups against the rotatable rings
-    (1298 mm3 each), the stage flange (510.5), the gate valve's ring (98.3) and claws (110.9), and the viewport and reducer
+    (1298 mm3 each), the stage flange (498.7), the gate valve's ring (98.3) and claws (110.9), and the viewport and reducer
     hardware (3.9 to 18.7).
   - Two failures are unrelated to this folder: gas_metering_valve against gas_brackets (234 mm3), and the robotics check, which
     needs the FCL library.
   - Interfaces: 6 pass, 8 open, 0 unexpected.
+  - Growth assembly: step 8 (the stage sub-assembly meets the cross, 498.7 mm3) is the `cross_c2f` hand-off; step 3
+    (limit controllers against the controls box) is unrelated.
   - The S8 refinement only removes material (chamfers and grooves), except the VPZL-450's sleeve, which stays inside its
     own bore, clear of the flange and the glass. So it cannot add an interference.
 - **BOM:** no part number changes. The VZCUA38 and VPZL-275Q lines can link their own part pages (now in their
