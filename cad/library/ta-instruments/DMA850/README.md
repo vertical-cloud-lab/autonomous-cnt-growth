@@ -37,6 +37,12 @@ d = dma.datums(p, theta_open=dma.OPEN_DEG)              # clamp axis, sample pla
 `moves` is `fixed`, `furnace` (rotates about the hinge datum) or `drive` (translates in z with the
 drive shaft), which is what the renders and the motion replay use.
 
+Generated files (STEP for the closed and open states and the film clamp, views, clamp close-ups,
+the turntable GIF) are in [`out/`](out/README.md) with a provenance manifest. The 1280 x 720 clip
+is on YouTube, unlisted while preliminary: [Qtq85vf1gns](https://www.youtube.com/watch?v=Qtq85vf1gns).
+
+![turntable](out/turntable.gif)
+
 ## What it models
 
 - The body, 31 cm wide (TA's own CAD, see Fidelity) by 47 cm deep, the tapered bronze front panel,

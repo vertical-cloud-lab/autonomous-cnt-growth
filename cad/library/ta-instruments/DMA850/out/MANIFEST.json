@@ -1,0 +1,73 @@
+{
+  "generated_utc": "2026-12-10T02:11:20Z",
+  "git_commit": "c6a0b6e9deee4e9daa22d0387b0f0be7647bec15",
+  "git_dirty": false,
+  "sources": [
+    "cad/library/ta-instruments/DMA850/build.py",
+    "cad/library/ta-instruments/DMA850/render.py",
+    "cad/library/ta-instruments/DMA850/fidelity.py"
+  ],
+  "command": "python cad/library/ta-instruments/DMA850/build.py --out cad/library/ta-instruments/DMA850/out --step && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/ta-instruments/DMA850/render.py --out /tmp/dma_out --video (then the views, clamp close-ups and the GIF copied into cad/library/ta-instruments/DMA850/out)",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "pyvista": "0.49.3",
+    "pillow": "13.0.0",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5"
+  },
+  "files": [
+    {
+      "path": "DMA850_closed_3pb20_recon_revA.step",
+      "bytes": 1343340,
+      "sha256": "912eb500d0a6465f0b9379573b50eae288b868730a885ea00f8a0ffe02f17907"
+    },
+    {
+      "path": "DMA850_open_3pb20_recon_revA.step",
+      "bytes": 1358046,
+      "sha256": "6d5234cbdf4257c8b856a5eb79774599cc00d49051ced60dccd440690ecd2988"
+    },
+    {
+      "path": "DMA850_open_film_recon_revA.step",
+      "bytes": 1305318,
+      "sha256": "5bc4a1d498d0c296a162bb344a6d1c408833ee13d94c4db0b58940707aea4109"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2066,
+      "sha256": "02b2cf34517fba2abcc2114b1368cd4c68261d152786ff6c6e9720f95399d0fd"
+    },
+    {
+      "path": "clamp_3pb.png",
+      "bytes": 179830,
+      "sha256": "e4f5e2fc76490a2e57d41688d2ce5515707ad8dada59ecae07e0cebb438c9442"
+    },
+    {
+      "path": "clamp_film.png",
+      "bytes": 171905,
+      "sha256": "fcd36c1bea847cf9e7b4b4d148f58913431800f09bb9daf8adb409403a975f52"
+    },
+    {
+      "path": "turntable.gif",
+      "bytes": 940137,
+      "sha256": "1d14ea8d5875e6ebdd068251cc6e236ce5d38135c61fe0de78a4647ba0a3564a"
+    },
+    {
+      "path": "view_front.png",
+      "bytes": 48308,
+      "sha256": "fce6f470225556b2ae8bbd74aff2b284cb130a0f484d46e52c9a096f3193fe52"
+    },
+    {
+      "path": "view_right_open.png",
+      "bytes": 41536,
+      "sha256": "779c656cbd8ee2504667baa34cc81f0e30c2af6931ded5adea931833fb310047"
+    },
+    {
+      "path": "view_top.png",
+      "bytes": 44473,
+      "sha256": "1edcda26d77fd914df06f6945e58ee0aad23b56e94b500409ad7471be1566bfe"
+    }
+  ]
+}
