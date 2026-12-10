@@ -1,0 +1,112 @@
+# Extra observations for the cross-check fits in crosschecks.py (pixel coordinates only; the frames are third-party
+# and are never committed). Not used by the main fit (annotations.yaml -> fit_result.yaml).
+#   V1_rear_edge: the enclosure's rear-right vertical edge (the white rear border against the blue wall, beside the
+#     operator's head) in the five closed-lid frames, as a line on model edge cRRt-eRRt. Found per row as the right
+#     end of the white run, sub-pixel by the gradient minimum, then a RANSAC line (0.1 to 0.35 px rms).
+#   V2_f01470: KLA's video (S10) at 0:58.8 (frame 1470), lid up, camera on a slider at the right. The right wall's
+#     purple panel found by HSV threshold; corners and edges from total-least-squares lines on its outline
+#     (0.3 to 1.2 px rms). Lens assumed to be the closed-lid shot's (k1 -0.0936; focal 2123 +- 64 px as a prior).
+V1_rear_edge:
+  V1_f04688:
+    cRRt-eRRt:
+    - 1227.8
+    - 4.0
+    - 1257.0
+    - 584.0
+    - 1.5
+  V1_f04706:
+    cRRt-eRRt:
+    - 1280.2
+    - 4.0
+    - 1298.8
+    - 520.0
+    - 1.5
+  V1_f04725:
+    cRRt-eRRt:
+    - 1327.1
+    - 216.0
+    - 1334.6
+    - 480.0
+    - 1.5
+  V1_f04743:
+    cRRt-eRRt:
+    - 1326.1
+    - 188.0
+    - 1330.9
+    - 432.0
+    - 1.5
+  V1_f04762:
+    cRRt-eRRt:
+    - 1291.2
+    - 132.0
+    - 1296.8
+    - 404.0
+    - 1.5
+V2_f01470:
+  size:
+  - 1920
+  - 1080
+  lid: 80
+  k1: -0.0936
+  f_prior:
+  - 2122.7
+  - 64.0
+  f0: 2122.7
+  sigma: 2.0
+  line_sigma: 1.0
+  points:
+    F4R:
+    - 1629.5
+    - 116.2
+    - 1.5
+    F3R:
+    - 1659.8
+    - 116.2
+    - 1.5
+    F2R:
+    - 1635.4
+    - 892.2
+    - 1.5
+    F5R:
+    - 1619.2
+    - 293.6
+    - 1.5
+    T4R:
+    - 1591.0
+    - 57.0
+    - 3.0
+    T5R:
+    - 1480.0
+    - 109.0
+    - 3.0
+  lines:
+    F4R-F3R:
+    - 1628.0
+    - 116.2
+    - 1659.0
+    - 116.2
+    - 1.5
+    F3R-F2R:
+    - 1659.7
+    - 118.0
+    - 1635.4
+    - 893.0
+    - 1.0
+    F4R-F5R:
+    - 1629.4
+    - 118.1
+    - 1619.0
+    - 296.9
+    - 1.0
+    F5R-FbR:
+    - 1617.9
+    - 295.5
+    - 1095.4
+    - 1054.2
+    - 1.5
+    FaR-F2R:
+    - 1098.2
+    - 1056.8
+    - 1634.8
+    - 892.4
+    - 1.0

@@ -246,7 +246,7 @@ def _cabinet(lid_deg: float, door_deg: float) -> dict:
     # Fixed half of the isolation enclosure: two side walls below the split line, a rear strip behind the hinge
     # (full height, with the hinge rail on top) and the rear wall. Panels are white with inset purple
     # acoustic tiles on the outside (kla-g200x-renders).
-    fy, fz, hy, sz, tz = P["upper_front_y"], P["floor_upper"], P["hinge_y"], P["split_top_z"], P["top_z"]
+    fy, fz, hy, tz = P["upper_front_y"], P["floor_upper"], P["hinge_y"], P["top_z"]
     wt, tt, tb = P["wall_t"], P["tile_t"], P["tile_border"]
     wall_poly = wall_profile()
     tile_wall = _inset(wall_poly, tb)
@@ -349,7 +349,7 @@ def _frame_plan():
     import numpy as np
     w, R, cx, yf, d = P["fr_w"] / 2, P["fr_arc_r"], P["fr_x"], P["fr_front_y"], P["fr_d"]
     a = math.asin(w / R)
-    front = [(cx + R * math.sin(t), yf + R - R * math.cos(t)) for t in np.linspace(-a, a, 25)]
+    front = [(cx + R * math.sin(t), yf + R - R * math.cos(t)) for t in np.linspace(-a, a, 49)]
     rear = [(x, 2 * yf + d - y) for x, y in reversed(front)]
     return front + rear
 
@@ -361,9 +361,10 @@ def _frame() -> dict:
     # domed top: plan outlines shrunk toward the center along a quarter ellipse (S1: rounded shoulder, low crown)
     cxp, cyp = P["fr_x"], P["fr_cy"]
     secs = []
-    for k in range(7):
-        ph = math.radians(90 * k / 6)
-        sc = 1 - 0.45 * (1 - math.cos(ph)) if k < 6 else 0.55
+    n_sec = 16                          # sections along the shoulder (fewer show as facets in the renders)
+    for k in range(n_sec + 1):
+        ph = math.radians(90 * k / n_sec)
+        sc = 1 - 0.45 * (1 - math.cos(ph)) if k < n_sec else 0.55
         z = fz0 + P["fr_wall_h"] + P["fr_dome_h"] * math.sin(ph)
         pts = [cq.Vector(cxp + sc * (x - cxp), cyp + sc * (y - cyp), z) for x, y in plan]
         secs.append(cq.Wire.makePolygon(pts, close=True))
@@ -659,7 +660,6 @@ def check(verbose: bool = True) -> list:
                 (f"clear; length {lens[0]} mm closed, {lens[1]} mm open (stroke ratio {lens[1] / lens[0]:.2f})" if not shits
                  else ", ".join(f"{a} x {b} at {d} deg" for d, a, b in shits[:4]))))
     # lid highest point over the swing envelope against the room ceiling less the detector zone
-    lid_open = _rotate_lid(lid0["enc_lid"].solid, P["lid_max_deg"])
     lid_kla_z = _lid_peak(P["lid_open_deg"])
     zmax = _lid_peak(P["lid_max_deg"])
     ymax = max(w.val().BoundingBox().ymax for w in _lid_parts(P["lid_max_deg"]))
@@ -668,7 +668,9 @@ def check(verbose: bool = True) -> list:
                 zmax <= lim,
                 f"highest point {zmax:.0f} mm ({zmax / 25.4:.1f} in) at {P['lid_max_deg']:.0f} deg, "
                 f"{lid_kla_z:.0f} mm at the rendered {P['lid_open_deg']:.0f} deg, against {lim:.0f} mm; "
-                f"the G200 guide's {CEILING_102IN:.0f} mm (102 in) is {CEILING_102IN - zmax:+.0f} mm above"))
+                + (f"{zmax - CEILING_102IN:.0f} mm above the G200 guide's {CEILING_102IN:.0f} mm (102 in) ceiling for a full "
+                 f"opening, so the lid's real stop matters (vendor question)" if zmax > CEILING_102IN else
+                 f"{CEILING_102IN - zmax:.0f} mm under the G200 guide's {CEILING_102IN:.0f} mm (102 in)")))
     out.append(("lid open: rear overhang within the 300 mm rear clearance", ymax - P["D"] <= 300,
                 f"lid reaches {ymax - P['D']:+.0f} mm past the cabinet's rear face at {P['lid_max_deg']:.0f} deg"))
     # frame fits under the closed lid with 20 mm or more
@@ -749,10 +751,10 @@ def _meshes(parts: dict, tol=0.6):
 
 
 VIEWS = {  # camera position, focal point (mm, instrument frame)
-    "iso": ((4300, -5100, 3400), (0, 455, 1130)),
-    "front": ((0, -5600, 1250), (0, 455, 1050)),
-    "side": ((5600, 455, 1250), (0, 455, 1050)),
-    "top": ((0, 455, 6500), (0, 455, 800)),
+    "iso": ((4300, -5100, 3400), (0, 435, 1130)),
+    "front": ((0, -5600, 1250), (0, 435, 1050)),
+    "side": ((5600, 435, 1250), (0, 435, 1050)),
+    "top": ((0, 435, 6500), (0, 435, 800)),
     "inside": ((900, -1100, 1650), (-20, 390, 1150)),
 }
 
@@ -765,7 +767,7 @@ def render(path, config="open", view="iso", size=(1600, 1200), label=None, plott
     pl = plotter or pv.Plotter(off_screen=True, window_size=size)
     pl.set_background(background)
     for name, mesh, p in _meshes(build_parts(config, lid_deg)):
-        pl.add_mesh(mesh, color=p.color, opacity=p.opacity, smooth_shading=False, specular=0.1,
+        pl.add_mesh(mesh, color=p.color, opacity=p.opacity, smooth_shading=True, specular=0.1,
                     ambient=0.3, diffuse=0.75, show_edges=False)
     if camera:
         pos, foc, up, va = camera
@@ -784,7 +786,7 @@ def render(path, config="open", view="iso", size=(1600, 1200), label=None, plott
     im = Image.fromarray(img)
     if label is not False:
         d = ImageDraw.Draw(im)
-        txt = label or (f"KLA Nano Indenter G200X (M90), reconstruction from the maker's renders and photos, "
+        txt = label or (f"KLA Nano Indenter G200X (M90), reconstruction from KLA's renders and video and a facility photo, "
                         f"not KLA CAD; render, not a photo; config: {config}")
         d.rectangle([0, im.height - 34, im.width, im.height], fill=(255, 255, 255))
         d.text((12, im.height - 26), txt, fill=(40, 40, 40))
@@ -821,18 +823,19 @@ def turntable(path, seconds=30, fps=24, size=(1280, 720)):
             u = (t - 0.18) / 0.15
             cfg, deg, stage = "closed", P["lid_open_deg"] * (0.5 - 0.5 * math.cos(math.pi * u)), "lid opening by hand"
         elif t < 0.6:
-            cfg, deg, stage = "closed", P["lid_open_deg"], "lid open at 80 deg as in KLA's render, tray at the test position"
+            cfg, deg, stage = "closed", P["lid_open_deg"], (f"lid open at {P['lid_open_deg']:.1f} deg as fitted to KLA's render, "
+                                                         "tray at the test position")
         else:
             cfg, deg, stage = "load", P["lid_open_deg"], ("stage at its front travel limit, tray at the loading position: "
                                                         "a robot reaches it along +y, 22 mm of headroom under the head")
         pl = pv.Plotter(off_screen=True, window_size=size)
         pl.set_background("white")
         for name, mesh, p in static[cfg] + lid_meshes(deg):
-            pl.add_mesh(mesh, color=p.color, opacity=p.opacity, specular=0.1, ambient=0.3, diffuse=0.75)
+            pl.add_mesh(mesh, color=p.color, opacity=p.opacity, smooth_shading=True, specular=0.1, ambient=0.3, diffuse=0.75)
         ang = math.radians(-120 + 240 * t)
         r = 5400
-        pl.camera.position = (r * math.sin(-ang) * -1, 455 - r * math.cos(ang), 2500)
-        pl.camera.focal_point = (0, 455, 1150)
+        pl.camera.position = (r * math.sin(-ang) * -1, 435 - r * math.cos(ang), 2500)
+        pl.camera.focal_point = (0, 435, 1150)
         pl.camera.up = (0, 0, 1)
         pl.camera.view_angle = 27
         img = pl.screenshot(None, return_img=True)
@@ -840,8 +843,8 @@ def turntable(path, seconds=30, fps=24, size=(1280, 720)):
         im = Image.fromarray(img)
         d = ImageDraw.Draw(im)
         d.rectangle([0, size[1] - 46, size[0], size[1]], fill=(255, 255, 255))
-        d.text((10, size[1] - 40), "KLA Nano Indenter G200X (BOM M90): reconstruction from KLA's renders and photos, "
-                                   "not KLA CAD. Render, not a photo.", fill=(40, 40, 40))
+        d.text((10, size[1] - 40), "KLA Nano Indenter G200X (BOM M90): reconstruction from KLA's renders and video and a "
+                                   "facility photo, not KLA CAD. Render, not a photo.", fill=(40, 40, 40))
         d.text((10, size[1] - 22), stage, fill=(40, 40, 40))
         writer.append_data(np.asarray(im))
     writer.close()

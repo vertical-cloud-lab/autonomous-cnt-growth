@@ -109,7 +109,7 @@ class Problem:
         for v in self.names:
             s = self.views[v]
             cams[v] = dict(f=None, r=np.zeros(3), t=np.zeros(3), cx=s["size"][0] / 2, cy=s["size"][1] / 2,
-                           k1=0.0, asp=1.0, lid=float(s.get("lid", 0) or 0))
+                           k1=float(s.get("k1", 0.0)), asp=1.0, lid=float(s.get("lid", 0) or 0))
         sim = {cl: dict(r=np.zeros(3), t=np.zeros(3), ls=0.0, f=c["f"]) for cl, c in self.clips.items()}
         for val, (kind, v, k) in zip(x, self.layout):
             if kind == "p":
@@ -191,6 +191,8 @@ class Problem:
                 res.append(np.array([c["k1"] / s.get("k1_sigma", 0.5)]))
             if s.get("free_asp"):
                 res.append(np.array([(c["asp"] - 1.0) / s.get("asp_sigma", 0.05)]))
+            if s.get("f_prior"):          # [value, sigma]: e.g. another clip's calibration of the same lens
+                res.append(np.array([(c["f"] - s["f_prior"][0]) / s["f_prior"][1]]))
         for cl, c in self.clips.items():
             if c.get("fit_f"):
                 res.append(np.array([(self._sim[cl]["f"] - c["f"]) / c.get("f_sigma", 0.02 * c["f"])]))
@@ -210,7 +212,6 @@ def main(argv=None):
     ap.add_argument("--out", default="")
     ap.add_argument("--loss", default="linear")
     ap.add_argument("--init", default="", help="start from the parameters of an earlier fit result")
-    ap.add_argument("--hold", default="", help="views whose cameras start from --init and stay fixed")
     a = ap.parse_args(argv)
     ann = yaml.safe_load(open(a.annotations))
     if a.views:
@@ -226,6 +227,8 @@ def main(argv=None):
     init = yaml.safe_load(open(a.init)) if a.init else None
     if init:
         p0.update({k: v[0] for k, v in init["params"].items()})
+        # parameters the earlier fit solved for but this one holds keep the earlier values
+        prob.base.update({k: v[0] for k, v in init["params"].items() if k not in params and k not in (ann.get("fixed") or {})})
     cams = {}
     for v in prob.names:
         s = prob.views[v]
@@ -246,7 +249,7 @@ def main(argv=None):
         print(v, "init f", round(c["f"], 1), "rms", round(c["init_rms"], 2))
         if not s.get("free_pp"):
             c["cx"], c["cy"] = s["size"][0] / 2, s["size"][1] / 2
-        c["k1"] = 0.0; c["asp"] = 1.0; c["lid"] = float(s.get("lid", 0) or 0)
+        c["k1"] = float(s.get("k1", 0.0)); c["asp"] = 1.0; c["lid"] = float(s.get("lid", 0) or 0)
         if s.get("f0"):
             c["f"] = s["f0"]
         cams[v] = c
