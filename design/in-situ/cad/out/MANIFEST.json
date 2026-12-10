@@ -6,11 +6,9 @@
     "design/in-situ/cad/model.py",
     "design/in-situ/cad/render.py",
     "design/in-situ/cad/orbit.py",
-    "design/in-situ/cad/build/render_steps.py",
-    "design/in-situ/cad/build/steps.json",
     "cad/library/"
   ],
-  "command": "xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/model.py --out design/in-situ/cad/out --render && xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/build/render_steps.py && xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/orbit.py --out design/in-situ/cad/out --frames 240",
+  "command": "xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/model.py --out design/in-situ/cad/out --render && xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/orbit.py --out design/in-situ/cad/out --frames 240",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -107,5 +105,5 @@
     "coldwall_orbit.mp4": "https://www.youtube.com/watch?v=i9W1bcMf8IA (unlisted; model at e959091, before the integration pass raised the post stacks 40 mm for the lower growth deck; the committed MP4 is the newer one)",
     "superseded": "https://www.youtube.com/watch?v=wuyqzIKba0g (unlisted; e8cc34a, before the camera and lens were corrected against their makers' CAD)"
   },
-  "step_images": "../build/img/ has its own MANIFEST.json (made by the same command's second part)"
+  "step_images": "../build/img/ has its own MANIFEST.json (render_steps.py with build/steps.json); the files here do not depend on steps.json"
 }
