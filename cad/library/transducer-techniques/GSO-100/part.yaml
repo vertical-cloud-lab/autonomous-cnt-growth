@@ -72,7 +72,9 @@ reconstruction:
     through the 0.080 in. top plate into the fixed block, so its floor is deeper than 0.08 in. The floor
     edges themselves (wall junction, clearance-hole rim) give 0.05 to 0.19 in. from view to view, so the
     floor is not resolved (the clear peaks, in i03, put the hole rim at 0.150 and the wall junction at 0.192
-    in., which disagree). Scanned below the plate's underside, the load hole's rim on the free block fits
+    in., which disagree); a shadow-line scan (fit/darkscan.py: the darkest projected wall-floor arc below the
+    seam) gives 0.134 in. in i16 but sits at the seam's edge in i02 and i01 and at 0.182 in. in i03, and
+    the steep views show no arc that deep. Scanned below the plate's underside, the load hole's rim on the free block fits
     at 0.090 in. in i11 (clear peak) and 0.092 in. in i16 and i02 (weak), as modeled (plate plus a 0.010
     in. gap). How far the set screws sit below the face is not resolved (0.00 to 0.09 in. by view). Near-vertical views (i06, i40, i47, i45) have
     no depth sensitivity and are not used. (2) Depth Anything V2: the network's disparity fitted on the

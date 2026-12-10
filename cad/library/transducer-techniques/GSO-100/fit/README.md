@@ -24,6 +24,7 @@ SciPy (and PyTorch with SAM 2.1 for `iou.py`, LightGlue for `lgcheck.py`):
 | hidden depths by edge alignment at each camera | `depthscan.py` | `data/depthscan.json` |
 | hidden depths from Depth Anything V2 (Small, Large; 518 and 1036 px) | `da2_depth.py` | `data/da2_small.json`, `data/da2_large.json` |
 | summary of both depth checks | `depth_summary.py` | `data/depth_checks.json` |
+| counterbore floor by its shadow line (darkest wall-floor arc below the seam) | `darkscan.py` | `data/darkscan.json` |
 | SAM 2.1 masks for VGGT, then VGGT-1B per unit vs the fitted cameras | `sammask.py`, `vggt_check.py` | `data/vggt.json` |
 | zoom and intensity profiles through the counterbore with predicted edges (kept in /tmp) | `cbzoom.py`, `cbprofile.py` | not committed (they contain the photos) |
 | summary figure of the fits and the depth checks (our numbers only) | `fit_figure.py` | `../out/fit_summary.png` |

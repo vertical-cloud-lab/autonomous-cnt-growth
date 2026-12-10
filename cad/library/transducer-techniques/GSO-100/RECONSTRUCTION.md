@@ -101,6 +101,7 @@ units) was calibrated on its own:
 | Notch plate's lower edge (control) | 0.080 (drawing) | 0.082 +- 0.010 (0.078 +- 0.004 without the low-contrast i16) | 5 |
 | Seam on the counterbore wall | (none modeled) | 0.075 +- 0.006: the counterbore passes the top plate into the fixed block | 5 |
 | Counterbore floor, edge scan | 0.120 (drawing, scaled) | 0.05 to 0.19 from view to view: not resolved | 7 |
+| Counterbore floor, darkest wall-floor arc below the seam | 0.120 | 0.134 (i16, clear); at the seam's edge in i02 and i01; 0.182 (i03): not resolved | 4 |
 | Notch recess, Depth Anything V2 Large (control) | 0.090 (model) | 0.083 +- 0.014 | 5 |
 | Counterbore floor, Depth Anything V2 Large | 0.120 | 0.095 +- 0.019 (Small, and both at 1036 px, scatter by 30 to 80 %) | 5 |
 | Load hole rim on the free block, scanned below the plate | 0.090 (plate plus gap) | 0.090 (i11, clear peak); 0.092 (i16, i02, weak) | 3 |
