@@ -74,9 +74,9 @@ details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch, an 18 mm nu
      [`recon/closed_loop_width.py`](recon/closed_loop_width.py) renders a body of known width through
      P1's and V2's cameras, re-fits the camera with the drawn model as for the photographs, and reads the
      width back. The drawn 23.238 reads 23.225 (P1) and 23.249 (V2), but a 24.4 mm body reads only 23.48
-     and 23.43. A re-fitted camera absorbs 78 to 84 % of a width change (sensitivity 0.22 and 0.16). For
-     the length the views differ: V2, with f fixed at VGGT's value, keeps 65 % of a change (a 57.2 mm body
-     reads 56.11), while P1, with f free, keeps 6.5 %.
+     and 23.43. A re-fitted camera absorbs 78 % (P1) and 84.5 % (V2) of a width change (sensitivity 0.221
+     and 0.155). For the length the views differ: V2, with f fixed at VGGT's value, keeps 65 % of a change
+     (a 57.2 mm body reads 56.11), while P1, with f free, keeps 6.5 %.
    - Back-projection onto the top face for the engraving (P1, top-hat filtered, mapped at 0.1 mm) and the
      kit label (V2).
    - A radial intensity profile on the shaft's tip plane for the window. Its recess comes from the bore's
@@ -322,8 +322,10 @@ PDFs in `/tmp` (their URLs are in `recon/views.yaml` and `recon/sources.yaml`):
   `side_residuals.py`, `armor_check.py`, `window_recess.py` and `rescore_views.py`.
 - The three fit-based tests (`intrinsics_checks.py`, `plug_f_sensitivity.py`, `closed_loop_width.py --all`)
   had been run before the model's last changes (nut length, sleeve taper, armor, bottom screws, cables,
-  recess). Re-run on the final model, their results move by at most 0.03 mm and 0.001 in IoU. The only
-  quoted numbers that changed are P1 at VGGT's f (IoU 0.9856 to 0.9851) and P3 at VGGT's f (0.925 to
-  0.926). The fits are deterministic: two runs of `plug_f_sensitivity.py` give the same file.
+  recess). Re-run on the final model, their results move by at most 0.03 mm and 0.001 in IoU, and no
+  fitted dimension changes. The quoted numbers that changed: P1 and P3 at VGGT's f (IoU 0.9856 to 0.9851,
+  0.925 to 0.926), P1's share of a length change (7 % to 6.5 %), V2's reading of a 57.2 mm body (56.10 to
+  56.11) and V2's width sensitivity (0.156 to 0.155). The fits are deterministic: two runs of
+  `plug_f_sensitivity.py` give the same file.
 - Not re-run: `fit_views.py` (the stored cameras, which `rescore_views.py` scores on the final model),
   `vggt_intrinsics.py`, `segment_sam2.py` and `fit_dims.py` (the abandoned attempts).
