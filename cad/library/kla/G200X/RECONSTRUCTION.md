@@ -89,9 +89,12 @@ Against the targets (1 % envelope and mating, 2 % other visible features):
     1.9 %), the wall's split edge, door latch, and the frame's width, arc and arch.
 - **Not within target:**
   - Depth: 885 ± 16 mm, 1.8 % (2.5 % before the inset, 2.2 % before N1's and S2c's lines).
-  - Lid top depth and rear-edge height: 2.9 and 3.4 %.
+  - Lid top depth: 473 ± 14 mm (2.9 %). Like the depth, it shrinks by 27 mm when S1 is dropped.
+  - Lid rear-edge height: 170 ± 6 mm (3.4 %), mostly statistical (± 5.4): the edge is short in every
+    view.
   - Window height: 110.2 ± 5.6 mm (5.1 %). Dropping the video shortens it by 7 mm.
-  - Tile border: 24.9 ± 1.2 mm (4.7 %).
+  - Tile border: 24.9 ± 1.2 mm (4.7 %). Without the video it is 22.7 mm: the real instrument's plain
+    panels may have a wider border than the render's tile grid.
 - **With the scale's 0.71 % added**, everything above that met its target still does. That includes the
   lid top (0.93 %), the lid side's bottom edge (1.98 %), the loading opening (± 5.3 mm, 0.78 %), the
   closed height (0.78 %) and the hinge axis (0.77 %).
