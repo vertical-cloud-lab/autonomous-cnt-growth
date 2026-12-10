@@ -1,0 +1,164 @@
+# TA Instruments Discovery DMA 850: reconstruction for BOM line M91 (commercial DMA option for foil
+# bending and cyclic tests). Units: mm, kg, degrees. Frame: x to the instrument's right seen from the
+# front, y from the front face toward the back, z up from the bench top; origin at the bench top,
+# left-right center, front-most point of the body. build.py checks the datums below against the code.
+vendor: TA Instruments (Waters)
+vendor_slug: ta-instruments
+model: Discovery DMA 850
+part_number: "DMA850 (TA's order code is not public; it comes with a quote)"
+bom_line: M91
+link: https://www.tainstruments.com/dma-850/
+why_this_model: >-
+  The BOM's own example, and the only DMA in design/mechanical/commercial-survey.md that combines
+  3-point bending at 5, 10, 15, 20 and 50 mm spans (REQ-507 asks for 10 to 20 mm), 0.1 mN to 18 N,
+  25 mm of continuous travel, 0.001 to 200 Hz for cyclic tests, and an open JSON data path (TRIOS
+  JSON export, TA Data Kit) that the control software can read. The Netzsch DMA 242 E and the
+  TA ElectroForce 3200 were the alternatives; neither has the low-force floor plus open data.
+cad_source:
+  level: "2 and 3: reconstruction from TA's dimensioned site guide, TA product images and TA's own videos"
+  vendor_cad: "none published (searched tainstruments.com product, documents and accessory pages, 2026-12-10)"
+  downloaded_cad: none
+  terms: >-
+    The model is our own reconstruction and is licensed with this repository. The TA documents,
+    images and videos it was measured from are TA's copyright: they are cited by URL (with sha256 of
+    the copies read, 2026-12-10) and none is committed. Frames were extracted to /tmp only.
+  vendor_cache: "not used (no vendor file)"
+sources:
+  - id: S1
+    what: "Discovery DMA 850 Site Preparation Guide, Revision K, January 2024 (18 pages)"
+    url: https://www.tainstruments.com/wp-content/uploads/DMA850-site-prep.pdf
+    sha256: 566e6a994b76f73d05733c93e6a4873bbabba8fd0f7c603decba42584464d3d5
+    used: "p. 3 bench and wall gap; p. 4 components; p. 5 instrument and power control box dimensions and front image; p. 6 utilities"
+    note: "TA's site returns 403 to the runner; fetched through the lab Pi's browser"
+  - id: S2
+    what: "Discovery DMA 850 brochure (2024, 38 pages), copy hosted by the University of Mississippi"
+    url: https://sites.olemiss.edu/files/cgri/files/TA-Instruments-Discovery-DMA850-Brochure-EN.pdf
+    sha256: 7dfb1bd7130d8cee23e9d14551d6c70d234a0f0561da9411b5ad7274afdebf82
+    used: "25 mm travel, 0.1 mN to 18 N, eight air bearings, clamp list and 3-point spans (5, 10, 15, 20, 50 mm; rollers on 20 and 50 mm), furnace -160 to 600 C, purge gases"
+  - id: S3
+    what: "TA product images on the DMA 850 page (ghosted CAD render, cutaway, clamp photos)"
+    url: https://www.tainstruments.com/dma-850/
+    files:
+      - {name: DMA850_Left-Ghost_CAD.jpg, sha256: 12347f7c6ea037d0114cfa66ef3b5f6e7ebd3fa187fed97f867da81c4d090536}
+      - {name: DMA850_Beauty-Left-schematic-1.png, sha256: a9031fcd1da00c69b8c7ad0a9d87c1618da7b2d50e6a48a947985a7e61517dce}
+      - {name: "DMA850_Left-cutou–BASE.jpg", sha256: 7806fc74d9f3d33161ad41e2d63ad7de009680ff830bf51aa23731a43c584eb1}
+      - {name: DMA850_3PtBend2-1.png, sha256: e618aa7bba740b0ea92f23488ecb44091566afc5c3205f5f628957cc0b199f56}
+      - {name: DMA850_Film-Tension-COLORED-SAMPLE-1.jpg, sha256: 20645918d5c6c263ab54beac3e0ac21176b4100b9849e65d91288cc995bf2ea8}
+      - {name: Capture-10.jpg, sha256: a579c754916288aeee056cc352267491c3872b32b87eb4efd0d0d116053424aa}
+      - {name: dma-850-7.jpg, sha256: 1e2a3fd543c7a4f0951c68e03a09a46578a4598f33f9b04dc2785d5f96224300}
+  - id: S4
+    what: "TA video: Discovery DMA 850, The Most Powerful Dynamic Mechanical Analysis (2018-02-19)"
+    url: https://www.youtube.com/watch?v=egR8QpDcZOg
+    timestamps:
+      "0:26": "wireframe of the clamp area from above: shield stack, seat ring with screws, rear corners chamfered"
+      "0:36": "head-on front: panel, screen, notch, left gas fitting"
+      "3:52-3:57": "furnace closed by hand: the hood swings down from upright about a rear hinge; latch at the front"
+      "4:04-4:16": "3/4 and side views, green power button on the right side"
+  - id: S5
+    what: "TA Tech Tips video: 3-Point Bending Clamp Installation and Calibration for the DMA 850 (2018-09-13)"
+    url: https://www.youtube.com/watch?v=gXYOjiwCJ5E
+    timestamps:
+      "0:33-1:15": "clamp kit: 20 mm and 50 mm clamps, standard 20-50 mm, 3-point bending kit (5/10/15 mm), movable loops"
+      "2:45-3:10": "furnace open: its bottom face (silver plate, round bore ring, copper winding) stands behind the clamp"
+      "3:31": "50 mm clamp head-on: scale from the 50 mm span (0.208 mm per pixel at 1280 x 720)"
+      "4:15-4:22": "sample on the supports, through the center loop ('sample size = clamp span')"
+  - id: S6
+    what: "TA Tech Tips video: Film Tension Clamp Installation and Calibration for the Discovery DMA 850 (2019-03-07)"
+    url: https://www.youtube.com/watch?v=mI1M3Uc6Cm8
+    timestamps:
+      "1:36": "touch screen: motor modes Preload, Float, Unlocked, Lock; no furnace button seen"
+      "1:57-2:57": "film clamp on the posts with the open furnace behind"
+  - id: S7
+    what: "UCSB MRL DMA page, clamp table (sample sizes per clamp)"
+    url: https://www.mrl.ucsb.edu/facilities/polymer-characterization-facility/instruments/dynamic-mechanical-analysis
+    used: "3-point: 5, 10, 15, 20, 50 mm, up to 15 mm wide, 7 mm thick; film: 5 to 30 mm long, 8 mm wide, 2 mm thick"
+key_dimensions:
+  # value: model value; source; confidence; and the photo measurement where one was made
+  width: {value: 380.0, source: S1 p.5, confidence: high}
+  depth: {value: 470.0, source: S1 p.5, confidence: high}
+  height_furnace_closed: {value: 535.0, source: S1 p.5, confidence: high}
+  height_furnace_open: {value: 685.0, source: S1 p.5, confidence: high, note: "reached at the open angle; the swing peaks at 686 mm"}
+  mass_kg: {value: 34.0, source: S1 p.5, confidence: high}
+  power_control_box_w_d_h: {value: [180, 430, 250], source: S1 p.5, confidence: high, note: "5.6 kg, 2 m cable; not modeled here (goes under the table)"}
+  deck_z: {value: 372.0, source: "S1 p.5 image and S3 ghost render, heights scaled from 535 mm", confidence: medium, uncertainty: 10}
+  collar_top_z: {value: 448.0, source: "same", confidence: medium, uncertainty: 8}
+  furnace_box_width_bottom_top: {value: [172, 158], source: "S1 p.5 image (173, 156) and S3 ghost (170, 160)", confidence: medium}
+  collar_width_bottom_top: {value: [220, 196], source: "S3 ghost (221, 197)", confidence: medium}
+  front_panel_top_width: {value: 300.0, source: "S4 0:36 (289) and S1 image", confidence: medium}
+  touch_screen_active: {value: [115.2, 86.4], source: "S1 image gives 119 x 84; a 5.7 in 4:3 panel assumed", confidence: medium}
+  screen_center_z: {value: 275.0, source: "S1 image (232 to 316)", confidence: medium}
+  clamp_axis_y: {value: 160.0, source: "S3 ghost render (150 to 230) and S5/S6 open-furnace geometry", confidence: low, uncertainty: 30}
+  hinge_axis_y_z: {value: [283.0, 452.0], source: "chosen so the open height is 685 mm with the bore just behind the clamp (S5 2:45, S6 1:57)", confidence: low, uncertainty: 25}
+  open_angle_deg: {value: 84.64, source: "solved in build.py from 685 mm; S4 3:52 shows the hood about upright", confidence: medium}
+  bore_d: {value: 104.0, source: "S5/S6 open-furnace frames, ring about 2.8 x the 45 mm film frame", confidence: medium, uncertainty: 8}
+  shield_stack: {value: "6 plates, 98 mm, 24 mm tall, stainless top plate", source: "S3 clamp photos, S5", confidence: medium}
+  posts: {value: "4 x 6.5 mm, 17.8 mm apart, 52 mm long", source: "S5 3:31, scaled from the 50 mm span", confidence: medium, uncertainty: 5}
+  clamp_plate_3pb: {value: "span + 8 (min 40) x 30 x 8 mm", source: "S5 3:31: 58 mm long, 8.3 mm thick for the 50 mm clamp", confidence: medium}
+  support_height: {value: 12.5, source: "S5 3:31", confidence: medium, uncertainty: 1.5}
+  spans_3pb: {value: [5, 10, 15, 20, 50], source: "S2 p.18", confidence: high}
+  sample_limits_3pb: {value: "length = span (plus overhang), width <= 15, thickness <= 7", source: S7, confidence: high}
+  sample_limits_film: {value: "length 5 to 30, width <= 8, thickness <= 2", source: S7, confidence: high}
+  travel: {value: 25.0, source: "S2 p.4", confidence: high}
+features:
+  # feature: source; confidence
+  body_base_band_and_side_covers: {source: "S1 image, S3 ghost render", confidence: medium}
+  bronze_front_panel_waisted: {source: "S1 image, S4 0:36", confidence: medium}
+  screen_hood_recess: {source: "S1 image, S4 2:24-2:40", confidence: medium}
+  ta_oval_badge_and_model_plate: {source: "S4 4:00, 3:58", confidence: medium}
+  green_power_button_right_side: {source: "S4 4:12 (pressed by hand)", confidence: medium}
+  left_shoulder_gas_fitting_1_8_in: {source: "S3 ghost, S4 0:36; 1/8 in tubing from S1 p.6", confidence: medium, note: "function not stated by TA: purge or air-bearing supply"}
+  furnace_hood_hinged_at_rear: {source: "S4 3:52-3:57; S5 2:45 and S6 1:57 (bore faces forward when open)", confidence: medium}
+  furnace_opened_by_hand: {source: "S4 3:52-3:57; no furnace control on the touch screen (S6 1:36)", confidence: medium, note: "TA does not say whether it is motorized; the Q800 before it was"}
+  furnace_front_notch_and_latch: {source: "S3, S4 3:57", confidence: low}
+  knurled_knob_collar_right: {source: "S3, S4 1:30", confidence: medium, note: "function not stated by TA"}
+  cooling_gas_port_on_top: {source: "S3 dma-850-7, GCA/ACS images with the hose at the top", confidence: low}
+  hinge_brackets_and_pin: {source: "S4 3:55 (silver post at the right rear)", confidence: low}
+  deck_seat_ring: {source: "S4 0:26", confidence: low}
+  shield_stack_and_cross_scored_top_plate: {source: "S3 clamp photos", confidence: medium}
+  ceramic_cone_front_left: {source: "S3 clamp photos", confidence: low, note: "function unconfirmed"}
+  posts_drive_shaft_thermocouple: {source: "S5 3:31, S3", confidence: medium}
+  clamp_3pb_plate_supports_rollers: {source: "S2 p.18, S5", confidence: medium}
+  clamp_3pb_movable_loop_window: {source: "S5 0:33-1:15, 4:15", confidence: medium}
+  film_clamp_u_frame_and_grips: {source: "S3 film image, S6", confidence: low}
+  not_modeled: "air bearings, motor, encoder, rear panel connectors (no source shows the rear), cables, the power control box"
+utilities:
+  power: "100-240 VAC, 47-63 Hz, 1400 W (S1 p.6)"
+  air_bearing_gas: "410-450 kPa (60-65 psig), 4 L/min, dry and oil-free (S1 p.6)"
+  cooling_gas: "175-830 kPa (S1 p.6)"
+  purge_gases: "air, nitrogen, argon, helium (S1 p.6, S2): no hydrogen or hydrocarbon"
+  furnace: "-160 to 600 C, 20 C/min heating (S2)"
+datums:
+  # Values must match build.py's datums(); build.py fails if they drift.
+  feet_plane: {z: 0.0}
+  footprint: {x: [-190.0, 190.0], y: [0.0, 470.0]}
+  front_face: {y: 0.0, normal: [0, -1, 0]}
+  clamp_axis: {point: [0.0, 160.0, 397.0], dir: [0, 0, 1], uncertainty_mm: {y: 30.0, x: 5.0}}
+  stack_top: {z: 397.0}
+  clamp_plate_top: {z: 457.0}
+  sample_plane_3pb: {z: 469.5, note: "top of the supports = specimen bottom face", uncertainty_mm: 8.0}
+  specimen_axis_3pb: {point: [0.0, 160.0, 469.5], dir: [1, 0, 0], note: "specimen runs left-right through the loop window"}
+  loop_window: {x: [-3.5, 3.5], y: [152.0, 168.0], z: [468.5, 477.0], note: "loading position"}
+  furnace_hinge_axis: {point: [0.0, 283.0, 452.0], dir: [1, 0, 0], open_deg: 84.64, uncertainty_mm: 25.0}
+  furnace_bore: {d: 104.0, z: [376.0, 500.0]}
+  loading_path_3pb:
+    note: >-
+      Furnace open, loop in its loading position. The gripper holds the foil's left overhang (foil =
+      span + 2 x 15 mm), comes in from the front left above the deck, lowers to 0.5 mm above the
+      sample plane left of the clamp, then slides +x through the loop window to center. Waypoints
+      are the foil's center.
+    waypoints: [[-260.0, 40.0, 529.5], [-60.0, 160.0, 499.5], [-60.0, 160.0, 470.0], [0.0, 160.0, 470.0]]
+  loading_window_open: {x: [-190.0, 190.0], y: [0.0, 185.0], z: [471.5, 685.0]}
+automation_notes:
+  - "The furnace is opened and closed by hand (S4): a robot has to swing the hood itself (hook at the front edge, about 85 degrees about the rear hinge) or TA has to fit a motorized lid. Ask TA which, and about the warranty."
+  - "In TA's 3-point clamp the moving part is a loop: the specimen is threaded through its window along its length, not dropped in from above. The loading path above does that; a gripper needs a free overhang to hold, so the foil is span + 30 mm."
+  - "The loading nose and both supports touch the specimen across its full width; REQ-507's bare-foil contact needs bare stripes at the three contact lines."
+  - "TA's clamps are 3-point only (no 4-point fixture), so REQ-507's four-point mode is not met by the DMA."
+  - "Purge gases are air, N2, Ar and He only: the DMA tests after cooling and transfer, never in the growth gas."
+  - "Keep 685 mm of headroom over the instrument (686 mm during the swing), and the 31 cm wall gap (S1 p.3)."
+open_questions:
+  - "Clamp axis depth from the front face and the hinge axis location (the model's largest uncertainties, 30 and 25 mm): one tape-measure check on any DMA 850, or TA's installation drawing."
+  - "Is the furnace motorized or manual, and may a robot open it? Is there a lid-open signal in TRIOS?"
+  - "Can TRIOS start a stored procedure from the command line once a robot has loaded a sample?"
+fidelity:
+  method: "render at the same view as TA's images (in /tmp), measure feature heights and widths, compare with the photo measurements and TA's numbers"
+  results: see render_compare in README.md of this folder
