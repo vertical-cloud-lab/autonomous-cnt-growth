@@ -21,6 +21,7 @@ drawing:
   note: IDEC FB series datasheet (distributor copy), page 2; the Y and Z boxes share one drawing (FB1W-111Y/Z)
 sources:
   - {url: "https://wolfautomation.com/content/idec-fbseries-switchpilotenclosure-datasheet.pdf", what: "IDEC FB series datasheet, distributor copy", pages: "2", gives: "the shared FB1W-111Y/Z drawing; see idec/FB1W-111Y for the per-feature reading", confidence: "high"}
+  - {url: "https://www.youtube.com/watch?v=vUJhnj1kBBk&t=1017s", what: "FA Laboratory, IDEC E-stop pushbuttons, all 29 types (review)", time_s: "16:57.0 (frame 60959 at 59.94 fps); FB segment 16:30-17:55", gives: "perspective check of the outline and cover screws (recon/photo.py): the upper-left box on a display cube, captioned FB1W-XW1E-BV4 (YELLOW one-hole FB1W box, 76 type, with an XW E-stop), nearly face on, 1920 x 1080, about 3.8 px/mm", confidence: "medium"}
 reconstruction:
   - {feature: "all geometry", value_mm: "identical to idec/FB1W-111Y (Reconstruction 15: 76 x 76 x 59.5 with draft, chamfered edges, pads, cover screws, vector-read holes and knockouts)", source: "IDEC drawing via idec/FB1W-111Y build.py", confidence: "see idec/FB1W-111Y per feature"}
   - {feature: "color", value_mm: "n/a (beige)", source: "DigiKey description; IDEC datasheet part list", confidence: "high"}
@@ -55,8 +56,8 @@ validation:
     - {view: "front (p. 2)", source: "0.6556 pt/mm", iou: 0.9935, boundary_mean_mm: 0.104, boundary_p95_mm: 0.25, registration_shift_mm: [-0.1, 0.05], before: {iou: 0.992, boundary_mean_mm: 0.152, boundary_p95_mm: 0.549}}
     - {view: "top (p. 2)", source: "0.658 pt/mm", iou: 0.9948, boundary_mean_mm: 0.079, boundary_p95_mm: 0.42, registration_shift_mm: [0, -0.05], before: {iou: 0.8982, boundary_mean_mm: 2.704, boundary_p95_mm: 22}}
     - {view: "back (p. 2)", source: "0.81886 pt/mm", iou: 0.9916, boundary_mean_mm: 0.142, boundary_p95_mm: 0.29, registration_shift_mm: [-0.15, 0.05], model: "seen from behind: u = -X", before: {iou: 0.99, boundary_mean_mm: 0.19, boundary_p95_mm: 0.599}}
-  photo_views: []
-  photo_note: No photo or video frame of an FB box among the sources (see idec/FB1W-111Y).
+  video_frames:
+    - {source: "https://www.youtube.com/watch?v=vUJhnj1kBBk", time_s: 1017, frame_index: 60959, frame_px: [1920, 1080], what: "FA Laboratory, IDEC E-stop review: display cube, upper-left box captioned FB1W-XW1E-BV4 (yellow one-hole FB1W box, 76 type, with an XW E-stop), seen almost face on", region: "the whole box outline (the E-stop lies inside it from this view)", segmentation: "SAM 2.1 hiera small, box prompt, holes filled, score 0.987", intrinsics: {focal_px: 2500, focal_range_px: [1500, 2500], principal_point: "image center", pixels: "square", distortion: "none", profile: [[900, 0.9338], [1200, 0.9716], [1500, 0.9915], [1900, 0.9867], [2500, 0.9933], [3500, 0.9913], [5000, 0.9889], [8000, 0.9856]], method: "6-DoF pose fitted by silhouette IoU at each focal of a profile; best IoU, range within 0.002"}, pose: {rvec: [3.1566, 0.0225, 0.1047], tvec_mm: [-137.87, -43.46, 716.55]}, iou: 0.9933, boundary_mean_px: 0.28, boundary_p95_px: 1, boundary_mean_mm: 0.074, boundary_p95_mm: 0.263, held_out_points: 4, reprojection_rms_px: 4.4, reprojection_max_px: 6.1, reprojection_rms_mm: 1.158, box_color_in_frame: "yellow (FB1W-XW1E-BV4): the same molding as this beige box (IDEC drawing FB1W-111Y/Z), so FB1W-111Y's frame is shared", held_out: "the four cover-screw head centers"}
 datums:
   wall_face: {origin: [0, 0, 0], normal: [0, 0, -1], note: "plane of the 0.5 mm pads"}
   front_mount_holes: {points: [[31, 20.5, 0], [-31, -20.5, 0]], diameter: 4.6, axis: [0, 0, 1], screw: "M4 (not included)"}

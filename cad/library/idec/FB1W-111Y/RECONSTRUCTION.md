@@ -20,6 +20,11 @@ from behind (the internal plan view, seen from the front, shows the same two ø4
 4. CadQuery: lofted chamfered squares for the base and cover, shelled with columns, bosses, holes, knockout
    lands and screws as features. `recon/fit.py` measures every printed dimension on the solid, compares
    every read feature with the model, and computes the silhouette IoU against the front, top and back views.
+5. `recon/photo.py` checks the box in perspective on a video frame: FA Laboratory,
+   https://www.youtube.com/watch?v=vUJhnj1kBBk at 16:57.0 (frame 60959). The box is a yellow FB1W-XW1E-BV4 (the
+   one-hole FB1W box with an XW E-stop) on a display cube, nearly face on. A SAM 2.1 mask with the E-stop
+   filled in; a 6-DoF pose fitted by silhouette IoU at each focal length of a profile; and the four cover-screw
+   heads held out as an independent check.
 
 **What the evidence pins down.** The outside (76 x 76 x 59.5), split line, draft, chamfers and rounds, the
 operator hole with its notches, the cover screws, the six rear holes (two ø4.6 through, four M4 10 deep), the
@@ -31,12 +36,17 @@ operator hole with its notches, the cover screws, the six rear holes (two ø4.6 
 - The internal section prints 55 with walls of 3 and 2, which does not close with the 59.5 overall; the
   model keeps 59.5, 3 and 2, giving 54 mm inside.
 - The side knockout is drawn ø21.1; the model uses the printed 21.3.
-- No photo or video frame of an FB box was found among the sources.
+- The video frame sees the box nearly face on, so it checks the outline and the cover screws, not the depth,
+  pads or knockouts.
 
 **Validation.** Front 0.994 IoU (boundary mean 0.10 mm, 95th percentile 0.25), top 0.995 (0.08, 0.42), back
 0.992 (0.14, 0.29). All 16 read features within 0.22 mm of the model (the knockout's drawn diameter). The
 earlier model scored 0.992, 0.898 (its knockouts were open holes) and 0.990, with its M4 holes 9 to 19 mm off
-and its front-mounting holes mirrored.
+and its front-mounting holes mirrored. Video frame: IoU 0.993, boundary mean 0.28 px (0.07 mm), 95th
+percentile 1.0 px (0.26 mm); cover screws 4.4 px RMS (1.2 mm), 6.1 px worst; focal 2500 px (1500 to 2500,
+weakly held by a nearly face-on view). The observed screw pattern is 1 to 2 % wider than the model's relative
+to the outline, which the focal-distance ambiguity covers (3.8 px RMS at f 1500), so the drawing's ±29.5
+stays. The earlier model scored 0.991 and 8.0 px RMS.
 
 **Integration.** Datum changes: `front_mount_holes` now (31, 20.5) and (-31, -20.5); `rear_m4_tapped` now
 (31, 10.5), (-31, -10.5), (31, -20.5), (-31, 20.5); new `rear_knockout` (-15.5, 21) and `cover_screws`
