@@ -2,60 +2,249 @@ vendor: Transducer Techniques
 vendor_slug: transducer-techniques
 part_number: GSO-100
 description: Precision gram load cell, 100 g (about 1 N), tension or compression, anodized aluminum, 10 ft 4-conductor shielded cable
-link: https://www.transducertechniques.com/gso-load-cell.aspx   # the maker sells every capacity from this page (order code GSO-100)
+link: https://www.transducertechniques.com/gso-100-compression-load-cell.aspx   # per-model page (series page: gso-load-cell.aspx)
 bom: [design/mechanical/bom.csv M02 (at-line 1 N cell and the in-situ probe cell)]
-price_usd: 745.00 (product page, read 2026-12-10)
+price_usd: 745.00 (GSO series page, order code GSO-100, read 2026-12-10)
 units: mm
-frame: "x along the 1.350 in. length from the cable end; y across the 0.900 in. width, centered; z up the 0.630 in. height (load axis) from the mounting face"
+frame: "x along the 1.350 in. length from the cable end; y across the 0.900 in. width, centered (+y is the logo-label face, -y the capacity-label face); z up the 0.630 in. height (load axis) from the mounting face"
 
 cad_source:
   vendor_step: none published (product, support and download pages checked 2026-12-10)
+  own_model: "build.py own(): reconstruction from the maker's drawing, specifications and FAQ, and ten calibrated photos of five units (method and record in RECONSTRUCTION.md)"
   drawing:
     url: https://www.transducertechniques.com/images/gso-series-load-cell-specifications.png
     title: "GSO Series, dimensions in inches, GSO-10 through 1000"
     sha256: a2511def57814d62afb06a74715338d8b38e966ac797ab2874cbdec6e5f83381
     fetched: 2026-12-10
     terms: maker's web image; not committed, cited by URL
-  photos:
-    - url: https://www.transducertechniques.com/images/gso-series-gram-load-cell.png
-      sha256: 00f4a98c8a1f4aeb30e8d377f4ea401dc1210b53e119f0c572b3a7799cf74bd4
-      used_for: flexure slot and its end holes, cable exit and strain relief, lock-up pin holes (not modeled)
-  own_model: build.py own(), reconstruction from the drawing (2) and the photo (3)
 
-dimensions:     # value_mm, source, confidence
-  - {name: length, value_mm: 34.29, inch: 1.350, source: drawing, confidence: high}
-  - {name: width, value_mm: 22.86, inch: 0.900, source: drawing, confidence: high}
-  - {name: height (load axis), value_mm: 16.00, inch: 0.630, source: drawing, confidence: high}
-  - {name: bolt-down hole from the cable end, value_mm: 4.45, inch: 0.175, source: drawing, confidence: high}
-  - {name: bolt-down hole to load point, value_mm: 26.67, inch: 1.050, source: drawing, confidence: high}
-  - {name: flexure gaps, value_mm: 2.03, inch: 0.080, source: "drawing (.080 TYP)", confidence: medium}
-  - {name: deflection at rated output, value_mm: 0.10, inch: 0.004, source: specifications table, confidence: high}
-  - {name: cable diameter, value_mm: 3.2, source: assumed (not on the drawing), confidence: low}
+sources:   # id, what it gives, confidence. Third-party photos and video are cited, never committed.
+  - {id: D1, source: "maker's drawing (above)", gives: "L 1.350, W 0.900, H 0.630 in.; bolt-down 0.175 in. from the cable end; load point 1.050 in. further; .080 TYP; 6-32 tapped through; bolt-down by a 6-32 SHCS at 7.5 to 9.5 in-lb", confidence: high}
+  - {id: D2, source: "older copy of the same drawing, https://www.caskorea.co.kr/shop/item.php?it_id=1615962469&ca_id=50 (image sha256 fad3a57c...)", gives: "the same views with H 0.625 in.", confidence: high that H changed or was rounded}
+  - {id: S1, source: "maker's specifications and FAQ, https://www.transducertechniques.com/gso-load-cell.aspx (read 2026-12-10)", gives: "weight 1 oz all ranges; deflection 0.004 in. at R.O.; safe overload 150 % of R.O.; ringing 610 Hz (GSO-100); anodized aluminum; FAQ: protect against overload with a hard stop on the fixture", confidence: high}
+  - {id: P1, source: "maker's photos https://www.transducertechniques.com/images/gso-series-gram-load-cell.png (378 x 205 px; the same photo is on the 2006 page, labeled 'Lock up pins for handling & setup' and 'Load Stem (Accessory)'), press photos Gs0-pr.jpg, Dpm-3-GS0-ALS-06-pr.jpg", gives: "load-end window with the lock-up pins, U-notch with a load stem, labels", confidence: high}
+  - {id: P2, source: "GSO-30 S/N 116890, https://seabirdindustrial.com/product/transducer-techniques-gso-30-precision-gram-load-cell-30-grams/ (two 1600 x 1200 photos)", gives: "reference views i02, i04: housing, free inner block, bottom-plate joint, pins", confidence: high}
+  - {id: P3, source: "GSO-25 unit B, https://www.ebay.com/itm/174250270425 (1034 x 1034 photos)", gives: "reference views i06, i11, i16, i22: top, bottom, load end, cable end; caliper readings", confidence: high}
+  - {id: P4, source: "GSO-25 unit A, https://www.ebay.com/itm/184256882638", gives: "reference views i33, i40", confidence: high}
+  - {id: P5, source: "GSO-250 S/N 119746, https://www.ebay.com/itm/322110672396", gives: "reference view i47 (an older unit with ball plugs in place of the set screws)", confidence: high}
+  - {id: P6, source: "GSO-10 S/N 243101-HTI, https://www.ebay.com/itm/164314357671", gives: "reference view i03 (load stem fitted)", confidence: high}
+  - {id: P7, source: "seller caliper photos, https://www.ebay.com/itm/186118234404 and https://www.ebay.com/itm/174250270425", gives: "length 1.35, height 0.62, width 0.89 in. (plastic caliper, about +-0.008 in.)", confidence: medium}
+  - {id: P8, source: "further listings: https://www.ebay.com/itm/293209948674, https://www.ebay.com/itm/316730444884, https://www.ebay.com/p/1065977617, https://www.ebay.com/itm/222119964108", gives: "more views of the cable exit and load buttons", confidence: medium}
+  - {id: V1, source: "YouTube https://www.youtube.com/watch?v=qnTizOj1Zik 'GSO Load Cell' (2013, 720 x 480, 22 s), fetched through the lab Pi", gives: "a GSO on a bench at 0:17 to 0:20; the cell is about 50 px wide, so it confirms the cable end and the lock-up pins only", confidence: low}
+  - {id: L1, source: "papers and theses that photograph GSO cells in use: Abusomwan, CMU PhD 2014 (doi:10.1184/R1/6720551, Fig. 4.4b); Franklin, Virginia Tech MS 2003 (hdl:10919/33303, Figs. 2.7-2.8); arXiv 2107.01504 Fig. 3b (a GSO-1K with a 2 cm scale bar); Sci. Rep. 5, 13482 (2015) Supp. Fig. S2 (black-anodized GSO-250); Bioinspir. Biomim. 8, 044002 (2013) Fig. 7", gives: "both labels on opposite long faces; clear and black anodize; load stems and fixtures as used; not measured (cells 75 to 270 px)", confidence: medium}
+  - {id: X1, source: "older black 'GSO-30' bodies, https://www.ebay.com/itm/311997470621", gives: "a different, older body (51 x 25.5 mm, 'Rancho California' label); not modeled", confidence: high that it is a different design}
 
-features:
-  - {feature: rectangular body, source: drawing, confidence: high}
-  - {feature: "6-32 SHCS bolt-down hole, counterbored", source: "drawing (BOLT DOWN VIA 6-32 SOCKET HEAD CAP SCREW, TORQUE 7.5 TO 9.5 in-lb)", confidence: high (position), low (counterbore size)}
-  - {feature: "6-32 load point, tapped through", source: "drawing (LOAD POINT 6-32 TAPPED THRU)", confidence: high}
-  - {feature: "through slot of the parallelogram flexure with end holes", source: photo, confidence: low}
-  - {feature: "0.080 in. reliefs freeing the load end from the mounting face", source: "drawing (.080 TYP) and photo", confidence: medium}
-  - {feature: cable and strain relief at the cable end, source: "drawing (cable at the bolt-down end) and photo", confidence: medium (position), low (size)}
+reconstruction:
+  date: 2026-12-10
+  method: >-
+    No video shows a GSO with usable parallax and the listing photos are of different units, so structure
+    from motion does not apply (LightGlue + SuperPoint found at most 20 matches on the body between photos
+    of the same unit, most on the deformable tape: inconclusive). Each photo was calibrated on its own:
+    hand-picked box corners and a pinhole fit (f, pose) gave the start; the model's visible edges (box,
+    notches, window, holes, set screws, pin holes) were projected and fitted to the photo's Canny edges by
+    robust least squares on the distance transform (chamfer), with f, principal point and pose free and a
+    weak prior holding the principal point near the image center. Two near-vertical views (i06, i22) also
+    carry the corners of the visible side strip, which removes the tilt ambiguity. Dimensions were then
+    fitted jointly with each camera (box ratios) or with the camera held (local features), and combined
+    across views (outliers beyond 3 MAD dropped; uncertainty = standard error over views plus 0.002 in.
+    edge-localization systematic). L is the scale reference; every ratio is to the published L.
+  tools: "Python 3.12; CadQuery 2.8.0; OpenCV 5.1.0; NumPy 2.5.5; SciPy 1.18.1; SAM 2.1 (facebook/sam2.1-hiera-small, CPU); PyTorch 2.15.0 CPU; LightGlue + SuperPoint; pycolmap 4.2.1 (installed, not applicable)"
+  silhouettes: "SAM 2.1 prompted with the projected model's box (+4 %), points inside the body and negative points where the cable, pins and stem would be; tape (saturated yellow) ignored; IoU against the model's projected silhouette"
+  corner_reprojection: "each visible box corner measured independently: sub-pixel gradient maxima along two incident box edges, Tukey line fits, intersection; error = distance to the model's projected corner"
+  intrinsics_note: >-
+    Listing photos carry no EXIF and most are crops, so f and the principal point are fitted per view. The
+    formal f uncertainty (Jacobian) is a few px, but fixing the principal point at the image center moves
+    f by +3 % to +21 % in the views where that alternative also fits; treat f as +-20 %. The dimension fits
+    are ratios to L and do not depend on f to first order; their spread across views is in the table.
+    Radial distortion was not fitted (k1 = 0): no view has long straight edges near its corners.
+  views:
+    - view: i02
+      unit: "GSO-30 S/N 116890 (P2)"
+      image: https://i.ebayimg.com/images/g/oYUAAOSwFpNjPXUq/s-l1600.jpg
+      sha256_prefix: 77bfa7abd23be94f
+      size_px: [1600, 1200]
+      shows: "three-quarter view: top, +y (logo) face and the load end with lock-up pins (taped)"
+      intrinsics: {f_px: 4291, f_sd_formal_px: 4, cx: 832.1, cy: 629.5, k1: 0, hfov_deg: 21.1}
+      scale_px_per_mm: 26.5
+      edge_median_px: 1.00
+      silhouette_iou: 0.980
+      outline_median_px: 2.2
+      corner_reprojection: {rms_px: 6.0, max_px: 8.7, corners: 3, rms_mm: 0.23}
+    - view: i04
+      unit: "GSO-30 S/N 116890 (P2)"
+      image: https://i.ebayimg.com/images/g/Ma4AAOSwq3tjPXUi/s-l1600.jpg
+      sha256_prefix: 6c27d8aa96add34f
+      size_px: [1600, 1200]
+      shows: "three-quarter view: top, -y (capacity) face and the load end with lock-up pins (taped)"
+      intrinsics: {f_px: 3477, f_sd_formal_px: 4, cx: 820.8, cy: 659.1, k1: 0, hfov_deg: 25.9}
+      scale_px_per_mm: 26.8
+      edge_median_px: 1.25
+      silhouette_iou: 0.980
+      outline_median_px: 1.4
+      corner_reprojection: {rms_px: 3.3, max_px: 3.4, corners: 3, rms_mm: 0.12}
+    - view: i47
+      unit: "GSO-250 S/N 119746 (P5)"
+      image: https://i.ebayimg.com/images/g/kosAAOSwdWBXOZ7i/s-l1600.jpg
+      sha256_prefix: d295121844f16bff
+      size_px: [1600, 1200]
+      shows: "oblique top view of an older unit (ball plugs in place of the set screws)"
+      intrinsics: {f_px: 1612, f_sd_formal_px: 9, cx: 992.8, cy: 536.9, k1: 0, hfov_deg: 52.8}
+      scale_px_per_mm: 17.4
+      edge_median_px: 1.14
+      silhouette_iou: 0.964
+      outline_median_px: 3.0
+      corner_reprojection: {rms_px: 5.1, max_px: 9.5, corners: 4, rms_mm: 0.30}
+    - view: i03
+      unit: "GSO-10 S/N 243101-HTI (P6)"
+      image: https://i.ebayimg.com/images/g/xm0AAOSwzv1fIx1h/s-l1600.jpg
+      sha256_prefix: 5969bab38d86bb64
+      size_px: [976, 804]
+      shows: "three-quarter view: top, -y face and load end, load stem in the notch"
+      intrinsics: {f_px: 2503, f_sd_formal_px: 10, cx: 598.8, cy: 440.3, k1: 0, hfov_deg: 22.1}
+      scale_px_per_mm: 17.5
+      edge_median_px: 3.97
+      silhouette_iou: 0.961
+      outline_median_px: 5.0
+      corner_reprojection: {rms_px: 9.5, max_px: 17.9, corners: 5, rms_mm: 0.54}
+      note: "soft, low-contrast photo (few edges between the top and side faces) and a load stem over the notch; used for the silhouette check, not for dimensions"
+    - view: i40
+      unit: "GSO-25 unit A (P4)"
+      image: https://i.ebayimg.com/images/g/u2QAAOSwETxemYOE/s-l1600.jpg
+      sha256_prefix: f3f74aec87356201
+      size_px: [1034, 1034]
+      shows: "near-vertical top view"
+      intrinsics: {f_px: 1920, f_sd_formal_px: 5, cx: 725.9, cy: 470.5, k1: 0, hfov_deg: 30.1}
+      scale_px_per_mm: 11.4
+      edge_median_px: 0.72
+      silhouette_iou: 0.986
+      outline_median_px: 1.0
+      corner_reprojection: {rms_px: 2.2, max_px: 3.0, corners: 4, rms_mm: 0.19}
+    - view: i33
+      unit: "GSO-25 unit A (P4)"
+      image: https://i.ebayimg.com/images/g/mMAAAOSw3FlemYRL/s-l1600.jpg
+      sha256_prefix: fef51d8a1043c1a8
+      size_px: [1034, 1034]
+      shows: "-y face elevation with the top face"
+      intrinsics: {f_px: 2208, f_sd_formal_px: 6, cx: 510.8, cy: 618.2, k1: 0, hfov_deg: 26.4}
+      scale_px_per_mm: 11.5
+      edge_median_px: 0.71
+      silhouette_iou: 0.993
+      outline_median_px: 1.0
+      corner_reprojection: {rms_px: 1.6, max_px: 2.5, corners: 6, rms_mm: 0.14}
+    - view: i06
+      unit: "GSO-25 unit B (P3)"
+      image: https://i.ebayimg.com/images/g/sqcAAOSw32FelT2S/s-l1600.jpg
+      sha256_prefix: 3e9071e564eeb7b2
+      size_px: [1034, 1034]
+      shows: "top view with a strip of the +y face"
+      intrinsics: {f_px: 7488, f_sd_formal_px: 35, cx: 492.7, cy: 507.7, k1: 0, hfov_deg: 7.9}
+      scale_px_per_mm: 10.7
+      edge_median_px: 1.18
+      silhouette_iou: 0.970
+      outline_median_px: 2.0
+      corner_reprojection: {rms_px: 2.6, max_px: 3.8, corners: 4, rms_mm: 0.25}
+    - view: i22
+      unit: "GSO-25 unit B (P3)"
+      image: https://i.ebayimg.com/images/g/lJUAAOSw8FxelT2Z/s-l1600.jpg
+      sha256_prefix: 4240c11f6e319674
+      size_px: [1034, 1034]
+      shows: "bottom view with a strip of the +y face"
+      intrinsics: {f_px: "orthographic limit (no perspective measurable; f > 2e4)", cx: 525.4, cy: 512.6, k1: 0}
+      scale_px_per_mm: 13.2
+      edge_median_px: 2.27
+      silhouette_iou: 0.965
+      outline_median_px: 2.0
+      corner_reprojection: {rms_px: 5.6, max_px: 7.2, corners: 4, rms_mm: 0.42}
+    - view: i16
+      unit: "GSO-25 unit B (P3)"
+      image: https://i.ebayimg.com/images/g/Rf4AAOSw86ZelT24/s-l1600.jpg
+      sha256_prefix: d1a372fd430c61b4
+      size_px: [1034, 1034]
+      shows: "cable end, top and +y face"
+      intrinsics: {f_px: 2330, f_sd_formal_px: 6, cx: 480.4, cy: 756.0, k1: 0, hfov_deg: 25.0}
+      scale_px_per_mm: 10.9
+      edge_median_px: 0.73
+      silhouette_iou: 0.969
+      outline_median_px: 1.0
+      corner_reprojection: {rms_px: 3.0, max_px: 4.8, corners: 6, rms_mm: 0.27}
+    - view: i11
+      unit: "GSO-25 unit B (P3)"
+      image: https://i.ebayimg.com/images/g/9TEAAOSwxBNelT2i/s-l1600.jpg
+      sha256_prefix: 25c49a9fcf584cc3
+      size_px: [1034, 1034]
+      shows: "load end, nearly end-on (window, pin holes, notches)"
+      intrinsics: {f_px: 1853, f_sd_formal_px: 9, cx: 521.5, cy: 636.0, k1: 0, hfov_deg: 31.2}
+      scale_px_per_mm: 11.2
+      edge_median_px: 1.13
+      silhouette_iou: 0.969
+      outline_median_px: 2.0
+      corner_reprojection: {rms_px: 3.0, max_px: 4.4, corners: 6, rms_mm: 0.27}
+  summary: "silhouette IoU 0.961 to 0.993 (mean 0.974); model-edge median distance 0.7 to 1.3 px in nine views (4.0 px in the soft i03); independent corner reprojection 1.6 to 9.5 px RMS, 0.12 to 0.54 mm"
+
+dimensions:   # inches as published or modeled; fit = value +- (standard error over views + 0.002 in. systematic)
+  - {name: length L, model_in: 1.350, model_mm: 34.29, source: D1, fit_in: "1.349 +- 0.004", views: 9, deviation: "-0.1 %", confidence: high}
+  - {name: width W, model_in: 0.900, model_mm: 22.86, source: D1, fit_in: "0.898 +- 0.003", views: 8, deviation: "-0.2 %", caliper: 0.89, confidence: high}
+  - {name: height H, model_in: 0.630, model_mm: 16.00, source: "D1 (current drawing)", fit_in: "0.625 +- 0.003", views: "5 side views of 4 units; range 0.618 to 0.631", deviation: "-0.8 %", caliper: 0.62, note: "the older drawing D2 gives 0.625; units differ by up to 0.013 in.", confidence: high (published), medium (per unit)}
+  - {name: wall and bottom-plate thickness T, model_in: 0.080, model_mm: 2.03, source: "D1 (.080 TYP)", fit_in: "0.082 +- 0.004", views: 2, confidence: high}
+  - {name: bolt-down hole from the cable end X_BOLT, model_in: 0.175, model_mm: 4.45, source: D1, fit_in: "0.173 +- 0.003", views: 8, confidence: high}
+  - {name: load point from the cable end X_LOAD, model_in: 1.225, model_mm: 31.12, source: "D1 (0.175 + 1.050)", fit_in: "1.225 +- 0.004 (load hole)", views: 4, confidence: high}
+  - {name: U-notch width, model_in: 0.250, model_mm: 6.35, source: "D1 and fit", fit_in: "0.253 +- 0.003", views: 7, confidence: high}
+  - {name: U-notch round-end center X_NOTCH, model_in: 1.237, model_mm: 31.42, source: fit, fit_in: "1.237 +- 0.003; 0.012 +- 0.003 beyond the load hole (paired per view, 4 views)", views: 6, confidence: medium}
+  - {name: counterbore diameter, model_in: 0.250, model_mm: 6.35, source: fit, fit_in: "0.252 +- 0.004 (4 views at 11 to 27 px/mm; 0.240 +- 0.007 over all 7, low-resolution views read small)", confidence: medium}
+  - {name: counterbore depth, model_in: 0.120, model_mm: 3.05, source: "scaled from the drawing's side view", fit_in: "not visible in any photo", confidence: low}
+  - {name: bolt clearance hole, model_in: 0.1495, model_mm: 3.80, source: "No. 25 drill for 6-32; drawing and photos 0.14 to 0.16", confidence: medium}
+  - {name: set screws y, model_in: 0.275, model_mm: 6.99, source: fit, fit_in: "0.276 +- 0.003", views: 8, confidence: high}
+  - {name: set screw hole, model_in: 0.112, model_mm: 2.84, source: "#4-40 major diameter; fit", fit_in: "0.114 +- 0.007", views: 8, confidence: medium}
+  - {name: set screw depth, model_in: 0.150, model_mm: 3.81, source: guessed, confidence: low}
+  - {name: lock-up pin holes y, model_in: 0.250, model_mm: 6.35, source: fit, fit_in: "0.253 +- 0.005", views: 2, confidence: medium}
+  - {name: lock-up pin holes z, model_in: 0.315, model_mm: 8.00, source: "fit (modeled at H/2)", fit_in: "0.320 +- 0.006", views: 2, confidence: medium}
+  - {name: lock-up pin hole diameter, model_in: 0.125, model_mm: 3.18, source: fit, fit_in: "0.123 +- 0.003", views: 1, confidence: medium}
+  - {name: lock-up pin hole depth, model_in: 0.40, model_mm: 10.2, source: guessed, confidence: low}
+  - {name: cable exit y, model_in: -0.160, model_mm: -4.06, source: "rectified cable-end face (i16)", fit_in: "-0.177 +- 0.007 (edge fit on the same photo; the cable's own outline biases it)", confidence: medium}
+  - {name: cable exit z, model_in: 0.145, model_mm: 3.68, source: "rectified cable-end face (i16)", fit_in: "0.131 +- 0.007 (edge fit, same caveat)", confidence: medium}
+  - {name: cable diameter, model_in: 0.100, model_mm: 2.54, source: "photos 2.5 to 2.7 mm", confidence: medium}
+  - {name: labels, model_in: "x 0.03 to 1.03, z 0.145 to 0.590, 0.003 thick, both long faces", source: "rectified faces", confidence: medium}
+  - {name: free-block gap, model_in: 0.010, model_mm: 0.25, source: "photos show a dark line under 0.4 mm", confidence: low}
+  - {name: deflection at rated output, value_in: 0.004, value_mm: 0.10, source: S1, confidence: high}
+
+features:   # what is modeled, from what, and how sure
+  - {feature: "U housing: top plate and both side walls in one piece, 0.080 in. walls, edges broken 0.008 in.", source: "P2, P3, P4 (the bottom-plate joint line on both long faces; the end windows)", confidence: high}
+  - {feature: "separate 0.080 in. bottom plate", source: "joint line 0.08 in. above the bottom in i02, i04, i33", confidence: high}
+  - {feature: "inner element: fixed block at the cable end, flexure, free block at the load end", source: "load-end window (P1, P2, i11): the free block shows inside a 0.080 in. frame with a thin gap", confidence: high (blocks), low (flexure)}
+  - {feature: "flexure cut-outs: two cross holes joined by a slot (binocular beam), between x 0.45 and 0.90 in.", source: "inferred; enclosed by the housing in every photo, not in the drawing, no patent found", confidence: low}
+  - {feature: "6-32 load point tapped through the free block, recessed 0.080 in. below the top and bottom faces", source: "D1 (LOAD POINT 6-32 TAPPED THRU), photos", confidence: high}
+  - {feature: "1/4 in. U-notches in the top and bottom plates, round end 0.012 in. beyond the load point", source: "D1, fit", confidence: high (notch), medium (offset)}
+  - {feature: "6-32 SHCS bolt-down: clearance hole through, counterbore from the top", source: "D1 (BOLT DOWN VIA 6-32 SOCKET HEAD CAP SCREW, TORQUE 7.5 TO 9.5 in-lb), photos", confidence: high (position), medium (diameter), low (depth)}
+  - {feature: "four #4-40 socket set screws (two top, two bottom) beside the bolt-down hole, clamping the housing to the fixed block", source: "photos (hex sockets visible); older units (i47) have ball plugs instead", confidence: high (position), low (depth)}
+  - {feature: "two lock-up pin holes in the free block's end face", source: "P1 ('Lock up pins for handling & setup'), P2, i11", confidence: high (presence, position), low (depth)}
+  - {feature: "plain cable exit through the fixed block's end panel toward -y, low; no external strain relief or boot", source: "i16 and P8 (cable leaves the panel directly); any strain relief is internal (not visible)", confidence: medium}
+  - {feature: "capacity label (-y) and logo label (+y)", source: "photos, L1", confidence: medium}
+  - {feature: "overload stops: none internal", source: "S1 (safe overload 150 % of R.O.; the FAQ asks for a hard stop on the fixture); the free block's 0.010 in. (guessed) gaps would close at about 2.5 times R.O. deflection, beyond the safe overload", confidence: medium}
 
 datums:
-  mount_face: {origin: [4.45, 0, 0], normal: [0, 0, -1], note: seat under the fixed end; the mounting surface must not touch the load end (0.080 in. relief)}
-  bolt_down_seat: {origin: [4.45, 0, 10.16], normal: [0, 0, 1], note: "head seat of the 6-32 SHCS (counterbore floor, low confidence)"}
-  load_point: {origin: [31.12, 0, 16.0], normal: [0, 0, 1], note: 6-32 UNC-2B tapped through; load axis z}
-  load_point_bottom: {origin: [31.12, 0, 0], normal: [0, 0, -1]}
-  cable_exit: {origin: [-25.0, -5.84, 5.08], normal: [-1, 0, 0]}
+  mount_face: {origin: [4.445, 0, 0], normal: [0, 0, -1], note: "bottom-plate face under the bolt-down hole; the cell is bolted down from the top through the whole body"}
+  bolt_down_seat: {origin: [4.445, 0, 12.954], normal: [0, 0, 1], note: "counterbore floor (head seat of the 6-32 SHCS); depth low confidence. Was z 10.16 in the earlier model"}
+  load_point: {origin: [31.115, 0, 16.002], normal: [0, 0, 1], note: "load axis at the top-face plane; kept for compatibility. The load seat is 2.03 mm lower"}
+  load_point_bottom: {origin: [31.115, 0, 0], normal: [0, 0, -1]}
+  load_seat_top: {origin: [31.115, 0, 13.97], normal: [0, 0, 1], note: "free block's top face around the 6-32 load point, inside the U-notch; a load nose must reach it"}
+  load_seat_bottom: {origin: [31.115, 0, 2.032], normal: [0, 0, -1]}
+  cable_exit: {origin: [0, -4.064, 3.683], normal: [-1, 0, 0], note: "was (-25.0, -5.84, 5.08) in the earlier model"}
+  lockup_pin_ym: {origin: [34.036, -6.35, 8.001], normal: [1, 0, 0]}
+  lockup_pin_yp: {origin: [34.036, 6.35, 8.001], normal: [1, 0, 0]}
+  load_nose_limits: "build.py LOAD_NOSE_MAX_D_MM 5.24 (0.25 mm radial clearance in the notch, allowing for the 0.012 in. offset) and LOAD_NOSE_MIN_LEN_MM 2.03"
 
 joints:
-  - "bolt-down: one 6-32 UNC socket head cap screw through the counterbore into a tapped mount, torque 7.5 to 9.5 in-lb (drawing)"
-  - "load point: a 6-32 UNC threaded stud, load stem (ALS series) or the tip holder, engaged through the cell"
+  - "bolt-down: one 6-32 UNC socket head cap screw through the counterbore and the whole body into a tapped mount, 7.5 to 9.5 in-lb (drawing); a 3/4 in. screw leaves about 6 mm of thread below the mount face"
+  - "load point: a 6-32 UNC stud, an ALS-series load stem (6-32 thread, 0.200 in. tip) or the tip holder, engaged in the free block below the U-notch"
+  - "lock-up pins in for handling and setup, out before loading"
 
 fidelity:
-  compared_to: the maker's drawing (no vendor STEP)
-  envelope: "34.29 x 22.86 x 16.00 mm, the drawing's 1.350 x 0.900 x 0.630 in. exactly (0 %)"
-  hole_positions: "bolt-down 4.45 mm and load point 31.12 mm from the cable end: drawing (0 %)"
-  not_faithful: "the flexure's internal slot shape and the counterbore are from the photo, not dimensioned; they carry no load path in the model"
+  compared_to: "the maker's drawing (no vendor STEP) and ten calibrated photos of five units"
+  envelope: "34.29 x 22.86 x 16.00 mm, the drawing's 1.350 x 0.900 x 0.630 in. exactly; photo fits L -0.1 %, W -0.2 %, H -0.8 % (within the 1 % target)"
+  mating_features: "bolt-down and load point at the drawing's positions (photo fits -0.002 and 0.000 in.); notch width +1 %; counterbore +1 %"
+  visible_features: "set screws, pin holes, window, notch offset, cable exit and labels within 2 % of L where fitted"
+  mass: "29.0 g modeled (aluminum 2.70 g/cm3, steel set screws) vs 28.35 g (1 oz) specified: +2 %"
+  not_faithful: "the flexure's cut-outs are inferred and carry no load path in the model; hole depths of the set screws, pins and counterbore are guessed"
 
 render: render.png, made by design/mechanical/cad/render_library.py
 

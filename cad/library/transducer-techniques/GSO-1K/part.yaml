@@ -2,24 +2,34 @@ vendor: Transducer Techniques
 vendor_slug: transducer-techniques
 part_number: GSO-1K
 description: Precision gram load cell, 1000 g (about 10 N), tension or compression; same body as the GSO-100
-link: https://www.transducertechniques.com/gso-load-cell.aspx   # order code GSO-1K on the maker's series page
+link: https://www.transducertechniques.com/gso-1k-compression-load-cell.aspx   # per-model page (series page: gso-load-cell.aspx)
 bom: [design/mechanical/bom.csv M03 (at-line 10 N swap-in cell)]
-price_usd: 745.00 (product page, read 2026-12-10)
+price_usd: 745.00 (GSO series page, order code GSO-1K, read 2026-12-10)
 units: mm
 frame: as ../GSO-100/part.yaml
+
 cad_source:
-  vendor_step: none published (checked 2026-12-10)
+  vendor_step: none published (product, support and download pages checked 2026-12-10)
   drawing: "the maker's drawing covers GSO-10 through 1000 with one set of dimensions (see ../GSO-100/part.yaml for its URL and SHA-256)"
-  own_model: build.py loads ../GSO-100/build.py
-dimensions: "identical to GSO-100 (drawing: 1.350 x 0.900 x 0.630 in.); natural ringing frequency 2000 Hz, deflection 0.004 in. at rated output (specifications table)"
-datums: as ../GSO-100/part.yaml
+  own_model: "build.py loads ../GSO-100/build.py; the reconstruction, its sources, per-view intrinsics, IoU and reprojection errors are in ../GSO-100/part.yaml and ../GSO-100/RECONSTRUCTION.md"
+  evidence_for_one_body: "the drawing's title (GSO-10 through 1000) and 'weight 1 oz all ranges'; the ten calibrated photos span GSO-10, GSO-25 (two units), GSO-30 and GSO-250 and fit one body to 0.2 % in L and W (H varies by up to 0.013 in. between units); a GSO-1K photographed in use with a 2 cm scale bar (arXiv 2107.01504, Fig. 3b) was found but not measured (the cell is about 165 px long)"
+
+dimensions: "identical to GSO-100 (drawing: 1.350 x 0.900 x 0.630 in.; fitted values in ../GSO-100/part.yaml)"
+capacity_specifics:
+  rated_capacity: "1000 g (9.81 N)"
+  natural_ringing_frequency_hz: 2000   # GSO-100: 610
+  deflection_at_rated_output: "0.004 in. (0.10 mm), so about 96.5 N/mm against 9.65 N/mm for the GSO-100"
+  safe_overload: "150 % of R.O. (1500 g); no internal overload stop, the maker asks for a hard stop on the fixture"
+  label: "capacity label reads 1000 GRAMS on the -y face"
+
+datums: as ../GSO-100/part.yaml (build.py re-exports DATUMS, LOAD_NOSE_MAX_D_MM and LOAD_NOSE_MIN_LEN_MM)
 joints:
   - "the same 6-32 bolt-down and 6-32 tapped load point as the GSO-100, so the at-line tip holder and mount take either cell"
 fidelity:
-  compared_to: the maker's drawing
-  result: "envelope and hole positions exact to the drawing (0 %); internal flexure from the photo (low confidence)"
+  compared_to: "the maker's drawing and the GSO-100 reconstruction's ten calibrated photos (other capacities, same body)"
+  result: "envelope and hole positions exact to the drawing; photo fits within 1 % (see ../GSO-100/part.yaml); the flexure is inferred (low confidence) and its section differs by capacity, which the model does not show"
 render: render.png, made by design/mechanical/cad/render_library.py
 
 vendor_cad:
-  terms: none published (checked 2026-12-10)
+  terms: none published (product, support and download pages checked 2026-12-10)
   files: []

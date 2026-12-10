@@ -1,4 +1,4 @@
-# GSO-100 and GSO-1K: reconstruction record (in progress)
+# GSO-100 and GSO-1K: reconstruction record
 
 Transducer Techniques publishes no CAD for the GSO series. This folder rebuilds the body from the
 maker's drawing, product photos of nine different units (GSO-10 to GSO-250, one body for all
@@ -22,8 +22,101 @@ and never committed.
 | P7 | GSO-25 S/N 6622 and unit B with digital calipers ([eBay 186118234404](https://www.ebay.com/itm/186118234404), [174250270425](https://www.ebay.com/itm/174250270425)) | seller's readings: length 1.35, height 0.62, width 0.89 in. (plastic caliper, about +-0.008 in.) | medium |
 | P8 | GSO-30 ([eBay 293209948674](https://www.ebay.com/itm/293209948674)), GSO-50-C ([eBay 316730444884](https://www.ebay.com/itm/316730444884)), GSO-10 ([eBay catalog 1065977617](https://www.ebay.com/p/1065977617)), GSO-250 ([eBay 222119964108](https://www.ebay.com/itm/222119964108)) | further views, cable exit, load buttons | medium |
 | V1 | YouTube [qnTizOj1Zik](https://www.youtube.com/watch?v=qnTizOj1Zik) "GSO Load Cell" (2013, 720 x 480, 22 s), fetched through the lab Pi | a GSO on a bench at 17 to 20 s; the cell is about 50 px wide, so it confirms the cable end and the lock-up pins only | low |
+| L1 | Papers and theses that photograph GSO cells in use: Abusomwan, CMU PhD 2014 ([doi:10.1184/R1/6720551](https://doi.org/10.1184/R1/6720551), Fig. 4.4b); Franklin, Virginia Tech MS 2003 ([hdl:10919/33303](http://hdl.handle.net/10919/33303)); arXiv 2107.01504 Fig. 3b (GSO-1K, 2 cm scale bar); Sci. Rep. 5, 13482 (2015) Supp. Fig. S2; Bioinspir. Biomim. 8, 044002 (2013) Fig. 7 | the two labels on opposite long faces, clear and black anodize, load stems and fixtures in use; cells 75 to 270 px, not measured | medium |
+| S2 | Maker's FAQ on the [GSO page](https://www.transducertechniques.com/gso-load-cell.aspx) (read 2026-12-10) | safe overload 150 % of R.O.; protect the cell with a hard stop on the fixture | high |
 | X1 | Older black-anodized "GSO-30" bodies (51 x 25.5 mm, "Rancho California" label, [eBay 311997470621](https://www.ebay.com/itm/311997470621), [Next Day Automation](https://www.nextdayautomation.com/products/used-transducer-techniques-gso-30-load-cell-30-grams-dimensions-51mm-x-25-5mm)) | a different, pre-1989 body; not modeled | high that it is a different design |
 
 The maker's YouTube channel has three videos, none showing a GSO. eBay item pages return error pages
 through both the runner and the lab Pi, so listing photos were found through a Bing image search run
 in a browser through the Pi (exit network: Brigham Young University) and fetched from the image CDN.
+
+## What the photos show (and the old model got wrong)
+
+The GSO is not a machined block with a through slot. It is an anodized-aluminum **U housing** (top
+plate and both side walls, 0.080 in. walls, the drawing's ".080 TYP") closed by a separate **0.080 in.
+bottom plate** (a joint line 0.08 in. above the bottom on both long faces). Inside sits the **element**:
+a fixed block at the cable end, clamped by **four #4-40 set screws** (two in the top, two in the
+bottom, beside the bolt-down hole), a hidden flexure, and a **free block** at the load end that shows
+through a 0.080 in. frame in the load-end window with a thin gap all round. The 6-32 load point is
+tapped through the free block, so the **load seat is recessed 0.080 in.** below the top and bottom faces,
+reached through **1/4 in. U-notches** in the top and bottom plates. Two **lock-up pins** go into holes in
+the free block's end face for handling and setup. The cable leaves the fixed block's end panel low and
+toward -y with **no external strain relief**. The old model's through slot, step reliefs and molded
+strain relief appear in no photo. Modeled mass: 29.0 g against 28.35 g (1 oz) specified.
+
+## Method (stages 2 and 3)
+
+No video shows a GSO with usable parallax (V1's cell is about 50 px wide) and the listing photos are of
+different units, so structure from motion does not apply; LightGlue + SuperPoint found at most 20 body
+matches between two photos of one unit, mostly on deformable tape, so it was inconclusive. Each of ten
+reference photos of five units (GSO-10, two GSO-25, GSO-30, GSO-250) was calibrated on its own:
+
+1. Hand-picked box corners and a pinhole fit (f, pose; principal point at the center) give a start.
+2. The model's visible edges (box, notches, window, holes, set screws, pin holes) are projected and
+   fitted to the photo's Canny edges by robust least squares on the distance transform (chamfer), over
+   three scales, with f, principal point and pose free. Most listing photos are crops, so the principal
+   point is fitted, held near the center by a weak prior. Tape on the pins is masked out. In the two
+   near-vertical views the side-strip corners are added as constraints. That removes a tilt ambiguity
+   that otherwise drove the fit to an edge-on side face.
+3. Dimensions are fitted jointly with each camera (box ratios W/L and H/L) or with the camera held
+   (local features), then combined across views (outliers beyond 3 MAD dropped). Uncertainty is the
+   standard error over views plus 0.002 in. for edge localization on broken, anodized edges. L is the
+   scale reference.
+4. Validation is independent of the fit: SAM 2.1 silhouettes (box and point prompts) against the
+   projected model (IoU), and box corners measured by sub-pixel edge-line intersection against the
+   projected corners (reprojection error).
+
+## Results
+
+| Dimension (in.) | Model | Photo fit | Views | Source |
+|---|---|---|---|---|
+| Length L | 1.350 | 1.349 +- 0.004 | 9 | drawing |
+| Width W | 0.900 | 0.898 +- 0.003 | 8 | drawing (caliper 0.89) |
+| Height H | 0.630 | 0.625 +- 0.003 (units 0.618 to 0.631) | 5 | current drawing; older drawing 0.625; caliper 0.62 |
+| Walls and bottom plate T | 0.080 | 0.082 +- 0.004 | 2 | drawing |
+| Bolt-down hole from cable end | 0.175 | 0.173 +- 0.003 | 8 | drawing |
+| Load hole from cable end | 1.225 | 1.225 +- 0.004 | 4 | drawing |
+| U-notch width | 0.250 | 0.253 +- 0.003 | 7 | drawing, fit |
+| U-notch round-end center | 1.237 | 1.237 +- 0.003 (0.012 +- 0.003 beyond the load hole) | 6 | fit |
+| Counterbore diameter | 0.250 | 0.252 +- 0.004 | 4 | fit |
+| Set screws y | +-0.275 | 0.276 +- 0.003 | 8 | fit |
+| Set screw holes | 0.112 | 0.114 +- 0.007 | 8 | fit (#4-40) |
+| Lock-up pin holes y, z, diameter | +-0.250, 0.315, 0.125 | 0.253 +- 0.005, 0.320 +- 0.006, 0.123 +- 0.003 | 2, 2, 1 | fit |
+| Cable exit y, z, diameter | -0.160, 0.145, 0.100 | -0.177 +- 0.007, 0.131 +- 0.007 (edge fit) | 1 | rectified face |
+
+| View | Unit | f (px) | Edge median (px) | Silhouette IoU | Corner reprojection RMS (px / mm) |
+|---|---|---|---|---|---|
+| i02 | GSO-30 116890 | 4291 | 1.00 | 0.980 | 6.0 / 0.23 |
+| i04 | GSO-30 116890 | 3477 | 1.25 | 0.980 | 3.3 / 0.12 |
+| i47 | GSO-250 119746 | 1612 | 1.14 | 0.964 | 5.1 / 0.30 |
+| i03 | GSO-10 243101-HTI | 2503 | 3.97 | 0.961 | 9.5 / 0.54 |
+| i40 | GSO-25 unit A | 1920 | 0.72 | 0.986 | 2.2 / 0.19 |
+| i33 | GSO-25 unit A | 2208 | 0.71 | 0.993 | 1.6 / 0.14 |
+| i06 | GSO-25 unit B | 7488 | 1.18 | 0.970 | 2.6 / 0.25 |
+| i22 | GSO-25 unit B | orthographic | 2.27 | 0.965 | 5.6 / 0.42 |
+| i16 | GSO-25 unit B | 2330 | 0.73 | 0.969 | 3.0 / 0.27 |
+| i11 | GSO-25 unit B | 1853 | 1.13 | 0.969 | 3.0 / 0.27 |
+
+Image URLs, SHA-256 prefixes, principal points and scales per view are in `part.yaml`. The focal
+lengths have formal uncertainties of 4 to 35 px, but holding the principal point at the image center
+moves f by +3 % to +21 % where that alternative also fits, so treat f as +-20 %; the dimension fits are
+ratios to L and do not depend on f to first order. Distortion was not fitted.
+
+## What the evidence pins down
+
+- The envelope (L, W to 0.2 %, H to 0.8 %), the bolt-down and load-point positions, the U-notch
+  width, the wall thickness, the set screws' positions, the lock-up pin holes, and the cable exit's
+  end, side and height.
+- The construction (housing, bottom plate, set-screw clamp, recessed load seat, window, lock-up pins)
+  and that there is no external strain relief and no internal overload stop (the maker's FAQ asks for a
+  hard stop on the fixture; safe overload is 150 % of R.O., about 0.006 in. of travel).
+- A 0.012 in. offset of the notch's round end beyond the load hole, from paired fits in four views.
+- Unit-to-unit height varies (0.618 to 0.631 in.); the model keeps the current drawing's 0.630.
+
+## What is still guessed
+
+- The flexure inside (modeled as two cross holes joined by a slot, between x 0.45 and 0.90 in.): no photo,
+  drawing or patent shows it, and its section differs with capacity.
+- Depths: the counterbore (0.120 in., scaled from the drawing's side view), the set screw holes (0.150
+  in.), the lock-up pin holes (0.40 in.), and the free block's gaps (0.010 in.).
+- The cable's internal anchoring (any strain relief is inside the panel).
