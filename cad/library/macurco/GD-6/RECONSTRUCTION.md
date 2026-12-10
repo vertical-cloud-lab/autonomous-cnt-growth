@@ -128,8 +128,9 @@ wall looks about twice as deep, relative to the front, as in every other photo a
 
 ## Renders and clip
 
-- [`render.png`](render.png) (library style); colored stills in [`../recon/renders/`](../recon/renders/) (front,
-  three-quarter, rear, side, cover off; GD-6 and OX-6) and the turntable with the cover lift,
+- [`render.png`](render.png) (library style; no printed graphics); colored stills in
+  [`../recon/renders/`](../recon/renders/) (front, three-quarter, rear, left side, cover off; GD-6 and OX-6) and the
+  turntable with the cover lift,
   [`macurco_gd6_turntable.mp4`](../recon/renders/macurco_gd6_turntable.mp4) /
   [`.gif`](../recon/renders/macurco_gd6_turntable.gif).
 - Unlisted clip: <https://www.youtube.com/watch?v=sQc3EvQhZRg> (for the playlist "Autonomous CNT growth instrument:
@@ -138,6 +139,8 @@ wall looks about twice as deep, relative to the front, as in every other photo a
   7.8 mm low. The committed turntable above is the final geometry.
 
 ![GD-6 with the cover off](../recon/renders/gd6_cover_off.png)
+
+![GD-6 left side with its printed rating text](../recon/renders/gd6_side.png)
 
 ## Mating datums (part frame)
 
