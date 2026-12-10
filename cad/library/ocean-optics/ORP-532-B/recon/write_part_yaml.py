@@ -39,6 +39,7 @@ def main():
     vg = json.load(open(HERE / "vggt_intrinsics.json"))
     detail = json.load(open(HERE / "plug_detail.json"))
     cl = json.load(open(HERE / "closed_loop_width.json"))
+    p5 = json.load(open(HERE / "p5_side_check.json"))
     yt = json.load(open(HERE / "youtube.json")) if (HERE / "youtube.json").exists() else {}
 
     sources = []
@@ -80,15 +81,20 @@ def main():
          "model": b.v("plug_nut_d"), "uncertainty": "+-0.16 (1.9 %): fit +-0.05, P1's focal length +-0.13 (+-3 %; recon/plug_f_sensitivity.json), P1-P2 spread",
          "basis": "recon/plug_profile.py: r_exc + r_col outer limbs along each plug axis (a common pose error cancels), blurred step model; P1, with V2 as the independent check (P2 is P1's photograph at 0.4 scale: a resolution check)"},
         {"dimension": "FC plug nut length (receptacle neck to the step)", "published": None, "drawn": None,
-         "photo_fits": dict({v: f"summed profile: step at z = {pv[v]['value']['z_nut_rear']}" for v in pv},
-                            **{f"P1 {k}": f"own profile: step at z = {x['z_step']}, armor from {x['z_armor_start']}" for k, x in detail["per_plug_steps_P1"].items()}),
-         "model": b.v("plug_nut_len"), "uncertainty": "+-0.5",
-         "basis": "recon/plug_detail.py: each plug's own step; modeled seated, as the collection plug (the excitation connector sits 1.6 mm further back in P1, its nut 3.5 mm)"},
+         "photo_fits": dict({f"{vw} {k}": f"own profile, local fit: step at z = {x['nut_step']['z']} (window spread {x['nut_step']['window_spread']}, blur {x['nut_step']['blur_mm']})"
+                             for vw in ("P1", "P2") for k, x in detail["per_plug_steps_local"][vw].items()},
+                            **{f"P1 {k} (flat-level fit, superseded)": f"step at z = {x['z_step']}, blur {x['blur_mm']}" for k, x in detail["per_plug_steps_P1"].items()},
+                            P5=f"far plug steps {p5['read_mm']['rear_face_to_nut_step']} behind the rear face (model {p5['model_mm']['rear_face_to_nut_step'][0]}); 1.25 mm/px"),
+         "model": b.v("plug_nut_len"), "uncertainty": "+-0.5 (the collection nut is taken as seated; its front band is hidden)",
+         "basis": ("recon/plug_detail.py local_steps(): a blurred step with a sloped level on each side, in a window around the step. "
+                   "The flat-level fit had put the collection step at -80.56 with a 2.88 mm blur because that sleeve's profile slopes. "
+                   "Modeled seated, as the collection plug; in P1 the excitation nut sits 3.6 mm further back (its knurl 3.5), nearly unscrewed")},
         {"dimension": "FC nut: plain front band and knurl", "published": None, "drawn": None,
-         "photo_fits": {"P1 collection": "knurl z -76.5 to -67.0 between two chamfer highlights; plain band to the body",
-                        "P1 excitation": "knurl z -80 to -71, plain band forward of it (nut backed off)"},
+         "photo_fits": {"P1 collection": "knurl z -76.5 to -67.0 between two chamfer highlights; plain band to the body; step 2.05 behind the knurl",
+                        "P1 excitation": "knurl z -80 to -71, plain band forward of it (nut backed off); step 2.2 behind the knurl",
+                        "P5": f"far plug's knurl {p5['read_mm']['rear_face_to_knurl']} mm behind the rear face; step 1.2 behind it (1.25 mm/px)"},
          "model": {"front_band": b.v("plug_nut_front_len"), "knurl": b.v("plug_knurl_len"), "rear_plain_ring": round(b.v("plug_nut_len") - b.v("plug_nut_front_len") - b.v("plug_knurl_len"), 2)},
-         "uncertainty": "+-0.5 (band), +-0.7 (knurl)", "basis": "P1 pixels back-projected onto the model's stepped plug surface (recon/plug_detail.py)"},
+         "uncertainty": "+-0.5 (band), +-0.7 (knurl), +-0.5 (ring)", "basis": "P1 pixels back-projected onto the model's stepped plug surface (recon/plug_detail.py); the ring is the nut length less the band and knurl"},
         {"dimension": "FC nut knurl flute count", "published": None, "drawn": None,
          "photo_fits": {f"P1 {k}": f"{x['knurl']['flutes_best']} (top three {x['knurl']['flutes_top3']})" for k, x in detail["per_plug"].items()},
          "model": int(b.v("plug_knurl_n")), "uncertainty": "+-2", "basis": "periodogram in theta of the unwrapped knurl, 0.5 mm slices; on the model's own render through P1's camera the method returns " + str(detail.get("closed_loop_on_render", {}).get("collection", {}).get("flutes_best")) + " for 30"},
@@ -96,8 +102,14 @@ def main():
          "photo_fits": {v: f"{pv[v]['value']['sleeve_d']} +- {pv[v]['sigma']['sleeve_d']}" for v in pv},
          "model": b.v("plug_sleeve_d"), "uncertainty": "+-0.12 (1.8 %): fit +-0.04, P1's focal length +-0.11", "basis": "as above"},
         {"dimension": "FC plug sleeve length incl. taper (to the armor)", "published": None, "drawn": None,
-         "photo_fits": {f"P1 {k}": f"z {x['z_step']} to {x['z_armor_start']}" for k, x in detail["per_plug_steps_P1"].items()},
-         "model": b.v("plug_sleeve_len"), "uncertainty": "+-1.5", "basis": "per-plug step fits; the taper is shorter than the 2.6 mm edge blur, so only its end is located"},
+         "photo_fits": dict({f"{vw} {k}": f"step centers z {x['nut_step']['z']} to {x['armor_start']['z']} (local fits)"
+                             for vw in ("P1", "P2") for k, x in detail["per_plug_steps_local"][vw].items()},
+                            **{f"P1 {k} (flat-level fit with a taper)": f"armor from z {x['z_armor_start']}" for k, x in detail["per_plug_steps_P1"].items()},
+                            P5=f"{p5['read_mm']['sleeve_len']} between step centers (1.25 mm/px; possibly a shorter connector body)"),
+         "model": b.v("plug_sleeve_len"), "uncertainty": "+-1.0",
+         "basis": ("collection plug, its step to the armor start at -100.6 (the armor step's center is -100.19 in the local fit and -100.55 in the "
+                   "flat fit, which models the taper); the excitation's armor starts 2.9 mm further back while its hole is level with the "
+                   "collection's, so its connector body is about 3 mm longer at the rear")},
         {"dimension": "sleeve hole", "published": None, "drawn": None,
          "photo_fits": {f"P1 {k}": (lambda h: f"z {h['z']}, theta {h['theta_deg']} deg, dark spot {h['z_extent']} long" if h else None)((x["sleeve_dark_blobs"] or [None])[0]) for k, x in detail["per_plug"].items()},
          "model": {"d": b.v("plug_hole_d"), "behind_step": b.v("plug_hole_from_step"), "theta_excitation": b.v("plug_hole_theta_excitation"), "theta_collection": b.v("plug_hole_theta_collection")},
@@ -173,14 +185,17 @@ def main():
                     "note": "probe; the barrel is CD_ORP-LWD-47 (https://www.oceanoptics.com/wp-content/uploads/2026/05/CD_ORP-LWD-47.pdf)"},
         "sources": sources,
         "method": ("Model built from Ocean's two vector drawings, edge by edge (recon/measure_drawings.py). Each reference view "
-                   "(three product photos, two video frames) is calibrated against that model: SAM 2.1 or cut-out silhouettes, "
+                   "(two product photographs, each published at two scales, and two video frames) is calibrated against that "
+                   "model: SAM 2.1 or cut-out silhouettes, "
                    "a pinhole camera with the principal point at the image center, pose and f solved by contour least squares "
                    "(the model's occluding contour against the silhouette's signed distance field), f profiled over +-50 % with "
                    "the pose re-solved at each value. The calibrated views then measure what the drawings leave out: plug and "
-                   "cable radii profiles along each plug axis, the label and engraving by back-projection onto the top face, "
-                   "the window by a radial profile on the tip plane. Signed residuals along each body edge test the drawing "
-                   "against the product sheet. VGGT-1B on five frames per video cross-checks the video focal lengths. "
-                   "See RECONSTRUCTION.md."),
+                   "cable radii profiles along each plug axis; the knurl, armor pitch and sleeve holes from P1's pixels "
+                   "back-projected onto the plug surfaces and unwrapped (recon/plug_detail.py); the label and engraving by "
+                   "back-projection onto the top face; the window by a radial profile on the tip plane. Signed residuals along "
+                   "each body edge test the drawing against the product sheet, and closed loops (the model rendered through a "
+                   "fitted camera and measured again) give each method's sensitivity. VGGT-1B cross-checks the focal lengths, "
+                   "and the brochure's small side-on photo (P5) the plug layout. See RECONSTRUCTION.md."),
         "reconstruction": recon,
         "fitted": fitted,
         "views": views,
@@ -198,12 +213,15 @@ def main():
             "product_photos_vggt_single": {k.replace("_single", ""): vg[k]["f_median_px"] for k in vg if k.endswith("_single")},
             "product_photos_vggt_reading": json.load(open(HERE / "intrinsics_checks.json"))["reading"],
         },
+        "cross_checks": {"P5_side_on": {k: p5[k] for k in ("source", "mm_per_px", "scale_from", "model_mm", "model_note",
+                                                           "read_mm", "reading")},
+                         "stored_cameras_on_final_geometry": json.load(open(HERE / "rescore_views.json"))},
         "targets": {"envelope and mating features (1 %)": "met: body, boss, shaft, receptacles, LWD barrel and collar are Ocean's drawn values; the photos are consistent with them (drawn diameters to 1 %, the body's width only to +-0.4 mm: closed-loop test)",
                     "visible features (2 %)": "met for the plug grip (1.9 %) and sleeve (1.8 %), counting P1's focal-length uncertainty; knurl, front band, armor pitch and sleeve hole now fitted (5 to 10 %); not met for the armor diameter (3 %), taper length, front band diameter, lens recess (estimates)",
                     "published dimensions exact": "yes: 23.238, 14.738, 9.525, 50.801, 66.530, 117.331, 25.400, 28.575, 98.370, 11.113"},
         "still_guessed": ["plug nut's plain front band diameter (9.3): its limb is hidden by the body or the other plug in every view; dia >= 9.0 forced by the M8 thread (its length, 4.4, is fitted)",
                           "sleeve taper length (2.0, bounded < 4)", "armor ridges drawn as rings (main groove and interlock lip), not a helix; the pitch (2.4) is fitted",
-                          "whether the plain ring behind the knurl (4.0 long in the model) is part of the nut or the connector body", "shaft window recess (0.6)",
+                          "whether the plain ring behind the knurl (2.1 long; P1 2.05 and 2.2, P5 1.2) belongs to the nut or to the connector body", "shaft window recess (0.6)",
                           "which connector set a new unit ships with: the product photographs show round sleeves with a hole and a 2.4 mm armor pitch (modeled); the unit in Ocean's 2026 video has hexagonal sleeves and a finer armor (2.0 mm in V2)",
                           "ORP-LWD-47 lens recess (3.0 +- 2): P3 resolves the bore wall but not its bottom edge",
                           "fonts and the logo (stand-ins at the measured positions and sizes)",

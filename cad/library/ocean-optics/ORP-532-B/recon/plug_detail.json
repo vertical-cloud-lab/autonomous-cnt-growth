@@ -15,14 +15,14 @@
   ],
   [
    "nut",
-   -80.59,
+   -78.59,
    -66.99,
    4.245
   ],
   [
    "sleeve",
    -98.59,
-   -80.59,
+   -78.59,
    3.38
   ],
   [
@@ -40,21 +40,19 @@
  ],
  "per_plug": {
   "excitation": {
-   "pixels": 11799,
+   "pixels": 11662,
    "knurl": {
-    "flutes_best": 30,
+    "flutes_best": 31,
     "flutes_top3": [
-     30,
-     29,
-     28
+     31,
+     32,
+     30
     ],
     "knurl_slices_z": [
-     -80.25,
      -74.25,
      -67.75
     ],
     "best_n_per_slice": {
-     "-80.25": 27,
      "-74.25": 31,
      "-67.75": 22
     }
@@ -124,7 +122,7 @@
    ]
   },
   "collection": {
-   "pixels": 10688,
+   "pixels": 10550,
    "knurl": {
     "flutes_best": 30,
     "flutes_top3": [
@@ -226,13 +224,6 @@
      "z_extent": 1.2,
      "cells": 68,
      "contrast": 39.3
-    },
-    {
-     "z": -82.53,
-     "theta_deg": 145.3,
-     "z_extent": 0.6,
-     "cells": 40,
-     "contrast": 38.8
     }
    ]
   }
@@ -258,6 +249,205 @@
     4.27
    ]
   }
+ },
+ "per_plug_steps_local": {
+  "P1": {
+   "collection": {
+    "nut_step": {
+     "z": -78.55,
+     "sigma_fit": 0.03,
+     "window_spread": [
+      -78.62,
+      -78.53
+     ],
+     "blur_mm": 1.24,
+     "levels_with_pose_offset": [
+      4.818,
+      4.111
+     ],
+     "slopes_per_mm": [
+      0.0013,
+      0.017
+     ],
+     "rms_mm": 0.014,
+     "window": [
+      -90.0,
+      -68.0
+     ],
+     "samples": 87
+    },
+    "armor_start": {
+     "z": -100.19,
+     "sigma_fit": 0.06,
+     "window_spread": [
+      -100.32,
+      -100.13
+     ],
+     "blur_mm": 1.63,
+     "levels_with_pose_offset": [
+      3.661,
+      2.501
+     ],
+     "slopes_per_mm": [
+      0.0253,
+      0.0406
+     ],
+     "rms_mm": 0.025,
+     "window": [
+      -110.0,
+      -90.0
+     ],
+     "samples": 79
+    }
+   },
+   "excitation": {
+    "nut_step": {
+     "z": -82.18,
+     "sigma_fit": 0.1,
+     "window_spread": [
+      -82.8,
+      -82.04
+     ],
+     "blur_mm": 2.73,
+     "levels_with_pose_offset": [
+      3.853,
+      2.61
+     ],
+     "slopes_per_mm": [
+      -0.0282,
+      -0.0274
+     ],
+     "rms_mm": 0.014,
+     "window": [
+      -93.0,
+      -73.5
+     ],
+     "samples": 77
+    },
+    "armor_start": {
+     "z": -103.13,
+     "sigma_fit": 0.06,
+     "window_spread": [
+      -103.5,
+      -103.07
+     ],
+     "blur_mm": 2.02,
+     "levels_with_pose_offset": [
+      2.85,
+      1.535
+     ],
+     "slopes_per_mm": [
+      0.0041,
+      -0.0597
+     ],
+     "rms_mm": 0.019,
+     "window": [
+      -112.0,
+      -92.0
+     ],
+     "samples": 79
+    }
+   }
+  },
+  "P2": {
+   "collection": {
+    "nut_step": {
+     "z": -78.97,
+     "sigma_fit": 0.8,
+     "window_spread": [
+      -79.11,
+      -78.73
+     ],
+     "blur_mm": 0.35,
+     "levels_with_pose_offset": [
+      4.307,
+      3.907
+     ],
+     "slopes_per_mm": [
+      0.0117,
+      0.0241
+     ],
+     "rms_mm": 0.485,
+     "window": [
+      -90.0,
+      -68.0
+     ],
+     "samples": 87
+    },
+    "armor_start": {
+     "z": -99.68,
+     "sigma_fit": 0.18,
+     "window_spread": [
+      -99.45,
+      -98.77
+     ],
+     "blur_mm": 1.89,
+     "levels_with_pose_offset": [
+      3.368,
+      2.226
+     ],
+     "slopes_per_mm": [
+      0.0387,
+      0.0376
+     ],
+     "rms_mm": 0.062,
+     "window": [
+      -110.0,
+      -90.0
+     ],
+     "samples": 79
+    }
+   },
+   "excitation": {
+    "nut_step": {
+     "z": -81.02,
+     "sigma_fit": 0.41,
+     "window_spread": [
+      -81.46,
+      -80.69
+     ],
+     "blur_mm": 2.37,
+     "levels_with_pose_offset": [
+      4.1,
+      3.019
+     ],
+     "slopes_per_mm": [
+      -0.0254,
+      -0.0148
+     ],
+     "rms_mm": 0.058,
+     "window": [
+      -93.0,
+      -73.5
+     ],
+     "samples": 77
+    },
+    "armor_start": {
+     "z": -102.67,
+     "sigma_fit": 0.17,
+     "window_spread": [
+      -102.82,
+      -102.21
+     ],
+     "blur_mm": 1.57,
+     "levels_with_pose_offset": [
+      2.953,
+      1.885
+     ],
+     "slopes_per_mm": [
+      0.0299,
+      -0.0785
+     ],
+     "rms_mm": 0.073,
+     "window": [
+      -112.0,
+      -92.0
+     ],
+     "samples": 79
+    }
+   }
+  },
+  "note": "P2 is the P1 photograph at 0.400 scale (a resolution check). The flat-level fit above put the collection step at -80.56 with a 2.88 mm blur because that plug's sleeve profile slopes; the local fit is used."
  },
  "same_photograph": {
   "P1_to_P2": {

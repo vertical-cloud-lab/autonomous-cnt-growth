@@ -14,7 +14,10 @@ intensity on the surface as a function of (z, theta) per plug. theta is the angl
   sleeve, where the cables still follow the plug axes);
 - hole: dark blobs on the sleeve after subtracting a median background;
 - steps: the blurred step model of plug_profile.py fitted to each plug's own outer-limb profile (z positions
-  only: each plug's radii carry the shared pose offset that the summed profile cancels).
+  only: each plug's radii carry the shared pose offset that the summed profile cancels). That model has flat
+  levels; the collection sleeve's profile slopes (r 4.08 to 3.77 over 15 mm), which pulled its nut step 2 mm
+  back with an inflated blur. local_steps() therefore fits each step again in a window around it, with a
+  sloped level on each side, and reports how much the window's ends move it. Those are the values used.
 The images live in /tmp/views (Ocean's photographs are not committed; see sources.yaml). If
 /tmp/fit-orp/P1_sidebyside.png exists (xvfb-run -a python recon/sidebyside.py P1), the same analyses run on
 the model's render through the same camera as a closed-loop check of the method.
@@ -158,6 +161,53 @@ def per_plug_steps(view="P1"):
     return out
 
 
+def _erf_step(z, a1, b1, a2, b2, z0, s):
+    """Level a1 + b1 (z - z0) for z > z0 and a2 + b2 (z - z0) below, blended by a Gaussian edge of width s."""
+    from scipy.special import erf
+    w = 0.5 * (1 + erf((z - z0) / (np.sqrt(2) * max(s, 0.05))))
+    return w * (a1 + b1 * (z - z0)) + (1 - w) * (a2 + b2 * (z - z0))
+
+
+# step windows (z from, z to, start) per plug: the nut's rear step and the armor start
+LOCAL_WINDOWS = {"collection": {"nut_step": (-90.0, -68.0, -79.0), "armor_start": (-110.0, -90.0, -100.5)},
+                 "excitation": {"nut_step": (-93.0, -73.5, -82.0), "armor_start": (-112.0, -92.0, -102.5)}}
+
+
+def local_steps(view="P1"):
+    from scipy.optimize import curve_fit
+    pp = json.load(open(HERE / "plug_profile.json"))
+    out = {}
+    for name, steps in LOCAL_WINDOWS.items():
+        a = np.array(pp[view][name], float)
+        out[name] = {}
+        for step, (lo, hi, z0) in steps.items():
+            lb, ub = [0, -1, 0, -1, z0 - 6, 0.05], [10, 1, 10, 1, z0 + 6, 4]
+
+            def fit(lo_, hi_, p0=None):
+                ok = np.isfinite(a[:, 1]) & (a[:, 0] > lo_) & (a[:, 0] < hi_)
+                z, r = a[ok, 0], a[ok, 1]
+                if p0 is None:
+                    p0 = [r[z > z0 + 2].mean(), 0, r[z < z0 - 2].mean(), 0, z0, 0.8]
+                p, cov = curve_fit(_erf_step, z, r, p0=p0, bounds=(lb, ub))
+                return p, np.sqrt(np.diag(cov)), float(np.sqrt(np.mean((_erf_step(z, *p) - r) ** 2))), int(ok.sum())
+            try:
+                p, sig, rms, n = fit(lo, hi)
+            except Exception as e:  # noqa: BLE001
+                out[name][step] = {"error": str(e)}; continue
+            zs = []
+            for dlo, dhi in [(-3, 0), (3, 0), (0, -2), (0, 2), (-3, -2), (3, 2)]:
+                try:
+                    zs.append(fit(lo + dlo, hi + dhi, p0=p)[0][4])
+                except Exception:  # noqa: BLE001
+                    pass
+            out[name][step] = {"z": round(float(p[4]), 2), "sigma_fit": round(float(sig[4]), 2),
+                               "window_spread": [round(float(min(zs)), 2), round(float(max(zs)), 2)] if zs else None,
+                               "blur_mm": round(float(p[5]), 2), "levels_with_pose_offset": [round(float(p[0]), 3), round(float(p[2]), 3)],
+                               "slopes_per_mm": [round(float(p[1]), 4), round(float(p[3]), 4)], "rms_mm": round(rms, 3),
+                               "window": [lo, hi], "samples": n}
+    return out
+
+
 def same_photo(a_path, b_path):
     import cv2
     a = cv2.imread(a_path, cv2.IMREAD_GRAYSCALE); b = cv2.imread(b_path, cv2.IMREAD_GRAYSCALE)
@@ -191,6 +241,10 @@ if __name__ == "__main__":
     for name, q in out.items():
         res["per_plug"][name] = {"pixels": int(q["z"].size), "knurl": knurl(q), "armor": armor_pitch(q), "sleeve_dark_blobs": sleeve_holes(q)[:3]}
     res["per_plug_steps_P1"] = per_plug_steps("P1")
+    res["per_plug_steps_local"] = {v: local_steps(v) for v in ("P1", "P2")}
+    res["per_plug_steps_local"]["note"] = ("P2 is the P1 photograph at 0.400 scale (a resolution check). The flat-level "
+                                           "fit above put the collection step at -80.56 with a 2.88 mm blur because that "
+                                           "plug's sleeve profile slopes; the local fit is used.")
     res["same_photograph"] = {"P1_to_P2": same_photo("/tmp/views/P1.png", "/tmp/views/P2.png"),
                               "P3_to_P4": same_photo("/tmp/views/P3.png", "/tmp/views/P4.png")}
     # the video's unit (V2, SN ORP-000145) carries a different connector set: hexagonal sleeves, finer armor
