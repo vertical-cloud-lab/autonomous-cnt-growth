@@ -408,7 +408,7 @@ video:
       at stage 6d (b26dbbb), the final fit', playlist: 'Autonomous CNT growth instrument: design progression (Sterling adds it)'}
   superseded:
   - {id: _93d5PPuw9A, note: 'turntable of the stage 6a model (before the wall edges and the enclosure inset: depth 13 mm shallower,
-      hinge axis 9 mm lower)'}
+      hinge axis 10 mm lower)'}
   - {id: 94gC0-G-V4o, note: turntable of the pre-fit model}
 files: {build.py: 'parametric model, datums and self-checks (python build.py --check)', render.png: 'lid open at the fitted 80.1 deg,
     tray at the test position', render_closed.png: lid closed, render_side_open.png: 'lid open, from the right', render_load_inside.png: 'stage
