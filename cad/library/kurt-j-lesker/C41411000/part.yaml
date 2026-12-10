@@ -1,47 +1,124 @@
 vendor: Kurt J. Lesker
 vendor_slug: kurt-j-lesker
 part_number: C41411000
-description: Right-angle valve, Pfeiffer PV 40 PKA, aluminum body, bellows sealed, pneumatic normally closed, KF40
+description: 'Edwards PV40PKA right-angle valve, aluminum, bellows sealed, air to open, spring closed, KF40'
 link: https://www.lesker.com/valves/anglevalves-block-al-pneu/part/c41411000
 price_usd: 1,106.00 (Lesker page, read 2026-12-10)
 bom: [design/growth/bom.csv, G39]
 units: mm
-frame: axial KF40 face at z = 0 facing -z (valve seat side); side KF40 face at x = 65, z = 65 facing +x; actuator top at z = 200.6
+frame: 'axial KF40 face at z = 0 facing -z (valve seat side); body axis = z; side KF40 face at x = 65, axis z = 65, facing +x; pneumatic
+  inlet on the -x face; microswitch plug on the cap at x = -28.3 with its cable gland toward +y; top of the plug at z = 200.6 (Table 2 B)'
+reconstruction_run: 13 (2026-12-10)
+identity: 'Lesker''s title "VALVE,RIGHT-ANGLE,PVPK,PV40PKA AL,EP,BELLOWS SEALED" is the Edwards PVPK range; the earlier model''s "Pfeiffer PV 40
+  PKA" was wrong. Lesker sells it without the optional solenoid control valve ("Solenoid Kit Included: No"), with a single microswitch'
 cad_source:
   vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
-  drawing: https://www.lesker.com/part/api/C41411000.svg
+  manual: 'https://www.idealvac.com/files/manuals/EdwardsValvesC411-11-885_InstructionManual.pdf (Edwards C411-11-885 Issue H, PVPK valves:
+    Table 2 and Figure 3 dimensions, section 2 technical data, 3.3 and 3.4 connections, Figure 2 section)'
   spec_table: https://www.lesker.com/valves/anglevalves-block-al-pneu/part/c41411000
-  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+  drawing: https://www.lesker.com/part/api/C41411000.svg (a schematic of rectangles, not used for sizes)
+  check_mesh: 'https://www.lesker.com/inline3d/c41411000.iv3d, the product page''s 3D viewer mesh, tessellated from Edwards'' own CATIA V5
+    STEP (2018); decoded in /tmp, used to measure and check only, never committed, rendered or published'
+  own_model: 'build.py reconstruction(neck_od=41.0, heights="table"|"cad", part="valve"|"poppet", poppet_at=None|0..1): Table 2 sizes exact,
+    everything else measured on the check mesh (planar levels and radii to about 0.01 mm)'
 dimensions:
-- {name: axial face to side-port axis; side-port face to body axis (A), value_mm: 65.0; 65.0, source: 'Lesker drawing C41411000.svg: 2.56 in.
-    each', confidence: high}
-- {name: overall height, value_mm: '200.6', source: 'drawing: 7.90 in.', confidence: high}
-- {name: body block width, value_mm: '76.2', source: 'drawing: 3.00 in.', confidence: high}
-- {name: neck and cap heights, value_mm: 0.15 x 200.6 each, source: 'drawing, proportions read to scale (21/171 and 26/171)', confidence: medium}
-- {name: port neck OD, value_mm: '41.0', source: drawing reads 41.3 +- 0.4; drawn 41.0 so the shared QF40-150-C clamp lip (41.2) clears it, confidence: medium}
-- {name: KF40 flange OD, value_mm: '54.86', source: 'Lesker spec table: KF40 (2.16 in.)', confidence: high}
-- {name: KF40 face counterbore for the ring lip, value_mm: 41.40 x 2.0 deep, source: 'diameter: Lesker KF technical note Figure 6C (1.63 in.);
-    depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
-- {name: KF rim and back taper, value_mm: rim 3.05; 15 deg taper, source: 'Lesker KF technical note Figure 6C (0.12 in., 15 deg); the mechanical
-    run measured 3.0 mm and 14 to 15.5 deg on Accu-Glass''s KF40 STEP', confidence: high}
+- {name: axial face to side-port axis; side-port face to body axis (A), value_mm: 65.0, uncertainty_mm: 0.0, source: 'manual Table 2 A; mesh
+    65.00 and 65.00', confidence: high}
+- {name: overall height to the top of the microswitch plug (B), value_mm: '200.6 (default); 202.29 with heights="cad"', uncertainty_mm: 1.7,
+  source: 'manual Table 2 B; the CAD''s plug top reads 202.29 (+0.84 %); default lowers the plug by 1.69', confidence: 'high (both stated,
+    they disagree)'}
+- {name: body width (C), value_mm: 76.2, uncertainty_mm: 0.0, source: 'manual Table 2 C; mesh 76.20 (body and actuator blocks)', confidence: high}
+- {name: side-port axis to pneumatic inlet axis (D), value_mm: '57.8 (default); 58.13 with heights="cad"', uncertainty_mm: 0.33, source: 'manual
+    Table 2 D; mesh 58.13', confidence: high}
+- {name: body axis to the pneumatic inlet face (E), value_mm: '41.0 (default); 41.20 with heights="cad"', uncertainty_mm: 0.2, source: 'manual
+    Table 2 E; mesh 41.20', confidence: high}
+- {name: axial face to the top of the indicator cover (F), value_mm: '183.0 (default); 186.27 with heights="cad"', uncertainty_mm: 3.3,
+  source: 'manual Table 2 F; the CAD''s cover top reads 186.27 (+1.8 %); default shortens the cover', confidence: 'high (both stated, they
+    disagree)'}
+- {name: KF40 flanges (both ports), value_mm: 'OD 55.0, rim 3.0, 15 degree back taper, bore 38.0 (side neck bore 37.75), ring-lip counterbore
+    41.3 x 2.6 deep', uncertainty_mm: 0.05, source: 'mesh radial profiles; Lesker spec table gives the OD as 54.86 (2.16 in.)', confidence: high}
+- {name: port necks, value_mm: '41.0 (default); 45.0 in the CAD, build(neck_od=45.0); R3 where each meets the block', uncertainty_mm: 0.05,
+  source: 'mesh (44.85 to 45.0); default 41.0 so the shared QF40-150-C clamp model (lip 41.2) clears it, as for CV0150SVQF', confidence: 'high
+    (CAD value); the default is a deliberate deviation'}
+- {name: body block and actuator block, value_mm: '76.2 square; body z 27.75 to 97.10 (sharp edges), 0.25 parting gap over a 72.2 square
+    spigot, actuator z 97.35 to 158.50 (R0.5 vertical edges)', uncertainty_mm: 0.02, source: mesh planar levels, confidence: high}
+- {name: top cap, value_mm: 'z 156.95 to 176.57 (skirts the actuator top by 1.55); faces drafted from 39.05 to 38.87 off the axis, corner R1.16;
+    12 grip ribs per face on a 6.4 pitch, 0.55 tall and 3.6 wide at the bottom to 0.14 and 2.1 at the top; corner notches over the cylinder
+    screws (to 24.76 off the axis, R6 about each screw, floor 163.55, 8.0 hole)', uncertainty_mm: 0.05, source: 'mesh: face relief map ray cast
+    at 0.1 mm and sections', confidence: high}
+- {name: position indicator, value_mm: 'transparent cover 11.0 dia with a 12.9 flange at 173.15 to 174.15, R1 top; raised ring 15.13 / 11.15
+    x 0.61 on the cap', uncertainty_mm: 0.05, source: mesh, confidence: high}
+- {name: microswitch plug, value_mm: '15.5 square at x -28.3, cap top 176.57 to 199.77, rising from y 4.9 to 202.29 at the gland side; gland
+    along +y to 24.25 on an axis at z 194.79, radius 7.5 / 5.0 / 6.43, cable bore 7.5; fixing screw bore 3.5 with a 6.0 x 2.0 counterbore',
+  uncertainty_mm: 0.05, source: 'mesh (the CAD names the plug an MPM 15AQ connector); manual 3.4: not polarized, fits in any of four 90 degree
+    positions', confidence: high}
+- {name: pneumatic inlet fitting, value_mm: 'hex 15.86 across flats x 2.6 (flats top and bottom), 0.5 off the body face, shank 12.55 then
+    12.25 dia with a chamfered tip 14.55 long; Rp 1/8 bore modeled at the 9.147 pitch diameter; 13.2 x 1.45 counterbore in the body face',
+  uncertainty_mm: 0.05, source: 'mesh; thread Rp 1/8 (1/8 in. BSP) from manual 2.2 and 3.3', confidence: high}
+- {name: actuator screws, value_mm: '4 at (+-30.75, +-30.75): 6.0 holes through the actuator, 4.12 tapped holes 17 deep in the body (M5 by the
+    tap size); no screws in the CAD', uncertainty_mm: 0.05, source: mesh, confidence: high}
+- {name: flow path, value_mm: 'chamber 69.7 dia from the seat plane z 38.15 to 86.12, 60 degree cone to 57.1 at 96.78, 55.6 bore of the bellows
+    boss up to the actuator floor at 103.5', uncertainty_mm: 0.1, source: 'mesh (the CAD has no poppet, bellows or piston)', confidence: high}
+- {name: poppet (pad, bellows, shaft) and stroke, value_mm: 'pad 50 dia x 8, 12-convolution bellows 47 / 36, flange under the actuator floor,
+    shaft 10 dia; pad lift 10.0 when open', uncertainty_mm: 5.0, source: 'agent-proposed to fit the measured chamber (lift about a quarter of
+    the 38 bore); not in the CAD or the manual', confidence: low}
 datums:
-  port_axial: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF40 face, bottom; the poppet seals here (valve seat side)'}
+  port_axial: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF40 face, bottom; the pad seals on the seat above it'}
   port_side: {origin: [65.0, 0, 65.0], normal: [1, 0, 0], xref: [0, 1, 0], note: 'KF40 face, side'}
-  actuator_up: {origin: [0, 0, 200.6], normal: [0, 0, 1], xref: [1, 0, 0], note: top of the actuator}
+  actuator_up: {origin: [0, 0, 200.6], normal: [0, 0, 1], xref: [1, 0, 0], note: overall height B (top of the plug), Table 2}
+  pilot_port: {origin: [-41.0, 0, 122.8], normal: [-1, 0, 0], xref: [0, 1, 0], note: 'Rp 1/8 (BSP) air inlet, outer face of its hex; 2.8 to
+      4.2 bar(g) opens'}
+  indicator: {origin: [0, 0, 183.0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'top of the visual indicator''s transparent cover (Table 2 F)'}
+  connector: {origin: [-28.3, 24.25, 193.1], normal: [0, 1, 0], xref: [1, 0, 0], note: 'cable gland end of the microswitch plug'}
+  seat: {origin: [0, 0, 38.15], normal: [0, 0, 1], xref: [1, 0, 0], note: 'seat plane; the pad''s O-ring seals here when closed'}
 joints:
-- side port to the exhaust 6-way's +x reducer; axial port down to the drop reducer; 1/8 in. NPT pilot from SE024D3XX
+- side port to the exhaust 6-way's +x reducer; axial port down to the drop reducer (design/growth/cad/groups/exhaust.py)
+- 'air: Rp 1/8 (BSP parallel) female inlet, not NPT; Lesker sells it without a solenoid, so SE024D3XX (or another 3-port valve) supplies the
+    pilot through an Rp 1/8 adapter; 2.8 to 4.2 bar(g) recommended, 2.1 minimum, 7.0 maximum'
+- 'microswitch: 24 V, 1.5 A a.c. or d.c., over 1e6 operations, operated when the valve is fully open; terminals 1, 2 and 3 in the plug (do
+    not use the earth terminal), manual 3.4 and Figure 6'
+mass_kg: '1.45 (manual Technical data, NW40 right-angled); the model is solid inside the actuator, so its volume (627 cm3) overstates it'
 fidelity:
-  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
-    box, sections, cylinder faces, hole axes)
+  compared_to: 'the check mesh (Edwards'' CAD as tessellated for Lesker''s viewer), ray cast at 0.25 mm per pixel in 14 orthographic views (6
+    axis, 8 corner) with /tmp tools: silhouette IoU, outline distance both ways, and the distance from every externally visible point of
+    each surface to the other surface; plus Table 2'
   checks:
-  - {name: body block width, stated_mm: 76.2, model_mm: 76.2, diff_pct: 0.0, mating: false}
-  - {name: overall height, stated_mm: 200.6, model_mm: 200.6, diff_pct: 0.0, mating: false}
-  - {name: axial face to side-port axis, stated_mm: 65.0, model_mm: 65.0, diff_pct: 0.0, mating: true}
-  - {name: side-port face to body axis, stated_mm: 65.0, model_mm: 65.0, diff_pct: 0.0, mating: true}
-  result: 4 stated dimensions, largest difference 0.00 % (target under 2 %)
-  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
-  not_faithful: actuator cap and pilot port are drawn as plain shapes; Lesker's STEP is behind a login
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+  - {name: A, stated_mm: 65.0, model_mm: 65.0, diff_pct: 0.0, mating: true}
+  - {name: B (default; the CAD 202.29), stated_mm: 200.6, model_mm: 200.6, diff_pct: 0.0, mating: false}
+  - {name: C, stated_mm: 76.2, model_mm: 76.2, diff_pct: 0.0, mating: false}
+  - {name: D (default; the CAD 58.13), stated_mm: 57.8, model_mm: 57.8, diff_pct: 0.0, mating: true}
+  - {name: E (default; the CAD 41.20), stated_mm: 41.0, model_mm: 41.0, diff_pct: 0.0, mating: true}
+  - {name: F (default; the CAD 186.27), stated_mm: 183.0, model_mm: 183.0, diff_pct: 0.0, mating: false}
+  - {name: 'KF40 flange OD (spec table 2.16 in.; CAD 55.00)', stated_mm: 54.86, model_mm: 55.0, diff_pct: 0.26, mating: true}
+  views:
+  - {name: 'mesh views, build(heights="cad", neck_od=45.0) (CAD-true)', source: check mesh, iou_mean: 0.999, iou_min: 0.9984, outline_mean_mm: '0.011
+      to 0.055', outline_p95_mm: 0.25, surface_p95_mm: 0.126, surface_within_0p5: 0.9965}
+  - {name: 'mesh views, build(neck_od=45.0) (Table 2 heights)', source: check mesh, iou_mean: 0.9968, iou_min: 0.9932, outline_p95_mm: 1.75,
+    surface_p95_mm: 0.147, notes: the plug and indicator are 1.69 and 3.27 lower, as Table 2 says}
+  - {name: 'mesh views, default build() (neck 41.0, Table 2 heights)', source: check mesh, iou_mean: 0.9927, iou_min: 0.9835, outline_p95_mm: 2.0,
+    surface_p95_mm: 1.87, notes: 'the 2.0 mm thinner necks (by choice) and the Table 2 heights'}
+  per_view_default: {+x: 0.987, -x: 0.987, +y: 0.9835, -y: 0.9835, +z: 0.9882, -z: 0.9883, corners_mean: 0.9975}
+  per_view_cad_true: {+x: 0.9995, -x: 0.9994, +y: 0.9985, -y: 0.9986, +z: 0.9989, -z: 0.999, corners_mean: 0.999}
+  previous_model: 'run 1 block model (actuator and cap as plain boxes, no plug, no air fitting): not re-scored; its cap and plug heights were
+    proportions read off the schematic'
+  result: 'Table 2 exact by default; against Edwards'' CAD the CAD-true variant scores IoU 0.999 (mean of 14 views, worst 0.9984), outline
+    p95 within one 0.25 mm pixel, 99.65 % of the visible surface within 0.5 mm'
+  visual_check: per-view difference images and face relief maps (in /tmp, not committed)
+  not_faithful: 'poppet, bellows, piston, spring and the indicator pin are not in the CAD and are agent-proposed or absent; the actuator is
+    solid; the plug''s terminal block, the cap''s molded lettering and the small drafts on the notch walls (about 1.8 degrees) are not modeled;
+    the internals of the cap (microswitch) are not modeled'
+sources:
+- {url: 'https://www.idealvac.com/files/manuals/EdwardsValvesC411-11-885_InstructionManual.pdf', gives: 'Table 2 (A 65, B 200.6, C 76.2, D
+    57.8, E 41, F 183 for the PV40PK right-angled valve), mass 1.45 kg, air 2.8 to 4.2 bar(g), Rp 1/8 inlet, microswitch 24 V 1.5 A,
+    connector not polarized, Figure 2 section (pad, O-ring, bellows)', confidence: high}
+- {url: 'https://www.lesker.com/valves/anglevalves-block-al-pneu/part/c41411000', gives: 'title, KF40 (54.86 OD), no solenoid kit, single
+    microswitch, price', confidence: high}
+- {url: 'https://www.lesker.com/inline3d/c41411000.iv3d', gives: 'Edwards'' CAD as a mesh (six parts: body, actuator, cap, indicator, plug,
+    air fitting): every size not in Table 2; check only', confidence: high}
+still_guessed:
+- the poppet, bellows and stroke (10 mm), used only by poppet_at and part="poppet"
+- which Table 2 or CAD height the delivered valve has (the default follows Table 2)
+render: render.png, made by cad/library/render_library.py (run 13)
 vendor_cad:
   terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
     lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/C41411000/ and list it under vendor_cad.files (file, sha256,
