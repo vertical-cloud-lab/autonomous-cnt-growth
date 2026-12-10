@@ -488,21 +488,22 @@ def bbox(parts: dict):
 _CORRIDOR = {}
 
 
-def loading_corridor(p: P = P(), z_span: float = 250.0, n: int = 10) -> dict:
+def loading_corridor(p: P = P(), z_span: float = 250.0, n: int = 10, config: str = "supreme") -> dict:
     """Vertical corridor over the sample holder at the lift seen at S5 0:09: the clear radius about the sample
     axis, from the holder's rim up z_span, against everything that moves, for carrier turns from 0 to the full
     swap. At either end a furnace hangs over the holder; part way the axis opens. A robot loading the sample
-    would come down this corridor (REQ-510). Scans n steps, then refines around the best."""
-    key = tuple(sorted(asdict(p).items())) + (z_span, n)
+    would come down this corridor (REQ-510). Scans n steps, then refines around the best. config: 'supreme' (the
+    render's layout) or 'video' (two SiC-type housings, the unit in NETZSCH's videos)."""
+    key = tuple(sorted(asdict(p).items())) + (z_span, n, config)
     if key in _CORRIDOR:
         return _CORRIDOR[key]
-    sw = swivel_geometry(p)
+    sw = swivel_geometry(p, config)
     sx, sy = sample_axis(p)
     z_rim = p.f_z_bot + p.hoist_travel - p.sh_below_raised
     axis = cq.Edge.makeLine(cq.Vector(sx, sy, z_rim), cq.Vector(sx, sy, z_rim + z_span))
 
     def clear(turn):
-        parts = build_parts(p, "raised", swivel=-turn)
+        parts = build_parts(p, "raised", swivel=-turn, config=config)
         return min(axis.distance(v.shape) for k, v in parts.items() if k.startswith(CARRIER))
 
     step = sw["swap_deg"] / n
@@ -547,6 +548,9 @@ def datums(p: P = P()) -> dict:
         "loading_corridor": dict(loading_corridor(p), note=(
             "with the carrier lifted %.1f mm and turned part way, a vertical corridor over the holder clears both "
             "furnaces; robot loading needs the hoist to stop there (not confirmed by NETZSCH)" % p.hoist_travel)),
+        "loading_corridor_video": dict(loading_corridor(p, config="video"), note=(
+            "the same for the unit in NETZSCH's videos (config 'video': two SiC-type housings, swap %.1f deg)"
+            % swivel_geometry(p, "video")["swap_deg"])),
         "parked_furnace_axis": {"point": [round(p.xs + p.f2_dx, 1), round(p.ys + p.f2_dy, 1)]},
         "swivel_axis": {"point": [round(sw["axis"][0], 1), round(sw["axis"][1], 1)], "dir": [0, 0, 1],
                         "radius": round(sw["radius"], 1), "swap_deg": round(sw["swap_deg"], 1),
@@ -704,12 +708,14 @@ def run_checks(p: P = P(), verbose: bool = True):
         moving = cq.Compound.makeCompound([mid[n].shape for n in mid if n.startswith(("f1_", "f2_"))])
         lifted = cq.Compound.makeCompound([fixed] + [mid[n].shape for n in ("tower", "tower_cap", "lift_column")])
         v_hits.append(moving.intersect(lifted).Volume())
+    lcv = loading_corridor(p, config="video")
     check("video unit (two SiC-type housings): the swap puts the second housing where the first sits closed, and "
           "the furnaces clear each other, the tower, the body and the holder closed, raised and swapped, and the "
-          "swing at full lift",
-          land < 0.5 and max(v_hits) < 1.0,
+          "swing at full lift; a Ø50 loading corridor opens part way",
+          land < 0.5 and max(v_hits) < 1.0 and lcv["clear_radius"] >= 25.0,
           f"landing {land:.2f} mm off; worst overlap {max(v_hits):.1f} mm3; axis ({vx:.1f}, {vy:.1f}), swap "
-          f"{vw['swap_deg']:.1f} deg (render layout {sw['swap_deg']:.1f})")
+          f"{vw['swap_deg']:.1f} deg (render layout {sw['swap_deg']:.1f}); corridor radius {lcv['clear_radius']:.1f} mm "
+          f"at {lcv['best_turn_deg']:.1f} deg")
     return ok, rows
 
 

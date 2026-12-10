@@ -509,13 +509,15 @@ doc = {
         "furnaces then swivel about a column at the left rear, so the robot's approach must avoid the swing envelope (datums).",
         "Lifted 200.9 mm, the furnace over the sample still hangs over the holder: its neck is %.1f mm above the pushrod tip "
         "(%.0f mm with a 250 mm travel). Turned %.0f deg (part way), a vertical corridor of radius %.0f mm over the holder "
-        "clears both furnaces (datum loading_corridor; at least 10 mm from %.0f to %.0f deg). In S5 7:46-7:54 and S10 "
+        "clears both furnaces (datum loading_corridor; at least 10 mm from %.0f to %.0f deg; with the video unit's two "
+        "SiC-type housings, radius %.0f mm at %.0f deg, datum loading_corridor_video). In S5 7:46-7:54 and S10 "
         "27:01-27:07 the swivel is turned by hand; only the lift is motorized (S2). So a robot loading from above must turn the furnaces itself, or "
         "the hoist must lift further than seen; ask NETZSCH whether the swivel can be driven." % (
             (p.f_z_bot + p.hoist_travel - p.stub_h) - datums["sample_holder"]["pushrod_tip_z"],
             (p.f_z_bot + p.travel_plan - p.stub_h) - datums["sample_holder"]["pushrod_tip_z"],
             datums["loading_corridor"]["best_turn_deg"], datums["loading_corridor"]["clear_radius"],
-            *datums["loading_corridor"]["turns_with_10mm_clear_deg"]),
+            *datums["loading_corridor"]["turns_with_10mm_clear_deg"],
+            datums["loading_corridor_video"]["clear_radius"], datums["loading_corridor_video"]["best_turn_deg"]),
         "With the steel furnace active the SiC furnace parks over the left side, %.0f mm beyond the body: keep that side clear "
         "of the robot and of neighbors." % (-300.0 - build.bbox({k: v for k, v in build.build_parts(p, "swapped").items()
                                                                  if k.startswith("f1_")}).xmin),

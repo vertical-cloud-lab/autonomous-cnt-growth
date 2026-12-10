@@ -1208,6 +1208,25 @@ datums:
     - [70.1, 0.0]
     note: with the carrier lifted 200.9 mm and turned part way, a vertical corridor over the holder clears both furnaces;
       robot loading needs the hoist to stop there (not confirmed by NETZSCH)
+  loading_corridor_video:
+    axis: [-87.2, 253.9]
+    z: [497.5, 747.5]
+    best_turn_deg: 32.8
+    clear_radius: 36.4
+    turns_with_10mm_clear_deg: [29.2, 40.0]
+    scan:
+    - [0.0, 0.0]
+    - [7.3, 0.0]
+    - [14.6, 0.0]
+    - [21.9, 1.7]
+    - [29.2, 25.0]
+    - [36.4, 30.3]
+    - [43.7, 7.0]
+    - [51.0, 0.0]
+    - [58.3, 0.0]
+    - [65.6, 0.0]
+    - [72.9, 0.0]
+    note: 'the same for the unit in NETZSCH''s videos (config ''video'': two SiC-type housings, swap 72.9 deg)'
   parked_furnace_axis:
     point: [82.0, 389.9]
   swivel_axis:
@@ -1284,8 +1303,9 @@ checks:
   - {check: 'H2Secure: the box and its sensor, placed as in S1 p.9, clear the instrument closed and swapped; the tube ends
       at the left-side port', pass: true, detail: overlap 0.0 mm3; tube end x -330.0 (port stub end -330.0)}
   - {check: 'video unit (two SiC-type housings): the swap puts the second housing where the first sits closed, and the furnaces
-      clear each other, the tower, the body and the holder closed, raised and swapped, and the swing at full lift', pass: true,
-    detail: 'landing 0.00 mm off; worst overlap 0.0 mm3; axis (-99.4, 442.8), swap 72.9 deg (render layout 70.1)'}
+      clear each other, the tower, the body and the holder closed, raised and swapped, and the swing at full lift; a Ø50
+      loading corridor opens part way', pass: true, detail: 'landing 0.00 mm off; worst overlap 0.0 mm3; axis (-99.4, 442.8),
+      swap 72.9 deg (render layout 70.1); corridor radius 36.4 mm at 32.8 deg'}
 height_conflict: 'At the published 600 mm width, the fitted heights put the highest point (hoist cap and SiC cap knob) at
   686.6 mm, 5.6 % above S3''s 650 mm. Either 650 is measured to the furnace''s top ring (602 mm) or body + something shorter,
   or the published size is rounded (the screen cross-check reads W as about 580 to 585 mm). The model keeps W = 600 and
@@ -1334,11 +1354,12 @@ automation_notes: ['The hoist is motorized: software can lift the furnace about 
     sample; the furnaces then swivel about a column at the left rear, so the robot''s approach must avoid the swing envelope
     (datums).', 'Lifted 200.9 mm, the furnace over the sample still hangs over the holder: its neck is 8.6 mm above the
     pushrod tip (58 mm with a 250 mm travel). Turned 33 deg (part way), a vertical corridor of radius 38 mm over the holder
-    clears both furnaces (datum loading_corridor; at least 10 mm from 28 to 42 deg). In S5 7:46-7:54 and S10 27:01-27:07
-    the swivel is turned by hand; only the lift is motorized (S2). So a robot loading from above must turn the furnaces
-    itself, or the hoist must lift further than seen; ask NETZSCH whether the swivel can be driven.', 'With the steel furnace
-    active the SiC furnace parks over the left side, 55 mm beyond the body: keep that side clear of the robot and of neighbors.',
-  'The 3-point specimen is 24 x 5 mm with a 5, 10 or 20 mm free length, so REQ-507 foils would be cut to that size.', 'Hydrogen
+    clears both furnaces (datum loading_corridor; at least 10 mm from 28 to 42 deg; with the video unit''s two SiC-type
+    housings, radius 36 mm at 33 deg, datum loading_corridor_video). In S5 7:46-7:54 and S10 27:01-27:07 the swivel is turned
+    by hand; only the lift is motorized (S2). So a robot loading from above must turn the furnaces itself, or the hoist
+    must lift further than seen; ask NETZSCH whether the swivel can be driven.', 'With the steel furnace active the SiC
+    furnace parks over the left side, 55 mm beyond the body: keep that side clear of the robot and of neighbors.', 'The
+    3-point specimen is 24 x 5 mm with a 5, 10 or 20 mm free length, so REQ-507 foils would be cut to that size.', 'Hydrogen
     to 100 % covers a growth-gas check that the DMA 850 cannot do (its purge gases are air, N2, Ar and He).', 'With H2Secure,
     plan bench space beside the TMA for the H2Secure box (269 x 296 mm, 342 mm tall with its sensor) and a place for the
     H2 generator or cylinder; the box''s tube runs to the left-side port and the H2 line to the rear.']

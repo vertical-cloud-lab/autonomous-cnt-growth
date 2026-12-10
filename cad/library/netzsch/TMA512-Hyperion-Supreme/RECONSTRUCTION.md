@@ -132,9 +132,9 @@ URL and timestamp.
    - a vertical loading corridor over the holder with the furnaces turned part way (radius 37.9 mm at
      33°);
    - the H2Secure box clearing the instrument, closed and swapped, with its tube ending at the port;
-   - for the `video` layout, the second housing landing where the first one sits closed, and both
+   - for the `video` layout, the second housing landing where the first one sits closed, both
      housings clearing each other, the tower, the body and the holder in every state and through the
-     swing at full lift.
+     swing at full lift, and the loading corridor (radius 36.4 mm at 32.8°).
 
    All 20 pass.
 
@@ -329,7 +329,7 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
 | Left-side port | (−316, 350, 261.1), facing −x; KF25 (clamp ring 54.8 ± 1.3), blanked on the video unit; most likely the gas outlet, to the H2/O2 sensor with H2Secure |
 | H2 inlet | rear panel, with integrated safety valves (S1 p.9); position not shown |
 | H2Secure box | controller 269 x 296 mm, 221 mm tall on its feet, 342 mm with the sensor box; in the render 123 mm left of the body |
-| If the unit has two SiC-type housings (`video`) | highest point 688.6 closed, 889.5 at the 200.9 mm lift (2 mm higher); swapped, the parked SiC furnace reaches x −358.6 (3.6 mm further left); swap 72.9° about (−99.4, 442.8) |
+| If the unit has two SiC-type housings (`video`) | highest point 688.6 closed, 889.5 at the 200.9 mm lift (2 mm higher); swapped, the parked SiC furnace reaches x −358.6 (3.6 mm further left); swap 72.9° about (−99.4, 442.8); loading corridor radius 36.4 mm at 32.8°, at least 10 mm from 29° to 40° |
 
 The full list, with the feet plane, the front face and the screen center, is under `datums` in
 `part.yaml`.
