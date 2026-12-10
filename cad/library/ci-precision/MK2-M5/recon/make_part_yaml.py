@@ -96,7 +96,7 @@ def main(video_id: str = "ZTEqvWVmfxQ") -> None:
         dim("connector A axis Y / Z", B.CONN_YZ[0][0], "+-1.5 across the P1 ray; along it, Y -3.2 and Z +1.27 per mm of standoff "
             "(+-3.2 and +-1.3 at +-1.0 mm)", f"measure_connectors.py: the face's ellipse fitted in P1 with its shape from the camera, "
             f"on the plane {B.CONN_STANDOFF} mm off the -X face (the first eye pick sat 5 px toward the barrel: Y was 43.07) "
-            f"(Z {B.CONN_YZ[0][1]}); fit_connector_standoff.py gives the slope", "low"),
+            f"(Z {B.CONN_YZ[0][1]}); fit_connector_standoff.py gives the slope", "medium"),
         dim("connector B axis Y / Z", B.CONN_YZ[1][0], "as connector A; the A-B spacing (35.0) holds to +-1.5 at any standoff",
             f"measure_connectors.py (Z {B.CONN_YZ[1][1]}; the first eye pick gave Y 9.61)", "medium"),
         dim("connector face diameter", B.CONN_FACE_D, 0.4, "measure_connectors.py: the outer rim's image height over the camera's "
