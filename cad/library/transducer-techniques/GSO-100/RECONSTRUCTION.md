@@ -142,7 +142,7 @@ from occluders (a load stem in i01, a load button in i45) and i01's shallow dept
   rise above mid-height), and the cable exit's end, side and height.
 - The construction (housing, bottom plate, set-screw clamp, recessed load seat, window, lock-up pins)
   and that there is no external strain relief and no internal overload stop (the maker's FAQ asks for a
-  hard stop on the fixture; safe overload is 150 % of R.O., about 0.006 in. of travel).
+  hard stop on the fixture; safe overload is 150 % of R.O.).
 - A 0.012 in. offset of the notch's round end beyond the load hole, from paired fits in four views.
 - The counterbore passes through the 0.080 in. top plate into the fixed block (a seam on its wall at
   0.075 +- 0.006 in. in five views), so the head seat is deeper than 0.08 in.
@@ -179,7 +179,12 @@ from occluders (a load stem in i01, a load button in i45) and i01's shallow dept
   Torque 7.5 to 9.5 in-lb (drawing).
 - **Overload stop:** the cell has none inside (safe overload 150 % of R.O.); the maker asks for a hard
   stop on the fixture. The instrument's fixtures should stop the load at no more than 150 % of R.O.
-  (0.006 in. of travel at the datasheet's 0.004 in. per R.O., or less if the cell is stiffer).
+  (1.47 N for the GSO-100, 14.7 N for the GSO-1K), set by force or from the stiffness calibrated in
+  place, not from the datasheet's travel: 150 % of R.O. is 0.006 in. (0.15 mm) at 0.004 in. per R.O.
+  but only 0.046 mm (GSO-100) and 0.026 mm (GSO-1K) with the sized flexure, so a travel stop at 0.15 mm
+  could let about 5 times R.O. through. The in-situ probe already has this as REQ-513 (force above 1.5
+  times range stops the actuator within 50 ms) and the overload cartridge M42; the at-line station
+  (M01 stage with M02 or M03) has no matching requirement yet.
 - **Stiffness:** the datasheet's 0.004 in. at R.O. gives 9.65 N/mm (GSO-100) and 96.5 N/mm (GSO-1K) as
   a lower bound; a flexure sized for the published output gives 32 and 573 N/mm, and the ringing
   frequencies agree with that. Calibrate stiffness in place before using it for machine-compliance

@@ -1,7 +1,7 @@
 """Transducer Techniques GSO-1K (1000 g, about 10 N) load cell: the same body as the GSO-100.
 
 The maker's drawing covers "GSO-10 through 1000" with one set of dimensions; only the capacity,
-ringing frequency (2000 Hz against 610 Hz), label and the flexure's hidden section differ. Geometry,
+ringing frequency (2000 Hz against 610 Hz), label and the flexure's hidden webs (sized per capacity) differ. Geometry,
 datums, the photo-fitted dimensions and their sources come from ../GSO-100/build.py,
 ../GSO-100/part.yaml and ../GSO-100/RECONSTRUCTION.md.
 """
@@ -27,6 +27,11 @@ def parts():
 
 def own():
     return _g.own("GSO-1K")
+
+
+def flexure_sizing(moving_mass_g: float | None = None) -> dict:
+    """The hidden flexure's webs sized for this capacity (see ../GSO-100/build.py)."""
+    return _g.flexure_sizing("GSO-1K", moving_mass_g)
 
 
 def vendor():

@@ -297,7 +297,7 @@ features:   # what is modeled, from what, and how sure
   - {feature: "two lock-up pin holes in the free block's end face", source: "P1 ('Lock up pins for handling & setup'), P2, i11", confidence: high (presence, position), low (depth)}
   - {feature: "plain cable exit through the fixed block's end panel toward -y, low; no external strain relief or boot", source: "i16 and P8 (cable leaves the panel directly); any strain relief is internal (not visible)", confidence: medium}
   - {feature: "capacity label (-y) and logo label (+y)", source: "photos, L1", confidence: medium}
-  - {feature: "overload stops: none internal", source: "S1 (safe overload 150 % of R.O.; the FAQ asks for a hard stop on the fixture); the free block's 0.010 in. (guessed) gaps would close at about 2.5 times R.O. deflection, beyond the safe overload", confidence: medium}
+  - {feature: "overload stops: none internal", source: "S1 (safe overload 150 % of R.O.; the FAQ asks for a hard stop on the fixture); the free block's 0.010 in. (guessed) gaps would close at 2.5 times R.O. at the published 0.004 in. per R.O., or about 8 times R.O. with the sized flexure (GSO-100), near where its webs would yield (about 9 times R.O. for 2024-T351): no usable internal stop", confidence: medium}
 
 datums:
   mount_face: {origin: [4.445, 0, 0], normal: [0, 0, -1], note: "bottom-plate face under the bolt-down hole; the cell is bolted down from the top through the whole body"}
