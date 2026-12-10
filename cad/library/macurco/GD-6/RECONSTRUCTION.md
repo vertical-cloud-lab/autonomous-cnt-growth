@@ -57,7 +57,7 @@ The earlier model was a 101.6 x 114.3 x 54.0 box with a TEST button on the front
 | Total depth | 53.975 (2 1/8 in.) | 53.2 and 54.0 (side photos, camera fitted, depth free) | 53.975 | exact (± 0.8 rounding) |
 | Front face width x height | | 77.4 x 109.7 | 77.4 x 109.7 | ± 0.4, ± 0.7 |
 | Back width | | 80-83 (rear photo) | 82.0 | ± 1.5 |
-| Plate raise / housing depth | 5/8 in. trade size | 15.7-16.0 / 39.2-39.8 | 15.875 / 38.1 | ± 0.5 / ± 1.0 |
+| Plate raise / housing depth | 5/8 in. trade size | 15.0 and 15.3 / 38.2 and 38.75 (side photos, depth free) | 15.875 / 38.1 | ± 0.8 / ± 1.0 |
 | Window panel | | 57.0 x 57.2 | 57.0 x 57.2 | ± 0.5 |
 | Device screw spacing | 83.34 (wiring-device standard) | 82.8 ± 1.5 | 83.34 | exact |
 | Plate opening / collar at the flange | | 49.0 x 88.7 / 59.2 x 102.1 (rear photo, fitted camera) | same | ± 0.6 / ± 0.8 |

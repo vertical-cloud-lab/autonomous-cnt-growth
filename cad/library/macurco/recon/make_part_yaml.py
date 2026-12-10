@@ -156,7 +156,7 @@ FIT = [
          model=r(M.H_FRONT), uncertainty="+/-0.7 (0.6 %)"),
     dict(dimension="back width", published=None, measured="80-83 (photo-9); 82.0 +/- 1.5 by the taper", model=r(M.W_BACK), uncertainty="+/-1.5 (1.8 %)"),
     dict(dimension="plate raise", published="5/8 in. trade size (std-2)", measured="16.0, 15.7 (photo-7, photo-8)", model=r(M.Z_BACK), uncertainty="+/-0.5"),
-    dict(dimension="housing depth", published="2 1/8 - 5/8 in. = 38.1", measured="39.2, 39.8 +/- 1.5", model=r(M.D_HOUSING), uncertainty="+/-1.0"),
+    dict(dimension="housing depth", published="2 1/8 - 5/8 in. = 38.1", measured="38.2 (photo-7), 38.75 (photo-8) with the camera fitted and depth free; 39.2, 39.8 +/- 1.5 from the earlier scaled-photo reading", model=r(M.D_HOUSING), uncertainty="+/-1.0"),
     dict(dimension="side taper per side (deg)", published=None, measured="3.3 +/- 1.5", model=r(M.DRAFT, 2), uncertainty="+/-1.5 deg (back width only)"),
     dict(dimension="window panel width x height", published=None, measured="57.0 x 57.2 +/- 0.5", model=f"{M.WIN['x1'] - M.WIN['x0']:.1f} x {M.WIN['y1'] - M.WIN['y0']:.1f}", uncertainty="+/-0.5 (0.9 %)"),
     dict(dimension="window corners and cover screw (keypoints)", published=None, measured="reprojection 0.52-0.73 mm rms in 7 views", model="as drawn", uncertainty="+/-0.7"),
