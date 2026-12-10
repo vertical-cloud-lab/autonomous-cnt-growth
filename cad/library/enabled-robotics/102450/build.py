@@ -35,8 +35,8 @@ E = dict(
     light_band=(796.0, 811.0),      # status light band under the tower's top cap (renders; z estimate)
     pendant=dict(w=300.0, h=231.0, t=55.0, z0=520.0),  # UR teach pendant docked on the tower's rear face (renders; estimate)
     mir_holes=((235.0, 145.0), (235.0, -145.0), (-235.0, 145.0), (-235.0, -145.0)),  # MiR250 UG 2.1 fig. 15.1
-    mass_module_kg=81.5,            # replaced below by the mass budget (mass_budget())
-    com=(98.0, 0.0, 490.0),         # replaced below by the mass budget
+    mass_module_kg=95.0,            # set from MASS below (spec-sheet weight range over the arm options)
+    com=(-144.5, 0.0, 486.0),       # set from MASS below (estimate; see mass_budget())
 )
 E["tower_l"] = E["tower_x"][1] - E["tower_x"][0]                  # 297.5 mm
 E["arm_mount"] = (-247.0, 0.0, E["tower_top"])                   # UR base center triangulated from two renders: -247 +/- 6
@@ -103,6 +103,35 @@ def parts(detail: bool = True) -> dict:
         out["pendant"] = (pend, "#e0e0e0")
         out["screws"] = (screws(), "#8a8f94")
     return out
+
+
+# Mass budget. The spec sheet's 209-229 kg is the whole ER-FLEX (MiR250 94 kg + module + arm) over its arm options
+# (UR7e 20.6 kg ... UR15 40 kg): 209 - 94 - 20.6 = 94.4 and 229 - 94 - 40 = 95.0, so the module (with the UR control
+# box, pendant and electronics, without the arm) is 95 +/- 3 kg. Its split between tower and deck is not published:
+# the tower share is an estimate from the structure (tower: 3 mm panels, frame, a 20 mm arm-mount plate, the UR
+# DC control box 12 kg, pendant 1.6 kg, power and safety electronics; deck: plate and frame 780 x 552 x 54).
+MASS = dict(total=(95.0, 3.0), tower_share=(0.60, 0.15),
+            tower_com=((-241.0, 0.0, 590.0), (6.0, 15.0, 30.0)),   # tower assembly center, with its uncertainty
+            deck_com=((0.15, 0.0, 330.0), (5.0, 5.0, 10.0)))
+
+
+def mass_budget(n: int = 20000, seed: int = 16) -> dict:
+    """Module mass and center of mass (robot frame, mm) with 1-sigma uncertainty, by Monte Carlo over MASS."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    m = rng.normal(*MASS["total"], n)
+    f = np.clip(rng.normal(*MASS["tower_share"], n), 0.2, 0.95)
+    tc = rng.normal(MASS["tower_com"][0], MASS["tower_com"][1], (n, 3))
+    dc = rng.normal(MASS["deck_com"][0], MASS["deck_com"][1], (n, 3))
+    com = f[:, None] * tc + (1 - f[:, None]) * dc
+    return {"mass_kg": (float(m.mean()), float(m.std())),
+            "com_mm": tuple(float(v) for v in com.mean(0)), "com_sigma_mm": tuple(float(v) for v in com.std(0)),
+            "tower_kg": float((m * f).mean()), "deck_kg": float((m * (1 - f)).mean())}
+
+
+E["mass_module_kg"] = MASS["total"][0]
+E["com"] = (round(MASS["tower_share"][0] * MASS["tower_com"][0][0] + (1 - MASS["tower_share"][0]) * MASS["deck_com"][0][0], 1),
+            0.0, round(MASS["tower_share"][0] * MASS["tower_com"][0][2] + (1 - MASS["tower_share"][0]) * MASS["deck_com"][0][2], 1))
 
 
 def build(detail: bool = True):

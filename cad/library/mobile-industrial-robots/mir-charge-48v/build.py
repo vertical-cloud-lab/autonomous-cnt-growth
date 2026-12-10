@@ -13,9 +13,9 @@ a sign-in; not used). Per-feature sources and confidence are in part.yaml.
 """
 from __future__ import annotations
 
-K = dict(depth=237.0, width=622.0, height=287.0,   # IDEC: 237 x 622 x 286 (text 287); 237 reaches the base at the floor
-         body_depth=190.0,                           # wall to the body's front face: docked render (wall 595 +/- 20 from the
-                                                     # robot center, robot nearly touching); +/- 20
+K = dict(depth=237.0, width=622.0, height=287.0,   # IDEC: 237 x 622 x 286 (text 287)
+         body_depth=237.0,                           # wall to the body's front face: IDEC's 237 read as the body depth; the
+                                                     # docked render allows 190 to 240 (part.yaml), so +/- 25
          base_h=20.0,                                # body bottom above the floor (docked render, end panel)
          plate_total=487.0,                          # IDEC "237 (with charging plate: 487)"
          plate_w=198.0, plate_y=194.0,               # plate width and its center right of the unit center (MiR render)
@@ -28,8 +28,9 @@ K = dict(depth=237.0, width=622.0, height=287.0,   # IDEC: 237 x 622 x 286 (text
          bracket=dict(t=4.0, depth=40.0, tab=30.0, hole=9.0),  # end brackets with M8 tabs, top and bottom (guide Fig 3.1)
          vent=dict(x0=70.0, x1=175.0, z0=60.0, z1=250.0, slots=8),  # vent panels on both ends (docked render)
          mount="4 x M8 wall holes, one in each corner",  # operating guide v1.3 p. 13 (Fig 3.1)
-         dock_front_from_wall=195.0,                 # docked MiR250's front from the wall (docked render, +/- 20)
-         dock_center_from_wall=595.0,                # docked MiR250's center from the wall (= front + 400)
+         dock_front_from_wall=240.0,                 # docked MiR250's front from the wall: docked render 233 +/- 20 with the
+                                                     # CAD robot (195 with DFKI's mesh), "nearly touching": 240 +/- 25
+         dock_center_from_wall=640.0,                # docked MiR250's center from the wall (= front + 400)
          mass_kg=20.0)
 DATUMS = {"wall_face": ((0, 0, 0), (-1, 0, 0)),
           "dock_face": ((K["body_depth"], K["plate_y"], 0), (1, 0, 0)),
