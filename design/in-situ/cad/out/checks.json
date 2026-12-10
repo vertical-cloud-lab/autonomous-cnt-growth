@@ -55,7 +55,7 @@
    {
     "check": "posts seated in their holders",
     "pass": true,
-    "detail": "cam: TR6 104.8 mm into the PH6 (>= 20), 35.8 mm above the bore bottom (>= 0.5); bl: TR6 121.7 mm into the PH6 (>= 20), 23.8 mm above the bore bottom (>= 0.5)"
+    "detail": "cam: TR6 64.8 mm into the PH6 (>= 20), 75.7 mm above the bore bottom (>= 0.5); bl: TR6 81.7 mm into the PH6 (>= 20), 63.8 mm above the bore bottom (>= 0.5)"
    },
    {
     "check": "CF studs and bolts engage the purge spacers' taps and clear their nuts",
@@ -121,7 +121,7 @@
    {
     "check": "posts seated in their holders",
     "pass": true,
-    "detail": "cam: TR6 104.8 mm into the PH6 (>= 20), 35.8 mm above the bore bottom (>= 0.5); bl: TR6 121.7 mm into the PH6 (>= 20), 23.8 mm above the bore bottom (>= 0.5)"
+    "detail": "cam: TR6 64.8 mm into the PH6 (>= 20), 75.7 mm above the bore bottom (>= 0.5); bl: TR6 81.7 mm into the PH6 (>= 20), 63.8 mm above the bore bottom (>= 0.5)"
    }
   ],
   "z_axis": -0.6749999999999998

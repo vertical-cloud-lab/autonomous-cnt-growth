@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-10T03:06:33Z",
-  "git_commit": "e9590916cc0e96cb9620f120c41cecc3745f342c",
+  "generated_utc": "2026-12-10T07:14:10Z",
+  "git_commit": "fec02da1330f2b93f2f40b44b00d20c07b96b799",
   "git_dirty": false,
   "sources": [
     "design/in-situ/cad/model.py",
@@ -26,38 +26,38 @@
   "files": [
     {
       "path": "checks.json",
-      "bytes": 4852,
-      "sha256": "f37971788ff97de46bb5b0b2e1e61b27562e1b4386413256d71db1fc6ad3215c"
+      "bytes": 4848,
+      "sha256": "5f05af20cc8dcce1a0aa9da40e04b0c4b6b542a64435ce88629adbe8e653e067"
     },
     {
       "path": "coldwall_assembly_revB.step",
-      "bytes": 4694909,
-      "sha256": "c1e6703b7cf3663ee7a2acadb67a4f6a2db34aa20829435bb389e00daf8a495f"
+      "bytes": 4694934,
+      "sha256": "3036ad560e0123b4285b5e5af1399cfaa991c819db9a3bcfbe4214734615c036"
     },
     {
       "path": "coldwall_closeup.png",
-      "bytes": 63245,
-      "sha256": "06d17cca2d5b0aee20f2f4bb74b9607532212bed73a2905af6be314a5f3fd48b"
+      "bytes": 63450,
+      "sha256": "3ac55df1c7e532a8c56f5cb71888c46d074447885f10192297e88a015494fff5"
     },
     {
       "path": "coldwall_orbit.mp4",
-      "bytes": 3065818,
-      "sha256": "6cf1913fc6fe943f56460fc21e92a5f00975bfdf7b4b61a64284c3b63e8afb6e"
+      "bytes": 3049374,
+      "sha256": "18f02f8ec101c9bcfb99d1f8bac44e53dfcb9a8b5f3a1e03ce8ca3ebdc7044c8"
     },
     {
       "path": "coldwall_orbit_first.png",
-      "bytes": 148418,
-      "sha256": "dccdaff2f2d98f9c21d2bf06a625e33dfc75c6767f3dac346fedda7c13f7d626"
+      "bytes": 149404,
+      "sha256": "a791c5b5c7071fce466bf6b559520a2af9f1cf7aae1139cd457162b04762dadf"
     },
     {
       "path": "coldwall_overview.png",
-      "bytes": 291560,
-      "sha256": "0ca32cbc33010458028b7f1553a79708e43dfd3f735065661b03367e2ae57bb1"
+      "bytes": 294960,
+      "sha256": "e31e63ea1839f3c29be16c93c4d4ca8b293fef284fd9b73c1356bff5b5285416"
     },
     {
       "path": "coldwall_section.png",
-      "bytes": 117722,
-      "sha256": "d8e5621c8155229154445c63314470a226432e71507c20102d6fe822da1458bf"
+      "bytes": 117843,
+      "sha256": "b137dfeef6a027f2d82fb2fde7bf435a42e52a4b7d09a0ffcd127aed2735e791"
     },
     {
       "path": "growth_sim.gif",
@@ -81,90 +81,31 @@
     },
     {
       "path": "report.md",
-      "bytes": 11150,
-      "sha256": "5beaa49001d696c6781614a5f0d74fb1bb1083369c7acefb9c1aa5c50ca402db"
+      "bytes": 11146,
+      "sha256": "603d4fd1349b293eb3464717cda4aaa88224b91a9c9ac13e0fc1b85e8f8ac6c4"
     },
     {
       "path": "tube_assembly_revB.step",
-      "bytes": 2039228,
-      "sha256": "4914f60367a7119306d3474019b83f681adaa1e3ce27b1b8a0a2b41e812c11f6"
+      "bytes": 2039240,
+      "sha256": "cf667408544cd088e36897fcda0472465cb894de531728ddba6736957860f97d"
     },
     {
       "path": "tube_overview.png",
-      "bytes": 284290,
-      "sha256": "ec6ec51606ccd019de7a75640289152353f843705a5e684ddf5afe1f00d08187"
+      "bytes": 287002,
+      "sha256": "ea5d2317fbcb0b40bf15ea136082ae96d30b7dee7cf960a29062b5ad8c9d0f1d"
     },
     {
       "path": "tube_section.png",
-      "bytes": 95212,
-      "sha256": "f1dc95b6565bf53e7edcd11872a7bf6df14755b18a5f5153e2a4aec2023b1b38"
-    },
-    {
-      "path": "../build/img/step01.png",
-      "bytes": 111974,
-      "sha256": "0799601e1c2a2c87fbf37c6fb0985d23c967805168e4ae8fe599677f0687d78f"
-    },
-    {
-      "path": "../build/img/step02.png",
-      "bytes": 333718,
-      "sha256": "5af2aa2745f3a5d7b5861f2440049a0d247e6405da8fb0167f4a71350ed03cc5"
-    },
-    {
-      "path": "../build/img/step03.png",
-      "bytes": 340465,
-      "sha256": "13ea5a339259ce7694b84697f9f0a17a1cd71063f76bf303c92cf421919dfbd8"
-    },
-    {
-      "path": "../build/img/step04.png",
-      "bytes": 335343,
-      "sha256": "c91b8382ada5c4c2569962b156685e0e385d42ffe8c3716ff8e1b6158167fc58"
-    },
-    {
-      "path": "../build/img/step05.png",
-      "bytes": 427205,
-      "sha256": "6171f950c17e96150370a251fb7619d27125be29ee2947fc5e6ffadebf06ec80"
-    },
-    {
-      "path": "../build/img/step06.png",
-      "bytes": 407809,
-      "sha256": "cde9b26a2176346556abc2c540dcecceb576d33c3c3b50864923a928d68b8794"
-    },
-    {
-      "path": "../build/img/step07.png",
-      "bytes": 51253,
-      "sha256": "dca9251691e9fc179897e9e4de4e668c3d8c9ec7a92d7a9d45af95c97d18fb42"
-    },
-    {
-      "path": "../build/img/step08.png",
-      "bytes": 146750,
-      "sha256": "f3d8c6b85909fbbeb38b5d66496322ab35878c71099355d4a7db038891343cf3"
-    },
-    {
-      "path": "../build/img/step09.png",
-      "bytes": 302722,
-      "sha256": "796cad67860be0af6d557e55994183bb177936891cd302eb2bb24292705c3534"
-    },
-    {
-      "path": "../build/img/step10.png",
-      "bytes": 264790,
-      "sha256": "340091f3d40acbeafad3fe864b6636fa5d6fd6362c320dafdc492ccb254b44a7"
-    },
-    {
-      "path": "../build/img/step11.png",
-      "bytes": 168087,
-      "sha256": "a9bf6401dca5c58538b53ae25a2011b176ef6f8be9c1eb251df8490e23d37fd5"
-    },
-    {
-      "path": "../build/img/step12.png",
-      "bytes": 360014,
-      "sha256": "055f7149c370a01cc280f646f849fe15eb5f83d7c92f6aac996c27353c2f6d43"
+      "bytes": 95411,
+      "sha256": "54f6c9ac3f3009afc08e5f708a5792c4850b2aadc4a22acec39f0201cdaa4f0d"
     }
   ],
   "not_redone": {
     "growth_sim.gif, growth_sim.mp4, growth_sim_last.png": "made by animate.py from the model at 776a4ba (revA optics); not re-run after the revB optics"
   },
   "video": {
-    "coldwall_orbit.mp4": "https://www.youtube.com/watch?v=i9W1bcMf8IA (unlisted; model at e959091)",
+    "coldwall_orbit.mp4": "https://www.youtube.com/watch?v=i9W1bcMf8IA (unlisted; model at e959091, before the integration pass raised the post stacks 40 mm for the lower growth deck; the committed MP4 is the newer one)",
     "superseded": "https://www.youtube.com/watch?v=wuyqzIKba0g (unlisted; e8cc34a, before the camera and lens were corrected against their makers' CAD)"
-  }
+  },
+  "step_images": "../build/img/ has its own MANIFEST.json (made by the same command's second part)"
 }
