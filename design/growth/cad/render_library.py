@@ -40,7 +40,7 @@ VENDOR = {
     "automationdirect/CWBS12-33-30C03": "CWBS12-33-30C03.STEP", "automationdirect/FAZ-C20-2-NA-L": "FAZ-C20-2-NA-L.STEP",
     "automationdirect/FAZ-C6-2-NA-L": "FAZ-C6-2-NA-L.STEP", "automationdirect/DN-G10-10": "DN-G10.STEP",
     "automationdirect/DN-EB35MN": "DN-EB35.STEP", "automationdirect/DN-EC1210MN": "DN-EC1210.STEP",
-    "labjack/T7": "t7_20200925.STEP",
+    "labjack/T7": "t7_20200925.STEP", "mean-well/HDR-150-24": "HDR-150.stp",
 }
 
 

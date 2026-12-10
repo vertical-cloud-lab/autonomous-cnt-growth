@@ -10,13 +10,21 @@ frame: >-
   DIN-rail device frame: X along the rail (width centered on x = 0), Y up the panel (the rail's center line at y = 0), Z out of the panel; z = 0 is the rail's front (top-hat) face, where the device's back seats.
 vendor_cad:
   terms: >-
-    No vendor STEP read for this part (DigiKey and the maker block the runner, or none found); the reconstruction is from the drawing or data listed below.
+    MEAN WELL posts the 3D model as a zip on the product's datasheet path without sign-in; no redistribution, so it
+    is not committed. Fetched 2026-12-10 with a plain download into cad/vendor-cache/mean-well/HDR-150-24/.
   files: []
-  reference: []
+  reference:
+    - file: HDR-150.stp
+      url: https://www.meanwell.com/Upload/PDF/HDR-150/HDR-150-3D.zip
+      zip_sha256: 461dee6208cb050b6dde6418a3faeed50756ce47af569829848f8d576d9bf1ba
+      sha256: 8aa9344e11b0921595661ad858798a7108bedc499063a78098d20a3977a8ec9a
+      bytes: 6200471
+      to_part_frame: "translate (-195.915, 99.625, -4.6), no rotation"
   drawing:
     url: https://www.meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF
 reconstruction:
-  - {feature: "width x height x depth", value_mm: "105 x 90 x 54.5 (58.4 with the clip)", source: "Mean Well HDR-150 spec, mechanical page", confidence: high}
-  - {feature: "steps", value_mm: "90 / 63.65 / 45.15 tall", source: "Mean Well drawing", confidence: high}
-  - {feature: "step depths", value_mm: "30.0 / 41.5 / 54.5 from the rail", source: "read off the drawing at its scale", confidence: medium}
+  - {feature: "side outline (30 points)", value_mm: "measured on Mean Well's STEP, simplified to 0.25 mm, extruded across 105", source: "vendor STEP (HDR-150.stp, sha256 above)", confidence: high}
+  - {feature: "envelope", value_mm: "105.0 x 91.7 x 58.3 (z -4.9 to 53.4 from the rail face; the spec's 54.5 depth is to the housing back)", source: "vendor STEP; Mean Well spec 105 x 90 x 54.5", confidence: high}
+  - {feature: "rail seat", value_mm: "the crown channel's bottom, 4.6 mm into the housing; the channel (26.7 mm in the STEP) opened to 27.2 so the rail crown clears", source: "vendor STEP sliced; agent clearance", confidence: medium}
+  - {feature: "terminals, LED, trim pot", value_mm: "not reproduced", source: "", confidence: n/a}
 datums: "see build.py DATUMS (same numbers)"

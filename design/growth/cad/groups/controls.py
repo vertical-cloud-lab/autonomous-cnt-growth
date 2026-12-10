@@ -45,7 +45,7 @@ E5CC_Z = -115.0              # in front of row C
 SUPPLY = (-95.0, -270.0)     # Z20-10-U: center x, front-panel y on the right shelf plate
 DAQ = (94.0, -231.0)         # LabJack T7: center x, center y on the right shelf plate
 DAQ_SCREW = 10.0             # M4 x 10 button head through the T7's slot into the tapped shelf (agent-proposed)
-M4_HEAD = (7.6, 2.2)         # ISO 7380 M4 head (McMaster 92095A table: 7.6 x 2.2 mm)
+M4_HEAD = (7.6, 2.2)         # ISO 7380 M4 head (McMaster 92095A190 page, 2026-12-10: 7.6 x 2.2 mm, 2.5 mm hex)
 
 _CACHE: dict = {}
 

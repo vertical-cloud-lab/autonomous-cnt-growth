@@ -28,8 +28,8 @@ release notes).
   pump in over the shelf screw heads); CWBS12 drawn to its STEP (137.45 mm deep) rather than the PDF drawing
   (101.2 mm).
 - **BOM:** G60 to G61c, G70 to G73 and G80 to G85 rewritten with exact part numbers, links, prices and lead
-  times; X2 shop work listed (26 h). Open: 92095A190 (M4 x 10 for the T7) is from a reseller's cross-reference
-  because McMaster throttled the lab Pi; confirm it.
+  times; X2 shop work listed (26 h). 92095A190 (M4 x 10 for the T7) confirmed on McMaster's page after a throttled
+  first try ($9.44 per 100). Mean Well's HDR-150 STEP (plain download) now gives the 24 V supply's outline.
 - **Checks:** model.py 16 pass; exact pairwise interference over all 79 growth parts: none; bom_check: no
   errors; check_assembly structure, BOM quantities and CAD replay: 0 failures (replay 2 min 52 s with the new
   bounding-box prefilter in check_assembly.py, over 25 min without).

@@ -1,6 +1,6 @@
 # Growth module CAD report
 
-Built by `design/growth/cad/model.py` at commit `3882fca` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
+Built by `design/growth/cad/model.py` at commit `b81ba46` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
 
 | Part | Material | Volume (cm3) | Mass (g) | BOM line | Assembly step |
 |---|---|---|---|---|---|
@@ -77,7 +77,7 @@ Built by `design/growth/cad/model.py` at commit `3882fca` (the commit before the
 | controls_din | steel | 26.9 | not modeled | G80b | 3 |
 | contactors | envelope | 1447.8 | not modeled | G85 | 3 |
 | breakers | envelope | 404.3 | not modeled | G80c | 3 |
-| psu_24v | envelope | 422.0 | not modeled | G82 | 3 |
+| psu_24v | envelope | 443.1 | not modeled | G82 | 3 |
 | terminal_blocks | envelope | 215.4 | not modeled | G80e | 3 |
 | limit_controllers | envelope | 307.8 | not modeled | G83 | 3 |
 | heater_supply | envelope | 2031.7 | not modeled | G84 | 3 |
