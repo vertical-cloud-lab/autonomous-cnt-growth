@@ -106,14 +106,24 @@ def views():
         if f.get("open_deg"):
             d["lid_angle_fitted_deg"] = r1(f["open_deg"])
         if "landmark_rms_px" in f:
-            d["landmarks"] = {"n": len(f["landmark_err_px"]),
+            px_mm = f["f"] / f["camera_distance_mm"]
+            d["landmarks"] = {"n": len(f["landmark_err_px"]), "names": sorted(f["landmark_err_px"]),
                               "rms_px_silhouette_camera": r1(f["landmark_rms_px"]),
+                              "rms_mm_silhouette_camera": r1(f["landmark_rms_px"] / px_mm),
                               "rms_px_landmark_refit": r1(f["landmark_refit_rms_px"]),
-                              "rms_px_before_update": r1(b["landmark_rms_px"]),
-                              "iou_with_landmark_camera": round(f["iou_landmark_camera"], 4)}
+                              "rms_mm_landmark_refit": r1(f["landmark_refit_rms_px"] / px_mm)}
+            if "landmark_rms_px" in b:
+                d["landmarks"]["rms_px_before_update"] = r1(b["landmark_rms_px"])
+            if "iou_landmark_camera" in f:
+                d["landmarks"]["iou_with_landmark_camera"] = round(f["iou_landmark_camera"], 4)
+            if "landmark_method" in f:
+                d["landmarks"]["method"] = f["landmark_method"]
         out[k] = d
     out["front"]["landmarks"]["without_outlier_R_bo_o"] = {"rms_px_silhouette_camera": 17.9, "rms_px_landmark_refit": 14.4, "rms_mm_refit": 3.0,
         "note": "R_bo_o (right bottom-front corner) sits behind the conduit and terminal-box shadow; the earlier free fit dropped it too"}
+    out["close"]["landmarks"]["note"] = ("chamber bottom corners and base corners (bevel, split and cap-top edges did not fit: latch, labels, soft "
+                                         "shading); the base corners are 11 to 13 mm off: this production version's panel face looks vertical, not inclined")
+    out["open"]["landmarks"]["note"] = "the lower half's front face only (split and bottom corners, nearly coplanar, so the refit is low by construction)"
     out["wsu"]["landmarks"]["note"] = ("the four outer end-cap corners give 6.9 px after a landmark-only refit, but that camera's silhouette IoU is "
                                        "0.78, and the silhouette camera leaves them 59 px off: the WSU unit (2 in., 2021) has other proportions "
                                        "(its base is about as deep as the chamber, not 390), so it is a cross-version check only")

@@ -112,13 +112,15 @@ Method:
 4. The fit starts from a landmark PnP (front photo, WSU frame) or from a look-at grid (the two dimension photos).
 
 Scripts: [`fit/posefit_silhouette.py`](fit/posefit_silhouette.py),
-[`fit/outline_distance.py`](fit/outline_distance.py).
+[`fit/outline_distance.py`](fit/outline_distance.py) and
+[`fit/landmarks_dimension_photos.py`](fit/landmarks_dimension_photos.py). The last projects CAD edges, refines them to
+the photo's gradient maxima within +/-20 px and intersects them into corners.
 
 | View | f (px) | IoU | Outline error, median / p90 | Landmarks |
 |---|---|---|---|---|
 | MTI front photo, 5712 x 3808 | 4940 (1.02 m) | **0.972** | 4.0 / 28.8 px (0.8 / 5.9 mm) | 24 corners: 22.1 px rms under the silhouette camera, 17.5 px after a landmark refit; without the shadowed R_bo_o corner, 17.9 and 14.4 px (3.0 mm) |
-| MTI dimension photo, closed, 2400 x 1600 | 5136 (2.20 m) | **0.945** | 9.0 / 37.0 px (3.9 / 15.9 mm) | none measured |
-| MTI dimension photo, open, 2400 x 1600 | 4708 (2.56 m) | **0.927** (lid fitted at 104.1 deg) | 8.8 / 30.2 px (4.8 / 16.4 mm) | none measured |
+| MTI dimension photo, closed, 2400 x 1600 | 5136 (2.20 m) | **0.945** | 9.0 / 37.0 px (3.9 / 15.9 mm) | 8 corners (chamber bottom, base): 21.3 px (9.1 mm) under the silhouette camera, 10.0 px (4.3 mm) after a pose-only refit; the base corners are 11 to 13 mm off (this version's panel face looks vertical) |
+| MTI dimension photo, open, 2400 x 1600 | 4708 (2.56 m) | **0.927** (lid fitted at 104.1 deg) | 8.8 / 30.2 px (4.8 / 16.4 mm) | 8 corners on the lower half's front face: 25.5 px (13.9 mm) under the silhouette camera, 3.8 px (2.1 mm) after a pose-only refit (coplanar, so low by construction) |
 | WSU walk-around at 3:50, 1920 x 1080 | 1917.1, k1 0.0432 (SfM) | **0.922** | 6.6 / 29.0 px (5.7 / 25 mm) | 4 outer cap corners: 6.9 px after a landmark refit (that camera's IoU 0.78), 59 px under the silhouette camera |
 
 **What changed.** The front photo's 10 chamber corners and 4 base corners were back-projected through the

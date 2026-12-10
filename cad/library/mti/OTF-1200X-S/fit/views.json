@@ -294,7 +294,65 @@
      "median_mm": 3.9,
      "p90_mm": 15.9,
      "iou": 0.9447
-    }
+    },
+    "landmark_err_px": {
+     "B_fb_L": 25.6,
+     "B_fb_R": 29.8,
+     "B_ft_L": 28.3,
+     "B_ft_R": 13.5,
+     "L_bo_i": 7.2,
+     "L_bo_o": 12.8,
+     "R_bo_i": 20.0,
+     "R_bo_o": 21.8
+    },
+    "landmark_rms_px": 21.270902995553755,
+    "landmark_refit_err_px": {
+     "B_fb_L": 7.0,
+     "B_fb_R": 12.3,
+     "B_ft_L": 12.2,
+     "B_ft_R": 14.3,
+     "L_bo_i": 12.3,
+     "L_bo_o": 9.0,
+     "R_bo_i": 1.7,
+     "R_bo_o": 2.3
+    },
+    "landmark_refit_rms_px": 9.97229639321658,
+    "landmark_refit_f": 5136.234034479896,
+    "landmarks_measured_px": {
+     "B_fb_L": [
+      951.2,
+      1344.3
+     ],
+     "B_fb_R": [
+      1761.6,
+      1194.5
+     ],
+     "B_ft_L": [
+      936.3,
+      1067.5
+     ],
+     "B_ft_R": [
+      1756.8,
+      945.6
+     ],
+     "L_bo_i": [
+      1050.7,
+      931.5
+     ],
+     "L_bo_o": [
+      956.0,
+      943.7
+     ],
+     "R_bo_i": [
+      1650.4,
+      854.3
+     ],
+     "R_bo_o": [
+      1730.9,
+      844.0
+     ]
+    },
+    "landmark_method": "CAD edges projected through the silhouette camera, refined to gradient maxima within +/-20 px (edge rms < 2.5 px, landmarks_dimension_photos.py), intersected into corners; refit is pose only, f fixed"
    }
   },
   "open": {
@@ -360,7 +418,65 @@
      "median_mm": 4.8,
      "p90_mm": 16.4,
      "iou": 0.927
-    }
+    },
+    "landmark_err_px": {
+     "L_bo_i": 24.0,
+     "L_bo_o": 23.2,
+     "L_sp_i": 36.8,
+     "L_sp_o": 38.9,
+     "R_bo_i": 21.4,
+     "R_bo_o": 13.9,
+     "R_sp_i": 19.2,
+     "R_sp_o": 14.4
+    },
+    "landmark_rms_px": 25.532031434176062,
+    "landmark_refit_err_px": {
+     "L_bo_i": 1.1,
+     "L_bo_o": 3.8,
+     "L_sp_i": 1.6,
+     "L_sp_o": 2.4,
+     "R_bo_i": 8.1,
+     "R_bo_o": 3.8,
+     "R_sp_i": 1.4,
+     "R_sp_o": 3.0
+    },
+    "landmark_refit_rms_px": 3.8010818785706553,
+    "landmark_refit_f": 4708.482071656752,
+    "landmarks_measured_px": {
+     "L_bo_i": [
+      798.4,
+      972.4
+     ],
+     "L_bo_o": [
+      740.9,
+      959.8
+     ],
+     "L_sp_i": [
+      785.5,
+      783.2
+     ],
+     "L_sp_o": [
+      722.8,
+      771.2
+     ],
+     "R_bo_i": [
+      1251.6,
+      1072.1
+     ],
+     "R_bo_o": [
+      1330.3,
+      1089.4
+     ],
+     "R_sp_i": [
+      1258.1,
+      873.5
+     ],
+     "R_sp_o": [
+      1328.6,
+      887.0
+     ]
+    },
+    "landmark_method": "CAD edges projected through the silhouette camera, refined to gradient maxima within +/-20 px (edge rms < 2.5 px, landmarks_dimension_photos.py), intersected into corners; refit is pose only, f fixed"
    }
   },
   "wsu": {
