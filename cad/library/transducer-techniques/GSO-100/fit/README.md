@@ -26,6 +26,7 @@ SciPy (and PyTorch with SAM 2.1 for `iou.py`, LightGlue for `lgcheck.py`):
 | summary of both depth checks | `depth_summary.py` | `data/depth_checks.json` |
 | SAM 2.1 masks for VGGT, then VGGT-1B per unit vs the fitted cameras | `sammask.py`, `vggt_check.py` | `data/vggt.json` |
 | zoom and intensity profiles through the counterbore with predicted edges (kept in /tmp) | `cbzoom.py`, `cbprofile.py` | not committed (they contain the photos) |
+| summary figure of the fits and the depth checks (our numbers only) | `fit_figure.py` | `../out/fit_summary.png` |
 
 Units: inches in the dimension files, millimeters and pixels in the camera files. The model frame is the
 one in `../part.yaml`. These are working scripts from one run, kept for provenance; paths point at
