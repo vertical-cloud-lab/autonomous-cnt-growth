@@ -100,15 +100,15 @@ Values are in mm. "Drawn" means Ocean's drawing; the model keeps every printed d
 | body height | 14.738 | not testable | 14.738 | exact | Top and bottom edges are rarely on the silhouette. |
 | shaft diameter | 9.525 | P1 9.463, P2 9.511 (V2 9.29) | 9.525 | exact | method check |
 | LWD-47 barrel diameter | 25.400 | P3 25.627 | 25.400 | exact | method check |
-| FC plug knurled grip diameter | none | P1 8.50, V2 8.59 (P2 8.27) | 8.49 | 0.16 (1.9 %) | |
+| FC plug knurled grip diameter | none | P1 8.50, V2 8.59 (P2 8.27) | 8.49 | 0.16 (1.9 %) | Includes P1's focal length: ±5 % in f moves the grip ∓0.21. |
 | FC nut length, receptacle neck to the step | none | own profiles in P1: collection step at z = −80.56, excitation −82.14 | 18.0 | 0.5 | Modeled seated, as the collection plug. In P1 the excitation connector sits 1.6 mm further back and its nut 3.5 mm: it is backed off on its 3.7 mm thread. |
 | nut's plain front band, length | none | P1 collection: knurl ends at z = −67.0 | 4.4 | 0.5 | The band's diameter (9.3) is still estimated. |
 | knurl length | none | P1: collection z = −76.5 to −67.0, excitation −80 to −71 | 9.5 | 0.7 | Between the two chamfer highlights. A 4.0 mm plain ring sits behind it. |
 | knurl flute count | none | P1: 30 on both nuts (29 to 32 per 0.5 mm slice) | 30 | 2 | The earlier estimate was 40. |
-| plug sleeve diameter | none | P1 6.75 (P2 6.85) | 6.76 | 0.07 (1.0 %) | The video unit's sleeve is hexagonal; its projected width in V2 is 6.68. |
+| plug sleeve diameter | none | P1 6.75 (P2 6.85) | 6.76 | 0.12 (1.8 %) | The video unit's sleeve is hexagonal; its projected width in V2 is 6.68. |
 | sleeve length with taper | none | own profiles in P1: −80.56 to −100.55 (collection), −82.14 to −102.35 | 20.0 | 1.5 | The taper is shorter than the 2.6 mm edge blur. |
 | sleeve hole | none | P1: z = −93.44 at 73° (collection), −93.35 at 171° (excitation); dark spots 1.2 and 2.0 long | Ø1.5, 12.8 behind the step | 0.5, 0.7 | The angles are as photographed: the sleeves turn with the cables. |
-| armored cable diameter | none | P1 4.00 (P2 4.17) | 4.00 | 0.12 (3 %) | Over the 2 % target: the cables leave the axis within a few mm. |
+| armored cable diameter | none | P1 4.00 (P2 4.17) | 4.00 | 0.13 (3 %) | Over the 2 % target: the cables leave the axis within a few mm. |
 | armor pitch | none | P1: 2.30 (collection), 2.51 (excitation) | 2.4 | 0.2 | Two crests per pitch, as in interlocked armor; at some angles the half period (1.2) dominates. The earlier estimate of 1.3 was the crest spacing. The video unit's armor reads 2.0 (below). |
 | kit label (video unit) | none | V2: X −13.9 to 4.9, Z −57.2 to −14.0 | 43.2 x 18.8 | 0.3 | It ends where the chamfer starts and covers the engraving and both screws. |
 | engraving | none | P1 map (part.yaml `fitted`) | `MARK_POS` | 0.3 | Fonts and the logo are stand-ins at the measured size and place. |
@@ -123,7 +123,8 @@ unit ships with is not known. The envelope is the same either way, within the sl
 Against the guide's targets: the envelope and mating features (body, boss, M7 seat, shaft, receptacles,
 barrel, collar) are Ocean's drawn values. The photos are consistent with them, the drawn diameters to
 1 % (shaft, barrel), the body's width only to ±0.4 mm (the closed-loop test). Of the visible features
-that are not drawn, the plug grip and sleeve meet the 2 % target. The knurl, the band length, the armor
+that are not drawn, the plug grip and sleeve meet the 2 % target, counting P1's ±3 % focal-length
+uncertainty ([`recon/plug_f_sensitivity.py`](recon/plug_f_sensitivity.py)). The knurl, the band length, the armor
 pitch and the holes are now measured, to between 5 and 10 %. The armor diameter (3 %) and the estimates
 below don't meet the target.
 
@@ -230,6 +231,7 @@ from `build.DATUMS`:
 | `recon/plug_detail.py`, `.json` | Knurl, band, armor pitch, sleeve holes, per-plug steps; the same-photograph tests |
 | `recon/side_residuals.json` | Width and length test |
 | `recon/closed_loop_width.py`, `.json` | The width test's sensitivity, from bodies of known width |
+| `recon/plug_f_sensitivity.py`, `.json` | Plug diameters with P1's camera at f x 0.95, 1.00, 1.05 |
 | `recon/vggt_intrinsics.json` | Video focal lengths from VGGT |
 | `recon/fit_dims.json` | The abandoned attempts |
 | `recon/youtube.json` | The clip |

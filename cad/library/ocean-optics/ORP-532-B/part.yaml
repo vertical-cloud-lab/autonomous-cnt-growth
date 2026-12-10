@@ -357,7 +357,8 @@ reconstruction:
   plus_minus_mm: 0.16
   source: photo fits (recon/fit_views.py, plug_profile.py, plug_detail.py, side_residuals.py)
   confidence: medium-high (fitted in calibrated photos)
-  note: knurled grip; r_exc + r_col outer limbs, P1 8.50, V2 8.59 (P2, the P1 photograph at 0.4 scale, 8.27)
+  note: knurled grip; r_exc + r_col outer limbs, P1 8.50 +- 0.05 (fit) +- 0.13 (P1's f, +-3 %); V2 8.59 (P2, the P1 photograph
+    at 0.4 scale, 8.27)
 - parameter: plug_nut_front_d
   value_mm: 9.3
   plus_minus_mm: 0.4
@@ -393,11 +394,11 @@ reconstruction:
     28 to 30'
 - parameter: plug_sleeve_d
   value_mm: 6.76
-  plus_minus_mm: 0.07
+  plus_minus_mm: 0.12
   source: photo fits (recon/fit_views.py, plug_profile.py, plug_detail.py, side_residuals.py)
   confidence: medium-high (fitted in calibrated photos)
-  note: smooth connector sleeve (strain relief), P1 6.75 (P2, the P1 photograph at 0.4 scale, 6.85); the video unit's sleeve
-    is hexagonal (V2 projected width 6.68)
+  note: smooth connector sleeve (strain relief), P1 6.75 +- 0.04 (fit) +- 0.11 (P1's f, +-3 %) (P2, the P1 photograph at 0.4
+    scale, 6.85); the video unit's sleeve is hexagonal (V2 projected width 6.68)
 - parameter: plug_sleeve_len
   value_mm: 20.0
   plus_minus_mm: 1.5
@@ -438,10 +439,11 @@ reconstruction:
   note: as above, collection plug, P1
 - parameter: cable_d
   value_mm: 4.0
-  plus_minus_mm: 0.12
+  plus_minus_mm: 0.13
   source: photo fits (recon/fit_views.py, plug_profile.py, plug_detail.py, side_residuals.py)
   confidence: medium-high (fitted in calibrated photos)
-  note: stainless steel interlocked armor over the ridges, P1 4.00 (P2, the same photograph at 0.4 scale, 4.17)
+  note: stainless steel interlocked armor over the ridges, P1 4.00 +- 0.06 (fit) +- 0.05 (P1's f) (P2, the same photograph
+    at 0.4 scale, 4.17)
 - parameter: armor_pitch
   value_mm: 2.4
   plus_minus_mm: 0.2
@@ -624,7 +626,7 @@ fitted:
     P2: 8.269 +- 0.237
     V2_6.5: 8.591 +- 0.141
   model: 8.49
-  uncertainty: +-0.16 (1.9 %)
+  uncertainty: '+-0.16 (1.9 %): fit +-0.05, P1''s focal length +-0.13 (+-3 %; recon/plug_f_sensitivity.json), P1-P2 spread'
   basis: 'recon/plug_profile.py: r_exc + r_col outer limbs along each plug axis (a common pose error cancels), blurred step
     model; P1, with V2 as the independent check (P2 is P1''s photograph at 0.4 scale: a resolution check)'
 - dimension: FC plug nut length (receptacle neck to the step)
@@ -670,7 +672,7 @@ fitted:
     P2: 6.854 +- 0.2
     V2_6.5: 6.682 +- 0.106
   model: 6.76
-  uncertainty: +-0.07 (1.0 %)
+  uncertainty: '+-0.12 (1.8 %): fit +-0.04, P1''s focal length +-0.11'
   basis: as above
 - dimension: FC plug sleeve length incl. taper (to the armor)
   published: null
@@ -701,7 +703,8 @@ fitted:
     P1: 3.998 +- 0.057
     P2: 4.17 +- 0.276
   model: 4.0
-  uncertainty: '+-0.12 (3 %, over the 2 % target: the cables leave the plug axis within a few mm)'
+  uncertainty: '+-0.13 (3 %, over the 2 % target: the cables leave the plug axis within a few mm; P1''s focal length adds
+    +-0.05)'
   basis: as above, the straight run just behind the sleeves (P2 is the same photograph at 0.4 scale)
 - dimension: armor pitch
   published: null
@@ -1049,8 +1052,9 @@ intrinsics:
 targets:
   envelope and mating features (1 %): 'met: body, boss, shaft, receptacles, LWD barrel and collar are Ocean''s drawn values;
     the photos are consistent with them (drawn diameters to 1 %, the body''s width only to +-0.4 mm: closed-loop test)'
-  visible features (2 %): met for the plug grip (1.9 %) and sleeve (1.0 %); knurl, front band, armor pitch and sleeve hole
-    now fitted (5 to 10 %); not met for the armor diameter (3 %), taper length, front band diameter, lens recess (estimates)
+  visible features (2 %): met for the plug grip (1.9 %) and sleeve (1.8 %), counting P1's focal-length uncertainty; knurl,
+    front band, armor pitch and sleeve hole now fitted (5 to 10 %); not met for the armor diameter (3 %), taper length, front
+    band diameter, lens recess (estimates)
   published dimensions exact: 'yes: 23.238, 14.738, 9.525, 50.801, 66.530, 117.331, 25.400, 28.575, 98.370, 11.113'
 still_guessed:
 - 'plug nut''s plain front band diameter (9.3): its limb is hidden by the body or the other plug in every view; dia >= 9.0
