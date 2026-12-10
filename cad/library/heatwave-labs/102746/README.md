@@ -72,8 +72,9 @@ The checks (22, all pass):
 ![Turntable: the heater, then the stage building up](out/turntable.gif)
 
 The 24 s clip in full resolution is on YouTube, unlisted while preliminary:
-[`_r_K6R3EEwI`](https://www.youtube.com/watch?v=_r_K6R3EEwI) (rendered at a76eb4c; for the playlist
-"Autonomous CNT growth instrument: design progression").
+[`_r_K6R3EEwI`](https://www.youtube.com/watch?v=_r_K6R3EEwI) (for the playlist "Autonomous CNT growth
+instrument: design progression"). It was rendered at a76eb4c, before the stage took its vented catalog
+hardware and the 21 mm clamp; the GIF above is the same sequence at 5d4b912.
 
 To use it in `design/growth/cad/model.py` (integration pass): replace the stand-in `heater` and
 `stage_flange` parts with `stage.build()` (same frame: heating surface at z = -12, flange face at

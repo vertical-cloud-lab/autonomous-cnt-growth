@@ -115,7 +115,7 @@ video:
   url: https://www.youtube.com/watch?v=_r_K6R3EEwI
   id: _r_K6R3EEwI
   privacy: unlisted (preliminary)
-  what: "24 s: the -01 with its 101689-01 thermocouple turns once, the stage builds up from the flange, the stage turns; rendered at commit a76eb4c (out/turntable.gif is the same clip)"
+  what: "24 s: the -01 with its 101689-01 thermocouple turns once, the stage builds up from the flange, the stage turns; rendered at commit a76eb4c, before the stage took its vented catalog hardware and 21 mm clamp (5d4b912); out/turntable.gif is the same sequence re-rendered at 5d4b912"
   playlist: "Autonomous CNT growth instrument: design progression (add by hand; the upload token cannot edit playlists)"
 
 # Named mating datums in the part frame (origin: center of the heating surface; +Z out of it; leads on -Y).

@@ -1,12 +1,11 @@
 {
-  "generated_utc": "2026-12-10T01:39:59Z",
-  "git_commit": "a76eb4c1574850ec1c5a0e53a3bdceae9df673b7",
+  "generated_utc": "2026-12-10T01:58:51Z",
+  "git_commit": "5d4b912b85fb42a52d7e788c2a0f0ce9722428fe",
   "git_dirty": false,
   "sources": [
     "cad/library/heatwave-labs/102746/build.py",
     "cad/library/heatwave-labs/102746/stage.py",
-    "cad/library/heatwave-labs/102746/render.py",
-    "cad/library/heatwave-labs/102746/part.yaml"
+    "cad/library/heatwave-labs/102746/render.py"
   ],
   "command": "python cad/library/heatwave-labs/102746/build.py --export cad/library/heatwave-labs/102746/out && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/heatwave-labs/102746/render.py --turntable /tmp/turntable.mp4 && gifsicle -O3 --lossy=60 --colors 128 cad/library/heatwave-labs/102746/out/turntable.gif -o cad/library/heatwave-labs/102746/out/turntable.gif",
   "python": "3.12.16",
@@ -38,18 +37,18 @@
     },
     {
       "path": "stage.png",
-      "bytes": 166855,
-      "sha256": "c50d65353ee33cd92ecc36a86b8db32748b456874f71ee2d7cb81690a474ff1a"
+      "bytes": 168804,
+      "sha256": "43a8bc9e8103bbc243ed1c3f435633ab7bf2afda5a343bb8c01392344c46664e"
     },
     {
       "path": "turntable.gif",
-      "bytes": 1690578,
-      "sha256": "14ec91018e6d9ca92caed2b7ee0641958810881726618d23a356be2d82f10dfd"
+      "bytes": 1723710,
+      "sha256": "d3c4dd6f9676d9d5e439fa817614a0f1c79f1f208da55861b7061392714df2ab"
     },
     {
       "path": "views.png",
-      "bytes": 114972,
-      "sha256": "b78a8219c682e698afbaa3f38151c963dca1dd55fcb58c8d5c59f423f8c6f6ec"
+      "bytes": 114924,
+      "sha256": "3eaf8c2a88f39e76a46d0942f76bc6fdcb495c17ac5b567239fe22dbc29356a2"
     }
   ]
 }
