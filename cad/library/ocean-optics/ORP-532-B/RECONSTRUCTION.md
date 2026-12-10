@@ -111,10 +111,10 @@ and V2 the keypoints were rough starting points, weight 0.05.
 | V2 0:06.5 | video frame, 1920 x 1080 | 1836 (VGGT); 1663 free | IoU flat over 1600 to 2740 | 0.973 (0.971 free) | 1.28 / 2.2 | 4.7 (median 0.8) | 4 rough starts | plugs (check), kit label, width and length |
 | V1 0:22.5 | video frame, 1920 x 1080 | 1898 (VGGT); free fit runs to orthographic | none | 0.896 (0.948 free) | 4.85 / 10.8 | 6.3 (median 3.9) | 4 rough starts | not used: no dimension taken |
 
-The cameras were fitted before the plug corrections (nut 16.0, was 18.0; taper 3.4; armor from z = −101.9).
-Scored on the final geometry with the same cameras ([`recon/rescore_views.py`](recon/rescore_views.py)),
-every view keeps its IoU to within 0.0001: P1, P2 and the video frames hide the plugs, and P3 and P4
-exclude them. Refitting P3 and P4 after the nut correction moved f by at most 0.6 % and IoU by less
+The cameras were fitted before the plug corrections (nut 16.0, was 18.0; taper 3.4; armor from z = −101.9;
+cables Ø5.0, was Ø4.0). Scored on the final geometry with the same cameras
+([`recon/rescore_views.py`](recon/rescore_views.py)), every view keeps its IoU to within 0.0002: P1, P2
+and the video frames hide the plugs, and P3 and P4 exclude them. Refitting P3 and P4 after the nut correction moved f by at most 0.6 % and IoU by less
 than 0.001, so the stored fits were kept.
 
 **Intrinsics.** VGGT gives 1868 px for V2 (five frames, spread 88) and 1898 px for V1 (spread 71), a
@@ -162,7 +162,7 @@ Values are in mm. "Drawn" means Ocean's drawing; the model keeps every printed d
 **Two connector sets.** The unit in Ocean's 2026 video (V2, SN ORP-000145) carries different fiber
 connectors from the unit in the product photographs. Its sleeves are hexagonal: flat facets and lengthwise
 edges show at 0:06.5 and 0:09.0, and no hole is visible. Its armor is finer, with a 2.0 mm period in V2
-(the same analysis gives 2.37 and 2.52 in P1). The model follows the product photographs. Which set a new
+(the same analysis gives 2.38 and 2.55 in P1). The model follows the product photographs. Which set a new
 unit ships with is not known. The envelope is the same either way, within the sleeve's 6.7 to 6.9 mm width.
 
 Against the guide's targets: the envelope and mating features (body, boss, M7 seat, shaft, receptacles,
