@@ -1,0 +1,46 @@
+# Every public source searched for the HeatWave 102746 reconstruction (run of 2026-12-10, reconstruction 2 of 10).
+# Nothing listed here is committed: HeatWave marks its drawings "may not be reproduced", and photos, papers and
+# frames belong to their authors. `python recon/fetch_sources.py` downloads each file into /tmp and checks its
+# sha256, so every number in part.yaml can be re-derived from the same bytes.
+# Confidence of what a source gives: high = dimensioned by HeatWave; medium = measured on a calibrated view of
+# this part (or HeatWave's drawing to scale); low = read from a sibling part or proposed.
+
+drawings:   # HeatWave Labs, plain HTTPS from the runner, 2026-12-10 (hashes unchanged from the first reconstruction)
+  - {id: D1, url: "https://www.cathode.com/pdf/102746a1.pdf", sha256: 6ae970a15903c17d328af2ddece7f5d740b48ab84c11ace447547e3f63753cd7,
+     gives: "102746 rev A1 (2004, A1 2007-01-29), scale 2:1: face and side views, Table A, note 1. Face view drawn with 14 runs of 0.020 in. wire (double lines) at 0.060 in., U-turns where a run end falls inside the field, two wire-end holes, no hole at the center", confidence: high}
+  - {id: D2, url: "https://www.cathode.com/pdf/101275K.pdf", sha256: cbb482f13f41eb11f8119a395b77a90847e9aab562667ba5a594e6ad2a40ff82,
+     gives: "101275 rev K family table: -40 = 102746-01, -41 = 102746-02; -27 = 102625-01 has the same 1.00 x .30 x 1.30 envelope (O2/UHV, ceramic); -38 adds a 0.25 in. hole thru", confidence: high}
+  - {id: D3, url: "https://www.cathode.com/pdf/3.1.2.pdf", sha256: 5ed27e2f6c61e7211f2e47b9161a180dab6129bf3c7c9cf3df24abb0cd530b29, gives: "101251 and 101491 shield assemblies (take the 102746-02); thermocouple access to within 0.05 in. of the substrate", confidence: high}
+  - {id: D4, url: "https://www.cathode.com/pdf/7.1.1.pdf", sha256: 3de2bf6f9ed819a1194dac6141ce61b126af825b39dd872c845ac6263d5a621e, gives: "101470 inline connectors, 101471 beads", confidence: high}
+  - {id: D5, url: "https://www.cathode.com/pdf/101689a.pdf", sha256: 9fdba88fffd7e83db0cc79953174dabeaa3a795ced802ad2b72670f350859623, gives: "101689 Type K thermocouple", confidence: high}
+  - {id: D6, url: "https://www.cathode.com/pdf/3.1.1.pdf", sha256: a43d9b68418ae7a0116c126cc2b9eb2b9461f3babe84096f25453bd5211f0a60, gives: "UHV button heaters 101136-8, clips, caps", confidence: high}
+  - {id: D7, url: "https://www.cathode.com/pdf/103079a5.pdf", sha256: 95a1bd39220b8cf051de0f0e811d54705165e6ea104b98c04087385c04cc6f71,
+     gives: "101491 on a 2.75 in. CF flange, sheet 3 note 6: O2/UHV assembly 18.5 V 9.1 A at 1000 C, 23.0 V 10.5 A at 1200 C, about 2.4 times the 102746's own note-1 voltage, so the 101491-02 holds a different (higher-resistance) element", confidence: high}
+  - {id: D8, url: "https://www.cathode.com/pdf/106961a1.pdf", sha256: a7addc641941956f556fcea4edc510955bbc91ca7077d72453cdc4863907187c, gives: "section of a 1.0 in. O2 heater with potted filament and embedded TC (a different, potted construction)", confidence: medium}
+
+photos:   # HeatWave's product photos (https://www.cathode.com/h_uhv.htm), plain HTTPS, 2026-12-10
+  - {id: P1, url: "https://www.cathode.com/1graphics/Image011%20(1)trimwhite.jpg", sha256: 1f7d34b918afaac0ef8ea4435f04be3e5fca184ff6b8cba67e3412490d9b3341,
+     what: "the photo HeatWave shows with the 102746 entry: 258 x 356 px crop of a 1600 x 1200 Toshiba PDR-M4 frame (EXIF 2000-07-15, f/8; fixed 40 mm-equivalent lens on a 1/2 in. CCD, macro 10-50 cm)",
+     gives: "the only photo of this part: calibrated single-view metrology of the face, rim, recess, runs, stem and leads (see recon/p1_fit.py)", confidence: medium}
+  - {id: F1, url: "https://www.cathode.com/1graphics/1275-213trimweb.jpg", sha256: 4862df79eab7ff66e8dbec5b1adb33a8fa95669da00b6c1fe576bd749df1f083, gives: "101275-28 (0.5 in. ceramic O2/UHV, same family): coil-wrapped leads with bare core ends", confidence: low}
+  - {id: F2, url: "https://www.cathode.com/1graphics/1446b.jpg", sha256: 728cdfe97b9d406a6d4124bba7c23802f51f6c4b6269197d669fdbcd5f8c690a, gives: "101511 (2 in. ceramic O2 heater, exposed element): raised rim, grooved field, stem, two leads off the back", confidence: low}
+  - {id: F3, url: "https://www.cathode.com/1graphics/2oxstem.jpg", sha256: b9e83883fa63544a5dded0b62b7b842006dfb292f2d59d96d1514a4f9079fb88, gives: "101275-22 (1.00 in. O2 button): envelope only", confidence: low}
+  - {id: F4, url: "https://www.cathode.com/1graphics/Image010trimweb.jpg", sha256: 75b243ecf648f99b2825cb5d4186958a890443c84a31a01e8081e21ab965798b, gives: "103164 (4.0 in. 1200 C O2, exposed element): straight runs in grooves joined by U-turns on the face, a center hole, a cement band across the runs", confidence: low}
+  - {id: F5, url: "https://www.cathode.com/1graphics/Picture%20010%20trim.jpg", sha256: b16c05dad79551d5ec971fa3067513dfc6a15bf09dbe7ebebbfa334829a53457, gives: "105111 (alumina body, Pt alloy element): leads are a straight core inside a close-wound coil, core bare past the coil", confidence: low}
+  - {id: F6, url: "https://www.cathode.com/1graphics/062406%20107%20crop.jpg", sha256: 99a2faceafc2366d3eb00c1fc5de425d2b857cbc5ab28c3f02cf696161ff1557, gives: "103890 (1.60 in. 1200 C O2, alumina, Pt alloy): element pinned in grooves by cement bridges", confidence: low}
+  - {id: W1, url: "https://web.archive.org/web/20060219220414im_/http://www.cathode.com:80/1graphics/101275tbexil.gif", sha256: 09cc0da2f5fdf110fe9f90fcf90e11bebc18a550b9293a97d9f7c8c19694122b,
+     gives: "2006 101275 table with material, atmosphere and maximum temperature per dash: -27 (1.00 in., ceramic, O2/UHV, 1200 C)", confidence: medium}
+
+literature:   # OpenAlex full-text search "HeatWave Labs" (195 works, 95 open access fetched and read for heater use), 2026-12-10
+  - {id: L1, doi: "10.1021/jp410142r", full_text: "https://arxiv.org/pdf/1403.3546", sha256: 31d722c2c01c1fe79a1ac54ad5241e2b2ca766f22a381599c77e1fae31b485ec,
+     gives: "graphene CVD on Cu(100) on a HeatWave 'oxygen series button heater' P/N 101275-28 (same family) with Ta foil side and back shields, about 1000 C; Fig. 1 photographs it wrapped (no geometry)", confidence: "precedent only"}
+  - {id: L2, doi: "10.1063/1.3600668", full_text: "https://www.dora.lib4ri.ch/empa/dload/empa:4890/PDF/view", sha256: 628c3cf40a80689964be91484796a5da51feb6d3150877d7dd6593161b024a50,
+     gives: "a 2.54 cm ceramic HeatWave sample heater (model not stated) at 600 C in up to 200 bar H2", confidence: "precedent only"}
+  - {id: L3, doi: "10.48550/arXiv.2111.07713", full_text: "https://arxiv.org/pdf/2111.07713", sha256: 08b7eef4519dca3f51bd751adf38cfc150c95a255bdcaa065bf361163ff50984, gives: "HeatWave 101491 (0.5 in.) with clips and ceramic spacers, used to 1073 K", confidence: "precedent only"}
+
+searched_without_result:
+  patents: "Google Patents through the lab Pi (BYU exit): assignee 'HeatWave Labs' 0 results; assignee 'Heatwave' 42, all other companies; full text \"HeatWave Labs\" 13, all third-party apparatus using HeatWave heaters or cathodes. HeatWave holds no patent on these heaters."
+  youtube: "YouTube through the lab Pi: \"HeatWave Labs\" (exact) returns no videos; 'HeatWave Labs heater' and '\"button heater\" UHV substrate' return only unrelated consumer heaters. No video of any HeatWave button heater exists to reconstruct from, so there is no multi-view set: structure from motion has nothing to run on."
+  scholar: "Google Scholar answered with a captcha even through the Pi; not retried. OpenAlex and Semantic Scholar-style full-text search used instead."
+  archive: "Wayback Machine through the Pi: 566 archived cathode.com images; the 2001 Image011/Image012 are a different (rectangular) heater; no other view of the 102746."
+  heatwave_site: "42 product photos of O2 heaters and their assemblies on h_uhv.htm read; the 101491 assembly photos show the clips over a sample plate, not the heater face"
