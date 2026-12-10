@@ -32,3 +32,33 @@ Videos (watched and decoded in `/tmp`; cited by URL and timestamp):
 | [FY7RXo9pbNg](https://www.youtube.com/watch?v=FY7RXo9pbNg) (MTI, 1280 x 720, 64 s) | CAD animation of thermal-block placement in MTI tube furnaces (0:32 to 0:51) | block positions |
 | [0cgj1_bho5E](https://www.youtube.com/watch?v=0cgj1_bho5E) (SurfACE Lab, 1920 x 950, 590 s) | a larger OTF-1200X (not the S): same controller family and keys (7:22 to 8:36) | controller keys only |
 | [i4-1SptBIHM](https://www.youtube.com/watch?v=i4-1SptBIHM) (MTI, 1920 x 1080, 26 s) | OTF-1200X-S-VTQ (vertical); not used beyond the base | none |
+
+## Frames and intrinsics (stage S2, 14:35 to 15:40 UTC)
+
+Frames from [XrDaBlwhtCU](https://www.youtube.com/watch?v=XrDaBlwhtCU) decoded at 2 fps (912 frames) into
+`/tmp`; the furnace's own edges and the lab behind it give the structure.
+
+| Camera | Method | Focal length (px, 1920 x 1080) | Distortion | Notes |
+|---|---|---|---|---|
+| WSU phone, main lens (0:00 to 4:05, 7:08 to 7:36) | pycolmap 4.2 incremental SfM, SIMPLE_RADIAL, one shared camera, principal point fixed at the center | **1917.1** | k1 = +0.0432 | 154 of 154 frames registered, 27,641 points, mean track 10.5, mean reprojection error 1.21 px |
+| same | VGGT-1B feed-forward (20 frames, bf16 on CPU, 271 s, 14.8 GB peak) | 1855 to 1925 (502 to 520 at 518 px) | none | agrees with SfM within 1.4 %; bf16 quantizes the values |
+| WSU phone, 2x telephoto (4:10 to 7:05, panel close-ups) | pycolmap SfM, 176 of 176 frames, 0.96 px | 4425 (weakly constrained) | k1 = +0.095 | the panel is nearly planar, so the focal length is poorly determined; VGGT gives about 3700. Panel measurements use a plane homography instead, which needs no focal length |
+
+Single-view metrology of the WSU unit's -X end cap at 7:10 (frame t = 230 s; 2 in. version), with sub-pixel
+straight-edge fits (gradient maxima along the edge normal, robust line fit, 0.1 to 0.2 px rms on clean edges)
+and D = 270 mm (MTI's module drawing) for scale:
+
+- face orientation from the SfM points on the cap (30 inliers, 1.35 mm rms): chamber height 212.4 (front edge)
+  and 213.9 mm (rear edge);
+- face orientation from the vanishing points of the cap's own edges with f = 1917 px: 221.7 mm (220.3 to 223.1
+  for f +/-3 %); the two edge directions meet at 87.1 deg instead of 90 (rounded edges);
+- the seam between the lid's and the body's end caps is **not parallel** to the cap's top and bottom edges in
+  this unit (4.2 to 4.9 deg off, but square to the vertical edges within 0.7 deg), so it cannot locate the split
+  plane here; the split height stays with MTI's own photo and numbers.
+
+The current MTI photo fit gave 216.4 mm and MTI's older module drawing 230 mm: chamber height is pinned to
+217 +/-5 mm by three methods on two units, not to 1 %.
+
+Lid: in the WSU video the lid stays fully open (about 90 to 100 deg) by itself from 0:20 to 1:06 and no gas
+strut is visible at either end; MTI's open-lid photo (dimension tab) shows none either, only the two rear
+butt hinges between the halves. **The OTF-1200X-S has no gas spring**: the lid rests open on its hinges.
