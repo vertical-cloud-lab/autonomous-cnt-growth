@@ -5,9 +5,11 @@
         --out /tmp/ee_turntable.mp4 [--seconds 10 --fps 30]
 
 Left: UR12e tool flange and wrist 3 (UR's drawing), GRP-ES-CPL-077 coupling and Hand-E (Robotiq's manual
-drawings), D405 (Intel's dimensions). Right: UR's wrist3 mesh, Robotiq's STEP files, Intel's mesh. Both carry the
-same drawn parts (fingers on the racks, camera bracket on the M4 holes). The Hand-E racks sit at the stroke of
-Robotiq's STEP (22.01 mm) on both sides. The makers' files are read from the gitignored cad/vendor-cache/ and are
+drawings), D405 (Intel's dimensions). Right: UR's wrist3 mesh (BSD-3) and Intel's mesh (Apache-2.0); the Robotiq
+parts are the reconstruction on both sides unless --robotiq-step is given, because Robotiq's site terms forbid
+publishing its materials (the first clip, YouTube UAZUd5hCEa8, was made with Robotiq's STEP on the right). Both
+sides carry the same drawn parts (fingers on the racks, camera bracket on the M4 holes); the Hand-E racks sit at
+the stroke of Robotiq's STEP (22.01 mm). The makers' files are read from the gitignored cad/vendor-cache/ and are
 not committed; the clip is a render, not a photo.
 """
 from __future__ import annotations
@@ -27,7 +29,7 @@ sys.modules["robotics_cadlib"] = cl
 spec.loader.exec_module(cl)
 
 
-def stacks():
+def stacks(robotiq_step: bool = False):
     ur = cl.load("universal-robots/ur12e-1300")
     cpl = cl.load("robotiq/grp-es-cpl-077")
     hnd = cl.load("robotiq/hnd-grp")
@@ -66,10 +68,13 @@ def stacks():
     if w3 is not None:
         right.append((w3, "#5d8aa8"))
     for mod, tol in ((cpl, 0.4), (hnd, 0.3)):
-        try:
-            v = cl.to_trimesh(mod.build("vendor")[0], tol)
-        except FileNotFoundError:
-            continue
+        if robotiq_step:
+            try:
+                v = cl.to_trimesh(mod.build("vendor")[0], tol)
+            except FileNotFoundError:
+                continue
+        else:
+            v = cl.to_trimesh(mod.drawing() if mod is cpl else mod.drawing(s0), tol)
         if mod is hnd:
             v.apply_transform(seat)
         right.append((v, "#2f4f6f"))
@@ -87,6 +92,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--seconds", type=float, default=10.0)
     ap.add_argument("--fps", type=int, default=30)
+    ap.add_argument("--robotiq-step", action="store_true", help="show Robotiq's STEP on the right (not for publishing)")
     a = ap.parse_args()
     import imageio.v2 as imageio
     import pyvista as pv
@@ -94,7 +100,7 @@ def main() -> int:
 
     commit = subprocess.run(["git", "rev-parse", "--short=7", "HEAD"], capture_output=True, text=True,
                             cwd=HERE).stdout.strip()
-    left, right = stacks()
+    left, right = stacks(a.robotiq_step)
     flip = np.diag([1.0, -1.0, -1.0, 1.0])   # flange on top, fingers pointing down, as on the arm
     gap = 95.0
     pv.OFF_SCREEN = True
@@ -131,7 +137,8 @@ def main() -> int:
         dr.rectangle((0, 0, W, 64), fill=(255, 255, 255))
         dr.text((20, 8), "UR12e flange, Robotiq coupling and Hand-E, custom fingers, D405 on its bracket", fill=(20, 20, 20), font=f1)
         dr.text((W * 0.20, 38), "Rebuilt from drawings", fill=(60, 60, 60), font=f2)
-        dr.text((W * 0.60, 38), "Makers' CAD (UR, Robotiq, Intel)", fill=(47, 79, 111), font=f2)
+        dr.text((W * 0.60, 38), "Makers' CAD (UR, Robotiq, Intel)" if a.robotiq_step else
+                "Makers' CAD (UR, Intel); Robotiq parts redrawn", fill=(47, 79, 111), font=f2)
         dr.rectangle((0, H - 26, W, H), fill=(255, 255, 255))
         dr.text((20, H - 22), f"Render, not a photo. autonomous-cnt-growth {commit}, design/robotics/cad/turntable.py. "
                 f"Orange and gray: this project's parts. Units mm.", fill=(80, 80, 80), font=f2)

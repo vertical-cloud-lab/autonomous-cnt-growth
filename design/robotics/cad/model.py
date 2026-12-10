@@ -1315,7 +1315,10 @@ def render(out: Path, frames, robot: Robot, sts, extra, parts_tm, commit: str, a
     gif = out / "sample_path.gif"
     gif_frames[0].save(gif, save_all=True, append_images=gif_frames[1:], duration=int(1000 * 3 / fps), loop=0,
                        optimize=True)
-    subprocess.run(["gifsicle", "-O3", "--lossy=80", "--colors", "128", "-b", str(gif)], check=False)
+    try:
+        subprocess.run(["gifsicle", "-O3", "--lossy=80", "--colors", "128", "-b", str(gif)], check=False)
+    except FileNotFoundError:   # not on every runner (apt-get install gifsicle)
+        print("gifsicle not installed: sample_path.gif left unoptimized", file=sys.stderr)
     stills["animation_mp4"] = mp4.name
     stills["animation_gif"] = gif.name
     return stills
