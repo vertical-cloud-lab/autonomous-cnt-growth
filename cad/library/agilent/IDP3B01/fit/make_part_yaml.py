@@ -146,7 +146,7 @@ doc = {
         "sfm_vggt": {"source": sfm["source"], "views": 9, "points": sfm["n_points"], "scale_mm_per_unit": sfm["scale_mm_per_vggt_unit"],
                      "cloud_to_cad_mm_excluding_t0_5": {k: sfm["excluding_view_t0_5"][k] for k in ("median", "p75", "p90", "within_5mm", "within_10mm")},
                      "per_view_median_mm": sfm["per_view_median_mm"], "note": sfm["note"]},
-        "sfm_colmap": {**{k: C[k] for k in ("source", "registered_images", "points", "points_used", "mean_reprojection_error_px", "camera", "cloud_to_cad_mm", "per_section_mm", "before_the_finger_well", "note", "far_points", "d_window")},
+        "sfm_colmap": {**{k: C[k] for k in ("source", "registered_images", "points", "points_used", "mean_reprojection_error_px", "camera", "cloud_to_cad_mm", "per_section_mm", "before_the_finger_well", "note", "far_points", "d_window", "hour_meter")},
                        "plot": "fit/colmap_on_cad.png (points and CAD samples only; no video pixels)"},
         "details": "fit/views.json (cameras, landmarks with pixel and model coordinates, per-point residuals, crop boxes and prompts)",
     },

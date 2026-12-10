@@ -777,6 +777,7 @@
    "within_5mm": 0.871,
    "note": "same points and method against the model before the finger well was cut (commit aac3d7f)"
   },
-  "focal_scan_note": "focal_scan was run against the model before the finger well; the well lowers every row's distances alike"
+  "focal_scan_note": "focal_scan was run against the model before the finger well; the well lowers every row's distances alike",
+  "hour_meter": "8 points on the hour meter, in one strip at Y 271 to 278 and Z 39.5, sit 5.8 to 6.8 mm inside the modeled bezel face (X -48.3 against -55.2). The meter's face may be set back into the cowl rather than standing 1.4 mm proud of it. Not changed: the points are few and in one strip."
  }
 }

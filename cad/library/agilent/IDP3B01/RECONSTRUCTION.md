@@ -72,6 +72,8 @@ reconstructed from public sources and checked against every view of the pump we 
 - The feet on current units. Render C puts them 5 to 6 mm further toward the plate ends than S5215, perhaps at the
   corner holes; they are not moved.
 - The finger well's outline and corner radius. Only its floor is measured.
+- The hour meter's depth. Eight COLMAP points on it, all in one strip, sit 6 to 7 mm inside the modeled bezel face,
+  so its face may be set back into the cowl. Not changed.
 - No internals, labels or badges are modeled: the solid is the closed housing.
 - Agilent's own model was never reachable, so there is no vendor comparison. A person can save it in
   `cad/vendor-cache/agilent/IDP3B01/`.

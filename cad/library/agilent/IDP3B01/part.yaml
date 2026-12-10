@@ -436,6 +436,9 @@ reference_views:
     d_window: 108 points fall inside the -X D window. They sit at the skin level (median 0.7 mm below it; the skin around the window, 1.0 mm)
       wherever they fall across the fin pitch, and only 9 are deeper than 2 mm (at most 4.1). SIFT finds the fin faces, not the grooves, so the
       5 mm recess depth stays an estimate.
+    hour_meter: '8 points on the hour meter, in one strip at Y 271 to 278 and Z 39.5, sit 5.8 to 6.8 mm inside the modeled bezel face (X -48.3
+      against -55.2). The meter''s face may be set back into the cowl rather than standing 1.4 mm proud of it. Not changed: the points are few
+      and in one strip.'
     plot: fit/colmap_on_cad.png (points and CAD samples only; no video pixels)
   details: fit/views.json (cameras, landmarks with pixel and model coordinates, per-point residuals, crop boxes and prompts)
 intrinsics:
@@ -603,7 +606,7 @@ fidelity:
 not_faithful: 'Internal parts (scroll, motor, fan) are not modeled: the solid is the closed housing. Labels, badges and the HOURS legend are not
   modeled. The D-window recess depth (5 mm) and the Agilent fitting''s body are estimates. The feet follow S5215; render C suggests they sit 5
   to 6 mm further toward the plate ends on current units. Agilent''s 3D model could not be fetched, so no vendor comparison.'
-render: render.png, made by cad/library/render_library.py at aac3d7f
+render: render.png, made by cad/library/render_library.py at 1f29854
 youtube:
   video_id: bJy7soKk3Gw
   url: https://www.youtube.com/watch?v=bJy7soKk3Gw
