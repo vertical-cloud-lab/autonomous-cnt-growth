@@ -135,6 +135,16 @@ So `ch_H` 216.4 -> **223.0**, `ch_split` 99.2 -> **105.5**, `base_W` 340 -> **35
 21.5 -> **14.9**. The 400 mm closed height and the tube axis (282.5, was 282.8) are kept.
 
 The front photo's landmark rms fell from 25.4 to 22.1 px, and the base corners from 16 to 39 px to 4 to 21 px.
+
+Two cross-checks of the update:
+
+- **Back-projection through the final camera** (fitted with the 350 base) gives a base 351.3 +/- 1.2 wide, the
+  chamber's bottom edge at z = -104.2 to -105.4 and the top-rear edge at 119.0 to 119.4 (model 117.5).
+- **Base-width scan** ([`fit/scan_base_width.py`](fit/scan_base_width.py)): the silhouette pose was refitted for
+  base widths from 334 to 360. On the front photo the IoU peaks near 345 but is flat within 0.002 from 340 to 350.
+  On MTI's closed photo, another version, it peaks at 340.
+
+So 350 +/- 5 stands.
 The IoUs moved by at most 0.006, inside the optimizer's noise.
 
 **The WSU unit is another version.** It is a 2 in. unit from 2021, with rounded end caps, perforated split plates

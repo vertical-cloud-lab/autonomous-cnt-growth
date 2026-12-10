@@ -586,5 +586,32 @@
    }
   }
  },
- "outline_method": "Outline error: symmetric distance between the external outlines of the CAD silhouette and the SAM mask (outline_distance.py), px at full resolution and mm at the fitted camera distance"
+ "outline_method": "Outline error: symmetric distance between the external outlines of the CAD silhouette and the SAM mask (outline_distance.py), px at full resolution and mm at the fitted camera distance",
+ "base_width_scan": {
+  "method": "scan_base_width.py: silhouette pose (and f) refitted for each base_W, other parameters final",
+  "iou": {
+   "front": {
+    "334.0": 0.97,
+    "340.0": 0.9725,
+    "346.0": 0.9739,
+    "350.0": 0.9722,
+    "354.0": 0.9692,
+    "360.0": 0.9632
+   },
+   "close": {
+    "334.0": 0.9548,
+    "340.0": 0.9562,
+    "346.0": 0.95,
+    "350.0": 0.9454,
+    "354.0": 0.9442,
+    "360.0": 0.9411
+   }
+  },
+  "landmark_back_projection_final_camera": {
+   "width_mm": 351.3,
+   "sd_mm": 1.2,
+   "n_pairs": 4
+  },
+  "reading": "front photo (1 in. SKU) peaks near 345 but is flat within 0.002 from 340 to 350; MTI's closed dimension photo (another version) peaks at 340; landmarks give 351.3 +/- 1.2; MTI states 350; kept 350 +/- 5"
+ }
 }

@@ -130,7 +130,7 @@ class P:
 
 
 UNCERTAINTY = {   # +/- mm (or deg), 2026-12-10 fits and validation; see part.yaml fit_table
-    "ch_H": 3.0, "ch_split": 2.0, "ch_chamfer": 1.5, "endcap_t": 0.9, "base_W": 4.0, "plate_top": 4.0, "standoff_h": 4.0,
+    "ch_H": 3.0, "ch_split": 2.0, "ch_chamfer": 1.5, "endcap_t": 0.9, "base_W": 5.0, "plate_top": 4.0, "standoff_h": 4.0,
     "front_incline_top": 6.0, "hinge_axis_back": 3.0, "hinge_axis_up": 3.0, "lid_rest_deg": 4.0, "vent_pitch": 0.3,
     "vent_rows_y": 1.5, "vent_len": 1.0, "panel_positions": 2.0, "tube_axis_above_floor": 3.0,
 }

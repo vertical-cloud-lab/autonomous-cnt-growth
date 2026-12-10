@@ -53,7 +53,8 @@ fit_table:
   - {dimension: top above split (ch_H - ch_split), value: 117.5, uncertainty: +/-1.5, method: 'front photo: top corners 116.9 to 119.5; free fit 118.0 +/- 1.5'}
   - {dimension: front bevel ch_chamfer, value: 21.0, uncertainty: +/-1.5, method: 24-corner fits 20.6 to 22.7; bevel's lower edge back-projected 94.5 to 98.0 below the top}
   - {dimension: end-cap thickness endcap_t, value: 35.8, uncertainty: +/-0.9, method: '24-corner fit: cap-to-shell boundary at x = +/-129.2'}
-  - {dimension: base width base_W, value: 350.0, uncertainty: +/-4.0, method: MTI dimension photo (350 arrow along the base's front edge); front-photo base corners back-projected 347.7 to 350.2 apart; the 96 mm DIN bezel suggests 343 (bezel size assumed)}
+  - {dimension: base width base_W, value: 350.0, uncertainty: +/-5.0, method: MTI's 350 (dimension photo arrow along the base's front edge); front-photo base corners back-projected 347.7 to 350.2 apart (camera fitted with a 340 base) and 351.3 +/- 1.2 (final camera); silhouette IoU scan peaks near 345 on the front photo (flat within 0.002 from 340 to 350) and at 340 on MTI's closed photo (another version); the 96 mm DIN bezel suggests 343}
+  - {dimension: 'top above split, final camera', value: 119.2, uncertainty: +/-1.5, method: 'top-rear corners back-projected through the final camera: 119.0 to 119.4 (model 117.5, inside ch_H''s +/-3)'}
   - {dimension: base depth base_D, value: 390.0, uncertainty: +/-5.0, method: MTI closed W 390 (arrow along the base's side); not independently measured}
   - {dimension: tube axis above floor, value: 282.5, uncertainty: +/-3.0, method: 'plate 162.1 + standoff 14.9 + split 105.5; MTI open height 560 - 270 - 5 = 285; flanges in the front photo 286 (composited, weak)'}
   - {dimension: standoff gap standoff_h, value: 14.9, uncertainty: +/-4.0, method: closed height 400 - 223.0 - 162.1; front photo gap about 12 to 15 mm}
@@ -105,7 +106,7 @@ dimensions:
   block_d: {value: 19.5, source: 'MTI product page: a pair of fibrous ceramic thermal blocks ships with the furnace; howto-tube.pdf: always inserted at both ends of the chamber; length agent-proposed', confidence: low}
   block_L: {value: 60.0, source: agent-proposed (MTI gives no length for the 1 in. block), confidence: low}
   block_x: {value: 140.0, source: 'agent-proposed: block centers at the liner ends (MTI: blocks at both ends of the chamber)', confidence: low}
-  base_W: {value: 350.0, uncertainty: +/-4.0, source: '350: MTI''s dimension photo draws the 350 mm arrow along the base''s front edge; the front photo''s base corners back-projected through the fitted camera are 347.7 to 350.2 apart; earlier fit 347.7; the 96 mm DIN bezel on the rectified panel suggests 343; the WSU unit''s base is another version', confidence: medium-high}
+  base_W: {value: 350.0, uncertainty: +/-5.0, source: '350: MTI''s dimension photo draws the 350 mm arrow along the base''s front edge; the front photo''s base corners back-projected through the fitted camera are 347.7 to 350.2 apart; earlier fit 347.7; the 96 mm DIN bezel on the rectified panel suggests 343; the WSU unit''s base is another version', confidence: medium-high}
   base_D: {value: 390.0, source: MTI closed W 390 mm, confidence: medium}
   ch_setback: {value: 50.0, source: MTI open W 440 = setback + 270 + 5 (hinge) + 117 (lid at 90 deg) -> 48, confidence: medium}
   front_incline_top: {value: 24.0, uncertainty: +/-6.0, source: 'camera fit: the control-panel face leans back 24.0 mm over its height (11.1 deg)', confidence: medium}
