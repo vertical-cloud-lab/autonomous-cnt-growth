@@ -94,13 +94,17 @@ def main(video_id: str = "ZTEqvWVmfxQ") -> None:
         dim("clamp block height", B.BLOCK_H, 0.3, "measure_p1.py (9.04 and 8.82)", "medium"),
         dim("clamp block inner end from the cover axis", B.BLOCK_R_IN, 1.0, "measure_p1.py corners about the fitted axis", "medium"),
         dim("connector A axis Y / Z", B.CONN_YZ[0][0], "+-1.5 across the P1 ray; along it, Y -3.2 and Z +1.27 per mm of standoff "
-            "(+-6.7 and +-2.7 at +-2.1 mm)", f"measure_p1.py on the plane {B.CONN_STANDOFF} mm off the -X face "
+            "(+-3.2 and +-1.3 at +-1.0 mm)", f"measure_connectors.py: the face's ellipse fitted in P1 with its shape from the camera, "
+            f"on the plane {B.CONN_STANDOFF} mm off the -X face (the first eye pick sat 5 px toward the barrel: Y was 43.07) "
             f"(Z {B.CONN_YZ[0][1]}); fit_connector_standoff.py gives the slope", "low"),
-        dim("connector B axis Y / Z", B.CONN_YZ[1][0], "as connector A; the A-B spacing (33.5) holds to +-1.5 at any standoff",
-            f"measure_p1.py (Z {B.CONN_YZ[1][1]})", "medium"),
-        dim("connector face diameter", B.CONN_FACE_D, 0.8, "measure_p1.py (16.9 and 17.4)", "medium"),
-        dim("connector standoff from the -X face", B.CONN_STANDOFF, 2.1, "bounded by the plate thickness (13 mm bodies inside 18.93), "
-            "centered on its mid-thickness; the silhouette cannot separate it (fit_connector_standoff.py)", "low"),
+        dim("connector B axis Y / Z", B.CONN_YZ[1][0], "as connector A; the A-B spacing (35.0) holds to +-1.5 at any standoff",
+            f"measure_connectors.py (Z {B.CONN_YZ[1][1]}; the first eye pick gave Y 9.61)", "medium"),
+        dim("connector face diameter", B.CONN_FACE_D, 0.4, "measure_connectors.py: the outer rim's image height over the camera's "
+            "(15.7 and 16.0; the dark insert 14.1); the first reading, 17.1, took two points on one image column of the obliquely "
+            "seen face", "medium"),
+        dim("connector standoff from the -X face", B.CONN_STANDOFF, 1.0, "measure_connectors.py: both 13 mm bodies centered in the "
+            "18.93 mm plate (inside it from 9.8 to 14.3); the flanges, where each axis meets the plate's face, read 12.1 and 12.9; "
+            "the silhouette cannot separate it (fit_connector_standoff.py)", "medium"),
         dim("NW10 flange top center X", B.NW_XY[0], "+-17 along the P1 ray (0.35, 0.83, -0.43), +-1.5 across",
             f"fit_nw10_silhouette.py t {NW['t_best']} (IoU {NW['iou']}), constrained to clear the +X fitting", "low"),
         dim("NW10 flange top center Y", B.NW_XY[1], "see X", "fit_nw10_silhouette.py", "low"),
@@ -275,7 +279,8 @@ def main(video_id: str = "ZTEqvWVmfxQ") -> None:
             "cover wall 4.15 mm and the band's role (the cover's rim rests on it); the ring's bore (102 mm; at least 100.4 so the posts "
             "pass through it)",
             "the block toes over the ring's flange (stepped in P7, depth not seen)",
-            "the connector standoff (10.4 +- 2.1 mm, from the plate thickness) and the connector type (circular, DIN-style look); "
+            "the connector type (nickel circular panel sockets with a threaded coupling and a flange; the 15.9 mm face suits an M16 "
+            "series, not confirmed); "
             "nothing behind the -X face",
             "the +X front mounting hole and the back-right clamp block (mirrored, not seen; the +X back hole is seen in P8 and agrees with "
             "the mirror to about 1 mm)",
@@ -295,13 +300,16 @@ def main(video_id: str = "ZTEqvWVmfxQ") -> None:
                     "uploaded": "2026-12-10",
                     "made_by": "recon/render.py clip at 83e1975, the model as at bd865ba (covered turntable, cover and ring lifting, "
                                "movement turntable, underside; 17 s, 1280 x 720)",
+                    "differs_from_the_model": "the two connectors only, refitted after the clip (measure_connectors.py): standoff 10.4 to "
+                                              "12.0 mm, face 17.1 to 15.85 mm, the front one 2.4 mm further toward -Y; render.png "
+                                              "and the turntable show the refit",
                     "supersedes": [
                         {"video_id": "iDwOWcwFxcA", "made_by": "recon/render.py clip at d1a736c",
                          "why": "rendered before the cover-off measurements (8c4234c, bd865ba): a movement block 34.4 mm deep, no "
                                 "posts or board, the beam 2.8 mm lower"},
                         {"video_id": "nTkYbxwiYeU", "made_by": "recon/render.py clip at 153f4e3",
                          "why": "rendered before the P7 movement measurements (745ac89) and the connector standoff (d1a736c): "
-                                "rectangular beam arms, a movement block 1.7 mm taller, connectors 12 mm off the face"}],
+                                "rectangular beam arms, a movement block 1.7 mm taller"}],
                     "superseded_note": "the upload token cannot delete or unlist the superseded clips",
                     "playlist": "Autonomous CNT growth instrument: design progression (to be added by Sterling; the upload token "
                                 "cannot edit playlists)"},

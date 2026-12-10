@@ -1,0 +1,112 @@
+{
+ "standoff": 12.01,
+ "standoff_range_bodies_inside_plate": [
+  9.75,
+  14.3
+ ],
+ "standoff_sd": 2.27,
+ "connector_back": {
+  "axis_y": 42.16,
+  "axis_z": 9.5,
+  "face_center_px": [
+   1029.42,
+   569.15
+  ],
+  "face_center_sd_px": [
+   0.22,
+   0.64
+  ],
+  "first_reading_center_px": [
+   1035.0,
+   566.0
+  ],
+  "insert_diameter": 14.12,
+  "outer_diameter": 15.7,
+  "flange_x_px_predicted": 1080.3,
+  "flange_x_px_seen": 1080.8,
+  "standoff_from_flange": 12.12
+ },
+ "connector_front": {
+  "axis_y": 7.16,
+  "axis_z": 9.43,
+  "face_center_px": [
+   1078.51,
+   621.85
+  ],
+  "face_center_sd_px": [
+   0.25,
+   0.6
+  ],
+  "first_reading_center_px": [
+   1082.0,
+   618.0
+  ],
+  "insert_diameter": 14.13,
+  "outer_diameter": 16.0,
+  "flange_x_px_predicted": 1130.5,
+  "flange_x_px_seen": 1134.2,
+  "standoff_from_flange": 12.87
+ },
+ "fits_by_threshold": {
+  "connector_back": [
+   {
+    "threshold": 60,
+    "center_px": [
+     1029.7,
+     568.68
+    ],
+    "rms_px": 0.61,
+    "n": 56
+   },
+   {
+    "threshold": 80,
+    "center_px": [
+     1029.42,
+     569.15
+    ],
+    "rms_px": 0.63,
+    "n": 56
+   },
+   {
+    "threshold": 100,
+    "center_px": [
+     1029.15,
+     570.2
+    ],
+    "rms_px": 0.6,
+    "n": 56
+   }
+  ],
+  "connector_front": [
+   {
+    "threshold": 60,
+    "center_px": [
+     1078.78,
+     621.45
+    ],
+    "rms_px": 0.66,
+    "n": 57
+   },
+   {
+    "threshold": 80,
+    "center_px": [
+     1078.51,
+     621.85
+    ],
+    "rms_px": 0.72,
+    "n": 57
+   },
+   {
+    "threshold": 100,
+    "center_px": [
+     1078.18,
+     622.88
+    ],
+    "rms_px": 0.72,
+    "n": 57
+   }
+  ]
+ },
+ "axis_spacing": 35.0,
+ "outer_diameter_mean": 15.85
+}

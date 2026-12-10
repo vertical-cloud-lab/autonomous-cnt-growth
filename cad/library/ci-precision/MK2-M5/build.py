@@ -46,9 +46,9 @@ BLOCK_L, BLOCK_W, BLOCK_H = 15.9, 12.1, 9.0   # clamp blocks: radial length, wid
 BLOCK_R_IN = 62.6                        # inner end from the cover axis (+-1.0)
 TOE_R_IN = 59.0                          # toe over the ring's flange (guessed: the flange's top is 4 mm wide)
 BLOCK_AZ = (-132.2, -47.8, 41.0, 139.0)  # about the cover axis: front pair and back-left measured, back-right mirrored
-CONN_YZ = [(43.07, 9.71), (9.61, 9.22)]   # connector axes on the -X face, back-projected at the standoff below
+CONN_YZ = [(42.20, 9.48), (7.19, 9.42)]   # connector axes on the -X face: face ellipses fitted in P1, at the standoff below
                                           # (Y +-1.5 and Z +-0.5 across the ray; along it, Y -3.2 and Z +1.27 per mm of standoff)
-CONN_FACE_D = 17.1                       # connector face diameter (+-0.8; 16.9 and 17.4)
+CONN_FACE_D = 15.85                      # connector face (outer rim) diameter (+-0.4; 15.7 and 16.0; insert 14.1)
 # NW10 port: its depth along the P1 camera ray is loose (back-projection from the 30 mm OD at t = 0, arc fit at t = 1,
 # 33.3 mm apart). The silhouette fit against SAM 2.1's mask, constrained to clear the +X fitting that hides the
 # flange's right side, gives t = 0.28 (recon/results/nw10_silhouette.json).
@@ -75,7 +75,8 @@ DOG_NUT_D, DOG_NUT_H = 9.5, 6.0
 DOG_AZ = 40.0                  # first dog of the +X fitting, deg from +X (+-15; P1 silhouette, recon/fit_dog_azimuth.py)
 NECK_D, Z_NECK_BOT = 15.3, Z_JUNCTION + 10.8   # neck and cone (2011 close-up proportions, +-1.5)
 Z_BALL_BOT = Z_ORING_BOT - 2.7     # rounded end below the O-ring (estimated)
-CONN_STANDOFF = 10.4     # connector front face from the -X face: +-2.1, bounded by the plate thickness (measure_p1.py)
+CONN_STANDOFF = 12.0     # connector front face from the -X face (+-1.0): bodies centered in the plate's thickness; the flanges read
+                         # 12.1 and 12.9 (measure_connectors.py)
 # movement block, a 10.5 mm thick upright plate. P8 (cover off, P1's calibrated camera; recon/measure_p8.py) fits its
 # X center, face Y, depth and height (+-0.4, +-0.6, +-1.0, +-0.6) with the width from P7 (+-0.4; P8 alone 61.8 +- 1)
 MOVEMENT = (62.61, 10.52, 50.50)

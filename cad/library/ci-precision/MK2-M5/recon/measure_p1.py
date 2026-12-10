@@ -37,16 +37,20 @@ PICKS = {  # full-resolution pixels in P1 (x, y)
     "block_right": {"bottom": [(1769.0, 585.0), (1830.0, 593.0), (1848.0, 592.0)],
                     "top": [(1769.0, 547.0), (1818.0, 534.0), (1850.0, 539.0)]},
     "block_back_left": {"bottom": [(1173.3, 498.3), (1228.0, 500.0)], "top": [(1173.3, 461.7), (1228.0, 464.0)]},
-    "connector_back": {"center": (1035.0, 566.0), "top": (1035.0, 532.5), "bottom": (1035.0, 600.0)},
-    "connector_front": {"center": (1082.0, 618.0), "top": (1082.0, 582.5), "bottom": (1082.0, 653.8)},
+    # face centers from measure_connectors.py (ellipse fits; the first eye picks, (1035.0, 566.0) and (1082.0, 618.0),
+    # sat 3 to 5 px toward the barrels); top and bottom are the first column picks, kept for fit_connector_standoff.py
+    # (their diameter is superseded: two points on one column of the obliquely seen face plane differ in Y too)
+    "connector_back": {"center": (1029.42, 569.15), "top": (1035.0, 532.5), "bottom": (1035.0, 600.0)},
+    "connector_front": {"center": (1078.51, 621.85), "top": (1082.0, 582.5), "bottom": (1082.0, 653.8)},
     # the flange's right side is hidden behind the right fitting: width = 2 x (tube axis - left extreme)
     "nw10_flange": {"center": (1568.75, 794.0), "width_px": 129.5, "tube_limbs_x": (1540.0, 1597.5),
                     "flange_front_top_y": 812.0, "flange_front_bottom_y": 825.0, "tube_top_y": 720.0},
 }
 # mm from the left face to the connectors' front face. The silhouette cannot separate it (fit_connector_standoff.py:
-# IoU flat from 6 to 20 mm, the faces slide along their rays); 13 mm bodies must sit inside the 18.93 mm plate,
-# which bounds it to 8.3 to 12.5 mm, and centering both on the plate's mid-thickness gives 10.4 (+-2.1).
-CONNECTOR_STANDOFF = 10.4
+# IoU flat from 6 to 20 mm, the faces slide along their rays); 13 mm bodies must sit inside the 18.93 mm plate
+# (9.8 to 14.3 mm with the fitted face centers), centering both on the plate's mid-thickness gives 12.0, and the
+# flanges, where each axis meets the plate's face, read 12.1 and 12.9 (measure_connectors.py): 12.0 +- 1.0.
+CONNECTOR_STANDOFF = 12.0
 
 
 def on_plane(uv, n, d0):
