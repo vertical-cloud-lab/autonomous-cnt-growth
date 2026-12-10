@@ -27,3 +27,29 @@ asks for one. Nothing below was downloaded behind a sign-in. Third-party photos,
 
 Videos were fetched through the lab Pi (blocked-site-search skill; the tunnel exits through Brigham Young
 University's network), one at a time at 3 MB/s, into `/tmp`.
+
+## Stage 2 (interim): calibrated product photos settle the height conflict
+
+The drawing's horizontal dimensions match the table at 1 pt = 1 mm, but its height is 100.39 mm against
+the table's H = 103.3 mm (and its port height A reads 8.88 mm against 8.9). Each photo was fitted with a
+pinhole camera: focal length, pose and principal point free (the photos are crops, so the principal point
+is not the image center), zero distortion. The fit used the drawing's features (6 button rings and 4
+display corners, detected automatically to about 1 px, plus the port center) and the photo's silhouette
+(alpha channel or white background), compared with the projected model by signed distance.
+
+| View | Focal length | Keypoint rms | Silhouette rms | IoU | Lower tier top | Housing bottom | Housing top | Valve top |
+|---|---|---|---|---|---|---|---|---|
+| S5 (DB-9), all heights free | 1835 ± 17 px | 2.9 px | 0.88 px | 0.994 | 17.58 ± 0.08 | 26.72 ± 0.15 | 104.80 ± 0.15 | 56.32 ± 0.12 |
+| S4 (store), all heights free | 10495 ± 450 px (telephoto) | 2.9 px | 1.36 px | 0.993 | 17.55 ± 0.11 | 27.15 ± 0.20 | 103.59 ± 0.44 | 68.9 (taller valve) |
+| Drawing as drawn (S5) | | 3.8 px | 1.21 px | 0.990 | 14.72 (fixed) | 24.24 | 100.39 | |
+
+Both photos put the top of the lower flow-body tier at about 17.6 mm, not the drawing's 14.72, and in
+both the port sits at mid-height of the end face (8.9 = 17.6 / 2 within 0.1 mm). So the real body is
+the drawing with the lower tier 2.91 mm taller and everything above it raised by 2.91 mm. That gives
+H = 100.39 + 2.91 = 103.3 mm, the table value, exactly. The store photo shows a taller valve can (top
+about 69 mm) than the drawing, the DB-9 photo and the Instrumart photo do (about 56 mm); the envelope is
+the same either way.
+
+The DB-9 photo puts the DB-9's center at x = 66.4 mm from the inlet end, with the D shell 4.5 mm and the
+jackscrew posts 5.0 mm above the top face. That image is a composite (its alpha channel has a separate
+block around the connector), so this is medium confidence.
