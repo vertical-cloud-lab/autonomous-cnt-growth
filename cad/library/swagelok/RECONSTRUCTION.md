@@ -19,7 +19,7 @@ only, cited by URL, page and timestamp, never committed.
 | Source | What it gives | Confidence |
 |---|---|---|
 | [MS-01-140 rev AJ](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf), Gaugeable Tube Fittings | Tables: A, Ax, D, E, F (p. 14 union, p. 16 bulkhead union, p. 17 male connector, p. 33 elbow, p. 40 tee, p. 46 cross); nut G and L; 1-1/4 turns (p. 70). **The cutaways are vector art**, so the nut, both ferrules, camming mouth, tube stop, threads and the tee, elbow and bulkhead bodies come out as exact polygons | tables exact; art calibrated, below |
-| [MS-13-151 rev P](https://www.swagelok.com/downloads/webcatalogs/en/ms-13-151.pdf), Installer's Pocket Guide | Product photos (p. 44 bulkhead union in a panel: a silhouette check) | real part |
+| [MS-13-151 rev P](https://www.swagelok.com/downloads/webcatalogs/en/ms-13-151.pdf), Installer's Pocket Guide | Product photos: p. 44 bulkhead union in a panel; p. 45 male connector, identified as the sibling SS-400-1-4 (1/4 NPT, 9/16 in. hex) | real parts; silhouette checks |
 | [MS-01-176 rev N](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-176.pdf), Check Valves | C (p. 11) and CH (p. 12) tables and side views | exact; views +-0.3 to 0.4 mm |
 | [MS-01-92 rev N](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-92.pdf), Filters | FW table and side view (p. 6) | exact; view +-0.3 mm |
 | [MS-01-165 rev P](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-165.pdf), DP valves | H, actuator, handle, mounting (p. 5 table and two side views); options -C, -O, -CM-2, L (p. 8) | exact; views +-0.5 mm |
@@ -56,6 +56,8 @@ only, cited by URL, page and timestamp, never committed.
    radial size times g, pose refitted. With the 1/4 in. body, 1/4 in. proportions peak at g = 1.00, 3/8 in.
    at 1.08 and 1/2 in. at 1.16. The tee and cross photos peak at 1.00 to 1.04; the elbow photo at 1.12, so
    it shows a larger elbow and is not used. These views are supplementary: no dimension depends on them.
+   The pocket guide's p. 45 male connector was identified the same way (its NPT is 0.81 of the nut's height:
+   1/4 NPT, not 1/8) and fitted with a sibling SS-400-1-4 built in `/tmp` by SS-400-1-2's rules.
 
 ## Results per reference view
 
@@ -70,6 +72,7 @@ only, cited by URL, page and timestamp, never committed.
 | SS-400-61 | p. 16 cutaway: body / locknut | ortho, 2.333 x 2.283 pt/mm | 0.868 / 0.816 | 0.18 / 0.26 mm |
 | SS-400-61 | MS-13-151 p. 44 photo (397 x 143 px), 7.8 mm panel | weak perspective, orthographic best | 0.948 | 2.3 px = 0.36 mm |
 | SS-400-1-2 | p. 17 connector body (a 1/4 NPT connector; only the tube end applies) | as the joint | 0.59 | 1.16 mm |
+| SS-400-1-2 | MS-13-151 p. 45 photo of the sibling SS-400-1-4 (supplementary; sibling built by the same rules) | az 2.4, el 18.4 deg; f not identified | 0.952 | 2.1 px = 0.29 mm |
 | SS-4C-1/3 | MS-01-176 p. 11 drawing | ortho, 17.94 x 17.49 px/mm | 0.974 | 3.3 px = 0.19 mm |
 | SS-4C-1/3 | photo SS-4C-1 | az 34.8, el 13.4 deg; f 15,700 px (6,200 to 31,000) | 0.957 | 5.4 px = 0.35 mm |
 | SS-4FW-7 | MS-01-92 p. 6 drawing | ortho, 15.97 x 15.52 px/mm | 0.969 | 4.2 px = 0.26 mm |
@@ -98,9 +101,9 @@ close-range shots with shadow halos and blown highlights, and their size is infe
 - **Medium (0.5 to 1 mm):** SS-400-4's arms (the tee's, no cross art; consistent with two distributor
   photos of a cross at IoU 0.93 and 0.90); the SS-SS4 body block, bonnet and
   handle split (photo only; its drawing is the angle pattern); the 1/2 in. joint of SS-CHS8-1/3 (the 1/4 in.
-  joint scaled, no 1/2 in. cutaway read).
-- **Guessed:** the SS-400-1-2 hex position (taken from the larger 1/4 NPT connector the p. 17 art shows,
-  +-1 mm); the SS-SS4 panel nut size and the panel thickness its thread allows (3.2 mm estimate, no catalog
+  joint scaled, no 1/2 in. cutaway read); the SS-400-1-2 hex position (+-0.5 mm: the p. 17 art and the p. 45
+  photo of the 1/4 NPT sibling agree within 0.3 mm; the rule is carried over to the 1/8 NPT body).
+- **Guessed:** the SS-SS4 panel nut size and the panel thickness its thread allows (3.2 mm estimate, no catalog
   value; the photo's nut reads larger than 9/16 in.); the -CM-2 switch's shape (photo proportions, +-3 mm;
   no drawing); internal poppets, elements, diaphragms and seats (bores only).
 - **Conflicts recorded, not resolved:** (1) the camming-mouth half-angle is 16.7 deg in the catalog art and

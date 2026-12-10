@@ -217,22 +217,38 @@ EVIDENCE = {
                 "against 17.5 mm here): only its tube end (socket, stop, hex face) applies", "medium", "p. 17 art"),
             {"what": "ASME B1.20.1 general-purpose pipe threads, 1/8-27 NPT (the standard; no copy committed)", "url": "",
              "gives": "OD 0.405 in., L4 0.392 in. thread length, L1 0.180 in. hand-tight engagement, 1:16 taper", "confidence": "high"},
-            {"what": "MS-13-151 p. 45 photo of a male connector (an unidentified size; never committed)", "url": DOCS["MS-13-151"][0],
-             "gives": "hex and neck proportions only", "confidence": "low"},
+            {"what": "MS-13-151 p. 45 photo of a male connector (314 x 146 px side view; never committed), identified as the "
+                     "sibling SS-400-1-4: its NPT is 0.81 of the nut's height (1/4 NPT 0.83, 1/8 NPT 0.62) and its body hex is as "
+                     "tall as the 9/16 in. nut", "url": DOCS["MS-13-151"][0],
+             "gives": "the shared tube end and the hex-face rule, checked on a built sibling (supplementary view below)", "confidence": "medium"},
         ],
         "recon": [
             {"feature": "thread end to nut back face A", "value_mm": 32.77, "sd_mm": 0.13, "source": "MS-01-140 p. 17, 1.29 in.", "confidence": "high"},
             {"feature": "body hex", "value_mm": 12.7, "sd_mm": 0.0, "source": "MS-01-140 p. 17, 1/2 in.", "confidence": "high"},
             {"feature": "1/8-27 NPT: OD, thread length L4, hand-tight L1", "value_mm": "10.29; 9.96; 4.57", "sd_mm": 0.0, "source": "ASME B1.20.1", "confidence": "high"},
             {"feature": "engagement when made up (L1 + 3 turns)", "value_mm": 7.39, "sd_mm": 0.94, "source": "ASME B1.20.1 practice, 2 to 3 turns past hand-tight", "confidence": "medium"},
-            {"feature": "hex NPT-side face 7.30 behind the stop; tube-side face 2.48 behind it; neck radius", "value_mm": "7.30; 2.48; 4.75", "sd_mm": 1.0,
-             "source": "p. 17 art of the larger connector, assuming the same hex position relative to the stop", "confidence": "low to medium"},
+            {"feature": "hex NPT-side face 7.30 behind the stop; tube-side face 2.48 behind it; neck radius", "value_mm": "7.30; 2.48; 4.75", "sd_mm": 0.5,
+             "source": "p. 17 art of the 1/4 NPT sibling; the rule checked on the sibling's MS-13-151 p. 45 photo (IoU 0.952), which "
+                       "puts the NPT-side face 0.2 to 0.3 mm further, at the thread start; carried over to the 1/8 NPT body (assumed)",
+             "confidence": "medium"},
         ],
         "views": [
             {"id": "MS-01-140 p. 17 art (larger-NPT connector body)", "kind": "vector cutaway, body section; only the tube end is the same part",
              "camera": {"model": "orthographic, two scales", "axial_pt_per_mm": 2.3974, "radial_pt_per_mm": 2.2804},
              "iou": 0.59, "outline_rms_mm": 1.159, "outline_p95_mm": 2.72,
              "note": "the mismatch is the NPT end (a different size in the art); the tube end matches (see joint_validation)"},
+            {"id": "MS-13-151 p. 45 photo (sibling SS-400-1-4, supplementary)",
+             "kind": "catalog product photo, side view; fitted with a sibling built by the same rules (A 1.49 in., 9/16 in. hex, "
+                     "1/4-18 NPT; built in /tmp, not committed)", "image_px": [314, 146],
+             "camera": {"model": "perspective (weak)", "az_deg": 2.36, "el_deg": 18.39, "roll_deg": 0.75, "scale_px_per_mm": 7.293,
+                        "f_px": "not identified (IoU within 0.002 from f 2,200 px to orthographic)"},
+             "nut_angles_deg": [0.0],
+             "iou": 0.952, "outline_rms_px": 2.12, "outline_rms_mm": 0.291, "outline_p95_px": 5.0,
+             "mask": "SAM 2.1 hiera-small, box prompt; threshold mask (filled column by column: it loses the nut's blown-out face) vs SAM IoU 0.979",
+             "note": "supplementary: checks the tube end and the hex-face rule SS-400-1-2 shares, not its NPT end. The elevation "
+                     "stands in for both hexes' angle about the axis (the nut alone, freed, stays at 0). Residuals of about 2 px "
+                     "(0.27 mm): the photo's hex runs up to the NPT thread, 0.2 to 0.3 mm past the 7.30 mm rule, and its nut sits "
+                     "that much further out."},
         ],
     },
     "swagelok/SS-400-61": {
