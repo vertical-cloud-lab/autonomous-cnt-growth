@@ -42,9 +42,10 @@ class P:
                                     #   0:33.8 with a camera fitted to 7 landmarks (fidelity.py, rms 3 mm). TA's photo
                                     #   (S1 p.5) and ghost render (S3) agree (300 to 316). 380 cannot be the body: at
                                     #   TA's 535 mm height the images would then be 658 mm tall. MEDIUM, +/-8
-    depth: float = 470.0            # "Depth: 47 cm (18.5 in)". Not measured directly: the pinhole fit of TA's 3/4 render
-                                    #   (validate_views.py, free principal point) fits as well at 430-580 and worse
-                                    #   below 400, so it bounds D >= ~420 only (LOW for the body itself)
+    depth: float = 470.0            # "Depth: 47 cm (18.5 in)". Checked by the pinhole fit of TA's 3/4 render (validate_views.py,
+                                    #   free principal point, body stretched behind y 345): silhouette best for D 430-520
+                                    #   (IoU 0.957-0.959), worse at 400 (0.951), 360 (0.946) and 580 (0.954, test
+                                    #   landmarks 8.7 mm). So 470 +/-45 from the images, TA's figure kept (MEDIUM-LOW)
     height_closed: float = 535.0    # "Height with furnace CLOSED: 53.5 cm (21 in)"
     height_open: float = 685.0      # "Height with furnace OPEN: 68.5 cm (27 in)"
     mass_kg: float = 34.0           # "Weight: 34 kg (75 lbs)"

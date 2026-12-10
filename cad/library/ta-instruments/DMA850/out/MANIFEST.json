@@ -1,8 +1,12 @@
 {
-  "generated_utc": "2026-12-10T16:40:07Z",
-  "git_commit": "9f5e16f85ff67c68e6bce7495fc93d7898c00fe6",
+  "generated_utc": "2026-12-10T16:40:20Z",
+  "git_commit": "3c389fb1841a810198b7ae060a453a0c146f5262",
   "git_dirty": false,
-  "sources": [],
+  "sources": [
+    "cad/library/ta-instruments/DMA850/build.py",
+    "cad/library/ta-instruments/DMA850/render.py",
+    "cad/library/ta-instruments/DMA850/fidelity.py"
+  ],
   "command": "python cad/library/ta-instruments/DMA850/build.py --out cad/library/ta-instruments/DMA850/out --step && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/ta-instruments/DMA850/render.py --out /tmp/dma_out --video (then the views, clamp close-ups and the clip GIF, as turntable.gif, copied into cad/library/ta-instruments/DMA850/out)",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
