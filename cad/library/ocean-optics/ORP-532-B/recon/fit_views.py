@@ -312,8 +312,9 @@ def main():
         print(n, json.dumps({k: r[k] for k in ("f", "iou", "boundary_mean_px", "boundary_p90_px", "kp_rms_after_px", "camera_center_mm") if k in r}),
               json.dumps(r.get("keypoints", {})), r.get("f_profile"), flush=True)
         if not a.overlay_only:
-            import fcntl
-            with open(str(REPORT) + ".lock", "w") as lk:      # several views may run in parallel
+            import fcntl, tempfile
+            # several views may run in parallel; the lock lives in the temp dir so it never lands in the tree
+            with open(Path(tempfile.gettempdir()) / "orp532b_fit_report.lock", "w") as lk:
                 fcntl.flock(lk, fcntl.LOCK_EX)
                 rep = json.load(open(REPORT)) if REPORT.exists() else {}
                 rep[n] = r
