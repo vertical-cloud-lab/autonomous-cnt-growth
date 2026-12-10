@@ -44,7 +44,10 @@ dimensions:
 - {name: "face inset (left, right, top, bottom from the center)", value_mm: "22.55, 22.55, 22.7, 20.0", uncertainty_mm: 0.3, source: "S1 front view, vector paths", confidence: high, photo_check: "V1: 22.29, 22.46, 22.38, 19.88"}
 - {name: display window, value_mm: "x -18.9 to 17.55, y -10.9 to 16.9", uncertainty_mm: 0.3, source: "S1 front view", confidence: high, photo_check: "V1 rectified: lands on the photo's window"}
 - {name: "keys: five, x pitch, center height, size, proud", value_mm: "8.5 at x = -17 to 17, y = -17.15, 4.5 x 3.4, 0.35", uncertainty_mm: 0.3, source: "S1 front and side views", confidence: high, photo_check: "V1: x centers within 0.3 mm"}
-- {name: adapter, value_mm: "48.0 wide, 19.1 deep from the panel's back face, bars 3.4, top bar x -12.9 to 17.1 (bottom bar point-mirrored), screws at (-20.6, 26.0) and (20.95, -26.2), heads 5.0 x 2.5 standing 4.9 behind the adapter", uncertainty_mm: 0.5, source: "S1 front, side and rear views (adapter width not dimensioned)", confidence: medium}
+- {name: adapter, value_mm: "48.0 wide, 19.1 deep from the panel's back face, screws at (-20.6, 26.0) and (20.95, -26.2), heads 5.0 x 2.5 standing 4.9 behind the adapter", uncertainty_mm: 0.5, source: "S1 front, side and rear views (adapter width not dimensioned)", confidence: medium}
+- {name: "adapter frame: outer height, setback behind the panel's back face", value_mm: "49.8, 3.75", uncertainty_mm: "0.3, 0.2", source: "S1 front view band to +/-24.95 and rear view to +/-24.7 (line centers after registration); side view frame front at u 7.64 against the panel's back face at 3.9", confidence: medium}
+- {name: "adapter bars: inner edge, span, lug-end round", value_mm: "25.8 (bars 3.2 to the 58 envelope); upper part x -24.0 to 17.1, lower strip x -12.9 to 17.1 (bottom bar point-mirrored); R 3.0", uncertainty_mm: "0.2, 0.3, 0.5", source: "S1: bar inner edge 25.95 (front), 25.69 (rear), 25.65 and 25.97 (side); the front view shows no edge between x -24 and -13, the strip between bar and frame open from -13 to 17", confidence: medium}
+- {name: "adapter web joining the bar's lug end to the frame", value_mm: "x -24.0 to -12.9, behind the setback", source: "S1 side view (no edge between bar and frame behind the setback) with the front and rear views (strip open from x -12.9 to 17.1)", confidence: low, note: "the one 3D reading that fits all three views; the web's depth is not drawn"}
 - {name: "housing steps behind the bezel: full section, mid housing, terminal block start", value_mm: "26.5, 44.1 tall, 53.1", uncertainty_mm: 0.4, source: "S1 side view", confidence: medium}
 - {name: "terminals: columns x, top row y, pitch, M3 head", value_mm: "13.2, -0.3, -13.3; 17.4; 7.04 +/- 0.15; 5.5", source: "S1 rear view (its scale is 2 % off the front view's; values from the rear view's own scale)", confidence: medium}
 fidelity:
@@ -61,18 +64,20 @@ fidelity:
   result: every published dimension matched exactly
 validation:
   drawing_silhouettes:
-    method: "S1 p. 14 rasterized per view at that view's own scale (front 0.99396, side 0.9965, rear 0.97589 pt/mm), outlines filled and opened (0.35 mm), compared with the CAD's orthographic silhouette; registration by whole-pixel shifts within 1 mm (recon/check_drawing.py). The side view is checked with the cover on and the panel drawn 2.9 thick, as Omron draws it."
+    method: "S1 p. 14 rasterized per view at that view's own scale (front 0.99396, side 0.9965, rear 0.97589 pt/mm), outlines filled and opened (0.35 mm), compared with the CAD's orthographic silhouette; registration by whole-pixel shifts within 1 mm (recon/check_drawing.py). The side view is checked with the cover on and the panel drawn 2.9 thick, as Omron draws it; only the panel's hatching is erased (its front line closes the packing's outline and its back line is the adapter bars' front face)."
     views:
-    - {view: "side (cover on)", iou: 0.9517, boundary_mean_mm: 1.027, boundary_p95_mm: 4.917, shift_mm: [-0.08, -0.17], note: "the p95 is the leader arrowheads that touch the outline"}
-    - {view: front, iou: 0.943, boundary_mean_mm: 0.357, boundary_p95_mm: 1.083, shift_mm: [-0.08, -0.5], note: "includes the adapter bars and screws above and below the bezel"}
-    - {view: rear, iou: 0.9436, boundary_mean_mm: 0.392, boundary_p95_mm: 0.833, shift_mm: [0.33, -0.33]}
+    - {view: "side (cover on)", iou: 0.9744, boundary_mean_mm: 0.346, boundary_p95_mm: 2.017, shift_mm: [-0.17, -0.17], note: "left: behind the adapter at the bottom (0.35 mm of mid housing, 44.1 vs 44.8) and the leader arrowheads that touch the outline"}
+    - {view: "side (cover on), earlier panel erase u 1.1 to 3.85", iou: 0.9642, boundary_mean_mm: 0.828, boundary_p95_mm: 4.841, shift_mm: [-0.17, -0.17], note: "same model; the wider erase opened the packing's and the bars' outlines, so the drawing mask left them empty"}
+    - {view: front, iou: 0.9937, boundary_mean_mm: 0.030, boundary_p95_mm: 0.167, shift_mm: [-0.08, -0.5], note: "includes the adapter bars, lugs and frame band above and below the bezel"}
+    - {view: rear, iou: 0.9731, boundary_mean_mm: 0.187, boundary_p95_mm: 0.417, shift_mm: [-0.08, -0.33], note: "the model's outline sits about 0.3 mm outside the drawing all round: the rear view's own scale (from its 44.8 arrows) is about 0.7 % smaller than the front view's"}
+    before_adapter_rework: "side 0.9517 (earlier erase), front 0.943, rear 0.9436: the frame was 48.0 tall from the panel, the bars 3.4 and only x -12.9 to 17.1 long"
   video_frames:
     method: "recon/check_photos.py with the corners in recon/photo_points.json: face rectified by the corner homography; keys measured by threshold (their lit upper part, so centers sit high) and the face-inset line by its brightest pixels; pinhole camera (principal point at the frame center, square pixels, no distortion) by a focal-length scan with PnP on the corners and keys; IoU of the CAD in front of the panel (z >= 0) against a SAM 2.1 mask of the bezel"
     views:
     - {view: "V1 0:36 front_straight", f_px: "not constrained (a straight-on, panel-mounted unit: within 0.5 px RMS from 340 to 10250)", reprojection_rms_px: 1.13, reprojection_max_px: 1.94, n_points: 9, iou: 0.9411, iou_at_short_f: 0.9606, boundary_mean_px: 2.35, scale_px_per_mm: 4.03,
        face_features_mm: "face-inset line edges within 0.32 mm; key x centers within 0.3 mm; key y centers 0.4 to 0.5 mm high (lit upper part; key 5 merges with its arrow legend, 0.86)"}
-  targets: "envelope and mating features within 1 %: met (exact); visible features within 2 %: met (drawing IoU 0.94 to 0.95, frame features within 0.3 mm)"
-  not_faithful: "legends, LCD segments and the label are not drawn; the terminal screws are simplified; the adapter's latch springs are drawn as plain bars; the frame comes from a 480p video, so it cannot resolve features under 0.5 mm"
+  targets: "envelope and mating features within 1 %: met (exact); visible features within 2 %: met (drawing IoU 0.973 to 0.994, frame features within 0.3 mm)"
+  not_faithful: "legends, LCD segments and the label are not drawn; the terminal screws are simplified; the adapter's latch springs are drawn as plain bars and the web's depth is a guess; the frame comes from a 480p video, so it cannot resolve features under 0.5 mm"
 datums:
   panel_face: {origin: [0, 0, 0], normal: [0, 0, -1], cutout_mm: "45.0 +0.6/0", panel_t: "1 to 5 recommended; drawn for 1.9 (enclosure door)", note: "packing (1 mm) between the bezel and this face; 60 mm min. vertical center pitch when mounted separately"}
   bezel_front: {origin: [0, 0, 5.0], normal: [0, 0, 1]}

@@ -53,8 +53,13 @@ KEY_X = (-17.0, -8.5, 0.0, 8.5, 17.0)      # five keys: level, mode, PF/shift, d
 KEY_Y, KEY_W, KEY_H, KEY_PROUD = -17.15, 4.5, 3.4, 0.35   # keys stand 0.35 proud of the strip (side view)
 ADAPTER_W = 48.0             # adapter frame width, read off the front and rear views (48.0 +/- 0.5; not dimensioned)
 ADAPTER_D = 19.1             # adapter depth from the panel's back face (side view u 3.9 to 23.0)
-ADAPTER_BAR_T = 3.4          # top and bottom bars to the 58 envelope (side view v 25.6 to 29.0)
-ADAPTER_TOP_X = (-12.9, 17.1)            # top bar span (front view); the bottom bar is its point mirror
+ADAPTER_BAR_T = 3.2          # top and bottom bars to the 58 envelope; inner edge at 25.8 (front 25.95, rear 25.69,
+                             # side 25.65 and 25.97: line centers after each view's registration)
+ADAPTER_TOP_X = (-12.9, 17.1)            # top bar's lower strip (front view); the bottom bar is its point mirror
+ADAPTER_BAR_X0 = -24.0       # the bar's upper part runs on to the lug end (front view: no edge between x -24 and -13)
+ADAPTER_LUG_R = 3.0          # round on the bar's outer corner at the lug (front view arc about the screw, R 3 +/- 0.5)
+FRAME_H = 49.8               # adapter frame outer height (front view band to +/-24.95, rear +/-24.7; +/-0.15)
+FRAME_SETBACK = 3.75         # frame starts this far behind the panel's back face (side view u 7.64; the bars reach the panel)
 ADAPTER_SCREWS = ((-20.6, 26.0), (20.95, -26.2))   # front view: upper left and lower right (rear view: mirrored)
 SCREW_HEAD = (5.0, 2.5)      # pan head diameter and height (side view)
 SCREW_PROUD = 4.9            # screw head's rear face behind the adapter's rear face (side view u 23.0 to 27.9)
@@ -112,12 +117,19 @@ def drawing(panel_t: float = PANEL_T, cover: bool = False) -> cq.Workplane:
     body = front.union(mid).union(tb)
     # adapter (accessory, in the box): clamps on the panel's back face, two diagonal screws
     za = -panel_t                        # adapter front = panel back face
-    aw, ah = ADAPTER_W / 2, ADAPTER_H / 2
-    frame = (box(-aw, aw, -(b + 1.6), b + 1.6, za - ADAPTER_D, za)
-             .cut(box(-b - 0.05, b + 0.05, -b - 0.05, b + 0.05, za - ADAPTER_D - 1, za + 1)))
+    aw, ah, fh = ADAPTER_W / 2, ADAPTER_H / 2, FRAME_H / 2
+    zs, zq = za - FRAME_SETBACK, za - ADAPTER_D        # frame front, adapter rear
+    frame = (box(-aw, aw, -fh, fh, zq, zs)
+             .cut(box(-b - 0.05, b + 0.05, -b - 0.05, b + 0.05, zq - 1, zs + 1)))
     x0, x1 = ADAPTER_TOP_X
-    bars = (box(x0, x1, ah - ADAPTER_BAR_T, ah, za - ADAPTER_D + 1.5, za)
-            .union(box(-x1, -x0, -ah, -ah + ADAPTER_BAR_T, za - ADAPTER_D + 1.5, za)))
+    # top bar: the full adapter depth, from the lug end to x1, rounded at the lug. Behind the setback a web joins
+    # its lug end (x -24 to x0) to the frame: the side view shows no edge between bar and frame there, while the
+    # front and rear views show the strip between them open from x0 to x1. The bottom bar is its point mirror.
+    yb = ah - ADAPTER_BAR_T
+    top = (cq.Workplane("XY").center((ADAPTER_BAR_X0 + x1) / 2, (yb + ah) / 2).rect(x1 - ADAPTER_BAR_X0, ah - yb)
+           .extrude(ADAPTER_D).translate((0, 0, zq)).edges("|Z and <X and >Y").fillet(ADAPTER_LUG_R))
+    top = top.union(box(ADAPTER_BAR_X0, x0, fh - 0.05, yb + 0.05, zq, zs))
+    bars = top.union(top.rotate((0, 0, 0), (0, 0, 1), 180))
     adapter = frame.union(bars)
     hd, ht = SCREW_HEAD
     for x, y in ADAPTER_SCREWS:

@@ -32,13 +32,21 @@ def main():
     out = {}
     ov = Path("/tmp/r15/overlays"); ov.mkdir(parents=True, exist_ok=True)
     # side view: the drawing shows the E53-COV17 cover and a panel drawn 2.4 thick behind an exaggerated packing,
-    # so check the cover variant with the adapter where the drawing puts it (panel_t 2.9) and erase the panel
+    # so check the cover variant with the adapter where the drawing puts it (panel_t 2.9) and erase the panel.
+    # Erase only the panel's hatching (u 1.85 to 3.45) and its front line beyond the packing (|v| > 23.5): the
+    # panel's front line closes the packing's outline and its back line is the adapter arms' front face, so
+    # erasing them (the earlier box, u 1.1 to 3.85, kept below for comparison) left both regions unfilled.
     V, T = R.tess(m.drawing(panel_t=2.9, cover=True))
     cv_ = R.Canvas(-7, 76, -31, 31, ppm=12)
-    out["side (cover on)"] = R.drawing_check(V, T, lambda P: np.c_[m.PACKING_T - P[:, 2], P[:, 1]], str(PDF), 14,
-                                            201.64, 161.5, 0.9965, cv_, (-4.6, 73.6, -29.4, 29.4),
-                                            erase_mm=[(1.1, 3.85, 22.3, 31), (1.1, 3.85, -31, -22.3)],
+    side = lambda P: np.c_[m.PACKING_T - P[:, 2], P[:, 1]]
+    out["side (cover on)"] = R.drawing_check(V, T, side, str(PDF), 14, 201.64, 161.5, 0.9965, cv_,
+                                            (-4.6, 73.6, -29.4, 29.4),
+                                            erase_mm=[(1.85, 3.45, 22.3, 31), (1.85, 3.45, -31, -22.3),
+                                                      (1.55, 1.85, 23.5, 31), (1.55, 1.85, -31, -23.5)],
                                             overlay_path=ov / "e5_side.png")
+    out["side (cover on), earlier panel erase u 1.1 to 3.85"] = R.drawing_check(
+        V, T, side, str(PDF), 14, 201.64, 161.5, 0.9965, cv_, (-4.6, 73.6, -29.4, 29.4),
+        erase_mm=[(1.1, 3.85, 22.3, 31), (1.1, 3.85, -31, -22.3)])
     V, T = R.tess(m.drawing(panel_t=2.9))
     cv_ = R.Canvas(-28, 28, -31, 31, ppm=12)
     out["front"] = R.drawing_check(V, T, lambda P: P[:, [0, 1]], str(PDF), 14, 153.695, 161.5, 0.99396, cv_,
