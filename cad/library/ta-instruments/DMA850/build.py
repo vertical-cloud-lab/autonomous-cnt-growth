@@ -119,7 +119,9 @@ class P:
     pivot_y: float = 272.0          # tilt pivot (pin on the guide carriage, lugs on the hood's back), furnace closed.
     pivot_z: float = 392.0          #   Set so that the tilted hood's front edge tops out at TA's 685 mm with the lift above
                                     #   and the carriage just behind the collar (guide 85-95 mm behind the clamp axis in
-                                    #   S4 3:56). LOW, +/-25: no TA drawing; one tape measure on any DMA 850 would fix it
+                                    #   S4 3:56). S8 Fig 34 (side photo, carriage at the top of its travel): carriage center
+                                    #   104-120 mm behind the seat-ring center (the 156 mm ring as scale), y 264-290.
+                                    #   LOW: y +/-15, z +/-25 (no TA drawing; one tape measure on any DMA 850 would fix it)
     carriage_y: tuple = (266.0, 288.0)   # guide carriage (black rail block, S4 3:56, S8 Fig 34), y range (LOW)
     carriage_hw: float = 24.0
     guide_y: tuple = (288.0, 330.0)      # furnace mechanism housing (silver bracket in a deck opening behind the stack,
@@ -133,7 +135,10 @@ class P:
     notch_w: float = 44.0           # front notch with the black latch (MEDIUM)
     notch_h: float = 34.0
     # --- Clamp axis, deck seat, shield stack, posts: TA clamp images and 3-point video. MEDIUM-LOW.
-    axis_y: float = 160.0           # clamp axis behind the front face (LOW, +/-30; the key unknown)
+    axis_y: float = 160.0           # clamp axis behind the front face. TA's 3/4 render shows the drive column through its
+                                    #   ghosted front: its base cylinder (axis at u 692.5 px) back-projected with the validated
+                                    #   camera onto x = 0 gives 160.1 (+/-3 per 3 px); other camera solutions 155-168, and 191
+                                    #   for the f 7570 px one (worse silhouette). S4 3:56: 174 +/- 25. MEDIUM-LOW, +/-15
     seat_od: float = 156.0          # deck seat ring (TA wireframe at 0:26) (LOW)
     seat_id: float = 108.0
     shield_d: float = 98.0          # 6 dark shield plates + a cross-scored stainless top plate (MEDIUM)
@@ -802,7 +807,7 @@ def datums(p: P = P(), theta_open: float | None = None) -> dict:
                           "note": "TA's site-guide figures; reserve this on the bench (the body is narrower)"},
         "front_face": {"y": 0.0, "normal": [0, -1, 0]},
         "clamp_axis": {"point": [0.0, p.axis_y, stack_top_z(p)], "dir": [0, 0, 1],
-                       "uncertainty_mm": {"y": 30.0, "x": 5.0}},
+                       "uncertainty_mm": {"y": 15.0, "x": 5.0}},
         "stack_top": {"z": round(stack_top_z(p), 3)},
         "clamp_plate_top": {"z": round(plate_top_z(p), 3)},
         "sample_plane_3pb": {"z": round(zs, 3), "note": "top of the supports = specimen bottom face",
@@ -817,7 +822,7 @@ def datums(p: P = P(), theta_open: float | None = None) -> dict:
                           "travel_mm": p.furnace_lift, "top_z": p.guide_top,
                           "note": "vertical furnace guide in a deck opening behind the stack; the hood lifts first"},
         "furnace_pivot": {"point": [0.0, p.pivot_y, p.pivot_z], "point_raised": [0.0, p.pivot_y, p.pivot_z + p.furnace_lift],
-                          "dir": [1, 0, 0], "open_deg": round(th, 2), "uncertainty_mm": 25.0,
+                          "dir": [1, 0, 0], "open_deg": round(th, 2), "uncertainty_mm": {"y": 15.0, "z": 25.0},
                           "note": "tilt axis on the guide carriage; the hood tilts back about it after the lift"},
         "furnace_bore": {"d": p.bore_d, "z": [p.deck_z + p.seat_gap, p.bore_top]},
         "loading_path_3pb": {

@@ -62,13 +62,19 @@ by URL and timestamp, and every comparison image stayed in `/tmp`.
   wireframe.
 - **Body depth.** The 3/4 silhouette is consistent with TA's 470 mm (preferred range 430 to 520).
 - **Posts on a 43 x 24 mm rectangle** (S4 0:26.5 and S3's clamp photos), not 17.8 mm apart.
+- **Clamp axis at y 160 (±15).** TA's 3/4 render shows the drive column through its ghosted front.
+  Back-projecting the axis of the column's base cylinder (u 692.5 px) with the validated camera onto
+  the plane x = 0 gives y 160.1. The other f 3800 px camera solutions give 155 to 168, and S4 3:56
+  gives 174 ± 25. The f 7570 px solution, which fits the silhouette slightly worse, gives 191.
+- **Pivot y.** The guide's Fig 34, a side photo with the carriage at the top of its travel, puts the
+  carriage 104 to 120 mm behind the seat-ring center (y 264 to 290). The model has 272 to 280.
 
 ## What is still guessed
 
 | Quantity | Model | Uncertainty | Why |
 |---|---|---|---|
-| Clamp axis behind the front face | 160 mm | ±30 | S4 3:56 gives 174 ± 25, scaled from the seat ring, itself LOW |
-| Furnace pivot (y, z closed) | 272, 392 mm | ±25 | set by the 685 mm open height and a clean sweep |
+| Clamp axis behind the front face | 160 mm | ±15 | one view (two camera solutions disagree by 30 mm) |
+| Furnace pivot (y, z closed) | 272, 392 mm | y ±15, z ±25 | z set by the 685 mm open height and a clean sweep |
 | Furnace lift | 65 mm | ±20 | one frame (S4 3:56) |
 | Guide housing size | 68 x 42 mm, top at 455 mm | ±15 | S8 figures without a scale |
 | Body depth | 470 mm | ±45 | one view |

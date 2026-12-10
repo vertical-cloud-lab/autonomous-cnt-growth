@@ -151,9 +151,12 @@ TA's 38 x 47 cm for bench layout. With the gas fitting the model is 360 mm wide.
 
 ## Largest uncertainties
 
-- Clamp axis depth (160 mm behind the front face, +/-30 mm), the furnace pivot (+/-25 mm) and the
-  lift (65 +/- 20 mm): no TA source dimensions them. One tape-measure session on any DMA 850, or
-  TA's installation drawing, would settle them (open questions in part.yaml).
+- Clamp axis depth: 160 mm behind the front face, +/-15 mm. It is read from the drive column that
+  TA's 3/4 render shows through its ghosted front, and agrees with S4 3:56 (174 +/- 25).
+- Furnace pivot: y +/-15 mm (checked on the guide's Fig 34), z +/-25 mm.
+- Furnace lift: 65 +/- 20 mm.
+- No TA source dimensions any of these. One tape-measure session on any DMA 850, or TA's
+  installation drawing, would settle them (open questions in part.yaml).
 - The depth (47 cm, site guide) is checked by one view only, to about +/-45 mm.
 - The screen recess depth (22 mm), the gas fitting's depth (y 95), the knob's depth (y 175) and the
   power button's (y 30) rest on the 3/4 views only.
