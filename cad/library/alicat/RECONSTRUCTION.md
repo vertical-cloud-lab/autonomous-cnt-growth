@@ -334,3 +334,7 @@ Software that made the committed files: Python 3.12.16, CadQuery 2.8.0 (cadquery
 (VTK 9.6.2, off-screen under `xvfb-run`), opencv-python-headless 5.1.0.95, SciPy 1.18.1, NumPy 2.5.5, PyMuPDF 2.2
 (the drawing's paths), PyYAML 6.0.4 and ffmpeg 8.0.1 (the clip). Structure from motion and VGGT list theirs in
 [`validation/sfm/README.md`](validation/sfm/README.md) and [`validation/sfm/vggt/README.md`](validation/sfm/vggt/README.md).
+
+Checked on the final code (2026-12-10): `_validate.py` and `validation/db9_check.py` reproduce the results in
+`validation.json` and `db9_check.json` exactly, `_write_yaml.py` rewrites the three `part.yaml` unchanged, and
+`_render.py still` reproduces `MC-1SLPM-D-DB9M/render.png` pixel for pixel.
