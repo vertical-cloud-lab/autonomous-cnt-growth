@@ -430,7 +430,8 @@ fitted:
   model: 104.0
   uncertainty: +/-0.5
   model_vs_published_pct: 2.36
-  note: the size line gives the 4S cover's trade size; 4 in. square covers measure 4.06-4.09 in. (103.1-103.9)
+  note: the size line's 4 in. is the 4S cover's trade size; covers listed as 4 in. square run 4.00 in. (Hubbell 8772 sheet)
+    to 4.06 in. (103.1, the Raco listing the first model used); this plate measures 103.4 (bench) to 104.2 (side photos)
 - dimension: total depth (size line '2 1/8')
   published: 53.975
   measured: camera-fitted side photos 53.2 (photo-7) and 54.0 (photo-8), +/-1.5; earlier scaled-photo reading 55.4
@@ -1212,22 +1213,24 @@ joints:
   note: remove the one Phillips screw (cover_screw datum); the cover pulls straight off the chassis; buttons are under it
 fidelity:
 - feature: height at the back
-  published_mm: 114.3
+  drawing_mm: 114.3
   model_mm: 114.3
   diff_pct: 0.0
 - feature: plate square ('4 in.', trade size)
-  published_mm: 101.6
+  drawing_mm: 101.6
   model_mm: 104.0
   diff_pct: 2.36
-  note: measured 104.0 +/- 0.5; real 4 in. square covers are 4.06-4.09 in.
+  note: measured 104.0 +/- 0.5 (bench 103.4 if centered, side photos 104.1 and 104.2); 4 in. covers are listed at 4.00 (Hubbell
+    8772) to 4.06 in. (Raco)
 - feature: total depth
-  published_mm: 53.975
+  drawing_mm: 53.975
   model_mm: 53.975
   diff_pct: 0.0
 - feature: envelope X x Y x Z
+  drawing_mm: 101.6 x 114.3 x 53.975 (size line, W x H x D)
   model_mm: 104.0 x 114.3 x 53.975 (plate width; housing 82.0 x 114.3 at the back, 77.4 x 109.7 at the front)
-fidelity_note: The size line's '4 in.' is the raised cover's trade size; the plate is drawn at its measured 104.0 (+2.4 %).
-  Height and depth match the size line exactly.
+fidelity_note: The size line's '4 in.' is the raised 4S cover's trade size; the plate measures 103.4 (bench) to 104.2 (side
+  photos) and is drawn at 104.0, +2.4 % over the size line, the one row past 2 %. Height and depth match the size line exactly.
 not_faithful:
 - 'Depth direction: the bench views are near-frontal, so silhouettes do not constrain depth (the sweep improves monotonically
   as the housing gets shallower). Depth follows the size line; the side photos agree within their perspective error.'

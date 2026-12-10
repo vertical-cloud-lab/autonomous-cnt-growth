@@ -52,7 +52,7 @@ The earlier model was a 101.6 x 114.3 x 54.0 box with a TEST button on the front
 | Dimension | Published | Measured | Model | Uncertainty |
 |---|---|---|---|---|
 | Height at the back | 114.3 (4 1/2 in.) | side photo 114.8 | 114.3 | exact |
-| Plate square | "4 in." trade size | 104.0 | 104.0 | ± 0.5 |
+| Plate square | "4 in." trade size (101.6; listed 4 in. covers run 4.00 to 4.06 in.) | 103.4 (bench, if centered), 104.1 and 104.2 (side photos) | 104.0 (+2.4 % over the size line) | ± 0.5 |
 | Total depth | 53.975 (2 1/8 in.) | 53.2 and 54.0 (side photos, camera fitted, depth free) | 53.975 | exact (± 0.8 rounding) |
 | Front face width x height | | 77.4 x 109.7 | 77.4 x 109.7 | ± 0.4, ± 0.7 |
 | Back width | | 80-83 (rear photo) | 82.0 | ± 1.5 |
@@ -142,9 +142,15 @@ wall looks about twice as deep, relative to the front, as in every other photo a
 ## Hand-offs for integration (not changed here)
 
 - `design/safety/cad/model.py` places the detector at the 4S box face (`at(dev, 0, 0, 53.975)`); the frame is
-  unchanged, so it still fits, and `H - 100 - 57.1` still puts the ceiling unit's top 100 mm below the ceiling.
-  For hydrogen the manual says to mount it "high on a wall or column (about one foot down from the ceiling)" and
-  gives about 900 sq. ft. of coverage per unit (p. 7); whether 0.1 m or 0.3 m is the integration pass's call.
+  unchanged, so it still fits: run on this geometry, all 11 of its checks pass (C1 zero overlaps, C4 the ceiling
+  unit 100 mm below the ceiling against its 300 mm limit, C11 the OX-6 at 1450 mm). For hydrogen the manual says
+  to mount it "high on a wall or column (about one foot down from the ceiling)" and gives about 900 sq. ft. of
+  coverage per unit (p. 7); C4's 300 mm limit already encodes that foot.
+- `design/safety/cad/library_parts.py --check` reads each `fidelity` row's `drawing_mm` and gates every
+  `diff_pct` at 2 %. The plate row (104.0 against the size line's nominal 4 in., +2.36 %) makes it exit 1; it
+  ignores `fidelity_note`, which `cad/library/check_fidelity.py` honors. Either honor the note there or accept the
+  row, then regenerate `design/safety/out/cad/library_fidelity.md` (its GD-6 and OX-6 rows go from 103.1 to
+  104.0 wide).
 - The box (4S, 2 1/8 in. deep, conduit knockouts) is contractor-supplied and not in the BOM; add it next to SF13
   and SF16 if the build buys it.
 - Keep the grille, the 10 side slots and the 5 bottom slots unobstructed, and leave about 40 mm in front of the

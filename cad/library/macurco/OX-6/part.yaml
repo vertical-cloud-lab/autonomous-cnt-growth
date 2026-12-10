@@ -231,21 +231,21 @@ joints:
   note: same as GD-6
 fidelity:
 - feature: height at the back
-  published_mm: 114.3
+  drawing_mm: 114.3
   model_mm: 114.3
   diff_pct: 0.0
 - feature: plate square ('4 in.', trade size)
-  published_mm: 101.6
+  drawing_mm: 101.6
   model_mm: 104.0
   diff_pct: 2.36
   note: OX-6 metric figure 10.2 cm; measured 104.0 +/- 0.5
 - feature: total depth
-  published_mm: 53.975
+  drawing_mm: 53.975
   model_mm: 53.975
   diff_pct: 0.0
   note: OX-6 metric figure 5.4 cm
-fidelity_note: 'As GD-6: the size line''s ''4 in.'' is the raised cover''s trade size; the plate is drawn at its measured
-  104.0.'
+fidelity_note: 'As GD-6: the size line''s ''4 in.'' is the raised 4S cover''s trade size; the plate is drawn at its measured
+  104.0 (+2.4 %, the one row past 2 %).'
 not_faithful:
 - The O2 sensor and its holder are drawn as GD-6's; the OX-6 board was not seen with the cover off.
 - 'Depth direction: the bench views are near-frontal, so silhouettes do not constrain depth (the sweep improves monotonically
