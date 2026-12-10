@@ -244,7 +244,7 @@ def main():
                           "armor ridges drawn as rings (main groove and interlock lip); BX armor is a helically wound strip, so the real ridges are a helix of unknown hand: in P1 the outline notches are under 0.3 px, too shallow to show a helix's half-pitch offset between the two outlines (recon/armor_check.py). The pitch (2.45) is fitted",
                           "whether the plain ring behind the knurl (2.1 long; P1 2.05 and 2.2, P5 1.2) belongs to the nut or to the connector body",
                           "which connector set a new unit ships with: the product photographs show round sleeves with a hole and a 2.45 mm armor pitch (modeled); the unit in Ocean's 2026 video has hexagonal sleeves and a finer armor (2.0 mm in V2)",
-                          "ORP-LWD-47 lens recess (3.0 +- 2): P3 resolves the bore wall but not its bottom edge",
+                          "ORP-LWD-47 lens recess (3.0 +- 2): P3 resolves the bore wall but not its bottom edge (picks give 1.25 to 12.27 mm; recon/lwd_bore_picks.py)",
                           "fonts and the logo (stand-ins at the measured positions and sizes)",
 "cable route and minimum bend radius (50, not published)",
                           "working distance measured from the barrel face (the drawing, the lens-barrel page and both brochures give WD 47 mm without its reference face)"],

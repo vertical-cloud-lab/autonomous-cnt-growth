@@ -199,8 +199,9 @@ target.
 - The armor's ridges, drawn as rings (a main groove and an interlock lip). BX armor is a helically wound
   strip, so the real ridges form a helix, of unknown hand: P1's outline notches (under 0.3 px) are too
   shallow to show a helix's half-pitch offset between the two outlines.
-- LWD-47 lens recess (3.0 ± 2). P3 shows the bore wall, but its bottom edge doesn't resolve: picks
-  scatter from 1 to 12 mm.
+- LWD-47 lens recess (3.0 ± 2). P3 shows the bore wall, but its bottom edge doesn't resolve: six picks
+  along it give 1.25 to 12.27 mm, falling steadily from pick to pick
+  ([`recon/lwd_bore_picks.py`](recon/lwd_bore_picks.py)).
 - Fonts and the logo.
 - Cable route and minimum bend radius (50; not published).
 - Whether the 47 mm working distance is measured from the barrel's front face. The drawing's text layer
@@ -302,6 +303,7 @@ from `build.DATUMS`:
 | `recon/p5_side_check.py`, `.json` | The brochure's side-on photo P5: proportions and the plug layout, no camera fit |
 | `recon/rescore_views.py`, `.json` | Every stored camera scored on the final geometry |
 | `recon/top_face_map.py`, `.json` | The engraving map (P1, written to `/tmp` only) and the kit label's corners (V2) on the top face |
+| `recon/lwd_bore_picks.py`, `.json` | The LWD-47 lens recess tried from P3's bore wall (not resolved) |
 | `recon/shaft_check.py`, `.json` | Method check: the shaft and the LWD-47 barrel read limb to limb in the stored cameras |
 | `recon/drawing_bottom_view.py`, `.json` | Which faces the drawing's isometrics show; the bottom cover's screws |
 | `recon/fit_dims.json` | The abandoned attempts |
@@ -325,7 +327,8 @@ PDFs in `/tmp` (their URLs are in `recon/views.yaml` and `recon/sources.yaml`):
   `side_residuals.py`, `armor_check.py`, `window_recess.py` and `rescore_views.py`. Two checks that had
   run from scratch scripts are now in the tree: `recon/shaft_check.py` reproduces the shaft readings
   exactly, and P3's barrel reads 25.621 in the stored camera (25.627 before the 16:16 re-fit of every
-  view); `recon/top_face_map.py` reproduces the kit label's corners exactly and redraws the engraving map.
+  view); `recon/top_face_map.py` reproduces the kit label's corners exactly and redraws the engraving map;
+  `recon/lwd_bore_picks.py` reproduces the bore picks' 1.25 to 12.27 mm.
 - The three fit-based tests (`intrinsics_checks.py`, `plug_f_sensitivity.py`, `closed_loop_width.py --all`)
   had been run before the model's last changes (nut length, sleeve taper, armor, bottom screws, cables,
   recess). Re-run on the final model, their results move by at most 0.03 mm and 0.001 in IoU, and no
@@ -334,4 +337,5 @@ PDFs in `/tmp` (their URLs are in `recon/views.yaml` and `recon/sources.yaml`):
   56.11) and V2's width sensitivity (0.156 to 0.155). The fits are deterministic: two runs of
   `plug_f_sensitivity.py` give the same file.
 - Not re-run: `fit_views.py` (the stored cameras, which `rescore_views.py` scores on the final model),
-  `vggt_intrinsics.py`, `segment_sam2.py` and `fit_dims.py` (the abandoned attempts).
+  `vggt_intrinsics.py`, `segment_sam2.py` and `fit_dims.py` (the abandoned attempts). The face-stripe
+  helix test (under "What didn't work") was run from a scratch script that is not in the tree.
