@@ -5,11 +5,13 @@
     ... --turntable /tmp/turntable.mp4   # also the turntable clip; its GIF goes to out/turntable.gif
     ... --ortho /tmp/hw-ortho            # bare orthographic views at 2:1 for the fidelity overlay (/tmp only)
 
-Writes render.png (the heater, the library's thumbnail) into --out (default: this folder) and
+Writes render.png (the heater, the library's thumbnail) into --out (default: this folder) and, below it,
 out/stage.png (the heater on its stage in the cell's -Z port), out/connector_joint.png (half sections
-through the feedthrough and connector) and out/views.png (face and side views
-with the dimensions as built) below it. Every image is a render of a reconstruction, not a photo, and
-says so.
+through the feedthrough and connector), out/views.png and out/views_photo-2000.png (face and side views
+with the dimensions as built), out/cutaway.png (the element's wire path) and out/p1_view.png (both
+variants at the camera fitted to HeatWave's product photo). The turntable runs 36 s: the -01, its
+cutaway, the photo-2000 variant, the stage building up and turning. Every image is a render of a
+reconstruction, not a photo, and says so.
 """
 from __future__ import annotations
 
@@ -266,7 +268,8 @@ def render_views(out: Path, ortho_dir: Path | None, dash="-01"):
              f"{dd['lead_end_+x']['point'][2]} mm"]
     for i, t in enumerate(lines):
         d.text((1000, 1260 - (3 - i) * 30 + 30), t, fill=(40, 40, 40), font=f)
-    caption(img, [f"HeatWave 102746{dash} reconstruction: orthographic views at the drawing's 2:1 scale (20 px/mm here)",
+    name = f"102746{dash}" if dash.startswith("-") else f"102746 {dash} variant"
+    caption(img, [f"HeatWave {name} reconstruction: orthographic views at the drawing's 2:1 scale (20 px/mm here)",
                   "Dimensions as built in build.py (z = 0 at the heating surface). Render of a reconstruction, not a photo; "
                   "HeatWave's own drawing is cited by URL in part.yaml, not reproduced.",
                   f"build.py at {commit()}"], 26)
@@ -330,8 +333,39 @@ def render_p1view(out: Path):
     sheet.save(out / "out" / "p1_view.png")
 
 
-def turntable(path: Path, seconds=24, fps=30, gif: Path | None = None):
-    """Heater alone (one turn), then the stage assembling from below, then one turn of the stage.
+def cutaway_parts(dash: str = "-01") -> dict:
+    """The heater with the -x, -y quarter of its alumina removed, so the wire's buried path shows; the element is
+    drawn in a warm color here so it reads against the alumina."""
+    import cadquery as cq
+    parts = H.heater(dash)
+    b = parts["heater_body"]["shape"].val()
+    cut = b.cut(cq.Solid.makeBox(20, 20, 60, cq.Vector(-20, -20, -50)))
+    parts["heater_body"] = dict(parts["heater_body"], shape=H.W(cut))
+    parts["heater_element"] = dict(parts["heater_element"], color="#b8864b")
+    return parts
+
+
+def render_cutaway(out: Path, dash: str = "-01"):
+    parts = cutaway_parts(dash)
+    pl = plotter(1600, 1200)
+    add_parts(pl, parts, tol=0.01)
+    pl.camera_position = [(-40, -52, 30), (0, 0, -4), (0, 0, 1)]
+    img = Image.fromarray(pl.screenshot(return_img=True))
+    pl.close()
+    d, p = H.spec(dash)
+    wl = H.wire_length(dash)
+    caption(img, [f"HeatWave 102746{dash} cut away: the element as one wire from lead to lead (wire drawn in a warm color)",
+                  f"{p.n_runs} runs in grooves; each run dives into the alumina at one end and passes under the rim at the "
+                  "other (as drawing 102746 rev A1's face view draws them), and buried turns join them. "
+                  f"Wire {wl['element_mm']:.0f} mm plus {wl['leads_mm']:.0f} mm of lead core; leads close-wound with a "
+                  "helical coil. The buried path is inferred (HeatWave draws no turns).",
+                  f"Render of a reconstruction, not a photo. build.py at {commit()}"], 26)
+    img.save(out / "out" / "cutaway.png")
+
+
+def turntable(path: Path, seconds=36, fps=30, gif: Path | None = None):
+    """The -01 with its thermocouple (one turn), a cutaway of its wire path, the photo-2000 variant, then the stage
+    assembling from below and one turn of it.
 
     Every mesh is added once and its actor moved or hidden per frame: clearing the plotter each frame
     loses the light kit and renders the parts flat."""
@@ -341,6 +375,8 @@ def turntable(path: Path, seconds=24, fps=30, gif: Path | None = None):
     tc = {k: dict(v, shape=v["shape"].translate((0, 0, H.datums("-01")["tc_bore"]["top_z"])))
           for k, v in H.thermocouple("-01", wire_tail=8).items()}
     heater.update(tc)
+    cutaway = cutaway_parts("-01")
+    photo = H.heater("photo-2000")
     stage = S.build(source="drawing")
     for k in list(heater):
         stage.pop(k, None)
@@ -350,54 +386,88 @@ def turntable(path: Path, seconds=24, fps=30, gif: Path | None = None):
     assert sorted(order) == sorted(stage), set(order) ^ set(stage)
     pl = plotter(w, h)
     ha = [pl.add_mesh(part_mesh(n, d, 0.01), color=d["color"], **LOOK) for n, d in heater.items()]
+    ca = [pl.add_mesh(part_mesh(n, d, 0.01), color=d["color"], **LOOK) for n, d in cutaway.items()]
+    pa = [pl.add_mesh(part_mesh(n, d, 0.01), color=d["color"], **LOOK) for n, d in photo.items()]
     sa = {n: pl.add_mesh(mesh(stage[n]["shape"], 0.03), color=stage[n]["color"], **LOOK) for n in order}
-    n1, n2, n3 = int(fps * seconds * 0.33), int(fps * seconds * 0.34), int(fps * seconds * 0.33)
+    frac = (8, 6, 6, 8, 8)
+    segs = [int(fps * seconds * f / sum(frac)) for f in frac]
+    edges = [int(v) for v in np.cumsum([0] + segs)]
     writer = imageio.get_writer(str(path), fps=fps, codec="libx264", quality=8, macro_block_size=16)
     frames_gif = []
-    for i in range(n1 + n2 + n3):
-        if i < n1:     # heater alone, one turn, at its part frame (heating surface z = 0)
-            a = 2 * math.pi * i / n1
+
+    def show(group):
+        for g, acts in (("heater", ha), ("cutaway", ca), ("photo", pa)):
+            for act in acts:
+                act.SetVisibility(bool(g == group))
+
+    for i in range(edges[-1]):
+        seg = int(np.searchsorted(edges, i, side="right") - 1)
+        j, n = i - edges[seg], segs[seg]
+        if seg == 0:     # heater alone, one turn, at its part frame (heating surface z = 0)
+            show("heater")
             for act in ha:
                 act.SetPosition(0, 0, 0)
             for act in sa.values():
                 act.SetVisibility(False)
+            a = 2 * math.pi * j / n
             r = 95
             pl.camera_position = [(r * math.cos(a - 1.1), r * math.sin(a - 1.1), 40), (0, 0, -18), (0, 0, 1)]
             label = "HeatWave 102746-01 button heater + 101689-01 thermocouple (reconstruction)"
-        else:          # heater at the stage's z_face; stage parts rise into place in turn, then one turn
-            j = i - n1
-            k = min(1.0, j / n2)
+        elif seg == 1:   # cutaway: swing across the removed quarter
+            show("cutaway")
+            a = math.radians(195 + 60 * j / n)
+            r = 70
+            pl.camera_position = [(r * math.cos(a), r * math.sin(a), 38), (0, 0, -5), (0, 0, 1)]
+            label = "Cut away: one Pt/Rh wire, runs in grooves, dives and buried turns (wire in a warm color)"
+        elif seg == 2:   # the photographed unit
+            show("photo")
+            a = -1.1 + math.pi * j / n
+            r = 95
+            pl.camera_position = [(r * math.cos(a), r * math.sin(a), 40), (0, 0, -18), (0, 0, 1)]
+            label = "photo-2000 variant, as measured on HeatWave's 2000 photo: Ø18.3 mm field, 12 runs, open bore, bent leads"
+        else:            # heater at the stage's z_face; stage parts rise into place in turn, then one turn
+            show("heater")
+            jj = i - edges[3]
+            n2 = segs[3]
+            k = min(1.0, jj / n2)
             for act in ha:
                 act.SetPosition(0, 0, S.S.z_face)
-            for idx, n in enumerate(order):
+            for idx, nm in enumerate(order):
                 u = min(1.0, max(0.0, (k - idx / len(order)) * len(order) / 2.0))
-                sa[n].SetVisibility(u > 0)
-                sa[n].SetPosition(0, 0, -120 * (1 - u) ** 2)
-            a = -1.0 + (2 * math.pi * (j - n2) / n3 if j >= n2 else 0.0)
+                sa[nm].SetVisibility(bool(u > 0))
+                sa[nm].SetPosition(0, 0, -120 * (1 - u) ** 2)
+            a = -1.0 + (2 * math.pi * (jj - n2) / segs[4] if jj >= n2 else 0.0)
             r = 330   # the whole CF 4.5 flange (z down to -122) stays in frame below the caption
             pl.camera_position = [(r * math.cos(a), r * math.sin(a), 60), (0, 0, -66), (0, 0, 1)]
-            label = ("Stage builds up: flange, posts, plate, shields, groove clamp, connectors, wiring" if j < n2
+            label = ("Stage builds up: flange, posts, plate, shields, groove clamp, connectors, wiring" if jj < n2
                      else "102746-01 on its stage: Accu-Glass 15D-4TC2P-450 flange, groove clamp, Mo shields")
         pl.render()   # screenshot() renders only on its first call; actor moves need an explicit render
         img = Image.fromarray(pl.screenshot(return_img=True))
-        caption(img, [label, f"Render of a reconstruction from HeatWave's and Accu-Glass's drawings, not a photo. {commit()}"], 22)
+        caption(img, [label, f"Render of a reconstruction from HeatWave's and Accu-Glass's drawings and HeatWave's photo, "
+                             f"not a photo. {commit()}"], 22)
         writer.append_data(np.asarray(img))
         if i % 3 == 0:
             frames_gif.append(img.resize((640, 360)))
     writer.close()
     pl.close()
-    frames_gif[0].save(gif or path.with_suffix(".gif"), save_all=True, append_images=frames_gif[1:], duration=100, loop=0)
+    out_gif = gif or path.with_suffix(".gif")
+    try:   # ffmpeg's palette keeps the GIF near 2 MB; PIL's quantizer makes it 3-4 times larger
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-vf",
+                        "fps=8,scale=560:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=96[p];"
+                        "[s1][p]paletteuse=dither=bayer:bayer_scale=4", str(out_gif)], check=True)
+    except (OSError, subprocess.CalledProcessError):
+        frames_gif[0].save(out_gif, save_all=True, append_images=frames_gif[1:], duration=100, loop=0)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=HERE)
-    ap.add_argument("--only", choices=["heater", "stage", "joint", "views", "p1"], action="append")
+    ap.add_argument("--only", choices=["heater", "stage", "joint", "views", "p1", "cutaway"], action="append")
     ap.add_argument("--ortho", type=Path, help="also save the bare orthographic views here (fidelity overlay)")
     ap.add_argument("--turntable", type=Path, help="write the turntable MP4 here (and a GIF next to it)")
     a = ap.parse_args()
     (a.out / "out").mkdir(parents=True, exist_ok=True)
-    todo = a.only or ["heater", "stage", "joint", "views", "p1"]
+    todo = a.only or ["heater", "stage", "joint", "views", "p1", "cutaway"]
     if "heater" in todo:
         render_heater(a.out)
     if "stage" in todo:
@@ -409,6 +479,8 @@ def main() -> int:
         render_views(a.out, None, "photo-2000")
     if "p1" in todo:
         render_p1view(a.out)
+    if "cutaway" in todo:
+        render_cutaway(a.out)
     if a.turntable:
         turntable(a.turntable, gif=a.out / "out" / "turntable.gif")
     print("done")
