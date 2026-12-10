@@ -4,7 +4,8 @@ BOM C20 (option, in-situ mass). Method: [`../../RECONSTRUCTION.md`](../../RECONS
 the first batch on PR 40 (resumed 2026-12-10).
 
 CI Precision publishes no drawing, no envelope and no CAD for the head; its brochure gives dimensions on request.
-The model is built from the maker's own photos, three published sizes and two calibrated cameras. Every number in
+The model is built from the maker's own photos, three published sizes and two calibrated cameras; a third photo,
+taken with the cover off from the same tripod as the first, lets the first camera measure the inside too. Every number in
 [`build.py`](build.py) is traced in [`part.yaml`](part.yaml) to a fit, a published value or a guess. Photos, PDFs
 and the video were read in `/tmp` only and are cited by URL (and timestamp) in
 [`recon/sources.yaml`](recon/sources.yaml); `recon/fetch_sources.py` re-downloads them and checks their hashes.
@@ -28,7 +29,9 @@ Side-by-sides with the photos were made in `/tmp` and are not committed.
 | Mounting holes (M6 clearance) | 7.3 at X +-74.95, Y -51.22 and 30.56 | 0.4, 1.0 | back-projected in P1 (the +X pair is mirrored) |
 | Clamp blocks | 15.9 x 12.1 x 9.0, inner end r 62.6 | 0.8, 0.6, 0.3, 1.0 | back-projected in P1 |
 | Connectors (two, on the -X face) | Y 43.07 and 9.61 (33.5 apart), Z 9.7 and 9.2, face 17.1 | 1.5 across the ray, 0.8 | back-projected in P1 at a 10.4 mm standoff |
-| Movement block, beam, coil | 62.0 x 48.5; beam 68.1; coil 39.1 | 0.4 to 0.5 | P7 scaled by the 80 mm wires |
+| Movement block (an upright plate) | 62.6 wide, 10.5 deep, 50.5 tall; face at Y -10.8 | 0.4, 1.0, 0.6, 0.6 | P8 through P1's camera; width from P7 |
+| Beam, coil | beam 68.1 long, ends 30.6 above the plate; coil 39.2 across at 25.8 | 0.4, 0.7 | P7, heights on P8's scale |
+| Two posts beside the movement | 5.0 x 50.8 at (-32.8, 34.2) and (46.2, 10.3) | 0.5, 0.8; 1, 2.4 | P8, bases on the plate top |
 
 The absolute scale is the one judgment call. The DISBAL controller (S3: 260 x 285 x 100 mm) calibrates P2,
 and P1 shares the head with it; at that scale the two S35 fittings, fitted at the published 80 mm spacing,
@@ -36,12 +39,22 @@ would sit 84 mm from the cover's axis, outside the cover. Requiring the beam to 
 shows it centered on the movement) gives k = 0.967 +- 0.0045 of the DISBAL scale. So either the DISBAL in the
 kit photo is 3.3 % smaller than its 2012 specification or the head stands that much nearer the camera.
 
+P8, CI's cover-off photo (also on CI Electronics' 2007 site), maps onto P1 by a single similarity (74 SIFT matches on
+the plate, connectors and fittings, 0.9 P1 px): the camera never moved, so P1's camera measures the interior at the
+final scale. The sample hang-down's hole in the plate top lands at (40.5, -18.4) +- (0.6, 0.9) against the model's
+(39.65, -18.29), and both wires within about 1 P8 px of the model's; at k = 1.0 they would sit 2.6 px further in, so
+P8 supports k to about 1 %. The movement block turned out to be an upright plate 10.5 mm thick (the first model guessed
+34.4), and two 5 mm posts stand beside it. P7's heights were first read with one scale and a 3.8 deg tilt taken from
+that guessed depth; with P8's depth and height, the block's top edges (4 px narrower at the back) put P7's camera
+0.78 m away and a plate screw seen in both photos puts it 0.2 m above the plate, which raises the beam by 2.6 mm.
+P7's own unit has no posts.
+
 ## What is still guessed
 
-The cover's wall (4.15 mm) and the role of the band under it; the ring's bore; the block toes over the
-ring's flange (stepped in P7, depth not seen); the connector standoff (10.4 +- 2.1 mm: the 13 mm bodies must clear the 18.93 mm plate, and the silhouette IoU stays within 0.01 from 6 to 20 mm), which slides both connectors along the P1 ray (Y -3.2 and Z +1.27 per mm), and their type; the +X mounting
-holes and the back-right block (mirrored); the S35 fitting's end below the O-ring and the hook wires; the
-movement block's depth and everything inside it. The NW10 port's depth along its camera ray is loose: the
+The cover's wall (4.15 mm) and the role of the band under it; the ring's bore (102 mm, at least 100.4 so the posts
+pass through it); the block toes over the ring's flange (stepped in P7, depth not seen); the connector standoff (10.4 +- 2.1 mm: the 13 mm bodies must clear the 18.93 mm plate, and the silhouette IoU stays within 0.01 from 6 to 20 mm), which slides both connectors along the P1 ray (Y -3.2 and Z +1.27 per mm), and their type; the +X mounting
+holes and the back-right block (mirrored); the S35 fitting's end below the O-ring and the hook wires; everything
+inside the movement block, how far the coil disc stands proud of it (4 mm) and the yellow strip on its top (not modeled). The NW10 port's depth along its camera ray is loose: the
 back-projection from its 30 mm OD and an arc fit land 33 mm apart on one ray; the silhouette fit, constrained
 to clear the +X fitting that hides the flange's right side, places it at (21.7, 8.7, -51.8), +-17 mm along the
 ray. That is the weakest mating feature; a dimensioned drawing from CI would settle it.
@@ -52,12 +65,16 @@ ray. That is the weakest mating feature; a dimensioned drawing from CI would set
 |---|---|---|---|---|
 | P1 kit photo | f 5351 +- 73 px, pp (1742, 624), joint fit | 0.72 px (117 residuals) | 0.972 (cover 0.994, plate 0.975, connectors 0.90, fittings 0.89 and 0.87, NW10 0.82) | 4.4 px, 1.1 mm |
 | P2 head and DISBAL | f 1369 +- 11 px, pp at the center | 1.09 px (68 residuals) | 0.971 (no fittings in this photo) | 0.6 px, 0.55 mm |
-| P7 cover off | scaled orthographic, 4.81 px/mm, 3.8 deg down | measured directly | movement 0.933, beam 0.942 | |
+| P8 cover off (from P1's tripod) | P1's camera and a similarity (x 2.548, 0.05 deg) | 0.9 P1 px (registration) | 0.944 (movement 0.967, posts 0.98 and 0.86, plate 0.95, fittings 0.91 and 0.89, NW10 0.86) | 2.3 px, 1.4 mm |
+| P7 cover off | 4.81 px/mm across at the wires; camera 0.78 m from the block, 0.2 m above the plate | measured directly | movement 0.946, beam 0.944 | |
 | P3 underside close-up | EXIF 70 mm; 2D scaling by the 32 mm disc | | | |
 | V1 Zaragoza video, 2:42.6 to 2:50.2 | head about 150 px across, hand-held | watched, not fitted | | |
 
-`recon/check_model.py` finds no interference above 0.5 mm3 in the covered or open state, and the 80 mm
-spacing, the NW10 30/10 mm and the S35 35 mm seat are exact in the model.
+`recon/check_model.py` finds no interference above 0.5 mm3 in the covered or open state, the interior (block,
+coil, beam, posts) fits inside the cover, ring and gasket with the cover on, and the 80 mm
+spacing, the NW10 30/10 mm and the S35 35 mm seat are exact in the model. In P8, the block's four fitted numbers come
+from that photo's mask (block IoU 0.978, against 0.803 for the first model), so its movement score is partly a fit;
+the plate, posts, connectors and underside are not.
 
 ## Rerun
 
@@ -65,9 +82,10 @@ spacing, the NW10 30/10 mm and the S35 35 mm seat are exact in the model.
 python recon/fetch_sources.py                                          # photos to /tmp/src
 python recon/calib_p2.py; python recon/joint_fit.py --scale disbal      # cameras and head (vision env)
 python recon/scale_from_hangdowns.py; python recon/measure_p1.py; python recon/fit_ring_circles.py
-python recon/measure_p7.py
 python recon/export_mesh.py /tmp/work/mesh                             # CadQuery env
 python recon/sam_masks.py /tmp/src recon/annotations/sam_prompts.json /tmp/work/sam
+python recon/check_p7_aspect.py /tmp/src
+for i in 1 2; do python recon/measure_p8.py /tmp/src /tmp/work/sam; python recon/measure_p7.py; done   # the pair agrees
 python recon/fit_nw10_silhouette.py /tmp/work/mesh /tmp/work/sam; python recon/fit_dog_azimuth.py /tmp/work/sam
 python recon/fit_connector_standoff.py /tmp/work/mesh /tmp/work/sam               # CadQuery env
 python recon/validate_views.py /tmp/work/mesh /tmp/work/sam; python recon/measure_p7.py --iou /tmp/work/mesh /tmp/work/sam

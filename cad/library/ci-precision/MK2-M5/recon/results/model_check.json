@@ -1,7 +1,93 @@
 {
  "interference": {
   "covered": [],
-  "open": []
+  "open": [],
+  "interior_inside_covered_head": [
+   {
+    "pair": [
+     "beam",
+     "cover"
+    ],
+    "volume_mm3": 0.0
+   },
+   {
+    "pair": [
+     "beam",
+     "ring"
+    ],
+    "volume_mm3": 0.0
+   },
+   {
+    "pair": [
+     "beam",
+     "gasket"
+    ],
+    "volume_mm3": 0.0
+   },
+   {
+    "pair": [
+     "coil",
+     "cover"
+    ],
+    "volume_mm3": 0.0
+   },
+   {
+    "pair": [
+     "coil",
+     "ring"
+    ],
+    "volume_mm3": 0.0
+   },
+   {
+    "pair": [
+     "coil",
+     "gasket"
+    ],
+    "volume_mm3": 0.0
+   },
+   {
+    "pair": [
+     "movement",
+     "cover"
+    ],
+    "volume_mm3": 0.0
+   },
+   {
+    "pair": [
+     "movement",
+     "ring"
+    ],
+    "volume_mm3": 0.0
+   },
+   {
+    "pair": [
+     "movement",
+     "gasket"
+    ],
+    "volume_mm3": 0.0
+   },
+   {
+    "pair": [
+     "posts",
+     "cover"
+    ],
+    "volume_mm3": 0.0
+   },
+   {
+    "pair": [
+     "posts",
+     "ring"
+    ],
+    "volume_mm3": 0.0
+   },
+   {
+    "pair": [
+     "posts",
+     "gasket"
+    ],
+    "volume_mm3": 0.0
+   }
+  ]
  },
  "published": {
   "hang_down_spacing_mm": 80.0,

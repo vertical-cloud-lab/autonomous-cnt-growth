@@ -40,6 +40,9 @@ FILES = [  # (id, url, local path, sha256 first 16)
      "media2/2018_05_Jagiellonian-Univ-Krakow-Press-Release-for-Website.pdf", "1914b1b2f6c76dc9"),
     ("P10", "https://web.archive.org/web/20240526132256if_/https://www.ciprecision.com/wp-content/uploads/2018/05/"
      "Stellenbosch-Univ-S-Africa-Case-Study.pdf", "pdf/S4_stellenbosch.pdf", "6ee4783bc5a82d82"),
+    ("P8b", "https://web.archive.org/web/20070320031228im_/http://www.cielec.com:80/images/microbalance_closup.jpg",
+     "wb/cielec_2007_microbalance_closup.jpg", "8a86d0046200bcfe"),
+    ("S15", "https://zaguan.unizar.es/record/106238/files/TESIS-2021-177.pdf", "thesis/TESIS-2021-177.pdf", "c95d2b0b92d81b7b"),
 ]
 PDF_IMAGES = [  # (id, pdf path, page index, image xref, output path)
     ("P9", "media2/2018_05_Univ-of-Aberdeen-Press-Release-for-Website.pdf", 2, 7,
@@ -48,6 +51,7 @@ PDF_IMAGES = [  # (id, pdf path, page index, image xref, output path)
      "media2/pdfimg/2018_05_AGH-Universi_p2_x5_500x375.png"),
     ("P12", "media2/2018_05_Jagiellonian-Univ-Krakow-Press-Release-for-Website.pdf", 1, 5,
      "media2/pdfimg/2018_05_Jagiellonian_p2_x5_450x600.png"),
+    ("P7t", "thesis/TESIS-2021-177.pdf", 71, 1775, "thesis/TESIS-2021-177_p72_x1775_600x477.png"),   # Fig. II-4 = P7
 ]
 VIDEO = ("V1", "https://www.youtube.com/watch?v=-bojdB_QKbo", "vid/V1_-bojdB_QKbo.mp4", "80f7707d814cb07a")
 

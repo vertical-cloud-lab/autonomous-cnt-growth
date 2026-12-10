@@ -1,28 +1,54 @@
 {
+ "px_per_mm_at_wires": 4.8138,
  "px_per_mm": 4.8138,
- "elevation_deg": 3.81,
- "movement_width": 62.01,
- "movement_height": 48.51,
+ "camera_to_face_mm": 775.0,
+ "camera_above_plate_mm": 205.0,
+ "f_px": 3693.0,
+ "top_edge_narrowing": 0.0134,
+ "px_per_mm_vertical_at_face": 4.6139,
+ "elevation_deg_at_block_top": 11.25,
+ "elevation_deg_at_plate": 14.79,
+ "from_p8": {
+  "front_y": -10.84,
+  "depth": 10.52,
+  "height": 50.5,
+  "screw_in_front_of_face_mm": 34.17
+ },
+ "movement_width": 62.61,
+ "movement_height": 50.5,
  "beam_length": 68.14,
- "beam_top_above_plate": 31.59,
- "beam_end_depth": 7.03,
- "beam_mid_depth": 12.96,
- "beam_end_center_above_plate": 28.08,
- "coil_diameter": 39.05,
- "coil_center_above_plate": 24.05,
+ "beam_top_above_plate": 34.23,
+ "beam_end_depth": 7.24,
+ "beam_mid_depth": 13.36,
+ "beam_end_center_above_plate": 30.64,
+ "coil_diameter": 39.23,
+ "coil_center_above_plate": 25.83,
+ "coil_center_x_from_beam_axis": 0.09,
+ "block_center_x_from_beam_axis": 0.09,
  "strip_width": 5.61,
  "strip_z_above_plate": [
-  6.97,
-  45.07
+  9.09,
+  47.99
  ],
  "strip_screws_above_plate": [
-  41.54,
-  35.08,
-  10.72
+  44.38,
+  37.79,
+  12.92
  ],
  "beam_center_x_px": 268.55,
  "block_center_x_px": 269.0,
- "uncertainty_mm": "+-0.4 for widths (+-1 px each edge plus the 0.5 % scale), +-0.5 for heights",
+ "uncertainty_mm": "+-0.4 across (+-1 px each edge, the 0.5 % scale and the perspective's +-0.2); heights +-0.6 (P8's block height) and +-0.3 for the camera's height",
+ "superseded_orthographic": {
+  "elevation_deg": 3.81,
+  "movement_width": 62.01,
+  "movement_height": 48.51,
+  "beam_end_center_above_plate": 28.08,
+  "coil_center_above_plate": 24.05,
+  "strip_z_above_plate": [
+   6.97,
+   45.07
+  ]
+ },
  "picks_px": {
   "wire_left_x": 76.0,
   "wire_right_x": 461.1,
@@ -52,7 +78,7 @@
   ]
  },
  "iou_by_region": {
-  "movement": 0.9331,
-  "beam": 0.9423
+  "movement": 0.9463,
+  "beam": 0.9444
  }
 }

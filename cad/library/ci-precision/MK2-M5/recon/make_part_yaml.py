@@ -34,6 +34,7 @@ def main(video_id: str = "iDwOWcwFxcA") -> None:
     S, J, RC, F = R("scale.json"), R("joint_disbal.json"), R("ring_circles.json"), R("p1_features.json")
     NW, DG, P7, V, MC = R("nw10_silhouette.json"), R("dog_azimuth.json"), R("p7_movement.json"), R("validation.json"), \
         R("model_check.json")
+    P8 = R("p8_interior.json")
     src = yaml.safe_load((HERE / "sources.yaml").read_text())
     k, ksd = S["k"], S["k_sd"]
     rel = ksd / k
@@ -101,12 +102,34 @@ def main(video_id: str = "iDwOWcwFxcA") -> None:
         dim("NW10 flange top center Y", B.NW_XY[1], "see X", "fit_nw10_silhouette.py", "low"),
         dim("NW10 flange top below the mounting face", -B.Z_NW_TOP, "+-7 (along the ray)", "fit_nw10_silhouette.py", "low"),
         dim("NW10 tube outer diameter", B.NW_TUBE_D, 1.0, "tube-to-flange width ratio 0.444 in P1 times the published 30 mm", "medium"),
-        dim("movement block width", B.MOVEMENT[0], 0.4, "measure_p7.py (P7 scaled by the 80 mm wires)", "high"),
-        dim("movement block height", B.MOVEMENT[2], 0.5, "measure_p7.py", "high"),
+        dim("movement block width", B.MOVEMENT[0], 0.4, "measure_p7.py: P7 across, scaled by the 80 mm wires and corrected for the "
+            "block's face standing 7.3 mm behind them (perspective); P8 alone gives 61.8 +- 1", "high"),
+        dim("movement block height", B.MOVEMENT[2], P8["block"]["sd"]["height"],
+            "measure_p8.py: fitted to P8's SAM 2.1 mask through P1's camera (the first model had 48.5 from P7 at an assumed 3.8 deg tilt)",
+            "high"),
+        dim("movement block depth (an upright plate)", B.MOVEMENT[1], P8["block"]["sd"]["depth"],
+            "measure_p8.py (the first model guessed 34.4)", "medium"),
+        dim("movement block face Y", B.MOVEMENT_YF, P8["block"]["sd"]["front_y"], "measure_p8.py", "medium"),
+        dim("movement block center X", B.MOVEMENT_XC, P8["block"]["sd"]["x_center"], "measure_p8.py (P7: -0.26)", "high"),
         dim("lattice beam length", B.BEAM_L, 0.5, "measure_p7.py", "high"),
-        dim("beam ends' center above the plate top", B.Z_BEAM - B.T, 0.5, "measure_p7.py", "high"),
+        dim("beam ends' center above the plate top", B.Z_BEAM - B.T, 0.7,
+            "measure_p7.py on P8's vertical scale, with the beam 7.3 mm in front of the block's face and P7's camera 0.2 m above the "
+            "plate; P8's hooks give 30.4 and 31.5 directly", "high"),
         dim("beam depth at the end / at the pivot", B.BEAM_END_H, 0.4, f"measure_p7.py (pivot {B.BEAM_MID_H})", "medium"),
         dim("coil disc diameter", 2 * B.R_COIL, 0.4, "measure_p7.py", "high"),
+        dim("coil disc center above the plate top", B.Z_COIL - B.T, 0.7, "measure_p7.py (disc face 4 mm proud of the block, guessed)",
+            "medium"),
+        dim("post at the counterweight side, base X", B.POSTS[0][0], P8["post_left"]["base_sd_xy"][0],
+            f"measure_p8.py: base back-projected onto the plate top (Y {B.POSTS[0][1]} +- {P8['post_left']['base_sd_xy'][1]})", "medium"),
+        dim("post at the sample side, base X", B.POSTS[1][0], P8["post_right"]["base_sd_xy"][0],
+            f"measure_p8.py (Y {B.POSTS[1][1]} +- {P8['post_right']['base_sd_xy'][1]})", "medium"),
+        dim("post diameter", B.POST_D, 0.5, f"measure_p8.py limbs ({P8['post_left']['diameter']} and {P8['post_right']['diameter']})",
+            "medium"),
+        dim("post height above the plate top", B.POST_H, P8["post_left"]["height_sd"],
+            f"measure_p8.py ({P8['post_left']['height_above_plate']} and {P8['post_right']['height_above_plate']})", "medium"),
+        dim("sample hang-down hole at the plate top, X (a check, not used)", P8["hole_sample"]["xyz"][0], P8["hole_sample"]["sd_xy"][0],
+            f"measure_p8.py: where the wire enters the plate, back-projected (Y {P8['hole_sample']['xyz'][1]} +- "
+            f"{P8['hole_sample']['sd_xy'][1]}); the model has {B.XB + B.S_HANG / 2:.2f} and {B.YB}", "check"),
     ]
     J1, J2 = J["P1_camera"], J["P2_camera"]
     vv = V["views"]
@@ -128,7 +151,22 @@ def main(video_id: str = "iDwOWcwFxcA") -> None:
                "note": "the head stands on the sweep without its fittings in P2, so the underside parts are left out"},
         "P7": {"what": "cover-off front view of the movement (scaled orthographic camera)",
                "iou_by_region": P7["iou_by_region"], "reprojection_rms_px": None,
-               "note": "measured directly at 4.81 px/mm (wires 80 mm apart), so the IoU checks the model, not an independent fit"},
+               "note": f"measured directly: {P7['px_per_mm']} px/mm across at the wires (80 mm apart), {P7['px_per_mm_vertical_at_face']} "
+                       f"px/mm of height at the block's face (calibrated on P8's block), camera {P7['camera_to_face_mm']:.0f} mm from the "
+                       f"face and {P7['camera_above_plate_mm']:.0f} mm above the plate; so the IoU checks the model, not an independent "
+                       "fit. Scored like for like with SAM's prompts (block, coil, beam, strip); P7's unit has no posts"},
+        "P8": {"what": "cover-off photo from P1's tripod (CI's 2023 products collage; the same frame as cielec.com's 2007 "
+                       "microbalance_closup.jpg)",
+               "camera": f"P1's camera followed by a similarity (scale {P8['registration_p8_to_p1']['scale']}, rotation "
+                         f"{P8['registration_p8_to_p1']['rotation_deg']} deg; {P8['registration_p8_to_p1']['inliers']} SIFT inliers on the "
+                         f"plate, connectors and fittings, {P8['registration_p8_to_p1']['median_residual_p1_px']} P1 px median residual)",
+               "iou": vv["P8"]["iou"], "iou_by_region": vv["P8"]["iou_by_region"],
+               "contour_mean_px": vv["P8"]["contour_mean_px"], "contour_p95_px": vv["P8"]["contour_p95_px"],
+               "contour_mean_mm": vv["P8"]["contour_mean_mm"], "reprojection_rms_px": None,
+               "mask": "SAM 2.1 hiera-large, nine part prompts joined (sam_masks.py)",
+               "note": "the movement block's four free numbers were fitted to this mask (block IoU "
+                       f"{P8['block']['iou_outside_beam_rows']} outside the beam's rows, {P8['block']['iou_previous_model']} for the first "
+                       "model), so the movement region is partly a fit; the plate, posts, connectors and underside are not"},
         "P3": {"what": "2011 underside close-up (EXIF 70 mm)", "iou": None,
                "note": "used for the flange disc, flange O-ring and clamp dogs, scaled by the 32 mm disc; no camera fitted"},
         "V1": {"what": "Zaragoza interview video, 2:42.6 to 2:50.2", "iou": None,
@@ -141,8 +179,17 @@ def main(video_id: str = "iDwOWcwFxcA") -> None:
         "P2": {"f_px": r2(J2["f"], 1), "f_sd_px": r2(J["P2_camera_sd"]["f"], 1), "cx": J2["cx"], "cy": J2["cy"], "k1": 0.0,
                "image": "744 x 388", "hfov_deg": r2(2 * math.degrees(math.atan(372 / J2["f"])), 1),
                "note": "principal point at the image center; calibrated on 12 DISBAL edges"},
-        "P7": {"model": "scaled orthographic", "px_per_mm": P7["px_per_mm"], "elevation_deg": P7["elevation_deg"],
-               "note": "the movement block's back top edge is only 2 px narrower than its front edge"},
+        "P7": {"model": "scaled orthographic with perspective corrections (measure_p7.py)", "px_per_mm_at_wires": P7["px_per_mm"],
+               "px_per_mm_vertical_at_face": P7["px_per_mm_vertical_at_face"], "f_px": P7["f_px"],
+               "camera_to_block_face_mm": P7["camera_to_face_mm"], "camera_above_plate_mm": P7["camera_above_plate_mm"],
+               "elevation_deg": [P7["elevation_deg_at_block_top"], P7["elevation_deg_at_plate"]],
+               "note": "the block's back top edge is 4 px narrower than its front top edge (294.5 of 298.5 px) over P8's block depth, "
+                       "which sets the distance; a screw on the plate, 34 mm in front of the block in P8 and 45 px below it in P7, sets "
+                       "the height; CI's web copy and the same photo in a 2021 thesis have the same aspect (check_p7_aspect.py), so the "
+                       "copy is not stretched. The first reading assumed a 34.4 mm deep block and 3.8 deg"},
+        "P8": {"model": "P1's camera (above) followed by a 2D similarity from P1's image to P8's",
+               "similarity_p8_to_p1": [[r2(v, 5) for v in row] for row in P8["registration_p8_to_p1"]["S"]],
+               "note": "P8 pixel -> P1 pixel: x1 = S[0] . (x8, y8, 1), y1 = S[1] . (x8, y8, 1)"},
         "P3": {"exif": "Canon EOS 5D Mark II, 70 mm, 36 x 24 mm sensor (3500 px: f = 6806 px)", "used": "2D scaling only"},
     }
     datums = {}
@@ -172,12 +219,19 @@ def main(video_id: str = "iDwOWcwFxcA") -> None:
                   "plate's planes; the base of the cover was read from five fitted circles; the NW10 depth along its camera ray and the "
                   "clamp dogs' azimuth were fitted to SAM 2.1 silhouettes; the fitting details came from the 2011 close-up P3 and the "
                   "movement and beam from the cover-off view P7 (scaled by the 80 mm wires). The model was then projected through each "
-                  "view's camera and scored against SAM 2.1 masks.",
+                  "view's camera and scored against SAM 2.1 masks. The cover-off photo P8 turned out to be shot from P1's tripod (one "
+                  "similarity maps its plate, connectors and fittings onto P1's), so P1's calibrated camera measures the interior too: "
+                  "the movement block (an upright plate " f"{B.MOVEMENT[1]} mm thick), two posts and the sample hang-down hole; P7's heights were then "
+                  "recalibrated on P8's block.",
         "scale": {"k": r2(k, 4), "k_sd": r2(ksd, 4),
                   "basis": "scale_from_hangdowns.py: the published 80 mm hang-down spacing with the beam centered on the cover axis in X "
                            "(+-2 mm); k multiplies the DISBAL-calibrated scale of the joint fit",
                   "implication": "if the head in P2 stands on the DISBAL's table, the DISBAL in that photo measures k x 260 x 285 x 100 "
-                                 "mm (251.5 x 275.6 x 96.7); or the head stands 3.3 % nearer the camera than the table contact implies"},
+                                 "mm (251.5 x 275.6 x 96.7); or the head stands 3.3 % nearer the camera than the table contact implies",
+                  "check_p8": f"P8's sample-side plate hole back-projects to X {P8['hole_sample']['xyz'][0]} +- {P8['hole_sample']['sd_xy'][0]}, "
+                              f"Y {P8['hole_sample']['xyz'][1]} +- {P8['hole_sample']['sd_xy'][1]} (model {B.XB + B.S_HANG / 2:.2f}, {B.YB}), "
+                              "and both wires land within about 1 P8 px of the model's; at k = 1.0 each would sit about 2.6 P8 px "
+                              "further in. Consistent with k = 0.967 to about 1 %."},
         "fitted_dimensions": dims,
         "reference_views": views,
         "intrinsics": intr,
@@ -200,22 +254,25 @@ def main(video_id: str = "iDwOWcwFxcA") -> None:
             "envelope_1pct": "plate 169.7 x 125.8 (+-0.6 % and +-0.7 %), height 79.9 (+-0.6 %), cover 118.9 (+-0.7 %): inside 1 %",
             "mating": "hang-down axes +-0.4 mm in Y and on the published 80 mm; S35 O-ring OD +-1.3 %; mounting holes +-1 mm (the +X pair "
                       "unseen); the NW10 port's position is the weak point: +-17 mm along one camera ray",
-            "silhouettes": f"P1 IoU {vv['P1']['iou']} (cover {vv['P1']['iou_by_region']['cover']}), P2 {vv['P2']['iou']}, P7 movement "
-                           f"{P7['iou_by_region']['movement']} and beam {P7['iou_by_region']['beam']}",
+            "silhouettes": f"P1 IoU {vv['P1']['iou']} (cover {vv['P1']['iou_by_region']['cover']}), P2 {vv['P2']['iou']}, P8 (cover off) "
+                           f"{vv['P8']['iou']}, P7 movement {P7['iou_by_region']['movement']} and beam {P7['iou_by_region']['beam']}",
             "self_check": "recon/check_model.py: no interference above 0.5 mm3 in either state; published sizes exact",
         },
         "guessed": [
-            "cover wall 4.15 mm and the band's role (the cover's rim rests on it); the ring's bore (100 mm)",
+            "cover wall 4.15 mm and the band's role (the cover's rim rests on it); the ring's bore (102 mm; at least 100.4 so the posts "
+            "pass through it)",
             "the block toes over the ring's flange (stepped in P7, depth not seen)",
             "the connector standoff (10.4 +- 2.1 mm, from the plate thickness) and the connector type (circular, DIN-style look); "
             "nothing behind the -X face",
             "the +X mounting holes and the back-right clamp block (mirrored, not seen)",
             "the S35 fitting below the O-ring (2.7 mm rounded end) and the hook wires' shape",
-            "the movement block's depth (from the beam's Y and the cover axis) and everything inside it",
+            "everything inside the movement block; how far the coil disc stands proud of it (4 mm); the yellow strip standing on its "
+            "top (seen in P8, not modeled)",
             "the NW10 tube length (follows the flange's fitted depth)",
         ],
-        "not_faithful": "The movement is a block with the coil, beam, pivot strip and wires on its front face: the optical detector, "
-                        "force coil internals, temperature control and wiring are not modeled. Labels and serial plates are not modeled.",
+        "not_faithful": "The movement is a block with the coil, beam, pivot strip and wires on its front face: the pivot mechanism, the "
+                        "strip's mounting, the optical detector, force coil internals, temperature control and wiring are not modeled, nor "
+                        "the yellow strip on the block's top. Labels and serial plates are not modeled.",
         "render": "render.png, render_open.png, render_underside.png and turntable.gif, made by recon/render.py; render.png's caption "
                   "names the commit of the model it shows",
         "youtube": {"video_id": video_id, "url": f"https://www.youtube.com/watch?v={video_id}", "privacy": "unlisted",

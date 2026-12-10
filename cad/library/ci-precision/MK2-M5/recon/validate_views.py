@@ -7,7 +7,9 @@ the photos, the contour distance between the two silhouettes, and the reprojecti
 
 The model is projected through each view's fitted camera (results/joint_disbal.json, rescaled by k from
 results/scale.json). P1 shows the whole covered head; in P2 the head stands on the table without its fittings, so
-the underside parts are left out. Overlays with the photos go to /tmp only. Writes results/validation.json."""
+the underside parts are left out. P8 is the cover-off photo from P1's tripod: the open-state model without the cover
+and ring, through P1's camera and the P1 -> P8 similarity (measure_p8.py). Overlays with the photos go to /tmp only.
+Writes results/validation.json."""
 from __future__ import annotations
 
 import json
@@ -24,8 +26,21 @@ from fitlib import Cam  # noqa: E402
 
 PROMPTS = json.loads((HERE / "annotations/sam_prompts.json").read_text())
 UNDERSIDE = {"fittings", "orings_black", "oring_green", "dogs", "nw10", "wires"}
-VIEWS = {"P1": {"W": 1881, "H": 1127, "roi": (1001, 0, 1881, 1127), "drop": set()},
-         "P2": {"W": 744, "H": 388, "roi": (0, 0, 744, 388), "drop": UNDERSIDE}}
+VIEWS = {"P1": {"W": 1881, "H": 1127, "roi": (1001, 0, 1881, 1127), "drop": set(), "mesh": "covered"},
+         "P2": {"W": 744, "H": 388, "roi": (0, 0, 744, 388), "drop": UNDERSIDE, "mesh": "covered"},
+         # P8: cover and base ring off, shot from P1's tripod; P1's camera then the P1 -> P8 similarity (measure_p8.py)
+         "P8": {"W": 432, "H": 320, "roi": (0, 0, 318, 300), "drop": {"cover", "ring", "gasket"}, "mesh": "open"}}
+
+
+class SimCam:
+    """A camera followed by a 2D similarity from its image to another (P1 -> P8)."""
+
+    def __init__(self, cam, S):
+        self.cam, self.S = cam, np.asarray(S, float)
+        self.Ai = np.linalg.inv(self.S[:, :2])
+
+    def project(self, X):
+        return (self.cam.project(X) - self.S[:, 2]) @ self.Ai.T
 
 
 def load_mesh(path):
@@ -86,9 +101,11 @@ def main(mesh_dir: str, sam_dir: str, overlay_dir: str | None = None) -> None:
     C1, C2 = J["P1_camera"], J["P2_camera"]
     cams = {"P1": Cam(C1["f"], C1["cx"], C1["cy"], C1["rvec"], C1["tvec"]),
             "P2": Cam(C2["f"], C2["cx"], C2["cy"], C2["rvec"], C2["tvec"])}
+    reg = json.loads((HERE / "results/p8_interior.json").read_text())["registration_p8_to_p1"]
+    cams["P8"] = SimCam(cams["P1"], reg["S"])
     tw2 = jf.p2_world(J["P2_head_pose"])
-    transforms = {"P1": lambda P: np.asarray(P) / k, "P2": lambda P: tw2(np.asarray(P) / k)}
-    mesh = load_mesh(Path(mesh_dir) / "mk2m5_covered.npz")
+    transforms = {"P1": lambda P: np.asarray(P) / k, "P2": lambda P: tw2(np.asarray(P) / k), "P8": lambda P: np.asarray(P) / k}
+    meshes = {m: load_mesh(Path(mesh_dir) / f"mk2m5_{m}.npz") for m in ("covered", "open")}
     # reprojection error of the fitted features, per view (the joint fit's residuals at its optimum)
     x = np.array(J["_x"]) if "_x" in J else None
     out = {"k": k, "views": {}, "reprojection": reprojection_by_view(J)}
@@ -96,7 +113,7 @@ def main(mesh_dir: str, sam_dir: str, overlay_dir: str | None = None) -> None:
     rb = J["rms_by_feature_px"]
     for v, cfg in VIEWS.items():
         cam = cams[v]
-        mm = raster(cam, mesh, cfg["W"], cfg["H"], transforms[v], cfg["drop"])
+        mm = raster(cam, meshes[cfg["mesh"]], cfg["W"], cfg["H"], transforms[v], cfg["drop"])
         sm = np.load(Path(sam_dir) / f"{v}_mask.npy").astype(np.uint8)
         x0, y0, x1, y1 = cfg["roi"]
         a, b = mm[y0:y1, x0:x1], sm[y0:y1, x0:x1]
@@ -115,11 +132,15 @@ def main(mesh_dir: str, sam_dir: str, overlay_dir: str | None = None) -> None:
         out["views"][v] = {"iou": round(inter / union, 4), "model_px": int(a.sum()), "photo_mask_px": int(b.sum()),
                            "contour_mean_px": round(md, 2), "contour_p95_px": round(p95, 2),
                            "px_per_mm_at_cover": round(px_mm, 3), "contour_mean_mm": round(md / px_mm, 2),
-                           "reprojection_rms_px": out["reprojection"][v]["rms_px"],
-                           "reprojection_n": out["reprojection"][v]["n"],
+                           "reprojection_rms_px": out["reprojection"].get(v, {}).get("rms_px"),
+                           "reprojection_n": out["reprojection"].get(v, {}).get("n"),
+                           "state": cfg["mesh"],
                            "reprojection_by_feature_px": feats,
                            "iou_by_region": regions,
                            "parts_left_out": sorted(cfg["drop"])}
+        if v == "P8":
+            out["views"][v]["registration_to_p1"] = {kk: reg[kk] for kk in ("scale", "rotation_deg", "inliers",
+                                                                             "median_residual_p1_px", "p90_residual_p1_px")}
         print(v, out["views"][v]["iou"], md, p95, px_mm)
         if overlay_dir:
             Path(overlay_dir).mkdir(parents=True, exist_ok=True)

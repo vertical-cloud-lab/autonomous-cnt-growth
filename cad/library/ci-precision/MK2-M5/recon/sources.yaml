@@ -41,6 +41,12 @@ documents:
     url: "https://www.ciprecision.com/wp-content/uploads/2018/05/<name>-Press-Release-for-Website.pdf"
     gives: "lab photos of MK2-M5 heads on brackets (P9, P11, P12); Jagiellonian: 'the weigh head and flasks have been surrounded by copper mesh'"
     confidence: context
+  - id: S15
+    what: "V. Martinez Hansen, PhD thesis 'Estudio del crecimiento de nanomateriales carbonosos sobre sustratos metalicos estructurados', Universidad de Zaragoza, 2021 (TESIS-2021-177; supervisors A. Monzon and C. Royo), section II.1.1.1, pp. 41-44 (PDF pp. 71-74)"
+    url: "https://zaguan.unizar.es/record/106238/files/TESIS-2021-177.pdf"
+    sha256_16: c95d2b0b92d81b7b
+    gives: "names the head 'C.I. Electronics Ltd. (U.K.), modelo MK2-M5 vacuum head': anodized aluminum, cylindrical, PTFE-lined inside; three ports in the underside, two for the hang-downs (counterweight on the left arm, sample on the right) and one feeding the N2 purge of the movement (so the NW10 is a purge inlet in that lab); 5 g sample, 500 mg maximum imbalance, 0.1 ug. Fig. II-3 is CI's covered-head photo; Fig. II-4 is P7 at 1.33x with the same aspect as CI's copy (an affine fit over 277 SIFT matches gives y/x 1.0024 +- 0.0004, check_p7_aspect.py), so P7 is not stretched; Fig. II-5 is a schematic, not to scale (its plate is 2.5x the hang-down spacing; the head's is 2.1x)"
+    confidence: high (text); schematic not to scale
 photos:
   - id: P1
     what: "Covered head from the front left and slightly above, underside visible (right half of a two-photo composite with the DISBAL)"
@@ -94,7 +100,8 @@ photos:
     url: "https://www.ciprecision.com/wp-content/uploads/2023/05/products-microbalances-v2.png"
     size: [432, 320]
     sha256_16: ddebe73d15effe4f
-    gives: "movement block standing on the plate, two vertical posts, connectors, clamps"
+    gives: "the head with its cover and base ring off, shot from P1's tripod (one similarity maps its plate, connectors and fittings onto P1: 74 SIFT inliers, 0.9 P1 px): P1's calibrated camera measures the movement block (an 11.7 mm thick upright plate), two posts beside it and the sample hang-down hole in the plate (measure_p8.py); scored as a fourth view"
+    also: "the same frame as CI Electronics' 2007 page image http://www.cielec.com/images/microbalance_closup.jpg (Wayback 20070320031228; 250 x 250 circular crop; sha256_16 8a86d0046200bcfe)"
   - id: P9
     what: "University of Aberdeen head on a stainless bracket, from above (press release p. 3, embedded image; site copy 589 x 441)"
     url: "https://www.ciprecision.com/wp-content/uploads/2018/05/Univ-of-Aberdeen-Press-Release-for-Website.pdf"
@@ -127,6 +134,7 @@ video:
     sha256_16: 80f7707d814cb07a
     timestamps: "2:42.6 to 2:50.2: hand-held views of a covered head on a blue wall bracket with the universal attachment below"
     searched: "YouTube searches 'CI Precision microbalance', 'CI microbalance head', 'CI Electronics microbalance', 'recording microbalance MK2', 'microbalanza CI Precision', 'Robal microbalance thermogravimetric' found no other video of a CI head; the maker's homepage video (2023/06/home-header-v6.mp4) shows weight sorters only"
+searched_2026_12_10_late: "Wayback CDX for cimicrobalances.com (a parked domain, no product images), ciprecision.com (2012 and 2015 carousel images: copies of P2, P5 and the hand-held movement) and cielec.com (CI Electronics, 2001 to 2009: an older head with glass hang-downs, a 2001 covered head 'within a metal vacuum enclosure' about 130 px across, and P8's frame as microbalance_closup.jpg); Zaragoza repository theses (S15)"
 not_found:
   - "A dimensioned drawing, published envelope or CAD of the head (the brochure says dimensions are on request)"
   - "Distributor pages with dimensions"

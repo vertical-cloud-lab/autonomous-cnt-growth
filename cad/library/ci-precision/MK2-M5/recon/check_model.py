@@ -47,6 +47,16 @@ def main() -> int:
                 if not ok:
                     fails.append(f"{state}: {a} x {b} {v:.2f} mm3")
         out["interference"][state] = rows
+    # the interior is drawn only with the cover off; with the cover on it must still fit inside the cover and ring
+    PC, PO = ({k: v[0] for k, v in B.parts(st).items()} for st in ("covered", "open"))
+    rows = []
+    for a in sorted(set(PO) - set(PC)):
+        for b in ("cover", "ring", "gasket"):
+            v = vol(PO[a], PC[b])
+            rows.append({"pair": [a, b], "volume_mm3": round(v, 2)})
+            if v > TOL or math.isnan(v):
+                fails.append(f"interior {a} x covered {b} {v:.2f} mm3")
+    out["interference"]["interior_inside_covered_head"] = rows
     # published dimensions
     xs = [B.XB - B.S_HANG / 2, B.XB + B.S_HANG / 2]
     out["published"]["hang_down_spacing_mm"] = round(xs[1] - xs[0], 6)

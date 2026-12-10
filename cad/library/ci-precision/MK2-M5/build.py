@@ -62,7 +62,7 @@ Z_S35_CENTER = (Z_ORING_TOP + Z_ORING_BOT) / 2 + math.sqrt(S35_R ** 2 - R_ORING 
 
 # ---------------------------------------------------------------- estimated or guessed (see part.yaml)
 COVER_WALL = 4.15        # guessed so the cover's rim rests on the spigot (bore 55.3 under the spigot's 56.3)
-RING_RI = 50.0           # guessed: the ring's bore
+RING_RI = 51.0           # guessed: the ring's bore; at least 50.2 so the posts (r 47.7 + 2.5, P8) pass through it
 GASKET_CS = 1.6          # black line at the ring's foot: modeled as a 1.6 mm cord, 0.5 mm proud (estimated)
 DISC_D, DISC_T = 32.0, 4.5     # fitting flange disc: 2011 close-up at the 80 mm scale (+-1.5)
 DISC_GAP = 3.5                 # green flange O-ring between the plate and the disc (P3 close-up, +-1)
@@ -75,20 +75,29 @@ DOG_AZ = 40.0                  # first dog of the +X fitting, deg from +X (+-15;
 NECK_D, Z_NECK_BOT = 15.3, Z_JUNCTION + 10.8   # neck and cone (2011 close-up proportions, +-1.5)
 Z_BALL_BOT = Z_ORING_BOT - 2.7     # rounded end below the O-ring (estimated)
 CONN_STANDOFF = 10.4     # connector front face from the -X face: +-2.1, bounded by the plate thickness (measure_p1.py)
-MOVEMENT = (62.0, 2 * (YC - YB) - 3.0, 48.5)   # movement block W x H from P7 (+-0.4, +-0.5); depth from YB and YC (guessed)
-# movement and beam, from the cover-off front view P7 scaled by the hang-down wires (80 mm = 385.1 px, 4.81 px/mm),
-# recon/measure_p7.py -> results/p7_movement.json (+-0.4 mm across, +-0.5 mm in height)
-Z_BEAM = T + 28.1        # height of the beam's ends, where the wire arms leave
-BEAM_L = 68.1            # lattice beam length
-BEAM_END_H, BEAM_MID_H = 7.0, 13.0   # arm depth at the end and at the pivot; the top chord is straight
-Z_COIL, R_COIL = T + 24.05, 19.5     # coil disc center and radius (39.1 mm across)
-STRIP_W, Z_STRIP = 5.6, (T + 7.0, T + 45.1)   # vertical pivot strip and its three screws
-Z_STRIP_SCREWS = (T + 41.5, T + 35.1, T + 10.7)
+# movement block, a 10.5 mm thick upright plate. P8 (cover off, P1's calibrated camera; recon/measure_p8.py) fits its
+# X center, face Y, depth and height (+-0.4, +-0.6, +-1.0, +-0.6) with the width from P7 (+-0.4; P8 alone 61.8 +- 1)
+MOVEMENT = (62.61, 10.52, 50.50)
+MOVEMENT_XC, MOVEMENT_YF = -0.30, -10.84
+# movement and beam from the cover-off front view P7 (recon/measure_p7.py -> p7_movement.json): across, the wires 80 mm
+# apart; heights on P8's block height; perspective from the block's top edges (camera 0.78 m from the face) and
+# the camera's height (0.2 m) from a plate screw seen in P7 and P8; the two scripts are run twice to agree
+Z_BEAM = T + 30.64       # height of the beam's ends, where the wire arms leave (+-0.7; P8's hooks give 30.4 and 31.5)
+BEAM_L = 68.14           # lattice beam length (+-0.4)
+BEAM_END_H, BEAM_MID_H = 7.24, 13.36  # arm depth at the end and at the pivot; the top chord is straight
+Z_COIL, R_COIL = T + 25.83, 19.62    # coil disc center and radius (39.23 mm across)
+COIL_PROUD = 4.0                     # the coil disc stands proud of the block's face (P8 shows its near rim; depth guessed)
+STRIP_W, Z_STRIP = 5.61, (T + 9.09, T + 47.99)   # vertical pivot strip and its three screws
+Z_STRIP_SCREWS = (T + 44.38, T + 37.79, T + 12.92)
+# two upright posts beside the movement (P8: bases back-projected onto the plate top, +-1.0 in X and +-2.4 in Y;
+# heights 50.97 and 50.61 +-0.8 from the vertical line through each base; 4.9 and 5.0 across)
+POSTS = ((-32.75, 34.19), (46.21, 10.31))
+POST_D, POST_H = 5.0, 50.8
 
 COLORS = {"plate": "#c4c7cb", "cover": "#d0d3d7", "ring": "#c3c6ca", "blocks": "#b0b3b7", "screws": "#6e7175",
           "connectors": "#b9b9b2", "fittings": "#c8cbcf", "orings_black": "#202020", "gasket": "#1a1a1a", "oring_green": "#2f7d4f",
           "dogs": "#8a8d91", "nw10": "#c0c3c7", "movement": "#a4a7ab", "beam": "#d4af37", "coil": "#b08d57",
-          "wires": "#444444"}
+          "wires": "#444444", "posts": "#76797d"}
 
 
 def _torus(r_mean: float, r_cs: float, z: float, x: float = 0.0, y: float = 0.0) -> cq.Workplane:
@@ -242,11 +251,18 @@ def _lattice_beam() -> cq.Workplane:
 
 def movement() -> dict[str, cq.Workplane]:
     mw, md, mh = MOVEMENT
-    y_front = YC - md / 2
-    blk = L.box(XC - mw / 2, XC + mw / 2, y_front, YC + md / 2, T, T + mh).edges("|Y").fillet(1.0)
-    blk = blk.cut(cq.Workplane("XZ").circle(R_COIL + 0.4).extrude(-4.0).translate((XC, y_front, Z_COIL)))
-    blk = blk.cut(L.cyl(4.0, T + mh - 3, T + mh + 1, XC - mw / 2 + 9, YC)).cut(L.cyl(4.0, T + mh - 3, T + mh + 1, XC + mw / 2 - 9, YC))
-    coil = cq.Workplane("XZ").circle(R_COIL).extrude(-3.5).translate((XC, y_front + 0.5, Z_COIL))   # in the recess
+    x0, y_front = MOVEMENT_XC, MOVEMENT_YF
+    blk = L.box(x0 - mw / 2, x0 + mw / 2, y_front, y_front + md, T, T + mh).edges("|Y").fillet(1.0)
+    ym = y_front + md / 2
+    blk = blk.cut(L.cyl(4.0, T + mh - 3, T + mh + 1, x0 - mw / 2 + 9, ym)).cut(L.cyl(4.0, T + mh - 3, T + mh + 1, x0 + mw / 2 - 9, ym))
+    coil = (cq.Workplane("XZ").circle(R_COIL).extrude(COIL_PROUD)        # XZ extrudes toward -Y: proud of the face
+            .translate((XB, y_front, Z_COIL)))
+    posts = None
+    for px, py in POSTS:
+        p = L.cyl(POST_D / 2, T, T + POST_H - POST_D / 4, px, py).union(
+            cq.Workplane("XY").sphere(POST_D / 2).translate((px, py, T + POST_H - POST_D / 2)).intersect(
+                L.cyl(POST_D / 2, T + POST_H - POST_D / 2, T + POST_H, px, py)))
+        posts = p if posts is None else posts.union(p)
     yb = YB + 0.5
     beam = _lattice_beam().translate((XB, yb, Z_BEAM))
     strip = L.box(XB - STRIP_W / 2, XB + STRIP_W / 2, YB - 0.5, YB + 0.5, *Z_STRIP)          # pivot strip (P7)
@@ -260,7 +276,7 @@ def movement() -> dict[str, cq.Workplane]:
         wire = L.cyl(0.25, -2.0, Z_BEAM - 3.2, xw, YB)
         w = arm.union(loop).union(wire)
         wires = w if wires is None else wires.union(w)
-    return {"movement": blk, "coil": coil, "beam": beam, "wires": wires, "screws": strip}
+    return {"movement": blk, "coil": coil, "beam": beam, "wires": wires, "screws": strip, "posts": posts}
 
 
 def parts(state: str = "covered") -> dict[str, tuple[cq.Workplane, str]]:
