@@ -1,0 +1,12 @@
+{
+ "matches": 1194,
+ "inliers": 665,
+ "rot_fit_deg": 3.5994363291025695,
+ "rot_matches_deg": 0.72892642915113,
+ "rot_diff_deg": 3.5360740077256225,
+ "transfer_median_px": 7.1243002093765915,
+ "transfer_rms_px": 8.77507014353065,
+ "transfer_p90_px": 11.777605828589088,
+ "n_transfer": 655,
+ "mm_per_px": 0.17749154249228222
+}

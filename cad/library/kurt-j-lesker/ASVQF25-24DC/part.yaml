@@ -64,11 +64,11 @@ dimensions:
     source: 'V1 at 3:53: edge circles at the face scale 82.5 to 84.8, 72.3 to 74.9 (bore), 55.0 to 57.9 (lip, deeper so a little larger) and the
     orifice 17.6 (deep; the 22 port bore); heights not visible', confidence: 'medium (diameters), low (heights)'}
 - {name: 'diaphragm', value_mm: '89.5 OD laid flat (molded flange clamped in the counterbore by the bonnet); 75 to 76 OD as mounted (the
-    rolled wall against the bore); its ring between plate and piston seals on the lip', uncertainty_mm: 1.5, source: 'V1 at 1:49 (flat, on
+    rolled wall against the bore); its ring between plate and piston seals on the lip', uncertainty_mm: 1.5, source: 'V1 at 1:49 (89.5 to 89.9 with the earlier 1:49 poses, 90.7 with the feature-checked one; inside the uncertainty); (flat, on
     the table, scale from the fitted camera: 455.3 px at Z 475.6 to 477.5 mm) and 5:30 (mounted, scale from the bonnet hex: 424.8 px)',
     confidence: medium}
 - {name: 'piston and plate', value_mm: 'piston 61 OD (cup 47 x 12 for the spring, 20 guide boss, height 15 agent-proposed); plate 54 OD x 3 on
-    the seat side, two screws through the diaphragm', uncertainty_mm: 2.0, source: 'V1 at 5:30 (piston, 357.9 px) and 1:49 (plate, 275.5 px)',
+    the seat side, two screws through the diaphragm', uncertainty_mm: 2.0, source: 'V1 at 5:30 (piston, 357.9 px) and 1:49 (plate, 275.5 px; 54.2 to 54.4 with the earlier 1:49 poses, 54.9 with the feature-checked one)',
     confidence: 'medium (diameters), low (heights)'}
 - {name: 'return spring', value_mm: '42.7 OD, free length 147, about 10 turns (14.6 pitch free), wire about 1.6; 45 long when closed, 35 open',
     uncertainty_mm: 1.0, source: 'V1 at 5:30, on the table: 248 x 855 px at the coil-side height, axis tilt 2.4 degrees; installed length from
@@ -110,18 +110,30 @@ fidelity:
       pinhole camera per frame (f, rotation, translation) fitted to the committed model''s silhouette by a 10-degree roll scan about the valve
       axis, Powell then Nelder-Mead on (1 - IoU) + 0.002 x mean outline distance, at half resolution. The same fitter and masks scored the
       first-pass model for comparison. No SfM: the camera is fixed overhead and the valve is moved by gloved hands, so there is no static
-      scene to match; the four independent fits share one focal length instead'
-    intrinsics: '1920 x 1080; f 2398 +/- 9 px (2386 to 2406 over the four frames; horizontal field of view 43.6 degrees), so one fixed zoom
-      for the whole video; principal point at the center, square pixels, no distortion modeled'
+      scene to match; the four independent fits share one focal length instead. Pose cross-check (recon/lg_*.py): DISK + LightGlue
+      (kornia 0.9.2) matches between frames on the valve mask (caps, elbow and gloves removed); each match is cast onto the model in
+      its frame''s fitted pose and projected through the other frame''s pose (transfer error, independent of both silhouettes). It found
+      the first 0:14 fit 61.5 degrees off (a hex-symmetric twin; transfer error 315 px); PnP from the 9:42 pose and a local silhouette
+      refinement replaced it, and moved 1:49 by 5.1 degrees (transfer 26.4 to 7.2 px)'
+    intrinsics: '1920 x 1080; f 2398 +/- 10 px (2386 to 2406 over 0:14, 2:56 and 9:42; horizontal field of view 43.6 degrees), so one
+      fixed zoom for the whole video; the 1:49 silhouette trades f against distance and gives 2447; principal point at the center, square
+      pixels, no distortion modeled'
     views:
-    - {view: 'V1 0:14', f_px: 2393, iou: 0.9689, iou_first_pass_model: 0.9669, outline_mean_px: 5.3, outline_median_px: 2.0, outline_rms_px: 9.1}
-    - {view: 'V1 1:49', f_px: 2406, iou: 0.9592, iou_first_pass_model: 0.9552, outline_mean_px: 24.1, outline_median_px: 6.0, outline_rms_px: 43.5,
-      notes: 'mask carries stray pieces near the diaphragm and the elbow; the median is the fair number'}
+    - {view: 'V1 0:14', f_px: 2401, iou: 0.9717, iou_first_pass_model: 0.9669, outline_mean_px: 4.9, outline_median_px: 2.0, outline_rms_px: 7.7,
+      reprojection: 'DISK + LightGlue matches to 9:42 cast through the model and both fitted poses: 5.2 px median, 5.8 rms, p90 8.1, 96 % within
+        10 px (2225 matches); independent of both silhouettes', notes: 'pose from PnP on the 9:42 matches (2101 of 2229 inliers, 1.5 px
+        median), then polished on the silhouette; the earlier fit (IoU 0.9689, f 2393) was a hex-symmetric twin 61.5 degrees off, and the
+        first-pass score is for that twin pose'}
+    - {view: 'V1 1:49', f_px: 2447, iou: 0.9607, iou_first_pass_model: 0.9552, outline_mean_px: 23.9, outline_median_px: 4.4, outline_rms_px: 43.7,
+      reprojection: 'matches to 9:42 through the model and both poses: 7.2 px median, 9.2 rms, p90 12.5 (1172 matches); the earlier pose
+        (5.1 degrees away, IoU 0.9592, f 2406) gave 26.4 px', notes: 'mask carries stray pieces near the diaphragm and the elbow; the median
+        is the fair number; f is weak here (it trades against distance)'}
     - {view: 'V1 2:56', f_px: 2406, iou: 0.9621, iou_first_pass_model: 0.9606, outline_mean_px: 6.7, outline_median_px: 2.8, outline_rms_px: 12.5,
       reprojection: 'six bonnet screw heads (brass, found near their projections): 7.3 to 18.0 px, rms 12.5 px (about 1.9 mm); independent of the
         silhouette'}
     - {view: 'V1 9:42', f_px: 2386, iou: 0.9737, iou_first_pass_model: 0.9687, outline_mean_px: 4.5, outline_median_px: 2.0, outline_rms_px: 7.8,
-      reprojection: 'label corners 11.5 px rms, center 10.8 px, after the label''s size and place were taken from this view (not independent)'}
+      reprojection: 'label corners 11.5 px rms, center 10.8 px, after the label''s size and place were taken from this view (not independent);
+        feature matches to 0:14 and 1:49 transfer at 5.2 and 7.2 px median (above)'}
     scales: 'table and face planes for the internals: 3:53, hex face 6.913 px/mm from two pairs of flats (646.9 and 652.7 px for 94.0); 5:30,
       bonnet hex 543.6 px for 94.0 (two pairs, 542.0 and 545.2), table 434 mm from the camera at f 2398; 1:49, table 475.6 to 477.5 mm from two
       camera fits'

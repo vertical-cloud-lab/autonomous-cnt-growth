@@ -46,8 +46,27 @@ and the side-port plate is unbolted. A fixed overhead camera films it all on one
 
 **Camera.** SAM 2.1 (small, CPU) masks of four frames; one pinhole camera per frame fitted to the model's
 silhouette (roll scan about the valve axis, then Powell and Nelder-Mead on 1 - IoU plus an outline term).
-The four fits agree on f = 2398 ± 9 px (1920 x 1080, 43.6 degrees across), so the zoom never changed.
+The fits at 0:14, 2:56 and 9:42 agree on f = 2398 ± 10 px (1920 x 1080, 43.6 degrees across), so the zoom
+never changed. The silhouette at 1:49 trades focal length against distance and gives 2447.
 SfM was not used: the camera is fixed and gloved hands move the valve, so there is no static scene.
+
+**Pose cross-check with feature matches.** DISK features matched by LightGlue (kornia 0.9.2), kept on the
+valve (masks minus caps, elbow and gloves), test the silhouette poses independently of the silhouettes:
+- **Transfer error.** Each match in one frame is cast onto the model in that frame's fitted pose and
+  projected through the other frame's pose.
+- **0:14 was wrong.** The first 0:14 fit was 61.5 degrees off about the valve axis: a hex-symmetric twin,
+  because the caps that would show where the side port points are left out of the score. Its transfer
+  error to 9:42 was 315 px.
+- **0:14 corrected.** PnP from the 9:42 pose (2101 of 2229 matches, 1.5 px median) put 0:14 within
+  1.2 degrees of 9:42, as the frames show. Polishing that pose on the silhouette gives IoU 0.9717, better
+  than the twin's 0.9689. The transfer error from 0:14 to 9:42 is then 5.2 px median, 5.8 rms, 96 % within
+  10 px (2225 matches; 0.18 mm/px).
+- **1:49 refined.** The same check moved 1:49 by 5.1 degrees: transfer error 26.4 down to 7.2 px median,
+  IoU 0.9592 up to 0.9607. With that pose, the flat diaphragm and plate read 90.7 and 54.9 (89.9 and 54.4
+  before), inside their stated uncertainties, so the model keeps 89.5 and 54.
+- 2:56 shares too little surface with 9:42 to match (17 matches). Its pose is checked by the bonnet screws
+  instead.
+- Scripts, prompts and fit results are in [`recon/`](recon/README.md); frames and masks are not committed.
 
 **What the video settled** (the outside):
 - The body is an extrusion with a boss on the side-port side. The boss is 80.6 mm wide, flush with
@@ -76,8 +95,8 @@ SfM was not used: the camera is fixed and gloved hands move the valve, so there 
 
 | Frame | f, px | IoU first pass | IoU now | Outline median, px | Outline rms, px | Reprojection |
 |---|---|---|---|---|---|---|
-| 0:14 | 2393 | 0.9669 | 0.9689 | 2.0 | 9.1 | |
-| 1:49 | 2406 | 0.9552 | 0.9592 | 6.0 | 43.5 (stray mask pieces) | |
+| 0:14 | 2401 | 0.9669 (twin pose) | 0.9717 | 2.0 | 7.7 | matches to 9:42 through the model: 5.2 px median, 5.8 rms (independent) |
+| 1:49 | 2447 | 0.9552 | 0.9607 | 4.4 | 43.7 (stray mask pieces) | matches to 9:42 through the model: 7.2 px median, 9.2 rms (independent) |
 | 2:56 | 2406 | 0.9606 | 0.9621 | 2.8 | 12.5 | six bonnet screws, rms 12.5 px (about 1.9 mm), independent |
 | 9:42 | 2386 | 0.9687 | 0.9737 | 2.0 | 7.8 | label corners 11.5 px rms (label fitted here) |
 
