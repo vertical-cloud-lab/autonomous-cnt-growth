@@ -167,7 +167,7 @@ features:
   green_power_button_right_side: {source: "S4 4:12 (pressed by hand)", confidence: medium}
   left_shoulder_gas_fitting: {source: "S3 ghost, S4 0:36; S8 Figs 20 and 21 and S9 Figs 28 and 29 (furnace cooling-gas inlet)", confidence: medium}
   furnace_lifts_then_tilts_back: {source: "S4 3:52-3:57, S11 13:58.5-14:02.5, S8 Figs 25 to 34; S5 2:45 and S6 1:57 (bore faces forward when open)", confidence: medium, note: "replaces the rear hinge of the earlier model"}
-  furnace_opened_by_hand: {source: "S4 3:52-3:57, S11; no furnace control on the touch screen (S6 1:36); S8 p. 55 'Close and lock the furnace'", confidence: medium, note: "an open furnace stops the GCA or ACS and turns the heaters off (S8 p. 55), so the instrument senses it"}
+  furnace_opened_by_hand: {source: "S4 3:52-3:57, S11; no furnace control on the touch screen (S6 1:36); S8 pp. 56-57 'Close and lock the furnace', 'Unlock and open the furnace'", confidence: medium, note: "an open furnace stops the GCA or ACS and turns the heaters off (S8 p. 56), so the instrument senses it"}
   furnace_front_notch_and_latch: {source: "S3, S4 3:57", confidence: low}
   knurled_knobs_collar_both_sides: {source: "S4 0:33.8 (both), S3 and S4 1:30 (right)", confidence: medium, note: "function not stated by TA"}
   cooling_gas_port_on_top: {source: "S3 dma-850-7, GCA/ACS images with the hose at the top", confidence: low}
@@ -244,7 +244,7 @@ datums:
   service: {power_control_box: [180.0, 430.0, 250.0], table: [890.0, 610.0], wall_gap_min: 310.0}
 automation_notes:
   - "The furnace is opened and closed by hand in two moves (S4 3:52-3:57, S11 13:58.5-14:02.5, S8 pp. 42 to 46): unlock the front latch, lift the hood 65 mm straight up its guide, then tilt it back 82.9 deg about the carriage pivot; closing is the reverse (tilt forward while raised, slide down, lock). A robot needs both moves, not one swing, or TA has to fit a motorized lid. Ask TA which, and about the warranty."
-  - "The instrument already senses an open furnace (S8 p. 55: the GCA or ACS stops and the heaters turn off while it is open). Ask TA whether TRIOS reports that state; the supervisor should read it, not infer it."
+  - "The instrument already senses an open furnace (S8 p. 56: the GCA or ACS stops and the heaters turn off while it is open). Ask TA whether TRIOS reports that state; the supervisor should read it, not infer it."
   - "In TA's 3-point clamp the moving part is a loop: the specimen is threaded through its window along its length, not dropped in from above. The loading path above does that; a gripper needs a free overhang to hold, so the foil is span + 30 mm."
   - "The loading nose and both supports touch the specimen across its full width; REQ-507's bare-foil contact needs bare stripes at the three contact lines."
   - "TA's clamps are 3-point only (no 4-point fixture), so REQ-507's four-point mode is not met by the DMA."
