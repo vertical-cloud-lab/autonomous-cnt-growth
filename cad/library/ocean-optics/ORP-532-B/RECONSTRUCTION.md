@@ -28,7 +28,8 @@ details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch and an 18 mm
    Video frames were fetched through the lab Pi (exit network BYU) and kept in `/tmp`. **There are two
    product photographs, not four:** P2 is P1 at 0.400 scale, and P4 is P3 at 1.122 (SIFT similarity,
    0.30 and 0.55 px rms, in `recon/plug_detail.json`). P2 is therefore a resolution check, not an
-   independent view; the independent views are P1, P3 and the video frames.
+   independent view; the independent views are P1, P3 and the video frames, with P5 (a small side-on
+   photo in the brochure) as a check that needs no camera.
 3. **Cameras** ([`recon/fit_views.py`](recon/fit_views.py), [`recon/contour.py`](recon/contour.py)).
    Each camera is a pinhole with the principal point at the image center and no distortion. Pose and focal
    length f come from keypoints or a look-at start, then a coarse IoU search, then **contour least
@@ -40,13 +41,15 @@ details were fitted: it shows 40 knurl flutes, a 1.3 mm armor pitch and an 18 mm
 4. **Measurements in the calibrated views**:
    - [`recon/plug_profile.py`](recon/plug_profile.py): radius profiles along each plug axis, read from the
      outer limb. The two plugs are the same part, so r_exc + r_col cancels a shared pose error. A blurred
-     step model then gives the diameters and step positions.
+     step model then gives the diameters. Its step positions average the two plugs, which sit 3.6 mm
+     apart in P1, so the steps come from each plug's own profile instead (next item).
    - [`recon/plug_detail.py`](recon/plug_detail.py): every P1 pixel on the plugs is back-projected onto the
      model's stepped plug surfaces (ray-cylinder intersections, the other plug and the body as occluders)
      and unwrapped to (z, θ). Periodograms of the unwrapped intensity give the knurl's flute count and
      extent and the armor's pitch. Dark blobs give the sleeve holes. The step model fitted to each plug's
      own profile gives its step positions, fitted in a window around each step with a sloped level on
-     each side (`local_steps`). As a closed-loop check, the same analyses run on the model's render
+     each side (`local_steps`); the sleeve's taper is a linear ramp blurred like the same plug's nut step
+     (`taper_fit`). As a closed-loop check, the same analyses run on the model's render
      through P1's camera return 31 flutes (model 30) and a 2.45 mm pitch (model 2.45). The armor window
      starts 1.4 mm behind the armor; one that reaches into the taper reads the render's pitch 2 % long.
    - [`recon/side_residuals.py`](recon/side_residuals.py): signed residuals along each body edge test the
@@ -88,10 +91,11 @@ and V2 the keypoints were rough starting points, weight 0.05.
 | V2 0:06.5 | video frame, 1920 x 1080 | 1836 (VGGT); 1663 free | IoU flat over 1600 to 2740 | 0.973 (0.971 free) | 1.28 / 2.2 | 4.7 (median 0.8) | 4 rough starts | plugs (check), kit label, width and length |
 | V1 0:22.5 | video frame, 1920 x 1080 | 1898 (VGGT); free fit runs to orthographic | none | 0.896 (0.948 free) | 4.85 / 10.8 | 6.3 (median 3.9) | 4 rough starts | not used: no dimension taken |
 
-The cameras were fitted before the nut-length correction (16.0, was 18.0). Scored on the final geometry
-with the same cameras ([`recon/rescore_views.py`](recon/rescore_views.py)), every view keeps its IoU to
-within 0.0001: P1, P2 and the video frames hide the plugs, and P3 and P4 exclude them. Refitting P3
-and P4 moved f by at most 0.6 % and IoU by less than 0.001, so the stored fits were kept.
+The cameras were fitted before the plug corrections (nut 16.0, was 18.0; taper 3.4; armor from z = −101.9).
+Scored on the final geometry with the same cameras ([`recon/rescore_views.py`](recon/rescore_views.py)),
+every view keeps its IoU to within 0.0001: P1, P2 and the video frames hide the plugs, and P3 and P4
+exclude them. Refitting P3 and P4 after the nut correction moved f by at most 0.6 % and IoU by less
+than 0.001, so the stored fits were kept.
 
 **Intrinsics.** VGGT gives 1868 px for V2 (five frames, spread 88) and 1898 px for V1 (spread 71), a
 horizontal field of view of 54°. V2's silhouette IoU profile peaks at 1852 px, in agreement. In the
@@ -105,9 +109,7 @@ the silhouette fits as well there, IoU 0.9856 against 0.9857) but not for P3. Th
 1174 in P3 pixels), and the fit at that f drops to IoU 0.925. P3's principal point and aspect were also
 tested: the image center and the photo as delivered fit best. VGGT returns about 48.6° for both cut-outs,
 which looks like its prior, so it is a weak check here. P3's f stays uncertain, but it changes no
-dimension of the model: P3 only checks the LWD-47's drawn geometry.
-The dimensions don't depend on that choice, because they come from silhouettes that fit equally well
-either way. Distortion isn't modeled.
+dimension of the model: P3 only checks the LWD-47's drawn geometry. Distortion isn't modeled.
 
 ## Fitted dimensions
 
@@ -146,9 +148,9 @@ Against the guide's targets: the envelope and mating features (body, boss, M7 se
 barrel, collar) are Ocean's drawn values. The photos are consistent with them, the drawn diameters to
 1 % (shaft, barrel), the body's width only to ±0.4 mm (the closed-loop test). Of the visible features
 that are not drawn, the plug grip and sleeve meet the 2 % target, counting P1's ±3 % focal-length
-uncertainty ([`recon/plug_f_sensitivity.py`](recon/plug_f_sensitivity.py)). The knurl, the band length, the armor
-pitch, the plain ring, the taper and the holes are now measured, to between 5 and 30 %. The armor diameter (3 %) and the estimates
-below don't meet the target.
+uncertainty ([`recon/plug_f_sensitivity.py`](recon/plug_f_sensitivity.py)). The knurl, the band length,
+the armor pitch, the plain ring, the taper and the holes are now measured, to between 5 and 30 %. The
+armor diameter (3 %) and the estimates below don't meet the target.
 
 ## What the evidence pins down, and what is still guessed
 
