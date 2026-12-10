@@ -10,7 +10,8 @@ heating surface, +Z out of it, and the leads in the y < 0 half (see `../part.yam
 |---|---|---|
 | `heatwave_102746-01.step` | 102746-01 (1.00 in. stem), three named solids: alumina body, Pt/Rh element, leads | `build.py --export` |
 | `heatwave_102746-02.step` | 102746-02 (0.40 in. stem), same structure | `build.py --export` |
-| `stage.png` | the -01 on its stage in the growth cell's -Z port (cross arm cut away, carrier translucent) | `render.py` |
+| `stage.png` | the -01 on its stage in the growth cell's -Z port (cross arm cut away, carrier translucent); Accu-Glass parts as reconstructed (`build(source="drawing")`) | `render.py` |
+| `connector_joint.png` | half sections through the 100800 feedthrough and 100970 connector: pins in the sockets, conductors in the crimp barrels | `render.py` |
 | `views.png` | orthographic face and side views at 20 px/mm with the dimensions as built | `render.py` |
 | `turntable.gif` | 640 x 360 GIF of the 24 s turntable clip (heater, stage building up, stage turn); the 1280 x 720 MP4 is linked from `../README.md` | `render.py --turntable` |
 
@@ -25,4 +26,5 @@ gifsicle -O3 --lossy=60 --colors 128 $D/out/turntable.gif -o $D/out/turntable.gi
 
 Parameters: the defaults in `build.py` (`Params`, `DASHES`) and `stage.py` (`StageParams`); nothing
 was overridden. Every image is a render of a reconstruction, not a photo, and says so on the image.
-HeatWave's drawings are cited by URL in `../part.yaml` and not reproduced here.
+HeatWave's and Accu-Glass's drawings are cited by URL in `../part.yaml` and not reproduced here; the
+renders use the reconstructions, never Accu-Glass's STEP files.

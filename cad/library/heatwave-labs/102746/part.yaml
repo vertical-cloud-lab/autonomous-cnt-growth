@@ -98,11 +98,49 @@ mating:   # what the heater joins, with this repo's choice for the growth cell (
     - {vendor: Thermo Fisher Scientific, pn: "010044.GH", what: "molybdenum foil, 0.25 mm (0.01 in.) thick, annealed, 99.95 % (metals basis), 100 x 100 mm (Thermo Scientific Chemicals, ex Alfa Aesar)", use: "two Ø40 mm radiation shields (BYU shop)", qty: 1, price_usd: 81.40, price_note: "list; $69.65 online offer to 2026-12-28", link: "https://www.thermofisher.com/order/catalog/product/010044.GH"}
   stage_not_found:
     - "McMaster-Carr blocks both the runner and the lab Pi's browser ('Access has been restricted', 2026-12-10), so no McMaster part number is verified here; Accu-Glass (already a BOM vendor) covers the hardware and stock, with a vented fastener in every blind hole"
-  in_vacuum_connector: {part: "Accu-Glass 100970 (2 TC pair and 2 power, female, PEEK)", link: "https://www.accuglassproducts.com/thermocouple/uhv-components/2-tc-2-power-connector-female", price_usd: 203.00, read: 2026-12-10}
+  in_vacuum_connector: {part: "Accu-Glass 100970 (15D-4TC2P-PKS: 2 TC pairs and 2 power, female, PEEK, captive vented 4-40 screws; 250 C)", link: "https://www.accuglassproducts.com/thermocouple/uhv-components/2-tc-2-power-connector-female", price_usd: 203.00, read: 2026-12-10, page: "Number Contacts: 6, 2-TC pairs and 2-Power; assembly drawing A100970"}
+  contacts:   # A100970 parts list; the page lists the six contacts but also sells them separately: ask whether the 100970 ships with them
+    - {vendor: Accu-Glass, pn: "100980", what: "Chromel T-1 female socket (+ leg of Type K), 5 per pack", use: "Chromel leg of the 101689", price_usd: 78.00, link: "https://www.accuglassproducts.com/electrical-contacts/040-diameter-t1/female-chromel-tc-contacts"}
+    - {vendor: Accu-Glass, pn: "100990", what: "Alumel T-1 female socket (- leg of Type K; magnetic, A100970's own check), 5 per pack", use: "Alumel leg of the 101689", price_usd: 78.00, link: "https://www.accuglassproducts.com/electrical-contacts/040-diameter-t1/female-alumel-tc-contacts"}
+    - {vendor: Accu-Glass, pn: "101000", what: "T-3 power socket, female (PS-5), for 12 AWG: wire well Ø0.100 in., BeCu retention clip, 0.86 in. long (outline 101000 rev C), 5 per pack", use: "the two heater power runs", price_usd: 53.00, link: "https://www.accuglassproducts.com/thermocouple/uhv-components/standard-contacts-t3-12-awg-female", fit_note: "our copper is 16 AWG (0.050 in.): folded double (0.100 in.) it fills the 0.100 in. well, the way A100970 step 3 folds stripped ends; confirm with Accu-Glass and pull-test the crimp (POC)"}
+  crimp_tools:   # needed unless the lab has them or Accu-Glass terminates the wires
+    - {vendor: Accu-Glass, pn: "100190", what: "crimp tool, T-1 contacts", price_usd: 1074.00, link: "https://www.accuglassproducts.com/electrical-contacts/040-diameter-t1/crimp-tool-t1"}
+    - {vendor: Accu-Glass, pn: "101080", what: "crimp tool, T-3 contacts (DCT-3)", price_usd: 1015.00, link: "https://www.accuglassproducts.com/thermocouple/uhv-components/crimp-tool-t3"}
+  accu_glass_cad:   # used by stage.py when cached; not committed (see terms)
+    terms: >-
+      Accu-Glass publishes a STEP file and an outline drawing on each product page's Downloads tab. The drawings say
+      "Proprietary and Confidential ... Any reproduction, in part or as whole, without the written permission of
+      Accu-Glass Products, Inc., is strictly prohibited", and no license grants redistribution, so nothing of theirs is
+      committed: `python stage.py --fetch` downloads the STEP files into the ignored cad/vendor-cache/accu-glass/<pn>/ and
+      checks each sha256; committed renders use the reconstructions (build(source="drawing")).
+    fetched: 2026-12-10 (plain HTTPS from the runner, no sign-in)
+    files:
+      - {pn: "100800", step: "https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100800_agp_3.zip", zip_sha256: 8b12c04aabfee434d36262b1363466eb726a772b0c8e18c5946e43ed3ef6f938, member: "100800 AGP.stp", sha256: 0491e3623d22f97e33e816097749e73bbab35697887863e177fe9dea95cf042a, outline: "https://api.swarm.accuglassproducts.com/sites/default/files/PDF/Partpdf/100800_3.pdf", outline_sha256: d163b7727fdd6cb5267005bad1e3dcc9d97e0c22c528a4ec2080dd8d90f2fc4c, insert_drawing_sha256: "4d8d82bd981ad1b778a422e7b9f209122a9c302f3659555130f079fde0513e9a (EAG-15D)"}
+      - {pn: "100970", step: "https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100970_3.zip", zip_sha256: a779d1e210caf90e836e6e52de73b91e4dc2369376ba051fac6a86a77e407d92, member: "100970.stp", sha256: c25417190a1e4684560971bd39a8eaf87fd62f95bed302546371cb62286d23dc, outline: "https://api.swarm.accuglassproducts.com/sites/default/files/PDF/Partpdf/100970_3.pdf", outline_sha256: edcd49a5b17a3b7753028758af4564db92a125f77b9113b606defada31219dce, assembly_drawing_sha256: "8f57767b900b5016da8639dde42dbc71c68463c049bed9fbfc0476e312f0b8ed (A100970)"}
+      - {pn: "100980", step: "https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100980_3.zip", zip_sha256: 8b5c07282dc992b05a2183a206259986464093ee4e77eb3c996648f0f55b7da9, member: "100980.stp", sha256: 429080a4c541aa6ab2e15a7a6bbd39bb8e474a7ce6744836a575f08443a0642b, outline: "https://api.swarm.accuglassproducts.com/sites/default/files/PDF/Partpdf/100980_3.pdf", outline_sha256: c54d0f32d96c899eee2326a59ee7c87ccf48f8762767d5fcc3a6cf4d502fecff}
+      - {pn: "100990", step: "https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100990_3.zip", zip_sha256: bffc30ec7432f57d3e5c800a2b23215626f22e1a71af5ff1c31625c9713261d4, member: "100990.stp", sha256: 44c6493db6bba629edd4eafcc33dcdc8c326eac50713d51ce6454649777e6ef5, note: "same solid as the 100980 (18.3 mm3, 13.28 mm long)"}
+      - {pn: "101000", step: "https://api.swarm.accuglassproducts.com/sites/default/files/models/step/101000_3.zip", zip_sha256: 416bd46719067604b192fb8f27f0c2df1446db49960e02a3f4fcafbc12708b2d, member: "101000.stp", sha256: fe4c466f94e4471fb48098ee61c637d14b6262b382958a0e8eab561e62d2a159, outline: "https://api.swarm.accuglassproducts.com/sites/default/files/download/outline/101000.pdf", outline_sha256: 83530628e35c242bc77873c8664dfa303f1163213da598830cb9cad4d12efb2f}
+    reconstruction_fidelity:   # stage.py fidelity(): reconstruction against the STEP, same placement
+      "100800": "extents 113.54 x 113.54 x 19.05 mm vs 113.54 x 113.54 x 19.02 (+0.1 %); volume +0.9 % (bolt holes, counterbore, knife edge, insert pocket, slot, D-cavity, jack holes, air-side boss)"
+      "100970": "extents 40.52 x 12.06 x 24.39 mm vs 40.51 x 12.07 x 24.38 (0.0 %); volume -0.9 % (nose drawn round-ended inside the D-cavity; the STEP's screw bosses left out)"
+      "100980/100990": "extents 2.12 x 2.12 x 13.28 mm (0.0 %); volume +6.9 % (the socket's slot and closed-in fingers left out)"
+      "101000": "extents 5.59 x 5.59 x 21.84 mm (0.0 %); volume -0.7 % (fingers, clip and inspection hole left out)"
+    vendor_drawing_vs_step: "Accu-Glass's 100970 outline gives 0.99 in. overall and 0.50 in. wide; its STEP measures 24.39 mm (0.96 in.) and 12.06 mm (0.475 in.). The model follows the STEP; ask which is right"
+    step_is_envelope: "the 100970 STEP leaves the power-contact passages solid from 3.99 to 17.88 mm above its underside and interrupts one T-1 bore; stage.py cuts the passages, the T-1 collar seats and room for the T-3 clip to the contacts' outlines (contact_passages) and flags the contact seats as estimates"
   air_side_cable: {part: "Accu-Glass 100840 (2 TC pairs and 2 power, Delrin D-type, 96 in.)", link: "https://www.accuglassproducts.com/thermocouple/air-cables-components/2-tc-2-power-air-service-cable-assembly", price_usd: 349.00, read: 2026-12-10}
   alternatives:
     - "HeatWave 101251 shield housing with the 102746-02 (D3: SST body Ø1.10 x 1.35 in., Mo rear shields, threaded holes in the back): better efficiency, but its Ø1.10 in. body leaves the robot fork's tines 2.2 mm, under the 3 mm limit"
     - "HeatWave 102006 power and thermocouple feedthrough on a CF flange (custom, quote only; no drawing published)"
+
+joints:   # modeled in stage.py and checked on every run (python stage.py; --source drawing for the reconstructions)
+  stem_clamp: "0.60 mm rib in the 0.762 mm clip groove, 0.13 mm radial clearance to its bottom; two 210005 across the split"
+  posts: "three 0.250 in. 304 posts on the flange's center face (1.295 mm below the sealing face), 210426 vented set screws as studs into blind 4-40 holes, 210003 down through the plate; each blind cavity vents through a cross hole or a screw's axial hole"
+  feedthrough_to_connector: "100970 underside on the insert's pocket floor (0.000 mm3 overlap as placed, overlap if lowered 0.05 mm); captive 4-40 screws 4.21 mm into the jack holes, tips 1.63 mm above the bottom"
+  pins_in_sockets: "Type K pin tips 2.54 mm and power pin tips 3.45 mm past the sockets' mating faces (2.49 and 2.54 mm into the spring sections); with Accu-Glass's STEP files the pins overlap only the T-1 fingers, which that STEP draws closed in (0.33 mm3 each, 0.05 to 2.37 mm from the mating face): the contact preload"
+  contacts_in_connector: "T-1 collars trapped at the PEEK halves' parting plane (A100970 steps 2 to 5), faces 0.28 mm above the pin entry step; T-3 sockets in from the back (step 7), faces at the bottom of the 5.31 mm bores; the seats are estimates"
+  wires_in_barrels: "16 AWG copper 6.0 mm into the 101000's 9.65 mm barrel, Type K 3.0 mm into the T-1's 4.16 mm barrel, stripped ends folded double (A100970 step 3)"
+  wire_routes: "straight runs joined by arcs: copper bends at 6.0 mm (4.7 d), Type K at 3.0 mm (5.9 d), limit 3 d; beads only on straight runs; nearest approach between circuits 1.76 mm, between the Type K legs 0.59 mm (at the insulator exit)"
+  wrench_access: "a 3/32 in. hex key reaches every socket head straight on for 40 mm with at least 1.13 mm to anything"
 
 open_questions:   # for the quote (drafted by the vendor task; nothing sent)
   - "Dash number: -01 (1.00 in. stem) for the clamp at the groove"
@@ -110,12 +148,18 @@ open_questions:   # for the quote (drafted by the vendor task; nothing sent)
   - "Depth of the recess and of the thermocouple bore; lead material (Pt/Rh?)"
   - "Use in 1 atm H2 with C2H4 at 750 to 950 C: rating, expected life, power (POC-302)"
   - "Maximum lead and stem temperature at the clamp in 1 atm H2, so the stage and the 101470 connectors (400 C) can be checked"
+accu_glass_questions:   # for the Accu-Glass quote (drafted only; nothing sent)
+  - "Quote the 100800 with three blind 4-40 holes on the vacuum face (r = 23 mm at 90/225/315 deg, 0.20 in. thread, 0.25 in. drill), or confirm BYU may drill them without voiding the leak test"
+  - "Does the 100970 ship with its six contacts (two 100980, two 100990, two 101000)?"
+  - "May the 101000 (12 AWG) be crimped on 16 AWG bare OFE copper folded double, or is there a T-3 socket for 16 AWG?"
+  - "Seats of the T-1 and T-3 sockets in the 100970 (their mating faces above its underside) and the pins' engagement: the STEP does not model the passages"
+  - "100970 overall height and width: the outline says 0.99 x 0.50 in., the STEP 0.96 x 0.475 in."
 
 video:
   url: https://www.youtube.com/watch?v=_r_K6R3EEwI
   id: _r_K6R3EEwI
   privacy: unlisted (preliminary)
-  what: "24 s: the -01 with its 101689-01 thermocouple turns once, the stage builds up from the flange, the stage turns; rendered at commit a76eb4c, before the stage took its vented catalog hardware and 21 mm clamp (5d4b912); out/turntable.gif is the same sequence re-rendered at 5d4b912"
+  what: "24 s: the -01 with its 101689-01 thermocouple turns once, the stage builds up from the flange, the stage turns; rendered at commit a76eb4c, before the stage took its vented catalog hardware, 21 mm clamp, seated connector, contacts and new wire routes; out/turntable.gif is the same sequence re-rendered with all of them (see out/MANIFEST.json for its commit)"
   playlist: "Autonomous CNT growth instrument: design progression (add by hand; the upload token cannot edit playlists)"
 
 # Named mating datums in the part frame (origin: center of the heating surface; +Z out of it; leads on -Y).

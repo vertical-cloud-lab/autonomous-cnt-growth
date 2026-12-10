@@ -6,7 +6,8 @@
     ... --ortho /tmp/hw-ortho            # bare orthographic views at 2:1 for the fidelity overlay (/tmp only)
 
 Writes render.png (the heater, the library's thumbnail) into --out (default: this folder) and
-out/stage.png (the heater on its stage in the cell's -Z port) and out/views.png (face and side views
+out/stage.png (the heater on its stage in the cell's -Z port), out/connector_joint.png (half sections
+through the feedthrough and connector) and out/views.png (face and side views
 with the dimensions as built) below it. Every image is a render of a reconstruction, not a photo, and
 says so.
 """
@@ -129,7 +130,7 @@ def cell_context(s=S.S):
     """Translucent -Z arm of the 6-way cross, for context only (task 1 owns the cell)."""
     import cadquery as cq
     ro, ri = 63.5 / 2, 63.5 / 2 - 1.65
-    arm = cq.Solid.makeCylinder(ro, 104.6, cq.Vector(0, 0, -104.6), cq.Vector(0, 0, 1))
+    arm = cq.Solid.makeCylinder(ro, -s.z_flange, cq.Vector(0, 0, s.z_flange), cq.Vector(0, 0, 1))
     arm = arm.cut(cq.Solid.makeCylinder(ri, 300, cq.Vector(0, 0, -200), cq.Vector(0, 0, 1)))
     # keep the +Y half (behind the stage from the camera) so the stage shows
     w = H.W(arm).cut(H.W(cq.Solid.makeBox(200, 200, 400, cq.Vector(-100, -200, -200))))
@@ -137,7 +138,7 @@ def cell_context(s=S.S):
 
 
 def render_stage(out: Path):
-    parts = S.build()
+    parts = S.build(source="drawing")   # reconstructions only: Accu-Glass's STEP files are not ours to publish
     carrier = H.W(__import__("cadquery").Solid.makeBox(44, 32, 1.6, __import__("cadquery").Vector(-22, -16, -12)))
     parts["carrier (G30, for scale)"] = dict(shape=carrier, color="#dfeff6", opacity=0.45)
     parts.update(cell_context())
@@ -149,9 +150,63 @@ def render_stage(out: Path):
     pl.close()
     caption(img, ["102746-01 on its stage in the growth cell's -Z port (cross cut away, carrier translucent)",
                   "Split 304 clamp on the stem's groove, Mo shields, 304 plate on vented 1/4 in. posts, Accu-Glass 15D-4TC2P-450 "
-                  "flange, vented Accu-Glass screws, 101470-03 connectors, beaded 16 AWG OFE copper, Type K pair to the D-type connector.",
-                  f"Render of a reconstruction, not a photo. stage.py at {commit()}; custom parts agent-proposed."], 26)
+                  "flange (100800) and 100970 connector with its sockets, vented Accu-Glass screws, 101470-03 connectors, "
+                  "beaded 16 AWG OFE copper and the Type K pair crimped into the sockets.",
+                  f"Render of a reconstruction (HeatWave's and Accu-Glass's drawings), not a photo. stage.py at {commit()}; "
+                  "custom parts agent-proposed."], 26)
     img.save(out / "out" / "stage.png")
+
+
+def render_joint(out: Path):
+    """Half sections through the feedthrough and connector: the power pins in their 101000 sockets (y = 0) and the
+    Chromel pin in its 100980 socket (on that socket's axis), each conductor in its crimp barrel. Drafting rule:
+    pins are not sectioned (those in front of the cut are left out); wires are cut 0.7 mm in front of it, so a wire
+    on the section plane shows whole."""
+    s, f = S.S, S.frame()
+    parts = S.build(source="drawing")
+    cut = ["stage_flange", "uhv_connector", "contacts", "beads", "power_wires", "tc_extension"]
+    whole = ["feedthrough_pins"]
+    zc = 0.5 * ((s.z_flange - s.cavity[2]) + f["z_conn_top"])
+    panels = []
+    for y0, xc, title in ((0.0, 0.0, "y = 0: power pins in the 101000 sockets, copper in the barrels"),
+                          (s.tc_used[0][1], 1.0, f"y = {s.tc_used[0][1]}: Chromel pin in the 100980, collar at the PEEK split")):
+        pl = plotter(1100, 1000)
+        for n in cut + whole:
+            for v in parts[n]["shape"].vals():
+                for sol in (v.Solids() if hasattr(v, "Solids") else [v]):
+                    bb = sol.BoundingBox()
+                    if bb.ymax < y0 - 0.71 or (n in whole and (bb.ymin + bb.ymax) / 2 < y0 - 0.3):
+                        continue
+                    m = mesh(H.W(sol), 0.005, 0.1)
+                    if n in cut:
+                        y_cut = y0 - (0.7 if n in ("power_wires", "tc_extension") else 0.0)
+                        m = m.clip(normal=(0, -1, 0), origin=(0, y_cut, 0), invert=True)
+                    if m.n_points:
+                        pl.add_mesh(m, color=parts[n]["color"], opacity=0.5 if n == "uhv_connector" else 1.0, **LOOK)
+        pl.enable_parallel_projection()
+        pl.camera_position = [(xc, y0 - 150, zc), (xc, y0, zc), (0, 0, 1)]
+        pl.camera.parallel_scale = 14.0
+        pl.render()
+        img = Image.fromarray(pl.screenshot(return_img=True))
+        pl.close()
+        panels.append((img, title))
+    band, strip = 120, 44
+    W_ = sum(p.width for p, _ in panels)
+    sheet = Image.new("RGB", (W_, band + strip + max(p.height for p, _ in panels)), "white")
+    d = ImageDraw.Draw(sheet)
+    x = 0
+    for p, t in panels:
+        sheet.paste(p, (x, band + strip))
+        d.text((x + 18, band + 8), t, fill=(20, 20, 20), font=font(24))
+        x += p.width
+    t1 = (s.z_flange - s.tc_pin[1]) - f["z_t1"]
+    t3 = (s.z_flange - s.power_pin[2]) - f["z_t3"]
+    caption(sheet, [f"Accu-Glass 100800 feedthrough and 100970 connector (translucent), half sections. Pin tips {t3:.2f} mm "
+                    f"(power) and {t1:.2f} mm (Type K) past the sockets' mating faces; copper {s.cu_in_barrel} mm and Type K "
+                    f"{s.tc_in_barrel} mm into the barrels; connector underside on the insert's pocket floor.",
+                    "Render of a reconstruction from Accu-Glass's outline drawings and STEP measurements, not a photo; the "
+                    f"contact seats are estimates (stage.py t1_face, t3_face). stage.py at {commit()}."], 22)
+    sheet.save(out / "out" / "connector_joint.png")
 
 
 def ortho(parts, view: str, px_per_mm: float, size=(1400, 1000), center=(0, 0, 0)):
@@ -215,10 +270,10 @@ def turntable(path: Path, seconds=24, fps=30, gif: Path | None = None):
     tc = {k: dict(v, shape=v["shape"].translate((0, 0, H.datums("-01")["tc_bore"]["top_z"])))
           for k, v in H.thermocouple("-01", wire_tail=8).items()}
     heater.update(tc)
-    stage = S.build()
+    stage = S.build(source="drawing")
     for k in list(heater):
         stage.pop(k, None)
-    order = ["stage_flange", "feedthrough_pins", "uhv_connector", "post_studs", "posts", "mount_plate", "shield_lower",
+    order = ["stage_flange", "feedthrough_pins", "uhv_connector", "contacts", "post_studs", "posts", "mount_plate", "shield_lower",
              "stem_clamp_px", "stem_clamp_mx", "screws_4_40", "shield_upper", "inline_connectors", "power_wires",
              "tc_extension", "beads"]
     assert sorted(order) == sorted(stage), set(order) ^ set(stage)
@@ -254,7 +309,7 @@ def turntable(path: Path, seconds=24, fps=30, gif: Path | None = None):
                      else "102746-01 on its stage: Accu-Glass 15D-4TC2P-450 flange, groove clamp, Mo shields")
         pl.render()   # screenshot() renders only on its first call; actor moves need an explicit render
         img = Image.fromarray(pl.screenshot(return_img=True))
-        caption(img, [label, f"Render of a reconstruction from HeatWave's drawings, not a photo. {commit()}"], 22)
+        caption(img, [label, f"Render of a reconstruction from HeatWave's and Accu-Glass's drawings, not a photo. {commit()}"], 22)
         writer.append_data(np.asarray(img))
         if i % 3 == 0:
             frames_gif.append(img.resize((640, 360)))
@@ -266,16 +321,18 @@ def turntable(path: Path, seconds=24, fps=30, gif: Path | None = None):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=HERE)
-    ap.add_argument("--only", choices=["heater", "stage", "views"], action="append")
+    ap.add_argument("--only", choices=["heater", "stage", "joint", "views"], action="append")
     ap.add_argument("--ortho", type=Path, help="also save the bare orthographic views here (fidelity overlay)")
     ap.add_argument("--turntable", type=Path, help="write the turntable MP4 here (and a GIF next to it)")
     a = ap.parse_args()
     (a.out / "out").mkdir(parents=True, exist_ok=True)
-    todo = a.only or ["heater", "stage", "views"]
+    todo = a.only or ["heater", "stage", "joint", "views"]
     if "heater" in todo:
         render_heater(a.out)
     if "stage" in todo:
         render_stage(a.out)
+    if "joint" in todo:
+        render_joint(a.out)
     if "views" in todo:
         render_views(a.out, a.ortho)
     if a.turntable:
