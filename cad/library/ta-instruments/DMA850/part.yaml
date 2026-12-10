@@ -107,9 +107,7 @@ sources:
   - id: S12
     what: "Third-party video: Composites Knowledge Network, What is a DMA in Composite Materials? (2025-12-14), 1920 x 1080"
     url: https://www.youtube.com/watch?v=YscCkj5HAFI
-    timestamps:
-      "0:09-0:11": "3/4 view of a DMA 850 in a lab, furnace closed"
-      "2:59-3:11": "open furnace from below: bore ring and heater; cooling-gas hose on the left shoulder fitting"
+    status: "checked and rejected: the lab footage (0:09-0:11, 2:59-3:11, 5:12-7:58) shows a TA Q800, the DMA 850's predecessor, not a DMA 850. Nothing in the model is measured from it."
   - id: S13
     what: "UCSB MRL, DMA 850 Quick Start Guide (2023, 3 pages)"
     url: https://www.mrl.ucsb.edu/sites/default/files/documents/instruments/DMA%20850_2023.pdf
@@ -179,28 +177,58 @@ utilities:
   purge_gases: "air, nitrogen, argon, helium (S1 p.6, S2 p.36): no hydrogen or hydrocarbon"
   furnace: "-160 to 600 C, 20 C/min heating, 10 C/min cooling (S2 p.36)"
 datums:
-  # Values must match build.py's datums(); build.py fails if they drift.
+  # Values must match build.py's datums(); build.py fails if they drift (regenerated from the code).
   feet_plane: {z: 0.0}
-  footprint: {x: [-155.0, 155.0], y: [0.0, 470.0], note: "the body (TA's CAD); fittings and knobs stick out of it"}
-  site_envelope: {x: [-190.0, 190.0], y: [0.0, 470.0], z_closed: 535.0, z_open: 685.0, note: "TA's site-guide figures; reserve this on the bench"}
-  front_face: {y: 0.0, normal: [0, -1, 0]}
-  clamp_axis: {point: [0.0, 160.0, 397.0], dir: [0, 0, 1], uncertainty_mm: {y: 30.0, x: 5.0}}
+  footprint: {x: [-155.0, 155.0], y: [0.0, 470.0]}
+  site_envelope:
+    x: [-190.0, 190.0]
+    y: [0.0, 470.0]
+    z_closed: 535.0
+    z_open: 685.0
+    note: >-
+      TA's site-guide figures; reserve this on the bench (the body is narrower)
+  front_face: {normal: [0, -1, 0], y: 0.0}
+  clamp_axis: {dir: [0, 0, 1], point: [0.0, 160.0, 397.0], uncertainty_mm: {x: 5.0, y: 30.0}}
   stack_top: {z: 397.0}
   clamp_plate_top: {z: 457.0}
-  sample_plane_3pb: {z: 469.5, note: "top of the supports = specimen bottom face", uncertainty_mm: 8.0}
-  specimen_axis_3pb: {point: [0.0, 160.0, 469.5], dir: [1, 0, 0], note: "specimen runs left-right through the loop window"}
+  sample_plane_3pb: {note: top of the supports = specimen bottom face, uncertainty_mm: 8.0, z: 469.5}
+  specimen_axis_3pb:
+    point: [0.0, 160.0, 469.5]
+    dir: [1, 0, 0]
+    note: >-
+      specimen long axis runs left-right, through the loop's window
   supports_3pb_x: [-10.0, 10.0]
-  loop_window: {x: [-3.5, 3.5], y: [152.0, 168.0], z: [468.5, 477.0], note: "loading position"}
-  furnace_hinge_axis: {point: [0.0, 283.0, 452.0], dir: [1, 0, 0], open_deg: 86.14, uncertainty_mm: 25.0}
+  loop_window: {x: [-3.5, 3.5], y: [152.0, 168.0], z: [468.5, 477.0]}
+  furnace_guide:
+    x: [-34.0, 34.0]
+    y: [288.0, 330.0]
+    dir: [0, 0, 1]
+    travel_mm: 65.0
+    top_z: 455.0
+    note: >-
+      vertical furnace guide in a deck opening behind the stack; the hood lifts first
+  furnace_pivot:
+    point: [0.0, 272.0, 392.0]
+    point_raised: [0.0, 272.0, 457.0]
+    dir: [1, 0, 0]
+    open_deg: 82.93
+    uncertainty_mm: 25.0
+    note: >-
+      tilt axis on the guide carriage; the hood tilts back about it after the lift
   furnace_bore: {d: 104.0, z: [376.0, 500.0]}
   loading_path_3pb:
     note: >-
-      Furnace open, loop in its loading position. The gripper holds the foil's left overhang (foil =
-      span + 2 x 15 mm), comes in from the front left above the deck, lowers to 0.5 mm above the
-      sample plane left of the clamp, then slides +x through the loop window to center. Waypoints
-      are the foil's center.
+      furnace open; approach from the front-left above the deck, lower to the sample plane left of the
+      clamp, slide +x through the loop to center; the loop is in its loading position (window centered on
+      the specimen)
     waypoints: [[-260.0, 40.0, 529.5], [-60.0, 160.0, 499.5], [-60.0, 160.0, 470.0], [0.0, 160.0, 470.0]]
-  loading_window_open: {x: [-190.0, 190.0], y: [0.0, 185.0], z: [471.5, 685.0]}
+  loading_window_open:
+    note: >-
+      space clear of the instrument with the furnace open (checked in build.py)
+    x: [-190.0, 190.0]
+    y: [0.0, 185.0]
+    z: [471.5, 685.0]
+  service: {power_control_box: [180.0, 430.0, 250.0], table: [890.0, 610.0], wall_gap_min: 310.0}
 automation_notes:
   - "The furnace is opened and closed by hand (S4): a robot has to swing the hood itself (hook at the front edge, about 86 degrees about the rear hinge) or TA has to fit a motorized lid. Ask TA which, and about the warranty."
   - "In TA's 3-point clamp the moving part is a loop: the specimen is threaded through its window along its length, not dropped in from above. The loading path above does that; a gripper needs a free overhang to hold, so the foil is span + 30 mm."
