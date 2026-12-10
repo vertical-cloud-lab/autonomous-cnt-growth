@@ -47,9 +47,11 @@ PARAMS = {
                                       "SDR-240 instruction manual"),
     "door_margin": (10.0, "agent-proposed: nearest part to the door's inside face"),
     "device_gap": (1.0, "agent-proposed: gap between rail devices whose bus engagement is not drawn"),
-    "screw": ("8-32 x 1/4 in. pan head, 18-8", "agent-proposed; tapped (#29 drill) holes in the 11 ga subpanel"),
-    "screw_head": ((8.2, 2.8), "ASME B18.6.3 8-32 pan head: 0.322 in. diameter, 0.110 in. high (nominal)"),
-    "tap_drill": (3.45, "#29 drill for 8-32; threads drawn at the tap drill diameter"),
+    "screw": ("M6 x 1.0 x 10 mm socket head cap screw, stainless (Thorlabs SH6MS10)", "agent-proposed; the in-situ BOM already "
+              "buys it (line C26); tapped M6 holes in the 11 ga subpanel (about 3 threads engaged)"),
+    "screw_head": ((10.0, 6.0), "ISO 4762 M6 socket head: 10 mm diameter, 6 mm high"),
+    "screw_length": (10.0, "SH6MS10"),
+    "tap_drill": (5.0, "M6 x 1.0 tap drill; threads drawn at the tap drill diameter"),
     "battery_tray_t": (1.9, "agent-proposed: 14 ga steel, bent"),
     "heat_load_w": (48.0, "agent estimate (supplies' losses at about 30 % load, PLC, Pi 5 about 8 W, "
                     "switch, safety controller, two contactor coils)"),
@@ -74,6 +76,7 @@ X_LEFT = -SUB_W / 2 + EDGE                       # no left vertical duct: rails 
 X_VDUCT = SUB_W / 2 - EDGE - DUCT                # right vertical duct, x from here to +DUCT
 SCREW_HEAD_D, SCREW_HEAD_H = P("screw_head")
 TAP = P("tap_drill")
+THREAD_V = math.pi / 4 * (6.0 ** 2 - TAP ** 2) * 3.04  # thread engagement drawn as overlap: M6 major vs. tap drill, 11 ga plate
 
 # Rails top to bottom: (tag, library part, role, side gap after it in mm or None for the default).
 EB = "automationdirect/DN-EB35"
@@ -214,7 +217,7 @@ def build() -> dict:
             .union(L.box(tray_x1 - t, tray_x1, tray_base_y - t, tray_base_y + 45.0, SUB_Z + t, SUB_Z + t + tray_d)))
     tray_screws = [(tray_x0 + tray_w * f, tray_base_y - t - 7.0) for f in (0.25, 0.75)]   # in the tab, below the batteries
     for sx, sy in tray_screws:
-        tray = tray.cut(L.cyl(2.25, SUB_Z - 1, SUB_Z + t + 1, sx, sy))
+        tray = tray.cut(L.cyl(3.25, SUB_Z - 1, SUB_Z + t + 1, sx, sy))
     add("battery tray", tray.val(), "#5f6670", "custom", None, "battery tray (custom, 14 ga)", bom="control E828")
     for i, s in enumerate((-1, 1)):
         xc = (tray_x0 + tray_x1) / 2 + s * ((by1 - by0) + gap_b) / 2
@@ -259,19 +262,20 @@ def build() -> dict:
             d = T1.cut(length).val().moved(cq.Location(cq.Vector(xa, y0 + DUCT / 2, SUB_Z)))
             pts = [(xa + f * length, y0 + DUCT / 2) for f in ((0.08, 0.5, 0.92) if length > 300 else (0.1, 0.9))]
         for px, py in pts:
-            d = d.cut(L.cyl(2.25, SUB_Z - 1, SUB_Z + 3, px, py).val())
+            d = d.cut(L.cyl(3.25, SUB_Z - 1, SUB_Z + 3, px, py).val())
             screws.append((f"{name} screw ({px:.0f}, {py:.0f})", px, py, SUB_Z + 1.8))
         add(f"{name} duct", d, "#d5dae0", "duct", "automationdirect/T1-1515W-1",
             "T1-1515W-1 duct" if name == "D1" else None, bom=f"control E820, {length:.0f} mm")
     # tray screws seat on the back flange
     for sx, sy in tray_screws:
         screws.append((f"tray screw ({sx:.0f})", sx, sy, SUB_Z + t))
-    # ---- subpanel with tapped holes, and the screws (threads drawn at the tap drill diameter)
+    # ---- subpanel with tapped holes (drawn at the tap drill), and the library screws (thread at its major diameter)
+    screw = lib("thorlabs/SH6MS10").rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 180)  # head toward the door
     for name, sx, sy, zseat in screws:
         sub = sub.cut(L.cyl(TAP / 2, SUB_Z - 4, SUB_Z + 0.01, sx, sy).val())
-        scr = L.cyl(TAP / 2, SUB_Z - 3.04, zseat, sx, sy).union(L.cyl(SCREW_HEAD_D / 2, zseat, zseat + SCREW_HEAD_H, sx, sy))
-        # shank runs through the rail slot, duct hole or tray hole: those are cut, so the shank only fills its tapped hole
-        add(name, scr.val(), "#6b6f73", "screw", None, None, bom="control E827")
+        # the shank passes the rail slot, duct hole or tray hole (all cut wider) and threads into its tapped hole
+        add(name, screw.moved(cq.Location(cq.Vector(sx, sy, zseat))), "#6b6f73", "screw", "thorlabs/SH6MS10",
+            None, bom="control E827")
     add("panel subpanel", sub, "#f4f4f0", "subpanel", "automationdirect/SCE-30P24", "SCE-30P24 subpanel", bom="control E818")
     parts["_meta"] = dict(rails=rails, ducts=ducts, batt_top=batt_top, tray=(tray_x0, tray_x1, tray_base_y, tray_d),
                           role="meta", shape=None)
@@ -292,6 +296,8 @@ def allowed(a, b, pa, pb):
         dev, rail_name = (pa, b) if pa["role"] == "device" else (pb, a)
         if rail_name.startswith(dev["rail"].split()[0] + " "):
             return 2500.0, "DIN clip hooks the rail flanges (reconstruction extrudes the clip across the width)"
+    if roles == {"screw", "subpanel"}:
+        return THREAD_V * 1.15, "M6 thread engages the tapped hole (hole drawn at the 5.0 mm tap drill)"
     if roles == {"device"} and {pa.get("ref"), pb.get("ref")} & set(BUS_PLUG_BODY):
         return 2000.0, "Banner bus blade and side rim nest in the left neighbor's right side (recess not drawn)"
     return 0.0, ""
@@ -381,7 +387,7 @@ def checks(parts) -> list[dict]:
     fails = [(k, v[0]) for k, v in nearest.items() if v[0] < -0.01]
     tight = min(nearest.items(), key=lambda kv: kv[1][0])
     rec("C6 room to the ducts (25 mm wiring; supplies 40 above, 20 below)", "margin >= 0",
-        f"tightest {tight[0][0]} {tight[0][1]}: {tight[1][0]:+.1f} mm; {len(fails)} short", not fails)
+        f"tightest {tight[0][0]} {tight[0][1]}: {round(tight[1][0], 1) + 0.0:.1f} mm; {len(fails)} short", not fails)
     # C7 batteries: on the tray, terminals clear of the duct above
     tx0, tx1, tby, td = meta["tray"]
     bts = [real[n]["shape"].BoundingBox() for n in ("BT1", "BT2")]
@@ -418,7 +424,7 @@ def bom_counts(parts) -> dict:
         if p["role"] in ("device", "battery"):
             c[p["ref"]] += 1
         elif p["role"] == "screw":
-            c["8-32 x 1/4 in. pan head screw"] += 1
+            c["M6 x 10 mm cap screw (SH6MS10)"] += 1
     rails = [p for p in parts.values() if p.get("role") == "rail"]
     c["DN-R35S1 rail length (mm)"] = round(sum(p["shape"].BoundingBox().xlen for p in rails))
     ducts = [p for p in parts.values() if p.get("role") == "duct"]

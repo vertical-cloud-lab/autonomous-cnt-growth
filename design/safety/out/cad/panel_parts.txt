@@ -1,8 +1,8 @@
-enclosure	automationdirect/SCE-30H2408LP	control E817
-battery tray	custom	control E829
-BT1	power-sonic/PS-1270F2	SF12 (control E828)
-BT2	power-sonic/PS-1270F2	SF12 (control E828)
-R1 rail	automationdirect/DN-R35S1	control E818
+panel enclosure	automationdirect/SCE-30H2408LP	control E817
+battery tray	custom	control E828
+BT1	power-sonic/PS-1270F2	SF31
+BT2	power-sonic/PS-1270F2	SF31
+R1 rail	automationdirect/DN-R35S1	control E821
 EB1	automationdirect/DN-EB35	end bracket
 QF0	automationdirect/WMZT2C10	main breaker, UL 489, 2-pole 10 A (control E819)
 F1	automationdirect/WMZS1C04	SDR-240-24 AC input
@@ -16,7 +16,7 @@ PS2	mean-well/SDR-120-24	24 V 5 A safety-output supply (SF11)
 PS3	mean-well/DRC-100B	27.6 V supply with battery charger, UPS (SF12)
 PS4	mean-well/DDR-30G-5	24 to 5 V DC-DC (E812)
 EB2	automationdirect/DN-EB35	end bracket
-R2 rail	automationdirect/DN-R35S1	control E818
+R2 rail	automationdirect/DN-R35S1	control E821
 EB3	automationdirect/DN-EB35	end bracket
 CPU	automationdirect/P1-540	PLC CPU (E805)
 DI	automationdirect/P1-16ND3	16 DC inputs (E806)
@@ -30,7 +30,7 @@ SO	banner/XS2SO	safety output expansion (SF3)
 KM1	automationdirect/CWBS9-33-30C03	safety contactor 1 (SF10)
 KM2	automationdirect/CWBS9-33-30C03	safety contactor 2 (SF10)
 EB4	automationdirect/DN-EB35	end bracket
-R3 rail	automationdirect/DN-R35S1	control E818
+R3 rail	automationdirect/DN-R35S1	control E821
 EB5	automationdirect/DN-EB35	end bracket
 PE1	automationdirect/DN-QG12	protective earth terminal
 PE2	automationdirect/DN-QG12	protective earth terminal
@@ -64,47 +64,36 @@ X25	automationdirect/DN-T12-A	feed-through terminal
 X26	automationdirect/DN-T12-A	feed-through terminal
 X27	automationdirect/DN-T12-A	feed-through terminal
 X28	automationdirect/DN-T12-A	feed-through terminal
-X29	automationdirect/DN-T12-A	feed-through terminal
-X30	automationdirect/DN-T12-A	feed-through terminal
-X31	automationdirect/DN-T12-A	feed-through terminal
-X32	automationdirect/DN-T12-A	feed-through terminal
-X33	automationdirect/DN-T12-A	feed-through terminal
-X34	automationdirect/DN-T12-A	feed-through terminal
-X35	automationdirect/DN-T12-A	feed-through terminal
-X36	automationdirect/DN-T12-A	feed-through terminal
-X37	automationdirect/DN-T12-A	feed-through terminal
-X38	automationdirect/DN-T12-A	feed-through terminal
-X39	automationdirect/DN-T12-A	feed-through terminal
-X40	automationdirect/DN-T12-A	feed-through terminal
 EB6	automationdirect/DN-EB35	end bracket
+PC	waveshare/PI5-CASE-DIN-RAIL-B	supervisor computer, Raspberry Pi 5 in a DIN case (E814, E832)
 D1 duct	automationdirect/T1-1515W-1	control E820, 472 mm
 D2 duct	automationdirect/T1-1515W-1	control E820, 472 mm
 D3 duct	automationdirect/T1-1515W-1	control E820, 472 mm
 D4 duct	automationdirect/T1-1515W-1	control E820, 320 mm
 D5 (vertical) duct	automationdirect/T1-1515W-1	control E820, 664 mm
-R1 rail screw x-243	screw	control E827
-R1 rail screw x157	screw	control E827
-R1 rail screw x182	screw	control E827
-R2 rail screw x-243	screw	control E827
-R2 rail screw x182	screw	control E827
-R3 rail screw x-243	screw	control E827
-R3 rail screw x32	screw	control E827
-D1 screw (-218, 312)	screw	control E827
-D1 screw (-20, 312)	screw	control E827
-D1 screw (178, 312)	screw	control E827
-D2 screw (-218, 81)	screw	control E827
-D2 screw (-20, 81)	screw	control E827
-D2 screw (178, 81)	screw	control E827
-D3 screw (-218, -123)	screw	control E827
-D3 screw (-20, -123)	screw	control E827
-D3 screw (178, -123)	screw	control E827
-D4 screw (-230, -271)	screw	control E827
-D4 screw (-96, -271)	screw	control E827
-D4 screw (38, -271)	screw	control E827
-D5 (vertical) screw (236, -299)	screw	control E827
-D5 (vertical) screw (236, -100)	screw	control E827
-D5 (vertical) screw (236, 100)	screw	control E827
-D5 (vertical) screw (236, 299)	screw	control E827
-tray screw (105)	screw	control E827
-tray screw (175)	screw	control E827
-subpanel	automationdirect/SCE-30P24	control E818
+R1 rail screw x-243	thorlabs/SH6MS10	control E827
+R1 rail screw x157	thorlabs/SH6MS10	control E827
+R1 rail screw x182	thorlabs/SH6MS10	control E827
+R2 rail screw x-243	thorlabs/SH6MS10	control E827
+R2 rail screw x182	thorlabs/SH6MS10	control E827
+R3 rail screw x-243	thorlabs/SH6MS10	control E827
+R3 rail screw x32	thorlabs/SH6MS10	control E827
+D1 screw (-218, 312)	thorlabs/SH6MS10	control E827
+D1 screw (-20, 312)	thorlabs/SH6MS10	control E827
+D1 screw (178, 312)	thorlabs/SH6MS10	control E827
+D2 screw (-218, 81)	thorlabs/SH6MS10	control E827
+D2 screw (-20, 81)	thorlabs/SH6MS10	control E827
+D2 screw (178, 81)	thorlabs/SH6MS10	control E827
+D3 screw (-218, -123)	thorlabs/SH6MS10	control E827
+D3 screw (-20, -123)	thorlabs/SH6MS10	control E827
+D3 screw (178, -123)	thorlabs/SH6MS10	control E827
+D4 screw (-230, -303)	thorlabs/SH6MS10	control E827
+D4 screw (-96, -303)	thorlabs/SH6MS10	control E827
+D4 screw (38, -303)	thorlabs/SH6MS10	control E827
+D5 (vertical) screw (236, -299)	thorlabs/SH6MS10	control E827
+D5 (vertical) screw (236, -100)	thorlabs/SH6MS10	control E827
+D5 (vertical) screw (236, 100)	thorlabs/SH6MS10	control E827
+D5 (vertical) screw (236, 299)	thorlabs/SH6MS10	control E827
+tray screw (105)	thorlabs/SH6MS10	control E827
+tray screw (175)	thorlabs/SH6MS10	control E827
+panel subpanel	automationdirect/SCE-30P24	control E818
