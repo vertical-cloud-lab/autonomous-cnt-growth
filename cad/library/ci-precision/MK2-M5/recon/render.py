@@ -168,7 +168,7 @@ def clip(out):
         look(pl, -125, 24, center=(0, 0, 38), dist=540)
         w.append_data(np.asarray(caption(pl.screenshot(return_img=True), "Cover and base ring lift off",
                                          "Four clamp blocks hold the ring's flange; the movement stays on the plate")))
-    for f in turntable_frames(pl, 150, 20, (0, 0, 40), 540, az0=-125.0):
+    for f in turntable_frames(pl, 150, 18, (0, 0, 52), 600, az0=-125.0):
         w.append_data(np.asarray(caption(f, "Movement and balance beam (cover off)",
                                          "Hang-down wires 80 mm apart: published arm radius 40 mm")))
     pl.close()
