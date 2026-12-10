@@ -5,7 +5,7 @@
    {
     "check": "interference, all pairs",
     "pass": true,
-    "detail": "3741 pairs; no overlap; threaded or clamped joints within bounds (mm3): lens_clamp/clamp_setscrew 76.4, clamp_setscrew/post_cam 71.4, post_holder_cam/base_screw_cam 77.6, post_holder_bl/base_screw_bl 77.6"
+    "detail": "4950 pairs; no overlap; threaded or clamped joints within bounds (mm3): lens_clamp/clamp_setscrew 76.4, clamp_setscrew/post_cam 71.4, post_holder_cam/base_screw_cam 77.6, post_holder_bl/base_screw_bl 77.6"
    },
    {
     "check": "line of sight, every forest's 0 to h_req band, to lens and backlight",
@@ -58,9 +58,9 @@
     "detail": "cam: TR6 104.8 mm into the PH6 (>= 20), 35.8 mm above the bore bottom (>= 0.5); bl: TR6 121.7 mm into the PH6 (>= 20), 23.8 mm above the bore bottom (>= 0.5)"
    },
    {
-    "check": "CF bolts engage the purge spacers' taps; top bolts clear their nuts",
+    "check": "CF studs and bolts engage the purge spacers' taps and clear their nuts",
     "pass": true,
-    "detail": "engagement (mm) cam port 21.7, cam viewport 21.7, bl port 21.7, bl viewport 21.7 (>= 9.5, <= 22.5); top bolts 3.4 mm past the nut (>= 0.9)"
+    "detail": "engagement (mm) cam port 22.0, cam viewport 21.7, bl port 22.0, bl viewport 21.7 (>= 9.5, <= 22.5); port studs 3.6 mm past their nuts, top bolts 3.4 mm past theirs (>= 0.9)"
    },
    {
     "check": "wrench room at the CF bolts (heads and nuts facing the chamber wall or lid)",
@@ -76,7 +76,7 @@
    {
     "check": "interference, all pairs",
     "pass": true,
-    "detail": "496 pairs; no overlap; threaded or clamped joints within bounds (mm3): lens_clamp/clamp_setscrew 76.4, clamp_setscrew/post_cam 71.4, post_holder_cam/base_screw_cam 77.6, post_holder_bl/base_screw_bl 77.6"
+    "detail": "528 pairs; no overlap; threaded or clamped joints within bounds (mm3): lens_clamp/clamp_setscrew 76.4, clamp_setscrew/post_cam 71.4, post_holder_cam/base_screw_cam 77.6, post_holder_bl/base_screw_bl 77.6"
    },
    {
     "check": "line of sight, every forest's 0 to h_req band, to lens and backlight",
