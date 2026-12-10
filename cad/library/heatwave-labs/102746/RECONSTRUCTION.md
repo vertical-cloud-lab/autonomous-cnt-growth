@@ -72,7 +72,7 @@ and sha256, and every overlay or side-by-side that shows them stays in `/tmp`.
 | P1 photo, 258 × 356 px | photo-2000 | f 1872 px (σ 43; MC 1869–2185), pp (128.5, 177.5), no distortion; 224 mm away, 42.8° above the face | 0.978 vs the outline mask, 0.961 vs SAM 2.1; button 0.990, stem 0.973, leads 0.80 and 0.86 | outline 0.83 px RMS; rim crease 0.27 px; field circle 1.18 px; runs 0.80 px |
 | P1 photo | drawn -01 | same | 0.925 | outline 6.4 px RMS: the size of the photo-vs-drawing difference |
 | D1 side view | -01 | orthographic, 31.06 px/mm at 400 dpi (1.37 % under 2:1) | 0.976; button 0.993, stem 0.971, lead 0.895 | outline 0.061 mm RMS, 0.52 mm max (the clip groove, drawn 0.64 mm off its table value) |
-| D1 face view | -01 | orthographic, 31.17 px/mm (1.05 % under 2:1) | 0.984; visible wire 0.856 | 14 runs in both; run centers 0.043 mm RMS |
+| D1 face view | -01 | orthographic, 31.18 px/mm (0.99 % under 2:1) | 0.987; visible wire 0.892 | 14 runs in both; run centers 0.030 mm RMS |
 
 ## Fit per dimension (photo-2000 against P1)
 
@@ -92,6 +92,10 @@ and sha256, and every overlay or side-by-side that shows them stays in `/tmp`.
 | Lead lengths (−x, +x) | 30.72, 32.12 | 30.72 (30.44–30.94), 32.12 (31.73–32.35) | 0.8 %, 1.0 % | 31.75 | yes (1 %) |
 | Center hole | open Ø2.79 bore | dark Ø2.35 (2.33–2.36), 0.14, 0.36 off axis | — | no hole | consistent (bore seen 47° off its axis) |
 
+The ranges do not include one systematic. Every photo length scales with the OD taken as exactly 25.40 mm,
+the photo's only scale, and D1's general tolerance allows ±0.020 in. (±2 %). Ratios to the OD carry none of it:
+field 0.720, pitch 0.0594, thickness 0.285.
+
 Every model value is within 0.3 % of the measured median, except lead y. Lead y takes the reference camera's
 −4.96 against the median's −4.87, 1.8 % apart but inside the spread. The three misses are in the measurement's
 spread, and one view cannot do better there.
@@ -101,7 +105,7 @@ spread, and one view cannot do better there.
 - **Every published dimension is exact:** OD, thickness, stem diameter and length, clip groove, bore, lead
   length, wire diameter.
 - **The drawn element's layout:** 14 runs at 0.060 in., each with one dive and one pass under the rim,
-  alternating. D1's face view matches the model's visible wire to 0.043 mm RMS.
+  alternating. D1's face view matches the model's run centers to 0.030 mm RMS.
 - **The photographed unit's envelope,** field, runs, leads and recess depth, to the spreads above.
 - **The photo and drawing really differ in places.** The photographed unit has a Ø18.30 mm field against the
   drawn 0.84 in., 12 runs against 14, an open bore against none drawn, no clip groove, and bent leads. Its

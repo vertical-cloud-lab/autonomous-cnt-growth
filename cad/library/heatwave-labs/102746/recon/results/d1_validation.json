@@ -23,20 +23,30 @@
   "selection": "closed regions of the drawing count where the registered model covers half or more of them"
  },
  "face_view": {
-  "scale_px_per_mm": 31.165,
-  "scale_vs_2to1_pct": -1.05,
-  "orientation": "model top view rot270 onto the drawing (the drawing's face view has +Y to the right and -X up if the side view looks along -X)",
-  "iou_silhouette": 0.9835,
-  "iou_visible_wire": 0.8562,
+  "scale_px_per_mm": 31.184,
+  "scale_vs_2to1_pct": -0.99,
+  "orientation": "best: the model's top view turned 'antitranspose' (see orientations); +Y is to the right, the lead side left, as in the side view. The model's visible wire is 99.98 % mirror-symmetric in X, so +X up and -X up (third-angle projection, which D1 uses, puts -X up) score alike and the drawing cannot tell them apart",
+  "orientations": {
+   "identity": 0.0027,
+   "rot90": 0.8839,
+   "rot180": 0.0027,
+   "rot270": 0.8918,
+   "flip_lr": 0.0027,
+   "flip_ud": 0.0027,
+   "transpose": 0.8839,
+   "antitranspose": 0.8919
+  },
+  "iou_silhouette": 0.9874,
+  "iou_visible_wire": 0.8919,
   "wire_regions": {
    "drawing": 14,
    "model": 14
   },
   "run_center_residual_mm": {
    "n": 14,
-   "rms": 0.0427,
-   "mean": 0.0335,
-   "max_abs": 0.0737
+   "rms": 0.0301,
+   "mean": -0.0033,
+   "max_abs": 0.0596
   }
  }
 }

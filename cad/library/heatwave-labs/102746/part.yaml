@@ -91,6 +91,7 @@ fidelity:
         either lead prior; the spread is the uncertainty quoted everywhere here (16-84 %).
       intrinsics: {model: "pinhole, OpenCV convention, no distortion, zero skew, square pixels", f_px: 1872.0, f_sd_px: 42.9, f_mc_median_px: 2020.9, f_mc_16_84_px: [1868.7, 2184.9], principal_point_px: [128.5, 177.5], principal_point_note: "the crop's center (unknown for a crop; moved +-150 px in the MC)", image_px: [258, 356], cross_check: "the PDR-M4's 40 mm-equivalent lens on its 1600 px frame is 1778 px at infinity and 1839 px focused at 224 mm (7.4 mm lens on a 1/2 in. CCD); the fit's 1872 px is 1.8 % above that"}
       extrinsics: {distance_mm: 224.3, elevation_deg: 42.77, azimuth_deg: -11.78, mc_elevation_16_84_deg: [42.89, 43.29], mc_azimuth_16_84_deg: [-12.31, -11.51]}
+      scale_systematic: "every photo length scales with the OD taken as exactly 25.40 mm (the only scale in the photo); D1's .XX tolerance, +-0.020 in. (+-2 %), bounds that systematic, which the 16-84 % ranges below do not include; ratios to the OD (field 0.720, pitch 0.0594, thickness 0.285) carry none of it"
       iou: {vs_outline_mask: 0.978, vs_sam2_mask: 0.961, per_part: {button: 0.990, stem: 0.973, lead_minus_x: 0.865, lead_plus_x: 0.797}}
       reprojection_px: {outline_rms: 0.83, outline_p95: 1.82, rim_crease_rms: 0.27, field_circle_rms: 1.18, runs_rms: 0.80, calibration_outline_rms: 0.58}
       segmentation_check: "SAM 2.1 (hiera-large) agrees with the classical outline at IoU 0.967; Depth Anything V2 (Large) puts the floor 1.54 mm (1.12-1.96) under the rim (recon/results/p1_segmentation.json)"
@@ -104,9 +105,10 @@ fidelity:
       results: recon/results/d1_validation.json
     D1_face:
       what: "D1's face view, scored with the -01's top view rendered with the alumina hiding the tunnels and turns"
-      intrinsics: {model: orthographic, scale_px_per_mm: 31.165, scale_note: "from the Ø1.00 in. outline: 1.05 % under 2:1", orientation: "+Y to the right, -X up, as third-angle projection puts it above the side view (found by testing all eight flips and turns)"}
-      iou: {silhouette: 0.984, visible_wire: 0.856}
-      runs: {drawing: 14, model: 14, center_residual_mm: {rms: 0.043, mean: 0.034, max: 0.074}}
+      intrinsics: {model: orthographic, scale_px_per_mm: 31.184, scale_note: "from a least-squares circle through the Ø1.00 in. outline's outer edge: 0.99 % under 2:1"}
+      orientation: "+Y to the right (the lead side left, as in the side view) scores 0.892 against 0.884 the other way; the model's visible wire is 99.98 % mirror-symmetric in X, so -X up (third-angle projection, which D1 uses) and +X up score alike (0.8918, 0.8919)"
+      iou: {silhouette: 0.987, visible_wire: 0.892}
+      runs: {drawing: 14, model: 14, center_residual_mm: {rms: 0.030, mean: -0.003, max: 0.060}}
       results: recon/results/d1_validation.json
   fit_table:   # photo-2000 build against the photo (median and 16-84 % of the 40 refits), with D1's -01 beside it
     - {dimension: button OD, model_mm: 25.40, measured: "the scale (D1 Ø1.00 in.)", d1_01_mm: 25.40, class: envelope, note: "published: exact"}

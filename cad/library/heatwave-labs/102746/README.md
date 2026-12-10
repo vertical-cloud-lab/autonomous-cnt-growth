@@ -39,7 +39,7 @@ the drawing's views or on the calibrated photo, and each view is scored with the
 |---|---|---|
 | HeatWave's photo (photo-2000 build; f 1872 px) | 0.978 (0.961 against SAM 2.1) | outline 0.83 px RMS, rim 0.27 px, runs 0.80 px |
 | D1 side view (-01) | 0.976 | outline 0.061 mm RMS |
-| D1 face view (-01) | 0.984; visible wire 0.856 | run centers 0.043 mm RMS |
+| D1 face view (-01) | 0.987; visible wire 0.892 | run centers 0.030 mm RMS |
 
 The element is modeled as the one wire D1's face view draws. Each run dives into the alumina at one end
 and passes under the rim at the other, and buried turns join them. The recess depth (1.35 mm ±0.06) comes

@@ -139,10 +139,10 @@ def outline_distance(placed, sil, s):
 
 def model_face_masks(dash="-01", px_mm=40.0, half_mm=14.0):
     """The model seen from +Z (orthographic, render.py's 'face' camera: right = +X, up = +Y) with the element in red
-    on a white body: the visible wire (runs and the dives' bends; the tunnels under the rim and the buried turns
+    on a gray body (the background is white): the visible wire (runs and the dives' bends; the tunnels under the rim and the buried turns
     are hidden by the alumina) and the whole silhouette. Needs a display (xvfb-run)."""
     R = _load("hw102746_render", "render.py")
-    parts = {k: dict(v, color=(1.0, 0.0, 0.0) if k == "heater_element" else (1.0, 1.0, 1.0))
+    parts = {k: dict(v, color=(1.0, 0.0, 0.0) if k == "heater_element" else (0.5, 0.5, 0.5))
              for k, v in B.heater(dash).items() if k != "heater_leads"}
     n = int(2 * half_mm * px_mm)
     img = np.asarray(R.ortho(parts, "face", px_mm, (n, n))).astype(float)
@@ -170,17 +170,30 @@ def face_view(page):
     if cs is None:
         return None
     cx, cy, rc = max(cs[0], key=lambda c: c[2])
-    # refine the outer circle on the ink: radius from the outermost ink along 360 rays
+    # refine the outer circle on the ink (the Hough center can be a few px off): the outermost ink along 720 rays,
+    # then a least-squares circle through those points, dropping points over 2 px off (leaders touching the
+    # circle), repeated from the new center
     ink_full = page < INK
     ang = np.linspace(0, 2 * np.pi, 720, endpoint=False)
-    rr = []
-    for a_ in ang:
-        ts = np.arange(rc - 15, rc + 15, 0.5)
-        xs_, ys_ = (cx + ts * np.cos(a_)).astype(int), (cy + ts * np.sin(a_)).astype(int)
-        hit = ink_full[ys_, xs_]
-        if hit.any():
-            rr.append(ts[np.nonzero(hit)[0][-1]])
-    r_out = float(np.median(rr))       # outer edge of the outline
+    r_out = float(rc)
+    for _ in range(3):
+        pts = []
+        for a_ in ang:
+            ts = np.arange(r_out - 15, r_out + 15, 0.5)
+            xs_, ys_ = (cx + ts * np.cos(a_)).astype(int), (cy + ts * np.sin(a_)).astype(int)
+            hit = ink_full[ys_, xs_]
+            if hit.any():
+                t_ = ts[np.nonzero(hit)[0][-1]]
+                pts.append((cx + t_ * np.cos(a_), cy + t_ * np.sin(a_)))
+        pts = np.array(pts)
+        keep = np.ones(len(pts), bool)
+        for _ in range(2):
+            A_ = np.c_[2 * pts[keep], np.ones(keep.sum())]
+            sol = np.linalg.lstsq(A_, (pts[keep] ** 2).sum(1), rcond=None)[0]
+            c_ = sol[:2]
+            R_ = float(np.sqrt(sol[2] + c_ @ c_))
+            keep = np.abs(np.hypot(*(pts - c_).T) - R_) < 2.0
+        cx, cy, r_out = float(c_[0]), float(c_[1]), R_   # r_out: the outline's outer edge
     s = r_out / (B.mm(B.P.od) / 2)     # drawing px per mm (outline's outer edge = the part's edge)
     half = int(1.08 * r_out)
     x0, y0 = int(round(cx)) - half, int(round(cy)) - half
@@ -193,14 +206,16 @@ def face_view(page):
         return cv2.warpAffine(m.astype(np.float32), A, (crop.shape[1], crop.shape[0]), flags=cv2.INTER_LINEAR) > 0.5
     yy, xx = np.mgrid[0:crop.shape[0], 0:crop.shape[1]]
     inside = np.hypot(xx - (cx - x0), yy - (cy - y0)) < r_out - 3
-    best = None
+    best, all_iou = None, {}
     for name, f in DIHEDRAL.items():
         w = place(np.ascontiguousarray(f(wire_m)))
         d_w = drawing_silhouette(ink, lab, st, w, 2) & inside
         i_w = float((w & d_w).sum() / max(1, (w | d_w).sum()))
+        all_iou[name] = round(i_w, 4)
         if best is None or i_w > best[1]:
             best = (name, i_w, w, d_w)
     name, i_w, w, d_w = best
+    sym_x = float((wire_m & np.fliplr(wire_m)).sum() / max(1, (wire_m | np.fliplr(wire_m)).sum()))
     sil = place(np.ascontiguousarray(DIHEDRAL[name](sil_m)))
     d_sil = drawing_silhouette(ink, lab, st, sil, 2)
     i_sil = float((sil & d_sil).sum() / max(1, (sil | d_sil).sum()))
@@ -221,8 +236,11 @@ def face_view(page):
         cv2.drawContours(over, cs_, -1, col, 1)
     cv2.imwrite(str(TMP / "d1_face_overlay.png"), over)
     return dict(scale_px_per_mm=round(float(s), 3), scale_vs_2to1_pct=round(float((s / (2 * DPI / 25.4) - 1) * 100), 2),
-                orientation=f"model top view {name} onto the drawing (the drawing's face view has +Y to the right and -X up "
-                            "if the side view looks along -X)",
+                orientation=f"best: the model's top view turned '{name}' (see orientations); +Y is to the right, the lead side "
+                            "left, as in the side view. The model's visible wire is {:.2f} % mirror-symmetric in X, so +X up and "
+                            "-X up (third-angle projection, which D1 uses, puts -X up) score alike and the drawing cannot tell "
+                            "them apart".format(100 * sym_x),
+                orientations=all_iou,
                 iou_silhouette=round(i_sil, 4), iou_visible_wire=round(i_w, 4),
                 wire_regions=dict(drawing=int(len(cw)), model=int(len(cm))),
                 run_center_residual_mm=dict(n=int(len(res_mm)), rms=round(float(np.sqrt(np.mean(res_mm ** 2))), 4),
