@@ -29,16 +29,16 @@
   },
   "agilent": {
    "side (from +X)": {
-    "iou": 0.9983,
-    "contour_mean_mm": 0.106,
-    "contour_p95_mm": 0.5,
-    "contour_max_mm": 2.42
+    "iou": 0.9959,
+    "contour_mean_mm": 0.355,
+    "contour_p95_mm": 0.9,
+    "contour_max_mm": 13.2
    },
    "top (from +Z)": {
-    "iou": 0.9986,
-    "contour_mean_mm": 0.129,
-    "contour_p95_mm": 0.425,
-    "contour_max_mm": 3.87
+    "iou": 0.9959,
+    "contour_mean_mm": 0.438,
+    "contour_p95_mm": 1.458,
+    "contour_max_mm": 13.2
    },
    "exhaust end (from -Y)": {
     "iou": 0.9982,
@@ -52,7 +52,8 @@
     "contour_p95_mm": 0.1,
     "contour_max_mm": 2.2
    }
-  }
+  },
+  "note": "S5215 draws the Varian revision: variant \"varian\" is the comparison. Variant \"agilent\" differs in silhouette only by its 13.3 mm longer exhaust fitting (side and top views: IoU 0.996, max contour distance 13.2 mm at the barb)."
  },
  "renders": [
   {
@@ -402,39 +403,40 @@
      346.0,
      247.5
     ],
-    "scale_px_per_mm": 1.6978,
-    "view_az_deg": 318.85,
-    "view_el_deg": 22.32,
+    "scale_px_per_mm": 1.6899,
+    "view_az_deg": 318.3,
+    "view_el_deg": 22.11,
     "rvec_tvec_logf": [
-     1.8056077279480531,
-     0.8582515412408268,
-     -0.5328095033763905,
-     -148.34693843134013,
-     139.43048758167498,
-     20540.552295778456,
+     1.8046417599391948,
+     0.849158967709781,
+     -0.5267283271960737,
+     -146.99503890499733,
+     139.26491300488573,
+     20634.392144772868,
      10.46310334047155
     ]
    },
    "silhouette": {
-    "iou": 0.976,
-    "contour_rms_px": 3.32,
-    "contour_mean_px": 2.37,
-    "contour_p95_px": 7.0
+    "iou": 0.9841,
+    "contour_rms_px": 2.47,
+    "contour_mean_px": 1.55,
+    "contour_p95_px": 5.0
    },
    "landmarks": {
     "n": 7,
-    "rms_px": 9.65,
-    "max_px": 17.64,
+    "rms_px": 7.63,
+    "max_px": 14.97,
     "per_point_px": {
-     "kf16_top_center": 1.02,
-     "bolt_cap_center": 3.33,
-     "barb_tip": 17.64,
-     "slot_front_near": 2.2,
-     "slot_rear_near": 1.06,
-     "foot_front_near": 10.21,
-     "foot_rear_near": 14.78
+     "kf16_top_center": 0.9,
+     "bolt_cap_center": 1.08,
+     "barb_tip": 3.85,
+     "slot_front_near": 0.33,
+     "slot_rear_near": 2.24,
+     "foot_front_near": 12.72,
+     "foot_rear_near": 14.97
     },
-    "pnp_only_rms_px": 6.64,
+    "rms_px_without_feet": 2.09,
+    "pnp_only_rms_px": 5.99,
     "points": [
      {
       "name": "kf16_top_center",
@@ -466,7 +468,7 @@
       "name": "barb_tip",
       "X_mm": [
        0.0,
-       -2.54,
+       -15.84,
        42.47
       ],
       "uv_px": [
@@ -527,7 +529,8 @@
       ],
       "sigma_px": 3.0
      }
-    ]
+    ],
+    "note": "Agilent revision. With the S5215 barb the barb tip misses by 17.6 px; the fitted camera puts the rendered tip 13.3 mm further out along -Y (+1.2 mm in Z), so variant \"agilent\" carries a 13.3 mm longer exhaust fitting (tip at Y -15.84). The near feet still miss by 12.7 and 15.0 px: in this render they sit under the plate corner screws, 5 to 6 mm further toward the plate ends than S5215 draws them (possibly at the corner holes, Y 101.86 and 253.76); not changed."
    }
   }
  ],

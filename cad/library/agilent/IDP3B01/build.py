@@ -61,19 +61,30 @@ PLATE_HOLES = [(101.86, 6.05, 4.05), (101.86, -6.05, 4.05), (101.86, 63.5, 3.5),
 FRAME_SCREWS = [(135.38, 33.8), (135.38, -33.8), (186.18, 33.8), (186.18, -33.8)]   # under the plate, dia 4.0
 FOOT_H = PLATE["z0"]                # plate underside above the base plane (feet 2.78 + rubber neck)
 BARB = dict(tip=-2.54, ridges=3, ridge_len=4.31, od=10.8, root=8.3, shank_end=20.6, hex_af=12.7, hex_end=28.6, wall=29.97)
-DATUMS = dict(
+# Agilent units: manual Figure 17's lower render (fitted camera, fit/views.json) puts the barb tip 13.3 mm (+-3) further
+# out than S5215's, and the 2026 teardown video shows a different (black body, white barb) fitting; Varian units as drawn
+EXHAUST_EXT = dict(agilent=13.3, varian=0.0)
+
+
+def datums(variant: str = "agilent") -> dict:
+    tip = BARB["tip"] - EXHAUST_EXT.get(variant, 0.0)
+    return dict(
     inlet=dict(origin=[INLET[0], INLET[1], H], normal=[0, 0, 1], xref=[1, 0, 0],
                note="NW16 (KF16) sealing face, pointing up"),
     base=dict(origin=[0, L / 2, 0], normal=[0, 0, -1], xref=[1, 0, 0], note="bottom of the feet"),
-    exhaust=dict(origin=[0, BARB["tip"], EXHAUST_Z], normal=[0, -1, 0], xref=[1, 0, 0],
-                 note="tip of the 10 mm hose barb (1/4 in. NPT fitting in the exhaust-end recess)"),
+    exhaust=dict(origin=[0, round(tip, 2), EXHAUST_Z], normal=[0, -1, 0], xref=[1, 0, 0],
+                 note="tip of the 10 mm hose barb (1/4 in. NPT fitting in the exhaust-end recess)"
+                 + ("; Agilent units: 13.3 +- 3 mm further out than S5215 (manual Figure 17 lower render)" if tip < BARB["tip"] else "")),
     slots=dict(origin=[0, SLOTS["first"], PLATE["z0"]], normal=[0, 0, -1], xref=[1, 0, 0],
                note="4 slots 7.1 x 16.8 (long axis along +Y) at x = +-63.5, y = 128.35 and 229.93; 1/4 in. or M6"),
     power=dict(origin=[0, L, 26.0], normal=[0, 1, 0], xref=[-1, 0, 0],
                note="IEC 320 C14 inlet face (rocker switch above it) on the rear cowl end"),
     gas_ballast=dict(origin=[0, 55.3, 172.6], normal=[0, 0, 1], xref=[1, 0, 0],
                      note="gas ballast port, 1/8 in. NPT adapter supplied (manual Figure 17 item 6)"),
-)
+    )
+
+
+DATUMS = datums("agilent")
 
 
 # ---------------------------------------------------------------- helpers
@@ -368,20 +379,26 @@ def base_plate() -> cq.Workplane:
     return plate
 
 
-def exhaust_fitting() -> cq.Workplane:
+def exhaust_fitting(variant: str = "agilent") -> cq.Workplane:
     b = BARB
     z = EXHAUST_Z
+    ext = EXHAUST_EXT.get(variant, 0.0)
+    tip = b["tip"] - ext
     fit = cq.Workplane("XZ", origin=(0, b["wall"] + 0.5, 0)).center(0, z).circle(13.7 / 2).extrude(b["wall"] + 0.5 - b["hex_end"])
     fit = fit.union(cq.Workplane("XZ", origin=(0, b["hex_end"], 0)).center(0, z)
                     .polygon(6, b["hex_af"] / math.cos(math.pi / 6)).extrude(b["hex_end"] - b["shank_end"]))
-    y_r = b["tip"] + b["ridges"] * b["ridge_len"]
-    fit = fit.union(cq.Workplane("XZ", origin=(0, b["shank_end"], 0)).center(0, z).circle(b["root"] / 2).extrude(b["shank_end"] - y_r))
+    shank0 = b["shank_end"]
+    if ext:                                                     # Agilent units: longer body ahead of the hex
+        fit = fit.union(cq.Workplane("XZ", origin=(0, shank0, 0)).center(0, z).circle(11.5 / 2).extrude(ext))
+        shank0 -= ext
+    y_r = tip + b["ridges"] * b["ridge_len"]
+    fit = fit.union(cq.Workplane("XZ", origin=(0, shank0, 0)).center(0, z).circle(b["root"] / 2).extrude(shank0 - y_r))
     for k in range(b["ridges"]):
-        y0 = b["tip"] + k * b["ridge_len"]
+        y0 = tip + k * b["ridge_len"]
         ridge = (cq.Workplane("XZ", origin=(0, y0, 0)).center(0, z).circle(b["root"] / 2)
                  .workplane(offset=-b["ridge_len"]).circle(b["od"] / 2).loft())
         fit = fit.union(ridge)
-    fit = fit.cut(cq.Workplane("XZ", origin=(0, b["wall"] + 1, 0)).center(0, z).circle(3.0).extrude(b["wall"] + 1 - b["tip"] + 1))
+    fit = fit.cut(cq.Workplane("XZ", origin=(0, b["wall"] + 1, 0)).center(0, z).circle(3.0).extrude(b["wall"] + 1 - tip + 1))
     for sx in (1, -1):                                          # front cowl M5 screws (exhaust end view)
         fit = fit.union(cq.Workplane("XZ", origin=(0, 5.6, 0)).center(sx * 53.97, 141.74).circle(4.0).extrude(-2.5))
         fit = fit.union(cq.Workplane("XZ", origin=(0, b["wall"] + 0.01, 0)).center(sx * 53.97, 46.47).circle(4.0).extrude(-2.5)
@@ -394,7 +411,7 @@ def exhaust_fitting() -> cq.Workplane:
 def reconstruction(variant: str = "agilent") -> cq.Workplane:
     """variant "agilent" (default; current units: flush D panel with a bolt cap) or "varian" (drawing S5215: finned
     D windows with the hex head bolt). Everything else is common to both."""
-    body = (front_cowl().union(frame(variant)).union(rear_cowl()).union(base_plate()).union(exhaust_fitting()))
+    body = (front_cowl().union(frame(variant)).union(rear_cowl()).union(base_plate()).union(exhaust_fitting(variant)))
     return body
 
 
