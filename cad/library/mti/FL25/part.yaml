@@ -1,0 +1,71 @@
+# MTI FL25: vacuum sealing flange pair for 1 in. (25 to 26 mm OD) tubes. Units: mm.
+# Ships with the OTF-1200X-S 1 in. option (cad/library/mti/OTF-1200X-S, BOM G1); spares in this design,
+# because the growth module seals the TQ25D1000 tube (G2) itself.
+vendor: MTI Corporation
+manufacturer: MTI Corporation
+part_number: FL25          # pair; FL25L left side with gauge, FL25R right side (store options)
+link: https://mtixtl.com/products/fl-25
+page_title: "Vacuum Sealing Assembly for 1\" dia Tube Furnace with Valve / Vacuum Meter - FL25"
+read: 2026-12-10           # store JSON through the lab Pi's tunnel (the store blocks the runner)
+list_price_usd: {FL25: 379.00, FL25L: 198.00, FL25R: 190.00, basis: "public store page, 2026-12-10"}
+frame: >-
+  Origin on the tube axis at the open (inboard) end of the inner flange's sleeve, where the tube enters;
+  +X outboard, away from the furnace; +Z up. The tube end stops on the outer flange's inboard face
+  (datum tube_seat).
+
+cad_source:
+  vendor_cad: none         # MTI publishes no CAD for its flanges (page and downloads checked 2026-12-10)
+  method: reconstruction from MTI's two dimensioned drawings on the product page
+  drawings:
+    - {file: 25fl-dimensions.jpg, shows: "KF25 variant: overall 158, KF end to joint 127, inner flange 28.5, side barb 40 from the KF end, OD 59.5, sleeve 40, bore 27.5, tube 25.5, 3 x M6 x 20"}
+    - {file: 25fl-dimension2.jpg, shows: "barb variant: sleeve 23.5, barb 47 from the outer face, bore 6, hub 14"}
+  terms: own reconstruction under the repo's license; MTI's drawings are cited, not committed
+
+variants:
+  barb: "1/4 in. stainless hose barb on the axis (the standard pair; the OTF-1200X-S ships with this)"
+  kf: "ISO-KF25 outlet with a side 1/4 in. barb (MTI's first drawing; an option)"
+
+dimensions:   # value, source, confidence
+  outer_flange_d: {value: 59.5, source: "both drawings", confidence: high}
+  sleeve_od: {value: 40.0, source: "drawing 1", confidence: high}
+  sleeve_bore: {value: 27.5, source: "drawing 1", confidence: high}
+  tube_od_accepted: {value: [25.0, 26.0], source: "page: accepting tube OD from 25 mm - 26 mm; drawing shows 25.5", confidence: high}
+  screws: {value: "3 x M6 x 20 hex socket", source: "drawing 1 callout", confidence: high}
+  screw_torque: {value: "35 to 40 in-lb", source: "page warning", confidence: high}
+  screw_bolt_circle: {value: 50.0, source: "scaled from drawing 1, between the 40 sleeve and the 59.5 rim", confidence: medium}
+  o_rings: {value: "2 per flange, silicone, 300 C max, cross-section 3.5 (scaled)", source: "page; drawing 1 for the section", confidence: medium}
+  flange_thickness: {value: 8.0, source: "scaled from both drawings", confidence: medium}
+  joint_gap: {value: 2.5, source: "158 - 127 - 28.5 (drawing 1)", confidence: medium}
+  kf_overall: {value: 158.0, source: "drawing 1", confidence: high}
+  kf_to_joint: {value: 127.0, source: "drawing 1", confidence: high}
+  kf_inner: {value: 28.5, source: "drawing 1", confidence: high}
+  kf_side_port_from_kf_end: {value: 40.0, source: "drawing 1", confidence: high}
+  barb_inner: {value: 23.5, source: "drawing 2", confidence: high}
+  barb_length: {value: 47.0, source: "drawing 2", confidence: high}
+  barb_bore: {value: 6.0, source: "drawing 2", confidence: high}
+  barb_hub_d: {value: 14.0, source: "drawing 2", confidence: high}
+  accessories: {value: "tee block, dial gauge (-0.1 to 0.15 MPa) and needle valve on the left; block and needle valve on the right", source: "product photo FL25.png; sizes and positions agent-proposed", confidence: low}
+
+ratings_from_page:   # quoted; these constrain the growth module's seals
+  - "Vacuum Level 10E-2 torr by a mechanical pump 10E-5 torr by a small turbo pump and 10-6 torr by hi-speed turbopump"
+  - "Must put a refractory tube block between the flange and the sample to avoid melting the silicone O-ring by heat radiation."
+  - "Please do not over-tighten the three hex screws on the flanges to avoid overpressure incidents. The recommended torque is 35~40 inch-lbs."
+  - "For liability considerations, MTI does not recommend or endorse the use of any toxic, flammable, or corrosive gases with our flange assemblies."
+
+datums:   # FL25 frame (see build.py datums())
+  axis: {point: [0, 0, 0], direction: [1, 0, 0]}
+  sleeve_open_end: {point: [0, 0, 0], normal: [-1, 0, 0], bore_d: 27.5}
+  tube_seat: {barb: [26.0, 0, 0], kf: [31.0, 0, 0], note: "tube end stops on the outer flange's inboard face"}
+  port: {barb: "1/4 in. hose barb tip at x = 81", kf: "ISO-KF25 face at x = 158, side barb at x = 118"}
+  tube_od_range: [25.0, 26.0]
+  in_furnace_assembly: "OTF-1200X-S build.py flanges(): seats at x = +/-225 (the 450 mm tube's ends), barb variant both sides, gauge left"
+
+fidelity:
+  compared_against: "MTI's two drawings (dimension callouts)"
+  method: "every called-out dimension reproduced exactly; unlabeled ones (flange thickness, O-ring section, bolt circle) scaled from the drawings at 0.5 to 1 mm"
+  checks: "build.py builds both variants with and without accessories; every solid valid; OTF-1200X-S --check runs with the pair in place through the lid swing (no interference)"
+
+findings_for_integration:
+  - "MTI does not endorse flammable gas with these flanges: the growth recipe (C2H4 and H2) needs the growth module's own seals, leak-checked, not the shipped FL25 pair."
+  - "Silicone O-rings are limited to 300 C: keep the thermal blocks in. On the shipped 450 mm tube the sleeve's inboard end is 34 mm from the end cap's outer face; on the growth module's 750 mm tube (if centered) it is 184 mm out. The seal temperature at either spacing is unmeasured (a POC or the furnace heat model)."
+  - "The 27.5 mm bore and 25 to 26 mm OD range: a tube at the low end of TQ25D1000's tolerance (24.5) is outside MTI's stated range; seal checks should use 24.5 to 25.5."
