@@ -40,12 +40,12 @@ and the Minus K isolator's catalog width confirms it to 0.71 %. In that scale, t
 
 - the heights and the hinge axis;
 - the isolator's position and width;
-- the robot-loading opening between the fixed walls, 677.2 ± 2.3 mm (walls 67.9 ± 1.1 mm thick, their
-  outer face 10.1 mm inside the cabinet's side).
+- the robot-loading opening between the fixed walls, 677.4 ± 2.2 mm (walls 67.8 ± 1.1 mm thick, their
+  outer face 10.0 mm inside the cabinet's side).
 
-The isolator's height is 105.3 ± 1.8 mm (1.7 %) and the window's width 335.7 ± 3.7 mm (1.1 %). With the
+The isolator's height is 105.4 ± 1.8 mm (1.7 %) and the window's width 335.5 ± 3.7 mm (1.1 %). With the
 scale's own 0.71 % added, all of these still meet their targets. The depth does not meet 1 %:
-886 ± 16 mm (1.8 %), because KLA's renders disagree, and the footprint is a vendor question. The stage,
+885 ± 16 mm (1.8 %), because KLA's renders disagree, and the footprint is a vendor question. The stage,
 tray and head come from video close-ups and have low confidence.
 
 **For the robot.** With the lid up, the front of the enclosure is open across its whole inner width.
@@ -55,4 +55,4 @@ top-down. It has to slide the tray in along +y at the stage's front travel limit
 and KLA publishes no API (RISK-516).
 
 Turntable (unlisted): https://www.youtube.com/watch?v=yiVjjMAfZ4Q (the stage 6d model; the later stages moved no edge by more
-than 3.4 mm; the stage 6a clip _93d5PPuw9A is superseded)
+than 4.2 mm; the stage 6a clip _93d5PPuw9A is superseded)

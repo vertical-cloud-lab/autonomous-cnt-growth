@@ -21,7 +21,9 @@
 # S2c's window edges: edge-refined by refine_lines.py from the fitted model's projection (0.01 to 0.36 px rms about
 # each line) where the purple panels of the lid and the fixed wall meet their white border, and along the cabinet's
 # vertical edges. The fixed wall's front panel edges (F5R-FbR, FbR-FaR) are hidden behind the closed lid and are left
-# out; FaR-F2R starts behind the lid's split edge, and S2c's window bottom edge skips the two fittings.
+# out; FaR-F2R starts behind the lid's split edge, and S2c's window bottom edge skips the two fittings. The lid's
+# top and slant edges (L3L-L3R, L2L-L3L, L3L-L4L in S2c; L3L-L3R, L2R-L3R, L3R-L4R, L2L-L2R in N1) come the same way;
+# the top's rear edge L4L-L4R is left out in both (the hinge knuckles in S2c, 10 px off any model edge in N1).
 # feet_h is held at 44 mm (the plinth, from the earlier S1 fit) to anchor z; W = 813 mm (model_points.W) sets the scale.
 # Tried and left out: the lid-up shot (0:57.5 to 1:00.4, frame 1470): its camera fit stays at 18 to 24 px rms even
 # with the model held, so its feature labels are not reliable (see ../RECONSTRUCTION.md).
@@ -121,6 +123,9 @@ views:
       winBL-winBR: [239.9, 144.0, 273.3, 147.2, 1.0]
       winTL-winBL: [223.0, 121.4, 223.0, 139.8, 1.0]
       winTR-winBR: [288.9, 126.5, 288.9, 145.5, 1.0]
+      L3L-L3R: [232.0, 30.0, 313.6, 34.5, 1.0]
+      L2L-L3L: [180.4, 95.6, 215.6, 38.4, 1.0]
+      L3L-L4L: [229.4, 28.4, 272.4, 25.9, 1.0]
   N1:
     size: [653, 511]
     lid: 0
@@ -151,6 +156,10 @@ views:
       F2R-F3R: [307.8, 255.8, 308.0, 137.4, 1.5]
       cFRb-cFRt: [153.0, 508.1, 134.6, 373.4, 1.5]
       cRRb-cRRt: [312.9, 314.0, 313.1, 278.4, 1.5]
+      L3L-L3R: [117.1, 114.1, 197.9, 103.4, 1.5]
+      L2R-L3R: [127.7, 199.2, 199.7, 112.3, 1.5]
+      L3R-L4R: [218.5, 103.1, 293.8, 111.3, 1.5]
+      L2L-L2R: [50.3, 196.2, 109.9, 209.9, 1.5]
   V1_f04762:
     clip: V1
     frame: f04762

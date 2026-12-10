@@ -29,14 +29,14 @@ cad_source: {level: '3: reconstruction by model-based bundle adjustment over KLA
     scipy least_squares): KLA''s open render S1 (3000 x 2400, principal point free, lid angle free), KLA''s closed render S2c, NSYSU''s
     photo N1 (principal point and k1 free) and five frames of KLA''s closed-lid slider shot (S10, 3:07.5 to 3:10.5), whose intrinsics
     and relative poses come from structure from motion (sfm_clip.py, pycolmap: 75 frames, 3126 points, 0.74 px mean reprojection error)
-    with one similarity per clip and a 3 % focal prior. 74 points and 102 edge lines (three of them the fixed walls'' top-face edges
-    in S1, which give the wall thickness; four the window''s edges in S1; 19 the purple panels'', cabinet''s and window''s edges in
-    N1 and S2c, edge-refined by refine_lines.py); the fixed enclosure''s outer face, its tiles and rear corner sit w_in inside the cabinet''s
-    side; reduced chi-square 1.096 on 295 degrees of freedom. W = 813 mm sets the scale and the 44 mm plinth anchors z. Uncertainty:
-    statistical from the Jacobian, systematic from leave-one-view-out refits (jackknife.py, jackknife.yaml), combined per dimension
-    in dimensions.yaml. The frame is back-projected from S1 through the fitted cameras (measure_frame.py). build.py takes the fitted
-    values; validate_views.py projects its triangles through every fitted camera and compares silhouettes (validation.yaml); crosschecks.py
-    refits with the evidence the main fit leaves out (crosschecks.yaml).'}
+    with one similarity per clip and a 3 % focal prior. 74 points and 109 edge lines (three of them the fixed walls'' top-face edges
+    in S1, which give the wall thickness; four the window''s edges in S1; 26 edges in N1 and S2c (purple panels, lid, cabinet and window),
+    edge-refined by refine_lines.py); the fixed enclosure''s outer face, its tiles and rear corner sit w_in inside the cabinet''s side;
+    reduced chi-square 1.078 on 309 degrees of freedom. W = 813 mm sets the scale and the 44 mm plinth anchors z. Uncertainty: statistical
+    from the Jacobian, systematic from leave-one-view-out refits (jackknife.py, jackknife.yaml), combined per dimension in dimensions.yaml.
+    The frame is back-projected from S1 through the fitted cameras (measure_frame.py). build.py takes the fitted values; validate_views.py
+    projects its triangles through every fitted camera and compares silhouettes (validation.yaml); crosschecks.py refits with the evidence
+    the main fit leaves out (crosschecks.yaml).'}
 sources:
   - id: S1
     what: "KLA Nano Indenter G200X brochure (8 pages, created 2026-01-20)"
@@ -136,57 +136,57 @@ sources:
 key_dimensions:
   # Fitted: value, 1-sigma uncertainty (statistical and leave-one-view-out systematic) and pct of the value (of the
   # envelope along the axis for positions) against the target: 1 % envelope and mating, 2 % other visible features.
-  # *_with_scale add W's own 0.71 % (the isolator cross-check), common to every length and position.
+  # *_with_scale add W's own 0.70 % (the isolator cross-check), common to every length and position.
   # Generated from fit/dimensions.yaml; confidence: high if pct <= half the target, medium if within it, low if not.
-  width_W: {value: 813.0, uncertainty: 5.8, pct: 0.71, target_pct: 1, class: envelope, source: 'input: G200 site guide, 32 in (S5); see width_check_from_isolator; uncertainty from the isolator cross-check',
+  width_W: {value: 813.0, uncertainty: 5.73, pct: 0.71, target_pct: 1, class: envelope, source: 'input: G200 site guide, 32 in (S5); see width_check_from_isolator; uncertainty from the isolator cross-check',
     confidence: medium}
-  width_check_from_isolator: {value: 813.09, uncertainty: 5.8, pct: 0.71, target_pct: 1, class: envelope, source: 'W implied by the BM-8 catalog width (457 mm, S13) and the measured isolator/cabinet ratio',
+  width_check_from_isolator: {value: 812.84, uncertainty: 5.73, pct: 0.71, target_pct: 1, class: envelope, source: 'W implied by the BM-8 catalog width (457 mm, S13) and the measured isolator/cabinet ratio',
     confidence: medium}
-  depth_D: {value: 885.88, uncertainty: 15.79, pct: 1.78, target_pct: 1, class: envelope, uncertainty_with_scale: 17.01, pct_with_scale: 1.92, source: joint fit, confidence: low, note: 'KLA''s renders disagree:
+  depth_D: {value: 885.07, uncertainty: 16.23, pct: 1.83, target_pct: 1, class: envelope, uncertainty_with_scale: 17.39, pct_with_scale: 1.96, source: joint fit, confidence: low, note: 'KLA''s renders disagree:
       829 without S1; refits with the video''s rear-right edge give 885 to 896 but pull the clip''s focal length 5 % off its SfM value (crosschecks.yaml). Vendor question: footprint'}
-  top_z: {value: 1600.72, uncertainty: 10.19, pct: 0.64, target_pct: 1, class: envelope, uncertainty_with_scale: 15.3, pct_with_scale: 0.96, source: 'joint fit: top of the lid and the fixed strip', confidence: medium}
-  height_closed: {value: 1623.34, uncertainty: 5.44, pct: 0.34, target_pct: 1, class: envelope, uncertainty_with_scale: 12.79, pct_with_scale: 0.79, source: 'top of the hinge knuckles: the fitted hinge axis
+  top_z: {value: 1602.22, uncertainty: 9.62, pct: 0.6, target_pct: 1, class: envelope, uncertainty_with_scale: 14.84, pct_with_scale: 0.93, source: 'joint fit: top of the lid and the fixed strip', confidence: medium}
+  height_closed: {value: 1624.24, uncertainty: 5.27, pct: 0.32, target_pct: 1, class: envelope, uncertainty_with_scale: 12.6, pct_with_scale: 0.78, source: 'top of the hinge knuckles: the fitted hinge axis
       plus their 7 mm radius (build.py)', confidence: high}
-  lid_peak_at_fitted_angle: {value: 2338.05, uncertainty: 6.04, pct: 0.26, target_pct: 1, class: envelope, uncertainty_with_scale: 17.74, pct_with_scale: 0.76, source: 'the fitted lid outline rotated to S1''s
+  lid_peak_at_fitted_angle: {value: 2338.97, uncertainty: 5.83, pct: 0.25, target_pct: 1, class: envelope, uncertainty_with_scale: 17.49, pct_with_scale: 0.75, source: 'the fitted lid outline rotated to S1''s
       fitted lid angle (build.py''s datum lid_swing_peak.rendered, with the fittings, agrees within 1 mm)', confidence: high}
-  enclosure_floor_z: {value: 886.49, uncertainty: 6.48, pct: 0.4, target_pct: 1, class: mating, uncertainty_with_scale: 9.05, pct_with_scale: 0.56, source: 'joint fit: isolator seat, cabinet top', confidence: high}
-  hinge_axis_y: {value: 804.73, uncertainty: 3.81, pct: 0.43, target_pct: 1, class: mating, uncertainty_with_scale: 6.89, pct_with_scale: 0.78, source: joint fit, confidence: high}
-  hinge_axis_z: {value: 1616.34, uncertainty: 5.44, pct: 0.34, target_pct: 1, class: mating, uncertainty_with_scale: 12.75, pct_with_scale: 0.79, source: joint fit, confidence: high}
-  isolator_top_z: {value: 991.84, uncertainty: 3.22, pct: 0.2, target_pct: 1, class: mating, uncertainty_with_scale: 7.77, pct_with_scale: 0.48, source: 'joint fit: frame seat', confidence: high}
-  isolator_x: {value: -20.99, uncertainty: 2.89, pct: 0.36, target_pct: 1, class: mating, uncertainty_with_scale: 2.89, pct_with_scale: 0.36, source: joint fit, confidence: high}
-  isolator_front_y: {value: 240.22, uncertainty: 6.41, pct: 0.72, target_pct: 1, class: mating, uncertainty_with_scale: 6.64, pct_with_scale: 0.75, source: joint fit, confidence: medium}
-  loading_opening_inner_width: {value: 677.18, uncertainty: 2.26, pct: 0.33, target_pct: 1, class: mating, uncertainty_with_scale: 5.33, pct_with_scale: 0.79, source: 'W less two fixed walls (joint fit: S1''s
-      wall top-face edges)', confidence: high, note: 'the inner faces of the fixed walls, 677.2 mm apart (1.2 % before, when the wall thickness came from one back-projection, 66 +- 4 mm)'}
-  wall_thickness: {value: 67.91, uncertainty: 1.13, pct: 1.66, target_pct: 2, class: visible, uncertainty_with_scale: 1.23, pct_with_scale: 1.81, source: 'joint fit: S1''s wall top-face edges', confidence: medium,
+  enclosure_floor_z: {value: 887.02, uncertainty: 6.28, pct: 0.39, target_pct: 1, class: mating, uncertainty_with_scale: 8.86, pct_with_scale: 0.55, source: 'joint fit: isolator seat, cabinet top', confidence: high}
+  hinge_axis_y: {value: 804.53, uncertainty: 3.85, pct: 0.44, target_pct: 1, class: mating, uncertainty_with_scale: 6.85, pct_with_scale: 0.77, source: joint fit, confidence: high}
+  hinge_axis_z: {value: 1617.24, uncertainty: 5.27, pct: 0.32, target_pct: 1, class: mating, uncertainty_with_scale: 12.56, pct_with_scale: 0.77, source: joint fit, confidence: high}
+  isolator_top_z: {value: 992.39, uncertainty: 3.18, pct: 0.2, target_pct: 1, class: mating, uncertainty_with_scale: 7.68, pct_with_scale: 0.47, source: 'joint fit: frame seat', confidence: high}
+  isolator_x: {value: -21.14, uncertainty: 2.8, pct: 0.34, target_pct: 1, class: mating, uncertainty_with_scale: 2.8, pct_with_scale: 0.34, source: joint fit, confidence: high}
+  isolator_front_y: {value: 240.28, uncertainty: 6.18, pct: 0.7, target_pct: 1, class: mating, uncertainty_with_scale: 6.41, pct_with_scale: 0.72, source: joint fit, confidence: medium}
+  loading_opening_inner_width: {value: 677.36, uncertainty: 2.22, pct: 0.33, target_pct: 1, class: mating, uncertainty_with_scale: 5.27, pct_with_scale: 0.78, source: 'W less two fixed walls (joint fit: S1''s
+      wall top-face edges)', confidence: high, note: 'the inner faces of the fixed walls, 677.4 mm apart (1.2 % before, when the wall thickness came from one back-projection, 66 +- 4 mm)'}
+  wall_thickness: {value: 67.82, uncertainty: 1.11, pct: 1.64, target_pct: 2, class: visible, uncertainty_with_scale: 1.21, pct_with_scale: 1.78, source: 'joint fit: S1''s wall top-face edges', confidence: medium,
     note: 'three edge-refined lines in S1: both walls'' inner top edges against the dark interior and the left wall''s outer top edge against the background; leave-one-view-out spread 0.2 mm'}
-  wall_top_outer_inset: {value: 10.12, uncertainty: 1.08, pct: 0.13, target_pct: 2, class: visible, uncertainty_with_scale: 1.08, pct_with_scale: 0.13, source: 'joint fit: the wall''s outer face inside the
+  wall_top_outer_inset: {value: 10.0, uncertainty: 1.06, pct: 0.13, target_pct: 2, class: visible, uncertainty_with_scale: 1.06, pct_with_scale: 0.13, source: 'joint fit: the wall''s outer face inside the
       cabinet''s side (build.py: 12 mm, the lid panel)', confidence: high}
-  lid_open_angle_S1_deg: {value: 80.01, uncertainty: 0.26, pct: 0.32, target_pct: 2, class: visible, source: 'joint fit, S1 camera', confidence: high, note: 'the old model''s 4 %: the lid outline above the
+  lid_open_angle_S1_deg: {value: 80.0, uncertainty: 0.24, pct: 0.3, target_pct: 2, class: visible, source: 'joint fit, S1 camera', confidence: high, note: 'the old model''s 4 %: the lid outline above the
       hinge now matches S1 at IoU 0.992'}
-  lid_lip_height: {value: 422.12, uncertainty: 4.75, pct: 1.12, target_pct: 2, class: visible, uncertainty_with_scale: 5.62, pct_with_scale: 1.33, source: joint fit, confidence: medium}
-  lid_slant_length: {value: 421.86, uncertainty: 5.06, pct: 1.2, target_pct: 2, class: visible, uncertainty_with_scale: 5.89, pct_with_scale: 1.4, source: joint fit, confidence: medium}
-  lid_top_depth: {value: 473.57, uncertainty: 13.36, pct: 2.82, target_pct: 2, class: visible, uncertainty_with_scale: 13.78, pct_with_scale: 2.91, source: joint fit, confidence: low}
-  lid_rear_edge_height: {value: 168.78, uncertainty: 6.04, pct: 3.58, target_pct: 2, class: visible, uncertainty_with_scale: 6.16, pct_with_scale: 3.65, source: joint fit, confidence: low}
-  lid_side_bottom_edge: {value: 179.46, uncertainty: 3.37, pct: 1.88, target_pct: 2, class: visible, uncertainty_with_scale: 3.6, pct_with_scale: 2.01, source: joint fit, confidence: medium}
-  lid_front_setback_fy: {value: 17.7, uncertainty: 1.96, pct: 0.22, target_pct: 2, class: visible, uncertainty_with_scale: 1.96, pct_with_scale: 0.22, source: 'joint fit: lid front behind the cabinet front',
+  lid_lip_height: {value: 422.96, uncertainty: 4.59, pct: 1.09, target_pct: 2, class: visible, uncertainty_with_scale: 5.47, pct_with_scale: 1.29, source: joint fit, confidence: medium}
+  lid_slant_length: {value: 422.15, uncertainty: 4.75, pct: 1.13, target_pct: 2, class: visible, uncertainty_with_scale: 5.61, pct_with_scale: 1.33, source: joint fit, confidence: medium}
+  lid_top_depth: {value: 473.09, uncertainty: 13.82, pct: 2.92, target_pct: 2, class: visible, uncertainty_with_scale: 14.22, pct_with_scale: 3.01, source: joint fit, confidence: low}
+  lid_rear_edge_height: {value: 170.32, uncertainty: 5.86, pct: 3.44, target_pct: 2, class: visible, uncertainty_with_scale: 5.98, pct_with_scale: 3.51, source: joint fit, confidence: low}
+  lid_side_bottom_edge: {value: 179.61, uncertainty: 3.32, pct: 1.85, target_pct: 2, class: visible, uncertainty_with_scale: 3.55, pct_with_scale: 1.98, source: joint fit, confidence: medium}
+  lid_front_setback_fy: {value: 17.49, uncertainty: 2.31, pct: 0.26, target_pct: 2, class: visible, uncertainty_with_scale: 2.31, pct_with_scale: 0.26, source: 'joint fit: lid front behind the cabinet front',
     confidence: high}
-  wall_split_top_above_floor: {value: 602.1, uncertainty: 5.81, pct: 0.96, target_pct: 2, class: visible, uncertainty_with_scale: 7.23, pct_with_scale: 1.2, source: joint fit, confidence: high}
-  tile_border: {value: 24.87, uncertainty: 1.45, pct: 5.84, target_pct: 2, class: visible, uncertainty_with_scale: 1.46, pct_with_scale: 5.87, source: joint fit, confidence: low}
-  window_width: {value: 335.67, uncertainty: 3.73, pct: 1.11, target_pct: 2, class: visible, uncertainty_with_scale: 4.43, pct_with_scale: 1.32, source: 'joint fit (S1''s window edges, S2c, V1)', confidence: medium}
-  window_height: {value: 110.08, uncertainty: 5.68, pct: 5.16, target_pct: 2, class: visible, uncertainty_with_scale: 5.73, pct_with_scale: 5.21, source: 'joint fit (S1''s window edges, S2c, V1)', confidence: low}
-  window_center_x: {value: 1.42, uncertainty: 1.85, pct: 0.23, target_pct: 2, class: visible, uncertainty_with_scale: 1.85, pct_with_scale: 0.23, source: 'joint fit (S1''s window edges, S2c, V1)', confidence: high}
-  isolator_width: {value: 456.95, uncertainty: 3.28, pct: 0.72, target_pct: 2, class: visible, uncertainty_with_scale: 4.62, pct_with_scale: 1.01, source: 'joint fit (catalog BM-8: 457)', confidence: high}
-  isolator_height: {value: 105.35, uncertainty: 1.76, pct: 1.67, target_pct: 2, class: visible, uncertainty_with_scale: 1.91, pct_with_scale: 1.82, source: 'joint fit (catalog BM-8: 117; the 6 % of the old
+  wall_split_top_above_floor: {value: 602.63, uncertainty: 5.54, pct: 0.92, target_pct: 2, class: visible, uncertainty_with_scale: 6.98, pct_with_scale: 1.16, source: joint fit, confidence: high}
+  tile_border: {value: 24.94, uncertainty: 1.18, pct: 4.72, target_pct: 2, class: visible, uncertainty_with_scale: 1.19, pct_with_scale: 4.78, source: joint fit, confidence: low}
+  window_width: {value: 335.5, uncertainty: 3.7, pct: 1.1, target_pct: 2, class: visible, uncertainty_with_scale: 4.39, pct_with_scale: 1.31, source: 'joint fit (S1''s window edges, S2c, V1)', confidence: medium}
+  window_height: {value: 110.25, uncertainty: 5.64, pct: 5.11, target_pct: 2, class: visible, uncertainty_with_scale: 5.69, pct_with_scale: 5.16, source: 'joint fit (S1''s window edges, S2c, V1)', confidence: low}
+  window_center_x: {value: 1.22, uncertainty: 1.81, pct: 0.22, target_pct: 2, class: visible, uncertainty_with_scale: 1.81, pct_with_scale: 0.22, source: 'joint fit (S1''s window edges, S2c, V1)', confidence: high}
+  isolator_width: {value: 457.09, uncertainty: 3.25, pct: 0.71, target_pct: 2, class: visible, uncertainty_with_scale: 4.58, pct_with_scale: 1.0, source: 'joint fit (catalog BM-8: 457)', confidence: high}
+  isolator_height: {value: 105.37, uncertainty: 1.75, pct: 1.66, target_pct: 2, class: visible, uncertainty_with_scale: 1.9, pct_with_scale: 1.8, source: 'joint fit (catalog BM-8: 117; the 6 % of the old
       model)', confidence: medium, note: the old model's 6 % (catalog 117 mm); now 1.7 %}
-  door_latch_x: {value: 329.81, uncertainty: 7.85, pct: 0.97, target_pct: 2, class: visible, uncertainty_with_scale: 8.19, pct_with_scale: 1.01, source: joint fit (S2c only), confidence: high}
-  door_latch_z: {value: 524.84, uncertainty: 7.74, pct: 0.48, target_pct: 2, class: visible, uncertainty_with_scale: 8.6, pct_with_scale: 0.53, source: joint fit (S2c only), confidence: high}
-  frame_base_width: {value: 598.8, uncertainty: 1.88, pct: 0.31, target_pct: 2, class: visible, uncertainty_with_scale: 4.67, pct_with_scale: 0.78, source: 'measure_frame.py: S1 back-projected through five
+  door_latch_x: {value: 329.93, uncertainty: 7.81, pct: 0.96, target_pct: 2, class: visible, uncertainty_with_scale: 8.15, pct_with_scale: 1.0, source: joint fit (S2c only), confidence: high}
+  door_latch_z: {value: 525.15, uncertainty: 7.67, pct: 0.47, target_pct: 2, class: visible, uncertainty_with_scale: 8.52, pct_with_scale: 0.52, source: joint fit (S2c only), confidence: high}
+  frame_base_width: {value: 599.1, uncertainty: 1.72, pct: 0.29, target_pct: 2, class: visible, uncertainty_with_scale: 4.56, pct_with_scale: 0.76, source: 'measure_frame.py: S1 back-projected through five
       fitted cameras (stat: half-spread; sys: the platform plane''s height at +- 1 sigma and the model dependence)', confidence: high}
-  frame_front_arc_radius: {value: 513.9, uncertainty: 5.11, pct: 0.99, target_pct: 2, class: visible, uncertainty_with_scale: 6.29, pct_with_scale: 1.22, source: 'measure_frame.py: S1 back-projected through
+  frame_front_arc_radius: {value: 513.9, uncertainty: 5.02, pct: 0.98, target_pct: 2, class: visible, uncertainty_with_scale: 6.19, pct_with_scale: 1.2, source: 'measure_frame.py: S1 back-projected through
       five fitted cameras (stat: half-spread; sys: the platform plane''s height at +- 1 sigma and the model dependence)', confidence: high}
-  frame_arch_width: {value: 561.5, uncertainty: 1.8, pct: 0.32, target_pct: 2, class: visible, uncertainty_with_scale: 4.39, pct_with_scale: 0.78, source: 'measure_frame.py: S1 back-projected through five
+  frame_arch_width: {value: 561.7, uncertainty: 1.62, pct: 0.29, target_pct: 2, class: visible, uncertainty_with_scale: 4.28, pct_with_scale: 0.76, source: 'measure_frame.py: S1 back-projected through five
       fitted cameras (stat: half-spread; sys: the platform plane''s height at +- 1 sigma and the model dependence)', confidence: high}
-  frame_arch_height_above_platform: {value: 256.4, uncertainty: 0.59, pct: 0.23, target_pct: 2, class: visible, uncertainty_with_scale: 1.92, pct_with_scale: 0.75, source: 'measure_frame.py: S1 back-projected
+  frame_arch_height_above_platform: {value: 256.4, uncertainty: 0.38, pct: 0.15, target_pct: 2, class: visible, uncertainty_with_scale: 1.85, pct_with_scale: 0.72, source: 'measure_frame.py: S1 back-projected
       through five fitted cameras (stat: half-spread; sys: the platform plane''s height at +- 1 sigma and the model dependence)', confidence: high}
   # Not measured (guessed or from a catalog):
   isolator_depth: {value: 508.0, source: 'S13 catalog (BM-8): the rear is never visible', confidence: low}
@@ -197,8 +197,8 @@ key_dimensions:
     confidence: low
   lid_max_deg: {value: 110.0, source: agent-proposed swing envelope (hinge stop not documented; vendor question), confidence: low}
   gas_strut_mounts: {value: '364 mm closed, 624 mm at 80.0 deg', source: 'agent-proposed (two struts visible in S1 and S10 0:57.5)', confidence: low}
-  tip_z_retracted: {value: 1206.2, source: 'arch top less the visible head housing (S10 1:24) and tip', confidence: low, uncertainty: 15}
-  sample_surface_z: {value: 1205.2, source: 'tip_z less 1 mm (XP travel 1.5 mm, S3)', confidence: low, uncertainty: 15}
+  tip_z_retracted: {value: 1206.8, source: 'arch top less the visible head housing (S10 1:24) and tip', confidence: low, uncertainty: 15}
+  sample_surface_z: {value: 1205.8, source: 'tip_z less 1 mm (XP travel 1.5 mm, S3)', confidence: low, uncertainty: 15}
   stage_travel:
     value: [100.0, 100.0]
     source: S3 useable surface area
@@ -212,40 +212,40 @@ key_dimensions:
 intrinsics:
   # pinhole per reference view: f, cx, cy in pixels ([value, 1-sigma] where fitted); radial k1 on normalized radius^2
   S1:
-    f_px: [8021.3, 171.7]
-    cx: 1625.2
-    cy: 1212.3
+    f_px: [8003.1, 169.1]
+    cx: 1641.9
+    cy: 1211.2
     k1: 0.0
     size: [3000, 2400]
-    note: 'render: principal point free (5 % prior); a free pixel aspect gives 1.00341 +- 0.00418 (fit_result_free_aspect_S1.yaml)'
+    note: 'render: principal point free (5 % prior); a free pixel aspect gives 1.00077 +- 0.00388 (fit_result_free_aspect_S1.yaml)'
   S2c:
-    f_px: [1614.0, 76.5]
+    f_px: [1681.0, 71.3]
     cx: 310.0
     cy: 225.0
     k1: 0.0
     size: [620, 450]
     note: 'render: principal point at the center'
   N1:
-    f_px: [345.9, 9.4]
-    cx: 296.5
-    cy: 234.2
-    k1: -0.0209
+    f_px: [348.7, 8.7]
+    cx: 298.0
+    cy: 232.5
+    k1: -0.0251
     size: [653, 511]
     note: phone photo (horizontal field of view about 86 deg), principal point and k1 free
   V1:
-    f_px: [2127.5, 22.0]
+    f_px: [2128.2, 21.8]
     cx: 960.0
     cy: 540.0
     k1: -0.0936
     size: [1920, 1080]
-    note: KLA's video camera; SfM self-calibration (SIMPLE_RADIAL) f 2104 px, k1 -0.0936; the joint fit refines f with a 3 % prior (2107.4 +- 22 without the four seam lines, crosschecks.yaml)
+    note: KLA's video camera; SfM self-calibration (SIMPLE_RADIAL) f 2104 px, k1 -0.0936; the joint fit refines f with a 3 % prior (2107.9 +- 22 without the four seam lines, crosschecks.yaml)
 features:
   lower_cabinet_with_left_hinged_door_and_latch: {source: 'S1, S2c; latch position fitted (S2c)', confidence: medium}
   recessed_plinth_and_leveling_feet: {source: 'S1 (plinth 44 mm, held); feet agent-proposed', confidence: low}
   lid_hexagonal_side_profile: {source: 'joint fit (six vertices: front-bottom, lip top, top-front, top-rear, rear-edge foot, bottom-edge end)', confidence: medium}
-  lid_hinge_axis_and_four_hinges: {source: joint fit (axis 9 mm behind and 16 mm above the top-rear corner); hinges S2c, confidence: medium}
-  fixed_side_walls_68_mm_inset_10_mm_with_own_split_edge: {source: 'joint fit: split edge 57 mm above the lid''s (the lid laps it); thickness 67.9 +- 1.1 mm from the walls'' top-face edges in S1; the enclosure''s
-      outer face (walls, tiles, rear corner) 10.1 +- 1.1 mm inside the cabinet''s side, from the left wall''s top edge, the right wall''s tile corners and the rear-right edge', confidence: high}
+  lid_hinge_axis_and_four_hinges: {source: joint fit (axis 9 mm behind and 15 mm above the top-rear corner); hinges S2c, confidence: medium}
+  fixed_side_walls_68_mm_inset_10_mm_with_own_split_edge: {source: 'joint fit: split edge 57 mm above the lid''s (the lid laps it); thickness 67.8 +- 1.1 mm from the walls'' top-face edges in S1; the enclosure''s
+      outer face (walls, tiles, rear corner) 10.0 +- 1.1 mm inside the cabinet''s side, from the left wall''s top edge, the right wall''s tile corners and the rear-right edge', confidence: high}
   fixed_rear_strip_hinge_rail_and_rail_box: {source: 'S1, S2c', confidence: medium}
   white_panels_with_inset_purple_tiles: {source: joint fit (25 mm border on lid and walls), confidence: medium, note: render's tile grid pattern not drawn; the real panels (S10) are plain}
   window_in_lip_with_two_corner_fittings: {source: 'joint fit (S2c, V1)', confidence: medium}
@@ -259,18 +259,18 @@ features:
   xy_stage_slide_plate_riser: {source: 'S10 1:01-1:03', confidence: low}
   sample_tray_pucks_reference_screws_knob: {source: 'S10 1:05, S12', confidence: low}
   not_modeled: controller electronics in the lower bay, cables, the lid's inner liner, tile grid pattern, labels and logos, rear panel connectors (no source shows the rear)
-conflicts: {depth: 'KLA''s renders disagree on the depth: the fit without S1 gives 856 mm, with it 886 (total 1-sigma 16 mm, 1.78 %).
+conflicts: {depth: 'KLA''s renders disagree on the depth: the fit without S1 gives 854 mm, with it 885 (total 1-sigma 16 mm, 1.83 %).
     The real instrument''s rear-right edge in KLA''s video (beside the operator''s head) favors 899 to 907 mm, but only by moving the
     clip''s focal length 5 % off its SfM self-calibration (crosschecks.yaml). Not resolvable from public images; vendor question (footprint).',
-  isolator_height: 'Minus K''s BM-8 catalog gives 117 mm; the G200X''s isolator measures 105.35 +- 1.8 mm (OEM unit, lower).', frame_wider_than_isolator: 'The
-    frame''s base (599 mm, S1 back-projection) is wider than the isolator under it (456.95 mm): the model lets the frame overhang 71
+  isolator_height: 'Minus K''s BM-8 catalog gives 117 mm; the G200X''s isolator measures 105.37 +- 1.8 mm (OEM unit, lower).', frame_wider_than_isolator: 'The
+    frame''s base (599 mm, S1 back-projection) is wider than the isolator under it (457.09 mm): the model lets the frame overhang 71
     mm a side, as S1 shows; how the frame is carried is not visible.', lid_up_frame_vs_render: 'In the lid-up video frame (0:58.8) the
     right wall''s purple panel does not match KLA''s render: with its slanted front edge in the fit, the reduced chi-square rises to
-    4.139 (from 1.096), against S1''s wall edges and panel corners (S1 rms 8.4 px). The real panels may differ from the render (the
+    3.974 (from 1.078), against S1''s wall edges and panel corners (S1 rms 8.41 px). The real panels may differ from the render (the
     video shows plain panels, the render a tile grid).', height: 'S5 gives the assembled G200 cabinet as 70 in (1778 mm) tall; the G200X
-    fit gives 1601 mm to the top (1623 with the hinges). S5 describes the earlier Agilent G200 cabinet (S9), so the model uses the fit.',
-  ceiling: 'At the assumed 110 deg stop the lid peaks at 2670 mm, 79 mm above the G200 guide''s 102 in (2591 mm) and under REQ-930''s
-    2700 mm; at the fitted 80.0 deg it peaks at 2338 mm. The real stop is a vendor question.'}
+    fit gives 1602 mm to the top (1624 with the hinges). S5 describes the earlier Agilent G200 cabinet (S9), so the model uses the fit.',
+  ceiling: 'At the assumed 110 deg stop the lid peaks at 2671 mm, 80 mm above the G200 guide''s 102 in (2591 mm) and under REQ-930''s
+    2700 mm; at the fitted 80.0 deg it peaks at 2339 mm. The real stop is a vendor question.'}
 utilities:
   power: "110/220 V AC, 60/50 Hz, 2000 VA (S6 snippet, G200)"
   shipping: "three crates, about 1,100 lb (S5 snippet, G200)"
@@ -290,18 +290,18 @@ datums:
     axis: [0, 0, 1]
     note: center of the lower cabinet's front face, on the floor
   footprint:
-    box: [-406.5, 406.5, 0, 885.9, 0, 0]
+    box: [-406.5, 406.5, 0, 885.1, 0, 0]
     note: outer footprint of the cabinet
   feet:
     points:
     - [-356.5, 50, 0]
     - [356.5, 50, 0]
-    - [-356.5, 835.9, 0]
-    - [356.5, 835.9, 0]
-  overall_height_closed: {value: 1623.3, note: 'top of the hinge knuckles, lid closed'}
-  lid_swing_peak: {value: 2670.0, at_deg: 110.0, rendered: 2337.9, note: highest point of the lid with its handle and fittings}
+    - [-356.5, 835.1, 0]
+    - [356.5, 835.1, 0]
+  overall_height_closed: {value: 1624.2, note: 'top of the hinge knuckles, lid closed'}
+  lid_swing_peak: {value: 2671.0, at_deg: 110.0, rendered: 2338.9, note: highest point of the lid with its handle and fittings}
   lid_hinge_axis:
-    point: [0, 804.7, 1616.3]
+    point: [0, 804.5, 1617.2]
     axis: [1, 0, 0]
     open_deg: 80.0
     max_deg_assumed: 110.0
@@ -311,55 +311,55 @@ datums:
     axis: [0, 0, 1]
     note: door swings to the operator's left, radius about 800 mm
   loading_opening:
-    plane_y: 17.7
-    box: [-338.6, 338.6, 17.7, 17.7, 886.5, 1943.4]
-    note: 'front of the isolation enclosure with the lid at the rendered angle: open over the inner width between the 67.9 mm side walls,
+    plane_y: 17.5
+    box: [-338.7, 338.7, 17.5, 17.5, 887.0, 1943.8]
+    note: 'front of the isolation enclosure with the lid at the rendered angle: open over the inner width between the 67.8 mm side walls,
       from the enclosure floor to the lid''s lowest point above the front plane; the sides are open in front of the walls'' split edges;
       nothing is open with the lid down'
   split_line_left:
-    from: [-406.5, 197.2, 886.5]
-    to: [-406.5, 795.6, 1431.9]
+    from: [-406.5, 197.1, 887.0]
+    to: [-406.5, 795.2, 1431.9]
     note: lower edge of the lid's side panel (closed); the panel laps the fixed wall's rebate above it
   split_line_right:
-    from: [406.5, 197.2, 886.5]
-    to: [406.5, 795.6, 1431.9]
+    from: [406.5, 197.1, 887.0]
+    to: [406.5, 795.2, 1431.9]
   wall_split_edge_right:
-    from: [406.5, 93.0, 1006.7]
-    to: [406.5, 795.6, 1488.6]
-    note: top edge of the fixed side wall (67.9 mm thick), seen with the lid up; mirrored at -x
+    from: [406.5, 92.8, 1007.3]
+    to: [406.5, 795.2, 1489.7]
+    note: top edge of the fixed side wall (67.8 mm thick), seen with the lid up; mirrored at -x
   arch_opening:
-    box: [-288.95, 272.55, 330.4, 690.4, 1031.8, 1248.2]
+    box: [-289.35, 272.35, 330.6, 690.6, 1032.4, 1248.8]
     note: gantry tunnel the tray moves through
   isolator_top:
-    point: [-21.0, 494.2, 991.8]
+    point: [-21.1, 494.3, 992.4]
     axis: [0, 0, 1]
   frame_inner_floor:
-    point: [-8.2, 510.4, 1031.8]
+    point: [-8.5, 510.6, 1032.4]
     axis: [0, 0, 1]
   tip_axis:
-    point: [-53.2, 510.4, 1206.2]
+    point: [-53.5, 510.6, 1206.8]
     axis: [0, 0, -1]
     note: retracted tip; XP total travel 1.5 mm
   objective_axis:
-    point: [36.8, 510.4, 1205.2]
+    point: [36.5, 510.6, 1205.8]
     axis: [0, 0, -1]
   sample_surface:
-    point: [-53.2, 510.4, 1205.2]
+    point: [-53.5, 510.6, 1205.8]
     axis: [0, 0, 1]
     note: height every sample surface is set to before loading
   stage_travel:
-    box: [-103.2, -3.200000000000003, 460.4, 560.4, 1205.2, 1205.2]
+    box: [-103.5, -3.5, 460.6, 560.6, 1205.8, 1205.8]
     note: 100 x 100 mm useable surface area (data sheet), centered on the tip
   tray_top_test:
-    point: [-53.2, 510.4, 1196.2]
+    point: [-53.5, 510.6, 1196.8]
     axis: [0, 0, 1]
   tray_load_position:
-    point: [-8.2, 375.4, 1168.7]
+    point: [-8.5, 375.6, 1169.3]
     axis: [0, -1, 0]
     note: tray center with the stage at its front travel limit and the tray at the plate's front end
   loading_path:
-    from: [-8.2, -400.0, 1168.7]
-    to: [-8.2, 375.4, 1168.7]
+    from: [-8.5, -400.0, 1169.3]
+    to: [-8.5, 375.6, 1169.3]
     section: [130.0, 85.0]
     note: horizontal, along +y; lid must be up; the robot holds the tray by a front tab
   service_clearance: {front: 900, rear: 300, left: 300, right: 300, ceiling_min: 2591, note: 'agent-proposed from the door swing (813
@@ -369,47 +369,46 @@ fidelity:
   method: 'validate_views.py: the build.py model''s triangles projected through each view''s fitted camera (focal, pose, principal point,
     k1) and filled, against the object''s outline: a threshold on S1''s black background, SAM 2.1 small (box prompt, or points for the
     video frames with the operator masked by a box prompt and left out). Overlays in /tmp only.'
-  joint_fit: {chi2_reduced: 1.096, dof: 295, points: 74, lines: 102, free_parameters: 28}
+  joint_fit: {chi2_reduced: 1.078, dof: 309, points: 74, lines: 109, free_parameters: 28}
   per_view:
-    S1: {iou: 0.9804, model_to_ref_median_px: 2.0, model_to_ref_p95_px: 32.97, reprojection_rms_px: 2.94, reprojection_max_px: 6.62,
-      line_rms_px: 1.12, reference_mask: threshold on black, region: whole image, open_lid_iou: 0.9919, note: 'the render''s dark plinth
+    S1: {iou: 0.9804, model_to_ref_median_px: 2.0, model_to_ref_p95_px: 33.0, reprojection_rms_px: 2.96, reprojection_max_px: 6.75,
+      line_rms_px: 1.09, reference_mask: threshold on black, region: whole image, open_lid_iou: 0.992, note: 'the render''s dark plinth
         on its black background drops out of the threshold mask, so the model''s feet sit below the reference outline. Largest point
-        errors: FaR 6.62 px, F3R 6.25 px (the fixed wall''s tile corners, partly hidden)'}
-    S2c: {iou: 0.9684, model_to_ref_median_px: 1.0, model_to_ref_p95_px: 10.0, reprojection_rms_px: 1.63, reprojection_max_px: 2.97,
-      line_rms_px: 1.04, reference_mask: 'SAM 2.1 small, box prompt', region: whole image}
-    N1: {iou: 0.9388, model_to_ref_median_px: 2.0, model_to_ref_p95_px: 23.46, reprojection_rms_px: 1.56, reprojection_max_px: 2.72,
-      line_rms_px: null, reference_mask: 'SAM 2.1 small, box prompt', region: whole image, note: 'the desk in front of the cabinet''s
+        errors: FaR 6.75 px, F3R 6.46 px (the fixed wall''s tile corners, partly hidden)'}
+    S2c: {iou: 0.968, model_to_ref_median_px: 1.0, model_to_ref_p95_px: 10.0, reprojection_rms_px: 1.61, reprojection_max_px: 3.07,
+      line_rms_px: 0.93, reference_mask: 'SAM 2.1 small, box prompt', region: whole image}
+    N1: {iou: 0.9393, model_to_ref_median_px: 2.0, model_to_ref_p95_px: 23.54, reprojection_rms_px: 1.79, reprojection_max_px: 3.62,
+      line_rms_px: 0.85, reference_mask: 'SAM 2.1 small, box prompt', region: whole image, note: 'the desk in front of the cabinet''s
         rear corner hides part of it (model there, photo not)'}
-    V1_f04762: {iou: 0.9572, model_to_ref_median_px: 43.14, model_to_ref_p95_px: 60.55, reprojection_rms_px: 1.92, reprojection_max_px: 2.81,
-      line_rms_px: 6.0, reference_mask: 'SAM 2.1 small, 4 positive and 4 negative points', region: 'whole image less the operator (35
+    V1_f04762: {iou: 0.9571, model_to_ref_median_px: 43.16, model_to_ref_p95_px: 60.55, reprojection_rms_px: 1.95, reprojection_max_px: 2.89,
+      line_rms_px: 5.94, reference_mask: 'SAM 2.1 small, 4 positive and 4 negative points', region: 'whole image less the operator (35
         % of the frame: SAM box-prompt mask grown 7 px)', note: 'most reference-outline pixels are SAM artifacts (the strap, the bottom
-        row, near the operator''s hair); model_to_ref measures the lid''s top-left edge, the only real outline in the frame: about 40
-        px (about 23 mm) at the frame corner'}
-    V1_f04725: {iou: 0.9531, model_to_ref_median_px: 38.36, model_to_ref_p95_px: 66.85, reprojection_rms_px: 2.08, reprojection_max_px: 2.7,
-      line_rms_px: 5.14, reference_mask: 'SAM 2.1 small, 4 positive and 4 negative points', region: 'whole image less the operator (33
+        row, near the operator''s hair); model_to_ref measures the lid''s top-left edge, the only real outline in the frame: about 45
+        px (about 25 mm) at the frame corner'}
+    V1_f04725: {iou: 0.9529, model_to_ref_median_px: 38.6, model_to_ref_p95_px: 67.5, reprojection_rms_px: 2.07, reprojection_max_px: 2.67,
+      line_rms_px: 5.25, reference_mask: 'SAM 2.1 small, 4 positive and 4 negative points', region: 'whole image less the operator (33
         % of the frame: SAM box-prompt mask grown 7 px)', note: as V1_f04762}
-    V1_f04688: {iou: 0.9216, model_to_ref_median_px: 37.8, model_to_ref_p95_px: 52.66, reprojection_rms_px: 3.44, reprojection_max_px: 4.9,
-      line_rms_px: 5.0, reference_mask: 'SAM 2.1 small, 4 positive and 4 negative points', region: 'whole image less the operator (31
+    V1_f04688: {iou: 0.9224, model_to_ref_median_px: 37.8, model_to_ref_p95_px: 52.66, reprojection_rms_px: 3.39, reprojection_max_px: 4.78,
+      line_rms_px: 5.15, reference_mask: 'SAM 2.1 small, 4 positive and 4 negative points', region: 'whole image less the operator (31
         % of the frame: SAM box-prompt mask grown 7 px)', note: 'as V1_f04762; the enclosure''s rear-right edge, visible beside the
         operator''s head, sits about 60 px right of the model''s (see crosschecks.yaml, rear_edge)'}
-    V1_f04743: {reprojection_rms_px: 1.25, reprojection_max_px: 1.97, line_rms_px: 4.57, note: fit view; silhouette not computed (between
+    V1_f04743: {reprojection_rms_px: 1.25, reprojection_max_px: 1.97, line_rms_px: 4.54, note: fit view; silhouette not computed (between
         the frames above)}
-    V1_f04706: {reprojection_rms_px: 1.51, reprojection_max_px: 2.58, line_rms_px: 5.35, note: fit view; silhouette not computed (between
+    V1_f04706: {reprojection_rms_px: 1.51, reprojection_max_px: 2.57, line_rms_px: 5.38, note: fit view; silhouette not computed (between
         the frames above)}
   meets_targets: 'Within target: width_W, width_check_from_isolator, top_z, height_closed, lid_peak_at_fitted_angle, enclosure_floor_z,
     hinge_axis_y, hinge_axis_z, isolator_top_z, isolator_x, isolator_front_y, loading_opening_inner_width, wall_thickness, wall_top_outer_inset,
     lid_open_angle_S1_deg, lid_lip_height, lid_slant_length, lid_side_bottom_edge, lid_front_setback_fy, wall_split_top_above_floor,
     window_width, window_center_x, isolator_width, isolator_height, door_latch_x, door_latch_z, frame_base_width, frame_front_arc_radius,
-    frame_arch_width, frame_arch_height_above_platform. Not within target: depth_D (1.78 % vs 1 %); lid_top_depth (2.82 % vs 2 %); lid_rear_edge_height
-    (3.58 % vs 2 %); tile_border (5.84 % vs 2 %); window_height (5.16 % vs 2 %). With W''s own 0.71 % scale added, these also go over:
-    lid_side_bottom_edge (2.01 %). The two items the task named are fixed: the open lid (4 % before) now fits S1 at 80.01 +- 0.26 deg
-    with IoU 0.992 above the hinge, and the isolator height (6 % before) is 105.35 +- 1.76 mm (1.67 %).'
+    frame_arch_width, frame_arch_height_above_platform. Not within target: depth_D (1.83 % vs 1 %); lid_top_depth (2.92 % vs 2 %); lid_rear_edge_height
+    (3.44 % vs 2 %); tile_border (4.72 % vs 2 %); window_height (5.11 % vs 2 %). With W''s own 0.70 % scale added, these also go over:
+    . The two items the task named are fixed: the open lid (4 % before) now fits S1 at 80.0 +- 0.24 deg with IoU 0.992 above the hinge,
+    and the isolator height (6 % before) is 105.37 +- 1.75 mm (1.66 %).'
 video:
   turntable: {id: yiVjjMAfZ4Q, url: 'https://www.youtube.com/watch?v=yiVjjMAfZ4Q', privacy: unlisted, model: 'build.py as committed
-      at stage 6d (b26dbbb); stages 6e and 6f (the window''s edges in S1, then N1''s and S2c''s edge lines) moved no edge by
-      more than 3.4 mm (the window''s right edge) and the lid by 0.1 deg, too little to see at the clip''s scale, so it was
-      not re-uploaded', playlist: 'Autonomous CNT growth instrument:
-      design progression (Sterling adds it)'}
+      at stage 6d (b26dbbb); stages 6e to 6g (the window''s edges in S1, then N1''s and S2c''s edge lines) moved no edge by more than
+      4.2 mm (the lid''s top) and the lid by 0.1 deg, too little to see at the clip''s scale, so it was not re-uploaded',
+    playlist: 'Autonomous CNT growth instrument: design progression (Sterling adds it)'}
   superseded:
   - {id: _93d5PPuw9A, note: 'turntable of the stage 6a model (before the wall edges and the enclosure inset: depth 13 mm shallower,
       hinge axis 10 mm lower)'}
