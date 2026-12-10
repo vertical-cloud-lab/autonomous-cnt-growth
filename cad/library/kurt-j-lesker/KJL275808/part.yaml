@@ -1,36 +1,104 @@
 vendor: Kurt J. Lesker
 vendor_slug: kurt-j-lesker
 part_number: KJL275808
-description: Convection gauge transducer with integrated controller and Torr/mTorr display, KF40, non-linear output
+description: KJLC 275i convection gauge with integrated controller and Torr/mTorr display, KF40, non-linear output
 link: https://www.lesker.com/gauges/convection-kjlc-2/part/kjl275808
 price_usd: 573.00 (Lesker page, read 2026-12-10)
 bom: [design/growth/bom.csv, G43]
 units: mm
-frame: KF40 face at z = 0 facing -z; gauge body along +z
+frame: KF40 sealing face at z = 0 facing -z, port stem along +z; sensor tube horizontal at z = 47.5 along x, display face
+  toward -x (at x = -68.1), tube end toward +x; thumbwheel on the -y side
 cad_source:
   vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
-  drawing: 'none: the page has no dimensional drawing (its drawing link returns Lesker''s placeholder image)'
-  spec_table: https://www.lesker.com/gauges/convection-kjlc-2/part/kjl275808
-  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+  drawing: KJLC 275i instruction manual, section 1.3 Dimensions (overall length, tube and head diameters, dimension A per
+    fitting); Lesker's part page has no drawing (its drawing link returns a placeholder)
+  photos: three Lesker product photos of the 275i (the 2.75 in. CF version, KJL275804; same head and tube)
+  own_model: build.py reconstruction(); every number below
+sources:
+- {id: S1, what: KJLC 275i instruction manual, url: 'https://www.lesker.com/newweb/gauges/pdf/manuals/kjlc-275i-user-manual.pdf',
+  gives: 'section 1.3: 4.12 in. (104.7) overall, 1.14 in. (29.0) tube, 1.9 in. (48.3) head, dimension A = 1.30 in. (33.0) for
+    NW40KF and 1.47 in. (37.3) for 2.75 in. CF; section 1.4: KJL275808 = NW40KF, non-linear; 9-pin D-sub male (DE-9P); weight
+    136 g; molded plastic housing; mount with the tube axis horizontal, port down', confidence: high}
+- {id: S2, what: KJLC 275i data sheet, url: 'https://www.lesker.com/newweb/gauges/pdf/11-241-IG-DS-275iSeriesGauge.pdf', gives: same
+    dimensions and connector as S1, confidence: high}
+- {id: S3, what: Lesker part page, url: 'https://www.lesker.com/gauges/convection-kjlc-2/part/kjl275808', gives: 'KF40 flange, 136 g,
+    horizontal mounting', confidence: high}
+- {id: P1, what: 'Lesker product photo, display face on', url: 'https://www.lesker.com/newweb/images/product_photos/Photo-IG-275iSeriesGauge_01_full.jpg',
+  gives: 'display window, unit LEDs, DE-9P position, thumbwheel protrusion, face rim', confidence: medium}
+- {id: P2, what: 'Lesker product photo, three-quarter view from the display side', url: 'https://www.lesker.com/newweb/images/product_photos/Photo-IG-275iSeriesGauge_02_full.jpg',
+  gives: 'head, cone, tube, stem in one view; thumbwheel slot', confidence: medium}
+- {id: P3, what: 'Lesker product photo, side view (cropped at both ends by the frame)', url: 'https://www.lesker.com/newweb/images/product_photos/Photo-IG-275iSeriesGauge_03_full.jpg',
+  gives: 'head-cylinder length, cone, step to the tube, port position, cap seam, thumbwheel slot', confidence: medium}
+- {id: V0, what: video search, gives: 'no public video of the 275i found through the lab Pi (YouTube searches for 275i, KJLC convection
+    gauge, Lesker 275); none used', confidence: n/a}
 dimensions:
-- {name: housing, value_mm: 40 x 40 x 75 above a 39 OD x 12 neck, source: agent-proposed from KJLC 275 photos (no drawing on the page; 136 g stated),
-  confidence: low}
-- {name: KF40 flange OD, value_mm: '54.86', source: 'Lesker spec table: KF40 (2.16 in.)', confidence: high}
-- {name: KF40 face counterbore for the ring lip, value_mm: 41.40 x 2.0 deep, source: 'diameter: Lesker KF technical note Figure 6C (1.63 in.);
-    depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
+- {name: display face to tube end, value_mm: 104.7, source: S1, confidence: high, photo_fit_mm: 106.3 +/- 1.0, note: 'published value
+    kept; the photo fit with length and head diameter free says 1.5 % longer (P3 crops both ends, so only P1 and P2 see the end)'}
+- {name: head diameter, value_mm: 48.3, source: 'S1 (1.9 in., stated to 0.1 in.)', confidence: high, photo_fit_mm: 47.9 +/- 0.6, note: 'DE-9P
+    mounting-hole pitch (24.99) in P1 gives 47.7 +/- 0.6; inside the rounding of 1.9 in.'}
+- {name: sensor tube diameter, value_mm: 29.0, source: S1, confidence: high}
+- {name: 'A: tube bottom to KF40 sealing face', value_mm: 33.0, source: S1, confidence: high, note: tube axis at z = 47.5}
+- {name: display face to port axis, value_mm: 68.1, uncertainty_mm: 0.3, source: 'fit P1-P3', confidence: medium}
+- {name: display face to cylinder-cone corner (virtual sharp), value_mm: 20.1, uncertainty_mm: 0.4, source: 'fit P1-P3', confidence: medium}
+- {name: cylinder-cone blend radius, value_mm: 6.6, uncertainty_mm: 1.0, source: 'fit P1-P3 (short arc, weakly constrained)', confidence: low}
+- {name: display face to cone small end (step to tube), value_mm: 47.1, uncertainty_mm: 0.3, source: 'fit P1-P3', confidence: medium}
+- {name: cone small-end diameter, value_mm: 31.5, uncertainty_mm: 0.3, source: 'fit P1-P3', confidence: medium}
+- {name: port stem diameter, value_mm: 12.4, uncertainty_mm: 0.3, source: 'fit P1-P3', confidence: medium}
+- {name: front cap length (seam), value_mm: 8.0, uncertainty_mm: 0.7, source: P3 seam position, confidence: medium}
+- {name: front rim round, value_mm: 1.0, source: 'P1 (flat blue face out to r = 23.3)', confidence: medium}
+- {name: blue face diameter inside the black rim, value_mm: 46.6, uncertainty_mm: 0.4, source: P1, confidence: medium}
+- {name: LED display window (w x h, center above axis), value_mm: 21.8 x 9.3 at z +13.6, uncertainty_mm: 0.3, source: 'P1 back-projected
+    onto the face plane', confidence: medium}
+- {name: unit LEDs (mTorr, Torr), value_mm: 'diameter 2.0 at (y +7.9, z +5.05) and (y +7.9, z +2.8)', uncertainty_mm: 0.4, source: P1,
+  confidence: medium}
+- {name: DE-9P center below the axis, value_mm: 8.95, uncertainty_mm: 0.4, source: 'P1 (standoff centroids, 25.2 apart vs 24.99 standard)',
+  confidence: medium}
+- {name: DE-9P connector body, value_mm: 'flange 30.81 x 12.55, shell 16.9/14.6 x 8.4 x 6.0, pins 2.77 pitch, rows 2.84, 4-40 hex standoffs
+    4.8 AF x 4.8', source: 'D-subminiature standard, shell size E (S1 names DE-9P)', confidence: medium}
+- {name: knurled thumbwheel, value_mm: 'diameter 13 x 1.7, axis parallel to the tube, 4.3 behind the face, 2.5 proud of the head on -y,
+    in a 3.1 x 12.9 slot', uncertainty_mm: 0.7, source: 'P1 (protrusion), P3 (slot)', confidence: low, note: function not stated in the manual}
+- {name: KF40 flange OD, value_mm: 54.86, source: 'Lesker spec table: KF40 (2.16 in.)', confidence: high}
+- {name: KF40 face counterbore, value_mm: 41.40 x 2.0 deep, source: 'Lesker KF technical note Figure 6C (1.63 in.); depth agent-proposed',
+  confidence: 'medium (diameter), low (depth)'}
+- {name: KF40 collar on the stem, value_mm: 'diameter 20 x 4 behind the taper, bore 9.4', source: agent-proposed (no KF40 photo of the
+    275i), confidence: low}
 datums:
-  kf_face: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF40 face, gauge above it (+z)'}
+  kf_face: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF40 sealing face; stem along +z'}
+  display: {origin: [-68.1, 0, 47.5], normal: [-1, 0, 0], xref: [0, -1, 0], note: display face center}
+  connector: {origin: [-74.9, 0, 38.55], normal: [-1, 0, 0], xref: [0, -1, 0], note: DE-9P mating face; the cable plug moves along +x}
+  tube_end: {origin: [36.6, 0, 47.5], normal: [1, 0, 0], xref: [0, 1, 0], note: closed end of the sensor tube}
 joints:
-- KF40 joint on the 6-way's +z port
+- KF40 joint on the 6-way's +z port (design/growth/cad/groups/exhaust.py); the tube must end up horizontal (manual), the display
+  toward the operator, and the DE-9 cable plug needs about 45 mm in front of the face
 fidelity:
-  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
-    box, sections, cylinder faces, hole axes)
+  compared_to: the published numbers (S1, S3) measured on the built model by /tmp-only measure_kjl.py (sections through the solid)
   checks:
-  - {name: KF40 flange OD, stated_mm: 54.86, model_mm: 54.864, diff_pct: 0.01, mating: true}
-  result: 1 stated dimensions, largest difference 0.01 % (target under 2 %)
-  visual_check: render compared with Lesker's product photo
-  not_faithful: housing outline and display face from photos only; the M12 or D-sub connector is not drawn
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+  - {name: head diameter, stated_mm: 48.3, model_mm: 48.3, diff_pct: 0.0, mating: false}
+  - {name: tube diameter, stated_mm: 29.0, model_mm: 29.0, diff_pct: 0.0, mating: false}
+  - {name: 'A: tube bottom to KF40 face', stated_mm: 33.0, model_mm: 33.0, diff_pct: 0.0, mating: true}
+  - {name: display face to tube end, stated_mm: 104.7, model_mm: 104.7, diff_pct: 0.0, mating: false}
+  - {name: KF40 flange OD, stated_mm: 54.864, model_mm: 54.864, diff_pct: 0.0, mating: true}
+  result: 5 stated dimensions, all matched exactly
+  photo_fit:
+    method: 'SAM 2.1 (hiera base+) masks of P1-P3, holes filled; a primitive model of the photographed CF version (same head, 2.75 in.
+      CF flange, A = 37.3) and one pinhole camera per photo fitted jointly by Nelder-Mead on (1 - IoU) + 0.01 x symmetric outline
+      distance; published sizes held fixed; then the committed CadQuery head (with a DN40CF flange in place of the KF40) projected
+      through the same cameras for the numbers below'
+    intrinsics: 'principal point at the image center (800 x 800 crops), square pixels, no distortion modeled (long-lens product
+      photos); focal length from the fit, interval from a profile scan over camera distance'
+    views:
+    - {view: P1, f_px: 6750, f_range_px: 4600 to 9400, scale_px_per_mm: 9.36, iou: 0.965, outline_mean_px: 3.45, outline_rms_px: 5.11,
+      outline_median_px: 2.0, landmark_rms_px: 8.3, note: 'landmarks: two DE-9P standoffs, display window corners, head center; a common
+        7 px vertical offset dominates (camera pulled by the flange''s contact shadow, which the mask includes)'}
+    - {view: P2, f_px: 7570, f_range_px: 5400 to 7800, scale_px_per_mm: 7.76, iou: 0.962, outline_mean_px: 3.64, outline_rms_px: 5.81,
+      outline_median_px: 2.2}
+    - {view: P3, f_px: 3100, f_range_px: 1800 to 5100 (weak), scale_px_per_mm: 7.22, iou: 0.955, outline_mean_px: 8.53, outline_median_px: 2.0,
+      iou_central: 0.971, outline_mean_central_px: 2.84, note: 'P3 is cropped through the connector and the tube end; central numbers
+        exclude 50 px at the left and 30 px at the right'}
+  visual_check: CAD silhouettes overlaid on P1-P3 at the fitted cameras (kept in /tmp; third-party photos are not committed)
+  not_faithful: 'molded-plastic head drawn solid; label print, button legends and the LED digits not drawn; KF40 collar shape guessed;
+    the thumbwheel''s function is unknown'
+render: render.png, made by cad/library/render_library.py
 vendor_cad:
   terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
     lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/KJL275808/ and list it under vendor_cad.files (file, sha256,
