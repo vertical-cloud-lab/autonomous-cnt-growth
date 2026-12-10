@@ -28,13 +28,17 @@ def fill_holes(m: np.ndarray) -> np.ndarray:
     return out
 
 
-def main(src_root: str, prompts: str, out_dir: str) -> None:
+def main(src_root: str, prompts: str, out_dir: str, only: str = "") -> None:
+    """only: comma-separated views to (re)run, keeping the others' masks and log entries."""
     proc, model = Sam2Processor.from_pretrained(MODEL), Sam2Model.from_pretrained(MODEL).eval()
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     P = json.loads(Path(prompts).read_text())
-    log = {}
+    keep = {v for v in only.split(",") if v}
+    log = json.loads((out / "sam_log.json").read_text()) if keep and (out / "sam_log.json").exists() else {}
     for view, v in P.items():
+        if keep and view not in keep:
+            continue
         img = Image.open(Path(src_root) / v["image"]).convert("RGB")
         full = np.zeros((v["H"], v["W"]), np.uint8)
         log[view] = {}

@@ -88,10 +88,9 @@ def measure():
         return D / (D - dy)
 
     def up(y, dy=0.0):
-        z = (zb - y) / (sv * mag(dy))
-        for _ in range(3):
-            z = (zb - y) / (sv * mag(dy)) + dy * (H - z) / (D - dy)
-        return round(float(z), 2)
+        # untilted pinhole at height H, D from the face: row = zb - sv * mag * (z - H * dy / D) for a point dy in front
+        # of the face (an earlier version subtracted dy * (H - z) / (D - dy), which read heights low by about z * dy / D)
+        return round(float((zb - y) / (sv * mag(dy)) + H * dy / D), 2)
 
     def across(px, dy=0.0):
         return round(float(px / (c["s_face"] * mag(dy))), 2)
@@ -141,8 +140,7 @@ def iou(mesh_dir, sam_dir, M):
     # background), P8's has
     names = sorted({k.split("__")[0] for k in z.files} & {"movement", "coil", "beam", "screws"})
     # the inverse of measure()'s across() and up(): a part dy mm in front of the block's face is magnified D / (D - dy)
-    # and drops by dy (H - z) / (D - dy) for the camera's height H; the face's bottom edge sits on row y0, the beam's
-    # axis on column x0
+    # about the camera's horizon (height H); the face's bottom edge sits on row y0, the beam's axis on column x0
     y_face = B.MOVEMENT_YF
     x0, y0 = M["beam_center_x_px"], PICKS["block_bottom_y"]
 
@@ -151,7 +149,7 @@ def iou(mesh_dir, sam_dir, M):
         mg = D / (D - dy)
         zz = V[:, 2] - B.T
         u = x0 + s_face * mg * (V[:, 0] - B.XB)
-        v = y0 - sv * mg * (zz - dy * (Hc - zz) / (D - dy))
+        v = y0 - sv * mg * (zz - Hc * dy / D)
         return np.column_stack([u, v])
     H, W = 417, 519
     m = np.zeros((H, W), np.uint8)

@@ -98,7 +98,7 @@ sources:
   what: Head with the cover off from the front left (website collage)
   url: https://www.ciprecision.com/wp-content/uploads/2023/05/products-microbalances-v2.png
   gives: 'the head with its cover and base ring off, shot from P1''s tripod (one similarity maps its plate, connectors and fittings onto P1: 74
-    SIFT inliers, 0.9 P1 px): P1''s calibrated camera measures the movement block (an 11.7 mm thick upright plate), two posts beside it and the
+    SIFT inliers, 0.9 P1 px): P1''s calibrated camera measures the movement block (a 10.5 mm thick upright plate), two posts beside it and the
     sample hang-down hole in the plate (measure_p8.py); scored as a fourth view'
 - id: P9
   what: University of Aberdeen head on a stainless bracket, from above (press release p. 3, embedded image; site copy 589 x 441)
@@ -348,7 +348,7 @@ fitted_dimensions:
 - name: movement block width
   value_mm: 62.61
   uncertainty_mm: 0.4
-  source: 'measure_p7.py: P7 across, scaled by the 80 mm wires and corrected for the block''s face standing 7.3 mm behind them (perspective);
+  source: 'measure_p7.py: P7 across, scaled by the 80 mm wires and corrected for the block''s face standing 7.45 mm behind them (perspective);
     P8 alone gives 61.8 +- 1'
   confidence: high
 - name: movement block height
@@ -377,9 +377,9 @@ fitted_dimensions:
   source: measure_p7.py
   confidence: high
 - name: beam ends' center above the plate top
-  value_mm: 30.64
+  value_mm: 30.92
   uncertainty_mm: 0.7
-  source: measure_p7.py on P8's vertical scale, with the beam 7.3 mm in front of the block's face and P7's camera 0.2 m above the plate; P8's
+  source: measure_p7.py on P8's vertical scale, with the beam 7.45 mm in front of the block's face and P7's camera 0.2 m above the plate; P8's
     hooks give 30.4 and 31.5 directly
   confidence: high
 - name: beam depth at the end / at the pivot
@@ -393,7 +393,7 @@ fitted_dimensions:
   source: measure_p7.py
   confidence: high
 - name: coil disc center above the plate top
-  value_mm: 25.83
+  value_mm: 25.96
   uncertainty_mm: 0.7
   source: measure_p7.py (disc face 4 mm proud of the block, guessed)
   confidence: medium
@@ -416,6 +416,24 @@ fitted_dimensions:
   value_mm: 50.8
   uncertainty_mm: 0.82
   source: measure_p8.py (50.97 and 50.61)
+  confidence: medium
+- name: 'yellow board behind the block: left end X'
+  value_mm: -21.53
+  uncertainty_mm: 0.18
+  source: 'measure_board.py (right end 20.2 +- 0.19, width 41.73): only a sliver above the block''s back-top edge is seen; P8''s and P7''s rows
+    above that edge and the ends (which slide with depth in P8, P1''s camera being to the left, but not in P7) fit together, chi2 3.34 for 2 dof'
+  confidence: medium
+- name: yellow board front face behind the block's back face
+  value_mm: 15.85
+  uncertainty_mm: 1.2
+  source: 'measure_board.py (+-0.73 from the fit, widened for the block center''s +-0.4 that ties P7''s X to P8''s); a board on the block''s back
+    face, matching P8''s rows, would sit 10.2 px above the edge in P7 (seen: 3.5), and its ends would be at X -27.5 and 13.1 in P8 but -21.2 and
+    19.9 in P7; assumes P7''s unit carries the same board'
+  confidence: medium
+- name: yellow board top below the block's top
+  value_mm: 2.38
+  uncertainty_mm: 0.19
+  source: measure_board.py
   confidence: medium
 - name: sample hang-down hole at the plate top, X (a check, not used)
   value_mm: 40.52
@@ -462,8 +480,8 @@ reference_views:
   P7:
     what: cover-off front view of the movement (scaled orthographic camera)
     iou_by_region:
-      movement: 0.9463
-      beam: 0.9444
+      movement: 0.9516
+      beam: 0.9448
     reprojection_rms_px: null
     note: 'measured directly: 4.8138 px/mm across at the wires (80 mm apart), 4.6139 px/mm of height at the block''s face (calibrated on P8''s
       block), camera 775 mm from the face and 205 mm above the plate; so the IoU checks the model, not an independent fit. Scored like for like
@@ -472,20 +490,21 @@ reference_views:
     what: cover-off photo from P1's tripod (CI's 2023 products collage; the same frame as cielec.com's 2007 microbalance_closup.jpg)
     camera: P1's camera followed by a similarity (scale 2.54785, rotation 0.0515 deg; 74 SIFT inliers on the plate, connectors and fittings, 0.893
       P1 px median residual)
-    iou: 0.9444
+    iou: 0.9472
     iou_by_region:
-      plate: 0.9523
+      plate: 0.9525
       connectors: 0.9437
       block_back_left: 0.8205
-      movement: 0.9667
+      movement: 0.9753
       post_left: 0.9838
-      post_right: 0.8595
+      post_right: 0.8604
       fitting_left: 0.9051
       fitting_right: 0.8907
       nw10: 0.8552
-    contour_mean_px: 2.26
+      board: 0.9129
+    contour_mean_px: 2.18
     contour_p95_px: 7.0
-    contour_mean_mm: 1.39
+    contour_mean_mm: 1.34
     reprojection_rms_px: null
     mask: SAM 2.1 hiera-large, nine part prompts joined (sam_masks.py)
     note: the movement block's four free numbers were fitted to this mask (block IoU 0.9784 outside the beam's rows, 0.8027 for the first model),
@@ -597,7 +616,8 @@ datums:
     - 0.0
     - 0.0
     - -1.0
-    note: NW10 (KF10) sealing face, 30 mm OD (published flange type; position measured +-4 mm)
+    note: 'NW10 (KF10) sealing face, 30 mm OD (published flange type); position +-1.5 mm across P1''s camera ray but +-17 mm along it (direction
+      0.35, 0.83, -0.43): the weakest mating datum'
   mounting_face:
     origin:
     - 0.0
@@ -657,8 +677,8 @@ datums:
     - 0.0
     - 0.0
     - 1.0
-    note: the cover with its base ring lifts straight up once the four block screws are loosened; allow 70 mm (the cover-off photo P7 shows a
-      bare plate)
+    note: the cover with its base ring lifts straight up once the four block screws are loosened; allow 70 mm (the posts inside stand 50.8 mm
+      above the plate top, P8)
   connector_a:
     origin:
     - -95.23
@@ -705,7 +725,7 @@ fidelity:
   envelope_1pct: 'plate 169.7 x 125.8 (+-0.6 % and +-0.7 %), height 79.9 (+-0.6 %), cover 118.9 (+-0.7 %): inside 1 %'
   mating: 'hang-down axes +-0.4 mm in Y and on the published 80 mm; S35 O-ring OD +-1.3 %; mounting holes +-1 mm (the +X pair unseen); the NW10
     port''s position is the weak point: +-17 mm along one camera ray'
-  silhouettes: P1 IoU 0.9723 (cover 0.9942), P2 0.9707, P8 (cover off) 0.9444, P7 movement 0.9463 and beam 0.9444
+  silhouettes: P1 IoU 0.9723 (cover 0.9942), P2 0.9707, P8 (cover off) 0.9472, P7 movement 0.9516 and beam 0.9448
   self_check: 'recon/check_model.py: no interference above 0.5 mm3 in either state; published sizes exact'
 guessed:
 - cover wall 4.15 mm and the band's role (the cover's rim rests on it); the ring's bore (102 mm; at least 100.4 so the posts pass through it)
@@ -713,12 +733,12 @@ guessed:
 - the connector standoff (10.4 +- 2.1 mm, from the plate thickness) and the connector type (circular, DIN-style look); nothing behind the -X face
 - the +X mounting holes and the back-right clamp block (mirrored, not seen)
 - the S35 fitting below the O-ring (2.7 mm rounded end) and the hook wires' shape
-- everything inside the movement block; how far the coil disc stands proud of it (4 mm); the yellow strip standing on its top (seen in P8, not
-  modeled)
+- everything inside the movement block; how far the coil disc stands proud of it (4 mm)
+- the yellow board's thickness (1.6 mm) and everything of it below the sliver seen above the block (modeled standing on the plate)
 - the NW10 tube length (follows the flange's fitted depth)
 not_faithful: 'The movement is a block with the coil, beam, pivot strip and wires on its front face: the pivot mechanism, the strip''s mounting,
-  the optical detector, force coil internals, temperature control and wiring are not modeled, nor the yellow strip on the block''s top. Labels
-  and serial plates are not modeled.'
+  the optical detector, force coil internals, temperature control and wiring are not modeled; the yellow board behind it is a plain 1.6 mm card.
+  Labels and serial plates are not modeled.'
 render: render.png, render_open.png, render_underside.png and turntable.gif, made by recon/render.py; render.png's caption names the commit of
   the model it shows
 youtube:

@@ -11,7 +11,7 @@ Measured here:
 * two vertical posts beside the movement (not in the model before): bases on Z = T, heights from the vertical line
   through each base (measure_p1.height_above), diameters from the limbs;
 * the movement block: X center, front face Y, depth and height fitted to SAM 2.1's P8 mask (sam_masks.py) outside
-  the beam's rows and the yellow strip on its top, with the width fixed at P7's (perspective-corrected, measure_p7.py; the two are run twice to agree).
+  the beam's rows and the yellow board showing above it (measure_board.py), with the width fixed at P7's (perspective-corrected, measure_p7.py; the two are run twice to agree).
 
     python measure_p8.py SRC_ROOT SAM_DIR      # writes results/p8_interior.json"""
 from __future__ import annotations
@@ -107,7 +107,7 @@ def box_corners(xc, yf, d, h, w=62.0):
 
 
 def yellow_strip(src: Path) -> np.ndarray:
-    """The yellow strip standing on the block's top (taller than the block's whole top face looks from here), rows < 60."""
+    """The yellow board's sliver above the block's back-top edge (it stands 15.9 mm behind the block, measure_board.py), rows < 60."""
     hsv = cv2.cvtColor(cv2.imread(str(find_p1_file(src, P8_FILE))), cv2.COLOR_BGR2HSV)
     m = ((hsv[..., 0] >= 18) & (hsv[..., 0] <= 40) & (hsv[..., 1] > 70) & (hsv[..., 2] > 110)).astype(np.uint8)
     m[60:, :] = 0
@@ -149,7 +149,7 @@ def block_fit(cam: P8Cam, sam_dir: Path, src: Path) -> dict:
     p = r.x
     out = {"x_center": round(float(p[0]), 2), "front_y": round(float(p[1]), 2), "depth": round(float(p[2]), 2),
            "height": round(float(p[3]), 2), "iou_outside_beam_rows": round(-float(r.fun), 4), "width_fixed": round(w, 2),
-           "left_out": "the beam's rows and the yellow strip standing on the block's top",
+           "left_out": "the beam's rows and the yellow board showing above the block's back-top edge",
            "yellow_strip_px": int(ys.sum())}
     # 1 sigma per parameter: the change that costs 0.005 IoU (about one pixel of edge along the block's outline)
     sd = {}

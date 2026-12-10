@@ -1,0 +1,53 @@
+{
+ "behind_block_back_face_mm": 15.85,
+ "behind_sd": 0.73,
+ "top_below_block_top_mm": 2.38,
+ "top_sd": 0.19,
+ "x_left": -21.53,
+ "x_left_sd": 0.18,
+ "x_right": 20.2,
+ "x_right_sd": 0.19,
+ "width": 41.73,
+ "front_face_y": 15.53,
+ "top_z_above_plate_top": 48.12,
+ "thickness_guessed": 1.6,
+ "normalized_residuals": [
+  1.02,
+  -0.51,
+  -0.6,
+  1.13,
+  0.3,
+  -0.54
+ ],
+ "chi2": 3.34,
+ "dof": 2,
+ "on_back_face_check": "a board on the block's back face, matching P8's rows, would sit 10.2 px above the edge in P7 (seen: 3.5), and its ends would be at X -27.5 and 13.1 in P8 but -21.2 and 19.9 in P7",
+ "p8": {
+  "top_line": [
+   -0.1281219417767257,
+   64.53345011720423
+  ],
+  "edge_line": [
+   -0.12220394758987378,
+   67.13707030442384
+  ],
+  "ends_x": [
+   165.51108366576673,
+   232.2094591972573
+  ],
+  "top_rms_px": 0.1311595630394116
+ },
+ "p7": {
+  "band_center_row": 105.76992753623189,
+  "top_row": 104.03985507246378,
+  "rows_above_edge": 3.46014492753622,
+  "ends_x": [
+   170.9,
+   363.88
+  ]
+ },
+ "anchored_to": {
+  "block_back_top_edge_y": -0.32,
+  "block_top_z_above_plate": 50.5
+ }
+}

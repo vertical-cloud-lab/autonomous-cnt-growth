@@ -17,23 +17,23 @@
  "movement_width": 62.61,
  "movement_height": 50.5,
  "beam_length": 68.14,
- "beam_top_above_plate": 34.23,
+ "beam_top_above_plate": 34.54,
  "beam_end_depth": 7.24,
  "beam_mid_depth": 13.36,
- "beam_end_center_above_plate": 30.64,
+ "beam_end_center_above_plate": 30.92,
  "coil_diameter": 39.23,
- "coil_center_above_plate": 25.83,
+ "coil_center_above_plate": 25.96,
  "coil_center_x_from_beam_axis": 0.09,
  "block_center_x_from_beam_axis": 0.09,
  "strip_width": 5.61,
  "strip_z_above_plate": [
-  9.09,
-  47.99
+  9.16,
+  48.44
  ],
  "strip_screws_above_plate": [
-  44.38,
-  37.79,
-  12.92
+  44.79,
+  38.14,
+  13.02
  ],
  "beam_center_x_px": 268.55,
  "block_center_x_px": 269.0,
@@ -78,7 +78,7 @@
   ]
  },
  "iou_by_region": {
-  "movement": 0.9463,
-  "beam": 0.9444
+  "movement": 0.9516,
+  "beam": 0.9448
  }
 }

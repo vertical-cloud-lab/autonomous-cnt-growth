@@ -26,6 +26,27 @@
    },
    {
     "pair": [
+     "board",
+     "cover"
+    ],
+    "volume_mm3": 0.0
+   },
+   {
+    "pair": [
+     "board",
+     "ring"
+    ],
+    "volume_mm3": 0.0
+   },
+   {
+    "pair": [
+     "board",
+     "gasket"
+    ],
+    "volume_mm3": 0.0
+   },
+   {
+    "pair": [
      "coil",
      "cover"
     ],

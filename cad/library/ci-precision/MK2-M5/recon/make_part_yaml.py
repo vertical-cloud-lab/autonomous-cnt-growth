@@ -34,7 +34,7 @@ def main(video_id: str = "iDwOWcwFxcA") -> None:
     S, J, RC, F = R("scale.json"), R("joint_disbal.json"), R("ring_circles.json"), R("p1_features.json")
     NW, DG, P7, V, MC = R("nw10_silhouette.json"), R("dog_azimuth.json"), R("p7_movement.json"), R("validation.json"), \
         R("model_check.json")
-    P8 = R("p8_interior.json")
+    P8, BD = R("p8_interior.json"), R("board.json")
     src = yaml.safe_load((HERE / "sources.yaml").read_text())
     k, ksd = S["k"], S["k_sd"]
     rel = ksd / k
@@ -103,7 +103,7 @@ def main(video_id: str = "iDwOWcwFxcA") -> None:
         dim("NW10 flange top below the mounting face", -B.Z_NW_TOP, "+-7 (along the ray)", "fit_nw10_silhouette.py", "low"),
         dim("NW10 tube outer diameter", B.NW_TUBE_D, 1.0, "tube-to-flange width ratio 0.444 in P1 times the published 30 mm", "medium"),
         dim("movement block width", B.MOVEMENT[0], 0.4, "measure_p7.py: P7 across, scaled by the 80 mm wires and corrected for the "
-            "block's face standing 7.3 mm behind them (perspective); P8 alone gives 61.8 +- 1", "high"),
+            "block's face standing 7.45 mm behind them (perspective); P8 alone gives 61.8 +- 1", "high"),
         dim("movement block height", B.MOVEMENT[2], P8["block"]["sd"]["height"],
             "measure_p8.py: fitted to P8's SAM 2.1 mask through P1's camera (the first model had 48.5 from P7 at an assumed 3.8 deg tilt)",
             "high"),
@@ -113,7 +113,7 @@ def main(video_id: str = "iDwOWcwFxcA") -> None:
         dim("movement block center X", B.MOVEMENT_XC, P8["block"]["sd"]["x_center"], "measure_p8.py (P7: -0.26)", "high"),
         dim("lattice beam length", B.BEAM_L, 0.5, "measure_p7.py", "high"),
         dim("beam ends' center above the plate top", B.Z_BEAM - B.T, 0.7,
-            "measure_p7.py on P8's vertical scale, with the beam 7.3 mm in front of the block's face and P7's camera 0.2 m above the "
+            "measure_p7.py on P8's vertical scale, with the beam 7.45 mm in front of the block's face and P7's camera 0.2 m above the "
             "plate; P8's hooks give 30.4 and 31.5 directly", "high"),
         dim("beam depth at the end / at the pivot", B.BEAM_END_H, 0.4, f"measure_p7.py (pivot {B.BEAM_MID_H})", "medium"),
         dim("coil disc diameter", 2 * B.R_COIL, 0.4, "measure_p7.py", "high"),
@@ -127,6 +127,15 @@ def main(video_id: str = "iDwOWcwFxcA") -> None:
             "medium"),
         dim("post height above the plate top", B.POST_H, P8["post_left"]["height_sd"],
             f"measure_p8.py ({P8['post_left']['height_above_plate']} and {P8['post_right']['height_above_plate']})", "medium"),
+        dim("yellow board behind the block: left end X", BD["x_left"], BD["x_left_sd"],
+            f"measure_board.py (right end {BD['x_right']} +- {BD['x_right_sd']}, width {BD['width']}): only a sliver above the "
+            f"block's back-top edge is seen; P8's and P7's rows above that edge and the "
+            f"ends (which slide with depth in P8, P1's camera being to the left, but not in P7) fit together, chi2 {BD['chi2']} for "
+            f"{BD['dof']} dof", "medium"),
+        dim("yellow board front face behind the block's back face", BD["behind_block_back_face_mm"], 1.2,
+            f"measure_board.py (+-{BD['behind_sd']} from the fit, widened for the block center's +-0.4 that ties P7's X to P8's); "
+            f"{BD['on_back_face_check']}; assumes P7's unit carries the same board", "medium"),
+        dim("yellow board top below the block's top", BD["top_below_block_top_mm"], BD["top_sd"], "measure_board.py", "medium"),
         dim("sample hang-down hole at the plate top, X (a check, not used)", P8["hole_sample"]["xyz"][0], P8["hole_sample"]["sd_xy"][0],
             f"measure_p8.py: where the wire enters the plate, back-projected (Y {P8['hole_sample']['xyz'][1]} +- "
             f"{P8['hole_sample']['sd_xy'][1]}); the model has {B.XB + B.S_HANG / 2:.2f} and {B.YB}", "check"),
@@ -266,13 +275,14 @@ def main(video_id: str = "iDwOWcwFxcA") -> None:
             "nothing behind the -X face",
             "the +X mounting holes and the back-right clamp block (mirrored, not seen)",
             "the S35 fitting below the O-ring (2.7 mm rounded end) and the hook wires' shape",
-            "everything inside the movement block; how far the coil disc stands proud of it (4 mm); the yellow strip standing on its "
-            "top (seen in P8, not modeled)",
+            "everything inside the movement block; how far the coil disc stands proud of it (4 mm)",
+            "the yellow board's thickness (1.6 mm) and everything of it below the sliver seen above the block (modeled standing on "
+            "the plate)",
             "the NW10 tube length (follows the flange's fitted depth)",
         ],
         "not_faithful": "The movement is a block with the coil, beam, pivot strip and wires on its front face: the pivot mechanism, the "
-                        "strip's mounting, the optical detector, force coil internals, temperature control and wiring are not modeled, nor "
-                        "the yellow strip on the block's top. Labels and serial plates are not modeled.",
+                        "strip's mounting, the optical detector, force coil internals, temperature control and wiring are not modeled; the "
+                        "yellow board behind it is a plain 1.6 mm card. Labels and serial plates are not modeled.",
         "render": "render.png, render_open.png, render_underside.png and turntable.gif, made by recon/render.py; render.png's caption "
                   "names the commit of the model it shows",
         "youtube": {"video_id": video_id, "url": f"https://www.youtube.com/watch?v={video_id}", "privacy": "unlisted",

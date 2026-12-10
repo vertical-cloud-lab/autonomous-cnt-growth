@@ -82,22 +82,28 @@ MOVEMENT_XC, MOVEMENT_YF = -0.30, -10.84
 # movement and beam from the cover-off front view P7 (recon/measure_p7.py -> p7_movement.json): across, the wires 80 mm
 # apart; heights on P8's block height; perspective from the block's top edges (camera 0.78 m from the face) and
 # the camera's height (0.2 m) from a plate screw seen in P7 and P8; the two scripts are run twice to agree
-Z_BEAM = T + 30.64       # height of the beam's ends, where the wire arms leave (+-0.7; P8's hooks give 30.4 and 31.5)
+Z_BEAM = T + 30.92       # height of the beam's ends, where the wire arms leave (+-0.7; P8's hooks give 30.4 and 31.5)
 BEAM_L = 68.14           # lattice beam length (+-0.4)
 BEAM_END_H, BEAM_MID_H = 7.24, 13.36  # arm depth at the end and at the pivot; the top chord is straight
-Z_COIL, R_COIL = T + 25.83, 19.62    # coil disc center and radius (39.23 mm across)
+Z_COIL, R_COIL = T + 25.96, 19.62    # coil disc center and radius (39.23 mm across)
 COIL_PROUD = 4.0                     # the coil disc stands proud of the block's face (P8 shows its near rim; depth guessed)
-STRIP_W, Z_STRIP = 5.61, (T + 9.09, T + 47.99)   # vertical pivot strip and its three screws
-Z_STRIP_SCREWS = (T + 44.38, T + 37.79, T + 12.92)
+STRIP_W, Z_STRIP = 5.61, (T + 9.16, T + 48.44)   # vertical pivot strip and its three screws
+Z_STRIP_SCREWS = (T + 44.79, T + 38.14, T + 13.02)
 # two upright posts beside the movement (P8: bases back-projected onto the plate top, +-1.0 in X and +-2.4 in Y;
 # heights 50.97 and 50.61 +-0.8 from the vertical line through each base; 4.9 and 5.0 across)
 POSTS = ((-32.75, 34.19), (46.21, 10.31))
 POST_D, POST_H = 5.0, 50.8
+# yellow board behind the block: only a sliver above the block's back-top edge is seen, in P8 and in P7; the two views
+# place it (measure_board.py: rows above the edge in each, and the ends, which slide with depth in P8 but not in P7)
+BOARD_X = (-21.53, 20.20)                              # ends (+-0.2)
+BOARD_Y = MOVEMENT_YF + MOVEMENT[1] + 15.85            # front face, 15.85 +- 0.7 behind the block's back face
+BOARD_TOP = T + MOVEMENT[2] - 2.38                     # top, 2.38 +- 0.2 below the block's top
+BOARD_T = 1.6                                          # guessed (a circuit board); modeled standing on the plate
 
 COLORS = {"plate": "#c4c7cb", "cover": "#d0d3d7", "ring": "#c3c6ca", "blocks": "#b0b3b7", "screws": "#6e7175",
           "connectors": "#b9b9b2", "fittings": "#c8cbcf", "orings_black": "#202020", "gasket": "#1a1a1a", "oring_green": "#2f7d4f",
           "dogs": "#8a8d91", "nw10": "#c0c3c7", "movement": "#a4a7ab", "beam": "#d4af37", "coil": "#b08d57",
-          "wires": "#444444", "posts": "#76797d"}
+          "wires": "#444444", "posts": "#76797d", "board": "#d2cc3a"}
 
 
 def _torus(r_mean: float, r_cs: float, z: float, x: float = 0.0, y: float = 0.0) -> cq.Workplane:
@@ -276,7 +282,8 @@ def movement() -> dict[str, cq.Workplane]:
         wire = L.cyl(0.25, -2.0, Z_BEAM - 3.2, xw, YB)
         w = arm.union(loop).union(wire)
         wires = w if wires is None else wires.union(w)
-    return {"movement": blk, "coil": coil, "beam": beam, "wires": wires, "screws": strip, "posts": posts}
+    board = L.box(BOARD_X[0], BOARD_X[1], BOARD_Y, BOARD_Y + BOARD_T, T, BOARD_TOP)
+    return {"movement": blk, "coil": coil, "beam": beam, "wires": wires, "screws": strip, "posts": posts, "board": board}
 
 
 def parts(state: str = "covered") -> dict[str, tuple[cq.Workplane, str]]:
@@ -330,7 +337,8 @@ DATUMS = {
     "counter_s35_seat": {"origin": (XB - S_HANG / 2, YB, Z_S35_CENTER), "normal": (0.0, 0.0, -1.0),
                          "note": "as sample_s35_seat, on the counterweight side"},
     "vacuum_port": {"origin": (NW_XY[0], NW_XY[1], Z_NW_TOP - NW_RIM), "normal": (0.0, 0.0, -1.0),
-                    "note": "NW10 (KF10) sealing face, 30 mm OD (published flange type; position measured +-4 mm)"},
+                    "note": "NW10 (KF10) sealing face, 30 mm OD (published flange type); position +-1.5 mm across P1's "
+                            "camera ray but +-17 mm along it (direction 0.35, 0.83, -0.43): the weakest mating datum"},
     "mounting_face": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, -1.0),
                       "note": "base plate underside; the fittings and the NW10 port hang below it"},
     **{f"mount_hole_{i + 1}": {"origin": (x, y, 0.0), "normal": (0.0, 0.0, -1.0),
@@ -338,7 +346,7 @@ DATUMS = {
        for i, (x, y) in enumerate(HOLES)},
     "cover_top": {"origin": (XC, YC, Z_COVER_TOP), "normal": (0.0, 0.0, 1.0),
                   "note": "the cover with its base ring lifts straight up once the four block screws are loosened; "
-                          "allow 70 mm (the cover-off photo P7 shows a bare plate)"},
+                          "allow 70 mm (the posts inside stand 50.8 mm above the plate top, P8)"},
     "connector_a": {"origin": (-W / 2 - CONN_STANDOFF, CONN_YZ[0][0], CONN_YZ[0][1]), "normal": (-1.0, 0.0, 0.0),
                     "note": "circular DIN-style socket, about 17 mm face; balance or temperature-control cable"},
     "connector_b": {"origin": (-W / 2 - CONN_STANDOFF, CONN_YZ[1][0], CONN_YZ[1][1]), "normal": (-1.0, 0.0, 0.0),

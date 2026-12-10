@@ -100,7 +100,7 @@ photos:
     url: "https://www.ciprecision.com/wp-content/uploads/2023/05/products-microbalances-v2.png"
     size: [432, 320]
     sha256_16: ddebe73d15effe4f
-    gives: "the head with its cover and base ring off, shot from P1's tripod (one similarity maps its plate, connectors and fittings onto P1: 74 SIFT inliers, 0.9 P1 px): P1's calibrated camera measures the movement block (an 11.7 mm thick upright plate), two posts beside it and the sample hang-down hole in the plate (measure_p8.py); scored as a fourth view"
+    gives: "the head with its cover and base ring off, shot from P1's tripod (one similarity maps its plate, connectors and fittings onto P1: 74 SIFT inliers, 0.9 P1 px): P1's calibrated camera measures the movement block (a 10.5 mm thick upright plate), two posts beside it and the sample hang-down hole in the plate (measure_p8.py); scored as a fourth view"
     also: "the same frame as CI Electronics' 2007 page image http://www.cielec.com/images/microbalance_closup.jpg (Wayback 20070320031228; 250 x 250 circular crop; sha256_16 8a86d0046200bcfe)"
   - id: P9
     what: "University of Aberdeen head on a stainless bracket, from above (press release p. 3, embedded image; site copy 589 x 441)"
