@@ -198,6 +198,7 @@ integration_notes:
   - "the thermocouple check sums the polyline (609.6 mm); the bent sheath is 2.05 mm shorter along the same corners, so own() runs the last segment on by 2.05 mm. Check with bent_route() and check_route() from build.py"
   - "add the mated jack (parts(path)['jack']) and its leads to the module and to the moving-probe sweep check; its leads leave along +x, away from the branch at x = 601, so they need a U-turn inside the tee"
   - "bom.csv M26: the current catalog page (S5b) sells the SMPW-K-F jack, PCLM-SMP clamp and SMCL clip separately (the 2007 page, S5, said included), so add a line for the in-tee SMPW-K-F jack and probably the SMCL clip; the clamp only if the jack's leads need strain relief in the tee"
+  - "design/mechanical/cad/out/library_fidelity.md still lists this part at the old 19.00 x 8.00 x 654.60 mm envelope; the straight probe is now 17.02 x 8.28 x 644.55 mm. Regenerate it (check_library.py) in a run with the full vendor cache: on this run's runner it also turned three Accu-Glass rows into 'no vendor CAD cached'"
   - "thermal model and requirements: hold the connector at or below 180 C (S1's product-page rating; S5b rates the nylon body to 220 C) and treat the glass-filled nylon body as an outgassing source if the tee sees vacuum or process gas"
 
 renders:

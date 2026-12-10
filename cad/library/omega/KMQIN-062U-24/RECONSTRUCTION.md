@@ -202,6 +202,10 @@ delivered probe closes it.
   PCLM-SMP cable clamp and SMCL safety clip as sold separately (the 2007 page said included), so the BOM
   needs a line for the in-tee SMPW-K-F and probably one for the SMCL clip; the clamp only if the jack's leads
   need strain relief in the tee.
+- **Library fidelity table:** `design/mechanical/cad/out/library_fidelity.md` still lists this part at the
+  old 19.00 x 8.00 x 654.60 mm envelope; the straight probe is now 17.02 x 8.28 x 644.55 mm. Regenerate it
+  with `check_library.py` where the vendor cache is complete (here it also turned three Accu-Glass rows into
+  "no vendor CAD cached"), with the stale `design/mechanical/cad/out` manifest.
 - **Interfaces and requirements:** an interface entry for the plug-to-jack joint (mating face and clip-hole
   datums, 17.02 x 8.28 x 34.95 mm plug over ribs, 47.65 mm mated); a temperature limit for the plug and jack at the
   tee (the product page gives the connector 0 to 180 C; the catalog page rates the body to 220 C; use 180 C) for
