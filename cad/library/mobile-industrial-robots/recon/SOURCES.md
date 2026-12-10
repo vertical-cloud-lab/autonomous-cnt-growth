@@ -33,7 +33,7 @@ from them is committed. Confidence: how much a dimension read from the source ca
 
 | id | image | size (px) |
 |---|---|---|
-| erspec | ER-FLEX spec sheet render | 1680 x 2240 |
+| erspec | ER-FLEX spec sheet render; the page's dimension arrows registered to it (SIFT, 0.45 px) and back-projected (`erspec_arrows.py`) | 1680 x 2240 |
 | br001 | ER-FLEX brochure p. 1 (pdfimages image 1) | 1299 x 1613 |
 | br004 | ER-FLEX brochure p. 2 (pdfimages image 4) | 1500 x 2195 |
 | br019 | ER-FLEX brochure p. 4 (pdfimages image 19) | 1023 x 1292 |

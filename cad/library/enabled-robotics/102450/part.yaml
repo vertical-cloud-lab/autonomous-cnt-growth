@@ -46,7 +46,7 @@ fitted_dimensions:   # value +/- 1 sigma; spread = range over views and +/- 1 px
   deck_underside_z: {value: 303.0, sigma: 2.0, basis: "joint fit (on the MiR250's top cover)"}
   deck_top_z: {value: 357, basis: "SPEC drawing (fixed)"}
   tower_top_z: {value: 836, basis: "SPEC drawing (fixed)"}
-  load_length: {value: 482.4, sigma: 4.0, basis: "deck front minus tower front; the spec sheet says 516 (a 34 mm difference, unexplained)"}
+  load_length: {value: 482.4, sigma: 4.0, basis: "deck front minus tower front; the spec sheet says 516. Its drawn 516 arrow spans the same two features (back-projected 478 on the deck-edge plane; the 580, 800 and 357 arrows come out 5 to 12 % short of their labels, so the arrows are not to scale): ../../mobile-industrial-robots/recon/erspec_arrows.json"}
   deck_grid: {value: "M6 on a 100 mm grid: columns x = -65, 35, 135, 235, 335; rows y = -200..200; front pair (365, +/-100)", basis: "blobs in the spec render (28) and MiR's exploded render (24); pitch from pairwise-difference histograms; absolute position +/- 15 mm (mean offsets 15.6 and -3.8 mm between views)", confidence: medium}
   arm_mount: {value: [-247.0, 0.0, 836.0], sigma: [6.0, 5.0, 2.0], basis: "UR base center triangulated from the spec render and brochure p. 1: (-247.4, 8.5, 834.1), ray gap 16 mm; the tower center is -241"}
   estops: {value: "two, on 45 deg faces at both top front corners of the tower", basis: "renders and video", confidence: high}
@@ -95,6 +95,6 @@ changes_for_integration:   # design/robotics and the interfaces read this part; 
   - "Deck grid 100 mm, not 50: the transport pod's bolt pattern and POD_XY (-250, 0) must move; x = -250 is inside the tower now (load area x -92 to +390)."
   - "With this geometry the robotics model's pockets check fails (arm links 31 to 203 mm into the module) until the arm and pod move; reach, interference, keepout, tipping, clearance and route pass."
 open_items:
-  - "Load length 482 measured vs 516 on the spec sheet."
+  - "Load length 482 measured vs 516 on the spec sheet. The spec drawing's 516 arrow runs from the tower's front face to the deck's front edge, the features measured 482 apart; 516 would need the tower's front recessed about 34 mm at the deck, which no view shows (the silhouettes could not see it). Measure on a unit."
   - "The module's mass split (tower vs deck) and so its center of mass: ask Enabled Robotics, or weigh the robot on four scales."
   - "MiR's payload envelope vs the module's rear-heavy center of mass (above)."

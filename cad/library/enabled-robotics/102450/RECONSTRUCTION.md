@@ -44,7 +44,11 @@ are in [`../../mobile-industrial-robots/recon/`](../../mobile-industrial-robots/
 
 - **Mass split:** the tower carries 60 ± 15 % of the mass, which puts the center of mass at (-145 ± 36,
   0 ± 9, 486 ± 43).
-- **Load length:** 482 measured against 516 on the spec sheet.
+- **Load length:** 482 measured against 516 on the spec sheet. The spec drawing's 516 arrow, back-projected through
+  the calibrated camera, runs from the tower's front face to the deck's front edge, the two features measured
+  482 apart ([`erspec_arrows.json`](../../mobile-industrial-robots/recon/erspec_arrows.json)). Its other arrows are
+  drawn 5 to 12 % short of their labels, so the arrows can't settle it; a recess in the tower's front at the deck
+  could, and no view shows one.
 - **Smaller features:** the pendant position, the light band's height, and the details on the tower's faces.
 
 Render: [`render.png`](render.png); turntable: [`turntable.gif`](turntable.gif). Clip (unlisted, with the
