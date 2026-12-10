@@ -173,10 +173,10 @@ def stills(out: Path, p: B.P) -> list:
     # render.png: closed (left) and open with the 3-point clamp and a foil (right)
     sc = Scene(p, "3pb", size=(900, 1000))
     sc.pose(0.0)
-    sc.camera(cam_orbit(28, 16, 1650, focal), focal)
+    sc.camera(cam_orbit(28, 16, 1900, (0, 235, 335)), (0, 235, 335))   # same scale as the right panel
     left = sc.shot()
     sc.pose(th)
-    sc.camera(cam_orbit(28, 16, 1650, (0, 235, 340)), (0, 235, 340))
+    sc.camera(cam_orbit(28, 16, 1900, (0, 235, 335)), (0, 235, 335))   # room for the open hood under the caption
     right = sc.shot()
     sc.pl.close()
     img = Image.new("RGB", (1800, 1000), "white")
