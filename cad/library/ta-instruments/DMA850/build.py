@@ -15,8 +15,10 @@ lists the same with URLs and timestamps. Nothing here is TA's geometry.
 Frame: x to the instrument's right (seen from the front), y from the front face toward the back,
 z up from the bench top. Origin: bench top, left-right center, front-most point of the body.
 
-Importing: `from build import build, datums, P` (add this folder to sys.path). build() returns a
-dict name -> Part; datums() returns the named mating datums in the same frame.
+Importing: `libcad.part("ta-instruments/DMA850")` gives (Workplane, DATUMS, "drawing") like every
+library part. For named parts and other states use build_parts(P(span=20), state="open",
+clamp="3pb" | "film") -> dict name -> Part(shape, color, group, moves); datums() gives the named
+mating datums in the same frame.
 """
 from __future__ import annotations
 
@@ -56,7 +58,8 @@ class P:
     screen_zc: float = 275.0        # screen center height (MEDIUM, +/-8)
     hood_w: float = 160.0           # recessed bronze hood around the screen (MEDIUM)
     hood_h: float = 146.0
-    hood_depth: float = 22.0        # (LOW)
+    hood_depth: float = 10.0        # shallow bezel: TA's front image shows the screen nearly flush with a short
+                                    #   overhang at the top (LOW). Must stay in front of the shell (checked).
     logo_zc: float = 168.0          # oval TA badge under the screen (MEDIUM)
     badge_zc: float = 46.0          # "DISCOVERY DMA850" plate (MEDIUM)
     power_zc: float = 128.0         # green-ringed power button, right side near the front (MEDIUM)
@@ -543,8 +546,8 @@ def swing_max_z(p: P, theta_open: float, furn: dict | None = None) -> tuple[floa
 
 
 # ---------------------------------------------------------------- assembly
-def build(p: P = P(), state: str = "closed", clamp: str = "3pb", theta: float | None = None,
-          drive_dz: float = 0.0, specimen: bool = True) -> dict:
+def build_parts(p: P = P(), state: str = "closed", clamp: str = "3pb", theta: float | None = None,
+                drive_dz: float = 0.0, specimen: bool = True) -> dict:
     """Named parts in the instrument frame. state: closed | open (theta from open_angle) | angle
     (use theta). clamp: 3pb | film | none."""
     parts = {}
@@ -625,7 +628,7 @@ def _vol_common(a: cq.Shape, b: cq.Shape) -> float:
 
 ALLOWED = {
     frozenset({"hinge_pin", "hinge_brackets"}), frozenset({"hinge_pin", "hinge_arms"}),
-    frozenset({"body_shell", "front_panel"}), frozenset({"body_shell", "touch_screen"}),
+    frozenset({"body_shell", "front_panel"}),
     frozenset({"front_panel", "touch_screen"}), frozenset({"front_panel", "ta_badge"}),
     frozenset({"front_panel", "model_badge"}), frozenset({"body_shell", "power_button"}),
     frozenset({"body_shell", "gas_port"}), frozenset({"body_shell", "feet"}),
@@ -669,7 +672,7 @@ def run_checks(p: P = P(), verbose: bool = True) -> tuple[bool, list]:
         rows.append({"check": name, "value": value, "target": target, "tol": tol, "unit": unit,
                      "pass": passed, "note": note})
 
-    closed = build(p, "closed", "3pb")
+    closed = build_parts(p, "closed", "3pb")
     allshapes = [v.shape for k, v in closed.items() if not k.startswith("_") and k != "gas_port"]
     x0, y0, z0, x1, y1, z1 = tight_bbox(cq.Compound.makeCompound(allshapes))
     gp = tight_bbox(closed["gas_port"].shape)
@@ -680,7 +683,7 @@ def run_checks(p: P = P(), verbose: bool = True) -> tuple[bool, list]:
         dev = abs(val - tgt) / tgt * 100
         row(f"envelope {nm} vs TA site guide", round(val, 1), tgt, "2 %", "mm", dev <= 2.0, f"{dev:.2f} %")
     th = open_angle(p)
-    opened = build(p, "open", "3pb", theta=th)
+    opened = build_parts(p, "open", "3pb", theta=th)
     zmax_open = tight_bbox(cq.Compound.makeCompound(
         [v.shape for k, v in opened.items() if not k.startswith("_")]))[5]
     dev = abs(zmax_open - p.height_open) / p.height_open * 100
@@ -688,6 +691,8 @@ def run_checks(p: P = P(), verbose: bool = True) -> tuple[bool, list]:
         f"{dev:.2f} % at {th:.1f} deg")
     row("open angle plausible (video: hood stands about upright)", round(th, 1), "75 to 100", "", "deg",
         75.0 <= th <= 100.0)
+    row("OPEN_DEG constant matches the solver", round(OPEN_DEG, 2), round(th, 2), "0.05", "deg",
+        abs(OPEN_DEG - th) <= 0.05)
     zsw, tsw = swing_max_z(p, th)
     row("swing envelope: highest point while opening (for overhead clearance)", round(zsw, 1),
         "report", "", "mm", True, f"at {tsw:.0f} deg; keep anything overhead above this")
@@ -699,7 +704,7 @@ def run_checks(p: P = P(), verbose: bool = True) -> tuple[bool, list]:
                                  ("film", 20.0, 5.0)):
         q = replace(p, span=span, film_len=fl)
         up = p.travel / 2 if clamp_kind == "3pb" else min(p.travel / 2, fl - 1.0)   # film: grips must not meet
-        cl = build(q, "closed", clamp_kind, drive_dz=up, specimen=False)
+        cl = build_parts(q, "closed", clamp_kind, drive_dz=up, specimen=False)
         bad = interference(cl)
         lab = f"3-point {span:g} mm" if clamp_kind == "3pb" else f"film {fl:g} mm long"
         row(f"interference, closed, {lab}, drive at +{up:g} mm", len(bad), 0, "0.5 mm3",
@@ -787,7 +792,7 @@ def export_step(p: P, out: Path) -> list:
     for tag, kw in (("closed_3pb20", dict(state="closed", clamp="3pb")),
                     ("open_3pb20", dict(state="open", clamp="3pb")),
                     ("open_film", dict(state="open", clamp="film"))):
-        parts = build(p, **kw)
+        parts = build_parts(p, **kw)
         asm = cq.Assembly(name=f"DMA850_{tag}")
         for k, v in parts.items():
             if k.startswith("_"):
@@ -797,6 +802,27 @@ def export_step(p: P, out: Path) -> list:
         asm.save(str(fn))
         written.append(fn)
     return written
+
+
+# ---------------------------------------------------------------- library interface (cad/library/libcad.py)
+OPEN_DEG = 84.64   # open_angle(P()) to 0.01 deg; run_checks fails if the solver and this drift apart
+
+
+def build(source: str = "auto", p: P = P(), state: str = "closed", clamp: str = "3pb"):
+    """(cadquery.Workplane of the whole instrument, source used), as libcad.part() expects.
+
+    TA publishes no CAD for the DMA 850, so there is no vendor file: "vendor" raises, and "auto" and
+    "drawing" return the reconstruction (named "drawing" as in the rest of the library)."""
+    if source == "vendor":
+        raise FileNotFoundError("TA publishes no CAD for the DMA 850; only the reconstruction exists")
+    if source not in ("auto", "drawing"):
+        raise ValueError(source)
+    parts = build_parts(p, state, clamp, theta=OPEN_DEG if state == "open" else None)
+    comp = cq.Compound.makeCompound([v.shape for k, v in parts.items() if not k.startswith("_")])
+    return cq.Workplane("XY").add(comp), "drawing"
+
+
+DATUMS = datums(P(), theta_open=OPEN_DEG)
 
 
 def main(argv=None) -> int:
