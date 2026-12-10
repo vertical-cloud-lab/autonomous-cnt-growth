@@ -1,0 +1,107 @@
+# Hand-annotated, edge-refined image points of named model features (model_points.py) in each reference view.
+# Pixel coordinates only: the images themselves are third-party and are never committed; fetch them from the
+# sources in ../part.yaml. Point entries are [u, v] or [u, v, sigma_px]; line entries "A-B: [u0, v0, u1, v1(, sigma)]"
+# are an image segment (LSD or a fitted polygon edge) lying on the projection of the model edge A-B.
+#   S1  : KLA brochure (part.yaml S1), embedded image 15, 3000 x 2400 px, lid open (open-lid render)
+#   S2c : KLA product page (S2/S15) g200x-closed.jpg, 620 x 450 px, lid closed
+#   N1  : NSYSU lab sheet (S14), page 1 image 0, 653 x 511 px, photograph of an installed G200X, lid closed
+# feet_h is held at 44 mm (the plinth, from the earlier S1 fit) to anchor z; W = 813 mm (model_points.W) sets the scale.
+fixed: {feet_h: 44.0}
+views:
+  S1:
+    size: [3000, 2400]
+    lid: 80
+    free_pp: true
+    sigma: 2.0
+    line_sigma: 1.0
+    points:
+      T2R: [1914.62, 263.45, 1.5]
+      T1R: [1799.83, 372.05, 1.5]
+      T6R: [1805.72, 502.53, 3.0]
+      T5R: [1982.74, 841.33, 1.5]
+      T4R: [2019.39, 803.97, 1.5]
+      T3R: [2001.8, 443.7, 2.0]
+      F3R: [2036.24, 848.0, 2.0]
+      F4R: [2024.73, 848.0, 2.0]
+      F5R: [2022.9, 933.08, 2.0]
+      FaR: [1803.51, 1557.97, 8.0]
+      FbR: [1828.41, 1481.3, 8.0]
+      F2R: [2026.36, 1383.39, 1.5]
+      L1L: [1091.8, 321.3, 2.0]
+      L2L: [1233.9, 216.6, 2.0]
+      L2R: [1915.0, 244.0, 2.0]
+      L1R: [1793.5, 356.0, 2.0]
+      eRRt: [2042.2, 814.6, 2.5]
+      iFLt: [1335.5, 1398.8, 2.5]
+      iFRt: [1707.5, 1434.8, 2.5]
+      iFLb: [1335.5, 1487.3, 2.5]
+      iFRb: [1707.5, 1523.4, 2.5]
+    lines:
+      cFLb-cFLt: [1128.2, 1534.4, 1139.5, 2185.6]
+      cFRb-cFRt: [1805.0, 1600.6, 1805.1, 2265.6, 1.5]
+      cRRb-cRRt: [2037.1, 2026.9, 2043.3, 1395.6, 1.5]
+      cRRt-eRRt: [2036.6, 1393.1, 2042.1, 816.9, 2.0]
+      cFRb-cRRb: [1827.5, 2286.2, 2007.3, 2097.2, 1.5]
+      cFLt-cFRt: [1806.8, 1596.3, 1137.9, 1527.6, 1.5]
+      L1L-L1R: [1093.0, 325.1, 1794.3, 357.0]
+      L2L-L2R: [1233.1, 216.2, 1914.4, 243.6, 1.5]
+      L1R-L2R: [1791.8, 354.4, 1911.1, 246.1]
+      L1L-L2L: [1233.9, 216.6, 1090.1, 321.6]
+      L2R-L3R: [2004.8, 428.0, 1917.4, 244.7]
+      L3R-L4R: [2012.0, 524.4, 2024.6, 811.8, 1.5]
+      L6L-L5L: [1105.6, 483.5, 1329.3, 817.3, 1.5]
+      iFLt-iFRt: [1340.0, 1399.0, 1700.0, 1433.9, 2.0]
+      iFLb-iFRb: [1360.0, 1489.6, 1684.0, 1521.0, 1.5]
+  S2c:
+    size: [620, 450]
+    lid: 0
+    sigma: 1.0
+    line_sigma: 0.7
+    points:
+      T4R: [433.01, 39.09]
+      T3R: [382.87, 43.77]
+      T2R: [342.87, 117.12]
+      T1R: [342.58, 214.61]
+      T6R: [360.49, 209.85]
+      T5R: [432.31, 72.12]
+      F3R: [442.18, 36.87, 1.5]
+      F2R: [439.58, 189.17, 1.5]
+      winTL: [223.22, 117.98, 0.7]
+      winTR: [288.99, 123.5, 0.7]
+      winBR: [288.99, 148.8, 0.7]
+      winBL: [223.43, 142.82, 1.0]
+      latch: [320.0, 307.3, 1.5]
+      L3L: [221.7, 30.0, 2.0]
+      L2L: [178.6, 101.0, 2.5]
+      eRRt: [442.5, 34.0, 1.5]
+    lines:
+      cFLb-cFLt: [175.9, 304.4, 176.4, 367.3]
+      cFRb-cFRt: [336.6, 225.4, 336.4, 413.7]
+      cRRb-cRRt: [443.8, 194.8, 440.6, 367.3]
+      cFLb-cFRb: [328.5, 422.3, 199.7, 396.2, 1.0]
+      cFRb-cRRb: [425.2, 386.2, 348.3, 421.0, 1.0]
+      L1L-L1R: [183.1, 201.2, 341.0, 220.3, 1.0]
+      cFLt-cFRt: [319.3, 219.6, 184.8, 203.4, 1.0]
+      L1L-L2L: [178.2, 199.4, 178.3, 152.7]
+      L1R-L2R: [340.7, 177.7, 340.5, 199.4]
+      cRRt-eRRt: [443.9, 75.2, 442.4, 191.9]
+  N1:
+    size: [653, 511]
+    lid: 0
+    sigma: 1.5
+    free_pp: true
+    free_k1: true
+    points:
+      T4R: [297.67, 118.39]
+      T3R: [209.41, 111.09]
+      T2R: [126.64, 214.12]
+      T1R: [143.17, 347.08]
+      T6R: [188.87, 325.55]
+      T5R: [297.24, 153.31]
+      F2R: [307.56, 269.45, 2.0]
+      winTL: [43.62, 207.14]
+      winTR: [82.82, 218.29]
+      eRRt: [311.9, 116.3, 2.0]
+      cRRt: [311.5, 275.2, 2.5]
+      L3R: [208.3, 104.9, 2.0]
+      L2R: [120.2, 210.6, 2.5]
