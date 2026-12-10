@@ -212,7 +212,8 @@ delivered probe closes it.
 ![the probe's plug end and the mated jack in the KF50 tee, cut away](in_tee.png)
 
 - **Mated jack in the tee:** on the default route the SMPW-K-F spans x = 620.6 to 646.0, y = 12.0 to 20.4:
-  no overlap with any module part, 2.39 mm from the tee wall and 4.05 mm from the cell hub. Add
+  no overlap with any module part, 2.39 mm from the tee wall and 4.05 mm from the cell hub (the plug, over
+  its ribs, 2.15 mm and 4.04 mm). Add
   `parts(path)["jack"]` and its leads to the module and to the moving-probe sweep. The leads leave along +x,
   away from the 9D branch at x = 601, so they U-turn inside the tee.
 - **BOM M26:** describe the connector as "molded miniature male (current design, 16.66 x 7.92 x 19.6 mm

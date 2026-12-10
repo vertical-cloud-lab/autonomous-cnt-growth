@@ -194,7 +194,7 @@ datums:
 joints:
   - "the sheath passes the spider through a 1.8 mm hole and runs along the reference sheath; tied with 0.25 mm Nichrome wire (not modeled)"
   - "the plug sits in the KF50 tee mated to an SMPW-K-F (jack()); the jack's leads run to the 9D feedthrough's pins through the 100330 ribbon (lead route and splice not modeled)"
-  - "in the mechanical model's default route the mated jack spans x = 620.6 to 646.0 at y = 12.0 to 20.4: no overlap with any module part in the retracted or loaded state, 2.39 mm from the tee wall and 4.05 mm from the cell hub"
+  - "in the mechanical model's default route the mated jack spans x = 620.6 to 646.0 at y = 12.0 to 20.4: no overlap with any module part in the retracted or loaded state, the jack 2.39 mm from the tee wall and 4.05 mm from the cell hub, the plug (over its ribs) 2.15 mm and 4.04 mm"
 
 integration_notes:
   - "design/mechanical/cad/model.py: the route's first bend begins 4.1 mm from the tip at r = 4.72 mm, close to the junction; at WIKA's 5 x D minimum (7.87 mm) it would begin 0.9 mm from the tip. Lengthen the first leg to 18 mm or more (a 7.87 mm tangent plus 10 mm clear of the junction), or bring the junction in along the sheath's main run"

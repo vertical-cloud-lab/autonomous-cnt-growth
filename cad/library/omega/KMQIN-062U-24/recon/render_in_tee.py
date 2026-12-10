@@ -90,7 +90,7 @@ def main():
            fill=(20, 20, 20), font=font(30))
     d.text((22, 56), "cut away above z = 9.5 mm; the sheath comes in from the reactor (left) beside the reference sheath "
            "and pushrod;", fill=(70, 70, 70), font=font(18))
-    d.text((22, 80), "plug and jack 2.39 mm from the tee wall and 4.05 mm from the cell hub; the vacuum cable runs down "
+    d.text((22, 80), "plug 2.15 mm and jack 2.39 mm from the tee wall, both 4.0 mm from the cell hub; the vacuum cable runs down "
            "the branch to the 9D feedthrough", fill=(70, 70, 70), font=font(18))
     d.text((22, im.height - 34), "render of our CAD reconstructions (not photos, not vendor CAD); "
            "the jack's leads to the feedthrough are not modeled", fill=(90, 90, 90), font=font(17))
