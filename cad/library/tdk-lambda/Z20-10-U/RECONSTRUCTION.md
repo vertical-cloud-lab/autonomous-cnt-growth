@@ -24,13 +24,15 @@ Sources, numbers and every check result are in [`part.yaml`](part.yaml); the scr
    gives flat error curves, so they report a pose and an IoU only. In the 3/4 frame, f and the pose were
    fitted jointly to 20 hand-read panel points and the SAM 2.1 outline of the case and knobs. That gives
    f = 1300 px (1100 to 1600). The vanishing points of the receding case edges give 1375 px independently.
+5. **Structure from motion.** No video orbits a unit. pycolmap on the one moving shot (a dolly toward the
+   rear panel, 34 frames) gave no consistent model, as expected for forward motion toward a flat face.
 
 ## Results
 
 | Check | IoU | Error |
 |---|---|---|
 | Drawing, front / side / rear | 0.992 / 0.990 / 0.991 | boundary mean 0.12 / 0.27 / 0.13 mm |
-| Frame, front straight-on (V1 0:40) | 0.974 | reprojection 3.7 px RMS (0.6 mm) |
+| Frame, front straight-on (V1 0:40) | 0.973 | reprojection 1.4 px RMS (0.23 mm) on the corners and display windows |
 | Frame, rear straight-on (V1 1:42) | 0.963 (0.988 at the short end of f) | 3.2 px RMS (0.5 mm) |
 | Frame, 3/4 front (V2 0:23), f = 1300 px | 0.971 | 4.5 px RMS (1.1 mm), outline 2.1 px |
 

@@ -10,9 +10,9 @@
    "unit_in_video": "Z100-2 (same 70 mm 200 W body)"
   },
   "intrinsics": {
-   "f_px": 14100.4,
+   "f_px": 15360.0,
    "f_px_range": [
-    3222.7,
+    4537.9,
     15360.0
    ],
    "cx": 640.0,
@@ -21,29 +21,29 @@
    "note": "straight-on view: focal length not constrained (point RMS within 0.5 px of the best over the range)"
   },
   "camera_position_mm": [
-   499.9,
-   -2212.2,
-   -36.9
+   475.2,
+   -2431.3,
+   -19.9
   ],
   "reprojection_px": {
-   "rms": 3.67,
-   "max": 6.03,
+   "rms": 1.33,
+   "max": 1.98,
    "n_points": 9,
    "per_point": {
-    "corner_0_83": 2.06,
-    "corner_70_83": 0.76,
-    "corner_0_1": 1.61,
-    "corner_70_1": 4.4,
-    "v_window": 2.5,
-    "i_window": 2.65,
-    "vent_band": 6.03,
-    "vent_mid": 5.23,
-    "vent_low": 4.13
+    "corner_0_83": 1.62,
+    "corner_70_83": 0.81,
+    "corner_0_1": 0.49,
+    "corner_70_1": 1.24,
+    "v_window": 1.98,
+    "i_window": 1.68,
+    "vent_band": 0.49,
+    "vent_mid": 1.47,
+    "vent_low": 1.31
    }
   },
   "silhouette": {
-   "iou": 0.9741,
-   "boundary_mean_px": 2.64,
+   "iou": 0.973,
+   "boundary_mean_px": 2.74,
    "boundary_p95_px": 7.0,
    "sam_score": 0.989,
    "compared_inside_px": [
@@ -52,7 +52,7 @@
     862,
     612
    ],
-   "iou_at_short_f": 0.9749
+   "iou_at_short_f": 0.9744
   },
   "face_features_mm": {
    "v_window": {
@@ -97,10 +97,10 @@
    },
    "vent_band": {
     "model_box": [
-     2.0,
-     68.0,
-     23.9,
-     27.0
+     2.4,
+     67.5,
+     22.2,
+     26.6
     ],
     "photo_box": [
      2.4,
@@ -109,50 +109,50 @@
      26.6
     ],
     "edge_offsets_mm": [
-     0.4,
-     -0.5,
-     -1.7,
-     -0.4
+     0.0,
+     0.0,
+     0.0,
+     0.0
     ]
    },
    "vent_mid": {
     "model_box": [
-     30.5,
-     68.0,
-     14.9,
-     17.9
-    ],
-    "photo_box": [
      28.5,
      67.4,
      14.3,
      17.9
     ],
+    "photo_box": [
+     27.8,
+     67.4,
+     14.3,
+     17.9
+    ],
     "edge_offsets_mm": [
-     -2.0,
-     -0.6,
-     -0.6,
+     -0.7,
+     0.0,
+     -0.0,
      0.0
     ]
    },
    "vent_low": {
     "model_box": [
-     30.5,
-     68.0,
-     6.6,
-     9.6
-    ],
-    "photo_box": [
      28.5,
      67.7,
      6.3,
      9.9
     ],
+    "photo_box": [
+     27.8,
+     67.7,
+     6.3,
+     9.9
+    ],
     "edge_offsets_mm": [
-     -2.0,
-     -0.3,
-     -0.3,
-     0.3
+     -0.7,
+     0.0,
+     -0.0,
+     0.0
     ]
    }
   }
