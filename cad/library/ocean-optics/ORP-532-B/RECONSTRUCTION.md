@@ -249,8 +249,9 @@ from `build.DATUMS`:
   `bom/bom.csv` line 174). Replace "body 57.2 x 24.4 x 14.7 mm, shaft 9.5 x 50.8 mm" with "body 54.0 x
   23.24 x 14.74 mm plus a Ø9.5 x 4.5 mm boss, axis 4.86 mm off center toward the straight side". Replace
   the barrel with "ORP-LWD-47 in place of the 2 in. shaft: Ø9.52 x 32.0 mm stalk, Ø25.4 barrel to 98.4 mm
-  from the boss, Ø28.575 x 11.1 mm collar 10.2 mm behind its front, focus 145.4 mm from the boss". Then
-  run `python bom/rollup.py`.
+  from the boss, Ø28.575 x 11.1 mm collar 10.2 mm behind its front, focus 145.4 mm from the boss". The
+  fibers' armor is Ø5.0 (stainless-steel BX), which routing and strain relief need; the row doesn't say
+  so yet. Then run `python bom/rollup.py`.
 - **Manual downloads.** [`cad/library/MANUAL_DOWNLOADS.md`](../../MANUAL_DOWNLOADS.md) line 194 asks for
   the LWD-47 drawing. It is public:
   https://www.oceanoptics.com/wp-content/uploads/2026/05/CD_ORP-LWD-47.pdf
