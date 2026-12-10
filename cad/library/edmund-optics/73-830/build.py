@@ -20,13 +20,14 @@ import cadquery as cq  # noqa: E402
 import libcad as L  # noqa: E402
 
 W, T, WIN = 106.7, 19.1, 49.3
-CH_OPEN, CH_DEPTH = 6.6, 6.0      # M6 nut channel slot opening and depth (agent-assumed for M6 hex nuts)
+CH_OPEN, CH_LIP, CH_IN_W, CH_IN_D = 6.6, 1.5, 10.5, 7.0   # M6 nut T-channel: opening x lip, interior width x depth
+                                                          # (agent-assumed so a 10 AF x 5 M6 nut slides in; not on the drawing)
 TAB_OUT, TAB_T, TAB_W, TAB_BACK, SLOT_PITCH = 23.9, 3.0, 27.2, 6.4, 19.1
 
 DATUMS = {
     "window": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, 1.0), "size": (WIN, WIN), "note": "collimated 470 nm output"},
     "channel_bottom": {"origin": (0.0, -W / 2, -T / 2), "normal": (0.0, -1.0, 0.0),
-                       "note": "M6 nut channel along X on the -Y side face (mates the backlight bracket)"},
+                       "note": "M6 nut T-channel along X on the -Y side face: 6.6 opening, 1.5 lip, 10.5 x 7.0 interior (mates the backlight bracket)"},
     "tab_px": {"origin": (W / 2 + TAB_OUT - 9.1, 0.0, -T + TAB_BACK), "normal": (0.0, 0.0, 1.0), "note": "two 5.1 x 7.9 slots at y = +/-9.55"},
     "tab_nx": {"origin": (-(W / 2 + TAB_OUT - 9.1), 0.0, -T + TAB_BACK), "normal": (0.0, 0.0, 1.0), "note": "two 5.1 x 7.9 slots at y = +/-9.55"},
 }
@@ -35,11 +36,14 @@ DATUMS = {
 def drawing():
     body = L.box(-W / 2, W / 2, -W / 2, W / 2, -T, 0.0)
     body = body.cut(L.box(-WIN / 2, WIN / 2, -WIN / 2, WIN / 2, -1.0, 0.5))             # window recess (1 mm)
-    zc0, zc1 = -T / 2 - CH_OPEN / 2, -T / 2 + CH_OPEN / 2                               # M6 nut channels, 4 sides
-    for s in (-1, 1):
-        y0, y1 = (W / 2 - CH_DEPTH, W / 2 + 1) if s > 0 else (-W / 2 - 1, -W / 2 + CH_DEPTH)
-        body = body.cut(L.box(-W / 2 + 12, W / 2 - 12, y0, y1, zc0, zc1))
-        body = body.cut(L.box(y0, y1, -W / 2 + 12, W / 2 - 12, zc0, zc1))
+    zc, (o, w) = -T / 2, (CH_OPEN / 2, CH_IN_W / 2)                                     # M6 nut T-channels, 4 sides
+    for sgn in (-1, 1):
+        f = sgn * W / 2
+        lip = sorted((f + sgn * 1.0, f - sgn * CH_LIP))
+        inner = sorted((f - sgn * (CH_LIP - 0.01), f - sgn * (CH_LIP + CH_IN_D)))
+        for y0, y1, h in ((lip[0], lip[1], o), (inner[0], inner[1], w)):
+            body = body.cut(L.box(-W / 2 + 12, W / 2 - 12, y0, y1, zc - h, zc + h))
+            body = body.cut(L.box(y0, y1, -W / 2 + 12, W / 2 - 12, zc - h, zc + h))
     for sx in (-1, 1):                                                                  # mounting tabs on +/-X
         xa, xb = sorted((sx * W / 2, sx * (W / 2 + TAB_OUT)))
         tab = L.box(xa, xb, -TAB_W / 2, TAB_W / 2, -T + TAB_BACK - TAB_T, -T + TAB_BACK)

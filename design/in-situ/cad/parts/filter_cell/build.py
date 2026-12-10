@@ -39,9 +39,9 @@ DATUMS = {
 }
 
 
-def drawing():
+def drawing(lip_id: float = LIP_ID):
     stub = L.ring(THREAD_D / 2, STUB_ID / 2, -THREAD_L, 0.0)
-    body = L.ring(OD / 2, LIP_ID / 2, 0.0, LENGTH)
+    body = L.ring(OD / 2, lip_id / 2, 0.0, LENGTH)
     body = body.cut(L.cyl(POCKET_D / 2, Z_BP, Z_THREAD + 0.01)).cut(L.cyl(SM2_MAJOR / 2, Z_THREAD, LENGTH + 1))
     for a in (0.0, 180.0):                          # spanner holes (2 x 3.0, 3 deep) for tightening into the lens
         h = cq.Workplane("YZ").circle(1.5).extrude(3.0).translate((OD / 2 - 3.0, 0, LENGTH / 2)).rotate((0, 0, 0), (0, 0, 1), a)

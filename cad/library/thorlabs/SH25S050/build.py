@@ -1,0 +1,22 @@
+"""Thorlabs SH25S050: 1/4-20 x 1/2 in. stainless socket-head cap screw (pack of 25). Drawn from ASME B18.3: head 0.375 x 0.250 in., 5/32 in. hex (agent-applied)."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parents[1]))
+import _shcs  # noqa: E402
+import libcad as L  # noqa: E402
+
+D, LEN, HEAD_D, HEAD_H, KEY = 6.35, 12.7, 9.53, 6.35, 4.76
+DATUMS = _shcs.datums(LEN)
+
+
+def drawing():
+    return _shcs.shcs(D, LEN, HEAD_D, HEAD_H, KEY)
+
+
+def build(source: str = "auto"):
+    return L.choose(HERE, drawing, source)

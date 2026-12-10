@@ -26,9 +26,9 @@ import libcad as L  # noqa: E402
 
 VARIANTS = {
     # od, id, bc, n holes per face, tap drill, tap depth, flange t (mating), bolt length, gasket recess, knife d, thickness
-    "275": dict(od=69.85, id=38.0, bc=58.72, n=6, tap=5.41, depth=23.0, mate_t=12.7, bolt=34.93,
+    "275": dict(od=69.85, id=38.0, bc=58.72, n=6, tap=5.41, major=6.35, depth=23.0, mate_t=12.7, bolt=34.93,
                 recess=48.4, knife=41.9, t=25.4, thread="1/4-28 UNF"),
-    "450": dict(od=114.3, id=63.5, bc=92.08, n=8, tap=6.53, depth=16.0, mate_t=17.5, bolt=31.75,
+    "450": dict(od=114.3, id=63.5, bc=92.08, n=8, tap=6.53, major=7.94, depth=16.0, mate_t=17.5, bolt=31.75,
                 recess=82.8, knife=77.0, t=25.4, thread="5/16-24 UNF"),
 }
 RECESS_H, KNIFE_H, JOINT_GAP = 1.0, 0.25, 0.55
@@ -63,16 +63,18 @@ def knife(d: dict, z_face: float, sign: int) -> cq.Workplane:
     return L.revolve_profile([(d["knife"] / 2, zf), (d["knife"] / 2 + 1.0, zf), (d["knife"] / 2, zf - sign * KNIFE_H)])
 
 
-def drawing(v: str = "275"):
-    d = VARIANTS[v]
+def drawing(v: str = "275", bore: float | None = None):
+    d = dict(VARIANTS[v])
+    if bore:
+        d["id"] = bore
     t = d["t"]
     body = L.ring(d["od"] / 2, d["id"] / 2, 0.0, t)
     body = body.cut(L.cyl(d["recess"] / 2, -1.0, RECESS_H)).cut(L.cyl(d["recess"] / 2, t - RECESS_H, t + 1.0))
     body = body.union(knife(d, 0.0, +1)).union(knife(d, t, -1))
     for x, y in L.bolt_circle(d["n"], d["bc"], 0.0):                                  # port side
-        body = body.cut(L.cyl(d["tap"] / 2, -1.0, d["depth"], x, y))
+        body = body.cut(L.cyl(d["major"] / 2 + 0.01, -1.0, d["depth"], x, y))   # drawn at the major dia
     for x, y in L.bolt_circle(d["n"], d["bc"], 180.0 / d["n"]):                       # viewport side
-        body = body.cut(L.cyl(d["tap"] / 2, t - d["depth"], t + 1.0, x, y))
+        body = body.cut(L.cyl(d["major"] / 2 + 0.01, t - d["depth"], t + 1.0, x, y))
     zg = t - RECESS_H - 2.5 - GROOVE_W / 2                                           # groove next to the viewport face
     body = body.cut(L.ring(d["id"] / 2 + GROOVE_DEPTH, d["id"] / 2 - 1.0, zg - GROOVE_W / 2, zg + GROOVE_W / 2))
     a = math.degrees(_inlet_ang(d))
@@ -83,8 +85,8 @@ def drawing(v: str = "275"):
     return body.union(tube)
 
 
-def build(source: str = "drawing", variant: str = "275"):
-    return drawing(variant), "drawing"
+def build(source: str = "drawing", variant: str = "275", bore: float | None = None):
+    return drawing(variant, bore), "drawing"
 
 
 if __name__ == "__main__":

@@ -20,7 +20,7 @@ import libcad as L  # noqa: E402
 LX, LY, T = 32.0, 84.0, 8.0
 SCREW_Y, SLOT_TRAVEL = 30.0, 6.0      # M6 screws at y = +/-30 (inside the channel's 82.7 open length), +/-6 slot
 CLEAR, CB_D, CB_H = 6.6, 11.0, 6.4    # M6 close-fit clearance; counterbore for the cap-screw head (ISO 4762 M6: 10.0 x 6.0)
-TAP_D, TAP_DEPTH = 3.45, 7.0          # 8-32 UNC tap (#29 drill 3.45), for the TR6 stud (4.6-5.3 proud)
+TAP_D, TAP_DEPTH = 4.18, 7.0          # 8-32 UNC tap (#29 drill 3.45; drawn at the 4.17 major dia), TR6 stud 4.6-5.3 proud
 
 DATUMS = {
     "top": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, 1.0), "mates": "edmund-optics/73-830 channel side face"},
