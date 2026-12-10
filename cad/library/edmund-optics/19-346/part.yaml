@@ -1,0 +1,21 @@
+part_number: "19-346"
+vendor: Edmund Optics
+manufacturer: SCHOTT (glass), Edmund Optics (part)
+description: SCHOTT KG3 heat-absorbing shortpass filter, 50 mm dia, 2 mm thick, unmounted
+link: https://www.edmundoptics.com/p/schott-kg3-50mm-dia-2mm-thick-colored-glass-heat-absorbing-shortpass-filter/45810/
+price_usd: {value: 99.00, basis: fetched, date: 2026-12-10, note: "5 in stock on the page"}
+used_in: [design/in-situ C5]
+frame: "+Z optical axis toward the object; origin at the center of the lens-side face"
+vendor_cad:
+  terms: "STEP on the product page without sign-in; no redistribution grant found (2026-12-10): cached, not committed."
+  files:
+    - {file: step_19346.step, url: "https://www.edmundoptics.com/document/download/514963", sha256: c21ac7709c7303bd1c03540ea22b667d9a09037d573cd04639e66f985951e107, bytes: 11914}
+  drawing: {url: "https://www.edmundoptics.com/document/download/514930", sha256: 9870d7bdbdec8d77bf48b07d5b570f62b321e9a9f7856f5b199813d1ce9c5ea8}
+reconstruction:
+  - {feature: "diameter", value_mm: "50.00", source: "Edmund page and drawing", confidence: "high"}
+  - {feature: "thickness", value_mm: "2.00 +/- 0.2", source: "Edmund page", confidence: "high"}
+  - {feature: "max operating temperature", value: "300 C", source: "Edmund page", confidence: "high"}
+datums:
+  face_lens_side: {origin: [0, 0, 0], normal: [0, 0, -1], mates: "edmund-optics/65-205 face_object_side"}
+  face_object_side: {origin: [0, 0, 2.0], normal: [0, 0, 1], mates: "thorlabs/SM2RR (retaining ring) in the filter cell"}
+  edge: {diameter: 50.00, mates: "design/in-situ/cad/parts/filter_cell filter_bore (50.20)"}
