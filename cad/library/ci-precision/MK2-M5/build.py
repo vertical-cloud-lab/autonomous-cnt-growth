@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import math
 import sys
+
+import numpy as np
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -76,8 +78,8 @@ MOVEMENT = (62.0, 2 * (YC - YB) - 3.0, 50.2)   # movement block W x D x H: cover
 Z_BEAM = T + 25.3        # beam center height (cover-off photo)
 BEAM_L, BEAM_H = 67.8, 11.4     # lattice beam length and center height (cover-off photo)
 
-COLORS = {"plate": "#b9bcc0", "cover": "#cfd2d6", "ring": "#c3c6ca", "blocks": "#b0b3b7", "screws": "#6e7175",
-          "connectors": "#a99a6a", "fittings": "#c8cbcf", "orings_black": "#202020", "gasket": "#1a1a1a", "oring_green": "#2f7d4f",
+COLORS = {"plate": "#c4c7cb", "cover": "#d0d3d7", "ring": "#c3c6ca", "blocks": "#b0b3b7", "screws": "#6e7175",
+          "connectors": "#b9b9b2", "fittings": "#c8cbcf", "orings_black": "#202020", "gasket": "#1a1a1a", "oring_green": "#2f7d4f",
           "dogs": "#8a8d91", "nw10": "#c0c3c7", "movement": "#a4a7ab", "beam": "#d4af37", "coil": "#b08d57",
           "wires": "#444444"}
 
@@ -199,23 +201,43 @@ def nw10_port() -> cq.Workplane:
     return L.revolve_profile(prof).translate((NW_XY[0], NW_XY[1], 0))
 
 
+def _lattice_beam() -> cq.Workplane:
+    """Gold lattice beam (P7, cover off, front view): two rectangular arms with an X-braced inner panel and an open
+    outer panel, joined by continuous chords; local frame with the pivot at the origin, 1 mm thick in +Y."""
+    h, t = BEAM_H / 2, 1.2
+    x_in, x_post, x_end = 10.3, 25.8, BEAM_L / 2
+    beam = cq.Workplane("XZ").rect(BEAM_L, BEAM_H).extrude(-1.0)
+    cut = None
+    for sx in (-1, 1):
+        x0, x1 = sorted((sx * (x_in + t), sx * (x_post - t / 2)))
+        xm = (x0 + x1) / 2
+        inner = [(x0, -h + t), (x1, -h + t), (x1, h - t), (x0, h - t)]
+        for i in range(4):                                            # four openings between the X diagonals
+            tri = [inner[i], inner[(i + 1) % 4], (xm, 0.0)]
+            c = np.mean(tri, axis=0)
+            tri = [tuple(c + 0.72 * (np.array(v) - c)) for v in tri]
+            o = cq.Workplane("XZ").polyline(tri).close().extrude(-3.0).translate((0, -1.0, 0))
+            cut = o if cut is None else cut.union(o)
+        x2, x3 = sorted((sx * (x_post + t / 2), sx * (x_end - t)))
+        o = L.box(x2, x3, -1.0, 2.0, -h + t, h - t)                   # open end panel
+        cut = cut.union(o)
+    beam = beam.cut(cut)
+    beam = beam.cut(L.box(-x_in + t / 2, x_in - t / 2, -1.0, 2.0, -h + t, h - t))   # behind the pivot strip
+    return beam
+
+
 def movement() -> dict[str, cq.Workplane]:
     mw, md, mh = MOVEMENT
     y_front = YC - md / 2
     blk = L.box(XC - mw / 2, XC + mw / 2, y_front, YC + md / 2, T, T + mh).edges("|Y").fillet(1.0)
     blk = blk.cut(cq.Workplane("XZ").circle(19.0).extrude(-4.0).translate((XC, y_front, Z_BEAM)))
     blk = blk.cut(L.cyl(4.0, T + mh - 3, T + mh + 1, XC - mw / 2 + 9, YC)).cut(L.cyl(4.0, T + mh - 3, T + mh + 1, XC + mw / 2 - 9, YC))
-    coil = cq.Workplane("XZ").circle(15.0).extrude(-3.5).translate((XC, y_front + 0.5, Z_BEAM))   # in the recess
+    coil = cq.Workplane("XZ").circle(18.7).extrude(-3.5).translate((XC, y_front + 0.5, Z_BEAM))   # in the recess (P7: 37 mm)
     yb = YB + 0.5
-    beam = (cq.Workplane("XZ").polyline([(-BEAM_L / 2, -3.0), (-8, -BEAM_H / 2), (8, -BEAM_H / 2), (BEAM_L / 2, -3.0),
-                                          (BEAM_L / 2, 3.0), (8, BEAM_H / 2), (-8, BEAM_H / 2), (-BEAM_L / 2, 3.0)])
-            .close().extrude(-1.0).translate((XB, yb, Z_BEAM)))
-    for sx in (-1, 1):
-        for i in range(3):
-            cx = sx * (12.0 + 7.0 * i)
-            tri = (cq.Workplane("XZ").polyline([(cx - 2.6, -2.4), (cx + 2.6, -2.4), (cx, 2.4)]).close()
-                   .extrude(-3.0).translate((XB, yb + 1.0, Z_BEAM)))
-            beam = beam.cut(tri)
+    beam = _lattice_beam().translate((XB, yb, Z_BEAM))
+    strip = L.box(XB - 2.3, XB + 2.3, YB - 0.5, YB + 0.5, Z_BEAM - 16.9, Z_BEAM + 19.5)     # pivot strip (P7)
+    for dz in (16.4, 9.7, -13.3):
+        strip = strip.union(cq.Workplane("XZ").circle(2.0).extrude(1.0).translate((XB, YB - 0.5, Z_BEAM + dz)))
     wires = None
     for sx in (-1, 1):
         xw = XB + sx * S_HANG / 2
@@ -224,7 +246,7 @@ def movement() -> dict[str, cq.Workplane]:
         wire = L.cyl(0.25, -2.0, Z_BEAM - 3.2, xw, YB)
         w = arm.union(loop).union(wire)
         wires = w if wires is None else wires.union(w)
-    return {"movement": blk, "coil": coil, "beam": beam, "wires": wires}
+    return {"movement": blk, "coil": coil, "beam": beam, "wires": wires, "screws": strip}
 
 
 def parts(state: str = "covered") -> dict[str, tuple[cq.Workplane, str]]:
