@@ -235,7 +235,7 @@ checks:
   envelope: "python build.py prints the closed and 90 deg envelopes"
 
 findings_for_integration:
-  - "Chamber taller (223.0, was 216.4) and base wider (350, was 340 in this run's S4 model, 347.7 before): the growth model's furnace envelope and platform (328 x 378 offcut check) should be re-run; the tube axis is unchanged within 0.3 mm (282.5)."
+  - "Chamber taller (223.0, was 216.4) and base wider (350, was 340 in this run's S4 model, 347.7 before); the tube axis is unchanged within 0.3 mm (282.5). The growth model was re-run with the final part (2026-12-10 17:40 UTC): all furnace checks pass (platform 338 x 378 in the 349 x 610 offcut, shims 4.80 mm); re-render the integrated assembly."
   - "IF-19 (lid sweep): update 571 high x 442 deep to the swept envelope: 573.9 mm above the floor during the swing (at 70.5 deg) and, at rest (90 to 104 deg, no gas spring), 442.7 to 500.5 mm from the base's front edge, reaching up to 110.5 mm behind the base's rear (y = 315.5 in this frame). Leave at least that behind the furnace; robot paths stay out, or the lid opens only in the service state (REQ-930). Measure the rest angle on arrival."
   - "Tube supports: keep the growth module's +/-4.5 mm shim range (axis 282.5 +/- 3) and measure the axis on arrival."
   - "FL25 pair (spares): seals 25 to 26 mm OD; MTI does not endorse flammable gas with these flanges; the growth module keeps its own seals."
@@ -243,7 +243,7 @@ findings_for_integration:
   - "Safety: MTI's manual and the DANGER label: no flammable or explosive materials in the furnace; the H2 and C2H4 recipe needs the design-for-x review to state how the sealed tube, gas detection, purge and exhaust make it acceptable; cite these in the hazard register."
   - "Power: 120 VAC, 20 A, 50/60 Hz, single phase, 1.2 kW: a dedicated 20 A circuit; DE-9 RS-232 on the panel for the controller (MTS01 software) in the control BOM."
   - "Cooling: keep the 14.9 mm gap between the chamber and the base's top plate and the rear vents clear."
-  - "BOM: G1 as is; add FL25 as 'ships with G1' (no separate line); TQ25D1000 (G2) and the shipped 450 mm tube both seal in FL25's 25 to 26 mm range."
+  - "BOM: G1 as is; FL25 ships with G1 (no separate line; spares here). FL25 seals 25 to 26 mm OD: the shipped 450 mm tube (25 OD) fits, and TQ25D1000 (G2, 25 +/- 0.5) fits only from 25.0 up, so the growth module keeps its own seal sized for 24.5 to 25.5."
 
 video:
   url: "https://www.youtube.com/watch?v=x97QjOqGftY"
