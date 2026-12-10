@@ -220,9 +220,12 @@ target.
 - The cable diameter from the summed outer outlines (4.00, P2 4.17). That cancels a pose error shared by
   the two plugs, but the cables bend independently once they leave the boots. Each cable measured
   between its own two outlines reads 4.9 (`armor_check.py`).
-- Telling a helix from rings on the lit face. Unwrapped at the plug axis, the photo's ridge lines drift by
-  3.4 mm across the visible arc, five times what a helix would give. The cable's bend and the lighting
-  both shift them, so only the outline test is free of both, and it doesn't resolve.
+- Telling a helix from rings on the lit face ([`recon/helix_stripes.py`](recon/helix_stripes.py)).
+  Unwrapped at the plug axis, the photo's ridge lines drift by 4.1 mm across the excitation cable's
+  visible arc (137°), where a helix would give 0.9, and by 0.9 mm on the collection cable (a helix: 0.7).
+  The model's own rings, rendered through the same camera, drift by 0.7 to 0.9 mm in a linear fit, about
+  a helix's amount. The cable's bend, the lighting and the ridge profile all shift the stripes, so only
+  the outline test is free of them, and it doesn't resolve. (The run at the earlier Ø4.0 gave 3.5 mm.)
 
 The first two are recorded in `recon/fit_dims.json`; the plug profiles and the edge residuals replaced
 them.
@@ -304,6 +307,7 @@ from `build.DATUMS`:
 | `recon/rescore_views.py`, `.json` | Every stored camera scored on the final geometry |
 | `recon/top_face_map.py`, `.json` | The engraving map (P1, written to `/tmp` only) and the kit label's corners (V2) on the top face |
 | `recon/lwd_bore_picks.py`, `.json` | The LWD-47 lens recess tried from P3's bore wall (not resolved) |
+| `recon/helix_stripes.py`, `.json` | The face-stripe helix test (photo and the model's rings, through P1's camera) |
 | `recon/shaft_check.py`, `.json` | Method check: the shaft and the LWD-47 barrel read limb to limb in the stored cameras |
 | `recon/drawing_bottom_view.py`, `.json` | Which faces the drawing's isometrics show; the bottom cover's screws |
 | `recon/fit_dims.json` | The abandoned attempts |
@@ -324,7 +328,7 @@ PDFs in `/tmp` (their URLs are in `recon/views.yaml` and `recon/sources.yaml`):
   `part.yaml` byte for byte.
 - These rewrite their json byte for byte: `measure_drawings.py`, `drawing_bottom_view.py` (with
   `CD_ORP-XXX.pdf`), `p5_side_check.py` (with the Oct 2025 brochure), `plug_profile.py`, `plug_detail.py`,
-  `side_residuals.py`, `armor_check.py`, `window_recess.py` and `rescore_views.py`. Two checks that had
+  `side_residuals.py`, `armor_check.py`, `window_recess.py` and `rescore_views.py`. Three checks that had
   run from scratch scripts are now in the tree: `recon/shaft_check.py` reproduces the shaft readings
   exactly, and P3's barrel reads 25.621 in the stored camera (25.627 before the 16:16 re-fit of every
   view); `recon/top_face_map.py` reproduces the kit label's corners exactly and redraws the engraving map;
@@ -337,5 +341,7 @@ PDFs in `/tmp` (their URLs are in `recon/views.yaml` and `recon/sources.yaml`):
   56.11) and V2's width sensitivity (0.156 to 0.155). The fits are deterministic: two runs of
   `plug_f_sensitivity.py` give the same file.
 - Not re-run: `fit_views.py` (the stored cameras, which `rescore_views.py` scores on the final model),
-  `vggt_intrinsics.py`, `segment_sam2.py` and `fit_dims.py` (the abandoned attempts). The face-stripe
-  helix test (under "What didn't work") was run from a scratch script that is not in the tree.
+  `vggt_intrinsics.py`, `segment_sam2.py` and `fit_dims.py` (the abandoned attempts).
+- The face-stripe helix test, also run from a scratch script, is now `recon/helix_stripes.py`. It
+  reproduces the photo's drift at the earlier Ø4.0 unwrap (3.46 mm) and was re-run at Ø5.0 (4.09 mm),
+  where the model's rings drift by about a helix's amount too.
