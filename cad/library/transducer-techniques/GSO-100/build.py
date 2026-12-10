@@ -186,7 +186,7 @@ def keypoints() -> dict[str, tuple[float, float, float]]:
         "notch_top_ym": (L * IN, -NOTCH_W / 2 * IN, H * IN), "notch_top_yp": (L * IN, NOTCH_W / 2 * IN, H * IN),
         "notch_top_apex": ((X_NOTCH - NOTCH_W / 2) * IN, 0.0, H * IN),
         "notch_bot_ym": (L * IN, -NOTCH_W / 2 * IN, 0.0), "notch_bot_yp": (L * IN, NOTCH_W / 2 * IN, 0.0),
-        "load_seat_top": (X_LOAD * IN, 0.0, (H - T) * IN), "load_seat_bottom": (X_LOAD * IN, 0.0, T * IN),
+        "load_seat_top": (X_LOAD * IN, 0.0, (H - T - GAP) * IN), "load_seat_bottom": (X_LOAD * IN, 0.0, (T + GAP) * IN),
         "pin_ym": ((L - END_RECESS) * IN, -PIN_Y * IN, PIN_Z * IN), "pin_yp": ((L - END_RECESS) * IN, PIN_Y * IN, PIN_Z * IN),
         "window_ym_z0": (L * IN, (-W / 2 + T) * IN, T * IN), "window_yp_z0": (L * IN, (W / 2 - T) * IN, T * IN),
         "window_ym_z1": (L * IN, (-W / 2 + T) * IN, (H - T) * IN), "window_yp_z1": (L * IN, (W / 2 - T) * IN, (H - T) * IN),
@@ -202,12 +202,13 @@ DATUMS = {
     # head seat of the 6-32 SHCS: the counterbore floor (was 10.16 mm in the slotted-beam model)
     "bolt_down_seat": dict(origin=(X_BOLT * IN, 0.0, (H - CB_DEPTH) * IN), normal=(0, 0, 1)),
     # where the load axis crosses the top face plane (kept for the models that stack parts on it); the
-    # load is taken on load_seat_top, 0.080 in. lower, inside the 1/4 in. U-notch
+    # load is taken on load_seat_top, 0.090 in. lower (the 0.080 in. plate and the free block's 0.010 in.
+    # gap), inside the 1/4 in. U-notch
     "load_point": dict(origin=(X_LOAD * IN, 0.0, H * IN), normal=(0, 0, 1)),
     "load_point_bottom": dict(origin=(X_LOAD * IN, 0.0, 0.0), normal=(0, 0, -1)),
     # the inner block's faces around the tapped hole: the only faces a stud, stem or holder may bear on
-    "load_seat_top": dict(origin=(X_LOAD * IN, 0.0, (H - T) * IN), normal=(0, 0, 1)),
-    "load_seat_bottom": dict(origin=(X_LOAD * IN, 0.0, T * IN), normal=(0, 0, -1)),
+    "load_seat_top": dict(origin=(X_LOAD * IN, 0.0, (H - T - GAP) * IN), normal=(0, 0, 1)),
+    "load_seat_bottom": dict(origin=(X_LOAD * IN, 0.0, (T + GAP) * IN), normal=(0, 0, -1)),
     # cable leaves the fixed block's panel along -x
     "cable_exit": dict(origin=(0.0, CABLE_Y * IN, CABLE_Z * IN), normal=(-1, 0, 0)),
     # lock-up pin axes (handling and setup only; remove the pins before loading)
@@ -217,4 +218,4 @@ DATUMS = {
 
 # largest nose that reaches load_seat_top through the U-notch without touching the housing
 LOAD_NOSE_MAX_D_MM = 2 * (NOTCH_W / 2 - (X_NOTCH - X_LOAD)) * IN - 2 * 0.25   # 5.24 mm: 0.25 mm radial clearance
-LOAD_NOSE_MIN_LEN_MM = T * IN
+LOAD_NOSE_MIN_LEN_MM = (T + GAP) * IN                                     # 2.29 mm: plate plus gap

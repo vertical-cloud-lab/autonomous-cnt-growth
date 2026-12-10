@@ -49,7 +49,7 @@ reconstruction:
     fitted jointly with each camera (box ratios) or with the camera held (local features), and combined
     across views (outliers beyond 3 MAD dropped; uncertainty = standard error over views plus 0.002 in.
     edge-localization systematic). L is the scale reference; every ratio is to the published L.
-  tools: "Python 3.12; CadQuery 2.8.0; OpenCV 5.1.0; NumPy 2.5.5; SciPy 1.18.1; SAM 2.1 (facebook/sam2.1-hiera-small, CPU); PyTorch 2.15.0 CPU; LightGlue + SuperPoint; pycolmap 4.2.1 (installed, not applicable)"
+  tools: "Python 3.12; CadQuery 2.8.0; OpenCV 5.1.0; NumPy 2.5.5; SciPy 1.18.1; SAM 2.1 (facebook/sam2.1-hiera-small, CPU); PyTorch 2.15.0 CPU; LightGlue + SuperPoint; pycolmap 4.2.1 (installed, not applicable); Depth Anything V2 Small and Large (transformers 5.27, CPU); VGGT-1B (CPU)"
   silhouettes: "SAM 2.1 prompted with the projected model's box (+4 %), points inside the body and negative points where the cable, pins and stem would be; tape (saturated yellow) ignored; IoU against the model's projected silhouette"
   corner_reprojection: "each visible box corner measured independently: sub-pixel gradient maxima along two incident box edges, Tukey line fits, intersection; error = distance to the model's projected corner"
   intrinsics_note: >-
@@ -61,6 +61,31 @@ reconstruction:
     (normalized radius) with no consistent value across photos from the same seller's camera, so it is
     not determined by a small object near the image center; every fitted dimension moved by less than its
     uncertainty (largest: H 0.626 -> 0.632 in., X_LP 1.225 -> 1.229 in.).
+  hidden_depths: >-
+    Two checks at the calibrated cameras (fit/depthscan.py, fit/da2_depth.py; numbers in
+    fit/data/depth_checks.json). (1) Edge alignment: an edge at unknown depth d below the top face (a circle
+    or the notch outline) is projected, keeping only the part whose ray clears the opening above it, and d
+    is scanned for the best fit to the photo's gradient. Control: the notch plate's lower edge comes out at
+    0.082 +- 0.010 in. (five oblique views; 0.078 +- 0.004 without the low-contrast i16) for the drawing's
+    0.080. The counterbore wall shows a seam at 0.075 +- 0.006 in. (five views): the counterbore passes
+    through the 0.080 in. top plate into the fixed block, so its floor is deeper than 0.08 in. The floor
+    edges themselves (wall junction, clearance-hole rim) give 0.05 to 0.19 in. from view to view, so the
+    floor is not resolved. The set screws sit about 0.06 in. below the face on the GSO-30 (i02, both
+    screws, clear peaks) and are not resolved on the others. Near-vertical views (i06, i40, i47, i45) have
+    no depth sensitivity and are not used. (2) Depth Anything V2: the network's disparity fitted on the
+    top face with an affine function of pixel position (a plane's inverse depth is affine in the image), the
+    scale taken from the top face's own depth gradient in oblique views. Large at 518 px reads the
+    notch recess (0.090 in. modeled) as 0.083 +- 0.014 in. and the counterbore floor as 0.095 +- 0.019 in.
+    (five views); Small, and both models at 1036 px, scatter by 30 to 80 %. Monocular depth is therefore
+    a weak prior here: it does not overturn the drawing's 0.120 in. counterbore depth, which stays.
+  multiview_check: >-
+    VGGT-1B on the photos of each unit (background masked with the SAM 2.1 silhouettes; fit/vggt_check.py,
+    fit/data/vggt.json; 85 to 125 s per unit on 4 CPU cores). Relative rotations between the photos agree
+    with the independent per-view calibrations within 2.9, 4.1 and 6.6 deg (GSO-25 unit B, three views),
+    6.8 deg (GSO-30) and 8.3 deg (GSO-10); the near-180 deg pair of unit A (a top view and an end view of a
+    nearly symmetric box) differs by 18.8 deg. VGGT's focal lengths on these tight crops are 0.2 to 1.1
+    times the fitted ones (they pull toward a typical field of view) and do not constrain f. MASt3R was not
+    run.
   views:
     - view: i02
       unit: "GSO-30 S/N 116890 (P2)"
@@ -237,11 +262,13 @@ dimensions:   # inches as published or modeled; fit = value +- (standard error o
   - {name: U-notch width, model_in: 0.250, model_mm: 6.35, source: "D1 and fit", fit_in: "0.253 +- 0.003", views: 7, confidence: high}
   - {name: U-notch round-end center X_NOTCH, model_in: 1.237, model_mm: 31.42, source: fit, fit_in: "1.236 +- 0.002; 0.012 +- 0.004 beyond the load hole (paired per view, 4 views)", views: 6, confidence: medium}
   - {name: counterbore diameter, model_in: 0.250, model_mm: 6.35, source: fit, fit_in: "0.250 +- 0.004", views: 7, confidence: medium}
-  - {name: counterbore depth, model_in: 0.120, model_mm: 3.05, source: "scaled from the drawing's side view", fit_in: "not visible in any photo", confidence: low}
+  - {name: counterbore depth, model_in: 0.120, model_mm: 3.05, source: "scaled from the drawing's side view", fit_in: "deeper than the top plate: a seam on the bore wall at 0.075 +- 0.006 (5 views); floor not resolved (edge scan 0.05 to 0.19 by view; Depth Anything V2 Large 0.095 +- 0.019, a weak prior)", confidence: low}
   - {name: bolt clearance hole, model_in: 0.1495, model_mm: 3.80, source: "No. 25 drill for 6-32; drawing and photos 0.14 to 0.16", confidence: medium}
   - {name: set screws y, model_in: 0.275, model_mm: 6.99, source: fit, fit_in: "0.276 +- 0.003", views: 9, confidence: high}
   - {name: set screw hole, model_in: 0.112, model_mm: 2.84, source: "#4-40 major diameter; fit", fit_in: "0.118 +- 0.006 (the visible ring includes the hole's edge break)", views: 9, confidence: medium}
   - {name: set screw depth, model_in: 0.150, model_mm: 3.81, source: guessed, confidence: low}
+  - {name: set screw recess below the face, model_in: "0.002 (top), 0.030 (bottom)", source: guessed, fit_in: "about 0.06 on the GSO-30 (i02, both screws); not resolved on the GSO-25s; set screws are adjusted per unit", confidence: low}
+  - {name: load seat below the top face (plate T plus the free-block gap), model_in: 0.090, model_mm: 2.29, source: "T (drawing) plus the guessed gap", fit_in: "edge scan: second peak at 0.090 to 0.092 in three views (weak)", confidence: medium}
   - {name: lock-up pin holes y, model_in: 0.250, model_mm: 6.35, source: fit, fit_in: "0.247 +- 0.002", views: 2, confidence: medium}
   - {name: lock-up pin holes z, model_in: 0.326, model_mm: 8.28, source: fit, fit_in: "0.326 +- 0.003 (0.011 above mid-height)", views: "3 (3 units)", confidence: medium}
   - {name: lock-up pin hole diameter, model_in: 0.125, model_mm: 3.18, source: fit, fit_in: "0.121 +- 0.003", views: 2, confidence: medium}
@@ -259,7 +286,7 @@ features:   # what is modeled, from what, and how sure
   - {feature: "separate 0.080 in. bottom plate", source: "joint line 0.08 in. above the bottom in i02, i04, i33", confidence: high}
   - {feature: "inner element: fixed block at the cable end, flexure, free block at the load end", source: "load-end window (P1, P2, i11): the free block shows inside a 0.080 in. frame with a thin gap", confidence: high (blocks), low (flexure)}
   - {feature: "flexure cut-outs: two cross holes joined by a slot (binocular beam), between x 0.45 and 0.90 in.", source: "inferred; enclosed by the housing in every photo, not in the drawing, no patent found", confidence: low}
-  - {feature: "6-32 load point tapped through the free block, recessed 0.080 in. below the top and bottom faces", source: "D1 (LOAD POINT 6-32 TAPPED THRU), photos", confidence: high}
+  - {feature: "6-32 load point tapped through the free block, recessed 0.090 in. (the 0.080 in. plate and the 0.010 in. gap) below the top and bottom faces", source: "D1 (LOAD POINT 6-32 TAPPED THRU), photos", confidence: high}
   - {feature: "1/4 in. U-notches in the top and bottom plates, round end 0.012 in. beyond the load point", source: "D1, fit", confidence: high (notch), medium (offset)}
   - {feature: "6-32 SHCS bolt-down: clearance hole through, counterbore from the top", source: "D1 (BOLT DOWN VIA 6-32 SOCKET HEAD CAP SCREW, TORQUE 7.5 TO 9.5 in-lb), photos", confidence: high (position), medium (diameter), low (depth)}
   - {feature: "four #4-40 socket set screws (two top, two bottom) beside the bolt-down hole, clamping the housing to the fixed block", source: "photos (hex sockets visible); older units (i47) have ball plugs instead", confidence: high (position), low (depth)}
@@ -271,14 +298,14 @@ features:   # what is modeled, from what, and how sure
 datums:
   mount_face: {origin: [4.445, 0, 0], normal: [0, 0, -1], note: "bottom-plate face under the bolt-down hole; the cell is bolted down from the top through the whole body"}
   bolt_down_seat: {origin: [4.445, 0, 12.954], normal: [0, 0, 1], note: "counterbore floor (head seat of the 6-32 SHCS); depth low confidence. Was z 10.16 in the earlier model"}
-  load_point: {origin: [31.115, 0, 16.002], normal: [0, 0, 1], note: "load axis at the top-face plane; kept for compatibility. The load seat is 2.03 mm lower"}
+  load_point: {origin: [31.115, 0, 16.002], normal: [0, 0, 1], note: "load axis at the top-face plane; kept for compatibility. The load seat is 2.29 mm lower"}
   load_point_bottom: {origin: [31.115, 0, 0], normal: [0, 0, -1]}
-  load_seat_top: {origin: [31.115, 0, 13.97], normal: [0, 0, 1], note: "free block's top face around the 6-32 load point, inside the U-notch; a load nose must reach it"}
-  load_seat_bottom: {origin: [31.115, 0, 2.032], normal: [0, 0, -1]}
+  load_seat_top: {origin: [31.115, 0, 13.716], normal: [0, 0, 1], note: "free block's top face around the 6-32 load point, inside the U-notch (the 0.080 in. plate plus the 0.010 in. gap below the top; was 13.97 mm, which left out the gap); a load nose must reach it"}
+  load_seat_bottom: {origin: [31.115, 0, 2.286], normal: [0, 0, -1]}
   cable_exit: {origin: [0, -4.064, 3.683], normal: [-1, 0, 0], note: "was (-25.0, -5.84, 5.08) in the earlier model"}
   lockup_pin_ym: {origin: [34.036, -6.35, 8.280], normal: [1, 0, 0]}
   lockup_pin_yp: {origin: [34.036, 6.35, 8.280], normal: [1, 0, 0]}
-  load_nose_limits: "build.py LOAD_NOSE_MAX_D_MM 5.24 (0.25 mm radial clearance in the notch, allowing for the 0.012 in. offset) and LOAD_NOSE_MIN_LEN_MM 2.03"
+  load_nose_limits: "build.py LOAD_NOSE_MAX_D_MM 5.24 (0.25 mm radial clearance in the notch, allowing for the 0.012 in. offset) and LOAD_NOSE_MIN_LEN_MM 2.29 (plate plus gap)"
 
 joints:
   - "bolt-down: one 6-32 UNC socket head cap screw through the counterbore and the whole body into a tapped mount, 7.5 to 9.5 in-lb (drawing); a 3/4 in. screw leaves about 6 mm of thread below the mount face"
@@ -292,7 +319,7 @@ fidelity:
   visible_features: "set screws, pin holes, window, notch offset, cable exit and labels within 2 % of L where fitted"
   mass: "29.0 g modeled (aluminum 2.70 g/cm3, steel set screws) vs 28.35 g (1 oz) specified: +2 %"
   stiffness_check: "the specs' 0.004 in. at R.O. and 610 Hz (GSO-100) or 2000 Hz (GSO-1K) imply about 0.6 g of moving mass, but the free block visible in the window and notch is at least 3 g; the 0.004 in. (the same for every capacity) is most likely an upper bound, so the cells are probably stiffer than 9.65 N/mm (GSO-100) and 96.5 N/mm (GSO-1K). Calibrate the stiffness in place"
-  not_faithful: "the flexure's cut-outs are inferred and carry no load path in the model; hole depths of the set screws, pins and counterbore are guessed"
+  not_faithful: "the flexure's cut-outs are inferred and carry no load path in the model; hole depths of the set screws and pins are guessed; the counterbore is known to pass the top plate (seam at 0.075 in.) but its floor depth (0.120 in.) is scaled from the drawing"
 
 render: render.png, made by design/mechanical/cad/render_library.py
 

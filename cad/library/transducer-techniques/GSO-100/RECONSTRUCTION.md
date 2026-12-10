@@ -38,7 +38,7 @@ bottom plate** (a joint line 0.08 in. above the bottom on both long faces). Insi
 a fixed block at the cable end, clamped by **four #4-40 set screws** (two in the top, two in the
 bottom, beside the bolt-down hole), a hidden flexure, and a **free block** at the load end that shows
 through a 0.080 in. frame in the load-end window with a thin gap all round. The 6-32 load point is
-tapped through the free block, so the **load seat is recessed 0.080 in.** below the top and bottom faces,
+tapped through the free block, so the **load seat is recessed 0.090 in.** (the plate and a 0.010 in. gap) below the top and bottom faces,
 reached through **1/4 in. U-notches** in the top and bottom plates. Two **lock-up pins** go into holes in
 the free block's end face for handling and setup. The cable leaves the fixed block's end panel low and
 toward -y with **no external strain relief**. The old model's through slot, step reliefs and molded
@@ -68,6 +68,12 @@ units) was calibrated on its own:
    against the projected model (IoU), and box corners measured by sub-pixel edge-line intersection
    against the projected corners (reprojection error). Side-by-side renders at each fitted camera were
    checked by eye and kept out of the repo (they contain the photos).
+5. Hidden depths, at the same cameras (`fit/depthscan.py`, `fit/da2_depth.py`): an edge at unknown depth
+   below the top face is projected (only the part seen through the opening above it) and its depth scanned
+   for the best fit to the photo's gradient; and Depth Anything V2's disparity is fitted on the top face
+   (a plane's inverse depth is affine in the image) and read on the recessed floors.
+6. Multi-view cross-check (`fit/vggt_check.py`): VGGT-1B on the photos of each unit with the background
+   masked by the SAM 2.1 silhouettes, compared with the per-view cameras.
 
 ## Results
 
@@ -88,6 +94,19 @@ units) was calibrated on its own:
 | Lock-up pin holes z | 0.326 | 0.326 +- 0.003 (0.011 above mid-height) | 3 | fit |
 | Lock-up pin hole diameter | 0.125 | 0.121 +- 0.003 | 2 | fit |
 | Cable exit y, z, diameter | -0.160, 0.145, 0.100 | -0.177 +- 0.007, 0.131 +- 0.007 (edge fit, biased by the cable's outline) | 1 | rectified face |
+
+| Hidden depth check (in.) | Expected | Result | Views |
+|---|---|---|---|
+| Notch plate's lower edge (control) | 0.080 (drawing) | 0.082 +- 0.010 (0.078 +- 0.004 without the low-contrast i16) | 5 |
+| Seam on the counterbore wall | (none modeled) | 0.075 +- 0.006: the counterbore passes the top plate into the fixed block | 5 |
+| Counterbore floor, edge scan | 0.120 (drawing, scaled) | 0.05 to 0.19 from view to view: not resolved | 7 |
+| Notch recess, Depth Anything V2 Large (control) | 0.090 (model) | 0.083 +- 0.014 | 5 |
+| Counterbore floor, Depth Anything V2 Large | 0.120 | 0.095 +- 0.019 (Small, and both at 1036 px, scatter by 30 to 80 %) | 5 |
+| Set screws below the face | 0.002 | about 0.06 on the GSO-30 (i02); not resolved on the others | 1 |
+
+VGGT's relative rotations between photos of one unit agree with the per-view cameras within 2.9 to 8.3
+deg in five of six pairs (18.8 deg for a near-180 deg pair of a nearly symmetric box); its focal lengths
+on these tight crops pull toward a typical field of view (0.2 to 1.1 times ours) and do not constrain f.
 
 The per-view height scatter is +-0.005 in. (two views of the same unit give 0.620 and 0.631), so the
 photos cannot tell the current drawing's 0.630 from the older drawing's 0.625; the model keeps 0.630.
@@ -124,6 +143,8 @@ from occluders (a load stem in i01, a load button in i45) and i01's shallow dept
   and that there is no external strain relief and no internal overload stop (the maker's FAQ asks for a
   hard stop on the fixture; safe overload is 150 % of R.O., about 0.006 in. of travel).
 - A 0.012 in. offset of the notch's round end beyond the load hole, from paired fits in four views.
+- The counterbore passes through the 0.080 in. top plate into the fixed block (a seam on its wall at
+  0.075 +- 0.006 in. in five views), so the head seat is deeper than 0.08 in.
 
 ## What is still guessed
 
@@ -132,17 +153,19 @@ from occluders (a load stem in i01, a load button in i45) and i01's shallow dept
   probably stiffer than its datasheet implies: 0.004 in. at R.O. with 610 Hz (GSO-100) or 2000 Hz
   (GSO-1K) ringing implies about 0.6 g of moving mass, but the free block seen in the window and notch is
   at least 3 g, so the 0.004 in. (quoted for every capacity) is most likely an upper bound.
-- Depths: the counterbore (0.120 in., scaled from the drawing's side view), the set screw holes (0.150
-  in.), the lock-up pin holes (0.40 in.), and the free block's gaps (0.010 in.).
+- Depths: the counterbore floor (0.120 in., scaled from the drawing's side view; Depth Anything V2 suggests
+  0.095 +- 0.019 in., a weak prior), the set screw holes (0.150 in.) and how far the screws sit below the
+  face (about 0.06 in. on one GSO-30, modeled flush), the lock-up pin holes (0.40 in.), and the free
+  block's gaps (0.010 in., which set the load seat at 0.090 in. below the top).
 - The cable's internal anchoring (any strain relief is inside the panel).
 
 ## Hand-offs for the integration pass (not changed here)
 
 - **Mechanical model (`design/mechanical/cad/model.py`):** the at-line punch holder is an 8 mm cylinder
   that sits on the cell's top face at `load_point` (z 16.00 mm). The real load seat is the free block's
-  top inside the U-notch, 2.03 mm lower (`load_seat_top`, z 13.97 mm), and the notch is only 6.35 mm wide
+  top inside the U-notch, 2.29 mm lower (`load_seat_top`, z 13.72 mm), and the notch is only 6.35 mm wide
   with its round end 0.30 mm beyond the load hole. A load nose must be at most 5.24 mm in diameter
-  (`LOAD_NOSE_MAX_D_MM`) and at least 2.03 mm long (`LOAD_NOSE_MIN_LEN_MM`), or it bears on the housing
+  (`LOAD_NOSE_MAX_D_MM`) and at least 2.29 mm long (`LOAD_NOSE_MIN_LEN_MM`), or it bears on the housing
   and bypasses the flexure. The same applies to the in-situ probe cell's overload cartridge face.
 - **Bolt-down:** `bolt_down_seat` moved from z 10.16 to 12.95 mm (counterbore floor). A 6-32 x 3/4 in.
   SHCS then leaves about 6.1 mm of thread below the mount face; check the tapped depth in the 8 mm plate.

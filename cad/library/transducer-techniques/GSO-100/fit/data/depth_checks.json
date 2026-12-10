@@ -1,0 +1,422 @@
+{
+ "depth_anything_v2_small_518": {
+  "notch_depth_from_face_gradient_in": {
+   "per_view": {
+    "i40": 0.01,
+    "i16": 0.014,
+    "i11": 0.1,
+    "i02": 0.062,
+    "i04": 0.045
+   },
+   "mean": 0.046,
+   "sd": 0.037
+  },
+  "cb_depth_from_face_gradient_in": {
+   "per_view": {
+    "i40": 0.026,
+    "i16": 0.125,
+    "i03": 0.113,
+    "i02": 0.112,
+    "i01": 0.105
+   },
+   "mean": 0.096,
+   "sd": 0.04
+  },
+  "cb_depth_in": {
+   "per_view": {
+    "i40": 0.237,
+    "i16": 0.774,
+    "i02": 0.163
+   },
+   "mean": 0.391,
+   "sd": 0.333
+  }
+ },
+ "depth_anything_v2_small_1036": {
+  "notch_depth_from_face_gradient_in": {
+   "per_view": {
+    "i40": 0.028,
+    "i16": 0.046,
+    "i11": 0.095,
+    "i02": 0.051,
+    "i04": 0.048
+   },
+   "mean": 0.054,
+   "sd": 0.025
+  },
+  "cb_depth_from_face_gradient_in": {
+   "per_view": {
+    "i40": 0.05,
+    "i16": 0.172,
+    "i03": 0.14,
+    "i02": 0.13,
+    "i01": 0.109
+   },
+   "mean": 0.12,
+   "sd": 0.045
+  },
+  "cb_depth_in": {
+   "per_view": {
+    "i40": 0.161,
+    "i16": 0.333,
+    "i02": 0.231
+   },
+   "mean": 0.242,
+   "sd": 0.086
+  }
+ },
+ "depth_anything_v2_large_518": {
+  "notch_depth_from_face_gradient_in": {
+   "per_view": {
+    "i16": 0.078,
+    "i11": 0.09,
+    "i02": 0.086,
+    "i04": 0.062,
+    "i40": 0.098
+   },
+   "mean": 0.083,
+   "sd": 0.014
+  },
+  "cb_depth_from_face_gradient_in": {
+   "per_view": {
+    "i16": 0.123,
+    "i03": 0.103,
+    "i02": 0.079,
+    "i01": 0.077,
+    "i40": 0.094
+   },
+   "mean": 0.095,
+   "sd": 0.019
+  },
+  "cb_depth_in": {
+   "per_view": {
+    "i16": 0.142,
+    "i02": 0.083,
+    "i40": 0.086
+   },
+   "mean": 0.104,
+   "sd": 0.033
+  }
+ },
+ "depth_anything_v2_large_1036": {
+  "notch_depth_from_face_gradient_in": {
+   "per_view": {
+    "i16": 0.105,
+    "i11": 0.132,
+    "i02": 0.089,
+    "i04": 0.069,
+    "i40": 0.154
+   },
+   "mean": 0.11,
+   "sd": 0.034
+  },
+  "cb_depth_from_face_gradient_in": {
+   "per_view": {
+    "i16": 0.218,
+    "i03": 0.146,
+    "i02": 0.11,
+    "i01": 0.082,
+    "i40": 0.156
+   },
+   "mean": 0.142,
+   "sd": 0.052
+  },
+  "cb_depth_in": {
+   "per_view": {
+    "i16": 0.187,
+    "i02": 0.111,
+    "i40": 0.091
+   },
+   "mean": 0.13,
+   "sd": 0.051
+  }
+ },
+ "edge_scan": {
+  "notch_plate_lower": {
+   "i02": {
+    "d": 0.0763,
+    "contrast": 6.469,
+    "second": 0.17,
+    "second_ratio": 0.349
+   },
+   "i04": {
+    "d": 0.0727,
+    "contrast": 15.428,
+    "second": 0.05,
+    "second_ratio": 0.045
+   },
+   "i03": {
+    "d": 0.2189,
+    "contrast": 7.81,
+    "second": 0.072,
+    "second_ratio": 0.383
+   },
+   "i01": {
+    "d": 0.2272,
+    "contrast": 1.781,
+    "second": 0.07,
+    "second_ratio": 0.756
+   },
+   "i16": {
+    "d": 0.0979,
+    "contrast": 3.41,
+    "second": 0.02,
+    "second_ratio": 0.677
+   },
+   "i11": {
+    "d": 0.0828,
+    "contrast": 12.813,
+    "second": 0.062,
+    "second_ratio": 0.391
+   },
+   "i33": {
+    "d": 0.0812,
+    "contrast": 20.048,
+    "second": 0.062,
+    "second_ratio": 0.198
+   }
+  },
+  "cb_floor_wall": {
+   "i02": {
+    "d": 0.0766,
+    "contrast": 4.022,
+    "second": 0.148,
+    "second_ratio": 0.974
+   },
+   "i04": {
+    "d": 0.066,
+    "contrast": 5.443,
+    "second": 0.046,
+    "second_ratio": 0.203
+   },
+   "i03": {
+    "d": 0.1911,
+    "contrast": 6.195,
+    "second": 0.172,
+    "second_ratio": 0.502
+   },
+   "i01": {
+    "d": 0.0506,
+    "contrast": 2.216,
+    "second": 0.112,
+    "second_ratio": 0.861
+   },
+   "i16": {
+    "d": 0.152,
+    "contrast": 7.136,
+    "second": 0.074,
+    "second_ratio": 0.259
+   },
+   "i11": {
+    "d": 0.0807,
+    "contrast": 8.425,
+    "second": 0.06,
+    "second_ratio": 0.161
+   },
+   "i33": {
+    "d": 0.0795,
+    "contrast": 16.056,
+    "second": 0.058,
+    "second_ratio": 0.075
+   }
+  },
+  "cb_floor_hole": {
+   "i02": {
+    "d": 0.118,
+    "contrast": 3.352,
+    "second": 0.048,
+    "second_ratio": 0.61
+   },
+   "i04": {
+    "d": 0.052,
+    "contrast": 3.877,
+    "second": 0.02,
+    "second_ratio": 0.154
+   },
+   "i03": {
+    "d": 0.1508,
+    "contrast": 5.112,
+    "second": 0.03,
+    "second_ratio": 0.312
+   },
+   "i01": {
+    "d": 0.0678,
+    "contrast": 1.75,
+    "second": 0.116,
+    "second_ratio": 0.743
+   },
+   "i16": {
+    "d": 0.12,
+    "contrast": 4.792,
+    "second": 0.04,
+    "second_ratio": 0.281
+   },
+   "i11": {
+    "d": 0.0616,
+    "contrast": 3.477,
+    "second": 0.04,
+    "second_ratio": 0.27
+   },
+   "i33": {
+    "d": 0.0622,
+    "contrast": 18.503,
+    "second": 0.036,
+    "second_ratio": 0.054
+   }
+  },
+  "load_hole_rim": {
+   "i02": {
+    "d": 0.1537,
+    "contrast": 1.507,
+    "second": 0.092,
+    "second_ratio": 0.935
+   },
+   "i04": {
+    "d": 0.0574,
+    "contrast": 3.849,
+    "second": 0.028,
+    "second_ratio": 0.23
+   },
+   "i16": {
+    "d": 0.0464,
+    "contrast": 2.672,
+    "second": 0.092,
+    "second_ratio": 0.622
+   },
+   "i11": {
+    "d": 0.062,
+    "contrast": 5.27,
+    "second": 0.09,
+    "second_ratio": 0.627
+   },
+   "i33": {
+    "d": 0.0621,
+    "contrast": 3.48,
+    "second": 0.04,
+    "second_ratio": 0.2
+   }
+  },
+  "set_top_ym": {
+   "i02": {
+    "d": 0.06,
+    "contrast": 8.063,
+    "second": 0.032,
+    "second_ratio": 0.168
+   },
+   "i04": {
+    "d": 0.0278,
+    "contrast": 1.75,
+    "second": 0.0,
+    "second_ratio": 0.202
+   },
+   "i03": {
+    "d": 0.0868,
+    "contrast": 2.209,
+    "second": 0.042,
+    "second_ratio": 0.932
+   },
+   "i01": {
+    "d": 0.038,
+    "contrast": 1.74,
+    "second": 0.064,
+    "second_ratio": 0.575
+   },
+   "i16": {
+    "d": 0.021,
+    "contrast": 2.32,
+    "second": 0.052,
+    "second_ratio": 0.471
+   },
+   "i11": {
+    "d": 0.019,
+    "contrast": 1.83,
+    "second": 0.0,
+    "second_ratio": 0.54
+   },
+   "i33": {
+    "d": 0.02,
+    "contrast": 1.552,
+    "second": 0.0,
+    "second_ratio": 0.861
+   }
+  },
+  "set_top_yp": {
+   "i02": {
+    "d": 0.066,
+    "contrast": 6.111,
+    "second": 0.042,
+    "second_ratio": 0.213
+   },
+   "i03": {
+    "d": 0.0519,
+    "contrast": 3.083,
+    "second": 0.074,
+    "second_ratio": 0.24
+   },
+   "i01": {
+    "d": 0.09,
+    "contrast": 4.014,
+    "second": 0.024,
+    "second_ratio": 0.534
+   },
+   "i16": {
+    "d": 0.0258,
+    "contrast": 1.866,
+    "second": 0.048,
+    "second_ratio": 0.388
+   },
+   "i11": {
+    "d": 0.02,
+    "contrast": 1.277,
+    "second": 0.0,
+    "second_ratio": 1.334
+   },
+   "i33": {
+    "d": 0.0227,
+    "contrast": 1.292,
+    "second": 0.0,
+    "second_ratio": 1.099
+   }
+  }
+ },
+ "edge_scan_summary": {
+  "notch_plate_lower_control": {
+   "views": [
+    "i02",
+    "i04",
+    "i16",
+    "i11",
+    "i33"
+   ],
+   "d": [
+    0.0763,
+    0.0727,
+    0.0979,
+    0.0828,
+    0.0812
+   ],
+   "mean": 0.082,
+   "sd": 0.01,
+   "expected": 0.08
+  },
+  "cb_wall_seam": {
+   "views": [
+    "i02",
+    "i04",
+    "i11",
+    "i33",
+    "i16 (second peak)"
+   ],
+   "d": [
+    0.0766,
+    0.066,
+    0.0807,
+    0.0795,
+    0.074
+   ],
+   "mean": 0.075,
+   "sd": 0.006
+  },
+  "note": "near-vertical views (i06, i40, i47, i45) have no depth sensitivity and are left out; i01 and i03 have a load stem in the notch"
+ }
+}

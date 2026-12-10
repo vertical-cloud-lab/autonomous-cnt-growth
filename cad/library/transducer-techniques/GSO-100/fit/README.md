@@ -20,6 +20,12 @@ SciPy (and PyTorch with SAM 2.1 for `iou.py`, LightGlue for `lgcheck.py`):
 | feature-match check of the cameras | `lgcheck.py` | `data/lightglue.json` |
 | side-by-side renders at each camera (kept in /tmp) | `export_tris_col.py`, `sidebyside.py` | not committed (they contain the photos) |
 | our renders and turntable | `render_sheet.py` | `../out/views.png`, `../out/turntable.gif` |
+| labeled mesh for the depth checks (top face, load seat, counterbore floor, set screws) | `export_tris_lab.py` | `/tmp/recon/da2/mesh_lab.npz` |
+| hidden depths by edge alignment at each camera | `depthscan.py` | `data/depthscan.json` |
+| hidden depths from Depth Anything V2 (Small, Large; 518 and 1036 px) | `da2_depth.py` | `data/da2_small.json`, `data/da2_large.json` |
+| summary of both depth checks | `depth_summary.py` | `data/depth_checks.json` |
+| SAM 2.1 masks for VGGT, then VGGT-1B per unit vs the fitted cameras | `sammask.py`, `vggt_check.py` | `data/vggt.json` |
+| zoom and intensity profiles through the counterbore with predicted edges (kept in /tmp) | `cbzoom.py`, `cbprofile.py` | not committed (they contain the photos) |
 
 Units: inches in the dimension files, millimeters and pixels in the camera files. The model frame is the
 one in `../part.yaml`. These are working scripts from one run, kept for provenance; paths point at
