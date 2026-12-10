@@ -23,6 +23,7 @@ renders.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import itertools
 import json
 import math
@@ -167,6 +168,18 @@ def load_pose(p: "Params", t: float) -> tuple[float, float, float]:
     return y_off, z_off, z_fork
 
 
+def load_group(name: str):
+    """groups/<name>.py, loaded by path so the model imports the same way from every caller."""
+    path = Path(__file__).resolve().parent / "groups" / f"{name}.py"
+    key = f"growth_cad_group_{name}"
+    if key not in sys.modules:
+        spec = importlib.util.spec_from_file_location(key, path)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[key] = mod
+        spec.loader.exec_module(mod)
+    return sys.modules[key]
+
+
 def build(p: Params = Params(), envelopes: bool = False, config: str = "run", load_t: float = 1.0) -> dict:
     """config: 'run' (gate shut, carrier on the stage), 'load' (gate open, fork carrying the carrier at
     fraction load_t of its path: 0 = outside, 1 = set down). Hardware only unless envelopes=True."""
@@ -189,14 +202,6 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
     for a in axes:
         body = body.cut(cyl(ri, tuple(-c * x for x in a), a, 2 * c))
     P["cell_cross"] = part(body.clean(), "stainless 304", "#b8c4ce", "G10", 3)
-
-    # stands under the +-X arm flanges
-    stands = None
-    for sg in (1, -1):
-        x0, x1 = sorted((sg * (R45 + 0.5), sg * c))   # outside the bottom flanges, under the +-X flanges
-        s = box(x0, x1, -45, 45, p.z_deck, -R45)
-        stands = s if stands is None else stands.fuse(s)
-    P["cell_stand"] = part(stands, "aluminum 6061", "#9aa6b2", "G60", 2)
 
     # ---------------------------------------------------------------- stage on the bottom flange
     zb = -c
@@ -246,8 +251,6 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
     fur = box(xf0, xf1, -p.furnace_d / 2, p.furnace_d / 2, fz0, fz0 + p.furnace_h).cut(
         cyl(p.furnace_bore_d / 2, (xf0 - 1, 0, 0), (1, 0, 0), p.furnace_len + 2))
     P["furnace"] = part(fur, None, "#e0e3e6", "G1", 7, explode=(0, 0, 420), opacity=0.8)
-    P["furnace_riser"] = part(box(xf0 + 20, xf1 - 20, -100, 100, p.z_deck, fz0), "aluminum 6061", "#9aa6b2",
-                              "G61", 2)
 
     # upstream inlet cap (KF-25 compression adapter and tee): the tube end seats 15 mm deep
     cap = cyl(22.0, (x_tube_start - 60, 0, 0), (1, 0, 0), 75).cut(
@@ -323,35 +326,13 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
             coil = tor if coil is None else coil.fuse(tor)
     P["cooling_coil"] = part(coil.clean(), "copper", "#c8794a", "G50", 5, explode=(0, 0, 0))
 
-    # ---------------------------------------------------------------- bench: deck, frame, shelf
-    zd0 = p.z_deck - p.deck_t
-    deck = box(p.deck_x0, p.deck_x1, -p.deck_y, p.deck_y, zd0, p.z_deck)
-    deck = deck.cut(cyl(75, (0, 0, zd0 - 1), (0, 0, 1), p.deck_t + 2))       # stage feedthroughs and heater
-    deck = deck.cut(cyl(30, (xv, 0, zd0 - 1), (0, 0, 1), p.deck_t + 2))      # exhaust line
-    P["deck"] = part(deck, "aluminum 6061", "#c9ced3", "G71", 1)
-    s30 = 30.0
-    legs = []
-    zf = zd0 - p.leg_h
-    for x in (p.deck_x0, p.deck_x1 - s30):
-        for y in (-p.deck_y, p.deck_y - s30):
-            legs.append(box(x, x + s30, y, y + s30, zf, zd0))
-    for z0 in (zd0 - s30, p.shelf_z - s30):
-        for y in (-p.deck_y, p.deck_y - s30):
-            legs.append(box(p.deck_x0 + s30, p.deck_x1 - s30, y, y + s30, z0, z0 + s30))
-        for x in (p.deck_x0, p.deck_x1 - s30):
-            legs.append(box(x, x + s30, -p.deck_y + s30, p.deck_y - s30, z0, z0 + s30))
-    P["frame"] = part(fuse(*legs), "aluminum 6061", "#d9dde1", "G70", 0)
-    P["shelf"] = part(box(p.deck_x0 + s30, p.deck_x1 - s30, -p.deck_y + s30, p.deck_y - s30, p.shelf_z, p.shelf_z + 6.35),
-                      "aluminum 6061", "#c9ced3", "G72", 1)
+    # ---------------------------------------------------------------- pump on the shelf
     zs = p.shelf_z + 6.35
     P["pump"] = part(box(xv - p.pump_w / 2, xv + p.pump_w / 2, -p.pump_l / 2, p.pump_l / 2, zs, zs + p.pump_h),
                      None, "#3d5a80", "G40", 11,
                      explode=(0, 0, -200))
-    P["controls_box"] = part(box(-760, -360, -160, 160, zs, zs + 300), None, "#4a4a4a", "G80", 1)
 
-    # ---------------------------------------------------------------- gas panel (back of the bench)
-    P["gas_panel"] = part(box(-1010, -300, p.deck_y, p.deck_y + 6, p.z_deck, 220), "aluminum 6061", "#c9ced3",
-                          "G73", 1)
+    # ---------------------------------------------------------------- gas panel components (back of the bench)
     mfc_names = ["mfc_c2h4", "mfc_h2", "mfc_ar", "mfc_he", "mfc_o2mix"]
     mfc_bom = ["G24", "G25", "G26", "G27", "G28"]
     xs = [-950 + 70 * i for i in range(5)]
@@ -371,6 +352,10 @@ def build(p: Params = Params(), envelopes: bool = False, config: str = "run", lo
     P["gas_lines"] = part(fuse(*segs), "stainless 304", "#9da4aa", "G33", 14, explode=(0, 0, -120))
     P["run_vent_valve"] = part(box(xm - 20, xm + 20, 120, 160, zm - 20, zm + 20), "stainless 304", "#6c757d",
                                "G34", 14, explode=(0, 0, -120))
+
+    # ---------------------------------------------------------------- bench and controls (fidelity task 3)
+    P.update(load_group("frame").build(p, P, part))       # groups/frame.py: frame, plates, stands, riser
+    P.update(load_group("controls").build(p, P, part))    # groups/controls.py: enclosure, DIN rail, supplies
 
     if envelopes:
         zf0 = zs0 + p.sub_t
