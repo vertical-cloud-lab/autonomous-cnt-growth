@@ -15,7 +15,7 @@ Sources (read 2026-12-10):
   tier at 17.55 to 17.58 mm, not the drawn 14.69, with the port at its mid-height. So the lower tier is
   2.913 mm taller than drawn and every feature above it is raised by DZ = 2.913, which gives H = 103.3
   exactly. The port height A = 8.9 is drawn correctly.
-- The drawing shows the mini-DIN option. Five DB-9 units in Alicat's photos (S6, S8) put the DB-9's center at
+- The drawing shows the mini-DIN option. Four DB-9 units in Alicat's photos (S6, S8) put the DB-9's center at
   x = 70.6 to 72.2 mm, 71.8 on the three best-posed (validation/db9_check.py); S5's 66.4 is a pasted-in
   connector (its alpha channel has a separate block there).
 - Standards: ASME B1.20.1 (1/8-27 NPT taper), ASME B1.1 (8-32 UNC), D-subminiature shell size E (DB-9).
@@ -118,7 +118,7 @@ DOME = {"R": 4.085, "inset": 2.483, "y": 13.33 * SY, "z": zf(47.787)}    # outle
 
 # ------------------------------------------------------------------ DB-9 male (D-sub shell size E)
 DB9_X = 71.8                # mean of the three units whose DC jack back-projects onto its drawn x (S8 top-center
-                            # 72.15, S8 lower-left 71.13, S6 right 72.21); all five real units 70.6 to 72.2. +-0.7
+                            # 72.15, S8 lower-left 71.13, S6 right 72.21); all five estimates (four units) 70.6 to 72.2. +-0.7
                             # S5's pasted-in connector: 66.4 (validation/db9_check.json)
 DB9_Y = D / 2
 DB9_FLANGE = (30.81, 12.55, 0.80)               # standard flange; thickness assumed

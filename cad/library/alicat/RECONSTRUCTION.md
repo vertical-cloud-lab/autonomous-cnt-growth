@@ -5,7 +5,7 @@ the same mid-range body (100 SCCM to 20 SLPM full scale, 1/8 in. NPT female port
 model, [`_mc.py`](_mc.py), draws all three; each part's `build.py` and `part.yaml` point to it. Method:
 [`../RECONSTRUCTION.md`](../RECONSTRUCTION.md) (Sterling's brief of 2026-12-10). Run 18 of 18 on PR 40.
 
-**Result.** One parametric model with every feature in Alicat's drawing. Its height is corrected by camera fits to three product photos, the housing's drawn height is confirmed by structure from motion on a video (76.6 ± 0.5 mm against 76.14), and the DB-9's position is measured on five units in two more Alicat photos (x = 71.8 ± 0.7). Features the drawing does not settle (FLOW label, end-face screws, housing bottom, the outlet end's stretched side view) are back-projected from the photos and corrected for each photo's own bias, measured on edges of known position. Validated against three reference photos with the final mesh, shape fixed: IoU 0.994 to 0.996, keypoint reprojection error 1.7 to 3.3 px rms (0.3 to 0.6 mm at the part), silhouette error 0.9 to 1.9 px rms. The previous model scored IoU 0.893 and 4.9 px on S5. All published dimensions are matched exactly, and so are the datums `design/growth/cad/groups/gas.py` uses.
+**Result.** One parametric model with every feature in Alicat's drawing. Its height is corrected by camera fits to three product photos, the housing's drawn height is confirmed by structure from motion on a video (76.6 ± 0.5 mm against 76.14), and the DB-9's position is measured on four units in two more Alicat photos (x = 71.8 ± 0.7). Features the drawing does not settle (FLOW label, end-face screws, housing bottom, the outlet end's stretched side view) are back-projected from the photos and corrected for each photo's own bias, measured on edges of known position. Validated against three reference photos with the final mesh, shape fixed: IoU 0.994 to 0.996, keypoint reprojection error 1.7 to 3.3 px rms (0.3 to 0.6 mm at the part), silhouette error 0.9 to 1.9 px rms. The previous model scored IoU 0.893 and 4.9 px on S5. All published dimensions are matched exactly, and so are the datums `design/growth/cad/groups/gas.py` uses.
 
 ![render](MC-1SLPM-D-DB9M/render.png)
 
@@ -29,7 +29,7 @@ asks for one. Nothing below was downloaded behind a sign-in. Third-party photos,
 | S2 | Alicat DOC-SPECS-MC-LOW rev 5, DOC-SPECS-M-MID rev 6, DOC-SPECS-MW-MID, DOC-SPECS-MC-HIGH (same URL pattern) | The meter (no valve) has the same 60.3 mm wide body: so the valve block adds 30.8 mm. LOW reuses the MID artwork at another scale, so the artwork is generic for the family. | high |
 | S3 | Alicat operating manual DOC-MANUAL-MPL rev 2 (July 2026), https://documents.alicat.com/manuals/DOC-MANUAL-MPL.pdf, pp. 9, 10, 60 | Power through the power jack *or* the multi-pin connector on top; DB9M (male) pinout: 1 analog current, 2 analog out 2, 3 RX or B, 4 analog in, 5 TX or A, 6 analog out, 7 power in, 8 and 9 ground | high |
 | S4 | Alicat store product image MC-1SLPM-D, https://cdn.shopify.com/s/files/1/0353/2573/9139/products/MC-1SLPM-D_7b05c109-a0cd-4b98-968c-f429457100c1.png (552 x 665 px), from store.alicat.com/products/flow-controller.json, the one image for all 10 variants of the store's standard configuration (our three DB9M part numbers among them, each with a USB232-6-DB9M cable and PVPS24U supply). It shows a mini-DIN, so it is generic | Current housing seen from the front, right and above: inset face plate, buttons, logo, valve can and cap, FLOW label recess, outlet port and its two small holes, DC jack; a taller valve can | reference view (connector excluded) |
-| S5 | Alicat product image MC-prod-600px, https://www.alicat.com/wp-content/uploads/2024/10/MC-prod-600px.webp (600 x 600 px) | Current MC with a DB-9 male on top (and the DC jack), seen from the front, left and above. The DB-9 is pasted in: the alpha channel has a separate block there, 5.4 mm left of where five real units have it | reference view (connector excluded) |
+| S5 | Alicat product image MC-prod-600px, https://www.alicat.com/wp-content/uploads/2024/10/MC-prod-600px.webp (600 x 600 px) | Current MC with a DB-9 male on top (and the DC jack), seen from the front, left and above. The DB-9 is pasted in: the alpha channel has a separate block there, 5.4 mm left of where four real units have it | reference view (connector excluded) |
 | S6 | Alicat product family image, https://www.alicat.com/wp-content/uploads/2024/11/mc-model-prod-1200px.webp (1200 x 653 px) | Several MCs with DB-9s at other angles; the right and middle units give the DB-9's position | DB-9 position |
 | S7 | Instrumart MC product image, https://www.instrumart.com/assets/mc-series-2020.jpg (928 x 990 px) | Nearly frontal view (locking connector variant): face, valve, flow body proportions | reference view |
 | S8 | Alicat gas controller group image, https://www.alicat.com/wp-content/uploads/2025/06/gas-controller-group-prod-1200px.webp (1200 x 602 px) | Three MCs seen nearly from the front: the top-center and lower-left units give the DB-9's position; the lower-right one has a 15-pin connector (posts 35 mm apart) | DB-9 position |
@@ -59,7 +59,7 @@ University's network), one at a time at 3 MB/s, into `/tmp`.
    DB-9's position and heights, the flow-body screws' heights, the FLOW recess) were back-projected from
    the fitted photos onto their model planes, less each photo's bias on that face, fitted to edges of known
    position ([`validation/label_check.py`](validation/label_check.py),
-   [`validation/label_bias.py`](validation/label_bias.py)); the DB-9's position from five units in S6 and S8
+   [`validation/label_bias.py`](validation/label_bias.py)); the DB-9's position from four units in S6 and S8
    ([`validation/db9_check.py`](validation/db9_check.py)).
 5. **Validation** (stage 5): [`_validate.py`](_validate.py) refits each reference photo's camera with the
    final mesh, shape fixed, and reports the IoU of the full mesh silhouette, the reprojection error of each
@@ -110,8 +110,8 @@ unit show).
 | S5 (pasted-in connector) | 1.08 px | 25.13 | 41.30 | 66.38 | 68.71 |
 | S8 lower-right (15-pin connector) | 0.70 px | 35.12 | hidden | not used | |
 
-The model takes the mean of the three units whose jack lands on its drawn x: **x = 71.8 ± 0.7** (the five
-real units span 70.6 to 72.2). None of the five is exactly this configuration (S6 and the S8 top-center unit
+The model takes the mean of the three units whose jack lands on its drawn x: **x = 71.8 ± 0.7** (the four
+real units' five estimates span 70.6 to 72.2). None of the four is exactly this configuration (S6 and the S8 top-center unit
 sit on larger bodies, the S8 lower-left one is a dual-valve controller), but all share this housing, and the
 connector belongs to the housing: its x, measured from the inlet end, assumes the housing sits where the
 drawing puts it (x 30.84 to 91.1).
@@ -121,7 +121,7 @@ Why the drawing does not settle it: its top view marks the connector with a red 
 option's top face square-on at 2:40 and 2:41; mapping the top face's midline from the outlet end (91.1), the
 jack (41.1) and the valve-side end (30.84; blurred, ± 15 px) puts the mini-DIN's center at x ≈ 57 ± 2.5
 (55.5 to 55.8 from the outlet end and jack alone). So the mini-DIN and the DB-9 sit at different places
-inside the callout, 15 mm apart, and neither the drawing nor S4 (mini-DIN) constrains the DB-9. The flange (56.7 to 87.5) stays inside the top panel (32.5 to 89.6). The
+inside the callout, 15 mm apart, and neither the drawing nor S4 (mini-DIN) constrains the DB-9. The flange (56.4 to 87.2) stays inside the top panel (32.5 to 89.6). The
 D shell (4.6 mm) and the post tops (5.1 mm above the top) are from S5's fit; the other units' post tops
 come out 4.53 to 5.37 mm (mean 4.88 ± 0.10 over 8 posts), inside the ± 0.3. The old model had the DB-9 at 52.6.
 
@@ -185,7 +185,7 @@ one shared camera. Full record: [`validation/sfm/README.md`](validation/sfm/READ
   the lower inlet pair sits behind the valve) and the outlet-end plug (spherical cap, 1.6 proud; until the
   orthographic sheet showed it, only its upper half was modeled, because CadQuery's `makeSphere` defaults to a
   hemisphere; the full cap adds 14 mm³ and changes no validation number).
-- **DB-9 male** at x = 71.8 (five units in S6 and S8): flange 30.81 x 12.55, D shell 16.92 x 8.36 with 9
+- **DB-9 male** at x = 71.8 (four units in S6 and S8): flange 30.81 x 12.55, D shell 16.92 x 8.36 with 9
   pins, 4-40 jack posts 24.99 apart; shell top 4.6 and posts 5.1 above the top face (photo S5).
 
 `HOLES`, the port datums (inlet (0, 13.35, 8.9), outlet (91.1, 13.35, 8.9)), the frame and W = 91.1 are
@@ -269,10 +269,10 @@ most: its inlet end tilts, reading 0.47 low at the front and 0.46 high at the ba
   and with it H; the housing's height (drawn 76.14; structure from motion 76.6 ± 0.5); the display and key
   layout (keypoint errors 0.3 to 0.6 mm); the heights of the outlet end's Torx screws and plug (S4, ± 0.2);
   the housing's bottom edge (27.16; its edge in three photos, bias-corrected, 27.09 to 27.15).
-- **Measured, medium confidence**: the DB-9's position (± 0.7, five units) and heights (± 0.3), the
+- **Measured, medium confidence**: the DB-9's position (± 0.7, four units) and heights (± 0.3), the
   flow-body end screws' heights (± 0.25, three photos, centered on the port axis), the FLOW label (± 0.5, three photos); the end seams' y (± 0.5: drawn, and S4 reads the outlet one 0.46 nearer mid-depth).
-- **Guessed**: which side of the DB-9 the D's wide face is on (no source settles it: the five real units in S6
-  and S8 are seen from only 3 to 5° above the top, at 1.7 to 2.2 px per mm, so the two pin rows project within
+- **Guessed**: which side of the DB-9 the D's wide face is on (no source settles it: the four real units in S6
+  and S8 are seen from only 3 to 5° above the top, at 1.8 to 2.2 px per mm, so the two pin rows project within
   half a pixel of each other; S5's connector is pasted in; none of the three videos shows a DB-9 from above;
   and the manual's pinout figure is a bare connector face), its flange thickness (0.8), the display
   recess (0.4), the logo key's height (0.1), the keys' 0.25 (drawn 0.22 to 0.29), the 0.25 edge breaks, seam

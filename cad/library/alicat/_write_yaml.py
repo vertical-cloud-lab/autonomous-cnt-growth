@@ -113,7 +113,7 @@ def recon_features() -> list[dict]:
     add("outlet-end plug: spherical cap R 4.085, 1.6 proud, at (y, z)", [r3(M.DOME['y']), r3(M.DOME['z'])], "S1 front, top and side views; S4", "high")
     add("DB-9 male: center x, flange 30.81 x 12.55, D shell 16.92 x 8.36 (wide side toward the back), 9 pins, 4-40 jack posts 24.99 apart",
         {"x": M.DB9_X, "shell_top_above_H": M.DB9_SHELL_TOP, "posts_top_above_H": M.DB9_POST_TOP},
-        "x: five DB-9 units in S6 and S8 (validation/db9_check.py: keypoint camera fits, post tops back-projected onto the "
+        "x: four DB-9 units in S6 and S8 (validation/db9_check.py: keypoint camera fits, post tops back-projected onto the "
         "connector's mid-plane, DC jack as a check), mean of the three whose jack lands on its drawn x (72.15, 71.13, 72.21); "
         "S5's connector is pasted in (66.4). Heights: S5 camera fit (4.58 and 5.10), post tops on the other units 4.5 to 5.2. "
         "D-sub standard sizes. The drawing shows the mini-DIN option with a connector window centered at 62.7",
@@ -245,7 +245,7 @@ def main() -> int:
                        "by DZ = 2.913; structure from motion on video V2 confirms the housing's drawn height (76.6 +- 0.5 against "
                        "76.14); VGGT on CPU agrees at the 5 to 10 % level. Features the drawing does not settle (end-screw heights, "
                        "FLOW label, housing bottom) are back-projected from the fitted photos and corrected for each photo's bias, "
-                       "measured on edges of known position; the DB-9's position comes from five units in S6 and S8 (S5's "
+                       "measured on edges of known position; the DB-9's position comes from four units in S6 and S8 (S5's "
                        "connector is pasted in). Validation: "
                        "each reference photo refitted with the final mesh (shape fixed). "
                        "See ../RECONSTRUCTION.md."),

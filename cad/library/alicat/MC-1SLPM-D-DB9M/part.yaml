@@ -74,7 +74,7 @@ method: 'Every feature read from the drawing''s vector paths (1 pt = 1 mm; horiz
   by DZ = 2.913; structure from motion on video V2 confirms the housing''s drawn height (76.6 +- 0.5 against 76.14);
   VGGT on CPU agrees at the 5 to 10 % level. Features the drawing does not settle (end-screw heights, FLOW label,
   housing bottom) are back-projected from the fitted photos and corrected for each photo''s bias, measured on edges
-  of known position; the DB-9''s position comes from five units in S6 and S8 (S5''s connector is pasted in). Validation:
+  of known position; the DB-9''s position comes from four units in S6 and S8 (S5''s connector is pasted in). Validation:
   each reference photo refitted with the final mesh (shape fixed). See ../RECONSTRUCTION.md.'
 reconstruction:
 - feature: overall W x D x H
@@ -283,7 +283,7 @@ reconstruction:
     x: 71.8
     shell_top_above_H: 4.6
     posts_top_above_H: 5.1
-  source: 'x: five DB-9 units in S6 and S8 (validation/db9_check.py: keypoint camera fits, post tops back-projected
+  source: 'x: four DB-9 units in S6 and S8 (validation/db9_check.py: keypoint camera fits, post tops back-projected
     onto the connector''s mid-plane, DC jack as a check), mean of the three whose jack lands on its drawn x (72.15,
     71.13, 72.21); S5''s connector is pasted in (66.4). Heights: S5 camera fit (4.58 and 5.10), post tops on the
     other units 4.5 to 5.2. D-sub standard sizes. The drawing shows the mini-DIN option with a connector window
