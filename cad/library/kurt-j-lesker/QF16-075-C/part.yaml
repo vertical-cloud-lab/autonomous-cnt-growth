@@ -219,8 +219,8 @@ fidelity:
       iou_lesker_cad: 0.8371
     files: kf_recon/video/QF16-075-C/ (cameras.json, score_ours.json, score_lesker.json); frames and masks in /tmp only
   result: mean IoU 0.9890 against Lesker's CAD over 14 views
-  not_faithful: Lesker draws the clamp 0.10 to 0.17 mm deeper (fully closed); ours bears on both tapers at the 4.0 mm face
-    gap
+  not_faithful: 'corner views 0.984: a uniform band of about 0.15 mm along one side of the outline (cause not isolated;
+    side and end views agree to 0.05 mm); Lesker draws the clamp 0.10 to 0.17 mm deeper (fully closed)'
   scores_file: kf_recon/scores_vs_cad.json (score_vs_cad.py)
 sources:
 - url: https://www.lesker.com/part/api/QF16-075-C.svg

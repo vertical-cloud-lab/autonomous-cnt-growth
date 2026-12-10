@@ -141,7 +141,8 @@ fidelity:
     per_view_iou: +x 0.9634, -x 0.9634, +y 0.9976, -y 0.9971, +z 0.9923, -z 0.9929, (+,+,+) 0.9978, (+,+,-) 0.9978, (+,-,+)
       0.9975, (+,-,-) 0.9977, (-,+,+) 0.9976, (-,+,-) 0.9976, (-,-,+) 0.9978, (-,-,-) 0.9979
   result: mean IoU 0.9920 (min 0.9634) against Lesker's CAD over 14 views
-  not_faithful: none found outside the O-ring gland
+  not_faithful: 'end-on IoU 0.963: the free O-ring leaves two 0.28 mm see-through rings, to the inner web and to the outer
+    ring''s ID, that Lesker''s model hides in one merged shell; elsewhere none found'
   scores_file: kf_recon/scores_vs_cad.json (score_vs_cad.py)
 sources:
 - url: https://www.lesker.com/part/api/QF63-SAVR.svg

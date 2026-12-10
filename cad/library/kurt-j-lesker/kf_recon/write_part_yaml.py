@@ -208,6 +208,9 @@ def clamp(pn, m):
                        + (f" ({S['QF25-100-C:nut90']['iou_mean']:.4f} with the nut in Lesker's pose)" if size == "KF25" else ""),
                 not_faithful=("the hinge link reaches about 1.5 mm further than Lesker's envelope; Lesker's nut is a "
                               "single wing" if size == "KF25" else
+                              "corner views 0.984: a uniform band of about 0.15 mm along one side of the outline (cause not "
+                              "isolated; side and end views agree to 0.05 mm); Lesker draws the clamp 0.10 to 0.17 mm deeper "
+                              "(fully closed)" if size == "KF16" else
                               "Lesker draws the clamp 0.10 to 0.17 mm deeper (fully closed); ours bears on both tapers "
                               "at the 4.0 mm face gap"),
                 joints=[f"closes over two {size} flange tapers and a {pn.replace('-C', '-SRV')} centering ring at the "
@@ -379,7 +382,8 @@ def generic(pn, m):
                          check("lip OD vs F0450XQF63 counterbore 70.004 (fits)", 70.004, i["lip_od"]["value"], True,
                                "reconstruction 11")],
                  still=["the inner web OD and the outer ring ID (inside the merged O-ring shell of Lesker's model)"],
-                 not_faithful="none found outside the O-ring gland")
+                 not_faithful="end-on IoU 0.963: the free O-ring leaves two 0.28 mm see-through rings, to the inner web "
+                              "and to the outer ring's ID, that Lesker's model hides in one merged shell; elsewhere none found")
     views = [views_entry(pn, "free O-ring" if pn in ("QF63-SAVR", "QF40XVC100") else
                          "Lesker's three pieces (claw, washer, screw)" if pn == "QF-SSC-ALM" else "as built")]
     return dict(material=T["material"], frame=T["frame"], dims=T["dims"],
