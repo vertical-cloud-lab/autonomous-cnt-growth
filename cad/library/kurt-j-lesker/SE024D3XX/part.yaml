@@ -17,7 +17,12 @@ cad_source:
   catalog: https://www.lesker.com/NewWeb/Valves/pdf/manuals/Manual-310-410-Series-Inline-Solenoid-Valves.pdf
   own_model: 'build.py reconstruction(part=''valve''|''body''|''coil''|''override''|''leads''), every outline read from the drawing''s own
     coordinates at 0.32070 mm per drawing unit (all 18 stated dimensions agree within 0.01 mm at that scale, spread 0.05 %)'
+  check_mesh: 'https://www.lesker.com/inline3d/se024d3xx.iv3d, the product page''s 3D viewer mesh of the maker''s CAD; decoded in /tmp, used
+    to measure and check only, never committed, rendered or published (second pass: the port depths were read from it)'
 dimensions:
+- {name: 'ports 1, 2, 3 (1/8-27 NPSF), depth profile', value_mm: '10.29 countersink rim, thread zone 5.1 deep, 8.71 tap drill to a flat
+    shoulder at 9.12, 3.58 orifice ending at 16.3 (port 1), 11.85 (port 2) and 21.5 (port 3) from the face', uncertainty_mm: 0.1, source: 'check
+    mesh sections every 0.05 to 1 mm (rim and drill from the drawing)', confidence: high}
 - {name: body (anodized aluminum), value_mm: 19.05 x 31.75 x 30.86 tall, uncertainty_mm: 0.03, source: 'drawing: 0.75 [19.05] (bottom view)
     and 1.25 [31.75] stated; height read to scale', confidence: high}
 - {name: coil (black molded), value_mm: 18.92 wide x 33.60 deep with the lead lip; top 61.58 above the body bottom, uncertainty_mm: 0.05,
@@ -106,12 +111,19 @@ fidelity:
   - {name: bottom (lead stubs and coil lip beyond the body), source: 'https://www.lesker.com/newweb/images/product_drawings/Dwg-VA-31024VDC.svg',
     iou: 0.9976, outline_mean_mm: 0.012, outline_p95_mm: 0.1, notes: 'old model: IoU 0.541, mean 4.42, p95 10.5. Residual: the lead-wire
       conductor ends, drawn as stripes 1.04 to 1.17 wide, modeled as 1.10 rods'}
+  - {name: 'CAD mesh, 14 views (six axis, eight corner), default build()', source: check mesh, iou_mean: 0.9995, iou_min: 0.9988,
+    surface_p95_mm: 0.022, surface_p95_model_to_cad_mm: 0.021, surface_within_0p5: 0.9961, notes: 'axis views +x 0.9988, -x 0.9988, +y
+      0.9997, -y 0.9998, +z 0.9998, -z 0.9999; corner views 0.9992 to 0.9997. Distances are from every externally visible point of each
+      surface to the other. What is left: the override button''s dome (p95 1.05 on that part) and the coil''s inner parts seen through the
+      notches. The coil shell matches to p95 0.003 mm, which settles two first-pass guesses: the back notch is the front one turned 180
+      degrees, and the coil top edges are sharp. Before the port fix: p95 0.027 and 0.025, within 0.5 mm 0.986'}
   result: '20 stated dimensions: the 18 on Lesker''s drawing within 0.22 % (largest: the override dome, +0.14 mm), the two catalog numbers
-    within 2.7 % (the drawing is followed where they differ); four views IoU 0.998 to 0.9995, mean outline distance 0.005 to 0.012 mm'
+    within 2.7 % (the drawing is followed where they differ); four drawing views IoU 0.998 to 0.9995, mean outline distance 0.005 to 0.012
+    mm; against the maker''s CAD mean IoU 0.9995 over 14 views, surface p95 0.022 mm'
   visual_check: render compared by eye with Humphrey's catalog photos (p8, p11) and video frames (black coil, red override on top, lead
     stub on the port 2 side, aluminum body); the drawing overlays in /tmp, not committed
-  not_faithful: 'internal poppet, armature and cavities are not drawn (only the ports'' bores and orifices); NPSF threads drawn as plain
-    bores; molded port numbers 1, 2, 3 and the coil label are not modeled; leads are drawn as the drawing''s short stubs, not 24 in.'
+  not_faithful: 'internal poppet, armature and cavities are not drawn (only the ports'' bores and orifices, which now end where the CAD''s
+    do); NPSF threads drawn as a plain 9.49 bore (the pitch diameter) over the CAD''s 5.1 mm thread length; molded port numbers 1, 2, 3 and the coil label are not modeled; leads are drawn as the drawing''s short stubs, not 24 in.'
 sources:
 - {url: 'https://www.lesker.com/newweb/images/product_drawings/Dwg-VA-31024VDC.svg', gives: 'four to-scale views, 18 dimensions in in. [mm],
     lead-wire note; every outline', confidence: high}
@@ -124,10 +136,9 @@ sources:
     on the coil face above port 2', confidence: medium}
 - {url: 'https://www.youtube.com/watch?v=RFrIQp6e3Ws', gives: 'Humphrey 310/410 stackable valve renders (look only)', confidence: low}
 still_guessed:
-- port thread depth (9.5 mm to the drill shoulder) and the orifice depth (4 mm); the valve's internal cavity is not modeled
-- the back-left coil notch's depth into the coil (the rear view shows its outline only; taken as the front notch turned 180 degrees)
-- what the molded post in each notch is (drawn as a chamfered square post) and a short vertical line on its center (not modeled)
-- coil top edges sharp (the drawing shows no rounds there)
+- the valve's internal cavity and the passages the orifices lead to (not modeled; the orifices end blind where the CAD's do)
+- what the molded post in each notch is (drawn as a chamfered square post; the CAD's inner molding seen through the notches differs by up
+  to 1.25 mm, p95 on that part) and a short vertical line on its center (not modeled)
 - 'colors: black coil, red override, clear-anodized body (photos), not in the CAD'
 render: render.png, made by cad/library/render_library.py (run 13)
 vendor_cad:

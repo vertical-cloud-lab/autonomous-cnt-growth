@@ -61,9 +61,9 @@ CB_D_DRAWN = 2 * 33.5 * S  # 70.04: centering-ring counterbore, front-view circl
 # counterbore. The default opens it to clear that lip by 0.2 mm (70.7) so the growth cell stays free of
 # interference; it returns to the drawn 70.04 once ring_lip is 69.84 or less. build(cb_d=CB_D_DRAWN) is drawing-true.
 CB_D = max(CB_D_DRAWN, V.ISO["ISO63"]["ring_lip"] + 0.2)
-CB_DEPTH = (282.0 - 277.3) * S  # 4.9: counterbore depth, side-view break-out step                         medium
+CB_DEPTH = 5.0  # counterbore depth, both faces: the CAD mesh floors at z +-25.0 (drawing break-out 4.91)  high
 BC, TAP_D = 110.0, 6.8     # ISO 1609 bolt circle (the red circle r 52.6 units reads 109.98); M8 tap drill high
-TAP_DEPTH = 12.0           # M8 thread depth, 1.5 d: not on the drawing                                    low
+TAP_DEPTH = 12.0           # M8 hole depth: not on the drawing; the CAD mesh floors all eight at z +-18.0  high
 SEAT_Z = SZ(294.5)         # +12.0: seat face (gate sealing plane), side-view break-out line at u 294.5    medium
 # gate (blade) and its L-motion: internals are not drawn; sized to cover the bore with an O-ring seal,
 # to fit the 38 mm bonnet and to clear the bore when open                                               low
@@ -93,10 +93,17 @@ CAP_PORTS = dict(x=10.0, z=14.5, d=11.0)   # two plugged ports on the end face (
 TOP_PLUG = dict(x=FX(161.65), z=14.0, d=(166.4 - 156.9) * S, base_d=(167.5 - 155.8) * S,
                 y0=FY(151.7), y1=FY(150.3), y2=FY(145.1), y3=FY(144.6))   # small port on the housing top; z guessed
 # switches: SAIA XCG3-J1Z1 microswitches in black holders, 3M 37103-3122-000FL 3-pin plugs on flying cables
-SW_OPEN = dict(x0=FX(82.6), x1=FX(107.9), y0=FY(12.5), y1=FY(1.0), z=12.0)   # holder in the cap step; z guessed
-SW_STUB = dict(x0=FX(65.7), ch=FX(66.2), g0=FX(68.6), g1=FX(69.1), z=6.0)    # holder end, 12 x 12; z guessed
+SW_OPEN = dict(y0=FY(12.5), y1=FY(1.0))          # open-switch holder in the cap step (drawing, front v 1.0..12.5)
 SW_CLOSE = dict(y0=FY(171.4), y1=FY(159.9))      # holder end on the housing's -x face (drawing)
-POCKET_SW = dict(y0=176.0, y1=198.0, z=14.0, depth=12.0)  # closed-switch pocket, -x face (manual p. 7); size guessed
+POCKET_SW = dict(y0=171.5, y1=193.25, z=25.0, depth=47.04 - 15.7)  # closed-switch pocket, -x face, floor x -15.7 (CAD mesh)
+# switch holders (both the same; CAD mesh, run 13 second pass): block from the pocket floor / cap step out to x -57.2,
+# z +-17.5, R0.4 long edges; a raised center strip z +-6 out to x -60.2 over the holder's length; two screw heads
+SW_HOLDER = dict(x0=-57.2, x1=-15.7, z=17.5, r=0.4)
+SW_STRIP = dict(x0=-60.2, z=6.0)
+SW_SCREWS = dict(d=5.5, z=13.0, x0=-60.27)
+# switch cables and plugs as the CAD draws them, straight out along -x: a 1.0 x 1.0 wire, plug 15.6 x 6.0 x 12.9
+SW_CABLE = dict(x_end=-135.1, t=1.0, z=(-0.5, 0.5))
+SW_PLUG = dict(x=(-150.7, -135.1), w=6.0, z=(-7.0, 5.9))
 # SMC SY3140-5MZ pilot valve stack (+x side): base blocks, valve, pilot, coil, M-plug, leads, silencer, fittings
 SOL = dict(x0=HOUSING["x"], x1=FX(189.4), z_lo=SZ(336.6), z_hi=SZ(298.3),
            y_low0=FY(191.9), y_up0=FY(173.8), y_up1=FY(159.4), y_gasket=FY(158.9))
@@ -333,32 +340,35 @@ def _housing(cb_d=CB_D):
 
 
 def _switches():
-    """Open switch: black holder in the cap step with its end 17.7 mm proud (drawing); closed switch: holder in the
-    housing pocket with the same end proud of the -x face. Holder widths along z are not drawn (guessed)."""
-    st = SW_STUB
+    """Open and closed position switches, the CAD's holders (run 13 second pass): the open one in the cap step
+    (y SW_OPEN), the closed one in the housing pocket (y SW_CLOSE); the drawing gave their x and y extents, the
+    CAD their z height, the raised strip and the two screw heads."""
+    h, st, sc = SW_HOLDER, SW_STRIP, SW_SCREWS
     out = []
-    for hx0, hx1, y0, y1, zw in ((SW_OPEN["x0"], SW_OPEN["x1"], SW_OPEN["y0"], SW_OPEN["y1"], SW_OPEN["z"]),
-                                 (-HOUSING["x"], -HOUSING["x"] + POCKET_SW["depth"],
-                                  SW_CLOSE["y0"] - 2.0, SW_CLOSE["y1"] + 2.0, 10.0)):
-        ey0, ey1 = (y0, y1) if zw == SW_OPEN["z"] else (SW_CLOSE["y0"], SW_CLOSE["y1"])
-        holder = _box(hx0, hx1, y0, y1, -zw, zw)
-        end = _box(st["ch"], hx0, ey0, ey1, -st["z"], st["z"])
-        chamfer = _box(st["x0"], st["ch"], ey0 + 0.5, ey1 - 0.5, -st["z"] + 0.5, st["z"] - 0.5)
-        sw = _fuse([holder, end, chamfer])
-        ring = _box(st["g0"], st["g1"], ey0 - 1, ey1 + 1, -st["z"] - 1, st["z"] + 1).cut(
-            _box(st["g0"] - 1, st["g1"] + 1, ey0 + 0.4, ey1 - 0.4, -st["z"] + 0.4, st["z"] - 0.4))
-        sw = sw.cut(ring)   # groove around the holder end (drawn lines u 68.6, 69.1)
-        out.append(sw)
+    for y0, y1 in ((SW_OPEN["y0"], SW_OPEN["y1"]), (SW_CLOSE["y0"], SW_CLOSE["y1"])):
+        block = _box(h["x0"], h["x1"], y0, y1, -h["z"], h["z"])
+        try:
+            block = _wp(block).edges("|Y").fillet(h["r"]).val()
+        except Exception:
+            pass
+        strip = _box(st["x0"], h["x0"] + 0.01, y0, y1, -st["z"], st["z"])
+        yc = (y0 + y1) / 2
+        heads = [_cx(sc["d"] / 2, yc, s_ * sc["z"], sc["x0"], h["x0"] + 0.01) for s_ in (1, -1)]
+        out.append(_fuse([block, strip, *heads]))
     return out
 
 
 def _connectors():
-    """3M 37103-3122-000FL 3-pin plugs at the end of the switch cables (manual pp. 4, 7, 8). Cable length is not
-    given: placed 60 mm beyond each holder end, nominal. Body about 10 x 7.6 x 14 mm (agent estimate)."""
+    """Switch cables and their 3M 37103-3122-000FL 3-pin plugs (manual pp. 4, 7, 8), drawn straight out along -x as
+    in the CAD: a 1.0 x 1.0 wire from each holder's strip to a 15.6 x 6.0 x 12.9 plug ending at x -150.7.
+    Real cable length and routing are not given."""
     out = []
-    for key in ("switch_open", "switch_closed"):
-        o = DATUMS[key]["origin"]
-        out.append(_box(o[0] - 74, o[0] - 60, o[1] - 3.8, o[1] + 3.8, -5, 5))
+    c, p = SW_CABLE, SW_PLUG
+    for y0, y1 in ((SW_OPEN["y0"], SW_OPEN["y1"]), (SW_CLOSE["y0"], SW_CLOSE["y1"])):
+        yc = (y0 + y1) / 2
+        cable = _box(c["x_end"] - 0.01, SW_STRIP["x0"] + 0.01, yc - c["t"] / 2, yc + c["t"] / 2, c["z"][0], c["z"][1])
+        plug = _box(p["x"][0], p["x"][1], yc - p["w"] / 2, yc + p["w"] / 2, p["z"][0], p["z"][1])
+        out.append(_fuse([cable, plug]))
     return out
 
 
@@ -465,7 +475,8 @@ def _gate(open=False, sealed=None, lift=None):
 # --------------------------------------------------------------------------------------------- API
 def reconstruction(part: str = "body", open: bool = False, sealed: bool | None = None,
                    lift: float | None = None, cb_d: float = CB_D) -> cq.Workplane:
-    """part: body (default), gate, housing, switches, solenoid, connectors or assembly; open/sealed/lift set the
+    """part: body (default), gate, housing, switches, solenoid, connectors, assembly (body and gate) or full
+    (assembly and the switch cables with their plugs); open/sealed/lift set the
     gate pose (gate_pose); cb_d is the counterbore diameter (CB_D_DRAWN for the drawing-true 70.04)."""
     if part == "gate":
         return _wp(_gate(open, sealed, lift))
@@ -477,12 +488,14 @@ def reconstruction(part: str = "body", open: bool = False, sealed: bool | None =
         return _wp(_solenoid())
     if part == "connectors":
         return _wp(*_connectors())
-    if part in ("body", "assembly"):
+    if part in ("body", "assembly", "full"):
         body = _fuse([_housing(cb_d), *_switches(), _solenoid()])
         if part == "assembly":
             return _wp(body, _gate(open, sealed, lift))
+        if part == "full":
+            return _wp(body, _gate(open, sealed, lift), *_connectors())
         return _wp(body)
-    raise ValueError(f"part must be body, gate, housing, switches, solenoid, connectors or assembly: {part}")
+    raise ValueError(f"part must be body, gate, housing, switches, solenoid, connectors, assembly or full: {part}")
 
 
 def build(source: str = "auto", **kw):

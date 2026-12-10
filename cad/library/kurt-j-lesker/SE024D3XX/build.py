@@ -40,12 +40,16 @@ POST = dict(x=(13.043, 17.690), y=(2.883, 7.533), top=59.153, chamfer=0.25)
 OVR = dict(x=9.525, y=15.878, boss_d=10.160, boss_t=0.253, bezel_d=10.795, bezel_t=0.635, dome_d=4.612, dome_h=1.847)
 # --- 24 in. lead wires (two), drawn cut short as the drawing shows them: insulated 2.36 x 5.44, conductor 1.1 x 3.17
 LEADS = dict(x=(7.620, 11.430), z=47.775, d=2.364, len=5.439, cond_d=1.10, cond_len=3.175)
-# --- three 1/8-27 NPSF ports: 90-degree countersink to 10.29 (0.405 in.), 11/32 tap drill 8.71, orifice 3.58
-PORT_CSK, PORT_DRILL, PORT_DEPTH, ORIFICE, ORIFICE_LEN = 10.288, 8.713, 9.5, 3.582, 4.0
-PORTS = {  # name: (x, z, face y, outward sign along y, orifice z offset)
-    "port_1": (12.065, 22.151, D, +1, -2.033),   # IN (supply), nearest the coil (Humphrey page 11)
-    "port_2": (9.525, 15.644, 0.0, -1, 0.0),     # OUT (to the angle valve's pilot)
-    "port_3": (6.985, 7.241, D, +1, +2.030),     # EXH
+# --- three 1/8-27 NPSF ports: 90-degree countersink to 10.29 (0.405 in.), thread zone, 11/32 tap drill 8.71 with a
+# flat bottom, orifice 3.58. Depths from the maker's CAD (check mesh, run 13 second pass): the modeled thread runs
+# 5.1 deep (drawn here as the 9.49 NPSF pitch diameter), the drill stops flat at 9.12, and each orifice ends blind
+# at its own depth (where it meets the valve's inner passages, which are not modeled)
+PORT_CSK, PORT_DRILL, PORT_DEPTH, ORIFICE = 10.288, 8.713, 9.12, 3.582
+PORT_THREAD = dict(d=9.49, depth=5.1)
+PORTS = {  # name: (x, z, face y, outward sign along y, orifice z offset, orifice end depth from the face)
+    "port_1": (12.065, 22.151, D, +1, -2.033, 16.3),   # IN (supply), nearest the coil (Humphrey page 11)
+    "port_2": (9.525, 15.644, 0.0, -1, 0.0, 11.85),    # OUT (to the angle valve's pilot)
+    "port_3": (6.985, 7.241, D, +1, +2.030, 21.5),     # EXH
 }
 # --- 0.11 in. manifold holes (Humphrey: counterbored, for the 410M manifold): through along y, 2.87 drawn,
 # counterbore 4.78 wide x 4.32 deep on the port 2 face, open to the side face (U-slot in the front view)
@@ -71,7 +75,7 @@ DATUMS = dict(
               note="right side face of the body, clamped by the two #6-32 bracket screws (holes along z); coil toward +x"),
     **{k: dict(origin=_to_part(x, fy, z), normal=[0, s, 0], xref=[1, 0, 0],
                note=f"{PORT_NOTE[k]}; 1/8-27 NPSF, origin at the port center on the face")
-       for k, (x, z, fy, s, _) in PORTS.items()},
+       for k, (x, z, fy, s, _, _e) in PORTS.items()},
     leads=dict(origin=_to_part(W / 2, LIP_Y, LEADS["z"]), normal=[0, -1, 0], xref=[1, 0, 0],
                note="two 24 in. lead wires leave the coil lip here, 3.81 apart along z"),
     screw_1=dict(origin=_to_part(W, *MOUNT_HOLES[0]), normal=[0, 0, -1], xref=[1, 0, 0],
@@ -95,14 +99,16 @@ def _cyl_x(y, z, r, x0, x1):
     return cq.Workplane("YZ").center(y, z).circle(r).extrude(hi - lo).translate((lo, 0, 0))
 
 
-def _port(x, z, fy, s, dz_orifice):
+def _port(x, z, fy, s, dz_orifice, orifice_end):
     """Cutter for one port, opening at y = fy and going into the body (outward direction s along y)."""
-    rc, rd = PORT_CSK / 2, PORT_DRILL / 2
-    csk = rc - rd                                    # 90-degree countersink depth
-    tip = rd / 1.664                                 # 118-degree drill point length (rd / tan 59)
-    prof = [(0, -1.0), (rc + 1.0, -1.0), (rc, 0), (rd, csk), (rd, PORT_DEPTH), (0, PORT_DEPTH + tip)]
+    rc, rd, rt = PORT_CSK / 2, PORT_DRILL / 2, PORT_THREAD["d"] / 2
+    csk = rc - rt                                    # 90-degree countersink down to the thread zone
+    # one 45-degree cone from outside the face down to the thread zone: it crosses the face at the 10.29 rim (a vertex on
+    # the face between two collinear cones makes OCC drop the countersink from the face's boundary)
+    prof = [(0, -1.0), (rc + 1.0, -1.0), (rt, csk), (rt, PORT_THREAD["depth"]), (rd, PORT_THREAD["depth"]),
+            (rd, PORT_DEPTH), (0, PORT_DEPTH)]
     cut = cq.Workplane("XY").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0))   # about y, depth along +y
-    cut = cut.union(_cyl_y(0, dz_orifice, ORIFICE / 2, PORT_DEPTH - 0.5, PORT_DEPTH + ORIFICE_LEN))
+    cut = cut.union(_cyl_y(0, dz_orifice, ORIFICE / 2, PORT_DEPTH - 0.5, orifice_end))
     if s > 0:                                        # back face: into the body is -y
         cut = cut.mirror("XZ")
     return cut.translate((x, fy, z))

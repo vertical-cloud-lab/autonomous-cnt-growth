@@ -16,6 +16,9 @@ cad_source:
   spec_table: https://www.lesker.com/valves/gate-valves-pneumatic-aluminum/part/agv0250pvif
   manual: https://www.lesker.com/NewWeb/Valves/pdf/manuals/Manual-KJLC-AGVSeries.pdf
   own_model: build.py reconstruction(), every outline written in the drawing's SVG coordinates (FX, FY, SZ; 1.04542 mm per unit)
+  check_mesh: 'https://www.lesker.com/inline3d/agv0250pvif.iv3d, the product page''s 3D viewer mesh of the maker''s CAD; decoded in /tmp,
+    used to measure and check only, never committed, rendered or published (its gate and bore are one solid web, so it says nothing about
+    the gate; the switch holders, pocket, cables and plugs were read from it)'
 sources:
 - {url: 'https://www.lesker.com/part/api/AGV0250PVIF.svg', gives: 'to-scale vector drawing, front and side views and a break-out of the
     gate; every outline of the body, bonnet, actuator, switches and solenoid stack, read from its coordinates', confidence: high}
@@ -33,12 +36,13 @@ dimensions:
     425.0 (16.73 in.)', confidence: high}
 - {name: 'tapped holes, bolt circle', value_mm: '4 x M8 x 1.25 on 110.0 at 45 deg, drawn at the 6.8 tap drill', uncertainty_mm: 0.1, source: 'red
     circle r 52.6 units (reads 109.98), hole circles r 3.2; manual thread M8 x 1.25; the model uses the ISO 1609 value 110.0', confidence: high}
-- {name: tapped hole depth, value_mm: 12.0, uncertainty_mm: 3.0, source: '1.5 d thread, not on the drawing', confidence: low}
+- {name: tapped hole depth, value_mm: 12.0, uncertainty_mm: 0.1, source: 'check mesh: flat-bottomed 6.6 holes from the face to z +-18.0 on all
+    eight (not on the drawing; 1.5 d had been assumed)', confidence: high}
 - {name: through bore, value_mm: 65.44, uncertainty_mm: 0.2, source: 'front circle r 31.3 units; break-out lines v 313.7/376.4 (65.5)', confidence: high}
-- {name: centering-ring counterbore, value_mm: '70.04 dia x 4.91 deep, both faces (default build 70.7 dia, see source)', uncertainty_mm: 0.3,
-  source: 'front circle r 33.5 units; break-out step u 277.3..282.0 (depth); face_b assumed the same. The default build opens it to 70.7 to
-    clear the shared ISO63 centering-ring model (vacuum_flanges ring_lip 70.5, agent-proposed); build(cb_d=CB_D_DRAWN) is drawing-true',
-  confidence: 'high (dia), medium (depth)'}
+- {name: centering-ring counterbore, value_mm: '70.04 dia x 5.0 deep, both faces (default build 70.7 dia, see source)', uncertainty_mm: 0.1,
+  source: 'front circle r 33.5 units; check mesh 70.09 dia on both faces, floors at z +-25.0 (the drawing break-out step u 277.3..282.0 reads
+    4.91). The default build opens it to 70.7 to clear the shared ISO63 centering-ring model (vacuum_flanges ring_lip 70.5, agent-proposed);
+    build(cb_d=CB_D_DRAWN) is drawing-true', confidence: high}
 - {name: body width (flat sides), value_mm: 130.15, uncertainty_mm: 0.3, source: 'front u 61.1 and 185.6 (left and right differ 0.27 mm; model symmetric)', confidence: high}
 - {name: neck (top housing) thickness, value_mm: 38.05, uncertainty_mm: 0.2, source: 'side u 287.8..324.2', confidence: high}
 - {name: bottom to top housing parting line, value_mm: 66.07, uncertainty_mm: 0.2, source: 'line v 281.9 in both views; manual: bolts join top and bottom housing', confidence: high}
@@ -52,16 +56,22 @@ dimensions:
 - {name: bonnet screws, value_mm: 'M6 socket head (10.0 x 6.1 head) with 12 x 1.5 washer', uncertainty_mm: 0.3, source: 'heads v 246.0..251.8, washers
     251.8..253.2; thread size from the head (ISO 4762)', confidence: medium}
 - {name: actuator housing block, value_mm: '94.1 (x) x 46.1 (y 156.1..202.2) x 72.0 (z), corners broken 5.4 x 7.4', uncertainty_mm: 0.2, source: 'front
-    u 78.4..168.4, v 151.7..195.8; side u 271.5..340.4; corner lines u 83.6, 278.6', confidence: 'high (outline), medium (chamfer vs round)'}
+    u 78.4..168.4, v 151.7..195.8; side u 271.5..340.4; corner lines u 83.6, 278.6; check mesh 5.42 x 7.43, a nearly flat facet (0.25 mm
+    convex at mid-length), modeled as a chamfer', confidence: high}
 - {name: actuator cylinder, value_mm: '72.0 dia, y 202.2..339.2', uncertainty_mm: 0.2, source: 'front u 88.9..157.8, v 20.6..151.7; side the same', confidence: high}
 - {name: actuator end cap, value_mm: '72.0 dia, y 339.2..360.3, open-switch step x < -15.8, y > 347.7', uncertainty_mm: 0.2, source: 'front v 0.5..20.6, u 108.3, v 12.5', confidence: high}
 - {name: end-cap ports, value_mm: '2 x 11 dia plugged ports at x 10, z +-14.5', uncertainty_mm: 3.0, source: 'manual p. 7 photos (not on the drawing)', confidence: low}
-- {name: open-position switch holder, value_mm: 'x -42.7..-16.2, y 347.7..359.7, end proud to x -60.3', uncertainty_mm: 0.2, source: 'front u 65.7..107.9, v 1.0..12.5;
-    z width 24 (holder) and 12 (end) guessed from the manual photos', confidence: 'high (x, y), low (z)'}
-- {name: closed-position switch, value_mm: 'end x -60.3..-47.0, y 181.6..193.6; pocket y 176..198, z +-14, 12 deep', uncertainty_mm: 2.0, source: 'front
-    u 65.7..78.4, v 159.9..171.4; pocket from the manual p. 7 photo', confidence: 'high (end), low (pocket)'}
+- {name: 'switch holders (open and closed, the same part)', value_mm: 'block x -57.2..-15.7, z +-17.5, R0.4 long edges; raised strip z +-6
+    out to x -60.2; two 5.5 dia screw heads at z +-13 to x -60.27; open one y 347.7..359.7 (in the cap step), closed one y 181.6..193.6',
+    uncertainty_mm: 0.2, source: 'drawing front u 65.7..107.9, v 1.0..12.5 and v 159.9..171.4 (x, y); check mesh (z, strip, screws)',
+    confidence: high}
+- {name: closed-switch pocket, value_mm: 'y 171.5..193.25, z +-25, floor at x -15.7 (31.3 deep from the -x face)', uncertainty_mm: 0.2,
+    source: check mesh, confidence: high}
+- {name: switch cables and 3M plugs, value_mm: 'as the CAD draws them, straight out along -x: 1.0 x 1.0 wire from the strip to x -135.1, plug
+    x -150.7..-135.1, 6.0 wide, z -7.0..5.9, centered on each holder', uncertainty_mm: 0.3, source: 'check mesh (the real cable length and
+    routing are not given; build(part="full") only)', confidence: 'high (as drawn), low (as installed)'}
 - {name: small port on the housing top, value_mm: '9.9 dia on a 12.2 base, y 202.2..209.6, x 40.0', uncertainty_mm: 0.2, source: 'front u 155.8..167.5,
-    v 144.6..151.7; z 14 chosen to clear the cylinder (hidden in the side view)', confidence: 'medium (x, y), low (z)'}
+    v 144.6..151.7; check mesh: center x 40.17, z 13.96, 10.0 dia (z 14 had been chosen to clear the cylinder)', confidence: high}
 - {name: pilot-valve base blocks, value_mm: 'x 47.0..69.0, y 160.2..194.1, z -32.0..+8.1 (lower block z -32.0..0)', uncertainty_mm: 0.2, source: 'front
     u 168.4..189.4, v 159.4..191.9; side u 298.3..336.6', confidence: high}
 - {name: SMC SY3140-5MZ valve, pilot, coil and M-plug, value_mm: 'body x 51.2..62.8, y 194.7..213.2, z -34.5..+3.6; coil and M-plug to z +32.5,
@@ -94,8 +104,10 @@ joints:
 - face_a open toward the robot; its 4 M8 holes stay free for a guard or a load-lock later
 - 'note: the KJLC manual mounts the blade sealing side (face_a here) toward the chamber; the growth cell mounts face_b on the cell (hand-off)'
 fidelity:
-  compared_to: the numbers printed on Lesker's drawing, the manual's dimension table and the spec table, measured on the reconstruction
-    (faces, circle edges, hole axes, bounding box), and both views of the drawing by silhouette and by line (scripts in /tmp, not committed)
+  compared_to: 'the numbers printed on Lesker''s drawing, the manual''s dimension table and the spec table, measured on the reconstruction
+    (faces, circle edges, hole axes, bounding box), and both views of the drawing by silhouette and by line (first pass); the maker''s CAD
+    (check mesh), ray cast at 0.25 mm per pixel in 14 orthographic views with the distance from every externally visible point of each
+    surface to the other (second pass; scripts in /tmp, nothing third-party committed)'
   checks:
   - {name: face to face, stated_mm: 60.0, model_mm: 60.0, diff_pct: 0.0, mating: true}
   - {name: ISO63-F flange OD, stated_mm: 130.05, model_mm: 130.05, diff_pct: 0.0, mating: true}
@@ -126,23 +138,32 @@ fidelity:
     notes: the outer silhouette is symmetric in z and cannot tell the side; the line check pins the z positions of the solenoid stack,
       silencer, elbow, plugs, leads and bonnet slots (the model mirrored in z drops to 0.62 of drawing lines within 0.5 mm). The gate
       break-out (a partial section) is left out of the line check; its seat, counterbore and bore lines set SEAT_Z, CB_DEPTH and BORE
+  - {name: 'CAD mesh, 14 views, build(part="assembly"), cables and plugs left out', source: check mesh, iou_mean: 0.9957, iou_min: 0.9918,
+    surface_p95_mm: 0.454, surface_p95_model_to_cad_mm: 0.502, surface_within_0p5: 0.9595, notes: 'axis views +x 0.9987, -x 0.9998, +y
+      0.9966, -y 0.9959, +z 0.9957, -z 0.9975; corner views 0.9918 to 0.9952; the first pass (guessed switch heights and pocket) scored mean
+      0.9919, min 0.9829, surface p95 0.651. Bore points (radius under 32 from the axis) are left out of the surface numbers because the
+      CAD fills the bore with the gate as one web'}
+  - {name: 'CAD mesh, 14 views, build(part="full") with the cables and plugs', source: check mesh, iou_mean: 0.9937, iou_min: 0.9887,
+    surface_p95_mm: 0.464, notes: 'the wires are 1 mm wide, so a quarter-pixel offset costs more IoU than on the body'}
   gate_motion: 'build(part="gate") in 6 poses (sealed, retracted, lift 20/40/60, open): 0.000 mm3 overlap with the body, blade inside the
     internal pocket, open blade 5.28 mm above the bore, sealed O-ring touching the seat, retracted gap 3.0 mm'
-  growth_cell_check: 'design/growth/cad/model.py with this model, 2026-12-10: all 19 checks pass, including interference over 8778 pairs
-    (centering ring, claws and gate) and the robot load path through the open gate'
-  not_faithful: gate blade, O-ring, rod, pocket and stroke are not on the drawing (sized, not measured); actuator internals (piston, cams,
-    switch levers) are not modeled; the default counterbore is 70.7 instead of the drawn 70.04 so the shared centering-ring model fits; cable and 3M plug positions are nominal; z widths of the switch holders and the closed-switch pocket
-    are guessed from photos; Lesker's STEP is behind a login
+  growth_cell_check: 'design/growth/cad/model.py with this model, 2026-12-10, second pass (branch head afaace6 plus this change): 18 of 19
+    checks pass; the interference check fails only on the CF reconstruction''s recorded hand-offs (cell_cross with hw_stage, hw_ports
+    and hw_gate, 1298.4 mm3 each; stage_flange 498.7; gate_adapter with gate_ring 98.3 and gate_claws 110.9; hw_top with the viewport,
+    reducer and nipple 18.7, 9.9, 3.9), none of which touches this valve or its gate; the robot load path through the open gate is clear
+    (3.7 mm minimum in transit, fork retract 3.3 mm) and the open gate clears the carrier. First pass: all 19 passed before the CF run''s
+    changes'
+  not_faithful: 'gate blade, O-ring, rod, pocket and stroke are not on the drawing or in the CAD (sized, not measured); actuator internals
+    (piston, cams, switch levers) are not modeled; the default counterbore is 70.7 instead of the drawn 70.04 so the shared centering-ring
+    model fits; cables and plugs are drawn straight out as in the CAD (real length and routing unknown); left as small differences from the
+    CAD: four tapped mounting holes and a shallow recess on the housing bottom, larger hex plugs in the end cap than CAP_PORTS, slanted
+    upper faces in the closed-switch pocket, the sensor-rod bore in the cap (each under 1 % of any view); Lesker''s STEP is behind a login'
 still_guessed:
 - gate blade diameter, thickness, O-ring size, rod, internal pocket (not drawn)
 - vertical stroke 80 mm and sideways seal stroke 3 mm (manual gives the L-motion, not numbers); the seal motion is modeled as a translation,
   the real mechanism may tilt the rod about a pivot
-- tapped-hole depth 12 mm
-- switch holder widths along z, closed-switch pocket size, 3M plug positions (cable length not given)
-- end-cap port positions and size
-- z position of the small port on the housing top
-- face_b counterbore assumed the same as face_a
-- housing corner form (chamfer drawn; could be an elliptic round)
+- switch cable length and routing as installed (the CAD draws them straight out, 75 mm)
+- end-cap port size (the CAD shows larger hex plugs than modeled)
 render: render.png, made by cad/library/render_library.py (reconstruction run 13)
 vendor_cad:
   terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a

@@ -24,9 +24,10 @@ numbers; both side faces would do, since the holes go through. The coil sits 0.0
 so only the body touches the deck. Datums: `base`, `port_1`, `port_2`, `port_3`, `leads`, `screw_1`,
 `screw_2`.
 
-**Still guessed.** Port thread depth (9.5) and orifice depth (4.0); the internal cavity; how deep the
-back notch goes into the coil (its outline is in the rear view only); what the molded post is. Port
-numbers, the coil label and colors are not modeled. The leads are the drawing's short stubs, not 24 in.
+**Still guessed.** The internal cavity and the passages the orifices lead to; what the molded post in
+each notch is. Port numbers, the coil label and colors are not modeled. The leads are the drawing's short
+stubs, not 24 in. (The port depths, the back notch and the coil top edges were guessed in the first pass
+and are now read from the maker's CAD; see below.)
 
 **Validation** (silhouettes at 0.1 mm per pixel against the drawing's own views, `_viewfit.py`):
 
@@ -41,3 +42,36 @@ The 18 drawing dimensions are within 0.22 %, the largest being the override dome
 catalog numbers differ from the drawing (0.11 in. holes drawn 2.87, +2.7 %; coil top 60.4 in the catalog,
 61.58 on the drawing), and the model follows the drawing. The old model was a 25 mm block with a
 30 mm round coil.
+
+## Second pass: the maker's CAD as a check (run 13 resume)
+
+Lesker's product page has a 3D viewer whose mesh (`inline3d/se024d3xx.iv3d`) is the maker's CAD
+tessellated. It was decoded in /tmp and used to measure and check only; it is not committed, rendered or
+published. It sits in the model's frame after a fixed axis swap and a 9.525 mm shift (the side face on
+z = 0).
+
+**Ports.** Sections every 0.05 to 1 mm along each port axis give the same profile for all three: the
+10.29 countersink rim, a modeled thread 5.1 deep, the 8.71 tap drill to a flat shoulder at 9.12 (the
+first pass had a drill point at 9.5) and the 3.58 orifice, which ends at 16.3 (port 1), 11.85 (port 2)
+and 21.5 (port 3) from the face, where it meets passages that are not modeled. The model now cuts that
+profile, with the thread zone drawn as its 9.49 pitch diameter. One fix came with it: the cutter's
+countersink is a single 45-degree cone, because a profile vertex on the face between two collinear cones
+made OCC drop the countersink from the face's boundary (the face then ended at a circle 0.4 mm down and
+tessellated wrongly; `isValid()` did not catch it).
+
+**Scores** (14 orthographic views ray cast at 0.25 mm per pixel, and the distance from every externally
+visible point of each surface to the other):
+
+| Model | IoU mean | IoU min | CAD to model p95, mm | Model to CAD p95, mm | Within 0.5 mm (CAD, model) |
+|---|---|---|---|---|---|
+| First pass | 0.9995 | 0.9988 | 0.027 | 0.025 | 0.986, 0.990 |
+| Second pass | 0.9995 | 0.9988 | 0.022 | 0.021 | 0.996, 0.997 |
+
+Axis views: +x 0.9988, -x 0.9988, +y 0.9997, -y 0.9998, +z 0.9998, -z 0.9999; corner views 0.9992 to
+0.9997. The coil shell matches to p95 0.003 mm, so the back notch is the front one turned 180 degrees and
+the coil top edges are sharp, as the first pass assumed. What is left: the override dome's shape (p95
+1.05 mm on that part) and the coil's inner molding seen through the notches (p95 1.25 mm on that part).
+
+**Hand-offs for integration.** None: the outside, the datums and the port positions are unchanged; the
+port depths matter only to how long a fitting's thread may be (the drill shoulder is at 9.12 from the
+face, not 9.5).
