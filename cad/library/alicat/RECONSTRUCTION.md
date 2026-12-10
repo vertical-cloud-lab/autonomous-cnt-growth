@@ -105,7 +105,14 @@ The model takes the mean of the three units whose jack lands on its drawn x: **x
 real units span 70.6 to 72.2). None of the five is exactly this configuration (S6 and the S8 top-center unit
 sit on larger bodies, the S8 lower-left one is a dual-valve controller), but all share this housing, and the
 connector belongs to the housing: its x, measured from the inlet end, assumes the housing sits where the
-drawing puts it (x 30.84 to 91.1). The flange (56.7 to 87.5) stays inside the top panel (32.5 to 89.6). The
+drawing puts it (x 30.84 to 91.1).
+
+Why the drawing does not settle it: its top view marks the connector with a red callout rectangle (29.7 x
+12.95, x 48.0 to 77.7) beside the DC jack's red circle, a zone rather than a cutout. V2 shows the mini-DIN
+option's top face square-on at 2:40 and 2:41; mapping the top face's midline from the outlet end (91.1), the
+jack (41.1) and the valve-side end (30.84; blurred, ± 15 px) puts the mini-DIN's center at x ≈ 57 ± 2.5
+(55.5 to 55.8 from the outlet end and jack alone). So the mini-DIN and the DB-9 sit at different places
+inside the callout, 15 mm apart, and neither the drawing nor S4 (mini-DIN) constrains the DB-9. The flange (56.7 to 87.5) stays inside the top panel (32.5 to 89.6). The
 D shell (4.6 mm) and the post tops (5.1 mm above the top) are from S5's fit; the other units' post tops
 come out 4.5 to 5.2 mm. The old model had the DB-9 at 52.6.
 
