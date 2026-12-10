@@ -1,0 +1,180 @@
+{
+ "video": "https://www.youtube.com/watch?v=4DD5BkDlc2Q",
+ "method": "pycolmap incremental SfM per shot, then the CAD carried through the approach shot's camera motion (see the script's docstring)",
+ "shots": {
+  "approach_front_left": {
+   "frames": 36,
+   "registered": 36,
+   "points": 23636,
+   "mean_reprojection_px": 0.633,
+   "f_px": 1523.7,
+   "k1": -0.0293,
+   "models": 1,
+   "t_s": [
+    5.35,
+    8.6
+   ]
+  },
+  "front_pan": {
+   "frames": 36,
+   "registered": 36,
+   "points": 6763,
+   "mean_reprojection_px": 0.555,
+   "f_px": 1922.1,
+   "k1": 0.1827,
+   "models": 1,
+   "t_s": [
+    8.7,
+    13.3
+   ]
+  },
+  "side_a_zoom": {
+   "frames": 36,
+   "registered": 36,
+   "points": 21520,
+   "mean_reprojection_px": 0.38,
+   "f_px": 1558.5,
+   "k1": -0.0096,
+   "models": 1,
+   "t_s": [
+    13.4,
+    17.6
+   ]
+  },
+  "side_b_zoom": {
+   "frames": 36,
+   "registered": 36,
+   "points": 23371,
+   "mean_reprojection_px": 0.367,
+   "f_px": 1629.5,
+   "k1": -0.0258,
+   "models": 1,
+   "t_s": [
+    17.8,
+    22.0
+   ]
+  }
+ },
+ "multiview_check": {
+  "shot": "approach_front_left",
+  "reference_frame": "f023.png (video frame 449; photo_oblique.py uses 450)",
+  "f_px": 1523.7,
+  "pose_at_reference": {
+   "rvec": [
+    -2.0066,
+    -0.6959,
+    0.9297
+   ],
+   "tvec_mm": [
+    -27.22,
+    6.62,
+    164.23
+   ],
+   "scale_px_per_mm_at_bezel_front": 9.395
+  },
+  "reference_iou_adapter_clipped": 0.9476,
+  "frames": {
+   "f023.png": {
+    "video_frame": 449,
+    "sam_score": 0.984,
+    "iou": 0.9543,
+    "iou_at_first_scale": 0.9543
+   },
+   "f000.png": {
+    "video_frame": 321,
+    "sam_score": 0.985,
+    "iou": 0.9278,
+    "iou_at_first_scale": 0.9009
+   },
+   "f006.png": {
+    "video_frame": 354,
+    "sam_score": 0.983,
+    "iou": 0.942,
+    "iou_at_first_scale": 0.9252
+   },
+   "f012.png": {
+    "video_frame": 388,
+    "sam_score": 0.984,
+    "iou": 0.9508,
+    "iou_at_first_scale": 0.9429
+   },
+   "f018.png": {
+    "video_frame": 421,
+    "sam_score": 0.984,
+    "iou": 0.9515,
+    "iou_at_first_scale": 0.9525
+   },
+   "f029.png": {
+    "video_frame": 483,
+    "sam_score": 0.984,
+    "iou": 0.9447,
+    "iou_at_first_scale": 0.9428
+   },
+   "f035.png": {
+    "video_frame": 516,
+    "sam_score": 0.984,
+    "iou": 0.9384,
+    "iou_at_first_scale": 0.9362
+   }
+  },
+  "scale_mm_per_sfm_unit": {
+   "best_mean_iou": 8.243,
+   "first_value_from_depth": 8.677,
+   "scan": [
+    [
+     7.375,
+     0.91
+    ],
+    [
+     7.592,
+     0.9219
+    ],
+    [
+     7.809,
+     0.9321
+    ],
+    [
+     8.026,
+     0.9399
+    ],
+    [
+     8.243,
+     0.9425
+    ],
+    [
+     8.46,
+     0.9402
+    ],
+    [
+     8.677,
+     0.9334
+    ],
+    [
+     8.894,
+     0.9244
+    ],
+    [
+     9.111,
+     0.9142
+    ],
+    [
+     9.328,
+     0.9028
+    ],
+    [
+     9.545,
+     0.8914
+    ],
+    [
+     9.761,
+     0.8799
+    ],
+    [
+     9.978,
+     0.868
+    ]
+   ]
+  },
+  "note": "IoU with the full model (adapter included); the video's adapter differs (white, T-shaped top bar, screws on the other diagonal), which costs about 0.01 at the reference frame"
+ }
+}

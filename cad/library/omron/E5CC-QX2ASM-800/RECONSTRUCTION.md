@@ -38,6 +38,11 @@ Sources, numbers and every check result are in [`part.yaml`](part.yaml); the scr
    no distortion). The video's adapter does not match the model's (below), so it is clipped: a hand-traced outline,
    grown 8 px, is left out of both masks and the model is the bezel, packing and body. The five key centers, read
    by hand (±4 px), are held out.
+7. **Structure from motion.** The same clip has four handheld shots of the unit on a textured carpet. pycolmap
+   reconstructs every one (36 of 36 frames, 0.37 to 0.63 px mean reprojection) and self-calibrates f: 1524 px on
+   the approach shot that holds frame 450 (1542 in an earlier run), against 1500 (1500 to 1800) from the silhouette
+   profile. `recon/sfm_multiview.py` then places the CAD once, at the silhouette pose for the SfM focal length, and
+   carries it to six other frames of that shot by the recovered camera motion, with one scale for all of them.
 
 ## Results
 
@@ -47,9 +52,10 @@ Sources, numbers and every check result are in [`part.yaml`](part.yaml); the scr
 | Same, before the adapter rework (side with the earlier erase) | 0.952 / 0.943 / 0.944 | boundary mean 1.03 / 0.36 / 0.39 mm |
 | Frame, front straight-on (V1 0:36) | 0.941 (0.961 at the short end of f) | reprojection 1.1 px RMS (0.28 mm); face-inset line within 0.32 mm, keys within 0.3 mm across |
 | Frame, oblique (V2 0:07.50), adapter clipped | 0.947 (0.956 with the adapter) | boundary mean 2.7 px (0.29 mm), 95th percentile 12.8 px (1.36 mm); keys 6.2 px RMS (0.66 mm), 1.3 / 2.2 / 4.4 / 7.8 / 10.2 px; f 1500 px (1500 to 1800) |
+| SfM, CAD carried to six other frames of the shot (adapter in) | 0.928 to 0.952 (reference 0.954) | one scale for all frames (8.24 mm per SfM unit, 5 % from the depth estimate); f 1524 px self-calibrated |
 
 The straight-on frame does not constrain the focal length: the unit is seen straight on and only its front
-stands out of the panel. The oblique frame does (f 1500 px, 1500 to 1800 within 0.002 IoU), and it checks the
+stands out of the panel. The oblique frame does (f 1500 px, 1500 to 1800 within 0.002 IoU; SfM gives 1524 to 1542), and it checks the
 bezel's depth and the body to the terminal block: the bezel's side and the body's outline fit to 0.3 mm on
 average. The worst stretch is the terminal block's far corner, up to about 1.4 mm outside the silhouette, and the
 key errors grow along the row (the model's row reads about 2.6 % longer at 66 deg, which about 1.5 deg of pose
