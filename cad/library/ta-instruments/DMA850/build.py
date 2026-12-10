@@ -1085,7 +1085,7 @@ def export_step(p: P, out: Path) -> list:
             if k.startswith("_"):
                 continue
             asm.add(cq.Workplane().add(v.shape), name=k, color=cq.Color(*v.color))
-        fn = out / f"DMA850_{tag}_recon_revA.step"
+        fn = out / f"DMA850_{tag}_recon_revB.step"
         asm.save(str(fn))
         written.append(fn)
     return written

@@ -9,12 +9,12 @@ the bench top).
 
 | File | What | Made by |
 |---|---|---|
-| `DMA850_closed_3pb20_recon_revA.step` | furnace closed, 3-point clamp at 20 mm span with a foil; one named solid per part | `build.py --step` |
-| `DMA850_open_3pb20_recon_revA.step` | furnace open (86.1 deg), same clamp and foil | `build.py --step` |
-| `DMA850_open_film_recon_revA.step` | furnace open, film tension clamp with a 20 mm film | `build.py --step` |
-| `view_front.png`, `view_right_open.png`, `view_top.png` | orthographic views | `render.py` |
+| `DMA850_closed_3pb20_recon_revB.step` | furnace closed, 3-point clamp at 20 mm span with a foil; one named solid per part | `build.py --step` |
+| `DMA850_open_3pb20_recon_revB.step` | furnace open: hood lifted 65 mm on its guide, then tilted back 82.9 deg about the carriage pivot; same clamp and foil | `build.py --step` |
+| `DMA850_open_film_recon_revB.step` | furnace open, film tension clamp with a 20 mm film | `build.py --step` |
+| `view_front.png`, `view_right.png`, `view_right_open.png`, `view_top.png` | orthographic views | `render.py` |
 | `clamp_3pb.png`, `clamp_film.png` | the two clamps with the furnace open | `render.py` |
-| `turntable.gif` | 640 x 360 GIF of the 19 s clip: turntable, the hood opening, the foil threaded through the loop, the loop pressing, the hood closing. The 1280 x 720 MP4 is the unlisted YouTube video linked from `../README.md` | `render.py --video` |
+| `turntable.gif` | 640 x 360 GIF of the 19 s clip: turntable (rear panel included), the hood lifting and tilting back, the foil threaded through the loop, the loop pressing, the hood tilting forward and sliding down. The 1280 x 720 MP4 is the unlisted YouTube video linked from `../README.md` | `render.py --video` |
 
 Commands, from the repository root, with Python 3.12 and CadQuery 2.8.0 (cad-and-visualization skill):
 
