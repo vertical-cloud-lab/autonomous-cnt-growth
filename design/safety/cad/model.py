@@ -447,7 +447,8 @@ def render(parts, out: Path, commit: str, frames: int = 48):
     frame(pl, w, h, title).save(out / "safety_layout_still.png")
     pl.close()
 
-    # turntable: 48 frames, half a turn and back is enough to read the layout
+    # turntable: 48 frames; the camera swings over the two open (undrawn) walls only, from facing the back wall
+    # (az -85) to facing the left wall (az -5), so no wall ever stands between the camera and the room
     import imageio.v2 as imageio
     w2, h2 = 960, 600
     pl = scene(w2, h2)
@@ -457,7 +458,7 @@ def render(parts, out: Path, commit: str, frames: int = 48):
     imgs = []
     r = math.hypot(9000, 12000)
     for i in range(frames):
-        az = math.radians(-53) + math.radians(110) * (0.5 - 0.5 * math.cos(2 * math.pi * i / frames))
+        az = math.radians(-85) + math.radians(80) * (0.5 - 0.5 * math.cos(2 * math.pi * i / frames))
         pl.camera.position = (focal[0] + r * math.cos(az), focal[1] + r * math.sin(az), focal[2] + 8000)
         imgs.append(np.asarray(frame(pl, w2, h2, "Safety layout, rev B (turntable)", labels=False)))
     pl.close()
