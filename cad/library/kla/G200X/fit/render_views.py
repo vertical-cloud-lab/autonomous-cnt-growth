@@ -5,7 +5,7 @@
 
 The fitted pinhole (focal f, pose r, t, principal point cx, cy) becomes a pyvista camera: center C = -R^T t, looking
 along R's third row, up = -R's second row, vertical view angle 2 atan(H / 2f). VTK puts the principal point at the
-window center, so the model is rendered on a larger canvas centerd on (cx, cy) and cropped back to the image frame.
+window center, so the model is rendered on a larger canvas centered on (cx, cy) and cropped back to the image frame.
 Radial distortion (k1) is not applied; it is zero for KLA's renders and under 1 % at the edges of the video frames.
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ def render_view(res, view, out, scale=0.5, label=None):
     R = rodrigues(rv["r"]); t = np.asarray(rv["t"], float)
     C = -R.T @ t
     fwd, up = R[2], -R[1]
-    # canvas centerd on the principal point, large enough to hold the whole image frame
+    # canvas centered on the principal point, large enough to hold the whole image frame
     hw = int(math.ceil(max(cx, W - cx))); hh = int(math.ceil(max(cy, H - cy)))
     Wc, Hc = 2 * hw, 2 * hh
     va = math.degrees(2 * math.atan(Hc / 2 / f))

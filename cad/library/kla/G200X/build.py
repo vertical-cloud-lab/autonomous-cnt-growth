@@ -45,63 +45,63 @@ P = dict(
     # images, NSYSU's photo and five frames of KLA's slider footage with SfM poses; W sets the scale); the
     # +- after it is the total of fit/jackknife.yaml (statistical and leave-one-view-out systematic).
     W=813.0,            # agilent-g200-preinstall (snippet): "assembled cabinet 32 in wide"; the fit's only scale
-    D=883.9,            # jfit D 883.9 +- 18.2 (KLA's renders disagree: 849 without S1, 884 with it)
+    D=886.0,            # jfit D 886.0 +- 19.2 (KLA's renders disagree: 849 without S1, 886 with it)
     feet_h=44.0,        # fit (earlier, S1): plinth under the front-left corner; held in jfit to anchor z
     foot_h=10.0,        # agent-proposed: leveling feet under the recessed plinth
     ledge_t=31.0,       # fit (earlier, S1): ledge at the top of the lower cabinet
-    floor_z=885.6,      # jfit zc 885.6 +- 7.6: enclosure floor, lid bottom edge, top of the lower cabinet
-    top_z=1598.0,       # jfit tz 1598.0 +- 11.6: top of the lid and of the fixed strip behind it
-    upper_front_y=17.8, # jfit fy 17.8 +- 1.9: lid's front face behind the cabinet's front face
-    lip_top_z=1307.1,   # jfit lip_z 1307.1 +- 9.6: top of the vertical lip, start of the slant
+    floor_z=886.3,      # jfit zc 886.3 +- 7.9: enclosure floor, lid bottom edge, top of the lower cabinet
+    top_z=1600.0,       # jfit tz 1600.0 +- 12.5: top of the lid and of the fixed strip behind it
+    upper_front_y=18.2, # jfit fy 18.2 +- 2.1: lid's front face behind the cabinet's front face
+    lip_top_z=1308.4,   # jfit lip_z 1308.4 +- 10.2: top of the vertical lip, start of the slant
     slant_top_y=322.1,  # jfit slant_y 322.1 +- 3.7: end of the slant, start of the flat top
     panel_t=10.2,       # jfit w_in 10.2 +- 1.1: the fixed enclosure's outer face (walls, rear corner, tiles) sits this
                         # far inside the cabinet's side, under the closed lid's side panel; the lid's panels and the
                         # rear wall are taken as one skin this thick (agent-proposed)
-    wall_t=68.1,        # jfit t_wall 68.1 +- 1.2: S1's wall top-face edges (inner faces at +-338.4)
-    hinge_y=795.0,      # jfit hy 795.0 +- 17.2: lid's vertical rear edge (closed) and the fixed strip's front
-    hinge_dy=9.3,       # jfit hdy 9.3 +- 2.6: hinge axis behind the lid's top-rear corner
+    wall_t=67.9,        # jfit t_wall 67.9 +- 1.2: S1's wall top-face edges (inner faces at +-338.6)
+    hinge_y=796.0,      # jfit hy 796.0 +- 17.7: lid's vertical rear edge (closed) and the fixed strip's front
+    hinge_dy=9.0,       # jfit hdy 9.0 +- 2.7: hinge axis behind the lid's top-rear corner
     hinge_dz=16.0,      # jfit hdz 16.0 +- 3.3: hinge axis above it (knuckles on top)
-    split_top_z=1429.5, # jfit sz 1429.5 +- 13.5: foot of the lid's vertical rear edge
-    lid_bottom_y=197.5, # jfit y6 197.5 +- 3.7: the lid's side panel has a horizontal bottom edge from the front
+    split_top_z=1431.3, # jfit sz 1431.3 +- 14.3: foot of the lid's vertical rear edge
+    lid_bottom_y=197.9, # jfit y6 197.9 +- 3.8: the lid's side panel has a horizontal bottom edge from the front
                         # to here, then the split line rises to (hinge_y, split_top_z)
-    wall_split_top_z=1486.4,  # jfit wsz 1486.4 +- 6.5: the fixed wall's own split edge, 57 mm above the lid's:
+    wall_split_top_z=1488.1,  # jfit wsz 1488.1 +- 5.7: the fixed wall's own split edge, 57 mm above the lid's:
                         # the lid's side panel laps it (the wall is rebated by panel_t under the lid)
     wall_front_y0=30.0, # jfit wy0 -15 +- 36 (undetermined); set just behind the lid's front panel
-    wall_front_y1=93.5, # jfit wy1 93 +- 11: the wall's front edge rises to (93, floor_z + 120), then the split edge
-    wall_front_h=120.0, # jfit sv 120 +- 7
-    lid_open_deg=80.1,  # jfit: lid angle in KLA's open render, 80.10 +- 0.25 (stat) +- 0.07 (sys) deg
+    wall_front_y1=93.2, # jfit wy1 93 +- 11: the wall's front edge rises to (93, floor_z + 120), then the split edge
+    wall_front_h=120.2, # jfit sv 120 +- 7
+    lid_open_deg=80.0,  # jfit: lid angle in KLA's open render, 80.03 +- 0.25 (stat) +- 0.10 (sys) deg
     lid_max_deg=110.0,  # agent-proposed swing envelope for the ceiling and clearance checks: the hinge stop
                         # is not documented (vendor question); 110 deg is past anything a strut-held lid needs
-    tile_border=24.9,   # jfit tile_b 24.9 +- 1.4: white border around the purple tiles (lid and wall alike)
+    tile_border=24.9,   # jfit tile_b 24.9 +- 1.3: white border around the purple tiles (lid and wall alike)
     tile_t=2.0,         # agent-proposed: tile facing set flush into the panel
     door_gap=3.0,       # agent-proposed
-    latch_x=329.4, latch_z=524.8,   # jfit (S2c only): door latch center, +- 8.2 and 8.3
+    latch_x=329.1, latch_z=524.9,   # jfit (S2c only): door latch center, +- 8.1 and 8.3
     # viewing window in the lid's front lip (jfit: S2c, V1)
-    win_x0=-165.6, win_x1=172.6, win_z0=1154.2, win_z1=1263.8,   # +- 3.9, 7.2, 9.1, 9.4
+    win_x0=-166.8, win_x1=169.4, win_z0=1155.0, win_z1=1265.2,   # +- 2.4, 3.5, 9.4, 10.0
     # Minus K negative-stiffness isolator (minusk-bm8 footprint; width and height measured)
-    iso_w=456.7,        # jfit 456.7 +- 3.4 (catalog BM-8: 457)
+    iso_w=456.9,        # jfit 456.9 +- 3.4 (catalog BM-8: 457)
     iso_d=508.0,        # minusk-bm8 catalog (the rear is never visible)
     iso_h=105.3,        # jfit 105.3 +- 1.9 (catalog BM-8: 117; the OEM unit is lower)
-    iso_front_y=238.9,  # jfit 238.9 +- 6.4
+    iso_front_y=240.0,  # jfit 240.0 +- 6.7
     iso_tp=30.0,        # S1: the platform's front face is about 30 px (36 mm) of the 105 mm; low confidence
-    iso_x=-20.4,        # jfit -20.4 +- 2.9: the isolator sits 20 mm left of the cabinet's center line
+    iso_x=-20.9,        # jfit -20.9 +- 3.0: the isolator sits 21 mm left of the cabinet's center line
     # gantry frame ("arch"), white cast body (fit/measure_frame.py: S1 back-projected through the jfit camera)
-    fr_w=598.0,         # base width 598.2 +- 1.4 (+- 4.7 with the scale)
-    fr_x=-7.4,          # frame center line, x -7.4 +- 1.5 (+- 4.7 more for the platform plane's height)
-    fr_front_y=328.6,   # front of the base at the center line, 328.6 +- 3.8 (+- 12.3 for the platform plane's height)
-    fr_arc_r=515.0,     # the front is an arc in plan, R 514.7 +- 1.6 (+- 4.8 model dependence), center 843 mm behind y = 0
+    fr_w=598.8,         # base width 598.8 +- 1.5 (+- 4.7 with the scale)
+    fr_x=-8.1,          # frame center line, x -8.1 +- 1.8 (+- 4.6 more for the platform plane's height)
+    fr_front_y=330.2,   # front of the base at the center line, 330.2 +- 4.8 (+- 12.2 for the platform plane's height)
+    fr_arc_r=514.1,     # the front is an arc in plan, R 514.1 +- 5.1, center 844 mm behind y = 0
     fr_d=360.0,         # agent-proposed (the back is never visible): rear mirrors the front arc
     fr_wall_h=415.0,    # S1: wall shoulder about 411 mm above the platform; low confidence (+- 15)
     fr_dome_h=67.0,     # S1: dome top silhouette 1475 +- 10 mm, 482 mm above the platform
     fr_base_t=40.0,     # kla-g200x-renders: white sill inside the arch
-    arch_w=561.0,       # S1: arch 560.8 +- 1.5 mm wide at the front face
-    arch_above_platform=256.3,  # S1: arch top 256.3 +- 1.0 mm above the isolator platform (1247.1 mm)
+    arch_w=561.4,       # S1: arch 561.4 +- 1.8 mm wide at the front face
+    arch_above_platform=256.4,  # S1: arch top 256.4 +- 0.8 mm above the isolator platform (1248.0 mm)
     arch_r=90.0,        # g200-frame-photo: top corner radius about 0.15 of the frame width
     # gas struts holding the lid (S1, kla-youtube-g200x 0:57.5 to 1:00.4): two, near the side walls;
     # mount points agent-proposed
     strut_d=(18.0, 8.0),
     # XP head and microscope (g200-frame-photo, kla-youtube-g200x 1:24 to 1:56)
-    tip_x=-52.4, obj_x=37.6,       # 45 mm either side of the frame's center line (fr_x)
+    tip_x=-53.1, obj_x=36.9,       # 45 mm either side of the frame's center line (fr_x)
     head_box=(70.0, 50.0, 30.0),   # visible lower housing under the bridge
     tip_len=12.0, tip_d=6.0,
     obj_d=26.0, obj_len=40.0,
@@ -114,14 +114,14 @@ P = dict(
     ref_pocket_d=16.0,  # kla-youtube-g200x 1:05: small center pocket holding the fused silica reference
     surface_gap=1.0,    # agent-proposed: sample surface 1 mm below the retracted tip (XP travel 1.5 mm)
 )
-P["floor_upper"] = P["floor_z"]                                        # 885.6: floor of the upper enclosure
-P["lower_h"] = P["floor_z"] - P["feet_h"] - P["ledge_t"]               # 810.6: lower cabinet body
-P["iso_top"] = P["floor_upper"] + P["iso_h"]                           # 990.9: isolator platform
-P["fr_floor"] = P["iso_top"] + P["fr_base_t"]                          # 1030.9: inner floor of the arch
-P["fr_cy"] = P["fr_front_y"] + P["fr_d"] / 2                           # 508.6
+P["floor_upper"] = P["floor_z"]                                        # 886.3: floor of the upper enclosure
+P["lower_h"] = P["floor_z"] - P["feet_h"] - P["ledge_t"]               # 811.3: lower cabinet body
+P["iso_top"] = P["floor_upper"] + P["iso_h"]                           # 991.6: isolator platform
+P["fr_floor"] = P["iso_top"] + P["fr_base_t"]                          # 1031.6: inner floor of the arch
+P["fr_cy"] = P["fr_front_y"] + P["fr_d"] / 2                           # 510.2
 P["head_y"] = P["fr_cy"]                                               # head under the middle of the bridge
-P["arch_top_z"] = P["iso_top"] + P["arch_above_platform"]              # 1247.2
-P["hinge_axis"] = (P["hinge_y"] + P["hinge_dy"], P["top_z"] + P["hinge_dz"])   # (804.3, 1614.0)
+P["arch_top_z"] = P["iso_top"] + P["arch_above_platform"]              # 1248.0
+P["hinge_axis"] = (P["hinge_y"] + P["hinge_dy"], P["top_z"] + P["hinge_dz"])   # (805.0, 1616.0)
 P["tip_z"] = P["arch_top_z"] - P["head_box"][2] - P["tip_len"]        # 1207.5: retracted tip
 P["surface_z"] = P["tip_z"] - P["surface_gap"]                         # 1206.5: sample surface datum
 P["tray_top"] = P["surface_z"] - 9.0                                   # pucks stand 9 mm proud (agent-proposed)
@@ -262,7 +262,7 @@ def _cabinet(lid_deg: float, door_deg: float) -> dict:
         core = _yz_prism(wall_poly, *xs(wt, t))
         tiles = _yz_prism(tile_wall, *xs(t + tt, t))
         parts[f"enc_side_{nm}"] = Part(core.cut(tiles), WHITE, "acoustic panel", "enclosure",
-                                       notes="fixed side wall, 68.1 mm thick along its split edge (S1), outer face "
+                                       notes="fixed side wall, 67.9 mm thick along its split edge (S1), outer face "
                                              "10.2 mm inside the cabinet's side under the lid's side panel (fit)")
         parts[f"enc_side_{nm}_tiles"] = Part(tiles, PURPLE, "acoustic tile facing", "enclosure")
     xi = hx - wt                                                 # inner face of the side walls
@@ -332,7 +332,7 @@ def _isolator() -> dict:
     body = _box(cx - hw, cx + hw, y0, y0 + P["iso_d"], z0, zt - P["iso_tp"])
     top = _box(cx - hw, cx + hw, y0, y0 + P["iso_d"], zt - P["iso_tp"], zt)
     parts = {"iso_body": Part(body, BLACK, "steel", "isolator",
-                              notes="Minus K negative-stiffness isolator (OEM BM-8 class): 456.7 x 105.3 mm measured, "
+                              notes="Minus K negative-stiffness isolator (OEM BM-8 class): 456.9 x 105.3 mm measured, "
                                     "508 mm deep from the catalog"),
              "iso_platform": Part(top, (0.15, 0.15, 0.16), "steel", "isolator",
                                   notes="payload platform; the frame stands on it")}
@@ -558,7 +558,7 @@ def datums() -> dict:
         "loading_opening": {"plane_y": P["upper_front_y"], "box": [-xi, xi,
                             P["upper_front_y"], P["upper_front_y"], P["floor_upper"], round(_lid_low_front(), 1)],
                             "note": "front of the isolation enclosure with the lid at the rendered angle: open over the "
-                                    "inner width between the 68.1 mm side walls, from the enclosure floor to the lid's lowest "
+                                    "inner width between the 67.9 mm side walls, from the enclosure floor to the lid's lowest "
                                     "point above the front plane; the sides are open in front of the walls' split edges; "
                                     "nothing is open with the lid down"},
         "split_line_left": {"from": [-W / 2, P["lid_bottom_y"], P["floor_upper"]], "to": [-W / 2, P["hinge_y"], P["split_top_z"]],
@@ -566,7 +566,7 @@ def datums() -> dict:
         "split_line_right": {"from": [W / 2, P["lid_bottom_y"], P["floor_upper"]], "to": [W / 2, P["hinge_y"], P["split_top_z"]]},
         "wall_split_edge_right": {"from": [W / 2, P["wall_front_y1"], round(P["floor_upper"] + P["wall_front_h"], 1)],
                                   "to": [W / 2, P["hinge_y"], P["wall_split_top_z"]],
-                                  "note": "top edge of the fixed side wall (68.1 mm thick), seen with the lid up; mirrored at -x"},
+                                  "note": "top edge of the fixed side wall (67.9 mm thick), seen with the lid up; mirrored at -x"},
         "arch_opening": {"box": [P["fr_x"] - P["arch_w"] / 2, P["fr_x"] + P["arch_w"] / 2, P["fr_front_y"],
                                  P["fr_front_y"] + P["fr_d"], round(P["fr_floor"], 1), round(P["arch_top_z"], 1)],
                          "note": "gantry tunnel the tray moves through"},
@@ -663,8 +663,8 @@ def check(verbose: bool = True) -> list:
                 (f"clear; length {lens[0]} mm closed, {lens[1]} mm open (stroke ratio {lens[1] / lens[0]:.2f})" if not shits
                  else ", ".join(f"{a} x {b} at {d} deg" for d, a, b in shits[:4]))))
     # lid highest point over the swing envelope against the room ceiling less the detector zone
-    lid_kla_z = _lid_peak(P["lid_open_deg"])
-    zmax = _lid_peak(P["lid_max_deg"])
+    lid_kla_z = round(_lid_peak(P["lid_open_deg"]), 1)   # rounded as in the datums, so the text agrees with part.yaml
+    zmax = round(_lid_peak(P["lid_max_deg"]), 1)
     ymax = max(w.val().BoundingBox().ymax for w in _lid_parts(P["lid_max_deg"]))
     lim = ROOM_CEILING - DETECTOR_ZONE
     out.append(("lid at %.0f deg stays below the ceiling detector zone (REQ-930: 3 m less 0.3 m)" % P["lid_max_deg"],
@@ -756,7 +756,7 @@ def _meshes(parts: dict, tol=0.6):
 VIEWS = {  # camera position, focal point (mm, instrument frame)
     "iso": ((4300, -5100, 3400), (0, 435, 1130)),
     "front": ((0, -5600, 1250), (0, 435, 1050)),
-    "side": ((6400, 435, 1300), (0, 435, 1180)),     # far enough out for the open lid (peak 2336 mm)
+    "side": ((6400, 435, 1300), (0, 435, 1180)),     # far enough out for the open lid (peak 2337 mm)
     "top": ((0, 435, 6500), (0, 435, 800)),
     "inside": ((900, -1100, 1650), (-20, 390, 1150)),
 }

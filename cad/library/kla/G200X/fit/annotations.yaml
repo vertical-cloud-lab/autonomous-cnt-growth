@@ -15,6 +15,8 @@
 # S1 wall lines (wL5i-wL6bi, wR5i-wR6bi, wL5o-wL6bo): the fixed walls' top faces along their split edges, edge-refined
 # (0.15 px rms) where they stand against the dark interior (inner edges) or the black background (left outer edge); they
 # give the wall thickness t_wall and the top face's outer edge inset w_in.
+# S1 window lines (winTL-winTR and the rest): the lip's window on the raised lid, edge-refined (0.1 to 0.2 px rms) where the
+# blue pane meets the white lip; its lower corners are hidden by the two fittings.
 # feet_h is held at 44 mm (the plinth, from the earlier S1 fit) to anchor z; W = 813 mm (model_points.W) sets the scale.
 # Tried and left out: the lid-up shot (0:57.5 to 1:00.4, frame 1470): its camera fit stays at 18 to 24 px rms even
 # with the model held, so its feature labels are not reliable (see ../RECONSTRUCTION.md).
@@ -67,6 +69,10 @@ views:
       wL5i-wL6bi: [1333.5, 1125.0, 1218.1, 1400.3, 1.5]
       wR5i-wR6bi: [1961.2, 944.2, 1780.9, 1444.4, 1.5]
       wL5o-wL6bo: [1381.6, 901.9, 1171.6, 1398.5, 1.5]
+      winTL-winTR: [1424.0, 234.7, 1690.0, 245.6, 2.0]
+      winTL-winBL: [1416.6, 235.3, 1403.6, 245.6, 2.0]
+      winTR-winBR: [1693.0, 248.6, 1666.6, 271.2, 2.0]
+      winBL-winBR: [1445.0, 263.4, 1597.9, 269.8, 2.0]
   S2c:
     size: [620, 450]
     lid: 0

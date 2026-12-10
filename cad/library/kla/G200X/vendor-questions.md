@@ -31,14 +31,14 @@
 ## Notes for Sterling (delete before sending)
 
 - What each answer changes in the model (`part.yaml`):
-  - Question 1 replaces the fitted 813 x 884 mm footprint (depth ± 18 mm: KLA's two renders disagree,
-    and the real instrument's rear edge in KLA's video favors 900 to 908 mm) and the 1621 ± 7 mm
+  - Question 1 replaces the fitted 813 x 886 mm footprint (depth ± 19 mm: KLA's two renders disagree,
+    and the real instrument's rear edge in KLA's video favors 900 to 908 mm) and the 1623 ± 6 mm
     closed height. Only the width comes from a document. The G200 guide's 70 in height conflicts with
     KLA's G200X renders. The depth is the one envelope number the images can't settle to 1 %.
-  - Question 2 replaces the assumed 110° swing envelope. KLA's render shows the lid at 80.1 ± 0.3°. At
-    110° the model's lid peaks 76 mm above the G200 guide's 102 in, so the real stop matters.
+  - Question 2 replaces the assumed 110° swing envelope. KLA's render shows the lid at 80.0 ± 0.3°. At
+    110° the model's lid peaks 79 mm above the G200 guide's 102 in, so the real stop matters.
   - Not asked yet (worth adding to the KLA draft at the integration pass): the isolator's model and size.
-    It measures 456.7 x 105.3 mm against the Minus K BM-8 catalog's 457 x 117, so the OEM unit is lower,
+    It measures 456.9 x 105.3 mm against the Minus K BM-8 catalog's 457 x 117, so the OEM unit is lower,
     and the frame's 600 mm base overhangs it.
   - Questions 3 to 5 settle robot loading. The model finds 22 mm of headroom between the tray and the
     head, so a robot can't place samples top-down at the test position. It would have to slide the

@@ -23,17 +23,21 @@ in `../part.yaml` into `/tmp` and keep every overlay there.
 
 ## Notes
 
-- **Wall thickness.** The fit measures it (`t_wall`, 68.1 ± 1.2 mm) from three edge-refined lines in S1,
+- **Wall thickness.** The fit measures it (`t_wall`, 67.9 ± 1.2 mm) from three edge-refined lines in S1,
   each 0.15 px rms along its length:
   - both walls' inner top edges, where they stand against the dark interior;
   - the left wall's outer top edge, against the black background.
   The earlier back-projection gave 66 ± 4.
 - **Enclosure inset.** The fixed enclosure's outer face sits `w_in` = 10.2 ± 1.1 mm inside the cabinet's
   side. That face carries the walls' purple tiles (F points) and the rear corner (`eR*`). `build.py`'s
-  `panel_t` follows it. With these points on the cabinet's plane instead, the fit's reduced chi-square is
-  1.44, not 1.19, and S1's rms is 4.3 px, not 2.9.
+  `panel_t` follows it. With these points on the cabinet's plane instead, the fit's reduced chi-square was
+  1.44, not 1.19, and S1's rms 4.3 px, not 2.9 (before the window's lines were added).
+- **Window.** Its four edges on the raised lid in S1 (edge-refined to 0.1 to 0.2 px rms where the blue pane
+  meets the white lip, weighted at 2 px) join S2c's and the video's window points.
+  They fix its width to 336.2 ± 4.2 mm (1.2 %, from 2.4 %); the fit's reduced chi-square is 1.18 on 257
+  degrees of freedom with them.
 - **Scale.** W = 813 mm (32 in, the G200 site guide) is the only scale. The isolator's fitted
-  width/cabinet ratio puts the Minus K BM-8's catalog 457 mm at 813.5 ± 6.0 mm of cabinet width (0.74 %).
+  width/cabinet ratio puts the Minus K BM-8's catalog 457 mm at 813.2 ± 6.0 mm of cabinet width (0.74 %).
   `dimensions.yaml` gives every length with and without that common scale term.
 - **Requirements.** Python 3.12 with CadQuery, OpenCV, SciPy, pycolmap, torch (CPU) and transformers
   (SAM 2.1 small, `facebook/sam2.1-hiera-small`). Renders need a display: set `DISPLAY` to an Xvfb.
