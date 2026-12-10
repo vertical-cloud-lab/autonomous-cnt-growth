@@ -39,7 +39,8 @@ sources:
   what: Alicat operating manual DOC-MANUAL-MPL rev 2, pp. 9, 10, 60 (power jack or top connector; DB9M pinout)
   url: https://documents.alicat.com/manuals/DOC-MANUAL-MPL.pdf
 - id: S4
-  what: 'Alicat store image for MC-1SLPM-D (552 x 665 px): mini-DIN, taller valve can'
+  what: 'Alicat store image MC-1SLPM-D (552 x 665 px), the one image for all 10 standard-configuration variants
+    (our three DB9M part numbers among them), so generic: mini-DIN, taller valve can'
   url: https://cdn.shopify.com/s/files/1/0353/2573/9139/products/MC-1SLPM-D_7b05c109-a0cd-4b98-968c-f429457100c1.png
 - id: S5
   what: 'Alicat MC product image (600 x 600 px, alpha): DB-9 male on top (pasted in: the alpha channel has a separate
@@ -669,5 +670,5 @@ fidelity:
   visual: silhouette and keypoint overlays per view kept in /tmp (third-party photos not committed)
 not_faithful: Internal flow path, sensor and electronics not drawn; NPT threads drawn as their taper envelope; printed
   logo, labels and display content left out; display recess, logo-key height and DB-9 orientation guessed; valve
-  can drawn short (S1, S5, S7); the store image (S4) shows a taller can for these part numbers.
+  can drawn short (S1, S5, S7); the store's generic image (S4, mini-DIN) shows a taller can.
 render: 'render.png: python ../_render.py still render.png --label "Alicat MC-2SLPM-D-DB9M (reconstruction)"'

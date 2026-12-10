@@ -23,7 +23,7 @@ asks for one. Nothing below was downloaded behind a sign-in. Third-party photos,
 | S1 | Alicat DOC-SPECS-MC-MID rev 6 (July 2025), p. 2, https://documents.alicat.com/specifications/DOC-SPECS-MC-MID.pdf | Dimension table, row 100 SCCM to 20 SLPM (W 91.1, D 26.7, H 103.3, A 8.9, B 13.3, C 3.2, E 23.5, F 3.8, G 56.5 mm; about 1.2 lb; 2 x 8-32 UNC x 0.350 in. deep; 1/8 in. NPT female). Its 10 to 50 SCCM row is a smaller body (84.8 x 26.7 x 99.0, A 8.5), not covered here. The drawing is **vector artwork**, with no raster images in it: 1808 paths in four orthographic views (top, front, left and right side, bottom) plus a vector "representative example" (10 SLPM) in axonometric view. Every circle in it is round, so the scale is uniform, and the horizontal dimensions read at exactly **1 pt = 1 mm** (within 0.2 %). | table: high; artwork: high horizontally |
 | S2 | Alicat DOC-SPECS-MC-LOW rev 5, DOC-SPECS-M-MID rev 6, DOC-SPECS-MW-MID, DOC-SPECS-MC-HIGH (same URL pattern) | The meter (no valve) has the same 60.3 mm wide body: so the valve block adds 30.8 mm. LOW reuses the MID artwork at another scale, so the artwork is generic for the family. | high |
 | S3 | Alicat operating manual DOC-MANUAL-MPL rev 2 (July 2026), https://documents.alicat.com/manuals/DOC-MANUAL-MPL.pdf, pp. 9, 10, 60 | Power through the power jack *or* the multi-pin connector on top; DB9M (male) pinout: 1 analog current, 2 analog out 2, 3 RX or B, 4 analog in, 5 TX or A, 6 analog out, 7 power in, 8 and 9 ground | high |
-| S4 | Alicat store product image MC-1SLPM-D, https://cdn.shopify.com/s/files/1/0353/2573/9139/products/MC-1SLPM-D_7b05c109-a0cd-4b98-968c-f429457100c1.png (552 x 665 px), from store.alicat.com/products/flow-controller.json | Current housing seen from the front, right and above: inset face plate, buttons, logo, valve can and cap, FLOW label recess, outlet port and its two small holes, DC jack | reference view |
+| S4 | Alicat store product image MC-1SLPM-D, https://cdn.shopify.com/s/files/1/0353/2573/9139/products/MC-1SLPM-D_7b05c109-a0cd-4b98-968c-f429457100c1.png (552 x 665 px), from store.alicat.com/products/flow-controller.json, the one image for all 10 variants of the store's standard configuration (our three DB9M part numbers among them, each with a USB232-6-DB9M cable and PVPS24U supply). It shows a mini-DIN, so it is generic | Current housing seen from the front, right and above: inset face plate, buttons, logo, valve can and cap, FLOW label recess, outlet port and its two small holes, DC jack; a taller valve can | reference view (connector excluded) |
 | S5 | Alicat product image MC-prod-600px, https://www.alicat.com/wp-content/uploads/2024/10/MC-prod-600px.webp (600 x 600 px) | Current MC with a DB-9 male on top (and the DC jack), seen from the front, left and above. The DB-9 is pasted in: the alpha channel has a separate block there, 5.4 mm left of where five real units have it | reference view (connector excluded) |
 | S6 | Alicat product family image, https://www.alicat.com/wp-content/uploads/2024/11/mc-model-prod-1200px.webp (1200 x 653 px) | Several MCs with DB-9s at other angles; the right and middle units give the DB-9's position | DB-9 position |
 | S7 | Instrumart MC product image, https://www.instrumart.com/assets/mc-series-2020.jpg (928 x 990 px) | Nearly frontal view (locking connector variant): face, valve, flow body proportions | reference view |
@@ -94,7 +94,7 @@ unit show).
 | Unit | Keypoint rms | Post spacing (24.99) | DC jack x (41.10) | DB-9 center x | Jack-ratio estimate |
 |---|---|---|---|---|---|
 | S8 top-center (near orthographic, f = 6393 px) | 0.70 px | 25.44 | 41.03 | **72.15** | 72.11 |
-| S8 lower-left (32 degrees off axis) | 0.61 px | 25.15 | 41.49 | **71.13** | 73.53 |
+| S8 lower-left (dual-valve unit, 32 degrees off axis) | 0.61 px | 25.15 | 41.49 | **71.13** | 73.53 |
 | S6 right, housing silhouette fit (IoU 0.995) | 1.05 px | 24.83 | 41.08 | **72.21** | 71.11 |
 | S6 right, keypoints only | 0.86 px | 25.01 | 33.55 (pose off) | 70.58 | |
 | S6 middle, keypoints only | 1.48 px | 24.66 | 26.21 (pose off) | 71.43 | 72.60 |
@@ -102,7 +102,10 @@ unit show).
 | S8 lower-right (15-pin connector) | 0.70 px | 35.12 | hidden | not used | |
 
 The model takes the mean of the three units whose jack lands on its drawn x: **x = 71.8 ± 0.7** (the five
-real units span 70.6 to 72.2). The flange (56.7 to 87.5) stays inside the top panel (32.5 to 89.6). The
+real units span 70.6 to 72.2). None of the five is exactly this configuration (S6 and the S8 top-center unit
+sit on larger bodies, the S8 lower-left one is a dual-valve controller), but all share this housing, and the
+connector belongs to the housing: its x, measured from the inlet end, assumes the housing sits where the
+drawing puts it (x 30.84 to 91.1). The flange (56.7 to 87.5) stays inside the top panel (32.5 to 89.6). The
 D shell (4.6 mm) and the post tops (5.1 mm above the top) are from S5's fit; the other units' post tops
 come out 4.5 to 5.2 mm. The old model had the DB-9 at 52.6.
 
@@ -212,8 +215,8 @@ housing's silhouette fit on the S6 right unit reaches IoU 0.995.
 - **Guessed**: which side of the DB-9 the D's wide face is on, its flange thickness (0.8), the display
   recess (0.4), the logo key's height (0.1), the keys' 0.25 (drawn 0.22 to 0.29), the 0.25 edge breaks, seam
   and groove depths, the NPT thread depth (10, above the ASME minimum), and everything inside (flow path,
-  sensor, electronics). The valve can's height varies between builds: S1, S5 and S7 show 56 mm, the store
-  image for these part numbers 69 mm. The envelope is the same either way.
+  sensor, electronics). The valve can's height varies between builds: S1, S5 and S7 show a short can
+  (56 mm), the store's generic image (S4, mini-DIN) a 69 mm one. The envelope is the same either way.
 
 ## Hand-offs for integration (outside this folder)
 
@@ -234,7 +237,10 @@ housing's silhouette fit on the S6 right unit reaches IoU 0.995.
    out 2, 3 RX or B, 4 analog in, 5 TX or A, 6 analog out, 7 power in, 8 and 9 ground) and power through
    either the DC jack (2.1 mm, center positive) or pin 7. Worth an interface entry for the cable.
 5. BOM (`design/growth/bom.csv` G24 to G28): no part-number change. A note that the valve can's height
-   varies by build (56 or 69 mm, inside the envelope) would help whoever checks a delivered unit.
+   varies by build (56 or 69 mm, inside the envelope) would help whoever checks a delivered unit. **If G28
+   becomes a 50 SCCM unit** (its BOM note, for the low end of REQ-303), Alicat's table puts 10 to 50 SCCM on a
+   smaller body: 84.8 x 26.7 x 99.0 mm, port height A 8.5, same mounting holes. This model does not cover it,
+   and `gas.py` hard-codes `W_MFC = 91.1` for the run length, so the panel layout would change too.
 6. `cad/library/MANUAL_DOWNLOADS.md`: nothing to add; Alicat publishes no model. The unsent draft in
    `outreach/vendors/55-alicat-scientific.txt` asks for one.
 

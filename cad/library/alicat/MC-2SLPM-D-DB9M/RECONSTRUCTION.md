@@ -11,4 +11,4 @@ uncertainties, intrinsics and IoU per view are in [`part.yaml`](part.yaml).
 - Validation (shape fixed, camera refitted): IoU 0.994 to 0.996 on three product photos, keypoints 1.7 to 3.3 px rms;
   the housing's height checked by structure from motion on a video (76.6 ± 0.5 mm against the drawn 76.14).
 - Least certain: the DB-9's position along the top (71.8 ± 0.7 mm, from five units), and the valve can's height, which varies by
-  build (56 mm here; Alicat's store image for this part number shows 69 mm).
+  build (56 mm here, as in the drawing and two other photos; the store's generic image shows 69 mm).
