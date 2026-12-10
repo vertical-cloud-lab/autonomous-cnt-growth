@@ -1,6 +1,6 @@
 # CAD report: side-view height imaging (OPT-1) on two generic reactors
 
-Built from commit `e8cc34a` by `design/in-situ/cad/model.py`.
+Built from commit `e959091` by `design/in-situ/cad/model.py`.
 Units: mm. Reactor geometry is an agent-proposed placeholder for the growth-reactor task; optics, posts, viewports, gaskets and fasteners are catalog parts from cad/library (geometry source: drawing); filter cell, backlight bracket and purge spacers are drawn parts in parts/.
 
 ## coldwall
@@ -16,7 +16,7 @@ Optical axis at z = 4.33 mm; substrate tops at z = 0.50 mm.
 | field covers 0 to h_req above the substrates (REQ-403) | pass | field z -1.00 to 9.65; substrate top 0.50; top of range 6.50 |
 | forests within the depth of field | pass | substrates reach +/-2.0 mm from focus; DoF +/-2.1 mm |
 | working distance puts focus on the substrates | pass | focus at x = -0.0 mm (tolerance +/-3.0 mm); window and filters shift focus 2.89 mm away from the lens, so it sits that much farther back; lens offset +0.0 mm |
-| optics stand off hot parts | pass | lens 17.7 mm, camera 192.8 mm, backlight 16.0 mm (limit 15.0 each); filter cell 4.9 mm (limit 0.9) |
+| optics stand off hot parts | pass | lens 17.7 mm, camera 192.6 mm, backlight 16.0 mm (limit 15.0 each); filter cell 4.9 mm (limit 0.9) |
 | top viewport sees the middle substrate (OPT-4, OPT-5) | pass | clear |
 | C-Mount seated and filter cell engaged | pass | camera front face 0.00 mm from the lens flange; filter cell M46 x 0.75 engagement 5.0 mm (>= 3 threads = 2.25, <= the lens's 5.5 mm thread) |
 | posts seated in their holders | pass | cam: TR6 104.8 mm into the PH6 (>= 20), 35.8 mm above the bore bottom (>= 0.5); bl: TR6 121.7 mm into the PH6 (>= 20), 23.8 mm above the bore bottom (>= 0.5) |

@@ -1,14 +1,16 @@
 {
-  "generated_utc": "2026-12-10T02:24:24Z",
-  "git_commit": "e8cc34a4a9d0fb45ebdd9b15db901f2be34ed502",
+  "generated_utc": "2026-12-10T03:06:33Z",
+  "git_commit": "e9590916cc0e96cb9620f120c41cecc3745f342c",
   "git_dirty": false,
   "sources": [
     "design/in-situ/cad/model.py",
     "design/in-situ/cad/render.py",
-    "design/in-situ/cad/animate.py",
-    "design/in-situ/cad/orbit.py"
+    "design/in-situ/cad/orbit.py",
+    "design/in-situ/cad/build/render_steps.py",
+    "design/in-situ/cad/build/steps.json",
+    "cad/library/"
   ],
-  "command": "xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/model.py --out design/in-situ/cad/out --render && xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/orbit.py --out design/in-situ/cad/out --frames 240",
+  "command": "xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/model.py --out design/in-situ/cad/out --render && xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/build/render_steps.py && xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/orbit.py --out design/in-situ/cad/out --frames 240",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -25,37 +27,37 @@
     {
       "path": "checks.json",
       "bytes": 4852,
-      "sha256": "75a0fab0e1fa1606197818c09dcce594e56fb32f4398605c6a12eb0390c4d1d4"
+      "sha256": "f37971788ff97de46bb5b0b2e1e61b27562e1b4386413256d71db1fc6ad3215c"
     },
     {
       "path": "coldwall_assembly_revB.step",
-      "bytes": 4715942,
-      "sha256": "8235c78fd373b8948d780916b869898552e44cc54629138081ecce8892104719"
+      "bytes": 4694909,
+      "sha256": "c1e6703b7cf3663ee7a2acadb67a4f6a2db34aa20829435bb389e00daf8a495f"
     },
     {
       "path": "coldwall_closeup.png",
-      "bytes": 63161,
-      "sha256": "2588c65c48cde6c98b5cb8378f1e28dcc74a5b1a44ad965f32ddfaa184996fc2"
+      "bytes": 63245,
+      "sha256": "06d17cca2d5b0aee20f2f4bb74b9607532212bed73a2905af6be314a5f3fd48b"
     },
     {
       "path": "coldwall_orbit.mp4",
-      "bytes": 3090856,
-      "sha256": "794b21ce6d7d085c4460e8839543d4be19fd2f94dc8798f5414219f863f42cca"
+      "bytes": 3065818,
+      "sha256": "6cf1913fc6fe943f56460fc21e92a5f00975bfdf7b4b61a64284c3b63e8afb6e"
     },
     {
       "path": "coldwall_orbit_first.png",
-      "bytes": 149049,
-      "sha256": "435b52baf399a89f184a43e58aea84ba104cf981b0df9dfd89cc1255bfcbe607"
+      "bytes": 148418,
+      "sha256": "dccdaff2f2d98f9c21d2bf06a625e33dfc75c6767f3dac346fedda7c13f7d626"
     },
     {
       "path": "coldwall_overview.png",
-      "bytes": 292815,
-      "sha256": "d5582fa9871245273e253273293c1c9fbb1d27879a8c3f01c751a3878521f366"
+      "bytes": 291560,
+      "sha256": "0ca32cbc33010458028b7f1553a79708e43dfd3f735065661b03367e2ae57bb1"
     },
     {
       "path": "coldwall_section.png",
-      "bytes": 117886,
-      "sha256": "59ad59d63a87fd6ccf055956bcfa193bb610b5e03df3b48131c11754354192d9"
+      "bytes": 117722,
+      "sha256": "d8e5621c8155229154445c63314470a226432e71507c20102d6fe822da1458bf"
     },
     {
       "path": "growth_sim.gif",
@@ -80,28 +82,89 @@
     {
       "path": "report.md",
       "bytes": 11150,
-      "sha256": "3d47f92aeeaa62b46be2b22819d34ae70a6d3dfc3e9f050076736332f0c6da69"
+      "sha256": "5beaa49001d696c6781614a5f0d74fb1bb1083369c7acefb9c1aa5c50ca402db"
     },
     {
       "path": "tube_assembly_revB.step",
-      "bytes": 2060378,
-      "sha256": "1bd62c16013934354ed6f1f77c4b87d0624b89db280b1df1180fafd28941172e"
+      "bytes": 2039228,
+      "sha256": "4914f60367a7119306d3474019b83f681adaa1e3ce27b1b8a0a2b41e812c11f6"
     },
     {
       "path": "tube_overview.png",
-      "bytes": 284483,
-      "sha256": "9542499912d8fbdaf3837215738ae4ef071913d2eeadaed0a1b156a5de9b9758"
+      "bytes": 284290,
+      "sha256": "ec6ec51606ccd019de7a75640289152353f843705a5e684ddf5afe1f00d08187"
     },
     {
       "path": "tube_section.png",
-      "bytes": 95130,
-      "sha256": "dda7de1fa8a8d90a7a4ec5b7555d19c6590363ade98d078ae8684f0dade349f1"
+      "bytes": 95212,
+      "sha256": "f1dc95b6565bf53e7edcd11872a7bf6df14755b18a5f5153e2a4aec2023b1b38"
+    },
+    {
+      "path": "../build/img/step01.png",
+      "bytes": 111974,
+      "sha256": "0799601e1c2a2c87fbf37c6fb0985d23c967805168e4ae8fe599677f0687d78f"
+    },
+    {
+      "path": "../build/img/step02.png",
+      "bytes": 333718,
+      "sha256": "5af2aa2745f3a5d7b5861f2440049a0d247e6405da8fb0167f4a71350ed03cc5"
+    },
+    {
+      "path": "../build/img/step03.png",
+      "bytes": 340465,
+      "sha256": "13ea5a339259ce7694b84697f9f0a17a1cd71063f76bf303c92cf421919dfbd8"
+    },
+    {
+      "path": "../build/img/step04.png",
+      "bytes": 335343,
+      "sha256": "c91b8382ada5c4c2569962b156685e0e385d42ffe8c3716ff8e1b6158167fc58"
+    },
+    {
+      "path": "../build/img/step05.png",
+      "bytes": 427205,
+      "sha256": "6171f950c17e96150370a251fb7619d27125be29ee2947fc5e6ffadebf06ec80"
+    },
+    {
+      "path": "../build/img/step06.png",
+      "bytes": 407809,
+      "sha256": "cde9b26a2176346556abc2c540dcecceb576d33c3c3b50864923a928d68b8794"
+    },
+    {
+      "path": "../build/img/step07.png",
+      "bytes": 51253,
+      "sha256": "dca9251691e9fc179897e9e4de4e668c3d8c9ec7a92d7a9d45af95c97d18fb42"
+    },
+    {
+      "path": "../build/img/step08.png",
+      "bytes": 146750,
+      "sha256": "f3d8c6b85909fbbeb38b5d66496322ab35878c71099355d4a7db038891343cf3"
+    },
+    {
+      "path": "../build/img/step09.png",
+      "bytes": 302722,
+      "sha256": "796cad67860be0af6d557e55994183bb177936891cd302eb2bb24292705c3534"
+    },
+    {
+      "path": "../build/img/step10.png",
+      "bytes": 264790,
+      "sha256": "340091f3d40acbeafad3fe864b6636fa5d6fd6362c320dafdc492ccb254b44a7"
+    },
+    {
+      "path": "../build/img/step11.png",
+      "bytes": 168087,
+      "sha256": "a9bf6401dca5c58538b53ae25a2011b176ef6f8be9c1eb251df8490e23d37fd5"
+    },
+    {
+      "path": "../build/img/step12.png",
+      "bytes": 360014,
+      "sha256": "055f7149c370a01cc280f646f849fe15eb5f83d7c92f6aac996c27353c2f6d43"
     }
   ],
   "not_redone": {
     "growth_sim.gif, growth_sim.mp4, growth_sim_last.png": "made by animate.py from the model at 776a4ba (revA optics); not re-run after the revB optics"
   },
   "video": {
-    "coldwall_orbit.mp4": "https://www.youtube.com/watch?v=wuyqzIKba0g (unlisted)"
+    "coldwall_orbit.mp4": "https://www.youtube.com/watch?v=i9W1bcMf8IA (unlisted; model at e959091)",
+    "superseded": "https://www.youtube.com/watch?v=wuyqzIKba0g (unlisted; e8cc34a, before the camera and lens were corrected against their makers' CAD)"
   }
 }

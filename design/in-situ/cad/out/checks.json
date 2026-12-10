@@ -40,7 +40,7 @@
    {
     "check": "optics stand off hot parts",
     "pass": true,
-    "detail": "lens 17.7 mm, camera 192.8 mm, backlight 16.0 mm (limit 15.0 each); filter cell 4.9 mm (limit 0.9)"
+    "detail": "lens 17.7 mm, camera 192.6 mm, backlight 16.0 mm (limit 15.0 each); filter cell 4.9 mm (limit 0.9)"
    },
    {
     "check": "top viewport sees the middle substrate (OPT-4, OPT-5)",
