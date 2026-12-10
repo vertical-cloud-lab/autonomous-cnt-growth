@@ -42,7 +42,7 @@ W = dict(
     caster_front_x=303.7, caster_back_x=-296.0,  # mir_front/back_caster_wheel_base_dx (relative to the mesh origin)
     caster_y=188.0,                              # mir_caster_wheel_base_dy
     caster_trail=38.2,                           # -mir_caster_wheel_dx
-    mass_kg=97.0,                                # DFKI mir_base_mass (MiR's sheet: see part.yaml)
+    mass_kg=94.0,                                # MiR250 specification page (DFKI mir_base_mass: 97)
 )
 DATUMS = {"floor_center": ((0, 0, 0), (0, 0, 1)), "top_surface": ((0, 0, W["height"]), (0, 0, 1))}
 

@@ -240,7 +240,57 @@
      0.95778
     ]
    ]
-  }
+  },
+  "vggt_intrinsics": {
+   "model": "VGGT-1B (facebook/VGGT-1B, CPU, 8 frames 0:30 to 0:35, crop mode 518 wide, scaled to 1920)",
+   "frames_s": [
+    30.0,
+    31.0,
+    32.0,
+    33.0,
+    33.5,
+    34.0,
+    34.5,
+    35.0
+   ],
+   "fx_px": [
+    1518.4,
+    1524.7,
+    1526.3,
+    1507.8,
+    1494.2,
+    1497.5,
+    1495.8,
+    1490.8
+   ],
+   "fy_px": [
+    1509.8,
+    1522.9,
+    1520.6,
+    1503.5,
+    1490.7,
+    1491.2,
+    1491.8,
+    1487.2
+   ],
+   "median_fx_px": 1502.6
+  },
+  "fit_at_vggt_focal": {
+   "f_px": 1507.8,
+   "iou": 0.9468542117908536,
+   "contour_px": 12.072295188903809,
+   "params": [
+    327.5774219248362,
+    8.376889791893545,
+    1782.2808489924028,
+    -31.24102697964974,
+    -17.972863256480366,
+    334.56488160932975,
+    0.00011970641359912867,
+    1507.8201904296875
+   ]
+  },
+  "intrinsics_conclusion": "The silhouette alone does not separate focal length from distance: the free fit converges at f 3057 px (IoU 0.954) and the fit held at VGGT's f 1508 px reaches IoU 0.947. VGGT's value (a 65 deg horizontal field of view, against 35 deg for 3057 px) is the better estimate; the module's dimensions come from the calibrated renders, not this frame."
  },
  "docked_render_two_robot_models": {
   "cad": {
@@ -277,5 +327,80 @@
     590.1367789802076
    ]
   }
- }
+ },
+ "docked_render_with_caster_axles": {
+  "cad trail back": {
+   "iou": 0.9314033239448732,
+   "axle_px": [
+    1.978989061171169,
+    0.37395678312209807
+   ],
+   "f": 2563.206748066513,
+   "C": [
+    -134.52356568397934,
+    2974.943170816745,
+    838.641471576163
+   ],
+   "wall_x": [
+    578.8682650394809,
+    561.9495016707411,
+    545.0307383020015
+   ]
+  },
+  "cad trail ahead": {
+   "iou": 0.9206565427240468,
+   "axle_px": [
+    2.7400954959117176,
+    0.2779791039882243
+   ],
+   "f": 3598.2632947364445,
+   "C": [
+    5.0198399814509,
+    4088.711637055877,
+    1003.5111046669743
+   ],
+   "wall_x": [
+    672.5908823594884,
+    661.5981731298838,
+    650.605463900279
+   ]
+  },
+  "dfki trail back": {
+   "iou": 0.9412730267104388,
+   "axle_px": [
+    2.347362673042852,
+    0.653494273051271
+   ],
+   "f": 2972.1410476245965,
+   "C": [
+    -175.08477294566495,
+    3424.444274601307,
+    899.1424988419709
+   ],
+   "wall_x": [
+    588.0307463040504,
+    572.6631384768793,
+    557.2955306497081
+   ]
+  },
+  "dfki trail ahead": {
+   "iou": 0.910042404253887,
+   "axle_px": [
+    3.2066632519831044,
+    0.9270183504055595
+   ],
+   "f": 4471.20792617764,
+   "C": [
+    80.70054270239024,
+    5039.779113847224,
+    1144.068675128573
+   ],
+   "wall_x": [
+    684.9115885889005,
+    677.0216200278578,
+    669.1316514668149
+   ]
+  }
+ },
+ "docked_render_conclusion": "The second robot hides this robot's rear end, so the render does not fix the camera's scale along the robot. Wall-to-robot-center from 545 to 685 mm across robot models (CAD, DFKI) and caster swivel states; the design's 650 (237 + 13 + 400) lies inside. Not determined to better than +/- 50 mm: measure on a real dock."
 }

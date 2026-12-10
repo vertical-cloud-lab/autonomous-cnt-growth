@@ -1,36 +1,71 @@
 part_number: MiR Charge 48V
 vendor: MiR / Universal Robots authorized distributor (BOM R11)
+vendor_slug: mobile-industrial-robots
 manufacturer: Mobile Industrial Robots (Teradyne Robotics)
 description: >-
-  Automatic charging station for the MiR250: wall unit with a V-shaped docking recess (the station carries its
-  own VL-marker) and a floor charging plate the robot drives onto
+  Automatic charging station for the MiR250: a wall unit whose front carries the VL-marker (a 120 deg V recess)
+  and, to the right of it, the floor charging plate the robot drives onto, with four contacts (+, CAN H, CAN L, -).
 link: https://mobile-industrial-robots.com/products/applications/mir-charge-48v
 used_in: [design/robotics R11 (charger)]
+units: mm
 frame: >-
   Origin on the floor at the center of the wall unit's back face (against the wall), +x out of the wall toward
-  the robot, +z up. In the cell model the unit is on the east wall at y = 1110, turned 180 deg about z.
+  the robot, +y to the right when facing the unit, +z up. In the cell model the unit is on the east wall at
+  y = 1110, turned 180 deg about z.
 cad_source:
   vendor_cad: "None public: MiR's support portal needs a sign-in (not used)."
-  sources:
-    - id: idec
-      url: https://en.idec-fs.com/mir/products/charge/
-      what: "237 x 622 x 287 mm (L x W x H); 487 mm long with the charging plate"
-    - id: mir-page
-      url: https://mobile-industrial-robots.com/products/applications/mir-charge-48v
-      what: "product photos; 48 V charging for the MiR250"
-reconstruction:
-  - {feature: "wall unit 237 x 622 x 287", source: idec, confidence: high}
-  - {feature: "overall 487 with the floor plate", source: idec, confidence: high}
-  - {feature: "floor plate 12 thick, 420 wide", source: "photos; not dimensioned", confidence: low}
-  - {feature: "V recess: 120 deg with 150 mm sides (MiR's VL-marker geometry), 60 deep", source: "MiR VL-marker description; recess depth assumed", confidence: low}
-  - {feature: "4 x M8 wall fixings", source: "MiR charging-station operating guide (MiR500/1000 family)", confidence: low}
-mass_kg: {value: 20, basis: "distributor listings about 20-21 kg"}
+  own_model: "build.py parts() and build(); fitting scripts in ../recon/ (fit_charging.py, fit_charging_pts.py, validate.py)"
+
+sources:   # third-party images are cited, never committed (../recon/SOURCES.md)
+  - {id: IDEC, source: "IDEC Factory Solutions MiR Charge page, https://en.idec-fs.com/mir/products/charge/ and its dimensioned image https://idec-fs.com/mir-assets/image/products/img_products-9_MiRCharge-detail.png", gives: "622 wide, 286 high (287 in the text), 237 deep, 487 with the charging plate", confidence: high}
+  - {id: OG, source: "MiRCharge 48V Operating guide v1.3 (11/2019, MiR500/1000 era), https://download.astor.com.pl/dokumentacja/Mobile%20Industrial%20Robots/Opcje/MiR%20Charge/Podr%C4%99czniki/mircharge-48v-operating-guide-13-en.pdf", gives: "p. 12 Fig 3.1 rear view (4 x M8 wall holes in the corners, end brackets, vents, power inlet, button); p. 15 Fig 3.2 floor marking; p. 18 Fig 4.1 front view (VL-marker V recess with the front plate to its right; charging plate with its four contacts)", confidence: "medium (same family, older revision)"}
+  - {id: MIRR, source: "MiR product render, https://a.storyblok.com/f/230581/4096x4096/175e1da639/charger-48v.png", gives: "plate width and its offset to the right of the unit center; plate chamfer; contact layout", confidence: medium}
+  - {id: DOCK, source: "MiR250 docked side render, https://a.storyblok.com/f/230581/1675x808/b53dda15fe/charging.png", gives: "end face (bracket strip, vents, base height) and the docked robot's position (calibrated, below)", confidence: medium}
+  - {id: UG, source: "MiR250 User Guide 2.1 (see ../mir250/part.yaml)", gives: "VL-marker geometry: 120 deg V with 150 mm sides", confidence: high}
+
+features:   # value, source, confidence
+  wall_unit: {value: "237 deep x 622 wide x 287 high; body from x 4 to 237 on a base 20 high", source: "IDEC (237 read as the body depth; see docking below)", confidence: high}
+  length_with_plate: {value: 487, source: IDEC, confidence: high}
+  vl_marker: {value: "120 deg V, 150 mm sides (75 deep), apex 200 mm from the left end (y = -111), in a recess y -248 to 17, z 58 to 204", source: "UG (V); OG Fig 4.1 scaled by the 622 width (position and recess)", confidence: medium}
+  charging_plate: {value: "198 wide, from the body face to x 487, 22 thick with a 14 mm chamfer on the top edges, centered 194 mm right of the unit center", source: "MIRR (width and offset, measured against the 622 width); thickness and chamfer estimated", confidence: "medium (thickness: low)"}
+  contacts: {value: "4 strips at y = -66, -22, 22, 66 from the plate center (outer 150 x 14, inner 70 x 12), centered at x 340", source: "OG Fig 4.1 (order and count); sizes and x estimated (under the MiR250's pads when docked)", confidence: low}
+  brackets: {value: "4 mm end brackets 40 deep with M8 tabs (9 mm holes) top and bottom", source: "OG Fig 3.1; DOCK end face (30 to 35 mm strip)", confidence: medium}
+  vents: {value: "8 slots per end, x 70 to 175, z 60 to 250", source: "DOCK end face (vent panel about 105 wide)", confidence: low}
+  base: {value: "20 high: a foot under the V recess and a base under the plate", source: "DOCK (end panel bottom about 20 above the floor)", confidence: low}
+  mass: {value: 20, unit: kg, source: "distributor listings, 20 to 21 kg", confidence: medium}
+
+docking:   # where the docked MiR250 sits; what the cell model and the robotics checks use
+  model: {robot_front_from_wall: 250, robot_center_from_wall: 650, robot_centerline_y: 194, basis: "237 + 13 mm gap (design/robotics) + 400; the robot drives onto the plate, so its centerline is the plate's"}
+  calibration: >-
+    The docked render (DOCK) was fitted with the MiR250 silhouette for the camera, then the wall-side bracket edge
+    was back-projected onto the unit's end face. The second robot in the render hides this robot's rear end, so
+    the fit does not fix the camera's scale along the robot: the answer moves with the robot model and the
+    casters' swivel state.
+  wall_to_robot_center_mm:   # three values = bracket edge at the end face's near, middle and far planes
+    cad_body: [635.3, 632.8, 630.3]
+    dfki_mesh: [603.8, 597.0, 590.1]
+    cad_casters_trailing_back: {iou: 0.931, f_px: 2563, values: [578.9, 561.9, 545.0]}
+    cad_casters_trailing_ahead: {iou: 0.921, f_px: 3598, values: [672.6, 661.6, 650.6]}
+    dfki_casters_trailing_back: {iou: 0.941, f_px: 2972, values: [588.0, 572.7, 557.3]}
+    dfki_casters_trailing_ahead: {iou: 0.910, f_px: 4471, values: [684.9, 677.0, 669.1]}
+  conclusion: "545 to 685 mm from the wall to the robot center (robot front 145 to 285): the model's 650 lies inside. Not determined to better than +/- 50 mm; measure on a real dock."
+
+intrinsics_and_views:
+  - {view: "docked side render (1675 x 808)", f_px: 3478, iou_joint_camera: 0.933, final_cad_iou: 0.954, final_cad_contour_px: 25.4, note: "pinhole, principal point at the image center; the contour error is dominated by the second robot and the cable, which the region of interest only partly removes; the focal length is not pinned (2563 to 4471 px across the calibrations above)"}
+
 datums:
   wall_face: {origin: [0, 0, 0], normal: [-1, 0, 0]}
-  dock_face: {origin: [237.0, 0, 0], normal: [1, 0, 0], note: "the docked robot's front stops 13 mm from here in the cell model"}
-  charging_plate: {origin: [362.0, 0, 12.0], normal: [0, 0, 1]}
+  dock_face: {origin: [237.0, 194.0, 0], normal: [1, 0, 0], note: "front face of the body in line with the plate"}
+  charging_plate: {origin: [340.0, 194.0, 22.0], normal: [0, 0, 1], note: "contact strips' center"}
+  docked_robot_center: {origin: [650.0, 194.0, 0], normal: [1, 0, 0], note: "+/- 50 along x (docking above); the robot faces the wall"}
+  vl_marker_apex: {origin: [162.0, -111.0, 131.0], normal: [1, 0, 0], note: "apex of the V, mid-height of the recess"}
 key_dimensions:
-  - {name: "wall unit", model: "237 x 622 x 287", reference: "IDEC 237 x 622 x 287", difference: "0 %"}
+  - {name: "wall unit", model: "237 x 622 x 287", reference: "IDEC 237 x 622 x 286 (text 287)", difference: "0 to 0.3 %"}
   - {name: "length with plate", model: 487, reference: "IDEC 487", difference: "0 %"}
+changes_for_integration:   # design/robotics reads K and DATUMS; none of its files were edited here
+  - "The plate (and so the docked robot) is 194 mm to the right of the unit's center when facing it; the cell model centers the robot on the unit."
+  - "K['depth'] stays 237, so CHARGER_DOCK (room_x - 237 - 13 - 400) is unchanged; the render allows +/- 50 mm on it."
 open_items:
-  - MiR's dimensioned drawing (contacts, plate shape, V recess) is behind the support-portal sign-in.
+  - "MiR's dimensioned drawing (contacts, plate shape, V recess) is behind the support-portal sign-in."
+  - "Docked position along x: measure on a real dock (render calibration +/- 50 mm)."
+  - "Contact sizes and their x position under the MiR250's charging pads."
