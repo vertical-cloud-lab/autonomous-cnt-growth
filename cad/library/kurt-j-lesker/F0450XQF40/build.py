@@ -31,6 +31,8 @@ A = CF._in(1.955)                       # 49.657 CF face to KF face, measured
 TUBE_OD, WALL = CF._in(1.500), CF._in(0.0825)
 BORE = CF._in(1.335)                    # tube and KF bore
 CF_BORE, CF_SOCKET = CF._in(1.440), (CF._in(1.5101), CF._in(0.305))
+HOLE_CH = CF._in(0.010)                 # 0.254 x 45 deg at both ends of each clearance hole, measured on this
+                                        # part's model (Lesker's other DN63 flanges have 0.020 in.)
 KF_OD, KF_RIM, KF_CB, KF_CB_DEPTH, KF_TAPER = CF._in(2.165), CF._in(0.120), CF._in(1.630), CF._in(0.105), 15.0
 DATUMS = dict(cf_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0],
                            note="DN63CF fixed flange, 8 clearance holes straddle xref; back face at z = -17.272"),
@@ -41,7 +43,7 @@ DATUMS = dict(cf_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0],
 def reconstruction(lesker_simplified: bool = False) -> cq.Workplane:
     """lesker_simplified draws the CF flange the way Lesker's own model of this part does (flat recess floor, no
     knife edge, square OD edges), only to compare with it."""
-    cf = CF.fixed("DN63CF", bore=CF_BORE, socket=CF_SOCKET, simplified=lesker_simplified)
+    cf = CF.fixed("DN63CF", bore=CF_BORE, socket=CF_SOCKET, simplified=lesker_simplified, hole_ch=HOLE_CH)
     z_top = -S["t"] + CF_SOCKET[1]                           # tube end in the CF socket
     R, rt, rb = KF_OD / 2, TUBE_OD / 2, BORE / 2
     z_taper = -A + KF_RIM + (R - rt) * math.tan(math.radians(KF_TAPER))

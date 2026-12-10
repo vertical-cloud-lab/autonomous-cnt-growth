@@ -36,7 +36,8 @@ def _in(x: float) -> float:
 # the face; inner: inner-flank angle from the axis (measured 20.0, ISO allows 2 to 40); recess_d: gasket recess.
 SIZES = {
     "DN40CF": dict(
-        nominal_od=69.85, od=_in(2.720), t=_in(0.500), chamfer=_in(0.020), od_groove_r=_in(0.0175),
+        nominal_od=69.85, od=_in(2.720), t=_in(0.500), chamfer=_in(0.020), od_groove_r=_in(0.020),
+        od_groove_depth=_in(0.010),
         bc=_in(2.312), n=6, hole=_in(0.265), hole_ch=_in(0.020),
         recess_d=_in(1.900), tip_d=_in(1.650), tip_z=_in(0.026), floor_z=_in(0.046), inner=20.0,
         bore=_in(1.440), bore_round=_in(0.010), socket_d=_in(1.5101), socket_l=_in(0.291), socket_ch=_in(0.020),
@@ -50,7 +51,8 @@ SIZES = {
                  flank_end_d=_in(1.878), sock_d=_in(1.520), sock_l=_in(0.091), sock_ch=_in(0.020)),
     ),
     "DN63CF": dict(
-        nominal_od=114.30, od=_in(4.470), t=_in(0.680), chamfer=_in(0.020), od_groove_r=_in(0.0175),
+        nominal_od=114.30, od=_in(4.470), t=_in(0.680), chamfer=_in(0.020), od_groove_r=_in(0.040),
+        od_groove_depth=_in(0.010),
         bc=_in(3.628), n=8, hole=_in(0.332), hole_ch=_in(0.020),
         recess_d=_in(3.250), tip_d=_in(3.040), tip_z=_in(0.026), floor_z=_in(0.046), inner=20.0,
         bore=_in(2.440), bore_round=_in(0.010), socket_d=_in(2.510), socket_l=_in(0.305), socket_ch=_in(0.020),
@@ -198,9 +200,12 @@ def leak_slots(size: str, k: dict, od: float, angles=None, r: float | None = Non
     return _wp(out)
 
 
-def od_groove(od: float, t: float, r: float) -> cq.Workplane:
-    """Semicircular groove around the OD at mid-thickness (on every Lesker CF flange model)."""
-    return cq.Workplane("XY").newObject([cq.Solid.makeTorus(od / 2, r, pnt=cq.Vector(0, 0, -t / 2),
+def od_groove(od: float, t: float, r: float, depth: float | None = None) -> cq.Workplane:
+    """Arc groove around the OD at mid-thickness: an arc of radius r cut `depth` deep (None: r, a semicircle).
+    On Lesker's own flange models (circle fits, rms 0.001 to 0.003 mm): DN40 r 0.020 in. x 0.010 in. deep (0.883
+    wide), DN63 r 0.040 in. x 0.010 in. deep (1.341 wide); the VPZL-450 has r 0.041 in., the VPZL-275Q none."""
+    depth = r if depth is None else depth
+    return cq.Workplane("XY").newObject([cq.Solid.makeTorus(od / 2 + r - depth, r, pnt=cq.Vector(0, 0, -t / 2),
                                                             dir=cq.Vector(0, 0, 1))])
 
 
@@ -214,12 +219,13 @@ def disc(od: float, t: float, bore_r: float, ch: float, z0: float = 0.0) -> cq.W
 def fixed(size: str, bore: float | None = None, t: float | None = None, od: float | None = None,
           blank: bool = False, holes: str = "clear", socket: bool | tuple = True, slots: bool = True,
           groove: bool = True, knife_over: dict | None = None, simplified: bool = False,
-          hole: float | None = None) -> cq.Workplane:
+          hole: float | None = None, hole_ch: float | None = None) -> cq.Workplane:
     """Fixed (one-piece) CF flange, face at z = 0, body to -t. holes: 'clear' (through, chamfered both ends),
     'tapped' (blind from the face) or 'none'. socket: True for the tube socket of this size, a (d, depth)
-    tuple, or False. bore None: this size's bore. simplified: the way some of Lesker's own models draw the
-    flange (a flat recess floor at the inner-floor depth, no knife edge, square OD edges, no OD groove); only
-    for comparing with those models, never for the instrument."""
+    tuple, or False. bore None: this size's bore. hole_ch: the clearance holes' 45 degree chamfer at both ends
+    (None: this size's, or square-edged when simplified). simplified: the way some of Lesker's own models draw
+    the flange (a flat recess floor at the inner-floor depth, no knife edge, square OD edges, no OD groove);
+    only for comparing with those models, never for the instrument."""
     s = SIZES[size]
     t = t or s["t"]
     od = od or s["od"]
@@ -240,9 +246,10 @@ def fixed(size: str, bore: float | None = None, t: float | None = None, od: floa
             body = body.cut(_rev([(bore_r - 0.5, -t - 1), (sd / 2 + sc + 1, -t - 1), (sd / 2, -t + sc),
                                   (sd / 2, -t + sl), (bore_r - 0.5, -t + sl)]))
     if groove:
-        body = body.cut(od_groove(od, t, s["od_groove_r"]))
+        body = body.cut(od_groove(od, t, s["od_groove_r"], s["od_groove_depth"]))
     if holes == "clear":
-        body = body.cut(clearance_holes(size, 0.0, -t, ch=0.0 if simplified else None, hole=hole))
+        ch = hole_ch if hole_ch is not None else (0.0 if simplified else None)
+        body = body.cut(clearance_holes(size, 0.0, -t, ch=ch, hole=hole))
     elif holes == "tapped":
         body = body.cut(tapped_holes(size, 0.0, -1.0))
     if slots:
@@ -255,7 +262,9 @@ def rotatable(size: str, bore: float | None = None, socket: bool = True, groove:
     """Rotatable CF flange made up (knife ring seated on the bolt ring's step), face at z = 0, body toward -z.
     The bolt ring carries the holes and a counterbore that is also the gasket recess; the knife ring carries
     the knife edge and the tube socket on its back. parts: 'both' (a list of two solids), 'bolt_ring', 'ring'.
-    simplified: square-edged bolt ring and holes, no OD groove, as on Lesker's C6-0450 model (comparison only)."""
+    The bolt ring's face carries two leak-check grooves, as on the fixed flange.
+    simplified: square-edged bolt ring and holes, no OD groove or leak-check grooves, as on Lesker's C6-0450 model
+    (comparison only)."""
     s = SIZES[size]
     r = s["rot"]
     bore_r = (bore if bore is not None else s["bore"]) / 2
@@ -266,8 +275,10 @@ def rotatable(size: str, bore: float | None = None, socket: bool = True, groove:
                 (br, -r["cb_l"]), (cb, -r["cb_l"]), (cb, -cr)]
     bolt_ring = _rev(ring_pts)
     if groove:
-        bolt_ring = bolt_ring.cut(od_groove(s["od"], T, s["od_groove_r"]))
+        bolt_ring = bolt_ring.cut(od_groove(s["od"], T, s["od_groove_r"], s["od_groove_depth"]))
     bolt_ring = bolt_ring.cut(clearance_holes(size, 0.0, -T, ch=0.0 if simplified else None, hole=hole))
+    if not simplified:              # the bolt ring's face has the fixed flange's two leak-check grooves (FN-0275's model)
+        bolt_ring = bolt_ring.cut(leak_slots(size, {"wall_r": cb + 0.5}, s["od"]))
     k = knife(size, "rotatable")
     ro, fe = r["ring_od"] / 2, r["flank_end_d"] / 2
     fz = k["tip_z"] + (fe - k["tip_r"]) * TAN20

@@ -83,8 +83,9 @@ dimensions:
     the DN40 blank''s own model has one hole on +x, a turn no mating part depends on)', source: S3, confidence: high}
 - {name: leak-check grooves, value: '2, at 0 and 180 deg (between holes), round floor r 2.362, 0.787 deep, recess to OD', unit: mm,
   uncertainty: +-0.02 (S3), source: 'S3, S6', confidence: high}
-- {name: OD edge chamfers and OD groove, value: 0.508 x 45 deg both edges; groove r 0.445 at mid-thickness, unit: mm, uncertainty: +-0.01
-    (S3), source: S3, confidence: high (Lesker's detailed models); absent on its simplified ones}
+- {name: OD edge chamfers and OD groove, value: '0.508 x 45 deg both edges; groove at mid-thickness: an arc r 0.508 cut 0.254 deep
+    (0.880 wide)', unit: mm, uncertainty: '+-0.01 (S3); the groove +-0.005 (circle fit to S3 vertices, rms 0.001 to 0.003)', source: S3,
+  confidence: high (Lesker's detailed models); absent on its simplified ones}
 features:
 - {feature: 'blank (no bore), knife edge with the ISO profile', source: 'S3, S6', confidence: high}
 - {feature: '6 through clearance holes, chamfered both ends', source: S3, confidence: high}
@@ -100,7 +101,7 @@ views:
       only (soft IoU, Powell)'}
   pose: {view_dir_in_lesker_frame: [-0.8662, -0.0034, -0.4996], rotvec: [1.5801, 1.58724, -0.91635]}
   iou: {lesker_mesh: 0.999, ours: 0.9987}
-  contour_error_px: {ours: {mean: 0.17, rms: 0.42, p95: 1.0, max: 1.0}, lesker_mesh: {mean: 0.14, rms: 0.38, p95: 1.0, max: 1.0}}
+  contour_error_px: {ours: {mean: 0.18, rms: 0.42, p95: 1.0, max: 1.0}, lesker_mesh: {mean: 0.14, rms: 0.38, p95: 1.0, max: 1.0}}
 intrinsics:
   lesker_render: orthographic (see views)
   V1_thorlabs: {model: 'pinhole, square pixels, principal point at the center (959.5, 539.5), k1 = 0 assumed', f_px: {'14:27.67': '13,860
@@ -112,14 +113,16 @@ intrinsics:
   P1_photo: {model: 'pinhole, principal point at the center', f_px: '8,441 (7,042 to 11,652) for the 800 px image (long lens)'}
 deviation_3d:
   method: our build() tessellated and registered onto Lesker's mesh (S3) by point-to-plane ICP after a coarse search over axis
-    flips and turns; distances from Lesker's mesh vertices (on the true surface) and from 200,000 points sampled on Lesker's triangles
-    (faceting adds up to the chord sagitta) to our surface
-  lesker_vertices_to_ours_mm: {mean: 0.0084, rms: 0.0278, p95: 0.0189, max: 0.286, within_0p05: 0.962, within_0p1: 0.9737}
-  lesker_surface_to_ours_mm: {mean: 0.0392, p95: 0.2126, max: 0.4496}
+    flips and turns, then the turn by whole hole pitches (60 deg steps) with the smallest mean distance, so the leak-check grooves
+    line up as well as the holes; distances from Lesker's mesh vertices (on the true surface) and from 200,000 points sampled on
+    Lesker's triangles (faceting adds up to the chord sagitta) to our surface
+  lesker_vertices_to_ours_mm: {mean: 0.0052, rms: 0.0139, p95: 0.0133, max: 0.2799, within_0p05: 0.9833, within_0p1: 0.9919}
+  lesker_surface_to_ours_mm: {mean: 0.0409, p95: 0.2154, max: 0.3859}
   bbox_ours_mm: 12.700 x 69.088 x 69.088
   bbox_lesker_mm: 12.700 x 69.094 x 69.099
-  remaining: the clocking of the hole pattern (ours straddles +x, Lesker's has a hole on +x) is undone by the registration's turn;
-    no Lesker vertex is more than 0.29 mm from ours
+  remaining: the clocking of the hole pattern (ours straddles +x, Lesker's has a hole on +x) is undone by the registration's turn.
+    No Lesker vertex is more than 0.28 mm from ours, and 99.2 % are within 0.1 mm, with the OD groove drawn as measured (an arc
+    r 0.508 cut 0.254 deep, 0.883 wide; circle fit rms 0.001 mm)
 joints:
 - {joint: FN-0275 fixed end to F0275X000N blank, gasket: GA-0275, knives: fixed / fixed, penetration_mm: 0.356 / 0.356, copper_between_tips_mm: '1.321',
   crush_pct: '35.0', knife_offset_mm: '0.000', gasket_to_wall_mm: '0.062', hand_tight_gap_mm: '0.711', ok: 'yes'}

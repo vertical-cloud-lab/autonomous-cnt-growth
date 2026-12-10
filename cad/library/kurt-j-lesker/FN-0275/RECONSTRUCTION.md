@@ -26,18 +26,19 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 | fixed flange bolt holes | 6 x 6.731 through, 0.508 x 45 deg chamfer both ends |  | +-0.01 (S3, measured at mid-depth); catalog 0.265 in. | S3, S1 | high |
 | fixed flange hole clocking | holes straddle +x (30 deg off +x for 6 holes, 22.5 deg for 8) |  | exact (S3; the DN40 blank's own model has one hole on +x, a turn no mating part depends on) | S3 | high |
 | fixed flange leak-check grooves | 2, at 0 and 180 deg (between holes), round floor r 2.362, 0.787 deep, recess to OD |  | +-0.02 (S3) | S3, S6 | high |
-| fixed flange OD edge chamfers and OD groove | 0.508 x 45 deg both edges; groove r 0.445 at mid-thickness |  | +-0.01 (S3) | S3 | high (Lesker's detailed models); absent on its simplified ones |
+| fixed flange OD edge chamfers and OD groove | 0.508 x 45 deg both edges; groove at mid-thickness: an arc r 0.508 cut 0.254 deep (0.880 wide) |  | +-0.01 (S3); the groove +-0.005 (circle fit to S3 vertices, rms 0.001 to 0.003) | S3 | high (Lesker's detailed models); absent on its simplified ones |
 | rotatable bolt ring thickness | 12.7 | 0.5 | +-0.005 (S3) | S3 | high |
 | bolt ring counterbore (knife ring seat) | 48.308 x 7.620 deep |  | +-0.01 (S3) | S3 | high |
 | knife ring OD | 48.209 | 1.898 | +-0.01 (S3) | S3 | high |
 | knife ring tip below the face | 0.635 | 0.025 | +-0.005 (S3; 0.025 in. against 0.026 on fixed flanges) | S3 | high |
 | bolt ring back bore | 45.212 | 1.78 | +-0.01 (S3) | S3 | high |
 | knife ring tube socket | 38.608 x 2.311 deep |  | +-0.01 (S3) | S3 | high |
+| bolt ring leak-check grooves | 2 across the bolt ring's face, as on the fixed flange (round floor r 2.362, 0.787 deep) |  | +-0.02 (S3: FN-0275's rotatable ring, 0.785 deep) | S3 | high on DN40 (FN-0275's model); DN63 by the same rule (Lesker's C6-0450 model simplifies its rings) |
 
 ## Validation
 
-- **Lesker's render** ([FN-0275.png](https://www.lesker.com/inline3D/FN-0275.png), 1000 x 1000, check-only): orthographic camera, 6.2932 px/mm (0.1589 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.9991, ours 0.9986. Contour error of ours: mean 0.15 px, p95 1.0 px, max 2.8 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.041, p95 0.2532, max 0.7908 mm; 86.2 % within 0.1 mm. Envelope ours 69.088 x 69.088 x 125.197, Lesker's 69.094 x 69.099 x 125.197 mm. 2.6 % of Lesker's vertices are more than 0.3 mm from ours: at the tube ends inside both sockets (r 19.5, z -5.5 to -6 and -119 to -119.5: 490 vertices, mean 0.35, max 0.64): Lesker's sockets have a relief groove at the floor, 0.377 deep radially and 1.0 tall (a 32 deg lower flank and a rounded top), which ours leaves out (internal weld prep, nothing mates on it) and in the fixed flange's leak-check grooves (up to 0.80): Lesker's grooves sit at 60 and 240 deg in this registration, one hole pitch from ours, which is the same flange turned by the 6-fold hole symmetry.
+- **Lesker's render** ([FN-0275.png](https://www.lesker.com/inline3D/FN-0275.png), 1000 x 1000, check-only): orthographic camera, 6.2932 px/mm (0.1589 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.9991, ours 0.9986. Contour error of ours: mean 0.15 px, p95 1.0 px, max 1.0 px.
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0349, p95 0.2093, max 0.6866 mm; 88.1 % within 0.1 mm. Envelope ours 69.088 x 69.088 x 125.197, Lesker's 69.094 x 69.099 x 125.197 mm. 2.1 % of Lesker's vertices are more than 0.3 mm from ours, nearly all at the tube ends inside both sockets (r 18.5 to 19.5, z -5.5 to -6, -12.5 and -119 to -120: 525 vertices, mean 0.36, max 0.65): Lesker's sockets have a relief groove at the floor, 0.377 deep radially and 1.0 tall (a 32 deg lower flank and a rounded top), which ours leaves out (internal weld prep, nothing mates on it). The leak-check grooves of both faces line up at 0 and 180 deg once the registration takes the hole-pitch turn that fits best: Lesker's rotatable bolt ring has the fixed flange's two grooves (0.785 deep), and so does ours.
 
 ## Joints (faces meet)
 

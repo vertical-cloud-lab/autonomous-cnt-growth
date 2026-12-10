@@ -22,12 +22,12 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 | bolt holes | 6 x 6.731 through, 0.508 x 45 deg chamfer both ends |  | +-0.01 (S3, measured at mid-depth); catalog 0.265 in. | S3, S1 | high |
 | hole clocking | holes straddle +x (30 deg off +x for 6 holes, 22.5 deg for 8) |  | exact (S3; the DN40 blank's own model has one hole on +x, a turn no mating part depends on) | S3 | high |
 | leak-check grooves | 2, at 0 and 180 deg (between holes), round floor r 2.362, 0.787 deep, recess to OD |  | +-0.02 (S3) | S3, S6 | high |
-| OD edge chamfers and OD groove | 0.508 x 45 deg both edges; groove r 0.445 at mid-thickness |  | +-0.01 (S3) | S3 | high (Lesker's detailed models); absent on its simplified ones |
+| OD edge chamfers and OD groove | 0.508 x 45 deg both edges; groove at mid-thickness: an arc r 0.508 cut 0.254 deep (0.880 wide) |  | +-0.01 (S3); the groove +-0.005 (circle fit to S3 vertices, rms 0.001 to 0.003) | S3 | high (Lesker's detailed models); absent on its simplified ones |
 
 ## Validation
 
-- **Lesker's render** ([F0275X000N.png](https://www.lesker.com/inline3D/F0275X000N.png), 1000 x 1000, check-only): orthographic camera, 10.1472 px/mm (0.0985 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.999, ours 0.9987. Contour error of ours: mean 0.17 px, p95 1.0 px, max 1.0 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0084, p95 0.0189, max 0.286 mm; 97.4 % within 0.1 mm. Envelope ours 12.700 x 69.088 x 69.088, Lesker's 12.700 x 69.094 x 69.099 mm. The clocking of the hole pattern (ours straddles +x, Lesker's has a hole on +x) is undone by the registration's turn; no Lesker vertex is more than 0.29 mm from ours.
+- **Lesker's render** ([F0275X000N.png](https://www.lesker.com/inline3D/F0275X000N.png), 1000 x 1000, check-only): orthographic camera, 10.1472 px/mm (0.0985 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.999, ours 0.9987. Contour error of ours: mean 0.18 px, p95 1.0 px, max 1.0 px.
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0052, p95 0.0133, max 0.2799 mm; 99.2 % within 0.1 mm. Envelope ours 12.700 x 69.088 x 69.088, Lesker's 12.700 x 69.094 x 69.099 mm. The clocking of the hole pattern (ours straddles +x, Lesker's has a hole on +x) is undone by the registration's turn. No Lesker vertex is more than 0.28 mm from ours, and 99.2 % are within 0.1 mm, with the OD groove drawn as measured (an arc r 0.508 cut 0.254 deep, 0.883 wide; circle fit rms 0.001 mm).
 
 ## Joints (faces meet)
 

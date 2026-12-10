@@ -25,16 +25,16 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 | CF face seal recess diameter | 82.55 | 3.25 | +-0.01 (S3); ISO 82.50 | S3, S6, S7 | high |
 | CF face recess depth at the wall | 1.631 | 0.064 | derived from the tip depth, the 20 deg outer flank and the recess diameter | S3, S6 | high |
 | CF face bolt circle | 92.151 | 3.628 | +-0.01 (S3 hole axes) | S3, S1 | high |
-| CF face bolt holes | 8 x 8.433 through, 0.508 x 45 deg chamfer both ends |  | +-0.01 (S3, measured at mid-depth); catalog 0.332 in. | S3, S1 | high |
+| CF face bolt holes | 8 x 8.433 through, 0.254 x 45 deg chamfer both ends |  | +-0.01 (S3, measured at mid-depth; the chamfer is this part's own, Lesker's other flanges have 0.508); catalog 0.332 in. | S3, S1 | high |
 | CF face hole clocking | holes straddle +x (30 deg off +x for 6 holes, 22.5 deg for 8) |  | exact (S3; the DN40 blank's own model has one hole on +x, a turn no mating part depends on) | S3 | high |
 | CF face leak-check grooves | 2, at 90 and 270 deg (between holes), round floor r 2.070, 0.787 deep, recess to OD |  | +-0.02 (S3) | S3, S6 | high |
-| CF face OD edge chamfers and OD groove | 0.508 x 45 deg both edges; groove r 0.445 at mid-thickness |  | +-0.01 (S3) | S3 | high (Lesker's detailed models); absent on its simplified ones |
+| CF face OD edge chamfers and OD groove | 0.508 x 45 deg both edges; groove at mid-thickness: an arc r 1.016 cut 0.254 deep (1.344 wide) |  | +-0.01 (S3); the groove +-0.005 (circle fit to S3 vertices, rms 0.001 to 0.003) | S3 | high (Lesker's detailed models); absent on its simplified ones |
 
 ## Validation
 
-- **Lesker's render** ([F0450XQF40.png](https://www.lesker.com/inline3D/F0450XQF40.png), 1000 x 1000, check-only): orthographic camera, 5.9461 px/mm (0.1682 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.999, ours 0.9912 (0.9989 with the features Lesker's model leaves out turned off). Contour error of ours: mean 1.12 px, p95 2.2 px, max 2.8 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.1095, p95 0.3628, max 0.8211 mm; 48.3 % within 0.1 mm. Envelope ours 49.657 x 113.538 x 113.538, Lesker's 49.657 x 113.538 x 113.538 mm. Lesker's model of this part leaves out the knife edge and recess profile and the OD chamfers and groove; drawn that way, 95 % of Lesker's vertices are within 0.25 mm of ours (p95 0.246) and only 15 are more than 0.3 mm away: 12 at the tube-to-flange joint on the back (r 19, z -17.5, 0.36) and single vertices at the OD and recess edges (up to 0.82).
-- Drawn the way Lesker's model simplifies it: mean 0.0415, p95 0.2458, max 0.7974 mm; 82.3 % within 0.1 mm.
+- **Lesker's render** ([F0450XQF40.png](https://www.lesker.com/inline3D/F0450XQF40.png), 1000 x 1000, check-only): orthographic camera, 5.9461 px/mm (0.1682 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.999, ours 0.9914 (0.9989 with the features Lesker's model leaves out turned off). Contour error of ours: mean 1.11 px, p95 2.2 px, max 2.8 px.
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0447, p95 0.363, max 0.7909 mm; 85.0 % within 0.1 mm. Envelope ours 49.657 x 113.538 x 113.538, Lesker's 49.657 x 113.538 x 113.538 mm. Lesker's model of this part leaves out the knife edge and recess profile and the OD chamfers and groove (708 vertices at the OD edges, r 57, 0.37 from our chamfers); its holes have 0.254 x 45 deg chamfers, which ours now has. Drawn as Lesker draws it, 91.7 % of Lesker's vertices are within 0.1 mm of ours (p95 0.130) and only 24 are more than 0.3 mm away: 16 at the tube-to-flange joint on the back (r 19, z -17.5, 0.36) and 8 at the recess and OD edges (up to 0.80).
+- Drawn the way Lesker's model simplifies it: mean 0.0201, p95 0.1298, max 0.8249 mm; 91.6 % within 0.1 mm.
 
 ## Joints (faces meet)
 

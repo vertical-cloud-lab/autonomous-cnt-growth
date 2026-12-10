@@ -17,6 +17,7 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 | seal recess diameter | 82.547 | 3.25 | +-0.01 (S3) | S3 | high |
 | bolt circle, holes | 92.151; 8 x 8.433 through, no chamfers |  | +-0.01 (S3) | S3, S1 | high |
 | leak-check grooves | 2 at 90 and 270 deg, round floor r 1.865, 0.75 deep |  | +-0.02 (S3) | S3, S2 | high |
+| OD groove | at mid-thickness: an arc r 1.041 cut 0.254 deep (1.359 wide) |  | +-0.005 (circle fit to S3 vertices, rms 0.007: r 1.041, 0.252 deep) | S3 | high |
 | vacuum-side bore | 70.127 | 2.761 | +-0.01 (S3) | S3 | high |
 | air-side bore and counterbore | 74.371 (2.928 in.), step at z = -5.918; counterbore 78.209 x 1.803 (3.0791 x 0.071 in.) |  | +-0.01 (S3) | S3 | high |
 | glass disc | 63.477 x 3.632 (2.4991 x 0.143 in.) |  | +-0.01 (S3); S1 window 0.140 in. (3.5) | S3, S1 | high |
@@ -26,8 +27,8 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 
 ## Validation
 
-- **Lesker's render** ([VPZL-450.png](https://www.lesker.com/inline3D/VPZL-450.png), 1000 x 1000, check-only): orthographic camera, 6.1423 px/mm (0.1628 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.9984, ours 0.9982. Contour error of ours: mean 0.25 px, p95 1.0 px, max 1.4 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0418, p95 0.2265, max 0.7784 mm; 89.0 % within 0.1 mm. Envelope ours 17.272 x 114.300 x 114.300, Lesker's 17.272 x 114.300 x 114.300 mm. 3.5 % of Lesker's vertices are more than 0.3 mm from ours: on the Kovar sleeve's neck (r 34.5, z -8.5: 290 vertices, mean 0.49) and around it (r 34 to 35, z -5 to -8), and in one leak-check groove (up to 0.75): Lesker's grooves sit at 135 and 315 deg in this registration, one hole pitch from ours (90 and 270), the same flange turned by the 8-fold hole symmetry.
+- **Lesker's render** ([VPZL-450.png](https://www.lesker.com/inline3D/VPZL-450.png), 1000 x 1000, check-only): orthographic camera, 6.1423 px/mm (0.1628 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.9984, ours 0.9985. Contour error of ours: mean 0.21 px, p95 1.0 px, max 1.0 px.
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0367, p95 0.1796, max 0.7626 mm; 90.9 % within 0.1 mm. Envelope ours 17.272 x 114.300 x 114.300, Lesker's 17.272 x 114.300 x 114.300 mm. 3.3 % of Lesker's vertices are more than 0.3 mm from ours: on the Kovar sleeve's neck (r 34 to 36, z -5 to -8.5: about 390 vertices, mean 0.46, max 0.52) and at the recess wall's edge (r 41.5, z 0 to -1.5: 8, up to 0.78). The leak-check grooves line up (90 and 270 deg) once the registration takes the best hole-pitch turn, and the OD groove is drawn as measured (an arc r 1.041 cut 0.252 deep, 1.359 wide).
 
 ## Joints (faces meet)
 

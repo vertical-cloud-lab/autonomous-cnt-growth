@@ -28,6 +28,8 @@ VENDOR, PN = "kurt-j-lesker", "F0450XQF63"
 S = CF.SIZES["DN63CF"]
 A = CF._in(4.315)                       # 109.601 CF face to ISO face, measured
 TUBE_OD, WALL = CF._in(2.500), CF._in(0.065)
+HOLE_CH = CF._in(0.010)                 # 0.254 x 45 deg at both ends of each clearance hole, measured on this
+                                        # part's model (Lesker's other DN63 flanges have 0.020 in.)
 ISO_OD, ISO_T, ISO_CB, ISO_CB_DEPTH = CF._in(3.740), CF._in(0.470), CF._in(2.7561), CF._in(0.110)
 ISO_BORE, ISO_SOCKET = CF._in(2.440), (CF._in(2.5101), CF._in(0.220))
 CLAW_GROOVE = (CF._in(1.575), CF._in(1.771), CF._in(0.080))   # back-face groove: inner r, outer r, depth
@@ -40,7 +42,7 @@ DATUMS = dict(cf_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0],
 
 
 def reconstruction() -> cq.Workplane:
-    cf = CF.fixed("DN63CF")
+    cf = CF.fixed("DN63CF", hole_ch=HOLE_CH)
     z_top = -S["t"] + S["socket_l"]                          # tube end in the CF socket
     z0 = -A
     ri, ro, gd = CLAW_GROOVE

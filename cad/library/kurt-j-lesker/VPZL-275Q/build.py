@@ -72,7 +72,7 @@ def flange_body() -> cq.Workplane:
                          (0, T + 1)]))
     r0, r1, d = FLOOR_GROOVE
     fl = fl.cut(libcad.ring(r1, r0, FLOOR_Z - 0.01, FLOOR_Z + d))
-    fl = fl.cut(CF.flip(CF.od_groove(OD, T, CF.SIZES[SIZE]["od_groove_r"]), 0.0))
+    # no OD groove: Lesker's model of this viewport has a plain OD from chamfer to chamfer
     fl = fl.cut(CF._wp([CF._hole_cutter(HOLE / 2, 0.0, T, 0.0, x, y) for x, y in hole_points()]))   # square-edged
     return fl.cut(CF.flip(CF.leak_slots(SIZE, KNIFE, OD, angles=(90.0, 270.0), r=SLOT_R, depth=SLOT_DEPTH), 0.0))
 

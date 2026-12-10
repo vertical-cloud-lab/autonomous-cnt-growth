@@ -25,19 +25,20 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 | fixed flanges bolt holes | 8 x 8.433 through, 0.508 x 45 deg chamfer both ends |  | +-0.01 (S3, measured at mid-depth); catalog 0.332 in. | S3, S1 | high |
 | fixed flanges hole clocking | holes straddle +x (30 deg off +x for 6 holes, 22.5 deg for 8) |  | exact (S3; the DN40 blank's own model has one hole on +x, a turn no mating part depends on) | S3 | high |
 | fixed flanges leak-check grooves | 2, at 90 and 270 deg (between holes), round floor r 2.070, 0.787 deep, recess to OD |  | +-0.02 (S3) | S3, S6 | high |
-| fixed flanges OD edge chamfers and OD groove | 0.508 x 45 deg both edges; groove r 0.445 at mid-thickness |  | +-0.01 (S3) | S3 | high (Lesker's detailed models); absent on its simplified ones |
+| fixed flanges OD edge chamfers and OD groove | 0.508 x 45 deg both edges; groove at mid-thickness: an arc r 1.016 cut 0.254 deep (1.344 wide) |  | +-0.01 (S3); the groove +-0.005 (circle fit to S3 vertices, rms 0.001 to 0.003) | S3 | high (Lesker's detailed models); absent on its simplified ones |
 | rotatable bolt ring thickness | 19.05 | 0.75 | +-0.005 (S3) | S3 | high |
 | bolt ring counterbore (knife ring seat) | 82.547 x 12.700 deep |  | +-0.01 (S3) | S3 | high |
 | knife ring OD | 82.448 | 3.246 | +-0.01 (S3) | S3 | high |
 | knife ring tip below the face | 0.66 | 0.026 | +-0.005 (S3; 0.025 in. against 0.026 on fixed flanges) | S3 | high |
 | bolt ring back bore | 72.392 | 2.85 | +-0.01 (S3) | S3 | high |
 | knife ring tube socket | 64.008 x 3.175 deep |  | +-0.01 (S3) | S3 | high |
+| bolt ring leak-check grooves | 2 across the bolt ring's face, as on the fixed flange (round floor r 2.070, 0.787 deep) |  | +-0.02 (S3: FN-0275's rotatable ring, 0.785 deep) | S3 | high on DN40 (FN-0275's model); DN63 by the same rule (Lesker's C6-0450 model simplifies its rings) |
 
 ## Validation
 
 - **Lesker's render** ([C6-0450.png](https://www.lesker.com/inline3D/C6-0450.png), 1000 x 1000, check-only): orthographic camera, 2.7539 px/mm (0.3631 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.9976, ours 0.9932 (0.9972 with the features Lesker's model leaves out turned off). Contour error of ours: mean 0.84 px, p95 1.4 px, max 6.39 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.1281, p95 0.373, max 1.6688 mm; 54.7 % within 0.1 mm. Envelope ours 209.550 x 209.550 x 209.550, Lesker's 209.550 x 209.550 x 209.550 mm. Lesker's cube model simplifies its fixed flanges (flat recess floor at the inner-floor depth, no knife edge, square OD edges); drawn that way, 68 % of Lesker's vertices are within 0.1 mm of ours and 87 % within 0.25 mm. What is left is at the knife ring and recess of the rotatable ports (0.5 to 0.7 mm, Lesker's simplified rings) and at the tube-to-flange joints (0.8 to 0.9 mm, weld preps), where ours follows Lesker's detailed DN63 flange models.
-- Drawn the way Lesker's model simplifies it: mean 0.0919, p95 0.2586, max 1.7932 mm; 68.3 % within 0.1 mm.
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.128, p95 0.3707, max 1.7875 mm; 54.1 % within 0.1 mm. Envelope ours 209.550 x 209.550 x 209.550, Lesker's 209.550 x 209.550 x 209.550 mm. Lesker's cube model simplifies its fixed flanges (flat recess floor at the inner-floor depth, no knife edge, square OD edges, no OD groove) and its rotatable bolt rings (square edges, no grooves); drawn that way, 69 % of Lesker's vertices are within 0.1 mm of ours and 87 % within 0.25 mm. What is left is at every port's knife edge and recess (r 38.5 to 42 from the port's axis, within 1.5 mm of its face: 0.5 to 1.2 mm, where Lesker's cube draws simplified faces and rings) and at the tube-to-flange joints (r 31 to 32: 0.35 to 1.8 mm, weld preps); ours follows Lesker's detailed DN63 flange models there.
+- Drawn the way Lesker's model simplifies it: mean 0.0954, p95 0.2636, max 1.7941 mm; 68.7 % within 0.1 mm.
 
 ## Joints (faces meet)
 

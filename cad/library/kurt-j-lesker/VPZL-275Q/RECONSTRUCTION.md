@@ -13,6 +13,7 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 | flange OD | 69.847 | 2.75 | +-0.01 (S3: 2.7499 in.; another maker's flange, not Lesker's 2.720) | S3 | high |
 | thickness | 12.7 | 0.5 | +-0.005 (S3) | S3 | high |
 | OD chamfers | 0.813 | 0.032 | +-0.01 (S3: 0.032 in.) | S3 | high |
+| OD groove | none: a plain OD from chamfer to chamfer |  | exact (S3: vertex rings at r 34.925 from z 0.81 to 11.89) | S3 | high |
 | bolt circle, holes | 58.725; 6 x 6.731 through, no chamfers, one on +x |  | +-0.01 (S3) | S3 | high |
 | knife-edge (tip) diameter | 41.913 | 1.65 | +-0.01 (S3); ISO 41.90 +-0.1 | S3, S6 | high |
 | knife tip below the face | 0.66 | 0.026 | +-0.005 (S3) | S3 | high |
@@ -28,8 +29,8 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 
 ## Validation
 
-- **Lesker's render** ([VPZL-275Q.png](https://www.lesker.com/inline3D/VPZL-275Q.png), 1000 x 1000, check-only): orthographic camera, 10.0182 px/mm (0.0998 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.9973, ours 0.997. Contour error of ours: mean 0.37 px, p95 1.0 px, max 2.8 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0218, p95 0.1491, max 0.6635 mm; 92.8 % within 0.1 mm. Envelope ours 12.700 x 69.826 x 69.848, Lesker's 12.700 x 69.850 x 69.850 mm. Only 9 of Lesker's 10,782 vertices are more than 0.3 mm from ours: at the recess wall's edge (r 24, z 0 to 0.5, up to 0.66) and at the sleeve's step (r 20 to 21, z 2 to 7, up to 0.41). Lesker's leak-check grooves are at 90 and 270 deg.
+- **Lesker's render** ([VPZL-275Q.png](https://www.lesker.com/inline3D/VPZL-275Q.png), 1000 x 1000, check-only): orthographic camera, 10.0182 px/mm (0.0998 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.9973, ours 0.997. Contour error of ours: mean 0.38 px, p95 1.0 px, max 2.8 px.
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0223, p95 0.1478, max 0.6598 mm; 92.8 % within 0.1 mm. Envelope ours 12.700 x 69.826 x 69.848, Lesker's 12.700 x 69.850 x 69.850 mm. Only 7 of Lesker's 10,782 vertices are more than 0.3 mm from ours: at the recess wall's edge (r 24, z 0, 0.66) and at the sleeve's step (r 19.5 to 20.5, z 6.5 to 7.5, up to 0.34). Lesker's model of this viewport has a plain OD from chamfer to chamfer (no OD groove), and so has ours. Lesker's leak-check grooves are at 90 and 270 deg.
 
 ## Joints (faces meet)
 

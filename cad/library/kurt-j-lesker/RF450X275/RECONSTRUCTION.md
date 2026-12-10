@@ -23,7 +23,7 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 | DN63 face bolt holes | 8 x 8.433 through, 0.508 x 45 deg chamfer both ends |  | +-0.01 (S3, measured at mid-depth); catalog 0.332 in. | S3, S1 | high |
 | DN63 face hole clocking | holes straddle +x (30 deg off +x for 6 holes, 22.5 deg for 8) |  | exact (S3; the DN40 blank's own model has one hole on +x, a turn no mating part depends on) | S3 | high |
 | DN63 face leak-check grooves | 2, at 90 and 270 deg (between holes), round floor r 2.070, 0.787 deep, recess to OD |  | +-0.02 (S3) | S3, S6 | high |
-| DN63 face OD edge chamfers and OD groove | 0.508 x 45 deg both edges; groove r 0.445 at mid-thickness |  | +-0.01 (S3) | S3 | high (Lesker's detailed models); absent on its simplified ones |
+| DN63 face OD edge chamfers and OD groove | 0.508 x 45 deg both edges; groove at mid-thickness: an arc r 1.016 cut 0.254 deep (1.344 wide) |  | +-0.01 (S3); the groove +-0.005 (circle fit to S3 vertices, rms 0.001 to 0.003) | S3 | high (Lesker's detailed models); absent on its simplified ones |
 | DN40 face knife-edge (tip) diameter | 41.91 | 1.65 | +-0.01 (S3 vertex cluster); ISO/TS 3669-2 41.90 +-0.1 | S3, S6 | high |
 | DN40 face knife tip below the face | 0.66 | 0.026 | +-0.005 (S3 planar level); ISO 0.65 +-0.05 | S3, S6 | high |
 | DN40 face inner floor below the face | 1.168 | 0.046 | +-0.005 (S3); ISO 1.2 +-0.1 | S3, S6 | high |
@@ -32,14 +32,13 @@ Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3,
 | DN40 face recess depth at the wall | 1.816 | 0.071 | derived from the tip depth, the 20 deg outer flank and the recess diameter | S3, S6 | high |
 | DN40 face bolt circle | 58.725 | 2.312 | +-0.01 (S3 hole axes) | S3, S1 | high |
 | DN40 face hole clocking | holes straddle +x (30 deg off +x for 6 holes, 22.5 deg for 8) |  | exact (S3; the DN40 blank's own model has one hole on +x, a turn no mating part depends on) | S3 | high |
-| DN40 face OD edge chamfers and OD groove | 0.508 x 45 deg both edges; groove r 0.445 at mid-thickness |  | +-0.01 (S3) | S3 | high (Lesker's detailed models); absent on its simplified ones |
 | DN40 face tapped holes | 6 x 1/4-28 blind: full thread 9.525 deep, tap drill 5.367 to 11.976 deep plus a 118 deg point, 6.350 x 90 deg entry countersink |  | +-0.01 (S3: the model shows the drill, its point and the thread length) | S3, S2 | high |
 | DN40 face leak-check grooves | none (Lesker's model has none on the tapped side) |  | exact (S3) | S3 | high |
 
 ## Validation
 
 - **Lesker's render** ([RF450X275.png](https://www.lesker.com/inline3D/RF450X275.png), 1000 x 1000, check-only): orthographic camera, 6.1871 px/mm (0.1616 mm/px), principal point at the center, no skew or distortion, fitted on Lesker's own mesh. Silhouette IoU: Lesker's mesh 0.9982, ours 0.9979. Contour error of ours: mean 0.23 px, p95 1.0 px, max 1.4 px.
-- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0147, p95 0.0928, max 0.8067 mm; 95.8 % within 0.1 mm. Envelope ours 17.272 x 113.538 x 113.538, Lesker's 17.272 x 113.538 x 113.538 mm. Only 22 of Lesker's 15,105 vertices are more than 0.3 mm from ours: at the DN63 recess wall's edge (r 41.5, z 0 to -1.5, up to 0.80), on the DN63 knife's inner flank (r 38.5, z -1.0, up to 0.53) and at the DN40 knife and recess (r 21 to 24, z -16 to -16.5, up to 0.43). The leak-check grooves (90 and 270 deg) and the tapped holes match.
+- **3D deviation from Lesker's mesh** (vertices to our surface after ICP): mean 0.0134, p95 0.0625, max 0.7946 mm; 96.9 % within 0.1 mm. Envelope ours 17.272 x 113.538 x 113.538, Lesker's 17.272 x 113.538 x 113.538 mm. Only 13 of Lesker's 15,105 vertices are more than 0.3 mm from ours: at the DN63 recess wall's edge (r 41.5, z 0 to -1.5, up to 0.81), on the DN63 knife's inner flank (r 38.5, z -1.0, up to 0.43) and at the DN40 knife and recess (r 21 to 24, z -16 to -17, up to 0.36). The leak-check grooves (90 and 270 deg), the OD groove (an arc r 1.014 cut 0.253 deep on Lesker's model; ours r 1.016, 0.254) and the tapped holes match.
 
 ## Joints (faces meet)
 

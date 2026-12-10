@@ -44,7 +44,7 @@ def reconstruction() -> cq.Workplane:
     body = body.cut(CF.recess_cutter(kb, BORE / 2, BIG["bore_round"]))
     body = body.cut(CF.flip(CF.recess_cutter(ks, BORE / 2, SMALL["bore_round"]), -T))
     body = body.cut(cq.Workplane("XY").circle(BORE / 2).extrude(T + 2).translate((0, 0, -T - 1)))
-    body = body.cut(CF.od_groove(OD, T, BIG["od_groove_r"]))
+    body = body.cut(CF.od_groove(OD, T, BIG["od_groove_r"], BIG["od_groove_depth"]))
     body = body.cut(CF.clearance_holes("DN63CF", 0.0, -T))
     body = body.cut(CF.tapped_holes("DN40CF", z_face=-T, direction=1.0))
     return body.cut(CF.leak_slots("DN63CF", kb, OD))

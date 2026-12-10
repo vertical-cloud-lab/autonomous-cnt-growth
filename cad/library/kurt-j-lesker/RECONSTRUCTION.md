@@ -24,6 +24,7 @@ reconstruction ([`RECONSTRUCTION-KF-ISO.md`](RECONSTRUCTION-KF-ISO.md)).
 | S5 validation | 15:40 to 16:22 | 3D deviation from Lesker's meshes, orthographic cameras of Lesker's renders, hex chamfers fixed |
 | S6 renders, clip | 16:23 to 16:33 | [`render_cf.py`](render_cf.py), 15 `render.png` and an unlisted clip |
 | S7 records | 16:35 to 17:00 | 15 `part.yaml`, 15 part notes and this file |
+| S8 refinement | 17:12 to 17:35 | Four details where a part's own mesh disagreed with ours, each measured and fixed (below); records, renders and this file regenerated |
 
 ## Sources
 
@@ -82,14 +83,15 @@ No third-party photo, frame, video, mesh or render is committed. Each one is cit
 | Thickness, fixed flange | 12.700 | 17.272 | +-0.005 | S3, S1 |
 | Rotatable bolt ring thickness | 12.700 | 19.050 | +-0.005 | S3 |
 | Bolt circle | 58.725 | 92.151 | +-0.01 | S3, S1 |
-| Clearance holes | 6 x 6.731, 0.508 chamfers | 8 x 8.433, 0.508 chamfers | +-0.01 | S3, S1; V1 0.264 to 0.266 in. |
+| Clearance holes | 6 x 6.731, 0.508 x 45 deg chamfers both ends | 8 x 8.433, 0.508 chamfers (F0450XQF40 and F0450XQF63: 0.254; VPZL-450: none) | +-0.01 | S3, S1; V1 0.264 to 0.266 in. |
 | Knife-edge diameter | 41.910 | 77.216 (VPZL-450: 76.736) | +-0.01 | S3; ISO 41.90 / 77.20 +-0.1 |
 | Knife tip below the face | 0.660 (rotatable ring 0.635) | 0.660 | +-0.005 | S3; ISO 0.65 +-0.05 |
 | Inner floor below the face | 1.168 (VPZL-275Q 1.295) | 1.168 | +-0.005 | S3; ISO 1.2 +-0.1 |
 | Knife flanks | outer 20 deg to the face, inner 20 deg to the axis (VPZL-275Q inner 0) | same | +-0.5 deg | S3, S6 |
 | Seal recess diameter | 48.260 (VPZL-275Q 48.311) | 82.550 | +-0.01 | S3; ISO 48.30 +0.2/0, 82.50; V1 1.902 to 1.904 in. |
 | Recess depth at the wall | 1.816 | 1.631 | derived | S3, S6 |
-| Leak-check grooves | 2 on +-x, r 2.362, 0.787 deep | 2 on +-y, r 2.070, 0.787 deep | +-0.02 | S3, S6 |
+| Leak-check grooves | 2 on +-x, r 2.362, 0.787 deep; the same two on a rotatable bolt ring | 2 on +-y, r 2.070, 0.787 deep | +-0.02 | S3, S6; FN-0275's rotatable ring 0.785 deep |
+| OD groove at mid-thickness | an arc r 0.508 cut 0.254 deep (0.883 wide) | an arc r 1.016 cut 0.254 deep (1.344 wide); VPZL-450 r 1.041; VPZL-275Q none | +-0.005 | S3 circle fits, rms 0.001 to 0.007 |
 | Bore; tube socket | 36.576; 38.357 x 7.391 | 61.976; 63.754 x 7.747 | +-0.01 | S3 |
 | Tube OD x wall | 38.100 x 1.651 | 63.500 x 1.651 | +-0.01 | S3, S1 |
 | Gasket GA (OFHC) | 48.136 x 36.833 x 2.032 | 82.319 x 63.652 x 2.032 | +-0.01 | S3, S1 |
@@ -120,18 +122,18 @@ Lesker's own mesh. Contour error is the symmetric distance between silhouette ed
 
 | Part | Render scale (mm/px) | IoU, Lesker's own mesh | IoU, ours | Contour error, ours: mean / p95 / max (px) | 3D: Lesker's vertices to ours, mean / p95 / max (mm) | Within 0.1 mm |
 |---|---|---|---|---|---|---|
-| C6-0450 | 0.363 | 0.9976 | 0.9932 (0.9972 simplified as Lesker's) | 0.84 / 1.40 / 6.4 | 0.128 / 0.373 / 1.67 (0.092 / 0.259 / 1.79) | 54.7 % |
-| F0275X000N | 0.099 | 0.9990 | 0.9987 | 0.17 / 1.00 / 1.0 | 0.008 / 0.019 / 0.29 | 97.4 % |
-| F0450XQF40 | 0.168 | 0.9990 | 0.9912 (0.9989 simplified as Lesker's) | 1.12 / 2.20 / 2.8 | 0.110 / 0.363 / 0.82 (0.042 / 0.246 / 0.80) | 48.3 % |
-| F0450XQF63 | 0.195 | 0.9983 | 0.9976 | 0.31 / 1.00 / 2.0 | 0.080 / 0.220 / 0.85 | 64.3 % |
-| FN-0275 | 0.159 | 0.9991 | 0.9986 | 0.15 / 1.00 / 2.8 | 0.041 / 0.253 / 0.79 | 86.2 % |
+| C6-0450 | 0.363 | 0.9976 | 0.9932 (0.9972 simplified as Lesker's) | 0.84 / 1.40 / 6.4 | 0.128 / 0.371 / 1.79 (0.095 / 0.264 / 1.79) | 54.1 % |
+| F0275X000N | 0.099 | 0.9990 | 0.9987 | 0.18 / 1.00 / 1.0 | 0.005 / 0.013 / 0.28 | 99.2 % |
+| F0450XQF40 | 0.168 | 0.9990 | 0.9914 (0.9989 simplified as Lesker's) | 1.11 / 2.20 / 2.8 | 0.045 / 0.363 / 0.79 (0.020 / 0.130 / 0.82) | 85.0 % |
+| F0450XQF63 | 0.195 | 0.9983 | 0.9982 | 0.24 / 1.00 / 1.4 | 0.044 / 0.249 / 0.89 | 84.3 % |
+| FN-0275 | 0.159 | 0.9991 | 0.9986 | 0.15 / 1.00 / 1.0 | 0.035 / 0.209 / 0.69 | 88.1 % |
 | GA-0275 | 0.068 | 0.9959 | 0.9931 | 0.25 / 1.00 / 2.0 | 0.015 / 0.041 / 0.05 | 100.0 % |
 | GA-0450 | 0.117 | 0.9945 | 0.9926 | 0.24 / 1.00 / 2.0 | 0.019 / 0.057 / 0.06 | 100.0 % |
 | HBS25028138 | 0.043 | 0.9983 | 0.9941 | 0.44 / 1.40 / 2.8 | 0.010 / 0.023 / 0.11 | 96.8 % |
 | HBS31224200 | 0.060 | 0.9980 | 0.9969 | 0.20 / 1.00 / 2.0 | 0.008 / 0.015 / 0.16 | 97.0 % |
-| RF450X275 | 0.162 | 0.9982 | 0.9979 | 0.23 / 1.00 / 1.4 | 0.015 / 0.093 / 0.81 | 95.8 % |
-| VPZL-275Q | 0.100 | 0.9973 | 0.9970 | 0.37 / 1.00 / 2.8 | 0.022 / 0.149 / 0.66 | 92.8 % |
-| VPZL-450 | 0.163 | 0.9984 | 0.9982 | 0.25 / 1.00 / 1.4 | 0.042 / 0.227 / 0.78 | 89.0 % |
+| RF450X275 | 0.162 | 0.9982 | 0.9979 | 0.23 / 1.00 / 1.4 | 0.013 / 0.062 / 0.79 | 96.9 % |
+| VPZL-275Q | 0.100 | 0.9973 | 0.9970 | 0.38 / 1.00 / 2.8 | 0.022 / 0.148 / 0.66 | 92.8 % |
+| VPZL-450 | 0.163 | 0.9984 | 0.9985 | 0.21 / 1.00 / 1.0 | 0.037 / 0.180 / 0.76 | 90.9 % |
 | VZCUA38 | 0.068 | 0.9954 | 0.8826 | 4.05 / 12.06 / 16.6 | 0.441 / 1.095 / 1.10 | 61.2 % |
 
 Reading the table:
@@ -145,7 +147,23 @@ Reading the table:
   AF x cos 30. The earlier model started the cone on the across-flats circle and left the 5/16-24 set plain.
   The fix took the bolt sets' IoU from 0.976 and 0.975 to 0.994 and 0.997. It also took the p95 distance from
   Lesker's surface to ours from 0.115 and 0.119 mm to 0.027 and 0.033 mm.
-- **Remaining 3D differences** are listed in each `part.yaml` (`deviation_3d.remaining`).
+- **Refinement (S8).** Reading each remaining difference off Lesker's meshes found four details the first build had wrong:
+  - The two adapters' holes have 0.254 x 45 deg chamfers, not the 0.508 of Lesker's other DN63 flanges.
+  - The OD groove is a shallow arc, 0.254 deep: radius 0.508 on DN40 and 1.016 on DN63. The first build had a 0.445 semicircle.
+  - A rotatable bolt ring has the fixed flange's two leak-check grooves (FN-0275).
+  - The VPZL-275Q has no OD groove.
+
+  The registration now also takes the turn by whole hole pitches that fits best, so the leak-check grooves line up as well as the
+  holes (before, they could sit one or two pitches apart). Share of Lesker's vertices within 0.1 mm of ours:
+  - F0450XQF63: 64 to 84 %
+  - F0450XQF40: 48 to 85 % (83 to 92 % drawn as Lesker simplifies it)
+  - F0275X000N: 97 to 99 %
+  - FN-0275: 86 to 88 %
+  - RF450X275: 96 to 97 %
+  - VPZL-450: 89 to 91 %
+
+  F0450XQF63's IoU rose from 0.9976 to 0.9982. The joint table did not change.
+- **Remaining 3D differences** are listed, with where they are, in each `part.yaml` (`deviation_3d.remaining`). Nearly all are the socket relief grooves, the VPZL-450 sleeve's neck and the features Lesker's simplified models leave out.
 
 ## Intrinsics
 
@@ -194,6 +212,7 @@ at 19:38.67 are filmed too obliquely to measure the gap, and no clip shows a bol
 - Which C6-0450 ports rotate (-x, -y, -z), and how a rotatable flange is built (bolt ring plus knife ring).
 - The blind tapped holes: drill, point and full-thread depth.
 - The bolt-set hardware, including the hex chamfers and Lesker's 0.032 in. washers.
+- The edge details part by part: hole chamfers (0.508, 0.254 or none), the OD groove's arc (or none) and which faces carry leak-check grooves.
 - The viewports' own flange profiles, and their glass and window sizes and positions.
 
 ## Still guessed
@@ -208,6 +227,7 @@ at 19:38.67 are filmed too obliquely to measure the gap, and no clip shows a bol
   the ASME B18.3 form.
 - **VPZL-450 clear view.** The modeled glass is 63.48 across; the page says 65.0 (kept as `VIEW_SPEC`).
 - **How the copper really flows when crushed.** The model fills the gap to the recess wall first, then the bore.
+- **The C6-0450's DN63 rotatable rings:** their leak-check grooves, chamfers and OD groove follow Lesker's detailed DN40 rotatable ring and DN63 fixed flanges, because Lesker's cube model draws its rings plain.
 
 ## Hand-offs for the integration pass (not edited here)
 
@@ -233,9 +253,19 @@ at 19:38.67 are filmed too obliquely to measure the gap, and no clip shows a bol
   - The purge spacer (`design/in-situ/cad/parts/purge_spacer/build.py`) still draws the old generic knife
     (`RECESS_H` 1.0, `KNIFE_H` 0.25, `JOINT_GAP` 0.55).
 - **VPZL-450:** camera standoff and field-of-view checks should put the glass 4.801 mm behind the knife face and
-  make it 63.48 mm across.
+  make it 63.48 mm across. With these parts, `check_interfaces.py` regenerates IF-05 as "needs 145.9 (flange face 118.0)" and
+  IF-06 with an aperture radius of 31.7 (35.5 before), both still passing. The regenerated
+  `design/integrated/out/interfaces.json` is outside this folder and was not committed.
 - **Other files using these lengths:** `design/integrated/check_interfaces.py` and
   `cad/library/heatwave-labs/102746/stage.py`.
+- **Self-check (`check_all.py`, run 16:50 to 17:10 UTC):**
+  - Every growth-CAD interference it reports is one of the hand-offs above: the hardware groups against the rotatable rings
+    (1298 mm3 each), the stage flange (510.5), the gate valve's ring (98.3) and claws (110.9), and the viewport and reducer
+    hardware (3.9 to 18.7).
+  - Two failures are unrelated to this folder: gas_metering_valve against gas_brackets (234 mm3), and the robotics check, which
+    needs the FCL library.
+  - Interfaces: 6 pass, 8 open, 0 unexpected.
+  - The S8 refinement only removes material (chamfers and grooves), so it cannot add an interference.
 - **BOM:** no part number changes. The VZCUA38 and VPZL-275Q lines can link their own part pages (now in their
   `part.yaml`). No requirement or interface record was changed here.
 
@@ -249,6 +279,7 @@ please confirm it is acceptable before relying on it beyond checks.
 ## Renders and clip
 
 [`render_cf.py`](render_cf.py) draws each part's `render.png` (whole part and quarter section) from `build.py`
-alone. The turntable clip ends on a made-up DN63CF joint in section. It is up as an unlisted preliminary cut:
+alone (regenerated after S8). The turntable clip ends on a made-up DN63CF joint in section. It was cut before S8, whose
+changes (chamfers and grooves no more than 0.4 mm deep) are below the clip's resolution. It is up as an unlisted preliminary cut:
 <https://www.youtube.com/watch?v=-6j2-gpASfE> (video ID `-6j2-gpASfE`, for the playlist "Autonomous CNT growth
 instrument: design progression").

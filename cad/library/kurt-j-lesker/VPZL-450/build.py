@@ -31,6 +31,7 @@ SIZE = "DN63CF"
 S = CF.SIZES[SIZE]
 T = S["t"]                              # 17.272 (0.680 in.)
 OD = CF._in(4.500)
+OD_GROOVE = (CF._in(0.041), CF._in(0.010))  # OD groove: arc radius, depth (circle fit on Lesker's model, rms 0.007)
 KNIFE = CF.knife(SIZE, "VPZL-450")
 BORE_VAC, BORE_AIR = CF._in(2.7609), CF._in(2.928)                 # vacuum-side and air-side bores
 Z_STEP = -(T - CF._in(0.4470))                                     # -5.918: where they meet
@@ -55,7 +56,7 @@ def flange_body() -> cq.Workplane:
     fl = fl.cut(CF._rev([(0, 1), (BORE_VAC / 2, 1), (BORE_VAC / 2, Z_STEP), (BORE_AIR / 2, Z_STEP),
                          (BORE_AIR / 2, -T + CB_AIR_DEPTH), (CB_AIR / 2, -T + CB_AIR_DEPTH), (CB_AIR / 2, -T - 1),
                          (0, -T - 1)]))
-    fl = fl.cut(CF.od_groove(OD, T, S["od_groove_r"]))
+    fl = fl.cut(CF.od_groove(OD, T, OD_GROOVE[0], OD_GROOVE[1]))   # measured: r 0.041 in., 0.010 in. deep
     fl = fl.cut(CF.clearance_holes(SIZE, 0.0, -T, ch=0.0))                # square-edged holes on Lesker's model
     return fl.cut(CF.leak_slots(SIZE, KNIFE, OD, r=SLOT_R, depth=SLOT_DEPTH))
 
