@@ -1,0 +1,84 @@
+{
+ "camera": {
+  "f_px": 1910.7,
+  "principal_point_px": [
+   128.5,
+   177.5
+  ],
+  "camera_center_mm": [
+   -22.99,
+   -166.37,
+   155.65
+  ],
+  "distance_mm": 229.0,
+  "elevation_deg": 42.82,
+  "azimuth_deg": -7.87,
+  "rvec": [
+   2.36829,
+   -0.05087,
+   0.113918
+  ],
+  "tvec_mm": [
+   0.6889,
+   -10.9011,
+   228.7307
+  ]
+ },
+ "f_sd_px": 43.7,
+ "shape_mm": {
+  "t": 7.347,
+  "rs": 3.122,
+  "ls": 25.672,
+  "rc": 0.0,
+  "xl": 9.767,
+  "yl": -8.425,
+  "rl": 0.501,
+  "ll_nx": 27.232,
+  "ll_px": 26.806,
+  "rf": 9.208,
+  "tilt_nx": -0.587,
+  "tilt_px": 2.147
+ },
+ "shape_sd_mm": {
+  "t": 0.02,
+  "rs": 0.007,
+  "ls": 0.175,
+  "rc": 0.237,
+  "xl": 0.005,
+  "yl": 0.033,
+  "rl": 0.002,
+  "ll_nx": 0.095,
+  "ll_px": 0.103,
+  "rf": 0.016,
+  "tilt_nx": 0.019,
+  "tilt_px": 0.03
+ },
+ "outline_rms_px": 0.568,
+ "model_to_outline_rms_px": 0.559,
+ "interior_edges": {
+  "rim_top": {
+   "n": 238,
+   "rms_px": 0.334
+  },
+  "field_top": {
+   "n": 74,
+   "rms_px": 0.831
+  }
+ },
+ "cost": 620.748,
+ "priors": {
+  "rc": [
+   0.5,
+   1.0
+  ],
+  "ll_nx": [
+   31.75,
+   2.0
+  ],
+  "ll_px": [
+   31.75,
+   2.0
+  ]
+ },
+ "principal_point_note": "fixed at the crop center; see --pp-grid in p1_measure.py for the sensitivity"
+}
