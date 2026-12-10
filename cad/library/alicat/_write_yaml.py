@@ -3,7 +3,7 @@
 (prices, links and descriptions come from the BOM so the two cannot drift). Edit those, not part.yaml.
 
   python _write_yaml.py            # all three
-This replaces the Alicat entries in cad/library/swagelok/_write_yaml.py (to be removed there at integration).
+It replaces the Alicat entries that cad/library/swagelok/_write_yaml.py used to write (removed there on this branch).
 """
 from __future__ import annotations
 

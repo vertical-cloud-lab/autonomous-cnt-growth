@@ -329,3 +329,8 @@ python _render.py sheet views.png --label "Alicat MC-100SCCM, -1SLPM, -2SLPM-D-D
 python _validate.py validation/views.json --images <folder with the S4, S5, S7 photos> --json validation/validation.json
 python _write_yaml.py                                         # the three part.yaml
 ```
+
+Software that made the committed files: Python 3.12.16, CadQuery 2.8.0 (cadquery-ocp 7.9.3.1.1), pyvista 0.49.3
+(VTK 9.6.2, off-screen under `xvfb-run`), opencv-python-headless 5.1.0.95, SciPy 1.18.1, NumPy 2.5.5, PyMuPDF 2.2
+(the drawing's paths), PyYAML 6.0.4 and ffmpeg 8.0.1 (the clip). Structure from motion and VGGT list theirs in
+[`validation/sfm/README.md`](validation/sfm/README.md) and [`validation/sfm/vggt/README.md`](validation/sfm/vggt/README.md).
