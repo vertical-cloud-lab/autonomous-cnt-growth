@@ -1,42 +1,91 @@
 vendor: Kurt J. Lesker
 vendor_slug: kurt-j-lesker
 part_number: CV0150SVQF
-description: Exhaust check valve, 316L stainless, KF40, Viton seal, 7 mbar cracking pressure
+description: Exhaust check valve, 316L stainless, KF40, Viton seal, spring actuated, 7 mbar cracking pressure
 link: https://www.lesker.com/valves/exhaust-check-valves-kf-flanged/part/cv0150svqf
 price_usd: 328.00 (Lesker page, read 2026-12-10)
 bom: [design/growth/bom.csv, G112]
 units: mm
-frame: inlet KF40 face at z = 0 facing +z; outlet KF40 face at z = -80 facing -z; flow along -z
+frame: 'inlet KF40 face at z = 0 facing +z; outlet KF40 face at z = -80 facing -z; flow along -z; one of the six wrench pads points along +x
+  (the drawing''s up)'
+reconstruction_run: 13 (2026-12-10)
 cad_source:
   vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
   drawing: https://www.lesker.com/part/api/CV0150SVQF.svg
   spec_table: https://www.lesker.com/valves/exhaust-check-valves-kf-flanged/part/cv0150svqf
-  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+  own_model: 'build.py reconstruction(part=''valve''|''poppet''|''spring'', neck_od=41.0), outer profile read from the drawing''s own coordinates
+    at 0.28551 mm per drawing unit (80 mm between the extension lines; the stated 66 mm OD then reads 66.01)'
 dimensions:
-- {name: face to face, value_mm: '80.0', source: 'Lesker drawing CV0150SVQF.svg: 3.15 in.', confidence: high}
-- {name: body OD, value_mm: '66.0', source: 'drawing: 2.60 in.', confidence: high}
-- {name: body sections, value_mm: '66 dia from 9.9 to 30.5 below the inlet face (nut ring and body), 62.3 dia to 69.3', source: 'drawing, read
-    to scale (0.152 mm per pixel)', confidence: medium}
-- {name: port neck OD, value_mm: '41.0', source: drawing reads 41.3 +- 0.4; drawn 41.0 for the clamp lip, confidence: medium}
-- {name: KF40 flange OD, value_mm: '54.86', source: 'Lesker spec table: KF40 (2.16 in.)', confidence: high}
-- {name: KF40 face counterbore for the ring lip, value_mm: 41.40 x 2.0 deep, source: 'diameter: Lesker KF technical note Figure 6C (1.63 in.);
-    depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
+- {name: face to face, value_mm: '80.0', uncertainty_mm: 0.0, source: 'Lesker drawing CV0150SVQF.svg: 3.15 in. / 80 mm', confidence: high}
+- {name: largest body section (nut), value_mm: '66.0 dia, 15.47 to 29.98 below the inlet face; 0.5 chamfer at its inlet end (parting line),
+    1.66 x 45 degrees down to the body at its outlet end', uncertainty_mm: 0.06, source: 'drawing: 2.60 in. / 66 mm stated (reads 66.01);
+    lengths read to scale', confidence: high}
+- {name: thin ring, value_mm: '65.57 dia x 5.0, 9.99 to 14.99 below the inlet face', uncertainty_mm: 0.06, source: 'drawing, read to scale
+    (top and bottom edges 65.52 and 65.61)', confidence: high}
+- {name: body, value_mm: '62.70 dia, 31.63 to 68.01 below the inlet face', uncertainty_mm: 0.06, source: drawing, read to scale, confidence: high}
+- {name: wrench pads (hex seat), value_mm: '6 flat-topped pads, 64.70 across flats, 10.0 wide, on the body from 60.41 to 70.0 below the inlet
+    face, 60-degree (30-degree chamfer) ends', uncertainty_mm: 0.06, source: 'drawing: every line of the outlet-end section is a visible edge
+    of six pads (a hidden-line view of this model draws the same edges and hides the same ones)', confidence: high}
+- {name: outlet end cone and face, value_mm: '60 degrees, from 62.70 at 68.01 to 55.73 dia at 70.01 below the inlet face', uncertainty_mm: 0.06,
+  source: drawing, confidence: high}
+- {name: KF40 flanges, value_mm: 'OD 54.99, 3.20 rim to the 15-degree taper, 0.55 face and 1.1 back edge rounds', uncertainty_mm: 0.06,
+  source: 'drawing (taper reads 14.95 degrees); Lesker spec table gives the OD as 54.86 (2.16 in.)', confidence: high}
+- {name: port neck OD, value_mm: '41.0 (default); 42.60 as drawn, build(neck_od=42.6)', uncertainty_mm: 0.06, source: 'drawing reads 42.60
+    from 4.66 to 9.99 behind each face; drawn 41.0 by default so the shared QF40-150-C clamp model (lip 41.2) clears it', confidence: 'high
+    (drawn value); the default is a deliberate deviation'}
+- {name: KF40 face counterbore for the ring lip, value_mm: 41.40 x 2.0 deep, uncertainty_mm: 0.3, source: 'diameter: Lesker KF technical note
+    Figure 6C (1.63 in.); depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
+- {name: bore and chambers, value_mm: '35.0 bore; poppet chamber 52.0 dia from 12 to 31 below the inlet face; spring chamber 50.7 dia to 66',
+  uncertainty_mm: 3.0, source: 'agent-proposed (no internals on the drawing); walls 6 to 7 mm chosen so the solid weighs what Lesker states',
+  confidence: low}
+- {name: poppet and spring (part= options), value_mm: 'poppet 46 dia x 3 disc, 10 x 22 stem, 2.5 Viton O-ring on 40; spring 36 coil dia,
+    1.0 wire, 6 turns', uncertainty_mm: 5.0, source: agent-proposed, confidence: low}
 datums:
   inlet_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'KF40, flow enters here'}
   outlet_face: {origin: [0, 0, -80.0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF40, flow leaves here'}
 joints:
-- inlet from the vent valve's reducer; the outlet stays open to the vent line (exhaust run)
+- inlet from the vent valve's reducer (KF40, QF40-150-C clamp and centering ring); the outlet stays open to the vent line (exhaust run)
+- 'wrench seat: 64.7 across the six pads on the outlet end (65 mm or 2-9/16 in. open-end wrench, about 6.4 mm of flat to bear on); the 66.0
+  nut section has no flats on the drawing'
 fidelity:
-  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
-    box, sections, cylinder faces, hole axes)
+  compared_to: 'the numbers printed on Lesker''s drawing and spec table, measured on the reconstruction; and the drawing''s side view, rasterized
+    from the SVG''s own coordinates and compared with the model''s orthographic silhouette at 0.1 mm per pixel (cad/library/kurt-j-lesker/_viewfit.py;
+    the third-party drawing and the overlays stay in /tmp)'
   checks:
   - {name: face to face, stated_mm: 80.0, model_mm: 80.0, diff_pct: 0.0, mating: true}
-  - {name: body OD, stated_mm: 66.0, model_mm: 66.0, diff_pct: 0.0, mating: false}
-  result: 2 stated dimensions, largest difference 0.00 % (target under 2 %)
-  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
-  not_faithful: internal spring and poppet not drawn; the wrench flats on the 62.3 section are not drawn; which end Lesker calls the inlet is
-    not marked on the drawing
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+  - {name: body OD, stated_mm: 66.0, model_mm: 66.01, diff_pct: 0.02, mating: false}
+  - {name: 'KF40 flange OD (spec table, 2.16 in.; drawn 54.99)', stated_mm: 54.86, model_mm: 54.99, diff_pct: 0.24, mating: true}
+  - {name: 'weight, 1.65 lb (0.75 kg): body, poppet and spring in 316L at 8.0 g/cm3 (body alone 0.710)', stated_kg: 0.75, model_kg: 0.764,
+    diff_pct: 1.9, mating: false}
+  views:
+  - {name: side view (default build, neck 41.0), source: 'https://www.lesker.com/part/api/CV0150SVQF.svg', iou: 0.9953, outline_mean_mm: 0.067,
+    outline_p95_mm: 0.8, notes: 'residual is the necks, 0.8 mm under the drawn 42.6 on each side by choice (clamp clearance); previous model
+      (before run 13): IoU 0.985, mean 0.21, p95 0.84 (no wrench pads, sections off by 1 to 2 mm)'}
+  - {name: 'side view (build(neck_od=42.6), drawing-true)', source: 'https://www.lesker.com/part/api/CV0150SVQF.svg', iou: 0.9987,
+    outline_mean_mm: 0.018, outline_p95_mm: 0.1, notes: 'residual: hairline gaps where the drawing''s outline segments meet, closed by 0.6 mm
+      morphology'}
+  result: '3 stated dimensions within 0.24 % (target under 2 %), weight 1.9 % over the stated 0.75 kg; side view IoU 0.9953 (0.9987 with the drawn neck), mean
+    outline distance 0.07 mm (0.02 mm)'
+  visual_check: render and a hidden-line view of the model compared with the drawing (in /tmp, not committed)
+  not_faithful: 'internals (bore, chambers, poppet, spring) are not on the drawing and are agent-proposed; the neck is 41.0 instead of the drawn
+    42.6 by default; three pairs of lines inside the thin ring (at 19.6, 4.8 and -26.5 mm from the axis in the drawing''s view) are not
+    explained (they fit no regular hex, square or octagon) and are not modeled; a 1.5 mm line on the 45-degree chamfer 5.5 mm above the
+    axis (a staking mark?) is not modeled'
+sources:
+- {url: 'https://www.lesker.com/part/api/CV0150SVQF.svg', gives: 'to-scale side view: 80 mm face to face, 66 mm OD stated; every outer
+    section, the wrench pads and the flange profile read from it', confidence: high}
+- {url: 'https://www.lesker.com/valves/exhaust-check-valves-kf-flanged/part/cv0150svqf', gives: '316L, Viton, spring actuation, 7 mbar
+    minimum relief, leak rate 1e-5 mbar L/s, bakeable 100 C, KF40 (54.86 OD), any orientation, 1.65 lb (0.75 kg), price', confidence: high}
+- {url: 'https://www.lesker.com/newweb/flanges/flanges_technicalnotes_kf_1.cfm', gives: KF face counterbore diameter (Figure 6C), confidence: medium}
+still_guessed:
+- 'flow direction: inlet at the end next to the 66 mm nut and thin ring (the drawing does not mark it); medium confidence, about 65 %: the
+  long 62.7 body is the natural spring housing and the spring sits downstream of the poppet, pressing it onto a seat at the nut and ring
+  end. Check the arrow on the delivered valve'
+- bore 35.0, the two chambers, the poppet and the spring (none on the drawing); the 0.75 kg check fixes the average wall at 6 to 7 mm (each
+  1 mm of wall is about 0.07 kg)
+- KF counterbore depth (2.0); how the body pieces split and thread together (parting lines at the thin ring and at the nut's 45-degree end)
+- the thin ring's internal lines and the short chamfer line (see not_faithful)
+render: render.png, made by cad/library/render_library.py (run 13)
 vendor_cad:
   terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
     lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/CV0150SVQF/ and list it under vendor_cad.files (file, sha256,
