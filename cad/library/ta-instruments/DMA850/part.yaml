@@ -74,6 +74,47 @@ sources:
     what: "UCSB MRL DMA page, clamp table (sample sizes per clamp)"
     url: https://www.mrl.ucsb.edu/facilities/polymer-characterization-facility/instruments/dynamic-mechanical-analysis
     used: "3-point: 5, 10, 15, 20, 50 mm, up to 15 mm wide, 7 mm thick; film: 5 to 30 mm long, 8 mm wide, 2 mm thick"
+  # --- Added by the ultra-high-fidelity run (PR 40, reconstruction 4 of 10), 2026-12-10.
+  - id: S8
+    what: "TA, Discovery DMA Getting Started Guide, Revision F, April 2021 (65 pages), copy archived by pearl-hifi.com"
+    url: https://pearl-hifi.com/06_Lit_Archive/15_Mfrs_Publications/50_DMA_Mfgrs/25_TA_Instruments/TA_Inst_DMA_850_Quick_Start.pdf
+    sha256: 182ddbfd25eed464a446726253af859c6c9b8990a859ed7668e8afee2ee677e7
+    used: >-
+      p. 13 Figure 1 (TA's studio photo, 3/4 front right, 1161 x 1334: the depth fit); p. 14 components (air
+      bearing, optical encoder, non-contact drive motor, Type N sample and reference thermocouples); p. 20
+      Table 4 (47 x 38 cm, 68.5 / 53.5 cm, 34 kg: the same figures as the site guide); pp. 29 to 31 Table 8
+      and Figures 10 to 12 (the nine rear ports and where they are); pp. 42 to 46 Figures 25 to 34 (furnace
+      mechanism housing in a deck opening behind the stack, 4 screws, filler plate, furnace guide, spring
+      mechanism, cable clamp and ground screw on the rear panel, moisture guard over the rear panel's top edge)
+    note: "Directions on pp. 28 to 31 are 'facing the back of the instrument'"
+  - id: S9
+    what: "TA, Air Chiller System (ACS) and Chiller Panel Getting Started Guide for the DMA 850, Revision Q (Nov 2022, 56 pages)"
+    url: https://www.tainstruments.com/docs/manuals/ACS-for-DMA-Getting-Started-Guide.pdf
+    sha256: b9d9d0fe805658dfefdc6b741a9ee8db117d5472f3e6e429e179ad775bbaf4d5
+    used: "p. 33 Figure 27 (rear connector plate: EXT INPUT BNC, EVENT mini-DIN, ETHERNET, COM); Figures 28 and 29 (the furnace cooling-gas port is the Swagelok fitting on the left shoulder, under the left knob); p. 36 Figure 32 (deck, seat ring, shield stack, open furnace)"
+    note: "TA's site returns 403 to the runner; fetched through the lab Pi's browser"
+  - id: S10
+    what: "TA, Unpacking the Discovery DMA 850, P/N 986335.000 Rev. A (Nov 2017, 5 pages)"
+    url: https://www.tainstruments.com/pdf/control-documents/thermal/installation-guides/986335_000-Unpacking-the-Discovery-DMA-850.pdf
+    sha256: 147e85332e26abe3111f7de69bc0e720f1fc621a8a4e62514f83315067778a6f
+    used: "adjustable mounting feet (3/32 in. hex lock screw); foam furnace cover; drive-shaft shipping bracket on the four posts"
+  - id: S11
+    what: "Third-party lab video: Differential Scanning Calorimetry DSC Q2500 and Dynamic Mechanical Analysis DMA 850 (2023-10-25), 1920 x 1080"
+    url: https://www.youtube.com/watch?v=NITIqUZwEmA
+    timestamps:
+      "12:37-13:50": "handheld, front left, furnace open: the furnace's bottom face (bore ring) stands behind the film clamp"
+      "13:59-14:01": "furnace swung closed by hand in one motion about a rear axis"
+  - id: S12
+    what: "Third-party video: Composites Knowledge Network, What is a DMA in Composite Materials? (2025-12-14), 1920 x 1080"
+    url: https://www.youtube.com/watch?v=YscCkj5HAFI
+    timestamps:
+      "0:09-0:11": "3/4 view of a DMA 850 in a lab, furnace closed"
+      "2:59-3:11": "open furnace from below: bore ring and heater; cooling-gas hose on the left shoulder fitting"
+  - id: S13
+    what: "UCSB MRL, DMA 850 Quick Start Guide (2023, 3 pages)"
+    url: https://www.mrl.ucsb.edu/sites/default/files/documents/instruments/DMA%20850_2023.pdf
+    sha256: 32426a1d5b4a4c5203de6089841484fcae1e7972727b1561808fe4026ab7b54b
+    used: "'push the round button on the right side of the instrument' (power button side)"
 key_dimensions:
   # value: model value; source; confidence; and the photo measurement where one was made
   width: {value: 310.0, source: "S4 0:33.8 (TA's CAD, front wireframe), orthographic camera fit 315, pinhole fit 309; S3 ghost 316; S1 p.5 photo 302", confidence: medium, uncertainty: 8, note: "the body at its widest (the base); 291 at the shoulders"}
