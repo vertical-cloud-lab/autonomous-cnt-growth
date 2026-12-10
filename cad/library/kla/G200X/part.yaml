@@ -262,3 +262,13 @@ fidelity:
     isolator_width: "0.7 % (back-projected 454 vs 457 mm)"
     isolator_height: "6 % (back-projected 110 vs 117 mm)"
   meets_2_percent: "cabinet width, depth and height, isolator width and the enclosure outline; not the open lid (4 %) or the isolator height (6 %)"
+video:
+  turntable: {id: 94gC0-G-V4o, url: "https://www.youtube.com/watch?v=94gC0-G-V4o", privacy: unlisted, model: "build.py as committed with this line (9ee4e1f plus the rear liner)",
+              playlist: "Autonomous CNT growth instrument: design progression (Sterling adds it)"}
+files:
+  render.png: "lid open at the rendered 80 deg, tray at the test position"
+  render_closed.png: "lid closed"
+  render_side_open.png: "lid open, from the right"
+  render_load_inside.png: "stage at its front limit, tray at the loading position, seen through the open front"
+  render_kla_camera.png: "the model from the camera fitted to KLA's brochure render (the view the fidelity numbers use)"
+  vendor-questions.md: "draft questions to add to outreach/vendors/13-kla-nano-indenter.txt (not sent)"

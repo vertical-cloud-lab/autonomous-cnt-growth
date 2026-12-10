@@ -213,8 +213,10 @@ def _cabinet(lid_deg: float, door_deg: float) -> dict:
         wall = _yz_prism(side, x0, x1).cut(_yz_prism(tile, xt0, xt1))
         parts[f"enc_side_{nm}"] = Part(wall, WHITE, "acoustic panel", "enclosure")
         parts[f"enc_side_{nm}_tiles"] = Part(_yz_prism(tile, xt0, xt1), PURPLE, "acoustic tile facing", "enclosure")
-    parts["enc_rear_wall"] = Part(_box(-hx + t, hx - t, D - t, D, fz, tz - t), (0.22, 0.22, 0.24),
-                                  "acoustic panel, dark inner face", "enclosure")
+    parts["enc_rear_wall"] = Part(_box(-hx + t, hx - t, D - t, D, fz, tz - t), WHITE, "acoustic panel", "enclosure")
+    parts["enc_rear_liner"] = Part(_box(-hx + t, hx - t, D - t - 2, D - t, fz + 2, tz - t), (0.22, 0.22, 0.24),
+                                   "dark inner liner", "enclosure",
+                                   notes="KLA's open render shows a dark, glossy rear face behind the frame")
     parts["enc_hinge_rail"] = Part(_box(-hx + t, hx - t, hy, D, tz - t, tz), WHITE, "acoustic panel", "enclosure",
                                    notes="fixed strip behind the lid; the four hinges sit on its front edge")
     parts["enc_top_vent"] = Part(_box(-340, 340, hy + 8, hy + 48, tz - t - 55, tz - t), BLACK, "louvered strip",
@@ -662,54 +664,56 @@ def render(path, config="open", view="iso", size=(1600, 1200), label=None, plott
     return im
 
 
-def turntable(path, seconds=24, fps=24, size=(1280, 720)):
-    """Lid opens, tray slides to the load position and back, camera orbits; MP4 via imageio-ffmpeg."""
+def turntable(path, seconds=30, fps=24, size=(1280, 720)):
+    """Camera orbits while the lid opens to the rendered 80 deg and the tray moves to the loading position.
+    MP4 via imageio-ffmpeg. Only the lid is re-tessellated while it moves."""
     import imageio.v2 as imageio
     import numpy as np
     import pyvista as pv
-    from PIL import ImageDraw
+    from PIL import Image, ImageDraw
     n = seconds * fps
     writer = imageio.get_writer(path, fps=fps, codec="libx264", quality=8, macro_block_size=8)
-    cache = {}
+    lid_keys = [k for k, v in _cabinet(0.0, 0.0).items() if v.moves_with == "lid"]
+    static = {cfg: [m for m in _meshes(build_parts(cfg), tol=1.0) if m[0] not in lid_keys]
+              for cfg in ("closed", "load")}
+    lid_cache = {}
+
+    def lid_meshes(deg):
+        key = round(deg, 1)
+        if key not in lid_cache:
+            parts = _cabinet(deg, 0.0)
+            lid_cache[key] = _meshes({k: parts[k] for k in lid_keys}, tol=1.0)
+        return lid_cache[key]
     for i in range(n):
         t = i / n
-        if t < 0.25:
-            cfg, lid = "closed", 0.0
-        elif t < 0.4:
-            cfg, lid = "anim", P["lid_open_deg"] * (t - 0.25) / 0.15
-        elif t < 0.65:
-            cfg, lid = "open", P["lid_open_deg"]
+        if t < 0.18:
+            cfg, deg, stage = "closed", 0.0, "lid closed (the only state in which it can test)"
+        elif t < 0.33:
+            u = (t - 0.18) / 0.15
+            cfg, deg, stage = "closed", P["lid_open_deg"] * (0.5 - 0.5 * math.cos(math.pi * u)), "lid opening by hand"
+        elif t < 0.6:
+            cfg, deg, stage = "closed", P["lid_open_deg"], "lid open at 80 deg as in KLA's render, tray at the test position"
         else:
-            cfg, lid = "load", P["lid_open_deg"]
-        key = (cfg, round(lid, 1))
-        if key not in cache:
-            if cfg == "anim":
-                parts = build_parts("closed")
-                for k, v in _cabinet(lid, 0.0).items():
-                    parts[k] = v
-            else:
-                parts = build_parts(cfg)
-            cache = {key: _meshes(parts, tol=1.2)}
+            cfg, deg, stage = "load", P["lid_open_deg"], ("stage at its front travel limit, tray at the loading position: "
+                                                        "a robot reaches it along +y, 22 mm of headroom under the head")
         pl = pv.Plotter(off_screen=True, window_size=size)
         pl.set_background("white")
-        for name, mesh, p in cache[key]:
+        for name, mesh, p in static[cfg] + lid_meshes(deg):
             pl.add_mesh(mesh, color=p.color, opacity=p.opacity, specular=0.1, ambient=0.3, diffuse=0.75)
-        ang = math.radians(-125 + 250 * t)
-        r = 3600
-        pl.camera.position = (r * math.cos(ang) * 0.9, 455 + r * math.sin(ang), 2000)
-        pl.camera.focal_point = (0, 455, 1000)
+        ang = math.radians(-120 + 240 * t)
+        r = 5400
+        pl.camera.position = (r * math.sin(-ang) * -1, 455 - r * math.cos(ang), 2500)
+        pl.camera.focal_point = (0, 455, 1150)
         pl.camera.up = (0, 0, 1)
-        pl.camera.view_angle = 26
+        pl.camera.view_angle = 27
         img = pl.screenshot(None, return_img=True)
         pl.close()
-        from PIL import Image
         im = Image.fromarray(img)
         d = ImageDraw.Draw(im)
-        d.rectangle([0, size[1] - 30, size[0], size[1]], fill=(255, 255, 255))
-        stage = {"closed": "lid closed", "anim": "lid opening", "open": "lid open, tray at the test position",
-                 "load": "lid open, stage at its front limit, tray at the loading position"}[cfg]
-        d.text((10, size[1] - 23), f"KLA G200X (BOM M90): reconstruction from KLA's renders and photos, not KLA CAD. "
-                                   f"Render, not a photo. {stage}", fill=(40, 40, 40))
+        d.rectangle([0, size[1] - 46, size[0], size[1]], fill=(255, 255, 255))
+        d.text((10, size[1] - 40), "KLA Nano Indenter G200X (BOM M90): reconstruction from KLA's renders and photos, "
+                                   "not KLA CAD. Render, not a photo.", fill=(40, 40, 40))
+        d.text((10, size[1] - 22), stage, fill=(40, 40, 40))
         writer.append_data(np.asarray(im))
     writer.close()
 
