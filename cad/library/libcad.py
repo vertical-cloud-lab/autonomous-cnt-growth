@@ -76,9 +76,52 @@ def sha256_matches(path: Path, want: str) -> bool:
 VENDOR_USED: set[str] = set()      # refs whose vendor file a build("auto") or build("vendor") used in this process
 
 
+_RENDER_WORDS = ("render", "animate", "orbit", "sheet", "video", "still", "frames")
+
+
 def vendor_allowed() -> bool:
-    """False when CNT_VENDOR_CAD=off (exports, renders, animations): build("auto") then uses the reconstruction."""
-    return os.environ.get("CNT_VENDOR_CAD", "on").strip().lower() not in ("off", "0", "no", "false")
+    """Whether build("auto") may use a cached vendor file in this process.
+
+    False when CNT_VENDOR_CAD=off, and in any process that renders: a script whose name or arguments say
+    render, animate, orbit, sheet, video, still or frames. Most makers' terms (McMaster-Carr, Omron,
+    Agilent, Vaisala) forbid publishing their models or renders of them, so published renders always show
+    the reconstruction. Checks (interference, fit, fidelity) may use the vendor file.
+    """
+    if os.environ.get("CNT_VENDOR_CAD", "on").strip().lower() in ("off", "0", "no", "false"):
+        return False
+    words = " ".join([Path(sys.argv[0]).name if sys.argv and sys.argv[0] else ""] + sys.argv[1:]).lower()
+    return not any(w in words for w in _RENDER_WORDS)
+
+
+def _in_repo(path) -> bool:
+    """True for a path inside the repo that git would publish (not the vendor cache or private/)."""
+    try:
+        p = Path(path).resolve()
+        rel = p.relative_to(ROOT)
+    except (TypeError, ValueError, OSError):
+        return False
+    return not (rel.parts[:2] == ("cad", "vendor-cache") or rel.parts[:1] == ("private",))
+
+
+def _guard(fn, path_arg: int):
+    """Wrap a CadQuery exporter so it refuses to write into the repo after vendor geometry was loaded."""
+    def wrapped(*a, **k):
+        target = a[path_arg] if len(a) > path_arg else (k.get("fname") or k.get("fileName") or k.get("path"))
+        if VENDOR_USED and target is not None and _in_repo(target):
+            raise RuntimeError(f"refusing to write {target}: this process loaded vendor CAD "
+                               f"({', '.join(sorted(VENDOR_USED))}), which may not be published. "
+                               "Re-run with CNT_VENDOR_CAD=off, or write outside the repo.")
+        return fn(*a, **k)
+    wrapped.__wrapped__ = fn
+    return wrapped
+
+
+if not getattr(cq.exporters.export, "__wrapped__", None):
+    cq.exporters.export = _guard(cq.exporters.export, 1)
+    for _cls, _name in ((cq.Shape, "exportStl"), (cq.Shape, "exportStep"), (cq.Shape, "exportBrep"),
+                        (cq.Assembly, "save"), (cq.Assembly, "export"), (cq.Workplane, "export")):
+        if hasattr(_cls, _name) and not getattr(getattr(_cls, _name), "__wrapped__", None):
+            setattr(_cls, _name, _guard(getattr(_cls, _name), 1))
 
 
 def _import_cad(f: Path) -> list:
