@@ -155,6 +155,10 @@ def front_cowl() -> cq.Workplane:
     fc = PROF["front_cowl"]
     body = _prism_x(fc["side_yz"], -75, 75).intersect(_prism_z(fc["plan_yx"], 0, 185)).intersect(
         _prism_y(fc["end_xz"], -1, Y_FC + 0.01))
+    # the side silhouette carries the barb across the open exhaust notch, so the hull above holds a barb-shaped slab
+    # the full width of the cowl; the notch is open below its ceiling (Z 56.5 to 64.5) back to the wall at Y 29.97
+    # (side, bottom and end views), and the barb is its own part (exhaust_fitting)
+    body = body.cut(_box(-80.0, 80.0, -5.0, BARB["wall"] - 0.02, 0.0, 52.0))
     # top-corner rounds along the measured edges (top face edge in plan, side face top edge in the side view)
     ys = [0.0, 4.21, 7.35, 20, 35, 50, 67.08, 80, Y_FC + 0.5]
     secs = []
@@ -186,7 +190,7 @@ def front_cowl() -> cq.Workplane:
     return body
 
 
-def frame() -> cq.Workplane:
+def frame(variant: str = "agilent") -> cq.Workplane:
     fr = PROF["frame"]
     (y1, a), (_, w1), (y0, w0) = fr["side_plan"]                # (207.78, 53.82), (207.78, 60.22), (93.47, 62.22)
     (_, zt0), (_, zt1), (_, zs) = fr["top_line"]               # 167.26 at Y 93.47, 165.27 at 207.78, side edge 158.87
@@ -207,12 +211,28 @@ def frame() -> cq.Workplane:
 
     def side_x(y):
         return w0 + (w1 - w0) * (y - Y_FC) / (Y_RC - Y_FC)
-    # D windows with 11 fins and the hex head bolt, both sides (side view; manual Figure 17 items 14)
+    def d_outline(wp):
+        return (wp.moveTo(104.6, 40.2).lineTo(162.0, 40.2).threePointArc((179.6, 94.12), (162.0, 148.0))
+                .lineTo(104.6, 148.0).close())
+    if variant != "varian":
+        # Agilent units (2023 manual Figure 17 lower view, 2026 teardown video): the D is a flush panel, only its
+        # seam shows, with a round cap over the bolt (item 14). Built on the +X side face, turned with its 1 deg
+        # draft, then mirrored.
+        tilt = math.degrees(math.atan2(w0 - w1, Y_RC - Y_FC))
+        seam = (d_outline(cq.Workplane("YZ", origin=(w0 - 0.6, 0, 0))).offset2D(0.35).extrude(4.0)
+                .cut(d_outline(cq.Workplane("YZ", origin=(w0 - 0.6, 0, 0))).offset2D(-0.35).extrude(4.0)))
+        cap = (cq.Workplane("YZ", origin=(w0 - 1.0, 0, 0)).center(131.33, 94.12).circle(14.0 / 2).extrude(2.2)
+               .faces(">X").edges().chamfer(0.5))
+        seam = seam.rotate((w0, Y_FC, 0), (w0, Y_FC, 1), tilt)
+        cap = cap.rotate((w0, Y_FC, 0), (w0, Y_FC, 1), tilt)
+        for part, op in ((seam, "cut"), (cap, "union")):
+            both = part.union(cq.Workplane().add(_mirror_x(part.val())))
+            body = getattr(body, op)(both)
+    # Varian units (drawing S5215, Figure 17 upper views): D windows with 11 fins and the hex head bolt, both sides
     depth = 5.0
-    for sx in (1, -1):
+    for sx in ((1, -1) if variant == "varian" else ()):
         xs = sx * side_x(140.0)
-        win = (cq.Workplane("YZ", origin=(xs - sx * depth, 0, 0)).moveTo(104.6, 40.2).lineTo(162.0, 40.2)
-               .threePointArc((179.6, 94.12), (162.0, 148.0)).lineTo(104.6, 148.0).close().extrude(sx * 8.0))
+        win = d_outline(cq.Workplane("YZ", origin=(xs - sx * depth, 0, 0))).extrude(sx * 8.0)
         body = body.cut(win)
         for k in range(11):
             zc = 44.6 + 10.06 * k
@@ -317,8 +337,12 @@ def rear_cowl() -> cq.Workplane:
         body = body.union(cq.Workplane("XY", origin=(x, y, zt - 4.5)).circle(4.2).extrude(2.5))
         body = body.cut(cq.Workplane("XZ", origin=(sx * 49.28, L_END + 1.0, 0)).center(0, 33.14).circle(4.6).extrude(4.0))
         body = body.union(cq.Workplane("XZ", origin=(sx * 49.28, L_END - 0.6, 0)).center(0, 33.14).circle(4.0).extrude(2.6))
-    # hour meter on the -X side, low on the rear cowl (Agilent units; manual Figure 17 item 13; not on S5215)
-    body = body.union(_box(-58.0, -54.5, 222.0, 262.0, 18.0, 38.0))
+    # hour meter on the -X side, low on the rear cowl (manual Figure 17 item 13, both Varian and Agilent units; not on
+    # S5215): 42 x 28 bezel with a 26 x 12 LCD window on the lower face, which leans out 13 deg; its corners
+    # back-projected from render B with the fitted camera land at Y 247 to 290, Z 13 to 45 (fit/views.json)
+    hm = (cq.Workplane("YZ", origin=(-1.4, 0, 0)).rect(42.0, 28.0).extrude(6.0).edges("|X").fillet(2.0)
+          .cut(cq.Workplane("YZ", origin=(-1.5, 0, 0)).rect(26.0, 12.0).extrude(0.7)))
+    body = body.union(hm.rotate((0, 0, 0), (0, 1, 0), -13.1).translate((-51.4, 268.5, 29.5)))
     return body
 
 
@@ -367,8 +391,10 @@ def exhaust_fitting() -> cq.Workplane:
     return fit.union(gb)
 
 
-def reconstruction() -> cq.Workplane:
-    body = front_cowl().union(frame()).union(rear_cowl()).union(base_plate()).union(exhaust_fitting())
+def reconstruction(variant: str = "agilent") -> cq.Workplane:
+    """variant "agilent" (default; current units: flush D panel with a bolt cap) or "varian" (drawing S5215: finned
+    D windows with the hex head bolt). Everything else is common to both."""
+    body = (front_cowl().union(frame(variant)).union(rear_cowl()).union(base_plate()).union(exhaust_fitting()))
     return body
 
 

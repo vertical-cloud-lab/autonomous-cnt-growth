@@ -1,0 +1,534 @@
+{
+ "note": "Per-view fit of the reconstruction to its reference views. Orthographic views: drawing S5215 (exact CAD projections, vector paths, fit/s5215_profiles.py). Rendered views: manual Figure 17 renders of the maker's model (posefit.py: PnP on hand-picked landmarks, then silhouette IoU + landmark refinement). Images are not committed; crop boxes and prompts reproduce them from the cited PDF.",
+ "drawing_s5215": {
+  "varian": {
+   "side (from +X)": {
+    "iou": 0.9983,
+    "contour_mean_mm": 0.106,
+    "contour_p95_mm": 0.5,
+    "contour_max_mm": 2.42
+   },
+   "top (from +Z)": {
+    "iou": 0.9986,
+    "contour_mean_mm": 0.129,
+    "contour_p95_mm": 0.425,
+    "contour_max_mm": 3.87
+   },
+   "exhaust end (from -Y)": {
+    "iou": 0.9982,
+    "contour_mean_mm": 0.066,
+    "contour_p95_mm": 0.1,
+    "contour_max_mm": 2.2
+   },
+   "power end (from +Y)": {
+    "iou": 0.9982,
+    "contour_mean_mm": 0.066,
+    "contour_p95_mm": 0.1,
+    "contour_max_mm": 2.2
+   }
+  },
+  "agilent": {
+   "side (from +X)": {
+    "iou": 0.9983,
+    "contour_mean_mm": 0.106,
+    "contour_p95_mm": 0.5,
+    "contour_max_mm": 2.42
+   },
+   "top (from +Z)": {
+    "iou": 0.9986,
+    "contour_mean_mm": 0.129,
+    "contour_p95_mm": 0.425,
+    "contour_max_mm": 3.87
+   },
+   "exhaust end (from -Y)": {
+    "iou": 0.9982,
+    "contour_mean_mm": 0.066,
+    "contour_p95_mm": 0.1,
+    "contour_max_mm": 2.2
+   },
+   "power end (from +Y)": {
+    "iou": 0.9982,
+    "contour_mean_mm": 0.066,
+    "contour_p95_mm": 0.1,
+    "contour_max_mm": 2.2
+   }
+  }
+ },
+ "renders": [
+  {
+   "view": "fig17A",
+   "what": "Figure 17 upper image, top view: +X side, exhaust end at left (items 1 to 8)",
+   "source": {
+    "url": "https://www.idealvac.com/files/manuals/Agilent-IDP3-Dry-Scroll-Vacuum-Pump-User-Manual_2023.pdf",
+    "page": 159,
+    "note": "page rendered at 300 dpi with PyMuPDF; crop box in page pixels [x0, y0, x1, y1]; embedded images are 795 x 910 px, placed without stretch (aspect ratio 1.000)",
+    "crop_px": [
+     532,
+     499,
+     1245,
+     1097
+    ]
+   },
+   "mask": {
+    "method": "SAM 2.1 hiera-base-plus, box prompt",
+    "box_px": [
+     60,
+     129,
+     671,
+     485
+    ],
+    "holes": "filled",
+    "note": "leader-line arrow tips touching the outline stay in the mask"
+   },
+   "model_variant": "varian",
+   "mesh": "build.py reconstruction(variant) exported at 0.3 mm tolerance",
+   "camera": {
+    "model": "orthographic (SolidWorks render), fitted as a pinhole with f fixed at 35000 px; a free-f fit of view A converged to f = 35300 px, and fixing f at 1500 or 4000 px fits worse (IoU 0.952, 0.972)",
+    "f_px": 35000.0,
+    "hfov_deg": 1.17,
+    "principal_point_px": [
+     356.5,
+     299.0
+    ],
+    "scale_px_per_mm": 1.565,
+    "view_az_deg": 340.71,
+    "view_el_deg": 16.07,
+    "rvec_tvec_logf": [
+     1.5934819252659929,
+     1.1114364432283557,
+     -0.8556940451867803,
+     -162.3878662264055,
+     99.49114361363124,
+     22331.927203288535,
+     10.46310334047155
+    ]
+   },
+   "silhouette": {
+    "iou": 0.9831,
+    "contour_rms_px": 3.15,
+    "contour_mean_px": 1.68,
+    "contour_p95_px": 7.0
+   },
+   "landmarks": {
+    "n": 7,
+    "rms_px": 3.19,
+    "max_px": 5.89,
+    "per_point_px": {
+     "kf16_top_center": 2.76,
+     "d_bolt_center": 2.24,
+     "foot_front_near": 3.08,
+     "foot_rear_near": 5.89,
+     "slot_front_near": 2.08,
+     "slot_rear_near": 2.66,
+     "barb_tip": 1.8
+    },
+    "pnp_only_rms_px": 1.82,
+    "points": [
+     {
+      "name": "kf16_top_center",
+      "X_mm": [
+       -31.75,
+       121.41,
+       181.12
+      ],
+      "uv_px": [
+       262.1,
+       151.4
+      ],
+      "sigma_px": 1.5
+     },
+     {
+      "name": "d_bolt_center",
+      "X_mm": [
+       61.3,
+       131.33,
+       94.12
+      ],
+      "uv_px": [
+       325.9,
+       318.1
+      ],
+      "sigma_px": 2.0
+     },
+     {
+      "name": "foot_front_near",
+      "X_mm": [
+       63.5,
+       111.48,
+       1.4
+      ],
+      "uv_px": [
+       298.3,
+       462.5
+      ],
+      "sigma_px": 3.0
+     },
+     {
+      "name": "foot_rear_near",
+      "X_mm": [
+       63.5,
+       244.83,
+       1.4
+      ],
+      "uv_px": [
+       498.0,
+       443.0
+      ],
+      "sigma_px": 3.0
+     },
+     {
+      "name": "slot_front_near",
+      "X_mm": [
+       63.5,
+       128.35,
+       6.97
+      ],
+      "uv_px": [
+       326.5,
+       449.5
+      ],
+      "sigma_px": 2.5
+     },
+     {
+      "name": "slot_rear_near",
+      "X_mm": [
+       63.5,
+       229.95,
+       6.97
+      ],
+      "uv_px": [
+       473.0,
+       433.5
+      ],
+      "sigma_px": 2.5
+     },
+     {
+      "name": "barb_tip",
+      "X_mm": [
+       0.0,
+       -2.54,
+       42.47
+      ],
+      "uv_px": [
+       96.0,
+       390.0
+      ],
+      "sigma_px": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "view": "fig17B",
+   "what": "Figure 17 upper image, bottom view: -X side, power end at left (items 9 to 13)",
+   "source": {
+    "url": "https://www.idealvac.com/files/manuals/Agilent-IDP3-Dry-Scroll-Vacuum-Pump-User-Manual_2023.pdf",
+    "page": 159,
+    "note": "page rendered at 300 dpi with PyMuPDF; crop box in page pixels [x0, y0, x1, y1]; embedded images are 795 x 910 px, placed without stretch (aspect ratio 1.000)",
+    "crop_px": [
+     532,
+     1100,
+     1245,
+     1696
+    ]
+   },
+   "mask": {
+    "method": "SAM 2.1 hiera-base-plus, box prompt",
+    "box_px": [
+     77,
+     110,
+     687,
+     455
+    ],
+    "holes": "filled",
+    "note": "leader-line arrow tips touching the outline stay in the mask"
+   },
+   "model_variant": "varian",
+   "mesh": "build.py reconstruction(variant) exported at 0.3 mm tolerance",
+   "camera": {
+    "model": "orthographic (SolidWorks render), fitted as a pinhole with f fixed at 35000 px; a free-f fit of view A converged to f = 35300 px, and fixing f at 1500 or 4000 px fits worse (IoU 0.952, 0.972)",
+    "f_px": 35000.0,
+    "hfov_deg": 1.17,
+    "principal_point_px": [
+     356.5,
+     298.0
+    ],
+    "scale_px_per_mm": 1.5597,
+    "view_az_deg": 159.67,
+    "view_el_deg": 13.17,
+    "rvec_tvec_logf": [
+     1.1545709438077671,
+     -1.6627019328926251,
+     1.3165443912566006,
+     185.06420225715016,
+     57.159657971918165,
+     22521.1943262016,
+     10.46310334047155
+    ]
+   },
+   "silhouette": {
+    "iou": 0.9856,
+    "contour_rms_px": 2.32,
+    "contour_mean_px": 1.36,
+    "contour_p95_px": 5.0
+   },
+   "landmarks": {
+    "n": 6,
+    "rms_px": 2.29,
+    "max_px": 3.56,
+    "per_point_px": {
+     "kf16_top_center": 2.76,
+     "d_bolt_center": 1.19,
+     "foot_rear_near": 1.52,
+     "foot_front_near": 3.56,
+     "slot_rear_near": 1.72,
+     "slot_front_near": 2.1
+    },
+    "pnp_only_rms_px": 1.02,
+    "points": [
+     {
+      "name": "kf16_top_center",
+      "X_mm": [
+       -31.75,
+       121.41,
+       181.12
+      ],
+      "uv_px": [
+       482.1,
+       139.3
+      ],
+      "sigma_px": 1.5
+     },
+     {
+      "name": "d_bolt_center",
+      "X_mm": [
+       -61.3,
+       131.33,
+       94.12
+      ],
+      "uv_px": [
+       487.1,
+       280.3
+      ],
+      "sigma_px": 2.0
+     },
+     {
+      "name": "foot_rear_near",
+      "X_mm": [
+       -63.5,
+       244.83,
+       1.4
+      ],
+      "uv_px": [
+       321.4,
+       439.0
+      ],
+      "sigma_px": 3.0
+     },
+     {
+      "name": "foot_front_near",
+      "X_mm": [
+       -63.5,
+       111.48,
+       1.4
+      ],
+      "uv_px": [
+       519.0,
+       423.0
+      ],
+      "sigma_px": 3.0
+     },
+     {
+      "name": "slot_rear_near",
+      "X_mm": [
+       -63.5,
+       229.95,
+       6.97
+      ],
+      "uv_px": [
+       345.0,
+       427.1
+      ],
+      "sigma_px": 2.5
+     },
+     {
+      "name": "slot_front_near",
+      "X_mm": [
+       -63.5,
+       128.35,
+       6.97
+      ],
+      "uv_px": [
+       493.6,
+       415.4
+      ],
+      "sigma_px": 2.5
+     }
+    ]
+   }
+  },
+  {
+   "view": "fig17C",
+   "what": "Figure 17 lower image: +X side, Agilent revision with the flush D panel and bolt cap (items 12, 14)",
+   "source": {
+    "url": "https://www.idealvac.com/files/manuals/Agilent-IDP3-Dry-Scroll-Vacuum-Pump-User-Manual_2023.pdf",
+    "page": 159,
+    "note": "page rendered at 300 dpi with PyMuPDF; crop box in page pixels [x0, y0, x1, y1]; embedded images are 795 x 910 px, placed without stretch (aspect ratio 1.000)",
+    "crop_px": [
+     549,
+     1720,
+     1241,
+     2215
+    ]
+   },
+   "mask": {
+    "method": "SAM 2.1 hiera-base-plus, box prompt",
+    "box_px": [
+     50,
+     40,
+     685,
+     492
+    ],
+    "holes": "filled",
+    "note": "leader-line arrow tips touching the outline stay in the mask"
+   },
+   "model_variant": "agilent",
+   "mesh": "build.py reconstruction(variant) exported at 0.3 mm tolerance",
+   "camera": {
+    "model": "orthographic (SolidWorks render), fitted as a pinhole with f fixed at 35000 px; a free-f fit of view A converged to f = 35300 px, and fixing f at 1500 or 4000 px fits worse (IoU 0.952, 0.972)",
+    "f_px": 35000.0,
+    "hfov_deg": 1.13,
+    "principal_point_px": [
+     346.0,
+     247.5
+    ],
+    "scale_px_per_mm": 1.6978,
+    "view_az_deg": 318.85,
+    "view_el_deg": 22.32,
+    "rvec_tvec_logf": [
+     1.8056077279480531,
+     0.8582515412408268,
+     -0.5328095033763905,
+     -148.34693843134013,
+     139.43048758167498,
+     20540.552295778456,
+     10.46310334047155
+    ]
+   },
+   "silhouette": {
+    "iou": 0.976,
+    "contour_rms_px": 3.32,
+    "contour_mean_px": 2.37,
+    "contour_p95_px": 7.0
+   },
+   "landmarks": {
+    "n": 7,
+    "rms_px": 9.65,
+    "max_px": 17.64,
+    "per_point_px": {
+     "kf16_top_center": 1.02,
+     "bolt_cap_center": 3.33,
+     "barb_tip": 17.64,
+     "slot_front_near": 2.2,
+     "slot_rear_near": 1.06,
+     "foot_front_near": 10.21,
+     "foot_rear_near": 14.78
+    },
+    "pnp_only_rms_px": 6.64,
+    "points": [
+     {
+      "name": "kf16_top_center",
+      "X_mm": [
+       -31.75,
+       121.41,
+       181.12
+      ],
+      "uv_px": [
+       226.7,
+       137.4
+      ],
+      "sigma_px": 1.5
+     },
+     {
+      "name": "bolt_cap_center",
+      "X_mm": [
+       61.3,
+       131.33,
+       94.12
+      ],
+      "uv_px": [
+       339.3,
+       317.4
+      ],
+      "sigma_px": 3.0
+     },
+     {
+      "name": "barb_tip",
+      "X_mm": [
+       0.0,
+       -2.54,
+       42.47
+      ],
+      "uv_px": [
+       74.7,
+       422.5
+      ],
+      "sigma_px": 2.5
+     },
+     {
+      "name": "slot_front_near",
+      "X_mm": [
+       63.5,
+       128.35,
+       6.97
+      ],
+      "uv_px": [
+       331.7,
+       456.7
+      ],
+      "sigma_px": 2.5
+     },
+     {
+      "name": "slot_rear_near",
+      "X_mm": [
+       63.5,
+       229.95,
+       6.97
+      ],
+      "uv_px": [
+       460.8,
+       420.0
+      ],
+      "sigma_px": 2.5
+     },
+     {
+      "name": "foot_front_near",
+      "X_mm": [
+       63.5,
+       111.48,
+       1.4
+      ],
+      "uv_px": [
+       298.3,
+       476.7
+      ],
+      "sigma_px": 3.0
+     },
+     {
+      "name": "foot_rear_near",
+      "X_mm": [
+       63.5,
+       244.83,
+       1.4
+      ],
+      "uv_px": [
+       495.0,
+       423.3
+      ],
+      "sigma_px": 3.0
+     }
+    ]
+   }
+  }
+ ]
+}
