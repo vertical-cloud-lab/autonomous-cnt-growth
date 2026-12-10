@@ -10,7 +10,8 @@ DIN-rail device; the radius profile of a round device) and writes the part's par
 in the shared library format (cad/library/README.md). The reconstruction in build.py is that measured
 silhouette or profile, so the committed fallback matches the vendor envelope without committing the
 vendor file. --check compares build("drawing") with build("vendor") and with the maker's drawing and
-writes design/safety/out/cad/library_fidelity.md. --render writes each part's render.png. Units mm.
+writes design/safety/out/cad/library_fidelity.md. --render writes each part's render.png and --sheet (also run by
+--render) their contact sheet, out/cad/library_renders.png. Units mm.
 """
 from __future__ import annotations
 
@@ -542,11 +543,29 @@ def render(only=None, compare_dir=Path("/tmp/fid7-compare")):
         print("rendered", ref, flush=True)
 
 
+def contact_sheet(cols: int = 8, tw: int = 320, th: int = 331):
+    """out/cad/library_renders.png: every committed render.png of this task's library parts, in BOM order."""
+    from PIL import Image, ImageDraw, ImageFont
+    refs = all_refs()
+    rows = (len(refs) + cols - 1) // cols
+    head = 44
+    sheet = Image.new("RGB", (cols * tw, rows * th + head), "white")
+    for i, ref in enumerate(refs):
+        im = Image.open(LIB / ref / "render.png").convert("RGB").resize((tw, th))
+        sheet.paste(im, ((i % cols) * tw, head + (i // cols) * th))
+    ImageDraw.Draw(sheet).text((12, 10), f"Control and safety library parts ({len(refs)}): committed reconstructions, renders, not photos",
+                               fill=(10, 10, 10), font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 22))
+    OUT.mkdir(parents=True, exist_ok=True)
+    sheet.save(OUT / "library_renders.png", optimize=True)
+    print("wrote", OUT / "library_renders.png", sheet.size)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--regenerate", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--render", action="store_true")
+    ap.add_argument("--sheet", action="store_true", help="contact sheet of the committed render.png files")
     ap.add_argument("--only", nargs="*", help="part numbers to regenerate or render (default all)")
     a = ap.parse_args()
     rc = 0
@@ -556,6 +575,8 @@ def main():
         rc = check()
     if a.render:
         render(a.only)
+    if a.render or a.sheet:
+        contact_sheet()
     return rc
 
 
