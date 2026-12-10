@@ -10,6 +10,9 @@ bom_line: "design/growth/bom.csv G1 (qty 1)"
 link: https://mtixtl.com/products/otf-1200x-s?variant=44631001071864
 page_title: "Compact Split Tube Furnace (1200C) with 1\" or 2\" Quartz Tube & Vacuum Flanges - OTF-1200X-S"
 read: 2026-12-10   # through the lab Pi's browser (mtixtl.com blocks the runner); CDN images fetched directly
+frame: >-
+  Origin on the tube axis at the center of the heated zone; +X along the tube, left to right seen from the
+  control panel; +Y from the front (control panel) to the rear (hinges); +Z up; the feet stand on z = -282.8.
 
 cad_source:
   vendor_cad: none   # the product, heating-module and accessory pages and MTI's downloads have no STEP/IGES (checked 2026-12-10)
@@ -175,6 +178,6 @@ video:
 
 build:
   script: build.py
-  function: "build(open_deg=0.0, include_tube=False) -> cadquery.Workplane; build_parts(open_deg) -> named parts; datums()"
+  function: "build(source='auto', open_deg=0.0, include_tube=False) -> (cadquery.Workplane, 'drawing') per cad/library/libcad.py; assembly(open_deg) -> cadquery.Workplane; build_parts(open_deg) -> named parts with colors and groups; DATUMS / datums(); check_interference()"
   requires: "CadQuery 2.8 on Python 3.12 (see the cad-and-visualization skill)"
   render: render.png

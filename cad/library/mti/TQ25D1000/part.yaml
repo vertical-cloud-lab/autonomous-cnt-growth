@@ -6,6 +6,9 @@ bom_line: "design/growth/bom.csv G2 (qty 2: one installed, one spare; cut to 750
 link: https://mtixtl.com/products/qztube-25ge-1000
 page_title: "Quartz Tube: 25 OD x 20.5 IDx 1000 L mm (1\" D x 40\" L) for DIY Tube Furnace -TQ25D1000"
 read: 2026-12-10   # through the lab Pi's browser (the store blocks the runner)
+frame: >-
+  The tube axis is +X, from the inlet end face (x = 0) to the outlet end face (x = length); Y and Z are
+  radial; origin on the axis at the inlet end face.
 
 cad_source:
   vendor_cad: none   # MTI publishes no CAD for its tubes (store page and downloads checked 2026-12-10)
@@ -54,6 +57,6 @@ findings_for_integration:
 
 build:
   script: build.py
-  function: "build(length=1000.0) -> cadquery.Workplane"
+  function: "build(source='auto', length=1000.0) -> (cadquery.Workplane, 'drawing') per cad/library/libcad.py; shape(length) -> cadquery.Workplane; DATUMS"
   requires: "CadQuery 2.8 on Python 3.12 (see the cad-and-visualization skill)"
   render: render.png

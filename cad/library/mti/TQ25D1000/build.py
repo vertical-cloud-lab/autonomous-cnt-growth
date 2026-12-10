@@ -4,7 +4,11 @@
 A reconstruction from MTI's product page (no vendor CAD exists); see part.yaml for every dimension's
 source and confidence. Units: mm. Frame: the tube axis is +X, from the inlet end face (x = 0) to the
 outlet end face (x = length); Y and Z are radial. The growth module cuts the tube to 750 mm
-(build(length=750.0)).
+(shape(length=750.0)).
+
+    build(source="auto", length=...) -> (cadquery.Workplane, "drawing")   # cad/library/libcad.py convention
+    shape(length=...)                -> cadquery.Workplane
+    DATUMS / datums(length)          -> named mating datums
 
     python build.py --step /tmp/tq25.step --render render.png       # needs CadQuery 2.8 (Python 3.12)
 """
@@ -27,7 +31,7 @@ OD_TOL = 0.5
 ID_TOL = 0.75
 
 
-def build(length: float = LENGTH, od: float = OD, id_: float = ID, fire_polish: bool = True) -> cq.Workplane:
+def shape(length: float = LENGTH, od: float = OD, id_: float = ID, fire_polish: bool = True) -> cq.Workplane:
     """The tube as one solid along +X from x = 0 to x = length."""
     if not (0 < id_ < od):
         raise ValueError("need 0 < id < od")
@@ -53,6 +57,19 @@ def datums(length: float = LENGTH, od: float = OD, id_: float = ID) -> dict:
     }
 
 
+def build(source: str = "auto", length: float = LENGTH, od: float = OD, id_: float = ID, fire_polish: bool = True):
+    """(workplane, source used), as cad/library/libcad.py expects. MTI publishes no CAD for its tubes, so
+    the source is always this reconstruction ("drawing")."""
+    if source not in ("auto", "vendor", "drawing"):
+        raise ValueError(source)
+    if source == "vendor":
+        raise FileNotFoundError("MTI publishes no CAD for the TQ25D1000; use the reconstruction")
+    return shape(length, od, id_, fire_polish), "drawing"
+
+
+DATUMS = datums()
+
+
 def volume_mm3(length: float = LENGTH, od: float = OD, id_: float = ID) -> float:
     return math.pi / 4 * (od ** 2 - id_ ** 2) * length
 
@@ -63,10 +80,10 @@ def render(path: Path, length: float = LENGTH) -> None:
     import pyvista as pv
     from PIL import Image, ImageDraw
     import tempfile
-    shape = build(length)
+    solid = shape(length)
     with tempfile.TemporaryDirectory() as td:
         stl = Path(td) / "t.stl"
-        cq.exporters.export(shape, str(stl), tolerance=0.05, angularTolerance=0.1)
+        cq.exporters.export(solid, str(stl), tolerance=0.05, angularTolerance=0.1)
         mesh = pv.read(str(stl))
         imgs = []
         for view in ("whole", "end"):
@@ -100,7 +117,7 @@ if __name__ == "__main__":
     ap.add_argument("--step", type=Path)
     ap.add_argument("--render", type=Path)
     a = ap.parse_args()
-    s = build(a.length)
+    s = shape(a.length)
     vol = s.val().Volume()
     print(f"volume {vol:.0f} mm3 (analytic {volume_mm3(a.length):.0f}); mass {vol * 2.2e-3:.0f} g at 2.2 g/cm3")
     if a.step:

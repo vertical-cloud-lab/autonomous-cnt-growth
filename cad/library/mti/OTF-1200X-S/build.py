@@ -12,9 +12,10 @@ Frame (mm): origin on the tube axis at the center of the heated zone. +X along t
 seen from the control panel; +Y from the front (control panel, -Y) to the rear (hinges, +Y); +Z up.
 The furnace stands on its feet at z = -AXIS_Z.
 
-    build(open_deg=0)       -> cadquery.Workplane, one compound of every part
+    build(source="auto", open_deg=0) -> (cadquery.Workplane, "drawing")   # cad/library/libcad.py convention
+    assembly(open_deg=0)    -> cadquery.Workplane, one compound of every part
     build_parts(open_deg)   -> {name: {"shape", "color", "material", "group"}} for renders and checks
-    datums()                -> named mating datums (tube axis, tube ports, heated zone, feet, hinge axis ...)
+    DATUMS / datums()       -> named mating datums (tube axis, tube ports, heated zone, feet, hinge axis ...)
 
     python build.py --render render.png --step /tmp/otf.step      # CadQuery 2.8 on Python 3.12
 """
@@ -413,7 +414,17 @@ def build_parts(open_deg: float = 0.0, p: P = P(), include_tube: bool = False) -
     return parts
 
 
-def build(open_deg: float = 0.0, p: P = P(), include_tube: bool = False) -> cq.Workplane:
+def build(source: str = "auto", open_deg: float = 0.0, p: P = P(), include_tube: bool = False):
+    """(workplane, source used), as cad/library/libcad.py expects. MTI publishes no CAD for this furnace,
+    so the source is always this reconstruction ("drawing")."""
+    if source not in ("auto", "vendor", "drawing"):
+        raise ValueError(source)
+    if source == "vendor":
+        raise FileNotFoundError("MTI publishes no CAD for the OTF-1200X-S; use the reconstruction")
+    return assembly(open_deg, p, include_tube), "drawing"
+
+
+def assembly(open_deg: float = 0.0, p: P = P(), include_tube: bool = False) -> cq.Workplane:
     """One compound of every part (closed by default)."""
     parts = build_parts(open_deg, p, include_tube)
     return cq.Workplane("XY").newObject([cq.Compound.makeCompound([v["shape"].val() for v in parts.values()])])
@@ -473,9 +484,12 @@ def check_interference(angles=(0, 15, 30, 45, 60, 75, 90), p: P = P(), tol_mm3: 
     return hits
 
 
+DATUMS = datums()
+
+
 def envelope(open_deg: float = 0.0, p: P = P()) -> tuple:
     """(L, W, H) bounding box of the drawn model, for the check against MTI's numbers."""
-    bb = build(open_deg, p).val().BoundingBox()
+    bb = assembly(open_deg, p).val().BoundingBox()
     return bb.xlen, bb.ylen, bb.zlen, bb
 
 
@@ -539,7 +553,7 @@ if __name__ == "__main__":
               f"(x {bb.xmin:.1f}..{bb.xmax:.1f}, y {bb.ymin:.1f}..{bb.ymax:.1f}, z {bb.zmin:.1f}..{bb.zmax:.1f})")
     print("tube axis above floor:", round(geometry()["axis_z"], 1), "mm")
     if a.step:
-        cq.exporters.export(build(a.open), str(a.step))
+        cq.exporters.export(assembly(a.open), str(a.step))
     if a.render:
         render(a.render)
     if a.check:
