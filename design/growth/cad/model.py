@@ -392,6 +392,7 @@ def check(p: Params) -> list[tuple[str, bool, str]]:
                and vol(ray.intersect(parts[n]["shape"])) > 1e-4]
     R.append(("top port reaches the forest top (probe or laser, 8 mm)", not blocked,
               "clear" if not blocked else "blocked by " + ", ".join(blocked)))
+    R += load_group("frame").check(p, parts)              # groups/frame.py: screw reach, cut lengths
     return R
 
 
