@@ -70,6 +70,10 @@ dims = [
         "render B, corners back-projected onto the model through the fitted camera; not on S5215", "medium"),
     dim("Agilent side panel: seam on the D outline, cap diameter", [0.7, 14.0], [0.3, 1.0],
         "render C (item 14) and the 2026 teardown video (t = 148 s): flush panel, round cap over the bolt", "medium"),
+    dim("finger well under the handle: half-width, Y from, Y to, floor Z, corner radius", [B.WELL["x"], B.WELL["y0"], B.WELL["y1"], B.WELL["floor"], B.WELL["r"]],
+        [3.0, 1.0, 3.0, 1.0, 3.0],
+        "floor: COLMAP points on the label inside the handle loop (95 points, 0.85 mm median after the cut, 6.7 mm before); outline: the wire "
+        "channels of S5215's top view, which draws only the wire's edges there", "medium (floor), low (outline and radius)"),
 ]
 
 renders = []
@@ -142,7 +146,7 @@ doc = {
         "sfm_vggt": {"source": sfm["source"], "views": 9, "points": sfm["n_points"], "scale_mm_per_unit": sfm["scale_mm_per_vggt_unit"],
                      "cloud_to_cad_mm_excluding_t0_5": {k: sfm["excluding_view_t0_5"][k] for k in ("median", "p75", "p90", "within_5mm", "within_10mm")},
                      "per_view_median_mm": sfm["per_view_median_mm"], "note": sfm["note"]},
-        "sfm_colmap": {**{k: C[k] for k in ("source", "registered_images", "points", "points_used", "mean_reprojection_error_px", "camera", "cloud_to_cad_mm", "per_section_mm", "note", "far_points", "d_window")},
+        "sfm_colmap": {**{k: C[k] for k in ("source", "registered_images", "points", "points_used", "mean_reprojection_error_px", "camera", "cloud_to_cad_mm", "per_section_mm", "before_the_finger_well", "note", "far_points", "d_window")},
                        "plot": "fit/colmap_on_cad.png (points and CAD samples only; no video pixels)"},
         "details": "fit/views.json (cameras, landmarks with pixel and model coordinates, per-point residuals, crop boxes and prompts)",
     },
@@ -169,11 +173,11 @@ doc = {
             {"name": "mounting slots along", "stated_mm": 101.6, "model_mm": 101.6, "diff_pct": 0.0, "mating": True},
         ],
         "result": "8 stated dimensions, largest difference 0.12 % (exhaust height: the vector paths give 42.47 against the rounded 1.67 in.)",
-        "silhouettes": "S5215 views IoU 0.998 to 0.999 (variant varian); Figure 17 renders IoU 0.983, 0.986, 0.984; photo frames 0.946, 0.936 (hands); COLMAP cloud median 1.2 mm (front cowl 1.4, frame 1.3, rear cowl 1.0); VGGT cloud median 4.3 mm",
+        "silhouettes": "S5215 views IoU 0.998 to 0.999 (variant varian); Figure 17 renders IoU 0.983, 0.986, 0.984; photo frames 0.946, 0.936 (hands); COLMAP cloud median 0.93 mm (front cowl 1.3, frame 1.0, rear cowl 0.9); VGGT cloud median 4.3 mm",
     },
     "not_faithful": ("Internal parts (scroll, motor, fan) are not modeled: the solid is the closed housing. Labels, badges and the HOURS legend are not "
                      "modeled. The D-window recess depth (5 mm) and the Agilent fitting's body are estimates. The feet follow S5215; render C suggests "
-                     "they sit 5 to 6 mm further toward the plate ends on current units. COLMAP points inside the handle loop sit 5 to 6 mm below the modeled frame top, so the label area there may be recessed; not modeled. Agilent's 3D model could not be fetched, so no vendor comparison."),
+                     "they sit 5 to 6 mm further toward the plate ends on current units. Agilent's 3D model could not be fetched, so no vendor comparison."),
     "render": f"render.png, made by cad/library/render_library.py at {REV}",
     "youtube": {"video_id": "bJy7soKk3Gw", "url": YT + "bJy7soKk3Gw", "privacy": "unlisted",
                 "title": "Agilent IDP-3 dry scroll pump and KASW025025 adapter: reconstruction render", "uploaded": "2026-12-10",

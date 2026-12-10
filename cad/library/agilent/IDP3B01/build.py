@@ -59,6 +59,8 @@ SLOTS = dict(across=127.0, along=101.6, first=128.35, w=7.11, l=16.76)   # 5.00,
 EXHAUST_Z = 42.47                   # 1.67 in. [42] stated, 42.47 measured
 Y_FC, Y_RC = 93.47, 207.78          # cowl / frame joints (side and top views)
 PLATE = dict(y0=93.73, y1=262.14, z0=3.80, z1=6.97, r=9.5)       # 1/8 in. plate (side and bottom views)
+WELL = dict(x=45.5, y0=157.4, y1=204.0, floor=158.7, r=6.0)    # finger well under the handle: outline from the wire
+                                                                 # channels (S5215 top view), floor from COLMAP (+-1.0)
 FEET = dict(y=(111.48, 244.83), x=63.5, d_bot=9.90, d_top=12.34, h=2.78)   # rubber feet (bottom and side views)
 PLATE_HOLES = [(101.86, 6.05, 4.05), (101.86, -6.05, 4.05), (101.86, 63.5, 3.5), (101.86, -63.5, 3.5),
                (253.76, 63.5, 3.49), (253.76, -63.5, 3.49)]          # (Y, X, dia), bottom and top views
@@ -263,18 +265,19 @@ def frame(variant: str = "agilent") -> cq.Workplane:
     path = (cq.Workplane("XY").moveTo(40.87, 196.5).lineTo(40.87, 162.28 + 7.6)
             .radiusArc((40.87 - 7.6, 162.28), 7.6).lineTo(-40.87 + 7.6, 162.28)
             .radiusArc((-40.87, 162.28 + 7.6), 7.6).lineTo(-40.87, 196.5))
-    chan = None
-    for x in (40.87, -40.87):
-        c = _box(x - 4.6, x + 4.6, 157.0, 204.0, 159.5, 170.0)
-        chan = c if chan is None else chan.union(c)
-    chan = chan.union(_box(-45.5, 45.5, 157.4, 167.2, 159.5, 170.0))
-    body = body.cut(chan)
+    # finger well under the handle: one recess under the whole loop, floor at Z 158.7. The COLMAP points on the
+    # label inside the loop sit 6.7 mm below the top (fit/views.json sfm_colmap.far_points); S5215's top view
+    # draws only the wire's edges here, and the old model had channels under the wire alone.
+    well = (cq.Workplane("XY", origin=(0, 0, WELL["floor"])).center(0, (WELL["y0"] + WELL["y1"]) / 2)
+            .rect(2 * WELL["x"], WELL["y1"] - WELL["y0"]).extrude(12.0).edges("|Z").fillet(WELL["r"]))
+    body = body.cut(well)
     bar = cq.Workplane("XZ", origin=(40.87, 196.5, 0)).center(0, 0).circle(3.15).sweep(path, transition="round")
     tilt = math.degrees(math.atan2(168.8 - 165.6, 196.5 - 162.28))
     bar = bar.translate((0, 0, 162.45)).rotate((0, 196.5, 162.45), (1, 196.5, 162.45), -tilt)
     pivots = None
-    for x in (40.87, -40.87):
-        pv = cq.Workplane("YZ", origin=(x - 4.0, 0, 0)).center(196.5, 162.45).circle(3.15).extrude(8.0)
+    for x in (40.87, -40.87):   # pivot pins run into the well's side walls
+        x0, x1 = (x - 4.0, WELL["x"] + 2.0) if x > 0 else (-WELL["x"] - 2.0, x + 4.0)
+        pv = cq.Workplane("YZ", origin=(x0, 0, 0)).center(196.5, 162.45).circle(3.15).extrude(x1 - x0)
         pivots = pv if pivots is None else pivots.union(pv)
     body = body.union(bar).union(pivots)
     # NW16 inlet: 25.35 boss, 3/4 in. tube, KF16 flange (side and end views)

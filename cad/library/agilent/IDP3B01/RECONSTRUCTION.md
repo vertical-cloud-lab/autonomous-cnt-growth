@@ -44,11 +44,14 @@ reconstructed from public sources and checked against every view of the pump we 
   - Render C puts the Agilent exhaust barb tip 13.3 mm further out than S5215's. The exhaust datum moves to
     Y -15.84 (±3) on the default variant.
 - **COLMAP cloud.** All 11 frames register, with 1331 points at a 0.96 px mean reprojection error. The 784 points
-  under 2 px with tracks of three or more sit 1.2 mm (median) from the CAD, p90 6.4 mm (`fit/colmap_on_cad.png`).
-  - By section: front cowl 1.4 mm, frame 1.3 mm, rear cowl 1.0 mm.
-  - Without the 48 points outside the CAD's box (background), the median is 1.1 mm and the p90 4.0 mm.
-  - Inside the handle loop (Y 160 to 200, X -10 to 20), about 55 points sit 5 to 6 mm below the modeled frame top.
-    The label area there may be recessed; the drawing shows the frame top only as its highest line. Not modeled.
+  under 2 px with tracks of three or more sit 0.93 mm (median) from the CAD, p90 3.7 mm (`fit/colmap_on_cad.png`).
+  - By section: front cowl 1.3 mm, frame 1.0 mm, rear cowl 0.9 mm.
+  - Without the 48 points outside the CAD's box (background), the median is 0.87 mm and the p90 2.5 mm.
+- **Finger well under the handle** (found by COLMAP). Before it was cut, about 55 points on the label inside the
+  handle loop sat 6.7 mm below the modeled top, while the top beside it matched to about 1 mm.
+  - S5215's top view draws only the wire's edges there, and the old model had channels under the wire alone.
+  - The well (X +-45.5, Y 157.4 to 204.0, floor Z 158.7) brings those points to a 0.85 mm median and the whole
+    cloud from 1.17 to 0.93 mm. The S5215 silhouettes are unchanged.
   - The 108 points on the -X D window sit at the skin level across fins and grooves. SIFT finds the fin faces, not
     the grooves, so the recess depth stays an estimate.
   - The similarity ICP has an upside-down basin (trimmed RMS 3.4 mm, points on the base the camera never sees) and
@@ -68,7 +71,7 @@ reconstructed from public sources and checked against every view of the pump we 
 - The body of the Agilent exhaust fitting. Only its tip is measured.
 - The feet on current units. Render C puts them 5 to 6 mm further toward the plate ends than S5215, perhaps at the
   corner holes; they are not moved.
-- The frame top inside the handle loop: COLMAP puts it 5 to 6 mm below the model (above).
+- The finger well's outline and corner radius. Only its floor is measured.
 - No internals, labels or badges are modeled: the solid is the closed housing.
 - Agilent's own model was never reachable, so there is no vendor comparison. A person can save it in
   `cad/vendor-cache/agilent/IDP3B01/`.

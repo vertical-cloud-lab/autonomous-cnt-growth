@@ -267,6 +267,22 @@ fitted_dimensions:
   - 1.0
   source: 'render C (item 14) and the 2026 teardown video (t = 148 s): flush panel, round cap over the bolt'
   confidence: medium
+- name: 'finger well under the handle: half-width, Y from, Y to, floor Z, corner radius'
+  value_mm:
+  - 45.5
+  - 157.4
+  - 204.0
+  - 158.7
+  - 6.0
+  uncertainty_mm:
+  - 3.0
+  - 1.0
+  - 3.0
+  - 1.0
+  - 3.0
+  source: 'floor: COLMAP points on the label inside the handle loop (95 points, 0.85 mm median after the cut, 6.7 mm before); outline: the wire
+    channels of S5215''s top view, which draws only the wire''s edges there'
+  confidence: medium (floor), low (outline and radius)
 reference_views:
   drawing_s5215_orthographic:
   - view: side (from +X)
@@ -384,34 +400,39 @@ reference_views:
       hfov_deg: 60.84
       note: principal point held at the image center (COLMAP default)
     cloud_to_cad_mm:
-      trimmed_rms_mm: 1.891
-      median_mm: 1.169
-      p75_mm: 2.345
-      p90_mm: 6.406
-      within_2mm: 0.709
-      within_5mm: 0.871
+      trimmed_rms_mm: 1.327
+      median_mm: 0.931
+      p75_mm: 1.795
+      p90_mm: 3.744
+      within_2mm: 0.779
+      within_5mm: 0.913
     per_section_mm:
       front cowl:
-        points: 46
-        median: 1.376
-        p75: 3.2
+        points: 38
+        median: 1.274
+        p75: 2.149
       frame:
-        points: 390
-        median: 1.259
-        p75: 2.296
+        points: 398
+        median: 0.996
+        p75: 1.663
       rear cowl:
         points: 348
-        median: 1.005
-        p75: 2.242
-    note: 'All three sections sit about 1 mm (median) from the CAD: front cowl 1.4, frame 1.3, rear cowl 1.0. Without the points outside the CAD''s
-      box the median is 1.1 mm and the p90 4.0 mm. Holding f anywhere from 1450 to 2300 px and re-running the bundle adjustment changes the median
-      by under 0.1 mm (k1 absorbs the change; reprojection error 0.96 to 1.31 px), so the cloud validates the shape but pins f only loosely; the
-      free optimum is 1635 px.'
-    far_points: 'Of the farthest tenth (79 points, over 6.4 mm), 48 lie outside the CAD''s box (background beyond the fan end that survived the
-      masks). Most of the rest lie inside the handle loop on the frame top (Y 160 to 200, X -10 to 20): about 55 points there sit at Z 159, 5
-      to 6 mm below the modeled top (165 to 166), while the top on either side matches to about 1 mm. The label area under the handle may be recessed.
-      S5215 shows the frame top only as its highest line (the cowls hide its cross-section in the end views), so the drawing cannot rule this
-      out. Not modeled.'
+        median: 0.876
+        p75: 2.131
+    before_the_finger_well:
+      trimmed_rms_mm: 1.891
+      median_mm: 1.169
+      p90_mm: 6.406
+      within_5mm: 0.871
+      note: same points and method against the model before the finger well was cut (commit aac3d7f)
+    note: 'All three sections sit about 1 mm (median) from the CAD: front cowl 1.3, frame 1.0, rear cowl 0.9. Without the 48 points outside the
+      CAD''s box the median is 0.87 mm and the p90 2.5 mm. Holding f anywhere from 1450 to 2300 px and re-running the bundle adjustment changes
+      the median by under 0.1 mm (k1 absorbs the change; reprojection error 0.96 to 1.31 px), so the cloud validates the shape but pins f only
+      loosely; the free optimum is 1635 px.'
+    far_points: The finger well under the handle came from this cloud. Before it was cut, about 55 points inside the handle loop (Y 163 to 197,
+      X -35 to 40) sat 6.7 mm below the modeled frame top while the top on either side matched to about 1 mm; the well (floor Z 158.7) brings
+      the 95 points over it to a 0.85 mm median. S5215's top view draws only the handle wire's edges there, and the old model had channels under
+      the wire alone. Of the points still over 3.7 mm (p90), 48 lie outside the CAD's box (background beyond the fan end that survived the masks).
     d_window: 108 points fall inside the -X D window. They sit at the skin level (median 0.7 mm below it; the skin around the window, 1.0 mm)
       wherever they fall across the fin pitch, and only 9 are deeper than 2 mm (at most 4.1). SIFT finds the fin faces, not the grooves, so the
       5 mm recess depth stays an estimate.
@@ -578,12 +599,11 @@ fidelity:
     mating: true
   result: '8 stated dimensions, largest difference 0.12 % (exhaust height: the vector paths give 42.47 against the rounded 1.67 in.)'
   silhouettes: S5215 views IoU 0.998 to 0.999 (variant varian); Figure 17 renders IoU 0.983, 0.986, 0.984; photo frames 0.946, 0.936 (hands);
-    COLMAP cloud median 1.2 mm (front cowl 1.4, frame 1.3, rear cowl 1.0); VGGT cloud median 4.3 mm
+    COLMAP cloud median 0.93 mm (front cowl 1.3, frame 1.0, rear cowl 0.9); VGGT cloud median 4.3 mm
 not_faithful: 'Internal parts (scroll, motor, fan) are not modeled: the solid is the closed housing. Labels, badges and the HOURS legend are not
   modeled. The D-window recess depth (5 mm) and the Agilent fitting''s body are estimates. The feet follow S5215; render C suggests they sit 5
-  to 6 mm further toward the plate ends on current units. COLMAP points inside the handle loop sit 5 to 6 mm below the modeled frame top, so the
-  label area there may be recessed; not modeled. Agilent''s 3D model could not be fetched, so no vendor comparison.'
-render: render.png, made by cad/library/render_library.py at 1c46fe8
+  to 6 mm further toward the plate ends on current units. Agilent''s 3D model could not be fetched, so no vendor comparison.'
+render: render.png, made by cad/library/render_library.py at aac3d7f
 youtube:
   video_id: bJy7soKk3Gw
   url: https://www.youtube.com/watch?v=bJy7soKk3Gw
