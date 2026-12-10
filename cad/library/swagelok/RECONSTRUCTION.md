@@ -23,7 +23,7 @@ only, cited by URL, page and timestamp, never committed.
 | [MS-01-176 rev N](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-176.pdf), Check Valves | C (p. 11) and CH (p. 12) tables and side views | exact; views +-0.3 to 0.4 mm |
 | [MS-01-92 rev N](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-92.pdf), Filters | FW table and side view (p. 6) | exact; view +-0.3 mm |
 | [MS-01-165 rev P](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-165.pdf), DP valves | H, actuator, handle, mounting (p. 5 table and two side views); options -C, -O, -CM-2, L (p. 8) | exact; views +-0.5 mm |
-| [MS-01-142 rev P](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-142.pdf), Metering Valves | S series A, B, E, G, N (p. 5); the drawing is the angle pattern | exact |
+| [MS-01-142 rev P](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-142.pdf), Metering Valves | S series A, B, E, G, N (p. 5); the drawing is the angle pattern; 0.16 in. maximum panel thickness (p. 4) | exact |
 | [MS-01-107 rev W](https://www.swagelok.com/downloads/webcatalogs/en/ms-01-107.pdf) | Straight length before a bend | exact |
 | Swagelok product images, `swagelok.com/assets/images/product_images/large/<name>.jpg?impolicy=product` (1024 x 1024) | 6LVV-DPS4-C, SS-SS4, SS-4C-1, SS-4FW-15 (same exteriors as the parts), 6LVV-DPLFR4-P (the lockout handle, VCR ends) | silhouette checks |
 | Ideal Vacuum (distributor) stock photos, `idealvac.com/files/images/<name>.jpg` (740 x 740, size not stated) | Tee (`Swagelok-Tee-Union-1`) and cross (`Swagelok-Cross-Union-1`, `Swagelok-Cross-Unions-3`) on the SS-400-3 and SS-400-4 pages; the elbow photo (`Swagelok-90-Degree-Elbow-Union-3`) is a larger size and was not used | supplementary silhouette checks; sized by the nut-scale scan |
@@ -78,8 +78,8 @@ only, cited by URL, page and timestamp, never committed.
 | SS-4FW-7 | MS-01-92 p. 6 drawing | ortho, 15.97 x 15.52 px/mm | 0.969 | 4.2 px = 0.26 mm |
 | SS-4FW-7 | photo SS-4FW-15 | az 25.0, el -1.4 deg; f 7,000 px (5,300 to 10,600) | 0.981 | 3.0 px = 0.17 mm |
 | SS-CHS8-1/3 | MS-01-176 p. 12 drawing | ortho, 13.22 x 13.42 px/mm | 0.966 | 5.4 px = 0.40 mm |
-| SS-SS4 | photo SS-SS4 | az 24.3, el 26.3 deg; orthographic best | 0.917 | 8.8 px = 0.65 mm |
-| SS-SS4 | photo SS-SS4, panel nut's angle, height and size fitted | az 24.2, el 26.3 deg; orthographic best | 0.927 | 7.8 px = 0.57 mm |
+| SS-SS4 | photo SS-SS4 | az 23.4, el 26.4 deg; orthographic best | 0.924 | 7.9 px = 0.57 mm |
+| SS-SS4 | photo SS-SS4, panel nut's angle, height and size fitted | az 23.4, el 26.4 deg; orthographic best | 0.926 | 7.7 px = 0.56 mm |
 | 6LVV-DPS4-C, -O, -CM-2 | MS-01-165 p. 5 pneumatic drawing | ortho, 10.22 x 10.23 px/mm | 0.986 | 2.3 px = 0.22 mm |
 | 6LVV-DPS4-C, -O, -CM-2 | photo 6LVV-DPS4-C | az 28.5, el 10.2 deg; f >= 9,000 px | 0.976 | 4.1 px = 0.44 mm |
 | 6LVV-DPLS4 | MS-01-165 p. 5 lockout drawing (locked) | ortho, 10.28 x 10.35 px/mm | 0.969 | 5.2 px = 0.50 mm |
@@ -95,7 +95,8 @@ close-range shots with shadow halos and blown highlights, and their size is infe
 
 ## What the evidence pins down, and what is still guessed
 
-- **Pinned (exact or within 0.1 to 0.3 mm):** every catalog dimension; the joint's nut, ferrules, mouth,
+- **Pinned (exact or within 0.1 to 0.3 mm):** every catalog dimension (including the S series' 0.16 in.
+  maximum panel, MS-01-142 p. 4, which replaced a 3.2 mm estimate); the joint's nut, ferrules, mouth,
   socket and stop (p. 17 art); the tee, elbow and bulkhead bodies (their own cutaways); the C, CH and FW
   bodies and the DP valve's body, bonnet and actuator (drawings, confirmed by the photos); made-up nut
   travel 1.5875 mm (p. 70 and MS-05-62).
@@ -104,10 +105,9 @@ close-range shots with shadow halos and blown highlights, and their size is infe
   handle split (photo only; its drawing is the angle pattern); the 1/2 in. joint of SS-CHS8-1/3 (the 1/4 in.
   joint scaled, no 1/2 in. cutaway read); the SS-400-1-2 hex position (+-0.5 mm: the p. 17 art and the p. 45
   photo of the 1/4 NPT sibling agree within 0.3 mm; the rule is carried over to the 1/8 NPT body); the SS-SS4
-  panel nut, 9/16 in. (a size scan on the exact-part photo with the nut's angle and height free: IoU 0.927,
+  panel nut, 9/16 in. (a size scan on the exact-part photo with the nut's angle and height free: IoU 0.926,
   against 0.919 for 5/8 in.).
-- **Guessed:** the panel thickness the SS-SS4's thread allows (3.2 mm estimate, no catalog value; the photo's
-  nut sits 2.4 to 3.6 mm above the hex, as if run up to the top of its thread); the -CM-2 switch's shape (photo proportions, +-3 mm;
+- **Guessed:** the -CM-2 switch's shape (photo proportions, +-3 mm;
   no drawing); internal poppets, elements, diaphragms and seats (bores only).
 - **Conflicts recorded, not resolved:** (1) the camming-mouth half-angle is 16.7 deg in the catalog art and
   20 deg in the patents' preferred form; the art is used. (2) The lockout handle's open top: the product
@@ -128,6 +128,10 @@ the third-party images); their results are kept in `_evidence.py`.
 
 ## Hand-offs for integration (this run edits only this folder)
 
+- **SS-SS4 maximum panel:** 4.06 mm (0.16 in., MS-01-142 p. 4), not the earlier 3.2 mm estimate. The
+  gas panel's 3.175 mm bracket now has 0.9 mm to spare; the datum is renamed `panel_max_est` to
+  `panel_max`, and the panel thread runs 0.86 mm further toward the handle. The turntable and the clip
+  predate this change.
 - **Bulkhead SS-400-61:** the body hex's panel face is now at z = -5.09 from the center (was about -9.41);
   groups/gas.py reads `PANEL_FACE`, so the vent angle moved with it (no interference). Its 6.35 mm default
   panel equals the angle (ANGLE_T).

@@ -8,6 +8,8 @@ Sources (MS-01-142, en and zh editions, page 5, read 2026-12-10):
   its D, 85.3 - 25.9). Exact.
 - E 0.38 in. (9.6 mm) handle diameter; G 0.45 in. (11.4 mm) panel hole; N 0.92 in. (23.4 mm) from the flow
   centerline to the panel's back face (the top of the bonnet hex). Exact.
+- 0.16 in. (4.1 mm) maximum panel thickness for the S series (page 4, ordering information). Exact; it sets how
+  far the panel thread runs above the hex (panel plus the 4.6 mm nut plus 0.6 mm).
 - The catalog drawing (angle pattern) is not to scale (its N, D and A give 8.3, 7.8 and 6.7 px/mm), so the
   stack between the body and the handle is read from the exact product photo (swagelok.com product image
   SS-SS4, 1024 px, cited by URL in part.yaml), scaled to A at the stem axis (12.3 px/mm): forged body boss to
@@ -40,7 +42,7 @@ FACE = BODY_X - STOP             # -2.66
 Z_BOSS, NECK_D, Z_NECK = 9.0, 12.7, 17.3
 HEX_AF = 9 / 16 * S.IN
 NUT_T = 4.6
-PANEL_MAX = 3.2                  # thread left for a panel under the 4.6 mm nut (estimate; no catalog value)
+PANEL_MAX = 0.16 * S.IN          # 4.06: S series maximum panel thickness (MS-01-142 p. 4)
 PANEL_T = 3.175                  # default panel: 1/8 in. sheet (the gas panel's metering-valve bracket, groups/gas.py BRACKET_T)
 Z_THREAD_TOP = N + PANEL_MAX + NUT_T + 0.6
 Z_HANDLE = A - 26.0              # handle bottom: knurl 17 + cap 9
@@ -75,7 +77,7 @@ def drawing(panel_t: float = PANEL_T, advance: float = 0.0) -> cq.Workplane:
 def datums(panel_t: float = PANEL_T) -> dict:
     return {"ports": {k: S.port_datum(STOP, ax, face=FACE) for k, ax in AXES.items()},
             "panel_back_face": {"point": (0.0, 0.0, N), "normal": (0.0, 0.0, 1.0)}, "panel_hole_d": G,
-            "panel_max_est": PANEL_MAX, "panel_nut": [N + panel_t, N + panel_t + NUT_T],
+            "panel_max": PANEL_MAX, "panel_nut": [N + panel_t, N + panel_t + NUT_T],
             "handle": {"axis": (0.0, 0.0, 1.0), "bottom": Z_HANDLE, "top": A, "diameter": E},
             "handle_top": A}
 

@@ -350,6 +350,7 @@ EVIDENCE = {
     "swagelok/SS-SS4": {
         "sources": [
             doc("MS-01-142", "B 2.04 in., A 2.34 in. (angle-pattern A minus D), E 0.38 in. handle, G 0.45 in. panel hole, N 0.92 in.", "high", "p. 5 table and drawing"),
+            doc("MS-01-142", "S series maximum panel thickness 0.16 in. (4.1 mm)", "high", "p. 4 ordering information"),
             photo("SS-SS4", "the exact part: body block, bonnet, panel nut, knurled handle; silhouette check", "high"),
             photo("SS-SS4-VH", "the bonnet and panel nut from another angle (vernier handle variant)", "medium"),
         ],
@@ -360,29 +361,32 @@ EVIDENCE = {
             {"feature": "body block face 8.0 from the center; boss to z 9; neck 12.7 dia to 17.3", "value_mm": "8.0; 9.0; 12.7", "sd_mm": 0.5, "source": "photo fit and the p. 5 drawing", "confidence": "medium"},
             {"feature": "bonnet hex 9/16 in. to N; panel nut 9/16 in. x 4.6", "value_mm": "14.29; 4.6", "sd_mm": 0.8,
              "source": "photo, refitted with the panel nut's angle, size and height free: the size scan peaks at 9/16 in. "
-                       "(IoU 0.927; 5/8 in. 0.919) with the nut 2.4 to 3.6 mm above the hex", "confidence": "medium"},
+                       "(IoU 0.926; 5/8 in. 0.919) with the nut 2.4 to 3.6 mm above the hex", "confidence": "medium"},
             {"feature": "handle: 36-groove straight knurl 17 long, cap 9 with a 2 mm edge fillet", "value_mm": "17; 9", "sd_mm": 1.0, "source": "photo", "confidence": "medium"},
-            {"feature": "panel thickness the thread leaves under the nut", "value_mm": 3.2, "sd_mm": 1.5,
-             "source": "estimate (no catalog value); the photo's nut sits 2.4 to 3.6 mm above the hex (best 3.2), as if run up "
-                       "to the top of its thread", "confidence": "low"},
+            {"feature": "maximum panel thickness (sets the panel thread's length above the hex)", "value_mm": 4.06, "sd_mm": 0.13,
+             "source": "MS-01-142 p. 4, S series 0.16 in. (was a 3.2 mm estimate); the photo's nut sits 2.4 to 3.6 mm above the hex, "
+                       "below the limit", "confidence": "high"},
         ],
         "views": [
-            {"id": "photo SS-SS4", "kind": "product photo, three-quarter view from above", "image_px": [1024, 1024],
-             "camera": {"model": "perspective (weak)", "az_deg": 24.28, "el_deg": 26.26, "roll_deg": 0.09, "scale_px_per_mm": 13.68,
-                        "f_px": "orthographic best (IoU within 0.003 for f >= 27,000 px)"},
-             "iou": 0.917, "outline_rms_px": 8.82, "outline_rms_mm": 0.645, "outline_p95_px": 17.0, "mask": _mask(0.888),
+            {"id": "photo SS-SS4", "kind": "product photo, three-quarter view from above; model as built (panel nut 3.175 mm up, at its modeled angle)",
+             "image_px": [1024, 1024],
+             "camera": {"model": "perspective (weak)", "az_deg": 23.42, "el_deg": 26.35, "roll_deg": 0.07, "scale_px_per_mm": 13.673,
+                        "f_px": "orthographic best (IoU 0.003 lower at f 27,000 px)"},
+             "iou": 0.924, "outline_rms_px": 7.85, "outline_rms_mm": 0.574, "outline_p95_px": 16.0, "mask": _mask(0.888),
              "note": "residuals: the photo's panel nut reads larger than 9/16 in. (its angle: see the next view), and the "
                      "model's body block reaches lower"},
             {"id": "photo SS-SS4, panel nut refitted", "kind": "the same photo; the panel nut's angle about the bonnet axis, its "
                      "height above the hex (0 to 4.2 mm) and its size (radial scale g: 9/16 in. 1.00, 5/8 in. 1.11) fitted",
              "image_px": [1024, 1024],
-             "camera": {"model": "perspective (weak)", "az_deg": 24.21, "el_deg": 26.27, "roll_deg": 0.12, "scale_px_per_mm": 13.68,
+             "camera": {"model": "perspective (weak)", "az_deg": 23.42, "el_deg": 26.35, "roll_deg": 0.07, "scale_px_per_mm": 13.673,
                         "f_px": "orthographic best (IoU 0.003 lower at f 27,000 px)"},
-             "nut_angles_deg": [16.0],
-             "iou": 0.927, "outline_rms_px": 7.79, "outline_rms_mm": 0.57, "outline_p95_px": 15.81, "mask": _mask(0.888),
-             "note": "best IoU by nut height: 0.919 at 0 mm (g 1.11), 0.924 at 1.6 (g 1.06 to 1.11), 0.926 at 2.4 (g 1.00), "
-                     "0.927 at 3.175 (g 1.00; 0.919 at g 1.11), 0.925 at 3.6, 0.923 at 4.2. A lower nut fits better when larger, "
-                     "but the best fit overall is a 9/16 in. nut about 3 mm up."},
+             "nut_angles_deg": [20.0],
+             "iou": 0.926, "outline_rms_px": 7.7, "outline_rms_mm": 0.563, "outline_p95_px": 16.0, "mask": _mask(0.888),
+             "note": "size scan on the final model, nut 3.175 mm up: IoU 0.925 at g 0.94, 0.926 at 1.00, 0.923 at 1.06, 0.919 at "
+                     "1.11 (5/8 in.), 0.913 at 1.17. Height scan (on the model before its panel thread was lengthened to the "
+                     "catalog's 4.06 mm panel): best IoU 0.919 at 0 mm (g 1.11), 0.924 at 1.6 (g 1.06 to 1.11), 0.926 at 2.4 "
+                     "(g 1.00), 0.927 at 3.175 (g 1.00), 0.925 at 3.6, 0.923 at 4.2. A lower nut fits better when larger, but "
+                     "the best fit overall is a 9/16 in. nut about 3 mm up."},
         ],
     },
 }

@@ -29,6 +29,10 @@ sources:
   url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-142.pdf
   gives: B 2.04 in., A 2.34 in. (angle-pattern A minus D), E 0.38 in. handle, G 0.45 in. panel hole, N 0.92 in.
   confidence: high
+- what: Swagelok MS-01-142 rev P (September 2025), Metering Valves, S, M, L and 31 Series, p. 4 ordering information
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-142.pdf
+  gives: S series maximum panel thickness 0.16 in. (4.1 mm)
+  confidence: high
 - what: Swagelok product image 'SS-SS4' (1024 x 1024, one three-quarter view on white; never committed)
   url: https://www.swagelok.com/assets/images/product_images/large/SS-SS4.jpg?impolicy=product
   gives: 'the exact part: body block, bonnet, panel nut, knurled handle; silhouette check'
@@ -125,19 +129,19 @@ reconstruction:
   value_mm: 14.29; 4.6
   sd_mm: 0.8
   source: 'photo, refitted with the panel nut''s angle, size and height free: the size scan peaks at 9/16 in. (IoU
-    0.927; 5/8 in. 0.919) with the nut 2.4 to 3.6 mm above the hex'
+    0.926; 5/8 in. 0.919) with the nut 2.4 to 3.6 mm above the hex'
   confidence: medium
 - feature: 'handle: 36-groove straight knurl 17 long, cap 9 with a 2 mm edge fillet'
   value_mm: 17; 9
   sd_mm: 1.0
   source: photo
   confidence: medium
-- feature: panel thickness the thread leaves under the nut
-  value_mm: 3.2
-  sd_mm: 1.5
-  source: estimate (no catalog value); the photo's nut sits 2.4 to 3.6 mm above the hex (best 3.2), as if run up
-    to the top of its thread
-  confidence: low
+- feature: maximum panel thickness (sets the panel thread's length above the hex)
+  value_mm: 4.06
+  sd_mm: 0.13
+  source: MS-01-142 p. 4, S series 0.16 in. (was a 3.2 mm estimate); the photo's nut sits 2.4 to 3.6 mm above the
+    hex, below the limit
+  confidence: high
 - feature: 'joint: insertion D, tube stop to nut back face (finger-tight)'
   value_mm: 15.24
   sd_mm: 0.0
@@ -201,21 +205,21 @@ reconstruction:
 validation:
   views:
   - id: photo SS-SS4
-    kind: product photo, three-quarter view from above
+    kind: product photo, three-quarter view from above; model as built (panel nut 3.175 mm up, at its modeled angle)
     image_px:
     - 1024
     - 1024
     camera:
       model: perspective (weak)
-      az_deg: 24.28
-      el_deg: 26.26
-      roll_deg: 0.09
-      scale_px_per_mm: 13.68
-      f_px: orthographic best (IoU within 0.003 for f >= 27,000 px)
-    iou: 0.917
-    outline_rms_px: 8.82
-    outline_rms_mm: 0.645
-    outline_p95_px: 17.0
+      az_deg: 23.42
+      el_deg: 26.35
+      roll_deg: 0.07
+      scale_px_per_mm: 13.673
+      f_px: orthographic best (IoU 0.003 lower at f 27,000 px)
+    iou: 0.924
+    outline_rms_px: 7.85
+    outline_rms_mm: 0.574
+    outline_p95_px: 16.0
     mask: SAM 2.1 hiera-small, box prompt; threshold mask vs SAM IoU 0.888 (the threshold mask takes in the shadow)
     note: 'residuals: the photo''s panel nut reads larger than 9/16 in. (its angle: see the next view), and the
       model''s body block reaches lower'
@@ -227,21 +231,23 @@ validation:
     - 1024
     camera:
       model: perspective (weak)
-      az_deg: 24.21
-      el_deg: 26.27
-      roll_deg: 0.12
-      scale_px_per_mm: 13.68
+      az_deg: 23.42
+      el_deg: 26.35
+      roll_deg: 0.07
+      scale_px_per_mm: 13.673
       f_px: orthographic best (IoU 0.003 lower at f 27,000 px)
     nut_angles_deg:
-    - 16.0
-    iou: 0.927
-    outline_rms_px: 7.79
-    outline_rms_mm: 0.57
-    outline_p95_px: 15.81
+    - 20.0
+    iou: 0.926
+    outline_rms_px: 7.7
+    outline_rms_mm: 0.563
+    outline_p95_px: 16.0
     mask: SAM 2.1 hiera-small, box prompt; threshold mask vs SAM IoU 0.888 (the threshold mask takes in the shadow)
-    note: 'best IoU by nut height: 0.919 at 0 mm (g 1.11), 0.924 at 1.6 (g 1.06 to 1.11), 0.926 at 2.4 (g 1.00),
-      0.927 at 3.175 (g 1.00; 0.919 at g 1.11), 0.925 at 3.6, 0.923 at 4.2. A lower nut fits better when larger,
-      but the best fit overall is a 9/16 in. nut about 3 mm up.'
+    note: 'size scan on the final model, nut 3.175 mm up: IoU 0.925 at g 0.94, 0.926 at 1.00, 0.923 at 1.06, 0.919
+      at 1.11 (5/8 in.), 0.913 at 1.17. Height scan (on the model before its panel thread was lengthened to the
+      catalog''s 4.06 mm panel): best IoU 0.919 at 0 mm (g 1.11), 0.924 at 1.6 (g 1.06 to 1.11), 0.926 at 2.4 (g
+      1.00), 0.927 at 3.175 (g 1.00), 0.925 at 3.6, 0.923 at 4.2. A lower nut fits better when larger, but the best
+      fit overall is a 9/16 in. nut about 3 mm up.'
   joint:
     reference: MS-01-140 p. 17 joint cutaway (vector art)
     camera:
@@ -279,13 +285,13 @@ validation:
 intrinsics:
 - view: photo SS-SS4
   model: perspective (weak)
-  scale_px_per_mm: 13.68
-  f_px: orthographic best (IoU within 0.003 for f >= 27,000 px)
+  scale_px_per_mm: 13.673
+  f_px: orthographic best (IoU 0.003 lower at f 27,000 px)
   distortion: taken as zero (not identifiable from one silhouette)
   principal_point: not separable from the part's image offset (weak perspective); not reported
 - view: photo SS-SS4, panel nut refitted
   model: perspective (weak)
-  scale_px_per_mm: 13.68
+  scale_px_per_mm: 13.673
   f_px: orthographic best (IoU 0.003 lower at f 27,000 px)
   distortion: taken as zero (not identifiable from one silhouette)
   principal_point: not separable from the part's image offset (weak perspective); not reported
@@ -371,7 +377,7 @@ datums:
     - 0.0
     - 1.0
   panel_hole_d: 11.43
-  panel_max_est: 3.2
+  panel_max: 4.064
   panel_nut:
   - 26.543
   - 31.143
