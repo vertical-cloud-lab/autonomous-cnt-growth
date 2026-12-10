@@ -128,9 +128,10 @@ deviation_3d:
   bbox_ours_mm: 69.088 x 69.088 x 125.197
   bbox_lesker_mm: 69.094 x 69.099 x 125.197
   remaining: '2.6 % of Lesker''s vertices are more than 0.3 mm from ours: at the tube ends inside both sockets (r 19.5, z -5.5
-    to -6 and -119 to -119.5: 490 vertices, mean 0.35, max 0.64, where Lesker''s model shapes the tube end and socket floor differently)
-    and in the fixed flange''s leak-check grooves (up to 0.80): Lesker''s grooves sit at 60 and 240 deg in this registration, one
-    hole pitch from ours, which is the same flange turned by the 6-fold hole symmetry'
+    to -6 and -119 to -119.5: 490 vertices, mean 0.35, max 0.64): Lesker''s sockets have a relief groove at the floor, 0.377 deep
+    radially and 1.0 tall (a 32 deg lower flank and a rounded top), which ours leaves out (internal weld prep, nothing mates on
+    it) and in the fixed flange''s leak-check grooves (up to 0.80): Lesker''s grooves sit at 60 and 240 deg in this registration,
+    one hole pitch from ours, which is the same flange turned by the 6-fold hole symmetry'
 joints:
 - {joint: RF450X275 DN40 face (tapped) to FN-0275 rotatable end, gasket: GA-0275, knives: fixed / rotatable, penetration_mm: 0.356
     / 0.381, copper_between_tips_mm: '1.295', crush_pct: '36.2', knife_offset_mm: '0.000', gasket_to_wall_mm: '0.062', hand_tight_gap_mm: '0.737',

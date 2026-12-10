@@ -200,8 +200,10 @@ at 19:38.67 are filmed too obliquely to measure the gap, and no clip shows a bol
 
 - **OD of a delivered DN40 flange.** Lesker models 2.720 in. and four video flanges measure 2.713 to 2.719 in.,
   but its catalog and one product photo say 2.75 in. No physical part was measured. Nothing mates on the OD.
-- **What is not modeled:** the thread form (drawn at the major diameter, as Lesker's models do), weld beads and
-  seal fillets.
+- **What is not modeled:** the thread form (drawn at the major diameter, as Lesker's models do), weld beads,
+  seal fillets, and the relief groove at the tube-socket floor of Lesker's detailed models (0.377 mm deep and
+  1.0 mm tall on DN40, 0.178 mm and 0.6 mm on DN63). The relief groove is internal weld prep, and nothing mates
+  on it.
 - **HSS25028125P-7 and HCUU2528-175S4:** socket depth and cup point. Lesker has no model of these; they follow
   the ASME B18.3 form.
 - **VPZL-450 clear view.** The modeled glass is 63.48 across; the page says 65.0 (kept as `VIEW_SPEC`).
