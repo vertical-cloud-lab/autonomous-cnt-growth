@@ -1,0 +1,42 @@
+{
+ "side_view": {
+  "source": "D1, drawing 102746 rev A1 (https://www.cathode.com/pdf/102746a1.pdf), side view, rasterized at 400 dpi in /tmp (not committed)",
+  "model": "build.py -01 (body, element, leads; the thermocouple left out, as the drawing has none)",
+  "projection": "orthographic along -X (the lead left of the stem), the drawing's scale and offset fitted",
+  "scale_px_per_mm": 31.064,
+  "scale_vs_2to1_pct": -1.37,
+  "iou": 0.9763,
+  "iou_per_part": {
+   "button": 0.9929,
+   "stem": 0.9708,
+   "lead": 0.8953
+  },
+  "outline_distance": {
+   "n": 5740,
+   "rms_mm": 0.061,
+   "median_mm": 0.032,
+   "p95_mm": 0.097,
+   "max_mm": 0.515
+  },
+  "line_width_px": 2,
+  "px_mm": 0.0322,
+  "selection": "closed regions of the drawing count where the registered model covers half or more of them"
+ },
+ "face_view": {
+  "scale_px_per_mm": 31.165,
+  "scale_vs_2to1_pct": -1.05,
+  "orientation": "model top view rot270 onto the drawing (the drawing's face view has +Y to the right and -X up if the side view looks along -X)",
+  "iou_silhouette": 0.9835,
+  "iou_visible_wire": 0.8562,
+  "wire_regions": {
+   "drawing": 14,
+   "model": 14
+  },
+  "run_center_residual_mm": {
+   "n": 14,
+   "rms": 0.0427,
+   "mean": 0.0335,
+   "max_abs": 0.0737
+  }
+ }
+}
