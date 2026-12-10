@@ -336,9 +336,10 @@ def ext_thread(z_lo: float, z_hi: float, z_phase: float, runout: float = 0.6) ->
     ends; crest centers at z_phase + k * P."""
     th = thread_profile(z_lo, z_hi, EXT_MAJOR_R, EXT_MINOR_R, PITCH, z_phase, external=True)
     pts = [(z_lo, 0.0)] + sorted(th, key=lambda p: p[0]) + [(z_hi, 0.0)]
-    big = 12.0
-    clip = revolve([(z_lo, 0.0), (z_lo, EXT_MINOR_R - 0.1), (z_lo + big, EXT_MINOR_R - 0.1 + big),
-                    (z_hi - big, EXT_MINOR_R - 0.1 + big), (z_hi, EXT_MINOR_R - 0.1), (z_hi, 0.0)])
+    r0 = EXT_MINOR_R - 0.1
+    rise = min(1.5, (z_hi - z_lo) / 2 - 0.01)             # 45 deg chamfers that clear the major radius
+    clip = revolve([(z_lo, 0.0), (z_lo, r0), (z_lo + rise, r0 + rise), (z_hi - rise, r0 + rise), (z_hi, r0),
+                    (z_hi, 0.0)])
     return revolve(pts).intersect(clip)
 
 
@@ -355,6 +356,21 @@ def locknut(af: float, z0: float, t: float, z_phase: float) -> cq.Shape:
     for k in sinks:
         out = out.cut(k)
     return out
+
+
+def hex_cone(s: float, face: float, r_face: float, r_end: float, length: float) -> cq.Shape:
+    """Conical shoulder from a body hex's port-side face (r_face at stop-relative `face`) down to r_end over
+    `length` toward the port, on a port along +Z with its stop at z = s (rotate with the port)."""
+    z0 = s + face
+    return revolve([(z0 - 0.3, 0.0), (z0 - 0.3, r_face), (z0, r_face), (z0 + length, r_end), (z0 + length, 0.0)])
+
+
+def engraved_arrow(x_surf: float, length: float = 10.0, width: float = 4.0, depth: float = 0.12) -> cq.Shape:
+    """Flow arrow (along +Z) as a solid to cut from a surface at x = x_surf (normal +X), depth mm deep."""
+    h, w = length / 2, width / 2
+    pts = [(-h, -w * 0.35), (h - w, -w * 0.35), (h - w, -w), (h, 0.0), (h - w, w), (h - w, w * 0.35), (-h, w * 0.35)]
+    wp = cq.Workplane("YZ").polyline([(y, z) for z, y in pts]).close()
+    return wp.extrude(depth + 2.0).val().translate(cq.Vector(x_surf - depth, 0, 0))
 
 
 # ------------------------------------------------------------------------------------------------ outputs

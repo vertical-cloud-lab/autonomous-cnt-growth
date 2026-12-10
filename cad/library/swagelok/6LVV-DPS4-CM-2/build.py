@@ -13,8 +13,8 @@ import _swagelok as S  # noqa: E402
 VARIANT = "CM-2"
 
 
-def drawing():
-    return _dp.build(VARIANT)
+def drawing(advance: float = 0.0, locked: bool = False):
+    return _dp.build(VARIANT, advance, locked)
 
 
 def datums():
