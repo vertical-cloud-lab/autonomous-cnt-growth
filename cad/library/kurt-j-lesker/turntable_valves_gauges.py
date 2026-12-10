@@ -8,6 +8,8 @@ and retracted, the vent valve's diaphragm actuator and the angle valve's poppet 
 the check valve's poppet and spring), then each of the eight parts turning once with its sources and its
 fit scores (from part.yaml). Moving parts are drawn in orange. Needs ffmpeg (FFMPEG env var, or on PATH).
 Units: mm.
+
+Run 13's cut (at 9e961e5, 41.5 s) is on YouTube, unlisted: https://www.youtube.com/watch?v=oUq5jw7CHN0
 """
 from __future__ import annotations
 

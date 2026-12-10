@@ -30,7 +30,7 @@ dimensions:
     catalog p8 gives 2.38 (60.4))', confidence: high}
 - {name: overall height to the override dome, value_mm: '64.31', uncertainty_mm: 0.15, source: 'drawing 2.53 [64.17]; the dome as drawn
     reaches 0.14 above the dimension line', confidence: high}
-- {name: coil lead lip, value_mm: 1.92 proud of the port 2 face, from 32.51 to the coil top, uncertainty_mm: 0.05, source: 'drawing side and
+- {name: coil lead lip, value_mm: '1.92 proud of the port 2 face, from 32.51 to the coil top', uncertainty_mm: 0.05, source: 'drawing side and
     bottom views', confidence: high}
 - {name: coil vertical edge rounds, value_mm: '0.38', uncertainty_mm: 0.1, source: drawing (tangent lines 1.19 units inside the outline),
   confidence: medium}
@@ -104,7 +104,7 @@ fidelity:
   views:
   - {name: front (port 2 face), source: 'https://www.lesker.com/newweb/images/product_drawings/Dwg-VA-31024VDC.svg', iou: 0.9994,
     outline_mean_mm: 0.005, outline_p95_mm: 0.0, notes: 'previous model (an envelope): IoU 0.631, mean 3.86, p95 10.5'}
-  - {name: right side (mounting holes, lead stubs), source: 'https://www.lesker.com/newweb/images/product_drawings/Dwg-VA-31024VDC.svg',
+  - {name: 'right side (mounting holes, lead stubs)', source: 'https://www.lesker.com/newweb/images/product_drawings/Dwg-VA-31024VDC.svg',
     iou: 0.9994, outline_mean_mm: 0.007, outline_p95_mm: 0.0, notes: 'old model: IoU 0.830, mean 2.03, p95 3.4'}
   - {name: rear (ports 1 and 3), source: 'https://www.lesker.com/newweb/images/product_drawings/Dwg-VA-31024VDC.svg', iou: 0.9995,
     outline_mean_mm: 0.005, outline_p95_mm: 0.0, notes: 'old model: IoU 0.630, mean 3.86, p95 10.5'}

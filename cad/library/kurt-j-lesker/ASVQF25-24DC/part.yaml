@@ -14,7 +14,7 @@ cad_source:
   spec_table: https://www.lesker.com/valves/ventvalves-forelineshutoff/part/asvqf25-24dc
   own_model: build.py reconstruction(); every number below
 sources:
-- {id: S1, what: Lesker dimensional drawing ASVQF25-24DC.svg (vector, schematic; stated sizes only), url: 'https://www.lesker.com/part/api/ASVQF25-24DC.svg',
+- {id: S1, what: 'Lesker dimensional drawing ASVQF25-24DC.svg (vector, schematic; stated sizes only)', url: 'https://www.lesker.com/part/api/ASVQF25-24DC.svg',
   gives: '70 and 70 (2.76 in.) port positions, 74 (2.92 in.), 33 (1.29 in.), 47 (1.85 in.), 108 (4.27 in.) across corners, 31 (1.20 in.)
     solenoid reach; layout of the bonnet, elbow, solenoid coil and DIN connector, the side-port pad in the end view', confidence: 'high (stated),
     low (proportions: the drawing''s own scale varies 5.0 to 6.0 px/mm between dimensions)'}
@@ -28,14 +28,14 @@ sources:
       on its side; fit and label)'], gives: 'body length and bonnet, cone and plate proportions; screw positions; label face; the unit
     in the video has its solenoid coil removed (bare armature tube on the axis), so the solenoid follows S1', confidence: medium}
 dimensions:
-- {name: side-port face to main axis, value_mm: 70.0, source: 'S1, 2.76 in.', confidence: high}
-- {name: side-port axis above the axial face, value_mm: 70.0, source: 'S1, 2.76 in.', confidence: high}
-- {name: side-port axis to bonnet boss top, value_mm: 74.0, source: 'S1, 2.92 in.', confidence: high}
-- {name: bonnet boss top to solenoid top, value_mm: 33.0, source: 'S1, 1.29 in.', confidence: high}
-- {name: hex flat to axis; across flats, value_mm: 47.0; 94.0, source: 'S1, 1.85 in.', confidence: high}
-- {name: hex across corners, value_mm: 108.3, source: 'S1 states 4.27 in. (108.46); a regular 94 hexagon gives 108.54, less a 0.25 corner chamfer',
+- {name: side-port face to main axis, value_mm: 70.0, uncertainty_mm: 0.13, source: 'S1, 2.76 in.', confidence: high}
+- {name: side-port axis above the axial face, value_mm: 70.0, uncertainty_mm: 0.13, source: 'S1, 2.76 in.', confidence: high}
+- {name: side-port axis to bonnet boss top, value_mm: 74.0, uncertainty_mm: 0.15, source: 'S1, 2.92 in.', confidence: high}
+- {name: bonnet boss top to solenoid top, value_mm: 33.0, uncertainty_mm: '0.25 (S1 gives 33 and 1.29 in. = 32.77)', source: 'S1, 1.29 in.', confidence: high}
+- {name: hex flat to axis; across flats, value_mm: 47.0; 94.0, uncertainty_mm: 0.13, source: 'S1, 1.85 in.', confidence: high}
+- {name: hex across corners, value_mm: 108.3, uncertainty_mm: 0.2, source: 'S1 states 4.27 in. (108.46); a regular 94 hexagon gives 108.54, less a 0.25 corner chamfer',
   confidence: high}
-- {name: solenoid connector beyond the -x flat, value_mm: 31.0, source: 'S1, 1.20 in.', confidence: high}
+- {name: solenoid connector beyond the -x flat, value_mm: 31.0, uncertainty_mm: '0.5 (S1 gives 31 and 1.20 in. = 30.48)', source: 'S1, 1.20 in.', confidence: high}
 - {name: extruded hex body, value_mm: z 22.5 to 102.1 (79.6 long), uncertainty_mm: 1.5, source: V1 fit, confidence: medium}
 - {name: bonnet hex plate, value_mm: z 102.1 to 121.4 (19.3 thick), uncertainty_mm: 1.5, source: 'V1 fit (S1 reads 18.9)', confidence: medium}
 - {name: bonnet cone, value_mm: 'diameter 89 at z 121.4 to 43 at z 138.5, then the 43 boss to z 144', uncertainty_mm: 2.0, source: V1 fit,
@@ -51,7 +51,7 @@ dimensions:
     top end; first-pass fit 73.2; the z extent stays the first-pass fit', confidence: 'high (width, thickness), low (z extent)'}
 - {name: port cones and necks, value_mm: 'cone 48 to the 28.6 neck over 6.1; neck 28.6; bore 22', uncertainty_mm: 4.0, source: 'V1 at 9:20 (cone),
     neck agent-proposed (S1 draws these at KF40 size, so it is not used)', confidence: low}
-- {name: KF25 flanges, value_mm: 'OD 39.88, rim 3.05, 15 degree taper', source: 'Lesker KF technical note (KF standard)', confidence: high}
+- {name: KF25 flanges, value_mm: 'OD 39.88, rim 3.05, 15 degree taper', uncertainty_mm: 0.1, source: 'Lesker KF technical note (KF standard)', confidence: high}
 - {name: solenoid assembly, value_mm: 'coil 32.5 x 29 x 29.4, DIN connector 24.6 x 27 x 25.8 with gland below, override bump, armature tube
     12 diameter, fitting hex 17, 1/8 NPT street elbow into the boss at x = +14', uncertainty_mm: 2.0, source: S1 read at 5.45 px/mm, confidence: low}
 - {name: label, value_mm: '57 x 18.5 on the boss''s +y side face, long side along the axis, centered at x 37.0, z 68.5', uncertainty_mm: 2.0,
@@ -74,7 +74,7 @@ dimensions:
     uncertainty_mm: 1.0, source: 'V1 at 5:30, on the table: 248 x 855 px at the coil-side height, axis tilt 2.4 degrees; installed length from
     the agent-proposed piston and pocket heights', confidence: 'medium (OD, free length), low (installed length)'}
 - {name: 'stroke', value_mm: '10 (agent-proposed; the plate clears the lip by 10, more than the 5.5 a 22 orifice needs, and the piston stops 2
-    short of the bonnet''s step)', confidence: low}
+    short of the bonnet''s step)', confidence: low, uncertainty_mm: '+2 / -4.5 (bounded by the 5.5 lift the 22 orifice needs and the bonnet step)'}
 datums:
   port_axial: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF25 face, end of the body'}
   port_side: {origin: [70, 0, 70], normal: [1, 0, 0], xref: [0, 1, 0], note: KF25 face on the +x flat}

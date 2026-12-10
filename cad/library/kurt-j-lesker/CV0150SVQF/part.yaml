@@ -23,7 +23,7 @@ cad_source:
     hole are read from it)'
 dimensions:
 - {name: face to face, value_mm: '80.0', uncertainty_mm: 0.0, source: 'Lesker drawing CV0150SVQF.svg: 3.15 in. / 80 mm; CAD 80.00', confidence: high}
-- {name: largest body section (nut, outlet end), value_mm: '66.0 dia, 15.47 to 29.98 from the outlet face; 0.5 chamfer at its outlet end
+- {name: 'largest body section (nut, outlet end)', value_mm: '66.0 dia, 15.47 to 29.98 from the outlet face; 0.5 chamfer at its outlet end
     (parting line), 1.66 x 45 degrees down to the body at its inlet end', uncertainty_mm: 0.06, source: 'drawing: 2.60 in. / 66 mm stated
     (reads 66.01); lengths read to scale; CAD 66.00', confidence: high}
 - {name: thin ring (outlet end), value_mm: '65.57 dia x 5.0, 9.99 to 14.99 from the outlet face', uncertainty_mm: 0.06, source: 'drawing,
@@ -33,7 +33,7 @@ dimensions:
     ring (19.6, 4.8 and -26.5 mm from the axis, matched within 1 degree)', confidence: high}
 - {name: body, value_mm: '62.70 dia, 11.99 to 48.37 from the inlet face', uncertainty_mm: 0.06, source: 'drawing, read to scale; CAD 62.70',
   confidence: high}
-- {name: wrench pads (hex seat, inlet end), value_mm: '6 flat-topped pads, 64.70 across flats, 10.0 wide, on the body from 10.0 to 19.59
+- {name: 'wrench pads (hex seat, inlet end)', value_mm: '6 flat-topped pads, 64.70 across flats, 10.0 wide, on the body from 10.0 to 19.59
     from the inlet face, 60-degree (30-degree chamfer) ends', uncertainty_mm: 0.06, source: 'drawing (every line of that section is a visible
     pad edge); CAD 64.70 at the same angles', confidence: high}
 - {name: inlet end cone, value_mm: '60 degrees, from 62.70 at 11.99 to 55.73 dia at 9.99 from the inlet face', uncertainty_mm: 0.06, source: drawing,
@@ -83,7 +83,7 @@ fidelity:
     surface_p95_mm: 0.202, notes: the 0.8 mm thinner necks}
   - {name: 'raised arrow and KF40 (surface radius map, 0.1 degree x 0.05 mm)', source: check mesh, iou: 0.767, notes: 'arrow alone 0.92;
       heights on the common area within 0.04 mm (p95); the rest is the font'}
-  - {name: side view (default build, neck 41.0), source: 'https://www.lesker.com/part/api/CV0150SVQF.svg', iou: 0.9953, outline_mean_mm: 0.067,
+  - {name: 'side view (default build, neck 41.0)', source: 'https://www.lesker.com/part/api/CV0150SVQF.svg', iou: 0.9953, outline_mean_mm: 0.067,
     outline_p95_mm: 0.8, notes: 'first pass, before the end-for-end turn (the outer profile is unchanged); previous model (before run 13):
       IoU 0.985, mean 0.21, p95 0.84'}
   - {name: 'side view (build(neck_od=42.6), drawing-true)', source: 'https://www.lesker.com/part/api/CV0150SVQF.svg', iou: 0.9987,

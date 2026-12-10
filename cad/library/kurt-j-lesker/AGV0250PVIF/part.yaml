@@ -74,7 +74,7 @@ dimensions:
     v 144.6..151.7; check mesh: center x 40.17, z 13.96, 10.0 dia (z 14 had been chosen to clear the cylinder)', confidence: high}
 - {name: pilot-valve base blocks, value_mm: 'x 47.0..69.0, y 160.2..194.1, z -32.0..+8.1 (lower block z -32.0..0)', uncertainty_mm: 0.2, source: 'front
     u 168.4..189.4, v 159.4..191.9; side u 298.3..336.6', confidence: high}
-- {name: SMC SY3140-5MZ valve, pilot, coil and M-plug, value_mm: 'body x 51.2..62.8, y 194.7..213.2, z -34.5..+3.6; coil and M-plug to z +32.5,
+- {name: 'SMC SY3140-5MZ valve, pilot, coil and M-plug', value_mm: 'body x 51.2..62.8, y 194.7..213.2, z -34.5..+3.6; coil and M-plug to z +32.5,
     y 234.3', uncertainty_mm: 0.3, source: 'front u 172.4..183.5; side u 274.9..339.0, v 121.0..158.9', confidence: 'high (outline), low (internal details)'}
 - {name: exhaust silencer, value_mm: '16.1 dia at (57.0, 168.1), z 0..30.0', uncertainty_mm: 0.2, source: 'front circle r 7.7 at (177.9, 184.3);
     side u 277.3..306.0 with 7 x 2 slot rows', confidence: high}
@@ -96,7 +96,7 @@ datums:
   seat: {origin: [0, 0, 12.02], normal: [0, 0, -1], xref: [1, 0, 0], note: gate seat plane; the blade presses toward +z by SEAL_STROKE at the end of closing}
   air_inlet: {origin: [81.12, 199.47, -11.92], normal: [0, 1, 0], xref: [1, 0, 0], note: 'main air: push-in elbow for 4 mm OD tube, 0.45-0.6 MPa; tube enters along -y'}
   exhaust: {origin: [56.98, 168.16, 30.0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'pilot-valve exhaust silencer, 16 mm dia; keep 20 mm clear'}
-  solenoid_leads: {origin: [56.98, 289.27, 27.55], normal: [0, 1, 0], xref: [1, 0, 0], note: SMC SY3140-5MZ 24 VDC coil, M-plug with two flying leads}
+  solenoid_leads: {origin: [56.98, 289.27, 27.55], normal: [0, 1, 0], xref: [1, 0, 0], note: 'SMC SY3140-5MZ 24 VDC coil, M-plug with two flying leads'}
   switch_open: {origin: [-60.32, 353.72, 0], normal: [-1, 0, 0], xref: [0, 1, 0], note: open-position microswitch holder end (cable to 3M 3-pin plug)}
   switch_closed: {origin: [-60.32, 187.6, 0], normal: [-1, 0, 0], xref: [0, 1, 0], note: closed-position microswitch holder end (cable to 3M 3-pin plug)}
 joints:

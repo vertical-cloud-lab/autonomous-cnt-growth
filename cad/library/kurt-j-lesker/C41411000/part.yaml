@@ -59,13 +59,13 @@ dimensions:
     tap size); no screws in the CAD', uncertainty_mm: 0.05, source: mesh, confidence: high}
 - {name: flow path, value_mm: 'chamber 69.7 dia from the seat plane z 38.15 to 86.12, 60 degree cone to 57.1 at 96.78, 55.6 bore of the bellows
     boss up to the actuator floor at 103.5', uncertainty_mm: 0.1, source: 'mesh (the CAD has no poppet, bellows or piston)', confidence: high}
-- {name: poppet (pad, bellows, shaft) and stroke, value_mm: 'pad 50 dia x 8, 12-convolution bellows 47 / 36, flange under the actuator floor,
+- {name: 'poppet (pad, bellows, shaft) and stroke', value_mm: 'pad 50 dia x 8, 12-convolution bellows 47 / 36, flange under the actuator floor,
     shaft 10 dia; pad lift 10.0 when open', uncertainty_mm: 5.0, source: 'agent-proposed to fit the measured chamber (lift about a quarter of
     the 38 bore); not in the CAD or the manual', confidence: low}
 datums:
   port_axial: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF40 face, bottom; the pad seals on the seat above it'}
   port_side: {origin: [65.0, 0, 65.0], normal: [1, 0, 0], xref: [0, 1, 0], note: 'KF40 face, side'}
-  actuator_up: {origin: [0, 0, 200.6], normal: [0, 0, 1], xref: [1, 0, 0], note: overall height B (top of the plug), Table 2}
+  actuator_up: {origin: [0, 0, 200.6], normal: [0, 0, 1], xref: [1, 0, 0], note: 'overall height B (top of the plug), Table 2'}
   pilot_port: {origin: [-41.0, 0, 122.8], normal: [-1, 0, 0], xref: [0, 1, 0], note: 'Rp 1/8 (BSP) air inlet, outer face of its hex; 2.8 to
       4.2 bar(g) opens'}
   indicator: {origin: [0, 0, 183.0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'top of the visual indicator''s transparent cover (Table 2 F)'}
@@ -94,7 +94,7 @@ fidelity:
   - {name: 'mesh views, build(heights="cad", neck_od=45.0) (CAD-true)', source: check mesh, iou_mean: 0.999, iou_min: 0.9984, outline_mean_mm: '0.011
       to 0.055', outline_p95_mm: 0.25, surface_p95_mm: 0.126, surface_within_0p5: 0.9965}
   - {name: 'mesh views, build(neck_od=45.0) (Table 2 heights)', source: check mesh, iou_mean: 0.9968, iou_min: 0.9932, outline_p95_mm: 1.75,
-    surface_p95_mm: 0.147, notes: the plug and indicator are 1.69 and 3.27 lower, as Table 2 says}
+    surface_p95_mm: 0.147, notes: 'the plug and indicator are 1.69 and 3.27 lower, as Table 2 says'}
   - {name: 'mesh views, default build() (neck 41.0, Table 2 heights)', source: check mesh, iou_mean: 0.9927, iou_min: 0.9835, outline_p95_mm: 2.0,
     surface_p95_mm: 1.87, notes: 'the 2.0 mm thinner necks (by choice) and the Table 2 heights'}
   per_view_default: {+x: 0.987, -x: 0.987, +y: 0.9835, -y: 0.9835, +z: 0.9882, -z: 0.9883, corners_mean: 0.9975}

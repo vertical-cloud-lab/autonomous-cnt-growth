@@ -32,12 +32,12 @@ sources:
 - {id: V0, what: video search, gives: 'no public video of the 275i found through the lab Pi (YouTube searches for 275i, KJLC convection
     gauge, Lesker 275); none used', confidence: n/a}
 dimensions:
-- {name: display face to tube end, value_mm: 104.7, source: S1, confidence: high, photo_fit_mm: 106.3 +/- 1.0, note: 'published value
+- {name: display face to tube end, value_mm: 104.7, uncertainty_mm: '1.6 (4.12 in. kept; the photo fit says 106.3 +/- 1.0)', source: S1, confidence: high, photo_fit_mm: 106.3 +/- 1.0, note: 'published value
     kept; the photo fit with length and head diameter free says 1.5 % longer (P3 crops both ends, so only P1 and P2 see the end)'}
-- {name: head diameter, value_mm: 48.3, source: 'S1 (1.9 in., stated to 0.1 in.)', confidence: high, photo_fit_mm: 47.9 +/- 0.6, note: 'DE-9P
+- {name: head diameter, value_mm: 48.3, uncertainty_mm: '0.6 (photo fit; 1.9 in. is stated only to 0.1 in.)', source: 'S1 (1.9 in., stated to 0.1 in.)', confidence: high, photo_fit_mm: 47.9 +/- 0.6, note: 'DE-9P
     mounting-hole pitch (24.99) in P1 gives 47.7 +/- 0.6; inside the rounding of 1.9 in.'}
-- {name: sensor tube diameter, value_mm: 29.0, source: S1, confidence: high}
-- {name: 'A: tube bottom to KF40 sealing face', value_mm: 33.0, source: S1, confidence: high, note: tube axis at z = 47.5}
+- {name: sensor tube diameter, value_mm: 29.0, uncertainty_mm: '0.13 (1.14 in.)', source: S1, confidence: high}
+- {name: 'A: tube bottom to KF40 sealing face', value_mm: 33.0, uncertainty_mm: '0.13 (1.30 in.)', source: S1, confidence: high, note: tube axis at z = 47.5}
 - {name: display face to port axis, value_mm: 68.1, uncertainty_mm: 0.3, source: 'fit P1-P3', confidence: medium}
 - {name: display face to cylinder-cone corner (virtual sharp), value_mm: 20.1, uncertainty_mm: 0.4, source: 'fit P1-P3', confidence: medium}
 - {name: cylinder-cone blend radius, value_mm: 6.6, uncertainty_mm: 1.0, source: 'fit P1-P3 (short arc, weakly constrained)', confidence: low}
@@ -45,22 +45,22 @@ dimensions:
 - {name: cone small-end diameter, value_mm: 31.5, uncertainty_mm: 0.3, source: 'fit P1-P3', confidence: medium}
 - {name: port stem diameter, value_mm: 12.4, uncertainty_mm: 0.3, source: 'fit P1-P3', confidence: medium}
 - {name: front cap length (seam), value_mm: 8.0, uncertainty_mm: 0.7, source: P3 seam position, confidence: medium}
-- {name: front rim round, value_mm: 1.0, source: 'P1 (flat blue face out to r = 23.3)', confidence: medium}
+- {name: front rim round, value_mm: 1.0, uncertainty_mm: 0.5, source: 'P1 (flat blue face out to r = 23.3)', confidence: medium}
 - {name: blue face diameter inside the black rim, value_mm: 46.6, uncertainty_mm: 0.4, source: P1, confidence: medium}
-- {name: LED display window (w x h, center above axis), value_mm: 21.8 x 9.3 at z +13.6, uncertainty_mm: 0.3, source: 'P1 back-projected
+- {name: 'LED display window (w x h, center above axis)', value_mm: 21.8 x 9.3 at z +13.6, uncertainty_mm: 0.3, source: 'P1 back-projected
     onto the face plane', confidence: medium}
-- {name: unit LEDs (mTorr, Torr), value_mm: 'diameter 2.0 at (y +7.9, z +5.05) and (y +7.9, z +2.8)', uncertainty_mm: 0.4, source: P1,
+- {name: 'unit LEDs (mTorr, Torr)', value_mm: 'diameter 2.0 at (y +7.9, z +5.05) and (y +7.9, z +2.8)', uncertainty_mm: 0.4, source: P1,
   confidence: medium}
 - {name: DE-9P center below the axis, value_mm: 8.95, uncertainty_mm: 0.4, source: 'P1 (standoff centroids, 25.2 apart vs 24.99 standard)',
   confidence: medium}
 - {name: DE-9P connector body, value_mm: 'flange 30.81 x 12.55, shell 16.9/14.6 x 8.4 x 6.0, pins 2.77 pitch, rows 2.84, 4-40 hex standoffs
-    4.8 AF x 4.8', source: 'D-subminiature standard, shell size E (S1 names DE-9P)', confidence: medium}
+    4.8 AF x 4.8', uncertainty_mm: '0.1 (sizes, D-sub standard); placement 1.0 (photos)', source: 'D-subminiature standard, shell size E (S1 names DE-9P)', confidence: medium}
 - {name: knurled thumbwheel, value_mm: 'diameter 13 x 1.7, axis parallel to the tube, 4.3 behind the face, 2.5 proud of the head on -y,
     in a 3.1 x 12.9 slot', uncertainty_mm: 0.7, source: 'P1 (protrusion), P3 (slot)', confidence: low, note: function not stated in the manual}
-- {name: KF40 flange OD, value_mm: 54.86, source: 'Lesker spec table: KF40 (2.16 in.)', confidence: high}
-- {name: KF40 face counterbore, value_mm: 41.40 x 2.0 deep, source: 'Lesker KF technical note Figure 6C (1.63 in.); depth agent-proposed',
+- {name: KF40 flange OD, value_mm: 54.86, uncertainty_mm: 0.13, source: 'Lesker spec table: KF40 (2.16 in.)', confidence: high}
+- {name: KF40 face counterbore, value_mm: 41.40 x 2.0 deep, uncertainty_mm: '0.13 (diameter); 1.0 (depth, proposed)', source: 'Lesker KF technical note Figure 6C (1.63 in.); depth agent-proposed',
   confidence: 'medium (diameter), low (depth)'}
-- {name: KF40 collar on the stem, value_mm: 'diameter 20 x 4 behind the taper, bore 9.4', source: agent-proposed (no KF40 photo of the
+- {name: KF40 collar on the stem, value_mm: 'diameter 20 x 4 behind the taper, bore 9.4', uncertainty_mm: '2 (proposed)', source: agent-proposed (no KF40 photo of the
     275i), confidence: low}
 datums:
   kf_face: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF40 sealing face; stem along +z'}
