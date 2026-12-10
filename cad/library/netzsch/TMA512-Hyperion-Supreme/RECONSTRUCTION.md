@@ -14,8 +14,9 @@ URL and timestamp.
    the Japanese TMA brochure come from NETZSCH's site. Two NETZSCH YouTube videos were fetched through
    the lab Pi, because YouTube blocks the runner: S5
    [vyrlophdTXE](https://www.youtube.com/watch?v=vyrlophdTXE) and S6
-   [voRa1muFE5o](https://www.youtube.com/watch?v=voRa1muFE5o). Frames were picked by sharpness and
-   view angle and kept in `/tmp`.
+   [voRa1muFE5o](https://www.youtube.com/watch?v=voRa1muFE5o). Three more NETZSCH videos came later:
+   two on H2Secure for an STA (S8, S9) and the Summer 2025 Tech Talk (S10, the TMA 512 from 19:20).
+   Frames were picked by sharpness and view angle and kept in `/tmp`.
 2. **Cameras.** Each reference view gets its own pinhole camera, with its principal point at the image
    center. The focal length and pose are solved for every view; on the two video frames a single radial
    term k1 is solved as well (it was significant only on V7). These are the intrinsics in the table
@@ -240,7 +241,8 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
     steel furnace swings to the right rear.
   - The tower lifts with the furnaces but does not turn: the V9 silhouette rises from 0.79 to 0.88
     IoU when it only lifts.
-  - In S5 7:46 to 7:54 the swivel is turned by hand; only the lift is motorized (S2).
+  - The swivel is turned by hand, in S5 7:46 to 7:54 and again in S10 27:01 to 27:07. Only the lift is
+    motorized (S2).
 - The sample holder and the furnace necks (S5 7:50). The holder's rim is at z 497.5, the pushrod tip at
   503.5. Raised to the lift seen at 0:09, the furnace's neck hangs 8.6 mm above the tip, so a sample
   cannot be loaded from above until the furnaces are turned part way. At 33° the axis is clear for a
@@ -257,7 +259,8 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
   | ring diameter | 153.1 ± 5.4 | 158.2 | 160 (prior) |
 
   Its axis is at x = −105.3 ± 4.2, left of the sample axis, as an eccentric housing like the SiC
-  furnace's would sit. The heights rule out the render's steel furnace by 2.3 to 4.7 sd.
+  furnace's would sit. The heights rule out the render's steel furnace by 2.3 to 4.7 sd. NETZSCH's
+  demonstration unit in S10 (27:04) carries the same pair of SiC-sized housings.
 
 ## What is still guessed
 
@@ -311,6 +314,9 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
 
 The full list, with the feet plane, the front face and the screen center, is under `datums` in
 `part.yaml`.
+
+For the control interface (REQ-511): S10 (33:40) shows the TMA 512 badged "LabV-ready", a laboratory
+data platform. Whether that gives command access, or only data export, is not stated.
 
 ## Rebuild
 

@@ -81,6 +81,15 @@ sources:
   timestamps: {'0:07-0:20': 'an STA from the rear: "Gas inlet with magnetic safety valves" on the rear panel, "Defined gas
       path", "Real-time monitoring of H2/O2 concentrations"'}
   confidence: context only (an STA, not the TMA 512)
+- id: S10
+  what: 'YouTube, NETZSCH Analyzing & Testing: "NETZSCH TECH TALK Summer 2025" (34:32, TMA 512 from 19:20)'
+  url: https://www.youtube.com/watch?v=vs441l8hyrs
+  fetched: through the lab Pi, 480p; frames in /tmp only
+  timestamps: {'21:00-21:40': 'operating principle: furnace, sample, pushrod, force sensor and actuator, displacement transducer
+      (schematic)', '23:00-23:40': holder with the green sample container, '27:01-27:07': 'the raised furnaces turned by
+      hand; both housings SiC-sized with finned caps, the second with the black hose; the tower stays', '30:20': the H2Secure
+      set-up (as S1 p.9), '33:40': '"LabV-ready" badge'}
+  confidence: high (real unit), low resolution
 - {id: X1, what: 'NETZSCH Japan TMA 512 brochure ver1.0 (Japanese): NOT a size source', url: 'https://analyzing-testing.netzsch.com/_Resources/Persistent/d/1/e/c/d1ece5e21f5bc51238aed4eaab62fd794dcb6a2b/TMA_512_Hyperion_ver1.0_jp_P32_%E9%80%81%E4%BB%98%E7%94%A8.pdf',
   note: 'its p.27 "240 x 430 x 815.5 mm, 40 kg" belongs to the TMA 4000 SE/SA; search engines attribute it to the TMA 512'}
 facts:
@@ -102,6 +111,8 @@ facts:
   gas_connections: {value: 'vacuum-tight; the H2 inlet with integrated safety valves is on the rear; the TMA''s exhaust
       is monitored for H2 and O2 (in the p.9 render a tube runs from the H2/O2 sensor to the left-side port); the Supreme
       has one MFC, upgradable to four gases', source: 'S1 p.5, p.9'}
+  data_platform: {value: badged "LabV-ready" (a laboratory data platform); whether that gives command access (REQ-511) is
+      not stated, source: 'S10 33:40'}
   interface: {value: touch display that starts a measurement prepared in Proteus; LED light bar shows the status, source: 'S1
       p.4, p.6'}
 method:
@@ -1132,7 +1143,8 @@ features:
       only: at its Select position it would stand in the Supreme''s swing (the parked SiC furnace overlaps it by 610 cm3
       when swapped), and no source shows the Supreme''s H2Secure gas path', confidence: medium (Select)}
   hoist_kinematics: {provenance: 'travel, lift column and swivel axis from S5 0:09; lift-then-swivel from S5 7:45; the tower
-      lifts with the furnaces but does not turn (V9 silhouette)', confidence: medium}
+      lifts with the furnaces but does not turn (V9 silhouette); the furnaces are turned by hand (S5 7:46-7:54, S10 27:01-27:07)',
+    confidence: medium}
   sample_holder: {provenance: 'Ø15 fused-silica tube whose rim sits 40 mm under the raised furnace (z 497.5), pushrod Ø4
       with a Ø7 dark tip 6 mm above the rim (S5 7:50); the length below the flange and the 3-point bending fixture are not
       seen', confidence: 'medium (diameter, rim height) / guessed (length, fixtures)'}
@@ -1266,7 +1278,8 @@ height_conflict: 'At the published 600 mm width, the fitted heights put the high
   reports the conflict; build.py checks only that 650 lies between the top ring and the highest point. Measured from the
   plinth''s underside (without the 27 mm leveling feet) the top is at 659.5 mm, 1.5 % from 650: the likeliest reading.'
 second_furnace_on_the_real_unit:
-  source: 'S5 0:09 (V9), fit/v9_furnace.py: limbs and profile edges of the furnace raised over the sample'
+  source: 'S5 0:09 (V9), fit/v9_furnace.py: limbs and profile edges of the furnace raised over the sample; S10 27:04 shows
+    the same pair of SiC-sized housings on NETZSCH''s demonstration unit'
   measured:
     band_d: {value: 143.3, sd: 5.4, sd_focal_length: 2.4, sd_pixel: 4.8}
     ring_d: {value: 153.1, sd: 5.4, sd_focal_length: 2.5, sd_pixel: 4.9}
@@ -1296,11 +1309,11 @@ automation_notes: ['The hoist is motorized: software can lift the furnace about 
     sample; the furnaces then swivel about a column at the left rear, so the robot''s approach must avoid the swing envelope
     (datums).', 'Lifted 200.9 mm, the furnace over the sample still hangs over the holder: its neck is 8.6 mm above the
     pushrod tip (58 mm with a 250 mm travel). Turned 33 deg (part way), a vertical corridor of radius 38 mm over the holder
-    clears both furnaces (datum loading_corridor; at least 10 mm from 28 to 42 deg). In S5 7:46-7:54 the swivel is turned
-    by hand; only the lift is motorized (S2). So a robot loading from above must turn the furnaces itself, or the hoist
-    must lift further than seen; ask NETZSCH whether the swivel can be driven.', 'With the steel furnace active the SiC
-    furnace parks over the left side, 55 mm beyond the body: keep that side clear of the robot and of neighbors.', 'The
-    3-point specimen is 24 x 5 mm with a 5, 10 or 20 mm free length, so REQ-507 foils would be cut to that size.', 'Hydrogen
+    clears both furnaces (datum loading_corridor; at least 10 mm from 28 to 42 deg). In S5 7:46-7:54 and S10 27:01-27:07
+    the swivel is turned by hand; only the lift is motorized (S2). So a robot loading from above must turn the furnaces
+    itself, or the hoist must lift further than seen; ask NETZSCH whether the swivel can be driven.', 'With the steel furnace
+    active the SiC furnace parks over the left side, 55 mm beyond the body: keep that side clear of the robot and of neighbors.',
+  'The 3-point specimen is 24 x 5 mm with a 5, 10 or 20 mm free length, so REQ-507 foils would be cut to that size.', 'Hydrogen
     to 100 % covers a growth-gas check that the DMA 850 cannot do (its purge gases are air, N2, Ar and He).', 'With H2Secure,
     plan bench space beside the TMA for the H2Secure box (269 x 296 mm, 342 mm tall with its sensor) and a place for the
     H2 generator or cylinder; the box''s tube runs to the left-side port and the H2 line to the rear.']

@@ -305,6 +305,16 @@ doc = {
          "timestamps": {"0:07-0:20": "an STA from the rear: \"Gas inlet with magnetic safety valves\" on the rear panel, "
                                      "\"Defined gas path\", \"Real-time monitoring of H2/O2 concentrations\""},
          "confidence": "context only (an STA, not the TMA 512)"},
+        {"id": "S10", "what": "YouTube, NETZSCH Analyzing & Testing: \"NETZSCH TECH TALK Summer 2025\" (34:32, TMA 512 from "
+                              "19:20)", "url": "https://www.youtube.com/watch?v=vs441l8hyrs",
+         "fetched": "through the lab Pi, 480p; frames in /tmp only",
+         "timestamps": {"21:00-21:40": "operating principle: furnace, sample, pushrod, force sensor and actuator, "
+                                       "displacement transducer (schematic)",
+                        "23:00-23:40": "holder with the green sample container",
+                        "27:01-27:07": "the raised furnaces turned by hand; both housings SiC-sized with finned caps, the "
+                                       "second with the black hose; the tower stays",
+                        "30:20": "the H2Secure set-up (as S1 p.9)", "33:40": "\"LabV-ready\" badge"},
+         "confidence": "high (real unit), low resolution"},
         {"id": "X1", "what": "NETZSCH Japan TMA 512 brochure ver1.0 (Japanese): NOT a size source",
          "url": "https://analyzing-testing.netzsch.com/_Resources/Persistent/d/1/e/c/d1ece5e21f5bc51238aed4eaab62fd794dcb6a2b/TMA_512_Hyperion_ver1.0_jp_P32_%E9%80%81%E4%BB%98%E7%94%A8.pdf",
          "note": "its p.27 \"240 x 430 x 815.5 mm, 40 kg\" belongs to the TMA 4000 SE/SA; search engines attribute it to the TMA 512"},
@@ -329,6 +339,8 @@ doc = {
                                      "exhaust is monitored for H2 and O2 (in the p.9 render a tube runs from the H2/O2 "
                                      "sensor to the left-side port); the Supreme has one MFC, upgradable to four gases",
                             "source": "S1 p.5, p.9"},
+        "data_platform": {"value": "badged \"LabV-ready\" (a laboratory data platform); whether that gives command access "
+                                   "(REQ-511) is not stated", "source": "S10 33:40"},
         "interface": {"value": "touch display that starts a measurement prepared in Proteus; LED light bar shows the status",
                       "source": "S1 p.4, p.6"},
     },
@@ -408,7 +420,8 @@ doc = {
                                           "(the parked SiC furnace overlaps it by 610 cm3 when swapped), and no source "
                                           "shows the Supreme's H2Secure gas path", "confidence": "medium (Select)"},
         "hoist_kinematics": {"provenance": "travel, lift column and swivel axis from S5 0:09; lift-then-swivel from S5 7:45; "
-                                           "the tower lifts with the furnaces but does not turn (V9 silhouette)",
+                                           "the tower lifts with the furnaces but does not turn (V9 silhouette); the "
+                                           "furnaces are turned by hand (S5 7:46-7:54, S10 27:01-27:07)",
                              "confidence": "medium"},
         "sample_holder": {"provenance": "Ø15 fused-silica tube whose rim sits 40 mm under the raised furnace (z %.1f), "
                                         "pushrod Ø4 with a Ø7 dark tip 6 mm above the rim (S5 7:50); the length below "
@@ -431,7 +444,8 @@ doc = {
                                                                          100 * (build.bbox(build.build_parts(p, "closed")).zmax / 650 - 1),
                                                                          build.bbox(build.build_parts(p, "closed")).zmax - p.h_foot),
     "second_furnace_on_the_real_unit": {
-        "source": "S5 0:09 (V9), fit/v9_furnace.py: limbs and profile edges of the furnace raised over the sample",
+        "source": "S5 0:09 (V9), fit/v9_furnace.py: limbs and profile edges of the furnace raised over the sample; "
+                  "S10 27:04 shows the same pair of SiC-sized housings on NETZSCH's demonstration unit",
         "measured": {k: v9f[k] for k in ("band_d", "ring_d", "h_ring_bot", "h_band", "h_ring_top", "axis_x")},
         "compare": v9f["compare"],
         "reading": "its heights match the SiC housing (75.2/118.9/71.6 mm, within 1.2 sd) and not the S1 render's steel "
@@ -458,8 +472,8 @@ doc = {
         "furnaces then swivel about a column at the left rear, so the robot's approach must avoid the swing envelope (datums).",
         "Lifted 200.9 mm, the furnace over the sample still hangs over the holder: its neck is %.1f mm above the pushrod tip "
         "(%.0f mm with a 250 mm travel). Turned %.0f deg (part way), a vertical corridor of radius %.0f mm over the holder "
-        "clears both furnaces (datum loading_corridor; at least 10 mm from %.0f to %.0f deg). In S5 7:46-7:54 the swivel is "
-        "turned by hand; only the lift is motorized (S2). So a robot loading from above must turn the furnaces itself, or "
+        "clears both furnaces (datum loading_corridor; at least 10 mm from %.0f to %.0f deg). In S5 7:46-7:54 and S10 "
+        "27:01-27:07 the swivel is turned by hand; only the lift is motorized (S2). So a robot loading from above must turn the furnaces itself, or "
         "the hoist must lift further than seen; ask NETZSCH whether the swivel can be driven." % (
             (p.f_z_bot + p.hoist_travel - p.stub_h) - datums["sample_holder"]["pushrod_tip_z"],
             (p.f_z_bot + p.travel_plan - p.stub_h) - datums["sample_holder"]["pushrod_tip_z"],
