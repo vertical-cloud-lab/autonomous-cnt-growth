@@ -1,6 +1,6 @@
 """Radius profile r(z) of each FC plug and its cable, from the outer silhouette edge in a calibrated view.
 
-    python recon/plug_profile.py P1 [P2 V2_6.5 ...]
+    python recon/plug_profile.py P1 [P2 V2_6.5 ...]      # no views: P1 P2 V2_6.5, the set in the committed json
 
 The two plugs sit 11.0 mm apart and overlap in most views, so a limb-to-limb width is not available;
 each plug's *outer* limb is (the excitation plug's on the chamfered side, the collection plug's on the
@@ -81,7 +81,7 @@ def profile(view, b, rep, cfg, z0=-125.0, z1=-58.0, dz=0.25):
 
 
 def main():
-    views = sys.argv[1:]
+    views = sys.argv[1:] or ["P1", "P2", "V2_6.5"]        # the json is rewritten from these views only
     cfgs = yaml.safe_load(open(HERE / "views.yaml"))["views"]
     rep = json.load(open(HERE / "fit_report.json"))
     b = load_build()

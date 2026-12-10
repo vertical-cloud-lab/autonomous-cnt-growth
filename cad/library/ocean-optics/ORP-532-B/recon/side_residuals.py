@@ -1,6 +1,6 @@
 """Signed silhouette residuals along each body edge in the calibrated views: the width/length test.
 
-    python recon/side_residuals.py P1 P2 P3 V2_6.5
+    python recon/side_residuals.py P1 P2 P3 V2_6.5 V2_6.5_vggt_f      # the default when no view is given
 
 Each view was calibrated with the drawing's body (54.0 x 23.238 x 14.738 mm) and shaft. If the real body
 were wider (the product sheet says 0.96 in. = 24.4 mm), the model's contour along both long sides would
@@ -23,7 +23,7 @@ b = load_build()
 rep = json.load(open(HERE / "fit_report.json"))
 cfgs = yaml.safe_load(open(HERE / "views.yaml"))["views"]
 report = {}
-for v in sys.argv[1:]:
+for v in sys.argv[1:] or ["P1", "P2", "P3", "V2_6.5", "V2_6.5_vggt_f"]:      # the json is rewritten from these only
     cfg = cfgs[v]; r = rep[v]; p = np.r_[r["rvec"], r["t"], r["f"]]; cx, cy = r["pp"]
     img, mask, roi = FV.load_view(cfg)
     ms = meshes(barrel=cfg.get("barrel", "standard"), fibers=True, markings=False, stub=1.0, tol=0.04, ang=0.25, build=b)
