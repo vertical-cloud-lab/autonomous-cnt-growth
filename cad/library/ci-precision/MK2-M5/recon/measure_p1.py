@@ -43,7 +43,10 @@ PICKS = {  # full-resolution pixels in P1 (x, y)
     "nw10_flange": {"center": (1568.75, 794.0), "width_px": 129.5, "tube_limbs_x": (1540.0, 1597.5),
                     "flange_front_top_y": 812.0, "flange_front_bottom_y": 825.0, "tube_top_y": 720.0},
 }
-CONNECTOR_STANDOFF = 12.0  # mm from the left face to the connector's front face (estimated, +-4)
+# mm from the left face to the connectors' front face. The silhouette cannot separate it (fit_connector_standoff.py:
+# IoU flat from 6 to 20 mm, the faces slide along their rays); 13 mm bodies must sit inside the 18.93 mm plate,
+# which bounds it to 8.3 to 12.5 mm, and centering both on the plate's mid-thickness gives 10.4 (+-2.1).
+CONNECTOR_STANDOFF = 10.4
 
 
 def on_plane(uv, n, d0):

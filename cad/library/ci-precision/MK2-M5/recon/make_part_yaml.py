@@ -88,10 +88,14 @@ def main(video_id: str = "nTkYbxwiYeU") -> None:
         dim("clamp block width", B.BLOCK_W, 0.6, "measure_p1.py (11.7 and 12.6)", "medium"),
         dim("clamp block height", B.BLOCK_H, 0.3, "measure_p1.py (9.04 and 8.82)", "medium"),
         dim("clamp block inner end from the cover axis", B.BLOCK_R_IN, 1.0, "measure_p1.py corners about the fitted axis", "medium"),
-        dim("connector A axis Y / Z", B.CONN_YZ[0][0], 1.5, f"measure_p1.py on the plane 12 mm off the -X face (Z {B.CONN_YZ[0][1]})",
-            "medium"),
-        dim("connector B axis Y / Z", B.CONN_YZ[1][0], 1.5, f"measure_p1.py (Z {B.CONN_YZ[1][1]})", "medium"),
-        dim("connector face diameter", B.CONN_FACE_D, 0.8, "measure_p1.py (16.8 and 17.3)", "medium"),
+        dim("connector A axis Y / Z", B.CONN_YZ[0][0], "+-1.5 across the P1 ray; along it, Y -3.2 and Z +1.27 per mm of standoff "
+            "(+-6.7 and +-2.7 at +-2.1 mm)", f"measure_p1.py on the plane {B.CONN_STANDOFF} mm off the -X face "
+            f"(Z {B.CONN_YZ[0][1]}); fit_connector_standoff.py gives the slope", "low"),
+        dim("connector B axis Y / Z", B.CONN_YZ[1][0], "as connector A; the A-B spacing (33.5) holds to +-1.5 at any standoff",
+            f"measure_p1.py (Z {B.CONN_YZ[1][1]})", "medium"),
+        dim("connector face diameter", B.CONN_FACE_D, 0.8, "measure_p1.py (16.9 and 17.4)", "medium"),
+        dim("connector standoff from the -X face", B.CONN_STANDOFF, 2.1, "bounded by the plate thickness (13 mm bodies inside 18.93), "
+            "centered on its mid-thickness; the silhouette cannot separate it (fit_connector_standoff.py)", "low"),
         dim("NW10 flange top center X", B.NW_XY[0], "+-17 along the P1 ray (0.35, 0.83, -0.43), +-1.5 across",
             f"fit_nw10_silhouette.py t {NW['t_best']} (IoU {NW['iou']}), constrained to clear the +X fitting", "low"),
         dim("NW10 flange top center Y", B.NW_XY[1], "see X", "fit_nw10_silhouette.py", "low"),
@@ -203,7 +207,8 @@ def main(video_id: str = "nTkYbxwiYeU") -> None:
         "guessed": [
             "cover wall 4.15 mm and the band's role (the cover's rim rests on it); the ring's bore (100 mm)",
             "the block toes over the ring's flange (stepped in P7, depth not seen)",
-            "connector standoff 12 mm and the connector type (circular, DIN-style look); nothing behind the -X face",
+            "the connector standoff (10.4 +- 2.1 mm, from the plate thickness) and the connector type (circular, DIN-style look); "
+            "nothing behind the -X face",
             "the +X mounting holes and the back-right clamp block (mirrored, not seen)",
             "the S35 fitting below the O-ring (2.7 mm rounded end) and the hook wires' shape",
             "the movement block's depth (from the beam's Y and the cover axis) and everything inside it",

@@ -45,8 +45,9 @@ BLOCK_L, BLOCK_W, BLOCK_H = 15.9, 12.1, 9.0   # clamp blocks: radial length, wid
 BLOCK_R_IN = 62.6                        # inner end from the cover axis (+-1.0)
 TOE_R_IN = 59.0                          # toe over the ring's flange (guessed: the flange's top is 4 mm wide)
 BLOCK_AZ = (-132.2, -47.8, 41.0, 139.0)  # about the cover axis: front pair and back-left measured, back-right mirrored
-CONN_YZ = [(37.94, 11.74), (4.64, 11.25)]  # connector axes on the -X face (Y +-1.5, Z +-1.5)
-CONN_FACE_D = 17.0                       # connector face diameter (+-0.8)
+CONN_YZ = [(43.07, 9.71), (9.61, 9.22)]   # connector axes on the -X face, back-projected at the standoff below
+                                          # (Y +-1.5 and Z +-0.5 across the ray; along it, Y -3.2 and Z +1.27 per mm of standoff)
+CONN_FACE_D = 17.1                       # connector face diameter (+-0.8; 16.9 and 17.4)
 # NW10 port: its depth along the P1 camera ray is loose (back-projection from the 30 mm OD at t = 0, arc fit at t = 1,
 # 33.3 mm apart). The silhouette fit against SAM 2.1's mask, constrained to clear the +X fitting that hides the
 # flange's right side, gives t = 0.28 (recon/results/nw10_silhouette.json).
@@ -73,7 +74,7 @@ DOG_NUT_D, DOG_NUT_H = 9.5, 6.0
 DOG_AZ = 40.0                  # first dog of the +X fitting, deg from +X (+-15; P1 silhouette, recon/fit_dog_azimuth.py)
 NECK_D, Z_NECK_BOT = 15.3, Z_JUNCTION + 10.8   # neck and cone (2011 close-up proportions, +-1.5)
 Z_BALL_BOT = Z_ORING_BOT - 2.7     # rounded end below the O-ring (estimated)
-CONN_STANDOFF = 12.0     # connector front face from the -X face (estimated +-4)
+CONN_STANDOFF = 10.4     # connector front face from the -X face: +-2.1, bounded by the plate thickness (measure_p1.py)
 MOVEMENT = (62.0, 2 * (YC - YB) - 3.0, 48.5)   # movement block W x H from P7 (+-0.4, +-0.5); depth from YB and YC (guessed)
 # movement and beam, from the cover-off front view P7 scaled by the hang-down wires (80 mm = 385.1 px, 4.81 px/mm),
 # recon/measure_p7.py -> results/p7_movement.json (+-0.4 mm across, +-0.5 mm in height)

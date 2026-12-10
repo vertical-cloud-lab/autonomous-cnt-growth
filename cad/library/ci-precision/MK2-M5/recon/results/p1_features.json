@@ -99,16 +99,16 @@
   "azimuth_about_cover_axis_deg": 139.0
  },
  "connector_back": {
-  "axis_y": 37.94,
-  "axis_z": 11.74,
-  "face_diameter": 16.78,
-  "standoff_assumed": 12.0
+  "axis_y": 43.07,
+  "axis_z": 9.71,
+  "face_diameter": 16.86,
+  "standoff_assumed": 10.4
  },
  "connector_front": {
-  "axis_y": 4.64,
-  "axis_z": 11.25,
-  "face_diameter": 17.3,
-  "standoff_assumed": 12.0
+  "axis_y": 9.61,
+  "axis_z": 9.22,
+  "face_diameter": 17.38,
+  "standoff_assumed": 10.4
  },
  "nw10_flange_top_center": [
   18.46,

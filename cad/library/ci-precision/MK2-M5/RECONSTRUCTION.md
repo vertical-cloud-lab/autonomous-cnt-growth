@@ -27,7 +27,7 @@ Side-by-sides with the photos were made in `/tmp` and are not committed.
 | S35 fitting body and O-ring OD | 31.98, 31.78 | 1.0, 0.7 | P1 limbs; O-ring band 48.65 to 53.12 below the mounting face |
 | Mounting holes (M6 clearance) | 7.3 at X +-74.95, Y -51.22 and 30.56 | 0.4, 1.0 | back-projected in P1 (the +X pair is mirrored) |
 | Clamp blocks | 15.9 x 12.1 x 9.0, inner end r 62.6 | 0.8, 0.6, 0.3, 1.0 | back-projected in P1 |
-| Connectors (two, on the -X face) | Y 37.94 and 4.64, Z 11.7 and 11.3, face 17.0 | 1.5, 0.8 | back-projected in P1 |
+| Connectors (two, on the -X face) | Y 43.07 and 9.61 (33.5 apart), Z 9.7 and 9.2, face 17.1 | 1.5 across the ray, 0.8 | back-projected in P1 at a 10.4 mm standoff |
 | Movement block, beam, coil | 62.0 x 48.5; beam 68.1; coil 39.1 | 0.4 to 0.5 | P7 scaled by the 80 mm wires |
 
 The absolute scale is the one judgment call. The DISBAL controller (S3: 260 x 285 x 100 mm) calibrates P2,
@@ -39,7 +39,7 @@ kit photo is 3.3 % smaller than its 2012 specification or the head stands that m
 ## What is still guessed
 
 The cover's wall (4.15 mm) and the role of the band under it; the ring's bore; the block toes over the
-ring's flange (stepped in P7, depth not seen); the connector standoff (12 mm, +-4) and type; the +X mounting
+ring's flange (stepped in P7, depth not seen); the connector standoff (10.4 +- 2.1 mm: the 13 mm bodies must clear the 18.93 mm plate, and the silhouette IoU stays within 0.01 from 6 to 20 mm), which slides both connectors along the P1 ray (Y -3.2 and Z +1.27 per mm), and their type; the +X mounting
 holes and the back-right block (mirrored); the S35 fitting's end below the O-ring and the hook wires; the
 movement block's depth and everything inside it. The NW10 port's depth along its camera ray is loose: the
 back-projection from its 30 mm OD and an arc fit land 33 mm apart on one ray; the silhouette fit, constrained
@@ -69,6 +69,7 @@ python recon/measure_p7.py
 python recon/export_mesh.py /tmp/work/mesh                             # CadQuery env
 python recon/sam_masks.py /tmp/src recon/annotations/sam_prompts.json /tmp/work/sam
 python recon/fit_nw10_silhouette.py /tmp/work/mesh /tmp/work/sam; python recon/fit_dog_azimuth.py /tmp/work/sam
+python recon/fit_connector_standoff.py /tmp/work/mesh /tmp/work/sam               # CadQuery env
 python recon/validate_views.py /tmp/work/mesh /tmp/work/sam; python recon/measure_p7.py --iou /tmp/work/mesh /tmp/work/sam
 python recon/check_model.py; python recon/make_part_yaml.py
 xvfb-run -a python recon/render.py stills .; xvfb-run -a python recon/render.py gif turntable.gif

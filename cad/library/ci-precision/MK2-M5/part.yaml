@@ -291,20 +291,25 @@ fitted_dimensions:
   source: measure_p1.py corners about the fitted axis
   confidence: medium
 - name: connector A axis Y / Z
-  value_mm: 37.94
-  uncertainty_mm: 1.5
-  source: measure_p1.py on the plane 12 mm off the -X face (Z 11.74)
-  confidence: medium
+  value_mm: 43.07
+  uncertainty_mm: +-1.5 across the P1 ray; along it, Y -3.2 and Z +1.27 per mm of standoff (+-6.7 and +-2.7 at +-2.1 mm)
+  source: measure_p1.py on the plane 10.4 mm off the -X face (Z 9.71); fit_connector_standoff.py gives the slope
+  confidence: low
 - name: connector B axis Y / Z
-  value_mm: 4.64
-  uncertainty_mm: 1.5
-  source: measure_p1.py (Z 11.25)
+  value_mm: 9.61
+  uncertainty_mm: as connector A; the A-B spacing (33.5) holds to +-1.5 at any standoff
+  source: measure_p1.py (Z 9.22)
   confidence: medium
 - name: connector face diameter
-  value_mm: 17.0
+  value_mm: 17.1
   uncertainty_mm: 0.8
-  source: measure_p1.py (16.8 and 17.3)
+  source: measure_p1.py (16.9 and 17.4)
   confidence: medium
+- name: connector standoff from the -X face
+  value_mm: 10.4
+  uncertainty_mm: 2.1
+  source: bounded by the plate thickness (13 mm bodies inside 18.93), centered on its mid-thickness; the silhouette cannot separate it (fit_connector_standoff.py)
+  confidence: low
 - name: NW10 flange top center X
   value_mm: 21.74
   uncertainty_mm: +-17 along the P1 ray (0.35, 0.83, -0.43), +-1.5 across
@@ -370,17 +375,17 @@ reference_views:
         ring_bottom: 0.57
         gasket_outer: 2.65
       NW10 arcs (scale_from_hangdowns.py): 1.4
-    iou: 0.9722
+    iou: 0.9723
     iou_by_region:
       cover: 0.9942
-      plate: 0.9748
-      connectors: 0.9006
+      plate: 0.975
+      connectors: 0.9007
       fitting_left: 0.8946
       fitting_right: 0.8684
       nw10: 0.8206
-    contour_mean_px: 4.42
+    contour_mean_px: 4.41
     contour_p95_px: 17.0
-    contour_mean_mm: 1.07
+    contour_mean_mm: 1.06
     mask: SAM 2.1 hiera-large, six part prompts joined (sam_masks.py)
   P2:
     what: head beside the DISBAL (fitted camera; DISBAL 260 x 285 x 100 mm calibrates it)
@@ -388,9 +393,9 @@ reference_views:
     reprojection_n: 68
     reprojection_max_px: 2.72
     iou: 0.9707
-    contour_mean_px: 0.61
+    contour_mean_px: 0.62
     contour_p95_px: 2.0
-    contour_mean_mm: 0.55
+    contour_mean_mm: 0.56
     note: the head stands on the sweep without its fittings in P2, so the underside parts are left out
   P7:
     what: cover-off front view of the movement (scaled orthographic camera)
@@ -551,9 +556,9 @@ datums:
       bare plate)
   connector_a:
     origin:
-    - -96.83
-    - 37.94
-    - 11.74
+    - -95.23
+    - 43.07
+    - 9.71
     normal:
     - -1.0
     - 0.0
@@ -561,9 +566,9 @@ datums:
     note: circular DIN-style socket, about 17 mm face; balance or temperature-control cable
   connector_b:
     origin:
-    - -96.83
-    - 4.64
-    - 11.25
+    - -95.23
+    - 9.61
+    - 9.22
     normal:
     - -1.0
     - 0.0
@@ -595,12 +600,12 @@ fidelity:
   envelope_1pct: 'plate 169.7 x 125.8 (+-0.6 % and +-0.7 %), height 79.9 (+-0.6 %), cover 118.9 (+-0.7 %): inside 1 %'
   mating: 'hang-down axes +-0.4 mm in Y and on the published 80 mm; S35 O-ring OD +-1.3 %; mounting holes +-1 mm (the +X pair unseen); the NW10
     port''s position is the weak point: +-17 mm along one camera ray'
-  silhouettes: P1 IoU 0.9722 (cover 0.9942), P2 0.9707, P7 movement 0.9331 and beam 0.9423
+  silhouettes: P1 IoU 0.9723 (cover 0.9942), P2 0.9707, P7 movement 0.9331 and beam 0.9423
   self_check: 'recon/check_model.py: no interference above 0.5 mm3 in either state; published sizes exact'
 guessed:
 - cover wall 4.15 mm and the band's role (the cover's rim rests on it); the ring's bore (100 mm)
 - the block toes over the ring's flange (stepped in P7, depth not seen)
-- connector standoff 12 mm and the connector type (circular, DIN-style look); nothing behind the -X face
+- the connector standoff (10.4 +- 2.1 mm, from the plate thickness) and the connector type (circular, DIN-style look); nothing behind the -X face
 - the +X mounting holes and the back-right clamp block (mirrored, not seen)
 - the S35 fitting below the O-ring (2.7 mm rounded end) and the hook wires' shape
 - the movement block's depth (from the beam's Y and the cover axis) and everything inside it
