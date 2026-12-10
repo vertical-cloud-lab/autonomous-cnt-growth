@@ -94,7 +94,7 @@ and a question for Accu-Glass (`part.yaml`, `accu_glass_questions`).
 
 ![Half sections through the feedthrough and connector](out/connector_joint.png)
 
-The checks (36 with the reconstructions, all pass; the same set passes on Accu-Glass's STEP files):
+The checks (36 with the reconstructions, all pass; the same set passes on Accu-Glass's STEP files; `--full-heater` adds the full-detail heater against every part, 19 pairs, no overlap):
 - no interference among the 21 parts. The pins may overlap only the T-1 sockets' fingers, which
   Accu-Glass's STEP draws closed in (the contact preload), on the pin's axis and inside the spring
   section;

@@ -41,6 +41,7 @@ surface at z = -12.0 mm (model.py z_platen). Dimensions with sources in `StagePa
     python cad/library/heatwave-labs/102746/stage.py --fetch         # Accu-Glass STEP files into cad/vendor-cache
     python cad/library/heatwave-labs/102746/stage.py                 # checks; exit 1 on a failure
     python cad/library/heatwave-labs/102746/stage.py --source drawing   # the same checks on the reconstructions
+    python cad/library/heatwave-labs/102746/stage.py --full-heater   # also the full-detail heater against every part (2-3 min)
     python cad/library/heatwave-labs/102746/stage.py --export DIR    # STEP of the whole stage
 """
 from __future__ import annotations
@@ -920,15 +921,54 @@ def export(out: Path, s: StageParams = S) -> None:
     assy.export(str(out / "heatwave_102746_stage.step"))
 
 
+def full_heater_clearance(s: StageParams = S, source: str = "auto") -> list[tuple[str, bool, str]]:
+    """The stage's checks build the heater with detail="light" (same envelope, coils as plain cylinders, no
+    element channel) to stay fast. This builds the full-detail heater (swept element, helical lead coils, the
+    channels cut in the alumina) in the same place and checks it against every other stage part."""
+    P = build(s, source=source)
+    full = {n: H.placed(d["shape"], (0, 0, s.z_face), s.rot_z) for n, d in H.heater(s.dash, detail="full").items()}
+
+    def shp(w):
+        if isinstance(w, cq.Workplane):
+            vs = w.vals()
+            return vs[0] if len(vs) == 1 else cq.Compound.makeCompound(vs)
+        return w
+
+    def apart(a, b):
+        return (a.xmax < b.xmin or b.xmax < a.xmin or a.ymax < b.ymin or b.ymax < a.ymin
+                or a.zmax < b.zmin or b.zmax < a.zmin)
+
+    pairs, worst = 0, (0.0, "", "")
+    for hn, hs in full.items():
+        a = shp(hs)
+        for on, d in P.items():
+            if on in full:
+                continue
+            b = shp(d["shape"])
+            if apart(a.BoundingBox(), b.BoundingBox()):
+                continue
+            pairs += 1
+            v = H._interference(a, b)
+            if not v <= worst[0]:
+                worst = (v, hn, on)
+    ok = worst[0] < 1e-3
+    return [("full-detail heater clear of every stage part", ok,
+             f"{pairs} pairs with touching bounding boxes; largest overlap {worst[0]:.4f} mm3"
+             + (f" ({worst[1]} / {worst[2]})" if worst[1] else ""))]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--export", type=Path)
     ap.add_argument("--fetch", action="store_true", help="download Accu-Glass's STEP files into cad/vendor-cache")
     ap.add_argument("--source", choices=("auto", "vendor", "drawing"), default="auto")
+    ap.add_argument("--full-heater", action="store_true", help="also check the full-detail heater against every part")
     a = ap.parse_args()
     if a.fetch:
         return fetch_accu_glass()
     res = check(source=a.source) + fidelity()
+    if a.full_heater:
+        res += full_heater_clearance(source=a.source)
     for c, ok, m in res:
         print(f"{'pass' if ok else 'FAIL'}  {c}: {m}")
     if a.export:

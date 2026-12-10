@@ -208,6 +208,7 @@ joints:   # modeled in stage.py and checked on every run (python stage.py; --sou
   wires_in_barrels: "16 AWG copper 6.0 mm into the 101000's 9.65 mm barrel, Type K 3.0 mm into the T-1's 4.16 mm barrel, stripped ends folded double (A100970 step 3)"
   wire_routes: "straight runs joined by arcs: copper bends at 6.0 mm (4.7 d), Type K at 3.0 mm (5.9 d), limit 3 d; beads only on straight runs; nearest approach between circuits 1.76 mm, between the Type K legs 0.59 mm (at the insulator exit)"
   wrench_access: "a 3/32 in. hex key reaches every socket head straight on for 40 mm with at least 1.13 mm to anything"
+  full_detail_heater: "the checks use the heater's light detail (same envelope); python stage.py --full-heater builds the full one (swept element, helical lead coils, channels) in place and finds no overlap with any stage part: 19 pairs with touching bounding boxes, 0.0000 mm3, with Accu-Glass's STEP files (2026-12-10)"
 
 open_questions:   # for the quote (drafted by the vendor task; nothing sent); the reconstruction adds the first five
   - "Part number: D1's parts list names the two items 102760-01 and 102760-02, while the drawing is 102746 and HeatWave's page and the 101275 rev K table list 102746-01 and -02 (101275-40 and -41). Which number goes on the order?"
