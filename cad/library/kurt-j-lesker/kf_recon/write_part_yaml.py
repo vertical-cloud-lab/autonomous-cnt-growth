@@ -208,9 +208,10 @@ def clamp(pn, m):
                        + (f" ({S['QF25-100-C:nut90']['iou_mean']:.4f} with the nut in Lesker's pose)" if size == "KF25" else ""),
                 not_faithful=("the hinge link reaches about 1.5 mm further than Lesker's envelope; Lesker's nut is a "
                               "single wing" if size == "KF25" else
-                              "corner views 0.984: a uniform band of about 0.15 mm along one side of the outline (cause not "
-                              "isolated; side and end views agree to 0.05 mm); Lesker draws the clamp 0.10 to 0.17 mm deeper "
-                              "(fully closed)" if size == "KF16" else
+                              "corner views 0.984: a band of about 0.15 mm along one side of the outline, at the ears' split "
+                              "faces: Lesker draws the halves 0.10 to 0.17 mm further closed (half rings to Lesker's surface: "
+                              "median 0.003, p95 0.18 mm; the pins, link and bolt tails inside holes have no counterpart in "
+                              "Lesker's shells)" if size == "KF16" else
                               "Lesker draws the clamp 0.10 to 0.17 mm deeper (fully closed); ours bears on both tapers "
                               "at the 4.0 mm face gap"),
                 joints=[f"closes over two {size} flange tapers and a {pn.replace('-C', '-SRV')} centering ring at the "

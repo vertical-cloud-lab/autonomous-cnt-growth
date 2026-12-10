@@ -121,8 +121,10 @@ Reading the low ones:
   fills 96 % of the gland).
 - **QF-SSC-ALM surface tail (p95 4.9 mm, ours to CAD).** Our screw shank inside the claw's 8.4 mm clearance hole and
   the hole wall have no counterpart in Lesker's open shell; the silhouettes agree to 0.004 mm (IoU 0.9991).
-- **QF16-075-C corner views (0.984).** A uniform band of about 0.15 mm along one side of the outline; side and end
-  views agree to 0.05 mm. Cause not isolated.
+- **QF16-075-C corner views (0.984).** A band of about 0.15 mm along one side of the outline, at the ears' split
+  faces: Lesker draws the halves 0.10 to 0.17 mm further closed than our seat at the 4.0 mm gap. The half rings sit
+  on Lesker's surface to a median of 0.003 mm (p95 0.18 mm); the surface tail is the pins, link and bolt inside their
+  holes, which Lesker's shells do not have.
 
 ## Video check (two clamps)
 
