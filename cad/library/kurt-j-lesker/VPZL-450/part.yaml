@@ -1,45 +1,127 @@
+# VPZL-450: reconstruction 11 (2026-12-10). Sources by id below; S3 and S4 are check-only references.
 vendor: Kurt J. Lesker
 vendor_slug: kurt-j-lesker
+manufacturer: Kurt J. Lesker
 part_number: VPZL-450
 description: Viewport, zero-length, Kodial glass, DN63CF (4.50 in. OD), 65 mm clear view
 link: https://www.lesker.com/viewports/viewports-cf-flanged-kodial-glass/part/vpzl-450
 price_usd: 270.00 (Lesker page, read 2026-12-10)
-bom: [design/growth/bom.csv, G17]
+bom:
+- design/growth/bom.csv
+- G17
 units: mm
-frame: DN63CF vacuum face at z = 0 facing +z; air-side face at z = -17.272
+reconstructed: 2026-12-10, reconstruction 11 of the ultra-fidelity series (PR 40); replaces the earlier agent-proposed model
+frame: >-
+  mm, axis z, the CF knife-edge face (vacuum side) at z = 0 facing +z; the air-side face at z = -17.272; 8 holes straddle +x.
+configurations:
+  reconstruction: reconstruction(part='both' | 'flange' | 'glass')
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
-  drawing: 'none: the page has no dimensional drawing (its drawing link returns Lesker''s placeholder image)'
-  spec_table: https://www.lesker.com/viewports/viewports-cf-flanged-kodial-glass/part/vpzl-450
-  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+  source: 'reconstruction: build.py from Lesker''s model (S3), its shaded drawing (S2), spec table (S1), ISO/TS 3669-2 (S6)'
+  vendor_step: not downloaded (login)
+sources:
+- {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/viewports/viewports-cf-flanged-kodial-glass/part/vpzl-450',
+  read: 2026-12-10 (plain fetch), gives: 'zero-length, Kodial glass, Kovar sleeve, 304L flange; view area 2.56 in. (65.0); window
+    0.140 in. (3.5)', confidence: high for the printed numbers (rounded to 0.01 in. in places)}
+- {id: S2, kind: maker's drawing, url: 'https://www.lesker.com/newweb/images/product_drawings/dwg-ft-vpzl-450.svg', gives: 'shaded
+    face and side views: 8 holes straddling the axes, grooves at 90 and 270 deg, glass, OD groove', confidence: medium}
+- {id: S3, kind: maker's tessellated model (web 3D viewer), url: 'https://www.lesker.com/inline3d/vpzl-450.iv3d', gives: 'Lesker''s
+    own CAD as a mesh: exact planar levels and cylinder radii (vertex clusters), hole axes; used as a check reference like a photo,
+    kept in /tmp, never committed, rendered or published', confidence: 'high (planar levels exact, radii to 0.01 mm); see each
+    dimension for where the model is simplified'}
+- {id: S4, kind: maker's render, url: 'https://www.lesker.com/inline3D/VPZL-450.png', gives: '1000 x 1000 reference view for the
+    camera fit and the silhouette check (kept in /tmp, never committed)', confidence: high}
+- {id: S5, kind: maker's technical note, url: 'https://www.lesker.com/newweb/flanges/flanges_technicalnotes_conflat_1.cfm', gives: 'CF
+    assembly: tighten in a star pattern until the flange faces meet (no torque spec); new gasket every time; fixed vs rotatable
+    construction', confidence: high}
+- {id: S6, kind: standard (public preview), url: 'https://cdn.standards.iteh.ai/samples/40193/23f8dd30d29c4641b876d6ca6d00f7b0/ISO-TS-3669-2-2007.pdf',
+  gives: 'ISO/TS 3669-2:2007 Table 1, Figures 1 to 4: seal recess 48.30 (+0.2/0) and 82.50, knife edge 41.90 (+-0.1) and 77.20,
+    knife tip 0.65 +-0.05 below the face, inner floor 1.2 +-0.1, outer flank 20 deg, inner flank 2 to 40 deg from the axis, gasket
+    2 +-0.1 thick, leak-check grooves between the bolt holes', confidence: high}
+method: >-
+  Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3, a check-only reference like a photo): planar
+  levels read exactly from the vertices, radii from vertex clusters, hole axes from circle fits at mid-depth, and profiles from
+  half-sections. Where Lesker's model is simplified, the detail comes from its detailed models of the same flange size (shared
+  in ../_cf.py) and ISO/TS 3669-2 (S6). Catalog numbers (S1) are rounded and are checked, not used. The 2.75 in. OD was cross-checked
+  on video flanges (V1, V2) by a bolt-hole homography and on Lesker's product photo (P1). Validation: the 3D deviation of build()
+  from Lesker's mesh, and an orthographic camera fitted to Lesker's render (S4) on Lesker's mesh alone, through which build() is
+  drawn and scored (silhouette IoU and contour error). The joint numbers come from ../check_cf_joints.py (CF-JOINTS.md).
 dimensions:
-- {name: clear view, value_mm: '65.0', source: 'Lesker spec table: 2.56 in.', confidence: high}
-- {name: window thickness, value_mm: '3.5', source: 'Lesker spec table: 0.140 in.', confidence: high}
-- {name: 'window disc, Kovar sleeve, window depth', value_mm: 71.0; 75.0; 12.0 below the face, source: agent-proposed (no drawing), confidence: low}
-- {name: DN63CF flange OD, value_mm: '114.30', source: 'Lesker spec table: DN63CF (4.50 in. / 114.30 mm OD)', confidence: high}
-- {name: DN63CF flange thickness, value_mm: '17.272', source: 'Lesker F0450X000N and RF450X275 spec tables: 0.68 in.', confidence: high}
-- {name: 'DN63CF bolt circle, clearance holes', value_mm: '92.151; 8 x 8.433, straddling the axes', source: Lesker F0450X000N spec table, confidence: high}
-- {name: CF knife edge and gasket recess, value_mm: 'recess = gasket OD + 0.30, 1.0 deep; 90 deg knife 0.5 high', source: 'agent-proposed: Lesker''s
-    CF technical note shows the geometry without numbers', confidence: low}
-datums:
-  cf_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: DN63CF face (vacuum side)}
-  air_face: {origin: [0, 0, -17.272], normal: [0, 0, -1], xref: [1, 0, 0], note: 'air-side face, camera side'}
-  window: {origin: [0, 0, -12.0], normal: [0, 0, 1], xref: [1, 0, 0], note: vacuum face of the glass}
+- {name: flange OD, value: 114.3, unit: mm, inch: 4.5, uncertainty: '+-0.01 (S3: 4.500 in.; another maker''s flange, not Lesker''s
+    4.470)', source: S3, confidence: high}
+- {name: thickness, value: 17.272, unit: mm, inch: 0.68, uncertainty: +-0.005 (S3), source: S3, confidence: high}
+- {name: knife-edge (tip) diameter, value: 76.736, unit: mm, inch: 3.0211, uncertainty: '+-0.01 (S3); 0.36 under ISO''s 77.20 +-0.1,
+    and 0.24 mm (radial) inside Lesker''s own flanges'' knife: the gasket still seats (CF-JOINTS.md)', source: 'S3, S6', confidence: high}
+- {name: 'knife tip below the face, inner floor', value: 0.660; 1.168; inner flank 20 deg, unit: mm, uncertainty: +-0.005 (S3),
+  source: S3, confidence: high}
+- {name: seal recess diameter, value: 82.547, unit: mm, inch: 3.2499, uncertainty: +-0.01 (S3), source: S3, confidence: high}
+- {name: 'bolt circle, holes', value: '92.151; 8 x 8.433 through, no chamfers', unit: mm, uncertainty: +-0.01 (S3), source: 'S3,
+    S1', confidence: high}
+- {name: leak-check grooves, value: '2 at 90 and 270 deg, round floor r 1.865, 0.75 deep', unit: mm, uncertainty: +-0.02 (S3),
+  source: 'S3, S2', confidence: high}
+- {name: vacuum-side bore, value: 70.127, unit: mm, inch: 2.7609, uncertainty: +-0.01 (S3), source: S3, confidence: high}
+- {name: air-side bore and counterbore, value: '74.371 (2.928 in.), step at z = -5.918; counterbore 78.209 x 1.803 (3.0791 x 0.071
+    in.)', unit: mm, uncertainty: +-0.01 (S3), source: S3, confidence: high}
+- {name: glass disc, value: 63.477 x 3.632 (2.4991 x 0.143 in.), unit: mm, uncertainty: +-0.01 (S3); S1 window 0.140 in. (3.5),
+  source: 'S3, S1', confidence: high}
+- {name: glass vacuum face below the knife face, value: 4.801, unit: mm, inch: 0.189, uncertainty: '+-0.01 (S3: 0.189 in.)', source: S3,
+  confidence: high}
+- {name: clear view used (VIEW), value: 63.48, unit: mm, inch: 2.4992, uncertainty: 'the glass''s diameter; S1''s 2.56 in. (65.0)
+    is kept as VIEW_SPEC: it is larger than the modeled glass', source: 'S3, S1', confidence: medium}
+- {name: Kovar sleeve, value: 'OD 74.346, ID 72.212 (2.927 x 2.843 in., 1.067 wall)', unit: mm, uncertainty: +-0.01 (S3), source: 'S3,
+    S1', confidence: high}
+features:
+- {feature: zero-length 304L flange with its own knife edge (not Lesker's flange profile), source: S3, confidence: high}
+- {feature: Kodial disc sealed into a Kovar sleeve hanging in the air-side bore, source: 'S3, S1, S2', confidence: high}
+- {feature: glass-to-metal seal fillet, source: not modeled, confidence: '-'}
+views:
+- id: S4
+  image: https://www.lesker.com/inline3D/VPZL-450.png
+  image_px: 1000 x 1000
+  intrinsics: {model: orthographic, scale_px_per_mm: 6.1423, mm_per_px: 0.1628, offset_px: [-0.85, -0.53], skew: 0, distortion: none,
+    basis: 'Lesker''s viewer renders are orthographic: with the pose refit at each fixed f, the IoU rises monotonically from f
+      = 1,200 to 40,000 px (e.g. C6-0450 0.907 to 0.993) and the orthographic limit gives 0.998; camera fitted on Lesker''s mesh
+      only (soft IoU, Powell)'}
+  pose: {view_dir_in_lesker_frame: [-0.8651, 0.0253, 0.5009], rotvec: [-0.80585, 0.82947, 1.43884]}
+  iou: {lesker_mesh: 0.9984, ours: 0.9982}
+  contour_error_px: {ours: {mean: 0.25, rms: 0.5, p95: 1.0, max: 1.4}, lesker_mesh: {mean: 0.21, rms: 0.47, p95: 1.0, max: 2.0}}
+intrinsics:
+  lesker_render: orthographic (see views)
+deviation_3d:
+  method: our build() tessellated and registered onto Lesker's mesh (S3) by point-to-plane ICP after a coarse search over axis
+    flips and turns; distances from Lesker's mesh vertices (on the true surface) and from 200,000 points sampled on Lesker's triangles
+    (faceting adds up to the chord sagitta) to our surface
+  lesker_vertices_to_ours_mm: {mean: 0.0418, rms: 0.1084, p95: 0.2265, max: 0.7784, within_0p05: 0.8609, within_0p1: 0.8905}
+  lesker_surface_to_ours_mm: {mean: 0.0886, p95: 0.3428, max: 0.8494}
+  bbox_ours_mm: 17.272 x 114.300 x 114.300
+  bbox_lesker_mm: 17.272 x 114.300 x 114.300
+  remaining: under 0.78 mm; the largest are at the Kovar sleeve's neck and lip, which Lesker's model draws with a fillet
 joints:
-- DN63CF joint to the cross's +y port (GA-0450, 8 x HBS31224200)
-fidelity:
-  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
-    box, sections, cylinder faces, hole axes)
-  checks:
-  - {name: DN63CF flange OD, stated_mm: 114.3, model_mm: 114.3, diff_pct: 0.0, mating: true}
-  - {name: clear view, stated_mm: 65.0, model_mm: 65.0, diff_pct: 0.0, mating: false}
-  - {name: DN63CF bolt circle, stated_mm: 92.151, model_mm: 92.151, diff_pct: 0.0, mating: true}
-  result: 3 stated dimensions, largest difference 0.00 % (target under 2 %)
-  visual_check: render compared with Lesker's product photo
-  not_faithful: zero-length body thickness taken as a standard DN63CF flange; the glass seat is not published
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+- {joint: cross +y (fixed) to VPZL-450 viewport, gasket: GA-0450, knives: fixed / VPZL-450, penetration_mm: 0.356 / 0.356, copper_between_tips_mm: '1.321',
+  crush_pct: '35.0', knife_offset_mm: '0.240', gasket_to_wall_mm: '0.114', hand_tight_gap_mm: '0.711', ok: 'yes'}
+- {joint: cross +y (fixed) to VPZL-450 viewport, hardware: 8 x HBS31224200, grip_mm: '34.544', length_mm: '50.800', past_nut_mm: '9.07',
+  threads_past: '8.6', engagement: 'through, nut', ok: 'yes'}
+- made-up joint = flange faces meet (S5); hand-tight gap before tightening 0.711 mm (gasket thickness minus both recess depths
+  at the knife tips)
+datums:
+  cf_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: DN63CF knife-edge face (vacuum side); 8 clearance holes
+      straddle xref}
+  air_face: {origin: [0, 0, -17.272], normal: [0, 0, -1], xref: [1, 0, 0], note: 'air-side face, camera side'}
+  window: {origin: [0, 0, -4.8006], normal: [0, 0, 1], xref: [1, 0, 0], note: 'vacuum face of the glass; clear aperture VIEW (63.48),
+      glass 3.632 thick'}
+pinned_by_evidence:
+- flange, knife edge, bores, glass size and position, sleeve
+still_guessed:
+- the seal fillet; whether the real clear view is the glass diameter (63.48) or the page's 65.0
+integration:
+- 'design/growth/cad: the glass sits 4.801 mm behind the knife face and is 63.48 across (VIEW); VIEW_SPEC keeps the page''s 65.0.
+  Camera standoff and field-of-view checks should use these'
+- its joint on the cross's +y port needs gasket kinds ('fixed', 'VPZL-450')
+render: >-
+  render.png (whole part and quarter section), made by ../render_cf.py from build.py only; the turntable clip (unlisted, preliminary)
+  is https://www.youtube.com/watch?v=-6j2-gpASfE (video ID -6j2-gpASfE, for the playlist 'Autonomous CNT growth instrument: design
+  progression')
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
-    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/VPZL-450/ and list it under vendor_cad.files (file, sha256, to_part_frame);
-    build(''auto'') then returns it instead of the reconstruction'
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in.
+    A person with an account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/VPZL-450/ and list it under files (file,
+    sha256, to_part_frame); build(''auto'') then returns it instead of the reconstruction.'
   files: []

@@ -1,8 +1,8 @@
 """Kurt J. Lesker HCUU2528-175S4: 1/4-28 x 1.75" socket set screw, used as a stud in blind-tapped CF flanges.
 
 Reconstruction 11 (2026-12-10). Lesker's page for this part has no drawing, spec table or 3D model, so the shape
-is a 1/4-28 x 1.75 in. socket set screw (ASME B18.3: 1/8 in. hex socket, cup point) drawn at the same cosmetic
-thread diameter as Lesker's bolt models (0.230 in.). Low confidence on the end details; the length and thread
+is a 1/4-28 x 1.75 in. socket set screw (ASME B18.3: 1/8 in. hex socket, cup point) drawn at the thread's major
+diameter (0.250 in.), as Lesker's bolt models draw threads. Low confidence on the end details; the length and thread
 are in the part number.
 Frame (unchanged, the in-situ model's): mm, the socket end at z = 0, the stud along +z to the cup point at LEN.
 """

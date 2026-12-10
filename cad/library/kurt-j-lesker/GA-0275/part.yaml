@@ -1,37 +1,110 @@
+# GA-0275: reconstruction 11 (2026-12-10). Sources by id below; S3 and S4 are check-only references.
 vendor: Kurt J. Lesker
 vendor_slug: kurt-j-lesker
+manufacturer: Kurt J. Lesker
 part_number: GA-0275
 description: Copper gasket, OFHC, DN40CF (2.75 in. OD), 1.895 in. OD, 1.450 in. ID, 0.08 in. thick, pack of 10
 link: https://www.lesker.com/flanges/hardware-cf-gaskets/part/ga-0275
 price_usd: 34.40 (Lesker page, read 2026-12-10)
-bom: [design/growth/bom.csv, G65]
+bom:
+- design/growth/bom.csv
+- G65
 units: mm
-frame: 'installed: the joint''s mid-plane at z = 0 (render: as sold, z = 0 to 2.03)'
+reconstructed: 2026-12-10, reconstruction 11 of the ultra-fidelity series (PR 40); replaces the earlier agent-proposed model
+frame: >-
+  mm, axis z, origin on the gasket's mid-plane; free: z from -t/2 to t/2. installed=True: pressed in a made-up joint (faces meet),
+  centered on the joint plane.
+configurations:
+  reconstruction: 'reconstruction(installed=False, kinds=(''fixed'', ''fixed''), gap=0): kinds names the flange above and below
+    (''fixed'', ''rotatable'', ''VPZL-450'' or ''VPZL-275Q'')'
+  crush: 'crush(kinds, gap): penetration, copper left between the tips, crush, clearances'
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
-  drawing: https://www.lesker.com/part/api/GA-0275.svg
-  spec_table: https://www.lesker.com/flanges/hardware-cf-gaskets/part/ga-0275
-  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+  source: 'reconstruction: build.py; installed shape pressed by the knives of ../_cf.py with the copper volume kept'
+  vendor_step: not downloaded (login)
+sources:
+- {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/hardware-cf-gaskets/part/ga-0275', read: 2026-12-10
+    (plain fetch), gives: 'OFHC copper, OD 1.895 in., ID 1.450 in., 0.08 in.', confidence: high for the printed numbers (rounded
+    to 0.01 in. in places)}
+- {id: S2, kind: maker's drawing, url: 'https://www.lesker.com/part/api/GA-0275.svg', gives: 'OD, ID and thickness labels', confidence: high
+    for labels and topology; none for proportions (not to scale)}
+- {id: S3, kind: maker's tessellated model (web 3D viewer), url: 'https://www.lesker.com/inline3d/ga-0275.iv3d', gives: 'Lesker''s
+    own CAD as a mesh: exact planar levels and cylinder radii (vertex clusters), hole axes; used as a check reference like a photo,
+    kept in /tmp, never committed, rendered or published', confidence: 'high (planar levels exact, radii to 0.01 mm); see each
+    dimension for where the model is simplified'}
+- {id: S4, kind: maker's render, url: 'https://www.lesker.com/inline3D/GA-0275.png', gives: '1000 x 1000 reference view for the
+    camera fit and the silhouette check (kept in /tmp, never committed)', confidence: high}
+- {id: S5, kind: maker's technical note, url: 'https://www.lesker.com/newweb/flanges/flanges_technicalnotes_conflat_1.cfm', gives: 'CF
+    assembly: tighten in a star pattern until the flange faces meet (no torque spec); new gasket every time; fixed vs rotatable
+    construction', confidence: high}
+- {id: S6, kind: standard (public preview), url: 'https://cdn.standards.iteh.ai/samples/40193/23f8dd30d29c4641b876d6ca6d00f7b0/ISO-TS-3669-2-2007.pdf',
+  gives: 'ISO/TS 3669-2:2007 Table 1, Figures 1 to 4: seal recess 48.30 (+0.2/0) and 82.50, knife edge 41.90 (+-0.1) and 77.20,
+    knife tip 0.65 +-0.05 below the face, inner floor 1.2 +-0.1, outer flank 20 deg, inner flank 2 to 40 deg from the axis, gasket
+    2 +-0.1 thick, leak-check grooves between the bolt holes', confidence: high}
+method: >-
+  The free gasket's OD, ID and thickness are Lesker's (model and page). The installed shape is computed, not guessed: the two knives
+  of ../_cf.py (fixed, rotatable or viewport profiles) are pressed into the copper until the flange faces meet; the displaced copper
+  first fills the clearance to the recess wall and the rest shrinks the bore, so the volume equals the free gasket's (copper is
+  incompressible).
 dimensions:
-- {name: OD x ID x thickness, value_mm: 48.13 x 36.83 x 2.03, source: 'Lesker spec table and drawing GA-0275.svg: 1.895 x 1.450 x 0.08 in.', confidence: high}
-- {name: knife-edge grooves when installed, value_mm: 0.5 deep each side, source: agent-proposed (CF technical note), confidence: low}
-datums:
-  mid_plane: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'installed: the joint''s flange faces meet here'}
+- {name: OD, value: 48.136, unit: mm, inch: 1.8951, uncertainty: +-0.01 (S3), source: 'S3, S1', confidence: high}
+- {name: ID, value: 36.833, unit: mm, inch: 1.4501, uncertainty: +-0.01 (S3), source: 'S3, S1', confidence: high}
+- {name: thickness, value: 2.032, unit: mm, inch: 0.08, uncertainty: '+-0.005 (S3: 0.080 in.); S1 0.08 in. (2.0 metric); ISO 2
+    +-0.1', source: 'S3, S1, S6', confidence: high}
+- {name: 'installed: knife penetration each side', value: 0.356, unit: mm, uncertainty: 'computed: half the thickness minus the
+    knife tip''s 0.660 below the face (0.381 against a rotatable DN40 knife ring)', source: 'S3, S5', confidence: high}
+- {name: 'installed: copper left between the knife tips', value: 1.321, unit: mm, uncertainty: 'computed (made-up joint, faces
+    meet)', source: 'S3, S5', confidence: high}
+- {name: 'installed: bore shrinkage (diameter)', value: 0.285, unit: mm, uncertainty: 'computed from the copper balance: 52.5 mm3
+    displaced by the knives, 19.2 mm3 to the recess wall, the rest into the bore', source: _cf.py, confidence: medium}
+features:
+- {feature: flat ring as sold, source: 'S1, S3', confidence: high}
+- {feature: installed grooves from the two knives, source: computed, confidence: medium}
+views:
+- id: S4
+  image: https://www.lesker.com/inline3D/GA-0275.png
+  image_px: 1000 x 1000
+  intrinsics: {model: orthographic, scale_px_per_mm: 14.6725, mm_per_px: 0.0682, offset_px: [-0.6, -0.51], skew: 0, distortion: none,
+    basis: 'Lesker''s viewer renders are orthographic: with the pose refit at each fixed f, the IoU rises monotonically from f
+      = 1,200 to 40,000 px (e.g. C6-0450 0.907 to 0.993) and the orthographic limit gives 0.998; camera fitted on Lesker''s mesh
+      only (soft IoU, Powell)'}
+  pose: {view_dir_in_lesker_frame: [-0.8653, 0.0291, 0.5004], rotvec: [0.8253, 0.79802, -1.38291]}
+  iou: {lesker_mesh: 0.9959, ours: 0.9931}
+  contour_error_px: {ours: {mean: 0.25, rms: 0.51, p95: 1.0, max: 2.0}, lesker_mesh: {mean: 0.15, rms: 0.39, p95: 1.0, max: 1.0}}
+intrinsics:
+  lesker_render: orthographic (see views)
+deviation_3d:
+  method: our build() tessellated and registered onto Lesker's mesh (S3) by point-to-plane ICP after a coarse search over axis
+    flips and turns; distances from Lesker's mesh vertices (on the true surface) and from 200,000 points sampled on Lesker's triangles
+    (faceting adds up to the chord sagitta) to our surface
+  lesker_vertices_to_ours_mm: {mean: 0.0149, rms: 0.0218, p95: 0.0411, max: 0.0465, within_0p05: 1.0, within_0p1: 1.0}
+  lesker_surface_to_ours_mm: {mean: 0.0237, p95: 0.1443, max: 0.2394}
+  bbox_ours_mm: 2.032 x 48.121 x 48.136
+  bbox_lesker_mm: 2.032 x 48.133 x 48.133
+  remaining: under 0.06 mm everywhere
 joints:
-- between two DN40CF knife edges
-fidelity:
-  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
-    box, sections, cylinder faces, hole axes)
-  checks:
-  - {name: gasket OD, stated_mm: 48.133, model_mm: 48.133, diff_pct: 0.0, mating: true}
-  - {name: gasket ID, stated_mm: 36.83, model_mm: 36.83, diff_pct: 0.0, mating: true}
-  - {name: thickness, stated_mm: 2.0, model_mm: 2.03, diff_pct: 1.5, mating: true}
-  result: 3 stated dimensions, largest difference 1.50 % (target under 2 %)
-  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
-  not_faithful: none
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+- {joint: RF450X275 DN40 face (tapped) to FN-0275 rotatable end, knives: fixed / rotatable, penetration_mm: 0.356 / 0.381, copper_between_tips_mm: '1.295',
+  crush_pct: '36.2', knife_offset_mm: '0.000', gasket_to_wall_mm: '0.062', hand_tight_gap_mm: '0.737', ok: 'yes'}
+- {joint: FN-0275 fixed end to F0275X000N blank, knives: fixed / fixed, penetration_mm: 0.356 / 0.356, copper_between_tips_mm: '1.321',
+  crush_pct: '35.0', knife_offset_mm: '0.000', gasket_to_wall_mm: '0.062', hand_tight_gap_mm: '0.711', ok: 'yes'}
+- made-up joint = flange faces meet (S5); hand-tight gap before tightening 0.711 mm (gasket thickness minus both recess depths
+  at the knife tips)
+datums:
+  mid_plane: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'installed: the joint plane, where the flange faces
+      meet'}
+pinned_by_evidence:
+- free OD, ID, thickness
+- installed shape (computed from the knives and the copper volume)
+still_guessed:
+- how the real copper flows (the model moves it to the wall first, then into the bore)
+integration:
+- 'each joint should name its knives: gasket kinds (''fixed'', ''fixed''), (''rotatable'', ''fixed'') or (''fixed'', ''VPZL-450'');
+  the growth model builds all gaskets for fixed/fixed knives (18.7 mm3 overlap at the viewport until then)'
+render: >-
+  render.png (whole part and quarter section), made by ../render_cf.py from build.py only; the turntable clip (unlisted, preliminary)
+  is https://www.youtube.com/watch?v=-6j2-gpASfE (video ID -6j2-gpASfE, for the playlist 'Autonomous CNT growth instrument: design
+  progression')
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
-    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/GA-0275/ and list it under vendor_cad.files (file, sha256, to_part_frame);
-    build(''auto'') then returns it instead of the reconstruction'
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in.
+    A person with an account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/GA-0275/ and list it under files (file,
+    sha256, to_part_frame); build(''auto'') then returns it instead of the reconstruction.'
   files: []

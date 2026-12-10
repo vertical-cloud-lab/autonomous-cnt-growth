@@ -1,8 +1,8 @@
 """Kurt J. Lesker HBS31224200: hex bolt set for 4-1/2" CF flanges, 5/16-24 x 2.00" bolt, nut and two washers.
 
 Reconstruction 11 (2026-12-10) from Lesker's own tessellated model (inline 3D viewer, check-only, not committed):
-2.000 in. (50.8) under the head, 1.125 in. plain shank then 0.875 in. of thread (drawn at a cosmetic diameter near
-the pitch diameter, as Lesker's models do), hex head 1/2 in. across flats x 0.203 in., nut 1/2 in. x 7/32 in.,
+2.000 in. (50.8) under the head, 1.125 in. plain shank then 0.875 in. of thread (drawn at the 0.3125 in. major
+diameter, as Lesker's model draws it), hex head 1/2 in. across flats x 0.203 in., nut 1/2 in. x 7/32 in.,
 washers 0.5625 x 0.328 x 0.032 in. Between two 0.680 in. fixed DN63 flanges with faces meeting, 9.07 mm of thread
 shows past the nut; through a 0.750 in. rotatable bolt ring and a fixed flange, 7.30 mm.
 Frame (unchanged, the growth cell's): mm, z = 0 on the back face of the flange under the head, +z toward the

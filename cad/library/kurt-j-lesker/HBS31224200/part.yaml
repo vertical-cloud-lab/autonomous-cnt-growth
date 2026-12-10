@@ -1,37 +1,113 @@
+# HBS31224200: reconstruction 11 (2026-12-10). Sources by id below; S3 and S4 are check-only references.
 vendor: Kurt J. Lesker
 vendor_slug: kurt-j-lesker
+manufacturer: Kurt J. Lesker
 part_number: HBS31224200
 description: Hex bolt, nut and washer set, stainless, 5/16-24 x 2.00 in., 25 bolts, 25 nuts, 50 washers
 link: https://www.lesker.com/flanges/hardware-cf-boltsets/part/hbs31224200
 price_usd: 33.20 (Lesker page, read 2026-12-10)
-bom: [design/growth/bom.csv, G64]
+bom:
+- design/growth/bom.csv
+- G64
 units: mm
-frame: the flange's back face under the head at z = 0; the shank runs along -z through the joint
+reconstructed: 2026-12-10, reconstruction 11 of the ultra-fidelity series (PR 40); replaces the earlier agent-proposed model
+frame: >-
+  mm (the growth cell's): z = 0 on the back face of the flange under the head, +z toward the head; the shank runs along -z through
+  the joint. reconstruction(grip) draws the set made up on that grip.
+configurations:
+  reconstruction: 'reconstruction(grip=0): head on a washer at z = 0.813, second washer and the nut below -grip'
+  protrusion: 'protrusion(grip): thread past the nut (mm)'
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
-  drawing: https://www.lesker.com/part/api/HBS31224200.svg
-  spec_table: https://www.lesker.com/flanges/hardware-cf-boltsets/part/hbs31224200
-  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+  source: 'reconstruction: build.py from Lesker''s model (S3) and catalog (S1)'
+  vendor_step: not downloaded (login)
+sources:
+- {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/hardware-cf-boltsets/part/hbs31224200', read: 2026-12-10
+    (plain fetch), gives: '5/16-24 x 2.000 in. hex bolts, nuts and 2 washers each, stainless', confidence: high for the printed
+    numbers (rounded to 0.01 in. in places)}
+- {id: S2, kind: maker's drawing, url: 'https://www.lesker.com/part/api/HBS31224200.svg', gives: generic bolt picture with the
+    length label only, confidence: high for labels and topology; none for proportions (not to scale)}
+- {id: S3, kind: maker's tessellated model (web 3D viewer), url: 'https://www.lesker.com/inline3d/hbs31224200.iv3d', gives: 'Lesker''s
+    own CAD as a mesh: exact planar levels and cylinder radii (vertex clusters), hole axes; used as a check reference like a photo,
+    kept in /tmp, never committed, rendered or published', confidence: 'high (planar levels exact, radii to 0.01 mm); see each
+    dimension for where the model is simplified'}
+- {id: S4, kind: maker's render, url: 'https://www.lesker.com/inline3D/HBS31224200.png', gives: '1000 x 1000 reference view for
+    the camera fit and the silhouette check (kept in /tmp, never committed)', confidence: high}
+method: >-
+  Every size is read from Lesker's model of the set (S3): head, nut and washers, the plain and threaded lengths and the hex chamfers
+  (a vertex profile r(z) of the head and nut gives the 30 deg cone and its bearing circle). Validation as for the flanges: 3D deviation
+  and the orthographic camera of Lesker's render.
 dimensions:
-- {name: bolt length under the head, value_mm: '50.8', source: 'Lesker spec table and drawing HBS31224200.svg: 2.000 in.', confidence: high}
-- {name: 'head, nut and washer sizes', value_mm: '1/2 in. hex, 13/64 in. head, 17/64 in. nut; washer 0.688 OD x 0.065', source: ASME B18.2.1 and
-    B18.2.2 and SAE plain washer tables (cad/library/standards/inch_fasteners.py), confidence: high}
-datums:
-  head_seat: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: back face of the flange under the head; shank runs along -z through
-      the joint}
+- {name: length under the head, value: 50.8, unit: mm, inch: 2.0, uncertainty: +-0.01 (S3); S1 2.000 in., source: 'S3, S1', confidence: high}
+- {name: plain shank, value: 28.575, unit: mm, inch: 1.125, uncertainty: +-0.02 (S3), source: S3, confidence: high}
+- {name: thread length, value: 22.225, unit: mm, inch: 0.875, uncertainty: +-0.02 (S3), source: S3, confidence: high}
+- {name: hex head across flats x height, value: 12.700 x 5.156, unit: mm, uncertainty: +-0.01 (S3), source: S3, confidence: high}
+- {name: nut across flats x height, value: 12.700 x 5.556, unit: mm, uncertainty: +-0.01 (S3), source: S3, confidence: high}
+- {name: washers OD x ID x t (two per set), value: 14.287 x 8.331 x 0.813, unit: mm, uncertainty: +-0.01 (S3), source: S3, confidence: high}
+- {name: hex chamfers, value: '30 deg cone leaving a bearing circle of AF x cos 30 (11.00 head, 11.00 nut) on the head''s outer
+    face and both nut faces', unit: mm, uncertainty: '+-0.02 on the circle, +-0.5 deg (S3 vertex profile)', source: S3, confidence: high}
+- {name: thread drawn at, value: 7.938, unit: mm, inch: 0.3125, uncertainty: Lesker's model draws the threaded length at the major
+    diameter; no helix modeled, source: S3, confidence: high}
+- {name: nut clocking, value: '37.2 deg from the head (cosmetic, as on Lesker''s model)', unit: mm, uncertainty: +-1 deg, source: S3,
+  confidence: high}
+features:
+- {feature: hex head with a 30 deg chamfer on its outer face, source: S3, confidence: high}
+- {feature: nut chamfered both faces, source: S3, confidence: high}
+- {feature: 'flat washers, two per set', source: 'S3, S1', confidence: high}
+- {feature: thread helix, source: not modeled, confidence: '-'}
+views:
+- id: S4
+  image: https://www.lesker.com/inline3D/HBS31224200.png
+  image_px: 1000 x 1000
+  intrinsics: {model: orthographic, scale_px_per_mm: 16.7136, mm_per_px: 0.0598, offset_px: [-0.53, -0.62], skew: 0, distortion: none,
+    basis: 'Lesker''s viewer renders are orthographic: with the pose refit at each fixed f, the IoU rises monotonically from f
+      = 1,200 to 40,000 px (e.g. C6-0450 0.907 to 0.993) and the orthographic limit gives 0.998; camera fitted on Lesker''s mesh
+      only (soft IoU, Powell)'}
+  pose: {view_dir_in_lesker_frame: [0.0005, 0.8695, -0.4939], rotvec: [2.08732, -0.0006, 0.00028]}
+  iou: {lesker_mesh: 0.998, ours: 0.9969}
+  contour_error_px: {ours: {mean: 0.2, rms: 0.48, p95: 1.0, max: 2.0}, lesker_mesh: {mean: 0.13, rms: 0.36, p95: 1.0, max: 1.4}}
+intrinsics:
+  lesker_render: orthographic (see views)
+deviation_3d:
+  method: our build() tessellated and registered onto Lesker's mesh (S3) by point-to-plane ICP after a coarse search over axis
+    flips and turns; distances from Lesker's mesh vertices (on the true surface) and from 200,000 points sampled on Lesker's triangles
+    (faceting adds up to the chord sagitta) to our surface
+  lesker_vertices_to_ours_mm: {mean: 0.0076, rms: 0.0199, p95: 0.0153, max: 0.164, within_0p05: 0.9681, within_0p1: 0.9695}
+  lesker_surface_to_ours_mm: {mean: 0.0142, p95: 0.0328, max: 0.2101}
+  bbox_ours_mm: 14.549 x 14.665 x 55.956
+  bbox_lesker_mm: 14.550 x 14.665 x 55.959
+  remaining: under 0.21 mm everywhere after the chamfer fix (the hex chamfers' bearing circle is AF x cos 30, measured; the earlier
+    model started the cone at the across-flats circle and left the 5/16-24 set unchamfered)
 joints:
-- 'DN63CF joints: 2 x 17.272 flanges + washers + nut; 6.2 mm of thread past the nut'
-fidelity:
-  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
-    box, sections, cylinder faces, hole axes)
-  checks:
-  - {name: bolt length under the head, stated_mm: 50.8, model_mm: 50.8, diff_pct: 0.0, mating: true}
-  result: 1 stated dimensions, largest difference 0.00 % (target under 2 %)
-  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
-  not_faithful: threads drawn as plain cylinders
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+- {joint: cross -x (rotatable) to F0450XQF40 inlet adapter, hardware: 8 x HBS31224200, grip_mm: '36.322', past_nut_mm: '7.30',
+  threads_past: '6.9', engagement: 'through, nut', ok: 'yes'}
+- {joint: cross -y (rotatable) to F0450XQF63 gate adapter, hardware: 8 x HBS31224200, grip_mm: '36.322', past_nut_mm: '7.30', threads_past: '6.9',
+  engagement: 'through, nut', ok: 'yes'}
+- {joint: cross +y (fixed) to VPZL-450 viewport, hardware: 8 x HBS31224200, grip_mm: '34.544', past_nut_mm: '9.07', threads_past: '8.6',
+  engagement: 'through, nut', ok: 'yes'}
+- {joint: cross +z (fixed) to RF450X275 reducer, hardware: 8 x HBS31224200, grip_mm: '34.544', past_nut_mm: '9.07', threads_past: '8.6',
+  engagement: 'through, nut', ok: 'yes'}
+- {joint: cross -z (rotatable) to stage flange (drawn by the heater task; Lesker fixed DN63 assumed), hardware: 8 x HBS31224200,
+  grip_mm: '36.322', past_nut_mm: '7.30', threads_past: '6.9', engagement: 'through, nut', ok: 'yes'}
+- {joint: cross +x (fixed) to exhaust group (drawn by the growth model; Lesker fixed DN63 assumed), hardware: 8 x HBS31224200,
+  grip_mm: '34.544', past_nut_mm: '9.07', threads_past: '8.6', engagement: 'through, nut', ok: 'yes'}
+datums:
+  head_seat: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: back face of the flange under the head; shank runs along
+      -z through the joint}
+pinned_by_evidence:
+- every size and chamfer (Lesker's model, to 0.02 mm)
+still_guessed:
+- thread form (not modeled)
+- the bolt-end chamfer (0.4 x 45 deg assumed)
+integration:
+- 'design/growth/cad/groups/cell.py: use Lesker''s 0.032 in. (0.813) washers instead of F.washer_t (0.065 in. USS); with them the
+  bolts show 9.07 mm (fixed/fixed) and 7.30 mm (through a 19.05 rotatable ring) past the nut'
+- grip per port from C6-0450's DATUMS notes (17.272 fixed, 19.05 rotatable)
+render: >-
+  render.png (whole part and quarter section), made by ../render_cf.py from build.py only; the turntable clip (unlisted, preliminary)
+  is https://www.youtube.com/watch?v=-6j2-gpASfE (video ID -6j2-gpASfE, for the playlist 'Autonomous CNT growth instrument: design
+  progression')
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
-    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/HBS31224200/ and list it under vendor_cad.files (file, sha256,
-    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in.
+    A person with an account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/HBS31224200/ and list it under files (file,
+    sha256, to_part_frame); build(''auto'') then returns it instead of the reconstruction.'
   files: []

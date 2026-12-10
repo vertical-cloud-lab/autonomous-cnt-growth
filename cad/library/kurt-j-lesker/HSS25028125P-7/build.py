@@ -2,8 +2,8 @@
 and washers.
 
 Reconstruction 11 (2026-12-10). Lesker has no 3D model of this part; its drawing is the generic bolt picture.
-The stud is drawn as a 1/4-28 x 1.25 in. socket set screw (1/8 in. hex socket, cup point) at the same cosmetic
-thread diameter as Lesker's bolt models, with Lesker's 1/4-28 nut (7/16 x 7/32 in.) and washer (0.500 x 0.265 x
+The stud is drawn as a 1/4-28 x 1.25 in. socket set screw (1/8 in. hex socket, cup point) at the thread's major
+diameter (0.250 in.), as Lesker's bolt models draw threads, with Lesker's 1/4-28 nut (7/16 x 7/32 in.) and washer (0.500 x 0.265 x
 0.032 in.) from HBS25028138. The tapped flange (RF450X275) has 0.375 in. (9.525) of full thread, so the 9.0 mm
 engagement the growth cell uses is 1.42 diameters and leaves 0.53 mm to the end of the thread.
 Frame (unchanged): mm, z = 0 on the tapped face (normal +z); the stud goes into the tapped flange along -z.

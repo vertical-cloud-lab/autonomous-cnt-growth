@@ -1,46 +1,168 @@
+# FN-0275: reconstruction 11 (2026-12-10). Sources by id below; S3 and S4 are check-only references.
 vendor: Kurt J. Lesker
 vendor_slug: kurt-j-lesker
+manufacturer: Kurt J. Lesker
 part_number: FN-0275
 description: Full nipple, 304 stainless, DN40CF (2.75 in. OD) fixed and rotatable flanges, 1.5 in. tube, 4.93 in. overall
 link: https://www.lesker.com/flanges/fittings-cf-nipples/part/fn-0275
 price_usd: 121.85 (Lesker page, read 2026-12-10)
-bom: [design/growth/bom.csv, G19]
+bom:
+- design/growth/bom.csv
+- G19
 units: mm
-frame: fixed DN40CF face at z = 0 facing +z; rotatable DN40CF face at z = -125.222 facing -z
+reconstructed: 2026-12-10, reconstruction 11 of the ultra-fidelity series (PR 40); replaces the earlier agent-proposed model
+frame: >-
+  mm, axis z, the fixed flange's knife-edge face at z = 0 facing +z, the rotatable flange's face at z = -125.197 facing -z; the
+  rotatable flange drawn made up (knife ring seated in the bolt ring's counterbore); holes of both flanges straddle +x.
+configurations:
+  reconstruction: 'reconstruction(parts=''all'' | ''body'' | ''bolt_ring''): the welded body (fixed flange, tube, knife ring) and
+    the loose bolt ring'
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
-  drawing: https://www.lesker.com/part/api/FN-0275.svg
-  spec_table: https://www.lesker.com/flanges/fittings-cf-nipples/part/fn-0275
-  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+  source: 'reconstruction: build.py from Lesker''s model (S3), ISO/TS 3669-2 (S6) and the catalog (S1)'
+  vendor_step: not downloaded (login)
+sources:
+- {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/fittings-cf-nipples/part/fn-0275', read: 2026-12-10
+    (plain fetch), gives: 'DN40CF full nipple, 304L, 1-1/2 in. tube, overall length 4.93 in. (125.222)', confidence: high for the
+    printed numbers (rounded to 0.01 in. in places)}
+- {id: S2, kind: maker's drawing, url: 'https://www.lesker.com/part/api/FN-0275.svg', gives: overall length label; one fixed and
+    one rotatable flange, confidence: high for labels and topology; none for proportions (not to scale)}
+- {id: S3, kind: maker's tessellated model (web 3D viewer), url: 'https://www.lesker.com/inline3d/fn-0275.iv3d', gives: 'Lesker''s
+    own CAD as a mesh: exact planar levels and cylinder radii (vertex clusters), hole axes; used as a check reference like a photo,
+    kept in /tmp, never committed, rendered or published', confidence: 'high (planar levels exact, radii to 0.01 mm); see each
+    dimension for where the model is simplified'}
+- {id: S4, kind: maker's render, url: 'https://www.lesker.com/inline3D/FN-0275.png', gives: '1000 x 1000 reference view for the
+    camera fit and the silhouette check (kept in /tmp, never committed)', confidence: high}
+- {id: S5, kind: maker's technical note, url: 'https://www.lesker.com/newweb/flanges/flanges_technicalnotes_conflat_1.cfm', gives: 'CF
+    assembly: tighten in a star pattern until the flange faces meet (no torque spec); new gasket every time; fixed vs rotatable
+    construction', confidence: high}
+- {id: S6, kind: standard (public preview), url: 'https://cdn.standards.iteh.ai/samples/40193/23f8dd30d29c4641b876d6ca6d00f7b0/ISO-TS-3669-2-2007.pdf',
+  gives: 'ISO/TS 3669-2:2007 Table 1, Figures 1 to 4: seal recess 48.30 (+0.2/0) and 82.50, knife edge 41.90 (+-0.1) and 77.20,
+    knife tip 0.65 +-0.05 below the face, inner floor 1.2 +-0.1, outer flank 20 deg, inner flank 2 to 40 deg from the axis, gasket
+    2 +-0.1 thick, leak-check grooves between the bolt holes', confidence: high}
+- {id: V1, kind: video, url: 'https://www.youtube.com/watch?v=AtKg32AAPTU', title: Working with CF Vacuum Flanges (Thorlabs), timestamps: '12:11.33,
+    14:27.67, 14:30.33 (2.75 in. flange faces: OD over bolt circle); 15:29.67, 15:55.33, 16:20.00, 19:38.67 (joints: gap not measurable)',
+  gives: 'OD / bolt circle 1.1757 +-0.0042, 1.1740 +-0.0040, 1.1760 +-0.0058, so OD 2.718, 2.714, 2.719 in. (+-0.010 to 0.013);
+    recess 1.902 to 1.904 in. (1.900 expected); holes 0.264 to 0.266 in. (0.265)', confidence: high for ratios (bolt-hole homography
+    RMS 0.40 to 0.47 px); the flanges are not identified as Lesker's}
+- {id: V2, kind: video, url: 'https://www.youtube.com/watch?v=wR4axVaKAMw', title: Attaching Conflat Type Flanges (AVS), timestamps: '00:33.00
+    (blank on a table), 01:08.50 (bellows flange)', gives: 'OD / bolt circle 1.1736 +-0.0061, so OD 2.713 +-0.014 in.; two plane
+    poses give the camera (f 2753 px)', confidence: high for the ratio (homography RMS 0.17 to 0.18 px); not identified as Lesker's}
+method: >-
+  Every feature is drawn from Lesker's own CAD as served by its web 3D viewer (S3, a check-only reference like a photo): planar
+  levels read exactly from the vertices, radii from vertex clusters, hole axes from circle fits at mid-depth, and profiles from
+  half-sections. Where Lesker's model is simplified, the detail comes from its detailed models of the same flange size (shared
+  in ../_cf.py) and ISO/TS 3669-2 (S6). Catalog numbers (S1) are rounded and are checked, not used. The 2.75 in. OD was cross-checked
+  on video flanges (V1, V2) by a bolt-hole homography and on Lesker's product photo (P1). Validation: the 3D deviation of build()
+  from Lesker's mesh, and an orthographic camera fitted to Lesker's render (S4) on Lesker's mesh alone, through which build() is
+  drawn and scored (silhouette IoU and contour error). The joint numbers come from ../check_cf_joints.py (CF-JOINTS.md).
 dimensions:
-- {name: overall length, value_mm: '125.222', source: 'Lesker spec table and drawing FN-0275.svg: 4.93 in.', confidence: high}
-- {name: tube OD x wall, value_mm: 38.1 x 1.651, source: spec table (1-1/2 in.); 0.065 in. wall as Lesker's KF40 fittings, confidence: 'high (OD),
-    medium (wall)'}
-- {name: rotatable flange, value_mm: bottom (z = -125.222), source: drawing FN-0275.svg, confidence: medium}
-- {name: DN40CF flange OD, value_mm: '69.85', source: 'Lesker spec table: DN35CF-DN40CF (2.75 in. / 69.85 mm OD)', confidence: high}
-- {name: DN40CF flange thickness, value_mm: '12.700', source: 'Lesker F0275X000N spec table and drawing: 0.50 in.', confidence: high}
-- {name: 'DN40CF bolt circle, clearance holes', value_mm: 58.725; 6 x 6.731, source: Lesker F0275X000N spec table and drawing, confidence: high}
-- {name: CF knife edge and gasket recess, value_mm: 'recess = gasket OD + 0.30, 1.0 deep; 90 deg knife 0.5 high', source: 'agent-proposed: Lesker''s
-    CF technical note shows the geometry without numbers', confidence: low}
-datums:
-  fixed_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: DN40CF fixed flange}
-  rotatable_face: {origin: [0, 0, -125.222], normal: [0, 0, -1], xref: [1, 0, 0], note: DN40CF rotatable flange (drawing)}
+- {name: 'overall length, face to face', value: 125.197, unit: mm, inch: 4.929, uncertainty: +-0.005 (S3 planar levels); S1 4.93
+    in. (125.222) is this rounded, source: 'S3, S1', confidence: high}
+- {name: flange OD, value: 69.088, unit: mm, inch: 2.72, uncertainty: '+0.76 / -0.03: Lesker''s model 2.720 in.; four video flanges
+    2.713 to 2.719 in. (+-0.010 to 0.014, V1, V2); Lesker''s product photo 2.749 in. (P1); catalog nominal 2.75 in.', source: 'S3
+    (V1, V2 agree; P1, S1 say 2.75)', confidence: high that Lesker models 2.720; medium for a given physical part}
+- {name: fixed flange thickness, value: 12.7, unit: mm, inch: 0.5, uncertainty: +-0.005 (S3), source: S3, confidence: high}
+- {name: tube OD x wall, value: 38.100 x 1.651, unit: mm, uncertainty: +-0.01 (S3); S1 1-1/2 in., source: 'S3, S1', confidence: high}
+- {name: fixed flange bore, value: 36.576, unit: mm, inch: 1.44, uncertainty: +-0.01 (S3), source: S3, confidence: high}
+- {name: fixed flange tube socket, value: 38.356 x 7.391 deep, unit: mm, uncertainty: +-0.01 (S3), source: S3, confidence: high}
+- {name: fixed flange knife-edge (tip) diameter, value: 41.91, unit: mm, inch: 1.65, uncertainty: +-0.01 (S3 vertex cluster); ISO/TS
+    3669-2 41.90 +-0.1, source: 'S3, S6', confidence: high}
+- {name: fixed flange knife tip below the face, value: 0.66, unit: mm, inch: 0.026, uncertainty: +-0.005 (S3 planar level); ISO
+    0.65 +-0.05, source: 'S3, S6', confidence: high}
+- {name: fixed flange inner floor below the face, value: 1.168, unit: mm, inch: 0.046, uncertainty: +-0.005 (S3); ISO 1.2 +-0.1,
+  source: 'S3, S6', confidence: high}
+- {name: fixed flange knife flanks, value: outer 20 deg from the face plane; inner 20 deg from the axis, unit: deg, uncertainty: '+-0.5
+    deg (S3 vertex profile); ISO outer 20 deg, inner 2 to 40 deg', source: 'S3, S6', confidence: high}
+- {name: fixed flange seal recess diameter, value: 48.26, unit: mm, inch: 1.9, uncertainty: '+-0.01 (S3); ISO 48.30 +0.2/0, so
+    Lesker''s 48.26 is 0.04 under it (ISO 3669 allows original ConFlat sizes)', source: 'S3, S6, S7', confidence: high}
+- {name: fixed flange recess depth at the wall, value: 1.816, unit: mm, inch: 0.0715, uncertainty: 'derived from the tip depth,
+    the 20 deg outer flank and the recess diameter', source: 'S3, S6', confidence: high}
+- {name: fixed flange bolt circle, value: 58.725, unit: mm, inch: 2.312, uncertainty: +-0.01 (S3 hole axes), source: 'S3, S1',
+  confidence: high}
+- {name: fixed flange bolt holes, value: '6 x 6.731 through, 0.508 x 45 deg chamfer both ends', unit: mm, uncertainty: '+-0.01
+    (S3, measured at mid-depth); catalog 0.265 in.', source: 'S3, S1', confidence: high}
+- {name: fixed flange hole clocking, value: 'holes straddle +x (30 deg off +x for 6 holes, 22.5 deg for 8)', unit: mm, uncertainty: 'exact
+    (S3; the DN40 blank''s own model has one hole on +x, a turn no mating part depends on)', source: S3, confidence: high}
+- {name: fixed flange leak-check grooves, value: '2, at 0 and 180 deg (between holes), round floor r 2.362, 0.787 deep, recess
+    to OD', unit: mm, uncertainty: +-0.02 (S3), source: 'S3, S6', confidence: high}
+- {name: fixed flange OD edge chamfers and OD groove, value: 0.508 x 45 deg both edges; groove r 0.445 at mid-thickness, unit: mm,
+  uncertainty: +-0.01 (S3), source: S3, confidence: high (Lesker's detailed models); absent on its simplified ones}
+- {name: rotatable bolt ring thickness, value: 12.7, unit: mm, inch: 0.5, uncertainty: +-0.005 (S3), source: S3, confidence: high}
+- {name: bolt ring counterbore (knife ring seat), value: 48.308 x 7.620 deep, unit: mm, uncertainty: +-0.01 (S3), source: S3, confidence: high}
+- {name: knife ring OD, value: 48.209, unit: mm, inch: 1.898, uncertainty: +-0.01 (S3), source: S3, confidence: high}
+- {name: knife ring tip below the face, value: 0.635, unit: mm, inch: 0.025, uncertainty: +-0.005 (S3; 0.025 in. against 0.026
+    on fixed flanges), source: S3, confidence: high}
+- {name: bolt ring back bore, value: 45.212, unit: mm, inch: 1.78, uncertainty: +-0.01 (S3), source: S3, confidence: high}
+- {name: knife ring tube socket, value: 38.608 x 2.311 deep, unit: mm, uncertainty: +-0.01 (S3), source: S3, confidence: high}
+features:
+- {feature: 'fixed flange: knife edge, 6 chamfered clearance holes, 2 leak-check grooves, OD groove', source: 'S3, S6', confidence: high}
+- {feature: 'rotatable flange: bolt ring with a counterbore, knife ring welded to the tube', source: 'S3, S2', confidence: high}
+- {feature: 1.500 x 0.065 in. tube socket-welded into both flanges, source: S3, confidence: high}
+- {feature: weld beads, source: not modeled, confidence: '-'}
+views:
+- id: S4
+  image: https://www.lesker.com/inline3D/FN-0275.png
+  image_px: 1000 x 1000
+  intrinsics: {model: orthographic, scale_px_per_mm: 6.2932, mm_per_px: 0.1589, offset_px: [-0.62, -0.52], skew: 0, distortion: none,
+    basis: 'Lesker''s viewer renders are orthographic: with the pose refit at each fixed f, the IoU rises monotonically from f
+      = 1,200 to 40,000 px (e.g. C6-0450 0.907 to 0.993) and the orthographic limit gives 0.998; camera fitted on Lesker''s mesh
+      only (soft IoU, Powell)'}
+  pose: {view_dir_in_lesker_frame: [0.867, 0.0009, 0.4982], rotvec: [0.81742, -0.81645, 1.41101]}
+  iou: {lesker_mesh: 0.9991, ours: 0.9986}
+  contour_error_px: {ours: {mean: 0.15, rms: 0.4, p95: 1.0, max: 2.8}, lesker_mesh: {mean: 0.1, rms: 0.31, p95: 1.0, max: 1.0}}
+intrinsics:
+  lesker_render: orthographic (see views)
+  V1_thorlabs: {model: 'pinhole, square pixels, principal point at the center (959.5, 539.5), k1 = 0 assumed', f_px: {'14:27.67': '13,860
+        (p16 to p84: 11,613 to 18,868)', '14:30.33': '14,350 (11,926 to 19,859)', '12:11.33': '7,436 (6,928 to 8,098)'}, basis: 'single
+      view each, from the six bolt-hole centers (plane homography, Zhang constraint); one estimate per shot'}
+  V2_avs: {model: 'pinhole, square pixels, principal point at the center, k1 = 0 assumed', f_px: '2,753 (p16 to p84: 2,577 to 2,964);
+      horizontal field of view 38.4 deg', basis: 'two plane poses of 2.75 in. bolt circles seen by the same static camera (00:33.00,
+      01:08.50)'}
+  P1_photo: {model: 'pinhole, principal point at the center', f_px: '8,441 (7,042 to 11,652) for the 800 px image (long lens)'}
+deviation_3d:
+  method: our build() tessellated and registered onto Lesker's mesh (S3) by point-to-plane ICP after a coarse search over axis
+    flips and turns; distances from Lesker's mesh vertices (on the true surface) and from 200,000 points sampled on Lesker's triangles
+    (faceting adds up to the chord sagitta) to our surface
+  lesker_vertices_to_ours_mm: {mean: 0.041, rms: 0.0986, p95: 0.2532, max: 0.7908, within_0p05: 0.8099, within_0p1: 0.8616}
+  lesker_surface_to_ours_mm: {mean: 0.0772, p95: 0.2055, max: 0.8277}
+  bbox_ours_mm: 69.088 x 69.088 x 125.197
+  bbox_lesker_mm: 69.094 x 69.099 x 125.197
+  remaining: under 0.8 mm everywhere; the largest are at the knife ring's back chamfers, where Lesker's rotatable models disagree
+    with each other by 0.5 mm
 joints:
-- 'bottom: DN40CF to the reducer''s blind tapped face (GA-0275, HSS25028125P-7)'
-- 'top: DN40CF to the F0275X000N blank (GA-0275, 6 x HBS25028138)'
-fidelity:
-  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
-    box, sections, cylinder faces, hole axes)
-  checks:
-  - {name: overall length, stated_mm: 125.222, model_mm: 125.222, diff_pct: 0.0, mating: true}
-  - {name: DN40CF flange OD, stated_mm: 69.85, model_mm: 69.85, diff_pct: 0.0, mating: true}
-  - {name: tube OD (1-1/2 in.), stated_mm: 38.1, model_mm: 38.1, diff_pct: 0.0, mating: false}
-  result: 3 stated dimensions, largest difference 0.00 % (target under 2 %)
-  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
-  not_faithful: rotatable-flange inner ring drawn after Lesker's technical note Figure 3, proportions agent-proposed
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+- {joint: RF450X275 DN40 face (tapped) to FN-0275 rotatable end, gasket: GA-0275, knives: fixed / rotatable, penetration_mm: 0.356
+    / 0.381, copper_between_tips_mm: '1.295', crush_pct: '36.2', knife_offset_mm: '0.000', gasket_to_wall_mm: '0.062', hand_tight_gap_mm: '0.737',
+  ok: 'yes'}
+- {joint: FN-0275 fixed end to F0275X000N blank, gasket: GA-0275, knives: fixed / fixed, penetration_mm: 0.356 / 0.356, copper_between_tips_mm: '1.321',
+  crush_pct: '35.0', knife_offset_mm: '0.000', gasket_to_wall_mm: '0.062', hand_tight_gap_mm: '0.711', ok: 'yes'}
+- {joint: RF450X275 DN40 face (tapped) to FN-0275 rotatable end, hardware: 6 x HSS25028125P-7, grip_mm: '12.700', length_mm: '31.750',
+  past_nut_mm: '3.68', threads_past: '4.1', engagement: 9.00 of 9.53 thread (1.42 D), ok: 'yes'}
+- {joint: FN-0275 fixed end to F0275X000N blank, hardware: 6 x HBS25028138, grip_mm: '25.400', length_mm: '34.925', past_nut_mm: '2.34',
+  threads_past: '2.6', engagement: 'through, nut', ok: 'yes'}
+- made-up joint = flange faces meet (S5); hand-tight gap before tightening 0.711 mm (gasket thickness minus both recess depths
+  at the knife tips)
+datums:
+  fixed_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'DN40CF fixed flange, 6 clearance holes straddle xref;
+      back face at z = -12.7'}
+  rotatable_face: {origin: [0, 0, -125.1966], normal: [0, 0, -1], xref: [1, 0, 0], note: DN40CF rotatable flange (bolt ring turns
+      freely); back face at z = -L + 12.7}
+pinned_by_evidence:
+- overall length 125.197
+- both flange profiles
+- tube and sockets
+still_guessed:
+- weld beads not modeled
+- OD 2.720 vs 2.75 for a physical part (see F0275X000N)
+integration:
+- 'design/growth/cad/model.py: nipple length 125.197 (4.929 in.), with the rotatable flange at the reducer end (-L) and the fixed
+  flange at the blank (z = 0)'
+- 'the rotatable end''s joint needs gasket kinds (''fixed'', ''rotatable'') (knife 0.025 in. below the face: 0.381 mm penetration)'
+render: >-
+  render.png (whole part and quarter section), made by ../render_cf.py from build.py only; the turntable clip (unlisted, preliminary)
+  is https://www.youtube.com/watch?v=-6j2-gpASfE (video ID -6j2-gpASfE, for the playlist 'Autonomous CNT growth instrument: design
+  progression')
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
-    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/FN-0275/ and list it under vendor_cad.files (file, sha256, to_part_frame);
-    build(''auto'') then returns it instead of the reconstruction'
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in.
+    A person with an account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/FN-0275/ and list it under files (file,
+    sha256, to_part_frame); build(''auto'') then returns it instead of the reconstruction.'
   files: []
