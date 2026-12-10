@@ -172,7 +172,7 @@ datums:
       normal: [0, 0, 1]
       note: top of the alumina rim; a carrier or sample rests here
     element_field:
-      point: [0, 0, -1.016]
+      point: [0, 0, -1.346]
       normal: [0, 0, 1]
       diameter: 21.336
       note: floor of the recess holding the exposed runs
@@ -214,7 +214,7 @@ datums:
       normal: [0, 0, 1]
       note: top of the alumina rim; a carrier or sample rests here
     element_field:
-      point: [0, 0, -1.016]
+      point: [0, 0, -1.346]
       normal: [0, 0, 1]
       diameter: 21.336
       note: floor of the recess holding the exposed runs
@@ -250,4 +250,42 @@ datums:
       point: [9.652, -3.861, -39.878]
     lead_end_-x:
       point: [-9.652, -3.861, -39.878]
+  photo-2000:
+    heating_surface:
+      point: [0, 0, 0]
+      normal: [0, 0, 1]
+      note: top of the alumina rim; a carrier or sample rests here
+    element_field:
+      point: [0, 0, -1.346]
+      normal: [0, 0, 1]
+      diameter: 18.3
+      note: floor of the recess holding the exposed runs
+    button_od:
+      diameter: 25.4
+      z: [-7.24, 0]
+    back_face:
+      point: [0, 0, -7.24]
+      normal: [0, 0, -1]
+    stem_axis:
+      point: [0, 0, 0]
+      direction: [0, 0, -1]
+      diameter: 6.23
+    stem_end:
+      point: [0, 0, -32.92]
+      normal: [0, 0, -1]
+    tc_bore:
+      entry: [0, 0, -32.92]
+      direction: [0, 0, 1]
+      diameter: 2.794
+      top_z: -1.346
+    lead_exit_+x:
+      point: [9.95, -4.96, -7.24]
+      direction: [0, 0, -1]
+    lead_exit_-x:
+      point: [-9.95, -4.96, -7.24]
+      direction: [0, 0, -1]
+    lead_end_+x:
+      point: [9.95, -4.96, -38.66]
+    lead_end_-x:
+      point: [-9.95, -4.96, -38.66]
 

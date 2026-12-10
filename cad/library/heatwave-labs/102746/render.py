@@ -99,9 +99,17 @@ def plotter(w=1600, h=1000):
     return pl
 
 
+def part_mesh(n, d, tol):
+    """Mesh a part; the helical lead coils get a coarser angular tolerance (their 0.28 mm wire would otherwise
+    take hundreds of thousands of triangles per lead)."""
+    if n == "heater_leads":
+        return mesh(d["shape"], tol=max(tol, 0.02), ang=0.45)
+    return mesh(d["shape"], tol=tol)
+
+
 def add_parts(pl, parts, opacity=None, tol=0.02):
     for n, d in parts.items():
-        m = mesh(d["shape"], tol=tol)
+        m = part_mesh(n, d, tol)
         if m.n_points == 0:
             continue
         op = opacity.get(n, d.get("opacity", 1.0)) if opacity else d.get("opacity", 1.0)
@@ -120,8 +128,9 @@ def render_heater(out: Path, dash="-01"):
     img = Image.fromarray(pl.screenshot(return_img=True))
     pl.close()
     caption(img, [f"HeatWave Labs 102746{dash}: 1.0 in. 1200 C O2/UHV button heater, with the 101689-01 thermocouple",
-                  "Reconstruction from HeatWave's drawings 102746 rev A1 and 101275 rev K (render, not a photo). "
-                  "Alumina button and stem, 14 exposed Pt/Rh runs, clip groove, two coil-wrapped leads.",
+                  "Reconstruction from HeatWave's drawings 102746 rev A1 and 101275 rev K, and its product photo calibrated "
+                  "for the recess depth (render, not a photo). Alumina button and stem, 14 Pt/Rh runs in grooves (one wire: "
+                  "each run dives at one end and passes under the rim at the other), clip groove, coil-wrapped leads.",
                   f"cad/library/heatwave-labs/102746/build.py at {commit()}"], 26)
     img.save(out / "render.png")
 
@@ -241,22 +250,84 @@ def render_views(out: Path, ortho_dir: Path | None, dash="-01"):
     d = ImageDraw.Draw(img)
     f = font(22)
     dd = H.datums(dash)
-    lines = [f"Face view (looking down -Z), {px:.0f} px/mm", "Ø25.40 (1.00 in.) button; Ø21.34 element field",
-             "14 runs of Ø0.51 Pt/Rh at 1.52 mm (0.060 in.) pitch",
-             f"wire-end holes at x = ±9.65, y = -3.86 mm (lead exits)"]
+    _, pp = H.spec(dash)
+    lines = [f"Face view (looking down -Z), {px:.0f} px/mm",
+             f"Ø{H.mm(pp.od):.2f} button; Ø{H.mm(pp.rim_id):.2f} element field, {H.mm(pp.recess_depth):.2f} mm deep",
+             f"{pp.n_runs} runs of Ø{H.mm(pp.wire_d):.2f} Pt/Rh at {H.mm(pp.run_pitch):.3f} mm pitch in grooves",
+             f"lead holes at x = ±{H.mm(pp.lead_x):.2f}, y = {H.mm(pp.lead_y):.2f} mm"]
     for i, t in enumerate(lines):
         d.text((40, 1130 + i * 30), t, fill=(40, 40, 40), font=f)
+    cg = dd.get("clip_groove")
     lines = [f"Side view (looking along +X), {px:.0f} px/mm",
-             f"button {-dd['back_face']['point'][2]:.2f} mm (0.30 in.), stem Ø6.35 x {dd['back_face']['point'][2] - dd['stem_end']['point'][2]:.2f} mm (1.00 in.)",
-             f"clip groove {dd['clip_groove']['z'][0]:.2f} to {dd['clip_groove']['z'][1]:.2f} mm, bottom Ø{dd['clip_groove']['bottom_diameter']}",
-             f"Ø2.79 thermocouple bore to z = {dd['tc_bore']['top_z']} mm; leads to z = {dd['lead_end_+x']['point'][2]} mm"]
+             f"button {-dd['back_face']['point'][2]:.2f} mm, stem Ø{dd['stem_axis']['diameter']:.2f} x "
+             f"{dd['back_face']['point'][2] - dd['stem_end']['point'][2]:.2f} mm",
+             (f"clip groove {cg['z'][0]:.2f} to {cg['z'][1]:.2f} mm, bottom Ø{cg['bottom_diameter']}" if cg else "no clip groove"),
+             f"Ø{dd['tc_bore']['diameter']:.2f} thermocouple bore to z = {dd['tc_bore']['top_z']} mm; leads to z = "
+             f"{dd['lead_end_+x']['point'][2]} mm"]
     for i, t in enumerate(lines):
         d.text((1000, 1260 - (3 - i) * 30 + 30), t, fill=(40, 40, 40), font=f)
     caption(img, [f"HeatWave 102746{dash} reconstruction: orthographic views at the drawing's 2:1 scale (20 px/mm here)",
                   "Dimensions as built in build.py (z = 0 at the heating surface). Render of a reconstruction, not a photo; "
                   "HeatWave's own drawing is cited by URL in part.yaml, not reproduced.",
                   f"build.py at {commit()}"], 26)
-    img.save(out / "out" / "views.png")
+    img.save(out / "out" / ("views.png" if dash == "-01" else f"views_{dash.strip('-')}.png"))
+
+
+def p1_camera(scale: int = 4) -> dict:
+    """The camera fitted to HeatWave's 2000 product photo (recon/results/p1_calibration.json), scaled `scale` times:
+    window size, position, focal point, view up and view angle for pyvista. The principal point is the crop center."""
+    import json
+    c = json.loads((HERE / "recon" / "results" / "p1_calibration.json").read_text())["camera"]
+    W_, H_ = json.loads((HERE / "recon" / "results" / "p1_segmentation.json").read_text())["image_px"]
+    from scipy.spatial.transform import Rotation
+    Rm = Rotation.from_rotvec(c["rvec"]).as_matrix()
+    C = -Rm.T @ np.array(c["tvec_mm"])
+    d = Rm.T @ np.array([0.0, 0.0, 1.0])
+    up = -(Rm.T @ np.array([0.0, 1.0, 0.0]))
+    f = c["f_px"]
+    return dict(size=(W_ * scale, H_ * scale), position=tuple(C), focal_point=tuple(C + d * np.linalg.norm(C)),
+                up=tuple(up), view_angle=math.degrees(2 * math.atan(H_ / 2 / f)), f_px=f, scale=scale,
+                pp=c["principal_point_px"], image_px=(W_, H_))
+
+
+def render_at_p1(parts, scale: int = 4, background="white") -> Image.Image:
+    cam = p1_camera(scale)
+    pl = plotter(*cam["size"])
+    pl.set_background(background)
+    add_parts(pl, parts, tol=0.01)
+    pl.camera_position = [cam["position"], cam["focal_point"], cam["up"]]
+    pl.camera.view_angle = cam["view_angle"]
+    W_, H_ = cam["image_px"]
+    # principal point off the image center, in VTK's normalized window coordinates
+    pl.camera.SetWindowCenter(-(cam["pp"][0] - (W_ - 1) / 2) / (W_ / 2), (cam["pp"][1] - (H_ - 1) / 2) / (H_ / 2))
+    pl.camera.clipping_range = (50, 600)
+    img = Image.fromarray(pl.screenshot(return_img=True))
+    pl.close()
+    return img
+
+
+def render_p1view(out: Path):
+    """Both variants at the camera fitted to HeatWave's product photo: what the photo would show of each."""
+    panels = []
+    for dash, title in (("photo-2000", "photo-2000 variant (as measured on the photo)"),
+                        ("-01", "102746-01 (drawing D1)")):
+        panels.append((render_at_p1(H.heater(dash), 4), title))
+    band, strip = 150, 40
+    W_ = sum(p.width for p, _ in panels) + 20
+    sheet = Image.new("RGB", (W_, band + strip + max(p.height for p, _ in panels)), "white")
+    d = ImageDraw.Draw(sheet)
+    x = 0
+    for p, t in panels:
+        sheet.paste(p, (x, band + strip))
+        d.text((x + 18, band + 6), t, fill=(20, 20, 20), font=font(24))
+        x += p.width + 20
+    cam = p1_camera(1)
+    caption(sheet, ["HeatWave 102746 at the camera fitted to HeatWave's 2000 product photo",
+                    f"f {cam['f_px']:.0f} px on the {cam['image_px'][0]} x {cam['image_px'][1]} px photo, "
+                    f"{np.linalg.norm(cam['position']):.0f} mm away, 42.8 deg above the face (recon/results/p1_calibration.json). "
+                    "Renders of the reconstruction, not the photo, which is cited by URL in part.yaml.",
+                    f"build.py at {commit()}"], 24)
+    sheet.save(out / "out" / "p1_view.png")
 
 
 def turntable(path: Path, seconds=24, fps=30, gif: Path | None = None):
@@ -278,7 +349,7 @@ def turntable(path: Path, seconds=24, fps=30, gif: Path | None = None):
              "tc_extension", "beads"]
     assert sorted(order) == sorted(stage), set(order) ^ set(stage)
     pl = plotter(w, h)
-    ha = [pl.add_mesh(mesh(d["shape"], 0.01), color=d["color"], **LOOK) for d in heater.values()]
+    ha = [pl.add_mesh(part_mesh(n, d, 0.01), color=d["color"], **LOOK) for n, d in heater.items()]
     sa = {n: pl.add_mesh(mesh(stage[n]["shape"], 0.03), color=stage[n]["color"], **LOOK) for n in order}
     n1, n2, n3 = int(fps * seconds * 0.33), int(fps * seconds * 0.34), int(fps * seconds * 0.33)
     writer = imageio.get_writer(str(path), fps=fps, codec="libx264", quality=8, macro_block_size=16)
@@ -321,12 +392,12 @@ def turntable(path: Path, seconds=24, fps=30, gif: Path | None = None):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=HERE)
-    ap.add_argument("--only", choices=["heater", "stage", "joint", "views"], action="append")
+    ap.add_argument("--only", choices=["heater", "stage", "joint", "views", "p1"], action="append")
     ap.add_argument("--ortho", type=Path, help="also save the bare orthographic views here (fidelity overlay)")
     ap.add_argument("--turntable", type=Path, help="write the turntable MP4 here (and a GIF next to it)")
     a = ap.parse_args()
     (a.out / "out").mkdir(parents=True, exist_ok=True)
-    todo = a.only or ["heater", "stage", "joint", "views"]
+    todo = a.only or ["heater", "stage", "joint", "views", "p1"]
     if "heater" in todo:
         render_heater(a.out)
     if "stage" in todo:
@@ -335,6 +406,9 @@ def main() -> int:
         render_joint(a.out)
     if "views" in todo:
         render_views(a.out, a.ortho)
+        render_views(a.out, None, "photo-2000")
+    if "p1" in todo:
+        render_p1view(a.out)
     if a.turntable:
         turntable(a.turntable, gif=a.out / "out" / "turntable.gif")
     print("done")

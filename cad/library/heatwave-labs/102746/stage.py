@@ -486,8 +486,9 @@ def build(s: StageParams = S, wiring: bool = True, source: str = "auto") -> dict
     uses them (renders that get committed). SOURCES records what was used."""
     f = frame(s)
     P = {}
-    # ---- heater, thermocouple
-    for n, d in H.heater(s.dash).items():
+    # ---- heater, thermocouple. The heater's "light" detail (exposed runs, coil envelopes, no internal wire path) keeps
+    #      the stage's checks at seconds; build.py --export and render.py carry the full detail.
+    for n, d in H.heater(s.dash, detail="light").items():
         P[n] = part(H.placed(d["shape"], (0, 0, s.z_face), s.rot_z), d["material"], d["color"], "G11",
                     "HeatWave 102746" + s.dash)
     tc_top = s.z_face + H.datums(s.dash)["tc_bore"]["top_z"]
