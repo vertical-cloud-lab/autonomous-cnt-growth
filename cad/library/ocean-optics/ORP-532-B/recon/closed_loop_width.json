@@ -2,6 +2,7 @@
  "runs": [
   {
    "view": "P1",
+   "param": "body_w",
    "w_true": 23.238,
    "fit_f": 1617.4,
    "fit_iou": 0.9934,
@@ -10,10 +11,14 @@
    "straight_median_mm": 0.009,
    "chamfered_median_mm": 0.004,
    "shaft_median_mm": -0.003,
-   "width_reported_mm": 23.225
+   "rear_median_mm": 0.012,
+   "front_median_mm": -0.011,
+   "width_reported_mm": 23.225,
+   "length_reported_mm": 53.999
   },
   {
    "view": "P1",
+   "param": "body_w",
    "w_true": 24.4,
    "fit_f": 1749.3,
    "fit_iou": 0.9828,
@@ -22,10 +27,14 @@
    "straight_median_mm": -0.166,
    "chamfered_median_mm": -0.078,
    "shaft_median_mm": 0.065,
-   "width_reported_mm": 23.482
+   "rear_median_mm": -0.013,
+   "front_median_mm": 0.422,
+   "width_reported_mm": 23.482,
+   "length_reported_mm": 53.591
   },
   {
    "view": "V2_6.5_vggt_f",
+   "param": "body_w",
    "w_true": 23.238,
    "fit_f": 1835.8,
    "fit_iou": 0.9868,
@@ -34,10 +43,14 @@
    "straight_median_mm": 0.009,
    "chamfered_median_mm": -0.02,
    "shaft_median_mm": 0.002,
-   "width_reported_mm": 23.249
+   "rear_median_mm": 0.038,
+   "front_median_mm": -0.053,
+   "width_reported_mm": 23.249,
+   "length_reported_mm": 54.015
   },
   {
    "view": "V2_6.5_vggt_f",
+   "param": "body_w",
    "w_true": 24.4,
    "fit_f": 1835.8,
    "fit_iou": 0.9743,
@@ -46,11 +59,86 @@
    "straight_median_mm": -0.136,
    "chamfered_median_mm": -0.056,
    "shaft_median_mm": 0.156,
-   "width_reported_mm": 23.43
+   "rear_median_mm": -0.124,
+   "front_median_mm": -0.087,
+   "width_reported_mm": 23.43,
+   "length_reported_mm": 54.211
   }
  ],
  "sensitivity": {
   "P1": 0.221,
   "V2_6.5_vggt_f": 0.156
+ },
+ "length": {
+  "runs": [
+   {
+    "view": "P1",
+    "param": "body_len",
+    "w_true": 54.0,
+    "fit_f": 1617.4,
+    "fit_iou": 0.9934,
+    "fit_boundary_mean_px": 0.41,
+    "kp_rms_after_px": 0.2541575359314824,
+    "straight_median_mm": 0.009,
+    "chamfered_median_mm": 0.004,
+    "shaft_median_mm": -0.003,
+    "rear_median_mm": 0.012,
+    "front_median_mm": -0.011,
+    "width_reported_mm": 23.225,
+    "length_reported_mm": 53.999
+   },
+   {
+    "view": "P1",
+    "param": "body_len",
+    "w_true": 57.2,
+    "fit_f": 1925.7,
+    "fit_iou": 0.9764,
+    "fit_boundary_mean_px": 1.8,
+    "kp_rms_after_px": 9.891349757293835,
+    "straight_median_mm": 0.262,
+    "chamfered_median_mm": 0.243,
+    "shaft_median_mm": -0.11,
+    "rear_median_mm": 0.01,
+    "front_median_mm": -0.222,
+    "width_reported_mm": 22.733,
+    "length_reported_mm": 54.212
+   },
+   {
+    "view": "V2_6.5_vggt_f",
+    "param": "body_len",
+    "w_true": 54.0,
+    "fit_f": 1835.8,
+    "fit_iou": 0.9868,
+    "fit_boundary_mean_px": 0.47,
+    "kp_rms_after_px": 0.5915132526860597,
+    "straight_median_mm": 0.009,
+    "chamfered_median_mm": -0.02,
+    "shaft_median_mm": 0.002,
+    "rear_median_mm": 0.038,
+    "front_median_mm": -0.053,
+    "width_reported_mm": 23.249,
+    "length_reported_mm": 54.015
+   },
+   {
+    "view": "V2_6.5_vggt_f",
+    "param": "body_len",
+    "w_true": 57.2,
+    "fit_f": 1835.8,
+    "fit_iou": 0.9651,
+    "fit_boundary_mean_px": 1.42,
+    "kp_rms_after_px": 8.262458205366123,
+    "straight_median_mm": 0.019,
+    "chamfered_median_mm": -0.009,
+    "shaft_median_mm": 0.042,
+    "rear_median_mm": 0.021,
+    "front_median_mm": -2.125,
+    "width_reported_mm": 23.228,
+    "length_reported_mm": 56.104
+   }
+  ],
+  "sensitivity": {
+   "P1": 0.067,
+   "V2_6.5_vggt_f": 0.653
+  }
  }
 }

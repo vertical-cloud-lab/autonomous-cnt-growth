@@ -590,8 +590,34 @@ fitted:
     V2_6.5_vggt_f: 53.778
     P3: 53.501
   model: 54.0
-  uncertainty: drawn; the photos are consistent (not closed-loop tested)
-  basis: rear and front face residuals; the width test's low sensitivity probably applies
+  uncertainty: drawn; V2 gives 53.6 +- 0.2 after the closed-loop correction
+  closed_loop:
+    sensitivity:
+      P1: 0.067
+      V2_6.5_vggt_f: 0.653
+    runs:
+    - view: P1
+      w_true: 54.0
+      length_reported_mm: 53.999
+      fit_f: 1617.4
+      fit_iou: 0.9934
+    - view: P1
+      w_true: 57.2
+      length_reported_mm: 54.212
+      fit_f: 1925.7
+      fit_iou: 0.9764
+    - view: V2_6.5_vggt_f
+      w_true: 54.0
+      length_reported_mm: 54.015
+      fit_f: 1835.8
+      fit_iou: 0.9868
+    - view: V2_6.5_vggt_f
+      w_true: 57.2
+      length_reported_mm: 56.104
+      fit_f: 1835.8
+      fit_iou: 0.9651
+  basis: rear and front face residuals; V2, with f fixed at VGGT's value, keeps 65 % of a length change (a 57.2 mm body would
+    read 56.10, so the sheet's length is ruled out); P1, with f free, keeps 7 %
 - dimension: body height (Y)
   published: 14.7 (0.58 in.)
   drawn: 14.738

@@ -50,7 +50,9 @@ Turntable: [`turntable.gif`](turntable.gif); clip (unlisted): https://www.youtub
      [`recon/closed_loop_width.py`](recon/closed_loop_width.py) renders a body of known width through
      P1's and V2's cameras, re-fits the camera with the drawn model as for the photographs, and reads the
      width back. The drawn 23.238 reads 23.225 (P1) and 23.249 (V2), but a 24.4 mm body reads only 23.48
-     and 23.43. A re-fitted camera absorbs 78 to 84 % of a width change (sensitivity 0.22 and 0.16).
+     and 23.43. A re-fitted camera absorbs 78 to 84 % of a width change (sensitivity 0.22 and 0.16). For
+     the length the views differ: V2, with f fixed at VGGT's value, keeps 65 % of a change (a 57.2 mm body
+     reads 56.10), while P1, with f free, keeps 7 %.
    - Back-projection onto the top face for the engraving (P1, top-hat filtered, mapped at 0.1 mm) and the
      kit label (V2).
    - A radial intensity profile on the shaft's tip plane for the window.
@@ -96,7 +98,7 @@ Values are in mm. "Drawn" means Ocean's drawing; the model keeps every printed d
 | Dimension | Drawn | Photos | Model | ± | Note |
 |---|---|---|---|---|---|
 | body width | 23.238 | read as P1 23.28, V2 23.16 (P2 23.29); corrected for the test's sensitivity, P1 23.5 and V2 22.7, so 23.1 ± 0.4 | 23.238 | drawn | The photos are consistent with the drawing and put the product sheet's 0.96 in. (24.4) about 3σ away. They don't rule it out on their own: the width rests on Ocean's drawing. P3 (about 3 px/mm) reads 22.47 and is left out. |
-| body length (no boss) | 54.00 | read as P1 53.91, V2 53.78 (P2 53.91) | 54.00 | drawn | Consistent with the drawing. Not closed-loop tested; the width test's low sensitivity probably applies, so the sheet's 2.25 in. (57.2) is disfavored rather than ruled out. P3 reads 53.50. |
+| body length (no boss) | 54.00 | read as V2 53.78, P1 53.91 (P2 53.91); corrected for V2's sensitivity (0.65), 53.6 ± 0.2 | 54.00 | drawn | The product sheet's 2.25 in. (57.2) is ruled out: V2 would read 56.10. P1's reading carries little weight (sensitivity 0.07). P3 reads 53.50. |
 | body height | 14.738 | not testable | 14.738 | exact | Top and bottom edges are rarely on the silhouette. |
 | shaft diameter | 9.525 | P1 9.463, P2 9.511 (V2 9.29) | 9.525 | exact | method check |
 | LWD-47 barrel diameter | 25.400 | P3 25.627 | 25.400 | exact | method check |
@@ -132,9 +134,9 @@ below don't meet the target.
 
 **Pinned down:**
 - Everything on the two drawings.
-- The body's size, from Ocean's dimensioned drawing. The photos agree with it but constrain the width
-  only to 23.1 ± 0.4 mm once the closed-loop sensitivity is applied, which puts the product sheet's
-  24.4 about 3σ away.
+- The body's size, from Ocean's dimensioned drawing. The video frame V2 confirms the length (53.6 ± 0.2
+  against 54.0 drawn, and the sheet's 57.2 would read 56.1). The photos constrain the width only to
+  23.1 ± 0.4 mm once the closed-loop sensitivity is applied, which puts the sheet's 24.4 about 3σ away.
 - Fiber assignment: EXCITATION is on the chamfered side (X = −10.36) and COLLECTION on the straight side
   (X = +0.64). Both are engraved in P1.
 - Plug and cable diameters, and each plug's step from the nut to the sleeve.
@@ -230,7 +232,7 @@ from `build.DATUMS`:
 | `recon/plug_profile.json` | Plug radius profiles and step fits |
 | `recon/plug_detail.py`, `.json` | Knurl, band, armor pitch, sleeve holes, per-plug steps; the same-photograph tests |
 | `recon/side_residuals.json` | Width and length test |
-| `recon/closed_loop_width.py`, `.json` | The width test's sensitivity, from bodies of known width |
+| `recon/closed_loop_width.py`, `.json` | The width and length tests' sensitivity, from bodies of known size |
 | `recon/plug_f_sensitivity.py`, `.json` | Plug diameters with P1's camera at f x 0.95, 1.00, 1.05 |
 | `recon/vggt_intrinsics.json` | Video focal lengths from VGGT |
 | `recon/fit_dims.json` | The abandoned attempts |
