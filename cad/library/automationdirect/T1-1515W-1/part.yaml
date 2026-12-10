@@ -1,0 +1,26 @@
+part_number: T1-1515W-1
+vendor: AutomationDirect
+manufacturer: Iboco
+description: T1 series open-slot wide-finger wire duct, 1.5 in. wide x 1.5 in. high, 6.5 ft (2 m), white, cover included
+link: https://www.automationdirect.com/pn/T1-1515W-1
+price_usd: {value: 25.50, basis: fetched, date: 2026-12-10, note: "one 2 m length with cover"}
+used_in: [control/bom-control.csv E820]
+frame: X along the duct from x = 0; Y across (centerline y = 0); Z out of the panel, base at z = 0.
+vendor_cad:
+  terms: "AutomationDirect's drawings page says it 'retains the exclusive rights to all information included in these documents' and that it is 'provided for the exclusive use of Automationdirect.com customers' (https://support.automationdirect.com/docs/drawings.html); its terms of sale forbid copying its publications without written consent (https://cdn.automationdirect.com/static/legal/termsandconditionsofsale.pdf). Read 2026-12-10. Not committed."
+  files:
+    - file: T1-1515W-1.STEP
+      url: https://ftp.automationdirect.com/support/drawings/3d/step/T1-1515W-1.STEP
+      sha256: 974a5b83315aa06dd829e1a5d6b947fa085856db691b6e21f02cfb2c21899339
+      bytes: 2680347
+      to_part_frame: {rotate: [{axis: [0, 0, 1], deg: 90}, {axis: [0, 1, 0], deg: 90}], translate: [1000, 0, 0]}
+drawing:
+  url: https://cdn.automationdirect.com/static/specs/cutsheet/T1-1515W-1_cutsheet.pdf
+reconstruction:
+  - {feature: "channel width x height", value_mm: "40 x 40", source: "measured on AutomationDirect's STEP", confidence: "high"}
+  - {feature: "length", value_mm: "2000", source: "AutomationDirect page (6.5 ft / 2 m)", confidence: "high"}
+  - {feature: "wall, base, cover thickness", value_mm: "1.6, 1.8, 1.6", source: "agent estimate", confidence: "low"}
+  - {feature: "finger pitch, slot width, slot depth", value_mm: "12.2, 4.2, 28", source: "agent estimate from photos of the T1 series", confidence: "low"}
+datums:
+  base: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  cover_top: {origin: [0, 0, 40], normal: [0, 0, 1]}

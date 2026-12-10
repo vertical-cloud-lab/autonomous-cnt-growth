@@ -1,0 +1,112 @@
+part_number: P1-04THM
+vendor: AutomationDirect
+manufacturer: AutomationDirect
+description: Productivity1000 4-channel thermocouple input module, 16-bit (one P1-10RTB included)
+link: https://www.automationdirect.com/pn/P1-04THM
+price_usd:
+  value: 172.0
+  basis: fetched
+  date: '2026-12-10'
+  note: in stock on the page
+used_in:
+- control/bom-control.csv E808
+frame: 'DIN-rail library frame: X along the rail, Y up the panel, Z out of the panel (toward the door); origin on
+  the rail centerline at the rail''s front (top-hat) face, centered along the rail. Place on a 35 x 7.5 mm rail
+  with the rail''s front face at the part''s z = 0.'
+vendor_cad:
+  terms: AutomationDirect's drawings page says it 'retains the exclusive rights to all information included in these
+    documents' and that it is 'provided for the exclusive use of Automationdirect.com customers' (https://support.automationdirect.com/docs/drawings.html);
+    its terms of sale say no part of its publications may be copied or reproduced without written consent (https://cdn.automationdirect.com/static/legal/termsandconditionsofsale.pdf).
+    Read 2026-12-10. Not committed; fetched into cad/vendor-cache/ by cad/library/fetch_vendor_cad.py.
+  files:
+  - file: P1-04THM.STEP
+    url: https://ftp.automationdirect.com/support/drawings/3d/step/P1-04THM.STEP
+    sha256: 84c4e2503f270044f7a6c76a08f2ed3d9bddc4b5c9c9d8e127d1b7caac613a7e
+    bytes: 30193815
+    to_part_frame:
+      translate:
+      - -7.285
+      - -79.77
+      - -121.51
+drawing:
+  url: https://ftp.automationdirect.com/support/drawings/2d/P1-04THM.zip
+  note: same housing as the P1-16ND3
+reconstruction:
+- feature: envelope width x height x depth
+  value_mm: 26.25 x 93.64 x 81.81
+  source: measured on the vendor STEP in the part frame (2026-12-10)
+  confidence: high
+- feature: side silhouette (Y-Z outlines seen along X), extruded across the width
+  value_mm: 1 outline(s), 60 points, area 6280 mm2
+  source: measured on the vendor STEP, simplified to 0.25 mm
+  confidence: high for the outline; the front detail (terminals, LEDs, ports) is not reproduced
+- feature: housing width (stacking pitch) and side features
+  value_mm: 17.25 wide (x -9.88 to 7.37); 2 side feature box(es) outside it
+  source: 'vendor STEP: slices whose Y-Z extent is at least 60 % of the largest'
+  confidence: medium (the bus plug of one module enters its neighbor)
+- feature: rail centerline and seat
+  value_mm: rail center 47.60 above the bottom edge; seat 3.85 in front of the rearmost point
+  source: 'vendor STEP: center of the 35 mm gap in the groove or clip, found by slicing'
+  confidence: medium
+- feature: drawing check
+  value_mm: drawing W 24.6 H 95.6 D 81.9
+  source: https://ftp.automationdirect.com/support/drawings/2d/P1-04THM.zip
+  confidence: drawing values; see design/safety/out/cad/library_fidelity.md
+datums:
+  rail_seat:
+    origin:
+    - 0.0
+    - 0.0
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: rail centerline at the rail's front face; seat and centerline from slicing the vendor file (gap of the
+      35 mm rail groove)
+  front:
+    origin:
+    - 0.0
+    - -0.78
+    - 77.96
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+  left_side:
+    origin:
+    - -9.88
+    - 0.0
+    - 0.0
+    normal:
+    - -1.0
+    - 0.0
+    - 0.0
+    note: housing face; stacking pitch is the housing width
+  right_side:
+    origin:
+    - 7.37
+    - 0.0
+    - 0.0
+    normal:
+    - 1.0
+    - 0.0
+    - 0.0
+  top:
+    origin:
+    - 0.0
+    - 46.04
+    - 0.0
+    normal:
+    - 0.0
+    - 1.0
+    - 0.0
+  bottom:
+    origin:
+    - 0.0
+    - -47.6
+    - 0.0
+    normal:
+    - 0.0
+    - -1.0
+    - 0.0

@@ -1,0 +1,43 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: MH-QF-B24
+description: Flex hose (hydraulically formed bellows), stainless, KF25 flanges, 24 in. overall, 1 in. ID, 0.008 in. wall
+link: https://www.lesker.com/flanges/bellows-kf-hydraulicallyformed/part/mh-qf-b24
+price_usd: 161.50 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G23]
+units: mm
+frame: 'straight hose: KF25 face end_a at z = 0 facing +z, end_b at z = -609.6; build(path=...) bends it along the routed centerline'
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: 'none: the page has no dimensional drawing (its drawing link returns Lesker''s placeholder image)'
+  spec_table: https://www.lesker.com/flanges/bellows-kf-hydraulicallyformed/part/mh-qf-b24
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: 'free length, face to face', value_mm: '609.6', source: 'Lesker spec table: 24 in.', confidence: high}
+- {name: bellows ID, value_mm: '25.4', source: 'spec table: 1 in.', confidence: high}
+- {name: convolution OD, value_mm: '34.0', source: agent-proposed (no drawing), confidence: low}
+- {name: minimum static bend radius, value_mm: 51 (2 x ID), source: 'agent-proposed rule of thumb, to confirm with Lesker', confidence: low}
+- {name: KF25 flange OD, value_mm: '39.88', source: 'Lesker spec table: KF25 (1.57 in.)', confidence: high}
+- {name: KF25 face counterbore for the ring lip, value_mm: 26.42 x 2.0 deep, source: 'diameter: Lesker KF technical note Figure 6C (1.04 in.);
+    depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
+datums:
+  end_a: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'KF25 face, straight hose'}
+  end_b: {origin: [0, 0, -609.6], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF25 face, straight hose'}
+joints:
+- upper end to the drop reducer under the deck; lower end to QF25XQF16 on the pump inlet; routed with an 83 mm bow, minimum bend radius 66.5 mm
+fidelity:
+  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
+    box, sections, cylinder faces, hole axes)
+  checks:
+  - {name: 'free length, face to face', stated_mm: 609.6, model_mm: 609.6, diff_pct: 0.0, mating: true}
+  - {name: bellows ID, stated_mm: 25.4, model_mm: 25.4, diff_pct: 0.0, mating: false}
+  - {name: KF25 flange OD, stated_mm: 39.88, model_mm: 39.878, diff_pct: -0.01, mating: true}
+  result: 3 stated dimensions, largest difference 0.01 % (target under 2 %)
+  visual_check: render compared with Lesker's product photo
+  not_faithful: convolutions drawn as a smooth tube of short straight segments
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/MH-QF-B24/ and list it under vendor_cad.files (file, sha256,
+    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  files: []

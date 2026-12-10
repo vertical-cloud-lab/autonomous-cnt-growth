@@ -1,0 +1,62 @@
+vendor: Accu-Glass Products
+vendor_slug: accu-glass
+part_number: "100791"
+model: 9D-8TC-K40
+description: "4 pairs of type K thermocouple pins (chromel and alumel) in a 9D feedthrough on an ISO NW40 KF flange; no copper junction at the flange"
+link: https://www.accuglassproducts.com/thermocouple/iso-kf-lf-feedthroughs/9d-8tc-k40
+bom: [design/mechanical/bom.csv M32 (thermocouple feedthrough, option)]
+price_usd: "426.00 (product page, read 2026-12-10)"
+units: mm
+frame: "axis z; z = 0 the KF40 seal face facing the vacuum (+z); the air-side shell toward -z (same as 100201)"
+
+cad_source:
+  vendor_step:
+    url: https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100791_agp_3.zip
+    file: cad/vendor-cache/accu-glass/100791/100791_agp_3.zip
+    sha256: 083abd9b28e5c2556e5056aadb8457b805699c9113f616cad82ad966d0377723
+    contents: "100791 AGP.stp, sha256 e48ec203df622751c4e5e2a1d00cab033ccad92a6e4cc402cb0ea256cdd3eb38, one solid"
+    fetched: 2026-12-10
+    terms: "the maker's drawing prohibits reproduction without written permission; cache only (gitignored), never committed"
+    transform: "none: same frame as 100201 (bounding box and volume match within 0.02 %)"
+  drawing:
+    url: https://api.swarm.accuglassproducts.com/sites/default/files/download/outline/100791.pdf
+    title: "9D-8TC-K40, no. 100791, rev A, 11/11/2009"
+    sha256: fcac8ad0d19630ff201aca2c5ad065d94ec248b568d94be84144305621dd70b9
+    fetched: 2026-12-10
+    terms: "UNCONTROLLED WEB DRAWING, proprietary; not committed, cited by URL"
+  own_model: "build.py own() reuses the 9D-K40 (100201) reconstruction: the drawing gives the same flange (dia 2.16, .20) and depth (.59)"
+
+dimensions:
+  - {name: flange OD, value_mm: 54.86, source: "drawing (dia 2.16)", confidence: high}
+  - {name: flange thickness, value_mm: 5.08, source: "drawing (.20)", confidence: high}
+  - {name: overall depth, value_mm: 14.99, source: "drawing (.59); STEP 14.71", confidence: high}
+
+features:
+  - {feature: KF40 flange, 9D-4TC insert, source: drawing, confidence: high}
+  - {feature: "chromel pins on the upper row, alumel on the lower", source: drawing, confidence: high}
+
+datums:
+  seal_face: {origin: [0, 0, 0], normal: [0, 0, 1]}
+  vacuum_pins: {origin: [0, 0, -0.4], normal: [0, 0, 1]}
+  air_connector: {origin: [0, 0, -14.99], normal: [0, 0, -1]}
+
+joints:
+  - "KF40 centering ring and clamp; it needs its own KF port (a QF50 cross in place of the tee, or a second tee): not placed in revision B, M32 stays an option (qty 0)"
+
+fidelity:
+  compared_to: "maker's STEP, same frame"
+  envelope_own_mm: [54.86, 54.86, 14.99]
+  envelope_vendor_mm: [54.86, 54.86, 14.71]
+  envelope_pct_diff: [0.00, 0.00, 1.90]
+  volume_own_mm3: 11954
+  volume_vendor_mm3: 11451
+  volume_ratio_own_over_vendor: 1.044
+
+vendor_cad:
+  terms: the maker's drawing prohibits reproduction without written permission; cache only (gitignored), never committed
+  files:
+  - file: 100791 AGP.stp
+    url: https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100791_agp_3.zip
+    sha256: e48ec203df622751c4e5e2a1d00cab033ccad92a6e4cc402cb0ea256cdd3eb38
+    member: 100791 AGP.stp
+  frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)

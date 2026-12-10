@@ -1,0 +1,28 @@
+part_number: "CWBS12-33-30C03"
+vendor: AutomationDirect
+manufacturer: WEG Electric
+description: >-
+  WEG CWBS12-33-30C03: IEC safety contactor, 12 A, 3 NO power poles, 3 NO / 3 NC mirror auxiliary contacts, 24 VDC coil, DIN rail (AutomationDirect).
+link: https://www.automationdirect.com/pn/CWBS12-33-30C03
+price_usd: {value: 120.00, unit: each, basis: fetched, date: 2026-11-22, note: "safety task's SF9 price (BOM G85)"}
+used_in: [design/growth controls (groups/controls.py)]
+frame: >-
+  DIN-rail device frame: X along the rail (width centered on x = 0), Y up the panel (the rail's center line at y = 0), Z out of the panel; z = 0 is the rail's front (top-hat) face, where the device's back seats.
+vendor_cad:
+  terms: >-
+    AutomationDirect serves its STEP and 2-D drawings at direct URLs without sign-in (ftp.automationdirect.com); no redistribution grant found, so the files are not committed. They are listed under `reference` (not `files`) because their axes differ from this part's frame; cad/library/fidelity_controls.py downloads them into cad/vendor-cache/ and compares extents and volume with the reconstruction.
+  files: []
+  reference:
+    - file: CWBS12-33-30C03.STEP
+      url: https://ftp.automationdirect.com/support/drawings/3d/step/CWBS12-33-30C03.STEP
+      sha256: 7084a5713613833957b2ac678c07056569d025c2efa1d0a9f101d16b7d0cf7e3
+      bytes: 12828236
+      fetched: 2026-12-10
+  drawing:
+    url: https://ftp.automationdirect.com/support/drawings/2d/CWBS12-33-30C03.zip
+reconstruction:
+  - {feature: "side outline (77 points)", value_mm: "measured on the WEG STEP from AutomationDirect, simplified to 0.25 mm, extruded across 44.8", source: "vendor STEP (CWBS12-33-30C03.STEP, sha256 above)", confidence: high}
+  - {feature: "envelope", value_mm: "44.8 x 78.3 x 137.45 (z -4.55 to 132.9 from the rail face): 137.45 includes the front mirror-contact block", source: "vendor STEP; the same frame and envelope as the safety run's CWBS9-33-30C03 (within 0.12 mm)", confidence: high}
+  - {feature: "AD drawing depth", value_mm: "101.2: the PDF drawing shows the contactor without the front block; the STEP governs (rev 2026-12-10, was 101.2)", source: "AD drawing vs vendor STEP", confidence: medium}
+  - {feature: "front detail (terminals, label, indicator)", value_mm: "not reproduced", source: "", confidence: n/a}
+datums: "see build.py DATUMS (same numbers)"

@@ -1,0 +1,52 @@
+To: Sales, KLA Instruments nanomechanical testing (product page: https://www.kla.com/products/nanomechanical-testers)
+Subject: Nano Indenter G200X or InSEM HT head for CNT forests at growth temperature, with robot loading (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+We need flat-punch compression, cyclic loading and three-point bending of forests 0.1 to 2 mm
+tall, some grown on 25 to 50 µm stainless steel foil. Ideally the tests run at growth temperature
+and in the growth gas, which means either a head mounted at the growth chamber or a nanoindenter
+at a station the robot serves. Part of the proposal is showing what can be bought and what has to
+be built, so "we don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your systems and heads (G200X, iMicro, InSEM HT, or an InForce actuator on its own)
+   fits, with the full model or configuration code, and its key specifications for usable stroke
+   with a 0.5 to 1 mm flat punch, force noise, the CSM frequency range, the maximum temperature,
+   and which gases the purge accepts.
+2. What you could supply beyond the standard product: an InSEM HT or InForce head on our own
+   flange at the growth chamber, run in hydrogen and argon with ethylene at 650 to 800 °C rather
+   than in vacuum, a 10 N option, and sapphire flat punches. Have you done anything similar, for
+   example the 1100 °C system described in Materials & Design (2020), or flat-punch tests of CNT
+   arrays on a G200 such as those in Carbon (2013)?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run the instrument (InView or NanoSuite) from outside to start
+   tests and stream data: is there a documented interface (API, SDK or command protocol), at what
+   cost, and can raw data be exported in an open format?
+5. Where it is made.
+6. For a G200X with the XP head, High Load and CSM: the site preparation guide (footprint, height,
+   module masses, crates, power, and floor vibration, acoustic and temperature limits) and an
+   envelope STEP model or dimensioned drawing of the cabinet, and of the heads if available.
+7. The G200X lid's full opening angle and the ceiling height it needs (the G200 guide gave
+   102 in.), and whether the window in its front is a hinged hatch, and its clear opening.
+8. Robot loading: has a G200X been loaded by a robot arm or a sample changer? Is there a lid
+   actuator, a lid-closed signal or a remote start input, and can software send the stage to its
+   loading position? Could we fit a custom tray with a tab for a robot gripper, and is there a
+   drawing of the standard tray and how it locks to the stage?
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

@@ -1,0 +1,15 @@
+part_number: "SH6MS16"
+vendor: Thorlabs
+manufacturer: Thorlabs
+description: "M6 x 1.0 stainless steel cap screw, 16 mm long, 25 pack"
+link: https://www.thorlabs.com/thorproduct.cfm?partnumber=SH6MS16
+price_usd: {value: 10.41, per: "pack of 25", basis: fetched, date: 2026-12-10}
+used_in: ["design/mechanical: at-line: 10 and 12 mm mounting feet (camera, lens, backlight, column) to the MB3060/M taps"]
+frame: "+Z from the head toward the tip; origin at the bearing face under the head."
+vendor_cad: {terms: "Not fetched; drawn from the standard.", files: []}
+reconstruction:
+  - {feature: "thread and length", source: "vendor item title (read 2026-12-10 through a headless browser)", confidence: "high"}
+  - {feature: "head and socket", source: "ISO 4762 M6 (agent-applied)", confidence: "medium"}
+datums:
+  head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  tip: {origin: [0, 0, 16.0], normal: [0, 0, 1]}

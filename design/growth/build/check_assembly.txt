@@ -1,0 +1,98 @@
+ok   step 2: shelf slides in along [0, 0, -1] over 400 mm clear
+ok   step 2: shelf_screws slides in along [0, 0, -1] over 400 mm clear
+ok   step 3: controls_hangers slides in along [0, 0, -1] over 400 mm clear
+ok   step 3: controls_box slides in along [0, 1, 0] over 400 mm clear
+ok   step 3: controls_hanger_screws slides in along [0, 1, 0] over 400 mm clear
+ok   step 3: limit_controllers slides in along [0, 1, 0] over 400 mm clear
+ok   step 3: pump slides in along [0, 0, -1] over 400 mm clear
+ok   step 3: heater_supply slides in along [0, 0, -1] over 400 mm clear
+ok   step 3: daq slides in along [0, 0, -1] over 400 mm clear
+ok   step 3: daq_screws slides in along [0, 0, -1] over 400 mm clear
+ok   step 3: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 3: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 3: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 3: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 3: tool '2.5 mm hex key (M4 button head)' has room
+ok   step 3: tool '2.5 mm hex key (M4 button head)' has room
+ok   step 4: frame_top slides in along [0, 0, -1] over 400 mm clear
+ok   step 4: deck slides in along [0, 0, -1] over 400 mm clear
+ok   step 4: deck_screws slides in along [0, 0, -1] over 400 mm clear
+ok   step 5: gas_panel_posts slides in along [0, 0, -1] over 400 mm clear
+ok   step 5: gas_panel slides in along [0, -1, 0] over 400 mm clear
+ok   step 5: gas_panel_screws slides in along [0, -1, 0] over 400 mm clear
+ok   step 6: cell_stand slides in along [0, 0, -1] over 400 mm clear
+ok   step 6: cell_stand_screws slides in along [0, 0, 1] over 400 mm clear
+ok   step 6: furnace_riser slides in along [0, 0, -1] over 400 mm clear
+ok   step 6: furnace_riser_screws slides in along [0, 0, -1] over 400 mm clear
+ok   step 6: furnace_shims slides in along [0, 0, -1] over 400 mm clear
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key, ball end (M6 button head)' has room
+ok   step 6: tool '4 mm hex key (M6 button head in its counterbore)' has room
+ok   step 6: tool '4 mm hex key (M6 button head in its counterbore)' has room
+ok   step 6: tool '4 mm hex key (M6 button head in its counterbore)' has room
+ok   step 6: tool '4 mm hex key (M6 button head in its counterbore)' has room
+ok   step 7: cell_cross slides in along [0, 0, -1] over 400 mm clear
+ok   step 8: sub-assembly (21 parts: heater_body, heater_element, heater_leads, heater_tc, heater_tc_wires, heater_tc_extension, stage_clamp_px, stage_clamp_mx, stage_screws, heater_inline_connectors, stage_shield_lower, stage_shield_upper, stage_plate, stage_posts, stage_post_studs, heater_beads, heater_power_wires, stage_contacts, stage_connector, stage_flange, stage_feedthrough_pins) slides in along [0, 0, 1] over 400 mm clear
+ok   step 8: tool '1/2 in. socket on extension (assumed size)' has room
+ok   step 9: viewport_flange slides in along [0, -1, 0] over 400 mm clear
+ok   step 9: viewport_glass slides in along [0, -1, 0] over 400 mm clear
+ok   step 9: top_reducer slides in along [0, 0, -1] over 400 mm clear
+ok   step 9: top_nipple slides in along [0, 0, -1] over 400 mm clear
+ok   step 9: top_blank slides in along [0, 0, -1] over 400 mm clear
+ok   step 10: inlet_adapter slides in along [1, 0, 0] over 400 mm clear
+ok   step 10: exhaust_adapter slides in along [-1, 0, 0] over 400 mm clear
+ok   step 10: tool '1/2 in. combination wrench (assumed size)' has room
+ok   step 12: carrier slides in along [0, 1, 0] over 400 mm clear
+ok   step 12: substrate slides in along [0, 1, 0] over 400 mm clear
+ok   step 13: gate_adapter slides in along [0, 1, 0] over 400 mm clear
+ok   step 13: gate_valve slides in along [0, 1, 0] over 400 mm clear
+ok   step 13: gate_valve_gate slides in along [0, 1, 0] over 400 mm clear
+ok   step 14: tube_seal slides in along [1, 0, 0] over 400 mm clear
+ok   step 14: sub-assembly (3 parts: furnace, furnace_chamber, furnace_lid) slides in along [0, 0, -1] over 400 mm clear
+ok   step 14: preheat_tube slides in along [1, 0, 0] over 400 mm clear
+ok   step 14: inlet_cap slides in along [1, 0, 0] over 400 mm clear
+ok   step 15: exhaust_cross slides in along [-1, 0, 0] over 400 mm clear
+ok   step 15: pressure_gauge slides in along [0, 0, -1] over 400 mm clear
+ok   step 15: exhaust_blank slides in along [0, 1, 0] over 400 mm clear
+ok   step 15: hygrometer_flange slides in along [0, 1, 0] over 400 mm clear
+ok   step 15: hygrometer slides in along [0, 1, 0] over 400 mm clear
+ok   step 15: vent_reducer slides in along [0, -1, 0] over 400 mm clear
+ok   step 15: vent_valve slides in along [0, -1, 0] over 400 mm clear
+ok   step 15: vent_reducer_2 slides in along [0, -1, 0] over 400 mm clear
+ok   step 15: vent_check_valve slides in along [0, -1, 0] over 400 mm clear
+ok   step 15: pump_valve slides in along [-1, 0, 0] over 400 mm clear
+ok   step 15: pump_valve_solenoid slides in along [0, 0, -1] over 400 mm clear
+ok   step 15: drop_reducer slides in along [-1, 0, 0] over 400 mm clear
+ok   step 15: pump_reducer slides in along [-1, 0, 0] over 400 mm clear
+ok   step 16: gas_spacers slides in along [0, 0, -1] over 400 mm clear
+ok   step 16: gas_valves_no slides in along [0, 0, -1] over 400 mm clear
+ok   step 16: gas_valves slides in along [0, 0, -1] over 400 mm clear
+ok   step 16: gas_valves_sw slides in along [0, 0, -1] over 400 mm clear
+ok   step 16: gas_spacers_mfc slides in along [0, 0, -1] over 400 mm clear
+ok   step 16: mfc_c2h4 slides in along [0, 0, -1] over 400 mm clear
+ok   step 16: mfc_h2 slides in along [0, 0, -1] over 400 mm clear
+ok   step 16: mfc_ar slides in along [0, 0, -1] over 400 mm clear
+ok   step 16: mfc_he slides in along [0, 0, -1] over 400 mm clear
+ok   step 16: mfc_o2mix slides in along [0, 0, -1] over 400 mm clear
+ok   step 16: screws_832 slides in along [0, -1, 0] over 400 mm clear
+ok   step 16: gas_spacers_hv slides in along [0, 0, -1] over 400 mm clear
+ok   step 16: gas_manual_valves slides in along [0, 0, -1] over 400 mm clear
+ok   step 16: gas_brackets slides in along [0, 0, -1] over 400 mm clear
+ok   step 16: nuts_m5 slides in along [0, 0, -1] over 400 mm clear
+ok   step 16: screws_m5x16 slides in along [0, -1, 0] over 400 mm clear
+ok   step 16: screws_m5x20 slides in along [0, -1, 0] over 400 mm clear
+ok   step 17: gas_brackets_deck slides in along [0, 1, 0] over 400 mm clear
+ok   step 17: gas_spacers_deck slides in along [0, 0, -1] over 400 mm clear
+ok   step 17: gas_valves_deck slides in along [0, 0, -1] over 400 mm clear
+ok   step 17: screws_m5x16_deck slides in along [0, 0, -1] over 400 mm clear
+ok   step 17: gas_valves_no_deck slides in along [-1, 0, -0.03] over 100 mm clear
+ok   step 17: screws_m5x18 slides in along [0, 1, 0] over 400 mm clear
+ok   step 17: screws_m5x12_deck slides in along [0, 0, -1] over 400 mm clear
+ok   step 17: tool 'KF25 adapter with its centering ring, raised from below onto the inlet tee's branch' has room
+0 failure(s) in design/growth/build/steps.json

@@ -1,0 +1,59 @@
+{
+  "generated_utc": "2026-12-10T02:40:23Z",
+  "git_commit": "c1a4a452c8f3e97902a940cc0d3dc9b2bd8e947c",
+  "git_dirty": false,
+  "sources": [
+    "cad/library/heatwave-labs/102746/build.py",
+    "cad/library/heatwave-labs/102746/stage.py",
+    "cad/library/heatwave-labs/102746/render.py"
+  ],
+  "command": "python cad/library/heatwave-labs/102746/build.py --export cad/library/heatwave-labs/102746/out && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/heatwave-labs/102746/render.py --turntable /tmp/turntable.mp4 && gifsicle -O3 --lossy=60 --colors 128 cad/library/heatwave-labs/102746/out/turntable.gif -o cad/library/heatwave-labs/102746/out/turntable.gif",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "packages": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "pyvista": "0.49.3",
+    "vtk": "9.6.2",
+    "pillow": "13.0.0",
+    "imageio": "2.38.2",
+    "imageio-ffmpeg": "0.8.2"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2285,
+      "sha256": "8425c00724f8128cb146072aad49531e1d9744c1a8c03b997b2bce7f77052746"
+    },
+    {
+      "path": "connector_joint.png",
+      "bytes": 394224,
+      "sha256": "fce4c9b473eb53b55780081719d98de30f50c96f73db071e55615d581cf862e2"
+    },
+    {
+      "path": "heatwave_102746-01.step",
+      "bytes": 584791,
+      "sha256": "67a5fa3b442c8b3675de5a8886159e093b15599eebfeded977eba2c19d88f6c7"
+    },
+    {
+      "path": "heatwave_102746-02.step",
+      "bytes": 584851,
+      "sha256": "4f1dd229a56416ba52bbfb15ef8620aee7b20e39a4c07265481b81ddab277536"
+    },
+    {
+      "path": "stage.png",
+      "bytes": 170765,
+      "sha256": "a8d7f7471757754286f57dc80eab92ea0c500d0fb30e9eb059ca2855ce42a2a2"
+    },
+    {
+      "path": "turntable.gif",
+      "bytes": 1709943,
+      "sha256": "a54dc5b55e8b59344fc6d1e5388ae59d1e6542e59fb53dc1d6251f243fd871fe"
+    },
+    {
+      "path": "views.png",
+      "bytes": 114669,
+      "sha256": "7fdf9773eb6d94f1df3584371663125b9a5e12d11296e29311bbe8f1fde19bc3"
+    }
+  ]
+}

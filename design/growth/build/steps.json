@@ -1,0 +1,2770 @@
+{
+ "assembly": "growth module (issue 19), concept round 2",
+ "rev": "A",
+ "source": "design/growth/cad/model.py",
+ "bom_ids": [
+  "G1",
+  "G2",
+  "G3",
+  "G10",
+  "G11",
+  "G11a",
+  "G11b",
+  "G11c",
+  "G12",
+  "G12a",
+  "G12b",
+  "G12c",
+  "G12d",
+  "G12e",
+  "G12f",
+  "G12g",
+  "G12h",
+  "G12i",
+  "G12j",
+  "G12k",
+  "G12l",
+  "G12m",
+  "G12n",
+  "G12o",
+  "G13",
+  "G14",
+  "G15",
+  "G16",
+  "G17",
+  "G18",
+  "G19",
+  "G20",
+  "G21",
+  "G22",
+  "G23",
+  "G24",
+  "G25",
+  "G26",
+  "G27",
+  "G28",
+  "G30",
+  "G31",
+  "G32",
+  "G33",
+  "G34",
+  "G35",
+  "G36",
+  "G37",
+  "G38",
+  "G39",
+  "G40",
+  "G41",
+  "G42",
+  "G43",
+  "G44",
+  "G47",
+  "G49",
+  "G50",
+  "G51",
+  "G52",
+  "G53",
+  "G54",
+  "G55",
+  "G56",
+  "G60",
+  "G61",
+  "G62",
+  "G63",
+  "G64",
+  "G65",
+  "G66",
+  "G67",
+  "G68",
+  "G70",
+  "G71",
+  "G72",
+  "G73",
+  "G80",
+  "G81",
+  "G82",
+  "G83",
+  "G84",
+  "G85",
+  "G110",
+  "G111",
+  "G112",
+  "G113",
+  "G114",
+  "G115",
+  "G116",
+  "G117",
+  "G118",
+  "G119",
+  "G120",
+  "G60a",
+  "G61a",
+  "G70a",
+  "G70b",
+  "G70c",
+  "G70d",
+  "G70e",
+  "G70f",
+  "G70g",
+  "G70h",
+  "G70i",
+  "G71a",
+  "G72a",
+  "G80a",
+  "G80b",
+  "G80c",
+  "G80d",
+  "G80e",
+  "G80f",
+  "G80g",
+  "G80h",
+  "G80i",
+  "G81a",
+  "G59",
+  "G77",
+  "G79",
+  "G86",
+  "G87",
+  "G88",
+  "G89",
+  "G90",
+  "G91",
+  "G92",
+  "G93",
+  "G94",
+  "G96",
+  "G97",
+  "G98",
+  "G99",
+  "G58",
+  "G93b"
+ ],
+ "before": {
+  "tools": [
+   "1/2 in. socket set and combination wrench (CF 5/16-24 bolts)",
+   "7/16 in. wrench (1/4-28 bolts)",
+   "13 mm wrench (M8 claw clamps)",
+   "9/16 in. and 1/2 in. wrenches (1/4 in. compression fittings)",
+   "tube cutter, deburring tool, 1/4 in. hand tube bender (Swagelok MS-HTB-4, G74)",
+   "gap inspection gauge for 1/4 in. Swagelok fittings (MS-IG-468, G75)",
+   "torque-limited hex drivers for T-slot fasteners",
+   "4 mm and 9/64 in. hex keys (M5 and 8-32 socket heads on the gas panel and deck)"
+  ],
+  "consumables": [
+   "nitrile gloves, lint-free wipes, isopropanol",
+   "anti-seize for CF bolts (stainless on stainless)",
+   "PTFE tape for the 1/8 NPT MFC connectors (two wraps, none on the first thread)"
+  ],
+  "safety": [
+   "No gas connected until step 18; cylinders stay closed at the cabinet.",
+   "Furnace and heater unplugged until the electrical check.",
+   "Two people to lift the furnace and the deck."
+  ]
+ },
+ "time_estimate": null,
+ "callouts": {
+  "B1": {
+   "bom_id": "G40",
+   "label": "Dry scroll pump, Agilent IDP-3 (IDP3B01)",
+   "cad_parts": [
+    "pump"
+   ]
+  },
+  "B2": {
+   "bom_id": "G80",
+   "label": "Enclosure 16 x 12 x 8 in., wall mount (Saginaw SCE-16H1208LP)",
+   "cad_parts": [
+    "controls_box"
+   ]
+  },
+  "B3": {
+   "bom_id": "G81",
+   "label": "DAQ, LabJack T7",
+   "cad_parts": [
+    "daq"
+   ]
+  },
+  "B4": {
+   "bom_id": "G82",
+   "label": "24 V DC DIN-rail supply, Mean Well HDR-150-24",
+   "cad_parts": [
+    "psu_24v"
+   ]
+  },
+  "B5": {
+   "bom_id": "G83",
+   "label": "Over-temperature limit controller, Omron E5CC-QX2ASM-800",
+   "cad_parts": [
+    "limit_controllers"
+   ]
+  },
+  "B6": {
+   "bom_id": "G84",
+   "label": "Heater power supply, TDK-Lambda Z20-10-U",
+   "cad_parts": [
+    "heater_supply"
+   ]
+  },
+  "B7": {
+   "bom_id": "G85",
+   "label": "Safety contactor, WEG CWBS12-33-30C03",
+   "cad_parts": [
+    "contactors"
+   ]
+  },
+  "B8": {
+   "bom_id": "G10",
+   "label": "6-way cross, 4.5 in. CF, Lesker C6-0450",
+   "cad_parts": [
+    "cell_cross"
+   ]
+  },
+  "B9": {
+   "bom_id": "G11",
+   "label": "Button heater, HeatWave 102746-01, with its element and leads",
+   "cad_parts": [
+    "heater_body",
+    "heater_element",
+    "heater_leads"
+   ]
+  },
+  "B10": {
+   "bom_id": "G12",
+   "label": "Stage flange, Accu-Glass 15D-4TC2P-450 (100800), with its pins",
+   "cad_parts": [
+    "stage_flange",
+    "stage_feedthrough_pins"
+   ]
+  },
+  "B11": {
+   "bom_id": "G3",
+   "label": "Thermocouple probe, Type K, 1/16 in. Inconel"
+  },
+  "H1": {
+   "bom_id": "G63",
+   "label": "Copper gaskets, 4.5 in. CF, Lesker GA-0450 (pack of 10)"
+  },
+  "H2": {
+   "bom_id": "G64",
+   "label": "Bolt sets, 5/16-24 x 2 in., stainless, Lesker HBS31224200 (pack of 25)"
+  },
+  "B12": {
+   "bom_id": "G17",
+   "label": "Viewport, 4.5 in. CF zero-length, Kodial",
+   "cad_parts": [
+    "viewport_flange",
+    "viewport_glass"
+   ]
+  },
+  "G1": {
+   "bom_id": "G18",
+   "label": "Reducer, 4.5 in. to 2.75 in. CF",
+   "cad_parts": [
+    "top_reducer"
+   ]
+  },
+  "G2": {
+   "bom_id": "G19",
+   "label": "Nipple, 2.75 in. CF full, 4.93 in., Lesker FN-0275",
+   "cad_parts": [
+    "top_nipple"
+   ]
+  },
+  "G3": {
+   "bom_id": "G20",
+   "label": "Blank, 2.75 in. CF, Lesker F0275X000N (12 mm probe hole for now)",
+   "cad_parts": [
+    "top_blank"
+   ]
+  },
+  "H3": {
+   "bom_id": "G65",
+   "label": "Copper gaskets, 2.75 in. CF, Lesker GA-0275 (pack of 10)"
+  },
+  "H4": {
+   "bom_id": "G66",
+   "label": "Bolt sets, 1/4-28 x 1-3/8 in., Lesker HBS25028138 (pack of 25)"
+  },
+  "G4": {
+   "bom_id": "G13",
+   "label": "Adapter, 4.5 in. CF to KF40 (tube inlet), Lesker F0450XQF40",
+   "cad_parts": [
+    "inlet_adapter"
+   ]
+  },
+  "G5": {
+   "bom_id": "G21",
+   "label": "Adapter, 4.5 in. CF to KF40 (exhaust), Lesker F0450XQF40",
+   "cad_parts": [
+    "exhaust_adapter"
+   ]
+  },
+  "B13": {
+   "bom_id": "G50",
+   "label": "Cooling coil, 1/4 in. soft copper, 10 ft",
+   "cad_parts": [
+    "cooling_coil"
+   ]
+  },
+  "B14": {
+   "bom_id": "G51",
+   "label": "Cooling water flow switch"
+  },
+  "A7": {
+   "bom_id": "G30",
+   "label": "Carrier, fused quartz, 44 x 32 x 1.6 mm",
+   "cad_parts": [
+    "carrier"
+   ]
+  },
+  "B15": {
+   "bom_id": "G31",
+   "label": "Si wafer, 100 mm (coupons 20 x 20 mm)",
+   "cad_parts": [
+    "substrate"
+   ]
+  },
+  "G6": {
+   "bom_id": "G35",
+   "label": "Nipple, 4.5 in. CF to ISO63-K, 4.31 in., Lesker F0450XQF63",
+   "cad_parts": [
+    "gate_adapter"
+   ]
+  },
+  "H5": {
+   "bom_id": "G37",
+   "label": "Centering ring, ISO63, Lesker QF63-SAVR"
+  },
+  "H6": {
+   "bom_id": "G38",
+   "label": "Claw clamp, ISO63-K to tapped ISO63-F, M8, Lesker QF-SSC-ALM"
+  },
+  "B16": {
+   "bom_id": "G16",
+   "label": "Gate valve, 2.5 in., pneumatic, ISO63-F, Lesker AGV0250PVIF",
+   "cad_parts": [
+    "gate_valve",
+    "gate_valve_gate"
+   ]
+  },
+  "G7": {
+   "bom_id": "G14",
+   "label": "Tube coupling, KF40 to 1 in. O-ring (cell side), Lesker QF40XVC100",
+   "cad_parts": [
+    "tube_seal"
+   ]
+  },
+  "B17": {
+   "bom_id": "G1",
+   "label": "Tube furnace, MTI OTF-1200X-S, 1 in.",
+   "cad_parts": [
+    "furnace",
+    "furnace_chamber",
+    "furnace_lid"
+   ]
+  },
+  "B18": {
+   "bom_id": "G2",
+   "label": "Quartz tube, 25 x 20.5 mm, cut to 750 mm",
+   "cad_parts": [
+    "preheat_tube"
+   ]
+  },
+  "G8": {
+   "bom_id": "G15",
+   "label": "Tube coupling, KF25 to 1 in. O-ring (inlet)",
+   "cad_parts": [
+    "inlet_cap"
+   ]
+  },
+  "G9": {
+   "bom_id": "G36",
+   "label": "Tee, KF25 (gas in, thermocouple)"
+  },
+  "G10": {
+   "bom_id": "G22",
+   "label": "Cross, KF40 6-way (exhaust), Lesker QF40-150-6X",
+   "cad_parts": [
+    "exhaust_cross"
+   ]
+  },
+  "B19": {
+   "bom_id": "G43",
+   "label": "Convection gauge, KF40, Lesker KJL275808",
+   "cad_parts": [
+    "pressure_gauge"
+   ]
+  },
+  "G11": {
+   "bom_id": "G23",
+   "label": "Bellows, KF25, 24 in., Lesker MH-QF-B24",
+   "cad_parts": [
+    "exhaust_line"
+   ]
+  },
+  "B20": {
+   "bom_id": "G39",
+   "label": "Angle valve, KF40, pneumatic, normally closed, Lesker C41411000",
+   "cad_parts": [
+    "pump_valve"
+   ]
+  },
+  "B21": {
+   "bom_id": "G41",
+   "label": "Pilot solenoid, 3-way, 24 V DC, Lesker SE024D3XX",
+   "cad_parts": [
+    "pump_valve_solenoid"
+   ]
+  },
+  "G12": {
+   "bom_id": "G47",
+   "label": "Reducing nipple, KF40 to KF25, Lesker QF40XQF25"
+  },
+  "H7": {
+   "bom_id": "G49",
+   "label": "Clamp, KF40, Lesker QF40-150-C"
+  },
+  "B22": {
+   "bom_id": "G44",
+   "label": "Hygrometer, Vaisala DMT153 (DMT153A2AA1A1A0A0N)",
+   "cad_parts": [
+    "hygrometer"
+   ]
+  },
+  "G13": {
+   "bom_id": "G42",
+   "label": "Vent valve, KF25, 24 V DC, Lesker ASVQF25-24DC",
+   "cad_parts": [
+    "vent_valve"
+   ]
+  },
+  "B23": {
+   "bom_id": "G24",
+   "label": "MFC, C2H4, 1 SLPM, Alicat MC",
+   "cad_parts": [
+    "mfc_c2h4"
+   ]
+  },
+  "B24": {
+   "bom_id": "G25",
+   "label": "MFC, H2, 1 SLPM, Alicat MC",
+   "cad_parts": [
+    "mfc_h2"
+   ]
+  },
+  "B25": {
+   "bom_id": "G26",
+   "label": "MFC, Ar, 2 SLPM, Alicat MC",
+   "cad_parts": [
+    "mfc_ar"
+   ]
+  },
+  "B26": {
+   "bom_id": "G27",
+   "label": "MFC, He, 1 SLPM, Alicat MC",
+   "cad_parts": [
+    "mfc_he"
+   ]
+  },
+  "B27": {
+   "bom_id": "G28",
+   "label": "MFC, 1 % O2 in Ar, 100 sccm, Alicat MC",
+   "cad_parts": [
+    "mfc_o2mix"
+   ]
+  },
+  "B28": {
+   "bom_id": "G32",
+   "label": "Shutoff valve, NC, Swagelok 6LVV-DPS4-C (V3, V6)",
+   "cad_parts": [
+    "gas_valves"
+   ]
+  },
+  "G14": {
+   "bom_id": "G33",
+   "label": "Tube, 1/4 x 0.035 in. 316 SS, 6 ft (McMaster 89785K824)",
+   "cad_parts": [
+    "gas_lines"
+   ]
+  },
+  "G15": {
+   "bom_id": "G52",
+   "label": "Union tee, Swagelok SS-400-3 (header, Ar purge tap)",
+   "cad_parts": [
+    "gas_tees"
+   ]
+  },
+  "G16": {
+   "bom_id": "G53",
+   "label": "Male connector, 1/4 in. tube x 1/8 NPT, Swagelok SS-400-1-2",
+   "cad_parts": [
+    "gas_mfc_connectors"
+   ]
+  },
+  "G17": {
+   "bom_id": "G54",
+   "label": "Bulkhead union, Swagelok SS-400-61 (vent outlet)",
+   "cad_parts": [
+    "gas_bulkhead"
+   ]
+  },
+  "G18": {
+   "bom_id": "G55",
+   "label": "Check valve, 1/3 psig, Swagelok SS-4C-1/3",
+   "cad_parts": [
+    "gas_check_valves"
+   ]
+  },
+  "G19": {
+   "bom_id": "G56",
+   "label": "Inline filter, 7 um, Swagelok SS-4FW-7",
+   "cad_parts": [
+    "gas_filters"
+   ]
+  },
+  "B29": {
+   "bom_id": "G34",
+   "label": "Purge valve, NO, Swagelok 6LVV-DPS4-O (V7)",
+   "cad_parts": [
+    "gas_valves_no"
+   ]
+  },
+  "B30": {
+   "bom_id": "G62",
+   "label": "Cylinder, 1 % O2 in Ar, certified"
+  },
+  "B31": {
+   "bom_id": "G2",
+   "label": "Quartz tube, spare (uncut 1000 mm)"
+  },
+  "A8": {
+   "bom_id": "G30",
+   "label": "Carrier, fused quartz, spares"
+  },
+  "B32": {
+   "bom_id": "G31",
+   "label": "Si wafers, stock for catalyst coupons"
+  },
+  "B33": {
+   "bom_id": "G67",
+   "label": "316 foil, 0.001 in., 6 x 50 in. roll"
+  },
+  "B34": {
+   "bom_id": "G68",
+   "label": "316 foil, 0.002 in., 6 x 50 in. roll"
+  },
+  "H8": {
+   "bom_id": "G110",
+   "label": "Stud set, 1/4-28 x 1.25 in., blind-tapped 2.75 in. CF, Lesker HSS25028125P-7"
+  },
+  "H9": {
+   "bom_id": "G114",
+   "label": "Centering ring, KF40, Lesker QF40-150-SRV"
+  },
+  "H10": {
+   "bom_id": "G115",
+   "label": "Centering ring, KF25, Lesker QF25-100-SRV"
+  },
+  "H11": {
+   "bom_id": "G116",
+   "label": "Clamp, KF25, Lesker QF25-100-C"
+  },
+  "H12": {
+   "bom_id": "G117",
+   "label": "Centering ring, KF16, Lesker QF16-075-SRV"
+  },
+  "H13": {
+   "bom_id": "G118",
+   "label": "Clamp, KF16, Lesker QF16-075-C"
+  },
+  "G20": {
+   "bom_id": "G111",
+   "label": "Reducing nipple, KF25 to KF16, Lesker QF25XQF16",
+   "cad_parts": [
+    "pump_reducer"
+   ]
+  },
+  "G21": {
+   "bom_id": "G112",
+   "label": "Check valve, KF40 (vent), Lesker CV0150SVQF",
+   "cad_parts": [
+    "vent_check_valve"
+   ]
+  },
+  "G22": {
+   "bom_id": "G113",
+   "label": "Blank, KF40, Lesker QF40-150-SB",
+   "cad_parts": [
+    "exhaust_blank"
+   ]
+  },
+  "B35": {
+   "bom_id": "G119",
+   "label": "NW40 mounting flange for the hygrometer, Vaisala 225220SP",
+   "cad_parts": [
+    "hygrometer_flange"
+   ]
+  },
+  "B36": {
+   "bom_id": "G120",
+   "label": "Copper sealing rings for the hygrometer, Vaisala 221524SP (set of 3)"
+  },
+  "A2": {
+   "bom_id": "G72",
+   "label": "Shelf plate, left, 870 x 600 x 1/4 in., 6061 (from 89155K117)",
+   "cad_parts": [
+    "shelf"
+   ]
+  },
+  "A20": {
+   "bom_id": "G72a",
+   "label": "Shelf plate, right, 600 x 600 x 1/4 in., 6061 (from 89155K26)"
+  },
+  "A3": {
+   "bom_id": "G71",
+   "label": "Deck plate, left, 870 x 600 x 1/2 in., 6061 (from 89155K137)",
+   "cad_parts": [
+    "deck"
+   ]
+  },
+  "A30": {
+   "bom_id": "G71a",
+   "label": "Deck plate, right, 600 x 600 x 1/2 in., 6061, 150 mm stage hole (from 89155K46)"
+  },
+  "A4": {
+   "bom_id": "G73",
+   "label": "Gas panel plate, 710 x 523 x 1/4 in., 6061 (from 89155K116)",
+   "cad_parts": [
+    "gas_panel"
+   ]
+  },
+  "A5": {
+   "bom_id": "G60",
+   "label": "Cell stands, 2 x 4 in. 6061 blocks, cradle bored (pair, from 9008K68)",
+   "cad_parts": [
+    "cell_stand"
+   ]
+  },
+  "A6": {
+   "bom_id": "G61",
+   "label": "Furnace platform, 1/2 in. 6061, four counterbored M6 holes",
+   "cad_parts": [
+    "furnace_riser"
+   ]
+  },
+  "B70": {
+   "bom_id": "G70",
+   "label": "T-slot rail 30 mm, 717.5 mm (leg), tapped M8 one end (5537T902)",
+   "cad_parts": [
+    "frame"
+   ]
+  },
+  "B71": {
+   "bom_id": "G70a",
+   "label": "T-slot rail 30 mm, 705.0 mm (5537T902)"
+  },
+  "B72": {
+   "bom_id": "G70b",
+   "label": "T-slot rail 30 mm, 675.0 mm (5537T902)"
+  },
+  "B73": {
+   "bom_id": "G70c",
+   "label": "T-slot rail 30 mm, 540.0 mm (5537T902)"
+  },
+  "B74": {
+   "bom_id": "G70d",
+   "label": "T-slot rail 30 mm, 480.0 mm, gas-panel post (5537T902)",
+   "cad_parts": [
+    "gas_panel_posts"
+   ]
+  },
+  "B75": {
+   "bom_id": "G61a",
+   "label": "Furnace foot shims, 32 mm 6061 discs, 4.5 mm nominal",
+   "cad_parts": [
+    "furnace_shims"
+   ]
+  },
+  "B76": {
+   "bom_id": "G70g",
+   "label": "Leveling mount, M8 stem, 25 mm base (5537T983)"
+  },
+  "H70": {
+   "bom_id": "G70e",
+   "label": "Gusset bracket 30 mm with 2 M6 x 12 screws and drop-in nuts (5537T536)"
+  },
+  "H71": {
+   "bom_id": "G70f",
+   "label": "T-nut 30 mm, M6, end feed, pack of 10 (5537T67)"
+  },
+  "H73": {
+   "bom_id": "G70h",
+   "label": "M6 x 12 button head, 18-8, pack of 50 (92095A226)",
+   "cad_parts": [
+    "shelf_screws"
+   ]
+  },
+  "H74": {
+   "bom_id": "G70i",
+   "label": "M6 x 20 button head, 18-8, pack of 25 (92095A240)",
+   "cad_parts": [
+    "deck_screws"
+   ]
+  },
+  "H75": {
+   "bom_id": "G60a",
+   "label": "M6 x 25 button head, 18-8, pack of 25 (92095A242)",
+   "cad_parts": [
+    "cell_stand_screws"
+   ]
+  },
+  "H76": {
+   "bom_id": "G70i",
+   "label": "M6 x 20 button head, 18-8 (from the G70i packs)",
+   "cad_parts": [
+    "furnace_riser_screws"
+   ]
+  },
+  "B80": {
+   "bom_id": "G80a",
+   "label": "Subpanel 13 x 9 in. (Saginaw SCE-16P12)",
+   "cad_parts": [
+    "controls_subpanel"
+   ]
+  },
+  "B81": {
+   "bom_id": "G80b",
+   "label": "DIN rail 35 x 7.5 mm, cut to 3 x 200 mm (DN-R35S1-2)",
+   "cad_parts": [
+    "controls_din"
+   ]
+  },
+  "B82": {
+   "bom_id": "G80c",
+   "label": "Breaker, 2-pole 20 A C curve (Eaton FAZ-C20-2-NA-L)",
+   "cad_parts": [
+    "breakers"
+   ]
+  },
+  "B83": {
+   "bom_id": "G80d",
+   "label": "Breaker, 2-pole 6 A C curve (Eaton FAZ-C6-2-NA-L)"
+  },
+  "B84": {
+   "bom_id": "G80e",
+   "label": "Feed-through terminal, DN-T12-A, pack of 100 (16 used)",
+   "cad_parts": [
+    "terminal_blocks"
+   ]
+  },
+  "B85": {
+   "bom_id": "G80f",
+   "label": "Ground terminal, DN-G10-10, pack of 10 (2 used)"
+  },
+  "B86": {
+   "bom_id": "G80g",
+   "label": "End bracket, DN-EB35MN, pack of 20 (6 used)"
+  },
+  "B87": {
+   "bom_id": "G80h",
+   "label": "End cover, DN-EC1210MN, pack of 25 (1 used)"
+  },
+  "H80": {
+   "bom_id": "G81a",
+   "label": "M4 x 10 button head, 18-8 (92095A190)",
+   "cad_parts": [
+    "daq_screws"
+   ]
+  },
+  "H81": {
+   "bom_id": "G80i",
+   "label": "Oversized washer M6, 18 mm OD, 18-8, pack of 50 (91116A150)"
+  },
+  "A41": {
+   "bom_id": "G93",
+   "label": "Valve spacer, 6061 (V1 to V3, V6, V7)",
+   "cad_parts": [
+    "gas_spacers"
+   ]
+  },
+  "A42": {
+   "bom_id": "G94",
+   "label": "Metering-valve bracket, 5052 channel",
+   "cad_parts": [
+    "gas_brackets"
+   ]
+  },
+  "A43": {
+   "bom_id": "G94",
+   "label": "Vent bulkhead angle and V9 bracket, 6061",
+   "cad_parts": [
+    "gas_brackets_deck"
+   ]
+  },
+  "A44": {
+   "bom_id": "G77",
+   "label": "MFC spacer, 6061 (5)",
+   "cad_parts": [
+    "gas_spacers_mfc"
+   ]
+  },
+  "A45": {
+   "bom_id": "G93",
+   "label": "Valve spacer, 6061 (HV1 to HV5)",
+   "cad_parts": [
+    "gas_spacers_hv"
+   ]
+  },
+  "A46": {
+   "bom_id": "G93b",
+   "label": "V8 base plate, 6061 (on the deck)",
+   "cad_parts": [
+    "gas_spacers_deck"
+   ]
+  },
+  "B90": {
+   "bom_id": "G32",
+   "label": "Run valve, NC, Swagelok 6LVV-DPS4-C (V8)",
+   "cad_parts": [
+    "gas_valves_deck"
+   ]
+  },
+  "B91": {
+   "bom_id": "G34",
+   "label": "Vent valve, NO, Swagelok 6LVV-DPS4-O (V9)",
+   "cad_parts": [
+    "gas_valves_no_deck"
+   ]
+  },
+  "B92": {
+   "bom_id": "G86",
+   "label": "Shutoff valve, NC, position switch, Swagelok 6LVV-DPS4-CM-2 (V1 H2, V2 C2H4)",
+   "cad_parts": [
+    "gas_valves_sw"
+   ]
+  },
+  "B93": {
+   "bom_id": "G87",
+   "label": "Manual valve, lockable, Swagelok 6LVV-DPLS4 (HV1 to HV5)",
+   "cad_parts": [
+    "gas_manual_valves"
+   ]
+  },
+  "B94": {
+   "bom_id": "G89",
+   "label": "Purge metering valve, Swagelok SS-SS4 (NV6)",
+   "cad_parts": [
+    "gas_metering_valve"
+   ]
+  },
+  "G40": {
+   "bom_id": "G52",
+   "label": "Union tee, Swagelok SS-400-3 (run/vent split, purge join)",
+   "cad_parts": [
+    "gas_tees_deck"
+   ]
+  },
+  "G41": {
+   "bom_id": "G88",
+   "label": "Union cross, Swagelok SS-400-4 (header)",
+   "cad_parts": [
+    "gas_cross"
+   ]
+  },
+  "G42": {
+   "bom_id": "G90",
+   "label": "KF25 to 1/4 in. tube adapter, Agilent KASW025025",
+   "cad_parts": [
+    "gas_kf_adapter"
+   ]
+  },
+  "G43": {
+   "bom_id": "G91",
+   "label": "KF25 centering ring, Lesker QF25-100-SRV",
+   "cad_parts": [
+    "gas_kf_ring"
+   ]
+  },
+  "G44": {
+   "bom_id": "G92",
+   "label": "KF25 clamp, Lesker QF25-100-C",
+   "cad_parts": [
+    "gas_kf_clamp"
+   ]
+  },
+  "H90": {
+   "bom_id": "G96",
+   "label": "Screw, M5 x 20 mm socket head, 18-8 SS (panel valves, from behind)",
+   "cad_parts": [
+    "screws_m5x20"
+   ]
+  },
+  "H91": {
+   "bom_id": "G98",
+   "label": "Screw, 8-32 x 7/8 in. socket head, 18-8 SS (MFCs, from behind)",
+   "cad_parts": [
+    "screws_832"
+   ]
+  },
+  "H92": {
+   "bom_id": "G97",
+   "label": "Screw, M5 x 18 mm socket head, 18-8 SS (V9, from the front)",
+   "cad_parts": [
+    "screws_m5x18"
+   ]
+  },
+  "H93": {
+   "bom_id": "G58",
+   "label": "Screw, M5 x 16 mm socket head, 18-8 SS (metering-valve channel, with H95 nuts)",
+   "cad_parts": [
+    "screws_m5x16"
+   ]
+  },
+  "H94": {
+   "bom_id": "G99",
+   "label": "Screw, M5 x 12 mm socket head, 18-8 SS (vent angle and V9 bracket, tapped deck)",
+   "cad_parts": [
+    "screws_m5x12_deck"
+   ]
+  },
+  "H95": {
+   "bom_id": "G79",
+   "label": "Locknut, M5 nylon insert, 18-8 SS",
+   "cad_parts": [
+    "nuts_m5"
+   ]
+  },
+  "H96": {
+   "bom_id": "G59",
+   "label": "Screw, M5 x 8 mm socket head, 18-8 SS (V8 to its base plate, from below, at the bench)",
+   "cad_parts": [
+    "screws_m5x8"
+   ]
+  },
+  "H97": {
+   "bom_id": "G58",
+   "label": "Screw, M5 x 16 mm socket head, 18-8 SS (V8 base plate to the deck, from above)",
+   "cad_parts": [
+    "screws_m5x16_deck"
+   ]
+  },
+  "B95": {
+   "bom_id": "G11a",
+   "label": "Heater thermocouple, Type K, HeatWave 101689-01",
+   "cad_parts": [
+    "heater_tc",
+    "heater_tc_wires",
+    "heater_tc_extension"
+   ]
+  },
+  "B96": {
+   "bom_id": "G11b",
+   "label": "Inline power connections, HeatWave 101470-03",
+   "cad_parts": [
+    "heater_inline_connectors"
+   ]
+  },
+  "B97": {
+   "bom_id": "G11c",
+   "label": "Fish-spine beads, HeatWave 101471-01",
+   "cad_parts": [
+    "heater_beads"
+   ]
+  },
+  "B98": {
+   "bom_id": "G12a",
+   "label": "In-vacuum connector, Accu-Glass 100970",
+   "cad_parts": [
+    "stage_connector"
+   ]
+  },
+  "B99": {
+   "bom_id": "G12b",
+   "label": "T-1 sockets, Chromel, Accu-Glass 100980 (pack of 5)",
+   "cad_parts": [
+    "stage_contacts"
+   ]
+  },
+  "B100": {
+   "bom_id": "G12c",
+   "label": "T-1 sockets, Alumel, Accu-Glass 100990 (pack of 5)"
+  },
+  "B101": {
+   "bom_id": "G12d",
+   "label": "T-3 power sockets, Accu-Glass 101000 (pack of 5)"
+  },
+  "B102": {
+   "bom_id": "G12e",
+   "label": "Crimp tool, T-1 contacts (Accu-Glass 100190)"
+  },
+  "B103": {
+   "bom_id": "G12f",
+   "label": "Crimp tool, T-3 contacts (Accu-Glass 101080)"
+  },
+  "B104": {
+   "bom_id": "G12g",
+   "label": "Air-side cable, 2 TC pairs and 2 power, 96 in. (Accu-Glass 100840)"
+  },
+  "H98": {
+   "bom_id": "G12h",
+   "label": "Vented 4-40 x 1/4 in. socket head screws, 18-8 (Accu-Glass 210003, pack of 10)",
+   "cad_parts": [
+    "stage_screws"
+   ]
+  },
+  "H99": {
+   "bom_id": "G12i",
+   "label": "Vented 4-40 x 3/8 in. socket head screws, 18-8 (Accu-Glass 210005, pack of 10)"
+  },
+  "H100": {
+   "bom_id": "G12j",
+   "label": "Vented 4-40 x 1/2 in. set screws, 18-8 (Accu-Glass 210426, pack of 10)",
+   "cad_parts": [
+    "stage_post_studs"
+   ]
+  },
+  "A47": {
+   "bom_id": "G12k",
+   "label": "Stage posts, 3 x 2.50 in., 304 (from Accu-Glass 111309 rod)",
+   "cad_parts": [
+    "stage_posts"
+   ]
+  },
+  "A48": {
+   "bom_id": "G12l",
+   "label": "Stage plate, 54 mm, 304 (from Accu-Glass 111307 sheet)",
+   "cad_parts": [
+    "stage_plate"
+   ]
+  },
+  "A49": {
+   "bom_id": "G12m",
+   "label": "Stem clamp halves, 304 (from Accu-Glass 111301 bar)",
+   "cad_parts": [
+    "stage_clamp_px",
+    "stage_clamp_mx"
+   ]
+  },
+  "B105": {
+   "bom_id": "G12n",
+   "label": "OFE copper, 16 AWG, 2 ft (Accu-Glass 111321)",
+   "cad_parts": [
+    "heater_power_wires"
+   ]
+  },
+  "A50": {
+   "bom_id": "G12o",
+   "label": "Mo radiation shields, 2 x 40 mm (from Thermo 010044.GH foil)",
+   "cad_parts": [
+    "stage_shield_lower",
+    "stage_shield_upper"
+   ]
+  }
+ },
+ "allowed_contact": [
+  [
+   "gate_valve",
+   "gate_valve_gate"
+  ],
+  [
+   "carrier",
+   "substrate"
+  ]
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "title": "Build the lower frame",
+   "action": "Thread a leveling mount into the tapped end of each leg and set 5.5 mm of stem showing under the jam nut. Stand the six legs up and join them with the shelf ring: 2 x 705 and 2 x 675 mm X rails, 3 Y rails and 2 cross rails (540 mm), one gusset bracket under each rail end (18). Before each rail is closed in, slide its end-feed T-nuts into the top slot (22 for the shelf screws, as the model's hole pattern). Open all T-nut packs now and keep the rest for steps 3, 4 and 5.",
+   "parts": [
+    {
+     "callout": "B70",
+     "qty": 6
+    },
+    {
+     "callout": "B76",
+     "qty": 6
+    },
+    {
+     "callout": "B71",
+     "qty": 2
+    },
+    {
+     "callout": "B72",
+     "qty": 2
+    },
+    {
+     "callout": "B73",
+     "qty": 5
+    },
+    {
+     "callout": "H70",
+     "qty": 18
+    },
+    {
+     "callout": "H71",
+     "qty": 7
+    }
+   ],
+   "render": "img/step01.png",
+   "checks": [
+    "Diagonals of the shelf ring equal within 2 mm",
+    "Leg ends 32.5 mm above the floor; level within 1 mm over the bench",
+    "Count the T-nuts in each top slot before closing the rail (they cannot be added later)"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Drop in the shelf",
+   "action": "Lower the two shelf plates over the legs (notches at the legs, seam over the cross-rail pair) and screw them down with 22 M6 x 12 button heads into the T-nuts. Keep the rest of the M6 x 12 pack for step 5.",
+   "parts": [
+    {
+     "callout": "A2",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "A20",
+     "qty": 1
+    },
+    {
+     "callout": "H73",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "render": "img/step02.png",
+   "checks": [
+    "Each screw pulls its nut up against the slot lip (snug, 4 mm hex key)"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Hang the controls enclosure; set the pump, heater supply and DAQ",
+   "action": "Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (436.6 mm apart, the feet's 17.19 in. hole pitch) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers into the door cutouts from the front and clamp them from behind. Lower the pump (exhaust end toward the back, NW16 inlet right of its centerline), the heater supply and the DAQ onto the right shelf plate (the deck is not on yet) and screw the DAQ down with two M4 x 10.",
+   "parts": [
+    {
+     "callout": "B72",
+     "qty": 2,
+     "cad_parts": [
+      "controls_hangers"
+     ],
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H70",
+     "qty": 4
+    },
+    {
+     "callout": "B2",
+     "qty": 1,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "H73",
+     "qty": 0,
+     "cad_parts": [
+      "controls_hanger_screws"
+     ],
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "H81",
+     "qty": 1
+    },
+    {
+     "callout": "B80",
+     "qty": 1
+    },
+    {
+     "callout": "B81",
+     "qty": 1
+    },
+    {
+     "callout": "B7",
+     "qty": 4
+    },
+    {
+     "callout": "B82",
+     "qty": 1
+    },
+    {
+     "callout": "B83",
+     "qty": 1
+    },
+    {
+     "callout": "B4",
+     "qty": 1
+    },
+    {
+     "callout": "B84",
+     "qty": 1
+    },
+    {
+     "callout": "B85",
+     "qty": 1
+    },
+    {
+     "callout": "B86",
+     "qty": 1
+    },
+    {
+     "callout": "B87",
+     "qty": 1
+    },
+    {
+     "callout": "B5",
+     "qty": 2,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "B1",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B6",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B3",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H80",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "render": "img/step03.png",
+   "checks": [
+    "Pump NW16 inlet 15 mm toward -X from the deck hole's axis (the bellows takes up the offset)",
+    "Enclosure feet flat on the rail faces, washers under every head; open the door to 90 deg and check it clears the front-left leg",
+    "Each DIN row closed by an end bracket at both ends; nothing hangs past the subpanel",
+    "Mains wiring stays inside the enclosure; no wiring yet (issue 24 wires it)"
+   ],
+   "tools_at": [
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -950.65,
+      262.44,
+      -838.3
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -950.65,
+      262.44,
+      -401.7
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -709.35,
+      262.44,
+      -838.3
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -709.35,
+      262.44,
+      -401.7
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "2.5 mm hex key (M4 button head)",
+     "at": [
+      8.02,
+      -231.0,
+      -888.45
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "d": 8.0,
+     "length": 100.0
+    },
+    {
+     "tool": "2.5 mm hex key (M4 button head)",
+     "at": [
+      179.98,
+      -231.0,
+      -888.45
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "d": 8.0,
+     "length": 100.0
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Close the top ring and lay the deck",
+   "action": "Join the leg tops with the top ring: 2 x 705 and 2 x 675 mm X rails, 3 Y rails and 3 cross rails (540 mm), 20 gusset brackets, with 33 T-nuts slid into the top slots (30 for the deck, 3 in the back face of the back rail for the gas panel). Lower the two deck plates (stage hole right of the seam) and fasten them with 30 M6 x 20 button heads.",
+   "parts": [
+    {
+     "callout": "B71",
+     "qty": 2,
+     "cad_parts": [
+      "frame_top"
+     ],
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B72",
+     "qty": 2
+    },
+    {
+     "callout": "B73",
+     "qty": 6
+    },
+    {
+     "callout": "H70",
+     "qty": 20
+    },
+    {
+     "callout": "A3",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "A30",
+     "qty": 1
+    },
+    {
+     "callout": "H74",
+     "qty": 2,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "render": "img/step04.png",
+   "checks": [
+    "Stage hole (150 mm) and exhaust hole (60 mm) line up over the pump and the open shelf area",
+    "Seam step between the deck plates under 0.3 mm (shim under the thinner plate if not)"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Stand up the gas panel",
+   "action": "Slide 3 T-nuts into the back slot of each 480 mm post from its top end. Bolt each post to the deck with two gusset brackets (deck-side screws into the tapped M6 holes; the spare drop-in nuts go in the parts bin). Hang the gas panel plate on the posts and the back top rail with 9 M6 x 12 button heads.",
+   "parts": [
+    {
+     "callout": "B74",
+     "qty": 2,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H70",
+     "qty": 4
+    },
+    {
+     "callout": "A4",
+     "qty": 1,
+     "insert": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "callout": "H73",
+     "qty": 0,
+     "cad_parts": [
+      "gas_panel_screws"
+     ],
+     "insert": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "render": "img/step05.png",
+   "checks": [
+    "Posts plumb within 1 mm over their height"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Set the stands and the furnace platform",
+   "action": "Set the two cell stands either side of the stage hole and screw them down from under the deck (8 M6 x 25). Lay the furnace platform on the deck over its four tapped holes and screw it down (4 M6 x 20, heads in the counterbores). Set a shim on the platform under each of the furnace's four feet (positions marked from the furnace).",
+   "parts": [
+    {
+     "callout": "A5",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H75",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "callout": "A6",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H76",
+     "qty": 0,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B75",
+     "qty": 4,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "tools_at": [
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      91.95,
+      -35.0,
+      -316.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      91.95,
+      35.0,
+      -316.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      117.35,
+      -35.0,
+      -316.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      117.35,
+      35.0,
+      -316.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -117.35,
+      -35.0,
+      -316.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -117.35,
+      35.0,
+      -316.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -91.95,
+      -35.0,
+      -316.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key, ball end (M6 button head)",
+     "at": [
+      -91.95,
+      35.0,
+      -316.0
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 12.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key (M6 button head in its counterbore)",
+     "at": [
+      -621.83,
+      10.0,
+      -288.0
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "d": 8.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key (M6 button head in its counterbore)",
+     "at": [
+      -326.13,
+      10.0,
+      -288.0
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "d": 8.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key (M6 button head in its counterbore)",
+     "at": [
+      -473.98,
+      -159.0,
+      -288.0
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "d": 8.0,
+     "length": 120.0
+    },
+    {
+     "tool": "4 mm hex key (M6 button head in its counterbore)",
+     "at": [
+      -473.98,
+      179.0,
+      -288.0
+     ],
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "d": 8.0,
+     "length": 120.0
+    }
+   ],
+   "render": "img/step06.png",
+   "checks": [
+    "Cradle bottoms coplanar within 0.1 mm (straightedge)",
+    "Shim thickness from the measured furnace: the tube axis must sit 300.0 mm above the deck top; the platform is 12.7 mm and MTI's axis 282.8 mm above the feet, so 4.5 mm nominal (0 to 9 mm available)"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Set the cross",
+   "action": "Lower the 6-way cross onto the stands, one arm pointing front (-Y) for the gate valve, one left (-X) for the tube.",
+   "parts": [
+    {
+     "callout": "B8",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "render": "img/step07.png",
+   "checks": [
+    "Arms square to the deck edges"
+   ],
+   "notes": [
+    "Wear clean gloves for every vacuum part from here on."
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Raise the stage into the bottom port",
+   "action": "On the bench, build the stage on the flange in the heater task's order (cad/library/heatwave-labs/102746/README.md): sockets crimped onto the thermocouple and copper and seated in the 100970, the connector on the insert, studs and posts, plate, shields, the clamp on the heater's stem groove, beads on the copper runs. Raise the stage through the deck hole into the bottom port with a new gasket and bolt it (8 bolt sets, heads up).",
+   "parts": [
+    {
+     "callout": "B9",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "B95",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "A49",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "H98",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "H99",
+     "qty": 1
+    },
+    {
+     "callout": "B96",
+     "qty": 2,
+     "cad_parts": []
+    },
+    {
+     "callout": "A50",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "A48",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "A47",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "H100",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "B97",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "B105",
+     "qty": 2,
+     "cad_parts": []
+    },
+    {
+     "callout": "B99",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "B100",
+     "qty": 1
+    },
+    {
+     "callout": "B101",
+     "qty": 1
+    },
+    {
+     "callout": "B98",
+     "qty": 1,
+     "cad_parts": []
+    },
+    {
+     "callout": "B102",
+     "qty": 1
+    },
+    {
+     "callout": "B103",
+     "qty": 1
+    },
+    {
+     "callout": "B104",
+     "qty": 1
+    },
+    {
+     "callout": "B10",
+     "qty": 1,
+     "cad_parts": [
+      "heater_body",
+      "heater_element",
+      "heater_leads",
+      "heater_tc",
+      "heater_tc_wires",
+      "heater_tc_extension",
+      "stage_clamp_px",
+      "stage_clamp_mx",
+      "stage_screws",
+      "heater_inline_connectors",
+      "stage_shield_lower",
+      "stage_shield_upper",
+      "stage_plate",
+      "stage_posts",
+      "stage_post_studs",
+      "heater_beads",
+      "heater_power_wires",
+      "stage_contacts",
+      "stage_connector",
+      "stage_flange",
+      "stage_feedthrough_pins"
+     ],
+     "insert": [
+      0,
+      0,
+      1
+     ],
+     "as_unit": true
+    },
+    {
+     "callout": "B11",
+     "qty": 2
+    },
+    {
+     "callout": "H1",
+     "qty": 1
+    },
+    {
+     "callout": "H2",
+     "qty": 1,
+     "cad_parts": [
+      "hw_stage"
+     ]
+    }
+   ],
+   "render": "img/step08.png",
+   "checks": [
+    "Button centered in the bore; the 54 mm plate clears the bore by 3.1 mm radial (model)",
+    "Thermocouple polarity: Chromel (+) in the 100980, Alumel (-, magnetic) in the 100990",
+    "Every blind tapped hole vents (vented screws, vented studs, cross-drilled posts)"
+   ],
+   "tools_at": [
+    {
+     "tool": "1/2 in. socket on extension (assumed size)",
+     "at": [
+      0,
+      46.1,
+      -123.5
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 17,
+     "length": 100
+    }
+   ],
+   "notes": [
+    "CF bolts: tighten in a star pattern in small steps until the flanges meet (Lesker's CF instructions).",
+    "The replay raises the built stage as one sub-assembly (\"as_unit\") from 400 mm below, through the deck hole and the stands into the port; the heater task's stage.py checks the bench build itself (36 checks).",
+    "Open: the two G3 probes were for the concept stage. The real stage reads the heater's own 101689-01 on one of the 100800's two Type K pairs; the second pair is free for one probe."
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Close the side and top ports",
+   "action": "Bolt the viewport to the back (+Y) port and the zero-length reducer to the top port, each with a new 4.5 in. gasket and 8 bolt sets. Thread 6 studs 9 mm into the reducer's blind holes, drop the nipple's rotatable flange over them with a 2.75 in. gasket and nut them down; bolt the blank on the nipple with 6 bolt sets and a gasket.",
+   "parts": [
+    {
+     "callout": "B12",
+     "qty": 1,
+     "insert": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "callout": "G1",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "G2",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "G3",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H3",
+     "qty": 1,
+     "cad_parts": [
+      "hw_top"
+     ]
+    },
+    {
+     "callout": "H4",
+     "qty": 1
+    },
+    {
+     "callout": "H8",
+     "qty": 1
+    }
+   ],
+   "render": "img/step09.png",
+   "checks": [
+    "Viewport faces the front gate across the stage",
+    "Every CF joint: flanges meet all round (feeler gauge), bolts torqued in a star pattern",
+    "Top blank bolts show 0.7 mm past the nut (1-3/8 in. bolts); use 1-1/2 in. if a nut does not start"
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Fit the inlet and exhaust adapters",
+   "action": "Bolt the KF40 adapters to the left (-X, tube inlet) and right (+X, exhaust) ports, new gaskets, 8 bolt sets each, heads on the cross side.",
+   "parts": [
+    {
+     "callout": "G4",
+     "qty": 1,
+     "insert": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "callout": "G5",
+     "qty": 1,
+     "insert": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "callout": "H2",
+     "qty": 1,
+     "cad_parts": [
+      "hw_ports"
+     ]
+    }
+   ],
+   "render": "img/step10.png",
+   "tools_at": [
+    {
+     "tool": "1/2 in. combination wrench (assumed size)",
+     "at": [
+      -123.5,
+      0,
+      46.1
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "d": 17,
+     "length": 100
+    }
+   ],
+   "checks": []
+  },
+  {
+   "n": 11,
+   "title": "Wind the cooling coil",
+   "action": "Wind two turns of soft copper tube on each of the five arms next to the body, clamp them, and fit the flow switch on the return.",
+   "parts": [
+    {
+     "callout": "B13",
+     "qty": 2
+    },
+    {
+     "callout": "B14",
+     "qty": 1
+    }
+   ],
+   "render": "img/step11.png",
+   "checks": [
+    "Water in at the bottom arm, out at the top; the flow switch trips when the water stops"
+   ],
+   "notes": [
+    "The coil is wound in place, so the replay does not sweep it."
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Place the first carrier",
+   "action": "Slide a carrier with a coupon through the open front port and set it on the button, long side across the arm (robots load later runs through the gate valve).",
+   "parts": [
+    {
+     "callout": "A7",
+     "qty": 1,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "B15",
+     "qty": 1,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "render": "img/step12.png",
+   "checks": [
+    "Carrier overhangs the button equally left and right"
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Fit the gate valve",
+   "action": "Bolt the CF-to-ISO63 nipple to the front port (new gasket, 8 bolt sets). Set the ISO63 centering ring on its ISO-K face, offer up the gate valve and pull it on with 4 claw clamps, M8 into the valve's tapped face, tightened evenly.",
+   "parts": [
+    {
+     "callout": "G6",
+     "qty": 1,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "H5",
+     "qty": 1,
+     "cad_parts": [
+      "gate_ring",
+      "hw_gate"
+     ]
+    },
+    {
+     "callout": "H6",
+     "qty": 4,
+     "cad_parts": [
+      "gate_claws"
+     ]
+    },
+    {
+     "callout": "B16",
+     "qty": 1,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "render": "img/step13.png",
+   "checks": [
+    "Gate valve's sealing side faces the cell's vacuum per the valve manual",
+    "Position indicators read 'closed' with no air"
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Fit the preheater",
+   "action": "Clamp the cell-side tube coupling to the inlet adapter. Lower the furnace onto the riser. Slide the tube through the furnace and the couplings until its end is 10 mm short of the carrier. Fit the inlet coupling and tee upstream, with a thermocouple through the tee.",
+   "parts": [
+    {
+     "callout": "G7",
+     "qty": 1,
+     "insert": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "callout": "H9",
+     "qty": 1,
+     "cad_parts": [
+      "hw_inlet_kf"
+     ]
+    },
+    {
+     "callout": "H7",
+     "qty": 1
+    },
+    {
+     "callout": "B17",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ],
+     "as_unit": true
+    },
+    {
+     "callout": "B18",
+     "qty": 1,
+     "insert": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "callout": "G8",
+     "qty": 1,
+     "insert": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "callout": "G9",
+     "qty": 1
+    },
+    {
+     "callout": "B11",
+     "qty": 1
+    }
+   ],
+   "render": "img/step14.png",
+   "checks": [
+    "Tube end 10 mm from the carrier edge (model; measure through the viewport)",
+    "O-ring coupling at least 80 mm from the furnace body"
+   ],
+   "notes": [
+    "Clean the tube with isopropanol and lint-free wipes before it goes in; hand-tighten the O-ring couplings only."
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Fit the exhaust",
+   "action": "Clamp the KF40 6-way to the exhaust adapter. On its ports: the gauge on top, the blank underneath, the hygrometer's NW40 flange in front with the DMT153 (copper ring, 25 N m on its 30 mm hex), the vent branch behind (reducer, vent valve side port first, reducer, check valve pointing down) and the angle valve on the +X port with its axial port down. Under the angle valve fit a reducer, feed the 24 in. bellows down through the deck hole and clamp it to the KF25-to-KF16 reducer on the pump inlet. Every KF joint gets a centering ring and a clamp, wing nuts finger tight.",
+   "parts": [
+    {
+     "callout": "G10",
+     "qty": 1,
+     "insert": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "callout": "B19",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "G22",
+     "qty": 1,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "B35",
+     "qty": 1,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "B22",
+     "qty": 1,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "B36",
+     "qty": 1
+    },
+    {
+     "callout": "G12",
+     "qty": 1,
+     "insert": [
+      0,
+      -1,
+      0
+     ],
+     "cad_parts": [
+      "vent_reducer"
+     ]
+    },
+    {
+     "callout": "G13",
+     "qty": 1,
+     "insert": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "callout": "G12",
+     "qty": 1,
+     "insert": [
+      0,
+      -1,
+      0
+     ],
+     "cad_parts": [
+      "vent_reducer_2"
+     ]
+    },
+    {
+     "callout": "G21",
+     "qty": 1,
+     "insert": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "callout": "B20",
+     "qty": 1,
+     "insert": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "callout": "B21",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "G12",
+     "qty": 1,
+     "insert": [
+      -1,
+      0,
+      0
+     ],
+     "cad_parts": [
+      "drop_reducer"
+     ]
+    },
+    {
+     "callout": "G20",
+     "qty": 1,
+     "insert": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "callout": "G11",
+     "qty": 1
+    },
+    {
+     "callout": "H9",
+     "qty": 8,
+     "cad_parts": [
+      "hw_exhaust_kf"
+     ]
+    },
+    {
+     "callout": "H7",
+     "qty": 8,
+     "cad_parts": [
+      "hw_vent_kf"
+     ]
+    },
+    {
+     "callout": "H10",
+     "qty": 4,
+     "cad_parts": [
+      "hw_drop_kf"
+     ]
+    },
+    {
+     "callout": "H11",
+     "qty": 4
+    },
+    {
+     "callout": "H12",
+     "qty": 1
+    },
+    {
+     "callout": "H13",
+     "qty": 1
+    }
+   ],
+   "render": "img/step15.png",
+   "checks": [
+    "Angle valve's arrow points toward the pump",
+    "Vent check valve points away from the cell (flow down)",
+    "Bellows bends no tighter than 51 mm radius (66 mm in the model) and is not twisted",
+    "Every clamp's wing nut can be turned by hand"
+   ],
+   "notes": [
+    "The bellows is threaded down through the deck hole by hand, so the replay does not sweep it."
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Build the gas panel",
+   "action": "Screw the spacers on from behind. Working up each column, set the diaphragm valves and then the MFCs on their spacers (flow arrows down) and screw them from behind: the normally closed valves V1, V2, V3 and the purge valves V7 and V6 first, then the MFCs (C2H4, H2, O2 mix, He, Ar from left to right), then the lockable manual valves at the top. Fit NV6 through the metering-valve channel's front flange (panel nut) on the bench, then screw the channel to the panel above V6.",
+   "parts": [
+    {
+     "callout": "A41",
+     "qty": 5,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B29",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B28",
+     "qty": 2,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B92",
+     "qty": 2,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "A44",
+     "qty": 5,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B23",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B24",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B25",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B26",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B27",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H91",
+     "qty": 10,
+     "insert": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "callout": "A45",
+     "qty": 5,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B93",
+     "qty": 5,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "A42",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H95",
+     "qty": 2,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H93",
+     "qty": 2,
+     "insert": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "callout": "B94",
+     "qty": 1
+    },
+    {
+     "callout": "H90",
+     "qty": 40,
+     "insert": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "render": "img/step16.png",
+   "checks": [
+    "Each MFC's and valve's flow arrow points down (toward the header)",
+    "Lockable valves HV1 to HV5 closed and locked before any line is pressurized",
+    "Label each column with its gas at the top and the bottom"
+   ],
+   "notes": [
+    "M5 screws to 2.5 N m into the valve bodies' tapped holes (6.4 mm thread depth); 8-32 into the MFC base.",
+    "Panel parts are lowered into place up each column in this order, so nothing already fitted is in the way."
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Fit the inline parts and the run/vent block, then run the tubing",
+   "action": "Set the vent angle and the V9 bracket on the deck and fit the bulkhead union through the angle. At the bench, screw V8 to its base plate from below (four M5 x 8 in the counterbores); set the plate on the deck and screw it down from above (two M5 x 16 into tapped holes). Set V9 behind its bracket, actuator toward the panel, sliding it in from the right just above the deck's screw heads (its actuator hangs 1 mm off the deck), and screw it from the front; then screw the angle and the bracket to the deck (the bracket's foot screws sit under V9's screw heads, so they go in last). Wrap the MFC connectors' threads with PTFE tape and screw them into the MFC ports. Seat the centering ring on the KF25 adapter's flange, raise the adapter from below onto the inlet tee's branch and close the clamp. Then cut the tubing to the cut list, deburr, bend with the MS-HTB-4 at the marks, and make up each fitting: filters above the MFCs, check valves below the shutoff valves, header tees and cross, the run/vent tees, and the feed into the adapter last.",
+   "parts": [
+    {
+     "callout": "A43",
+     "qty": 2,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "G17",
+     "qty": 1
+    },
+    {
+     "callout": "A46",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B90",
+     "qty": 1,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "H96",
+     "qty": 4
+    },
+    {
+     "callout": "H97",
+     "qty": 2,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "B91",
+     "qty": 1,
+     "insert": [
+      -1,
+      0,
+      -0.03
+     ],
+     "sweep": 100
+    },
+    {
+     "callout": "H92",
+     "qty": 4,
+     "insert": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "callout": "H94",
+     "qty": 4,
+     "insert": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "callout": "G16",
+     "qty": 10
+    },
+    {
+     "callout": "G19",
+     "qty": 5
+    },
+    {
+     "callout": "G18",
+     "qty": 6
+    },
+    {
+     "callout": "G15",
+     "qty": 3
+    },
+    {
+     "callout": "G41",
+     "qty": 1
+    },
+    {
+     "callout": "G40",
+     "qty": 2
+    },
+    {
+     "callout": "G42",
+     "qty": 1
+    },
+    {
+     "callout": "G43",
+     "qty": 1
+    },
+    {
+     "callout": "G44",
+     "qty": 1
+    },
+    {
+     "callout": "G14",
+     "qty": 12
+    }
+   ],
+   "render": "img/step17.png",
+   "checks": [
+    "Which gas goes to which MFC: trace each line from cylinder to MFC before opening any valve",
+    "Gap-gauge every Swagelok nut (MS-IG-468): the gauge must not enter the gap",
+    "Every tube end is bottomed in its fitting before the nut is tightened (mark the tube 15.2 mm from the end)",
+    "Wrench room: every tube nut (80) has a clear 60 deg swing for a 9/16 in. combination wrench (groups/gas.py --wrench); the real MTI furnace stands 67 mm further toward +X than its stand-in, so no nut needs the stubby wrench any more"
+   ],
+   "notes": [
+    "Swagelok 1/4 in. tube fittings: 1-1/4 turns past finger-tight, holding the body with a second wrench (9/16 in. nuts, 1/2 in. or 9/16 in. body hexes).",
+    "Cut list and bend marks: design/growth/cad/out/gas_cut_list.csv; every straight is at least 20.6 mm from a bend to a fitting (Swagelok MS-01-107).",
+    "The KF25 clamp is hinged and closes around the two flanges, so the replay does not sweep it.",
+    "The KF25 adapter and its centering ring go up onto the inlet tee's branch from below, a path the straight 400 mm sweep cannot follow (the deck is 206 mm below the flange); the tools_at check clears a 41 mm cylinder 190 mm down from the flange instead, before the clamp and the tubing.",
+    "V8's four M5 x 8 go into it through its base plate at the bench, before the plate goes on the deck, so the replay does not sweep them.",
+    "The tubing and the inline fittings are made up in place, so the replay does not sweep them.",
+    "V9 is lowered onto the deck beside its tee and slid onto its fittings from +X; the replay checks the last 100 mm of that slide (further out, the furnace platform is in the way)."
+   ],
+   "tools_at": [
+    {
+     "tool": "KF25 adapter with its centering ring, raised from below onto the inlet tee's branch",
+     "at": [
+      -777.0,
+      0.0,
+      -54.04
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "d": 41.0,
+     "length": 190.0,
+     "ignore": [
+      "gas_kf_adapter",
+      "gas_kf_ring",
+      "gas_kf_clamp",
+      "gas_lines"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Leak check and electrical check",
+   "action": "With argon only: pressure-decay test the gas panel, then pump the cell to 1 Torr, isolate it and log the rate of rise for 10 min. A qualified person checks the heater supply, contactors and limit controllers.",
+   "parts": [
+    {
+     "callout": "B30",
+     "qty": 1
+    }
+   ],
+   "render": "img/step18.png",
+   "checks": [
+    "Leak check: gas panel pressure decay with Ar, limit from the lab SOP (issue 25)",
+    "Leak check: cell rate of rise below 4 mTorr/min at 1 Torr (REQ-306)",
+    "Electrical check by a qualified person: each limit controller drops its heater's contactor"
+   ],
+   "notes": [
+    "Connect the O2/Ar cylinder at the gas cabinet only after the safety task's SOP is approved."
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Shelve the spares",
+   "action": "Store the spare tube, carriers, wafers and foil rolls in the labeled bin under the bench.",
+   "parts": [
+    {
+     "callout": "B31",
+     "qty": 1
+    },
+    {
+     "callout": "A8",
+     "qty": 9
+    },
+    {
+     "callout": "B32",
+     "qty": 24
+    },
+    {
+     "callout": "B33",
+     "qty": 1
+    },
+    {
+     "callout": "B34",
+     "qty": 1
+    },
+    {
+     "callout": "H1",
+     "qty": 1
+    }
+   ],
+   "render": "img/step19.png",
+   "checks": []
+  }
+ ]
+}

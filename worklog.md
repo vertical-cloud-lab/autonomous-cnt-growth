@@ -1,0 +1,308 @@
+# Work log
+
+Newest at the top. One entry per working session or agent run. A work log entry records work and
+working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
+release notes).
+
+## 2026-12-10: integration pass of the eleven fidelity runs ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48481344973))
+
+- **Asked for:** Sterling's "Fidelity integration pass" comment on PR 38: fold the eleven fidelity reports
+  into the shared files (BOM rollup, CAD swaps, interfaces, requirements, risks, decisions, outreach, logs).
+- **State:** done; every result below is agent-proposed and waits for Sterling or Rob. Commits 7c3b2ff
+  (duplicate BOM lines merged, roll-up), ef388f6 and 0090953 (real furnace, tube and stage in the growth
+  model; records), fec02da (growth outputs), 3871cb0 and 931b16c (in-situ), 63a128e and 5925ec2
+  (mechanical), 4b1c645 (safety outputs), da4c308 (documents), 06573a7 and ccf5479 (animation code),
+  543285e (animation outputs).
+- **Main session, after batch 1:**
+  - Growth: 19 of 19 model checks; the replay offers the stage and the furnace up as sub-assemblies
+    (`as_unit`, new in `check_assembly.py`), 0 failures; all 80 gas nuts take a standard 9/16 in.
+    wrench (DEC-326 replaces DEC-318's stubby wrench).
+  - In-situ: outputs redrawn with the post stacks 40 mm taller; the replay's bracket screws now slide
+    60 mm (the 400 mm default ran into the lowered post base); step images under their own manifest.
+  - Mechanical: outputs regenerated against the KF40 ring-lip change; `atline_options.png` draws the
+    G200X and DMA 850 beside the custom station to scale (`commercial_options()` was never called).
+    Vendor STEPs for the 14 compared parts were fetched to the ignored cache so the fidelity table
+    could be re-run (unchanged).
+  - Safety: CAD outputs regenerated (stale only through SH6MS10's `used_in`); 22 vendor comparisons re-run.
+  - Animation (fork): real fingers, the camera train on its own post stack and a drawn shelf (IF-20),
+    the DMA 850 option, the G200X outside the room (no clear floor beside the station), the safety
+    panel and 1179F (reconstructions only), money captions read from the BOM. The main session fixed
+    the cell still's trigger (the real fingers open to 34 mm, under the old 35 mm test) and cut long
+    step titles to the frame, then re-rendered. Restricted vendor files were moved out of
+    `cad/vendor-cache/` during the render. Video: [8zQ6chgDsF0](https://www.youtube.com/watch?v=8zQ6chgDsF0) (unlisted).
+  - `design/integrated/fidelity/`: the PR's fidelity tables and the two scripts that make them.
+  - Numbers carried into the documents that quote them: 750 cfm of exhaust (REQ-931) and six 120 V 20 A
+    circuits in `facility/requirements.md`, the safety README and the unsent EHS draft; the 19.7 min purge
+    (4.31 L, DEC-983) in the safety README and POC-903's plan; the safety README's cost line. The EHS draft
+    gains questions 12 (the 1179F's listing) and 13 (the ADPS switches' gas rating). REQ-310 gets a note and
+    `docs/overview.md` question 78: two flow purges would take most of the 45 min run unless REQ-306's pump
+    and backfill counts as the purge.
+  - `docs/interfaces.md`: IF-05's section says it is fixed; IF-20 has the camera base, tap and shelf numbers.
+- **Checks:** `check_all.py` (08:00 run): every model check (growth, in-situ, mechanical, robotics with
+  reach and tip-over, safety), the growth replay, interfaces (6 pass, 8 known open), BOM, roll-up, trace,
+  control tests, memo quotes pass; it found the in-situ replay failure (fixed) and two stale manifests
+  (safety, integrated; regenerated), and a manifest scan before it the mechanical one (regenerated).
+  The animation's motion check still fails at frame 964,
+  the known IF-17 clash at the at-line station, so the path stops before it.
+- **Growth bench (main session, DEC-324 and DEC-325, both proposed):**
+  - The real MTI furnace's tube axis is 282.8 mm above its feet, so the deck came down to z = -300 mm
+    and the legs to 710 mm (40 mm shorter). The floor, the shelf and the cell height do not move.
+  - The furnace stands on a flat 12.7 mm platform (335.7 x 378.0 mm, cut from the G71 offcut) with
+    4.5 mm shims under its feet (0 to 9 mm range, so the axis adjusts by +/-4.5 mm).
+  - The M8 riser screws (G61b, G61c) and the T-slot riser posts are gone.
+  - The controls enclosure moved down 20 mm (center z = -620 mm) to clear the top ring.
+  - The interim gas-panel extension (G95) is merged into the panel plate (G73, top at z = 280 mm).
+- **Records (this entry's part):**
+  - 37 agent-proposed decisions DEC-312 to DEC-325, DEC-407 to DEC-410, DEC-513 to DEC-521, DEC-707 to
+    DEC-709, DEC-808 to DEC-811 and DEC-981 to DEC-983, none accepted.
+  - Requirement notes or changes for REQ-302, 401, 502, 504, 507, 509, 510, 511, 705, 706, 709, 905, 930,
+    931 (750 cfm) and 932.
+  - New risks RISK-309, 310, 519 to 522 and 924 (MTI's own words on flammable gas); RISK-904, 906 and 516
+    updated, all still open.
+  - IF-10 closed in `control/io-list.csv` and the simulated chain; IF-12 closed in `safety_calcs.py`
+    (4.3 L purge volume, DEC-983). Its cabinet release check keeps REQ-902's 300 cfm floor (batch 1 had
+    450 cfm, the 1179F's own need, which is less conservative).
+  - Outreach drafts in `outreach/growth/` (HeatWave, Accu-Glass), `outreach/mechanical/ta-dma850-automation.txt`,
+    Netzsch additions, the G200X questions merged into the KLA draft. Nothing sent.
+  - `cad/library/MANUAL_DOWNLOADS.md`: the vendor CAD the runs could not fetch.
+  - `docs/overview.md`: section 7a (seven conflicts, none resolved) and questions 61 to 77 in section 8.
+  - `design/mechanical/README.md`: rev B's measured-versus-assumed table, parts table and STEP name.
+- **Checks:** trace check 0 errors (2 old warnings); control tests 82 passed; `safety_calcs.py` passes its
+  margins and matches its committed outputs; all 191 `part.yaml` files parse; vendor drafts pass (the KLA
+  draft warns at 562 words); memo quotes 0 errors; cringe-filter clean on section 7a and the new questions.
+
+## 2026-12-10: agent run, fidelity task 11 of 11, TA Instruments DMA 850 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443894090))
+
+- **Done:** DMA 850 reconstruction (M91) in `cad/library/ta-instruments/DMA850/` at d47aa93; 20 checks
+  against TA's CAD images pass and found the body is 31 cm wide, not 38. Netzsch TMA (M92): sources only.
+- **Proposed (recorded at the integration pass):** DEC-520, DEC-521; RISK-519 (hood opens by hand).
+- **Video:** [Qtq85vf1gns](https://www.youtube.com/watch?v=Qtq85vf1gns) (unlisted, preliminary). Details in `design/mechanical/worklog.md`.
+
+## 2026-12-10: agent run, fidelity task 10 of 11, KLA Nano Indenter G200X ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443882198))
+
+- **Done:** G200X with XP head, High Load and CSM (M90) in `cad/library/kla/G200X/` at 53b8a4b,
+  reconstructed by a camera fit to KLA's renders (no CAD published); 13 checks pass.
+- **Proposed:** DEC-519; RISK-520 (no robot loading as sold); the site and loading questions, now merged
+  into `outreach/vendors/13-kla-nano-indenter.txt`.
+- **Video:** [94gC0-G-V4o](https://www.youtube.com/watch?v=94gC0-G-V4o) (unlisted). Details in `design/mechanical/worklog.md`.
+
+## 2026-12-10: agent run, fidelity task 9 of 11, HeatWave 102746 button heater and stage ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443873523))
+
+- **Done:** heater reconstructed from HeatWave's drawing (22 checks) and mounted on a stage of Accu-Glass
+  catalog parts with modeled joints (36 checks, on Accu-Glass's STEP files and on the reconstructions);
+  Accu-Glass files fetched by `stage.py --fetch`, never committed. Commits c1a4a45, 90e315f, 3d71f80.
+- **Proposed:** DEC-323 (groove clamp and posts); RISK-309 (connector ratings 250 C and 400 C); POC-302
+  temperature logging and crimp pull test; HeatWave and Accu-Glass questions, now drafts in `outreach/growth/`.
+- **Video:** [pF-udSdBcPk](https://www.youtube.com/watch?v=pF-udSdBcPk) and the earlier [_r_K6R3EEwI](https://www.youtube.com/watch?v=_r_K6R3EEwI) (unlisted).
+
+## 2026-12-10: agent run, fidelity task 8 of 11, MTI OTF-1200X-S furnace and TQ25D1000 tube ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443862906))
+
+- **Done:** both reconstructed in `cad/library/mti/` (7633373); MTI publishes no CAD. Casing within 0.8 %
+  of MTI's closed and open sizes; edges within 0.9 mm rms of MTI's front photo. MTI's site read through
+  the lab Pi's browser.
+- **Found:** REQ-302's 1 s residence at 1200 sccm is not met (0.88 s at 750 C, 0.71 s at 1000 C) and MTI
+  limits the tube to under 200 sccm; MTI's manual excludes flammable gas from the chamber and tube.
+- **Proposed:** DEC-322 (locate on the feet and tube axis, supports +/-5 mm); RISK-310, RISK-924; REQ-302
+  conflict in `docs/overview.md` section 7a.
+- **Video:** [GMMlsgx45PM](https://www.youtube.com/watch?v=GMMlsgx45PM) (unlisted).
+
+## 2026-12-10: agent run, fidelity task 7 of 11, control and safety hardware ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443854694))
+
+- **Done:** 43 library parts (reconstructions within 0.31 % of the makers' STEP; hand reconstructions within
+  0.30 % of their drawings); panel rev A in a 30 x 24 x 8 in. enclosure (9 of 9 checks); room rev B (11 of
+  11). Every catalog line has a part number and link.
+- **Proposed:** DEC-808 to DEC-810, DEC-981, DEC-982; REQ-931 to 750 cfm; IF-10 and IF-12 inputs (closed at
+  the integration pass). The Dwyer ADPS-08-2-N is rated for air and noncombustible gases only: EHS question.
+- **Video:** [zJQVRgogjak](https://www.youtube.com/watch?v=zJQVRgogjak) (unlisted, preliminary). Details in `design/safety/worklog.md`.
+
+## 2026-12-10: agent run, fidelity task 6 of 11, robotics cell rev B ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443841817))
+
+- **Done:** UR12e-1300, MiR250, ER-FLEX 250, MiR Charge 48V, Hand-E and coupling, D405 in the library
+  (within 0.4 % of the makers' geometry); reach, interference, keep-out (23 mm), pockets (30 of 30),
+  tip-over (24 mm margin), clearance and route all pass on the real geometry.
+- **Proposed:** DEC-707 to DEC-709; REQ-705, REQ-706 and REQ-709 wording.
+- **Video:** [UAZUd5hCEa8](https://www.youtube.com/watch?v=UAZUd5hCEa8) (unlisted; its right half shows Robotiq's STEP, so Sterling may
+  want to remove it). Details in `design/robotics/worklog.md`.
+
+## 2026-12-10: agent run, fidelity task 5 of 11, mechanical testing module rev B ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443832819))
+
+- **Done:** in-situ probe and at-line station from library parts with real joints; 23 checks pass, four
+  planted faults fail as they should.
+- **Proposed:** DEC-513 to DEC-518 (KF50 tee, 13.5 mm reach, return spring, 24 in. thermocouple, MB3060/M,
+  1.98 mm punch); RISK-521 (PEEK 9D clearance), RISK-522 (579 mm pushrod).
+- **Video:** [Hij8SPk-qTc](https://www.youtube.com/watch?v=Hij8SPk-qTc) (unlisted, preliminary). Details in `design/mechanical/worklog.md`.
+
+## 2026-12-10: agent run, fidelity task 4 of 11, in-situ characterization optics (run link not in its report)
+
+- **Done:** every in-situ line is an exact part or a drawn part that mates with real ones; 13 bought parts
+  match their makers' STEP within 2 % (TR6 explained); 12-step assembly replay and 23 model checks pass
+  (last commit 7f114a3). IF-05 now passes (lens front 176.0 mm from the forest; 145.8 needed).
+- **Proposed:** DEC-407 to DEC-410 (62-932 lens, Alicat purge, studs on the port face, 4.5 in. spacer
+  variant); REQ-401 verification basis.
+- **Video:** [i9W1bcMf8IA](https://www.youtube.com/watch?v=i9W1bcMf8IA) (unlisted).
+
+## 2026-12-10: agent run, fidelity task 2 of 11, growth gas handling ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443802477))
+
+- **Done:** gas panel and deck run/vent block from Swagelok, Alicat, Agilent and Lesker library parts; 37
+  bent 1/4 in. tube routes with a cut list; interference (6216 pairs), routes, wrench access (80 nuts),
+  replay of steps 16 and 17 and BOM reconciliation all pass (a606320, c57380f). Regulators, cylinders and
+  cylinder valves not done.
+- **Proposed:** DEC-316 to DEC-318 (valve spacers, V8 base plate, stubby wrench). `growth_module.step`
+  grew to 68 MB, over GitHub's 50 MB warning: a release asset or envelope export is suggested.
+- **Video:** [zRd8Uy0UH6U](https://www.youtube.com/watch?v=zRd8Uy0UH6U) (unlisted).
+
+## 2026-12-10: agent run, fidelity task 1 of 11, growth reaction cell, exhaust and vacuum ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443792908))
+
+- **Done:** cell and exhaust in `groups/cell.py` and `groups/exhaust.py` from 34 library parts (32 placed,
+  MKS G45 and G46 options not placed); model checks 16 of 16, assembly replay 0 failures, `bom_check.py`
+  no errors (3eb6630). All reconstructions: Lesker's STEP needs a login, MKS's a sign-in, Agilent's
+  download was refused (also through the lab tunnel); the DMT153 checked against Vaisala's STEP.
+- **Proposed:** DEC-312 to DEC-315 (IDP3B01, KF40 inlet route, 6-way exhaust cross, 24 in. bellows and the
+  pump turned 180 deg). Questions for Rob or Sterling: DMT153 price, low-pressure scope (G45, G46), MKS
+  248D downstream, KJL275808's 24 V (now in `docs/overview.md` section 8).
+- **Video:** [TQ9IsdOJDV8](https://www.youtube.com/watch?v=TQ9IsdOJDV8) (unlisted).
+
+## 2026-12-10: agent run, fidelity task 3 of 11, growth frame, controls and services ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48443813268))
+
+- **Asked for:** Sterling's comment on PR 38: make the `growth: frame`, `growth: controls` and `growth: services`
+  BOM lines faithful (exact McMaster, AutomationDirect and DigiKey parts, drawn plates with real hole patterns,
+  real joints), with library parts, a fidelity comparison, a passing assembly replay and an unlisted clip.
+- **Frame:** `design/growth/cad/groups/frame.py` builds the bench from `cad/library/mcmaster-carr/` parts
+  (5537T902 rails cut in McMaster's 2.5 mm steps, 5537T536 brackets with their screws and drop-in nuts, 5537T67
+  end-feed T-nuts, 5537T983 leveling mounts in tapped leg ends, 92095A M6 and M8 button heads). Deck and shelf
+  are two plates each (McMaster's largest stocked 6061 plate is 24 x 48 in.) with the seam on a doubled cross
+  rail; riser platform from the deck offcut on four tapped rail posts, which now step clear of the top-ring
+  rails and the enclosure (the furnace moved 42 mm with fidelity task 1). Checks: screw reach in every slot
+  joint (window 5.0 to 8.5 mm), thread engagement in every tapped joint, no overlap inside the compounds, cut
+  steps.
+- **Controls:** `groups/controls.py` hangs a Saginaw SCE-16H1208LP (AutomationDirect) on two 675 mm rails
+  between the back legs (M6 x 12 with 91116A150 oversized washers into T-nuts), SCE-16P12 subpanel, three DIN
+  rows (4 WEG CWBS12-33-30C03; Eaton FAZ-C20/C6 and Mean Well HDR-150-24; 16 DN-T12-A, end cover, 2 DN-G10),
+  two Omron E5CC in door cutouts, TDK-Lambda Z20-10-U (DigiKey 285-2199-ND) and LabJack T7 on the shelf.
+  Contactor, breakers, ground block and end cover are side outlines measured on the makers' STEP files
+  (AutomationDirect downloads, not committed); DN-T12-A and DN-EB35 reuse the safety run's models.
+- **Working decisions (agent-proposed, for Sterling):** enclosure center x = -830 mm (left bay, clear of the
+  riser screws); step 3 lowers the pump, heater supply and DAQ before the deck goes on (it used to slide the
+  pump in over the shelf screw heads); CWBS12 drawn to its STEP (137.45 mm deep) rather than the PDF drawing
+  (101.2 mm).
+- **BOM:** G60 to G61c, G70 to G73 and G80 to G85 rewritten with exact part numbers, links, prices and lead
+  times; X2 shop work listed (26 h). 92095A190 (M4 x 10 for the T7) confirmed on McMaster's page after a throttled
+  first try ($9.44 per 100). Mean Well's HDR-150 STEP (plain download) now gives the 24 V supply's outline.
+- **Checks:** model.py 16 pass; exact pairwise interference over all 79 growth parts: none; bom_check: no
+  errors; check_assembly structure, BOM quantities and CAD replay: 0 failures (replay 2 min 52 s with the new
+  bounding-box prefilter in check_assembly.py, over 25 min without).
+- **Outputs:** `design/growth/cad/out/fidelity_frame_controls.md`, a render.png per library part,
+  turntable clip [I9pqTwAadwE](https://www.youtube.com/watch?v=I9pqTwAadwE) (unlisted).
+
+## 2026-12-09: agent run, issue 9 integration ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48380935322))
+
+- **Asked for:** Sterling's comment on [issue 9](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/9):
+  merge the kickoff's children into one integration branch, make the subsystems consistent, one
+  rolled-up BOM with cost per driving question and the MRI budget against NSF 27-500, `check_all.py`
+  clean, an animated assembly from the CAD (unlisted on YouTube), and an overview. PR 37 (license and
+  Zenodo) left alone; the child PRs are not closed or edited.
+- **Merged** into `claude/integrate-kickoff` from `main` (50749e7), in this order: PR 15 (national
+  priorities), PR 36 (science case), PR 30 (solicitation and timeline), PR 31 (growth), PR 35
+  (in-situ), PR 29 (mechanical), PR 27 (robotics), PR 32 (control), PR 33 (simulation), PR 28
+  (vendors), PR 34 (safety and facility). One textual conflict: `requirements/questions.yaml`, where
+  PR 15 left the file empty for the science case; PR 36's version kept.
+- **Records consolidated** (DEC-951 to DEC-954): each child's questions, requirements, risks and
+  decisions moved into the shared files under `requirements/` and `decisions/`, and the per-folder
+  copies deleted. Id map: `REQ-IS-0n` to `REQ-40n`, `RISK-IS-0n` to `RISK-40n`, `DEC-IS-00n` to
+  `DEC-40n`, `DEC-SIM-00n` to `DEC-60n`; RISK-803 and RISK-804 classed `other` (trace_check's hazard
+  classes). Subsystem questions SQ-31 and up now say which driving question (SQ-01 to SQ-08) they
+  refine, and 71 requirement traces gained their driving questions.
+- **BOM:** the six subsystem BOMs stay as sources; `bom/rollup.py` writes `bom/bom.csv` and
+  `bom/cost.md` and checks both (`--check`). Parts counted twice now have one owner (SF7, SF9,
+  E801 to E804 and C23 at qty 0 with a pointer; G85 is four contactors, two in series per heater).
+  Baseline parts $214,417 to $354,794; MRI request $0.69M to $1.02M baseline and $0.70M to $1.06M for
+  the science case, with placeholder personnel rates (`bom/budget.yaml`, DEC-955).
+- **Interfaces:** `design/integrated/check_interfaces.py` (14 scripted checks, run by `check_all.py`)
+  and `docs/interfaces.md` (18 items): 3 pass, 2 fixed (the hard-wired chain's parts, the growth
+  module's two 120 V circuits in REQ-932, RISK-914 and `facility/requirements.md`), 13 open, IF-17 new
+  from the animation's motion check (the robot's top-down place at the at-line station hits the parked
+  punch, arm and z-stage).
+- **Animation:** `design/integrated/animate_assembly.py` replays the robot's 1346 planned frames
+  against the integrated cell at 1.5 mm and sweeps the camera train, post, riser and at-line station
+  before drawing anything; the growth steps reuse `check_assembly.py`'s insertion directions. Frames
+  0 to 967 are clear; the place at the mechanical station fails, so the path is animated up to the drive
+  before it. Placements are DEC-956.
+- **Outputs:** `design/integrated/out/assembly.mp4` (92.5 s, rendered at 8678b0a), `assembly.gif` and three
+  stills, uploaded unlisted to the lab's YouTube channel (https://www.youtube.com/watch?v=hOU6FQiWI-M);
+  `docs/overview.md` with 60 open questions for Rob and Brian (and 8 for BYU offices), each with its
+  source line, de-duplicated from the subsystem documents.
+- **Checks on the final tree:** `check_all.py` 36 of 36 pass (exit 0, 3 min 46 s); trace check 0 errors,
+  2 warnings (SQ-72 and SQ-73 have no commercial check yet); interface check 3 pass, 11 known open, 0
+  unexpected; memo quotes 74 checked in 95 files (now including `docs/`), 0 errors.
+- **Other fixes:** `check_all.py` now runs every subsystem BOM and assembly replay, the roll-up check,
+  the interface check and each task's own self-check; the robotics check needed `python-fcl` in the
+  CAD venv; stale manifests (growth build images, in-situ analysis and CAD) regenerated; two DOIs added
+  to `science/literature/bib.csv`.
+- **Unsure / blocked:** every number added at integration is agent-proposed; the 13 open interfaces
+  need decisions by the owners named in `docs/interfaces.md`; all eight driving questions are still
+  `proposed` until Rob accepts them.
+- **Next:** Rob and Brian answer the open questions in `docs/overview.md` section 8; one carrier format
+  (IF-01) first, then the transfer into the cell (IF-02, IF-03) and the at-line place (IF-17).
+
+## 2026-12-09: agent run, issue 11 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48248704638))
+
+- **Asked for:** [issue 11](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/11):
+  work the FY 2028 R&D priorities memo (OSTP/OMB M-26-16), which Brian Jensen pointed out, into the
+  instrument and the MRI proposal: source check, mapping, requirements, skills, notes for the issue 9
+  children.
+- **Changed:**
+  - `reference/policy/`: README with the source check; the memo's text by page; NSF's Gold Standard
+    Science page (snapshot) and implementation plan (PDF); the April 2025 Statement of NSF priorities
+    (snapshot). Commit `1aab42f`.
+  - `requirements/`: REQ-101 to REQ-107 and RISK-101 to RISK-103 from the memo and NSF 27-500;
+    `questions.yaml` left empty for the science-case work. Commit `6d3aa99`.
+  - `proposal/national-priorities.md`: the section-by-section mapping. Commit `2939b99`.
+  - `.claude/skills/proposal-consistency-check/scripts/check_memo_quotes.py` (new) and its section in
+    the skill; memo checks in mock-reviewer and draft-feedback; the science-case pointer in
+    autonomous-prototyping; `check_all.py` runs the memo check; bom-and-sourcing gets an optional
+    `origin` column (template, `bom_check.py` summary), the U.S.-made preference and interface
+    questions (also in the vendor request template).
+  - `outreach/mri-town-hall-questions.md`: draft questions for the NSF MRI town halls of December 9
+    and 10 (not sent). `decisions/decisions.csv`: DEC-101, DEC-102. CLAUDE.md and README pointers.
+- **Found:**
+  - The MRI page links the memo once, as "national R&D priority areas", to
+    `https://www.whitehouse.gov/wp-content/uploads/2026/07/White-House-Fiscal-Year-2028-RD-Priorities-Memorandum.pdf`.
+    That file is byte-identical to Brian's copy (sha256 `27e3f16f...4de7a`); both extract to the same
+    text with pypdf 7.3.1 and pdfminer.six 20260107.
+  - NSF 27-500's Introduction names the memo: MRI "contributes to the national priority to Expand
+    World-Class R&D Infrastructure for Broad Use ... in particular User Facilities for the S&T
+    Ecosystem".
+  - NSF writes "SI-enabled workflows" on both the page and the solicitation; probably "AI-enabled",
+    not confirmed.
+  - NSF 27-500 prohibits voluntary committed cost sharing, so the memo's cost-share practice (p. 13)
+    does not carry over.
+  - In NSF's usage, mid-scale implementation projects start at $4 million (Mid-scale RI-1, NSF
+    24-598), the MRI ceiling, so the memo's "mid-scale instrumentation" sentence supports the case
+    but the instrument should not be called mid-scale. CLAUDE.md's National priorities paragraph
+    says the mid-scale passage describes the instrument; left as Sterling wrote it, with the caveat
+    in the mapping.
+  - The quote checker found one wrong page in the first draft of the mapping (a p. 10 quote cited as
+    p. 9), now fixed.
+  - An independent read of the mapping against the memo (a separate agent, no edits) found
+    paraphrases read out of context and inconsistent ratings. Fixed: the p. 6 closed-loop wording
+    belongs to user facilities and "large-scale experiments", so REQ-104 now cites "robotics,
+    automated laboratories" (p. 6) and p. 5; the memo's question (why AI) overlaps with Rob's (why
+    this instrument) without being the same; NSF 27-500 accepts no letters from potential users;
+    User Facilities rated strong as NSF's frame; REQ-102 uses community standard formats where they
+    exist; REQ-103 and REQ-106 narrowed to commodity devices and to the parts the control code
+    commands; REQ-104 states its substrate-loading assumption; four missing fits added (operating
+    costs, new datasets, surface and interface chemistry, user fees) and the p. 7 cost-share
+    qualifier.
+- **Decided (working):** quote style `"..." (p. N)` with a `memo-quotes` marker so quotes are
+  machine-checked; page 1 of the memo is a scan with OCR errors, so it is not quoted; the draft
+  sentences use "we" and no semicolons after the cringe-filter score flagged them (lint 0 findings,
+  score -10.8 log-odds in the proposal context).
+- **Unsure / blocked:**
+  - Every number in REQ-101 to REQ-107 is agent-proposed (Rob and Sterling set them).
+  - The candidate reasons why the science needs a closed loop (mapping, section 3.1) are unchecked
+    against the literature; the science-case child does that.
+  - Whether infiltrated forests are in scope, who counts as early-career, licenses for the release.
+  - The issue 9 children have not been posted yet; their notes are in section 7 of the mapping.
+- **Next:** Rob and Sterling read sections 1, 4 and 8 of the mapping and set the numbers; decide on
+  the town hall questions; the integration pass applies section 7 to the children's outputs.
+- **Time:** agent about 0.6 h (source check, mapping, requirements, skills); person hands-on 0 h.

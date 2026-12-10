@@ -1,0 +1,26 @@
+part_number: "FAZ-C6-2-NA-L"
+vendor: AutomationDirect
+manufacturer: Eaton
+description: >-
+  Eaton FAZ-C6-2-NA-L: miniature circuit breaker, 2-pole, 6 A, C curve, 240 VAC/96 VDC, 10 kA, DIN rail (AutomationDirect). Supplies branch (24 V supply and heater supply).
+link: https://www.automationdirect.com/pn/FAZ-C6-2-NA-L
+price_usd: {value: 59.00, unit: each, basis: fetched, date: 2026-12-10, note: "66 available"}
+used_in: [design/growth controls (groups/controls.py)]
+frame: >-
+  DIN-rail device frame: X along the rail (width centered on x = 0), Y up the panel (the rail's center line at y = 0), Z out of the panel; z = 0 is the rail's front (top-hat) face, where the device's back seats.
+vendor_cad:
+  terms: >-
+    AutomationDirect serves its STEP and 2-D drawings at direct URLs without sign-in (ftp.automationdirect.com); no redistribution grant found, so the files are not committed. They are listed under `reference` (not `files`) because their axes differ from this part's frame; cad/library/fidelity_controls.py downloads them into cad/vendor-cache/ and compares extents and volume with the reconstruction.
+  files: []
+  reference:
+    - file: FAZ-C6-2-NA-L.STEP
+      url: https://ftp.automationdirect.com/support/drawings/3d/step/FAZ-C6-2-NA-L.STEP
+      sha256: 57eb4f3c1b99cadebf1b3252141ccb68fe1dd62c05f005151a2766c737e5fe22
+      bytes: 6448011
+      fetched: 2026-12-10
+  drawing:
+    url: https://ftp.automationdirect.com/support/drawings/2d/FAZ-C6-2-NA-L.zip
+reconstruction:
+  - {feature: "side outline (45 points)", value_mm: "measured on Eaton's STEP from AutomationDirect, simplified to 0.25 mm, extruded across 35.4", source: "vendor STEP (FAZ-C6-2-NA-L.STEP, sha256 above); the same outline as FAZ-C20-2-NA-L", confidence: high}
+  - {feature: "rail seat", value_mm: "the 35 mm channel bottom, 5.5 mm in from the housing back; handle tip 67.54 from the rail face (73.04 overall)", source: "vendor STEP sliced", confidence: high}
+datums: "see build.py DATUMS (same numbers)"

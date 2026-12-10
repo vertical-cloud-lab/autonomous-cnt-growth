@@ -1,0 +1,15 @@
+part_number: "91292A113"
+vendor: McMaster-Carr
+manufacturer: McMaster-Carr
+description: "18-8 stainless steel socket head screw, M3 x 0.5 mm thread, 10 mm long, fully threaded"
+link: https://www.mcmaster.com/91292A113/
+price_usd: {low: 4.00, high: 10.00, per: "pack of 100", basis: estimate, date: 2026-12-10}
+used_in: ["design/mechanical: at-line: MTS25/M-Z8 base to the column (8), arm to the carriage (4)"]
+frame: "+Z from the head toward the tip; origin at the bearing face under the head."
+vendor_cad: {terms: "Not fetched; drawn from the standard.", files: []}
+reconstruction:
+  - {feature: "thread and length", source: "vendor item title (read 2026-12-10 through a headless browser)", confidence: "high"}
+  - {feature: "head and socket", source: "ISO 4762 M3: head 5.5 x 3, 2.5 mm hex (agent-applied)", confidence: "medium"}
+datums:
+  head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  tip: {origin: [0, 0, 10.0], normal: [0, 0, 1]}

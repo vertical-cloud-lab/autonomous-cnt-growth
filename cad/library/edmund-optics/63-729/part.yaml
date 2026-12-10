@@ -1,0 +1,91 @@
+vendor: Edmund Optics
+vendor_slug: edmund-optics
+part_number: 63-729
+description: "TECHSPEC CompactTL 0.5X telecentric lens, 110 mm working distance, C-mount, 2/3 in. format, f/9.1, fixed iris, lockable focus"
+link: https://www.edmundoptics.com/p/05x-110mm-wd-compacttl-telecentric-lens/18460/
+bom: [design/mechanical/bom.csv M09 (at-line telecentric lens)]
+price_usd: "770.00 (product page, read 2026-12-10; 'Stock #63-729 20+ In Stock'): confirms the BOM's search-snippet price and that page 18460 is #63-729"
+units: mm
+frame: "z along the optical axis, toward the object; origin on the axis at the C-mount shoulder (the flange that seats on the camera's C-mount face); C-mount thread back to z = -4.0; front of the housing at z = +166.55; object plane at z = +276.55; set screw in the knurled ring on +y"
+
+optics:     # product page (Technical Information), read 2026-12-10
+  magnification: 0.5X (PMAG)
+  working_distance_mm: "110 +/- 1, from the front of the housing (the vendor STEP places the object plane at x = 0, 110 mm in front of the housing)"
+  field_of_view_2_3in_mm: "17.6 x 13.2 (horizontal 12.8 on a 1/2 in. sensor, 9.6 on 1/3 in.)"
+  field_of_view_with_CS165MU_mm: "9.94 x 7.45 (1440 x 1080 pixels of 3.45 um, 1/2.9 in.); 6.9 um per pixel at the object"
+  max_image_circle_mm: 11.0
+  depth_of_field: "+/-1.9 mm (20 % contrast at 20 lp/mm)"
+  telecentricity_deg: 0.061 (typical at 588 nm)
+  distortion_pct: 0.0192 (typical at 588 nm)
+  numerical_aperture_object: 0.027
+  f_number: f/9.1 (fixed iris)
+  elements: 4 (4 groups)
+  wavelength: VIS, quarter-wave MgF2 coating
+  filter_thread: M37 x 0.75 (female)
+  weight_g: 177
+  length_mm: "166.60 (page, 'excluding threads 166.60'); drawing 166.55 to the C-mount shoulder, plus the 4.00 mm thread"
+
+cad_source:
+  vendor_step:
+    url: https://www.edmundoptics.com/document/download/385052
+    file: cad/vendor-cache/edmund-optics/63-729/step_63729.step
+    sha256: c6f7372e7f25d6a6b4e16030284d4ea0dcb0d88e46c181242b7dc56213c4f392
+    fetched: 2026-12-10
+    terms: "Edmund's 'STEP' download on the product page (SolidWorks 2009 export, 2009-11-20); edmundoptics.com/terms-and-conditions/ grants no redistribution license and the site is 'Copyright ... Edmund Optics Inc.': cached, not committed"
+    load_time_s: 0.15
+  drawing:
+    url: https://www.edmundoptics.com/document/download/377505
+    title: "Edmund Optics DWG NO 63729, '0.5X, 110mm WD CompactTL Telecentric Lens', sheet 1 of 1"
+    sha256: 02cdd1df43d1275d390e10f8920b157fc2d851425e93824061a4ded69fa42e04
+    fetched: 2026-12-10
+    terms: "'FOR INFORMATION ONLY: DO NOT MANUFACTURE PARTS TO THIS DRAWING'; not committed, cited by URL"
+  other_downloads: "IGES (document/download/370490), eDrawing (363892), Zemax and Code V on the same page; not used"
+  own_model: build.py own(), reconstruction from the drawing (1) and the vendor STEP (2)
+
+dimensions:
+  - {name: overall length, front to C-mount shoulder, value_mm: 166.55, inch: 6.557, source: drawing, confidence: high}
+  - {name: maximum outer diameter (front barrel), value_mm: 40.00, inch: 1.574, source: drawing, confidence: high}
+  - {name: front barrel length, value_mm: 61.03, inch: 2.402, source: drawing, confidence: high}
+  - {name: taper length, value_mm: 24.41, inch: 0.961, source: "drawing; STEP: 10 mm spherical blend (R 20) then a 30 degree cone", confidence: high}
+  - {name: rear tube, value_mm: 18.00, inch: 0.708, source: "drawing (73.11 mm long)", confidence: high}
+  - {name: knurled ring, value_mm: 30.00, inch: 1.181, source: "drawing (8.00 mm long)", confidence: high}
+  - {name: C-mount thread, value_mm: 25.4, inch: 1.0, source: "drawing 1-32 UN-2A, 4.00 mm long; modeled at the major diameter", confidence: high}
+  - {name: rear internal thread, value_mm: 20.0, source: "drawing M20 x 0.5-6H, 10.00 deep (STEP bore 19.4)", confidence: high}
+  - {name: front element behind the front, value_mm: 2.00, inch: 0.078, source: drawing, confidence: high}
+  - {name: filter thread, value_mm: 37.0, source: "drawing M37 x 0.75 (STEP bore 36.2)", confidence: high}
+
+features:
+  - {feature: revolved housing (barrel, spherical blend and 30 degree cone, tube with V groove, knurled ring, C-mount thread), source: "drawing, STEP", confidence: high}
+  - {feature: "front recess to the first element (filter thread), rear M20 x 0.5 bore and the 15.6 mm step behind it", source: "drawing, STEP", confidence: high}
+  - {feature: "twelve 3 mm scallops on the ring at 30 degrees (first at 15 degrees), set-screw hole at +y, z = 4", source: STEP, confidence: high}
+  - {feature: "glass inside modeled as solid (as the vendor STEP)", source: STEP, confidence: high}
+
+datums:
+  c_mount_face: {origin: [0, 0, 0], normal: [0, 0, -1], note: "C-mount shoulder; mates the camera's c_mount_face (CS165MU/M with the SM1A10Z)"}
+  front_face: {origin: [0, 0, 166.55], normal: [0, 0, 1], note: M37 x 0.75 filter thread}
+  object_plane: {origin: [0, 0, 276.55], normal: [0, 0, 1], note: "front_face + 110 mm working distance, +/-1 mm; depth of field +/-1.9 mm"}
+  clamp_barrel: {origin: [0, 0, 136.035], normal: [0, 0, 1], note: "no mounting collar on this lens: clamp the 40.00 mm barrel (61.03 mm long, z 105.52 to 166.55)"}
+  clamp_tube: {origin: [0, 0, 44.555], normal: [0, 0, 1], note: "or the 18.00 mm tube (z 8.0 to 81.11)"}
+
+joints:
+  - "camera: C-mount 1-32 UN-2A, 4.00 mm, into the SM1A10Z on the CS165MU/M until the shoulder meets the camera's c_mount_face"
+  - "support: clamp the 40 mm barrel (V-block or 40 mm ring clamp); do not let the 177 g, 170 mm lens hang on the camera's SM1 thread"
+
+fidelity:
+  compared_to: vendor STEP (in our frame) and the drawing
+  envelope: "own 40.000 x 40.000 x 170.550 mm = vendor 40.000 x 40.000 x 170.550 mm (0.000 %); max corner shift 0.000 mm; drawing 40.00 diameter, 166.55 + 4.00 long"
+  volume: "own 117 053 mm3 vs vendor 117 070 mm3 (-0.01 %)"
+  mating_features: "C-mount shoulder 0.000, front face 166.550, C-mount thread end -4.000 all = vendor; object plane at the vendor STEP's x = 0, 276.55 mm from the shoulder"
+  not_faithful: "threads without helices; the front element is a flat face 2 mm in (the STEP has a shallow lens surface); the scallop edges are not chamfered"
+  timing: "own() 0.3 s; vendor() 0.15 s"
+
+render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: 'Edmund''s ''STEP'' download on the product page (SolidWorks 2009 export, 2009-11-20); edmundoptics.com/terms-and-conditions/ grants no redistribution license and the site is ''Copyright ... Edmund
+    Optics Inc.'': cached, not committed'
+  files:
+  - file: step_63729.step
+    url: https://www.edmundoptics.com/document/download/385052
+    sha256: c6f7372e7f25d6a6b4e16030284d4ea0dcb0d88e46c181242b7dc56213c4f392
+  frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)

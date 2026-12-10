@@ -1,0 +1,168 @@
+# Written by cad/library/swagelok/_write_yaml.py from build.py and design/growth/bom.csv; edit those, not this file.
+part_number: 6LVV-DPS4-O
+vendor: Swagelok
+vendor_slug: swagelok
+manufacturer: Swagelok
+description: 'Normally open valves: purge V7 and vent V9: Swagelok DP series diaphragm valve, 316L, 1/4 in. Swagelok
+  tube fittings, normally open air actuator (green ring); V8 (G32) and V9 share one pilot so loss of air sends the
+  mix to vent, V7 opens the purge'
+link: https://products.swagelok.com/en/p/6LVV-DPS4-O
+price_usd:
+  low: 400.0
+  high: 700.0
+  basis: estimate
+  date: '2026-12-10'
+used_in:
+- design/growth/bom.csv G34
+units: mm
+frame: Flow axis X (inlet -X, outlet +X; the body arrow points +X), actuator or handle up +Z, mounting face (body
+  bottom) at z = -11.18 facing -Z.
+vendor_cad:
+  terms: 'No vendor STEP: Swagelok serves its 2D/3D CAD through TraceParts (swagelok.navigator.traceparts.com, named
+    on every product page), which needs an account to download, and runs never sign in. The catalog drawings are
+    Swagelok''s copyright: read and rendered in /tmp only, never committed.'
+  files: []
+drawing:
+  url: https://www.swagelok.com/downloads/webcatalogs/zh/ms-01-165.pdf
+  note: Swagelok MS-01-165 rev P, Diaphragm Valves, DP series (zh-CN edition; the en link redirects)
+reconstruction:
+- feature: end to end H, nuts finger-tight
+  value_mm: 62.48
+  source: MS-01-165 p. 5 table, 6LVV-DPS4- (2.46 in.)
+  confidence: high
+- feature: body bottom to the actuator top (pneumatic)
+  value_mm: 85.85
+  source: MS-01-165 p. 5 drawing, 3.38 in.
+  confidence: high
+- feature: body bottom to the handle top, open / closed and locked (lockable)
+  value_mm: 94.74 / 103.4
+  source: MS-01-165 p. 5 drawing, 3.73 / 4.07 in.
+  confidence: high
+- feature: actuator and handle diameter
+  value_mm: 37.85
+  source: MS-01-165 p. 5 drawing, 1.49 in.
+  confidence: high
+- feature: flow centerline above the mounting face
+  value_mm: 11.18
+  source: MS-01-165 p. 5 drawing, 0.44 in.
+  confidence: high
+- feature: body 1.06 in. square, four M5 x 0.8-6H holes 0.25 in. deep at 45 deg on a 1.00 in. circle
+  value_mm: 26.92 sq; 6.4 deep; 25.4 BC
+  source: MS-01-165 p. 5 bottom view ('compatible with 10-32 screws')
+  confidence: high
+- feature: tube stop from the center (H/2 - D)
+  value_mm: 16.0
+  source: H from MS-01-165, D 0.60 in. from MS-01-140
+  confidence: high
+- feature: body top, bonnet neck and hex, actuator neck
+  value_mm: 11.5; 21 dia to 15; 27 AF to 26.5
+  source: scaled from the MS-01-165 drawing at 300 dpi
+  confidence: medium
+- feature: padlock hole (lockable)
+  value_mm: 8.4
+  source: MS-01-165 p. 5 drawing, 0.33 in.
+  confidence: high
+- feature: indicator-switch housing (-CM-2)
+  value_mm: box, not dimensioned
+  source: 'no drawing in the catalog: drawn as a small box'
+  confidence: low (unconfirmed)
+- feature: normally-open green ring (-O)
+  value_mm: groove on the actuator
+  source: catalog photo convention
+  confidence: low (cosmetic)
+datums:
+  ports:
+    inlet:
+      stop:
+      - -16.002
+      - 0.0
+      - 0.0
+      axis:
+      - -1.0
+      - 0.0
+      - 0.0
+      kind: swagelok-1/4
+      nut_back:
+      - -31.242
+      - 0.0
+      - 0.0
+    outlet:
+      stop:
+      - 16.002
+      - 0.0
+      - 0.0
+      axis:
+      - 1.0
+      - 0.0
+      - 0.0
+      kind: swagelok-1/4
+      nut_back:
+      - 31.242
+      - 0.0
+      - 0.0
+  mount_face:
+    point:
+    - 0.0
+    - 0.0
+    - -11.176
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    holes_M5x0.8_6.4deep:
+    - - 8.98
+      - 8.98
+    - - -8.98
+      - 8.98
+    - - -8.98
+      - -8.98
+    - - 8.98
+      - -8.98
+  top: 74.676
+  air_inlet_1/8NPT:
+    point:
+    - 0.0
+    - 0.0
+    - 74.676
+    axis:
+    - 0
+    - 0
+    - 1
+joints:
+- '1/4 in. Swagelok tube fitting: tube bottomed on the stop, D = 0.60 in. (15.24 mm) from the stop to the nut''s
+  back face (MS-01-140), nuts finger-tight as drawn, then 1-1/4 turns; gap-gauge with MS-IG-468.'
+- 'Mounting: four M5 x 0.8 screws, 6.4 mm thread depth, from behind the panel through a spacer (groups/gas.py) or
+  from under the deck.'
+- 'Pneumatic: 1/8 NPT air inlet on top of the actuator (pilot valve G76).'
+fidelity:
+  compared_to: Swagelok MS-01-165 rev P, Diaphragm Valves, DP series (zh-CN edition; the en link redirects)
+  source_used: drawing
+  result:
+  - feature: end to end H, nuts finger-tight
+    catalog_mm: 62.484
+    model_mm: 62.484
+    diff_pct: 0.0
+    measured: probe along the flow axis through the nuts
+  - feature: body bottom to the top of the actuator
+    catalog_mm: 85.852
+    model_mm: 85.852
+    diff_pct: 0.0
+    measured: bbox height
+  - feature: body square (bottom view)
+    catalog_mm: 26.924
+    model_mm: 26.924
+    diff_pct: 0.0
+    measured: slice 1 mm above the mounting face
+  - feature: flow centerline above the mounting face
+    catalog_mm: 11.176
+    model_mm: 11.176
+    diff_pct: 0.0
+    measured: bbox bottom
+  - feature: actuator diameter
+    catalog_mm: 37.846
+    model_mm: 37.846
+    diff_pct: 0.0
+    measured: slice through the actuator
+  visual: render compared with the catalog drawing at the same view in /tmp (drawings not committed)
+not_faithful: internal diaphragm and seat not drawn (bores only)
+render: render.png (cad/library/swagelok/_write_yaml.py --render)

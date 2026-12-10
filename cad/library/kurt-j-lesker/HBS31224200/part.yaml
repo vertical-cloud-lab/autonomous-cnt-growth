@@ -1,0 +1,37 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: HBS31224200
+description: Hex bolt, nut and washer set, stainless, 5/16-24 x 2.00 in., 25 bolts, 25 nuts, 50 washers
+link: https://www.lesker.com/flanges/hardware-cf-boltsets/part/hbs31224200
+price_usd: 33.20 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G64]
+units: mm
+frame: the flange's back face under the head at z = 0; the shank runs along -z through the joint
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: https://www.lesker.com/part/api/HBS31224200.svg
+  spec_table: https://www.lesker.com/flanges/hardware-cf-boltsets/part/hbs31224200
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: bolt length under the head, value_mm: '50.8', source: 'Lesker spec table and drawing HBS31224200.svg: 2.000 in.', confidence: high}
+- {name: 'head, nut and washer sizes', value_mm: '1/2 in. hex, 13/64 in. head, 17/64 in. nut; washer 0.688 OD x 0.065', source: ASME B18.2.1 and
+    B18.2.2 and SAE plain washer tables (cad/library/standards/inch_fasteners.py), confidence: high}
+datums:
+  head_seat: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: back face of the flange under the head; shank runs along -z through
+      the joint}
+joints:
+- 'DN63CF joints: 2 x 17.272 flanges + washers + nut; 6.2 mm of thread past the nut'
+fidelity:
+  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
+    box, sections, cylinder faces, hole axes)
+  checks:
+  - {name: bolt length under the head, stated_mm: 50.8, model_mm: 50.8, diff_pct: 0.0, mating: true}
+  result: 1 stated dimensions, largest difference 0.00 % (target under 2 %)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: threads drawn as plain cylinders
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/HBS31224200/ and list it under vendor_cad.files (file, sha256,
+    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  files: []

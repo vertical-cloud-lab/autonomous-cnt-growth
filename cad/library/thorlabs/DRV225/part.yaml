@@ -1,0 +1,89 @@
+vendor: Thorlabs
+vendor_slug: thorlabs
+part_number: DRV225
+description: "25 mm travel high-load stepper motor actuator, 180 N push, non-rotating R2.0 ball tip, inertial damper, 1 m cable to a DE-15 male connector; push only"
+link: https://www.thorlabs.com/thorproduct.cfm?partnumber=DRV225
+bom: [design/mechanical/bom.csv M21 (push actuator for the in-situ probe bellows feedthrough)]
+price_usd: "1088.49 (design/mechanical/bom.csv, product page read 2026-12-09; In Stock Overseas, transfer typically 3-4 weeks)"
+units: mm
+frame: "x along the actuator axis, tip toward +x; origin on the axis at the body's front face (where the tip comes out); z up toward the connector housing and the cable exit; y across, along the two mounting holes. own(extension) and vendor(extension): extension = tip front ahead of the front face, 5.5 (fully retracted) to 30.5 (homed)"
+
+cad_source:
+  vendor_step:
+    url: https://media.thorlabs.com/globalassets/items/d/dr/drv/drv225/etn043210-e0w.step
+    file: cad/vendor-cache/thorlabs/DRV225/etn043210-e0w.step
+    sha256: 12d9cf912e4d863dbb2330dfb60cd65cc762f7b66d828c1b7a55e8ab0e65de70
+    fetched: 2026-12-10
+    terms: "Thorlabs grants no redistribution; cache only (gitignored), never committed"
+    contents: "22 solids, curved faces all B-spline; tip modeled fully retracted (5.5 mm); 42.6 mm cable stub"
+    transform: "x = z_m - 489.76, y = x_m - 154.206, z = y_m - 168.653 (a 120 degree turn about (1, 1, 1), then a move); vendor(extension) moves the plunger, jam nut and ball by extension - 5.5 along x"
+  drawing:
+    url: https://media.thorlabs.com/globalassets/items/d/dr/drv/drv225/etn043210-e0w.pdf
+    title: "25mm TRAVEL HIGH-LOAD STEPPER MOTOR ACTUATOR, item DRV225, rev B (12/JAN/26), 0.63 kg"
+    sha256: 25543d9daab77517874978962d58a62bffe1214e5170881fd2f2d9a245e62a16
+    fetched: 2026-12-10
+    terms: "FOR INFORMATION ONLY, NOT FOR MANUFACTURING PURPOSES, copyright Thorlabs; not committed, cited by URL"
+  own_model: "build.py own(extension), reconstruction from the drawing (2), with levels the drawing leaves out read from the maker's STEP (1)"
+
+dimensions:
+  - {name: damper back to front face, value_mm: 143.9, source: drawing, confidence: high}
+  - {name: motor back to front face, value_mm: 129.0, source: drawing, confidence: high}
+  - {name: motor square, value_mm: "35.0 x 35.0", source: drawing, confidence: high}
+  - {name: overall height (motor bottom to connector housing top), value_mm: 44.0, source: drawing, confidence: high}
+  - {name: front body width / across the mounting bars, value_mm: "26.0 / 32.8", source: drawing, confidence: high}
+  - {name: front body z range about the axis, value_mm: "-13.0..17.5", source: STEP, confidence: high}
+  - {name: inertial damper, value_mm: "dia 33.3, 7.4 thick", source: "drawing (dia), STEP (thickness)", confidence: high}
+  - {name: mounting holes, value_mm: "2 x dia 4.1 through the 32.8 mm width, 8.8 above the axis, 8.5 and 21.0 behind the front face", source: "drawing (8.5, 12.5, 8.8 mm), STEP (through)", confidence: high}
+  - {name: tip, value_mm: "R2.0 ball; front 5.5 (fully retracted) to 30.5 (homed) ahead of the front face", source: drawing, confidence: high}
+  - {name: plunger / jam nut, value_mm: "dia 12 / 8 across flats", source: STEP, confidence: high}
+  - {name: cable stub, value_mm: "dia 5.9 at x = -89, y = -3.75, up to z = 59.96", source: "STEP (the drawing: 1000 mm cable to a DE-15 male)", confidence: high}
+  - {name: damper hub, value_mm: dia 10, source: "drawing, scaled", confidence: low}
+
+features:
+  - {feature: "NEMA 14 size motor with corner flats", source: "drawing and STEP", confidence: high}
+  - {feature: "front body (26.0 wide, rounded bottom, 1 mm front chamfer) with its 35 mm square rear flange", source: "drawing and STEP", confidence: high}
+  - {feature: "side bars with the 2 x dia 4.1 through holes", source: "drawing and STEP", confidence: high}
+  - {feature: "top cover and connector housing on top of the motor", source: STEP, confidence: high}
+  - {feature: inertial damper and hub, source: drawing, confidence: "high (damper), low (hub)"}
+  - {feature: "moving tip: plunger, hex jam nut, R2.0 ball", source: "drawing and STEP", confidence: high}
+  - {feature: cable stub, source: STEP, confidence: high}
+  - {feature: "label recesses, screw heads, internal lead screw and bore", source: not modeled, confidence: n/a}
+
+datums:   # at extension = 18.0; datums(extension) gives them at any extension
+  tip: {origin: [18.0, 0, 0], normal: [1, 0, 0], note: "front point of the R2.0 ball (contact point); x = extension"}
+  front_face: {origin: [0, 0, 0], normal: [1, 0, 0]}
+  mount_hole_1: {origin: [-8.5, 16.4, 8.8], normal: [0, 1, 0], diameter: 4.1, through_to_y: -16.4}
+  mount_hole_2: {origin: [-21.0, 16.4, 8.8], normal: [0, 1, 0], diameter: 4.1, through_to_y: -16.4}
+  motor_back: {origin: [-129.0, 0, 0], normal: [-1, 0, 0]}
+  damper_back: {origin: [-143.9, 0, 0], normal: [-1, 0, 0]}
+  cable_exit: {origin: [-89.0, -3.75, 22.2], normal: [0, 0, 1]}
+
+joints:
+  - "mounting: 2 x M4 (or #8) screws through the dia 4.1 holes across the body (32.8 mm grip), into a bracket on either side"
+  - "the BOM note's 3/8 in barrel mount does not appear on this drawing; the drawing shows only the two dia 4.1 through holes"
+  - "tip: R2.0 ball, non-rotating; push only (the maker says it needs a preload and must not pull)"
+  - "cable: 1000 mm to a D-sub DE-15 male (drawing); only the maker's 42.6 mm stub is modeled"
+
+fidelity:
+  compared_to: "maker's STEP in this frame, both at extension = 18.0 (vendor tip group moved by +12.5 mm); also at 5.5 (STEP as modeled) and 30.5"
+  envelope_own_mm: [161.90, 35.00, 77.46]
+  envelope_vendor_mm: [162.10, 35.00, 77.462]
+  envelope_pct_diff: [-0.12, 0.00, 0.00]
+  envelope_at_fully_retracted: "149.40 vs 149.60 mm (-0.13 %); at homed 174.40 vs 174.60 (-0.11 %)"
+  volume_own_mm3: 136602
+  volume_vendor_mm3: 120173
+  volume_ratio_own_over_vendor: 1.137
+  mating_features: "tip on the maker's ball within 0.001 mm at 5.5, 18.0 and 30.5; both mounting-hole axes on the maker's holes (the nearest maker face to each axis point is the dia 4.1 bore wall, 2.05 mm away); front face x = 0 and motor back x = -129.0 are maker faces"
+  over_2_pct: "volume only: own() is solid where the maker's body has the top-cover channel, the bore around the plunger and pockets under the labels. The 0.2 mm in x is a boss on the maker's damper beyond its 143.9 mm face"
+  own_build_s: 0.33
+  valid: true
+
+render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: Thorlabs grants no redistribution; cache only (gitignored), never committed
+  files:
+  - file: etn043210-e0w.step
+    url: https://media.thorlabs.com/globalassets/items/d/dr/drv/drv225/etn043210-e0w.step
+    sha256: 12d9cf912e4d863dbb2330dfb60cd65cc762f7b66d828c1b7a55e8ab0e65de70
+  frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)

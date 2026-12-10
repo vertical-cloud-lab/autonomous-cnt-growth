@@ -1,0 +1,27 @@
+part_number: "TR6"
+vendor: Thorlabs
+manufacturer: Thorlabs
+description: "1/2 in. dia optical post, stainless steel, 8-32 setscrew, 1/4-20 tap, L = 6 in."
+link: https://www.thorlabs.com/item/TR6
+price_usd: {value: 8.66, basis: fetched, date: 2026-12-10}
+used_in: ["design/in-situ C8 (camera post, backlight post)"]
+frame: "+Z along the post axis, origin at the 1/4-20 tapped end face; 8-32 setscrew end at z = 152.4"
+vendor_cad:
+  terms: "Thorlabs offers STEP, DXF, SolidWorks and PDF drawings on the item page without sign-in; no redistribution grant found (2026-12-10): cached, not committed."
+  files:
+    - file: TR6-0338-e0w.step
+      url: https://media.thorlabs.com/globalassets/items/t/tr/tr6/tr6/0338-e0w.step
+      sha256: 3513f6f9f135a3bb8a353977cf168d18a7ee78676a311c72cdf3397c7188d097
+      bytes: 231832
+      to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}, {axis: [0, 0, 1], deg: 90}], translate: [0.002, 0, 0]}
+  drawing: {url: "https://media.thorlabs.com/globalassets/items/t/tr/tr6/tr6/0338-e0w.pdf"}
+reconstruction:
+  - {feature: "diameter x length", value_mm: "12.7 x 152.4", source: "Thorlabs drawing TR6 rev F", confidence: "high"}
+  - {feature: "1/4-20 mounting hole", value_mm: "8.6 deep", source: "Thorlabs drawing TR6", confidence: "high"}
+  - {feature: "3.2 cross hole (ball driver)", value_mm: "near the setscrew end", source: "Thorlabs drawing TR6", confidence: "medium"}
+  - {feature: "SS8E50D 8-32 setscrew proud of the end", value_mm: "5.0 (drawing 4.6 min, 5.3 max; the Thorlabs STEP shows 1.6)", source: "Thorlabs drawing TR6", confidence: "medium"}
+datums:
+  tap_end: {origin: [0, 0, 0], normal: [0, 0, -1], thread: '1/4-20, 8.6 deep', mates: 'thorlabs/SS25S050 (setscrew) into edmund-optics/63-442 post_tap'}
+  stud_end: {origin: [0, 0, 152.4], normal: [0, 0, 1], thread: '8-32 setscrew SS8E50D'}
+  axis: {origin: [0, 0, 0], normal: [0, 0, 1], diameter: 12.7, mates: 'thorlabs/PH6 bore'}
+fidelity_note: "Thorlabs' STEP shows the 8-32 setscrew 1.6 mm proud; Thorlabs' drawing TR6 rev F gives 4.6 to 5.3 mm, which the reconstruction follows (5.0) so the backlight bracket's 8-32 tap gets 5 mm of thread. The post body matches the STEP to 0.1 %."

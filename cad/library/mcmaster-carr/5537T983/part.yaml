@@ -1,0 +1,38 @@
+part_number: "5537T983"
+vendor: McMaster-Carr
+manufacturer: McMaster-Carr (made in the United States per page; zinc-plated steel, natural rubber cushion)
+description: Antislip leveling mount for 30 and 40 mm T-slotted single rail, M8 x 1.25 stem 1-1/4 in., 25 mm base, 750 lb capacity, 7.5 deg swivel
+link: https://www.mcmaster.com/5537T983/
+price_usd: {value: 7.62, unit: each, basis: fetched, date: 2026-12-10, note: "delivers tomorrow (page)"}
+used_in: [design/growth G70g: six legs]
+frame: Floor contact at z = 0, axis +Z; the stem threads into the rail end (tapped M8 x 1.25), held by the jam nut.
+vendor_cad:
+  terms: >-
+    McMaster-Carr offers STEP, IGES and SOLIDWORKS files from the product page's CAD menu (a browser
+    download with no direct URL) and a 3-D viewer model on the page; no redistribution grant found, so
+    nothing from McMaster is committed. The viewer file (glTF binary, meshopt-compressed; decoded by
+    cad/library/mcmaster-carr/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
+    compares against when it is in cad/vendor-cache/mcmaster-carr/<part number>/ (fetched through the
+    blocked-site-search browser: open the product page, the viewer loads the file).
+  files: []          # no STEP with a direct URL; build('auto') uses the reconstruction
+  viewer:
+    file: 5537T983_T-Slotted_Framing.WEBC
+    page: https://www.mcmaster.com/5537T983/
+    sha256: d60d346a586649fa4a6916e52e64f25ff1c782ba4a79d8b524e3db88e9eafe4a
+    bytes: 239840
+    fetched: 2026-12-10
+  drawing:
+    url: https://www.mcmaster.com/5537T983/   # 2-D PDF link on the page
+reconstruction:
+  - {feature: "overall height / base", value_mm: "52.0 / 25.0 dia", source: "McMaster drawing and page (length 2-1/16 in., base 25 mm)", confidence: high}
+  - {feature: "hex", value_mm: "12 across flats, top 20.5 above the floor", source: "McMaster drawing", confidence: high}
+  - {feature: "stem", value_mm: "M8 x 1.25, 31.5 above the hex", source: "McMaster drawing; page stem length 1-1/4 in.", confidence: high}
+  - {feature: "rubber pad / base / cone / collar heights", value_mm: "3.0 / 8.0 / 13.5 / 15.5", source: "drawing at its scale, checked on the viewer model", confidence: medium}
+  - {feature: "jam nut", value_mm: "13 across flats x 6.5", source: "viewer model", confidence: medium}
+key_dimensions:
+  envelope_mm: {reconstruction: "25.0 dia x 52.0", viewer_model: "25.0 dia x 52.0"}
+  volume_mm3: {reconstruction: 8720, viewer_model: 8154, difference_pct: 6.9, note: "thread form and swivel ball interior not drawn"}
+datums:
+  floor: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  stem: {origin: [0, 0, 20.5], axis: [0, 0, 1], thread: "M8 x 1.25", length: 31.5, mates: "mcmaster-carr/5537T902 end_low (tapped)"}
+  rail_end: {origin: [0, 0, 32.5], normal: [0, 0, 1], note: "jam nut top at the default 5.5 mm gap (rail_end_z(gap) for others); 19.5 mm of stem in the leg"}

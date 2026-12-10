@@ -1,0 +1,27 @@
+part_number: "DN-EC1210MN"
+vendor: AutomationDirect
+manufacturer: DINnector (AutomationDirect)
+description: >-
+  DINnector DN-EC1210MN: end cover for DN-T12/DN-T10, gray, pack of 25 (AutomationDirect).
+link: https://www.automationdirect.com/pn/DN-EC1210MN
+price_usd: {value: 17.50, unit: pack of 25, basis: fetched, date: 2026-12-10}
+used_in: [design/growth controls (groups/controls.py)]
+frame: >-
+  DIN-rail device frame: X along the rail (width centered on x = 0), Y up the panel (the rail's center line at y = 0), Z out of the panel; z = 0 is the rail's front (top-hat) face, where the device's back seats.
+vendor_cad:
+  terms: >-
+    AutomationDirect serves its STEP and 2-D drawings at direct URLs without sign-in (ftp.automationdirect.com); no redistribution grant found, so the files are not committed. They are listed under `reference` (not `files`) because their axes differ from this part's frame; cad/library/fidelity_controls.py downloads them into cad/vendor-cache/ and compares extents and volume with the reconstruction.
+  files: []
+  reference:
+    - file: DN-EC1210.STEP
+      url: https://ftp.automationdirect.com/support/drawings/3d/step/DN-EC1210.STEP
+      sha256: 0d9b076d8798c666f713075c32b648f440612ad52c672a154a27a637814a7b14
+      bytes: 114371
+      fetched: 2026-12-10
+  drawing:
+    url: https://ftp.automationdirect.com/support/drawings/2d/DN-EC1210.zip
+reconstruction:
+  - {feature: "outline (12 points)", value_mm: "measured on DN-EC1210.STEP, extruded across 3.5", source: "vendor STEP (sha256 above), DN-T12-A axis convention", confidence: high}
+  - {feature: "envelope", value_mm: "3.5 x 44.0 x 35.0", source: "vendor STEP", confidence: high}
+  - {feature: "ribs and recesses", value_mm: "not reproduced: the solid outline has 2.6 x the STEP's volume", source: "", confidence: n/a}
+datums: "see build.py DATUMS (same numbers)"

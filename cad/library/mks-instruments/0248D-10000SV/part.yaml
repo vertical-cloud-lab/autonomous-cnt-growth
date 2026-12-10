@@ -1,0 +1,57 @@
+vendor: MKS Instruments
+vendor_slug: mks-instruments
+part_number: 0248D-10000SV
+description: 248D proportional solenoid control valve, 10,000 sccm N2 full scale, 1/4 in. Swagelok, Viton (option, not placed)
+link: https://www.mks.com/p/0248D-10000SV
+price_usd: 826 (MKS part page, read 2026-12-10; the page classes it as an Upstream Flow Control Valve)
+bom: [design/growth/bom.csv, G46]
+units: mm
+frame: base (mounting face) at z = 0 facing -z, centered; flow along +x (IN at -x, OUT at +x); coil on top
+cad_source:
+  vendor_step: MKS lists '248D Flow Control Valve 3D Model Files' behind an MKS sign-in; runs never sign in
+  drawing: 248A/B/C instruction manual Figure 3 (https://web.archive.org/web/20240518134657/https://www.idealvac.com/files/manuals/MKS-248ABCman.pdf);
+    the 248D drawing is behind an MKS sign-in, so the 248A/B/C envelope is assumed to carry over
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: footprint; height to the coil nut (B); end to end over the fittings (A), value_mm: 38.1 x 38.1; 85.9; 70.1, source: 'manual Figure 3:
+    1.50 in., 3.38 in., 2.76 in.', confidence: 'high (248A/B/C), medium (248D)'}
+- {name: mounting holes, value_mm: '2 x 10-24 UNC x 7.9 deep, 25.4 apart, across the flow (along y)', source: 'manual Figure 3 bottom view; its
+    orientation relative to the flow is taken from the projection, not stated', confidence: 'high (size, spacing), medium (orientation)'}
+- {name: 'flow-axis height C (shown, not dimensioned)', value_mm: '12.9', source: 'scaled from Figure 3: 60 px at 4.65 px/mm (mean of the 38.1
+    mm body width and B = 85.9 mm on the 1275 x 1650 px page render); the product photo shows the ports low on the block', confidence: medium}
+- {name: body block height incl. 4.0 mm top plate, value_mm: '37.6', source: scaled from Figure 3 (175 px; plate line 18.5 px under the top);
+    the photo shows a separate top plate, confidence: medium}
+- {name: coil diameter; coil nut across corners x height, value_mm: 25.8; 20.2 x 11.8, source: scaled from Figure 3 (120 px; 94 x 55 px); coil-to-body
+    ratio checked on the product photo, confidence: medium}
+- {name: 4 socket-head cap screws at the top-plate corners, value_mm: 'heads 7.9 x 4.8 at x, y = +/-14.4', source: 'Figure 3 draws two knurled
+    heads 8.1 x 5.2 mm at x = +/-14.4; the photo shows four, one per corner; No. 10 head size assumed', confidence: 'medium (positions), low (size)'}
+- {name: 'Swagelok fittings: 9/16 in. hex body 7.5 long, nut 8.5 long', value_mm: 14.29 AF, source: agent-proposed split of A (16.0 mm per side);
+    the product photo shows the VCR version, confidence: low}
+- {name: orifice plug under the coil, value_mm: '12.7 diameter, slotted', source: scaled from Figure 3 bottom view (60 px), confidence: low}
+datums:
+  base: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'mounting face: 2 x 10-24 on 25.4 across the flow (along y); needs a 15.7
+      mm access hole under the orifice'}
+  port_in: {origin: [-35.05, 0, 12.9], normal: [-1, 0, 0], xref: [0, 0, 1], note: 1/4 in. Swagelok nut face (IN)}
+  port_out: {origin: [35.05, 0, 12.9], normal: [1, 0, 0], xref: [0, 0, 1], note: 1/4 in. Swagelok nut face (OUT)}
+joints:
+- 1/4 in. Swagelok tube ends; mounting plate needs a 15.7 mm access hole under the orifice (manual)
+- 'if G46 is taken: downstream of the cell, before the pump (MKS to confirm the 248 works downstream; G46 note)'
+photo_and_video_refs:
+- 'MKS product photo of the 248 valve (https://api.p1.mks.com/medias/sys_master/DefaultCelumAssetsFolder/hf1/hc5/9897337520158/PC248_400w/PC248-400w.jpg,
+  viewed 2026-12-10, not committed): block with a separate top plate and four corner cap screws, black coil, hex coil nut, ports low on the block'
+fidelity:
+  compared_to: the numbers printed on the maker's drawing, measured on the reconstruction by /tmp-only script fidelity.py (bounding box, sections,
+    cylinder faces, hole axes)
+  checks:
+  - {name: end to end over the fittings (A), stated_mm: 70.1, model_mm: 70.1, diff_pct: 0.0, mating: true}
+  - {name: footprint, stated_mm: 38.1, model_mm: 38.1, diff_pct: 0.0, mating: true}
+  - {name: height to the coil nut (B), stated_mm: 85.9, model_mm: 85.9, diff_pct: 0.0, mating: false}
+  - {name: mounting holes apart (1.00 in.), stated_mm: 25.4, model_mm: 25.4, diff_pct: 0.0, mating: true}
+  result: 4 stated dimensions, largest difference 0.00 % (target under 2 %)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: internal orifice and plunger not drawn; 248D outline assumed equal to the 248A/B/C; C, body, coil, nut and screw sizes scaled
+    from a figure that is not dimensioned for them (medium confidence); the FLOW engraving is not drawn
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: MKS lists '248D Flow Control Valve 3D Model Files' behind an MKS sign-in; runs never sign in
+  files: []

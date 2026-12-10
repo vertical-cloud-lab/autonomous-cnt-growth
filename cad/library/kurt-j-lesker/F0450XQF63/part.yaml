@@ -1,0 +1,47 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: F0450XQF63
+description: Full nipple adapter, 304 stainless, DN63CF (4.50 in. OD) fixed flange to ISO63-K, 2.5 in. tube, 4.31 in. overall
+link: https://www.lesker.com/flanges/adapters-flanged-1/part/f0450xqf63
+price_usd: 294.55 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G35]
+units: mm
+frame: DN63CF face at z = 0 facing +z; ISO63-K face at z = -109.474 facing -z
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: 'none: the page has no dimensional drawing (its drawing link returns Lesker''s placeholder image)'
+  spec_table: https://www.lesker.com/flanges/adapters-flanged-1/part/f0450xqf63
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: overall length, value_mm: '109.474', source: 'Lesker spec table: 4.31 in.', confidence: high}
+- {name: tube OD x wall, value_mm: 63.5 x 1.651, source: spec table (2.5 in.); wall agent-proposed, confidence: 'high (OD), low (wall)'}
+- {name: DN63CF flange OD, value_mm: '114.30', source: 'Lesker spec table: DN63CF (4.50 in. / 114.30 mm OD)', confidence: high}
+- {name: DN63CF flange thickness, value_mm: '17.272', source: 'Lesker F0450X000N and RF450X275 spec tables: 0.68 in.', confidence: high}
+- {name: 'DN63CF bolt circle, clearance holes', value_mm: '92.151; 8 x 8.433, straddling the axes', source: Lesker F0450X000N spec table, confidence: high}
+- {name: CF knife edge and gasket recess, value_mm: 'recess = gasket OD + 0.30, 1.0 deep; 90 deg knife 0.5 high', source: 'agent-proposed: Lesker''s
+    CF technical note shows the geometry without numbers', confidence: low}
+- {name: ISO63-K flange OD and thickness, value_mm: 95.00; 11.938, source: Lesker QF63-BK and QF63-SWK spec tables, confidence: high}
+- {name: claw groove in the ISO-K rim, value_mm: 'radius 2.2 groove at the OD, 1.0 behind mid-thickness', source: agent-proposed (ISO 1609 not
+    consulted), confidence: low}
+datums:
+  cf_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: DN63CF fixed flange}
+  iso_face: {origin: [0, 0, -109.474], normal: [0, 0, -1], xref: [1, 0, 0], note: ISO63-K clamp flange}
+joints:
+- DN63CF joint to the cross's -y port (GA-0450, 8 x HBS31224200)
+- 'ISO63 joint to the gate valve: QF63-SAVR centering ring and 4 QF-SSC-ALM claws on the valve''s tapped ISO-F face'
+fidelity:
+  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
+    box, sections, cylinder faces, hole axes)
+  checks:
+  - {name: overall length, stated_mm: 109.474, model_mm: 109.474, diff_pct: 0.0, mating: true}
+  - {name: DN63CF flange OD, stated_mm: 114.3, model_mm: 114.3, diff_pct: 0.0, mating: true}
+  - {name: ISO63-K flange OD, stated_mm: 95.0, model_mm: 95.0, diff_pct: 0.0, mating: true}
+  result: 3 stated dimensions, largest difference 0.00 % (target under 2 %)
+  visual_check: render compared with Lesker's product photo
+  not_faithful: no drawing on the page; the ISO-K claw groove follows the standard's shape with agent-proposed numbers
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/F0450XQF63/ and list it under vendor_cad.files (file, sha256,
+    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  files: []

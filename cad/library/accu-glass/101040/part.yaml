@@ -1,0 +1,33 @@
+vendor: Accu-Glass Products
+vendor_slug: accu-glass
+part_number: "101040"
+description: "Air service cable assembly, 9D, 9 way, standard molded male/female D-type connectors on both ends, 10 ft long"
+link: https://www.accuglassproducts.com/subminiature-d/air-cables-components/9d-air-service-cable-assembly
+bom: [design/mechanical/bom.csv M23c (air-side cable from the 9D-K40)]
+price_usd: "98.00 (9D-K40 product page, related products, read 2026-12-09)"
+units: mm
+frame: "axis z; z = 0 the mating face; hood and cable toward -z"
+
+cad_source:
+  vendor_step: none
+  drawing: none offered
+  own_model: "build.py own(cable): generic molded DE-9 hood envelope (3, low): not checked against a photo of this part"
+
+dimensions:
+  - {name: hood, value_mm: "31 x 16 x 38", source: "assumed (generic molded DE-9)", confidence: low}
+  - {name: cable diameter, value_mm: 6.0, source: assumed, confidence: low}
+  - {name: cable length, value_mm: 3048, source: "product page (10 ft)", confidence: high}
+
+datums:
+  mating_face: {origin: [0, 0, 0], normal: [0, 0, 1]}
+  cable_exit: {origin: [0, 0, -50], normal: [0, 0, -1]}
+
+joints:
+  - "plugs onto the 9D-K40's air-side male shell; jackscrews not modeled"
+
+fidelity:
+  compared_to: "nothing: envelope only (no drawing, STEP or photo used)"
+
+vendor_cad:
+  terms: none
+  files: []

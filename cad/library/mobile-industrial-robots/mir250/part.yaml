@@ -1,0 +1,45 @@
+vendor: MiR / Universal Robots authorized distributor (inside the MC250 package, BOM R1; alone as R1b)
+part_number: MiR250
+manufacturer: Mobile Industrial Robots (Teradyne Robotics)
+bom_lines: [R1, R1b]
+link: https://mobile-industrial-robots.com/products/robots/mir250
+model_part: mir250_base
+summary: >
+  Autonomous mobile robot, 800 x 580 x 300 mm. The body geometry is DFKI's MiR250 mesh; the wheel and caster
+  positions come from DFKI's URDF and set the support polygon for the tip-over check.
+
+cad_source:
+  - id: dfki-mir-robot
+    what: MiR250 body meshes (visual and collision STL), caster fork mesh, wheel and caster positions, base mass
+    url: https://github.com/DFKI-NI/mir_robot/tree/0f32785392019e19dc8919e573f63ab3c85b5c0c/mir_description
+    files:
+      meshes/visual/mir_250_base.stl: 4c9979fdf96bf03157b417a5858394bfe6bc2aff6ecb465619c52711033c96a4
+      meshes/collision/mir_250_base.stl: 7ebf7cf1b927fe4a5c476d469e8bb24511ccfe07c1333ded603dd41ab1844400
+      meshes/visual/caster_wheel_base.stl: 59d8836ee92161648630d93b9827fd8d2a8b9337026b9b93a650af185612cf03
+      urdf/include/mir_v1.urdf.xacro: wheel and caster properties for mir_type == 'mir_250'
+    terms: BSD-3-Clause (DFKI's repository; the meshes' own origin is not stated). Fetched at run time into
+      cad/vendor-cache/, not committed.
+  - id: mir250-spec
+    what: footprint, height, mass, docking tolerance
+    url: https://mobile-industrial-robots.com/products/robots/mir250/specifications
+    note: read 2026-12-09 (robotics README section 4.6)
+
+dimensions:
+  footprint: {value: "800 x 580", unit: mm, source: "mir250-spec; DFKI mesh 800.3 x 580.3", confidence: high}
+  height: {value: 300, unit: mm, source: "mir250-spec; DFKI mesh top at 303 (top-plate features)", confidence: high}
+  drive_wheels: {value: "Ø200 x 38, at y = ±201.5, 4.485 forward of the footprint center", source: "dfki-mir-robot mir_act_wheel_radius 0.100, _width 0.038, _dy 0.2015, _dx -0.004485", confidence: medium}
+  casters: {value: "Ø125 x 32, swivel axes at x = +303.7 and -296.0, y = ±188.0, trail 38.2", source: "dfki-mir-robot mir_caster_wheel_*, mir_front/back_caster_wheel_base_dx, _dy", confidence: medium}
+  body_bands: {value: "skirt 746 x 524 to z 120; bands 780 x 560; light-strip groove 686 x 456 at z 190 to 215; lip 800 x 580 at z 285 to 295", source: "sections of the DFKI mesh", confidence: medium}
+  mass: {value: 97, unit: kg, source: "dfki-mir-robot mir_base_mass (MiR's sheet: 94 kg per robotics PARAMS)", confidence: medium}
+
+datums:
+  floor_center: {point: [0, 0, 0], axis: [0, 0, 1], note: robot frame origin, +x forward}
+  top_surface: {point: [0, 0, 300], axis: [0, 0, 1], note: "top-module interface: 4 x M8 at (+/-235, +/-145), 470 x 290 mm, 18 Nm (MiR250 User Guide 2.1 fig. 15.1, https://supportportal.mobile-industrial-robots.com/support-files/manuals/HTML/en/mir250_user_guide_2.1/Content/_Resources/pdf/MiR250%20User%20Guide%202.1_en.pdf); mates enabled-robotics/102450 mir_interface"}
+
+fidelity:
+  - feature: footprint
+    model: "800 x 580"
+    reference: "DFKI mesh 800.3 x 580.3 (0.05 %)"
+  - feature: height
+    model: 303
+    reference: "DFKI mesh 303.0; MiR 300 (1 %)"

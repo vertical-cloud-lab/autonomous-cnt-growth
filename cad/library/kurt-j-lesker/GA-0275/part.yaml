@@ -1,0 +1,37 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: GA-0275
+description: Copper gasket, OFHC, DN40CF (2.75 in. OD), 1.895 in. OD, 1.450 in. ID, 0.08 in. thick, pack of 10
+link: https://www.lesker.com/flanges/hardware-cf-gaskets/part/ga-0275
+price_usd: 34.40 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G65]
+units: mm
+frame: 'installed: the joint''s mid-plane at z = 0 (render: as sold, z = 0 to 2.03)'
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: https://www.lesker.com/part/api/GA-0275.svg
+  spec_table: https://www.lesker.com/flanges/hardware-cf-gaskets/part/ga-0275
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: OD x ID x thickness, value_mm: 48.13 x 36.83 x 2.03, source: 'Lesker spec table and drawing GA-0275.svg: 1.895 x 1.450 x 0.08 in.', confidence: high}
+- {name: knife-edge grooves when installed, value_mm: 0.5 deep each side, source: agent-proposed (CF technical note), confidence: low}
+datums:
+  mid_plane: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'installed: the joint''s flange faces meet here'}
+joints:
+- between two DN40CF knife edges
+fidelity:
+  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
+    box, sections, cylinder faces, hole axes)
+  checks:
+  - {name: gasket OD, stated_mm: 48.133, model_mm: 48.133, diff_pct: 0.0, mating: true}
+  - {name: gasket ID, stated_mm: 36.83, model_mm: 36.83, diff_pct: 0.0, mating: true}
+  - {name: thickness, stated_mm: 2.0, model_mm: 2.03, diff_pct: 1.5, mating: true}
+  result: 3 stated dimensions, largest difference 1.50 % (target under 2 %)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: none
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/GA-0275/ and list it under vendor_cad.files (file, sha256, to_part_frame);
+    build(''auto'') then returns it instead of the reconstruction'
+  files: []

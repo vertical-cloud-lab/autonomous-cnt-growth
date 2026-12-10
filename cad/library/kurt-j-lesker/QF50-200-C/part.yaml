@@ -1,0 +1,41 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: QF50-200-C
+description: "KF50 (ISO NW50) clamp, cast aluminum, hinged, wing nut"
+link: https://www.lesker.com/flanges/hardware-kf-clamps-machined/part/qf50-200-c
+price_usd: 16.60 (Lesker page, read 2026-12-10)
+bom: [design/mechanical/bom.csv, in-situ probe]
+units: mm
+frame: see build.py docstring
+
+cad_source:
+  vendor_step: "not downloaded: Lesker's STEP and DXF need an account login ('Log in to download files'), and runs never sign in"
+  drawing: "none: the page's drawing link returns a placeholder image (checked 2026-12-10)"
+  own_model: build.py own(), reconstruction from the page's dimensions and the ISO-KF profile in ../_kf.py
+  flange_profile:
+    source: "rim 3.0 mm, 15 degree taper, hub radius and the ring-lip seat measured on Accu-Glass's own KF40 STEP files (cad/library/accu-glass/112056 and 100201, cached 2026-12-10); KF50 rim, taper and gap as KF40 (ISO 2861 keeps them), KF50 seat assumed"
+    confidence: high (KF40 profile), medium (KF50 profile), low (KF50 ring seat)
+
+dimensions:
+  - {name: clamp groove bottom diameter, value_mm: "75.43", source: "flange OD 74.93 (Lesker page) + 0.5", confidence: medium}
+  - {name: groove flank angle, value_mm: "15 deg", source: "ISO 2861", confidence: high}
+  - {name: ring wall, width, hinge and wing nut, value_mm: "7.0 wall, 20.0 wide", source: "product photos; not dimensioned", confidence: low}
+
+datums:
+  joint_plane: {origin: [0, 0, 0], normal: [0, 0, 1]}
+  wing_nut: {origin: [0, 68.5, 0], normal: [0, 1, 0]}
+  hinge: {origin: [0, -49.5, 0], normal: [0, 0, 1]}
+
+joints:
+  - "closes over two KF50 flange rims and a QF50-200-SRV centering ring; hand-tight wing nut"
+
+fidelity:
+  compared_to: Lesker page dimensions; flange profile against the Accu-Glass KF40 vendor STEP
+  result: "page and drawing dimensions reproduced exactly (0 %); KF40 flange OD, rim and taper within 0.1 mm of the Accu-Glass STEP"
+  not_faithful: "details Lesker does not publish without a login (cast clamp outline, weld beads, O-ring section) are drawn from photos or the standard, low confidence; none of them sets a fit in the model"
+
+render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  files: []

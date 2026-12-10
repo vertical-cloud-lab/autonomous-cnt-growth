@@ -1,0 +1,30 @@
+part_number: "WP-532X-F13-C-IC"
+vendor: Wasatch Photonics
+manufacturer: Wasatch Photonics
+description: "Raman spectrometer, 532 nm, f/1.3, TEC-cooled, fiber input (270-4250 cm-1, 11 cm-1)"
+link: https://wasatchphotonics.com/product/wp-532x-series-raman-spectrometer/
+link_note: "series page; Wasatch publishes no separate page per configuration"
+price_usd: {basis: "quote only", date: 2026-12-10}
+used_in: ["design/in-situ C22 (OPT-5 Raman, option)"]
+frame: "Origin at the center of the base; +X away from the fiber-input end (end face at x = -121.65); +Z up."
+vendor_cad:
+  terms: >-
+    Wasatch's drawing and STEP say proprietary, reproduction prohibited: cached for local checks only,
+    never committed, never rendered into committed images.
+  files:
+    - file: WP-532X-F13-C-IC.STEP
+      url: https://wasatchphotonics.com/wp-content/uploads/step/WP-532X-F13-C-IC.STEP
+      sha256: 15d1f80e50c70908366cbf42a7df91d2189db6c939cdd3001273f7570348874c
+      bytes: 21793059
+      # Wasatch's file: X along the length (housing -112.6 to 130.6), Y up, Z across (+/-86)
+      to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}], translate: [-9.0, 0, 0]}
+  drawing: {url: "https://wasatchphotonics.com/wp-content/uploads/2026/11/WP-532X-F13-C-IC.pdf"}
+reconstruction:
+  - {feature: "243.3 x 172.0 x 60.0", source: "Wasatch drawing (as read 2026-12-10)", confidence: "high"}
+  - {feature: "SMA 905 input 26.5 from a side edge, 24.2 up", source: "Wasatch drawing; side not confirmed", confidence: "medium"}
+  - {feature: "3 x M6 base taps at (83.5, 160), (198.5, 160), (228.5, 20) from the input end and side edge", source: "Wasatch drawing", confidence: "medium"}
+  - {feature: "four feet, 8.8 dia x 2.0 (1.73 below the base) at x +/-105, y +/-77", source: "Wasatch STEP (dimensions read off the vendor file)", confidence: "high"}
+  - {feature: "+X end connector block 15.9 x 11.1 x 11.0, 1.5 past the end", source: "Wasatch STEP (dimensions read off the vendor file)", confidence: "high"}
+datums:
+  base: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  fiber_input: {origin: [-121.65, -59.5, 24.2], normal: [-1, 0, 0], connector: "SMA 905"}

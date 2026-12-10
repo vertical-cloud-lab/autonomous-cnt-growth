@@ -1,0 +1,27 @@
+part_number: "PH6"
+vendor: Thorlabs
+manufacturer: Thorlabs
+description: "1/2 in. post holder, spring-loaded hex-locking thumbscrew, L = 6 in."
+link: https://www.thorlabs.com/item/PH6
+price_usd: {value: 15.73, basis: fetched, date: 2026-12-10}
+used_in: ["design/in-situ C8"]
+frame: "+Z up along the bore, origin at the center of the bottom face, thumbscrew toward +X"
+vendor_cad:
+  terms: "Thorlabs offers STEP, DXF, SolidWorks and PDF drawings on the item page without sign-in; no redistribution grant found (2026-12-10): cached, not committed."
+  files:
+    - file: PH6-0499-e0w.step
+      url: https://media.thorlabs.com/globalassets/items/p/ph/ph6/ph6/0499-e0w.step
+      sha256: f2ad951139db6ccb48d140387bab2b102067764884894c93a1431383df94c850
+      bytes: 2124785
+      to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}, {axis: [0, 0, 1], deg: 90}], translate: [0, 0, 76.2]}   # fixed 2026-12-10: was 10.4 off-axis with the thumbscrew mirrored
+  drawing: {url: "https://media.thorlabs.com/globalassets/items/p/ph/ph6/ph6/0499-e0w.pdf"}
+reconstruction:
+  - {feature: "body", value_mm: "25.0 dia x 152.4", source: "Thorlabs drawing PH6 rev E", confidence: "high"}
+  - {feature: "bore for TR posts", value_mm: "12.8 dia x 145.5 deep", source: "Thorlabs drawing PH6", confidence: "high"}
+  - {feature: "1/4-20 tapped through hole in the bottom", value_mm: "", source: "Thorlabs drawing PH6", confidence: "high"}
+  - {feature: "thumbscrew", value_mm: "14.5 dia x 7.9 at 139.7 from the bottom", source: "Thorlabs drawing PH6", confidence: "high"}
+  - {feature: "thumbscrew stand-off from the body", value_mm: "10.41 overall", source: "measured on the Thorlabs STEP", confidence: "medium"}
+datums:
+  bottom: {origin: [0, 0, 0], normal: [0, 0, -1], thread: '1/4-20 tapped thru', mates: 'thorlabs/BA2 top (1/4-20 cap screw up through the base)'}
+  bore: {origin: [0, 0, 152.4], normal: [0, 0, 1], diameter: 12.8, depth: 145.5, mates: 'thorlabs/TR6 axis'}
+  thumbscrew: {origin: [12.5, 0, 139.7], normal: [1, 0, 0], note: '3/16 in. hex; keep a hex-key path clear'}

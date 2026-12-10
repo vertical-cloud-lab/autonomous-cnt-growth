@@ -1,0 +1,81 @@
+vendor: Thorlabs
+vendor_slug: thorlabs
+part_number: KB25/M
+description: "25 x 25 mm magnetic kinematic base, metric: bottom plate KBB25/M (3 dowel seats, 2 magnets) and top plate KBT25/M (3 steel balls, 2 magnets), centered M4 counterbores"
+link: https://www.thorlabs.com/thorproduct.cfm?partnumber=KB25/M
+bom: [design/mechanical/bom.csv M16 (magnetic kinematic base for the specimen carrier, qty 2)]
+price_usd: "86.79 (design/mechanical/bom.csv, product page read 2026-12-09, Available Today, lead 1-3 days)"
+units: mm
+frame: "z up, origin at the center of the bottom plate's bottom face, top plate seated; +y points at the single ball / dowel seat, the other two at the -y corners (drawing top view); magnets on the x axis"
+
+cad_source:
+  vendor_step:
+    url: https://media.thorlabs.com/globalassets/items/k/kb/kb2/kb25_m/3701-e0w.step
+    file: cad/vendor-cache/thorlabs/KB25_M/3701-e0w.step
+    sha256: 722432435779eae8c20875609452dbba79f6bdf3d969e538d5bb4ed5044c4971
+    fetched: 2026-12-10
+    terms: "Thorlabs grants no redistribution; cache only (gitignored), never committed"
+    contents: "15 solids: 2 plates, 4 magnets, 3 balls, 6 dowel pins"
+    transform: "x = x_m + 3.842, y = 11.7735 - z_m, z = y_m + 17.393 (a 90 degree turn about x, then a move)"
+  drawing:
+    url: https://media.thorlabs.com/globalassets/items/k/kb/kb2/kb25_m/3701-e0w.pdf
+    title: "25mm KINEMATIC BASE, item KB25/M, rev C, 0.02 kg"
+    sha256: a0b5dcf0b4c4ee3f4b861283d608a743ce83a7f7a9ead13716d4db3aecc5982f
+    fetched: 2026-12-10
+    terms: "FOR INFORMATION ONLY, NOT FOR MANUFACTURING PURPOSES, copyright Thorlabs; not committed, cited by URL"
+  own_model: "build.py own(), reconstruction from the drawing (2), with positions and depths read from the maker's STEP (1); two solids in one compound"
+
+dimensions:
+  - {name: plate size, value_mm: "25.0 x 25.0", source: "drawing (STEP 24.994)", confidence: high}
+  - {name: seated height, value_mm: 12.66, source: "STEP 12.659 (drawing 12.7)", confidence: high}
+  - {name: plate thickness, value_mm: 6.10, source: STEP, confidence: high}
+  - {name: gap between seated plates, value_mm: 0.46, source: STEP, confidence: high}
+  - {name: M4 clearance / counterbore, value_mm: "dia 4.78 / dia 7.95", source: STEP, confidence: high}
+  - {name: counterbore head seats, value_mm: "z 1.78 (bottom plate, facing up), z 10.88 (top plate, facing down)", source: STEP, confidence: high}
+  - {name: magnets, value_mm: "dia 6.35 at (+-7.37, 0), 0.32 below each mating face", source: STEP, confidence: high}
+  - {name: balls, value_mm: "dia 4.76 (3/16 in) at (0, 8.64), (+-8.13, -8.13), centers z 7.94", source: STEP, confidence: high}
+  - {name: dowel pins, value_mm: "dia 1.59 x 6.35, two per seat, 4.32 apart, radial", source: STEP, confidence: high}
+
+features:
+  - {feature: two plates with 0.25 mm edge chamfers and the top bevel, source: "drawing and STEP", confidence: high}
+  - {feature: "centered M4 counterbores (bottom plate from the top, top plate from the bottom)", source: "drawing and STEP", confidence: high}
+  - {feature: "3 dowel seats (pocket + 2 radial pins) and 3 balls", source: "drawing and STEP", confidence: high}
+  - {feature: "magnet recesses (magnets themselves merged into the plates)", source: STEP, confidence: high}
+  - {feature: "engraved HIGH LOAD MOUNTING REGION triangle, metric mark", source: not modeled, confidence: n/a}
+
+datums:
+  bottom_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  top_face: {origin: [0, 0, 12.663], normal: [0, 0, 1]}
+  bottom_plate_m4_cbore: {origin: [0, 0, 1.78], normal: [0, 0, 1], points: [[0, 0, 1.78]], note: "head seat; M4 (#8) cap screw down into the table"}
+  top_plate_m4_cbore: {origin: [0, 0, 10.88], normal: [0, 0, -1], points: [[0, 0, 12.663]], note: "head seat facing down; M4 cap screw up through the top face into the carried part"}
+  kinematic_balls: {origin: [0, 0, 7.943], normal: [0, 0, -1], points: [[0, 8.64, 7.943], [-8.13, -8.13, 7.943], [8.13, -8.13, 7.943]]}
+  magnets: {origin: [0, 0, 6.10], normal: [0, 0, 1], points: [[-7.37, 0, 6.10], [7.37, 0, 6.10]]}
+  top_plate_bottom: {origin: [0, 0, 6.563], normal: [0, 0, -1]}
+
+joints:
+  - "bottom plate to the table or carrier: one M4 (#8) cap screw through the center counterbore (drawing)"
+  - "top plate to the carried part: one M4 cap screw from below, head in the top plate's counterbore (drawing)"
+  - "kinematic: 3 balls in 3 dowel-pin seats, held by 2 magnet pairs; keep the carried part's center of gravity inside the drawing's mounting triangle"
+
+fidelity:
+  compared_to: "maker's STEP in this frame"
+  envelope_own_mm: [25.00, 25.00, 12.663]
+  envelope_vendor_mm: [24.994, 24.994, 12.659]
+  envelope_pct_diff: [0.03, 0.03, 0.03]
+  volume_own_mm3: 7072
+  volume_vendor_mm3: 7040
+  volume_ratio_own_over_vendor: 1.005
+  mating_features: "center hole axes 0.000 mm, ball and magnet centers within 0.004 mm, bottom and top faces within 0.004 mm"
+  over_2_pct: none
+  own_build_s: 0.40
+  valid: true
+
+render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: Thorlabs grants no redistribution; cache only (gitignored), never committed
+  files:
+  - file: 3701-e0w.step
+    url: https://media.thorlabs.com/globalassets/items/k/kb/kb2/kb25_m/3701-e0w.step
+    sha256: 722432435779eae8c20875609452dbba79f6bdf3d969e538d5bb4ed5044c4971
+  frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)

@@ -1,6 +1,6 @@
 ---
 name: draft-feedback
-description: Constructive feedback on a draft of the NSF MRI proposal, or one section of it, from three colleague voices (a CNT growth co-investigator, an instrument builder and an MRI-experienced colleague), ending in a triaged list of what to fix next. Checks the central question, why a custom instrument rather than a commercial CVD system, the budget-to-BOM trace, the management plan and the risks, without rewriting the authors' voice. Placeholders and TBD numbers are known open items, not defects. Use while Rob and Sterling are drafting, after a section is rewritten, or when asked what to work on next; use mock-reviewer once the draft is close to final.
+description: Constructive feedback on a draft of the NSF MRI proposal, or one section of it, from three colleague voices (a CNT growth co-investigator, an instrument builder and an MRI-experienced colleague), ending in a triaged list of what to fix next. Checks the central question, why a custom instrument rather than a commercial CVD system, the budget-to-BOM trace, the management plan, the risks and the fit with the FY 2028 national R&D priorities memo (M-26-16) without overreach, without rewriting the authors' voice. Placeholders and TBD numbers are known open items, not defects. Use while Rob and Sterling are drafting, after a section is rewritten, or when asked what to work on next; use mock-reviewer once the draft is close to final.
 ---
 
 # Draft feedback
@@ -12,16 +12,19 @@ mock-reviewer. The answer to give is: what should the next drafting session fix?
 
 1. **Read before writing:** the draft under `proposal/`; `proposal/canonical.yaml`; the science
    questions and the central question in `requirements/questions.yaml`; `requirements/requirements.yaml`
-   and `requirements/risks.csv`; `bom/summary.md`; `decisions/decisions.csv`; and
-   [`nsf-27-500.md`](../proposal-consistency-check/nsf-27-500.md). Run the proposal-consistency-check
-   script first and fold its errors into the triage instead of redoing arithmetic by hand.
+   and `requirements/risks.csv`; `bom/summary.md`; `decisions/decisions.csv`;
+   [`nsf-27-500.md`](../proposal-consistency-check/nsf-27-500.md); and
+   [`proposal/national-priorities.md`](../../../proposal/national-priorities.md). Run both
+   proposal-consistency-check scripts (`check_consistency.py`, `check_memo_quotes.py`) first and fold
+   their errors into the triage instead of redoing arithmetic or quote checks by hand.
 2. **Inventory placeholders first.** TBD numbers, empty figure boxes, "quote pending" and sections not
    yet written go under *Known open items*. Flag a placeholder only when it overclaims, would reach
    the submitted PDF, or breaks a reference.
 3. **Flag overclaiming even in a draft:** a render or simulation described as built or measured
    hardware; a `quote-placeholder` or `estimate` price described as a quote; a capability that no
    requirement or proof-of-concept test supports; "autonomous" or "AI-native" with no description of
-   what the software decides and what people approve.
+   what the software decides and what people approve; anything on the "does not deliver" list in
+   section 4 of `proposal/national-priorities.md`.
 4. **Do not rewrite.** Quote the sentence, say what is wrong, say in one sentence how to fix it. Offer
    at most one example rewrite per item, marked as a suggestion. Rob is the PI: his framing of the
    science stands unless it is wrong, and then say why.
@@ -29,7 +32,7 @@ mock-reviewer. The answer to give is: what should the next drafting session fix?
 6. **Public repo:** quote no confidential prices, unpublished results from Rob's group or personal
    details in the feedback file.
 
-## The five things every pass checks
+## The six things every pass checks
 
 1. **Central question.** Is it stated on the first page, in one sentence, as a question that only
    this instrument can answer? Does every research activity trace to a science question (`SQ-nn`)?
@@ -50,6 +53,14 @@ mock-reviewer. The answer to give is: what should the next drafting session fix?
 5. **Risks.** Technical, schedule, budget and safety risks from `requirements/risks.csv`, each with a
    mitigation. Flammable gas at high temperature is visible, with BYU's safety review named for
    Level II and III risks; nothing safety-related is left only to software.
+6. **National priorities.** Where the draft invokes the memo (M-26-16): the quote is exact with its
+   page (`check_memo_quotes.py`), it comes from a section that fits (section 3 of
+   `national-priorities.md`) and is read in its context, and evidence sits next to it (a
+   requirement, a test, a dataset, a number of students). The AI is justified by the science
+   questions, since the memo asks for "clear justification for why the problem requires AI-specific
+   methods" (M-26-16, p. 5). One or two quotes in the Project Description are plenty. A missing fit
+   statement is a high-value next edit, never a blocker; overreach on cost share or
+   commercialization is a blocker (NSF 27-500).
 
 ## The panel
 
@@ -68,7 +79,8 @@ All three read the whole draft. No real names; these are roles.
   page limits, the supplementary documents (operations and maintenance letter, itemized quotes,
   partner letters only if there are partners, no letters from potential users), the multi-user plan
   and named major users, external users if over $1.4 million, Results of Prior NSF Support, the
-  generative-AI statement NSF encourages, and the BYU routing date. Asks: "What would bounce this or
+  generative-AI statement NSF encourages, the national-priority sentence the MRI page welcomes
+  (accurate, with its page), and the BYU routing date. Asks: "What would bounce this or
   make the program officer write back?"
 
 Each colleague gives three short lists, with no grades:
@@ -129,3 +141,5 @@ proposal-consistency-check. Making the edits: proposal-editor.
   placeholders as known open items, the fix-first / good / questions format and the four-way triage.
   Adapted from a DOE topic to an NSF MRI development proposal, with the five checks above.
 - NSF 27-500 and PAPPG 24-1, summarized in [`nsf-27-500.md`](../proposal-consistency-check/nsf-27-500.md).
+- OSTP and OMB, M-26-16 (FY 2028 R&D priorities), mapped to this proposal in
+  [`proposal/national-priorities.md`](../../../proposal/national-priorities.md).

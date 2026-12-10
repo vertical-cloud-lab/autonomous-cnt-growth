@@ -9,3 +9,6 @@ __pycache__/
 
 # Files that must not be public (CLAUDE.md, provenance skill)
 private/
+
+# Vendor CAD downloaded at run time; committed only where the vendor terms allow (cad/library/*/*/part.yaml)
+cad/vendor-cache/

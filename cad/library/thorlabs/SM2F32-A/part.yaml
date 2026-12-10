@@ -1,0 +1,78 @@
+vendor: Thorlabs
+vendor_slug: thorlabs
+part_number: SM2F32-A
+description: "Adjustable collimation adapter for Thorlabs mounted LEDs: SM2 zoom housing with an ACL50832U-A aspheric condenser (2 in., f = 32 mm, AR 350-700 nm), 20 mm focus adjustment, locking setscrew; SM1A2 (SM1 external) adapter on the LED side, M62 x 0.75 external / SM2 internal adapter on the output"
+link: https://www.thorlabs.com/thorproduct.cfm?partnumber=SM2F32-A
+bom: [design/mechanical/bom.csv M10c (collimation adapter for the M10 backlight LED)]
+price_usd: 335.56 (product page, read 2026-12-09; 'In Stock Overseas', 3-4 weeks)
+units: mm
+frame: "z along the optical axis, toward the object (away from the LED); origin on the axis at the SM1A2 flange face that seats on the LED's housing face; SM1 thread back to z = -3.05; output face at z = 84.82; locking setscrew on +y"
+
+what_it_is: "Not a fixed condenser: an adjustable collimator. Turning the knurled ring moves the 2 in. aspheric condenser over 20 mm (drawing note 1) to collimate (or slightly focus) the LED; a 2 mm hex setscrew locks it. Clear aperture 47.0 mm. The BOM's description (SM2 adjustable collimation adapter, AR 350-700 nm) is right."
+
+cad_source:
+  vendor_step:
+    url: https://media.thorlabs.com/globalassets/items/s/sm/sm2/sm2f32-a/mtn006603-e0w.step
+    file: cad/vendor-cache/thorlabs/SM2F32-A/mtn006603-e0w.step
+    sha256: 02bf2b3f009ee9bb37d99bdddfa97fc4934d3af4d4f5412b1013221c345e9b22
+    fetched: 2026-12-09
+    terms: "Thorlabs CAD; no redistribution license (the drawings say reproduction is prohibited): cached, not committed"
+    load_time_s: 2.5
+  drawing:
+    url: https://media.thorlabs.com/globalassets/items/s/sm/sm2/sm2f32-a/mtn006603-e0w.pdf
+    title: "ADJUSTABLE COLLIMATION OPTIC FOR VIS, item SM2F32-A, rev A (2016-06-06), section A-A and expanded view"
+    sha256: 2c3d8c1c4b62b1de629c0759a006752eb04ebac4f6f8db180262e0f78645d54b
+    fetched: 2026-12-10
+    terms: "copyright Thorlabs, for information only; not committed, cited by URL"
+  own_model: build.py own(), reconstruction from the drawing (1) and the vendor STEP (2)
+
+dimensions:
+  - {name: adjustment ring diameter, value_mm: 74.5, inch: 2.93, source: drawing, confidence: high}
+  - {name: overall length (SM1 thread end to output face), value_mm: 87.866, inch: 3.46, source: "drawing 87.9; STEP 87.866", confidence: high}
+  - {name: SM1 external thread length, value_mm: 3.048, inch: 0.12, source: "drawing 3.0; STEP 3.048", confidence: high}
+  - {name: flange face to output face, value_mm: 84.818, source: STEP, confidence: high}
+  - {name: output adapter protrusion, value_mm: 4.8, inch: 0.19, source: drawing, confidence: high}
+  - {name: SM2 housing diameter, value_mm: 64.0, source: STEP, confidence: high}
+  - {name: SM1A2 flange diameter, value_mm: 55.88, source: STEP, confidence: high}
+  - {name: output adapter flange diameter, value_mm: 69.0, source: STEP, confidence: high}
+  - {name: clear aperture, value_mm: 47.0, inch: 1.85, source: drawing, confidence: high}
+  - {name: lens apexes (as shipped in the STEP), value_mm: [18.007, 43.007], source: "STEP (ACL50832U-A, 2 in., 25.0 mm thick); one point of the 20 mm adjustment", confidence: high}
+  - {name: adjustment range, value_mm: 20.0, inch: 0.79, source: drawing note 1, confidence: high}
+
+features:
+  - {feature: "SM1A2: SM1 male hub (24.0 mm bore, clears the LED's 22 mm core), 0.76 mm plate, rim with the SM2 internal thread", source: STEP, confidence: high}
+  - {feature: "SM2 housing: male SM2 stub, end wall, 2 mm wall tube to the output", source: STEP, confidence: high}
+  - {feature: "adjustment ring: 24-rib bands at both ends, 12-flat grip band in the middle, M4 setscrew hole in the +y flat", source: STEP, confidence: high (layout), low (rib and flat depths)}
+  - {feature: "output adapter: M62 x 0.75 male part inside the housing, 69 mm flange, SM2 internal (53.2 mm, modeled at the major diameter)", source: "drawing, STEP", confidence: high}
+  - {feature: "inner lens tube, lens seat, ACL50832U-A (LED side shallow, output side a paraboloid standing in for the asphere), SM2 retaining ring", source: "STEP, drawing", confidence: high (positions), medium (lens surface shapes)}
+
+datums:
+  led_side_face: {origin: [0, 0, 0], normal: [0, 0, -1], note: "seats on M530L4 front_face (normals opposed); SM1 thread into the LED"}
+  sm1_thread_end: {origin: [0, 0, -3.048], normal: [0, 0, -1]}
+  output_face: {origin: [0, 0, 84.818], normal: [0, 0, 1], note: "SM2 internal and M62 x 0.75 external threads for a diffuser, filter or tube"}
+  lens_apex_output: {origin: [0, 0, 43.007], normal: [0, 0, 1], note: as in the STEP; moves over the 20 mm adjustment}
+  lens_apex_led: {origin: [0, 0, 18.007], normal: [0, 0, -1]}
+  locking_screw: {origin: [0, 36.0, 43.3], normal: [0, 1, 0], note: "M4 setscrew, 2 mm hex key: needs hex-key access from +y"}
+
+joints:
+  - "LED: SM1A2 thread (3.05 mm, SM1 1.035-40) into the M530L4's 6 mm SM1 internal thread until led_side_face meets the LED's front_face"
+  - "output: SM2 2.035-40 internal or M62 x 0.75 external thread (diffuser, filter, SM2 lens tube)"
+  - "adjustment: turn the 74.5 mm ring (keep about 10 mm clear around it), lock with the setscrew on +y"
+
+fidelity:
+  compared_to: vendor STEP (in our frame) and the drawing
+  envelope: "own 74.500 x 74.500 x 87.866 mm = vendor 74.500 x 74.500 x 87.866 mm (0.000 %); max corner shift 0.000 mm; drawing 74.5 x 87.9"
+  volume: "own 132 583 mm3 vs vendor 136 779 mm3 (-3.1 %); lens 27 231 vs 27 636 mm3 (-1.5 %)"
+  mating_features: "led_side_face 0.000, output face 84.818, SM1 thread end -3.048, lens apexes 18.007 and 43.007 all = vendor; setscrew z 43.300 vs 43.318"
+  not_faithful: "threads modeled at the major diameter without helices; the asphere is a paraboloid of the same sag; the rib and flat depths of the ring are assumed; the inner tube's threads and the knurl details are simplified"
+  timing: "own() 1.3 s; vendor() 2.5 s"
+
+render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: 'Thorlabs CAD; no redistribution license (the drawings say reproduction is prohibited): cached, not committed'
+  files:
+  - file: mtn006603-e0w.step
+    url: https://media.thorlabs.com/globalassets/items/s/sm/sm2/sm2f32-a/mtn006603-e0w.step
+    sha256: 02bf2b3f009ee9bb37d99bdddfa97fc4934d3af4d4f5412b1013221c345e9b22
+  frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)

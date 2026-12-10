@@ -1,0 +1,1397 @@
+{
+  "assembly": "In-situ height imaging (OPT-1) on the cold-wall placeholder",
+  "rev": "A",
+  "source": "design/in-situ/cad/model.py build() (cold wall)",
+  "bom_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C13",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C31"
+  ],
+  "before": [
+    "Pack lines (C13, C18, C19, C25, C26, C27, C28) are counted in pieces here, not checked against pack quantities"
+  ],
+  "time_estimate": "3 h for two people, plus the leak check",
+  "callouts": {
+    "A0": {
+      "label": "Cold-wall reactor placeholder with its three 2.75 in. CF port flanges (growth-reactor task; not in this BOM)",
+      "cad_parts": [
+        "chamber_body",
+        "base_flange",
+        "lid",
+        "aux_blank_kf40",
+        "heater_stage",
+        "stage_posts",
+        "port_flange_cam",
+        "port_flange_bl",
+        "port_flange_top",
+        "substrate_1",
+        "substrate_2",
+        "substrate_3",
+        "forest_1",
+        "forest_2",
+        "forest_3"
+      ]
+    },
+    "A1": {
+      "label": "Purge spacer, 2.75 in. CF double knife edge (drawn part)",
+      "bom_id": "C11"
+    },
+    "A2": {
+      "label": "Filter cell (drawn part)",
+      "bom_id": "C7"
+    },
+    "A3": {
+      "label": "Backlight bracket (drawn part)",
+      "bom_id": "C24"
+    },
+    "B1": {
+      "label": "Telecentric lens 0.5X PlatinumTL, Edmund 62-932",
+      "bom_id": "C1"
+    },
+    "B2": {
+      "label": "Camera Alvium 1800 U-319m, Edmund 14-871",
+      "bom_id": "C2"
+    },
+    "B3": {
+      "label": "Collimated backlight 470 nm, Edmund 73-830",
+      "bom_id": "C3"
+    },
+    "B4": {
+      "label": "KG3 filter 50 mm, Edmund 19-346",
+      "bom_id": "C5"
+    },
+    "B5": {
+      "label": "470 nm bandpass 50 mm, Edmund 65-205",
+      "bom_id": "C6"
+    },
+    "B6": {
+      "label": "Viewport VPZL-275Q (flange and window)",
+      "bom_id": "C10"
+    },
+    "B7": {
+      "label": "Lens clamp, Edmund 63-442",
+      "bom_id": "C9"
+    },
+    "B8": {
+      "label": "Post TR6",
+      "bom_id": "C8"
+    },
+    "B9": {
+      "label": "Post holder PH6",
+      "bom_id": "C16"
+    },
+    "B10": {
+      "label": "Base BA2",
+      "bom_id": "C17"
+    },
+    "B11": {
+      "label": "SM2 retaining ring SM2RR",
+      "bom_id": "C15"
+    },
+    "H1": {
+      "label": "Stud, 1/4-28 x 1-3/4 in. socket set screw, Lesker HCUU2528-175S4",
+      "bom_id": "C31"
+    },
+    "H2": {
+      "label": "Hex nut 1/4-28 (from the HBS25028138 set)",
+      "bom_id": "C28",
+      "pieces_per_unit": 50
+    },
+    "H3": {
+      "label": "Hex bolt 1/4-28 x 1-3/8 in. (HBS25028138 set)",
+      "bom_id": "C28",
+      "pieces_per_unit": 50
+    },
+    "H4": {
+      "label": "Setscrew 1/4-20 x 1/2 in., Thorlabs SS25S050",
+      "bom_id": "C18",
+      "pieces_per_unit": 25
+    },
+    "H5": {
+      "label": "Cap screw 1/4-20 x 1/2 in., Thorlabs SH25S050",
+      "bom_id": "C19",
+      "pieces_per_unit": 25
+    },
+    "H6": {
+      "label": "Cap screw 1/4-20 x 3/4 in., Thorlabs SH25S075",
+      "bom_id": "C25",
+      "pieces_per_unit": 25
+    },
+    "H7": {
+      "label": "Cap screw M6 x 10, Thorlabs SH6MS10",
+      "bom_id": "C26",
+      "pieces_per_unit": 25
+    },
+    "H8": {
+      "label": "Hex nut M6, McMaster 91828A251",
+      "bom_id": "C27",
+      "pieces_per_unit": 2
+    },
+    "G1": {
+      "label": "Copper gasket 2.75 in. CF, Lesker VZCUA38 (new each time)",
+      "bom_id": "C13",
+      "pieces_per_unit": 5
+    }
+  },
+  "allowed_contact": [
+    [
+      "clamp_setscrew",
+      "lens_clamp"
+    ],
+    [
+      "clamp_setscrew",
+      "post_cam"
+    ],
+    [
+      "base_screw_cam",
+      "post_holder_cam"
+    ],
+    [
+      "base_screw_bl",
+      "post_holder_bl"
+    ],
+    [
+      "cf_nut_cam_port_1",
+      "cf_stud_cam_port_1"
+    ],
+    [
+      "cf_nut_cam_port_2",
+      "cf_stud_cam_port_2"
+    ],
+    [
+      "cf_nut_cam_port_3",
+      "cf_stud_cam_port_3"
+    ],
+    [
+      "cf_nut_cam_port_4",
+      "cf_stud_cam_port_4"
+    ],
+    [
+      "cf_nut_cam_port_5",
+      "cf_stud_cam_port_5"
+    ],
+    [
+      "cf_nut_cam_port_6",
+      "cf_stud_cam_port_6"
+    ],
+    [
+      "cf_nut_bl_port_1",
+      "cf_stud_bl_port_1"
+    ],
+    [
+      "cf_nut_bl_port_2",
+      "cf_stud_bl_port_2"
+    ],
+    [
+      "cf_nut_bl_port_3",
+      "cf_stud_bl_port_3"
+    ],
+    [
+      "cf_nut_bl_port_4",
+      "cf_stud_bl_port_4"
+    ],
+    [
+      "cf_nut_bl_port_5",
+      "cf_stud_bl_port_5"
+    ],
+    [
+      "cf_nut_bl_port_6",
+      "cf_stud_bl_port_6"
+    ],
+    [
+      "bandpass_filter",
+      "kg3_filter"
+    ],
+    [
+      "bandpass_filter",
+      "retaining_ring"
+    ],
+    [
+      "bandpass_filter",
+      "filter_cell"
+    ],
+    [
+      "bandpass_filter",
+      "telecentric_lens"
+    ],
+    [
+      "kg3_filter",
+      "retaining_ring"
+    ],
+    [
+      "kg3_filter",
+      "filter_cell"
+    ],
+    [
+      "kg3_filter",
+      "telecentric_lens"
+    ],
+    [
+      "retaining_ring",
+      "filter_cell"
+    ],
+    [
+      "retaining_ring",
+      "telecentric_lens"
+    ],
+    [
+      "filter_cell",
+      "telecentric_lens"
+    ]
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "Reactor placeholder",
+      "action": "Start from the cold-wall chamber with its three CF port flanges (placeholder for the growth-reactor task).",
+      "parts": [
+        {
+          "callout": "A0",
+          "qty": 1,
+          "cad_parts": [
+            "chamber_body",
+            "base_flange",
+            "lid",
+            "aux_blank_kf40",
+            "heater_stage",
+            "stage_posts",
+            "port_flange_cam",
+            "port_flange_bl",
+            "port_flange_top",
+            "substrate_1",
+            "substrate_2",
+            "substrate_3",
+            "forest_1",
+            "forest_2",
+            "forest_3"
+          ]
+        }
+      ],
+      "render": "img/step01.png"
+    },
+    {
+      "n": 2,
+      "title": "Purge spacer on the cam port",
+      "action": "Screw six studs into the spacer's port-face taps (1/8 in. hex key) until each bottoms, then back off a half turn. Seat a new gasket in the port flange's recess, slide the spacer's studs through the flange holes and run the nuts up from the chamber side; tighten in a star pattern until the flange faces nearly meet.",
+      "parts": [
+        {
+          "callout": "G1",
+          "qty": 1,
+          "cad_parts": [
+            "gasket_cam_port"
+          ],
+          "insert": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "callout": "H1",
+          "qty": 6,
+          "cad_parts": [
+            "cf_stud_cam_port_1",
+            "cf_stud_cam_port_2",
+            "cf_stud_cam_port_3",
+            "cf_stud_cam_port_4",
+            "cf_stud_cam_port_5",
+            "cf_stud_cam_port_6"
+          ],
+          "insert": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "callout": "A1",
+          "qty": 1,
+          "cad_parts": [
+            "purge_spacer_cam"
+          ],
+          "insert": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "callout": "H2",
+          "qty": 6,
+          "cad_parts": [
+            "cf_nut_cam_port_1",
+            "cf_nut_cam_port_2",
+            "cf_nut_cam_port_3",
+            "cf_nut_cam_port_4",
+            "cf_nut_cam_port_5",
+            "cf_nut_cam_port_6"
+          ]
+        }
+      ],
+      "render": "img/step02.png",
+      "checks": [
+        "Gasket seated in both knife-edge recesses before the faces close",
+        "Even gap all round after tightening"
+      ],
+      "tools_at": [
+        {
+          "tool": "7/16 in. open-end wrench jaws",
+          "at": [
+            -93.96,
+            14.68,
+            29.752
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.8,
+          "length": 5.56,
+          "ignore": [
+            "cf_nut_cam_port_1",
+            "cf_stud_cam_port_1"
+          ]
+        },
+        {
+          "tool": "7/16 in. open-end wrench jaws",
+          "at": [
+            -93.96,
+            29.36,
+            4.325
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.8,
+          "length": 5.56,
+          "ignore": [
+            "cf_nut_cam_port_2",
+            "cf_stud_cam_port_2"
+          ]
+        },
+        {
+          "tool": "7/16 in. open-end wrench jaws",
+          "at": [
+            -93.96,
+            14.68,
+            -21.102
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.8,
+          "length": 5.56,
+          "ignore": [
+            "cf_nut_cam_port_3",
+            "cf_stud_cam_port_3"
+          ]
+        },
+        {
+          "tool": "7/16 in. open-end wrench jaws",
+          "at": [
+            -93.96,
+            -14.68,
+            -21.102
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.8,
+          "length": 5.56,
+          "ignore": [
+            "cf_nut_cam_port_4",
+            "cf_stud_cam_port_4"
+          ]
+        },
+        {
+          "tool": "7/16 in. open-end wrench jaws",
+          "at": [
+            -93.96,
+            -29.36,
+            4.325
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.8,
+          "length": 5.56,
+          "ignore": [
+            "cf_nut_cam_port_5",
+            "cf_stud_cam_port_5"
+          ]
+        },
+        {
+          "tool": "7/16 in. open-end wrench jaws",
+          "at": [
+            -93.96,
+            -14.68,
+            29.752
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.8,
+          "length": 5.56,
+          "ignore": [
+            "cf_nut_cam_port_6",
+            "cf_stud_cam_port_6"
+          ]
+        }
+      ],
+      "replay_note": "The studs are screwed into the spacer at the bench and go on with it; the replay slides them through the port flange's holes first, then the spacer over them along the same axis, which sweeps the same volumes."
+    },
+    {
+      "n": 3,
+      "title": "Viewport on the cam spacer",
+      "action": "Seat a new gasket in the spacer's outer recess, set the viewport on it clocked 30 deg to the port flange (holes on the spacer's outer taps) and run six bolts in; tighten in a star pattern. Window faces out.",
+      "parts": [
+        {
+          "callout": "G1",
+          "qty": 1,
+          "cad_parts": [
+            "gasket_cam_vp"
+          ],
+          "insert": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "callout": "B6",
+          "qty": 1,
+          "cad_parts": [
+            "viewport_cam",
+            "window_cam"
+          ],
+          "insert": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "callout": "H3",
+          "qty": 6,
+          "cad_parts": [
+            "cf_bolt_cam_vp_1",
+            "cf_bolt_cam_vp_2",
+            "cf_bolt_cam_vp_3",
+            "cf_bolt_cam_vp_4",
+            "cf_bolt_cam_vp_5",
+            "cf_bolt_cam_vp_6"
+          ],
+          "insert": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "render": "img/step03.png",
+      "checks": [
+        "Helium leak check of the port stack (spacer and viewport joints) after the chamber is pumped"
+      ],
+      "tools_at": [
+        {
+          "tool": "7/16 in. socket",
+          "at": [
+            -158.17,
+            0.0,
+            33.685
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.0,
+          "length": 40.0,
+          "ignore": [
+            "cf_bolt_cam_vp_1"
+          ]
+        },
+        {
+          "tool": "7/16 in. socket",
+          "at": [
+            -158.17,
+            25.427,
+            19.005
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.0,
+          "length": 40.0,
+          "ignore": [
+            "cf_bolt_cam_vp_2"
+          ]
+        },
+        {
+          "tool": "7/16 in. socket",
+          "at": [
+            -158.17,
+            25.427,
+            -10.355
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.0,
+          "length": 40.0,
+          "ignore": [
+            "cf_bolt_cam_vp_3"
+          ]
+        },
+        {
+          "tool": "7/16 in. socket",
+          "at": [
+            -158.17,
+            0.0,
+            -25.035
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.0,
+          "length": 40.0,
+          "ignore": [
+            "cf_bolt_cam_vp_4"
+          ]
+        },
+        {
+          "tool": "7/16 in. socket",
+          "at": [
+            -158.17,
+            -25.427,
+            -10.355
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.0,
+          "length": 40.0,
+          "ignore": [
+            "cf_bolt_cam_vp_5"
+          ]
+        },
+        {
+          "tool": "7/16 in. socket",
+          "at": [
+            -158.17,
+            -25.427,
+            19.005
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.0,
+          "length": 40.0,
+          "ignore": [
+            "cf_bolt_cam_vp_6"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Purge spacer on the bl port",
+      "action": "Screw six studs into the spacer's port-face taps (1/8 in. hex key) until each bottoms, then back off a half turn. Seat a new gasket in the port flange's recess, slide the spacer's studs through the flange holes and run the nuts up from the chamber side; tighten in a star pattern until the flange faces nearly meet.",
+      "parts": [
+        {
+          "callout": "G1",
+          "qty": 1,
+          "cad_parts": [
+            "gasket_bl_port"
+          ],
+          "insert": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "callout": "H1",
+          "qty": 6,
+          "cad_parts": [
+            "cf_stud_bl_port_1",
+            "cf_stud_bl_port_2",
+            "cf_stud_bl_port_3",
+            "cf_stud_bl_port_4",
+            "cf_stud_bl_port_5",
+            "cf_stud_bl_port_6"
+          ],
+          "insert": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "callout": "A1",
+          "qty": 1,
+          "cad_parts": [
+            "purge_spacer_bl"
+          ],
+          "insert": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "callout": "H2",
+          "qty": 6,
+          "cad_parts": [
+            "cf_nut_bl_port_1",
+            "cf_nut_bl_port_2",
+            "cf_nut_bl_port_3",
+            "cf_nut_bl_port_4",
+            "cf_nut_bl_port_5",
+            "cf_nut_bl_port_6"
+          ]
+        }
+      ],
+      "render": "img/step04.png",
+      "checks": [
+        "Gasket seated in both knife-edge recesses before the faces close",
+        "Even gap all round after tightening"
+      ],
+      "tools_at": [
+        {
+          "tool": "7/16 in. open-end wrench jaws",
+          "at": [
+            93.96,
+            -14.68,
+            29.752
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.8,
+          "length": 5.56,
+          "ignore": [
+            "cf_nut_bl_port_1",
+            "cf_stud_bl_port_1"
+          ]
+        },
+        {
+          "tool": "7/16 in. open-end wrench jaws",
+          "at": [
+            93.96,
+            -29.36,
+            4.325
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.8,
+          "length": 5.56,
+          "ignore": [
+            "cf_nut_bl_port_2",
+            "cf_stud_bl_port_2"
+          ]
+        },
+        {
+          "tool": "7/16 in. open-end wrench jaws",
+          "at": [
+            93.96,
+            -14.68,
+            -21.102
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.8,
+          "length": 5.56,
+          "ignore": [
+            "cf_nut_bl_port_3",
+            "cf_stud_bl_port_3"
+          ]
+        },
+        {
+          "tool": "7/16 in. open-end wrench jaws",
+          "at": [
+            93.96,
+            14.68,
+            -21.102
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.8,
+          "length": 5.56,
+          "ignore": [
+            "cf_nut_bl_port_4",
+            "cf_stud_bl_port_4"
+          ]
+        },
+        {
+          "tool": "7/16 in. open-end wrench jaws",
+          "at": [
+            93.96,
+            29.36,
+            4.325
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.8,
+          "length": 5.56,
+          "ignore": [
+            "cf_nut_bl_port_5",
+            "cf_stud_bl_port_5"
+          ]
+        },
+        {
+          "tool": "7/16 in. open-end wrench jaws",
+          "at": [
+            93.96,
+            14.68,
+            29.752
+          ],
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.8,
+          "length": 5.56,
+          "ignore": [
+            "cf_nut_bl_port_6",
+            "cf_stud_bl_port_6"
+          ]
+        }
+      ],
+      "replay_note": "The studs are screwed into the spacer at the bench and go on with it; the replay slides them through the port flange's holes first, then the spacer over them along the same axis, which sweeps the same volumes."
+    },
+    {
+      "n": 5,
+      "title": "Viewport on the bl spacer",
+      "action": "Seat a new gasket in the spacer's outer recess, set the viewport on it clocked 30 deg to the port flange (holes on the spacer's outer taps) and run six bolts in; tighten in a star pattern. Window faces out.",
+      "parts": [
+        {
+          "callout": "G1",
+          "qty": 1,
+          "cad_parts": [
+            "gasket_bl_vp"
+          ],
+          "insert": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "callout": "B6",
+          "qty": 1,
+          "cad_parts": [
+            "viewport_bl",
+            "window_bl"
+          ],
+          "insert": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "callout": "H3",
+          "qty": 6,
+          "cad_parts": [
+            "cf_bolt_bl_vp_1",
+            "cf_bolt_bl_vp_2",
+            "cf_bolt_bl_vp_3",
+            "cf_bolt_bl_vp_4",
+            "cf_bolt_bl_vp_5",
+            "cf_bolt_bl_vp_6"
+          ],
+          "insert": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "render": "img/step05.png",
+      "checks": [
+        "Helium leak check of the port stack (spacer and viewport joints) after the chamber is pumped"
+      ],
+      "tools_at": [
+        {
+          "tool": "7/16 in. socket",
+          "at": [
+            158.17,
+            -0.0,
+            33.685
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.0,
+          "length": 40.0,
+          "ignore": [
+            "cf_bolt_bl_vp_1"
+          ]
+        },
+        {
+          "tool": "7/16 in. socket",
+          "at": [
+            158.17,
+            -25.427,
+            19.005
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.0,
+          "length": 40.0,
+          "ignore": [
+            "cf_bolt_bl_vp_2"
+          ]
+        },
+        {
+          "tool": "7/16 in. socket",
+          "at": [
+            158.17,
+            -25.427,
+            -10.355
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.0,
+          "length": 40.0,
+          "ignore": [
+            "cf_bolt_bl_vp_3"
+          ]
+        },
+        {
+          "tool": "7/16 in. socket",
+          "at": [
+            158.17,
+            -0.0,
+            -25.035
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.0,
+          "length": 40.0,
+          "ignore": [
+            "cf_bolt_bl_vp_4"
+          ]
+        },
+        {
+          "tool": "7/16 in. socket",
+          "at": [
+            158.17,
+            25.427,
+            -10.355
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.0,
+          "length": 40.0,
+          "ignore": [
+            "cf_bolt_bl_vp_5"
+          ]
+        },
+        {
+          "tool": "7/16 in. socket",
+          "at": [
+            158.17,
+            25.427,
+            19.005
+          ],
+          "axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "d": 17.0,
+          "length": 40.0,
+          "ignore": [
+            "cf_bolt_bl_vp_6"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Top viewport",
+      "action": "Seat a gasket on the top port flange, set the viewport on it and through-bolt it with six bolts and nuts.",
+      "parts": [
+        {
+          "callout": "G1",
+          "qty": 1,
+          "cad_parts": [
+            "gasket_top"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "callout": "B6",
+          "qty": 1,
+          "cad_parts": [
+            "viewport_top",
+            "window_top"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "callout": "H3",
+          "qty": 6,
+          "cad_parts": [
+            "cf_bolt_top_1",
+            "cf_bolt_top_2",
+            "cf_bolt_top_3",
+            "cf_bolt_top_4",
+            "cf_bolt_top_5",
+            "cf_bolt_top_6"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "callout": "H2",
+          "qty": 6,
+          "cad_parts": [
+            "cf_nut_top_1",
+            "cf_nut_top_2",
+            "cf_nut_top_3",
+            "cf_nut_top_4",
+            "cf_nut_top_5",
+            "cf_nut_top_6"
+          ]
+        }
+      ],
+      "render": "img/step06.png",
+      "checks": [
+        "Leak check with the side ports"
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Camera post stack",
+      "action": "Bolt the PH6 to a BA2 with one 1/4-20 x 1/2 in. cap screw from below, set the base on the deck over its two taps and screw it down with two 1/4-20 x 3/4 in. cap screws; drop the TR6 in tap end up.",
+      "parts": [
+        {
+          "callout": "B10",
+          "qty": 1,
+          "cad_parts": [
+            "base_cam"
+          ]
+        },
+        {
+          "callout": "H5",
+          "qty": 1,
+          "cad_parts": [
+            "base_screw_cam"
+          ]
+        },
+        {
+          "callout": "B9",
+          "qty": 1,
+          "cad_parts": [
+            "post_holder_cam"
+          ]
+        },
+        {
+          "callout": "H6",
+          "qty": 2,
+          "cad_parts": [
+            "deck_screw_cam_1",
+            "deck_screw_cam_2"
+          ]
+        },
+        {
+          "callout": "B8",
+          "qty": 1,
+          "cad_parts": [
+            "post_cam"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "render": "img/step07.png"
+    },
+    {
+      "n": 8,
+      "title": "Lens clamp",
+      "action": "Thread the SS25S050 setscrew halfway into the clamp's center tap and screw the clamp onto the post; loosen the clamp's ring screws.",
+      "parts": [
+        {
+          "callout": "H4",
+          "qty": 1,
+          "cad_parts": [
+            "clamp_setscrew"
+          ]
+        },
+        {
+          "callout": "B7",
+          "qty": 1,
+          "cad_parts": [
+            "lens_clamp"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "render": "img/step08.png"
+    },
+    {
+      "n": 9,
+      "title": "Lens with its filter cell",
+      "action": "At the bench: drop the 470 nm bandpass into the cell (coating toward the lens), then the KG3, and screw the SM2RR ring down with a spanner; screw the cell into the lens's M46 filter thread hand-tight. With the clamp's caps off, lower the lens (cell on) into the clamp's lower half so the cell is 9 mm from the viewport's bolt heads.",
+      "parts": [
+        {
+          "callout": "B5",
+          "qty": 1,
+          "cad_parts": [
+            "bandpass_filter"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "callout": "B4",
+          "qty": 1,
+          "cad_parts": [
+            "kg3_filter"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "callout": "B11",
+          "qty": 1,
+          "cad_parts": [
+            "retaining_ring"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "callout": "A2",
+          "qty": 1,
+          "cad_parts": [
+            "filter_cell"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "callout": "B1",
+          "qty": 1,
+          "cad_parts": [
+            "telecentric_lens"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "render": "img/step09.png",
+      "replay_note": "The filters, ring, cell and lens are one bench sub-assembly lowered together; the replay lowers each along the same path, checking each against everything already fitted, and allows contact only between members.",
+      "checks": [
+        "Cell 9 mm clear of the viewport's bolt heads",
+        "Filters seated flat against the cell's lip (no rattle)"
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Clamp caps and camera",
+      "action": "Set the clamp's two caps over the barrel and start their four #8-32 cap screws (9/64 in. hex). Screw the camera onto the lens's C-Mount, turn the lens until the camera's top face is level, then tighten the cap screws evenly.",
+      "parts": [
+        {
+          "callout": "B7",
+          "qty": 0,
+          "cad_parts": [
+            "lens_clamp_caps"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "note": "the caps of the same 63-442 fitted in step 8 (counted there)"
+        },
+        {
+          "callout": "B2",
+          "qty": 1,
+          "cad_parts": [
+            "camera"
+          ],
+          "insert": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "render": "img/step10.png",
+      "checks": [
+        "Focus on a target on the stage at room temperature before heating"
+      ]
+    },
+    {
+      "n": 11,
+      "title": "Backlight post and bracket",
+      "action": "Base, post holder and post as for the camera (stud end up). Screw the bracket onto the post's 8-32 stud.",
+      "parts": [
+        {
+          "callout": "B10",
+          "qty": 1,
+          "cad_parts": [
+            "base_bl"
+          ]
+        },
+        {
+          "callout": "H5",
+          "qty": 1,
+          "cad_parts": [
+            "base_screw_bl"
+          ]
+        },
+        {
+          "callout": "B9",
+          "qty": 1,
+          "cad_parts": [
+            "post_holder_bl"
+          ]
+        },
+        {
+          "callout": "H6",
+          "qty": 2,
+          "cad_parts": [
+            "deck_screw_bl_1",
+            "deck_screw_bl_2"
+          ]
+        },
+        {
+          "callout": "B8",
+          "qty": 1,
+          "cad_parts": [
+            "post_bl"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "callout": "A3",
+          "qty": 1,
+          "cad_parts": [
+            "backlight_bracket"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "render": "img/step11.png"
+    },
+    {
+      "n": 12,
+      "title": "Backlight",
+      "action": "Set the backlight on the bracket with its window toward the viewport. Slide an M6 nut into each end of its bottom channel until it sits over the bracket's slot, and run an M6 x 10 cap screw up through each slot into it (5 mm hex key from below).",
+      "parts": [
+        {
+          "callout": "B3",
+          "qty": 1,
+          "cad_parts": [
+            "backlight"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "callout": "H8",
+          "qty": 1,
+          "cad_parts": [
+            "bracket_nut_1"
+          ],
+          "insert": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "callout": "H8",
+          "qty": 1,
+          "cad_parts": [
+            "bracket_nut_2"
+          ],
+          "insert": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        {
+          "callout": "H7",
+          "qty": 2,
+          "cad_parts": [
+            "bracket_screw_1",
+            "bracket_screw_2"
+          ],
+          "insert": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "sweep": 60
+        }
+      ],
+      "render": "img/step12.png",
+      "checks": [
+        "Backlight face 20 mm from the viewport (>= 15 mm standoff)"
+      ],
+      "tools_at": [
+        {
+          "tool": "5 mm hex key",
+          "at": [
+            183.75,
+            -30.0,
+            -57.025
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": 5.0,
+          "length": 60.0,
+          "ignore": [
+            "bracket_screw_1"
+          ]
+        },
+        {
+          "tool": "5 mm hex key",
+          "at": [
+            183.75,
+            30.0,
+            -57.025
+          ],
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": 5.0,
+          "length": 60.0,
+          "ignore": [
+            "bracket_screw_2"
+          ]
+        }
+      ]
+    }
+  ],
+  "allowed_contact_notes": {
+    "clamp_setscrew, base_screw_*, cf_nut_*/cf_stud_*": "threaded joints, drawn at the major diameter",
+    "bandpass_filter, kg3_filter, retaining_ring, filter_cell, telecentric_lens": "one bench sub-assembly lowered into the clamp together (step 9)"
+  },
+  "bom_note": "Pack lines (C13 gaskets, C18, C19, C25, C26 screws, C27 nuts, C28 bolt and nut set) are bought by the pack, so check_assembly.py --bom, which counts pieces against BOM quantities, cannot reconcile them; pieces used per build: C13 5 of 10, C18 1 of 25, C19 2 of 25, C25 4 of 25, C26 2 of 25, C27 2 of the pack, C28 18 bolts and 18 nuts of 25 sets."
+}

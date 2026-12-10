@@ -1,0 +1,43 @@
+To: Sales, Teledyne Princeton Instruments (product page: https://www.teledynevisionsolutions.com/products/pi_max4/)
+Subject: Gated Raman detection to reject thermal emission from CNT forests at 750 °C (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+We want Raman spectra of each forest while it grows at 650 to 800 °C, through a fused-silica
+window 50 to 300 mm away, every 1 to 10 s. Thermal emission from hot, black forests saturated a
+continuous-wave Raman spectrometer on a similar autonomous growth system, so we are weighing a
+pulsed 532 nm laser with a gated detector. Part of the proposal is showing what can be bought and
+what has to be built, so "we don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your detectors and spectrographs (a PI-MAX4 gated intensified camera with an IsoPlane
+   spectrograph) fits, with the full model or configuration code, and its key specifications for
+   gate width and repetition rate with a pulsed 532 nm laser, the background rejection you would
+   expect from a black body at 750 °C, and range and resolution from 100 to 2800 cm⁻¹.
+2. What you could supply beyond the standard product: a complete gated Raman setup with a pulsed
+   laser you would recommend, synchronized to the camera. Have you done anything similar, for
+   example gated Raman of hot or glowing samples, for example in combustion or high-temperature
+   materials work?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run the camera and spectrograph through PICam or LightField from
+   Python: is there a documented interface (API, SDK or command protocol), at what cost, and can
+   raw data be exported in an open format?
+5. Where it is made.
+6. Whether STEP models and dimensioned drawings are available.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

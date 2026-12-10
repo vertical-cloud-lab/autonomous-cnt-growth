@@ -1,0 +1,49 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: C41411000
+description: Right-angle valve, Pfeiffer PV 40 PKA, aluminum body, bellows sealed, pneumatic normally closed, KF40
+link: https://www.lesker.com/valves/anglevalves-block-al-pneu/part/c41411000
+price_usd: 1,106.00 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G39]
+units: mm
+frame: axial KF40 face at z = 0 facing -z (valve seat side); side KF40 face at x = 65, z = 65 facing +x; actuator top at z = 200.6
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: https://www.lesker.com/part/api/C41411000.svg
+  spec_table: https://www.lesker.com/valves/anglevalves-block-al-pneu/part/c41411000
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: axial face to side-port axis; side-port face to body axis (A), value_mm: 65.0; 65.0, source: 'Lesker drawing C41411000.svg: 2.56 in.
+    each', confidence: high}
+- {name: overall height, value_mm: '200.6', source: 'drawing: 7.90 in.', confidence: high}
+- {name: body block width, value_mm: '76.2', source: 'drawing: 3.00 in.', confidence: high}
+- {name: neck and cap heights, value_mm: 0.15 x 200.6 each, source: 'drawing, proportions read to scale (21/171 and 26/171)', confidence: medium}
+- {name: port neck OD, value_mm: '41.0', source: drawing reads 41.3 +- 0.4; drawn 41.0 so the shared QF40-150-C clamp lip (41.2) clears it, confidence: medium}
+- {name: KF40 flange OD, value_mm: '54.86', source: 'Lesker spec table: KF40 (2.16 in.)', confidence: high}
+- {name: KF40 face counterbore for the ring lip, value_mm: 41.40 x 2.0 deep, source: 'diameter: Lesker KF technical note Figure 6C (1.63 in.);
+    depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
+- {name: KF rim and back taper, value_mm: rim 3.05; 15 deg taper, source: 'Lesker KF technical note Figure 6C (0.12 in., 15 deg); the mechanical
+    run measured 3.0 mm and 14 to 15.5 deg on Accu-Glass''s KF40 STEP', confidence: high}
+datums:
+  port_axial: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF40 face, bottom; the poppet seals here (valve seat side)'}
+  port_side: {origin: [65.0, 0, 65.0], normal: [1, 0, 0], xref: [0, 1, 0], note: 'KF40 face, side'}
+  actuator_up: {origin: [0, 0, 200.6], normal: [0, 0, 1], xref: [1, 0, 0], note: top of the actuator}
+joints:
+- side port to the exhaust 6-way's +x reducer; axial port down to the drop reducer; 1/8 in. NPT pilot from SE024D3XX
+fidelity:
+  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
+    box, sections, cylinder faces, hole axes)
+  checks:
+  - {name: body block width, stated_mm: 76.2, model_mm: 76.2, diff_pct: 0.0, mating: false}
+  - {name: overall height, stated_mm: 200.6, model_mm: 200.6, diff_pct: 0.0, mating: false}
+  - {name: axial face to side-port axis, stated_mm: 65.0, model_mm: 65.0, diff_pct: 0.0, mating: true}
+  - {name: side-port face to body axis, stated_mm: 65.0, model_mm: 65.0, diff_pct: 0.0, mating: true}
+  result: 4 stated dimensions, largest difference 0.00 % (target under 2 %)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: actuator cap and pilot port are drawn as plain shapes; Lesker's STEP is behind a login
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/C41411000/ and list it under vendor_cad.files (file, sha256,
+    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  files: []

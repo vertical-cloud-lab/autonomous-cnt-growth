@@ -1,0 +1,35 @@
+part_number: HW1B-M1F10-S
+vendor: DigiKey
+vendor_pn: 1885-1661-ND
+manufacturer: IDEC
+description: HW series 22 mm pushbutton, round flush, momentary (off-mom), 1NO fingersafe screw-terminal contact, blue, IP65
+link: https://www.digikey.com/en/products/detail/idec/HW1B-M1F10-S/8344926
+price_usd: {value: 16.20, basis: fetched, date: 2026-12-10, note: "DigiKey US page: 164 in stock, 6-week factory lead"}
+used_in: [control E815]
+frame: >-
+  Origin on the button axis at the front face of the mounting panel; +Z toward the operator; +Y up.
+  Drawn for a 3.0 mm panel.
+vendor_cad:
+  terms: >-
+    IDEC's HW drawing and CAD are on idec.com, which returned a captcha to the runner (2026-12-10); the
+    Mouser and Arrow copies of the HW datasheet timed out. Nothing fetched.
+  files: []
+drawing:
+  url: https://www.idec.com/en-us/medias/download/EP1740a_0_US_HW_Screw_0
+  note: IDEC HW series datasheet (not readable from the runner); the cutout is from DigiKey's listing
+reconstruction:
+  - {feature: "panel cutout", value_mm: "22.3 dia", source: "DigiKey listing (IDEC data)", confidence: "high"}
+  - {feature: "bezel diameter", value_mm: "29.8", source: "estimate from IDEC's 22 mm family; HW drawing not reachable", confidence: "low"}
+  - {feature: "projection in front of the panel", value_mm: "9.0", source: "estimate", confidence: "low"}
+  - {feature: "flush button diameter", value_mm: "24.0", source: "estimate", confidence: "low"}
+  - {feature: "depth behind the panel with one contact block", value_mm: "49.0", source: "estimate", confidence: "low"}
+  - {feature: "contact block", value_mm: "30 x 30", source: "estimate", confidence: "low"}
+  - {feature: "locking nut", value_mm: "32 across corners x 3", source: "estimate", confidence: "low"}
+datums:
+  panel_front: {origin: [0, 0, 0], normal: [0, 0, 1], mates: "idec/FB1W-111Z operator_hole (3.0 cover)"}
+  panel_hole: {origin: [0, 0, 0], normal: [0, 0, 1], diameter: 22.3}
+  panel_back: {origin: [0, 0, -3.0], normal: [0, 0, -1]}
+  button_front: {origin: [0, 0, 9.0], normal: [0, 0, 1]}
+fidelity:
+  - {feature: "panel cutout", drawing_mm: 22.3, model_mm: 22.3, diff_pct: 0.0}
+  - {feature: "envelope 32 x 30 x 61", drawing_mm: "not verified (IDEC HW datasheet unreachable)", model_mm: "32.0 x 30.0 x 61.0", diff_pct: null}

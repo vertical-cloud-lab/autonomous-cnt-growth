@@ -1,0 +1,85 @@
+{
+  "generated_utc": "2026-12-09T08:52:03Z",
+  "git_commit": "7d5b45447a426c0522d859e7bbbc9da57c4eca0d",
+  "git_dirty": false,
+  "sources": [
+    "simulation/growth-kinetics/kinetics.py",
+    "simulation/growth-kinetics/sensor_sizing.py",
+    "simulation/growth-kinetics/closed_loop.py",
+    "simulation/growth-kinetics/plot_closed_loop.py",
+    "simulation/growth-kinetics/animate_growth.py",
+    "simulation/growth-kinetics/data/einarsson2008_fig3.csv",
+    ".claude/skills/simulation/scripts/growth_kinetics_fit.py"
+  ],
+  "command": "python simulation/growth-kinetics/kinetics.py && python simulation/growth-kinetics/sensor_sizing.py && python simulation/growth-kinetics/closed_loop.py --seeds 16 --runs 30 --noise-scale 1.0 0.25 --tag closed_loop && python simulation/growth-kinetics/closed_loop.py --seeds 16 --runs 30 --noise-scale 0.5 --cliff-n 8 --strategies grid random bo_end bo_insitu --tag closed_loop_softcliff && python simulation/growth-kinetics/plot_closed_loop.py && python simulation/growth-kinetics/animate_growth.py (its .mp4 goes to YouTube, not the tree)",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1"
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 80,
+      "sha256": "7953eff92f9a45f9860befc80ad799c39797115848793984fd9040244b1410de"
+    },
+    {
+      "path": "closed_loop.json",
+      "bytes": 24412,
+      "sha256": "5856f8d85f132eb3f85814df525e5b3e66fcfb97af4fcd34608dfdd3f736a25a"
+    },
+    {
+      "path": "closed_loop.png",
+      "bytes": 190931,
+      "sha256": "4733a5415db36560a28d54bb99c970240b67d61a1023b993eab71fa3b4cfbd3b"
+    },
+    {
+      "path": "closed_loop_softcliff.json",
+      "bytes": 10448,
+      "sha256": "5b1835882a39c25fed93271dfda8d95238e2f8bf143365d0726c5aa9c224667f"
+    },
+    {
+      "path": "closed_loop_softcliff.png",
+      "bytes": 92869,
+      "sha256": "00ebd02168248dde7d52fbff04b2b705c010bb7fcf1079bb6ac6ee2179972280"
+    },
+    {
+      "path": "closed_loop_summary.png",
+      "bytes": 218695,
+      "sha256": "f669613fd8d6b0053dba63809be51a4a3a4e7d3623f47ff0753c4d9f93c5ca7d"
+    },
+    {
+      "path": "fits.png",
+      "bytes": 389581,
+      "sha256": "03aaccf263a6728ff513637e7cf1bcf7104f556f81703170f7aa3d04dd43e33b"
+    },
+    {
+      "path": "growth_animation_still.png",
+      "bytes": 197608,
+      "sha256": "c4c7cc278091024b64e9a4fe27f3896b708ceba973dc6db122143df3d2abe2a7"
+    },
+    {
+      "path": "kinetics.json",
+      "bytes": 32374,
+      "sha256": "5aca6014d93d1613238d97d3b86485bca5ac31586a70171bd7001523d72a4131"
+    },
+    {
+      "path": "kinetics.txt",
+      "bytes": 5262,
+      "sha256": "6cfa80eba4cc30598be888d8b58b275ea8dc72f48849e2c5d8bc33c7d61ff6bf"
+    },
+    {
+      "path": "sensor_sizing.json",
+      "bytes": 86358,
+      "sha256": "3d988f51c1040e26b73387fa448242b479b992b0935dbc8365b3d9acd6a4eade"
+    },
+    {
+      "path": "sensor_sizing.png",
+      "bytes": 141745,
+      "sha256": "9617b4acfadf7172d1c366f8132d4320c47a6e554887fc724a9422810c2a97e8"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+part_number: DDR-30G-5
+vendor: TRC Electronics
+manufacturer: MEAN WELL
+description: MEAN WELL DDR-30G-5 DIN-rail DC-DC converter, 9-36 VDC in, 5 VDC 6 A out
+link: https://www.trcelectronics.com/products/mean-well-ddr-30g-5
+price_usd:
+  value: 35.36
+  basis: fetched
+  date: '2026-12-10'
+  note: in stock on the page
+used_in:
+- control/bom-control.csv E812
+frame: 'DIN-rail library frame: X along the rail, Y up the panel, Z out of the panel (toward the door); origin on
+  the rail centerline at the rail''s front (top-hat) face, centered along the rail. Place on a 35 x 7.5 mm rail
+  with the rail''s front face at the part''s z = 0.'
+vendor_cad:
+  terms: MEAN WELL posts the 3D model as a zip on the product's datasheet path without sign-in; no redistribution
+    grant found on meanwell.com (checked 2026-12-10). Not committed; fetched into cad/vendor-cache/.
+  files:
+  - file: DDR-30.stp
+    url: https://www.meanwell.com/Upload/PDF/DDR-30/DDR-30-3D.zip
+    sha256: 8ce7cd97f9bb0515062334df545a92f744aee064374aaf19cdc59c93e0bb2400
+    bytes: 2271184
+    to_part_frame:
+      translate:
+      - -195.91
+      - 96.99
+      - -3.0
+    member: DDR-30.stp
+drawing:
+  url: https://www.meanwell.com/Upload/PDF/DDR-30/DDR-30-SPEC.PDF (page 4)
+  note: ''
+reconstruction:
+- feature: envelope width x height x depth
+  value_mm: 35.01 x 92.25 x 58.55
+  source: measured on the vendor STEP in the part frame (2026-12-10)
+  confidence: high
+- feature: side silhouette (Y-Z outlines seen along X), extruded across the width
+  value_mm: 1 outline(s), 30 points, area 4259 mm2
+  source: measured on the vendor STEP, simplified to 0.25 mm
+  confidence: high for the outline; the front detail (terminals, LEDs, ports) is not reproduced
+- feature: housing width (stacking pitch) and side features
+  value_mm: 34.00 wide (x -17.01 to 16.99); 2 side feature box(es) outside it
+  source: 'vendor STEP: slices whose Y-Z extent is at least 60 % of the largest'
+  confidence: medium (the bus plug of one module enters its neighbor)
+- feature: rail centerline and seat
+  value_mm: rail center 46.93 above the bottom edge; seat 3.55 in front of the rearmost point
+  source: 'vendor STEP: center of the 35 mm gap in the groove or clip, found by slicing'
+  confidence: 'low: gap center spread 3.4 mm'
+- feature: drawing check
+  value_mm: drawing W 35.0 H 90.0 D 54.5
+  source: https://www.meanwell.com/Upload/PDF/DDR-30/DDR-30-SPEC.PDF (page 4)
+  confidence: drawing values; see design/safety/out/cad/library_fidelity.md
+datums:
+  rail_seat:
+    origin:
+    - 0.0
+    - 0.0
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: 'rail centerline at the rail''s front face; low: gap center spread 3.4 mm'
+  front:
+    origin:
+    - 0.0
+    - -0.8
+    - 55.0
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+  left_side:
+    origin:
+    - -17.01
+    - 0.0
+    - 0.0
+    normal:
+    - -1.0
+    - 0.0
+    - 0.0
+    note: housing face; stacking pitch is the housing width
+  right_side:
+    origin:
+    - 16.99
+    - 0.0
+    - 0.0
+    normal:
+    - 1.0
+    - 0.0
+    - 0.0
+  top:
+    origin:
+    - 0.0
+    - 45.32
+    - 0.0
+    normal:
+    - 0.0
+    - 1.0
+    - 0.0
+  bottom:
+    origin:
+    - 0.0
+    - -46.93
+    - 0.0
+    normal:
+    - 0.0
+    - -1.0
+    - 0.0

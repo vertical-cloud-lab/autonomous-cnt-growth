@@ -1,0 +1,10 @@
+# CAD, checks and renders for design/growth (Python 3.12; cadquery-ocp has no wheel for newer Pythons on the runner)
+# Renders also need xvfb (apt) and gifsicle (apt) for the GIF; the MP4 uses imageio-ffmpeg.
+cadquery==2.8.0
+cadquery-ocp==7.9.3.1.1
+pyvista==0.49.3
+vtk==9.6.2
+numpy==2.5.5
+pillow==13.0.0
+imageio==2.38.2
+imageio-ffmpeg==0.8.2

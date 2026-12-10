@@ -1,0 +1,199 @@
+LAMMPS (22 Jul 2025 - Update 4)
+  using 1 OpenMP thread(s) per MPI task
+# Mesoscale CNT forest: relax, then compress with a flat plane moving down (plan.md, model G).
+# pair_style mesocnt: Volkov and Zhigilei's mesoscopic CNT potential as implemented in LAMMPS
+# (MESONT package); bond_style and angle_style mesocnt give stretching, bending and buckling of
+# (10,10) tubes. The potential table C_10_10.mesocnt (87 MB) is downloaded separately:
+# https://download.lammps.org/potentials/C_10_10.mesocnt
+#
+#   lmp -in in.mesocnt -var DATA data.forest -var POT C_10_10.mesocnt -var NRELAX 5000 \
+#       -var NPRESS 20000 -var STRAIN 0.3
+# Output: press.txt (step, plane position A, force on the plane eV/A, potential energy eV).
+
+variable DATA   index data.forest
+variable POT    index C_10_10.mesocnt
+variable T      index 300.0
+variable DT     index 0.005
+variable NRELAX index 5000
+variable NPRESS index 20000
+variable STRAIN index 0.30
+variable KIND   index 10.0
+variable SEED   index 2875
+
+units           metal
+atom_style      angle
+boundary        p p f
+read_data       ${DATA}
+read_data       data.forest
+Reading data file ...
+  orthogonal box = (0 0 -50) to (900 900 1600)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  459 atoms
+  scanning bonds ...
+  1 = max bonds/atom
+  scanning angles ...
+  1 = max angles/atom
+  orthogonal box = (0 0 -50) to (900 900 1600)
+  1 by 1 by 1 MPI processor grid
+  reading bonds ...
+  450 bonds
+  reading angles ...
+  441 angles
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     2 = max # of 1-2 neighbors
+     2 = max # of 1-3 neighbors
+     4 = max # of 1-4 neighbors
+     6 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_data CPU = 0.032 seconds
+
+bond_style      mesocnt
+bond_coeff      1 C 10 10 20.0
+angle_style     mesocnt
+angle_coeff     1 buckling C 10 10 20.0
+pair_style      mesocnt 60.0
+pair_coeff      * * ${POT} 1
+pair_coeff      * * /tmp/dl-mesocnt/C_10_10.mesocnt 1
+Reading mesocnt potential file /tmp/dl-mesocnt/C_10_10.mesocnt with DATE: 2022-07-12
+
+special_bonds   lj/coul 1.0 1.0 1.0   # mesocnt handles chain neighbors itself and requires non-zero weights
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    1        1        1       
+  special bond factors coul:  1        1        1       
+     2 = max # of 1-2 neighbors
+     6 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+neighbor        20.0 bin
+neigh_modify    every 1 delay 0 check yes one 10000 page 200000
+
+group           root type 2
+9 atoms in group root
+group           mobile type 1
+450 atoms in group mobile
+fix             anchor root setforce 0.0 0.0 0.0
+velocity        mobile create ${T} ${SEED} dist gaussian
+velocity        mobile create 300.0 ${SEED} dist gaussian
+velocity        mobile create 300.0 2875 dist gaussian
+fix             nve mobile nve/limit 0.5
+fix             bath mobile langevin ${T} ${T} 1.0 ${SEED}
+fix             bath mobile langevin 300.0 ${T} 1.0 ${SEED}
+fix             bath mobile langevin 300.0 300.0 1.0 ${SEED}
+fix             bath mobile langevin 300.0 300.0 1.0 2875
+timestep        ${DT}
+timestep        0.005
+
+thermo_style    custom step temp pe ke press
+thermo          500
+run             ${NRELAX}
+run             1000
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 10000, page size: 200000
+  master list distance cutoff = 80
+  ghost atom cutoff = 80
+  binsize = 40, bins = 23 23 42
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair mesocnt, perpetual
+      attributes: full, newton on
+      pair build: full/bin
+      stencil: full/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 5.781 | 5.781 | 5.781 Mbytes
+   Step          Temp          PotEng         KinEng         Press     
+         0   294.1048       55.074097      17.411342      0.046968373  
+       500   291.23293      64.415371      17.241324      0.2465402    
+      1000   308.49261      62.524101      18.263116      0.50782158   
+Loop time of 0.716226 on 1 procs for 1000 steps with 459 atoms
+
+Performance: 603.161 ns/day, 0.040 hours/ns, 1396.207 timesteps/s, 640.859 katom-step/s
+24.3% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.50067    | 0.50067    | 0.50067    |   0.0 | 69.90
+Bond    | 0.10192    | 0.10192    | 0.10192    |   0.0 | 14.23
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.00018157 | 0.00018157 | 0.00018157 |   0.0 |  0.03
+Output  | 0.0026946  | 0.0026946  | 0.0026946  |   0.0 |  0.38
+Modify  | 0.10022    | 0.10022    | 0.10022    |   0.0 | 13.99
+Other   |            | 0.01055    |            |       |  1.47
+
+Nlocal:            459 ave         459 max         459 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:         3474 ave        3474 max        3474 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 3474
+Ave neighs/atom = 7.5686275
+Ave special neighs/atom = 1.9607843
+Neighbor list builds = 0
+Dangerous builds = 0
+
+# flat plane starting at the forest's top, moving down to STRAIN of the initial height
+variable        h0 equal bound(mobile,zmax)
+variable        ztop equal ${h0}+5.0
+variable        ztop equal 1000.31741759676+5.0
+variable        zend equal ${ztop}-${STRAIN}*${h0}
+variable        zend equal 1005.31741759676-${STRAIN}*${h0}
+variable        zend equal 1005.31741759676-0.30*${h0}
+variable        zend equal 1005.31741759676-0.30*1000.31741759676
+variable        zplane equal ${ztop}-(${ztop}-${zend})*elapsed/${NPRESS}
+variable        zplane equal 1005.31741759676-(${ztop}-${zend})*elapsed/${NPRESS}
+variable        zplane equal 1005.31741759676-(1005.31741759676-${zend})*elapsed/${NPRESS}
+variable        zplane equal 1005.31741759676-(1005.31741759676-705.222192317732)*elapsed/${NPRESS}
+variable        zplane equal 1005.31741759676-(1005.31741759676-705.222192317732)*elapsed/2000
+fix             punch mobile indent ${KIND} plane z v_zplane hi
+fix             punch mobile indent 10.0 plane z v_zplane hi
+variable        f equal f_punch[3]
+variable        z equal v_zplane
+variable        e equal pe
+fix             out all print 200 "$(step) ${z} ${f} ${e}" file press.txt screen no title "# step z_plane_A force_eV_per_A pe_eV"
+dump            d all custom 5000 forest.lammpstrj id mol type x y z
+run             ${NPRESS}
+run             2000
+Per MPI rank memory allocation (min/avg/max) = 5.781 | 5.781 | 5.781 Mbytes
+   Step          Temp          PotEng         KinEng         Press     
+      1000   308.49261      62.524101      18.263116      0.50782158   
+      1500   166878.69      7748.1613      9879.4095      48.217499    
+      2000   280257.32      8998.9026      16591.555      63.010411    
+      2500   402939.8       9725.4574      23854.498      76.948157    
+      3000   446883.93      11140.938      26456.041      78.299003    
+Loop time of 4.49532 on 1 procs for 2000 steps with 459 atoms
+
+Performance: 192.200 ns/day, 0.125 hours/ns, 444.908 timesteps/s, 204.213 katom-step/s
+24.9% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 3.8203     | 3.8203     | 3.8203     |   0.0 | 84.98
+Bond    | 0.28636    | 0.28636    | 0.28636    |   0.0 |  6.37
+Neigh   | 0.078953   | 0.078953   | 0.078953   |   0.0 |  1.76
+Comm    | 0.0018207  | 0.0018207  | 0.0018207  |   0.0 |  0.04
+Output  | 0.0086185  | 0.0086185  | 0.0086185  |   0.0 |  0.19
+Modify  | 0.28215    | 0.28215    | 0.28215    |   0.0 |  6.28
+Other   |            | 0.01709    |            |       |  0.38
+
+Nlocal:            459 ave         459 max         459 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:             18 ave          18 max          18 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:         4672 ave        4672 max        4672 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 4672
+Ave neighs/atom = 10.178649
+Ave special neighs/atom = 1.9607843
+Neighbor list builds = 49
+Dangerous builds = 0
+Total wall time: 0:00:18

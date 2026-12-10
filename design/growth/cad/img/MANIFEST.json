@@ -1,0 +1,52 @@
+{
+  "generated_utc": "2026-12-10T07:08:24Z",
+  "git_commit": "0090953b1e75b8195c374c20ee621b7c35649049",
+  "git_dirty": false,
+  "sources": [
+    "design/growth/cad/model.py",
+    "design/growth/cad/groups",
+    "cad/library",
+    "design/growth/cad/render.py"
+  ],
+  "command": "cd design/growth/cad && xvfb-run -a python render.py --out img --only all  # SOURCES.md is written by hand",
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "cadquery": "not installed",
+    "cadquery-ocp": "not installed",
+    "pyvista": "not installed",
+    "imageio": "not installed"
+  },
+  "files": [
+    {
+      "path": "SOURCES.md",
+      "bytes": 1090,
+      "sha256": "1a6a24a28411b8a08f6e0f7b3fef75c8ff6deb9681d09d30548b3518b6b3622c"
+    },
+    {
+      "path": "cutaway.png",
+      "bytes": 748722,
+      "sha256": "7a65e7bfa552b69ead333913501644c56ec42867ed7802023dce34f562519d4a"
+    },
+    {
+      "path": "exploded.png",
+      "bytes": 672860,
+      "sha256": "83b20c8ea1309c3d0a3b681040e283d11c3b17e4b9c0decbf62b0633b9c0e2ef"
+    },
+    {
+      "path": "load-grow.gif",
+      "bytes": 1449504,
+      "sha256": "4c65f9efbeaae005d93e3b1234567ce1ac4f56aae6b46c511b5bd6f18d5e32dd"
+    },
+    {
+      "path": "load-grow.mp4",
+      "bytes": 239842,
+      "sha256": "e7e3ad26c1d6007fc2a959a54974fc9402904290f4c7bde70da9ead89d2e92f1"
+    },
+    {
+      "path": "overview.png",
+      "bytes": 527221,
+      "sha256": "799bbfb85cbe285ee0af6acba355abae76694840025e491a1525086a5bb1d0b0"
+    }
+  ]
+}

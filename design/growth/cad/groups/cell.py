@@ -1,0 +1,254 @@
+"""Reaction cell of the growth module from library parts (cad/library/), with every joint made up.
+
+Called once from model.py's build(). Returns the parts (same dict format as model.part()) and the
+positions the rest of the model needs (tube seal end for the preheater, stage face for the heater).
+
+Joints (all at the 6-way cross's six DN63CF ports, Lesker C6-0450):
+- -x  inlet:   GA-0450 gasket, F0450XQF40 (CF to KF40), 8 x HBS31224200; KF40 centering ring QF40-150-SRV and
+               clamp QF40-150-C; QF40XVC100 (KF40 to 1 in. O-ring coupling) seals the quartz tube, which passes
+               through the coupling's 25.9 mm bore, the ring's 38.4 mm bore and the adapter's 34.8 mm bore.
+- -y  load:    GA-0450, F0450XQF63 (CF to ISO63-K, 109.5 mm), 8 x HBS31224200; QF63-SAVR centering ring and
+               4 x QF-SSC-ALM claws (M8 into the valve's tapped ISO63-F face); AGV0250PVIF gate valve.
+- +y  window:  GA-0450, VPZL-450 zero-length viewport, 8 x HBS31224200.
+- +z  top:     GA-0450, RF450X275 zero-length reducer, 8 x HBS31224200; GA-0275, FN-0275 nipple (rotatable
+               flange down) on 6 studs (HSS25028125P-7) in the reducer's blind tapped holes; GA-0275,
+               F0275X000N blank with 6 x HBS25028138.
+- -z  stage:   GA-0450 and 8 x HBS31224200 to the stage flange (Accu-Glass 15D-4TC2P-450, G12), which the heater
+               task draws with the heater (G11) in cad/library/heatwave-labs/102746/stage.py.
+- +x  exhaust: GA-0450 and 8 x HBS31224200 here; the exhaust group (groups/exhaust.py) carries on from there.
+CF joints are drawn made up: flange faces meet, the gasket fills both recesses with the knife edges'
+grooves pressed in (cad/library/standards/vacuum_flanges.py says which sizes are assumed).
+"""
+from __future__ import annotations
+
+import math
+import sys
+from pathlib import Path
+
+import cadquery as cq
+
+LIB = Path(__file__).resolve().parents[4] / "cad" / "library"
+sys.path.insert(0, str(LIB / "standards"))
+import inch_fasteners as F  # noqa: E402
+import vacuum_flanges as V  # noqa: E402
+from libload import get, place, place_point  # noqa: E402
+
+KJL = "kurt-j-lesker"
+T45, T275 = V.CF["DN63CF"]["t"], V.CF["DN40CF"]["t"]
+F0 = dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0])
+STUD_ENGAGE = 9.0    # stud thread into the reducer's 9.5 mm blind holes (agent-proposed)
+
+
+def _neg(v):
+    return tuple(-a for a in v)
+
+
+def _compound(wps) -> cq.Workplane:
+    solids = [s for w in wps for s in w.solids().vals()]
+    return cq.Workplane("XY").newObject([cq.Compound.makeCompound(solids)])
+
+
+def cf_joint_hardware(size, origin, normal, xref, head_side_t, nut_side_t, pn_bolt):
+    """Gasket and through-bolt sets for a made-up CF joint whose faces meet at `origin`; `normal` points
+    from the head side to the nut side. Returns (gasket, bolts, worst nut protrusion in mm)."""
+    gpn = "GA-0450" if size == "DN63CF" else "GA-0275"
+    gasket = place(get(KJL, gpn).build(installed=True)[0], F0, at=origin, normal=normal, xref=xref)
+    bm = get(KJL, pn_bolt)
+    grip = head_side_t + nut_side_t
+    if pn_bolt == "HBS25028138":       # the shared library part (in-situ task): bolt and nut; washers added here
+        wt = F.washer_t("1/4")         # its frame: head bearing face at z = 0, shank toward +z
+        one = (bm.bolt().union(F.flat_washer("1/4")).union(F.flat_washer("1/4").translate((0, 0, wt + grip)))
+               .union(bm.nut(2 * wt + grip)))
+        datum = dict(origin=[0, 0, wt], normal=[0, 0, -1], xref=[1, 0, 0])     # washer face on the flange
+        protrusion = bm.LEN - (2 * wt + grip + bm.NUT_H)
+    else:
+        one, datum, protrusion = bm.build(grip=grip)[0], bm.DATUMS["head_seat"], bm.protrusion(grip)
+    sets = []
+    n = cq.Vector(*normal)
+    for (hx, hy) in V.cf_hole_points(size):
+        p = place_point(F0, (hx, hy, 0), at=origin, normal=normal, xref=xref)
+        seat = p - n * head_side_t                  # back face of the head-side flange
+        sets.append(place(one, datum, at=tuple(seat), normal=tuple(-n), xref=xref))
+    return gasket, _compound(sets), protrusion
+
+
+def kf_joint(size: str, mid, axis, wing):
+    """Centering ring and clamp of a KF joint whose mid-plane is at `mid`, faces normal to `axis`, the clamp's
+    wing nut toward `wing`. KF40 clamps are the shared QF40-150-C; KF40 rings are drawn from
+    standards/vacuum_flanges.py because the shared QF40-150-SRV's lip (41.7 mm, 2.2 deep) does not fit Lesker's
+    41.40 mm KF40 counterbore (KF technical note) or Vaisala's 41.2 mm (225220SP): flagged for the integration pass."""
+    pn = {"KF16": ("QF16-075-SRV", "QF16-075-C"), "KF25": ("QF25-100-SRV", "QF25-100-C"),
+          "KF40": (None, "QF40-150-C")}[size]
+    a, w = cq.Vector(*axis), cq.Vector(*wing)
+    xref = tuple(w.cross(a))                       # clamp +y (wing) -> wing, +z -> axis
+    ring_wp = V.kf_centering_ring(size) if pn[0] is None else get(KJL, pn[0]).build()[0]
+    ring = place(ring_wp, F0, at=mid, normal=axis, xref=xref)
+    clamp = place(get(KJL, pn[1]).build()[0], F0, at=mid, normal=axis, xref=xref)
+    return ring, clamp
+
+
+def stud_hardware(origin, normal, xref, grip):
+    """Studs in a blind-tapped DN40CF face at `origin` (normal points out of the tapped flange), through a
+    flange `grip` thick, with washers and nuts. The engaged thread is drawn at the tap-drill diameter."""
+    sm = get(KJL, "HSS25028125P-7")
+    one = sm.build(engage=STUD_ENGAGE, grip=grip)[0]
+    eng = cq.Workplane("XY").circle(V.CF["DN40CF"]["tap_drill"] / 2 - 0.01).extrude(-STUD_ENGAGE)
+    one = one.cut(cq.Workplane("XY").circle(4.0).extrude(-STUD_ENGAGE - 0.01)).union(eng)
+    sets = []
+    for (hx, hy) in V.cf_hole_points("DN40CF"):
+        p = place_point(F0, (hx, hy, 0), at=origin, normal=normal, xref=xref)
+        sets.append(place(one, F0, at=tuple(p), normal=normal, xref=xref))
+    return _compound(sets), sm.protrusion(STUD_ENGAGE, grip)
+
+
+def _part(wp, material, color, bom, step, explode=(0, 0, 0), opacity=1.0):
+    return dict(shape=wp, material=material, color=color, opacity=opacity, bom=bom, step=step, explode=explode)
+
+
+_CACHE: dict = {}
+
+
+def build(p, config: str = "run", stage_joint: bool = True) -> tuple[dict, dict]:
+    """Hardware of the reaction cell. config 'load' opens the gate valve. Joint hardware (gaskets, bolts,
+    studs) is grouped by the assembly step that makes the joint: hw_stage (step 8), hw_top (9), hw_ports (10),
+    hw_gate (13). stage_joint: draw the -Z joint's gasket and bolts (needs a stage flange with CF bolt holes).
+    Results are cached per (parameters, config): model.check() rebuilds the model some 60 times."""
+    key = (repr(p), config, stage_joint)
+    if key not in _CACHE:
+        _CACHE[key] = _build(p, config, stage_joint)
+    P, info = _CACHE[key]
+    return dict(P), dict(info)
+
+
+def _build(p, config: str, stage_joint: bool) -> tuple[dict, dict]:
+    P, info = {}, {}
+    cross = get(KJL, "C6-0450")
+    c = cross.C
+    D = cross.DATUMS
+    P["cell_cross"] = _part(cross.build()[0], "stainless 304", "#b8c4ce", "G10", 7)
+    hw = {k: [] for k in ("hw_stage", "hw_top", "hw_ports", "hw_gate")}
+    prot = {}
+
+    def port(name):
+        d = D[f"port_{name}"]
+        return tuple(d["origin"]), tuple(d["normal"]), tuple(d["xref"])
+
+    def mate(pn, datum, name, **kw):
+        """Place a library part's CF face on a cross port (faces meet, normals opposed)."""
+        o, n, x = port(name)
+        m = get(KJL, pn)
+        return place(m.build(**kw)[0], m.DATUMS[datum], at=o, normal=_neg(n), xref=x)
+
+    def cf45(name, group):
+        o, n, x = port(name)
+        g, b, pr = cf_joint_hardware("DN63CF", o, n, x, T45, T45, "HBS31224200")
+        hw[group] += [g, b]
+        prot[f"DN63CF port {name}"] = round(pr, 2)
+
+    # -x inlet: CF to KF40 adapter, centering ring, clamp, KF40 to 1 in. O-ring coupling
+    P["inlet_adapter"] = _part(mate("F0450XQF40", "cf_face", "-x"), "stainless 304", "#a9b6c2", "G13", 10,
+                               explode=(-160, 0, 0))
+    cf45("-x", "hw_ports")
+    ad = get(KJL, "F0450XQF40")
+    x_kf = -c - ad.A                                           # adapter's KF40 face
+    x_mid = x_kf - V.KF_GAP / 2
+    P["hw_inlet_kf"] = _part(_compound(list(kf_joint("KF40", (x_mid, 0, 0), (-1, 0, 0), (0, 1, 0)))),
+                             "aluminum 6061", "#9fb0bf", "G49; G114", 14,
+                             explode=(-200, 0, 0))
+    cpl = get(KJL, "QF40XVC100")
+    x_cpl = x_kf - V.KF_GAP
+    P["tube_seal"] = _part(place(cpl.build()[0], cpl.DATUMS["kf_face"], at=(x_cpl, 0, 0), normal=(1, 0, 0)),
+                           "stainless 304", "#8fa0ae", "G14", 14, explode=(-240, 0, 0))
+    info["x_seal0"] = x_cpl - cpl.B                           # the quartz tube enters the coupling here
+    info["seal_bore"] = cpl.BORE
+
+    # -y load port: CF to ISO63-K nipple, centering ring, claws, gate valve
+    P["gate_adapter"] = _part(mate("F0450XQF63", "cf_face", "-y"), "stainless 304", "#a9b6c2", "G35", 13,
+                              explode=(0, -200, 0))
+    cf45("-y", "hw_gate")
+    na = get(KJL, "F0450XQF63")
+    iso = V.ISO["ISO63"]
+    y_k = -c - na.A                                            # ISO-K face
+    y_mid = y_k - iso["gap"] / 2
+    P["gate_ring"] = _part(place(get(KJL, "QF63-SAVR").build()[0], F0, at=(0, y_mid, 0), normal=(0, -1, 0)),
+                           "aluminum 6061", "#c4ccd4", "G37", 13, explode=(0, -260, 0))
+    gv = get(KJL, "AGV0250PVIF")
+    y_fb = y_k - iso["gap"]                                    # valve's cell-side face
+    at_b = (0, y_fb, 0)
+    P["gate_valve"] = _part(place(gv.build(part="body")[0], gv.DATUMS["face_b"], at=at_b, normal=(0, 1, 0)),
+                            "aluminum", "#7f8c99", "G16", 13, explode=(0, -330, 0))
+    P["gate_valve_gate"] = _part(place(gv.build(part="gate", open=(config == "load"))[0], gv.DATUMS["face_b"],
+                                       at=at_b, normal=(0, 1, 0)), "aluminum", "#5e6b78", "G16", 13,
+                                 explode=(0, -330, 0))
+    claw = get(KJL, "QF-SSC-ALM")
+    reach = iso["f_bc"] / 2 - iso["k_od"] / 2
+    one = claw.build(gap=iso["gap"], k_t=iso["k_t"], reach=reach)[0]
+    claws = []
+    for k in range(4):
+        a = math.radians(45 + 90 * k)
+        u = (math.cos(a), 0.0, math.sin(a))                    # radial, in the valve face (x-z plane)
+        hole = (iso["f_bc"] / 2 * u[0], y_fb, iso["f_bc"] / 2 * u[2])
+        claws.append(place(one, claw.DATUMS["f_face"], at=hole, normal=(0, 1, 0), xref=u))
+    P["gate_claws"] = _part(_compound(claws), "aluminum 6061", "#b0b8c0", "G38", 13, explode=(0, -300, 0))
+    info["y_valve_front"] = y_fb - gv.F2F
+
+    # +y window: zero-length viewport
+    P["viewport_flange"] = _part(mate("VPZL-450", "cf_face", "+y", part="flange"), "stainless 304", "#a9b6c2",
+                                 "G17", 9, explode=(0, 220, 0))
+    P["viewport_glass"] = _part(mate("VPZL-450", "cf_face", "+y", part="glass"), "Kodial glass", "#bfe3f0", "G17", 9,
+                                explode=(0, 220, 0), opacity=0.3)
+    cf45("+y", "hw_top")
+
+    # +z top port: reducer, nipple on studs, blank
+    rf = get(KJL, "RF450X275")
+    P["top_reducer"] = _part(mate("RF450X275", "large_face", "+z"), "stainless 304", "#a9b6c2", "G18", 9,
+                             explode=(0, 0, 160))
+    cf45("+z", "hw_top")
+    z_s = c + rf.T                                             # reducer's 2.75 in. face (tapped)
+    nip = get(KJL, "FN-0275")
+    P["top_nipple"] = _part(place(nip.build()[0], nip.DATUMS["rotatable_face"], at=(0, 0, z_s), normal=(0, 0, -1)),
+                            "stainless 304", "#b8c4ce", "G19", 9, explode=(0, 0, 230))
+    studs, prot["studs top"] = stud_hardware((0, 0, z_s), (0, 0, 1), (1, 0, 0), T275)
+    hw["hw_top"] += [studs, place(get(KJL, "GA-0275").build(installed=True)[0], F0, at=(0, 0, z_s), normal=(0, 0, 1))]
+    z_n = z_s + nip.L                                          # nipple's fixed face
+    blank = place(get(KJL, "F0275X000N").build()[0], F0, at=(0, 0, z_n), normal=(0, 0, -1))
+    # concept placeholder kept from the concept model: a probe_hole_d hole on the axis until the mechanical-
+    # testing task's feedthrough replaces the blank (G20 "drilled or replaced by the probe feedthrough")
+    blank = blank.cut(cq.Workplane("XY").circle(p.probe_hole_d / 2).extrude(T275 + 2).translate((0, 0, z_n - 1)))
+    P["top_blank"] = _part(blank,
+                           "stainless 304", "#8fa0ae", "G20", 9, explode=(0, 0, 300))
+    g, b, pr = cf_joint_hardware("DN40CF", (0, 0, z_n), (0, 0, -1), (1, 0, 0), T275, T275, "HBS25028138")
+    hw["hw_top"] += [g, b]
+    prot["DN40CF top blank"] = round(pr, 2)
+    info["z_top_blank"] = z_n + T275
+
+    # -z stage: the stage flange itself (Accu-Glass 15D-4TC2P-450, G12) and the heater (G11) come from the
+    # heater task (cad/library/heatwave-labs/102746/stage.py); this group supplies the joint: GA-0450 and
+    # 8 x HBS31224200 through both 0.68 in. flanges, heads up on the cross side
+    if stage_joint:
+        cf45("-z", "hw_stage")
+    info["z_stage_face"] = -c
+
+    # +x exhaust port: its gasket and bolts are made up with the adapters (step 10); groups/exhaust.py
+    # carries on from the cross's +x face
+    cf45("+x", "hw_ports")
+    info["x_exhaust_face"] = c
+
+    boms = {"hw_stage": "G63; G64", "hw_top": "G63; G64; G65; G66; G110", "hw_ports": "G63; G64",
+            "hw_gate": "G63; G64"}
+    steps = {"hw_stage": 8, "hw_top": 9, "hw_ports": 10, "hw_gate": 13}
+    for k, v in hw.items():
+        if v:
+            P[k] = _part(_compound(v), "stainless 304", "#6b7781", boms[k], steps[k])
+    info["bolt_protrusion_mm"] = prot
+
+    # water-cooling coil, two turns per arm (unchanged from the concept: wound in place, G50)
+    coil = None
+    rt = 3.175
+    ro = cross.TUBE_OD / 2
+    for a in [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1)]:
+        for dist in (40.0, 48.0):
+            tor = cq.Solid.makeTorus(ro + rt, rt, cq.Vector(*(dist * x for x in a)), cq.Vector(*a))
+            coil = tor if coil is None else coil.fuse(tor)
+    P["cooling_coil"] = _part(cq.Workplane("XY").newObject([coil.clean()]), "copper", "#c8794a", "G50", 11)
+    return P, info

@@ -1,0 +1,46 @@
+{
+  "generated_utc": "2026-12-09T19:18:25Z",
+  "git_commit": "776a4ba8aa52275a76fff7d6acad44b352b685b8",
+  "git_dirty": false,
+  "sources": [
+    "design/in-situ/analysis/insitu_numbers.py",
+    "design/in-situ/analysis/rank.py",
+    "design/in-situ/analysis/options.csv",
+    "design/in-situ/analysis/height_from_image.py"
+  ],
+  "command": "python design/in-situ/analysis/insitu_numbers.py; python design/in-situ/analysis/rank.py; python design/in-situ/analysis/height_from_image.py selftest; python design/in-situ/analysis/height_from_image.py still",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "pillow": "13.0.0"
+  },
+  "files": [
+    {
+      "path": "camera_view_sim.png",
+      "bytes": 499581,
+      "sha256": "166026af9dd3bbbf9ce6c370f3b5d0aa22edd8cd11bee79a6619312679bddf1b"
+    },
+    {
+      "path": "height_selftest.json",
+      "bytes": 1046,
+      "sha256": "be674d6b64f9dd669cfe671d88f39030db5cbdff107a144e77b30e745ff979db"
+    },
+    {
+      "path": "numbers.json",
+      "bytes": 5203,
+      "sha256": "fbeeb635cdf7e230824c29ccb3109830c4ed1a3eed95755e45ed6274b40ed1db"
+    },
+    {
+      "path": "numbers.md",
+      "bytes": 2994,
+      "sha256": "e81d960bd0734646ae49d7d36e5ec1033751714fbcddd86a714a9ae344633f3f"
+    },
+    {
+      "path": "ranking.md",
+      "bytes": 1550,
+      "sha256": "23128309f2dafcc99e53b9ec8dba4e4c7e69351a9e682492b357b77f60749c94"
+    }
+  ]
+}

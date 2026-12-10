@@ -1,0 +1,9 @@
+How do shared research instruments and autonomous (self-driving) laboratories provide broad access to users outside the host group, and what evidence exists on what works? I am writing the shared-use and access plan for an NSF Major Research Instrumentation (MRI) development proposal: a custom, robotically loaded chemical vapor deposition instrument that grows carbon nanotube forests and measures and mechanically tests them in situ, with a closed-loop AI planner.
+
+Please review published literature and reports on:
+1. Models for remote or mail-in access to synthesis and characterization instruments (cloud labs such as Emerald Cloud Lab and the Carnegie Mellon University Cloud Lab, self-driving labs offering access to outside users, national user facilities' rapid-access and mail-in programs, NSF NNCI and MRI shared instruments), including how recipes or experiments are submitted, checked for safety, scheduled and charged.
+2. Usage allocation and governance of shared university instruments: user committees, allocation by merit vs first-come, recharge rates, training tiers, data-sharing policies, metrics reported (hours, users, publications), and causes of low utilization of shared instruments.
+3. Open hardware, open software and open data practices for autonomous experimentation platforms (for example ARES OS) that let other labs replicate or use them, and FAIR data practices for materials synthesis data including failed runs.
+4. Hands-on training programs where students build and operate research instruments.
+
+Give specific examples with numbers and sources, and note limitations.

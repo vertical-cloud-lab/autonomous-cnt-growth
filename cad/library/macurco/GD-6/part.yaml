@@ -1,0 +1,35 @@
+part_number: GD-6
+vendor: Airgas
+vendor_pn: AR0GD-6
+manufacturer: Macurco
+description: Fixed combustible gas detector, controller and transducer; catalytic sensor selectable methane, propane or hydrogen (set to hydrogen); 4-20 mA plus fan and alarm relays; 12-24 VAC or 12-32 VDC; mounts on a 4 in. square electrical box as its cover
+link: https://www.airgas.com/product/Safety-Products/Monitors-%26-Calibration-Equipment/Gas-Monitors-%26-Sensors/p/AR0GD-6
+price_usd: {low: 567.99, high: 570.07, basis: search-snippet, date: 2026-12-09, note: "Kele GD6 570.07, Zoro G9476521 567.99 (BOM SF13); Airgas shows no price"}
+used_in: [design/safety SF13]
+frame: >-
+  Origin at the center of the mounting face (the back plate that becomes the 4S box cover); +Z out of
+  the wall into the room; +Y up.
+vendor_cad:
+  terms: Macurco publishes no CAD and no dimensioned drawing (both manuals checked 2026-12-10). Reconstruction from the manual's size line and photos.
+  files: []
+drawing:
+  url: https://macurco.com/wp-content/uploads/2018/05/gd-6-usermannual.pdf
+  note: "GD-6 User Instructions: 'Size: 4 1/2 x 4 x 2 1/8 in.', 'mounts on a standard 4x4 electrical box and becomes cover for the box' (pp. 6-7); front photo p. 1; rear view p. 8"
+reconstruction:
+  - {feature: "housing height x width x depth", value_mm: "114.3 x 101.6 x 54.0", source: "manual size line, 4 1/2 x 4 x 2 1/8 in.; taller side vertical from the photo", confidence: "high (size), medium (orientation)"}
+  - {feature: "back plate, 4S box cover footprint", value_mm: "103.1 square x 1.6", source: "4 in. square flat cover 4.06 in. (Raco listing); manual: detector becomes the box cover", confidence: "medium"}
+  - {feature: "box cover screw slots on a diagonal", value_mm: "4.8 dia at (-45.2, 45.2) and (45.2, -45.2)", source: "estimate of the 4S pattern; rear view p. 8 shows two diagonal corner slots", confidence: "low"}
+  - {feature: "rounded front edges", value_mm: "R5", source: "photo p. 1", confidence: "low"}
+  - {feature: "dark display window (power LED, 3-digit display, label)", value_mm: "80 x 60, center y +21", source: "photo p. 1, scaled to the 4 in. width", confidence: "low"}
+  - {feature: "TEST button", value_mm: "10 dia at y -3", source: "photo p. 1", confidence: "low"}
+  - {feature: "vent grille under the window", value_mm: "7 slots 22 x 1.8 at 3.4 pitch, center y -36", source: "photo p. 1", confidence: "low"}
+  - {feature: "side and bottom vents", value_mm: "5 per side, 5 on the bottom, 2.4 wide", source: "photo p. 1", confidence: "low"}
+datums:
+  box_cover_face: {origin: [0, 0, 0], normal: [0, 0, -1], note: "on a 4S box, 2 1/8 in. deep (contractor-supplied, not in the BOM)"}
+  box_wall_face: {origin: [0, 0, -53.98], normal: [0, 0, -1], note: "wall face if the 4S box (2 1/8 in. deep) is surface-mounted; for a flush (recessed) box the wall is at box_cover_face. The box's own wall screws depend on the box chosen (not in the BOM)"}
+  box_cover_screws: {points: [[-45.2, 45.2, 0], [45.2, -45.2, 0]], screw: "#8-32"}
+  front_face: {origin: [0, 0, 53.98], normal: [0, 0, 1]}
+  sensor_vent: {origin: [0, -36, 53.98], normal: [0, 0, 1]}
+fidelity:
+  - {feature: "detector width x height x depth (manual 4 x 4 1/2 x 2 1/8 in.)", drawing_mm: "101.6 x 114.3 x 53.975", model_mm: "101.6 x 114.3 x 53.97", diff_pct: 0.0}
+  - {feature: "4S flat cover (sets the 103.12 X envelope)", drawing_mm: 103.12, model_mm: 103.12, diff_pct: 0.0}

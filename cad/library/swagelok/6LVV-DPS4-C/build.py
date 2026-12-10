@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Swagelok 6LVV-DPS4-C: DP series diaphragm valve, 1/4 in. Swagelok tube fittings. Geometry and sources: ../_dp.py."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import _dp  # noqa: E402
+import _swagelok as S  # noqa: E402
+
+VARIANT = "C"
+
+
+def drawing():
+    return _dp.build(VARIANT)
+
+
+def datums():
+    return _dp.datums(VARIANT)
+
+
+def build(source: str = "auto"):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
+    return S.lib_build(HERE, drawing, source)
+
+
+DATUMS = datums()
+
+
+if __name__ == "__main__":
+    S.cli(drawing, "Swagelok 6LVV-DPS4-C diaphragm valve (reconstruction from MS-01-165)", datums)

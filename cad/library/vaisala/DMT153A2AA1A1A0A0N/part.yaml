@@ -1,0 +1,83 @@
+vendor: Vaisala
+vendor_slug: vaisala
+part_number: DMT153A2AA1A1A0A0N
+description: DMT153 dew-point transmitter, ISO G1/2, 4-20 mA, -80 to +20 C Td/f, 1 bar abs
+link: https://www.vaisala.com/en/products/dew-point-transmitter-dmt153
+price_usd: no public price; the range starts at the DMT152's 2,767 USD (Instrumentation2000, 2026-12-10)
+bom: [design/growth/bom.csv, G44]
+units: mm
+frame: the hex's sealing face at z = 0 facing -z; the sensor tip toward -z, the M12 connector toward +z
+cad_source:
+  vendor_step: 'Vaisala''s DMT153 3D models (DOC260920-A) download without a sign-in, but the enclosed ''Disclaimer for 3D models and drawings''
+    (DOC227726-B) forbids publishing or redistributing them: cache only'
+  drawing: outline drawing in data sheet B212905EN-B, p. 3
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: overall length; sealing face to tip, value_mm: 137.8; 40.7, source: data sheet B212905EN-B, confidence: high}
+- {name: body and filter diameters, value_mm: 25; 12, source: data sheet, confidence: high}
+- {name: hex, value_mm: '30 across flats, corners turned to 33.0, 11.5 long', source: AF from the data sheet; corner diameter and length from
+    Vaisala's STEP (local check 2026-12-10), confidence: high}
+- {name: G1/2 thread and relief, value_mm: '20.955 major diameter, 10.5 long including a 2.0 relief', source: ISO 228-1; length read off Vaisala's
+    STEP, confidence: high}
+- {name: M12 connector, value_mm: 16 dia, source: agent-proposed, confidence: medium}
+datums:
+  seal_face: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: hex sealing face; the copper ring sits under it}
+  tip: {origin: [0, 0, -40.7], normal: [0, 0, -1], xref: [1, 0, 0], note: filter tip}
+joints:
+- G1/2 into the 225220SP on a 221524SP copper ring (1.5 thick); the tip sits 18 mm into the 6-way's -y arm
+fidelity:
+  compared_to: the numbers printed on the maker's drawing, measured on the reconstruction by /tmp-only script fidelity.py (bounding box, sections,
+    cylinder faces, hole axes)
+  checks:
+  - {name: overall length, stated_mm: 137.8, model_mm: 137.8, diff_pct: 0.0, mating: false}
+  - {name: sealing face to tip, stated_mm: 40.7, model_mm: 40.7, diff_pct: 0.0, mating: true}
+  - {name: hex across flats, stated_mm: 30.0, model_mm: 30.0, diff_pct: 0.0, mating: true}
+  - {name: body diameter, stated_mm: 25.0, model_mm: 25.0, diff_pct: 0.0, mating: false}
+  - {name: filter diameter, stated_mm: 12.0, model_mm: 12.0, diff_pct: 0.0, mating: false}
+  result: 5 stated dimensions, largest difference 0.00 % (target under 2 %)
+  vendor_step_check:
+    file: DMT153 ISO G.STEP (cached, sha256 ab02b744...)
+    vendor_bbox:
+    - -16.5
+    - 16.5
+    - -15.0
+    - 15.0
+    - -40.68
+    - 97.1
+    reconstruction_bbox:
+    - -16.5
+    - 16.5
+    - -15.0
+    - 15.0
+    - -40.7
+    - 97.1
+    vendor_volume_mm3: 53567.3
+    reconstruction_volume_mm3: 54216.5
+    volume_diff_pct: 1.21
+    overlap_iou: 0.9443
+    vendor_seal_face_z: 0.0
+    vendor_tip_z: -40.681
+    result: envelope within 0.02 mm, volume +1.21 %, intersection over union 0.944; sealing face at z = 0.000 and tip at -40.681 in the vendor
+      model (datums 0 and -40.7)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: thread drawn as a plain cylinder at the major diameter; connector detail simplified
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'Vaisala''s DMT153 3D models (DOC260920-A) download without a sign-in, but the enclosed ''Disclaimer for 3D models and drawings'' (DOC227726-B)
+    forbids publishing or redistributing them: cache only'
+  files:
+  - file: DMT153 ISO G.STEP
+    url: https://docs.vaisala.com/api/khub/documents/pmlaJWVQi8p1qT2PoIxVnQ/content
+    member: DMT153 ISO G.STEP
+    sha256: ab02b744bde202a0769c2e22a58b0bd7d263d4bb9075230fce683d032569b186
+    to_part_frame:
+      rotate:
+      - axis:
+        - 1
+        - 0
+        - 0
+        deg: 90
+      translate:
+      - 0
+      - 0
+      - 12.5

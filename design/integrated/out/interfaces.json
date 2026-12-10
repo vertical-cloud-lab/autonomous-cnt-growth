@@ -1,0 +1,128 @@
+[
+ {
+  "id": "IF-01",
+  "check": "one sample carrier for growth, in-situ, mechanical and robot",
+  "ok": false,
+  "value": "growth: quartz 44 x 32 x 1.6 mm, one 20 mm coupon; robotics: quartz 60 x 30 x 3 mm, 25 mm substrate pocket; mechanical: disc 25.4 mm dia x 5 mm on a kinematic base, 8 mm chip; in-situ: 3 substrates 4 x 3 mm on a 6 x 20 mm stage",
+  "limit": "one format",
+  "source": "growth Params, robotics PARAMS, mechanical Params, in-situ Params",
+  "status": "open"
+ },
+ {
+  "id": "IF-02",
+  "check": "a BOM line carries the carrier between the robot's hand-off and the stage",
+  "ok": false,
+  "value": "none; the growth model assumes a fork travels 520 mm through the gate valve, the robotics model hands off to a tray the growth system pulls in",
+  "limit": ">= 1 line",
+  "source": "design/growth/cad/model.py LOAD_TRAVEL; design/robotics/README.md section 4",
+  "status": "open"
+ },
+ {
+  "id": "IF-03",
+  "check": "carrier seat height: robot tray vs growth stage (straight transfer)",
+  "ok": false,
+  "value": "growth 1010.7 mm, robot tray 1059.0 mm above the floor",
+  "limit": "within 2 mm",
+  "source": "growth build() (frame and carrier), robotics stations() tray height and pad_h",
+  "status": "open"
+ },
+ {
+  "id": "IF-04",
+  "check": "windows on both sides of the forest for side-view shadow imaging (OPT-1)",
+  "ok": false,
+  "value": "growth cell windows: +Y; the -Y port carries the gate valve",
+  "limit": "+Y and -Y",
+  "source": "growth build(); design/in-situ/options.md section 4 (camera and collimated backlight opposed)",
+  "status": "open"
+ },
+ {
+  "id": "IF-05",
+  "check": "telecentric lens working distance reaches the forest through the growth viewport",
+  "ok": true,
+  "value": "lens front 176.0 mm from the forest; needs 145.8 (flange face 117.9 + filters 12.84 + standoff 15)",
+  "limit": ">= 145.8 mm",
+  "source": "in-situ Params (lens_wd, filters, indices, min_standoff); growth build()",
+  "status": "pass"
+ },
+ {
+  "id": "IF-06",
+  "check": "camera field (forest 0 to 6 mm) inside the growth viewport's clear aperture",
+  "ok": true,
+  "value": "camera axis at z = -6.1 mm; field reaches 18.6 mm of a 35.5 mm aperture radius; 9.2 mm of forest in view",
+  "limit": "<= 35.5 mm and >= 6 mm",
+  "source": "in-situ Params (fov_z, bottom_margin, lens_na, h_req); growth build() (substrate, viewport)",
+  "status": "pass"
+ },
+ {
+  "id": "IF-07",
+  "check": "tools that need the vertical port above the substrate vs ports",
+  "ok": false,
+  "value": "1 top port; claimed by in-situ C20 (option), in-situ C22 (option), mechanical in-situ probe (22 lines, baseline)",
+  "limit": "<= 1 claimant",
+  "source": "growth build() (top_blank); design/in-situ/bom.csv C20, C22; design/mechanical/bom.csv",
+  "status": "open"
+ },
+ {
+  "id": "IF-08",
+  "check": "the safety and robotics layouts use the same room",
+  "ok": false,
+  "value": "safety 7 x 6 m; robotics 7 x 5 m",
+  "limit": "same room",
+  "source": "design/safety/cad/model.py PARAMS room; design/robotics/cad/model.py PARAMS room_x, room_y",
+  "status": "open"
+ },
+ {
+  "id": "IF-09",
+  "check": "the growth bench fits both tasks' growth enclosures",
+  "ok": true,
+  "value": "bench 1470 x 642 mm; robotics enclosure 1800 x 750; safety 3000 x 1200",
+  "limit": "fits both",
+  "source": "growth build(); robotics stations(); safety PARAMS enclosure",
+  "status": "pass"
+ },
+ {
+  "id": "IF-10",
+  "check": "every safety-matrix input is in the control I/O list",
+  "ok": true,
+  "value": "14 inputs; missing from control/io-list.csv: none",
+  "limit": "none missing",
+  "source": "design/safety/interlocks.md; control/io-list.csv",
+  "status": "pass"
+ },
+ {
+  "id": "IF-11",
+  "check": "control/data-format.md has a key for each integrated measurement and actuator",
+  "ok": false,
+  "value": "missing: stage_T_C (growth stage heater (G11, G84)); he_sccm (growth He MFC (G27)); o2mix_sccm (growth 1 % O2 mix MFC (G28), the water source); dewpoint (growth hygrometer (G44)); gate_closed (growth gate valve position (G16)); mass_ug (in-situ mass during growth (C20, science-case configuration)); probe_force (mechanical in-situ probe force during growth (M02, M20))",
+  "limit": "none missing",
+  "source": "control/data-format.md section 4; the subsystem BOMs",
+  "status": "open"
+ },
+ {
+  "id": "IF-11b",
+  "check": "the run record carries the in-situ height stream",
+  "ok": true,
+  "value": "height_um present",
+  "limit": "present",
+  "source": "control/data-format.md",
+  "status": "pass"
+ },
+ {
+  "id": "IF-12",
+  "check": "the purge calculation's gas volume covers the growth module's",
+  "ok": true,
+  "value": "safety calc 4.31 L (60.2 mm ID x 1.41 m tube + 0.3 L lines); growth module about 2.95 L with the same lines (cross 1.48, preheat tube 0.25, gate 0.60, exhaust 0.20, top nipple 0.12)",
+  "limit": ">= growth volume",
+  "source": "design/safety/safety_calcs.py BASE (tube_id_mm, tube_len_m, line_dead_volume_l); growth Params (hand estimate)",
+  "status": "pass"
+ },
+ {
+  "id": "IF-17",
+  "check": "the at-line seat is open above for the robot's top-down place",
+  "ok": false,
+  "value": "parts within 54 x 70 mm over the seat, up to 100 mm: atline_cell_bracket, atline_flag, atline_laser_sensor, atline_load_cell_1n, atline_piezo, atline_punch, atline_tip_holder, laser_bracket, screw_cell_atline, screw_piezo_tip",
+  "limit": "none",
+  "source": "mechanical build('transfer'); robotics P (carrier) and stations() vias; design/integrated/out/motion_check.md",
+  "status": "open"
+ }
+]

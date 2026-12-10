@@ -1,0 +1,26 @@
+part_number: "73-830"
+vendor: Edmund Optics
+manufacturer: Advanced Illumination
+manufacturer_pn: "BX2 series, 2 x 2 in. collimated backlight, 470 nm"
+description: "2 in. x 2 in. 470 nm collimated backlight (needs the 24 V supply #66-855)"
+link: https://www.edmundoptics.com/p/2-x-2-470nm-collimated-backlight/56354/
+price_usd: {value: 670.00, basis: fetched, date: 2026-12-10}
+used_in: ["design/in-situ C3 (shadowgraph backlight)"]
+frame: "+Z is the emission direction, origin at the center of the window face; back face at z = -19.1; +Y is the cable-entry side."
+vendor_cad:
+  terms: "No STEP on Edmund's page (2026-12-10); the maker's installation drawing (BX2-XXXYYY) is a PDF on the page. Reconstruction only."
+  files: []
+  drawing: {url: "https://www.edmundoptics.com/p/2-x-2-470nm-collimated-backlight/56354/", note: "installation drawing BX2-XXXYYY, rev -, 2024-07-02, 'for quoting purposes only', scale NTS"}
+reconstruction:
+  - {feature: "106.7 L x 106.7 W x 19.1 T", source: "Edmund page; drawing: unit = active + 2.20 in.", confidence: "high"}
+  - {feature: "window 49.3 square", source: "drawing: window = active - 0.06 in.", confidence: "high"}
+  - {feature: "M6 nut channel on all four sides", source: "drawing note; profile 6.6 open, 1.5 lip, 10.5 x 7.0 inside and running out at both ends is agent-assumed so M6 hex nuts slide in (confirm on a part)", confidence: "medium"}
+  - {feature: "tabs on +/-X: 27.2 wide, 23.9 out, 3.0 thick, 6.4 from the back; 2 x 5.1 x 7.9 obround slots 19.1 apart, 9.1 from the free end", source: "drawing detail A (NTS; dimensions as printed)", confidence: "medium"}
+  - {feature: "cable entry at +Y center", source: "drawing", confidence: "high"}
+  - {feature: "corner blocks, fins, window recess 1 mm", source: "agent-drawn from the drawing's views", confidence: "low"}
+mass_g: 540
+datums:
+  window: {origin: [0, 0, 0], normal: [0, 0, 1], size: [49.3, 49.3]}
+  channel_ny: {origin: [0, -53.35, -9.55], normal: [0, -1, 0], note: "M6 nut channel along X on the -Y face; mates design/in-situ backlight_bracket"}
+  tab_px: {origin: [68.15, 0, -12.7], normal: [0, 0, 1], note: "two 5.1 x 7.9 slots at y = +/-9.55"}
+  tab_nx: {origin: [-68.15, 0, -12.7], normal: [0, 0, 1], note: "two 5.1 x 7.9 slots at y = +/-9.55"}

@@ -1,0 +1,14 @@
+part_number: "91828A251"
+vendor: McMaster-Carr
+manufacturer: McMaster-Carr
+description: "Corrosion-resistant 18-8 stainless steel hex nut, M6 x 1 mm"
+link: https://www.mcmaster.com/91828A251/
+link_note: "page title read through a headless browser 2026-12-10; price and pack size did not render (left as an estimate)"
+price_usd: {low: 4.00, high: 10.00, per: "pack of 100 (assumed)", basis: estimate, date: 2026-12-10}
+used_in: ["design/in-situ C9: 2 nuts in the #73-830 backlight's M6 channel for the backlight bracket"]
+frame: "+Z along the thread axis; origin at the center of one bearing face."
+vendor_cad: {terms: "McMaster offers CAD per part after interaction in the browser; not fetched. Drawn from ISO 4032.", files: []}
+reconstruction:
+  - {feature: "M6 x 1, 10 AF x 5.2", source: "ISO 4032 nominal (agent-applied); McMaster's own dimensions not read", confidence: "medium"}
+datums:
+  bearing_face: {origin: [0, 0, 0], normal: [0, 0, -1]}

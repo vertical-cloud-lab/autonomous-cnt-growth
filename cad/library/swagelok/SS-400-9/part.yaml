@@ -1,0 +1,81 @@
+# Written by cad/library/swagelok/_write_yaml.py from build.py and design/growth/bom.csv; edit those, not this file.
+part_number: SS-400-9
+vendor: Swagelok
+vendor_slug: swagelok
+manufacturer: Swagelok
+description: Swagelok union elbow, 316 SS, 1/4 in. Swagelok tube fitting both ends
+link: https://products.swagelok.com/en/p/SS-400-9
+price_usd: null
+used_in:
+- not used in the current layout
+units: mm
+frame: Port a along +X, port b along +Z, body flats normal to Y; origin at the body center.
+vendor_cad:
+  terms: 'No vendor STEP: Swagelok serves its 2D/3D CAD through TraceParts (swagelok.navigator.traceparts.com, named
+    on every product page), which needs an account to download, and runs never sign in. The catalog drawings are
+    Swagelok''s copyright: read and rendered in /tmp only, never committed.'
+  files: []
+drawing:
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
+  note: Swagelok MS-01-140 rev AJ, Gaugeable Tube Fittings and Adapter Fittings (en-US)
+reconstruction:
+- feature: center to each nut back face A
+  value_mm: 26.92
+  source: MS-01-140 'Union Elbow', 1.06 in.
+  confidence: high
+- feature: body flats F
+  value_mm: 12.7
+  source: MS-01-140, 1/2 in.
+  confidence: high
+datums:
+  ports:
+    a:
+      stop:
+      - 11.684
+      - 0.0
+      - 0.0
+      axis:
+      - 1.0
+      - 0.0
+      - 0.0
+      kind: swagelok-1/4
+      nut_back:
+      - 26.924
+      - 0.0
+      - 0.0
+    b:
+      stop:
+      - 0.0
+      - 0.0
+      - 11.684
+      axis:
+      - 0.0
+      - 0.0
+      - 1.0
+      kind: swagelok-1/4
+      nut_back:
+      - 0.0
+      - 0.0
+      - 26.924
+joints:
+- '1/4 in. Swagelok tube fitting: tube bottomed on the stop, D = 0.60 in. (15.24 mm) from the stop to the nut''s
+  back face (MS-01-140), nuts finger-tight as drawn, then 1-1/4 turns; gap-gauge with MS-IG-468.'
+fidelity:
+  compared_to: Swagelok MS-01-140 rev AJ, Gaugeable Tube Fittings and Adapter Fittings (en-US)
+  source_used: drawing
+  result:
+  - feature: center to nut back A (port a)
+    catalog_mm: 26.924
+    model_mm: 26.924
+    diff_pct: 0.0
+    measured: bbox +X
+  - feature: center to nut back A (port b)
+    catalog_mm: 26.924
+    model_mm: 26.924
+    diff_pct: 0.0
+    measured: bbox +Z
+  visual: render compared with the catalog drawing at the same view in /tmp (drawings not committed)
+not_faithful: internal flow passages, ferrule shapes and threads drawn as simple solids; none sets a fit
+render: render.png (cad/library/swagelok/_write_yaml.py --render)
+note: 'Not used in the current layout: every turn is a bend made with the MS-HTB-4 (fewer joints, less dead volume).
+  Kept for re-routes.'

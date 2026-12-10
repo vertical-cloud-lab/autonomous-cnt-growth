@@ -1,0 +1,47 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: RF450X275
+description: Reducing flange, 304L, DN63CF (4.50 in. OD) to DN40CF (2.75 in.) with blind tapped 1/4-28 holes
+link: https://www.lesker.com/flanges/flanges-cf-reducer/part/rf450x275
+price_usd: 163.50 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G18]
+units: mm
+frame: DN63CF face at z = 0 facing +z; DN40CF face at z = -17.272 facing -z
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: https://www.lesker.com/part/api/RF450X275.svg
+  spec_table: https://www.lesker.com/flanges/flanges-cf-reducer/part/rf450x275
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: thickness, value_mm: '17.272', source: 'Lesker spec table and drawing RF450X275.svg: 0.68 in.', confidence: high}
+- {name: bore, value_mm: '39.878', source: 'spec table and drawing: 1.57 in.', confidence: high}
+- {name: small-side holes, value_mm: '6 x 1/4-28 blind on 58.725, 9.5 deep', source: thread and circle from the spec table; depth agent-proposed
+    (3/8 in.), confidence: 'high (thread, circle), low (depth)'}
+- {name: DN63CF flange OD, value_mm: '114.30', source: 'Lesker spec table: DN63CF (4.50 in. / 114.30 mm OD)', confidence: high}
+- {name: DN63CF flange thickness, value_mm: '17.272', source: 'Lesker F0450X000N and RF450X275 spec tables: 0.68 in.', confidence: high}
+- {name: 'DN63CF bolt circle, clearance holes', value_mm: '92.151; 8 x 8.433, straddling the axes', source: Lesker F0450X000N spec table, confidence: high}
+- {name: CF knife edge and gasket recess, value_mm: 'recess = gasket OD + 0.30, 1.0 deep; 90 deg knife 0.5 high', source: 'agent-proposed: Lesker''s
+    CF technical note shows the geometry without numbers', confidence: low}
+datums:
+  large_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'DN63CF face, 8 clearance holes 8.433 on 92.151'}
+  small_face: {origin: [0, 0, -17.272], normal: [0, 0, -1], xref: [1, 0, 0], note: 'DN40CF face, 6 blind tapped 1/4-28 on 58.725'}
+joints:
+- 'large face: DN63CF joint to the cross''s +z port (8 x HBS31224200)'
+- 'small face: DN40CF joint to FN-0275 with HSS25028125P-7 studs into the blind holes'
+fidelity:
+  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
+    box, sections, cylinder faces, hole axes)
+  checks:
+  - {name: thickness, stated_mm: 17.272, model_mm: 17.272, diff_pct: 0.0, mating: true}
+  - {name: bore, stated_mm: 39.878, model_mm: 39.878, diff_pct: 0.0, mating: false}
+  - {name: DN63CF flange OD, stated_mm: 114.3, model_mm: 114.3, diff_pct: 0.0, mating: true}
+  - {name: DN63CF bolt circle, stated_mm: 92.151, model_mm: 92.151, diff_pct: 0.0, mating: true}
+  result: 4 stated dimensions, largest difference 0.00 % (target under 2 %)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: tap depth not published
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/RF450X275/ and list it under vendor_cad.files (file, sha256,
+    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  files: []

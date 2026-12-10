@@ -1,0 +1,44 @@
+part_number: FB1W-111Y
+vendor: DigiKey
+vendor_pn: 1885-1098-ND
+manufacturer: IDEC
+description: FB series control box, 76 type, one 22.3 mm hole, yellow polycarbonate, IP65 / UL Type 4X with an IP65 operator fitted
+link: https://www.digikey.com/en/products/detail/idec/FB1W-111Y/8344363
+price_usd: {value: 22.58, basis: fetched, date: 2026-12-10, note: "DigiKey page read by the sourcing research: 1,145 in stock, 6-week factory lead"}
+used_in: [design/safety SF5]
+frame: >-
+  Origin at the center of the rear (wall) face; +Z out of the wall toward the operator; +Y up; +X to
+  the right facing the box.
+vendor_cad:
+  terms: >-
+    No IDEC CAD reachable: idec.com returned an Access Denied / captcha page to the runner (2026-12-10),
+    and no distributor STEP was found. Reconstruction from IDEC's dimensioned datasheet.
+  files: []
+drawing:
+  url: https://wolfautomation.com/content/idec-fbseries-switchpilotenclosure-datasheet.pdf
+  note: IDEC FB series datasheet (distributor copy), page 2, External, Internal and External Back Dimensions (76mm FB1)
+reconstruction:
+  - {feature: "outside width x height", value_mm: "76 x 76", source: "IDEC drawing", confidence: "high"}
+  - {feature: "depth, wall face to cover front", value_mm: "59.5", source: "IDEC drawing", confidence: "high"}
+  - {feature: "operator hole, centered in the cover", value_mm: "22.3 dia", source: "IDEC drawing", confidence: "high"}
+  - {feature: "cover thickness (device mounting area)", value_mm: "3.0", source: "IDEC internal dimensions", confidence: "high"}
+  - {feature: "base thickness", value_mm: "2.0", source: "IDEC internal dimensions", confidence: "medium"}
+  - {feature: "switch mounting depth D (FB1)", value_mm: "45", source: "IDEC internal dimensions table", confidence: "high"}
+  - {feature: "side knockouts", value_mm: "2 x 21.3 dia, centers 18 from the base", source: "IDEC drawing", confidence: "high"}
+  - {feature: "which walls carry the side knockouts", value_mm: "top and bottom (opposite pair)", source: "reading of the drawing view", confidence: "medium"}
+  - {feature: "rear knockout", value_mm: "14 dia at (17, 19)", source: "IDEC back view; position scaled from the image", confidence: "low"}
+  - {feature: "front-mounting holes (through the base, from inside)", value_mm: "2 x 4.6 dia at (-31, 20.5) and (31, -20.5)", source: "IDEC back view: 62 and 41 dimensions; diagonal reading", confidence: "medium"}
+  - {feature: "rear-mounting tapped holes", value_mm: "4 x M4, 10 deep, at (+/-32, +/-29.5)", source: "IDEC back view; positions scaled from the image", confidence: "low"}
+  - {feature: "cover screws", value_mm: "4 at (+/-31, +/-31)", source: "IDEC front view; positions scaled", confidence: "low"}
+  - {feature: "corner radius", value_mm: "6", source: "scaled from the drawing", confidence: "low"}
+  - {feature: "wall thickness", value_mm: "2.5", source: "estimate (not dimensioned)", confidence: "low"}
+datums:
+  wall_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  estop_hole: {origin: [0, 0, 59.5], normal: [0, 0, 1], diameter: 22.3, panel_thickness: 3.0, mates: "idec/XW1E-BV402M-R panel_front"}
+  front_mount_holes: {points: [[-31.0, 20.5, 0], [31.0, -20.5, 0]], diameter: 4.6, screw: "M4, not included"}
+  rear_m4_tapped: {points: [[-32, 29.5, 0], [32, 29.5, 0], [-32, -29.5, 0], [32, -29.5, 0]], thread: M4, depth: 10}
+  side_knockouts: {points: [[0, 38, 18], [0, -38, 18]], diameter: 21.3, note: "M20 gland"}
+fidelity:
+  - {feature: "outside width x height x depth", drawing_mm: "76 x 76 x 59.5", model_mm: "76.0 x 76.0 x 59.5", diff_pct: 0.0}
+  - {feature: "operator hole", drawing_mm: 22.3, model_mm: 22.3, diff_pct: 0.0}
+  - {feature: "front-mounting hole pattern", drawing_mm: "62 x 41", model_mm: "62 x 41", diff_pct: 0.0}

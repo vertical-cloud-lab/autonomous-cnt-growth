@@ -1,0 +1,14 @@
+part_number: "SH6MS10"
+vendor: Thorlabs
+manufacturer: Thorlabs
+description: "M6 x 1.0 x 10 mm stainless socket-head cap screw, pack of 25"
+link: https://www.thorlabs.com/item/SH6MS10
+price_usd: {value: 9.72, per: "pack of 25", basis: fetched, date: 2026-12-10}
+used_in: ["design/in-situ: backlight bracket to the backlight's nut channel (2)", "control/bom-control.csv E827 (25 panel screws)"]
+frame: "+Z from the head toward the tip; origin at the bearing face under the head."
+vendor_cad: {terms: "No STEP link found on the item page (2026-12-10); drawn from the standard.", files: []}
+reconstruction:
+  - {feature: "thread and length", source: "Thorlabs item title", confidence: "high"}
+  - {feature: "head and socket", source: "ISO 4762 M6: head 10 x 6, 5 mm hex (agent-applied)", confidence: "medium"}
+datums:
+  head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}

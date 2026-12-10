@@ -1,0 +1,27 @@
+part_number: "DN-G10-10"
+vendor: AutomationDirect
+manufacturer: DINnector (AutomationDirect)
+description: >-
+  DINnector DN-G10-10: screw grounding terminal block, 24-10 AWG, yellow/green, pack of 10 (AutomationDirect).
+link: https://www.automationdirect.com/pn/DN-G10-10
+price_usd: {value: 46.00, unit: pack of 10, basis: fetched, date: 2026-12-10}
+used_in: [design/growth controls (groups/controls.py)]
+frame: >-
+  DIN-rail device frame: X along the rail (width centered on x = 0), Y up the panel (the rail's center line at y = 0), Z out of the panel; z = 0 is the rail's front (top-hat) face, where the device's back seats.
+vendor_cad:
+  terms: >-
+    AutomationDirect serves its STEP and 2-D drawings at direct URLs without sign-in (ftp.automationdirect.com); no redistribution grant found, so the files are not committed. They are listed under `reference` (not `files`) because their axes differ from this part's frame; cad/library/fidelity_controls.py downloads them into cad/vendor-cache/ and compares extents and volume with the reconstruction.
+  files: []
+  reference:
+    - file: DN-G10.STEP
+      url: https://ftp.automationdirect.com/support/drawings/3d/step/DN-G10.STEP
+      sha256: 80c62b9afb35c1ecde11dceaf6421db39b573cbcb29c96c764ea23d31700a62c
+      bytes: 698876
+      fetched: 2026-12-10
+  drawing:
+    url: https://ftp.automationdirect.com/support/drawings/2d/DN-G10.zip
+reconstruction:
+  - {feature: "side outline (48 points)", value_mm: "measured on DN-G10.STEP, simplified to 0.25 mm, extruded across 7.0", source: "vendor STEP (sha256 above), DN-T12-A axis convention", confidence: high}
+  - {feature: "envelope", value_mm: "7.0 x 58.0 x 40.0 (z -5.5 to 34.5 from the rail face)", source: "vendor STEP", confidence: high}
+  - {feature: "ground spring", value_mm: "its 0.6 mm dip into the rail face drawn flat on it", source: "agent simplification", confidence: medium}
+datums: "see build.py DATUMS (same numbers)"

@@ -1,0 +1,30 @@
+part_number: 7592T663
+vendor: McMaster-Carr
+vendor_pn: 7592T663
+manufacturer: null
+description: OSHA Danger header sign, legend 'Danger - Hydrogen', 10 in. wide x 7 in. high, 0.04 in. aluminum, 4 x 3/16 in. mounting holes
+link: https://www.mcmaster.com/7592T663/
+price_usd: {low: 15, high: 40, basis: estimate, date: 2026-12-10, note: "McMaster price not readable without JS; research estimate"}
+used_in: [design/safety/bom.csv SF37 (gas cabinet and lab door)]
+frame: >-
+  Origin on the wall at the center of the sign's back face; +Z out of the wall; +Y up; +X to the
+  right facing the sign (right-handed).
+vendor_cad:
+  terms: "McMaster CAD terms forbid redistribution; not fetched. Modeled from the table."
+  files: []
+drawing:
+  url: https://www.mcmaster.com/products/hydrogen-signs/
+  note: McMaster hydrogen signs table (size, material, thickness, hole count and diameter); no readable drawing
+reconstruction:
+  - {feature: "width x height", value_mm: "254 x 177.8 (10 x 7 in.)", source: "McMaster table", confidence: "high"}
+  - {feature: "thickness", value_mm: "1.016 (0.04 in.)", source: "McMaster table", confidence: "high"}
+  - {feature: "mounting holes", value_mm: "4 x 4.76 dia (3/16 in.)", source: "McMaster table", confidence: "high"}
+  - {feature: "hole positions", value_mm: "9.5 in from each edge at the corners", source: "estimate", confidence: "low"}
+  - {feature: "corner radius", value_mm: "6.35", source: "estimate", confidence: "low"}
+  - {feature: "Danger header band", value_mm: "top 28 % of the height, 0.8 wide x 0.1 deep score line", source: "OSHA/ANSI layout; cosmetic", confidence: "low"}
+datums:
+  wall_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  front_face: {origin: [0, 0, 1.016], normal: [0, 0, 1]}
+  mounting_holes: {points: [[-117.5, -79.4, 0], [-117.5, 79.4, 0], [117.5, -79.4, 0], [117.5, 79.4, 0]], diameter: 4.76, screw: "#8 or M4, not included; positions estimated"}
+fidelity:
+  - {feature: "width x height x thickness", drawing_mm: "254 x 177.8 x 1.016", model_mm: "254.0 x 177.8 x 1.02", diff_pct: 0.0}

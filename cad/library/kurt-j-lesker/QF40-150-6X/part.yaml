@@ -1,0 +1,48 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: QF40-150-6X
+description: 6-way cross, 304L stainless, KF40 flanges, 1.5 in. OD tube, 2.56 in. center to face
+link: https://www.lesker.com/flanges/fittings-kf-crosses/part/qf40-150-6x
+price_usd: 483.10 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G22]
+units: mm
+frame: origin at the center; six KF40 faces at +-65.024 on x, y and z
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: https://www.lesker.com/part/api/QF40-150-6X.svg
+  spec_table: https://www.lesker.com/flanges/fittings-kf-crosses/part/qf40-150-6x
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: center to face (A), value_mm: '65.024', source: 'Lesker spec table and drawing QF40-150-6X.svg: 2.56 in.', confidence: high}
+- {name: tube OD x wall, value_mm: 38.1 x 1.651, source: Lesker spec table, confidence: high}
+- {name: KF40 flange OD, value_mm: '54.86', source: 'Lesker spec table: KF40 (2.16 in.)', confidence: high}
+- {name: KF40 face counterbore for the ring lip, value_mm: 41.40 x 2.0 deep, source: 'diameter: Lesker KF technical note Figure 6C (1.63 in.);
+    depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
+- {name: KF rim and back taper, value_mm: rim 3.05; 15 deg taper, source: 'Lesker KF technical note Figure 6C (0.12 in., 15 deg); the mechanical
+    run measured 3.0 mm and 14 to 15.5 deg on Accu-Glass''s KF40 STEP', confidence: high}
+- {name: clamped KF face-to-face gap, value_mm: '4.0', source: agent-proposed (set by the centering ring), confidence: low}
+datums:
+  port_+x: {origin: [65.024, 0.0, 0.0], normal: [1, 0, 0], xref: [0, 0, 1], note: KF40 face}
+  port_-x: {origin: [-65.024, 0.0, 0.0], normal: [-1, 0, 0], xref: [0, 0, 1], note: KF40 face}
+  port_+y: {origin: [0.0, 65.024, 0.0], normal: [0, 1, 0], xref: [0, 0, 1], note: KF40 face}
+  port_-y: {origin: [0.0, -65.024, 0.0], normal: [0, -1, 0], xref: [0, 0, 1], note: KF40 face}
+  port_+z: {origin: [0.0, 0.0, 65.024], normal: [0, 0, 1], xref: [1, 0, 0], note: KF40 face}
+  port_-z: {origin: [0.0, 0.0, -65.024], normal: [0, 0, -1], xref: [1, 0, 0], note: KF40 face}
+joints:
+- six KF40 joints, each a QF40-150-SRV ring and a QF40-150-C clamp (wing nuts turned away from neighbors)
+fidelity:
+  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
+    box, sections, cylinder faces, hole axes)
+  checks:
+  - {name: center to face (A), stated_mm: 65.024, model_mm: 65.024, diff_pct: 0.0, mating: true}
+  - {name: KF40 flange OD, stated_mm: 54.86, model_mm: 54.864, diff_pct: 0.01, mating: true}
+  - {name: tube OD, stated_mm: 38.1, model_mm: 38.1, diff_pct: 0.0, mating: false}
+  result: 3 stated dimensions, largest difference 0.01 % (target under 2 %)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: weld beads not drawn
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/QF40-150-6X/ and list it under vendor_cad.files (file, sha256,
+    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  files: []

@@ -1,0 +1,122 @@
+part_number: SDR-240-24
+vendor: TRC Electronics
+manufacturer: MEAN WELL
+description: MEAN WELL SDR-240-24 DIN-rail supply, 24 VDC 10 A, PFC, DC-OK relay
+link: https://www.trcelectronics.com/products/mean-well-sdr-240-24
+price_usd:
+  value: 104.38
+  basis: fetched
+  date: '2026-12-10'
+  note: in stock on the page
+used_in:
+- control/bom-control.csv E811
+frame: 'DIN-rail library frame: X along the rail, Y up the panel, Z out of the panel (toward the door); origin on
+  the rail centerline at the rail''s front (top-hat) face, centered along the rail. Place on a 35 x 7.5 mm rail
+  with the rail''s front face at the part''s z = 0.'
+vendor_cad:
+  terms: MEAN WELL posts the 3D model as a zip on the product's datasheet path without sign-in; no redistribution
+    grant found on meanwell.com (checked 2026-12-10). Not committed; fetched into cad/vendor-cache/.
+  files:
+  - file: SDR-240-3D.stp
+    url: https://www.meanwell.com/Upload/PDF/SDR-240/SDR-240-3D.zip
+    sha256: 3b63b92174c0a15693c6b397f7d7350a6b5e452dc71eb4ea8894bcea43ade0a6
+    bytes: 16557286
+    to_part_frame:
+      rotate:
+      - axis:
+        - 0
+        - 0
+        - 1
+        deg: 90
+      - axis:
+        - 1
+        - 0
+        - 0
+        deg: -90
+      translate:
+      - 44.2
+      - -11.4
+      - 105.5
+    member: SDR-240-3D.stp
+drawing:
+  url: https://www.meanwell.com/Upload/PDF/SDR-240/SDR-240-SPEC.PDF (page 2, case 979A)
+  note: MEAN WELL's file includes a length of rail; build.py drops it
+reconstruction:
+- feature: envelope width x height x depth
+  value_mm: 63.00 x 131.50 x 126.52
+  source: measured on the vendor STEP in the part frame (2026-12-10)
+  confidence: high
+- feature: side silhouette (Y-Z outlines seen along X), extruded across the width
+  value_mm: 1 outline(s), 65 points, area 14457 mm2
+  source: measured on the vendor STEP, simplified to 0.25 mm
+  confidence: high for the outline; the front detail (terminals, LEDs, ports) is not reproduced
+- feature: housing width (stacking pitch) and side features
+  value_mm: 63.00 wide (x -31.54 to 31.46); 0 side feature box(es) outside it
+  source: 'vendor STEP: slices whose Y-Z extent is at least 60 % of the largest'
+  confidence: medium (the bus plug of one module enters its neighbor)
+- feature: rail centerline and seat
+  value_mm: rail center 68.30 above the bottom edge; seat 7.46 in front of the rearmost point
+  source: 'vendor STEP: center of the 35 mm gap in the groove or clip, found by slicing'
+  confidence: medium
+- feature: drawing check
+  value_mm: drawing W 63.0 H 125.2 D 113.5
+  source: https://www.meanwell.com/Upload/PDF/SDR-240/SDR-240-SPEC.PDF (page 2, case 979A)
+  confidence: drawing values; see design/safety/out/cad/library_fidelity.md
+datums:
+  rail_seat:
+    origin:
+    - 0.0
+    - 0.0
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: rail centerline at the rail's front face; seat and centerline from slicing the vendor file (gap of the
+      35 mm rail groove)
+  front:
+    origin:
+    - 0.0
+    - -2.55
+    - 119.06
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+  left_side:
+    origin:
+    - -31.54
+    - 0.0
+    - 0.0
+    normal:
+    - -1.0
+    - 0.0
+    - 0.0
+    note: housing face; stacking pitch is the housing width
+  right_side:
+    origin:
+    - 31.46
+    - 0.0
+    - 0.0
+    normal:
+    - 1.0
+    - 0.0
+    - 0.0
+  top:
+    origin:
+    - 0.0
+    - 63.2
+    - 0.0
+    normal:
+    - 0.0
+    - 1.0
+    - 0.0
+  bottom:
+    origin:
+    - 0.0
+    - -68.3
+    - 0.0
+    normal:
+    - 0.0
+    - -1.0
+    - 0.0

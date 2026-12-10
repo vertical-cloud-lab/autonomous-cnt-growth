@@ -1,0 +1,28 @@
+part_number: "FAZ-C20-2-NA-L"
+vendor: AutomationDirect
+manufacturer: Eaton
+description: >-
+  Eaton FAZ-C20-2-NA-L: miniature circuit breaker, 2-pole, 20 A, C curve, 240 VAC/96 VDC, 14 kA, DIN rail (AutomationDirect). Furnace branch.
+link: https://www.automationdirect.com/pn/FAZ-C20-2-NA-L
+price_usd: {value: 59.00, unit: each, basis: fetched, date: 2026-12-10, note: "104 available"}
+used_in: [design/growth controls (groups/controls.py)]
+frame: >-
+  DIN-rail device frame: X along the rail (width centered on x = 0), Y up the panel (the rail's center line at y = 0), Z out of the panel; z = 0 is the rail's front (top-hat) face, where the device's back seats.
+vendor_cad:
+  terms: >-
+    AutomationDirect serves its STEP and 2-D drawings at direct URLs without sign-in (ftp.automationdirect.com); no redistribution grant found, so the files are not committed. They are listed under `reference` (not `files`) because their axes differ from this part's frame; cad/library/fidelity_controls.py downloads them into cad/vendor-cache/ and compares extents and volume with the reconstruction.
+  files: []
+  reference:
+    - file: FAZ-C20-2-NA-L.STEP
+      url: https://ftp.automationdirect.com/support/drawings/3d/step/FAZ-C20-2-NA-L.STEP
+      sha256: 5b10e31dd2dafc5f913dad17d8c17c4dbcf01f6406820ecb74849c46c8248887
+      bytes: 6448017
+      fetched: 2026-12-10
+  drawing:
+    url: https://ftp.automationdirect.com/support/drawings/2d/FAZ-C20-2-NA-L.zip
+reconstruction:
+  - {feature: "side outline (45 points)", value_mm: "measured on Eaton's STEP from AutomationDirect, simplified to 0.25 mm, extruded across 35.4", source: "vendor STEP (FAZ-C20-2-NA-L.STEP, sha256 above)", confidence: high}
+  - {feature: "rail seat", value_mm: "the 35 mm channel bottom, 5.5 mm in from the housing back; handle tip 67.54 from the rail face (73.04 overall)", source: "vendor STEP sliced", confidence: high}
+  - {feature: "body / front step / handle", value_mm: "105 tall to 43.5; 45 tall to 59.9; handle to 67.54 (from the rail face)", source: "vendor STEP sliced", confidence: high}
+  - {feature: "handle position", value_mm: "drawn as in the STEP (OFF or ON not checked)", source: "vendor STEP", confidence: medium}
+datums: "see build.py DATUMS (same numbers)"

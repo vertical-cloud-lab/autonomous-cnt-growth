@@ -1,0 +1,277 @@
+# Interfaces between the subsystems
+
+Integration of the issue 9 kickoff, 2026-12-09. The ten tasks ran in parallel, and most of them
+designed against placeholders for the others: the safety, mechanical and in-situ tasks drew a 2 in.
+hot-wall tube, while the growth task chose a cold-wall cell (a water-cooled 4.5 in. CF six-way cross
+fed by a 1 in. preheat tube). This page lists what each subsystem assumes about the others, what the
+integration fixed, and what is still open with its options and owner.
+
+[`design/integrated/check_interfaces.py`](../design/integrated/check_interfaces.py) computes each
+check from the subsystem models' own parameters, BOMs and documents (nothing is copied), and
+`check_all.py` runs it. A check listed below as open does not fail the run; a new failure does, and
+so does an open check that starts passing, so this page has to be updated with it. Its last output is
+[`design/integrated/out/interfaces.json`](../design/integrated/out/interfaces.json). Planted faults
+(`--plant-fault`) make the passing checks fail.
+
+All numbers are agent-proposed unless a source says otherwise. Every open item needs a decision by a
+person; the "owner" column names the task folder that should carry the change.
+
+## 1. Status
+
+| Id | Interface | Status | Owner |
+|---|---|---|---|
+| IF-01 | Sample carrier format | **open**: four formats | growth with robotics, then mechanical and in-situ |
+| IF-02 | Carrier transfer into the cell | **open**: no mechanism in any BOM | growth |
+| IF-03 | Hand-off height | **open**: 48 mm apart | robotics and growth |
+| IF-04 | Window opposite the side viewport (shadow imaging) | **open** | growth and in-situ |
+| IF-05 | Lens working distance through the viewport | fixed in the integration pass (Edmund 62-932, 173 mm) | in-situ |
+| IF-06 | Camera field inside the viewport aperture | pass | in-situ |
+| IF-07 | The cell's single top port | **open**: up to three claimants; the probe now hangs from a KF40 port | growth, in-situ, mechanical |
+| IF-08 | One room for the layouts | **open**: 7 x 6 m vs 7 x 5 m | facility (safety task) |
+| IF-09 | Growth bench inside both growth enclosures | pass | |
+| IF-10 | Interlock inputs: safety matrix vs control I/O list | fixed in the integration pass | control |
+| IF-11 | Run-record keys for the integrated hardware | **open**: 7 keys missing | control |
+| IF-11b | In-situ height stream in the run record | pass | |
+| IF-12 | Gas volume behind the purge time | fixed in the integration pass: 4.31 L in the calculation | safety |
+| IF-13 | Cooling water for the cell | **open**: no chiller in any BOM (not scripted) | growth and facility |
+| IF-14 | Gas set and the in-situ probe's mount (not scripted) | **open** | safety, mechanical |
+| IF-15 | Hard-wired safety chain hardware | fixed at integration | safety |
+| IF-16 | Facility power for the growth module | fixed at integration | facility |
+| IF-17 | Robot's place at the mechanical at-line station | **open**: punch, arm and z-stage over the seat | mechanical with robotics |
+| IF-18 | Loading the at-line nanoindenter (KLA G200X) | **open** (not scripted): tray slides out horizontally, manual lid and lock, no API | mechanical with robotics |
+| IF-19 | The furnace lid's sweep | **open** (not scripted): 571 mm high, 442 mm deep when open | robotics with growth |
+| IF-20 | Camera mount at the growth deck's edge | **open** (not scripted): drawn shelf, deck taps, no BOM line | in-situ with growth |
+
+## 2. Fixed at integration
+
+- **IF-15, the hard-wired chain was in three BOMs.** The control task (E801 to E804) and the safety
+  task (SF1, SF4, SF7, SF9, SF10) listed the same safety controller, contactors, E-stops and
+  over-temperature relay, and the growth task listed its own limit controllers (G83) and heater
+  contactors (G85). One owner per part now: the safety BOM for the controller and E-stops, the growth
+  BOM for the parts its assembly installs in its controls box. Control's E801 to E804 and safety's SF7
+  and SF9 are at qty 0, each with a note pointing at the line that counts it.
+- **Two contactors in series per heater.** The control task's single-fault analysis
+  (`python -m cntctl interlocks`) finds one contactor per heater unsafe, and
+  [`design/safety/interlocks.md`](../design/safety/interlocks.md) asks for two in series on each
+  high-energy output. The growth module has two heater outputs (the furnace and the stage-heater
+  supply), so G85 is now 4 contactors with the safety task's part (WEG CWBS12-33-30C03), and the growth
+  assembly's callout B7 shows 4.
+- **The dew point sensor** (in-situ C23, qty 0) is counted as the growth module's hygrometer (G44).
+- **IF-16, facility power.** The facility requirements carried a 208/240 V 50 A furnace circuit "until
+  the growth task fixes the furnace load". The growth task chose a 120 V furnace (G1) and a stage-heater
+  supply (G84), so [`facility/requirements.md`](../facility/requirements.md), REQ-932 and RISK-914 now
+  say two dedicated 120 V 20 A circuits (agent-proposed until both datasheets are read).
+- **IF-05, lens working distance (fidelity integration pass, 2026-12-10).** The in-situ task chose
+  Edmund's 62-932 0.5X PlatinumTL bi-telecentric lens (173 mm working distance; DEC-407), so the lens
+  front sits 176.0 mm from the forest against the 145.8 mm that the viewport flange, the filters and the
+  15 mm standoff need. The camera in the animation is now in focus.
+- **IF-10, interlock inputs (same pass).** [`control/io-list.csv`](../control/io-list.csv) now has the six
+  safety-matrix inputs (`cooling_ok`, `doors_closed`, `laser_cover_ok`, `purge_supply_ok`, `robot_clear`,
+  `supply_ok`, on the XS26-2 and XS16SI's spare safety inputs), the gas task's V1 to V9 outputs and the V1
+  and V2 position switches, and the chain function and its exhaustive test take them. The check now
+  reads signal names with digits too (`o2_room_ok`).
+- **IF-12, purge volume (same pass).** [`design/safety/safety_calcs.py`](../design/safety/safety_calcs.py)
+  times the purge on 4.31 L: an equivalent 60.2 mm x 1.41 m cylinder (4.0 L, rounded up from the growth
+  module's about 3.6 L with the gate valve open) plus 0.3 L of lines, so 19.7 min at 1 slpm (DEC-983). Two
+  flow purges then no longer fit REQ-310's 45 min run, so the run time rests on pump-and-backfill
+  (REQ-306).
+- **Record ids.** In-situ's REQ-IS-0n, RISK-IS-0n and DEC-IS-00n became REQ-40n, RISK-40n and DEC-40n,
+  and simulation's DEC-SIM-00n became DEC-60n, so `trace_check.py` and the proposal consistency check
+  accept them (see [`worklog.md`](../worklog.md) for the map).
+
+## 3. Open interfaces
+
+### IF-01 Sample carrier (the most important one)
+
+| Subsystem | Assumes |
+|---|---|
+| Growth ([`design/growth/cad/model.py`](../design/growth/cad/model.py)) | fused quartz 44 x 32 x 1.6 mm, overhanging a 1 in. button heater so fork tines pass beside it; one 20 x 20 mm Si coupon |
+| Robotics ([`design/robotics/cad/model.py`](../design/robotics/cad/model.py)) | fused quartz 60 x 30 x 3 mm, two edge notches for V-inserts, a 25 mm substrate pocket, on 6 mm pads at every station |
+| Mechanical ([`design/mechanical/cad/model.py`](../design/mechanical/cad/model.py)) | 25.4 mm disc, 5 mm thick, on a 1 in. kinematic base; 8 mm chip |
+| In-situ ([`design/in-situ/cad/model.py`](../design/in-situ/cad/model.py)) | three 4 x 3 mm substrates side by side on a 6 x 20 mm stage, across a 14.2 mm field |
+
+One carrier has to work everywhere: on the stage heater at 950 C in H2 and C2H4, through the 2.5 in.
+gate valve, in the robot's gripper, on the balance pan, under the camera and in the mechanical
+stations. **Proposed:** start from the growth carrier, because the hot zone is the tightest constraint
+(quartz, 1 in. heater, 63.5 mm valve bore), and add the robot's two edge notches to it; the robot
+model's gripper and pockets are re-run at 44 x 32 x 1.6 mm. Mechanical replaces its disc with a
+kinematic adapter that takes the same carrier, and in-situ sets its substrate row on the 20 mm coupon
+(three 4 x 3 mm pieces fit across 20 mm with 1.5 mm gaps, so REQ-402 still holds). Rob's answer to
+"coupon size?" (growth question 8, robotics question 3) decides it.
+
+### IF-02 and IF-03 Transfer into the cell, and its height
+
+The growth model's checks move a fork 520 mm along +Y through the gate valve and set the carrier on
+the heater; the robotics model hands the carrier to a load-lock tray that the growth system "pushes out
+150 mm beyond its enclosure face" and then pulls in. Neither BOM has the fork, the tray or its drive,
+and the two heights differ: the robot's tray seat is 1059 mm above the floor (tray top 1050 mm plus
+pads), the growth stage's carrier seat 1010.7 mm. **Options:** (a) a linear transfer on the growth
+module (a magnetically coupled transfer arm, or a motorized fork on a rail with a bellows) whose tray is
+the robot's hand-off station, set to one height; (b) a long fork tool on the robot, which puts the arm
+inside the enclosure face, which REQ-704 forbids (no robot part past the face plane; hand-off only to a
+tray the growth system presents outside it).
+Option (a) is the likely one; it adds a BOM line and a check to the growth model.
+
+### IF-04 and IF-05 Side-view height optics on the growth cell
+
+The in-situ channel that ranks first (OPT-1) is a camera and a collimated backlight on opposite sides
+of the forest. The growth cell's six ports are taken: inlet and exhaust on the flow axis, stage and top
+port on the vertical, and on the remaining axis one viewport (+Y) facing the gate valve (-Y). The
+camera fits on the viewport: the field fits the window with the camera axis 6 mm below the cell center
+(IF-06 passes). There is no window for the backlight, though, and the lens's 120 mm working distance
+puts its front 123 mm from the forest, while the viewport flange face is already 118 mm away and the
+filters and the 15 mm standoff need 145 mm. **Options:** a chamber with two more side ports (for
+example a 4.5 in. CF spherical cube or an eight-way cross, re-checked in the growth model); a
+re-entrant viewport; front lighting through the same window (lower contrast, so POC-IS-01 would test
+it); a telecentric lens with about 150 mm or more of working distance (same field). The in-situ task
+should re-run its model on the growth cell's geometry once the chamber is chosen.
+
+**Since then:** IF-05 is fixed (section 2): the Edmund 62-932, with 173 mm of working distance, puts the lens
+front 176.0 mm from the forest at focus and leaves the filter cell 45.2 mm off the viewport flange (at least
+15 mm needed). IF-04, the missing backlight window, is still open.
+
+### IF-07 The single top port
+
+The growth cell has one port above the substrate (a 2.75 in. CF blank on a 100 mm nipple, with a 12 mm
+placeholder hole "the mechanical task replaces"). Three things want it: the mechanical in-situ probe
+(baseline, 15 BOM lines; designed for the end cap of a hot-wall tube on a KF40 bellows, so it would
+mount vertically through a CF-to-KF40 adapter), the in-situ hang-down balance (C20, in the
+science-case budget) and the in-situ Raman probe (C22, option). **Options:** the same larger chamber as
+IF-04; one tool per run, swapped at the top port; or the probe and the balance on separate cells. This
+decides whether SQ-05 (growth under load, weighed) and SQ-01 and SQ-02 (height and mass of the same
+forest) can run in the same cell. Since the fidelity runs (2026-12-10), the probe hangs from a 0.3 m
+KF chain on a KF40 port (a KF50 tee houses the load cell; 13.5 mm of reach), so on this cell it needs
+a 2.75 in. CF to KF40 adapter on the top nipple, and the in-situ task notes that the balance (C20)
+cannot share a run with C21 or C22.
+
+### IF-08 The room
+
+The safety layout ([`design/safety/cad/model.py`](../design/safety/cad/model.py)) draws a 7 x 6 m
+room (42 m2, at least the 40 m2 of REQ-930); the robotics cell ([`design/robotics/cad/model.py`](../design/robotics/cad/model.py))
+draws 7 x 5 m. The growth bench (1470 x 642 mm) fits both tasks' growth enclosures (IF-09). The room
+is BYU's to assign (Rob's facility question); both models then take its dimensions.
+
+### IF-10 Interlock inputs
+
+[`design/safety/interlocks.md`](../design/safety/interlocks.md) has 13 inputs; six are not in
+[`control/io-list.csv`](../control/io-list.csv): `cooling_ok` (the cell's cooling-water flow switch,
+G51), `doors_closed`, `laser_cover_ok`, `purge_supply_ok`, `robot_clear` and `supply_ok`. The control
+task's `endcap_closed` is a hot-wall tube's end cap; on the cold-wall cell its job falls to the gate
+valve's closed switch. **Owner:** control, adding the six rows (and the chain function's inputs and
+its exhaustive test).
+
+### IF-11 Run-record keys
+
+[`control/data-format.md`](../control/data-format.md) was written for one furnace and three gases. The
+integrated hardware also needs: the stage heater (`stage_T_C` and its set point), the He and 1 % O2 mix
+MFCs (`he_sccm`, `o2mix_sccm`), the hygrometer (`dewpoint`), the gate valve's state (`gate_closed`),
+in-situ mass during growth (`mass_ug`, science-case configuration) and the mechanical probe's force
+during growth (`probe_force`). Side-view images go in by reference (the format's own open question 3).
+Each is a new key or stream, which the format allows in a minor version.
+
+### IF-12 Purge volume
+
+[`design/safety/safety_calcs.py`](../design/safety/safety_calcs.py) times the purge before flammable
+gas on a 47 mm ID x 1.2 m tube plus 0.3 L of lines (2.38 L). The growth module holds about 2.92 L with
+the same lines: the cross about 1.48 L, the gate valve and its adapter 0.60 L, the preheat tube 0.25 L,
+the exhaust adapter and tee 0.20 L, the top nipple 0.10 L (hand estimate from the growth model's
+parameters). The purge takes about 23 % longer than the safety calculation says; the safety task re-runs
+it with the growth volume (and the interim rule of at least 5 volumes, DEC-607, stays).
+
+### IF-13 Cooling water (not scripted)
+
+The cell is water-cooled (coil G50, flow switch G51) and the safety matrix trips on `cooling_ok`, but
+no BOM has a chiller and the facility file assumed one came with "the growth task's furnace package".
+**Owner:** growth, adding a small recirculating chiller line or asking Facilities for process water.
+
+### IF-14 Gas set and probe mount (not scripted)
+
+The growth module runs five gases: C2H4, H2, Ar, He and 1 % O2 in Ar, the last burned with H2 in the
+preheater to make water (the Robofurnace method). The safety register covers the flammables and the
+inerts; the deliberate oxidizer-and-fuel mixing in the preheater needs its own line in the hazard
+review. The mechanical in-situ probe's bellows load (rated 22 N axial) and the pressure load on it were
+checked for a horizontal tube end cap; mounted vertically on the top port, its weight adds to the
+load, so the mechanical model re-runs its bellows check in that pose.
+
+### IF-17 Robot's place at the at-line station (found by the animation's replay)
+
+The integrated animation ([`design/integrated/animate_assembly.py`](../design/integrated/animate_assembly.py))
+sets the mechanical task's at-line station (configuration `transfer`, punch parked) with its kinematic
+seat at the robotics model's mechanical hand-off point, on a 139 mm placeholder riser, and replays the
+robot's 1346 planned frames against the integrated cell at the robotics task's 1.5 mm threshold. The
+robot's place comes in 100 mm above the seat and lowers onto it, but the punch, its arm, the load cell,
+the piezo and the z-stage carriage sit 18.5 mm and more above the seat at the same spot, so the
+fingers, gripper and carrier hit them from frame 968 on
+([`motion_check.md`](../design/integrated/out/motion_check.md)). Every frame before the drive to that
+station is clear: charger, hotel, balance, growth tray and back to the balance. `check_interfaces.py`
+checks the same thing statically (no at-line part in the place's lane above the seat).
+**Options:** (a) in `transfer`, raise the punch or swing it aside far enough for the gripper (the
+z-stage's travel sets how far); (b) a side-entry place: the robot slides the carrier onto the seat
+under the parked punch, which needs finger clearance at the seat; (c) a hand-off pad beside the
+station and a short move by the station's own stage. The carrier format (IF-01) decides the seat.
+**Owner:** mechanical, with robotics re-planning the place.
+
+### IF-18 Loading the at-line nanoindenter (not scripted)
+
+The mechanical task's commercial nanoindenter is a KLA G200X (M90, with the XP head, High Load and CSM).
+Its sample tray slides out horizontally along the instrument's +y at the stage's front limit, the tray
+is 100 mm across while the robot's Hand-E opens 50 mm, the enclosure lid and the tray lock are manual,
+and KLA publishes no API (REQ-510, REQ-511, RISK-516). Options and costs are in
+[`docs/overview.md`](overview.md) section 7a (custom tray with a gripper tab, a lid actuator, a KLA
+automation option if one exists, or a person loads it). **Owner:** mechanical, with robotics.
+
+### IF-19 The furnace lid's sweep (not scripted)
+
+The MTI furnace's lid opens upward and back on its rear hinges, reaching 557.8 and 570.8 mm above the
+feet and 442 mm deep (fidelity task 8). Robot paths stay out of that volume, or the lid opens only in a
+service state with the robot locked out (REQ-930). **Owner:** robotics, with growth.
+
+### IF-20 Camera mount at the growth deck's edge (not scripted)
+
+With the 62-932 in focus, the camera's BA2 base overhangs the deck's +y edge, so the animation carries
+it on a drawn shelf screwed to the deck (agent-proposed, no BOM line). The deck needs the shelf's
+tapped holes (`groups/frame.py`) once the mount is accepted. The integration pass lowered the deck
+40 mm (z = -300, DEC-324) for the MTI furnace, so the in-situ post stacks are 40 mm taller (`axis_h`
+294 mm; the TR6 still goes at least 20 mm into its PH6). **Owner:** in-situ, with growth.
+
+The animation's check (fidelity integration pass) gives the numbers, in growth coordinates (deck top z = -300 mm,
+its +y edge at y = 300 mm):
+
+- the BA2 base spans x = -25.4 to 25.4 mm and y = 279.3 to 355.5 mm, bottom at z = -287.3 mm; its two 1/4-20
+  slot-screw taps fall at (0, 292.0) and (0, 342.8), so the outer one is off the deck;
+- the drawn shelf is 1/2 in. 6061, x = -60 to 60 mm, y = 180.0 to 365.5 mm, screwed to the deck over 120 mm
+  (four 1/4-20 taps in the deck, not yet in `groups/frame.py`), with pockets over any deck-screw heads;
+- the TR6 goes 77.5 mm into its PH6 (at least 20 mm) and stops 63.0 mm above the bore's bottom;
+- the camera's back reaches 51 mm past the growth model's camera envelope (which ends at y = 341.9 mm) and,
+  in the animation's room layout, stands 33 mm from the robotics room's north wall, tight for its cable.
+
+**Options:** add the shelf to the growth BOM and frame (120 x 185.5 x 12.7 mm, about 0.8 kg, from what is left
+of the G71 offcut after the furnace platform); the deck itself cannot widen, since G71's 600 mm already uses the
+24 in. stock's width. Either way the growth model's camera envelope should grow to the real train.
+
+### Placement used by the animation (agent-proposed)
+
+The growth cell sits 315 mm off its bench's center (the furnace and gas panel are on one side). With
+the cell in line with the robot's load-lock tray, the bench would stick 150 mm out of the robotics
+task's placeholder enclosure, so the animation re-centers that enclosure (same 1.8 m width) on the
+bench and puts the gate-valve face 36 mm behind the enclosure face, where the tray clears it. Whoever
+sizes the enclosure (growth with safety, IF-08) should place it from the cell's position. The in-situ
+camera train sits on the cell's side viewport on its BA2, PH6 and TR6 post stack, in focus with the
+62-932 (IF-05 fixed), on a drawn shelf at the deck's edge (IF-20), without the backlight (IF-04).
+
+## 4. Consistent across the subsystems
+
+- **Hand-off handshake:** robotics (REQ-704, REQ-705), control (the supervisor's states) and safety
+  (`robot_clear`, now in the I/O list) describe the same sequence: the station reports ready, the robot
+  moves, the robot reports clear.
+- **Height measurement and its record:** in-situ's REQ-401 (2 um at 1 Hz), simulation's sizing
+  (noise at most 1 % of final height, at least 10 samples per catalyst lifetime) and control's `insitu`
+  stream agree.
+- **Footprint:** the growth bench fits both enclosures (IF-09), and the robotics model's reach, tipping
+  and route checks pass on its placeholder stations; they need re-running once IF-01 to IF-03 set the
+  carrier and the hand-off.
+- **Exhaust:** REQ-931 is now 750 cfm (the Matheson 1179F cabinet needs 450 scfm through its 8 in.
+  collar, plus the enclosure's 150 and the HEPA station's 150); the release check in `safety_calcs.py`
+  keeps REQ-902's 300 cfm for the cabinet as its conservative screening value. The facility file, the
+  safety README, the safety room model's check C5 and the EHS pre-review draft still say 600 cfm, for the
+  safety task to update. The growth module's vent branch and pump exhaust go into the enclosure's branch.

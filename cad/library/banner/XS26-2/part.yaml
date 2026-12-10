@@ -1,0 +1,113 @@
+part_number: XS26-2
+vendor: DigiKey
+manufacturer: Banner Engineering
+description: Banner XS26-2 expandable safety controller base, 26 inputs (8 convertible), 2 dual-channel OSSD outputs,
+  PL e / SIL 3
+link: https://www.digikey.com/en/products/detail/banner-engineering-corporation/XS26-2/10654217
+price_usd:
+  value: 1093.01
+  basis: fetched
+  date: '2026-11-22'
+  note: digital-alloy-lab's fetch; DigiKey blocks this runner
+used_in:
+- design/safety/bom.csv SF1
+frame: 'DIN-rail library frame: X along the rail, Y up the panel, Z out of the panel (toward the door); origin on
+  the rail centerline at the rail''s front (top-hat) face, centered along the rail. Place on a 35 x 7.5 mm rail
+  with the rail''s front face at the part''s z = 0.'
+vendor_cad:
+  terms: Banner's terms of use forbid 'distribution, or replication ... without prior written permission' (https://www.bannerengineering.com/us/en/company/terms-of-use.html,
+    read 2026-12-10). Not committed; fetched into cad/vendor-cache/.
+  files:
+  - file: 174018_stp.stp
+    url: https://info.bannerengineering.com/cs/groups/public/documents/engdrawings/174018_stp.stp
+    sha256: 7245a7abda49d0f8dd24ae253cabfec414c13564bbca6d1d32f18edc4ac9f6fa
+    bytes: 11331518
+    to_part_frame:
+      translate:
+      - 0
+      - 0
+      - 0
+drawing:
+  url: https://info.bannerengineering.com/cs/groups/public/documents/engdrawings/174018_pdf.pdf
+  note: 'Drawing 174018 (Web CAD drawings 2D/3D): 45.0 x 110.1 x 128.4 mm. Banner''s file is drawn with its origin
+    on the rail centerline at the rail face. Product page: https://www.bannerengineering.com/us/en/products/part.85061.html.
+    Instruction manual 174868: https://info.bannerengineering.com/cs/groups/public/documents/literature/174868.pdf'
+reconstruction:
+- feature: envelope width x height x depth
+  value_mm: 45.00 x 110.10 x 128.42
+  source: measured on the vendor STEP in the part frame (2026-12-10)
+  confidence: high
+- feature: side silhouette (Y-Z outlines seen along X), extruded across the width
+  value_mm: 1 outline(s), 30 points, area 13632 mm2
+  source: measured on the vendor STEP, simplified to 0.25 mm
+  confidence: high for the outline; the front detail (terminals, LEDs, ports) is not reproduced
+- feature: housing width (stacking pitch) and side features
+  value_mm: 45.00 wide (x -22.50 to 22.50); 0 side feature box(es) outside it
+  source: 'vendor STEP: slices whose Y-Z extent is at least 60 % of the largest'
+  confidence: medium (the bus plug of one module enters its neighbor)
+- feature: rail centerline and seat
+  value_mm: rail center 55.05 above the bottom edge; seat 4.32 in front of the rearmost point
+  source: 'vendor STEP: center of the 35 mm gap in the groove or clip, found by slicing'
+  confidence: medium
+- feature: drawing check
+  value_mm: drawing W 45.0 H 110.1 D 128.4
+  source: https://info.bannerengineering.com/cs/groups/public/documents/engdrawings/174018_pdf.pdf
+  confidence: drawing values; see design/safety/out/cad/library_fidelity.md
+datums:
+  rail_seat:
+    origin:
+    - 0.0
+    - 0.0
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: rail centerline at the rail's front face; seat and centerline from slicing the vendor file (gap of the
+      35 mm rail groove)
+  front:
+    origin:
+    - 0.0
+    - 0.0
+    - 124.1
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+  left_side:
+    origin:
+    - -22.5
+    - 0.0
+    - 0.0
+    normal:
+    - -1.0
+    - 0.0
+    - 0.0
+    note: housing face; stacking pitch is the housing width
+  right_side:
+    origin:
+    - 22.5
+    - 0.0
+    - 0.0
+    normal:
+    - 1.0
+    - 0.0
+    - 0.0
+  top:
+    origin:
+    - 0.0
+    - 55.05
+    - 0.0
+    normal:
+    - 0.0
+    - 1.0
+    - 0.0
+  bottom:
+    origin:
+    - 0.0
+    - -55.05
+    - 0.0
+    normal:
+    - 0.0
+    - -1.0
+    - 0.0

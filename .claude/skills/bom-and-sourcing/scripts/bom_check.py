@@ -43,6 +43,8 @@ VENDOR_RULES = {
     "thorlabs.com": lambda u, pn: "partnumber=" in u.query.lower(),
     "swagelok.com": lambda u, pn: "/p/" in u.path,
     "automationdirect.com": lambda u, pn: "/pn/" in u.path.lower(),
+    # Thermo Fisher's single-product pages live under /order/catalog/product/<catalog number>
+    "thermofisher.com": lambda u, pn: bool(pn) and u.path.rstrip("/").lower().endswith("/order/catalog/product/" + pn.lower()),
 }
 
 
@@ -77,8 +79,9 @@ def check_link(row, where, errors, warnings):
     low = link.lower()
     hint = next((h for h in FAMILY_HINTS if h in low), None)
     rule = next((r for d, r in VENDOR_RULES.items() if host.endswith(d)), None)
-    if rule is not None and not rule(u, pn):
-        errors.append(f"{where}: {host} link is not a single-part page for {pn or '(no vendor_pn)'}: {link}")
+    if rule is not None:     # a vendor rule knows that vendor's single-part URLs better than the generic hints
+        if not rule(u, pn):
+            errors.append(f"{where}: {host} link is not a single-part page for {pn or '(no vendor_pn)'}: {link}")
     elif hint and (pn or mpn):
         errors.append(f"{where}: link looks like a family, search or configurator page ({hint!r}): {link}")
     elif (pn or mpn) and rule is None and norm(pn) not in norm(link) and norm(mpn) not in norm(link):
@@ -113,6 +116,7 @@ def main() -> int:
 
     tot = defaultdict(lambda: [0.0, 0.0])
     vendors, basis, status, long_lead, unpriced = Counter(), Counter(), Counter(), [], []
+    origin = Counter()  # optional column: country of manufacture (REQ-106)
     for i, r in enumerate(rows, start=2):
         r = {k: (v or "").strip() for k, v in r.items()}
         where = f"line {i} ({r['id'] or 'no id'})"
@@ -169,6 +173,8 @@ def main() -> int:
             vendors[r["vendor"]] += 1
         basis[r["price_basis"] or "(none)"] += 1
         status[r["status"]] += 1
+        if "origin" in r and qty > 0 and r["status"] != "dropped":
+            origin[r["origin"] or "(blank)"] += 1
 
     if a.model_parts:
         model = {l.strip() for l in a.model_parts.read_text().splitlines() if l.strip()}
@@ -194,6 +200,9 @@ def main() -> int:
             ("; ".join(f"{i} {it} ({v}, up to {int(d)} d)" for d, i, it, v in sorted(long_lead, reverse=True)) or "none"),
             "", "Price basis: " + ", ".join(f"{k} {n}" for k, n in basis.most_common()),
             "", "Status: " + ", ".join(f"{k} {n}" for k, n in status.most_common()), ""]
+    if origin:
+        out += ["Country of manufacture (REQ-106; lines with qty > 0): " +
+                ", ".join(f"{k} {n}" for k, n in origin.most_common()), ""]
     out += ["## Errors", ""] + ([f"- {e}" for e in errors] or ["none"]) + ["", "## Warnings", ""]
     out += [f"- {w}" for w in warnings] or ["none"]
     text = "\n".join(out) + "\n"

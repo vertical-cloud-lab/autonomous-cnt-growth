@@ -1,0 +1,33 @@
+part_number: FB1W-111Z
+vendor: DigiKey
+vendor_pn: 1885-1236-ND
+manufacturer: IDEC
+description: FB series control box, 76 type, one 22.3 mm hole, beige polycarbonate (the reset pushbutton's box, kept out of E-stop yellow)
+link: https://www.digikey.com/en/products/detail/idec/FB1W-111Z/8344501
+price_usd: {value: 22.58, basis: fetched, date: 2026-12-10, note: "DigiKey US page, qty 1; 0 in stock, 6-week factory lead (page estimate 1 unit on 2027-01-20)"}
+used_in: ["control/bom-control.csv E829 (reset pushbutton station, E815)"]
+color_note: >-
+  The coordinator asked for gray. IDEC's FB series datasheet lists the one-hole box only as FB1W-111Y
+  (yellow) and FB1W-111Z (beige); DigiKey lists FB1W-111Z as "1 hole box beige". Beige is the
+  available non-E-stop color.
+frame: >-
+  Same as idec/FB1W-111Y: origin at the center of the rear (wall) face; +Z out of the wall toward the
+  operator; +Y up; +X to the right facing the box.
+vendor_cad:
+  terms: No IDEC CAD reachable (idec.com captcha, 2026-12-10). Reconstruction reuses idec/FB1W-111Y's drawing build.
+  files: []
+drawing:
+  url: https://wolfautomation.com/content/idec-fbseries-switchpilotenclosure-datasheet.pdf
+  note: IDEC FB series datasheet (distributor copy), page 2; the Y and Z boxes share one drawing
+reconstruction:
+  - {feature: "all geometry", value_mm: "identical to idec/FB1W-111Y (76 x 76 x 59.5, 22.3 hole, knockouts, mounting holes)", source: "IDEC drawing via idec/FB1W-111Y build", confidence: "see idec/FB1W-111Y per feature"}
+  - {feature: "color", value_mm: "n/a (beige)", source: "DigiKey description; IDEC datasheet part list", confidence: "high"}
+datums:
+  wall_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  operator_hole: {origin: [0, 0, 59.5], normal: [0, 0, 1], diameter: 22.3, panel_thickness: 3.0, mates: "idec/HW1B-M1F10-S panel_front"}
+  front_mount_holes: {points: [[-31.0, 20.5, 0], [31.0, -20.5, 0]], diameter: 4.6, screw: "M4, not included; wall screws through the base from inside"}
+  rear_m4_tapped: {points: [[-32, 29.5, 0], [32, 29.5, 0], [-32, -29.5, 0], [32, -29.5, 0]], thread: M4, depth: 10}
+  side_knockouts: {points: [[0, 38, 18], [0, -38, 18]], diameter: 21.3, note: "M20 gland"}
+fidelity:
+  - {feature: "outside width x height x depth", drawing_mm: "76 x 76 x 59.5", model_mm: "76.0 x 76.0 x 59.5", diff_pct: 0.0}
+  - {feature: "operator hole", drawing_mm: 22.3, model_mm: 22.3, diff_pct: 0.0}

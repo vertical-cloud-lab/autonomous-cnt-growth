@@ -1,0 +1,45 @@
+vendor: Vaisala
+vendor_slug: vaisala
+part_number: 225220SP
+description: NW40 (KF40) mounting flange for ISO G1/2 threaded transmitters (DMT152, DMT153)
+link: null
+price_usd: 115 USD as a DMT152 option at Instrumentation2000 (2026-12-10); no single-part page found
+bom: [design/growth/bom.csv, G119]
+units: mm
+frame: KF40 sealing face at z = 0 facing -z; the boss and the G1/2 female thread toward +z
+cad_source:
+  vendor_step: Vaisala publishes no CAD for the 225220SP (checked 2026-12-10)
+  drawing: Figure 20 of the DMT152 user guide M210865EN-H, p. 30
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: overall length; boss length, value_mm: 21; 14, source: Figure 20, confidence: high}
+- {name: 'boss diameter, across its flats', value_mm: 33; 30, source: Figure 20, confidence: high}
+- {name: through bore; ring counterbore, value_mm: 17.8; 41.2, source: 'Figure 20 (the KF40 profile draws the counterbore at 41.40, Lesker''s
+    Figure 6C)', confidence: high}
+- {name: G1/2 female thread, value_mm: '13 deep, drawn at the 20.955 major diameter', source: 'Figure 20; ISO 228-1 (drawn at the major diameter
+    so the transmitter, drawn at its major diameter as in Vaisala''s STEP, fits without overlap)', confidence: high}
+- {name: flange OD, value_mm: '55 (drawn 54.86, the KF40 standard)', source: Figure 20, confidence: high}
+datums:
+  kf_face: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: KF40 sealing face}
+  thread: {origin: [0, 0, 21.0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'G1/2 female, 13 deep; the transmitter''s copper ring seats on this
+      face'}
+joints:
+- KF40 joint on the 6-way's -y port (QF40-150-SRV, QF40-150-C)
+- DMT153 screws into the G1/2 thread on a 221524SP copper ring, 25 N m
+fidelity:
+  compared_to: the numbers printed on the maker's drawing, measured on the reconstruction by /tmp-only script fidelity.py (bounding box, sections,
+    cylinder faces, hole axes)
+  checks:
+  - {name: overall length, stated_mm: 21.0, model_mm: 21.0, diff_pct: 0.0, mating: false}
+  - {name: flange OD, stated_mm: 55.0, model_mm: 54.864, diff_pct: -0.25, mating: true}
+  - {name: through bore, stated_mm: 17.8, model_mm: 17.8, diff_pct: 0.0, mating: false}
+  - {name: ring counterbore, stated_mm: 41.2, model_mm: 41.402, diff_pct: 0.49, mating: true}
+  result: 4 stated dimensions, largest difference 0.49 % (target under 2 %)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: Vaisala publishes no CAD for this flange; the wrench flats' orientation is assumed. Figure 20 shows the face recess 1.0 deep and
+    the rim 3.5 thick; the shared KF40 profile draws 2.0 and 3.05 (the centering-ring lip enters 1.8 mm), to reconcile with the KF profile measured
+    on Accu-Glass's STEP
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: Vaisala publishes no CAD for the 225220SP (checked 2026-12-10)
+  files: []

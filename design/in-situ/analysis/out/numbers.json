@@ -1,0 +1,246 @@
+{
+ "camera": {
+  "name": "Alvium 1800 U-319m",
+  "px_um": 3.45,
+  "nx": 2064,
+  "ny": 1544,
+  "fps": 53,
+  "bits": 12
+ },
+ "imaging": [
+  {
+   "lens": "0.50X SilverTL #63-074",
+   "object_pixel_um": 6.9,
+   "fov_mm": "14.2 x 10.7",
+   "dof_mm": "+/-2.1",
+   "diffraction_um_470nm": 7.0,
+   "edge_precision_um": 0.05,
+   "max_rate_um_s_at_1px_per_frame": 366.0,
+   "fps_for_1um_steps_at_10um_s": 10
+  },
+  {
+   "lens": "0.75X SilverTL #67-731",
+   "object_pixel_um": 4.6,
+   "fov_mm": "9.5 x 7.1",
+   "dof_mm": "+/-0.8",
+   "diffraction_um_470nm": 4.6,
+   "edge_precision_um": 0.03,
+   "max_rate_um_s_at_1px_per_frame": 244.0,
+   "fps_for_1um_steps_at_10um_s": 10
+  },
+  {
+   "lens": "1.0X SilverTL #58-430",
+   "object_pixel_um": 3.45,
+   "fov_mm": "7.1 x 5.3",
+   "dof_mm": "+/-0.5",
+   "diffraction_um_470nm": 3.5,
+   "edge_precision_um": 0.02,
+   "max_rate_um_s_at_1px_per_frame": 183.0,
+   "fps_for_1um_steps_at_10um_s": 10
+  }
+ ],
+ "glow": {
+  "700": {
+   "glow_465_475_W_m2_sr": 1.145702616720738e-06,
+   "glow_400_1000_W_m2_sr": 3.765897187913825,
+   "led_465_475_W_m2_sr": 60.0,
+   "ratio_led_to_glow_filtered": 52369610.68635216,
+   "ratio_led_to_glow_unfiltered": 15.93245832429055
+  },
+  "750": {
+   "glow_465_475_W_m2_sr": 5.3220927855621265e-06,
+   "glow_400_1000_W_m2_sr": 8.244887323408637,
+   "led_465_475_W_m2_sr": 60.0,
+   "ratio_led_to_glow_filtered": 11273760.608377429,
+   "ratio_led_to_glow_unfiltered": 7.27723711028164
+  },
+  "800": {
+   "glow_465_475_W_m2_sr": 2.1427481423715024e-05,
+   "glow_400_1000_W_m2_sr": 16.835729649751286,
+   "led_465_475_W_m2_sr": 60.0,
+   "ratio_led_to_glow_filtered": 2800142.43454644,
+   "ratio_led_to_glow_unfiltered": 3.563849102369399
+  },
+  "900": {
+   "glow_465_475_W_m2_sr": 0.00024329863180515905,
+   "glow_400_1000_W_m2_sr": 58.9981519948802,
+   "led_465_475_W_m2_sr": 60.0,
+   "ratio_led_to_glow_filtered": 246610.51134907253,
+   "ratio_led_to_glow_unfiltered": 1.0169810065441836
+  }
+ },
+ "mass": [
+  {
+   "rho_mg_cm3": 10.0,
+   "area_cm2": 1.0,
+   "layer_um": 10,
+   "layer_mass_ug": 10.0,
+   "noise_for_10pct_ug": 1.0
+  },
+  {
+   "rho_mg_cm3": 10.0,
+   "area_cm2": 1.0,
+   "layer_um": 50,
+   "layer_mass_ug": 50.0,
+   "noise_for_10pct_ug": 5.0
+  },
+  {
+   "rho_mg_cm3": 10.0,
+   "area_cm2": 1.0,
+   "layer_um": 100,
+   "layer_mass_ug": 100.0,
+   "noise_for_10pct_ug": 10.0
+  },
+  {
+   "rho_mg_cm3": 10.0,
+   "area_cm2": 4.0,
+   "layer_um": 10,
+   "layer_mass_ug": 40.0,
+   "noise_for_10pct_ug": 4.0
+  },
+  {
+   "rho_mg_cm3": 10.0,
+   "area_cm2": 4.0,
+   "layer_um": 50,
+   "layer_mass_ug": 200.0,
+   "noise_for_10pct_ug": 20.0
+  },
+  {
+   "rho_mg_cm3": 10.0,
+   "area_cm2": 4.0,
+   "layer_um": 100,
+   "layer_mass_ug": 400.0,
+   "noise_for_10pct_ug": 40.0
+  },
+  {
+   "rho_mg_cm3": 30.0,
+   "area_cm2": 1.0,
+   "layer_um": 10,
+   "layer_mass_ug": 30.0,
+   "noise_for_10pct_ug": 3.0
+  },
+  {
+   "rho_mg_cm3": 30.0,
+   "area_cm2": 1.0,
+   "layer_um": 50,
+   "layer_mass_ug": 150.0,
+   "noise_for_10pct_ug": 15.0
+  },
+  {
+   "rho_mg_cm3": 30.0,
+   "area_cm2": 1.0,
+   "layer_um": 100,
+   "layer_mass_ug": 300.0,
+   "noise_for_10pct_ug": 30.0
+  },
+  {
+   "rho_mg_cm3": 30.0,
+   "area_cm2": 4.0,
+   "layer_um": 10,
+   "layer_mass_ug": 120.0,
+   "noise_for_10pct_ug": 12.0
+  },
+  {
+   "rho_mg_cm3": 30.0,
+   "area_cm2": 4.0,
+   "layer_um": 50,
+   "layer_mass_ug": 600.0,
+   "noise_for_10pct_ug": 60.0
+  },
+  {
+   "rho_mg_cm3": 30.0,
+   "area_cm2": 4.0,
+   "layer_um": 100,
+   "layer_mass_ug": 1200.0,
+   "noise_for_10pct_ug": 120.0
+  },
+  {
+   "rho_mg_cm3": 100.0,
+   "area_cm2": 1.0,
+   "layer_um": 10,
+   "layer_mass_ug": 100.0,
+   "noise_for_10pct_ug": 10.0
+  },
+  {
+   "rho_mg_cm3": 100.0,
+   "area_cm2": 1.0,
+   "layer_um": 50,
+   "layer_mass_ug": 500.0,
+   "noise_for_10pct_ug": 50.0
+  },
+  {
+   "rho_mg_cm3": 100.0,
+   "area_cm2": 1.0,
+   "layer_um": 100,
+   "layer_mass_ug": 1000.0,
+   "noise_for_10pct_ug": 100.0
+  },
+  {
+   "rho_mg_cm3": 100.0,
+   "area_cm2": 4.0,
+   "layer_um": 10,
+   "layer_mass_ug": 400.0,
+   "noise_for_10pct_ug": 40.0
+  },
+  {
+   "rho_mg_cm3": 100.0,
+   "area_cm2": 4.0,
+   "layer_um": 50,
+   "layer_mass_ug": 2000.0,
+   "noise_for_10pct_ug": 200.0
+  },
+  {
+   "rho_mg_cm3": 100.0,
+   "area_cm2": 4.0,
+   "layer_um": 100,
+   "layer_mass_ug": 4000.0,
+   "noise_for_10pct_ug": 400.0
+  }
+ ],
+ "trr": {
+  "405 nm": {
+   "height_per_fringe_nm": 202.0
+  },
+  "470 nm": {
+   "height_per_fringe_nm": 235.0
+  },
+  "633 nm": {
+   "height_per_fringe_nm": 316.0
+  }
+ },
+ "raman_depth": {
+  "phi=0.005": {
+   "penetration_um": 4.0,
+   "raman_probe_depth_um (round trip, 1/(2 alpha))": 2.0
+  },
+  "phi=0.01": {
+   "penetration_um": 2.0,
+   "raman_probe_depth_um (round trip, 1/(2 alpha))": 1.0
+  },
+  "phi=0.05": {
+   "penetration_um": 0.4,
+   "raman_probe_depth_um (round trip, 1/(2 alpha))": 0.2
+  }
+ },
+ "window_heat": {
+  "60 mm": {
+   "intercepted_W": 6.11
+  },
+  "90 mm": {
+   "intercepted_W": 2.71
+  },
+  "120 mm": {
+   "intercepted_W": 1.53
+  },
+  "stage_emitted_W": 60.9
+ },
+ "assumptions": {
+  "edge_subpixel_px": 0.1,
+  "edge_columns": 200,
+  "led_spectral_radiance_W_m2_sr_nm": 6.0,
+  "forest_index_for_trr": 1.0,
+  "alpha_graphite_cm-1": 500000.0,
+  "stage_face_mm": "30 x 30",
+  "stage_emissivity": 0.9
+ }
+}

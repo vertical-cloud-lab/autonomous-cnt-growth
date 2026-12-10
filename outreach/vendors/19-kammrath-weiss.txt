@@ -1,0 +1,40 @@
+To: Sales, Kammrath & Weiss GmbH, or its US representative (contact page: https://www.kammrath-weiss.com/en/contact/)
+Subject: Heated bending and compression module in hydrogen and ethylene (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+We need compression, cyclic loading and three-point bending of forests 0.1 to 2 mm tall, some
+grown on 25 to 50 µm stainless steel foil, ideally at growth temperature and in the growth gas.
+Part of the proposal is showing what can be bought and what has to be built, so "we don't offer
+that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your modules (the 1050 °C heating module, a 200 N bending module, the fiber tensile
+   module) fits, with the full model or configuration code, and its key specifications for the
+   lowest-capacity load cell and its noise, stroke, and the temperature limit with gas flowing.
+2. What you could supply beyond the standard product: the 1050 °C module's needle valve with
+   hydrogen, argon and ethylene, and a bending module with a small load cell that bends forests on
+   foil at 650 to 800 °C. Have you done anything similar, for example your heating modules run
+   with gas or water vapor, or other special developments?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run the module: is there a documented interface (API, SDK or
+   command protocol), at what cost, and can raw data be exported in an open format?
+5. Where it is made, and whether you can quote delivery to Provo, Utah, with duties included.
+6. Whether STEP models and dimensioned drawings are available.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

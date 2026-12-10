@@ -1,0 +1,15 @@
+part_number: "insitu-purge-spacer-revA"
+kind: drawn part (machined and welded)
+description: "Double knife-edge CF spacer with a 1/4 in. tube stub and a bore groove that blows argon across a viewport's bore"
+material: "304L (body), 316L tube stub 1/4 in. OD x 0.035 in. wall, orbital weld; helium leak check after welding"
+bom: "design/in-situ C11 (2 per build, variant 275); variant 450 proposed for the growth cross G17 (integration pass)"
+frame: "+Z toward the viewport; origin at the center of the port-side seal face"
+source: agent-proposed (2026-12-10); knife edge and recess per ConFlat practice
+variants:
+  "275": {od: 69.85, id: 38.0, thickness: 25.4, holes_each_face: "6 x 1/4-28 blind 23 deep, faces offset 30 deg", fasteners: "port face: 6 x kurt-j-lesker/HCUU2528-175S4 studs (1-3/4 in., 22 mm engaged) with the HBS25028138 set's nuts behind the port flange; viewport face: 6 x kurt-j-lesker/HBS25028138 bolts (1-3/8 in., 21.7 mm engaged)", gasket: "kurt-j-lesker/VZCUA38, 1 per face"}
+  "450": {od: 114.3, id: 63.5, thickness: 25.4, holes_each_face: "8 x 5/16-24 blind 16 deep, faces offset 22.5 deg", bolts: "5/16-24 x 1-1/4 in. (part to be chosen with the growth task)", gasket: "4.5 in. CF copper"}
+mates:
+  - {datum: port_seal_face, part: "port flange (2.75 in. CF, clearance holes)", joint: "CF knife edge + VZCUA38, 6 x HBS25028138 into the spacer's taps; engagement 21.7 mm in 23 mm holes"}
+  - {datum: viewport_seal_face, part: "kurt-j-lesker/VPZL-275Q seal_face", joint: "CF knife edge + VZCUA38, 6 x HBS25028138; viewport clocked 30 deg to the port flange"}
+  - {datum: gas_inlet, part: "Swagelok SS-400-6 union (1/4 in.)", joint: "tube stub, 30 mm long"}
+checks: "Spacer bore 38.0 > the viewport's 35.6 view; bolt engagement 21.7 of 23.0 mm hole depth (21.7 / 6.35 = 3.4 diameters)"

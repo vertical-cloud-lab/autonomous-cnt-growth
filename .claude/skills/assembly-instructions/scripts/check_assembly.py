@@ -3,12 +3,16 @@
 
     python check_assembly.py steps.json                          # structure only (standard library)
     python check_assembly.py steps.json --bom bom/bom.csv        # + every BOM line used, quantities add up
+                                                                 #   (a callout's "pieces_per_unit" counts packs)
     python check_assembly.py steps.json --model design/growth/cad/model.py   # + CAD replay (needs cadquery)
 
 CAD replay, in step order, with only the parts fitted so far:
   order      every cad_part in a step exists in the model and is fitted once; every model part is fitted
   insertion  each part slides in along its `insert` direction from --sweep mm away; it must not hit
-             anything already fitted (a part that cannot be put where the step says fails here)
+             anything already fitted (a part that cannot be put where the step says fails here). A step
+             entry may set its own "sweep" (mm), and "as_unit": true moves all its cad_parts together
+             (a sub-assembly built on the bench and offered up as one); an entry's own "cad_parts", even
+             an empty list, replaces the callout's
   tools      each tool envelope (a cylinder along the fastener axis) must not hit fitted parts
 Exit 1 on any failure. Pairs listed in steps.json "allowed_contact" may touch or overlap.
 """
@@ -18,6 +22,7 @@ import argparse
 import csv
 import importlib.util
 import json
+import math
 import sys
 from collections import Counter
 from pathlib import Path
@@ -60,17 +65,30 @@ def bom_check(doc: dict, bom_path: Path) -> list[str]:
     wanted = set(doc.get("bom_ids") or [i for i, r in rows.items()
                                          if r.get("subsystem", "").strip() == doc.get("bom_subsystem")])
     used = Counter()
+    per_unit = {}            # BOM id -> pieces per BOM unit (callout "pieces_per_unit", e.g. 25 for a pack of 25)
     for s in doc.get("steps", []):
         mult = s.get("repeat", 1)
         for p in s.get("parts", []):
             c = doc["callouts"].get(p.get("callout"), {})
-            used[c.get("bom_id")] += p.get("qty", 1) * mult
+            b = c.get("bom_id")
+            if not b:        # context parts (other tasks' hardware, interface envelopes) carry no BOM line
+                continue
+            used[b] += p.get("qty", 1) * mult
+            if c.get("pieces_per_unit"):
+                per_unit[b] = float(c["pieces_per_unit"])
     for b in sorted(wanted):
         need = float(rows[b]["qty"]) if b in rows else None
         if need is None:
             errs.append(f"BOM line {b} not found in {bom_path}")
-        elif used[b] != need:
-            errs.append(f"BOM line {b} ({rows[b]['item']}): steps use {used[b]:g}, BOM says {need:g}")
+            continue
+        got = used[b]
+        if b in per_unit:    # packs: pieces fitted, rounded up to whole packs; a pack line may carry spare packs
+            got = math.ceil(got / per_unit[b] - 1e-9)
+            if got > need:
+                errs.append(f"BOM line {b} ({rows[b]['item']}): steps use {used[b]:g} pieces = {got:g} packs of "
+                            f"{per_unit[b]:g}, BOM buys {need:g}")
+        elif got != need:
+            errs.append(f"BOM line {b} ({rows[b]['item']}): steps use {got:g}, BOM says {need:g}")
     for b in sorted(set(used) - wanted):
         errs.append(f"steps use BOM line {b}, which is not in this assembly's BOM lines")
     return errs
@@ -88,42 +106,66 @@ def replay(doc: dict, model_path: Path, sweep: float, n: int) -> list[str]:
     fitted: list[str] = []
     errs, lines = [], []
 
+    boxes = {}
+
+    def bbox(wp):
+        b = wp.val().BoundingBox()
+        return (b.xmin, b.xmax, b.ymin, b.ymax, b.zmin, b.zmax)
+
     def hits(shape, exclude=()):
         out = []
+        a = bbox(shape)
         for f in fitted:
             if f in exclude:
                 continue
+            if f not in boxes:
+                boxes[f] = bbox(parts[f]["shape"])
+            b = boxes[f]
+            if a[0] > b[1] or b[0] > a[1] or a[2] > b[3] or b[2] > a[3] or a[4] > b[5] or b[4] > a[5]:
+                continue                     # bounding boxes apart: no common volume (same result, minutes faster)
             v = sum(s.Volume() for s in shape.intersect(parts[f]["shape"]).vals())
             if v > 1e-3:
                 out.append((f, v))
         return out
 
+    def slide(names, shape, d, sw):
+        """(t, hits) of the first blocked position from sw mm out, or None when the path is clear."""
+        for i in range(n, -1, -1):
+            t = sw * i / n
+            moved = shape.translate(tuple(-t * c for c in d))
+            h = [x for x in hits(moved) if not any(frozenset((nm, x[0])) in allowed for nm in names)]
+            if h:
+                return t, h
+        return None
+
     for s in doc.get("steps", []):
         for p in s.get("parts", []):
-            for name in p.get("cad_parts") or doc["callouts"][p["callout"]].get("cad_parts", []):
+            names = p["cad_parts"] if "cad_parts" in p else doc["callouts"][p["callout"]].get("cad_parts", [])
+            d = p.get("insert") or doc["callouts"][p["callout"]].get("insert")
+            sw = float(p.get("sweep", sweep))
+            ok = []
+            for name in names:
                 if name not in parts:
                     errs.append(f"step {s['n']}: cad part {name!r} is not in the model")
-                    continue
-                if name in fitted:
+                elif name in fitted or name in ok:
                     errs.append(f"step {s['n']}: {name} is fitted twice")
-                    continue
-                d = p.get("insert") or doc["callouts"][p["callout"]].get("insert")
+                else:
+                    ok.append(name)
+            groups = [ok] if (p.get("as_unit") and ok) else [[nm] for nm in ok]
+            for grp in groups:
+                label = grp[0] if len(grp) == 1 else f"sub-assembly ({len(grp)} parts: {', '.join(grp)})"
                 if d:
-                    blocked = None
-                    for i in range(n, -1, -1):
-                        t = sweep * i / n
-                        moved = parts[name]["shape"].translate(tuple(-t * c for c in d))
-                        h = [x for x in hits(moved) if frozenset((name, x[0])) not in allowed]
-                        if h:
-                            blocked = (t, h)
-                            break
+                    shape = (parts[grp[0]]["shape"] if len(grp) == 1 else
+                             cq.Workplane().add(cq.Compound.makeCompound(
+                                 [v for nm in grp for v in parts[nm]["shape"].vals() if isinstance(v, cq.Shape)])))
+                    blocked = slide(grp, shape, d, sw)
                     if blocked:
                         t, h = blocked
-                        errs.append(f"step {s['n']}: {name} inserted along {d} hits "
+                        errs.append(f"step {s['n']}: {label} inserted along {d} hits "
                                     f"{', '.join(f'{f} ({v:.1f} mm^3)' for f, v in h)} {t:.0f} mm before seating")
                     else:
-                        lines.append(f"step {s['n']}: {name} slides in along {d} clear")
-                fitted.append(name)
+                        lines.append(f"step {s['n']}: {label} slides in along {d} over {sw:.0f} mm clear")
+                fitted.extend(grp)
         for tool in s.get("tools_at", []):
             ax = tool["axis"]
             cyl = (cq.Workplane(cq.Plane(origin=tuple(tool["at"]), xDir=None, normal=tuple(-a for a in ax)))

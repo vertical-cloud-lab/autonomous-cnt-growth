@@ -1,0 +1,23 @@
+part_number: "SS25S050"
+vendor: Thorlabs
+manufacturer: Thorlabs
+description: "1/4-20 stainless steel setscrew, 1/2 in. long, cup point (25 pack)"
+link: https://www.thorlabs.com/item/SS25S050
+price_usd: {value: 7.17, basis: fetched, date: 2026-12-10}
+used_in: ["design/in-situ C8 (joins the TR6 tap end to the #63-442 clamp)"]
+frame: "+Z along the screw axis, origin at the hex end, point at z = 12.7"
+vendor_cad:
+  terms: "Thorlabs offers STEP, DXF, SolidWorks and PDF drawings on the item page without sign-in; no redistribution grant found (2026-12-10): cached, not committed."
+  files:
+    - file: SS25S050-ttn007168-e0w.step
+      url: https://media.thorlabs.com/globalassets/items/s/ss/ss2/ss25s050/ttn007168-e0w.step
+      sha256: aca62850122d5f6582d96ceee0e0dc2d564ded0fe016d4cde23e1b1aa3861bf7
+      bytes: 472066
+      to_part_frame: {rotate: [{axis: [0, 1, 0], deg: 180}], translate: [0, 0, 5.827]}
+  drawing: {url: "https://media.thorlabs.com/globalassets/items/s/ss/ss2/ss25s050/ttn007168-e0w.pdf"}
+reconstruction:
+  - {feature: "thread x length", value_mm: "1/4-20 x 12.7", source: "Thorlabs drawing SS25S050 rev A", confidence: "high"}
+  - {feature: "1/8 in. hex socket", value_mm: "", source: "Thorlabs drawing", confidence: "high"}
+datums:
+  hex_end: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  point_end: {origin: [0, 0, 12.7], normal: [0, 0, 1]}

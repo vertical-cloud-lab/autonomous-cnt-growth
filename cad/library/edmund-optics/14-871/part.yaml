@@ -1,0 +1,52 @@
+part_number: "14-871"
+vendor: Edmund Optics
+manufacturer: Allied Vision
+manufacturer_pn: "Alvium 1800 U-319m (C-Mount, closed housing)"
+description: "Allied Vision Alvium 1800 U-319m, 1/1.8 in., 3.2 MP, C-Mount, USB 3.1, monochrome camera (Sony IMX265)"
+link: https://www.edmundoptics.com/p/allied-vision-alvium-1800-u-319m-118-32mp-c-mount-usb-31-monochrome-camera/42987/
+price_usd: {value: 610.00, basis: fetched, date: 2026-12-10}
+used_in: ["design/in-situ C2 (height camera)"]
+frame: >-
+  +Z toward the lens and object, origin on the optical axis at the front face of the C-Mount boss (the
+  lens flange seats here); housing back at z = -29.75 (STEP; data sheet 30.3 +0.5/-0.8), USB housing to z = -38.2; +Y is the top face.
+vendor_cad:
+  terms: >-
+    Allied Vision publishes STEP components on its "Alvium STEP file downloads" page without sign-in and
+    says how to assemble them (Alvium_STEP-Files-Assembly.pdf); no redistribution grant found
+    (2026-12-10): cached, not committed. The U-319 uses the large-filter C-Mount front housing (guide,
+    table 1) and, for USB with a straight connector, the USB180 back cover.
+  files:
+    - file: Alvium-C-Mount-Body-large-filter.STEP
+      url: https://www.alliedvision.com/assets/support/Camera-Documentation/Allied-Vision/Cameras/Alvium/Alvium-STEP/Alvium-Housing/Alvium-C-Mount-Body-large-filter.zip
+      member: Alvium-C-Mount-Body-large-filter.STEP
+      sha256: 6f1f706d3ca3993594f6eb50cf7b9723a672f48fb03ec8d0fe8674c97d529557
+      bytes: 1612314
+      # Allied Vision's front housing has the boss face at z = 0 and the body toward +z (to 21.8)
+      to_part_frame: {rotate: [{axis: [0, 1, 0], deg: 180}]}
+    - file: Alvium-USB180-Cover.STEP
+      url: https://www.alliedvision.com/assets/support/Camera-Documentation/Allied-Vision/Cameras/Alvium/Alvium-STEP/Alvium-Housing/Alvium-USB180-Cover.zip
+      member: Alvium-USB180-Cover.STEP
+      sha256: 24ed94d5e26021e1ac23b76f09c6f9a449718fe37515291d7b1ba51d02ec59f1
+      bytes: 2966799
+      # the cover's z = 0 face mates the front housing's back face (21.8 behind the boss face)
+      to_part_frame: {translate: [0, 0, -21.8]}
+  drawing:
+    url: https://www.alliedvision.com/fileadmin/content/documents/products/cameras/Alvium-USB/Data-Sheets/Alvium_1800_U-319_DataSheet_en.pdf
+    note: "Data sheet V1.3.0 (2024-06-13), page 5 technical drawing"
+reconstruction:
+  - {feature: "29.35 square housing", source: "Allied Vision data sheet drawing", confidence: "high"}
+  - {feature: "38.2 overall, 30.3 (+0.5/-0.8) housing", source: "Allied Vision data sheet drawing", confidence: "high"}
+  - {feature: "27.6 square waist from z = -13.25 to -21.8, all four sides", source: "Allied Vision STEP sections (the 1 deg drafts, up to 0.22 mm, are not modeled)", confidence: "high"}
+  - {feature: "square front 29.35 from the lens face (no round boss); C-Mount thread 7.5 deep", source: "Allied Vision STEP, sectioned at z = -1 to -12.5 (2026-12-10; an earlier read as a 28.6 round boss was wrong)", confidence: "high"}
+  - {feature: "C-Mount 1x32 TPI-UNS-2B", source: "data sheet drawing", confidence: "high"}
+  - {feature: "M3 x 3.7 (2x) top and bottom, 20 apart, 13 from the front", source: "data sheet drawing", confidence: "high"}
+  - {feature: "M2 x 2.6 (4x) on a 24 square (front)", source: "data sheet drawing", confidence: "high"}
+  - {feature: "sensor plane 17.526 behind the front face", source: "C-Mount flange focal distance; Allied Vision gives ML = 19.929 mm (sensor mounting area to flange) for the 319", confidence: "high"}
+  - {feature: "square cover to z = -29.75, then an off-center USB Micro-B housing to -38.2 (x -4.4 to 14.5, y -11.5 to 9.8, narrowing)", source: "Allied Vision USB180 cover STEP sections", confidence: "high"}
+mass_g: 60
+datums:
+  front_face: {origin: [0, 0, 0], normal: [0, 0, 1], thread: "C-Mount 1-32 UNS-2B female", mates: "edmund-optics/62-932 cmount_flange"}
+  sensor_plane: {origin: [0, 0, -17.526], normal: [0, 0, 1], note: "Sony IMX265, 2064 x 1544, 3.45 um pixels (7.1 x 5.3 mm)"}
+  m3_top: {origin: [0, 14.675, -13.0], normal: [0, 1, 0], thread: "M3 x 3.7, two holes at x = +/-10"}
+  m3_bottom: {origin: [0, -14.675, -13.0], normal: [0, -1, 0], thread: "M3 x 3.7, two holes at x = +/-10"}
+  usb: {origin: [5.0, -2.8, -38.2], normal: [0, 0, -1], connector: "USB 3.1 Gen 1 Micro-B with M2 screw locks 18 apart"}

@@ -1,0 +1,118 @@
+part_number: XS16SI
+vendor: DigiKey
+manufacturer: Banner Engineering
+description: Banner XS16si safety input expansion module, 16 inputs (4 convertible to outputs)
+link: https://www.digikey.com/en/products/detail/banner-engineering-corporation/XS16SI/10653584
+price_usd:
+  value: 464.0
+  basis: fetched
+  date: '2026-11-22'
+  note: digital-alloy-lab's fetch
+used_in:
+- design/safety/bom.csv SF2
+frame: 'DIN-rail library frame: X along the rail, Y up the panel, Z out of the panel (toward the door); origin on
+  the rail centerline at the rail''s front (top-hat) face, centered along the rail. Place on a 35 x 7.5 mm rail
+  with the rail''s front face at the part''s z = 0.'
+vendor_cad:
+  terms: Banner's terms of use forbid 'distribution, or replication ... without prior written permission' (https://www.bannerengineering.com/us/en/company/terms-of-use.html,
+    read 2026-12-10). Not committed; fetched into cad/vendor-cache/.
+  files:
+  - file: 174026_sm01_stp.stp
+    url: https://info.bannerengineering.com/cs/groups/public/documents/engdrawings/174026_sm01_stp.stp
+    sha256: 32ebfee09a671bf19e64a1bd5db77d47e626244109a27000adb1d60daff2e887
+    bytes: 3664150
+    to_part_frame:
+      translate:
+      - 0
+      - 0
+      - 0
+drawing:
+  url: https://info.bannerengineering.com/cs/groups/public/documents/engdrawings/174026_pdf.pdf
+  note: 'Drawing 174026: body 25.0 x 110.2 x 128.3 mm; the side bus plug protrudes about 6.6 mm on the left and
+    seats in the left neighbor''s socket, so the file''s width (31.65) includes it. Product page: https://www.bannerengineering.com/us/en/products/part.85069.html.
+    Instruction manual 174868: https://info.bannerengineering.com/cs/groups/public/documents/literature/174868.pdf'
+reconstruction:
+- feature: envelope width x height x depth
+  value_mm: 31.65 x 110.16 x 128.35
+  source: measured on the vendor STEP in the part frame (2026-12-10)
+  confidence: high
+- feature: side silhouette (Y-Z outlines seen along X), extruded across the width
+  value_mm: 1 outline(s), 31 points, area 13630 mm2
+  source: measured on the vendor STEP, simplified to 0.25 mm
+  confidence: high for the outline; the front detail (terminals, LEDs, ports) is not reproduced
+- feature: housing width (stacking pitch) and side features
+  value_mm: 25.00 wide (x -12.38 to 12.62); 1 side feature box(es) outside it
+  source: 'vendor STEP: slices whose Y-Z extent is at least 60 % of the largest'
+  confidence: medium (the bus plug of one module enters its neighbor)
+- feature: bus blade and side rim (left face)
+  value_mm: 'Banner''s STEP, split outside the 25.0 mm housing: a bus blade 6.75 x 20.8 x 2.4 mm (283 mm3) at z
+    11.7-14.1 and a 3.1 mm rim around the left face (1672 mm3, drawn 1.1 mm wide from that volume); both nest in
+    the left neighbor''s right side'
+  source: vendor STEP split outside the housing (2026-12-10)
+  confidence: high for the blade; medium for the rim (width from its volume)
+- feature: rail centerline and seat
+  value_mm: rail center 55.08 above the bottom edge; seat 4.32 in front of the rearmost point
+  source: 'vendor STEP: center of the 35 mm gap in the groove or clip, found by slicing'
+  confidence: medium
+- feature: drawing check
+  value_mm: drawing W 25.0 H 110.2 D 128.3
+  source: https://info.bannerengineering.com/cs/groups/public/documents/engdrawings/174026_pdf.pdf
+  confidence: drawing values; see design/safety/out/cad/library_fidelity.md
+datums:
+  rail_seat:
+    origin:
+    - 0.0
+    - 0.0
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: rail centerline at the rail's front face; seat and centerline from slicing the vendor file (gap of the
+      35 mm rail groove)
+  front:
+    origin:
+    - 0.0
+    - 0.0
+    - 124.03
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+  left_side:
+    origin:
+    - -12.38
+    - 0.0
+    - 0.0
+    normal:
+    - -1.0
+    - 0.0
+    - 0.0
+    note: housing face; stacking pitch is the housing width
+  right_side:
+    origin:
+    - 12.62
+    - 0.0
+    - 0.0
+    normal:
+    - 1.0
+    - 0.0
+    - 0.0
+  top:
+    origin:
+    - 0.0
+    - 55.08
+    - 0.0
+    normal:
+    - 0.0
+    - 1.0
+    - 0.0
+  bottom:
+    origin:
+    - 0.0
+    - -55.08
+    - 0.0
+    normal:
+    - 0.0
+    - -1.0
+    - 0.0

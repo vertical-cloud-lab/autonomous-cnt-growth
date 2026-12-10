@@ -1,0 +1,70 @@
+vendor: Accu-Glass Products
+vendor_slug: accu-glass
+part_number: "100201"
+model: 9D-K40
+description: "9-pin subminiature-D electrical feedthrough on an ISO NW40 KF flange, male/male, 5 A per pin, glass-ceramic seal, 304 stainless"
+link: https://www.accuglassproducts.com/subminiature-d/iso-kf-lf-feedthroughs/9d-k40
+bom: [design/mechanical/bom.csv M23 (in-situ load cell and thermocouple feedthrough)]
+price_usd: "324.00 (product page, read 2026-12-09)"
+units: mm
+frame: "axis z; z = 0 the KF40 seal face, facing the vacuum (+z); the air-side D shell toward -z; the D's long axis along x"
+
+cad_source:
+  vendor_step:
+    url: https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100201_agp_3.zip
+    file: cad/vendor-cache/accu-glass/100201/100201_agp_3.zip
+    sha256: 7ae66e7c49e2c535529c267f9bbc6f4383f85d835a82fe54d72123a101c2c72e
+    contents: "100201 AGP.stp, sha256 e6d7ddda084283c6948fab317499d60518fb9b05aa9d49d2cebc34c144c56c47, one solid"
+    fetched: 2026-12-10
+    terms: "the maker's drawing prohibits reproduction without written permission; cache only (gitignored), never committed"
+    transform: "none: the STEP is already in this frame"
+  drawing:
+    url: https://api.swarm.accuglassproducts.com/sites/default/files/PDF/Partpdf/100201_3.pdf
+    title: "9D-K40, no. 100201, rev A, 7/9/2013"
+    sha256: 4c37c102d59f6e2ec547a06c185a0df10114e350df73b2ef116e825b41dfb09b
+    fetched: 2026-12-10
+    terms: "UNCONTROLLED WEB DRAWING, proprietary; not committed, cited by URL"
+  own_model: "build.py own(): reconstruction from the drawing (2); flange profile from the maker's STEP (1); pin recess and air-side shell scaled from the drawing"
+
+dimensions:
+  - {name: flange OD, value_mm: 54.86, source: "drawing (dia 2.16) and STEP", confidence: high}
+  - {name: flange thickness at the rim, value_mm: 5.08, source: "drawing (.20)", confidence: high}
+  - {name: overall depth (seal face to the air-side shell end), value_mm: 14.99, source: "drawing (.59); the maker's STEP has 14.71", confidence: high}
+  - {name: air-side oval flange width, value_mm: 32.77, source: "drawing (1.29)", confidence: high}
+  - {name: air-side shell height, value_mm: 16.0, source: "drawing (.63)", confidence: high}
+  - {name: pin rows, value_mm: "5 + 4 pins at 2.77 pitch, rows 2.84 apart", source: "DE-9 standard, matches the drawing", confidence: medium}
+
+features:
+  - {feature: KF40 flange with ring-lip groove, source: "drawing and STEP", confidence: high}
+  - {feature: vacuum-side oval recess with 9 pins, source: "drawing left view (scaled)", confidence: medium}
+  - {feature: air-side oval flange and D shell, source: "drawing (scaled)", confidence: medium}
+  - {feature: TIG weld bead, source: not modeled, confidence: n/a}
+
+datums:
+  seal_face: {origin: [0, 0, 0], normal: [0, 0, 1], note: "mates a KF40 centering ring and clamp to the QF50XQF40 reducer on the tee branch"}
+  vacuum_pins: {origin: [0, 0, -0.4], normal: [0, 0, 1], note: "the PEEK 9D female connector (100330) plugs on here"}
+  air_connector: {origin: [0, 0, -14.99], normal: [0, 0, -1], note: "the air cable (101040) plugs on here"}
+
+joints:
+  - "KF40 centering ring with Viton O-ring (QF40-150-SRV) and hinged clamp (QF40-150-C) to a QF50XQF40 reducer"
+  - "vacuum side: PEEK 9D female connector on Kapton ribbon (100330), 2 x 4-40 vented screws"
+  - "air side: 9D air service cable assembly (101040)"
+
+fidelity:
+  compared_to: "maker's STEP, same frame"
+  envelope_own_mm: [54.86, 54.86, 14.99]
+  envelope_vendor_mm: [54.86, 54.86, 14.71]
+  envelope_pct_diff: [0.00, 0.00, 1.90]
+  volume_own_mm3: 11954
+  volume_vendor_mm3: 11449
+  volume_ratio_own_over_vendor: 1.044
+  note: "the 1.9 % depth difference is the drawing (.59 in.) against the maker's STEP (14.71 mm); own follows the drawing"
+
+vendor_cad:
+  terms: the maker's drawing prohibits reproduction without written permission; cache only (gitignored), never committed
+  files:
+  - file: 100201 AGP.stp
+    url: https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100201_agp_3.zip
+    sha256: e6d7ddda084283c6948fab317499d60518fb9b05aa9d49d2cebc34c144c56c47
+    member: 100201 AGP.stp
+  frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)

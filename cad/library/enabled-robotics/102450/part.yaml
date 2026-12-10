@@ -1,0 +1,56 @@
+part_number: "102450"
+vendor: MiR / Universal Robots authorized distributor (inside the MC250 package, BOM R1)
+manufacturer: Enabled Robotics (MiR Go partner)
+description: >-
+  ER-FLEX 250 top module for a UR arm on the MiR250 (product no. 102450; ESD version 102550): a load deck over
+  the whole MiR250 and a tower at one end that carries the arm, its controller and power, an emergency stop and a
+  status light. This is the top module of MiR's MC250 package.
+link: https://mobile-industrial-robots.com/products/mir-go/enabled-robotics-MC250
+used_in: [design/robotics R1 (top_module)]
+frame: >-
+  The MiR250's robot frame: origin on the floor under the center of the footprint, +x forward, +z up. The tower is
+  drawn at the +x end.
+cad_source:
+  vendor_cad: >-
+    None public: Enabled Robotics' download center is a members area (not used). Reconstruction from the spec
+    sheet's drawing and dimensions, MiR's MC250 page and product photos.
+  sources:
+    - id: er-flex-spec
+      url: https://www.enabled-robotics.com/_files/ugd/cbc0bc_6034fc5be6dc431a9b1f52ee2f4aa48e.pdf
+      what: "'Foot print 80 x 58 cm', 'Load space 51,6 x 56 cm', drawing heights 836 and 357 mm, weight 209-229 kg"
+    - id: er-flex-brochure
+      url: https://a.storyblok.com/f/230581/x/d0ca6fe97f/er-flex-brochure-2024_digital.pdf
+      what: product photos (tower at one end, e-stop, light band)
+    - id: mir-mc250
+      url: https://mobile-industrial-robots.com/products/mir-go/enabled-robotics-MC250
+      what: "'Fixing plate with M6 threads' on the load deck"
+    - id: mir250-ug
+      url: https://supportportal.mobile-industrial-robots.com/support-files/manuals/HTML/en/mir250_user_guide_2.1/Content/_Resources/pdf/MiR250%20User%20Guide%202.1_en.pdf
+      what: "top-module mounting on the MiR250: 4 x M8 at (+/-235, +/-145) (fig. 15.1)"
+reconstruction:
+  - {feature: "footprint 800 x 580", source: er-flex-spec, confidence: high}
+  - {feature: "deck top 357 above the floor (57 above the MiR250)", source: "er-flex-spec drawing", confidence: high}
+  - {feature: "tower top (arm mounting face) 836 above the floor", source: "er-flex-spec drawing", confidence: high}
+  - {feature: "load space 516 x 560 behind the tower; tower 284 long (800 - 516), 560 wide", source: "er-flex-spec; tower width assumed equal to the load space (photos)", confidence: medium}
+  - {feature: "arm on the tower's center, 258 forward of the footprint center", source: "derived (tower center); which end of the MiR250 the tower sits on is not dimensioned", confidence: medium}
+  - {feature: "deck M6 fixing holes on a 50 mm grid (90 holes)", source: "mir-mc250 ('M6 threads'); pitch assumed from photos", confidence: low}
+  - {feature: "4 x M8 x 30 screws into the MiR250's top-module holes at (+/-235, +/-145)", source: mir250-ug, confidence: high}
+  - {feature: "arm mount on the tower top: UR base pattern, 4 x M8 tapped 16 deep on Ø170 at 45 deg, Ø8 pin hole and 8 x 13 slot 120 apart, 10 off the center line", source: "UR10e manual section 6.1 (universal-robots/ur12e-1300); the module is built for UR arms", confidence: medium}
+  - {feature: "e-stop (Ø40 mushroom) on the tower's top front corner, light band 25 mm below the tower top", source: "brochure photos; sizes assumed", confidence: low}
+mass_properties:
+  mass_kg: 81.5
+  basis: "spec sheet 209-229 kg for the whole package minus the MiR250 (94 kg) and the UR12e (33.5 kg), lower end"
+  com_mm: [98, 0, 490]
+  com_basis: "estimate: 60 % of the module's mass in the tower, 40 % in the deck"
+datums:
+  arm_mount: {origin: [258.0, 0.0, 836.0], normal: [0, 0, 1], mates: "universal-robots/ur12e-1300 base (4 x M8 on Ø170)"}
+  load_deck: {origin: [-142.0, 0.0, 357.0], normal: [0, 0, 1], note: "M6 grid; design/robotics/cad/parts/transport_pod bolts here"}
+  mir_interface: {origin: [0, 0, 300.0], normal: [0, 0, -1], mates: "mobile-industrial-robots/mir250 top_surface (4 x M8)"}
+key_dimensions:
+  - {name: footprint, model: "800 x 580", reference: "spec sheet 80 x 58 cm", difference: "0 %"}
+  - {name: deck height, model: 357, reference: "spec sheet drawing 357", difference: "0 %"}
+  - {name: tower height, model: 836, reference: "spec sheet drawing 836", difference: "0 %"}
+open_items:
+  - Which end of the MiR250 carries the tower, and the arm's exact position on it (Enabled Robotics' drawing).
+  - The deck's M6 grid pitch and plate thickness.
+  - The module's mass split and center of mass (the tip-over check uses the estimate above).

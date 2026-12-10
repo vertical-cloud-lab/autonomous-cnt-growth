@@ -1,0 +1,54 @@
+part_number: HND-GRP
+vendor: Robotiq (in kit HND-ES-UR-KIT)
+manufacturer: Robotiq
+description: Hand-E adaptive gripper unit, 50 mm stroke, parallel fingers on two racks (fingertips not included)
+link: https://robotiq.com/products/hand-e-adaptive-robot-gripper
+kit: "HND-ES-UR-KIT (Hand-E UR manual 2026-07-12 p.129); BOM row R2"
+used_in: [design/robotics R2]
+frame: >-
+  Origin at the center of the Ø71 h8 pilot's bottom face (seats in robotiq/grp-es-cpl-077 at z = 11.0 from the
+  UR flange), +Z toward the fingers, +X along the stroke toward the coupling's Ø4 dowel; rack hole lines at
+  Y = -14.25 (+X finger) and Y = +14.25 (-X finger).
+vendor_cad:
+  terms: >-
+    STEP listed on robotiq.com/support with no sign-in (fetched 2026-12-10). No CAD license and blank STEP
+    headers; robotiq.com/terms forbids distributing or publishing the materials without written permission.
+    Cached, not committed. Robotiq-derived meshes on GitHub (macmacal/robotiq_hande_description, Apache-2.0)
+    are not used, since the Apache license cannot grant Robotiq's rights.
+  files:
+    - file: ROBOTIQ_HAND-E_NO_FINGERTIPS.step
+      url: https://blog.robotiq.com/hubfs/support-files/ROBOTIQ_HAND-E_NO_FINGERTIPS_20190924-Sep-06-2024-02-31-06-0971-PM.step
+      sha256: 98638237e2004affb0da74b69ce973af765f208c9d6d988832203e7970f503cc
+      bytes: 14250228
+      # Robotiq's file: axis along +y, pilot face at y = -86.1, stroke along z, racks at x = +/-14.25 with their
+      # hole groups at z = +/-22.01; (X, Y, Z) = (z, x, y + 86.1)
+      to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}, {axis: [0, 0, 1], deg: 90}], translate: [0, 0, 86.1]}
+  drawing:
+    url: https://blog.robotiq.com/hubfs/support-files/Hand-E_Hand-E%20P7L_Manual_UniversalRobots_2026-07-12.pdf
+    also: "drawing D-A01, https://blog.robotiq.com/hubfs/support-files/Hand-E_20191031.pdf"
+reconstruction:
+  - {feature: "Ø75 body, Ø71 h8 pilot", source: "manual Fig. 5-1; D-A01", confidence: high}
+  - {feature: "pilot 3.3 tall; body outline (Ø75 band to z 18, Ø51 waist at z 46 to 53, back to Ø75 at z 80)", source: "sections of Robotiq's STEP every 4 mm; manual Fig. 5-1 (Ø51)", confidence: high}
+  - {feature: "flats 62 across Y above z = 64.5", source: "manual Fig. 5-1 (62); STEP sections", confidence: high}
+  - {feature: "housing top 99.2, rack top 100.7 (1.5 proud)", source: "STEP; manual Fig. 5-4 (1.5); manual p.111 states base to finger-mounting face 100.5", confidence: high}
+  - {feature: "rack hole group: 3 x M3x0.5 6 deep at 0, +/-9; 2 x Ø2 C9 4 deep at +/-4.5; lines 28.5 apart", source: "manual Fig. 5-4; STEP (x = +/-14.25)", confidence: high}
+  - {feature: "rack bars 13.9 wide, 45.2 long, hole group 30.71 from the outer end", source: "STEP solids", confidence: high}
+  - {feature: "stroke: hole-group centers at +/-1.51 closed, +/-26.51 open (50 mm)", source: "manual p.115 (50 mm); Robotiq's with-fingers STEP (pads at +/-25.000 open); closed derived", confidence: medium}
+  - {feature: "4 x M4x0.7 accessory holes 6 deep at x = +/-9, z = 76 on the two flats", source: "manual Fig. 5-1 (4X M4X0.7 6.0, 18, 76)", confidence: high}
+  - {feature: "M5 screw-access windows on the lower body", source: "not modeled (cosmetic)", confidence: n/a}
+mass_properties: {mass_g: 1068, com_from_flange_mm: 59.0, tcp_from_flange_mm: 157.0, note: "manual p.109 table (with coupling); 'Weight (with coupling) 1070 g' p.115"}
+limits:
+  - "Fingertip force at most 139 N in any direction (manual p.111)"
+  - "M3 finger screw joint fatigue 2653 N (manual p.120)"
+key_dimensions:
+  - {name: "height base to rack top", drawing: 100.7, vendor: 100.7, manual: 100.5, unit: mm}
+  - {name: "bounding box without screws", drawing: [75.0, 75.0, 100.7], vendor: [75.0, 75.0, 100.7], unit: mm, note: "vendor 105.6 tall with the M5 screw tips"}
+datums:
+  base: {origin: [0, 0, 0], normal: [0, 0, -1], mates: "robotiq/grp-es-cpl-077 gripper_seat"}
+  rack_plus_x: {origin: [26.51, -14.25, 100.7], normal: [0, 0, 1], note: "+X finger, open"}
+  rack_minus_x: {origin: [-26.51, 14.25, 100.7], normal: [0, 0, 1], note: "-X finger, open"}
+  accessory_m4: {origin: [0, 31.0, 76.0], normal: [0, 1, 0], note: "2 x M4 at x = +/-9 on each flat"}
+open_items:
+  - >-
+    The Hand-E's own Ø4 dowel hole is not in Robotiq's defeatured STEP; the 0 vs 180 degree turn about Z comes
+    from drawing D-A01's bottom view. The part is symmetric under that turn apart from which rack is which.

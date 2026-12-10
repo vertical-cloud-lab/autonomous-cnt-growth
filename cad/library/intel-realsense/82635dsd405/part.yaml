@@ -1,0 +1,46 @@
+vendor: DigiKey
+part_number: 82635DSD405
+manufacturer: RealSense (Intel)
+manufacturer_pn: 82635DSD405
+bom_lines: [R4]
+link: https://www.digikey.com/en/products/detail/intel-realsense/82635DSD405/16056868
+model_part: d405_camera
+summary: Stereo depth camera (7 to 50 cm), the wrist camera that reads the station fiducials and the carrier codes.
+
+cad_source:
+  - id: intel-ros-mesh
+    what: body mesh (STL) and mounting offsets
+    url: https://github.com/IntelRealSense/realsense-ros/tree/960306819f45006ca3f903aa046bed32c509679a/realsense2_description
+    files: meshes/d405.stl (sha256 a248f41149d12b28311829feecbe7a80cf1481fd05e0f5df2c4c7ecd556edd48), urdf/_d405.urdf.xacro
+    terms: Apache-2.0 (redistribution allowed with the license and notice); fetched at run time into cad/vendor-cache/, not committed
+  - id: intel-cad-page
+    what: Intel's native CAD (SolidWorks parts) for the D405, not used
+    url: https://dev.realsenseai.com/docs/cad-files
+    note: named by RealSense support (community post "RealSense D405 / D401 official CAD files now available"); not fetched
+  - id: intel-product-page
+    url: https://intelrealsense.com/depth-camera-d405/
+    note: >-
+      "one 1/4-20 UNC thread mounting point and two M3 thread mounting points" (search snippet of the product
+      page, 2026-12-10)
+
+dimensions:
+  body: {value: "42 x 42 x 23", unit: mm, source: "intel-ros-mesh (42.09 x 42.0 x 23.0); URDF d405_cam_width, _height, _depth", confidence: high}
+  back_m3_holes: {value: "2 x M3, 20.0 mm apart, on the horizontal center line of the back face, at least 4 deep", source: "intel-ros-mesh: two Ø2.49 holes at x = ±10.0, open at z = -19", confidence: medium}
+  tripod_hole: {value: "1/4-20 UNC underneath, 14.65 mm behind the front glass", source: "intel-ros-mesh (Ø6.3 hole at z = -14.65); URDF d405_cam_mount_from_center_offset 0.01465", confidence: high}
+  usb_c: {value: "USB-C on the +x side, slot 13.9 x 3.6 centered 16.2 behind the glass, locking-screw holes 18.0 apart", source: intel-ros-mesh, confidence: medium}
+  back_edge_round: {value: 4.0, unit: mm, source: "intel-ros-mesh section areas (1502 mm² at 0.5 mm from the back against 1710 mm² at 4 mm)", confidence: low}
+  mass: {value: 60, unit: g, source: agent estimate, confidence: low}
+
+datums:
+  optical_axis: {point: [0, 0, 0], axis: [0, 0, 1], note: center of the front glass, between the two imagers}
+  back_m3_pair: {point: [0, 0, -23.0], axis: [0, 0, -1], note: "holes at x = ±10"}
+  tripod_quarter_20: {point: [0, -21.0, -14.65], axis: [0, -1, 0]}
+  usb_c: {point: [21.0, 0, -16.2], axis: [1, 0, 0]}
+
+fidelity:
+  - feature: body envelope
+    model: "42.0 x 42.0 x 23.0"
+    reference: "Intel mesh 42.09 x 42.0 x 23.0 (0.2 % in x)"
+  - feature: M3 hole spacing
+    model: 20.0
+    reference: "Intel mesh 20.0"

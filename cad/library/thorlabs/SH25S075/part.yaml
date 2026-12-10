@@ -1,0 +1,14 @@
+part_number: "SH25S075"
+vendor: Thorlabs
+manufacturer: Thorlabs
+description: "1/4-20 x 3/4 in. stainless socket-head cap screw, pack of 25"
+link: https://www.thorlabs.com/item/SH25S075
+price_usd: {value: 11.05, per: "pack of 25", basis: fetched, date: 2026-12-10}
+used_in: ["design/in-situ: BA2 to the deck (2 per base)"]
+frame: "+Z from the head toward the tip; origin at the bearing face under the head."
+vendor_cad: {terms: "No STEP link found on the item page (2026-12-10); drawn from the standard.", files: []}
+reconstruction:
+  - {feature: "thread and length", source: "Thorlabs item title", confidence: "high"}
+  - {feature: "head and socket", source: "ASME B18.3 1/4-20: head 9.53 x 6.35, 5/32 in. hex (agent-applied)", confidence: "medium"}
+datums:
+  head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}

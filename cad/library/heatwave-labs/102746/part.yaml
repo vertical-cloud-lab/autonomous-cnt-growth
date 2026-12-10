@@ -1,0 +1,253 @@
+# HeatWave Labs 102746: 1.0 in. 1200 C O2/UHV button heater (growth BOM line G11).
+# Reconstruction: HeatWave publishes no CAD for it. Model: build.py (heater, 101689 thermocouple,
+# 101470 inline connector, 101471 beads); stage.py (how it mounts in the growth cell); render.py.
+# Units: mm in the model and the datums; inches where HeatWave's drawings give inches (marked "in").
+# Confidence: high = dimensioned on HeatWave's drawing; medium = measured off the drawing's views
+# (drawn 2:1, but the title block says "do not scale drawing"); low = read from a photo or agent-proposed.
+
+vendor: HeatWave Labs, Inc.
+manufacturer: HeatWave Labs, Inc.
+part_number: "102746"
+bom_line: "design/growth/bom.csv G11 (qty 1)"
+frame: >-
+  origin at the center of the heating surface (the top of the alumina rim); +Z out of the heating
+  surface; the stem along -Z; the two leads on the -Y side; the element runs parallel to Y
+dash_numbers:
+  "-01": {stem_length_in: 1.00, body_thickness_in: 0.30, groove_to_stem_end_in: 0.46, note: "default here: long stem, clamp at its groove"}
+  "-02": {stem_length_in: 0.40, body_thickness_in: 0.32, groove_to_stem_end_in: 0.06, note: "short stem, made to sit in HeatWave's 101251 or 101491 shield housings"}
+order_as: "102746-01 (the BOM's G11 line says only 102746; the dash must be on the quote)"
+description: >-
+  1.0 in. diameter button heater, all-alumina body and mounting stem, exposed Ø0.020 in. Pt/Rh element
+  in 14 runs across a recessed face, two power leads, a Ø0.11 in. bore up the stem for HeatWave's
+  101689 Type K thermocouple. Rated 1200 C in oxidizing atmosphere (O2) and UHV.
+link: https://www.cathode.com/h_uhv.htm   # the 102746 entry on HeatWave's substrate-heater page (no per-part page exists)
+price: {low_usd: 2000, high_usd: 5000, basis: quote-placeholder (no public price; growth BOM G11, 2026-12-09)}
+lead_time: {low_days: 42, high_days: 98, basis: estimate (no lead time published)}
+electrical:
+  estimated_operation:   # 102746 rev A1 note 1 (in vacuum; 1 atm H2 needs more: POC-302)
+    - {temperature_c: 800, volts: 6.0, amps: 8.3, watts: 49.8}
+    - {temperature_c: 1000, volts: 7.2, amps: 8.9, watts: 64.1}
+    - {temperature_c: 1200, volts: 9.3, amps: 9.5, watts: 88.4}
+  hot_resistance_ohm_at_1200c: 0.98
+  supply_note: "DC or phase-angle supply of at least 10 V and 10 A with a current limit (cold Pt/Rh resistance is several times lower than hot); HeatWave's 101303 controller has 8/16/32 V taps"
+
+cad_source:
+  rank: "2 (reconstruction from the dimensioned drawing), 3 (photo) for what the drawing does not show"
+  vendor_cad: none published (HeatWave's site, checked 2026-12-10)
+  terms: >-
+    HeatWave's drawings carry "This document is the property of HeatWave Labs. Its contents may not be
+    reproduced or distributed without express written permission of HeatWave Labs." So no drawing,
+    rendering of a drawing, overlay or photo is committed: they are cited by URL with their sha256. The
+    reconstruction (build.py and its outputs) is this repo's own work.
+  sources:   # all fetched with a plain request on 2026-12-10; files kept in /tmp only
+    - {id: D1, what: "drawing 102746 rev A1 (2004, rev A1 2007-01-29): views, Table A, note 1", url: "https://www.cathode.com/pdf/102746a1.pdf", sha256: 6ae970a15903c17d328af2ddece7f5d740b48ab84c11ace447547e3f63753cd7}
+    - {id: D2, what: "drawing 101275 rev K (2013), substrate heater family: dash -40 = 102746-01, -41 = 102746-02", url: "https://www.cathode.com/pdf/101275K.pdf", sha256: cbb482f13f41eb11f8119a395b77a90847e9aab562667ba5a594e6ad2a40ff82}
+    - {id: D3, what: "catalog page 3.1.2: 101251 and 101491 shield assemblies the 102746 fits", url: "https://www.cathode.com/pdf/3.1.2.pdf", sha256: 5ed27e2f6c61e7211f2e47b9161a180dab6129bf3c7c9cf3df24abb0cd530b29}
+    - {id: D4, what: "catalog page 7.1.1: 101471 beads, 101470 inline connector, 101466, 101467, 101468", url: "https://www.cathode.com/pdf/7.1.1.pdf", sha256: 3de2bf6f9ed819a1194dac6141ce61b126af825b39dd872c845ac6263d5a621e}
+    - {id: D5, what: "drawing 101689 rev A: Type K thermocouple, Table A", url: "https://www.cathode.com/pdf/101689a.pdf", sha256: 9fdba88fffd7e83db0cc79953174dabeaa3a795ced802ad2b72670f350859623}
+    - {id: D6, what: "catalog page 3.1.1: UHV button heaters 101136-8, sample clips 101479, caps 101028", url: "https://www.cathode.com/pdf/3.1.1.pdf", sha256: a43d9b68418ae7a0116c126cc2b9eb2b9461f3babe84096f25453bd5211f0a60}
+    - {id: P1, what: "HeatWave's product photo shown with the 102746 entry (camera EXIF date 2000-07-15, so it predates the 2004 drawing)", url: "https://www.cathode.com/1graphics/Image011%20(1)trimwhite.jpg", sha256: 1f7d34b918afaac0ef8ea4435f04be3e5fca184ff6b8cba67e3412490d9b3341}
+  video: none found (no HeatWave setup or unboxing video for this heater on YouTube or HeatWave's site, searched 2026-12-10)
+
+features:   # every feature, its source and confidence
+  button: {what: "Ø1.00 in. disc, 0.30 in. (-01) or 0.32 in. (-02) thick, all alumina", source: "D1 Ø1.00, Table A 'A'; D2 'A', 'B'", confidence: high}
+  element_field: {what: "recess Ø0.84 in., 0.040 in. deep, inside a rim; the rim top is the heating surface", source: "diameter measured on D1's face view (0.839 of the OD); depth from P1", confidence: "medium (diameter), low (depth)"}
+  element: {what: "14 straight runs of Ø0.020 in. Pt/Rh wire at 0.060 in. pitch, parallel to Y, in grooves 0.026 in. wide and 0.015 in. deep; the turns between runs pass inside the alumina and are not drawn", source: "wire from D1 note; count and pitch (0.0598) measured on D1's face view; grooves from P1", confidence: "high (wire), medium (count, pitch), low (grooves)"}
+  wire_end_holes: {what: "two Ø0.030 in. holes where the element ends dive to the leads, at x = ±0.38, y = -0.152 in.", source: "measured on D1's face view (±0.379, 0.152)", confidence: medium}
+  stem: {what: "Ø0.25 in. alumina stem, 1.00 in. (-01) or 0.40 in. (-02) below the button", source: "D1 Ø.25, Table A 'L'; D2 'C' = 'B' + 'L'", confidence: high}
+  clip_groove: {what: "0.03 in. wide, 0.02 in. deep (bottom Ø0.21 in.), far edge 0.46 in. (-01) or 0.06 in. (-02) from the stem end", source: "D1 '.03', '.02', Table A 'B'", confidence: "high (as tabulated); the view draws it 0.025 in. (0.64 mm) farther from the stem end than B = .46: confirm on the part"}
+  tc_bore: {what: "Ø0.11 in., open at the stem end, blind 0.080 in. under the heating surface", source: "D1 'Ø.11 Thru'; depth agent-proposed (D3 brings its thermocouple to within 0.05 in. of the sample)", confidence: "high (diameter), low (depth)"}
+  leads: {what: "two leads parallel to the stem, 1.25 in. below the button at x = ±0.38, y = -0.152 in.; a Ø0.020 in. core wrapped with a fine coil to Ø0.042 in., bare for the last 0.075 in.", source: "D1 '1.25', side view; positions and diameters measured", confidence: "high (length), medium (rest); material Pt/Rh assumed (D1 says only 'Power Lead')"}
+
+fidelity:   # model against HeatWave's drawing; overlays of the model's edges on the drawing's views were made in /tmp and not committed
+  method: >-
+    build.py --check measures the solid (sections and bounding boxes) against every dimension HeatWave
+    puts on D1 and D2 (limit 2 %). The model's B-rep edges were projected onto D1's face and side
+    views at the drawing's measured scale (38.82 px/mm at 500 dpi, the view is drawn 1.4 % under 2:1)
+    and the residuals read off the overlay.
+  dimensioned: {result: "0.00 % on OD, thickness, stem diameter and length, groove, bore and lead length (built to the numbers)"}
+  measured_on_views:
+    - {feature: button thickness (side view), drawing_mm: 7.60, model_mm: 7.62, diff_pct: 0.3}
+    - {feature: stem length (side view), drawing_mm: 25.40, model_mm: 25.40, diff_pct: 0.0}
+    - {feature: stem diameter (side view), drawing_mm: 6.39, model_mm: 6.35, diff_pct: -0.6}
+    - {feature: thermocouple bore (side view), drawing_mm: 2.83, model_mm: 2.79, diff_pct: -1.3}
+    - {feature: lead length (side view), drawing_mm: 31.74, model_mm: 31.75, diff_pct: 0.0}
+    - {feature: element field diameter (face view), drawing_mm: 21.30, model_mm: 21.34, diff_pct: 0.2}
+    - {feature: run pitch (face view), drawing_mm: 1.520, model_mm: 1.524, diff_pct: 0.3}
+    - {feature: wire-end hole x (face view), drawing_mm: 9.63, model_mm: 9.65, diff_pct: 0.2}
+    - {feature: lead offset y (face view 3.86, side view 3.94), drawing_mm: 3.90, model_mm: 3.86, diff_pct: -1.0}
+    - {feature: lead coil end to lead end (side view), drawing_mm: 1.88, model_mm: 1.91, diff_pct: 1.4}
+    - {feature: clip groove far edge to stem end (side view, as drawn), drawing_mm: 12.34, model_mm: 11.68, diff_pct: -5.3, note: "model follows Table A (B = .46 in.); the view is not to scale here"}
+  photo_check: "P1 agrees on the raised rim, the recessed grooved field, the stem and the two leads near the rim on one side; P1 shows a shorter stem than the -01's (it predates the dash numbers)"
+
+mating:   # what the heater joins, with this repo's choice for the growth cell (stage.py)
+  carrier: "the 44 x 32 x 1.6 mm fused quartz carrier (G30) rests on the rim top (datum heating_surface); the runs sit 0.9 mm below it"
+  stem_clamp: "split 304 stainless clamp (from Accu-Glass 111301 bar) whose 0.60 mm rib sits in the clip groove, closed by two vented 4-40 x 3/8 in. screws (Accu-Glass 210005) from alternate sides (stage.py; custom, BYU shop)"
+  thermocouple: {part: "HeatWave 101689-01", insulator: "Ø0.094 in. alumina double bore (ADB-094025), 1.50 in. long", wires: "Type K 24 AWG bare, 60 in.", fit: "0.20 mm radial gap in the Ø0.11 in. bore", source: D5}
+  power: {part: "HeatWave 101470-03 inline power connection (BeCu, 0.50 in. long, 0.072 in. bore, 20 A, 400 C in vacuum)", joins: "the lead's bare end to 16 AWG OFE copper", source: D4}
+  insulation: {part: "HeatWave 101471-01 fish-spine beads (95 % alumina, 450 C, 0.100 in. OD, 0.053 in. ID)", source: D4}
+  feedthrough: {part: "Accu-Glass 15D-4TC2P-450 (Accu-Glass part 100800)", what: "4.50 in. CF flange, D-type insert with 2 Type K pairs and 2 power pins (20 A); 250 C max", link: "https://www.accuglassproducts.com/15d-4tc2p-450", price_usd: 514.00, read: 2026-12-10, custom: "three blind 4-40 holes on the vacuum face at r = 23 mm, 90/225/315 deg (0.20 in. thread, 0.25 in. drill) for the post studs: to quote from Accu-Glass as a custom flange (they list custom flanges), not stocked"}
+  stage_stock_and_hardware:   # catalog items the stage is built from (stage.py); prices read from the vendor pages 2026-12-10
+    - {vendor: Accu-Glass, pn: "210003", what: "vented #4-40 x 1/4 in. socket head cap screw, 18-8, 10 per pack (model V-SHCS-440-1/4); 450 C", use: "clamp to plate (2), plate to posts (3)", qty: 1 pack, price_usd: 17.00, link: "https://www.accuglassproducts.com/vented-fasteners/socket-head-cap-screws/4-40/14-ss"}
+    - {vendor: Accu-Glass, pn: "210005", what: "vented #4-40 x 3/8 in. socket head cap screw, 18-8, 10 per pack (model V-SHCS-440-3/8)", use: "clamp halves (2)", qty: 1 pack, price_usd: 21.00, link: "https://www.accuglassproducts.com/vented-fasteners/socket-head-cap-screws/4-40/38-ss"}
+    - {vendor: Accu-Glass, pn: "210426", what: "vented #4-40 x 1/2 in. hex socket set screw, 18-8, 10 per pack", use: "post studs into the flange's blind holes (3)", qty: 1 pack, price_usd: 31.00, link: "https://www.accuglassproducts.com/vented-fasteners/socket-head-set-screws/4-40/12-ss"}
+    - {vendor: Accu-Glass, pn: "111309", what: "304 stainless rod, 0.250 in. OD x 12 in. (SS-ROD-250-12)", use: "three 2.50 in. posts, tapped 4-40 both ends, cross-drilled vents (BYU shop)", qty: 1, price_usd: 13.00, link: "https://www.accuglassproducts.com/materials/stainless-steel/0250x12-rod"}
+    - {vendor: Accu-Glass, pn: "111307", what: "304 stainless sheet, 0.120 in. x 6 x 6 in. (SS-SHT-120-6X6)", use: "the Ø54 mm mount plate (BYU shop)", qty: 1, price_usd: 91.00, link: "https://www.accuglassproducts.com/materials/stainless-steel/0120-6x6-sheet"}
+    - {vendor: Accu-Glass, pn: "111301", what: "304 stainless bar, 0.375 x 1 x 12 in. (SS-BAR-375-1X12)", use: "the two clamp halves, 21 x 14 x 8 mm together (BYU shop)", qty: 1, price_usd: 43.00, link: "https://www.accuglassproducts.com/materials/stainless-steel/0375-1x12-bar"}
+    - {vendor: Accu-Glass, pn: "111321", what: "OFE copper conductor, 0.050 in. OD (16 AWG), per foot, one continuous length (CU-CC-050-1'); 400 C", use: "the two power runs, connector to socket, in 101471-01 beads", qty: 2 ft, price_usd_per_ft: 12.00, link: "https://www.accuglassproducts.com/wire-and-cable/ofe-copper/0050-od-conductor"}
+    - {vendor: Thermo Fisher Scientific, pn: "010044.GH", what: "molybdenum foil, 0.25 mm (0.01 in.) thick, annealed, 99.95 % (metals basis), 100 x 100 mm (Thermo Scientific Chemicals, ex Alfa Aesar)", use: "two Ø40 mm radiation shields (BYU shop)", qty: 1, price_usd: 81.40, price_note: "list; $69.65 online offer to 2026-12-28", link: "https://www.thermofisher.com/order/catalog/product/010044.GH"}
+  stage_not_found:
+    - "McMaster-Carr blocks both the runner and the lab Pi's browser ('Access has been restricted', 2026-12-10), so no McMaster part number is verified here; Accu-Glass (already a BOM vendor) covers the hardware and stock, with a vented fastener in every blind hole"
+  in_vacuum_connector: {part: "Accu-Glass 100970 (15D-4TC2P-PKS: 2 TC pairs and 2 power, female, PEEK, captive vented 4-40 screws; 250 C)", link: "https://www.accuglassproducts.com/thermocouple/uhv-components/2-tc-2-power-connector-female", price_usd: 203.00, read: 2026-12-10, page: "Number Contacts: 6, 2-TC pairs and 2-Power; assembly drawing A100970"}
+  contacts:   # A100970 parts list; the page lists the six contacts but also sells them separately: ask whether the 100970 ships with them
+    - {vendor: Accu-Glass, pn: "100980", what: "Chromel T-1 female socket (+ leg of Type K), 5 per pack", use: "Chromel leg of the 101689", price_usd: 78.00, link: "https://www.accuglassproducts.com/electrical-contacts/040-diameter-t1/female-chromel-tc-contacts"}
+    - {vendor: Accu-Glass, pn: "100990", what: "Alumel T-1 female socket (- leg of Type K; magnetic, A100970's own check), 5 per pack", use: "Alumel leg of the 101689", price_usd: 78.00, link: "https://www.accuglassproducts.com/electrical-contacts/040-diameter-t1/female-alumel-tc-contacts"}
+    - {vendor: Accu-Glass, pn: "101000", what: "T-3 power socket, female (PS-5), for 12 AWG: wire well Ø0.100 in., BeCu retention clip, 0.86 in. long (outline 101000 rev C), 5 per pack", use: "the two heater power runs", price_usd: 53.00, link: "https://www.accuglassproducts.com/thermocouple/uhv-components/standard-contacts-t3-12-awg-female", fit_note: "our copper is 16 AWG (0.050 in.): folded double (0.100 in.) it fills the 0.100 in. well, the way A100970 step 3 folds stripped ends; confirm with Accu-Glass and pull-test the crimp (POC)"}
+  crimp_tools:   # needed unless the lab has them or Accu-Glass terminates the wires
+    - {vendor: Accu-Glass, pn: "100190", what: "crimp tool, T-1 contacts", price_usd: 1074.00, link: "https://www.accuglassproducts.com/electrical-contacts/040-diameter-t1/crimp-tool-t1"}
+    - {vendor: Accu-Glass, pn: "101080", what: "crimp tool, T-3 contacts (DCT-3)", price_usd: 1015.00, link: "https://www.accuglassproducts.com/thermocouple/uhv-components/crimp-tool-t3"}
+  accu_glass_cad:   # used by stage.py when cached; not committed (see terms)
+    terms: >-
+      Accu-Glass publishes a STEP file and an outline drawing on each product page's Downloads tab. The drawings say
+      "Proprietary and Confidential ... Any reproduction, in part or as whole, without the written permission of
+      Accu-Glass Products, Inc., is strictly prohibited", and no license grants redistribution, so nothing of theirs is
+      committed: `python stage.py --fetch` downloads the STEP files into the ignored cad/vendor-cache/accu-glass/<pn>/ and
+      checks each sha256; committed renders use the reconstructions (build(source="drawing")).
+    fetched: 2026-12-10 (plain HTTPS from the runner, no sign-in)
+    files:
+      - {pn: "100800", step: "https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100800_agp_3.zip", zip_sha256: 8b12c04aabfee434d36262b1363466eb726a772b0c8e18c5946e43ed3ef6f938, member: "100800 AGP.stp", sha256: 0491e3623d22f97e33e816097749e73bbab35697887863e177fe9dea95cf042a, outline: "https://api.swarm.accuglassproducts.com/sites/default/files/PDF/Partpdf/100800_3.pdf", outline_sha256: d163b7727fdd6cb5267005bad1e3dcc9d97e0c22c528a4ec2080dd8d90f2fc4c, insert_drawing_sha256: "4d8d82bd981ad1b778a422e7b9f209122a9c302f3659555130f079fde0513e9a (EAG-15D)"}
+      - {pn: "100970", step: "https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100970_3.zip", zip_sha256: a779d1e210caf90e836e6e52de73b91e4dc2369376ba051fac6a86a77e407d92, member: "100970.stp", sha256: c25417190a1e4684560971bd39a8eaf87fd62f95bed302546371cb62286d23dc, outline: "https://api.swarm.accuglassproducts.com/sites/default/files/PDF/Partpdf/100970_3.pdf", outline_sha256: edcd49a5b17a3b7753028758af4564db92a125f77b9113b606defada31219dce, assembly_drawing_sha256: "8f57767b900b5016da8639dde42dbc71c68463c049bed9fbfc0476e312f0b8ed (A100970)"}
+      - {pn: "100980", step: "https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100980_3.zip", zip_sha256: 8b5c07282dc992b05a2183a206259986464093ee4e77eb3c996648f0f55b7da9, member: "100980.stp", sha256: 429080a4c541aa6ab2e15a7a6bbd39bb8e474a7ce6744836a575f08443a0642b, outline: "https://api.swarm.accuglassproducts.com/sites/default/files/PDF/Partpdf/100980_3.pdf", outline_sha256: c54d0f32d96c899eee2326a59ee7c87ccf48f8762767d5fcc3a6cf4d502fecff}
+      - {pn: "100990", step: "https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100990_3.zip", zip_sha256: bffc30ec7432f57d3e5c800a2b23215626f22e1a71af5ff1c31625c9713261d4, member: "100990.stp", sha256: 44c6493db6bba629edd4eafcc33dcdc8c326eac50713d51ce6454649777e6ef5, note: "same solid as the 100980 (18.3 mm3, 13.28 mm long)"}
+      - {pn: "101000", step: "https://api.swarm.accuglassproducts.com/sites/default/files/models/step/101000_3.zip", zip_sha256: 416bd46719067604b192fb8f27f0c2df1446db49960e02a3f4fcafbc12708b2d, member: "101000.stp", sha256: fe4c466f94e4471fb48098ee61c637d14b6262b382958a0e8eab561e62d2a159, outline: "https://api.swarm.accuglassproducts.com/sites/default/files/download/outline/101000.pdf", outline_sha256: 83530628e35c242bc77873c8664dfa303f1163213da598830cb9cad4d12efb2f}
+    reconstruction_fidelity:   # stage.py fidelity(): reconstruction against the STEP, same placement
+      "100800": "extents 113.54 x 113.54 x 19.05 mm vs 113.54 x 113.54 x 19.02 (+0.1 %); volume +0.9 % (bolt holes, counterbore, knife edge, insert pocket, slot, D-cavity, jack holes, air-side boss)"
+      "100970": "extents 40.52 x 12.06 x 24.39 mm vs 40.51 x 12.07 x 24.38 (0.0 %); volume -0.9 % (nose drawn round-ended inside the D-cavity; the STEP's screw bosses left out)"
+      "100980/100990": "extents 2.12 x 2.12 x 13.28 mm (0.0 %); volume +6.9 % (the socket's slot and closed-in fingers left out)"
+      "101000": "extents 5.59 x 5.59 x 21.84 mm (0.0 %); volume -0.7 % (fingers, clip and inspection hole left out)"
+    vendor_drawing_vs_step: "Accu-Glass's 100970 outline gives 0.99 in. overall and 0.50 in. wide; its STEP measures 24.39 mm (0.96 in.) and 12.06 mm (0.475 in.). The model follows the STEP; ask which is right"
+    step_is_envelope: "the 100970 STEP leaves the power-contact passages solid from 3.99 to 17.88 mm above its underside and interrupts one T-1 bore; stage.py cuts the passages, the T-1 collar seats and room for the T-3 clip to the contacts' outlines (contact_passages) and flags the contact seats as estimates"
+  air_side_cable: {part: "Accu-Glass 100840 (2 TC pairs and 2 power, Delrin D-type, 96 in.)", link: "https://www.accuglassproducts.com/thermocouple/air-cables-components/2-tc-2-power-air-service-cable-assembly", price_usd: 349.00, read: 2026-12-10}
+  alternatives:
+    - "HeatWave 101251 shield housing with the 102746-02 (D3: SST body Ø1.10 x 1.35 in., Mo rear shields, threaded holes in the back): better efficiency, but its Ø1.10 in. body leaves the robot fork's tines 2.2 mm, under the 3 mm limit"
+    - "HeatWave 102006 power and thermocouple feedthrough on a CF flange (custom, quote only; no drawing published)"
+
+joints:   # modeled in stage.py and checked on every run (python stage.py; --source drawing for the reconstructions)
+  stem_clamp: "0.60 mm rib in the 0.762 mm clip groove, 0.13 mm radial clearance to its bottom; two 210005 across the split"
+  posts: "three 0.250 in. 304 posts on the flange's center face (1.295 mm below the sealing face), 210426 vented set screws as studs into blind 4-40 holes, 210003 down through the plate; each blind cavity vents through a cross hole or a screw's axial hole"
+  feedthrough_to_connector: "100970 underside on the insert's pocket floor (0.000 mm3 overlap as placed, overlap if lowered 0.05 mm); captive 4-40 screws 4.21 mm into the jack holes, tips 1.63 mm above the bottom"
+  pins_in_sockets: "Type K pin tips 2.54 mm and power pin tips 3.45 mm past the sockets' mating faces (2.49 and 2.54 mm into the spring sections); with Accu-Glass's STEP files the pins overlap only the T-1 fingers, which that STEP draws closed in (0.33 mm3 each, 0.05 to 2.37 mm from the mating face): the contact preload"
+  contacts_in_connector: "T-1 collars trapped at the PEEK halves' parting plane (A100970 steps 2 to 5), faces 0.28 mm above the pin entry step; T-3 sockets in from the back (step 7), faces at the bottom of the 5.31 mm bores; the seats are estimates"
+  wires_in_barrels: "16 AWG copper 6.0 mm into the 101000's 9.65 mm barrel, Type K 3.0 mm into the T-1's 4.16 mm barrel, stripped ends folded double (A100970 step 3)"
+  wire_routes: "straight runs joined by arcs: copper bends at 6.0 mm (4.7 d), Type K at 3.0 mm (5.9 d), limit 3 d; beads only on straight runs; nearest approach between circuits 1.76 mm, between the Type K legs 0.59 mm (at the insulator exit)"
+  wrench_access: "a 3/32 in. hex key reaches every socket head straight on for 40 mm with at least 1.13 mm to anything"
+
+open_questions:   # for the quote (drafted by the vendor task; nothing sent)
+  - "Dash number: -01 (1.00 in. stem) for the clamp at the groove"
+  - "Clip groove position on the -01: Table A gives 0.46 in. from the stem end; the view draws it at about 0.49 in."
+  - "Depth of the recess and of the thermocouple bore; lead material (Pt/Rh?)"
+  - "Use in 1 atm H2 with C2H4 at 750 to 950 C: rating, expected life, power (POC-302)"
+  - "Maximum lead and stem temperature at the clamp in 1 atm H2, so the stage and the 101470 connectors (400 C) can be checked"
+accu_glass_questions:   # for the Accu-Glass quote (drafted only; nothing sent)
+  - "Quote the 100800 with three blind 4-40 holes on the vacuum face (r = 23 mm at 90/225/315 deg, 0.20 in. thread, 0.25 in. drill), or confirm BYU may drill them without voiding the leak test"
+  - "Does the 100970 ship with its six contacts (two 100980, two 100990, two 101000)?"
+  - "May the 101000 (12 AWG) be crimped on 16 AWG bare OFE copper folded double, or is there a T-3 socket for 16 AWG?"
+  - "Seats of the T-1 and T-3 sockets in the 100970 (their mating faces above its underside) and the pins' engagement: the STEP does not model the passages"
+  - "100970 overall height and width: the outline says 0.99 x 0.50 in., the STEP 0.96 x 0.475 in."
+
+video:
+  url: https://www.youtube.com/watch?v=pF-udSdBcPk
+  id: pF-udSdBcPk
+  privacy: unlisted (preliminary)
+  what: "24 s: the -01 with its 101689-01 thermocouple turns once, the stage builds up from the 100800 flange (connector and sockets, posts, plate, shields, clamp, wiring), the stage turns; rendered at commit c1a4a45 from the reconstructions, the same sequence as out/turntable.gif"
+  earlier: {id: _r_K6R3EEwI, url: "https://www.youtube.com/watch?v=_r_K6R3EEwI", what: "the same sequence at a76eb4c, before the vented catalog hardware, the 21 mm clamp, the seated connector, its contacts and the new wire routes"}
+  playlist: "Autonomous CNT growth instrument: design progression (add by hand; the upload token cannot edit playlists)"
+
+# Named mating datums in the part frame (origin: center of the heating surface; +Z out of it; leads on -Y).
+# Generated by 'python build.py --datums'; build.py's self-check fails if they drift from the code.
+datums:
+  '-01':
+    heating_surface:
+      point: [0, 0, 0]
+      normal: [0, 0, 1]
+      note: top of the alumina rim; a carrier or sample rests here
+    element_field:
+      point: [0, 0, -1.016]
+      normal: [0, 0, 1]
+      diameter: 21.336
+      note: floor of the recess holding the exposed runs
+    button_od:
+      diameter: 25.4
+      z: [-7.62, 0]
+    back_face:
+      point: [0, 0, -7.62]
+      normal: [0, 0, -1]
+    stem_axis:
+      point: [0, 0, 0]
+      direction: [0, 0, -1]
+      diameter: 6.35
+    stem_end:
+      point: [0, 0, -33.02]
+      normal: [0, 0, -1]
+    clip_groove:
+      z: [-21.336, -20.574]
+      bottom_diameter: 5.334
+      note: 'mounting point: the stage clamps the stem here'
+    tc_bore:
+      entry: [0, 0, -33.02]
+      direction: [0, 0, 1]
+      diameter: 2.794
+      top_z: -2.032
+    lead_exit_+x:
+      point: [9.652, -3.861, -7.62]
+      direction: [0, 0, -1]
+    lead_exit_-x:
+      point: [-9.652, -3.861, -7.62]
+      direction: [0, 0, -1]
+    lead_end_+x:
+      point: [9.652, -3.861, -39.37]
+    lead_end_-x:
+      point: [-9.652, -3.861, -39.37]
+  '-02':
+    heating_surface:
+      point: [0, 0, 0]
+      normal: [0, 0, 1]
+      note: top of the alumina rim; a carrier or sample rests here
+    element_field:
+      point: [0, 0, -1.016]
+      normal: [0, 0, 1]
+      diameter: 21.336
+      note: floor of the recess holding the exposed runs
+    button_od:
+      diameter: 25.4
+      z: [-8.128, 0]
+    back_face:
+      point: [0, 0, -8.128]
+      normal: [0, 0, -1]
+    stem_axis:
+      point: [0, 0, 0]
+      direction: [0, 0, -1]
+      diameter: 6.35
+    stem_end:
+      point: [0, 0, -18.288]
+      normal: [0, 0, -1]
+    clip_groove:
+      z: [-16.764, -16.002]
+      bottom_diameter: 5.334
+      note: 'mounting point: the stage clamps the stem here'
+    tc_bore:
+      entry: [0, 0, -18.288]
+      direction: [0, 0, 1]
+      diameter: 2.794
+      top_z: -2.032
+    lead_exit_+x:
+      point: [9.652, -3.861, -8.128]
+      direction: [0, 0, -1]
+    lead_exit_-x:
+      point: [-9.652, -3.861, -8.128]
+      direction: [0, 0, -1]
+    lead_end_+x:
+      point: [9.652, -3.861, -39.878]
+    lead_end_-x:
+      point: [-9.652, -3.861, -39.878]
+

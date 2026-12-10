@@ -1,0 +1,24 @@
+part_number: "65-205"
+vendor: Edmund Optics
+manufacturer: Edmund Optics (TECHSPEC hard-coated bandpass)
+description: 470 nm CWL, 10 nm FWHM, OD 4.0, 50 mm dia hard-coated bandpass filter in a 5 mm black anodized ring
+link: https://www.edmundoptics.com/p/470nm-cwl-50mm-dia-hard-coated-od-4-10nm-bandpass-filter/19849/
+price_usd: {value: 679.00, basis: fetched, date: 2026-12-10, note: "2 in stock on the page"}
+used_in: [design/in-situ C6]
+frame: "+Z optical axis toward the object; origin at the center of the ring's lens-side face"
+vendor_cad:
+  terms: "STEP on the product page without sign-in; no redistribution grant found (2026-12-10): cached, not committed."
+  files:
+    - {file: step_65205.step, url: "https://www.edmundoptics.com/document/download/385413", sha256: 7e9da1727e7a55ea455c43d44fd8c9f64cbfb0bd655182e9c003566756a5c9e3, bytes: 77538}
+  drawing: {url: "https://www.edmundoptics.com/document/download/377774", sha256: cece7d8960d589ad65cf27726d821709e33e4fac7aef2a12afed7453526d368a}
+reconstruction:
+  - {feature: "ring diameter", value_mm: "50.00 +0.0/-0.1", source: "Edmund page", confidence: "high"}
+  - {feature: "mount thickness", value_mm: "5.0 +/- 0.1", source: "Edmund page", confidence: "high"}
+  - {feature: "clear aperture", value_mm: "45", source: "Edmund page", confidence: "high"}
+  - {feature: "glass thickness", value_mm: "3.5 +/- 0.5 typical", source: "Edmund page", confidence: "high"}
+  - {feature: "lip and glass position in the ring", source: "agent-drawn (centered); Edmund STEP has three solids (ring, glass, retainer)", confidence: "low"}
+optics: {cwl_nm: 470, fwhm_nm: "10.00 +/- 2.0", od: ">= 4.0", substrate: optical glass}
+datums:
+  face_lens_side: {origin: [0, 0, 0], normal: [0, 0, -1], mates: "design/in-situ/cad/parts/filter_cell shoulder"}
+  face_object_side: {origin: [0, 0, 5.0], normal: [0, 0, 1], mates: "edmund-optics/19-346 face_lens_side"}
+  edge: {diameter: 50.00, clear_aperture: 45.0, mates: "design/in-situ/cad/parts/filter_cell filter_bore (50.20)"}

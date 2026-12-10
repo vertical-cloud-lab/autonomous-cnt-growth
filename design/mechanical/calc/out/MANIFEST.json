@@ -1,0 +1,37 @@
+{
+  "generated_utc": "2026-12-09T08:38:43Z",
+  "git_commit": "2348c4224e20d977b036b0bfeeeea3247b412548",
+  "git_dirty": false,
+  "sources": [
+    "design/mechanical/calc/sizing.py"
+  ],
+  "command": "/tmp/cadvenv/bin/python design/mechanical/calc/sizing.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "files": [
+    {
+      "path": "flat_punch_forces.png",
+      "bytes": 119461,
+      "sha256": "c027c9d94d6095d706a085118febaeb1cadc9771007c3a9c7d737001741cca09"
+    },
+    {
+      "path": "foil_bending_share.png",
+      "bytes": 142717,
+      "sha256": "218c672825c1034a894ae44ab3f9503408382b90ae266c21a32846dc379ebac0"
+    },
+    {
+      "path": "reed_resonance.png",
+      "bytes": 124399,
+      "sha256": "51d38fff13eaef8ad6c6ca8ae4c9b2e755f300c57b0b4585e7cca0244b76a8d7"
+    },
+    {
+      "path": "sizing.json",
+      "bytes": 7278,
+      "sha256": "d2af61de1aab8a650d90ba23e381776d42cacce0bb8c14d2e8c8931fdf6280c0"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+To: Sales, Accu-Glass Products (website: https://www.accuglassproducts.com/)
+Subject: Custom 100800 flange, 100970 connector and contacts for a heater stage: questions and a budgetary quote (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests in a small stainless cell in about 1 atm of
+hydrogen and argon with ethylene. Each substrate sits on a 1 in. button heater held on three posts
+from your 100800 flange (15D-4TC2P-450). Inside the cell, a 100970 connector (15D-4TC2P-PKS) joins
+the heater's Type K thermocouple and its 16 AWG OFE copper power leads to the flange. We modeled the
+stage from your STEP files and outline drawings. Could you tell us:
+
+1. Can you supply the 100800 with three blind 4-40 holes on the vacuum face, at r = 23 mm and 90,
+   225 and 315 degrees (0.20 in. of thread, 0.25 in. drill), for the post studs? Or may BYU drill
+   them without voiding your leak test?
+2. Does the 100970 ship with its six contacts (two 100980, two 100990, two 101000), or are they
+   ordered separately?
+3. May the 101000 T-3 socket (made for 12 AWG) be crimped on 16 AWG bare OFE copper folded double,
+   and what pull force should that crimp hold? Or is there a T-3 socket for 16 AWG?
+4. Where do the T-1 and T-3 sockets seat in the 100970 (their mating faces above its underside), and
+   how far do the pins engage? The STEP file leaves the contact passages solid.
+5. The 100970's height and width: the outline drawing gives 0.99 x 0.50 in., the STEP file
+   0.96 x 0.475 in. Which is right?
+6. The 100800 and the 100970 are rated 250 °C. Does that rating hold in 1 atm of hydrogen, and is
+   the PEEK body fine in ethylene at that temperature?
+7. An itemized budgetary quote for the custom 100800, one 100970, the contact packs if needed, the
+   T-1 and T-3 crimp tools (100190, 101080), one 100840 air-side cable, and the vented screws and
+   stock (210003, 210005, 210426, 111309, 111307, 111301 and 2 ft of 111321), with any academic
+   discount, the lead time after order, and where they're made. NSF asks for representative quotes
+   with the proposal; this is not a purchase order and makes no commitment to buy.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

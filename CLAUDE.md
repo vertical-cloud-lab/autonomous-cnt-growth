@@ -10,13 +10,19 @@ internal Kuali routing deadline comes earlier; see the debrief's [`actions.md`](
 
 Start from [`meetings/2026-12-08-davis-jensen-debrief/corrected.md`](meetings/2026-12-08-davis-jensen-debrief/corrected.md):
 it is the founding discussion, with every uncertain word flagged.
+For where the design stands, read [`docs/overview.md`](docs/overview.md) (the integrated concept
+after the issue 9 kickoff, with the open questions for Rob and Brian) and
+[`docs/interfaces.md`](docs/interfaces.md) (what each subsystem assumes about the others, IF-01 to IF-17).
 
 **National priorities.** The FY2028 R&D priorities memo (OSTP/OMB M-26-16, in
 [`reference/policy/`](reference/policy/README.md)) is linked from NSF's MRI page. Its "Integration of AI
 with Scientific Instrumentation" and mid-scale instrumentation passages describe this instrument almost
 exactly (robotics, automated labs, closed-loop AI experiments, open interfaces and standard data
 formats). Tie the science case, design choices and proposal text to the memo's sections where they
-genuinely fit, quote it accurately with page numbers, and don't stretch it.
+genuinely fit, quote it accurately with page numbers, and don't stretch it. The section-by-section
+mapping, what not to claim and the requirements it implies (REQ-101 to REQ-107) are in
+[`proposal/national-priorities.md`](proposal/national-priorities.md); the proposal-consistency-check
+skill's `check_memo_quotes.py` checks every quote against the memo's page.
 
 ## Project ground rules
 
@@ -49,7 +55,13 @@ genuinely fit, quote it accurately with page numbers, and don't stretch it.
 ## Autonomous prototyping
 
 Agent skills in [`.claude/skills/`](.claude/skills/) cover the instrument from science question to
-release. Start with **autonomous-prototyping**: it gives the order, the self-check loop
+release. The shared records are one file each for the whole instrument (`requirements/questions.yaml`,
+`requirements.yaml`, `risks.csv`, `decisions/decisions.csv`; id blocks by subsystem, REQ-951 and up
+for integration). Each subsystem keeps its own BOM (`design/<subsystem>/bom.csv`,
+`control/bom-control.csv`) because its model's checks read it; edit that file, then run
+`python bom/rollup.py` to regenerate `bom/bom.csv` and `bom/cost.md` (`check_all.py` fails if they are
+stale). Interfaces between subsystems are checked by `design/integrated/check_interfaces.py`, and the
+integrated animation checks every motion before rendering (`design/integrated/animate_assembly.py`). Start with **autonomous-prototyping**: it gives the order, the self-check loop
 (`python .claude/skills/autonomous-prototyping/scripts/check_all.py` runs every check that applies), the
 repo layout and who decides what. The others, by when they apply:
 

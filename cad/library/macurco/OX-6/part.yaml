@@ -1,0 +1,26 @@
+part_number: OX-6
+vendor: Kele
+vendor_pn: OX6
+manufacturer: Macurco
+description: Fixed oxygen detector, controller and transducer; electrochemical O2 sensor, 4-20 mA plus two relays, alarm at 19.5 % O2; mounts on a 4 in. square electrical box as its cover
+link: https://www.kele.com/product/sku?kid=OX6
+price_usd: {low: 663, high: 1275, basis: search-snippet, date: 2026-11-22, note: "BOM SF16 range from digital-alloy-lab's search extract; Kele blocked the research run (403) on 2026-12-10"}
+used_in: [design/safety SF16]
+frame: Same as macurco/GD-6 (origin at the center of the mounting face, +Z into the room, +Y up).
+vendor_cad:
+  terms: Macurco publishes no CAD and no dimensioned drawing (OX-6 manual checked 2026-12-10).
+  files: []
+drawing:
+  url: https://macurco.com/wp-content/uploads/2018/05/ox-6-usermannual.pdf
+  note: "OX-6 User Instructions: 'Size: 4 1/2 x 4 x 2 1/8 in. (11.4 X 10.2 X 5.4 cm)', 4x4 box mounting (pp. 6-7); front photo p. 1"
+reconstruction:
+  - {feature: "housing (same as GD-6)", value_mm: "114.3 x 101.6 x 54.0", source: "OX-6 manual size line; photo shows the GD-6 housing", confidence: "high (size), medium (same housing)"}
+  - {feature: "all front details", value_mm: "see macurco/GD-6", source: "photo p. 1 (display reads 20.9)", confidence: "low"}
+datums:
+  box_cover_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  box_wall_face: {origin: [0, 0, -53.98], normal: [0, 0, -1], note: "wall face if the 4S box (2 1/8 in. deep) is surface-mounted; for a flush (recessed) box the wall is at box_cover_face. The box's own wall screws depend on the box chosen (not in the BOM)"}
+  box_cover_screws: {points: [[-45.2, 45.2, 0], [45.2, -45.2, 0]], screw: "#8-32"}
+  front_face: {origin: [0, 0, 53.98], normal: [0, 0, 1]}
+  sensor_vent: {origin: [0, -36, 53.98], normal: [0, 0, 1], note: "breathing height"}
+fidelity:
+  - {feature: "detector width x height x depth (same housing as GD-6)", drawing_mm: "101.6 x 114.3 x 53.975", model_mm: "101.6 x 114.3 x 53.97", diff_pct: 0.0}

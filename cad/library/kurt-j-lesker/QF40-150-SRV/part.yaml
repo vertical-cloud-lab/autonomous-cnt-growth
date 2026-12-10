@@ -1,0 +1,42 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: QF40-150-SRV
+description: "KF40 centering ring, 304 stainless, FKM (fluorocarbon) O-ring"
+link: https://www.lesker.com/flanges/hardware-kf-centering-rings/part/qf40-150-srv
+price_usd: 13.50 (Lesker page, read 2026-12-10)
+bom: [design/mechanical/bom.csv, in-situ probe]
+units: mm
+frame: see build.py docstring
+
+cad_source:
+  vendor_step: "not downloaded: Lesker's STEP and DXF need an account login ('Log in to download files'), and runs never sign in"
+  drawing: "none: the page's drawing link returns a placeholder image (checked 2026-12-10)"
+  own_model: build.py own(), reconstruction from the page's dimensions and the ISO-KF profile in ../_kf.py
+  flange_profile:
+    source: "rim 3.0 mm, 15 degree taper, hub radius and the ring-lip seat measured on Accu-Glass's own KF40 STEP files (cad/library/accu-glass/112056 and 100201, cached 2026-12-10); KF50 rim, taper and gap as KF40 (ISO 2861 keeps them), KF50 seat assumed"
+    confidence: high (KF40 profile), medium (KF50 profile), low (KF50 ring seat)
+
+dimensions:
+  - {name: lip outer diameter, value_mm: "41.00", source: "enters Lesker's 41.40 mm counterbore (Figure 6C), Vaisala's 41.2 mm seat and the 42.0 mm groove measured on the Accu-Glass 9D-K40 STEP (was 41.70, which fit only Accu-Glass's; integration pass 2026-12-10)", confidence: medium}
+  - {name: lip inner diameter, value_mm: "37.40", source: "the seat's 37.0 mm inner wall + 0.2 clearance (Accu-Glass STEP)", confidence: medium}
+  - {name: face gap (metal ring), value_mm: "4.0", source: "assumed from the standard ring; sets the joint stack length", confidence: medium}
+  - {name: O-ring band outer diameter, value_mm: "52.6", source: "kept inside the 54.86 mm flange OD; cross-section not dimensioned", confidence: low}
+
+datums:
+  joint_plane: {origin: [0, 0, 0], normal: [0, 0, 1]}
+  face_a: {origin: [0, 0, -2.0], normal: [0, 0, -1]}
+  face_b: {origin: [0, 0, 2.0], normal: [0, 0, 1]}
+
+joints:
+  - "between two KF40 faces, 4.0 mm apart; lips seat 2.2 mm into each flange's counterbore or groove"
+
+fidelity:
+  compared_to: Lesker page dimensions; flange profile against the Accu-Glass KF40 vendor STEP
+  result: "page and drawing dimensions reproduced exactly (0 %); KF40 flange OD, rim and taper within 0.1 mm of the Accu-Glass STEP"
+  not_faithful: "details Lesker does not publish without a login (cast clamp outline, weld beads, O-ring section) are drawn from photos or the standard, low confidence; none of them sets a fit in the model"
+
+render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  files: []

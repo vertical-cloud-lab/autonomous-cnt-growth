@@ -1,0 +1,14 @@
+part_number: "MK2-M5 Head"
+vendor: CI Precision
+manufacturer: CI Precision
+description: "Recording microbalance head, hang-down, 5 g capacity (SPACE-CLAIM ENVELOPE ONLY)"
+link: https://web.archive.org/web/20170605143216/http://www.ciprecision.com:80/br/view-recording-microbalance-product/mk2-m5-head/
+link_note: "archived maker page; the live site returned 502 on 2026-12-10"
+price_usd: {basis: "quote only", date: 2026-12-10}
+used_in: ["design/in-situ C20 (OPT-2 option)"]
+frame: "+Z up; origin at the center of the bottom face."
+vendor_cad: {terms: "No drawing, dimensions or CAD published. Envelope only.", files: []}
+reconstruction:
+  - {feature: "cylindrical enclosure 160 dia x 180, two 25 dia hang-down ports 30 long, 20 dia vacuum port", source: "agent-assumed space claim; the archived page gives only the port count and the enclosure type", confidence: "none"}
+datums:
+  sample_port: {origin: [25, 0, -30], normal: [0, 0, -1]}

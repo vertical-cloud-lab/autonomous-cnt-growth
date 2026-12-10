@@ -1,0 +1,64 @@
+vendor: Transducer Techniques
+vendor_slug: transducer-techniques
+part_number: GSO-100
+description: Precision gram load cell, 100 g (about 1 N), tension or compression, anodized aluminum, 10 ft 4-conductor shielded cable
+link: https://www.transducertechniques.com/gso-load-cell.aspx   # the maker sells every capacity from this page (order code GSO-100)
+bom: [design/mechanical/bom.csv M02 (at-line 1 N cell and the in-situ probe cell)]
+price_usd: 745.00 (product page, read 2026-12-10)
+units: mm
+frame: "x along the 1.350 in. length from the cable end; y across the 0.900 in. width, centered; z up the 0.630 in. height (load axis) from the mounting face"
+
+cad_source:
+  vendor_step: none published (product, support and download pages checked 2026-12-10)
+  drawing:
+    url: https://www.transducertechniques.com/images/gso-series-load-cell-specifications.png
+    title: "GSO Series, dimensions in inches, GSO-10 through 1000"
+    sha256: a2511def57814d62afb06a74715338d8b38e966ac797ab2874cbdec6e5f83381
+    fetched: 2026-12-10
+    terms: maker's web image; not committed, cited by URL
+  photos:
+    - url: https://www.transducertechniques.com/images/gso-series-gram-load-cell.png
+      sha256: 00f4a98c8a1f4aeb30e8d377f4ea401dc1210b53e119f0c572b3a7799cf74bd4
+      used_for: flexure slot and its end holes, cable exit and strain relief, lock-up pin holes (not modeled)
+  own_model: build.py own(), reconstruction from the drawing (2) and the photo (3)
+
+dimensions:     # value_mm, source, confidence
+  - {name: length, value_mm: 34.29, inch: 1.350, source: drawing, confidence: high}
+  - {name: width, value_mm: 22.86, inch: 0.900, source: drawing, confidence: high}
+  - {name: height (load axis), value_mm: 16.00, inch: 0.630, source: drawing, confidence: high}
+  - {name: bolt-down hole from the cable end, value_mm: 4.45, inch: 0.175, source: drawing, confidence: high}
+  - {name: bolt-down hole to load point, value_mm: 26.67, inch: 1.050, source: drawing, confidence: high}
+  - {name: flexure gaps, value_mm: 2.03, inch: 0.080, source: "drawing (.080 TYP)", confidence: medium}
+  - {name: deflection at rated output, value_mm: 0.10, inch: 0.004, source: specifications table, confidence: high}
+  - {name: cable diameter, value_mm: 3.2, source: assumed (not on the drawing), confidence: low}
+
+features:
+  - {feature: rectangular body, source: drawing, confidence: high}
+  - {feature: "6-32 SHCS bolt-down hole, counterbored", source: "drawing (BOLT DOWN VIA 6-32 SOCKET HEAD CAP SCREW, TORQUE 7.5 TO 9.5 in-lb)", confidence: high (position), low (counterbore size)}
+  - {feature: "6-32 load point, tapped through", source: "drawing (LOAD POINT 6-32 TAPPED THRU)", confidence: high}
+  - {feature: "through slot of the parallelogram flexure with end holes", source: photo, confidence: low}
+  - {feature: "0.080 in. reliefs freeing the load end from the mounting face", source: "drawing (.080 TYP) and photo", confidence: medium}
+  - {feature: cable and strain relief at the cable end, source: "drawing (cable at the bolt-down end) and photo", confidence: medium (position), low (size)}
+
+datums:
+  mount_face: {origin: [4.45, 0, 0], normal: [0, 0, -1], note: seat under the fixed end; the mounting surface must not touch the load end (0.080 in. relief)}
+  bolt_down_seat: {origin: [4.45, 0, 10.16], normal: [0, 0, 1], note: "head seat of the 6-32 SHCS (counterbore floor, low confidence)"}
+  load_point: {origin: [31.12, 0, 16.0], normal: [0, 0, 1], note: 6-32 UNC-2B tapped through; load axis z}
+  load_point_bottom: {origin: [31.12, 0, 0], normal: [0, 0, -1]}
+  cable_exit: {origin: [-25.0, -5.84, 5.08], normal: [-1, 0, 0]}
+
+joints:
+  - "bolt-down: one 6-32 UNC socket head cap screw through the counterbore into a tapped mount, torque 7.5 to 9.5 in-lb (drawing)"
+  - "load point: a 6-32 UNC threaded stud, load stem (ALS series) or the tip holder, engaged through the cell"
+
+fidelity:
+  compared_to: the maker's drawing (no vendor STEP)
+  envelope: "34.29 x 22.86 x 16.00 mm, the drawing's 1.350 x 0.900 x 0.630 in. exactly (0 %)"
+  hole_positions: "bolt-down 4.45 mm and load point 31.12 mm from the cable end: drawing (0 %)"
+  not_faithful: "the flexure's internal slot shape and the counterbore are from the photo, not dimensioned; they carry no load path in the model"
+
+render: render.png, made by design/mechanical/cad/render_library.py
+
+vendor_cad:
+  terms: none published (product, support and download pages checked 2026-12-10)
+  files: []

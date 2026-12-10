@@ -1,0 +1,21 @@
+part_number: "DN-R35S1-2"
+vendor: AutomationDirect
+manufacturer: DINnector (AutomationDirect)
+description: >-
+  DINnector DN-R35S1-2: 35 x 7.5 mm slotted top-hat DIN rail (EN 60715), plated steel, 1 m, pack of 2 (AutomationDirect).
+link: https://www.automationdirect.com/pn/DN-R35S1-2
+price_usd: {value: 9.25, unit: pack of 2 (1 m each), basis: fetched, date: 2026-12-10}
+used_in: [design/growth controls (groups/controls.py)]
+frame: >-
+  Rail along X from x = 0 to its cut length; Y up (rail center line y = 0); the back (panel) face at z = -7.5, the top-hat front face at z = 0.
+vendor_cad:
+  terms: >-
+    AutomationDirect serves its STEP and 2-D drawings at direct URLs without sign-in (ftp.automationdirect.com); no redistribution grant found, so the files are not committed. They are listed under `reference` (not `files`) because their axes differ from this part's frame; cad/library/fidelity_controls.py downloads them into cad/vendor-cache/ and compares extents and volume with the reconstruction.
+  files: []
+  reference: []
+  drawing:
+    url: https://ftp.automationdirect.com/support/drawings/2d/DN-R35S1.zip
+reconstruction:
+  - {feature: "profile", value_mm: "35 x 7.5 top hat, 1.0 thick", source: "page and EN 60715", confidence: high}
+  - {feature: "slots", value_mm: "15 x 5.2 on 25 pitch", source: "2-D drawing, read by the agent", confidence: medium}
+datums: "see build.py DATUMS (same numbers)"

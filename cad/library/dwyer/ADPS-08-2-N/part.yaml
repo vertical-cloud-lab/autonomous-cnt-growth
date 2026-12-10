@@ -1,0 +1,42 @@
+part_number: ADPS-08-2-N
+vendor: Dwyer Omega
+manufacturer: Dwyer
+description: Series ADPS adjustable differential pressure switch, 0.08 to 1.20 in. w.c. set point, SPDT 1.5 A / 250 VAC, M20 cable gland, IP54; two 6 mm barbs for 1/4 in. ID tubing
+link: https://www.dwyeromega.com/en-ca/adjustable-differential-pressure-switch-0-08-to-20-inh2o-20-to-5000-pa/Series-ADPS-EDPS/p/ADPS-08-2-N
+price_usd: {low: 31.97, high: 46.04, basis: search-snippet, date: 2026-12-09, note: "US resellers (BOM SF19); the maker's page returned 403 to the research run on 2026-12-10"}
+used_in: [design/safety SF19]
+frame: >-
+  Origin on the housing axis at the back (wall) face; +Z out of the wall; +Y up (ports down, the
+  orientation Dwyer specifies: horizontal mounting reads about 0.08 in. w.c. high).
+vendor_cad:
+  terms: >-
+    DwyerOmega says its 3D models are on TraceParts, which needs an account (not created); the product
+    page returned 403 (2026-12-10). Reconstruction from Bulletin E-80-ADPS.
+  files: []
+drawing:
+  url: https://assets.omega.com/manuals/ADPS_Manual.pdf
+  note: Bulletin E-80-ADPS, page 1 front, side and rear views (inches with mm in brackets)
+reconstruction:
+  - {feature: "overall depth, back face to cover front", value_mm: "57", source: "Dwyer drawing 2-1/4 [57]", confidence: "high"}
+  - {feature: "base depth from the back face", value_mm: "18", source: "Dwyer drawing 45/64 [18]", confidence: "high"}
+  - {feature: "lug hole spacing (horizontal)", value_mm: "65", source: "Dwyer drawing 2-9/16 [65]", confidence: "high"}
+  - {feature: "lug holes / lug width", value_mm: "4.5 dia / 8.5", source: "Dwyer drawing ø11/64 [4.5], 21/64 [8.5]", confidence: "high"}
+  - {feature: "lug hole vertical positions", value_mm: "+31 and -50 from the center", source: "scaled from the front and rear views (they disagree by 4 mm)", confidence: "low"}
+  - {feature: "rear bracket holes", value_mm: "2 at 50 apart", source: "Dwyer drawing 1-31/32 [50]", confidence: "high (spacing), low (height)"}
+  - {feature: "ports P1 (+, high) and P2 (-, low)", value_mm: "6 dia barbs pointing down, 7 and 18 from the back face, ending 59 below the center", source: "Dwyer drawing 9/32 [7], 51/64 [18], 2-21/64 [59], ø15/64 [6]", confidence: "high"}
+  - {feature: "housing diameter", value_mm: "85", source: "estimate (not dimensioned; about the 65 mm lug pattern)", confidence: "low"}
+  - {feature: "cover profile and knob ring", value_mm: "front chamfer 12, knob ring 28 dia", source: "photo on the bulletin", confidence: "low"}
+  - {feature: "M20 cable gland at the bottom", value_mm: "27 across corners, 16 long, 36 from the back", source: "drawing (CABLE GLAND INSERT) and photo; size estimate", confidence: "low"}
+datums:
+  wall_face: {origin: [0, 0, 0], normal: [0, 0, -1], note: "mount vertical, ports down"}
+  lug_holes: {points: [[-32.5, 31, 0], [-32.5, -50, 0], [32.5, 31, 0], [32.5, -50, 0]], diameter: 4.5}
+  bracket_holes: {points: [[-25, 0, 0], [25, 0, 0]]}
+  port_P1_high: {origin: [0, -59, 7], normal: [0, -1, 0], barb_od: 6.0, tube: "1/4 in. (6 mm) ID"}
+  port_P2_low: {origin: [0, -59, 18], normal: [0, -1, 0], barb_od: 6.0}
+  cable_gland: {origin: [0, -42.5, 36], normal: [0, -1, 0], thread: M20}
+safety_note: "Bulletin: service 'Air and noncombustible, compatible gases' only. SF19 puts it on exhausts that can carry hydrogen; keep it on air-side duct taps or choose a switch rated for that service (decision for Sterling)."
+fidelity:
+  - {feature: "overall depth", drawing_mm: 57.0, model_mm: 57.0, diff_pct: 0.0}
+  - {feature: "lug hole spacing", drawing_mm: 65.0, model_mm: 65.0, diff_pct: 0.0}
+  - {feature: "port ends below the center", drawing_mm: 59.0, model_mm: 59.0, diff_pct: 0.0}
+  - {feature: "housing diameter", drawing_mm: "not dimensioned", model_mm: 85.0, diff_pct: null}

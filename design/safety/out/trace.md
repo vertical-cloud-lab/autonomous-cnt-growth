@@ -1,0 +1,135 @@
+# Trace summary
+
+21 science questions, 89 requirements; 0 errors, 2 warnings.
+
+| Question | Status | Requirements | Verified |
+|---|---|---|---|
+| SQ-01 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-307, REQ-308, REQ-309, REQ-310, REQ-311, REQ-401, REQ-403, REQ-404, REQ-405, REQ-501, REQ-502, REQ-503, REQ-504 | 0 of 17 |
+| SQ-02 | proposed | REQ-301, REQ-302, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311, REQ-401, REQ-402, REQ-403, REQ-404, REQ-701, REQ-710 | 0 of 16 |
+| SQ-03 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310, REQ-401 | 0 of 9 |
+| SQ-04 | proposed | REQ-402, REQ-404, REQ-501, REQ-502, REQ-503, REQ-504, REQ-505, REQ-506, REQ-507, REQ-508, REQ-509, REQ-510, REQ-511, REQ-512, REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710 | 0 of 20 |
+| SQ-05 | proposed | REQ-501, REQ-502, REQ-503 | 0 of 3 |
+| SQ-06 | proposed | REQ-301, REQ-307, REQ-309, REQ-701, REQ-710 | 0 of 5 |
+| SQ-07 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312, REQ-507, REQ-508 | 0 of 8 |
+| SQ-08 | proposed | REQ-303, REQ-305, REQ-401, REQ-406, REQ-708, REQ-710 | 0 of 6 |
+| SQ-31 | proposed | REQ-301, REQ-302, REQ-303, REQ-306, REQ-308, REQ-309, REQ-310, REQ-311 | 0 of 8 |
+| SQ-32 | proposed | REQ-301, REQ-303, REQ-304, REQ-305, REQ-306, REQ-308, REQ-309, REQ-310 | 0 of 8 |
+| SQ-33 | proposed | REQ-301, REQ-307, REQ-309 | 0 of 3 |
+| SQ-34 | proposed | REQ-301, REQ-303, REQ-307, REQ-308, REQ-311, REQ-312 | 0 of 6 |
+| SQ-35 | proposed | REQ-303, REQ-305 | 0 of 2 |
+| SQ-51 | proposed | REQ-501, REQ-502, REQ-503 | 0 of 3 |
+| SQ-52 | proposed | REQ-501, REQ-502, REQ-503, REQ-504 | 0 of 4 |
+| SQ-53 | proposed | REQ-504, REQ-505, REQ-506, REQ-509, REQ-510, REQ-511, REQ-512 | 0 of 7 |
+| SQ-54 | proposed | REQ-507, REQ-508 | 0 of 2 |
+| SQ-55 | proposed | REQ-507, REQ-508 | 0 of 2 |
+| SQ-71 | proposed | REQ-701, REQ-702, REQ-703, REQ-708, REQ-709, REQ-710 | 0 of 6 |
+| SQ-72 | proposed | REQ-701, REQ-710 | 0 of 2 |
+| SQ-73 | proposed | REQ-708, REQ-710 | 0 of 2 |
+
+## Agent-proposed numbers waiting for a person
+
+- REQ-101: Command and read every device in the instrument (heaters, mass flow controllers, valves, pressure and temperature sensors, in-situ sensors, the mechanical tester, the robot arm and its mobile base) through a documented interface that the project's own open-source control code calls directly. No command or measurement may be reachable only through a vendor's graphical program.
+- REQ-102: Write each run's full record (recipe and operating-envelope version, set points, every sensor trace on one time base, in-situ and mechanical-test data, images, every operator and agent action, software versions and the outcome, including aborted and failed runs) in open, documented file formats, using a community standard format where one exists for that kind of data and a published schema otherwise, each quantity with its unit and, where calibrated, its uncertainty, readable without vendor software within 24 h of the run ending. Public release follows the Data Management and Sharing Plan.
+- REQ-103: Replace any one commodity device (for example a mass flow controller, temperature controller, pressure gauge or camera) with an equivalent from another maker by changing only that device's driver and configuration, with no change to the recipe format, the supervisor or the data schema. For a major instrument (nanoindenter, spectrometer, robot), a change of maker needs only a new driver and an extension of the schema, with no change to the supervisor.
+- REQ-104: Run campaigns in a closed loop with no person in it, inside an operating envelope a person approved: the agent proposes the next experiment with the hypothesis or expected result it tests, the instrument runs it, the agent interprets the measurements against that expectation and proposes the next one. At least 10 consecutive iterations per campaign; commands that act on a growing forest issued within 10 s of the measurement that prompts them; every decision logged with its inputs and stated reason. Hardware interlocks act regardless of the agent. Assumes substrates are loaded by the robot or from a preloaded magazine; otherwise a campaign is limited to the substrates loaded.
+- REQ-105: Accept and run experiments from users outside the PIs' groups, including users outside BYU, through a documented route: a recipe file checked automatically against the operating envelope, then queued. Hold at least 25 % of scheduled instrument time for those users, with the allocation policy, expected usage and downtime stated in the Instrument Management Plan.
+- REQ-106: For each device and instrument the control code commands (controllers, sensors, cameras, spectrometers, the mechanical tester, the robot and its base), record the country of manufacture when the maker or vendor states it, and "unknown" otherwise. Where two of them meet the same requirements and differ by less than 10 % in price and 4 weeks in lead time, choose the one made in the United States and record why. Fasteners, stock and consumables are exempt.
+- REQ-301: Hold the substrate at any set point from 550 to 950 C in 1 atm of up to 60 % H2 in Ar with C2H4, within 5 C of set point at the substrate after calibration, ramping at 100 C/min or faster.
+- REQ-302: Heat the incoming gas in a preheat zone whose temperature is set independently of the substrate, from off (room temperature) to 1000 C, with at least 1 s residence at the BYU flow of 1200 sccm.
+- REQ-303: Meter C2H4 and H2 from 20 to 1000 sccm, Ar from 40 to 2000 sccm, He from 20 to 1000 sccm and the water source from 1 to 50 sccm, each to within 1 % of reading class accuracy, each through a documented digital interface the project's code calls directly (REQ-101, PR 15).
+- REQ-304: Step the gas composition at the substrate from one recipe to another within 5 s (10 to 90 %) at a total flow of 600 sccm or more.
+- REQ-305: Set the water concentration at the substrate from 5 to 2000 ppm and measure it continuously with a hygrometer (frost point -90 to 0 C or better); start no growth until the baseline measured after loading is below 10 ppm.
+- REQ-306: Run at 760 Torr by default and at any set point from 10 to 800 Torr within 1 % of reading; pump and backfill the cell to below 10 ppm O2 within 3 min of a load; pass a rate-of-rise leak check (below 4 mTorr/min at 1 Torr, about 1e-4 mbar L/s in 1.2 L) before every run.
+- REQ-307: Accept silicon coupons 10 x 10 to 20 x 20 mm (0.5 to 0.7 mm thick), stainless steel foil strips 12.5 to 50 um thick and 10 x 40 mm, and fused quartz coupons, all on one robot-handled carrier.
+- REQ-308: Give the growing forest an unobstructed side view (a viewport whose axis passes through the forest's side face, clear aperture 20 mm or more) and an unobstructed top approach (a 2.75 in. CF port on the substrate normal with an 8 mm clear path to the forest top) during growth.
+- REQ-309: Load and unload the carrier robotically through a port with at least 60 mm clear bore, with 3 mm clearance or more along the whole path, and no manual step between runs.
+- REQ-310: Complete a standard growth run (load, purge, heat, anneal, grow 10 min, cool, unload) in 45 min or less with the preheater already hot, so 25 or more runs a day are possible.
+- REQ-311: Reproduce BYU's baseline forest: on the same catalyst wafer and recipe, forest height within 25 % and Raman G/D ratio within 20 % of a forest grown the same week in BYU's existing hot-wall tube furnace.
+- REQ-401: Measure the height of each forest during growth to 2 um or better (1 sigma) at 1 Hz or faster, at substrate temperatures up to 900 C.
+- REQ-402: Follow at least 3 substrates at once in the same run (a catalyst or substrate library across the field of view).
+- REQ-403: Cover forest heights from 0 to 6 mm on each substrate without moving the camera.
+- REQ-404: Measure the mass deposited on a growing forest in situ with noise of 10 ug or less (1 sigma, 10 s average) at 750 C in the growth flow.
+- REQ-405: Resolve 0.5 um of height or better over the first 5 um of growth (incubation and onset).
+- REQ-406: Record every height frame's edge trace on the recipe log's time base, in open formats, with full frames at least every 10 s and at events, keeping failed runs.
+- REQ-501: In the growth zone, at up to 850 C in the growth gas, apply and hold a compressive force on a forest from 0.1 mN to 1 N with 0.05 mN resolution, for up to 60 min, and log it at 100 Hz or faster.
+- REQ-502: Move the in-situ punch over at least 5 mm toward the forest at 0.1 to 100 um/s, positioning to 0.1 um, and read the punch position relative to the substrate to 1 um.
+- REQ-503: Keep the drift of the in-situ position reading below 1 um/min after 10 min at a steady growth temperature.
+- REQ-504: Use interchangeable tips: flat punches of 0.1, 0.25, 0.5, 1 and 2 mm diameter, square punches of 0.5 and 1 mm, a 60 degree wedge or 0.2 mm needle for penetration, and a 1 mm sphere; reach at least 4 separate test spots per substrate in situ.
+- REQ-505: At the at-line station, compress forests 0.05 to 3 mm tall to 80 % strain: displacement range at least 5 mm with 0.2 um resolution, force 0.05 mN to 10 N in two ranges (1 N and 10 N), logged at 1 kHz.
+- REQ-506: At the at-line station, superpose an oscillation of 0.1 to 15 um amplitude at 0.1 to 100 Hz on a static preload, and run at least 10^4 load cycles unattended.
+- REQ-507: Bend 25 and 50 um stainless foil strips 3 to 5 mm wide in four-point (and three-point) bending over spans of 10 to 20 mm, touching only bare foil, with 0.05 mN force resolution and 1 um deflection resolution.
+- REQ-508: In the hot zone, read the first resonance of a forest-carrying foil reed (about 50 to 5000 Hz) to 1e-4 relative at least every 10 s during growth and infiltration, alongside a reference reed without catalyst.
+- REQ-509: Image the forest sidewall during at-line compression at 5 um per pixel or finer and 30 frames/s or faster, time-stamped to within 10 ms of the force data.
+- REQ-510: Specimen carriers are placed on and removed from the at-line station by the robot arm, on a kinematic mount that repeats to 10 um, with no tool change and a carrier id the station reads.
+- REQ-511: Every motion, force, displacement, camera and resonance channel of the module is commanded and read by the instrument's own control code through a documented interface, raw data included; nothing is reachable only through a vendor's program.
+- REQ-512: Move a forest from the end of growth to the at-line test in dry inert gas (dew point -40 C or drier) within 10 min, and log the specimen's environment from growth to test.
+- REQ-513: The in-situ probe keeps the reactor leak-tight to the growth system's helium leak specification (proposed 1e-8 mbar L/s) over 10^4 strokes, and a force above 1.5 times the load cell's range stops the actuator within 50 ms without the control computer.
+- REQ-701: Move a sample carrier between every station in the cell (hotel, balance, growth load-lock tray, optical, mechanical stage) with no person touching it; at least 200 consecutive transfers without a failed pick or place.
+- REQ-702: Place the carrier at any station within 0.5 mm and 0.5 deg of its nominal pose, after docking (MiR: +/-3 mm, +/-0.5 deg to a VL-marker) and a camera correction from the station fiducial.
+- REQ-703: Reach every hand-off (heights 850 to 1210 mm, up to 300 mm inside an enclosure door) with the gripper vertical, with the base anywhere within three times MiR's docking tolerance, without collision at a 1.5 mm threshold.
+- REQ-704: No robot part crosses the growth enclosure's face plane (20 mm margin) or comes within 500 mm of the gas cabinet; hand-off only to a tray the growth system presents outside its face, with the face plane also set as a UR safety plane.
+- REQ-705: Pick a carrier only when its surface is at or below 60 C (fingers with PEEK V-inserts, BOM R3b, rated 249 C), measured or inferred by the growth system before it presents the tray.
+- REQ-706: Carriers with forests travel and wait only in lidded holders (hotel, transport pod); lids closed except while the arm picks or places; the arm opens and closes the pod lid, which is hinged on its long side.
+- REQ-707: Keep the mobile cobot's center of mass inside the wheel polygon at every pose of every sample path with 0.3 g lateral acceleration; for payloads over 2 kg, limit speed or reach so the same holds.
+- REQ-708: Run 8 h without a person, including automatic charging; one full sample path (hotel, balance, growth, balance, test, hotel) in at most 15 min of robot time excluding growth and test.
+- REQ-709: Serve stations up to 7 m apart in one room on docking lanes with 100 mm side gap; turn only where 100 mm clearance remains around the 494 mm turning circle; no VL-marker stands in a lane, so a station partway along a lane docks facing its bench.
+- REQ-710: Log every transfer: carrier code (read by the wrist camera), station, time, dock pose, fiducial correction, gripper width and force, into the run record (format owned by the autonomy task).
+- REQ-711: Operate as a collaborative application under a written risk assessment: the arm stops or slows when a person enters the docked work zone (MiR scanners or an added scanner), and no hot, sharp or CNT-laden payload moves at speed near a person.
+- REQ-712: Keep the robot, its charger and its route in unclassified (non-hazardous) locations; neither the UR arm nor the MiR base is rated for Class I locations.
+- REQ-713: With the same arm, demonstrate assembly tier 0 (kitting, step photos for the build record, fixture swaps) and, if funded, tier 1 (screw fastening of non-safety parts, helium-leak survey with a held sniffer probe); safety-critical assembly stays with people.
+- REQ-802: The I/O node drops heater enable, closes the flammable valves and opens the inert purge within 5 s of the supervisor's last heartbeat, with no software running on the supervisor.
+- REQ-806: Accept commands that act on a growing forest only within the ranges the running recipe declares as adjustable, only when issued within 10 s of the measurement that prompted them, and log each with its reason, its latency and whether it was accepted.
+- REQ-901: Keep the total flammable gas (hydrogen plus ethylene) stored and in use in the laboratory at or below 200 cu ft at NTP, so no IFC operational permit is needed, and never above the control area's maximum allowable quantity (1,000 cu ft at NTP before sprinkler and gas-cabinet increases).
+- REQ-902: Hold every flammable cylinder in use in an exhausted gas cabinet (12-gauge steel, self-closing doors and access window, negative pressure, at least 300 cfm) fed through a restrictive flow orifice no larger than 0.004 in. for hydrogen and 0.006 in. for ethylene, so that a full-open release stays at or below 25 % of the lower flammable limit in the cabinet exhaust.
+- REQ-903: Close a normally closed, spring-return shutoff valve at the source (gas cabinet) and another at the point of use on each flammable line within 1 s of any trip, on loss of power, and without the control computer.
+- REQ-904: Trip the instrument (REQ-903 valves closed, heater power off, inert purge on, robot protective stop, alarm) on any of: flammable gas at 25 % LFL at any detector; loss of exhaust flow at the gas cabinet or the enclosure for more than 5 s; heater over-temperature; low flammable delivery pressure (a line break); loss of inert purge pressure; enclosure opened while flammable gas flows; any E-stop. Each trip latches and needs a manual reset by a person on site.
+- REQ-905: Purge the reactor with inert gas before any flammable gas enters and after it stops: at least 5 reactor volumes, and an O2 reading at or below 1 % at the reactor exhaust before the flammable valves are enabled.
+- REQ-906: Detect flammable gas with fixed catalytic-bead detectors at the gas cabinet exhaust, at the high point of the instrument enclosure and at the ceiling above the instrument; warn at 10 % LFL, trip at 25 % LFL; bump-test monthly and replace each sensor at its end of life (5 years for the candidate).
+- REQ-907: Pass an automated pressure-decay leak test with inert gas on every flammable line after any gas-line change and before every unattended campaign: no more than 1 % pressure drop in 15 min at the delivery pressure; sniff-test new joints with a hydrogen-sensitive leak detector.
+- REQ-908: Send the reactor effluent through a check valve or oil bubbler into non-recirculating exhaust that keeps the mixture at or below 25 % LFL with every flammable MFC failed fully open (at least 13 cfm; the enclosure exhaust gives 150 cfm).
+- REQ-909: Prove exhaust flow continuously at the gas cabinet and the instrument enclosure (differential pressure switch on each duct); flow below its set point for more than 5 s trips the instrument (REQ-904) and blocks flammable gas from opening.
+- REQ-911: Give every heater an independent high-temperature limit (its own thermocouple, latching, manual reset) that opens a contactor in the heater supply, separate from the process controller, set no more than 50 C above the highest recipe temperature.
+- REQ-913: Guard or label every surface a person can touch that exceeds 60 C at the highest recipe temperature, and keep each elastomer seal below its rated temperature (200 C for FKM).
+- REQ-915: Enclose and interlock any Class 3B or 4 in-situ laser so the instrument is Class 1 in operation (a panel opening closes the shutter within 0.1 s), and register it with BYU's Laser Safety Officer before first light; use Class 1, 2 and 3R sensors per the maker's instructions.
+- REQ-916: Complete an application risk assessment for the arm and the mobile base before first motion; set safety-rated speed, force and zone limits; let the robot open or reach into the reactor only when the safety controller permits it (flammable valves closed, purge done, hot zone below the hand-off temperature or a load lock reviewed by EHS).
+- REQ-917: Place E-stops at the instrument, the robot cell and the room exit; each removes heater power, closes the flammable valves and stops the robot (stop category 0 or 1), with a manual reset outside the hazard zone.
+- REQ-920: Run unattended only inside a person-approved operating envelope, with every hardwired trip active, an automated interlock self-test passed within the previous 24 h, and alarms that reach an on-call person within 5 min.
+- REQ-921: Reach the safe state (flammable valves closed, heaters off, flow-limited inert purge on, robot stopped) on loss of mains power, network or the controlling process, and stay there until a person resets it on site.
+- REQ-922: Keep the room's O2 at or above 19.5 % after a full release of the largest inert-gas cylinder, or install a fixed O2 monitor that alarms at 19.5 %.
+- REQ-930: Provide a laboratory of at least 40 m2 with 3 m ceiling, level floor without thresholds on the mobile base's path, automatic sprinklers, card access, and room for the gas cabinet against an outside or shaft wall.
+- REQ-931: Provide at least 750 cfm of non-recirculating laboratory exhaust for the instrument (450 cfm gas cabinet, 150 cfm enclosure, 150 cfm HEPA or snorkel station) with fan status available to the interlocks, and make-up air that keeps the room negative to the corridor.
+- REQ-932: Provide two dedicated 120 V 20 A circuits for the growth module (tube furnace G1 and stage-heater supply G84), four more 120 V 20 A dedicated circuits, a lockable disconnect at the instrument, and at least 30 min of UPS for the safety controller, detectors and alarms.
+- REQ-940: Grant independent hands-on use only after BYU lab safety training, the instrument's SOP training and two supervised runs; remote users submit recipes only, each checked against the operating envelope and loaded by staff or the robot.
+- REQ-941: Log every session's user, group, affiliation, recipe, hours and downtime automatically, so usage and downtime can be reported to NSF each year.
+
+## Hazards at level II or III (need what-if, HAZOP or fault tree, and review)
+
+- RISK-501 (level II): Hydrogen or ethylene leaks out through the in-situ probe's bellows, flange seal or electrical feedthrough
+- RISK-502 (level II): Air enters the hot tube through a failed probe bellows while hydrogen flows
+- RISK-503 (level II): A spark or hot surface in the probe's load cell or wiring inside the gas envelope ignites a flammable mixture during a purge transition
+- RISK-703 (level II): Robot is an ignition source where hydrogen or ethylene could accumulate
+- RISK-901 (level II): Hydrogen or ethylene leaks from a cylinder, regulator or supply line and forms a flammable mixture in the room
+- RISK-902 (level II): A flammable line breaks inside the instrument enclosure, upstream of the MFCs, near the hot zone
+- RISK-903 (level II): Air enters the hot reactor while it holds hydrogen or ethylene
+- RISK-905 (level II): A cylinder falls or its valve shears
+- RISK-907 (level II): Inert gas (argon, helium, nitrogen) lowers the room's oxygen
+- RISK-908 (level II): Airborne carbon nanotubes during unloading, harvesting, cutting for mechanical tests, or cleaning the tube and exhaust
+- RISK-911 (level II): Burns from the furnace shell, end flanges, hot samples or tools
+- RISK-913 (level II): Runaway heating
+- RISK-914 (level II): Shock or arc flash from heater mains wiring (two 120 V 20 A circuits for the growth module's furnace and stage-heater supply after integration; the safety task assumed one 208/240 V 50 A circuit) and the control panel
+- RISK-915 (level II): Eye injury from a Class 3B in-situ laser (for example a 532 nm, 100 mW Raman probe)
+- RISK-917 (level II): The arm strikes or pinches a person during shared work near the instrument
+- RISK-919 (level II): The robot hits the gas manifold, the quartz tube or the cabinet's lines
+- RISK-920 (level II): A fault during an unattended run goes unnoticed
+- RISK-921 (level II): The AI planner, a bug or a remote user submits an unsafe recipe
+- RISK-924 (level II): Hydrogen and ethylene flow through a tube furnace and quartz tube whose maker excludes flammable gas and limits the tube's pressure
+
+## BOM cost by science question
+
+| Serves | Lines | Low (USD) | High (USD) | Unpriced lines |
+|---|---|---|---|---|
+| enabling: facility, operation | 2 | 120 | 120 | 0 |
+| enabling: operation | 2 | 7 | 7 | 0 |
+| enabling: operation, safety | 1 | 231 | 231 | 0 |
+| enabling: regulatory | 3 | 5,000 | 14,000 | 0 |
+| enabling: safety | 33 | 24,384 | 30,196 | 0 |

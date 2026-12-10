@@ -1,0 +1,35 @@
+part_number: "63-442"
+vendor: Edmund Optics
+manufacturer: Edmund Optics
+description: Mounting clamp, 33.5 mm inner diameter (two split rings on a base; for the 0.5X PlatinumTL #62-932)
+link: https://www.edmundoptics.com/p/mounting-clamp-335mm-inner-diameter/18056/
+price_usd: {value: 375.00, basis: fetched, date: 2026-12-10, note: "20+ in stock on the page; the lens page names it as the lens's clamp (sold separately)"}
+used_in: [design/in-situ C9 (replaces the machined lens mount)]
+frame: >-
+  +Z along the bore (lens axis), origin on the bore axis midway between the rings' outer faces, +Y up
+  (base bottom at y = -44.45).
+vendor_cad:
+  terms: >-
+    STEP on the product page without sign-in; no redistribution grant found (2026-12-10): cached, not committed.
+  files:
+    - file: step_63442.step
+      url: https://www.edmundoptics.com/document/download/384678
+      sha256: f1e4fd8f05003bec0360f39ede6273a9c02bc5d5b90df8cb02b4d2b8f44dc416
+      bytes: 1345589
+      # Edmund's file has the bore along x, base bottom at y = -45.30, bore center (-0.595, -0.85, 0.89)
+      to_part_frame: {rotate: [{axis: [0, 1, 0], deg: -90}], translate: [0.89, 0.85, 0.595]}
+  drawing:
+    url: https://www.edmundoptics.com/document/download/377147
+    sha256: 893592884658418521c8c5619f9a1c23ff31de88e07caf4b240884049f7053b0
+reconstruction:
+  - {feature: "base 69.85 x 53.98 x 6.35", source: "Edmund drawing 63442", confidence: "high"}
+  - {feature: "bore 33.50 at 44.45 above the base bottom", source: "Edmund drawing 63442", confidence: "high"}
+  - {feature: "overall height 70.09 (ring OD 51.28 follows)", source: "Edmund drawing 63442", confidence: "high"}
+  - {feature: "rings 50.80 apart (inner faces), 9.525 thick", source: "Edmund drawing 63442 (50.80); thickness = (69.85 - 50.80)/2, checked on Edmund STEP slices", confidence: "high"}
+  - {feature: "base holes", value: "5 x 1/4-20 UNC-2B thru on a plus pattern, 4 x 7.14 thru at +/-12.7", source: "Edmund drawing 63442", confidence: "high"}
+  - {feature: "ring split and 4 x #8-32 SHCS (9/64 in. hex key)", source: "Edmund drawing 63442", confidence: "high"}
+  - {feature: "saddle blocks under the rings", source: "agent-drawn from the drawing's views (no dimensions)", confidence: "low"}
+datums:
+  bore_axis: {origin: [0, 0, 0], normal: [0, 0, 1], diameter: 33.50, mates: "edmund-optics/62-932 clamp_seat"}
+  base_bottom: {origin: [0, -44.45, 0], normal: [0, -1, 0], holes: "1/4-20 tapped thru at (0,0), (+/-12.7,0), (0,+/-12.7); 7.14 thru at (+/-12.7,+/-12.7) in (x, z)"}
+  post_tap: {origin: [0, -44.45, 0], normal: [0, -1, 0], thread: 1/4-20 UNC-2B thru (center), mates: "thorlabs/SS25S050 into thorlabs/TR6 tap end"}

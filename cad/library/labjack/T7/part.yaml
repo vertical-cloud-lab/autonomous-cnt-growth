@@ -1,0 +1,27 @@
+part_number: "T7"
+vendor: DigiKey
+manufacturer: LabJack
+description: >-
+  LabJack T7: USB/Ethernet DAQ, 14 analog inputs (DigiKey 2173-T7-ND); enclosure with screw terminals and two end mounting slots for #8 screws.
+link: https://www.digikey.com/en/products/detail/labjack-corporation/T7/10447019
+price_usd: {value: 759.80, unit: each, basis: fetched, date: 2026-12-09, note: "BOM G81"}
+used_in: [design/growth controls (groups/controls.py)]
+frame: >-
+  Vendor STEP frame: X along the length (+-93.98 with the mounting tabs), Y up from the base (base at y = -17.34, top y = 14.29), Z across (-40.13 to 37.54).
+vendor_cad:
+  terms: >-
+    AutomationDirect serves its STEP and 2-D drawings at direct URLs without sign-in (ftp.automationdirect.com); no redistribution grant found, so the files are not committed. They are listed under `reference` (not `files`) because their axes differ from this part's frame; cad/library/fidelity_controls.py downloads them into cad/vendor-cache/ and compares extents and volume with the reconstruction.
+  files: []
+  reference:
+    - file: t7_20200925.STEP
+      url: https://support.labjack.com/__attachments/a_0aebf776d00663cc7de90cf6b7f2d1b58a2d7bf91a2ba097f1fe682544800bde/t7_20200925.STEP?cb=5a41ee0731ea46e4fd605881220b11d8
+      sha256: f9074a0c5459e0e1903fefa8577b68b33a74beeb91572a5b5285323e9ae1878b
+      bytes: 1683354
+      fetched: 2026-12-10
+  drawing:
+    url: https://support.labjack.com/docs/b-2-t7-drawings-and-cad-models-t-series-datasheet
+reconstruction:
+  - {feature: "length over tabs / height / width", value_mm: "187.96 / 31.63 / 77.67", source: "vendor STEP (LabJack, free download)", confidence: high}
+  - {feature: "body length", value_mm: "150", source: "agent estimate from the STEP render", confidence: low}
+  - {feature: "mounting", value_mm: "two slots for #8 pan heads", source: "LabJack B-2 page", confidence: high}
+datums: "see build.py DATUMS (same numbers)"

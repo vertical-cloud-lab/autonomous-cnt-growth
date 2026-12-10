@@ -1,0 +1,92 @@
+# Written by cad/library/swagelok/_write_yaml.py from build.py and design/growth/bom.csv; edit those, not this file.
+part_number: SS-400-1-2
+vendor: Swagelok
+vendor_slug: swagelok
+manufacturer: Swagelok
+description: 'MFC connectors, 1/4 in. tube x 1/8 NPT male: Swagelok male connector, 316, 1/4 in. Swagelok tube fitting
+  x 1/8 in. male NPT, two per MFC; PTFE tape with the first two threads bare (Alicat manual)'
+link: https://products.swagelok.com/en/p/SS-400-1-2
+price_usd:
+  low: 15.0
+  high: 28.0
+  basis: estimate
+  date: '2026-12-10'
+used_in:
+- design/growth/bom.csv G53
+units: mm
+frame: Axis Z; 1/8 NPT thread end at z = 0 pointing -Z, tube port at +Z.
+vendor_cad:
+  terms: 'No vendor STEP: Swagelok serves its 2D/3D CAD through TraceParts (swagelok.navigator.traceparts.com, named
+    on every product page), which needs an account to download, and runs never sign in. The catalog drawings are
+    Swagelok''s copyright: read and rendered in /tmp only, never committed.'
+  files: []
+drawing:
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
+  note: Swagelok MS-01-140 rev AJ, Gaugeable Tube Fittings and Adapter Fittings (en-US)
+reconstruction:
+- feature: thread end to nut back face A
+  value_mm: 32.77
+  source: MS-01-140 'Male Connectors', SS-400-1-2, 1.29 in.
+  confidence: high
+- feature: body hex
+  value_mm: 12.7
+  source: MS-01-140, 1/2 in.
+  confidence: high
+- feature: '1/8-27 NPT: OD 0.405 in., thread length L4 0.392 in., hand-tight L1 0.180 in.'
+  value_mm: 10.29; 9.96; 4.57
+  source: ASME B1.20.1
+  confidence: high
+- feature: engagement when made up (L1 + 3 turns)
+  value_mm: 7.39
+  source: ASME B1.20.1 practice (2 to 3 turns past hand-tight)
+  confidence: medium
+datums:
+  ports:
+    tube:
+      stop:
+      - 0.0
+      - 0.0
+      - 17.526
+      axis:
+      - 0.0
+      - 0.0
+      - 1.0
+      kind: swagelok-1/4
+      nut_back:
+      - 0.0
+      - 0.0
+      - 32.766
+  npt_end:
+    point:
+    - 0.0
+    - 0.0
+    - 0.0
+    axis:
+    - 0.0
+    - 0.0
+    - -1.0
+    thread: 1/8-27 NPT male
+  engagement_mm: 7.394
+  seat_face_offset: 2.563
+joints:
+- '1/4 in. Swagelok tube fitting: tube bottomed on the stop, D = 0.60 in. (15.24 mm) from the stop to the nut''s
+  back face (MS-01-140), nuts finger-tight as drawn, then 1-1/4 turns; gap-gauge with MS-IG-468.'
+- '1/8 NPT male into the Alicat MC''s female port: 7.39 mm engagement (L1 + 3 turns), the MC port drawn as a 1:16
+  taper so the made-up thread does not overlap it; PTFE tape.'
+fidelity:
+  compared_to: Swagelok MS-01-140 rev AJ, Gaugeable Tube Fittings and Adapter Fittings (en-US)
+  source_used: drawing
+  result:
+  - feature: thread end to nut back A
+    catalog_mm: 32.766
+    model_mm: 32.779
+    diff_pct: 0.04
+    measured: bbox along the axis
+  - feature: body hex (across flats)
+    catalog_mm: 12.7
+    model_mm: 12.7
+    diff_pct: 0.0
+    measured: slice through the hex
+  visual: render compared with the catalog drawing at the same view in /tmp (drawings not committed)
+not_faithful: internal flow passages, ferrule shapes and threads drawn as simple solids; none sets a fit
+render: render.png (cad/library/swagelok/_write_yaml.py --render)

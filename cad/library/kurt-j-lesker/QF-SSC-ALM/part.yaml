@@ -1,0 +1,35 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: QF-SSC-ALM
+description: Single claw clamp for ISO63 to ISO100, aluminum, M8 screw (4 per joint)
+link: https://www.lesker.com/flanges/hardware-iso-clamps/part/qf-ssc-alm
+price_usd: 5.25 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G38]
+units: mm
+frame: 'the joint''s frame: tapped ISO-F face at z = 0, screw axis at x = 0, the claw reaching toward -x (flange center)'
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: 'none: the page has no dimensional drawing (its drawing link returns Lesker''s placeholder image)'
+  spec_table: https://www.lesker.com/flanges/hardware-iso-clamps/part/qf-ssc-alm
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: screw, value_mm: 'M8 x 30, 6.5 engaged', source: M8 from Lesker's spec table; 30 mm as Lesker's bolted kit HBKM8X30-4; engagement from
+    the stack, confidence: medium}
+- {name: 'claw width, thickness, reach', value_mm: '18 wide, 10 thick, tongue 0.8 into the groove', source: agent-proposed from product photos
+    on lesker.com (no drawing), confidence: low}
+datums:
+  f_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'tapped ISO-F face; screw axis at x = 0, the claw reaches toward -x (flange
+      center)'}
+joints:
+- tongue in the ISO-K rim groove; M8 screw into the gate valve's tapped ISO-F face; hex key from the open side
+fidelity:
+  compared_to: no dimensioned drawing published; the mating features come from the standard tables above
+  result: mating features (KF profile, ring and clamp seats) from the standard; body outline not checked against a drawing
+  visual_check: render compared with Lesker's product photo
+  not_faithful: the claw body is drawn from photos without dimensions; only the screw and the grip line set fits
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/QF-SSC-ALM/ and list it under vendor_cad.files (file, sha256,
+    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  files: []

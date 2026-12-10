@@ -1,0 +1,97 @@
+# Written by cad/library/swagelok/_write_yaml.py from build.py and design/growth/bom.csv; edit those, not this file.
+part_number: SS-4FW-7
+vendor: Swagelok
+vendor_slug: swagelok
+manufacturer: Swagelok
+description: 'Inline filters, 7 um (F1 to F5): Swagelok FW series all-welded inline filter, 316L, 7 um sintered
+  element, 1/4 in. Swagelok tube fittings, ahead of each MFC'
+link: https://products.swagelok.com/en/p/SS-4FW-7
+price_usd:
+  low: 150.0
+  high: 260.0
+  basis: estimate
+  date: '2026-12-10'
+used_in:
+- design/growth/bom.csv G56
+units: mm
+frame: Axis Z, flow from 'inlet' (-Z) to 'outlet' (+Z).
+vendor_cad:
+  terms: 'No vendor STEP: Swagelok serves its 2D/3D CAD through TraceParts (swagelok.navigator.traceparts.com, named
+    on every product page), which needs an account to download, and runs never sign in. The catalog drawings are
+    Swagelok''s copyright: read and rendered in /tmp only, never committed.'
+  files: []
+drawing:
+  url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-92.pdf
+  note: Swagelok MS-01-92, Filters (en-US)
+reconstruction:
+- feature: end to end A, nuts finger-tight
+  value_mm: 54.61
+  source: MS-01-92 FW series, 1/4 in. tube fitting, 2.15 in.
+  confidence: high
+- feature: wrench flats
+  value_mm: 25.4
+  source: MS-01-92, 1 in.
+  confidence: high
+- feature: orifice
+  value_mm: 4.75
+  source: MS-01-92, 0.187 in.
+  confidence: high
+- feature: round body 28 dia x 17 long
+  value_mm: 28; 17
+  source: estimated from the catalog drawing
+  confidence: medium
+datums:
+  ports:
+    inlet:
+      stop:
+      - 0.0
+      - 0.0
+      - -12.065
+      axis:
+      - 0.0
+      - 0.0
+      - -1.0
+      kind: swagelok-1/4
+      nut_back:
+      - 0.0
+      - 0.0
+      - -27.305
+    outlet:
+      stop:
+      - 0.0
+      - 0.0
+      - 12.065
+      axis:
+      - 0.0
+      - 0.0
+      - 1.0
+      kind: swagelok-1/4
+      nut_back:
+      - 0.0
+      - 0.0
+      - 27.305
+  flow:
+  - 0.0
+  - 0.0
+  - 1.0
+  wrench_flats: 25.4
+joints:
+- '1/4 in. Swagelok tube fitting: tube bottomed on the stop, D = 0.60 in. (15.24 mm) from the stop to the nut''s
+  back face (MS-01-140), nuts finger-tight as drawn, then 1-1/4 turns; gap-gauge with MS-IG-468.'
+fidelity:
+  compared_to: Swagelok MS-01-92, Filters (en-US)
+  source_used: drawing
+  result:
+  - feature: end to end A
+    catalog_mm: 54.61
+    model_mm: 54.61
+    diff_pct: 0.0
+    measured: bbox along the axis
+  - feature: wrench flats
+    catalog_mm: 25.4
+    model_mm: 25.4
+    diff_pct: 0.0
+    measured: slice at the center
+  visual: render compared with the catalog drawing at the same view in /tmp (drawings not committed)
+not_faithful: internal flow passages, ferrule shapes and threads drawn as simple solids; none sets a fit
+render: render.png (cad/library/swagelok/_write_yaml.py --render)

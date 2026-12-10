@@ -1,0 +1,111 @@
+part_number: DRC-100B
+vendor: DigiKey
+manufacturer: MEAN WELL
+description: MEAN WELL DRC-100B DIN-rail supply with battery charger (UPS function), 27.6 VDC
+link: https://www.digikey.com/en/products/detail/mean-well-usa-inc/DRC-100B/7702892
+price_usd:
+  value: 53.0
+  basis: fetched
+  date: '2026-12-10'
+  note: read by the sourcing research run; DigiKey blocks this runner, confirm
+used_in:
+- design/safety/bom.csv SF12
+frame: 'DIN-rail library frame: X along the rail, Y up the panel, Z out of the panel (toward the door); origin on
+  the rail centerline at the rail''s front (top-hat) face, centered along the rail. Place on a 35 x 7.5 mm rail
+  with the rail''s front face at the part''s z = 0.'
+vendor_cad:
+  terms: MEAN WELL posts the 3D model as a zip on the product's datasheet path without sign-in; no redistribution
+    grant found on meanwell.com (checked 2026-12-10). Not committed; fetched into cad/vendor-cache/.
+  files:
+  - file: DRC-100.stp
+    url: https://www.meanwell.com/Upload/PDF/DRC-100/DRC-100-3D.zip
+    sha256: 3385d77a0def8d4364fc1da59b21e94a66e1174f8cb72766ff227ab949649e04
+    bytes: 3304500
+    to_part_frame:
+      translate:
+      - 0.14
+      - 0.0
+      - 33.5
+    member: DRC-100.stp
+drawing:
+  url: https://www.meanwell.com/Upload/PDF/DRC-100/DRC-100-SPEC.PDF
+  note: ''
+reconstruction:
+- feature: envelope width x height x depth
+  value_mm: 54.86 x 89.85 x 94.36
+  source: measured on the vendor STEP in the part frame (2026-12-10)
+  confidence: high
+- feature: side silhouette (Y-Z outlines seen along X), extruded across the width
+  value_mm: 1 outline(s), 32 points, area 7970 mm2
+  source: measured on the vendor STEP, simplified to 0.25 mm
+  confidence: high for the outline; the front detail (terminals, LEDs, ports) is not reproduced
+- feature: housing width (stacking pitch) and side features
+  value_mm: 49.00 wide (x -23.68 to 25.32); 2 side feature box(es) outside it
+  source: 'vendor STEP: slices whose Y-Z extent is at least 60 % of the largest'
+  confidence: medium (the bus plug of one module enters its neighbor)
+- feature: rail centerline and seat
+  value_mm: rail center 44.87 above the bottom edge; seat -0.00 in front of the rearmost point
+  source: 'vendor STEP: center of the 35 mm gap in the groove or clip, found by slicing'
+  confidence: 'low: no rail clip in MEAN WELL''s file; the rear face is taken as the seat and the rail at mid-height'
+- feature: drawing check
+  value_mm: drawing W 55.0 H 90.0 D 100.0
+  source: https://www.meanwell.com/Upload/PDF/DRC-100/DRC-100-SPEC.PDF
+  confidence: drawing values; see design/safety/out/cad/library_fidelity.md
+datums:
+  rail_seat:
+    origin:
+    - 0.0
+    - 0.0
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    note: 'rail centerline at the rail''s front face; low: no rail clip in MEAN WELL''s file; the rear face is taken
+      as the seat and the rail at mid-height'
+  front:
+    origin:
+    - 0.0
+    - 0.05
+    - 94.36
+    normal:
+    - 0.0
+    - 0.0
+    - 1.0
+  left_side:
+    origin:
+    - -23.68
+    - 0.0
+    - 0.0
+    normal:
+    - -1.0
+    - 0.0
+    - 0.0
+    note: housing face; stacking pitch is the housing width
+  right_side:
+    origin:
+    - 25.32
+    - 0.0
+    - 0.0
+    normal:
+    - 1.0
+    - 0.0
+    - 0.0
+  top:
+    origin:
+    - 0.0
+    - 44.97
+    - 0.0
+    normal:
+    - 0.0
+    - 1.0
+    - 0.0
+  bottom:
+    origin:
+    - 0.0
+    - -44.87
+    - 0.0
+    normal:
+    - 0.0
+    - -1.0
+    - 0.0

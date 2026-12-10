@@ -1,0 +1,20 @@
+part_number: "CPS635R"
+vendor: Thorlabs
+manufacturer: Thorlabs
+description: "Collimated laser diode module, 635 nm, 1.2 mW, round beam, 11 mm housing (Class 3R)"
+link: https://www.thorlabs.com/item/CPS635R
+price_usd: {value: 114.39, basis: fetched, date: 2026-12-10, note: "Available: Today"}
+used_in: ["design/in-situ C21 (OPT-4 time-resolved reflectivity, option)"]
+frame: "+Z is the beam direction; origin at the center of the exit face; housing back at z = -58.0."
+vendor_cad:
+  terms: "Thorlabs STEP on the item page without sign-in; no redistribution grant found (2026-12-10): not committed."
+  files: []
+  reference: {url: "https://media.thorlabs.com/globalassets/items/c/cp/cps/cps635r/QTN010326-E0W.step", sha256: 24eb76dd1d50daa04b4d6d5753c9f718429d6b4844ab71512afb429e1dd46ddd,
+              note: "one surface body that includes 198 mm of the cable and the phono plug, so it is not aligned or used in the model; the housing diameter was compared (11.0)"}
+  drawing: {url: "https://media.thorlabs.com/globalassets/items/c/cp/cps/cps635r/QTN010326-E0W.pdf"}
+reconstruction:
+  - {feature: "housing 11.0 dia x 58.0", source: "Thorlabs drawing QTN010326", confidence: "high"}
+  - {feature: "exit aperture recess 3.5 dia x 1.0; strain relief 4.0 dia x 6", source: "agent-drawn", confidence: "low"}
+datums:
+  exit: {origin: [0, 0, 0], normal: [0, 0, 1], beam_d: 2.9}
+  barrel: {origin: [0, 0, -58.0], normal: [0, 0, 1], diameter: 11.0, mates: "thorlabs/KAD11F bore"}

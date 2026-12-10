@@ -1,0 +1,36 @@
+part_number: MiR Charge 48V
+vendor: MiR / Universal Robots authorized distributor (BOM R11)
+manufacturer: Mobile Industrial Robots (Teradyne Robotics)
+description: >-
+  Automatic charging station for the MiR250: wall unit with a V-shaped docking recess (the station carries its
+  own VL-marker) and a floor charging plate the robot drives onto
+link: https://mobile-industrial-robots.com/products/applications/mir-charge-48v
+used_in: [design/robotics R11 (charger)]
+frame: >-
+  Origin on the floor at the center of the wall unit's back face (against the wall), +x out of the wall toward
+  the robot, +z up. In the cell model the unit is on the east wall at y = 1110, turned 180 deg about z.
+cad_source:
+  vendor_cad: "None public: MiR's support portal needs a sign-in (not used)."
+  sources:
+    - id: idec
+      url: https://en.idec-fs.com/mir/products/charge/
+      what: "237 x 622 x 287 mm (L x W x H); 487 mm long with the charging plate"
+    - id: mir-page
+      url: https://mobile-industrial-robots.com/products/applications/mir-charge-48v
+      what: "product photos; 48 V charging for the MiR250"
+reconstruction:
+  - {feature: "wall unit 237 x 622 x 287", source: idec, confidence: high}
+  - {feature: "overall 487 with the floor plate", source: idec, confidence: high}
+  - {feature: "floor plate 12 thick, 420 wide", source: "photos; not dimensioned", confidence: low}
+  - {feature: "V recess: 120 deg with 150 mm sides (MiR's VL-marker geometry), 60 deep", source: "MiR VL-marker description; recess depth assumed", confidence: low}
+  - {feature: "4 x M8 wall fixings", source: "MiR charging-station operating guide (MiR500/1000 family)", confidence: low}
+mass_kg: {value: 20, basis: "distributor listings about 20-21 kg"}
+datums:
+  wall_face: {origin: [0, 0, 0], normal: [-1, 0, 0]}
+  dock_face: {origin: [237.0, 0, 0], normal: [1, 0, 0], note: "the docked robot's front stops 13 mm from here in the cell model"}
+  charging_plate: {origin: [362.0, 0, 12.0], normal: [0, 0, 1]}
+key_dimensions:
+  - {name: "wall unit", model: "237 x 622 x 287", reference: "IDEC 237 x 622 x 287", difference: "0 %"}
+  - {name: "length with plate", model: 487, reference: "IDEC 487", difference: "0 %"}
+open_items:
+  - MiR's dimensioned drawing (contacts, plate shape, V recess) is behind the support-portal sign-in.

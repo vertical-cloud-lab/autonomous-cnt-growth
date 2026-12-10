@@ -1,0 +1,47 @@
+vendor: Kurt J. Lesker
+vendor_slug: kurt-j-lesker
+part_number: AGV0250PVIF
+description: Gate valve, pneumatic, aluminum body, 2.5 in. bore, ISO63-F flanges, 24 VDC solenoid, position indicators, FKM seals
+link: https://www.lesker.com/valves/gate-valves-pneumatic-aluminum/part/agv0250pvif
+price_usd: 1,715.00 (Lesker page, read 2026-12-10)
+bom: [design/growth/bom.csv, G16]
+units: mm
+frame: bore axis along z, faces at z = +-30 (face_a, face_b); bonnet and actuator along +y; origin on the bore axis at mid-body
+cad_source:
+  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  drawing: https://www.lesker.com/part/api/AGV0250PVIF.svg
+  spec_table: https://www.lesker.com/valves/gate-valves-pneumatic-aluminum/part/agv0250pvif
+  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+dimensions:
+- {name: face to face, value_mm: '60.0', source: 'Lesker drawing AGV0250PVIF.svg: 2.36 in. / 60 mm', confidence: high}
+- {name: flange bottom to the top of the actuator, value_mm: '425.0', source: 'drawing: 16.73 in. / 425 mm', confidence: high}
+- {name: through bore, value_mm: '66.8', source: 'drawing, read to scale (0.367 mm per pixel; the stated 425 mm checks the scale to 0.3 %)', confidence: medium}
+- {name: 'bonnet, actuator housing, cylinder, cap, indicator and solenoid outlines', value_mm: 'see build.py (BONNET, HOUSING, CYL, CAP, INDICATOR,
+    SOLENOID)', source: 'drawing, read to scale; solenoid depth agent-proposed', confidence: medium}
+- {name: gate disc and stroke, value_mm: 80 dia x 9; 80 travel, source: agent-proposed (internals not on the drawing), confidence: low}
+- {name: ISO63-F flange OD, value_mm: '130.05', source: 'Lesker AGV0250PVIF spec table: ISO63-F (5.12 in.)', confidence: high}
+- {name: ISO63-F tapped holes, value_mm: '4 x M8 on 110, 12 deep', source: circle and thread as vendors list for ISO63-F (Lesker's bolt kit HBKM8X30-4
+    is M8); depth agent-proposed, confidence: 'medium (circle, thread), low (depth)'}
+datums:
+  face_a: {origin: [0, 0, 30.0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'ISO63-F tapped face, 4 x M8 on 110 at 45 deg from xref; open side'}
+  face_b: {origin: [0, 0, -30.0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'ISO63-F tapped face, 4 x M8 on 110 at 45 deg from xref'}
+  bonnet_up: {origin: [0, 0, 0], normal: [0, 1, 0], xref: [1, 0, 0], note: bore axis is z; bonnet and actuator along +y}
+joints:
+- 'face_b to the F0450XQF63 ISO63-K flange: QF63-SAVR ring, 4 QF-SSC-ALM claws with M8 screws in the tapped face'
+- face_a open toward the robot; its 4 M8 holes stay free for a guard or a load-lock later
+fidelity:
+  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
+    box, sections, cylinder faces, hole axes)
+  checks:
+  - {name: face to face, stated_mm: 60.0, model_mm: 60.0, diff_pct: 0.0, mating: true}
+  - {name: ISO63-F flange OD, stated_mm: 130.0, model_mm: 130.05, diff_pct: 0.04, mating: true}
+  - {name: 'overall height, flange bottom to actuator top', stated_mm: 425.0, model_mm: 425.0, diff_pct: 0.0, mating: false}
+  result: 3 stated dimensions, largest difference 0.04 % (target under 2 %)
+  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
+  not_faithful: the gate, its seal and the internal linkage are not on the drawing and are drawn as a plain disc; Lesker's STEP is behind a login
+render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+vendor_cad:
+  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
+    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/AGV0250PVIF/ and list it under vendor_cad.files (file, sha256,
+    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  files: []

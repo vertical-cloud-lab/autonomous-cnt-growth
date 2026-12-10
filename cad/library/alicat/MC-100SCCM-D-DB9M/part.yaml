@@ -1,0 +1,129 @@
+# Written by cad/library/swagelok/_write_yaml.py from build.py and design/growth/bom.csv; edit those, not this file.
+part_number: MC-100SCCM-D-DB9M
+vendor: Alicat Scientific
+vendor_slug: alicat
+manufacturer: Alicat Scientific
+description: 'Mass flow controller, 1 % O2 in Ar, 100 SCCM: 1-50 sccm within about 1 % of reading, RS-232/Modbus,
+  1/8 in. NPT'
+link: https://store.alicat.com/products/flow-controller?variant=36393697083545
+price_usd:
+  low: 1841.0
+  high: 1841.0
+  basis: fetched
+  date: '2026-12-09'
+used_in:
+- design/growth/bom.csv G28
+units: mm
+frame: 'The datasheet''s front view: x along the flow, 0 at the inlet end face (valve side), 91.1 at the outlet
+  end; y from the front (display) face 0 to the back 26.7; z from the bottom (mounting face) 0 to the top 103.3.'
+vendor_cad:
+  terms: 'No vendor STEP found: Alicat''s MC product page links none and alicat.com/support/cad-files/ returned
+    404 (2026-12-10); a web search found no published MC model. Reconstruction from the datasheet''s dimensioned
+    drawing.'
+  files: []
+drawing:
+  url: https://documents.alicat.com/specifications/DOC-SPECS-MC-MID.pdf
+  note: Alicat DOC-SPECS-MC-MID rev 6 (July 2025), MC series mid-range body, dimensioned drawing p. 2
+reconstruction:
+- feature: overall W x D x H
+  value_mm: 91.1 x 26.7 x 103.3
+  source: DOC-SPECS-MC-MID table
+  confidence: high
+- feature: process ports 1/8 NPT female, A 8.9 above the bottom, B 13.3 from the front (centered)
+  value_mm: 8.9; 13.35
+  source: DOC-SPECS-MC-MID table
+  confidence: high
+- feature: 'mounting: 2 x 8-32 UNC, 0.350 in. deep, bottom face; F 3.8 and G 56.5 from the outlet end, C 3.2 and
+    E 23.5 from the front'
+  value_mm: 3.8, 3.2; 56.5, 23.5
+  source: DOC-SPECS-MC-MID drawing (which edge is 'front' read from the third-angle view)
+  confidence: high (values), medium (orientation)
+- feature: flow body height, valve cap, electronics housing, display window, buttons
+  value_mm: 14.8 flow body; valve 24.5 dia to 54.4
+  source: scaled from the drawing, +-0.5 mm
+  confidence: medium
+- feature: NPT port as a 1:16 taper, 10 deep
+  value_mm: 10.0
+  source: ASME B1.20.1 taper; depth agent estimate (> L1 + makeup 7.4)
+  confidence: medium
+- feature: DB-9 male shell on the top face
+  value_mm: D-sub size
+  source: the drawing shows the mini-DIN option; DB-9 drawn to the D-sub standard at the DC-in position
+  confidence: low (unconfirmed)
+datums:
+  ports:
+    inlet:
+      point:
+      - 0.0
+      - 13.35
+      - 8.9
+      axis:
+      - -1.0
+      - 0.0
+      - 0.0
+      kind: 1/8-27 NPT female
+    outlet:
+      point:
+      - 91.1
+      - 13.35
+      - 8.9
+      axis:
+      - 1.0
+      - 0.0
+      - 0.0
+      kind: 1/8-27 NPT female
+  mount_face:
+    point:
+    - 0.0
+    - 0.0
+    - 0.0
+    normal:
+    - 0.0
+    - 0.0
+    - -1.0
+    holes_8-32_8.89deep:
+    - - 87.3
+      - 3.2
+    - - 34.6
+      - 23.5
+  display_normal:
+  - 0.0
+  - -1.0
+  - 0.0
+  connector:
+    type: DB-9 male
+    point:
+    - 52.6
+    - 13.35
+    - 110.2
+  envelope:
+  - 91.1
+  - 26.7
+  - 103.3
+joints:
+- 'Process ports: Swagelok SS-400-1-2 (1/8 NPT male) made up 7.39 mm into the tapered port, PTFE tape.'
+- 'Mounting: 2 x 8-32 socket head screws from behind the panel through a 6061 spacer (G77) into the base holes (8.89
+  mm thread).'
+fidelity:
+  compared_to: Alicat DOC-SPECS-MC-MID rev 6 (July 2025), MC series mid-range body, dimensioned drawing p. 2
+  source_used: drawing
+  result:
+  - feature: overall W
+    catalog_mm: 91.1
+    model_mm: 91.1
+    diff_pct: 0.0
+    measured: bbox X
+  - feature: overall D
+    catalog_mm: 26.7
+    model_mm: 26.7
+    diff_pct: 0.0
+    measured: bbox Y
+  - feature: overall H (body, below the DB-9 shell)
+    catalog_mm: 103.3
+    model_mm: 103.3
+    diff_pct: 0.0
+    measured: envelope datum; see note
+  visual: render compared with the catalog drawing at the same view in /tmp (drawings not committed)
+not_faithful: DB-9 shell position and size are from the D-sub standard (the drawing shows the mini-DIN option);
+  internal flow path not drawn
+render: render.png (cad/library/swagelok/_write_yaml.py --render)

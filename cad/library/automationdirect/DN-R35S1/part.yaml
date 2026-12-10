@@ -1,0 +1,24 @@
+part_number: DN-R35S1
+vendor: AutomationDirect
+manufacturer: AutomationDirect (DINnector)
+description: DIN rail, 35 mm x 7.5 mm, slotted, 1 m, steel (package of 10)
+link: https://www.automationdirect.com/pn/DN-R35S1
+price_usd: {value: 42.50, basis: fetched, date: 2026-12-10, note: "package of 10 one-meter rails"}
+used_in: [control/bom-control.csv E821]
+frame: >-
+  X along the rail from x = 0; Y across it (centerline y = 0); Z out of the panel. Back on the panel at
+  z = -7.5, front (top-hat) face at z = 0, where devices' rail_seat datums land.
+vendor_cad:
+  terms: "AutomationDirect publishes a 2D drawing (DXF/PDF) but no STEP for DN-R35S1 (checked 2026-12-10)."
+  files: []
+drawing:
+  url: https://ftp.automationdirect.com/support/drawings/2d/DN-R35S1.zip (DN-R35S1.pdf); https://cdn.automationdirect.com/static/specs/cutsheet/DN-R35S1_cutsheet.pdf
+reconstruction:
+  - {feature: "width x height x thickness", value_mm: "35.0 x 7.5 x 1.0", source: "AutomationDirect drawing DN-R35S1; EN 60715", confidence: "high"}
+  - {feature: "inside width of the base", value_mm: "27.0", source: "drawing DN-R35S1", confidence: "high"}
+  - {feature: "slots", value_mm: "6.3 x 18.0 on 25.0 pitch", source: "drawing DN-R35S1", confidence: "high"}
+  - {feature: "slot start", value_mm: "12.5 from the cut end", source: "agent choice for cut lengths (half a pitch)", confidence: "medium"}
+datums:
+  front_face: {origin: [0, 0, 0], normal: [0, 0, 1]}
+  back_face: {origin: [0, 0, -7.5], normal: [0, 0, -1]}
+  first_slot: {origin: [12.5, 0, -7.5], normal: [0, 0, -1]}

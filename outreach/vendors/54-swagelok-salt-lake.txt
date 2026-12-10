@@ -1,0 +1,43 @@
+To: Sales, Swagelok Salt Lake, Bluffdale, Utah (authorized sales and service center: https://saltlake.swagelok.com)
+Subject: Gas manifold parts and a leak-tested gas panel for a small CVD system (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+We need four or five gas lines (hydrogen, ethylene, argon or helium, and a water-vapor line) with
+normally closed pneumatic valves that a hardware interlock controls. Part of the proposal is
+showing what can be bought and what has to be built, so "we don't offer that" is a useful answer
+too.
+
+Could you tell us:
+
+1. Which of your products (valves, regulators, fittings and assemblies) fits, with the full model
+   or configuration code, and its key specifications for normally closed pneumatic DP-series
+   diaphragm valves, check valves, filters, regulators and fittings for 1/4 inch lines at a few
+   slm.
+2. What you could supply beyond the standard product: building and helium-leak-testing the gas
+   panel as a custom assembly (to what leak rate), and an excess-flow device sized for a few slm.
+   Have you done anything similar, for example a gas panel for a university CVD or hydrogen
+   system?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether position indicators with a documented electrical interface are available for the
+   actuated valves, so our software can log each valve's state, and whether leak-test records can
+   be exported as data.
+5. Where it is made.
+6. Whether STEP models and dimensioned drawings are available.
+7. Dates for tube-fitting training for the students who will build the panel.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

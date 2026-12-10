@@ -1,0 +1,210 @@
+{
+ "question": "Question: in a hot-wall tube CVD reactor of the size a lab builds (1- or 2-inch quartz tube, 30 cm hot zone, 700-850 C, 1 atm, a few hundred to a few thousand sccm of ethylene, hydrogen and argon or helium), is the flow laminar, does buoyancy stir it, how long is the gas hot before it reaches the substrate, and how far does ethylene decompose on the way? Decides whether reactor CFD and a gas preheater belong in the instrument and its simulation plan (simulation skill, model B), and gives the growth-system task numbers to check its reactor choice against.",
+ "check_argon_density_rel_error": 5.006506617877271e-05,
+ "results": [
+  {
+   "case": "1-inch tube, C2H4/H2/Ar 100/100/300 sccm, 750 C",
+   "inputs": {
+    "name": "1-inch tube, C2H4/H2/Ar 100/100/300 sccm, 750 C",
+    "D_mm": 22.0,
+    "L_hot_cm": 30.0,
+    "T_C": 750.0,
+    "flows": {
+     "C2H4": 100,
+     "H2": 100,
+     "AR": 300
+    }
+   },
+   "density_kg_m3": 0.3571352252349423,
+   "viscosity_Pa_s": 4.811538714895536e-05,
+   "Pr": 0.5908958738750654,
+   "actual_flow_cm3_s": 31.214534138751603,
+   "mean_velocity_cm_s": 8.21148331321163,
+   "residence_time_s": 3.6534203207515947,
+   "Re": 13.408895274386351,
+   "thermal_entrance_length_mm": 8.715586979943533,
+   "Gr_inlet": 24784.91641731972,
+   "Gr_over_Re2": 137.84831470217878,
+   "inlet_wall_minus_gas_K": 700.0,
+   "qualitative_C2H4_conversion": 0.14632699860079612,
+   "qualitative_top_products_mole_fraction": {
+    "C2H6": 0.0342186466938402,
+    "CH4": 0.00211204583470697,
+    "C2H2": 0.0008538334741690983,
+    "C3H8": 1.3967071866423586e-05,
+    "C2H5": 4.6680885882996e-06
+   }
+  },
+  {
+   "case": "1-inch tube, C2H4/H2 200/300 sccm (no carrier), 750 C",
+   "inputs": {
+    "name": "1-inch tube, C2H4/H2 200/300 sccm (no carrier), 750 C",
+    "D_mm": 22.0,
+    "L_hot_cm": 30.0,
+    "T_C": 750.0,
+    "flows": {
+     "C2H4": 200,
+     "H2": 300
+    }
+   },
+   "density_kg_m3": 0.14806628241530864,
+   "viscosity_Pa_s": 2.911686691611702e-05,
+   "Pr": 0.4873868544063127,
+   "actual_flow_cm3_s": 31.214534138751603,
+   "mean_velocity_cm_s": 8.21148331321163,
+   "residence_time_s": 3.6534203207515947,
+   "Re": 9.186621568081842,
+   "thermal_entrance_length_mm": 4.9251824475574555,
+   "Gr_inlet": 12047.114105785698,
+   "Gr_over_Re2": 142.74843999980143,
+   "inlet_wall_minus_gas_K": 700.0,
+   "qualitative_C2H4_conversion": 0.3365658491378808,
+   "qualitative_top_products_mole_fraction": {
+    "C2H6": 0.2132864529695245,
+    "CH4": 0.01650607815931985,
+    "C2H2": 0.0011511523006035114,
+    "C3H8": 8.918809430617817e-05,
+    "C2H5": 1.326974069900507e-05
+   }
+  },
+  {
+   "case": "1-inch tube, C2H4/H2/Ar 100/400/500 sccm, 800 C",
+   "inputs": {
+    "name": "1-inch tube, C2H4/H2/Ar 100/400/500 sccm, 800 C",
+    "D_mm": 22.0,
+    "L_hot_cm": 30.0,
+    "T_C": 800.0,
+    "flows": {
+     "C2H4": 100,
+     "H2": 400,
+     "AR": 500
+    }
+   },
+   "density_kg_m3": 0.26784961223582293,
+   "viscosity_Pa_s": 5.0800746391141244e-05,
+   "Pr": 0.4686383209795422,
+   "actual_flow_cm3_s": 65.479895051559,
+   "mean_velocity_cm_s": 17.225535488585376,
+   "residence_time_s": 1.7416004291930267,
+   "Re": 19.980959579657796,
+   "thermal_entrance_length_mm": 10.300227683868023,
+   "Gr_inlet": 10606.544718775782,
+   "Gr_over_Re2": 26.566922254861538,
+   "inlet_wall_minus_gas_K": 700.0,
+   "qualitative_C2H4_conversion": 0.257607782947913,
+   "qualitative_top_products_mole_fraction": {
+    "C2H6": 0.023014854855242708,
+    "CH4": 0.008305952973833566,
+    "C2H2": 0.0011735337620281633,
+    "C3H8": 1.0270560007429541e-05,
+    "C2H5": 5.051753000963319e-06
+   }
+  },
+  {
+   "case": "2-inch tube, C2H4/H2/Ar 400/400/1200 sccm, 750 C",
+   "inputs": {
+    "name": "2-inch tube, C2H4/H2/Ar 400/400/1200 sccm, 750 C",
+    "D_mm": 46.0,
+    "L_hot_cm": 30.0,
+    "T_C": 750.0,
+    "flows": {
+     "C2H4": 400,
+     "H2": 400,
+     "AR": 1200
+    }
+   },
+   "density_kg_m3": 0.3571352252349423,
+   "viscosity_Pa_s": 4.811538714895536e-05,
+   "Pr": 0.5908958738750654,
+   "actual_flow_cm3_s": 124.85813655500641,
+   "mean_velocity_cm_s": 7.512963938741832,
+   "residence_time_s": 3.9930978299123834,
+   "Re": 25.651799655347805,
+   "thermal_entrance_length_mm": 34.86234791977414,
+   "Gr_inlet": 226565.0473700444,
+   "Gr_over_Re2": 344.31602232955925,
+   "inlet_wall_minus_gas_K": 700.0,
+   "qualitative_C2H4_conversion": 0.1584739692625926,
+   "qualitative_top_products_mole_fraction": {
+    "C2H6": 0.0368057190535763,
+    "CH4": 0.002630446992171467,
+    "C2H2": 0.0009777414583290829,
+    "C3H8": 1.690842619068743e-05,
+    "C2H5": 4.83737453037879e-06
+   }
+  },
+  {
+   "case": "2-inch tube, C2H4/H2/Ar 100/100/300 sccm, 750 C (low flow)",
+   "inputs": {
+    "name": "2-inch tube, C2H4/H2/Ar 100/100/300 sccm, 750 C (low flow)",
+    "D_mm": 46.0,
+    "L_hot_cm": 30.0,
+    "T_C": 750.0,
+    "flows": {
+     "C2H4": 100,
+     "H2": 100,
+     "AR": 300
+    }
+   },
+   "density_kg_m3": 0.3571352252349423,
+   "viscosity_Pa_s": 4.811538714895536e-05,
+   "Pr": 0.5908958738750654,
+   "actual_flow_cm3_s": 31.214534138751603,
+   "mean_velocity_cm_s": 1.878240984685458,
+   "residence_time_s": 15.972391319649534,
+   "Re": 6.412949913836951,
+   "thermal_entrance_length_mm": 8.715586979943534,
+   "Gr_inlet": 226565.0473700444,
+   "Gr_over_Re2": 5509.056357272948,
+   "inlet_wall_minus_gas_K": 700.0,
+   "qualitative_C2H4_conversion": 0.2294743415709407,
+   "qualitative_top_products_mole_fraction": {
+    "C2H6": 0.042280265074611634,
+    "CH4": 0.0211849101372437,
+    "C2H2": 0.0029366505286150136,
+    "C3H8": 5.7174033108834364e-05,
+    "C2H5": 4.403398751792998e-06
+   }
+  },
+  {
+   "case": "BYU published recipe: 24 mm tube, C2H4/H2 338/311 sccm, 750 C",
+   "inputs": {
+    "name": "BYU published recipe: 24 mm tube, C2H4/H2 338/311 sccm, 750 C",
+    "D_mm": 24.0,
+    "L_hot_cm": 30.0,
+    "T_C": 750.0,
+    "flows": {
+     "C2H4": 338,
+     "H2": 311
+    }
+   },
+   "density_kg_m3": 0.18553096930234314,
+   "viscosity_Pa_s": 2.9379893767933528e-05,
+   "Pr": 0.508891625225928,
+   "actual_flow_cm3_s": 40.51646531209958,
+   "mean_velocity_cm_s": 8.956105181988834,
+   "residence_time_s": 3.3496703522789653,
+   "Re": 13.57364915241489,
+   "thermal_entrance_length_mm": 8.289019652902745,
+   "Gr_inlet": 24315.510843164153,
+   "Gr_over_Re2": 131.9745406560211,
+   "inlet_wall_minus_gas_K": 700.0,
+   "qualitative_C2H4_conversion": 0.2077522025801386,
+   "qualitative_top_products_mole_fraction": {
+    "C2H6": 0.21303643686364046,
+    "CH4": 0.013905221788036177,
+    "C2H2": 0.001759109019175524,
+    "C3H8": 0.00012809141647650957,
+    "C2H5": 1.5659258444454765e-05
+   }
+  }
+ ],
+ "versions": {
+  "python": "3.12.16",
+  "cantera": "3.2.0",
+  "numpy": "2.5.5"
+ },
+ "commit": "f3583d0",
+ "run_time_s": 2.08,
+ "validation": "hand calculation; not validated"
+}

@@ -1,0 +1,41 @@
+To: Sales, Infinity Photo-Optical (contact page: https://infinity-usa.com/support/contact/)
+Subject: Long-distance microscope for a side view of growing CNT forests (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+We want a side view of the forest edge from outside the furnace, 150 to 300 mm away through a
+quartz tube or a flat viewport. It should follow height to a few micrometers as the forest grows
+to 0.1 to 2 mm. Part of the proposal is showing what can be bought and what has to be built, so
+"we don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your long-distance microscopes (a KX InfiniMax with an MX-3 objective, or a K2
+   DistaMax with a CF-1/B) fits, with the full model or configuration code, and its key
+   specifications for measured resolution in micrometers at 150 to 300 mm with a 2/3 or 1.1 inch
+   sensor, depth of field, and image quality through a curved quartz tube.
+2. What you could supply beyond the standard product: a motorized or encoded focus to follow a
+   rising forest top, and a mount near a furnace shell. Have you done anything similar, for
+   example remote viewing into vacuum chambers?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run a motorized focus, if you offer one: is there a documented
+   interface (API, SDK or command protocol), at what cost, and can raw data be exported in an open
+   format?
+5. Where it is made.
+6. Whether STEP models and dimensioned drawings are available.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

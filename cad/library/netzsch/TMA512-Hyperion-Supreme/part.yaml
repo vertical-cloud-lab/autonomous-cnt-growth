@@ -1,0 +1,53 @@
+# NETZSCH TMA 512 Hyperion Supreme (BOM M92): sources and facts only, not modeled.
+vendor: NETZSCH-Geraetebau GmbH
+model: TMA 512 Hyperion Supreme
+part_number: "TMA 512 Hyperion Supreme with the SiC furnace and the H2Secure box (NETZSCH's order code is not public)"
+bom_line: M92
+link: https://analyzing-testing.netzsch.com/en/products/thermomechanical-analysis-tma/tma-512-hyperion-supreme
+status: >-
+  Not reconstructed. NETZSCH publishes no external dimensions for the TMA 512 (brochure and
+  technical specifications checked 2026-12-10), no CAD and no dimensioned drawing, so a model scaled
+  from photos would have no absolute size. The list under `needed` would unblock it.
+why_this_model: >-
+  M92 asks for pushrod penetration and 3-point bending from 1 mN to 4 N over 5 mm in up to 100 %
+  hydrogen. The Supreme reaches 4 N without added weights (the Select 3 N) and has the 5000 um
+  range, and with the SiC furnace and the H2Secure box it runs in hydrogen up to 100 % (S1 p.5, p.9).
+cad_source:
+  level: none
+  note: "No vendor CAD, no drawing, no published dimensions. Nothing of NETZSCH's is committed; the PDFs are cited by URL and sha256."
+sources:
+  - id: S1
+    what: "NETZSCH brochure, TMA 512 Hyperion Series, English (0426), 25 pages"
+    url: https://analyzing-testing.netzsch.com/_Resources/Persistent/c/c/7/a/cc7aeb35bec3058eecf40f9c45b0a077ad7a534a/TMA_512_Hyperion_en_web.pdf
+    sha256: 09893a4b50b284e1f0a78fbf0f0afb11336a1c282e65f91ff23fa1932f7bde82
+  - id: S1-de
+    what: "the same brochure in German (the link on BOM line M92)"
+    url: https://analyzing-testing.netzsch.com/_Resources/Persistent/1/6/4/f/164f0cae5deb700bb483008c2362609674575889/TMA_512_Hyperion_de_web.pdf
+    sha256: d4cd190216d8c96c618d8b9b31c0ca7444915a495be4079d4188c18def67616f
+  - id: S2
+    what: "NETZSCH Technical Specifications, TMA 512 Hyperion Series (one page)"
+    url: https://analyzing-testing.netzsch.com/_Resources/Persistent/2/7/b/0/27b0844f8d0f882719b0891d0e441676585e8f03/Technical_Specifications_en_TMA_512_Hyperion_Series.pdf
+    sha256: 584de137562693df07956c0a842574abe585b9079e118746c9281aac57b6a9e7
+facts:
+  design: {value: "top-loading", source: S2}
+  furnace_hoist: {value: "double, motorized (Supreme); single, motorized on the Select (double optional)", source: S2}
+  furnaces: {value: "steel -150 to 1000 C; IC with Intracooler -70 to 450 C; SiC RT to 1500/1600 C; copper -150 to 500 C and water vapor RT to 1250 C (Supreme only)", source: "S1 p.4"}
+  furnace_change: {value: "with two furnaces, changing to the second one takes a few minutes", source: "S1 p.5"}
+  force: {value: "0.001 N to 4 N without added weights (Select: 3 N); resolution < 0.01 mN", source: S2}
+  measuring_ranges: {value: "500 um (+/-250 um) at 0.125 nm; 5000 um (+/-2500 um) at 1.25 nm", source: S2}
+  modes: {value: "expansion, penetration, 3-point bending, tension", source: S2}
+  sample_3pb: {value: "length 24 mm, width 5 mm, free bending length 5, 10 or 20 mm", source: "S1 p.7"}
+  sample_tension: {value: "length 30 mm, width 6 or 8 mm, thickness 1 mm", source: "S1 p.7"}
+  sample_holders: {value: "fused silica to 1100 C, alumina to 1600 C", source: S2}
+  hydrogen: {value: "up to 100 % H2 with the SiC furnace and the H2Secure box. H2 from a generator or cylinder is connected to the special H2 gas inlet, with rated safety valves; the TMA exhaust gas flow is monitored for H2 and O2; the H2Secure box is the central communication box", source: "S1 p.5, p.9"}
+  atmospheres: {value: "inert, oxidizing, reducing, vacuum; vacuum-tight connections; MFC for up to four gases on the Supreme", source: "S1 p.5, S2"}
+  interface: {value: "touch display that starts a measurement prepared in Proteus; LED light bar that shows the status from a distance", source: "S1 p.4, p.6"}
+needed:
+  - "External dimensions and mass, the furnace hoist travel and the sample height with the furnace raised: NETZSCH's installation or site-preparation sheet."
+  - "A dimensioned view or CAD of the measuring head and the 3-point bending holder."
+  - "Whether the hydrogen rating extends to hydrocarbons (C2H2, C2H4) at growth temperature (BOM M92 note)."
+  - "Whether Proteus can start a stored method from a command line or API once a robot has loaded the sample."
+automation_notes:
+  - "The furnace hoist is motorized, so software can raise the furnace for a robot. The DMA 850's hood is swung by hand (cad/library/ta-instruments/DMA850)."
+  - "The 3-point specimen is 24 x 5 mm with a 5, 10 or 20 mm free length, so REQ-507 foils would be cut to that size; the DMA 850 takes the span plus an overhang."
+  - "Hydrogen to 100 % covers a growth-gas check that the DMA 850 cannot do (its purge gases are air, N2, Ar and He)."

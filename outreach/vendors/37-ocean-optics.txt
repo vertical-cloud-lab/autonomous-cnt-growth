@@ -1,0 +1,41 @@
+To: Sales, Ocean Optics (quote request: https://www.oceanoptics.com/contact-us/quote-request/)
+Subject: 532 nm Raman bundle for in-situ CNT forest growth (BYU, NSF instrumentation proposal)
+
+Hello,
+
+I'm writing from Brigham Young University, where we're preparing a National Science Foundation
+Major Research Instrumentation proposal (due January 29, 2027; PI Rob Davis, BYU Physics and
+Astronomy). The instrument grows carbon nanotube forests by thermal chemical vapor deposition at
+about 650 to 800 °C in ethylene and hydrogen. It measures each forest as it grows and tests it
+mechanically in place. A robot moves the samples, and software picks the next experiment. We'll
+build and integrate it at BYU.
+
+We want Raman spectra of each forest while it grows at 650 to 800 °C, through a fused-silica
+window 50 to 300 mm away, every 1 to 10 s. Part of the proposal is showing what can be bought and
+what has to be built, so "we don't offer that" is a useful answer too.
+
+Could you tell us:
+
+1. Which of your Raman products (a QE Pro Raman 532 with an ORL-532 laser and an ORP-532 probe)
+   fits, with the full model or configuration code, and its key specifications for the starting
+   wavenumber at 532 nm (does it reach about 100 cm⁻¹?), resolution after a slit or grating change
+   that keeps 100 to 3000 cm⁻¹, and the fastest spectrum rate.
+2. What you could supply beyond the standard product: a 532 nm non-contact lens with 50 to 300 mm
+   working distance, and how close the 325 °C probe can sit to an 800 °C window. Have you done
+   anything similar, for example Ocean spectrometers run from Python in lab automation, such as
+   the Science Jubilee platform?
+3. An itemized budgetary quote, with any academic discount, and the lead time after order. NSF
+   asks for representative quotes with the proposal; this is not a purchase order and makes no
+   commitment to buy.
+4. Whether our own software can run the spectrometer and laser through OceanDirect on Linux: is
+   there a documented interface (API, SDK or command protocol), at what cost, and can raw data be
+   exported in an open format?
+5. Where they are made.
+6. Whether STEP models and dimensioned drawings are available.
+
+A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University
