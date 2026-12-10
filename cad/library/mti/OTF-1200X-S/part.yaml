@@ -173,7 +173,7 @@ video:
   url: https://www.youtube.com/watch?v=GMMlsgx45PM
   id: GMMlsgx45PM
   privacy: unlisted (preliminary)
-  what: "turntable closed, lid swing 0 to 90 deg, the datums above, lid closing; furnace and TQ25D1000 cut to 750 mm; rendered at commit 14b52aa, before the split-face plates were added (the only change since)"
+  what: "turntable closed, lid swing 0 to 90 deg, the datums above, lid closing; furnace and TQ25D1000 cut to 750 mm; rendered at commit 14b52aa, before the split-face plates were added (the only geometry change since)"
   playlist: "Autonomous CNT growth instrument: design progression (add by hand; the upload token cannot edit playlists)"
 
 build:
