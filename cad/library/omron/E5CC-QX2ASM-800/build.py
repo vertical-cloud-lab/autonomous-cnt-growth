@@ -61,6 +61,9 @@ ADAPTER_LUG_R = 3.0          # round on the bar's outer corner at the lug (front
 FRAME_H = 49.8               # adapter frame outer height (front view band to +/-24.95, rear +/-24.7; +/-0.15)
 FRAME_SETBACK = 3.75         # frame starts this far behind the panel's back face (side view u 7.64; the bars reach the panel)
 ADAPTER_SCREWS = ((-20.6, 26.0), (20.95, -26.2))   # front view: upper left and lower right (rear view: mirrored)
+ADAPTER_HAND = "drawing"     # "drawing": the adapter as Omron draws it (above). "mirrored": its mirror image in x
+                             # (screws upper right and lower left), as on the unit in EPSTEC's clip; see
+                             # recon/adapter_hand.py. The envelope and datums are the same either way.
 SCREW_HEAD = (5.0, 2.5)      # pan head diameter and height (side view)
 SCREW_PROUD = 4.9            # screw head's rear face behind the adapter's rear face (side view u 23.0 to 27.9)
 FRONT_HOUSING = 26.5         # full 44.8 section from the bezel back face (side view)
@@ -136,6 +139,8 @@ def drawing(panel_t: float = PANEL_T, cover: bool = False) -> cq.Workplane:
         adapter = adapter.union(libcad.cyl(2.8, za - ADAPTER_D, za - ADAPTER_D + 3, x, y))
         adapter = adapter.union(libcad.cyl(1.25, za - ADAPTER_D - SCREW_PROUD + ht, za - ADAPTER_D, x, y))
         adapter = adapter.union(libcad.cyl(hd / 2, za - ADAPTER_D - SCREW_PROUD, za - ADAPTER_D - SCREW_PROUD + ht, x, y))
+    if ADAPTER_HAND == "mirrored":      # the frame is symmetric in x, so only the bars and screws change sides
+        adapter = adapter.mirror("YZ")
     parts = [bezel.val(), packing.val(), body.val(), adapter.val()]
     if cover:
         c = COVER_H / 2

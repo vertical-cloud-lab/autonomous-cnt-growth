@@ -43,6 +43,9 @@ Sources, numbers and every check result are in [`part.yaml`](part.yaml); the scr
    the approach shot that holds frame 450 (1542 in an earlier run), against 1500 (1500 to 1800) from the silhouette
    profile. `recon/sfm_multiview.py` then places the CAD once, at the silhouette pose for the SfM focal length, and
    carries it to six other frames of that shot by the recovered camera motion, with one scale for all of them.
+8. **Adapter handedness.** `build.py`'s `ADAPTER_HAND` builds Omron's adapter (`drawing`, the default) or its
+   mirror image in x (`mirrored`). `recon/adapter_hand.py` scores both on frame 450 and the seven SfM frames with
+   nothing refitted: the IoU, and a vote in the pixels where the two models differ.
 
 ## Results
 
@@ -53,6 +56,7 @@ Sources, numbers and every check result are in [`part.yaml`](part.yaml); the scr
 | Frame, front straight-on (V1 0:36) | 0.941 (0.961 at the short end of f) | reprojection 1.1 px RMS (0.28 mm); face-inset line within 0.32 mm, keys within 0.3 mm across |
 | Frame, oblique (V2 0:07.50), adapter clipped | 0.947 (0.956 with the adapter) | boundary mean 2.7 px (0.29 mm), 95th percentile 12.8 px (1.36 mm); keys 6.2 px RMS (0.66 mm), 1.3 / 2.2 / 4.4 / 7.8 / 10.2 px; f 1500 px (1500 to 1800) |
 | SfM, CAD carried to six other frames of the shot (adapter in) | 0.928 to 0.952 (reference 0.954) | one scale for all frames (8.24 mm per SfM unit, 5 % from the depth estimate); f 1524 px self-calibrated |
+| Adapter as drawn vs mirrored, 8 frames (adapter in) | mean 0.946 vs 0.950; the mirrored one better in 5 | pixel-weighted vote 0.69 for the mirrored; frame 450 and the shot's last four frames +0.004 to +0.013, its first three −0.004 to −0.008 |
 
 The straight-on frame does not constrain the focal length: the unit is seen straight on and only its front
 stands out of the panel. The oblique frame does (f 1500 px, 1500 to 1800 within 0.002 IoU; SfM gives 1524 to 1542), and it checks the
@@ -77,10 +81,21 @@ covers), so neither is taken as a change.
 - The rear view's own scale is about 0.7 % smaller than the front view's, so the model's outline sits about
   0.3 mm outside the drawn rear view all round; the front view's scale (from the 48 bezel) is kept.
 - The straight-on video is 480p, so it checks nothing finer than 0.5 mm, and it cannot fix the focal length.
-- The adapter in the oblique frame has its visible screw at the upper right (back-projected x 20.7, y 24.6 mm):
-  the model's upper screw mirrored in x, (20.6, 26.0), reprojects 9.2 px from it, the modeled screws 235 and
-  375 px. The drawing's front and rear views agree with each other, so the reading stands. The screw's head is
-  at the rear (backed out on this loose unit), so the adapter is not on back to front; half a turn about the
-  unit's axis keeps the drawing's diagonal, and a quarter turn puts a screw 67 px from the one seen. So this
-  unit's adapter has its screws on the other diagonal. The model keeps the drawing; a second unit or Omron's
-  own adapter drawing would settle it. The video's adapter is white.
+- **The adapter's handedness.** Omron's drawing has the screws upper left and lower right, facing the front, and
+  its front and rear views agree. The unit in EPSTEC's clip has the mirror image, seen in four shots:
+  - the approach shot's screw at the upper right (back-projected x 20.7, y 24.6 mm; the drawing's upper screw
+    mirrored lands 9.2 px from it, the modeled screws 235 and 375 px). Its head is at the rear (backed out on
+    this loose unit), so the adapter is not on back to front; half a turn about the axis keeps the drawing's
+    diagonal, and a quarter turn misses by 67 px;
+  - the front pan ([0:13](https://www.youtube.com/watch?v=4DD5BkDlc2Q&t=13s)): the lower-left screw's tip, the top
+    bar from about x −15 to the right edge and the bottom bar from the left edge to about +17 (the drawing has
+    −24 to 17.1 on top and −17.1 to 24 below);
+  - the two side zooms ([0:13.4](https://www.youtube.com/watch?v=4DD5BkDlc2Q&t=13s) and
+    [0:22.0](https://www.youtube.com/watch?v=4DD5BkDlc2Q&t=22s)): one screw on the near side of each, at the bottom
+    with the front on the right and at the top with the front on the left. The drawn diagonal gives the opposite
+    in both, whichever side is up.
+
+  The silhouettes lean the same way but are mixed (Results), since the clip's adapter also differs in shape (its
+  top bar is T-shaped). The model keeps Omron's drawing; set `ADAPTER_HAND = "mirrored"` if the delivered unit
+  matches the clip. The envelope, datums and screw access from behind the panel are the same either way. The
+  video's adapter is white.

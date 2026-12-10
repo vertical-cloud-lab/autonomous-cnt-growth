@@ -1,0 +1,72 @@
+{
+ "part": "omron/E5CC-QX2ASM-800",
+ "check": "adapter handedness on EPSTEC's clip (see the docstring)",
+ "video": "https://www.youtube.com/watch?v=4DD5BkDlc2Q",
+ "frames": {
+  "450 (photo_oblique pose, f 1500)": {
+   "sam_score": 0.984,
+   "iou_drawing": 0.9561,
+   "iou_mirrored": 0.9664,
+   "differing_px": 6672,
+   "vote_mirrored": 0.785
+  },
+  "449 (SfM f023.png, f 1523.7)": {
+   "sam_score": 0.984,
+   "iou_drawing": 0.9543,
+   "iou_mirrored": 0.9647,
+   "differing_px": 6559,
+   "vote_mirrored": 0.792
+  },
+  "321 (SfM f000.png, f 1523.7)": {
+   "sam_score": 0.985,
+   "iou_drawing": 0.9277,
+   "iou_mirrored": 0.9193,
+   "differing_px": 2238,
+   "vote_mirrored": 0.17
+  },
+  "354 (SfM f006.png, f 1523.7)": {
+   "sam_score": 0.983,
+   "iou_drawing": 0.942,
+   "iou_mirrored": 0.9352,
+   "differing_px": 3057,
+   "vote_mirrored": 0.268
+  },
+  "388 (SfM f012.png, f 1523.7)": {
+   "sam_score": 0.984,
+   "iou_drawing": 0.9509,
+   "iou_mirrored": 0.9473,
+   "differing_px": 3930,
+   "vote_mirrored": 0.398
+  },
+  "421 (SfM f018.png, f 1523.7)": {
+   "sam_score": 0.984,
+   "iou_drawing": 0.9516,
+   "iou_mirrored": 0.9551,
+   "differing_px": 5076,
+   "vote_mirrored": 0.613
+  },
+  "483 (SfM f029.png, f 1523.7)": {
+   "sam_score": 0.984,
+   "iou_drawing": 0.9447,
+   "iou_mirrored": 0.9575,
+   "differing_px": 8638,
+   "vote_mirrored": 0.832
+  },
+  "516 (SfM f035.png, f 1523.7)": {
+   "sam_score": 0.985,
+   "iou_drawing": 0.9385,
+   "iou_mirrored": 0.9516,
+   "differing_px": 9577,
+   "vote_mirrored": 0.839
+  }
+ },
+ "summary": {
+  "frames": 8,
+  "mirrored_better_iou": 5,
+  "mean_iou_drawing": 0.9457,
+  "mean_iou_mirrored": 0.9496,
+  "mean_vote_mirrored": 0.587,
+  "vote_mirrored_pixel_weighted": 0.689,
+  "note": "the SfM scale was picked with the drawn adapter in the model (sfm_multiview.py), which if anything favors it"
+ }
+}
