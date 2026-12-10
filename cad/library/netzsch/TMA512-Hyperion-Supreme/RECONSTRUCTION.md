@@ -59,7 +59,24 @@ URL and timestamp.
    - the holder tube, Ø15 ± 1.5 mm, with its rim 40 ± 3 mm under the furnace's underside;
    - the pushrod's dark tip, about 6 mm above the rim;
    - a stainless neck, Ø28.2 x 25.4 ± 1 mm, under each furnace's bore.
-6. **Structure from motion** (parallel job; clouds and frames kept in `/tmp`). COLMAP 3.12 ran on 44
+6. **Gas connections and the H2Secure box** (`fit/v2_h2box.py`). No source shows the rear panel, but
+   S1 p.9 says where two of the connections go. Hydrogen "is connected to the special H2 gas inlet on
+   the rear of the TMA with integrated safety valves", and the "TMA exhaust gas flow is monitored for H2
+   and O2 concentrations". The p.9 render shows how. A black controller with a touch screen (the
+   H2Secure Box, labeled HYD 005) stands on the bench left of the TMA with a ZIROX H2/O2 sensor box on
+   top. A tube runs from the sensor box to the left-side port. Projected through V2's fitted camera,
+   the model's port lands on that tube's fitting, so the port is most likely the gas outlet. Each box is
+   fitted as a block (corner, yaw, W, D, H) to edge readings through the same camera. The controller
+   stands on feet 14 mm tall in the render, so the fit runs at 8, 12 and 16 mm and carries the spread.
+   - **Controller:** 269.2 ± 1.9 x 296.1 ± 10.6 x 209.4 ± 1.6 mm plus feet, edge RMS 0.74 px.
+   - **Sensor box:** 158.3 ± 1.8 x 276.0 ± 17.7 x 121.0 ± 1.6 mm, edge RMS 0.30 px.
+   - **Silhouette:** IoU 0.89 against the render's alpha mask in the box region.
+
+   NETZSCH's STA H2Secure video (S8, 3:18) shows the same four-part set-up on the STA 509 Jupiter: a
+   supply cabinet, a gas-path column with an arm over the furnace, monitoring, and the box. The
+   Select's column cannot stand at the same place on a Supreme: the parked SiC furnace would overlap it
+   by 610 cm³ when swapped. So the model shows the column on the Select only.
+7. **Structure from motion** (parallel job; clouds and frames kept in `/tmp`). COLMAP 3.12 ran on 44
    frames of the V7 shot (S5 13:43.6 to 13:47.9 at 10 fps), with SIFT features, sequential matching and
    no masks. The move is almost a pure tilt: 12.7° of pitch, while the camera center moves only about
    2 % of the subject distance. The mapper therefore split the frames into five three-to-five-image
@@ -86,12 +103,12 @@ URL and timestamp.
    furnaces moving together. `fit/lift_track.json` keeps the pixel tracks of the SiC furnace's ring
    label against the static guard ring: the head rises at 61 px/s (25.7 mm/s) until the shot dissolves
    at 13:56.3, and is still rising then. That is 214 ± 10 mm of lift.
-7. **Model and checks** (`build.py`, `geom.py`). The body, plinth, feet, light bar, bezel, tilted
+8. **Model and checks** (`build.py`, `geom.py`). The body, plinth, feet, light bar, bezel, tilted
    screen, KF port, SiC furnace, steel furnace, furnace necks, measuring head, wire guard, hoist tower,
-   base block, lift column, sample holder, sample container, pushrod and the H2Secure gas column are
-   solids, each with its own name and color.
+   base block, lift column, sample holder, sample container, pushrod, the H2Secure gas column, the
+   H2Secure box with its sensor and tube are solids, each with its own name and color.
    The model has four states (closed, raised, swapped, raised and swapped) and two configurations
-   (Supreme, and the Select with the arm over its cap). `run_checks` runs 18 checks, among them:
+   (Supreme, and the Select with the arm over its cap). `run_checks` runs 19 checks, among them:
    - the published footprint;
    - the furnaces clearing each other and the tower;
    - the swivel axis inside the tower;
@@ -101,9 +118,10 @@ URL and timestamp.
    - the holder, the measuring head and the flange clearing each furnace when it is closed over them;
    - the raised furnace's neck clearing the pushrod tip (8.6 mm, the small gap seen at 7:50);
    - a vertical loading corridor over the holder with the furnaces turned part way (radius 37.9 mm at
-     33°).
+     33°);
+   - the H2Secure box clearing the instrument, closed and swapped, with its tube ending at the port.
 
-   All 18 pass.
+   All 19 pass.
 
 ## Per-view results
 
@@ -170,7 +188,7 @@ real unit's taller second furnace and its hose, which the model does not have.
 
 Each 1σ total combines the fit's own 1σ with a camera-model systematic, in quadrature. The fit's 1σ
 comes from the Jacobian, scaled by max(1, χ²/dof). The systematic is the largest shift a dimension
-makes when V7's intrinsics are tied to the structure-from-motion calibration (method step 6,
+makes when V7's intrinsics are tied to the structure-from-motion calibration (method step 7,
 `fit/sfm_check.py`). Relative 1σ is taken against the dimension itself for sizes, and against the
 600 mm body for positions.
 
@@ -259,8 +277,12 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
   S1 p.1 does not appear under the raised furnace at 0:09 or 7:50, where the real unit shows the
   stainless flange and the holder. The holder's length below the flange, the sample container and the
   3-point bending fixture are not seen.
-- **Rear panel, gas inlets, power, coolant and the H2Secure plumbing.** No source shows the back.
-  Nothing is modeled there; the KF port on the left side is the only connection with a position.
+- **Rear panel.** No source shows the back. S1 p.9 puts the H2 inlet with its safety valves there. The
+  purge and protective gas inlets (one MFC on the Supreme, upgradable to four gases), coolant and
+  power are not shown, and nothing is modeled there. The left-side port is the only connection with a
+  position, and its function (gas outlet) and size (KF25) are read, not stated.
+- **The H2Secure box's place and tube length.** Its size is measured, but its place is only where the
+  render puts it. The Supreme's H2Secure gas path is not shown.
 - **Small items:** the side buttons (seen in V7 only), the feet (small in every view), the KF clamp size
   (KF25 by eye), and the Select arm's front end.
 
@@ -276,7 +298,9 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
 | Loading corridor | furnaces lifted 200.9 mm and turned 33°: radius 37.9 mm clear over the holder, z 497.5 to 747.5; at least 10 mm from 28° to 42° |
 | Swapped parking | SiC furnace axis at (−275.9, 375.3); it overhangs the left side by 55 mm |
 | Tower footprint | x −154.4 to −66.4, y 431.8 to 593.9, top z 683.7 closed |
-| KF port | (−316, 350, 261.1), facing −x, KF25 (estimate) |
+| Left-side port | (−316, 350, 261.1), facing −x, KF25 (estimate); most likely the gas outlet, to the H2/O2 sensor with H2Secure |
+| H2 inlet | rear panel, with integrated safety valves (S1 p.9); position not shown |
+| H2Secure box | controller 269 x 296 mm, 221 mm tall on its feet, 342 mm with the sensor box; in the render 123 mm left of the body |
 
 The full list, with the feet plane, the front face and the screen center, is under `datums` in
 `part.yaml`.
@@ -292,6 +316,7 @@ python $D/fit/silhouette.py --refs /tmp/refs           # needs the reference ima
 python $D/fit/v9_hoist.py                              # raised-state pose and hoist
 python $D/fit/v9_silhouette.py --frame /tmp/frames/v9/t0009.00.png   # needs the S5 0:09 frame (not committed)
 python $D/fit/v9_furnace.py                            # the raised furnace's size
+python $D/fit/v2_h2box.py --alpha /tmp/refs/alpha/p09_x105_rgba.png   # the H2Secure box from S1 p.9
 python $D/fit/sfm_check.py                             # camera-model systematic (SfM intrinsics on V7)
 python $D/fit/make_part_yaml.py                        # part.yaml
 python $D/build.py --step $D/out --json                # checks, STEP files

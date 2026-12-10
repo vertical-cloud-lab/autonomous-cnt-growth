@@ -352,6 +352,52 @@ def h2_column(p: P) -> dict:
     return out
 
 
+def yaw_box(x0, y0, yaw_deg, lx0, lx1, ly0, ly1, z0, z1, fillet_y: float = 0.0) -> cq.Workplane:
+    """Box given in a local frame whose origin is (x0, y0) and whose x axis is turned yaw_deg about z; fillet_y rounds
+    the edges along the local y axis."""
+    b = box(lx0, lx1, ly0, ly1, z0, z1)
+    if fillet_y:
+        b = b.edges("|Y").fillet(fillet_y)
+    return b.rotate((0, 0, 0), (0, 0, 1), yaw_deg).translate((x0, y0, 0))
+
+
+def local_pt(x0, y0, yaw_deg, lx, ly, z):
+    c, s = math.cos(math.radians(yaw_deg)), math.sin(math.radians(yaw_deg))
+    return (x0 + c * lx - s * ly, y0 + s * lx + c * ly, z)
+
+
+def h2_box(p: P) -> dict:
+    """H2Secure Box (S1 p.9, fit/v2_h2box.py): the controller with its touch screen on four feet, the ZIROX H2/O2
+    sensor box on top, and the tube from the sensor box to the left-side port, whose exhaust it monitors."""
+    out = {}
+    x0, y0, yw, w, d = p.h2b_x0, p.h2b_y0, p.h2b_yaw, p.h2b_w, p.h2b_d
+    zf, zt = p.h2b_feet, p.h2b_feet + p.h2b_h
+    out["h2box_housing"] = Part(yaw_box(x0, y0, yw, 0, w, 0, d, zf, zt, fillet_y=4).val(), GRAYTUBE, "h2box_housing")
+    out["h2box_front"] = Part(yaw_box(x0, y0, yw, 6, w - 6, -2, 0.5, zf + 6, zt - 6).val(), DARK, "h2box_front")
+    sw, sh_top, sh_bot = 162.0, 46.0, 142.0     # touch screen: 162 x 96 mm, from the render's proportions
+    out["h2box_screen"] = Part(yaw_box(x0, y0, yw, (w - sw) / 2, (w + sw) / 2, -3, -1.5, zt - sh_bot, zt - sh_top).val(),
+                               GLASS, "h2box_screen")
+    feet = None
+    for lx, ly in ((25, 25), (w - 25, 25), (25, d - 25), (w - 25, d - 25)):
+        fx, fy, _ = local_pt(x0, y0, yw, lx, ly, 0)
+        c = cyl_z(20, 0, zf, fx, fy)
+        feet = c if feet is None else feet.union(c)
+    out["h2box_feet"] = Part(feet.val(), DARK, "h2box_feet")
+    zx0, zy0, zyw = p.zx_x0, p.zx_y0, p.zx_yaw
+    out["h2sensor_housing"] = Part(yaw_box(zx0, zy0, zyw, 0, p.zx_w, 0, p.zx_d, zt, zt + p.zx_h, fillet_y=3).val(),
+                                   GRAYP, "h2sensor_housing")
+    out["h2sensor_front"] = Part(yaw_box(zx0, zy0, zyw, 6, p.zx_w - 6, -1.5, 0.5, zt + 6, zt + p.zx_h - 6).val(),
+                                 CHARCOAL, "h2sensor_front")
+    a = cq.Vector(*local_pt(zx0, zy0, zyw, p.zx_w, 40.0, zt + p.zx_h - 25.0))
+    e = cq.Vector(-p.W / 2 - 30.0, p.kf_y, p.kf_z)          # end of the port's stub (kf_port in body_parts)
+    pts = [a, a + cq.Vector(40, 25, 5), cq.Vector(0.5 * (a.x + e.x) + 10, 0.5 * (a.y + e.y) + 20, 0.5 * (a.z + e.z) + 15),
+           e - cq.Vector(35, 0, 0), e]
+    path = cq.Workplane("XY").spline(pts, tangents=[cq.Vector(1, 0, 0), cq.Vector(1, 0, 0)], includeCurrent=False)
+    prof = cq.Workplane(cq.Plane(origin=a, xDir=cq.Vector(0, 1, 0), normal=cq.Vector(1, 0, 0))).circle(4.0)
+    out["h2_tube"] = Part(prof.sweep(path).val(), WHITE, "h2_tube")
+    return out
+
+
 # ------------------------------------------------------------------------------------------- assembly
 CARRIER = ("f1_", "f2_", "tower", "tower_cap", "bracket_")   # parts that lift with the hoist
 SWIVEL = ("f1_", "f2_", "bracket_")   # parts that also turn: the tower lifts without turning (S5 0:09, fit/v9_silhouette.py)
@@ -364,7 +410,8 @@ def build_parts(p: P = P(), state: str = "closed", h2: bool = False, config: str
     and 'swapped' (carrier turned so the parked furnace is over the sample; Supreme). lift (mm) and swivel (deg,
     about swivel_axis) override the state, for animation.
     config: 'supreme' (double hoist: SiC furnace over the sample, steel furnace parked; S1 p.1) or
-    'select' (one SiC furnace; S1 p.9, S6). h2: the H2Secure option's gas column."""
+    'select' (one SiC furnace; S1 p.9, S6). h2: the H2Secure option: its box (controller, sensor, tube to the
+    left-side port) and, on the Select, the gas-path column."""
     if config not in ("supreme", "select"):
         raise ValueError(config)
     fl, fs = STATES[state]
@@ -394,7 +441,9 @@ def build_parts(p: P = P(), state: str = "closed", h2: bool = False, config: str
         x0, x1, y0, y1, z_b, *_ = geom.tower_box(p)
         parts["lift_column"] = Part(cyl_z(p.lc_d, z_b - 1, z_b + lift + 1, sx, sy).val(), STEEL, "lift_column")
     if h2:
-        parts.update(h2_column(p))
+        parts.update(h2_box(p))
+        if config == "select":      # the gas-path column: shown only on the Select (S1 p.9, S6 0:21)
+            parts.update(h2_column(p))
     return parts
 
 
@@ -482,7 +531,21 @@ def datums(p: P = P()) -> dict:
                             "y": [round(geom.tower_box(p)[2], 1), round(geom.tower_box(p)[3], 1)],
                             "z_top": round(p.Hb + p.tw_h_above_deck, 1)},
         "tower_top": {"z": round(p.Hb + p.tw_h_above_deck, 1)},
-        "kf_port": {"point": [-p.W / 2 - 16.0, round(p.kf_y, 1), round(p.kf_z, 1)], "dir": [-1, 0, 0], "size": "KF25 (estimate)"},
+        "kf_port": {"point": [-p.W / 2 - 16.0, round(p.kf_y, 1), round(p.kf_z, 1)], "dir": [-1, 0, 0], "size": "KF25 (estimate)",
+                    "note": "left-side port; in the H2Secure set-up (S1 p.9) a tube runs from it to the H2/O2 sensor, so it "
+                            "is most likely the gas outlet (S1 p.9: the TMA's exhaust is monitored for H2 and O2)"},
+        "h2_inlet": {"where": "rear panel, position not shown in any source",
+                     "note": "S1 p.9: hydrogen from an H2 generator or cylinder \"is connected to the special H2 gas inlet on "
+                             "the rear of the TMA with integrated safety valves\"; the Supreme has one MFC, upgradable to "
+                             "four gases (S1 p.5)"},
+        "h2secure_box": {"size": [round(p.h2b_w, 1), round(p.h2b_d, 1), round(p.h2b_feet + p.h2b_h, 1)],
+                         "height_with_sensor": round(p.h2b_feet + p.h2b_h + p.zx_h, 1),
+                         "as_placed_in_S1_p9": {"front_left_corner": [round(p.h2b_x0, 1), round(p.h2b_y0, 1)],
+                                                "yaw_deg": round(p.h2b_yaw, 1)},
+                         "tube_to": "kf_port",
+                         "note": "W x D x H (incl. 12 mm feet) of the controller with its touch screen; the ZIROX H2/O2 "
+                                 "sensor box (158 x 276 x 121) sits on it. The render puts it 123 mm left of the body; "
+                                 "the tube's length is not known (fit/v2_h2box.py)"},
         "screen_center": {"point": [round(p.scr_x, 1),
                                     round((geom.screen_corners(p)[0][1] + geom.screen_corners(p)[2][1]) / 2, 1),
                                     round((geom.screen_corners(p)[0][2] + geom.screen_corners(p)[2][2]) / 2, 1)],
@@ -578,6 +641,16 @@ def run_checks(p: P = P(), verbose: bool = True):
           lc["clear_radius"] >= 25.0,
           f"clear radius {lc['clear_radius']:.1f} mm at a {lc['best_turn_deg']:.1f} deg turn; at least 10 mm from "
           f"{lc['turns_with_10mm_clear_deg'][0]:.0f} to {lc['turns_with_10mm_clear_deg'][1]:.0f} deg")
+    h2_hits = []
+    for st in ("closed", "swapped"):
+        hp = build_parts(p, st, h2=True)
+        hk = [k for k in hp if k.startswith(("h2box", "h2sensor", "h2_tube"))]
+        h2_hits.append(cq.Compound.makeCompound([hp[k].shape for k in hk]).intersect(
+            cq.Compound.makeCompound([hp[k].shape for k in hp if k not in hk])).Volume())
+    tube_end = hp["h2_tube"].shape.BoundingBox().xmax
+    check("H2Secure: the box and its sensor, placed as in S1 p.9, clear the instrument closed and swapped; the tube "
+          "ends at the left-side port", max(h2_hits) < 1.0 and abs(tube_end - (-p.W / 2 - 30.0)) < 0.5,
+          f"overlap {max(h2_hits):.1f} mm3; tube end x {tube_end:.1f} (port stub end {-p.W / 2 - 30.0:.1f})")
     return ok, rows
 
 
@@ -600,7 +673,7 @@ def export_step(p: P, out: Path) -> list:
     out.mkdir(parents=True, exist_ok=True)
     files = []
     for state, cfg, h2 in (("closed", "supreme", False), ("raised", "supreme", False), ("swapped", "supreme", False),
-                           ("closed", "select", True)):
+                           ("closed", "supreme", True), ("closed", "select", True)):
         parts = build_parts(p, state, h2=h2, config=cfg)
         assy = cq.Assembly(name=f"TMA512_{cfg}_{state}")
         for k, v in parts.items():

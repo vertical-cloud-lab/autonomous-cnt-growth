@@ -7,7 +7,7 @@
 
 Writes render.png (the library thumbnail) next to this file and, under out/, views.png (front, left and top
 orthographic views with the fitted dimensions and the swing envelope), states.png (closed, raised, swapped,
-and the Select with the H2Secure column) and turntable.gif. Every image is a render of a reconstruction, not a
+and the Select with the H2Secure option) and turntable.gif. Every image is a render of a reconstruction, not a
 photo, and says so.
 """
 from __future__ import annotations
@@ -208,11 +208,12 @@ def render_states(p, out: Path, rev: str):
     W, H = 900, 760
     rows = [("closed", "supreme", False, "Closed (S1 p.1)"), ("raised", "supreme", False, "Raised"),
             ("swapped", "supreme", False, "Swapped: steel furnace active, SiC parked left"),
-            ("closed", "select", True, "Select with the H2Secure column (S1 p.9)")]
+            ("closed", "select", True, "Select with H2Secure: gas column, box and sensor (S1 p.9)")]
     tiles = []
     for st, cfg, h2, label in rows:
         ms = meshes(B.build_parts(p, st, h2=h2, config=cfg))
-        img, pl, _ = shot(ms, orbit(-30, 20, d=2500, c=(-60, 300, 330)), W, H)
+        cam = orbit(-30, 20, d=3000, c=(-230, 300, 300)) if h2 else orbit(-30, 20, d=2500, c=(-60, 300, 330))
+        img, pl, _ = shot(ms, cam, W, H)
         pl.close()
         tiles.append(stamp(img, label, [], 22))
     sheet = Image.new("RGB", (4 * W, H + 70), "white")

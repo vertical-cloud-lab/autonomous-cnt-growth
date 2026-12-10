@@ -20,8 +20,11 @@ sources:
 - {id: S1, what: 'NETZSCH brochure, TMA 512 Hyperion Series, English (0426), 25 pages', url: 'https://analyzing-testing.netzsch.com/_Resources/Persistent/c/c/7/a/cc7aeb35bec3058eecf40f9c45b0a077ad7a534a/TMA_512_Hyperion_en_web.pdf',
   sha256: 09893a4b50b284e1f0a78fbf0f0afb11336a1c282e65f91ff23fa1932f7bde82, gives: 'p.1 cover render (view V1: Supreme,
     SiC furnace active, steel furnace parked; the image''s alpha channel is the silhouette), p.9 render (view V2: Select
-    with the H2Secure box), features and options', confidence: high for features and proportions (vendor renders); renders
-    can differ from shipped units}
+    with the H2Secure set-up: gas column, H2Secure box with the ZIROX H2/O2 sensor, H2 supply), features and options. p.9
+    text: H2 "is connected to the special H2 gas inlet on the rear of the TMA with integrated safety valves"; "TMA exhaust
+    gas flow is monitored for H2 and O2 concentrations"; the H2Secure Box is a "central communication box to control signals
+    and allow or restrict gas flows". p.5: vacuum-tight connections; the Supreme has one MFC, upgradable to four gases',
+  confidence: high for features and proportions (vendor renders); renders can differ from shipped units}
 - {id: S1-de, what: the same brochure in German (the link on BOM line M92), url: 'https://analyzing-testing.netzsch.com/_Resources/Persistent/1/6/4/f/164f0cae5deb700bb483008c2362609674575889/TMA_512_Hyperion_de_web.pdf',
   sha256: d4cd190216d8c96c618d8b9b31c0ca7444915a495be4079d4188c18def67616f, gives: same renders}
 - {id: S2, what: 'NETZSCH Technical Specifications, TMA 512 Hyperion Series (one page)', url: 'https://analyzing-testing.netzsch.com/_Resources/Persistent/2/7/b/0/27b0844f8d0f882719b0891d0e441676585e8f03/Technical_Specifications_en_TMA_512_Hyperion_Series.pdf',
@@ -62,6 +65,22 @@ sources:
 - {id: S7, what: 'NETZSCH, Accessories for DIL and TMA (English catalog)', url: 'https://analyzing-testing.netzsch.com/_Resources/Persistent/f/8/b/e/f8bef0ac0bf88ff5e226383e720a46e098577bba/Accessories_DIL_TMA_E.pdf',
   sha256: df213d1856076c38c6350904ae7db89eb2d8827af940bfc61767353381180789, gives: 'sample holder families (fused silica,
     alumina) for context; no TMA 512 dimensions'}
+- id: S8
+  what: 'YouTube, NETZSCH Analyzing & Testing: "The Latest in Simultaneous Thermal Analysis (STA) - H2Secure - Measurements
+    in a Hydrogen Atmosphere" (6:20)'
+  url: https://www.youtube.com/watch?v=M6xtjjmioGc
+  fetched: through the lab Pi; frames in /tmp only
+  timestamps: {'3:18-3:36': '"Set up H2Secure" on the STA 509 Jupiter (same housing family): 1 hydrogen gas supply (a cabinet
+      beside the instrument), 2 optimized gas path (a column with an arm over the furnace), 3 continuous monitoring, 4 the
+      H2Secure Box beside the instrument'}
+  confidence: 'context: the same H2Secure set-up on another NETZSCH instrument'
+- id: S9
+  what: 'YouTube, NETZSCH Analyzing & Testing: "H2 Secure by NETZSCH - Your Hydrogen partner in thermal analysis" (0:32)'
+  url: https://www.youtube.com/watch?v=ZHfM9qoDs3w
+  fetched: through the lab Pi; frames in /tmp only
+  timestamps: {'0:07-0:20': 'an STA from the rear: "Gas inlet with magnetic safety valves" on the rear panel, "Defined gas
+      path", "Real-time monitoring of H2/O2 concentrations"'}
+  confidence: context only (an STA, not the TMA 512)
 - {id: X1, what: 'NETZSCH Japan TMA 512 brochure ver1.0 (Japanese): NOT a size source', url: 'https://analyzing-testing.netzsch.com/_Resources/Persistent/d/1/e/c/d1ece5e21f5bc51238aed4eaab62fd794dcb6a2b/TMA_512_Hyperion_ver1.0_jp_P32_%E9%80%81%E4%BB%98%E7%94%A8.pdf',
   note: 'its p.27 "240 x 430 x 815.5 mm, 40 kg" belongs to the TMA 4000 SE/SA; search engines attribute it to the TMA 512'}
 facts:
@@ -80,6 +99,9 @@ facts:
       H2 gas inlet with rated safety valves; exhaust monitored for H2 and O2, source: 'S1 p.5, p.9'}
   atmospheres: {value: 'inert, oxidizing, reducing, vacuum; vacuum-tight; MFC for up to four gases on the Supreme', source: 'S1
       p.5, S2'}
+  gas_connections: {value: 'vacuum-tight; the H2 inlet with integrated safety valves is on the rear; the TMA''s exhaust
+      is monitored for H2 and O2 (in the p.9 render a tube runs from the H2/O2 sensor to the left-side port); the Supreme
+      has one MFC, upgradable to four gases', source: 'S1 p.5, p.9'}
   interface: {value: touch display that starts a measurement prepared in Proteus; LED light bar shows the status, source: 'S1
       p.4, p.6'}
 method:
@@ -1055,6 +1077,21 @@ fitted_dimensions:
     rel_sd_pct: 3.5, meets_target: false, confidence: 'medium (one frame, scale from the furnace ring)', source: 'S5 7:50'}
   stub_h: {feature: furnace_necks, what: that neck's length below the lower ring, value: 25.4, sd: 1.0, class: visible,
     rel_sd_pct: 3.9, meets_target: false, confidence: 'medium (one frame, scale from the furnace ring)', source: 'S5 7:50'}
+  h2b_w: {feature: h2secure_box, what: H2Secure controller width, value: 269.2, sd: 1.9, class: envelope, rel_sd_pct: 0.7,
+    meets_target: true, confidence: 'medium (one render, V2''s fitted camera; its scale error is not propagated)', source: 'S1
+      p.9, fit/v2_h2box.py'}
+  h2b_d: {feature: h2secure_box, what: H2Secure controller depth, value: 296.1, sd: 10.6, class: envelope, rel_sd_pct: 3.6,
+    meets_target: false, confidence: 'medium (one render, V2''s fitted camera; its scale error is not propagated)', source: 'S1
+      p.9, fit/v2_h2box.py'}
+  h2b_h: {feature: h2secure_box, what: H2Secure controller housing height, value: 209.4, sd: 1.6, class: envelope, rel_sd_pct: 0.8,
+    meets_target: true, confidence: 'medium (one render, V2''s fitted camera; its scale error is not propagated)', source: 'S1
+      p.9, fit/v2_h2box.py'}
+  zx_w: {feature: h2secure_box, what: ZIROX sensor box width, value: 158.3, sd: 1.8, class: visible, rel_sd_pct: 1.1, meets_target: true,
+    confidence: 'medium (one render, V2''s fitted camera; its scale error is not propagated)', source: 'S1 p.9, fit/v2_h2box.py'}
+  zx_d: {feature: h2secure_box, what: ZIROX sensor box depth, value: 276.0, sd: 17.7, class: visible, rel_sd_pct: 6.4, meets_target: false,
+    confidence: 'medium (one render, V2''s fitted camera; its scale error is not propagated)', source: 'S1 p.9, fit/v2_h2box.py'}
+  zx_h: {feature: h2secure_box, what: ZIROX sensor box height, value: 121.0, sd: 1.6, class: visible, rel_sd_pct: 1.3, meets_target: true,
+    confidence: 'medium (one render, V2''s fitted camera; its scale error is not propagated)', source: 'S1 p.9, fit/v2_h2box.py'}
   swivel_axis:
     feature: hoist
     what: swivel axis (x, y)
@@ -1078,7 +1115,13 @@ features:
     confidence: high}
   light_bar: {provenance: 'fitted height (V1, V7)', confidence: high}
   plinth_and_feet: {provenance: 'plinth fitted (V7, V8); foot positions fitted but feet are small in every view', confidence: medium}
-  kf_port: {provenance: 'left side, V7 and V8; size read as KF25 from the clamp ring', confidence: medium}
+  kf_port: {provenance: 'left side, V7 and V8; size read as KF25 from the clamp ring. In V2 (S1 p.9) the H2/O2 sensor''s
+      tube ends on it (the model''s port projects onto the tube''s fitting), so it is most likely the gas outlet', confidence: 'medium
+      (position) / low (function, size)'}
+  h2secure_box: {provenance: 'S1 p.9 render through V2''s fitted camera (fit/v2_h2box.py): controller 269.2 x 296.1 x 209.4
+      mm on 12 mm feet, ZIROX sensor box 158.3 x 276.0 x 121.0 on top, edge RMS 0.74 and 0.30 px, silhouette IoU 0.89 in
+      its region; tube to the left-side port. Its place beside the TMA is the render''s', confidence: 'medium (size) / guessed
+      (place, tube length)'}
   side_buttons: {provenance: V7 only, confidence: low}
   sic_furnace: {provenance: 'rings, band and finned cap fitted in V1, V2, V7, V8; eccentric to its bore by mh_dx (cap and
       measuring head agree: 9.5 and 9.3 +/- 1.3 mm)', confidence: high}
@@ -1094,14 +1137,17 @@ features:
   wire_guard: {provenance: 'V1, V8 and S5 7:40', confidence: medium}
   hoist_tower: {provenance: 'white tower, dark cap and base block fitted in V2, V7, V8; width bounded by V1 (hidden)', confidence: medium}
   select_arm: {provenance: 'V2, V8 (front end prior-dominated)', confidence: low}
-  h2secure_column: {provenance: 'V2 (Select with H2Secure), S6 0:21', confidence: medium}
+  h2secure_column: {provenance: 'V2 (Select with H2Secure), S6 0:21: the "optimized gas path" (S1 p.9). Modeled on the Select
+      only: at its Select position it would stand in the Supreme''s swing (the parked SiC furnace overlaps it by 610 cm3
+      when swapped), and no source shows the Supreme''s H2Secure gas path', confidence: medium (Select)}
   hoist_kinematics: {provenance: 'travel, lift column and swivel axis from S5 0:09; lift-then-swivel from S5 7:45; the tower
       lifts with the furnaces but does not turn (V9 silhouette)', confidence: medium}
   sample_holder: {provenance: 'Ø15 fused-silica tube whose rim sits 40 mm under the raised furnace (z 497.5), pushrod Ø4
       with a Ø7 dark tip 6 mm above the rim (S5 7:50); the length below the flange and the 3-point bending fixture are not
       seen', confidence: 'medium (diameter, rim height) / guessed (length, fixtures)'}
-  rear_panel_and_gas_inlets: {provenance: 'not seen in any source: modeled as nothing; the H2 inlet, purge, protective gas,
-      vacuum, coolant and power are at the back or the left side', confidence: guessed}
+  rear_panel_and_gas_inlets: {provenance: 'the rear is not seen in any source: modeled as nothing. S1 p.9 puts the H2 inlet
+      with its safety valves on the rear; the purge and protective gas inlets (one MFC, up to four gases on the Supreme),
+      coolant and power are not shown (datum h2_inlet)', confidence: guessed (positions)}
 datums:
   feet_plane: {z: 0.0}
   footprint:
@@ -1176,6 +1222,20 @@ datums:
     point: [-316.0, 350.0, 261.1]
     dir: [-1, 0, 0]
     size: KF25 (estimate)
+    note: 'left-side port; in the H2Secure set-up (S1 p.9) a tube runs from it to the H2/O2 sensor, so it is most likely
+      the gas outlet (S1 p.9: the TMA''s exhaust is monitored for H2 and O2)'
+  h2_inlet: {where: 'rear panel, position not shown in any source', note: 'S1 p.9: hydrogen from an H2 generator or cylinder
+      "is connected to the special H2 gas inlet on the rear of the TMA with integrated safety valves"; the Supreme has one
+      MFC, upgradable to four gases (S1 p.5)'}
+  h2secure_box:
+    size: [269.2, 296.1, 221.4]
+    height_with_sensor: 342.4
+    as_placed_in_S1_p9:
+      front_left_corner: [-692.0, 111.6]
+      yaw_deg: 2.0
+    tube_to: kf_port
+    note: W x D x H (incl. 12 mm feet) of the controller with its touch screen; the ZIROX H2/O2 sensor box (158 x 276 x
+      121) sits on it. The render puts it 123 mm left of the body; the tube's length is not known (fit/v2_h2box.py)
   screen_center:
     point: [0.0, 14.2, 226.0]
     tilt_deg: 15.7
@@ -1207,6 +1267,8 @@ checks:
       mm (S5 7:50 shows the same small gap)'}
   - {check: 'loading: lifted and turned part way, a Ø50 vertical corridor over the holder clears both furnaces', pass: true,
     detail: clear radius 37.9 mm at a 33.2 deg turn; at least 10 mm from 28 to 42 deg}
+  - {check: 'H2Secure: the box and its sensor, placed as in S1 p.9, clear the instrument closed and swapped; the tube ends
+      at the left-side port', pass: true, detail: overlap 0.0 mm3; tube end x -330.0 (port stub end -330.0)}
 height_conflict: 'At the published 600 mm width, the fitted heights put the highest point (hoist cap and SiC cap knob) at
   686.6 mm, 5.6 % above S3''s 650 mm. Either 650 is measured to the furnace''s top ring (602 mm) or body + something shorter,
   or the published size is rounded (the screen cross-check reads W as about 580 to 585 mm). The model keeps W = 600 and
@@ -1233,8 +1295,9 @@ second_furnace_on_the_real_unit:
   confidence: medium
 needed: ['NETZSCH''s installation or site-preparation sheet: external dimensions, mass, height with the furnace raised,
     rear panel connections (H2 inlet, purge and protective gas, vacuum, coolant, power) and service clearances.', 'Whether
-    S5 0:09 shows the end of the hoist travel (the TMA 402 predecessor opens 250 mm, S4).', 'Whether the furnace swivel
-    can be driven (S5 7:46-7:54 turns it by hand) and held part way, for robot loading (datum loading_corridor).', A dimensioned
+    S5 0:09 shows the end of the hoist travel (the TMA 402 predecessor opens 250 mm, S4).', 'The H2Secure box''s tube length
+    to the TMA, and the Supreme''s H2Secure gas path (only the Select''s is shown).', 'Whether the furnace swivel can be
+    driven (S5 7:46-7:54 turns it by hand) and held part way, for robot loading (datum loading_corridor).', A dimensioned
     view or CAD of the measuring head and the 3-point bending holder., 'Whether the hydrogen rating extends to hydrocarbons
     (C2H2, C2H4) at growth temperature (BOM M92 note).', Whether Proteus can start a stored method from a command line or
     API once a robot has loaded the sample.]
@@ -1247,15 +1310,17 @@ automation_notes: ['The hoist is motorized: software can lift the furnace about 
     must lift further than seen; ask NETZSCH whether the swivel can be driven.', 'With the steel furnace active the SiC
     furnace parks over the left side, 55 mm beyond the body: keep that side clear of the robot and of neighbors.', 'The
     3-point specimen is 24 x 5 mm with a 5, 10 or 20 mm free length, so REQ-507 foils would be cut to that size.', 'Hydrogen
-    to 100 % covers a growth-gas check that the DMA 850 cannot do (its purge gases are air, N2, Ar and He).']
+    to 100 % covers a growth-gas check that the DMA 850 cannot do (its purge gases are air, N2, Ar and He).', 'With H2Secure,
+    plan bench space beside the TMA for the H2Secure box (269 x 296 mm, 342 mm tall with its sensor) and a place for the
+    H2 generator or cylinder; the box''s tube runs to the left-side port and the H2 line to the rear.']
 outputs:
   build: build.py (CadQuery; python build.py --step --json)
   step: [out/TMA512_supreme_closed_recon_revA.step, out/TMA512_supreme_raised_recon_revA.step, out/TMA512_supreme_swapped_recon_revA.step,
-    out/TMA512_select_closed_h2_recon_revA.step]
+    out/TMA512_supreme_closed_h2_recon_revA.step, out/TMA512_select_closed_h2_recon_revA.step]
   renders: [render.png, out/views.png, out/states.png, out/turntable.gif]
   fit: [fit/fit.py, fit/landmarks.yaml, fit/fit_result.json, fit/silhouette.py, fit/silhouette.json, fit/v9_hoist.py, fit/v9_hoist.json,
-    fit/v9_silhouette.py, fit/v9_silhouette.json, fit/v9_furnace.py, fit/v9_furnace.json, fit/lift_track.json, fit/sfm_check.py,
-    fit/sfm_check.json, fit/measure.py, fit/apply_fit.py, fit/make_part_yaml.py]
+    fit/v9_silhouette.py, fit/v9_silhouette.json, fit/v9_furnace.py, fit/v9_furnace.json, fit/v2_h2box.py, fit/v2_h2box.json,
+    fit/lift_track.json, fit/sfm_check.py, fit/sfm_check.json, fit/measure.py, fit/apply_fit.py, fit/make_part_yaml.py]
   video:
     youtube_id: YFbTELANdCY
     url: https://www.youtube.com/watch?v=YFbTELANdCY

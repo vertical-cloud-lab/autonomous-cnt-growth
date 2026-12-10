@@ -85,6 +85,22 @@ class P:
     col_dx: float = -135.2       # column axis relative to the sample axis
     col_dy: float = 150.0
     col_d: float = 61.2
+    # ---- H2Secure Box (S1 p.9; fit/v2_h2box.py, V2's camera): black controller with a touch screen on feet, a ZIROX
+    # H2/O2 sensor box on top, and a tube from the sensor box to the left-side port. Placed as in the render, which is
+    # an illustration, not a site plan: the sizes are the evidence
+    h2b_x0: float = -692.0      # front-left-bottom corner of the controller housing
+    h2b_y0: float = 111.6
+    h2b_yaw: float = 2.0        # deg, +/- 0.4
+    h2b_w: float = 269.2        # +/- 1.9
+    h2b_d: float = 296.1        # +/- 10.6
+    h2b_h: float = 209.4        # housing, +/- 1.6
+    h2b_feet: float = 12.0      # +/- 4 (7 px in the render)
+    zx_x0: float = -655.7       # sensor box, front-left-bottom corner (on the controller's top)
+    zx_y0: float = 163.4
+    zx_yaw: float = -0.1
+    zx_w: float = 158.3         # +/- 1.8
+    zx_d: float = 276.0         # +/- 17.7
+    zx_h: float = 121.0         # +/- 1.6
     # ---- furnace hoist (vyrlophdTXE 7:45-7:54): a white carrier tower behind and left of the active furnace
     # lifts the furnace(s) on a dark column and swivels about it; dark cap on top; on the Select a dark arm
     # runs forward from the cap over the furnace's finned cap (S1 p.9, S6 1:50.5). Dark base block on the deck.

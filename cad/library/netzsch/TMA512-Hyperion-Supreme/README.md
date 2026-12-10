@@ -7,12 +7,13 @@ A parametric CadQuery model of NETZSCH's thermomechanical analyzer, reconstructe
 - the body, bezel and tilted touch screen;
 - the SiC and steel furnaces on the motorized hoist: the carrier lifts, then the furnaces swivel about the
   lift column while the tower only lifts;
-- the measuring head, the sample holder, pushrod and furnace necks, the wire guard and the H2Secure gas
-  column;
+- the measuring head, the sample holder, pushrod and furnace necks, and the wire guard;
+- the H2Secure option: the gas column (Select), and the H2Secure box with its H2/O2 sensor and the tube
+  to the left-side port;
 - the Select variant.
 
 It is fitted to two brochure renders and four frames from NETZSCH's own videos, scaled by the only
-published size (600 x 600 x 650 mm, 86 kg; NETZSCH Japan TMA brochure 2026-07, p.25). The 18 checks in
+published size (600 x 600 x 650 mm, 86 kg; NETZSCH Japan TMA brochure 2026-07, p.25). The 19 checks in
 `build.py` all pass. The silhouette IoU against the four closed reference views is 0.92 to 0.97; against
 the raised-and-swapped frame it is 0.86 to 0.90 over its unpinned focal length.
 
@@ -22,8 +23,8 @@ the raised-and-swapped frame it is 0.86 to 0.90 over its unpinned focal length.
   dimension with its uncertainty, per-feature provenance and confidence, mating datums and checks.
 - [`build.py`](build.py) (`--step DIR --json`), [`geom.py`](geom.py) (the numbers),
   [`render.py`](render.py), [`fit/`](fit) (the camera and dimension fits).
-- [`out/`](out/README.md): STEP files for the closed, raised and swapped Supreme and the Select with
-  H2Secure, orthographic views, the states sheet and a turntable.
+- [`out/`](out/README.md): STEP files for the closed, raised and swapped Supreme, the Supreme with the
+  H2Secure box, and the Select with H2Secure; orthographic views, the states sheet and a turntable.
 - Video (unlisted): [YFbTELANdCY](https://www.youtube.com/watch?v=YFbTELANdCY), the turntable, then
   the lift, swivel, lower and swap back, rendered at 3de760e. For the playlist "Autonomous CNT growth
   instrument: design progression". It supersedes 5I7HTiqa9GA, in which the tower turned with the
@@ -40,6 +41,8 @@ from the bench):
 | Swivel | axis (−99.6, 442.6), 70.1° turn (by hand in NETZSCH's video); the SiC furnace parks 55 mm beyond the left side |
 | Sample holder | Ø15 tube, rim at z 497.5, pushrod tip 503.5; raised, the furnace's neck hangs 8.6 mm above the tip |
 | Robot loading | turned 33° (part way), a vertical corridor of radius 38 mm over the holder clears both furnaces |
+| Gas | H2 inlet with safety valves on the rear (S1 p.9); left-side port most likely the gas outlet, piped to the H2/O2 sensor with H2Secure |
+| H2Secure box | 269 x 296 mm on the bench beside the TMA, 342 mm tall with its sensor box |
 
 **Height conflict:** at the published 600 mm width, the model's highest point is 5.6 % above the
 published 650 mm, well outside the fit's uncertainty. Measured from the plinth's underside it is 1.5 %
