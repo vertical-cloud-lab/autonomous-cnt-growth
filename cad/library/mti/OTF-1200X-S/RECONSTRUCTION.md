@@ -102,6 +102,14 @@ butt hinges between the halves. **The OTF-1200X-S has no gas spring**: the lid r
 blocks and flanges in place there are no overlaps. The growth model ran with this part (outputs to `/tmp`): all
 its furnace checks pass. Its one failure is unrelated: `gas_metering_valve` overlaps `gas_brackets` by 234 mm3.
 
+The growth model was run again with the final part at 17:40, and every furnace check still passes:
+
+- the feet sit on 4.80 mm shims (range 0 to 9);
+- the platform, 338 x 378, fits its 349 x 610 offcut.
+
+Its all-pairs interference check now fails on 9 pairs, none of them furnace parts. They belong to the cell cross,
+the HeatWave stage, the gate valve and the top port (other runs' updates on the shared branch).
+
 ## Four-view silhouette validation (stage S5, 16:00 to 17:10 UTC, commit 31121f4)
 
 Method:

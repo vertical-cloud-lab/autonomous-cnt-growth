@@ -245,7 +245,7 @@ def main():
     ]
     doc["checks"] = {
         "interference": "python build.py --check: exact OpenCascade booleans over every pair closed, then the lid group against everything else at 15 to 104 deg (fitted rest angle) with the 450 mm tube, blocks and FL25 pair in place: none (pass, 2026-12-10)",
-        "growth_model": "design/growth/cad/model.py run with this part (--out /tmp): every furnace check passes (tube in the 26 mm channel, seal 100 mm from the cap, feet on shims, platform fits); one unrelated failure, gas_metering_valve against gas_brackets (234 mm3)",
+        "growth_model": "design/growth/cad/model.py run with the final part (--out /tmp, 2026-12-10 17:40 UTC): every furnace check passes (tube in the 26 mm channel, seal 100 mm from the cap, feet on 4.80 mm shims in a 0 to 9 mm range, platform 338 x 378 in the 349 x 610 offcut); its all-pairs interference check fails on 9 pairs, none a furnace part (cell_cross, HeatWave stage, gate valve, top port: other runs' parts)",
         "envelope": "python build.py prints the closed and 90 deg envelopes",
     }
     doc["findings_for_integration"] = [
