@@ -107,9 +107,9 @@ PHOTO = replace(
     rim_id=18.30 / IN,        # P1 field circle at the rim top, 18.30 mm (16-84 %: 18.23-18.41) (medium)
     n_runs=12,                # P1 rectified floor: 12 runs (all 40 refits) (high: counted)
     run_pitch=1.509 / IN,     # P1: 1.509 mm (1.507-1.511) (medium)
-    stem_d=6.23 / IN,         # P1: 6.222 mm (6.189-6.250, p1_mc.py); 6.23 is a first-pass reading, 0.1 % above (medium)
-    clip_groove=False,        # P1: no notch in the stem outline, 6.19-6.27 mm wide 13.0-25.7 mm below the button (a
-                              # first-pass width reading, not in recon/results) (medium)
+    stem_d=6.23 / IN,         # P1: 6.222 mm (6.189-6.250, p1_mc.py); the width profile's median 6.234 (p1_stem_profile.py) (medium)
+    clip_groove=False,        # P1: Ø6.17-6.36 mm wherever the stem is seen past the button (13.3-25.1 mm below it), also
+                              # at 13.3-14.0 mm, where a -01 groove would narrow it to 5.33 (p1_stem_profile.py) (medium)
     tc_bore_top=None,         # P1: a dark hole Ø2.35 mm (2.62 mm at a 0.3 threshold), 0.14, 0.36 mm off axis (p1_mc.py):
                               # the open Ø2.79 mm bore seen 47 deg off its axis (medium)
     lead_len=31.42 / IN,      # P1: 30.72 and 32.12 mm (mean; the +x lead is bent out 2.6 mm), with D1's length as prior (low)

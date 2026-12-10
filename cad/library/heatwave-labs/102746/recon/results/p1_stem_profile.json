@@ -1,0 +1,2757 @@
+{
+ "calibration": "p1_calibration.json",
+ "reference_stem_mm": {
+  "diameter": 6.254,
+  "length": 25.699
+ },
+ "visible_below_button_mm": [
+  13.3,
+  25.1
+ ],
+ "note": "the button hides the stem's silhouette for its first 13.3 mm below the back face (0.3 mm margin); only heights seen past the button are used",
+ "diameter_mm": {
+  "median": 6.234,
+  "p5": 6.173,
+  "p95": 6.307,
+  "rms_about_median": 0.044,
+  "from_13_to_25_7_mm": [
+   6.167,
+   6.355
+  ]
+ },
+ "narrowest_0p8mm_window": {
+  "below_button_mm": 21.05,
+  "mean_diameter_mm": 6.176
+ },
+ "where_the_01_groove_would_be": {
+  "below_button_mm": [
+   13.25,
+   14.02
+  ],
+  "diameter_within_1p5mm": [
+   6.167,
+   6.305
+  ],
+  "a_groove_would_give_mm": 5.334
+ },
+ "px_per_mm_at_the_stem": 7.85,
+ "profile": [
+  {
+   "below_button_mm": 0.5,
+   "visible": false,
+   "diameter_mm": 6.3505,
+   "width_px": 51.757,
+   "px_per_mm": 8.15,
+   "edge_gradients": [
+    23.3,
+    31.3
+   ]
+  },
+  {
+   "below_button_mm": 0.6,
+   "visible": false,
+   "diameter_mm": 6.4371,
+   "width_px": 52.446,
+   "px_per_mm": 8.147,
+   "edge_gradients": [
+    21.8,
+    36.5
+   ]
+  },
+  {
+   "below_button_mm": 0.7,
+   "visible": false,
+   "diameter_mm": -9.448,
+   "width_px": -76.953,
+   "px_per_mm": 8.145,
+   "edge_gradients": [
+    19.5,
+    36.8
+   ]
+  },
+  {
+   "below_button_mm": 0.8,
+   "visible": false,
+   "diameter_mm": 5.0982,
+   "width_px": 41.511,
+   "px_per_mm": 8.142,
+   "edge_gradients": [
+    17.4,
+    36.4
+   ]
+  },
+  {
+   "below_button_mm": 0.9,
+   "visible": false,
+   "diameter_mm": 5.0985,
+   "width_px": 41.501,
+   "px_per_mm": 8.14,
+   "edge_gradients": [
+    17.3,
+    35.2
+   ]
+  },
+  {
+   "below_button_mm": 1.0,
+   "visible": false,
+   "diameter_mm": 4.9564,
+   "width_px": 40.331,
+   "px_per_mm": 8.137,
+   "edge_gradients": [
+    18.1,
+    32.6
+   ]
+  },
+  {
+   "below_button_mm": 1.1,
+   "visible": false,
+   "diameter_mm": 5.7165,
+   "width_px": 46.502,
+   "px_per_mm": 8.135,
+   "edge_gradients": [
+    19.5,
+    29.8
+   ]
+  },
+  {
+   "below_button_mm": 1.2,
+   "visible": false,
+   "diameter_mm": 5.3742,
+   "width_px": 43.704,
+   "px_per_mm": 8.132,
+   "edge_gradients": [
+    19.0,
+    26.2
+   ]
+  },
+  {
+   "below_button_mm": 1.3,
+   "visible": false,
+   "diameter_mm": 5.2414,
+   "width_px": 42.611,
+   "px_per_mm": 8.13,
+   "edge_gradients": [
+    16.8,
+    23.0
+   ]
+  },
+  {
+   "below_button_mm": 1.4,
+   "visible": false,
+   "diameter_mm": 5.308,
+   "width_px": 43.139,
+   "px_per_mm": 8.127,
+   "edge_gradients": [
+    13.6,
+    20.0
+   ]
+  },
+  {
+   "below_button_mm": 1.5,
+   "visible": false,
+   "diameter_mm": 5.2861,
+   "width_px": 42.948,
+   "px_per_mm": 8.125,
+   "edge_gradients": [
+    9.6,
+    14.7
+   ]
+  },
+  {
+   "below_button_mm": 1.6,
+   "visible": false,
+   "diameter_mm": 4.9683,
+   "width_px": 40.353,
+   "px_per_mm": 8.122,
+   "edge_gradients": [
+    4.6,
+    8.0
+   ]
+  },
+  {
+   "below_button_mm": 1.7,
+   "visible": false,
+   "diameter_mm": 5.8012,
+   "width_px": 47.103,
+   "px_per_mm": 8.12,
+   "edge_gradients": [
+    1.8,
+    5.3
+   ]
+  },
+  {
+   "below_button_mm": 1.8,
+   "visible": false,
+   "diameter_mm": 5.8006,
+   "width_px": 47.084,
+   "px_per_mm": 8.117,
+   "edge_gradients": [
+    1.2,
+    5.3
+   ]
+  },
+  {
+   "below_button_mm": 1.9,
+   "visible": false,
+   "diameter_mm": 6.3074,
+   "width_px": 51.182,
+   "px_per_mm": 8.115,
+   "edge_gradients": [
+    1.5,
+    2.9
+   ]
+  },
+  {
+   "below_button_mm": 2.0,
+   "visible": false,
+   "diameter_mm": 6.1946,
+   "width_px": 50.251,
+   "px_per_mm": 8.112,
+   "edge_gradients": [
+    2.0,
+    2.4
+   ]
+  },
+  {
+   "below_button_mm": 2.1,
+   "visible": false,
+   "diameter_mm": 6.0615,
+   "width_px": 49.156,
+   "px_per_mm": 8.11,
+   "edge_gradients": [
+    1.0,
+    1.8
+   ]
+  },
+  {
+   "below_button_mm": 2.2,
+   "visible": false,
+   "diameter_mm": 6.0654,
+   "width_px": 49.173,
+   "px_per_mm": 8.107,
+   "edge_gradients": [
+    0.5,
+    1.8
+   ]
+  },
+  {
+   "below_button_mm": 2.3,
+   "visible": false,
+   "diameter_mm": 6.1912,
+   "width_px": 50.177,
+   "px_per_mm": 8.105,
+   "edge_gradients": [
+    0.0,
+    2.8
+   ]
+  },
+  {
+   "below_button_mm": 2.4,
+   "visible": false,
+   "diameter_mm": 6.8552,
+   "width_px": 55.541,
+   "px_per_mm": 8.102,
+   "edge_gradients": [
+    0.0,
+    2.0
+   ]
+  },
+  {
+   "below_button_mm": 2.5,
+   "visible": false,
+   "diameter_mm": 6.8411,
+   "width_px": 55.41,
+   "px_per_mm": 8.1,
+   "edge_gradients": [
+    0.0,
+    0.9
+   ]
+  },
+  {
+   "below_button_mm": 2.6,
+   "visible": false,
+   "diameter_mm": 7.1017,
+   "width_px": 57.503,
+   "px_per_mm": 8.097,
+   "edge_gradients": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "below_button_mm": 2.7,
+   "visible": false,
+   "diameter_mm": 5.8435,
+   "width_px": 47.301,
+   "px_per_mm": 8.095,
+   "edge_gradients": [
+    0.2,
+    1.5
+   ]
+  },
+  {
+   "below_button_mm": 2.8,
+   "visible": false,
+   "diameter_mm": 5.4673,
+   "width_px": 44.242,
+   "px_per_mm": 8.092,
+   "edge_gradients": [
+    0.7,
+    1.5
+   ]
+  },
+  {
+   "below_button_mm": 2.9,
+   "visible": false,
+   "diameter_mm": 5.4706,
+   "width_px": 44.255,
+   "px_per_mm": 8.09,
+   "edge_gradients": [
+    0.9,
+    1.3
+   ]
+  },
+  {
+   "below_button_mm": 3.0,
+   "visible": false,
+   "diameter_mm": 5.972,
+   "width_px": 48.297,
+   "px_per_mm": 8.087,
+   "edge_gradients": [
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "below_button_mm": 3.1,
+   "visible": false,
+   "diameter_mm": 5.8494,
+   "width_px": 47.291,
+   "px_per_mm": 8.085,
+   "edge_gradients": [
+    0.9,
+    1.1
+   ]
+  },
+  {
+   "below_button_mm": 3.2,
+   "visible": false,
+   "diameter_mm": 5.9613,
+   "width_px": 48.18,
+   "px_per_mm": 8.082,
+   "edge_gradients": [
+    1.0,
+    1.4
+   ]
+  },
+  {
+   "below_button_mm": 3.3,
+   "visible": false,
+   "diameter_mm": 5.9628,
+   "width_px": 48.177,
+   "px_per_mm": 8.08,
+   "edge_gradients": [
+    1.0,
+    1.5
+   ]
+  },
+  {
+   "below_button_mm": 3.4,
+   "visible": false,
+   "diameter_mm": 6.4591,
+   "width_px": 52.171,
+   "px_per_mm": 8.077,
+   "edge_gradients": [
+    0.4,
+    1.2
+   ]
+  },
+  {
+   "below_button_mm": 3.5,
+   "visible": false,
+   "diameter_mm": 6.2327,
+   "width_px": 50.326,
+   "px_per_mm": 8.075,
+   "edge_gradients": [
+    0.9,
+    1.8
+   ]
+  },
+  {
+   "below_button_mm": 3.6,
+   "visible": false,
+   "diameter_mm": 6.3415,
+   "width_px": 51.19,
+   "px_per_mm": 8.072,
+   "edge_gradients": [
+    1.3,
+    1.2
+   ]
+  },
+  {
+   "below_button_mm": 3.7,
+   "visible": false,
+   "diameter_mm": 6.0852,
+   "width_px": 49.106,
+   "px_per_mm": 8.07,
+   "edge_gradients": [
+    1.5,
+    1.0
+   ]
+  },
+  {
+   "below_button_mm": 3.8,
+   "visible": false,
+   "diameter_mm": 6.8963,
+   "width_px": 55.634,
+   "px_per_mm": 8.067,
+   "edge_gradients": [
+    1.1,
+    0.9
+   ]
+  },
+  {
+   "below_button_mm": 3.9,
+   "visible": false,
+   "diameter_mm": 6.5354,
+   "width_px": 52.706,
+   "px_per_mm": 8.065,
+   "edge_gradients": [
+    1.1,
+    1.5
+   ]
+  },
+  {
+   "below_button_mm": 4.0,
+   "visible": false,
+   "diameter_mm": 6.4929,
+   "width_px": 52.347,
+   "px_per_mm": 8.062,
+   "edge_gradients": [
+    1.1,
+    1.4
+   ]
+  },
+  {
+   "below_button_mm": 4.1,
+   "visible": false,
+   "diameter_mm": 6.8543,
+   "width_px": 55.244,
+   "px_per_mm": 8.06,
+   "edge_gradients": [
+    1.1,
+    1.4
+   ]
+  },
+  {
+   "below_button_mm": 4.2,
+   "visible": false,
+   "diameter_mm": 6.1168,
+   "width_px": 49.285,
+   "px_per_mm": 8.057,
+   "edge_gradients": [
+    1.0,
+    1.6
+   ]
+  },
+  {
+   "below_button_mm": 4.3,
+   "visible": false,
+   "diameter_mm": 6.4817,
+   "width_px": 52.209,
+   "px_per_mm": 8.055,
+   "edge_gradients": [
+    1.4,
+    1.9
+   ]
+  },
+  {
+   "below_button_mm": 4.4,
+   "visible": false,
+   "diameter_mm": 6.4791,
+   "width_px": 52.172,
+   "px_per_mm": 8.052,
+   "edge_gradients": [
+    1.4,
+    1.9
+   ]
+  },
+  {
+   "below_button_mm": 4.5,
+   "visible": false,
+   "diameter_mm": 7.2336,
+   "width_px": 58.229,
+   "px_per_mm": 8.05,
+   "edge_gradients": [
+    2.2,
+    3.1
+   ]
+  },
+  {
+   "below_button_mm": 4.6,
+   "visible": false,
+   "diameter_mm": 7.2474,
+   "width_px": 58.323,
+   "px_per_mm": 8.047,
+   "edge_gradients": [
+    2.7,
+    2.9
+   ]
+  },
+  {
+   "below_button_mm": 4.7,
+   "visible": false,
+   "diameter_mm": 6.9975,
+   "width_px": 56.294,
+   "px_per_mm": 8.045,
+   "edge_gradients": [
+    2.8,
+    3.0
+   ]
+  },
+  {
+   "below_button_mm": 4.8,
+   "visible": false,
+   "diameter_mm": 5.864,
+   "width_px": 47.161,
+   "px_per_mm": 8.042,
+   "edge_gradients": [
+    2.8,
+    3.3
+   ]
+  },
+  {
+   "below_button_mm": 4.9,
+   "visible": false,
+   "diameter_mm": 5.883,
+   "width_px": 47.299,
+   "px_per_mm": 8.04,
+   "edge_gradients": [
+    3.3,
+    3.7
+   ]
+  },
+  {
+   "below_button_mm": 5.0,
+   "visible": false,
+   "diameter_mm": 5.7648,
+   "width_px": 46.335,
+   "px_per_mm": 8.037,
+   "edge_gradients": [
+    3.7,
+    3.8
+   ]
+  },
+  {
+   "below_button_mm": 5.1,
+   "visible": false,
+   "diameter_mm": 5.7465,
+   "width_px": 46.174,
+   "px_per_mm": 8.035,
+   "edge_gradients": [
+    3.8,
+    4.2
+   ]
+  },
+  {
+   "below_button_mm": 5.2,
+   "visible": false,
+   "diameter_mm": 6.5143,
+   "width_px": 52.327,
+   "px_per_mm": 8.033,
+   "edge_gradients": [
+    2.6,
+    4.6
+   ]
+  },
+  {
+   "below_button_mm": 5.3,
+   "visible": false,
+   "diameter_mm": 6.5242,
+   "width_px": 52.39,
+   "px_per_mm": 8.03,
+   "edge_gradients": [
+    2.6,
+    2.4
+   ]
+  },
+  {
+   "below_button_mm": 5.4,
+   "visible": false,
+   "diameter_mm": 6.7465,
+   "width_px": 54.159,
+   "px_per_mm": 8.028,
+   "edge_gradients": [
+    2.2,
+    2.5
+   ]
+  },
+  {
+   "below_button_mm": 5.5,
+   "visible": false,
+   "diameter_mm": 6.7523,
+   "width_px": 54.189,
+   "px_per_mm": 8.025,
+   "edge_gradients": [
+    1.7,
+    3.1
+   ]
+  },
+  {
+   "below_button_mm": 5.6,
+   "visible": false,
+   "diameter_mm": 6.1253,
+   "width_px": 49.142,
+   "px_per_mm": 8.023,
+   "edge_gradients": [
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "below_button_mm": 5.7,
+   "visible": false,
+   "diameter_mm": 6.8728,
+   "width_px": 55.122,
+   "px_per_mm": 8.02,
+   "edge_gradients": [
+    1.2,
+    1.9
+   ]
+  },
+  {
+   "below_button_mm": 5.8,
+   "visible": false,
+   "diameter_mm": 6.2719,
+   "width_px": 50.287,
+   "px_per_mm": 8.018,
+   "edge_gradients": [
+    2.4,
+    0.8
+   ]
+  },
+  {
+   "below_button_mm": 5.9,
+   "visible": false,
+   "diameter_mm": 6.8747,
+   "width_px": 55.103,
+   "px_per_mm": 8.015,
+   "edge_gradients": [
+    2.7,
+    1.2
+   ]
+  },
+  {
+   "below_button_mm": 6.0,
+   "visible": false,
+   "diameter_mm": 6.8916,
+   "width_px": 55.222,
+   "px_per_mm": 8.013,
+   "edge_gradients": [
+    1.6,
+    2.2
+   ]
+  },
+  {
+   "below_button_mm": 6.1,
+   "visible": false,
+   "diameter_mm": 6.5184,
+   "width_px": 52.216,
+   "px_per_mm": 8.01,
+   "edge_gradients": [
+    0.9,
+    3.0
+   ]
+  },
+  {
+   "below_button_mm": 6.2,
+   "visible": false,
+   "diameter_mm": 6.4046,
+   "width_px": 51.289,
+   "px_per_mm": 8.008,
+   "edge_gradients": [
+    1.2,
+    3.1
+   ]
+  },
+  {
+   "below_button_mm": 6.3,
+   "visible": false,
+   "diameter_mm": 6.4013,
+   "width_px": 51.246,
+   "px_per_mm": 8.006,
+   "edge_gradients": [
+    1.8,
+    3.1
+   ]
+  },
+  {
+   "below_button_mm": 6.4,
+   "visible": false,
+   "diameter_mm": 5.9077,
+   "width_px": 47.28,
+   "px_per_mm": 8.003,
+   "edge_gradients": [
+    1.9,
+    3.0
+   ]
+  },
+  {
+   "below_button_mm": 6.5,
+   "visible": false,
+   "diameter_mm": 5.9076,
+   "width_px": 47.265,
+   "px_per_mm": 8.001,
+   "edge_gradients": [
+    1.2,
+    2.5
+   ]
+  },
+  {
+   "below_button_mm": 6.6,
+   "visible": false,
+   "diameter_mm": 6.0373,
+   "width_px": 48.288,
+   "px_per_mm": 7.998,
+   "edge_gradients": [
+    1.7,
+    2.0
+   ]
+  },
+  {
+   "below_button_mm": 6.7,
+   "visible": false,
+   "diameter_mm": 5.7829,
+   "width_px": 46.239,
+   "px_per_mm": 7.996,
+   "edge_gradients": [
+    2.8,
+    1.9
+   ]
+  },
+  {
+   "below_button_mm": 6.8,
+   "visible": false,
+   "diameter_mm": 5.8018,
+   "width_px": 46.376,
+   "px_per_mm": 7.993,
+   "edge_gradients": [
+    2.8,
+    1.3
+   ]
+  },
+  {
+   "below_button_mm": 6.9,
+   "visible": false,
+   "diameter_mm": 5.5364,
+   "width_px": 44.241,
+   "px_per_mm": 7.991,
+   "edge_gradients": [
+    2.5,
+    1.2
+   ]
+  },
+  {
+   "below_button_mm": 7.0,
+   "visible": false,
+   "diameter_mm": 6.0409,
+   "width_px": 48.258,
+   "px_per_mm": 7.988,
+   "edge_gradients": [
+    1.9,
+    1.0
+   ]
+  },
+  {
+   "below_button_mm": 7.1,
+   "visible": false,
+   "diameter_mm": 6.0274,
+   "width_px": 48.135,
+   "px_per_mm": 7.986,
+   "edge_gradients": [
+    1.3,
+    1.0
+   ]
+  },
+  {
+   "below_button_mm": 7.2,
+   "visible": false,
+   "diameter_mm": 4.66,
+   "width_px": 37.204,
+   "px_per_mm": 7.984,
+   "edge_gradients": [
+    1.6,
+    1.3
+   ]
+  },
+  {
+   "below_button_mm": 7.3,
+   "visible": false,
+   "diameter_mm": 5.6122,
+   "width_px": 44.792,
+   "px_per_mm": 7.981,
+   "edge_gradients": [
+    1.9,
+    1.8
+   ]
+  },
+  {
+   "below_button_mm": 7.4,
+   "visible": false,
+   "diameter_mm": 5.8926,
+   "width_px": 47.016,
+   "px_per_mm": 7.979,
+   "edge_gradients": [
+    1.7,
+    1.6
+   ]
+  },
+  {
+   "below_button_mm": 7.5,
+   "visible": false,
+   "diameter_mm": 5.9517,
+   "width_px": 47.473,
+   "px_per_mm": 7.976,
+   "edge_gradients": [
+    1.6,
+    1.1
+   ]
+  },
+  {
+   "below_button_mm": 7.6,
+   "visible": false,
+   "diameter_mm": 5.7825,
+   "width_px": 46.11,
+   "px_per_mm": 7.974,
+   "edge_gradients": [
+    1.6,
+    0.5
+   ]
+  },
+  {
+   "below_button_mm": 7.7,
+   "visible": false,
+   "diameter_mm": 5.7932,
+   "width_px": 46.18,
+   "px_per_mm": 7.971,
+   "edge_gradients": [
+    1.8,
+    1.7
+   ]
+  },
+  {
+   "below_button_mm": 7.8,
+   "visible": false,
+   "diameter_mm": 5.7827,
+   "width_px": 46.083,
+   "px_per_mm": 7.969,
+   "edge_gradients": [
+    1.7,
+    1.7
+   ]
+  },
+  {
+   "below_button_mm": 7.9,
+   "visible": false,
+   "diameter_mm": 6.5486,
+   "width_px": 52.171,
+   "px_per_mm": 7.967,
+   "edge_gradients": [
+    1.8,
+    1.9
+   ]
+  },
+  {
+   "below_button_mm": 8.0,
+   "visible": false,
+   "diameter_mm": 6.5433,
+   "width_px": 52.113,
+   "px_per_mm": 7.964,
+   "edge_gradients": [
+    1.4,
+    2.0
+   ]
+  },
+  {
+   "below_button_mm": 8.1,
+   "visible": false,
+   "diameter_mm": 5.9577,
+   "width_px": 47.434,
+   "px_per_mm": 7.962,
+   "edge_gradients": [
+    1.0,
+    1.6
+   ]
+  },
+  {
+   "below_button_mm": 8.2,
+   "visible": false,
+   "diameter_mm": 5.9328,
+   "width_px": 47.221,
+   "px_per_mm": 7.959,
+   "edge_gradients": [
+    1.0,
+    0.9
+   ]
+  },
+  {
+   "below_button_mm": 8.3,
+   "visible": false,
+   "diameter_mm": 6.0484,
+   "width_px": 48.127,
+   "px_per_mm": 7.957,
+   "edge_gradients": [
+    1.0,
+    0.9
+   ]
+  },
+  {
+   "below_button_mm": 8.4,
+   "visible": false,
+   "diameter_mm": 6.3082,
+   "width_px": 50.179,
+   "px_per_mm": 7.955,
+   "edge_gradients": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "below_button_mm": 8.5,
+   "visible": false,
+   "diameter_mm": 6.0489,
+   "width_px": 48.102,
+   "px_per_mm": 7.952,
+   "edge_gradients": [
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "below_button_mm": 8.6,
+   "visible": false,
+   "diameter_mm": 6.0718,
+   "width_px": 48.269,
+   "px_per_mm": 7.95,
+   "edge_gradients": [
+    1.0,
+    1.1
+   ]
+  },
+  {
+   "below_button_mm": 8.7,
+   "visible": false,
+   "diameter_mm": 5.8037,
+   "width_px": 46.124,
+   "px_per_mm": 7.947,
+   "edge_gradients": [
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "below_button_mm": 8.8,
+   "visible": false,
+   "diameter_mm": 5.9595,
+   "width_px": 47.348,
+   "px_per_mm": 7.945,
+   "edge_gradients": [
+    1.1,
+    1.4
+   ]
+  },
+  {
+   "below_button_mm": 8.9,
+   "visible": false,
+   "diameter_mm": 5.9402,
+   "width_px": 47.18,
+   "px_per_mm": 7.942,
+   "edge_gradients": [
+    1.6,
+    1.7
+   ]
+  },
+  {
+   "below_button_mm": 9.0,
+   "visible": false,
+   "diameter_mm": 5.9405,
+   "width_px": 47.168,
+   "px_per_mm": 7.94,
+   "edge_gradients": [
+    1.7,
+    1.2
+   ]
+  },
+  {
+   "below_button_mm": 9.1,
+   "visible": false,
+   "diameter_mm": 5.9463,
+   "width_px": 47.2,
+   "px_per_mm": 7.938,
+   "edge_gradients": [
+    1.8,
+    0.8
+   ]
+  },
+  {
+   "below_button_mm": 9.2,
+   "visible": false,
+   "diameter_mm": 6.3258,
+   "width_px": 50.197,
+   "px_per_mm": 7.935,
+   "edge_gradients": [
+    1.2,
+    0.4
+   ]
+  },
+  {
+   "below_button_mm": 9.3,
+   "visible": false,
+   "diameter_mm": 6.4628,
+   "width_px": 51.269,
+   "px_per_mm": 7.933,
+   "edge_gradients": [
+    2.4,
+    0.9
+   ]
+  },
+  {
+   "below_button_mm": 9.4,
+   "visible": false,
+   "diameter_mm": 6.4611,
+   "width_px": 51.24,
+   "px_per_mm": 7.93,
+   "edge_gradients": [
+    2.8,
+    0.8
+   ]
+  },
+  {
+   "below_button_mm": 9.5,
+   "visible": false,
+   "diameter_mm": 6.4626,
+   "width_px": 51.236,
+   "px_per_mm": 7.928,
+   "edge_gradients": [
+    2.6,
+    1.0
+   ]
+  },
+  {
+   "below_button_mm": 9.6,
+   "visible": false,
+   "diameter_mm": 6.4726,
+   "width_px": 51.3,
+   "px_per_mm": 7.926,
+   "edge_gradients": [
+    1.7,
+    1.1
+   ]
+  },
+  {
+   "below_button_mm": 9.7,
+   "visible": false,
+   "diameter_mm": 5.9549,
+   "width_px": 47.182,
+   "px_per_mm": 7.923,
+   "edge_gradients": [
+    1.0,
+    1.6
+   ]
+  },
+  {
+   "below_button_mm": 9.8,
+   "visible": false,
+   "diameter_mm": 5.9641,
+   "width_px": 47.241,
+   "px_per_mm": 7.921,
+   "edge_gradients": [
+    1.0,
+    2.7
+   ]
+  },
+  {
+   "below_button_mm": 9.9,
+   "visible": false,
+   "diameter_mm": 6.208,
+   "width_px": 49.158,
+   "px_per_mm": 7.918,
+   "edge_gradients": [
+    0.9,
+    2.3
+   ]
+  },
+  {
+   "below_button_mm": 10.0,
+   "visible": false,
+   "diameter_mm": 6.3285,
+   "width_px": 50.098,
+   "px_per_mm": 7.916,
+   "edge_gradients": [
+    0.9,
+    1.4
+   ]
+  },
+  {
+   "below_button_mm": 10.1,
+   "visible": false,
+   "diameter_mm": 6.8788,
+   "width_px": 54.437,
+   "px_per_mm": 7.914,
+   "edge_gradients": [
+    1.3,
+    0.6
+   ]
+  },
+  {
+   "below_button_mm": 10.2,
+   "visible": false,
+   "diameter_mm": 6.216,
+   "width_px": 49.177,
+   "px_per_mm": 7.911,
+   "edge_gradients": [
+    1.7,
+    1.1
+   ]
+  },
+  {
+   "below_button_mm": 10.3,
+   "visible": false,
+   "diameter_mm": 6.2154,
+   "width_px": 49.157,
+   "px_per_mm": 7.909,
+   "edge_gradients": [
+    1.8,
+    1.7
+   ]
+  },
+  {
+   "below_button_mm": 10.4,
+   "visible": false,
+   "diameter_mm": 6.2191,
+   "width_px": 49.172,
+   "px_per_mm": 7.907,
+   "edge_gradients": [
+    2.0,
+    1.6
+   ]
+  },
+  {
+   "below_button_mm": 10.5,
+   "visible": false,
+   "diameter_mm": 6.2003,
+   "width_px": 49.008,
+   "px_per_mm": 7.904,
+   "edge_gradients": [
+    1.5,
+    1.0
+   ]
+  },
+  {
+   "below_button_mm": 10.6,
+   "visible": false,
+   "diameter_mm": 6.1022,
+   "width_px": 48.218,
+   "px_per_mm": 7.902,
+   "edge_gradients": [
+    1.7,
+    1.3
+   ]
+  },
+  {
+   "below_button_mm": 10.7,
+   "visible": false,
+   "diameter_mm": 6.2233,
+   "width_px": 49.16,
+   "px_per_mm": 7.899,
+   "edge_gradients": [
+    1.6,
+    1.8
+   ]
+  },
+  {
+   "below_button_mm": 10.8,
+   "visible": false,
+   "diameter_mm": 7.2441,
+   "width_px": 57.207,
+   "px_per_mm": 7.897,
+   "edge_gradients": [
+    1.7,
+    1.2
+   ]
+  },
+  {
+   "below_button_mm": 10.9,
+   "visible": false,
+   "diameter_mm": 7.1224,
+   "width_px": 56.229,
+   "px_per_mm": 7.895,
+   "edge_gradients": [
+    1.8,
+    0.5
+   ]
+  },
+  {
+   "below_button_mm": 11.0,
+   "visible": false,
+   "diameter_mm": 7.2405,
+   "width_px": 57.145,
+   "px_per_mm": 7.892,
+   "edge_gradients": [
+    1.8,
+    0.9
+   ]
+  },
+  {
+   "below_button_mm": 11.1,
+   "visible": false,
+   "diameter_mm": 7.2544,
+   "width_px": 57.237,
+   "px_per_mm": 7.89,
+   "edge_gradients": [
+    1.7,
+    2.0
+   ]
+  },
+  {
+   "below_button_mm": 11.2,
+   "visible": false,
+   "diameter_mm": 7.2599,
+   "width_px": 57.263,
+   "px_per_mm": 7.887,
+   "edge_gradients": [
+    1.3,
+    2.7
+   ]
+  },
+  {
+   "below_button_mm": 11.3,
+   "visible": false,
+   "diameter_mm": 7.2663,
+   "width_px": 57.296,
+   "px_per_mm": 7.885,
+   "edge_gradients": [
+    1.0,
+    1.2
+   ]
+  },
+  {
+   "below_button_mm": 11.4,
+   "visible": false,
+   "diameter_mm": 6.1075,
+   "width_px": 48.144,
+   "px_per_mm": 7.883,
+   "edge_gradients": [
+    1.9,
+    1.4
+   ]
+  },
+  {
+   "below_button_mm": 11.5,
+   "visible": false,
+   "diameter_mm": 6.0866,
+   "width_px": 47.965,
+   "px_per_mm": 7.88,
+   "edge_gradients": [
+    2.6,
+    1.0
+   ]
+  },
+  {
+   "below_button_mm": 11.6,
+   "visible": false,
+   "diameter_mm": 6.1229,
+   "width_px": 48.237,
+   "px_per_mm": 7.878,
+   "edge_gradients": [
+    1.7,
+    0.8
+   ]
+  },
+  {
+   "below_button_mm": 11.7,
+   "visible": false,
+   "diameter_mm": 6.3737,
+   "width_px": 50.197,
+   "px_per_mm": 7.876,
+   "edge_gradients": [
+    1.7,
+    1.6
+   ]
+  },
+  {
+   "below_button_mm": 11.8,
+   "visible": false,
+   "diameter_mm": 6.3805,
+   "width_px": 50.236,
+   "px_per_mm": 7.873,
+   "edge_gradients": [
+    1.6,
+    2.0
+   ]
+  },
+  {
+   "below_button_mm": 11.9,
+   "visible": false,
+   "diameter_mm": 6.7743,
+   "width_px": 53.321,
+   "px_per_mm": 7.871,
+   "edge_gradients": [
+    2.7,
+    2.0
+   ]
+  },
+  {
+   "below_button_mm": 12.0,
+   "visible": false,
+   "diameter_mm": 6.7669,
+   "width_px": 53.246,
+   "px_per_mm": 7.869,
+   "edge_gradients": [
+    1.4,
+    1.7
+   ]
+  },
+  {
+   "below_button_mm": 12.1,
+   "visible": false,
+   "diameter_mm": 6.3937,
+   "width_px": 50.294,
+   "px_per_mm": 7.866,
+   "edge_gradients": [
+    1.3,
+    1.8
+   ]
+  },
+  {
+   "below_button_mm": 12.2,
+   "visible": false,
+   "diameter_mm": 6.5122,
+   "width_px": 51.211,
+   "px_per_mm": 7.864,
+   "edge_gradients": [
+    2.8,
+    1.9
+   ]
+  },
+  {
+   "below_button_mm": 12.3,
+   "visible": false,
+   "diameter_mm": 6.5213,
+   "width_px": 51.268,
+   "px_per_mm": 7.861,
+   "edge_gradients": [
+    4.5,
+    1.5
+   ]
+  },
+  {
+   "below_button_mm": 12.4,
+   "visible": false,
+   "diameter_mm": 6.6512,
+   "width_px": 52.273,
+   "px_per_mm": 7.859,
+   "edge_gradients": [
+    15.2,
+    1.4
+   ]
+  },
+  {
+   "below_button_mm": 12.5,
+   "visible": false,
+   "diameter_mm": 6.6525,
+   "width_px": 52.267,
+   "px_per_mm": 7.857,
+   "edge_gradients": [
+    33.5,
+    2.0
+   ]
+  },
+  {
+   "below_button_mm": 12.6,
+   "visible": false,
+   "diameter_mm": 6.6654,
+   "width_px": 52.353,
+   "px_per_mm": 7.854,
+   "edge_gradients": [
+    56.8,
+    2.6
+   ]
+  },
+  {
+   "below_button_mm": 12.7,
+   "visible": false,
+   "diameter_mm": 6.2595,
+   "width_px": 49.151,
+   "px_per_mm": 7.852,
+   "edge_gradients": [
+    66.1,
+    9.5
+   ]
+  },
+  {
+   "below_button_mm": 12.8,
+   "visible": false,
+   "diameter_mm": 6.2602,
+   "width_px": 49.142,
+   "px_per_mm": 7.85,
+   "edge_gradients": [
+    67.7,
+    17.1
+   ]
+  },
+  {
+   "below_button_mm": 12.9,
+   "visible": false,
+   "diameter_mm": 6.2631,
+   "width_px": 49.15,
+   "px_per_mm": 7.847,
+   "edge_gradients": [
+    67.1,
+    33.9
+   ]
+  },
+  {
+   "below_button_mm": 13.0,
+   "visible": false,
+   "diameter_mm": 6.2679,
+   "width_px": 49.173,
+   "px_per_mm": 7.845,
+   "edge_gradients": [
+    66.5,
+    51.6
+   ]
+  },
+  {
+   "below_button_mm": 13.1,
+   "visible": false,
+   "diameter_mm": 6.2675,
+   "width_px": 49.154,
+   "px_per_mm": 7.843,
+   "edge_gradients": [
+    63.6,
+    61.7
+   ]
+  },
+  {
+   "below_button_mm": 13.2,
+   "visible": false,
+   "diameter_mm": 6.2697,
+   "width_px": 49.157,
+   "px_per_mm": 7.84,
+   "edge_gradients": [
+    59.6,
+    68.2
+   ]
+  },
+  {
+   "below_button_mm": 13.3,
+   "visible": true,
+   "diameter_mm": 6.2701,
+   "width_px": 49.145,
+   "px_per_mm": 7.838,
+   "edge_gradients": [
+    54.4,
+    71.1
+   ]
+  },
+  {
+   "below_button_mm": 13.4,
+   "visible": true,
+   "diameter_mm": 6.271,
+   "width_px": 49.137,
+   "px_per_mm": 7.836,
+   "edge_gradients": [
+    49.8,
+    73.0
+   ]
+  },
+  {
+   "below_button_mm": 13.5,
+   "visible": true,
+   "diameter_mm": 6.2685,
+   "width_px": 49.104,
+   "px_per_mm": 7.833,
+   "edge_gradients": [
+    45.0,
+    71.6
+   ]
+  },
+  {
+   "below_button_mm": 13.6,
+   "visible": true,
+   "diameter_mm": 6.245,
+   "width_px": 48.905,
+   "px_per_mm": 7.831,
+   "edge_gradients": [
+    39.6,
+    68.5
+   ]
+  },
+  {
+   "below_button_mm": 13.7,
+   "visible": true,
+   "diameter_mm": 6.1686,
+   "width_px": 48.292,
+   "px_per_mm": 7.829,
+   "edge_gradients": [
+    44.5,
+    69.5
+   ]
+  },
+  {
+   "below_button_mm": 13.8,
+   "visible": true,
+   "diameter_mm": 6.167,
+   "width_px": 48.265,
+   "px_per_mm": 7.826,
+   "edge_gradients": [
+    51.9,
+    81.6
+   ]
+  },
+  {
+   "below_button_mm": 13.9,
+   "visible": true,
+   "diameter_mm": 6.1707,
+   "width_px": 48.279,
+   "px_per_mm": 7.824,
+   "edge_gradients": [
+    61.4,
+    87.3
+   ]
+  },
+  {
+   "below_button_mm": 14.0,
+   "visible": true,
+   "diameter_mm": 6.1726,
+   "width_px": 48.28,
+   "px_per_mm": 7.822,
+   "edge_gradients": [
+    66.6,
+    77.5
+   ]
+  },
+  {
+   "below_button_mm": 14.1,
+   "visible": true,
+   "diameter_mm": 6.176,
+   "width_px": 48.292,
+   "px_per_mm": 7.819,
+   "edge_gradients": [
+    68.7,
+    68.2
+   ]
+  },
+  {
+   "below_button_mm": 14.2,
+   "visible": true,
+   "diameter_mm": 6.1791,
+   "width_px": 48.302,
+   "px_per_mm": 7.817,
+   "edge_gradients": [
+    72.3,
+    59.5
+   ]
+  },
+  {
+   "below_button_mm": 14.3,
+   "visible": true,
+   "diameter_mm": 6.1849,
+   "width_px": 48.333,
+   "px_per_mm": 7.815,
+   "edge_gradients": [
+    75.3,
+    53.4
+   ]
+  },
+  {
+   "below_button_mm": 14.4,
+   "visible": true,
+   "diameter_mm": 6.1959,
+   "width_px": 48.405,
+   "px_per_mm": 7.812,
+   "edge_gradients": [
+    73.1,
+    48.4
+   ]
+  },
+  {
+   "below_button_mm": 14.5,
+   "visible": true,
+   "diameter_mm": 6.2761,
+   "width_px": 49.017,
+   "px_per_mm": 7.81,
+   "edge_gradients": [
+    68.8,
+    47.6
+   ]
+  },
+  {
+   "below_button_mm": 14.6,
+   "visible": true,
+   "diameter_mm": 6.2901,
+   "width_px": 49.111,
+   "px_per_mm": 7.808,
+   "edge_gradients": [
+    67.0,
+    51.3
+   ]
+  },
+  {
+   "below_button_mm": 14.7,
+   "visible": true,
+   "diameter_mm": 6.2968,
+   "width_px": 49.149,
+   "px_per_mm": 7.805,
+   "edge_gradients": [
+    67.4,
+    54.9
+   ]
+  },
+  {
+   "below_button_mm": 14.8,
+   "visible": true,
+   "diameter_mm": 6.2994,
+   "width_px": 49.155,
+   "px_per_mm": 7.803,
+   "edge_gradients": [
+    64.0,
+    56.5
+   ]
+  },
+  {
+   "below_button_mm": 14.9,
+   "visible": true,
+   "diameter_mm": 6.3019,
+   "width_px": 49.159,
+   "px_per_mm": 7.801,
+   "edge_gradients": [
+    58.6,
+    58.6
+   ]
+  },
+  {
+   "below_button_mm": 15.0,
+   "visible": true,
+   "diameter_mm": 6.3038,
+   "width_px": 49.16,
+   "px_per_mm": 7.798,
+   "edge_gradients": [
+    54.3,
+    61.9
+   ]
+  },
+  {
+   "below_button_mm": 15.1,
+   "visible": true,
+   "diameter_mm": 6.3047,
+   "width_px": 49.152,
+   "px_per_mm": 7.796,
+   "edge_gradients": [
+    51.8,
+    65.0
+   ]
+  },
+  {
+   "below_button_mm": 15.2,
+   "visible": true,
+   "diameter_mm": 6.3043,
+   "width_px": 49.134,
+   "px_per_mm": 7.794,
+   "edge_gradients": [
+    47.8,
+    66.3
+   ]
+  },
+  {
+   "below_button_mm": 15.3,
+   "visible": true,
+   "diameter_mm": 6.299,
+   "width_px": 49.078,
+   "px_per_mm": 7.791,
+   "edge_gradients": [
+    42.1,
+    65.9
+   ]
+  },
+  {
+   "below_button_mm": 15.4,
+   "visible": true,
+   "diameter_mm": 6.2344,
+   "width_px": 48.56,
+   "px_per_mm": 7.789,
+   "edge_gradients": [
+    37.7,
+    67.8
+   ]
+  },
+  {
+   "below_button_mm": 15.5,
+   "visible": true,
+   "diameter_mm": 6.2051,
+   "width_px": 48.318,
+   "px_per_mm": 7.787,
+   "edge_gradients": [
+    42.7,
+    71.0
+   ]
+  },
+  {
+   "below_button_mm": 15.6,
+   "visible": true,
+   "diameter_mm": 6.2013,
+   "width_px": 48.274,
+   "px_per_mm": 7.784,
+   "edge_gradients": [
+    49.5,
+    72.8
+   ]
+  },
+  {
+   "below_button_mm": 15.7,
+   "visible": true,
+   "diameter_mm": 6.2014,
+   "width_px": 48.261,
+   "px_per_mm": 7.782,
+   "edge_gradients": [
+    57.7,
+    71.8
+   ]
+  },
+  {
+   "below_button_mm": 15.8,
+   "visible": true,
+   "diameter_mm": 6.2017,
+   "width_px": 48.248,
+   "px_per_mm": 7.78,
+   "edge_gradients": [
+    68.6,
+    71.8
+   ]
+  },
+  {
+   "below_button_mm": 15.9,
+   "visible": true,
+   "diameter_mm": 6.2006,
+   "width_px": 48.226,
+   "px_per_mm": 7.777,
+   "edge_gradients": [
+    73.9,
+    74.6
+   ]
+  },
+  {
+   "below_button_mm": 16.0,
+   "visible": true,
+   "diameter_mm": 6.2017,
+   "width_px": 48.22,
+   "px_per_mm": 7.775,
+   "edge_gradients": [
+    73.6,
+    75.4
+   ]
+  },
+  {
+   "below_button_mm": 16.1,
+   "visible": true,
+   "diameter_mm": 6.2037,
+   "width_px": 48.221,
+   "px_per_mm": 7.773,
+   "edge_gradients": [
+    73.2,
+    70.1
+   ]
+  },
+  {
+   "below_button_mm": 16.2,
+   "visible": true,
+   "diameter_mm": 6.207,
+   "width_px": 48.233,
+   "px_per_mm": 7.771,
+   "edge_gradients": [
+    72.2,
+    70.5
+   ]
+  },
+  {
+   "below_button_mm": 16.3,
+   "visible": true,
+   "diameter_mm": 6.2105,
+   "width_px": 48.245,
+   "px_per_mm": 7.768,
+   "edge_gradients": [
+    68.9,
+    73.0
+   ]
+  },
+  {
+   "below_button_mm": 16.4,
+   "visible": true,
+   "diameter_mm": 6.2149,
+   "width_px": 48.265,
+   "px_per_mm": 7.766,
+   "edge_gradients": [
+    67.9,
+    67.9
+   ]
+  },
+  {
+   "below_button_mm": 16.5,
+   "visible": true,
+   "diameter_mm": 6.2196,
+   "width_px": 48.287,
+   "px_per_mm": 7.764,
+   "edge_gradients": [
+    65.8,
+    60.1
+   ]
+  },
+  {
+   "below_button_mm": 16.6,
+   "visible": true,
+   "diameter_mm": 6.2257,
+   "width_px": 48.321,
+   "px_per_mm": 7.761,
+   "edge_gradients": [
+    60.9,
+    52.7
+   ]
+  },
+  {
+   "below_button_mm": 16.7,
+   "visible": true,
+   "diameter_mm": 6.2372,
+   "width_px": 48.396,
+   "px_per_mm": 7.759,
+   "edge_gradients": [
+    55.1,
+    46.2
+   ]
+  },
+  {
+   "below_button_mm": 16.8,
+   "visible": true,
+   "diameter_mm": 6.3205,
+   "width_px": 49.028,
+   "px_per_mm": 7.757,
+   "edge_gradients": [
+    50.3,
+    46.2
+   ]
+  },
+  {
+   "below_button_mm": 16.9,
+   "visible": true,
+   "diameter_mm": 6.3293,
+   "width_px": 49.081,
+   "px_per_mm": 7.754,
+   "edge_gradients": [
+    46.2,
+    51.7
+   ]
+  },
+  {
+   "below_button_mm": 17.0,
+   "visible": true,
+   "diameter_mm": 6.3248,
+   "width_px": 49.032,
+   "px_per_mm": 7.752,
+   "edge_gradients": [
+    40.5,
+    51.8
+   ]
+  },
+  {
+   "below_button_mm": 17.1,
+   "visible": true,
+   "diameter_mm": 6.2445,
+   "width_px": 48.395,
+   "px_per_mm": 7.75,
+   "edge_gradients": [
+    38.0,
+    54.0
+   ]
+  },
+  {
+   "below_button_mm": 17.2,
+   "visible": true,
+   "diameter_mm": 6.2326,
+   "width_px": 48.289,
+   "px_per_mm": 7.748,
+   "edge_gradients": [
+    44.1,
+    58.5
+   ]
+  },
+  {
+   "below_button_mm": 17.3,
+   "visible": true,
+   "diameter_mm": 6.2305,
+   "width_px": 48.258,
+   "px_per_mm": 7.745,
+   "edge_gradients": [
+    54.2,
+    62.3
+   ]
+  },
+  {
+   "below_button_mm": 17.4,
+   "visible": true,
+   "diameter_mm": 6.23,
+   "width_px": 48.24,
+   "px_per_mm": 7.743,
+   "edge_gradients": [
+    63.2,
+    60.9
+   ]
+  },
+  {
+   "below_button_mm": 17.5,
+   "visible": true,
+   "diameter_mm": 6.2315,
+   "width_px": 48.237,
+   "px_per_mm": 7.741,
+   "edge_gradients": [
+    69.4,
+    60.1
+   ]
+  },
+  {
+   "below_button_mm": 17.6,
+   "visible": true,
+   "diameter_mm": 6.2318,
+   "width_px": 48.225,
+   "px_per_mm": 7.738,
+   "edge_gradients": [
+    73.1,
+    63.8
+   ]
+  },
+  {
+   "below_button_mm": 17.7,
+   "visible": true,
+   "diameter_mm": 6.2327,
+   "width_px": 48.218,
+   "px_per_mm": 7.736,
+   "edge_gradients": [
+    72.2,
+    66.8
+   ]
+  },
+  {
+   "below_button_mm": 17.8,
+   "visible": true,
+   "diameter_mm": 6.2342,
+   "width_px": 48.215,
+   "px_per_mm": 7.734,
+   "edge_gradients": [
+    73.7,
+    67.0
+   ]
+  },
+  {
+   "below_button_mm": 17.9,
+   "visible": true,
+   "diameter_mm": 6.2356,
+   "width_px": 48.212,
+   "px_per_mm": 7.732,
+   "edge_gradients": [
+    73.9,
+    66.9
+   ]
+  },
+  {
+   "below_button_mm": 18.0,
+   "visible": true,
+   "diameter_mm": 6.237,
+   "width_px": 48.209,
+   "px_per_mm": 7.729,
+   "edge_gradients": [
+    70.6,
+    69.0
+   ]
+  },
+  {
+   "below_button_mm": 18.1,
+   "visible": true,
+   "diameter_mm": 6.2386,
+   "width_px": 48.207,
+   "px_per_mm": 7.727,
+   "edge_gradients": [
+    68.4,
+    71.5
+   ]
+  },
+  {
+   "below_button_mm": 18.2,
+   "visible": true,
+   "diameter_mm": 6.2404,
+   "width_px": 48.206,
+   "px_per_mm": 7.725,
+   "edge_gradients": [
+    67.2,
+    72.8
+   ]
+  },
+  {
+   "below_button_mm": 18.3,
+   "visible": true,
+   "diameter_mm": 6.2419,
+   "width_px": 48.204,
+   "px_per_mm": 7.722,
+   "edge_gradients": [
+    64.0,
+    70.3
+   ]
+  },
+  {
+   "below_button_mm": 18.4,
+   "visible": true,
+   "diameter_mm": 6.2438,
+   "width_px": 48.205,
+   "px_per_mm": 7.72,
+   "edge_gradients": [
+    60.1,
+    67.6
+   ]
+  },
+  {
+   "below_button_mm": 18.5,
+   "visible": true,
+   "diameter_mm": 6.2462,
+   "width_px": 48.208,
+   "px_per_mm": 7.718,
+   "edge_gradients": [
+    56.7,
+    78.4
+   ]
+  },
+  {
+   "below_button_mm": 18.6,
+   "visible": true,
+   "diameter_mm": 6.2478,
+   "width_px": 48.206,
+   "px_per_mm": 7.716,
+   "edge_gradients": [
+    51.5,
+    89.6
+   ]
+  },
+  {
+   "below_button_mm": 18.7,
+   "visible": true,
+   "diameter_mm": 6.2505,
+   "width_px": 48.213,
+   "px_per_mm": 7.713,
+   "edge_gradients": [
+    45.8,
+    77.2
+   ]
+  },
+  {
+   "below_button_mm": 18.8,
+   "visible": true,
+   "diameter_mm": 6.2504,
+   "width_px": 48.199,
+   "px_per_mm": 7.711,
+   "edge_gradients": [
+    41.6,
+    64.8
+   ]
+  },
+  {
+   "below_button_mm": 18.9,
+   "visible": true,
+   "diameter_mm": 6.2496,
+   "width_px": 48.178,
+   "px_per_mm": 7.709,
+   "edge_gradients": [
+    38.0,
+    57.8
+   ]
+  },
+  {
+   "below_button_mm": 19.0,
+   "visible": true,
+   "diameter_mm": 6.2629,
+   "width_px": 48.266,
+   "px_per_mm": 7.707,
+   "edge_gradients": [
+    37.9,
+    51.2
+   ]
+  },
+  {
+   "below_button_mm": 19.1,
+   "visible": true,
+   "diameter_mm": 6.2805,
+   "width_px": 48.387,
+   "px_per_mm": 7.704,
+   "edge_gradients": [
+    38.6,
+    45.2
+   ]
+  },
+  {
+   "below_button_mm": 19.2,
+   "visible": true,
+   "diameter_mm": 6.3551,
+   "width_px": 48.948,
+   "px_per_mm": 7.702,
+   "edge_gradients": [
+    36.6,
+    44.5
+   ]
+  },
+  {
+   "below_button_mm": 19.3,
+   "visible": true,
+   "diameter_mm": 6.3219,
+   "width_px": 48.678,
+   "px_per_mm": 7.7,
+   "edge_gradients": [
+    33.9,
+    46.0
+   ]
+  },
+  {
+   "below_button_mm": 19.4,
+   "visible": true,
+   "diameter_mm": 6.2658,
+   "width_px": 48.232,
+   "px_per_mm": 7.698,
+   "edge_gradients": [
+    47.4,
+    48.1
+   ]
+  },
+  {
+   "below_button_mm": 19.5,
+   "visible": true,
+   "diameter_mm": 6.2651,
+   "width_px": 48.212,
+   "px_per_mm": 7.695,
+   "edge_gradients": [
+    62.3,
+    51.1
+   ]
+  },
+  {
+   "below_button_mm": 19.6,
+   "visible": true,
+   "diameter_mm": 6.2663,
+   "width_px": 48.207,
+   "px_per_mm": 7.693,
+   "edge_gradients": [
+    72.3,
+    52.2
+   ]
+  },
+  {
+   "below_button_mm": 19.7,
+   "visible": true,
+   "diameter_mm": 6.2668,
+   "width_px": 48.197,
+   "px_per_mm": 7.691,
+   "edge_gradients": [
+    73.9,
+    53.4
+   ]
+  },
+  {
+   "below_button_mm": 19.8,
+   "visible": true,
+   "diameter_mm": 6.2683,
+   "width_px": 48.194,
+   "px_per_mm": 7.688,
+   "edge_gradients": [
+    68.5,
+    56.6
+   ]
+  },
+  {
+   "below_button_mm": 19.9,
+   "visible": true,
+   "diameter_mm": 6.2696,
+   "width_px": 48.19,
+   "px_per_mm": 7.686,
+   "edge_gradients": [
+    66.3,
+    59.8
+   ]
+  },
+  {
+   "below_button_mm": 20.0,
+   "visible": true,
+   "diameter_mm": 6.2719,
+   "width_px": 48.194,
+   "px_per_mm": 7.684,
+   "edge_gradients": [
+    64.2,
+    61.9
+   ]
+  },
+  {
+   "below_button_mm": 20.1,
+   "visible": true,
+   "diameter_mm": 6.2736,
+   "width_px": 48.193,
+   "px_per_mm": 7.682,
+   "edge_gradients": [
+    60.0,
+    62.6
+   ]
+  },
+  {
+   "below_button_mm": 20.2,
+   "visible": true,
+   "diameter_mm": 6.2752,
+   "width_px": 48.191,
+   "px_per_mm": 7.679,
+   "edge_gradients": [
+    56.0,
+    65.0
+   ]
+  },
+  {
+   "below_button_mm": 20.3,
+   "visible": true,
+   "diameter_mm": 6.2761,
+   "width_px": 48.184,
+   "px_per_mm": 7.677,
+   "edge_gradients": [
+    52.0,
+    70.1
+   ]
+  },
+  {
+   "below_button_mm": 20.4,
+   "visible": true,
+   "diameter_mm": 6.2762,
+   "width_px": 48.171,
+   "px_per_mm": 7.675,
+   "edge_gradients": [
+    49.6,
+    73.5
+   ]
+  },
+  {
+   "below_button_mm": 20.5,
+   "visible": true,
+   "diameter_mm": 6.2732,
+   "width_px": 48.133,
+   "px_per_mm": 7.673,
+   "edge_gradients": [
+    44.8,
+    72.5
+   ]
+  },
+  {
+   "below_button_mm": 20.6,
+   "visible": true,
+   "diameter_mm": 6.2646,
+   "width_px": 48.054,
+   "px_per_mm": 7.67,
+   "edge_gradients": [
+    39.0,
+    71.0
+   ]
+  },
+  {
+   "below_button_mm": 20.7,
+   "visible": true,
+   "diameter_mm": 6.1844,
+   "width_px": 47.425,
+   "px_per_mm": 7.668,
+   "edge_gradients": [
+    38.2,
+    72.1
+   ]
+  },
+  {
+   "below_button_mm": 20.8,
+   "visible": true,
+   "diameter_mm": 6.1736,
+   "width_px": 47.327,
+   "px_per_mm": 7.666,
+   "edge_gradients": [
+    44.3,
+    72.7
+   ]
+  },
+  {
+   "below_button_mm": 20.9,
+   "visible": true,
+   "diameter_mm": 6.1721,
+   "width_px": 47.302,
+   "px_per_mm": 7.664,
+   "edge_gradients": [
+    56.5,
+    69.9
+   ]
+  },
+  {
+   "below_button_mm": 21.0,
+   "visible": true,
+   "diameter_mm": 6.1716,
+   "width_px": 47.285,
+   "px_per_mm": 7.662,
+   "edge_gradients": [
+    68.7,
+    72.8
+   ]
+  },
+  {
+   "below_button_mm": 21.1,
+   "visible": true,
+   "diameter_mm": 6.1726,
+   "width_px": 47.278,
+   "px_per_mm": 7.659,
+   "edge_gradients": [
+    76.5,
+    76.2
+   ]
+  },
+  {
+   "below_button_mm": 21.2,
+   "visible": true,
+   "diameter_mm": 6.1767,
+   "width_px": 47.296,
+   "px_per_mm": 7.657,
+   "edge_gradients": [
+    85.6,
+    71.6
+   ]
+  },
+  {
+   "below_button_mm": 21.3,
+   "visible": true,
+   "diameter_mm": 6.1779,
+   "width_px": 47.291,
+   "px_per_mm": 7.655,
+   "edge_gradients": [
+    82.3,
+    66.5
+   ]
+  },
+  {
+   "below_button_mm": 21.4,
+   "visible": true,
+   "diameter_mm": 6.183,
+   "width_px": 47.316,
+   "px_per_mm": 7.653,
+   "edge_gradients": [
+    73.8,
+    55.1
+   ]
+  },
+  {
+   "below_button_mm": 21.5,
+   "visible": true,
+   "diameter_mm": 6.1959,
+   "width_px": 47.401,
+   "px_per_mm": 7.65,
+   "edge_gradients": [
+    70.4,
+    44.8
+   ]
+  },
+  {
+   "below_button_mm": 21.6,
+   "visible": true,
+   "diameter_mm": 6.2795,
+   "width_px": 48.027,
+   "px_per_mm": 7.648,
+   "edge_gradients": [
+    69.4,
+    39.9
+   ]
+  },
+  {
+   "below_button_mm": 21.7,
+   "visible": true,
+   "diameter_mm": 6.295,
+   "width_px": 48.132,
+   "px_per_mm": 7.646,
+   "edge_gradients": [
+    68.0,
+    43.1
+   ]
+  },
+  {
+   "below_button_mm": 21.8,
+   "visible": true,
+   "diameter_mm": 6.3005,
+   "width_px": 48.16,
+   "px_per_mm": 7.644,
+   "edge_gradients": [
+    66.2,
+    46.7
+   ]
+  },
+  {
+   "below_button_mm": 21.9,
+   "visible": true,
+   "diameter_mm": 6.3052,
+   "width_px": 48.182,
+   "px_per_mm": 7.641,
+   "edge_gradients": [
+    62.3,
+    49.5
+   ]
+  },
+  {
+   "below_button_mm": 22.0,
+   "visible": true,
+   "diameter_mm": 6.3065,
+   "width_px": 48.177,
+   "px_per_mm": 7.639,
+   "edge_gradients": [
+    58.7,
+    50.5
+   ]
+  },
+  {
+   "below_button_mm": 22.1,
+   "visible": true,
+   "diameter_mm": 6.3066,
+   "width_px": 48.164,
+   "px_per_mm": 7.637,
+   "edge_gradients": [
+    53.7,
+    52.2
+   ]
+  },
+  {
+   "below_button_mm": 22.2,
+   "visible": true,
+   "diameter_mm": 6.3077,
+   "width_px": 48.159,
+   "px_per_mm": 7.635,
+   "edge_gradients": [
+    49.9,
+    55.3
+   ]
+  },
+  {
+   "below_button_mm": 22.3,
+   "visible": true,
+   "diameter_mm": 6.307,
+   "width_px": 48.139,
+   "px_per_mm": 7.632,
+   "edge_gradients": [
+    46.2,
+    56.3
+   ]
+  },
+  {
+   "below_button_mm": 22.4,
+   "visible": true,
+   "diameter_mm": 6.3044,
+   "width_px": 48.105,
+   "px_per_mm": 7.63,
+   "edge_gradients": [
+    42.1,
+    57.8
+   ]
+  },
+  {
+   "below_button_mm": 22.5,
+   "visible": true,
+   "diameter_mm": 6.2854,
+   "width_px": 47.946,
+   "px_per_mm": 7.628,
+   "edge_gradients": [
+    38.4,
+    61.9
+   ]
+  },
+  {
+   "below_button_mm": 22.6,
+   "visible": true,
+   "diameter_mm": 6.2088,
+   "width_px": 47.349,
+   "px_per_mm": 7.626,
+   "edge_gradients": [
+    44.3,
+    66.4
+   ]
+  },
+  {
+   "below_button_mm": 22.7,
+   "visible": true,
+   "diameter_mm": 6.2034,
+   "width_px": 47.294,
+   "px_per_mm": 7.624,
+   "edge_gradients": [
+    54.2,
+    68.4
+   ]
+  },
+  {
+   "below_button_mm": 22.8,
+   "visible": true,
+   "diameter_mm": 6.2014,
+   "width_px": 47.264,
+   "px_per_mm": 7.621,
+   "edge_gradients": [
+    61.9,
+    68.5
+   ]
+  },
+  {
+   "below_button_mm": 22.9,
+   "visible": true,
+   "diameter_mm": 6.2011,
+   "width_px": 47.248,
+   "px_per_mm": 7.619,
+   "edge_gradients": [
+    62.0,
+    69.3
+   ]
+  },
+  {
+   "below_button_mm": 23.0,
+   "visible": true,
+   "diameter_mm": 6.2015,
+   "width_px": 47.238,
+   "px_per_mm": 7.617,
+   "edge_gradients": [
+    64.4,
+    71.9
+   ]
+  },
+  {
+   "below_button_mm": 23.1,
+   "visible": true,
+   "diameter_mm": 6.2025,
+   "width_px": 47.231,
+   "px_per_mm": 7.615,
+   "edge_gradients": [
+    71.4,
+    73.6
+   ]
+  },
+  {
+   "below_button_mm": 23.2,
+   "visible": true,
+   "diameter_mm": 6.2027,
+   "width_px": 47.219,
+   "px_per_mm": 7.613,
+   "edge_gradients": [
+    74.3,
+    71.7
+   ]
+  },
+  {
+   "below_button_mm": 23.3,
+   "visible": true,
+   "diameter_mm": 6.2052,
+   "width_px": 47.225,
+   "px_per_mm": 7.61,
+   "edge_gradients": [
+    69.7,
+    69.0
+   ]
+  },
+  {
+   "below_button_mm": 23.4,
+   "visible": true,
+   "diameter_mm": 6.2079,
+   "width_px": 47.231,
+   "px_per_mm": 7.608,
+   "edge_gradients": [
+    66.1,
+    65.0
+   ]
+  },
+  {
+   "below_button_mm": 23.5,
+   "visible": true,
+   "diameter_mm": 6.2091,
+   "width_px": 47.227,
+   "px_per_mm": 7.606,
+   "edge_gradients": [
+    66.0,
+    66.7
+   ]
+  },
+  {
+   "below_button_mm": 23.6,
+   "visible": true,
+   "diameter_mm": 6.2121,
+   "width_px": 47.236,
+   "px_per_mm": 7.604,
+   "edge_gradients": [
+    65.4,
+    71.3
+   ]
+  },
+  {
+   "below_button_mm": 23.7,
+   "visible": true,
+   "diameter_mm": 6.2153,
+   "width_px": 47.247,
+   "px_per_mm": 7.601,
+   "edge_gradients": [
+    60.7,
+    70.4
+   ]
+  },
+  {
+   "below_button_mm": 23.8,
+   "visible": true,
+   "diameter_mm": 6.2163,
+   "width_px": 47.241,
+   "px_per_mm": 7.599,
+   "edge_gradients": [
+    56.4,
+    66.1
+   ]
+  },
+  {
+   "below_button_mm": 23.9,
+   "visible": true,
+   "diameter_mm": 6.2184,
+   "width_px": 47.243,
+   "px_per_mm": 7.597,
+   "edge_gradients": [
+    53.3,
+    61.8
+   ]
+  },
+  {
+   "below_button_mm": 24.0,
+   "visible": true,
+   "diameter_mm": 6.2207,
+   "width_px": 47.246,
+   "px_per_mm": 7.595,
+   "edge_gradients": [
+    51.4,
+    56.2
+   ]
+  },
+  {
+   "below_button_mm": 24.1,
+   "visible": true,
+   "diameter_mm": 6.2257,
+   "width_px": 47.271,
+   "px_per_mm": 7.593,
+   "edge_gradients": [
+    47.5,
+    48.1
+   ]
+  },
+  {
+   "below_button_mm": 24.2,
+   "visible": true,
+   "diameter_mm": 6.2388,
+   "width_px": 47.357,
+   "px_per_mm": 7.59,
+   "edge_gradients": [
+    42.9,
+    39.9
+   ]
+  },
+  {
+   "below_button_mm": 24.3,
+   "visible": true,
+   "diameter_mm": 6.2705,
+   "width_px": 47.584,
+   "px_per_mm": 7.588,
+   "edge_gradients": [
+    39.4,
+    40.5
+   ]
+  },
+  {
+   "below_button_mm": 24.4,
+   "visible": true,
+   "diameter_mm": 6.2321,
+   "width_px": 47.279,
+   "px_per_mm": 7.586,
+   "edge_gradients": [
+    47.1,
+    43.4
+   ]
+  },
+  {
+   "below_button_mm": 24.5,
+   "visible": true,
+   "diameter_mm": 6.2307,
+   "width_px": 47.254,
+   "px_per_mm": 7.584,
+   "edge_gradients": [
+    56.4,
+    46.5
+   ]
+  },
+  {
+   "below_button_mm": 24.6,
+   "visible": true,
+   "diameter_mm": 6.2304,
+   "width_px": 47.238,
+   "px_per_mm": 7.582,
+   "edge_gradients": [
+    62.0,
+    49.4
+   ]
+  },
+  {
+   "below_button_mm": 24.7,
+   "visible": true,
+   "diameter_mm": 6.2316,
+   "width_px": 47.233,
+   "px_per_mm": 7.58,
+   "edge_gradients": [
+    61.3,
+    53.6
+   ]
+  },
+  {
+   "below_button_mm": 24.8,
+   "visible": true,
+   "diameter_mm": 6.2332,
+   "width_px": 47.232,
+   "px_per_mm": 7.577,
+   "edge_gradients": [
+    64.6,
+    59.0
+   ]
+  },
+  {
+   "below_button_mm": 24.9,
+   "visible": true,
+   "diameter_mm": 6.2341,
+   "width_px": 47.225,
+   "px_per_mm": 7.575,
+   "edge_gradients": [
+    71.4,
+    62.4
+   ]
+  },
+  {
+   "below_button_mm": 25.0,
+   "visible": true,
+   "diameter_mm": 6.2342,
+   "width_px": 47.213,
+   "px_per_mm": 7.573,
+   "edge_gradients": [
+    73.8,
+    60.9
+   ]
+  },
+  {
+   "below_button_mm": 25.1,
+   "visible": true,
+   "diameter_mm": 6.236,
+   "width_px": 47.212,
+   "px_per_mm": 7.571,
+   "edge_gradients": [
+    70.5,
+    60.7
+   ]
+  }
+ ]
+}

@@ -111,7 +111,8 @@ spread, and one view cannot do better there.
   under the rim, alternating, and the outer two start at the lead holes. D1's face view matches the model's run centers to 0.030 mm RMS.
 - **The photographed unit's envelope,** field, runs, leads and recess depth, to the spreads above.
 - **The photo and drawing really differ in places.** The photographed unit has a Ø18.30 mm field against the
-  drawn 0.84 in., 12 runs against 14, an open bore against none drawn, no clip groove, and bent leads of
+  drawn 0.84 in., 12 runs against 14, an open bore against none drawn, no clip groove (the stem's width profile, `recon/p1_stem_profile.py`,
+  stays at Ø6.17–6.27 mm where a -01's groove would narrow it to 5.33), and bent leads of
   unequal length (the −x lead 1.03 mm short). Its leads also leave the button 1.0 mm (0.040 in.) farther off
   the axis in y, though one view trades that against the lead length (low confidence). Its thickness, stem
   and lead x are inside D1's ±0.020 in.
@@ -160,6 +161,7 @@ python $D/recon/p1_calib.py && python $D/recon/p1_refine.py
 python $D/recon/p1_mc.py --n 40 --seed 1 --procs 4
 python $D/recon/p1_rectify.py && python $D/recon/p1_segment.py
 python $D/recon/p1_field_edge.py             # the near-rim residual by sector
+python $D/recon/p1_stem_profile.py           # the stem's diameter along its length: no clip groove
 python $D/build.py                          # 58 checks, exit 1 on a failure
 xvfb-run -a -s "-screen 0 1920x1080x24" python $D/recon/p1_validate.py
 xvfb-run -a -s "-screen 0 1920x1080x24" python $D/recon/d1_validate.py
