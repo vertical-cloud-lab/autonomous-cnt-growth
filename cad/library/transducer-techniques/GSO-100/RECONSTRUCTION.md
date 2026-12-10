@@ -168,10 +168,11 @@ from occluders (a load stem in i01, a load button in i45) and i01's shallow dept
   consistent with a thin-web binocular of this size to within a factor of 1.6 in frequency, but other
   topologies would fit as well. In this form the GSO-10 would need a 0.034 mm web for 1 mV/V and would
   ring at 89 Hz, not the published 260 Hz, so the lowest capacities are probably built differently.
-- Depths: the counterbore floor (0.120 in., scaled from the drawing's side view; Depth Anything V2 suggests
-  0.095 +- 0.019 in., a weak prior), the set screw holes (0.150 in.) and how far the screws sit below the
-  face (not resolved, modeled flush), the lock-up pin holes (0.40 in.), and the free block's gaps (0.010
-  in.; the load hole's rim fits 0.090 in. below the top in one clear view, which agrees).
+- Depths: the counterbore floor (0.120 in., scaled from the drawing's side view; Depth Anything V2
+  suggests 0.095 +- 0.019 in., a weak prior), the set screw holes (0.150 in.) and how far the screws sit
+  below the face (not resolved; modeled 0.002 in. below the top face and 0.030 in. inside the bottom),
+  the lock-up pin holes (0.40 in.), and the free block's gaps (0.010 in.; the load hole's rim fits 0.090
+  in. below the top in one clear view, which agrees).
 - The cable's internal anchoring (any strain relief is inside the panel).
 
 ## Hand-offs for the integration pass (not changed here)

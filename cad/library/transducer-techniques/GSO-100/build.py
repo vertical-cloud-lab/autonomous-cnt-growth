@@ -159,7 +159,7 @@ def parts(capacity: str = "GSO-100") -> dict[str, cq.Workplane]:
     clr = _cyl_z(CLR_D, -0.1, H + 0.1, X_BOLT)
     cb = _cyl_z(CB_D, H - CB_DEPTH, H + 0.1, X_BOLT)
     housing, bottom, element = housing.cut(clr).cut(cb), bottom.cut(clr), element.cut(clr).cut(cb)
-    # No. 4-40 set screws, top and bottom, flush, into the fixed block
+    # No. 4-40 set screws, top and bottom, into the fixed block: 0.002 in. below the top face, 0.030 in. above the bottom
     screws = None
     for s in (-1, 1):
         for top in (True, False):
@@ -232,7 +232,7 @@ def keypoints() -> dict[str, tuple[float, float, float]]:
 
 
 DATUMS = {
-    # seat under the fixed end; the whole bottom plate is flat (the set screws are flush)
+    # seat under the fixed end; the whole bottom plate is flat (the set screws do not protrude)
     "mount_face": dict(origin=(X_BOLT * IN, 0.0, 0.0), normal=(0, 0, -1)),
     # head seat of the 6-32 SHCS: the counterbore floor (was 10.16 mm in the slotted-beam model)
     "bolt_down_seat": dict(origin=(X_BOLT * IN, 0.0, (H - CB_DEPTH) * IN), normal=(0, 0, 1)),
