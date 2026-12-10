@@ -65,8 +65,10 @@ the center, small barrel distortion.
   with the mask edge).
 
 Not done: no single model links the front, end and back faces (fast turns, dark ends), so depth came from
-silhouettes only; SuperPoint or ALIKED with LightGlue and VGGT were not tried in the time box; a voxel
-visual hull was dropped (two bad masks carved the ratio to 1.21).
+silhouettes only; a voxel visual hull was dropped (two bad masks carved the ratio to 1.21). ALIKED with
+LightGlue, and VGGT on CPU, were tried afterwards and did not link them either: [`vggt/`](vggt/README.md)
+(VGGT agrees at the 5 to 10 % level: depth / width 0.42 ± 0.03 and height / width 1.31 within single depth
+maps).
 
 ## Files
 

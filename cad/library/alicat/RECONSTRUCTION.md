@@ -137,8 +137,15 @@ one shared camera. Full record: [`validation/sfm/README.md`](validation/sfm/READ
   S5's alpha channel likely does the same.
 - **Depth / width = 0.43 ± 0.01** from top-face silhouettes (26.7 / 60.3 = 0.443 published): a rough check,
   biased low by the rounded edges. No single model linked the front, ends and back (fast turns, dark ends),
-  so there is no face-to-face depth. SuperPoint or ALIKED with LightGlue and VGGT were not tried in the time
-  box.
+  so there is no face-to-face depth. ALIKED with LightGlue, and VGGT, were tried afterwards (next bullet).
+- **VGGT, a third check (CPU).** VGGT-1B (24 frames in about 10 minutes, 10.2 GB) could not register the
+  front and back faces in one reconstruction either. On full frames its cameras follow the static table; with
+  the background blanked each frame's housing is good (faces at 87 to 92 degrees), but the poses scatter
+  across the flip. Within single depth maps it gives depth / width 0.42 ± 0.03 (0.443 published) and height /
+  width 1.31 (1.29 to 1.42, against 1.27 above). Its focal length runs 7 to 10 % long: 978 px on full frames,
+  against 885 to 894. ALIKED + LightGlue + pycolmap folded or split the same frames, except the back face
+  alone (f = 886.6 px, as COLMAP). So VGGT agrees at the 5 to 10 % level and does not tighten the numbers
+  above; nothing in the model rests on it ([`validation/sfm/vggt/`](validation/sfm/vggt/README.md)).
 
 ![per-view housing height / width](validation/sfm/hw_ratio_per_view.png)
 
