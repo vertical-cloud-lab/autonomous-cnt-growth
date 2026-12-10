@@ -95,6 +95,13 @@ centers); held-out points are the LED and cover screw (rear: keyhole head and de
 | [OX-6 left side](https://macurco.com/wp-content/uploads/2018/07/label-view.jpg) | 0.973 | - | 3.04 | - | - | 1908 px, 0.70 m, az -87.0° | depth free: total 54.0 |
 | [6-series rear](https://macurco.com/wp-content/uploads/2019/03/rear-view.jpg) | 0.978 | 0.9793 | 2.79 | 3.38 / 1.14 | 1.44 | 4115 px, 1.39 m, az 180.4° |  |
 
+The front photos of the GD-6, OX-6 and GD-12 are one photograph retouched per model, and so are the three-quarter
+photos, so the nine photos are five independent views. The plate beside the housing in the front photos is about
+95 mm square, not 104: it is composited (or a different plate) and is not used; the 104 mm plate rests on the bench
+video (103.4, keyboard-scaled), the side photos (104.1, 104.2) and the three-quarter photos. The side-by-side
+renders also caught one error in the first pass: the embossed DO NOT PAINT sat 7.8 mm too low (on the grille's top
+slot); it is now 6.6 mm below the window, as in both the bench orthophoto and Macurco's photo.
+
 Macurco's white CM-6 photo is excluded: no camera fits it (best IoU 0.93 over 54 starting poses), because its side
 wall looks about twice as deep, relative to the front, as in every other photo and video.
 
@@ -107,9 +114,10 @@ wall looks about twice as deep, relative to the front, as in every other photo a
   (rear photo with a fitted camera, ± 0.6-1.5 mm).
 - **Guessed:** wall, base and flange thicknesses, plug height, everything inside the cover except positions
   (± 3 mm, from TX-6 and CM-6 videos), and the GD-6 sensor's shape.
-- **Open residual:** the bottom wall's projected outline sits 1.3-1.75 mm below the masks in every view while the
-  other three edges are within 0.5 mm. The plate's flange is displaced the same way, so most of it is attributed
-  to the depth direction of this near-planar SfM model; a smaller bottom taper is the alternative. The near-frontal
+- **Bench residual, explained:** in the bench video the bottom wall's projected outline sits 1.3-1.75 mm below the
+  masks in every view while the other three edges are within 0.5 mm. The plate's flange is displaced the same way,
+  and Macurco's three-quarter, side and rear photos show no bottom offset (every edge within 0.4 mm, about 1 px), so
+  it comes from the depth direction of the near-planar bench SfM model, not from the housing. The near-frontal
   views cannot fix depth on their own (a depth sweep improves monotonically toward shallower housings), so depth
   follows the size line.
 

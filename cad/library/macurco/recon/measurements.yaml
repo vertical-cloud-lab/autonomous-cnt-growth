@@ -35,7 +35,7 @@ front:   # kbd-scaled orthophoto of the bench GD-6 (frame t 7.23 s), 0.1 mm/px; 
   model_subtext: {center: [-0.25, 15.85], size: [19.5, 2.7], text: "GAS DETECTOR"}
   display_digits: {center: [0.0, 29.5], size: [19.8, 7.1], from: "OX-6 photo, '20.9' relative to the window (red segments)"}
   cover_screw: {center: [0.0, 3.1], head_dia: 7.7, from: "Hough circle r 3.83; 'single screw in the middle of the front cover' (manual p. 17)"}
-  do_not_paint: {center: [0.0, -18.15], size: [34.2, 3.5], style: embossed}
+  do_not_paint: {center: [-0.6, -10.35], size: [32.9, 3.0], style: embossed, from: "orthophoto t 7.23 s: text gradient rows -8.85 to -11.85, columns -17.05 to 15.85; Macurco front photo with its fitted camera: center 6.6 below the window (-10.35)", superseded: "center (0.0, -18.15), 34.2 x 3.5: a transcription error found in the photo side-by-side (it put the text on the grille's top slot)"}
   grille_slots: {n: 5, length: 12.5, width: 2.1, pitch: 3.68, y_top: -20.45, x: 0.0, from: "slot centers -20.43, -23.93, -27.85, -31.61, -35.16; stadium ends"}
   side_slots: {n_per_side: 5, y: [-35.7, -23.2, -10.8, 13.85, 38.9], width: 3.0, into_front: 5.6, along_side: 10.3, from: "kbd (left side unsmeared); side photos 9.8 and 10.9 along the side wall"}
   bottom_slots: {n: 5, x: [-24.6, -12.3, 0.0, 12.3, 24.6], width: 2.7, into_front: 9.0, along_bottom: 10.0, sd: 1.5, from: "kbd: centers -25.5, -13.05, -0.85, 11.15, 23.65 (pitch 12.3)"}
@@ -63,7 +63,7 @@ front_outline:   # stage 4: edges by gradient peaks on the front-face plane of t
   side_photo_check: "Macurco side photo scaled by the side-slot spacing (0.3826 mm/px): front end 111.3 tall, back end 114.8; lowest slot to bottom 16.1 (bench 17.0)"
   taper_deg_per_side: {value: 3.3, sd: 1.5, from: "front 109.7 here vs the published 4 1/2 in. at the back; side photo back/front 1.031; rear photo housing back 80-83 mm wide behind the plate"}
   width_back: {value: 82.0, sd: 1.5, from: "same taper as the height"}
-  bottom_outline_residual: "the bottom wall's back edge projects 1.5-2.0 mm lower than seen in every bench view; the plate's flange (a separate deep feature) is displaced 2-3 mm the same way, so most of it is attributed to the depth direction of this near-planar SfM model (forward camera motion), not to the housing"
+  bottom_outline_residual: "the bottom wall's back edge projects 1.3-1.75 mm lower than seen in every bench view (1.5-2.0 before the published depth); the plate's flange (a separate deep feature) is displaced 2-3 mm the same way, and Macurco's three-quarter, side and rear photos show no bottom offset (within 0.4 mm), so it is attributed to the depth direction of this near-planar SfM model (forward camera motion), not to the housing"
 printed_graphics_half_contrast:   # w, h, center (measurement frame), +/-0.2; replaces the threshold boxes above, which ran 0.5-1 mm large
   logo: {size: [17.3, 5.2], center: [15.8, 45.35]}
   model_text: {size: [12.2, 3.7], center: [0.15, 19.7]}
@@ -86,3 +86,6 @@ validation_photos:   # recon/val_photos.py: Macurco's product photos (474 x 338 
   keypoints: "joint fit (silhouette + 4 window corners; rear: + 2 plug centers): rms 0.46-1.36 mm; held out (LED, cover screw; rear: keyhole head, device screws) 0.48-1.44 mm"
   side_depth_free: "GD-6 side photo: total 53.2 (housing 38.2 + raise 15.0); OX-6: 54.0 (38.8 + 15.3); published 53.975; IoU changes by under 0.002 over housing depths 37-40, so +/-1.5"
   excluded: "CM-6 white-housing photo: no camera fits (best IoU 0.93 over 54 starts); its side wall looks about twice as deep, relative to the front, as in every other photo and video"
+  independence: "the GD-6, OX-6 and GD-12 front photos are one photograph retouched per model (identical outlines, pixel differences of 5-15 gray levels), and so are the three-quarter photos (difference about 3): the 9 photos are 5 independent views (front, three-quarter, two sides, rear)"
+  front_photo_plate: "the plate beside the housing in the front photos measures about 95 x 93 mm against 103.4-104.2 in the bench video (keyboard-scaled), the side photos and the three-quarter photos, and shows corner slots only at the top: a composited or different plate, not used for the plate's size"
+  edges: "per-edge offsets within 0.4 mm (about 1 px) on every visible side, including the bottom edge in the three-quarter, side and rear photos (GD-12 front left -1.0); the bench video's +1.3 to +1.75 mm bottom residual does not appear here, so it is attributed to the bench SfM's depth direction (recon/val_photo_edges.py)"

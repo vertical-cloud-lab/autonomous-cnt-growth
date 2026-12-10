@@ -55,7 +55,12 @@
    "kp_rms_px": 3.15,
    "kp_rms_mm": 1.07,
    "heldout_rms_mm": 1.39
-  }
+  },
+  "edge_offsets_mm": {
+   "left": -0.34,
+   "right": -0.34
+  },
+  "edge_offsets_note": "image-space sides; medians quantized to about 1 px (0.34-0.39 mm); sides cut by the photo's frame are omitted"
  },
  "2018_07_ox-6.jpg": {
   "photo": "OX-6 front",
@@ -113,7 +118,12 @@
    "kp_rms_px": 1.38,
    "kp_rms_mm": 0.46,
    "heldout_rms_mm": 0.67
-  }
+  },
+  "edge_offsets_mm": {
+   "left": -0.34,
+   "right": 0.34
+  },
+  "edge_offsets_note": "image-space sides; medians quantized to about 1 px (0.34-0.39 mm); sides cut by the photo's frame are omitted"
  },
  "2018_05_face-view-10.jpg": {
   "photo": "GD-12 front (same housing)",
@@ -171,7 +181,12 @@
    "kp_rms_px": 4.0,
    "kp_rms_mm": 1.36,
    "heldout_rms_mm": 0.96
-  }
+  },
+  "edge_offsets_mm": {
+   "left": -1.02,
+   "right": 0.0
+  },
+  "edge_offsets_note": "image-space sides; medians quantized to about 1 px (0.34-0.39 mm); sides cut by the photo's frame are omitted"
  },
  "2019_03_h3-4-view-2.jpg": {
   "photo": "GD-6 three-quarter",
@@ -228,7 +243,14 @@
    "kp_rms_px": 1.84,
    "kp_rms_mm": 0.67,
    "heldout_rms_mm": 0.48
-  }
+  },
+  "edge_offsets_mm": {
+   "left": -0.37,
+   "right": 0.37,
+   "top": -0.51,
+   "bottom": -0.37
+  },
+  "edge_offsets_note": "image-space sides; medians quantized to about 1 px (0.34-0.39 mm); sides cut by the photo's frame are omitted"
  },
  "2018_07_h3-4-view.jpg": {
   "photo": "OX-6 three-quarter",
@@ -285,7 +307,14 @@
    "kp_rms_px": 2.93,
    "kp_rms_mm": 1.08,
    "heldout_rms_mm": 0.75
-  }
+  },
+  "edge_offsets_mm": {
+   "left": -0.37,
+   "right": 0.37,
+   "top": -0.73,
+   "bottom": -0.37
+  },
+  "edge_offsets_note": "image-space sides; medians quantized to about 1 px (0.34-0.39 mm); sides cut by the photo's frame are omitted"
  },
  "2018_05_h3-4-view-10.jpg": {
   "photo": "GD-12 three-quarter",
@@ -342,7 +371,14 @@
    "kp_rms_px": 1.84,
    "kp_rms_mm": 0.67,
    "heldout_rms_mm": 0.51
-  }
+  },
+  "edge_offsets_mm": {
+   "left": -0.37,
+   "right": 0.37,
+   "top": -0.51,
+   "bottom": -0.37
+  },
+  "edge_offsets_note": "image-space sides; medians quantized to about 1 px (0.34-0.39 mm); sides cut by the photo's frame are omitted"
  },
  "2018_07_GD-6-Side-View-UL-Listing-1.jpg": {
   "photo": "GD-6 left side",
@@ -388,7 +424,14 @@
     "39.24": 0.9682,
     "40.39": 0.968
    }
-  }
+  },
+  "edge_offsets_mm": {
+   "left": -0.39,
+   "right": 0.39,
+   "top": -0.39,
+   "bottom": -0.39
+  },
+  "edge_offsets_note": "image-space sides; medians quantized to about 1 px (0.34-0.39 mm); sides cut by the photo's frame are omitted"
  },
  "2018_07_label-view.jpg": {
   "photo": "OX-6 left side",
@@ -434,7 +477,14 @@
     "39.24": 0.9729,
     "40.39": 0.9731
    }
-  }
+  },
+  "edge_offsets_mm": {
+   "left": -0.37,
+   "right": 0.37,
+   "top": -0.37,
+   "bottom": -0.37
+  },
+  "edge_offsets_note": "image-space sides; medians quantized to about 1 px (0.34-0.39 mm); sides cut by the photo's frame are omitted"
  },
  "2019_03_rear-view.jpg": {
   "photo": "6-series rear",
@@ -529,7 +579,14 @@
     ],
     "note": "gradient peaks along 3 rows and 2 columns back-projected through this camera, corrected to each feature's depth; these set build.py's COLLAR_BASE, COLLAR_TOP and OPENING (so they are not a check)"
    }
-  }
+  },
+  "edge_offsets_mm": {
+   "left": -0.34,
+   "right": 0.34,
+   "top": 0.34,
+   "bottom": 0.34
+  },
+  "edge_offsets_note": "image-space sides; medians quantized to about 1 px (0.34-0.39 mm); sides cut by the photo's frame are omitted"
  },
  "2018_06_macurco-whitehousing.jpg": {
   "photo": "CM-6 white housing three-quarter",

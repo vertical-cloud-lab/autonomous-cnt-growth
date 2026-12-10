@@ -97,8 +97,8 @@ feat("display digit field", f"{M.DISPLAY['w']} x {M.DISPLAY['h']} at ({M.DISPLAY
 for k, (w, h, cx, cy) in M.TEXT.items():
     feat(f"printed graphic: {k}", f"{w} x {h} at ({cx:.2f}, {cy:.2f})",
          "half-contrast boxes on the orthophoto (+/-0.2)", "high (box), medium (font: DejaVu Sans stands in)", None)
-feat("DO NOT PAINT (embossed)", f"{M.TEXT_DNP['w']} x {M.TEXT_DNP['h']} at y {M.TEXT_DNP['y']:.2f}, raised {M.TEXT_DNP['emboss']}",
-     "orthophoto; photo-1", "high (position), medium (font, emboss height)", "text_do_not_paint")
+feat("DO NOT PAINT (embossed)", f"{M.TEXT_DNP['w']} x {M.TEXT_DNP['h']} at ({M.TEXT_DNP['x']:.2f}, {M.TEXT_DNP['y']:.2f}), raised {M.TEXT_DNP['emboss']}",
+     "orthophoto text rows and columns; photo-1 with its fitted camera (6.6 below the window). Corrected from y -20.3 after the photo side-by-side", "high (position), medium (font, emboss height)", "text_do_not_paint")
 feat("cover screw (one Phillips)", f"head dia {M.SCREW['d']} at ({M.SCREW['x']:.2f}, {M.SCREW['y']:.2f}), counterbore {M.SCREW['cb']} x {M.SCREW['depth']}",
      "Hough circle r 3.83 in the bench views; gd6-manual-2015 p. 12 and 17 ('the single screw in the middle of the front cover')",
      "high (position), medium (head), low (length)", "cover_screw")
@@ -211,6 +211,8 @@ def photo_views():
         if j:
             row.update(iou_joint_fit=j["iou"], kp_fit_px=j["fit_keypoints_px"], kp_heldout_px=j["heldout_keypoints_px"],
                        kp_rms_px=j["kp_rms_px"], kp_rms_mm=j["kp_rms_mm"], heldout_rms_mm=j["heldout_rms_mm"])
+        if "edge_offsets_mm" in v:
+            row["edge_offsets_mm"] = v["edge_offsets_mm"]
         if "depth_free_fit" in v:
             d = v["depth_free_fit"]
             row["depth_free_fit"] = dict(total_depth=d["total_depth"], housing_depth=d["housing_depth"], plate_raise=d["plate_raise"],
@@ -262,7 +264,7 @@ METHOD = (
 
 NOT_FAITHFUL = [
     "Depth direction: the bench views are near-frontal, so silhouettes do not constrain depth (the sweep improves monotonically as the housing gets shallower). Depth follows the size line; the side photos agree within their perspective error.",
-    "Bottom wall: the model's bottom outline projects 1.3-1.75 mm lower than the masks in every bench view (top, left and right edges within 0.5 mm). The plate's flange is displaced the same way, so it is attributed mostly to the SfM model's depth direction; a smaller bottom taper is the alternative.",
+    "Bottom wall: the model's bottom outline projects 1.3-1.75 mm lower than the masks in every bench view (top, left and right edges within 0.5 mm). The plate's flange is displaced the same way and Macurco's three-quarter, side and rear photos show no bottom offset (every edge within 0.4 mm), so it is attributed to the bench SfM model's depth direction.",
     "Wall thickness, base thickness, flange thickness, plug height and everything inside the cover except positions are estimates.",
     "Board-stack positions are from oblique video frames of other 6-series units (TX-6, CM-6) at +/-3 mm; GD-6's catalytic sensor is drawn as a generic can.",
     "Printed graphics use DejaVu Sans scaled into the measured boxes; the Macurco wordmark is not reproduced.",
@@ -312,6 +314,7 @@ def gd6():
             "views": views(),
             "photo_views": photo_views(),
             "photo_summary": MEAS["validation_photos"],
+            "photo_independence": MEAS["validation_photos"]["independence"],
             "depth_sweep": sweep_summary(),
             "held_out_fit": held_out(),
         },

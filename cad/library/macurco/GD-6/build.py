@@ -9,10 +9,12 @@ uncertainty, in ../recon/sources.yaml and ../recon/measurements.yaml; the method
 The metric scale comes from a structure-from-motion model of a bench video scaled by the keyboard on the
 same bench (19.05 mm key pitch), which reproduces the published 4 1/2 in. height to -0.4 %.
 
-What the evidence changed from the first library model: the housing is 75.7 mm wide, not 4 in.; the size
-line's "4 in." is the 104 mm 4S raised cover behind it (a 5/8 in. raised one-device cover); the total depth
-is 55.4 mm (the published 2 1/8 in. at its 1/8 in. rounding); there is no front TEST button (the buttons are
-on the board under the cover; the round feature on the window is the cover screw).
+What the evidence changed from the first library model: the housing is 77.4 x 109.7 mm at its front face and
+tapers to 82.0 x 114.3 mm (the published 4 1/2 in.) at the back, not 4 in. wide; the size line's "4 in." is the
+104 mm 4S raised cover behind it (a 5/8 in. raised one-device cover, opening 49.0 x 88.7); the total depth is the
+published 2 1/8 in. (53.975 mm); there is no front TEST button (the buttons are on the board under the cover;
+the round feature on the window is the cover screw). Validated in 8 bench-video views and 9 of Macurco's product
+photos with fitted cameras (IoU and keypoint errors per view in part.yaml).
 
 build() returns the physical solids (housing, window, screw, plate, plugs, device screws); parts() returns
 them by name with a color and a confidence, plus printed and embossed graphics, for renders and checks.
@@ -34,7 +36,7 @@ IN = 25.4
 # envelope
 # The front outline is measured on the front-face plane of the bench SfM model (keyboard scale; edges by gradient
 # peaks in 5 views): left -38.3, right +39.1, top +57.0, bottom +-52.7 (flat face ends at -51.2, then R1.5).
-# The back is the published 4 1/2 in.: the cover tapers about 3.3 deg per side, which also matches Macurco's side
+# The back is the published 4 1/2 in.: the cover tapers about 3.5 deg per side, which also matches Macurco's side
 # photo (back 3 % taller than the front) and rear photo (housing back 80-83 mm wide behind the plate).
 W_FRONT = 77.4            # front-face width [bench SfM, +/- 0.4]
 H_FRONT = 109.7           # front-face height [bench SfM, +/- 0.7]
@@ -71,7 +73,7 @@ TEXT = {   # (w, h, cx, cy) of each printed item: half-contrast extents on the k
     k: (w, h, cx + _dx, cy + _dy) for k, (w, h, cx, cy) in {
         "logo": (17.3, 5.2, 15.8, 45.35), "model": (12.2, 3.7, 0.15, 19.7), "gas_detector": (18.7, 1.9, -0.2, 15.8),
         "power": (4.6, 5.3, -17.75, 45.0)}.items()}
-TEXT_DNP = dict(text="DO NOT PAINT", x=0.0 + _dx, y=-18.15 + _dy, w=34.2, h=3.5, emboss=0.3)            # [SfM]
+TEXT_DNP = dict(text="DO NOT PAINT", x=-0.6 + _dx, y=-10.35 + _dy, w=32.9, h=3.0, emboss=0.3)   # [orthophoto rows -8.85 to -11.85, columns -17.05 to 15.85; Macurco front photo: 6.6 below the window]
 # rear (front-frame x, y)
 KEYHOLE_RECESS = dict(x=0.0, y=21.0, w=23.4, h=26.0, depth=3.0)  # [rear photo; depth estimate]
 KEYHOLE = dict(x=0.0, y=17.2, d=9.0, slot_w=3.7, y_top=30.6)      # [rear photo; head 9.1 x 8.9 with the fitted camera]
