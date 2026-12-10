@@ -513,12 +513,18 @@ DATUMS = datums(P())
 
 
 def export_step(p: P, out: Path) -> list:
+    """One STEP per state, one named, colored solid per part (cq.Assembly)."""
     out.mkdir(parents=True, exist_ok=True)
     files = []
-    for state in ("closed", "raised"):
-        wp, _ = build("drawing", p, state)
-        f = out / f"TMA512_Supreme_{state}_recon_revA.step"
-        cq.exporters.export(wp, str(f))
+    for state, cfg, h2 in (("closed", "supreme", False), ("raised", "supreme", False), ("swapped", "supreme", False),
+                           ("closed", "select", True)):
+        parts = build_parts(p, state, h2=h2, config=cfg)
+        assy = cq.Assembly(name=f"TMA512_{cfg}_{state}")
+        for k, v in parts.items():
+            assy.add(v.shape, name=k, color=cq.Color(*v.color))
+        tag = f"{cfg}_{state}" + ("_h2" if h2 else "")
+        f = out / f"TMA512_{tag}_recon_revA.step"
+        assy.save(str(f), exportType="STEP")
         files.append(f)
     return files
 
