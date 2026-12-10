@@ -33,6 +33,7 @@ PLAIN = CF._in(1.125)
 AF, HEAD_H, NUT_AF, NUT_H = H["head_af"], H["head_h"], H["nut_af"], H["nut_h"]
 WASHER_OD, WASHER_ID, WASHER_T = H["washer"]
 PITCH = H["pitch"]
+NUT_TURN = 37.2                         # nut clocked from the head as on Lesker's model (cosmetic)
 DATUMS = dict(head_seat=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0],
                              note="back face of the flange under the head; shank runs along -z through the joint"))
 
@@ -49,7 +50,8 @@ def reconstruction(grip: float = 0.0) -> cq.Workplane:
         grip = LEN - 2 * WASHER_T - NUT_H - 6.0
     wt = WASHER_T
     bolt = CF.hex_bolt(THREAD, LEN, PLAIN).rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 0, wt))
-    parts = [bolt, CF.washer(THREAD, 0.0), CF.washer(THREAD, -grip - wt), CF.hex_nut(THREAD, -grip - wt - NUT_H)]
+    parts = [bolt, CF.washer(THREAD, 0.0), CF.washer(THREAD, -grip - wt),
+             CF.hex_nut(THREAD, -grip - wt - NUT_H, turn=NUT_TURN)]
     return CF._wp([p.val() for p in parts])
 
 

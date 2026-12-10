@@ -48,7 +48,9 @@ def _orient(wp, port):
                  xref=XREF[port])
 
 
-def reconstruction(parts: str = "all") -> cq.Workplane:
+def reconstruction(parts: str = "all", lesker_simplified: bool = False) -> cq.Workplane:
+    """parts 'all' or 'body'. lesker_simplified draws the fixed flanges the way Lesker's own model of this part
+    does (flat recess floor, no knife edge, square OD edges), only to compare with it."""
     sys.path.insert(0, str(HERE.parents[1] / "standards"))
     ro, ri = TUBE_OD / 2, TUBE_OD / 2 - WALL
     end = C - S["t"] + S["socket_l"]                       # 95.25: tube ends (same for the rotatable sockets)
@@ -62,11 +64,11 @@ def reconstruction(parts: str = "all") -> cq.Workplane:
     rings = []
     for port in AXES:
         if port in ROTATABLE:
-            br, ring = CF.rotatable(SIZE)
+            br, ring = CF.rotatable(SIZE, simplified=lesker_simplified)
             body = body.union(_orient(ring, port))
             rings.append(_orient(br, port))
         else:
-            body = body.union(_orient(CF.fixed(SIZE), port))
+            body = body.union(_orient(CF.fixed(SIZE, simplified=lesker_simplified), port))
     if parts == "body":
         return body
     return CF._wp(body.solids().vals() + [r.val() for r in rings])

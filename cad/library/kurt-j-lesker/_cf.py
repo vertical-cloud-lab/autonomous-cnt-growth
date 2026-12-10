@@ -61,8 +61,8 @@ SIZES = {
         gasket=(_in(3.2409), _in(2.5060), _in(0.080)),
         tube=(_in(2.500), _in(0.065)),
         rot=dict(t=_in(0.750), cb_d=_in(3.2499), cb_l=_in(0.500), cb_round=_in(0.010), back_d=_in(2.8501),
-                 back_ch=_in(0.020), ring_od=_in(3.246), tip_z=_in(0.026), floor_z=_in(0.046),
-                 flank_end_d=_in(3.246), sock_d=_in(2.520), sock_l=_in(0.125), sock_ch=_in(0.020)),
+                 back_ch=0.0, ring_od=_in(3.246), tip_z=_in(0.026), floor_z=_in(0.046),
+                 flank_end_d=_in(3.246), sock_d=_in(2.520), sock_l=_in(0.125), sock_ch=0.0),
     ),
 }
 
@@ -158,9 +158,11 @@ def _hole_cutter(r: float, ch: float, z_top: float, z_bot: float, x: float, y: f
     return c
 
 
-def clearance_holes(size: str, z_top: float, z_bot: float, bc: float | None = None) -> cq.Workplane:
+def clearance_holes(size: str, z_top: float, z_bot: float, bc: float | None = None,
+                    ch: float | None = None, hole: float | None = None) -> cq.Workplane:
     s = SIZES[size]
-    return _wp([_hole_cutter(s["hole"] / 2, s["hole_ch"], z_top, z_bot, x, y) for x, y in hole_points(size, bc)])
+    ch = s["hole_ch"] if ch is None else ch
+    return _wp([_hole_cutter((hole or s["hole"]) / 2, ch, z_top, z_bot, x, y) for x, y in hole_points(size, bc)])
 
 
 def tapped_holes(size: str, z_face: float = 0.0, direction: float = -1.0) -> cq.Workplane:
@@ -211,17 +213,24 @@ def disc(od: float, t: float, bore_r: float, ch: float, z0: float = 0.0) -> cq.W
 
 def fixed(size: str, bore: float | None = None, t: float | None = None, od: float | None = None,
           blank: bool = False, holes: str = "clear", socket: bool | tuple = True, slots: bool = True,
-          groove: bool = True, knife_over: dict | None = None) -> cq.Workplane:
+          groove: bool = True, knife_over: dict | None = None, simplified: bool = False,
+          hole: float | None = None) -> cq.Workplane:
     """Fixed (one-piece) CF flange, face at z = 0, body to -t. holes: 'clear' (through, chamfered both ends),
     'tapped' (blind from the face) or 'none'. socket: True for the tube socket of this size, a (d, depth)
-    tuple, or False. bore None: this size's bore."""
+    tuple, or False. bore None: this size's bore. simplified: the way some of Lesker's own models draw the
+    flange (a flat recess floor at the inner-floor depth, no knife edge, square OD edges, no OD groove); only
+    for comparing with those models, never for the instrument."""
     s = SIZES[size]
     t = t or s["t"]
     od = od or s["od"]
     bore_r = 0.0 if blank else (bore if bore is not None else s["bore"]) / 2
     k = knife(size, **(knife_over or {}))
-    body = disc(od, t, 0.0, s["chamfer"])
-    body = body.cut(recess_cutter(k, bore_r, 0.0 if blank else s["bore_round"]))
+    body = disc(od, t, 0.0, 0.0 if simplified else s["chamfer"])
+    if simplified:
+        groove = False
+        body = body.cut(cq.Workplane("XY").circle(k["wall_r"]).extrude(k["floor_z"] + 1).translate((0, 0, -k["floor_z"])))
+    else:
+        body = body.cut(recess_cutter(k, bore_r, 0.0 if blank else s["bore_round"]))
     if bore_r > 0:
         body = body.cut(cq.Workplane("XY").circle(bore_r).extrude(t + 2).translate((0, 0, -t - 1)))
     if socket and not blank:
@@ -233,7 +242,7 @@ def fixed(size: str, bore: float | None = None, t: float | None = None, od: floa
     if groove:
         body = body.cut(od_groove(od, t, s["od_groove_r"]))
     if holes == "clear":
-        body = body.cut(clearance_holes(size, 0.0, -t))
+        body = body.cut(clearance_holes(size, 0.0, -t, ch=0.0 if simplified else None, hole=hole))
     elif holes == "tapped":
         body = body.cut(tapped_holes(size, 0.0, -1.0))
     if slots:
@@ -242,21 +251,23 @@ def fixed(size: str, bore: float | None = None, t: float | None = None, od: floa
 
 
 def rotatable(size: str, bore: float | None = None, socket: bool = True, groove: bool = True,
-              parts: str = "both"):
+              parts: str = "both", simplified: bool = False, hole: float | None = None):
     """Rotatable CF flange made up (knife ring seated on the bolt ring's step), face at z = 0, body toward -z.
     The bolt ring carries the holes and a counterbore that is also the gasket recess; the knife ring carries
-    the knife edge and the tube socket on its back. parts: 'both' (a list of two solids), 'bolt_ring', 'ring'."""
+    the knife edge and the tube socket on its back. parts: 'both' (a list of two solids), 'bolt_ring', 'ring'.
+    simplified: square-edged bolt ring and holes, no OD groove, as on Lesker's C6-0450 model (comparison only)."""
     s = SIZES[size]
     r = s["rot"]
     bore_r = (bore if bore is not None else s["bore"]) / 2
-    T, R, c = r["t"], s["od"] / 2, s["chamfer"]
+    T, R, c = r["t"], s["od"] / 2, 0.0 if simplified else s["chamfer"]
+    groove = groove and not simplified
     cb, br, cr, bc = r["cb_d"] / 2, r["back_d"] / 2, r["cb_round"], r["back_ch"]
     ring_pts = [(cb + cr, 0.0), (R - c, 0.0), (R, -c), (R, -T + c), (R - c, -T), (br + bc, -T), (br, -T + bc),
                 (br, -r["cb_l"]), (cb, -r["cb_l"]), (cb, -cr)]
     bolt_ring = _rev(ring_pts)
     if groove:
         bolt_ring = bolt_ring.cut(od_groove(s["od"], T, s["od_groove_r"]))
-    bolt_ring = bolt_ring.cut(clearance_holes(size, 0.0, -T))
+    bolt_ring = bolt_ring.cut(clearance_holes(size, 0.0, -T, ch=0.0 if simplified else None, hole=hole))
     k = knife(size, "rotatable")
     ro, fe = r["ring_od"] / 2, r["flank_end_d"] / 2
     fz = k["tip_z"] + (fe - k["tip_r"]) * TAN20
@@ -373,17 +384,17 @@ def stud(length: float, engage: float, grip: float, washer_t: float, nut_h: floa
 
 # ------------------------------------------------------------------------------------------- bolt-set hardware
 # Lesker's CF bolt-set hardware, measured on its HBS25028138 and HBS31224200 models (in.): hex head AF and height,
-# nut AF and height, washer OD x ID x t, and the diameter its models draw the threaded length at (a cosmetic
-# thread near the pitch diameter). The 5/16-24 cosmetic diameter is scaled from the 1/4-28 one (not measured).
+# nut AF and height, washer OD x ID x t. Its models draw the threaded length at the major diameter (a cosmetic
+# thread) and the 5/16-24 head and nut as plain hex prisms (no 30 degree chamfers).
 # Stud sets (HSS) and set-screw studs (HCUU) have no Lesker model: same nut and washer as the 1/4-28 bolt set,
 # a 1/8 in. hex socket (ASME B18.3) and a cup point, assumed.
 HARDWARE = {
     "1/4-28": dict(d=_in(0.250), pitch=IN / 28, head_af=_in(0.375), head_h=_in(0.156), nut_af=_in(0.4375),
-                   nut_h=_in(0.21875), washer=(_in(0.500), _in(0.265), _in(0.032)), thread_d=_in(0.230),
-                   key=_in(0.125), key_depth=_in(0.125)),
+                   nut_h=_in(0.21875), washer=(_in(0.500), _in(0.265), _in(0.032)), thread_d=_in(0.250),
+                   key=_in(0.125), key_depth=_in(0.125), chamfer=True),
     "5/16-24": dict(d=_in(0.3125), pitch=IN / 24, head_af=_in(0.500), head_h=_in(0.203), nut_af=_in(0.500),
-                    nut_h=_in(0.21875), washer=(_in(0.5625), _in(0.328), _in(0.032)), thread_d=_in(0.2875),
-                    key=_in(0.15625), key_depth=_in(0.156)),
+                    nut_h=_in(0.21875), washer=(_in(0.5625), _in(0.328), _in(0.032)), thread_d=_in(0.3125),
+                    key=_in(0.15625), key_depth=_in(0.156), chamfer=False),
 }
 
 
@@ -405,18 +416,20 @@ def hex_bolt(size: str, length: float, unthreaded: float) -> cq.Workplane:
     """Hex bolt, head bearing face at z = 0, head toward -z, shank toward +z: plain shank at the nominal diameter,
     then the threaded length at the cosmetic thread diameter with a 45 degree point chamfer."""
     h = HARDWARE[size]
-    head = hex_prism(h["head_af"], -h["head_h"], 0.0, top=False, bottom=True)
+    head = hex_prism(h["head_af"], -h["head_h"], 0.0, top=False, bottom=h["chamfer"])
     c = 0.4
     shank = _rev([(0, 0), (h["d"] / 2, 0), (h["d"] / 2, unthreaded), (h["thread_d"] / 2, unthreaded),
                   (h["thread_d"] / 2, length - c), (h["thread_d"] / 2 - c, length), (0, length)])
     return head.union(shank)
 
 
-def hex_nut(size: str, z: float) -> cq.Workplane:
-    """Hex nut from z to z + nut_h, chamfered both sides, bored to the nominal diameter."""
+def hex_nut(size: str, z: float, turn: float = 0.0) -> cq.Workplane:
+    """Hex nut from z to z + nut_h (chamfered both sides where Lesker's model is), bored to the nominal diameter,
+    turned `turn` degrees about z from the head's clocking (cosmetic)."""
     h = HARDWARE[size]
-    return hex_prism(h["nut_af"], z, z + h["nut_h"], top=True, bottom=True).cut(
+    n = hex_prism(h["nut_af"], z, z + h["nut_h"], top=h["chamfer"], bottom=h["chamfer"]).cut(
         cq.Workplane("XY").circle(h["d"] / 2).extrude(h["nut_h"] + 2).translate((0, 0, z - 1)))
+    return n.rotate((0, 0, 0), (0, 0, 1), turn) if turn else n
 
 
 def washer(size: str, z: float) -> cq.Workplane:

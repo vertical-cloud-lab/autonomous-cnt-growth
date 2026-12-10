@@ -38,8 +38,10 @@ DATUMS = dict(cf_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0],
                            note="KF40 face; centering-ring counterbore 41.402 x 2.667"))
 
 
-def reconstruction() -> cq.Workplane:
-    cf = CF.fixed("DN63CF", bore=CF_BORE, socket=CF_SOCKET)
+def reconstruction(lesker_simplified: bool = False) -> cq.Workplane:
+    """lesker_simplified draws the CF flange the way Lesker's own model of this part does (flat recess floor, no
+    knife edge, square OD edges), only to compare with it."""
+    cf = CF.fixed("DN63CF", bore=CF_BORE, socket=CF_SOCKET, simplified=lesker_simplified)
     z_top = -S["t"] + CF_SOCKET[1]                           # tube end in the CF socket
     R, rt, rb = KF_OD / 2, TUBE_OD / 2, BORE / 2
     z_taper = -A + KF_RIM + (R - rt) * math.tan(math.radians(KF_TAPER))

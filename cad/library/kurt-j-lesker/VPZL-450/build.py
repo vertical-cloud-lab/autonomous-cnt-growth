@@ -56,7 +56,7 @@ def flange_body() -> cq.Workplane:
                          (BORE_AIR / 2, -T + CB_AIR_DEPTH), (CB_AIR / 2, -T + CB_AIR_DEPTH), (CB_AIR / 2, -T - 1),
                          (0, -T - 1)]))
     fl = fl.cut(CF.od_groove(OD, T, S["od_groove_r"]))
-    fl = fl.cut(CF.clearance_holes(SIZE, 0.0, -T))
+    fl = fl.cut(CF.clearance_holes(SIZE, 0.0, -T, ch=0.0))                # square-edged holes on Lesker's model
     return fl.cut(CF.leak_slots(SIZE, KNIFE, OD, r=SLOT_R, depth=SLOT_DEPTH))
 
 
