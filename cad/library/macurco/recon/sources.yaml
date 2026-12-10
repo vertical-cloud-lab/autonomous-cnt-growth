@@ -1,0 +1,77 @@
+# Sources for the Macurco 6-series housing reconstruction (GD-6, OX-6; the CM-6, TX-6, CX-6 and the
+# 12-series use the same housing). Gathered 2026-12-10. Third-party photos, frames and video are never
+# committed: each is cited by URL (and timestamp for video). "gives" says what the source pins down.
+documents:
+  - id: gd6-manual-2015
+    url: https://macurco.com/wp-content/uploads/2018/05/gd-6-usermannual.pdf
+    what: GD-6 User Instructions (PDF modified 2015-09-10, 72 pp., English/Spanish/French)
+    gives:
+      - "p. 6: 'Size: 4 1/2 x 4 x 2 1/8 in. (11.4 X 11.4 X 5.3 cm)', 'Color: Dark gray', 'Connections: plugs/terminals', 'Mounting box: (not included) 4x4 electric', 'GD-6 mounts on a standard 4x4 electrical box and becomes cover for the box'"
+      - "p. 5: 'The GD-6 mounts on a type 4S electrical box supplied by the contractor'"
+      - "p. 8 figure: 'GD-6 rear view with Modular Connectors': 4-way plug (4-20 mA +/-, power) and 5-way plug (fan NC/COM/NO, alarm), keyhole recess above them"
+      - "p. 12: 'remove the Philips screw on the front of the GD-6. Pull off the front cover'; p. 17: 'Remove the single screw in the middle of the front cover'"
+      - "p. 13 figure: board with the cover off: LED top left, 3-digit display top center, MENU/NEXT and ENTER/TEST buttons on the left, center boss, sensor at the bottom"
+    confidence: high (text), medium (figures are not to scale)
+  - id: ox6-manual-2015
+    url: https://macurco.com/wp-content/uploads/2018/05/ox-6-usermannual.pdf
+    what: OX-6 User Instructions (PDF modified 2015-09-23)
+    gives: ["p. 6: same size line, metric given as (11.4 X 10.2 X 5.4 cm); p. 8 figure: OX-6 rear view with modular connectors (same layout)"]
+    confidence: high
+  - id: gd6-userguide-2016
+    url: https://www.gasdetectorsusa.com/GDUSA/download/Macurco_GD6_UserGuide.pdf
+    what: GD-6 user guide hosted by a distributor (PDF modified 2016-08-31)
+    gives: ["same size line, 4 1/2 x 4 x 2 1/8 in."]
+    confidence: high
+  - id: macurco-6-12-install-2024
+    url: https://assets.kele.com/assets/product/q3vmef805oq7tcmnc5b7/cx-6_installation_instructions.pdf
+    what: "Macurco 6/12 Series Gas Detector and Controller Installation Manual, Rev 1.3, 2024-03-01, doc 34-2900-0513-8 (covers CM, TX, GD, OX, CD, CX)"
+    gives:
+      - "Dimensions 4 1/2 x 4 x 2 1/8 in.; Color White or Dark Gray; 'The device mounts on a 4\" square (or 4x4) electrical box'; 'Use 12 to 22 AWG wire'"
+      - "Figure 1 'Low Voltage Detector (6 Series) Rear View and Connectors': same two plugs and keyhole"
+    confidence: high
+  - id: macurco-commercial-series-2023
+    url: https://cdn.shopify.com/s/files/1/0269/1088/3897/files/CM-6.pdf
+    what: Macurco Commercial Series spec sheet (6-series and 12-series), PDF modified 2023-02-24
+    gives: ["'Easy installation to 4x4 electrical boxes via mud plate'", "Size 4 1/2 x 4 x 2 1/8 in.; grey (standard) and white housings"]
+    confidence: high
+photos:   # Macurco product pages https://macurco.com/product/gd-6/ and https://macurco.com/product/ox-6/ (474 x 338 px unless noted)
+  - {url: "https://macurco.com/wp-content/uploads/2019/03/gd-6.jpg", view: "GD-6 front, near orthographic", gives: "front layout: window panel, LED, logo, display, cover screw, DO NOT PAINT, grille, side and bottom slots"}
+  - {url: "https://macurco.com/wp-content/uploads/2018/07/ox-6.jpg", view: "OX-6 front, near orthographic", gives: "same layout; display reads 20.9"}
+  - {url: "https://macurco.com/wp-content/uploads/2018/05/face-view-10.jpg", view: "GD-12 front (same housing)", gives: "front layout cross-check"}
+  - {url: "https://macurco.com/wp-content/uploads/2018/05/face-view-14.jpg", view: "OX-12 front (same housing)", gives: "front layout cross-check"}
+  - {url: "https://macurco.com/wp-content/uploads/2019/03/h3-4-view-2.jpg", view: "GD-6 three-quarter", gives: "side slots, depth, plate edge"}
+  - {url: "https://macurco.com/wp-content/uploads/2018/07/h3-4-view.jpg", view: "OX-6 three-quarter", gives: "side slots, depth, plate edge"}
+  - {url: "https://macurco.com/wp-content/uploads/2018/07/GD-6-Side-View-UL-Listing-1.jpg", view: "GD-6 right side with rating label", gives: "depth split housing vs raised plate, side slot heights, label area"}
+  - {url: "https://macurco.com/wp-content/uploads/2018/07/label-view.jpg", view: "OX-6 side with label", gives: "same, cross-check"}
+  - {url: "https://macurco.com/wp-content/uploads/2019/03/rear-view.jpg", view: "6-series rear", gives: "4 in. square raised one-device cover: flange with four corner slots, raised collar, two device-screw tabs; keyhole recess; 4-way and 5-way green plugs"}
+  - {url: "https://macurco.com/wp-content/uploads/2018/06/macurco-whitehousing.jpg", view: "CM-6 white housing three-quarter, 1195 x 841 px", gives: "highest-resolution still of the housing"}
+video:    # fetched through the lab Pi (blocked-site-search skill), kept in /tmp only
+  - id: Ny-sYd2jNUs
+    url: https://www.youtube.com/watch?v=Ny-sYd2jNUs
+    what: "'6&12 Series Gas Detectors - Sensor Replacement', Macurco Gas Detection, 2021-02-25, 1920 x 1080, 280 s"
+    gives: ["t 14-58 s: TX-6 on a surface-mounted 4S box, static three-quarter view", "t 87-99 s: cover screw and cover removal", "t 110-170 s: chassis with the cover off", "t 180-186 s: unit pulled off its box: rear with the raised plate and the two plugs"]
+  - id: BPpNrOWH9Cc
+    url: https://www.youtube.com/watch?v=BPpNrOWH9Cc
+    what: "'6&12 Series Gas Detectors- Calibration', Macurco Gas Detection, 2021-02-25, 1920 x 1080, 243 s"
+    gives: ["t 75-197 s: chassis, buttons, display, sensor cap", "t 207-220 s: cover reinstalled and screwed"]
+  - id: 50c9_BTBOJA
+    url: https://www.youtube.com/watch?v=50c9_BTBOJA
+    what: "'How to calibrate Macurco GD-6 methane sensor', Cobra Air, 2019-10-04, 1080 x 1920 phone video, 400 s"
+    gives: ["t 0-10.4 s: GD-6 lying face up on a bench, handheld camera moving: the structure-from-motion sequence (36 frames)", "t 22-26 s: 4-way plug close-up", "t 29.5-37.2 s: unit face down: rear, plate and plugs (30 frames)", "t 37-44 s: unit in hand, sides", "t 58 s on: chassis on the plate with the cover off"]
+  - id: m6azKDKX6S8
+    url: https://www.youtube.com/watch?v=m6azKDKX6S8
+    what: "'How to replace an NO2 sensor on a Macurco system', Billy- The Alarm Guy, 2026-01-14, 1080 x 1920, 410 s"
+    gives: ["TX-6 and GD-6 on 4S boxes with conduit on a garage column; cover off and on"]
+  - id: zO48KxkoCEE
+    url: https://www.youtube.com/watch?v=zO48KxkoCEE
+    what: "'Macurco CM -6 2nd test in the boiler room', 2022-12-30, 2160 x 3840 (fetched at 1080 x 1920)"
+    gives: ["CM-6 with the cover off on a wall-mounted 4S box, near frontal"]
+  - id: No0w4ipW-38
+    url: https://www.youtube.com/watch?v=No0w4ipW-38
+    what: "'Macurco CM-6 testing at the boiler room', 2022-12-30, 2160 x 3840 (fetched at 1080 x 1920)"
+    gives: ["CM-6 with the cover on, near frontal"]
+  - {id: 8xFqiC_i7VY, url: "https://www.youtube.com/watch?v=8xFqiC_i7VY", gives: "nothing usable (trade-show talk; detectors too small)"}
+  - {id: rYqrY1BqZnk, url: "https://www.youtube.com/watch?v=rYqrY1BqZnk", gives: "nothing (unrelated oxygen cans)"}
+standards:
+  - {url: "https://hubbellcdn.com/specsheet/8772.pdf", gives: "4 in. square cover, 1-device, 1/2 in. raised: 4.00 x 4.00 x 0.50 in."}
+  - {url: "https://el-sales.ca.abb.com/retail/content/files/A18-4in_SquareCovers.pdf", gives: "4 in. square single-device raised covers come raised 1/8, 1/4, 1/2, 5/8, 3/4, 7/8 and 1 1/4 in."}
