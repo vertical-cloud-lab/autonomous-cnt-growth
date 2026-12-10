@@ -21,6 +21,9 @@ published size (600 x 600 x 650 mm, 86 kg; NETZSCH Japan TMA brochure 2026-07, p
   [`render.py`](render.py), [`fit/`](fit) (the camera and dimension fits).
 - [`out/`](out/README.md): STEP files for the closed, raised and swapped Supreme and the Select with
   H2Secure, orthographic views, the states sheet and a turntable.
+- Video (unlisted): [5I7HTiqa9GA](https://www.youtube.com/watch?v=5I7HTiqa9GA), the turntable, then
+  the lift, swivel, lower and swap back. For the playlist "Autonomous CNT growth instrument: design
+  progression".
 
 Key numbers, in the instrument frame (x right seen from the front, y back from the front face, z up
 from the bench):

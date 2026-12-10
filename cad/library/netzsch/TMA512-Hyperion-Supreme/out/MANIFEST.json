@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-10T15:31:05Z",
-  "git_commit": "d2f4b7d4f87f75fdaef5368e475819018a0a3d23",
-  "git_dirty": false,
+  "generated_utc": "2026-12-10T16:11:06Z",
+  "git_commit": "b5c4339ca2be729bc24249ed86c271d0c0d16854",
+  "git_dirty": true,
   "sources": [
     "cad/library/netzsch/TMA512-Hyperion-Supreme/build.py",
     "cad/library/netzsch/TMA512-Hyperion-Supreme/geom.py",
@@ -9,59 +9,62 @@
     "cad/library/netzsch/TMA512-Hyperion-Supreme/fit"
   ],
   "command": "python cad/library/netzsch/TMA512-Hyperion-Supreme/build.py --step cad/library/netzsch/TMA512-Hyperion-Supreme/out && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/netzsch/TMA512-Hyperion-Supreme/render.py --clip /tmp/tma512_clip.mp4",
-  "python": "3.14.4",
+  "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
-    "cadquery": "not installed",
-    "cadquery-ocp": "not installed",
-    "pyvista": "not installed",
-    "pillow": "not installed",
-    "scipy": "not installed",
-    "numpy": "not installed",
-    "opencv-python": "not installed",
-    "sam2": "not installed",
-    "torch": "not installed"
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "pyvista": "0.49.3",
+    "pillow": "13.0.0",
+    "scipy": "1.18.1",
+    "numpy": "2.5.4",
+    "opencv-python-headless": "5.1.0.95",
+    "SAM-2": "1.0",
+    "torch": "2.15.0+cpu",
+    "pycolmap": "4.2.1",
+    "vggt": "0.0.1",
+    "lightglue": "0.0"
   },
   "files": [
     {
       "path": "README.md",
-      "bytes": 2202,
-      "sha256": "0ce573ff8f8238a89956cfcb885697f1d609b9f87efd613e461ae9e57c0b7ac6"
+      "bytes": 2345,
+      "sha256": "302e2fd2fed878b38667072c76546277670d44b0a311f1830519bf302b7c4590"
     },
     {
       "path": "TMA512_select_closed_h2_recon_revA.step",
       "bytes": 1091179,
-      "sha256": "54f8b84187375d149157eeae883ab85b3af019ec80283ec50298ff06b6a25897"
+      "sha256": "4b3daf70094270130f2f1f3fb2f28d15fb58d63323958a22149ac7b91eb1e199"
     },
     {
       "path": "TMA512_supreme_closed_recon_revA.step",
-      "bytes": 1243066,
-      "sha256": "d7b388cbda4abc74c7f98543d0bc84d08e6d6e5701a9e9a2645ff98d51f845e2"
+      "bytes": 1243143,
+      "sha256": "cc5a9008328c8edba3eaccf45073dc51c3dac11d45c313af54eb4ae58e861fe1"
     },
     {
       "path": "TMA512_supreme_raised_recon_revA.step",
-      "bytes": 1247985,
-      "sha256": "1bff700cfd75cbbc3b70e4cfb0c20538717e742ab4d18016e9a2d650cf525027"
+      "bytes": 1248199,
+      "sha256": "136b9e8742afa808ac87fafd0b37625671de78d466ffff31e23931577fb85439"
     },
     {
       "path": "TMA512_supreme_swapped_recon_revA.step",
-      "bytes": 1263546,
-      "sha256": "8637047316fad8db45a21e52d21bcc21a4ffd6a2eaf4fcb6cf3ac72f252bb515"
+      "bytes": 1263313,
+      "sha256": "b89ff4045170ad2692d501fd28b663c29b1a690bea27a933e6a5669f46960154"
     },
     {
       "path": "states.png",
-      "bytes": 185290,
-      "sha256": "da2db7853b8a9570a82bd6b30662eff173758e7784fbad9565989606d68f317d"
+      "bytes": 184530,
+      "sha256": "d8b471c5cc9fa2b43ad5e14d1cf73abd5e473026e79f6781bdcd5789f0e49188"
     },
     {
       "path": "turntable.gif",
-      "bytes": 527059,
-      "sha256": "92d145ac45345e285133ea8a038895d09f8d8383983050fd8c4e8337302a775c"
+      "bytes": 525780,
+      "sha256": "67f11e7e5a324d81338780bddfd1a748663bb25c9905c199599778a76364cb2b"
     },
     {
       "path": "views.png",
-      "bytes": 224257,
-      "sha256": "5d322df717b52b62a32c81bf8ab56fccf80342d61a6516437cf49f3020b97835"
+      "bytes": 223698,
+      "sha256": "794cee78547f129638c77b1841365d6d3ca47fccd1c629d7b98a5efecafd81e0"
     }
   ]
 }

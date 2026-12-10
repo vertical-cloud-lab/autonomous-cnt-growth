@@ -1164,4 +1164,6 @@ outputs:
   renders: [render.png, out/views.png, out/states.png, out/turntable.gif]
   fit: [fit/fit.py, fit/landmarks.yaml, fit/fit_result.json, fit/silhouette.py, fit/silhouette.json, fit/v9_hoist.py, fit/v9_hoist.json,
     fit/lift_track.json, fit/sfm_check.py, fit/sfm_check.json, fit/measure.py, fit/apply_fit.py, fit/make_part_yaml.py]
-  video: {youtube_id: TBD, privacy: unlisted, playlist: 'Autonomous CNT growth instrument: design progression'}
+  video: {youtube_id: 5I7HTiqa9GA, url: 'https://www.youtube.com/watch?v=5I7HTiqa9GA', privacy: unlisted, rendered_at: b5c4339,
+    supersedes: 'x5mMgsvByOk (preliminary cut, before the hoist refit)', playlist: 'Autonomous CNT growth instrument: design
+      progression'}

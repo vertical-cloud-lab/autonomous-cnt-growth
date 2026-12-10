@@ -15,7 +15,7 @@ from the bench).
 | `TMA512_select_closed_h2_recon_revA.step` | Select with one SiC furnace, the arm over its cap and the H2Secure gas column | `build.py --step` |
 | `views.png` | front, left and top orthographic views with the fitted dimensions and the swing envelope, and the raised state | `render.py` |
 | `states.png` | closed, raised, swapped and the Select | `render.py` |
-| `turntable.gif` | 480 x 270 GIF of the clip's turntable. The 1280 x 720, 16.5 s MP4 (turntable, then lift, swivel, lower and back) is the unlisted YouTube video [x5mMgsvByOk](https://www.youtube.com/watch?v=x5mMgsvByOk) | `render.py --clip` |
+| `turntable.gif` | 480 x 270 GIF of the clip's turntable. The 1280 x 720, 16.5 s MP4 (turntable, then lift, swivel, lower and back) is the unlisted YouTube video [5I7HTiqa9GA](https://www.youtube.com/watch?v=5I7HTiqa9GA), rendered at b5c4339; it supersedes the preliminary cut x5mMgsvByOk | `render.py --clip` |
 
 Commands, from the repository root, with Python 3.12 and CadQuery 2.8 (cad-and-visualization skill):
 
