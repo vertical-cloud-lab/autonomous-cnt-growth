@@ -138,7 +138,7 @@ feat("buttons under the cover", f"MENU/NEXT at {r(M.BUTTONS['button_menu_next'],
 feat("board stack under the cover", f"PCB {M.PCB['w']} x {M.PCB['h']} x {M.PCB['t']} at z {M.Z_PCB:.2f}, four snap standoffs, power relay, signal relay, capacitor, header, sensor holder, center standoff for the cover screw, sensor and cap",
      "yt-Ny-sYd2jNUs t 110-170 s, yt-BPpNrOWH9Cc t 75-197 s, yt-50c9_BTBOJA t 58 s on", "medium (layout +/-3), low (heights, part types)", "pcb")
 feat("4S box (accessory, not part of the detector)", "4 x 4 x 2 1/8 in., two #8-32 cover ears on a diagonal, 3/4 in. knockouts two per side",
-     "gd6-manual-2015 p. 5 ('type 4S electrical box supplied by the contractor'); trade-standard box", "trade standard", "box_4s")
+     "gd6-manual-2015 p. 5 ('type 4S electrical box supplied by the contractor'); std-3 (RACO 232: 4.00 x 4.00 in., 2-1/8 in. deep; no knockout positions given)", "trade standard (size); generic (knockout positions)", "box_4s")
 
 
 # ---------------------------------------------------------------- fitted dimensions vs published

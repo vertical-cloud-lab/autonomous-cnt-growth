@@ -211,6 +211,13 @@ sources:
   url: https://el-sales.ca.abb.com/retail/content/files/A18-4in_SquareCovers.pdf
   gives: 4 in. square single-device raised covers come raised 1/8, 1/4, 1/2, 5/8, 3/4, 7/8 and 1 1/4 in.
   confidence: high
+- id: std-3
+  kind: trade standard
+  url: https://hubbellcdn.com/specsheet/232.pdf
+  gives: 'an example of the contractor-supplied box (RACO 232, fetched 2026-12-10): 4 in. square welded box, 2-1/8 in. deep,
+    4.00 x 4.00 x 2.20 in. overall, 1/2 in. and trade-size knockouts; the sheet gives no knockout positions, so the model''s
+    knockouts (two concentric 1/2-3/4 in. per side) stay generic'
+  confidence: high
 method: 'No CAD or dimensioned drawing exists, so the housing was rebuilt from the size line, Macurco''s photos and six videos.
   Bench video yt-50c9_BTBOJA (phone, 1080 x 1920, GD-6 face up beside a keyboard): 36 frames, pycolmap SIFT structure from
   motion (cross-checked with ALIKED + LightGlue and VGGT-1B), self-calibrated intrinsics, metric scale from the keyboard''s
@@ -414,8 +421,9 @@ reconstruction:
   model_part: pcb
 - feature: 4S box (accessory, not part of the detector)
   value_mm: '4 x 4 x 2 1/8 in., two #8-32 cover ears on a diagonal, 3/4 in. knockouts two per side'
-  source: gd6-manual-2015 p. 5 ('type 4S electrical box supplied by the contractor'); trade-standard box
-  confidence: trade standard
+  source: 'gd6-manual-2015 p. 5 (''type 4S electrical box supplied by the contractor''); std-3 (RACO 232: 4.00 x 4.00 in.,
+    2-1/8 in. deep; no knockout positions given)'
+  confidence: trade standard (size); generic (knockout positions)
   model_part: box_4s
 fitted:
 - dimension: height at the back (size line '4 1/2')

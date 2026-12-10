@@ -76,3 +76,4 @@ video:    # fetched through the lab Pi (blocked-site-search skill), kept in /tmp
 standards:
   - {url: "https://hubbellcdn.com/specsheet/8772.pdf", gives: "4 in. square cover, 1-device, 1/2 in. raised: 4.00 x 4.00 x 0.50 in."}
   - {url: "https://el-sales.ca.abb.com/retail/content/files/A18-4in_SquareCovers.pdf", gives: "4 in. square single-device raised covers come raised 1/8, 1/4, 1/2, 5/8, 3/4, 7/8 and 1 1/4 in."}
+  - {url: "https://hubbellcdn.com/specsheet/232.pdf", gives: "an example of the contractor-supplied box (RACO 232, fetched 2026-12-10): 4 in. square welded box, 2-1/8 in. deep, 4.00 x 4.00 x 2.20 in. overall, 1/2 in. and trade-size knockouts; the sheet gives no knockout positions, so the model's knockouts (two concentric 1/2-3/4 in. per side) stay generic"}
