@@ -9,6 +9,8 @@ model, [`_mc.py`](_mc.py), draws all three; each part's `build.py` and `part.yam
 
 ![render](MC-1SLPM-D-DB9M/render.png)
 
+Video (unlisted, our renders only: turntable, then front, top, outlet-end and bottom views): https://www.youtube.com/watch?v=dg8ztLiRevw (video ID `dg8ztLiRevw`, for the playlist "Autonomous CNT growth instrument: design progression"). Made with `python _render.py turntable` and `python _render.py still --parallel`.
+
 Alicat publishes no CAD: alicat.com/support/cad-files/ returned 404 on 2026-12-10, the product pages link
 no STEP file, and the unsent draft [`outreach/vendors/55-alicat-scientific.txt`](../../../outreach/vendors/55-alicat-scientific.txt)
 asks for one. Nothing below was downloaded behind a sign-in. Third-party photos, frames and video stay in

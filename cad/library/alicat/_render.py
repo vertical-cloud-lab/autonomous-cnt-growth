@@ -25,7 +25,8 @@ import _mc  # noqa: E402
 VIEWS = {  # direction from the part's center to the camera (part frame), up = +z
     "front-left": (-0.55, -1.0, 0.45), "front-right": (0.6, -1.0, 0.45), "back-right": (0.7, 1.0, 0.5),
     "back-left": (-0.7, 1.0, 0.5), "top": (0.0, -0.25, 1.0), "front": (0.0, -1.0, 0.0),
-    "outlet-end": (1.0, -0.15, 0.2), "inlet-end": (-1.0, -0.15, 0.2), "bottom": (0.2, -0.4, -1.0)}
+    "outlet-end": (1.0, -0.15, 0.2), "inlet-end": (-1.0, -0.15, 0.2), "bottom": (0.2, -0.4, -1.0),
+    "front-ortho": (0.0, -1.0, 0.0), "top-ortho": (0.0, -0.001, 1.0), "outlet-ortho": (1.0, 0.0, 0.0), "bottom-ortho": (0.0, 0.001, -1.0)}
 METAL = ("SS", "DB-9")
 
 
@@ -45,6 +46,7 @@ def _plotter(ms, size):
     for pos, inten in (((-300, -400, 500), 0.75), ((400, -250, 200), 0.45), ((100, 500, 300), 0.35),
                        ((0, 0, -400), 0.15)):
         pl.add_light(pv.Light(position=pos, focal_point=(45, 13, 50), intensity=inten, positional=False))
+    pl.add_light(pv.Light(light_type="headlight", intensity=0.3))
     for name, m, c in ms:
         metal = any(k in name for k in METAL)
         pl.add_mesh(m, color=c, smooth_shading=True, split_sharp_edges=True, ambient=0.18,
@@ -70,9 +72,11 @@ def _caption(img: np.ndarray, label: str, note: str) -> Image.Image:
 NOTE = "render of a reconstruction from Alicat's drawing and calibrated photos (not a photo, not vendor CAD); mm"
 
 
-def still(out: Path, label: str, view: str = "front-left", size=(1000, 820), ms=None) -> None:
+def still(out: Path, label: str, view: str = "front-left", size=(1000, 820), ms=None, parallel: bool = False) -> None:
     ms = ms or meshes()
     pl = _plotter(ms, size)
+    if parallel:
+        pl.enable_parallel_projection()
     v = np.array(VIEWS[view], float)
     v /= np.linalg.norm(v)
     c = np.array([46.0, 13.4, 52.0])
@@ -113,8 +117,10 @@ if __name__ == "__main__":
     ap.add_argument("--view", default="front-left", choices=sorted(VIEWS))
     ap.add_argument("--frames", type=int, default=120)
     ap.add_argument("--fps", type=int, default=30)
+    ap.add_argument("--size", default="1000x820", help="WxH of a still")
+    ap.add_argument("--parallel", action="store_true", help="orthographic still")
     a = ap.parse_args()
     if a.what == "still":
-        still(a.out, a.label, a.view)
+        still(a.out, a.label, a.view, tuple(int(v) for v in a.size.split("x")), parallel=a.parallel)
     else:
         turntable(a.out, a.label, a.frames, a.fps)
