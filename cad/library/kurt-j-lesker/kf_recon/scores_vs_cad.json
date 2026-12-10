@@ -3155,5 +3155,143 @@
    "within_0p5": 0.63635
   },
   "seconds": 4.5
+ },
+ "QF50XQF40:cad": {
+  "part": "QF50XQF40:cad",
+  "state": "Lesker's 3D-model length and bore (CAD_TRUE)",
+  "registration": "ICP",
+  "icp_trimmed_rms_mm": 0.14294759464777515,
+  "turn": [
+   [
+    0,
+    -1,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ]
+  ],
+  "shift_mm": [
+   0.007122145896985177,
+   -0.0012777418186232237,
+   -2.543245290003229
+  ],
+  "lesker_faces": 8253,
+  "ours_faces": 6552,
+  "volume_ours_mm3": 24956.8538718749,
+  "volume_lesker_mm3": null,
+  "px_mm": 0.05,
+  "views": [
+   {
+    "view": "+x",
+    "iou": 0.99461,
+    "outline_mean_mm": 0.0365,
+    "outline_p95_mm": 0.15
+   },
+   {
+    "view": "-x",
+    "iou": 0.99463,
+    "outline_mean_mm": 0.0363,
+    "outline_p95_mm": 0.15
+   },
+   {
+    "view": "+y",
+    "iou": 0.99981,
+    "outline_mean_mm": 0.0012,
+    "outline_p95_mm": 0.0
+   },
+   {
+    "view": "-y",
+    "iou": 0.99898,
+    "outline_mean_mm": 0.0068,
+    "outline_p95_mm": 0.05
+   },
+   {
+    "view": "+z",
+    "iou": 0.99673,
+    "outline_mean_mm": 0.0283,
+    "outline_p95_mm": 0.1098
+   },
+   {
+    "view": "-z",
+    "iou": 0.99676,
+    "outline_mean_mm": 0.0279,
+    "outline_p95_mm": 0.1098
+   },
+   {
+    "view": "(+,+,+)",
+    "iou": 0.99931,
+    "outline_mean_mm": 0.0087,
+    "outline_p95_mm": 0.05
+   },
+   {
+    "view": "(+,+,-)",
+    "iou": 0.99937,
+    "outline_mean_mm": 0.0079,
+    "outline_p95_mm": 0.05
+   },
+   {
+    "view": "(+,-,+)",
+    "iou": 0.99935,
+    "outline_mean_mm": 0.0082,
+    "outline_p95_mm": 0.05
+   },
+   {
+    "view": "(+,-,-)",
+    "iou": 0.99943,
+    "outline_mean_mm": 0.0072,
+    "outline_p95_mm": 0.05
+   },
+   {
+    "view": "(-,+,+)",
+    "iou": 0.99944,
+    "outline_mean_mm": 0.0071,
+    "outline_p95_mm": 0.05
+   },
+   {
+    "view": "(-,+,-)",
+    "iou": 0.9994,
+    "outline_mean_mm": 0.0076,
+    "outline_p95_mm": 0.05
+   },
+   {
+    "view": "(-,-,+)",
+    "iou": 0.99943,
+    "outline_mean_mm": 0.0072,
+    "outline_p95_mm": 0.05
+   },
+   {
+    "view": "(-,-,-)",
+    "iou": 0.99936,
+    "outline_mean_mm": 0.0081,
+    "outline_p95_mm": 0.05
+   }
+  ],
+  "iou_mean": 0.9983292857142857,
+  "iou_min": 0.99461,
+  "outline_mean_mm": 0.014214285714285717,
+  "outline_p95_mm": 0.15,
+  "surface_ours_to_lesker": {
+   "median": 0.01997174996148132,
+   "p95": 0.143263019566228,
+   "max": 0.2984142481979979,
+   "within_0p1": 0.8069,
+   "within_0p5": 1.0
+  },
+  "surface_lesker_to_ours": {
+   "median": 0.017901191825381586,
+   "p95": 0.14304132129217023,
+   "max": 0.29679815416368976,
+   "within_0p1": 0.81025,
+   "within_0p5": 1.0
+  },
+  "seconds": 19.8
  }
 }

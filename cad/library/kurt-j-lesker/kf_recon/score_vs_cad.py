@@ -21,7 +21,7 @@ these numbers.
     python score_vs_cad.py --iv3d /tmp/lesker/iv3d --decoder /tmp/kfwork/iv3d.py --out /tmp/kf_scores.json [PN ...]
 
 A part number with ":metal" (the four KF rings) scores the aluminum ring alone against Lesker's ring body; a clamp with
-":nut<deg>" scores it with the wing nut turned to that angle on its bolt (QF25-100-C:nut90 is Lesker's pose).
+":nut<deg>" scores it with the wing nut turned to that angle on its bolt (QF25-100-C:nut90 is Lesker's pose); QF50XQF40:cad scores the CAD-true length and bore.
 """
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ PARTS = ["QF16-075-C", "QF25-100-C", "QF40-150-C", "QF50-200-C",
          "QF16-075-SRV", "QF25-100-SRV", "QF40-150-SRV", "QF50-200-SRV", "QF63-SAVR",
          "QF25XQF16", "QF40XQF25", "QF50XQF40", "QF40-150-6X", "QF50-200-T", "QF40-150-SB",
          "MH-QF-B24", "QF-SSC-ALM", "QF40XVC100",
-         "QF16-075-SRV:metal", "QF25-100-SRV:metal", "QF40-150-SRV:metal", "QF50-200-SRV:metal", "QF25-100-C:nut90"]
+         "QF16-075-SRV:metal", "QF25-100-SRV:metal", "QF40-150-SRV:metal", "QF50-200-SRV:metal", "QF25-100-C:nut90", "QF50XQF40:cad"]
 # Parts built in Lesker's own frame (up to these turns, applied in order), scored there without registration:
 # ICP drifts on them because our models carry surfaces Lesker's open shells lack (bolt shanks inside clearance holes).
 KNOWN = {"QF-SSC-ALM": [], "QF16-075-C": [((0, 0, 1), 90)], "QF50-200-C": [((0, 0, 1), 90)],
@@ -63,6 +63,8 @@ def ours(pn: str) -> cq.Workplane:
     m = libcad.load_module(f"kurt-j-lesker/{pn}")
     if opt == "metal":                                  # centering ring without its O-ring
         return m.own_parts(installed=False)[0]
+    if opt == "cad":                                    # QF50XQF40 as Lesker's 3D model has it (CAD_TRUE)
+        return m.reconstruction(**m.CAD_TRUE)
     if opt.startswith("nut"):                           # the wing nut turned on its bolt (a free pose) to Lesker's
         nut = m.kf.CLAMP[m.SIZE]["nut"]
         old, nut["twist"] = nut["twist"], float(opt[3:])
@@ -178,7 +180,7 @@ def score(pn, decoder):
     T = np.eye(4)
     T[:3, :3], T[:3, 3] = R, t
     mo.apply_transform(T)
-    state = ("metal only" if pn.endswith(":metal") else f"wing nut turned {pn.split(':nut')[1]} deg" if ":nut" in pn else "free O-ring" if pn in FREE
+    state = ("Lesker's 3D-model length and bore (CAD_TRUE)" if pn.endswith(":cad") else "metal only" if pn.endswith(":metal") else f"wing nut turned {pn.split(':nut')[1]} deg" if ":nut" in pn else "free O-ring" if pn in FREE
              else "Lesker's three pieces" if pn == "QF-SSC-ALM" else "as built")
     out = dict(part=pn, state=state, registration="Lesker's frame (known turn)" if pn.partition(":")[0] in KNOWN else "ICP",
                icp_trimmed_rms_mm=rms, turn=[[int(round(x)) for x in row] for row in R],

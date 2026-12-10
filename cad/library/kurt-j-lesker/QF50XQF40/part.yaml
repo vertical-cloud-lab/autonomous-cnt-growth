@@ -100,8 +100,28 @@ fidelity:
       within_0p5: 0.856
     per_view_iou: +x 0.8725, -x 0.8731, +y 0.8755, -y 0.8755, +z 0.9883, -z 0.9882, (+,+,+) 0.9537, (+,+,-) 0.9538, (+,-,+)
       0.9538, (+,-,-) 0.9537, (-,+,+) 0.9538, (-,+,-) 0.9538, (-,-,+) 0.9538, (-,-,-) 0.9538
+  - name: Lesker's CAD mesh, 14 orthographic views, reconstruction(**CAD_TRUE), Lesker's 3D-model length 39.878 and bore
+      34.798
+    source: check mesh (Lesker viewer)
+    registration: ICP
+    px_mm: 0.05
+    iou_mean: 0.9983
+    iou_min: 0.9946
+    outline_mean_mm: 0.014
+    outline_p95_mm_worst_view: 0.15
+    surface_ours_to_cad_mm:
+      median: 0.02
+      p95: 0.143
+      within_0p5: 1.0
+    surface_cad_to_ours_mm:
+      median: 0.018
+      p95: 0.143
+      within_0p5: 1.0
+    per_view_iou: +x 0.9946, -x 0.9946, +y 0.9998, -y 0.9990, +z 0.9967, -z 0.9968, (+,+,+) 0.9993, (+,+,-) 0.9994, (+,-,+)
+      0.9993, (+,-,-) 0.9994, (-,+,+) 0.9994, (-,+,-) 0.9994, (-,-,+) 0.9994, (-,-,-) 0.9994
   result: mean IoU 0.9360 (min 0.8725) against Lesker's CAD over 14 views
-  not_faithful: 3.30 mm longer and 0.89 mm smaller bore than Lesker's CAD, by choice (the drawing)
+  not_faithful: 3.30 mm longer and 0.89 mm smaller bore than Lesker's CAD, by choice (the drawing); reconstruction(**CAD_TRUE)
+    builds the CAD's version (IoU 0.998 against it)
   scores_file: kf_recon/scores_vs_cad.json (score_vs_cad.py)
 sources:
 - url: https://www.lesker.com/part/api/QF50XQF40.svg
@@ -126,7 +146,7 @@ still_guessed:
   the drawing
 hand_offs:
 - 'mechanical model: the drawing''s 43.18 length is kept; if the shipped part matches Lesker''s CAD (39.878), the stack
-  shortens by 3.30 mm'
+  shortens by 3.30 mm: build(**CAD_TRUE) gives that version; measure the part on arrival'
 render: render.png (cad/library/render_library.py at 915c5d0)
 vendor_cad:
   terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign

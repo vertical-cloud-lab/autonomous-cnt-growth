@@ -33,19 +33,22 @@ def _compound(*wps):
 
 L = 43.18               # overall length 1.70 in. (spec table and drawing; Lesker's 3D model is 39.878 long: flagged)
 BORE, TUBE_OD = 33.909, 38.1   # 1.5 in. x 0.083 in. tube per the drawing (the 3D model has 0.065 in. wall)
+# Lesker's 3D model instead: 39.878 long (1.570 in.) with a 1.5 x 0.065 in. tube. reconstruction(**CAD_TRUE) builds
+# that version (the face_kf40 datum is then at z = 39.878, not L); which one ships is open (see part.yaml).
+CAD_TRUE = dict(length=39.878, bore=34.798)
 
 
-def parts() -> dict:
+def parts(length: float = L, bore: float = BORE) -> dict:
     """The KF50 plate (socket and weld lip), the tube, and the KF40 ring-style plate (P0001506)."""
     kf50 = kf.lip_style("KF50").rotate((0, 0, 0), (1, 0, 0), 180)             # face at z = 0, body toward +z
-    kf40 = kf.ring_style("KF40").translate((0, 0, L))                        # face at z = L, body toward -z
+    kf40 = kf.ring_style("KF40").translate((0, 0, length))                   # face at z = length, body toward -z
     z0 = kf.PLATE_T - kf.LIP_SOCKET_DEPTH                                    # KF50 socket floor (3.048)
-    z1 = L - kf.PLATE_T + kf.RING_STYLE["KF40"]["socket_depth"]              # KF40 socket floor (L - 3.81)
-    return {"plate_kf50": kf50, "tube": kf._tube(TUBE_OD / 2, BORE / 2, z0, z1), "plate_kf40": kf40}
+    z1 = length - kf.PLATE_T + kf.RING_STYLE["KF40"]["socket_depth"]         # KF40 socket floor (length - 3.81)
+    return {"plate_kf50": kf50, "tube": kf._tube(TUBE_OD / 2, bore / 2, z0, z1), "plate_kf40": kf40}
 
 
-def reconstruction() -> cq.Workplane:
-    return _compound(*parts().values())
+def reconstruction(length: float = L, bore: float = BORE) -> cq.Workplane:
+    return _compound(*parts(length, bore).values())
 
 
 own = reconstruction

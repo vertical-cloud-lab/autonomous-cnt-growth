@@ -292,7 +292,8 @@ def generic(pn, m):
                          check("overall length vs Lesker's CAD", nm["oal_mesh"], m.L, True, "Lesker's mesh")],
                  still=["which of the drawing (43.18 long, 0.083 wall) and the CAD (39.878, 0.065 wall) the shipped part "
                         "matches; the model follows the drawing"],
-                 not_faithful="3.30 mm longer and 0.89 mm smaller bore than Lesker's CAD, by choice (the drawing)")
+                 not_faithful="3.30 mm longer and 0.89 mm smaller bore than Lesker's CAD, by choice (the drawing); "
+                              "reconstruction(**CAD_TRUE) builds the CAD's version (IoU 0.998 against it)")
     elif pn == "QF40-150-6X":
         T = dict(material="304L stainless", frame="center at the origin; six KF40 faces at +-65.024 on x, y and z",
                  dims=[dim("center to face", m.A, 0.01, "Lesker drawing 2.56 in.; mesh 65.024", "high"),
@@ -386,6 +387,8 @@ def generic(pn, m):
                               "and to the outer ring's ID, that Lesker's model hides in one merged shell; elsewhere none found")
     views = [views_entry(pn, "free O-ring" if pn in ("QF63-SAVR", "QF40XVC100") else
                          "Lesker's three pieces (claw, washer, screw)" if pn == "QF-SSC-ALM" else "as built")]
+    if pn == "QF50XQF40":
+        views.append(views_entry("QF50XQF40:cad", "reconstruction(**CAD_TRUE), Lesker's 3D-model length 39.878 and bore 34.798"))
     return dict(material=T["material"], frame=T["frame"], dims=T["dims"],
                 fid={"compared_to": "Lesker's CAD (mesh, check only) in 14 orthographic views and by surface distance; "
                                     "printed dimensions", "checks": T["checks"], "views": views},
@@ -401,10 +404,14 @@ OTHER = ["QF63-SAVR", "QF25XQF16", "QF40XQF25", "QF50XQF40", "QF40-150-6X", "QF5
 KF40_SCENE = {"QF40-150-C", "QF40-150-SRV", "QF40-150-SB", "QF40-150-6X"}
 HANDOFF = {
     "QF50XQF40": ["mechanical model: the drawing's 43.18 length is kept; if the shipped part matches Lesker's CAD "
-                  "(39.878), the stack shortens by 3.30 mm"],
+                  "(39.878), the stack shortens by 3.30 mm: build(**CAD_TRUE) gives that version; measure the part on "
+                  "arrival"],
     "QF40XVC100": ["growth model: x_seal0 uses B = 50.267 (Lesker's CAD) instead of the page's 50.8"],
-    "MH-QF-B24": ["exhaust path: check the routed bend radius against 81.0 mm (single bend) and 121.0 mm (repeated "
-                  "flexing) on the centerline"],
+    "MH-QF-B24": ["design/growth exhaust.py routes the 609.6 mm bellows over a 545.2 mm drop as an 80.4 mm bow whose "
+                  "smallest centerline bend radius is 59.6 mm, under the 81.0 mm single-bend limit (121.0 for repeated "
+                  "flexing); info['bellows'] computes it but no check gates it. Take up the 64 mm by axial compression "
+                  "(10.6 % of the length; Lesker's compression limit not published) or widen the offset, and add the "
+                  "check"],
     "QF63-SAVR": ["standards/vacuum_flanges.py ISO['ISO63']['gap'] is 8.0; the ring's web is 3.914 (the claw lift "
                   "then drops from 4.64 to 0.55)"],
     "QF-SSC-ALM": ["standards/vacuum_flanges.py ISO['ISO63']['gap'] 8.0 vs the 3.914 web (see QF63-SAVR)"],

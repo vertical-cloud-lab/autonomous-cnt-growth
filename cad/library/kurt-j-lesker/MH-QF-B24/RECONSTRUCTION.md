@@ -45,7 +45,7 @@ Not faithful: convolutions are toroidal arcs at the measured crest and root radi
 
 ## Hand-offs for integration
 
-- exhaust path: check the routed bend radius against 81.0 mm (single bend) and 121.0 mm (repeated flexing) on the centerline
+- design/growth exhaust.py routes the 609.6 mm bellows over a 545.2 mm drop as an 80.4 mm bow whose smallest centerline bend radius is 59.6 mm, under the 81.0 mm single-bend limit (121.0 for repeated flexing); info['bellows'] computes it but no check gates it. Take up the 64 mm by axial compression (10.6 % of the length; Lesker's compression limit not published) or widen the offset, and add the check
 
 ## Datums
 

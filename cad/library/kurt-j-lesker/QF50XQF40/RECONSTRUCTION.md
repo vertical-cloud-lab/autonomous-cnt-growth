@@ -29,14 +29,17 @@ Silhouettes with through-holes kept, rasterized at the stated mm per pixel; the 
 | State | Registration | IoU mean | IoU min | Outline mean (mm) | Outline p95, worst view (mm) | Surface ours to CAD, median / p95 (mm) | CAD to ours, median / p95 (mm) |
 |---|---|---|---|---|---|---|---|
 | as built | ICP | 0.9360 | 0.8725 | 0.674 | 3.250 | 0.094 / 3.017 | 0.081 / 2.520 |
+| reconstruction(**CAD_TRUE), Lesker's 3D-model length 39.878 and bore 34.798 | ICP | 0.9983 | 0.9946 | 0.014 | 0.150 | 0.020 / 0.143 | 0.018 / 0.143 |
 
 Per view (as built; 0.05 mm per pixel): +x 0.8725, -x 0.8731, +y 0.8755, -y 0.8755, +z 0.9883, -z 0.9882, (+,+,+) 0.9537, (+,+,-) 0.9538, (+,-,+) 0.9538, (+,-,-) 0.9537, (-,+,+) 0.9538, (-,+,-) 0.9538, (-,-,+) 0.9538, (-,-,-) 0.9538.
+
+Per view (reconstruction(**CAD_TRUE), Lesker's 3D-model length 39.878 and bore 34.798; 0.05 mm per pixel): +x 0.9946, -x 0.9946, +y 0.9998, -y 0.9990, +z 0.9967, -z 0.9968, (+,+,+) 0.9993, (+,+,-) 0.9994, (+,-,+) 0.9993, (+,-,-) 0.9994, (-,+,+) 0.9994, (-,+,-) 0.9994, (-,-,+) 0.9994, (-,-,-) 0.9994.
 
 ## Result
 
 mean IoU 0.9360 (min 0.8725) against Lesker's CAD over 14 views.
 
-Not faithful: 3.30 mm longer and 0.89 mm smaller bore than Lesker's CAD, by choice (the drawing).
+Not faithful: 3.30 mm longer and 0.89 mm smaller bore than Lesker's CAD, by choice (the drawing); reconstruction(**CAD_TRUE) builds the CAD's version (IoU 0.998 against it).
 
 ## Still guessed
 
@@ -44,7 +47,7 @@ Not faithful: 3.30 mm longer and 0.89 mm smaller bore than Lesker's CAD, by choi
 
 ## Hand-offs for integration
 
-- mechanical model: the drawing's 43.18 length is kept; if the shipped part matches Lesker's CAD (39.878), the stack shortens by 3.30 mm
+- mechanical model: the drawing's 43.18 length is kept; if the shipped part matches Lesker's CAD (39.878), the stack shortens by 3.30 mm: build(**CAD_TRUE) gives that version; measure the part on arrival
 
 ## Datums
 
