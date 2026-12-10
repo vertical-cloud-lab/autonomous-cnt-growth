@@ -27,6 +27,7 @@ cad_source:
     - {url: "https://cdn.shopify.com/s/files/1/0638/4664/6008/files/OTF1200_ModuleS.jpg", what: "module photo (older style): thermocouple connector on the lid's end cap", sha256: f9323e1131ec1915c976a652356562064e4d5147eac137a675c46ebab4ff4740}
     - {url: "https://mtixtl.com/cdn/shop/files/OTF-1200X-S_dim_close_1.jpg?v=1757570343", what: "dimension tab photo, lid closed: 350 x 390 x 400 mm", sha256: df5ff415b19c352fed4f35df65cf0f71d531169e23e1f97aa79279dc870095da}
     - {url: "https://mtixtl.com/cdn/shop/files/OTF-1200X-S_dim_open_1_ee6c4d02-588d-4c59-acbb-fad0e1677126.jpg?v=1757570343", what: "dimension tab photo, lid open: 350 x 440 x 560 mm", sha256: 1f94a912b1ae40b6cbb72854eacf2ac97bcf760f29ab26474870aa24f5cc0e95}
+    - {url: "https://mtixtl.com/cdn/shop/files/OTF-1200X-S_dim_open_1_ee6c4d02-588d-4c59-acbb-fad0e1677126.jpg?v=1757570343", what: "(same open-lid photo) split faces: stainless slotted plates, liner, hinges between the halves, tube-port notches at mid-depth; its control panel and +X side differ from the front photo (another production version)", sha256: 1f94a912b1ae40b6cbb72854eacf2ac97bcf760f29ab26474870aa24f5cc0e95}
     - {url: "https://www.mse.ucr.edu/media/466/download", what: "MTI operational manual, OTF-1200X-S50-LVT (same chamber family; tube and flange installation)", sha256: 50ae6e51fdfe4e694a8896470a0bca49d94b3e795e5eb5a99f90028fde43f705}
   videos:   # watched through the lab Pi's tunnel; frames extracted to /tmp only
     - {url: "https://www.youtube.com/watch?v=Uo0_dhBIlvo", what: "MTI's video on the product page", used: "13 to 16 s: the lid swings up on its rear hinges to about 90 deg; front latch released first"}
@@ -45,6 +46,8 @@ dimensions:   # every parameter of build.py's P, with its source and confidence 
   endcap_t: {value: 35.0, source: "front photo: end cap 206 px of 1920 px across the chamber", confidence: medium}
   endcap_bore_d: {value: 50.0, source: "MTI module drawing: I.D 50 mm (2 in. standard module; the 1 in. module's end-cap bore is not shown)", confidence: medium}
   wall: {value: 1.5, source: "agent-proposed (typical sheet-metal gauge; not visible)", confidence: low}
+  split_plate_t: {value: 1.0, source: "MTI's open-lid photo (dimension tab): a stainless plate with two staggered rows of slots in front of and behind the liner, in both halves", confidence: low}
+  split_plate_edge: {value: 12.0, source: "MTI's open-lid photo (dimension tab): a stainless plate with two staggered rows of slots in front of and behind the liner, in both halves", confidence: low}
   liner_L: {value: 280.0, source: "MTI module page drawing OTF-1200X--S-dimension1.jpg: 280 mm", confidence: high}
   liner_D: {value: 190.0, source: "same drawing: 190 mm", confidence: high}
   cavity_d: {value: 85.0, source: "same drawing: 85 mm", confidence: high}
@@ -149,7 +152,7 @@ not_faithful:
   - "Terminal box, E-stop and conduit are from one view (ray-cast fit, low confidence); the conduit is corrugated but drawn smooth."
   - "Thermocouple connector position is from an older module photo; it is hidden in the current front photo."
   - "Heating coils are drawn as grooves in the liner; the liner's insulation and the steel can inside the casing are simplified."
-  - "Controller, buttons and switches are generic shapes at the photo's positions (no part numbers on MTI's page)."
+  - "Controller, buttons and switches are generic shapes at the photo's positions (no part numbers on MTI's page). MTI's open-lid photo shows another panel (two round buttons and a rocker) and no terminal box or E-stop on the +X side: MTI's photos show more than one production version; the model follows the front photo of the 1 in. model."
   - "The 1 in. stainless flange set that ships with the furnace (kept as spares here) is not modeled; the growth module has its own seals."
 
 findings_for_integration:
@@ -167,7 +170,7 @@ video:
   url: https://www.youtube.com/watch?v=GMMlsgx45PM
   id: GMMlsgx45PM
   privacy: unlisted (preliminary)
-  what: "turntable closed, lid swing 0 to 90 deg, the datums above, lid closing; furnace and TQ25D1000 cut to 750 mm; rendered at commit 14b52aa"
+  what: "turntable closed, lid swing 0 to 90 deg, the datums above, lid closing; furnace and TQ25D1000 cut to 750 mm; rendered at commit 14b52aa, before the split-face plates were added (the only change since)"
   playlist: "Autonomous CNT growth instrument: design progression (add by hand; the upload token cannot edit playlists)"
 
 build:

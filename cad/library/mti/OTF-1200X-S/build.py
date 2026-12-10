@@ -45,6 +45,8 @@ class P:
     endcap_t: float = 35.0     # blue end cap thickness along X: front photo (206 of 1920 px)
     endcap_bore_d: float = 50.0  # end cap bore: MTI module drawing ("I.D 50 mm")
     wall: float = 1.5          # sheet-metal skin (agent-proposed, typical)
+    split_plate_t: float = 1.0     # stainless plates on the split faces (open-lid photo; thickness agent-proposed)
+    split_plate_edge: float = 12.0 # beige shell edge left outside each plate (open-lid photo, low)
     # ---- liner (fibrous alumina), MTI module drawing "OTF-1200X-S Module Dimension"
     liner_L: float = 280.0
     liner_D: float = 190.0
@@ -127,6 +129,7 @@ SRC = {   # dimension -> (source, confidence)
     "terminal_box": ("front photo: blue box on the +X end cap, corrugated conduit to the base's +X side", "low"),
     "estop": ("front photo: red mushroom button on the base's +X side face", "low"),
     "power_inlet": ("MTI module rear photo: IEC inlet with fuse on the base's rear, +X side", "low"),
+    "split_plates": ("MTI's open-lid photo (dimension tab): a stainless plate with two staggered rows of slots in front of and behind the liner, in both halves", "low"),
     "vents": ("photos: 3 rows x 10 slots on the lid top; vertical slots on the base's rear", "low"),
     "tube": ("MTI product page: 1 in. option, 25 mm OD x 20.5 mm ID x 450 mm L quartz tube", "high"),
 }
@@ -197,6 +200,21 @@ def _chamber_half(p: P, g: dict, upper: bool) -> dict:
                      .translate((xx, yy, g["ch_top"] - p.wall - 1)))
                 slots = s if slots is None else slots.union(s)
         shell = shell.cut(slots)
+    # stainless plates on the split face, in front of and behind the liner, each with two staggered rows
+    # of slots (MTI's open-lid photo); 1 mm thick, set flush into the shell's split face
+    zs0, zs1 = (0.0, p.split_plate_t) if upper else (-p.split_plate_t, 0.0)
+    xa, xb = -xe + p.endcap_t, xe - p.endcap_t
+    plates = None
+    for ya, yb in ((y0 + p.split_plate_edge, -p.liner_D / 2), (p.liner_D / 2, y1 - p.split_plate_edge)):
+        plate = box(xa, xb, ya, yb, zs0, zs1)
+        shell = shell.cut(box(xa, xb, ya, yb, zs0, zs1))
+        for row, ym in enumerate((ya + (yb - ya) / 3, ya + 2 * (yb - ya) / 3)):
+            for k in range(11):
+                xx = -110.0 + 22.0 * k + (11.0 if row else 0.0)
+                if abs(xx) < 118.0:
+                    plate = plate.cut(box(xx - 8.0, xx + 8.0, ym - 1.5, ym + 1.5, zs0 - 1, zs1 + 1))
+        plates = plate if plates is None else plates.union(plate)
+    out["split_plates_lid" if upper else "split_plates_body"] = (plates, "steel", "stainless steel")
     out["shell_lid" if upper else "shell_body"] = (shell, "beige", "painted steel")
     # liner: fibrous alumina block, heated cavity (85 mm, 200 mm long) and the tube channels at its ends
     lz0, lz1 = (0.0, z1 - p.wall) if upper else (z0 + p.wall, 0.0)
