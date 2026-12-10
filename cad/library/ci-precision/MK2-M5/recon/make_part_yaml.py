@@ -25,6 +25,10 @@ def r2(v, n=2):
     return round(float(v), n)
 
 
+def pct(value, unc):
+    return f"{100 * unc / value:.1f}"
+
+
 def dim(name, value, unc, source, confidence):
     return {"name": name, "value_mm": r2(value), "uncertainty_mm": unc if isinstance(unc, str) else r2(unc),
             "source": source, "confidence": confidence}
@@ -270,8 +274,12 @@ def main(video_id: str = "ZTEqvWVmfxQ") -> None:
                           {"name": "NW10 flange OD", "stated_mm": 30.0, "model_mm": MC["published"]["nw10_model_od_mm"]},
                           {"name": "NW10 bore", "stated_mm": 10.0, "model_mm": MC["published"]["nw10_bore_mm"]},
                           {"name": "S35 seat sphere", "stated_mm": 35.0, "model_mm": MC["published"]["s35_seat_sphere_d_mm"]}],
-            "envelope_1pct": "plate 169.7 x 125.8 (+-0.6 % and +-0.7 %), height 79.9 (+-0.6 %), cover 118.9 (+-0.7 %): inside 1 %",
-            "mating": "hang-down axes +-0.4 mm in Y and on the published 80 mm; S35 O-ring OD +-1.3 %; mounting holes +-1 mm (the +X pair "
+            "envelope_1pct": (f"plate {B.W:.1f} x {B.D:.1f} (+-{pct(B.W, u('W', B.W))} % and +-{pct(B.D, u('D', B.D))} %), "
+                              f"height {B.Z_COVER_TOP:.1f} (+-{pct(B.Z_COVER_TOP, u('Hc', B.Z_COVER_TOP))} %), cover "
+                              f"{2 * B.R_COVER:.1f} (+-{pct(B.R_COVER, u('Rc', B.R_COVER))} %): inside 1 %"),
+            "mating": "hang-down axes +-0.4 mm in Y and on the published 80 mm; S35 O-ring OD "
+                      f"+-{100 * (2 * fsd['R_or'] + 0.3) / (2 * fs['R_or']):.1f} % (the socket seats on the published 35 mm sphere, "
+                      "which is exact); mounting holes +-1 mm (the +X pair "
                       "mirrored, the back one confirmed in P8); the NW10 port's position is the weak point: +-17 mm along one camera ray",
             "silhouettes": f"P1 IoU {vv['P1']['iou']} (cover {vv['P1']['iou_by_region']['cover']}), P2 {vv['P2']['iou']}, P8 (cover off) "
                            f"{vv['P8']['iou']}, P7 movement {P7['iou_by_region']['movement']} and beam {P7['iou_by_region']['beam']}",
