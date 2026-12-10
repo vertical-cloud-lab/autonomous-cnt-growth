@@ -265,8 +265,8 @@ def clip(p, out_mp4: Path, out_gif: Path, rev: str, fps=24):
         M = np.array([[c, -s, 0, sx - c * sx + s * sy], [s, c, 0, sy - s * sx - c * sy], [0, 0, 1, lf], [0, 0, 0, 1]])
         Ml = np.eye(4)
         Ml[2, 3] = lf
-        for k, a in actors.items():
-            a.user_matrix = M if turns[k] else Ml
+        for name, a in actors.items():
+            a.user_matrix = M if turns[name] else Ml
         h = max(lf, 0.01)   # lift column: 1 mm cylinder on the base block, stretched to the lift
         col.user_matrix = np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, h, z_b - h * z_b], [0, 0, 0, 1]])
         col.SetVisibility(lf > 0.5)
