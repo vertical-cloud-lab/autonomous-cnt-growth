@@ -62,6 +62,8 @@ by URL and timestamp, and every comparison image stayed in `/tmp`.
   wireframe.
 - **Body depth.** The 3/4 silhouette is consistent with TA's 470 mm (preferred range 430 to 520).
 - **Posts on a 43 x 24 mm rectangle** (S4 0:26.5 and S3's clamp photos), not 17.8 mm apart.
+- **The 3-point clamp's plate is round** (62 mm, flats 58 mm apart under the end supports; S3's
+  3-point photo and S5 3:31), not a rectangle.
 - **Clamp axis at y 160 (±15).** TA's 3/4 render shows the drive column through its ghosted front.
   Back-projecting the axis of the column's base cylinder (u 692.5 px) with the validated camera onto
   the plane x = 0 gives y 160.1. The other f 3800 px camera solutions give 155 to 168, and S4 3:56

@@ -66,8 +66,9 @@ revision was measured is in [`RECONSTRUCTION.md`](RECONSTRUCTION.md).
   CAN BUS, USB), placed from the guide's rear-panel figures.
 - The deck seat ring, the six-plate shield stack, four stationary posts, the drive shaft (25 mm
   travel) and the thermocouple.
-- The 3-point bend clamp at any span from 10 to 50 mm (TA sells 5, 10, 15, 20 and 50): the
-  stationary plate, two roller supports and the movable loop the specimen passes through.
+- The 3-point bend clamp at any span from 10 to 50 mm (TA sells 5, 10, 15, 20 and 50): the round
+  stationary plate (62 mm, flats under the end supports, as in TA's clamp photo), two roller supports
+  and the movable loop the specimen passes through.
 - The film tension clamp (cyclic tests): the U frame, the fixed and moving grips, a film 5 to 30 mm long.
 - A REQ-507 foil specimen (25 um, 4 mm wide, span + 30 mm so a gripper can hold an overhang).
 
@@ -127,7 +128,8 @@ with a tapered rather than waisted outline, collar 212 to 184 (220 to 196), the 
 trapezoid 164 to 149 wide (a 160 x 146 rectangle), knobs on both sides at z 425 (right only, 420),
 the gas fitting 56 mm out at y 95 (34 mm, y 60), the power button at z 136 (128). This revision:
 knob y 175 (95), power button y 30 (40), screen window 119 x 88 (115.2 x 86.4), side taper 1.7
-degrees (2.3), seam 120 (135), posts on a 43 x 24 mm rectangle (17.8 mm square).
+degrees (2.3), seam 120 (135), posts on a 43 x 24 mm rectangle (17.8 mm square), a round 3-point
+plate with flats (a 57 x 34 mm rectangle).
 
 ## Validation (`python validate_views.py`)
 

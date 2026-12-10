@@ -158,7 +158,9 @@ class P:
     #     and 7 mm thick: UCSB MRL clamp table). Shapes from video gXYOjiwCJ5E 0:33-0:75, 3:31-4:22.
     span: float = 20.0              # REQ-507 asks for 10 to 20 mm spans
     cplate_t: float = 8.0           # stationary clamp plate (8.3 measured) (MEDIUM)
-    cplate_dy: float = 34.0         # spans the posts (+/-12) with their screw heads (LOW)
+    cplate_d: float = 62.0          # round plate (two layers in TA's photo, S3 DMA850_3PtBend2-1.png): about 1.45 x the
+                                    #   43 mm post spacing, the post screws inside its rim (MEDIUM-LOW, +/-5)
+    cplate_flat: float = 29.0       # flats under the end supports (same photo): 58 mm across, as S5 3:31 measured head-on (MEDIUM)
     support_h: float = 12.5         # plate top to sample plane (MEDIUM, +/-1.5)
     roller_d: float = 4.0           # roller-bearing supports on the 20 and 50 mm clamps (brochure) (LOW size)
     loop_t: float = 7.0             # movable loop (window plate) on the drive shaft, 7 mm thick (MEDIUM)
@@ -591,9 +593,9 @@ def clamp_3pb_parts(p: P, drive_dz: float = 0.0) -> dict:
     ax, ay = 0.0, p.axis_y
     zb = stack_top_z(p) + p.post_len
     zt = zb + p.cplate_t
-    L = max(p.span + 8.0, 2 * p.post_dx + 14.0)        # spans the posts (S3 3-point photo)
-    plate = (cq.Workplane("XY").workplane(offset=zb).center(ax, ay)
-             .sketch().rect(L, p.cplate_dy).vertices().fillet(4.0).finalize().extrude(p.cplate_t))
+    # Round plate with flats under the end supports, post screws on top (S3 3-point photo).
+    plate = (_cyl_z(p.cplate_d, zb, zt, ax, ay)
+             .intersect(_box(ax - p.cplate_flat, ax + p.cplate_flat, ay - p.cplate_d, ay + p.cplate_d, zb - 1, zt + 1)))
     plate = plate.cut(_box(ax - 5.0, ax + 5.0, ay - (p.loop_w / 2 + 1.5), ay + (p.loop_w / 2 + 1.5), zb - 1, zt + 1))
     for sx in (-1, 1):
         for sy in (-1, 1):

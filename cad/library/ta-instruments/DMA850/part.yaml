@@ -148,7 +148,7 @@ key_dimensions:
   bore_d: {value: 104.0, source: "S5/S6 open-furnace frames, ring about 2.8 x the 45 mm film frame", confidence: medium, uncertainty: 8}
   shield_stack: {value: "6 plates, 98 mm, 24 mm tall, stainless top plate", source: "S3 clamp photos, S5", confidence: medium}
   posts: {value: "4 x 6.5 mm on a 43 x 24 mm rectangle, 52 mm long", source: "S4 0:26.5 clamp-area wireframe (rear pair 140 px apart against the 510 px seat ring) and S3's 3-point and film-clamp photos (41 to 45 mm); replaces the 17.8 mm read from S5 3:31", confidence: medium, uncertainty: 4}
-  clamp_plate_3pb: {value: "span + 8 (min 40) x 30 x 8 mm", source: "S5 3:31: 58 mm long, 8.3 mm thick for the 50 mm clamp", confidence: medium}
+  clamp_plate_3pb: {value: "round, 62 mm diameter, flats 58 mm apart under the end supports, 8 mm thick, post screws on top", source: "S3 DMA850_3PtBend2-1.png (round two-layer plate, flat under each support; about 1.45 x the post spacing); S5 3:31 (58 mm across, 8.3 mm thick, 50 mm clamp)", confidence: medium-low, uncertainty: 5, note: "was a 57 x 34 mm rectangle before this run"}
   support_height: {value: 12.5, source: "S5 3:31", confidence: medium, uncertainty: 1.5}
   spans_3pb: {value: [5, 10, 15, 20, 50], source: "S2 p.18", confidence: high}
   sample_limits_3pb: {value: "length = span (plus overhang), width <= 15, thickness <= 7", source: "S2 p.21, S7", confidence: high}
@@ -179,7 +179,7 @@ features:
   shield_stack_and_cross_scored_top_plate: {source: "S3 clamp photos", confidence: medium}
   ceramic_cone_front_left: {source: "S3 clamp photos", confidence: low, note: "function unconfirmed"}
   posts_drive_shaft_thermocouple: {source: "S5 3:31, S3", confidence: medium}
-  clamp_3pb_plate_supports_rollers: {source: "S2 p.18, S5", confidence: medium}
+  clamp_3pb_plate_supports_rollers: {source: "S2 p.18, S5; round plate with flats from S3 DMA850_3PtBend2-1.png", confidence: medium}
   clamp_3pb_movable_loop_window: {source: "S5 0:33-1:15, 4:15", confidence: medium}
   film_clamp_u_frame_and_grips: {source: "S3 film image, S6", confidence: low}
   not_modeled: "air bearings, motor, encoder, the furnace spring mechanism, the carriage's slide inside the guide (at full lift only 12 mm of the modeled carriage stays in the housing; the real slide continues below the deck, unseen), cables, the power control box"
