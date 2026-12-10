@@ -1,0 +1,11 @@
+part_number: "insitu-backlight-bracket-revA"
+kind: drawn part (machined)
+description: "Plate under the Edmund #73-830 backlight: 2 x M6 into the backlight's nut channel, 8-32 tap for a Thorlabs TR6"
+material: "6061-T6, clear anodize"
+bom: "design/in-situ C9"
+frame: "+Z up; origin at the center of the top face"
+source: agent-proposed (2026-12-10)
+mates:
+  - {datum: top, part: "edmund-optics/73-830 channel_ny", joint: "2 x Thorlabs SH6MS10 (M6 x 10 SHCS) through +/-6 mm slots into M6 hex nuts in the backlight's channel; 5 mm hex key from below"}
+  - {datum: post_tap, part: "thorlabs/TR6 stud_end", joint: "8-32 UNC tap 7 deep; the post's 4.6-5.3 mm setscrew threads in"}
+key_dimensions: {plate: "32 x 84 x 8", screw_y: "+/-30", slot_travel: "+/-6", counterbore: "11.0 slots, 6.0 deep"}

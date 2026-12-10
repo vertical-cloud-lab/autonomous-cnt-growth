@@ -1,0 +1,14 @@
+part_number: "VZCUA38"
+vendor: Kurt J. Lesker
+manufacturer: Kurt J. Lesker
+description: "Fully annealed copper gasket, 2-3/4 in. (DN35-DN40CF), pack of 5"
+link: https://www.lesker.com/newweb/flanges/viewports_cf_quartz.cfm?pgid=0
+link_note: "listed in the VPZL-275Q page's accessories table (2026-12-10); Lesker has no per-part page for it"
+price_usd: {value: 22.10, per: "pack of 5", basis: fetched, date: 2026-12-10}
+used_in: ["design/in-situ C13 (one per CF seal; single use)"]
+frame: "+Z along the flange axis, origin at the gasket's mid-plane."
+vendor_cad: {terms: "No CAD read. Standard ConFlat gasket size; reconstruction only.", files: []}
+reconstruction:
+  - {feature: "48.13 OD x 38.23 ID x 2.03 thick", source: "ConFlat 2.75 in. gasket standard size (1.895 x 1.505 x 0.080 in.), agent-applied", confidence: "medium"}
+datums:
+  mid_plane: {origin: [0, 0, 0], normal: [0, 0, 1]}

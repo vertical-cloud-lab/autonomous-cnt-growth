@@ -1,0 +1,26 @@
+part_number: "VPZL-275Q"
+vendor: Kurt J. Lesker
+manufacturer: Kurt J. Lesker
+description: "Viewport, zero length, UV fused silica (quartz), 2-3/4 in. UHV (DN35-40CF), 1.40 in. view area"
+link: https://www.lesker.com/newweb/flanges/viewports_cf_quartz.cfm?pgid=0
+price_usd: {value: 276.00, basis: fetched, date: 2026-12-10}
+used_in: ["design/in-situ C10 (camera, backlight and top viewports on the cold-wall placeholder)"]
+frame: "+Z from vacuum toward air along the viewing axis; origin at the center of the knife-edge face; air face at z = 12.7; bolt holes start at +X."
+vendor_cad:
+  terms: "Lesker's VacuCAD files need a sign-in (not used). The dimensional drawing on the product page was read; reconstruction only."
+  files: []
+  drawing: {url: "https://www.lesker.com/newweb/flanges/viewports_cf_quartz.cfm?pgid=0", note: "VPZL-275Q dimensional drawing (side and face views) on the product page, read 2026-12-10"}
+reconstruction:
+  - {feature: "flange OD 69.85", source: "Lesker spec table", confidence: "high"}
+  - {feature: "flange thickness 12.7", source: "Lesker drawing (scaled, side view) and the ConFlat standard", confidence: "high"}
+  - {feature: "view area 35.6", source: "Lesker drawing and spec table (1.40 in.)", confidence: "high"}
+  - {feature: "window 3.2 thick, flush with the air face", source: "Lesker drawing (0.125 in.)", confidence: "high"}
+  - {feature: "window OD 44.5 in a 46.4 pocket", source: "pocket scaled from the drawing's hidden lines; window OD agent-assumed", confidence: "low"}
+  - {feature: "6 x 6.6 holes on a 58.72 bolt circle, first at +X", source: "Lesker drawing (scaled: 58.8 and 6.66) and the ConFlat standard", confidence: "high"}
+  - {feature: "leak-check slots at 90 and 270 deg", source: "Lesker drawing (face view)", confidence: "medium"}
+  - {feature: "knife edge 41.9, gasket recess 48.4 x 1.0, knife 0.25 proud", source: "ConFlat 2.75 in. practice, agent-applied (not on Lesker's drawing)", confidence: "medium"}
+datums:
+  seal_face: {origin: [0, 0, 0], normal: [0, 0, -1], bolt_circle: 58.72, bolts: "6 x 1/4-28 thru", gasket: "kurt-j-lesker/VZCUA38", joint_gap: 0.55}
+  air_face: {origin: [0, 0, 12.7], normal: [0, 0, 1]}
+  window_outer: {origin: [0, 0, 12.7], normal: [0, 0, 1], clear_aperture: 35.6}
+  window_inner: {origin: [0, 0, 9.5], normal: [0, 0, -1]}

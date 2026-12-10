@@ -1,0 +1,14 @@
+part_number: "insitu-filter-cell-revA"
+kind: drawn part (machined)
+description: "Filter cell: M46 x 0.75 male into the lens, holds Edmund #65-205 and #19-346, retained by Thorlabs SM2RR"
+material: "6061-T6, black anodize (Type II, class 2)"
+bom: "design/in-situ C7"
+frame: "+Z toward the object; origin at the shoulder face that seats on the lens front face"
+source: agent-proposed (2026-12-10)
+mates:
+  - {datum: lens_thread, part: "edmund-optics/62-932 filter_thread", joint: "M46 x 0.75-6g male, 5.0 engagement in a 5.5 deep female thread; hand-tight with a spanner in the 2 x 3.0 holes"}
+  - {datum: bp_seat, part: "edmund-optics/65-205", joint: "slip fit in a 50.2 pocket against a 45 ID lip"}
+  - {datum: kg3_seat, part: "edmund-optics/19-346", joint: "slip fit, on the object side of the bandpass"}
+  - {datum: ring_seat, part: "thorlabs/SM2RR", joint: "SM2 (2.035-40) internal thread, ring snugged with a Thorlabs SPW801 spanner (not in the BOM; borrowed)"}
+key_dimensions: {od: 58.0, length_beyond_lens_face: 12.84, thread_stub: "46.0 x 5.0", lip_id: 45.0, pocket: "50.2 x 6.8", sm2_zone: "51.75 x 4.54"}
+checks: "Clear aperture 45 >= the view cone at the cell (checked in design/in-situ/cad/model.py, 'view volume')"
