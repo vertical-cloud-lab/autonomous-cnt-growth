@@ -1,6 +1,6 @@
 """Assemble part.yaml for the TMA 512 reconstruction from the fit outputs (no hand-copied numbers).
 
-Run: python fit/make_part_yaml.py  (writes part.yaml; rerun after fit.py, silhouette.py or v9_hoist.py)
+Run: python fit/make_part_yaml.py  (writes part.yaml; rerun after fit.py, silhouette.py or any fit/v9_*.py)
 """
 import json
 import sys
@@ -18,6 +18,8 @@ sil = json.loads((HERE / "fit/silhouette.json").read_text())
 v9 = json.loads((HERE / "fit/v9_hoist.json").read_text())
 sfm = json.loads((HERE / "fit/sfm_check.json").read_text())
 lift = json.loads((HERE / "fit/lift_track.json").read_text())
+v9s = json.loads((HERE / "fit/v9_silhouette.json").read_text())
+v9f = json.loads((HERE / "fit/v9_furnace.json").read_text())
 lm = yaml.safe_load((HERE / "fit/landmarks.yaml").read_text())
 p = geom.P()
 
@@ -129,9 +131,20 @@ dims["hoist_travel"] = {"feature": "hoist", "what": "furnace lift, raised minus 
                         "full_travel_at_least": {"value": lift["lift_at_end_mm"]["value"], "sd": lift["lift_at_end_mm"]["sd"],
                                                  "source": "S5 13:47.9-13:56.3: the head rises at %.1f mm/s until the shot "
                                                            "ends (fit/lift_track.json)" % lift["lift_rate_mm_s"]},
-                        "planning_value": {"value": p.travel_plan, "source": "S4: the TMA 402 opens 650 -> 900 mm"}}
+                        "planning_value": {"value": p.travel_plan, "source": "S4: the TMA 402 opens 650 -> 900 mm"},
+                        "meets_target": bool(100 * h["sd"] / h["value"] <= TARGET["envelope"])}
 dims["lc_d"] = {"feature": "hoist", "what": "lift column diameter", "value": c["d"], "sd": c["d_sd"], "class": "visible",
-                "rel_sd_pct": round(100 * c["d_sd"] / c["d"], 1), "confidence": "medium", "source": "S5 0:09"}
+                "rel_sd_pct": round(100 * c["d_sd"] / c["d"], 1), "meets_target": bool(100 * c["d_sd"] / c["d"] <= TARGET["visible"]),
+                "confidence": "medium", "source": "S5 0:09"}
+for name, what, sd, cls in [("sh_d", "sample holder tube, outer diameter", 1.5, "visible"),
+                            ("sh_below_raised", "holder rim below the raised furnace's underside", 3.0, "mating"),
+                            ("stub_d", "stainless neck under each furnace's bore, diameter", 1.0, "visible"),
+                            ("stub_h", "that neck's length below the lower ring", 1.0, "visible")]:
+    val = float(getattr(p, name))
+    r = round(100 * sd / val, 1)
+    dims[name] = {"feature": "sample_holder" if name.startswith("sh") else "furnace_necks", "what": what,
+                  "value": val, "sd": sd, "class": cls, "rel_sd_pct": r, "meets_target": bool(r <= TARGET[cls]),
+                  "confidence": "medium (one frame, scale from the furnace ring)", "source": "S5 7:50"}
 dims["swivel_axis"] = {"feature": "hoist", "what": "swivel axis (x, y)", "value": sa["value"], "sd": [9.0, 11.0],
                        "class": "mating", "confidence": "medium",
                        "note": "fit sd %s inflated by sqrt(chi2/dof) = 1.8 for the tension between the column x and "
@@ -158,12 +171,26 @@ for vid in lm["views"]:
                        "reference_sha256": s["reference_sha256"]},
     }
 views["V9"] = {"source": "S5 youtu.be/vyrlophdTXE at 0:09 (raised and swapped), 1920 x 1080 px",
-               "use": "hoist travel, lift column, parked SiC furnace, swivel axis (not in the joint fit: the carrier "
-                      "is lifted and turned)",
+               "use": "hoist travel, lift column, parked SiC furnace, swivel axis, the raised furnace's size (not in "
+                      "the joint fit: the carrier is lifted and the furnaces turned)",
                "intrinsics": {"f_px": "1500..3000 (solved per value; near-planar target, so f is not pinned)",
                               "cx": 960, "cy": 540, "k1": 0},
                "reprojection": {"n_obs": 10, "rms_px": [r["pose_rms_px"] for r in v9["per_focal_length"]],
-                                "per_f": v9["per_focal_length"]}}
+                                "per_f": v9["per_focal_length"]},
+               "silhouette": {"reference": "SAM 2.1 hiera-small mask (score %.3f) in the ROI u %d..%d, v %d..%d; the "
+                                           "floor under the body excluded" % (v9s["sam2_score"], *v9s["roi_uv"]),
+                              "model_state": "raised %.1f mm and swapped (fit/v9_silhouette.py)" % v9s["lift_mm"],
+                              "iou": {k: r["iou"] for k, r in v9s["per_focal_length"].items()},
+                              "iou_above_deck": {k: r["iou_above_deck"] for k, r in v9s["per_focal_length"].items()},
+                              "outline_mean_px": {k: r["outline_mean_px"] for k, r in v9s["per_focal_length"].items()},
+                              "outline_p95_px": {k: r["outline_p95_px"] for k, r in v9s["per_focal_length"].items()},
+                              "px_per_mm_at_sample_axis": v9s["px_per_mm_at_sample_axis"],
+                              "frame_sha256": v9s["frame_sha256"],
+                              "finding": "the carrier tower lifts but does not turn: with the tower turned with the "
+                                         "furnaces the IoU at f = 2000 px was 0.79 (it fills sky left of the column "
+                                         "where the frame shows none); with it only lifted, 0.88",
+                              "remaining_misfit": "the real unit's raised furnace is taller than the render's steel "
+                                                  "furnace (second_furnace_on_the_real_unit) and its hose is not modeled"}}
 
 datums = build.datums(p)
 ok, checks = build.run_checks(p, verbose=False)
@@ -222,7 +249,11 @@ doc = {
                      "silicon carbide furnace which becomes active\" (lift, then swivel)",
              "7:46-7:54": "the swivel by hand at full lift: white carrier tower, dark lift column under it, both furnaces with "
                           "finned caps, thin sample holder under the active position",
+             "7:50": "SiC furnace raised over the sample: the holder tube (Ø15 +/- 1.5) with its rim 40 +/- 3 mm under the "
+                     "furnace's underside, the pushrod's dark tip about 6 mm above the rim, and a stainless neck "
+                     "(Ø28.2 x 25.4 +/- 1 mm) under each furnace's bore; scale from the furnace ring",
              "13:43.6": "b-roll, front-left close-up of the body (view V7)",
+             "13:47.9-13:56.3": "b-roll, the hoist rising at a steady rate until the shot ends (fit/lift_track.json)",
              "13:45": "b-roll, base and plinth detail"},
          "confidence": "high (real unit); frame-to-frame lens changes, so each frame gets its own camera"},
         {"id": "S6", "what": "YouTube, NETZSCH Analyzing & Testing: \"The NETZSCH TMA 512 Hyperion(R): Measuring both the "
@@ -266,7 +297,8 @@ doc = {
                    "weak priors from a first reading of the sources and the published 600 x 600 mm footprint. Then a silhouette "
                    "check: the CadQuery model tessellated and projected through each fitted camera, compared with the render's "
                    "alpha mask or a SAM 2.1 mask (fit/silhouette.py). The raised state comes from a separate pose fit to S5 0:09 "
-                   "(fit/v9_hoist.py)." % sum(c["n_obs"] for c in fit["cameras"].values()),
+                   "(fit/v9_hoist.py), checked by its own silhouette (fit/v9_silhouette.py); the holder and necks from "
+                   "S5 7:50." % sum(c["n_obs"] for c in fit["cameras"].values()),
         "joint_fit": {"dof": fit["dof"], "normalized_residual_sd": fit["residual_sd_norm"], "views": list(fit["cameras"].keys())},
         "uncertainty": "sd = sqrt(sd_fit^2 + sys_camera^2). sd_fit is from the Jacobian, scaled by max(1, chi2/dof); "
                        "sys_camera is the largest shift when V7's intrinsics are tied to the SfM self-calibration "
@@ -302,18 +334,27 @@ doc = {
         "side_buttons": {"provenance": "V7 only", "confidence": "low"},
         "sic_furnace": {"provenance": "rings, band and finned cap fitted in V1, V2, V7, V8; eccentric to its bore by "
                                       "mh_dx (cap and measuring head agree: 9.5 and 9.3 +/- 1.3 mm)", "confidence": "high"},
-        "steel_furnace": {"provenance": "parked position and heights fitted (V1, V7); its diameter is prior-dominated; "
-                                        "top valve from the S1 render, while the S5 unit shows a finned cap and a black hose",
-                          "confidence": "medium (position) / low (diameter, top fittings)"},
-        "measuring_head": {"provenance": "dark cylinder under the closed furnace, limbs in V1", "confidence": "medium"},
+        "steel_furnace": {"provenance": "parked position fitted (V1, V7), heights from the S1 render (V1); its diameter is "
+                                        "prior-dominated; top valve from the S1 render. The real unit's second furnace is "
+                                        "taller (second_furnace_on_the_real_unit), with a finned cap and a black hose",
+                          "confidence": "medium (position) / low (diameter, top fittings, which furnace a unit ships with)"},
+        "furnace_necks": {"provenance": "stainless neck under each furnace's bore, Ø28.2 x 25.4 mm (S5 7:50); hollow, "
+                                        "so the holder passes when the furnace closes", "confidence": "medium"},
+        "measuring_head": {"provenance": "dark cylinder under the closed furnace, limbs in V1 (the S1 render); with the "
+                                         "furnace raised at S5 7:50 the real unit shows the stainless flange and the holder, "
+                                         "not this dark housing", "confidence": "medium (render) / low (real unit)"},
         "wire_guard": {"provenance": "V1, V8 and S5 7:40", "confidence": "medium"},
         "hoist_tower": {"provenance": "white tower, dark cap and base block fitted in V2, V7, V8; width bounded by V1 (hidden)",
                         "confidence": "medium"},
         "select_arm": {"provenance": "V2, V8 (front end prior-dominated)", "confidence": "low"},
         "h2secure_column": {"provenance": "V2 (Select with H2Secure), S6 0:21", "confidence": "medium"},
-        "hoist_kinematics": {"provenance": "travel, lift column and swivel axis from S5 0:09; lift-then-swivel from S5 7:45",
+        "hoist_kinematics": {"provenance": "travel, lift column and swivel axis from S5 0:09; lift-then-swivel from S5 7:45; "
+                                           "the tower lifts with the furnaces but does not turn (V9 silhouette)",
                              "confidence": "medium"},
-        "sample_holder": {"provenance": "Ø16 x 150 fused-silica tube: placeholder; S5 7:50 shows a thin holder", "confidence": "low"},
+        "sample_holder": {"provenance": "Ø15 fused-silica tube whose rim sits 40 mm under the raised furnace (z %.1f), "
+                                        "pushrod Ø4 with a Ø7 dark tip 6 mm above the rim (S5 7:50); the length below "
+                                        "the flange and the 3-point bending fixture are not seen" % (p.f_z_bot + p.hoist_travel - p.sh_below_raised),
+                          "confidence": "medium (diameter, rim height) / guessed (length, fixtures)"},
         "rear_panel_and_gas_inlets": {"provenance": "not seen in any source: modeled as nothing; the H2 inlet, purge, "
                                                     "protective gas, vacuum, coolant and power are at the back or the left side",
                                       "confidence": "guessed"},
@@ -328,17 +369,40 @@ doc = {
                        "feet) the top is at %.1f mm, 1.5 %% from 650: the likeliest reading." % (build.bbox(build.build_parts(p, "closed")).zmax,
                                                                          100 * (build.bbox(build.build_parts(p, "closed")).zmax / 650 - 1),
                                                                          build.bbox(build.build_parts(p, "closed")).zmax - p.h_foot),
+    "second_furnace_on_the_real_unit": {
+        "source": "S5 0:09 (V9), fit/v9_furnace.py: limbs and profile edges of the furnace raised over the sample",
+        "measured": {k: v9f[k] for k in ("band_d", "ring_d", "h_ring_bot", "h_band", "h_ring_top", "axis_x")},
+        "compare": v9f["compare"],
+        "reading": "its heights match the SiC housing (75.2/118.9/71.6 mm, within 1.2 sd) and not the S1 render's steel "
+                   "furnace (61.4/105.5/64.5 mm, 2.3 to 4.7 sd off); the diameters are within 1 sd of the SiC housing. "
+                   "Its axis is at x = %.1f +/- %.1f, left of the sample axis (%.1f), as an eccentric housing like the "
+                   "SiC furnace's would sit. The model keeps the render's steel furnace, because which furnaces a unit "
+                   "ships with is NETZSCH's option; a second furnace of the SiC type adds about 42 mm to the steel "
+                   "furnace's height and its finned cap stands higher still." % (
+                       v9f["axis_x"]["value"], v9f["axis_x"]["sd"], v9f["compare"]["model_axis_x_swapped"]),
+        "confidence": "medium"},
     "needed": [
         "NETZSCH's installation or site-preparation sheet: external dimensions, mass, height with the furnace raised, rear "
         "panel connections (H2 inlet, purge and protective gas, vacuum, coolant, power) and service clearances.",
         "Whether S5 0:09 shows the end of the hoist travel (the TMA 402 predecessor opens 250 mm, S4).",
+        "Whether the furnace swivel can be driven (S5 7:46-7:54 turns it by hand) and held part way, for robot loading "
+        "(datum loading_corridor).",
         "A dimensioned view or CAD of the measuring head and the 3-point bending holder.",
         "Whether the hydrogen rating extends to hydrocarbons (C2H2, C2H4) at growth temperature (BOM M92 note).",
         "Whether Proteus can start a stored method from a command line or API once a robot has loaded the sample.",
     ],
     "automation_notes": [
         "The hoist is motorized: software can lift the furnace about 200 mm (S5 0:09) for a robot to load the sample; the "
-        "carrier then swivels about a column at the left rear, so the robot's approach must avoid the swing envelope (datums).",
+        "furnaces then swivel about a column at the left rear, so the robot's approach must avoid the swing envelope (datums).",
+        "Lifted 200.9 mm, the furnace over the sample still hangs over the holder: its neck is %.1f mm above the pushrod tip "
+        "(%.0f mm with a 250 mm travel). Turned %.0f deg (part way), a vertical corridor of radius %.0f mm over the holder "
+        "clears both furnaces (datum loading_corridor; at least 10 mm from %.0f to %.0f deg). In S5 7:46-7:54 the swivel is "
+        "turned by hand; only the lift is motorized (S2). So a robot loading from above must turn the furnaces itself, or "
+        "the hoist must lift further than seen; ask NETZSCH whether the swivel can be driven." % (
+            (p.f_z_bot + p.hoist_travel - p.stub_h) - datums["sample_holder"]["pushrod_tip_z"],
+            (p.f_z_bot + p.travel_plan - p.stub_h) - datums["sample_holder"]["pushrod_tip_z"],
+            datums["loading_corridor"]["best_turn_deg"], datums["loading_corridor"]["clear_radius"],
+            *datums["loading_corridor"]["turns_with_10mm_clear_deg"]),
         "With the steel furnace active the SiC furnace parks over the left side, %.0f mm beyond the body: keep that side clear "
         "of the robot and of neighbors." % (-300.0 - build.bbox({k: v for k, v in build.build_parts(p, "swapped").items()
                                                                  if k.startswith("f1_")}).xmin),
@@ -351,10 +415,13 @@ doc = {
                  "out/TMA512_supreme_swapped_recon_revA.step", "out/TMA512_select_closed_h2_recon_revA.step"],
         "renders": ["render.png", "out/views.png", "out/states.png", "out/turntable.gif"],
         "fit": ["fit/fit.py", "fit/landmarks.yaml", "fit/fit_result.json", "fit/silhouette.py", "fit/silhouette.json",
-                "fit/v9_hoist.py", "fit/v9_hoist.json", "fit/lift_track.json", "fit/sfm_check.py", "fit/sfm_check.json", "fit/measure.py",
+                "fit/v9_hoist.py", "fit/v9_hoist.json", "fit/v9_silhouette.py", "fit/v9_silhouette.json",
+                "fit/v9_furnace.py", "fit/v9_furnace.json", "fit/lift_track.json", "fit/sfm_check.py", "fit/sfm_check.json", "fit/measure.py",
                 "fit/apply_fit.py", "fit/make_part_yaml.py"],
-        "video": {"youtube_id": "5I7HTiqa9GA", "url": "https://www.youtube.com/watch?v=5I7HTiqa9GA", "privacy": "unlisted",
-                  "rendered_at": "b5c4339", "supersedes": "x5mMgsvByOk (preliminary cut, before the hoist refit)",
+        "video": {"youtube_id": "YFbTELANdCY", "url": "https://www.youtube.com/watch?v=YFbTELANdCY", "privacy": "unlisted",
+                  "rendered_at": "3de760e",
+                  "supersedes": ["5I7HTiqa9GA (b5c4339: the tower turned with the furnaces; holder a placeholder)",
+                                 "x5mMgsvByOk (preliminary cut, before the hoist refit)"],
                   "playlist": "Autonomous CNT growth instrument: design progression"},
     },
 }

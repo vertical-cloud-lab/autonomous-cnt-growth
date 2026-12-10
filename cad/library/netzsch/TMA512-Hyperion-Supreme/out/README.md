@@ -10,12 +10,12 @@ from the bench).
 | File | What | Made by |
 |---|---|---|
 | `TMA512_supreme_closed_recon_revA.step` | Supreme, SiC furnace down over the sample, steel furnace parked at the right rear; one named, colored solid per part | `build.py --step` |
-| `TMA512_supreme_raised_recon_revA.step` | carrier lifted 200.9 mm, the lift seen at S5 0:09 (the full travel is at least 214 mm); lift column Ø106.5 shown | `build.py --step` |
-| `TMA512_supreme_swapped_recon_revA.step` | carrier turned 70.1 deg about the fitted swivel axis: steel furnace over the sample, SiC furnace parked 55 mm beyond the left side | `build.py --step` |
+| `TMA512_supreme_raised_recon_revA.step` | carrier (tower and both furnaces) lifted 200.9 mm, the lift seen at S5 0:09 (the full travel is at least 214 mm); lift column Ø106.5, sample holder and pushrod shown | `build.py --step` |
+| `TMA512_supreme_swapped_recon_revA.step` | furnaces turned 70.1 deg about the fitted swivel axis (the tower does not turn): steel furnace over the sample holder, SiC furnace parked 55 mm beyond the left side | `build.py --step` |
 | `TMA512_select_closed_h2_recon_revA.step` | Select with one SiC furnace, the arm over its cap and the H2Secure gas column | `build.py --step` |
 | `views.png` | front, left and top orthographic views with the fitted dimensions and the swing envelope, and the raised state | `render.py` |
 | `states.png` | closed, raised, swapped and the Select | `render.py` |
-| `turntable.gif` | 480 x 270 GIF of the clip's turntable. The 1280 x 720, 16.5 s MP4 (turntable, then lift, swivel, lower and back) is the unlisted YouTube video [5I7HTiqa9GA](https://www.youtube.com/watch?v=5I7HTiqa9GA), rendered at b5c4339; it supersedes the preliminary cut x5mMgsvByOk | `render.py --clip` |
+| `turntable.gif` | 480 x 270 GIF of the clip's turntable. The 1280 x 720, 16.5 s MP4 (turntable, then lift, swivel, lower and back) is the unlisted YouTube video [YFbTELANdCY](https://www.youtube.com/watch?v=YFbTELANdCY), rendered at 3de760e; it supersedes 5I7HTiqa9GA (b5c4339, in which the tower turned with the furnaces) and the preliminary cut x5mMgsvByOk | `render.py --clip` |
 
 Commands, from the repository root, with Python 3.12 and CadQuery 2.8 (cad-and-visualization skill):
 

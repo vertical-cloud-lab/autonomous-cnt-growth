@@ -2,7 +2,7 @@
 
 NETZSCH publishes no CAD, drawing or site-preparation sheet for the TMA 512. The only published size is
 600 x 600 x 650 mm (W x D x H), 86 kg, in NETZSCH Japan's July 2026 TMA brochure (S3 p.25). This model
-is fitted to two brochure renders and three frames from two NETZSCH videos, with the published width
+is fitted to two brochure renders and four frames from two NETZSCH videos, with the published width
 and depth as its scale. Sources, every fitted number, the cameras and the datums are in
 [`part.yaml`](part.yaml), which `fit/make_part_yaml.py` regenerates from the fit outputs. No NETZSCH
 image or video frame is in this repository: renders are cited by brochure page and image xref, frames by
@@ -40,13 +40,25 @@ URL and timestamp.
    brochure render, or a SAM 2.1 (hiera-small, CPU) mask of the video frame, prompted with boxes and
    points and then hole-filled. Floor, cables and neighboring instruments are masked out of the
    comparison. The check reports the IoU and the mean and 95th-percentile outline distance.
-5. **Raised state** (`fit/v9_hoist.py`). S5 at 0:09 shows the carrier lifted and turned: the steel
+5. **Raised state** (`fit/v9_hoist.py`). S5 at 0:09 shows the head lifted and the furnaces turned: the steel
    furnace is over the sample and the SiC furnace is parked behind it on the left. The joint fit models
    the closed state only, so this frame gets its own pose. `cv2.solvePnP` solves it from ten body
    landmarks over f = 1500 to 3000 px, because a near-planar front face does not pin the focal length.
    It yields the hoist travel, the lift column's diameter and x, and the parked furnace's axis. The
    swivel axis is then the point on the bisector that lands the steel furnace on the sample axis and
    best fits both observations.
+
+   A silhouette of the model in that state (`fit/v9_silhouette.py`, against a SAM 2.1 mask of the
+   frame) tests the kinematics. With the tower turning along with the furnaces, the IoU at f = 2000 px
+   is 0.79: the turned tower fills sky left of the lift column, where the frame shows none. With the
+   tower only lifted it is 0.88 (0.86 to 0.90 over f = 1500 to 3000 px). So the model lifts the tower
+   with the furnaces but turns only the furnaces and their brackets. `fit/v9_furnace.py` measures the
+   raised furnace itself, from its limbs and the edges of its rings (see below).
+
+   S5 at 7:50 shows the SiC furnace raised over the sample, scaled by the furnace's ring:
+   - the holder tube, Ø15 ± 1.5 mm, with its rim 40 ± 3 mm under the furnace's underside;
+   - the pushrod's dark tip, about 6 mm above the rim;
+   - a stainless neck, Ø28.2 x 25.4 ± 1 mm, under each furnace's bore.
 6. **Structure from motion** (parallel job; clouds and frames kept in `/tmp`). COLMAP 3.12 ran on 44
    frames of the V7 shot (S5 13:43.6 to 13:47.9 at 10 fps), with SIFT features, sequential matching and
    no masks. The move is almost a pure tilt: 12.7° of pitch, while the camera center moves only about
@@ -75,18 +87,23 @@ URL and timestamp.
    label against the static guard ring: the head rises at 61 px/s (25.7 mm/s) until the shot dissolves
    at 13:56.3, and is still rising then. That is 214 ± 10 mm of lift.
 7. **Model and checks** (`build.py`, `geom.py`). The body, plinth, feet, light bar, bezel, tilted
-   screen, KF port, SiC furnace, steel furnace, measuring head, wire guard, hoist tower, base block,
-   lift column, sample holder and the H2Secure gas column are solids, each with its own name and color.
+   screen, KF port, SiC furnace, steel furnace, furnace necks, measuring head, wire guard, hoist tower,
+   base block, lift column, sample holder, sample container, pushrod and the H2Secure gas column are
+   solids, each with its own name and color.
    The model has four states (closed, raised, swapped, raised and swapped) and two configurations
-   (Supreme, and the Select with the arm over its cap). `run_checks` runs 15 checks, among them:
+   (Supreme, and the Select with the arm over its cap). `run_checks` runs 18 checks, among them:
    - the published footprint;
    - the furnaces clearing each other and the tower;
    - the swivel axis inside the tower;
    - the steel furnace landing on the sample axis;
-   - the swing at full lift, checked for interference in 11 steps;
-   - the raised furnace clearing the sample holder.
+   - the swing at full lift, checked for interference in 11 steps against the guard, the base block,
+     the measuring head, the holder, the lifted tower and the column;
+   - the holder, the measuring head and the flange clearing each furnace when it is closed over them;
+   - the raised furnace's neck clearing the pushrod tip (8.6 mm, the small gap seen at 7:50);
+   - a vertical loading corridor over the holder with the furnaces turned part way (radius 37.9 mm at
+     33°).
 
-   All 15 pass.
+   All 18 pass.
 
 ## Per-view results
 
@@ -96,12 +113,16 @@ URL and timestamp.
 | V7 | S5 13:43.6 frame (Supreme) | 3134, -0.270 | -29.5°, 9.3° | 41 | 1.39 (4.51) | SAM 2.1 mask | 0.973 | 19.0 px = 8.2 mm |
 | V2 | S1 p.9 render (Select + H2Secure) | 2304, 0.000 | -14.3°, 6.6° | 36 | 0.51 (1.88) | alpha mask | 0.957 | 3.0 px = 6.5 mm |
 | V8 | S6 1:50.5 frame (Select) | 3707, 0.000 | -14.8°, 4.3° | 44 | 1.52 (8.00) | SAM 2.1 mask | 0.922 | 8.8 px = 13.1 mm |
+| V9 | S5 0:09 frame (raised, swapped) | 1500 to 3000 (not pinned), 0 | front-on | 10 | 0.57 to 1.00 | SAM 2.1 mask | 0.86 to 0.90 (0.880 at f 2000) | 6.8 to 8.3 px = 16 to 20 mm |
 
 The renders fit to about 0.5 px RMS and the video frames to 1.4 to 1.5 px. The worst residuals are the
 front top edge (4.5 px) and the base block's back-left edge (2.9 px) in V7, and the bottom of the
 Select furnace's lower ring (8.0 px) in V8. V8 has
 the lowest IoU: the Select's H2Secure column and the cable bundle behind it are hard to separate in
-the SAM mask. V9 (the raised frame) fits the body to 0.57 to 1.0 px RMS, depending on the focal length.
+the SAM mask. V9 (the raised frame) fits the body to 0.57 to 1.0 px RMS, depending on the focal length;
+its pose comes from ten body landmarks alone, so it is not part of the joint fit. Its outline distance is
+large in millimeters because the unit fills only 0.41 px/mm of that frame. What remains in V9 is the
+real unit's taller second furnace and its hose, which the model does not have.
 
 ## Fitted dimensions (selection; all in `part.yaml`)
 
@@ -140,8 +161,12 @@ the SAM mask. V9 (the raised frame) fits the body to 0.57 to 1.0 px RMS, dependi
 | `kf_d` | KF port: clamp ring diameter | 55.0 | 30.0 | 0.0 | 30.0 | 54.5 % ✗ | mating (1 %) | prior |
 | `gd_d` | guard: wire guard diameter | 174.6 | 4.49 | 1.94 | 4.89 | 2.8 % ✗ | visible (2 %) | data |
 | `sel_dh` | SiC furnace (Select): Select's lower ring reaches lower by | 16.8 | 5.97 | 1.22 | 6.09 | 1.0 % ✓ | visible (2 %) | data |
-| `hoist_travel` | hoist: lift with the carrier turned (S5 0:09) | 200.9 | 3.2 |  | 3.2 | 1.6 % | envelope (1 %) | one frame; full travel at least 214 ± 10 |
-| `lc_d` | hoist: lift column diameter | 106.5 | 5.8 |  | 5.8 | 5.4 % | visible (2 %) | data + prior |
+| `hoist_travel` | hoist: lift with the carrier turned (S5 0:09) | 200.9 | 3.2 |  | 3.2 | 1.6 % ✗ | envelope (1 %) | one frame; full travel at least 214 ± 10 |
+| `lc_d` | hoist: lift column diameter | 106.5 | 5.8 |  | 5.8 | 5.4 % ✗ | visible (2 %) | one frame |
+| `sh_d` | sample holder: tube diameter | 15.0 | 1.5 |  | 1.5 | 10 % ✗ | visible (2 %) | S5 7:50 |
+| `sh_below_raised` | sample holder: rim below the raised furnace | 40.0 | 3.0 |  | 3.0 | 7.5 % ✗ | mating (1 %) | S5 7:50 |
+| `stub_d` | furnace neck: diameter | 28.2 | 1.0 |  | 1.0 | 3.5 % ✗ | visible (2 %) | S5 7:50 |
+| `stub_h` | furnace neck: length below the lower ring | 25.4 | 1.0 |  | 1.0 | 3.9 % ✗ | visible (2 %) | S5 7:50 |
 
 Each 1σ total combines the fit's own 1σ with a camera-model systematic, in quadrature. The fit's 1σ
 comes from the Jacobian, scaled by max(1, χ²/dof). The systematic is the largest shift a dimension
@@ -149,9 +174,11 @@ makes when V7's intrinsics are tied to the structure-from-motion calibration (me
 `fit/sfm_check.py`). Relative 1σ is taken against the dimension itself for sizes, and against the
 600 mm body for positions.
 
-With the systematic included, 23 of the 60 fitted dimensions meet the target (1 % for envelope and
-mating features, 2 % for visible ones). W and D count as met because the model uses the published
-values exactly.
+With the systematic included, 23 of the 60 jointly fitted dimensions meet the target (1 % for envelope
+and mating features, 2 % for visible ones). W and D count as met because the model uses the published
+values exactly. None of the six dimensions read from single video frames (hoist travel, lift column,
+holder diameter and rim height, neck diameter and length) reaches its target: each frame gives one
+view at 0.4 to 1 px/mm.
 
 Most of the misses fall into three groups:
 - **Small features.** Their absolute 1σ is a few millimeters, but large relative to their size (the
@@ -186,6 +213,26 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
     swivel it to the right and then we have the silicon carbide furnace which becomes active".
   - "To the right" matches the model's turn: going back from the steel furnace to the SiC one, the
     steel furnace swings to the right rear.
+  - The tower lifts with the furnaces but does not turn: the V9 silhouette rises from 0.79 to 0.88
+    IoU when it only lifts.
+  - In S5 7:46 to 7:54 the swivel is turned by hand; only the lift is motorized (S2).
+- The sample holder and the furnace necks (S5 7:50). The holder's rim is at z 497.5, the pushrod tip at
+  503.5. Raised to the lift seen at 0:09, the furnace's neck hangs 8.6 mm above the tip, so a sample
+  cannot be loaded from above until the furnaces are turned part way. At 33° the axis is clear for a
+  radius of 37.9 mm, and for at least 10 mm from 28° to 42° (`loading_corridor` in `part.yaml`).
+- The real unit's second furnace. In V9 the furnace raised over the sample (black hose, finned cap) has
+  the SiC housing's proportions (`fit/v9_furnace.py`):
+
+  | Section | V9, real unit (mm) | SiC housing, fitted (mm) | Steel furnace, S1 render (mm) |
+  |---|---|---|---|
+  | lower ring height | 77.3 ± 3.6 | 75.2 | 61.4 |
+  | band height | 123.3 ± 3.8 | 118.9 | 105.5 |
+  | upper ring height | 72.6 ± 3.5 | 71.6 | 64.5 |
+  | band diameter | 143.3 ± 5.4 | 148.1 | 154 (prior) |
+  | ring diameter | 153.1 ± 5.4 | 158.2 | 160 (prior) |
+
+  Its axis is at x = −105.3 ± 4.2, left of the sample axis, as an eccentric housing like the SiC
+  furnace's would sit. The heights rule out the render's steel furnace by 2.3 to 4.7 sd.
 
 ## What is still guessed
 
@@ -202,13 +249,16 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
   seen at 0:09. The 13:47.9 shot shows at least 214 ± 10 mm, and the TMA 402 predecessor opens 250 mm
   (S4: 650 (900) mm). Plan the overhead clearance for 250 mm.
 - **Swivel axis**, (−99.6, 442.6) ± (9, 11) mm. The two 0:09 observations pull against each other
-  (normalized residuals 1.7 and −2.0). The axis falls 11 mm inside the tower's front face, and whether
-  the tower turns with the carrier is not visible.
-- **Steel furnace diameter** (prior-dominated) **and its top fittings.** The S1 render shows a ball valve
-  and an outlet. The real unit in S5 has a finned cap and a black hose.
-- **Measuring head and sample holder.** The dark Ø118 measuring head under the closed furnace in S1 p.1
-  does not appear under the raised furnace at 0:09. The Ø16 x 150 mm fused-silica holder is a
-  placeholder; S5 at 7:50 shows a thin holder under the active position.
+  (normalized residuals 1.7 and −2.0). The axis falls 11 mm inside the tower's front face, and how the
+  furnace brackets ride on the column while the tower stays square is not visible.
+- **Which second furnace.** The model keeps the S1 render's steel furnace (diameter prior-dominated, a
+  ball valve and an outlet on top). NETZSCH's video unit carries a second furnace of the SiC housing's
+  size, with a finned cap and a black hose. Which furnaces a unit ships with is an ordering option; a
+  second furnace of the SiC type is about 42 mm taller than the render's.
+- **Measuring head and the holder's length.** The dark Ø118 measuring head under the closed furnace in
+  S1 p.1 does not appear under the raised furnace at 0:09 or 7:50, where the real unit shows the
+  stainless flange and the holder. The holder's length below the flange, the sample container and the
+  3-point bending fixture are not seen.
 - **Rear panel, gas inlets, power, coolant and the H2Secure plumbing.** No source shows the back.
   Nothing is modeled there; the KF port on the left side is the only connection with a position.
 - **Small items:** the side buttons (seen in V7 only), the feet (small in every view), the KF clamp size
@@ -221,7 +271,9 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
 | Sample (bore) axis | x −87.2, y 253.9; deck at z 284.8 |
 | Furnace underside | z 336.6 closed; 537.5 at the 200.9 mm lift seen at S5 0:09 |
 | Highest point | 686.6 closed; 887.5 at the 200.9 mm lift seen; plan for 936.6 (a 250 mm travel, as on the TMA 402) |
-| Swing envelope | center (−99.6, 442.6), outer radius 269.1, from −159° to −16°; z 336.6 to 882.5 |
+| Swing envelope | center (−99.6, 442.6), outer radius 269.1, from −159° to −16°; z 336.6 to 882.5 (the furnaces; the tower only lifts) |
+| Sample holder | Ø15 tube on the sample axis, rim z 497.5, pushrod tip z 503.5; the raised furnace's neck is 8.6 mm above the tip |
+| Loading corridor | furnaces lifted 200.9 mm and turned 33°: radius 37.9 mm clear over the holder, z 497.5 to 747.5; at least 10 mm from 28° to 42° |
 | Swapped parking | SiC furnace axis at (−275.9, 375.3); it overhangs the left side by 55 mm |
 | Tower footprint | x −154.4 to −66.4, y 431.8 to 593.9, top z 683.7 closed |
 | KF port | (−316, 350, 261.1), facing −x, KF25 (estimate) |
@@ -238,6 +290,8 @@ D=cad/library/netzsch/TMA512-Hyperion-Supreme
 python $D/fit/fit.py --out $D/fit/fit_result.json     # joint fit (needs no images)
 python $D/fit/silhouette.py --refs /tmp/refs           # needs the reference images in /tmp (not committed)
 python $D/fit/v9_hoist.py                              # raised-state pose and hoist
+python $D/fit/v9_silhouette.py --frame /tmp/frames/v9/t0009.00.png   # needs the S5 0:09 frame (not committed)
+python $D/fit/v9_furnace.py                            # the raised furnace's size
 python $D/fit/sfm_check.py                             # camera-model systematic (SfM intrinsics on V7)
 python $D/fit/make_part_yaml.py                        # part.yaml
 python $D/build.py --step $D/out --json                # checks, STEP files

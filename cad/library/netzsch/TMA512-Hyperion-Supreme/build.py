@@ -403,6 +403,40 @@ def bbox(parts: dict):
     return bb
 
 
+_CORRIDOR = {}
+
+
+def loading_corridor(p: P = P(), z_span: float = 250.0, n: int = 10) -> dict:
+    """Vertical corridor over the sample holder at the lift seen at S5 0:09: the clear radius about the sample
+    axis, from the holder's rim up z_span, against everything that moves, for carrier turns from 0 to the full
+    swap. At either end a furnace hangs over the holder; part way the axis opens. A robot loading the sample
+    would come down this corridor (REQ-510). Scans n steps, then refines around the best."""
+    key = tuple(sorted(asdict(p).items())) + (z_span, n)
+    if key in _CORRIDOR:
+        return _CORRIDOR[key]
+    sw = swivel_geometry(p)
+    sx, sy = sample_axis(p)
+    z_rim = p.f_z_bot + p.hoist_travel - p.sh_below_raised
+    axis = cq.Edge.makeLine(cq.Vector(sx, sy, z_rim), cq.Vector(sx, sy, z_rim + z_span))
+
+    def clear(turn):
+        parts = build_parts(p, "raised", swivel=-turn)
+        return min(axis.distance(v.shape) for k, v in parts.items() if k.startswith(CARRIER))
+
+    step = sw["swap_deg"] / n
+    rows = [(round(i * step, 1), round(clear(i * step), 1)) for i in range(n + 1)]
+    best = max(rows, key=lambda t: t[1])
+    fine = [(round(t, 1), round(clear(t), 1)) for t in (best[0] + step * (j - 2) / 4 for j in range(5))]
+    best = max(fine + [best], key=lambda t: t[1])
+    open_ = [t for t, r in sorted(rows + fine) if r >= 10.0]
+    out = {"axis": [round(sx, 1), round(sy, 1)], "z": [round(z_rim, 1), round(z_rim + z_span, 1)],
+           "best_turn_deg": best[0], "clear_radius": best[1],
+           "turns_with_10mm_clear_deg": [min(open_), max(open_)] if open_ else None,
+           "scan": rows}
+    _CORRIDOR[key] = out
+    return out
+
+
 def datums(p: P = P()) -> dict:
     z = geom.f1_levels(p)
     sw = swivel_geometry(p)
@@ -422,6 +456,15 @@ def datums(p: P = P()) -> dict:
         "overhead_clearance": {"z": round(geom.f1_levels(p)[4] + 5.0 + p.travel_plan, 1),
                                "note": "highest point with a %.0f mm travel (the TMA 402's figure, S4): plan for this until "
                                        "NETZSCH's site sheet gives the TMA 512's" % p.travel_plan},
+        "sample_holder": {"point": [round(sample_axis(p)[0], 1), round(p.ys, 1),
+                                    round(p.f_z_bot + p.hoist_travel - p.sh_below_raised, 1)],
+                          "d": p.sh_d, "pushrod_tip_z": round(p.f_z_bot + p.hoist_travel - p.sh_below_raised + p.pr_tip, 1),
+                          "note": "rim of the holder tube, 40 mm under the raised furnace's underside (S5 7:50); the "
+                                  "raised furnace's neck hangs %.1f mm above the pushrod tip"
+                                  % (z[0] + p.hoist_travel - p.stub_h - (p.f_z_bot + p.hoist_travel - p.sh_below_raised + p.pr_tip))},
+        "loading_corridor": dict(loading_corridor(p), note=(
+            "with the carrier lifted %.1f mm and turned part way, a vertical corridor over the holder clears both "
+            "furnaces; robot loading needs the hoist to stop there (not confirmed by NETZSCH)" % p.hoist_travel)),
         "parked_furnace_axis": {"point": [round(p.xs + p.f2_dx, 1), round(p.ys + p.f2_dy, 1)]},
         "swivel_axis": {"point": [round(sw["axis"][0], 1), round(sw["axis"][1], 1)], "dir": [0, 0, 1],
                         "radius": round(sw["radius"], 1), "swap_deg": round(sw["swap_deg"], 1),
@@ -530,6 +573,11 @@ def run_checks(p: P = P(), verbose: bool = True):
     under = geom.f1_levels(p)[0] + p.hoist_travel - p.stub_h
     check("raised: the furnace necks clear the pushrod tip", under > sup_top + 5,
           f"neck bottom {under:.1f} mm, pushrod tip {sup_top:.1f} mm (S5 7:50 shows the same small gap)")
+    lc = loading_corridor(p)
+    check("loading: lifted and turned part way, a Ø50 vertical corridor over the holder clears both furnaces",
+          lc["clear_radius"] >= 25.0,
+          f"clear radius {lc['clear_radius']:.1f} mm at a {lc['best_turn_deg']:.1f} deg turn; at least 10 mm from "
+          f"{lc['turns_with_10mm_clear_deg'][0]:.0f} to {lc['turns_with_10mm_clear_deg'][1]:.0f} deg")
     return ok, rows
 
 
