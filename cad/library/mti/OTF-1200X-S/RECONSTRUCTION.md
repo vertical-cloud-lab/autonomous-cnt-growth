@@ -155,7 +155,7 @@ Pinned down:
 - **Chamber:** 330 x 270 (drawing) x 223 +/- 3, with the split 105.5 +/- 2 above its bottom; end caps 35.8 +/- 0.9;
   bevel 21 +/- 1.5.
 - **Base:** 350 +/- 4 x 390.
-- **Lid:** opens to 557.5 above the floor (MTI 560). There is no gas spring: it rests open at 104 +/- 4 deg on two
+- **Lid:** opens to 557.5 above the floor at 90 deg (MTI 560); the sweep peaks at 573.9 near 70 deg. There is no gas spring: it rests open at 90 to 104 deg on two
   rear butt hinges.
 - **Exterior layout:** the vent pattern, panel layout and label positions.
 - **Heating chamber:** the liner envelope and cavity width, the 200 mm heated zone and the 60 mm uniform zone.

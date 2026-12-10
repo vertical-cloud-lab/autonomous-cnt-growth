@@ -83,7 +83,8 @@ FIT_TABLE = [  # dimension, value, +/-, method and evidence (2026-12-10 run)
     ("panel face lean front_incline_top", 24.0, 6.0, "earlier camera fit (11 deg)"),
     ("hinge axis behind rear face", 5.0, 3.0, "MTI open 440 / 560 against closed 390 / 400 (a + b = 7.2, a - b = 2.8)"),
     ("hinge axis above split", 0.0, 3.0, "same; hinges straddle the split on the rear face (module rear photo)"),
-    ("lid rest angle (deg)", 104.0, 4.0, "silhouette fit of MTI's open photo (free lid angle: 102.3 before and 104.1 after the update); WSU 0:20 to 1:06: lid stays open by itself, no strut"),
+    ("lid rest angle (deg)", "90 to 104", 4.0, "MTI's open dimensions (440 deep, 560 high) fit 90 deg (model 442.7, 557.5); the silhouette of MTI's open photo fits 104 deg (102.3 before the update); WSU 0:20 to 1:06: the lid stays open by itself, no strut. The hinges alone would let it fall past 150 deg, so a stop holds it; not identified"),
+    ("lid swept envelope", "573.9 high (at 70.5 deg); 442.7 to 500.5 deep at rest", 3.0, "model: lid vertices rotated 0 to 104 deg; the front bevel's lower edge passes over the hinge at 70.5 deg; at 104 deg the lid reaches y = 315.5, 110.5 behind the base and 500.5 from its front edge"),
     ("vent slots", "28 slots, 28 x 3 (2.7 dark core)", 1.0, "rectified top face of the front photo: 3 rows at y = 64.7, 9.8, -42.4 (+/-1.5), 10 columns at 15.8 pitch (15.5 to 16.1; +/-0.3), middle row skips the two center slots"),
     ("panel recess", "u 22.9 to 312.5 of 332, s 39 to 109", 2.0, "rectified panel face of the front photo (scaled to base_W)"),
     ("controller, DE-9, buttons, rocker", "see dimensions (fractions of the face)", 2.0, "rectified panel face: blob and edge fits; bezel 93.7 x 51.6 apparent"),
@@ -223,7 +224,7 @@ def main():
     doc["pinned_down"] = [
         "Chamber 330 x 270 (drawing), 223 +/- 3 tall with the split 105.5 +/- 2 above its bottom (four-view validation); end caps 35.8 +/- 0.9; bevel 21 +/- 1.5.",
         "Base 350 x 390 footprint (MTI's arrows; the front photo agrees within 2 mm); closed height 400; open 440 x 560 reproduced (442.7, 557.5 to the casing).",
-        "No gas spring: the lid rests open at about 104 deg on two rear butt hinges.",
+        "No gas spring: the lid rests open (90 to 104 deg) on two rear butt hinges and a stop; its sweep reaches 573.9 mm above the floor.",
         "Vent pattern (28 slots), panel layout, label positions, liner envelope and cavity width, heated and uniform zones.",
         "Silhouettes: IoU 0.972 on MTI's front photo (median outline error 0.8 mm), 0.945 and 0.927 on MTI's dimension photos, 0.922 on the older WSU unit.",
     ]
@@ -248,10 +249,10 @@ def main():
     }
     doc["findings_for_integration"] = [
         "Chamber taller (223.0, was 216.4) and base wider (350, was 340 in this run's S4 model, 347.7 before): the growth model's furnace envelope and platform (328 x 378 offcut check) should be re-run; the tube axis is unchanged within 0.3 mm (282.5).",
-        "Lid swing: rests open at about 104 deg (no gas spring); the open lid reaches 557.5 mm above the floor (570.5 with the latch lever) and 257.5 mm behind the tube axis. Keep the robot's paths and the growth module's parts out of that volume or open the lid only in a service state; add a lid-open interlock or a 104 deg stop to the interface list (IF for furnace service access).",
+        "IF-19 (lid sweep): update 571 high x 442 deep to the swept envelope: 573.9 mm above the floor during the swing (at 70.5 deg) and, at rest (90 to 104 deg, no gas spring), 442.7 to 500.5 mm from the base's front edge, reaching up to 110.5 mm behind the base's rear (y = 315.5 in this frame). Leave at least that behind the furnace; robot paths stay out, or the lid opens only in the service state (REQ-930). Measure the rest angle on arrival.",
         "Tube supports: keep the growth module's +/-4.5 mm shim range (axis 282.5 +/- 3) and measure the axis on arrival.",
         "FL25 pair (spares): seals 25 to 26 mm OD; MTI does not endorse flammable gas with these flanges; the growth module keeps its own seals.",
-        "REQ-302 residence (carried over): the furnace heats 200 mm; with the TQ25D1000 (20.5 ID) at 1200 sccm the residence is 0.88 s at 750 C and 0.71 s at 1000 C, below REQ-302's 1 s; with MTI's < 200 sccm tube limit the preheater needs a decision (longer zone, larger tube, lower flow, or a revised requirement).",
+        "REQ-302 and RISK-310 (unchanged by this run): heated length 200 mm confirmed; with the TQ25D1000 (20.5 ID) at 1200 sccm the residence is 0.88 s at 750 C and 0.71 s at 1000 C, below REQ-302's 1 s, and MTI limits the tube to < 200 sccm.",
         "Safety: MTI's manual and the DANGER label: no flammable or explosive materials in the furnace; the H2 and C2H4 recipe needs the design-for-x review to state how the sealed tube, gas detection, purge and exhaust make it acceptable; cite these in the hazard register.",
         "Power: 120 VAC, 20 A, 50/60 Hz, single phase, 1.2 kW: a dedicated 20 A circuit; DE-9 RS-232 on the panel for the controller (MTS01 software) in the control BOM.",
         "Cooling: keep the 14.9 mm gap between the chamber and the base's top plate and the rear vents clear.",
