@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-10T03:40:37Z",
-  "git_commit": "36844198d02398fd6c9e20563317a836b4f2fff6",
+  "generated_utc": "2026-12-10T03:57:59Z",
+  "git_commit": "282b5737ef876ecbee454bb148de34aaaf32e8a8",
   "git_dirty": false,
   "sources": [
     "design/safety/cad",
@@ -51,7 +51,7 @@
     "cad/library/labconco/3924401",
     "cad/library/power-sonic/PS-1270F2"
   ],
-  "command": "xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/safety/cad/panel.py --render && xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/safety/cad/model.py --render && /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check",
+  "command": "xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/safety/cad/panel.py --render && xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/safety/cad/model.py --render && /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check --sheet",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -68,8 +68,8 @@
   "files": [
     {
       "path": "SOURCES.md",
-      "bytes": 4831,
-      "sha256": "bc957d04f0c4f3b07647143dce95fdd0dafdaf365655865386357758364f4eb6"
+      "bytes": 5115,
+      "sha256": "067d7f2f3e3995685e50afaede5c1ec193846eeed8062b3e976d746210269383"
     },
     {
       "path": "checks.md",
@@ -80,6 +80,11 @@
       "path": "library_fidelity.md",
       "bytes": 10811,
       "sha256": "c46e6ba6de432afe11b44551d1934acbc26cedf43c1165049338ea1d7c722e90"
+    },
+    {
+      "path": "library_renders.png",
+      "bytes": 722843,
+      "sha256": "1fe4ae6423270ff0a2eaad8373a6a6b98856814439d101cf602846c85c44a079"
     },
     {
       "path": "panel_checks.md",

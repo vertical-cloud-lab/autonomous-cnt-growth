@@ -17,6 +17,7 @@ placeholder unless the parameter tables in [`checks.md`](checks.md) and
 | `parts.txt` | generated | Part names from `build()`, for `bom_check.py --model-parts` |
 | `panel_still.png` | **Render** | The safety and control panel with the door removed: three rails (power, control, terminals), duct, every DIN device, the battery tray |
 | `panel_turntable.mp4`, `.gif` | **Render** | The panel turning through about 100 degrees and back, enclosure shown faintly |
+| `library_renders.png` | **Render** | Contact sheet of the 43 library parts' committed `render.png` files (reconstructions only), from `library_parts.py --sheet` |
 | `library_fidelity.md` | generated | Every library part of this task (43): its reconstruction's extents against the maker's STEP (cached, not committed) and the maker's drawing, from `library_parts.py --check` |
 | `panel_checks.md` | generated | The nine panel checks, the joints that overlap by design, rail contents, BOM counts and parameters |
 | `panel_parts.txt` | generated | Every panel part with its library reference and BOM role |
@@ -32,6 +33,7 @@ Regenerate with:
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/panel.py --render
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/model.py --render
 /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check     # library_fidelity.md
+/tmp/cadvenv/bin/python design/safety/cad/library_parts.py --sheet     # library_renders.png from the render.png files
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --render
 ```
 
