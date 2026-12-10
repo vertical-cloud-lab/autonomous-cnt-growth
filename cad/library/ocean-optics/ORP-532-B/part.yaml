@@ -396,7 +396,8 @@ reconstruction:
   plus_minus_mm: 0.07
   source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
   confidence: medium-high (fitted in calibrated photos)
-  note: smooth connector sleeve (strain relief), P1 6.75, V2 6.68 (P2, the P1 photograph at 0.4 scale, 6.85)
+  note: smooth connector sleeve (strain relief), P1 6.75 (P2, the P1 photograph at 0.4 scale, 6.85); the video unit's sleeve
+    is hexagonal (V2 projected width 6.68)
 - parameter: plug_sleeve_len
   value_mm: 20.0
   plus_minus_mm: 1.5
@@ -447,7 +448,7 @@ reconstruction:
   source: photo fits (recon/fit_views.py, plug_profile.py, side_residuals.py)
   confidence: medium-high (fitted in calibrated photos)
   note: 'ridge period along z on the unwrapped armor, P1: collection 2.27, excitation 2.52; two crests per period (the half
-    period, 1.2, dominates at some angles), as in interlocked armor'
+    period, 1.2, dominates at some angles), as in interlocked armor. The video unit''s finer armor reads 2.0 (V2)'
 - parameter: cable_stub
   value_mm: 120.0
   plus_minus_mm: 0.0
@@ -1032,6 +1033,8 @@ still_guessed:
 - armor ridges drawn as rings (main groove and interlock lip), not a helix; the pitch (2.4) is fitted
 - whether the plain ring behind the knurl (4.0 long in the model) is part of the nut or the connector body
 - shaft window recess (0.6)
+- 'which connector set a new unit ships with: the product photographs show round sleeves with a hole and a 2.4 mm armor pitch
+  (modeled); the unit in Ocean''s 2026 video has hexagonal sleeves and a finer armor (2.0 mm in V2)'
 - 'ORP-LWD-47 lens recess (3.0 +- 2): P3 resolves the bore wall but not its bottom edge'
 - fonts and the logo (stand-ins at the measured positions and sizes)
 - 'bottom face: plain (never seen)'

@@ -101,14 +101,20 @@ Values are in mm. "Drawn" means Ocean's drawing; the model keeps every printed d
 | nut's plain front band, length | none | P1 collection: knurl ends at z = −67.0 | 4.4 | 0.5 | The band's diameter (9.3) is still estimated. |
 | knurl length | none | P1: collection z = −76.5 to −67.0, excitation −80 to −71 | 9.5 | 0.7 | Between the two chamfer highlights. A 4.0 mm plain ring sits behind it. |
 | knurl flute count | none | P1: 30 on both nuts (29 to 32 per 0.5 mm slice) | 30 | 2 | The earlier estimate was 40. |
-| plug sleeve diameter | none | P1 6.75, V2 6.68 (P2 6.85) | 6.76 | 0.07 (1.0 %) | |
+| plug sleeve diameter | none | P1 6.75 (P2 6.85) | 6.76 | 0.07 (1.0 %) | The video unit's sleeve is hexagonal; its projected width in V2 is 6.68. |
 | sleeve length with taper | none | own profiles in P1: −80.56 to −100.55 (collection), −82.14 to −102.35 | 20.0 | 1.5 | The taper is shorter than the 2.6 mm edge blur. |
 | sleeve hole | none | P1: z = −93.44 at 73° (collection), −93.35 at 171° (excitation); dark spots 1.2 and 2.0 long | Ø1.5, 12.8 behind the step | 0.5, 0.7 | The angles are as photographed: the sleeves turn with the cables. |
 | armored cable diameter | none | P1 4.00 (P2 4.17) | 4.00 | 0.12 (3 %) | Over the 2 % target: the cables leave the axis within a few mm. |
-| armor pitch | none | P1: 2.30 (collection), 2.51 (excitation) | 2.4 | 0.2 | Two crests per pitch, as in interlocked armor; at some angles the half period (1.2) dominates. The earlier estimate of 1.3 was the crest spacing. |
+| armor pitch | none | P1: 2.30 (collection), 2.51 (excitation) | 2.4 | 0.2 | Two crests per pitch, as in interlocked armor; at some angles the half period (1.2) dominates. The earlier estimate of 1.3 was the crest spacing. The video unit's armor reads 2.0 (below). |
 | kit label (video unit) | none | V2: X −13.9 to 4.9, Z −57.2 to −14.0 | 43.2 x 18.8 | 0.3 | It ends where the chamfer starts and covers the engraving and both screws. |
 | engraving | none | P1 map (part.yaml `fitted`) | `MARK_POS` | 0.3 | Fonts and the logo are stand-ins at the measured size and place. |
 | shaft window diameter | none | P1: dark ring at r 3.05 on the tip plane | 6.2 | 0.3 | The ring's outer edge lands on the drawn chamfer. |
+
+**Two connector sets.** The unit in Ocean's 2026 video (V2, SN ORP-000145) carries different fiber
+connectors from the unit in the product photographs. Its sleeves are hexagonal: flat facets and lengthwise
+edges show at 0:06.5 and 0:09.0, and no hole is visible. Its armor is finer, with a 2.0 mm period in V2
+(the same analysis gives 2.3 to 2.5 in P1). The model follows the product photographs. Which set a new
+unit ships with is not known. The envelope is the same either way, within the sleeve's 6.7 to 6.9 mm width.
 
 Against the guide's targets: the envelope and mating features (body, boss, M7 seat, shaft, receptacles,
 barrel, collar) are Ocean's drawn values, and the photos agree within 0.3 %. Of the visible features
@@ -142,6 +148,7 @@ below don't meet the target.
 - The bottom face, assumed plain because no view shows it.
 - Cable route and minimum bend radius (50; not published).
 - Whether the 47 mm working distance is measured from the barrel's front face.
+- Which connector set a new unit ships with (see "Two connector sets").
 
 **What didn't work** (kept for the record):
 - A joint contour fit of the plug sizes: the plugs overlap, and the cables bend, so the fit ran to its

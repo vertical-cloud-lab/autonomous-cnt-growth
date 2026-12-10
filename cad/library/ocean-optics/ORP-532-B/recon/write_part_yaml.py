@@ -197,6 +197,7 @@ def main():
         "still_guessed": ["plug nut's plain front band diameter (9.3): its limb is hidden by the body or the other plug in every view; dia >= 9.0 forced by the M8 thread (its length, 4.4, is fitted)",
                           "sleeve taper length (2.0, bounded < 4)", "armor ridges drawn as rings (main groove and interlock lip), not a helix; the pitch (2.4) is fitted",
                           "whether the plain ring behind the knurl (4.0 long in the model) is part of the nut or the connector body", "shaft window recess (0.6)",
+                          "which connector set a new unit ships with: the product photographs show round sleeves with a hole and a 2.4 mm armor pitch (modeled); the unit in Ocean's 2026 video has hexagonal sleeves and a finer armor (2.0 mm in V2)",
                           "ORP-LWD-47 lens recess (3.0 +- 2): P3 resolves the bore wall but not its bottom edge",
                           "fonts and the logo (stand-ins at the measured positions and sizes)",
                           "bottom face: plain (never seen)", "cable route and minimum bend radius (50, not published)",

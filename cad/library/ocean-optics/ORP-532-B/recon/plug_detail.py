@@ -193,6 +193,12 @@ if __name__ == "__main__":
     res["per_plug_steps_P1"] = per_plug_steps("P1")
     res["same_photograph"] = {"P1_to_P2": same_photo("/tmp/views/P1.png", "/tmp/views/P2.png"),
                               "P3_to_P4": same_photo("/tmp/views/P3.png", "/tmp/views/P4.png")}
+    # the video's unit (V2, SN ORP-000145) carries a different connector set: hexagonal sleeves, finer armor
+    v2 = unwrap(view="V2_6.5_vggt_f", box=(290, 20, 540, 270), image="/tmp/views/V2_6.5.png")
+    res["video_unit_V2_6.5"] = {n: {"armor": armor_pitch(q), "knurl_flutes_best": knurl(q)["flutes_best"],
+                                    "knurl_flutes_top3": knurl(q)["flutes_top3"]} for n, q in v2.items()}
+    res["video_unit_V2_6.5"]["note"] = ("hexagonal sleeves (flat facets and lengthwise edges at 0:06.5 and 0:09.0), no hole seen; "
+                                        "the knurl count is unreliable here (6 px per flute)")
     sbs = Path("/tmp/fit-orp/P1_sidebyside.png")
     if sbs.exists():
         res["closed_loop_on_render"] = closed_loop(sbs)
