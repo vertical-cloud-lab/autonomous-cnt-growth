@@ -6,44 +6,80 @@ link: https://www.lesker.com/valves/ventvalves-forelineshutoff/part/asvqf25-24dc
 price_usd: 945.60 (Lesker page, read 2026-12-10)
 bom: [design/growth/bom.csv, G42]
 units: mm
-frame: axial KF25 face at z = 0 facing -z; side KF25 face at x = 70, z = 70 facing +x; solenoid head on top toward -x
+frame: axial KF25 face at z = 0 facing -z, main axis +z; side KF25 face at x = 70 facing +x, axis at z = 70; hex flats face +-x, corners
+  on +-y; bonnet boss top at z = 144; solenoid on top toward -x
 cad_source:
   vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
   drawing: https://www.lesker.com/part/api/ASVQF25-24DC.svg
   spec_table: https://www.lesker.com/valves/ventvalves-forelineshutoff/part/asvqf25-24dc
-  own_model: build.py reconstruction(), from the drawing and spec table; every number below
+  own_model: build.py reconstruction(); every number below
+sources:
+- {id: S1, what: Lesker dimensional drawing ASVQF25-24DC.svg (vector, schematic; stated sizes only), url: 'https://www.lesker.com/part/api/ASVQF25-24DC.svg',
+  gives: '70 and 70 (2.76 in.) port positions, 74 (2.92 in.), 33 (1.29 in.), 47 (1.85 in.), 108 (4.27 in.) across corners, 31 (1.20 in.)
+    solenoid reach; layout of the bonnet, elbow, solenoid coil and DIN connector, the side-port pad in the end view', confidence: 'high (stated),
+    low (proportions: the drawing''s own scale varies 5.0 to 6.0 px/mm between dimensions)'}
+- {id: S2, what: MKS Vacuum Sentry manual on Lesker's site, url: 'https://www.lesker.com/newweb/valves/pdf/manuals/mks-vacuumsentry-manual.pdf',
+  gives: 'the design: extruded hex body, piston with spring, bonnet, KF ports on bolted plates', confidence: medium}
+- {id: V1, what: 'MKS, "MKS Series 145 Vacuum Sentry Safety Isolation valve" (service video, 1080p, 10:19)', url: 'https://www.youtube.com/watch?v=K1dXmRcYOm8',
+  frames: ['0:14 (top view, valve on its side; used for the fit)', '2:56 (bonnet end on; used for the fit)', '3:44 (bonnet off, body end
+      with six holes)', '7:00 to 9:36 (side-port plate face up, unbolted and refitted: square, four screws, O-ring groove, port cone)'], gives: 'body length and bonnet, cone and plate proportions; screw positions; label face; the unit
+    in the video has its solenoid coil removed (bare armature tube on the axis), so the solenoid follows S1', confidence: medium}
 dimensions:
-- {name: side-port face to body axis; side-port axis above the axial face, value_mm: 70; 70, source: 'Lesker drawing ASVQF25-24DC.svg: 2.76 in.
-    each', confidence: high}
-- {name: body top above the side-port axis; solenoid head height, value_mm: 74; 33, source: 'drawing: 2.92 in., 1.29 in.', confidence: high}
-- {name: 'hexagonal body: across corners, axis to flat', value_mm: 108 (108.5 for a regular hexagon); 47, source: 'drawing: 4.27 in. (top view),
-    1.85 in. (side view)', confidence: high}
-- {name: solenoid reach beyond the flat, value_mm: '31', source: 'drawing: 1.20 in.', confidence: high}
-- {name: 'base plate, hex height, top cap', value_mm: '100 dia, z 12.5 to 19; hex z 19 to 134; cap 74 dia', source: 'drawing, read to scale (about
-    0.53 mm per pixel)', confidence: medium}
-- {name: KF25 flange OD, value_mm: '39.88', source: 'Lesker spec table: KF25 (1.57 in.)', confidence: high}
-- {name: KF25 face counterbore for the ring lip, value_mm: 26.42 x 2.0 deep, source: 'diameter: Lesker KF technical note Figure 6C (1.04 in.);
-    depth agent-proposed', confidence: 'medium (diameter), low (depth)'}
+- {name: side-port face to main axis, value_mm: 70.0, source: 'S1, 2.76 in.', confidence: high}
+- {name: side-port axis above the axial face, value_mm: 70.0, source: 'S1, 2.76 in.', confidence: high}
+- {name: side-port axis to bonnet boss top, value_mm: 74.0, source: 'S1, 2.92 in.', confidence: high}
+- {name: bonnet boss top to solenoid top, value_mm: 33.0, source: 'S1, 1.29 in.', confidence: high}
+- {name: hex flat to axis; across flats, value_mm: 47.0; 94.0, source: 'S1, 1.85 in.', confidence: high}
+- {name: hex across corners, value_mm: 108.3, source: 'S1 states 4.27 in. (108.46); a regular 94 hexagon gives 108.54, less a 0.25 corner chamfer',
+  confidence: high}
+- {name: solenoid connector beyond the -x flat, value_mm: 31.0, source: 'S1, 1.20 in.', confidence: high}
+- {name: extruded hex body, value_mm: z 22.5 to 102.1 (79.6 long), uncertainty_mm: 1.5, source: V1 fit, confidence: medium}
+- {name: bonnet hex plate, value_mm: z 102.1 to 121.4 (19.3 thick), uncertainty_mm: 1.5, source: 'V1 fit (S1 reads 18.9)', confidence: medium}
+- {name: bonnet cone, value_mm: 'diameter 89 at z 121.4 to 43 at z 138.5, then the 43 boss to z 144', uncertainty_mm: 2.0, source: V1 fit,
+  confidence: medium}
+- {name: bonnet screws, value_mm: '6 x M5 socket head on the hex corners, 46.8 from the axis', uncertainty_mm: 1.0, source: V1 at 2:56, confidence: medium}
+- {name: axial-port plate, value_mm: '81.2 square x 6.9, four counterbored M5 screws', uncertainty_mm: 3.0, source: 'V1 fit (edge-on at 0:14 with a
+    corner screw); shape assumed like the side-port plate', confidence: low}
+- {name: side-port pad, value_mm: '73.2 square face 3.8 proud of the flat, saddling the flat to x = 28.8; four counterbored M5 screws', uncertainty_mm: 3.0,
+  source: 'V1 fit (face), S1 end view (saddle depth), V1 at 7:00 to 9:36', confidence: low}
+- {name: port cones and necks, value_mm: 'cone 48 to the 28.6 neck over 6.1; neck 28.6; bore 22', uncertainty_mm: 4.0, source: 'V1 at 9:20 (cone),
+    neck agent-proposed (S1 draws these at KF40 size, so it is not used)', confidence: low}
+- {name: KF25 flanges, value_mm: 'OD 39.88, rim 3.05, 15 degree taper', source: 'Lesker KF technical note (KF standard)', confidence: high}
+- {name: solenoid assembly, value_mm: 'coil 32.5 x 29 x 29.4, DIN connector 24.6 x 27 x 25.8 with gland below, override bump, armature tube
+    12 diameter, fitting hex 17, 1/8 NPT street elbow into the boss at x = +14', uncertainty_mm: 2.0, source: S1 read at 5.45 px/mm, confidence: low}
+- {name: label, value_mm: 52 x 20 on the flat next to the side port (normal 60 degrees from +x toward +y), source: V1 at 0:14, confidence: medium}
 datums:
-  port_axial: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF25 face, bottom'}
-  port_side: {origin: [70.0, 0, 70.0], normal: [1, 0, 0], xref: [0, 1, 0], note: 'KF25 face, side'}
+  port_axial: {origin: [0, 0, 0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF25 face, end of the body'}
+  port_side: {origin: [70, 0, 70], normal: [1, 0, 0], xref: [0, 1, 0], note: KF25 face on the +x flat}
+  bonnet_top: {origin: [0, 0, 144], normal: [0, 0, 1], xref: [1, 0, 0], note: top of the bonnet boss}
+  solenoid_connector: {origin: [-78, 0, 159.1], normal: [-1, 0, 0], xref: [0, 1, 0], note: DIN connector face}
 joints:
-- side port to the 6-way's +y reducer (vent inlet); axial port down to the check valve through a QF40XQF25
+- side KF25 to the exhaust line (design/growth/cad/groups/exhaust.py places port_side at A)
 fidelity:
-  compared_to: the numbers printed on Lesker's drawing and spec table, measured on the reconstruction by /tmp-only script fidelity.py (bounding
-    box, sections, cylinder faces, hole axes)
+  compared_to: the stated numbers (S1) measured on the built model by /tmp-only measure_asv.py (sections and bounding boxes)
   checks:
-  - {name: side-port face to body axis, stated_mm: 70.0, model_mm: 70.0, diff_pct: 0.0, mating: true}
-  - {name: side-port axis above the axial face, stated_mm: 70.0, model_mm: 70.0, diff_pct: 0.0, mating: true}
-  - {name: axial face to the top of the body (70 + 74), stated_mm: 144.0, model_mm: 144.0, diff_pct: 0.0, mating: false}
-  - {name: overall height (70 + 74 + 33), stated_mm: 177.0, model_mm: 177.0, diff_pct: 0.0, mating: false}
-  - {name: hexagonal body across corners (top view), stated_mm: 108.0, model_mm: 108.542, diff_pct: 0.5, mating: false}
-  - {name: body axis to the flat (side view), stated_mm: 47.0, model_mm: 47.0, diff_pct: 0.0, mating: false}
-  - {name: solenoid reach beyond the flat, stated_mm: 31.0, model_mm: 31.0, diff_pct: 0.0, mating: false}
-  result: 7 stated dimensions, largest difference 0.50 % (target under 2 %)
-  visual_check: render compared side by side with the vendor drawing at the same view (in /tmp, not committed)
-  not_faithful: the solenoid's connector and the top fitting are drawn as boxes; Lesker's STEP is behind a login
-render: render.png, made by design/growth/cad/render_cell_exhaust_library.py
+  - {name: side-port face to axis, stated_mm: 70.0, model_mm: 70.0, diff_pct: 0.0, mating: true}
+  - {name: side-port axis above axial face, stated_mm: 70.0, model_mm: 70.0, diff_pct: 0.0, mating: true}
+  - {name: side-port axis to boss top, stated_mm: 74.0, model_mm: 74.0, diff_pct: 0.0, mating: false}
+  - {name: boss top to solenoid top, stated_mm: 33.0, model_mm: 33.0, diff_pct: 0.0, mating: false}
+  - {name: solenoid beyond the flat, stated_mm: 31.0, model_mm: 31.0, diff_pct: 0.0, mating: false}
+  - {name: flat to axis, stated_mm: 47.0, model_mm: 47.0, diff_pct: 0.0, mating: false}
+  - {name: across corners, stated_mm: 108.46, model_mm: 108.29, diff_pct: -0.16, mating: false}
+  - {name: KF25 flange OD, stated_mm: 39.878, model_mm: 39.878, diff_pct: 0.0, mating: true}
+  result: 8 stated dimensions, largest difference 0.16 % (the hex corner chamfer)
+  video_fit:
+    method: 'SAM 2.1 masks of two V1 frames (holes filled; the red protective caps and the elbow excluded from scoring); a primitive model of the
+      valve without its coil and one pinhole camera per frame fitted jointly (Nelder-Mead on 1 - IoU plus outline distance) with the stated
+      sizes fixed; then the committed CadQuery body (part="body") projected through the same cameras'
+    intrinsics: '1920 x 1080 frames; principal point at the center, square pixels, no distortion modeled; f fitted per frame: 2250 px (0:14)
+      and 2500 px (2:56), so about 2380 +/- 130 px; camera about 390 mm from the valve center'
+    views:
+    - {view: 'V1 0:14', f_px: 2250, px_per_mm_at_axis: 5.74, iou: 0.969, outline_mean_px: 7.8, outline_rms_px: 14.4, outline_median_px: 3.6}
+    - {view: 'V1 2:56', f_px: 2500, px_per_mm_at_axis: 6.49, iou: 0.975, outline_mean_px: 4.6, outline_rms_px: 7.9, outline_median_px: 2.0}
+  visual_check: CAD silhouettes overlaid on the two frames at the fitted cameras (kept in /tmp; third-party frames are not committed)
+  not_faithful: 'internal piston, spring and seals not drawn (solid body); port cones, necks and plate sizes low confidence; solenoid layout
+    from the schematic drawing (the video unit has its coil off); the two KF25 red caps are shipping caps and are not modeled'
+render: render.png, made by cad/library/render_library.py
 vendor_cad:
   terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
     lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/ASVQF25-24DC/ and list it under vendor_cad.files (file, sha256,
