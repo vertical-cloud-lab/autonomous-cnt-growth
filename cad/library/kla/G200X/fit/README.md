@@ -1,0 +1,32 @@
+# G200X fit: camera calibration, joint fit, validation
+
+The numbers behind `../build.py`'s parameters. Every input image is third-party (KLA's renders and video,
+NSYSU's photo), so only pixel coordinates and results are committed. Download the images from the sources
+in `../part.yaml` into `/tmp` and keep every overlay there.
+
+| File | What it is |
+|---|---|
+| `model_points.py` | named 3D feature points of the parametric model (cabinet, lid hexagon and tiles, fixed walls, window, latch, isolator), lid rotation about the hinge |
+| `annotations.yaml` | the main fit's observations: points `[u, v, sigma]` and edge lines `[u0, v0, u1, v1, sigma]` per view, and the video clip's SfM camera and poses |
+| `fit_views.py` | joint least-squares fit of the model parameters and every view's camera (pinhole, optional principal point, k1, aspect, focal prior; clips share SfM intrinsics and relative poses) |
+| `fit_result.yaml` | the main fit: parameters `[value, sigma]`, per-view camera, reprojection rms and max, line rms |
+| `fit_result_free_aspect_S1.yaml` | the same with a free pixel aspect for S1 (1.0117 ± 0.0051), one of the systematic refits |
+| `jackknife.yaml` | leave-one-view-out refits per parameter: sys = half the largest departure, total = sqrt(stat² + sys²) |
+| `dimensions.py`, `dimensions.yaml` | the fit table: every reported dimension (including derived ones) with stat, sys, total, % and its target |
+| `sfm_clip.py` | structure from motion on a video clip's frames (pycolmap: SIFT, sequential matching, SIMPLE_RADIAL) |
+| `transfer_lines.py` | carries line annotations from one clip frame to the others by homography |
+| `measure_frame.py`, `frame_from_S1.yaml` | the gantry frame back-projected from S1 through the five fitted cameras onto the isolator's top plane and the frame's front cylinder |
+| `validate_views.py`, `validation_prompts.yaml`, `validation.yaml` | silhouette IoU and outline distance of the `build.py` model through every fitted camera (threshold or SAM 2.1 masks) |
+| `crosschecks.py`, `annotations_crosschecks.yaml`, `crosschecks.yaml` | refits with the evidence the main fit leaves out (seam lines dropped, the video's rear-right edge, the lid-up frame) |
+| `render_views.py` | our render of the model through any fitted camera (`../render_kla_camera.png`) |
+| `overlay.py` | wireframe and residual overlay on a reference image (output to `/tmp` only) |
+
+## Notes
+
+- **Wall thickness.** `build.py`'s `wall_t = 66` comes from back-projecting the inner and outer edges of
+  the right wall's split edge in S1 onto the wall planes. They are 62 to 70 mm apart along the edge
+  (66 ± 4 in `dimensions.yaml`).
+- **Scale.** W = 813 mm (32 in, the G200 site guide) is the only scale. The isolator's fitted
+  width/cabinet ratio puts the Minus K BM-8's catalog 457 mm at 813.9 ± 6.7 mm of cabinet width.
+- **Requirements.** Python 3.12 with CadQuery, OpenCV, SciPy, pycolmap, torch (CPU) and transformers
+  (SAM 2.1 small, `facebook/sam2.1-hiera-small`). Renders need a display: set `DISPLAY` to an Xvfb.

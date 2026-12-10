@@ -796,15 +796,15 @@ def render(path, config="open", view="iso", size=(1600, 1200), label=None, plott
 
 
 def turntable(path, seconds=30, fps=24, size=(1280, 720)):
-    """Camera orbits while the lid opens to the rendered 80 deg and the tray moves to the loading position.
-    MP4 via imageio-ffmpeg. Only the lid is re-tessellated while it moves."""
+    """Camera orbits while the lid opens to the fitted angle and the tray moves to the loading position.
+    MP4 via imageio-ffmpeg. Only the lid and its gas struts are re-tessellated while they move."""
     import imageio.v2 as imageio
     import numpy as np
     import pyvista as pv
     from PIL import Image, ImageDraw
     n = seconds * fps
     writer = imageio.get_writer(path, fps=fps, codec="libx264", quality=8, macro_block_size=8)
-    lid_keys = [k for k, v in _cabinet(0.0, 0.0).items() if v.moves_with == "lid"]
+    lid_keys = [k for k, v in {**_cabinet(0.0, 0.0), **_struts(0.0)}.items() if v.moves_with == "lid"]
     static = {cfg: [m for m in _meshes(build_parts(cfg), tol=1.0) if m[0] not in lid_keys]
               for cfg in ("closed", "load")}
     lid_cache = {}
@@ -812,7 +812,7 @@ def turntable(path, seconds=30, fps=24, size=(1280, 720)):
     def lid_meshes(deg):
         key = round(deg, 1)
         if key not in lid_cache:
-            parts = _cabinet(deg, 0.0)
+            parts = {**_cabinet(deg, 0.0), **_struts(deg)}
             lid_cache[key] = _meshes({k: parts[k] for k in lid_keys}, tol=1.0)
         return lid_cache[key]
     for i in range(n):
