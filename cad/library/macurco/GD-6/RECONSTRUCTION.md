@@ -161,6 +161,9 @@ wall looks about twice as deep, relative to the front, as in every other photo a
   ignores `fidelity_note`, which `cad/library/check_fidelity.py` honors. Either honor the note there or accept the
   row, then regenerate `design/safety/out/cad/library_fidelity.md` (its GD-6 and OX-6 rows go from 103.1 to
   104.0 wide).
+- `design/safety/out/cad/MANIFEST.json` lists `cad/library/macurco/GD-6` and `OX-6` as sources, so the provenance
+  check in `check_all.py` now reports those outputs as stale (it already did for parts other reconstructions on this
+  branch changed). Regenerate them once, with the command in the manifest, after the reconstructions land.
 - The box (4S, 2 1/8 in. deep, conduit knockouts) is contractor-supplied and not in the BOM; if the build buys
   them, add four next to SF13 and SF16 (three GD-6, one OX-6). The detector's plate is the box cover, so no
   separate cover is needed.
