@@ -12,7 +12,7 @@ cad_source:
   vendor_step: none published (product, support and download pages checked 2026-12-10)
   drawing: "the maker's drawing covers GSO-10 through 1000 with one set of dimensions (see ../GSO-100/part.yaml for its URL and SHA-256)"
   own_model: "build.py loads ../GSO-100/build.py; the reconstruction, its sources, per-view intrinsics, IoU and reprojection errors are in ../GSO-100/part.yaml and ../GSO-100/RECONSTRUCTION.md"
-  evidence_for_one_body: "the drawing's title (GSO-10 through 1000) and 'weight 1 oz all ranges'; the ten calibrated photos span GSO-10, GSO-25 (two units), GSO-30 and GSO-250 and fit one body to 0.2 % in L and W (H varies by up to 0.013 in. between units); a GSO-1K photographed in use with a 2 cm scale bar (arXiv 2107.01504, Fig. 3b) was found but not measured (the cell is about 165 px long)"
+  evidence_for_one_body: "the drawing's title (GSO-10 through 1000) and 'weight 1 oz all ranges'; twelve calibrated photos of six units (GSO-10, two GSO-25, GSO-30, two GSO-250) fit one body to 0.1 % in L and W and 0.6 % in H; a GSO-1K photographed in use with a 2 cm scale bar (arXiv 2107.01504, Fig. 3b) was found but not measured (the cell is about 165 px long)"
 
 dimensions: "identical to GSO-100 (drawing: 1.350 x 0.900 x 0.630 in.; fitted values in ../GSO-100/part.yaml)"
 capacity_specifics:

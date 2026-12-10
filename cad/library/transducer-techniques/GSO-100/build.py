@@ -27,22 +27,23 @@ import cadquery as cq
 IN = 25.4
 
 # ---- dimensions (inches); source and confidence in part.yaml `dimensions` ----
-L, W, H = 1.350, 0.900, 0.630      # drawing (published). Photo fits: L 1.349 +- 0.004 (9 views), W 0.898 +- 0.003 (8),
-                                   # H 0.625 +- 0.005 over five units (0.618 to 0.631); older drawing H 0.625; caliper 0.62
-T = 0.080                          # housing walls and bottom plate: drawing ".080 TYP"; fit 0.082 +- 0.004 (end views)
-X_BOLT = 0.175                     # drawing: bolt-down hole from the cable end; fit 0.173 +- 0.003 (8 views)
-X_LOAD = X_BOLT + 1.050            # drawing: 1.050 hole to hole -> 1.225 from the cable end; load hole fit 1.225 +- 0.004
-CB_D, CB_DEPTH = 0.250, 0.120      # counterbore for the No. 6 SHCS head: fit 0.252 +- 0.004 (4 views at 11 to 27 px/mm);
+L, W, H = 1.350, 0.900, 0.630      # drawing (published). Photo fits: L 1.348 +- 0.003 (10 views), W 0.899 +- 0.003 (10),
+                                   # H 0.626 +- 0.003 (7; per-view scatter 0.005); older drawing H 0.625; caliper 0.62
+T = 0.080                          # housing walls and bottom plate: drawing ".080 TYP"; fit 0.079 +- 0.003 (3 end views)
+X_BOLT = 0.175                     # drawing: bolt-down hole from the cable end; fit 0.173 +- 0.002 (9 views)
+X_LOAD = X_BOLT + 1.050            # drawing: 1.050 hole to hole -> 1.225 from the cable end; load hole fit 1.225 +- 0.004 (5)
+CB_D, CB_DEPTH = 0.250, 0.120      # counterbore for the No. 6 SHCS head: fit 0.250 +- 0.004 (7 views);
                                    # depth scaled from the drawing's side view (low)
 CLR_D = 0.1495                     # 6-32 clearance (No. 25 drill); drawing 0.15 to 0.16, photos 0.14 to 0.15
 TAP_D = 0.138                      # 6-32 UNC-2B, modeled at the major diameter so studs do not read as interference
 NOTCH_W = 0.250                    # U-notch width (1/4 in. end mill): drawing 0.25; fit 0.253 +- 0.003 (7 views)
-X_NOTCH = X_LOAD + 0.012           # notch's round end: fit 1.237 +- 0.003; 0.012 +- 0.003 beyond the load hole (paired, 4 views)
+X_NOTCH = X_LOAD + 0.012           # notch's round end: fit 1.236 +- 0.002; 0.012 +- 0.004 beyond the load hole (paired, 4 views)
 SET_Y, SET_D, SET_DEPTH = 0.275, 0.112, 0.150   # #4-40 set screws at x = X_BOLT, top and bottom: fit y 0.276 +- 0.003,
-                                                 # hole 0.114 +- 0.007 (8 views); depth guessed
+                                                 # visible ring 0.118 +- 0.006 (9 views); depth guessed
 SET_HEX = 0.050                    # #4-40 socket set screw hex key
-PIN_Y, PIN_D, PIN_DEPTH = 0.250, 0.125, 0.40     # lock-up pin holes in the inner block's end face: fit y 0.253 +- 0.005,
-                                                 # z 0.320 +- 0.006 (modeled H/2), dia 0.123 +- 0.003; depth guessed
+PIN_Y, PIN_D, PIN_DEPTH = 0.250, 0.125, 0.40     # lock-up pin holes in the free block's end face: fit y 0.247 +- 0.002,
+                                                 # dia 0.121 +- 0.003 (2 views); depth guessed
+PIN_Z = 0.326                      # pin-hole height: fit 0.326 +- 0.003 (3 views, 3 units), 0.011 above mid-height
 GAP = 0.010                        # gap between the inner block and the housing (photo: dark line under 0.4 mm), low
 END_RECESS = 0.010                 # inner block's end face and the fixed block's panel sit about 0.25 mm in, low
 X_FREE0 = 0.90                     # inner block starts here (hidden; inferred)
@@ -111,7 +112,7 @@ def parts(capacity: str = "GSO-100") -> dict[str, cq.Workplane]:
     element = fixed.union(flex).union(free)
     # pin holes for the lock-up pins (handling and setup), in the inner block's end face
     for s in (-1, 1):
-        element = element.cut(_cyl_x(PIN_D, L - END_RECESS - PIN_DEPTH, L + 0.01, s * PIN_Y, H / 2))
+        element = element.cut(_cyl_x(PIN_D, L - END_RECESS - PIN_DEPTH, L + 0.01, s * PIN_Y, PIN_Z))
     # cable notch in the fixed block's panel, at the bottom, toward -y
     element = element.cut(_box(-0.01, 0.12, CABLE_Y - CABLE_D / 2 - 0.005, CABLE_Y + CABLE_D / 2 + 0.005,
                                T - 0.01, CABLE_Z + CABLE_D / 2 + 0.005))
@@ -186,7 +187,7 @@ def keypoints() -> dict[str, tuple[float, float, float]]:
         "notch_top_apex": ((X_NOTCH - NOTCH_W / 2) * IN, 0.0, H * IN),
         "notch_bot_ym": (L * IN, -NOTCH_W / 2 * IN, 0.0), "notch_bot_yp": (L * IN, NOTCH_W / 2 * IN, 0.0),
         "load_seat_top": (X_LOAD * IN, 0.0, (H - T) * IN), "load_seat_bottom": (X_LOAD * IN, 0.0, T * IN),
-        "pin_ym": ((L - END_RECESS) * IN, -PIN_Y * IN, H / 2 * IN), "pin_yp": ((L - END_RECESS) * IN, PIN_Y * IN, H / 2 * IN),
+        "pin_ym": ((L - END_RECESS) * IN, -PIN_Y * IN, PIN_Z * IN), "pin_yp": ((L - END_RECESS) * IN, PIN_Y * IN, PIN_Z * IN),
         "window_ym_z0": (L * IN, (-W / 2 + T) * IN, T * IN), "window_yp_z0": (L * IN, (W / 2 - T) * IN, T * IN),
         "window_ym_z1": (L * IN, (-W / 2 + T) * IN, (H - T) * IN), "window_yp_z1": (L * IN, (W / 2 - T) * IN, (H - T) * IN),
         "cable_exit": (0.0, CABLE_Y * IN, CABLE_Z * IN),
@@ -210,8 +211,8 @@ DATUMS = {
     # cable leaves the fixed block's panel along -x
     "cable_exit": dict(origin=(0.0, CABLE_Y * IN, CABLE_Z * IN), normal=(-1, 0, 0)),
     # lock-up pin axes (handling and setup only; remove the pins before loading)
-    "lockup_pin_ym": dict(origin=((L - END_RECESS) * IN, -PIN_Y * IN, H / 2 * IN), normal=(1, 0, 0)),
-    "lockup_pin_yp": dict(origin=((L - END_RECESS) * IN, PIN_Y * IN, H / 2 * IN), normal=(1, 0, 0)),
+    "lockup_pin_ym": dict(origin=((L - END_RECESS) * IN, -PIN_Y * IN, PIN_Z * IN), normal=(1, 0, 0)),
+    "lockup_pin_yp": dict(origin=((L - END_RECESS) * IN, PIN_Y * IN, PIN_Z * IN), normal=(1, 0, 0)),
 }
 
 # largest nose that reaches load_seat_top through the U-notch without touching the housing

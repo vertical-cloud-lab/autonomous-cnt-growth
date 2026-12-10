@@ -1,8 +1,8 @@
 # GSO-100 and GSO-1K: reconstruction record
 
 Transducer Techniques publishes no CAD for the GSO series. This folder rebuilds the body from the
-maker's drawing, product photos of nine different units (GSO-10 to GSO-250, one body for all
-capacities), seller caliper readings and one short video, following
+maker's drawing, specifications and FAQ, product photos of nine different units (GSO-10 to GSO-250, one
+body for all capacities; twelve calibrated views of six of them), seller caliper readings and one short video, following
 [`../../RECONSTRUCTION.md`](../../RECONSTRUCTION.md). Third-party images and video are cited by URL
 and never committed.
 
@@ -48,75 +48,88 @@ strain relief appear in no photo. Modeled mass: 29.0 g against 28.35 g (1 oz) sp
 
 No video shows a GSO with usable parallax (V1's cell is about 50 px wide) and the listing photos are of
 different units, so structure from motion does not apply; LightGlue + SuperPoint found at most 20 body
-matches between two photos of one unit, mostly on deformable tape, so it was inconclusive. Each of ten
-reference photos of five units (GSO-10, two GSO-25, GSO-30, GSO-250) was calibrated on its own:
+matches between two photos of one unit, mostly on deformable tape, so it was inconclusive. Each of twelve
+reference photos of six units (two GSO-10 views of one unit, two GSO-25 units, a GSO-30 and two GSO-250
+units) was calibrated on its own:
 
 1. Hand-picked box corners and a pinhole fit (f, pose; principal point at the center) give a start.
 2. The model's visible edges (box, notches, window, holes, set screws, pin holes) are projected and
    fitted to the photo's Canny edges by robust least squares on the distance transform (chamfer), over
    three scales, with f, principal point and pose free. Most listing photos are crops, so the principal
-   point is fitted, held near the center by a weak prior. Tape on the pins is masked out. In the two
-   near-vertical views the side-strip corners are added as constraints. That removes a tilt ambiguity
-   that otherwise drove the fit to an edge-on side face.
+   point is fitted, held near the center by a weak prior. Tape on the pins and a cable crossing behind
+   one block are masked out. In the near-vertical views the hand-picked corners (with the visible side
+   strip where there is one) are added as constraints. That removes a tilt ambiguity that otherwise
+   drove the fit to an edge-on or wrongly visible side face.
 3. Dimensions are fitted jointly with each camera (box ratios W/L and H/L) or with the camera held
    (local features), then combined across views (outliers beyond 3 MAD dropped). Uncertainty is the
    standard error over views plus 0.002 in. for edge localization on broken, anodized edges. L is the
    scale reference.
-4. Validation is independent of the fit: SAM 2.1 silhouettes (box and point prompts) against the
-   projected model (IoU), and box corners measured by sub-pixel edge-line intersection against the
-   projected corners (reprojection error).
+4. Validation is independent of the fit: SAM 2.1 silhouettes (box and point prompts, filled outlines)
+   against the projected model (IoU), and box corners measured by sub-pixel edge-line intersection
+   against the projected corners (reprojection error). Side-by-side renders at each fitted camera were
+   checked by eye and kept out of the repo (they contain the photos).
 
 ## Results
 
 | Dimension (in.) | Model | Photo fit | Views | Source |
 |---|---|---|---|---|
-| Length L | 1.350 | 1.349 +- 0.004 | 9 | drawing |
-| Width W | 0.900 | 0.898 +- 0.003 | 8 | drawing (caliper 0.89) |
-| Height H | 0.630 | 0.625 +- 0.003 (units 0.618 to 0.631) | 5 | current drawing; older drawing 0.625; caliper 0.62 |
-| Walls and bottom plate T | 0.080 | 0.082 +- 0.004 | 2 | drawing |
-| Bolt-down hole from cable end | 0.175 | 0.173 +- 0.003 | 8 | drawing |
-| Load hole from cable end | 1.225 | 1.225 +- 0.004 | 4 | drawing |
+| Length L | 1.350 | 1.348 +- 0.003 | 10 | drawing (caliper 1.35) |
+| Width W | 0.900 | 0.899 +- 0.003 | 10 | drawing (caliper 0.89) |
+| Height H | 0.630 | 0.626 +- 0.003 | 7 | current drawing; older drawing 0.625; caliper 0.62 |
+| Walls and bottom plate T | 0.080 | 0.079 +- 0.003 | 3 | drawing |
+| Bolt-down hole from cable end | 0.175 | 0.173 +- 0.002 | 9 | drawing |
+| Load hole from cable end | 1.225 | 1.225 +- 0.004 | 5 | drawing |
 | U-notch width | 0.250 | 0.253 +- 0.003 | 7 | drawing, fit |
-| U-notch round-end center | 1.237 | 1.237 +- 0.003 (0.012 +- 0.003 beyond the load hole) | 6 | fit |
-| Counterbore diameter | 0.250 | 0.252 +- 0.004 | 4 | fit |
-| Set screws y | +-0.275 | 0.276 +- 0.003 | 8 | fit |
-| Set screw holes | 0.112 | 0.114 +- 0.007 | 8 | fit (#4-40) |
-| Lock-up pin holes y, z, diameter | +-0.250, 0.315, 0.125 | 0.253 +- 0.005, 0.320 +- 0.006, 0.123 +- 0.003 | 2, 2, 1 | fit |
-| Cable exit y, z, diameter | -0.160, 0.145, 0.100 | -0.177 +- 0.007, 0.131 +- 0.007 (edge fit) | 1 | rectified face |
+| U-notch round-end center | 1.237 | 1.236 +- 0.002 (0.012 +- 0.004 beyond the load hole, paired) | 6 | fit |
+| Counterbore diameter | 0.250 | 0.250 +- 0.004 | 7 | fit |
+| Set screws y | +-0.275 | 0.276 +- 0.003 | 9 | fit |
+| Set screw holes (visible ring) | 0.112 | 0.118 +- 0.006 | 9 | fit (#4-40) |
+| Lock-up pin holes y | +-0.250 | 0.247 +- 0.002 | 2 | fit |
+| Lock-up pin holes z | 0.326 | 0.326 +- 0.003 (0.011 above mid-height) | 3 | fit |
+| Lock-up pin hole diameter | 0.125 | 0.121 +- 0.003 | 2 | fit |
+| Cable exit y, z, diameter | -0.160, 0.145, 0.100 | -0.177 +- 0.007, 0.131 +- 0.007 (edge fit, biased by the cable's outline) | 1 | rectified face |
+
+The per-view height scatter is +-0.005 in. (two views of the same unit give 0.620 and 0.631), so the
+photos cannot tell the current drawing's 0.630 from the older drawing's 0.625; the model keeps 0.630.
 
 | View | Unit | f (px) | Edge median (px) | Silhouette IoU | Corner reprojection RMS (px / mm) |
 |---|---|---|---|---|---|
-| i02 | GSO-30 116890 | 4291 | 1.00 | 0.980 | 6.0 / 0.23 |
-| i04 | GSO-30 116890 | 3477 | 1.25 | 0.980 | 3.3 / 0.12 |
-| i47 | GSO-250 119746 | 1612 | 1.14 | 0.964 | 5.1 / 0.30 |
-| i03 | GSO-10 243101-HTI | 2503 | 3.97 | 0.961 | 9.5 / 0.54 |
-| i40 | GSO-25 unit A | 1920 | 0.72 | 0.986 | 2.2 / 0.19 |
-| i33 | GSO-25 unit A | 2208 | 0.71 | 0.993 | 1.6 / 0.14 |
-| i06 | GSO-25 unit B | 7488 | 1.18 | 0.970 | 2.6 / 0.25 |
-| i22 | GSO-25 unit B | orthographic | 2.27 | 0.965 | 5.6 / 0.42 |
+| i02 | GSO-30 116890 | 4291 | 1.00 | 0.986 | 6.0 / 0.23 |
+| i04 | GSO-30 116890 | 3477 | 1.25 | 0.991 | 3.3 / 0.12 |
+| i47 | GSO-250 119746 | 1612 | 1.14 | 0.976 | 5.1 / 0.30 |
+| i45 | GSO-250 128109 | 3372 | 0.79 | 0.950 | 1.5 / 0.13 |
+| i03 | GSO-10 243101-HTI | 2503 | 3.97 | 0.961 | 9.4 / 0.54 |
+| i01 | GSO-10 243101-HTI | 5200 | 3.63 | 0.915 | 9.3 / 0.51 |
+| i40 | GSO-25 unit A | 1920 | 0.72 | 0.988 | 2.2 / 0.19 |
+| i33 | GSO-25 unit A | 2208 | 0.71 | 0.992 | 1.6 / 0.14 |
+| i06 | GSO-25 unit B | 7488 | 1.18 | 0.979 | 2.6 / 0.25 |
+| i22 | GSO-25 unit B | orthographic | 2.27 | 0.974 | 5.6 / 0.42 |
 | i16 | GSO-25 unit B | 2330 | 0.73 | 0.969 | 3.0 / 0.27 |
 | i11 | GSO-25 unit B | 1853 | 1.13 | 0.969 | 3.0 / 0.27 |
 
 Image URLs, SHA-256 prefixes, principal points and scales per view are in `part.yaml`. The focal
 lengths have formal uncertainties of 4 to 35 px, but holding the principal point at the image center
 moves f by +3 % to +21 % where that alternative also fits, so treat f as +-20 %; the dimension fits are
-ratios to L and do not depend on f to first order. Distortion was not fitted.
+ratios to L and do not depend on f to first order. Distortion was not fitted. The two lowest IoUs come
+from occluders (a load stem in i01, a load button in i45) and i01's shallow depth of field.
 
 ## What the evidence pins down
 
-- The envelope (L, W to 0.2 %, H to 0.8 %), the bolt-down and load-point positions, the U-notch
-  width, the wall thickness, the set screws' positions, the lock-up pin holes, and the cable exit's
-  end, side and height.
+- The envelope (L and W to 0.1 %, H to 0.6 %), the bolt-down and load-point positions, the U-notch
+  width, the wall thickness, the set screws' positions, the lock-up pin holes (including their 0.011 in.
+  rise above mid-height), and the cable exit's end, side and height.
 - The construction (housing, bottom plate, set-screw clamp, recessed load seat, window, lock-up pins)
   and that there is no external strain relief and no internal overload stop (the maker's FAQ asks for a
   hard stop on the fixture; safe overload is 150 % of R.O., about 0.006 in. of travel).
 - A 0.012 in. offset of the notch's round end beyond the load hole, from paired fits in four views.
-- Unit-to-unit height varies (0.618 to 0.631 in.); the model keeps the current drawing's 0.630.
 
 ## What is still guessed
 
 - The flexure inside (modeled as two cross holes joined by a slot, between x 0.45 and 0.90 in.): no photo,
-  drawing or patent shows it, and its section differs with capacity.
+  drawing or patent shows it, and its section differs with capacity. A consistency check says the cell is
+  probably stiffer than its datasheet implies: 0.004 in. at R.O. with 610 Hz (GSO-100) or 2000 Hz
+  (GSO-1K) ringing implies about 0.6 g of moving mass, but the free block seen in the window and notch is
+  at least 3 g, so the 0.004 in. (quoted for every capacity) is most likely an upper bound.
 - Depths: the counterbore (0.120 in., scaled from the drawing's side view), the set screw holes (0.150
   in.), the lock-up pin holes (0.40 in.), and the free block's gaps (0.010 in.).
 - The cable's internal anchoring (any strain relief is inside the panel).
