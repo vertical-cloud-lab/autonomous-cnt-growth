@@ -104,41 +104,53 @@ def v(name):
     return P[name][0]
 
 
-# Derived frame numbers (drawing x is from the rear end of the FC threads)
-Z_THREAD_END = -v("rear_to_boss_front")                     # -66.53
-Z_REAR = Z_THREAD_END + v("fc_thread_proud")                # -58.49, body rear face
-Z_FRONT = Z_REAR + v("body_len")                            # -4.49, body front face
-X_STRAIGHT = v("body_w") / 2 - v("axis_off_x")              # +6.759, straight side
-X_CHAMF = -v("body_w") / 2 - v("axis_off_x")                # -16.479, chamfered side
-Y_TOP = v("body_h") / 2 - v("axis_off_y")                   # +6.629
-Y_BOT = -v("body_h") / 2 - v("axis_off_y")                  # -8.109
-X_BODY_C = -v("axis_off_x")                                 # body width center
-FC_X = {"excitation": X_BODY_C - v("fc_x")[1], "collection": X_BODY_C + v("fc_x")[1]}   # -10.36, +0.64
-Z_LWD_FRONT = v("lwd_total")                                # 98.37
-Z_SHAFT_TIP = v("shaft_len")                                # 50.80
+def _derive():
+    """Frame numbers derived from P (drawing x runs from the rear end of the FC threads)."""
+    global Z_THREAD_END, Z_REAR, Z_FRONT, X_STRAIGHT, X_CHAMF, Y_TOP, Y_BOT, X_BODY_C, FC_X, Z_LWD_FRONT, Z_SHAFT_TIP, DATUMS
+    Z_THREAD_END = -v("rear_to_boss_front")                     # -66.53
+    Z_REAR = Z_THREAD_END + v("fc_thread_proud")                # -58.49, body rear face
+    Z_FRONT = Z_REAR + v("body_len")                            # -4.49, body front face
+    X_STRAIGHT = v("body_w") / 2 - v("axis_off_x")              # +6.759, straight side
+    X_CHAMF = -v("body_w") / 2 - v("axis_off_x")                # -16.479, chamfered side
+    Y_TOP = v("body_h") / 2 - v("axis_off_y")                   # +6.629
+    Y_BOT = -v("body_h") / 2 - v("axis_off_y")                  # -8.109
+    X_BODY_C = -v("axis_off_x")                                 # body width center
+    FC_X = {"excitation": X_BODY_C - v("fc_x")[1], "collection": X_BODY_C + v("fc_x")[1]}   # -10.36, +0.64
+    Z_LWD_FRONT = v("lwd_total")                                # 98.37
+    Z_SHAFT_TIP = v("shaft_len")                                # 50.80
+    DATUMS = {
+        "focus": {"origin": (0.0, 0.0, Z_LWD_FRONT + v("wd_lwd")), "normal": (0.0, 0.0, 1.0),
+                  "note": "ORP-LWD-47 focus, WD 47 from the barrel's front face (BOM C22b configuration)"},
+        "focus_standard": {"origin": (0.0, 0.0, Z_SHAFT_TIP + v("wd_standard")), "normal": (0.0, 0.0, 1.0),
+                           "note": "standard 2 in. shaft and lens, WD 7 from the tip"},
+        "shaft": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, 1.0), "diameter": v("shaft_d"),
+                  "note": "probe axis; the boss's front face, where a shaft or barrel seats (M7 x 0.5)"},
+        "lwd_barrel": {"origin": (0.0, 0.0, Z_LWD_FRONT - v("lwd_barrel_len")), "normal": (0.0, 0.0, 1.0),
+                       "diameter": v("lwd_d"), "length": v("lwd_barrel_len"),
+                       "note": "1.000 in. clamping surface; origin at the barrel's rear face"},
+        "lwd_collar_rear": {"origin": (0.0, 0.0, Z_LWD_FRONT - v("lwd_collar_from_front") - v("lwd_collar_len")),
+                            "normal": (0.0, 0.0, 1.0), "diameter": v("lwd_collar_d"),
+                            "note": "rear shoulder of the 1.125 in. collar: an axial stop for a 1 in. bore mount"},
+        "lwd_front": {"origin": (0.0, 0.0, Z_LWD_FRONT), "normal": (0.0, 0.0, 1.0), "diameter": v("lwd_d")},
+        "body_bottom": {"origin": (X_BODY_C, Y_BOT, (Z_REAR + Z_FRONT) / 2), "normal": (0.0, -1.0, 0.0),
+                        "note": "bottom cover (label side); flat 54.0 x 23.2 face"},
+        "body_top": {"origin": (X_BODY_C, Y_TOP, (Z_REAR + Z_FRONT) / 2), "normal": (0.0, 1.0, 0.0)},
+        "fiber_excitation": {"origin": (FC_X["excitation"], 0.0, Z_THREAD_END), "normal": (0.0, 0.0, -1.0),
+                             "note": "FC/PC receptacle, 105 um excitation fiber to the laser (FC/PC)"},
+        "fiber_collection": {"origin": (FC_X["collection"], 0.0, Z_THREAD_END), "normal": (0.0, 0.0, -1.0),
+                             "note": "FC/PC receptacle, 600 um collection fiber to the spectrometer (SMA 905)"},
+    }
 
-DATUMS = {
-    "focus": {"origin": (0.0, 0.0, Z_LWD_FRONT + v("wd_lwd")), "normal": (0.0, 0.0, 1.0),
-              "note": "ORP-LWD-47 focus, WD 47 from the barrel's front face (BOM C22b configuration)"},
-    "focus_standard": {"origin": (0.0, 0.0, Z_SHAFT_TIP + v("wd_standard")), "normal": (0.0, 0.0, 1.0),
-                       "note": "standard 2 in. shaft and lens, WD 7 from the tip"},
-    "shaft": {"origin": (0.0, 0.0, 0.0), "normal": (0.0, 0.0, 1.0), "diameter": v("shaft_d"),
-              "note": "probe axis; the boss's front face, where a shaft or barrel seats (M7 x 0.5)"},
-    "lwd_barrel": {"origin": (0.0, 0.0, Z_LWD_FRONT - v("lwd_barrel_len")), "normal": (0.0, 0.0, 1.0),
-                   "diameter": v("lwd_d"), "length": v("lwd_barrel_len"),
-                   "note": "1.000 in. clamping surface, rear face of the barrel at the origin"},
-    "lwd_collar_rear": {"origin": (0.0, 0.0, Z_LWD_FRONT - v("lwd_collar_from_front") - v("lwd_collar_len")),
-                        "normal": (0.0, 0.0, 1.0), "diameter": v("lwd_collar_d"),
-                        "note": "rear shoulder of the 1.125 in. collar: an axial stop for a 1 in. bore mount"},
-    "lwd_front": {"origin": (0.0, 0.0, Z_LWD_FRONT), "normal": (0.0, 0.0, 1.0), "diameter": v("lwd_d")},
-    "body_bottom": {"origin": (X_BODY_C, Y_BOT, (Z_REAR + Z_FRONT) / 2), "normal": (0.0, -1.0, 0.0),
-                    "note": "bottom cover (label side); flat 54.0 x 23.2 face"},
-    "body_top": {"origin": (X_BODY_C, Y_TOP, (Z_REAR + Z_FRONT) / 2), "normal": (0.0, 1.0, 0.0)},
-    "fiber_excitation": {"origin": (FC_X["excitation"], 0.0, Z_THREAD_END), "normal": (0.0, 0.0, -1.0),
-                         "note": "FC/PC receptacle, 105 um excitation fiber to the laser (FC/PC)"},
-    "fiber_collection": {"origin": (FC_X["collection"], 0.0, Z_THREAD_END), "normal": (0.0, 0.0, -1.0),
-                         "note": "FC/PC receptacle, 600 um collection fiber to the spectrometer (SMA 905)"},
-}
+
+def set_params(**kw):
+    """Override parameter values (used by the photo fits), keeping each entry's provenance fields."""
+    for k, val in kw.items():
+        old = P[k]
+        P[k] = (val,) + tuple(old[1:])
+    _derive()
+
+
+_derive()
 
 BLACK = (0.10, 0.10, 0.11)
 STEEL = (0.74, 0.75, 0.77)
