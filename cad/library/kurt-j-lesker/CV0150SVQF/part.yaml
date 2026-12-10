@@ -16,7 +16,7 @@ cad_source:
   vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
   drawing: https://www.lesker.com/part/api/CV0150SVQF.svg
   spec_table: https://www.lesker.com/valves/exhaust-check-valves-kf-flanged/part/cv0150svqf
-  own_model: 'build.py reconstruction(part=''valve''|''poppet''|''spring'', neck_od=41.0), outer profile read from the drawing''s own coordinates
+  own_model: 'build.py reconstruction(part=''valve''|''poppet''|''spring''|''assembly'', neck_od=41.0, poppet_at=0..1), outer profile read from the drawing''s own coordinates
     at 0.28551 mm per drawing unit (80 mm between the extension lines; the stated 66 mm OD then reads 66.01)'
   check_mesh: 'https://www.lesker.com/inline3d/cv0150svqf.iv3d, the product page''s 3D viewer mesh of the maker''s CAD; decoded in /tmp, used
     to measure and check only, never committed, rendered or published (its body is an open shell inside, so only the ports and the seat
@@ -56,6 +56,9 @@ dimensions:
   confidence: low}
 - {name: poppet and spring (part= options), value_mm: 'poppet 46 dia x 3 disc, 10 x 22 stem, 2.5 Viton O-ring on 37 (just outside the 32
     seat hole); spring 44 coil dia (bears on the step into the 38.4 outlet bore), 1.0 wire, 6 turns', uncertainty_mm: 5.0, source: agent-proposed, confidence: low}
+- {name: poppet lift (STROKE) and spring length, value_mm: 'lift 8.0 when fully open (poppet_at 1); spring 50.5 long closed, 42.5 open',
+    uncertainty_mm: '+4 / -4 (proposed)', source: 'agent-proposed: the curtain pi x 32 x L equals the 32 mm seat hole''s area at L = d / 4 = 8',
+    confidence: low}
 datums:
   inlet_face: {origin: [0, 0, 0], normal: [0, 0, 1], xref: [1, 0, 0], note: 'KF40, flow enters here'}
   outlet_face: {origin: [0, 0, -80.0], normal: [0, 0, -1], xref: [1, 0, 0], note: 'KF40, flow leaves here'}
@@ -91,6 +94,8 @@ fidelity:
   result: '3 stated dimensions within 0.24 %, weight 0.5 % under the stated 0.75 kg; against the maker''s CAD mean IoU 0.9976 over 14 views
     (0.9967 default), outside surface p95 0.20 mm'
   visual_check: per-view differences, polar profiles and radius maps against the CAD (in /tmp, not committed)
+  poppet_motion: 'part="poppet" and part="spring" at poppet_at 0, 0.25, 0.5, 0.75, 1 (lift 0 to 8.0 toward the outlet, spring 50.5 to
+    42.5): 0.000 mm3 overlap between the body, the poppet and the spring at every pose; the closed pose is unchanged'
   not_faithful: 'chambers, poppet and spring are agent-proposed (the CAD is an open shell inside); the neck is 41.0 instead of 42.6 by default;
     the marks'' font is the runner''s fallback sans; a 1.5 mm line on the 45-degree chamfer (a staking mark?) is not modeled'
 sources:
@@ -102,6 +107,7 @@ sources:
     flats, port bores and seat hole; check only', confidence: high}
 - {url: 'https://www.lesker.com/newweb/flanges/flanges_technicalnotes_kf_1.cfm', gives: KF face counterbore diameter (Figure 6C), confidence: medium}
 still_guessed:
+- the poppet's lift when fully open (8.0, from the seat area) and the spring rate; the 7 mbar cracking pressure is not modeled
 - the two chambers, the poppet and the spring (the CAD shows only the seat hole and a 32 mm disc just inside it); the 0.75 kg check fixes the
   average wall
 - how the two pieces thread together (the CAD splits them at the thin ring; the nut piece reaches about 27 mm into the body)

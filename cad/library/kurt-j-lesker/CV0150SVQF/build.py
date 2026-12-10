@@ -68,6 +68,8 @@ POPPET_CHAMBER = dict(d=52.0, z=(-12.5, -31.0))    # seat at z = -12.5 (end of t
 SPRING_CHAMBER = dict(d=50.7, z=(-31.0, -66.0))
 POPPET = dict(d=46.0, t=3.0, stem_d=10.0, stem_len=22.0, oring_cs=2.5)
 SPRING = dict(d=44.0, wire=1.0, turns=6, z=(-15.0, -66.0))
+STROKE = 8.0         # poppet lift when fully open (agent-proposed: the curtain pi x 32 x L equals the 32 mm seat
+                     # hole's area at L = d / 4 = 8; flow pushes the poppet toward -z, away from the seat)
 
 DATUMS = dict(inlet_face=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0], note="KF40, flow enters here"),
               outlet_face=dict(origin=[0, 0, -L], normal=[0, 0, -1], xref=[1, 0, 0], note="KF40, flow leaves here"))
@@ -186,10 +188,17 @@ def body(neck_od: float = NECK_OD, with_marks: bool = True) -> cq.Workplane:
     return outer.cut(_cavity())
 
 
-def poppet() -> cq.Workplane:
-    """Closed poppet: a disc on the seat at the end of the inlet bore, Viton O-ring on its face, guide stem
-    toward the outlet (agent-proposed)."""
-    p, z = POPPET, POPPET_CHAMBER["z"][0]
+def poppet_pose(open_frac: float) -> dict:
+    """Poppet lift and spring length for an opening fraction (0 closed, 1 fully open at STROKE)."""
+    f = max(0.0, min(1.0, open_frac))
+    z0 = POPPET_CHAMBER["z"][0] - POPPET["t"] - STROKE * f
+    return dict(lift_mm=round(STROKE * f, 3), spring_length_mm=round(z0 - SPRING["z"][1], 3))
+
+
+def poppet(open_frac: float = 0.0) -> cq.Workplane:
+    """Poppet: a disc on the seat at the end of the inlet bore, Viton O-ring on its face, guide stem toward the
+    outlet (agent-proposed); open_frac 0 (closed) to 1 lifts it STROKE away from the seat, toward -z."""
+    p, z = POPPET, POPPET_CHAMBER["z"][0] - STROKE * max(0.0, min(1.0, open_frac))
     disc = libcad.cyl(p["d"] / 2, z - p["t"], z - 0.3)
     stem = libcad.cyl(p["stem_d"] / 2, z - p["t"] - p["stem_len"], z - p["t"] + 0.01)
     r_or, cs = PORT_IN["seat_d"] / 2 + 2.5, p["oring_cs"] / 2   # O-ring just touching the seat face at z
@@ -198,11 +207,11 @@ def poppet() -> cq.Workplane:
     return disc.union(stem).union(ring)
 
 
-def spring() -> cq.Workplane:
+def spring(open_frac: float = 0.0) -> cq.Workplane:
     """Compression spring between the poppet and the outlet end wall (agent-proposed: 1.0 wire, 44 coil dia, bearing on the
-    step into the 38.4 outlet bore)."""
+    step into the 38.4 outlet bore); open_frac shortens it with the poppet's lift."""
     s = SPRING
-    z0 = POPPET_CHAMBER["z"][0] - POPPET["t"]          # poppet back face
+    z0 = POPPET_CHAMBER["z"][0] - POPPET["t"] - STROKE * max(0.0, min(1.0, open_frac))   # poppet back face
     h = z0 - s["z"][1] - 1.2 * s["wire"]                # wire centerline clear of both seats
     helix = cq.Wire.makeHelix(pitch=h / s["turns"], height=h, radius=s["d"] / 2)
     prof = cq.Workplane("XZ").center(s["d"] / 2, 0).circle(s["wire"] / 2)
@@ -210,15 +219,18 @@ def spring() -> cq.Workplane:
     return coil.translate((0, 0, s["z"][1] + 0.6 * s["wire"]))
 
 
-def reconstruction(part: str = "valve", neck_od: float = NECK_OD) -> cq.Workplane:
+def reconstruction(part: str = "valve", neck_od: float = NECK_OD, poppet_at: float = 0.0) -> cq.Workplane:
     """part: 'valve' (the stainless body with both flanges, one solid), 'poppet' or 'spring' (internals,
-    agent-proposed, in their closed positions). neck_od: 41.0 by default (clamp clearance); 42.6 as drawn."""
+    agent-proposed) or 'assembly' (all three as separate solids); poppet_at 0 (closed, the default) to 1 (open,
+    STROKE). neck_od: 41.0 by default (clamp clearance); 42.6 as drawn."""
     if part == "valve":
         return body(neck_od)
     if part == "poppet":
-        return poppet()
+        return poppet(poppet_at)
     if part == "spring":
-        return spring()
+        return spring(poppet_at)
+    if part == "assembly":
+        return cq.Workplane("XY").newObject([body(neck_od).val(), poppet(poppet_at).val(), spring(poppet_at).val()])
     raise ValueError(part)
 
 

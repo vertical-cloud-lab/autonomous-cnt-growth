@@ -46,6 +46,10 @@ agent-proposed.
 - Poppet chamber 52 mm from the seat to 31 mm; spring chamber 50.7 mm to 66 mm.
 - Poppet and spring are `part='poppet'` and `part='spring'`. The 44 mm spring bears on the step into the outlet bore; the poppet's O-ring now sits just outside the
   32 mm seat hole.
+- Motion: `poppet_at` (0 closed to 1 open) moves the poppet 8.0 mm toward the outlet and shortens the spring
+  from 50.5 to 42.5 mm; `part='assembly'` returns body, poppet and spring as separate solids. The 8.0 lift
+  is proposed: at d/4 the curtain area equals the 32 mm seat hole's. At five poses the three parts do not
+  overlap. The default `build()` is still the body alone, so the growth cell is unaffected.
 - The walls were sized so that body, poppet and spring in 316L (8.0 g/cm3) weigh 0.746 kg, against
   Lesker's 0.75 kg (-0.5 %).
 - A 1.5 mm line on the 45-degree chamfer (a staking mark?) is not modeled.
