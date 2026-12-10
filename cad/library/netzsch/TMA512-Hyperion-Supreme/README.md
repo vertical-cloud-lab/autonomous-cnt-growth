@@ -41,7 +41,7 @@ from the bench):
 | Swivel | axis (−99.6, 442.6), 70.1° turn (by hand in NETZSCH's video); the SiC furnace parks 55 mm beyond the left side |
 | Sample holder | Ø15 tube, rim at z 497.5, pushrod tip 503.5; raised, the furnace's neck hangs 8.6 mm above the tip |
 | Robot loading | turned 33° (part way), a vertical corridor of radius 38 mm over the holder clears both furnaces |
-| Gas | H2 inlet with safety valves on the rear (S1 p.9); left-side port most likely the gas outlet, piped to the H2/O2 sensor with H2Secure |
+| Gas | H2 inlet with safety valves on the rear (S1 p.9); left-side KF25 port (blanked on the video unit) most likely the gas outlet, piped to the H2/O2 sensor with H2Secure |
 | H2Secure box | 269 x 296 mm on the bench beside the TMA, 342 mm tall with its sensor box |
 
 **Height conflict:** at the published 600 mm width, the model's highest point is 5.6 % above the

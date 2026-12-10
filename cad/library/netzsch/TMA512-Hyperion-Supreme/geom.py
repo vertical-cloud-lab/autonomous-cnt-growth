@@ -133,7 +133,7 @@ class P:
     # ---- vacuum port on the left side panel (KF flange with clamp)
     kf_y: float = 350.0
     kf_z: float = 261.1
-    kf_d: float = 55.0          # clamp ring outer diameter (KF25: flange 40 mm, clamp about 55 mm)
+    kf_d: float = 54.8          # clamp ring outer diameter, +/- 1.3 (V7, fit/v7_port.py): a KF25 clamp around a blank
 
     def d(self) -> dict:
         return asdict(self)

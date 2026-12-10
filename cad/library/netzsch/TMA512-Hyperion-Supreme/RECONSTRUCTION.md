@@ -65,7 +65,9 @@ URL and timestamp.
    and O2 concentrations". The p.9 render shows how. A black controller with a touch screen (the
    H2Secure Box, labeled HYD 005) stands on the bench left of the TMA with a ZIROX H2/O2 sensor box on
    top. A tube runs from the sensor box to the left-side port. Projected through V2's fitted camera,
-   the model's port lands on that tube's fitting, so the port is most likely the gas outlet. Each box is
+   the model's port lands on that tube's fitting, so the port is most likely the gas outlet. On the
+   video unit (V7) the same port is closed by a KF blank in a wing-nut clamp whose ring measures
+   54.8 ± 1.3 mm across (`fit/v7_port.py`), a KF25 clamp. Each box is
    fitted as a block (corner, yaw, W, D, H) to edge readings through the same camera. The controller
    stands on feet 14 mm tall in the render, so the fit runs at 8, 12 and 16 mm and carries the spread.
    - **Controller:** 269.2 ± 1.9 x 296.1 ± 10.6 x 209.4 ± 1.6 mm plus feet, edge RMS 0.74 px.
@@ -176,7 +178,7 @@ real unit's taller second furnace and its hose, which the model does not have.
 | `scr_tilt` | screen: screen lean-back angle (deg) | 15.7 | 2.35 | 1.03 | 2.57 | n/a | visible (2 %) | data |
 | `kf_y` | KF port: KF port y on the left side | 350.0 | 9.81 | 14.31 | 17.35 | 2.9 % ✗ | mating (1 %) | data |
 | `kf_z` | KF port: KF port height | 261.1 | 4.47 | 5.32 | 6.95 | 1.2 % ✗ | mating (1 %) | data |
-| `kf_d` | KF port: clamp ring diameter | 55.0 | 30.0 | 0.0 | 30.0 | 54.5 % ✗ | mating (1 %) | prior |
+| `kf_d` | left-side port: clamp ring diameter (KF25) | 54.8 | 1.3 |  | 1.3 | 2.4 % ✗ | mating (1 %) | V7 alone (`fit/v7_port.py`); the joint fit left it at its prior |
 | `gd_d` | guard: wire guard diameter | 174.6 | 4.49 | 1.94 | 4.89 | 2.8 % ✗ | visible (2 %) | data |
 | `sel_dh` | SiC furnace (Select): Select's lower ring reaches lower by | 16.8 | 5.97 | 1.22 | 6.09 | 1.0 % ✓ | visible (2 %) | data |
 | `hoist_travel` | hoist: lift with the carrier turned (S5 0:09) | 200.9 | 3.2 |  | 3.2 | 1.6 % ✗ | envelope (1 %) | one frame; full travel at least 214 ± 10 |
@@ -185,6 +187,10 @@ real unit's taller second furnace and its hose, which the model does not have.
 | `sh_below_raised` | sample holder: rim below the raised furnace | 40.0 | 3.0 |  | 3.0 | 7.5 % ✗ | mating (1 %) | S5 7:50 |
 | `stub_d` | furnace neck: diameter | 28.2 | 1.0 |  | 1.0 | 3.5 % ✗ | visible (2 %) | S5 7:50 |
 | `stub_h` | furnace neck: length below the lower ring | 25.4 | 1.0 |  | 1.0 | 3.9 % ✗ | visible (2 %) | S5 7:50 |
+| `h2b_w` | H2Secure controller: width | 269.2 | 1.9 |  | 1.9 | 0.7 % ✓ | envelope (1 %) | S1 p.9, `fit/v2_h2box.py` |
+| `h2b_d` | H2Secure controller: depth | 296.1 | 10.6 |  | 10.6 | 3.6 % ✗ | envelope (1 %) | S1 p.9 |
+| `h2b_h` | H2Secure controller: housing height (plus 12 ± 4 feet) | 209.4 | 1.6 |  | 1.6 | 0.8 % ✓ | envelope (1 %) | S1 p.9 |
+| `zx_w`, `zx_d`, `zx_h` | ZIROX sensor box: width, depth, height | 158.3, 276.0, 121.0 | 1.8, 17.7, 1.6 |  |  | 1.1, 6.4, 1.3 % ✓✗✓ | visible (2 %) | S1 p.9 |
 
 Each 1σ total combines the fit's own 1σ with a camera-model systematic, in quadrature. The fit's 1σ
 comes from the Jacobian, scaled by max(1, χ²/dof). The systematic is the largest shift a dimension
@@ -192,20 +198,21 @@ makes when V7's intrinsics are tied to the structure-from-motion calibration (me
 `fit/sfm_check.py`). Relative 1σ is taken against the dimension itself for sizes, and against the
 600 mm body for positions.
 
-With the systematic included, 23 of the 60 jointly fitted dimensions meet the target (1 % for envelope
-and mating features, 2 % for visible ones). W and D count as met because the model uses the published
-values exactly. None of the six dimensions read from single video frames (hoist travel, lift column,
-holder diameter and rim height, neck diameter and length) reaches its target: each frame gives one
-view at 0.4 to 1 px/mm.
+With the systematic included, 23 of the 59 jointly fitted dimensions that have a target meet it (1 % for
+envelope and mating features, 2 % for visible ones). W and D count as met because the model uses the
+published values exactly. None of the seven dimensions read from single video frames reaches its
+target: the hoist travel, the lift column, the holder's diameter and rim height, the neck's diameter
+and length, and the port's clamp ring. Each frame gives one view at 0.4 to 2.3 px/mm. Four of the six
+H2Secure box dimensions, read from the p.9 render, do; their depths do not.
 
 Most of the misses fall into three groups:
 - **Small features.** Their absolute 1σ is a few millimeters, but large relative to their size (the
   light bar is 8.5 ± 0.7 mm).
 - **Depth-sensitive positions seen mainly in V7.** The tower's depth and y position carry 13 and
   20 mm of camera systematic.
-- **Prior-dominated dimensions** (8): the steel furnace's two diameters, the gas column's depth, the
-  tower's width, the base block's extension, the Select arm's front end, the guard's height and the
-  KF clamp.
+- **Prior-dominated dimensions** (7): the steel furnace's two diameters, the gas column's depth, the
+  tower's width, the base block's extension, the Select arm's front end and the guard's height. The
+  KF clamp, prior-dominated in the joint fit, is now measured in V7 alone.
 
 The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ between 6.5 and 9.1 mm
 (1.0 to 1.3 %) depending on how the two fitted heights correlate.
@@ -283,8 +290,8 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
   position, and its function (gas outlet) and size (KF25) are read, not stated.
 - **The H2Secure box's place and tube length.** Its size is measured, but its place is only where the
   render puts it. The Supreme's H2Secure gas path is not shown.
-- **Small items:** the side buttons (seen in V7 only), the feet (small in every view), the KF clamp size
-  (KF25 by eye), and the Select arm's front end.
+- **Small items:** the side buttons (seen in V7 only), the feet (small in every view), and the Select
+  arm's front end.
 
 ## Hand-offs for integration
 
@@ -298,7 +305,7 @@ The overall height closed (Hb + tw_h_above_deck) is 683.7 mm, with a fit 1σ bet
 | Loading corridor | furnaces lifted 200.9 mm and turned 33°: radius 37.9 mm clear over the holder, z 497.5 to 747.5; at least 10 mm from 28° to 42° |
 | Swapped parking | SiC furnace axis at (−275.9, 375.3); it overhangs the left side by 55 mm |
 | Tower footprint | x −154.4 to −66.4, y 431.8 to 593.9, top z 683.7 closed |
-| Left-side port | (−316, 350, 261.1), facing −x, KF25 (estimate); most likely the gas outlet, to the H2/O2 sensor with H2Secure |
+| Left-side port | (−316, 350, 261.1), facing −x; KF25 (clamp ring 54.8 ± 1.3), blanked on the video unit; most likely the gas outlet, to the H2/O2 sensor with H2Secure |
 | H2 inlet | rear panel, with integrated safety valves (S1 p.9); position not shown |
 | H2Secure box | controller 269 x 296 mm, 221 mm tall on its feet, 342 mm with the sensor box; in the render 123 mm left of the body |
 
@@ -317,6 +324,7 @@ python $D/fit/v9_hoist.py                              # raised-state pose and h
 python $D/fit/v9_silhouette.py --frame /tmp/frames/v9/t0009.00.png   # needs the S5 0:09 frame (not committed)
 python $D/fit/v9_furnace.py                            # the raised furnace's size
 python $D/fit/v2_h2box.py --alpha /tmp/refs/alpha/p09_x105_rgba.png   # the H2Secure box from S1 p.9
+python $D/fit/v7_port.py                               # the left-side port's clamp ring (KF25)
 python $D/fit/sfm_check.py                             # camera-model systematic (SfM intrinsics on V7)
 python $D/fit/make_part_yaml.py                        # part.yaml
 python $D/build.py --step $D/out --json                # checks, STEP files

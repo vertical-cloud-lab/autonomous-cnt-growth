@@ -531,7 +531,8 @@ def datums(p: P = P()) -> dict:
                             "y": [round(geom.tower_box(p)[2], 1), round(geom.tower_box(p)[3], 1)],
                             "z_top": round(p.Hb + p.tw_h_above_deck, 1)},
         "tower_top": {"z": round(p.Hb + p.tw_h_above_deck, 1)},
-        "kf_port": {"point": [-p.W / 2 - 16.0, round(p.kf_y, 1), round(p.kf_z, 1)], "dir": [-1, 0, 0], "size": "KF25 (estimate)",
+        "kf_port": {"point": [-p.W / 2 - 16.0, round(p.kf_y, 1), round(p.kf_z, 1)], "dir": [-1, 0, 0],
+                    "size": "KF25 (clamp ring %.1f mm, V7; blanked on the video unit)" % p.kf_d,
                     "note": "left-side port; in the H2Secure set-up (S1 p.9) a tube runs from it to the H2/O2 sensor, so it "
                             "is most likely the gas outlet (S1 p.9: the TMA's exhaust is monitored for H2 and O2)"},
         "h2_inlet": {"where": "rear panel, position not shown in any source",

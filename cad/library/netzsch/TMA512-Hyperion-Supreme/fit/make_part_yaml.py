@@ -21,6 +21,7 @@ lift = json.loads((HERE / "fit/lift_track.json").read_text())
 v9s = json.loads((HERE / "fit/v9_silhouette.json").read_text())
 v9f = json.loads((HERE / "fit/v9_furnace.json").read_text())
 h2b = json.loads((HERE / "fit/v2_h2box.json").read_text())
+v7p = json.loads((HERE / "fit/v7_port.json").read_text())
 lm = yaml.safe_load((HERE / "fit/landmarks.yaml").read_text())
 p = geom.P()
 
@@ -156,6 +157,14 @@ for name, key, sub, cls in [("h2b_w", "W", "controller", "envelope"), ("h2b_d", 
                   "value": rec["value"], "sd": rec["sd"], "class": cls, "rel_sd_pct": r, "meets_target": bool(r <= TARGET[cls]),
                   "confidence": "medium (one render, V2's fitted camera; its scale error is not propagated)",
                   "source": "S1 p.9, fit/v2_h2box.py"}
+kr = v7p["clamp_ring_d"]
+dims["kf_d"] = {"feature": "kf_port", "what": "left-side port: clamp ring outer diameter", "value": kr["value"], "sd": kr["sd"],
+                "class": "mating", "rel_sd_pct": round(100 * kr["sd"] / kr["value"], 1),
+                "meets_target": bool(100 * kr["sd"] / kr["value"] <= TARGET["mating"]),
+                "confidence": "medium: KF25 (a KF40 clamp is 70 mm or more)",
+                "source": "V7 (S5 13:43.6), fit/v7_port.py: vertical extent %.1f px at %.3f px/mm; the joint fit left it "
+                          "at its prior (55 +/- 30)" % (sum(b - a for a, b in v7p["ring_px"].values()) / len(v7p["ring_px"]),
+                                                       v7p["px_per_mm_at_port"])}
 dims["swivel_axis"] = {"feature": "hoist", "what": "swivel axis (x, y)", "value": sa["value"], "sd": [9.0, 11.0],
                        "class": "mating", "confidence": "medium",
                        "note": "fit sd %s inflated by sqrt(chi2/dof) = 1.8 for the tension between the column x and "
@@ -363,9 +372,12 @@ doc = {
         "light_bar": {"provenance": "fitted height (V1, V7)", "confidence": "high"},
         "plinth_and_feet": {"provenance": "plinth fitted (V7, V8); foot positions fitted but feet are small in every view",
                             "confidence": "medium"},
-        "kf_port": {"provenance": "left side, V7 and V8; size read as KF25 from the clamp ring. In V2 (S1 p.9) the H2/O2 "
-                                  "sensor's tube ends on it (the model's port projects onto the tube's fitting), so it is "
-                                  "most likely the gas outlet", "confidence": "medium (position) / low (function, size)"},
+        "kf_port": {"provenance": "left side, position fitted in V7 and V8. On the video unit it is closed by a KF blank in "
+                                  "a wing-nut clamp (S5 13:43.6), ring %.1f +/- %.1f mm: KF25 (fit/v7_port.py). In V2 "
+                                  "(S1 p.9) the H2/O2 sensor's tube ends on it (the model's port projects onto the tube's "
+                                  "fitting), so it is most likely the gas outlet" % (v7p["clamp_ring_d"]["value"],
+                                                                                     v7p["clamp_ring_d"]["sd"]),
+                    "confidence": "medium (position, size) / low (function)"},
         "h2secure_box": {"provenance": "S1 p.9 render through V2's fitted camera (fit/v2_h2box.py): controller %.1f x %.1f x "
                                        "%.1f mm on 12 mm feet, ZIROX sensor box %.1f x %.1f x %.1f on top, edge RMS %.2f and "
                                        "%.2f px, silhouette IoU %.2f in its region; tube to the left-side port. Its place "
@@ -470,7 +482,7 @@ doc = {
         "renders": ["render.png", "out/views.png", "out/states.png", "out/turntable.gif"],
         "fit": ["fit/fit.py", "fit/landmarks.yaml", "fit/fit_result.json", "fit/silhouette.py", "fit/silhouette.json",
                 "fit/v9_hoist.py", "fit/v9_hoist.json", "fit/v9_silhouette.py", "fit/v9_silhouette.json",
-                "fit/v9_furnace.py", "fit/v9_furnace.json", "fit/v2_h2box.py", "fit/v2_h2box.json", "fit/lift_track.json", "fit/sfm_check.py", "fit/sfm_check.json", "fit/measure.py",
+                "fit/v9_furnace.py", "fit/v9_furnace.json", "fit/v2_h2box.py", "fit/v2_h2box.json", "fit/v7_port.py", "fit/v7_port.json", "fit/lift_track.json", "fit/sfm_check.py", "fit/sfm_check.json", "fit/measure.py",
                 "fit/apply_fit.py", "fit/make_part_yaml.py"],
         "video": {"youtube_id": "YFbTELANdCY", "url": "https://www.youtube.com/watch?v=YFbTELANdCY", "privacy": "unlisted",
                   "rendered_at": "3de760e",

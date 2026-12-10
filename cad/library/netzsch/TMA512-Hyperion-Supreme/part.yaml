@@ -1014,19 +1014,9 @@ fitted_dimensions:
     rel_sd_pct: 1.16
     confidence: high
     meets_target: false
-  kf_d:
-    feature: KF port
-    what: clamp ring diameter
-    value: 55.0
-    sd_fit: 30.0
-    sys_camera: 0.0
-    sd: 30.0
-    prior: [55.0, 30.0]
-    sd_over_prior: 1.0
-    class: mating
-    rel_sd_pct: 54.55
-    confidence: low (prior-dominated)
-    meets_target: false
+  kf_d: {feature: kf_port, what: 'left-side port: clamp ring outer diameter', value: 54.8, sd: 1.3, class: mating, rel_sd_pct: 2.4,
+    meets_target: false, confidence: 'medium: KF25 (a KF40 clamp is 70 mm or more)', source: 'V7 (S5 13:43.6), fit/v7_port.py:
+      vertical extent 126.7 px at 2.309 px/mm; the joint fit left it at its prior (55 +/- 30)'}
   seam_z0:
     feature: body
     what: upper panel joint
@@ -1115,9 +1105,10 @@ features:
     confidence: high}
   light_bar: {provenance: 'fitted height (V1, V7)', confidence: high}
   plinth_and_feet: {provenance: 'plinth fitted (V7, V8); foot positions fitted but feet are small in every view', confidence: medium}
-  kf_port: {provenance: 'left side, V7 and V8; size read as KF25 from the clamp ring. In V2 (S1 p.9) the H2/O2 sensor''s
-      tube ends on it (the model''s port projects onto the tube''s fitting), so it is most likely the gas outlet', confidence: 'medium
-      (position) / low (function, size)'}
+  kf_port: {provenance: 'left side, position fitted in V7 and V8. On the video unit it is closed by a KF blank in a wing-nut
+      clamp (S5 13:43.6), ring 54.8 +/- 1.3 mm: KF25 (fit/v7_port.py). In V2 (S1 p.9) the H2/O2 sensor''s tube ends on it
+      (the model''s port projects onto the tube''s fitting), so it is most likely the gas outlet', confidence: 'medium (position,
+      size) / low (function)'}
   h2secure_box: {provenance: 'S1 p.9 render through V2''s fitted camera (fit/v2_h2box.py): controller 269.2 x 296.1 x 209.4
       mm on 12 mm feet, ZIROX sensor box 158.3 x 276.0 x 121.0 on top, edge RMS 0.74 and 0.30 px, silhouette IoU 0.89 in
       its region; tube to the left-side port. Its place beside the TMA is the render''s', confidence: 'medium (size) / guessed
@@ -1221,7 +1212,7 @@ datums:
   kf_port:
     point: [-316.0, 350.0, 261.1]
     dir: [-1, 0, 0]
-    size: KF25 (estimate)
+    size: KF25 (clamp ring 54.8 mm, V7; blanked on the video unit)
     note: 'left-side port; in the H2Secure set-up (S1 p.9) a tube runs from it to the H2/O2 sensor, so it is most likely
       the gas outlet (S1 p.9: the TMA''s exhaust is monitored for H2 and O2)'
   h2_inlet: {where: 'rear panel, position not shown in any source', note: 'S1 p.9: hydrogen from an H2 generator or cylinder
@@ -1320,7 +1311,8 @@ outputs:
   renders: [render.png, out/views.png, out/states.png, out/turntable.gif]
   fit: [fit/fit.py, fit/landmarks.yaml, fit/fit_result.json, fit/silhouette.py, fit/silhouette.json, fit/v9_hoist.py, fit/v9_hoist.json,
     fit/v9_silhouette.py, fit/v9_silhouette.json, fit/v9_furnace.py, fit/v9_furnace.json, fit/v2_h2box.py, fit/v2_h2box.json,
-    fit/lift_track.json, fit/sfm_check.py, fit/sfm_check.json, fit/measure.py, fit/apply_fit.py, fit/make_part_yaml.py]
+    fit/v7_port.py, fit/v7_port.json, fit/lift_track.json, fit/sfm_check.py, fit/sfm_check.json, fit/measure.py, fit/apply_fit.py,
+    fit/make_part_yaml.py]
   video:
     youtube_id: YFbTELANdCY
     url: https://www.youtube.com/watch?v=YFbTELANdCY
