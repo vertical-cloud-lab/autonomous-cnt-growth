@@ -127,6 +127,10 @@ the third-party images); their results are kept in `_evidence.py`.
   `ports` with the tube stops; insertion D is 22.86 mm.
 - **Envelopes changed** (all within the catalog's A): SS-4C-1/3, SS-4FW-7, the tee and elbow arm faces, the
   DP lockout handle (open 83.56, locked 92.2 above the flow axis).
+- **Shared module API:** `tube_port()` gained a `depth` argument (how far the flow bore runs past the stop;
+  default unchanged, 30 mm). `HEX_TOP` (2.2, legacy) stays only because mks-instruments/0248D-10000SV/build.py
+  reads it; removing it in ed87684 broke that build (and, briefly, KASW025025, which the Agilent run fixed).
+  Parts outside this folder that import `_swagelok` (KASW025025, the Alicat MC, MKS 0248D) all build.
 - **Not from this run, seen while checking:** `design/safety/cad/library_parts.py --check` stops with
   `KeyError: 'drawing_mm'` on macurco/GD-6 and OX-6 (their rows now say `published_mm`); manifests under
   design/*/out are stale because cad/library changed on this branch.
