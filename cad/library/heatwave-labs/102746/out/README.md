@@ -10,7 +10,7 @@ heating surface, +Z out of it, and the leads in the y < 0 half (see `../part.yam
 |---|---|---|
 | `heatwave_102746-01.step` | 102746-01 (1.00 in. stem, the dash on the quote), three named solids: alumina body with the element's grooves, dive holes and buried channel cut in, the Pt/Rh element as one swept wire from lead to lead, and the two leads (core plus close-wound helical coil) | `build.py --export` |
 | `heatwave_102746-02.step` | 102746-02 (0.40 in. stem), same structure | `build.py --export` |
-| `heatwave_102746_photo-2000.step` | the unit in HeatWave's 2000 product photo, as measured on it: Ø18.30 mm element field 1.35 mm deep, 12 runs at 1.509 mm pitch, open thermocouple bore, no clip groove, bent leads of the measured lengths | `build.py --export` |
+| `heatwave_102746_photo-2000.step` | the unit in HeatWave's 2000 product photo, as measured on it: Ø18.30 mm element field 1.35 mm deep, 12 runs at 1.509 mm pitch, open thermocouple bore, no clip groove (none seen on the photo; low confidence), bent leads of the measured lengths | `build.py --export` |
 | `stage.png` | the -01 on its stage in the growth cell's -Z port (cross arm cut away, carrier translucent); Accu-Glass parts as reconstructed (`build(source="drawing")`) | `render.py` |
 | `connector_joint.png` | half sections through the 100800 feedthrough and 100970 connector: pins in the sockets, conductors in the crimp barrels | `render.py` |
 | `views.png` | -01: orthographic face and side views at 20 px/mm with the dimensions as built | `render.py` |
