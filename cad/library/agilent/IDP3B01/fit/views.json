@@ -530,5 +530,127 @@
     ]
    }
   }
- ]
+ ],
+ "photos": [
+  {
+   "view": "U1O t=9.0s",
+   "source": {
+    "url": "https://www.youtube.com/watch?v=U1OKkm2S5sw&t=9s",
+    "video": "AcmeDevice, \"Varian IDP-3 Dry Scroll Vacuum Pump ... 12445 Hours\" (2026-06-09), 1920 x 1080 at 30 fps",
+    "time_s": 9.0
+   },
+   "what": "Varian unit, -X side, power end left, finned D window, hour meter",
+   "mask": "SAM 2.1 hiera-base-plus, point + box prompts (fit/sam_batch.py); the black base the pump sits on and the hands are outside the mask",
+   "model": "reconstruction(variant=\"varian\") above Z = 7 (the plate and feet hide in the black base)",
+   "camera": {
+    "model": "pinhole, square pixels, principal point at the image center, no distortion",
+    "f_px": 2081.4,
+    "hfov_deg": 49.52,
+    "view_az_deg": 152.63,
+    "view_el_deg": 17.85,
+    "roll_deg": -1.06,
+    "distance_mm": 640.4
+   },
+   "silhouette": {
+    "iou": 0.9401,
+    "contour_rms_px": 18.51,
+    "contour_mean_px": 11.03,
+    "contour_p95_px": 51.07,
+    "note": "hands cover parts of both outlines; about 3 px per mm at the pump"
+   },
+   "method": "fit/posefit_silhouette.py: grid over azimuth and elevation, then Nelder-Mead on 1 - IoU with focal length free"
+  },
+  {
+   "view": "U1O t=16.0s",
+   "source": {
+    "url": "https://www.youtube.com/watch?v=U1OKkm2S5sw&t=16s",
+    "video": "AcmeDevice, \"Varian IDP-3 Dry Scroll Vacuum Pump ... 12445 Hours\" (2026-06-09), 1920 x 1080 at 30 fps",
+    "time_s": 16.0
+   },
+   "what": "Varian unit, +X side, power end right, finned D window",
+   "mask": "SAM 2.1 hiera-base-plus, point + box prompts (fit/sam_batch.py); the black base the pump sits on and the hands are outside the mask",
+   "model": "reconstruction(variant=\"varian\") above Z = 7 (the plate and feet hide in the black base)",
+   "camera": {
+    "model": "pinhole, square pixels, principal point at the image center, no distortion",
+    "f_px": 2091.9,
+    "hfov_deg": 49.3,
+    "view_az_deg": 354.2,
+    "view_el_deg": 24.06,
+    "roll_deg": -2.03,
+    "distance_mm": 614.4
+   },
+   "silhouette": {
+    "iou": 0.9267,
+    "contour_rms_px": 23.61,
+    "contour_mean_px": 14.64,
+    "contour_p95_px": 54.0,
+    "note": "hands cover parts of both outlines; about 3 px per mm at the pump"
+   },
+   "method": "fit/posefit_silhouette.py: grid over azimuth and elevation, then Nelder-Mead on 1 - IoU with focal length free"
+  }
+ ],
+ "sfm": {
+  "method": "VGGT-1B (CPU, 348 s) on 9 masked, square-cropped frames of the same video (t = 0.5, 4, 9, 14, 16, 30, 32, 46, 136 s; the pump is turned by hand, so the background is whitened and only the pump is reconstructed); points kept above the 40th percentile of confidence inside each mask; similarity ICP (24 PCA starts, trimmed 80 % then 90 %) to 400k samples of reconstruction(variant=\"varian\") (fit/vggt_object.py, fit/cloud_to_cad.py)",
+  "source": "https://www.youtube.com/watch?v=U1OKkm2S5sw",
+  "n_points": 614559,
+  "scale_mm_per_vggt_unit": 644.04,
+  "all_views": {
+   "median": 5.272,
+   "mean": 13.599,
+   "p90": 45.971,
+   "p95": 77.827,
+   "within_2mm": 0.229,
+   "within_5mm": 0.481
+  },
+  "excluding_view_t0_5": {
+   "n": 520633,
+   "median": 4.264,
+   "mean": 5.216,
+   "p75": 7.572,
+   "p90": 10.825,
+   "within_2mm": 0.268,
+   "within_5mm": 0.562,
+   "within_10mm": 0.868
+  },
+  "per_view_median_mm": {
+   "f_000.5.jpg": 62.92,
+   "f_004.0.jpg": 4.8,
+   "f_009.0.jpg": 3.5,
+   "f_014.0.jpg": 5.74,
+   "f_016.0.jpg": 2.96,
+   "f_030.0.jpg": 3.15,
+   "f_032.0.jpg": 3.87,
+   "f_046.0.jpg": 5.13,
+   "f_136.0.jpg": 5.53
+  },
+  "per_section": {
+   "front cowl": {
+    "n": 190603,
+    "median": 6.376332848313111,
+    "p90": 20.68191775133253
+   },
+   "frame": {
+    "n": 270750,
+    "median": 5.73795522351954,
+    "p90": 80.1603942466849
+   },
+   "rear cowl": {
+    "n": 153206,
+    "median": 3.4484161337491206,
+    "p90": 12.990532882380194
+   }
+  },
+  "vggt_focal_px_1920_wide": {
+   "f_000.5.jpg": 1998.0,
+   "f_004.0.jpg": 2162.2,
+   "f_009.0.jpg": 2293.4,
+   "f_014.0.jpg": 2209.4,
+   "f_016.0.jpg": 2300.9,
+   "f_030.0.jpg": 2124.2,
+   "f_032.0.jpg": 1836.4,
+   "f_046.0.jpg": 1961.0,
+   "f_136.0.jpg": 1973.1
+  },
+  "note": "VGGT places the t = 0.5 s view 63 mm off (median); the other eight agree with the CAD at a 3.0 to 5.7 mm median, which is the feed-forward depth noise at 0.6 m. The cloud confirms the overall form but cannot resolve features under about 5 mm; the drawing does that."
+ }
 }
