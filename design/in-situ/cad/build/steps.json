@@ -474,7 +474,7 @@
         },
         {
           "callout": "B6",
-          "qty": 2,
+          "qty": 1,
           "cad_parts": [
             "viewport_cam",
             "window_cam"
@@ -819,7 +819,7 @@
         },
         {
           "callout": "B6",
-          "qty": 2,
+          "qty": 1,
           "cad_parts": [
             "viewport_bl",
             "window_bl"
@@ -982,7 +982,7 @@
         },
         {
           "callout": "B6",
-          "qty": 2,
+          "qty": 1,
           "cad_parts": [
             "viewport_top",
             "window_top"
@@ -1184,7 +1184,7 @@
       "parts": [
         {
           "callout": "B7",
-          "qty": 1,
+          "qty": 0,
           "cad_parts": [
             "lens_clamp_caps"
           ],
@@ -1192,7 +1192,8 @@
             0.0,
             0.0,
             -1.0
-          ]
+          ],
+          "note": "the caps of the same 63-442 fitted in step 8 (counted there)"
         },
         {
           "callout": "B2",
@@ -1375,5 +1376,6 @@
   "allowed_contact_notes": {
     "clamp_setscrew, base_screw_*, cf_nut_*/cf_stud_*": "threaded joints, drawn at the major diameter",
     "bandpass_filter, kg3_filter, retaining_ring, filter_cell, telecentric_lens": "one bench sub-assembly lowered into the clamp together (step 9)"
-  }
+  },
+  "bom_note": "Pack lines (C13 gaskets, C18, C19, C25, C26 screws, C27 nuts, C28 bolt and nut set) are bought by the pack, so check_assembly.py --bom, which counts pieces against BOM quantities, cannot reconcile them; pieces used per build: C13 5 of 10, C18 1 of 25, C19 2 of 25, C25 4 of 25, C26 2 of 25, C27 2 of the pack, C28 18 bolts and 18 nuts of 25 sets."
 }
