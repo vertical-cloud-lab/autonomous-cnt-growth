@@ -1,0 +1,24 @@
+{
+ "label": "islam2016",
+ "ffield": "/home/runner/work/run8/simulation/md/ffields/files/ffield.reax.2016X5.CHFe",
+ "fcc_minus_bcc_kcal_per_mol": 2.573803936160079,
+ "surface_100_kcal_per_mol_per_surface_atom": 26.964150941686935,
+ "surface_100_J_m2": 2.3066629999730015,
+ "surface_110_kcal_per_mol_per_surface_atom": 18.139582033699615,
+ "surface_110_J_m2": 2.1945206588900446,
+ "surface_ratio_100_over_110_per_atom": 1.4864813804195205,
+ "Fe3C_dHf_relaxed_kcal_per_mol_fu": -10.656324385923886,
+ "Fe3C_dHf_relaxed_eV_per_atom": -0.1155254905298031,
+ "Fe3C_cell_relaxed_A": [
+  5.215787136239253,
+  6.975510042407301,
+  4.223017370906478
+ ],
+ "Fe3C_dHf_measured_cell_kcal_per_mol_fu": -8.243956738319929,
+ "Fe3C_dHf_measured_cell_eV_per_atom": -0.0893729499600171,
+ "Fe3C_cell_measured_cell_A": [
+  5.08,
+  6.73,
+  4.52
+ ]
+}

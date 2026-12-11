@@ -1,0 +1,8 @@
+{'dt_fs': 0.1, 'qeq_tol': 1e-06, 'drift_meV_per_atom_ps': 0.19816306815485746, 'rms_fluct_meV_per_atom': 0.1253547160240953, 'T_mean_K': 1218.5083916915423, 'wall_s_per_ps': 41.6544588804245, 'n_atoms': 273}
+{'dt_fs': 0.2, 'qeq_tol': 1e-06, 'drift_meV_per_atom_ps': 0.011141770066716532, 'rms_fluct_meV_per_atom': 0.08689270631444455, 'T_mean_K': 1196.1884832835822, 'wall_s_per_ps': 23.856441378593445, 'n_atoms': 273}
+{'dt_fs': 0.25, 'qeq_tol': 1e-06, 'drift_meV_per_atom_ps': 0.36734528114697657, 'rms_fluct_meV_per_atom': 0.22142200752012234, 'T_mean_K': 1215.9543062686564, 'wall_s_per_ps': 19.866908311843872, 'n_atoms': 273}
+{'dt_fs': 0.4, 'qeq_tol': 1e-06, 'drift_meV_per_atom_ps': 1.8811407696282338, 'rms_fluct_meV_per_atom': 0.6044916736396069, 'T_mean_K': 1210.1565054228856, 'wall_s_per_ps': 12.48346734046936, 'n_atoms': 273}
+{'dt_fs': 0.5, 'qeq_tol': 1e-06, 'drift_meV_per_atom_ps': 4.701587213691175, 'rms_fluct_meV_per_atom': 0.8135812223047576, 'T_mean_K': 1217.171710597015, 'wall_s_per_ps': 10.88792097568512, 'n_atoms': 273}
+{'dt_fs': 0.25, 'qeq_tol': 0.0001, 'drift_meV_per_atom_ps': 0.044112311269542376, 'rms_fluct_meV_per_atom': 0.33184846856713746, 'T_mean_K': 1226.415951442786, 'wall_s_per_ps': 36.37074053287506, 'n_atoms': 273}
+{'dt_fs': 0.25, 'qeq_tol': 1e-05, 'drift_meV_per_atom_ps': 0.07705811176398095, 'rms_fluct_meV_per_atom': 0.2976071976065873, 'T_mean_K': 1226.784265472637, 'wall_s_per_ps': 38.18747568130493, 'n_atoms': 273}
+{'dt_fs': 0.25, 'qeq_tol': 1e-08, 'drift_meV_per_atom_ps': -0.015068947081553591, 'rms_fluct_meV_per_atom': 0.23333104711822056, 'T_mean_K': 1225.2655050746268, 'wall_s_per_ps': 40.53046369552612, 'n_atoms': 273}

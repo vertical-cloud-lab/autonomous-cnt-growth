@@ -8,8 +8,12 @@
 #
 # Stage 1 equilibrates the bare particle for NEQ steps with the gas frozen in place (at least 5 A from
 # the particle, so it barely interacts); stage 2 releases the gas at T and runs NSTEPS.
+# Thermostats: the Fe atoms are held at T by a Langevin bath (TDAMPFE), which stands in for the
+# support that carries the heat of adsorption away; C and H (gas and adsorbates) by a Nose-Hoover
+# thermostat (TDAMPGAS). One thermostat on all atoms let the particle run 500 K hot, because the
+# gas holds most of the degrees of freedom and takes the heat only by collisions.
 # Variables (defaults below): FFIELD, DATA, T (K), NEQ, NSTEPS, DT (fs), SEED, QTOL, DUMPEVERY,
-# SPECEVERY, TDAMP (fs).
+# SPECEVERY, TDAMPFE and TDAMPGAS (fs).
 
 variable FFIELD    index ffield.reax.2016X5.CHFe
 variable DATA      index data.fe_c2h4
@@ -21,7 +25,8 @@ variable SEED      index 4928459
 variable QTOL      index 1.0e-6
 variable DUMPEVERY index 1000
 variable SPECEVERY index 400
-variable TDAMP     index 25.0
+variable TDAMPFE   index 100.0
+variable TDAMPGAS  index 100.0
 
 units           real
 atom_style      charge
@@ -46,20 +51,21 @@ thermo_modify   flush yes
 
 # stage 1: the bare particle at T
 velocity        fe create ${T} ${SEED} mom yes rot yes dist gaussian
-fix             nvt1 fe nvt temp ${T} ${T} ${TDAMP}
+variable        SEED3 equal ${SEED}+13
+fix             nvefe fe nve
+fix             lfe fe langevin ${T} ${T} ${TDAMPFE} ${SEED3} zero yes
 run             ${NEQ}
-unfix           nvt1
-write_data      data.equil nocoeff
+write_data      data.equil nocoeff nofix
 
 # stage 2: gas released
 reset_timestep  0
 variable        SEED2 equal ${SEED}+7
 velocity        gas create ${T} ${SEED2} mom yes rot no dist gaussian
-fix             nvt all nvt temp ${T} ${T} ${TDAMP}
+fix             nvtg gas nvt temp ${T} ${T} ${TDAMPGAS}
 # species every SPECEVERY steps, no averaging (keeps the every-step neighbor list)
 fix             spec all reaxff/species 1 1 ${SPECEVERY} species.out element C H Fe
 dump            traj all custom ${DUMPEVERY} traj.lammpstrj id type q x y z
 dump_modify     traj sort id
 restart         40000 restart.a restart.b
 run             ${NSTEPS}
-write_data      data.final nocoeff
+write_data      data.final nocoeff nofix
