@@ -39,7 +39,7 @@ failed step and report it.
    "model files hashed" and "setup done". If the command would run past the session's 60 minute limit on
    one command, run it detached as the first session did (`setsid nohup ... > ~/cnt_hpc/mlip/logs/setup_<UTC>.log 2>&1 &`)
    and poll the log.
-3. **Size from J0** (the TF32-off J0, job 16289912, is `smoke/latest`; run this before step 6, which
+3. **Size from J0** (the TF32-off J0, job 16289912, is `smoke/latest`; run this before step 5, which
    moves `latest`):
    ```
    ssh orc 'bash -lc "bash ~/autonomous-cnt-growth/simulation/mlip/orc/orc_mlip.sh size grace-2l-omat"'
@@ -52,7 +52,7 @@ failed step and report it.
    ```
    It submits j1a, j3, j1x (ORB-v3-c-inf-MPA and GRACE-2L-OMAT, one job each), the J1 check (`afterany`
    on j1a), j1b, j1c segment 1 and j2 (`afterok` on the check), and j1c segment 2 (`aftercorr` on
-   segment 1), and prints the dependency tree. **Post the eight job ids and the tree.**
+   segment 1), and prints the dependency tree. **Post the nine job ids and the tree.**
 5. **Optional: the full J0 with TF32 off** (all nine potentials; job 16289912 ran three). It doesn't gate
    anything, so submit it after the round, and skip it if the queue for `m13l` is long:
    ```
@@ -83,7 +83,8 @@ failed step and report it.
    16 Mbit/s and stops at any captcha. Stop the rig in a Bash call of its own afterwards. If J0 ran and
    has finished, `fetch smoke` brings it back the same
    way. Check that `results/prod1/files/` holds no `/home/` path, username or full hostname
-   (`grep -rlE "/home/|/run/user/[0-9]" simulation/mlip/orc/results/prod1` prints nothing).
+   (`grep -rlE "/home/|/run/user/[0-9]|[A-Za-z0-9-]\.byu\.edu" simulation/mlip/orc/results/prod1` prints
+   nothing).
 8. **Commit and report.** Commit `simulation/mlip/orc/results/prod1/` (and `results/smoke/`, if J0
    came back) on the thread's branch. Add a row to `simulation/mlip/orc/results/README.md`: the date,
    `REF`, the job ids, the check's verdict, and what came back. The final comment has:
