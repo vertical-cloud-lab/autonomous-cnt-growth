@@ -195,6 +195,12 @@ Every ORC result must be reproducible and its data kept, not just its summary.
 3. **Where data goes, by size:**
    - **Up to about 50 MB per campaign:** in the repo, under the results folder.
    - **Larger:** pack per job (`tar --zstd`, at most about 5 GB per bundle, sha256 in the manifest). Then put the bundles in a public archive: a Zenodo dataset record per campaign (up to 50 GB), or a public Hugging Face dataset for larger or many-file sets. Use CC-BY-4.0, and put the DOI or URL in the manifest and the results README. Keep a backup copy in the lab's OneDrive folder, through its upload-only "Request files" link.
+   - **Very large raw data not worth publishing:** the lab's Box folder "VCL ORC data" (BYU Box: no quota, 150 GB per
+     file), through its upload-only File Request page (`BOX_ORC_UPLOAD_LINK`, in the `byu-rc` environment). The
+     OneDrive request link (`ONEDRIVE_ORC_UPLOAD_LINK`) is the second copy. Upload encrypted bundles with headless
+     Chromium from the runner. If Box or OneDrive refuses the runner (403, captcha, "unusual traffic"), send the same
+     upload through the CubXL Pi tunnel (blocked-site-search skill) at a capped rate, and stop at any captcha. Never
+     print either link or send it to ORC.
    - **ORC scratch and home** are working space, not the archive. A file counts as kept only when a copy with a matching sha256 is in one of the places above.
 4. **The path:** bundles come back over the session's existing `ssh orc` connection to the runner, in chunks that fit the runner's free disk (check `df` first), and are uploaded from the runner. Never put a token on ORC: its login nodes are shared, and command lines are visible there.
 5. **Publishing:**
