@@ -1,0 +1,91 @@
+{
+  "generated_utc": "2026-12-11T06:57:58Z",
+  "git_commit": "0cffa46dc10f1ac189146dfed3e38ec611778aec",
+  "git_dirty": false,
+  "sources": [
+    "simulation/power-utilities/model",
+    "simulation/power-utilities/data",
+    "simulation/validation-data/thermal/materials_water.csv",
+    "bom/bom.csv"
+  ],
+  "command": "python simulation/power-utilities/model/inventory_scan.py && python simulation/power-utilities/model/stage_heater.py --check --table && python simulation/power-utilities/model/stage_heater_mc.py --n 300 && python simulation/power-utilities/model/furnace.py --check --table && python simulation/power-utilities/model/run_model.py && python simulation/power-utilities/model/report.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "cantera": "3.2.0"
+  },
+  "files": [
+    {
+      "path": "furnace_checks.json",
+      "bytes": 1189,
+      "sha256": "031ed95884a1e4e28147d6da2bf8b92a80cde303672a7c8a4dc4e45ce327229c"
+    },
+    {
+      "path": "furnace_nominal.json",
+      "bytes": 2431,
+      "sha256": "20aae4d55f2ef1dfa3dca63aefcb04f41b0b5946925118a447861ff085b33250"
+    },
+    {
+      "path": "inventory_scan.md",
+      "bytes": 1529,
+      "sha256": "3c6246cc8449bffcfe2f099cd66e63946c89a2b54a2c153cf6f51f3721b7ca2c"
+    },
+    {
+      "path": "output.json",
+      "bytes": 2665,
+      "sha256": "550bd4d90e92801739bb3846a6913735431f233b56f2256b3acb7c478d63bde3"
+    },
+    {
+      "path": "run_model.json",
+      "bytes": 66813,
+      "sha256": "3225ff2551f106227f6b3e4b7acb175f6f2329580a95f14e70daa8da794464f2"
+    },
+    {
+      "path": "run_model_mc_samples.json",
+      "bytes": 214170,
+      "sha256": "3eb236a9eb1094c5dad73acf8ede276f46177ef84318b3e81d0e350aa02bf7b4"
+    },
+    {
+      "path": "stage_heater_checks.json",
+      "bytes": 988,
+      "sha256": "4caf0d55c8a61e2d7aebbe14d7db4d52c7c8319807307773cb9c810396be5575"
+    },
+    {
+      "path": "stage_heater_mc.json",
+      "bytes": 11492,
+      "sha256": "d25e1dc34de516fc1bae45b88e3fde774ea5ff320e01a3efd7816fbaf2b92ce1"
+    },
+    {
+      "path": "stage_heater_nominal.json",
+      "bytes": 15911,
+      "sha256": "74c758f9436cc75f5a80bfa7936f3774056f4d8f220b813786d92e45db206acc"
+    },
+    {
+      "path": "summary.md",
+      "bytes": 15552,
+      "sha256": "d8f2b0a07b8b4bb69993168b3d88f8aef8b3de769a632cf4e8e9f73dbc08dfad"
+    },
+    {
+      "path": "timeseries_day1_fast.csv",
+      "bytes": 326127,
+      "sha256": "1e3f3877ae9e2f0510b43ea469ad0870bb7cf5589741a3841a935c9e570433a2"
+    },
+    {
+      "path": "timeseries_run_baseline.csv",
+      "bytes": 68382,
+      "sha256": "60d27547c7f8b01613231f718f8fa2a56b1e1a7b869f4f14f6ec86048f08e4e4"
+    },
+    {
+      "path": "timeseries_run_fast.csv",
+      "bytes": 36545,
+      "sha256": "360eb5685cb195dda17a73c24f96c06b3b6546756e7bb15aee6e51ad4b240fd8"
+    },
+    {
+      "path": "timeseries_run_infiltration.csv",
+      "bytes": 118862,
+      "sha256": "3f55c0725c439724eb558f9ac1287d464016336daefc0a178839d2cec4b7e96b"
+    }
+  ]
+}
