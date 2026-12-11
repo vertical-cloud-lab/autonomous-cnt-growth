@@ -180,6 +180,8 @@ and reviewed here; each JSON in [`out/stress/`](out/stress/) records its inputs,
   disc.
 - **Sanity checks:** a uniform 100 C gives zero stress in the free disc. The rim expands by alpha R dT to 0.5 %. The
   sleeve's own CTE mismatch adds 4.5 MPa at the seal and 1.3 MPa 2 mm inside it.
+- **Kovar's Poisson ratio** (0.317, from a distributor sheet seen only in search results): 0.28 and 0.35 move the glass
+  peak by +1.3 and -1.3 % (8.38 and 8.17 MPa) and the rim hoop by 0.1 %.
 - **Metal parts:** at steady 950 C the peak von Mises is 43 to 49 MPa in the Kovar and 20 to 54 MPa in the flange.
   Both sit at sharp corners of the reconstructed weld and change with the mesh, so they are not resolved. The same
   corners reach about 200 MPa at a uniform 100 C. That shows the reconstructed sleeve and weld are stiffer and
@@ -370,6 +372,8 @@ python3 simulation/thermal-fea/stress/viewport_stress.py --frd simulation/therma
     --mounts sleeve,free --levels "sleeve=2;free=2" --no-sanity
 python3 simulation/thermal-fea/stress/viewport_stress.py --field simulation/thermal-fea/out/cell/fine/h2ar60_950_bare_T.npz \
     --mounts sleeve,free --levels "sleeve=2;free=2" --no-sanity          # thermal-mesh check: writes h2ar60_950_bare_fine.json
+for nu in 0.28 0.35; do python3 simulation/thermal-fea/stress/viewport_stress.py --field simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare_T.npz \
+    --mounts sleeve --levels "sleeve=2" --no-sanity --kovar-nu $nu --tag _kovarnu${nu/./}; done          # Kovar Poisson ratio
 # glass band correction (needs h2ar60_950_bare and its vf_*_mc2000.vwf), then the corrected cell and stress
 python3 simulation/thermal-fea/cell/glass_sw.py --case h2ar60_950_bare --lam2 2.1
 python3 simulation/thermal-fea/cell/glass_sw.py --case h2ar60_950_bare --lam2 2.8

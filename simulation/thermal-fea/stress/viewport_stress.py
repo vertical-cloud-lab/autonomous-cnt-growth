@@ -896,11 +896,17 @@ def main():
                     help="submodel mesh levels per mount (level 3 of the sleeve and annulus, 100k+ nodes, is left out "
                          "to stay small next to the thermal runs)")
     ap.add_argument("--no-sanity", action="store_true", help="skip the uniform 100 C case")
+    ap.add_argument("--kovar-nu", type=float, help="sensitivity: Kovar's Poisson ratio (default 0.317, low confidence)")
+    ap.add_argument("--tag", default="", help="suffix for the output name (sensitivity runs)")
     ap.add_argument("--analytic-only", choices=sorted(ALT_WINDOWS), help="free-disc check of another window material "
                     "on this field (no FE); writes out/stress/analytic/<field>_<material>.json")
     a = ap.parse_args()
     t_start = time.time()
     T, name, meta = load_field(a)
+    if a.kovar_nu is not None:
+        MATERIALS["KOVAR"]["nu"] = a.kovar_nu
+        meta["kovar_nu_override"] = a.kovar_nu
+    name += a.tag
     cf = CellField(meta["level"], T)
     meta["mesh_hash"] = cf.mesh_hash
     if meta.get("expected_mesh_hash") and meta["expected_mesh_hash"] != cf.mesh_hash:
