@@ -518,10 +518,10 @@ tight_gates:
     nut_collar_radius_mm: 0.048
     envelope_volume_pct: 0.78
   fixed:
-  - 'arm end faces 9.144 mm from the center (was 8.3 from the p. 40 art): body flats max 0.99 mm -> 0.000 away from
-    edges'
-  - thread relief radius 4.477 (was 4.65), relief to the stop's plane and a 45 deg lead-in (was a thread from 0.98
-    mm behind it)
+  - 'arm end faces 0.844 mm farther from the center (the p. 40 art''s reading was short): body flats max 0.99 mm ->
+    0.000 away from edges'
+  - thread relief radius 0.173 mm smaller, the relief run to the stop's plane and a 45 deg lead-in (was a thread from
+    0.98 mm behind it)
   - 'to_part_frame: the run axis on the file''s (translate z 0, not the box-centering 0.018)'
   - CAD-true nut variant (nut='cad', NUT_CAD in _swagelok.py) for the file's hex, 0.064 mm smaller across flats
   exceptions:

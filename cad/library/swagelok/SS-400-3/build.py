@@ -11,9 +11,8 @@ stop; the p. 40 art read 8.3, +-0.5), the thread relief is 4.477 mm in radius an
 and the thread starts with a 45 deg lead-in there (the shared joint's relief, 4.65 mm to 0.98 mm behind the stop,
 is the p. 17 art's). Where the file contradicts the catalog, the default keeps the catalog: the nut is SS-402-1's
 9/16 in. hex (the file's hex is 0.064 mm smaller across flats, its collar matches its hex and its chamfers are
-shorter);
-drawing(nut="cad") is the CAD-true variant the fidelity checks compare (part.yaml build_kwargs). The assembly
-uses the default.
+shorter). drawing(nut="cad") is the CAD-true variant the fidelity checks compare (part.yaml build_kwargs); the
+assembly uses the default.
 Frame: run along X (ports 'a' at -X, 'b' at +X), branch 'c' along +Z, body flats normal to Y. Units: mm.
 
     python build.py --step /tmp/SS-400-3.step --render render.png
