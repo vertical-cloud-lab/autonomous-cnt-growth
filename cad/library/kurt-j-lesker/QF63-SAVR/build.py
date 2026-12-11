@@ -2,8 +2,8 @@
 
 Reconstruction 12 (KF and ISO hardware). Measured on Lesker's own CAD (the product page's 3D viewer model, decoded and
 measured in /tmp; never committed or rendered) and checked against Lesker's ISO technical note Table 1 (lip ID 66.8,
-web 0.154 in.). Three pieces: the inner ring (a 7.925 long lip, ID 66.388 with lead-in tapers to 66.80 at the ends,
-OD 69.59 with a 0.21 deep relief beside the web, and a 3.914 web), the O-ring (Lesker O-V336, AS568-336:
+web 0.154 in.). Three pieces: the inner ring (a 7.925 long lip, ID 66.802 and OD 69.596 as Lesker's DXF and STEP draw it (the
+viewer model's lead-in tapers and relief are gone, issue 48), and a 3.914 web), the O-ring (Lesker O-V336, AS568-336:
 2.850 x 0.210 in.) and the outer ring (OD 94.996, a 0.98 radius groove round its OD). Lesker's model is one merged
 shell, so the web's OD and the outer ring's ID lie inside the O-ring and cannot be measured: they are set (rule) so
 the O-ring, squeezed to the web thickness, fills 98 % of the gland between them.
@@ -32,13 +32,12 @@ WEB = 3.914          # 0.154 in. (Table 1; model): the closed ISO63 joint's face
 LIP_LEN = 7.925      # 0.312 in. (model)
 LIP_ID, LIP_OD = 66.802, 69.596     # at the lip ends (Table 1 prints 66.8 and 70 nominal); fits F0450XQF63's 70.004
 T2, H2 = WEB / 2, LIP_LEN / 2
-# inner ring (r, z), from the model's section (z from the mid-plane)
-INNER = [(33.399, -H2), (33.194, -2.3855), (33.194, 3.1815), (33.242, 3.2845), (33.399, H2),
-         (34.796, H2), (34.632, 3.7905), (34.583, 3.7645), (34.583, 2.3545), (34.663, 2.1115), (34.797, T2)]
+# inner ring (r, z): Lesker's DXF and VacuCAD STEP (issue 48) draw a plain lip, ID 2.630 in. and OD 2.740 in. over its
+# whole length; the 3D viewer's model had lead-in tapers (ID 66.388 between them) and a 0.21 relief beside the web
 WEB_R = 37.90        # web OD radius (rule: hidden in Lesker's merged model)
 OUTER_ID_R = 43.80   # outer ring ID radius (rule)
 OUTER_OD = 94.996    # (model)
-GROOVE = dict(center_r=47.503, radius=0.978)   # semicircular groove round the outer ring's OD (model)
+GROOVE = dict(center_r=OUTER_OD / 2, radius=0.978)   # semicircular groove round the OD (DXF arc 0.0385 in.; STEP)
 ORING = dict(center_r=40.843, cord=0.210 * 25.4)   # free cord as Lesker draws it: center diameter 81.69
 DATUMS = dict(mid_plane=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0],
                              note="installed between ISO63 faces at z = -gap/2 and +gap/2"),
@@ -47,24 +46,16 @@ DATUMS = dict(mid_plane=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0],
 
 
 def _inner():
-    top = INNER + [(WEB_R, T2), (WEB_R, -T2)]
-    bottom = [(34.797, -T2), (34.660, -2.1095), (34.583, -2.1535), (34.583, -3.5635), (34.796, -H2)]   # model, -z side
-    pts = top + bottom
-    return kf._rev(pts)
+    ri, ro = LIP_ID / 2, LIP_OD / 2
+    return kf._rev([(ri, -H2), (ri, H2), (ro, H2), (ro, T2), (WEB_R, T2), (WEB_R, -T2), (ro, -T2), (ro, -H2)])
 
 
 def _outer():
-    ro = OUTER_OD / 2
-    c, g = GROOVE["center_r"], GROOVE["radius"]
-    zg = math.sqrt(g ** 2 - (c - 47.498) ** 2)              # groove edges at r = 47.498
-    th0, th1 = math.atan2(-zg, 47.498 - c), math.atan2(zg, 47.498 - c)
-    n = 14                                                  # lower edge, through the bottom (r = c - g), upper edge
-    groove = [(c + g * math.cos(th0 + (th1 - 2 * math.pi - th0) * i / n),
-               g * math.sin(th0 + (th1 - 2 * math.pi - th0) * i / n)) for i in range(n + 1)]
-    pts = ([(OUTER_ID_R, -T2), (47.495, -T2), (47.204, -1.7615), (47.204, -1.0745)] + groove
-           + [(47.210, 1.0745), (47.204, 1.1725), (47.204, 1.8595), (47.272, 1.8725), (47.463, 1.9355), (ro - 0.002, T2),
-              (OUTER_ID_R, T2)])
-    return kf._rev(pts)
+    """Outer ring: plain OD 94.996 with a semicircular groove (r 0.978, centered on the OD) round it (DXF and STEP)."""
+    ro, g = OUTER_OD / 2, GROOVE["radius"]
+    n = 14
+    groove = [(ro - g * math.sin(math.pi * i / n), -g * math.cos(math.pi * i / n)) for i in range(n + 1)]
+    return kf._rev([(OUTER_ID_R, -T2), (ro, -T2)] + groove + [(ro, T2), (OUTER_ID_R, T2)])
 
 
 def _oring(installed: bool):
@@ -84,7 +75,13 @@ def own_parts(installed: bool = True) -> dict:
     return {"inner_ring": _inner(), "oring": _oring(installed), "outer_ring": _outer()}
 
 
-def reconstruction(installed: bool = True) -> cq.Workplane:
+def reconstruction(installed: bool = True, merged: bool = False) -> cq.Workplane:
+    """merged: one solid with the web running unbroken from the lip to the OD under the O-ring, the way Lesker's
+    STEP draws this ring (comparison only; the gland is hidden inside it)."""
+    if merged:
+        body = _inner().union(_outer()).union(kf._rev([(WEB_R - 0.1, -T2), (OUTER_ID_R + 0.1, -T2),
+                                                       (OUTER_ID_R + 0.1, T2), (WEB_R - 0.1, T2)]))
+        return body.union(_oring(installed))
     sol = []
     for w in own_parts(installed).values():
         sol += list(w.solids().vals())
