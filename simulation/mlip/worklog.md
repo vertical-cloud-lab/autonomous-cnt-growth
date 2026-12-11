@@ -1,0 +1,51 @@
+# Work log: machine-learned interatomic potentials (run 11)
+
+Newest at the top. Kept in this folder while the simulation wave's runs work in parallel; merge into
+[`../../worklog.md`](../../worklog.md) at integration (see [`HANDOFF.md`](HANDOFF.md), item 10).
+
+## 2026-12-11: resume run ([Actions run 48764322022](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48764322022))
+
+- **Asked for:** Sterling's "Run 11 resume: MLIPs" comment on [PR 42](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/42):
+  pick up where the first run died (07:20 UTC, partway through the benchmarks) without redoing what it
+  pushed. In order: finish the benchmarks (static suite for the remaining potentials, the C2H2
+  decomposition barrier on Fe(100) with the subsurface-geometry fix, DeepCNT-22's DFT test set for all
+  models), the error table with uncertainty, and the pick or a fine-tuning plan; the runner MD of carbon
+  supply on Fe55; complete ORC job scripts sized in L40S GPU-hours, and `orc/BRIEF.md` for the gated ORC
+  session. Try Edison once more; otherwise manual searches and full text through the lab Pi.
+- **Changed:** `simulation/mlip/` only. Commits 96f33df, 49280bf, f81e87f, 1f01e36, d0f6f46, 4a83dd0,
+  dff2440, 1f16541, f4d79e7, 198f90a, ed702f1, 6069f33, 3a7ce87, 4bdc86e, 3359f2a and the final commits
+  after them (manifests, final tables, this log).
+- **Found:**
+  <!-- found:start -->
+  <!-- found:end -->
+- **Working decisions (proposals, nothing approved):**
+  - The plain NEB for C2H2 → 2 CH did not converge (the CH fragment drifted 5.5 Å), so the barrier
+    comes from a constrained C-C drag (Lee et al. 2002's method): one CH pulled toward the next hollow,
+    0.1 Å steps, then 0.02 Å steps from the highest point to the snap. A climbing-image NEB started from
+    the drag frames collapsed onto the end states and is not used.
+  - The potential choice per job (README section 2): J1 DeepCNT-22; J1x ORB-v3-c-inf-MPA and
+    GRACE-2L-OMAT; J2 GRACE-2L-OMAT; J3 DeepCNT-22 and GRACE-2L-OMAT. GRACE models are under the
+    non-commercial Academic Software License.
+  - J1x was switched from ORB-v3-c-inf-OMAT (lowest force error on the test set) to ORB-v3-c-inf-MPA
+    (better carbon-on-iron values), plus GRACE-2L-OMAT to link J2 to J1.
+- **Blocked or not done:**
+  - Edison refused the key again (HTTP 403 at login, 10:41 UTC).
+  - The DeePMD-kit v3 SI (GPU timings for small systems) stopped at PMC's bot check from the runner and at a
+    reCAPTCHA through the lab Pi (12:13 UTC); not retried. J0 measures the speeds instead.
+  - UMA and eSEN are gated on Hugging Face (sign-in), so not benchmarked.
+  <!-- notdone:start -->
+  <!-- notdone:end -->
+- **Videos (unlisted):** [FOtW2JpmjLY](https://www.youtube.com/watch?v=FOtW2JpmjLY) and
+  [IDQ7El2zPKY](https://www.youtube.com/watch?v=IDQ7El2zPKY), for the playlist "Autonomous CNT growth
+  instrument: design progression" ([`results/videos.md`](results/videos.md)).
+
+## 2026-12-11: first run ([Actions run 48716237764](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48716237764))
+
+- **Asked for:** run 11 of the simulation wave: which machine-learned potentials can simulate CNT
+  nucleation, growth and catalyst deactivation on Fe with Fe-C-H chemistry at 700 to 900 °C, benchmarked
+  against DFT and experiment, then runner MD and GPU production on ORC.
+- **Changed:** `simulation/mlip/` only, commits e55567d, a081251, afb64aa and 67327e3 (fb5c7dc is an empty
+  commit from a faulty push helper).
+- **Done before it died at 07:20 UTC:** 19 candidate potentials set up (18 load; UMA gated), 146 reference
+  values (105 checked in the full text), an MLIP survey with 99 references, the static suite for 12
+  potentials, the Fe(100) subsurface-geometry fix, the first ORC drafts, and the README draft.

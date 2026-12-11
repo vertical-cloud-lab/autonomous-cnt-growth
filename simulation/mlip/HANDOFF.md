@@ -55,3 +55,6 @@ pass and for Rob and Sterling to accept or reject. Nothing here is decided.
    - Running run 8's chosen `ffield` through `bench/calculators.py` (an ASE `LAMMPSlib` entry; the
      `lammps` env exists) would put ReaxFF in the same error table.
    - Run 11 did not do it, to stay out of run 8's choice.
+
+10. **`worklog.md` (root)**: an entry for run 11's two sessions, from
+    [`worklog.md`](worklog.md) in this folder (kept here while the wave's runs work in parallel).

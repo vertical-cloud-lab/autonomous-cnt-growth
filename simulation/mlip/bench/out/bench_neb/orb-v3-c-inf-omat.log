@@ -20,3 +20,14 @@ W1211 12:20:03.483000 22465 torch/_dynamo/convert_frame.py:2061] [15/256]    fun
 W1211 12:20:03.483000 22465 torch/_dynamo/convert_frame.py:2061] [15/256]    last reason: None
 W1211 12:20:03.483000 22465 torch/_dynamo/convert_frame.py:2061] [15/256] To log all recompilation reasons, use TORCH_LOGS="recompiles".
 W1211 12:20:03.483000 22465 torch/_dynamo/convert_frame.py:2061] [15/256] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "CPU"
+   Kernel cache:
+     /home/runner/.cache/warp/1.20.0
+Module nvalchemiops.neighbors.neighbor_utils 76ba775 load on device 'cpu' took 24.32 ms  (cached)
+Module nvalchemiops.neighbors.naive 315579a load on device 'cpu' took 1.12 ms  (cached)
+orb-v3-c-inf-omat c2h2_ccd {'E_ads_initial': -2.2028907537460327, 'Ea': 0.6579341888427734, 'd_TS_A': 1.7403139487201742, 'max_at_end': False, 'dE_end_constrained': -0.9084968566894531, 'dE_end_released': -0.9104671478271484, 'd_CC_end_released_A': 2.9461731564564584, 'points_converged': 16, 'points': 16, 'method': 'drag', 'Ea_coarse': 0.6013240814208984, 'fine': [[1.74, 0.6579], [1.76, 0.3754]], 'Ea_fine': 0.6579341888427734, 'd_TS_fine_A': 1.7403139487201742, 'seconds': 908.0}
+orb-v3-c-inf-omat c2h4_ads {'E_ads_initial': -0.7686619758605957, 'seconds': 60.1}
+exit 0

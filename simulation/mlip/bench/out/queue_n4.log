@@ -5,3 +5,5 @@
 12:11:18 start bench_neb.py grace-2l-oam  --reactions c2h2_ccd,c2h4_ads --reactions c2h2_ccd
 12:13:34 end   bench_neb.py grace-2l-oam exit exit 0
 12:13:34 start bench_neb.py orb-v3-c-inf-omat  --reactions c2h2_ccd,c2h4_ads 
+12:30:02 end   bench_neb.py orb-v3-c-inf-omat exit exit 0
+12:30:02 start bench_neb.py mace-mpa-0-m  --reactions c2h2_ccd,c2h4_ads 

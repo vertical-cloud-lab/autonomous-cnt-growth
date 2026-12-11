@@ -88,8 +88,8 @@ A proposal, per job; nothing here is decided. The groups in the table are what e
 
 | Job | Proposed potential | Why | What it gets wrong | Check |
 |---|---|---|---|---|
-| J1 carbon supply (Fe-C, 10 to 160 ns per run) | **DeepCNT-22** | trained on DFT of CNT growth on Fe particles (optB86b-vdW); the lowest energy error on its own test set (13.9 meV/atom, same-composition configurations); in LAMMPS it is cheap enough for 100 ns runs (13 steps/s on one CPU core here) | bulk Fe-C, which it never saw: C solution energy in bcc Fe 1.80 eV (DFT 0.74), migration barrier 0.40 eV (0.86), bcc lattice constant 3 % short; no H. Its partitions are trends, not numbers | J1x: the same carbon supply with ORB-v3-c-inf-MPA (about 3 GPU-hours). Of the foundation potentials it has the best carbon-on-iron values (C on Fe(110) and C below the Fe(100) surface within tolerance; C solution energy in bcc Fe 0.89 eV against 0.74), an energy error on DeepCNT-22's test set second only to DeepCNT-22 (15 meV/atom) and a force error 0.01 eV/Å above the lowest. It is also the J2 candidate, so J1x checks that J2's potential gives J1's partition without H |
-| J2 C2H4 + H2 on Fe55 | **GRACE-2L-OMAT** (provisional until this run's last drags are in) | the only potential so far with the C2H2 C-C scission barrier on Fe(100) within tolerance (1.32 eV, DFT 1.25). That step turns adsorbed hydrocarbon into carbon, so it sets J2's carbon delivered per ns. C2H4 adsorption and H in bcc Fe are within tolerance too, and its Fe-C bulk score is the best (0.81); 28 ms per step on the L40S (assumed) | binds C2H2 0.85 eV too weakly (−1.98 against −2.83 eV), which barely matters in 0.5 ns (desorption at 1173 K still takes far longer); binds C on Fe surfaces 0.26 to 0.34 eV too weakly, so it may overstate how much surface carbon H removes; H on Fe(110) 0.10 eV too strong; C60 0.13 eV/atom too high against graphene. Academic Software License (non-commercial) | J1x with GRACE-2L-OMAT (J1's partition without H). The other candidates miss the barrier: ORB-v3-c-inf-MPA (0.68 eV) would break C-C about 500 times too fast at 1073 K, GRACE-2L-OAM (1.62 eV) about 50 times too slowly. GRACE-2L-OAM also binds C on Fe too strongly, so a J2 repeat with it (31 GPU-hours) would bracket the H question from the other side |
+| J1 carbon supply (Fe-C, 10 to 160 ns per run) | **DeepCNT-22** | trained on DFT of CNT growth on Fe particles (optB86b-vdW); the lowest energy error on its own test set (13.9 meV/atom, same-composition configurations); in LAMMPS it is cheap enough for 100 ns runs (13 steps/s on one CPU core here) | bulk Fe-C, which it never saw: C solution energy in bcc Fe 1.80 eV (DFT 0.74), migration barrier 0.40 eV (0.86), bcc lattice constant 3 % short; no H. Its partitions are trends, not numbers | J1x: the same carbon supply with two foundation potentials (about 3 GPU-hours each). ORB-v3-c-inf-MPA has the best carbon-on-iron values of them (C on Fe(110) and C below the Fe(100) surface within tolerance; C solution energy in bcc Fe 0.89 eV against 0.74), an energy error on DeepCNT-22's test set second only to DeepCNT-22 (15 meV/atom) and a force error 0.01 eV/Å above the lowest. GRACE-2L-OMAT is the J2 pick, so its J1x run checks that J2's potential gives J1's partition without H |
+| J2 C2H4 + H2 on Fe55 | **GRACE-2L-OMAT** (provisional until this run's last drags are in) | the only potential so far with the C2H2 C-C scission barrier on Fe(100) within tolerance (1.32 eV, DFT 1.25). That step turns adsorbed hydrocarbon into carbon, so it sets J2's carbon delivered per ns. C2H4 adsorption and H in bcc Fe are within tolerance too, and its Fe-C bulk score is the best (0.81); 28 ms per step on the L40S (assumed) | binds C2H2 0.85 eV too weakly (−1.98 against −2.83 eV), which barely matters in 0.5 ns (desorption at 1173 K still takes far longer); binds C on Fe surfaces 0.26 to 0.34 eV too weakly, so it may overstate how much surface carbon H removes; H on Fe(110) 0.10 eV too strong; C60 0.13 eV/atom too high against graphene. Academic Software License (non-commercial) | J1x with GRACE-2L-OMAT (J1's partition without H). The other candidates miss the barrier: the two ORB v3 conservative models (0.66 and 0.68 eV) would break C-C about 500 times too fast at 1073 K, GRACE-2L-OAM (1.62 eV) about 50 times too slowly. GRACE-2L-OAM also binds C on Fe too strongly, so a J2 repeat with it (31 GPU-hours) would bracket the H question from the other side |
 | J3 melting | **DeepCNT-22 and the J2 pick (GRACE-2L-OMAT)** | two potentials with independent training data; if both put the solid-liquid change at the same temperature, that is the number | DeepCNT-22's Fe surface energies are 25 % high and its bulk modulus 15 % low | the carbon-free particle melts within 100 K of the runner's estimate, and carbon lowers the melting point (`orc/README.md`) |
 
 **Fine-tuning plan** (only if Rob wants a mechanism aim; each stage has a gate before the next):
@@ -97,7 +97,7 @@ A proposal, per job; nothing here is decided. The groups in the table are what e
 - **Why it would be needed.** No tested potential handles Fe-C-H at DFT accuracy.
   - The foundation potentials are systematically soft where growth is decided. The best of them put
     the C migration barrier in bcc Fe at 0.67 to 0.73 eV against 0.86 eV, so carbon diffuses 4 to 8
-    times too fast at 800 °C. The rest go down to 0.25 eV. Nine of the 16 bulk moduli are 20 to 75 %
+    times too fast at 800 °C. The rest go down to 0.25 eV. Nine of the 18 bulk moduli are 21 to 73 %
     below the 198 GPa reference.
   - This is the pattern Deng et al. found in universal potentials and corrected by fine-tuning on a
     handful of high-energy structures (npj Comput. Mater. 11, 9 (2025), doi:10.1038/s41524-024-01500-6;
@@ -219,8 +219,11 @@ is the ready-to-post brief for the approval-gated ORC session (named in words on
 | J3 melting (6 tasks) | solid, surface-melted or liquid at growth temperatures, with 0, 10 and 17 at% C | DeepCNT-22 and GRACE-2L-OMAT | 9 |
 | **Total** | | | **about 220** |
 
-These are estimates before J0, from the runner's speeds scaled by published GPU speedups
-([`orc/size_jobs.py`](orc/size_jobs.py)); `orc_mlip.sh size` redoes the table from J0's measured speeds.
+These are estimates before J0 ([`orc/size_jobs.py`](orc/size_jobs.py)). The foundation potentials' GPU
+speeds are published per-family throughputs ([`literature/survey.md`](literature/survey.md), section 4).
+DeepCNT-22's LAMMPS speed on the L40S (2.5 ms per step for one 65-atom run) is an assumption: the
+published DeePMD speeds are for large systems (survey, section 4), and the small-system timings sat
+behind a bot check (section 8). `orc_mlip.sh size` redoes the table from J0's measured speeds.
 The brief lets the gated session start J0 and then three small slices on its own (J1a, J3 and J1x, about
 26 GPU-hours, each only if J0's rescaled cost stays under a cap). J1b, J1c and J2 (about 190 GPU-hours)
 wait for Sterling's go-ahead. The LAMMPS input for J1 ran on the runner's CPU with the DeePMD plugin
@@ -332,4 +335,4 @@ not committed. The `.extxyz` trajectories in `md/out/` are the runner's frames.
 
 Run 11 edited only `simulation/mlip/`. [`HANDOFF.md`](HANDOFF.md) lists the changes it proposes elsewhere
 (`plan.md` row K, the ORC hand-off table, SQ-01's measurements, a project risk, a decision, a question for
-Rob, and run 8's ReaxFF in the same table).
+Rob, run 8's ReaxFF in the same table, and a root work-log entry from [`worklog.md`](worklog.md)).
