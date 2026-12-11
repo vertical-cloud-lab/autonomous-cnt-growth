@@ -14,8 +14,12 @@ inlet end-cap face, where the model's outer boundary switches from the furnace p
 axial gradient there is set by that switch (the end-cap brackets in README section 4 move it) and is reported only
 as a pointer to where a transient analysis should look.
 
-This covers the steady state only. A cold-gas step into a hot tube, or heating the furnace with gas flowing, gives a
-larger transient difference, which is what MTI's limit is about; it is not modeled here.
+The steady state is computed from the CFD. For the transient MTI's limit is presumably about (room-temperature gas
+switched into a tube already at the set point), a one-dimensional bound is added: the wall's Biot number h t/k is
+below 0.15, so the drop across it follows the inner heat flux quasi-steadily, dT = h (T_set - 25 C) t / k_quartz,
+with h the developed laminar film coefficient (Nu 3.66, gas conductivity from Cantera at the film temperature) and,
+as an upper bound for the entry region, 100 W/m2K. Axial gradients and the furnace's own heating rate are not
+included.
 
 Usage: python tube/quartz_stress.py   (writes tube/out/quartz_stress.json and prints a table)
 """
@@ -46,6 +50,24 @@ def main() -> None:
                               "axial_gradient_max_K_per_mm": round(float(g[j]), 2),
                               "axial_gradient_at_x_mm": round(float(d["x_mm"][j]), 1)}
         print(f"{name:38s} {dT[i]:15.1f} {d['x_mm'][i]:9.1f} {sig:12.2f} {g[j]:21.2f}")
+    # one-dimensional bound for a step of room-temperature BYU A gas into a tube at the set point
+    import cantera as ct
+    gas = ct.Solution("gri30.yaml", transport_model="mixture-averaged")
+    k_q, t_w, d_in = 1.9, 2.25e-3, 20.5e-3
+    out["cold_gas_step_bound"] = {}
+    print("\ncold-gas step into a hot tube (1D bound): set point, h developed, dT, stress; h 100 W/m2K: dT, stress")
+    for t_set in (750.0, 1000.0):
+        gas.TPX = 0.5 * (t_set + 25.0) + 273.15, ct.one_atm, {"H2": 500.0, "C2H4": 700.0}
+        h_dev = 3.66 * gas.thermal_conductivity / d_in
+        row = {}
+        for tag, h in (("developed", h_dev), ("entry_bound_100", 100.0)):
+            dT = h * (t_set - 25.0) * t_w / k_q
+            row[tag] = {"h_W_m2K": round(h, 1), "wall_dT_K": round(dT, 1),
+                        "radial_stress_MPa": round(E * ALPHA * dT / (2 * (1 - NU)) / 1e6, 2)}
+        out["cold_gas_step_bound"][f"{t_set:g}C"] = row
+        print(f"{t_set:6.0f} C  {h_dev:5.1f} W/m2K  {row['developed']['wall_dT_K']:5.1f} K  "
+              f"{row['developed']['radial_stress_MPa']:5.2f} MPa;  {row['entry_bound_100']['wall_dT_K']:5.1f} K  "
+              f"{row['entry_bound_100']['radial_stress_MPa']:5.2f} MPa")
     (HERE / "out" / "quartz_stress.json").write_text(json.dumps(out, indent=1))
 
 

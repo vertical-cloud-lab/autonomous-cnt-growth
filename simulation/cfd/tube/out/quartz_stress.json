@@ -92,5 +92,31 @@
    "axial_gradient_max_K_per_mm": 21.32,
    "axial_gradient_at_x_mm": -640.1
   }
+ },
+ "cold_gas_step_bound": {
+  "750C": {
+   "developed": {
+    "h_W_m2K": 25.4,
+    "wall_dT_K": 21.8,
+    "radial_stress_MPa": 0.52
+   },
+   "entry_bound_100": {
+    "h_W_m2K": 100.0,
+    "wall_dT_K": 85.9,
+    "radial_stress_MPa": 2.05
+   }
+  },
+  "1000C": {
+   "developed": {
+    "h_W_m2K": 30.4,
+    "wall_dT_K": 35.1,
+    "radial_stress_MPa": 0.84
+   },
+   "entry_bound_100": {
+    "h_W_m2K": 100.0,
+    "wall_dT_K": 115.5,
+    "radial_stress_MPa": 2.75
+   }
+  }
  }
 }

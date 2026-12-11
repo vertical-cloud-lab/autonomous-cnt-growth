@@ -22,7 +22,8 @@ in section 1; how to rerun is in section 3.
   coupon centered gives 11 K.
 - A purge spread over the open viewport window does not keep the cell's gas off it (200 sccm leaves 63 % tube gas
   at the window, 600 sccm 28 %); a purged sleeve, or feeding the process gas through the viewport, would.
-- The quartz's steady thermal stress is below 1 MPa at every flow; MTI's flow limit is about transients.
+- The quartz's thermal stress from the gas is below 1 MPa in steady state at every flow and below 3 MPa for a
+  sudden step of cold gas into a hot tube, against about 50 MPa strength; what MTI's flow limit protects is open.
 
 ## 1. Results
 
@@ -59,9 +60,12 @@ the bracket is the 5th to 95th percentile over parcels.
   parcels, 5th to 95th percentile), which sets the delay of a gas switch at the mass flow controllers (REQ-304).
 - **Quartz stress, steady state** ([`tube/out/quartz_stress.json`](tube/out/quartz_stress.json)): the largest drop
   across the quartz wall is at the furnace's inlet end cap, 20 K at 200 sccm and 28 K at 1200 sccm (750 °C; 30 and
-  40 K at 1000 °C), a radial thermal stress below 1 MPa against a design tensile strength of about 50 MPa. So the
-  steady flow is not what MTI's "<200 SCCM" thermal-shock limit for this tube is about; transients (cold gas into a
-  hot tube, heating with gas flowing) are, and they were not modeled.
+  40 K at 1000 °C), a radial thermal stress below 1 MPa against a design tensile strength of about 50 MPa. A
+  one-dimensional bound for room-temperature gas switched into a tube already at 1000 °C gives 35 K across the wall
+  with the developed film coefficient and 116 K (2.8 MPa) with an entry-region upper bound of 100 W/m²K: fused
+  quartz's small expansion (0.55e-6 /K) keeps the gas-driven stress an order of magnitude below its strength. What
+  MTI's "<200 SCCM" limit for this tube protects is therefore not clear from the gas side (heating rate, end seals,
+  or uneven furnace heating are candidates); the axial gradients and the furnace's own transient were not modeled.
 
 ### 1.2 Buoyancy in the horizontal tube (3D check)
 
