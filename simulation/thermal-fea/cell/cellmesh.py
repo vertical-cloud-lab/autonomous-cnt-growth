@@ -1,6 +1,6 @@
-"""Mesh the cell geometry with gmsh: linear tets (C3D4), a size field fine at the stage and the viewport glass.
-
-    python3 mesh.py --level medium --out ../out/cell/mesh_medium.npz
+"""Mesh the cell geometry with gmsh: quadratic tets (C3D10, straight-sided), a size field fine at the stage and the
+viewport glass. Meshing runs on one thread so that the same level always gives the same mesh (the view factors
+are reused between cases by mesh hash). Called by run.py; no command line of its own.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ POST = ("POSTS", "CONNECTOR")
 GLASS = ("VP_GLASS", "VP_KOVAR")
 
 
-def make(level: str, with_carrier=True, threads=4, order=2):
+def make(level: str, with_carrier=True, threads=1, order=2):
     L = LEVELS[level]
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)

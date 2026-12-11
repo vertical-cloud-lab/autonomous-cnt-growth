@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import platform
 import subprocess
 import sys
@@ -85,8 +86,8 @@ def tab(vals, T=(300.0, 800.0, 1200.0)):
 
 
 def excluded(c_mm):
-    """Faces left out of the cavity radiation: the inlet and exhaust channels beyond the cross's flange faces and
-    the top nipple; their openings radiate to the sink at room temperature (README)."""
+    """Channel faces (inlet and exhaust beyond the cross's flange faces, the top nipple). Kept in the cavity since
+    the first test (their removal left the cavity open: 28 % of the heat went to the sink); used for reporting."""
     return c_mm[0] < -G.C - 1 or c_mm[0] > G.C + 1 or c_mm[2] > G.C + G.TF + 1
 
 
@@ -123,8 +124,7 @@ class Model:
                 for eid, f in ccx.surface_faces(tris, self.fidx, side_of={solid}):
                     area, corner, _ = self.face_geom(eid, f)
                     cm = np.mean([self.xyz[n] for n in corner], axis=0)
-                    if not excluded(cm):
-                        self.cav.append((eid, f, solid))
+                    self.cav.append((eid, f, solid))
             elif "AIR" in (a, b):
                 solid = a if b == "AIR" else b
                 for eid, f in ccx.surface_faces(tris, self.fidx, side_of={solid}):
@@ -154,9 +154,27 @@ class Model:
         for eid, f, turn in self.coil:
             self.coil_area[turn] = self.coil_area.get(turn, 0.0) + self.face_geom(eid, f)[0]
 
+    def export_faces(self, path: Path):
+        """Cavity faces in CalculiX's load order (element, then label) for fea/viewfactors.py: shared corner vertices
+        (mm), the normal into the gas (CalculiX's outward normal of the solid's face) and the area."""
+        faces = sorted(self.cav, key=lambda t: (t[0], t[1]))
+        corners = [self.face_geom(e, f)[1] for e, f, _ in faces]
+        ids = sorted({n for c in corners for n in c})
+        pos = {n: i for i, n in enumerate(ids)}
+        verts = np.array([self.xyz[n] for n in ids])
+        tri = np.array([[pos[n] for n in c] for c in corners])
+        p0, p1, p2 = verts[tri[:, 0]], verts[tri[:, 1]], verts[tri[:, 2]]
+        cr = np.cross(p1 - p0, p2 - p0)
+        area = 0.5 * np.linalg.norm(cr, axis=1)
+        normals = -cr / (2 * area)[:, None]           # TET_FACES order turns into the solid; CalculiX's normal is outward
+        np.savez(path, verts=verts, faces=tri, normals=normals, area=area,
+                 eid=np.array([e for e, _, _ in faces]), face=np.array([f for _, f, _ in faces]),
+                 part=np.array([p for _, _, p in faces]))
+        return len(faces)
+
     def write(self, job: Path, case: dict, gas_tab: dict, vf: str):
         """vf: 'write' (compute and save view factors), or the path of a .vwf to read."""
-        mesh_file = job.parent / f"mesh_{self.level}.inp"
+        mesh_file = job.parent / f"mesh_{self.level}_{self.mesh_hash}.inp"      # by hash: never a stale mesh
         if not mesh_file.exists():
             ccx.write_mesh(mesh_file, self.nodes, self.elems)
         eps = EPS_SOOT if case.get("soot") else EPS_CLEAN
@@ -236,6 +254,11 @@ class Model:
                 e_out = EPS_OUT.get(PART_MAT[solid], 0.3)
                 fh.write(f"{eid}, R{f}, {T_ROOM}, {e_out}\n")
             plate_mo = case.get("plate_mo", True)
+            # The gas region is closed by solids on every side, so each face's view factors must sum to 1. The default
+            # view factors are ray traced and closed (fea/viewfactors.py; the file's environment share is 0, so the
+            # sink temperature has no effect). With CalculiX's own ("ccx_open") the shortfall goes to a sink at room
+            # temperature; "ccx_scaled" uses its row scaling to 1 (negative sink temperature, postview.f).
+            t_cav = -1.0 if case.get("vf_method", "mc") == "ccx_scaled" else T_ROOM
             for eid, f, solid in self.cav:
                 e = eps[PART_MAT[solid]]
                 if plate_mo and solid == "PLATE":
@@ -243,7 +266,7 @@ class Model:
                     cm = np.mean([self.xyz[n] for n in corner], axis=0)
                     if math.hypot(cm[0], cm[1]) < G.SHIELD_R and cm[2] > -40.0:
                         e = eps["moly_foil"]             # the lower Mo shield lies on the plate there
-                fh.write(f"{eid}, R{f}CR, {T_ROOM}, {e}\n")
+                fh.write(f"{eid}, R{f}CR, {t_cav}, {e}\n")
             if vf == "write":
                 fh.write("*VIEWFACTOR, WRITE\n")
             elif vf:
@@ -325,7 +348,7 @@ class Model:
                 q_conv += H_AIR * area * (Tm - T_ROOM)
         r["energy_W"] = dict(heater=round(P, 2), coil=round(q_coil, 2), outside_convection=round(q_conv, 2),
                              outside_radiation=round(q_rad, 2),
-                             to_sink_and_error=round(P - q_coil - q_conv - q_rad, 2))
+                             residual=round(P - q_coil - q_conv - q_rad, 2))      # sink share (if open) plus error
         r["coil_water_rise_K"] = round(q_coil / (COIL_LPM / 60 * 4182.0), 3)
         return r
 
@@ -338,7 +361,7 @@ def run_case(model: Model, name: str, case: dict, gas_tab: dict, vf: str, thread
     info = ccx.run_ccx(job, threads=threads, timeout=6 * 3600)
     res = ccx.read_frd(job.with_suffix(".frd"))["NDTEMP"]
     tots = [x for x in ccx.read_dat_totals(job.with_suffix(".dat")) if x["set"] == "NELEM"]
-    out = dict(case=name, level=model.level, mesh=model.info, mesh_hash=model.mesh_hash, nodes=len(model.nodes),
+    out = dict(case=name, level=model.level, mesh=model.info, mesh_hash=model.mesh_hash, nodes=len(model.nodes), view_factors=vf,
                radiating_faces=len(model.cav), coil_faces=len(model.coil), inputs=case, ccx=info)
     if case.get("transient"):
         hist = []
@@ -378,7 +401,32 @@ CASES = {
              ("infil_900_bare_RH", base(gas="infil", T_set_C=900.0, f_conv="RH"))],
     "soot": [("h2ar60_950_bare_soot", base(soot=True)), ("infil_900_bare_soot_RH", base(gas="infil", T_set_C=900.0, soot=True, f_conv="RH"))],
     "alumina96": [("h2ar60_950_bare_al96", base(k_scale={"alumina": 0.75}))],
+    "ccxvf": [("h2ar60_950_bare_ccx_open", base(vf_method="ccx_open")),
+              ("h2ar60_950_bare_ccx_scaled", base(vf_method="ccx_scaled"))],
+    "rays": [("h2ar60_950_bare_r500", base(rays=500)), ("h2ar60_950_bare_r8000", base(rays=8000))],
 }
+
+
+PY312 = os.environ.get("RUN1_PY312", "/tmp/venv312/bin/python")      # Python 3.12 with trimesh and embreex
+
+
+def view_factor_file(model: "Model", case: dict, rays_default: int) -> str:
+    """Name of the .vwf the case reads (in the job directory), creating it if needed; 'write' for CalculiX's own."""
+    d = OUT / model.level
+    method = case.get("vf_method", "mc")
+    if method != "mc":
+        f = d / f"vf_{model.mesh_hash}_{method}.vwf"
+        return f.name if f.exists() else "write"
+    rays = case.get("rays", rays_default)
+    f = d / f"vf_{model.mesh_hash}_mc{rays}.vwf"
+    if not f.exists():
+        faces = d / f"faces_{model.mesh_hash}.npz"
+        model.export_faces(faces)
+        t0 = time.time()
+        subprocess.run([PY312, str(HERE.parent / "fea" / "viewfactors.py"), "--faces", str(faces), "--out", str(f),
+                        "--rays", str(rays), "--json", str(d / f"vf_{model.mesh_hash}_mc{rays}.json")], check=True)
+        print(f"[{time.strftime('%H:%M:%S')}] view factors ({rays} rays per face): {time.time() - t0:.0f} s", flush=True)
+    return f.name
 
 
 def main():
@@ -386,23 +434,24 @@ def main():
     ap.add_argument("--level", default="medium")
     ap.add_argument("--cases", default="baseline")
     ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--only", default="", help="comma-separated case names within the groups")
+    ap.add_argument("--rays", type=int, default=2000, help="Monte Carlo rays per face for the view factors")
     a = ap.parse_args()
     gas_tab = json.loads((OUT / "gas_tables.json").read_text())
     model = Model(a.level)
     print(f"[{time.strftime('%H:%M:%S')}] mesh {a.level}: {len(model.nodes)} nodes, {len(model.cav)} radiating faces, "
           f"{len(model.out)} outside faces, {len(model.coil)} coil faces, setup {model.info['setup_s']} s", flush=True)
-    vf_file = OUT / a.level / f"vf_{model.mesh_hash}.vwf"
     for group in a.cases.split(","):
         for name, case in CASES[group]:
-            if case.get("f_conv") == "RH":
-                case = dict(case, f_conv=gas_tab["gases"][case["gas"]]["raithby_hollands"][str(int(case["T_set_C"]))]["ratio"])
-            vf = "write" if not vf_file.exists() else vf_file.name
+            if a.only and name not in a.only.split(","):
+                continue
+            vf = view_factor_file(model, case, a.rays)
             t0 = time.time()
             out = run_case(model, name, case, gas_tab, vf, a.threads)
             if vf == "write":
                 src = OUT / a.level / f"{name}.vwf"
                 if src.exists():
-                    src.rename(vf_file)
+                    src.rename(OUT / a.level / f"vf_{model.mesh_hash}_{case['vf_method']}.vwf")
             r = out["result"]
             print(f"[{time.strftime('%H:%M:%S')}] {name}: {time.time() - t0:.0f} s | P {r['energy_W']['heater']:.1f} W | "
                   f"substrate {r.get('substrate', {}).get('center')} C | glass {r['glass']['max']} C (dT {r['glass']['dT_max_min']}) | "
