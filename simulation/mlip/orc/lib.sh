@@ -10,6 +10,7 @@ mlip_paths() {  # M (this folder's parent), W (work directory on ORC), C (this c
     CAMPAIGN=${CAMPAIGN:-prod1}
     C=$W/campaigns/$CAMPAIGN
     export REPO MLIP_WORK="$W" CAMPAIGN
+    export PYTHONDONTWRITEBYTECODE=1   # no __pycache__ in run directories: a .pyc holds the source's absolute path
     PROV=(python3 -I "$M/orc/provenance.py")
 }
 

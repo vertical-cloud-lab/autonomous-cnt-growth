@@ -221,11 +221,11 @@ def run_all(max_loops: int = 1000) -> int:
 
 
 # ---------------------------------------------------------------------------------------------- squeue / sacct
-def parse(argv: list[str]) -> dict:
+def parse(argv: list[str], flags=("-h", "--noheader", "-r", "--array", "--me")) -> dict:
     o, i = {}, 0
     while i < len(argv):
         a = argv[i]
-        if a in ("-h", "--noheader", "-r", "--array", "--me", "-X", "-n", "-P", "--parsable2"):
+        if a in flags:
             o[a] = True
         elif "=" in a and a.startswith("--"):
             k, v = a.split("=", 1)
@@ -270,7 +270,7 @@ def squeue(argv: list[str]) -> int:
 
 
 def sacct(argv: list[str]) -> int:
-    o = parse(argv)
+    o = parse(argv, ("-X", "-n", "--noheader", "-P", "--parsable2", "--allusers", "-a"))
     fields = (o.get("-o") or o.get("--format") or "JobID,JobName,State,ExitCode").split(",")
     ids = set((o.get("-j") or o.get("--jobs") or "").split(",")) - {""}
     sep = "|" if "-P" in o or "--parsable2" in o else " "

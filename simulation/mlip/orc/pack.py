@@ -218,8 +218,12 @@ def cmd_pack(a) -> int:
     # the candidates, per job
     todo: dict[str, list[tuple[str, Path, dict]]] = {}
     skipped_runs = []
+    caches = 0
     for p in files:
         if p.name.endswith((".scrub", ".tmp")) or p == man_path:
+            continue
+        if p.suffix == ".pyc" or "__pycache__" in p.parts:
+            caches += 1   # Python's bytecode cache: rebuilt from the source, and it holds absolute paths
             continue
         rel = p.relative_to(cdir).as_posix()
         rd = next((q for q in p.parents if q in runs), None)
@@ -316,12 +320,15 @@ def cmd_pack(a) -> int:
     write_csv(man_path, manifest + new_rows, MANIFEST_COLS)
     write_csv(out / "bundles.csv", bundles + made, BUNDLE_COLS)
     shutil.copyfile(man_path, out / "MANIFEST.csv")
-    left = sum(1 for r in new_rows if r["note"].startswith("left out"))
-    print(f"pack {campaign}: {len(made)} new bundle(s), {len(new_rows)} new file rows ({left} left out), "
-          f"{len(skipped_runs)} run(s) not finished yet (a later pack takes them)")
+    left = [r for r in new_rows if r["note"].startswith("left out")]
+    print(f"pack {campaign}: {len(made)} new bundle(s), {len(new_rows)} new file rows ({len(left)} left out), "
+          f"{len(skipped_runs)} run(s) not finished yet (a later pack takes them), {caches} bytecode cache "
+          f"file(s) skipped")
     for rd in skipped_runs:
         print(f"  not finished: {rd.relative_to(cdir).as_posix()} ({runs[rd].get('state') or 'running'})")
-    return 1 if left else 0
+    for r in left:   # they stay on ORC only; the manifest and DATA.md list them
+        print(f"  WARNING left out: {r['path']} ({r['note']})")
+    return 0
 
 
 # --------------------------------------------------------------------------------------------------- on the runner
@@ -429,7 +436,7 @@ def cmd_fetch(a) -> int:
         print("fetch runs on the runner, where the ORC connection is open (ssh -O check orc failed)")
         return 2
     remote = f"{a.remote}/fetch/{camp}"
-    tmp = Path(a.tmp or os.environ.get("RUNNER_TEMP", "/tmp")) / "orc-fetch" / camp
+    tmp = Path(a.tmp) / camp if a.tmp else Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "orc-fetch" / camp
     tmp.mkdir(parents=True, exist_ok=True)
     for f in ("bundles.csv", "MANIFEST.csv"):
         scp(f"{remote}/{f}", tmp / f"orc-{f}")
@@ -499,8 +506,9 @@ def cmd_fetch(a) -> int:
             rec.update(age_file=enc.name, age_bytes=enc.stat().st_size, age_sha256=sha256(enc),
                        artifact=f"run {run_id}, orc-data-{slot.split('-')[1]}")
             if onedrive:
-                r = subprocess.run([sys.executable, "-I", str(Path(__file__).with_name("onedrive_upload.py")),
-                                    str(enc)], capture_output=True, text=True)
+                py = os.environ.get("ONEDRIVE_PYTHON", sys.executable)   # a Python with Playwright
+                r = subprocess.run([py, "-I", str(Path(__file__).with_name("onedrive_upload.py")), str(enc)],
+                                   capture_output=True, text=True)
                 ok = r.returncode == 0
                 rec["onedrive"] = f"uploaded {utc()}" if ok else ""
                 print(f"{b['bundle']}: OneDrive copy {'uploaded' if ok else 'failed: ' + r.stdout.strip()[-200:]}")
@@ -571,7 +579,7 @@ def main(argv=None) -> int:
     p = sub.add_parser("pack")
     p.add_argument("campaign_dir")
     p.add_argument("--out", required=True)
-    p.add_argument("--max-bytes", type=float, default=4.5e9)
+    p.add_argument("--max-bytes", type=float, default=float(os.environ.get("PACK_MAX_BYTES", 4.5e9)))
     p.add_argument("--all", action="store_true", help="also unfinished runs, as a snapshot")
     p.add_argument("--level", type=int, default=6)
     p.add_argument("--threads", type=int, default=4)
@@ -579,9 +587,9 @@ def main(argv=None) -> int:
     f.add_argument("campaign")
     f.add_argument("--remote", default=os.environ.get("ORC_WORK_REL", "cnt_hpc/mlip"),
                    help="the work directory on ORC, relative to the home directory")
-    f.add_argument("--results")
-    f.add_argument("--outbox")
-    f.add_argument("--tmp")
+    f.add_argument("--results", default=os.environ.get("MLIP_RESULTS"))
+    f.add_argument("--outbox", default=os.environ.get("ORC_OUTBOX"))
+    f.add_argument("--tmp", default=os.environ.get("ORC_FETCH_TMP"))
     f.add_argument("--repo-budget", type=float, default=45e6)
     f.add_argument("--reserve", type=float, default=4e9, help="bytes left free on the runner")
     f.add_argument("--slots", type=int, default=12, help="artifact slots in workflow-artifacts.yml")

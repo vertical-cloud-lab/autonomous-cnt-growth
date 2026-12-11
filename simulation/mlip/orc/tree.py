@@ -66,7 +66,7 @@ def summary(s: dict, array: str) -> str:
         return "no state from Slurm (not submitted, or older than sacct keeps)"
     n = len(s["tasks"])
     parts = [f"{k} {v}" if n > 1 else k for k, v in sorted(c.items(), key=lambda kv: -kv[1])]
-    txt = (f"{n} tasks: " if n > 1 or array not in ("", "none") else "") + ", ".join(parts)
+    txt = (f"{n} task{'s' if n > 1 else ''}: " if n > 1 or array not in ("", "none") else "") + ", ".join(parts)
     if s["reasons"]:
         txt += " (" + ", ".join(f"{r}" for r in s["reasons"]) + ")"
     if s["exit"]:

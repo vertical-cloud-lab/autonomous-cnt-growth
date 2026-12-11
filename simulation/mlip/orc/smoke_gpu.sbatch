@@ -8,7 +8,8 @@
 #   4. each foundation potential's MD speed on the J2 system, Fe55 + 30 C2H4 + 20 H2 (275 atoms), 400 steps
 #      (gas_<model>.log).
 # throughput.json collects 3 and 4; orc_mlip.sh size turns it into the GPU-hour table for J1 to J3. Every step runs
-# even if one before it failed, and the job fails if any did.
+# even if one before it failed, and the job fails if any did. PROVENANCE.json records the job (lib.sh), with one
+# environment lock per conda environment it used (env_lock-<hash>.txt).
 #   orc_mlip.sh smoke        (sets REPO and OUT)
 #SBATCH --job-name=mlip-smoke
 #SBATCH --gpus=l40s:1
@@ -18,7 +19,11 @@
 #SBATCH --output=logs/%x_%j.out
 set -uo pipefail
 : "${REPO:?orc_mlip.sh sets REPO}" "${OUT:?orc_mlip.sh sets OUT}"
-M=$REPO/simulation/mlip; W=${MLIP_WORK:-$HOME/cnt_hpc/mlip}
+source "$REPO/simulation/mlip/orc/lib.sh"
+export CAMPAIGN=smoke
+mlip_paths
+export MLIP_SCRIPT=$M/orc/smoke_gpu.sbatch MLIP_TIME_LIMIT
+MLIP_TIME_LIMIT=$(hms "$(time_left_s)")
 export DEVICE=cuda DEEPCNT_PB=$W/models/deepcnt-22.pb TF_FORCE_GPU_ALLOW_GROWTH=true TF_CPP_MIN_LOG_LEVEL=2 \
        OMP_NUM_THREADS=1 DP_INTRA_OP_PARALLELISM_THREADS=1 DP_INTER_OP_PARALLELISM_THREADS=1
 # No TF32: DeepCNT-22 is a float32 TensorFlow model, and TensorFlow's default TF32 matmuls on the L40S moved its
@@ -28,6 +33,11 @@ export NVIDIA_TF32_OVERRIDE=${NVIDIA_TF32_OVERRIDE:-0}
 mkdir -p "$OUT"; cd "$OUT" || exit 1
 module load miniforge3; eval "$(conda shell.bash hook)"
 fail=0
+prov_begin "$OUT" smoke --input "$M/orc/energy_check.py" "$M/orc/ref_energies.json" "$M/orc/ref_structures.extxyz" \
+    "$M/orc/in.csupply.lmp" "$M/orc/make_data.py" "$M"/md/*.py "$M"/bench/*.py "$M/orc/smoke_gpu.sbatch" \
+    "$M/orc/lib.sh" "$W/models/models.json" "$DEEPCNT_PB"
+declare -A LOCKED=()
+lock_env() { [ -n "${LOCKED[$1]:-}" ] || { prov_lock "$OUT" "mlip-$1"; LOCKED[$1]=1; }; }
 echo "job $SLURM_JOB_ID on $(hostname -s)"
 
 echo "== 1. GPU"
@@ -43,7 +53,8 @@ for pair in ${MODELS_J0:-deepmd:deepcnt-22 orb:orb-v3-c-inf-mpa orb:orb-v3-c-inf
             sevenn:7net-mf-ompa-omat sevenn:7net-omni-mpa mace:mace-matpes-pbe-0 mace:mace-mpa-0-m}; do
   env=${pair%%:*}; model=${pair#*:}
   if conda activate "mlip-$env"; then
-    python -I "$M/orc/energy_check.py" --model "$model" --check "energy_$model.json" 2>&1 | grep -E "PASS|FAIL|Error" \
+    lock_env "$env"
+    prov_run "$OUT" python -I "$M/orc/energy_check.py" --model "$model" --check "energy_$model.json" 2>&1 | grep -E "PASS|FAIL|Error" \
       || { echo "$model: energy check did not run"; fail=1; }
     # a FAIL fails the step too (job 16288276 printed "all steps passed" over DeepCNT-22's FAIL)
     python3 -c "import json, sys; sys.exit(0 if json.load(open(sys.argv[1]))['pass'] else 1)" "energy_$model.json" \
@@ -75,7 +86,8 @@ for pair in ${MODELS_J2:-orb:orb-v3-c-inf-mpa orb:orb-v3-c-inf-omat grace:grace-
             sevenn:7net-mf-ompa-omat sevenn:7net-omni-mpa mace:mace-matpes-pbe-0 mace:mace-mpa-0-m}; do
   env=${pair%%:*}; model=${pair#*:}
   conda activate "mlip-$env" || { fail=1; continue; }
-  timeout 1200 python md_src/gas.py --model "$model" --T 1073 --nfe 55 --n-c2h4 30 --n-h2 20 --box 25 --ps 0.3 --dt 0.75 \
+  lock_env "$env"
+  prov_run "$OUT" timeout 1200 python md_src/gas.py --model "$model" --T 1073 --nfe 55 --n-c2h4 30 --n-h2 20 --box 25 --ps 0.3 --dt 0.75 \
       > "gas_$model.log" 2>&1 || { echo "$model: gas MD failed (gas_$model.log)"; fail=1; }
   conda deactivate
 done
@@ -105,4 +117,5 @@ for f in sorted(glob.glob(str(d / "md_src/out/gas_*.json"))):
 print(json.dumps(out, indent=1))
 PY
 echo "J0: $([ "$fail" -eq 0 ] && echo all steps passed || echo a step failed)"
+prov_end "$OUT" "$fail" "$([ "$fail" -eq 0 ] && echo pass || echo fail)"
 exit "$fail"

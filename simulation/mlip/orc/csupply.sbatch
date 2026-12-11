@@ -42,7 +42,10 @@ export TRAJEVERY=${TRAJEVERY:-500} RESTARTEVERY=${RESTARTEVERY:-200000} MARGIN_S
 export MLIP_SCRIPT=$M/orc/csupply.sbatch
 LEFT=$(time_left_s)
 TMO=$((LEFT - MARGIN_S))
-[ "$TMO" -lt 60 ] && TMO=60
+# a short allocation (a test, or a resubmission near a reservation) still stops before its limit: at least 60 s
+# of LAMMPS only when the job has more than 2 minutes, else half of what is left
+[ "$TMO" -lt 60 ] && TMO=$((LEFT > 120 ? 60 : LEFT / 2))
+[ "$TMO" -lt 1 ] && TMO=1
 export MLIP_TIME_LIMIT
 MLIP_TIME_LIMIT=$(hms "$LEFT")
 mapfile -t ROWS < <(awk -F, -v s="$SET" 'NR > 1 && $1 == s' "$J1_RUNS")

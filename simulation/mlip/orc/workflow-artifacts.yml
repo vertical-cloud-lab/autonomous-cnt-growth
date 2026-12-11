@@ -1,0 +1,128 @@
+# Steps for Sterling to add to the claude-orc job in .github/workflows/claude.yml, right after "Run Claude Code"
+# (the GitHub App cannot change workflows, and a session cannot upload artifacts itself: it has no
+# ACTIONS_RUNTIME_TOKEN). They upload what `orc_mlip.sh fetch` left in $RUNNER_TEMP/orc-artifacts/: ORC bundles
+# encrypted with age to the transcript key, one or more per slot, each slot under 5 GB. Nothing unencrypted is ever
+# written there. An empty slot is skipped. pack.py fetch looks for the string "orc-artifacts/slot-" in the workflow
+# that started the run and, if it is missing, leaves the bundles on ORC and fetches only the small files.
+# Artifacts of a public repository can be downloaded by any signed-in GitHub user, which is why only .age files go
+# up; decrypt with `age -d -i <key file> <bundle>.tar.zst.age > <bundle>.tar.zst`.
+
+      - name: Upload ORC data slot 01
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-01
+          path: ${{ runner.temp }}/orc-artifacts/slot-01/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 02
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-02
+          path: ${{ runner.temp }}/orc-artifacts/slot-02/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 03
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-03
+          path: ${{ runner.temp }}/orc-artifacts/slot-03/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 04
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-04
+          path: ${{ runner.temp }}/orc-artifacts/slot-04/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 05
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-05
+          path: ${{ runner.temp }}/orc-artifacts/slot-05/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 06
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-06
+          path: ${{ runner.temp }}/orc-artifacts/slot-06/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 07
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-07
+          path: ${{ runner.temp }}/orc-artifacts/slot-07/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 08
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-08
+          path: ${{ runner.temp }}/orc-artifacts/slot-08/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 09
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-09
+          path: ${{ runner.temp }}/orc-artifacts/slot-09/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 10
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-10
+          path: ${{ runner.temp }}/orc-artifacts/slot-10/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 11
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-11
+          path: ${{ runner.temp }}/orc-artifacts/slot-11/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 12
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-12
+          path: ${{ runner.temp }}/orc-artifacts/slot-12/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90

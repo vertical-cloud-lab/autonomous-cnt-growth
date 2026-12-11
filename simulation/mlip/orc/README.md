@@ -1,14 +1,18 @@
 # Run 11 on BYU's supercomputer (ORC): GPU production for the MLIP study
 
-**Status (2026-12-11, first ORC session):**
-- Setup and J0 ran (jobs 16288276 and 16289912); no production slice has been submitted.
-- J0 passes with TF32 off, which every sbatch here now sets (`NVIDIA_TF32_OVERRIDE=0`). With TensorFlow's
-  default TF32, DeepCNT-22 failed the energy check.
-- Results, the sizing from J0 and the next session's steps are in [`results/README.md`](results/README.md).
-- Every script here ran on the GitHub runner first, on the CPU and at small size. The LAMMPS input for J1
-  ran both fresh and resumed from a restart file there. The runner numbers are in [`../results/`](../results/).
-- [`BRIEF.md`](BRIEF.md) is what was posted to start the approval-gated ORC session (described in words on
-  purpose).
+**Status (2026-12-11):**
+- First ORC session: setup and J0 ran (jobs 16288276 and 16289912). J0 passes with TF32 off, which every
+  sbatch here sets (`NVIDIA_TF32_OVERRIDE=0`). Results and the sizing from J0 are in
+  [`results/README.md`](results/README.md).
+- Sterling approved all six production jobs (about 210 GPU-hours) and asked for full provenance and data
+  retention (CLAUDE.md, "ORC provenance and data retention"). The scripts now:
+  - write `PROVENANCE.json` per run (below, "Provenance");
+  - keep restart files, logs and trajectories at stated cadences ("Data kept");
+  - submit the whole round in one command, with the big jobs behind an automatic J1 check ("The gate");
+  - pack scrubbed bundles with a manifest, and fetch them to the runner, the repo and encrypted
+    artifacts ("Bring back").
+- All of this ran on the GitHub runner with a fake Slurm and tiny CPU jobs ([`tests/`](tests/), "Tests on
+  the runner"). [`BRIEF.md`](BRIEF.md) is the next ORC session's brief.
 
 ## Why GPUs, and what each job answers
 
@@ -28,44 +32,33 @@ chemistry needs nanoseconds with hydrogen. One L40S does either in hours to days
 
 ## Sizing (L40S GPU-hours)
 
-`orc_mlip.sh size [PICK]` prints this table. Before J0 it uses the assumptions in
-[`size_jobs.py`](size_jobs.py). After J0 it uses J0's measured speeds (`throughput.json`), and the J1
-packing that gave the most steps per GPU-second. Table as of 2026-12-11, before J0, with GRACE-2L-OMAT
-as the J2 pick:
+`orc_mlip.sh size [PICK]` prints this table from J0's measured speeds (`throughput.json`); before J0 it
+uses the assumptions in [`size_jobs.py`](size_jobs.py). This is J0's table with TF32 off (job 16289912,
+GRACE-2L-OMAT as the J2 pick), which Sterling approved, with the Slurm time limit `submit production`
+gives each job:
 
-| job | what | array tasks | steps per run | time per step | hours per run | GPU-hours |
-|---|---|---|---|---|---|---|
-| j0 | smoke test, every candidate | 1 | 3 x 10^4 (LAMMPS) + 400 per potential | | at most 1.5 h | 1.5 |
-| j1a | 8 runs (1000 to 1300 K, 2 seeds), k = 10 per ns, 4 per GPU | 2 | 4.0e+06 | 4.8 ms | 5.3 h | 11 |
-| j1b | 8 runs, k = 2 per ns, 4 per GPU | 2 | 2.0e+07 | 4.8 ms | 26.4 h (2 x 24 h) | 53 |
-| j1c | 4 runs (1100 and 1300 K, 2 seeds), k = 0.5 per ns (Hedman's rate), 4 per GPU | 1 | 8.0e+07 | 4.8 ms | 105.6 h (5 x 24 h) | 106 |
-| j2 | 6 tasks (973, 1073, 1173 K x 2 seeds), 0.5 ns, GRACE-2L-OMAT | 6 | 6.7e+05 | 28 ms | 5.1 h | 31 |
-| j3 | 3 DeepCNT-22 + 3 GRACE-2L-OMAT | 6 | 1.7e+05 | - | 1.9 / 1.3 h | 9 |
-| j1x | 4 tasks (1100 and 1300 K, 1 and 0.1 C per ps), ORB-v3-c-inf-MPA through ASE | 4 | 3e4 / 3e5 | 17 ms | 0.1 / 1.4 h | 3 |
-| j1x | the same with GRACE-2L-OMAT | 4 | 3e4 / 3e5 | 14 ms | 0.1 / 1.1 h | 3 |
-| **total** | | | | | | **about 220** |
+| job | what | array tasks | steps per run | time per step | hours per run | GPU-hours | Slurm limit |
+|---|---|---|---|---|---|---|---|
+| j1a | 8 runs (1000 to 1300 K, 2 seeds), k = 10 per ns, 1 per GPU | 8 | 4.0e+06 | 1.3 ms | 1.5 h | 12 | 6 h |
+| j1b | 8 runs, k = 2 per ns | 8 | 2.0e+07 | 1.3 ms | 7.3 h | 58 | 16 h |
+| j1c | 4 runs (1100 and 1300 K, 2 seeds), k = 0.5 per ns (Hedman's rate) | 4 | 8.0e+07 | 1.3 ms | 29.2 h | 117 | 24 h, then 12 h |
+| j2 | 6 tasks (973, 1073, 1173 K x 2 seeds), 0.5 ns, GRACE-2L-OMAT | 6 | 6.7e+05 | 13 ms | 2.4 h | 14 | 10 h |
+| j3 | 3 DeepCNT-22 + 3 GRACE-2L-OMAT | 6 | 1.7e+05 | - | 1.9 / 0.3 h | 6 | 8 h |
+| j1x | 4 tasks (1100 and 1300 K, 1 and 0.1 C per ps), ORB-v3-c-inf-MPA | 4 | 3e4 / 3e5 | 8 ms | 0.1 / 0.6 h | 1 | 4 h |
+| j1x | the same with GRACE-2L-OMAT | 4 | 3e4 / 3e5 | 7 ms | 0.1 / 0.5 h | 1 | 4 h |
+| j1check | the gate: `check_j1.py` on j1a's runs, one CPU core | 1 | | | minutes | 0 (CPU) | 1 h |
+| **total** | | | | | | **210** | |
 
-- **J1 assumptions:** 2.5 ms per step for one 65-atom DeePMD run on an L40S, scaled linearly to the
-  run's mean size (95 atoms). Four runs share a card at 1.3 times the time per step each. A
-  100-atom DeePMD step is mostly kernel-launch latency, so one run leaves the GPU mostly idle. J0
-  measures 1, 2, 4 and 8 runs per card.
-- **J2 depends on the pick:**
-  - GRACE-2L-OMAT: 31 GPU-hours.
-  - SevenNet-MF-ompa: below 1,000 atom-steps/s, so 306 GPU-hours. Cut it to 0.1 ns, or distill
-    first (the fine-tuning plan).
-- **Survey numbers behind the assumptions** ([`../literature/survey.md`](../literature/survey.md),
-  section 4), in atom-steps/s on an L40S:
-  - GRACE-1L: 1.5 x 10^4.
-  - ORB v3: 8 x 10^3.
-  - MatterSim and MACE: 6 to 8 x 10^3.
-  - SevenNet-MF-ompa: below 10^3.
-- **Measured on the runner's CPU:**
-  - DeepCNT-22 in LAMMPS: 13 steps/s (65 atoms, one shared core).
-  - DeepCNT-22 through ASE: 0.08 to 0.1 s per step.
-- **j1c is the most expensive slice and the most useful one:**
-  - It is the only rate within a factor of 10 of Hedman et al.'s 0.5 per ns.
-  - Its runs continue from restart files, so it can go in 24-hour pieces on `standby`.
-  - Order: j1a, then j1b, then j1c.
+- **One run per card:** J0 measured that sharing a card cuts the total throughput 3.1 to 3.4 times
+  (separate processes time-slice the GPU), so `PACK` defaults to 1.
+- **Limits about 4 times the expected hours** for the short jobs, so a slow node doesn't cost a rerun,
+  while backfill still sees a modest request. A J1 run that reaches its limit stops cleanly 15 minutes
+  before it (`MARGIN_S`) and leaves a restart file, so nothing is lost.
+- **j1c** runs 29.2 h: segment 1 (24 h) stops on its LAMMPS timer and writes a restart file, and segment
+  2 (12 h, `aftercorr`) continues each run from it. If a run still isn't done, `submit j1c` again
+  continues it.
+- **TF32 on** (job 16288276) would change only j1b (60) and j1c (120), but DeepCNT-22 fails the energy
+  check that way, so it stays off.
 
 ## Environments
 
@@ -102,27 +95,176 @@ DeepCNT-22 comes from Zenodo and is checked against the runner's sha256 ([`fetch
 
 Everything goes through [`orc_mlip.sh`](orc_mlip.sh) on a login node, called over the gated session's
 SSH connection as `ssh orc 'bash -lc "bash ~/autonomous-cnt-growth/simulation/mlip/orc/orc_mlip.sh <action>"'`.
-Work stays in `~/cnt_hpc/mlip`, and the repo's partial clone is in `~/autonomous-cnt-growth`.
+Work stays in `~/cnt_hpc/mlip`, and the repo's partial clone is in `~/autonomous-cnt-growth`. A
+**campaign** (`CAMPAIGN`, default `prod1`) is one round of production jobs, kept together in
+`~/cnt_hpc/mlip/campaigns/<campaign>/`: `logs/` (Slurm output), `jobs.csv` (every submission with its job
+id, dependency, commit and settings), and `j1/`, `j1x/`, `j2/`, `j3/` and `check/` with one directory per
+run.
 
 | Action | Where | What it does |
 |---|---|---|
-| `setup [FAMILY ...]` | login node, 30 to 60 min | clone or update to the branch tip (or `REF`), the environments, DeepCNT-22, every model's weights |
-| `smoke` | one L40S, at most 1.5 h | J0; results in `~/cnt_hpc/mlip/smoke/<stamp>/` |
+| `setup [FAMILY ...]` | login node, 10 min when the environments exist | update to the branch tip (or `REF`), the environments, DeepCNT-22, every model's weights, and `models/models.json` (sha256 of every model file) |
+| `smoke` | one L40S, at most 1.5 h | J0; results in `~/cnt_hpc/mlip/smoke/<stamp>/`, with `PROVENANCE.json` |
 | `size [PICK]` | login node | the table above from J0's speeds |
-| `submit j1a`, `j1b`, `j1c` | GPU array | a J1 set: PACK runs per card, resumed from restarts when resubmitted |
-| `submit j2 PICK ENV`, `submit j3 PICK ENV` | GPU array | J2 and J3 with the picked potential and its environment |
-| `submit j1x PICK ENV` | GPU array | J1x with a second potential (ORB-v3-c-inf-MPA in `orb`, then GRACE-2L-OMAT in `grace`; one job per potential) |
-| `status` | login node | the queue, this work's jobs (`sacct`), each J1 run's progress and the quota |
-| `pack smoke`, `j1`, `j2`, `j3` | login node | the small results as one tarball, home paths, the username and the user id scrubbed |
-| `fetch smoke`, `j1`, `j2`, `j3` | **the runner** | pack over the connection, copy, unpack into `results/<what>/<stamp>/` |
+| `submit production [PICK ENV]` | 8 Slurm jobs | the whole round with the gate (next section); PICK ENV default `grace-2l-omat grace` |
+| `submit gated [PICK ENV]` | 5 Slurm jobs | the check, j1b, j1c (two segments) and j2 only: after j1a ran, or to rerun a failed gate |
+| `submit j1a`, `j1b`, `j1c`, `j1check`, or `j2`, `j3`, `j1x PICK ENV` | one Slurm job | one job; `DEP=afterok:<id>` chains it |
+| `tree [CAMPAIGN]` | login node | the campaign's jobs as a dependency tree, with Slurm states, the reasons pending jobs wait, and the check's verdict |
+| `status [CAMPAIGN]` | login node | the tree, each J1 run's progress, the check's report and the quota |
+| `pack [CAMPAIGN] [--all]` | login node | finished runs into scrubbed bundles and the manifest ("Bring back") |
+| `fetch [CAMPAIGN]` | **the runner** | pack over the connection, then bring the bundles back ("Bring back") |
+| `pack smoke`, `fetch smoke` | | J0's results, the same way |
 
-`submit` is safe to repeat:
+`submit` is safe to repeat: a job with the same name queued or running is not submitted again, a finished
+run is skipped, and an unfinished J1 run continues from its newest restart file. No QOS is set, so ORC
+chooses; the L40S partition `m13l` admits `gpu`, `gstandby` and `standby`.
 
-- A set with a job queued or running is not submitted again.
-- A J1 run with `final.data` is skipped.
-- An unfinished J1 run continues from its newest restart file.
+## The gate
 
-No QOS is set, so ORC chooses; the L40S partition `m13l` admits `gpu`, `gstandby` and `standby`.
+`submit production` sends all six jobs at once, and the expensive half starts only if j1a's results pass
+the J1 checks. The dependency tree (job ids from `orc_mlip.sh tree`):
+
+```
+j1a (8 tasks)
+└─ j1check [afterany]            check_j1.py on j1a's 8 runs; exit 0 = pass
+   ├─ j1b (8 tasks) [afterok]
+   ├─ j1c (4 tasks) [afterok]    segment 1, 24 h
+   │  └─ j1c-2 (4 tasks) [aftercorr]   task i continues run i from its restart file
+   └─ j2 (6 tasks) [afterok]
+j3 (6 tasks)
+j1x-orb-v3-c-inf-mpa (4 tasks)
+j1x-grace-2l-omat (4 tasks)
+```
+
+- **The check** ([`j1check.sbatch`](j1check.sbatch), one CPU core, minutes) runs
+  [`check_j1.py`](check_j1.py) on every j1a run. Per run: finished (`PROVENANCE.json` says so,
+  `final.data` and `summary.json` exist, no ERROR line); 55 + NADD atoms and NADD carbon added; mean
+  temperature within 2 % of the set point after the first 10 ps; TF32 off in every segment; at 1100 and
+  1300 K, the first 20 carbon atoms' partition no more networked and no less dissolved than the runner's
+  DeepCNT-22 runs at the same temperature (within 2 atoms of the seed spread); and the iron center within
+  2 Å of the box center (a run that drifts more is discarded, and more than 2 discarded fails the set).
+  It writes `check/j1a/check_j1a.json` and `.md`, with a "Why it failed" list, and exits 1 on a failure.
+- **A failed gate:** j1b, j1c (both segments) and j2 are submitted with `--kill-on-invalid-dep=yes`, so
+  Slurm cancels them (reason `DependencyNeverSatisfied`) and nothing big starts; `tree` shows them
+  cancelled and prints the check's reasons. To go on anyway after reading them, rerun the gate with
+  looser settings, for example `J1CHECK_ARGS="--soft partition" orc_mlip.sh submit gated`.
+- **`afterany`, not `afterok`, from j1a to the check:** with `afterok`, a crashed j1a task would leave
+  the check pending forever and nothing would say why. With `afterany` the check always runs once j1a
+  has ended, and a crashed run fails it with the reason written down. The gate on the big jobs is the
+  same either way. `CHECK_DEP=afterok` restores the literal form.
+
+## Provenance
+
+Every run directory (one J1 run, one J1x, J2 or J3 task, the check, J0) gets `PROVENANCE.json`, written by
+[`provenance.py`](provenance.py) through the helpers in [`lib.sh`](lib.sh). It is rewritten at the end
+of each job that touches the run, so a j1c run has one segment per 24 h job.
+
+- **Per segment:** the Slurm job id, array job and task, job name, partition, QOS and node list; the node's
+  short name, CPU, cores, memory, GPU model, memory and driver, and Slurm features; UTC start and end, the
+  elapsed time, the time limit, the exit code and the state (`finished`, `stopped` at the time limit,
+  `failed`, or the check's `pass` and `fail`); the commit and whether `simulation/mlip/` had local changes;
+  the submit command line and every command the job ran, with arguments; the settings that change
+  results or speed (`NVIDIA_TF32_OVERRIDE`, thread counts, `DEVICE`, the cadences); the seed; the restart
+  file it continued from; and a copy of the Slurm script as Slurm ran it (`scontrol write batch_script`).
+- **The environment lock** (`lib.sh env_lock`): `pip freeze --all`, `conda list --explicit`,
+  `module list`, the GPU model, its driver and CUDA version, and the torch, TensorFlow, deepmd-kit,
+  LAMMPS and ASE builds with their CUDA and cuDNN. It holds no times, ids or node names, so the same
+  environment always gives the same sha256; it is stored once per hash as `env_lock-<first 12 hex>.txt`,
+  and the record lists the hashes. J0 adds one per conda environment it used.
+- **Inputs:** every file the run read (the input file, scripts, the run table, the model through its
+  link, `models.json`), each with its size and sha256, and paths written as `repo:`, `work:` or `run:`
+  plus a relative path, never as absolute paths.
+- **Outputs:** every file in the run directory, with its size and sha256, and what was dropped, if
+  anything, with the reason.
+- **Model files:** `setup` writes `models/models.json`, the sha256 of DeepCNT-22 and of every
+  foundation-model weight file in the caches, and each J1x, J2 and J3 run lists it as an input.
+
+## Data kept
+
+Everything a job writes stays in its run directory on ORC. Nothing is deleted to save space; a cadence
+here is the only thing that limits size. Sizes are estimates for the approved round, from J0's speeds.
+
+| job | kept per run or task | cadence | size, all runs (raw; zstd bundle) |
+|---|---|---|---|
+| J1 (j1a, j1b, j1c) | `traj_fine.lammpstrj` (every atom's position, `%.4f` Å) | every 500 steps = 1 ps (`TRAJEVERY`; 0 turns it off) | 3.4 GB; about 1.2 GB (j1a 0.2, j1b 1.1, j1c 2.1 GB raw) |
+| | `traj.lammpstrj`, the analysis frames | 2 per carbon atom added | 4 MB |
+| | numbered restart files `restart.<step>`, all kept, plus one at the end of every segment | every 200,000 steps = 0.4 ns (`RESTARTEVERY`) | 40 MB |
+| | `log.lammps.<UTC>` per segment and `lmp.out` (all segments) | thermo every 5000 steps = 10 ps | 16 MB |
+| | `data.fe55`, `final.data`, `summary.json`, `analyze.out`, the input, `PROVENANCE.json`, the lock | once | 15 MB |
+| J2 | `md_src/out/`: the census JSON and `*_frames.extxyz` (positions, energy and forces) | census every 0.1 ps, JSON every 0.5 ps, a frame every 0.1 ps (`FRAMEPS`) | 0.8 GB; about 0.35 GB |
+| J3 | `md_src/out/`: per temperature, the Lindemann index and carbon state, `*_frames.extxyz` | a frame every 0.1 ps (`FRAMEPS`) | 0.1 GB |
+| J1x | `md_src/out/`: the partition JSON and frames | a frame every 1 ps | 30 MB |
+| all | the code that ran (`md_src/`, `bench/` copies), the Slurm log, `jobs.csv`, the check's report | once | 5 MB |
+| **total** | | | **about 4.5 GB raw, 1.7 GB in bundles** |
+
+- **Why these cadences:** 1 ps resolves carbon moving between subsurface, surface and network sites (a
+  hop takes picoseconds) and is fine enough for the video, while a J1 frame costs half a second of a
+  1113 steps/s run. J2 and J3 frames at 0.1 ps are what a later fine-tuning set (J4) or a reanalysis of
+  the gas chemistry needs, and they include forces.
+- **A J1 run continued from a restart** appends to both trajectories and to `lmp.out`, and each segment
+  writes its own `log.lammps.<UTC>`. Its first frame repeats the restart's step; the analysis dedupes by
+  step.
+- **J2, J3 and J1x** have no restart files: a task that stops early keeps what it wrote (JSON every 0.5 ps,
+  frames), and a resubmitted task moves the unfinished output aside to `earlier-<UTC>/` and starts over.
+
+## Bring back
+
+Three steps, each safe to repeat. The rules are CLAUDE.md's "ORC provenance and data retention".
+
+1. **`orc_mlip.sh pack [CAMPAIGN]` on ORC** ([`pack.py`](pack.py) `pack`):
+   - Takes every finished run (its `PROVENANCE.json` says finished, pass, fail or failed, and no segment is
+     still open) and the campaign's own files (Slurm logs, `jobs.csv`) that are not yet in a bundle.
+     Unfinished runs wait for a later pack; `--all` takes them too, marked as a snapshot.
+   - Bundles them per job: `fetch/<campaign>/<campaign>_<job>_<NN>.tar.zst`, each at most 4.5 GB before
+     compression (`PACK_MAX_BYTES`). Each bundle starts with its own file list, with the sha256 of every
+     file.
+   - Scrubs text files of the ORC username, home paths, the numeric user id (`/run/user/<uid>`, `uid=`)
+     and full hostnames (to the short name), then scans every file again. A file that still holds one of
+     them is left out and listed as left out. Tar headers carry no owner.
+   - Writes `bundles.csv` and the campaign's `MANIFEST.csv`: per file, the job, run state, size and sha256
+     on ORC, whether it was scrubbed, the size and sha256 of the copy that left ORC, its bundle, and where
+     copies live.
+2. **`orc_mlip.sh fetch [CAMPAIGN]` on the runner** ([`pack.py`](pack.py) `fetch`), over the session's
+   open connection:
+   - Copies `bundles.csv` and `MANIFEST.csv`, then takes one bundle at a time while the runner's disk has
+     room for it (`df` before each, with 4 GB to spare); a bundle that doesn't fit stays on ORC for a later
+     fetch.
+   - Checks each bundle's sha256 against ORC's and every member against the bundle's own list.
+   - Puts the small files into the repo, under `results/<campaign>/files/`: the records, locks, scripts,
+     summaries, the check, Slurm logs, census JSON, then the LAMMPS logs, within 45 MB per campaign and 5 MB
+     per file. Trajectories, restarts, frames and data files never go in the repo.
+   - Encrypts each bundle with `age` to the transcript key into an artifact slot,
+     `$RUNNER_TEMP/orc-artifacts/slot-NN/` (each slot under 4.9 GB), and deletes the plain copy. The
+     workflow uploads the slots after the session ([`workflow-artifacts.yml`](workflow-artifacts.yml): a
+     session cannot upload artifacts itself, and the GitHub App cannot add those steps, so Sterling
+     adds them). Until the workflow has them, fetch brings back the small files only and leaves the bundles
+     on ORC.
+   - If `ONEDRIVE_ORC_UPLOAD_LINK` is set, uploads each encrypted bundle through that upload-only link with
+     headless Chromium ([`onedrive_upload.py`](onedrive_upload.py), Playwright through `ONEDRIVE_PYTHON`).
+     The link never leaves the runner's environment: it is not printed, logged or sent to ORC.
+   - Writes `results/<campaign>/MANIFEST.csv`, `bundles.csv` and `DATA.md`, the data table for the report
+     (bundle, what, files, size, sha256, and where each copy lives).
+3. **Commit** `results/<campaign>/` on the thread's branch (about 30 MB for the approved round).
+
+**Where copies live,** per bundle: on ORC (the run directories and `fetch/<campaign>/`), in an Actions
+artifact (`orc-data-NN` of the fetch run, kept 90 days, encrypted; Sterling's weekly local task copies
+them to OneDrive), on OneDrive directly when the link is set, and the small files in this repo. A file
+counts as kept only where a copy with a matching sha256 is: the manifest has the sha256 of every file,
+`bundles.csv` that of every bundle and every encrypted copy.
+
+**The public copy** comes later, through a separate lab workflow: a Zenodo draft or a public Hugging Face
+dataset under `vertical-cloud-lab`, CC-BY-4.0. It is the scrubbed bundles (about 1.7 GB, 4.5 GB unpacked,
+for the approved round), `MANIFEST.csv`, `DATA.md`, and this folder's code at the recorded commit.
+Model weights are not redistributed: DeepCNT-22 is already on Zenodo, and the foundation models come from
+their own sources, identified by the sha256 in `models.json`. The ORC originals of scrubbed files (Slurm
+logs, records) stay on ORC.
+
+**Public log rules** (CLAUDE.md, BYU supercomputer section):
+
+- Report counts, job ids and tables only.
+- Never print the ORC username, home paths or the numeric user id. `pack` scrubs them and `tree` and
+  `status` print none.
+- Ask before deleting files or cancelling jobs you didn't submit.
 
 ## Checks on what comes back
 
@@ -133,7 +275,8 @@ No QOS is set, so ORC chooses; the L40S partition `m13l` admits `gpu`, `gstandby
   - `throughput.json` has every potential.
   - A FAIL in the energy check stops everything after J0 until it is explained. The tolerance allows
     for float32 potentials giving slightly different numbers on a GPU than on a CPU.
-- **J1:**
+- **J1** (checked automatically for j1a by [`check_j1.py`](check_j1.py), the gate below; run it by hand on
+  j1b and j1c with `--set j1b`):
   - Temperature holds the set point within 2 %, and the atom count rises by exactly NADD.
   - The first 20 carbon atoms at k = 10 per ns reproduce the runner's partition at 1 to 4 C per ps
     within the seed spread ([`../results/csupply_grid.md`](../results/csupply_grid.md)). On the runner
@@ -151,33 +294,36 @@ No QOS is set, so ORC chooses; the L40S partition `m13l` admits `gpu`, `gstandby
   - The Lindemann index of the carbon-free particle crosses 0.1 within 100 K of the runner's estimate.
   - Carbon should lower the melting point. If it raises it, report that as a failure of the potential.
 
-## Bring back
+## Tests on the runner
 
-`orc_mlip.sh fetch <what>` unpacks into `results/<what>/<stamp>/` in this folder, with the commit,
-`jobs.txt` (job ids, submit times and commits), the environment freezes and the Slurm logs. Review
-it, then commit it on the thread's branch:
+Run on the GitHub runner, on the CPU, before any of this went to ORC:
 
-- **J0:** everything (JSON, logs, `throughput.json`, `sizing.json`).
-- **J1:** per run, `summary.json`, `final.data`, the thermo lines of each `log.lammps`, and the tail of
-  `lmp.out`. Trajectories only with `TRAJ=1` (about 1 MB per run); one per condition is enough for the
-  video.
-- **J1x, J2, J3:** the JSON per task. Frames only with `TRAJ=1`.
-
-Public log rules (from [`../../orc/HANDOFF-orc.md`](../../orc/HANDOFF-orc.md) and `CLAUDE.md`):
-
-- Report counts, job ids and tables only.
-- Never print the ORC username, home paths or the numeric user id. `pack` scrubs them, and `fetch`
-  warns if any is left.
-- Ask before deleting files or cancelling jobs you didn't submit.
+- [`tests/run_fake_campaign.sh`](tests/run_fake_campaign.sh) plays the whole round with a fake Slurm
+  ([`tests/fakeslurm.py`](tests/fakeslurm.py): `sbatch` with arrays, time limits and `afterok`,
+  `afterany` and `aftercorr` dependencies, `--kill-on-invalid-dep`; `squeue`, `sacct`, `scontrol`,
+  `scancel`; a scheduler that runs ready jobs and enforces each limit), fake `module`, `conda`, `ssh` and
+  `scp`, and tiny versions of all six jobs (J1 runs of 3 to 8 carbon atoms, J2 and J3 of a few
+  femtoseconds). Four scenarios: the gate passes and everything runs (j1c's first segment stops on its
+  timer and the second continues from the restart file); the gate fails and j1b, j1c and j2 are cancelled
+  without running; a j1a task crashes and the check still runs and names it; pack and fetch, with planted
+  private strings that must not reach a bundle, and age encryption to a test key that the test decrypts.
+  [`tests/REPORT.md`](tests/REPORT.md) is its last report.
+- [`tests/test_onedrive_mock.py`](tests/test_onedrive_mock.py) runs the OneDrive uploader against a local
+  stand-in page ([`tests/mock_onedrive.html`](tests/mock_onedrive.html)).
 
 ## Files
 
 | File | What |
 |---|---|
 | [`orc_mlip.sh`](orc_mlip.sh) | the entry point (above) |
+| [`lib.sh`](lib.sh), [`provenance.py`](provenance.py) | campaign paths, the environment lock, `PROVENANCE.json`, scrub and scan |
+| [`pack.py`](pack.py), [`onedrive_upload.py`](onedrive_upload.py), [`workflow-artifacts.yml`](workflow-artifacts.yml) | bundles, `MANIFEST.csv`, fetch, `DATA.md`; the optional OneDrive copy; the artifact steps for the workflow |
+| [`tree.py`](tree.py) | the dependency tree with Slurm states |
 | [`setup_env.sh`](setup_env.sh), [`fetch_models.sh`](fetch_models.sh), [`prefetch_models.py`](prefetch_models.py) | environments, DeepCNT-22, weights |
 | [`smoke_gpu.sbatch`](smoke_gpu.sbatch), [`energy_check.py`](energy_check.py), [`ref_structures.extxyz`](ref_structures.extxyz), [`ref_energies.json`](ref_energies.json) | J0 |
 | [`csupply.sbatch`](csupply.sbatch), [`in.csupply.lmp`](in.csupply.lmp), [`make_data.py`](make_data.py), [`analyze_csupply.py`](analyze_csupply.py), [`j1_runs.csv`](j1_runs.csv) | J1 |
+| [`check_j1.py`](check_j1.py), [`j1check.sbatch`](j1check.sbatch) | the J1 checks, and the gate job that runs them on j1a |
 | [`fm_gas.sbatch`](fm_gas.sbatch), [`melt.sbatch`](melt.sbatch), [`xsupply.sbatch`](xsupply.sbatch) | J2, J3, J1x (they run `../md/gas.py`, `../md/melt.py` and `../md/csupply.py` with `DEVICE=cuda`) |
 | [`size_jobs.py`](size_jobs.py) | the sizing table and J1's progress |
-| [`BRIEF.md`](BRIEF.md) | what the gated ORC session runs, checks and brings back |
+| [`tests/`](tests/) | the fake Slurm, the runner tests and their report |
+| [`BRIEF.md`](BRIEF.md) | what the next gated ORC session runs, checks and brings back |

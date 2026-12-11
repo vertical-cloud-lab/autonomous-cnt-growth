@@ -168,9 +168,9 @@ submit_one() {  # WHAT [PICK ENV]; DEP from the environment
         name="mlip-$what-$pick"   # one job per job type and potential (J1x runs for two potentials)
         queued "$name" && { echo "$name is queued or running; not submitted again" >&2; return 0; }
         case "$what" in
-        j2) sb j2 "$name" "${DEP:-}" 0-5 "$TIME_J2" yes fm_gas.sbatch PICK="$pick" ENV="$env" PS="${PS:-500}" ;;
-        j3) sb j3 "$name" "${DEP:-}" 0-5 "$TIME_J3" yes melt.sbatch PICK="$pick" ENV="$env" ;;
-        j1x) sb "j1x-$pick" "$name" "${DEP:-}" 0-3 "$TIME_J1X" yes xsupply.sbatch PICK="$pick" ENV="$env" ;;
+        j2) sb j2 "$name" "${DEP:-}" "${ARRAY_J2:-0-5}" "$TIME_J2" yes fm_gas.sbatch PICK="$pick" ENV="$env" PS="${PS:-500}" ;;
+        j3) sb j3 "$name" "${DEP:-}" "${ARRAY_J3:-0-5}" "$TIME_J3" yes melt.sbatch PICK="$pick" ENV="$env" ;;
+        j1x) sb "j1x-$pick" "$name" "${DEP:-}" "${ARRAY_J1X:-0-3}" "$TIME_J1X" yes xsupply.sbatch PICK="$pick" ENV="$env" ;;
         esac
         ;;
     *) die "usage: orc_mlip.sh submit production|gated [PICK ENV] | j1a|j1b|j1c|j1check | j2|j3|j1x PICK ENV" ;;
