@@ -69,7 +69,7 @@ Cite the software archive on Zenodo, [doi:10.5281/zenodo.25076913](https://doi.o
 ```bibtex
 @software{davis2026autonomouscntgrowth,
   title     = {Autonomous carbon nanotube forest growth, in-situ characterization and testing},
-  author    = {Davis, Rob and
+  author    = {Davis, Robert and
                Baird, Sterling G.},
   year      = {2026},
   publisher = {Zenodo},
