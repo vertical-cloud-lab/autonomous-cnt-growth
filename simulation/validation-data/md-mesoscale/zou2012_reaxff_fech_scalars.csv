@@ -1,0 +1,28 @@
+# dataset: zou2012_reaxff_fech_scalars
+# title: Fe/C/H ReaxFF (Zou, van Duin and Sorescu 2012) against DFT and experiment: bcc Fe lattice constant, bcc-fcc energy, Fe surface energies, Fe3C and FeH heats of formation, H2 dissociation on Fe(100)
+# serves: Run 8 (ReaxFF force-field choice and validation: reproduce these numbers with the parameter file before production MD)
+# source: C. Zou, A. C. T. van Duin, D. C. Sorescu, Theoretical investigation of hydrogen adsorption and dissociation on iron and iron carbide surfaces using the ReaxFF reactive force field method, Top. Catal. 55, 391-401 (2012)
+# doi: 10.1007/s11244-012-9796-0
+# location: per row (Sect. 3.2 to 3.5, pp. 393-397)
+# access: oa (OSTI 1081572, https://www.osti.gov/servlets/purl/1081572, the published 11-page PDF)
+# extraction: text-transcribed (every value is stated in the text; no figure reading)
+# uncertainty: none stated in the source; values are given to 2-4 significant figures; DFT reaction energy for the hollow-hollow H2 dissociation is stated as "about -15" and the ReaxFF bridge-bridge reaction energy as "about -9"
+# verified: Run 10 (md-mesoscale helper), 2026-12-11: full text read (pdftotext and PyMuPDF page text); each value found on the printed page given in location
+# conditions: ReaxFF at 0 K (energy minimizations and restrained-bond scans); DFT is spin-polarized GGA (PAW and USPP) from the cited references; ReaxFF has no magnetic term (p. 394)
+# notes: Energies in kcal/mol as printed (1 kcal/mol = 0.043364 eV); per-atom or per-formula-unit basis is not stated for the bulk energies and heats of formation. dft_ref gives the reference number in Zou 2012 and its citation. The paper's MD validation runs (not tabulated here): 432-atom bcc Fe cluster and 512-atom Fe3C cluster with (100) faces in H2, NVT 250 ps, Berendsen thermostat 100 fs damping, 500/600/750 K for dissociation and 1250/1500 K for desorption (p. 397). The parameter set in this paper has Fe-C bond, angle and off-diagonal terms (Tables 1-4, pp. 393-394) but was not fitted to C or CHx adsorption on Fe or to carbon dissolution.
+# use: Run 8 should load the published parameter file, re-compute each row with the same structure type and compare; agreement within the ReaxFF-DFT differences below is the bar the authors set. Not a test of carbon chemistry on Fe.
+# units: property=-; system=-; reaxff=value_unit column; dft=value_unit column; experiment=value_unit column; value_unit=-; dft_ref=-; location=-
+property,system,reaxff,dft,experiment,value_unit,dft_ref,location
+energy of fcc relative to bcc (fcc minus bcc),bulk Fe,3.17,3.64,,kcal/mol,Jiang and Carter 2003 PRB 67 214103 (ref. 20),Sect. 3.2 p. 393
+bcc lattice constant,bulk Fe,2.84,2.86,2.86,angstrom,DFT 2.86 with USPP (ref. 36) and 2.83 with PAW (ref. 35); experiment ref. 43 (Acet et al. 1994 PRB 49 6012),Sect. 3.2 p. 393
+bcc lattice constant (PAW value),bulk Fe,2.84,2.83,2.86,angstrom,PAW (ref. 35),Sect. 3.2 p. 393
+surface energy bcc(100),Fe(100),14.5,14.38,,kcal/mol,Blonski and Kiejna 2007 Surf. Sci. 601 123 (ref. 44),Sect. 3.2 pp. 393-394
+surface energy bcc(110),Fe(110),9.96,9.78,,kcal/mol,Blonski and Kiejna 2007 Surf. Sci. 601 123 (ref. 44),Sect. 3.2 pp. 393-394
+heat of formation,Fe3C cementite,5.94,4.14,4.37,kcal/mol,QM Henriksson et al. 2008 APL 93 191215 (ref. 45); experiment Miyamoto et al. 2007 Acta Mater. 55 5027 (ref. 46),Sect. 3.3 p. 394
+heat of formation,FeH iron hydride,1.73,1.888,,kcal/mol,ref. 47 (Tkacz 2002 J. Alloys Compd. 330-332 25; called a QM value in the text),Sect. 3.4 p. 395
+H2 dissociation barrier (two-fold start to two adjacent four-fold hollows),H2 on Fe(100),4.06,3.87,,kcal/mol,Sorescu 2005 Catal. Today 105 44 (ref. 13); not in the training set,Sect. 3.5 p. 395
+H2 dissociation reaction energy (two adjacent four-fold hollows),H2 on Fe(100),-16.99,-15,,kcal/mol,Sorescu 2005 (ref. 13); DFT value stated as about -15,Sect. 3.5 p. 395
+H2 dissociation barrier (above hollow to two opposite bridges),H2 on Fe(100),4.4,,,kcal/mol,no DFT value given,Sect. 3.5 p. 395
+H2 dissociation reaction energy (two opposite bridges),H2 on Fe(100),-9,,,kcal/mol,ReaxFF value stated as about -9; no DFT value given,Sect. 3.5 p. 395
+H2 dissociation barrier (two opposite bridges) with a subsurface C atom,H2 on Fe(100) with subsurface C,9.5,,,kcal/mol,no DFT value given,Sect. 3.5 p. 397
+H2 dissociation reaction energy (two opposite bridges) with a subsurface C atom,H2 on Fe(100) with subsurface C,-10.5,,,kcal/mol,no DFT value given,Sect. 3.5 p. 397

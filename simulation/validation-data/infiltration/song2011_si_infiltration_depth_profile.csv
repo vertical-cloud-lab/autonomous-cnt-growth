@@ -1,0 +1,26 @@
+# dataset: song2011_si_infiltration_depth_profile
+# title: Coated-tube diameter against depth in a 400 um CNT forest after LPCVD silicon infiltration (SiH4, 530 C, 150 mTorr, 40 min): a measured reaction-diffusion profile in a BYU forest
+# serves: Run 7 (carbon infiltration, CVI: tests the Knudsen-diffusion and Thiele-modulus geometry of a BYU forest with a different precursor; analog, not carbon)
+# source: J. Song, "Fabrication and Application of Vertically Aligned Carbon Nanotube Templated Silicon Nanomaterials", PhD dissertation, Brigham Young University (2011), BYU ScholarsArchive etd/3086 (chapter 2 also in Song et al., Adv. Funct. Mater. 21, 1132-1139, 2011, doi 10.1002/adfm.201001851)
+# doi: https://scholarsarchive.byu.edu/etd/3086
+# location: Fig. 2.10, dissertation p. 29 (PDF p. 40); conditions and text values pp. 18-19, 25-30 (Fig. 2.8 caption p. 26, eqs. 2.1-2.6 pp. 27-28)
+# access: oa (BYU ScholarsArchive etd/3086; PDF fetched from the Internet Archive snapshot of 2024-02-18 of the ScholarsArchive PDF URL, because ScholarsArchive's Cloudflare check returns 403 to the runner)
+# extraction: digitized-raster (embedded 938x640 px raster of Fig. 2.10; axes calibrated on the tick marks: x ticks 0-350 um at 8 positions, spacing 108.1 +/- 0.4 px per 50 um; y ticks 39-49 nm at 6 positions, spacing 98.6 +/- 0.5 px per 2 nm; markers found by a blue color mask, centroids reported)
+# uncertainty: reading +/-0.5 um in depth and +/-0.03 nm in diameter (centroid scatter); every marker falls within 0.3 um of a multiple of 35 um and within 0.02 nm of a whole nanometer, so the source values are probably 0, 35, ... 350 um and whole nanometers (values below are rounded to those). The source gives no error bars; the bottom diameters are averages over beads, not continuous coatings (p. 25).
+# verified: Run 10 (infiltration helper), 2026-12-11: chapter 2 read in full text; the digitized end values match the text "ranges from 48 nm on the top to 40 nm at the bottom for this deposition" (p. 25); the text also gives silicon volume per tube length V/L of about 1750 nm2 at the top and about 900 nm2 at the bottom of the 400 um forest (p. 25)
+# conditions: BYU CNT forest (Fe on Al2O3; multiwall CNTs "averaging 8 to 10 nm in diameter", p. 30; "average spacing between CNTs in this process is about 100-150 nm", p. 30), un-patterned, 400 um tall (Fig. 2.8 caption); LPCVD silicon, SiH4 20 sccm, 150 mTorr (p. 18), 530 C, 40 min
+# notes: The source fits a steady reaction-diffusion model, dc/dt = D d2c/dz2 - alpha c with c(0) = c0 at the top and no flux at the substrate, giving c = c0 [exp(beta z) + exp(2 beta h - beta z)] / [1 + exp(2 beta h)] (eq. 2.6), with beta = sqrt(alpha/D) printed as "0.0017 m^-1" on Fig. 2.10. Agent-derived: the unit must be per micrometer (beta h = 0.0017 x 400 = 0.68, which gives the plotted 15-20 % drop; per meter would give no drop), so the fitted Thiele modulus is about 0.7. The source notes a mismatch at the bottom and suggests a small temperature gradient through the forest as the cause (p. 28).
+# use: Run 7: run the CVI model with the SiH4 LPCVD conditions, the forest height and the 100-150 nm spacing, and compare the shape (not the absolute rate) of the depth profile; it tests the Knudsen diffusivity and tortuosity assumed for a BYU forest. For carbon at 1 atm the gas-phase diffusion is in the transition regime, so this low-pressure case checks only the Knudsen end.
+# units: depth=um; diameter=nm
+depth,diameter
+0,48
+35,48
+70,46
+105,46
+140,45
+175,44
+210,44
+245,43
+280,41
+315,41
+350,40

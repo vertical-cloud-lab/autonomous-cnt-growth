@@ -1,0 +1,44 @@
+# Query and fetch log: thermal
+
+Engine or site, query or URL, date (UTC), result (HTTP status or hits), what was kept.
+
+| When (UTC) | Engine / site | Query or URL | Result | Kept |
+|---|---|---|---|---|
+| 2026-12-11 05:33 | OSTI API | records?title=thermophysical properties of stainless steels (to 1976) | 3 hits | OSTI 4152287 = Kim, ANL-75-55 (PDF via servlets/purl/4152287, 33 pp., OCR layer) |
+| 2026-12-11 05:34 | PyPI | pip install CoolProp (private venv) | 8.1.0 | water properties 15-60 C |
+| 2026-12-11 05:34 | NIST WebBook | fluid.cgi water isobar 0.101325 MPa, 15-60 C | 200, 10 rows | cross-check of materials_water.csv |
+| 2026-12-11 05:35 | Crossref API | works/10.1063/1.1461829, 10.1021/ie4033999, 10.1063/1.3088050; query IAPWS conductivity | 200 | bibliographic data for the water references |
+| 2026-12-11 05:36 | WebSearch | Special Metals INCONEL alloy 600 datasheet pdf thermal conductivity specific heat modulus | 10 links (distributor copies) | used only to locate; maker's PDF fetched directly from specialmetals.com (200, 16 pp.) |
+| 2026-12-11 05:36 | specialmetals.com | documents/technical-bulletins/inconel/inconel-alloy-600.pdf | 200, SMC-027 Sept 2008 | Tables 2-5 -> materials_inconel600.csv |
+| 2026-12-11 05:36 | WebSearch | Design Manual for Structural Stainless Steel 4th edition pdf elevated temperature reduction factor modulus | 10 links | ORNL Pub204593 PDF fetched to check for stainless E(T) |
+| 2026-12-11 05:34 | curl (lesker.com) | VPZL-450, C6-0450, GA-0450, GA-0275, QF40-150-SRV, QF25-100-SRV, QF16-075-SRV, QF40XVC100, QF25XVC100 part pages; O-V120, O-V326 O-ring pages; Kodial viewport category page; CF and KF technical notes | 200 after adding the Sectigo OV R36 intermediate to the CA bundle (server omits it; plain curl fails TLS verification) | ratings in part_ratings_compiled.csv |
+| 2026-12-11 05:35 | curl (cathode.com) | h_uhv.htm, pdf/102746a1.pdf (drawing, no text layer: rendered and read), a_access.htm | 200 | 102746 rating and estimated operation; 101470, 101471 ratings |
+| 2026-12-11 05:36 | curl (dwyeromega.com, omega.com, omega.co.uk) | SMPW-K-F product and family pages | 403 | nothing; listed in needs-full-text.md |
+| 2026-12-11 05:37 | curl (parker.com) | ORD 5700 PDF and FKM e-handbook page | 403 | nothing from parker.com |
+| 2026-12-11 05:37 | curl (marcorubber.com, a Parker distributor) | https://www.marcorubber.com/downloads/Parker_O-Ring_Handbook_ORD_5700.pdf | 200, 293 pages, cover dated 11/30/2018 | Parker's own handbook text: section 2.2.7, Fig. 2-3, Table 3-18, Section 7 legend |
+| 2026-12-11 05:39 | WebSearch | SMPW-K-F dwyeromega temperature rating; Parker ORD 5700 pdf; Chemours Viton heat resistance hours | 18, 20, 15 results | URLs only (no numbers taken from search summaries) |
+| 2026-12-11 05:40 | curl (viton.com) | https://www.viton.com/en/products | 403 | listed in needs-full-text.md |
+| 2026-12-11 05:37 | WebSearch | Outokumpu Handbook of Stainless Steel pdf modulus of elasticity elevated temperature 4301 4404 table | 10 links | maker's brochure "Steel grades, properties and global standards" fetched from outokumpu.com (200, 20 pp.); otke-cdn.outokumpu.com datasheets did not resolve from the runner |
+| 2026-12-11 05:38 | OSTI API | records?q="ORNL-6005" | 3 hits | ORNL-6005 (Brinkman, Sikka, Booker 1984), DOI 10.2172/707698; PDF from info.ornl.gov Pub204593 (85 pp., scan): Table 1 room-temperature E, Poisson, yield |
+| 2026-12-11 05:39 | OpenAlex | search: Elevated temperature material properties of stainless steel alloys Gardner | 5 hits | none kept (structural fire papers, no open table of E(T) for 304/316 found in time) |
+| 2026-12-11 05:34 | WebSearch (fork B) | Corning HPFS 7980 brochure; Momentive GE 214 properties; Heraeus fused quartz properties; SCHOTT 8250 data sheet | 10 links each | URLs of maker PDFs and pages; no numbers taken from the summaries |
+| 2026-12-11 05:34 | corning.com (curl) | https://www.corning.com/media/worldwide/csm/documents/HPFS_Product_Brochure_All_Grades_2025_11.pdf | 403 | none (used the 2015 sheet hosted by Edmund Optics) |
+| 2026-12-11 05:34 | heraeus-conamic.com (curl) | HBQ100_EN.pdf; /brands/clear-fused-quartz; CFQ_a_century_of_material_experience_EN.pdf | 200 | HSQ 300 and clear fused quartz property tables |
+| 2026-12-11 05:34 | momentivetech.com (curl) | /quartz-properties-2024; momentive-technologies-quartz-tubes.pdf | 200 | property page kept; tubes sheet has no thermal data |
+| 2026-12-11 05:35 | edmundoptics.eu (curl) | https://edmundoptics.eu/document/download/526911 (Corning HPFS sheet, July 2015) | 200 | Corning 7980 properties |
+| 2026-12-11 05:35 | tsapps.nist.gov (curl) | https://tsapps.nist.gov/srmext/certificates/archives/739.pdf | 200 (scanned) | SRM 739 CTE table, read from page render |
+| 2026-12-11 05:36 | coorstek.com (curl, DigiCert intermediate added) | advanced-alumina.pdf; ceramic-material-properties.pdf; semiconductor-oxides-material-properties-chart-02084.pdf | 200 | alumina and fused quartz columns |
+| 2026-12-11 05:37 | media.schott.com (curl) | five SCHOTT data sheets from the WebSearch hits (8250 EN and DE, 8270, 8242, 8447) | 200 | 8250 EN and DE kept (others are related Kovar glasses, not used) |
+| 2026-12-11 05:38 | corning.com (curl) | 7056 PI sheet and 7056 powder sheet | 403 | none; the Internet Archive capture (2025-08-15) of the PI sheet was read instead |
+| 2026-12-11 05:39 | n-c.com; accuglassproducts.com (curl) | Kodial (7056 Glass) viewports page; zero-length viewports page; glass_viewports.pdf | 200 | Kodial = 7056 statements; Accu-Glass ratings noted for the parent |
+| 2026-12-11 05:40 | lesker.com (curl, Sectigo intermediate added) | /viewports/viewports-cf-flanged-kodial-glass/part/vpzl-450 | 200 | window geometry and ramp note; category page returned 404 |
+| 2026-12-11 05:41 | vacom.net (curl) | /en/products/viewports.html | 403 | none |
+| 2026-12-11 05:43 | global.kyocera.com (curl) | https://global.kyocera.com/prdct/fc/pdf/catalog/material.pdf | 200 | alumina columns AO476O, AO479S (k(T) chart on p. 2 has no alumina labels; not digitized) |
+| 2026-12-11 05:47 | OpenAlex and Semantic Scholar APIs | /works/doi:10.1111/j.1151-2916.1997.tb03074.x (Munro 1997, sintered alumina) | closed access | NIST data portal summary of the same evaluation used instead |
+| 2026-12-11 05:48 | WebSearch (fork B) | Munro evaluated material properties sintered alpha-alumina pdf nist.gov | 10 hits | NIST Property Data Summaries page |
+| 2026-12-11 05:48 | srdata.nist.gov (curl) | https://srdata.nist.gov/CeramicDataPortal/Pds/Scdaos | 200 | alumina property table 20-1000 C |
+| 2026-12-11 05:40 | janaf.nist.gov | tables/Cu-001.txt | 200 | Cu(cr) Cp 298-1300 K |
+| 2026-12-11 05:40 | alloys.copper.org | alloy/C10100, alloy/C10200 | 200, 200 | room-temperature physical properties (US units) |
+| 2026-12-11 05:40 | tsapps.nist.gov | srmext/certificates/archives/736.pdf | 200, 4 pp. scan | copper thermal expansion 293-800 K |
+| 2026-12-11 05:41 | WebSearch | Ho Powell Liley "Thermal Conductivity of the Elements" 1972 pdf srd.nist.gov | 10 links | srd.nist.gov/jpcrdreprint/1.3253100.pdf (200, 144 pp.): copper table p. 332 |
+| 2026-12-11 05:41 | Crossref API | query: Elastic Properties of Metals and Alloys II Copper Ledbetter Naimon; works/10.1063/1.3253100 | 3 hits; 200 | DOI 10.1063/1.3253150; srd.nist.gov reprint (200, 40 pp.): Tables 10 and 12 |

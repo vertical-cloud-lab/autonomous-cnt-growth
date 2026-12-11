@@ -1,0 +1,20 @@
+# dataset: plata2009_preheat_summary
+# title: Terminal VA-MWCNT forest thickness and average growth rate vs gas pre-heater current (temperature), decoupled C2H4/H2 CVD on Fe/Al2O3
+# serves: Run 3 and Run 2 (gas preheating effect on growth); Run 9 (rate and lifetime vs precursor activation)
+# source: D. L. Plata, "Carbon nanotube synthesis and detection: limiting the environmental impact of novel technologies", PhD thesis, MIT/WHOI Joint Program (2009), Chapter 4 (published as Plata, Hart, Reddy, Gschwend, Environ. Sci. Technol. 43, 8367-8373 (2009)); hdl 1721.1/53118, doi 10.1575/1912/2970
+# doi: 10.1575/1912/2970
+# access: oa (MIT DSpace thesis PDF, 400 dpi color scan of p. 137)
+# conditions: decoupled CVD: C2H4/H2 70/330 sccm through a quartz pre-heater tube (4 mm ID x 300 mm, 75 mm heated zone, about 130 ms transit, about 30 ms to reach temperature; pre-heater tube pre-combusted and replaced every run) into a quartz reactor tube (4.8 cm x 22.9 cm) with the catalyst on a resistively heated Si platform; catalyst Fe 1.2 nm on Al2O3 10 nm on Si; height by laser displacement sensor above the chamber, platform temperature by IR sensor below (thesis p. 152); sequence He 2000 sccm 8 min (pre-heater on after 5 min), He/H2 70/330 sccm 4 min (substrate on after 2 min), then C2H4/H2 70/330 sccm until the height stops increasing (p. 153); platform (substrate) temperature not stated in the chapter; pressure about 1 atm (not restated in the chapter)
+# location: Ch. 4 Fig. 4b and 4c, thesis p. 137; current-to-temperature map from the Fig. 4 caption (p. 137) and Fig. 6 caption (1.93 A = 970 C, p. 145)
+# extraction: digitized-raster (marker centroids of filled diamonds on the 400 dpi scan; axes calibrated on the plot frames 1.5-2.3 A, 0-4.0 mm and 0-0.6 mm/min; script digitize_plata2009.py)
+# uncertainty: calibration checked on interior ticks (panel c: 0.2, 0.3, 0.5 mm/min ticks within 1 px) and on the marker currents (digitized currents within 0.003 A of 1.75, 1.86, 1.93, 2.00, 2.25 A); one pixel = 0.006 mm (b) and 0.0009 mm/min (c); markers are single runs with no error bars; the pre-heater temperature is a thermocouple on the outside of the heating coil (p. 152), and the captions give the current-temperature map only approximately
+# verified: Run 10 growth helper, 2026-12-11: Ch. 4 text read (pp. 129-153); digitized 3.60 mm at 1.86 A and 0.52 mm at 2.00 A match the text (3.6 and 0.52 mm at 920 and 1040 C, p. 138)
+# units: preheater_current_A=A; preheater_T_C=C; terminal_thickness_mm=mm; avg_growth_rate_mm_per_min=mm/min; implied_growth_time_min=min
+# notes: implied_growth_time_min = terminal thickness / average rate (agent-derived). Panel (a) shows the 1.75 A run at about 0.95 mm at 10 min, above its panel (b) terminal thickness of 0.81 mm (source inconsistency, perhaps an ex situ height or a different run).
+# use: the non-monotonic effect of preheat: terminal height peaks at 920 C (1.86 A) while the average rate rises and plateaus above 1040 C (2.0 A), i.e. faster growth with a much shorter catalyst lifetime at heavy preheat. Run 3 and Run 2 should reproduce the trend, not the exact numbers (single runs).
+preheater_current_A,preheater_T_C,terminal_thickness_mm,avg_growth_rate_mm_per_min,implied_growth_time_min
+1.75,860,0.809,0.1011,8.0
+1.86,920,3.604,0.1713,21.0
+1.93,970,1.501,0.3004,5.0
+2.00,1040,0.521,0.5479,1.0
+2.25,1200,0.522,0.5207,1.0

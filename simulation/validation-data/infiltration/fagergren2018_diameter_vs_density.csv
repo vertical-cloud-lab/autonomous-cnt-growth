@@ -1,0 +1,100 @@
+# dataset: fagergren2018_diameter_vs_density
+# title: Infiltrated CNT (column) diameter at the top of the beam cross-section against beam density, carbon-infiltrated CNT-forest beams (BYU, one point per sample)
+# serves: Run 7 (carbon infiltration, CVI: links mass gain per volume to coating thickness, and so to the tube areal density and pore size); Run 6 (forest mechanics)
+# source: F. S. Fagergren, "Using Non-Destructive Testing to Predict Bending Modulus of Carbon Infiltrated-Carbon Nanotubes", MS thesis, Brigham Young University (2018), BYU ScholarsArchive etd/8817
+# doi: https://scholarsarchive.byu.edu/etd/8817
+# location: Fig. 3.10, thesis p. 30 (PDF p. 39); text values p. 29-30; process Table 3.1 p. 20 and pp. 18-21; Table 4.1 p. 41
+# access: oa (BYU ScholarsArchive etd/8817; PDF fetched from the Internet Archive snapshot of 2024-09-10 of the ScholarsArchive PDF URL, because ScholarsArchive's Cloudflare check returns 403 to the runner)
+# extraction: digitized-raster (embedded 800x600 px raster of Fig. 3.10; plot frame taken as x = -200..1600 kg/m3, y = 20..200 nm, the first and last tick labels; the 8 inner tick marks on each axis fall within 0.8 px of the calibration, i.e. 2.2 kg/m3 and 0.3 nm; markers picked by a blue color mask as connected components, centroids reported; script digitize_fagergren2018.py)
+# uncertainty: reading +/-3 kg/m3 and +/-0.4 nm per point (about one pixel, markers about 5 px wide); overlapping markers may hide a few points (85 found; none of the components was large enough to count as two merged markers). Source scatter: diameter measured by SEM at 3 points at the top of one beam per sample (p. 21); density from batches of 12 beams weighed together, 2-3 significant digits (p. 22).
+# verified: Run 10 (infiltration helper), 2026-12-11: full thesis text read (chapters 3-4); cross-check against the text (p. 29-30): the sample "infiltrated at 492.4 sccm H2 and 800 C, for 70 min" with "a density of 248 kg/m3 and an infiltrated CNT diameter of 48 nm" is digitized at 249 kg/m3, 48.0 nm, and the sample at 311 sccm H2 and 900 C for 25 min, "1009 kg/m3" and "125 nm", at 1008 kg/m3, 124.6 nm; the largest digitized density, 1357 kg/m3, matches Table 4.1's maximum sample average 1357.3 kg/m3
+# conditions: Si wafer, 40 nm Al2O3 + 4 nm Fe; beams about 0.2 mm x 6 mm, 224-633 um tall (Table 4.1); growth at 750 C (C2H4 + H2 after H2 reduction during heat-up); infiltration with C2H4 338 sccm + H2 311, 396.5 or 492.4 sccm at 800, 850, 900 or 950 C for 10, 25, 45 or 70 min (Table 3.1) in a 2.54 cm ID tube furnace with a 30.48 cm heated length (p. 20); same experimental design as Sypherd 2019 (probably the same sample campaign), per-sample points rather than condition means
+# notes: The points are not labeled by condition in the figure. The source calls the quantity "infiltrated CNT diameter" (axis) and "the top widths of columns inside CI-CNT beams" (caption), i.e. the coated tube or bundle width near the top surface. The source says the relation is "mostly linear" (p. 29); agent-derived least-squares line through the 85 digitized points: diameter = 0.0626 nm per kg/m3 x density + 43.5 nm (r = 0.81). Fagergren's lowest sample-average density is 22.0 kg/m3 (Table 4.1), lower than any point here (54 kg/m3), so that sample had no SEM diameter.
+# use: Run 7: with a deposit density (e.g. 1800-2100 kg/m3 for pyrolytic carbon, an assumption) the slope gives the number of coated tubes (or columns) per unit area, hence the inter-tube spacing that sets Knudsen diffusion; compare with the as-grown spacing from the Wardle-group data. Top-surface diameters overstate the mean when the beam is capped.
+# units: density=kg/m3; diameter=nm; merged=-
+density,diameter,merged
+54,38.0,1
+54,41.1,1
+65,44.9,1
+65,81.7,1
+87,36.9,1
+87,43.0,1
+90,39.9,1
+90,46.4,1
+93,34.2,1
+100,36.9,1
+110,52.9,1
+124,41.8,1
+135,50.6,1
+143,72.5,1
+146,48.0,1
+157,63.3,1
+163,76.3,1
+188,45.7,1
+188,48.7,1
+205,57.1,1
+219,72.1,1
+227,55.2,1
+249,48.0,1
+259,49.3,1
+269,78.6,1
+327,50.3,1
+336,56.8,1
+353,66.0,1
+433,81.7,1
+450,67.5,1
+481,80.9,1
+484,84.0,1
+487,75.5,1
+514,75.1,1
+548,70.9,1
+576,88.9,1
+629,44.9,1
+660,70.9,1
+660,91.6,1
+662,95.8,1
+690,113.8,1
+713,67.1,1
+738,107.7,1
+749,128.4,1
+753,107.7,1
+796,111.5,1
+810,122.6,1
+824,112.3,1
+838,84.7,1
+841,80.5,1
+869,92.0,1
+886,97.4,1
+897,87.8,1
+897,116.9,1
+902,76.7,1
+916,88.9,1
+925,93.5,1
+941,75.5,1
+958,97.0,1
+1008,124.6,1
+1014,86.3,1
+1020,106.9,1
+1024,76.8,1
+1036,76.3,1
+1036,84.7,1
+1042,130.3,1
+1050,101.6,1
+1087,81.3,1
+1109,153.7,1
+1120,111.9,1
+1120,138.0,1
+1128,162.9,1
+1134,127.2,1
+1148,117.3,1
+1156,104.6,1
+1176,103.1,1
+1226,106.9,1
+1229,135.7,1
+1240,122.3,1
+1246,173.6,1
+1290,143.3,1
+1310,106.2,1
+1332,111.9,1
+1354,85.9,1
+1357,133.0,1

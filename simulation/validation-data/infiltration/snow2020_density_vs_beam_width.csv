@@ -1,0 +1,111 @@
+# dataset: snow2020_density_vs_beam_width
+# title: Beam density and bending stiffness after carbon infiltration of CNT-forest beams 200, 250 and 300 um wide, against infiltration temperature, time and H2 flow (non-uniform infiltration, BYU)
+# serves: Run 7 (carbon infiltration, CVI: width dependence of mean density as a test of diffusion-limited, skin-forming infiltration); Run 6 (forest mechanics, infiltrated beams)
+# source: D. O. Snow, "Modeling and Effects of Non-Homogeneous Infiltration on Material Properties of Carbon-Infiltrated Carbon Nanotube Forests", MS thesis, Brigham Young University (2020), BYU ScholarsArchive etd/9216
+# doi: https://scholarsarchive.byu.edu/etd/9216
+# location: Tables 3.1 (200 um), 3.2 (250 um) and 3.3 (300 um), thesis pp. 16-18 (PDF pp. 23-25); methods pp. 5-15 (PDF pp. 12-22)
+# access: oa (BYU ScholarsArchive etd/9216; PDF fetched from the Internet Archive snapshot of 2024-02-25 of the ScholarsArchive PDF URL, because ScholarsArchive's Cloudflare check returns 403 to the runner)
+# extraction: table-transcribed (the tables are embedded images; read by eye from 260 dpi renders)
+# uncertainty: transcription exact to the printed 2 decimals. Check: the source's porosity_rect equals 1 - density/1800 within 0.006 on 94 of 96 rows; the two exceptions are source inconsistencies (200 um/850 C/25 min/492.4 sccm prints 0.86 for 0.88; 250 um/950 C/70 min/492.4 sccm prints 0.41 for 0.33). The source gives no standard deviations in these tables. Density is a batch mean (12 beams weighed together on a 0.1 mg balance, dimensions by Keyence microscope).
+# verified: Run 10 (infiltration helper), 2026-12-11: full thesis read (abstract, methods, models, results pp. 1-25); the 200 um densities equal Sypherd 2019 Table 2.1 densities for 32 of 34 conditions once Sypherd's temperature and time labels are transposed (see sypherd2019_infiltration_matrix); the two that differ are 900 C/70 min/311 sccm (1215.90 here vs 1251.663) and 950 C/10 min/311 sccm (821.92 vs 810.462)
+# conditions: same sample set as Sypherd 2019: Si wafer, 40 nm Al2O3 + 4 nm Fe; beams 6 mm long, three widths grown and infiltrated on one chip; growth in a 24 mm ID quartz tube at 750 C, H2 311 + C2H4 338 sccm, 5 min 30 s; infiltration with H2 (h2_flow_sccm) + C2H4 338 sccm at about 1 atm (pressure not stated); 144 sample sets, about 10,800 beams; 800 C beams omitted by the source as too weak to test (p. 16-17)
+# notes: Missing in the source (rows omitted here): 950 C/70 min at H2 311 and 396.5 sccm for all widths; 850 C/10 min at H2 396.5 and 492.4 sccm for 250 and 300 um; 950 C/45 min/311 sccm for 250 and 300 um. porosity_rect is the source's homogeneous-beam porosity 1 - density/1800 kg/m3 (deposited carbon taken as graphite-like, 1800 kg/m3 and 15 GPa, p. 11). t1_solid_c is the source's model-derived flange (skin) thickness from its solid C-shaped cross-section model (dense carbon shell, empty core, web T2 = 2 T1, fitted to the measured density), not a measured thickness (pp. 12-15).
+# use: Run 7: for a reaction-diffusion (Thiele) model, the mean density should fall with beam width when infiltration is diffusion-limited; compare the model's width dependence at 850-950 C with these batch means (e.g. 900 C/70 min/492.4 sccm: 1257 kg/m3 at 200 um vs 936 kg/m3 at 300 um). The width effect is weak or reversed at many conditions, so the batch scatter (unknown here) is large; use trends over many conditions, not single rows.
+# units: beam_width=um; temperature=C; time=min; h2_flow_sccm=sccm; density=kg/m3; stiffness_measured=N/m; porosity_rect=-; t1_solid_c=um
+beam_width,temperature,time,h2_flow_sccm,density,stiffness_measured,porosity_rect,t1_solid_c
+200,850,10,311,303.50,159,0.83,11.33
+200,850,10,396.5,91.22,9,0.95,3.36
+200,850,10,492.4,77.11,7,0.96,2.95
+200,850,25,311,473.06,198,0.74,18.28
+200,850,25,396.5,183.59,84,0.90,6.60
+200,850,25,492.4,220.28,50,0.86,9.27
+200,850,45,311,978.17,1602,0.46,42.80
+200,850,45,396.5,687.77,469,0.62,28.22
+200,850,45,492.4,334.43,101,0.81,13.00
+200,850,70,311,1198.41,2595,0.33,53.07
+200,850,70,396.5,951.31,1513,0.47,41.43
+200,850,70,492.4,864.22,1003,0.52,35.22
+200,900,10,311,641.22,815,0.64,24.21
+200,900,10,396.5,517.20,293,0.71,18.38
+200,900,10,492.4,454.42,165,0.75,17.66
+200,900,25,311,1158.49,2418,0.36,50.69
+200,900,25,396.5,1175.42,2188,0.35,48.34
+200,900,25,492.4,847.38,934,0.53,35.87
+200,900,45,311,1116.80,2336,0.38,48.08
+200,900,45,396.5,1158.26,2639,0.36,50.37
+200,900,45,492.4,1129.07,1828,0.37,46.67
+200,900,70,311,1215.90,2624,0.32,51.79
+200,900,70,396.5,1244.88,2534,0.31,56.38
+200,900,70,492.4,1257.12,2417,0.30,56.88
+200,950,10,311,821.92,1139,0.54,31.52
+200,950,10,396.5,750.85,1109,0.58,28.00
+200,950,10,492.4,818.18,1164,0.55,33.26
+200,950,25,311,659.74,2355,0.63,29.67
+200,950,25,396.5,763.43,2147,0.58,32.04
+200,950,25,492.4,891.27,1926,0.50,38.58
+200,950,45,311,710.52,3315,0.61,28.42
+200,950,45,396.5,988.49,2430,0.45,38.15
+200,950,45,492.4,977.71,2058,0.46,42.23
+200,950,70,492.4,1064.47,3613,0.41,43.77
+250,850,10,311,328.56,675,0.82,14.52
+250,850,25,311,457.86,710,0.75,20.18
+250,850,25,396.5,340.25,199,0.81,15.20
+250,850,25,492.4,318.85,171,0.82,13.75
+250,850,45,311,904.39,4665,0.50,43.67
+250,850,45,396.5,655.26,1827,0.64,29.52
+250,850,45,492.4,360.37,496,0.80,15.78
+250,850,70,311,1181.62,7642,0.34,60.34
+250,850,70,396.5,980.85,4544,0.46,44.50
+250,850,70,492.4,863.88,3027,0.52,39.70
+250,900,10,311,688.94,2782,0.62,26.85
+250,900,10,396.5,525.19,1218,0.71,21.43
+250,900,10,492.4,390.86,504,0.78,16.92
+250,900,25,311,1083.50,7766,0.40,54.88
+250,900,25,396.5,865.80,6970,0.52,37.14
+250,900,25,492.4,707.01,2098,0.61,32.84
+250,900,45,311,1054.42,7905,0.41,50.99
+250,900,45,396.5,1127.94,7886,0.37,55.21
+250,900,45,492.4,1184.00,7466,0.34,51.79
+250,900,70,311,1322.63,10044,0.27,73.38
+250,900,70,396.5,1183.36,8741,0.34,62.72
+250,900,70,492.4,1006.78,7144,0.44,49.72
+250,950,10,311,802.34,3307,0.55,33.42
+250,950,10,396.5,714.31,3775,0.60,31.48
+250,950,10,492.4,790.83,3421,0.56,36.80
+250,950,25,311,757.17,7474,0.58,36.96
+250,950,25,396.5,832.20,5269,0.54,40.17
+250,950,25,492.4,859.87,5105,0.52,43.07
+250,950,45,396.5,874.89,8965,0.51,40.77
+250,950,45,492.4,957.69,6756,0.47,49.08
+250,950,70,492.4,1203.93,8710,0.41,56.23
+300,850,10,311,313.62,919,0.83,15.40
+300,850,25,311,441.54,1070,0.75,21.57
+300,850,25,396.5,322.88,303,0.82,16.00
+300,850,25,492.4,295.53,260,0.84,14.03
+300,850,45,311,898.11,7822,0.50,47.69
+300,850,45,396.5,685.03,3247,0.62,32.75
+300,850,45,492.4,348.53,721,0.81,16.96
+300,850,70,311,1106.27,11298,0.39,61.20
+300,850,70,396.5,952.41,6744,0.47,46.97
+300,850,70,492.4,830.20,4652,0.54,41.88
+300,900,10,311,689.41,4850,0.62,28.89
+300,900,10,396.5,512.81,1720,0.72,23.32
+300,900,10,492.4,399.65,745,0.78,19.05
+300,900,25,311,1052.22,11526,0.42,58.46
+300,900,25,396.5,809.99,10003,0.55,35.76
+300,900,25,492.4,724.10,3612,0.60,37.61
+300,900,45,311,1038.75,10368,0.42,51.94
+300,900,45,396.5,1072.08,11624,0.40,56.46
+300,900,45,492.4,1225.50,10796,0.32,61.88
+300,900,70,311,1310.75,15050,0.27,81.85
+300,900,70,396.5,1204.15,14755,0.33,72.25
+300,900,70,492.4,935.69,11318,0.48,50.27
+300,950,10,311,734.00,4689,0.59,32.91
+300,950,10,396.5,666.18,5720,0.63,32.53
+300,950,10,492.4,767.59,4508,0.57,39.24
+300,950,25,311,663.43,10850,0.63,36.61
+300,950,25,396.5,770.18,7435,0.57,40.71
+300,950,25,492.4,886.60,7302,0.51,49.96
+300,950,45,396.5,779.25,13099,0.57,38.98
+300,950,45,492.4,946.80,9567,0.47,53.92
+300,950,70,492.4,1101.60,12058,0.39,54.57

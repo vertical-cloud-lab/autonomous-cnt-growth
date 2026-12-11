@@ -1,0 +1,51 @@
+# dataset: zou2012_params_vs_lammps_fe_o_c_h
+# title: Selected Fe, Fe-Fe, C-Fe and H-Fe ReaxFF parameters printed in Zou et al. 2012 (Tables 1-3) against the same parameters in the LAMMPS file ffield.reax.Fe_O_C_H (Aryanpour et al. 2010 Fe/O/H set): they differ, so the LAMMPS file is not the Zou 2012 Fe/C/H force field
+# serves: Run 8 (ReaxFF force-field choice: which parameter file is which)
+# source: C. Zou, A. C. T. van Duin, D. C. Sorescu, Top. Catal. 55, 391-401 (2012), Tables 1-3; compared with LAMMPS potentials/ffield.reax.Fe_O_C_H (develop branch, last changed in commit 41e050aa8aed of 2020-06-14, header "CITATION: Aryanpour, van Duin and Kubicki, J Phys Chem A, 114, 6298-6307 (2010)", sha256 201cb64d0f9c3f1f...)
+# doi: 10.1007/s11244-012-9796-0
+# location: Table 1 and Table 3 p. 393, Table 2 p. 393 (Zou 2012); lines 42-90 of the LAMMPS file
+# access: oa (Zou 2012 from OSTI 1081572; LAMMPS file from https://raw.githubusercontent.com/lammps/lammps/develop/potentials/ffield.reax.Fe_O_C_H)
+# extraction: table-transcribed (both columns copied digit for digit; LAMMPS bond lines read as De_sigma, De_pi, De_pipi, p_be1, p_bo5, v13cor, p_bo6, p_ovun1 / p_be2, p_bo3, p_bo4, n.u., p_bo1, p_bo2, ovc, n.u.)
+# uncertainty: exact (printed values); Zou 2012 prints only "selected" parameters, so this is not the complete Zou force field
+# verified: Run 10 (md-mesoscale helper), 2026-12-11: Zou Tables 1-3 read in the OSTI PDF; LAMMPS file downloaded and read; parameter order mapped by the C-H off-diagonal row, which is identical in both (0.1239, 1.4004, 9.8467, 1.1210) and fixes the column order Dij, RvdW, alpha, r_sigma
+# notes: agent-derived conclusion: every Fe-containing parameter compared here differs, except the C-Fe p_bo3 and p_bo4 (-0.35 and 15 in both) between the two sets (for example the Fe-Fe bond energy 41.4611 vs 38.7471 kcal/mol and the C-Fe bond energy 103.2582 vs 133.0514 kcal/mol), so a LAMMPS run with ffield.reax.Fe_O_C_H does not use the Zou 2012 C/Fe or H/Fe description. LAMMPS ships no other file with Fe and C (literature/references.md, LAMMPS-ReaxFF). The complete Zou 2012 file is not in the paper or its OSTI copy.
+# use: Run 8 should not cite Zou 2012 validation numbers for runs made with ffield.reax.Fe_O_C_H; it needs the complete Zou 2012 or Islam 2016 parameter file (from the authors or a force-field library) or must validate the LAMMPS file itself against zou2012_reaxff_fech_scalars.
+# units: block=-; pair=-; parameter=-; zou2012_value=param_unit column; lammps_file_value=param_unit column; param_unit=-
+block,pair,parameter,zou2012_value,lammps_file_value,param_unit
+atom,Fe,r_sigma (covalent radius r_o),1.9029,1.9506,angstrom
+atom,Fe,r_vdW,2.099,2.0308,angstrom
+atom,Fe,D_ij (vdW well depth),0.1181,0.1274,kcal/mol
+atom,Fe,alpha (vdW),10.8548,11.0534,-
+atom,Fe,gamma_w (vdW shielding),2.6084,2.2637,-
+bond,Fe-Fe,De_sigma,41.4611,38.7471,kcal/mol
+bond,Fe-Fe,p_be1,0.2931,0.3595,-
+bond,Fe-Fe,p_ovun1,0.2682,0.2749,-
+bond,Fe-Fe,p_be2,0.6294,1.0000,-
+bond,Fe-Fe,p_bo1,-0.0512,-0.0771,-
+bond,Fe-Fe,p_bo2,6.8013,6.4477,-
+bond,C-Fe,De_sigma,103.2582,133.0514,kcal/mol
+bond,C-Fe,p_be1,0.8660,1.0000,-
+bond,C-Fe,p_ovun1,0.01,0.0673,-
+bond,C-Fe,p_be2,0.9651,0.2350,-
+bond,C-Fe,p_bo1,-0.1399,-0.1143,-
+bond,C-Fe,p_bo2,4.3334,4.5217,-
+bond,C-Fe,p_bo3,-0.35,-0.3500,-
+bond,C-Fe,p_bo4,15,15.0000,-
+bond,H-Fe,De_sigma,77.3903,105.0054,kcal/mol
+bond,H-Fe,p_be1,0.4011,-0.0717,-
+bond,H-Fe,p_ovun1,0.1228,0.0505,-
+bond,H-Fe,p_be2,0.6165,0.1000,-
+bond,H-Fe,p_bo1,-0.1658,-0.1216,-
+bond,H-Fe,p_bo2,5.2955,4.5062,-
+off-diagonal,C-H,D_ij,0.1239,0.1239,kcal/mol
+off-diagonal,C-H,R_vdW,1.4004,1.4004,angstrom
+off-diagonal,C-H,alpha,9.8467,9.8467,-
+off-diagonal,C-H,r_sigma,1.1210,1.1210,angstrom
+off-diagonal,C-Fe,D_ij,0.3219,0.1358,kcal/mol
+off-diagonal,C-Fe,R_vdW,1.4560,1.8293,angstrom
+off-diagonal,C-Fe,alpha,10.9553,10.0425,-
+off-diagonal,C-Fe,r_sigma,1.4329,1.6096,angstrom
+off-diagonal,H-Fe,D_ij,0.0208,0.0640,kcal/mol
+off-diagonal,H-Fe,R_vdW,1.8797,1.6974,angstrom
+off-diagonal,H-Fe,alpha,11.0601,11.5167,-
+off-diagonal,H-Fe,r_sigma,1.3942,1.3517,angstrom

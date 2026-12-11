@@ -1,0 +1,58 @@
+# dataset: Norinaga2008_c2h4_pyrolysis_8kPa_major
+# title: Outlet mole fractions of the major products of pure-ethylene pyrolysis in a flow reactor at 8 kPa and 0.5 s space time vs quasi-isothermal-zone temperature (1073-1373 K), experimental points
+# serves: Run 3 (Cantera plug-flow / reactor-network models of ethylene pyrolysis; mechanism choice and validation); Run 7 (pyrolytic carbon precursors: C2H2, C4H4, 1,3-C4H6, C6H6); Run 2 (residence-time sensitivity, indirectly)
+# source: K. Norinaga, V. M. Janardhanan, O. Deutschmann, "Detailed chemical kinetic modeling of pyrolysis of ethylene, acetylene, and propylene at 1073-1373 K with a plug-flow reactor model", Int. J. Chem. Kinet. 40, 199-208 (2008)
+# doi: 10.1002/kin.20302
+# location: Fig. 5, p. 204 (symbols = experiments; lines = model, not digitized); conditions from pp. 200-202 and Figs. 1-2
+# access: oa (authors' copy formerly posted on the KIT ITCP Deutschmann group website, retrieved from its Internet Archive snapshot of 2021-04-25; the journal version is closed)
+# extraction: digitized-raster (embedded 338 x 407 px image, about 120 dpi; log y axis calibrated on the frame at 1e0 and 1e-3 and checked on the dashed gridlines at 1e-1 and 1e-2, residual 0.3 px = 0.8 % in mole fraction; x axis calibrated on the frame at 1000 and 1400 K, digitized marker x within 2 K of the nominal 1073-1373 K steps, nominal values reported; marker centers = bounding-box centers of color masks; script digitize_Norinaga2008.py)
+# uncertainty: reading about +/-1 px = +/-2 % in mole fraction for isolated markers, +/-10 % where markers overlap (see note column), +/-15 % for CH4 at 1123 K (marker mostly hidden); source states +/-9 % for gaseous products, +/-28 % for major condensing products such as benzene, +/-32 % for minor condensing products (p. 201)
+# verified: Run 10 (gas-chemistry helper A), 2026-12-11: full text read (pp. 199-208); the 8 kPa, 0.5 s space time, no diluent, 1073-1373 K conditions are on pp. 200-201; cross-check against the text (p. 204): C4H4 measured about 0.005 vs model curve about 0.018 at 1173 K, consistent with the stated 3-4-fold model overprediction of vinylacetylene; species sum at 1173 K = 0.99
+# conditions: pure ethylene (Air Liquide; no inert diluent), total pressure 8 kPa, flow set so the space time in the quasi-isothermal zone is 0.5 s (inlet density change by reaction not considered; Fig. 4 caption gives an inlet velocity of 0.05 m/s at 1273 K); vertical flow reactor 440 mm long, 8 mm i.d. inlet and outlet tubes joined by conical nozzles (12 mm) to a 22 mm i.d. x 40 mm alumina deposition space holding a cordierite honeycomb (400 channels per square inch), so S/V is high there; the authors idealize it as a 9.7 mm i.d. x 440 mm tube with the deposition zone from 174 to 266 mm (Fig. 1); the measured axial temperature profile (type K thermocouple under Ar, Fig. 2; see Norinaga2008_reactor_temperature_profiles.csv) must be imposed, the gas is hot only over roughly 0.12-0.33 m; analysis: on-line GC (TCD, Porapak N) for H2 and C1-C4, cold traps at 195 K plus GC-FID for benzene and larger; carbon deposition a few percent (C1 basis) for ethylene (p. 201); outlet values (z = 0.44 m)
+# notes: T_nominal_K is the quasi-isothermal zone temperature (the paper's x axis). Species not shown here (C2H6, C3H6, propyne, propadiene, toluene, styrene, naphthalene and others) are in Fig. 8 of the paper. The model curves in Fig. 5 were not digitized. Mole fractions are on the paper's basis (outlet gas). Low pressure (8 kPa, no diluent) is far from the instrument's 1 atm, ethylene-hydrogen feed: use these points to test a mechanism's chemistry at the paper's conditions, not as a stand-in for 1 atm results.
+# use: Run 3: reproduce with a Cantera 1-D plug-flow model at 8 kPa using the Fig. 2 temperature profile for the matching T_nominal (idealized 9.7 mm tube, 440 mm), integrate to z = 0.44 m, compare outlet mole fractions; Norinaga's own mechanism (227 species, 827 reactions) reproduces these within the stated accuracy except C4H4 and 1,3-C4H6 (3-4x overpredicted).
+# units: species=-; T_nominal_K=K; T_from_pixels_K=K; mole_fraction=-; reading_uncertainty_rel=-; note=-
+species,T_nominal_K,T_from_pixels_K,mole_fraction,reading_uncertainty_rel,note
+"1,3-C4H6",1073,1073.2,0.00818,0.02,
+"1,3-C4H6",1123,1123.0,0.0175,0.02,
+"1,3-C4H6",1173,1172.8,0.0202,0.02,
+"1,3-C4H6",1223,1224.1,0.0116,0.02,
+"1,3-C4H6",1273,1271.6,0.00503,0.1,cross overlaps the C4H4 triangle; reading less certain
+C2H2,1123,1122.2,0.00946,0.02,
+C2H2,1173,1172.0,0.0304,0.02,
+C2H2,1223,1222.6,0.0744,0.02,
+C2H2,1273,1272.4,0.109,0.02,
+C2H2,1323,1323.7,0.135,0.02,
+C2H2,1373,1372.8,0.137,0.02,
+C2H4,1073,1073.2,0.962,0.1,marker touches the top frame (mole fraction near 1); top edge clipped
+C2H4,1123,1122.2,0.848,0.02,
+C2H4,1173,1172.0,0.705,0.02,
+C2H4,1223,1221.8,0.446,0.02,
+C2H4,1273,1271.6,0.256,0.02,
+C2H4,1323,1322.2,0.11,0.02,
+C2H4,1373,1372.8,0.0551,0.02,
+C4H4,1123,1123.0,0.00398,0.02,
+C4H4,1173,1172.8,0.00493,0.02,
+C4H4,1223,1224.1,0.00523,0.02,
+C4H4,1273,1273.2,0.00549,0.1,"triangle overlaps the 1,3-C4H6 cross; reading less certain"
+C4H4,1323,1323.7,0.00447,0.02,
+C6H6,1123,1123.0,0.00802,0.02,
+C6H6,1173,1172.0,0.00994,0.02,
+C6H6,1223,1222.6,0.0221,0.02,
+C6H6,1273,1272.4,0.0436,0.02,
+C6H6,1323,1323.7,0.0423,0.02,
+C6H6,1373,1372.8,0.0377,0.02,
+CH4,1073,1073.2,0.00456,0.02,
+CH4,1123,1122.6,0.00787,0.15,marker hidden behind the C6H6 circle; center inferred from the visible lower tip (y 258.5 px) minus half a marker height
+CH4,1173,1172.8,0.0221,0.02,
+CH4,1223,1223.3,0.0524,0.02,
+CH4,1273,1273.2,0.0766,0.02,
+CH4,1323,1323.7,0.0853,0.02,
+CH4,1373,1373.5,0.0805,0.02,
+H2,1073,1073.2,0.0373,0.02,
+H2,1123,1122.2,0.0904,0.02,
+H2,1173,1172.0,0.195,0.02,
+H2,1223,1224.1,0.346,0.02,
+H2,1273,1273.2,0.547,0.02,
+H2,1323,1323.7,0.705,0.02,
+H2,1373,1373.5,0.705,0.02,
