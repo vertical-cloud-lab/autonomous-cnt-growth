@@ -38,6 +38,10 @@ dimensions:
   - {name: plunger / jam nut, value_mm: "dia 12 / 8 across flats", source: STEP, confidence: high}
   - {name: cable stub, value_mm: "dia 5.9 at x = -89, y = -3.75, up to z = 59.96", source: "STEP (the drawing: 1000 mm cable to a DE-15 male)", confidence: high}
   - {name: damper hub, value_mm: dia 10, source: "drawing, scaled", confidence: low}
+  - {name: hub face on the damper's back, value_mm: "dia 8.2, 0.1 proud (x = -144.0)", source: "Thorlabs' STEP, measured (issue 48)", confidence: high}
+  - {name: rear shaft D flat, value_mm: "dia 5, flat 2.0 below the axis", source: "Thorlabs' STEP, measured (issue 48)", confidence: high}
+  - {name: connector housing, value_mm: "23.0 wide on the motor, sides drafted 4 deg to 21.74 at z = 26.5, sharp edges", source: "Thorlabs' STEP, measured (issue 48)", confidence: high}
+  - {name: cover front screw, value_mm: "dia 4.4 counterbore to z = 19.8 at (-79.0, -4.4); dia 3.8 head, top z = 21.8, 1.5 hex to z = 20.8", source: "Thorlabs' STEP, measured (issue 48)", confidence: high}
 
 features:
   - {feature: "NEMA 14 size motor with corner flats", source: "drawing and STEP", confidence: high}
@@ -47,7 +51,8 @@ features:
   - {feature: inertial damper and hub, source: drawing, confidence: "high (damper), low (hub)"}
   - {feature: "moving tip: plunger, hex jam nut, R2.0 ball", source: "drawing and STEP", confidence: high}
   - {feature: cable stub, source: STEP, confidence: high}
-  - {feature: "label recesses, screw heads, internal lead screw and bore", source: not modeled, confidence: n/a}
+  - {feature: "hub face, rear D-flat shaft, drafted connector housing, the cover's front screw in its counterbore", source: "Thorlabs' STEP, measured (issue 48)", confidence: high}
+  - {feature: "label recesses, the other screw heads, lettering, motor internals, internal lead screw and bore", source: not modeled, confidence: n/a}
 
 datums:   # at extension = 18.0; datums(extension) gives them at any extension
   tip: {origin: [18.0, 0, 0], normal: [1, 0, 0], note: "front point of the R2.0 ball (contact point); x = extension"}
@@ -65,17 +70,25 @@ joints:
   - "cable: 1000 mm to a D-sub DE-15 male (drawing); only the maker's 42.6 mm stub is modeled"
 
 fidelity:
+  exceptions:
+    - gates: [mating, surface]
+      kinds: [plane]
+      face_types: [plane, bspline]
+      region: [-144.15, -143.85, -5.0, 5.1, -14.8, -11.2]
+      what: the maker's lettering on the damper's back face
+      kind: cosmetic
+      reason: Thorlabs' STEP raises the motor maker's name 0.2 mm from the damper's back face (the letter tops are planes at x -144.1); the model leaves the face plain, and nothing mounts there
   compared_to: "maker's STEP in this frame, both at extension = 18.0 (vendor tip group moved by +12.5 mm); also at 5.5 (STEP as modeled) and 30.5"
-  envelope_own_mm: [161.90, 35.00, 77.46]
+  envelope_own_mm: [162.00, 35.00, 77.46]
   envelope_vendor_mm: [162.10, 35.00, 77.462]
-  envelope_pct_diff: [-0.12, 0.00, 0.00]
-  envelope_at_fully_retracted: "149.40 vs 149.60 mm (-0.13 %); at homed 174.40 vs 174.60 (-0.11 %)"
-  volume_own_mm3: 136602
+  envelope_pct_diff: [-0.06, 0.00, 0.00]
+  envelope_at_fully_retracted: "149.50 vs 149.60 mm (-0.07 %); at homed 174.50 vs 174.60 (-0.06 %)"
+  volume_own_mm3: 136497
   volume_vendor_mm3: 120173
-  volume_ratio_own_over_vendor: 1.137
-  mating_features: "tip on the maker's ball within 0.001 mm at 5.5, 18.0 and 30.5; both mounting-hole axes on the maker's holes (the nearest maker face to each axis point is the dia 4.1 bore wall, 2.05 mm away); front face x = 0 and motor back x = -129.0 are maker faces"
-  over_2_pct: "volume only: own() is solid where the maker's body has the top-cover channel, the bore around the plunger and pockets under the labels. The 0.2 mm in x is a boss on the maker's damper beyond its 143.9 mm face"
-  own_build_s: 0.33
+  volume_ratio_own_over_vendor: 1.136
+  mating_features: "tip on the maker's ball within 0.001 mm at 5.5, 18.0 and 30.5; both mounting-hole axes on the maker's holes (the nearest maker face to each axis point is the dia 4.1 bore wall, 2.05 mm away); front face x = 0, motor back x = -129.0 (around the D-flat shaft), damper back x = -143.9, its hub face x = -144.0 and the cover screw's head z = 21.8 are maker faces (issue 48: all 25 matched, the 5 lettering tops excepted; mating surfaces within 0.01 mm)"
+  over_2_pct: "volume only: own() is solid where the maker's body has the motor, lead screw and bearings, the top-cover channel, the bore around the plunger and pockets under the labels. The 0.1 mm left in x is the maker's lettering, 0.2 mm proud of the damper back (an exception)"
+  own_build_s: 0.32
   valid: true
 
 render: render.png, made by design/mechanical/cad/render_library.py
@@ -87,3 +100,4 @@ vendor_cad:
     url: https://media.thorlabs.com/globalassets/items/d/dr/drv/drv225/etn043210-e0w.step
     sha256: 12d9cf912e4d863dbb2330dfb60cd65cc762f7b66d828c1b7a55e8ab0e65de70
   frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)
+fidelity_note: "Envelope model (issue 48): the bounding box (within 0.1 mm), the front face, the R2.0 ball tip at every extension, both dia 4.1 mounting holes, the motor back, the damper (with its hub face 0.1 mm proud), the drafted connector housing and the cover's front screw recess match Thorlabs' STEP; the motor, lead screw and bearings inside, the top-cover channel and the label pockets are not drawn (own() is solid there), so the check stays FAIL on volume (+13.6 %) and on the surface of those internal faces."
