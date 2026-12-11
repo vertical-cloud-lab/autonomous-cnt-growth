@@ -9,6 +9,8 @@ Simulation, not measured. Plate mesh h = 30 mm.
 - Mass 182 kg (weight on the feet 1781 N); center of gravity at x, y = -319, 40 mm, 701 mm above the floor.
 - Rigid-body tipping of the free-standing bench (with 0.21 g of vertical acceleration acting upward): 0.81 g along X, 0.28 g along Y. The first foot unloads at 0.29 g (X) and 0.17 g (Y).
 
+- A single horizontal push that tips the free-standing bench (rigid body; gate face 1008 mm and deck top 708 mm above the floor): gate face, +Y (away from the robot) 432 N; gate face, -Y (toward the robot) 575 N; gate face, +X 1279 N; gate face, -X 1264 N; deck front edge, +Y (away from the robot) 615 N; deck front edge, -Y (toward the robot) 818 N; deck front edge, +X 1821 N; deck front edge, -X 1800 N. Robot hand-off 150 N, collision case 500 N, a person's push 445 to 890 N.
+
 | Direction, design force | Feet in tension | Largest uplift per foot (N) | Largest compression per foot (N) | Largest shear per foot (N) | Total shear (N) |
 |---|---|---|---|---|---|
 | X | on grade, rigid (0.32) | 1 | 125 | 977 | 106 | 570 |
@@ -24,6 +26,8 @@ Simulation, not measured. Plate mesh h = 30 mm.
 
 - Mass 185 kg (weight on the feet 1813 N); center of gravity at x, y = -315, 41 mm, 700 mm above the floor.
 - Rigid-body tipping of the free-standing bench (with 0.21 g of vertical acceleration acting upward): 0.81 g along X, 0.28 g along Y. The first foot unloads at 0.16 g (X) and 0.13 g (Y).
+
+- A single horizontal push that tips the free-standing bench (rigid body; gate face 1008 mm and deck top 708 mm above the floor): gate face, +Y (away from the robot) 439 N; gate face, -Y (toward the robot) 586 N; gate face, +X 1295 N; gate face, -X 1294 N; deck front edge, +Y (away from the robot) 625 N; deck front edge, -Y (toward the robot) 834 N; deck front edge, +X 1843 N; deck front edge, -X 1843 N. Robot hand-off 150 N, collision case 500 N, a person's push 445 to 890 N.
 
 | Direction, design force | Feet in tension | Largest uplift per foot (N) | Largest compression per foot (N) | Largest shear per foot (N) | Total shear (N) |
 |---|---|---|---|---|---|

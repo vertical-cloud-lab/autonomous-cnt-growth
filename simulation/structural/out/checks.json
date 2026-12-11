@@ -12,6 +12,20 @@
    "cg_height_above_floor_mm": 700.7864111533542,
    "tip_g_x": 0.8070071313537763,
    "tip_g_y": 0.2757772929661726,
+   "push_tip_N": {
+    "gate face, +Y (away from the robot)": 432.106438771162,
+    "gate face, -Y (toward the robot)": 574.7058518799865,
+    "gate face, +X": 1279.0526541075415,
+    "gate face, -X": 1264.4731328006235,
+    "deck front edge, +Y (away from the robot)": 615.1506799902367,
+    "deck front edge, -Y (toward the robot)": 818.1565092705486,
+    "deck front edge, +X": 1820.8710616650994,
+    "deck front edge, -X": 1800.1155217305686
+   },
+   "push_heights_above_floor_mm": {
+    "gate face": 1008.1999999999999,
+    "deck front edge": 708.1999999999999
+   },
    "first_foot_unloads_g_x": 0.2853120380865087,
    "first_foot_unloads_g_y": 0.16672620462595944,
    "anchors": {
@@ -85,6 +99,20 @@
    "cg_height_above_floor_mm": 699.5517539840331,
    "tip_g_x": 0.8129489835534072,
    "tip_g_y": 0.2757794926725512,
+   "push_tip_N": {
+    "gate face, +Y (away from the robot)": 439.06289721675137,
+    "gate face, -Y (toward the robot)": 585.7553926338054,
+    "gate face, +X": 1294.7351555575842,
+    "gate face, -X": 1294.279471433296,
+    "deck front edge, +Y (away from the robot)": 625.0539578846776,
+    "deck front edge, -Y (toward the robot)": 833.8867365905149,
+    "deck front edge, +X": 1843.196814223604,
+    "deck front edge, -X": 1842.548098134777
+   },
+   "push_heights_above_floor_mm": {
+    "gate face": 1008.1999999999999,
+    "deck front edge": 708.1999999999999
+   },
    "first_foot_unloads_g_x": 0.1589090310194018,
    "first_foot_unloads_g_y": 0.12950906643617274,
    "anchors": {
@@ -287,5 +315,5 @@
    "vs_strength_48": 0.0
   }
  ],
- "run_s": 8.7
+ "run_s": 8.9
 }

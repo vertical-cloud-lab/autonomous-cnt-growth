@@ -128,6 +128,20 @@ def seismic(p, label):
     res["cg_height_above_floor_mm"] = float(h)
     res["tip_g_x"] = float((1 - 0.2 * SDS) * dx / h)
     res["tip_g_y"] = float((1 - 0.2 * SDS) * dy / h)
+    # rigid-body tipping of the free-standing bench under one horizontal push (robot at the gate face, a person at
+    # the deck's front edge): P = W * (CG to the tipping edge) / (push height above the floor); frame flexibility,
+    # gas lines and cables ignored. Deck top at z = -300 mm (docs/interfaces.md IF-20)
+    zg = float(np.asarray(m.X[info["nodes"]["gate_face"]])[2] / MM)
+    W = res["weight_N"]
+    push = {}
+    for where, zp in (("gate face", zg), ("deck front edge", -300.0)):
+        hp = (zp - zf) / 1000.0
+        push[f"{where}, +Y (away from the robot)"] = W * (feet[:, 1].max() - c[1]) / 1000.0 / hp
+        push[f"{where}, -Y (toward the robot)"] = W * (c[1] - feet[:, 1].min()) / 1000.0 / hp
+        push[f"{where}, +X"] = W * (feet[:, 0].max() - c[0]) / 1000.0 / hp
+        push[f"{where}, -X"] = W * (c[0] - feet[:, 0].min()) / 1000.0 / hp
+    res["push_tip_N"] = push
+    res["push_heights_above_floor_mm"] = {"gate face": zg - zf, "deck front edge": -300.0 - zf}
     per = {}
     for ax in (0, 1):
         a = np.zeros(3)
@@ -188,6 +202,11 @@ def main():
               f"- Rigid-body tipping of the free-standing bench (with 0.21 g of vertical acceleration acting upward): "
               f"{s['tip_g_x']:.2f} g along X, {s['tip_g_y']:.2f} g along Y. The first foot unloads at "
               f"{s['first_foot_unloads_g_x']:.2f} g (X) and {s['first_foot_unloads_g_y']:.2f} g (Y).", "",
+              f"- A single horizontal push that tips the free-standing bench (rigid body; gate face "
+              f"{s['push_heights_above_floor_mm']['gate face']:.0f} mm and deck top "
+              f"{s['push_heights_above_floor_mm']['deck front edge']:.0f} mm above the floor): "
+              + "; ".join(f"{k} {v:.0f} N" for k, v in s["push_tip_N"].items())
+              + ". Robot hand-off 150 N, collision case 500 N, a person's push 445 to 890 N.", "",
               "| Direction, design force | Feet in tension | Largest uplift per foot (N) | Largest compression per foot (N) | Largest shear per foot (N) | Total shear (N) |",
               "|---|---|---|---|---|---|"]
         for kk, a in s["anchors"].items():

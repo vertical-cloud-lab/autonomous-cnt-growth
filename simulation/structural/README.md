@@ -33,6 +33,7 @@ bearing and mass bounds; [`out/study.md`](out/study.md)) or the damping bounds (
 | Substrate under a 150 N hand-off push | 2.08 mm (0.96 to 3.98) | 0.15 mm |
 | Cell against the furnace bore under a 500 N robot collision (tube clearance 0.5 mm radial) | 0.71 mm: the tube is pinched; 41 MPa if the seal holds its angle, 6 times quartz's 6.8 MPa design stress | 0.31 mm: no contact |
 | Ringing after a 150 N hand-off push, down to 1 um at the substrate (one mode decaying at 2 % damping; 0.5 to 5 %; estimate) | 15 s at 4.0 Hz (6 to 61 s) | 2 s at 20.7 Hz (0.8 to 8 s) |
+| One push that tips the free-standing bench backward (rigid body; [`out/checks.md`](out/checks.md)) | 432 N at the gate face along +Y, less than the 500 N collision case; 615 N at the deck's front edge (a person's push is 445 to 890 N) | anchored: does not tip |
 | Free-standing tipping (ASCE 7-22 demand on a slab on grade: 0.32 to 0.62 g) | 0.28 g front to back: the bench tips | anchored: at most 437 N of uplift and 261 N of shear per foot on grade, 1085 N and 572 N on an upper floor |
 | Bracket screw tension at the worst joint (one M6 and T-nut per gusset leg; joint moment over a 17.5 mm arm, 15 to 30 mm; [`out/bolt_loads.md`](out/bolt_loads.md)) against item's 1,750 N permissible groove pull-out | 1.69 kN in a 500 N collision (0.98 to 1.97); 1.51 kN leaning sideways; over 1.75 kN at 6 joints at 0.62 g and at 8 in a base bump | at most 0.41 kN (seismic 1.36 g), 1.5 kN in a base bump; brace screws (two per end) at most 0.26 kN in a collision and 0.71 kN at 1.36 g |
 | SEFA 8-M (600 lb on the deck, 200 lb on the shelf) | 0.43 mm and 0.51 mm against 2.04 mm and 4.08 mm: pass | 0.35 mm and 0.49 mm: pass |
@@ -61,7 +62,8 @@ and a fixed base do the work. The recommended set, in order of effect:
    exhaust drop's KF hardware: put it on the outer face or check the clearance in CAD.
 2. **Anchor the feet:** floor-mount base plates bolted to the slab instead of the rubber leveling mounts. Bracing
    on leveling mounts stops at about 9 Hz and 365 N/mm because the pads slide and rock. Anchoring is also what
-   keeps the bench from tipping in an earthquake (0.28 g < 0.32 to 0.62 g). With D1: 757 N/mm.
+   keeps the bench from tipping in an earthquake (0.28 g < 0.32 to 0.62 g) or when the robot pushes the gate
+   away from itself with 432 N or more. With D1: 757 N/mm.
 3. **Knee braces at the two gas panel posts:** the gas panel then becomes the first mode at 14.2 Hz instead of
    8.9 Hz. The right-hand one must be steep (60 mm forward, 150 mm down) to clear the furnace's back face.
 4. **Two 30 x 60 class cross rails under the cell stands:** 983 N/mm at the gate, and the cell's motion against the
