@@ -28,7 +28,7 @@
     "porosity_bottom_end": 0.7172836326985293,
     "fill_fraction_end": 0.40530510746918547,
     "coating_needed_nm": 300.04655770487466,
-    "cpu_s": 0.21
+    "cpu_s": 0.2
    },
    {
     "arrangement": "hex",
@@ -42,7 +42,7 @@
     "porosity_bottom_end": 0.4499200829900598,
     "fill_fraction_end": 0.6650684452048105,
     "coating_needed_nm": 300.04655770487466,
-    "cpu_s": 0.54
+    "cpu_s": 0.53
    },
    {
     "arrangement": "hex",
@@ -84,7 +84,7 @@
     "porosity_bottom_end": 0.6761959200926337,
     "fill_fraction_end": 0.4334713406387391,
     "coating_needed_nm": 362.0558692458624,
-    "cpu_s": 0.2
+    "cpu_s": 0.19
    },
    {
     "arrangement": "hex",
@@ -98,7 +98,7 @@
     "porosity_bottom_end": 0.4021747704165529,
     "fill_fraction_end": 0.6763618004054455,
     "coating_needed_nm": 362.0558692458624,
-    "cpu_s": 0.4
+    "cpu_s": 0.37
    },
    {
     "arrangement": "hex",
@@ -112,7 +112,7 @@
     "porosity_bottom_end": 0.6514927273719807,
     "fill_fraction_end": 0.4811027225508048,
     "coating_needed_nm": 362.0558692458624,
-    "cpu_s": 0.52
+    "cpu_s": 0.51
    },
    {
     "arrangement": "random",
@@ -154,7 +154,7 @@
     "porosity_bottom_end": 0.3554417336444694,
     "fill_fraction_end": 0.6676221422434869,
     "coating_needed_nm": 1038.5243909033027,
-    "cpu_s": 0.3
+    "cpu_s": 0.29
    },
    {
     "arrangement": "random",
@@ -168,7 +168,7 @@
     "porosity_bottom_end": 0.576335463833382,
     "fill_fraction_end": 0.5229174167229647,
     "coating_needed_nm": 1038.5243909033027,
-    "cpu_s": 0.34
+    "cpu_s": 0.33
    },
    {
     "arrangement": "random",
@@ -224,7 +224,7 @@
     "porosity_bottom_end": 0.5762062351160895,
     "fill_fraction_end": 0.4759952711045451,
     "coating_needed_nm": 1248.2292690839631,
-    "cpu_s": 0.32
+    "cpu_s": 0.31
    }
   ]
  },
@@ -714,5 +714,5 @@
   "H": 0.0004,
   "d_top_nm": 48.0
  },
- "cpu_s": 24.9
+ "cpu_s": 24.7
 }

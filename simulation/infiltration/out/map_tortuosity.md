@@ -14,4 +14,4 @@ Highest substrate temperature (C) at which the fill when the top seals stays at 
 | cold-wall, preheater off | 1 | >= 1000 | >= 1000 | >= 1000 | >= 1000 | 984 | 961 | 939 | 921 | 905 | 892 | 882 |
 | cold-wall, preheater off | 4.4 | 998 | 979 | 957 | 933 | 909 | 886 | 865 | 848 | 832 | 820 | 811 |
 
-Run time 105.9 s. Command: `python map_tortuosity.py`. Figure: out/fig_map_tortuosity.png.
+Run time 105.2 s. Command: `python map_tortuosity.py`. Figure: out/fig_map_tortuosity.png.

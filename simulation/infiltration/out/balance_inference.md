@@ -44,4 +44,4 @@ Nominal runs: cold-wall, preheater off|300um: seal 20 min, 49.5 mg; cold-wall, p
 | two forests, deposit density, forest conductivity and boundary layer also free | 10 | 0.000303 | 0.00278 | 0.00134 | 0.00377 | 0.00363 | 0.0105 | +0.498 | -0.802 |
 | two forests, deposit density, forest conductivity and boundary layer also free | 100 | 0.00303 | 0.0278 | 0.0134 | 0.0377 | 0.0363 | 0.105 | +0.498 | -0.802 |
 
-Run time 11.7 s. Command: `python balance_inference.py`.
+Run time 11.8 s. Command: `python balance_inference.py`.

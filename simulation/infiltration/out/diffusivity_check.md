@@ -12,6 +12,8 @@ Kane's forest (sigma 120 um^-2, d 11 nm, TMA at 332 C, Knudsen regime):
 
 Implied tortuosity factor along the tubes: **4.4** (2.5 to 17.7) on Kane's geometry; 14 if the forest had this run's 150 nm spacing and 8 nm tubes.
 
+Kane's fit assumed 600 active sites per um^2 of tube surface, 17 times fewer than the 10,000 um^-2 nucleation density Kane counted on STEM images (Sec. 2.5 against Sec. 4.2; the thesis does not explain the difference). The fitted D scales with the assumed site density, so with the counted density the same depths give 5.0 cm2/s and a tortuosity of **0.26** (0.15 to 1.06), in line with Song 2011 (check 2).
+
 ## 2. Song 2011: Si depth profile in a 400 um BYU forest
 
 Measured bottom diameter 40 nm (48 nm at the top). k_s refitted to the top diameter at every tortuosity.
@@ -44,4 +46,4 @@ Bulk kinetics from the pre-plateau points (k900 1.32e-06 m/s, Ea 245 kJ/mol), no
 | 300 | 947 | 950 | 950 |
 | 3000 | 419 | 421 | 421 |
 
-Run time 131.8 s. Command: `python diffusivity_check.py`.
+Run time 132.6 s. Command: `python diffusivity_check.py`.

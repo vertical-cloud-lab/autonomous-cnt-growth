@@ -42,4 +42,4 @@ Radial coating rate at 900 C at the outside gas: model 4.4 nm/min; Bowden 2023 1
 
 Mesh check at the optimum (800 C: 0.00 %, 850 C: 0.45 %, 900 C: 0.60 %, 950 C: 0.65 %; mesh 24x36 vs 36x54, surface grading 200).
 
-Run time 670.6 s. Command: `python calibrate_byu.py --gamma 0.001`.
+Run time 735.6 s. Command: `python calibrate_byu.py --gamma 0.001`.

@@ -65,4 +65,4 @@ Measured coated diameter 48 nm at the top to 40 nm at the bottom; k_s fixed by t
 | 150 | 10 | 1 | 0.31 | 1.42 | 3.1 | 37.6 / 40 | 0.73 / 0.79 |
 | 150 | 10 | 0.5 | 0.31 | 1.68 | 1.0 | 40.6 / 40 | 0.81 / 0.79 |
 
-Run time 24.9 s. Command: `python validate_published.py`.
+Run time 24.7 s. Command: `python validate_published.py`.

@@ -28,4 +28,4 @@ Preheater off minus on, fill at seal: median 0.06 (5-95 % 0.01 to 0.34); P(diffe
 
 Largest rank correlations with the fill: preheater off tau -0.60, k_forest -0.53, k_C2H4 -0.28, spacing +0.22; preheater on gamma -0.48, tau -0.43, delta_bl +0.43, tau_on -0.31.
 
-Run time 191.0 s. Command: `python uncertainty.py --n 1000 --seed 7`.
+Run time 180.0 s. Command: `python uncertainty.py --n 1000 --seed 7`.

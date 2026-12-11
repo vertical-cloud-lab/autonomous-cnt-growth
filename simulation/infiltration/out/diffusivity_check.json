@@ -35,6 +35,17 @@
   ],
   "model_D_run_geometry_m2_s": 0.00043356044464071643,
   "implied_tau_k_run_geometry": 14.452014821357213,
+  "site_density": {
+   "used_um2": 600.0,
+   "counted_um2": 10000.0,
+   "ratio": 16.666666666666668,
+   "D_with_counted_sites_m2_s": 0.0005,
+   "implied_tau_k_kane_geometry": 0.2649499234194,
+   "implied_tau_k_kane_geometry_range": [
+    0.15139995623965713,
+    1.0597996936776
+   ]
+  },
   "note": "Kane's fitted D scales with the assumed sigma and d (its +/-75 %); the run geometry row asks what the same measured D would mean if Kane's forest had the spacing and diameter the CVI runs use"
  },
  "song2011": {
@@ -266,5 +277,5 @@
    }
   ]
  },
- "cpu_s": 131.8
+ "cpu_s": 132.6
 }
