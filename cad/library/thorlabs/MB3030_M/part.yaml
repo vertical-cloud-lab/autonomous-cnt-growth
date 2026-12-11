@@ -35,7 +35,8 @@ dimensions:
 
 features:
   - {feature: plate with R3.0 corners, source: drawing, confidence: high}
-  - {feature: "144 M6 taps (modeled as dia 5.0 through holes, no countersinks)", source: "drawing and STEP", confidence: high}
+  - {feature: "144 M6 taps (modeled as dia 5.0 through holes with the 1.0 x 45 deg countersinks, both faces)", source: "drawing and STEP (countersinks issue 48)", confidence: high}
+  - {feature: "0.3 x 45 deg chamfer on the top and bottom edges; counterbores chamfered to 11.5 at the top", source: "Thorlabs' STEP, measured (issue 48)", confidence: high}
   - {feature: "4 counterbored holes for M6 socket head cap screws, from the top", source: "drawing and STEP", confidence: high}
   - {feature: engraved part number on the edge, source: not modeled, confidence: n/a}
 
@@ -50,6 +51,12 @@ joints:
   - "everything on top: M6 x 1.0 into the 25 mm grid; the taps go through, so the AV4/M feet (M17) screw into the same taps from below with M6 setscrews"
 
 fidelity:
+  exceptions:
+    - gates: [mating, surface]
+      region: [-142.6, -87.4, -150.1, -149.85, -8.4, -4.3]
+      what: the engraved Thorlabs logo and part number on the -y edge face
+      kind: cosmetic
+      reason: Thorlabs' STEP engraves its logo and part number 0.1 mm deep into the edge face (arcs that read as small cylinders); the model leaves the face plain
   compared_to: "maker's STEP in this frame"
   envelope_own_mm: [300.0, 300.0, 12.7]
   envelope_vendor_mm: [300.0, 300.0, 12.7]

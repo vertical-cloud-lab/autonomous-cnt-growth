@@ -24,7 +24,9 @@ L, T = 300.0, 12.7            # drawing, high
 PITCH, EDGE = 25.0, 12.5      # drawing: 25.0 mm grid, first tap 12.5 mm from each edge, high
 N = 12                        # drawing: 144 x M6 x 1.0 tapped holes, high
 R_CORNER = 3.0                # drawing: 4 x R3.0, high
-D_TAP = 5.0                   # STEP: M6 tap drill, through, with 1.0 mm countersinks top and bottom (taps modeled as plain holes), high
+CSK_D, EDGE_CH, CB_CH_D = 7.0, 0.3, 11.5   # STEP (issue 48): tap countersinks 1.0 x 45 deg both faces, 0.3 x 45 deg on
+                                        # the top and bottom edges, counterbores chamfered to 11.5; high
+D_TAP = 5.0                   # STEP: M6 tap drill, through, with 1.0 mm countersinks top and bottom (the thread not drawn), high
 CB_AT = 125.0                 # drawing: counterbored holes 25.0 mm from the edges (250.0 mm apart), high
 D_CB, CB_DEPTH, D_CLR = 11.0, 6.2, 6.6   # STEP: counterbore dia 11.0 x 6.2 deep from the top, M6 clearance dia 6.6, high
 
@@ -33,13 +35,31 @@ TAPS = [(FIRST + PITCH * i, FIRST + PITCH * j) for i in range(N) for j in range(
 CBORES = [(sx * CB_AT, sy * CB_AT) for sx in (-1, 1) for sy in (-1, 1)]
 
 
+def _hole_tool(d: float, csk_d: float, d2: float | None = None, z_cb: float | None = None) -> cq.Solid:
+    """A through hole at the origin from z = 0 down to -T with 45 deg countersinks to csk_d at both faces (the taps,
+    Thorlabs' STEP, issue 48), or with d2 and z_cb: a counterbore d down to z_cb, chamfered csk_d at the top, then d2."""
+    import libcad as _L
+    if z_cb is None:
+        c = (csk_d - d) / 2
+        pts = [(0, 1), (csk_d / 2 + 1, 1), (csk_d / 2 + 1, 0), (csk_d / 2, 0), (d / 2, -c), (d / 2, -T + c),
+               (csk_d / 2, -T), (csk_d / 2 + 1, -T), (csk_d / 2 + 1, -T - 1), (0, -T - 1)]
+    else:
+        c = (csk_d - d) / 2
+        pts = [(0, 1), (csk_d / 2 + 1, 1), (csk_d / 2 + 1, 0), (csk_d / 2, 0), (d / 2, -c), (d / 2, z_cb), (d2 / 2, z_cb),
+               (d2 / 2, -T - 1), (0, -T - 1)]
+    return _L.revolve_profile(pts).val()
+
+
+def _cut_at(plate, tool: cq.Solid, points):
+    return plate.cut(cq.Workplane("XY").newObject([cq.Compound.makeCompound([tool.moved(cq.Location(cq.Vector(x, y, 0)))
+                                                                               for x, y in points])]))
+
+
 def own():
     plate = cq.Workplane("XY").rect(L, L).extrude(-T).edges("|Z").fillet(R_CORNER)
-    top = cq.Workplane("XY")
-    plate = plate.cut(top.pushPoints(TAPS).circle(D_TAP / 2).extrude(-T))
-    plate = plate.cut(top.pushPoints(CBORES).circle(D_CB / 2).extrude(-CB_DEPTH))
-    plate = plate.cut(top.pushPoints(CBORES).circle(D_CLR / 2).extrude(-T))
-    return plate
+    plate = plate.faces(">Z").chamfer(EDGE_CH).faces("<Z").chamfer(EDGE_CH)
+    plate = _cut_at(plate, _hole_tool(D_TAP, CSK_D), TAPS)
+    return _cut_at(plate, _hole_tool(D_CB, CB_CH_D, D_CLR, -CB_DEPTH), CBORES)
 
 
 def vendor():
