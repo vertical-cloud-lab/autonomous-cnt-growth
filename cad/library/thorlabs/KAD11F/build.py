@@ -4,11 +4,12 @@ Part frame (same as Thorlabs' STEP): +Z is the beam direction; origin on the axi
 the SM1-threaded body. From Thorlabs drawing TTN021739: SM1 (1.035-40) body 11.43 long, SM1NT
 locking ring 31.8 dia x 2.8, kinematic plate 23.6 dia x 5.7 holding the 11.0 bore, 19.7 overall.
 Everything else is measured from Thorlabs' STEP (issue 48) and drawn as the file's separate solids: the
-body, locking ring and plate, the two adjuster screws (at their thread's major diameter), the pivot ball
-between conical seats, and the two extension springs that hold the plate to the body, hooked over dowel
-pins in the body's front face and the plate's back face (each spring a swept coil; its hooks drawn as
-straight wire ends). Not drawn: the spring plunger in the plate's radial hole, the adjusters' tips and
-pads, and the front-face lettering (see part.yaml).
+body, locking ring and plate, the two adjuster screws (at their thread's major diameter, with hex sockets
+and ball tips), the +x adjuster's pad, the pivot ball between conical seats, the radial set screw, and
+the two extension springs that hold the plate to the body, hooked over dowel pins in slots in the body's
+front face and the plate's back face (each spring a swept coil; its hooks drawn as straight wire ends).
+Not drawn: the -x adjuster's two small V rods and their pocket, the thread forms and the front-face
+lettering (see part.yaml).
 """
 from __future__ import annotations
 
