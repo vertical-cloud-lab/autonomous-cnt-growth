@@ -17,7 +17,7 @@ Model (one dimension along the tubes, z = 0 at the substrate, z = H at the fores
 * Transport. Quasi-steady diffusion (the gas relaxes in H^2/D_eff, about 0.01 to 1 s, against
   minutes of densification) with a Bosanquet transition-regime diffusivity,
   1/D = 1/D_m + 1/D_K, D_K = (d_p/3) v_mean, d_p = 4 eps / S_v (mean pore chord), and
-  D_eff = eps / tau * g(eps) * D with g = ((eps - eps_p) / (1 - eps_p))^alpha (the percolation
+  D_eff = eps * g(eps) / (tau / D_m + tau_k / D_K) with g = ((eps - eps_p) / (1 - eps_p))^alpha (the percolation
   form of Tomadakis and Sotirchos; eps_p = alpha = 0 recovers straight parallel pores).
 * Kinetics. First-order, irreversible deposition of each carbon-bearing species on the carbon
   surface, rate (mol species / m^2 s) = k_s,i(T) c_i, k_s Arrhenius about a reference temperature.
@@ -59,7 +59,9 @@ class Forest:
     rho_f: float = 20.0           # as-grown forest density, kg/m^3
     rho_wall: float = 2100.0      # density of the graphitic walls, kg/m^3
     arrangement: str = "random"   # "random" (overlapping Poisson cylinders) or "hex"
-    tau: float = 1.0              # tortuosity factor along the tubes (>= 1)
+    tau: float = 1.0              # tortuosity factor along the tubes, bulk (molecular) diffusion
+    tau_k: float | None = None    # tortuosity factor along the tubes, Knudsen diffusion (None: same as tau);
+                                  # Ofori and Sotirchos 1996 Table I, parallel fibers: 0.541
     eps_p: float = 0.0            # percolation threshold of the pore space
     alpha: float = 0.0            # percolation exponent
 
@@ -267,13 +269,15 @@ def d_eff(f: Forest, p: Process, sp: str, eps: np.ndarray, sv: np.ndarray, dm, T
         dp = np.where(sv > 0, 4.0 * eps / np.maximum(sv, 1e-300), 0.0)
     Tz = p.T if T is None else T
     dk = dp / 3.0 * np.sqrt(8.0 * gp.R * np.asarray(Tz) / (math.pi * gp.SPECIES[sp].M))
-    d = np.where(dk > 0, 1.0 / (1.0 / dm + 1.0 / np.maximum(dk, 1e-300)), 0.0)
+    tk = f.tau if f.tau_k is None else f.tau_k
+    # Bosanquet with separate bulk and Knudsen tortuosity factors: D = 1 / (tau/D_m + tau_k/D_K)
+    d = np.where(dk > 0, 1.0 / (f.tau / dm + tk / np.maximum(dk, 1e-300)), 0.0)
     if f.alpha > 0 or f.eps_p > 0:
         g = np.clip((eps - f.eps_p) / (1.0 - f.eps_p), 0.0, 1.0) ** f.alpha
         g = np.where(eps > f.eps_p, g, 0.0)
     else:
         g = 1.0
-    return eps / f.tau * g * d
+    return eps * g * d
 
 
 def carbon_species(p: Process) -> list[str]:

@@ -46,6 +46,7 @@ class Geometry2D:
 @dataclass
 class Aniso:
     tau_z: float = 1.0
+    tau_kz: float | None = None    # Knudsen tortuosity along the tubes (None: tau_z); Ofori-Sotirchos 1996: 0.541
     eps_p_z: float = 0.0
     alpha_z: float = 0.0
     tau_x: float = 1.0
@@ -128,12 +129,14 @@ class Model2D:
         dk = dp / 3.0 * vbar
         dm = self.dm[sp_name]
         db = np.where(dk > 0, 1.0 / (1.0 / dm + 1.0 / np.maximum(dk, 1e-300)), 0.0)
+        tkz = an.tau_z if an.tau_kz is None else an.tau_kz
+        dbz = np.where(dk > 0, 1.0 / (an.tau_z / dm + tkz / np.maximum(dk, 1e-300)), 0.0)
 
         def gfac(e, ep, al):
             gg = np.clip((e - ep) / (1.0 - ep), 0.0, 1.0)
             gg = np.where(e > ep, gg ** al if al > 0 else 1.0, 0.0)
             return gg
-        Dz = np.where(self.forest, eps / an.tau_z * gfac(eps, an.eps_p_z, an.alpha_z) * db, db)
+        Dz = np.where(self.forest, eps * gfac(eps, an.eps_p_z, an.alpha_z) * dbz, db)
         Dx = np.where(self.forest, eps / an.tau_x * gfac(eps, an.eps_p_x, an.alpha_x) * db, db)
         return np.maximum(Dx, 1e-30), np.maximum(Dz, 1e-30)
 
