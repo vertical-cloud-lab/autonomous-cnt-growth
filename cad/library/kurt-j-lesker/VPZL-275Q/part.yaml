@@ -73,8 +73,8 @@ dimensions:
 - {name: knife tip below the face, value: 0.66, unit: mm, inch: 0.026, uncertainty: +-0.005 (S3), source: S3, confidence: high}
 - {name: inner flank, value: vertical (0 deg from the axis; ISO allows 2 to 40), unit: mm, uncertainty: S3, source: S3, confidence: high}
 - {name: inner floor below the face, value: 1.295, unit: mm, inch: 0.051, uncertainty: '+-0.005 (S3: 0.051 in.)', source: S3, confidence: high}
-- {name: relief groove in the inner floor, value: 'r 18.80 to 20.07, 1.02 deep', unit: mm, uncertainty: +-0.02 (S3), source: S3,
-  confidence: high}
+- {name: relief groove in the inner floor, value: 'r 18.796 to 20.066 (0.740 to 0.790 in.), 1.016 (0.040 in.) deep', unit: mm,
+  uncertainty: +-0.005, source: 'Lesker VacuCAD STEP section (issue 48); was r 18.80 to 20.07, 1.02 from S3', confidence: high}
 - {name: seal recess, value: 48.311 x 1.825 deep at the wall, unit: mm, uncertainty: +-0.01 (S3), source: S3, confidence: high}
 - {name: view bore (VIEW), value: 36.068, unit: mm, inch: 1.42, uncertainty: '+-0.01 (S3: 1.420 in.); S1 view area 1.40 in. (35.56)
     is kept as VIEW_SPEC', source: 'S3, S1', confidence: high}
@@ -82,8 +82,10 @@ dimensions:
     S1', confidence: high}
 - {name: window position, value: z 8.915 to 12.090 (air face 0.61 below the air-side face), unit: mm, uncertainty: +-0.01 (S3),
   source: S3, confidence: high}
-- {name: sleeve and weld lip, value: lip r 18.2 at z 5.08 to 6.08; step 42.037 at z 7.239; pocket 46.480, unit: mm, uncertainty: +-0.02
-    (S3), source: S3, confidence: high}
+- {name: sleeve and weld lip, value: 'lip r 18.034 to 18.288 at z 5.08 to 6.142; sleeve wall 0.254 in a 30 deg cone, bends of 0.254
+    and 0.508 centered at r 21.908, z 8.153, OD 44.831 to its end at z 11.836; glass 44.323, 44.374 below the sleeve end; step 42.037
+    at z 7.239; pocket 46.480', unit: mm, uncertainty: +-0.005, source: 'Lesker VacuCAD STEP section (issue 48); was lip r 18.2 to
+    6.08 and a straight-segment sleeve from S3', confidence: high}
 - {name: leak-check grooves, value: '2, round floor r 0.660, 0.660 deep', unit: mm, uncertainty: +-0.02 (S3), source: S3, confidence: high}
 features:
 - {feature: 'zero-length 304L flange with its own knife profile (vertical inner flank, deeper floor with a relief groove)', source: S3,

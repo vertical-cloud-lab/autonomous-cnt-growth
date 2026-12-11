@@ -37,15 +37,20 @@ CHAMFER = CF._in(0.032)
 RECESS_D, RECESS_H = KNIFE["recess_d"], KNIFE["wall_z"]          # 48.311, 1.825 at the wall
 KNIFE_D, KNIFE_H = KNIFE["tip_d"], KNIFE["wall_z"] - KNIFE["tip_z"]   # 41.913; tip 0.660 below the face
 FLOOR_Z = KNIFE["floor_z"]                                         # 1.295 inner floor
-FLOOR_GROOVE = (18.80, 20.07, 1.02)                                # relief groove in the inner floor: r, r, depth
+FLOOR_GROOVE = (CF._in(0.740), CF._in(0.790), CF._in(0.040))      # relief groove in the inner floor: r, r, depth (STEP)
 BORE = CF._in(1.420)                                               # view bore (the spec's 1.40 in. rounded down)
 VIEW, VIEW_SPEC = BORE, CF._in(1.40)
-LIP_R, Z_LIP0, Z_LIP1 = 18.20, CF._in(0.200), 6.08                 # membrane weld lip (r 18.03 to 18.20)
+LIP_R, Z_LIP0, Z_LIP1 = CF._in(0.720), CF._in(0.200), 6.1423       # membrane weld lip (r 18.034 to 18.288; Lesker's STEP)
 STEP_D, Z_STEP = CF._in(1.655), T - CF._in(0.215)                  # 42.04 counterbore from 5.08 to 7.239
 POCKET_D = CF._in(1.8299)                                          # air-side counterbore 46.48, 5.461 deep
 WIN_D, WIN_T = CF._in(1.745), CF._in(0.125)                        # fused silica disc
 WIN_Z1 = T - CF._in(0.024)                                         # 12.090: the glass's air face
 WIN_Z0 = WIN_Z1 - WIN_T                                            # 8.915: its vacuum face
+WIN_BEAD_D = CF._in(1.747)                                           # 44.374 below the sleeve's end at 11.836 (Lesker's STEP)
+# Sleeve (Lesker's VacuCAD STEP, issue 48): a 0.254 (0.010 in.) wall in a 30 degree cone from the lip, flat to r 21.908,
+# a bend (0.254 inside, 0.508 outside, centered at r 21.908, z 8.153) into the cylinder that holds the glass, OD 44.831
+SLV_IN0, SLV_IN1, SLV_OUT1 = (CF._in(0.710), 6.2889), (20.8234, 7.8994), (20.8915, 7.6454)
+BEND_C, SLV_OD, SLV_END = (CF._in(0.8625), CF._in(0.321)), CF._in(1.765), CF._in(0.466)
 SLOT_R = SLOT_DEPTH = CF._in(0.026)                                # leak-check grooves: 1.32 wide, 0.66 deep
 GASKET_T = CF._in(0.080)
 JOINT_GAP = round(GASKET_T - KNIFE["tip_z"] - CF.knife(SIZE)["tip_z"], 3)   # 0.711 hand-tight (see docstring)
@@ -77,17 +82,25 @@ def flange_body() -> cq.Workplane:
     return fl.cut(CF.flip(CF.leak_slots(SIZE, KNIFE, OD, angles=(90.0, 270.0), r=SLOT_R, depth=SLOT_DEPTH), 0.0))
 
 
+def _arc(c, r, a0, a1, n=8):
+    """Points on a quarter-bend arc (r, z plane), center c, from angle a0 to a1 in degrees (end points excluded)."""
+    import math
+    return [(c[0] + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), c[1] + r * math.sin(math.radians(a0 + (a1 - a0) * i / n)))
+            for i in range(1, n)]
+
+
 def sleeve() -> cq.Workplane:
-    """Thin metal sleeve brazed to the glass edge; its conical membrane is welded to the lip at r 18.03 to 18.20."""
-    return CF._rev([(BORE / 2, Z_LIP1), (LIP_R, Z_LIP1), (18.52, 6.349), (20.23, 7.346), (20.88, 7.646),
-                    (21.90, 7.646), (22.37, 8.10), (22.37, 11.84), (WIN_D / 2, 11.84), (WIN_D / 2, WIN_Z0),
-                    (22.01, WIN_Z0), (22.01, 8.15), (21.90, 7.90), (20.80, 7.90), (20.13, 7.58), (18.29, 6.51),
-                    (BORE / 2, 6.29)])
+    """Thin metal sleeve brazed to the glass edge; its conical membrane is welded to the lip at r 18.03 to 18.29."""
+    c, ro, ri = BEND_C, SLV_OD / 2 - BEND_C[0], WIN_D / 2 - BEND_C[0]       # bend radii 0.508 outside, 0.254 inside
+    pts = [(BORE / 2, Z_LIP1), (LIP_R, Z_LIP1), SLV_OUT1, (c[0], c[1] - ro)]
+    pts += _arc(c, ro, -90.0, 0.0) + [(SLV_OD / 2, c[1]), (SLV_OD / 2, SLV_END), (WIN_D / 2, SLV_END), (WIN_D / 2, c[1])]
+    pts += _arc(c, ri, 0.0, -90.0) + [(c[0], c[1] - ri), SLV_IN1, SLV_IN0]
+    return CF._rev(pts)
 
 
 def window() -> cq.Workplane:
     """The fused-silica disc alone (for transparent rendering)."""
-    return libcad.cyl(WIN_D / 2, WIN_Z0, WIN_Z1)
+    return libcad.cyl(WIN_D / 2, WIN_Z0, SLV_END).union(libcad.cyl(WIN_BEAD_D / 2, SLV_END, WIN_Z1))
 
 
 def flange() -> cq.Workplane:
