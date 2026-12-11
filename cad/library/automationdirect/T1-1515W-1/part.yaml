@@ -14,13 +14,18 @@ vendor_cad:
       sha256: 974a5b83315aa06dd829e1a5d6b947fa085856db691b6e21f02cfb2c21899339
       bytes: 2680347
       to_part_frame: {rotate: [{axis: [0, 0, 1], deg: 90}, {axis: [0, 1, 0], deg: 90}], translate: [1000, 0, 0]}
+      build_kwargs: {slot_start: 1809.5}
+      fidelity_only: "the STEP draws the finger slots on its last ten pitches only (x 1805.5 to 1993.5); the duct as sold is slotted along its whole length, which the default draws"
 drawing:
   url: https://cdn.automationdirect.com/static/specs/cutsheet/T1-1515W-1_cutsheet.pdf
 reconstruction:
   - {feature: "channel width x height", value_mm: "40 x 40", source: "measured on AutomationDirect's STEP", confidence: "high"}
   - {feature: "length", value_mm: "2000", source: "AutomationDirect page (6.5 ft / 2 m)", confidence: "high"}
-  - {feature: "wall, base, cover thickness", value_mm: "1.6, 1.8, 1.6", source: "agent estimate", confidence: "low"}
-  - {feature: "finger pitch, slot width, slot depth", value_mm: "12.2, 4.2, 28", source: "agent estimate from photos of the T1 series", confidence: "low"}
+  - {feature: "channel profile: wall and base thickness, fillets, inturned lip", value_mm: "2.0 walls and base; r 1.5 corners; lip 14.5 to 20 from the centerline, top at z 38.28, nose r 0.75", source: "maker's STEP, measured on its sections (issue 48)", confidence: "high"}
+  - {feature: "cover profile: top plate and hooked skirts", value_mm: "1.0 top (z 39 to 40); skirts 1.0 thick down to z 32.4, hook r 0.5 under the lip; r 0.5 outer corners", source: "maker's STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "finger slots", value_mm: "pitch 20, first center x 9.5; window 8.0 wide from z 9.0 to 25.79, 30 deg tapers to a 2.1 neck (z 30.9 to 31.9), 8.0 wide again from z 37.01 through the lip", source: "maker's STEP, measured (issue 48); the STEP slots only its last ten pitches, the default slots the whole length", confidence: "high"}
+  - {feature: "base mounting slots and bosses", value_mm: "6.5 x 14 obrounds at x 1.5 + 50 k, 4.5 x 8 at x 26.5 + 50 k; 45 deg bosses 20 to 15 dia, 2.5 high, around the 6.5 slots at x 51.5 + 100 k", source: "maker's STEP, measured (issue 48)", confidence: "high"}
 datums:
   base: {origin: [0, 0, 0], normal: [0, 0, -1]}
   cover_top: {origin: [0, 0, 40], normal: [0, 0, 1]}
+fidelity_note: "Faithful to AutomationDirect's STEP (issue 48): channel and cover profiles, finger slots, base mounting slots and bosses. The STEP slots only its last ten finger pitches; the default model slots the whole length as sold, and the check compares the file's variant (slot_start 1809.5)."
