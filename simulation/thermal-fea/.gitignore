@@ -1,0 +1,15 @@
+# CalculiX scratch and large fields: regenerate with the scripts (README); results that decide go in *.json / *.md
+out/**/*.frd
+out/**/*.inp
+out/**/*.12d
+out/**/*.cvg
+out/**/*.sta
+out/**/*.rad
+out/**/*.vwf
+out/**/*.eig
+out/**/*.msh
+out/**/*.vtu
+out/**/*.npz
+out/**/spooles.out
+out/**/frames/
+__pycache__/
