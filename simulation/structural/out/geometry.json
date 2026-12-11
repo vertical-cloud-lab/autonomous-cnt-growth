@@ -1,0 +1,3288 @@
+{
+ "params": {
+  "z_deck": -300.0,
+  "deck_t": 12.7,
+  "deck_x0": -1050.0,
+  "deck_x1": 420.0,
+  "deck_y": 300.0,
+  "leg_h": 710.0,
+  "shelf_z": -900.0,
+  "cross_c2f": 104.775,
+  "cf45_od": 114.3
+ },
+ "frame": {
+  "s": 30.0,
+  "x_mid": -330.0,
+  "x_cross": [
+   -195.0,
+   -165.0,
+   150.0
+  ],
+  "x_cross_shelf": [
+   -195.0,
+   -165.0
+  ],
+  "x_seam": -180.0,
+  "plate_t_shelf": 6.35,
+  "plate_t_panel": 6.35,
+  "panel_x": [
+   -1010.0,
+   -300.0
+  ],
+  "panel_top": 280.0,
+  "stand_w": 50.8,
+  "stand_d": 101.6,
+  "stand_top": -40.0,
+  "riser_t": 12.7,
+  "foot_gap": 5.5,
+  "legs": [
+   [
+    -1035.0,
+    -285.0
+   ],
+   [
+    -1035.0,
+    285.0
+   ],
+   [
+    -330.0,
+    -285.0
+   ],
+   [
+    -330.0,
+    285.0
+   ],
+   [
+    405.0,
+    -285.0
+   ],
+   [
+    405.0,
+    285.0
+   ]
+  ],
+  "rails": [
+   [
+    "leg",
+    "z",
+    677.5,
+    "frame"
+   ],
+   [
+    "leg",
+    "z",
+    677.5,
+    "frame"
+   ],
+   [
+    "leg",
+    "z",
+    677.5,
+    "frame"
+   ],
+   [
+    "leg",
+    "z",
+    677.5,
+    "frame"
+   ],
+   [
+    "leg",
+    "z",
+    677.5,
+    "frame"
+   ],
+   [
+    "leg",
+    "z",
+    677.5,
+    "frame"
+   ],
+   [
+    "X rail",
+    "x",
+    675.0,
+    "frame"
+   ],
+   [
+    "X rail",
+    "x",
+    705.0,
+    "frame"
+   ],
+   [
+    "X rail",
+    "x",
+    675.0,
+    "frame"
+   ],
+   [
+    "X rail",
+    "x",
+    705.0,
+    "frame"
+   ],
+   [
+    "Y rail",
+    "y",
+    540.0,
+    "frame"
+   ],
+   [
+    "Y rail",
+    "y",
+    540.0,
+    "frame"
+   ],
+   [
+    "Y rail",
+    "y",
+    540.0,
+    "frame"
+   ],
+   [
+    "cross rail",
+    "y",
+    540.0,
+    "frame"
+   ],
+   [
+    "cross rail",
+    "y",
+    540.0,
+    "frame"
+   ],
+   [
+    "X rail",
+    "x",
+    675.0,
+    "frame_top"
+   ],
+   [
+    "X rail",
+    "x",
+    705.0,
+    "frame_top"
+   ],
+   [
+    "X rail",
+    "x",
+    675.0,
+    "frame_top"
+   ],
+   [
+    "X rail",
+    "x",
+    705.0,
+    "frame_top"
+   ],
+   [
+    "Y rail",
+    "y",
+    540.0,
+    "frame_top"
+   ],
+   [
+    "Y rail",
+    "y",
+    540.0,
+    "frame_top"
+   ],
+   [
+    "Y rail",
+    "y",
+    540.0,
+    "frame_top"
+   ],
+   [
+    "cross rail",
+    "y",
+    540.0,
+    "frame_top"
+   ],
+   [
+    "cross rail",
+    "y",
+    540.0,
+    "frame_top"
+   ],
+   [
+    "cross rail",
+    "y",
+    540.0,
+    "frame_top"
+   ],
+   [
+    "gas panel post",
+    "z",
+    580.0,
+    "gas_panel_posts"
+   ],
+   [
+    "gas panel post",
+    "z",
+    580.0,
+    "gas_panel_posts"
+   ]
+  ],
+  "riser_posts": [
+   [
+    -622.636,
+    10.0
+   ],
+   [
+    -324.636,
+    10.0
+   ],
+   [
+    -473.63599999999997,
+    -159.0
+   ],
+   [
+    -473.63599999999997,
+    179.0
+   ]
+  ],
+  "riser_size": [
+   337.99999999999994,
+   378.0
+  ],
+  "furnace_shim": 4.800000000000011,
+  "brackets": 42,
+  "tnuts": 59,
+  "screws": {
+   "12.0": 31,
+   "20.0": 28,
+   "25.0": 8
+  }
+ },
+ "controls": {
+  "ENCL": [
+   -830.0,
+   -620.0
+  ],
+  "Y_RAIL_FACE": 270.0
+ },
+ "parts": [
+  {
+   "name": "cell_cross",
+   "bom": "G10",
+   "material": "stainless 304",
+   "volume_cm3": 809.77,
+   "mass_kg": 6.4782,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    -0.6,
+    -0.6,
+    -0.6
+   ],
+   "bbox_mm": [
+    -104.8,
+    104.8,
+    -104.8,
+    104.8,
+    -104.8,
+    104.8
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "inlet_adapter",
+   "bom": "G13",
+   "material": "stainless 304",
+   "volume_cm3": 156.3,
+   "mass_kg": 1.2504,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    -115.9,
+    -0.0,
+    -0.0
+   ],
+   "bbox_mm": [
+    -154.4,
+    -104.8,
+    -56.8,
+    56.8,
+    -56.8,
+    56.8
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "hw_inlet_kf",
+   "bom": "G49; G114",
+   "material": "aluminum 6061",
+   "volume_cm3": 37.0,
+   "mass_kg": 0.0999,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -156.4,
+    2.5,
+    1.0
+   ],
+   "bbox_mm": [
+    -164.6,
+    -148.2,
+    -41.9,
+    55.2,
+    -34.9,
+    37.4
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "tube_seal",
+   "bom": "G14",
+   "material": "stainless 304",
+   "volume_cm3": 32.08,
+   "mass_kg": 0.2566,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    -184.3,
+    0.0,
+    -0.0
+   ],
+   "bbox_mm": [
+    -208.6,
+    -158.4,
+    -27.5,
+    27.5,
+    -27.5,
+    27.5
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "gate_adapter",
+   "bom": "G35",
+   "material": "stainless 304",
+   "volume_cm3": 183.31,
+   "mass_kg": 1.4665,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    0.0,
+    -143.4,
+    -0.0
+   ],
+   "bbox_mm": [
+    -56.8,
+    56.8,
+    -214.4,
+    -104.8,
+    -56.8,
+    56.8
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "gate_ring",
+   "bom": "G37",
+   "material": "aluminum 6061",
+   "volume_cm3": 14.57,
+   "mass_kg": 0.0393,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    -216.3,
+    -0.0
+   ],
+   "bbox_mm": [
+    -47.5,
+    47.5,
+    -220.3,
+    -212.4,
+    -47.5,
+    47.5
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "gate_valve",
+   "bom": "G16",
+   "material": "aluminum",
+   "volume_cm3": 1772.36,
+   "mass_kg": 4.5,
+   "mass_source": "Lesker AGV0250PVIF 2.5 in. pneumatic gate valve: agent-proposed 4.5 kg until the maker's weight lands",
+   "confidence": "low",
+   "com_mm": [
+    1.6,
+    -248.0,
+    153.1
+   ],
+   "bbox_mm": [
+    -65.1,
+    85.5,
+    -284.3,
+    -212.3,
+    -65.0,
+    360.3
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "gate_valve_gate",
+   "bom": "G16",
+   "material": "aluminum",
+   "volume_cm3": 74.26,
+   "mass_kg": 0.2,
+   "mass_source": "agent-proposed",
+   "confidence": "low",
+   "com_mm": [
+    0.0,
+    -254.8,
+    31.9
+   ],
+   "bbox_mm": [
+    -42.0,
+    42.0,
+    -260.3,
+    -249.8,
+    -42.0,
+    242.0
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "gate_claws",
+   "bom": "G38",
+   "material": "aluminum 6061",
+   "volume_cm3": 33.24,
+   "mass_kg": 0.0897,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    -203.5,
+    -0.0
+   ],
+   "bbox_mm": [
+    -51.2,
+    51.2,
+    -227.9,
+    -187.3,
+    -51.2,
+    51.2
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "viewport_flange",
+   "bom": "G17",
+   "material": "stainless 304",
+   "volume_cm3": 97.42,
+   "mass_kg": 0.7793,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    0.0,
+    113.4,
+    0.0
+   ],
+   "bbox_mm": [
+    -57.2,
+    57.2,
+    104.8,
+    122.0,
+    -57.2,
+    57.2
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "viewport_glass",
+   "bom": "G17",
+   "material": "Kodial glass",
+   "volume_cm3": 11.49,
+   "mass_kg": 0.026,
+   "mass_source": "11.5 cm3 x 2.23 g/cm3 (Kodial)",
+   "confidence": "high",
+   "com_mm": [
+    0.0,
+    111.4,
+    -0.0
+   ],
+   "bbox_mm": [
+    -31.7,
+    31.7,
+    109.6,
+    113.2,
+    -31.7,
+    31.7
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "top_reducer",
+   "bom": "G18",
+   "material": "stainless 304",
+   "volume_cm3": 138.09,
+   "mass_kg": 1.1047,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    -0.0,
+    113.6
+   ],
+   "bbox_mm": [
+    -56.8,
+    56.8,
+    -56.8,
+    56.8,
+    104.8,
+    122.0
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "top_nipple",
+   "bom": "G19",
+   "material": "stainless 304",
+   "volume_cm3": 78.52,
+   "mass_kg": 0.6281,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    0.0,
+    186.2
+   ],
+   "bbox_mm": [
+    -34.5,
+    34.5,
+    -34.5,
+    34.5,
+    122.0,
+    247.2
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "top_blank",
+   "bom": "G20",
+   "material": "stainless 304",
+   "volume_cm3": 41.26,
+   "mass_kg": 0.3301,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    -0.0,
+    253.9
+   ],
+   "bbox_mm": [
+    -34.5,
+    34.5,
+    -34.5,
+    34.5,
+    247.2,
+    259.9
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "hw_stage",
+   "bom": "G63; G64",
+   "material": "stainless 304",
+   "volume_cm3": 35.19,
+   "mass_kg": 0.2815,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    -0.0,
+    -106.5
+   ],
+   "bbox_mm": [
+    -49.9,
+    49.9,
+    -49.8,
+    49.8,
+    -135.7,
+    -79.8
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "hw_top",
+   "bom": "G63; G64; G65; G66; G110",
+   "material": "stainless 304",
+   "volume_cm3": 93.35,
+   "mass_kg": 0.7468,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    40.7,
+    89.0
+   ],
+   "bbox_mm": [
+    -49.9,
+    49.9,
+    -49.8,
+    137.5,
+    -49.9,
+    264.7
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "hw_ports",
+   "bom": "G63; G64",
+   "material": "stainless 304",
+   "volume_cm3": 70.38,
+   "mass_kg": 0.5631,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    0.7,
+    -0.0,
+    -0.0
+   ],
+   "bbox_mm": [
+    -135.7,
+    137.5,
+    -49.8,
+    49.8,
+    -49.9,
+    49.9
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "hw_gate",
+   "bom": "G63; G64",
+   "material": "stainless 304",
+   "volume_cm3": 35.19,
+   "mass_kg": 0.2815,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    -106.5,
+    -0.0
+   ],
+   "bbox_mm": [
+    -49.8,
+    49.8,
+    -135.7,
+    -79.8,
+    -49.9,
+    49.9
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "cooling_coil",
+   "bom": "G50",
+   "material": "copper",
+   "volume_cm3": 69.5,
+   "mass_kg": 0.6227,
+   "mass_source": "CAD volume x 8.96 g/cm3 (copper)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    0.0,
+    8.8
+   ],
+   "bbox_mm": [
+    -51.2,
+    51.2,
+    -51.2,
+    51.2,
+    -38.1,
+    51.2
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "heater_body",
+   "bom": "G11",
+   "material": "alumina",
+   "volume_cm3": 3.92,
+   "mass_kg": 0.0153,
+   "mass_source": "CAD volume x 3.9 g/cm3 (alumina)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    0.0,
+    -18.9
+   ],
+   "bbox_mm": [
+    -12.7,
+    12.7,
+    -12.7,
+    12.7,
+    -45.0,
+    -12.0
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "heater_element",
+   "bom": "G11",
+   "material": "Pt/Rh",
+   "volume_cm3": 0.04,
+   "mass_kg": null,
+   "mass_source": "no density for 'Pt/Rh'",
+   "confidence": "none",
+   "com_mm": [
+    -0.0,
+    0.0,
+    -13.5
+   ],
+   "bbox_mm": [
+    -10.2,
+    10.2,
+    -10.1,
+    10.1,
+    -13.7,
+    -13.2
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "heater_leads",
+   "bom": "G11",
+   "material": "Pt/Rh (assumed)",
+   "volume_cm3": 0.05,
+   "mass_kg": null,
+   "mass_source": "no density for 'Pt/Rh (assumed)'",
+   "confidence": "none",
+   "com_mm": [
+    -0.0,
+    -3.9,
+    -34.8
+   ],
+   "bbox_mm": [
+    -10.2,
+    10.2,
+    -4.4,
+    -3.3,
+    -51.4,
+    -19.4
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "heater_tc",
+   "bom": "G11a",
+   "material": "alumina",
+   "volume_cm3": 0.15,
+   "mass_kg": 0.0006,
+   "mass_source": "CAD volume x 3.9 g/cm3 (alumina)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    -0.0,
+    -33.1
+   ],
+   "bbox_mm": [
+    -1.2,
+    1.2,
+    -1.2,
+    1.2,
+    -52.1,
+    -14.0
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "heater_tc_wires",
+   "bom": "G11a",
+   "material": "chromel/alumel",
+   "volume_cm3": 0.02,
+   "mass_kg": null,
+   "mass_source": "no density for 'chromel/alumel'",
+   "confidence": "none",
+   "com_mm": [
+    0.0,
+    -0.0,
+    -33.5
+   ],
+   "bbox_mm": [
+    -0.9,
+    0.9,
+    -0.3,
+    0.3,
+    -52.6,
+    -14.4
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "stage_clamp_px",
+   "bom": "G12m",
+   "material": "stainless 304",
+   "volume_cm3": 0.89,
+   "mass_kg": 0.0071,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    3.7,
+    -0.2,
+    -34.1
+   ],
+   "bbox_mm": [
+    -0.0,
+    7.0,
+    -10.5,
+    10.5,
+    -38.0,
+    -30.0
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "stage_clamp_mx",
+   "bom": "G12m",
+   "material": "stainless 304",
+   "volume_cm3": 0.89,
+   "mass_kg": 0.0071,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    -3.7,
+    0.5,
+    -34.1
+   ],
+   "bbox_mm": [
+    -7.0,
+    0.0,
+    -10.5,
+    10.5,
+    -38.0,
+    -30.0
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "stage_screws",
+   "bom": "G12h; G12i",
+   "material": "stainless 18-8",
+   "volume_cm3": 0.65,
+   "mass_kg": 0.0052,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 18-8)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    -3.0,
+    -37.2
+   ],
+   "bbox_mm": [
+    -18.6,
+    18.6,
+    -18.6,
+    25.3,
+    -44.6,
+    -30.1
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "stage_plate",
+   "bom": "G12l",
+   "material": "stainless 304",
+   "volume_cm3": 6.7,
+   "mass_kg": 0.0536,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    0.1,
+    -39.7
+   ],
+   "bbox_mm": [
+    -27.0,
+    27.0,
+    -27.0,
+    27.0,
+    -41.3,
+    -38.2
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "stage_shield_lower",
+   "bom": "G12o",
+   "material": "molybdenum",
+   "volume_cm3": 0.3,
+   "mass_kg": 0.003,
+   "mass_source": "CAD volume x 10.2 g/cm3 (molybdenum)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    0.1,
+    -38.1
+   ],
+   "bbox_mm": [
+    -20.0,
+    20.0,
+    -20.0,
+    20.0,
+    -38.2,
+    -38.0
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "stage_shield_upper",
+   "bom": "G12o",
+   "material": "molybdenum",
+   "volume_cm3": 0.3,
+   "mass_kg": 0.0031,
+   "mass_source": "CAD volume x 10.2 g/cm3 (molybdenum)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    0.1,
+    -29.8
+   ],
+   "bbox_mm": [
+    -20.0,
+    20.0,
+    -20.0,
+    20.0,
+    -30.0,
+    -29.7
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "stage_posts",
+   "bom": "G12k",
+   "material": "stainless 304",
+   "volume_cm3": 5.79,
+   "mass_kg": 0.0463,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    0.0,
+    -3.2,
+    -73.7
+   ],
+   "bbox_mm": [
+    -19.4,
+    19.4,
+    -19.4,
+    26.2,
+    -106.1,
+    -41.3
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "stage_post_studs",
+   "bom": "G12j",
+   "material": "stainless 18-8",
+   "volume_cm3": 0.23,
+   "mass_kg": 0.0019,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 18-8)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    -3.2,
+    -104.8
+   ],
+   "bbox_mm": [
+    -17.7,
+    17.7,
+    -17.7,
+    24.4,
+    -111.2,
+    -98.5
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "stage_flange",
+   "bom": "G12",
+   "material": "stainless 304",
+   "volume_cm3": 155.45,
+   "mass_kg": 1.2436,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    0.0,
+    -113.9
+   ],
+   "bbox_mm": [
+    -56.8,
+    56.8,
+    -56.8,
+    56.8,
+    -123.8,
+    -104.8
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "stage_feedthrough_pins",
+   "bom": "G12",
+   "material": "chromel/alumel and Ni-Fe Au",
+   "volume_cm3": 0.09,
+   "mass_kg": null,
+   "mass_source": "no density for 'chromel/alumel and Ni-Fe Au'",
+   "confidence": "none",
+   "com_mm": [
+    0.0,
+    0.0,
+    -113.0
+   ],
+   "bbox_mm": [
+    -8.7,
+    8.7,
+    -1.9,
+    1.9,
+    -115.0,
+    -110.8
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "stage_connector",
+   "bom": "G12a",
+   "material": "PEEK",
+   "volume_cm3": 8.49,
+   "mass_kg": 0.0112,
+   "mass_source": "CAD volume x 1.32 g/cm3 (PEEK)",
+   "confidence": "high",
+   "com_mm": [
+    0.0,
+    0.0,
+    -100.8
+   ],
+   "bbox_mm": [
+    -20.3,
+    20.3,
+    -6.0,
+    6.0,
+    -114.6,
+    -90.2
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "stage_contacts",
+   "bom": "G12b; G12c; G12d",
+   "material": "Chromel, Alumel (T-1); T-3 socket",
+   "volume_cm3": 0.47,
+   "mass_kg": null,
+   "mass_source": "no density for 'Chromel, Alumel (T-1); T-3 socket'",
+   "confidence": "none",
+   "com_mm": [
+    0.2,
+    0.0,
+    -104.4
+   ],
+   "bbox_mm": [
+    -9.6,
+    9.6,
+    -2.8,
+    2.8,
+    -114.4,
+    -92.5
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "heater_inline_connectors",
+   "bom": "G11b",
+   "material": "BeCu",
+   "volume_cm3": 0.41,
+   "mass_kg": null,
+   "mass_source": "no density for 'BeCu'",
+   "confidence": "none",
+   "com_mm": [
+    0.0,
+    -3.9,
+    -51.7
+   ],
+   "bbox_mm": [
+    -12.7,
+    12.7,
+    -6.2,
+    -1.5,
+    -58.1,
+    -45.4
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "heater_power_wires",
+   "bom": "G12n",
+   "material": "OFE copper",
+   "volume_cm3": 0.11,
+   "mass_kg": null,
+   "mass_source": "no density for 'OFE copper'",
+   "confidence": "none",
+   "com_mm": [
+    0.0,
+    -1.4,
+    -76.2
+   ],
+   "bbox_mm": [
+    -10.3,
+    10.3,
+    -4.5,
+    0.6,
+    -98.5,
+    -54.1
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "heater_tc_extension",
+   "bom": "G11a",
+   "material": "chromel/alumel",
+   "volume_cm3": 0.02,
+   "mass_kg": null,
+   "mass_source": "no density for 'chromel/alumel'",
+   "confidence": "none",
+   "com_mm": [
+    1.8,
+    0.1,
+    -77.3
+   ],
+   "bbox_mm": [
+    -0.9,
+    3.0,
+    -1.7,
+    1.7,
+    -103.1,
+    -51.8
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "heater_beads",
+   "bom": "G11c",
+   "material": "alumina",
+   "volume_cm3": 0.33,
+   "mass_kg": 0.0013,
+   "mass_source": "CAD volume x 3.9 g/cm3 (alumina)",
+   "confidence": "high",
+   "com_mm": [
+    1.1,
+    -0.5,
+    -74.5
+   ],
+   "bbox_mm": [
+    -10.7,
+    10.7,
+    -4.9,
+    2.7,
+    -89.3,
+    -58.8
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "carrier",
+   "bom": "G30",
+   "material": "fused quartz",
+   "volume_cm3": 2.25,
+   "mass_kg": 0.005,
+   "mass_source": "CAD volume x 2.2 g/cm3 (fused quartz)",
+   "confidence": "high",
+   "com_mm": [
+    -0.0,
+    0.0,
+    -11.2
+   ],
+   "bbox_mm": [
+    -22.0,
+    22.0,
+    -16.0,
+    16.0,
+    -12.0,
+    -10.4
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "substrate",
+   "bom": "G31",
+   "material": "silicon",
+   "volume_cm3": 0.2,
+   "mass_kg": 0.0005,
+   "mass_source": "CAD volume x 2.33 g/cm3 (silicon)",
+   "confidence": "high",
+   "com_mm": [
+    0.0,
+    4.0,
+    -10.2
+   ],
+   "bbox_mm": [
+    -10.0,
+    10.0,
+    -6.0,
+    14.0,
+    -10.4,
+    -9.9
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "preheat_tube",
+   "bom": "G2",
+   "material": "fused quartz",
+   "volume_cm3": 120.59,
+   "mass_kg": 0.2653,
+   "mass_source": "CAD volume x 2.2 g/cm3 (fused quartz)",
+   "confidence": "high",
+   "com_mm": [
+    -407.0,
+    -0.0,
+    0.0
+   ],
+   "bbox_mm": [
+    -782.0,
+    -32.0,
+    -12.5,
+    12.5,
+    -12.5,
+    12.5
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "furnace",
+   "bom": "G1",
+   "material": null,
+   "volume_cm3": 18362.21,
+   "mass_kg": 12.6,
+   "mass_source": "MTI OTF-1200X-S family manual, net weight 18 kg (cad/library/mti/OTF-1200X-S/part.yaml); split 70 % base and controls, 20 % chamber, 10 % lid (agent-proposed split)",
+   "confidence": "medium",
+   "com_mm": [
+    -473.5,
+    16.3,
+    -190.8
+   ],
+   "bbox_mm": [
+    -649.6,
+    -274.6,
+    -185.2,
+    208.0,
+    -282.5,
+    -120.4
+   ],
+   "support": "furnace_platform"
+  },
+  {
+   "name": "furnace_chamber",
+   "bom": "G1",
+   "material": null,
+   "volume_cm3": 5248.84,
+   "mass_kg": 3.6,
+   "mass_source": "as furnace",
+   "confidence": "medium",
+   "com_mm": [
+    -469.4,
+    -2.8,
+    -48.8
+   ],
+   "bbox_mm": [
+    -640.2,
+    -245.5,
+    -158.4,
+    144.0,
+    -158.9,
+    20.7
+   ],
+   "support": "furnace_platform"
+  },
+  {
+   "name": "furnace_lid",
+   "bom": "G1",
+   "material": null,
+   "volume_cm3": 5310.08,
+   "mass_kg": 1.8,
+   "mass_source": "as furnace",
+   "confidence": "medium",
+   "com_mm": [
+    -473.8,
+    0.3,
+    50.8
+   ],
+   "bbox_mm": [
+    -652.6,
+    -307.0,
+    -148.0,
+    144.0,
+    -19.0,
+    117.5
+   ],
+   "support": "furnace_platform"
+  },
+  {
+   "name": "inlet_cap",
+   "bom": "G15",
+   "material": "stainless 304",
+   "volume_cm3": 106.38,
+   "mass_kg": 0.851,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    -806.7,
+    0.0,
+    0.0
+   ],
+   "bbox_mm": [
+    -842.0,
+    -767.0,
+    -22.0,
+    22.0,
+    -22.0,
+    22.0
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "exhaust_adapter",
+   "bom": "G21",
+   "material": "stainless 304",
+   "volume_cm3": 156.3,
+   "mass_kg": 1.2504,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    115.9,
+    0.0,
+    -0.0
+   ],
+   "bbox_mm": [
+    104.8,
+    154.4,
+    -56.8,
+    56.8,
+    -56.8,
+    56.8
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "exhaust_cross",
+   "bom": "G22",
+   "material": "stainless 304",
+   "volume_cm3": 78.45,
+   "mass_kg": 0.6276,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    223.4,
+    -0.0,
+    -0.0
+   ],
+   "bbox_mm": [
+    158.4,
+    288.4,
+    -65.0,
+    65.0,
+    -65.0,
+    65.0
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "pressure_gauge",
+   "bom": "G43",
+   "material": null,
+   "volume_cm3": 120.61,
+   "mass_kg": 0.25,
+   "mass_source": "KJL275808 convection gauge, agent-proposed 0.25 kg",
+   "confidence": "low",
+   "com_mm": [
+    223.4,
+    -25.8,
+    112.6
+   ],
+   "bbox_mm": [
+    196.0,
+    250.8,
+    -74.9,
+    36.6,
+    69.0,
+    140.6
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "exhaust_blank",
+   "bom": "G113",
+   "material": "stainless 304",
+   "volume_cm3": 9.84,
+   "mass_kg": 0.0787,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    223.4,
+    0.0,
+    -71.4
+   ],
+   "bbox_mm": [
+    195.9,
+    250.9,
+    -27.5,
+    27.5,
+    -74.0,
+    -69.0
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "hygrometer_flange",
+   "bom": "G119",
+   "material": "stainless 316",
+   "volume_cm3": 14.8,
+   "mass_kg": 0.12,
+   "mass_source": "14.8 cm3 x 8.0",
+   "confidence": "high",
+   "com_mm": [
+    223.4,
+    -77.2,
+    0.0
+   ],
+   "bbox_mm": [
+    196.0,
+    250.8,
+    -90.0,
+    -69.0,
+    -27.4,
+    27.4
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "hygrometer",
+   "bom": "G44; G120",
+   "material": null,
+   "volume_cm3": 54.62,
+   "mass_kg": 0.3,
+   "mass_source": "agent-proposed",
+   "confidence": "low",
+   "com_mm": [
+    223.4,
+    -126.4,
+    0.0
+   ],
+   "bbox_mm": [
+    206.9,
+    239.9,
+    -188.6,
+    -50.8,
+    -15.0,
+    15.0
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "vent_reducer",
+   "bom": "G47",
+   "material": "stainless 304",
+   "volume_cm3": 14.69,
+   "mass_kg": 0.1175,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    223.4,
+    84.7,
+    -0.0
+   ],
+   "bbox_mm": [
+    195.9,
+    250.9,
+    69.0,
+    112.1,
+    -27.5,
+    27.5
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "vent_valve",
+   "bom": "G42",
+   "material": "stainless 304",
+   "volume_cm3": 739.52,
+   "mass_kg": 1.5,
+   "mass_source": "Lesker ASVQF25-24DC solenoid vent valve: agent-proposed 1.5 kg (the CAD envelope is solid, 5.9 kg)",
+   "confidence": "low",
+   "com_mm": [
+    223.4,
+    184.9,
+    3.0
+   ],
+   "bbox_mm": [
+    169.2,
+    277.5,
+    116.1,
+    264.1,
+    -70.0,
+    107.0
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "vent_reducer_2",
+   "bom": "G47",
+   "material": "stainless 304",
+   "volume_cm3": 14.69,
+   "mass_kg": 0.1175,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    223.4,
+    186.1,
+    -101.4
+   ],
+   "bbox_mm": [
+    195.9,
+    250.9,
+    158.6,
+    213.6,
+    -117.1,
+    -73.9
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "vent_check_valve",
+   "bom": "G112",
+   "material": "stainless 304",
+   "volume_cm3": 86.35,
+   "mass_kg": 0.6908,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    223.4,
+    186.1,
+    -162.8
+   ],
+   "bbox_mm": [
+    190.4,
+    256.4,
+    153.1,
+    219.1,
+    -201.1,
+    -121.1
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "pump_valve",
+   "bom": "G39",
+   "material": "aluminum",
+   "volume_cm3": 626.85,
+   "mass_kg": 1.45,
+   "mass_source": "Edwards PV40PKA / Lesker C41411000 manual, 1.45 kg (cad/library/kurt-j-lesker/C41411000/part.yaml)",
+   "confidence": "high",
+   "com_mm": [
+    357.2,
+    -0.0,
+    49.4
+   ],
+   "bbox_mm": [
+    292.4,
+    398.4,
+    -39.6,
+    39.6,
+    -65.0,
+    135.6
+   ],
+   "support": "exhaust_drop"
+  },
+  {
+   "name": "pump_valve_solenoid",
+   "bom": "G41",
+   "material": "aluminum",
+   "volume_cm3": 34.79,
+   "mass_kg": 0.15,
+   "mass_source": "agent-proposed",
+   "confidence": "low",
+   "com_mm": [
+    326.9,
+    119.4,
+    -290.5
+   ],
+   "bbox_mm": [
+    294.6,
+    358.9,
+    93.6,
+    135.9,
+    -300.0,
+    -280.9
+   ],
+   "support": "exhaust_drop"
+  },
+  {
+   "name": "drop_reducer",
+   "bom": "G47",
+   "material": "stainless 304",
+   "volume_cm3": 14.69,
+   "mass_kg": 0.1175,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    357.4,
+    -0.0,
+    -84.6
+   ],
+   "bbox_mm": [
+    329.9,
+    384.8,
+    -27.5,
+    27.5,
+    -112.1,
+    -68.9
+   ],
+   "support": "exhaust_drop"
+  },
+  {
+   "name": "pump",
+   "bom": "G40",
+   "material": null,
+   "volume_cm3": 6328.87,
+   "mass_kg": 10.5,
+   "mass_source": "Agilent IDP-3 placeholder 10.5 kg until the helper's datasheet value lands (agent-proposed)",
+   "confidence": "low",
+   "com_mm": [
+    175.0,
+    11.7,
+    -806.7
+   ],
+   "bbox_mm": [
+    105.1,
+    244.9,
+    -176.5,
+    199.8,
+    -893.7,
+    -712.5
+   ],
+   "support": "shelf"
+  },
+  {
+   "name": "pump_reducer",
+   "bom": "G111",
+   "material": "stainless 304",
+   "volume_cm3": 8.44,
+   "mass_kg": 0.0676,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    206.8,
+    60.0,
+    -683.1
+   ],
+   "bbox_mm": [
+    186.8,
+    226.7,
+    40.1,
+    79.9,
+    -708.6,
+    -665.4
+   ],
+   "support": "exhaust_drop"
+  },
+  {
+   "name": "exhaust_line",
+   "bom": "G23",
+   "material": "stainless 304",
+   "volume_cm3": 599.06,
+   "mass_kg": 0.45,
+   "mass_source": "Lesker MH-QF-B24 hydroformed bellows, 24 in., 1 in. ID, 0.008 in. wall, with KF25 flanges: agent-proposed 0.45 kg (the CAD check envelope is solid)",
+   "confidence": "low",
+   "com_mm": [
+    304.5,
+    32.8,
+    -396.9
+   ],
+   "bbox_mm": [
+    186.8,
+    377.3,
+    -19.9,
+    92.1,
+    -661.5,
+    -116.1
+   ],
+   "support": "exhaust_drop"
+  },
+  {
+   "name": "hw_exhaust_kf",
+   "bom": "G49; G114",
+   "material": "stainless 304",
+   "volume_cm3": 147.99,
+   "mass_kg": 1.184,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    205.1,
+    -17.4,
+    -0.4
+   ],
+   "bbox_mm": [
+    148.2,
+    265.3,
+    -75.2,
+    41.9,
+    -75.2,
+    75.2
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "hw_vent_kf",
+   "bom": "G49; G114; G115; G116",
+   "material": "stainless 304",
+   "volume_cm3": 125.76,
+   "mass_kg": 1.0061,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    226.0,
+    136.9,
+    -49.2
+   ],
+   "bbox_mm": [
+    181.5,
+    278.6,
+    58.8,
+    223.5,
+    -127.3,
+    37.4
+   ],
+   "support": "cell_stands"
+  },
+  {
+   "name": "hw_drop_kf",
+   "bom": "G49; G114; G115; G116; G117; G118",
+   "material": "stainless 304",
+   "volume_cm3": 147.45,
+   "mass_kg": 1.1796,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 304)",
+   "confidence": "high",
+   "com_mm": [
+    292.0,
+    20.7,
+    -257.6
+   ],
+   "bbox_mm": [
+    180.8,
+    392.3,
+    -55.2,
+    108.5,
+    -718.6,
+    37.4
+   ],
+   "support": "exhaust_drop"
+  },
+  {
+   "name": "frame",
+   "bom": "G70",
+   "material": "aluminum 6061",
+   "volume_cm3": 2965.52,
+   "mass_kg": 8.0069,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -301.8,
+    -0.0,
+    -816.6
+   ],
+   "bbox_mm": [
+    -1050.0,
+    420.0,
+    -300.0,
+    300.0,
+    -1022.7,
+    -312.7
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "frame_top",
+   "bom": "G70",
+   "material": "aluminum 6061",
+   "volume_cm3": 1953.6,
+   "mass_kg": 5.2747,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -248.9,
+    0.4,
+    -330.6
+   ],
+   "bbox_mm": [
+    -1050.0,
+    420.0,
+    -300.0,
+    300.0,
+    -372.7,
+    -312.7
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "shelf",
+   "bom": "G72",
+   "material": "aluminum 6061",
+   "volume_cm3": 5560.12,
+   "mass_kg": 15.0123,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -315.0,
+    0.0,
+    -896.8
+   ],
+   "bbox_mm": [
+    -1050.0,
+    420.0,
+    -300.0,
+    300.0,
+    -900.0,
+    -893.6
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "shelf_screws",
+   "bom": "G70e",
+   "material": "stainless 18-8",
+   "volume_cm3": 10.92,
+   "mass_kg": 0.0874,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 18-8)",
+   "confidence": "high",
+   "com_mm": [
+    -273.4,
+    -0.0,
+    -897.4
+   ],
+   "bbox_mm": [
+    -1040.2,
+    410.2,
+    -290.2,
+    290.2,
+    -905.6,
+    -890.3
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "deck",
+   "bom": "G71",
+   "material": "aluminum 6061",
+   "volume_cm3": 10921.72,
+   "mass_kg": 29.4886,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -323.9,
+    -0.0,
+    -306.4
+   ],
+   "bbox_mm": [
+    -1050.0,
+    420.0,
+    -300.0,
+    300.0,
+    -312.7,
+    -300.0
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "deck_screws",
+   "bom": "G70f",
+   "material": "stainless 18-8",
+   "volume_cm3": 20.23,
+   "mass_kg": 0.1619,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 18-8)",
+   "confidence": "high",
+   "com_mm": [
+    -148.4,
+    -0.0,
+    -307.6
+   ],
+   "bbox_mm": [
+    -1040.2,
+    410.2,
+    -290.2,
+    290.2,
+    -320.0,
+    -296.7
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "gas_panel_posts",
+   "bom": "G70",
+   "material": "aluminum 6061",
+   "volume_cm3": 376.39,
+   "mass_kg": 1.0163,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -655.0,
+    283.7,
+    -43.1
+   ],
+   "bbox_mm": [
+    -1010.0,
+    -300.0,
+    240.0,
+    300.0,
+    -307.0,
+    280.0
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "gas_panel",
+   "bom": "G73",
+   "material": "aluminum 6061",
+   "volume_cm3": 2798.14,
+   "mass_kg": 7.555,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -654.6,
+    303.2,
+    -31.6
+   ],
+   "bbox_mm": [
+    -1010.0,
+    -300.0,
+    300.0,
+    306.4,
+    -342.7,
+    280.0
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "gas_panel_screws",
+   "bom": "G70e",
+   "material": "stainless 18-8",
+   "volume_cm3": 4.47,
+   "mass_kg": 0.0357,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 18-8)",
+   "confidence": "high",
+   "com_mm": [
+    -655.0,
+    302.6,
+    -109.2
+   ],
+   "bbox_mm": [
+    -1000.2,
+    -309.8,
+    294.4,
+    309.7,
+    -332.9,
+    155.2
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "cell_stand",
+   "bom": "G60",
+   "material": "aluminum 6061",
+   "volume_cm3": 2581.9,
+   "mass_kg": 6.9711,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    0.0,
+    0.0,
+    -174.5
+   ],
+   "bbox_mm": [
+    -130.2,
+    130.2,
+    -50.8,
+    50.8,
+    -300.0,
+    -40.0
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "cell_stand_screws",
+   "bom": "G60a",
+   "material": "stainless 18-8",
+   "volume_cm3": 6.91,
+   "mass_kg": 0.0553,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 18-8)",
+   "confidence": "high",
+   "com_mm": [
+    0.0,
+    0.0,
+    -302.7
+   ],
+   "bbox_mm": [
+    -122.7,
+    122.7,
+    -40.2,
+    40.2,
+    -316.0,
+    -287.7
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "furnace_riser",
+   "bom": "G61",
+   "material": "aluminum 6061",
+   "volume_cm3": 1619.75,
+   "mass_kg": 4.3733,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -473.6,
+    10.0,
+    -293.7
+   ],
+   "bbox_mm": [
+    -642.6,
+    -304.6,
+    -179.0,
+    199.0,
+    -300.0,
+    -287.3
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "furnace_riser_screws",
+   "bom": "G70i",
+   "material": "stainless 18-8",
+   "volume_cm3": 2.89,
+   "mass_kg": 0.0231,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 18-8)",
+   "confidence": "high",
+   "com_mm": [
+    -473.6,
+    10.0,
+    -298.9
+   ],
+   "bbox_mm": [
+    -627.9,
+    -319.4,
+    -164.2,
+    184.2,
+    -311.3,
+    -288.0
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "furnace_shims",
+   "bom": "G61a",
+   "material": "aluminum 6061",
+   "volume_cm3": 15.44,
+   "mass_kg": 0.0417,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -473.6,
+    10.0,
+    -284.9
+   ],
+   "bbox_mm": [
+    -632.6,
+    -314.6,
+    -169.0,
+    189.0,
+    -287.3,
+    -282.5
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "controls_hangers",
+   "bom": "G70b",
+   "material": "aluminum 6061",
+   "volume_cm3": 431.04,
+   "mass_kg": 1.1638,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -683.7,
+    284.9,
+    -622.7
+   ],
+   "bbox_mm": [
+    -1027.0,
+    -338.0,
+    270.0,
+    300.0,
+    -883.3,
+    -386.7
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "controls_hanger_screws",
+   "bom": "G70h",
+   "material": "stainless 18-8",
+   "volume_cm3": 3.41,
+   "mass_kg": 0.0273,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 18-8)",
+   "confidence": "high",
+   "com_mm": [
+    -830.0,
+    268.3,
+    -620.0
+   ],
+   "bbox_mm": [
+    -959.6,
+    -700.4,
+    262.4,
+    277.7,
+    -847.3,
+    -392.7
+   ],
+   "support": "structure"
+  },
+  {
+   "name": "controls_box",
+   "bom": "G80",
+   "material": "steel, ANSI 61 gray",
+   "volume_cm3": 1094.63,
+   "mass_kg": 8.5,
+   "mass_source": "Saginaw SCE-16H1208LP 16 x 12 x 8 in. steel enclosure: agent-proposed 8.5 kg until the maker's weight lands",
+   "confidence": "low",
+   "com_mm": [
+    -830.6,
+    161.4,
+    -619.2
+   ],
+   "bbox_mm": [
+    -982.4,
+    -677.6,
+    32.5,
+    270.0,
+    -855.0,
+    -385.0
+   ],
+   "support": "controls_hangers"
+  },
+  {
+   "name": "controls_subpanel",
+   "bom": "G80a",
+   "material": "steel, white",
+   "volume_cm3": 198.86,
+   "mass_kg": 1.6,
+   "mass_source": "198.9 cm3 steel x 7.85",
+   "confidence": "high",
+   "com_mm": [
+    -830.0,
+    248.6,
+    -620.0
+   ],
+   "bbox_mm": [
+    -944.3,
+    -715.7,
+    247.3,
+    249.9,
+    -785.1,
+    -454.9
+   ],
+   "support": "controls_hangers"
+  },
+  {
+   "name": "controls_din",
+   "bom": "G80b",
+   "material": "steel",
+   "volume_cm3": 26.93,
+   "mass_kg": 0.21,
+   "mass_source": "26.9 cm3 x 7.85",
+   "confidence": "high",
+   "com_mm": [
+    -830.0,
+    242.8,
+    -628.3
+   ],
+   "bbox_mm": [
+    -930.0,
+    -730.0,
+    239.8,
+    247.3,
+    -752.5,
+    -507.5
+   ],
+   "support": "controls_hangers"
+  },
+  {
+   "name": "contactors",
+   "bom": "G85",
+   "material": null,
+   "volume_cm3": 1447.77,
+   "mass_kg": 1.2,
+   "mass_source": "four WEG CWBS12 safety contactors, about 0.3 kg each (agent-proposed)",
+   "confidence": "low",
+   "com_mm": [
+    -830.0,
+    182.4,
+    -523.1
+   ],
+   "bbox_mm": [
+    -919.6,
+    -740.4,
+    106.9,
+    244.4,
+    -562.0,
+    -483.7
+   ],
+   "support": "controls_hangers"
+  },
+  {
+   "name": "breakers",
+   "bom": "G80c",
+   "material": null,
+   "volume_cm3": 404.29,
+   "mass_kg": 0.4,
+   "mass_source": "agent-proposed",
+   "confidence": "low",
+   "com_mm": [
+    -882.5,
+    215.1,
+    -625.0
+   ],
+   "bbox_mm": [
+    -917.9,
+    -847.1,
+    172.3,
+    245.3,
+    -677.5,
+    -572.5
+   ],
+   "support": "controls_hangers"
+  },
+  {
+   "name": "psu_24v",
+   "bom": "G82",
+   "material": null,
+   "volume_cm3": 443.11,
+   "mass_kg": 0.6,
+   "mass_source": "Mean Well HDR-150-24, 0.6 kg class (agent-proposed)",
+   "confidence": "low",
+   "com_mm": [
+    -794.6,
+    218.4,
+    -622.3
+   ],
+   "bbox_mm": [
+    -847.1,
+    -742.1,
+    186.4,
+    244.7,
+    -668.9,
+    -577.2
+   ],
+   "support": "controls_hangers"
+  },
+  {
+   "name": "terminal_blocks",
+   "bom": "G80e",
+   "material": null,
+   "volume_cm3": 215.44,
+   "mass_kg": 0.3,
+   "mass_source": "agent-proposed",
+   "confidence": "low",
+   "com_mm": [
+    -829.4,
+    224.7,
+    -692.8
+   ],
+   "bbox_mm": [
+    -928.6,
+    -731.4,
+    203.8,
+    245.3,
+    -764.0,
+    -496.0
+   ],
+   "support": "controls_hangers"
+  },
+  {
+   "name": "limit_controllers",
+   "bom": "G83",
+   "material": null,
+   "volume_cm3": 249.51,
+   "mass_kg": 0.3,
+   "mass_source": "two Omron E5CC, about 0.15 kg each (agent-proposed)",
+   "confidence": "low",
+   "com_mm": [
+    -830.0,
+    66.9,
+    -735.0
+   ],
+   "bbox_mm": [
+    -899.0,
+    -761.0,
+    35.7,
+    99.7,
+    -759.0,
+    -711.0
+   ],
+   "support": "controls_hangers"
+  },
+  {
+   "name": "limit_controller_adapters",
+   "bom": "G83",
+   "material": null,
+   "volume_cm3": 22.25,
+   "mass_kg": 0.02,
+   "mass_source": "agent-proposed",
+   "confidence": "low",
+   "com_mm": [
+    -830.0,
+    53.3,
+    -735.0
+   ],
+   "bbox_mm": [
+    -899.0,
+    -761.0,
+    42.6,
+    66.6,
+    -764.0,
+    -706.0
+   ],
+   "support": "controls_hangers"
+  },
+  {
+   "name": "heater_supply",
+   "bom": "G84",
+   "material": null,
+   "volume_cm3": 2046.0,
+   "mass_kg": 3.5,
+   "mass_source": "TDK-Lambda Z20-10-U: agent-proposed 3.5 kg until the maker's weight lands",
+   "confidence": "low",
+   "com_mm": [
+    -95.0,
+    -94.0,
+    -845.6
+   ],
+   "bbox_mm": [
+    -130.0,
+    -60.0,
+    -282.0,
+    106.0,
+    -893.7,
+    -804.1
+   ],
+   "support": "shelf"
+  },
+  {
+   "name": "daq",
+   "bom": "G81",
+   "material": null,
+   "volume_cm3": 371.15,
+   "mass_kg": 0.35,
+   "mass_source": "LabJack T7 class, agent-proposed",
+   "confidence": "low",
+   "com_mm": [
+    94.0,
+    -229.7,
+    -877.9
+   ],
+   "bbox_mm": [
+    0.0,
+    188.0,
+    -268.5,
+    -190.9,
+    -893.6,
+    -862.0
+   ],
+   "support": "shelf"
+  },
+  {
+   "name": "daq_screws",
+   "bom": "G81a",
+   "material": "stainless 18-8",
+   "volume_cm3": 0.45,
+   "mass_kg": 0.0036,
+   "mass_source": "CAD volume x 8.0 g/cm3 (stainless 18-8)",
+   "confidence": "high",
+   "com_mm": [
+    94.0,
+    -231.0,
+    -892.9
+   ],
+   "bbox_mm": [
+    4.2,
+    183.8,
+    -234.8,
+    -227.2,
+    -900.6,
+    -888.4
+   ],
+   "support": "shelf"
+  },
+  {
+   "name": "gas_manual_valves",
+   "bom": "G87",
+   "material": "316 SS, blue handle",
+   "volume_cm3": 331.69,
+   "mass_kg": 1.25,
+   "mass_source": "agent-proposed",
+   "confidence": "low",
+   "com_mm": [
+    -837.0,
+    248.0,
+    246.4
+   ],
+   "bbox_mm": [
+    -971.1,
+    -702.9,
+    196.4,
+    291.2,
+    215.2,
+    277.6
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_filters",
+   "bom": "G56",
+   "material": "316L SS",
+   "volume_cm3": 67.76,
+   "mass_kg": 0.5421,
+   "mass_source": "CAD volume x 8.0 g/cm3 (316L SS)",
+   "confidence": "high",
+   "com_mm": [
+    -837.0,
+    280.0,
+    176.3
+   ],
+   "bbox_mm": [
+    -971.7,
+    -702.3,
+    267.3,
+    292.7,
+    149.0,
+    203.6
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "mfc_c2h4",
+   "bom": "G24",
+   "material": "stainless flow body",
+   "volume_cm3": 197.99,
+   "mass_kg": 0.544,
+   "mass_source": "Alicat MC table, about 1.2 lb for 100 SCCM to 20 SLPM (cad/library/alicat/*/part.yaml mass_g 544); the CAD body is solid",
+   "confidence": "high",
+   "com_mm": [
+    -957.0,
+    241.4,
+    58.5
+   ],
+   "bbox_mm": [
+    -970.6,
+    -943.6,
+    180.5,
+    288.9,
+    19.4,
+    112.1
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_mfc_connectors",
+   "bom": "G53",
+   "material": "316 SS",
+   "volume_cm3": 29.9,
+   "mass_kg": 0.2392,
+   "mass_source": "CAD volume x 8.0 g/cm3 (316 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -837.0,
+    280.0,
+    53.5
+   ],
+   "bbox_mm": [
+    -965.2,
+    -708.8,
+    272.9,
+    287.1,
+    -69.7,
+    137.5
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_valves_sw",
+   "bom": "G86",
+   "material": "316L SS, actuator with switch",
+   "volume_cm3": 170.22,
+   "mass_kg": 0.9,
+   "mass_source": "agent-proposed",
+   "confidence": "low",
+   "com_mm": [
+    -927.0,
+    241.5,
+    -47.7
+   ],
+   "bbox_mm": [
+    -975.9,
+    -878.1,
+    149.3,
+    291.2,
+    -78.3,
+    -15.9
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_check_valves",
+   "bom": "G55",
+   "material": "316 SS",
+   "volume_cm3": 49.79,
+   "mass_kg": 0.3983,
+   "mass_source": "CAD volume x 8.0 g/cm3 (316 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -807.2,
+    280.0,
+    -126.1
+   ],
+   "bbox_mm": [
+    -966.2,
+    -648.8,
+    272.1,
+    287.9,
+    -188.3,
+    -89.9
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "mfc_h2",
+   "bom": "G25",
+   "material": "stainless flow body",
+   "volume_cm3": 197.99,
+   "mass_kg": 0.544,
+   "mass_source": "Alicat MC table, about 1.2 lb for 100 SCCM to 20 SLPM (cad/library/alicat/*/part.yaml mass_g 544); the CAD body is solid",
+   "confidence": "high",
+   "com_mm": [
+    -897.0,
+    241.4,
+    58.5
+   ],
+   "bbox_mm": [
+    -910.6,
+    -883.6,
+    180.5,
+    288.9,
+    19.4,
+    112.1
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "mfc_o2mix",
+   "bom": "G28",
+   "material": "stainless flow body",
+   "volume_cm3": 197.99,
+   "mass_kg": 0.544,
+   "mass_source": "Alicat MC table, about 1.2 lb for 100 SCCM to 20 SLPM (cad/library/alicat/*/part.yaml mass_g 544); the CAD body is solid",
+   "confidence": "high",
+   "com_mm": [
+    -837.0,
+    241.4,
+    58.5
+   ],
+   "bbox_mm": [
+    -850.6,
+    -823.6,
+    180.5,
+    288.9,
+    19.4,
+    112.1
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_valves",
+   "bom": "G32",
+   "material": "316L SS, aluminum actuator",
+   "volume_cm3": 161.13,
+   "mass_kg": 0.9,
+   "mass_source": "agent-proposed",
+   "confidence": "low",
+   "com_mm": [
+    -747.5,
+    244.9,
+    -29.5
+   ],
+   "bbox_mm": [
+    -855.9,
+    -639.1,
+    205.3,
+    291.2,
+    -78.3,
+    19.4
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "mfc_he",
+   "bom": "G27",
+   "material": "stainless flow body",
+   "volume_cm3": 197.99,
+   "mass_kg": 0.544,
+   "mass_source": "Alicat MC table, about 1.2 lb for 100 SCCM to 20 SLPM (cad/library/alicat/*/part.yaml mass_g 544); the CAD body is solid",
+   "confidence": "high",
+   "com_mm": [
+    -777.0,
+    241.4,
+    58.5
+   ],
+   "bbox_mm": [
+    -790.6,
+    -763.6,
+    180.5,
+    288.9,
+    19.4,
+    112.1
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_tees",
+   "bom": "G52",
+   "material": "316 SS",
+   "volume_cm3": 25.26,
+   "mass_kg": 0.202,
+   "mass_source": "CAD volume x 8.0 g/cm3 (316 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -815.5,
+    280.0,
+    -85.4
+   ],
+   "bbox_mm": [
+    -923.9,
+    -690.1,
+    272.9,
+    287.1,
+    -196.2,
+    137.5
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "mfc_ar",
+   "bom": "G26",
+   "material": "stainless flow body",
+   "volume_cm3": 197.99,
+   "mass_kg": 0.544,
+   "mass_source": "Alicat MC table, about 1.2 lb for 100 SCCM to 20 SLPM (cad/library/alicat/*/part.yaml mass_g 544); the CAD body is solid",
+   "confidence": "high",
+   "com_mm": [
+    -717.0,
+    241.4,
+    -6.9
+   ],
+   "bbox_mm": [
+    -730.6,
+    -703.6,
+    180.5,
+    288.9,
+    -45.9,
+    46.8
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_cross",
+   "bom": "G88",
+   "material": "316 SS",
+   "volume_cm3": 10.58,
+   "mass_kg": 0.0846,
+   "mass_source": "CAD volume x 8.0 g/cm3 (316 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -777.0,
+    280.0,
+    -188.0
+   ],
+   "bbox_mm": [
+    -803.9,
+    -750.1,
+    272.9,
+    287.1,
+    -214.9,
+    -161.1
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_metering_valve",
+   "bom": "G89",
+   "material": "316 SS",
+   "volume_cm3": 11.25,
+   "mass_kg": 0.09,
+   "mass_source": "CAD volume x 8.0 g/cm3 (316 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -658.0,
+    266.7,
+    56.9
+   ],
+   "bbox_mm": [
+    -665.1,
+    -650.9,
+    220.6,
+    288.2,
+    31.0,
+    82.8
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_valves_no",
+   "bom": "G34",
+   "material": "316L SS, NO actuator (green ring)",
+   "volume_cm3": 80.57,
+   "mass_kg": 0.45,
+   "mass_source": "agent-proposed",
+   "confidence": "low",
+   "com_mm": [
+    -658.0,
+    244.9,
+    -85.8
+   ],
+   "bbox_mm": [
+    -676.9,
+    -639.1,
+    205.3,
+    291.2,
+    -117.1,
+    -54.6
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_tees_deck",
+   "bom": "G52",
+   "material": "316 SS",
+   "volume_cm3": 16.84,
+   "mass_kg": 0.1347,
+   "mass_source": "CAD volume x 8.0 g/cm3 (316 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -777.0,
+    140.3,
+    -280.0
+   ],
+   "bbox_mm": [
+    -803.9,
+    -750.1,
+    43.7,
+    236.9,
+    -287.1,
+    -272.9
+   ],
+   "support": "deck"
+  },
+  {
+   "name": "gas_valves_deck",
+   "bom": "G32",
+   "material": "316L SS, aluminum actuator",
+   "volume_cm3": 80.57,
+   "mass_kg": 0.45,
+   "mass_source": "agent-proposed",
+   "confidence": "low",
+   "com_mm": [
+    -777.0,
+    140.3,
+    -244.9
+   ],
+   "bbox_mm": [
+    -795.9,
+    -758.1,
+    109.1,
+    171.6,
+    -291.2,
+    -205.3
+   ],
+   "support": "deck"
+  },
+  {
+   "name": "gas_valves_no_deck",
+   "bom": "G34",
+   "material": "316L SS, NO actuator (green ring)",
+   "volume_cm3": 80.57,
+   "mass_kg": 0.45,
+   "mass_source": "agent-proposed",
+   "confidence": "low",
+   "com_mm": [
+    -846.7,
+    245.1,
+    -280.0
+   ],
+   "bbox_mm": [
+    -877.9,
+    -815.4,
+    198.8,
+    284.7,
+    -298.9,
+    -261.1
+   ],
+   "support": "deck"
+  },
+  {
+   "name": "gas_bulkhead",
+   "bom": "G54",
+   "material": "316 SS",
+   "volume_cm3": 6.65,
+   "mass_kg": 0.0532,
+   "mass_source": "CAD volume x 8.0 g/cm3 (316 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -917.8,
+    210.0,
+    -280.0
+   ],
+   "bbox_mm": [
+    -947.1,
+    -889.4,
+    200.8,
+    219.2,
+    -287.9,
+    -272.1
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_kf_adapter",
+   "bom": "G90",
+   "material": "304L SS",
+   "volume_cm3": 8.35,
+   "mass_kg": 0.0668,
+   "mass_source": "CAD volume x 8.0 g/cm3 (304L SS)",
+   "confidence": "high",
+   "com_mm": [
+    -777.0,
+    -0.0,
+    -65.1
+   ],
+   "bbox_mm": [
+    -796.9,
+    -757.1,
+    -19.9,
+    19.9,
+    -91.3,
+    -54.0
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_kf_ring",
+   "bom": "G91",
+   "material": "SS ring, FKM O-ring",
+   "volume_cm3": 3.83,
+   "mass_kg": 0.02,
+   "mass_source": "agent-proposed",
+   "confidence": "low",
+   "com_mm": [
+    -777.0,
+    -0.0,
+    -52.0
+   ],
+   "bbox_mm": [
+    -798.0,
+    -756.0,
+    -21.0,
+    21.0,
+    -56.0,
+    -48.0
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_kf_clamp",
+   "bom": "G92",
+   "material": "aluminum",
+   "volume_cm3": 22.05,
+   "mass_kg": 0.0595,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum)",
+   "confidence": "high",
+   "com_mm": [
+    -775.1,
+    3.1,
+    -52.0
+   ],
+   "bbox_mm": [
+    -803.0,
+    -740.2,
+    -35.3,
+    48.5,
+    -60.0,
+    -44.0
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_lines",
+   "bom": "G33",
+   "material": "316 SS tube 1/4 x 0.035 in.",
+   "volume_cm3": 45.57,
+   "mass_kg": 0.365,
+   "mass_source": "45.6 cm3 of 316 tubing x 8.0 g/cm3",
+   "confidence": "high",
+   "com_mm": [
+    -799.3,
+    238.9,
+    -35.2
+   ],
+   "bbox_mm": [
+    -991.9,
+    -654.8,
+    -3.2,
+    283.2,
+    -283.2,
+    362.4
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_spacers",
+   "bom": "G93",
+   "material": "aluminum 6061",
+   "volume_cm3": 27.77,
+   "mass_kg": 0.075,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -801.4,
+    295.6,
+    -47.8
+   ],
+   "bbox_mm": [
+    -970.5,
+    -644.5,
+    291.2,
+    300.0,
+    -99.3,
+    1.6
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_brackets",
+   "bom": "G94",
+   "material": "aluminum 5052 / 6061",
+   "volume_cm3": 10.35,
+   "mass_kg": 0.0278,
+   "mass_source": "CAD volume x 2.68 g/cm3 (aluminum 5052 / 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -666.7,
+    277.1,
+    56.9
+   ],
+   "bbox_mm": [
+    -677.2,
+    -644.0,
+    253.5,
+    300.0,
+    40.9,
+    72.9
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "screws_m5x20",
+   "bom": "G96",
+   "material": "18-8 SS",
+   "volume_cm3": 20.6,
+   "mass_kg": 0.1648,
+   "mass_source": "CAD volume x 8.0 g/cm3 (18-8 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -819.2,
+    302.4,
+    99.3
+   ],
+   "bbox_mm": [
+    -970.2,
+    -644.8,
+    286.4,
+    311.4,
+    -99.0,
+    259.6
+   ],
+   "support": "deck"
+  },
+  {
+   "name": "screws_m5x18",
+   "bom": "G97",
+   "material": "18-8 SS",
+   "volume_cm3": 1.95,
+   "mass_kg": 0.0156,
+   "mass_source": "CAD volume x 8.0 g/cm3 (18-8 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -846.7,
+    189.3,
+    -280.0
+   ],
+   "bbox_mm": [
+    -859.9,
+    -833.5,
+    181.1,
+    204.1,
+    -293.2,
+    -266.8
+   ],
+   "support": "deck"
+  },
+  {
+   "name": "screws_832",
+   "bom": "G98",
+   "material": "18-8 SS",
+   "volume_cm3": 3.26,
+   "mass_kg": 0.0261,
+   "mass_source": "CAD volume x 8.0 g/cm3 (18-8 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -837.0,
+    300.7,
+    38.1
+   ],
+   "bbox_mm": [
+    -970.6,
+    -703.4,
+    284.2,
+    310.5,
+    -44.0,
+    81.0
+   ],
+   "support": "deck"
+  },
+  {
+   "name": "screws_m5x16",
+   "bom": "G58",
+   "material": "18-8 SS",
+   "volume_cm3": 1.13,
+   "mass_kg": 0.009,
+   "mass_source": "CAD volume x 8.0 g/cm3 (18-8 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -654.0,
+    303.0,
+    56.9
+   ],
+   "bbox_mm": [
+    -658.2,
+    -649.8,
+    290.4,
+    311.4,
+    43.6,
+    70.1
+   ],
+   "support": "deck"
+  },
+  {
+   "name": "nuts_m5",
+   "bom": "G79",
+   "material": "18-8 SS",
+   "volume_cm3": 0.36,
+   "mass_kg": 0.0029,
+   "mass_source": "CAD volume x 8.0 g/cm3 (18-8 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -654.0,
+    294.3,
+    56.9
+   ],
+   "bbox_mm": [
+    -658.6,
+    -649.4,
+    291.8,
+    296.8,
+    43.9,
+    69.9
+   ],
+   "support": "deck"
+  },
+  {
+   "name": "gas_brackets_deck",
+   "bom": "G94",
+   "material": "aluminum 6061",
+   "volume_cm3": 45.8,
+   "mass_kg": 0.1237,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -876.5,
+    195.2,
+    -286.1
+   ],
+   "bbox_mm": [
+    -943.5,
+    -826.7,
+    152.1,
+    244.0,
+    -300.0,
+    -260.0
+   ],
+   "support": "deck"
+  },
+  {
+   "name": "screws_m5x12_deck",
+   "bom": "G99",
+   "material": "18-8 SS",
+   "volume_cm3": 1.77,
+   "mass_kg": 0.0141,
+   "mass_source": "CAD volume x 8.0 g/cm3 (18-8 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -889.1,
+    189.6,
+    -294.2
+   ],
+   "bbox_mm": [
+    -935.8,
+    -830.4,
+    164.9,
+    238.2,
+    -305.6,
+    -288.6
+   ],
+   "support": "deck"
+  },
+  {
+   "name": "gas_spacers_mfc",
+   "bom": "G77",
+   "material": "aluminum 6061",
+   "volume_cm3": 88.18,
+   "mass_kg": 0.2381,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -837.0,
+    294.4,
+    38.3
+   ],
+   "bbox_mm": [
+    -970.4,
+    -703.6,
+    288.9,
+    300.0,
+    -44.3,
+    81.7
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_spacers_hv",
+   "bom": "G93",
+   "material": "aluminum 6061",
+   "volume_cm3": 27.77,
+   "mass_kg": 0.075,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -837.0,
+    295.6,
+    246.4
+   ],
+   "bbox_mm": [
+    -970.5,
+    -703.5,
+    291.2,
+    300.0,
+    232.9,
+    259.9
+   ],
+   "support": "gas_panel"
+  },
+  {
+   "name": "gas_spacers_deck",
+   "bom": "G93b",
+   "material": "aluminum 6061",
+   "volume_cm3": 13.45,
+   "mass_kg": 0.0363,
+   "mass_source": "CAD volume x 2.7 g/cm3 (aluminum 6061)",
+   "confidence": "high",
+   "com_mm": [
+    -777.0,
+    140.3,
+    -295.5
+   ],
+   "bbox_mm": [
+    -810.0,
+    -744.0,
+    126.9,
+    153.8,
+    -300.0,
+    -291.2
+   ],
+   "support": "deck"
+  },
+  {
+   "name": "screws_m5x8",
+   "bom": "G59",
+   "material": "18-8 SS",
+   "volume_cm3": 1.56,
+   "mass_kg": 0.0125,
+   "mass_source": "CAD volume x 8.0 g/cm3 (18-8 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -777.0,
+    140.3,
+    -295.5
+   ],
+   "bbox_mm": [
+    -790.2,
+    -763.8,
+    127.1,
+    153.5,
+    -299.8,
+    -286.8
+   ],
+   "support": "deck"
+  },
+  {
+   "name": "screws_m5x16_deck",
+   "bom": "G58",
+   "material": "18-8 SS",
+   "volume_cm3": 0.99,
+   "mass_kg": 0.0079,
+   "mass_source": "CAD volume x 8.0 g/cm3 (18-8 SS)",
+   "confidence": "high",
+   "com_mm": [
+    -777.0,
+    140.3,
+    -293.2
+   ],
+   "bbox_mm": [
+    -805.8,
+    -748.2,
+    136.1,
+    144.6,
+    -307.2,
+    -286.2
+   ],
+   "support": "deck"
+  }
+ ],
+ "provenance": {
+  "model": "design/growth/cad/model.py",
+  "commit": "e55567d",
+  "model_sha256": "34f60a4a4d06ea4f",
+  "frame_sha256": "8c0663f0ea030468",
+  "run_s": 82.6
+ }
+}
