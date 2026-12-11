@@ -1,0 +1,787 @@
+{
+  "generated_utc": "2026-12-11T09:31:49Z",
+  "git_commit": "172af74b6cba2a6087b59712c3d4c7ab141c8bec",
+  "git_dirty": false,
+  "sources": [
+    "simulation/md/runner",
+    "simulation/orc/reaxff-fe-ethylene/in.reaxff",
+    "simulation/orc/reaxff-fe-ethylene/build_system.py"
+  ],
+  "command": "cd simulation/md/runner && python run_matrix.py --lmp ~/venv-md/bin/lmp --py ~/venv-md/bin/python --ffield ../ffields/files/ffield.reax.2016X5.CHFe --work /tmp/md_runs --workers 4 --only A,C,D && python analyze.py --work /tmp/md_runs && python summarize.py && python summarize_dissolution.py && python report_tables.py && python animate.py --run /tmp/md_runs/A_T1173_s1 --out out/anim_A_T1173_s1.mp4 --T '1173 K' --view 12 (run 8 ran the subset listed in simulation/md/README.md section 6, the rest at --ps 60; the .mp4 is on YouTube as lNUyHCY8pFQ and is not committed)",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "lammps": "2025.7.22.4.0",
+    "ase": "3.30.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "files": [
+    {
+      "path": "A_T1073_s1/data.fe_c2h4.json",
+      "bytes": 188,
+      "sha256": "c28612c4651a7a84fd6eb427ffe75018fd50163dda6843135ae2ba591eb56dbb"
+    },
+    {
+      "path": "A_T1073_s1/data.final",
+      "bytes": 42983,
+      "sha256": "86a487158cf204c4a3f984f829919a71f17639ba493da8c99a000f6c92b3bbfb"
+    },
+    {
+      "path": "A_T1073_s1/done.json",
+      "bytes": 226,
+      "sha256": "2bc047c7f9c918f335264d1d719017a22f3ff6fe9bf435644616f36bb92f6138"
+    },
+    {
+      "path": "A_T1073_s1/log.lammps",
+      "bytes": 147756,
+      "sha256": "76d902637f699a00b5eb2c18c23885df232d1bd6b39c3de4082e05e2d10bcbab"
+    },
+    {
+      "path": "A_T1073_s1/metrics.json",
+      "bytes": 631,
+      "sha256": "b1b605856844ccbd49b5284f318b8d8e60a9aedaa7b94b08f0a00bfd7fc61e9b"
+    },
+    {
+      "path": "A_T1073_s1/species.out",
+      "bytes": 284976,
+      "sha256": "4c0c46847db0747c0b219d34fe9041ab37bd936037096f0f3e3bc5a6e49a2cf6"
+    },
+    {
+      "path": "A_T1073_s1/timeseries.csv",
+      "bytes": 38498,
+      "sha256": "29a7e87af4c2b15406b48028c8b3f8d44b51d12d67951bf1d86d0c0099d6c7ad"
+    },
+    {
+      "path": "A_T1073_s2/data.fe_c2h4.json",
+      "bytes": 188,
+      "sha256": "1a4186b1b9519d8bfa25920d727024de622710d10f4e6ea7edfa548ebbdc3885"
+    },
+    {
+      "path": "A_T1073_s2/data.final",
+      "bytes": 42988,
+      "sha256": "cfbb5c7e39815bfea33511cf21ead2e93d2a15167ba364643e64b92cac9749c0"
+    },
+    {
+      "path": "A_T1073_s2/done.json",
+      "bytes": 225,
+      "sha256": "7af63802cd7b410689c73c454427035c06c86063a45e57e59f069b27c1112cea"
+    },
+    {
+      "path": "A_T1073_s2/log.lammps",
+      "bytes": 94959,
+      "sha256": "c04d6734c8bc929a7293db534fc7340efad6b3b4f5bcca5fc758665cebf32065"
+    },
+    {
+      "path": "A_T1073_s2/metrics.json",
+      "bytes": 629,
+      "sha256": "8de2a88ca47d6f4be0663aba60b58c0e085e544e7864606f9b9366fe8b4a43a7"
+    },
+    {
+      "path": "A_T1073_s2/species.out",
+      "bytes": 173904,
+      "sha256": "2dbf78726c08a672de8bf2380cd3e4a5a3ba2ae42d475872da9ef4da96a2a474"
+    },
+    {
+      "path": "A_T1073_s2/timeseries.csv",
+      "bytes": 23239,
+      "sha256": "d0bab617814bcc13ee48bbad0104eec9566e58bb612534c1ada543c508ff6898"
+    },
+    {
+      "path": "A_T1073_s3/done.json",
+      "bytes": 206,
+      "sha256": "47ff6e4a34bcaaca891d764bc8693cefefb01d59595383c7ff40653e6d85ff87"
+    },
+    {
+      "path": "A_T1073_s4/done.json",
+      "bytes": 115,
+      "sha256": "36cd5f574d04d0705ba4007e7967e8bf8317c1ce1d01111f4cbd0fd70fdea7f5"
+    },
+    {
+      "path": "A_T1173_s1/data.fe_c2h4.json",
+      "bytes": 188,
+      "sha256": "c28612c4651a7a84fd6eb427ffe75018fd50163dda6843135ae2ba591eb56dbb"
+    },
+    {
+      "path": "A_T1173_s1/data.final",
+      "bytes": 43058,
+      "sha256": "7dde39068e7402d41fa238ab6ca5b0e32c0ca07320ad27d549b0667b8774fc55"
+    },
+    {
+      "path": "A_T1173_s1/done.json",
+      "bytes": 226,
+      "sha256": "5f0c7c4e558756f0585344dd2017853b9e1120c929341f9d3d0444d3073dd142"
+    },
+    {
+      "path": "A_T1173_s1/log.lammps",
+      "bytes": 147753,
+      "sha256": "8c79ed8444da521074719a4993ed53d10f6765c095ff21f8389308bced680aae"
+    },
+    {
+      "path": "A_T1173_s1/metrics.json",
+      "bytes": 631,
+      "sha256": "e22a0ec4fb8e8bd90ad24ee2aed9071cadb5fc2ade7b2f4a419c8cff2dc2bc60"
+    },
+    {
+      "path": "A_T1173_s1/species.out",
+      "bytes": 278736,
+      "sha256": "a7096cdf8ad495bad40e8472b72aef0daed476e206d53d3717f2353677a00249"
+    },
+    {
+      "path": "A_T1173_s1/timeseries.csv",
+      "bytes": 38618,
+      "sha256": "141152f125182dff1662ff401ab2f4f255b776297909837d30e7484c8ce307fe"
+    },
+    {
+      "path": "A_T1173_s2/data.fe_c2h4.json",
+      "bytes": 188,
+      "sha256": "1a4186b1b9519d8bfa25920d727024de622710d10f4e6ea7edfa548ebbdc3885"
+    },
+    {
+      "path": "A_T1173_s2/data.final",
+      "bytes": 42977,
+      "sha256": "bde563ba219f5bbec616ae4837b5932f32a473dd4756afec1749af0b1d9c0f1e"
+    },
+    {
+      "path": "A_T1173_s2/done.json",
+      "bytes": 225,
+      "sha256": "b4d1b449bf838a1e6d16a1cc37b550f331f90582c27ae5e78539e35c81dbee27"
+    },
+    {
+      "path": "A_T1173_s2/log.lammps",
+      "bytes": 94958,
+      "sha256": "6ba5794c57250ce286fcd8e7cbff8896261bf00dfb76cfbd83be436dda06ac6c"
+    },
+    {
+      "path": "A_T1173_s2/metrics.json",
+      "bytes": 631,
+      "sha256": "acb6b644e8d61d4e97f40df102e99b982e1c9260d45ddf3d7127b99df55afa0c"
+    },
+    {
+      "path": "A_T1173_s2/species.out",
+      "bytes": 171840,
+      "sha256": "16e8ab05642a870b28a6792587bf73ed338e3304f61f419ca562ba935c8e1288"
+    },
+    {
+      "path": "A_T1173_s2/timeseries.csv",
+      "bytes": 23318,
+      "sha256": "ff420b7e32351a78a410b86b7189249a326ee6ab3fbe4a23789bc40426941da9"
+    },
+    {
+      "path": "A_T1173_s3/data.fe_c2h4.json",
+      "bytes": 207,
+      "sha256": "281cbc2734125d7163b3959734730a477f2c6715424cd66dbbb43b9595b67976"
+    },
+    {
+      "path": "A_T1173_s3/data.final",
+      "bytes": 42916,
+      "sha256": "cbd107be226a0c214448fd347e8a01f3c662b019aa13ab3e281aaf6dfc43d474"
+    },
+    {
+      "path": "A_T1173_s3/done.json",
+      "bytes": 225,
+      "sha256": "3329060cd67ff85ffea6f3aa13ef4860900b1e794f03c453952bfbaf644e4921"
+    },
+    {
+      "path": "A_T1173_s3/log.lammps",
+      "bytes": 94957,
+      "sha256": "cd1c2b16a7f177b54177746f291d93fc53fcbb41deb2cdcad0cc20ec58e4aac9"
+    },
+    {
+      "path": "A_T1173_s3/metrics.json",
+      "bytes": 629,
+      "sha256": "5f947c65816d6e6327b494e9903e32e090d9b06dab131f572ce45092e925c4b7"
+    },
+    {
+      "path": "A_T1173_s3/species.out",
+      "bytes": 178128,
+      "sha256": "952f208a738688351e8b5d3f42cca2f44902b9d176a3b4a600bc9fa475cd08ad"
+    },
+    {
+      "path": "A_T1173_s3/timeseries.csv",
+      "bytes": 23238,
+      "sha256": "4f8ce6a05034980b98a68ee671477abe7dfdd8ee4dfa6cdcbc81822040ea370a"
+    },
+    {
+      "path": "A_T1173_s4/done.json",
+      "bytes": 115,
+      "sha256": "36cd5f574d04d0705ba4007e7967e8bf8317c1ce1d01111f4cbd0fd70fdea7f5"
+    },
+    {
+      "path": "A_T973_s1/data.fe_c2h4.json",
+      "bytes": 188,
+      "sha256": "c28612c4651a7a84fd6eb427ffe75018fd50163dda6843135ae2ba591eb56dbb"
+    },
+    {
+      "path": "A_T973_s1/data.final",
+      "bytes": 42955,
+      "sha256": "236ce54a984db70d69d1ce5c618c9d908d16aff1d13befc505eadf6f99ab990a"
+    },
+    {
+      "path": "A_T973_s1/done.json",
+      "bytes": 223,
+      "sha256": "aa7d50c759dc869b33b12ab44c096f5e1ab17283db1add6f5f55955c23452d84"
+    },
+    {
+      "path": "A_T973_s1/log.lammps",
+      "bytes": 147738,
+      "sha256": "36059c21998c1990f54272275f0310f72cc6427396d6b685c94a7b5f128e6526"
+    },
+    {
+      "path": "A_T973_s1/metrics.json",
+      "bytes": 629,
+      "sha256": "a3f008dacb98ae02cfa792e3dfd540a033433a204e9887079c12d34d29f7f51e"
+    },
+    {
+      "path": "A_T973_s1/species.out",
+      "bytes": 292848,
+      "sha256": "62854ccc04163fd83a8e593ef2a3b3af561a9e66dfaa7060388df5a2132bd607"
+    },
+    {
+      "path": "A_T973_s1/timeseries.csv",
+      "bytes": 38603,
+      "sha256": "2add3e81bb5af8e1e959bab09c2753a4e6554fee43c016ae0713be24ceea43fd"
+    },
+    {
+      "path": "A_T973_s2/data.fe_c2h4.json",
+      "bytes": 188,
+      "sha256": "1a4186b1b9519d8bfa25920d727024de622710d10f4e6ea7edfa548ebbdc3885"
+    },
+    {
+      "path": "A_T973_s2/data.final",
+      "bytes": 43011,
+      "sha256": "cf97461120473558e5e720e3670090a968fd284d3f6bc70d2902272c9020afaf"
+    },
+    {
+      "path": "A_T973_s2/done.json",
+      "bytes": 223,
+      "sha256": "fdd39f6629a69fc2bb5e4248a91229accec16cf2f687bee70aac037f1f60199e"
+    },
+    {
+      "path": "A_T973_s2/log.lammps",
+      "bytes": 147744,
+      "sha256": "10431ca75ed029138ee6c656c5fc6e83156707351c79ed4469c7f6f6ea86a636"
+    },
+    {
+      "path": "A_T973_s2/metrics.json",
+      "bytes": 629,
+      "sha256": "175af891942fb6fe245ba3f92647d24dd7e754963504ba08557e4bdb755339b2"
+    },
+    {
+      "path": "A_T973_s2/species.out",
+      "bytes": 266448,
+      "sha256": "34ed926c8aa8bc46d20dc6392d4d2b12ff324a95ae9ae4ea1d9c538f6f33a448"
+    },
+    {
+      "path": "A_T973_s2/timeseries.csv",
+      "bytes": 38435,
+      "sha256": "9022dcd1f6ab8655efacc09c0930e4b3fa9bd5e332d2bebcf0f41186ab0faa43"
+    },
+    {
+      "path": "A_T973_s3/data.fe_c2h4.json",
+      "bytes": 207,
+      "sha256": "281cbc2734125d7163b3959734730a477f2c6715424cd66dbbb43b9595b67976"
+    },
+    {
+      "path": "A_T973_s3/data.final",
+      "bytes": 43017,
+      "sha256": "8b251e9600c483ec9df15c7b2f7c8d9f53e415eb107c13bd09a5aae4798ef972"
+    },
+    {
+      "path": "A_T973_s3/done.json",
+      "bytes": 222,
+      "sha256": "da6167925d4b32977c0f486e57923c160fc681a0191474045a7016b70d138d1d"
+    },
+    {
+      "path": "A_T973_s3/log.lammps",
+      "bytes": 94940,
+      "sha256": "e1a5f1f9a458f33668963dd6d1cb163996c5fd1e21865faea5b1361fbd297975"
+    },
+    {
+      "path": "A_T973_s3/metrics.json",
+      "bytes": 628,
+      "sha256": "e28b503cdea3b7d122834005373da700ca44455cdd8ceb60fc68af097480ec71"
+    },
+    {
+      "path": "A_T973_s3/species.out",
+      "bytes": 175344,
+      "sha256": "0bba9dc497464163ac82b4ed5351ff83a20d77372b482139ef255938df72412d"
+    },
+    {
+      "path": "A_T973_s3/timeseries.csv",
+      "bytes": 23094,
+      "sha256": "a627c042c0a50deaf240ca7796afe270672fd954b72ee6046195c061e1f82195"
+    },
+    {
+      "path": "A_T973_s4/done.json",
+      "bytes": 115,
+      "sha256": "36cd5f574d04d0705ba4007e7967e8bf8317c1ce1d01111f4cbd0fd70fdea7f5"
+    },
+    {
+      "path": "B_H2x3_T1073_s1/done.json",
+      "bytes": 116,
+      "sha256": "6a3b090b20c71220a3ff57f0ea03f8069e5c5a7928ff2cdf638786a15ff38577"
+    },
+    {
+      "path": "B_H2x3_T1073_s2/done.json",
+      "bytes": 116,
+      "sha256": "6a3b090b20c71220a3ff57f0ea03f8069e5c5a7928ff2cdf638786a15ff38577"
+    },
+    {
+      "path": "B_noH2_T1073_s1/done.json",
+      "bytes": 116,
+      "sha256": "6a3b090b20c71220a3ff57f0ea03f8069e5c5a7928ff2cdf638786a15ff38577"
+    },
+    {
+      "path": "B_noH2_T1073_s2/done.json",
+      "bytes": 116,
+      "sha256": "6a3b090b20c71220a3ff57f0ea03f8069e5c5a7928ff2cdf638786a15ff38577"
+    },
+    {
+      "path": "C_R7.5_T1073_s1/data.fe_c2h4.json",
+      "bytes": 191,
+      "sha256": "08358086e359047ac3990a401a3464fd0d67b250865e264a9180dd045ab58687"
+    },
+    {
+      "path": "C_R7.5_T1073_s1/data.final",
+      "bytes": 80498,
+      "sha256": "fc8bbe44de3908b046b3536941d3315141fed06fac97b533bc861567105cdccf"
+    },
+    {
+      "path": "C_R7.5_T1073_s1/done.json",
+      "bytes": 235,
+      "sha256": "77d97d1c8cf7978b3557bb9436d7b732f48df4710007b91bb7d79466a99e0d97"
+    },
+    {
+      "path": "C_R7.5_T1073_s1/log.lammps",
+      "bytes": 94952,
+      "sha256": "51ed7228092d8b5729096e644e241e75f127416695fb8cbac623a0017866099d"
+    },
+    {
+      "path": "C_R7.5_T1073_s1/metrics.json",
+      "bytes": 639,
+      "sha256": "420a7b797f80e3df20b4c5ae13dd43a513218812b635b5a3f5e3bdd2fdcc68eb"
+    },
+    {
+      "path": "C_R7.5_T1073_s1/species.out",
+      "bytes": 176952,
+      "sha256": "a62d5ffebea856781dff6cfc728695761e16dc0538ce3c0fd77edab8db067477"
+    },
+    {
+      "path": "C_R7.5_T1073_s1/timeseries.csv",
+      "bytes": 23635,
+      "sha256": "1ac1c9c506fbc6afa8298f360fbdbe32f0203b003c77ab9d1611e3180225736a"
+    },
+    {
+      "path": "C_R7.5_T1073_s2/data.fe_c2h4.json",
+      "bytes": 191,
+      "sha256": "4d81b8f87bd352db7eaa685b9a53aa9d9f2f21dc4086e8aabba3c65b8f7ceb8d"
+    },
+    {
+      "path": "C_R7.5_T1073_s2/data.final",
+      "bytes": 80560,
+      "sha256": "a3fdd233371107ef70142dc2e5cc1081255244e6d56a223e72edb15f9a39ee34"
+    },
+    {
+      "path": "C_R7.5_T1073_s2/done.json",
+      "bytes": 235,
+      "sha256": "7048ad3f78742d46d07c8dae3d93283393f007701bb8ca864d2f24e81783e612"
+    },
+    {
+      "path": "C_R7.5_T1073_s2/log.lammps",
+      "bytes": 94958,
+      "sha256": "e52909bab4aa1848094d4ceca60c78f17bf719035deed02208241039718281db"
+    },
+    {
+      "path": "C_R7.5_T1073_s2/metrics.json",
+      "bytes": 636,
+      "sha256": "e4a678b9e78599f3b05f458dfe2cfd6fffddc9e94f3300ced570ba2d479c3dce"
+    },
+    {
+      "path": "C_R7.5_T1073_s2/species.out",
+      "bytes": 181721,
+      "sha256": "a79c7262749fd4e586e46eb488b727476bf70d4247c682a3887e9417d9866137"
+    },
+    {
+      "path": "C_R7.5_T1073_s2/timeseries.csv",
+      "bytes": 23645,
+      "sha256": "43438578f72080f73941dd98e8b5bf61c90587bdb94e3ba33cf9f246cfbaf901"
+    },
+    {
+      "path": "D_Cads20_T1073_s1/data.fe_c2h4.json",
+      "bytes": 202,
+      "sha256": "bbc927501e6d1d60dc28305e85265ed98a7467c8e66f082c47db15b7f2078384"
+    },
+    {
+      "path": "D_Cads20_T1073_s1/data.final",
+      "bytes": 13399,
+      "sha256": "5afd23201de9bf569b41b2d0c8f211e6ed4b1facdc3162aef185cf2366b31853"
+    },
+    {
+      "path": "D_Cads20_T1073_s1/done.json",
+      "bytes": 254,
+      "sha256": "c6aec6792a78f69d4b27854d1a5b28bd99ff0c300a503510da006c7ead18b4ec"
+    },
+    {
+      "path": "D_Cads20_T1073_s1/log.lammps",
+      "bytes": 68545,
+      "sha256": "ebecf9efed77e0ef9779fdd1ede6fd71199e64a63139c0cbc88ded7b8b876cb7"
+    },
+    {
+      "path": "D_Cads20_T1073_s1/metrics.json",
+      "bytes": 612,
+      "sha256": "2c0af5da722884845f35ccb5130dae72f98b6ae06c434d5e09f1eb580037fa52"
+    },
+    {
+      "path": "D_Cads20_T1073_s1/species.out",
+      "bytes": 76896,
+      "sha256": "1097b25f4849f72bfbfde28b1ae7ac82e0d9925cf2c9da0fc92f47b5f068c934"
+    },
+    {
+      "path": "D_Cads20_T1073_s1/timeseries.csv",
+      "bytes": 14908,
+      "sha256": "cae8a190207d53ad63f13d299f04927e65654a8fc9a3db5f48f263db467324dc"
+    },
+    {
+      "path": "D_Cads20_T1073_s2/data.fe_c2h4.json",
+      "bytes": 202,
+      "sha256": "eb27301bcfee5354bee30306500580f764c8b87e1222c31bdc68a85e0cd8753d"
+    },
+    {
+      "path": "D_Cads20_T1073_s2/data.final",
+      "bytes": 13409,
+      "sha256": "effc838c26d4cc9c406eb139ed6b4820c280e92cd5e37ffa35fe5a8cf2648aa0"
+    },
+    {
+      "path": "D_Cads20_T1073_s2/done.json",
+      "bytes": 254,
+      "sha256": "b386c2ea875cebd70b81bb6c9ab77e714fe7b79c050a40e8c173c718f4c41ee6"
+    },
+    {
+      "path": "D_Cads20_T1073_s2/log.lammps",
+      "bytes": 68547,
+      "sha256": "d6a62311fb2bb0df4d3d549f86596d25bd8a5131e483fe181f527d692728be08"
+    },
+    {
+      "path": "D_Cads20_T1073_s2/metrics.json",
+      "bytes": 612,
+      "sha256": "e2b5b3d9e4ecf68f04be9ac3f1d6acb32221f33abd7fb87c004d73e71a27f97d"
+    },
+    {
+      "path": "D_Cads20_T1073_s2/species.out",
+      "bytes": 76896,
+      "sha256": "1097b25f4849f72bfbfde28b1ae7ac82e0d9925cf2c9da0fc92f47b5f068c934"
+    },
+    {
+      "path": "D_Cads20_T1073_s2/timeseries.csv",
+      "bytes": 14910,
+      "sha256": "4f35d1c87975e9e9b3dd81131941fc9a0faf1001d45538ce90e8b474a6a482f0"
+    },
+    {
+      "path": "D_Cads20_T1073_s3/data.fe_c2h4.json",
+      "bytes": 202,
+      "sha256": "02691603af516a0709f369a7d3df10879f7f11f2f824d6eed9f6cf88d78f6520"
+    },
+    {
+      "path": "D_Cads20_T1073_s3/data.final",
+      "bytes": 13391,
+      "sha256": "2bbffce645d22732e164659846e5817e145b23273abb935fba3e1d40bbc6c99e"
+    },
+    {
+      "path": "D_Cads20_T1073_s3/done.json",
+      "bytes": 254,
+      "sha256": "24b9a09ed46ca22db23dd2608ff1d1406c713636cd178977b20cace2aba95340"
+    },
+    {
+      "path": "D_Cads20_T1073_s3/log.lammps",
+      "bytes": 68557,
+      "sha256": "ec569e87eaf7987e6b64c04d3ecf173e0a90baa8ad4f2d449dceca8da669de46"
+    },
+    {
+      "path": "D_Cads20_T1073_s3/metrics.json",
+      "bytes": 612,
+      "sha256": "e7813932e1382b81ecbdc201e227a0d455298c06e603909fbd431d05f01adba4"
+    },
+    {
+      "path": "D_Cads20_T1073_s3/species.out",
+      "bytes": 76896,
+      "sha256": "1097b25f4849f72bfbfde28b1ae7ac82e0d9925cf2c9da0fc92f47b5f068c934"
+    },
+    {
+      "path": "D_Cads20_T1073_s3/timeseries.csv",
+      "bytes": 14913,
+      "sha256": "92f49da9d98c27b68d978f6979d2a539514a2cfe9f1ffd7d272268c36ac7cf77"
+    },
+    {
+      "path": "D_Cads20_T1173_s1/data.fe_c2h4.json",
+      "bytes": 202,
+      "sha256": "bbc927501e6d1d60dc28305e85265ed98a7467c8e66f082c47db15b7f2078384"
+    },
+    {
+      "path": "D_Cads20_T1173_s1/data.final",
+      "bytes": 13377,
+      "sha256": "4f9a31f6ad13aeecff45cb4642592f81051250041275c6b528802720caf07a11"
+    },
+    {
+      "path": "D_Cads20_T1173_s1/done.json",
+      "bytes": 254,
+      "sha256": "01d70d454ce1c23cb9ef3ad08ec0f79a0fe8737ecff42a2eb7de9eade4580aeb"
+    },
+    {
+      "path": "D_Cads20_T1173_s1/log.lammps",
+      "bytes": 68546,
+      "sha256": "930b8415508d83498da3ce09ba464b640b7dc1c358f37bce0bc7cb9959ffb29b"
+    },
+    {
+      "path": "D_Cads20_T1173_s1/metrics.json",
+      "bytes": 612,
+      "sha256": "03fc297e8872939810b53d09066c3714fe0f0d1d5356121aee28cc547f2a7bff"
+    },
+    {
+      "path": "D_Cads20_T1173_s1/species.out",
+      "bytes": 76896,
+      "sha256": "1097b25f4849f72bfbfde28b1ae7ac82e0d9925cf2c9da0fc92f47b5f068c934"
+    },
+    {
+      "path": "D_Cads20_T1173_s1/timeseries.csv",
+      "bytes": 14890,
+      "sha256": "37006659592d9001f482a0ae13b815eb824220a3ed4e981db92d0b3345482093"
+    },
+    {
+      "path": "D_Cads20_T1173_s2/data.fe_c2h4.json",
+      "bytes": 202,
+      "sha256": "eb27301bcfee5354bee30306500580f764c8b87e1222c31bdc68a85e0cd8753d"
+    },
+    {
+      "path": "D_Cads20_T1173_s2/data.final",
+      "bytes": 13417,
+      "sha256": "71517f1917476dda576f7e8c35418f08369bdf81181c38ab43836430c34d25a2"
+    },
+    {
+      "path": "D_Cads20_T1173_s2/done.json",
+      "bytes": 254,
+      "sha256": "c36c8f11c4226a8a06779598d677a86c6202958dabfb48b106941c854bdaf311"
+    },
+    {
+      "path": "D_Cads20_T1173_s2/log.lammps",
+      "bytes": 68546,
+      "sha256": "c86fbf0f2edca3fd3d4fe31f2ae29bf439a12414fbc47d1fd6380b0349251f5e"
+    },
+    {
+      "path": "D_Cads20_T1173_s2/metrics.json",
+      "bytes": 610,
+      "sha256": "ae0536100e9d3435af906ce28b8310e4d566a6c955b10b770a8fee36d2ab9f39"
+    },
+    {
+      "path": "D_Cads20_T1173_s2/species.out",
+      "bytes": 76896,
+      "sha256": "1097b25f4849f72bfbfde28b1ae7ac82e0d9925cf2c9da0fc92f47b5f068c934"
+    },
+    {
+      "path": "D_Cads20_T1173_s2/timeseries.csv",
+      "bytes": 14905,
+      "sha256": "181d39551edba00d7f7942fff0d636c343e32ffae68b67b6f24411a254ca76de"
+    },
+    {
+      "path": "D_Cads20_T1173_s3/data.fe_c2h4.json",
+      "bytes": 202,
+      "sha256": "02691603af516a0709f369a7d3df10879f7f11f2f824d6eed9f6cf88d78f6520"
+    },
+    {
+      "path": "D_Cads20_T1173_s3/data.final",
+      "bytes": 13379,
+      "sha256": "3da0e6277fcbd34e28f83461b834365ca00c665f547689b088f88e462bd5f3f4"
+    },
+    {
+      "path": "D_Cads20_T1173_s3/done.json",
+      "bytes": 254,
+      "sha256": "37bf33376c806e83b5082448720bddfc417e86bd8d9212a3745968bfa278e354"
+    },
+    {
+      "path": "D_Cads20_T1173_s3/log.lammps",
+      "bytes": 68554,
+      "sha256": "e38d9cb45ae29ba24c6b50a919010e5c9144fbc60f4a9d3a8f90d89f6b03f785"
+    },
+    {
+      "path": "D_Cads20_T1173_s3/metrics.json",
+      "bytes": 612,
+      "sha256": "fae8e87e3d65102439b9a96ed20f9f423db478a686f1a6a4ef810cfba4c99d11"
+    },
+    {
+      "path": "D_Cads20_T1173_s3/species.out",
+      "bytes": 76896,
+      "sha256": "1097b25f4849f72bfbfde28b1ae7ac82e0d9925cf2c9da0fc92f47b5f068c934"
+    },
+    {
+      "path": "D_Cads20_T1173_s3/timeseries.csv",
+      "bytes": 14929,
+      "sha256": "da613369c2e808577c4386140e9abd8df392324053f076c5a8b912da9af35e70"
+    },
+    {
+      "path": "D_Cads20_T973_s1/data.fe_c2h4.json",
+      "bytes": 202,
+      "sha256": "bbc927501e6d1d60dc28305e85265ed98a7467c8e66f082c47db15b7f2078384"
+    },
+    {
+      "path": "D_Cads20_T973_s1/data.final",
+      "bytes": 13413,
+      "sha256": "6b90c6a92c6835509f084a6aebdaadaa517a76e0512ee620ad5500e300cce2e4"
+    },
+    {
+      "path": "D_Cads20_T973_s1/done.json",
+      "bytes": 251,
+      "sha256": "ba4a56bf6026f666121412c3efcd9e67be80ada6f77bfcbd0a626dfcbf2f4e0d"
+    },
+    {
+      "path": "D_Cads20_T973_s1/log.lammps",
+      "bytes": 68538,
+      "sha256": "c6f040c5546c7fb1f702207355cd331fbadf55abf0466f528784a31dc1312202"
+    },
+    {
+      "path": "D_Cads20_T973_s1/metrics.json",
+      "bytes": 607,
+      "sha256": "d457eae206d3023811dbf8c13afa24f7cb39c9428f430ff208d0061a42407f46"
+    },
+    {
+      "path": "D_Cads20_T973_s1/species.out",
+      "bytes": 76896,
+      "sha256": "1097b25f4849f72bfbfde28b1ae7ac82e0d9925cf2c9da0fc92f47b5f068c934"
+    },
+    {
+      "path": "D_Cads20_T973_s1/timeseries.csv",
+      "bytes": 14890,
+      "sha256": "b34421934f8be2c45ebcd47ed73406bc62df3663bf04eced4722da49c8ff7fbc"
+    },
+    {
+      "path": "D_Cads20_T973_s2/data.fe_c2h4.json",
+      "bytes": 202,
+      "sha256": "eb27301bcfee5354bee30306500580f764c8b87e1222c31bdc68a85e0cd8753d"
+    },
+    {
+      "path": "D_Cads20_T973_s2/data.final",
+      "bytes": 13396,
+      "sha256": "7f947d8dbd70913c998a0fce36ffb9530aaa2b8caeaaa4f8e2923bc11c5326b1"
+    },
+    {
+      "path": "D_Cads20_T973_s2/done.json",
+      "bytes": 251,
+      "sha256": "364bd485c632339e2eff4af20966f94e7952df351129b0010fdf8da1a6b37c25"
+    },
+    {
+      "path": "D_Cads20_T973_s2/log.lammps",
+      "bytes": 68531,
+      "sha256": "c37fc32eb5486b90c9d74c889a7174315de593e9222a82acf874ecf681566298"
+    },
+    {
+      "path": "D_Cads20_T973_s2/metrics.json",
+      "bytes": 609,
+      "sha256": "3c2265f083bd83778430aec34f7cac7c92afcc85588793c81329e36d0989de13"
+    },
+    {
+      "path": "D_Cads20_T973_s2/species.out",
+      "bytes": 76896,
+      "sha256": "1097b25f4849f72bfbfde28b1ae7ac82e0d9925cf2c9da0fc92f47b5f068c934"
+    },
+    {
+      "path": "D_Cads20_T973_s2/timeseries.csv",
+      "bytes": 14880,
+      "sha256": "4e3b2f46a73c3d43080140eb722677b848ddb585792b0dcf814a9b5ca133b7da"
+    },
+    {
+      "path": "D_Cads20_T973_s3/data.fe_c2h4.json",
+      "bytes": 202,
+      "sha256": "02691603af516a0709f369a7d3df10879f7f11f2f824d6eed9f6cf88d78f6520"
+    },
+    {
+      "path": "D_Cads20_T973_s3/data.final",
+      "bytes": 13397,
+      "sha256": "93500963f8d82e54352787d0907cd7c665fb9caa4ea1716bf0bd6aacd66ecd27"
+    },
+    {
+      "path": "D_Cads20_T973_s3/done.json",
+      "bytes": 251,
+      "sha256": "4f09063e21effe82b688d4b8654a1ca67639a700669dd9cd094949646428bcd1"
+    },
+    {
+      "path": "D_Cads20_T973_s3/log.lammps",
+      "bytes": 68538,
+      "sha256": "d282ea5d81cf5f1798004250508078b569db8d2d43ee4aa9846d6c20b5d8c115"
+    },
+    {
+      "path": "D_Cads20_T973_s3/metrics.json",
+      "bytes": 610,
+      "sha256": "758999b00877d723f7cc1f018ca7b79fa7c6c34b06ec9e5522dfe18c046618c7"
+    },
+    {
+      "path": "D_Cads20_T973_s3/species.out",
+      "bytes": 76896,
+      "sha256": "1097b25f4849f72bfbfde28b1ae7ac82e0d9925cf2c9da0fc92f47b5f068c934"
+    },
+    {
+      "path": "D_Cads20_T973_s3/timeseries.csv",
+      "bytes": 14888,
+      "sha256": "88384a7e4031febb78be454750a2c11866738949a6f6d987a5e0975a79467688"
+    },
+    {
+      "path": "anim_A_T1173_s1.last.png",
+      "bytes": 76764,
+      "sha256": "ea2d67884b50999ae5b338977c293329a41dd3db81b77e36328e42422b5eda44"
+    },
+    {
+      "path": "arrhenius.json",
+      "bytes": 1210,
+      "sha256": "9098f1b54c40825bc7d2b6f1e4c43355d28d36b042793211ef5ba26857ed118b"
+    },
+    {
+      "path": "arrhenius_diff.json",
+      "bytes": 214,
+      "sha256": "93d7e5424306ed96cf7601d4609610a8924665aaa06385274b345bcdffe79fef"
+    },
+    {
+      "path": "dissolution_runs.csv",
+      "bytes": 655,
+      "sha256": "ac8dbdfcf5d75f6ee3efb70e9d278a5157648ebf83e7e47815b7621a13cbeadc"
+    },
+    {
+      "path": "dissolution_summary.json",
+      "bytes": 1317,
+      "sha256": "94031bc40c12d8e5b2f23674fac18aaf199d9bec547db77417333cf36c9e8ff0"
+    },
+    {
+      "path": "fig_arrhenius.png",
+      "bytes": 85843,
+      "sha256": "29d2208a83f99889e9e2f2a6615a138a317d85e71eccddd65a7e9d9b0e564eab"
+    },
+    {
+      "path": "fig_conditions_1073K.png",
+      "bytes": 99775,
+      "sha256": "b7aac5f0e31d07b7356e8182913dea4ece8290d7534ab9a869e5d6c80940e72c"
+    },
+    {
+      "path": "fig_dissolution_T.png",
+      "bytes": 251571,
+      "sha256": "b20e4b700d6184917cbad2493bcd6aa6338f8e13d917477d5add35ff73ce671e"
+    },
+    {
+      "path": "fig_timeseries_T.png",
+      "bytes": 399386,
+      "sha256": "ca2e1a362043f65bf40cf6b18e995edd83d28fb8612b4253fcccb9e521cbe7a0"
+    },
+    {
+      "path": "report_tables.md",
+      "bytes": 2989,
+      "sha256": "ea10dfad2d9e8103fdd3a32573e118edd95a10be10b0619993f3ac0dcdeefa78"
+    },
+    {
+      "path": "summary_conditions.csv",
+      "bytes": 3120,
+      "sha256": "958f5ce4d53afca968c4eb58edf0ce44a1df00e252c1b49cf300f99df1d943de"
+    },
+    {
+      "path": "summary_runs.csv",
+      "bytes": 2534,
+      "sha256": "242bcc896d5da71e65efe98abc093a552911979077bdf68911b365d7f7227b67"
+    }
+  ]
+}

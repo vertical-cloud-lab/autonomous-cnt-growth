@@ -1,0 +1,30 @@
+{
+  "generated_utc": "2026-12-11T09:31:49Z",
+  "git_commit": "172af74b6cba2a6087b59712c3d4c7ab141c8bec",
+  "git_dirty": false,
+  "sources": [
+    "simulation/md/convergence",
+    "simulation/orc/reaxff-fe-ethylene/in.reaxff",
+    "simulation/orc/reaxff-fe-ethylene/build_system.py"
+  ],
+  "command": "cd simulation/md/convergence && python run_convergence.py --lmp ~/venv-md/bin/lmp --py ~/venv-md/bin/python --ffield ../ffields/files/ffield.reax.2016X5.CHFe",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "lammps": "2025.7.22.4.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "files": [
+    {
+      "path": "convergence.json",
+      "bytes": 2001,
+      "sha256": "2231e2b332cab478eba49ceef9c7107b6ae44348832a336c0d214ef6f5a0c4c3"
+    },
+    {
+      "path": "convergence.stdout",
+      "bytes": 1680,
+      "sha256": "0a52c7230238a9aa4a210c4f67084f092a20df720967bc3fae658b360f1c4e13"
+    }
+  ]
+}
