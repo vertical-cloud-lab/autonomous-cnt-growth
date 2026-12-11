@@ -313,7 +313,7 @@
      },
      "diff": "-20 C (-2 %)",
      "within": "yes",
-     "verdict": "Agree within 20 K like for like (run 2's contact and emissivity brackets span 873 to 1069 C). The design's 4 mm offset adds 34 K in run 2. Both are far above the 800 C button run 2's CFD used (README section 6 already says so) and above run 5's 855 C (table C)."
+     "verdict": "Agree within 20 K like for like (run 2's contact and emissivity brackets span 873 to 1069 C, coupon off center). The design's 4 mm offset adds 34 K in run 2. Both are far above the 800 C button run 2's CFD used (README section 6 already says so) and above run 5's 855 C (table C)."
     },
     {
      "quantity": "Gas entering the cell, and the heat the through-flow carries",

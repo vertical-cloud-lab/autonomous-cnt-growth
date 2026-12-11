@@ -559,7 +559,7 @@ def main():
         V(btn2_c, "C", ref(cc2, r'"T_button_K"', after=r'"coupon centered on the button'), "sim",
           f"run 2's coupon model, coupon centered as in run 1; {btn2_off:.0f} C with the coupon at y = 4 mm"),
         "yes", f"Agree within {abs(btn2_c - sp_for_750):.0f} K like for like (run 2's contact and emissivity "
-               f"brackets span {min(btns2):.0f} to {max(btns2):.0f} C). The design's 4 mm offset adds "
+               f"brackets span {min(btns2):.0f} to {max(btns2):.0f} C, coupon off center). The design's 4 mm offset adds "
                f"{btn2_off - btn2_c:.0f} K in run 2. Both are far above the 800 C button run 2's CFD used (README "
                f"section 6 already says so) and above run 5's {grow750['t_btn_c']:.0f} C (table C).")
     cp300 = jload(f"{R1}/out/handcalc/handcalc.json")["gas"]["BYU growth A (42 % H2, 58 % C2H4)"][0]["cp"]
