@@ -61,10 +61,13 @@ def main():
     ap.add_argument("--nc0", type=int, default=0, help="carbon dissolved at the start")
     ap.add_argument("--dt", type=float, default=2.0)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--chunk-ps", type=float, default=1.0, help="analysis grid; carbon is added on this grid")
+    ap.add_argument("--frame-ps", type=float, default=4.0, help="extxyz frame interval (0.1 for a movie)")
+    ap.add_argument("--tag", default="", help="suffix for the output names")
     a = ap.parse_args()
     out = HERE / "out"; out.mkdir(exist_ok=True)
     k = 1 / a.interval_ps
-    tag = f"csupply_{a.model}_T{a.T:.0f}_k{k:.3g}_s{a.seed}"
+    tag = f"csupply_{a.model}_T{a.T:.0f}_k{k:.3g}_s{a.seed}{a.tag}"
     rng = np.random.default_rng(a.seed)
     at = fe55_c(a.nc0, box=24.0)
     calc = get_calc(a.model)
@@ -72,22 +75,25 @@ def main():
     dyn.run(int(2000 / a.dt))  # 2 ps to equilibrate
     res = {"model": a.model, "T_K": a.T, "k_per_ps": k, "dt_fs": a.dt, "seed": a.seed, "t_ps": [], "state": [],
            "s_per_step": None}
-    steps_ps = int(round(1000 / a.dt)); next_add = 0.0
+    steps_chunk = int(round(a.chunk_ps * 1000 / a.dt)); next_add = 0.0
+    frame_every = max(1, int(round(a.frame_ps / a.chunk_ps))); json_every = max(1, int(round(4.0 / a.chunk_ps)))
     t0 = time.time(); n = 0
-    for t in range(int(a.total_ps)):
-        if t >= next_add:
+    for i in range(int(round(a.total_ps / a.chunk_ps))):
+        t = i * a.chunk_ps
+        if t >= next_add - 1e-9:
             add_carbon(at, rng, a.T)
             at.calc = calc
-            dyn = langevin_keep(at, a.T, a.dt, seed=a.seed + 100 + t)
+            dyn = langevin_keep(at, a.T, a.dt, seed=a.seed + 100 + i)
             next_add += a.interval_ps
-        dyn.run(steps_ps); n += steps_ps
+        dyn.run(steps_chunk); n += steps_chunk
         st = carbon_state(at)
-        res["t_ps"].append(t + 1); res["state"].append(st)
+        res["t_ps"].append(round(t + a.chunk_ps, 4)); res["state"].append(st)
         res["s_per_step"] = (time.time() - t0) / n
-        if (t + 1) % 4 == 0:
+        if (i + 1) % frame_every == 0:
             write(out / f"{tag}.extxyz", at, append=True)
+        if (i + 1) % json_every == 0:
             dump_json(out / f"{tag}.json", res)
-            print(f"{tag} t={t+1} ps {st} {res['s_per_step']:.3f} s/step", flush=True)
+            print(f"{tag} t={t + a.chunk_ps:.1f} ps {st} {res['s_per_step']:.3f} s/step", flush=True)
     dump_json(out / f"{tag}.json", res)
 
 

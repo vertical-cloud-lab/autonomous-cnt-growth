@@ -9,12 +9,11 @@
   "c_in_bcc": 50.5,
   "c_in_fcc": 8.8,
   "h_in_bcc": 20.6,
-  "surfaces": 1.2,
+  "surfaces": 32.4,
   "adsorption": 0.0,
   "nanotubes": 156.6
  },
  "errors": {
-  "surfaces": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
   "adsorption": "KeyError: '_slab100'"
  },
  "fe_bcc_a": 2.850076794431329,
@@ -90,5 +89,7 @@
  },
  "cnt_strain_C_eVA2": 5.98719654004132,
  "edge_zigzag_eV_per_A": 0.9589866218996305,
- "edge_armchair_eV_per_A": 0.9674609936019649
+ "edge_armchair_eV_per_A": 0.9674609936019649,
+ "gamma_fe110_Jm2": 2.1456636717415343,
+ "gamma_fe100_Jm2": 1.9909454132578894
 }

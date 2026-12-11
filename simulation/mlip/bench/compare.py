@@ -53,9 +53,91 @@ TARGETS = {
     "edge_zigzag_eV_per_A": ("graphene zigzag edge (unpassivated)", "eV/A", float("nan"), float("nan"), 0.1, "not in table", False),
     "edge_armchair_eV_per_A": ("graphene armchair edge (unpassivated)", "eV/A", float("nan"), float("nan"), 0.1, "not in table", False),
     "dataset_f_rmse": ("force RMSE on the DeepCNT-22 DFT test subset (optB86b-vdW)", "eV/A", float("nan"), float("nan"), 0.5, "Hedman 2024 data", False),
-    "dataset_e_rmse": ("energy RMSE on the DeepCNT-22 test subset (per-element offsets fitted)", "meV/atom", float("nan"), float("nan"), 30, "Hedman 2024 data", False),
+    "dataset_e_rmse": ("energy RMSE on the DeepCNT-22 test subset, same-composition configurations (means removed)", "meV/atom", float("nan"), float("nan"), 30, "Hedman 2024 data", False),
 }
 FE3C_PBE_ABC = (5.036, 6.721, 4.479)  # REF-B2e (verified)
+
+# What each quantity is for: the pick is made per group, because each MD job needs a different group.
+GROUPS = {
+    "Fe-C bulk": ["fe_bcc_a", "fe_bcc_B_GPa", "dE_f_fe3c_per_fu", "fe3c_vol_err_pct", "E_sol_C_oct_bcc", "E_tet_minus_oct_bcc"],
+    "Fe surfaces and C on Fe": ["gamma_fe110_Jm2", "gamma_fe100_Jm2", "E_ads_C_fe110_vs_graphene",
+                                "E_ads_C_fe100_hollow_vs_graphene", "dE_C_subsurface_minus_surface_fe100"],
+    "H and hydrocarbons": ["E_ads_H_fe110_vs_halfH2", "E_sol_H_tet_bcc_vs_halfH2", "E_ads_c2h2_fe100", "E_ads_c2h4_fe100",
+                           "Ea_c2h2_cc_fe100"],
+    "carbon nanostructures": ["dE_diamond_graphene", "dE_C60_graphene", "cnt_strain_C_eVA2"],
+}
+
+# Published ReaxFF Fe/C/H (Zou, van Duin and Sorescu, Top. Catal. 55, 391 (2012), doi:10.1007/s11244-012-9796-0),
+# as transcribed by run 10 in simulation/validation-data/md-mesoscale/zou2012_reaxff_fech_*.csv (kcal/mol converted
+# at 0.043364 eV). Only rows that map onto a quantity here; not computed by run 11. Run 8 owns the ReaxFF choice.
+REAXFF_ZOU2012 = {
+    "fe_bcc_a": 2.84,
+    "dE_fcc_bcc": 3.17 * 0.043364,
+    "dE_f_fe3c_per_fu": 5.94 * 0.043364,
+    "E_ads_H_fe110_vs_halfH2": -0.466,  # Fig. 4b, 3-fold site at 25 % (QM in the same figure: -0.709)
+}
+
+# Numerical uncertainty from out/convergence (cell size, slab thickness, force tolerance): the largest change seen
+# in any model that ran convergence.py, per quantity.
+CONV_KEYS = {
+    "E_sol_C_oct_bcc": ("n3_fmax0.02", "n4_fmax0.02", "n3_fmax0.005", 0),
+    "E_tet_minus_oct_bcc": ("n3_fmax0.02", "n4_fmax0.02", "n3_fmax0.005", 1),
+}
+
+
+def convergence_unc():
+    unc, models = {}, []
+    for p in sorted((OUT / "convergence").glob("*.json")):
+        d = json.loads(p.read_text())
+        if "n4_fmax0.02" not in d:
+            continue
+        models.append(d["model"])
+        for k, (base, big, tight, i) in CONV_KEYS.items():
+            dv = max(abs(d[big][i] - d[base][i]), abs(d[tight][i] - d[base][i]))
+            unc[k] = max(unc.get(k, 0.0), dv)
+        if "c100_6layers" in d:
+            dv = abs(d["c100_6layers"] - d["c100_4layers"])
+            for k in ("E_ads_C_fe100_hollow_vs_graphene", "E_ads_C_fe110_vs_graphene", "dE_C_subsurface_minus_surface_fe100"):
+                unc[k] = max(unc.get(k, 0.0), dv)
+    return unc, models
+
+
+def score(v, keys, rng=None, n_boot=0):
+    """RMS of error / max(tol, unc) over the keys a model has; with n_boot, also the bootstrap SD over quantities."""
+    z = []
+    for k in keys:
+        lab, unit, tgt, unc, tol, refs, scored = TARGETS[k]
+        if not scored or math.isnan(tgt) or v.get(k) is None or (isinstance(v.get(k), float) and math.isnan(v[k])):
+            continue
+        z.append((v[k] - tgt) / max(tol, unc))
+    z = np.array(z)
+    if len(z) == 0:
+        return float("nan"), float("nan"), 0
+    sc = float(np.sqrt(np.mean(z ** 2)))
+    sd = float("nan")
+    if n_boot and len(z) > 2:
+        b = [np.sqrt(np.mean(rng.choice(z, len(z)) ** 2)) for _ in range(n_boot)]
+        sd = float(np.std(b))
+    return sc, sd, len(z)
+
+
+def rel_energy_rmse(records):
+    """Energy RMSE (meV/atom) over configurations that share a composition (same Fe and C counts), after
+    removing each composition's mean from both the DFT and the potential energies. This drops every
+    composition-dependent offset, including the optB86b-vdW vs PBE difference in Fe-C mixing energy that a
+    per-element offset fit cannot absorb (the fit leaves +0.24 eV/atom on pure Fe clusters for MatterSim-1M)."""
+    from collections import defaultdict
+    groups = defaultdict(list)
+    for r in records:
+        groups[(r["nFe"], r["nC"])].append(r)
+    d = []
+    for g in groups.values():
+        if len(g) < 2:
+            continue
+        n = g[0]["n"]
+        er = np.array([x["e_ref"] for x in g]) / n; em = np.array([x["e"] for x in g]) / n
+        d += list((er - er.mean()) - (em - em.mean()))
+    return float(np.sqrt(np.mean(np.square(d))) * 1000) if d else float("nan")
 
 
 def load(model):
@@ -82,8 +164,9 @@ def load(model):
                 v["E_ads_c2h2_fe100" if rx.startswith("c2h2") else "E_ads_c2h4_fe100"] = r["E_ads_initial"]
     p = OUT / "dataset" / f"{model}.json"
     if p.exists():
-        s = json.loads(p.read_text())["summary"]
-        v["dataset_f_rmse"] = s["f_rmse_eV_A"]; v["dataset_e_rmse"] = s["e_rmse_meV_atom"]
+        d = json.loads(p.read_text())
+        v["dataset_f_rmse"] = d["summary"]["f_rmse_eV_A"]
+        v["dataset_e_rmse"] = rel_energy_rmse(d["records"])
     p = OUT / "smoke" / f"{model}.json"
     if p.exists():
         s = json.loads(p.read_text())
@@ -113,8 +196,16 @@ def main():
             sc = max(tol, unc)
             z.append(e / sc)
             n_tot += 1; n_ok += abs(e) <= sc
-        rows.append({"model": m, "desc": MODELS[m][2], "score_rms": float(np.sqrt(np.mean(np.square(z)))) if z else float("nan"),
-                     "within_tol": f"{n_ok}/{n_tot}", "missing": missing, "s_per_step_fe54": v.get("_s_per_step_fe54"), **{k: v.get(k) for k in TARGETS}})
+        rng = np.random.default_rng(0)
+        all_keys = [k for k in TARGETS]
+        sc, sd, _ = score(v, all_keys, rng, 1000)
+        grp = {}
+        for g, keys in GROUPS.items():
+            gs, gsd, gn = score(v, keys, rng, 1000)
+            grp[f"score_{g}"] = gs; grp[f"score_sd_{g}"] = gsd; grp[f"n_{g}"] = gn
+        rows.append({"model": m, "desc": MODELS[m][2], "score_rms": sc, "score_sd": sd,
+                     "within_tol": f"{n_ok}/{n_tot}", "missing": missing, "s_per_step_fe54": v.get("_s_per_step_fe54"),
+                     **grp, **{k: v.get(k) for k in TARGETS}})
     rows.sort(key=lambda r: (math.isnan(r["score_rms"]), r["score_rms"]))
     with open(RES / "benchmark_table.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
@@ -122,9 +213,29 @@ def main():
         for r in rows:
             w.writerow({k: (f"{x:.4g}" if isinstance(x, float) else x) for k, x in r.items()})
     # markdown: one row per quantity, one column per model (top models first)
+    conv, conv_models = convergence_unc()
+    write_md(rows, conv, conv_models, RES / "benchmark_table.md")
+    short = [r for r in rows if r["model"] in SHORT]
+    write_md(short, conv, conv_models, RES / "benchmark_table_short.md", reaxff=True)
+    plot(rows)
+    for r in rows:
+        print(f"{r['model']:20s} score {r['score_rms']:.2f} +/- {r['score_sd']:.2f}  within {r['within_tol']}  missing {r['missing']}  "
+              + "  ".join(f"{g.split()[0]} {r['score_' + g]:.2f}" for g in GROUPS))
+
+
+# the README's short table: the best of each family plus DeepCNT-22
+SHORT = ["grace-2l-oam", "orb-v3-c-inf-omat", "7net-mf-ompa-omat", "mace-mpa-0-m", "mattersim-5m", "deepcnt-22"]
+
+
+def fmt(x):
+    return "" if x is None or (isinstance(x, float) and math.isnan(x)) else f"{x:.3g}"
+
+
+def write_md(rows, conv, conv_models, path, reaxff=False):
     models = [r["model"] for r in rows]
-    lines = ["| Quantity | Unit | Reference (unc.) | Tol. | " + " | ".join(models) + " |",
-             "|---|---|---|---|" + "---|" * len(models)]
+    extra = ["ReaxFF (Zou 2012, published)"] if reaxff else []
+    lines = ["| Quantity | Unit | Reference (unc.) | Tol. | Num. unc. | " + " | ".join(models + extra) + " |",
+             "|---|---|---|---|---|" + "---|" * (len(models) + len(extra))]
     for k, (lab, unit, tgt, unc, tol, refs, scored) in TARGETS.items():
         ref = "n/a" if math.isnan(tgt) else f"{tgt:g} ({unc:g})"
         cells = []
@@ -137,11 +248,25 @@ def main():
                 if scored and not math.isnan(tgt):
                     mark = "" if abs(x - tgt) <= max(tol, unc) else " ✗"
                 cells.append(f"{x:.3g}{mark}")
-        lines.append(f"| {lab}{'' if scored else ' (not scored)'} | {unit} | {ref} | {tol:g} | " + " | ".join(cells) + " |")
-    lines.append("| **score (RMS of error/tol.)** | | | | " + " | ".join(f"**{r['score_rms']:.2f}**" for r in rows) + " |")
-    lines.append("| within tolerance | | | | " + " | ".join(r["within_tol"] for r in rows) + " |")
-    lines.append("| CPU s per force call, 54-atom Fe | s | | | " + " | ".join(f"{r['s_per_step_fe54']:.2f}" if r["s_per_step_fe54"] else "" for r in rows) + " |")
-    (RES / "benchmark_table.md").write_text("\n".join(lines) + "\n")
+        if reaxff:
+            x = REAXFF_ZOU2012.get(k)
+            mark = "" if x is None or not scored or math.isnan(tgt) else ("" if abs(x - tgt) <= max(tol, unc) else " ✗")
+            cells.append("" if x is None else f"{x:.3g}{mark}")
+        nu = fmt(conv.get(k))
+        lines.append(f"| {lab}{'' if scored else ' (not scored)'} | {unit} | {ref} | {tol:g} | {nu} | " + " | ".join(cells) + " |")
+    pad = " |" * len(extra)
+    lines.append("| **score (RMS of error/tol.) ± bootstrap SD** | | | | | " + " | ".join(f"**{r['score_rms']:.2f}** ± {r['score_sd']:.2f}" for r in rows) + pad)
+    for g in GROUPS:
+        lines.append(f"| score, {g} | | | | | " + " | ".join(f"{r['score_' + g]:.2f} ({r['n_' + g]})" if r["n_" + g] else "" for r in rows) + pad)
+    lines.append("| within tolerance | | | | | " + " | ".join(r["within_tol"] for r in rows) + pad)
+    lines.append("| CPU s per force call, 54-atom Fe | s | | | | " + " | ".join(f"{r['s_per_step_fe54']:.2f}" if r["s_per_step_fe54"] else "" for r in rows) + pad)
+    note = (f"\nNum. unc.: the largest change in any of {', '.join(conv_models) or 'no model'} on going from 54 to 128 Fe "
+            "atoms, tightening fmax from 0.02 to 0.005 eV/A, or going from a 4- to a 6-layer slab (`bench/convergence.py`). "
+            "Group scores give the number of quantities in parentheses. Bootstrap SD: 1,000 resamples of the quantities.\n")
+    path.write_text("\n".join(lines) + "\n" + note)
+
+
+def plot(rows):
     # heatmap of signed error / tolerance
     try:
         import matplotlib
@@ -156,25 +281,27 @@ def main():
                     t = TARGETS[k]
                     M[i, j] = (x - t[2]) / max(t[4], t[3])
         fig, ax = plt.subplots(figsize=(1.0 + 0.42 * len(keys), 1.2 + 0.34 * len(rows)))
-        im = ax.imshow(np.clip(M, -4, 4), cmap="RdBu_r", vmin=-4, vmax=4, aspect="auto")
+        from matplotlib.colors import LinearSegmentedColormap
+        # diverging blue <-> red with a neutral gray midpoint (dataviz skill's diverging pair)
+        cmap = LinearSegmentedColormap.from_list("div", ["#0e3d7e", "#519ced", "#efefef", "#f08283", "#a3191a"])
+        cmap.set_bad("white")
+        im = ax.imshow(np.clip(M, -4, 4), cmap=cmap, vmin=-4, vmax=4, aspect="auto")
         ax.set_xticks(range(len(keys)), [TARGETS[k][0] for k in keys], rotation=60, ha="right", fontsize=7)
         ax.set_yticks(range(len(rows)), [f"{r['model']} ({r['score_rms']:.2f})" for r in rows], fontsize=8)
         for i in range(len(rows)):
             for j in range(len(keys)):
                 if not np.isnan(M[i, j]):
                     ax.text(j, i, f"{M[i, j]:.1f}", ha="center", va="center", fontsize=6,
-                            color="white" if abs(M[i, j]) > 2.5 else "black")
+                            color="white" if abs(M[i, j]) > 2.5 else "#191919")
                 else:
-                    ax.text(j, i, "·", ha="center", va="center", fontsize=6, color="gray")
+                    ax.text(j, i, "·", ha="center", va="center", fontsize=6, color="#666666")
         cb = fig.colorbar(im, ax=ax, shrink=0.6)
-        cb.set_label("(potential - reference) / tolerance, clipped at ±4")
+        cb.set_label("(potential - reference) / tolerance\n(clipped at ±4)", fontsize=8)
         ax.set_title("Run 11: candidate potentials against DFT (PBE) and experiment\n(score = RMS of the scaled errors; lower is better)", fontsize=9)
         fig.tight_layout()
         fig.savefig(RES / "benchmark_heatmap.png", dpi=150)
     except Exception as ex:  # plotting is optional
         print("plot skipped:", ex)
-    for r in rows:
-        print(f"{r['model']:20s} score {r['score_rms']:.2f}  within {r['within_tol']}  missing {r['missing']}")
 
 
 if __name__ == "__main__":

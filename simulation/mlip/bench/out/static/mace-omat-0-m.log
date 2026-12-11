@@ -18,4 +18,6 @@ Using model under Academic Software License (ASL) license, see https://github.co
  To use this model you accept the terms of the license.
 Using Materials Project MACE for MACECalculator with /home/runner/.cache/mace/maceomat0mediummodel
 Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
-[mace-omat-0-m] surfaces done in 27.9 s
+[mace-omat-0-m] surfaces done in 17.6 s
+[mace-omat-0-m] c_sub100 done in 23.6 s
+[mace-omat-0-m] all done in 53 s

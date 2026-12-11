@@ -267,6 +267,8 @@ def t_adsorption():
     if R["model"] == "deepcnt-22":  # no hydrogen in DeepCNT-22
         return
     R["E_ads_H_fe110_vs_halfH2"] = ads_energy("_slab110", Atoms("H"), TF, 1.0, eh)[0]
+    if R.get("_atoms_only"):
+        return
     for mol, key in (("C2H4", "c2h4"), ("C2H2", "c2h2")):
         best = None
         for off in (SB, LB):
@@ -275,6 +277,15 @@ def t_adsorption():
                 best = (e, st)
         R[f"E_ads_{key}_fe110"] = best[0]
         R[f"_ads_{key}_struct"] = best[1]
+
+
+def t_adsorption_atoms():
+    """t_adsorption without C2H4 and C2H2 on Fe(110) (not scored; the slowest part for slow potentials)."""
+    R["_atoms_only"] = True
+    try:
+        t_adsorption()
+    finally:
+        R.pop("_atoms_only", None)
 
 
 def t_c_sub100():
@@ -332,6 +343,7 @@ TESTS = {
     "h_in_bcc": t_h_in_bcc,
     "surfaces": t_surfaces,
     "adsorption": t_adsorption,
+    "adsorption_atoms": t_adsorption_atoms,
     "nanotubes": t_nanotubes,
     "c_sub100": t_c_sub100,
 }

@@ -32,7 +32,15 @@
   25,
   26,
   27,
-  28
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36
  ],
  "state": [
   {
@@ -314,7 +322,87 @@
    "largest_C_cluster": 2,
    "fe_surface_atoms": 42,
    "fe_surface_coverage_by_network": 0.0
+  },
+  {
+   "nC": 29,
+   "dissolved": 19,
+   "surface_mono": 2,
+   "in_CC_bonds": 8,
+   "networked_ge5": 0,
+   "largest_C_cluster": 2,
+   "fe_surface_atoms": 42,
+   "fe_surface_coverage_by_network": 0.0
+  },
+  {
+   "nC": 30,
+   "dissolved": 21,
+   "surface_mono": 1,
+   "in_CC_bonds": 8,
+   "networked_ge5": 0,
+   "largest_C_cluster": 2,
+   "fe_surface_atoms": 42,
+   "fe_surface_coverage_by_network": 0.0
+  },
+  {
+   "nC": 31,
+   "dissolved": 20,
+   "surface_mono": 3,
+   "in_CC_bonds": 8,
+   "networked_ge5": 0,
+   "largest_C_cluster": 2,
+   "fe_surface_atoms": 43,
+   "fe_surface_coverage_by_network": 0.0
+  },
+  {
+   "nC": 32,
+   "dissolved": 22,
+   "surface_mono": 0,
+   "in_CC_bonds": 10,
+   "networked_ge5": 0,
+   "largest_C_cluster": 2,
+   "fe_surface_atoms": 43,
+   "fe_surface_coverage_by_network": 0.0
+  },
+  {
+   "nC": 33,
+   "dissolved": 23,
+   "surface_mono": 0,
+   "in_CC_bonds": 10,
+   "networked_ge5": 0,
+   "largest_C_cluster": 2,
+   "fe_surface_atoms": 43,
+   "fe_surface_coverage_by_network": 0.0
+  },
+  {
+   "nC": 34,
+   "dissolved": 22,
+   "surface_mono": 0,
+   "in_CC_bonds": 12,
+   "networked_ge5": 0,
+   "largest_C_cluster": 2,
+   "fe_surface_atoms": 44,
+   "fe_surface_coverage_by_network": 0.0
+  },
+  {
+   "nC": 35,
+   "dissolved": 21,
+   "surface_mono": 1,
+   "in_CC_bonds": 13,
+   "networked_ge5": 0,
+   "largest_C_cluster": 3,
+   "fe_surface_atoms": 44,
+   "fe_surface_coverage_by_network": 0.0
+  },
+  {
+   "nC": 36,
+   "dissolved": 21,
+   "surface_mono": 0,
+   "in_CC_bonds": 15,
+   "networked_ge5": 0,
+   "largest_C_cluster": 3,
+   "fe_surface_atoms": 43,
+   "fe_surface_coverage_by_network": 0.0
   }
  ],
- "s_per_step": 0.12465458267075676
+ "s_per_step": 0.14215817557440863
 }
