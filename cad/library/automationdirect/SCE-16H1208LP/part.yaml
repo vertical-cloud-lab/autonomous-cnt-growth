@@ -23,7 +23,7 @@ vendor_cad:
     sha256: 58d9583ad620413e1f2ac7b6c27baeac134d02100d0176e46c3bf8c0f5bbd6bc
 reconstruction:
   - {feature: "body", value_mm: "12.00 x 15.85 x 8.20 in. (304.8 x 402.6 x 209.5)", source: "vendor STEP; drawing 12.00 x 16.00 x 8.00 nominal", confidence: high}
-  - {feature: "door", value_mm: "10.80 x 14.06 in., a pressed pan 1.9 thick (z 107.9 to 122.2)", source: "drawing; depth and pan from the vendor STEP", confidence: high}
+  - {feature: "door", value_mm: "10.80 x 14.06 in. (274.3 x 357.12), a pressed pan 1.9 thick (z 107.9 to 122.2)", source: "drawing; depth and pan from the vendor STEP (issue 48: the height was drawn 357.2)", confidence: high}
   - {feature: "mounting feet", value_mm: "4 tabs, 0.44 in. holes on 9.50 x 17.19 in.", source: "drawing", confidence: high}
   - {feature: "subpanel studs", value_mm: "7.25 x 11.25 in.", source: "drawing", confidence: high}
   - {feature: "usable depth", value_mm: "8.30 in. (210.8)", source: "drawing", confidence: high}
@@ -31,3 +31,74 @@ reconstruction:
   - {feature: "volume", value_mm: "1,105,621 mm3 vs the STEP's 1,337,799 without its subpanel (-17 %): formed top and bottom, gasket and door liner not drawn", source: "design/growth/cad/out/fidelity_frame_controls.md", confidence: n/a}
   - {feature: "clamps and hinges", value_mm: "blocks at the vendor STEP's positions", source: "vendor STEP", confidence: medium}
 datums: "see build.py DATUMS (same numbers)"
+fidelity:
+  dimension_checks:
+    # Saginaw drawing SCE-16H1208LP.pdf (in AutomationDirect's SCE-16H1208LP.zip); inches, no tolerances given: 0.05 mm.
+    - name: width
+      stated_mm: 304.8
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16H1208LP.pdf (in AutomationDirect's SCE-16H1208LP.zip), top view: 12.00"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[-152.4, 0, 0], [152.4, 0, 0]]}}
+    - name: height
+      stated_mm: 406.4
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16H1208LP.pdf (in AutomationDirect's SCE-16H1208LP.zip), front view: 16.00"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, -201.3, 0], [0, 201.3, 0]]}}
+      note: >-
+        Conflict between two maker sources, left failing: 16.00 in. is the catalog size; the vendor STEP
+        (SCE-16H1208LP.STEP) body is 15.85 in. (402.6) tall, which the model follows.
+    - name: depth (body)
+      stated_mm: 203.2
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16H1208LP.pdf (in AutomationDirect's SCE-16H1208LP.zip), top view: 8.00"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 0, -101.6], [151.4, 0, 107.9]]}}
+      note: >-
+        Conflict between two maker sources, left failing: 8.00 in. is the catalog size; the vendor STEP puts the
+        door seat 8.25 in. (209.5) in front of the back wall's outer face, which the model follows.
+    - name: door width
+      stated_mm: 274.32
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16H1208LP.pdf (in AutomationDirect's SCE-16H1208LP.zip), bottom view: 10.80 DOOR"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[-144.1, 0, 115], [130.2, 0, 115]]}}
+    - name: door height
+      stated_mm: 357.124
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16H1208LP.pdf (in AutomationDirect's SCE-16H1208LP.zip), left side view: 14.06 DOOR"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, -178.562, 115], [0, 178.562, 115]]}}
+    - name: mounting foot hole dia.
+      stated_mm: 11.176
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16H1208LP.pdf (in AutomationDirect's SCE-16H1208LP.zip), external rear view: dia. .44 typ."
+      measure: {cyl_d: {near: [126.238, 218.3, -105.5], axis: [0, 0, 1]}}
+    - name: mounting foot holes, across
+      stated_mm: 241.3
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16H1208LP.pdf (in AutomationDirect's SCE-16H1208LP.zip), external rear view: 9.50"
+      measure: {axis_gap: {near: [[-115.062, 218.3, -105.5], [126.238, 218.3, -105.5]], axis: [0, 0, 1]}}
+    - name: mounting foot holes, up
+      stated_mm: 436.626
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16H1208LP.pdf (in AutomationDirect's SCE-16H1208LP.zip), external rear view: 17.19"
+      measure: {axis_gap: {near: [[126.238, -218.3, -105.5], [126.238, 218.3, -105.5]], axis: [0, 0, 1]}}
+    - name: subpanel studs, across
+      stated_mm: 184.15
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16H1208LP.pdf (in AutomationDirect's SCE-16H1208LP.zip), external rear view: 7.25"
+      measure: {axis_gap: {near: [[-84.075, 142.875, -93], [100.075, 142.875, -93]], axis: [0, 0, 1]}}
+    - name: subpanel studs, up
+      stated_mm: 285.75
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16H1208LP.pdf (in AutomationDirect's SCE-16H1208LP.zip), external rear view: 11.25"
+      measure: {axis_gap: {near: [[100.075, -142.875, -93], [100.075, 142.875, -93]], axis: [0, 0, 1]}}
+    - name: usable depth
+      stated_mm: 210.82
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16H1208LP.pdf (in AutomationDirect's SCE-16H1208LP.zip), right side view: 8.30 USABLE DEPTH"
+      represented: false
+      why: "a clearance inside the box, not a feature: the drawing's arrows do not land on a face the model draws"
+    - name: available door space (8.30 x 12.25 in.; margins 1.50, 1.00, .91)
+      stated_mm: 210.82
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16H1208LP.pdf (in AutomationDirect's SCE-16H1208LP.zip), front view: AVAILABLE DOOR SPACE 8.30 x 12.25, 1.50 and 1.00 from the sides, .91 from the top and bottom"
+      represented: false
+      why: "a zone on the door's inside for mounting parts, not geometry"

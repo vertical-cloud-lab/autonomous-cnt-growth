@@ -22,7 +22,58 @@ vendor_cad:
     url: https://ftp.automationdirect.com/support/drawings/2d/CWBS12-33-30C03.zip
 reconstruction:
   - {feature: "side outline (77 points)", value_mm: "measured on the WEG STEP from AutomationDirect, simplified to 0.25 mm, extruded across 44.8", source: "vendor STEP (CWBS12-33-30C03.STEP, sha256 above)", confidence: high}
-  - {feature: "envelope", value_mm: "44.8 x 78.3 x 137.45 (z -4.55 to 132.9 from the rail face): 137.45 includes the front mirror-contact block", source: "vendor STEP; the same frame and envelope as the safety run's CWBS9-33-30C03 (within 0.12 mm)", confidence: high}
+  - {feature: "envelope", value_mm: "44.8 x 78.4 x 137.45 (z -4.55 to 132.9 from the rail face): 137.45 includes the front mirror-contact block", source: "vendor STEP; the same frame and envelope as the safety run's CWBS9-33-30C03 (within 0.12 mm)", confidence: high, note: "issue 48: the simplified outline was 78.28 tall and its back plate 7.0 to 7.24 thick; the top and bottom faces moved out 0.06 mm each and the plate front set flat, to the drawing's 78.4 and 7.0"}
   - {feature: "AD drawing depth", value_mm: "101.2: the PDF drawing shows the contactor without the front block; the STEP governs (rev 2026-12-10, was 101.2)", source: "AD drawing vs vendor STEP", confidence: medium}
   - {feature: "front detail (terminals, label, indicator)", value_mm: "not reproduced", source: "", confidence: n/a}
 datums: "see build.py DATUMS (same numbers)"
+fidelity:
+  dimension_checks:
+    # AutomationDirect drawing CWBS12-33-30C03.pdf (in CWBS12-33-30C03.zip), "latest version 1/18/2023", sheet 1 of 1; units inch [mm],
+    # the mm values used (WEG's metric numbers; the inch values are rounded to 0.01 in.). No tolerances given: 0.05 mm.
+    - name: width across the poles
+      stated_mm: 44.8
+      tol_mm: 0.05
+      source: "AutomationDirect drawing CWBS12-33-30C03.pdf (1/18/2023), right view: 1.76 [44.8]"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[-22.4, 0, 60], [22.4, 0, 60]]}}
+    - name: height of the front body
+      stated_mm: 78.4
+      tol_mm: 0.05
+      source: "AutomationDirect drawing CWBS12-33-30C03.pdf (1/18/2023), side view: 3.09 [78.4]"
+      measure: {bbox: y}
+    - name: height of the back plate
+      stated_mm: 78.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing CWBS12-33-30C03.pdf (1/18/2023), side view: 3.07 [78.0]"
+      measure: {bbox: {axis: y, region: [-30, 30, -50, 50, -5, 2.4]}}
+    - name: back plate thickness
+      stated_mm: 7.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing CWBS12-33-30C03.pdf (1/18/2023), side view: 0.28 [7.0]"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 26.6, -4.55], [0, 38.0, 2.45]]}}
+    - name: depth from the back
+      stated_mm: 101.2
+      tol_mm: 0.05
+      source: "AutomationDirect drawing CWBS12-33-30C03.pdf (1/18/2023), side view: 3.98 [101.2]"
+      measure: {bbox: z}
+      note: >-
+        Conflict between two maker sources, left failing: the drawing's side view shows the contactor without the
+        front mirror-contact block that the vendor STEP (CWBS12-33-30C03.STEP, sha256 in vendor_cad.reference) carries,
+        137.45 deep; the model follows the STEP (part.yaml reconstruction, "AD drawing depth", rev 2026-12-10).
+    - name: screw-mounting holes (dia.)
+      stated_mm: 4.5
+      tol_mm: 0.05
+      source: "AutomationDirect drawing CWBS12-33-30C03.pdf (1/18/2023), back view: dia. 0.18 [4.5]"
+      represented: false
+      why: "the model is the side outline extruded across the width (it mounts on the rail); the four holes through the back plate are not drawn"
+    - name: screw-mounting holes, across
+      stated_mm: 35.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing CWBS12-33-30C03.pdf (1/18/2023), back view: 1.38 [35.0]"
+      represented: false
+      why: "holes not drawn (see above)"
+    - name: screw-mounting holes, up the panel
+      stated_mm: 70.0
+      tol_mm: 0.05
+      source: "AutomationDirect drawing CWBS12-33-30C03.pdf (1/18/2023), back view: 2.76 [70.0]"
+      represented: false
+      why: "holes not drawn (see above)"

@@ -23,5 +23,57 @@ vendor_cad:
 reconstruction:
   - {feature: "plate", value_mm: "228.6 x 330.2 x 2.64", source: "page (13 x 9 in., 12 gauge) and vendor STEP", confidence: high}
   - {feature: "mounting holes", value_mm: "on 7.25 x 11.25 in.", source: "enclosure drawing (stud pitch)", confidence: high}
-  - {feature: "hole size", value_mm: "7.1", source: "agent estimate", confidence: low}
+  - {feature: "hole size", value_mm: "12.7 (dia. .50 typ.), plus a 7.1 (dia. .28) ground hole 1.25 in. above the lower-left one", source: "drawing SCE-16P12.pdf (issue 48; was a 7.1 estimate and no ground hole)", confidence: high}
 datums: "see build.py DATUMS (same numbers)"
+fidelity:
+  dimension_checks:
+    # Saginaw drawing SCE-16P12.pdf (in AutomationDirect's SCE-16P12.zip); inches, no tolerances given: 0.05 mm.
+    - name: width
+      stated_mm: 228.6
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16P12.pdf (in AutomationDirect's SCE-16P12.zip): 9.00"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[-114.3, 0, -1.3], [114.3, 0, -1.3]]}}
+    - name: height
+      stated_mm: 330.2
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16P12.pdf (in AutomationDirect's SCE-16P12.zip): 13.00"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, -165.1, -1.3], [0, 165.1, -1.3]]}}
+    - name: thickness
+      stated_mm: 2.6416
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16P12.pdf (in AutomationDirect's SCE-16P12.zip), side view: .104"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 0, -2.64], [0, 0, 0]]}}
+    - name: mounting hole dia.
+      stated_mm: 12.7
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16P12.pdf (in AutomationDirect's SCE-16P12.zip): dia. .50 typ."
+      measure: {cyl_d: {near: [98.425, 142.875, -1.3], axis: [0, 0, 1]}}
+    - name: mounting holes, across
+      stated_mm: 184.15
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16P12.pdf (in AutomationDirect's SCE-16P12.zip): 7.25"
+      measure: {axis_gap: {near: [[-85.725, 142.875, -1.3], [98.425, 142.875, -1.3]], axis: [0, 0, 1]}}
+    - name: mounting holes, up
+      stated_mm: 285.75
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16P12.pdf (in AutomationDirect's SCE-16P12.zip): 11.25"
+      measure: {axis_gap: {near: [[98.425, -142.875, -1.3], [98.425, 142.875, -1.3]], axis: [0, 0, 1]}}
+    - name: mounting hole centers from the edges
+      stated_mm: 22.352
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16P12.pdf (in AutomationDirect's SCE-16P12.zip): .88 typ. (both edges)"
+      measure: {value: 22.225}
+      note: >-
+        Left failing: the same drawing's 9.00 and 7.25 (and 13.00 and 11.25) put the holes 0.875 in. (22.225) from the
+        edges, and the model follows them; .88 is that number rounded. No primitive measures a hole axis from a face,
+        so the model's 114.3 - 92.075 is entered as a value.
+    - name: ground hole dia.
+      stated_mm: 7.112
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16P12.pdf (in AutomationDirect's SCE-16P12.zip): dia. .28"
+      measure: {cyl_d: {near: [-88.519, -111.125, -1.3], axis: [0, 0, 1]}}
+    - name: ground hole above the lower-left mounting hole
+      stated_mm: 31.75
+      tol_mm: 0.05
+      source: "Saginaw drawing SCE-16P12.pdf (in AutomationDirect's SCE-16P12.zip): 1.25"
+      measure: {axis_gap: {near: [[-88.519, -111.125, -1.3], [-85.725, -142.875, -1.3]], axis: [0, 0, 1]}}
