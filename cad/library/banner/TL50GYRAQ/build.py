@@ -26,7 +26,7 @@ BASE_H = 61.2 - SEG      # 20.5: base housing plus top cap of a 1-color model (n
 BASE_D = 44.0            # base housing diameter: TL50B file (r 21.4 to 22.2), medium confidence
 THREAD_D, THREAD_L = 30.0, 19.0   # M30 x 1.5, 19 mm (datasheet)
 NUT_AF, NUT_T = 36.0, 6.0          # mounting nut (included): size not on the datasheet, agent estimate
-QD_D, QD_L = 14.0, 8.3             # M12 QD below the thread (8.3 mm, datasheet); body diameter estimated
+QD_D, QD_L = 12.0, 8.3             # M12 x 1 male QD below the thread: 12 major diameter (ISO 261), 8.3 mm long (datasheet; was an estimated 14 dia)
 Z_SEG0 = BASE_H - 10.0             # colored segments start above a 10.5 mm base housing (TL50B file)
 COLORS = ("green", "yellow", "red")  # assumed bottom to top (red on top, as listed G-Y-R); confirm on delivery
 

@@ -27,4 +27,46 @@ datums:
   terminal_pos: {origin: [63.5, 22.5, 100.0], axis: [0, 0, 1], tab: "0.250 x 0.032 in. FASTON", note: "photo reading (low)"}
   terminal_neg: {origin: [-63.5, 22.5, 100.0], axis: [0, 0, 1], tab: "0.250 x 0.032 in. FASTON"}
 fidelity:
-  - {feature: "length x width x height over terminals", drawing_mm: "151.0 x 65.0 x 100.0", model_mm: "151.0 x 65.0 x 100.0", diff_pct: 0.0}
+  envelope: {feature: "length x width x height over terminals", drawing_mm: "151.0 x 65.0 x 100.0", model_mm: "151.0 x 65.0 x 100.0", diff_pct: 0.0}
+  dimension_checks:   # issue 48: build("drawing") against the PS-1270 datasheet, version 1.6 (updated 2025-10-29), p. 1
+    - name: case length L
+      stated_mm: 151.0
+      tol_mm: 2.0
+      source: "Power-Sonic PS-1270 datasheet v1.6 (2025-10-29), p. 1, Dimensions: L 5.94 in., 151.0 mm; +/- 0.08 in. (+/- 2 mm) for length, width and height"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[75.5, 0, 40.0], [-75.5, 0, 40.0]]}}
+    - name: case width W
+      stated_mm: 65.0
+      tol_mm: 2.0
+      source: "Power-Sonic PS-1270 datasheet v1.6, p. 1, Dimensions: W 2.56 in., 65.0 mm (+/- 2 mm)"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, 32.5, 40.0], [0, -32.5, 40.0]]}}
+    - name: case height H
+      stated_mm: 94.0
+      tol_mm: 2.0
+      source: "Power-Sonic PS-1270 datasheet v1.6, p. 1, Dimensions: H 3.7 in., 94.0 mm (+/- 2 mm)"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 0, 0], [0, 0, 94.0]]}}
+    - name: height over terminals TH
+      stated_mm: 100.0
+      tol_mm: 2.0
+      source: "Power-Sonic PS-1270 datasheet v1.6, p. 1, Dimensions: TH 3.94 in., 100.0 mm (+/- 2 mm, a height dimension)"
+      measure: {bbox: z}
+    - name: F2 FASTON tab width
+      stated_mm: 6.35
+      tol_mm: 0.05
+      source: "Power-Sonic PS-1270 datasheet v1.6, p. 1, Available Terminals (mm), F2 FASTON 0.250 in. x 0.032 in.: 6.35"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[60.325, 22.5, 97.0], [66.675, 22.5, 97.0]]}}
+    - name: F2 FASTON tab thickness
+      stated_mm: 0.8
+      tol_mm: 0.05
+      source: "Power-Sonic PS-1270 datasheet v1.6, p. 1, Available Terminals (mm), F2: 0.8"
+      note: "the designation's 0.032 in. is 0.813 mm"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[63.5, 22.1, 97.0], [63.5, 22.9, 97.0]]}}
+    - name: F2 tab length, shoulder to tip
+      stated_mm: 7.95
+      represented: false
+      why: "the model draws only the 6.0 mm of tab above the lid (TH - H); the 7.95 mm straight length is longer, so the shoulder must sit below the lid top, in a terminal recess the datasheet does not size (not modeled)"
+      source: "Power-Sonic PS-1270 datasheet v1.6, p. 1, Available Terminals (mm), F2: 7.95"
+    - name: F2 tab detent hole, from the shoulder
+      stated_mm: 3.4
+      represented: false
+      why: "the detent hole is not modeled (the datasheet gives its position but not its size)"
+      source: "Power-Sonic PS-1270 datasheet v1.6, p. 1, Available Terminals (mm), F2: 3.4"
