@@ -9,8 +9,9 @@ Class (one per part number):
 Each entry: <library folder or 'nofolder:<PN>'> <class> <run tag> <basis>. Run tags: r1..r9 are the 2026-12-10
 fidelity rounds (PR 38); pr40-r1..pr40-r18 are the 18 reconstruction runs of PR 40; pr40-int marks the 19
 parts whose maker's STEP (IGES for the Omron) is now cached privately in cnt-vendor-cad and was compared with
-the reconstruction in the PR 40 integration pass (the run that drew the part is named after the semicolon).
-'(option)' marks qty-0 options.
+the reconstruction in the PR 40 integration pass (the run that drew the part is named after the semicolon);
+audit-51 marks parts rebuilt or reclassified in the issue 51 BOM audit (2026-12-11), from a maker's file or
+drawing that needs no sign-in. '(option)' marks qty-0 options.
 
 Fit uncertainty per part (fit_uncertainty_pct in sources_pr40.csv): the median of every relative
 uncertainty or deviation the part's part.yaml states for its dimensions, pooling two kinds:
@@ -111,7 +112,7 @@ mcmaster-carr/92196A198 C pr40-int {CK}; ASME B18.3 8-32 x 7/8, drawn in groups/
 mcmaster-carr/93625A200 C pr40-int {CK}; ISO 10511 M5 locknut, drawn in groups/gas.py (BOM G79)
 automationdirect/SCE-16H1208LP C r3 Saginaw STEP
 automationdirect/SCE-16P12 C r3 STEP
-automationdirect/DN-R35S1-2 S r3 EN 60715 profile
+automationdirect/DN-R35S1-2 D audit-51 AutomationDirect drawing DN-R35S1 (same rail, pack of 2); was an EN 60715 profile drawn crown-out
 automationdirect/CWBS12-33-30C03 C r3 WEG STEP outline
 automationdirect/FAZ-C20-2-NA-L C r3 Eaton STEP outline
 automationdirect/FAZ-C6-2-NA-L C r3

@@ -16,6 +16,7 @@ vendor_cad:
   drawing:
     url: https://ftp.automationdirect.com/support/drawings/2d/DN-R35S1.zip
 reconstruction:
-  - {feature: "profile", value_mm: "35 x 7.5 top hat, 1.0 thick", source: "page and EN 60715", confidence: high}
-  - {feature: "slots", value_mm: "15 x 5.2 on 25 pitch", source: "2-D drawing, read by the agent", confidence: medium}
+  - {feature: "profile", value_mm: "35.0 wide x 7.5 high, 1.0 thick, 27.0 inside the base (base on the panel, flanges at the front)", source: "AutomationDirect drawing DN-R35S1.pdf (same rail as DN-R35S1, pack of 2)", confidence: high}
+  - {feature: "slots", value_mm: "6.3 x 18.0 on a 25.0 pitch, first at 12.5 from the end", source: "AutomationDirect drawing DN-R35S1.pdf", confidence: high}
+  - {feature: "superseded (2026-12-11, issue 51)", value_mm: "EN 60715 profile drawn crown-out with a 25 crown and 15 x 5.2 slots", source: "standard, agent-applied", confidence: replaced}
 datums: "see build.py DATUMS (same numbers)"
