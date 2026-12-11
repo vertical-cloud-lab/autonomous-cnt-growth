@@ -19,7 +19,7 @@ and a 16 x 16 x 1 mm forest, and the water coil on the cross's arms.
 | T2 | Do the seals, windows and feedthroughs stay inside their makers' limits? | **Every seal and the feedthrough stay inside their ratings at 950 C, coil or no coil.** CF copper joints reach 70 C (rating 450 C), FKM O-rings 25 to 34 C (204 C) and the gate 25 C (120 C seat). The feedthrough flange reaches 74 C (250 C) and the PEEK connector **110 C** (250 C rating, but its glass transition starts at **143 C**). The connector is the tightest: 129 C with no coil or in Ar, and **144 C** with the heater at 1200 C. **Two coil turns on the stage arm**, which the design leaves bare, bring it to 85 C at 950 C and **111 C** with the heater at 1200 C. Four turns give 71 and 93 C. The **viewport breaks its maker's rules**: the glass sees the heater directly, which Lesker says to avoid, and it ramps at up to 8 C/min against a 2 to 3 C/min limit (T4). Its stress is in T5. | REQ-308, REQ-313, IF-13; G50; shields |
 | T3 | What must the coil remove? | **68 W at 950 C** with the copper tube wound bare (46 W at 750 C, 28 W at 550 C). That is 82 W if the coil is bonded with epoxy or solder, 94 W with sooted walls and 105 W with the heater at 1200 C. At 1 L/min the water warms 1.0 to 1.5 K. Two or four coil turns on the stage arm (for the PEEK connector, T2) add 12 to 24 W: 129 W at most, with the water 1.9 K warmer. A chiller or tap supply rated **150 W at 1 L/min** covers every case, with 16 % margin in the worst. Without the coil the walls shed the heat to the room, and every seal still stays inside its rating. The coil mainly buys margin at the PEEK connector (-20 K) and at the glass (-17 K). | IF-13 (chiller), utilities (run 5), REQ-310 |
 | T4 | Heat-up and cool-down | **Heat-up** at 100 C/min: the substrate heats at up to 92 C/min and is within 5 K of its steady value at the first output after the ramp ends (600 s; the ramp ends at 557 s). The walls lag: at 30 min the glass has made 90 % of its steady rise, the PEEK connector 65 % and the feedthrough flange 36 %. **Cool-down**, heater off in Ar: the substrate is below 400 C at 4 min, 200 C at 10 min, 150 C at 15 min and 100 C at 24 min. The glass ramps at **8.0 C/min** heating and **7.6 C/min** cooling. That is above Lesker's 2 to 3 C/min for 8 and 7 min, and below Accu-Glass's 10 C/min for the same glass. A sapphire window in the same mount heats at 1.9 C/min at most (section 6). | REQ-301, REQ-310 (45 min run), recipe limits |
-| T5 | Thermal stress in the viewport | Glass rim tension **8.3 MPa** at steady 950 C and **9.3 MPa** 20 min into the heat-up, with the glass treated as opaque. The generic long-term allowable is **4 to 6 MPa** (SCHOTT). The analytic free-disc rim hoop is 6.7 and 7.6 MPa. The glass's clear band (0.35 to 2.1 um) passing instead of heating the glass lowers the steady peak to **7.6 MPa** (6.6 MPa if the band reached 2.8 um), so the verdict holds. The cool-down is benign. **The window needs a shield or a shutter**, or a sapphire window. **A sapphire window in the same mount (modeled) passes**: 54 C max with a 4.1 K max-min treated as gray, and a rim hoop of 1.0 to 6.2 MPa (peak 8 MPa at most), under 3 % of its 300 MPa strength. It heats at most 1.9 C/min during the ramp (section 6). | REQ-308, window choice |
+| T5 | Thermal stress in the viewport | Glass rim tension **8.3 MPa** at steady 950 C and **9.3 MPa** 20 min into the heat-up, with the glass treated as opaque. The generic long-term allowable is **4 to 6 MPa** (SCHOTT). The analytic free-disc rim hoop is 6.7 and 7.6 MPa. The glass's clear band (0.35 to 2.1 um) passing instead of heating the glass lowers the steady peak to **7.6 MPa** (6.6 MPa if the band reached 2.8 um), so the verdict holds. The cool-down is benign. **The window needs another rating or a shield.** **A sapphire window in the same mount (modeled) passes**: 54 C max with a 4.1 K max-min treated as gray, and a rim hoop of 1.0 to 6.2 MPa (peak 8 MPa at most), under 3 % of its 300 MPa strength. It heats at most 1.9 C/min during the ramp. A loose fused-silica disc in front of the glass (modeled) halves the peak to 3.9 to 4.4 MPa, the allowable's low edge, because it passes the 2.1 to 3.5 um light that Kodial absorbs (section 6). | REQ-308, window choice |
 
 **Conclusions (simulation, not yet validated).**
 
@@ -27,9 +27,10 @@ and a 16 x 16 x 1 mm forest, and the water coil on the cross's arms.
   - Its glass's rim tension is 7.6 to 8.3 MPa at steady 950 C, and 9.3 MPa during the heat-up. The generic long-term
     allowable is 4 to 6 MPa.
   - It ramps at 8 C/min, against Lesker's 2 to 3 C/min, and it sees the heater.
-  - A sapphire window in the same mount passes both: under 3 % of its strength, and 1.9 C/min. A fused-silica disc
-    in front of the glass, modeled gray, brings the peak to 2.5 MPa, but a gray disc stops light a real one passes
-    (section 6).
+  - A sapphire window in the same mount passes both: under 3 % of its strength, and 1.9 C/min.
+  - A loose fused-silica disc in front of the glass halves the peak, to 3.9 to 4.4 MPa: the allowable's low edge,
+    so on its own it does not clear the glass. It passes the 2.1 to 3.5 um light that Kodial absorbs (section 6).
+    A shutter would have to stay open during growth for REQ-308's side view.
 - **Needs cooling: the PEEK stage connector.** It has 33 K to its glass transition at 950 C and none with the heater
   at 1200 C. Two coil turns on the stage arm (about 0.5 m of tube) give 85 C at 950 C and 111 C with the heater at 1200 C.
 - **The coil must remove 68 W at 950 C** (28 to 105 W over the modeled cases, 129 W with four stage-arm turns). A
@@ -91,6 +92,7 @@ and a 16 x 16 x 1 mm forest, and the water coil on the cross's arms.
 | V6 | ray-traced view factors inside a cube (Howell C-11, C-14) | adjacent and opposite faces within 0.7 % (192 triangles, 2,000 rays), 0.16 % (768, 8,000); [`out/validation/v6`](out/validation/v6/result.json) |
 | balance | cell: heater = coil + convection + radiation | within 0.3 % (clean, with gas), 0.8 % (vacuum), 1 % (sooted) |
 | band | glass band correction ([`cell/glass_sw.py`](cell/glass_sw.py)): Planck fractions against tables; energy balance of the band radiosity | within 2e-4; 1.5e-8 of the band's emission ([`out/cell/coarse/glass_sw_h2ar60_950_bare_l21.json`](out/cell/coarse/glass_sw_h2ar60_950_bare_l21.json)) |
+| shield band | heat-shield disc band correction ([`cell/shield_band.py`](cell/shield_band.py)): the open arm's 0.35 to 2.1 um irradiation of the glass against `glass_sw.py`; glass faces mapped between meshes; energy balance | 0.494 W against 0.49 W (coarse mesh); 0.0 mm; residual 0.13 W, as in the gray case |
 
 ## 4. Convergence
 
@@ -137,7 +139,8 @@ measure of the radiation model's own uncertainty.
 | heater 1200 C, 4 turns on the stage arm | 195.0 | 955.1 | 129.4 (69.4) | **93.1** | 45.2 | 57.3 | 40.9 / 27.8 | 128.7 (1.85) |
 | 950 C, **sapphire window** (gray) | 124.0 | 778.6 | 53.9 (4.1) | 109.9 | 74.4 | 70.3 | 33.6 / 25.4 | 68.5 (0.98) |
 | 950 C, sapphire window, its 0.17-5 um band passing | 124.0 | 778.6 | 41.8 (1.5) | 109.9 | 74.3 | 70.3 | 33.6 / 25.4 | 67.9 (0.97) |
-| 950 C, **fused-silica heat-shield disc** in the viewport arm, *medium mesh* (baseline 89.5 C, 44.1 K) | 123.4 | 776.8 | 53.9 (13.6) | 111.1 | 74.3 | 70.2 | 33.6 / 25.5 | 69.5 (1.00) |
+| 950 C, **fused-silica heat-shield disc** in the viewport arm, gray, *medium mesh* (baseline 89.5 C, 44.1 K) | 123.4 | 776.8 | 53.9 (13.6) | 111.1 | 74.3 | 70.2 | 33.6 / 25.5 | 69.5 (1.00) |
+| 950 C, heat-shield disc clear to 3.5 / 4.0 um, its band passing to the glass, *medium mesh* | 123.5 | 776.7 | 60.9 (21.0) / 63.9 (23.9) | 111.0 | 74.2 | 70.2 | 33.6 / 25.5 | 68.8 (0.99) |
 | bare button in vacuum, 800 / 1000 / 1200 C | 57.1 / 96.2 / 152.6 (HeatWave: 49.8 / 64.1 / 88.4) | - | 67.1 / 98.9 / 139.7 | 114.5 / 142.0 / 174.1 | - | - | - | - |
 | bare button, 1000 C, alumina emissivity 0.30 / 0.20 | 74.1 / 57.2 | - | - | - | - | - | - | - |
 
@@ -245,23 +248,53 @@ glass ([`cell/geometry.py`](cell/geometry.py) `HS_*`, `--heat-shield`). It is he
 floats. Its rim clears the bore by 4.7 mm. It is clear in the visible, so the side view of REQ-308 stays open; a
 shutter would have to open during growth, when the stage is hottest.
 
-The disc meshes only at the medium level, like the filled recess. Results at a steady 950 C, gray like every surface
-(so the disc absorbs more than a real one and runs hot):
+The disc meshes only at the medium level, like the filled recess. Results at a steady 950 C:
 
 | | Glass max C | Glass max-min K | Peak, Kovar sleeve (MPa) | Rim hoop (MPa) | Disc C |
 |---|---|---|---|---|---|
 | no disc (temperatures: medium mesh; stress: coarse and fine fields, which agree within 0.5 %) | 89.5 | 44.1 | 8.3 | 6.25 | - |
-| fused-silica disc, gray | **53.9** | **13.6** | **2.46** | 1.85 | 112 to 145 |
+| disc, gray (stops all the light) | 53.9 | 13.6 | 2.46 | 1.85 | 112 to 145 |
+| **disc clear to 3.5 um** (best estimate) | **60.9** | **21.0** | **3.87** | 2.94 | 91 to 116 |
+| disc clear to 4.0 um (high side) | 63.9 | 23.9 | 4.41 | 3.34 | 86 to 108 |
 
-- **With the disc gray, the glass is inside the 4 to 6 MPa allowable**
-  ([`out/stress/h2ar60_950_bare_hshield_medium.json`](out/stress/h2ar60_950_bare_hshield_medium.json)).
-- **That is a lower bound on the glass's stress.** Clear fused quartz transmits from the UV to about 3.5 to 4 um
-  (Momentive, in [`literature/properties.yaml`](literature/properties.yaml)), so a real disc passes the 2.1 to
-  3.5 um light that Kodial absorbs, about a third of a 950 C surface's emission. The gray disc stops it.
+**The disc's clear band** ([`cell/shield_band.py`](cell/shield_band.py)). Clear fused quartz transmits from the UV to
+about 3.5 to 4 um (Momentive, in [`literature/properties.yaml`](literature/properties.yaml)), and Kodial absorbs above
+about 2.1 um. So a real disc passes 2.1 to 3.5 um light to the glass: 35 % of a 950 C surface's emission and 32 % of a
+777 C one's. The gray disc stops it. The script runs the band radiosity of `glass_sw.py` on both steady fields, with and
+without the disc, in two bands: 0.35 to 2.1 um, where both are clear, and 2.1 um to the disc's edge, where only the
+disc is.
+- What reaches the glass through the disc is the open arm's irradiation, less what comes around the disc through the
+  4.7 mm gap, times the disc's transmittance (0.905; reflectance 0.065 and absorptance 0.03, agent-proposed).
+- The gray model's excess absorption comes out of the disc.
+- Both go into the cell model as fluxes, as for `glass_sw.py` (cases `heatshield_sw`).
+
+Results ([`out/cell/medium/shield_band_h2ar60_950_bare_hshield_l35.json`](out/cell/medium/shield_band_h2ar60_950_bare_hshield_l35.json)):
+- The open arm sends 2.1 W onto the glass in the two bands: 1.7 W through the disc and 0.28 W (13 %) around it.
+- The glass gains 1.1 W (1.5 W with the disc clear to 4.0 um). The disc loses 2.2 W and runs 25 K cooler.
+- Checks:
+  - the open arm's 0.35 to 2.1 um irradiation of the glass, 0.494 W, matches the coarse mesh's 0.49 W from
+    `glass_sw.py`;
+  - the glass is meshed alike in both meshes (0.0 mm mapping distance);
+  - the energy balance closes to 0.13 W, as in the gray case.
+
+What it means:
+
+- **The disc halves the glass's stress, to the allowable's low edge, with no margin:** 3.9 MPa with the disc clear
+  to 3.5 um and 4.4 MPa to 4.0 um, against 4 to 6 MPa
+  ([`out/stress/h2ar60_950_bare_hshield_sw35_medium.json`](out/stress/h2ar60_950_bare_hshield_sw35_medium.json)).
+  Two things not run would push it up:
+  - the heat-up, which raised the bare glass's peak by 12 %, was not run with the disc;
+  - metals emit more at short wavelengths than their total emissivity (the same lean as in `glass_sw.py`).
+
+  So on its own the disc does not clear the glass. The sapphire window does, by a wide margin.
+- **A disc that also absorbed 2.1 to 3.5 um** would land near the gray row (2.5 MPa), but it would carry that heat
+  itself, as the gray disc does (112 to 145 C). Its own stress was not checked.
 - **The disc itself is no concern.** Fused silica's alpha E is about 0.04 MPa/K (0.55e-6/K and 72.5 GPa in
-  [`literature/properties.yaml`](literature/properties.yaml)). Even the fully constrained bound on its 33 K spread,
-  alpha E dT/(1 - nu), is 1.6 MPa, against the 48 MPa design tensile strength Momentive gives for fused quartz.
-- **Nothing else moves:** heater power 123.4 W against 123.5 W, and the substrate 776.8 C against 776.4 C.
+  [`literature/properties.yaml`](literature/properties.yaml)). Even the fully constrained bound on the gray disc's
+  33 K spread, alpha E dT/(1 - nu), is 1.6 MPa, against the 48 MPa design tensile strength Momentive gives for fused
+  quartz.
+- **Nothing else moves:** heater power 123.4 to 123.5 W against 123.5 W, and the substrate 776.7 to 776.8 C against
+  776.4 C.
 - **What it costs:** soot or carbon on the disc will need cleaning, but the disc is a loose part, easy to swap.
 
 ### Sapphire window (design variant)
@@ -324,7 +357,7 @@ center is an insulated hot spot.
 | PEEK connector (Accu-Glass 100970) | 250 C rating; Tg onset 143 C (Victrex 450G) | 110 C at 950 C; 129 C with no coil or in Ar; **144 C** with the heater at 1200 C | 33 K to Tg at 950 C; none at 1200 C | **tight**: two coil turns on the stage arm give 111 C at the 1200 C heater (32 K to Tg), four give 93 C |
 | Viewport glass, temperature | 350 C bake (Lesker); 250 C (Accu-Glass, 7056) | 140 C (bare button, 1200 C) | > 100 K | fine |
 | Viewport glass, ramp | 2 to 3 C/min (Lesker); 10 C/min (Accu-Glass) | 8.0 C/min heating, 7.6 C/min cooling | -5 C/min against Lesker | **breaks Lesker's rule** for 7 to 8 min per run |
-| Viewport glass, thermal stress | 4 to 6 MPa long-term tension (SCHOTT TIE-33, generic glass) | 8.3 MPa steady (7.6 with the glass's clear band passing), 9.3 MPa during the heat-up | -1.6 to -5.3 MPa | **exceeds**: shield or shutter the glass, or use sapphire (section 6) |
+| Viewport glass, thermal stress | 4 to 6 MPa long-term tension (SCHOTT TIE-33, generic glass) | 8.3 MPa steady (7.6 with the glass's clear band passing), 9.3 MPa during the heat-up | -1.6 to -5.3 MPa | **exceeds**: use sapphire; a fused-silica disc in front reaches 3.9 to 4.4 MPa, the allowable's low edge (section 6) |
 | Sapphire window (variant), thermal stress and ramp | 300 MPa apparent elastic limit (Crystran); 2 to 3 C/min (Lesker, for Kodial) | peak 8.2 MPa at most (rim hoop 6.2); 1.9 C/min (gray) | about 37 times; 0.1 to 1.1 C/min | **passes** (section 6) |
 | Viewport glass, "no direct thermal radiation" | Lesker | the glass sees the heater, carrier and forest | - | **breaks the rule**; a shield or a different window is a design choice for the growth model |
 | HeatWave 102746 | 1200 C | 1190 C needed for a 950 C substrate | 10 K | **no margin**: the carrier and recess limit the substrate |
@@ -391,6 +424,12 @@ python3 simulation/thermal-fea/cell/run.py --level coarse --cases heatup_sapphir
 python3 simulation/thermal-fea/cell/run.py --level medium --cases heatshield --heat-shield --threads 4     # the coarse sizes fail to mesh it
 python3 simulation/thermal-fea/stress/viewport_stress.py --field simulation/thermal-fea/out/cell/medium/h2ar60_950_bare_hshield_T.npz \
     --heat-shield --mounts sleeve,free --levels "sleeve=2;free=2" --no-sanity
+python3 simulation/thermal-fea/cell/shield_band.py --lam-d 3.5     # needs the medium h2ar60_950_bare and hshield fields
+python3 simulation/thermal-fea/cell/shield_band.py --lam-d 4.0
+python3 simulation/thermal-fea/cell/run.py --level medium --cases heatshield_sw --heat-shield --threads 4     # 10 min
+for c in sw35 sw40; do python3 simulation/thermal-fea/stress/viewport_stress.py \
+    --field simulation/thermal-fea/out/cell/medium/h2ar60_950_bare_hshield_${c}_T.npz \
+    --heat-shield --mounts sleeve,free --levels "sleeve=2;free=2" --no-sanity; done
 for c in h2ar60_950_bare_sapphire h2ar60_950_bare_sapphire_sw; do python3 simulation/thermal-fea/stress/viewport_stress.py \
     --field simulation/thermal-fea/out/cell/coarse/${c}_T.npz --analytic-only sapphire; done
 python3 simulation/thermal-fea/cell/run.py --level coarse --cases heatup,cooldown --threads 1     # 15 to 25 min each
@@ -442,7 +481,8 @@ Run times are on the 4-core runner.
   - `geometry.py`, `cellmesh.py`, `gas_tables.py`;
   - `run.py` (all cases);
   - `vf_diag.py`, `summarize.py`, `transients.py`;
-  - `glass_sw.py` (the glass's clear band, as a flux correction).
+  - `glass_sw.py` (the glass's clear band, as a flux correction);
+  - `shield_band.py` (the heat-shield disc's clear band: the light it passes to the glass).
 - `out/cell/<level>/*.json`: one per case.
 - `stress/viewport_stress.py`, `out/stress/`: the viewport submodel; `out/stress/analytic/`: the sapphire window's
   free-disc checks.

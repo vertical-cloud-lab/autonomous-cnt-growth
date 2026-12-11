@@ -497,6 +497,12 @@ CASES = {
                                                           transient=dict(dt=20, t_end=900.0, out_every_s=60.0)))],
     # with --heat-shield: a loose fused-silica disc in the viewport arm (geometry.py HS_*), gray like every surface
     "heatshield": [("h2ar60_950_bare_hshield", base(design="fused-silica heat-shield disc in the viewport arm"))],
+    # the same, with the light a real disc passes (clear to 3.5 um best estimate, 4.0 um high side) reaching the glass
+    # and taken out of the disc: flux files from cell/shield_band.py --lam-d 3.5 / 4.0
+    "heatshield_sw": [("h2ar60_950_bare_hshield_sw35", base(design="fused-silica heat-shield disc in the viewport arm",
+                                                            glass_sw="shield_band_h2ar60_950_bare_hshield_l35.json")),
+                      ("h2ar60_950_bare_hshield_sw40", base(design="fused-silica heat-shield disc in the viewport arm",
+                                                            glass_sw="shield_band_h2ar60_950_bare_hshield_l40.json"))],
     "glass_sw": [("h2ar60_950_bare_gsw21", base(glass_sw="glass_sw_h2ar60_950_bare_l21.json")),
                  ("h2ar60_950_bare_gsw28", base(glass_sw="glass_sw_h2ar60_950_bare_l28.json"))],
 }

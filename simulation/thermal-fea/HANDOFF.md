@@ -32,8 +32,12 @@ Append as items 8 to 10. Renumber if other runs add items first.
 >    (run 1 README, section 6). Letting the glass's clear band (0.35 to 2.1 um) pass instead of heating it lowers
 >    the steady value only to 7.6 MPa (6.6 MPa if the band reached 2.8 um). The glass is heated by the stage's
 >    long-wave radiation, which no glass thickness passes. Options:
->    - a shutter or a gold-coated or polished shield in front of the glass, opened only to image (it cuts the
->      glass's heat load; needs a motion feedthrough or a solenoid; no price yet);
+>    - a shutter in front of the glass, opened only to image: it cuts the glass's heat load, but REQ-308 asks for the
+>      side view during growth, when the stage is hottest, and it needs a motion feedthrough or a solenoid;
+>    - **a loose fused-silica disc in front of the glass (modeled):** clear in the visible, so the side view stays.
+>      With the disc's own clear band (to about 3.5 um) passing to the glass, it halves the glass's peak to 3.9 MPa
+>      (4.4 MPa if the disc is clear to 4 um): the allowable's low edge, with no margin, so on its own it does not
+>      clear the glass. A disc that stopped all the light would give 2.5 MPa, but would then carry that heat itself;
 >    - **a sapphire viewport (modeled in the same mount):** the window runs at 54 C with a 4.1 K max-min (treated as
 >      gray), and its rim hoop is 1.0 to 6.2 MPa (peak 8 MPa at most), under 3 % of its 300 MPa strength. It heats at most
 >      1.9 C/min during the 100 C/min ramp, inside the 2 to 3 C/min rule. It transmits 0.17 to 5.5 um. Sapphire CF
@@ -87,7 +91,8 @@ Add three rows, each with the next free id in the growth block:
   it only at the heater's rating. Likelihood: likely (simulation; unmeasured). Mitigation: POC-302 offset
   measurement; Mo or recess-filling carrier; larger heater.
 - **Viewport thermal shock.** Glass ramps at 8 C/min against Lesker's 2 to 3 C/min, and sees the heater.
-  Mitigation: shutter or shield, sapphire window, rim thermocouple.
+  Mitigation: sapphire window (modeled: passes); a fused-silica shield disc (modeled: halves the stress, to the
+  allowable's low edge); rim thermocouple.
 - **PEEK connector softening** at heater set points above about 1100 C (144 C at 1200 C against Tg 143 C).
   Mitigation: cool the stage arm, shield the connector, or use a ceramic connector.
 
@@ -139,8 +144,8 @@ Add three bullets:
 
 Add a line: "2026-12-11, run 1 (thermal FEA): steady cases at 550 to 950 C with variants, mesh and time-step
 studies, heat-up and cool-down transients, viewport stress, V1 to V6 validations; ray-traced view factors replace
-CalculiX's. Design variants: Mo carrier, filled recess, coil turns on the stage arm, the glass's clear band and a
-sapphire window. Results: `simulation/thermal-fea/README.md`."
+CalculiX's. Design variants: Mo carrier, filled recess, coil turns on the stage arm, the glass's clear band, a
+sapphire window and a fused-silica heat-shield disc. Results: `simulation/thermal-fea/README.md`."
 
 ## 9. `.claude/skills/provenance/scripts/manifest.py`
 
