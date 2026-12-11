@@ -180,8 +180,29 @@ if not getattr(sys, "_cnt_vendor_audit", False):
     sys._cnt_vendor_audit = True
 
 
+def _step_free_shapes(f: Path) -> list:
+    """The top-level shapes of a STEP file (XDE free shapes): an assembly once, with its parts placed.
+
+    Some exporters (Lesker's VacuCAD files) also write every part and subassembly as a root of its own, so
+    the plain reader returns each part twice, once at its own origin. The free shapes leave those out."""
+    from OCP.IFSelect import IFSelect_RetDone
+    from OCP.STEPCAFControl import STEPCAFControl_Reader
+    from OCP.TCollection import TCollection_ExtendedString
+    from OCP.TDF import TDF_LabelSequence
+    from OCP.TDocStd import TDocStd_Document
+    from OCP.XCAFDoc import XCAFDoc_DocumentTool
+    doc = TDocStd_Document(TCollection_ExtendedString("XmlOcaf"))
+    r = STEPCAFControl_Reader()
+    if r.ReadFile(str(f)) != IFSelect_RetDone or not r.Transfer(doc):
+        return []
+    tool = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
+    labels = TDF_LabelSequence()
+    tool.GetFreeShapes(labels)
+    return [cq.Shape.cast(tool.GetShape_s(labels.Value(i))) for i in range(1, labels.Length() + 1)]
+
+
 def _import_cad(f: Path) -> list:
-    """Shapes from a STEP or IGES file."""
+    """Shapes from a STEP or IGES file (a STEP file's top-level shapes; see _step_free_shapes)."""
     if f.suffix.lower() in (".igs", ".iges"):
         from OCP.IGESControl import IGESControl_Reader
         from OCP.IFSelect import IFSelect_RetDone
@@ -190,7 +211,11 @@ def _import_cad(f: Path) -> list:
             raise ValueError(f"cannot read IGES {f}")
         r.TransferRoots()
         return [cq.Shape.cast(r.OneShape())]
-    return [v for v in cq.importers.importStep(str(f)).vals() if isinstance(v, cq.Shape)]
+    try:
+        shapes = _step_free_shapes(f)
+    except Exception:  # noqa: BLE001 - an OCP without XDE: the plain reader
+        shapes = []
+    return shapes or [v for v in cq.importers.importStep(str(f)).vals() if isinstance(v, cq.Shape)]
 
 
 def _place(shape: cq.Shape, tf: dict | None) -> cq.Shape:
@@ -204,37 +229,60 @@ def _place(shape: cq.Shape, tf: dict | None) -> cq.Shape:
     return shape
 
 
+def _is_2d(rec: dict) -> bool:
+    """A registered 2D drawing (Lesker's DXF, a PDF): kept with its hash, never loaded as geometry."""
+    return rec.get("kind") == "2D drawing" or Path(str(rec.get("file", ""))).suffix.lower() in (".dxf", ".dwg", ".pdf")
+
+
+# Vendor shapes already imported in this process, keyed by each file's path, size, mtime, registered hash and frame,
+# so a model that rebuilds its parts many times (a motion sweep) imports and hashes each file once.
+_VENDOR_SHAPES: dict = {}
+
+
 def vendor_shape(part_dir: Path) -> cq.Workplane | None:
     """The vendor's own CAD in the part frame, or None if not cached, hash mismatch or no PyYAML."""
     meta = info(part_dir).get("vendor_cad") or {}
-    files = meta.get("files") or []
+    files = [r for r in meta.get("files") or [] if not _is_2d(r)]
     if not files:
         return None
-    shapes = []
+    key = []
     for rec in files:
         f = cache_dir(part_dir) / rec["file"]
         if not f.exists():
             return None
-        if rec.get("sha256") and not sha256_matches(f, rec["sha256"]):
-            print(f"warning: {f} does not match part.yaml sha256; using the reconstruction", file=sys.stderr)
-            return None
-        comp = cq.Compound.makeCompound(_import_cad(f))
-        shapes.append(_place(comp, rec.get("to_part_frame")))
+        st = f.stat()
+        key.append((str(f), st.st_size, st.st_mtime_ns, rec.get("sha256"), repr(rec.get("to_part_frame"))))
+    key = tuple(key)
+    comp = _VENDOR_SHAPES.get(key)
+    if comp is None:
+        shapes = []
+        for rec in files:
+            f = cache_dir(part_dir) / rec["file"]
+            if rec.get("sha256") and not sha256_matches(f, rec["sha256"]):
+                print(f"warning: {f} does not match part.yaml sha256; using the reconstruction", file=sys.stderr)
+                return None
+            shapes.append(_place(cq.Compound.makeCompound(_import_cad(f)), rec.get("to_part_frame")))
+        comp = _VENDOR_SHAPES[key] = cq.Compound.makeCompound(shapes)
     VENDOR_USED.add(ref_of(part_dir))
-    return cq.Workplane("XY").add(cq.Compound.makeCompound(shapes))
+    return cq.Workplane("XY").add(comp)
 
 
 def _surfaces_only(part_dir: Path) -> bool:
-    """True when every registered vendor file is marked surfaces_only in part.yaml (no solids: no use for checks)."""
-    files = (info(part_dir).get("vendor_cad") or {}).get("files") or []
-    return bool(files) and all(rec.get("surfaces_only") for rec in files)
+    """True when every registered vendor file is marked surfaces_only (no solids: no use for interference checks) or
+    fidelity_only (drawn in another state than the models need, simplified, generic, or at odds with the maker's own
+    drawing; the value says why) in part.yaml. build("auto") then keeps the reconstruction; check_fidelity.py and
+    check_mating.py still compare the file."""
+    files = [r for r in (info(part_dir).get("vendor_cad") or {}).get("files") or [] if not _is_2d(r)]
+    return bool(files) and all(rec.get("surfaces_only") or rec.get("fidelity_only") for rec in files)
 
 
 def choose(part_dir: Path, drawing, source: str = "auto"):
     """Return (workplane, source used) for build(source).
 
     "auto" keeps the reconstruction when the cached vendor file has no solids (surfaces only, like Agilent's IDP-3
-    STEP or Omron's E5CC IGES): interference and fit checks need solids. check_fidelity.py still compares them."""
+    STEP or Omron's E5CC IGES): interference and fit checks need solids. It also keeps it for a file marked
+    fidelity_only (Lesker's rings drawn as sold, a simplified or generic file, one at odds with its drawing).
+    check_fidelity.py still compares them."""
     if source not in ("auto", "vendor", "drawing"):
         raise ValueError(source)
     if source == "vendor" or (source == "auto" and vendor_allowed() and not _surfaces_only(part_dir)):

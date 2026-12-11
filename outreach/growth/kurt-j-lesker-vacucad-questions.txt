@@ -1,0 +1,36 @@
+To: Technical support, Kurt J. Lesker Company (lesker.com "Contact Us", or the BYU account's Lesker sales contact)
+Subject: VacuCAD files vs. drawings for a few parts (BYU CNT growth instrument)
+
+Hello,
+
+We are designing a CNT growth instrument at BYU around Lesker flanges, fittings and valves, and we
+compare our models with your VacuCAD STEP files (downloaded 2026-12-11 with our lesker.com account).
+Almost everything agrees to a few hundredths of a millimeter. A few parts disagree with your own
+drawings or spec tables, and we'd like to know which one matches what ships:
+
+1. QF50XQF40 (KF50 to KF40 reducer): the drawing and spec table give an overall length of 1.70 in.
+   (43.18 mm). The STEP file and the 3D viewer are 0.130 in. (3.30 mm) shorter. Which length
+   ships?
+
+2. QF40-150-C (KF40 machined clamp): in the STEP file, the bottom of the clamp's inner groove
+   sits inside the radius of the KF40 flange rim (55 mm OD) across most of the clamp's width, so
+   the clamp as drawn could not close on two flanges. Your QF50-200-C file has the groove profile
+   we expect. Is the QF40-150-C file simplified, and can you share the groove dimensions?
+
+3. VZCUA38 (annealed copper gasket): the STEP file draws a gasket whose ID is 2.19 mm smaller than
+   the 39.19 mm on the part page and drawing. Please confirm the ID.
+
+4. C41411000 (pneumatic angle valve): the STEP file puts the top of the microswitch plug 1.69 mm
+   higher and the indicator cover 3.27 mm higher above the axial port face than the Edwards
+   manual's Table 2 (200.6 mm and 183.0 mm). Which matches current production?
+
+5. QF25-100-C (KF25 machined clamp): the STEP file draws the clamp ring as a thin-walled channel
+   with no V-groove. Is there a detailed model?
+
+6. These part pages offer no VacuCAD file: ASVQF25-24DC, KJL275808, MH-QF-B24, HCUU2528-175S4,
+   HSS25028125P-7. Is a STEP file available for any of them?
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

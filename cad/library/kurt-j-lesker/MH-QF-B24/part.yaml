@@ -22,8 +22,7 @@ reconstruction:
   volume_mm3: 38575.8
   uncertainty: 'measured on Lesker''s CAD: 0.01 mm (vertex levels) to 0.03 mm (sections); rules 0.3 to 0.5 mm'
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never
-    sign in'
+  vendor_step: "none offered: the part page has no VacuCAD file (checked signed in, 2026-12-11, issue 45; asked in the Lesker questions draft)"
   maker_mesh: https://www.lesker.com/inline3d/mh-qf-b24.iv3d (check only)
   own_model: build.py
 dimensions:
@@ -146,7 +145,5 @@ hand_offs:
   or widen the offset, and add the check
 render: render.png (cad/library/render_library.py at 915c5d0)
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign
-    in; a person with a lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/MH-QF-B24/ and list
-    it under vendor_cad.files (file, sha256, to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  terms: "No VacuCAD file: the part page offers none (checked signed in with Sterling's lesker.com account, 2026-12-11, issue 45); asked in the Lesker questions draft (outreach/growth/kurt-j-lesker-vacucad-questions.txt). If Lesker sends one, save it in cad/vendor-cache/kurt-j-lesker/MH-QF-B24/ and list it under vendor_cad.files (file, sha256, to_part_frame); build('auto') then returns it instead of the reconstruction"
   files: []

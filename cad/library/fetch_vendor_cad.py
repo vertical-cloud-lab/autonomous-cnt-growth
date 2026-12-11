@@ -42,8 +42,11 @@ def main(argv: list[str]) -> int:
         meta = yaml.safe_load((d / "part.yaml").read_text()) or {}
         for rec in (meta.get("vendor_cad") or {}).get("files") or []:
             out = libcad.cache_dir(d) / rec["file"]
-            if out.exists() and libcad.sha256(out) == rec.get("sha256"):
+            if out.exists() and libcad.sha256_matches(out, rec.get("sha256", "")):
                 print(f"cached  {libcad.ref_of(d)}/{rec['file']}")
+                continue
+            if not rec.get("url"):               # saved by hand behind a sign-in (Lesker): the private cache repo has it
+                print(f"manual  {libcad.ref_of(d)}/{rec['file']}: no public URL; clone cnt-vendor-cad into cad/vendor-cache/")
                 continue
             try:
                 data = get(rec["url"])

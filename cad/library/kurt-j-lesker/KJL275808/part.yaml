@@ -9,7 +9,7 @@ units: mm
 frame: KF40 sealing face at z = 0 facing -z, port stem along +z; sensor tube horizontal at z = 47.5 along x, display face
   toward -x (at x = -68.1), tube end toward +x; thumbwheel on the -y side
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  vendor_step: "none offered: the part page has no VacuCAD file (checked signed in, 2026-12-11, issue 45; asked in the Lesker questions draft)"
   drawing: KJLC 275i instruction manual, section 1.3 Dimensions (overall length, tube and head diameters, dimension A per
     fitting); Lesker's part page has no drawing (its drawing link returns a placeholder)
   photos: three Lesker product photos of the 275i (the 2.75 in. CF version, KJL275804; same head and tube)
@@ -100,7 +100,5 @@ fidelity:
     the thumbwheel''s function is unknown'
 render: render.png, made by cad/library/render_library.py
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in; a person with a
-    lesker.com account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/KJL275808/ and list it under vendor_cad.files (file, sha256,
-    to_part_frame); build(''auto'') then returns it instead of the reconstruction'
+  terms: "No VacuCAD file: the part page offers none (checked signed in with Sterling's lesker.com account, 2026-12-11, issue 45); asked in the Lesker questions draft (outreach/growth/kurt-j-lesker-vacucad-questions.txt). If Lesker sends one, save it in cad/vendor-cache/kurt-j-lesker/KJL275808/ and list it under vendor_cad.files (file, sha256, to_part_frame); build('auto') then returns it instead of the reconstruction"
   files: []

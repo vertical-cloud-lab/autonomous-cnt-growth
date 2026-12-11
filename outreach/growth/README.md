@@ -6,6 +6,7 @@ Drafts only. Nothing here has been sent; Sterling reviews and sends.
 |---|---|---|---|
 | [`heatwave-102746-stage-heater.txt`](heatwave-102746-stage-heater.txt) | HeatWave Labs sales and applications | G11 (102746-01, 101689-01, 2 x 101470-03, 101471-01) | The dash number and clip groove for the stem clamp, the recess and bore depths, use and life in 1 atm H2 with C2H4 (POC-302), the lead and stem temperature at the clamp (RISK-309), price and lead time |
 | [`accu-glass-stage-feedthrough.txt`](accu-glass-stage-feedthrough.txt) | Accu-Glass Products sales | G12 and its split lines (custom 100800, 100970, contacts, crimp tools, 100840, vented hardware and stock) | The three blind holes in the 100800, whether the 100970 ships with contacts, the 16 AWG crimp and its pull force (POC-302), the contact seats, the 100970's outline against its STEP, the 250 °C ratings in hydrogen, price and lead time |
+| [`kurt-j-lesker-vacucad-questions.txt`](kurt-j-lesker-vacucad-questions.txt) | Kurt J. Lesker technical support (issue 45, 2026-12-11) | growth G23, G39, G42, G43, G110, G116; in-situ C13, C31; the mechanical in-situ probe (QF50XQF40, QF40-150-C) | Which of Lesker's VacuCAD files or drawings matches what ships: QF50XQF40's length, QF40-150-C's groove, VZCUA38's ID, C41411000's heights, a detailed QF25-100-C, and STEP files for the five parts that offer none. CAD questions only: no quote and no order |
 
 ## Notes for Sterling (not part of the messages)
 

@@ -13,8 +13,15 @@ each file in its MANIFEST.md with the sha256 of the maker's download. For each f
 Nothing from the vendor file is written anywhere but part.yaml's file name, hash and transform. Run
 cad/library/check_fidelity.py afterwards to compare the reconstruction against the vendor geometry.
 
+2D drawings (DXF, DWG, PDF) are registered by name and hash only, with `kind: 2D drawing`: libcad never loads
+them as geometry. `--manifest` adds rows from another file in MANIFEST.md's table format, for files that are in
+the local cache but not yet in the private repo's MANIFEST.md (Lesker's VacuCAD files, issue 45). `--terms`
+and `--note` replace `vendor_cad.terms` and `cache_note` in every part.yaml written.
+
     /tmp/cadvenv/bin/python cad/library/register_vendor_cache.py                 # dry run, all files
     /tmp/cadvenv/bin/python cad/library/register_vendor_cache.py --write mcmaster-carr/91292A113
+    /tmp/cadvenv/bin/python cad/library/register_vendor_cache.py --manifest /tmp/lesker/MANIFEST-lesker.md \
+        --write --terms "..." --note "..." kurt-j-lesker/C6-0450
 """
 from __future__ import annotations
 
@@ -34,9 +41,15 @@ import libcad as L  # noqa: E402
 MANIFEST = L.CACHE / "MANIFEST.md"
 
 
-def manifest_rows() -> list[dict]:
+TWO_D = (".dxf", ".dwg", ".pdf")     # drawings: registered by hash, never loaded as geometry
+
+
+def manifest_rows(extra: list[Path] | None = None) -> list[dict]:
     rows = []
-    for line in MANIFEST.read_text().splitlines():
+    lines = MANIFEST.read_text().splitlines() if MANIFEST.exists() else []
+    for f in extra or []:
+        lines += Path(f).read_text().splitlines()
+    for line in lines:
         m = re.match(r"\|\s*([\w.-]+)\s*\|\s*([\w.-]+)\s*\|\s*`([^`]+)`\s*\|\s*([^|]*)\|\s*([0-9a-f]{64})\s*\|", line)
         if m:
             rows.append(dict(vendor=m[1], part=m[2], file=m[3], source=m[4].strip(), sha256=m[5]))
@@ -112,13 +125,13 @@ def _main(shape):
     return max(sols, key=lambda x: x.Volume()) if sols else shape
 
 
-def align(vendor_raw, drawn, n_iou: int = 200) -> dict:
+def align(vendor_raw, drawn, n_iou: int = 200, whole: bool = False) -> dict:
     """Best axis-aligned rotation and translation of the vendor file onto the reconstruction.
 
     Matches the largest solid of each (bounding-box sizes, then overlap), identity first on ties, and centers
     the two bodies' boxes. Reports the body's size error and overlap, and the whole file's box error.
     """
-    mv, md = _main(vendor_raw), _main(drawn)
+    mv, md = (vendor_raw, drawn) if whole else (_main(vendor_raw), _main(drawn))
     d = _bb(md)
     dl = [d[1] - d[0], d[3] - d[2], d[5] - d[4]]
     dc = [(d[0] + d[1]) / 2, (d[2] + d[3]) / 2, (d[4] + d[5]) / 2]
@@ -155,9 +168,12 @@ def align(vendor_raw, drawn, n_iou: int = 200) -> dict:
                 vendor_solids=len(vendor_raw.Solids()))
 
 
-def yaml_entry(fname: str, sha: str, tf: dict, surfaces_only: bool = False) -> str:
+def yaml_entry(fname: str, sha: str, tf: dict, surfaces_only: bool = False, build_kwargs: dict | None = None,
+               fidelity_only=None) -> str:
     rot = ", ".join(f"{{axis: {r['axis']}, deg: {r['deg']}}}" for r in tf["rotate"])
     parts = [f"file: {json.dumps(fname)}", f"sha256: {sha}"] + (["surfaces_only: true"] if surfaces_only else [])
+    if fidelity_only:     # compared, but build("auto") keeps the reconstruction (libcad.choose); the value says why
+        parts.append(f"fidelity_only: {json.dumps(fidelity_only)}")
     frame = []
     if tf["rotate"]:
         frame.append(f"rotate: [{rot}]")
@@ -165,39 +181,48 @@ def yaml_entry(fname: str, sha: str, tf: dict, surfaces_only: bool = False) -> s
         frame.append(f"translate: {tf['translate']}")
     if frame:
         parts.append("to_part_frame: {" + ", ".join(frame) + "}")
+    if build_kwargs:      # the reconstruction's variant that the file is compared with (check_fidelity.py)
+        parts.append("build_kwargs: {" + ", ".join(f"{k}: {json.dumps(v)}" for k, v in build_kwargs.items()) + "}")
     return "{" + ", ".join(parts) + "}"
 
 
-def write_entry(part_dir: Path, entry: str, note: str) -> str:
-    """Put the entry in part.yaml's vendor_cad.files, keeping the rest of the file."""
+def yaml_entry_2d(fname: str, sha: str) -> str:
+    return f"{{file: {json.dumps(fname)}, sha256: {sha}, kind: 2D drawing}}"
+
+
+def _set_key(blk: str, key: str, value: str) -> str:
+    """Replace (or add, first) a two-space-indented key of the vendor_cad block, with its continuation lines."""
+    m = re.search(rf"^  {key}:.*\n(?:    .*\n)*", blk, re.M)
+    line = f"  {key}: {json.dumps(value)}\n"
+    return blk[:m.start()] + line + blk[m.end():] if m else line + blk
+
+
+def write_entry(part_dir: Path, entry: str, note: str, terms: str | None = None) -> str:
+    """Put the entry in part.yaml's vendor_cad.files (appended, or replacing the same file's entry), keeping
+    the rest of the file. A block with terms only gets a cache_note and a files list."""
     f = part_dir / "part.yaml"
     s = f.read_text()
     flow = re.search(r"^vendor_cad: \{terms: (\"[^\"]*\"|'[^']*'), files: \[\]\}\s*$", s, re.M)
     if flow:
-        block = (f"vendor_cad:\n  terms: {flow[1]}\n  cache_note: {json.dumps(note)}\n"
-                 f"  files:\n    - {entry}\n")
-        s = s[:flow.start()] + block + s[flow.end() + 1:]
-    else:
-        m = re.search(r"^vendor_cad:\s*\n((?:[ \t]+.*\n|\s*\n)*)", s, re.M)
-        if not m:
-            raise ValueError(f"{f}: no vendor_cad block")
-        blk = m[1]
-        fm = re.search(r"^([ \t]+)files: \[\][^\n]*\n", blk, re.M)
-        if fm:
-            ind = fm[1]
-            new = f"{ind}cache_note: {json.dumps(note)}\n{ind}files:\n{ind}  - {entry}\n"
-            blk = blk[:fm.start()] + new + blk[fm.end():]
-        else:
-            fm = re.search(r"^([ \t]+)files:\s*\n", blk, re.M)
-            if not fm:
-                raise ValueError(f"{f}: vendor_cad has no files list")
-            ind = fm[1]
-            key = entry.split(",")[0]
-            lines = [ln for ln in blk.splitlines(keepends=True) if key not in ln]
-            blk = "".join(lines)
-            fm = re.search(r"^([ \t]+)files:\s*\n", blk, re.M)
-            blk = blk[:fm.end()] + f"{ind}  - {entry}\n" + blk[fm.end():]
-        s = s[:m.start(1)] + blk + s[m.end(1):]
+        s = s[:flow.start()] + f"vendor_cad:\n  terms: {flow[1]}\n" + s[flow.end() + 1:]
+    m = re.search(r"^vendor_cad:[ \t]*\n((?:[ \t]+.*\n)*)", s, re.M)
+    if not m:
+        raise ValueError(f"{f}: no vendor_cad block")
+    blk = m[1]
+    fm = re.search(r"^([ \t]+)files: \[\][^\n]*\n", blk, re.M)
+    if fm:
+        blk = blk[:fm.start()] + f"{fm[1]}cache_note: {json.dumps(note)}\n{fm[1]}files:\n" + blk[fm.end():]
+    elif not re.search(r"^[ \t]+files:\s*\n", blk, re.M):
+        blk += f"  cache_note: {json.dumps(note)}\n  files:\n"
+    fm = re.search(r"^([ \t]+)files:\s*\n((?:\1  - .*\n)*)", blk, re.M)
+    ind, key = fm[1], entry.split(",")[0]
+    items = [ln for ln in fm[2].splitlines(keepends=True) if key not in ln] + [f"{ind}  - {entry}\n"]
+    blk = blk[:fm.start(2)] + "".join(items) + blk[fm.end(2):]
+    if terms:
+        blk = _set_key(blk, "terms", terms)
+    if note and "cache_note:" in blk:
+        blk = _set_key(blk, "cache_note", note)
+    s = s[:m.start(1)] + blk + s[m.end(1):]
     f.write_text(s)
     return "written"
 
@@ -208,12 +233,19 @@ def main() -> int:
     ap.add_argument("--write", action="store_true", help="write the entries into part.yaml")
     ap.add_argument("--json", type=Path, help="write the alignment results (no vendor geometry) here")
     ap.add_argument("--iou-samples", type=int, default=200, help="0: match box sizes only (large vendor files)")
+    ap.add_argument("--manifest", type=Path, action="append", default=[],
+                    help="more rows in MANIFEST.md's table format (files cached here but not yet in the private repo)")
+    ap.add_argument("--whole", action="store_true",
+                    help="align the whole file on the whole reconstruction, not the largest solid of each "
+                         "(assemblies whose reconstruction has the same parts, like Lesker's fittings)")
+    ap.add_argument("--terms", help="replace vendor_cad.terms in every part.yaml written")
+    ap.add_argument("--note", help="the cache_note for every part.yaml written")
     a = ap.parse_args()
-    note = ("Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit "
-            "and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and "
-            "renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD).")
+    note = a.note or ("Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) "
+                      "for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it "
+                      "in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD).")
     results = []
-    for row in manifest_rows():
+    for row in manifest_rows(a.manifest):
         ref = f"{row['vendor']}/{row['part']}"
         if a.refs and ref not in a.refs:
             continue
@@ -226,22 +258,32 @@ def main() -> int:
             res["status"] = "sha256 differs from MANIFEST.md"
         elif not (part_dir / "build.py").exists():
             res["status"] = "no library folder"
+        elif f.suffix.lower() in TWO_D:              # a drawing: name and hash only
+            entry = yaml_entry_2d(Path(row["file"]).name, row["sha256"])
+            res["entry"] = entry
+            res["status"] = write_entry(part_dir, entry, note, a.terms) if a.write else "dry run (2D)"
         else:
             try:
                 mod = L.load_module(ref)
-                r = mod.build("drawing")
+                old = {x.get("file"): x for x in (L.info(part_dir).get("vendor_cad") or {}).get("files") or []
+                       if isinstance(x, dict)}
+                prev = old.get(Path(row["file"]).name) or {}   # hand-set keys are kept on re-registration
+                kw = prev.get("build_kwargs") or {}   # kept, and aligned with
+                r = mod.build("drawing", **kw)
                 drawn = (r[0] if isinstance(r, tuple) else r).val()
-                if not isinstance(drawn, cq.Shape) or len(drawn.Solids()) == 0:
+                if a.whole or not isinstance(drawn, cq.Shape) or len(drawn.Solids()) == 0:
                     drawn = cq.Compound.makeCompound([v for v in (r[0] if isinstance(r, tuple) else r).vals()
                                                       if isinstance(v, cq.Shape)])
                 raw = cq.Compound.makeCompound(L._import_cad(f))
-                tf = align(raw, drawn, a.iou_samples)
+                tf = align(raw, drawn, a.iou_samples, a.whole)
                 res.update(tf)
                 # a file with no solids (surfaces only) is kept for fidelity checks; build("auto") then keeps the
                 # reconstruction, since interference checks need solids (libcad.choose)
-                entry = yaml_entry(Path(row["file"]).name, row["sha256"], tf, surfaces_only=len(raw.Solids()) == 0)
+                entry = yaml_entry(Path(row["file"]).name, row["sha256"], tf,
+                                   surfaces_only=len(raw.Solids()) == 0 or bool(prev.get("surfaces_only")),
+                                   build_kwargs=kw, fidelity_only=prev.get("fidelity_only"))
                 res["entry"] = entry
-                res["status"] = write_entry(part_dir, entry, note) if a.write else "dry run"
+                res["status"] = write_entry(part_dir, entry, note, a.terms) if a.write else "dry run"
             except Exception as e:  # report and go on
                 res["status"] = f"error: {type(e).__name__}: {e}"[:300]
         results.append(res)
