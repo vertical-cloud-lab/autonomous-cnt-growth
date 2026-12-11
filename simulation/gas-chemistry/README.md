@@ -38,7 +38,8 @@ treatment that changed forest growth in Meshot et al. (2009) and Plata et al. (2
 2. **Where the window lies.** The useful range is a window of only 50 to 80 C of preheat setting.
    - At the BYU flow (700/500 sccm C2H4/H2, 1200 sccm), the gas reaching the cell matches what Plata's
      preheater produced at 860 C (forest growth rate 1.7 um/s) to 1040 C (9.1 um/s), measured.
-   - That needs a setting of 744 to 821 C with CRECK, or 785 to 870 C with AramcoMech.
+   - That needs a setting of 744 to 821 C with CRECK, 784 to 850 C with Norinaga-Deutschmann, or 785 to
+     870 C with AramcoMech.
    - At 200 sccm the same span sits at 674 to 849 C, depending on mechanism and species.
    - **So the 1000 C limit is ample. Set-point resolution, flow and gas analysis matter more than the top
      temperature.**
@@ -46,7 +47,7 @@ treatment that changed forest growth in Meshot et al. (2009) and Plata et al. (2
    gas 1.7 to 3.4 s old at the substrate), set the preheater to:
    - **768 to 809 C at 1200 sccm**;
    - **702 to 757 C at 200 sccm**.
-   - Both mechanisms agree within about 10 C here, because each is compared with itself.
+   - The three mechanisms tried here agree within about 10 C, because each is compared with itself.
    - So the missing 1 s of REQ-302 is made up by about 20 to 60 C more preheat. It does not need a
      longer furnace (a proposed revision is in [`HANDOFF.md`](HANDOFF.md)).
 4. **What drives the spread.** At 750 C two steps in series make most of the methane:
@@ -254,12 +255,12 @@ Plata's measured preheater output at 860, 920 and 1040 C (thesis Ch. 4 Fig. 3; t
 et al. 2010 Fig. 2 and Meshot et al. 2009 Fig. 2b) is the target. The table gives the preheat setting
 of this instrument at which each species first reaches that level:
 
-| Species | Plata, 860 → 1040 C (measured) | 1200 sccm, CRECK | 1200 sccm, AramcoMech | 200 sccm, CRECK | 200 sccm, AramcoMech |
-|---|---|---|---|---|---|
-| methane | 1,140 → 16,900 ppm | 744 → 792 C | 785 → 826 C | 674 → 718 C | 719 → 758 C |
-| vinylacetylene | 82 → 140 ppm | 764 → 770 C | 814 → 819 C | 715 → 722 C | 765 → 771 C |
-| benzene | 74 → 1,510 ppm | 765 → 808 C | 807 → 848 C | 691 → 728 C | 753 → 792 C |
-| propyne | 58 → 473 ppm | 765 → 821 C | 804 → 870 C | 708 → never | 753 → 849 C |
+| Species | Plata, 860 → 1040 C (measured) | 1200 sccm, CRECK | 1200 sccm, AramcoMech | 1200 sccm, Norinaga | 200 sccm, CRECK | 200 sccm, AramcoMech | 200 sccm, Norinaga |
+|---|---|---|---|---|---|---|---|
+| methane | 1,140 → 16,900 ppm | 744 → 792 C | 785 → 826 C | 791 → 837 C | 674 → 718 C | 719 → 758 C | 733 → 772 C |
+| vinylacetylene | 82 → 140 ppm | 764 → 770 C | 814 → 819 C | 792 → 798 C | 715 → 722 C | 765 → 771 C | 738 → 745 C |
+| benzene | 74 → 1,510 ppm | 765 → 808 C | 807 → 848 C | 805 → 850 C | 691 → 728 C | 753 → 792 C | 748 → 794 C |
+| propyne | 58 → 473 ppm | 765 → 821 C | 804 → 870 C | 784 → 838 C | 708 → never | 753 → 849 C | 727 → never |
 
 - Plata's preheater made relatively more propyne than this one does at the same methane: 30 to 40 ms
   at 1040 C against about 0.8 s at 790 C.
@@ -271,7 +272,8 @@ of this instrument at which each species first reaches that level:
 **Hot-wall equivalence** (`out/dose/hotwall_equivalence.csv`): BYU's published recipe (Sypherd 2019,
 338/311 sccm at 750 C, 3.4 s through a 30 cm zone per [`../reactor/`](../reactor/)) gives the gas 1.7 s
 at the zone center. This preheater matches that gas at 768 to 786 C (1200 sccm) or 702 to 741 C
-(200 sccm), and the full 3.4 s at 779 to 809 C or 725 to 757 C (both mechanisms, four species).
+(200 sccm), and the full 3.4 s at 779 to 809 C or 725 to 757 C (three mechanisms, four species;
+Norinaga-Deutschmann falls inside every range).
 
 ### Flow, H2, water, O2, substrate zone and other recipes (CRECK)
 
@@ -342,7 +344,8 @@ at 750 C and shrinks above 850 C (sweep S1); measuring the gas removes it.
 ### Why the mechanisms disagree at 750 C (`scripts/sensitivity.py`, `out/sensitivity/`)
 
 The analysis is a brute-force doubling of each of the 40 most active rates plus the initiation steps,
-in an isothermal batch at 750 C for 0.83 s with the BYU feed. Both mechanisms put the largest
+in an isothermal batch at 750 C for 0.83 s with the BYU feed, for CRECK and AramcoMech (the two with
+full C4 chemistry; Norinaga-Deutschmann lacks the first step below). Both put the largest
 sensitivities on the same few reactions. Rate constants are compared at 1023 K in the direction of
 CRECK's net flux, duplicate reactions summed:
 

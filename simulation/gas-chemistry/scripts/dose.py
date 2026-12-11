@@ -10,7 +10,7 @@ be read with an assumed scale. Those measured partial pressures are the targets.
 For this instrument, the preheat setting is swept in 25 C steps for two flows of the BYU feed (1200 sccm,
 the REQ-302 flow, and 200 sccm, MTI's limit for the quartz tube) and for Plata's own feed (70/330 scaled to
 400 sccm), with CRECK and AramcoMech 3.0 (the two mechanisms that bracket the measurements at 710-770 C,
-validation V3). The gas compared is the gas leaving the tube (X_exit, what reaches the cell), as Plata
+validation V3) and the Norinaga-Deutschmann carbon-CVD mechanism as a third opinion. The gas compared is the gas leaving the tube (X_exit, what reaches the cell), as Plata
 sampled after the preheater. The output is the preheat setting at which each species first reaches each
 published level.
 
@@ -40,7 +40,7 @@ CONDITIONS = {
     "BYU feed 200 sccm": {"C2H4": 700.0 / 6, "H2": 500.0 / 6},
     "Plata feed 400 sccm": {"C2H4": 70.0, "H2": 330.0},
 }
-MECHS = ["creck", "aramco3"]
+MECHS = ["creck", "aramco3", "norinaga"]
 SPECIES = {"methane": "CH4", "1-buten-3-yne": "C4H4", "benzene": "C6H6", "propyne": "propyne",
            "1,3-butadiene": "C4H6", "propene": "C3H6"}
 
@@ -121,11 +121,12 @@ def main():
                 jobs.append(dict(SW.BASE, mech=mech, feed=feed, t_pre=t, condition=cname))
     t0 = time.time()
     cache = OUT / "dose_sweep.json"
-    if cache.exists() and not a.rerun:
-        res = json.loads(cache.read_text())["results"]
-    else:
+    res = json.loads(cache.read_text())["results"] if cache.exists() and not a.rerun else []
+    have = {r["case"]["mech"] for r in res}
+    todo = [j for j in jobs if j["mech"] not in have]  # mechanisms missing from the cache are added
+    if todo:
         with ProcessPoolExecutor(a.workers) as ex:
-            res = list(ex.map(SW.run_one, jobs))
+            res += list(ex.map(SW.run_one, todo))
         cache.write_text(json.dumps({"results": res, "wall_s": time.time() - t0}, indent=1, default=float))
     tg = targets()
     rows = []
