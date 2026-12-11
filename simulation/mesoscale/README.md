@@ -1,6 +1,6 @@
 # Run 9: mesoscale forest mechanics and population growth-termination models
 
-**Status (2026-12-11):** simulation wave run 9 on PR 42, done on a 4-vCPU GitHub runner in about 5.4 h (05:21 to about 10:45 UTC).
+**Status (2026-12-11):** simulation wave run 9 on PR 42, done on a 4-vCPU GitHub runner in about 4.9 h (05:21 to about 10:15 UTC).
 Nothing here is validated on this instrument, which does not exist yet. Every figure is labeled
 "simulation", and the fitted curves are published data digitized here. Changes needed outside this
 folder are in [`HANDOFF.md`](HANDOFF.md).

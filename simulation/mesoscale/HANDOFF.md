@@ -107,5 +107,5 @@ force prefactor, `read_restart` angle units, `single()`). If Sterling wants to s
   exact three-point fit gives about 0.013 MPa, untested).
 - **Next:** Sterling hands `simulation/orc/mesocnt-forest/` phase 1 to a byu-vcl ORC run; Sterling and
   Rob decide the REQ-404 basis and the REQ-501/504 punch rule.
-- **Time:** agent about 5.4 h (05:21 to about 10:45 UTC) on literature, validation, simulation and writing; person hands-on 0 h.
+- **Time:** agent about 4.9 h (05:21 to about 10:15 UTC) on literature, validation, simulation and writing; person hands-on 0 h.
 ```
