@@ -1,6 +1,6 @@
 # CAD report: mechanical testing module, revision B (vendor part library)
 
-Built by `design/mechanical/cad/model.py --cad own` at commit `db29cdf` (the commit before these outputs).
+Built by `design/mechanical/cad/model.py --cad own` at commit `2ed1729` (the commit before these outputs).
 Bought parts come from `cad/library/` (see `../LIBRARY.md`); the reactor is a placeholder for the growth child's.
 Units: millimeters.
 
@@ -14,16 +14,16 @@ Units: millimeters.
 | kf_clamp_j1 | insitu | aluminum 6061 | 32.20 | 86.9 | kurt-j-lesker/QF40-150-C | kurt-j-lesker/QF40-150-C |
 | kf_ring_j2 | insitu | stainless 304 | 2.74 | 21.9 | kurt-j-lesker/QF50-200-SRV | kurt-j-lesker/QF50-200-SRV |
 | kf_oring_j2 | insitu | bought | 4.29 | not modeled | kurt-j-lesker/QF50-200-SRV | kurt-j-lesker/QF50-200-SRV |
-| kf_clamp_j2 | insitu | aluminum 6061 | 62.98 | 170.0 | kurt-j-lesker/QF50-200-C | kurt-j-lesker/QF50-200-C |
+| kf_clamp_j2 | insitu | aluminum 6061 | 63.08 | 170.3 | kurt-j-lesker/QF50-200-C | kurt-j-lesker/QF50-200-C |
 | kf_ring_j3 | insitu | stainless 304 | 2.74 | 21.9 | kurt-j-lesker/QF50-200-SRV | kurt-j-lesker/QF50-200-SRV |
 | kf_oring_j3 | insitu | bought | 4.29 | not modeled | kurt-j-lesker/QF50-200-SRV | kurt-j-lesker/QF50-200-SRV |
-| kf_clamp_j3 | insitu | aluminum 6061 | 62.98 | 170.0 | kurt-j-lesker/QF50-200-C | kurt-j-lesker/QF50-200-C |
+| kf_clamp_j3 | insitu | aluminum 6061 | 63.08 | 170.3 | kurt-j-lesker/QF50-200-C | kurt-j-lesker/QF50-200-C |
 | kf_ring_j4 | insitu | stainless 304 | 1.47 | 11.7 | kurt-j-lesker/QF40-150-SRV | kurt-j-lesker/QF40-150-SRV |
 | kf_oring_j4 | insitu | bought | 3.34 | not modeled | kurt-j-lesker/QF40-150-SRV | kurt-j-lesker/QF40-150-SRV |
 | kf_clamp_j4 | insitu | aluminum 6061 | 32.20 | 86.9 | kurt-j-lesker/QF40-150-C | kurt-j-lesker/QF40-150-C |
 | kf_ring_j5 | insitu | stainless 304 | 2.74 | 21.9 | kurt-j-lesker/QF50-200-SRV | kurt-j-lesker/QF50-200-SRV |
 | kf_oring_j5 | insitu | bought | 4.29 | not modeled | kurt-j-lesker/QF50-200-SRV | kurt-j-lesker/QF50-200-SRV |
-| kf_clamp_j5 | insitu | aluminum 6061 | 62.98 | 170.0 | kurt-j-lesker/QF50-200-C | kurt-j-lesker/QF50-200-C |
+| kf_clamp_j5 | insitu | aluminum 6061 | 63.08 | 170.3 | kurt-j-lesker/QF50-200-C | kurt-j-lesker/QF50-200-C |
 | kf_ring_j6 | insitu | stainless 304 | 1.47 | 11.7 | kurt-j-lesker/QF40-150-SRV | kurt-j-lesker/QF40-150-SRV |
 | kf_oring_j6 | insitu | bought | 3.34 | not modeled | kurt-j-lesker/QF40-150-SRV | kurt-j-lesker/QF40-150-SRV |
 | kf_clamp_j6 | insitu | aluminum 6061 | 32.20 | 86.9 | kurt-j-lesker/QF40-150-C | kurt-j-lesker/QF40-150-C |
@@ -31,13 +31,13 @@ Units: millimeters.
 | probe_kf_tee | insitu | stainless 304 | 73.22 | 585.8 | kurt-j-lesker/QF50-200-T | kurt-j-lesker/QF50-200-T |
 | probe_reducer_bellows | insitu | stainless 304 | 27.34 | 218.7 | kurt-j-lesker/QF50XQF40 | kurt-j-lesker/QF50XQF40 |
 | probe_reducer_branch | insitu | stainless 304 | 27.34 | 218.7 | kurt-j-lesker/QF50XQF40 | kurt-j-lesker/QF50XQF40 |
-| probe_feedthrough | insitu | stainless 304 | 11.63 | 93.0 | accu-glass/100201 | accu-glass/100201 |
-| probe_vac_cable | insitu | PEEK | 4.75 | 6.2 | accu-glass/100330 | accu-glass/100330 |
+| probe_feedthrough | insitu | stainless 304 | 11.41 | 91.3 | accu-glass/100201 | accu-glass/100201 |
+| probe_vac_cable | insitu | PEEK | 5.66 | 7.4 | accu-glass/100330 | accu-glass/100330 |
 | probe_air_cable | insitu | bought | 21.01 | not modeled | accu-glass/101040 | accu-glass/101040 |
 | probe_bellows | insitu | stainless 304 | 156.24 | 1249.9 | accu-glass/112056 | accu-glass/112056 |
 | probe_push_pad | insitu | stainless 304 | 9.74 | 77.9 | XM1 (custom: push pad) | drawn here |
 | probe_return_spring | insitu | stainless 304 | 3.14 | 25.1 | mcmaster-carr/1986K22 | mcmaster-carr/1986K22 (envelope: coil OD/ID) |
-| probe_stage | insitu | bought | 137.05 | not modeled | thorlabs/DRV225 | thorlabs/DRV225 |
+| probe_stage | insitu | bought | 136.95 | not modeled | thorlabs/DRV225 | thorlabs/DRV225 |
 | probe_frame | insitu | aluminum 6061 | 312.33 | 843.3 | XM1 (custom: probe frame) | drawn here |
 | screw_drv_1 | insitu | stainless 18-8 | 0.64 | 5.1 | SH4MS40 | thorlabs/SH4MS40 |
 | screw_drv_2 | insitu | stainless 18-8 | 0.64 | 5.1 | SH4MS40 | thorlabs/SH4MS40 |
@@ -64,17 +64,17 @@ Units: millimeters.
 | reed_reference | insitu | stainless 304 | 0.01 | 0.0 | M40 | drawn here |
 | forest_reed | insitu | CNT forest | 0.01 | 0.0 | specimen | drawn here |
 | reed_sensor | insitu | bought | 130.00 | not modeled | M36 | drawn here |
-| probe_thermocouple | insitu | Inconel 600 | 3.81 | 32.2 | omega/KMQIN-062U-24 | omega/KMQIN-062U-24 |
+| probe_thermocouple | insitu | Inconel 600 | 3.80 | 32.2 | omega/KMQIN-062U-24 | omega/KMQIN-062U-24 |
 | probe_tc_jack | insitu | glass-filled nylon | 3.07 | not modeled | M26b | omega/KMQIN-062U-24 jack() (SMPW-K-F) |
 | probe_tc_leads | insitu | Kapton-insulated type K wire | 0.52 | not modeled | M26b (its two leads, spliced to two M23b conductors) | drawn here |
-| atline_base | atline | aluminum 6061 | 2210.03 | 5967.1 | thorlabs/MB3060/M | thorlabs/MB3060_M |
+| atline_base | atline | aluminum 6061 | 2204.73 | 5952.8 | thorlabs/MB3060/M | thorlabs/MB3060_M |
 | iso_feet | atline | bought | 57.04 | not modeled | thorlabs/AV4/M | thorlabs/AV4_M |
 | screw_specimen_riser_1 | atline | stainless 18-8 | 0.96 | 7.7 | SH6MS20 | thorlabs/SH6MS20 |
 | screw_specimen_riser_2 | atline | stainless 18-8 | 0.96 | 7.7 | SH6MS20 | thorlabs/SH6MS20 |
-| specimen_riser | atline | aluminum 6061 | 157.10 | 424.2 | XM1 (custom: specimen riser) | drawn here |
-| kinematic_base | atline | stainless 304 | 3.51 | 28.1 | thorlabs/KB25/M | thorlabs/KB25_M |
+| specimen_riser | atline | aluminum 6061 | 157.11 | 424.2 | XM1 (custom: specimen riser) | drawn here |
+| kinematic_base | atline | stainless 304 | 3.50 | 28.0 | thorlabs/KB25/M | thorlabs/KB25_M |
 | screw_kb_base | atline | stainless 18-8 | 0.26 | 2.1 | SH4MS10 | thorlabs/SH4MS10 |
-| specimen_carrier | atline | stainless 304 | 6.25 | 50.0 | M16 (KB25/M) + XM1 (carrier disc) + SH4MS06 | drawn here |
+| specimen_carrier | atline | stainless 304 | 6.23 | 49.8 | M16 (KB25/M) + XM1 (carrier disc) + SH4MS06 | drawn here |
 | substrate_atline | atline | silicon | 0.03 | 0.1 | specimen | drawn here |
 | forest_atline | atline | CNT forest | 0.00 | 0.0 | specimen | drawn here |
 | atline_punch | atline | alumina | 0.04 | 0.1 | M25 | drawn here |
@@ -84,7 +84,7 @@ Units: millimeters.
 | screw_cell_atline | atline | stainless 18-8 | 0.26 | 2.1 | 92196A151 | mcmaster-carr/92196A151 |
 | atline_cell_bracket | atline | aluminum 6061 | 4.56 | 12.3 | XM1 (custom: cell bracket) | drawn here |
 | screw_piezo_tip | atline | stainless 18-8 | 0.17 | 1.3 | 92196A146 | mcmaster-carr/92196A146 |
-| atline_piezo | atline | bought | 6.83 | not modeled | thorlabs/PAS005 | thorlabs/PAS005 |
+| atline_piezo | atline | bought | 6.66 | not modeled | thorlabs/PAS005 | thorlabs/PAS005 |
 | atline_z_stage | atline | bought | 107.88 | not modeled | thorlabs/MTS25/M-Z8 | thorlabs/MTS25_M-Z8 |
 | atline_arm | atline | aluminum 6061 | 28.39 | 76.7 | XM1 (custom: arm) | drawn here |
 | screw_piezo_base | atline | stainless 18-8 | 0.20 | 1.6 | 92196A148 | mcmaster-carr/92196A148 |
@@ -106,25 +106,25 @@ Units: millimeters.
 | screw_laser_2 | atline | stainless 18-8 | 0.51 | 4.1 | SH4MS30 | thorlabs/SH4MS30 |
 | screw_laser_bracket_1 | atline | stainless 18-8 | 0.34 | 2.7 | SH4MS16 | thorlabs/SH4MS16 |
 | screw_laser_bracket_2 | atline | stainless 18-8 | 0.34 | 2.7 | SH4MS16 | thorlabs/SH4MS16 |
-| screw_atline_column_1 | atline | stainless 18-8 | 0.85 | 6.8 | SH6MS16 | thorlabs/SH6MS16 |
-| screw_atline_column_2 | atline | stainless 18-8 | 0.85 | 6.8 | SH6MS16 | thorlabs/SH6MS16 |
-| screw_atline_column_3 | atline | stainless 18-8 | 0.85 | 6.8 | SH6MS16 | thorlabs/SH6MS16 |
-| screw_atline_column_4 | atline | stainless 18-8 | 0.85 | 6.8 | SH6MS16 | thorlabs/SH6MS16 |
+| screw_atline_column_1 | atline | stainless 18-8 | 0.84 | 6.7 | SH6MS16 | thorlabs/SH6MS16 |
+| screw_atline_column_2 | atline | stainless 18-8 | 0.84 | 6.7 | SH6MS16 | thorlabs/SH6MS16 |
+| screw_atline_column_3 | atline | stainless 18-8 | 0.84 | 6.7 | SH6MS16 | thorlabs/SH6MS16 |
+| screw_atline_column_4 | atline | stainless 18-8 | 0.84 | 6.7 | SH6MS16 | thorlabs/SH6MS16 |
 | atline_column | atline | aluminum 6061 | 905.54 | 2445.0 | XM1 (custom: column) | drawn here |
-| atline_lens | atline | bought | 117.05 | not modeled | edmund-optics/63-729 | edmund-optics/63-729 |
+| atline_lens | atline | bought | 117.07 | not modeled | edmund-optics/63-729 | edmund-optics/63-729 |
 | atline_camera | atline | bought | 22.69 | not modeled | thorlabs/CS165MU/M + SM1A10Z | thorlabs/CS165MU_M |
-| screw_camera_mount_1 | atline | stainless 18-8 | 0.85 | 6.8 | SH6MS16 | thorlabs/SH6MS16 |
-| screw_camera_mount_2 | atline | stainless 18-8 | 0.85 | 6.8 | SH6MS16 | thorlabs/SH6MS16 |
+| screw_camera_mount_1 | atline | stainless 18-8 | 0.84 | 6.7 | SH6MS16 | thorlabs/SH6MS16 |
+| screw_camera_mount_2 | atline | stainless 18-8 | 0.84 | 6.7 | SH6MS16 | thorlabs/SH6MS16 |
 | camera_mount | atline | aluminum 6061 | 26.67 | 72.0 | XM1 (custom: camera bracket) | drawn here |
-| screw_camera | atline | stainless 18-8 | 0.68 | 5.4 | SH6MS10 | thorlabs/SH6MS10 |
-| screw_lens_mount_1 | atline | stainless 18-8 | 0.85 | 6.8 | SH6MS16 | thorlabs/SH6MS16 |
-| screw_lens_mount_2 | atline | stainless 18-8 | 0.85 | 6.8 | SH6MS16 | thorlabs/SH6MS16 |
+| screw_camera | atline | stainless 18-8 | 0.67 | 5.4 | SH6MS10 | thorlabs/SH6MS10 |
+| screw_lens_mount_1 | atline | stainless 18-8 | 0.84 | 6.7 | SH6MS16 | thorlabs/SH6MS16 |
+| screw_lens_mount_2 | atline | stainless 18-8 | 0.84 | 6.7 | SH6MS16 | thorlabs/SH6MS16 |
 | lens_mount | atline | aluminum 6061 | 58.57 | 158.1 | XM1 (custom: lens clamp) | drawn here |
 | screw_lens_clamp | atline | stainless 18-8 | 0.34 | 2.7 | SH4MS16 | thorlabs/SH4MS16 |
-| atline_collimator | atline | bought | 132.58 | not modeled | thorlabs/SM2F32-A | thorlabs/SM2F32-A |
+| atline_collimator | atline | bought | 133.31 | not modeled | thorlabs/SM2F32-A | thorlabs/SM2F32-A |
 | atline_backlight | atline | bought | 29.03 | not modeled | thorlabs/M530L4 | thorlabs/M530L4 |
-| screw_backlight_mount_1 | atline | stainless 18-8 | 0.85 | 6.8 | SH6MS16 | thorlabs/SH6MS16 |
-| screw_backlight_mount_2 | atline | stainless 18-8 | 0.85 | 6.8 | SH6MS16 | thorlabs/SH6MS16 |
+| screw_backlight_mount_1 | atline | stainless 18-8 | 0.84 | 6.7 | SH6MS16 | thorlabs/SH6MS16 |
+| screw_backlight_mount_2 | atline | stainless 18-8 | 0.84 | 6.7 | SH6MS16 | thorlabs/SH6MS16 |
 | backlight_mount | atline | aluminum 6061 | 127.15 | 343.3 | XM1 (custom: backlight cradle) | drawn here |
 | backlight_cap | atline | aluminum 6061 | 60.88 | 164.4 | XM1 (custom: backlight cradle cap) | drawn here |
 | screw_backlight_cap_1 | atline | stainless 18-8 | 0.34 | 2.7 | SH4MS16 | thorlabs/SH4MS16 |
@@ -136,11 +136,11 @@ Units: millimeters.
 
 | Check | Result | Detail |
 |---|---|---|
-| interference, retracted (127 parts, 8001 pairs) | pass | no overlap (thread engagement and listed contacts: 1408.0 mm3) |
-| interference, loaded (127 parts, 8001 pairs) | pass | no overlap (thread engagement and listed contacts: 1409.3 mm3) |
+| interference, retracted (127 parts, 8001 pairs) | pass | no overlap (thread engagement and listed contacts: 1312.4 mm3) |
+| interference, loaded (127 parts, 8001 pairs) | pass | no overlap (thread engagement and listed contacts: 1313.7 mm3) |
 | loaded: in-situ punch is in the forest | pass | 0.2356 mm3 (intended) |
 | loaded: at-line punch compresses the forest | pass | 1.115 mm3 (intended) |
-| interference, transfer (127 parts, 8001 pairs) | pass | no overlap (thread engagement and listed contacts: 1408.0 mm3) |
+| interference, transfer (127 parts, 8001 pairs) | pass | no overlap (thread engagement and listed contacts: 1312.4 mm3) |
 | moving probe clears the tee, reducers, thermocouple, its jack and leads over the DRV225's reach | pass | closest 2.55 mm (probe_cell_plate to probe_kf_tee at stroke 0.0 mm); stroke 0 to 13.5 mm (limit 2.5 mm, agent-proposed) |
 | KF joints: each clamp bears on both flange tapers, each ring sits in both flanges | pass | 6 joints, all within 0.3 mm |
 | pushrod clears the reference sheath | pass | 2.00 mm (limit 1.0 mm, agent-proposed) |

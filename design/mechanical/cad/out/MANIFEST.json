@@ -1,6 +1,6 @@
 {
   "generated_utc": "2026-12-11T02:51:12Z",
-  "git_commit": "79cb3ee9d5f7beb27c75a74a2ef3ccfa3c11629c",
+  "git_commit": "4c09fc1b9ffa30d4124a28ada3c7c5b72ff06bc6",
   "git_dirty": false,
   "sources": [
     "design/mechanical/cad/model.py",
@@ -59,13 +59,13 @@
     },
     {
       "path": "library_fidelity.md",
-      "bytes": 4236,
-      "sha256": "24fb145c57cb29e9b1e09d0c9acf77184a09f34e27bad12a1ac074aae6a57b46"
+      "bytes": 4193,
+      "sha256": "388ffd3e529785e949fe928fdc2ecb25d90e1d1ea0da1a380a17fcfb5691be0e"
     },
     {
       "path": "mechanical_module_revB.step.gz",
-      "bytes": 3310593,
-      "sha256": "c7b43b3ef3718cff0d502ef17d7e24d066beca26cab0a49458b69834e704b807"
+      "bytes": 3655332,
+      "sha256": "5a9fd642b086b4af17299cf4b25e1c8e9efd3f772c1c5a3f6df4320c411f7a75"
     },
     {
       "path": "overview.png",
@@ -80,7 +80,7 @@
     {
       "path": "report.md",
       "bytes": 19493,
-      "sha256": "10fd5be3300b5615f2393ed7e4b3c75c366197bc86eed86b8b6d0096e4136537"
+      "sha256": "a49e0b8439c0318549f66f0abf3eff2c7db3d3fc06f49d1f4d2d5e3d17142af7"
     },
     {
       "path": "turntable.mp4",
@@ -91,5 +91,5 @@
   "not_redone": {
     "library_fidelity.md": "check_library.py was not re-run into the repo: it loads the cached vendor STEP files (some vendor() readers ignore CNT_VENDOR_CAD), and libcad refuses in-repo writes after that. Only the own-reconstruction columns of the rows for QF40-150-C, QF40-150-SRV, QF50-200-C, QF50-200-SRV, GSO-100 and KMQIN-062U-24 were updated, from each part's build('drawing') bounding box; the vendor columns are as check_library.py wrote them at 63a128e"
   },
-  "rewritten": "manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at f7546bb, not regenerated: cad/library changed since only in part.yaml records (KF/ISO datum notes, vendor-cache entries, fidelity notes), libcad's vendor-file path (unused under CNT_VENDOR_CAD=off), the cache registration tool and parts these outputs do not use (TDK-Lambda Z20-10-U, Omron E5CC, Agilent IDP-3). Manifest rewritten at f6e5b7a: since 850b8bf only cad/library/MANUAL_DOWNLOADS.md changed among the sources (documentation that no output reads)"
+  "rewritten": "manifest rewritten at 4c09fc1 (issue 48): report.md, parts.txt and the STEP regenerated with model.py --out, library_fidelity.md with check_library.py (CNT_VENDOR_CAD=off for the model; every check passes, no overlap); the renders and animations are kept: the parts in view moved at most 0.10 mm (Lesker KF50 and KF40 parts, Thorlabs, the Accu-Glass 9D-K40 now with its vacuum-side jackscrew holes); earlier: manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at f7546bb, not regenerated: cad/library changed since only in part.yaml records (KF/ISO datum notes, vendor-cache entries, fidelity notes), libcad's vendor-file path (unused under CNT_VENDOR_CAD=off), the cache registration tool and parts these outputs do not use (TDK-Lambda Z20-10-U, Omron E5CC, Agilent IDP-3). Manifest rewritten at f6e5b7a: since 850b8bf only cad/library/MANUAL_DOWNLOADS.md changed among the sources (documentation that no output reads)"
 }

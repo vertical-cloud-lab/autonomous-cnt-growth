@@ -5,21 +5,21 @@ Our reconstruction (`own()`, what `model.py --cad own` uses) against the maker's
 | Part | Own x, y, z | Vendor x, y, z | Worst axis (%) | Center offset (mm) | Volume own/vendor (%) | Result |
 |---|---|---|---|---|---|---|
 | accu-glass/112056 | 54.86 x 54.86 x 313.94 | 54.86 x 54.86 x 313.70 | 0.08 | 0.12 | 111 | pass |
-| accu-glass/100201 | 54.86 x 54.86 x 14.99 | 54.86 x 54.86 x 14.71 | 1.90 | 0.14 | 102 | pass |
-| accu-glass/100791 | 54.86 x 54.86 x 14.99 | 54.86 x 54.86 x 14.71 | 1.90 | 0.14 | 102 | pass |
+| accu-glass/100201 | 54.86 x 54.86 x 14.99 | 54.86 x 54.86 x 14.71 | 1.90 | 0.14 | 100 | pass |
+| accu-glass/100791 | 54.86 x 54.86 x 14.99 | 54.86 x 54.86 x 14.71 | 1.90 | 0.14 | 100 | pass |
 | accu-glass/100330 | 32.00 x 12.19 x 78.29 |  |  |  |  | no vendor CAD (see part.yaml) |
 | accu-glass/101040 | 31.00 x 16.00 x 130.00 |  |  |  |  | no vendor CAD (see part.yaml) |
-| kurt-j-lesker/QF50-200-T | 74.93 x 107.57 x 140.21 |  |  |  |  | no vendor CAD (see part.yaml) |
-| kurt-j-lesker/QF50XQF40 | 74.93 x 74.93 x 43.18 |  |  |  |  | no vendor CAD (see part.yaml) |
-| kurt-j-lesker/QF40-150-C | 72.33 x 97.11 x 16.43 |  |  |  |  | no vendor CAD (see part.yaml) |
-| kurt-j-lesker/QF40-150-SRV | 54.38 x 54.38 x 8.00 |  |  |  |  | no vendor CAD (see part.yaml) |
-| kurt-j-lesker/QF50-200-C | 91.97 x 120.77 x 20.00 |  |  |  |  | no vendor CAD (see part.yaml) |
-| kurt-j-lesker/QF50-200-SRV | 68.01 x 68.01 x 8.00 |  |  |  |  | no vendor CAD (see part.yaml) |
+| kurt-j-lesker/QF50-200-T | 74.93 x 107.57 x 140.21 |  |  |  |  | no vendor CAD cached |
+| kurt-j-lesker/QF50XQF40 | 74.93 x 74.93 x 43.18 |  |  |  |  | no vendor CAD cached |
+| kurt-j-lesker/QF40-150-C | 72.33 x 97.11 x 16.43 |  |  |  |  | no vendor CAD cached |
+| kurt-j-lesker/QF40-150-SRV | 54.38 x 54.38 x 8.00 |  |  |  |  | no vendor CAD cached |
+| kurt-j-lesker/QF50-200-C | 92.00 x 120.77 x 20.00 |  |  |  |  | no vendor CAD cached |
+| kurt-j-lesker/QF50-200-SRV | 68.01 x 68.01 x 8.00 |  |  |  |  | no vendor CAD cached |
 | transducer-techniques/GSO-100 | 59.29 x 23.01 x 16.00 |  |  |  |  | no vendor CAD (see part.yaml) |
 | omega/KMQIN-062U-24 | 17.02 x 8.28 x 644.55 |  |  |  |  | no vendor CAD (see part.yaml) |
-| thorlabs/DRV225 | 161.90 x 35.00 x 77.46 | 162.10 x 35.00 x 77.46 | 0.12 | 0.10 | 114 | pass |
+| thorlabs/DRV225 | 162.00 x 35.00 x 77.46 | 162.10 x 35.00 x 77.46 | 0.06 | 0.05 | 114 | pass |
 | thorlabs/MTS25/M-Z8 | 137.45 x 43.00 x 22.04 | 137.45 x 43.00 x 22.04 | 0.02 | 0.00 | 318 | pass |
-| thorlabs/PAS005 | 12.70 x 23.58 x 60.00 | 12.70 x 23.58 x 60.00 | 0.00 | 0.00 | 190 | pass |
+| thorlabs/PAS005 | 12.70 x 23.58 x 60.00 | 12.70 x 23.58 x 60.00 | 0.00 | 0.00 | 185 | pass |
 | thorlabs/KB25/M | 25.00 x 25.00 x 12.66 | 24.99 x 24.99 x 12.66 | 0.03 | 0.00 | 100 | pass |
 | thorlabs/MB3060/M | 600.00 x 300.00 x 12.70 | 600.00 x 300.00 x 12.70 | 0.00 | 0.00 | 100 | pass |
 | thorlabs/AV4/M | 27.00 x 27.00 x 25.40 | 27.00 x 27.00 x 25.40 | 0.00 | 0.00 | 100 | pass |
@@ -27,11 +27,11 @@ Our reconstruction (`own()`, what `model.py --cad own` uses) against the maker's
 | thorlabs/M530L4 | 30.50 x 50.18 x 60.31 | 30.50 x 50.18 x 60.31 | 0.00 | 0.00 | 106 | pass |
 | thorlabs/SM2F32-A | 74.50 x 74.50 x 87.87 | 74.50 x 74.50 x 87.87 | 0.00 | 0.00 | 97 | pass |
 | edmund-optics/63-729 | 40.00 x 40.00 x 170.55 | 40.00 x 40.00 x 170.55 | 0.00 | 0.00 | 100 | pass |
-| panasonic/HL-G103-S-J | 20.40 x 127.15 x 120.25 | 20.40 x 127.14 x 120.23 | 0.02 | 0.01 | 100 | pass |
-| mcmaster-carr/92196A146 | 5.74 x 5.74 x 13.04 |  |  |  |  | no vendor CAD (see part.yaml) |
-| mcmaster-carr/92196A148 | 5.74 x 5.74 x 16.21 |  |  |  |  | no vendor CAD (see part.yaml) |
-| mcmaster-carr/92196A151 | 5.74 x 5.74 x 22.56 |  |  |  |  | no vendor CAD (see part.yaml) |
-| mcmaster-carr/91292A113 | 5.50 x 5.50 x 13.00 |  |  |  |  | no vendor CAD (see part.yaml) |
+| panasonic/HL-G103-S-J | 20.40 x 127.15 x 120.25 |  |  |  |  | no vendor CAD (see part.yaml) |
+| mcmaster-carr/92196A146 | 5.74 x 5.74 x 13.03 | 5.74 x 5.74 x 13.03 | 0.06 | 0.00 | 117 | pass |
+| mcmaster-carr/92196A148 | 5.74 x 5.74 x 16.21 | 5.74 x 5.74 x 16.21 | 0.06 | 0.00 | 120 | pass |
+| mcmaster-carr/92196A151 | 5.74 x 5.74 x 22.56 | 5.74 x 5.74 x 22.56 | 0.06 | 0.00 | 123 | pass |
+| mcmaster-carr/91292A113 | 5.50 x 5.50 x 13.00 | 5.50 x 5.50 x 13.00 | 0.00 | 0.00 | 111 | pass |
 | thorlabs/SH4MS06 | 7.00 x 7.00 x 10.00 |  |  |  |  | no vendor CAD (see part.yaml) |
 | thorlabs/SH4MS10 | 7.00 x 7.00 x 14.00 |  |  |  |  | no vendor CAD (see part.yaml) |
 | thorlabs/SH4MS16 | 7.00 x 7.00 x 20.00 |  |  |  |  | no vendor CAD (see part.yaml) |
@@ -41,4 +41,4 @@ Our reconstruction (`own()`, what `model.py --cad own` uses) against the maker's
 | thorlabs/SH6MS16 | 10.00 x 10.00 x 22.00 |  |  |  |  | no vendor CAD (see part.yaml) |
 | thorlabs/SH6MS20 | 10.00 x 10.00 x 26.00 |  |  |  |  | no vendor CAD (see part.yaml) |
 
-14 parts compared against vendor STEP; 22 have no vendor CAD (their part.yaml records the drawing, the features taken from it and the confidence of each).
+17 parts compared against vendor STEP; 19 have no vendor CAD (their part.yaml records the drawing, the features taken from it and the confidence of each).

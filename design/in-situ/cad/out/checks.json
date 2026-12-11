@@ -5,7 +5,7 @@
    {
     "check": "interference, all pairs",
     "pass": true,
-    "detail": "4950 pairs; no overlap; threaded or clamped joints within bounds (mm3): lens_clamp/clamp_setscrew 76.4, clamp_setscrew/post_cam 71.4, post_holder_cam/base_screw_cam 77.6, post_holder_bl/base_screw_bl 77.6"
+    "detail": "4950 pairs; no overlap; threaded or clamped joints within bounds (mm3): lens_clamp/clamp_setscrew 73.8, clamp_setscrew/post_cam 56.2, post_holder_cam/post_cam 0.9, post_holder_cam/base_screw_cam 65.8, post_holder_bl/post_bl 0.9, post_holder_bl/base_screw_bl 65.8"
    },
    {
     "check": "line of sight, every forest's 0 to h_req band, to lens and backlight",
@@ -65,7 +65,7 @@
    {
     "check": "posts seated in their holders",
     "pass": true,
-    "detail": "cam: TR6 64.8 mm into the PH6 (>= 20), 75.7 mm above the bore bottom (>= 0.5); bl: TR6 81.7 mm into the PH6 (>= 20), 63.8 mm above the bore bottom (>= 0.5)"
+    "detail": "cam: TR6 64.8 mm into the PH6 (>= 20), 75.8 mm above the bore bottom (>= 0.5); bl: TR6 81.7 mm into the PH6 (>= 20), 63.9 mm above the bore bottom (>= 0.5)"
    },
    {
     "check": "CF studs and bolts engage the purge spacers' taps and clear their nuts",
@@ -91,7 +91,7 @@
    {
     "check": "interference, all pairs",
     "pass": true,
-    "detail": "528 pairs; no overlap; threaded or clamped joints within bounds (mm3): lens_clamp/clamp_setscrew 76.4, clamp_setscrew/post_cam 71.4, post_holder_cam/base_screw_cam 77.6, post_holder_bl/base_screw_bl 77.6"
+    "detail": "528 pairs; no overlap; threaded or clamped joints within bounds (mm3): lens_clamp/clamp_setscrew 73.8, clamp_setscrew/post_cam 56.2, post_holder_cam/post_cam 0.9, post_holder_cam/base_screw_cam 65.8, post_holder_bl/post_bl 0.9, post_holder_bl/base_screw_bl 65.8"
    },
    {
     "check": "line of sight, every forest's 0 to h_req band, to lens and backlight",
@@ -136,7 +136,7 @@
    {
     "check": "posts seated in their holders",
     "pass": true,
-    "detail": "cam: TR6 64.8 mm into the PH6 (>= 20), 75.7 mm above the bore bottom (>= 0.5); bl: TR6 81.7 mm into the PH6 (>= 20), 63.8 mm above the bore bottom (>= 0.5)"
+    "detail": "cam: TR6 64.8 mm into the PH6 (>= 20), 75.8 mm above the bore bottom (>= 0.5); bl: TR6 81.7 mm into the PH6 (>= 20), 63.9 mm above the bore bottom (>= 0.5)"
    }
   ],
   "z_axis": -0.6749999999999998

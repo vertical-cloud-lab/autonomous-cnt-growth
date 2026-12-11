@@ -1,6 +1,6 @@
 # CAD report: side-view height imaging (OPT-1) on two generic reactors
 
-Built from commit `db29cdf` by `design/in-situ/cad/model.py`.
+Built from commit `1046344` by `design/in-situ/cad/model.py`.
 Units: mm. Reactor geometry is an agent-proposed placeholder for the growth-reactor task; optics, posts, viewports, gaskets and fasteners are catalog parts from cad/library (geometry source: drawing); filter cell, backlight bracket and purge spacers are drawn parts in parts/.
 
 ## coldwall
@@ -9,7 +9,7 @@ Optical axis at z = 4.33 mm; substrate tops at z = 0.50 mm.
 
 | Check | Result | Detail |
 |---|---|---|
-| interference, all pairs | pass | 4950 pairs; no overlap; threaded or clamped joints within bounds (mm3): lens_clamp/clamp_setscrew 76.4, clamp_setscrew/post_cam 71.4, post_holder_cam/base_screw_cam 77.6, post_holder_bl/base_screw_bl 77.6 |
+| interference, all pairs | pass | 4950 pairs; no overlap; threaded or clamped joints within bounds (mm3): lens_clamp/clamp_setscrew 73.8, clamp_setscrew/post_cam 56.2, post_holder_cam/post_cam 0.9, post_holder_cam/base_screw_cam 65.8, post_holder_bl/post_bl 0.9, post_holder_bl/base_screw_bl 65.8 |
 | line of sight, every forest's 0 to h_req band, to lens and backlight | pass | clear |
 | view volume through ports, windows and filter apertures (no vignetting) | pass | clear |
 | field covers every substrate (REQ-402) | pass | substrates span 12.0 mm; field 14.2 mm; margin 0.5 mm each side |
@@ -21,7 +21,7 @@ Optical axis at z = 4.33 mm; substrate tops at z = 0.50 mm.
 | G17 viewport (VPZL-450): lens standoff and field through its glass (needs for IF-05, IF-06) | pass | glass 4.801 to 8.433 mm behind the knife face, 63.48 across (page 65.0), n 1.487; focus shift 3.06 mm; the forest may sit up to 131.0 mm from the knife face (lens front 176.1 = air face 17.272 + filters 12.84 + standoff 15); there the field fits the glass with the camera axis up to 20.7 mm off the port axis |
 | MK2-M5 head (option C20) at the top port: S35 hang-downs and purge inlet from the library datums (IF-07) | pass | head frame (mounting face center, +Z up): sample S35 seat (39.65, -18.29, -43.55), counterweight seat (-40.35, -18.29, -43.55) (80.00 apart; published 80); NW10 purge inlet face (21.74, 8.67, -55.03); connectors at X -96.83, keep X down to -176.83 clear for the plugs |
 | C-Mount seated and filter cell engaged | pass | camera front face 0.00 mm from the lens flange; filter cell M46 x 0.75 engagement 5.0 mm (>= 3 threads = 2.25, <= the lens's 5.5 mm thread) |
-| posts seated in their holders | pass | cam: TR6 64.8 mm into the PH6 (>= 20), 75.7 mm above the bore bottom (>= 0.5); bl: TR6 81.7 mm into the PH6 (>= 20), 63.8 mm above the bore bottom (>= 0.5) |
+| posts seated in their holders | pass | cam: TR6 64.8 mm into the PH6 (>= 20), 75.8 mm above the bore bottom (>= 0.5); bl: TR6 81.7 mm into the PH6 (>= 20), 63.9 mm above the bore bottom (>= 0.5) |
 | CF studs and bolts engage the purge spacers' taps and clear their nuts | pass | engagement (mm) cam port 22.0, cam viewport 21.4, bl port 22.0, bl viewport 21.4 (>= 9.5, <= 22.5); port studs 3.4 mm past their nuts, top bolts 2.3 mm past theirs (>= 0.9); faces meet (gap 0), washers 0.813 under heads and nuts |
 | CF gaskets crushed in made-up joints (faces meet; Lesker knives on the spacer and port flanges) | pass | port flange / spacer: knives 0.356 / 0.356 mm into the copper, 35.0 % crush, 1.321 mm left between the tips, 0.063 mm to the recess wall; spacer / viewport: knives 0.356 / 0.356 mm into the copper, 35.0 % crush, 1.321 mm left between the tips, 0.063 mm to the recess wall; top port / viewport: knives 0.356 / 0.356 mm into the copper, 35.0 % crush, 1.321 mm left between the tips, 0.063 mm to the recess wall (hand-tight gap 0.711) |
 | wrench room at the CF bolts (heads and nuts facing the chamber wall or lid) | pass | closest: cf_nut_top_1 10.9 mm from the wall or lid (>= 6; a 7/16 in. open-end wrench, since a socket cannot reach between the flange and the wall) |
@@ -138,7 +138,7 @@ Optical axis at z = -0.67 mm; substrate tops at z = -4.50 mm.
 
 | Check | Result | Detail |
 |---|---|---|
-| interference, all pairs | pass | 528 pairs; no overlap; threaded or clamped joints within bounds (mm3): lens_clamp/clamp_setscrew 76.4, clamp_setscrew/post_cam 71.4, post_holder_cam/base_screw_cam 77.6, post_holder_bl/base_screw_bl 77.6 |
+| interference, all pairs | pass | 528 pairs; no overlap; threaded or clamped joints within bounds (mm3): lens_clamp/clamp_setscrew 73.8, clamp_setscrew/post_cam 56.2, post_holder_cam/post_cam 0.9, post_holder_cam/base_screw_cam 65.8, post_holder_bl/post_bl 0.9, post_holder_bl/base_screw_bl 65.8 |
 | line of sight, every forest's 0 to h_req band, to lens and backlight | pass | clear |
 | view volume through ports, windows and filter apertures (no vignetting) | pass | clear |
 | field covers every substrate (REQ-402) | pass | substrates span 12.0 mm; field 14.2 mm; margin 0.5 mm each side |
@@ -147,7 +147,7 @@ Optical axis at z = -0.67 mm; substrate tops at z = -4.50 mm.
 | working distance puts focus on the substrates | pass | focus at x = +0.0 mm (tolerance +/-3.0 mm); window and filters shift focus 2.51 mm away from the lens, so it sits that much farther back; lens offset +0.0 mm |
 | optics stand off hot parts | pass | lens 75.5 mm, camera 250.4 mm, backlight 20.0 mm (limit 15.0 each); filter cell 62.7 mm (limit 0.9) |
 | C-Mount seated and filter cell engaged | pass | camera front face 0.00 mm from the lens flange; filter cell M46 x 0.75 engagement 5.0 mm (>= 3 threads = 2.25, <= the lens's 5.5 mm thread) |
-| posts seated in their holders | pass | cam: TR6 64.8 mm into the PH6 (>= 20), 75.7 mm above the bore bottom (>= 0.5); bl: TR6 81.7 mm into the PH6 (>= 20), 63.8 mm above the bore bottom (>= 0.5) |
+| posts seated in their holders | pass | cam: TR6 64.8 mm into the PH6 (>= 20), 75.8 mm above the bore bottom (>= 0.5); bl: TR6 81.7 mm into the PH6 (>= 20), 63.9 mm above the bore bottom (>= 0.5) |
 
 | Part | Material | BOM |
 |---|---|---|
