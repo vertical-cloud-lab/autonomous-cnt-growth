@@ -93,6 +93,10 @@ jobs:
       # "Vendor CAD". Never print it; never commit the downloaded files.
       LESKER_USERNAME: ${{ secrets.LESKER_USERNAME }}
       LESKER_PASSWORD: ${{ secrets.LESKER_PASSWORD }}
+      # TraceParts account (sterling.baird@byu.edu), the same way: vendor CAD
+      # (Swagelok and others hosted on TraceParts) for fit and fidelity checks only.
+      TRACEPARTS_USERNAME: ${{ secrets.TRACEPARTS_USERNAME }}
+      TRACEPARTS_PASSWORD: ${{ secrets.TRACEPARTS_PASSWORD }}
       # Allow long-blocking foreground commands (e.g., Edison polling)
       BASH_DEFAULT_TIMEOUT_MS: "900000" # 15 min default per Bash call
       BASH_MAX_TIMEOUT_MS: "3600000" # 60 min ceiling per Bash call

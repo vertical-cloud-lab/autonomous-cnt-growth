@@ -113,6 +113,15 @@ print them, pass them as arguments or screenshot a filled form. Download one par
 `cad/vendor-cache/kurt-j-lesker/<part>/`, use the files only for checks, and never commit or publish them. Stop
 at a captcha or a code prompt and report it; don't retry sign-ins in a loop.
 
+**TraceParts sign-in** (`TRACEPARTS_USERNAME` / `TRACEPARTS_PASSWORD`): Sterling's TraceParts account, for
+vendor CAD hosted on traceparts.com (Swagelok and other catalogs). Same rules as the Lesker sign-in: headed
+browser on the Pi tunnel, values read from the environment inside the script and typed with
+`xdotool type --file -`, never printed, passed as arguments or screenshotted in a filled form. TraceParts uses
+MTCaptcha; if one appears, stop and report it (never solve it). Files go to
+`cad/vendor-cache/<vendor-slug>/<part>/` for checks only. To get new files into the private cache, hand them to
+Sterling's local session encrypted, as the Lesker run (issue 45) did: `tar` + `age` to the transcript recipient
+key, attached to a pre-release, never uploaded unencrypted.
+
 ## YouTube uploads (renders, animations, build videos)
 
 `YOUTUBE_UPLOAD_TOKEN_PICKLE_B64` uploads to the **BYU Vertical Cloud Lab** channel; it can't edit,
