@@ -99,7 +99,11 @@ on grade, an ISO operating-theater floor), each applied along X, Y and Z ([`out/
 ![Image motion against floor criteria (simulation)](out/fig_image_motion.png)
 
 - The cause is vertical floor motion exciting the deck's vertical modes at 24 to 31 Hz, where the 33 kg cell
-  bounces on the deck while the camera post rocks on the deck's edge (its own mode at 22.6 Hz).
+  bounces on the deck while the camera post rocks on the deck's edge (its own mode at 22.6 Hz). The steps in the
+  figure below are those modes.
+
+![Cumulative image motion against frequency (simulation)](out/fig_image_spectrum.png)
+
 - **Bracing alone makes imaging worse:** it lifts the cell's sideways mode from 5.8 Hz to 22.7 Hz, onto the TR6
   post's 22.6 Hz rocking mode.
 - **Carry the camera from the cell** (a stiff bracket from the cell stands to a Ø1 in. pedestal post), so camera
@@ -173,7 +177,8 @@ motor speed; the margin comes from small forces and the isolation above.
   [`checks.py`](checks.py): seismic, SEFA, quartz tube. [`probe_vibration.py`](probe_vibration.py): force on the
   in-situ probe. [`handcalc.py`](handcalc.py): hand calculations against the model.
   [`crosscheck_opensees.py`](crosscheck_opensees.py): the same model in OpenSees.
-- [`plots.py`](plots.py), [`render_meshes.py`](render_meshes.py), [`animate_modes.py`](animate_modes.py): figures,
+- [`plots.py`](plots.py), [`fig_spectrum.py`](fig_spectrum.py), [`render_meshes.py`](render_meshes.py),
+  [`animate_modes.py`](animate_modes.py): figures,
   mode-shape stills ([`out/mode_stills/`](out/mode_stills/)) and the video ([`out/videos.md`](out/videos.md)).
 - [`literature/`](literature/): helper A (criteria, joint stiffness, damping, robot loads, seismic,
   [`findings_A.md`](literature/findings_A.md), [`sources_A.md`](literature/sources_A.md),
@@ -248,7 +253,8 @@ $P probe_vibration.py          # out/probe_vibration.{json,md}                  
 $P handcalc.py                 # out/handcalc.{json,md}                                (seconds)
 $P crosscheck_opensees.py      # out/crosscheck_opensees.{json,md}                     (4 min)
 $P vib_convergence.py          # out/vib_convergence.{json,md}                        (25 s)
-$P plots.py                    # out/fig_*.png
+$P plots.py                    # out/fig_options.png, fig_joint_sweep.png, fig_image_motion.png
+$P fig_spectrum.py             # out/fig_image_spectrum.{png,json}                     (1 min)
 CNT_VENDOR_CAD=off $P render_meshes.py                                  # /tmp/run4_meshes.npz (2 min)
 CNT_VENDOR_CAD=off xvfb-run -a -s "-screen 0 1920x1080x24" $P animate_modes.py   # video and stills (20 min)
 $P provenance.py               # out/provenance.json: output hashes, script and input hashes, versions, commit

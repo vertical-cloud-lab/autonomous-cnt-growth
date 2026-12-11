@@ -30,6 +30,7 @@ MAKERS = {
     "checks.json": "checks.py", "checks.md": "checks.py", "probe_vibration.json": "probe_vibration.py",
     "probe_vibration.md": "probe_vibration.py", "handcalc.json": "handcalc.py", "handcalc.md": "handcalc.py",
     "crosscheck_opensees.json": "crosscheck_opensees.py", "crosscheck_opensees.md": "crosscheck_opensees.py",
+    "fig_image_spectrum.png": "fig_spectrum.py", "fig_image_spectrum.json": "fig_spectrum.py",
     "fig_options.png": "plots.py", "fig_joint_sweep.png": "plots.py", "fig_image_motion.png": "plots.py",
     "videos.md": "by hand (animate_modes.py run record)",
 }

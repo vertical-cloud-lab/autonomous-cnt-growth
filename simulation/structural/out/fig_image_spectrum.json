@@ -1,0 +1,66 @@
+{
+ "script": "fig_spectrum.py",
+ "floor": "A: upper floor, VC-A envelope",
+ "zeta": 0.02,
+ "curves": [
+  {
+   "name": "As designed (TR6 post on the deck)",
+   "overrides": {},
+   "total_um": 9.781573956471858,
+   "f_half_hz": 24.972578472676712
+  },
+  {
+   "name": "Braced, TR6 post kept",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60"
+   },
+   "total_um": 16.04900424120524,
+   "f_half_hz": 23.79614714765617
+  },
+  {
+   "name": "Recommended (pedestal post on the deck)",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60",
+    "k_pump_foot": 9376.124181034891,
+    "camera_post": "pedestal"
+   },
+   "total_um": 1.6874064955676444,
+   "f_half_hz": 60.68305207029402
+  },
+  {
+   "name": "Recommended, post carried by the cell",
+   "overrides": {
+    "brace": [
+     "diag_back_right",
+     "diag_front_left",
+     "diag_end_left",
+     "diag_end_right",
+     "gas_knee"
+    ],
+    "base": "anchored",
+    "stand_rail": "30x60",
+    "k_pump_foot": 9376.124181034891,
+    "camera_post": "pedestal",
+    "camera_mount": "cell"
+   },
+   "total_um": 0.7461006396698614,
+   "f_half_hz": 22.385223811461966
+  }
+ ]
+}
