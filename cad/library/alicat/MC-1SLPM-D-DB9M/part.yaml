@@ -753,6 +753,307 @@ fidelity:
     - -0.0
     - 108.4
   visual: silhouette and keypoint overlays per view kept in /tmp (third-party photos not committed)
+  dimension_checks:
+  - name: overall width W (end face to end face)
+    stated_mm: 91.1
+    tol_mm: 0.05
+    source: 'Alicat DOC-SPECS-MC-MID rev 6 (July 2025) p. 2, DIMENSIONS table, row 100 SCCM - 20 SLPM: W 91.1 mm
+      (3.59 in.)'
+    measure:
+      plane_gap:
+        normal:
+        - 1
+        - 0
+        - 0
+        near:
+        - - 0.0
+          - 20.0
+          - 3.0
+        - - 91.1
+          - 18.0
+          - 3.0
+    note: 'the mm column is used: 3.59 in. is 91.19, rounded to 0.01 in.; the outlet-end plug (1.6 proud) is not
+      part of W'
+  - name: overall depth D (front face to back face)
+    stated_mm: 26.7
+    tol_mm: 0.05
+    source: 'Alicat DOC-SPECS-MC-MID rev 6 (July 2025) p. 2, DIMENSIONS table, row 100 SCCM - 20 SLPM: D 26.7 mm
+      (1.05 in.)'
+    measure:
+      plane_gap:
+        normal:
+        - 0
+        - 1
+        - 0
+        near:
+        - - 7.0
+          - 0.0
+          - 5.0
+        - - 7.0
+          - 26.7
+          - 5.0
+    note: the keys stand 0.25 proud of the front face and are not part of D
+  - name: overall height H (bottom face to top face)
+    stated_mm: 103.3
+    tol_mm: 0.05
+    source: 'Alicat DOC-SPECS-MC-MID rev 6 (July 2025) p. 2, DIMENSIONS table, row 100 SCCM - 20 SLPM: H 103.3 mm
+      (4.07 in.)'
+    measure:
+      plane_gap:
+        normal:
+        - 0
+        - 0
+        - 1
+        near:
+        - - 5.0
+          - 10.0
+          - 0.0
+        - - 45.0
+          - 5.0
+          - 103.3
+    note: the DB-9 stands 5.1 above the top face and is not part of H (the table's drawing shows the mini-DIN option)
+  - name: process port height A (port axis above the bottom face)
+    stated_mm: 8.9
+    tol_mm: 0.05
+    source: 'Alicat DOC-SPECS-MC-MID rev 6 (July 2025) p. 2, DIMENSIONS table, row 100 SCCM - 20 SLPM: A 8.9 mm
+      (0.35 in.)'
+    measure:
+      value: 8.9
+    note: no primitive measures an axis from a plane; the measured check is 'process port axis from the bottom-front
+      edge' below. The model's port point is DATUMS ports.inlet.point
+  - name: process port from the front face B
+    stated_mm: 13.3
+    tol_mm: 0.05
+    source: 'Alicat DOC-SPECS-MC-MID rev 6 (July 2025) p. 2, DIMENSIONS table, row 100 SCCM - 20 SLPM: B 13.3 mm
+      (0.53 in.)'
+    measure:
+      value: 13.35
+    note: 'the table''s own columns disagree: 13.3 mm against 0.53 in. (13.46). The model centers the port in D
+      (13.35; the drawing''s vector art puts it at 13.33 to 13.38), the end of the 0.05 band'
+  - name: process port axis from the bottom-front edge, sqrt(A^2 + B^2)
+    stated_mm: 16.0031
+    tol_mm: 0.05
+    source: 'Alicat DOC-SPECS-MC-MID rev 6 (July 2025) p. 2, DIMENSIONS table, row 100 SCCM - 20 SLPM: A 8.9 and
+      B 13.3 mm'
+    measure:
+      axis_radius:
+        near:
+        - 11.0
+        - 17.085
+        - 8.9
+        about:
+        - 1
+        - 0
+        - 0
+    note: derived from A and B; measured on the 7.47 bore beyond the thread, coaxial with the port
+  - name: 'process port 1/8-27 NPT: taper 1 in 16 on diameter (included angle, deg)'
+    stated_mm: 3.5798
+    tol_mm: 0.05
+    source: ASME B1.20.1 (taper 1:16 on diameter); port type from S1 p. 2, RANGE-SPECIFIC TECHNICAL DATA (1/8 in.
+      NPT female)
+    measure:
+      cone_angle:
+        near:
+        - 5.0
+        - 13.35
+        - 13.8584375
+    note: 'degrees, not mm: the port is drawn as its thread''s taper envelope'
+  - name: process port 1/8-27 NPT thread form (27 threads per in., pitch diameters E0 and E1)
+    stated_mm: 9.5189
+    tol_mm: 0.05
+    source: 'ASME B1.20.1, 1/8-27 NPT: E1 0.37476 in. (pitch diameter at the hand-tight plane)'
+    represented: false
+    why: threads are drawn as the 1:16 taper envelope (10.23 at the face, so a made-up male sits 0.05 clear), not
+      as a thread form; there is no pitch-diameter surface to measure
+  - name: 'mounting holes 8-32 UNC: tapped-hole minor diameter (class 2B, 0.1300 to 0.1389 in.)'
+    stated_mm: 3.415
+    tol_mm: 0.113
+    source: 'S1 p. 1, MECHANICAL, Mounting holes: 2x 8-32 UNC threaded, 0.350 in. [8.89 mm] deep (100 SCCM - 20
+      SLPM); ASME B1.1 8-32 UNC-2B minor diameter 0.1300 to 0.1389 in.'
+    measure:
+      cyl_d:
+        near:
+        - 89.0
+        - 3.2
+        - 4.0
+        axis:
+        - 0
+        - 0
+        - 1
+    note: the model draws the tap-drill bore (3.40), not the thread
+  - name: 'mounting holes: thread depth 0.350 in.'
+    stated_mm: 8.89
+    tol_mm: 0.05
+    source: 'S1 p. 1, MECHANICAL, Mounting holes: 2x 8-32 UNC threaded, 0.350 in. [8.89 mm] deep'
+    measure:
+      value: 8.89
+    note: no primitive measures a blind hole's depth (its floor is the drill point's cone); _mc.HOLE_DEPTH draws
+      the bore to 8.89, then a 118 deg point
+  - name: 'mounting hole (F, C): axis from the frame''s z axis, sqrt((W - F)^2 + C^2)'
+    stated_mm: 87.3586
+    tol_mm: 0.05
+    source: 'Alicat DOC-SPECS-MC-MID rev 6 (July 2025) p. 2, DIMENSIONS table, row 100 SCCM - 20 SLPM: W 91.1, F
+      3.8 (0.15 in.), C 3.2 mm (0.13 in.)'
+    measure:
+      axis_radius:
+        near:
+        - 89.0
+        - 3.2
+        - 4.0
+        about:
+        - 0
+        - 0
+        - 1
+    note: 'derived: the hole at x = W - F, y = C (the drawing''s bottom view); with the next two checks it fixes
+      C, E, F and G'
+  - name: 'mounting hole (G, E): axis from the frame''s z axis, sqrt((W - G)^2 + E^2)'
+    stated_mm: 41.8259
+    tol_mm: 0.05
+    source: 'Alicat DOC-SPECS-MC-MID rev 6 (July 2025) p. 2, DIMENSIONS table, row 100 SCCM - 20 SLPM: W 91.1, G
+      56.5 (2.23 in.), E 23.5 mm (0.93 in.)'
+    measure:
+      axis_radius:
+        near:
+        - 36.3
+        - 23.5
+        - 4.0
+        about:
+        - 0
+        - 0
+        - 1
+    note: 'derived: the hole at x = W - G, y = E'
+  - name: 'mounting holes: center to center, sqrt((G - F)^2 + (E - C)^2)'
+    stated_mm: 56.4746
+    tol_mm: 0.05
+    source: 'Alicat DOC-SPECS-MC-MID rev 6 (July 2025) p. 2, DIMENSIONS table, row 100 SCCM - 20 SLPM: C 3.2, E
+      23.5, F 3.8, G 56.5 mm'
+    measure:
+      axis_gap:
+        near:
+        - - 89.0
+          - 3.2
+          - 4.0
+        - - 36.3
+          - 23.5
+          - 4.0
+    note: derived from C, E, F and G
+  - name: electronics housing length along x (the M meter's body width)
+    stated_mm: 60.3
+    tol_mm: 0.05
+    source: 'Alicat DOC-SPECS-M-MID rev 6 (September 2024) p. 2, DIMENSIONS table, row 100 SCCM - 20 SLPM: W 60.3
+      mm (2.38 in.)'
+    measure:
+      plane_gap:
+        normal:
+        - 1
+        - 0
+        - 0
+        near:
+        - - 30.837209735570333
+          - 20.0
+          - 80.0
+        - - 91.1
+          - 20.0
+          - 80.0
+    note: the M meter is the same body without the valve block; its C, E, F, G and H match the MC's
+  - name: DB-9 flange width
+    stated_mm: 30.81
+    tol_mm: 0.05
+    source: D-subminiature shell size E (DE-9) standard sizes as transcribed in _mc.py (DB9_FLANGE, DB9_SHELL, DB9_POST_PITCH,
+      DB9_POST_AF); the standard (MIL-DTL-24308) was not opened in this run
+    measure:
+      plane_gap:
+        normal:
+        - 1
+        - 0
+        - 0
+        near:
+        - - 56.394999999999996
+          - 13.35
+          - 103.7
+        - - 87.205
+          - 13.35
+          - 103.7
+  - name: DB-9 flange height
+    stated_mm: 12.55
+    tol_mm: 0.05
+    source: D-subminiature shell size E (DE-9) standard sizes as transcribed in _mc.py (DB9_FLANGE, DB9_SHELL, DB9_POST_PITCH,
+      DB9_POST_AF); the standard (MIL-DTL-24308) was not opened in this run
+    measure:
+      plane_gap:
+        normal:
+        - 0
+        - 1
+        - 0
+        near:
+        - - 57.805
+          - 7.074999999999999
+          - 103.7
+        - - 57.805
+          - 19.625
+          - 103.7
+  - name: DB-9 male shell outside width (wide side)
+    stated_mm: 16.92
+    tol_mm: 0.05
+    source: D-subminiature shell size E (DE-9) standard sizes as transcribed in _mc.py (DB9_FLANGE, DB9_SHELL, DB9_POST_PITCH,
+      DB9_POST_AF); the standard (MIL-DTL-24308) was not opened in this run
+    measure:
+      bbox:
+        axis: x
+        region:
+        - 62.205
+        - 81.395
+        - 0.0
+        - 26.7
+        - 104.8
+        - 107.89999999999999
+  - name: DB-9 male shell outside height
+    stated_mm: 8.36
+    tol_mm: 0.05
+    source: D-subminiature shell size E (DE-9) standard sizes as transcribed in _mc.py (DB9_FLANGE, DB9_SHELL, DB9_POST_PITCH,
+      DB9_POST_AF); the standard (MIL-DTL-24308) was not opened in this run
+    measure:
+      bbox:
+        axis: y
+        region:
+        - 62.205
+        - 81.395
+        - 0.0
+        - 26.7
+        - 104.8
+        - 107.89999999999999
+  - name: 'DB-9 jack posts: center to center'
+    stated_mm: 24.99
+    tol_mm: 0.05
+    source: D-subminiature shell size E (DE-9) standard sizes as transcribed in _mc.py (DB9_FLANGE, DB9_SHELL, DB9_POST_PITCH,
+      DB9_POST_AF); the standard (MIL-DTL-24308) was not opened in this run
+    measure:
+      axis_gap:
+        near:
+        - - 60.405
+          - 13.35
+          - 107.39999999999999
+        - - 85.395
+          - 13.35
+          - 107.39999999999999
+  - name: DB-9 jack post hex across flats (3/16 in.)
+    stated_mm: 4.7625
+    tol_mm: 0.05
+    source: D-subminiature shell size E (DE-9) standard sizes as transcribed in _mc.py (DB9_FLANGE, DB9_SHELL, DB9_POST_PITCH,
+      DB9_POST_AF); the standard (MIL-DTL-24308) was not opened in this run
+    measure:
+      plane_gap:
+        normal:
+        - 0
+        - 1
+        - 0
+        near:
+        - - 59.305
+          - 10.969999999999999
+          - 105.3
+        - - 59.305
+          - 15.73
+          - 105.3
 not_faithful: Internal flow path, sensor and electronics not drawn; NPT threads drawn as their taper envelope; printed
   logo, labels and display content left out; display recess, logo-key height and DB-9 orientation guessed; valve
   can drawn short (S1, S5, S7); the store's generic image (S4, mini-DIN) shows a taller can.

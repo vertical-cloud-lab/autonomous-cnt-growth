@@ -58,12 +58,15 @@ MARK_Z, MARK_X, MARK_S = 5.0, 3.7, 2.2    # "+" and "-": centers in line with th
 LABEL_DEPTH = 0.25               # visible: recessed label panel on the back half of both broad faces
 MARK_H = 0.12                    # visible: embossed "+", "-" and maker's mark height
 
-# ---- pins (HGJMQIN and SMPW drawings, inside the ASTM E1684 limits) ------------------------------
+# ---- pins (HGJMQIN drawing S4; ASTM E1684 limits, S6, except the negative pin's 3.048 vs 3.07 min) -----
 PIN_PITCH = 7.924                # 0.312 in.
-PIN_W_POS, PIN_W_NEG = 2.286, 3.175   # 0.090 in. (chromel +), 0.125 in. (alumel -)
+PIN_W_POS, PIN_W_NEG = 2.286, 3.048   # S4: 0.090 in. (chromel +), 0.120 in. (alumel -). The negative pin was
+                                      # 3.175 until issue 48: S4's side-view 3.175 (0.125), the pin's offset from
+                                      # a broad face, read as its width (S3 gives 3.3, ASTM E1684 3.07 to 3.27)
 PIN_T = 0.793                    # 0.031 in.
 PIN_L = 12.7                     # 0.500 in. beyond the mating face
-PIN_Y = 0.32                     # drawings: pins sit 3.2 to 3.3 mm from the marking face side (low-medium)
+PIN_Y = BODY_T / 2 - 3.175 - PIN_T / 2   # 0.3905. S4 side view: the pins' face 3.175 (0.125 in.) from a broad face,
+                                 # taken as the marking face (low-medium); was 0.32, between S4 and S3 (3.3: 0.25)
 PIN_CHISEL = (2.0, 0.35)         # visible: tip tapers over 2.0 mm to 0.35 mm thick (low)
 NOTCH_Z, NOTCH_R = 4.2, 0.4      # SMPW drawing and V1/P2b photos: detent notches on the negative pin's edges,
                                  # 4.1 to 4.4 mm from its tip (radius by eye)
