@@ -238,7 +238,7 @@ def stage_profile(phases: list[Phase], s: Settings, tab: dict | None = None, max
     dt, C = s.dt, s.c_stage
     T = s.t_room_c
     e_in = e_loss = 0.0
-    ts, Ts, Ps, idx = [], [], [], []
+    ts, Ts, Ps, Ls, idx = [], [], [], [], []
     durations, notes = [], []
     t = 0.0
     for k, ph in enumerate(phases):
@@ -271,7 +271,7 @@ def stage_profile(phases: list[Phase], s: Settings, tab: dict | None = None, max
             e_loss += ql * dt
             t_ph += dt
             t += dt
-            ts.append(t); Ts.append(T); Ps.append(P); idx.append(k)
+            ts.append(t); Ts.append(T); Ps.append(P); Ls.append(ql); idx.append(k)
             if ph.stage == "ramp":
                 if reached is None and T >= ph.t_set - 3.0:
                     reached = t_ph
@@ -292,7 +292,8 @@ def stage_profile(phases: list[Phase], s: Settings, tab: dict | None = None, max
         durations.append(t_ph)
     # energy balance of the explicit integrator: heat in - heat lost = C (T_end - T_start), exactly
     bal = (e_in - e_loss - C * (T - s.t_room_c)) / max(e_in, 1e-9)
-    return {"t": np.array(ts), "T": np.array(Ts), "P": np.array(Ps), "idx": np.array(idx), "durations": durations,
+    return {"t": np.array(ts), "T": np.array(Ts), "P": np.array(Ps), "L": np.array(Ls), "idx": np.array(idx),
+            "durations": durations,
             "notes": notes, "energy_balance_rel_err": float(bal), "e_in_j": e_in}
 
 
@@ -328,7 +329,7 @@ def build_timeline(tracks: list[tuple[float, list[Phase], dict | None]], total_s
     """Paint steps onto a time grid. tracks: (start s, phases with resolved durations, stage profile or None)."""
     n = int(round(total_s / s.dt))
     tl = {k: np.zeros(n) for k in ("flows", "valves", "robot", "imaging", "test", "weigh", "pumping", "gate",
-                                   "reed", "stage_on", "stage_P", "stage_T", "gas_w", "cell")}
+                                   "reed", "stage_on", "stage_P", "stage_L", "stage_T", "gas_w", "cell")}
     tl["stage_T"][:] = s.t_room_c
     tl["phase"] = np.full(n, "", dtype=object)
     tl["t"] = (np.arange(n) + 1) * s.dt
@@ -358,7 +359,9 @@ def build_timeline(tracks: list[tuple[float, list[Phase], dict | None]], total_s
             m = min(len(prof["P"]), n - j0)
             if m > 0:
                 tl["stage_P"][j0:j0 + m] = prof["P"][:m]
+                tl["stage_L"][j0:j0 + m] = prof["L"][:m]
                 tl["stage_T"][j0:j0 + m] = prof["T"][:m]
+                tl["stage_T"][j0 + m:] = prof["T"][m - 1]     # empty stage after unload (a later run overwrites)
     return tl
 
 
@@ -443,8 +446,8 @@ def device_series(tl: dict, devs: list[dict], s: Settings, furnace_P: np.ndarray
     furn = np.full(n, furnace_hold_w(s)) if furnace_P is None else furnace_P.copy()
     furn = np.minimum(furn + tl["gas_w"], 1200.0) + s.furnace_ctrl_w
     ac["FURN"] = furn
-    # chiller (input follows the water heat)
-    q_water = s.f_water * tl["stage_P"]
+    # chiller (input follows the water heat: the stage's heat loss, which lags its electrical input)
+    q_water = s.f_water * tl["stage_L"]
     ac["CHILL"] = s.chiller_base_w + q_water / s.chiller_cop if s.chiller == "air" else np.zeros(n)
     # robot battery and charger (opportunity charging)
     robot = next(d for d in devs if d["dev"] == "ROBOT")
@@ -477,13 +480,13 @@ def device_series(tl: dict, devs: list[dict], s: Settings, furnace_P: np.ndarray
     for d in devs:
         if d["in_enclosure"] == "yes" and d["dev"] in ac and d["dev"] not in ("STAGE",):
             enc += ac[d["dev"]]
-    enc += ac["STAGE"] - s.f_water * tl["stage_P"]          # supply loss + stage heat not taken by the water
+    enc += (ac["STAGE"] - tl["stage_P"]) + (1.0 - s.f_water) * tl["stage_L"]   # supply loss + stage heat not in the water
     to_exhaust = s.f_exhaust * enc
     to_water = q_water
-    to_room = total - to_exhaust - (to_water if s.chiller == "process" else 0.0)
-    if s.chiller == "air":
-        to_room = total - to_exhaust          # water heat comes back to the room through the chiller
-    return {"ac": ac, "total": total, "to_room": to_room, "to_water": to_water, "to_exhaust": to_exhaust,
+    stored = tl["stage_P"] - tl["stage_L"]                 # heat going into (or out of) the stage's own mass
+    # an air-cooled chiller returns the water heat to the room; building process water takes it away
+    to_room = total - to_exhaust - stored - (to_water if s.chiller == "process" else 0.0)
+    return {"ac": ac, "total": total, "to_room": to_room, "to_water": to_water, "to_exhaust": to_exhaust, "stored": stored,
             "robot_batt_w": rb_arr, "soc": soc_arr, "enclosure_w": enc, "bus_load": bus_load}
 
 
@@ -544,7 +547,7 @@ def simulate_day(name: str, s: Settings, devs: list[dict], tab=None, heatup: boo
     else:
         t_start, furnace_P = 0.0, None
     tracks, t, k = [], t_start, 0
-    cell_prof = {"P": prof["P"], "T": prof["T"]}
+    cell_prof = {"P": prof["P"], "T": prof["T"], "L": prof["L"]}
     while t + cyc <= total + 1e-6:
         tracks.append((t, cell, cell_prof))
         k += 1
@@ -592,6 +595,10 @@ def summarize(sim: dict, s: Settings, devs: list[dict]) -> dict:
     e_circ = sum(v["watts"].sum() for v in circ.values())
     e_grp = sum(np.sum(p) if np.ndim(p) else p * len(r["total"]) for p in grp.values())
     out["circuit_sum_rel_err"] = float(abs(e_in - e_circ) / e_in)
+    e_heat = r["to_room"].sum() + r["to_exhaust"].sum() + r["stored"].sum() + \
+        (r["to_water"].sum() if s.chiller == "process" else 0.0)
+    out["heat_balance_rel_err"] = float(abs(e_in - e_heat) / e_in)
+    out["stage_stored_kwh_net"] = float(r["stored"].sum() * dt / 3.6e6)
     out["group_sum_rel_err"] = float(abs(e_in - e_grp) / e_in)
     return out
 
