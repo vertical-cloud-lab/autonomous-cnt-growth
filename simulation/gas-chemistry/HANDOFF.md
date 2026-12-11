@@ -174,7 +174,7 @@ Entry to append (the provenance skill's format):
 >   - Norinaga-Deutschmann as published cannot be integrated; five reactions were dropped (checked).
 >   - Not validated on this instrument.
 > - **Next:** POC-301 gas sampling (with 1-butene, n-butane and propene); run 2's next field.
-> - **Time:** agent about 6 h (05:21 to about 11:00 UTC), with two literature helpers and one Pi
+> - **Time:** agent about 3 h 45 min (05:21 to 09:05 UTC), with two literature helpers and one Pi
 >   full-text helper; person hands-on 0 h.
 
 ## 10. Follow-up runs (no file outside this folder)
