@@ -1,6 +1,6 @@
 {
   "generated_utc": "2026-12-10T18:10:29Z",
-  "git_commit": "35480b3b7938d788f9a67b0e6dc14c3738745a9a",
+  "git_commit": "d4f79a855b376473649423bfef944b64c488f849",
   "git_dirty": false,
   "sources": [
     "cad/library/netzsch/TMA512-Hyperion-Supreme/build.py",
@@ -76,5 +76,6 @@
       "bytes": 223705,
       "sha256": "f9985b4751554803ca4b47a2d553b0087d4258b6821aae743d3df80db4ddd6c2"
     }
-  ]
+  ],
+  "rewritten": "manifest rewritten at d4f79a8 (issue 48): since 35480b3 only fit/ changed among the sources: fit/dimension_checks.yaml (new: the issue 48 dimension checks against NETZSCH's figures) and fit/make_part_yaml.py, which now copies them into part.yaml; build.py, geom.py and render.py are unchanged, so the STEP exports and renders stand (the part's drawing() bounding box and volume are identical to main's)"
 }
