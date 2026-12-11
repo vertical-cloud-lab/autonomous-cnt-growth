@@ -1,0 +1,283 @@
+{
+  "generated_utc": "2026-12-11T09:27:15Z",
+  "git_commit": "1f9b2a9c1ca8475904ad90875b0456f611a97dec",
+  "git_dirty": false,
+  "sources": [
+    "simulation/mesoscale/mesocnt/forest.py",
+    "simulation/mesoscale/mesocnt/mesolib.py",
+    "simulation/mesoscale/mesocnt/sweep.py",
+    "simulation/mesoscale/mesocnt/damping_test.py",
+    "simulation/mesoscale/mesocnt/analyze_forest.py",
+    "simulation/mesoscale/data/forest_modulus_literature.csv"
+  ],
+  "command": "cd simulation/mesoscale/mesocnt && python damping_test.py --lmp $LMP && python sweep.py --workers 4 --lmp $LMP && python analyze_forest.py --out ../out/forest (the 100 A pair was stopped after loading and finished with forest.py --analyze-only, README section 5)",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "files": [
+    {
+      "path": "damping/damp10_rate1.json",
+      "bytes": 5583,
+      "sha256": "502909ed7a342e8133696fa239f541c3f48112fbef33f73dec1fa84a8d88a43c"
+    },
+    {
+      "path": "damping/damp10_rate1.log",
+      "bytes": 181,
+      "sha256": "0de77f9272ab2f2d593c7a62143240f23edeff53d96138c12eb68f5496b4332e"
+    },
+    {
+      "path": "damping/damp600_rate0.25.json",
+      "bytes": 3579,
+      "sha256": "7b9ae242fa4404eb148d17774afef066b71a7a3d114ca7622e2048f0e8936be7"
+    },
+    {
+      "path": "damping/damp600_rate1.json",
+      "bytes": 5644,
+      "sha256": "e74c322df37cadbfea2407a881a67531f1c87a2991c4c2562afea2b76871676f"
+    },
+    {
+      "path": "damping/damp600_v0.078_2pct.json",
+      "bytes": 2614,
+      "sha256": "e77b201a94f8a6a378d4a8160a29767cb4bc1a7b089e7665aa477e23c6efcd67"
+    },
+    {
+      "path": "damping/damp600_v0.078_2pct.log",
+      "bytes": 201,
+      "sha256": "691840345f6985acfbed2e6bcccb6e71f53a1fe69d2359774222d7e110ab8393"
+    },
+    {
+      "path": "damping/damp600_v0.31_2pct.json",
+      "bytes": 2568,
+      "sha256": "540a0685ffc806caaac30fdd33d73b07436365ad1f12ed8bd789afb40fc88c31"
+    },
+    {
+      "path": "damping/damp600_v0.31_2pct.log",
+      "bytes": 200,
+      "sha256": "f7db2598fda7bccf16051fb188af7f9bf03bd6bb49546a172cc1e38d0218d07e"
+    },
+    {
+      "path": "damping/damp600_v0.31_2pct_s2.json",
+      "bytes": 2612,
+      "sha256": "bf32a39da054da494125b665577fe1be25c056342bf45986f8e7a5923d785151"
+    },
+    {
+      "path": "damping/damp600_v0.31_2pct_s2.log",
+      "bytes": 224,
+      "sha256": "392953c219b0166cc87f5d5da7df4f6508babc81cd86284f439f1ac5f15f5bb9"
+    },
+    {
+      "path": "damping/h1000_damp150_t1.json",
+      "bytes": 3080,
+      "sha256": "7c58b4e6808792eaa811ecff7a4e5a35446551a9e3e1c8e33311b4c32a059db3"
+    },
+    {
+      "path": "damping/h1000_damp150_t1.log",
+      "bytes": 186,
+      "sha256": "3e638a68441889cbfef877a12bf492351603b8786e6d92efbf3fd3c20c9860c2"
+    },
+    {
+      "path": "damping/h1000_damp150_t16.json",
+      "bytes": 3095,
+      "sha256": "2426a5a6dace587b6e2deab394ef4c6626e92f6202adbb4546a90ca412f3874b"
+    },
+    {
+      "path": "damping/h1000_damp150_t16.log",
+      "bytes": 188,
+      "sha256": "f9fbe0344dac810f1225247ceb300d9fe72659c78660d4496281ba5d189656d4"
+    },
+    {
+      "path": "damping/h1000_damp150_t16_s2.json",
+      "bytes": 3261,
+      "sha256": "8c061fe8f4c365d38b1716c5f629001e1efe515d581b9d5512f156a0132c39ac"
+    },
+    {
+      "path": "damping/h1000_damp150_t16_s2.log",
+      "bytes": 238,
+      "sha256": "a11d63ed9cfb0d65b7c8830fd1d82fbedf79a4addc588246cb2633dc696056ec"
+    },
+    {
+      "path": "damping/h1000_damp150_t4.json",
+      "bytes": 3092,
+      "sha256": "90a2d989cbd58fd0203e3c3e13aedaeaec812ddbdbe6bf58e779cb39cee1004a"
+    },
+    {
+      "path": "damping/h1000_damp150_t4.log",
+      "bytes": 186,
+      "sha256": "c66a3ddf21a53e344902df13c0e2430c474405a0814916a83d84e385ac1682cd"
+    },
+    {
+      "path": "damping/h1000_damp150_t64.json",
+      "bytes": 2590,
+      "sha256": "c77ffcc00c9dd78865296f29c649978413b8b0e6ce42afb5c63a7b57e4e5135c"
+    },
+    {
+      "path": "damping/h1000_damp150_t64.log",
+      "bytes": 1744,
+      "sha256": "7a55acaaf1833b854eade475e29bdc1b2f0ad8e7ff2a895f8f3de8dadcb3be44"
+    },
+    {
+      "path": "forest_curves.png",
+      "bytes": 192064,
+      "sha256": "db2f55fec72b0aa79ac21cfa12ea794c366f7f5e24d31240356bddbc9212e16b"
+    },
+    {
+      "path": "forest_scaling.png",
+      "bytes": 231876,
+      "sha256": "5386dfd91d18535b978692c7dc2893dae791aa4ce15b1928881a0630b35be982"
+    },
+    {
+      "path": "l2_prediction_v0.078.json",
+      "bytes": 899,
+      "sha256": "60ae24405894a65f3f7bbdee33a1950f54188476d0680576ace257b06a815eb1"
+    },
+    {
+      "path": "literature_mapping.csv",
+      "bytes": 3187,
+      "sha256": "91b904a995a941eee3615954e8414c3d370c9dbbf52d21b6b728944076078e47"
+    },
+    {
+      "path": "logs/p200_a10_s1.txt",
+      "bytes": 186,
+      "sha256": "8f288675513ad00c435faf26000296bcb7c933d73abd9255bdc4485bca459fec"
+    },
+    {
+      "path": "logs/p200_a40_s1.txt",
+      "bytes": 182,
+      "sha256": "e785714b46c2a5d4205688083c34122ff1c4af13649e2049399049429c786e3f"
+    },
+    {
+      "path": "logs/p200_a40_s1_rate2.txt",
+      "bytes": 216,
+      "sha256": "8fbaac5fc0f9932a625c8f13ee6acfde37cd9d912549708ad994519810716c9a"
+    },
+    {
+      "path": "logs/p300_a10_s1.txt",
+      "bytes": 183,
+      "sha256": "5ce587ec8dea1e36fe0215b3f01033d4b9c04c57046a6d43f3dd749673627570"
+    },
+    {
+      "path": "logs/p300_a10_s2.txt",
+      "bytes": 230,
+      "sha256": "edb9e51cf107541f3f4a12f0dc10363f00e9a1d202214b4f30ba65c55e46a897"
+    },
+    {
+      "path": "logs/p300_a40_s1.txt",
+      "bytes": 184,
+      "sha256": "2ccee75a35b3a17c100d4deba2beccb4182ad616aa550c6d54a8f9c56aa5799d"
+    },
+    {
+      "path": "logs/p300_a40_s2.txt",
+      "bytes": 233,
+      "sha256": "dce4db5b624cf19c06334e9cac547f92e84b084040e837689842a03c65283268"
+    },
+    {
+      "path": "p100_a10_s1.json",
+      "bytes": 8371,
+      "sha256": "fa2b42c20a90399410b6affa1dc91d6e09024375601838c3354137b0a967253f"
+    },
+    {
+      "path": "p100_a40_s1.json",
+      "bytes": 8145,
+      "sha256": "fdaf108f0d19595fdb1ba9be4d8d01b62d080e0f73ac14ecddf56b518c1a46c4"
+    },
+    {
+      "path": "p100_a40_s2.json",
+      "bytes": 376,
+      "sha256": "29c9ef802072e30280bba75b7eac96fd63f980516efc1d9bb146f77bfe2146c0"
+    },
+    {
+      "path": "p200_a10_s1.json",
+      "bytes": 12410,
+      "sha256": "5803380c128fdcd6d0c0dc787821bf6e457755adb5646f662f5e5047f681bc20"
+    },
+    {
+      "path": "p200_a40_s1.json",
+      "bytes": 12878,
+      "sha256": "96e4717776b7e001c4c8bff33be36b6573413bf79c48f537b63a77860503e632"
+    },
+    {
+      "path": "p200_a40_s1_10x10.json",
+      "bytes": 382,
+      "sha256": "397b9b5a67a10c0a77ecbad8dfb1c65b06b4fe6e942c1d3794fbaacc55ab5a13"
+    },
+    {
+      "path": "p200_a40_s1_T300.json",
+      "bytes": 381,
+      "sha256": "7f9f306f0039110cdacb05c0f6120d51877adaf943f2b4be3c4938efd9e3cac4"
+    },
+    {
+      "path": "p200_a40_s1_rate0.5.json",
+      "bytes": 369,
+      "sha256": "fd2f572c453795a137213ec5edb4b50c58f8b907c6ef606498845fd244311165"
+    },
+    {
+      "path": "p200_a40_s1_rate2.json",
+      "bytes": 12329,
+      "sha256": "10c3c60b865c564a41f695efc633e1d213a3acc94a1a6893f6cbd185ac9e0e09"
+    },
+    {
+      "path": "p200_a40_s2.json",
+      "bytes": 361,
+      "sha256": "eefb709436d7d12466ecf6c6e6bfc44187771628f65ef478e1d7d1ed19214ab8"
+    },
+    {
+      "path": "p300_a10_s1.json",
+      "bytes": 12267,
+      "sha256": "168ecbd27d30fb8400b5345cbda8f1fa2702ca5ef9d9ac54b7348fec6ce542c9"
+    },
+    {
+      "path": "p300_a10_s2.json",
+      "bytes": 12443,
+      "sha256": "8fad1adb60a8a9cac40579cf5e55955992281480af295187e7e58b9cac0ce57e"
+    },
+    {
+      "path": "p300_a40_s1.json",
+      "bytes": 12273,
+      "sha256": "b8ea56c617ca92058bceacbf38fbfad78c1d3fb17af080f1828a62b9a5cf8bd3"
+    },
+    {
+      "path": "p300_a40_s2.json",
+      "bytes": 12488,
+      "sha256": "3974cfa26fdb1f9f287dc3a885e5ed3dda0aa2e805409367a42512ee20014f11"
+    },
+    {
+      "path": "punch_coverage.csv",
+      "bytes": 1329,
+      "sha256": "05f8e44613375a5481f40b38b614332b7a3c1f6d3d49763e4eb3163fb4bd3951"
+    },
+    {
+      "path": "punch_forces.csv",
+      "bytes": 2956,
+      "sha256": "f51ac0ffabf58a83c7f0542813ec13d46bc2b23364835467994b30c8e1711100"
+    },
+    {
+      "path": "rate_series.json",
+      "bytes": 11967,
+      "sha256": "261420326be533b4a02810958ad71ba5f3d55e1b6675e716d893376ed940b350"
+    },
+    {
+      "path": "rate_series.png",
+      "bytes": 289637,
+      "sha256": "0154eb08fd622113ce6ba0cc39a15bebe2a7b711af8ca52ea314a6070940402f"
+    },
+    {
+      "path": "summary.csv",
+      "bytes": 2987,
+      "sha256": "e16a39c741b69e76f91c65b514083943123416957670747b72c2200e2f29a068"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 16687,
+      "sha256": "6c5493a297401c3d4921ffaa353085be5e04fa4f1d661c37f6656e6ba31d1511"
+    },
+    {
+      "path": "summary.md",
+      "bytes": 1255,
+      "sha256": "dfb6f45353626794d4e7cf85e710b023f988d47786b4ff6d0de12e9af9d04494"
+    }
+  ]
+}

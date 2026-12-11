@@ -1,0 +1,33 @@
+{
+  "generated_utc": "2026-12-11T09:27:15Z",
+  "git_commit": "1f9b2a9c1ca8475904ad90875b0456f611a97dec",
+  "git_dirty": false,
+  "sources": [
+    "simulation/mesoscale/mesocnt/forest.py",
+    "simulation/mesoscale/mesocnt/mesolib.py",
+    "simulation/orc/mesocnt-forest/run_smoke.sh"
+  ],
+  "command": "LMP=$LMP bash simulation/orc/mesocnt-forest/run_smoke.sh",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5"
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 34,
+      "sha256": "4b1fe7a7f689834916c2890ba64ff660838d4e96de896da32695e475db87c245"
+    },
+    {
+      "path": "log.lammps",
+      "bytes": 18394,
+      "sha256": "208f8dc01ab60f0f41d04b42e53e4d1449b5b9ddd50aceb576f98fca954af188"
+    },
+    {
+      "path": "smoke.json",
+      "bytes": 8392,
+      "sha256": "61e36eb133adc3da20f360c0f7ff9e84be1ba280e387f7720fdda0be3daf80a1"
+    }
+  ]
+}
