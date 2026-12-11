@@ -74,10 +74,25 @@ joints:
 fidelity:
   compared_to: vendor STEP (in our frame) and the drawing
   envelope: "own 40.000 x 40.000 x 170.550 mm = vendor 40.000 x 40.000 x 170.550 mm (0.000 %); max corner shift 0.000 mm; drawing 40.00 diameter, 166.55 + 4.00 long"
-  volume: "own 117 053 mm3 vs vendor 117 070 mm3 (-0.01 %)"
+  volume: "own = vendor 117 070 mm3 within 0.01 % (issue 48: bore relief, ring edges, tube grooves and the front retaining ring measured on the STEP)"
   mating_features: "C-mount shoulder 0.000, front face 166.550, C-mount thread end -4.000 all = vendor; object plane at the vendor STEP's x = 0, 276.55 mm from the shoulder"
-  not_faithful: "threads without helices; the front element is a flat face 2 mm in (the STEP has a shallow lens surface); the scallop edges are not chamfered"
+  not_faithful: "threads without helices; the front element is a flat face 2 mm in; the scallop edges are not chamfered; the two set screws are drawn as part of the ring (issue 48)"
   timing: "own() 0.3 s; vendor() 0.15 s"
+  exceptions:
+    - gates: [mating, surface]
+      face_types: [plane, cylinder, cone]
+      kinds: [cylinder]
+      d_range: [1.5, 2.1]
+      regions: [[-1.1, 1.1, 12.3, 15.01, 2.9, 5.1], [-1.1, 1.1, -15.01, -12.3, 2.9, 5.1]]
+      what: the knurled ring's two slotted set screws
+      kind: cosmetic
+      reason: Edmund's STEP draws two slotted set screws in the ring at +-y, flush with its 30 mm OD, with 0.3 mm slots 0.5 deep and dog points in drilled pockets in the body under them; the model draws the ring whole there
+    - gates: [surface]
+      face_types: [cylinder]
+      region: [-0.01, 0.01, -0.01, 0.01, 7.9, 161.1]
+      what: zero-size faces on the axis
+      kind: file detail
+      reason: Edmund's STEP carries degenerate cylinders 0.0003 mm across along the optical axis inside the solid (left over from the lens elements' surfaces); they have no area and nothing to match
 
 render: render.png, made by design/mechanical/cad/render_library.py
 
