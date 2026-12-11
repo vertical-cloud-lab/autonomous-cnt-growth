@@ -97,6 +97,10 @@ jobs:
       # (Swagelok and others hosted on TraceParts) for fit and fidelity checks only.
       TRACEPARTS_USERNAME: ${{ secrets.TRACEPARTS_USERNAME }}
       TRACEPARTS_PASSWORD: ${{ secrets.TRACEPARTS_PASSWORD }}
+      # MKS Instruments account (sterling.baird@byu.edu), the same way: CAD from mks.com
+      # product pages for fit and fidelity checks only.
+      MKS_USERNAME: ${{ secrets.MKS_USERNAME }}
+      MKS_PASSWORD: ${{ secrets.MKS_PASSWORD }}
       # Allow long-blocking foreground commands (e.g., Edison polling)
       BASH_DEFAULT_TIMEOUT_MS: "900000" # 15 min default per Bash call
       BASH_MAX_TIMEOUT_MS: "3600000" # 60 min ceiling per Bash call
