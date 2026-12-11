@@ -163,6 +163,8 @@ def identities():
         "M3 with tau_v -> infinity equals M2 at k = 1 (mass)": rel(m3_, m2e),
         "M2 mass (no stop) equals rho0 x M4 height, any k: absorbance cannot tell M2 from M4": rel(m2_, rho0 * G_UM_TO_UG_CM2 * H4k),
         "M3 mass (no stop) equals rho0 x M1 height with 1/tau = 1/tau_v + 1/tau_d": rel(m3v, rho0 * G_UM_TO_UG_CM2 * H1t),
+        "M4 mass equals rho0 x M4 height with tau_d / 2^(1/k): same stretched family": rel(
+            m4(t, v0, tau, 0.6, rho0, t0)[1], rho0 * G_UM_TO_UG_CM2 * m4(t, v0, tau * 2 ** (-1 / 0.6), 0.6, rho0, t0)[0]),
     }
 
 

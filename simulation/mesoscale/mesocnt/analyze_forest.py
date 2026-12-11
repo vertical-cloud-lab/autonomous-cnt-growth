@@ -449,6 +449,17 @@ def main():
         "per_punch_count": {f"{d:g} mm": sum(f"{d:g}" in x["punches_within_REQ501_mm"].split() for x in cov)
                             for d in (0.1, 0.25, 0.5, 1.0, 2.0)}}
     (out / "summary.json").write_text(json.dumps(summ, indent=1, default=float))
+    md = ["| Forest | Pitch (Å) | Waviness (Å) | Tubes per cm² | Density (g/cm³) | Peak (MPa) at strain | Mean 1 to 2 % (MPa) "
+          "| At 10 % (MPa) | Peak / Euler | Recovery | Loss coefficient | Strain reached |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for x in sorted(rows, key=lambda x: (x["rate_factor"] != 1.0, x["pitch_A"], -x["amp_A"])):
+        f = lambda v, fmt: (fmt.format(v) if v is not None and v == v else "n/a")  # noqa: E731
+        md.append(f"| {x['name']} | {x['pitch_A']:g} | {x['amp_A']:g} | {x['areal_density_per_cm2']:.2g} | "
+                  f"{x['mass_density_g_cm3']:.4f} | {x['peak_stress_MPa']:.3g} at {x['peak_strain']:.4f} | "
+                  f"{f(x['mean_1_2pct_MPa'], '{:.3g}')} | {f(x['stress_10pct_MPa'], '{:.3g}')} | "
+                  f"{x['peak_over_euler']:.0f} | {f(x['recovery_fraction'], '{:.2f}')} | {f(x['loss_coefficient'], '{:.2f}')} | "
+                  f"{x['max_strain_reached']:.3f}{' (partial)' if x['partial'] else ''} |")
+    (out / "summary.md").write_text("\n".join(md) + "\n")
     if rows:
         figures(runs, rows, lit, out)
     print(json.dumps({k: v for k, v in summ.items() if k not in ("forests",)}, indent=1, default=float)[:4000])
@@ -466,11 +477,13 @@ def figures(runs, rows, lit, out):
         c = COL.get(float(i["pitch"]), MUTED)
         ls = "-" if i["seed"] == 1 else "--"
         ax.plot(r["load"]["strain"], r["load"]["stress_MPa"], color=c, ls=ls, lw=1.6,
-                label=f"pitch {i['pitch']:g} Å" + (" (seed 2 dashed)" if i["seed"] == 1 else None) if i["seed"] == 1 else None)
+                label=f"pitch {i['pitch']:g} Å" if i["seed"] == 1 else None)
         ax.plot(r["unload"]["strain"], r["unload"]["stress_MPa"], color=c, ls=ls, lw=0.9, alpha=0.7)
     ax.set_yscale("log")
     ax.set_ylim(bottom=1e-3)
-    ax.set_title("Load (thick) and unload (thin), waviness 40 Å", fontsize=9.5, loc="left")
+    seed2 = any(r["inputs"]["seed"] != 1 and r["inputs"]["amp"] == 40 for r in runs.values())
+    ax.set_title("Load (thick) and unload (thin), waviness 40 Å" + ("; seed 2 dashed" if seed2 else ""),
+                 fontsize=9.5, loc="left")
     ax.set_xlabel("engineering strain", fontsize=8.5)
     ax.set_ylabel("punch stress (MPa)", fontsize=8.5)
     style(ax)

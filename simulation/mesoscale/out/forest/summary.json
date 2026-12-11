@@ -1,5 +1,5 @@
 {
- "n_forests": 4,
+ "n_forests": 5,
  "forests": [
   {
    "name": "p200_a10_s1",
@@ -80,6 +80,46 @@
    "l_eff_over_spacing": 0.0592682998144833,
    "E_over_castigliano": 7.552570585063935,
    "peak_over_euler": 46.17536305869331
+  },
+  {
+   "name": "p200_a40_s1_rate2",
+   "nx": 6,
+   "pitch_A": 200.0,
+   "amp_A": 40.0,
+   "seed": 1,
+   "T_K": 10.0,
+   "rate_factor": 2.0,
+   "height_A": 2000.0,
+   "H0_relaxed_A": 2000.45623898024,
+   "areal_density_per_cm2": 250000000000.0,
+   "mass_density_g_cm3": 0.008101669067896071,
+   "strain_rate_per_s": 50000000.0,
+   "contact_strain": 0.0014977778178078501,
+   "E_initial_MPa": 499.53999999999996,
+   "n_points_initial": 3,
+   "peak_stress_MPa": 2.79006,
+   "peak_strain": 0.0065,
+   "mean_1_2pct_MPa": 1.439727,
+   "plateau_stress_MPa": 0.6448129,
+   "max_strain_reached": 0.1495,
+   "E_unload_start_MPa": 8.597467532467538,
+   "stress_5pct_MPa": 0.8008085829910931,
+   "stress_10pct_MPa": 0.6350232623606472,
+   "recovery_fraction": 0.27667754068314543,
+   "loss_coefficient": 0.9376717175433168,
+   "partial": false,
+   "E_castigliano_MPa": 65.77642553663917,
+   "E_tong_MPa": 0.4592809944928846,
+   "euler_stress_MPa": 0.043057593233707926,
+   "l_eff_nm": 1.1820881426027179,
+   "spacing_nm": 20.0,
+   "tortuosity": 1.0049624725957949,
+   "nve_drift_rel_ke_per_ns": null,
+   "wall_s": 901.5,
+   "node_steps_per_s": 2541232.0258243587,
+   "l_eff_over_spacing": 0.05910440713013589,
+   "E_over_castigliano": 7.594514234005363,
+   "peak_over_euler": 64.79832685622063
   },
   {
    "name": "p300_a10_s1",
@@ -199,6 +239,13 @@
   "n": 2
  },
  "checks_relative_to_p200_a40_s1": {
+  "double rate": {
+   "E_initial_MPa": 0.0055535593436724096,
+   "peak_stress_MPa": 0.40330952620460714,
+   "mean_1_2pct_MPa": 0.5381895921742585,
+   "plateau_stress_MPa": 0.39349737287346254,
+   "E_unload_start_MPa": 0.4588773780954034
+  },
   "NVE drift, fraction of kinetic energy per ns": -7.432533364142291e-05
  },
  "literature_l_eff_over_spacing": {

@@ -38,7 +38,8 @@ slice, dm/dH). Root growth: the newest material is at the bottom.
 
 Identities checked in the code (`python termination/models.py`, all to 1e-7 or better): M4 at k = 1
 has M1's height curve; M3 with τ_v → ∞ is M2; **M2's areal mass has exactly M4's height form**
-(ρ0 v0 ∫f dt), and M3's mass has M1's height form with 1/τ = 1/τ_v + 1/τ_d. The literature review ([`literature/termination-models.md`](literature/termination-models.md))
+(ρ0 v0 ∫f dt), M4's own mass is the same form with τ_d/2^(1/k), and M3's mass has M1's height form
+with 1/τ = 1/τ_v + 1/τ_d. The literature review ([`literature/termination-models.md`](literature/termination-models.md))
 numbers the published mechanisms L1 to L8 and maps them onto these.
 
 ### 2.1 Published curves ([`out/termination/published_fits.json`](out/termination/published_fits.json))
@@ -68,10 +69,11 @@ cannot say whether an abrupt stop is synchronous (M1s) or collective (M2, M3): s
 
 **Caveat on the absorbance curves (Einarsson, Xiang).** They are optical absorbance through the forest,
 converted to thickness with one factor (L = A × 6.78 µm for Einarsson). Absorbance counts the tubes in
-the beam, so it tracks the areal mass, not the height. Read as mass, a stretched curve is what M2
-predicts exactly (identity above), and an exponential is M3's mass. So the 25 of 25 "M4" wins say the
-number of growing tubes fell with a spread of lifetimes (Weibull k about 0.6); they cannot say whether
-the forest front kept moving (M2) or slowed with the live fraction (M4). The fits here treat every
+the beam, so it tracks the areal mass, not the height. Read as mass, a stretched curve is what M2 and
+M4 both predict (identities above), and an exponential is M1's or M3's mass. So the 25 of 25 "M4" wins
+say the number of growing tubes fell with a spread of lifetimes (Weibull k about 0.6); they cannot say
+whether the forest front kept moving (M2) or slowed with the live fraction (M4), and refitting them as
+mass would only relabel the same curves. The fits here treat every
 curve as height; the direct height data (video, laser ranging) are the ones that show abrupt stops.
 
 ### 2.2 Height and density of the same growths (Li et al. 2016, Fig. 8b and 8d)

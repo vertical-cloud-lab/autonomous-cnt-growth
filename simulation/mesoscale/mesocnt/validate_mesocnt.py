@@ -8,9 +8,10 @@ V1  Tube-tube adhesion: energy per length of two parallel (10,10) tubes against 
     the table); (b) an atomistic sum over two explicit (10,10) tubes (ASE), averaged over registry.
 V2  Cantilever bending: tip deflection under a transverse tip force against F L^3 / (3 EI), for three
     segment lengths (discretization convergence).
-V3  Euler buckling of a clamped-free column under a dead tip load: critical load by bisection
-    against pi^2 EI / (4 L^2).
-V4  Axial stiffness under a dead tip load against L / EA.
+V3  Post-buckling of a clamped-free column: the tip is pushed down in steps (free sideways, 0.01 A
+    imperfection), minimized at each; the force against the elastica, P = Pcr (1 + shortening / (2 L))
+    with Pcr = pi^2 EI / (4 L^2), for the patched and the stock angle style.
+V4  Axial stiffness: tip pulled 1 A, reaction against EA / L.
 V5  Wavy tubes (the forest builder's shapes). angle_style mesocnt has no natural curvature (its
     energy is zero only for a straight tube), so a wavy tube is pre-stressed. Checks: its bending
     energy in LAMMPS against (EI/2) int kappa^2 ds of the same centerline sampled at 1 A, and that a
@@ -18,7 +19,7 @@ V5  Wavy tubes (the forest builder's shapes). angle_style mesocnt has no natural
     compliance under a tip load with Castigliano's integral for a stress-free curved beam; that
     reference does not apply to a pre-stressed tube, and the run was stopped: run-9 README.)
 
-    python validate_mesocnt.py --out ../out/validation      # about 10 min on 4 cores
+    python validate_mesocnt.py --out ../out/validation      # V1 5 min; V2 to V5 about 1 h on a shared runner
 """
 from __future__ import annotations
 
