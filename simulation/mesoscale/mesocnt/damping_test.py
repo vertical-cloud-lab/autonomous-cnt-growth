@@ -31,6 +31,10 @@ CASES.update({"h1000_damp150_t1": H100 + ["--load-ns", "1.0"], "h1000_damp150_t4
 # a fourth point tests the three-point extrapolation (run with --only h1000_damp150_t64; about 40 min of
 # loading on one free core; the unloading can be stopped and the run finished with forest.py --analyze-only)
 CASES["h1000_damp150_t64"] = H100 + ["--load-ns", "64.0"]
+# 200 nm at near-critical damping, two more fourfold slowdowns (0.31 and 0.078 m/s), load to 2 % only: tests
+# the L^2 scaling (200 nm should need about 4 times the 100 nm loading time) and gives a 200 nm extrapolation
+CASES["damp600_v0.31_2pct"] = ["--damp-ps", "600", "--max-strain", "0.02", "--load-ns", "12.8", "--no-unload"]
+CASES["damp600_v0.078_2pct"] = ["--damp-ps", "600", "--max-strain", "0.02", "--load-ns", "51.2", "--no-unload"]
 
 
 def run(name, lmp, out):

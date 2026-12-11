@@ -164,7 +164,9 @@ undump          d
 unfix           avg
 unfix           punch
 
-# 3. unloading: back up at the same speed
+{unload}"""
+
+UNLOAD = """# 3. unloading: back up at the same speed
 variable        z1 equal v_z0-v_v*{nload}
 variable        zu equal v_z1+v_v*elapsed
 fix             punch mobile indent {kind} plane z v_zu hi
@@ -210,6 +212,7 @@ def main():
     ap.add_argument("--bin-strain", type=float, default=0.0025)
     ap.add_argument("--nve-ps", type=float, default=0.0, help="NVE energy-drift check after relaxation")
     ap.add_argument("--dumps", type=int, default=20, help="frames during loading")
+    ap.add_argument("--no-unload", action="store_true", help="load only (rate tests); no recovery or loss numbers")
     ap.add_argument("--np", type=int, default=1)
     ap.add_argument("--lmp", default=None)
     ap.add_argument("--dry-run", action="store_true", help="write data.forest and in.forest, don't run")
@@ -233,7 +236,8 @@ def main():
                        seed=a.seed, seed2=a.seed + 1000, nrelax=int(round(a.relax_ps / a.dt)), damp=a.damp_ps,
                        relax_damp=a.relax_damp_ps,
                        nve_check=nve, max_strain=a.max_strain, nload=nload, kind=10.0, nbin=nbin,
-                       ndump=max(1, nload // a.dumps))
+                       ndump=max(1, nload // a.dumps),
+                       unload="" if a.no_unload else UNLOAD.format(nload=nload, kind=10.0, nbin=nbin))
     (work / "in.forest").write_text(inp)
     if a.dry_run:
         print(f"wrote {work / 'data.forest'} ({info['atoms']} nodes) and {work / 'in.forest'}; nload {nload}")
@@ -255,7 +259,7 @@ def main():
     if ul.size == 0:
         ul = np.zeros((0, 4))
     # ave/time writes on multiples of its period, so a complete run can have one bin fewer than expected
-    partial = bool(len(ld) < nload // nbin - 1 or len(ul) < nload // nbin - 1)
+    partial = bool(len(ld) < nload // nbin - 1 or (not a.no_unload and len(ul) < nload // nbin - 1))
     z0 = H0 + 2.0
 
     def curve(arr):
@@ -307,7 +311,8 @@ def main():
         "E_noninteracting_castigliano_MPa": float(E_ref), "nve_check": nve_drift,
         "relax_last_thermo": thermo[0] if thermo else None,
         "wall_s": round(time.time() - t0, 1), "lammps_wall_s": round(wall, 1), "lammps": ml.lmp_version(),
-        "node_steps_per_s": (info["atoms"] * (nload * 2 + int(round(a.relax_ps / a.dt)) + nnve) / wall) if wall == wall else None,
+        "node_steps_per_s": (info["atoms"] * (nload * (1 if a.no_unload else 2) + int(round(a.relax_ps / a.dt)) + nnve) / wall)
+        if wall == wall else None,
     }
     out.write_text(json.dumps(res, indent=1, default=float))
     print(f"{out.name}: H0 {H0:.0f} A, rho {rho:.4f} g/cm3, n {res['areal_density_per_cm2']:.2e}/cm2, "

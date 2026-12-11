@@ -69,8 +69,8 @@ cannot say whether an abrupt stop is synchronous (M1s) or collective (M2, M3): s
 
 **Caveat on the absorbance curves (Einarsson, Xiang).** They are optical absorbance through the forest,
 converted to thickness with one factor (L = A × 6.78 µm for Einarsson). Absorbance counts the tubes in
-the beam, so it tracks the areal mass, not the height. Read as mass, a stretched curve is what M2 and
-M4 both predict (identities above), and an exponential is M1's or M3's mass. So the 25 of 25 "M4" wins
+the beam, so it tracks the areal mass, not the height. Read as mass, M2 and M4 both predict a stretched
+curve (identities above), and M1 and M3 an exponential. So the 25 of 25 "M4" wins
 say the number of growing tubes fell with a spread of lifetimes (Weibull k about 0.6); they cannot say
 whether the forest front kept moving (M2) or slowed with the live fraction (M4), and refitting them as
 mass would only relabel the same curves. The fits here treat every
@@ -150,16 +150,19 @@ FOREST_RESULTS_PLACEHOLDER
 # simulation/orc/mesocnt-forest/build_lammps.sh does the build. OpenMPI on the runner: mpirun --use-hwthread-cpus.
 export LMP=/path/to/lmp MESOCNT_POT=/path/to/C_10_10.mesocnt
 cd simulation/mesoscale/termination
+python models.py                                                # model identities, 1 s
 python fit_published.py --boot 60 --out ../out/termination      # 40 s
 python discriminate.py --mc 8 --out ../out/termination          # 20 min on one core
 python plot_termination.py --out ../out/termination
 cd ../mesocnt
-python validate_mesocnt.py --out ../out/validation              # V1 to V5; --sections 5 reruns one
-python sweep.py --workers 4 --lmp $LMP                          # 10 forests, about 2.5 h on 4 vCPUs
-python damping_test.py --lmp $LMP                               # 6 cases, about 40 min on 3 vCPUs
-python analyze_forest.py --out ../out/forest
-python animate_forest.py --work /tmp/run9/forest/p100_a40_s1 --json ../out/forest/p100_a40_s1.json \
-    --out ../out/forest/p100_a40_s1.mp4
+python validate_mesocnt.py --out ../out/validation              # V1 5 min; V2 to V5 about 1 h shared; --sections 5 reruns one
+python damping_test.py --lmp $LMP                               # 7 cases; the 64 ns one about 50 min alone
+python sweep.py --workers 4 --lmp $LMP                          # 7 forests run, 6 skipped (reasons in their JSONs); 2 h
+python forest.py <the job's arguments> --work <its dir> --out <its json> --analyze-only   # finish a run that was cut
+python analyze_forest.py --out ../out/forest                    # summary, rate series, punch tables, figures
+python animate_forest.py --work /tmp/run9/forest/p300_a40_s1 --json ../out/forest/p300_a40_s1.json \
+    --out /tmp/p300_a40_s1.mp4                                  # 40 s; the video goes to YouTube, not the tree
+LMP=$LMP bash ../../orc/mesocnt-forest/run_smoke.sh             # ORC smoke case, 2 min
 ```
 
 The digitizers in [`data/growth_curves/`](data/growth_curves/README.md) need the source PDFs (not
@@ -167,10 +170,17 @@ committed); each refuses a file whose SHA-256 differs from the one it was writte
 
 ## 6. Not modeled, and limits
 
+- The runner's forest loading is rate-dominated (section 4.1): its stresses are upper bounds, and only
+  100 nm tubes reached a quasi-static estimate. Quasi-static numbers for 200 nm tubes need the
+  supercomputer's phase 1.
+- Runner forests are small (16 or 36 tubes, 200 nm tall, 10 K): no size, seed or temperature check
+  was run (they move to phase 2).
 - (10,10) single-wall tubes only (the one tabulated `mesocnt` potential); measured forests are 5 to
   30 nm multiwall tubes, with 10² to 10⁴ times the bending stiffness per tube.
 - `mesocnt` has no natural curvature: built waviness is stored bending energy that neighbors must hold
   (V5). Waviness amplitude over wavelength is 0.01 to 0.04 here, against about 0.1 to 0.2 in grown forests.
+- The published-curve fits treat every curve as height; the absorbance curves are areal mass (section
+  2.1), which leaves M2 and M4 indistinguishable there.
 - The termination models are deterministic mean-field curves; they ignore radial variation across a
   substrate, run-to-run catalyst variation (Einarsson's sd(ln τ) = 0.50 between curves) and gas transients.
 - The discrimination assumes the in-situ mass measures only the forest (no deposits on the holder or

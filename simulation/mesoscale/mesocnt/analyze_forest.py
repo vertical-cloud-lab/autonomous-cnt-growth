@@ -236,21 +236,28 @@ def rate_series(out: Path):
                      "recovery_fraction": r["recovery_fraction"],
                      "loss_coefficient": r["loss_coefficient"], "euler_stress_MPa": euler(r)})
     res = {"cases": rows}
-    # sigma = s_qs + alpha * v^beta. Exact through the three fastest critical-damping 100 nm cases (speed ratio 4);
-    # a fourth, slower case (64 ns) tests that extrapolation, then all four are fitted by least squares.
-    S = sorted([x for x in rows if x["height_A"] == 1000.0 and x["damp_ps"] == 150.0], key=lambda x: x["speed_A_per_ps"])
-    if len(S) >= 3:
-        for key, qn in (("fit_100nm", "peak_stress_MPa"), ("fit_100nm_mean_1_2pct", "mean_stress_1_2pct_MPa")):
+    # sigma = s_qs + alpha * v^beta, per height at near-critical damping (100 nm: 150 ps; 200 nm: 600 ps). Exact
+    # through the three fastest cases (speed ratio 4); a fourth, slower case tests that extrapolation, then all
+    # four are fitted by least squares.
+    for tag, H, dmp in (("100nm", 1000.0, 150.0), ("200nm", 2000.0, 600.0)):
+        S = sorted([x for x in rows if x["height_A"] == H and x["damp_ps"] == dmp], key=lambda x: x["speed_A_per_ps"])
+        if len(S) < 3:
+            continue
+        for key, qn in ((f"fit_{tag}", "peak_stress_MPa"), (f"fit_{tag}_mean_1_2pct", "mean_stress_1_2pct_MPa")):
             (v1, s1), (v2, s2), (v3, s3) = [(x["speed_A_per_ps"], x[qn]) for x in S[-3:]]
             # equal speed ratios (4x): (s3 - q)(s1 - q) = (s2 - q)^2
             qs = (s1 * s3 - s2 ** 2) / (s1 + s3 - 2 * s2)
+            if not (s3 > s2 > s1 > qs):
+                res[key] = {"measure": qn, "points": [x["name"] for x in S[-3:]],
+                            "note": "not monotonic in speed: no extrapolation"}
+                continue
             beta = math.log((s3 - qs) / (s2 - qs)) / math.log(v3 / v2)
             alpha = (s3 - qs) / v3 ** beta
-            v10 = (0.1 * qs / alpha) ** (1 / beta)
+            v10 = (0.1 * qs / alpha) ** (1 / beta) if qs > 0 else float("nan")
             f = {"measure": qn, "points": [x["name"] for x in S[-3:]], "sigma_qs_MPa": qs, "beta": beta,
                  "alpha_MPa_per_(A/ps)^beta": alpha,
                  "speed_for_10pct_excess_A_per_ps": v10, "speed_for_10pct_excess_m_per_s": v10 * 100,
-                 "loading_time_to_2pct_ns_at_that_speed": 0.02 * 1000.0 / v10 / 1e3,
+                 "loading_time_to_2pct_ns_at_that_speed": 0.02 * H / v10 / 1e3,
                  "slowest_case_excess_fraction": s1 / qs - 1,
                  "euler_free_tube_MPa": S[0]["euler_stress_MPa"],
                  "note": "three points, three parameters: an exact fit, no uncertainty from it"}
@@ -279,14 +286,17 @@ def rate_series(out: Path):
     (out / "rate_series.json").write_text(json.dumps(res, indent=1, default=float))
     fig, axs = plt.subplots(1, 3, figsize=(15, 4.6))
     cols = {"damp10_rate1": "#ec4647", "damp600_rate1": "#f47230", "damp600_rate0.25": "#257de0",
+            "damp600_v0.31_2pct": "#00b894", "damp600_v0.078_2pct": "#6a4ce2",
             "h1000_damp150_t1": "#f47230", "h1000_damp150_t4": "#00b894", "h1000_damp150_t16": "#257de0",
             "h1000_damp150_t64": "#6a4ce2"}
     labs = {"damp10_rate1": "10 ps damping, sweep rate (2 ns to 5 %)", "damp600_rate1": "600 ps, sweep rate",
             "damp600_rate0.25": "600 ps, quarter rate (run stopped at 3.2 %)",
+            "damp600_v0.31_2pct": "600 ps, 0.31 m/s (12.8 ns to 2 %)", "damp600_v0.078_2pct": "600 ps, 0.078 m/s (51 ns to 2 %)",
             "h1000_damp150_t1": "1 ns to 2 %", "h1000_damp150_t4": "4 ns to 2 %", "h1000_damp150_t16": "16 ns to 2 %",
             "h1000_damp150_t64": "64 ns to 2 %"}
     for k, (ax, H) in enumerate(((axs[0], 2000.0), (axs[1], 1000.0))):
-        for nm, r in sorted(runs.items()):
+        for nm, r in sorted(runs.items(), key=lambda kv: (kv[1]["inputs"]["damp_ps"], kv[1]["inputs"]["load_ns"]
+                                                          / kv[1]["inputs"]["max_strain"])):
             if r["inputs"]["height"] != H:
                 continue
             ax.plot(r["load"]["strain"], r["load"]["stress_MPa"], color=cols.get(nm, MUTED), lw=1.6, label=labs.get(nm, nm))
@@ -301,39 +311,39 @@ def rate_series(out: Path):
         style(ax)
         ax.legend(fontsize=7.5, frameon=False, loc="upper right")
     ax = axs[2]
-    for H, mk, c in ((2000.0, "s", "#f47230"), (1000.0, "o", "#257de0")):
-        S = sorted([x for x in rows if x["height_A"] == H and x["damp_ps"] >= 100], key=lambda x: x["speed_m_per_s"])
-        if S:
-            ax.plot([x["speed_m_per_s"] for x in S], [x["peak_stress_MPa"] for x in S], mk + "-", color=c, ms=7,
-                    label=f"{H / 10:.0f} nm, near-critical damping")
-            ax.axhline(S[0]["euler_stress_MPa"], color=c, lw=0.9, ls=":")
+    # L^2 test: relaxation time ~ H^2, so the loading time to 2 % strain scaled by (H / 100 nm)^2 should collapse
+    # the two heights, with stress scaled by each height's free-tube Euler load
+    for tag, H, dmp, c, mk in (("100nm", 1000.0, 150.0, "#257de0", "o"), ("200nm", 2000.0, 600.0, "#f47230", "s")):
+        S = sorted([x for x in rows if x["height_A"] == H and x["damp_ps"] == dmp], key=lambda x: -x["speed_A_per_ps"])
+        if not S:
+            continue
+        sc = (H / 1000.0) ** 2
+        eu = S[0]["euler_stress_MPa"]
+        T = np.array([0.02 * H / x["speed_A_per_ps"] / 1e3 for x in S]) / sc
+        ax.plot(T, [x["mean_stress_1_2pct_MPa"] / eu for x in S], mk + "-", color=c, ms=7, lw=1.2,
+                label=f"{H / 10:.0f} nm, {dmp:g} ps damping")
+        g = res.get(f"fit_{tag}_mean_1_2pct")
+        if g and "sigma_qs_MPa" in g:
+            vv = np.logspace(np.log10(S[-1]["speed_A_per_ps"] / 8), np.log10(S[0]["speed_A_per_ps"]), 80)
+            ax.plot(0.02 * H / vv / 1e3 / sc, (g["sigma_qs_MPa"] + g["alpha_MPa_per_(A/ps)^beta"] * vv ** g["beta"]) / eu,
+                    color=c, lw=1, ls="--")
+            ax.axhline(g["sigma_qs_MPa"] / eu, color=c, lw=0.9, ls=":")
+            if "test_rel_error" in g:
+                ax.annotate(f"held out: {g['test_rel_error']:+.0%}", (T[-1], S[-1]["mean_stress_1_2pct_MPa"] / eu),
+                            xytext=(6, 6), textcoords="offset points", fontsize=7.5, color=c)
     S10 = [x for x in rows if x["damp_ps"] < 100]
-    if S10:
-        ax.plot([x["speed_m_per_s"] for x in S10], [x["peak_stress_MPa"] for x in S10], "x", color="#ec4647", ms=9, mew=2,
-                label="200 nm, 10 ps damping (the sweep's protocol)")
-    vv = np.logspace(-3, 1, 100)
-    f = res.get("fit_100nm")
-    if f:
-        ax.plot(vv, f["sigma_qs_MPa"] + f["alpha_MPa_per_(A/ps)^beta"] * (vv / 100) ** f["beta"], color="#257de0", lw=1, ls="--",
-                label=f"fit to peaks: {f['sigma_qs_MPa']:.3f} MPa + a v^{f['beta']:.2f}"
-                + (f" (64 ns point {f['test_rel_error']:+.0%} off)" if "test_rel_error" in f else ""))
-    S = sorted([x for x in rows if x["height_A"] == 1000.0], key=lambda x: x["speed_m_per_s"])
-    ax.plot([x["speed_m_per_s"] for x in S], [x["mean_stress_1_2pct_MPa"] for x in S], "o", mfc="white", mec="#00b894",
-            ms=7, mew=1.5, label="100 nm, mean stress over 1 to 2 % strain")
-    g = res.get("fit_100nm_mean_1_2pct")
-    if g:
-        ax.plot(vv, g["sigma_qs_MPa"] + g["alpha_MPa_per_(A/ps)^beta"] * (vv / 100) ** g["beta"], color="#00b894", lw=1, ls="--",
-                label=f"fit to means: {g['sigma_qs_MPa']:.3f} MPa + a v^{g['beta']:.2f}"
-                + (f" (64 ns point {g['test_rel_error']:+.0%} off)" if "test_rel_error" in g else ""))
+    for x in S10:
+        sc = (x["height_A"] / 1000.0) ** 2
+        ax.plot([0.02 * x["height_A"] / x["speed_A_per_ps"] / 1e3 / sc], [x["mean_stress_1_2pct_MPa"] / x["euler_stress_MPa"]],
+                "x", color="#ec4647", ms=9, mew=2, label="200 nm, 10 ps damping (the sweep's protocol)")
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlabel("punch speed (m/s)", fontsize=8.5)
-    ax.set_ylabel("stress (MPa)", fontsize=8.5)
-    ax.set_title("Peak (filled) and mean 1 to 2 % (open) stress against speed\ndotted: Euler load of free tubes; "
-                 "dashed: exact fit through the three fastest",
-                 fontsize=9.2, loc="left")
+    ax.set_xlabel("loading time to 2 % strain ÷ (height / 100 nm)² (ns)", fontsize=8.5)
+    ax.set_ylabel("mean stress over 1 to 2 % ÷ Euler load of free tubes", fontsize=8.5)
+    ax.set_title("Rate convergence, time scaled by L² (collapse if L² holds)\n"
+                 "dashed: exact fit, three fastest; dotted: its quasi-static limit", fontsize=9.2, loc="left")
     style(ax)
-    ax.legend(fontsize=7, frameon=False, loc="upper left")
+    ax.legend(fontsize=7.5, frameon=False, loc="upper right")
     fig.suptitle("Is the punch loading quasi-static? Damping and rate test on one forest (simulation)", fontsize=10.5,
                  x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.94))
