@@ -514,7 +514,8 @@ python animate.py --recompute            # tracks and video
 python figures.py
 cd ../../.. && python .claude/skills/provenance/scripts/manifest.py check simulation/gas-chemistry/out \
     --sources simulation/gas-chemistry/scripts simulation/gas-chemistry/literature/validation_data \
-    simulation/cfd/out/profiles.csv
+    simulation/cfd/out/profiles.csv simulation/cfd/cell3d/out/summary_base-m4.json \
+    simulation/cfd/cell3d/out/summary_purge200-m4.json
 ```
 
 - Ran here with Python 3.12.16, Cantera 3.2.0, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, pandas

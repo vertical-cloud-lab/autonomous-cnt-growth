@@ -1,13 +1,15 @@
 {
-  "generated_utc": "2026-12-11T08:15:46Z",
-  "git_commit": "cd713c118786f94745c3d783227117bcc46ddb99",
+  "generated_utc": "2026-12-11T08:24:20Z",
+  "git_commit": "b4cb74e2fd05aa50f699b76c057a88a1e4d06c8a",
   "git_dirty": false,
   "sources": [
     "simulation/gas-chemistry/scripts",
     "simulation/gas-chemistry/literature/validation_data",
-    "simulation/cfd/out/profiles.csv"
+    "simulation/cfd/out/profiles.csv",
+    "simulation/cfd/cell3d/out/summary_base-m4.json",
+    "simulation/cfd/cell3d/out/summary_purge200-m4.json"
   ],
-  "command": "cd simulation/gas-chemistry/scripts && python mechanisms.py && python validate.py --workers 4 && python norinaga_drop_check.py && python convergence.py && python sweeps.py --workers 3 && python cfd_rerun.py --workers 4 && python dose.py --rerun && python sensitivity.py && python bonaparte.py && python animate.py --recompute && python figures.py (Python 3.12.16 venv; see simulation/gas-chemistry/README.md, How to regenerate)",
+  "command": "cd simulation/gas-chemistry/scripts && python mechanisms.py && python validate.py --workers 4 && python norinaga_drop_check.py && python convergence.py && python sweeps.py --workers 3 && python cfd_rerun.py --workers 4 && python cell_exposure.py --workers 4 && python dose.py --rerun && python sensitivity.py && python bonaparte.py && python animate.py --recompute && python figures.py (Python 3.12.16 venv; see simulation/gas-chemistry/README.md, How to regenerate)",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -28,6 +30,16 @@
       "path": "bonaparte_o2.csv",
       "bytes": 1875,
       "sha256": "05a9381ad146a087b5c2dd458e0a8de94a74f4d3643e2d6740163138ae2d4e29"
+    },
+    {
+      "path": "cell/cell_exposure.csv",
+      "bytes": 8316,
+      "sha256": "d5e8e1b6581bce5f4f5089cd7d5bad366a1c15cd5792a85a2b0385755f7841d9"
+    },
+    {
+      "path": "cell/cell_exposure.json",
+      "bytes": 20644,
+      "sha256": "4d18a29b58f65a18f7110d60405aeac734db283f81e2cec4f251a2d2a11a51b3"
     },
     {
       "path": "cfd_rerun/cfd_rerun.csv",
@@ -81,8 +93,8 @@
     },
     {
       "path": "figures/uncertainty_750C.png",
-      "bytes": 125138,
-      "sha256": "77c7fd666659c5e2e123ece888f1af43294795bd63ae74770c75b6bf516557b7"
+      "bytes": 139791,
+      "sha256": "b061d0d800409bd05f9f1119e88da755b6079d2056fb6a96e77af4bee19368a1"
     },
     {
       "path": "figures/validation_parity.png",
@@ -206,8 +218,8 @@
     },
     {
       "path": "uncertainty_750C_1200sccm.csv",
-      "bytes": 948,
-      "sha256": "035e518ee0cb77920977b1cb9a965534dd88ae77b17ca2081f62a90d51a4e39c"
+      "bytes": 1139,
+      "sha256": "88a29b82ccd98d13ff3311d0fe7f3d3a8bd912526e25bfdcce26c9207b765f0d"
     },
     {
       "path": "validation/V1.json",
