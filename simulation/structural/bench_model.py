@@ -62,8 +62,9 @@ X_CTRL_FEET = (-830.0 - 120.65, -830.0 + 120.65)
 @dataclass
 class BenchParams:
     h: float = 30.0                 # target plate mesh size (mm); the rail beams take the plate grid lines
-    k_joint: float = 3.0e3          # N m/rad, bracket joint rotation in its plane (agent-proposed until the joint
-                                    #   sub-model and the literature settle it; swept 1e3 to 3e4)
+    k_joint: float = 3.5e3          # N m/rad, bracket joint rotation in its plane: 3.5 nominal, swept 0.5 to 20 and
+                                    #   rigid (literature/findings_A.md 4.2: Kopets et al. 2022 Table 2, 3.7; Golewski and
+                                    #   Sadowski 2019 FE, 3.66; Kopets' measured brackets back-calculate to 0.15 to 0.64)
     k_joint_other: float = 0.3      # fraction of k_joint for the out-of-plane rotation and torsion (agent-proposed)
     k_joint_t: float = 2.0e7        # N/m, joint translations (agent-proposed)
     k_pad_v: float = 5.0e6          # N/m per leveling mount, vertical (rubber pad 25 mm dia x 3 mm: Ec ~30 MPa)

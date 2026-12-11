@@ -465,3 +465,58 @@ def modal_participation(Phi, M, T=None, directions=((1, 0, 0), (0, 1, 0), (0, 0,
         mm = np.einsum("ij,ij->j", Phi, M @ Phi)
         out.append(gam ** 2 / mm / mtot)
     return np.array(out).T, mtot
+
+
+# --------------------------------------------------------------------------------------- shell stress recovery
+def shell_stresses(model, U, tags=None):
+    """Von Mises stress (Pa) at the element center, top and bottom surfaces, for every shell (or those with a
+    tag in `tags`). Membrane from Dm Bm u / t, bending from 6 Db Bb u / t^2. Returns list of (tag, element
+    index, center xyz, sigma_vm_max)."""
+    X = np.asarray(model.X)
+    out = []
+    for k, (a, b, c, d, mat, t, tag) in enumerate(model.shells):
+        if tags and tag not in tags:
+            continue
+        Pn = X[[a, b, c, d]]
+        R = shell_axes(Pn)
+        c0 = Pn.mean(axis=0)
+        xy = (Pn - c0) @ R[:2].T
+        ue = np.concatenate([U[6 * n:6 * n + 6] for n in (a, b, c, d)])
+        T = np.zeros((24, 24))
+        for i in range(8):
+            T[3 * i:3 * i + 3, 3 * i:3 * i + 3] = R
+        ul = T @ ue
+        E, nu = mat.E, mat.nu
+        Dm = E / (1 - nu ** 2) * np.array([[1, nu, 0], [nu, 1, 0], [0, 0, (1 - nu) / 2]])
+        N, dNr, dNs = _shape(0.0, 0.0)
+        J = np.array([[dNr @ xy[:, 0], dNr @ xy[:, 1]], [dNs @ xy[:, 0], dNs @ xy[:, 1]]])
+        dN = np.linalg.inv(J) @ np.vstack([dNr, dNs])
+        eps = np.zeros(3)
+        kap = np.zeros(3)
+        for i in range(4):
+            u, v, w, tx, ty = ul[6 * i:6 * i + 5]
+            eps += np.array([dN[0, i] * u, dN[1, i] * v, dN[1, i] * u + dN[0, i] * v])
+            kap += np.array([dN[0, i] * ty, -dN[1, i] * tx, dN[1, i] * ty - dN[0, i] * tx])
+        sm = Dm @ eps
+        sb = Dm @ kap * t / 2
+        vm = 0.0
+        for sg in (1, -1):
+            sx, sy, txy = sm + sg * sb
+            vm = max(vm, float(np.sqrt(sx ** 2 - sx * sy + sy ** 2 + 3 * txy ** 2)))
+        out.append((tag, k, c0, vm))
+    return out
+
+
+def beam_stress(fe_list):
+    """Extreme-fiber normal stress (Pa) of each beam from its end forces, |N|/A + |My| c_z/Iy + |Mz| c_y/Iz at
+    the worse end (conservative corner sum), with the section's c values (defaults: sqrt(I/A) * 2)."""
+    out = []
+    for (tag, n1, n2, f, sec) in fe_list:
+        cz = sec.c_z if sec.c_z else 2 * np.sqrt(sec.Iy / sec.A)
+        cy = sec.c_y if sec.c_y else 2 * np.sqrt(sec.Iz / sec.A)
+        s = 0.0
+        for e in (0, 6):
+            Nn, My, Mz = f[e], f[e + 4], f[e + 5]
+            s = max(s, abs(Nn) / sec.A + abs(My) * cz / sec.Iy + abs(Mz) * cy / sec.Iz)
+        out.append((tag, n1, n2, s, f))
+    return out
