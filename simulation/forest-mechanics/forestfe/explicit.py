@@ -93,6 +93,9 @@ class ForestParams:
     nE: float = 2.0
     nS: float = 2.0
     linear: bool = False      # True: network A elastic only (verification)
+    propagate: bool = True    # a buckled neighbor (above or below) removes a point's peak
+    r_ten: float = 1.0        # axial tensile / compressive strength of network A: below 1, the
+                              # buckled network flows back easily on unloading (recovery)
 
     def as_arrays(self):
         return np.array(self.g_e, float), np.array(self.g_s, float)
@@ -127,9 +130,11 @@ def _interp(e, xs, ys):
 
 
 @njit(cache=True)
-def _g(e, emax, sS, ge, gs, e_peak, g_min_post, e_soft_end):
+def _g(e, emax, sS, ge, gs, e_peak, g_min_post, e_soft_end, nb):
+    """Flow strength. Past its own peak, or next to a buckled neighbor (nb = 1), a point has no
+    peak left: a new fold nucleates beside an existing one at the propagation (plateau) stress."""
     gv = _interp(e, ge, gs)
-    if emax > e_peak and e < e_soft_end:
+    if (emax > e_peak or nb > 0) and e < e_soft_end:
         gb = g_min_post
         if gb < gv:
             gv = gb
@@ -137,8 +142,8 @@ def _g(e, emax, sS, ge, gs, e_peak, g_min_post, e_soft_end):
 
 
 @njit(cache=True)
-def _material(de, sA, eT, ev, kap, emax, CA, CB, sS, Mt, Ms, ge, gs, e_peak, g_min_post,
-              e_soft_end, Kd, cd, pd, eta, dt, linear, out):
+def _material(de, sA, eT, ev, kap, emax, CA, CB, sS, Mt, Ms, Kz, ge, gs, e_peak, g_min_post,
+              e_soft_end, Kd, cd, pd, eta, dt, linear, out, nb):
     """Update one Gauss point. de: strain increment (rr, zz, tt, rz tensor). Writes stress to out.
 
     Returns (ev, kap, emax, tangent_max) and updates sA, eT in place.
@@ -155,49 +160,93 @@ def _material(de, sA, eT, ev, kap, emax, CA, CB, sS, Mt, Ms, ge, gs, e_peak, g_m
     if linear:
         sA[0], sA[1], sA[2], sA[3] = tr0, tr1, tr2, tr3
     else:
-        phi = math.sqrt(tr1 * tr1 + Mt * (tr0 * tr0 + tr2 * tr2) + Ms * tr3 * tr3)
-        g0 = _g(ev, emax, sS, ge, gs, e_peak, g_min_post, e_soft_end)
+        # axial tension (reverse flow on unloading) is weighted by Kz = 1 / r_ten^2
+        k1 = Kz if tr1 > 0.0 else 1.0
+        phi = math.sqrt(k1 * tr1 * tr1 + Mt * (tr0 * tr0 + tr2 * tr2) + Ms * tr3 * tr3)
+        g0 = _g(ev, emax, sS, ge, gs, e_peak, g_min_post, e_soft_end, nb)
         if phi <= g0:
             sA[0], sA[1], sA[2], sA[3] = tr0, tr1, tr2, tr3
         else:
             a0 = CA[0] * Mt
-            a1 = CA[1]
+            a1 = CA[1] * k1
             a2 = CA[2] * Mt
             a3 = CA[3] * Ms
+            # Newton on F(mu) = phi - g(e) - eta mu phi / dt, safeguarded by a bracket [lo, hi]
             lo = 0.0
-            hi = 1.0 / max(min(a0, a1, a2, a3), 1e-30)
-            # make sure F(hi) < 0
-            for _ in range(200):
-                s0 = tr0 / (1 + hi * a0)
-                s1 = tr1 / (1 + hi * a1)
-                s2 = tr2 / (1 + hi * a2)
-                s3 = tr3 / (1 + hi * a3)
-                ph = math.sqrt(s1 * s1 + Mt * (s0 * s0 + s2 * s2) + Ms * s3 * s3)
-                dev = -hi * (Mt * s0 + s1 + Mt * s2)
-                gg = _g(ev + dev, emax, sS, ge, gs, e_peak, g_min_post, e_soft_end)
-                if ph - gg - eta * hi * ph / dt < 0:
-                    break
-                hi *= 2.0
-            for _ in range(80):
-                mid = 0.5 * (lo + hi)
-                s0 = tr0 / (1 + mid * a0)
-                s1 = tr1 / (1 + mid * a1)
-                s2 = tr2 / (1 + mid * a2)
-                s3 = tr3 / (1 + mid * a3)
-                ph = math.sqrt(s1 * s1 + Mt * (s0 * s0 + s2 * s2) + Ms * s3 * s3)
-                dev = -mid * (Mt * s0 + s1 + Mt * s2)
-                gg = _g(ev + dev, emax, sS, ge, gs, e_peak, g_min_post, e_soft_end)
-                if ph - gg - eta * mid * ph / dt > 0:
-                    lo = mid
+            hi = -1.0
+            mu = (phi - g0) / (phi * (eta / dt + max(a0, a1, a2, a3)))
+            conv = False
+            for it in range(30):
+                s0 = tr0 / (1 + mu * a0)
+                s1 = tr1 / (1 + mu * a1)
+                s2 = tr2 / (1 + mu * a2)
+                s3 = tr3 / (1 + mu * a3)
+                ph = math.sqrt(k1 * s1 * s1 + Mt * (s0 * s0 + s2 * s2) + Ms * s3 * s3)
+                q = Mt * s0 + k1 * s1 + Mt * s2
+                dev = -mu * q
+                gg = _g(ev + dev, emax, sS, ge, gs, e_peak, g_min_post, e_soft_end, nb)
+                Fv = ph - gg - eta * mu * ph / dt
+                if Fv > 0:
+                    lo = mu
                 else:
-                    hi = mid
-            mu = hi
+                    hi = mu
+                if abs(Fv) < 1e-10 * (gg + 1e-30):
+                    conv = True
+                    break
+                # derivative
+                d0 = -s0 * a0 / (1 + mu * a0)
+                d1 = -s1 * a1 / (1 + mu * a1)
+                d2 = -s2 * a2 / (1 + mu * a2)
+                d3 = -s3 * a3 / (1 + mu * a3)
+                dph = (k1 * s1 * d1 + Mt * (s0 * d0 + s2 * d2) + Ms * s3 * d3) / max(ph, 1e-300)
+                dde = -q - mu * (Mt * d0 + k1 * d1 + Mt * d2)
+                h_e = 1e-6
+                dg = (_g(ev + dev + h_e, emax, sS, ge, gs, e_peak, g_min_post, e_soft_end, nb) - gg) / h_e
+                dF = dph - dg * dde - eta * (ph + mu * dph) / dt
+                mu_new = mu - Fv / dF if dF != 0 else -1.0
+                if hi > 0:
+                    if not (lo < mu_new < hi):
+                        mu_new = 0.5 * (lo + hi)
+                elif mu_new <= lo:
+                    mu_new = 2.0 * mu if mu > 0 else 1e-30
+                mu = mu_new
+            if not conv:
+                # fall back to bisection on a guaranteed bracket
+                if hi < 0:
+                    hi = max(mu, 1e-30)
+                    for _ in range(200):
+                        s0 = tr0 / (1 + hi * a0)
+                        s1 = tr1 / (1 + hi * a1)
+                        s2 = tr2 / (1 + hi * a2)
+                        s3 = tr3 / (1 + hi * a3)
+                        ph = math.sqrt(k1 * s1 * s1 + Mt * (s0 * s0 + s2 * s2) + Ms * s3 * s3)
+                        dev = -hi * (Mt * s0 + k1 * s1 + Mt * s2)
+                        gg = _g(ev + dev, emax, sS, ge, gs, e_peak, g_min_post, e_soft_end, nb)
+                        if ph - gg - eta * hi * ph / dt < 0:
+                            break
+                        hi *= 2.0
+                for _ in range(100):
+                    mid = 0.5 * (lo + hi)
+                    s0 = tr0 / (1 + mid * a0)
+                    s1 = tr1 / (1 + mid * a1)
+                    s2 = tr2 / (1 + mid * a2)
+                    s3 = tr3 / (1 + mid * a3)
+                    ph = math.sqrt(k1 * s1 * s1 + Mt * (s0 * s0 + s2 * s2) + Ms * s3 * s3)
+                    dev = -mid * (Mt * s0 + k1 * s1 + Mt * s2)
+                    gg = _g(ev + dev, emax, sS, ge, gs, e_peak, g_min_post, e_soft_end, nb)
+                    if ph - gg - eta * mid * ph / dt > 0:
+                        lo = mid
+                    else:
+                        hi = mid
+                    if hi - lo < 1e-14 * hi:
+                        break
+                mu = hi
             s0 = tr0 / (1 + mu * a0)
             s1 = tr1 / (1 + mu * a1)
             s2 = tr2 / (1 + mu * a2)
             s3 = tr3 / (1 + mu * a3)
-            ph = math.sqrt(s1 * s1 + Mt * (s0 * s0 + s2 * s2) + Ms * s3 * s3)
-            ev += -mu * (Mt * s0 + s1 + Mt * s2)
+            ph = math.sqrt(k1 * s1 * s1 + Mt * (s0 * s0 + s2 * s2) + Ms * s3 * s3)
+            ev += -mu * (Mt * s0 + k1 * s1 + Mt * s2)
             kap += mu * ph
             sA[0], sA[1], sA[2], sA[3] = s0, s1, s2, s3
             if ev > emax:
@@ -221,8 +270,8 @@ def _material(de, sA, eT, ev, kap, emax, CA, CB, sS, Mt, Ms, ge, gs, e_peak, g_m
 
 @njit(parallel=True, cache=True)
 def internal_forces(u, u_old, conn, dNdX, Nv, Rg, dV0, axisym, sA, eT, ev, kap, emax, sig,
-                    CA, CB, sS, Mt, Ms, ge, gs, e_peak, g_min_post, e_soft_end, Kd, cd, pd, eta, dt,
-                    linear, fe, ktan, work):
+                    CA, CB, sS, Mt, Ms, Kz, ge, gs, e_peak, g_min_post, e_soft_end, Kd, cd, pd, eta, dt,
+                    linear, fe, ktan, work, nbf):
     n_el = conn.shape[0]
     for e in prange(n_el):
         for a in range(8):
@@ -298,8 +347,8 @@ def internal_forces(u, u_old, conn, dNdX, Nv, Rg, dV0, axisym, sA, eT, ev, kap, 
             sa = sA[e, g]
             et = eT[e, g]
             ev_, kap_, emax_, kt = _material(de, sa, et, ev[e, g], kap[e, g], emax[e, g], CA[e, g], CB[e, g],
-                                              sS[e, g], Mt, Ms, ge, gs, e_peak, g_min_post, e_soft_end,
-                                              Kd, cd, pd, eta, dt, linear, out)
+                                              sS[e, g], Mt, Ms, Kz, ge, gs, e_peak, g_min_post, e_soft_end,
+                                              Kd, cd, pd, eta, dt, linear, out, nbf[e])
             ev[e, g] = ev_
             kap[e, g] = kap_
             emax[e, g] = emax_
@@ -459,7 +508,11 @@ def run(mesh, params: ForestParams, history, indenter: Indenter, rho_of_z=None, 
     ge, gs = params.as_arrays()
     Mt = 1.0 / params.rt ** 2
     Ms = 1.0 / params.rs ** 2
+    Kz = 1.0 / params.r_ten ** 2
     dofs = np.stack([2 * conn, 2 * conn + 1], axis=2).reshape(n_el, 8)
+    ner = mesh.nr - 1  # elements per row (structured mesh)
+    nbf = np.zeros(n_el, np.int64)
+    use_nb = bool(getattr(params, "propagate", True))
     u = np.zeros(2 * n_nodes)
     v = np.zeros(2 * n_nodes)
     f_int = np.zeros(2 * n_nodes)
@@ -505,8 +558,13 @@ def run(mesh, params: ForestParams, history, indenter: Indenter, rho_of_z=None, 
             fc[2 * top + 1] = fz
             Fc = -fz.sum()
         internal_forces(u, u_old, conn, dNdX, Nv, Rg, dV0, axisym, sA, eT, ev, kap, emax, sig,
-                        CA, CB, sS, Mt, Ms, ge, gs, params.e_peak, params.g_min_post, params.e_soft_end,
-                        params.Kd, params.cd, params.pd, params.eta * 1.0, dt, params.linear, fe, ktan, work)
+                        CA, CB, sS, Mt, Ms, Kz, ge, gs, params.e_peak, params.g_min_post, params.e_soft_end,
+                        params.Kd, params.cd, params.pd, params.eta * 1.0, dt, params.linear, fe, ktan, work, nbf)
+        if use_nb and not params.linear:
+            bk = emax.max(axis=1) > params.e_peak
+            nbf[:] = 0
+            nbf[ner:] |= bk[:-ner]
+            nbf[:-ner] |= bk[ner:]
         if not np.isfinite(fe).all():
             bad = np.where(~np.isfinite(fe).all(axis=1))[0]
             raise FloatingPointError(f"non-finite internal force at step {step}, t={t:.3e}, delta={d1:.3e}, "
@@ -536,7 +594,8 @@ def run(mesh, params: ForestParams, history, indenter: Indenter, rho_of_z=None, 
                 print(f"  t={t:.3e} step={step} delta={d1:.3e} F={F:.4e} Fbase={Fb:.4e} KE/W={KE / max(abs(W), 1e-30):.2e}")
         if snap_t is not None and t >= next_snap:
             res.snaps.append({"t": t, "delta": d1, "F": F, "u": u.copy(), "ev": ev.mean(axis=1).copy(),
-                              "szz": sig[:, :, 1].mean(axis=1).copy(), "srz": sig[:, :, 3].mean(axis=1).copy()})
+                              "szz": sig[:, :, 1].mean(axis=1).copy(), "srz": sig[:, :, 3].mean(axis=1).copy(),
+                              "emax": emax.max(axis=1).copy()})
             next_snap += snap_t
         if step % 200 == 0:
             c_el = np.sqrt(np.maximum(ktan, 1e-30) / rho.min(axis=1))
