@@ -92,6 +92,22 @@ the flow or the requirement:
    area from a top photo.
 5. REQ-302 residence: log the exit gas temperature at 200, 600 and 1200 sccm with the zone at 750 and 1000 C,
    then three growths at 600 sccm against the three at 1200 sccm (same composition, preheat 800 C).
+   The CFD's prediction to check (run 2 of the simulation wave, PR 42; simulation): tube-outlet gas 42 C at
+   1200 sccm and 39 C at 600 sccm (750 C set point, mixing-cup), quartz outer surface at the KF O-ring 45 C
+   (1200 sccm). A thermocouple reading far above these means the outside-furnace convection assumed there is
+   too high.
+6. Exit-gas sampling (added 2026-12-11 from run 3 of the simulation wave; it is how the restated REQ-302,
+   proposed in DEC-330, would be verified): a gas bag or syringe after the tube outlet, analyzed off-site by
+   GC-FID/TCD, at preheat 700, 750, 800 and 850 C and 1200 and 600 sccm of the BYU feed, and from the hot-wall
+   furnace at 750 C, with 1-butene, n-butane and propene in the GC method. It picks the kinetic mechanism and
+   sets the dose scale for SQ-31. Predictions, written before the measurement
+   ([`simulation/gas-chemistry/out/poc301/predictions.csv`](../../../../simulation/gas-chemistry/out/poc301/predictions.csv)):
+   at preheat 750 C and 1200 sccm, methane 1,000 to 2,300 ppm with CRECK (wall bracket) against 44 to 55 ppm
+   with AramcoMech 3.0 and Norinaga-Deutschmann; a reading above about 250 ppm favors CRECK. Sample the whole
+   outlet flow (from the exhaust line or a small mixing volume), not a thin probe at one radius: single
+   molecules leave the tube with 0.3 to 2.8 times the mean treatment's methane (run 2's parcel spread), while
+   the mixed gas is within 13 % of it. With 25 to 1000 ppm O2 dosed, also read CO and water (run 3: most of
+   the O2 leaves as CO with ethylene present; RISK-925).
 
 Repeats: 3 per condition. Held constant: catalyst batch, gas flows, growth time, substrate temperature,
 tube-to-sample gap.
