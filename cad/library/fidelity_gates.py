@@ -539,7 +539,8 @@ def _stack(faces):
 
 def sample(faces, spacing: float, seed: int = 0):
     """Area-uniform points on every face (at least one per triangle's worth of area / spacing^2), plus every mesh node.
-    Returns points, face id per point, uniform flag (True for the area-uniform ones, used for the RMS)."""
+    Returns points, face id per point, uniform flag (True for the area-uniform ones, used for the RMS). A face with no
+    area (under 1e-6 mm2: the empty point-sized shells some exports leave inside the solid) gives no points."""
     rng = np.random.default_rng(seed)
     P, Fi, U = [], [], []
     for fid, (nodes, tris, _, _) in enumerate(faces):
@@ -548,6 +549,8 @@ def sample(faces, spacing: float, seed: int = 0):
         a, b, c = nodes[tris[:, 0]], nodes[tris[:, 1]], nodes[tris[:, 2]]
         ar = 0.5 * np.linalg.norm(np.cross(b - a, c - a), axis=1)
         tot = ar.sum()
+        if tot < 1e-6:
+            continue
         n = int(math.ceil(tot / spacing ** 2)) if tot > 0 else 0
         if n:
             k = rng.choice(len(tris), size=n, p=ar / tot) if tot > 0 else np.zeros(n, dtype=int)
