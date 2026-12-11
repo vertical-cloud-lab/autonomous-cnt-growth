@@ -239,7 +239,8 @@ and the difference smaller.
 
 Even so, the margin is negative or nil in every case. At the seal the stress is 6.6 to 8.3 MPa; 0.5 mm away it is
 5.6 to 7.1 MPa. That agrees with Lesker's rule against direct radiation: shield the glass (a shutter or a reflective
-shield opened only to image), or use a sapphire window.
+shield opened only to image), or use a sapphire window. The next two subsections model a shield that stays in place
+during growth (a fused-silica disc) and a sapphire window.
 
 ### Heat-shield disc (design variant)
 
@@ -288,7 +289,8 @@ What it means:
   to 3.5 um and 4.4 MPa to 4.0 um, against 4 to 6 MPa
   ([`out/stress/h2ar60_950_bare_hshield_sw35_medium.json`](out/stress/h2ar60_950_bare_hshield_sw35_medium.json)).
   Two things left out would push it up:
-  - the heat-up, which raised the bare glass's peak by 12 %, was not run with the disc;
+  - the heat-up, which raised the bare glass's peak by 12 %, was not run with the disc (scaled by the same 12 %:
+    4.3 to 4.9 MPa);
   - metals emit more at short wavelengths than their total emissivity (the same lean as in `glass_sw.py`).
 
   One pushes it down: the rim's heat path through the Kovar annulus (above), which applies to every row.
@@ -301,7 +303,8 @@ What it means:
   quartz.
 - **Nothing else moves:** heater power 123.4 to 123.5 W against 123.5 W, and the substrate 776.7 to 776.8 C against
   776.4 C.
-- **What it costs:** soot or carbon on the disc will need cleaning, but the disc is a loose part, easy to swap.
+- **What it costs:** soot or carbon on the disc will need cleaning, but the disc is a loose part, easy to swap. As a
+  flat 3 mm plate in the imaging path, it moves the camera's focus by t (1 - 1/n), about 0.9 mm.
 
 ### Sapphire window (design variant)
 
