@@ -1,6 +1,6 @@
 {
   "generated_utc": "2026-12-11T02:51:22Z",
-  "git_commit": "79cb3ee9d5f7beb27c75a74a2ef3ccfa3c11629c",
+  "git_commit": "1c74cf78df46ae72a28a2c6f92b54ae8c57c6bcf",
   "git_dirty": false,
   "sources": [
     "design/growth/cad/model.py",
@@ -121,5 +121,5 @@
       "sha256": "b2a5065c022aa702f3eae563c3350f906cd29b1b3d3332b7643bef1d97c74757"
     }
   ],
-  "rewritten": "manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at f6e5b7a: since 8f9a405 the sources changed only in cad/library/MANUAL_DOWNLOADS.md (documentation); the HeatWave 102746 part's own regenerated outputs (12 files: its out/ folder and its render.png), which the models do not read"
+  "rewritten": "manifest rewritten at 1c74cf7 (issue 48): the step images stand (library parts in view moved at most 0.70 mm), except that step 3 still shows the LabJack T7 on two M4 x 10 screws from above, the mount the assembly replay now rejects: the T7 mounts through floor keyholes (LabJack's drawing), left for Sterling with the screw change; earlier: manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at f6e5b7a: since 8f9a405 the sources changed only in cad/library/MANUAL_DOWNLOADS.md (documentation); the HeatWave 102746 part's own regenerated outputs (12 files: its out/ folder and its render.png), which the models do not read"
 }
