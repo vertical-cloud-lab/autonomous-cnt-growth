@@ -25,8 +25,12 @@ D_INSERT = 7.5                 # STEP: threaded insert outside diameter, high
 
 
 def own():
+    """The bumper and its threaded insert, two solids as in the maker's STEP (issue 48): the insert (7.5 OD, the M6
+    drawn at its 6.0 major diameter) sits in a 7.5 pocket 10.0 deep in the Sorbothane."""
     foot = cq.Workplane("XY").circle(D / 2).extrude(H)
-    return foot.cut(cq.Workplane("XY").workplane(offset=H).circle(D_M6 / 2).extrude(-DEPTH))
+    foot = foot.cut(cq.Workplane("XY").workplane(offset=H).circle(D_INSERT / 2).extrude(-DEPTH))
+    insert = cq.Workplane("XY").workplane(offset=H - DEPTH).circle(D_INSERT / 2).circle(D_M6 / 2).extrude(DEPTH)
+    return cq.Workplane("XY").newObject([cq.Compound.makeCompound([foot.val(), insert.val()])])
 
 
 def vendor():
