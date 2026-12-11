@@ -34,17 +34,20 @@ release notes).
     braced bench (0.58 um, which misses REQ-405's 0.5 um on an upper floor); fixed, with run 8's interval and four
     wordings. The "about 41 runs a day" of sizing S8 is 20 to 28 with the REQ-310 cross-check.
   - Edison refuses the repository's key exactly as it refuses a made-up key (403), so the key is not accepted.
-  - `check_all.py`: 60 of 60 pass, 0 skipped, with the CadQuery environment (Python 3.12, CadQuery 2.8.0); the
-    robotics checks failed with "No FCL Available" until python-fcl was installed. `check_datasets.py`: 92 of 92.
+  - `check_all.py`: 60 of 60 pass, 0 skipped, with the CadQuery environment (Python 3.12, CadQuery 2.8.0), and
+    60 of 60 again on the state with `main` merged in (9f219d9); the robotics checks failed with "No FCL Available"
+    until python-fcl was installed. `check_datasets.py`: 92 of 92.
 - **Decided (working):** results that miss a requirement are `not verified` with a note, never `fail`; run 7's
-  DEC-410 and 411 became DEC-411 and 412; the reel's MP4 stays out of git (the script remakes it).
+  DEC-410 and 411 became DEC-411 and 412; the reel's MP4 stays out of git (the script remakes it); `main` merged into the branch
+  (PR 47 landed during the pass), keeping both sides of two append-only conflicts, and the wave's branch-circuit
+  decision renumbered from DEC-986 (taken by PR 47) to DEC-987.
 - **Unsure / blocked:** none of the 18 decisions is accepted; the design-file hand-offs (bench members, BOM lines,
   the envelope's cell volume, POC plans beyond POC-301) are left for each subsystem's next round; the runs' own
   results that the cross-checks say should move stay until their owners rerun them; the reel is not in the playlist
   (the token cannot edit playlists).
 - **Next:** Rob's answers on the recipe (REQ-302, REQ-311), REQ-404's basis and the 7a items; Sterling's on the pick
   temperature, the playlist, the Edison key, the vendor drafts and the ORC rounds; run 11's results.
-- **Time:** agent about 3 h of the 6 h plan (10:31 to about 13:20 UTC), with three helper agents (run 10's checker
+- **Time:** agent about 3.5 h of the 6 h plan (10:31 to about 14:05 UTC), with three helper agents (run 10's checker
   used three forks of itself) and a final table checker; person hands-on 0 h.
 
 ## 2026-12-11: Lesker VacuCAD files downloaded signed in and compared, issue 45 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48740349176))
