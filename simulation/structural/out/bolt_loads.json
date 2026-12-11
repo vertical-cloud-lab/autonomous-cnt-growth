@@ -1,0 +1,542 @@
+{
+ "script": "bolt_loads.py",
+ "arm_m": 0.0175,
+ "arm_bounds_m": [
+  0.015,
+  0.03
+ ],
+ "pull_out_N": 1750.0,
+ "benches": [
+  {
+   "bench": "as designed",
+   "rows": [
+    {
+     "case": "D: dead load",
+     "joint_moment_max_Nm": 2.719280304249929,
+     "at_mm": [
+      390,
+      -285,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 155.3874459571388,
+     "screw_tension_range_N": [
+      90.64267680833098,
+      181.28535361666195
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 42,
+     "brace_axial_max_N": null,
+     "brace_tag": null,
+     "brace_screw_shear_N": null
+    },
+    {
+     "case": "H2: hand-off 150 N along +Y at the gate",
+     "joint_moment_max_Nm": 9.297704213740662,
+     "at_mm": [
+      405,
+      270,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 531.2973836423234,
+     "screw_tension_range_N": [
+      309.92347379135543,
+      619.8469475827109
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 42,
+     "brace_axial_max_N": null,
+     "brace_tag": null,
+     "brace_screw_shear_N": null
+    },
+    {
+     "case": "C1: collision 500 N along +Y at the gate",
+     "joint_moment_max_Nm": 29.521248893930977,
+     "at_mm": [
+      405,
+      270,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 1686.9285082246272,
+     "screw_tension_range_N": [
+      984.0416297976993,
+      1968.0832595953987
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 42,
+     "brace_axial_max_N": null,
+     "brace_tag": null,
+     "brace_screw_shear_N": null
+    },
+    {
+     "case": "C2: collision 500 N along +X at the gate",
+     "joint_moment_max_Nm": 17.086345239167994,
+     "at_mm": [
+      390,
+      -285,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 976.3625850953139,
+     "screw_tension_range_N": [
+      569.5448413055998,
+      1139.0896826111996
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 42,
+     "brace_axial_max_N": null,
+     "brace_tag": null,
+     "brace_screw_shear_N": null
+    },
+    {
+     "case": "L1: leaning 890 N down, front edge",
+     "joint_moment_max_Nm": 5.785530979028912,
+     "at_mm": [
+      -345,
+      -285,
+      -328
+     ],
+     "joint": "top_joint",
+     "screw_tension_N": 330.6017702302235,
+     "screw_tension_range_N": [
+      192.85103263429707,
+      385.70206526859414
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 42,
+     "brace_axial_max_N": null,
+     "brace_tag": null,
+     "brace_screw_shear_N": null
+    },
+    {
+     "case": "L3: leaning 445 N along +Y, front edge",
+     "joint_moment_max_Nm": 26.37707528728873,
+     "at_mm": [
+      -1035,
+      270,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 1507.2614449879272,
+     "screw_tension_range_N": [
+      879.2358429096244,
+      1758.4716858192487
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 42,
+     "brace_axial_max_N": null,
+     "brace_tag": null,
+     "brace_screw_shear_N": null
+    },
+    {
+     "case": "B1: mobile base bump 1249 N along +Y",
+     "joint_moment_max_Nm": 72.81463817882519,
+     "at_mm": [
+      405,
+      270,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 4160.836467361439,
+     "screw_tension_range_N": [
+      2427.15460596084,
+      4854.30921192168
+     ],
+     "joints_over_pull_out": 8,
+     "joints": 42,
+     "brace_axial_max_N": null,
+     "brace_tag": null,
+     "brace_screw_shear_N": null
+    },
+    {
+     "case": "seismic 0.32 g along X, with D",
+     "joint_moment_max_Nm": 13.85378279292844,
+     "at_mm": [
+      -345,
+      285,
+      -868
+     ],
+     "joint": "hanger_joint",
+     "screw_tension_N": 791.6447310244822,
+     "screw_tension_range_N": [
+      461.79275976428136,
+      923.5855195285627
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 42,
+     "brace_axial_max_N": null,
+     "brace_tag": null,
+     "brace_screw_shear_N": null
+    },
+    {
+     "case": "seismic 0.32 g along Y, with D",
+     "joint_moment_max_Nm": 19.619977991111845,
+     "at_mm": [
+      405,
+      270,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 1121.1415994921053,
+     "screw_tension_range_N": [
+      653.9992663703948,
+      1307.9985327407896
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 42,
+     "brace_axial_max_N": null,
+     "brace_tag": null,
+     "brace_screw_shear_N": null
+    },
+    {
+     "case": "seismic 0.62 g along X, with D",
+     "joint_moment_max_Nm": 25.671867580803504,
+     "at_mm": [
+      -345,
+      285,
+      -868
+     ],
+     "joint": "hanger_joint",
+     "screw_tension_N": 1466.9638617602,
+     "screw_tension_range_N": [
+      855.7289193601168,
+      1711.4578387202337
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 42,
+     "brace_axial_max_N": null,
+     "brace_tag": null,
+     "brace_screw_shear_N": null
+    },
+    {
+     "case": "seismic 0.62 g along Y, with D",
+     "joint_moment_max_Nm": 38.106861735594485,
+     "at_mm": [
+      -1035,
+      270,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 2177.5349563196846,
+     "screw_tension_range_N": [
+      1270.2287245198163,
+      2540.4574490396326
+     ],
+     "joints_over_pull_out": 6,
+     "joints": 42,
+     "brace_axial_max_N": null,
+     "brace_tag": null,
+     "brace_screw_shear_N": null
+    },
+    {
+     "case": "seismic 1.36 g along X, with D",
+     "joint_moment_max_Nm": 54.82314339057338,
+     "at_mm": [
+      -345,
+      285,
+      -868
+     ],
+     "joint": "hanger_joint",
+     "screw_tension_N": 3132.751050889907,
+     "screw_tension_range_N": [
+      1827.4381130191127,
+      3654.8762260382255
+     ],
+     "joints_over_pull_out": 8,
+     "joints": 42,
+     "brace_axial_max_N": null,
+     "brace_tag": null,
+     "brace_screw_shear_N": null
+    },
+    {
+     "case": "seismic 1.36 g along Y, with D",
+     "joint_moment_max_Nm": 84.52631660959811,
+     "at_mm": [
+      -1035,
+      270,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 4830.0752348341775,
+     "screw_tension_range_N": [
+      2817.543886986604,
+      5635.087773973208
+     ],
+     "joints_over_pull_out": 12,
+     "joints": 42,
+     "brace_axial_max_N": null,
+     "brace_tag": null,
+     "brace_screw_shear_N": null
+    }
+   ]
+  },
+  {
+   "bench": "recommended",
+   "rows": [
+    {
+     "case": "D: dead load",
+     "joint_moment_max_Nm": 1.8990464066168204,
+     "at_mm": [
+      390,
+      -285,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 108.51693752096116,
+     "screw_tension_range_N": [
+      63.30154688722735,
+      126.6030937744547
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 46,
+     "brace_axial_max_N": 44.4814734109435,
+     "brace_tag": "brace",
+     "brace_screw_shear_N": 22.24073670547175
+    },
+    {
+     "case": "H2: hand-off 150 N along +Y at the gate",
+     "joint_moment_max_Nm": 2.300413125371028,
+     "at_mm": [
+      -315,
+      285,
+      -328
+     ],
+     "joint": "top_joint",
+     "screw_tension_N": 131.45217859263016,
+     "screw_tension_range_N": [
+      76.6804375123676,
+      153.3608750247352
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 46,
+     "brace_axial_max_N": 152.01477237582736,
+     "brace_tag": "brace",
+     "brace_screw_shear_N": 76.00738618791368
+    },
+    {
+     "case": "C1: collision 500 N along +Y at the gate",
+     "joint_moment_max_Nm": 3.3228892433652994,
+     "at_mm": [
+      -315,
+      285,
+      -328
+     ],
+     "joint": "top_joint",
+     "screw_tension_N": 189.87938533515995,
+     "screw_tension_range_N": [
+      110.76297477884331,
+      221.52594955768663
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 46,
+     "brace_axial_max_N": 510.5515070481575,
+     "brace_tag": "brace",
+     "brace_screw_shear_N": 255.27575352407874
+    },
+    {
+     "case": "C2: collision 500 N along +X at the gate",
+     "joint_moment_max_Nm": 2.840980847049303,
+     "at_mm": [
+      390,
+      -285,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 162.3417626885316,
+     "screw_tension_range_N": [
+      94.69936156831011,
+      189.39872313662022
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 46,
+     "brace_axial_max_N": 404.74389614386405,
+     "brace_tag": "brace",
+     "brace_screw_shear_N": 202.37194807193202
+    },
+    {
+     "case": "L1: leaning 890 N down, front edge",
+     "joint_moment_max_Nm": 5.618437675393776,
+     "at_mm": [
+      -1020,
+      -285,
+      -328
+     ],
+     "joint": "top_joint",
+     "screw_tension_N": 321.0535814510729,
+     "screw_tension_range_N": [
+      187.2812558464592,
+      374.5625116929184
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 46,
+     "brace_axial_max_N": 56.30454643752112,
+     "brace_tag": "brace",
+     "brace_screw_shear_N": 28.15227321876056
+    },
+    {
+     "case": "L3: leaning 445 N along +Y, front edge",
+     "joint_moment_max_Nm": 1.8727366504214098,
+     "at_mm": [
+      -330,
+      270,
+      -328
+     ],
+     "joint": "top_joint",
+     "screw_tension_N": 107.01352288122341,
+     "screw_tension_range_N": [
+      62.424555014046994,
+      124.84911002809399
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 46,
+     "brace_axial_max_N": 432.7543239665269,
+     "brace_tag": "brace",
+     "brace_screw_shear_N": 216.37716198326345
+    },
+    {
+     "case": "B1: mobile base bump 6570 N along +Y",
+     "joint_moment_max_Nm": 26.404028312443756,
+     "at_mm": [
+      405,
+      270,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 1508.8016178539287,
+     "screw_tension_range_N": [
+      880.1342770814585,
+      1760.268554162917
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 46,
+     "brace_axial_max_N": 6748.086563970673,
+     "brace_tag": "brace",
+     "brace_screw_shear_N": 3374.0432819853363
+    },
+    {
+     "case": "seismic 0.32 g along X, with D",
+     "joint_moment_max_Nm": 2.7040597247457496,
+     "at_mm": [
+      390,
+      -285,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 154.51769855689997,
+     "screw_tension_range_N": [
+      90.13532415819165,
+      180.2706483163833
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 46,
+     "brace_axial_max_N": 325.16722525322075,
+     "brace_tag": "brace",
+     "brace_screw_shear_N": 162.58361262661037
+    },
+    {
+     "case": "seismic 0.32 g along Y, with D",
+     "joint_moment_max_Nm": 2.3866795281548594,
+     "at_mm": [
+      405,
+      270,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 136.3816873231348,
+     "screw_tension_range_N": [
+      79.55598427182865,
+      159.1119685436573
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 46,
+     "brace_axial_max_N": 330.45820238202685,
+     "brace_tag": "brace",
+     "brace_screw_shear_N": 165.22910119101343
+    },
+    {
+     "case": "seismic 0.62 g along X, with D",
+     "joint_moment_max_Nm": 3.4767827698234375,
+     "at_mm": [
+      390,
+      285,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 198.67330113276785,
+     "screw_tension_range_N": [
+      115.89275899411459,
+      231.78551798822917
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 46,
+     "brace_axial_max_N": 588.3101176039008,
+     "brace_tag": "brace",
+     "brace_screw_shear_N": 294.1550588019504
+    },
+    {
+     "case": "seismic 0.62 g along Y, with D",
+     "joint_moment_max_Nm": 3.7689735788755256,
+     "at_mm": [
+      405,
+      270,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 215.36991879288715,
+     "screw_tension_range_N": [
+      125.63245262918419,
+      251.26490525836837
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 46,
+     "brace_axial_max_N": 641.8038560512894,
+     "brace_tag": "brace",
+     "brace_screw_shear_N": 320.9019280256447
+    },
+    {
+     "case": "seismic 1.36 g along X, with D",
+     "joint_moment_max_Nm": 6.416893186087917,
+     "at_mm": [
+      -345,
+      285,
+      -868
+     ],
+     "joint": "hanger_joint",
+     "screw_tension_N": 366.6796106335952,
+     "screw_tension_range_N": [
+      213.8964395362639,
+      427.7928790725278
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 46,
+     "brace_axial_max_N": 1255.6246915963916,
+     "brace_tag": "brace",
+     "brace_screw_shear_N": 627.8123457981958
+    },
+    {
+     "case": "seismic 1.36 g along Y, with D",
+     "joint_moment_max_Nm": 7.178632237324843,
+     "at_mm": [
+      405,
+      270,
+      -915
+     ],
+     "joint": "shelf_joint",
+     "screw_tension_N": 410.20755641856243,
+     "screw_tension_range_N": [
+      239.28774124416142,
+      478.57548248832285
+     ],
+     "joints_over_pull_out": 0,
+     "joints": 46,
+     "brace_axial_max_N": 1409.7898017671673,
+     "brace_tag": "brace",
+     "brace_screw_shear_N": 704.8949008835837
+    }
+   ]
+  }
+ ],
+ "run_s": 6.1
+}

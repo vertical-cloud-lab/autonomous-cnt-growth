@@ -1,0 +1,241 @@
+{
+ "case": "h2ar60_950_bare_hshield",
+ "level": "medium",
+ "mesh": {
+  "level": "medium",
+  "seconds": 2.0,
+  "h_hot": 3.0,
+  "h_mid": 4.2,
+  "h_post": 6.0,
+  "h_glass": 4.5,
+  "h_far": 14.0,
+  "grad": 0.3,
+  "setup_s": 3.9
+ },
+ "mesh_hash": "fd4bb46dea7c",
+ "nodes": 95820,
+ "view_factors": "vf_fd4bb46dea7c_mc2000.vwf",
+ "radiating_faces": 11114,
+ "coil_faces": 274,
+ "inputs": {
+  "gas": "h2ar60",
+  "f_conv": 1.0,
+  "coil": "bare",
+  "soot": false,
+  "T_set_C": 950.0,
+  "design": "fused-silica heat-shield disc in the viewport arm"
+ },
+ "ccx": {
+  "seconds": 268.0,
+  "log": "/tmp/wt-run1/simulation/thermal-fea/out/cell/medium/h2ar60_950_bare_hshield.log",
+  "warnings": 0
+ },
+ "result": {
+  "CROSS": {
+   "max": 110.7,
+   "min": 30.7,
+   "mean": 51.2
+  },
+  "VP_FLANGE": {
+   "max": 40.2,
+   "min": 39.5,
+   "mean": 39.8
+  },
+  "VP_GLASS": {
+   "max": 53.9,
+   "min": 40.3,
+   "mean": 45.4
+  },
+  "VP_KOVAR": {
+   "max": 40.5,
+   "min": 39.9,
+   "mean": 40.2
+  },
+  "GV_NIPPLE": {
+   "max": 39.5,
+   "min": 25.5,
+   "mean": 33.8
+  },
+  "GV_ISORING": {
+   "max": 25.5,
+   "min": 25.5,
+   "mean": 25.5
+  },
+  "GV_BODY": {
+   "max": 25.5,
+   "min": 25.4,
+   "mean": 25.5
+  },
+  "GV_GATE": {
+   "max": 25.5,
+   "min": 25.5,
+   "mean": 25.5
+  },
+  "TOP_REDUCER": {
+   "max": 42.3,
+   "min": 41.1,
+   "mean": 41.5
+  },
+  "TOP_NIPPLE": {
+   "max": 41.8,
+   "min": 28.0,
+   "mean": 34.8
+  },
+  "TOP_BLANK": {
+   "max": 28.1,
+   "min": 27.9,
+   "mean": 28.0
+  },
+  "IN_ADAPTER": {
+   "max": 39.7,
+   "min": 32.3,
+   "mean": 36.6
+  },
+  "IN_KFRING": {
+   "max": 32.3,
+   "min": 32.3,
+   "mean": 32.3
+  },
+  "EX_ADAPTER": {
+   "max": 40.8,
+   "min": 33.6,
+   "mean": 38.1
+  },
+  "EX_KFRING": {
+   "max": 33.6,
+   "min": 33.5,
+   "mean": 33.6
+  },
+  "IN_COUPLING": {
+   "max": 32.3,
+   "min": 31.4,
+   "mean": 31.8
+  },
+  "EX_TEE": {
+   "max": 33.6,
+   "min": 26.5,
+   "mean": 29.5
+  },
+  "EX_CAP": {
+   "max": 26.5,
+   "min": 26.5,
+   "mean": 26.5
+  },
+  "QUARTZ_TUBE": {
+   "max": 248.3,
+   "min": 31.4,
+   "mean": 81.9
+  },
+  "TUBE_PLUG": {
+   "max": 31.7,
+   "min": 31.5,
+   "mean": 31.5
+  },
+  "STAGE_FLANGE": {
+   "max": 74.3,
+   "min": 68.0,
+   "mean": 69.4
+  },
+  "CONNECTOR": {
+   "max": 111.1,
+   "min": 70.1,
+   "mean": 90.7
+  },
+  "POSTS": {
+   "max": 270.7,
+   "min": 71.6,
+   "mean": 162.2
+  },
+  "PLATE": {
+   "max": 332.3,
+   "min": 255.6,
+   "mean": 286.2
+  },
+  "CLAMP": {
+   "max": 368.9,
+   "min": 307.1,
+   "mean": 340.9
+  },
+  "SHIELD_UP": {
+   "max": 381.3,
+   "min": 346.5,
+   "mean": 353.7
+  },
+  "STEM": {
+   "max": 836.3,
+   "min": 329.1,
+   "mean": 431.3
+  },
+  "BUTTON": {
+   "max": 950.0,
+   "min": 791.1,
+   "mean": 888.7
+  },
+  "ELEMENT": {
+   "max": 950.0,
+   "min": 950.0,
+   "mean": 950.0
+  },
+  "CARRIER": {
+   "max": 851.6,
+   "min": 334.0,
+   "mean": 602.5
+  },
+  "SI": {
+   "max": 786.7,
+   "min": 713.8,
+   "mean": 775.9
+  },
+  "FOREST": {
+   "max": 783.5,
+   "min": 673.3,
+   "mean": 730.5
+  },
+  "HEAT_SHIELD": {
+   "max": 145.4,
+   "min": 112.0,
+   "mean": 127.1
+  },
+  "substrate": {
+   "center": 776.8,
+   "forest_area_max": 783.5,
+   "forest_area_min": 763.2,
+   "coupon_min": 717.0,
+   "forest_top_center": 682.8
+  },
+  "glass": {
+   "max": 53.9,
+   "min": 40.3,
+   "mean": 45.4,
+   "center_vac": 53.9,
+   "center_air": 52.5,
+   "rim": 40.9,
+   "dT_max_min": 13.6
+  },
+  "gasket_joint_max": {
+   "EX_ADAPTER": 40.4,
+   "TOP_REDUCER": 41.9,
+   "VP_FLANGE": 40.2,
+   "STAGE_FLANGE": 70.2,
+   "GV_NIPPLE": 39.5,
+   "IN_ADAPTER": 39.1
+  },
+  "seals": {
+   "inlet_kf_ring": 32.3,
+   "exhaust_kf_ring": 33.6,
+   "iso63_ring": 25.5,
+   "gate": 25.5,
+   "tube_oring": 31.5,
+   "feedthrough_flange": 74.3,
+   "connector_peek": 111.1
+  },
+  "energy_W": {
+   "heater": 123.44,
+   "coil": 69.52,
+   "outside_convection": 41.26,
+   "outside_radiation": 12.53,
+   "residual": 0.13
+  },
+  "coil_water_rise_K": 0.997
+ }
+}

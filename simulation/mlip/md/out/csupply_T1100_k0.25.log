@@ -1,0 +1,25 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796967983.873689   17170 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796967983.915214   17170 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX512_FP16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 AMX_FP16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796967986.026719   17170 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+DeePMD-kit: Cannot find libcudart.so.12
+DeePMD-kit: Error message: libcudart.so.12: cannot open shared object file: No such file or directory
+implib-gen: libcudart.so.12: failed to load library 'libcudart.so.12' via callback 'DP_cudart_dlopen'
+implib-gen: libcudart.so.12: failed to resolve symbol '__cudaRegisterFatBinary', library failed to load
+implib-gen: libcudart.so.12: failed to load library 'libcudart.so.12' via callback 'DP_cudart_dlopen'
+implib-gen: libcudart.so.12: failed to resolve symbol '__cudaRegisterFunction', library failed to load
+implib-gen: libcudart.so.12: failed to load library 'libcudart.so.12' via callback 'DP_cudart_dlopen'
+implib-gen: libcudart.so.12: failed to resolve symbol '__cudaRegisterFatBinaryEnd', library failed to load
+implib-gen: libcudart.so.12: failed to load library 'libcudart.so.12' via callback 'DP_cudart_dlopen'
+implib-gen: libcudart.so.12: failed to resolve symbol '__cudaRegisterVar', library failed to load
+I0000 00:00:1796967988.499607   17170 mlir_graph_optimization_pass.cc:437] MLIR V1 optimization pass is not enabled
+You can use the environment variable DP_INFER_BATCH_SIZE tocontrol the inference batch size (nframes * natoms). The default value is 1024.
+/home/runner/mlenv/deepmd/lib/python3.12/site-packages/ase/atoms.py:1177: UserWarning: Periodic boundary conditions are ignored when calculating the inertial tensor.
+  warnings.warn(
+/home/runner/mlenv/deepmd/lib/python3.12/site-packages/ase/md/langevin.py:151: FutureWarning: The implementation of `fixcm=True` in `Langevin` does not strictly sample the correct NVT distributions. The deviations are typically small for large systems but can be more pronounced for small systems. Use `fixcm=False` together with `ase.constraints.FixCom`. `fixcm` is deprecated since ASE 3.28.0 and will be removed in a future release.
+  warnings.warn(msg, FutureWarning)
+csupply_deepcnt-22_T1100_k0.25_s1 t=4 ps {'nC': 1, 'dissolved': 1, 'surface_mono': 0, 'in_CC_bonds': 0, 'networked_ge5': 0, 'largest_C_cluster': 1, 'fe_surface_atoms': 40, 'fe_surface_coverage_by_network': 0.0} 0.082 s/step
+csupply_deepcnt-22_T1100_k0.25_s1 t=8 ps {'nC': 2, 'dissolved': 2, 'surface_mono': 0, 'in_CC_bonds': 0, 'networked_ge5': 0, 'largest_C_cluster': 1, 'fe_surface_atoms': 40, 'fe_surface_coverage_by_network': 0.0} 0.092 s/step
+csupply_deepcnt-22_T1100_k0.25_s1 t=12 ps {'nC': 3, 'dissolved': 2, 'surface_mono': 1, 'in_CC_bonds': 0, 'networked_ge5': 0, 'largest_C_cluster': 1, 'fe_surface_atoms': 41, 'fe_surface_coverage_by_network': 0.0} 0.098 s/step

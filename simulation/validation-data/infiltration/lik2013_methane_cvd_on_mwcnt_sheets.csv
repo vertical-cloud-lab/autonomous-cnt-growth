@@ -1,0 +1,20 @@
+# dataset: lik2013_methane_cvd_on_mwcnt_sheets
+# title: Diameter of MWCNTs in aligned sheets cleaved from a 6 mm forest against non-catalytic methane CVD time (1150 C, 150 Torr, CH4 10 + Ar 150 sccm): conformal coaxial carbon growth on the tube walls
+# serves: Run 7 (carbon infiltration of a forest-derived CNT assembly: coating growth against time; non-catalytic deposition onset temperature for methane)
+# source: K. Li, G. Eres, J. Howe, Y.-J. Chuang, X. Li, Z. Gu, L. Zhang, S. Xie, Z. Pan, "Self-assembly of graphene on carbon nanotube surfaces", Scientific Reports 3, 2353 (2013)
+# doi: 10.1038/srep02353
+# location: diameters against time, p. 2 (right column; Supplementary Fig. S4 not read); pristine MWCNT diameter 15-20 nm, p. 1; onset above 1100 C, p. 2; Methods, p. 4
+# access: oa (Nature PDF and Europe PMC full text PMC3733056; CC BY-NC-ND 3.0)
+# extraction: text-transcribed
+# uncertainty: the source gives approximate ranges (for example "~20-30 nm") and no number of tubes measured; diameter_mid is the agent-derived midpoint of each range
+# verified: Run 10 (infiltration helper 2), 2026-12-11: Results and Methods read in the Europe PMC XML and the published PDF; the diameter sentence and the Methods paragraph read from the rendered pages
+# conditions: aligned MWCNT sheets 10-20 um thick cleaved with adhesive tape from the sidewall of a 6-mm-tall vertically aligned MWCNT forest (pristine tubes 15-20 nm in diameter), fixed vertically on a graphite beam in a horizontal tube furnace; 1150 C furnace temperature, 150 Torr, CH4 10 sccm + Ar 150 sccm (CH4 partial pressure about 1.25 kPa, agent-derived from the flow ratio), 1-120 min, no metal catalyst
+# notes: The source states that deposition on the CNT basal planes needs more than 1100 C ("Below 1100 C no graphene can be grown", p. 2), that the tubes thicken uniformly along their length, and that the growth rate is nearly constant in time; after 60-120 min the thickened tubes in the sheets start to merge. Agent-derived: the stated "~2 nm/min radial growth rate" matches the rate of diameter increase (about 1.7 nm/min from 17.5 to 225 nm in 120 min); the wall-thickness (radius) growth is about 0.9 nm/min. The deposit is described as crystalline coaxial graphene layers, not turbostratic pyrolytic carbon.
+# use: Run 7: a time series of uniform coating growth in a thin (10-20 um) aligned sheet from a forest, i.e. without a diffusion limit; check that the model's coating rate is linear in time when the sheet is thin. Methane at 1150 C is a much slower, higher-temperature precursor than ethylene at 800-950 C; do not use it to fit ethylene kinetics.
+# units: time=min; diameter_low=nm; diameter_high=nm; diameter_mid=nm
+time,diameter_low,diameter_high,diameter_mid
+0,15,20,17.5
+10,20,30,25
+30,60,80,70
+60,100,150,125
+120,200,250,225

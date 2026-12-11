@@ -1,0 +1,6 @@
+{
+ "model": "uma-s-1p1-omat",
+ "desc": "fairchem UMA-S 1.1, omat task (PBE/PBE+U)",
+ "ok": false,
+ "error": "GatedRepoError: 401 Client Error. (Request ID: Root=1-6b1b835d-6f86e6bb78eede0c2bbae070;166ad0a4-71e0-4fbd-98f7-8c2335b7cf68)\n\nCannot access gated repo for url https://huggingface.co/facebook/UMA/resolve/main/checkpoints/uma-s-1p1.pt.\nAccess to model facebook/UMA is restricted. You must have access to it and be aut"
+}

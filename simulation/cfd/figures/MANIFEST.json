@@ -1,0 +1,130 @@
+{
+  "generated_utc": "2026-12-11T10:11:24Z",
+  "git_commit": "d2ee1333f1022b19b1a55670a7e9be75af0c1a65",
+  "git_dirty": false,
+  "sources": [
+    "simulation/cfd/validation/plot_validation.py",
+    "simulation/cfd/tube/plot_tube.py",
+    "simulation/cfd/tube/compare3d.py",
+    "simulation/cfd/cell3d/post_cell.py",
+    "simulation/cfd/cell3d/plot_viewport.py",
+    "simulation/cfd/cell3d/animate_cell.py",
+    "simulation/cfd/cell3d/coupon_conduction.py",
+    "simulation/cfd/geometry.py",
+    "simulation/cfd/scripts/foamcase.py"
+  ],
+  "command": "python simulation/cfd/validation/plot_validation.py; python simulation/cfd/tube/plot_tube.py; python simulation/cfd/tube/compare3d.py; python simulation/cfd/cell3d/post_cell.py base-m4 purge200-m4 purge600-m4 --plots; python simulation/cfd/cell3d/plot_viewport.py purge200-m4 sleeve5-purge200-m4 sleeve5-purge100-m4 sleeve5x15-purge200-m4 sleeve5x15-purge100-m4 sleeve10-purge200-m4 --maps purge200-m4 sleeve5-purge200-m4 sleeve10-purge200-m4; python simulation/cfd/cell3d/animate_cell.py base-m4; python simulation/cfd/cell3d/coupon_conduction.py --htc simulation/cfd/cell3d/out/htc_base-m4.csv --plot",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "cantera": "3.2.0",
+    "gmsh": "4.15.2",
+    "imageio": "2.38.2",
+    "imageio-ffmpeg": "0.8.2"
+  },
+  "files": [
+    {
+      "path": "cell_base-m4.mp4",
+      "bytes": 396818,
+      "sha256": "5f1850114d2ccc17b3569355e785d8f643684fc764931bce62e3673b6c42ad7c"
+    },
+    {
+      "path": "cell_base-m4.png",
+      "bytes": 112610,
+      "sha256": "3230da9911a1053a6910a927c45d0cbd8d3667c3caaafb27a5a78444ed197c2a"
+    },
+    {
+      "path": "cell_base-m4_coupon_q.png",
+      "bytes": 80099,
+      "sha256": "551fe8c48602d8485ae2597e0e2767fcde9ff0398cc37bfb791e0099870d3b31"
+    },
+    {
+      "path": "cell_base-m4_x0.png",
+      "bytes": 147451,
+      "sha256": "07e42b524092ea99151af00669224c0831173650a892f8d2fd97b7d2893fed3c"
+    },
+    {
+      "path": "cell_base-m4_y0.png",
+      "bytes": 144873,
+      "sha256": "45636430f6a170a42fdc62c38346bcaa9d4cca9b6212fe76f3f456ff3be2244d"
+    },
+    {
+      "path": "cell_lines.png",
+      "bytes": 125511,
+      "sha256": "a4ce1de10903c9e81eff02773538db4cc83b4c725ba0550a01a8fc5c811ee6e1"
+    },
+    {
+      "path": "cell_purge200-m4_coupon_q.png",
+      "bytes": 79269,
+      "sha256": "d54dac3d251cac6fb2f3b1d7701a20fc99c5d4fe46af79742bc2adb7392447df"
+    },
+    {
+      "path": "cell_purge200-m4_x0.png",
+      "bytes": 144531,
+      "sha256": "747edde84b67297f5da004d91022d01514e52f6b0084015c8c369f80b5abd6c8"
+    },
+    {
+      "path": "cell_purge200-m4_y0.png",
+      "bytes": 143169,
+      "sha256": "204ee2544548db747eb82310d98fcbb5b2864f6f7418c15ff6e6b7c82f02c14e"
+    },
+    {
+      "path": "cell_purge600-m4_coupon_q.png",
+      "bytes": 79570,
+      "sha256": "c9469f65301ab8a150f7d9cd7fa6f4f68c9fc2879c256d0c4786eee7efe6f26b"
+    },
+    {
+      "path": "cell_purge600-m4_x0.png",
+      "bytes": 145730,
+      "sha256": "9dc3a8e849a2da1d10e6afc93a7f54bb808128542fc1e83a4e61c7bb5095b2c2"
+    },
+    {
+      "path": "cell_purge600-m4_y0.png",
+      "bytes": 144798,
+      "sha256": "8cf5224322505ea59ceec5819ddcacff1c20316068ab676dd2d0b9f00fb76598"
+    },
+    {
+      "path": "cell_step_response_base-m4.png",
+      "bytes": 119172,
+      "sha256": "c5b780765dfd75a2e62d3433eb133c10b5b530fc4438e1f62c0d607ffe5df2d1"
+    },
+    {
+      "path": "cell_viewport_sleeve.png",
+      "bytes": 398406,
+      "sha256": "a4c4d0692660980a4d2667c97d33ad8886eff3ef2776ae84249b6a627b531e99"
+    },
+    {
+      "path": "coupon_temperature_base-m4.png",
+      "bytes": 105457,
+      "sha256": "5ea3c814a9df878c2c3427c9b0c97c3d21431b410aa0d2630a160239abe25d71"
+    },
+    {
+      "path": "tube3d_buoyancy.png",
+      "bytes": 129967,
+      "sha256": "b24508539bf3ff53d709f6b1c7cc79bc070cb4c1cf45aaffddc4a34866c4c702"
+    },
+    {
+      "path": "tube_exposure.png",
+      "bytes": 149764,
+      "sha256": "9abc0ac0c6bdbd7c860b6954d1c987f687d1bc41bc6ccc347ccdd867097c55a6"
+    },
+    {
+      "path": "tube_field.png",
+      "bytes": 105525,
+      "sha256": "2d0c196c298032a7c26ad46d385f1bda8321cb675a7c3e23795247942b4a2bbb"
+    },
+    {
+      "path": "tube_profiles.png",
+      "bytes": 304036,
+      "sha256": "55a1d39e0af247c725f46f676926d104cde00eeabf462b3fd51ff2ee5bf97148"
+    },
+    {
+      "path": "validation.png",
+      "bytes": 174279,
+      "sha256": "84ea639bf710656356af86f0d95f3d6bce3151e8896a4041a1108f699ad0d869"
+    }
+  ]
+}

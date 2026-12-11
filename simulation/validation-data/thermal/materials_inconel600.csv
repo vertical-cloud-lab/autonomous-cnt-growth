@@ -1,0 +1,33 @@
+# dataset: materials_inconel600
+# title: INCONEL alloy 600 (UNS N06600) thermal conductivity, specific heat, mean CTE, resistivity, Young's and shear modulus, Poisson's ratio and emissivity against temperature
+# serves: Run 1 (thermal FEA: heater and thermocouple sheaths, any Inconel hardware in the cell); Run 5 (power and heat budget)
+# source: Special Metals Corporation, INCONEL alloy 600 technical bulletin, publication SMC-027 (web revision dated Sept 2008), Tables 2-5, pp. 1-2 (Table 2 on p. 1, Tables 3-5 on p. 2)
+# doi: https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-600.pdf
+# location: Table 2 (physical constants, p. 1; no data column comes from it), Table 3 (thermal properties, SI rows), Table 4 (modulus of elasticity, SI rows), Table 5 (emissivity), p. 2
+# access: vendor-page (maker's PDF, fetched 2026-12-11)
+# extraction: table-transcribed (SI rows as printed by the maker; no unit conversion by us)
+# uncertainty: transcription exact; the maker states no uncertainty; typical-value tables, not minimums; lot-to-lot spread of a few percent is usual for k and E
+# verified: Run 10 fork A, 2026-12-11: values read from the PDF text layer (pdftotext -layout) and checked cell by cell against a 140 dpi render of p. 2; the 20 C cp 444 J/(kg C) equals Table 2's specific heat; density 8.47 Mg/m3 (Table 2)
+# conditions: annealed mill product (the bulletin does not state the temper for Tables 3-4); density 8.47 Mg/m3 and melting range 1354-1413 C (Table 2)
+# notes: CTE is the MEAN coefficient between 21 C (70 F) and the row temperature (Table 3 footnote a). The bulletin's 20 C CTE entry (10.4 um/m/C) is the mean from -196 C to room temperature, so it is left out here. Rows at 20 C come from Table 3 and the row at 22 C from Table 4 (the maker's two grids). Thermal conductivity has no value at 900 C in the bulletin. Emissivity rows: hemispherical has no surface condition stated; normal emissivity "as-rolled and oxidized" was oxidized 13 min in air at 1090 C, "sand-blasted and oxidized" 15 min each at 815, 980 and 1150 C (Table 5 footnotes). Below 20 C the bulletin also gives -150 to -50 C values (not transcribed).
+# use: heater and thermocouple sheath conduction and radiation; interpolate linearly between rows; E and Poisson's ratio come from a different temperature grid (Table 4) than k and cp (Table 3)
+# units: T_C=C; k_W_mK=W/(m K); cp_J_kgK=J/(kg K); CTE_mean_from21C_um_mK=1e-6/K; resistivity_uohm_m=uohm m; E_GPa=GPa; G_GPa=GPa; poisson=-; emissivity_total_hemispherical=-; emissivity_total_normal_asrolled_oxidized=-; emissivity_total_normal_sandblasted_oxidized=-
+T_C,k_W_mK,cp_J_kgK,CTE_mean_from21C_um_mK,resistivity_uohm_m,E_GPa,G_GPa,poisson,emissivity_total_hemispherical,emissivity_total_normal_asrolled_oxidized,emissivity_total_normal_sandblasted_oxidized
+20,14.9,444,,1.03,,,,,,
+22,,,,,214,80.8,0.324,,,
+100,15.9,465,13.3,1.04,210,79.6,0.319,,,
+200,17.3,486,13.8,1.05,205,78.0,0.314,,,
+300,19.0,502,14.2,1.07,199,76.2,0.306,,,
+315,,,,,,,,0.69,,
+400,20.5,519,14.5,1.09,193,74.2,0.301,,,
+480,,,,,,,,0.72,0.85,0.86
+500,22.1,536,14.9,1.12,187,71.9,0.300,,,
+600,23.9,578,15.3,1.13,180,69.2,0.301,,,
+650,,,,,,,,0.76,0.87,0.90
+700,25.7,595,15.8,1.13,172,65.9,0.305,,,
+800,27.5,611,16.1,1.13,164,62.1,0.320,,,
+815,,,,,,,,0.79,0.90,0.93
+900,,628,16.4,1.15,154,57.9,0.330,,,
+980,,,,,,,,0.82,0.95,0.96
+1000,,,,,143,53.4,0.339,,,
+1090,,,,,,,,,0.98,0.97

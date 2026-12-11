@@ -1,0 +1,3144 @@
+
+************************************************************
+
+CalculiX Version 2.21, Copyright(C) 1998-2023 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Sat Jul 29 10:52:01 CEST 2023
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 1 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 60271
+ number of nonzero lower triangular matrix elements
+ 783003
+
+ number of radiation equations
+ 7796
+ number of nonzero radiation matrix elements
+ 60777616
+ 
+ increment 1 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=0.000000e+00
+ actual step time=1.500000e+01
+ actual total time=1.500000e+01
+
+ iteration 1
+
+ Factoring the system of radiation equations using the unsymmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.008242
+ time avg. flux= 0.008242
+ largest residual flux= 0.319188 in node 44074 and dof 0
+ largest increment of temp= 1.282285e+02
+ largest correction to temp= 1.282285e+02 in node 55 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.008137
+ time avg. flux= 0.008137
+ largest residual flux= 0.024300 in node 12629 and dof 0
+ largest increment of temp= 1.282285e+02
+ largest correction to temp= 2.214122e+01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.008121
+ time avg. flux= 0.008121
+ largest residual flux= 0.003901 in node 12629 and dof 0
+ largest increment of temp= 1.282285e+02
+ largest correction to temp= 3.773598e+00 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.008118
+ time avg. flux= 0.008118
+ largest residual flux= 0.000590 in node 12629 and dof 0
+ largest increment of temp= 1.282285e+02
+ largest correction to temp= 5.774534e-01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 5
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.008118
+ time avg. flux= 0.008118
+ largest residual flux= 0.000089 in node 12629 and dof 0
+ largest increment of temp= 1.282285e+02
+ largest correction to temp= 8.695775e-02 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 6
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.008118
+ time avg. flux= 0.008118
+ largest residual flux= 0.000013 in node 12629 and dof 0
+ largest increment of temp= 1.282285e+02
+ largest correction to temp= 1.306749e-02 in node 12631 and dof 0
+
+ convergence
+
+ increment 2 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=1.500000e+01
+ actual step time=3.000000e+01
+ actual total time=3.000000e+01
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.007520
+ time avg. flux= 0.007819
+ largest residual flux= 0.269315 in node 44074 and dof 0
+ largest increment of temp= 6.659823e+01
+ largest correction to temp= 6.659823e+01 in node 6699 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.007448
+ time avg. flux= 0.007783
+ largest residual flux= 0.018525 in node 42516 and dof 0
+ largest increment of temp= 6.659823e+01
+ largest correction to temp= 1.457687e+01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.007438
+ time avg. flux= 0.007778
+ largest residual flux= 0.002137 in node 44074 and dof 0
+ largest increment of temp= 6.659823e+01
+ largest correction to temp= 2.186732e+00 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.007437
+ time avg. flux= 0.007777
+ largest residual flux= 0.000277 in node 44074 and dof 0
+ largest increment of temp= 6.659823e+01
+ largest correction to temp= 2.973022e-01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 5
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.007437
+ time avg. flux= 0.007777
+ largest residual flux= 0.000036 in node 12629 and dof 0
+ largest increment of temp= 6.659823e+01
+ largest correction to temp= 3.956103e-02 in node 12631 and dof 0
+
+ convergence
+
+ increment 3 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=3.000000e+01
+ actual step time=4.500000e+01
+ actual total time=4.500000e+01
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006954
+ time avg. flux= 0.007503
+ largest residual flux= 0.229378 in node 44074 and dof 0
+ largest increment of temp= 5.337330e+01
+ largest correction to temp= 5.337330e+01 in node 6783 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006905
+ time avg. flux= 0.007486
+ largest residual flux= 0.014305 in node 44074 and dof 0
+ largest increment of temp= 5.337330e+01
+ largest correction to temp= 1.095591e+01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006899
+ time avg. flux= 0.007484
+ largest residual flux= 0.001482 in node 44074 and dof 0
+ largest increment of temp= 5.337330e+01
+ largest correction to temp= 1.471714e+00 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006898
+ time avg. flux= 0.007484
+ largest residual flux= 0.000169 in node 44074 and dof 0
+ largest increment of temp= 5.337330e+01
+ largest correction to temp= 1.799057e-01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 5
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006898
+ time avg. flux= 0.007484
+ largest residual flux= 0.000020 in node 44074 and dof 0
+ largest increment of temp= 5.337330e+01
+ largest correction to temp= 2.139236e-02 in node 12631 and dof 0
+
+ convergence
+
+ increment 4 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=4.500000e+01
+ actual step time=6.000000e+01
+ actual total time=6.000000e+01
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006477
+ time avg. flux= 0.007232
+ largest residual flux= 0.197142 in node 44074 and dof 0
+ largest increment of temp= 4.527290e+01
+ largest correction to temp= 4.527290e+01 in node 6785 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006443
+ time avg. flux= 0.007224
+ largest residual flux= 0.011233 in node 44074 and dof 0
+ largest increment of temp= 4.527290e+01
+ largest correction to temp= 8.605426e+00 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006439
+ time avg. flux= 0.007223
+ largest residual flux= 0.001068 in node 44074 and dof 0
+ largest increment of temp= 4.527290e+01
+ largest correction to temp= 1.041930e+00 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006439
+ time avg. flux= 0.007223
+ largest residual flux= 0.000108 in node 44074 and dof 0
+ largest increment of temp= 4.527290e+01
+ largest correction to temp= 1.153847e-01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 5
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006439
+ time avg. flux= 0.007223
+ largest residual flux= 0.000011 in node 44074 and dof 0
+ largest increment of temp= 4.527290e+01
+ largest correction to temp= 1.232943e-02 in node 12631 and dof 0
+
+ convergence
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ increment 5 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=6.000000e+01
+ actual step time=7.500000e+01
+ actual total time=7.500000e+01
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006070
+ time avg. flux= 0.006992
+ largest residual flux= 0.171350 in node 44074 and dof 0
+ largest increment of temp= 3.933155e+01
+ largest correction to temp= 3.933155e+01 in node 6785 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006046
+ time avg. flux= 0.006987
+ largest residual flux= 0.009003 in node 44074 and dof 0
+ largest increment of temp= 3.933155e+01
+ largest correction to temp= 6.906459e+00 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006043
+ time avg. flux= 0.006987
+ largest residual flux= 0.000786 in node 44074 and dof 0
+ largest increment of temp= 3.933155e+01
+ largest correction to temp= 7.601115e-01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006043
+ time avg. flux= 0.006987
+ largest residual flux= 0.000070 in node 44074 and dof 0
+ largest increment of temp= 3.933155e+01
+ largest correction to temp= 7.659508e-02 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 5
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.006043
+ time avg. flux= 0.006987
+ largest residual flux= 0.000007 in node 44074 and dof 0
+ largest increment of temp= 3.933155e+01
+ largest correction to temp= 7.383701e-03 in node 12631 and dof 0
+
+ convergence
+
+ increment 6 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=7.500000e+01
+ actual step time=9.000000e+01
+ actual total time=9.000000e+01
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.005718
+ time avg. flux= 0.006775
+ largest residual flux= 0.150462 in node 44074 and dof 0
+ largest increment of temp= 3.462093e+01
+ largest correction to temp= 3.462093e+01 in node 6785 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.005701
+ time avg. flux= 0.006772
+ largest residual flux= 0.007370 in node 44074 and dof 0
+ largest increment of temp= 3.462093e+01
+ largest correction to temp= 5.629317e+00 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.005699
+ time avg. flux= 0.006772
+ largest residual flux= 0.000587 in node 44074 and dof 0
+ largest increment of temp= 3.462093e+01
+ largest correction to temp= 5.681103e-01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.005699
+ time avg. flux= 0.006772
+ largest residual flux= 0.000046 in node 44074 and dof 0
+ largest increment of temp= 3.462093e+01
+ largest correction to temp= 5.221492e-02 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 5
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.005699
+ time avg. flux= 0.006772
+ largest residual flux= 0.000004 in node 44074 and dof 0
+ largest increment of temp= 3.462093e+01
+ largest correction to temp= 4.558167e-03 in node 12631 and dof 0
+
+ convergence
+
+ increment 7 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=9.000000e+01
+ actual step time=1.050000e+02
+ actual total time=1.050000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.005415
+ time avg. flux= 0.006578
+ largest residual flux= 0.133287 in node 44074 and dof 0
+ largest increment of temp= 3.076436e+01
+ largest correction to temp= 3.076436e+01 in node 6848 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.005402
+ time avg. flux= 0.006576
+ largest residual flux= 0.006180 in node 44074 and dof 0
+ largest increment of temp= 3.076436e+01
+ largest correction to temp= 4.628361e+00 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.005400
+ time avg. flux= 0.006576
+ largest residual flux= 0.000447 in node 44074 and dof 0
+ largest increment of temp= 3.076436e+01
+ largest correction to temp= 4.236778e-01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.005400
+ time avg. flux= 0.006576
+ largest residual flux= 0.000032 in node 44074 and dof 0
+ largest increment of temp= 3.076436e+01
+ largest correction to temp= 3.559522e-02 in node 12631 and dof 0
+
+ convergence
+
+ increment 8 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=1.050000e+02
+ actual step time=1.200000e+02
+ actual total time=1.200000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.005160
+ time avg. flux= 0.006399
+ largest residual flux= 0.120598 in node 44074 and dof 0
+ largest increment of temp= 2.756308e+01
+ largest correction to temp= 2.756308e+01 in node 6839 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.005143
+ time avg. flux= 0.006397
+ largest residual flux= 0.006583 in node 44074 and dof 0
+ largest increment of temp= 2.756308e+01
+ largest correction to temp= 3.816386e+00 in node 12633 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.005140
+ time avg. flux= 0.006397
+ largest residual flux= 0.000515 in node 44074 and dof 0
+ largest increment of temp= 2.756308e+01
+ largest correction to temp= 3.376884e-01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.005140
+ time avg. flux= 0.006397
+ largest residual flux= 0.000038 in node 44074 and dof 0
+ largest increment of temp= 2.756308e+01
+ largest correction to temp= 2.746873e-02 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 5
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.005140
+ time avg. flux= 0.006397
+ largest residual flux= 0.000003 in node 44074 and dof 0
+ largest increment of temp= 2.756308e+01
+ largest correction to temp= 2.164972e-03 in node 12633 and dof 0
+
+ convergence
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ increment 9 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=1.200000e+02
+ actual step time=1.350000e+02
+ actual total time=1.350000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004933
+ time avg. flux= 0.006234
+ largest residual flux= 0.114866 in node 44074 and dof 0
+ largest increment of temp= 2.494606e+01
+ largest correction to temp= 2.494606e+01 in node 6839 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004909
+ time avg. flux= 0.006231
+ largest residual flux= 0.006919 in node 44074 and dof 0
+ largest increment of temp= 2.494606e+01
+ largest correction to temp= 3.231437e+00 in node 12633 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004906
+ time avg. flux= 0.006231
+ largest residual flux= 0.000422 in node 44074 and dof 0
+ largest increment of temp= 2.494606e+01
+ largest correction to temp= 2.859750e-01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004906
+ time avg. flux= 0.006231
+ largest residual flux= 0.000029 in node 44074 and dof 0
+ largest increment of temp= 2.494606e+01
+ largest correction to temp= 2.148692e-02 in node 12631 and dof 0
+
+ convergence
+
+ increment 10 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=1.350000e+02
+ actual step time=1.500000e+02
+ actual total time=1.500000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004713
+ time avg. flux= 0.006079
+ largest residual flux= 0.101929 in node 44074 and dof 0
+ largest increment of temp= 2.284505e+01
+ largest correction to temp= 2.284505e+01 in node 43975 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004693
+ time avg. flux= 0.006077
+ largest residual flux= 0.005613 in node 44074 and dof 0
+ largest increment of temp= 2.284505e+01
+ largest correction to temp= 2.787223e+00 in node 12633 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004692
+ time avg. flux= 0.006077
+ largest residual flux= 0.000327 in node 44074 and dof 0
+ largest increment of temp= 2.284505e+01
+ largest correction to temp= 2.280082e-01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004692
+ time avg. flux= 0.006077
+ largest residual flux= 0.000022 in node 44074 and dof 0
+ largest increment of temp= 2.284505e+01
+ largest correction to temp= 1.610906e-02 in node 12633 and dof 0
+
+ convergence
+
+ increment 11 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=1.500000e+02
+ actual step time=1.650000e+02
+ actual total time=1.650000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004512
+ time avg. flux= 0.005935
+ largest residual flux= 0.090877 in node 44074 and dof 0
+ largest increment of temp= 2.093302e+01
+ largest correction to temp= 2.093302e+01 in node 43975 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004497
+ time avg. flux= 0.005933
+ largest residual flux= 0.004615 in node 44074 and dof 0
+ largest increment of temp= 2.093302e+01
+ largest correction to temp= 2.413857e+00 in node 12633 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004495
+ time avg. flux= 0.005933
+ largest residual flux= 0.000257 in node 44074 and dof 0
+ largest increment of temp= 2.093302e+01
+ largest correction to temp= 1.836342e-01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004495
+ time avg. flux= 0.005933
+ largest residual flux= 0.000016 in node 44074 and dof 0
+ largest increment of temp= 2.093302e+01
+ largest correction to temp= 1.222818e-02 in node 12633 and dof 0
+
+ convergence
+
+ increment 12 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=1.650000e+02
+ actual step time=1.800000e+02
+ actual total time=1.800000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004328
+ time avg. flux= 0.005799
+ largest residual flux= 0.081434 in node 44074 and dof 0
+ largest increment of temp= 1.921442e+01
+ largest correction to temp= 1.921442e+01 in node 43975 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004316
+ time avg. flux= 0.005798
+ largest residual flux= 0.003835 in node 44074 and dof 0
+ largest increment of temp= 1.921442e+01
+ largest correction to temp= 2.097470e+00 in node 12633 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004315
+ time avg. flux= 0.005798
+ largest residual flux= 0.000204 in node 44074 and dof 0
+ largest increment of temp= 1.921442e+01
+ largest correction to temp= 1.491066e-01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004315
+ time avg. flux= 0.005798
+ largest residual flux= 0.000012 in node 44074 and dof 0
+ largest increment of temp= 1.921442e+01
+ largest correction to temp= 9.378564e-03 in node 12633 and dof 0
+
+ convergence
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ increment 13 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=1.800000e+02
+ actual step time=1.950000e+02
+ actual total time=1.950000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004160
+ time avg. flux= 0.005672
+ largest residual flux= 0.073310 in node 44074 and dof 0
+ largest increment of temp= 1.767193e+01
+ largest correction to temp= 1.767193e+01 in node 43956 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004149
+ time avg. flux= 0.005672
+ largest residual flux= 0.003216 in node 44074 and dof 0
+ largest increment of temp= 1.767193e+01
+ largest correction to temp= 1.828443e+00 in node 12633 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004149
+ time avg. flux= 0.005671
+ largest residual flux= 0.000163 in node 44074 and dof 0
+ largest increment of temp= 1.767193e+01
+ largest correction to temp= 1.218906e-01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004149
+ time avg. flux= 0.005671
+ largest residual flux= 0.000009 in node 44074 and dof 0
+ largest increment of temp= 1.767193e+01
+ largest correction to temp= 7.255544e-03 in node 12633 and dof 0
+
+ convergence
+
+ increment 14 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=1.950000e+02
+ actual step time=2.100000e+02
+ actual total time=2.100000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.004004
+ time avg. flux= 0.005552
+ largest residual flux= 0.066269 in node 44074 and dof 0
+ largest increment of temp= 1.628788e+01
+ largest correction to temp= 1.628788e+01 in node 43973 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003996
+ time avg. flux= 0.005552
+ largest residual flux= 0.002717 in node 44074 and dof 0
+ largest increment of temp= 1.628788e+01
+ largest correction to temp= 1.598775e+00 in node 12633 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003995
+ time avg. flux= 0.005552
+ largest residual flux= 0.000132 in node 44074 and dof 0
+ largest increment of temp= 1.628788e+01
+ largest correction to temp= 1.002931e-01 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003995
+ time avg. flux= 0.005552
+ largest residual flux= 0.000007 in node 44074 and dof 0
+ largest increment of temp= 1.628788e+01
+ largest correction to temp= 5.661371e-03 in node 12633 and dof 0
+
+ convergence
+
+ increment 15 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=2.100000e+02
+ actual step time=2.250000e+02
+ actual total time=2.250000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003860
+ time avg. flux= 0.005439
+ largest residual flux= 0.060128 in node 44074 and dof 0
+ largest increment of temp= 1.504087e+01
+ largest correction to temp= 1.504087e+01 in node 43973 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003853
+ time avg. flux= 0.005438
+ largest residual flux= 0.002312 in node 44074 and dof 0
+ largest increment of temp= 1.504087e+01
+ largest correction to temp= 1.402621e+00 in node 12633 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003853
+ time avg. flux= 0.005438
+ largest residual flux= 0.000107 in node 44074 and dof 0
+ largest increment of temp= 1.504087e+01
+ largest correction to temp= 8.304932e-02 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003853
+ time avg. flux= 0.005438
+ largest residual flux= 0.000006 in node 44074 and dof 0
+ largest increment of temp= 1.504087e+01
+ largest correction to temp= 4.479731e-03 in node 1482 and dof 0
+
+ convergence
+
+ increment 16 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=2.250000e+02
+ actual step time=2.400000e+02
+ actual total time=2.400000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003727
+ time avg. flux= 0.005332
+ largest residual flux= 0.054740 in node 44074 and dof 0
+ largest increment of temp= 1.391414e+01
+ largest correction to temp= 1.391414e+01 in node 43973 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003721
+ time avg. flux= 0.005331
+ largest residual flux= 0.001979 in node 44074 and dof 0
+ largest increment of temp= 1.391414e+01
+ largest correction to temp= 1.234741e+00 in node 12633 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003721
+ time avg. flux= 0.005331
+ largest residual flux= 0.000088 in node 44074 and dof 0
+ largest increment of temp= 1.391414e+01
+ largest correction to temp= 6.919775e-02 in node 12631 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003721
+ time avg. flux= 0.005331
+ largest residual flux= 0.000004 in node 44074 and dof 0
+ largest increment of temp= 1.391414e+01
+ largest correction to temp= 3.596584e-03 in node 1482 and dof 0
+
+ convergence
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ increment 17 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=2.400000e+02
+ actual step time=2.550000e+02
+ actual total time=2.550000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003604
+ time avg. flux= 0.005230
+ largest residual flux= 0.049992 in node 44074 and dof 0
+ largest increment of temp= 1.289433e+01
+ largest correction to temp= 1.289433e+01 in node 43973 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003599
+ time avg. flux= 0.005229
+ largest residual flux= 0.001704 in node 44074 and dof 0
+ largest increment of temp= 1.289433e+01
+ largest correction to temp= 1.090712e+00 in node 12633 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003598
+ time avg. flux= 0.005229
+ largest residual flux= 0.000073 in node 44074 and dof 0
+ largest increment of temp= 1.289433e+01
+ largest correction to temp= 5.859374e-02 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003598
+ time avg. flux= 0.005229
+ largest residual flux= 0.000003 in node 44074 and dof 0
+ largest increment of temp= 1.289433e+01
+ largest correction to temp= 2.909287e-03 in node 1482 and dof 0
+
+ convergence
+
+ increment 18 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=2.550000e+02
+ actual step time=2.700000e+02
+ actual total time=2.700000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003490
+ time avg. flux= 0.005133
+ largest residual flux= 0.045790 in node 44074 and dof 0
+ largest increment of temp= 1.197014e+01
+ largest correction to temp= 1.197014e+01 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003485
+ time avg. flux= 0.005132
+ largest residual flux= 0.001475 in node 44074 and dof 0
+ largest increment of temp= 1.197014e+01
+ largest correction to temp= 9.691315e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003485
+ time avg. flux= 0.005132
+ largest residual flux= 0.000060 in node 44074 and dof 0
+ largest increment of temp= 1.197014e+01
+ largest correction to temp= 4.991432e-02 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003485
+ time avg. flux= 0.005132
+ largest residual flux= 0.000003 in node 44074 and dof 0
+ largest increment of temp= 1.197014e+01
+ largest correction to temp= 2.372036e-03 in node 1482 and dof 0
+
+ convergence
+
+ increment 19 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=2.700000e+02
+ actual step time=2.850000e+02
+ actual total time=2.850000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003383
+ time avg. flux= 0.005040
+ largest residual flux= 0.042056 in node 44074 and dof 0
+ largest increment of temp= 1.113121e+01
+ largest correction to temp= 1.113121e+01 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003379
+ time avg. flux= 0.005040
+ largest residual flux= 0.001283 in node 44074 and dof 0
+ largest increment of temp= 1.113121e+01
+ largest correction to temp= 8.673122e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003379
+ time avg. flux= 0.005040
+ largest residual flux= 0.000051 in node 44074 and dof 0
+ largest increment of temp= 1.113121e+01
+ largest correction to temp= 4.272578e-02 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003379
+ time avg. flux= 0.005040
+ largest residual flux= 0.000002 in node 44074 and dof 0
+ largest increment of temp= 1.113121e+01
+ largest correction to temp= 1.947679e-03 in node 1482 and dof 0
+
+ convergence
+
+ increment 20 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=2.850000e+02
+ actual step time=3.000000e+02
+ actual total time=3.000000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003284
+ time avg. flux= 0.004952
+ largest residual flux= 0.038729 in node 44074 and dof 0
+ largest increment of temp= 1.036841e+01
+ largest correction to temp= 1.036841e+01 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003281
+ time avg. flux= 0.004952
+ largest residual flux= 0.001122 in node 44074 and dof 0
+ largest increment of temp= 1.036841e+01
+ largest correction to temp= 7.782641e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003281
+ time avg. flux= 0.004952
+ largest residual flux= 0.000043 in node 44074 and dof 0
+ largest increment of temp= 1.036841e+01
+ largest correction to temp= 3.675199e-02 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003281
+ time avg. flux= 0.004952
+ largest residual flux= 0.000002 in node 44074 and dof 0
+ largest increment of temp= 1.036841e+01
+ largest correction to temp= 1.610329e-03 in node 1482 and dof 0
+
+ convergence
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ increment 21 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=3.000000e+02
+ actual step time=3.150000e+02
+ actual total time=3.150000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003193
+ time avg. flux= 0.004868
+ largest residual flux= 0.035754 in node 44074 and dof 0
+ largest increment of temp= 9.674029e+00
+ largest correction to temp= 9.674029e+00 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003190
+ time avg. flux= 0.004868
+ largest residual flux= 0.000985 in node 44074 and dof 0
+ largest increment of temp= 9.674029e+00
+ largest correction to temp= 7.003835e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003190
+ time avg. flux= 0.004868
+ largest residual flux= 0.000036 in node 44074 and dof 0
+ largest increment of temp= 9.674029e+00
+ largest correction to temp= 3.177747e-02 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003190
+ time avg. flux= 0.004868
+ largest residual flux= 0.000001 in node 44074 and dof 0
+ largest increment of temp= 9.674029e+00
+ largest correction to temp= 1.340933e-03 in node 1482 and dof 0
+
+ convergence
+
+ increment 22 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=3.150000e+02
+ actual step time=3.300000e+02
+ actual total time=3.300000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003108
+ time avg. flux= 0.004788
+ largest residual flux= 0.033089 in node 44074 and dof 0
+ largest increment of temp= 9.041172e+00
+ largest correction to temp= 9.041172e+00 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003105
+ time avg. flux= 0.004788
+ largest residual flux= 0.000869 in node 44074 and dof 0
+ largest increment of temp= 9.041172e+00
+ largest correction to temp= 6.322161e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003105
+ time avg. flux= 0.004788
+ largest residual flux= 0.000031 in node 44074 and dof 0
+ largest increment of temp= 9.041172e+00
+ largest correction to temp= 2.761220e-02 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003105
+ time avg. flux= 0.004788
+ largest residual flux= 0.000001 in node 44074 and dof 0
+ largest increment of temp= 9.041172e+00
+ largest correction to temp= 1.124193e-03 in node 1482 and dof 0
+
+ convergence
+
+ increment 23 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=3.300000e+02
+ actual step time=3.450000e+02
+ actual total time=3.450000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003029
+ time avg. flux= 0.004711
+ largest residual flux= 0.030693 in node 44074 and dof 0
+ largest increment of temp= 8.463727e+00
+ largest correction to temp= 8.463727e+00 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003027
+ time avg. flux= 0.004711
+ largest residual flux= 0.000770 in node 44074 and dof 0
+ largest increment of temp= 8.463727e+00
+ largest correction to temp= 5.723911e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003026
+ time avg. flux= 0.004711
+ largest residual flux= 0.000026 in node 44074 and dof 0
+ largest increment of temp= 8.463727e+00
+ largest correction to temp= 2.410980e-02 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.003026
+ time avg. flux= 0.004711
+ largest residual flux= 0.000000 in node 44074 and dof 0
+ largest increment of temp= 8.463727e+00
+ largest correction to temp= 9.488323e-04 in node 1482 and dof 0
+
+ convergence
+
+ increment 24 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=3.450000e+02
+ actual step time=3.600000e+02
+ actual total time=3.600000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002955
+ time avg. flux= 0.004638
+ largest residual flux= 0.028536 in node 44074 and dof 0
+ largest increment of temp= 7.936252e+00
+ largest correction to temp= 7.936252e+00 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002953
+ time avg. flux= 0.004638
+ largest residual flux= 0.000686 in node 44074 and dof 0
+ largest increment of temp= 7.936252e+00
+ largest correction to temp= 5.197446e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002953
+ time avg. flux= 0.004638
+ largest residual flux= 0.000023 in node 44074 and dof 0
+ largest increment of temp= 7.936252e+00
+ largest correction to temp= 2.115052e-02 in node 1482 and dof 0
+
+ convergence
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ increment 25 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=3.600000e+02
+ actual step time=3.750000e+02
+ actual total time=3.750000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002887
+ time avg. flux= 0.004568
+ largest residual flux= 0.026589 in node 44074 and dof 0
+ largest increment of temp= 7.453885e+00
+ largest correction to temp= 7.453885e+00 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002885
+ time avg. flux= 0.004568
+ largest residual flux= 0.000612 in node 44074 and dof 0
+ largest increment of temp= 7.453885e+00
+ largest correction to temp= 4.733709e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002885
+ time avg. flux= 0.004568
+ largest residual flux= 0.000020 in node 44074 and dof 0
+ largest increment of temp= 7.453885e+00
+ largest correction to temp= 1.864496e-02 in node 1482 and dof 0
+
+ convergence
+
+ increment 26 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=3.750000e+02
+ actual step time=3.900000e+02
+ actual total time=3.900000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002822
+ time avg. flux= 0.004501
+ largest residual flux= 0.026644 in node 15985 and dof 0
+ largest increment of temp= 7.012320e+00
+ largest correction to temp= 7.012320e+00 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002821
+ time avg. flux= 0.004501
+ largest residual flux= 0.000549 in node 44074 and dof 0
+ largest increment of temp= 7.012320e+00
+ largest correction to temp= 4.323664e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002820
+ time avg. flux= 0.004501
+ largest residual flux= 0.000017 in node 44074 and dof 0
+ largest increment of temp= 7.012320e+00
+ largest correction to temp= 1.650812e-02 in node 1482 and dof 0
+
+ convergence
+
+ increment 27 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=3.900000e+02
+ actual step time=4.050000e+02
+ actual total time=4.050000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002762
+ time avg. flux= 0.004436
+ largest residual flux= 0.026881 in node 15908 and dof 0
+ largest increment of temp= 6.607655e+00
+ largest correction to temp= 6.607655e+00 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002760
+ time avg. flux= 0.004436
+ largest residual flux= 0.000495 in node 44074 and dof 0
+ largest increment of temp= 6.607655e+00
+ largest correction to temp= 3.960135e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002760
+ time avg. flux= 0.004436
+ largest residual flux= 0.000015 in node 44074 and dof 0
+ largest increment of temp= 6.607655e+00
+ largest correction to temp= 1.467885e-02 in node 1482 and dof 0
+
+ convergence
+
+ increment 28 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=4.050000e+02
+ actual step time=4.200000e+02
+ actual total time=4.200000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002705
+ time avg. flux= 0.004374
+ largest residual flux= 0.027392 in node 15908 and dof 0
+ largest increment of temp= 6.236402e+00
+ largest correction to temp= 6.236402e+00 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002704
+ time avg. flux= 0.004374
+ largest residual flux= 0.000447 in node 44074 and dof 0
+ largest increment of temp= 6.236402e+00
+ largest correction to temp= 3.634562e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002704
+ time avg. flux= 0.004374
+ largest residual flux= 0.000013 in node 44074 and dof 0
+ largest increment of temp= 6.236402e+00
+ largest correction to temp= 1.308390e-02 in node 1482 and dof 0
+
+ convergence
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ increment 29 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=4.200000e+02
+ actual step time=4.350000e+02
+ actual total time=4.350000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002652
+ time avg. flux= 0.004315
+ largest residual flux= 0.027891 in node 15908 and dof 0
+ largest increment of temp= 5.895427e+00
+ largest correction to temp= 5.895427e+00 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002651
+ time avg. flux= 0.004315
+ largest residual flux= 0.000405 in node 44074 and dof 0
+ largest increment of temp= 5.895427e+00
+ largest correction to temp= 3.346938e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002651
+ time avg. flux= 0.004315
+ largest residual flux= 0.000012 in node 44074 and dof 0
+ largest increment of temp= 5.895427e+00
+ largest correction to temp= 1.173204e-02 in node 1482 and dof 0
+
+ convergence
+
+ increment 30 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=4.350000e+02
+ actual step time=4.500000e+02
+ actual total time=4.500000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002602
+ time avg. flux= 0.004258
+ largest residual flux= 0.028377 in node 15908 and dof 0
+ largest increment of temp= 5.581912e+00
+ largest correction to temp= 5.581912e+00 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002601
+ time avg. flux= 0.004258
+ largest residual flux= 0.000369 in node 44074 and dof 0
+ largest increment of temp= 5.581912e+00
+ largest correction to temp= 3.091481e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002601
+ time avg. flux= 0.004258
+ largest residual flux= 0.000011 in node 14483 and dof 0
+ largest increment of temp= 5.581912e+00
+ largest correction to temp= 1.055982e-02 in node 1482 and dof 0
+
+ convergence
+
+ increment 31 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=4.500000e+02
+ actual step time=4.650000e+02
+ actual total time=4.650000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002555
+ time avg. flux= 0.004203
+ largest residual flux= 0.028851 in node 15908 and dof 0
+ largest increment of temp= 5.293317e+00
+ largest correction to temp= 5.293317e+00 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002554
+ time avg. flux= 0.004203
+ largest residual flux= 0.000336 in node 44074 and dof 0
+ largest increment of temp= 5.293317e+00
+ largest correction to temp= 2.862831e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002554
+ time avg. flux= 0.004203
+ largest residual flux= 0.000010 in node 14483 and dof 0
+ largest increment of temp= 5.293317e+00
+ largest correction to temp= 9.546358e-03 in node 1482 and dof 0
+
+ convergence
+
+ increment 32 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=4.650000e+02
+ actual step time=4.800000e+02
+ actual total time=4.800000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002510
+ time avg. flux= 0.004150
+ largest residual flux= 0.029313 in node 15908 and dof 0
+ largest increment of temp= 5.027358e+00
+ largest correction to temp= 5.027358e+00 in node 43970 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002509
+ time avg. flux= 0.004150
+ largest residual flux= 0.000308 in node 44074 and dof 0
+ largest increment of temp= 5.027358e+00
+ largest correction to temp= 2.657997e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002509
+ time avg. flux= 0.004150
+ largest residual flux= 0.000009 in node 14483 and dof 0
+ largest increment of temp= 5.027358e+00
+ largest correction to temp= 8.660408e-03 in node 1482 and dof 0
+
+ convergence
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ increment 33 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=4.800000e+02
+ actual step time=4.950000e+02
+ actual total time=4.950000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002467
+ time avg. flux= 0.004099
+ largest residual flux= 0.029763 in node 15908 and dof 0
+ largest increment of temp= 4.781985e+00
+ largest correction to temp= 4.781985e+00 in node 43973 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002466
+ time avg. flux= 0.004099
+ largest residual flux= 0.000283 in node 44074 and dof 0
+ largest increment of temp= 4.781985e+00
+ largest correction to temp= 2.472720e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002466
+ time avg. flux= 0.004099
+ largest residual flux= 0.000008 in node 14483 and dof 0
+ largest increment of temp= 4.781985e+00
+ largest correction to temp= 7.881008e-03 in node 1482 and dof 0
+
+ convergence
+
+ increment 34 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=4.950000e+02
+ actual step time=5.100000e+02
+ actual total time=5.100000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002427
+ time avg. flux= 0.004050
+ largest residual flux= 0.030201 in node 15908 and dof 0
+ largest increment of temp= 4.555397e+00
+ largest correction to temp= 4.555397e+00 in node 43973 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002426
+ time avg. flux= 0.004050
+ largest residual flux= 0.000261 in node 44074 and dof 0
+ largest increment of temp= 4.555397e+00
+ largest correction to temp= 2.305443e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002426
+ time avg. flux= 0.004050
+ largest residual flux= 0.000008 in node 14483 and dof 0
+ largest increment of temp= 4.555397e+00
+ largest correction to temp= 7.193987e-03 in node 1482 and dof 0
+
+ convergence
+
+ increment 35 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=5.100000e+02
+ actual step time=5.250000e+02
+ actual total time=5.250000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002388
+ time avg. flux= 0.004002
+ largest residual flux= 0.030628 in node 15908 and dof 0
+ largest increment of temp= 4.345839e+00
+ largest correction to temp= 4.345839e+00 in node 43973 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002388
+ time avg. flux= 0.004002
+ largest residual flux= 0.000241 in node 44074 and dof 0
+ largest increment of temp= 4.345839e+00
+ largest correction to temp= 2.154194e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002388
+ time avg. flux= 0.004002
+ largest residual flux= 0.000007 in node 14483 and dof 0
+ largest increment of temp= 4.345839e+00
+ largest correction to temp= 6.587225e-03 in node 1482 and dof 0
+
+ convergence
+
+ increment 36 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=5.250000e+02
+ actual step time=5.400000e+02
+ actual total time=5.400000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002352
+ time avg. flux= 0.003956
+ largest residual flux= 0.031042 in node 15908 and dof 0
+ largest increment of temp= 4.151812e+00
+ largest correction to temp= 4.151812e+00 in node 44011 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002351
+ time avg. flux= 0.003956
+ largest residual flux= 0.000223 in node 44074 and dof 0
+ largest increment of temp= 4.151812e+00
+ largest correction to temp= 2.017185e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002351
+ time avg. flux= 0.003956
+ largest residual flux= 0.000007 in node 14483 and dof 0
+ largest increment of temp= 4.151812e+00
+ largest correction to temp= 6.049467e-03 in node 1482 and dof 0
+
+ convergence
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ increment 37 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=5.400000e+02
+ actual step time=5.550000e+02
+ actual total time=5.550000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002317
+ time avg. flux= 0.003912
+ largest residual flux= 0.031445 in node 15908 and dof 0
+ largest increment of temp= 3.971969e+00
+ largest correction to temp= 3.971969e+00 in node 43956 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002316
+ time avg. flux= 0.003912
+ largest residual flux= 0.000209 in node 30430 and dof 0
+ largest increment of temp= 3.971969e+00
+ largest correction to temp= 1.892747e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002316
+ time avg. flux= 0.003912
+ largest residual flux= 0.000007 in node 14483 and dof 0
+ largest increment of temp= 3.971969e+00
+ largest correction to temp= 5.570965e-03 in node 1482 and dof 0
+
+ convergence
+
+ increment 38 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=5.550000e+02
+ actual step time=5.700000e+02
+ actual total time=5.700000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002284
+ time avg. flux= 0.003869
+ largest residual flux= 0.031836 in node 15908 and dof 0
+ largest increment of temp= 3.805077e+00
+ largest correction to temp= 3.805077e+00 in node 43956 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002284
+ time avg. flux= 0.003869
+ largest residual flux= 0.000202 in node 30293 and dof 0
+ largest increment of temp= 3.805077e+00
+ largest correction to temp= 1.779472e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002284
+ time avg. flux= 0.003869
+ largest residual flux= 0.000006 in node 14483 and dof 0
+ largest increment of temp= 3.805077e+00
+ largest correction to temp= 5.144167e-03 in node 1482 and dof 0
+
+ convergence
+
+ increment 39 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=5.700000e+02
+ actual step time=5.850000e+02
+ actual total time=5.850000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002254
+ time avg. flux= 0.003828
+ largest residual flux= 0.032216 in node 15908 and dof 0
+ largest increment of temp= 3.649916e+00
+ largest correction to temp= 3.649916e+00 in node 43956 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002254
+ time avg. flux= 0.003828
+ largest residual flux= 0.000196 in node 30293 and dof 0
+ largest increment of temp= 3.649916e+00
+ largest correction to temp= 1.676126e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002254
+ time avg. flux= 0.003828
+ largest residual flux= 0.000006 in node 14483 and dof 0
+ largest increment of temp= 3.649916e+00
+ largest correction to temp= 4.762097e-03 in node 1482 and dof 0
+
+ convergence
+
+ the increment size exceeds the remainder of the step and is decreased to 1.500000e+01
+
+ increment 40 attempt 1 
+ increment size= 1.500000e+01
+ sum of previous increments=5.850000e+02
+ actual step time=6.000000e+02
+ actual total time=6.000000e+02
+
+ iteration 1
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002228
+ time avg. flux= 0.003788
+ largest residual flux= 0.032584 in node 15908 and dof 0
+ largest increment of temp= 3.505465e+00
+ largest correction to temp= 3.505465e+00 in node 43956 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002228
+ time avg. flux= 0.003788
+ largest residual flux= 0.000190 in node 30293 and dof 0
+ largest increment of temp= 3.505465e+00
+ largest correction to temp= 1.581633e-01 in node 1482 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+ average flux= 0.002228
+ time avg. flux= 0.003788
+ largest residual flux= 0.000005 in node 14483 and dof 0
+ largest increment of temp= 3.505465e+00
+ largest correction to temp= 4.418979e-03 in node 1482 and dof 0
+
+ convergence
+
+ the increment size exceeds the remainder of the step and is decreased to 0.000000e+00
+
+ Using up to 1 cpu(s) for the heat flux calculation.
+
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:        73897
+   elements:        40642
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            4
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:        19456
+   distributed volumetric loads:            0
+   concentrated loads:            0
+   single point constraints:            0
+   multiple point constraints:            1
+   terms in all multiple point constraints:            1
+   tie constraints:            0
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:           35
+   terms in all sets:       161526
+
+   materials:           11
+   constants per material and temperature:            0
+   temperature points per material:           12
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            4
+   data points in all amplitudes:            4
+   print requests:            1
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ Dynamic analysis was selected
+
+ Newton-Raphson iterative procedure is active
+
+ Reading the viewfactors from file
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ Job finished
+
+________________________________________
+
+Total CalculiX Time: 493.953336
+________________________________________

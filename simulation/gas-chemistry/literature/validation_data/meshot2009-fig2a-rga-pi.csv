@@ -1,0 +1,91 @@
+# In-situ residual gas analysis (quadrupole mass spectrometer) of the gas leaving the reactor, for three
+# combinations of substrate temperature Ts and preheater temperature Tp (ON/OFF control experiments).
+# Source: E. R. Meshot et al., ACS Nano 3 (2009) 2477-2486, doi:10.1021/nn900446a, Figure 2a (p. 2478).
+# Access: read on pubs.acs.org ("View Large" figure, browser zoom 150%) on BYU's network through the
+#   lab Pi, 2026-12-11 (see sources-pi.md).
+# Conditions (caption): "thermal treatment of C2H4/H2 = 0.2/0.5 atm"; "The ion current is normalized to
+#   mass 4 (attributed to He)", so the balance is presumably He (not stated in the caption). Atmospheric
+#   pressure cold-wall reactor; preheater quartz pipe 4 mm i.d., residence time under 0.1 s; Ts/Tp
+#   settings 25/25 C (black bars), 25/1020 C (gray), 825/1020 C (red). The text (p. 2478) says the gas
+#   composition flowing out of the reactor was analyzed and that it "is indifferent to Ts when the gas is
+#   thermally treated at Tp before entering the reactor".
+# A mass with no row for 25/25 C had no bar plotted for that setting (below the 1e-4 axis floor or absent).
+# Values are ion currents divided by the mass-4 ion current (dimensionless), not partial pressures;
+#   fragmentation means several species contribute to each mass (e.g. 26 and 27 include ethylene fragments).
+# How values were read: screenshot of the figure; log y axis calibrated from the gray gridlines at
+#   1e0 (px 117), 1e-1 (px 208), 1e-2 (px 299.5), 1e-3 (px 391), 1e-4 (px 482.5): 91.4 px per decade.
+#   Bar top = median top row of the bar's colored pixels; bar_top_px is given for traceability.
+# Reading uncertainty: +-1 px = +-0.011 decade; use about +-5% relative.
+mass_amu,Ts_C/Tp_C,ion_current_normalized_to_mass4,bar_top_px
+2,25/25,0.62,136
+2,25/1020,0.668,133
+2,825/1020,0.703,131
+4,25/25,1,117
+4,25/1020,1,117
+4,825/1020,1,117
+12,25/25,0.0524,234
+12,25/1020,0.0511,235
+12,825/1020,0.0499,236
+13,25/25,0.101,208
+13,25/1020,0.104,207
+13,825/1020,0.104,207
+14,25/25,0.238,174
+14,25/1020,0.22,177
+14,825/1020,0.232,175
+15,25/25,0.0279,259
+15,25/1020,0.117,202
+15,825/1020,0.204,180
+16,25/25,0.00158,373
+16,25/1020,0.0936,211
+16,825/1020,0.19,183
+17,25/25,0.0128,290
+17,25/1020,0.0102,299
+17,825/1020,0.0119,293
+18,25/25,0.0524,234
+18,25/1020,0.0387,246
+18,825/1020,0.0407,244
+25,25/25,0.56,140
+25,25/1020,0.56,140
+25,825/1020,0.546,141
+26,25/25,3.27,70
+26,25/1020,3.35,69
+26,825/1020,3.27,70
+27,25/25,3.27,70
+27,25/1020,3.11,72
+27,825/1020,3.11,72
+28,25/25,5.41,50
+28,25/1020,5.28,51
+28,825/1020,5.41,50
+29,25/25,0.133,197
+29,25/1020,0.19,183
+29,825/1020,0.232,175
+30,25/1020,0.0641,226
+30,825/1020,0.104,207
+39,25/25,0.000862,397
+39,25/1020,0.0936,211
+39,825/1020,0.106,206
+40,25/1020,0.0164,280
+40,825/1020,0.0223,268
+41,25/25,0.00479,329
+41,25/1020,0.024,265
+41,825/1020,0.0397,245
+42,25/1020,0.00812,308
+42,825/1020,0.0156,282
+50,25/1020,0.0279,259
+50,825/1020,0.0301,256
+51,25/1020,0.0279,259
+51,825/1020,0.0309,255
+52,25/1020,0.0223,268
+52,825/1020,0.024,265
+53,25/1020,0.0378,247
+53,825/1020,0.0378,247
+54,25/1020,0.0551,232
+54,825/1020,0.0538,233
+65,25/1020,0.00433,333
+65,825/1020,0.00854,306
+66,25/1020,0.00792,309
+66,825/1020,0.0134,288
+77,25/1020,0.00296,348
+77,825/1020,0.00812,308
+78,25/1020,0.0145,285
+78,825/1020,0.0333,252

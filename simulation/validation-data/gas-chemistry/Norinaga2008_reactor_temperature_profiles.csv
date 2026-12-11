@@ -1,0 +1,147 @@
+# dataset: Norinaga2008_reactor_temperature_profiles
+# title: Measured axial temperature profiles of the Norinaga flow reactor (8 kPa ethylene, acetylene and propylene pyrolysis) for the seven quasi-isothermal-zone set points 1073-1373 K; the input needed to reproduce Norinaga2008_c2h4_pyrolysis_8kPa_major with a plug-flow model
+# serves: Run 3 (plug-flow reproduction of the Norinaga 2008 data); Run 2 (example of a measured hot-zone profile and its ramps)
+# source: K. Norinaga, V. M. Janardhanan, O. Deutschmann, Int. J. Chem. Kinet. 40, 199-208 (2008)
+# doi: 10.1002/kin.20302
+# location: Fig. 2, p. 202 (measured points; the paper feeds straight lines between neighboring points to the PLUG code); reactor geometry Fig. 1, p. 200
+# access: oa (authors' copy formerly posted on the KIT ITCP Deutschmann group website, retrieved from its Internet Archive snapshot of 2021-04-25; the journal version is closed)
+# extraction: digitized-raster (embedded 509 x 343 px image, about 120 dpi; x calibrated on the 0.00-0.40 m ticks, 997.5 px/m, residual <= 0.5 mm; y calibrated on the frame at 200 and 1400 K and the 600-1200 K ticks, residual <= 1.7 K; marker centers from color masks, hole pairs of open markers, or a window between neighboring profiles, as stated per row in `how`; end points read visually on zoomed crops; script digitize_Norinaga2008.py). The z of every row comes from one common list of 21 hand-set pixel columns (`pos` in the script), not from each marker's own center
+# uncertainty: +/-5 K for isolated filled markers, +/-10 K for open markers, split markers and the 1123/1223 K series, +/-20 K for visual readings of overlapping markers (rows marked visual); the source gives no thermocouple uncertainty (type K, moved axially under Ar flow, p. 201). Position z: +/-2 mm, because the independent recheck (batch 4) found marker centers 0.8-2.2 mm from the listed z (for example 0.2197 against 0.2206 m and 0.0825 against 0.0842 m)
+# verified: Run 10 (gas-chemistry helper A), 2026-12-11: full text read; text p. 203 says the wall temperature is 1120 K at 0.12 m for the 1273 K profile, digitized 1096 K at 0.117 m and 1174 K at 0.133 m, linear interpolation gives 1109 K at 0.120 m (11 K, or 2.5 mm in z, below the stated value); plateau values of the filled-marker series 1071, 1168 and 1319 K vs nominal 1073, 1173, 1323 K
+# conditions: profiles measured with argon flow; reactor 440 mm long (inlet at z = 0), 8 mm i.d. inlet/outlet tubes, conical nozzles, 22 mm i.d. x 40 mm alumina deposition space with a cordierite honeycomb at roughly z = 0.200-0.240 m (Fig. 1 real reactor: 188 mm tube + 12 mm cone before it); idealized for the 1-D model as a 9.7 mm i.d. tube of the same total volume with the deposition section at z = 0.174-0.266 m
+# notes: Gaps (positions where a series' marker is hidden by others) are left out rather than guessed; interpolate linearly in z between neighboring points of the same series, as the paper does. Not every series has points at every thermocouple position. agent-derived: the series are labeled by their nominal set point; the digitized plateau maxima are within 10 K of it.
+# use: Run 3: T(z) for a Cantera plug-flow (or a chain of PFR/CSTR segments) at 8 kPa with pure ethylene and 0.05 m/s inlet velocity at 1273 K (Fig. 4 caption), outlet at z = 0.44 m; integrate the gas only (the paper excludes surface reactions).
+# units: T_iso_nominal_K=K; z_m=m; T_K=K; how=-
+T_iso_nominal_K,z_m,T_K,how
+1073,0.0015,372,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1073,0.009,410,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1073,0.0421,506,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1073,0.0842,713,"filled marker, bounding-box center"
+1073,0.1173,901,"filled marker, bounding-box center"
+1073,0.1333,976,"filled marker, bounding-box center"
+1073,0.1504,1026,"filled marker merged with its neighbor, split by column"
+1073,0.1584,1036,"filled marker merged with its neighbor, split by column"
+1073,0.1754,1046,"filled marker, bounding-box center"
+1073,0.1975,1057,"filled marker, bounding-box center"
+1073,0.2206,1067,"filled marker, bounding-box center"
+1073,0.2436,1071,"filled marker, bounding-box center"
+1073,0.2667,1071,"filled marker, bounding-box center"
+1073,0.2827,1063,"filled marker merged with its neighbor, split by column"
+1073,0.2907,1048,"filled marker merged with its neighbor, split by column"
+1073,0.3088,994,"filled marker, bounding-box center"
+1073,0.3248,916,"filled marker, bounding-box center"
+1073,0.3579,723,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1073,0.399,474,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1073,0.4331,360,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1073,0.4401,302,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1123,0.0015,372,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1123,0.0421,522,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1123,0.0842,750,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1123,0.1173,951,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1123,0.1333,1023,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1123,0.1504,1073,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1123,0.1584,1079,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1123,0.1754,1092,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1123,0.1975,1108,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1123,0.2206,1117,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1123,0.2436,1125,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1123,0.2667,1123,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1123,0.2827,1094,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1123,0.2907,1104,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1123,0.3248,959,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1123,0.3579,733,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1123,0.4331,360,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1123,0.4401,302,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1173,0.0015,372,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1173,0.0421,540,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1173,0.1173,997,"filled marker, bounding-box center"
+1173,0.1333,1069,"filled marker, bounding-box center"
+1173,0.1504,1119,"filled marker merged with its neighbor, split by column"
+1173,0.1584,1127,"filled marker merged with its neighbor, split by column"
+1173,0.1754,1135,"filled marker, bounding-box center"
+1173,0.1975,1152,"filled marker, bounding-box center"
+1173,0.2206,1160,"filled marker, bounding-box center"
+1173,0.2436,1164,"filled marker, bounding-box center"
+1173,0.2667,1168,"filled marker, bounding-box center"
+1173,0.2827,1146,"filled marker merged with its neighbor, split by column"
+1173,0.2907,1135,"filled marker merged with its neighbor, split by column"
+1173,0.3248,1005,"filled marker, bounding-box center"
+1173,0.3579,750,"filled marker, bounding-box center"
+1173,0.399,490,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1173,0.4331,360,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1173,0.4401,302,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1223,0.0015,372,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1223,0.0842,828,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1223,0.1173,1048,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1223,0.1333,1125,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1223,0.1504,1174,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1223,0.1584,1193,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1223,0.1754,1193,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1223,0.1975,1214,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1223,0.2206,1218,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1223,0.2436,1222,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1223,0.2667,1220,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1223,0.2827,1206,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1223,0.2907,1187,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1223,0.3248,1042,marker vertical extent in a window between the neighboring profiles (+/-10 K)
+1223,0.3579,790,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1223,0.4331,360,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1223,0.4401,302,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1273,0.0015,372,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1273,0.0842,865,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1273,0.1173,1096,"open marker, single hole center"
+1273,0.1333,1174,"open marker split by the line into two holes, center of their joint extent"
+1273,0.1504,1226,"open marker split by the line into two holes, center of their joint extent"
+1273,0.1584,1234,"open marker split by the line into two holes, center of their joint extent"
+1273,0.1754,1245,"open marker split by the line into two holes, center of their joint extent"
+1273,0.1975,1255,"open marker split by the line into two holes, center of their joint extent"
+1273,0.2206,1268,"open marker split by the line into two holes, center of their joint extent"
+1273,0.2436,1266,"open marker, single hole center"
+1273,0.2667,1268,"open marker split by the line into two holes, center of their joint extent"
+1273,0.2827,1251,"open marker split by the line into two holes, center of their joint extent"
+1273,0.2907,1230,"open marker split by the line into two holes, center of their joint extent"
+1273,0.3088,1172,"open marker, single hole center"
+1273,0.3248,1075,"open marker, single hole center"
+1273,0.3579,822,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1273,0.4331,360,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1273,0.4401,302,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1323,0.0015,372,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1323,0.009,446,"filled marker, bounding-box center"
+1323,0.0421,610,"filled marker, bounding-box center"
+1323,0.0842,901,"filled marker, bounding-box center"
+1323,0.1173,1148,"filled marker, bounding-box center"
+1323,0.1333,1234,"filled marker, bounding-box center"
+1323,0.1504,1280,"filled marker merged with its neighbor, split by column"
+1323,0.1584,1288,"filled marker merged with its neighbor, split by column"
+1323,0.1754,1297,"filled marker, bounding-box center"
+1323,0.1975,1311,"filled marker, bounding-box center"
+1323,0.2206,1319,"filled marker, bounding-box center"
+1323,0.2436,1319,"filled marker, bounding-box center; partly hidden by a neighboring marker, +/-10 K (batch 4 recheck)"
+1323,0.2667,1315,"filled marker, bounding-box center"
+1323,0.2827,1290,"filled marker merged with its neighbor, split by column"
+1323,0.2907,1274,"filled marker merged with its neighbor, split by column"
+1323,0.3088,1217,"filled marker with its top hidden: the bounding-box center gave 1212 K, the batch 4 recheck read 1216-1220 K on a zoomed crop; +/-10 K"
+1323,0.3248,1146,"filled marker, bounding-box center"
+1323,0.3579,862,"filled marker, bounding-box center"
+1323,0.399,525,"filled marker, bounding-box center"
+1323,0.4331,360,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1323,0.4401,302,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1373,0.0015,372,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1373,0.009,455,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1373,0.0421,618,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1373,0.0842,945,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1373,0.1173,1199,"open marker split by the line into two holes, center of their joint extent"
+1373,0.1333,1276,"open marker split by the line into two holes, center of their joint extent"
+1373,0.1504,1330,"open marker split by the line into two holes, center of their joint extent"
+1373,0.1584,1348,"open marker, single hole center"
+1373,0.1754,1352,"open marker, single hole center"
+1373,0.1975,1371,"open marker, single hole center"
+1373,0.2206,1379,"open marker, single hole center"
+1373,0.2436,1379,"open marker, single hole center"
+1373,0.2667,1375,"open marker, single hole center"
+1373,0.2827,1357,"open marker, single hole center"
+1373,0.3088,1270,"open marker, single hole center"
+1373,0.3579,862,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1373,0.399,535,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1373,0.4331,360,visual reading of overlapping markers on a zoomed crop (+/-20 K)
+1373,0.4401,302,visual reading of overlapping markers on a zoomed crop (+/-20 K)

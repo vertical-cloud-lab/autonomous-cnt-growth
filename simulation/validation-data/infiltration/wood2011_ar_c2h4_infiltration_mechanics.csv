@@ -1,0 +1,19 @@
+# dataset: wood2011_ar_c2h4_infiltration_mechanics
+# title: Young's modulus and yield stress of amorphous-carbon-infiltrated CNT cantilevers against Fe catalyst thickness and infiltration time (900 C, Ar 199.5 + C2H4 189.9 sccm: the REQ-312 recipe), BYU
+# serves: Run 7 (carbon infiltration with the REQ-312 Ar + C2H4 recipe; onset temperature of deposition); Run 6 (forest mechanics)
+# source: T. S. Wood, "Mechanical Properties of a-Carbon Infiltrated Carbon Nanotube Templated Materials", University Honors thesis, Department of Physics and Astronomy, Brigham Young University (August 2011), advisor R. Davis
+# doi: https://physics.byu.edu/docs/thesis/282
+# location: Table 4.1, p. 25 (PDF p. 32); recipe secs. 3.5-3.6, p. 19 (PDF p. 26); deposition onset sec. 2.2.1, p. 13 (PDF p. 20)
+# access: oa (BYU Department of Physics and Astronomy senior-thesis page, PDF fetched directly)
+# extraction: table-transcribed (text layer of Table 4.1)
+# uncertainty: averages only in the table; the source shows standard deviations as error bars in Figs. 4.5-4.6 (not transcribed). Number of beams per treatment not tabulated (beams that survived delamination, appendix I).
+# verified: Run 10 (infiltration helper), 2026-12-11: chapters 2-4 of the thesis read in the PDF text; values read from the text layer
+# conditions: Si wafer, 30 nm Al2O3 (e-beam) + 4 or 7 nm Fe (thermal evaporation, 0.1 nm/s); growth in a 1 in. tube furnace at 750 C for 6 min with H2 193 + C2H4 129 sccm; infiltration at 900 C with Ar 199.5 + C2H4 189.9 sccm for 30 or 120 min; cantilevers designed 200 um thick (thickness measured by SEM); about 1 atm (pressure not stated)
+# notes: The source states that it determined amorphous-carbon deposition "begins at a temperature of approximately 800 C" in its furnace (p. 13). Samples delaminated from the substrate during infiltration, some with an a-C floor layer from deposition on the bare substrate (p. 19). No density or coating thickness is reported. Same group and recipe family as fazio2012_infiltration_time_mechanics (H2 + C2H4 growth, Ar + C2H4 infiltration at 900 C, 30 vs 120 min).
+# use: Run 7: the recipe REQ-312 copies; use the stated onset near 800 C as a qualitative check that the model's deposition rate is small below 800 C at these flows and a 1 in. tube residence time. Run 6: moduli of infiltrated cantilevers.
+# units: fe_thickness=nm; time=min; modulus=GPa; yield_stress=MPa
+fe_thickness,time,modulus,yield_stress
+4,30,1.67,53.7
+4,120,2.02,60.3
+7,30,7.87,147
+7,120,4.98,87.1

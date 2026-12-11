@@ -1,0 +1,59 @@
+# CNT forest growth kinetics versus preheater temperature Tp for five substrate temperatures Ts:
+# average steady growth rate, terminal forest height and catalyst lifetime.
+# Source: E. R. Meshot, D. L. Plata, S. Tawfick, Y. Zhang, E. A. Verploegen, A. J. Hart, ACS Nano 3 (2009)
+#   2477-2486, doi:10.1021/nn900446a, Figure 8a-c (p. 2482 region; "Kinetics trends for CNT forest growth
+#   under various temperature conditions"). Figure 8d (Arrhenius plots) gives apparent activation energies
+#   in its legend: Tp = 1120 C: 1.88 eV/atom; 1070 C: 1.44; 1020 C: 1.28; 980 C: 1.02 eV/atom.
+# Access: read on pubs.acs.org ("View Large" figure at browser zoom 150%) on BYU's network through the lab
+#   Pi, 2026-12-11 (see sources-pi.md).
+# Conditions (paper text): atmospheric-pressure cold-wall reactor (SabreTube), substrate on a resistively
+#   heated Si platform at Ts; C2H4/H2 gas preheated in a quartz pipe (4 mm i.d.) at Tp with residence time
+#   under 0.1 s, then cooled to near room temperature before reaching the substrate (chamber wall under
+#   70 C); Fe on Al2O3 catalyst annealed in H2/He at Ts. Gas flows and catalyst thickness: see
+#   pi-fulltext.md (Methods).
+# Definitions (text): catalyst lifetime t_life = time between 1% and 99% of the terminal height h_term;
+#   average growth rate r_avg = (0.75 h_term - 0.25 h_term)/(0.75 t_life - 0.25 t_life) (25-75% of h_term).
+#   Heights from a laser displacement sensor; signal lost above 3.6 mm, so the Ts/Tp = 825/1020 C terminal
+#   height is a lower bound (Fig. 7 caption).
+# Caution: as printed, the r_avg formula reduces to h_term/t_life; many plotted points roughly satisfy
+#   that (e.g. 825/950: 2.96 mm / 40.4 min = 1.22 um/s vs 1.31 read) but some do not (675/1070, 725/950,
+#   875/1120), so the times are probably those at 25% and 75% of h_term. Values below are as plotted.
+# The figure legend labels the series "T_P = 675 C" ... "T_P = 875 C"; the x axis is Tp (900-1120 C), so the
+#   series are the substrate temperatures Ts (as in Fig. 7 and the text, e.g. "r_avg = 18.5 um/s at Ts/Tp =
+#   875/1120 C"), which this file assumes.
+# How values were read: each panel's frame gives the calibration (linear axes): Tp 900 C at the left frame
+#   and 1120 C at the right frame (panels a,b,c: x px 117 to 754, 874 to 1539, 117 to 758); y from the
+#   bottom frame (0) to the top frame (20 um/s, 4 mm, 50 min). Checked against dotted gridlines (5 um/s
+#   read as 5.02; 10 min read as 10.05). Marker centers = bounding boxes of each series' color; markers hidden
+#   behind others were read by eye on 3-4x enlargements (flagged in notes).
+# Reading uncertainty (absolute): growth rate +-0.15 um/s, height +-0.03 mm, lifetime +-0.3 min for clear
+#   markers; larger where flagged (partly hidden or clipped by the frame).
+# Cross-checks with the text: r_avg 18.5 um/s at 875/1120 (read 18.5); terminal height "only 0.5 mm" at
+#   875/1120 (read 0.46) versus "nearly 4 mm" at 825/1020 (read 3.68); lifetime maximum at Tp = 950 C.
+Ts_C,Tp_C,avg_growth_rate_um_per_s,terminal_height_mm,catalyst_lifetime_min,notes
+675,980,0.14,0.16,13.9,
+675,1020,0.26,0.40,19.6,
+675,1070,0.48,0.03,4.9,lifetime marker partly hidden (+-0.5 min)
+725,900,0.0,0.03,8.7,markers at the axis corner; rate and height are about zero (+-0.2)
+725,950,0.14,0.88,45.9,
+725,980,0.57,1.13,28.1,
+725,1000,1.35,1.34,8.0,height marker merged with a line dash (+-0.05 mm)
+725,1020,1.03,0.70,7.8,
+725,1040,1.07,0.61,11.8,
+725,1070,1.62,0.20,2.7,
+725,1120,1.17,0.24,5.2,markers clipped by the right frame; height read by eye
+775,980,1.76,2.63,30.4,
+775,1020,3.09,1.09,6.1,lifetime triangle partly hidden (+-0.7 min)
+775,1070,3.57,0.48,4.7,lifetime triangle partly hidden (+-0.8 min)
+825,900,0.5,0.22,8.0,growth-rate star clipped by the left frame (+-0.2); lifetime star behind the 725 diamond (+-1 min)
+825,950,1.31,2.96,40.4,
+825,980,3.4,2.98,16.1,growth-rate star mostly hidden behind the 875 square (+-0.3)
+825,1000,3.98,3.52,15.9,
+825,1020,3.90,3.68,14.8,terminal height is a lower bound (laser signal lost above 3.6 mm)
+825,1040,4.56,2.25,12.2,lifetime star behind the 725 diamond (+-1 min)
+825,1070,6.10,0.94,3.9,lifetime star partly hidden (+-0.8 min)
+825,1120,11.75,0.6,1.4,height and lifetime stars partly hidden behind the 875 square (+-0.05 mm; +-0.5 min)
+875,980,3.19,3.30,18.2,
+875,1020,5.19,2.10,7.4,lifetime square hidden behind the 725 diamond (+-1 min)
+875,1070,11.50,1.19,2.3,lifetime square mostly hidden (+-0.8 min)
+875,1120,18.51,0.46,1.0,markers clipped by the right frame

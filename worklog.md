@@ -4,6 +4,52 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-11: integration pass of the simulation wave, runs 1 to 10, PR 42 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48764330663))
+
+- **Asked for:** Sterling's "Integration pass for the simulation wave (runs 1 to 10)" comment on PR 42: finish run 10's
+  loose ends, cross-validate the analyses against each other and against run 10's data, fold the results into the
+  records (requirements, overview section 7a above all the preheat residence, interfaces, risks, decisions as
+  proposed, an "Analyses" section with one figure per analysis), test Edison once, a results reel (unlisted), and the
+  PR description with a summary table and merge readiness. Leave `simulation/mlip/` (run 11) alone.
+- **Changed:** `requirements/` (notes on 21 requirements, new REQ-314, REQ-407, REQ-951; 11 new risks including
+  RISK-315, 6 updated; SQ-01, SQ-07, SQ-31), `decisions/decisions.csv` (18 proposed rows), `docs/interfaces.md`
+  (IF-07, 08, 11, 12, 13, 14, 20), `docs/overview.md` (section 3a, 7a item 1 bounded and items 8 to 17, questions 91
+  to 98, links re-pointed), `simulation/plan.md`, `simulation/orc/HANDOFF-orc.md`, `simulation/worklog.md` (the ten
+  runs' entries merged), `facility/requirements.md`, POC-301's predictions, four vendor drafts (nothing sent), and
+  `simulation/integration/` (hand-off status, the Edison test, two cross-check reports, the reel), `simulation/WAVE.md`
+  (status line), `design/growth/README.md` (runs a day), and the cad-and-visualization skill's install line (python-fcl).
+  Run 10's loose ends in `simulation/validation-data/`: the three thermal sets re-read in full, the five held-back
+  sets' references checked (4 fixes), a fifth blind re-check (83 rows; 3 wrong values fixed, among them the Bedewy
+  2011 digitizer, which had read the fit line instead of the markers).
+- **Found:**
+  - The preheat residence (overview 7a item 1) is bounded: 0.90 s mean and 0.66 s within 25 K of the set point at
+    1200 sccm (CFD), and the chemistry needs a treatment, not 1 s (768 to 809 C reproduces BYU's 750 C hot-wall
+    treatment). BYU's current recipe (649 sccm) already gets 1.63 s; which recipe REQ-311 reproduces is Rob's call
+    before the proposed restatement (DEC-330).
+  - The cross-checks moved design numbers: REQ-310's cycle is 51.8 to 71.4 min (run 5's stage cools three times too
+    fast), the stage needs about 208 W and 16.5 A for a 750 C substrate once its convective loss is counted, the
+    stage's thermal growth (7.7 to 8.8 um during a growth) means reading the height against the coupon, the chiller
+    needs about 250 W, and REQ-404's 10 ug has a margin of only 1.6 to 3.5 on a 300 um BYU forest (4 to 9 kg/m3).
+  - A check of the two summary tables against the runs' files: DEC-957 had the unbraced bench's 0.27 um for the
+    braced bench (0.58 um, which misses REQ-405's 0.5 um on an upper floor); fixed, with run 8's interval and four
+    wordings. The "about 41 runs a day" of sizing S8 is 20 to 28 with the REQ-310 cross-check.
+  - Edison refuses the repository's key exactly as it refuses a made-up key (403), so the key is not accepted.
+  - `check_all.py`: 60 of 60 pass, 0 skipped, with the CadQuery environment (Python 3.12, CadQuery 2.8.0), and
+    60 of 60 again on the state with `main` merged in (9f219d9); the robotics checks failed with "No FCL Available"
+    until python-fcl was installed. `check_datasets.py`: 92 of 92.
+- **Decided (working):** results that miss a requirement are `not verified` with a note, never `fail`; run 7's
+  DEC-410 and 411 became DEC-411 and 412; the reel's MP4 stays out of git (the script remakes it); `main` merged into the branch
+  (PR 47 landed during the pass), keeping both sides of two append-only conflicts, and the wave's branch-circuit
+  decision renumbered from DEC-986 (taken by PR 47) to DEC-987.
+- **Unsure / blocked:** none of the 18 decisions is accepted; the design-file hand-offs (bench members, BOM lines,
+  the envelope's cell volume, POC plans beyond POC-301) are left for each subsystem's next round; the runs' own
+  results that the cross-checks say should move stay until their owners rerun them; the reel is not in the playlist
+  (the token cannot edit playlists).
+- **Next:** Rob's answers on the recipe (REQ-302, REQ-311), REQ-404's basis and the 7a items; Sterling's on the pick
+  temperature, the playlist, the Edison key, the vendor drafts and the ORC rounds; run 11's results.
+- **Time:** agent about 3.5 h of the 6 h plan (10:31 to about 14:05 UTC), with three helper agents (run 10's checker
+  used three forks of itself) and a final table checker; person hands-on 0 h.
+
 ## 2026-12-11: Lesker VacuCAD files downloaded signed in and compared, issue 45 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48740349176))
 
 - **Asked for:** [issue 45](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/45): download the

@@ -1,0 +1,26 @@
+# dataset: amick2005_vibration_criteria
+# title: Generic floor-vibration criteria (VC curves, ISO guidelines for people, NIST-A) as one-third octave band rms velocity limits, with the detail size each suits
+# serves: Run 4 (structural FEA and modal analysis: floor excitation and whether imaging and the mechanical module see vibration that matters)
+# source: H. Amick, M. Gendreau, T. Busch, C. Gordon, "Evolving criteria for research facilities: vibration", Proc. SPIE 5933, Buildings for Nanoscale Research and Beyond, 593303 (2005)
+# doi: 10.1117/12.617970
+# location: Table 1 (PDF p. 9), Table 2 (PDF p. 10), Table 3 (PDF p. 12) of the 13-page reprint
+# access: oa (author reprint on scispace/typeset.io, downloaded through the lab Pi browser because the runner got a CloudFront 403)
+# extraction: table-transcribed (Table 1 and 3 from the PDF text layer; Table 2 is an image, read from a 110 dpi render)
+# uncertainty: exact as printed. Table 1 gives VC-E 3.1 and VC-F 1.6 um/s where Table 2 gives 3.12 and 1.56; both kept (velocity_um_s from Table 2, velocity_table1_um_s from Table 1). The paper says a measured 51 against a 50 um/s criterion lies within the measurement inaccuracy (PDF p. 4)
+# verified: Run 10, 2026-12-11: full text read (13 pages); every value checked against Tables 1 to 3
+# conditions: one-third octave band rms velocity, measured on the floor, vertical or horizontal; VC-A and VC-B have a constant-acceleration limit from 4 to 8 Hz (260 and 130 micro-g); NIST-A holds 25 nm rms displacement from 1 to 20 Hz
+# use: compare the floor's (or the frame's) one-third octave velocity spectrum at the imaging and indentation stations against the curve for the detail size that matters: side-view height imaging at 5 um/pixel and 2 um height resolution (REQ-401, REQ-509) sits near VC-A to VC-B; 0.2 um displacement resolution at the at-line station (REQ-505) near VC-C to VC-D (agent-derived mapping from the detail-size column, not a claim of the source). The source says detail size does not apply to probe-based imaging (AFM), so the indenter mapping is indicative only
+# units: criterion=-; velocity_um_s=um/s; velocity_uin_s=uin/s; velocity_table1_um_s=um/s; f_low_Hz=Hz; f_high_Hz=Hz; accel_4_8Hz_ug=micro-g; displacement_1_20Hz_nm=nm; detail_size_min_um=um; detail_size_max_um=um; description=-
+criterion,velocity_um_s,velocity_uin_s,velocity_table1_um_s,f_low_Hz,f_high_Hz,accel_4_8Hz_ug,displacement_1_20Hz_nm,detail_size_min_um,detail_size_max_um,description
+Workshop (ISO),800,32000,,,,,,,,distinctly perceptible; workshops and nonsensitive areas
+Office (ISO),400,16000,,,,,,,,perceptible; offices and nonsensitive areas
+Residential day (ISO),200,8000,,,,,,75,75,barely perceptible; computer equipment and microscopes below 40x
+Operating theatre (ISO),100,4000,,,,,,25,25,not perceptible; surgical suites and microscopes to 100x
+VC-A,50,2000,50,8,80,260,,8,8,optical microscopes to 400x; microbalances; optical balances; proximity and projection aligners
+VC-B,25,1000,25,8,80,130,,3,3,inspection and lithography equipment to 3 um line widths
+VC-C,12.5,500,12.5,1,80,,,1,3,optical microscopes to 1000x; lithography and inspection to 1 um detail
+VC-D,6.25,250,6.25,1,80,,,0.1,0.3,demanding equipment including many SEMs and TEMs and e-beam systems
+VC-E,3.12,125,3.1,1,80,,,,0.1,most demanding long-path laser and nanometer-scale systems; difficult to achieve
+VC-F,1.56,62.5,1.6,1,80,,,,,extremely quiet research spaces; evaluation only not a design criterion
+VC-G,0.78,31.3,0.78,1,80,,,,,extremely quiet research spaces; evaluation only not a design criterion
+NIST-A,3.1,125,3.1,20,100,,25,,,nanotechnology metrology; 25 nm rms displacement from 1 to 20 Hz then 3.1 um/s from 20 to 100 Hz

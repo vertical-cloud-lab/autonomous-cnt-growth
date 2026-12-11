@@ -1,0 +1,34 @@
+# CNT forest growth rate versus partial pressures of four thermally generated species measured just after
+# the preheater, at four preheat temperatures.
+# Source: D. L. Plata, E. R. Meshot, C. M. Reddy, A. J. Hart, P. M. Gschwend, "Multiple alkynes react with
+#   ethylene to enhance carbon nanotube synthesis, suggesting a polymerization-like formation mechanism",
+#   ACS Nano 4 (2010) 7185-7192, doi:10.1021/nn101842g, Figure 2.
+# Access: read on pubs.acs.org ("View Large" figure at browser zoom 150%) on BYU's network through the lab
+#   Pi, 2026-12-11 (see sources-pi.md).
+# Conditions (Fig. 2 caption): "Resultant concentrations from four different preheat temperatures (860,
+#   920, 970, 1040 C)"; "growth rate increased with temperature"; "The symbols are measured gas abundances
+#   just after the preheater tube"; "the gas flow during growth was C2H4/H2/He = 70/330/0 sccm"; "the
+#   catalyst substrate temperature was 840 C". Atmospheric-pressure cold-wall reactor; catalyst 1 nm Fe /
+#   10 nm Al2O3 on Si with 300 nm oxide (text). Gas analysis method: the authors' ex situ method (their
+#   ref. 6; GC-MS/GC-FID per Meshot et al. 2009).
+# The caption states linear relations with growth rate for methane, benzene and vinyl acetylene (all
+#   R2 = 0.99, n = 4) and a hyperbola for methyl acetylene (R2 = 0.99, n = 4).
+# Tp assignment: the four growth rates were matched to 860, 920, 970, 1040 C in increasing order, as the
+#   caption says growth rate increased with temperature.
+# How values were read: screenshot of the figure. y axis linear, 0 to 10 um/s: ticks at px 659 (0), 539 (2),
+#   416 (4), 294.5 (6), 172 (8), 51 (10): 60.8 px per um/s. x axis broken: left segment linear with ticks at
+#   px 77.5 (0), 241 (0.0005), 405 (0.001), 568.5 (0.0015), 732 (0.002 atm): 327,200 px per atm, extending to
+#   the break at about px 860-874; right segment with ticks only at px 945 (0.01) and 1041 (0.02 atm),
+#   ASSUMED LINEAR (9,600 px per atm). Methane values (right segment) depend on that assumption; if the right
+#   segment were logarithmic they would be 0.0064, 0.0069, 0.0083, 0.0134 atm instead.
+# Growth-rate levels from the isolated methane markers: 1.65, 2.85, 4.98, 9.11 um/s (+-0.03).
+# Marker centers = bounding boxes of each series' color along each growth-rate row; markers hidden under
+#   others (benzene under methyl acetylene; the lowest vinyl acetylene marker against the y axis) read by
+#   eye on a 3x enlargement.
+# Reading uncertainty: left segment +-2 px = +-6e-6 atm (+-1e-5 atm for hidden markers); right segment
+#   +-2 px = +-2e-4 atm.
+Tp_C,growth_rate_um_per_s,methane_atm,vinyl_acetylene_atm,benzene_atm,methyl_acetylene_atm,notes
+860,1.65,0.00385,2.2e-5,7.6e-5,1.13e-4,vinyl acetylene marker clipped by the y axis; benzene partly hidden
+920,2.85,0.0049,3.9e-5,1.93e-4,2.05e-4,
+970,4.98,0.0073,6.3e-5,3.8e-4,4.0e-4,benzene square partly hidden under the methyl acetylene triangle
+1040,9.11,0.0140,9.6e-5,7.0e-4,2.4e-3,methyl acetylene marker sits just left of the axis break (left scale)

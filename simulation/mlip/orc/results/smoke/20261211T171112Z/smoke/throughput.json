@@ -1,0 +1,93 @@
+{
+ "lammps_deepcnt22": {
+  "1": {
+   "copies": 1,
+   "steps_per_s_each": [
+    1079.809
+   ],
+   "steps_per_s_total": 1079.809
+  },
+  "2": {
+   "copies": 2,
+   "steps_per_s_each": [
+    172.73,
+    172.74
+   ],
+   "steps_per_s_total": 345.47
+  },
+  "4": {
+   "copies": 4,
+   "steps_per_s_each": [
+    84.613,
+    83.447,
+    83.428,
+    83.422
+   ],
+   "steps_per_s_total": 334.90999999999997
+  },
+  "8": {
+   "copies": 8,
+   "steps_per_s_each": [
+    40.77,
+    40.758,
+    40.773,
+    40.778,
+    40.762,
+    40.822,
+    40.757,
+    40.766
+   ],
+   "steps_per_s_total": 326.18600000000004
+  }
+ },
+ "gas_models": {
+  "7net-mf-ompa-omat": {
+   "s_per_step": 0.10745775072198165,
+   "s_per_step_last_block": 0.10767305703987752,
+   "atoms": 275,
+   "atom_steps_per_s": 2554.0279765452533
+  },
+  "7net-omni-mpa": {
+   "s_per_step": 0.10402500958072212,
+   "s_per_step_last_block": 0.10067502896588548,
+   "atoms": 275,
+   "atom_steps_per_s": 2731.5611708757083
+  },
+  "grace-2l-oam": {
+   "s_per_step": 0.030542261917190745,
+   "s_per_step_last_block": 0.012953390752462516,
+   "atoms": 275,
+   "atom_steps_per_s": 21229.96250597326
+  },
+  "grace-2l-omat": {
+   "s_per_step": 0.030632833490395604,
+   "s_per_step_last_block": 0.0130379773620376,
+   "atoms": 275,
+   "atom_steps_per_s": 21092.228676566934
+  },
+  "mace-matpes-pbe-0": {
+   "s_per_step": 0.028368403140763592,
+   "s_per_step_last_block": 0.02068931536566942,
+   "atoms": 275,
+   "atom_steps_per_s": 13291.884972487687
+  },
+  "mace-mpa-0-m": {
+   "s_per_step": 0.028654843643494417,
+   "s_per_step_last_block": 0.021304435299751453,
+   "atoms": 275,
+   "atom_steps_per_s": 12908.110265809686
+  },
+  "orb-v3-c-inf-mpa": {
+   "s_per_step": 0.0702032546949267,
+   "s_per_step_last_block": 0.015576514982639398,
+   "atoms": 275,
+   "atom_steps_per_s": 17654.783519066856
+  },
+  "orb-v3-c-inf-omat": {
+   "s_per_step": 0.0670422599429176,
+   "s_per_step_last_block": 0.015489067350115095,
+   "atoms": 275,
+   "atom_steps_per_s": 17754.458275885576
+  }
+ }
+}

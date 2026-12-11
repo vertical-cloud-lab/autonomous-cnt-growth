@@ -1,0 +1,311 @@
+{
+  "generated_utc": "2026-12-11T08:57:01Z",
+  "git_commit": "9653bff507b3f2badb89f41ec860488b45f5880a",
+  "git_dirty": false,
+  "sources": [
+    "simulation/gas-chemistry/scripts",
+    "simulation/gas-chemistry/literature/validation_data",
+    "simulation/cfd/out/profiles.csv",
+    "simulation/cfd/cell3d/out/summary_base-m4.json",
+    "simulation/cfd/cell3d/out/summary_purge200-m4.json",
+    "simulation/cfd/tube/out/exposure_byuA-1050sccm-750C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-1200sccm-1000C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-1200sccm-600C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-1200sccm-750C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-1200sccm-900C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-200sccm-1000C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-200sccm-750C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-600sccm-1000C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-600sccm-750C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-850sccm-1000C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuB-322sccm-750C-medium.json",
+    "simulation/cfd/tube/out/exposure_infil-389.4sccm-900C-medium.json",
+    "simulation/cfd/tube/out/exposure_mit-598sccm-650C-medium.json",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-3d-g0.csv",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-3d-g1.csv",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-coarse.csv",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-fine.csv",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-medium-gauss085.csv",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-medium-gcap03.csv",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-medium-gcap07.csv",
+    "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-medium.csv"
+  ],
+  "command": "cd simulation/gas-chemistry/scripts && python mechanisms.py && python validate.py --workers 4 && python norinaga_drop_check.py && python convergence.py && python sweeps.py --workers 3 && python cfd_rerun.py --workers 4 && python cfd_variants.py --workers 4 && python tube_rtd.py --workers 4 && python cell_exposure.py --workers 4 && python poc301_predictions.py --workers 4 && python dose.py --rerun && python sensitivity.py && python bonaparte.py && python animate.py --recompute && python figures.py (Python 3.12.16 venv; see simulation/gas-chemistry/README.md, How to regenerate)",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "cantera": "3.2.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2",
+    "imageio-ffmpeg": "0.8.2"
+  },
+  "files": [
+    {
+      "path": "animation/preheat_sweep_creck_1200_poster.png",
+      "bytes": 118462,
+      "sha256": "6d3de60cc66e4c76429b463a0593c4e55e4f30b6d12821c4fc9d853221187df1"
+    },
+    {
+      "path": "bonaparte_o2.csv",
+      "bytes": 1875,
+      "sha256": "05a9381ad146a087b5c2dd458e0a8de94a74f4d3643e2d6740163138ae2d4e29"
+    },
+    {
+      "path": "cell/cell_exposure.csv",
+      "bytes": 8316,
+      "sha256": "d5e8e1b6581bce5f4f5089cd7d5bad366a1c15cd5792a85a2b0385755f7841d9"
+    },
+    {
+      "path": "cell/cell_exposure.json",
+      "bytes": 20644,
+      "sha256": "4d18a29b58f65a18f7110d60405aeac734db283f81e2cec4f251a2d2a11a51b3"
+    },
+    {
+      "path": "cfd_rerun/cfd_rerun.csv",
+      "bytes": 7469,
+      "sha256": "d653fc70ca36af17c647e6770bbed9849cd321cd7d2699f1a96ac5f8207ae815"
+    },
+    {
+      "path": "cfd_rerun/cfd_rerun.json",
+      "bytes": 240669,
+      "sha256": "57da59e59e020068cddc71460e7aea7ed00c823362c70210b476e3fa8264d4c8"
+    },
+    {
+      "path": "cfd_rerun/tube_rtd.csv",
+      "bytes": 7890,
+      "sha256": "278c9a65430c81220465dd0dd9ac82b267186c91e738b8e3b7ba7cf6217acf44"
+    },
+    {
+      "path": "cfd_rerun/tube_rtd.json",
+      "bytes": 104791,
+      "sha256": "8333cc78caf632167354477eaece48e7c48a40719d0acbd8b65cd82c4d88fb83"
+    },
+    {
+      "path": "cfd_rerun/tube_variants.csv",
+      "bytes": 4060,
+      "sha256": "ddf84799135bfa21bb3e01a477763bbf1122e74a2137d7e49ae290c83604785b"
+    },
+    {
+      "path": "cfd_rerun/tube_variants.json",
+      "bytes": 45732,
+      "sha256": "c4a9142f88f7a4afdbf037a9a5b5b5a156b8d43e49e9b84170dd763ad7b07e1a"
+    },
+    {
+      "path": "convergence.json",
+      "bytes": 9039,
+      "sha256": "07d7363d64460f8fa58527f8537c1c78da0650e222dcb19a92e6719113c2d211"
+    },
+    {
+      "path": "dose/dose_match.csv",
+      "bytes": 19117,
+      "sha256": "d1570b4359e500106a530da6d94156c326e21f9c65fa1937cd521d8c7b4cc862"
+    },
+    {
+      "path": "dose/dose_sweep.json",
+      "bytes": 271049,
+      "sha256": "ae881326617cc3515cb34762c065c000de3cfc67e8abbf5e3effc4f0d821a2a0"
+    },
+    {
+      "path": "dose/hotwall_equivalence.csv",
+      "bytes": 3716,
+      "sha256": "0d914ce4fe7fa2b7a8be7346921e6b632675249475381ccc315dc93833a2f904"
+    },
+    {
+      "path": "figures/axial_profiles.png",
+      "bytes": 300566,
+      "sha256": "6545282ba5836977585e8adc44b74598ab5652568617f19e949ce0484a2a6b66"
+    },
+    {
+      "path": "figures/cell_exposure.png",
+      "bytes": 148015,
+      "sha256": "b039eb1a6a2c52859f6f2900bd60fa275811d5de6a47b4f1ec5df83d6a32eb9e"
+    },
+    {
+      "path": "figures/cfd_readings.png",
+      "bytes": 228194,
+      "sha256": "4d83e4340488dc3245860ddf11e9aa831c78d788874871742277d6655bf4c3fc"
+    },
+    {
+      "path": "figures/dose_vs_preheat.png",
+      "bytes": 358382,
+      "sha256": "0f675723b3d68a1ae7ce3538df36c26f36f399816191d5b593bf24ac3f9f037c"
+    },
+    {
+      "path": "figures/oxygen_fate.png",
+      "bytes": 189401,
+      "sha256": "50fb8f8d657c3149ed2f44bbeb1f1c408965c6f99a1489e8bf9d571d2c19b882"
+    },
+    {
+      "path": "figures/uncertainty_750C.png",
+      "bytes": 161978,
+      "sha256": "d25151ae897e81b7d9f7d4f66b366996b9e251ee3ad0f1ef761475ac669d1d85"
+    },
+    {
+      "path": "figures/validation_parity.png",
+      "bytes": 363974,
+      "sha256": "020a4096ffa73ee7c50008a1b5c08595ff82e1b49b7aea955b4e29df5e6f1a3c"
+    },
+    {
+      "path": "poc301/predictions.csv",
+      "bytes": 9709,
+      "sha256": "c408a24d13669b318413bb8f5d6ab3bf0bf93292b5fbecf59874cbcc5c6a551c"
+    },
+    {
+      "path": "poc301/predictions.json",
+      "bytes": 66382,
+      "sha256": "e364a30ef7cf915cc44ef8531659fd96fafb9701e0391ccb70594fd98e1bcc6a"
+    },
+    {
+      "path": "sensitivity/sensitivity_750C.csv",
+      "bytes": 7344,
+      "sha256": "14557178653960d59dacfe7c8322f6ca0a3cec673bf52f4fb2a056e450ff9c82"
+    },
+    {
+      "path": "sensitivity/sensitivity_750C.json",
+      "bytes": 386656,
+      "sha256": "3bd201ce3e773020e23f0670bf792822e503d87397bcdff860b44680d3389507"
+    },
+    {
+      "path": "sensitivity/swap_test_750C.csv",
+      "bytes": 2013,
+      "sha256": "9473c2d6119efd103d5e78a2903befc1184c698fe7862ca4fe79eb23ebb41d2b"
+    },
+    {
+      "path": "sweeps/S1_bracket.csv",
+      "bytes": 7243,
+      "sha256": "c7ff34f5b63b6cbb26cc280492a880f8e247af140e64aa74aa2f66021cbf32f9"
+    },
+    {
+      "path": "sweeps/S1_bracket.json",
+      "bytes": 59741,
+      "sha256": "26f7d6782d5760c38b9911bdef56d686d004cf20c6567243b88140031e0b5c01"
+    },
+    {
+      "path": "sweeps/S1_mech.csv",
+      "bytes": 9820,
+      "sha256": "bf772772016ba05d65b3c87d7d2c4ff1a63d8e47a2cbd553312b33a4d9a0465f"
+    },
+    {
+      "path": "sweeps/S1_mech.json",
+      "bytes": 78509,
+      "sha256": "4a0b789d1eba322ea8222fda4f6723a8a3da07c817e9e5e3797efbb6aa294f89"
+    },
+    {
+      "path": "sweeps/S2_flow.csv",
+      "bytes": 4543,
+      "sha256": "0d86fbf93ad9066e553779b9a38814a6b5458faca129e4f63bdd84f854b3b763"
+    },
+    {
+      "path": "sweeps/S2_flow.json",
+      "bytes": 35621,
+      "sha256": "8ae1a27ef71011c5b4ea07bfc497084e7246205f418d002b42e47220c51b5ba0"
+    },
+    {
+      "path": "sweeps/S3_h2.csv",
+      "bytes": 3523,
+      "sha256": "cc77d24e3e83d9040a815836e9c91b80dec54210d2dab4a05ce81a364803a0a3"
+    },
+    {
+      "path": "sweeps/S3_h2.json",
+      "bytes": 27419,
+      "sha256": "1cd6533005a642316981e842be4c5ace87b1d98bba87536dcce8aa3488f3cc02"
+    },
+    {
+      "path": "sweeps/S4_o2.csv",
+      "bytes": 12014,
+      "sha256": "d3d18f895d3f268018d965d9bab09f5ca7f829d20fe22648d3162cbcc00a39e5"
+    },
+    {
+      "path": "sweeps/S4_o2.json",
+      "bytes": 68445,
+      "sha256": "c197760fe51742ed2467ed23e1e2b7d0dc52e920b1c4ebd13f6b1cfe3a1aad05"
+    },
+    {
+      "path": "sweeps/S4_water.csv",
+      "bytes": 3207,
+      "sha256": "e05454229649dad34122178be8773e5a243c30a94a90545d89fc12dc499dbc39"
+    },
+    {
+      "path": "sweeps/S4_water.json",
+      "bytes": 22360,
+      "sha256": "c6fb55acc4877de492206a5b89aa982f880fa3b801f0b108e5b04f4a41ac24d7"
+    },
+    {
+      "path": "sweeps/S5_sub.csv",
+      "bytes": 8132,
+      "sha256": "ba3e0b274a4b8c33e394b406393a3154431ac485c060ca264eee966562ceea72"
+    },
+    {
+      "path": "sweeps/S5_sub.json",
+      "bytes": 66547,
+      "sha256": "190dd41357bcf20c282d99fb28409d79b1e72d6a56106457b7ddd15b887fd215"
+    },
+    {
+      "path": "sweeps/S6_tstd.csv",
+      "bytes": 1235,
+      "sha256": "fffcb663fadb6089e58ac25b66133d37974a393e36efead284ae095e2679e632"
+    },
+    {
+      "path": "sweeps/S6_tstd.json",
+      "bytes": 6880,
+      "sha256": "f8a753c998c982edfb5833f1daf2b2f93f112ea36cbb1f55bbd4fafff8b2688c"
+    },
+    {
+      "path": "sweeps/S7_recipes.csv",
+      "bytes": 9726,
+      "sha256": "a92b1a89661fee7ce6b1c8386dd4d02073ec4d2a3bb85d09cebf603e1331d1dc"
+    },
+    {
+      "path": "sweeps/S7_recipes.json",
+      "bytes": 82603,
+      "sha256": "71254cb107ecb2224b65816b8cd11831819865fe61e8fc9e9e950926b5562f9c"
+    },
+    {
+      "path": "tracks/tracks_aramco3_1200.npz",
+      "bytes": 96155,
+      "sha256": "9e241cbacc05ad8aa66aff625b51cab6e1fecf4e901340283f4fdc1e62448a32"
+    },
+    {
+      "path": "tracks/tracks_creck_1200.npz",
+      "bytes": 748600,
+      "sha256": "f686a662e7f7220848aef8260c73e3d63ce91697d7c403b8fa80f3e7690ace7a"
+    },
+    {
+      "path": "uncertainty_750C_1200sccm.csv",
+      "bytes": 1390,
+      "sha256": "a76f3c12c6c55d9824c281ab44f27ab4aeab1aefcbb6d5e5ca5a0c605f73a024"
+    },
+    {
+      "path": "validation/V1.json",
+      "bytes": 50741,
+      "sha256": "90fbdb73e4a06865e6bccfbc75c3b2a743e7352a580b0f62dd1b8282c00b7a45"
+    },
+    {
+      "path": "validation/V1b.json",
+      "bytes": 116438,
+      "sha256": "87eaf3b5d60a1df1f7d27f5a3b4aebb98fd0970aa685b2dca708bd140876636f"
+    },
+    {
+      "path": "validation/V2.json",
+      "bytes": 59689,
+      "sha256": "ba96b194723a7feadd5e4649688ddf14001a50d08f68178be182c090666249a5"
+    },
+    {
+      "path": "validation/V3.json",
+      "bytes": 62304,
+      "sha256": "66315a040d42dde71e96275bee8f976ce9eb16e53bf76621c56438939900ce24"
+    },
+    {
+      "path": "validation/V4.json",
+      "bytes": 313945,
+      "sha256": "7779cc754691be96da6d184ea73661ea9d327f3ab33ca25f804c7977f5e0a7d6"
+    },
+    {
+      "path": "validation/norinaga_drop_check.json",
+      "bytes": 315347,
+      "sha256": "5de6cbd00d6fca0b9a9851c8896205317859a29ebf396e6d26cd20f6b789d478"
+    }
+  ]
+}

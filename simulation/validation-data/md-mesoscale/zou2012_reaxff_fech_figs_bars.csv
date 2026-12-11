@@ -1,0 +1,47 @@
+# dataset: zou2012_reaxff_fech_figs_bars
+# title: QM against ReaxFF (Fe/C/H, Zou 2012) bar charts: Fe5C2 surface energies (Fig. 3), H atom binding energies on Fe(100) and Fe(110) by site and coverage (Fig. 4), H binding at bulk Fe sites (Fig. 5a)
+# serves: Run 8 (ReaxFF force-field choice and validation)
+# source: C. Zou, A. C. T. van Duin, D. C. Sorescu, Top. Catal. 55, 391-401 (2012)
+# doi: 10.1007/s11244-012-9796-0
+# location: Fig. 3 and Fig. 4a,b on p. 395; Fig. 5a on p. 396
+# access: oa (OSTI 1081572, https://www.osti.gov/servlets/purl/1081572, the published PDF)
+# extraction: vector-extracted (digitize_zou2012.py: bar rectangles and tick marks read from the PDF drawing paths with PyMuPDF; tick values read from the rendered page; each y axis calibrated by a least-squares line through all its ticks, max residual 0.09 kcal/mol for Fig. 3 and 0.003-0.005 eV for Figs. 4-5a)
+# uncertainty: extraction about +/-0.1 kcal/mol (Fig. 3) and +/-0.005 eV (Figs. 4, 5a); the source gives no error bars; DFT data are from Sorescu 2009 J. Phys. Chem. C 113 9256 (Fig. 3, ref. 39) and Jiang and Carter 2004 PRB 70 064102 (Fig. 4, ref. 12)
+# verified: Run 10 (md-mesoscale helper), 2026-12-11: full text read; the bar order and labels were checked against a 500 dpi render of each figure; the text (p. 395) says ReaxFF agrees best at bridge and hollow sites and underestimates binding at top sites, which the extracted values show (top-site ReaxFF values 0.4-0.76 eV above QM); no individual value is printed in the text to cross-check
+# conditions: 0 K energies; coverage in percent of a monolayer as printed (11, 25, 100 %); Fig. 5a structures named as printed (oct = octahedral site, fixed/opt = fixed or optimized lattice)
+# notes: agent-derived: Fig. 3 prints the label (110) under two different bar pairs; they are kept in order. Fig. 5a prints a label under every second bar pair only, so the other seven pairs are marked unlabeled with their position. The binding-energy reference (H2 gas or H atom) is not stated in the paper; negative means bound.
+# use: compare Run 8 ReaxFF site energies with the qm column; the reaxff column is what the published parameter file should reproduce (a check that the file was loaded correctly).
+# units: figure=-; category=-; qm=value_unit column; reaxff=value_unit column; value_unit=-
+figure,category,qm,reaxff,value_unit
+Fig. 3 (Fe5C2 surface energies),(010),44.698,52.240,kcal/mol
+Fig. 3 (Fe5C2 surface energies),(11-1),31.291,31.072,kcal/mol
+Fig. 3 (Fe5C2 surface energies),(110),34.849,35.480,kcal/mol
+Fig. 3 (Fe5C2 surface energies),(111),48.269,39.877,kcal/mol
+Fig. 3 (Fe5C2 surface energies),(110) [second bar so labeled],36.112,38.407,kcal/mol
+Fig. 3 (Fe5C2 surface energies),(001),48.050,56.016,kcal/mol
+Fig. 4a (H on Fe(100)),Top 11%,0.198,0.601,eV
+Fig. 4a (H on Fe(100)),Bridge 11%,-0.338,-0.090,eV
+Fig. 4a (H on Fe(100)),Hollow 11%,-0.379,-0.352,eV
+Fig. 4a (H on Fe(100)),Top 25%,0.232,0.607,eV
+Fig. 4a (H on Fe(100)),Bridge 25%,-0.318,-0.285,eV
+Fig. 4a (H on Fe(100)),Hollow 25%,-0.379,-0.352,eV
+Fig. 4a (H on Fe(100)),Bridge 100%,-0.238,-0.218,eV
+Fig. 4a (H on Fe(100)),Hollow 100%,-0.399,-0.452,eV
+Fig. 4b (H on Fe(110)),Top 25%,0.010,0.769,eV
+Fig. 4b (H on Fe(110)),Short bridge 25%,-0.514,-0.116,eV
+Fig. 4b (H on Fe(110)),Long bridge 25%,-0.660,-0.466,eV
+Fig. 4b (H on Fe(110)),3-fold 25%,-0.709,-0.466,eV
+Fig. 5a (H in bulk Fe),Fe2H oct fixed,0.960,1.021,eV
+Fig. 5a (H in bulk Fe),unlabeled (2nd),0.448,0.762,eV
+Fig. 5a (H in bulk Fe),Fe2H oct opt,0.209,0.537,eV
+Fig. 5a (H in bulk Fe),unlabeled (4th),0.202,0.209,eV
+Fig. 5a (H in bulk Fe),Fe16H oct fixed,0.741,1.014,eV
+Fig. 5a (H in bulk Fe),unlabeled (6th),0.271,0.584,eV
+Fig. 5a (H in bulk Fe),Fe16H oct opt,0.291,0.734,eV
+Fig. 5a (H in bulk Fe),unlabeled (8th),0.162,0.414,eV
+Fig. 5a (H in bulk Fe),Fe54H oct fixed,0.741,1.014,eV
+Fig. 5a (H in bulk Fe),unlabeled (10th),0.277,0.591,eV
+Fig. 5a (H in bulk Fe),Fe128H oct fixed,0.762,1.014,eV
+Fig. 5a (H in bulk Fe),unlabeled (12th),0.291,0.591,eV
+Fig. 5a (H in bulk Fe),bcc[100]tetr_sub,-0.036,-0.084,eV
+Fig. 5a (H in bulk Fe),unlabeled (14th),0.291,0.441,eV

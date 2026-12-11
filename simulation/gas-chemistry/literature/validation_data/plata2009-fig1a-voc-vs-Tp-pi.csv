@@ -1,0 +1,82 @@
+# Plata, Hart, Reddy, Gschwend 2009, Environ. Sci. Technol. 43, 8367-8373, doi:10.1021/es901626p. Figure 1a,
+# "VOC abundance as a function of (a) preheater temperature (where pH2 = 0.8 atm)". Read through BYU's network
+# (2026-12-11) from the inline figure on the HTML article page at 200% browser zoom (the "View Large" image hit a
+# captcha); digitized from screenshots kept on the runner only.
+# Conditions (Experimental Methods; SI Figure S1): C2H4/H2 = 70/330 sccm, no He (so about 0.175/0.825 atm at
+# 1 atm); quartz preheater tube 4 mm i.d. x 300 mm with a 75 mm resistively heated zone; the paper's transit time
+# through the heated zone is "roughly 130 ms" and "roughly 30 ms were needed to bring the gas to the target
+# temperature" (SI Figure S1: tau_res,coil zone = 140 ms, tau_res,tube = 0.6 s). Those times match the cold
+# (room-temperature) volumetric flow; at 1000 C the gas expands about 4.3 times, so the hot residence time in the
+# 75 mm zone is nearer 30-35 ms (our arithmetic, not the paper's). Tp is the preheater set temperature; the gas
+# temperature profile was not reported. Preheater tubes were precombusted before each experiment.
+# Sampling: SI Figure S1 says the VOC abundances in the paper are from sampling point B (after the preheater,
+# before the cold-wall reactor) and that B and C (reactor exit) "did not show distinct differences". (The Figure 1
+# caption says "content of the gas leaving the reactor tube".) 300 mL stainless canisters, about 45 s integrated
+# sample taken just after growth ended; GC-FID (HayeSep-Q), GC-MS, and GC-TCD for H2 and He.
+# Acetylene is NOT reported: "the large quantity of ethene ... inhibited the quantification of ethyne".
+# Axis calibration: log y from the left-axis decade ticks, 111.0 px per decade (1e-1 at px 512.5 ... 1e-6 at
+# px 1067.5); x from ticks, 600-1100 C at 0.9592 px per C, broken axis with 20 and 21 C at left. Columns sit at
+# Tp = 21, 690, 860, 920, 1040 C (text: lowest 690 C, highest 1040 C). Marker centers from color masks (legend
+# colors sampled) and by-eye class maps for overlaps.
+# Check against values quoted in the text: CPD 690 C 4.84 vs 4.7 ppmv; ethane 690 C 8650 vs 8700; CPD 1040 C 17.7
+# vs 17.6; methane 1040 C 16800 vs 17000; 1,3-butadiene 1350 and 3620 vs 1300 and 3600 ppmv: all within 4%.
+# reading_rel_uncertainty = our reading uncertainty only (1 px = 2.1% in p); the paper's triplicate error bars
+# are mostly smaller than the symbols. Error bars were not read.
+# Caution: the abstract says benzene and 1,3-butadiene reach "up to 36000 ppmv"; the text and this figure say
+# 3600 ppmv (1,3-butadiene), so the abstract figure looks like a typo.
+Tp_C,species,partial_pressure_atm,ppmv,reading_rel_uncertainty,marker,y_px,notes
+21,hydrogen,0.78,7.8e+05,0.05,filled black circle,413.5,near the top of the axis
+21,ethene,0.252,2.52e+05,0.05,open black circle,468.0,above the 0.175 atm feed fraction
+21,butane,9.79e-06,9.79,0.05,orange down-triangle,957.5,only species plotted at 21 C besides H2 and ethene
+690,hydrogen,0.788,7.88e+05,0.05,filled black circle,413.0,
+690,ethene,0.186,1.86e+05,0.05,open black circle,482.5,
+690,ethane,0.00865,8.65e+03,0.05,orange circle,630.5,text: 8700 +/- 500 ppmv
+690,"1,3-butadiene",0.00135,1.35e+03,0.05,green square,720.0,text: 1300 +/- 100 ppmv at the lowest Tp
+690,methane,0.000589,589,0.05,red circle,760.0,
+690,propene,0.000175,175,0.05,purple circle,818.5,
+690,1-buten-3-yne,7.25e-05,72.5,0.06,green up-triangle,861.0,vinylacetylene
+690,benzene,4.84e-05,48.4,0.08,indigo circle,880.5,lower edge hidden by the propyne diamond
+690,propyne,3.66e-05,36.6,0.05,red diamond,894.0,
+690,"1,2-butadiene",2.05e-05,20.5,0.05,indigo diamond,922.0,
+690,pentane,1.63e-05,16.3,0.12,orange diamond,933.0,mostly hidden between two diamonds; center from its widest row
+690,"1,3-butadiyne",1.31e-05,13.1,0.06,purple diamond,943.5,
+690,"1,3-cyclopentadiene",4.84e-06,4.84,0.06,red down-triangle,991.5,text: 4.7 +/- 0.3 ppmv
+860,hydrogen,0.78,7.8e+05,0.05,filled black circle,413.5,
+860,ethene,0.186,1.86e+05,0.05,open black circle,482.5,
+860,ethane,0.01,1e+04,0.05,orange circle,623.5,
+860,"1,3-butadiene",0.00168,1.68e+03,0.05,green square,709.5,
+860,methane,0.00111,1.11e+03,0.05,red circle,729.5,
+860,propene,0.000249,249,0.05,purple circle,801.5,
+860,1-buten-3-yne,8.47e-05,84.7,0.06,green up-triangle,853.5,vinylacetylene
+860,propyne,6.02e-05,60.2,0.05,red diamond,870.0,
+860,pentane,3.33e-05,33.3,0.1,orange diamond,898.5,lower half hidden by the indigo markers
+860,benzene,2.68e-05,26.8,0.3,indigo circle,909.0,"TENTATIVE: no separate benzene circle is visible at 860 C; the indigo blob has a flat top and a pointed bottom, read as a circle and a diamond at the same height"
+860,"1,2-butadiene",2.65e-05,26.5,0.1,indigo diamond,909.5,merged with the benzene circle
+860,"1,3-butadiyne",9.59e-06,9.59,0.06,purple diamond,958.5,
+860,"1,3-cyclopentadiene",2.27e-06,2.27,0.1,red down-triangle,1028.0,large error bar drawn downward to the axis floor
+920,hydrogen,0.788,7.88e+05,0.05,filled black circle,413.0,
+920,ethene,0.171,1.71e+05,0.05,open black circle,486.5,
+920,ethane,0.0116,1.16e+04,0.05,orange circle,616.5,
+920,methane,0.00537,5.37e+03,0.05,red circle,653.5,
+920,"1,3-butadiene",0.00276,2.76e+03,0.05,green square,685.5,
+920,propene,0.000489,489,0.05,purple circle,769.0,
+920,benzene,0.000344,344,0.05,indigo circle,786.0,
+920,propyne,0.000234,234,0.05,red diamond,804.5,
+920,pentane,0.000128,128,0.06,orange diamond,833.5,touches the triangle below
+920,1-buten-3-yne,9.79e-05,97.9,0.08,green up-triangle,846.5,vinylacetylene; apex hidden by the pentane diamond
+920,"1,2-butadiene",3.89e-05,38.9,0.05,indigo diamond,891.0,
+920,"1,3-butadiyne",2.39e-05,23.9,0.06,purple diamond,914.5,
+920,"1,3-cyclopentadiene",1.73e-05,17.3,0.06,red down-triangle,930.0,
+1040,hydrogen,0.78,7.8e+05,0.05,filled black circle,413.5,
+1040,ethene,0.181,1.81e+05,0.05,open black circle,484.0,
+1040,methane,0.0168,1.68e+04,0.05,red circle,598.5,text: 17000 +/- 700 ppmv
+1040,ethane,0.00979,9.79e+03,0.05,orange circle,624.5,
+1040,"1,3-butadiene",0.00362,3.62e+03,0.05,green square,672.5,text: 3600 +/- 200 ppmv at the highest Tp
+1040,benzene,0.0015,1.5e+03,0.05,indigo circle,715.0,text: above the 500 ppmv IDLH at the highest Tp
+1040,propene,0.000548,548,0.1,purple circle,763.5,lower half hidden by the propyne diamond
+1040,propyne,0.000464,464,0.05,red diamond,771.5,
+1040,pentane,0.000279,279,0.05,orange diamond,796.0,
+1040,1-buten-3-yne,0.000144,144,0.06,green up-triangle,828.0,vinylacetylene
+1040,"1,2-butadiene",4.18e-05,41.8,0.06,indigo diamond,887.5,
+1040,"1,3-butadiyne",3.23e-05,32.3,0.08,purple diamond,900.0,"upper part hidden by the 1,2-butadiene diamond"
+1040,"1,3-cyclopentadiene",1.77e-05,17.7,0.06,red down-triangle,929.0,text: 17.6 +/- 0.1 ppmv

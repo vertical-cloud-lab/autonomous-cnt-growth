@@ -1,0 +1,11 @@
+{
+ "model": "mattersim-1m",
+ "desc": "MatterSim v1 1M",
+ "load_s": 4.9,
+ "fe54_s": 0.228,
+ "fe54_step_s": 0.146,
+ "e_fe_bcc_per_atom": -8.466129444263599,
+ "fmax_fe_bcc": 5.032052285969257e-07,
+ "e_c2h4": -31.832275390625,
+ "ok": true
+}

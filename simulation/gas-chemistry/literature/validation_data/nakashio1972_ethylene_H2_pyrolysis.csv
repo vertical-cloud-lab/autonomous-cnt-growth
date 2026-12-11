@@ -1,0 +1,153 @@
+# nakashio1972_ethylene_H2_pyrolysis.csv: measured exit-gas composition from H2-diluted ethylene pyrolysis in a
+#   nonisothermal annular flow reactor at 1 atm (experimental points only; the model curves were not digitized).
+# Source: F. Nakashio, W. Sakai, T. Haraguchi, "Kinetic analysis of ethylene pyrolysis in a nonisothermal flow reactor",
+#   Kagaku Kogaku (Chemical Engineering, Japan) 36(11), 1223-1230 (1972), doi:10.1252/kakoronbunshu1953.36.1223.
+#   Japanese text with English figure captions. Read 2026-12-11 from the free J-STAGE PDF (scanned, 8 pages); numbers only here.
+#   Printed pages: p. 1223 = PDF p. 1, p. 1224 = PDF p. 2 (Figs. 1-4), p. 1225 = PDF p. 3 (Fig. 5).
+# Apparatus (p. 1223, our translation): two concentric high-alumina tubes forming an annulus (outer tube 8 mm ID, inner tube
+#   6 mm OD, so a 1 mm gap); wall catalysis judged negligible by the authors. About 60 cm of the reactor sits in an Elema
+#   (SiC) furnace held within +-1 C. Axial temperature profile measured with a 70 cm Pt/Pt-Rh thermocouple slid inside the
+#   inner tube in 5 cm steps and taken as the gas temperature (Fig. 2; see nakashio1972_fig2_temperature_profiles.csv).
+#   Feed: ethylene (99.5% or better) diluted in H2 (99.8%), metered by needle valves and capillary flowmeters, dried, mixed.
+#   Exit gas quenched; analysis before and after the reactor by two-stage GC (activated alumina-squalane 3 m plus molecular
+#   sieve 5A 4 m, He carrier 30 cc/min), area method with correction factors.
+# Conditions covered by the paper: Tmax (maximum reactor temperature) 850-1,150 C, inlet ethylene 5-15 mol%, atmospheric
+#   pressure, tau_e 0.006-0.7 s, ethylene conversion 4-50% (pp. 1223-1224).
+# x variable: tau_e, the "apparent reaction time" of Eq. (1), p. 1224: tau_e = S L Pbar / (Ft R Tmax)
+#   (S = cross-sectional area, L = reactor length, Ft = total molar feed rate, Pbar = mean pressure). It is the residence
+#   time of the whole reactor volume evaluated at Tmax, NOT the time spent near Tmax. To model these points, impose the
+#   measured T(z) profile (Fig. 2) and integrate over the full length; L was not stated in the parts we read (furnace about
+#   60 cm, thermocouple traverse 70 cm), so infer L from the flow at each tau_e or treat it as an uncertainty.
+# Products (p. 1225): methane, ethane, acetylene, and trace propylene only; no C4+ in the GC; soot negligible from the C and
+#   H balances. Authors: at Tmax 900 C ethane is the largest product (hydrogenation dominates), at 1,100 C acetylene is
+#   (dehydrogenation dominates), at 1,000 C methane is, with about equal ethane and acetylene; results differ strongly from
+#   N2-diluted pyrolysis (their ref. 17).
+# Legend (figure footnotes): filled circle C2H4, open circle C2H6, open triangle C2H2, filled triangle C3H6, open square CH4.
+#   Full lines = their reversible model, broken lines = irreversible model (Eqs. 9-12), not digitized.
+# How read: 400 dpi render of the page; axes calibrated on the printed gridlines (Fig. 3: lower segment 0-4 mol% and upper
+#   segment 10-15 mol% of a broken axis, 91.5-91.8 px per mol%, 930 px per s; Fig. 4: 102.05 px per mol%, 1045 px per s;
+#   Fig. 5: 101.5 px per mol%, 10425 px per s); gridline residuals under 2 px. Filled-marker centers from distance-transform
+#   peaks (separates touching markers); open-marker centers from the bounding box of the marker's interior; every point
+#   checked by eye on gridded enlargements. Check: the carbon in the digitized species (mol% basis, no correction for the
+#   change in total moles) is within 3% of the inlet carbon for Fig. 3, within 4% for Fig. 4 once trace C3H6 is added,
+#   and within 7% for Fig. 5, where dehydrogenation raises the total moles by a few percent (our check).
+# Reading uncertainty (column reading_unc_mol_pct): +-0.05 mol% for isolated markers, +-0.1 where a curve or another marker
+#   covers part of the marker, +-0.15 to 0.2 where two markers overlap (flag column). tau_e reading: +-0.005 s (Figs. 3, 4),
+#   +-0.0005 s (Fig. 5). "unresolved" = the marker exists but overlaps others too much to read; no number given.
+#   C3H6 (filled triangles sitting on the x axis) is about 0.1 mol% or less wherever visible: recorded once per figure as trace.
+figure,page,Tmax_C,inlet_C2H4_mol_pct,tau_e_s,species,mol_pct_exit_gas,reading_unc_mol_pct,flag,notes
+Fig. 3,p. 1224,900,15,0.128,C2H4,13.79,0.05,,upper segment of the broken y axis (10-15 mol%)
+Fig. 3,p. 1224,900,15,0.128,C2H6,1.11,0.05,,
+Fig. 3,p. 1224,900,15,0.128,CH4,0.28,0.15,overlap,overlap: CH4 square drawn around the C2H2 triangle; tentative
+Fig. 3,p. 1224,900,15,0.128,C2H2,0.24,0.1,overlap,overlap with CH4 square
+Fig. 3,p. 1224,900,15,0.25,C2H4,12.32,0.05,,upper segment of the broken y axis (10-15 mol%)
+Fig. 3,p. 1224,900,15,0.25,C2H6,2.03,0.05,,
+Fig. 3,p. 1224,900,15,0.25,CH4,0.68,0.1,,
+Fig. 3,p. 1224,900,15,0.25,C2H2,0.28,0.1,,
+Fig. 3,p. 1224,900,15,0.379,C2H4,11.63,0.05,,upper segment of the broken y axis (10-15 mol%)
+Fig. 3,p. 1224,900,15,0.379,C2H6,2.26,0.05,,
+Fig. 3,p. 1224,900,15,0.379,CH4,1.23,0.05,,
+Fig. 3,p. 1224,900,15,0.379,C2H2,0.33,0.1,,
+Fig. 3,p. 1224,900,15,0.49,C2H4,11.2,0.05,,upper segment of the broken y axis (10-15 mol%)
+Fig. 3,p. 1224,900,15,0.49,C2H6,2.82,0.05,,
+Fig. 3,p. 1224,900,15,0.49,CH4,1.73,0.05,,
+Fig. 3,p. 1224,900,15,0.49,C2H2,0.43,0.1,,
+Fig. 3,p. 1224,900,15,0.619,C2H4,10.9,0.05,,upper segment of the broken y axis (10-15 mol%)
+Fig. 3,p. 1224,900,15,0.619,C2H6,2.96,0.05,,
+Fig. 3,p. 1224,900,15,0.619,CH4,2.15,0.05,,
+Fig. 3,p. 1224,900,15,0.619,C2H2,0.45,0.1,,
+Fig. 3,p. 1224,900,15,0.654,C2H4,10.59,0.05,,upper segment of the broken y axis (10-15 mol%)
+Fig. 3,p. 1224,900,15,0.654,C2H6,3.06,0.05,,
+Fig. 3,p. 1224,900,15,0.654,CH4,2.09,0.05,,
+Fig. 3,p. 1224,900,15,0.654,C2H2,0.34,0.1,,
+Fig. 3,p. 1224,900,15,0.882,C2H4,10.18,0.05,,upper segment of the broken y axis (10-15 mol%)
+Fig. 3,p. 1224,900,15,0.882,C2H6,2.7,0.15,overlap,overlap: C2H6 circle and CH4 square superposed
+Fig. 3,p. 1224,900,15,0.882,CH4,2.83,0.15,overlap,overlap: C2H6 circle and CH4 square superposed
+Fig. 3,p. 1224,900,15,0.882,C2H2,0.47,0.1,,
+Fig. 3,p. 1224,900,15,all,C3H6,<=0.1,0.05,trace,filled triangles on the x axis at every tau_e
+Fig. 4,p. 1224,1000,10,0.011,C2H4,9.72,0.05,,first point touches the top of the frame
+Fig. 4,p. 1224,1000,10,0.011,CH4,unresolved,,unresolved,open markers overlap in a cluster below about 0.8 mol%
+Fig. 4,p. 1224,1000,10,0.011,C2H2,unresolved,,unresolved,open markers overlap in a cluster below about 0.8 mol%
+Fig. 4,p. 1224,1000,10,0.011,C2H6,unresolved,,unresolved,open markers overlap in a cluster below about 0.8 mol%
+Fig. 4,p. 1224,1000,10,0.063,C2H4,7.99,0.05,,
+Fig. 4,p. 1224,1000,10,0.063,CH4,unresolved,,unresolved,open markers overlap in a cluster below about 0.8 mol%
+Fig. 4,p. 1224,1000,10,0.063,C2H2,unresolved,,unresolved,open markers overlap in a cluster below about 0.8 mol%
+Fig. 4,p. 1224,1000,10,0.063,C2H6,unresolved,,unresolved,open markers overlap in a cluster below about 0.8 mol%
+Fig. 4,p. 1224,1000,10,0.086,C2H4,7.7,0.05,,
+Fig. 4,p. 1224,1000,10,0.086,CH4,unresolved,,unresolved,open markers overlap in a cluster below about 0.8 mol%
+Fig. 4,p. 1224,1000,10,0.086,C2H2,unresolved,,unresolved,open markers overlap in a cluster below about 0.8 mol%
+Fig. 4,p. 1224,1000,10,0.086,C2H6,unresolved,,unresolved,open markers overlap in a cluster below about 0.8 mol%
+Fig. 4,p. 1224,1000,10,0.126,C2H4,7.64,0.05,,
+Fig. 4,p. 1224,1000,10,0.126,CH4,1.1,0.15,overlap,overlap: CH4 square drawn around the C2H2 triangle
+Fig. 4,p. 1224,1000,10,0.126,C2H2,1.09,0.1,overlap,overlap with CH4 square
+Fig. 4,p. 1224,1000,10,0.126,C2H6,0.82,0.1,,circle partly hidden by the C2H6 model line
+Fig. 4,p. 1224,1000,10,0.184,C2H4,7.33,0.05,,
+Fig. 4,p. 1224,1000,10,0.184,CH4,1.64,0.05,,
+Fig. 4,p. 1224,1000,10,0.184,C2H2,1.13,0.05,,
+Fig. 4,p. 1224,1000,10,0.184,C2H6,0.85,0.08,,C2H2 triangle touches the circle
+Fig. 4,p. 1224,1000,10,0.247,C2H4,7.05,0.05,,
+Fig. 4,p. 1224,1000,10,0.247,CH4,2.1,0.05,,
+Fig. 4,p. 1224,1000,10,0.247,C2H2,1.12,0.05,,
+Fig. 4,p. 1224,1000,10,0.247,C2H6,0.89,0.08,,C2H2 triangle touches the circle
+Fig. 4,p. 1224,1000,10,0.308,C2H4,6.81,0.05,,
+Fig. 4,p. 1224,1000,10,0.308,CH4,2.57,0.05,,
+Fig. 4,p. 1224,1000,10,0.308,C2H2,1.1,0.05,,
+Fig. 4,p. 1224,1000,10,0.308,C2H6,0.86,0.08,,C2H2 triangle touches the circle
+Fig. 4,p. 1224,1000,10,0.376,C2H4,6.16,0.05,,
+Fig. 4,p. 1224,1000,10,0.376,CH4,3.11,0.05,,square plotted at tau_e 0.389
+Fig. 4,p. 1224,1000,10,0.376,C2H2,1.08,0.05,,
+Fig. 4,p. 1224,1000,10,0.376,C2H6,0.83,0.08,,C2H2 triangle touches the circle
+Fig. 4,p. 1224,1000,10,0.492,C2H4,6.17,0.05,,
+Fig. 4,p. 1224,1000,10,0.492,CH4,3.98,0.05,,
+Fig. 4,p. 1224,1000,10,0.492,C2H2,1.08,0.05,,
+Fig. 4,p. 1224,1000,10,0.492,C2H6,0.82,0.08,,C2H2 triangle touches the circle
+Fig. 4,p. 1224,1000,10,0.609,C2H4,5.4,0.05,,
+Fig. 4,p. 1224,1000,10,0.609,CH4,4.77,0.05,,
+Fig. 4,p. 1224,1000,10,0.609,C2H2,0.93,0.1,,partly hidden by a model line
+Fig. 4,p. 1224,1000,10,0.609,C2H6,0.72,0.1,,partly hidden by a model line
+Fig. 4,p. 1224,1000,10,all,C3H6,<=0.15,0.05,trace,filled triangles on the x axis at every tau_e >= 0.06 s
+Fig. 5,p. 1225,1100,10,0.008,C2H4,8.63,0.1,overlap,three touching markers separated by distance-transform peaks
+Fig. 5,p. 1225,1100,10,0.008,C2H2,1.17,0.05,,
+Fig. 5,p. 1225,1100,10,0.008,CH4,unresolved,,unresolved,open markers overlap in a cluster between about 0.1 and 0.5 mol%
+Fig. 5,p. 1225,1100,10,0.008,C2H6,unresolved,,unresolved,open markers overlap in a cluster between about 0.1 and 0.5 mol%
+Fig. 5,p. 1225,1100,10,0.0106,C2H4,8.5,0.1,overlap,three touching markers separated by distance-transform peaks
+Fig. 5,p. 1225,1100,10,0.0106,C2H2,1.31,0.05,,
+Fig. 5,p. 1225,1100,10,0.0106,CH4,unresolved,,unresolved,open markers overlap in a cluster between about 0.1 and 0.5 mol%
+Fig. 5,p. 1225,1100,10,0.0106,C2H6,unresolved,,unresolved,open markers overlap in a cluster between about 0.1 and 0.5 mol%
+Fig. 5,p. 1225,1100,10,0.012,C2H4,8.26,0.1,overlap,three touching markers separated by distance-transform peaks
+Fig. 5,p. 1225,1100,10,0.012,C2H2,1.37,0.05,,
+Fig. 5,p. 1225,1100,10,0.012,CH4,unresolved,,unresolved,open markers overlap in a cluster between about 0.1 and 0.5 mol%
+Fig. 5,p. 1225,1100,10,0.012,C2H6,unresolved,,unresolved,open markers overlap in a cluster between about 0.1 and 0.5 mol%
+Fig. 5,p. 1225,1100,10,0.0158,C2H4,7.94,0.05,,
+Fig. 5,p. 1225,1100,10,0.0158,C2H2,1.75,0.05,,
+Fig. 5,p. 1225,1100,10,0.0158,CH4,0.51,0.05,,
+Fig. 5,p. 1225,1100,10,0.0158,C2H6,0.23,0.05,,
+Fig. 5,p. 1225,1100,10,0.0189,C2H4,7.71,0.05,,
+Fig. 5,p. 1225,1100,10,0.0189,C2H2,1.92,0.05,,
+Fig. 5,p. 1225,1100,10,0.0189,CH4,0.56,0.05,,
+Fig. 5,p. 1225,1100,10,0.0189,C2H6,0.21,0.05,,
+Fig. 5,p. 1225,1100,10,0.0283,C2H4,6.62,0.05,,
+Fig. 5,p. 1225,1100,10,0.0283,C2H2,2.33,0.05,,
+Fig. 5,p. 1225,1100,10,0.0283,CH4,0.86,0.05,,
+Fig. 5,p. 1225,1100,10,0.0283,C2H6,0.22,0.05,,
+Fig. 5,p. 1225,1100,10,0.0371,C2H4,5.94,0.05,,
+Fig. 5,p. 1225,1100,10,0.0371,C2H2,2.61,0.05,,
+Fig. 5,p. 1225,1100,10,0.0371,CH4,1.07,0.05,,
+Fig. 5,p. 1225,1100,10,0.0371,C2H6,0.2,0.05,,
+Fig. 5,p. 1225,1100,10,0.0481,C2H4,6.19,0.05,,
+Fig. 5,p. 1225,1100,10,0.0481,C2H2,2.7,0.05,,
+Fig. 5,p. 1225,1100,10,0.0481,CH4,1.4,0.05,,
+Fig. 5,p. 1225,1100,10,0.0481,C2H6,0.4,0.05,,
+Fig. 5,p. 1225,1100,10,0.0626,C2H4,5.57,0.05,,
+Fig. 5,p. 1225,1100,10,0.0626,C2H2,3.1,0.05,,
+Fig. 5,p. 1225,1100,10,0.0626,CH4,1.7,0.05,,
+Fig. 5,p. 1225,1100,10,0.0626,C2H6,0.2,0.05,,
+Fig. 5,p. 1225,1100,10,0.0721,C2H4,5.56,0.05,,
+Fig. 5,p. 1225,1100,10,0.0721,C2H2,2.87,0.05,,
+Fig. 5,p. 1225,1100,10,0.0721,CH4,1.66,0.05,,
+Fig. 5,p. 1225,1100,10,0.0721,C2H6,0.22,0.05,,
+Fig. 5,p. 1225,1100,10,0.0871,C2H4,5.17,0.05,,
+Fig. 5,p. 1225,1100,10,0.0871,C2H2,3.6,0.05,,
+Fig. 5,p. 1225,1100,10,0.0871,CH4,2.18,0.05,,
+Fig. 5,p. 1225,1100,10,0.0871,C2H6,0.2,0.05,,
+Fig. 5,p. 1225,1100,10,all,C3H6,not seen,,trace,no filled triangles distinguishable from the x axis

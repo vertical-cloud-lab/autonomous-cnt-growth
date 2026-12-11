@@ -1,0 +1,162 @@
+{
+ "published": {
+  "plateau_MPa": [
+   0.5,
+   0.55,
+   0.6
+  ],
+  "P_m_MPa": 0.56,
+  "P_m_over_sigma_y": 1.15,
+  "sigma_y_MPa": 0.48
+ },
+ "model_sigma_y_MPa": 0.4712093256669659,
+ "cases": [
+  {
+   "case": "G x1",
+   "n_elements": 1161,
+   "runtime_s": 19.276902675628662,
+   "stable_to_full_depth": true,
+   "peak_MPa": 0.6773996597989046,
+   "mean_pressure_at_d_over_2a_0.10_MPa": 0.5788093567271232,
+   "plateau_MPa": 0.6070344698775155,
+   "P_m_MPa": 0.6654778868679432,
+   "P_m_over_model_sigma_y": 1.4122765629181955,
+   "plateau_slope_MPa_per_unit_d_over_2a": -0.2597428220655948
+  },
+  {
+   "case": "G x0.3",
+   "n_elements": 1161,
+   "runtime_s": 6.951114654541016,
+   "stable_to_full_depth": false,
+   "peak_MPa": 0.5681383626004999,
+   "mean_pressure_at_d_over_2a_0.10_MPa": 0.5024053247361773,
+   "instability_onset_d_over_2a": 0.1430034812860481,
+   "instability_elements": {
+    "r_over_a": [
+     1.45,
+     0.25,
+     1.45,
+     1.56
+    ],
+    "depth_below_top_um": [
+     37.5,
+     32.5,
+     32.5,
+     22.5
+    ]
+   },
+   "note": "the forest shears off at the punch rim (corotational shear instability); the homogenized model stops here"
+  },
+  {
+   "case": "G x3",
+   "n_elements": 1161,
+   "runtime_s": 15.73617672920227,
+   "stable_to_full_depth": true,
+   "peak_MPa": 0.6959968594121234,
+   "mean_pressure_at_d_over_2a_0.10_MPa": 0.6207569982192661,
+   "plateau_MPa": 0.6512109443772373,
+   "P_m_MPa": 0.614036684177446,
+   "P_m_over_model_sigma_y": 1.3031080896124398,
+   "plateau_slope_MPa_per_unit_d_over_2a": 0.16521530994801548
+  },
+  {
+   "case": "G x1, mesh h/2",
+   "n_elements": 3870,
+   "runtime_s": 52.891254901885986,
+   "stable_to_full_depth": false,
+   "peak_MPa": 0.592447797914587,
+   "mean_pressure_at_d_over_2a_0.10_MPa": 0.5578876855292543,
+   "instability_onset_d_over_2a": 0.17700213495784659,
+   "instability_elements": {
+    "r_over_a": [
+     0.68,
+     1.12,
+     1.22
+    ],
+    "depth_below_top_um": [
+     16.3,
+     16.3,
+     13.8
+    ]
+   },
+   "note": "the forest shears off at the punch rim (corotational shear instability); the homogenized model stops here"
+  },
+  {
+   "case": "G x1, 2x loading time",
+   "n_elements": 1161,
+   "runtime_s": 24.448240995407104,
+   "stable_to_full_depth": false,
+   "peak_MPa": 0.6440926565168067,
+   "mean_pressure_at_d_over_2a_0.10_MPa": 0.5782611361268589,
+   "instability_onset_d_over_2a": 0.23700234472890122,
+   "instability_elements": {
+    "r_over_a": [
+     1.25,
+     0.45
+    ],
+    "depth_below_top_um": [
+     27.5,
+     22.5
+    ]
+   },
+   "note": "the forest shears off at the punch rim (corotational shear instability); the homogenized model stops here"
+  },
+  {
+   "case": "G x1, wider domain (10a)",
+   "n_elements": 1290,
+   "runtime_s": 15.262867212295532,
+   "stable_to_full_depth": false,
+   "peak_MPa": 0.669672081710633,
+   "mean_pressure_at_d_over_2a_0.10_MPa": 0.5794870101329295,
+   "instability_onset_d_over_2a": 0.2740008019998279,
+   "instability_elements": {
+    "r_over_a": [
+     0.55
+    ],
+    "depth_below_top_um": [
+     22.5
+    ]
+   },
+   "note": "the forest shears off at the punch rim (corotational shear instability); the homogenized model stops here"
+  },
+  {
+   "case": "G x3, mesh h/2",
+   "n_elements": 3870,
+   "runtime_s": 62.17951250076294,
+   "stable_to_full_depth": false,
+   "peak_MPa": 0.6726327726051384,
+   "mean_pressure_at_d_over_2a_0.10_MPa": 0.5965711538555545,
+   "instability_onset_d_over_2a": 0.20300075254084365,
+   "instability_elements": {
+    "r_over_a": [
+     1.02,
+     0.62,
+     1.12
+    ],
+    "depth_below_top_um": [
+     16.3,
+     13.8,
+     11.3
+    ]
+   },
+   "note": "the forest shears off at the punch rim (corotational shear instability); the homogenized model stops here"
+  }
+ ],
+ "convergence_vs_G_x1": {
+  "G x1, mesh h/2": {
+   "compared_to_d_over_2a": 0.17700213495784659,
+   "max_rel_diff": 0.09841263058033596,
+   "rel_diff_at_end": -0.05675246799474627
+  },
+  "G x1, 2x loading time": {
+   "compared_to_d_over_2a": 0.23700234472890122,
+   "max_rel_diff": 0.08341637667169706,
+   "rel_diff_at_end": -0.049609321503781174
+  },
+  "G x1, wider domain (10a)": {
+   "compared_to_d_over_2a": 0.2740008019998279,
+   "max_rel_diff": 0.2133239620354078,
+   "rel_diff_at_end": 0.2133239620354078
+  }
+ }
+}

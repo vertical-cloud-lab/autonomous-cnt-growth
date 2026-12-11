@@ -1,0 +1,173 @@
+# plata2009_thesis_effluent.csv: measured gas composition leaving a C2H4/H2 preheater (and, for Ch. 5 tables, the cold-wall reactor)
+# Source: Plata DL (2009) "Carbon nanotube synthesis and detection: limiting the environmental impact of novel technologies",
+#   PhD thesis, MIT/WHOI Joint Program (advisors P.M. Gschwend, C.M. Reddy). hdl:1721.1/53118 (open to view; MIT reserves
+#   reproduction rights, so this file holds numbers and short paraphrase only, no figures or text). Read 2026-12-11 via the DSpace
+#   REST bitstream (scanned PDF with OCR layer, 224 pages; page numbers below are printed thesis pages = PDF page index).
+#   Ch. 4 (pp. 127-170) is the pre-publication version of Plata et al., Environ. Sci. Technol. 43, 8367 (2009), doi:10.1021/es901626p.
+#   Ch. 5 (pp. 171-202) is the pre-publication version of Plata et al., ACS Nano 4, 7185 (2010), doi:10.1021/nn101842g.
+#   The published papers were not read (paywalled); numbers there may differ slightly.
+# Apparatus (p. 152): premixed gas through a quartz preheater tube 4 mm ID x 300 mm long with a 75 mm resistively heated, insulated
+#   zone, then a cold-wall quartz reactor tube (4.8 x 22.9 cm) holding a resistively heated Si platform with Fe 1.2 nm / Al2O3 10 nm.
+#   Preheater "temperature" = thermocouple on the OUTSIDE of the quartz tube at the center of the heating coil (p. 152), not gas
+#   temperature. Current-to-temperature map is "approximately" 1.5, 1.75, 1.86, 2.0 A = 690, 860, 920, 1040 C (Fig. 3 caption,
+#   p. 136); 2.25 A = 1200 C (Fig. 4 caption, p. 137); 1.93 A = 970 C (p. 147).
+#   Transit time across the heated zone "roughly 130 ms" and about 30 ms "to bring the gas to the target temperature" (p. 152).
+#   OUR NOTE: 130 ms equals the cold-flow (about 20 C) transit of 400 sccm through 75 mm of 4 mm ID tube; at 920 C the gas expands
+#   about 4x, so the hot residence time is closer to 30-35 ms. Model both bounds (or a measured wall profile); do not take 130 ms
+#   at temperature as given.
+# Pressure: not stated in the thesis; H2 + C2H4 partial pressures sum to about 0.97-1.0 atm and the reactor vents through the
+#   samplers, so about 1 atm is implied (our inference).
+# Sampling and analysis (pp. 134, 153): VOCs in 300 mL stainless canisters, a 45 s integrated sample taken just after growth
+#   termination; Fig. 2 caption (p. 134) puts the VOC sampling point B after the preheater, before the reactor, and says B and C
+#   (after the reactor) "did not show distinct differences". GC-FID (HayeSep-Q, cryo-focused) calibrated with standard gas mixtures;
+#   H2, He, CO2 by GC-TCD; identities by GC-MS. ETHYNE (ACETYLENE) WAS NOT QUANTIFIED: it co-eluted with the large ethene peak and
+#   was only confirmed by MS as a shoulder (p. 153). Error bars are 1 SD of triplicate analyses of the SAME sample (analytical only,
+#   not run-to-run), per the Fig. 3 and Fig. 5 captions.
+# Units: value_atm = partial pressure in atm as plotted or tabulated (Ch. 5 tables say "at room temperature (20 C)"); at about
+#   1 atm total this equals mole fraction. value_ppmv = value_atm x 1e6. PAH rows use ng PAH per g C fed (Table S2 units).
+# how_read: "table" = value printed in a thesis table; "text" = value stated in the thesis text; "plot" = digitized by us from
+#   the 400 dpi page scan: axis calibrated on the decade tick marks of both y axes (scan tilt corrected), marker center taken
+#   as the bounding-box center of its color region. Plot reading uncertainty (column plot_uncertainty_decades) is +/-0.03 decade
+#   (about +/-7%) for isolated markers, +/-0.06 for partly overlapped markers, +/-0.15 where the marker is mostly hidden or its
+#   identity (by color and shape) is uncertain. Check: our Fig. 3 readings reproduce all eight values stated in the text on
+#   p. 135, 140 and 154 within 3% (ethane 8,662 vs 8,700 ppmv; methane 16,941 vs 17,000; 1,3-butadiene 1,346 vs 1,300 and 3,652 vs
+#   3,600; propyne 35.6 vs 36 and 473 vs 460; 1,3-cyclopentadiene 4.75 vs 4.7 and 17.6 vs 17.6).
+# Not resolved on Fig. 3: butane at 1.5-2.0 A (legend entry; marker hidden), so no row. Fig. 3 legend calls C4H4 "1-buten-3-yne"
+#   (vinylacetylene) and C4H2 "1,3-butadiyne" (diacetylene). Fig. 5 legend (p. 139) lists "1,3-butadiene" twice; the second
+#   (purple diamond) is 1,3-butadiyne by analogy with Fig. 3 and is not included here.
+# Conditions: F3 = Ch. 4 Fig. 3, C2H4/H2 = 70/330 sccm, current varied. F5 = Ch. 4 Fig. 5a, preheater 1.86 A (920 C), feed H2
+#   partial pressure 0, 0.5, 0.8 atm; flows for 0 and 0.5 atm not stated (plotted ethene of about 0.9 and 0.45 atm suggests the
+#   C2H4 share rose as H2 fell); the 0.8 atm point is the Fig. 3 1.86 A condition and is not repeated here. T5 = Ch. 5 Table S1(a)
+#   and S2(a), C2H4/H2/He = 120/310/174 sccm (604 total), preheater "on" at 1000 C or "off" at 21 C, substrate 725 C, sampled
+#   DOWNSTREAM OF THE REACTOR (after the hot catalyst; 30 s integrated), so catalyst and cold-wall chemistry are included.
+#   D2, D3 = Ch. 4 Tables 2 and 3 (p. 147): insoluble carbon deposited on the preheater wall, mg C per g C fed (value in notes).
+condition_id,source_location,preheater_current_A,preheat_T_C,C2H4_sccm,H2_sccm,He_sccm,feed_pH2_atm,substrate_T_C,sampling_point,species,value_atm,value_ppmv,reported_sd_atm,plot_uncertainty_decades,how_read,notes
+F3_0.00A,Ch.4 Fig.3 p.136,0.0,off,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",hydrogen,0.746,7.46e+05,,0.03,plot,isolated marker; preheater off (0 A): feed background
+F3_0.00A,Ch.4 Fig.3 p.136,0.0,off,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",ethene,0.249,2.49e+05,,0.03,plot,isolated marker; preheater off (0 A): feed background
+F3_0.00A,Ch.4 Fig.3 p.136,0.0,off,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",butane,1.05e-05,10.5,,0.15,plot,marker mostly hidden or identity uncertain; preheater off (0 A): feed background
+F3_0.00A,Ch.4 Fig.3 p.136,0.0,off,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,3-cyclopentadiene",9.86e-06,9.86,,0.15,plot,marker mostly hidden or identity uncertain; preheater off (0 A): feed background
+F3_1.50A,Ch.4 Fig.3 p.136,1.5,690,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",hydrogen,0.785,7.85e+05,,0.03,plot,isolated marker
+F3_1.50A,Ch.4 Fig.3 p.136,1.5,690,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",ethene,0.18,1.8e+05,,0.03,plot,isolated marker
+F3_1.50A,Ch.4 Fig.3 p.136,1.5,690,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",ethane,0.00866,8.66e+03,,0.03,plot,"isolated marker; text p.135: 8,700 +/- 500 ppmv"
+F3_1.50A,Ch.4 Fig.3 p.136,1.5,690,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,3-butadiene",0.00135,1.35e+03,,0.03,plot,"isolated marker; text p.140: 1,300 +/- 100 ppmv"
+F3_1.50A,Ch.4 Fig.3 p.136,1.5,690,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",methane,0.000571,571,,0.03,plot,isolated marker
+F3_1.50A,Ch.4 Fig.3 p.136,1.5,690,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",propene,0.000174,174,,0.03,plot,isolated marker
+F3_1.50A,Ch.4 Fig.3 p.136,1.5,690,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",1-buten-3-yne,7.18e-05,71.8,,0.03,plot,isolated marker
+F3_1.50A,Ch.4 Fig.3 p.136,1.5,690,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",benzene,4.87e-05,48.7,,0.06,plot,marker partly overlapped
+F3_1.50A,Ch.4 Fig.3 p.136,1.5,690,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",propyne,3.56e-05,35.6,,0.06,plot,marker partly overlapped; text p.154: 36 +/- 2 ppm (range low end)
+F3_1.50A,Ch.4 Fig.3 p.136,1.5,690,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,2-butadiene",2.06e-05,20.6,,0.06,plot,marker partly overlapped
+F3_1.50A,Ch.4 Fig.3 p.136,1.5,690,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",pentane,1.63e-05,16.3,,0.15,plot,marker mostly hidden or identity uncertain
+F3_1.50A,Ch.4 Fig.3 p.136,1.5,690,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,3-butadiyne",1.26e-05,12.6,,0.06,plot,marker partly overlapped
+F3_1.50A,Ch.4 Fig.3 p.136,1.5,690,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",propane,7.59e-06,7.59,,0.03,plot,isolated marker
+F3_1.50A,Ch.4 Fig.3 p.136,1.5,690,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,3-cyclopentadiene",4.75e-06,4.75,,0.03,plot,isolated marker; text p.135: 4.7 +/- 0.3 ppmv
+F3_1.75A,Ch.4 Fig.3 p.136,1.75,860,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",hydrogen,0.785,7.85e+05,,0.03,plot,isolated marker
+F3_1.75A,Ch.4 Fig.3 p.136,1.75,860,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",ethene,0.189,1.89e+05,,0.03,plot,isolated marker
+F3_1.75A,Ch.4 Fig.3 p.136,1.75,860,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",ethane,0.0101,1.01e+04,,0.03,plot,isolated marker
+F3_1.75A,Ch.4 Fig.3 p.136,1.75,860,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,3-butadiene",0.00169,1.69e+03,,0.03,plot,isolated marker
+F3_1.75A,Ch.4 Fig.3 p.136,1.75,860,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",methane,0.00114,1.14e+03,,0.03,plot,isolated marker
+F3_1.75A,Ch.4 Fig.3 p.136,1.75,860,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",propene,0.00025,250,,0.03,plot,isolated marker
+F3_1.75A,Ch.4 Fig.3 p.136,1.75,860,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",1-buten-3-yne,8.23e-05,82.3,,0.06,plot,marker partly overlapped
+F3_1.75A,Ch.4 Fig.3 p.136,1.75,860,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",benzene,7.37e-05,73.7,,0.15,plot,marker mostly hidden or identity uncertain; navy circle almost fully hidden behind 1-buten-3-yne and propyne markers; tentative
+F3_1.75A,Ch.4 Fig.3 p.136,1.75,860,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",propyne,5.83e-05,58.3,,0.06,plot,marker partly overlapped
+F3_1.75A,Ch.4 Fig.3 p.136,1.75,860,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",pentane,3.24e-05,32.4,,0.06,plot,marker partly overlapped
+F3_1.75A,Ch.4 Fig.3 p.136,1.75,860,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,2-butadiene",2.57e-05,25.7,,0.06,plot,marker partly overlapped
+F3_1.75A,Ch.4 Fig.3 p.136,1.75,860,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",propane,1.09e-05,10.9,,0.03,plot,isolated marker
+F3_1.75A,Ch.4 Fig.3 p.136,1.75,860,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,3-butadiyne",9.48e-06,9.48,,0.15,plot,marker mostly hidden or identity uncertain; diamond hidden behind the propane square; tentative
+F3_1.75A,Ch.4 Fig.3 p.136,1.75,860,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,3-cyclopentadiene",2.23e-06,2.23,,0.06,plot,marker partly overlapped; error bar reaches the axis floor (SD comparable to value)
+F3_1.86A,Ch.4 Fig.3 p.136,1.86,920,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",hydrogen,0.802,8.02e+05,,0.03,plot,isolated marker
+F3_1.86A,Ch.4 Fig.3 p.136,1.86,920,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",ethene,0.172,1.72e+05,,0.03,plot,isolated marker
+F3_1.86A,Ch.4 Fig.3 p.136,1.86,920,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",ethane,0.0115,1.15e+04,,0.03,plot,isolated marker
+F3_1.86A,Ch.4 Fig.3 p.136,1.86,920,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",methane,0.00545,5.45e+03,,0.03,plot,isolated marker
+F3_1.86A,Ch.4 Fig.3 p.136,1.86,920,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,3-butadiene",0.00279,2.79e+03,,0.03,plot,isolated marker
+F3_1.86A,Ch.4 Fig.3 p.136,1.86,920,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",propene,0.000481,481,,0.03,plot,isolated marker
+F3_1.86A,Ch.4 Fig.3 p.136,1.86,920,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",benzene,0.000339,339,,0.03,plot,isolated marker
+F3_1.86A,Ch.4 Fig.3 p.136,1.86,920,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",propyne,0.000235,235,,0.03,plot,isolated marker
+F3_1.86A,Ch.4 Fig.3 p.136,1.86,920,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",pentane,0.000129,129,,0.06,plot,marker partly overlapped
+F3_1.86A,Ch.4 Fig.3 p.136,1.86,920,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",1-buten-3-yne,9.85e-05,98.5,,0.06,plot,marker partly overlapped
+F3_1.86A,Ch.4 Fig.3 p.136,1.86,920,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,2-butadiene",4.01e-05,40.1,,0.03,plot,isolated marker
+F3_1.86A,Ch.4 Fig.3 p.136,1.86,920,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,3-butadiyne",2.36e-05,23.6,,0.06,plot,marker partly overlapped
+F3_1.86A,Ch.4 Fig.3 p.136,1.86,920,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",propane,2.03e-05,20.3,,0.06,plot,marker partly overlapped
+F3_1.86A,Ch.4 Fig.3 p.136,1.86,920,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,3-cyclopentadiene",1.57e-05,15.7,,0.06,plot,marker partly overlapped
+F3_2.00A,Ch.4 Fig.3 p.136,2.0,1040,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",hydrogen,0.788,7.88e+05,,0.03,plot,isolated marker
+F3_2.00A,Ch.4 Fig.3 p.136,2.0,1040,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",ethene,0.18,1.8e+05,,0.03,plot,isolated marker
+F3_2.00A,Ch.4 Fig.3 p.136,2.0,1040,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",methane,0.0169,1.69e+04,,0.03,plot,"isolated marker; text p.135: 17,000 +/- 700 ppmv"
+F3_2.00A,Ch.4 Fig.3 p.136,2.0,1040,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",ethane,0.00968,9.68e+03,,0.03,plot,isolated marker
+F3_2.00A,Ch.4 Fig.3 p.136,2.0,1040,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,3-butadiene",0.00365,3.65e+03,,0.03,plot,"isolated marker; text p.140: 3,600 +/- 200 ppmv"
+F3_2.00A,Ch.4 Fig.3 p.136,2.0,1040,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",benzene,0.00151,1.51e+03,,0.03,plot,isolated marker
+F3_2.00A,Ch.4 Fig.3 p.136,2.0,1040,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",propene,0.000556,556,,0.06,plot,marker partly overlapped
+F3_2.00A,Ch.4 Fig.3 p.136,2.0,1040,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",propyne,0.000473,473,,0.06,plot,marker partly overlapped; text p.154: 460 +/- 50 ppm (range high end)
+F3_2.00A,Ch.4 Fig.3 p.136,2.0,1040,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",pentane,0.000272,272,,0.03,plot,isolated marker
+F3_2.00A,Ch.4 Fig.3 p.136,2.0,1040,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",1-buten-3-yne,0.00014,140,,0.03,plot,isolated marker
+F3_2.00A,Ch.4 Fig.3 p.136,2.0,1040,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,2-butadiene",4.05e-05,40.5,,0.03,plot,isolated marker
+F3_2.00A,Ch.4 Fig.3 p.136,2.0,1040,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,3-butadiyne",3.18e-05,31.8,,0.06,plot,marker partly overlapped
+F3_2.00A,Ch.4 Fig.3 p.136,2.0,1040,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor",propane,1.71e-05,17.1,,0.06,plot,marker partly overlapped
+F3_2.00A,Ch.4 Fig.3 p.136,2.0,1040,70,330,0,0.825,not stated for this figure (Ch.5 p.179 says 825 C for these growth runs),"B: after preheater, before reactor","1,3-cyclopentadiene",1.76e-05,17.6,,0.06,plot,marker partly overlapped; text p.135: 17.6 +/- 0.1 ppmv
+F5_pH2_0.0,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.0,not stated,"B: after preheater, before reactor",ethene,0.887,8.87e+05,,0.07,plot,marker partly overlapped
+F5_pH2_0.0,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.0,not stated,"B: after preheater, before reactor",hydrogen,0.00621,6.21e+03,,0.07,plot,marker partly overlapped; H2 formed in the preheater from pure C2H4 feed (p. 139)
+F5_pH2_0.0,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.0,not stated,"B: after preheater, before reactor",ethane,0.00645,6.45e+03,,0.15,plot,marker mostly hidden or identity uncertain
+F5_pH2_0.0,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.0,not stated,"B: after preheater, before reactor","1,3-butadiene",0.00489,4.89e+03,,0.07,plot,marker partly overlapped
+F5_pH2_0.0,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.0,not stated,"B: after preheater, before reactor",methane,0.00086,860,,0.07,plot,marker partly overlapped
+F5_pH2_0.0,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.0,not stated,"B: after preheater, before reactor",navy or purple circle (benzene or propene),0.000818,818,,0.15,plot,marker mostly hidden or identity uncertain
+F5_pH2_0.0,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.0,not stated,"B: after preheater, before reactor",1-buten-3-yne,0.000169,169,,0.04,plot,isolated marker
+F5_pH2_0.0,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.0,not stated,"B: after preheater, before reactor",propyne,7.87e-05,78.7,,0.07,plot,marker partly overlapped
+F5_pH2_0.0,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.0,not stated,"B: after preheater, before reactor",navy or purple circle (benzene or propene),5.13e-05,51.3,,0.15,plot,marker mostly hidden or identity uncertain
+F5_pH2_0.0,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.0,not stated,"B: after preheater, before reactor",propane,3.35e-05,33.5,,0.07,plot,marker partly overlapped
+F5_pH2_0.0,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.0,not stated,"B: after preheater, before reactor","1,3-cyclopentadiene",1.11e-05,11.1,,0.15,plot,marker mostly hidden or identity uncertain
+F5_pH2_0.5,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.5,not stated,"B: after preheater, before reactor",hydrogen,0.508,5.08e+05,,0.04,plot,isolated marker
+F5_pH2_0.5,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.5,not stated,"B: after preheater, before reactor",ethene,0.439,4.39e+05,,0.15,plot,marker mostly hidden or identity uncertain; open circle drawn inside the larger hydrogen marker
+F5_pH2_0.5,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.5,not stated,"B: after preheater, before reactor",ethane,0.0164,1.64e+04,,0.07,plot,marker partly overlapped
+F5_pH2_0.5,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.5,not stated,"B: after preheater, before reactor","1,3-butadiene",0.0106,1.06e+04,,0.04,plot,isolated marker
+F5_pH2_0.5,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.5,not stated,"B: after preheater, before reactor",methane,0.00731,7.31e+03,,0.04,plot,isolated marker
+F5_pH2_0.5,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.5,not stated,"B: after preheater, before reactor",propene,0.00172,1.72e+03,,0.07,plot,marker partly overlapped
+F5_pH2_0.5,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.5,not stated,"B: after preheater, before reactor",benzene,0.000922,922,,0.07,plot,marker partly overlapped
+F5_pH2_0.5,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.5,not stated,"B: after preheater, before reactor",propyne,0.000674,674,,0.07,plot,marker partly overlapped
+F5_pH2_0.5,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.5,not stated,"B: after preheater, before reactor",pentane,0.000418,418,,0.07,plot,marker partly overlapped
+F5_pH2_0.5,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.5,not stated,"B: after preheater, before reactor",1-buten-3-yne,0.000311,311,,0.04,plot,isolated marker
+F5_pH2_0.5,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.5,not stated,"B: after preheater, before reactor",propane,7.78e-05,77.8,,0.07,plot,marker partly overlapped
+F5_pH2_0.5,Ch.4 Fig.5a p.139,1.86,920,not stated,not stated,0,0.5,not stated,"B: after preheater, before reactor","1,3-cyclopentadiene",5.97e-05,59.7,,0.07,plot,marker partly overlapped
+T5_preheater_on,Ch.5 Table S1(a) p.196,not stated,1000,120,310,174,0.513,725,downstream of reactor (after catalyst),methane,0.0037,3.7e+03,0.0001,,table,
+T5_preheater_on,Ch.5 Table S1(a) p.196,not stated,1000,120,310,174,0.513,725,downstream of reactor (after catalyst),ethane,0.017,1.7e+04,0.001,,table,
+T5_preheater_on,Ch.5 Table S1(a) p.196,not stated,1000,120,310,174,0.513,725,downstream of reactor (after catalyst),propene,0.00071,710,2e-05,,table,"table name 'propylene' -> propene, 'but-1-en-3-yne' -> 1-buten-3-yne, 'cyclopentadiene' -> 1,3-cyclopentadiene"
+T5_preheater_on,Ch.5 Table S1(a) p.196,not stated,1000,120,310,174,0.513,725,downstream of reactor (after catalyst),propane,3.2e-05,32,1e-06,,table,
+T5_preheater_on,Ch.5 Table S1(a) p.196,not stated,1000,120,310,174,0.513,725,downstream of reactor (after catalyst),propyne,0.00017,170,1e-05,,table,
+T5_preheater_on,Ch.5 Table S1(a) p.196,not stated,1000,120,310,174,0.513,725,downstream of reactor (after catalyst),"1,3-butadiene",0.0036,3.6e+03,0.0001,,table,
+T5_preheater_on,Ch.5 Table S1(a) p.196,not stated,1000,120,310,174,0.513,725,downstream of reactor (after catalyst),1-buten-3-yne,0.00027,270,1e-05,,table,"table name 'propylene' -> propene, 'but-1-en-3-yne' -> 1-buten-3-yne, 'cyclopentadiene' -> 1,3-cyclopentadiene"
+T5_preheater_on,Ch.5 Table S1(a) p.196,not stated,1000,120,310,174,0.513,725,downstream of reactor (after catalyst),"1,2-butadiene",0.00012,120,1e-05,,table,
+T5_preheater_on,Ch.5 Table S1(a) p.196,not stated,1000,120,310,174,0.513,725,downstream of reactor (after catalyst),"1,3-butadiyne",3e-05,30,1e-06,,table,
+T5_preheater_on,Ch.5 Table S1(a) p.196,not stated,1000,120,310,174,0.513,725,downstream of reactor (after catalyst),"1,3-cyclopentadiene",1.4e-05,14,1e-06,,table,"table name 'propylene' -> propene, 'but-1-en-3-yne' -> 1-buten-3-yne, 'cyclopentadiene' -> 1,3-cyclopentadiene"
+T5_preheater_on,Ch.5 Table S1(a) p.196,not stated,1000,120,310,174,0.513,725,downstream of reactor (after catalyst),pentene,1.2e-05,12,1e-06,,table,
+T5_preheater_on,Ch.5 Table S1(a) p.196,not stated,1000,120,310,174,0.513,725,downstream of reactor (after catalyst),pentane,0.00017,170,1e-05,,table,
+T5_preheater_on,Ch.5 Table S1(a) p.196,not stated,1000,120,310,174,0.513,725,downstream of reactor (after catalyst),benzene,0.00031,310,1e-05,,table,
+T5_preheater_off,Ch.5 Table S1(a) p.196,not stated,21,120,310,174,0.513,725,downstream of reactor (after catalyst),methane,6.7e-05,67,6e-06,,table,
+T5_preheater_off,Ch.5 Table S1(a) p.196,not stated,21,120,310,174,0.513,725,downstream of reactor (after catalyst),ethane,0.0088,8.8e+03,0.0008,,table,ethane is high even with the preheater off: formed at the 725 C catalyst/platform or present in the feed (thesis does not say)
+T5_preheater_off,Ch.5 Table S1(a) p.196,not stated,21,120,310,174,0.513,725,downstream of reactor (after catalyst),propene,2e-05,20,2e-06,,table,"table name 'propylene' -> propene, 'but-1-en-3-yne' -> 1-buten-3-yne, 'cyclopentadiene' -> 1,3-cyclopentadiene"
+T5_preheater_off,Ch.5 Table S1(a) p.196,not stated,21,120,310,174,0.513,725,downstream of reactor (after catalyst),propane,2e-06,2,8e-07,,table,
+T5_preheater_off,Ch.5 Table S1(a) p.196,not stated,21,120,310,174,0.513,725,downstream of reactor (after catalyst),propyne,4.4e-07,0.44,5e-08,,table,
+T5_preheater_off,Ch.5 Table S1(a) p.196,not stated,21,120,310,174,0.513,725,downstream of reactor (after catalyst),"1,3-butadiene",8.4e-05,84,8e-06,,table,
+T5_preheater_off,Ch.5 Table S1(a) p.196,not stated,21,120,310,174,0.513,725,downstream of reactor (after catalyst),1-buten-3-yne,1.1e-05,11,1e-06,,table,"table name 'propylene' -> propene, 'but-1-en-3-yne' -> 1-buten-3-yne, 'cyclopentadiene' -> 1,3-cyclopentadiene"
+T5_preheater_off,Ch.5 Table S1(a) p.196,not stated,21,120,310,174,0.513,725,downstream of reactor (after catalyst),"1,2-butadiene",1.3e-06,1.3,1e-07,,table,
+T5_preheater_on,Ch.5 Table S2(a) p.198,not stated,1000,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",naphthalene,,,,,table,UNITS: 8300 ng PAH per g C fed (SD 800); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_on,Ch.5 Table S2(a) p.198,not stated,1000,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",acenaphthylene,,,,,table,UNITS: 540 ng PAH per g C fed (SD 10); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_on,Ch.5 Table S2(a) p.198,not stated,1000,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",acenaphthene,,,,,table,UNITS: 120 ng PAH per g C fed (SD 10); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_on,Ch.5 Table S2(a) p.198,not stated,1000,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",fluorene,,,,,table,UNITS: 52 ng PAH per g C fed (SD 2); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_on,Ch.5 Table S2(a) p.198,not stated,1000,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",phenanthrene,,,,,table,UNITS: 11 ng PAH per g C fed (SD 0.2); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_on,Ch.5 Table S2(a) p.198,not stated,1000,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",anthracene,,,,,table,UNITS: 2.2 ng PAH per g C fed (SD 0.1); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_on,Ch.5 Table S2(a) p.198,not stated,1000,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",fluoranthene,,,,,table,UNITS: 12 ng PAH per g C fed (SD 0.4); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_on,Ch.5 Table S2(a) p.198,not stated,1000,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",pyrene,,,,,table,UNITS: 2.2 ng PAH per g C fed (SD 0.1); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_on,Ch.5 Table S2(a) p.198,not stated,1000,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",sum of PAH,,,,,table,UNITS: 9100 ng PAH per g C fed (SD 800); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_off,Ch.5 Table S2(a) p.198,not stated,21,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",naphthalene,,,,,table,UNITS: 360 ng PAH per g C fed (SD 30); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_off,Ch.5 Table S2(a) p.198,not stated,21,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",acenaphthylene,,,,,table,UNITS: 290 ng PAH per g C fed (SD 10); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_off,Ch.5 Table S2(a) p.198,not stated,21,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",acenaphthene,,,,,table,UNITS: 82 ng PAH per g C fed (SD 5); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_off,Ch.5 Table S2(a) p.198,not stated,21,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",fluorene,,,,,table,UNITS: 32 ng PAH per g C fed (SD 1); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_off,Ch.5 Table S2(a) p.198,not stated,21,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",phenanthrene,,,,,table,UNITS: 7 ng PAH per g C fed (SD 1); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_off,Ch.5 Table S2(a) p.198,not stated,21,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",anthracene,,,,,table,UNITS: 1.7 ng PAH per g C fed (SD 0.1); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_off,Ch.5 Table S2(a) p.198,not stated,21,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",fluoranthene,,,,,table,UNITS: 2 ng PAH per g C fed (SD 0.1); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_off,Ch.5 Table S2(a) p.198,not stated,21,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",pyrene,,,,,table,UNITS: 0.45 ng PAH per g C fed (SD 0.05); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+T5_preheater_off,Ch.5 Table S2(a) p.198,not stated,21,120,310,174,0.513,725,"downstream of reactor; PUF filters, whole-growth integral",sum of PAH,,,,,table,UNITS: 770 ng PAH per g C fed (SD 30); gC fed per synthesis 2.1 (on) / 2.3 (off) g; not a partial pressure
+D2_1.75A,Ch.4 Table 2 p.147,1.75,860,70,330,0,0.8,not stated,preheater tube wall (sectioned; closed-tube combustion),solid carbon deposited in preheater,,,,,table,UNITS: 0.22 mg C deposited per g C fed (SD 0.02); insoluble black deposit; none visible in the reactor tube (p. 146)
+D2_1.86A,Ch.4 Table 2 p.147,1.86,920,70,330,0,0.8,not stated,preheater tube wall (sectioned; closed-tube combustion),solid carbon deposited in preheater,,,,,table,UNITS: 1.9 mg C deposited per g C fed (SD 0.2)
+D2_1.93A,Ch.4 Table 2 p.147,1.93,970,70,330,0,0.8,not stated,preheater tube wall (sectioned; closed-tube combustion),solid carbon deposited in preheater,,,,,table,UNITS: 4.0 mg C deposited per g C fed (SD 0.4); maximum
+D2_2.00A,Ch.4 Table 2 p.147,2.00,1040,70,330,0,0.8,not stated,preheater tube wall (sectioned; closed-tube combustion),solid carbon deposited in preheater,,,,,table,UNITS: 2.6 mg C deposited per g C fed (SD 0.3)
+D3_pH2_0.0,Ch.4 Table 3 p.147,1.86,920,not stated,not stated,0,0.0,not stated,preheater tube wall (sectioned; closed-tube combustion),solid carbon deposited in preheater,,,,,table,UNITS: 3.2 mg C deposited per g C fed (SD 0.3)
+D3_pH2_0.5,Ch.4 Table 3 p.147,1.86,920,not stated,not stated,0,0.5,not stated,preheater tube wall (sectioned; closed-tube combustion),solid carbon deposited in preheater,,,,,table,UNITS: 3.6 mg C deposited per g C fed (SD 0.4)
+D3_pH2_0.8,Ch.4 Table 3 p.147,1.86,920,70,330,0,0.8,not stated,preheater tube wall (sectioned; closed-tube combustion),solid carbon deposited in preheater,,,,,table,UNITS: 1.9 mg C deposited per g C fed (SD 0.2); deposition lowest at the highest H2

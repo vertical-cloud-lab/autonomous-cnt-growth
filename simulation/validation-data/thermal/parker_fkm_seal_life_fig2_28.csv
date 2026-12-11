@@ -1,0 +1,28 @@
+# dataset: parker_fkm_seal_life_fig2_28
+# title: Temperature a fluoroelastomer (FKM) seal withstands against exposure time, Parker "Seal Life at Temperature" curve
+# serves: Run 1 (thermal FEA: FKM O-ring temperatures against time, REQ-913); integration pass (short excursions above 200 C)
+# source: Parker Hannifin O-Ring Division, Parker O-Ring Handbook ORD 5700 (cover dated 11/30/2018), Fig. 2-28 "Seal Life at Temperature" (general temperature limits of basic elastomer compounds)
+# doi: https://www.marcorubber.com/downloads/Parker_O-Ring_Handbook_ORD_5700.pdf
+# location: Fig. 2-28, p. 2-27 (PDF p. 39); text in section 2.13.2, p. 2-25 (PDF p. 37)
+# access: vendor-page (maker's handbook, copy hosted by the distributor Marco Rubber; parker.com returns 403 to the runner)
+# extraction: vector-extracted (digitize_parker_fig2_28.py: the five curves are one PDF path of cubic Beziers; temperature axis calibrated on the 11 gridlines 100-1100 F, residual 0.12 F; log time axis on the six interior gridlines 0.5-100 h, residual 0.004 decades; the curve is sampled and interpolated at the listed times)
+# uncertainty: extraction within +/-0.5 C and +/-1 % in time; the curve itself is Parker's generic estimate for basic FKM compounds (no compound, medium or failure criterion stated on the figure), so treat it as guidance, not a rating
+# verified: Run 10 thermal helper (parent thread), 2026-12-11: the extracted 1000 h value (204.1 C) matches the text's FKM limit of 204 C, which section 2.13.2 says is a conservative estimate of the maximum temperature for 1,000 hours of continuous service; curve identity checked on a 160 dpi render (the curve labeled Fluoroelastomer, second from the top)
+# units: curve=-; exposure_h=h; temperature_C=C; temperature_F=F
+# conditions: generic fluoroelastomer compounds; medium not stated (Parker's limits are for the media the compounds most often seal)
+# notes: The figure's temperature axis is linear in F with C labels; values here are converted exactly (C = (F - 32) x 5/9). Other curves on the figure (silicone, ethylene propylene and neoprene, two nitriles) were not extracted.
+# use: Read as "about this long at this temperature before the seal is expected to degrade": e.g. about 10 h at 235 C or about 100 h at 213 C. REQ-913's 200 C limit sits just below the 1000 h point, so a seal held near 200 C for thousands of hours is past Parker's basis and needs a replacement interval.
+curve,exposure_h,temperature_C,temperature_F
+fluoroelastomer,0.1,509.3,948.8
+fluoroelastomer,0.2,424.5,796.0
+fluoroelastomer,0.5,344.3,651.7
+fluoroelastomer,1,301.3,574.3
+fluoroelastomer,2,270.2,518.4
+fluoroelastomer,5,244.9,472.9
+fluoroelastomer,10,235.1,455.1
+fluoroelastomer,20,226.9,440.5
+fluoroelastomer,50,218.1,424.5
+fluoroelastomer,100,212.8,415.0
+fluoroelastomer,200,208.7,407.7
+fluoroelastomer,500,205.3,401.5
+fluoroelastomer,1000,204.1,399.3

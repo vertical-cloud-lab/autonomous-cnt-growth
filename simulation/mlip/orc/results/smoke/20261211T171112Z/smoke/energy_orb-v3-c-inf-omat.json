@@ -1,0 +1,21 @@
+{
+ "model": "orb-v3-c-inf-omat",
+ "pass": true,
+ "structures": {
+  "fe54_c_oct": {
+   "dE_per_atom_eV": 3.977255396137025e-07,
+   "max_dF_eV_A": 1.00000761449337e-05,
+   "pass": true
+  },
+  "fe55_c20": {
+   "dE_per_atom_eV": 5.086263019649095e-07,
+   "max_dF_eV_A": 1.0013580322265625e-05,
+   "pass": true
+  },
+  "fe55_c2h4x8_h2x6": {
+   "dE_per_atom_eV": 0.0,
+   "max_dF_eV_A": 1.0013580322265625e-05,
+   "pass": true
+  }
+ }
+}

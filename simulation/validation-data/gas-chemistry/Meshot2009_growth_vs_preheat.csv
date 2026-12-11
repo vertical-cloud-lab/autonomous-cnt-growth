@@ -1,0 +1,41 @@
+# dataset: Meshot2009_growth_vs_preheat
+# title: Average steady growth rate, terminal forest height and catalyst lifetime vs preheater temperature Tp (900-1120 C) at five substrate temperatures Ts (675-875 C), decoupled cold-wall CVD of C2H4/H2/He at 1 atm on Fe/Al2O3
+# serves: Run 3 (gas-phase chemistry: precursor activation by the preheater); Run 9 (growth kinetics: rate, lifetime, terminal height); Run 2 (preheater residence time)
+# source: E. R. Meshot, D. L. Plata, S. Tawfick, Y. Zhang, E. A. Verploegen, A. J. Hart, Engineering vertically aligned carbon nanotube growth by decoupled thermal treatment of precursor and catalyst, ACS Nano 3, 2477-2486 (2009)
+# doi: 10.1021/nn900446a
+# location: Fig. 8a-d (p. 2483); apparatus p. 2478; methods p. 2483; Fig. 7 caption p. 2482
+# access: oa (author-hosted copy linked from the MIT Mechanosynthesis Group publications page, mechanosynthesis.mit.edu/publications-2008-2012)
+# extraction: digitized-raster with digitize_Meshot2009.py: Fig. 8 is a 300 dpi color raster; x (Tp) calibrated on 6 top-axis ticks of panel b (residual 0.0 C, 3.10 px/C) and on the frames of panels a and c (900 and 1120 C); y on 3-4 right-axis ticks plus the zero line (residuals 0.006 um/s, 0.002 mm, 0.02 min) and on 7 ticks of panel d (0.000 ln units); each series masked by its color, dashed lines removed by a 7 px binary opening, marker centroids converted and Tp snapped to the tested values (snap distance under 4 C); four hidden lifetime markers picked by hand; rate_fig8d_um_s = exp(ln rate) read from panel d
+# uncertainty: reading: +/-0.08 um/s (rate, a), +/-0.03 mm (height), +/-0.3 min (lifetime) for clean markers; hand-picked or partly hidden markers +/-1 min or +/-0.15 um/s; panel d +/-0.03 in ln (3 %). Panels a and d agree within 4 % for rates above 3 um/s and within 0.13 um/s below; the largest disagreement is Ts/Tp = 725/1020 C (1.04 vs 0.92 um/s). The paper gives no error bars on Fig. 8; one growth per condition is implied
+# verified: Run 10 (fork B), 2026-12-11: article text, Fig. 7 and 8 captions and methods read in full text; digitized points re-checked against panel d (same growth rates on a log scale) and against the text: lifetime maximum at Tp = 950 C (p. 2482; digitized 45.9 min at Ts 725 C); Ts/Tp = 825/1020 C forest beyond 3.6 mm (Fig. 7 caption; digitized 3.67 mm); terminal height x rate / lifetime consistent within 10 % at Ts/Tp 825/1020 (3.67 mm / 3.94 um/s = 15.5 min vs 14.8 min)
+# conditions: SabreTube cold-wall reactor (Absolute Nano), atmospheric pressure; substrate on a resistively heated Si platform at Ts (infrared sensor); gas passes a quartz pipe of 4 mm ID, wrapped by a 70 mm long resistive heating coil at Tp (thermocouple halfway along the coil), residence time in the heated pipe under 0.1 s (p. 2478), then cools to room temperature before the chamber (wall at most 70 C); 1 cm2 substrates, Fe 1 nm on Al2O3 10 nm on Si/SiO2 (100 nm); He flush 10 min, H2/He 310/300 sccm 2 min, heat to Ts and anneal 2 min in H2/He, then C2H4/H2/He 120/310/180 sccm (mole fractions 0.197/0.508/0.295) through growth; height by laser displacement sensor in real time
+# notes: The legend of Fig. 8a-c reads 'Tp = 675 ... 875 C', but the methods and the axes show these series are Ts (substrate) values; Ts_C here is the legend value. Average steady growth rate, terminal height and lifetime are as defined in the paper from the height-time curves (Fig. 7). Fig. 8d gives apparent activation energies (vs Ts) of 1.02, 1.28, 1.44 and 1.88 eV/atom at Tp = 980, 1020, 1070 and 1120 C (figure legend). Table 1: increasing Tp at constant Ts raises the growth rate, raises then lowers the terminal height, and lowers the lifetime (from Tp = 950 C). The gas composition at Tp about 1020 C (C2H4/H2 0.2/0.8 atm, GC-MS and GC-FID by Plata et al.) is shown in Fig. 2b as a bar chart (not digitized here; see the parent's Plata datasets). Hidden markers not digitized: lifetime at Ts/Tp 825/900, 825/1040, 825/1120, 875/1020; rate at 825/980 and 675/980 only in panel d. Points absent from a column were not grown or not plotted.
+# use: The closest published analog of this instrument (preheater tube upstream of a cold-wall cell with a heated substrate). Use to check that a growth model fed with the preheater-output composition reproduces: rate rising about 20-fold from Tp 900 to 1120 C at Ts 825 C, terminal height peaking at Tp 980-1020 C (by Ts), lifetime peaking at Tp 950 C. Residence time (under 0.1 s, 4 mm pipe) is about ten times shorter than REQ-302's 1 s, so Tp values do not map one-to-one onto our preheater setpoint; compare at equal extent of C2H4 conversion from a Cantera plug-flow run.
+# units: Ts_C=C; Tp_C=C; rate_fig8a_um_s=um/s; rate_fig8d_um_s=um/s; terminal_height_mm=mm; catalyst_lifetime_min=min; flags=-
+Ts_C,Tp_C,rate_fig8a_um_s,rate_fig8d_um_s,terminal_height_mm,catalyst_lifetime_min,flags
+675,980,,0.291,0.17,13.9,rate (a) hidden behind another marker; use rate_fig8d_um_s
+675,1020,0.24,0.365,0.40,19.7,
+675,1070,0.46,0.516,0.02,5.0,lifetime picked by hand on a partly hidden marker (+/-1 min); height near zero; marker overlaps the axis
+725,900,,,0.04,8.9,height near zero; marker overlaps the axis
+725,950,0.15,,0.88,45.9,
+725,980,0.71,0.735,1.13,28.1,
+725,1000,1.36,,1.37,8.1,
+725,1020,1.04,0.915,0.70,8.0,
+725,1040,1.09,,0.61,11.8,
+725,1070,1.65,1.632,0.21,2.7,
+725,1120,1.18,1.191,0.25,5.3,
+775,980,1.59,1.560,2.62,30.3,
+775,1020,3.17,3.306,1.05,5.6,
+775,1070,3.38,,0.45,4.6,lifetime picked by hand on a partly hidden marker (+/-1 min)
+825,900,0.53,,0.22,,
+825,950,1.26,,2.94,40.2,
+825,980,,3.226,2.97,16.4,rate (a) hidden behind another marker; use rate_fig8d_um_s
+825,1000,3.82,,3.50,15.9,
+825,1020,3.94,3.889,3.67,14.8,terminal height is a lower bound: the laser signal was lost beyond 3.6 mm (Fig. 7a caption)
+825,1040,4.52,,2.24,,
+825,1070,6.04,6.018,0.94,3.8,lifetime picked by hand on a partly hidden marker (+/-1 min)
+825,1120,11.71,11.708,0.60,,
+875,980,3.21,3.182,3.33,18.4,
+875,1020,5.05,5.045,2.08,,
+875,1070,11.39,11.443,1.19,2.1,lifetime picked by hand on a partly hidden marker (+/-1 min)
+875,1120,18.61,18.883,0.45,1.1,

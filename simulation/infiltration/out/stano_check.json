@@ -1,0 +1,285 @@
+{
+ "what": "Simulation against Published: Stano et al. 2014 alumina ALD into 1.5 mm CNT arrays",
+ "published": {
+  "H_m": 0.0015,
+  "d_out_m": 4.3e-08,
+  "spacing_m": 1e-07,
+  "BET_m2_g": 40.0,
+  "T_K": 373.15,
+  "P_total_torr": 1.0,
+  "TMA_pulse_s": 0.2,
+  "cycles": 100,
+  "residue_after": 0.241,
+  "residue_before": 0.0052
+ },
+ "assumed": {
+  "M_TMA": 0.07209,
+  "Gamma_per_nm2": [
+   2.0,
+   4.0,
+   6.0
+  ],
+  "P_TMA_torr": [
+   0.1,
+   1.0
+  ],
+  "tau": [
+   0.54,
+   1.0,
+   4.4
+  ],
+  "d_in_m": [
+   0.0,
+   1e-08
+  ],
+  "rho_alumina": 3000.0
+ },
+ "forest": {
+  "eps": 0.8456195278376449,
+  "S_v_per_m": 13190543.792993257,
+  "d_pore_m": 2.5643204438222884e-07,
+  "mean_free_path_N2_m": 6.0296057795154425e-05,
+  "Knudsen_number": 235.13464528356363,
+  "outer_area_m2_g": [
+   44.296788482834984,
+   46.829480791744935
+  ],
+  "D_eff_m2_s": {
+   "0.54": 3.941773364954239e-05,
+   "1": 2.1285576170752893e-05,
+   "4.4": 4.837630947898384e-06
+  }
+ },
+ "gordon_check": {
+  "aspect_ratio": 5849.502949655353,
+  "sharp_front_pa_s": 12779.814176496435,
+  "gordon_leading_pa_s": 12779.814176614207,
+  "ratio_sharp_to_leading": 0.9999999999907845,
+  "ratio_full_to_leading": 1.0005413760218123,
+  "forest_over_pore_at_tau1": 1.1241700043553151
+ },
+ "exposure_needed": [
+  {
+   "tau": 0.54,
+   "Gamma_per_nm2": 2.0,
+   "one_face_1p5mm_torr_s": 29.09492737769308,
+   "two_faces_0p75mm_torr_s": 7.27373184442327
+  },
+  {
+   "tau": 0.54,
+   "Gamma_per_nm2": 4.0,
+   "one_face_1p5mm_torr_s": 58.18985475538616,
+   "two_faces_0p75mm_torr_s": 14.54746368884654
+  },
+  {
+   "tau": 0.54,
+   "Gamma_per_nm2": 6.0,
+   "one_face_1p5mm_torr_s": 87.28478213307926,
+   "two_faces_0p75mm_torr_s": 21.821195533269815
+  },
+  {
+   "tau": 1.0,
+   "Gamma_per_nm2": 2.0,
+   "one_face_1p5mm_torr_s": 53.87949514387606,
+   "two_faces_0p75mm_torr_s": 13.469873785969016
+  },
+  {
+   "tau": 1.0,
+   "Gamma_per_nm2": 4.0,
+   "one_face_1p5mm_torr_s": 107.75899028775213,
+   "two_faces_0p75mm_torr_s": 26.93974757193803
+  },
+  {
+   "tau": 1.0,
+   "Gamma_per_nm2": 6.0,
+   "one_face_1p5mm_torr_s": 161.6384854316282,
+   "two_faces_0p75mm_torr_s": 40.40962135790705
+  },
+  {
+   "tau": 4.4,
+   "Gamma_per_nm2": 2.0,
+   "one_face_1p5mm_torr_s": 237.06977863305474,
+   "two_faces_0p75mm_torr_s": 59.267444658263685
+  },
+  {
+   "tau": 4.4,
+   "Gamma_per_nm2": 4.0,
+   "one_face_1p5mm_torr_s": 474.1395572661095,
+   "two_faces_0p75mm_torr_s": 118.53488931652737
+  },
+  {
+   "tau": 4.4,
+   "Gamma_per_nm2": 6.0,
+   "one_face_1p5mm_torr_s": 711.2093358991642,
+   "two_faces_0p75mm_torr_s": 177.80233397479105
+  }
+ ],
+ "nominal_exposure_torr_s": [
+  0.020000000000000004,
+  0.2
+ ],
+ "reach": [
+  {
+   "tau": 0.54,
+   "Gamma_per_nm2": 2.0,
+   "exposure_torr_s": 0.020000000000000004,
+   "depth_um": 39.327615765753414
+  },
+  {
+   "tau": 0.54,
+   "Gamma_per_nm2": 2.0,
+   "exposure_torr_s": 0.2,
+   "depth_um": 124.36484076372776
+  },
+  {
+   "tau": 0.54,
+   "Gamma_per_nm2": 4.0,
+   "exposure_torr_s": 0.020000000000000004,
+   "depth_um": 27.808823795863212
+  },
+  {
+   "tau": 0.54,
+   "Gamma_per_nm2": 4.0,
+   "exposure_torr_s": 0.2,
+   "depth_um": 87.93922224521707
+  },
+  {
+   "tau": 0.54,
+   "Gamma_per_nm2": 6.0,
+   "exposure_torr_s": 0.020000000000000004,
+   "depth_um": 22.7058095489439
+  },
+  {
+   "tau": 0.54,
+   "Gamma_per_nm2": 6.0,
+   "exposure_torr_s": 0.2,
+   "depth_um": 71.80207429266315
+  },
+  {
+   "tau": 1.0,
+   "Gamma_per_nm2": 2.0,
+   "exposure_torr_s": 0.020000000000000004,
+   "depth_um": 28.899777427899295
+  },
+  {
+   "tau": 1.0,
+   "Gamma_per_nm2": 2.0,
+   "exposure_torr_s": 0.2,
+   "depth_um": 91.38912054408432
+  },
+  {
+   "tau": 1.0,
+   "Gamma_per_nm2": 4.0,
+   "exposure_torr_s": 0.020000000000000004,
+   "depth_um": 20.435228594049512
+  },
+  {
+   "tau": 1.0,
+   "Gamma_per_nm2": 4.0,
+   "exposure_torr_s": 0.2,
+   "depth_um": 64.62186686339685
+  },
+  {
+   "tau": 1.0,
+   "Gamma_per_nm2": 6.0,
+   "exposure_torr_s": 0.020000000000000004,
+   "depth_um": 16.685294277517926
+  },
+  {
+   "tau": 1.0,
+   "Gamma_per_nm2": 6.0,
+   "exposure_torr_s": 0.2,
+   "depth_um": 52.763533347130235
+  },
+  {
+   "tau": 4.4,
+   "Gamma_per_nm2": 2.0,
+   "exposure_torr_s": 0.020000000000000004,
+   "depth_um": 13.777428307513093
+  },
+  {
+   "tau": 4.4,
+   "Gamma_per_nm2": 2.0,
+   "exposure_torr_s": 0.2,
+   "depth_um": 43.568053751420095
+  },
+  {
+   "tau": 4.4,
+   "Gamma_per_nm2": 4.0,
+   "exposure_torr_s": 0.020000000000000004,
+   "depth_um": 9.742112983554007
+  },
+  {
+   "tau": 4.4,
+   "Gamma_per_nm2": 4.0,
+   "exposure_torr_s": 0.2,
+   "depth_um": 30.80726625072915
+  },
+  {
+   "tau": 4.4,
+   "Gamma_per_nm2": 6.0,
+   "exposure_torr_s": 0.020000000000000004,
+   "depth_um": 7.954401942083453
+  },
+  {
+   "tau": 4.4,
+   "Gamma_per_nm2": 6.0,
+   "exposure_torr_s": 0.2,
+   "depth_um": 25.154027561450473
+  }
+ ],
+ "uptake": {
+  "measured_g_per_g": 0.31067193675889326,
+  "full": [
+   {
+    "Gamma_per_nm2": 2.0,
+    "growth_A_per_cycle": 0.5643618776301513,
+    "d_in_nm": 0.0,
+    "full_g_per_g": 0.8484154841170914,
+    "coated_fraction": 0.3661790037721858,
+    "implied_one_face_depth_um": 549.2685056582787
+   },
+   {
+    "Gamma_per_nm2": 2.0,
+    "growth_A_per_cycle": 0.5643618776301513,
+    "d_in_nm": 10.0,
+    "full_g_per_g": 0.8969240881260733,
+    "coated_fraction": 0.34637483915497724,
+    "implied_one_face_depth_um": 519.5622587324659
+   },
+   {
+    "Gamma_per_nm2": 4.0,
+    "growth_A_per_cycle": 1.1287237552603027,
+    "d_in_nm": 0.0,
+    "full_g_per_g": 1.8936968131988619,
+    "coated_fraction": 0.16405579530658945,
+    "implied_one_face_depth_um": 246.08369295988416
+   },
+   {
+    "Gamma_per_nm2": 4.0,
+    "growth_A_per_cycle": 1.1287237552603027,
+    "d_in_nm": 10.0,
+    "full_g_per_g": 2.0019699300198375,
+    "coated_fraction": 0.15518311843765548,
+    "implied_one_face_depth_um": 232.77467765648322
+   },
+   {
+    "Gamma_per_nm2": 6.0,
+    "growth_A_per_cycle": 1.6930856328904538,
+    "d_in_nm": 0.0,
+    "full_g_per_g": 3.1358439872453117,
+    "coated_fraction": 0.09907123505586247,
+    "implied_one_face_depth_um": 148.6068525837937
+   },
+   {
+    "Gamma_per_nm2": 6.0,
+    "growth_A_per_cycle": 1.6930856328904538,
+    "d_in_nm": 10.0,
+    "full_g_per_g": 3.315137525681293,
+    "coated_fraction": 0.09371313689167304,
+    "implied_one_face_depth_um": 140.56970533750956
+   }
+  ]
+ },
+ "cpu_s": 0.0
+}

@@ -1,0 +1,14 @@
+{
+ "model": "orb-v3-d-20-omat",
+ "desc": "ORB v3 direct forces, 20 neighbors, OMat24",
+ "reactions": {
+  "c2h2_ads": {
+   "E_ads_initial": -2.5431365999538684,
+   "seconds": 24.6
+  },
+  "c2h4_ads": {
+   "E_ads_initial": -1.3080514151006355,
+   "seconds": 24.5
+  }
+ }
+}

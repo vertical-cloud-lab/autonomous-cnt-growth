@@ -1,0 +1,21 @@
+# dataset: Nessim2009thesis_height_vs_time
+# title: CNT carpet height vs growth time with the gas preheated at 750 C and the growth zone set at 475 C (Fe on Ta/Cu, C2H4/H2/Ar, 1 atm)
+# serves: Run 9 (growth kinetics: rate and lifetime with preheated gas); Run 3 (gas-phase chemistry context)
+# source: G. D. Nessim, "Carbon nanotube synthesis for integrated circuit interconnects", PhD thesis, Massachusetts Institute of Technology, Department of Materials Science and Engineering, 336 pp. (2009), Ch. 8; the same experiments appear in G. D. Nessim et al., Nano Lett. 9, 3398-3405 (2009), doi 10.1021/nl900675d (not read)
+# doi: http://hdl.handle.net/1721.1/53249
+# location: Fig. 8.4 (thesis p. 193) and text p. 192
+# access: oa (MIT DSpace thesis PDF, a 200 dpi scan)
+# extraction: text-transcribed (height and T_thc printed under each SEM image of Fig. 8.4)
+# uncertainty: the labels give h as approximate ('h ~'); only the 15 min value is marked as an average; no error bars; one sample per time
+# verified: Run 10 (fork B), 2026-12-11: page image p. 193 viewed; all six labels transcribed; the text (p. 192) says heights rise linearly for the first 45 min to a maximum above 2 um and the catalyst life is above 45 min, consistent with 2100 nm at 45 min
+# conditions: three-zone atmospheric-pressure furnace (Lindberg Blue), fused-silica tube 22 mm ID (thesis p. 142); zones 1 and 2 preheat the gas (setpoint = built-in furnace thermocouple), zone 3 is the growth zone, set at 475 C; Ar 200 + H2 400 + C2H4 150 sccm (inlet mole fractions 0.267/0.533/0.200), H2 and C2H4 added once the furnace is at temperature and the sample is then pushed into the growth zone ("fast heat"); growth 15 min (p. 189); catalyst Fe 2 nm on Ta 30 nm / Cu 200 nm / Ta 5 nm on oxidized Si, 10-100 um pads (p. 188); T_thc = extra thermocouple (Omega TJ36) on the tube axis just behind the quartz sample fixture (p. 189); here preheat zones at 750 C
+# notes: Heights after 45 min (1600 nm at 60 min, 1100 nm at 158 min) are lower than at 45 min; the thesis does not explain this (separate samples). The plot axis label is 'Max. CNT carpet height'.
+# use: Linear growth at about 0.66 nm/s for 45 min with 750 C preheat at a 475 C zone setpoint (about 510-520 C at the thermocouple); a lifetime check for growth models fed with preheated gas. Not a single-sample time series.
+# units: preheat_C=C; growth_zone_setpoint_C=C; growth_time_min=min; height_nm=nm; substrate_tc_C=C
+preheat_C,growth_zone_setpoint_C,growth_time_min,height_nm,substrate_tc_C
+750,475,8,258,514
+750,475,15,597,509
+750,475,30,1200,519
+750,475,45,2100,517
+750,475,60,1600,513
+750,475,158,1100,

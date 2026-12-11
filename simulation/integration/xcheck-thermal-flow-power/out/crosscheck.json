@@ -1,0 +1,1672 @@
+{
+ "status": "simulation cross-check, not validated by measurement",
+ "tables": {
+  "A": {
+   "title": "Run 2 (CFD) into run 3 (gas chemistry)",
+   "x": "Run 2",
+   "y": "Run 3",
+   "intro": "Which run 2 outputs run 3's final results used, and the residence and hold-up each assumed.",
+   "rows": [
+    {
+     "quantity": "profiles.csv version used",
+     "x": {
+      "value": "1.1",
+      "unit": "",
+      "src": "simulation/cfd/out/profiles.csv:1",
+      "kind": "sim",
+      "note": ""
+     },
+     "y": {
+      "value": "1.1",
+      "unit": "",
+      "src": "simulation/gas-chemistry/out/cfd_rerun/cfd_rerun.json:4",
+      "kind": "sim",
+      "note": ""
+     },
+     "diff": "none",
+     "within": "yes",
+     "verdict": "Same version (1.1, 13 cases)."
+    },
+    {
+     "quantity": "profiles.csv SHA-256",
+     "x": {
+      "value": "f74e70c2cb8b",
+      "unit": "",
+      "src": "simulation/cfd/out/profiles.csv",
+      "kind": "sim",
+      "note": "hashed now"
+     },
+     "y": {
+      "value": "f74e70c2cb8b",
+      "unit": "",
+      "src": "simulation/gas-chemistry/out/cfd_rerun/cfd_rerun.json:3",
+      "kind": "sim",
+      "note": "recorded by run 3"
+     },
+     "diff": "none",
+     "within": "yes",
+     "verdict": "Identical: run 3's chemistry on run 2's field ran on the committed file."
+    },
+    {
+     "quantity": "Run 2 files run 3 recorded by hash (18 files: tube profiles, exposure walks, cell summaries)",
+     "x": {
+      "value": "18 committed",
+      "unit": "",
+      "src": "simulation/cfd/",
+      "kind": "sim",
+      "note": ""
+     },
+     "y": {
+      "value": "16 of 18 match",
+      "unit": "",
+      "src": "simulation/gas-chemistry/out/cfd_rerun/tube_rtd.json, simulation/gas-chemistry/out/cfd_rerun/tube_variants.json, simulation/gas-chemistry/out/cell/cell_exposure.json",
+      "kind": "sim",
+      "note": ""
+     },
+     "diff": "2 hashes differ",
+     "within": "yes (values)",
+     "verdict": "2 stale: run 2 rewrote summary_base-m4 and summary_purge200-m4 at 893347f after run 3 read them at 70cf57f; the hot-exposure times run 3 used are unchanged (largest difference 0.0e+00 s, checked here); only the purge case's tracer fields changed, which run 3 does not use. Rerun `cell_exposure.py` to refresh the hashes; no number moves."
+    },
+    {
+     "quantity": "Preheat: gas time in the 200 mm heated zone, 1200 sccm BYU A, 750 C",
+     "x": {
+      "value": 0.9036901999999971,
+      "unit": "s",
+      "src": "simulation/cfd/tube/out/exposure_byuA-1200sccm-750C-medium.json:16",
+      "kind": "sim",
+      "note": "exposure walk"
+     },
+     "y": {
+      "value": 0.8809998533939304,
+      "unit": "s",
+      "src": "requirements/requirements.yaml:235",
+      "kind": "hand",
+      "note": "66.0 cm3 over the flow at 750 C, 1 atm; REQ-302 note and simulation/reactor method"
+     },
+     "diff": "-0.0227 s (-3 %)",
+     "within": "yes (2.6 %)",
+     "verdict": "Agree: plug flow over the heated volume misses only the profile ends (run 2's own reading)."
+    },
+    {
+     "quantity": "Preheat: time within 50 K of the set point",
+     "x": {
+      "value": 0.8041888999999991,
+      "unit": "s",
+      "src": "simulation/cfd/tube/out/exposure_byuA-1200sccm-750C-medium.json:43",
+      "kind": "sim",
+      "note": "exposure walk, with diffusion"
+     },
+     "y": {
+      "value": 0.833,
+      "unit": "s",
+      "src": "simulation/gas-chemistry/out/cfd_rerun/cfd_rerun.csv:9",
+      "kind": "sim",
+      "note": "run 3's own nominal plug flow"
+     },
+     "diff": "+0.0288 s (+4 %)",
+     "within": "yes",
+     "verdict": "Run 3's nominal wall model holds the gas 4 % longer than run 2's walk and 8 % longer than run 2's bulk (0.773 s in the same row); run 3 carries the difference as a stated \u22120.11 decade term on methane (`simulation/gas-chemistry/README.md:432`). No change."
+    },
+    {
+     "quantity": "Preheat: time within 25 K of the set point (REQ-302's 1 s)",
+     "x": {
+      "value": 0.6642078000000003,
+      "unit": "s",
+      "src": "simulation/cfd/tube/out/exposure_byuA-1200sccm-750C-medium.json:34",
+      "kind": "sim",
+      "note": ""
+     },
+     "y": {
+      "value": 0.88,
+      "unit": "s",
+      "src": "requirements/requirements.yaml:235",
+      "kind": "hand",
+      "note": "REQ-302 note counts the heated zone, not 25 K"
+     },
+     "diff": "-",
+     "within": "n/a (different definitions)",
+     "verdict": "Both say REQ-302 fails at 1200 sccm; quote 0.66 s (within 25 K) or 0.90 s (heated zone), not 0.88 s, with the definition stated."
+    },
+    {
+     "quantity": "Tube transit, inlet to cell (gas switch delay, REQ-304)",
+     "x": {
+      "value": 7.14249355000059,
+      "unit": "s",
+      "src": "simulation/cfd/tube/out/exposure_byuA-1200sccm-750C-medium.json:7",
+      "kind": "sim",
+      "note": ""
+     },
+     "y": {
+      "value": 7.203,
+      "unit": "s",
+      "src": "simulation/gas-chemistry/out/sweeps/S2_flow.csv:8",
+      "kind": "sim",
+      "note": "run 3 plug flow, S2 sweep"
+     },
+     "diff": "+0.0605 s (+1 %)",
+     "within": "yes",
+     "verdict": "Agree within 2 %."
+    },
+    {
+     "quantity": "Gas temperature entering the cell (tube outlet, x = -32 mm)",
+     "x": {
+      "value": 42.06,
+      "unit": "C",
+      "src": "simulation/cfd/out/profiles.csv:754",
+      "kind": "sim",
+      "note": ""
+     },
+     "y": {
+      "value": "run 2's cell field",
+      "unit": "",
+      "src": "simulation/gas-chemistry/README.md:393",
+      "kind": "sim",
+      "note": "run 3 holds the tube's exit gas in run 2's cell temperature bands; no inlet temperature of its own"
+     },
+     "diff": "-",
+     "within": "yes",
+     "verdict": "Consistent: run 3 takes the cell's temperatures from run 2. Run 1's 250 C tube tip (table B) would warm it to 60 to 90 C (run 2's estimate), below any band run 3 counts (100 C and up)."
+    },
+    {
+     "quantity": "Cell: time above 600 C per parcel",
+     "x": {
+      "value": 0.105635678822752,
+      "unit": "s",
+      "src": "simulation/cfd/cell3d/out/summary_base-m4.json:260",
+      "kind": "sim",
+      "note": ""
+     },
+     "y": {
+      "value": 0.105635678822752,
+      "unit": "s",
+      "src": "simulation/gas-chemistry/out/cell/cell_exposure.json:94",
+      "kind": "sim",
+      "note": "600-700 plus 700-750 band"
+     },
+     "diff": "+0 s (+0 %)",
+     "within": "yes",
+     "verdict": "Run 3 took run 2's bands exactly."
+    },
+    {
+     "quantity": "Cell: hold-up (mass of gas over mass flow) at 1200 sccm",
+     "x": {
+      "value": 77.05563545497628,
+      "unit": "s",
+      "src": "simulation/cfd/cell3d/out/summary_base-m4.json:229",
+      "kind": "sim",
+      "note": ""
+     },
+     "y": {
+      "value": 77.05563545497628,
+      "unit": "s",
+      "src": "simulation/gas-chemistry/out/cell/cell_exposure.json:32",
+      "kind": "sim",
+      "note": ""
+     },
+     "diff": "+0 s (+0 %)",
+     "within": "yes",
+     "verdict": "Same file (hash matches)."
+    },
+    {
+     "quantity": "Cell gas volume",
+     "x": {
+      "value": 1.9265,
+      "unit": "L",
+      "src": "simulation/cfd/cell3d/out/summary_base-m4.json:224",
+      "kind": "sim",
+      "note": "meshed domain"
+     },
+     "y": {
+      "value": 1.9,
+      "unit": "L",
+      "src": "simulation/gas-chemistry/README.md:389",
+      "kind": "sim",
+      "note": "quoted from run 2"
+     },
+     "diff": "rounding",
+     "within": "yes",
+     "verdict": "Same domain. See table F for the other volumes in the records."
+    },
+    {
+     "quantity": "Substrate temperature the cell field assumes",
+     "x": {
+      "value": 750.0,
+      "unit": "C",
+      "src": "simulation/cfd/cell3d/out/summary_base-m4.json:5",
+      "kind": "sim",
+      "note": "coupon held at 750 C"
+     },
+     "y": {
+      "value": 750.0,
+      "unit": "C",
+      "src": "simulation/gas-chemistry/out/cell/cell_exposure.json:142",
+      "kind": "sim",
+      "note": ""
+     },
+     "diff": "+0 C (+0 %)",
+     "within": "yes",
+     "verdict": "Same. But run 2 held the button at 800 C, while a 750 C coupon needs about 889 to 924 C (runs 1 and 2, table B): a hotter stage lengthens the cell's hot exposure (not recomputed)."
+    },
+    {
+     "quantity": "Cell pressure",
+     "x": {
+      "value": 101325.0,
+      "unit": "Pa",
+      "src": "simulation/cfd/cell3d/cell_case.py:237",
+      "kind": "sim",
+      "note": ""
+     },
+     "y": {
+      "value": 101325.0,
+      "unit": "Pa",
+      "src": "simulation/gas-chemistry/scripts/pfr.py:28",
+      "kind": "sim",
+      "note": ""
+     },
+     "diff": "0",
+     "within": "yes",
+     "verdict": "Both 1 atm. Run 5 uses 88 kPa (table C): if the cell vents to Provo ambient, every run 2 and run 3 time shrinks by 13 %."
+    }
+   ]
+  },
+  "B": {
+   "title": "Run 2 (CFD) against run 1 (thermal FEA of the cell)",
+   "x": "Run 1",
+   "y": "Run 2",
+   "intro": "Run 1 treats the cell gas as a stagnant conductor (natural convection only as a Raithby-Hollands multiplier on k); run 2 solves the buoyant flow with the stage at fixed temperatures.",
+   "rows": [
+    {
+     "quantity": "Heat from the hot stage to the gas",
+     "x": {
+      "value": 14.4,
+      "unit": "W",
+      "src": "simulation/thermal-fea/out/cell/coarse/byuA_750_bare_RH.json:22",
+      "kind": "hand",
+      "note": "lower bound: run 1's Raithby-Hollands increment 16.0 W over (f-1) = 1.11, BYU A, 750 C set point"
+     },
+     "y": {
+      "value": 111.89604057369999,
+      "unit": "W",
+      "src": "simulation/cfd/cell3d/out/summary_base-m4.json:29",
+      "kind": "sim",
+      "note": "button and stem 66.8, carrier 39.1, coupon 6.0; button 800 C, carrier 720 C"
+     },
+     "diff": "+97.5 W (+677 %)",
+     "within": "no",
+     "verdict": "Run 1 should move. Its stagnant-gas model (+6.4 W for convection at 950 C) cannot carry the plume run 2 resolves (mesh +-1.5 %). Run 2's per-part heat scaled to run 1's part temperatures, (T - 42 C)^1.25: 88 W at the 750 C set point and 115 W at 950 C. Corrected heater power = run 1's power - its own gas share (H2/Ar, >= 14 / 18 W) + that: about 156 W at 750 C and 221 W at 950 C (against 82 and 124 W). At a fixed set point this is an upper estimate (the carrier and coupon would run cooler); holding the substrate temperature instead needs a higher set point and more power."
+    },
+    {
+     "quantity": "Heater button for a 750 C coupon",
+     "x": {
+      "value": 909.288256227758,
+      "unit": "C",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json:193",
+      "kind": "sim",
+      "note": "thermocouple set point, interpolated in run 1's steady cases (hand)"
+     },
+     "y": {
+      "value": 889.3006979024398,
+      "unit": "C",
+      "src": "simulation/cfd/cell3d/out/coupon_conduction_base-m4.json:18",
+      "kind": "sim",
+      "note": "run 2's coupon model, coupon centered as in run 1; 924 C with the coupon at y = 4 mm"
+     },
+     "diff": "-20 C (-2 %)",
+     "within": "yes",
+     "verdict": "Agree within 20 K like for like (run 2's contact and emissivity brackets span 873 to 1069 C, coupon off center). The design's 4 mm offset adds 34 K in run 2. Both are far above the 800 C button run 2's CFD used (README section 6 already says so) and above run 5's 855 C (table C)."
+    },
+    {
+     "quantity": "Gas entering the cell, and the heat the through-flow carries",
+     "x": {
+      "value": "no inflow",
+      "unit": "",
+      "src": "simulation/thermal-fea/README.md:406",
+      "kind": "sim",
+      "note": "stagnant gas; Re about 10 at 1200 sccm"
+     },
+     "y": {
+      "value": 41.85000000000002,
+      "unit": "C",
+      "src": "simulation/cfd/cell3d/out/summary_base-m4.json:6",
+      "kind": "sim",
+      "note": "exhaust 37.5 C: the through-flow takes 0.15 W (mdot cp dT, cp 2158 J/kg K from run 1's handcalc)"
+     },
+     "diff": "-",
+     "within": "yes",
+     "verdict": "Run 1's neglect of the through-flow is justified: it carries well under 1 W. What run 1 misses is the plume inside the cell (row 1)."
+    },
+    {
+     "quantity": "Coupon temperature range, coupon centered on the button",
+     "x": {
+      "value": 74.5,
+      "unit": "K",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json:184",
+      "kind": "sim",
+      "note": "950 C set point, coupon at 779 C"
+     },
+     "y": {
+      "value": 77.60564695719927,
+      "unit": "K",
+      "src": "simulation/cfd/cell3d/out/coupon_conduction_base-m4.json:22",
+      "kind": "sim",
+      "note": "coupon mean 750 C"
+     },
+     "diff": "+3.11 K (+4 %)",
+     "within": "yes",
+     "verdict": "Agree within 4 %. Run 2's statement that the two are 'the same order' holds only for this like-for-like pair."
+    },
+    {
+     "quantity": "Spread over the central 16 mm (forest footprint), coupon centered",
+     "x": {
+      "value": 20.899999999999977,
+      "unit": "K",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json:195",
+      "kind": "sim",
+      "note": "950 C set point, 779 C coupon; 11.8 K at the 750 C set point"
+     },
+     "y": {
+      "value": 48.515251211267355,
+      "unit": "K",
+      "src": "simulation/cfd/cell3d/out/coupon_conduction_base-m4.json:24",
+      "kind": "sim",
+      "note": ""
+     },
+     "diff": "+27.6 K (+132 %)",
+     "within": "no",
+     "verdict": "Neither should be quoted alone for REQ-301 (10 K band): the two stage models differ in how the button heats the carrier (run 1: a 1.35 mm gas-filled recess and a rim contact; run 2: full-face contact at 1500 W/m2K). POC-302's carrier thermocouples decide."
+    },
+    {
+     "quantity": "Coupon position (y, toward the viewport)",
+     "x": {
+      "value": 0.0,
+      "unit": "mm",
+      "src": "simulation/thermal-fea/cell/geometry.py:237",
+      "kind": "sim",
+      "note": "centered"
+     },
+     "y": {
+      "value": 4.0,
+      "unit": "mm",
+      "src": "simulation/cfd/README.md:428",
+      "kind": "sim",
+      "note": "as in design/growth/cad/model.py (forest at y = 4)"
+     },
+     "diff": "4 mm",
+     "within": "no",
+     "verdict": "Run 1 should move (or say so): the design puts the coupon 4 mm toward the viewport, which run 2 finds widens the coupon range from 78 to 172 K and raises the button 34 K. Run 1's 21 K footprint spread is for a centered coupon."
+    },
+    {
+     "quantity": "Quartz tube tip temperature (gas side of the cell inlet)",
+     "x": {
+      "value": 249.8,
+      "unit": "C",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json:124",
+      "kind": "sim",
+      "note": "950 C set point, irradiated by the stage, preheater off"
+     },
+     "y": {
+      "value": 41.85000000000002,
+      "unit": "C",
+      "src": "simulation/cfd/README.md:439",
+      "kind": "sim",
+      "note": "fixed wall in the cell CFD"
+     },
+     "diff": "-208 C (-83 %)",
+     "within": "no (bounded)",
+     "verdict": "Run 2 already bounds it: 60 to 90 C gas in the tube's last 25 mm. No design consequence."
+    },
+    {
+     "quantity": "Cell walls (cross)",
+     "x": {
+      "value": 52.1,
+      "unit": "C",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json:36",
+      "kind": "sim",
+      "note": "range 29-112 C"
+     },
+     "y": {
+      "value": 29.850000000000023,
+      "unit": "C",
+      "src": "simulation/cfd/README.md:438",
+      "kind": "sim",
+      "note": "fixed"
+     },
+     "diff": "-22.2 C (-43 %)",
+     "within": "no (small effect)",
+     "verdict": "Run 2's fixed walls are 22 K below run 1's mean; plume speed scales with the root of the stage-to-wall difference (1.5 %). No change needed."
+    },
+    {
+     "quantity": "Viewport glass",
+     "x": {
+      "value": 90.0,
+      "unit": "C",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json:201",
+      "kind": "sim",
+      "note": "min 46 C"
+     },
+     "y": {
+      "value": 49.85000000000002,
+      "unit": "C",
+      "src": "simulation/cfd/README.md:439",
+      "kind": "sim",
+      "note": "fixed"
+     },
+     "diff": "-40.1 C (-45 %)",
+     "within": "no (small effect)",
+     "verdict": "Affects only the purge study's near-window buoyancy; the purged-sleeve verdict (below 1e-6) has decades of margin."
+    },
+    {
+     "quantity": "Film coefficient on the coupon top (referred to the 42 C inlet gas)",
+     "x": {
+      "value": null,
+      "unit": "",
+      "src": "simulation/thermal-fea/README.md:57",
+      "kind": "sim",
+      "note": "run 1 uses gas conduction, not a film coefficient"
+     },
+     "y": {
+      "value": 20.81485,
+      "unit": "W/m2K",
+      "src": "simulation/cfd/cell3d/out/htc_base-m4.csv",
+      "kind": "sim",
+      "note": "face mean; carrier 24.4 W/m2K"
+     },
+     "diff": "n/a",
+     "within": "n/a",
+     "verdict": "Run 1's hand calculation (`simulation/thermal-fea/out/handcalc/handcalc.json`, stage_loss) puts 69 W into the gas at 750 C in BYU A (with Raithby-Hollands, walls at 47 C, `simulation/thermal-fea/handcalc.py:115`), 27 W/m2K over its 36 cm2: the same size as run 2's. Run 1's FEA uses neither, which is row 1's gap."
+    },
+    {
+     "quantity": "KF O-ring on the quartz tube",
+     "x": {
+      "value": 31.5,
+      "unit": "C",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json:222",
+      "kind": "sim",
+      "note": "preheater off"
+     },
+     "y": {
+      "value": 50.0,
+      "unit": "C",
+      "src": "simulation/cfd/README.md:62",
+      "kind": "sim",
+      "note": "30 to 50 C, preheater at 600 to 1000 C"
+     },
+     "diff": "+18.5 C (+59 %)",
+     "within": "yes",
+     "verdict": "Both far below the 204 to 210 C FKM ratings (run 10). Agree."
+    },
+    {
+     "quantity": "Tube outlet position",
+     "x": {
+      "value": -32.0,
+      "unit": "mm",
+      "src": "simulation/thermal-fea/cell/geometry.py:190",
+      "kind": "sim",
+      "note": "-44/2 - 10"
+     },
+     "y": {
+      "value": -32.0,
+      "unit": "mm",
+      "src": "simulation/cfd/out/profiles.csv:754",
+      "kind": "sim",
+      "note": ""
+     },
+     "diff": "0",
+     "within": "yes",
+     "verdict": "Same geometry."
+    }
+   ]
+  },
+  "C": {
+   "title": "Run 1 (thermal FEA) against run 5 (power and utilities)",
+   "x": "Run 1",
+   "y": "Run 5",
+   "intro": "Run 5's 750 C is a substrate temperature (its table's `t_sub_c`, button 855 C); run 1's 750 and 950 C are heater thermocouple set points (substrate 638 and 779 C). Rows compare at the same substrate temperature by interpolating run 1's steady cases.",
+   "rows": [
+    {
+     "quantity": "What '750 C' means",
+     "x": {
+      "value": "set point (thermocouple)",
+      "unit": "",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_750_bare.json:25",
+      "kind": "sim",
+      "note": "substrate 638 C"
+     },
+     "y": {
+      "value": "substrate",
+      "unit": "",
+      "src": "simulation/power-utilities/out/stage_heater_nominal.json:283",
+      "kind": "sim",
+      "note": "button 855 C"
+     },
+     "diff": "-",
+     "within": "-",
+     "verdict": "Different quantities: compare at equal substrate temperature (next rows). Recipes, REQ-301 and run 2 mean the substrate."
+    },
+    {
+     "quantity": "Stage power to hold a 750 C substrate",
+     "x": {
+      "value": 115.56399288256227,
+      "unit": "W",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_{550,750,950,1100,1200}_bare.json",
+      "kind": "sim",
+      "note": "H2/Ar 60/40, set point 909 C, interpolated here"
+     },
+     "y": {
+      "value": 123.60423816665856,
+      "unit": "W",
+      "src": "simulation/power-utilities/out/stage_heater_nominal.json:267",
+      "kind": "sim",
+      "note": "Ar 400/H2 200/C2H4 100; BYU-type 1200 sccm: 146 W"
+     },
+     "diff": "+8.04 W (+7 %)",
+     "within": "yes (between themselves)",
+     "verdict": "Agree within 7 % on different gases, but both rest on weak convection (run 5's gas share 25%; run 1 stagnant). With run 2's convection (table B): about 208 W (uncertain both ways, see table B)."
+    },
+    {
+     "quantity": "Supply current for a 750 C substrate",
+     "x": {
+      "value": 12.334856961328558,
+      "unit": "A",
+      "src": "simulation/validation-data/thermal/part_ratings_compiled.csv:56",
+      "kind": "hand",
+      "note": "run 1's 116 W through HeatWave's R(T) at 909 C"
+     },
+     "y": {
+      "value": 12.862459298014947,
+      "unit": "A",
+      "src": "simulation/power-utilities/out/stage_heater_nominal.json:272",
+      "kind": "sim",
+      "note": ""
+     },
+     "diff": "+0.528 A (+4 %)",
+     "within": "yes",
+     "verdict": "Both exceed G84's 10 A. With run 2's convection: about 208 W and 16.5 A (interpolated between the corrected 750 and 950 C set points); a 950 C substrate (set point 1192 C; run 1's 191 W, 317 W with run 2's convection): 18.1 A at 17.6 V. Run 5's 20 V 20 A supply covers all; the BeCu connector's 20 A rating too; HeatWave's 9.5 A (vacuum, 1200 C) does not, so the button's current limit is the open question."
+    },
+    {
+     "quantity": "Where the BOM's 10 A supply runs out (substrate temperature)",
+     "x": {
+      "value": 585.8325,
+      "unit": "C",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_{550,750,950,1100,1200}_bare.json",
+      "kind": "hand",
+      "note": "run 1's power meets 10 A x R(T) at a 681 C set point; 10.7 A needed at the 750 C set point"
+     },
+     "y": {
+      "value": 480.0,
+      "unit": "C",
+      "src": "simulation/power-utilities/out/output.json:66",
+      "kind": "sim",
+      "note": "stalls"
+     },
+     "diff": "-106 C (-18 %)",
+     "within": "no",
+     "verdict": "Run 5's model loses more heat at low temperature than run 1's, so it stalls about 100 K lower; both say G84 (Z20-10-U) cannot hold REQ-301's 750 C substrate, so the disagreement changes no decision."
+    },
+    {
+     "quantity": "Button (thermocouple) minus substrate at a 750 C substrate",
+     "x": {
+      "value": 159.28825622775798,
+      "unit": "K",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_{550,750,950,1100,1200}_bare.json",
+      "kind": "sim",
+      "note": "1.35 mm gas-filled recess; interpolated here"
+     },
+     "y": {
+      "value": 104.59878658673404,
+      "unit": "K",
+      "src": "simulation/power-utilities/out/stage_heater_nominal.json:266",
+      "kind": "sim",
+      "note": "flat face, gas gap 0.10 mm (simulation/power-utilities/model/stage_heater.py:73)"
+     },
+     "diff": "-54.7 K (-34 %)",
+     "within": "no",
+     "verdict": "Run 5 should move: its gap (0.10 mm, 0.02 to 0.5) leaves out the button's 1.35 mm recess that run 1 found carries most of the drop; run 2's coupon model gives 139 K centered and 174 K at y = 4 mm. Corrected button for a 750 C substrate: about 909 C. Effect on current small (R rises 1 %)."
+    },
+    {
+     "quantity": "Button for a 900 C substrate (REQ-312 infiltration)",
+     "x": {
+      "value": 1121.8617771509169,
+      "unit": "C",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_{550,750,950,1100,1200}_bare.json",
+      "kind": "sim",
+      "note": "H2/Ar 60/40, 170 W; interpolated here"
+     },
+     "y": {
+      "value": 1123.4052455327583,
+      "unit": "C",
+      "src": "simulation/power-utilities/out/stage_heater_nominal.json:518",
+      "kind": "sim",
+      "note": "Ar/C2H4, 139 W"
+     },
+     "diff": "+1.54 C (+0 %)",
+     "within": "yes",
+     "verdict": "Agree within 2 K at 900 C (run 5's low-conductivity Ar/C2H4 widens its gap drop), 78 K under the button's 1200 C rating."
+    },
+    {
+     "quantity": "Heat to the cooling water at a 750 C substrate (hold)",
+     "x": {
+      "value": 63.86896085409252,
+      "unit": "W",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_{550,750,950,1100,1200}_bare.json",
+      "kind": "sim",
+      "note": "bare coil, interpolated here"
+     },
+     "y": {
+      "value": 105.06360244165977,
+      "unit": "W",
+      "src": "simulation/power-utilities/out/run_model.json:13",
+      "kind": "sim",
+      "note": "0.85 x 124 W; peak in run_model 105 W"
+     },
+     "diff": "+41.2 W (+64 %)",
+     "within": "no",
+     "verdict": "Run 5 should move its share: run 1's coil takes 55% of the heater power (bare; 55% at 950 C), not 0.75 to 0.95; the rest leaves the cell's outside to the room."
+    },
+    {
+     "quantity": "Chiller (IF-13) rating each run recommends",
+     "x": {
+      "value": 150.0,
+      "unit": "W",
+      "src": "simulation/thermal-fea/README.md:20",
+      "kind": "sim",
+      "note": "covers 129 W worst case"
+     },
+     "y": {
+      "value": 200.0,
+      "unit": "W",
+      "src": "simulation/power-utilities/README.md:198",
+      "kind": "sim",
+      "note": "covers 127 W peak"
+     },
+     "diff": "+50 W (+33 %)",
+     "within": "no (if run 2 is right)",
+     "verdict": "Run 1's 150 W should move. With run 2's convection the heater power rises to about 287 W for a 900 C substrate (REQ-312, 30 to 120 min) and 317 W for 950 C (REQ-301's top); at run 1's coil shares (55% bare to 68%, four turns on the stage arm) the water takes 159 to 197 W and 175 to 217 W. Run 5's 200 W (the integration pass's IF-13 figure) is at its limit; about 250 W at 20 C leaves margin, or POC-302 measures the stage's convective loss first."
+    },
+    {
+     "quantity": "Stage heat capacity (first column: hand calculation from run 4's CAD masses)",
+     "x": {
+      "value": 33.4,
+      "unit": "J/K",
+      "src": "simulation/structural/out/masses.md:55",
+      "kind": "hand",
+      "note": "button, carrier, clamps, screws, coupon from run 4's CAD masses x cp near 700 C (alumina, quartz 1.1; steel 0.55 J/g K); plate and posts add 52 J/K more"
+     },
+     "y": {
+      "value": 27.0,
+      "unit": "J/K",
+      "src": "simulation/power-utilities/model/stage_heater.py:81",
+      "kind": "hand",
+      "note": "20 to 35 J/K, agent-proposed"
+     },
+     "diff": "-6.4 J/K (-19 %)",
+     "within": "partly",
+     "verdict": "The button-plus-carrier lump is at the top of run 5's range; the plate and posts (in run 1's model, not run 5's) double it and set the slow tail of the cool-down (next rows)."
+    },
+    {
+     "quantity": "Cool-down, heater off in Ar: time to 200 C",
+     "x": {
+      "value": 10.0,
+      "unit": "min",
+      "src": "simulation/thermal-fea/out/cell/transients.json:62",
+      "kind": "sim",
+      "note": "from the 950 C set point (779 C substrate)"
+     },
+     "y": {
+      "value": 5.331999999999994,
+      "unit": "min",
+      "src": "simulation/power-utilities/out/timeseries_run_fast.csv:188",
+      "kind": "sim",
+      "note": "from the 750 C substrate, 1000 sccm Ar"
+     },
+     "diff": "-4.67 min (-47 %)",
+     "within": "no",
+     "verdict": "Run 5's lump cools about twice as fast once the stage is below about 300 C."
+    },
+    {
+     "quantity": "Cool-down: time to 100 C",
+     "x": {
+      "value": 24.0,
+      "unit": "min",
+      "src": "simulation/thermal-fea/out/cell/transients.json:64",
+      "kind": "sim",
+      "note": ""
+     },
+     "y": {
+      "value": 8.831999999999994,
+      "unit": "min",
+      "src": "simulation/power-utilities/out/timeseries_run_fast.csv:209",
+      "kind": "sim",
+      "note": ""
+     },
+     "diff": "-15.2 min (-63 %)",
+     "within": "no",
+     "verdict": "Run 5 should move (it lumps 27 J/K; run 1 resolves the posts, plate and shield that feed heat back)."
+    },
+    {
+     "quantity": "Cool-down: time to 50 C (the recipe's unload condition, REQ-310)",
+     "x": {
+      "value": 43.51344711739277,
+      "unit": "min",
+      "src": "simulation/thermal-fea/out/cell/coarse/cooldown_950_ar_dt30.json",
+      "kind": "hand",
+      "note": "run 1's tail extrapolated (tau 19.9 min; 77.8 C at 30 min)"
+     },
+     "y": {
+      "value": 13.665999999999997,
+      "unit": "min",
+      "src": "simulation/power-utilities/out/timeseries_run_fast.csv:238",
+      "kind": "sim",
+      "note": "recipe until below 50 C (simulation/power-utilities/model/run_model.py:145)"
+     },
+     "diff": "-29.8 min (-69 %)",
+     "within": "no",
+     "verdict": "Run 5 should move: the cool step is set by the stage, not by the 14.1 min purge-out. Run 1's stagnant gas makes its tail slow by an unknown amount (natural convection in Ar is left out); the two runs bracket the step."
+    },
+    {
+     "quantity": "REQ-310 cell time per run (limit 45 min)",
+     "x": {
+      "value": 71.35011378405943,
+      "unit": "min",
+      "src": "simulation/thermal-fea/out/cell/coarse/cooldown_950_ar_dt30.json",
+      "kind": "hand",
+      "note": "run 5's cycle with run 1's cool-down to 50 C; 52 min if the robot may pick at 100 C; 45 min needs a pick at 129 C (17.2 min of cooling)"
+     },
+     "y": {
+      "value": 41.916666666666664,
+      "unit": "min",
+      "src": "simulation/power-utilities/out/run_model.json:302",
+      "kind": "sim",
+      "note": "cool step 14.1 min; 10.5% of samples over 45 min"
+     },
+     "diff": "-29.4 min (-41 %)",
+     "within": "no",
+     "verdict": "With run 1's cool-down REQ-310 fails by 7 to 26 min (pick at 100 or 50 C) unless the robot may pick at about 129 C or hotter, or the stage is cooled (gas jet, lighter carrier, cooled posts). Natural convection in Ar, which run 1 leaves out, would have to make the cool-down 2.5 times faster than run 1's for a 50 C pick, or 1.4 times for a 100 C pick; a heater-off cool-down in POC-302 settles it. Run 1 starts 29 K hotter (779 C substrate), worth under a minute. The unload limit (envelope `robot_pick_below_C` 60, a placeholder; overview question 91) is the number to settle."
+    },
+    {
+     "quantity": "Heat step: the recipe file against run 5's S8 cycle (REQ-301 ramp, REQ-310 growth)",
+     "x": {
+      "value": "20 C/min ramp, 15 min growth",
+      "unit": "",
+      "src": "control/recipes/baseline-grow-and-indent.yaml:27",
+      "kind": "design",
+      "note": "run 5's baseline cycle with these steps: 89.4 min in the cell"
+     },
+     "y": {
+      "value": "150 C/min ramp, 10 min growth",
+      "unit": "",
+      "src": "simulation/power-utilities/model/run_model.py:202",
+      "kind": "sim",
+      "note": "S8 heat step 5.83 min (ramp plus 60 s settle); cycle 41.9 min"
+     },
+     "diff": "-",
+     "within": "no",
+     "verdict": "The recipe file should move to S8's steps: its 20 C/min is under REQ-301's 100 C/min and its 15 min growth (`control/recipes/baseline-grow-and-indent.yaml:34`) over REQ-310's 10 min, and it still names the furnace boat. Run 1 supports S8's settle: its substrate is within 5 K of steady at 600 s, the first output after its 100 C/min ramp ends."
+    },
+    {
+     "quantity": "Cell pressure",
+     "x": {
+      "value": 101325.0,
+      "unit": "Pa",
+      "src": "simulation/thermal-fea/literature/properties.yaml:2718",
+      "kind": "sim",
+      "note": "gas tables"
+     },
+     "y": {
+      "value": 88000.0,
+      "unit": "Pa",
+      "src": "simulation/power-utilities/model/stage_heater.py:66",
+      "kind": "sim",
+      "note": "Provo ambient plus the check valve"
+     },
+     "diff": "-1.33e+04 Pa (-13 %)",
+     "within": "no",
+     "verdict": "The records decide, and they disagree with the BOM: REQ-306 says 760 Torr by default (`requirements/requirements.yaml:341`) and REQ-301 1 atm, but the downstream pressure valve G46 is an option at quantity 0 (`bom/bom.csv:83`), so the cell vents through the check valve at about 88 kPa, as run 5 assumes. If G46 is built, run 5 should move: its purge-out at 1000 sccm lengthens from 14.1 to 16.2 min and its cycle from 41.9 to 44.0 min. If the cell runs at ambient, REQ-306 should say so and runs 2 and 3 move: residence and hold-up times shrink 13% (REQ-302's 0.66 s becomes 0.58 s; the hold-up 77 s becomes 67 s) and run 3's partial pressures by the same factor. Run 1's temperatures barely change (gas conduction does not depend on pressure)."
+    },
+    {
+     "quantity": "Stage cools below 60 C after a mains loss (REQ-932 UPS)",
+     "x": {
+      "value": 37.44623514216271,
+      "unit": "min",
+      "src": "simulation/thermal-fea/out/cell/coarse/cooldown_950_ar_dt30.json",
+      "kind": "hand",
+      "note": "run 1's tail extrapolated"
+     },
+     "y": {
+      "value": 12.0,
+      "unit": "min",
+      "src": "simulation/power-utilities/README.md:53",
+      "kind": "sim",
+      "note": ""
+     },
+     "diff": "-25.4 min (-68 %)",
+     "within": "no",
+     "verdict": "Run 5 should move; the UPS hold times (1.3 to 3.6 h at end of life with margin, `simulation/power-utilities/out/run_model.json:1538`) still exceed it, so no change to SF12."
+    }
+   ]
+  },
+  "D": {
+   "title": "Run 1 temperatures into run 4 (structural): thermal growth and drift",
+   "x": "Run 1 / hand",
+   "y": "Run 4",
+   "intro": "Run 4 applied no thermal load; it lists thermal drift as not modeled and asks run 1 for it. Estimated here from run 1's part temperatures (steady means and the heat-up history of part maxima, scaled to means by each part's steady mean-to-max ratio) and run 10's expansion coefficients.",
+   "rows": [
+    {
+     "quantity": "Thermal loads applied in the structural model",
+     "x": {
+      "value": "not applicable",
+      "unit": "",
+      "src": "-",
+      "kind": "sim",
+      "note": ""
+     },
+     "y": {
+      "value": "none",
+      "unit": "",
+      "src": "simulation/structural/README.md:227",
+      "kind": "sim",
+      "note": ""
+     },
+     "diff": "-",
+     "within": "-",
+     "verdict": "Run 4 should add the drift below to its imaging budget (or run 1 to its hand-off)."
+    },
+    {
+     "quantity": "Substrate rise relative to the cross center, steady 950 C set point",
+     "x": {
+      "value": 210.15246294200193,
+      "unit": "um",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json:146",
+      "kind": "hand",
+      "note": "posts 154, stem 57, button 54 up; -Z arm 68 down; CTE +-11 %"
+     },
+     "y": {
+      "value": null,
+      "unit": "",
+      "src": "-",
+      "kind": "sim",
+      "note": "not modeled"
+     },
+     "diff": "-",
+     "within": "-",
+     "verdict": "Each run moves the forest's base about a quarter of a millimeter relative to the cell, and hence relative to a reference edge on the cell (run 4's handoff No. 8)."
+    },
+    {
+     "quantity": "Substrate drift during a 10 min growth step (S8 cycle)",
+     "x": {
+      "value": 7.728016265603912,
+      "unit": "um",
+      "src": "simulation/thermal-fea/out/cell/coarse/heatup_950_dt20.json",
+      "kind": "hand",
+      "note": "t = 857 to 1457 s of run 1's heat-up; 0.6 um/min mid-window; 9 um and 0.8 um/min if the posts follow their slow foot"
+     },
+     "y": {
+      "value": 2.0,
+      "unit": "um",
+      "src": "requirements/requirements.yaml:561",
+      "kind": "design",
+      "note": "REQ-401, 1 sigma"
+     },
+     "diff": "3.9 to 4.4 x REQ-401",
+     "within": "no",
+     "verdict": "Against REQ-401's 2 um the drift is 3.9 to 4.4 times too large if height is read against a cell-fixed reference; it cancels if the forest's base (the coupon's top edge) is in every frame. REQ-405 (0.5 um over the first 5 um): 0.6 to 0.8 um per minute uses the 0.5 um within a minute of incubation. Run 4's reference edge should be on the carrier or coupon, not the cell. The drift is largest during the ramp (213 um in the first 10 min)."
+    },
+    {
+     "quantity": "Cell stand vertical growth (camera on the deck vs on the stands)",
+     "x": {
+      "value": 55.888690000000004,
+      "unit": "um",
+      "src": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json:99",
+      "kind": "hand",
+      "note": "260 mm 6061, top at 41 C (the KF adapters; upper bound, stands not in run 1)"
+     },
+     "y": {
+      "value": "camera carried by the stands",
+      "unit": "",
+      "src": "simulation/structural/HANDOFF.md:26",
+      "kind": "sim",
+      "note": "run 4's recommendation"
+     },
+     "diff": "-",
+     "within": "-",
+     "verdict": "Common to cell and a stand-carried camera, so run 4's choice removes it; a deck-mounted camera would see it, 8.9 um of it during the 10 min growth (the adapters warm 3.0 K then; run 1's heat-up). A stand-carried bracket grows 2.3 um per K per 100 mm of 6061 between the cradle and the camera's axis, so it must change by well under 1 K during a growth, or the height is read against the coupon's edge (run 4's hand-off No. 9; bracket geometry not drawn yet)."
+    },
+    {
+     "quantity": "Furnace bore axis against the cell axis (0.5 mm tube clearance)",
+     "x": {
+      "value": 88.64352559718378,
+      "unit": "um",
+      "src": "simulation/power-utilities/out/furnace_nominal.json:110",
+      "kind": "hand",
+      "note": "furnace body and 1/2 in. platform rise 145 um (shell 61 C, run 5; platform 11 um) minus the stand's 56 um; upper bound"
+     },
+     "y": {
+      "value": 309.4619997327007,
+      "unit": "um",
+      "src": "simulation/structural/out/checks.json:270",
+      "kind": "sim",
+      "note": "500 N collision, recommended bench"
+     },
+     "diff": "sum 398 of 500 um",
+     "within": "yes (margin shrinks)",
+     "verdict": "Sum 398 um against 500 um: still clear on the recommended bench, about 102 um left. The furnace stays hot all day, so this offset is set once; the shims (+-4.5 mm, `design/growth/cad/groups/frame.py:392`) should be set with the furnace hot. As designed (0.71 mm collision) it fails anyway."
+    },
+    {
+     "quantity": "Furnace mass",
+     "x": {
+      "value": 18.0,
+      "unit": "kg",
+      "src": "cad/library/mti/OTF-1200X-S/RECONSTRUCTION.md:22",
+      "kind": "pub",
+      "note": "MTI manual, S50-LVT (same family); also run 5's furnace.py"
+     },
+     "y": {
+      "value": 35.0,
+      "unit": "kg",
+      "src": "simulation/structural/out/masses.md:8",
+      "kind": "pub",
+      "note": "MTI product page, used by run 4"
+     },
+     "diff": "+17 kg (+94 %)",
+     "within": "no",
+     "verdict": "Run 4's 35 kg is the maker's page for this model; the CAD library and run 5 still say 18 kg. Only run 5's heat-up and cool-down of the shell (5000 J/K, `simulation/power-utilities/model/furnace.py:45`) would change; holding power does not. Update the CAD library (run 4's handoff No. 20)."
+    }
+   ]
+  },
+  "E": {
+   "title": "Run 5 (power) against run 4 (structural) and run 10 (validation data)",
+   "x": "Run 5",
+   "y": "Run 4 / Run 10",
+   "intro": "",
+   "rows": [
+    {
+     "quantity": "Scroll pump model and line frequency",
+     "x": {
+      "value": "Agilent IDP-3 (IDP3B01)",
+      "unit": "",
+      "src": "simulation/power-utilities/data/devices.csv:4",
+      "kind": "pub",
+      "note": "115 V 60 Hz, 2.0 A running"
+     },
+     "y": {
+      "value": "3200 rpm (53.3 Hz)",
+      "unit": "",
+      "src": "simulation/structural/README.md:150",
+      "kind": "pub",
+      "note": "IDP-3 manual, 60 Hz"
+     },
+     "diff": "none",
+     "within": "yes",
+     "verdict": "Same pump on 60 Hz mains; 53.3 Hz forcing is consistent with run 5's 115 V 60 Hz nameplate."
+    },
+    {
+     "quantity": "HeatWave 102746 vacuum operating points (800, 1000, 1200 C)",
+     "x": {
+      "value": "49.8, 64.1, 88.4",
+      "unit": "W",
+      "src": "simulation/power-utilities/model/stage_heater.py:54",
+      "kind": "pub",
+      "note": ""
+     },
+     "y": {
+      "value": "49.8, 64.1, 88.4",
+      "unit": "W",
+      "src": "simulation/validation-data/thermal/part_ratings_compiled.csv:56",
+      "kind": "pub",
+      "note": ""
+     },
+     "diff": "0",
+     "within": "yes",
+     "verdict": "Identical (run 10 checked 10 of 10). Run 5's fit is within 3.0 % (`simulation/power-utilities/out/stage_heater_checks.json:15`); run 1's vacuum check runs hot (96.2 W at 1000 C, `simulation/thermal-fea/out/cell/coarse/vacuum_1000_button.json`) unless the alumina emissivity is about 0.24, so run 1's powers are upper bounds on radiation; its emissivity-0.30 cell case is 8.8 W lower at the 950 C set point."
+    },
+    {
+     "quantity": "Stage current against the inline connector (G11b) and heater rating",
+     "x": {
+      "value": 12.862459298014947,
+      "unit": "A",
+      "src": "simulation/power-utilities/out/stage_heater_nominal.json:272",
+      "kind": "sim",
+      "note": "BYU-type 1200 sccm 14.1 A; infiltration 900 C 12.3 A"
+     },
+     "y": {
+      "value": 20.0,
+      "unit": "A",
+      "src": "simulation/validation-data/thermal/part_ratings_compiled.csv:67",
+      "kind": "pub",
+      "note": "BeCu connector; heater rated 1200 C (simulation/validation-data/thermal/part_ratings_compiled.csv:54)"
+     },
+     "diff": "7.1 A margin",
+     "within": "yes",
+     "verdict": "Under the connector's rating (30 % margin at the BYU-type flow; with run 2's convection 16.5 A for a 750 C substrate and 18.1 A for 950 C, 17 and 10 % margin; the feedthrough's power pins (G12) are also rated 20 A, `simulation/validation-data/thermal/part_ratings_compiled.csv:71`); the button element's own current limit is not published (HeatWave's 9.5 A at 1200 C is for vacuum)."
+    },
+    {
+     "quantity": "Furnace holding power at 750 C",
+     "x": {
+      "value": 188.83732870535945,
+      "unit": "W",
+      "src": "simulation/power-utilities/out/furnace_nominal.json:73",
+      "kind": "sim",
+      "note": ""
+     },
+     "y": {
+      "value": "162 to 324",
+      "unit": "W",
+      "src": "simulation/power-utilities/README.md:125",
+      "kind": "hand",
+      "note": "no MTI figure; run 5's check against Carbolite's holding ratios scaled to the MTI"
+     },
+     "diff": "-",
+     "within": "-",
+     "verdict": "No second model of the furnace in the wave; only its gas load can be checked (next row)."
+    },
+    {
+     "quantity": "Furnace gas load: 1200 sccm BYU A heated to 750 C",
+     "x": {
+      "value": 31.353304184884447,
+      "unit": "W",
+      "src": "simulation/power-utilities/model/run_model.py:303",
+      "kind": "hand",
+      "note": "run 5's formula (constant molar cp) applied here to BYU A"
+     },
+     "y": {
+      "value": 35.32616608229548,
+      "unit": "W",
+      "src": "simulation/cfd/cell3d/out/summary_base-m4.json:13",
+      "kind": "hand",
+      "note": "run 2's mass flow x run 1's cp(T) for BYU A, integrated from room to 750 C"
+     },
+     "diff": "+3.97 W (+13 %)",
+     "within": "yes",
+     "verdict": "Agree within 13% (ethylene's cp rises with temperature). Either adds 17% to 19% to the furnace's 750 C hold; the gas gives the heat up again before the cell (run 2: 42 C at the tube outlet), so it is furnace and tube load, not cell or chiller load."
+    }
+   ]
+  },
+  "F": {
+   "title": "Cell gas volume in the records",
+   "x": "Value",
+   "y": "Where",
+   "intro": "Volumes for the cell (with or without lines) that different files use.",
+   "rows": [
+    {
+     "quantity": "run 2 CFD domain: cross, gate nipple to the closed gate, top nipple, exhaust adapter; stage and tube removed",
+     "x": {
+      "value": 1.9265,
+      "unit": "L",
+      "src": "simulation/cfd/cell3d/out/summary_base-m4.json:224",
+      "kind": "sim",
+      "note": ""
+     },
+     "y": {
+      "value": "",
+      "unit": "",
+      "src": "simulation/cfd/cell3d/out/summary_base-m4.json:224",
+      "kind": "sim",
+      "note": ""
+     },
+     "diff": "1.00 x run 2",
+     "within": "-",
+     "verdict": "Cell only, as meshed: right for the plume, hold-up and switching."
+    },
+    {
+     "quantity": "run 3, from run 2",
+     "x": {
+      "value": 1.9,
+      "unit": "L",
+      "src": "simulation/gas-chemistry/README.md:389",
+      "kind": "sim",
+      "note": ""
+     },
+     "y": {
+      "value": "",
+      "unit": "",
+      "src": "simulation/gas-chemistry/README.md:389",
+      "kind": "sim",
+      "note": ""
+     },
+     "diff": "0.99 x run 2",
+     "within": "-",
+     "verdict": "Same as run 2."
+    },
+    {
+     "quantity": "run 5's purge-out (6 volumes), = IF-12's text",
+     "x": {
+      "value": 2.92,
+      "unit": "L",
+      "src": "simulation/power-utilities/model/run_model.py:165",
+      "kind": "design",
+      "note": ""
+     },
+     "y": {
+      "value": "",
+      "unit": "",
+      "src": "simulation/power-utilities/model/run_model.py:165",
+      "kind": "design",
+      "note": ""
+     },
+     "diff": "1.52 x run 2",
+     "within": "-",
+     "verdict": "Consistent with run 2: 1.93 L plus the gate valve body, preheat tube, tee and lines (IF-12's components) is about 2.9 L. Keep for REQ-310's purge-out."
+    },
+    {
+     "quantity": "IF-12 text: cross 1.48, gate valve 0.60, tube 0.25, exhaust 0.20, top 0.10, lines 0.3",
+     "x": {
+      "value": 2.92,
+      "unit": "L",
+      "src": "docs/interfaces.md:209",
+      "kind": "design",
+      "note": ""
+     },
+     "y": {
+      "value": "",
+      "unit": "",
+      "src": "docs/interfaces.md:209",
+      "kind": "design",
+      "note": ""
+     },
+     "diff": "1.52 x run 2",
+     "within": "-",
+     "verdict": "The component estimate; keep."
+    },
+    {
+     "quantity": "safety README",
+     "x": {
+      "value": 2.95,
+      "unit": "L",
+      "src": "design/safety/README.md:216",
+      "kind": "design",
+      "note": ""
+     },
+     "y": {
+      "value": "",
+      "unit": "",
+      "src": "design/safety/README.md:216",
+      "kind": "design",
+      "note": ""
+     },
+     "diff": "1.53 x run 2",
+     "within": "-",
+     "verdict": "Within 1 % of IF-12's 2.92 L; keep."
+    },
+    {
+     "quantity": "IF-12 table, DEC-983: the purge calculation",
+     "x": {
+      "value": 4.31,
+      "unit": "L",
+      "src": "docs/interfaces.md:35",
+      "kind": "design",
+      "note": ""
+     },
+     "y": {
+      "value": "",
+      "unit": "",
+      "src": "docs/interfaces.md:35",
+      "kind": "design",
+      "note": ""
+     },
+     "diff": "2.24 x run 2",
+     "within": "-",
+     "verdict": "A conservative bound (1.48 x IF-12's component sum) for the flammable-gas purge; fine for safety, but state that REQ-310's cycle uses 2.92 L (run 5: 48.7 min with 4.31 L)."
+    },
+    {
+     "quantity": "control envelope: placeholder for a 46 mm x 1 m hot-wall tube",
+     "x": {
+      "value": 1.66,
+      "unit": "L",
+      "src": "control/envelope.yaml:38",
+      "kind": "design",
+      "note": ""
+     },
+     "y": {
+      "value": "",
+      "unit": "",
+      "src": "control/envelope.yaml:38",
+      "kind": "design",
+      "note": ""
+     },
+     "diff": "0.86 x run 2",
+     "within": "-",
+     "verdict": "Should move to IF-12's value (the hot-wall tube is gone)."
+    },
+    {
+     "quantity": "REQ-306 leak-rate conversion",
+     "x": {
+      "value": 1.2,
+      "unit": "L",
+      "src": "requirements/requirements.yaml:343",
+      "kind": "design",
+      "note": ""
+     },
+     "y": {
+      "value": "",
+      "unit": "",
+      "src": "requirements/requirements.yaml:343",
+      "kind": "design",
+      "note": ""
+     },
+     "diff": "0.62 x run 2",
+     "within": "-",
+     "verdict": "Should move to the cell's volume (it sizes the leak check)."
+    }
+   ]
+  }
+ },
+ "hand_calculations": {
+  "run1_interpolated_750C_substrate": {
+   "basis": "linear interpolation of run 1's H2/Ar 60/40 steady cases (set points 550-1200 C) in substrate temperature",
+   "set_point_C": 909.288256227758,
+   "heater_W": 115.56399288256227,
+   "coil_W": 63.86896085409252,
+   "set_point_for_900C_substrate_C": 1121.8617771509169,
+   "heater_for_900C_substrate_W": 169.8878420310296,
+   "sources": [
+    "simulation/thermal-fea/out/cell/coarse/h2ar60_550_bare.json",
+    "simulation/thermal-fea/out/cell/coarse/h2ar60_750_bare.json",
+    "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json",
+    "simulation/thermal-fea/out/cell/coarse/h2ar60_1100_bare.json",
+    "simulation/thermal-fea/out/cell/coarse/h2ar60_1200_bare.json"
+   ]
+  },
+  "run1_cooldown_extrapolation": {
+   "basis": "least-squares fit of ln(T - 22 C) against t over run 1's cool-down history from 18 to 30 min (Ar, heater off, from the 950 C set point), extrapolated",
+   "tau_min": 19.867637705628407,
+   "t_to_60C_min": 37.44623514216271,
+   "t_to_50C_min": 43.51344711739277,
+   "source": "simulation/thermal-fea/out/cell/coarse/cooldown_950_ar_dt30.json"
+  },
+  "run2_convection_on_run1_stage": {
+   "basis": "run 2's per-part stage-to-gas heat (button and stem, carrier, coupon) scaled to run 1's part mean temperatures by (T - 42 C)^1.25 (laminar natural convection); run 1's own gas share bounded below by its Raithby-Hollands increment over (f - 1)",
+   "run2_parts_W": {
+    "walls": -107.8516743,
+    "stage_flange": -0.057392006163,
+    "gate": -0.12529855071,
+    "flange_in": -0.58008362894,
+    "heater": 66.791335522,
+    "tube_wall": -2.6823343737,
+    "top_blank": -0.6900600638,
+    "carrier": 39.055448198,
+    "substrate": 6.0492568537
+   },
+   "run2_BC_K": {
+    "button": 1073.0,
+    "carrier": 993.0,
+    "coupon": 1023.15
+   },
+   "run2_convection_scaled_to_run1_950_W": 115.25398724201347,
+   "run2_convection_scaled_to_run1_750_W": 87.5545557991184,
+   "run1_gas_share_lower_bound_950_W": 18.100427987131358,
+   "run1_gas_share_lower_bound_750_byuA_W": 14.404110390515317,
+   "run1_heater_if_run2_convection_950_W": 221.1835592548821,
+   "run1_heater_if_run2_convection_750_W": 156.43535913599698,
+   "run1_set_point_for_950C_substrate_C": 1192.3836389280677,
+   "run1_heater_for_950C_substrate_W": 191.39700987306065,
+   "run1_heater_if_run2_convection_950C_substrate_W": 317.4789462874185,
+   "run1_heater_if_run2_convection_900C_substrate_W": 287.47359970282344,
+   "corrected_by_set_point_W": {
+    "950": 221.1835592548821,
+    "1100": 278.17194226159893,
+    "1200": 320.7195237185548
+   },
+   "run1_heater_if_run2_convection_750C_substrate_W": 208.0034985901126,
+   "current_750C_substrate_A": 16.548482236801807,
+   "current_950C_substrate_A": 18.082625210818506
+  },
+  "run1_handcalc_stage_to_gas_750C_byuA": {
+   "q_gas_W": 69.38594561943967,
+   "area_cm2": 36.355797574734034,
+   "T_wall_K": 320.0,
+   "h_W_m2K": 27.142500447178236
+  },
+  "coil_share_run1_950": {
+   "bare": 0.5513988551156979,
+   "solder": 0.6644198363023591,
+   "epoxy": 0.6555876685934489,
+   "bare_stagecoil2": 0.6447484201263898,
+   "bare_stagecoil4": 0.6835797043547742,
+   "bare_soot": 0.614403453689168
+  },
+  "req310_cycle_corrected": {
+   "basis": "run 5's S8 cycle with its cool step replaced by run 1's cool-down",
+   "run5_cycle_min": 41.916666666666664,
+   "run5_cool_step_min": 14.08,
+   "run1_t50_min": 43.51344711739277,
+   "cycle_if_unload_below_50C_min": 71.35011378405943,
+   "cycle_if_unload_below_100C_min": 51.836666666666666,
+   "cool_step_allowed_for_45min_min": 17.163333333333334,
+   "run1_substrate_at_that_time_C": 129.22,
+   "run5_purge_out_at_101325Pa_min": 16.212
+  },
+  "stage_thermal_drift": {
+   "basis": "vertical growth of the stage stack (posts SS304, plate, alumina stem and button) above the stage flange minus the cross's -Z arm, from run 1's 950 C steady means and heat-up history; CTE from run 10 (Al2O3 CoorsTek, SS304 Kim 1975 low) and run 1's properties.yaml (SS304 CLF 2021, high)",
+   "lengths_mm": {
+    "posts": 64.8,
+    "plate": 3.0479999999999996,
+    "stem_effective": 18.631999999999998,
+    "button": 7.619999999999999,
+    "arm": 104.775
+   },
+   "alpha_ss_used": 1.657482e-05,
+   "alpha_ss_bounds": [
+    1.4809639999999999e-05,
+    1.834e-05
+   ],
+   "steady": {
+    "stack_um": 277.70724411995195,
+    "arm_um": 67.55478117795002,
+    "net_um": 210.15246294200193,
+    "post_um": 153.69631688159998,
+    "stem_um": 57.016367499519994,
+    "button_um": 53.672422195199985
+   },
+   "growth_window_s": [
+    857.0,
+    1457.0
+   ],
+   "drift_in_window_um": 7.728016265603912,
+   "rate_mid_window_um_per_min": 0.6338028161871567,
+   "variant_b_posts_from_max_and_flange": {
+    "drift_in_window_um": 8.815633588654094,
+    "rate_mid_window_um_per_min": 0.7543168955657625
+   },
+   "history": [
+    {
+     "t_s": 60.0,
+     "net_um_a": 13.48405607083014,
+     "net_um_b": 13.202155340997761
+    },
+    {
+     "t_s": 120.0,
+     "net_um_a": 31.1007184587442,
+     "net_um_b": 29.90806152483798
+    },
+    {
+     "t_s": 180.0,
+     "net_um_a": 51.6179881517837,
+     "net_um_b": 49.04537500281721
+    },
+    {
+     "t_s": 240.0,
+     "net_um_a": 73.91286868604408,
+     "net_um_b": 69.65373434747265
+    },
+    {
+     "t_s": 300.0,
+     "net_um_a": 97.5274107750075,
+     "net_um_b": 91.36490853157545
+    },
+    {
+     "t_s": 360.0,
+     "net_um_a": 121.70650740016004,
+     "net_um_b": 113.64552044125672
+    },
+    {
+     "t_s": 420.0,
+     "net_um_a": 146.6620341520878,
+     "net_um_b": 136.69958290452652
+    },
+    {
+     "t_s": 480.0,
+     "net_um_a": 171.71635830755082,
+     "net_um_b": 159.87114786967038
+    },
+    {
+     "t_s": 540.0,
+     "net_um_a": 196.68143320018606,
+     "net_um_b": 182.97216867032537
+    },
+    {
+     "t_s": 600.0,
+     "net_um_a": 213.41230807717994,
+     "net_um_b": 197.95527557554283
+    },
+    {
+     "t_s": 660.0,
+     "net_um_a": 223.86034352007178,
+     "net_um_b": 206.99165545530457
+    },
+    {
+     "t_s": 720.0,
+     "net_um_a": 231.70224245275065,
+     "net_um_b": 213.85261268217803
+    },
+    {
+     "t_s": 780.0,
+     "net_um_a": 237.5113647699146,
+     "net_um_b": 219.03561080052165
+    },
+    {
+     "t_s": 840.0,
+     "net_um_a": 241.82718591393413,
+     "net_um_b": 222.93429169840053
+    },
+    {
+     "t_s": 900.0,
+     "net_um_a": 244.98435607872136,
+     "net_um_b": 225.85864132501436
+    },
+    {
+     "t_s": 960.0,
+     "net_um_a": 247.38915967776222,
+     "net_um_b": 228.12034264517087
+    },
+    {
+     "t_s": 1020.0,
+     "net_um_a": 248.857680507555,
+     "net_um_b": 229.6271013308599
+    },
+    {
+     "t_s": 1080.0,
+     "net_um_a": 249.98290924701996,
+     "net_um_b": 230.8152321709333
+    },
+    {
+     "t_s": 1140.0,
+     "net_um_a": 250.76914914496945,
+     "net_um_b": 231.68903841420362
+    },
+    {
+     "t_s": 1200.0,
+     "net_um_a": 251.01737581316954,
+     "net_um_b": 232.14111754792847
+    },
+    {
+     "t_s": 1260.0,
+     "net_um_a": 251.19538437710574,
+     "net_um_b": 232.5042734790505
+    },
+    {
+     "t_s": 1320.0,
+     "net_um_a": 251.0334658280549,
+     "net_um_b": 232.61126141010104
+    },
+    {
+     "t_s": 1380.0,
+     "net_um_a": 250.80563426428972,
+     "net_um_b": 232.63363122809844
+    },
+    {
+     "t_s": 1440.0,
+     "net_um_a": 250.5707089649942,
+     "net_um_b": 232.61935987646388
+    },
+    {
+     "t_s": 1500.0,
+     "net_um_a": 250.14373753405383,
+     "net_um_b": 232.47511683457446
+    },
+    {
+     "t_s": 1560.0,
+     "net_um_a": 249.63526380313985,
+     "net_um_b": 232.26021382847406
+    },
+    {
+     "t_s": 1620.0,
+     "net_um_a": 249.19689241435813,
+     "net_um_b": 232.0750233946417
+    },
+    {
+     "t_s": 1680.0,
+     "net_um_a": 248.69644672578167,
+     "net_um_b": 231.8386009967772
+    },
+    {
+     "t_s": 1740.0,
+     "net_um_a": 248.00069960175907,
+     "net_um_b": 231.46895160485673
+    },
+    {
+     "t_s": 1800.0,
+     "net_um_a": 247.42200649222468,
+     "net_um_b": 231.16512412179716
+    }
+   ]
+  },
+  "stand_growth": {
+   "basis": "6061 stand block (deck top z = -300 to stand top z = -40, frame.py), linear from the hotter KF adapter flange (run 1 max) at the top to room at the deck",
+   "stand_height_mm": 260.0,
+   "top_C": 40.7,
+   "growth_um": 55.888690000000004,
+   "top_C_at_growth_window": [
+    25.085,
+    28.056666666666665
+   ],
+   "growth_in_window_um": 8.88142016666666,
+   "bracket_6061_um_per_K_per_100mm": 2.299
+  },
+  "furnace_axis_rise": {
+   "basis": "furnace body from feet to tube axis (282.8 mm) and the 1/2 in. 6061 platform, both at run 5's shell temperature rise (carbon steel 12e-6/K, agent-proposed; run 10's 6061 CTE): an upper bound; minus the cell stand's growth",
+   "shell_C": 61.215670289852824,
+   "rise_um": 144.53221559718378,
+   "platform_um": 11.449916901539197,
+   "stand_um": 55.888690000000004,
+   "collision_recommended_um": 309.4619997327007,
+   "sum_um": 398.1055253298845,
+   "clearance_um": 500.0
+  },
+  "run1_vacuum_check": {
+   "vacuum_1000C_W": {
+    "vacuum_1000_button": 96.25,
+    "vacuum_1000_button_epsAl20": 57.17,
+    "vacuum_1000_button_epsAl30": 74.1
+   },
+   "maker_1000C_W": 64.1,
+   "alumina_emissivity_matching_maker": 0.24093325457767276,
+   "cell_950_setpoint_drop_with_eps030_W": 8.790000000000006
+  },
+  "furnace_gas_load_byuA_1200sccm_750C": {
+   "run5_formula_W": 31.353304184884447,
+   "run1_cp_table_run2_mdot_W": 35.32616608229548,
+   "mdot_kg_s": 1.535188427804432e-05,
+   "dh_J_kg": 2301096.4284571647
+  }
+ },
+ "hash_audit_run3": [
+  {
+   "file": "simulation/cfd/cell3d/out/summary_base-m4.json",
+   "recorded": "d072a82ed0d9",
+   "now": "3e0d0efff686",
+   "match": false
+  },
+  {
+   "file": "simulation/cfd/cell3d/out/summary_purge200-m4.json",
+   "recorded": "4c3ae5fcfc0b",
+   "now": "6dc6e6a6f308",
+   "match": false
+  },
+  {
+   "file": "simulation/cfd/out/profiles.csv",
+   "recorded": "f74e70c2cb8b",
+   "now": "f74e70c2cb8b",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/exposure_byuA-1200sccm-750C-medium.json",
+   "recorded": "c5680911357a",
+   "now": "c5680911357a",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/exposure_byuA-1200sccm-900C-medium.json",
+   "recorded": "10db1e6f89b7",
+   "now": "10db1e6f89b7",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/exposure_byuA-200sccm-750C-medium.json",
+   "recorded": "edd24cb16b28",
+   "now": "edd24cb16b28",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/exposure_byuA-600sccm-750C-medium.json",
+   "recorded": "5e1b22e5126e",
+   "now": "5e1b22e5126e",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/exposure_byuB-322sccm-750C-medium.json",
+   "recorded": "d9e33c70309e",
+   "now": "d9e33c70309e",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/exposure_infil-389.4sccm-900C-medium.json",
+   "recorded": "2d0857e05966",
+   "now": "2d0857e05966",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/exposure_mit-598sccm-650C-medium.json",
+   "recorded": "301f96b97998",
+   "now": "301f96b97998",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-3d-g0.csv",
+   "recorded": "22d07b2d5235",
+   "now": "22d07b2d5235",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-3d-g1.csv",
+   "recorded": "3fe4739da794",
+   "now": "3fe4739da794",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-coarse.csv",
+   "recorded": "57609095eaa4",
+   "now": "57609095eaa4",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-fine.csv",
+   "recorded": "9c68e547fc12",
+   "now": "9c68e547fc12",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-medium-gauss085.csv",
+   "recorded": "9162ea2bd232",
+   "now": "9162ea2bd232",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-medium-gcap03.csv",
+   "recorded": "e0b2fcd2eacd",
+   "now": "e0b2fcd2eacd",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-medium-gcap07.csv",
+   "recorded": "505834617b4a",
+   "now": "505834617b4a",
+   "match": true
+  },
+  {
+   "file": "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-medium.csv",
+   "recorded": "fcbe027d2ab5",
+   "now": "fcbe027d2ab5",
+   "match": true
+  }
+ ]
+}

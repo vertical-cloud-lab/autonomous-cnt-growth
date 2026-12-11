@@ -1,0 +1,16 @@
+{
+ "model": "deepcnt-22",
+ "pass": true,
+ "structures": {
+  "fe54_c_oct": {
+   "dE_per_atom_eV": 5.288557574090191e-07,
+   "max_dF_eV_A": 0.0,
+   "pass": true
+  },
+  "fe55_c20": {
+   "dE_per_atom_eV": 2.2252400366795655e-08,
+   "max_dF_eV_A": 0.00010000000000331966,
+   "pass": true
+  }
+ }
+}

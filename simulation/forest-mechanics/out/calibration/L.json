@@ -1,0 +1,110 @@
+{
+ "class": "L",
+ "label": "LPCVD forest (Lu 2012, 215 um, uniaxial)",
+ "source": "Lu2012 p. 1553 and Fig. 3: slope 6.8 MPa, peak 0.48 MPa at 0.09-0.10, 70-80 % dissipated (points at 0.03 and 0.06 from the 6.8 MPa slope with the curve bending over; agent-read)",
+ "density_ratio_top_to_base": 1.4,
+ "params": {
+  "EA_z": 6393103.337883347,
+  "EA_t": 680000.0,
+  "GA": 680000.0,
+  "EB_z": 406896.6621166533,
+  "EB_t": 40689.66621166533,
+  "GB": 40689.66621166533,
+  "rt": 1.0,
+  "rs": 0.7071,
+  "g_e": [
+   0.0,
+   0.025,
+   0.08,
+   0.95,
+   1.25,
+   1.6
+  ],
+  "g_s": [
+   295522.84531819593,
+   619642.3434277239,
+   369199.8445327354,
+   406119.828986009,
+   1476799.3781309417,
+   7383996.890654708
+  ],
+  "e_peak": 0.025,
+  "g_min_post": 369199.8445327354,
+  "e_soft_end": 0.95,
+  "Kd": 0.0,
+  "cd": 0.6,
+  "pd": 2.0,
+  "eta": 0.0,
+  "rho": 80,
+  "rho_ref": 80,
+  "nE": 2,
+  "nS": 2,
+  "linear": false,
+  "propagate": true,
+  "r_ten": 1.0
+ },
+ "theta": [
+  12.596501423561445,
+  13.336897725131236,
+  12.81909336051848,
+  12.916314530753022
+ ],
+ "cost": 0.00024290264394253772,
+ "nfev": 19,
+ "targets": {
+  "points": [
+   [
+    0.03,
+    200000.0
+   ],
+   [
+    0.06,
+    380000.0
+   ]
+  ],
+  "peak": [
+   0.133,
+   480000.0
+  ],
+  "final_strain": null,
+  "W_diss": null,
+  "diss_frac": 0.75
+ },
+ "final_run": {
+  "n_el": 100,
+  "transits": 2000,
+  "points_Pa": [
+   201997.55858858232,
+   377486.43026752194
+  ],
+  "max_strain": 0.13292710624405402,
+  "W_in_J_per_m3": 41351.90012017806,
+  "W_returned_J_per_m3": 10597.526224566138,
+  "dissipated_J_per_m3": 30754.373895611927,
+  "dissipated_fraction": 0.7437233550630732,
+  "residual_strain": 0.07957995943658705,
+  "recovery_fraction": 0.4013263232370504,
+  "final_strain": 0.07959300623450594,
+  "peak_Pa": 471209.32566696586,
+  "recovery_final": 0.40122817321868676
+ },
+ "fit_run": {
+  "n_el": 40,
+  "transits": 400,
+  "points_Pa": [
+   204408.1760638533,
+   380007.90974005376
+  ],
+  "max_strain": 0.1329444516454238,
+  "W_in_J_per_m3": 41632.15338129495,
+  "W_returned_J_per_m3": 10408.08043437886,
+  "dissipated_J_per_m3": 31224.072946916087,
+  "dissipated_fraction": 0.7499989890252676,
+  "residual_strain": 0.0801926694030388,
+  "recovery_fraction": 0.3967956660807424,
+  "final_strain": 0.07974768952235367,
+  "peak_Pa": 479968.35215724807,
+  "recovery_final": 0.40014277741316523
+ },
+ "runtime_s": 50.652722120285034
+}

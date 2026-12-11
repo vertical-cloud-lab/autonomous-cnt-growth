@@ -1,0 +1,64 @@
+{
+  "generated_utc": "2026-12-11T06:59:49Z",
+  "git_commit": "a950d07dbc1063103624493d37fa353e048c6a66",
+  "git_dirty": false,
+  "sources": [
+    "simulation/power-utilities/model",
+    "simulation/power-utilities/data"
+  ],
+  "command": "python simulation/power-utilities/model/plots.py --anim",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "imageio-ffmpeg": "0.8.2"
+  },
+  "files": [
+    {
+      "path": "SOURCES.md",
+      "bytes": 2224,
+      "sha256": "3bff128683c9a71c8c2b8ff2f95d62b26112e29fc6d29f0ac4b458ae8ecabda0"
+    },
+    {
+      "path": "anim_run_fast.mp4",
+      "bytes": 1463279,
+      "sha256": "8a985d06ced292f25d5ec020f2b980bc96d49ecb74ca20542b68b33651101db6"
+    },
+    {
+      "path": "fig_circuits.png",
+      "bytes": 95776,
+      "sha256": "6b4be40f969d92a82568ced073c7e4a66b68250db4d6e89b52ca0db803ce7f9c"
+    },
+    {
+      "path": "fig_day1_fast.png",
+      "bytes": 287639,
+      "sha256": "8e20a44665ff8c264f994a158bff2e9fd9bba123c810ef5fd0a01d69b6c6a1b3"
+    },
+    {
+      "path": "fig_energy_by_load.png",
+      "bytes": 117194,
+      "sha256": "f17715d5d5f0ff019ba2c26deeae119ec0c4b4ebc46dc4d754f75af3d8f188ce"
+    },
+    {
+      "path": "fig_hvac_monthly.png",
+      "bytes": 76027,
+      "sha256": "78fcbb89f1f53f496b2f9130ad7d1165720538c991a3bb4322c28c6c42859709"
+    },
+    {
+      "path": "fig_monte_carlo.png",
+      "bytes": 75002,
+      "sha256": "7bae07c595b5537a7be97f7377f95c4135ea49e7dda40938554543df7acdc4c4"
+    },
+    {
+      "path": "fig_run_fast.png",
+      "bytes": 168731,
+      "sha256": "fc45f126249555725188373568084f9b62d30974fc001ed5342ea697291905ff"
+    },
+    {
+      "path": "fig_run_infiltration.png",
+      "bytes": 176692,
+      "sha256": "f13d110153e9ef89d46fd043db0b7f9bce1a4d40d5e0987f292cc80fbb2d5a83"
+    }
+  ]
+}

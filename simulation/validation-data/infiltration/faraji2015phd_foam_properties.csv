@@ -1,0 +1,57 @@
+# dataset: faraji2015phd_foam_properties
+# title: Thermal diffusivity and conductivity, compressive energy absorption, stress and residual strain, and electrical properties of aligned CNT/pyrolytic carbon foams and thick sheets after 0-120 min of acetylene CVI at 800 C, with their bulk density, NC State dissertation chapters 4 and 6
+# serves: Run 7 (properties against infiltration time and density, as a check of what a coating model predicts); Run 6 (forest mechanics) only as a loose bound, since these are stacked drawn sheets, not forests
+# source: S. Faraji, "Pyrolytic Carbon Coatings on Aligned Carbon Nanotube Assemblies and Fabrication of Advanced Carbon Nanotube/Carbon Composites", PhD dissertation, North Carolina State University, Raleigh (2015), advisor P. D. Bradford, chapters 4 and 6
+# doi: http://www.lib.ncsu.edu/resolver/1840.16/10928
+# location: per-row column location; Fig. 6.5, p. 133 (PDF p. 148); Fig. 6.4A, p. 130 (PDF p. 145); text pp. 121, 126-127, 131-132, 134 (PDF pp. 136, 141-142, 146-147, 149); Table 4.3, p. 87 (PDF p. 102) with densities from Fig. 4.3, p. 77 (PDF p. 92); methods pp. 64-65 and 119-120 (PDF pp. 79-80, 134-135). Printed page = PDF page - 15 in the body.
+# access: oa (NC State open-access ETD, etd.pdf, downloaded 2026-12-11 through the lab browser because the repository shows a bot check to plain fetches; not committed)
+# extraction: vector-extracted (Fig. 6.5 bars: transverse bars are filled rectangles and axial bars are gradient fills bounded by clipping rectangles; Fig. 6.4A: centers of the filled marker paths; axes calibrated on the tick marks; faraji2015phd_figures_and_tables.py); text-transcribed and table-transcribed rows as given in the per-row column extraction
+# uncertainty: Fig. 6.5: tick-fit residual 0.014 (panel A) and 0.034 (panel B) mm2/s, reading +/-0.05 mm2/s; Fig. 6.4A: residual 0.005 kJ/m3, reading +/-1 kJ/m3; no error bars and one sample per bar in the source; text values as printed; thermal conductivities are the author's estimates from diffusivity x density x 710 J/(kg K) (graphite's specific heat, p. 131)
+# verified: Run 10 (infiltration helper 3), 2026-12-11: chapters 4 and 6 read in the text layer; Fig. 6.5 against the text: 38.9 (text: approximately 40) and 105.7 and 60.3 mm2/s (text "105 and 60"); the author's conductivities follow from the figure's diffusivities (38.9, 20.4, 9.53, 4.13 mm2/s give 0.105, 0.133, 0.026, 0.027 W/(m K) with 3.8 and 9.2 kg/m3; text 0.107, 0.133, 0.026, 0.027); Fig. 6.4A against the text: 1149 kJ/m3 (text "about 1150"), 3.2x the 120-C transverse value (text "three times") and 14.1x the 60-C transverse value (text "more than 14 times"); 626/1149 = 0.545 (text loss coefficient 0.54); Table 4.3 percent increases recomputed (32, 61, 38 % against the printed 32, 60, 37 %)
+# conditions: foams: arrays (760 C, 3 Torr, C2H2 600 + Ar 395 + Cl2 5 sccm, FeCl2, 15 min) drawn into sheets and wound on two glass rods (about 30 um per layer), then CVI at 800 C with acetylene 600 sccm at 30 Torr for 60 min (60-C) or 120 min (120-C); compression on an Instron 5544 with a 100 N cell, longitudinal samples 15 x 15 x 15 mm with the CNTs along the load, transverse samples 15 x 15 x 5 mm, 100 cycles to 90 % strain at 10 mm/min; laser flash (Netzsch LFA447) on 12.7 x 12.7 x 2.5 mm pieces sprayed with graphite, room temperature and pressure; heat treatment 2150 C, 5 h, Ar; electrical resistance in situ during compression with copper-foil electrodes and silver epoxy (Figure 6.6 calls it two-probe, the methods four-probe); Table 4.3 sheets: about 3 mm thick wound sheets, four-probe on gold lines under a 500 g weight
+# notes: The absorbed energies of Fig. 6.4A and the 626 kJ/m3 dissipated energy are kept as printed, but they are 97-101 times the area under the Fig. 6.3 loading curves (agent-derived; strain integrated in percent): divide by 100 for energy per volume, or use faraji2015phd_compression_cycles.csv, which recomputes them from the curves. The text (p. 131) gives the transverse diffusivities as approximately 4 and 9 mm2/s "for 60-C and 120-C samples, respectively", but Fig. 6.5A shows 9.53 for 60-C and 4.13 for 120-C, and the author's own conductivities (0.026 and 0.027 W/(m K)) follow from the figure's order (4 mm2/s with 3.8 kg/m3 would give 0.011): the text has the two values swapped, and this file uses the figure. The axial diffusivity of 120-C before heat treatment is given in the text only as "nearly half" of 60-C (figure: 20.4 mm2/s). Transverse stress at 80 % strain is a number only for 60-C (2.4 kPa); the text says 120-C is "more than a 3-fold" higher and the longitudinal first-cycle stress "approximately three times greater" for both foams; Fig. 6.3 (stress-strain curves) is extracted in faraji2015phd_compression_cycles.csv (60-C transverse at 80 % strain: 2.36 kPa). Storage modulus rose "by one order of magnitude" from 60-C to 120-C (DMA, p. 130; Fig. 6.4B not extracted). Table 4.3 densities are paired with the Fig. 4.3 thick-sheet densities because the text says the thick sheets were used for the electrical measurements (p. 72; agent pairing).
+# use: Run 7 (energies: see notes, a factor of 100): property trends against infiltration time at a fixed recipe (acetylene, 800 C, 4 kPa) for a coating model that predicts density and coating thickness; the foams are drawn-sheet stacks with porosity above 99 %, not BYU forests.
+# units: sample=-; cvi_time=min; bulk_density=mg/cm3; direction=-; state=-; compression_cycle=count; quantity=-; value=see unit column; unit=-; location=-; extraction=-
+sample,cvi_time,bulk_density,direction,state,compression_cycle,quantity,value,unit,location,extraction
+60-C,60,3.8,axial,as deposited,,thermal_diffusivity,38.86,mm2/s,"Fig. 6.5A, p. 133 (PDF p. 148)",vector-extracted
+120-C,120,9.2,axial,as deposited,,thermal_diffusivity,20.43,mm2/s,"Fig. 6.5A, p. 133 (PDF p. 148)",vector-extracted
+60-C,60,3.8,transverse,as deposited,,thermal_diffusivity,9.53,mm2/s,"Fig. 6.5A, p. 133 (PDF p. 148)",vector-extracted
+120-C,120,9.2,transverse,as deposited,,thermal_diffusivity,4.13,mm2/s,"Fig. 6.5A, p. 133 (PDF p. 148)",vector-extracted
+60-C,60,3.8,axial,heat treated 2150 C 5 h,,thermal_diffusivity,105.72,mm2/s,"Fig. 6.5B, p. 133 (PDF p. 148)",vector-extracted
+120-C,120,9.2,axial,heat treated 2150 C 5 h,,thermal_diffusivity,60.26,mm2/s,"Fig. 6.5B, p. 133 (PDF p. 148)",vector-extracted
+60-C,60,3.8,transverse,heat treated 2150 C 5 h,,thermal_diffusivity,13.20,mm2/s,"Fig. 6.5B, p. 133 (PDF p. 148)",vector-extracted
+120-C,120,9.2,transverse,heat treated 2150 C 5 h,,thermal_diffusivity,6.02,mm2/s,"Fig. 6.5B, p. 133 (PDF p. 148)",vector-extracted
+60-C,60,3.8,axial,as deposited,,thermal_conductivity,0.107,W/(m K),"p. 131 (PDF p. 146)",text-transcribed
+120-C,120,9.2,axial,as deposited,,thermal_conductivity,0.133,W/(m K),"p. 131 (PDF p. 146)",text-transcribed
+60-C,60,3.8,transverse,as deposited,,thermal_conductivity,0.026,W/(m K),"p. 132 (PDF p. 147)",text-transcribed
+120-C,120,9.2,transverse,as deposited,,thermal_conductivity,0.027,W/(m K),"p. 132 (PDF p. 147)",text-transcribed
+60-C,60,3.8,longitudinal,as deposited,1,absorbed_energy,355.5,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+60-C,60,3.8,longitudinal,as deposited,10,absorbed_energy,243.5,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+60-C,60,3.8,longitudinal,as deposited,50,absorbed_energy,208.0,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+60-C,60,3.8,longitudinal,as deposited,100,absorbed_energy,183.4,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+60-C,60,3.8,transverse,as deposited,1,absorbed_energy,81.7,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+60-C,60,3.8,transverse,as deposited,10,absorbed_energy,70.1,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+60-C,60,3.8,transverse,as deposited,50,absorbed_energy,65.4,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+60-C,60,3.8,transverse,as deposited,100,absorbed_energy,64.0,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+120-C,120,9.2,longitudinal,as deposited,1,absorbed_energy,1148.6,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+120-C,120,9.2,longitudinal,as deposited,10,absorbed_energy,627.8,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+120-C,120,9.2,longitudinal,as deposited,50,absorbed_energy,470.8,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+120-C,120,9.2,longitudinal,as deposited,100,absorbed_energy,414.8,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+120-C,120,9.2,transverse,as deposited,1,absorbed_energy,356.8,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+120-C,120,9.2,transverse,as deposited,10,absorbed_energy,324.1,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+120-C,120,9.2,transverse,as deposited,50,absorbed_energy,300.2,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+120-C,120,9.2,transverse,as deposited,100,absorbed_energy,291.3,kJ/m3,"Fig. 6.4A, p. 130 (PDF p. 145)",vector-extracted
+120-C,120,9.2,longitudinal,as deposited,1,dissipated_energy,626,kJ/m3,"p. 127 (PDF p. 142)",text-transcribed
+60-C,60,3.8,longitudinal,as deposited,1,energy_loss_coefficient,0.47,-,"p. 127 (PDF p. 142)",text-transcribed
+120-C,120,9.2,longitudinal,as deposited,1,energy_loss_coefficient,0.54,-,"p. 127 (PDF p. 142)",text-transcribed
+60-C,60,3.8,transverse,as deposited,1,stress_at_80pct_strain,2.4,kPa,"p. 126 (PDF p. 141)",text-transcribed
+60-C,60,3.8,transverse,as deposited,100,residual_strain,4.4,%,"p. 126 (PDF p. 141)",text-transcribed
+120-C,120,9.2,transverse,as deposited,100,residual_strain,5.4,%,"p. 126 (PDF p. 141)",text-transcribed
+60-C,60,3.8,transverse,as deposited,,electrical_resistance_unloaded,10.7,ohm,"p. 134 (PDF p. 149)",text-transcribed
+120-C,120,9.2,transverse,as deposited,,electrical_resistance_unloaded,8.2,ohm,"p. 134 (PDF p. 149)",text-transcribed
+ch4 thick sheet pristine,0,2.291,in-plane (direction not stated),as drawn,,electrical_conductivity,2.03,S/cm,"Table 4.3, p. 87 (PDF p. 102); density Fig. 4.3",table-transcribed
+ch4 thick sheet pristine,0,2.326,in-plane (direction not stated),heat treated 2150 C 5 h,,electrical_conductivity,2.67,S/cm,"Table 4.3, p. 87 (PDF p. 102); density Fig. 4.3",table-transcribed
+ch4 thick sheet 30-C,30,4.331,in-plane (direction not stated),as deposited,,electrical_conductivity,2.47,S/cm,"Table 4.3, p. 87 (PDF p. 102); density Fig. 4.3",table-transcribed
+ch4 thick sheet 30-C,30,4.432,in-plane (direction not stated),heat treated 2150 C 5 h,,electrical_conductivity,3.98,S/cm,"Table 4.3, p. 87 (PDF p. 102); density Fig. 4.3",table-transcribed
+ch4 thick sheet 80-C,80,7.621,in-plane (direction not stated),as deposited,,electrical_conductivity,2.98,S/cm,"Table 4.3, p. 87 (PDF p. 102); density Fig. 4.3",table-transcribed
+ch4 thick sheet 80-C,80,7.137,in-plane (direction not stated),heat treated 2150 C 5 h,,electrical_conductivity,4.10,S/cm,"Table 4.3, p. 87 (PDF p. 102); density Fig. 4.3",table-transcribed

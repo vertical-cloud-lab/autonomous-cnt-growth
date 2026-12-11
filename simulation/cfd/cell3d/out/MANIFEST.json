@@ -1,0 +1,204 @@
+{
+  "generated_utc": "2026-12-11T10:11:24Z",
+  "git_commit": "d2ee1333f1022b19b1a55670a7e9be75af0c1a65",
+  "git_dirty": false,
+  "sources": [
+    "simulation/cfd/cell3d/make_geometry.py",
+    "simulation/cfd/cell3d/cell_case.py",
+    "simulation/cfd/cell3d/post_cell.py",
+    "simulation/cfd/cell3d/plot_viewport.py",
+    "simulation/cfd/cell3d/compare_cells.py",
+    "simulation/cfd/cell3d/coupon_conduction.py",
+    "simulation/cfd/geometry.py",
+    "simulation/cfd/scripts/foamcase.py"
+  ],
+  "command": "the cell3d/cell_case.py runs of simulation/cfd/README.md section 3, then python simulation/cfd/cell3d/post_cell.py base-m4 purge200-m4 purge600-m4 --plots; python simulation/cfd/cell3d/post_cell.py base-m6 base-m4-co2.5; python simulation/cfd/cell3d/post_cell.py sleeve5-purge200-m4 sleeve10-purge200-m4 sleeve5-purge100-m4 sleeve5x15-purge200-m4 sleeve5x15-purge100-m4; python simulation/cfd/cell3d/plot_viewport.py purge200-m4 sleeve5-purge200-m4 sleeve5-purge100-m4 sleeve5x15-purge200-m4 sleeve5x15-purge100-m4 sleeve10-purge200-m4 --maps purge200-m4 sleeve5-purge200-m4 sleeve10-purge200-m4; python simulation/cfd/cell3d/compare_cells.py base-m4 base-m6 base-m4-co2.5; python simulation/cfd/cell3d/coupon_conduction.py --htc simulation/cfd/cell3d/out/htc_base-m4.csv --plot; python simulation/cfd/cell3d/coupon_conduction.py --htc simulation/cfd/cell3d/out/htc_base-m6.csv",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "cantera": "3.2.0",
+    "gmsh": "4.15.2",
+    "imageio": "2.38.2",
+    "imageio-ffmpeg": "0.8.2"
+  },
+  "files": [
+    {
+      "path": "cell_checks.json",
+      "bytes": 6645,
+      "sha256": "89d5487961bd406bdcada523c0698cdccd3a5618cb7a882365db0ea156491767"
+    },
+    {
+      "path": "cell_lines_base-m4-co2.5.csv",
+      "bytes": 66133,
+      "sha256": "f5526029c2d5c339088c223dc22ca9b20c848d0ffb308a51fde40f7dda37c1e2"
+    },
+    {
+      "path": "cell_lines_base-m4.csv",
+      "bytes": 66343,
+      "sha256": "c7d52ee479c486b10021f8f2b0e758d88dbfa7d6f51fe65f09b81ff71fb53841"
+    },
+    {
+      "path": "cell_lines_base-m6.csv",
+      "bytes": 66510,
+      "sha256": "c537b12b78d07fcdc7f0a87b1ac2d2266eeaa84cd3562bb23db16ee9162b4832"
+    },
+    {
+      "path": "cell_lines_purge200-m4.csv",
+      "bytes": 66223,
+      "sha256": "e7b4fe6ce01882c1deb5f343a7fe42e3674976fb0e4b9eaa150798043562ff02"
+    },
+    {
+      "path": "cell_lines_purge600-m4.csv",
+      "bytes": 66213,
+      "sha256": "b1f9ac2a610274ec46a375557e63f9ccbe31f1faaffd1d7874a1420f0fac5056"
+    },
+    {
+      "path": "cell_lines_sleeve10-purge200-m4.csv",
+      "bytes": 66197,
+      "sha256": "97367fe0a2a6d4d4c72217769e61e91a3fb00eb35be35d099875d63f261a7590"
+    },
+    {
+      "path": "cell_lines_sleeve5-purge100-m4.csv",
+      "bytes": 66228,
+      "sha256": "25f9b177afd8bab838335dbb5ce2b9d08165599290dffa59c191ac93b9d0dd31"
+    },
+    {
+      "path": "cell_lines_sleeve5-purge200-m4.csv",
+      "bytes": 66226,
+      "sha256": "248d8e6cb6f2140c62415dd7a6d30321c3f703a8d139bea89215e8e64f8ff032"
+    },
+    {
+      "path": "cell_lines_sleeve5x15-purge100-m4.csv",
+      "bytes": 66303,
+      "sha256": "3706e8c79d0a7331be2bcf9060ed8c7ba5c65cb1ab967566cf6c1e6d7fc92dc0"
+    },
+    {
+      "path": "cell_lines_sleeve5x15-purge200-m4.csv",
+      "bytes": 66338,
+      "sha256": "b2b2416e4231c0d7be1c47604607f0393cff0c23541730ba846f8c9f9d50836d"
+    },
+    {
+      "path": "coupon_conduction_base-m4.json",
+      "bytes": 8585,
+      "sha256": "da57b9d3eb2d7cbb5e1e7bf2caaf9fcf581c9a29ce6fcef4cb035e11a53b6671"
+    },
+    {
+      "path": "coupon_conduction_base-m6.json",
+      "bytes": 8581,
+      "sha256": "a3120464c632942ad5d074f18c3ca2bed081a8c8b8d7b5477a42377ec20d7123"
+    },
+    {
+      "path": "htc_base-m4-co2.5.csv",
+      "bytes": 119620,
+      "sha256": "1776b435869a779d93c959582f492777af7abfb148a2aa1c6c2ca8805e5b56d7"
+    },
+    {
+      "path": "htc_base-m4.csv",
+      "bytes": 119553,
+      "sha256": "5f09ef03ed2a27c81314b29a8f9d0d40f9612c70f9876cc0bed3ad5320e59ecd"
+    },
+    {
+      "path": "htc_base-m6.csv",
+      "bytes": 51340,
+      "sha256": "4bc90c6c626a8a41be3c6a8a67262809a731286f6d72ca34da329be23b524109"
+    },
+    {
+      "path": "htc_purge200-m4.csv",
+      "bytes": 119595,
+      "sha256": "eb8eec93e0bde16dfc8036c48f30e159d09825acd07569d1d6ec8123d747c9cc"
+    },
+    {
+      "path": "htc_purge600-m4.csv",
+      "bytes": 119555,
+      "sha256": "030159d8bd741ecf0ead5ba1efa8e500e4951c8ddf3b6db5c7702710c2c95e88"
+    },
+    {
+      "path": "htc_sleeve10-purge200-m4.csv",
+      "bytes": 119583,
+      "sha256": "ede8aac7523fcb3abfbc73dcee743b39ddcbdcbec16dd45e950a278b76908618"
+    },
+    {
+      "path": "htc_sleeve5-purge100-m4.csv",
+      "bytes": 119587,
+      "sha256": "1d21c2fc9322b16e67736030d8535a31a7d38a045526c3efd740bc9f7234f8b0"
+    },
+    {
+      "path": "htc_sleeve5-purge200-m4.csv",
+      "bytes": 119558,
+      "sha256": "65b2482fcb86d3c2550daa8941d68114c8194d8c0ff8f21adf0753d4fb0c68bb"
+    },
+    {
+      "path": "htc_sleeve5x15-purge100-m4.csv",
+      "bytes": 119597,
+      "sha256": "36131395922d3bfd58e3a8a7ac1ec6fdb39d2cf86bda423fa6d0dad150136979"
+    },
+    {
+      "path": "htc_sleeve5x15-purge200-m4.csv",
+      "bytes": 119563,
+      "sha256": "784419d531546db067c0d5914ca5f4c0328ed63b8373feebec380ba308312e6f"
+    },
+    {
+      "path": "step_response_base-m4.csv",
+      "bytes": 30352,
+      "sha256": "bd6b5a8fa3a31673f21639dc81d159f12e9ac6dc4094b1863d3c9fcb55c7840d"
+    },
+    {
+      "path": "summary_base-m4-co2.5.json",
+      "bytes": 5665,
+      "sha256": "6938a90460da924c110aecf319038f37fc78563747056a9613bb116b93a5cb45"
+    },
+    {
+      "path": "summary_base-m4.json",
+      "bytes": 6793,
+      "sha256": "3e0d0efff6869b6a46418a06881c604723fb1aeda2937bdad2a921ec4398f936"
+    },
+    {
+      "path": "summary_base-m6.json",
+      "bytes": 5658,
+      "sha256": "c1c0fc92a4188b153d55fccee32a1a9e902223ebc715ec74174d78c9e8b0d709"
+    },
+    {
+      "path": "summary_purge200-m4.json",
+      "bytes": 5645,
+      "sha256": "6dc6e6a6f30814d46cf04dea7b651dd4b2a7a461b1f38d1b9da2ec8f5e463686"
+    },
+    {
+      "path": "summary_purge600-m4.json",
+      "bytes": 5665,
+      "sha256": "f7c5d8b99c3e60840a3505e33a513c988451c13ff640d3b9c86f3a05263bd42e"
+    },
+    {
+      "path": "summary_sleeve10-purge200-m4.json",
+      "bytes": 7693,
+      "sha256": "18712e606bc7aa6f2c37104683c175eaf524ac9027936262c824335a5de46442"
+    },
+    {
+      "path": "summary_sleeve5-purge100-m4.json",
+      "bytes": 7692,
+      "sha256": "23c491cc58cc401649d3ef841c524d98b9e6ef1950cb34708cbb2bc004547a2f"
+    },
+    {
+      "path": "summary_sleeve5-purge200-m4.json",
+      "bytes": 7720,
+      "sha256": "2fb2fb73da511029113b5d21ab16f17368d64412cee079f8dc29a006b15c2e3d"
+    },
+    {
+      "path": "summary_sleeve5x15-purge100-m4.json",
+      "bytes": 7042,
+      "sha256": "c82bab8d53601da1954f38a7fef0ca2b8d00532db173d65c972ec9ba842e3f1e"
+    },
+    {
+      "path": "summary_sleeve5x15-purge200-m4.json",
+      "bytes": 7045,
+      "sha256": "d82380634568b42e234a4cb7b1adbc1365847b0f50ee3c58f40fbe09ebf0fef1"
+    },
+    {
+      "path": "viewport_axis_profiles.csv",
+      "bytes": 72471,
+      "sha256": "4e2721945b358fa1f65dd34ee6d9a9659c8757bc5ced0a10ae2f4687fd33bc90"
+    }
+  ]
+}

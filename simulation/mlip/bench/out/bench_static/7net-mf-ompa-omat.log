@@ -1,0 +1,11 @@
+=== 2026-12-11T10:38:31Z bench_static.py --model 7net-mf-ompa-omat  --tests surfaces,adsorption_atoms,nanotubes (threads 1)
+/home/runner/mlenv/sevenn/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/sevenn/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/sevenn/lib/python3.12/site-packages/sevenn/calculator.py:93: UserWarning: No tensor product accelerator is enabled for SevenNetCalculator. SevenNet may run much slower without a TP accelerator. Please refer to the accelerator section of the documentation.
+  util.warn_no_tp_accelerator('SevenNetCalculator')
+Downloading checkpoint_sevennet_mf_ompa.pth:   0%|          | 0.00/103M [00:00<?, ?B/s]Downloading checkpoint_sevennet_mf_ompa.pth:   9%|▉         | 9.61M/103M [00:00<00:00, 96.1MB/s]Downloading checkpoint_sevennet_mf_ompa.pth:  31%|███       | 32.1M/103M [00:00<00:00, 172MB/s] Downloading checkpoint_sevennet_mf_ompa.pth:  54%|█████▎    | 55.4M/103M [00:00<00:00, 200MB/s]Downloading checkpoint_sevennet_mf_ompa.pth:  76%|███████▌  | 78.4M/103M [00:00<00:00, 212MB/s]Downloading checkpoint_sevennet_mf_ompa.pth:  99%|█████████▊| 102M/103M [00:00<00:00, 220MB/s] Downloading checkpoint_sevennet_mf_ompa.pth: 100%|██████████| 103M/103M [00:00<00:00, 204MB/s]
+Checkpoint downloaded: /home/runner/mlenv/sevenn/lib/python3.12/site-packages/sevenn/pretrained_potentials/SevenNet_MF_ompa/checkpoint_sevennet_mf_ompa.pth
+[7net-mf-ompa-omat] surfaces done in 21.6 s
+[7net-mf-ompa-omat] adsorption_atoms done in 348.5 s

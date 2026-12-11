@@ -1,0 +1,5 @@
+mechanisms/cache/
+__pycache__/
+*.pyc
+out/tmp/
+out/animation/*.mp4

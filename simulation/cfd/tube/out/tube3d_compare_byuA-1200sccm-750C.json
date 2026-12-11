@@ -1,0 +1,42 @@
+{
+ "axisymmetric (no gravity, conjugate)": {
+  "heated_s": 0.9098620263815203,
+  "within_10K_s": 0.40751959717325154,
+  "within_25K_s": 0.6225379480389468,
+  "within_50K_s": 0.7642854371546004,
+  "T_bulk_out_C": 42.05600000000004,
+  "T_bulk_max_C": 747.76
+ },
+ "3D, gravity off": {
+  "heated_s": 0.910128155196867,
+  "within_10K_s": 0.40969374086755145,
+  "within_25K_s": 0.6224305172580823,
+  "within_50K_s": 0.7710666023801109,
+  "T_bulk_out_C": 41.971000000000004,
+  "T_bulk_max_C": 747.85,
+  "top_minus_bottom_max_K_heated_zone": 0.0,
+  "top_minus_bottom_max_K_anywhere": 0.0,
+  "secondary_speed_max_mm_s": 1.6441,
+  "secondary_speed_max_mm_s_heated_zone": 0.633843,
+  "secondary_speed_max_mm_s_last_20mm_outlet_artifact": 0.00103423,
+  "bulk_age_out_s": 7.09633,
+  "cells": 96000,
+  "iterations": 1500
+ },
+ "3D, gravity on": {
+  "heated_s": 0.9084108193530792,
+  "within_10K_s": 0.42077386788777565,
+  "within_25K_s": 0.6335843087797566,
+  "within_50K_s": 0.7823179118030779,
+  "T_bulk_out_C": 43.08100000000002,
+  "T_bulk_max_C": 747.91,
+  "top_minus_bottom_max_K_heated_zone": 2.6329999999999245,
+  "top_minus_bottom_max_K_anywhere": 22.69399999999996,
+  "secondary_speed_max_mm_s": 95.74080000000001,
+  "secondary_speed_max_mm_s_heated_zone": 24.2513,
+  "secondary_speed_max_mm_s_last_20mm_outlet_artifact": 282.04200000000003,
+  "bulk_age_out_s": 6.79439,
+  "cells": 96000,
+  "iterations": 752
+ }
+}

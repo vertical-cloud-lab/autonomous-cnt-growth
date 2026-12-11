@@ -1,0 +1,26 @@
+# dataset: li2016_fig3a
+# title: CNT forest height vs growth time (C2H4/H2/He, Fe/Al2O3, 775 C, 1 atm, rapid sample insertion): quasi-linear growth and abrupt termination at 20-30 min, with the first-minute inset
+# serves: Run 9 (population and collective termination models; nucleation delay during the insertion heat-up); Run 2 and Run 3 (1 atm tube-furnace C2H4 baseline)
+# source: J. Li, M. Bedewy, A. Orbaek White, E. S. Polsen, S. Tawfick, A. J. Hart, J. Phys. Chem. C 120, 11277-11287 (2016)
+# doi: 10.1021/acs.jpcc.6b02878
+# access: oa (author's final manuscript, MIT DSpace, http://hdl.handle.net/1721.1/119379)
+# location: Fig. 3a and its inset, PDF p. 5 of the author manuscript (no journal page numbers printed; the article is pp. 11277-11287 per Crossref); text p. 6 of the PDF (Results, height kinetics)
+# extraction: digitized-raster (embedded 1385x1055 px figure image; axes fitted on 5-7 major ticks each, max residual 1.7 (main) and 0.022 (inset) in axis units; filled-square marker centroids after a 5x5 binary opening; script digitize_li2016.py)
+# uncertainty: marker centroid +/-1 px = +/-6 um and +/-0.06 min (main), +/-0.2 um and +/-0.25 s (inset); no error bars shown; one run per time point
+# verified: Run 10 growth helper (Fork B), 2026-12-11: full text read; the text states first forest at 15 s, nonlinear growth 0-60 s, quasi-linear to 20 min, termination between 20 and 30 min, and 1.93 mm average height after 30 min; the digitized 30 min point matches
+# conditions: decoupled recipe (rapid insertion) in a 22 mm ID quartz tube furnace (Lindberg/Blue M Mini-Mite), 775 C set point, 1 atm; 1 nm Fe on 10 nm Al2O3 (sputtered) on thermally oxidized Si, 4 x 8 mm pieces; anneal H2/He 400/100 sccm, 10 min at 775 C, sample withdrawn to the load lock; gas changed to H2/He 100/400 sccm and after 1 min C2H4 100 sccm added (C2H4/H2/He 100/100/400 sccm, C2H4 about 16.9 kPa, agent-derived from flows at 1 atm); sample then inserted 7 cm downstream of the control thermocouple in about 13-17 s (t = 0 when the arm stops); the moisture case is not stated for Fig. 3 (agent-derived: its 10 min height, about 1.03 mm, is near cases I and III of Fig. 7a, not the dry case II, about 0.8 mm, or the <15 ppm series of Fig. 8b, 0.48 mm); each point is a separate run, height by SEM at the center of the leading edge (Methods, PDF pp. 4-5)
+# use: one-run-per-point growth curve to termination for the instrument's chemistry (C2H4/H2 on Fe/Al2O3 at 1 atm); panel=inset rows are the first minute (time converted from s to min); the heat-up transient that sets the nucleation delay is in li2016_fig3b.csv
+# units: panel=-; time_min=min; height_um=um
+panel,time_min,height_um
+inset,0.1675,0.08
+inset,0.2492,0.73
+inset,0.3328,1.34
+inset,0.498,6.03
+inset,0.749,12.59
+main,0.968,35.4
+inset,0.9997,29.07
+main,4.971,375.6
+main,9.987,1029.9
+main,14.97,1370.1
+main,19.987,1773.0
+main,30.02,1933.5

@@ -1,0 +1,11 @@
+{
+ "model": "chgnet-0.3",
+ "desc": "CHGNet 0.3.0 (MPtrj)",
+ "load_s": 1.5,
+ "fe54_s": 1.026,
+ "fe54_step_s": 0.751,
+ "e_fe_bcc_per_atom": -8.355579517505786,
+ "fmax_fe_bcc": 1.910608261823654e-06,
+ "e_c2h4": -31.61056137084961,
+ "ok": true
+}

@@ -1,0 +1,21 @@
+10:38:43 start bench_dataset.py orb-v3-d-20-omat  
+10:42:44 end   bench_dataset.py orb-v3-d-20-omat exit exit 0
+10:42:44 start bench_dataset.py mattersim-5m  
+10:49:35 end   bench_dataset.py mattersim-5m exit [32m2026-12-11 10:43:06.017 +00:00[0m | [1mINFO    [0m | [36mmattersim.forcefield.potential[0m:[36mfrom_checkpoint[0m:[36m936[0m - [1mLoading the pre-trained mattersim-v1.0.0-5M.pth model[0m
+10:49:35 start bench_dataset.py grace-2l-oam  
+10:54:34 end   bench_dataset.py grace-2l-oam exit exit 0
+10:54:35 start bench_dataset.py grace-2l-omat  
+11:00:00 end   bench_dataset.py grace-2l-omat exit 
+11:00:00 start bench_dataset.py orb-v3-c-inf-omat  
+11:21:58 end   bench_dataset.py orb-v3-c-inf-omat exit exit 0
+11:21:58 start bench_dataset.py orb-v3-c-inf-mpa  
+11:45:18 end   bench_dataset.py orb-v3-c-inf-mpa exit exit 0
+11:45:19 start bench_dataset.py chgnet-0.3  
+11:49:51 end   bench_dataset.py chgnet-0.3 exit exit 0
+11:49:51 start bench_dataset.py 7net-0  
+11:55:41 end   bench_dataset.py 7net-0 exit exit 0
+11:55:41 start bench_dataset.py mace-mpa-0-m  
+12:07:44 end   bench_dataset.py mace-mpa-0-m exit exit 0
+12:07:45 start bench_dataset.py mace-omat-0-m  
+12:32:01 end   bench_dataset.py mace-omat-0-m exit exit 0
+12:32:01 start bench_dataset.py mace-mp-0a-m  

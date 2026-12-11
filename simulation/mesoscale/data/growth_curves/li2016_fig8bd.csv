@@ -1,0 +1,48 @@
+# Li, Bedewy, White, Polsen, Tawfick, Hart, J. Phys. Chem. C 120, 11277 (2016), doi:10.1021/acs.jpcc.6b02878; open copy MIT DSpace hdl:1721.1/119379; Fig. 8b (height) and Fig. 8d (average density), same growths
+# atmospheric-pressure tube-furnace CVD, decoupled recipe, moisture in the growth stage <15/40/120/450 ppm; each time point is a separate growth (ex-situ height and mass/volume density)
+# method: color segmentation + 4x4 opening of the raster figure, bounding-box centers of the symbols (digitize_li2016.py); axes calibrated on the major ticks (residuals in README.md)
+# uncertainty: +/- u_t_min and +/- u_value (2 px); symbols that overlap (t = 3, 5, 15 min) may be partly hidden, add 1 symbol half-width (about 5 px) there; areal mass = height x density
+panel,moisture_ppm,time_min,value,quantity,u_t_min,u_value,time_nominal_min
+8b,<15,2.98,59.1,height_um,0.16,8.02,3
+8b,<15,4.97,207.52,height_um,0.16,8.02,5
+8b,<15,10.02,478.3,height_um,0.16,8.02,10
+8b,<15,14.98,777.15,height_um,0.16,8.02,15
+8b,<15,19.95,939.61,height_um,0.16,8.02,20
+8b,<15,24.95,869.41,height_um,0.16,8.02,25
+8b,40,2.94,147.35,height_um,0.16,8.02,3
+8b,40,5.01,299.79,height_um,0.16,8.02,5
+8b,40,14.98,997.78,height_um,0.16,8.02,15
+8b,40,19.95,1312.68,height_um,0.16,8.02,20
+8b,40,40.01,1274.57,height_um,0.16,8.02,40
+8b,120,10.02,831.3,height_um,0.16,8.02,10
+8b,120,15.03,1342.76,height_um,0.16,8.02,15
+8b,120,19.99,1358.81,height_um,0.16,8.02,20
+8b,120,40.01,1328.72,height_um,0.16,8.02,40
+8b,450,2.98,189.47,height_um,0.16,8.02,3
+8b,450,5.01,406.09,height_um,0.16,8.02,5
+8b,450,10.02,903.51,height_um,0.16,8.02,10
+8b,450,14.98,1316.69,height_um,0.16,8.02,15
+8b,450,19.99,1467.12,height_um,0.16,8.02,20
+8b,450,40.01,1402.93,height_um,0.16,8.02,40
+8d,<15,2.86,62.13,avg_density_ug_per_mm3,0.16,0.36,3
+8d,<15,5.02,46.84,avg_density_ug_per_mm3,0.16,0.36,5
+8d,<15,10.03,23.59,avg_density_ug_per_mm3,0.16,0.36,10
+8d,<15,14.97,14.55,avg_density_ug_per_mm3,0.16,0.36,15
+8d,<15,19.98,12.28,avg_density_ug_per_mm3,0.16,0.36,20
+8d,<15,24.96,14.09,avg_density_ug_per_mm3,0.16,0.36,25
+8d,40,2.98,71.45,avg_density_ug_per_mm3,0.16,0.36,3
+8d,40,5.02,52.27,avg_density_ug_per_mm3,0.16,0.36,5
+8d,40,10.03,24.77,avg_density_ug_per_mm3,0.16,0.36,10
+8d,40,14.97,22.6,avg_density_ug_per_mm3,0.16,0.36,15
+8d,40,19.98,15.0,avg_density_ug_per_mm3,0.16,0.36,20
+8d,40,40.0,20.43,avg_density_ug_per_mm3,0.16,0.36,40
+8d,120,2.9,63.58,avg_density_ug_per_mm3,0.16,0.36,3
+8d,120,10.03,26.04,avg_density_ug_per_mm3,0.16,0.36,10
+8d,120,15.01,17.89,avg_density_ug_per_mm3,0.16,0.36,15
+8d,120,40.04,23.41,avg_density_ug_per_mm3,0.16,0.36,40
+8d,450,3.02,66.02,avg_density_ug_per_mm3,0.16,0.36,3
+8d,450,4.98,41.51,avg_density_ug_per_mm3,0.16,0.36,5
+8d,450,9.99,28.75,avg_density_ug_per_mm3,0.16,0.36,10
+8d,450,14.97,21.06,avg_density_ug_per_mm3,0.16,0.36,15
+8d,450,20.02,22.42,avg_density_ug_per_mm3,0.16,0.36,20
+8d,450,40.0,24.86,avg_density_ug_per_mm3,0.16,0.36,40

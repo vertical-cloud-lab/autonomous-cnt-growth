@@ -1,0 +1,174 @@
+{
+ "fit_on": "S9d circular interior pillar, one load-unload to 0.89",
+ "fit_cost": 0.011909855082930987,
+ "fit_targets_MPa": [
+  0.16814594594594595,
+  0.16297500000000004,
+  0.15399000000000013,
+  0.17464324324324323,
+  0.2778083333333334
+ ],
+ "fit_target_strains": [
+  0.05,
+  0.2,
+  0.4,
+  0.6,
+  0.8
+ ],
+ "fit_target_final_strain": 0.2542,
+ "fit_residuals": [
+  -0.09122258405734761,
+  -0.050821702660991515,
+  0.09790449088828795,
+  0.05501158000931893,
+  -0.017423159029087067,
+  0.0004184741694257532
+ ],
+ "params": {
+  "EA_z": 9084529.806441927,
+  "EA_t": 910000.0,
+  "GA": 910000.0,
+  "EB_z": 15470.19355807228,
+  "EB_t": 1547.019355807228,
+  "GB": 1547.019355807228,
+  "rt": 1.0,
+  "rs": 0.7071,
+  "g_e": [
+   0.0,
+   0.01,
+   0.05,
+   0.8,
+   1.6,
+   2.0
+  ],
+  "g_s": [
+   139202.58554842893,
+   160082.97338069326,
+   139202.58554842893,
+   111362.06843874315,
+   89089.65475099454,
+   71271.72380079563
+  ],
+  "e_peak": 0.01,
+  "g_min_post": 139202.58554842893,
+  "e_soft_end": 0.05,
+  "Kd": 74211.75686710175,
+  "cd": 0.3,
+  "pd": 2.0,
+  "eta": 0.0,
+  "rho": 100,
+  "rho_ref": 100,
+  "nE": 2,
+  "nS": 2,
+  "linear": false,
+  "propagate": true,
+  "r_ten": 0.02000000000014524
+ },
+ "predicted_S9c": [
+  {
+   "max_strain": 0.1555,
+   "peak_stress_MPa": 0.16188242369887929,
+   "zero_force_strain": 0.13071172087806948,
+   "loop_area_kJ_m3": 20.644740781274407
+  },
+  {
+   "max_strain": 0.3415,
+   "peak_stress_MPa": 0.14399857237347954,
+   "zero_force_strain": 0.21071982005214698,
+   "loop_area_kJ_m3": 29.458763583981447
+  },
+  {
+   "max_strain": 0.5296,
+   "peak_stress_MPa": 0.15183813585015757,
+   "zero_force_strain": 0.2713512295697407,
+   "loop_area_kJ_m3": 50.66709022513818
+  },
+  {
+   "max_strain": 0.7135,
+   "peak_stress_MPa": 0.1979443756456754,
+   "zero_force_strain": 0.2770756897420217,
+   "loop_area_kJ_m3": 71.04992256603546
+  },
+  {
+   "max_strain": 0.8858,
+   "peak_stress_MPa": 0.38264083236108254,
+   "zero_force_strain": 0.28345847063333324,
+   "loop_area_kJ_m3": 89.84676609483078
+  }
+ ],
+ "predicted_S9c_5x_faster": [
+  {
+   "max_strain": 0.1555,
+   "peak_stress_MPa": 0.1712356248310303,
+   "zero_force_strain": 0.11545115778068539,
+   "loop_area_kJ_m3": 21.680318980540747
+  },
+  {
+   "max_strain": 0.3415,
+   "peak_stress_MPa": 0.16285458290405622,
+   "zero_force_strain": 0.2265627203806784,
+   "loop_area_kJ_m3": 36.41554319019231
+  },
+  {
+   "max_strain": 0.5296,
+   "peak_stress_MPa": 0.174306117281173,
+   "zero_force_strain": 0.3582825314354327,
+   "loop_area_kJ_m3": 57.22316589966704
+  },
+  {
+   "max_strain": 0.7135,
+   "peak_stress_MPa": 0.21057294481116248,
+   "zero_force_strain": 0.4191526635767165,
+   "loop_area_kJ_m3": 72.53965418126496
+  },
+  {
+   "max_strain": 0.8858,
+   "peak_stress_MPa": 0.3953241498968384,
+   "zero_force_strain": 0.4223109600281321,
+   "loop_area_kJ_m3": 92.11221285192202
+  }
+ ],
+ "measured_S9c": [
+  {
+   "max_strain": 0.1555,
+   "peak_stress_MPa": 0.2657,
+   "zero_force_strain": 0.049795,
+   "strain_at_end_of_unloading_with_adhesion": 0.009,
+   "min_stress_on_unloading_MPa": -0.0229,
+   "loop_area_kJ_m3": 31.63932499999999
+  },
+  {
+   "max_strain": 0.3415,
+   "peak_stress_MPa": 0.2523,
+   "zero_force_strain": 0.17045384615384615,
+   "strain_at_end_of_unloading_with_adhesion": 0.0326,
+   "min_stress_on_unloading_MPa": -0.0229,
+   "loop_area_kJ_m3": 59.393025000000016
+  },
+  {
+   "max_strain": 0.5296,
+   "peak_stress_MPa": 0.2714,
+   "zero_force_strain": 0.2753,
+   "strain_at_end_of_unloading_with_adhesion": 0.0557,
+   "min_stress_on_unloading_MPa": -0.022,
+   "loop_area_kJ_m3": 77.697085
+  },
+  {
+   "max_strain": 0.7135,
+   "peak_stress_MPa": 0.4057,
+   "zero_force_strain": 0.30285384615384614,
+   "strain_at_end_of_unloading_with_adhesion": 0.0841,
+   "min_stress_on_unloading_MPa": -0.0172,
+   "loop_area_kJ_m3": 95.48437500000001
+  },
+  {
+   "max_strain": 0.8858,
+   "peak_stress_MPa": 0.5993,
+   "zero_force_strain": 0.6716538461538462,
+   "strain_at_end_of_unloading_with_adhesion": 0.1345,
+   "min_stress_on_unloading_MPa": -0.0689,
+   "loop_area_kJ_m3": 198.264625
+  }
+ ],
+ "note": "S9c and S9d are different pillars; S9c's plateau is about 1.5x S9d's, so compare shapes (ratios to cycle 1) as well as levels"
+}

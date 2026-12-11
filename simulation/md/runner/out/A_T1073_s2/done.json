@@ -1,0 +1,15 @@
+{
+ "set": "A",
+ "tag": "A_T1073_s2",
+ "T": 1073,
+ "seed": 2,
+ "radius": 6.0,
+ "box": 34.0,
+ "n_c2h4": 28,
+ "n_h2": 20,
+ "ps": 60.0,
+ "dt_fs": 0.25,
+ "returncode": 0,
+ "wall_s": 2603.1,
+ "workdir": "/tmp/md_runs/A_T1073_s2"
+}

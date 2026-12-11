@@ -117,7 +117,20 @@
   accepted_quote: null
   notes: >-
     Riskiest part: in-situ mass at growth temperature in flowing gas (buoyancy and drag drift); a
-    blank-substrate test should come first (in-situ task, issue 20).
+    blank-substrate test should come first (in-situ task, issue 20). Simulation wave (PR 42,
+    2026-12-11; simulation, not measured): termination models (run 9, simulation/mesoscale/README.md
+    section 2.3) need height and areal mass on the same run: height alone cannot separate a
+    collective stop from a synchronous one, while height plus areal mass at about 13 % of the final
+    areal mass per 10 s separates all six hypotheses (48 of 48 Monte Carlo runs). Published in-situ
+    absorbance curves (Einarsson, 25 of 25; Xiang 2007) track areal mass and show a spread of tube
+    lifetimes; direct height curves often stop abruptly (Vinten 2010, Meshot 2020); Li 2016's
+    falling density needs fewer tubes, not slower ones (DEC-608). ReaxFF MD (run 8, trends only):
+    the fast surface steps (C2H4 adsorption, C-H scission down to bare carbon, H moving onto the Fe)
+    have apparent activation energies of 0 to 0.50 eV, far below the 1.0 to 2.8 eV of forests, so
+    they do not limit growth; C-C scission and carbon dissolution do not happen within 100 ps, and
+    the force field's bulk carbon hop barrier (at most 0.47 eV against DFT's 0.86 eV) biases any
+    dissolution result, so the termination mechanism stays with the instrument's own height and mass
+    data (RISK-602).
 
 - id: SQ-02
   question: >-
@@ -444,9 +457,17 @@
     doi:10.3389/fnins.2026.1864874).
   only_this_instrument: >-
     It weighs the forest during infiltration (C1) and tests it at chosen infiltrated masses without
-    removing it (C3), so the starting forest is the same at every step and its growth history is known
-    (C4). In a commercial furnace each infiltration level is a new specimen from another run, with the
-    scatter between runs (SQ-08).
+    removing it (C3), so the starting forest is the same at every step and its growth history is
+    known (C4). In a commercial furnace each infiltration level is a new specimen from another run,
+    with the scatter between runs (SQ-08). Simulation wave (run 7, simulation/infiltration/;
+    simulation): one infiltration's mass record with the preheater off identifies the forest's gas
+    tortuosity, on which BYU's own measurements disagree by a factor of 5 to 50 as published (Kane
+    2018 against Song 2011; Kane's fit assumed 17 times fewer sites than it counted). The same chip
+    pair run with the preheater off and on tests where the cap that stops BYU's furnace
+    infiltrations comes from: a species made in the hot gas predicts a lower fill with the preheater
+    on (off minus on above 0.05 in 85 % of Monte Carlo samples at 900 C), a surface or deposit
+    effect predicts no difference. A hot-wall furnace can't run the pair on one chip history, and
+    can't weigh the forest as it seals.
   why_closed_loop: >-
     Moderate: stopping infiltration at a target mass is simple feedback; choosing growth and
     infiltration together to reach a target property is where the agent helps. This question leans on
@@ -463,7 +484,7 @@
       offers: "indentation of infiltrated specimens"
       lacks: "the specimen must leave the furnace, so one forest cannot be tested at several infiltration levels in turn"
   measurements:
-    - "deposited mass during infiltration: resolution as SQ-01, range up to tens of milligrams on 1 cm2"
+    - "deposited mass during infiltration: 100 ug or better per 10 s, 0 to 200 mg on 1 cm2 (REQ-407; run 7)"
     - "forest height during infiltration (shrinkage), as SQ-01"
     - "punch and bend tests as SQ-04 and SQ-06, at three or more infiltrated mass fractions per forest"
   references:
@@ -583,7 +604,18 @@
   accepted_by: null
   accepted_date: null
   accepted_quote: null
-  notes: "Precedent for the cold-wall half: MIT's resistively heated cold-wall reactor with a laser height sensor (Giannetto et al. 2023)."
+  notes: >-
+    Precedent for the cold-wall half: MIT's resistively heated cold-wall reactor with a laser height
+    sensor (Giannetto et al. 2023). Simulation wave (PR 42, 2026-12-11; simulation, not measured):
+    the CFD (run 2) shows the gas reaches the preheat set point inside the heated zone (within 2 K
+    at 750 C) and cools to 38 to 43 C before the cell, so SQ-31's 'gas preheat temperature' is a
+    thermal-treatment dose (time at temperature), not the gas temperature at the substrate. The
+    chemistry (run 3) turns the dose into composition: at 1200 sccm the published thermal-treatment
+    range (Plata 2009) falls in a 744 to 870 C window of this preheater's setting, BYU's 750 C
+    hot-wall treatment at 768 to 809 C, and the cell itself barely treats the gas (3 to 18 % more
+    methane at the catalyst than at the tube exit), so the preheater alone sets the treatment and
+    the substrate temperature stays free. Below 800 C the kinetic mechanisms disagree 20 to 40 times
+    on methane, so the gas must be measured (REQ-314, POC-301).
 
 - id: SQ-32
   refines: [SQ-03, SQ-02]

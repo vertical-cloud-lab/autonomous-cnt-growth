@@ -139,7 +139,7 @@ Chosen: **C** (DEC-301 in [`decisions.csv`](../../decisions/decisions.csv)), wit
 | REQ-307 substrates | Si, 316 foil, fused quartz on one carrier | POC-303 |
 | REQ-308 side view and top approach | viewport, top port | model line-of-sight checks |
 | REQ-309 robot loading, bore 60 mm or more, 3 mm clearance | 2.5 in. gate valve, carrier | model load-path checks (3.6 mm) |
-| REQ-310 45 min or less per run | hot preheater, small cell, fast stage | sizing S8 (about 41 runs a day if the robot keeps up) |
+| REQ-310 45 min or less per run | hot preheater, small cell, fast stage | sizing S8 (about 41 runs a day if the robot keeps up); the simulation wave's cross-check gives 51.8 to 71.4 min a run with run 1's cool-down (20 to 28 a day), so not met as designed (RISK-315, overview section 7a item 16) |
 | REQ-311 reproduce BYU's forests (height +-25 %, G/D +-20 %) | whole module | POC-301 |
 | REQ-312 carbon infiltration 800 to 900 C | heater range, C2H4 and Ar | POC-302 (heater), later test |
 | REQ-313 normally closed valves, hardware over-temperature limits | G32, G39, G83, G85 | interlock test (issues 24, 25) |
@@ -246,7 +246,7 @@ in two places, quoted from page 6:
    or a two-zone furnace for POC-301 stage A?
 5. Is carbon infiltration in the same run (SQ-34) in scope for the first build?
 6. Do you use water or helium in your recipes now? Which foil alloy and thickness did you have in mind?
-7. How many runs a day does the science need (the design allows about 41 if the robot keeps up)?
+7. How many runs a day does the science need (sizing S8 allows about 41 if the robot keeps up; the simulation wave's cross-check gives 20 to 28 unless the robot picks the carrier hot)?
 8. Coupon sizes: is 20 x 20 mm right, and does the carrier need to hold more than one?
 9. Does low-pressure growth matter for any question? If not, the two option lines stay at qty 0.
 10. For Sterling: when should `design/growth/bom.csv` merge into the instrument's `bom/bom.csv`, and

@@ -1,0 +1,492 @@
+[
+ {
+  "case": "V1 cantilever tip load",
+  "quantity": "tip deflection per N (m/N)",
+  "mesh": "1 elements",
+  "fe": 7.561158820548794e-05,
+  "exact": 7.561161491937988e-05,
+  "err_pct": -3.533040785354388e-05,
+  "tol_pct": 0.5,
+  "ok": true
+ },
+ {
+  "case": "V1 cantilever tip load",
+  "quantity": "tip deflection per N (m/N)",
+  "mesh": "2 elements",
+  "fe": 7.561158820548756e-05,
+  "exact": 7.561161491937988e-05,
+  "err_pct": -3.5330408355412224e-05,
+  "tol_pct": 0.5,
+  "ok": true
+ },
+ {
+  "case": "V1 cantilever tip load",
+  "quantity": "tip deflection per N (m/N)",
+  "mesh": "4 elements",
+  "fe": 7.561158820548816e-05,
+  "exact": 7.561161491937988e-05,
+  "err_pct": -3.5330407566761965e-05,
+  "tol_pct": 0.5,
+  "ok": true
+ },
+ {
+  "case": "V1 cantilever tip load",
+  "quantity": "tip deflection per N (m/N)",
+  "mesh": "8 elements",
+  "fe": 7.561158820548812e-05,
+  "exact": 7.561161491937988e-05,
+  "err_pct": -3.5330407620533575e-05,
+  "tol_pct": 0.5,
+  "ok": true
+ },
+ {
+  "case": "V2 cantilever bending mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "2 elements",
+  "fe": 50.42279169121087,
+  "exact": 50.398427278029125,
+  "err_pct": 0.04834359819867798,
+  "tol_pct": 100.0,
+  "ok": true
+ },
+ {
+  "case": "V2 cantilever bending mode 2",
+  "quantity": "frequency (Hz)",
+  "mesh": "2 elements",
+  "fe": 318.52175779423663,
+  "exact": 315.8415515843435,
+  "err_pct": 0.8485920223126173,
+  "tol_pct": 100.0,
+  "ok": true
+ },
+ {
+  "case": "V2b cantilever torsion mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "2 elements",
+  "fe": 290.53644577768864,
+  "exact": 283.2128213892568,
+  "err_pct": 2.585908488361125,
+  "tol_pct": 100.0,
+  "ok": true
+ },
+ {
+  "case": "V2 cantilever bending mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "4 elements",
+  "fe": 50.400075643972194,
+  "exact": 50.398427278029125,
+  "err_pct": 0.003270669407947273,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V2 cantilever bending mode 2",
+  "quantity": "frequency (Hz)",
+  "mesh": "4 elements",
+  "fe": 316.2095727640229,
+  "exact": 315.8415515843435,
+  "err_pct": 0.11652082439225747,
+  "tol_pct": 2.0,
+  "ok": true
+ },
+ {
+  "case": "V2b cantilever torsion mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "4 elements",
+  "fe": 285.0359481606121,
+  "exact": 283.2128213892568,
+  "err_pct": 0.6437303093879146,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V2 cantilever bending mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "8 elements",
+  "fe": 50.398532188654485,
+  "exact": 50.398427278029125,
+  "err_pct": 0.00020816249836841199,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V2 cantilever bending mode 2",
+  "quantity": "frequency (Hz)",
+  "mesh": "8 elements",
+  "fe": 315.86680632704696,
+  "exact": 315.8415515843435,
+  "err_pct": 0.007996016539549176,
+  "tol_pct": 2.0,
+  "ok": true
+ },
+ {
+  "case": "V2b cantilever torsion mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "8 elements",
+  "fe": 283.66798566281517,
+  "exact": 283.2128213892568,
+  "err_pct": 0.16071457193414287,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V2 cantilever bending mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "16 elements",
+  "fe": 50.39843379966689,
+  "exact": 50.398427278029125,
+  "err_pct": 1.2940161265263524e-05,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V2 cantilever bending mode 2",
+  "quantity": "frequency (Hz)",
+  "mesh": "16 elements",
+  "fe": 315.84316525765473,
+  "exact": 315.8415515843435,
+  "err_pct": 0.0005109122922970673,
+  "tol_pct": 2.0,
+  "ok": true
+ },
+ {
+  "case": "V2b cantilever torsion mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "16 elements",
+  "fe": 283.32657196956484,
+  "exact": 283.2128213892568,
+  "err_pct": 0.04016434699179074,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V3 simply supported beam mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "4 elements",
+  "fe": 249.824,
+  "exact": 249.7596446187109,
+  "err_pct": 0.02576692539235669,
+  "tol_pct": 100.0,
+  "ok": true
+ },
+ {
+  "case": "V3 simply supported beam mode 2",
+  "quantity": "frequency (Hz)",
+  "mesh": "4 elements",
+  "fe": 1002.982,
+  "exact": 999.0385784748436,
+  "err_pct": 0.3947216464029365,
+  "tol_pct": 100.0,
+  "ok": true
+ },
+ {
+  "case": "V3 simply supported beam mode 3",
+  "quantity": "frequency (Hz)",
+  "mesh": "4 elements",
+  "fe": 2288.91,
+  "exact": 2247.836801568398,
+  "err_pct": 1.827232226242732,
+  "tol_pct": 100.0,
+  "ok": true
+ },
+ {
+  "case": "V3 simply supported beam mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "8 elements",
+  "fe": 249.764,
+  "exact": 249.7596446187109,
+  "err_pct": 0.0017438290704509917,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V3 simply supported beam mode 2",
+  "quantity": "frequency (Hz)",
+  "mesh": "8 elements",
+  "fe": 999.298,
+  "exact": 999.0385784748436,
+  "err_pct": 0.02596711786170116,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V3 simply supported beam mode 3",
+  "quantity": "frequency (Hz)",
+  "mesh": "8 elements",
+  "fe": 2250.729,
+  "exact": 2247.836801568398,
+  "err_pct": 0.12866585463782934,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V3 simply supported beam mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "16 elements",
+  "fe": 249.76,
+  "exact": 249.7596446187109,
+  "err_pct": 0.0001422893156496924,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V3 simply supported beam mode 2",
+  "quantity": "frequency (Hz)",
+  "mesh": "16 elements",
+  "fe": 999.055,
+  "exact": 999.0385784748436,
+  "err_pct": 0.0016437328357673758,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V3 simply supported beam mode 3",
+  "quantity": "frequency (Hz)",
+  "mesh": "16 elements",
+  "fe": 2248.023,
+  "exact": 2247.836801568398,
+  "err_pct": 0.008283449735854228,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V3 simply supported beam mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "32 elements",
+  "fe": 249.76,
+  "exact": 249.7596446187109,
+  "err_pct": 0.0001422893156496924,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V3 simply supported beam mode 2",
+  "quantity": "frequency (Hz)",
+  "mesh": "32 elements",
+  "fe": 999.04,
+  "exact": 999.0385784748436,
+  "err_pct": 0.0001422893156496924,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V3 simply supported beam mode 3",
+  "quantity": "frequency (Hz)",
+  "mesh": "32 elements",
+  "fe": 2247.849,
+  "exact": 2247.836801568398,
+  "err_pct": 0.000542674254352546,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V4 SS plate uniform",
+  "quantity": "center deflection (m)",
+  "mesh": "4 x 4",
+  "fe": 0.0002333867321299153,
+  "exact": 0.00023844060036089774,
+  "err_pct": -2.119550203838206,
+  "tol_pct": 100.0,
+  "ok": true
+ },
+ {
+  "case": "V5 SS plate central load",
+  "quantity": "center deflection (m)",
+  "mesh": "4 x 4",
+  "fe": 0.002198865804347151,
+  "exact": 0.002211699888560972,
+  "err_pct": -0.5802814513939965,
+  "tol_pct": 100.0,
+  "ok": true
+ },
+ {
+  "case": "V6 clamped plate uniform",
+  "quantity": "center deflection (m)",
+  "mesh": "4 x 4",
+  "fe": 7.130310702379519e-05,
+  "exact": 7.399880700855446e-05,
+  "err_pct": -3.6428965462208605,
+  "tol_pct": 100.0,
+  "ok": true
+ },
+ {
+  "case": "V7 SS plate mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "4 x 4",
+  "fe": 95.74111080423404,
+  "exact": 99.00429634049523,
+  "err_pct": -3.2960039683918905,
+  "tol_pct": 100.0,
+  "ok": true
+ },
+ {
+  "case": "V4 SS plate uniform",
+  "quantity": "center deflection (m)",
+  "mesh": "8 x 8",
+  "fe": 0.00023774415238062466,
+  "exact": 0.00023844060036089774,
+  "err_pct": -0.2920844768965343,
+  "tol_pct": 100.0,
+  "ok": true
+ },
+ {
+  "case": "V5 SS plate central load",
+  "quantity": "center deflection (m)",
+  "mesh": "8 x 8",
+  "fe": 0.0022058366777531037,
+  "exact": 0.002211699888560972,
+  "err_pct": -0.2650997469499821,
+  "tol_pct": 100.0,
+  "ok": true
+ },
+ {
+  "case": "V6 clamped plate uniform",
+  "quantity": "center deflection (m)",
+  "mesh": "8 x 8",
+  "fe": 7.364140190310923e-05,
+  "exact": 7.399880700855446e-05,
+  "err_pct": -0.48298765871172555,
+  "tol_pct": 100.0,
+  "ok": true
+ },
+ {
+  "case": "V7 SS plate mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "8 x 8",
+  "fe": 98.07500201050006,
+  "exact": 99.00429634049523,
+  "err_pct": -0.9386404068760281,
+  "tol_pct": 100.0,
+  "ok": true
+ },
+ {
+  "case": "V4 SS plate uniform",
+  "quantity": "center deflection (m)",
+  "mesh": "16 x 16",
+  "fe": 0.00023889663173630213,
+  "exact": 0.00023844060036089774,
+  "err_pct": 0.1912557570791844,
+  "tol_pct": 1.5,
+  "ok": true
+ },
+ {
+  "case": "V5 SS plate central load",
+  "quantity": "center deflection (m)",
+  "mesh": "16 x 16",
+  "fe": 0.00221584852712205,
+  "exact": 0.002211699888560972,
+  "err_pct": 0.18757692137775783,
+  "tol_pct": 3.0,
+  "ok": true
+ },
+ {
+  "case": "V6 clamped plate uniform",
+  "quantity": "center deflection (m)",
+  "mesh": "16 x 16",
+  "fe": 7.428746940635733e-05,
+  "exact": 7.399880700855446e-05,
+  "err_pct": 0.3900906102033595,
+  "tol_pct": 2.0,
+  "ok": true
+ },
+ {
+  "case": "V7 SS plate mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "16 x 16",
+  "fe": 98.6487324721925,
+  "exact": 99.00429634049523,
+  "err_pct": -0.35913983680048595,
+  "tol_pct": 1.5,
+  "ok": true
+ },
+ {
+  "case": "V4 SS plate uniform",
+  "quantity": "center deflection (m)",
+  "mesh": "32 x 32",
+  "fe": 0.00023953356716677193,
+  "exact": 0.00023844060036089774,
+  "err_pct": 0.4583811667224056,
+  "tol_pct": 1.5,
+  "ok": true
+ },
+ {
+  "case": "V5 SS plate central load",
+  "quantity": "center deflection (m)",
+  "mesh": "32 x 32",
+  "fe": 0.0022223115386990197,
+  "exact": 0.002211699888560972,
+  "err_pct": 0.47979611487669693,
+  "tol_pct": 3.0,
+  "ok": true
+ },
+ {
+  "case": "V6 clamped plate uniform",
+  "quantity": "center deflection (m)",
+  "mesh": "32 x 32",
+  "fe": 7.44508195157958e-05,
+  "exact": 7.399880700855446e-05,
+  "err_pct": 0.6108375601096979,
+  "tol_pct": 2.0,
+  "ok": true
+ },
+ {
+  "case": "V7 SS plate mode 1",
+  "quantity": "frequency (Hz)",
+  "mesh": "32 x 32",
+  "fe": 98.71864091223337,
+  "exact": 99.00429634049523,
+  "err_pct": -0.28852831525556893,
+  "tol_pct": 1.5,
+  "ok": true
+ },
+ {
+  "case": "V8 column with a rotational spring",
+  "quantity": "lateral stiffness (N/m)",
+  "mesh": "k = 1000 N m/rad, 2 elements",
+  "fe": 30005.888329567428,
+  "exact": 30005.869561760042,
+  "err_pct": 6.254712047812186e-05,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V8 column with a rotational spring",
+  "quantity": "lateral stiffness (N/m)",
+  "mesh": "k = 3000 N m/rad, 2 elements",
+  "fe": 39273.106265988084,
+  "exact": 39273.074108711946,
+  "err_pct": 8.188122999893109e-05,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V8 column with a rotational spring",
+  "quantity": "lateral stiffness (N/m)",
+  "mesh": "k = 10000 N m/rad, 2 elements",
+  "fe": 57762.31044188248,
+  "exact": 57762.24086831893,
+  "err_pct": 0.00012044817255497729,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V8 column with a rotational spring",
+  "quantity": "lateral stiffness (N/m)",
+  "mesh": "k = 100000 N m/rad, 2 elements",
+  "fe": 87617.25802960175,
+  "exact": 87617.09793874608,
+  "err_pct": 0.00018271645539315304,
+  "tol_pct": 1.0,
+  "ok": true
+ },
+ {
+  "case": "V9 rigid link, offset load",
+  "quantity": "deflection at the load (m/N)",
+  "mesh": "8 elements",
+  "fe": 9.67925694077087e-05,
+  "exact": 9.679259612160044e-05,
+  "err_pct": -2.7599106546144704e-05,
+  "tol_pct": 0.5,
+  "ok": true
+ }
+]

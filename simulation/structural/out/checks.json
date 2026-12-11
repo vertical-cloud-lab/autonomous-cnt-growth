@@ -1,0 +1,319 @@
+{
+ "seismic": {
+  "as designed": {
+   "label": "as designed",
+   "weight_N": 1780.821318306119,
+   "cg_mm": [
+    -319.1270489157261,
+    40.36584884132753,
+    -307.4135888466458
+   ],
+   "mass_kg": 181.53122510541758,
+   "cg_height_above_floor_mm": 700.7864111533542,
+   "tip_g_x": 0.8070071313537763,
+   "tip_g_y": 0.2757772929661726,
+   "push_tip_N": {
+    "gate face, +Y (away from the robot)": 432.106438771162,
+    "gate face, -Y (toward the robot)": 574.7058518799865,
+    "gate face, +X": 1279.0526541075415,
+    "gate face, -X": 1264.4731328006235,
+    "deck front edge, +Y (away from the robot)": 615.1506799902367,
+    "deck front edge, -Y (toward the robot)": 818.1565092705486,
+    "deck front edge, +X": 1820.8710616650994,
+    "deck front edge, -X": 1800.1155217305686
+   },
+   "push_heights_above_floor_mm": {
+    "gate face": 1008.1999999999999,
+    "deck front edge": 708.1999999999999
+   },
+   "first_foot_unloads_g_x": 0.2853120380865087,
+   "first_foot_unloads_g_y": 0.16672620462595944,
+   "anchors": {
+    "X | on grade, rigid (0.32)": {
+     "max_tension_N": 124.67630091420347,
+     "max_compression_N": 977.157842980823,
+     "max_shear_N": 106.36872843085712,
+     "total_shear_N": 569.8628218579581,
+     "feet_in_tension": 1
+    },
+    "X | on grade, flexible (0.62)": {
+     "max_tension_N": 428.43220547850785,
+     "max_compression_N": 1179.0856433042406,
+     "max_shear_N": 206.08941133478567,
+     "total_shear_N": 1104.1092173497939,
+     "feet_in_tension": 4
+    },
+    "X | upper floor, rigid (0.48)": {
+     "max_tension_N": 286.67945001516574,
+     "max_compression_N": 1084.8526698199792,
+     "max_shear_N": 159.55309264628568,
+     "total_shear_N": 854.7942327869372,
+     "feet_in_tension": 3
+    },
+    "X | upper floor, flexible (1.36)": {
+     "max_tension_N": 1177.6967700704588,
+     "max_compression_N": 1784.3532835548276,
+     "max_shear_N": 452.0670958311428,
+     "total_shear_N": 2421.916992896322,
+     "feet_in_tension": 5
+    },
+    "Y | on grade, rigid (0.32)": {
+     "max_tension_N": 118.75194039018429,
+     "max_compression_N": 1068.0814375037792,
+     "max_shear_N": 101.18367390103514,
+     "total_shear_N": 569.8628218579581,
+     "feet_in_tension": 3
+    },
+    "Y | on grade, flexible (0.62)": {
+     "max_tension_N": 292.57010026452025,
+     "max_compression_N": 1355.2501076924684,
+     "max_shear_N": 196.04336818325555,
+     "total_shear_N": 1104.1092173497939,
+     "feet_in_tension": 6
+    },
+    "Y | upper floor, rigid (0.48)": {
+     "max_tension_N": 211.45495898983012,
+     "max_compression_N": 1221.2380616044134,
+     "max_shear_N": 151.7755108515527,
+     "total_shear_N": 854.7942327869372,
+     "feet_in_tension": 6
+    },
+    "Y | upper floor, flexible (1.36)": {
+     "max_tension_N": 979.5335323183826,
+     "max_compression_N": 2063.599494157902,
+     "max_shear_N": 430.0306140793993,
+     "total_shear_N": 2421.916992896322,
+     "feet_in_tension": 6
+    }
+   }
+  },
+  "recommended": {
+   "label": "recommended",
+   "weight_N": 1812.669824258476,
+   "cg_mm": [
+    -315.126724880604,
+    40.79490150391141,
+    -308.64824601596683
+   ],
+   "mass_kg": 184.77775986350497,
+   "cg_height_above_floor_mm": 699.5517539840331,
+   "tip_g_x": 0.8129489835534072,
+   "tip_g_y": 0.2757794926725512,
+   "push_tip_N": {
+    "gate face, +Y (away from the robot)": 439.06289721675137,
+    "gate face, -Y (toward the robot)": 585.7553926338054,
+    "gate face, +X": 1294.7351555575842,
+    "gate face, -X": 1294.279471433296,
+    "deck front edge, +Y (away from the robot)": 625.0539578846776,
+    "deck front edge, -Y (toward the robot)": 833.8867365905149,
+    "deck front edge, +X": 1843.196814223604,
+    "deck front edge, -X": 1842.548098134777
+   },
+   "push_heights_above_floor_mm": {
+    "gate face": 1008.1999999999999,
+    "deck front edge": 708.1999999999999
+   },
+   "first_foot_unloads_g_x": 0.1589090310194018,
+   "first_foot_unloads_g_y": 0.12950906643617274,
+   "anchors": {
+    "X | on grade, rigid (0.32)": {
+     "max_tension_N": 141.1280081513152,
+     "max_compression_N": 898.1359974630831,
+     "max_shear_N": 129.477102034781,
+     "total_shear_N": 580.0543437627123,
+     "feet_in_tension": 2
+    },
+    "X | on grade, flexible (0.62)": {
+     "max_tension_N": 342.4013392696027,
+     "max_compression_N": 1040.086736892754,
+     "max_shear_N": 250.8618851923882,
+     "total_shear_N": 1123.855291040255,
+     "feet_in_tension": 2
+    },
+    "X | upper floor, rigid (0.48)": {
+     "max_tension_N": 248.47378474773524,
+     "max_compression_N": 973.843058492241,
+     "max_shear_N": 194.2156530521715,
+     "total_shear_N": 870.0815156440684,
+     "feet_in_tension": 2
+    },
+    "X | upper floor, flexible (1.36)": {
+     "max_tension_N": 838.8755560280454,
+     "max_compression_N": 1390.231894152609,
+     "max_shear_N": 550.2776836478193,
+     "total_shear_N": 2465.2309609915274,
+     "feet_in_tension": 6
+    },
+    "Y | on grade, rigid (0.32)": {
+     "max_tension_N": 189.86532233231657,
+     "max_compression_N": 833.6336253657423,
+     "max_shear_N": 134.48187287818743,
+     "total_shear_N": 580.0543437627123,
+     "feet_in_tension": 4
+    },
+    "Y | on grade, flexible (0.62)": {
+     "max_tension_N": 436.8298854952929,
+     "max_compression_N": 934.2773767689205,
+     "max_shear_N": 260.55862870148815,
+     "total_shear_N": 1123.855291040255,
+     "feet_in_tension": 4
+    },
+    "Y | upper floor, rigid (0.48)": {
+     "max_tension_N": 321.57975601923727,
+     "max_compression_N": 877.0895003462298,
+     "max_shear_N": 201.72280931728116,
+     "total_shear_N": 870.0815156440684,
+     "feet_in_tension": 4
+    },
+    "Y | upper floor, flexible (1.36)": {
+     "max_tension_N": 1085.3021075625736,
+     "max_compression_N": 1558.5346046511186,
+     "max_shear_N": 571.5479597322967,
+     "total_shear_N": 2465.2309609915274,
+     "feet_in_tension": 6
+    }
+   }
+  }
+ },
+ "sefa": {
+  "as designed": {
+   "deck": {
+    "load_N": 2669.0,
+    "area_m2": 0.8633448750000007,
+    "max_down_rel_leg_tops_mm": 0.4305567882575153,
+    "limit_mm": 2.0416666666666665,
+    "basis": "span 735 mm / 360, at most 3.175 mm",
+    "ok": true
+   },
+   "shelf": {
+    "load_N": 890.0,
+    "area_m2": 0.8820000000000014,
+    "max_down_rel_leg_tops_mm": 0.508250188598895,
+    "limit_mm": 4.083333333333333,
+    "basis": "span 735 mm / 180, at most 6.35 mm",
+    "ok": true
+   }
+  },
+  "recommended": {
+   "deck": {
+    "load_N": 2669.0,
+    "area_m2": 0.8651939999999978,
+    "max_down_rel_leg_tops_mm": 0.34579237503561955,
+    "limit_mm": 2.0416666666666665,
+    "basis": "span 735 mm / 360, at most 3.175 mm",
+    "ok": true
+   },
+   "shelf": {
+    "load_N": 890.0,
+    "area_m2": 0.8820000000000014,
+    "max_down_rel_leg_tops_mm": 0.49300167558143476,
+    "limit_mm": 4.083333333333333,
+    "basis": "span 735 mm / 180, at most 6.35 mm",
+    "ok": true
+   }
+  }
+ },
+ "tube": [
+  {
+   "config": "as designed",
+   "case": "H2",
+   "relative_mm": 0.21369309679133827,
+   "clearance_mm": 0.5,
+   "contact": false,
+   "stress_if_seal_holds_angle_MPa": 0.0,
+   "vs_design_6p8": 0.0,
+   "vs_strength_48": 0.0
+  },
+  {
+   "config": "as designed",
+   "case": "C1",
+   "relative_mm": 0.712310322638286,
+   "clearance_mm": 0.5,
+   "contact": true,
+   "stress_if_seal_holds_angle_MPa": 40.76115314404633,
+   "vs_design_6p8": 5.994287227065637,
+   "vs_strength_48": 0.8491906905009653
+  },
+  {
+   "config": "as designed",
+   "case": "C2",
+   "relative_mm": 0.32676008947546764,
+   "clearance_mm": 0.5,
+   "contact": false,
+   "stress_if_seal_holds_angle_MPa": 0.0,
+   "vs_design_6p8": 0.0,
+   "vs_strength_48": 0.0
+  },
+  {
+   "config": "as designed",
+   "case": "S0y x 0.62",
+   "relative_mm": 0.24861886168981978,
+   "clearance_mm": 0.5,
+   "contact": false,
+   "stress_if_seal_holds_angle_MPa": 0.0,
+   "vs_design_6p8": 0.0,
+   "vs_strength_48": 0.0
+  },
+  {
+   "config": "as designed",
+   "case": "S0y x 1.36",
+   "relative_mm": 0.5453575030615402,
+   "clearance_mm": 0.5,
+   "contact": true,
+   "stress_if_seal_holds_angle_MPa": 8.708121703874196,
+   "vs_design_6p8": 1.2806061329226759,
+   "vs_strength_48": 0.18141920216404575
+  },
+  {
+   "config": "recommended",
+   "case": "H2",
+   "relative_mm": 0.09283859991984503,
+   "clearance_mm": 0.5,
+   "contact": false,
+   "stress_if_seal_holds_angle_MPa": 0.0,
+   "vs_design_6p8": 0.0,
+   "vs_strength_48": 0.0
+  },
+  {
+   "config": "recommended",
+   "case": "C1",
+   "relative_mm": 0.30946199973270067,
+   "clearance_mm": 0.5,
+   "contact": false,
+   "stress_if_seal_holds_angle_MPa": 0.0,
+   "vs_design_6p8": 0.0,
+   "vs_strength_48": 0.0
+  },
+  {
+   "config": "recommended",
+   "case": "C2",
+   "relative_mm": 0.17914568574985293,
+   "clearance_mm": 0.5,
+   "contact": false,
+   "stress_if_seal_holds_angle_MPa": 0.0,
+   "vs_design_6p8": 0.0,
+   "vs_strength_48": 0.0
+  },
+  {
+   "config": "recommended",
+   "case": "S0y x 0.62",
+   "relative_mm": 0.10052895764903536,
+   "clearance_mm": 0.5,
+   "contact": false,
+   "stress_if_seal_holds_angle_MPa": 0.0,
+   "vs_design_6p8": 0.0,
+   "vs_strength_48": 0.0
+  },
+  {
+   "config": "recommended",
+   "case": "S0y x 1.36",
+   "relative_mm": 0.22051513290756145,
+   "clearance_mm": 0.5,
+   "contact": false,
+   "stress_if_seal_holds_angle_MPa": 0.0,
+   "vs_design_6p8": 0.0,
+   "vs_strength_48": 0.0
+  }
+ ],
+ "run_s": 8.9
+}

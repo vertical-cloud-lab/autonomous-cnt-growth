@@ -1,0 +1,69 @@
+{
+ "case": "V2 concentric spheres: gas conduction + cavity radiation on interior faces",
+ "analytic": {
+  "Q": 125.12549605212341,
+  "T2": 300.86433772584724,
+  "Q_cond": 19.767595144168016,
+  "Q_rad": 105.3579009079554
+ },
+ "runs": [
+  {
+   "h_mm": 8.0,
+   "curvature_elems_per_2pi": 24,
+   "nodes": 16408,
+   "faces_r1": 462,
+   "faces_r2": 1014,
+   "Q_W": 110.5465,
+   "T2_K": 300.75358743455496,
+   "err_Q_pct": -11.65149910458717,
+   "Q_ball_W": 126.4408,
+   "err_Q_ball_pct": 1.0511877989507923,
+   "leak_to_sink_pct": 12.57054684880197,
+   "seconds": 9.4
+  },
+  {
+   "h_mm": 5.0,
+   "curvature_elems_per_2pi": 24,
+   "nodes": 39262,
+   "faces_r1": 458,
+   "faces_r2": 2624,
+   "Q_W": 118.4301,
+   "T2_K": 300.815308,
+   "err_Q_pct": -5.350944662256774,
+   "Q_ball_W": 124.8442,
+   "err_Q_ball_pct": -0.2248111384159701,
+   "leak_to_sink_pct": 5.137683608850075,
+   "seconds": 32.4
+  },
+  {
+   "h_mm": 3.5,
+   "curvature_elems_per_2pi": 24,
+   "nodes": 86806,
+   "faces_r1": 662,
+   "faces_r2": 5194,
+   "Q_W": 120.8056,
+   "T2_K": 300.83332781520687,
+   "err_Q_pct": -3.452450690244513,
+   "Q_ball_W": 124.8328,
+   "err_Q_ball_pct": -0.2339219914073154,
+   "leak_to_sink_pct": 3.2260751981850984,
+   "seconds": 115.1
+  },
+  {
+   "h_mm": 3.5,
+   "curvature_elems_per_2pi": 72,
+   "nodes": 143543,
+   "faces_r1": 2276,
+   "faces_r2": 5170,
+   "Q_W": 121.4242,
+   "T2_K": 300.83766457164955,
+   "err_Q_pct": -2.958067035819434,
+   "Q_ball_W": 125.5833,
+   "err_Q_ball_pct": 0.3658758305228771,
+   "leak_to_sink_pct": 3.311825696569524,
+   "seconds": 169.4
+  }
+ ],
+ "passed": true,
+ "note": "Q at the hot ball (all it emits and conducts) is the deciding output; Q at the outer shell misses what CalculiX's view factors send to the sink (their sums fall short of 1 by a few percent)."
+}

@@ -1,0 +1,38 @@
+{
+  "generated_utc": "2026-12-11T10:11:24Z",
+  "git_commit": "d2ee1333f1022b19b1a55670a7e9be75af0c1a65",
+  "git_dirty": false,
+  "sources": [
+    "simulation/cfd/marching/tube_march.py",
+    "simulation/cfd/tube/tube_cht.py",
+    "simulation/cfd/tube/exposure.py",
+    "simulation/cfd/tube/run_matrix.py",
+    "simulation/cfd/tube/make_profiles.py",
+    "simulation/cfd/geometry.py",
+    "simulation/cfd/scripts/foamcase.py"
+  ],
+  "command": "python simulation/cfd/marching/tube_march.py; python simulation/cfd/tube/run_matrix.py --workers 2; python simulation/cfd/tube/make_profiles.py --version 1",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "cantera": "3.2.0",
+    "gmsh": "4.15.2",
+    "imageio": "2.38.2",
+    "imageio-ffmpeg": "0.8.2"
+  },
+  "files": [
+    {
+      "path": "marching_summary.json",
+      "bytes": 24447,
+      "sha256": "5ec186482525a951603080dac55eb875154b26f83b9f57a98711d084a64af416"
+    },
+    {
+      "path": "profiles.csv",
+      "bytes": 670615,
+      "sha256": "f74e70c2cb8bd0f3b92dd581516644c71e4661e4ffdf8c85677454cd26c41b50"
+    }
+  ]
+}

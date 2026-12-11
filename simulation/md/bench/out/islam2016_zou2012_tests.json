@@ -1,0 +1,95 @@
+{
+ "label": "islam2016",
+ "ffield": "/home/runner/work/run8/simulation/md/ffields/files/ffield.reax.2016X5.CHFe",
+ "fcc_minus_bcc_kcal_per_mol": 2.573803936160079,
+ "surface_100_kcal_per_mol_per_surface_atom": 26.964150941686935,
+ "surface_100_J_m2": 2.3066629999730015,
+ "surface_110_kcal_per_mol_per_surface_atom": 18.139582033699615,
+ "surface_110_J_m2": 2.1945206588900446,
+ "surface_ratio_100_over_110_per_atom": 1.4864813804195205,
+ "Fe3C_dHf_relaxed_kcal_per_mol_fu": -10.656324385923886,
+ "Fe3C_dHf_relaxed_eV_per_atom": -0.1155254905298031,
+ "Fe3C_cell_relaxed_A": [
+  5.215787136239253,
+  6.975510042407301,
+  4.223017370906478
+ ],
+ "Fe3C_dHf_measured_cell_kcal_per_mol_fu": -8.243956738319929,
+ "Fe3C_dHf_measured_cell_eV_per_atom": -0.0893729499600171,
+ "Fe3C_cell_measured_cell_A": [
+  5.08,
+  6.73,
+  4.52
+ ],
+ "H2_Fe100_scan": [
+  {
+   "d_HH_A": 0.75,
+   "E_vs_slab_plus_gas_H2_kcal": -6.396050796082933,
+   "H_height_A": 2.339760083655648
+  },
+  {
+   "d_HH_A": 0.9,
+   "E_vs_slab_plus_gas_H2_kcal": -5.784555674320398,
+   "H_height_A": 2.25813344386966
+  },
+  {
+   "d_HH_A": 1.05,
+   "E_vs_slab_plus_gas_H2_kcal": -0.9076052279249113,
+   "H_height_A": 1.662202052139122
+  },
+  {
+   "d_HH_A": 1.2,
+   "E_vs_slab_plus_gas_H2_kcal": -5.769800645845789,
+   "H_height_A": 1.4703682917264231
+  },
+  {
+   "d_HH_A": 1.35,
+   "E_vs_slab_plus_gas_H2_kcal": -6.109354617179748,
+   "H_height_A": 0.9697807968806913
+  },
+  {
+   "d_HH_A": 1.5,
+   "E_vs_slab_plus_gas_H2_kcal": -5.942790166449377,
+   "H_height_A": 0.8852787078212714
+  },
+  {
+   "d_HH_A": 1.7,
+   "E_vs_slab_plus_gas_H2_kcal": -5.5224367146252105,
+   "H_height_A": 0.8390775001875994
+  },
+  {
+   "d_HH_A": 1.9,
+   "E_vs_slab_plus_gas_H2_kcal": -4.3035582280353735,
+   "H_height_A": 0.830405954311594
+  },
+  {
+   "d_HH_A": 2.1,
+   "E_vs_slab_plus_gas_H2_kcal": -2.743078704448073,
+   "H_height_A": 0.839766725527781
+  },
+  {
+   "d_HH_A": 2.3,
+   "E_vs_slab_plus_gas_H2_kcal": -12.535669701617554,
+   "H_height_A": 0.1995027300385388
+  },
+  {
+   "d_HH_A": 2.5,
+   "E_vs_slab_plus_gas_H2_kcal": -16.213591428322868,
+   "H_height_A": 0.20434257780063803
+  },
+  {
+   "d_HH_A": 2.7,
+   "E_vs_slab_plus_gas_H2_kcal": -17.462441594777186,
+   "H_height_A": 0.21814748820537488
+  },
+  {
+   "d_HH_A": 2.8498479315785246,
+   "E_vs_slab_plus_gas_H2_kcal": -16.70453950647334,
+   "H_height_A": 0.23118612495294144
+  }
+ ],
+ "H2_Fe100_reaction_energy_kcal": -17.668265303488784,
+ "H2_Fe100_barrier_vs_first_point_kcal": 5.4884455681580215,
+ "H2_Fe100_barrier_vs_gas_kcal": -0.9076052279249113,
+ "H2_Fe100_saddle_dHH_A": 1.05
+}

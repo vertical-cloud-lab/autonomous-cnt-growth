@@ -1,24 +1,34 @@
 LAMMPS (22 Jul 2025 - Update 4)
   using 1 OpenMP thread(s) per MPI task
-# ReaxFF MD of ethylene and hydrogen on an Fe nanoparticle (LAMMPS, REAXFF + QEQ packages).
-# Purpose: the first step of plan.md model E (nucleation and catalyst deactivation). The physics
-# rests entirely on the force field: set FFIELD to an Fe/C/H parameter set trained for Fe-C
-# (carbide, dissolution, graphitic carbon) before reading anything into the results. The file
-# shipped with LAMMPS, ffield.reax.Fe_O_C_H (Aryanpour, van Duin and Kubicki, J. Phys. Chem. A 114,
-# 6298 (2010)), was fitted for iron oxyhydroxide and water and is used here ONLY to test the
-# workflow and measure cost.
+# ReaxFF MD of ethylene and hydrogen on an Fe nanoparticle (LAMMPS, REAXFF + QEQ packages), run 8.
+# Force field: Islam, Zou, van Duin and Raman, PCCP 18, 761 (2016), C/H/Fe (ffield.reax.2016X5.CHFe,
+# fetched and checksum-checked by simulation/md/ffields/fetch_ffields.sh). Why this set, and what it
+# gets wrong (bulk C migration barrier about half of DFT, cementite too stable): simulation/md/README.md.
 #
-#   lmp -in in.reaxff -var FFIELD ffield.reax.Fe_O_C_H -var DATA data.fe_c2h4 -var T 1100 \
-#       -var NSTEPS 2000 -var SEED 4928459
-# Variables (defaults below): FFIELD, DATA, T (K), NSTEPS, DT (fs), SEED, DUMPEVERY.
+#   lmp -in in.reaxff -var FFIELD ffield.reax.2016X5.CHFe -var DATA data.fe_c2h4 -var T 1073 \
+#       -var NSTEPS 200000 -var SEED 4928459
+#
+# Stage 1 equilibrates the bare particle for NEQ steps with the gas frozen in place (at least 5 A from
+# the particle, so it barely interacts); stage 2 releases the gas at T and runs NSTEPS.
+# Thermostats: the Fe atoms are held at T by a Langevin bath (TDAMPFE), which stands in for the
+# support that carries the heat of adsorption away; C and H (gas and adsorbates) by a Nose-Hoover
+# thermostat (TDAMPGAS). One thermostat on all atoms let the particle run 500 K hot, because the
+# gas holds most of the degrees of freedom and takes the heat only by collisions.
+# Variables (defaults below): FFIELD, DATA, T (K), NEQ, NSTEPS, DT (fs), SEED, QTOL, DUMPEVERY,
+# SPECEVERY, TDAMPFE and TDAMPGAS (fs).
 
-variable FFIELD    index ffield.reax.Fe_O_C_H
+variable FFIELD    index ffield.reax.2016X5.CHFe
 variable DATA      index data.fe_c2h4
-variable T         index 1100
-variable NSTEPS    index 2000
-variable DT        index 0.20
+variable T         index 1073
+variable NEQ       index 20000
+variable NSTEPS    index 200000
+variable DT        index 0.25
 variable SEED      index 4928459
+variable QTOL      index 1.0e-6
 variable DUMPEVERY index 1000
+variable SPECEVERY index 400
+variable TDAMPFE   index 100.0
+variable TDAMPGAS  index 100.0
 
 units           real
 atom_style      charge
@@ -26,44 +36,48 @@ boundary        p p p
 read_data       ${DATA}
 read_data       data.fe_c2h4
 Reading data file ...
-  orthogonal box = (0 0 0) to (36 36 36)
+  orthogonal box = (0 0 0) to (34 34 34)
   1 by 1 by 1 MPI processor grid
   reading atoms ...
-  479 atoms
-  read_data CPU = 0.019 seconds
+  273 atoms
+  read_data CPU = 0.013 seconds
+group           fe type 3
+65 atoms in group fe
+group           gas type 1 2
+208 atoms in group gas
 
-pair_style      reaxff NULL checkqeq yes
+pair_style      reaxff NULL checkqeq yes safezone 3.0 mincap 400 minhbonds 150
 pair_coeff      * * ${FFIELD} C H Fe
-pair_coeff      * * ffield.reax.Fe_O_C_H C H Fe
-Reading potential file ffield.reax.Fe_O_C_H with DATE: 2011-02-18
+pair_coeff      * * /home/runner/work/run8/simulation/orc/reaxff-fe-ethylene/ffields/ffield.reax.2016X5.CHFe C H Fe
+WARNING: ReaxFF parameter file has no hydrogen bond parameters (src/src/REAXFF/reaxff_ffield.cpp:588)
+fix             qeq all qeq/reaxff 1 0.0 10.0 ${QTOL} reaxff
 fix             qeq all qeq/reaxff 1 0.0 10.0 1.0e-6 reaxff
 
-neighbor        2.5 bin
-neigh_modify    every 10 delay 0 check no
-
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
 timestep        ${DT}
-timestep        0.20
-velocity        all create ${T} ${SEED} mom yes rot yes dist gaussian
-velocity        all create 1100 ${SEED} mom yes rot yes dist gaussian
-velocity        all create 1100 4928459 mom yes rot yes dist gaussian
-fix             nvt all nvt temp ${T} ${T} $(100.0*dt)
-fix             nvt all nvt temp 1100 ${T} $(100.0*dt)
-fix             nvt all nvt temp 1100 1100 $(100.0*dt)
-fix             nvt all nvt temp 1100 1100 20
+timestep        0.25
 
-# species analysis: which molecules exist (C2H4, C2H2, CH4, H2, carbon on the particle ...)
-fix             spec all reaxff/species 10 10 200 species.out element C H Fe
-WARNING: Resetting reneighboring criteria to 'delay 0 every 100 check no' due to fix reaxff/species averaging of bond data (src/src/REAXFF/fix_reaxff_species.cpp:128)
-
-compute         reax all pair reaxff
-variable        eb equal c_reax[1]
-thermo_style    custom step time temp pe etotal press v_eb cpu
-thermo          100
+compute         tfe fe temp
+compute         tgas gas temp
+thermo_style    custom step time temp c_tfe c_tgas pe etotal press cpu
+thermo          400
 thermo_modify   flush yes
-dump            traj all custom ${DUMPEVERY} traj.lammpstrj id type q x y z
-dump            traj all custom 1000 traj.lammpstrj id type q x y z
-run             ${NSTEPS}
-run             2000
+
+# stage 1: the bare particle at T
+velocity        fe create ${T} ${SEED} mom yes rot yes dist gaussian
+velocity        fe create 1073 ${SEED} mom yes rot yes dist gaussian
+velocity        fe create 1073 4930532 mom yes rot yes dist gaussian
+variable        SEED3 equal ${SEED}+13
+variable        SEED3 equal 4930532+13
+fix             nvefe fe nve
+fix             lfe fe langevin ${T} ${T} ${TDAMPFE} ${SEED3} zero yes
+fix             lfe fe langevin 1073 ${T} ${TDAMPFE} ${SEED3} zero yes
+fix             lfe fe langevin 1073 1073 ${TDAMPFE} ${SEED3} zero yes
+fix             lfe fe langevin 1073 1073 100.0 ${SEED3} zero yes
+fix             lfe fe langevin 1073 1073 100.0 4930545 zero yes
+run             ${NEQ}
+run             4000
 
 CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
 
@@ -95,11 +109,11 @@ Your simulation uses code contributions which should be cited:
 CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
 
 Neighbor list info ...
-  update: every = 100 steps, delay = 0 steps, check = no
+  update: every = 1 steps, delay = 0 steps, check = yes
   max neighbors/atom: 2000, page size: 100000
-  master list distance cutoff = 12.5
-  ghost atom cutoff = 12.5
-  binsize = 6.25, bins = 6 6 6
+  master list distance cutoff = 12
+  ghost atom cutoff = 12
+  binsize = 6, bins = 6 6 6
   2 neighbor lists, perpetual/occasional/extra = 2 0 0
   (1) pair reaxff, perpetual
       attributes: half, newton off, ghost
@@ -111,53 +125,117 @@ Neighbor list info ...
       pair build: copy
       stencil: none
       bin: none
-Per MPI rank memory allocation (min/avg/max) = 39.45 | 39.45 | 39.45 Mbytes
-   Step          Time           Temp          PotEng         TotEng         Press           v_eb           CPU      
-         0   0              1100          -45039.543     -43472.233      5061.0926     -58661.197      0            
-       100   20             812.24007     -44469.591     -43312.289      2344.7637     -57910.184      4.2729313    
-       200   40             984.90392     -44487.088     -43083.77      -2843.6623     -56676.952      7.8397221    
-       300   60             1118.3662     -44452.668     -42859.19      -2903.161      -56610.519      11.408753    
-       400   80             1141.6111     -44363.7       -42737.102     -717.72406     -57174.257      15.436767    
-       500   100            1166.5736     -44406.527     -42744.361      4244.0181     -58302.38       19.549021    
-       600   120            1080.7391     -44396.422     -42856.555      3876.7631     -58340.06       23.012483    
-       700   140            1087.9621     -44493.562     -42943.404      1144.9512     -57706.264      26.672532    
-       800   160            1053.9064     -44441.117     -42939.483     -2112.9349     -56882.426      30.476759    
-       900   180            1081.156      -44396.091     -42855.631     -3146.6049     -56566.846      33.933584    
-      1000   200            1170.5358     -44450.381     -42782.57       554.18175     -57307.757      37.617933    
-      1100   220            1110.0191     -44353.95      -42772.365      2726.1796     -57793.252      41.1953      
-      1200   240            1102.1714     -44459.905     -42889.501      2985.0375     -57860.769      45.039133    
-      1300   260            1077.6349     -44488.039     -42952.596     -60.389525     -57255.952      49.136508    
-      1400   280            1043.0205     -44385.384     -42899.261     -2208.4946     -56742.527      53.186059    
-      1500   300            1096.8768     -44419.49      -42856.63      -1848.6073     -56908.257      56.8412      
-      1600   320            1154.8585     -44511.965     -42866.491      1455.7748     -57688.565      61.415855    
-      1700   340            1107.4053     -44488.095     -42910.234      3592.5757     -58300.436      66.917178    
-      1800   360            1081.7115     -44462.898     -42921.646      3230.517      -58240.332      71.633956    
-      1900   380            1184.4984     -44479.734     -42792.028      557.06671     -57625.169      75.794066    
-      2000   400            1142.2419     -44406.629     -42779.132     -604.65287     -57334.157      79.7797      
-Loop time of 79.7879 on 1 procs for 2000 steps with 479 atoms
+Per MPI rank memory allocation (min/avg/max) = 45.23 | 45.23 | 45.23 Mbytes
+   Step          Time           Temp          c_tfe          c_tgas         PotEng         TotEng         Press           CPU      
+         0   0              252.47059      1073           0             -22787.288     -22582.589     -2449.2329      0            
+       400   100            181.85087      772.86619      0             -22594.933     -22447.492     -3484.0579      11.40186     
+       800   200            250.82454      1066.0043      0             -22579.771     -22376.407     -3162.5871      26.644909    
+      1200   300            244.9738       1041.1386      0             -22578.051     -22379.431     -2841.0873      41.341506    
+      1600   400            238.42428      1013.3032      0             -22577.185     -22383.875     -3054.5003      52.580811    
+      2000   500            223.78208      951.07383      0             -22566.999     -22385.561     -3560.0812      65.063003    
+      2400   600            265.37604      1127.8481      0             -22550.679     -22335.518     -3321.5624      75.12122     
+      2800   700            262.13114      1114.0573      0             -22598.436     -22385.905     -2919.7799      90.347837    
+      3200   800            275.08449      1169.1091      0             -22588.207     -22365.174     -3044.5353      99.842109    
+      3600   900            239.39326      1017.4214      0             -22587.735     -22393.64      -2916.6998      115.22774    
+      4000   1000           263.36684      1119.3091      0             -22607.588     -22394.056     -3037.2354      129.80421    
+Loop time of 129.804 on 1 procs for 4000 steps with 273 atoms
 
-Performance: 0.433 ns/day, 55.408 hours/ns, 25.066 timesteps/s, 12.007 katom-step/s
-21.7% CPU use with 1 MPI tasks x 1 OpenMP threads
+Performance: 0.666 ns/day, 36.057 hours/ns, 30.816 timesteps/s, 8.413 katom-step/s
+11.0% CPU use with 1 MPI tasks x 1 OpenMP threads
 
 MPI task timing breakdown:
 Section |  min time  |  avg time  |  max time  |%varavg| %total
 ---------------------------------------------------------------
-Pair    | 69.387     | 69.387     | 69.387     |   0.0 | 86.96
-Neigh   | 0.34389    | 0.34389    | 0.34389    |   0.0 |  0.43
-Comm    | 0.13661    | 0.13661    | 0.13661    |   0.0 |  0.17
-Output  | 0.094646   | 0.094646   | 0.094646   |   0.0 |  0.12
-Modify  | 9.7326     | 9.7326     | 9.7326     |   0.0 | 12.20
-Other   |            | 0.09354    |            |       |  0.12
+Pair    | 114.78     | 114.78     | 114.78     |   0.0 | 88.43
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.30583    | 0.30583    | 0.30583    |   0.0 |  0.24
+Output  | 0.00065935 | 0.00065935 | 0.00065935 |   0.0 |  0.00
+Modify  | 14.502     | 14.502     | 14.502     |   0.0 | 11.17
+Other   |            | 0.2103     |            |       |  0.16
 
-Nlocal:            479 ave         479 max         479 min
+Nlocal:            273 ave         273 max         273 min
 Histogram: 1 0 0 0 0 0 0 0 0 0
-Nghost:           1665 ave        1665 max        1665 min
+Nghost:            862 ave         862 max         862 min
 Histogram: 1 0 0 0 0 0 0 0 0 0
-Neighs:          25331 ave       25331 max       25331 min
+Neighs:           8800 ave        8800 max        8800 min
 Histogram: 1 0 0 0 0 0 0 0 0 0
 
-Total # of neighbors = 25331
-Ave neighs/atom = 52.88309
-Neighbor list builds = 20
-Dangerous builds not checked
-Total wall time: 0:01:19
+Total # of neighbors = 8800
+Ave neighs/atom = 32.234432
+Neighbor list builds = 0
+Dangerous builds = 0
+write_data      data.equil nocoeff nofix
+System init for write_data ...
+
+# stage 2: gas released
+reset_timestep  0
+variable        SEED2 equal ${SEED}+7
+variable        SEED2 equal 4930532+7
+velocity        gas create ${T} ${SEED2} mom yes rot no dist gaussian
+velocity        gas create 1073 ${SEED2} mom yes rot no dist gaussian
+velocity        gas create 1073 4930539 mom yes rot no dist gaussian
+fix             nvtg gas nvt temp ${T} ${T} ${TDAMPGAS}
+fix             nvtg gas nvt temp 1073 ${T} ${TDAMPGAS}
+fix             nvtg gas nvt temp 1073 1073 ${TDAMPGAS}
+fix             nvtg gas nvt temp 1073 1073 100.0
+# species every SPECEVERY steps, no averaging (keeps the every-step neighbor list)
+fix             spec all reaxff/species 1 1 ${SPECEVERY} species.out element C H Fe
+fix             spec all reaxff/species 1 1 200 species.out element C H Fe
+dump            traj all custom ${DUMPEVERY} traj.lammpstrj id type q x y z
+dump            traj all custom 4000 traj.lammpstrj id type q x y z
+dump_modify     traj sort id
+restart         40000 restart.a restart.b
+run             ${NSTEPS}
+run             8000
+Per MPI rank memory allocation (min/avg/max) = 53.9 | 53.9 | 53.9 Mbytes
+   Step          Time           Temp          c_tfe          c_tgas         PotEng         TotEng         Press           CPU      
+         0   0              1079.9514      1119.3091      1073          -22607.588     -21731.985     -2267.2176      0            
+       400   100            928.73751      897.19964      942.975       -22377.861     -21624.858     -72.977139      13.705715    
+       800   200            1030.4901      1009.9192      1041.8284     -22374.105     -21538.604      654.13271      29.835926    
+      1200   300            1106.6215      1028.8805      1136.0034     -22375.721     -21478.494      1293.271       46.791514    
+      1600   400            1112.2173      1191.4588      1093.0905     -22313.688     -21411.924     -156.29371      62.322058    
+      2000   500            1112.1838      1354.663       1042.5872     -22336.079     -21434.343      544.92873      69.935546    
+      2400   600            1002.9944      1056.1791      991.39623     -22372.628     -21559.42       324.96892      84.110725    
+      2800   700            1099.3475      1008.9698      1132.6012     -22419.748     -21528.418      391.91544      102.41283    
+      3200   800            1182.3398      1078.3207      1220.2121     -22388.806     -21430.188      1466.3015      117.84043    
+      3600   900            1120.6592      1060.1656      1144.7764     -22391         -21482.391      983.41988      132.22924    
+      4000   1000           1095.1919      1083.1566      1104.2037     -22416.137     -21528.177     -171.42161      146.53099    
+      4400   1100           1054.7159      1049.0568      1061.5609     -22389.84      -21534.697      29.298289      162.51114    
+      4800   1200           1062.742       1034.5531      1076.5915     -22438.506     -21576.856      542.91327      174.73443    
+      5200   1300           1046.088       977.99662      1072.194      -22403.505     -21555.357     -298.71806      189.73339    
+      5600   1400           1139.9341      1195.2244      1128.3465     -22415.894     -21491.658      94.147869      204.48656    
+      6000   1500           1072.1629      1033.0486      1089.4358     -22381.317     -21512.028      1187.3706      218.39229    
+      6400   1600           1035.1842      998.77815      1051.4411     -22396.436     -21557.129      546.9515       233.38259    
+      6800   1700           1015.4713      1023.8492      1017.7866     -22396.436     -21573.112      218.57924      241.99468    
+      7200   1800           1062.6314      979.31472      1093.5246     -22406.654     -21545.093      269.31997      256.79738    
+      7600   1900           1119.8505      888.52502      1196.7814     -22451.589     -21543.636     -14.671422      271.92809    
+      8000   2000           1066.5129      1042.0596      1079.2256     -22485.324     -21620.617      43.076959      284.657      
+Loop time of 284.657 on 1 procs for 8000 steps with 273 atoms
+
+Performance: 0.607 ns/day, 39.536 hours/ns, 28.104 timesteps/s, 7.672 katom-step/s
+11.1% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 250.12     | 250.12     | 250.12     |   0.0 | 87.87
+Neigh   | 1.8339     | 1.8339     | 1.8339     |   0.0 |  0.64
+Comm    | 0.70916    | 0.70916    | 0.70916    |   0.0 |  0.25
+Output  | 0.0047317  | 0.0047317  | 0.0047317  |   0.0 |  0.00
+Modify  | 31.572     | 31.572     | 31.572     |   0.0 | 11.09
+Other   |            | 0.419      |            |       |  0.15
+
+Nlocal:            273 ave         273 max         273 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:            883 ave         883 max         883 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:           9410 ave        9410 max        9410 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 9410
+Ave neighs/atom = 34.468864
+Neighbor list builds = 170
+Dangerous builds = 0
+write_data      data.final nocoeff nofix
+System init for write_data ...
+Total wall time: 0:06:54

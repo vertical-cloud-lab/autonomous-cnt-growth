@@ -1,0 +1,11 @@
+{
+ "model": "orb-v3-d-20-omat",
+ "desc": "ORB v3 direct forces, 20 neighbors, OMat24",
+ "load_s": 3.2,
+ "fe54_s": 0.221,
+ "fe54_step_s": 0.205,
+ "e_fe_bcc_per_atom": -8.246509408538394,
+ "fmax_fe_bcc": 0.013951420783996582,
+ "e_c2h4": -31.944611254613847,
+ "ok": true
+}

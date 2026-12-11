@@ -1,0 +1,16 @@
+{
+ "set": "D",
+ "tag": "D_Cads20_T973_s1",
+ "T": 973,
+ "seed": 1,
+ "radius": 6.0,
+ "box": 30.0,
+ "n_c2h4": 0,
+ "n_h2": 0,
+ "ps": 40.0,
+ "c_adatoms": 20,
+ "dt_fs": 0.25,
+ "returncode": 0,
+ "wall_s": 568.1,
+ "workdir": "/tmp/md_runs/D_Cads20_T973_s1"
+}

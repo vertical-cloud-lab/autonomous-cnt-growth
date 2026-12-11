@@ -1,3 +1,6 @@
 traj.lammpstrj
 data.fe_c2h4
+data.equil
+data.final
+restart.*
 ffield.reax.*

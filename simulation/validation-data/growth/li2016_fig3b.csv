@@ -1,0 +1,81 @@
+# dataset: li2016_fig3b
+# title: Quartz-boat temperature vs time after rapid insertion into a 775 C tube furnace (thermocouple on the boat), the heat-up that precedes CNT nucleation
+# serves: Run 9 (nucleation-delay and heat-up term in growth models); thermal runs (sample heat-up transient in a hot-wall tube)
+# source: J. Li, M. Bedewy, A. Orbaek White, E. S. Polsen, S. Tawfick, A. J. Hart, J. Phys. Chem. C 120, 11277-11287 (2016)
+# doi: 10.1021/acs.jpcc.6b02878
+# access: oa (author's final manuscript, MIT DSpace, http://hdl.handle.net/1721.1/119379)
+# location: Fig. 3b, PDF p. 5 of the author manuscript (no journal page numbers printed; the article is pp. 11277-11287 per Crossref)
+# extraction: digitized-raster (curve traced as mean dark-pixel row per column; axes fitted on 7-9 major ticks, max residual 1.4 in axis units; resampled every 1 s to 40 s, then every 5 s; script digitize_li2016.py)
+# uncertainty: reading +/-3 C and +/-0.3 s; thermocouple on the boat, not on the catalyst surface
+# verified: Run 10 growth helper (Fork B), 2026-12-11: full text read; the text gives a rise from 50 to 550 C during insertion and a further 100 s to reach the 775 C set point, and nucleation at 650-700 C; the digitized curve passes 550 C near t = 0 and is within 10 C of 775 C by about 100 s
+# conditions: as li2016_fig3a; t = 0 when the boat reaches the hot zone (negative times are during insertion)
+# units: time_s=s; temperature_C=C
+time_s,temperature_C
+-15,61
+-14,73
+-13,125
+-12,174
+-11,219
+-10,260
+-9,300
+-8,342
+-7,375
+-6,405
+-5,430
+-4,462
+-3,488
+-2,510
+-1,529
+0,550
+1,560
+2,568
+3,581
+4,596
+5,611
+6,624
+7,635
+8,643
+9,654
+10,663
+11,671
+12,677
+13,683
+14,690
+15,695
+16,700
+17,704
+18,709
+19,713
+20,717
+21,720
+22,723
+23,726
+24,728
+25,731
+26,734
+27,736
+28,736
+29,738
+30,740
+31,742
+32,744
+33,744
+34,746
+35,747
+36,748
+37,749
+38,750
+39,750
+40,752
+45,757
+50,759
+55,762
+60,764
+65,765
+70,767
+75,768
+80,769
+85,769
+90,771
+95,771
+100,771

@@ -1,0 +1,231 @@
+LAMMPS (22 Jul 2025 - Update 2)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 1 plugins from ~/.conda/envs/mlip-deepmd/lib/python3.12/site-packages/deepmd/lib
+# Carbon supply against uptake on an Fe55 particle with DeepCNT-22 (LAMMPS + DeePMD-kit plugin).
+# Production version of ../md/csupply.py: a carbon atom appears in a shell 1.5 to 4.5 A outside the
+# particle's initial surface every EVERY steps (rate k = 1/(EVERY x 2 fs)), at least 1.6 A from any atom,
+# as a decomposed C2H4 would leave it. Nose-Hoover NVT at T, 2 fs (Hedman et al. 2024 used 2.0 fs
+# and a Nose-Hoover chain); linear and angular momentum zeroed every 100 steps so the particle stays
+# centered in the deposition shell. The runner's ASE version (../md/csupply.py --thermostat nhc) uses
+# the same thermostat (3-link chain, 100 fs damping) and momentum zeroing.
+#
+#   lmp -in in.csupply.lmp -var MODEL deepcnt-22.pb -var DATA data.fe55 -var T 1100 \
+#       -var EVERY 50000 -var NADD 80 -var SEED 1 -var CX 20 -var CY 20 -var CZ 20
+#   continue a run that hit its time limit (same variables, plus the newer restart file):
+#       ... -var RESUME 1 -var RESTART restart.b
+# Variables: MODEL, DATA, T (K), EVERY (steps between additions), NADD (atoms to add), SEED,
+# CX CY CZ (particle center, A), RP (particle radius, A, default 5.6), DUMPEVERY (default EVERY/2),
+# RESTARTEVERY (default 200000), RESUME (1 to continue from RESTART; default 0), RESTART (a restart file).
+# Tested on the GitHub runner's CPU (2026-12-11, run 11 resume): deepmd-kit 3.2.1 with lammps 2025.7.22.2.0,
+# the version its [lmp] extra pins; lammps 2025.7.22.4.0 loads the plugin but stops with "All pair coeffs
+# are not set". Fresh run: 10 C added in 1,000 steps, 13 steps/s on one shared CPU thread (65 atoms).
+
+variable RP           index 5.6
+variable RESUME       index 0
+variable RESTART      index none
+variable RESTARTEVERY index 200000
+variable HALF  equal ${EVERY}/2
+variable HALF  equal 1000/2
+variable DUMPEVERY    index ${HALF}
+variable DUMPEVERY    index 500
+variable RIN  equal ${RP}+1.5
+variable RIN  equal 5.6+1.5
+variable ROUT equal ${RP}+4.5
+variable ROUT equal 5.6+4.5
+variable NSTEPS equal ${EVERY}*${NADD}
+variable NSTEPS equal 1000*${NADD}
+variable NSTEPS equal 1000*20
+
+units           metal
+atom_style      atomic
+boundary        p p p
+if "${RESUME} > 0" then "read_restart ${RESTART}" else "read_data ${DATA}"
+read_data ${DATA}
+read_data ../../data.fe55
+Reading data file ...
+  orthogonal box = (0 0 0) to (40 40 40)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  55 atoms
+  read_data CPU = 0.005 seconds
+mass            1 55.845
+mass            2 12.011
+
+pair_style      deepmd ${MODEL}
+pair_style      deepmd ~/cnt_hpc/mlip/models/deepcnt-22.pb
+Summary of lammps deepmd module ...
+  >>> Info of deepmd-kit:
+  installed to:       /tmp/tmptesc0b7u/wheel/platlib
+  source:             v3.2.1
+  source branch:      HEAD
+  source commit:      0df487b8
+  source commit at:   2026-12-09 02:47:43 +0000
+  support model ver.: 1.1 
+  build variant:      cuda
+  set tf intra_op_parallelism_threads: 1
+  set tf inter_op_parallelism_threads: 1
+  >>> Info of lammps module:
+  use deepmd-kit at:  /tmp/tmptesc0b7u/wheel/platlib
+  source:             v3.2.1
+  source branch:      HEAD
+  source commit:      0df487b8
+  source commit at:   2026-12-09 02:47:43 +0000
+  build with inc:     /tmp/build-env-b4qwmzlv/lib/python3.11/site-packages/torch/include;/tmp/build-env-b4qwmzlv/lib/python3.11/site-packages/torch/include/torch/csrc/api/include
+  build with lib:     /tmp/build-env-b4qwmzlv/lib/python3.11/site-packages/tensorflow;/tmp/build-env-b4qwmzlv/lib/python3.11/site-packages/torch/lib
+pair_coeff      * * Fe C
+neighbor        1.0 bin
+neigh_modify    every 10 delay 0 check yes
+
+timestep        0.002
+if "${RESUME} == 0" then "velocity all create ${T} ${SEED} mom yes rot yes dist gaussian"
+velocity all create ${T} ${SEED} mom yes rot yes dist gaussian
+velocity all create 1100 ${SEED} mom yes rot yes dist gaussian
+velocity all create 1100 7 mom yes rot yes dist gaussian
+fix             nvt all nvt temp ${T} ${T} 0.1
+fix             nvt all nvt temp 1100 ${T} 0.1
+fix             nvt all nvt temp 1100 1100 0.1
+fix             mom all momentum 100 linear 1 1 1 angular
+
+region          outer sphere ${CX} ${CY} ${CZ} ${ROUT} side in
+region          outer sphere 20 ${CY} ${CZ} ${ROUT} side in
+region          outer sphere 20 20 ${CZ} ${ROUT} side in
+region          outer sphere 20 20 20 ${ROUT} side in
+region          outer sphere 20 20 20 10.1 side in
+region          inner sphere ${CX} ${CY} ${CZ} ${RIN} side out
+region          inner sphere 20 ${CY} ${CZ} ${RIN} side out
+region          inner sphere 20 20 ${CZ} ${RIN} side out
+region          inner sphere 20 20 20 ${RIN} side out
+region          inner sphere 20 20 20 7.1 side out
+region          shell intersect 2 outer inner
+fix             dep all deposit ${NADD} 2 ${EVERY} ${SEED} region shell near 1.6 attempt 200 id max units box
+fix             dep all deposit 20 2 ${EVERY} ${SEED} region shell near 1.6 attempt 200 id max units box
+fix             dep all deposit 20 2 1000 ${SEED} region shell near 1.6 attempt 200 id max units box
+fix             dep all deposit 20 2 1000 7 region shell near 1.6 attempt 200 id max units box
+
+variable        nC equal count(all)-55
+thermo_style    custom step time temp pe etotal v_nC cpu
+thermo          5000
+thermo_modify   flush yes lost ignore
+dump            traj all custom ${DUMPEVERY} traj.lammpstrj id type x y z
+dump            traj all custom 500 traj.lammpstrj id type x y z
+dump_modify     traj sort id
+if "${RESUME} > 0" then "dump_modify traj append yes"
+restart         ${RESTARTEVERY} restart.a restart.b
+restart         1000000 restart.a restart.b
+run             ${NSTEPS} upto
+run             20000 upto
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+Your simulation uses code contributions which should be cited:
+
+- USER-DEEPMD package:
+
+@article{Wang_ComputPhysCommun_2018_v228_p178,
+  author = {Wang, Han and Zhang, Linfeng and Han, Jiequn and E, Weinan},
+  doi = {10.1016/j.cpc.2018.03.016},
+  url = {https://doi.org/10.1016/j.cpc.2018.03.016},
+  year = 2018,
+  month = {jul},
+  publisher = {Elsevier {BV}},
+  volume = 228,
+  journal = {Comput. Phys. Commun.},
+  title = {{DeePMD-kit: A deep learning package for many-body potential energy representation and molecular dynamics}},
+  pages = {178--184}
+}
+@article{Zeng_JChemPhys_2023_v159_p054801,
+  title  = {{DeePMD-kit v2: A software package for deep potential models}},
+  author =   {Jinzhe Zeng and Duo Zhang and Denghui Lu and Pinghui Mo and Zeyu Li
+         and Yixiao Chen and Mari{\'a}n Rynik and Li'ang Huang and Ziyao Li and 
+         Shaochen Shi and Yingze Wang and Haotian Ye and Ping Tuo and Jiabin
+         Yang and Ye Ding and Yifan Li and Davide Tisi and Qiyu Zeng and Han 
+         Bao and Yu Xia and Jiameng Huang and Koki Muraoka and Yibo Wang and 
+         Junhan Chang and Fengbo Yuan and Sigbj{\o}rn L{\o}land Bore and Chun
+         Cai and Yinnian Lin and Bo Wang and Jiayan Xu and Jia-Xin Zhu and 
+         Chenxing Luo and Yuzhi Zhang and Rhys E A Goodall and Wenshuo Liang
+         and Anurag Kumar Singh and Sikai Yao and Jingchao Zhang and Renata
+         Wentzcovitch and Jiequn Han and Jie Liu and Weile Jia and Darrin M
+         York and Weinan E and Roberto Car and Linfeng Zhang and Han Wang},
+  journal =  {J. Chem. Phys.},
+  volume =   159,
+  issue =    5,  
+  year =    2023,
+  pages  =   054801,
+  doi =      {10.1063/5.0155600},
+}
+@Article{Zeng_JChemTheoryComput_2025_v21_p4375,
+  author =   {Jinzhe Zeng and Duo Zhang and Anyang Peng and Xiangyu Zhang and Sensen
+             He and Yan Wang and Xinzijian Liu and Hangrui Bi and Yifan Li and Chun
+             Cai and Chengqian Zhang and Yiming Du and Jia-Xin Zhu and Pinghui Mo
+             and Zhengtao Huang and Qiyu Zeng and Shaochen Shi and Xuejian Qin and
+             Zhaoxi Yu and Chenxing Luo and Ye Ding and Yun-Pei Liu and Ruosong Shi
+             and Zhenyu Wang and Sigbj{\o}rn L{\o}land Bore and Junhan Chang and
+             Zhe Deng and Zhaohan Ding and Siyuan Han and Wanrun Jiang and Guolin
+             Ke and Zhaoqing Liu and Denghui Lu and Koki Muraoka and Hananeh Oliaei
+             and Anurag Kumar Singh and Haohui Que and Weihong Xu and Zhangmancang
+             Xu and Yong-Bin Zhuang and Jiayu Dai and Timothy J. Giese and Weile
+             Jia and Ben Xu and Darrin M. York and Linfeng Zhang and Han Wang},
+    title =    {{DeePMD-kit v3: A Multiple-Backend Framework for Machine Learning
+             Potentials}},
+  journal =  {J. Chem. Theory Comput.},
+  year =     2025,
+  volume =   21,
+  number =   9,
+  pages =    {4375--4385},
+  doi =      {10.1021/acs.jctc.5c00340},
+}
+
+CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE-CITE
+
+Generated 0 of 1 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 10 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 6
+  ghost atom cutoff = 6
+  binsize = 3, bins = 14 14 14
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair deepmd, perpetual
+      attributes: full, newton on
+      pair build: full/bin/atomonly
+      stencil: full/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.083 | 3.083 | 3.083 Mbytes
+   Step          Time           Temp          PotEng         TotEng          v_nC           CPU      
+         0   0              1100          -251.70883     -244.03078      0              0            
+      5000   10             968.61579     -273.34487     -266.58388      5              122.19941    
+     10000   20             1008.5494     -319.15376     -312.11404      10             244.83057    
+     15000   30             1189.2227     -351.96438     -343.66355      15             367.81354    
+     20000   40             963.6871      -385.88848     -379.1619       20             490.70764    
+Loop time of 490.708 on 1 procs for 20000 steps with 75 atoms
+
+Performance: 7.043 ns/day, 3.408 hours/ns, 40.757 timesteps/s, 3.057 katom-step/s
+95.5% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 490.56     | 490.56     | 490.56     |   0.0 | 99.97
+Neigh   | 0.050134   | 0.050134   | 0.050134   |   0.0 |  0.01
+Comm    | 0.011273   | 0.011273   | 0.011273   |   0.0 |  0.00
+Output  | 0.0033214  | 0.0033214  | 0.0033214  |   0.0 |  0.00
+Modify  | 0.065041   | 0.065041   | 0.065041   |   0.0 |  0.01
+Other   |            | 0.01713    |            |       |  0.00
+
+Nlocal:             75 ave          75 max          75 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:         2764 ave        2764 max        2764 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 2764
+Ave neighs/atom = 36.853333
+Neighbor list builds = 1072
+Dangerous builds = 319
+write_data      final.data
+System init for write_data ...
+Generated 0 of 1 mixed pair_coeff terms from geometric mixing rule
+Total wall time: 0:08:11
