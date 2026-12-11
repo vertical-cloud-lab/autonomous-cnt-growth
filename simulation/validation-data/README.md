@@ -183,8 +183,8 @@ shared axes. It adds no numbers: every point comes from a CSV above. The figures
     carbon-infiltrated beam reaches 17.5 GPa).
   - That range is what the in-situ load cell and indenter (Run 6) must cover.
 
-[`synthesis/requirement_checks.py`](synthesis/requirement_checks.py) sets REQ-302, REQ-311, REQ-401,
-REQ-403, REQ-405, REQ-501, REQ-504 and REQ-505 against these data and writes
+[`synthesis/requirement_checks.py`](synthesis/requirement_checks.py) sets REQ-302, REQ-305, REQ-306,
+REQ-311, REQ-401, REQ-403, REQ-405, REQ-501, REQ-504, REQ-505 and REQ-506 against these data and writes
 [`synthesis/out/requirement_checks.md`](synthesis/out/requirement_checks.md). It covers:
 
 - frames per growth and per stop at 1 Hz for 36 published curves;
@@ -195,6 +195,8 @@ REQ-403, REQ-405, REQ-501, REQ-504 and REQ-505 against these data and writes
   ten).
 - how many runs a 25 % height match with BYU's baseline (REQ-311) needs, given published run-to-run
   spreads: about 8 on each side for a 95 % chance of passing when the processes are the same.
+- whether the published water levels, pressures and oscillation frequencies fall inside REQ-305,
+  REQ-306 and REQ-506 (they do, apart from one run with no water added).
 
 [`HANDOFF.md`](HANDOFF.md) items H8 to H10, H13 and H14 carry the results.
 

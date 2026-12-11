@@ -186,3 +186,11 @@ tube furnace and in an automated one; normal approximation):
 
 - BYU's own manual furnace (Fagergren 2018, one recipe): sample-average beam heights from 224 to 633 um, a ratio of 2.8.
 - Meshot 2020 (cold-wall LPCVD, five consecutive runs): growth rate 2.4 to 3.8 um/min, rising with each run.
+
+## F. REQ-305, REQ-306 and REQ-506: published conditions against the required ranges
+
+| requirement | required | published | verdict |
+|---|---|---|---|
+| REQ-305 water, ppm | 5 to 2000 | 15 to 450 (Li 2016 Fig. 8); 0 to 99 (Hasegawa2008); 15 to 450 (Li2016); 10 to 15 (Oliver 2013, during growth) | covered above 5 ppm; Hasegawa 2008's 0 ppm (no water added) is below the range |
+| REQ-306 pressure, Torr | 10 to 800 | 760 (Hart2006thesis); 765 (Hasegawa2008); 760 (Li2016); 60 (Meshot2020); 750 (Stadermann2009) | covered |
+| REQ-506 oscillation, Hz | 0.1 to 100 | 1 to 50 (Pathak 2012 SI Fig. S1) | covered |

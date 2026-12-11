@@ -19,6 +19,8 @@ D. REQ-403 (heights 0 to 6 mm) and REQ-405 (0.5 um over the first 5 um): the tal
    dataset, and the early growth rate of each curve, so how many frames the first 5 um give at 1 Hz.
 E. REQ-311 (BYU's baseline within 25 % in height): how many runs a fair comparison needs, from the
    published run-to-run spreads.
+F. REQ-305, REQ-306 and REQ-506: whether the water levels, pressures and oscillation frequencies in
+   the published data fall inside the required ranges.
 
 Every input is a CSV in this folder. Definitions (agent-chosen, stated in the output):
 - terminal height H_f: the largest value of a 3-point running median of the curve;
@@ -281,6 +283,32 @@ def table_e() -> tuple[pd.DataFrame, list[str]]:
     return pd.DataFrame(rows), notes
 
 
+# ------------------------------------------------------------------------------------------ F
+def table_f() -> pd.DataFrame:
+    """REQ-305 (water 5 to 2000 ppm), REQ-306 (10 to 800 Torr) and REQ-506 (0.1 to 100 Hz): published ranges."""
+    gk = read("growth/growth_kinetics_vs_T_compiled.csv")
+    li = read("growth/li2016_fig8.csv")
+    rr = read("growth/run_to_run_variation.csv")
+    ox = rr[(rr.source_key == "Oliver2013RSI") & (rr.unit == "ppm")].iloc[0]
+    pa = read("forest-mechanics/pathak2012si_figS1_viscoelastic.csv")
+    w = gk.dropna(subset=["h2o_ppm"])
+    p = gk.dropna(subset=["p_total_kPa"])
+    rows = [
+        dict(requirement="REQ-305 water, ppm", required="5 to 2000",
+             published=f"{li.moisture_ppm.min():g} to {li.moisture_ppm.max():g} (Li 2016 Fig. 8); "
+                       + "; ".join(f"{g.h2o_ppm.min():g} to {g.h2o_ppm.max():g} ({k})" for k, g in w.groupby("source_key"))
+                       + f"; {ox['min']:g} to {ox['max']:g} (Oliver 2013, during growth)",
+             verdict="covered above 5 ppm; Hasegawa 2008's 0 ppm (no water added) is below the range"),
+        dict(requirement="REQ-306 pressure, Torr", required="10 to 800",
+             published="; ".join(f"{g.p_total_kPa.min() * 7.50062:.0f} ({k})" for k, g in p.groupby("source_key")),
+             verdict="covered"),
+        dict(requirement="REQ-506 oscillation, Hz", required="0.1 to 100",
+             published=f"{pa.frequency_Hz.min():g} to {pa.frequency_Hz.max():g} (Pathak 2012 SI Fig. S1)",
+             verdict="covered"),
+    ]
+    return pd.DataFrame(rows)
+
+
 # ------------------------------------------------------------------------------------------ out
 def md(df: pd.DataFrame, fmt: dict[str, str] | None = None) -> str:
     fmt = fmt or {}
@@ -304,6 +332,7 @@ def main() -> int:
     reach, pubs = table_c()
     tl, early = table_d()
     e311, e_notes = table_e()
+    ranges = table_f()
     soft = read("forest-mechanics/cebeci2014_modulus_vs_volume_fraction.csv").modulus_MPa.min()
     f1 = {d: soft * 0.01 * np.pi * (d / 2) ** 2 * 1e3 for d in PUNCH_MM}  # mN at 1 % strain
     showa = a[["source", "curve", "H_f_um", "growth_s", "rate_max_um_s", "plateau", "stop_s",
@@ -384,6 +413,10 @@ def main() -> int:
         md(e311, {"cv_byu_pct": ".0f", "cv_instrument_pct": ".0f", **{f"P_within_25pct_n{n}": ".0f" for n in (1, 3, 5, 10)}}),
         "",
         *[f"- {n}" for n in e_notes],
+        "",
+        "## F. REQ-305, REQ-306 and REQ-506: published conditions against the required ranges",
+        "",
+        md(ranges),
         "",
     ]
     OUT.parent.mkdir(parents=True, exist_ok=True)
