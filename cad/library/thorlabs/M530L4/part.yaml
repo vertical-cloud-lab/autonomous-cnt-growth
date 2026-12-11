@@ -57,6 +57,15 @@ joints:
   - "mounting: by the SM1 thread or a clamp on the 30.5 mm housing; keep the fins free (natural convection) and the boot clear on +y"
 
 fidelity:
+  exceptions:
+    - gates: [mating, surface]
+      kinds: [cylinder]
+      face_types: [cylinder]
+      d_range: [25.5, 26.7]
+      region: [-13.4, 13.4, -13.4, 13.4, -10.1, 0.1]
+      what: the SM1 internal thread at the front
+      kind: cosmetic
+      reason: Thorlabs' STEP draws the SM1 (1.035-40) thread as a bore at the 1.010 in. minor diameter with a 1.049 in. relief groove 8 to 10 mm down; the model draws the 6 mm thread (drawing) at the major diameter, the library's convention for threads, so male SM1 parts fit without interference
   compared_to: vendor STEP (in our frame) and the drawing
   envelope: "own 30.500 x 50.175 x 60.310 mm vs vendor 30.500 x 50.175 x 60.311 mm (max -0.002 %); max corner shift 0.001 mm; drawing 30.5 x 60.3"
   volume: "own 29 032 mm3 vs vendor 27 453 mm3 (+5.8 %): the core flat, the center screw bore and the cable path inside are not modeled"
@@ -73,3 +82,4 @@ vendor_cad:
     url: https://media.thorlabs.com/globalassets/items/m/m5/m53/m530l4/mtn010931-e0w.step
     sha256: c184d31674941ae714751916c3fb8ea8efbe1b1c62485f488c215c3abb6fc43c
   frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)
+fidelity_note: "Envelope model with the internals simplified (issue 48): the 30.5 mm housing and its length (box within 0.001 mm), the SM1 internal thread at the front (at the major diameter, 6 mm deep), the 22 mm LED core proud of the face and the cable exit match Thorlabs' STEP and drawing; the LED module inside the bore, the emitter, the heat sink details and the connector do not, so the check stays FAIL on those."

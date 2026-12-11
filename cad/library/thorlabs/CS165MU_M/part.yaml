@@ -72,6 +72,15 @@ joints:
   - "cage: four ER rods (4-40) into cage_holes"
 
 fidelity:
+  exceptions:
+    - gates: [mating, surface]
+      kinds: [cylinder]
+      face_types: [cylinder]
+      d_range: [25.5, 26.7]
+      region: [-13.5, 13.5, -13.5, 13.5, -15.8, -9.0]
+      what: the SM1 internal thread at the front
+      kind: cosmetic
+      reason: Thorlabs' STEP draws the SM1 (1.035-40) thread as a bore at the 1.008 in. minor diameter in segments, with a 1.050 in. relief groove at its bottom; the model draws it at the major diameter, the library's convention for threads, so the SM1A10Z adapter's external thread fits without interference
   compared_to: vendor STEP (in our frame) and the drawing
   envelope: "own 43.688 x 47.244 x 14.986 mm = vendor 43.688 x 47.244 x 14.986 mm (0.000 %); bounding boxes coincide (max corner shift 0.000 mm); drawing 43.7 x 47.2 x 15.0"
   volume: "own 19 921 mm3 vs vendor 18 491 mm3 (+7.7 %): the interior is hollowed with assumed 1.5 mm walls and a board; the vendor's internals (board cut-outs, sensor, window, screws) are not modeled"
@@ -92,3 +101,4 @@ vendor_cad:
     url: https://media.thorlabs.com/globalassets/items/c/cs/cs1/cs165mu_m/itn004443-e0w.step
     sha256: b5f91dfa83933679da7b81482a06e11b7488f8944a0dae5096c02de9cd6ee8b7
   frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)
+fidelity_note: "Envelope model with the internals simplified (issue 48): the housing box, domed front, SM1 thread (at the major diameter), 30 mm cage 4-40 taps, the two M6 post taps, the USB port position and the image plane match Thorlabs' STEP and drawing; the boards, sensor package, window, retaining ring details and internal screws do not, so the check stays FAIL on those."
