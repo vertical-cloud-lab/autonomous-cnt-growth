@@ -83,8 +83,10 @@ def measures(r):
         Ei = spk / max(epk - ec, 1e-6)
     emax = float(e.max())
     pl = (e >= 0.05) & (e <= emax)
-    mu = eu >= eu.max() - 0.02
-    Eu = float(np.polyfit(eu[mu], su[mu], 1)[0]) if mu.sum() >= 3 else float("nan")
+    Eu = float("nan")
+    if len(eu):
+        mu = eu >= eu.max() - 0.02
+        Eu = float(np.polyfit(eu[mu], su[mu], 1)[0]) if mu.sum() >= 3 else float("nan")
     return {"E_initial_MPa": Ei, "n_points_initial": int(m.sum()), "peak_stress_MPa": spk, "peak_strain": epk,
             "plateau_stress_MPa": float(s[pl].mean()) if pl.any() else float("nan"), "E_unload_start_MPa": Eu}
 
@@ -215,7 +217,7 @@ def rate_series(out: Path):
     cols = {"damp10_rate1": "#ec4647", "damp600_rate1": "#f47230", "damp600_rate0.25": "#257de0",
             "h1000_damp150_t1": "#f47230", "h1000_damp150_t4": "#00b894", "h1000_damp150_t16": "#257de0"}
     labs = {"damp10_rate1": "10 ps damping, sweep rate (2 ns to 5 %)", "damp600_rate1": "600 ps, sweep rate",
-            "damp600_rate0.25": "600 ps, quarter rate (8 ns to 5 %)",
+            "damp600_rate0.25": "600 ps, quarter rate (run stopped at 3.2 %)",
             "h1000_damp150_t1": "1 ns to 2 %", "h1000_damp150_t4": "4 ns to 2 %", "h1000_damp150_t16": "16 ns to 2 %"}
     for k, (ax, H) in enumerate(((axs[0], 2000.0), (axs[1], 1000.0))):
         for nm, r in sorted(runs.items()):
@@ -258,8 +260,9 @@ def rate_series(out: Path):
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel("punch speed (m/s)", fontsize=8.5)
-    ax.set_ylabel("peak stress (MPa)", fontsize=8.5)
-    ax.set_title("Peak stress against punch speed (dotted: Euler load of free tubes)", fontsize=9.2, loc="left")
+    ax.set_ylabel("stress (MPa)", fontsize=8.5)
+    ax.set_title("Peak (filled) and mean 1 to 2 % (open) stress against speed\ndotted: Euler load of free tubes, colored by height",
+                 fontsize=9.2, loc="left")
     style(ax)
     ax.legend(fontsize=7, frameon=False, loc="upper left")
     fig.suptitle("Is the punch loading quasi-static? Damping and rate test on one forest (simulation)", fontsize=10.5,
@@ -295,7 +298,7 @@ def main():
             "E_unload_start_MPa": q["E_unload_start_MPa"],
             "stress_5pct_MPa": r["stress_at_5pct_MPa"], "stress_10pct_MPa": r["stress_at_10pct_MPa"],
             "recovery_fraction": r["recovery_fraction"], "loss_coefficient": r["loss_coefficient"],
-            "E_castigliano_MPa": r["E_noninteracting_castigliano_MPa"], "E_tong_MPa": tong(r),
+            "partial": r.get("partial", False), "E_castigliano_MPa": r["E_noninteracting_castigliano_MPa"], "E_tong_MPa": tong(r),
             "euler_stress_MPa": euler(r), "l_eff_nm": lspan(E, nA_m2, EI_SIM) * 1e9 if E and E > 0 else None,
             "spacing_nm": nA_m2 ** -0.5 * 1e9, "tortuosity": r["build"]["tortuosity_mean"],
             "nve_drift_rel_ke_per_ns": (r.get("nve_check") or {}).get("drift_rel_ke_per_ns"),

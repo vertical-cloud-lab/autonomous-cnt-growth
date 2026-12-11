@@ -212,6 +212,8 @@ def main():
     ap.add_argument("--np", type=int, default=1)
     ap.add_argument("--lmp", default=None)
     ap.add_argument("--dry-run", action="store_true", help="write data.forest and in.forest, don't run")
+    ap.add_argument("--analyze-only", action="store_true",
+                    help="reduce an existing (possibly interrupted) work directory without running LAMMPS")
     ap.add_argument("--work", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -235,14 +237,22 @@ def main():
     if a.dry_run:
         print(f"wrote {work / 'data.forest'} ({info['atoms']} nodes) and {work / 'in.forest'}; nload {nload}")
         return
-    old = ml.LMP
-    if a.lmp:
-        ml.LMP = a.lmp
-    text, wall = ml.run_lammps("in.forest", work, np_=a.np)
-    ml.LMP = old
+    if a.analyze_only:
+        text = (work / "log.lammps").read_text() if (work / "log.lammps").exists() else ""
+        wall = float("nan")
+    else:
+        old = ml.LMP
+        if a.lmp:
+            ml.LMP = a.lmp
+        text, wall = ml.run_lammps("in.forest", work, np_=a.np)
+        ml.LMP = old
     H0 = float((work / "h0.txt").read_text().split()[1])
     area = info["Lx_A"] * info["Ly_A"]
-    ld, ul = read_avetime(work / "load.txt"), read_avetime(work / "unload.txt")
+    ld = read_avetime(work / "load.txt")
+    ul = read_avetime(work / "unload.txt") if (work / "unload.txt").exists() else np.zeros((0, 4))
+    if ul.size == 0:
+        ul = np.zeros((0, 4))
+    partial = bool(len(ld) < nload // nbin or len(ul) < nload // nbin)
     z0 = H0 + 2.0
 
     def curve(arr):
@@ -260,10 +270,10 @@ def main():
     tans = [(lo, slope(e_l, s_l, lo, lo + 0.02)) for lo in np.arange(e_c, min(e_c + 0.06, a.max_strain - 0.02), 0.0025)]
     E_max_tan = max((t for _, t in tans if np.isfinite(t)), default=float("nan"))
     smax = float(s_l.max())
-    unl = slope(e_u, s_u, e_u.max() - 0.02, e_u.max())  # first 2 % of unloading (e_u starts at max strain)
+    unl = slope(e_u, s_u, e_u.max() - 0.02, e_u.max()) if len(e_u) else float("nan")  # first 2 % of unloading
     rec = e_u[np.argmax(s_u < 0.02 * smax)] if (s_u < 0.02 * smax).any() else float("nan")
     w_load = float(np.trapezoid(s_l, e_l))
-    w_unload = float(np.trapezoid(s_u[::-1], e_u[::-1]))
+    w_unload = float(np.trapezoid(s_u[::-1], e_u[::-1])) if len(e_u) else float("nan")
     cs = castigliano_forest(chains, a.seg)
     n_tubes = a.nx * a.ny
     E_ref = (n_tubes / area) * np.mean(1.0 / cs) * a.height * ml.EV_A3_TO_MPA
@@ -280,6 +290,7 @@ def main():
                      "ke_mean_eV": float(nv[:, 2].mean()), "span_ns": span_ns}
     res = {
         "inputs": vars(a), "build": info, "H0_A": H0, "area_A2": area, "n_tubes": n_tubes,
+        "partial": partial, "load_bins": len(ld), "unload_bins": len(ul), "bins_expected": nload // nbin,
         "areal_density_per_cm2": n_tubes / (area * 1e-16), "mass_density_g_cm3": rho,
         "strain_rate_per_s": a.max_strain / (nload * a.dt * 1e-12),
         "load": {"strain": e_l.round(5).tolist(), "stress_MPa": s_l.round(5).tolist(), "kinked": k_l.round(1).tolist()},
@@ -293,12 +304,12 @@ def main():
         "E_noninteracting_castigliano_MPa": float(E_ref), "nve_check": nve_drift,
         "relax_last_thermo": thermo[0] if thermo else None,
         "wall_s": round(time.time() - t0, 1), "lammps_wall_s": round(wall, 1), "lammps": ml.lmp_version(),
-        "node_steps_per_s": info["atoms"] * (nload * 2 + int(round(a.relax_ps / a.dt)) + nnve) / wall,
+        "node_steps_per_s": (info["atoms"] * (nload * 2 + int(round(a.relax_ps / a.dt)) + nnve) / wall) if wall == wall else None,
     }
     out.write_text(json.dumps(res, indent=1, default=float))
     print(f"{out.name}: H0 {H0:.0f} A, rho {rho:.4f} g/cm3, n {res['areal_density_per_cm2']:.2e}/cm2, "
           f"E_tan {E_max_tan:.3g} MPa, E_unl {unl:.3g}, E_ref {E_ref:.3g} MPa, peak {smax:.3g} MPa, "
-          f"recov {res['recovery_fraction']}, wall {res['wall_s']:.0f} s, {res['node_steps_per_s']:.3g} node-steps/s")
+          f"recov {res['recovery_fraction']}, wall {res['wall_s']:.0f} s, {res['node_steps_per_s']} node-steps/s, partial {partial}")
 
 
 if __name__ == "__main__":

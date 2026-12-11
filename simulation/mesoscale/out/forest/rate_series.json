@@ -17,6 +17,38 @@
    "euler_stress_MPa": 0.043057593233707926
   },
   {
+   "name": "damp600_rate0.25",
+   "height_A": 2000.0,
+   "damp_ps": 600.0,
+   "load_ns": 8.0,
+   "max_strain": 0.05,
+   "speed_A_per_ps": 0.01250236972294225,
+   "speed_m_per_s": 1.250236972294225,
+   "strain_rate_per_s": 6250000.0,
+   "peak_stress_MPa": 0.23883,
+   "peak_strain": 0.0065,
+   "mean_stress_1_2pct_MPa": 0.12650299999999998,
+   "recovery_fraction": null,
+   "loss_coefficient": NaN,
+   "euler_stress_MPa": 0.043057593233707926
+  },
+  {
+   "name": "damp600_rate1",
+   "height_A": 2000.0,
+   "damp_ps": 600.0,
+   "load_ns": 2.0,
+   "max_strain": 0.05,
+   "speed_A_per_ps": 0.050009478891769,
+   "speed_m_per_s": 5.0009478891769,
+   "strain_rate_per_s": 25000000.0,
+   "peak_stress_MPa": 0.79748,
+   "peak_strain": 0.0035,
+   "mean_stress_1_2pct_MPa": 0.21033300000000002,
+   "recovery_fraction": 0.2500506170730594,
+   "loss_coefficient": 0.9228730735347606,
+   "euler_stress_MPa": 0.043057593233707926
+  },
+  {
    "name": "h1000_damp150_t1",
    "height_A": 1000.0,
    "damp_ps": 150.0,
