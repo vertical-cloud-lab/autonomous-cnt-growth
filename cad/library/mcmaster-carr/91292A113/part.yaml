@@ -6,7 +6,11 @@ link: https://www.mcmaster.com/91292A113/
 price_usd: {low: 4.00, high: 10.00, per: "pack of 100", basis: estimate, date: 2026-12-10}
 used_in: ["design/mechanical: at-line: MTS25/M-Z8 base to the column (8), arm to the carriage (4)"]
 frame: "+Z from the head toward the tip; origin at the bearing face under the head."
-vendor_cad: {terms: "Not fetched; drawn from the standard.", files: []}
+vendor_cad:
+  terms: "Not fetched; drawn from the standard."
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "91292A113.step", sha256: 8456a32836d2071dcd5b05181c2d7d99175f58707e755fbde8991544afa4ea17, to_part_frame: {rotate: [{axis: [0, 1, 0], deg: 180}], translate: [0.0, 0.0, 3.5]}}
 reconstruction:
   - {feature: "thread and length", source: "vendor item title (read 2026-12-10 through a headless browser)", confidence: "high"}
   - {feature: "head and socket", source: "ISO 4762 M3: head 5.5 x 3, 2.5 mm hex (agent-applied)", confidence: "medium"}

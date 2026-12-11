@@ -14,7 +14,9 @@ vendor_cad:
     cad/library/mcmaster-carr/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
     compares against when it is in cad/vendor-cache/mcmaster-carr/<part number>/ (fetched through the
     blocked-site-search browser: open the product page, the viewer loads the file).
-  files: []
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "92095A286.step", sha256: 595ccc3c4a7d7d2f9d8d3aaf49618bd6f7d00b4d6dca2a619e5a2f7f95c0074e, to_part_frame: {rotate: [{axis: [0, 0, 1], deg: 270}], translate: [0.0, 0.0, -12.5]}}
 reconstruction:
   - {feature: "head diameter x height", value_mm: "14 x 4.4", source: "McMaster listing table", confidence: high}
   - {feature: "length under the head", value_mm: "25", source: "McMaster listing table", confidence: high}

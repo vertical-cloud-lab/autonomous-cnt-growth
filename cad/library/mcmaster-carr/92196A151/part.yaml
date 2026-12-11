@@ -6,7 +6,11 @@ link: https://www.mcmaster.com/92196A151/
 price_usd: {low: 6.00, high: 14.00, per: "pack of 100", basis: estimate, date: 2026-12-10}
 used_in: ["design/mechanical: GSO-100 bolt-down, in-situ and at-line (2); torque 7.5 to 9.5 in-lb (GSO drawing)"]
 frame: "+Z from the head toward the tip; origin at the bearing face under the head."
-vendor_cad: {terms: "Not fetched; drawn from the standard.", files: []}
+vendor_cad:
+  terms: "Not fetched; drawn from the standard."
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "92196A151.step", sha256: 50e8780a56efb8e5cdc149c715e1249c1e75f16755da52d7e56512b1a95bb680, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 180}], translate: [0.0, -0.002, 7.77]}}
 reconstruction:
   - {feature: "thread and length", source: "vendor item title (read 2026-12-10 through a headless browser)", confidence: "high"}
   - {feature: "head and socket", source: "ASME B18.3 No. 6 (agent-applied)", confidence: "medium"}

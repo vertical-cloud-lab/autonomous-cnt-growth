@@ -69,33 +69,33 @@ records (BOM CSVs, `requirements/`, `decisions/`, `docs/interfaces.md`, `cad/lib
 
 | # | From | Hand-off | Owner | Status |
 |---|---|---|---|---|
-| S1 | R13 | BOM G39 (C41411000): Edwards PV40PKA; air inlet Rp 1/8 (BSP), so the pilot line needs an Rp 1/8 male adapter; microswitch 24 V 1.5 A closes fully open: position input in the I/O list | S | todo |
-| S2 | R13 | BOM G112 (CV0150SVQF): "flow arrow away from the vent valve" | S | todo |
-| S3 | R7 | BOM M02, M03: per-model pages (GSO-100, GSO-1K), 745.00 USD each (read 2026-12-10), anodized aluminum body | S | todo |
-| S4 | R8 | BOM M26 description (molded miniature male, 16.66 x 7.92 x 19.6 mm body, 7.5 mm boss, mates SMPW-K-F); add SMPW-K-F jack and SMCL clip lines (PCLM-SMP only if needed) | S | todo |
-| S5 | R9 | BOM C22b description (body 54.0 x 23.24 x 14.74, LWD-47 barrel, 5.0 mm BX armor) | S | todo |
-| S6 | R10 | BOM C20 note points to the reconstruction | S | todo |
-| S7 | R15 | BOM G83: one E53-COV17 terminal cover per E5CC (100-240 VAC terminals exposed otherwise); Z+ cord set is C15 (IEC C16 inlet) | S | todo |
-| S8 | R18 | BOM G24-G28: valve can height varies by build (56 or 69 mm); a 50 SCCM G28 is a smaller body the model does not cover | S | todo |
-| S9 | R5 | BOM M92: reconstruction link, 600 x 600 footprint, 687 closed and 937 raised, keep-clear zones, H2Secure box 269 x 296 of bench; ask for SiC furnace with H2Secure | S | todo |
-| S10 | R6 | BOM SF13, SF16: 4S box 2 1/8 in. deep with knockouts (contractor-supplied); the detector plate is the cover | S | todo |
-| S11 | R1 | BOM G1/G2: FL25 ships with G1; FL25 seals 25-26 mm OD, TQ25D1000 is 25 +- 0.5 | S | todo |
-| S12 | R14 | consider MS-IG-468 gap inspection gauge among the assembly tools | S | todo |
-| S13 | R16 | BOM R11 note: IDEC's size listing for the charger (237 x 622 x 287) disagrees with MiR's images (179 x 622 x 345) | S | todo |
-| S14 | R11 | BOM: VZCUA38 and VPZL-275Q link their own part pages | S | todo |
-| S15 | R1 | IF-19: 573.9 mm above the floor during the swing; at rest 442.7 to 500.5 from the base's front edge, up to 110.5 behind the base | S | todo |
-| S16 | R3 | IF-18 (indenter loading): opening x +-338.7 from z 887.0 to 1943.8 at y 17.5; tray load position (-8.5, 375.6, 1169.3) along +y from y -400 with the lid up; 22 mm headroom over the tray | S | todo |
-| S17 | R3, R4 | REQ-930: G200X lid 2671 mm at the assumed 110 deg (2339 at 80); DMA 850 headroom 686 -> 710 mm (peak during the tilt) | S | todo |
-| S18 | R4, R5 | RISK-519 and REQ-510: DMA furnace opening is two moves (unlatch, lift 65, tilt 82.9) with a spring mechanism; TMA lift motorized, swivel by hand, loading needs a 33 deg turn or more lift; REQ-511 command access unconfirmed | S | todo |
-| S19 | R5 | interface for the robot and the TMA's sample position (sample axis, deck, holder rim z 497.5, loading corridor, swing envelope as keep-out); gas interface (rear H2 inlet, left-side KF25 outlet to the H2/O2 sensor) | S | todo |
-| S20 | R7 | requirement (mechanical block) and hazard row: at-line overload stop set by force at <= 150 % R.O. (1.47 N GSO-100, 14.7 N GSO-1K), not by datasheet travel | S | todo |
-| S21 | R8 | requirement and risk: plug and jack <= 180 C at the tee; glass-filled nylon outgassing in the tee | S | todo |
-| S22 | R2 | IF-01: a 20 x 20 coupon's corners (28.3 across) fall outside the Ø21.3 element field (Ø18.3 on a 2000-style unit) | S | todo |
-| S23 | R6 | REQ-906 / DEC-973: GD-6's printed listing is UL 2075 "Methane (NG) Only"; hydrogen listing needs Macurco's confirmation or another detector (decision for Rob, Sterling and EHS) | S | for Rob/Sterling |
-| S24 | R1 | hazard register: MTI forbids flammable gas in the furnace and its FL25 flanges; the H2/C2H4 recipe's design-for-x review must cite these | S | todo |
-| S25 | R14, R18 | control: -CM-2 switch is SPST NC, 1/4 A at 115 V (dry contact input); MFC DB9M pinout (S3 p. 60) for the MFC cable interface | S | todo |
+| S1 | R13 | BOM G39 (C41411000): Edwards PV40PKA; air inlet Rp 1/8 (BSP), so the pilot line needs an Rp 1/8 male adapter; microswitch 24 V 1.5 A closes fully open: position input in the I/O list | S | done (9300cd5): manufacturer Edwards PV40PKA, Rp 1/8 adapter and IO-43 position input |
+| S2 | R13 | BOM G112 (CV0150SVQF): "flow arrow away from the vent valve" | S | done (9300cd5) |
+| S3 | R7 | BOM M02, M03: per-model pages (GSO-100, GSO-1K), 745.00 USD each (read 2026-12-10), anodized aluminum body | S | done (9300cd5) |
+| S4 | R8 | BOM M26 description (molded miniature male, 16.66 x 7.92 x 19.6 mm body, 7.5 mm boss, mates SMPW-K-F); add SMPW-K-F jack and SMCL clip lines (PCLM-SMP only if needed) | S | done (9300cd5): M26 description; M26b note (SMCL and PCLM-SMP sold separately). SMCL line deferred: page and price not read |
+| S5 | R9 | BOM C22b description (body 54.0 x 23.24 x 14.74, LWD-47 barrel, 5.0 mm BX armor) | S | done (9300cd5) |
+| S6 | R10 | BOM C20 note points to the reconstruction | S | done (9300cd5) |
+| S7 | R15 | BOM G83: one E53-COV17 terminal cover per E5CC (100-240 VAC terminals exposed otherwise); Z+ cord set is C15 (IEC C16 inlet) | S | done (9300cd5) as notes on G83 and G84; an E53-COV17 line is deferred until its page and price are read (DigiKey blocks the runner) |
+| S8 | R18 | BOM G24-G28: valve can height varies by build (56 or 69 mm); a 50 SCCM G28 is a smaller body the model does not cover | S | done (9300cd5) |
+| S9 | R5 | BOM M92: reconstruction link, 600 x 600 footprint, 687 closed and 937 raised, keep-clear zones, H2Secure box 269 x 296 of bench; ask for SiC furnace with H2Secure | S | done (9300cd5) |
+| S10 | R6 | BOM SF13, SF16: 4S box 2 1/8 in. deep with knockouts (contractor-supplied); the detector plate is the cover | S | done (9300cd5) |
+| S11 | R1 | BOM G1/G2: FL25 ships with G1; FL25 seals 25-26 mm OD, TQ25D1000 is 25 +- 0.5 | S | done (9300cd5) |
+| S12 | R14 | consider MS-IG-468 gap inspection gauge among the assembly tools | S | not needed: already in the BOM as G75 |
+| S13 | R16 | BOM R11 note: IDEC's size listing for the charger (237 x 622 x 287) disagrees with MiR's images (179 x 622 x 345) | S | done (9300cd5); DEC-710 |
+| S14 | R11 | BOM: VZCUA38 and VPZL-275Q link their own part pages | S | not needed: C10 and C13 already link their own pages |
+| S15 | R1 | IF-19: 573.9 mm above the floor during the swing; at rest 442.7 to 500.5 from the base's front edge, up to 110.5 behind the base | S | done (9300cd5): IF-19 |
+| S16 | R3 | IF-18 (indenter loading): opening x +-338.7 from z 887.0 to 1943.8 at y 17.5; tray load position (-8.5, 375.6, 1169.3) along +y from y -400 with the lid up; 22 mm headroom over the tray | S | done (9300cd5): IF-18 |
+| S17 | R3, R4 | REQ-930: G200X lid 2671 mm at the assumed 110 deg (2339 at 80); DMA 850 headroom 686 -> 710 mm (peak during the tilt) | S | done (9300cd5): REQ-930 note |
+| S18 | R4, R5 | RISK-519 and REQ-510: DMA furnace opening is two moves (unlatch, lift 65, tilt 82.9) with a spring mechanism; TMA lift motorized, swivel by hand, loading needs a 33 deg turn or more lift; REQ-511 command access unconfirmed | S | done (9300cd5): RISK-519 cause, REQ-510 and REQ-511 notes |
+| S19 | R5 | interface for the robot and the TMA's sample position (sample axis, deck, holder rim z 497.5, loading corridor, swing envelope as keep-out); gas interface (rear H2 inlet, left-side KF25 outlet to the H2/O2 sensor) | S | done (9300cd5): IF-21 |
+| S20 | R7 | requirement (mechanical block) and hazard row: at-line overload stop set by force at <= 150 % R.O. (1.47 N GSO-100, 14.7 N GSO-1K), not by datasheet travel | S | done (9300cd5): REQ-514, RISK-523, DEC-523 |
+| S21 | R8 | requirement and risk: plug and jack <= 180 C at the tee; glass-filled nylon outgassing in the tee | S | done (9300cd5): REQ-515, RISK-524, IF-22 |
+| S22 | R2 | IF-01: a 20 x 20 coupon's corners (28.3 across) fall outside the Ø21.3 element field (Ø18.3 on a 2000-style unit) | S | done (9300cd5): IF-01 note |
+| S23 | R6 | REQ-906 / DEC-973: GD-6's printed listing is UL 2075 "Methane (NG) Only"; hydrogen listing needs Macurco's confirmation or another detector (decision for Rob, Sterling and EHS) | S | for Rob/Sterling: REQ-906 note and the Macurco draft (outreach/safety/), not sent |
+| S24 | R1 | hazard register: MTI forbids flammable gas in the furnace and its FL25 flanges; the H2/C2H4 recipe's design-for-x review must cite these | S | done (9300cd5): RISK-311 |
+| S25 | R14, R18 | control: -CM-2 switch is SPST NC, 1/4 A at 115 V (dry contact input); MFC DB9M pinout (S3 p. 60) for the MFC cable interface | S | done (9300cd5): IO-09, IO-25 notes, IO-43; IF-23 |
 | S26 | all | `design/integrated/fidelity/geometry_sources.py`: rows for every reconstructed part | S | todo |
 | S27 | all | `cad/library/MANUAL_DOWNLOADS.md`: what is cached now, what is reconstructed and at what confidence, Lesker's public viewer (`/inline3d/<pn>.iv3d`), LWD-47 drawing public, Agilent zip cached | S | todo |
-| S28 | R2, R5, R6, R3, R16 | outreach drafts (not sent): HeatWave five questions, NETZSCH five, Macurco listing, KLA isolator, MiR/Enabled payload envelope | S | todo |
-| S29 | R6, R7, R16, R11 | decisions (proposed): GD-6 plate at measured 104.0; GSO rebuilt and datum moves; at-line overload stop by force; charger 179 x 622 x 345 from MiR's images; Lesker viewer meshes used as check references | S | todo |
-| S30 | R17 | `cad/library/swagelok/_write_yaml.py` KASW025025 entry (old 34.0 stop): drop it so a rerun cannot overwrite the part.yaml | S | todo |
+| S28 | R2, R5, R6, R3, R16 | outreach drafts (not sent): HeatWave five questions, NETZSCH five, Macurco listing, KLA isolator, MiR/Enabled payload envelope | S | done (9300cd5): HeatWave, NETZSCH, Macurco, KLA, Enabled Robotics drafts (not sent) |
+| S29 | R6, R7, R16, R11 | decisions (proposed): GD-6 plate at measured 104.0; GSO rebuilt and datum moves; at-line overload stop by force; charger 179 x 622 x 345 from MiR's images; Lesker viewer meshes used as check references | S | done (9300cd5): DEC-910, 522, 523, 710, 984, 985 (proposed) |
+| S30 | R17 | `cad/library/swagelok/_write_yaml.py` KASW025025 entry (old 34.0 stop): drop it so a rerun cannot overwrite the part.yaml | S | done (9300cd5) |

@@ -6,7 +6,11 @@ link: https://www.mcmaster.com/92196A148/
 price_usd: {value: 8.29, per: "pack of 100", basis: fetched, date: 2026-12-10}
 used_in: ["design/mechanical: in-situ: cell plate lug to the hub (2); at-line: PAS005 base to the arm (1)"]
 frame: "+Z from the head toward the tip; origin at the bearing face under the head."
-vendor_cad: {terms: "Not fetched; drawn from the standard.", files: []}
+vendor_cad:
+  terms: "Not fetched; drawn from the standard."
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "92196A148.step", sha256: 5e4de5e218d0bd4c39df7c519498966c700c46ec9e8a546bb9e701010b3bab4b, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 180}], translate: [0.0, -0.002, 4.595]}}
 reconstruction:
   - {feature: "thread and length", source: "vendor item title (read 2026-12-10 through a headless browser)", confidence: "high"}
   - {feature: "head and socket", source: "ASME B18.3 No. 6 (agent-applied)", confidence: "medium"}

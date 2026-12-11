@@ -1,0 +1,19 @@
+part_number: "91292A125"
+vendor: McMaster-Carr
+manufacturer: McMaster-Carr
+description: "18-8 stainless steel socket head screw, M5 x 0.8 mm thread, 12 mm long"
+link: https://www.mcmaster.com/91292A125/
+price_usd: {low: 0.12, high: 0.35, per: "each", basis: estimate, date: 2026-12-10, note: "growth BOM G99 estimate; McMaster's page not read"}
+used_in: ["design/growth/bom.csv G99: vent angle (2) and V9 bracket (2) into the tapped deck"]
+frame: "+Z from the head toward the tip; origin at the bearing face under the head."
+vendor_cad:
+  terms: "McMaster-Carr's CAD terms forbid reproducing, displaying or redistributing its models. The part number comes from the file Sterling cached for this BOM line (its STEP header names an 18-8 stainless steel socket head screw; the measured size matches)."
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "91292A125.step", sha256: 87703059b4c9aa4b4d49c1ebeb05343b5e5090ac38e8e5494f47d9147ceacdaa, to_part_frame: {rotate: [{axis: [0, 1, 0], deg: 180}], translate: [0.0, 0.0, 3.5]}}
+reconstruction:
+  - {feature: "thread and length", source: "growth BOM G99 and the cached file's measured size (integration pass, PR 40)", confidence: "high"}
+  - {feature: "head and socket", source: "ISO 4762 M5: head 8.5 x 5, 4 mm hex (agent-applied)", confidence: "medium"}
+datums:
+  head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  tip: {origin: [0, 0, 12.0], normal: [0, 0, 1]}

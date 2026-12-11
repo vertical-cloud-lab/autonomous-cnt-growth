@@ -11,7 +11,9 @@ frame: >-
   right facing the sign (right-handed).
 vendor_cad:
   terms: "McMaster CAD terms forbid redistribution; not fetched. Modeled from the table."
-  files: []
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "7592T663.step", sha256: 8294afcdda515db87b6a8b8c5cb1b928230e893ead01a8232146b75b946304b0, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 180}, {axis: [0, 1, 0], deg: 90}], translate: [0.0, 0.0, 0.502]}}
 drawing:
   url: https://www.mcmaster.com/products/hydrogen-signs/
   note: McMaster hydrogen signs table (size, material, thickness, hole count and diameter); no readable drawing

@@ -1,0 +1,19 @@
+part_number: "92196A198"
+vendor: McMaster-Carr
+manufacturer: McMaster-Carr
+description: "18-8 stainless steel socket head screw, 8-32 thread, 7/8 in. long"
+link: https://www.mcmaster.com/92196A198/
+price_usd: {low: 0.10, high: 0.35, per: "each", basis: estimate, date: 2026-12-10, note: "growth BOM G98 estimate; McMaster's page not read"}
+used_in: ["design/growth/bom.csv G98: MFC mounting from behind G73 (10)"]
+frame: "+Z from the head toward the tip; origin at the bearing face under the head."
+vendor_cad:
+  terms: "McMaster-Carr's CAD terms forbid reproducing, displaying or redistributing its models. The part number comes from the file Sterling cached for this BOM line (its STEP header names an 18-8 stainless steel socket head screw; the measured size matches)."
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "92196A198.step", sha256: 6724f5b76dbf7fb70ee4774deb31806280d4cb15f0eb8bf89b6aac75ea51812d, to_part_frame: {rotate: [{axis: [0, 1, 0], deg: 180}], translate: [0.0, 0.002, 9.03]}}
+reconstruction:
+  - {feature: "thread and length", source: "growth BOM G98 and the cached file's measured size (integration pass, PR 40)", confidence: "high"}
+  - {feature: "head and socket", source: "ASME B18.3 No. 8: head 0.270 x 0.164 in., 9/64 in. hex (agent-applied)", confidence: "medium"}
+datums:
+  head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}
+  tip: {origin: [0, 0, 22.225], normal: [0, 0, 1]}

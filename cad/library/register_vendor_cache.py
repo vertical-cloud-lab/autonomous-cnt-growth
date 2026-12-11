@@ -132,6 +132,14 @@ def align(vendor_raw, drawn, n_iou: int = 200) -> dict:
     cands.sort(key=lambda c: (c[0], c[1]))
     best = cands[0][0]
     near = [c for c in cands if c[0] <= best + 0.005][:6]
+    if n_iou <= 0:                                   # --iou-samples 0: box sizes only, identity first on ties
+        err, _, seq, t = near[0]
+        full = _bb(_apply(vendor_raw, seq, t))
+        fd = _bb(drawn)
+        full_err = max(abs((full[2 * i + 1] - full[2 * i]) - (fd[2 * i + 1] - fd[2 * i])) for i in range(3))
+        return dict(rotate=seq, translate=[round(x, 3) + 0.0 for x in t], body_bbox_err_pct=round(100 * err, 2),
+                    body_iou=None, file_bbox_diff_mm=round(full_err, 2), n_candidates=len(near),
+                    vendor_solids=len(vendor_raw.Solids()))
     if len(near) > 1:
         scored = [(round(_iou(_apply(mv, seq, t), md, n_iou), 3), -n, seq, t, err) for err, n, seq, t in near]
         scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
@@ -199,7 +207,7 @@ def main() -> int:
     ap.add_argument("refs", nargs="*", help="vendor/part refs (default: every file in the cache's MANIFEST.md)")
     ap.add_argument("--write", action="store_true", help="write the entries into part.yaml")
     ap.add_argument("--json", type=Path, help="write the alignment results (no vendor geometry) here")
-    ap.add_argument("--iou-samples", type=int, default=200)
+    ap.add_argument("--iou-samples", type=int, default=200, help="0: match box sizes only (large vendor files)")
     a = ap.parse_args()
     note = ("Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit "
             "and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and "
