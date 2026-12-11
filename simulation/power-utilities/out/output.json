@@ -1,0 +1,107 @@
+{
+ "status": "simulation, not validated by measurement",
+ "req310_cell_min_nominal": 41.916666666666664,
+ "req310_cell_min_p5_p50_p95": [
+  41.916666666666664,
+  41.916666666666664,
+  45.916666666666664
+ ],
+ "req310_frac_over_45min": 0.105,
+ "req310_cell_min_cool_ar2000_p5_p50_p95": [
+  37.1625,
+  40.916666666666664,
+  45.0
+ ],
+ "kwh_per_run_req310_p5_p50_p95": [
+  1.0030235383444717,
+  1.1421337411892163,
+  1.286062469512352
+ ],
+ "kwh_per_run_infiltration_p5_p50_p95": [
+  3.3313118104761537,
+  3.7444944985235367,
+  4.1525029401350135
+ ],
+ "kwh_per_day_p5_p50_p95": [
+  26.1686151541258,
+  29.6240436013654,
+  33.255862836899276
+ ],
+ "mean_kw_p5_p50_p95": [
+  1.0903589647552416,
+  1.2343351500568918,
+  1.38566095153747
+ ],
+ "peak_kw_p5_p50_p95": [
+  2.279784035494365,
+  2.4685369629547456,
+  2.646187569912191
+ ],
+ "peak_kw_worst_case": 3.023019445463416,
+ "heat_to_room_mean_kw_p5_p50_p95": [
+  0.7394875855970366,
+  0.9040819057378944,
+  1.0569579584744764
+ ],
+ "heat_to_room_peak15_kw_p5_p50_p95": [
+  1.3022500693272876,
+  1.6607711515980899,
+  1.8940251052201247
+ ],
+ "heat_to_water_peak_w_p5_p50_p95": [
+  87.38534001409921,
+  104.79962507778312,
+  126.0691399840627
+ ],
+ "heat_to_exhaust_mean_w_p5_p50_p95": [
+  237.31209882091585,
+  333.65289153307515,
+  435.475286273652
+ ],
+ "stage_peak_dc_w_p5_p50_p95": [
+  162.8667477243448,
+  186.26938072864365,
+  212.5736496124652
+ ],
+ "stage_bom_supply_10A": [
+  "heat: set point 750 C not reached in 90 min (stalled at 480 C, supply limit)"
+ ],
+ "circuits_peak_a_p95": {
+  "C1": 2.3049791882781827,
+  "C2": 5.201606776033487,
+  "C3": 1.093996126511934,
+  "C4": 10.968703829518002,
+  "C5": 1.5357958762657222,
+  "C6": 0.6847201755523886,
+  "C7": 3.473094435731369,
+  "C8": 0.9333078838462175
+ },
+ "circuits_all_under_16A": true,
+ "ups_runtime_eol_h_safety_loads": 3.62,
+ "ups_runtime_eol_h_with_supervisor": 1.94,
+ "hvac_usd_per_year_noaa_shift": [
+  1647.147321026136,
+  3244.6970117851793
+ ],
+ "provenance": {
+  "input_sha256_16": "5445b8b3dcfe24ae",
+  "inputs": [
+   "simulation/power-utilities/data/devices.csv",
+   "simulation/power-utilities/data/options.csv",
+   "simulation/power-utilities/model/run_model.py",
+   "simulation/power-utilities/model/stage_heater.py",
+   "simulation/power-utilities/model/furnace.py",
+   "simulation/power-utilities/model/gasprops.py",
+   "simulation/power-utilities/data/provo_hourly_2015-2024.csv.gz"
+  ],
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "cantera": "3.2.0",
+   "commit": "ef99dc9"
+  },
+  "run_time_s": 44.7,
+  "command": "python simulation/power-utilities/model/run_model.py"
+ }
+}

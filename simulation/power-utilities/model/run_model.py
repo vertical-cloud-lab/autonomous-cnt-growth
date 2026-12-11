@@ -1189,7 +1189,13 @@ def main() -> None:
         (OUT / "run_model_mc_samples.json").write_text(json.dumps(res["monte_carlo"].pop("samples")))
     inputs = [DATA / "devices.csv", DATA / "options.csv", HERE / "run_model.py", HERE / "stage_heater.py",
               HERE / "furnace.py", HERE / "gasprops.py", DATA / "provo_hourly_2015-2024.csv.gz"]
+    try:  # True when every input file is as committed at "commit" (so the hash and the commit agree)
+        clean = subprocess.run(["git", "status", "--porcelain", "--"] + [str(p) for p in inputs], cwd=ROOT,
+                               capture_output=True, text=True).stdout.strip() == ""
+    except OSError:
+        clean = None
     res["provenance"] = {"input_sha256_16": sha(inputs), "inputs": [str(p.relative_to(ROOT)) for p in inputs],
+                         "inputs_match_commit": clean,
                          "versions": versions(), "run_time_s": round(time.time() - t_start, 1),
                          "command": "python simulation/power-utilities/model/run_model.py" + (f" --n {a.n}" if a.n != 1000 else "")}
     (OUT / "run_model.json").write_text(json.dumps(res, indent=1, default=float))
