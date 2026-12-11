@@ -1,0 +1,19 @@
+{
+ "name": "byuA-1200sccm-750C-3d-g1",
+ "case": "byuA",
+ "q": 1200.0,
+ "tset": 750.0,
+ "g": 1.0,
+ "nc": 8,
+ "nr": 8,
+ "dx": 2.5,
+ "grade": 0.5,
+ "iters": 1500,
+ "prof": "",
+ "work": "/tmp/cfd-runs/tube3d",
+ "out": "/home/runner/work/autonomous-cnt-growth/wt-run2-cfd/simulation/cfd/tube/out",
+ "mdot_kg_s": 1.535188427804432e-05,
+ "iterations": 752,
+ "wall_s": 1001.8040547370911,
+ "cells": 96000
+}

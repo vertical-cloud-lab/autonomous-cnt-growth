@@ -311,16 +311,19 @@ def tracers(case: Path, t_flow: str, n: int = 12) -> None:
     converged flow (foamRun -solver functions), then cut planes and the viewport and exhaust averages."""
     zs = (Z_PL + 1.6 + 0.5 + 1.0) * 1e-3
     SFV = globals()["SFV"].replace("writeControl timeStep; writeInterval 10;", "writeControl writeTime;")
-    has_mean = (case / "0" / "wallHeatFluxMean").exists()
-    rd = ('readMean { type readFields; libs ("libfieldFunctionObjects.so"); fields (wallHeatFluxMean); }'
-          if has_mean else "")
-    cut_fields = "T U s hz age wallHeatFlux" + (" wallHeatFluxMean" if has_mean else "")
+    # OpenFOAM 14 has no readFields function; post_cell.py reads the time-mean wall heat flux (wallHeatFluxMean) from
+    # the mean-flow folder itself. wallHeatFlux here is the flux of the time-mean temperature field.
+    rd = ""
+    cut_fields = "T U s hz age wallHeatFlux"
     # the tracer problems are steady (the cell holds about 90 s of flow at 1200 sccm, far longer than any transient
     # run), so restore steady time schemes after a transient run, and write to a time that no flow result uses
+    # linearUpwind: an upwind matrix (always solvable) plus an explicit correction converged by the outer iterations;
+    # limitedLinear reverts to central weights on a uniform starting field, and its first solve can diverge
     sch = case / "system" / "fvSchemes"
-    txt = re.sub(r"ddtSchemes\s*\{[^}]*\}", "ddtSchemes { default steadyState; }", sch.read_text(), count=1)
-    for k in ("div(phi,s)", "div(phi,age)"):
-        txt = txt.replace(f"{k} Gauss", f"{k} bounded Gauss")
+    sch_orig = sch.read_text()
+    txt = re.sub(r"ddtSchemes\s*\{[^}]*\}", "ddtSchemes { default steadyState; }", sch_orig, count=1)
+    txt = re.sub(r"div\(phi,s\)[^;]*;", "div(phi,s) bounded Gauss linearUpwind grad(s);", txt, count=1)
+    txt = re.sub(r"div\(phi,age\)[^;]*;", "div(phi,age) bounded Gauss upwind;", txt, count=1)
     sch.write_text(txt)
     while (case / str(n)).exists():
         n += 1
@@ -401,6 +404,65 @@ functions
         F.run(case, "foamRun", log="tracers", timeout=3600)
     finally:
         sol.write_text(sol_orig)
+        sch.write_text(sch_orig)
+
+
+def step_response(case: Path, t_flow: str = "1000", dt: float = 0.5, t_end: float = 300.0) -> None:
+    """Response of the cell to a step in the feed: a tracer 'sr' is 0 everywhere at t = 0 and 1 in the gas leaving the
+    tube from then on (0 in any purge gas), transported time-accurately (Euler, dt) by the time-mean flow with molecular
+    diffusion. Probes 1.4 mm above the coupon and the exhaust's mass-weighted mean give F(t) for REQ-304."""
+    z = case / "0"
+    txt = (z / "s").read_text()
+    txt = re.sub(r"(object\s+)s;", r"\g<1>sr;", txt, count=1)
+    txt = re.sub(r"internalField\s+[^;]*;", "internalField uniform 0;", txt, count=1)
+    (z / "sr").write_text(txt)
+    for d in list((case / "postProcessing").glob("step*")):
+        shutil.rmtree(d)
+    sch = case / "system" / "fvSchemes"
+    sch_orig = sch.read_text()
+    txt = re.sub(r"ddtSchemes\s*\{[^}]*\}", "ddtSchemes { default Euler; }", sch_orig, count=1)
+    # upwind: at Courant numbers of 100 or more only an upwind matrix is safe; its extra diffusion makes the early
+    # arrival at the coupon, and so the REQ-304 estimate, slightly optimistic
+    sch.write_text(re.sub(r"div\(phi,s\)[^;]*;", "div(phi,s) bounded Gauss upwind;", txt, count=1))
+    sol = case / "system" / "fvSolution"
+    sol_orig = sol.read_text()
+    sol.write_text(re.sub(r"relaxationFactors\s*\{(?:[^{}]|\{[^{}]*\})*\}", "", sol_orig).replace(
+        '"(s|hz|age)"', '"(s|hz|age|sr)"'))
+    SFV1 = SFV.replace("writeControl timeStep; writeInterval 10;", "writeControl timeStep; writeInterval 1;")
+    cd = case / "system" / "controlDict"
+    cd_orig = cd.read_text()
+    F.write(case, "system/controlDict", f"""solver functions;
+subSolver fluid;
+subSolverTime {t_flow};
+startFrom startTime;
+startTime 0;
+stopAt endTime;
+endTime {t_end};
+deltaT {dt};
+writeControl runTime;
+writeInterval {t_end};
+writeFormat ascii;
+writePrecision 8;
+timeFormat general;
+runTimeModifiable false;
+functions
+{{
+    sr {{ type scalarTransport; libs ("libsolverFunctionObjects.so"); field sr; diffusivity viscosity;
+         alphal {1/SC:.6g}; alphat 0; schemesField s; writeControl writeTime; }}
+    stepOut {{ {SFV1} patch outlet; operation sum; weightField phi; fields (sr); }}
+    stepPhi {{ {SFV1} patch outlet; operation sum; fields (phi); }}
+    stepSub {{ {SFV1} patch substrate; operation areaAverage; fields (sr); }}
+    stepWin {{ {SFV1} patch window; operation areaAverage; fields (sr); }}
+    stepProbes {{ type probes; libs ("libsampling.so"); writeControl timeStep; writeInterval 1; fields (sr);
+                 probeLocations ({PROBES}); }}
+}}
+""")
+    try:
+        F.run(case, "foamRun", log="step", timeout=3600)
+    finally:
+        sch.write_text(sch_orig)
+        sol.write_text(sol_orig)
+        cd.write_text(cd_orig)
 
 
 def transient(case: Path, from_time: str, t_end: float, t_avg: float, purge: float | None = None,
@@ -496,6 +558,22 @@ relaxationFactors { equations { ".*" 1; } }
 """)
 
 
+def zero_window_flux(case: Path, t_name: str) -> None:
+    """Without a purge the window is a no-slip 'patch', and the averaged flux on it is floating-point residue of either
+    sign (about 1e-25 kg/s per face); OpenFOAM's age function treats the faces with negative flux as inlets and pins
+    the age to zero there. Write an exact zero."""
+    meta = json.loads((case / "meta.json").read_text())
+    if meta.get("purge", 0) > 0:
+        return
+    f = case / t_name / "phi"
+    txt = f.read_text()
+    i = txt.index("boundaryField")
+    j = txt.index("\n    window\n", i)
+    k = txt.index("\n    }\n", j)
+    f.write_text(txt[:j] + "\n    window\n    {\n        type            calculated;\n        value           uniform 0;"
+                 + txt[k:])
+
+
 def mean_flow_time(case: Path, t_name: str = "1000") -> str:
     """Write the time-averaged U, T, p_rgh and phi as a time directory the tracer stage can read."""
     last = F.latest_time(case)
@@ -507,6 +585,7 @@ def mean_flow_time(case: Path, t_name: str = "1000") -> str:
         txt = (case / last / f"{f}Mean").read_text()
         txt = re.sub(r"(object\s+)\w+;", rf"\g<1>{f};", txt, count=1)
         (d / f).write_text(txt)
+    zero_window_flux(case, t_name)
     txt = (case / last / "wallHeatFluxMean").read_text()
     (d / "wallHeatFluxMean").write_text(txt)
     (case / "0" / "wallHeatFluxMean").write_text(txt)
@@ -536,6 +615,9 @@ def main():
     ap.add_argument("--work", default="/tmp/cfd-runs/cell3d")
     ap.add_argument("--setup-only", action="store_true")
     ap.add_argument("--no-tracers", action="store_true", help="steady flow only (a start for --transient)")
+    ap.add_argument("--step-response", default="", help="time folder of the mean flow (1000): feed-step response")
+    ap.add_argument("--step-dt", type=float, default=0.5)
+    ap.add_argument("--step-end", type=float, default=300.0)
     ap.add_argument("--tracers-only", default="", help="flow time to run the tracer stage on (existing case)")
     ap.add_argument("--transient", type=float, default=0.0, help="restart an existing case as transient to this time")
     ap.add_argument("--from-case", default="", help="copy this case (mesh and fields) before the transient restart")
@@ -545,6 +627,10 @@ def main():
     a = ap.parse_args()
     case = Path(a.work) / a.name
     t0 = time.time()
+    if a.step_response:
+        step_response(case, a.step_response, dt=a.step_dt, t_end=a.step_end)
+        print(f"{a.name}: step response done in {(time.time() - t0) / 60:.1f} min")
+        return
     if a.tracers_only:
         tracers(case, a.tracers_only)
         print(f"{a.name}: tracers done in {(time.time() - t0) / 60:.1f} min")

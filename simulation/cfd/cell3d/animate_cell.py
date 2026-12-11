@@ -6,6 +6,7 @@ Usage: python animate_cell.py base-m4 [--work /tmp/cfd-runs/cell3d] [--fps 10] [
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -30,7 +31,9 @@ def frame(fdir: Path, t: float, meta: dict, png: Path, tri_cache: dict):
         a = np.loadtxt(fdir / f"{pl}.xy", comments="#")
         x, y = a[:, {"face_x": 0, "face_y": 1}[xa]] * 1e3, a[:, 2] * 1e3
         v = a[:, 3] if k == "T" else np.linalg.norm(a[:, 4:7], axis=1) * 1e3
-        key = (pl, len(x))
+        # the face order of a cut plane depends on the decomposition, which changed between restarts: key the cached
+        # triangulation on the coordinates themselves
+        key = (pl, hashlib.md5(np.round(np.c_[x, y], 5).tobytes()).hexdigest())
         if key not in tri_cache:
             tri_cache[key] = _tri(x, y, 9.0)
         lim, cmap, lab, ticks = ((300, 1100), "inferno", "Gas temperature (K)", [300, 500, 700, 900, 1100]) \
@@ -49,7 +52,7 @@ def frame(fdir: Path, t: float, meta: dict, png: Path, tri_cache: dict):
         fig.colorbar(cs, ax=ax, orientation="horizontal", pad=0.12, shrink=0.9, label=lab, ticks=ticks)
     fig.suptitle(f"Reaction cell, transient CFD: {meta['q']:g} sccm BYU recipe A, coupon at {meta['tsub'] - 273.15:.0f} °C, "
                  f"heater {meta['t_button_K'] - 273.15:.0f} °C   t = {t:4.1f} s", fontsize=12)
-    fig.subplots_adjust(left=0.04, right=0.99, top=0.9, bottom=0.08, wspace=0.25)
+    fig.subplots_adjust(left=0.05, right=0.99, top=0.9, bottom=0.08, wspace=0.28)
     fig.savefig(png, dpi=90)
     plt.close(fig)
 

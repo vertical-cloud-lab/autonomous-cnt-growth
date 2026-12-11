@@ -64,7 +64,12 @@ def main():
             "T_bulk_out_C": float(d["T_bulk_K"][-1] - 273.15), "T_bulk_max_C": float(d["T_bulk_K"].max() - 273.15),
             "top_minus_bottom_max_K_heated_zone": float(np.max(np.abs(d["T_top_K"] - d["T_bottom_K"])[hz])),
             "top_minus_bottom_max_K_anywhere": float(np.max(np.abs(d["T_top_K"] - d["T_bottom_K"]))),
-            "secondary_speed_max_mm_s": float(d["u_secondary_max_m_s"].max() * 1e3),
+            # the last 20 mm before the outlet boundary carry a cross-flow with no temperature difference behind it
+            # (an artifact of the fixed-pressure outlet under gravity), so they are left out
+            "secondary_speed_max_mm_s": float(d["u_secondary_max_m_s"][d["x_mm"] < G.X_TUBE_END - 20].max() * 1e3),
+            "secondary_speed_max_mm_s_heated_zone": float(d["u_secondary_max_m_s"][hz].max() * 1e3),
+            "secondary_speed_max_mm_s_last_20mm_outlet_artifact": float(
+                d["u_secondary_max_m_s"][d["x_mm"] >= G.X_TUBE_END - 20].max() * 1e3),
             "bulk_age_out_s": float(d["age_bulk_s"][-1]),
             "cells": info.get("cells"), "iterations": info.get("iterations")}
         runs[g] = d

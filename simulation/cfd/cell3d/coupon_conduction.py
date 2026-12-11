@@ -198,6 +198,8 @@ def main():
         "design option: SiC carrier (k 60 W/mK, emissivity 0.9)": dict(k_c=60.0, eps_c=0.9),
         "design option: SiC carrier, coupon centered": dict(k_c=60.0, eps_c=0.9, y0=0.0),
         "design option: 2 in. (50.8 mm) button, quartz carrier": dict(rb=25.4),
+        "design option: 2 in. button, quartz carrier, coupon centered": dict(rb=25.4, y0=0.0),
+        "design option: 2 in. button, SiC carrier, coupon centered": dict(rb=25.4, y0=0.0, k_c=60.0, eps_c=0.9),
     }
     out, maps = {}, {}
     hmean = None
@@ -215,7 +217,7 @@ def main():
               f"conv {r['coupon_top_convection_W']:.2f} W")
     (HERE / "out").mkdir(exist_ok=True)
     (HERE / "out" / f"coupon_conduction_{a.case}.json").write_text(json.dumps(
-        {"htc_file": str(Path(htc).relative_to(HERE.parent)) if htc else None, "t_set_C": a.tset, "runs": out},
+        {"htc_file": str(Path(htc).resolve().relative_to(HERE.parent)) if htc else None, "t_set_C": a.tset, "runs": out},
         indent=1))
     if a.plot:
         import matplotlib

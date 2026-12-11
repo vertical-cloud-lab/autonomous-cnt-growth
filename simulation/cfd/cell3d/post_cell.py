@@ -47,6 +47,40 @@ def tracer_time(case: Path) -> str:
     return ts[-1].name
 
 
+def patch_scalar(path: Path, patch: str):
+    """Boundary values of a volScalarField on one patch (ascii)."""
+    import re
+    txt = Path(path).read_text()
+    i = txt.index("boundaryField")
+    j = txt.index(f"\n    {patch}\n", i)
+    blk = txt[j: txt.index("\n    }\n", j)]
+    m = re.search(r"value\s+nonuniform\s+List<scalar>\s*(\d+)\s*\(", blk)
+    if m:
+        return np.array(blk[m.end(): blk.index(")", m.end())].split(), dtype=float)[: int(m.group(1))]
+    m = re.search(r"value\s+uniform\s+([-0-9.eE+]+)", blk)
+    return float(m.group(1))
+
+
+def wall_flux(case: Path, patch: str):
+    """Face centers (m), wall temperature (K) and wall heat flux (W/m2, positive from the wall into the gas) on a patch:
+    the time mean of the transient run (wallHeatFluxMean, written to the mean-flow folder 1000) when it exists, else
+    the flux of the tracer stage's field."""
+    c = np.atleast_2d(F.read_patch_vector_centres(case / "0" / "C", patch))
+    mt = "1000" if (case / "1000" / "wallHeatFluxMean").exists() else None
+    if mt:
+        q = patch_scalar(case / mt / "wallHeatFluxMean", patch)
+        t = patch_scalar(case / mt / "T", patch)
+        src = "wallHeatFluxMean (time mean of the transient run)"
+    else:
+        tt = tracer_time(case)
+        q = patch_scalar(case / tt / "wallHeatFlux", patch)
+        t = patch_scalar(case / F.latest_time(case) / "T", patch)
+        src = "wallHeatFlux"
+    q = np.broadcast_to(np.asarray(q, dtype=float), (len(c),))
+    t = np.broadcast_to(np.asarray(t, dtype=float), (len(c),))
+    return c, t, q, src
+
+
 def summarize(case: Path) -> dict:
     meta = json.loads((case / "meta.json").read_text())
     pp = case / "postProcessing"
@@ -87,14 +121,17 @@ def summarize(case: Path) -> dict:
     # substrate: top face of the coupon
     cut = case / "postProcessing" / "cuts" / tt
     sub = read_xy(cut / "sub.xy")
-    qk = "wallHeatFluxMean" if "wallHeatFluxMean" in sub else "wallHeatFlux"
-    out["heat_flux_field"] = qk
-    top = np.abs(sub["face_z"] * 1e3 - Z_SUB) < 0.15
-    q = sub[qk][top]
-    out["coupon_top_faces"] = int(top.sum())
+    cw, tw, qw, src = wall_flux(case, "substrate")
+    out["heat_flux_field"] = src
+    topw = np.abs(cw[:, 2] * 1e3 - Z_SUB) < 0.15
+    q = qw[topw]
+    out["coupon_top_faces"] = int(topw.sum())
     out["coupon_top_q_W_m2"] = {"mean": float(q.mean()), "min": float(q.min()), "max": float(q.max()),
                                 "p05": float(np.percentile(q, 5)), "p95": float(np.percentile(q, 95)),
                                 "std": float(q.std())}
+    top = np.abs(sub["face_z"] * 1e3 - Z_SUB) < 0.15
+    out["coupon_top_q_of_mean_T_W_m2"] = float(sub["wallHeatFlux"][top].mean())
+    out["coupon_top_h_W_m2K"] = float(q.mean() / (tw[topw].mean() - meta["tin"]))
     out["coupon_top_age_s"] = {"mean": float(sub["age"][top].mean()), "min": float(sub["age"][top].min())}
     # gas 1 mm above the coupon
     zs = read_xy(cut / "zsub.xy")
@@ -203,6 +240,55 @@ def hot_exposure(case: Path) -> dict:
     return out
 
 
+def step_summary(case: Path) -> dict | None:
+    """Feed-step response of the cell (cell_case.py --step-response): the fraction of new feed F(t) 1.4 mm above the
+    coupon's center, averaged over the coupon's faces, over the window and in the exhaust (mass-weighted), with the
+    times to 10, 50 and 90 %. Two runs are merged: dt = 0.02 s (Courant number up to 35) for the first seconds and
+    dt = 0.5 s for the tail; their difference where they overlap is the time-step error."""
+    runs = sorted(case.glob("postProcessing_step_dt*"), key=lambda d: float(d.name.split("dt")[1]))
+    if not runs:
+        return None
+
+    def curves(pp):
+        def col(fo, fname, k=1):
+            a = np.loadtxt(next((pp / fo).iterdir()) / fname, comments="#")
+            return a[:, 0], a[:, k]
+        t, so = col("stepOut", "surfaceFieldValue.dat")
+        _, ph = col("stepPhi", "surfaceFieldValue.dat")
+        _, sw = col("stepWin", "surfaceFieldValue.dat")
+        _, ss = col("stepSub", "surfaceFieldValue.dat")
+        _, sp = col("stepProbes", "sr", 1)
+        return t, {"coupon_probe": sp, "coupon_faces": ss, "window": sw, "exhaust": so / ph}
+    data = [curves(pp) for pp in runs]           # finest step first
+    t_cut = data[0][0][-1] if len(data) > 1 else np.inf
+    t = np.concatenate([data[0][0]] + [d[0][d[0] > t_cut] for d in data[1:]])
+    F = {k: np.concatenate([data[0][1][k]] + [d[1][k][d[0] > t_cut] for d in data[1:]]) for k in data[0][1]}
+
+    def cross(f, lev):
+        i = int(np.argmax(f >= lev))
+        if f[i] < lev:
+            return None
+        return float(np.interp(lev, [f[i - 1], f[i]], [t[i - 1], t[i]])) if i > 0 else float(t[0])
+    names = {"coupon_probe": "coupon, 1.4 mm above its center", "coupon_faces": "coupon faces, area mean",
+             "window": "window, area mean", "exhaust": "exhaust, mass-weighted"}
+    out = {"runs": [d.name for d in runs], "t_end_s": float(t[-1]), "merged_at_s": float(t_cut)}
+    for k, f in F.items():
+        out[names[k]] = {"t10_s": cross(f, 0.1), "t50_s": cross(f, 0.5), "t90_s": cross(f, 0.9),
+                         "F_at_5s": float(np.interp(5.0, t, f)), "F_end": float(f[-1])}
+    if len(data) > 1:
+        tc, Fc = data[1]
+        out["time_step_check_at_merge"] = {names[k]: float(abs(np.interp(t_cut, tc, Fc[k]) - data[0][1][k][-1]))
+                                           for k in F}
+    np.savetxt(OUT / f"step_response_{case.name}.csv", np.c_[t, F["coupon_probe"], F["coupon_faces"], F["window"],
+                                                            F["exhaust"]],
+               delimiter=",", fmt="%.6g", comments="# ",
+               header=(f"Run 2, cell {case.name}: response to a step in the feed at the tube outlet at t = 0 (time-mean "
+                       f"flow, molecular diffusion, upwind, Euler; dt 0.02 s to {t_cut:g} s, 0.5 s after). F = fraction "
+                       "of gas fed after the step; add the tube's transit (7.1 s at 1200 sccm) for a switch at the "
+                       "mass flow controllers.\nt_s,F_coupon_probe_1p4mm,F_coupon_faces,F_window,F_exhaust"))
+    return out
+
+
 def lines_for_run3(case: Path) -> Path | None:
     """T, velocity, feed tracer, hot-contact tracer and mean age along three lines in the time-mean cell: the tube axis
     from the tube tip to the exhaust (y = z = 0), the vertical line from the coupon center (x = 0, y = 4 mm) up through
@@ -253,14 +339,11 @@ def lines_for_run3(case: Path) -> Path | None:
 
 def htc(case: Path, t_ref: float) -> np.ndarray:
     """Film coefficient h = q / (T_wall - t_ref) on the coupon and carrier faces, with face centers (mm)."""
-    tt = tracer_time(case)
     rows = []
-    for nm, lab in (("sub", 0), ("car", 1)):
-        d = read_xy(case / "postProcessing" / "cuts" / tt / f"{nm}.xy")
-        qk = "wallHeatFluxMean" if "wallHeatFluxMean" in d else "wallHeatFlux"
-        h = d[qk] / (d["T"] - t_ref)
-        rows.append(np.column_stack([np.full(len(h), lab), d["face_x"] * 1e3, d["face_y"] * 1e3, d["face_z"] * 1e3,
-                                     d["T"], d[qk], h]))
+    for nm, lab in (("substrate", 0), ("carrier", 1)):
+        c, t, q, _ = wall_flux(case, nm)
+        h = q / (t - t_ref)
+        rows.append(np.column_stack([np.full(len(h), lab), c[:, 0] * 1e3, c[:, 1] * 1e3, c[:, 2] * 1e3, t, q, h]))
     return np.vstack(rows)
 
 
@@ -303,11 +386,14 @@ def plot_planes(case: Path, tag: str) -> list:
     FIG.mkdir(parents=True, exist_ok=True)
     files = []
     specs = {"y0": ("face_x", "face_z", "x (mm), exhaust to the right", "z (mm), up"),
-             "x0": ("face_y", "face_z", "y (mm), viewport to the right, gate valve to the left", "z (mm), up")}
+             "x0": ("face_y", "face_z", "y (mm): gate valve at -y, viewport at +y", "z (mm), up")}
     fields = [("T", "Gas temperature (K)", "inferno", None),
               ("speed", "Speed (mm/s)", "viridis", None),
               ("hz", "Hot-surface contact tracer (1 = at the hot stage)", "magma", (0, 1)),
               ("age", "Mean age of the gas since the tube outlet (s)", "cividis", None)]
+    meta0 = json.loads((case / "meta.json").read_text())
+    if meta0.get("purge", 0) > 0:      # show where the purge gas goes instead of the age
+        fields = fields[:2] + [("s", "Process gas from the tube (0 = purge gas)", "cividis", (0, 1))] + fields[2:3]
     for plane, (xa, ya, xl, yl) in specs.items():
         d = read_xy(cut / f"{plane}.xy")
         x, y = d[xa] * 1e3, d[ya] * 1e3
@@ -339,20 +425,24 @@ def plot_planes(case: Path, tag: str) -> list:
         plt.close(fig)
         files.append(f)
     # coupon heat flux map
-    d = read_xy(cut / "sub.xy")
-    top = np.abs(d["face_z"] * 1e3 - Z_SUB) < 0.15
+    cw, tw, qw, _ = wall_flux(case, "substrate")
+    top = np.abs(cw[:, 2] * 1e3 - Z_SUB) < 0.15
     fig, ax = plt.subplots(figsize=(6.2, 5.2), constrained_layout=True)
-    qk = "wallHeatFluxMean" if "wallHeatFluxMean" in d else "wallHeatFlux"
-    sc = ax.scatter(d["face_x"][top] * 1e3, d["face_y"][top] * 1e3, c=d[qk][top] / 1e3, s=28, marker="s",
-                    cmap="viridis")
-    fig.colorbar(sc, ax=ax, label="Convective heat flux from the coupon to the gas (kW/m²)")
+    qv = qw[top] / 1e3
+    lo, hi = np.percentile(qv, 2), np.percentile(qv, 98)
+    sc = ax.scatter(cw[top, 0] * 1e3, cw[top, 1] * 1e3, c=np.clip(qv, lo, hi), s=28, marker="s", cmap="viridis",
+                    vmin=lo, vmax=hi)
+    fig.colorbar(sc, ax=ax, extend="both",
+                 label="Convective heat flux, coupon to gas, time mean (kW/m²)\n2nd to 98th percentile; edges beyond")
     th = np.linspace(0, 2 * np.pi, 200)
-    ax.plot(BTN_R * np.cos(th), BTN_R * np.sin(th), "w--", lw=1, label="heater button edge (below the carrier)")
-    ax.annotate("", xy=(6, -12), xytext=(-6, -12), arrowprops=dict(arrowstyle="->", color="0.2"))
-    ax.text(0, -14.5, "jet from the tube (+x)", ha="center", fontsize=9)
+    ax.plot(BTN_R * np.cos(th), BTN_R * np.sin(th), color="#f47230", ls="--", lw=1.4,
+            label="heater button edge (below the carrier)")
+    ax.annotate("", xy=(6, -10.5), xytext=(-6, -10.5), arrowprops=dict(arrowstyle="->", color="0.2"))
+    ax.text(0, -12.8, "jet from the tube (+x)", ha="center", va="top", fontsize=9)
+    ax.set_ylim(-15, 17)
     ax.set_aspect("equal"); ax.set_xlabel("x (mm)"); ax.set_ylabel("y (mm)")
-    ax.legend(loc="upper right", fontsize=8)
-    ax.set_title("Coupon top face", fontsize=11)
+    ax.legend(loc="upper right", fontsize=8, framealpha=0.9)
+    ax.set_title(f"Coupon top face, mean {qv.mean():.1f} kW/m²", fontsize=11)
     f = FIG / f"cell_{tag}_coupon_q.png"
     fig.savefig(f, dpi=120)
     plt.close(fig)
@@ -371,7 +461,7 @@ def plot_lines(names: list) -> Path | None:
     for nm in names:
         f = OUT / f"cell_lines_{nm}.csv"
         if f.exists():
-            a = np.genfromtxt(f, delimiter=",", comments="#", names=True, dtype=None, encoding=None)
+            a = np.genfromtxt(f, delimiter=",", skip_header=1, names=True, dtype=None, encoding=None)
             data[nm] = a
     if not data:
         return None
@@ -387,7 +477,7 @@ def plot_lines(names: list) -> Path | None:
     axs[0].set_xlabel("Height above the coupon's center (mm)")
     axs[0].set_ylabel("Gas temperature, time mean (°C)")
     axs[0].set_title("Up through the plume (x = 0, y = 4 mm)", fontsize=11)
-    axs[1].set_xlabel("x along the tube axis (mm): tube tip at -32, cross center at 0, exhaust adapter from 105")
+    axs[1].set_xlabel("x along the tube axis (mm); tube tip at -32, exhaust adapter beyond 105")
     axs[1].set_ylabel("Gas temperature, time mean (°C)")
     axs[1].set_title("Tube axis through the cell (y = z = 0)", fontsize=11)
     for ax in axs:
@@ -419,6 +509,9 @@ def main():
             s["hot_exposure"] = hot_exposure(case)
         except (FileNotFoundError, TypeError) as e:
             print("hot exposure skipped:", e)
+        st = step_summary(case)
+        if st:
+            s["feed_step_response"] = st
         lf = lines_for_run3(case)
         if lf:
             print("lines", lf)
