@@ -54,12 +54,12 @@ requirements are all enabling (safety, facility, operation, proposal) are alloca
 | G46 | growth | Downstream pressure control valve (option) | $826 | option, as G45. With the IDP-3 (about 1 L/s) 0.1-3 slm needs only 0.002-0.15 L/s of conductance, so a 1.5 in. |
 | C20 | in-situ | Hang-down recording microbalance head (OPT-2 option) | $12,000 to $45,000 | Archived maker page (live site returned 502). Needs a DISBAL control unit and LabWeigh software (quote). Takes |
 | C21 | in-situ | Laser diode module, 635 nm, 1.2 mW, collimated (OPT-4 TRR) | $114 | CAD: cad/library/thorlabs/CPS635R (Thorlabs STEP) |
-| C21a | in-situ | 5 VDC, 2 A regulated power supply with USB Type-A port (for the laser module) | $25 | Thorlabs item title checked 2026-12-10. Powers C21 through C21f. |
+| C21a | in-situ | 5 VDC, 2 A regulated power supply with USB Type-A port (for the laser module) | $25 | Thorlabs item title checked 2026-12-10. Powers C21 through C21f. Geometry: intentionally not modeled, an optio |
 | C21b | in-situ | Kinematic SM1 mount for 11 mm laser modules | $82 | CAD: cad/library/thorlabs/KAD11F (Thorlabs STEP) |
 | C21c | in-situ | Amplified Si photodetector, 100 mm2, switchable gain | $440 | CAD: cad/library/thorlabs/PDA100A2 (Thorlabs STEP) |
-| C21d | in-situ | Bandpass filter, 635 nm, 10 nm FWHM, 25 mm, mounted | $194 | FL635-10 was discontinued in 2022 |
-| C21e | in-situ | Lens tube, SM1, 1 in. long (detector light shield) | $16 |  |
-| C21f | in-situ | USB 2.0 Type-A to 2.5 mm phono cable for CPS laser diodes, 1.78 m | $45 | Thorlabs item title checked 2026-12-10. Split out of C21a (was one row for DS5 and CPSA). |
+| C21d | in-situ | Bandpass filter, 635 nm, 10 nm FWHM, 25 mm, mounted | $194 | FL635-10 was discontinued in 2022 Geometry: intentionally not modeled, an option (qty 0), modeled only if chos |
+| C21e | in-situ | Lens tube, SM1, 1 in. long (detector light shield) | $16 | Geometry: intentionally not modeled, an option (qty 0), modeled only if chosen. |
+| C21f | in-situ | USB 2.0 Type-A to 2.5 mm phono cable for CPS laser diodes, 1.78 m | $45 | Thorlabs item title checked 2026-12-10. Split out of C21a (was one row for DS5 and CPSA). Geometry: intentiona |
 | C22 | in-situ | Raman spectrometer, 532 nm, f/1.3, TEC-cooled (OPT-5) | $15,000 to $35,000 | Link is the WP-532X series page: Wasatch configures (f-number, cooling, interface) by quote and has no per-con |
 | C22a | in-situ | Raman laser, 532 nm, 50 mW, fiber-coupled | $8,000 to $15,000 | Link is Wasatch's laser family page: no per-part page found for WP-532-SOL-50 (2026-12-10); confirm the part n |
 | C22b | in-situ | Raman probe, 532 nm, with long-working-distance lens barrel | $3,000 to $8,000 | Ocean Optics has no per-part page: the link is the ORP series product page, whose Available Items table lists |
@@ -70,11 +70,11 @@ requirements are all enabling (safety, facility, operation, proposal) are alloca
 | R1b | robotics | OPTION (build-up): MiR250 autonomous mobile robot | $30,000 to $50,000 | Low end is an aggregator's MSRP (Robotomated); high end agent estimate. Needs a top module, arm power and inte |
 | R1c | robotics | OPTION (vendor consolidation): FANUC CRX-10iA/L arm with R-30iB Mini Plus controller | $51,281 | McMaster's robot-arms page lists four FANUC CRX arms and no UR arm (read 2026-12-09); price did not render for |
 | R1d | robotics | OPTION: FANUC IMR250 mobile manipulator (MiR250 base + CRX-10iA) | $159,615 | 'Starting price' on a U.S. distributor's howtorobot listing (2026-12-09), not seen on FANUC's page; the listin |
-| R12 | robotics | OPTION (fixed-arm route): robot pedestal for UR arms | $746 | Part number from a search snippet ('UR-compatible robot base'); confirm fit and price before use |
+| R12 | robotics | OPTION (fixed-arm route): robot pedestal for UR arms | $746 | Part number from a search snippet ('UR-compatible robot base'); confirm fit and price before use Geometry: int |
 | R13 | robotics | OPTION (assembly tier 1): automatic tool changer, gripper <-> screwdriver (TripleA Wingman) | $1,500 to $3,500 | No price found. The OnRobot Quick Changer (robot side 109498, $622 at Vention ST-RB-028-0004) is manual only ( |
 | R14 | robotics | OPTION (assembly tier 1): screwdriver end effector (Robotiq Screwdriving Solution, UR e-Series) | $23,130 | Listed $23,129.53 on 2026-12-10, far above the earlier $8-15k estimate. Robotiq's KB lists the -ES-/-CB- kits |
 | E816 | control | Exhaust O2 analyzer | $1,500 to $5,000 | poc (POC-A03). qty 0 until the test: it could stay as a measured purge check instead of a count. Agent estimat |
-| SF24 | safety | Normally closed point-of-use valve, flammable gas | $231 | qty 0: counted in the growth BOM (G32). |
+| SF24 | safety | Normally closed point-of-use valve, flammable gas | $231 | qty 0: counted in the growth BOM (G32). Geometry: intentionally not modeled, an option (qty 0), modeled only i |
 | SF27 | safety | Hydrogen generator (option C) | $21,853 to $27,957 | Option, not in the total: removes the hydrogen cylinder (inventory option C, 108 ft3) at a higher price; decis |
 | M92 | mechanical | Hydrogen-rated TMA for a growth-under-load check (option) | not priced | Price not public. Motorized double furnace hoist, so software could raise the furnace for a robot (unlike the |
 
