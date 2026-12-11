@@ -28,5 +28,6 @@ step alt_precursor.py
 step map_tortuosity.py
 step thiele_history.py
 step stano_check.py
+step preheat_residence.py
 step fig_validation.py
 if [ "${ANIMATE:-0}" = "1" ]; then step animate.py; fi

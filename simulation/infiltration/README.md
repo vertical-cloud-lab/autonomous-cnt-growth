@@ -104,6 +104,11 @@ stated otherwise. Ranges are 5 to 95 % of a 1000-sample Monte Carlo over every u
      on. With the PAH-like calibration the central difference at 900 C is 0.26 rather than 0.16
      ([`out/alt_precursor.md`](out/alt_precursor.md)).
    - **A surface or deposit effect, or radicals made at the hot substrate itself.** No difference.
+   - **The preheater's residence** ([`out/preheat_residence.md`](out/preheat_residence.md); docs/overview.md section 7a,
+     item 1). If the cap forms in the hot gas, a shorter residence fills better. At 900 C (300 µm, central inputs) the
+     fill is 0.97 with the preheater off, 0.86 to 0.89 at the MTI furnace's 0.71 to 0.99 s, 0.81 at 1.5 s and 0.67 at
+     3 s; at 850 C, 0.93 to 0.95 at 0.71 to 0.99 s. So infiltration doesn't need REQ-302's 1 s: falling short of it
+     costs growth (SQ-31), not infiltration, and the infiltration case adds no reason to lengthen the furnace.
 4. **Gas transport in the forest is the largest open input.** As published, BYU's two measurements disagree by a factor
    of 5 to 50 ([`out/diffusivity_check.md`](out/diffusivity_check.md)).
    - Kane 2018 fitted the TMA diffusivity in a 1.3 mm BYU forest at 0.3 cm2/s (+/-75 %). The model gives 1.32 cm2/s for
@@ -299,6 +304,7 @@ bash run_all.sh            # every step below in order, about 55 min on the 4-vC
 | reference cases under each precursor calibration | `python alt_precursor.py` | seconds | `out/alt_precursor.*` |
 | C2H4 Thiele modulus through the fill | `python thiele_history.py` | seconds | `out/thiele_history.*` |
 | Stano 2014 ALD check | `python stano_check.py` | under a second | `out/stano_check.*` |
+| fill against the preheater's residence | `python preheat_residence.py` | seconds | `out/preheat_residence.*` |
 | validation figure | `python fig_validation.py` | seconds | `out/fig_validation.png` |
 | animation | `python animate.py` | 2 min | `out/infiltration_animation.mp4` |
 

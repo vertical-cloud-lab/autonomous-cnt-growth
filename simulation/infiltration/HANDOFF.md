@@ -181,6 +181,18 @@ to seal, so the tail deposits only on the sealed top.
 
 **Why:** the paired experiment and the balance analysis need these keys.
 
+## H13. Overview section 7a, item 1: the preheat residence
+
+**Target:** `docs/overview.md`, section 7a, item 1 (REQ-302 against the MTI furnace), after the options.
+
+**Change:** append "For carbon infiltration the shortfall doesn't matter: if the cap that limits BYU's
+infiltrations forms in the hot gas, a shorter residence fills better (simulation, 300 um forest, 900 C: fill 0.97
+with the preheater off, 0.86 to 0.89 at 0.71 to 0.99 s, 0.81 at 1.5 s; simulation/infiltration/out/preheat_residence.md).
+The choice should rest on growth (SQ-31); infiltration only needs a way to run with the preheater off (DEC-410)."
+
+**Why:** section 7a's options are costed for growth; this tells Rob and Sterling that infiltration does not pull
+the decision either way.
+
 ## H12. The work log entry
 
 **Target:** `worklog.md` (repository root), at the top.
