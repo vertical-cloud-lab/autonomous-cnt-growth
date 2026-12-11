@@ -849,13 +849,27 @@ row(T, "C2H4 partial pressure in MD against the recipes",
     f"x{p8_c2h4 * 100 / max(recipes.values()):.0f} to x{p8_c2h4 * 100 / min(recipes.values()):.0f}",
     "by design (Run 8 compares temperature slopes only); the uptake Ea at 100 bar is collision-limited, so it says nothing about sticking at kPa",
     "none; carry 'x180 to x540 the recipe pressure' next to every MD rate")
-row(T, "H2/C2H4 ratio of the 'BYU recipe'",
-    f"[sim input] Run 8 20/28 = {20 / 28:.2f} (= Run 3's 500/700, {short(at('r3_readme', 40, '700/500'))}; Hutchison 2008, {short(at('growth_sizing', 25, 'Hutchison 2008'))})",
-    f"[pub] BYU 2018-2024 (Kane, Sypherd, Fagergren, Olsen, Syme): 311/338 = {311 / 338:.2f} at 649 sccm ({short(loc('r10_byu_growth', 'Sypherd2019'))}); Run 7 uses these",
+bg = rd_csv("r10_byu_growth").groupby("source_key")[["H2_sccm", "C2H4_sccm", "Ar_sccm"]].first()
+bg["total"] = bg[["H2_sccm", "C2H4_sccm", "Ar_sccm"]].fillna(0).sum(axis=1)
+bg["ratio"] = bg.H2_sccm / bg.C2H4_sccm
+bg["year"] = bg.index.str.extract(r"(\d{4})", expand=False).astype(int)
+since13 = bg[bg.year >= 2013]
+pre13 = bg[bg.year < 2013]
+tau_lo, tau_hi = 0.88 * 1200 / since13.total.max(), 0.88 * 1200 / since13.total.min()
+RESULTS["byu_recipes_run10"] = {"per_source": bg.round(3).reset_index().to_dict(orient="records"),
+                                "since_2013_total_sccm": [float(since13.total.min()), float(since13.total.max())],
+                                "req302_residence_750C_s_since_2013": [tau_lo, tau_hi]}
+row(T, "H2/C2H4 ratio and total flow of the 'BYU recipe'",
+    f"[sim input] Run 8 20/28 = {20 / 28:.2f} (= Run 3's 500/700, {short(at('r3_readme', 40, '700/500'))}; Hutchison 2008, {short(at('growth_sizing', 25, 'Hutchison 2008'))}); "
+    f"REQ-302 'the BYU flow of 1200 sccm' ({short(at('reqs', 205, 'BYU flow of 1200 sccm'))})",
+    f"[pub] BYU 2018-2024 (Kane, Sypherd, Fagergren, Olsen, Syme): 311/338 = {311 / 338:.2f} at 649 sccm ({short(loc('r10_byu_growth', 'Sypherd2019'))}); Run 7 uses these. "
+    f"All {len(bg)} BYU sources in that file: {bg.total.min():.0f} to {bg.total.max():.0f} sccm, H2/C2H4 {bg.ratio.min():.2f} to {bg.ratio.max():.2f}; "
+    f"the {len(since13)} from 2013 on: {since13.total.min():.0f} to {since13.total.max():.0f} sccm",
     f"{pct(20 / 28, 311 / 338)}; total flow 1200 against 649 sccm (x{1200 / 649:.2f})",
-    "two BYU recipes, a decade apart; runs mix them, and REQ-311 does not name one",
+    f"BYU's recipe has changed: 1200 sccm in Hutchison 2008, {pre13.total.min():.0f} to {pre13.total.max():.0f} sccm in {pre13.year.min()} to {pre13.year.max()}, "
+    f"{since13.total.min():.0f} to {since13.total.max():.0f} sccm since 2013; runs mix them, and REQ-311 does not name one",
     "integration: name the recipe REQ-311 reproduces (the 2018-2024 theses use 649 sccm, 338/311) and use it in REQ-302 and Run 3; at 649 sccm the MTI tube's 0.88 s at 750 C becomes "
-    f"{0.88 * 1200 / 649:.2f} s, which meets REQ-302's 1 s ({short(at('reqs', 214, '0.88 s at 750 C'))})")
+    f"{0.88 * 1200 / 649:.2f} s ({tau_lo:.2f} to {tau_hi:.1f} s for every BYU recipe since 2013), which meets REQ-302's 1 s ({short(at('reqs', 214, '0.88 s at 750 C'))})")
 row(T, "Run 7 deposition Ea against Run 8 surface steps",
     f"[sim fit] Run 7 {g(Ea7, 3)} kJ/mol = {g(Ea7 * EV_PER_KJMOL, 3)} eV (pyrocarbon on carbon, no Fe)",
     f"[sim] Run 8 0.13 to 0.32 eV = {g(0.13 / EV_PER_KJMOL, 2)} to {g(0.32 / EV_PER_KJMOL, 2)} kJ/mol (C2H4 on Fe65)",
@@ -954,6 +968,13 @@ TITLES = {
 }
 
 
+PAIR_HEADS = {
+    "D1": "## Pair (d): forest mechanics (Run 6) against mesoscale (Run 9) against published data",
+    "E1": "## Pair (e): infiltration (Run 7) against the growth data, REQ-404 and Kane 2018's site density",
+    "F1": "## Pair (f): MD (Run 8) against the kinetics fits, carbon in iron, termination fits, pressures and compositions",
+}
+
+
 def tables_md() -> str:
     out = ["<!-- written by crosscheck.py; do not edit by hand -->", ""]
     for key, rows in TABLES.items():
@@ -1043,6 +1064,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check-readme", action="store_true", help="fail if a generated table row is missing from README.md")
     ap.add_argument("--no-figure", action="store_true")
+    ap.add_argument("--sync-readme", action="store_true", help="rewrite the tables between the README's tables:start and tables:end markers")
     a = ap.parse_args()
     OUT.mkdir(exist_ok=True)
     md = tables_md()
@@ -1065,6 +1087,17 @@ def main() -> int:
     n = sum(len(v) for v in TABLES.values())
     print(f"wrote {len(TABLES)} tables, {n} rows; coverage {RESULTS['coverage']['c_f=1 (Run 9)'][0]}/22 at c_f 1, "
           f"{RESULTS['coverage']['c_f=1.15'][0]} at 1.15, {RESULTS['coverage']['c_f=1.41'][0]} at 1.41")
+    if a.sync_readme:
+        readme_path = HERE / "README.md"
+        text = readme_path.read_text()
+        start = text.index("<!-- tables:start")
+        start = text.index("-->", start) + 3
+        end = text.index("<!-- tables:end -->")
+        body = md.split("\n", 1)[1].strip("\n")
+        for key, head in PAIR_HEADS.items():
+            body = body.replace(f"### {key}.", f"{head}\n\n### {key}.", 1)
+        readme_path.write_text(text[:start] + "\n\n" + body + "\n\n" + text[end:])
+        print("README.md tables rewritten")
     if a.check_readme:
         readme = (HERE / "README.md").read_text()
         missing = [ln for ln in md.splitlines() if ln.startswith("| ") and ln not in readme]

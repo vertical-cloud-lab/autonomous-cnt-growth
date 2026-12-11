@@ -249,6 +249,144 @@
    "Bedewy 2011 120/610 sccm at 101.3 kPa": 19.932786885245903
   }
  },
+ "byu_recipes_run10": {
+  "per_source": [
+   {
+    "source_key": "Fagergren2018",
+    "H2_sccm": 311.0,
+    "C2H4_sccm": 338.0,
+    "Ar_sccm": null,
+    "total": 649.0,
+    "ratio": 0.92,
+    "year": 2018
+   },
+   {
+    "source_key": "Fazio2012",
+    "H2_sccm": 214.0,
+    "C2H4_sccm": 146.0,
+    "Ar_sccm": 230.0,
+    "total": 590.0,
+    "ratio": 1.466,
+    "year": 2012
+   },
+   {
+    "source_key": "JensenDS2012",
+    "H2_sccm": 400.0,
+    "C2H4_sccm": 1002.0,
+    "Ar_sccm": null,
+    "total": 1402.0,
+    "ratio": 0.399,
+    "year": 2012
+   },
+   {
+    "source_key": "Kane2018",
+    "H2_sccm": 312.0,
+    "C2H4_sccm": 337.0,
+    "Ar_sccm": null,
+    "total": 649.0,
+    "ratio": 0.926,
+    "year": 2018
+   },
+   {
+    "source_key": "Lund2019",
+    "H2_sccm": 230.0,
+    "C2H4_sccm": 250.0,
+    "Ar_sccm": null,
+    "total": 480.0,
+    "ratio": 0.92,
+    "year": 2019
+   },
+   {
+    "source_key": "Moulton2010",
+    "H2_sccm": 400.0,
+    "C2H4_sccm": 600.0,
+    "Ar_sccm": null,
+    "total": 1000.0,
+    "ratio": 0.667,
+    "year": 2010
+   },
+   {
+    "source_key": "Olsen2024",
+    "H2_sccm": 311.0,
+    "C2H4_sccm": 338.0,
+    "Ar_sccm": null,
+    "total": 649.0,
+    "ratio": 0.92,
+    "year": 2024
+   },
+   {
+    "source_key": "Roberts2023",
+    "H2_sccm": 262.0,
+    "C2H4_sccm": 238.0,
+    "Ar_sccm": null,
+    "total": 500.0,
+    "ratio": 1.101,
+    "year": 2023
+   },
+   {
+    "source_key": "Robison2015",
+    "H2_sccm": 276.0,
+    "C2H4_sccm": 242.0,
+    "Ar_sccm": null,
+    "total": 518.0,
+    "ratio": 1.14,
+    "year": 2015
+   },
+   {
+    "source_key": "Song2011thesis",
+    "H2_sccm": 400.0,
+    "C2H4_sccm": 700.0,
+    "Ar_sccm": null,
+    "total": 1100.0,
+    "ratio": 0.571,
+    "year": 2011
+   },
+   {
+    "source_key": "Stevens2018",
+    "H2_sccm": 373.6,
+    "C2H4_sccm": 204.0,
+    "Ar_sccm": null,
+    "total": 577.6,
+    "ratio": 1.831,
+    "year": 2018
+   },
+   {
+    "source_key": "Syme2019",
+    "H2_sccm": 310.0,
+    "C2H4_sccm": 340.0,
+    "Ar_sccm": null,
+    "total": 650.0,
+    "ratio": 0.912,
+    "year": 2019
+   },
+   {
+    "source_key": "Sypherd2019",
+    "H2_sccm": 311.0,
+    "C2H4_sccm": 338.0,
+    "Ar_sccm": null,
+    "total": 649.0,
+    "ratio": 0.92,
+    "year": 2019
+   },
+   {
+    "source_key": "Tanner2013",
+    "H2_sccm": 232.0,
+    "C2H4_sccm": 246.8,
+    "Ar_sccm": 249.5,
+    "total": 728.3,
+    "ratio": 0.94,
+    "year": 2013
+   }
+  ],
+  "since_2013_total_sccm": [
+   480.0,
+   728.3
+  ],
+  "req302_residence_750C_s_since_2013": [
+   1.449951942880681,
+   2.2
+  ]
+ },
  "digitizations": {
   "li2016_fig8": {
    "height_um": {

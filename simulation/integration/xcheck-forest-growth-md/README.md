@@ -34,11 +34,12 @@ uncertainty, and which result should move (with the corrected value where it was
 The ranked list of inconsistencies, the list of what agrees and what was not checked follow the
 tables.
 
-Rerun (about 10 s; the second line checks that every generated row below is still in this file):
+Rerun (about 10 s). The second line rewrites the tables in this README from the new output and
+checks that every generated row is here:
 
 ```bash
 /path/to/python simulation/integration/xcheck-forest-growth-md/crosscheck.py
-/path/to/python simulation/integration/xcheck-forest-growth-md/crosscheck.py --check-readme --no-figure
+/path/to/python simulation/integration/xcheck-forest-growth-md/crosscheck.py --no-figure --sync-readme --check-readme
 ```
 
 It needs numpy, pandas and matplotlib, and writes [`out/tables.md`](out/tables.md) (the tables
@@ -57,8 +58,7 @@ the published points. The four series colors pass the dataviz palette validator 
 deficiency; two are below 3:1 contrast on white, so every series also has its own marker shape and
 a legend entry, and the tables give the values.
 
-<!-- The tables between here and 'Ranked inconsistencies' are copied from out/tables.md, which
-crosscheck.py writes; rerun it and paste them again rather than editing a row by hand. -->
+<!-- tables:start (written by crosscheck.py --sync-readme; do not edit by hand) -->
 
 ## Pair (d): forest mechanics (Run 6) against mesoscale (Run 9) against published data
 
@@ -177,7 +177,7 @@ crosscheck.py writes; rerun it and paste them again rather than editing a row by
 | quantity | run X value (file:line) | run Y or data value (file:line) | difference | within stated uncertainty? | which should move, and corrected value |
 |---|---|---|---|---|---|
 | C2H4 partial pressure in MD against the recipes | [sim input] Run 8 108 bar C2H4, 77 bar H2 at 1073 K (md/README.md:185); [hand] ideal gas, box minus particle: 108 bar | [hand] recipes: Run 3 'BYU growth A' 700/500 sccm C2H4/H2 at 101.3 kPa: 59.1 kPa; BYU 2018-2024 338/311 at Provo's 86 kPa (Run 7 basis): 44.8 kPa; REQ-312 infiltration 190 C2H4 / 200 Ar at 86 kPa: 41.9 kPa; Bedewy 2011 120/610 sccm at 101.3 kPa: 19.9 kPa | x183 to x542 | by design (Run 8 compares temperature slopes only); the uptake Ea at 100 bar is collision-limited, so it says nothing about sticking at kPa | none; carry 'x180 to x540 the recipe pressure' next to every MD rate |
-| H2/C2H4 ratio of the 'BYU recipe' | [sim input] Run 8 20/28 = 0.71 (= Run 3's 500/700, gas-chemistry/README.md:40; Hutchison 2008, design/growth/analysis/out/sizing.md:25) | [pub] BYU 2018-2024 (Kane, Sypherd, Fagergren, Olsen, Syme): 311/338 = 0.92 at 649 sccm (validation-data/growth/byu_baseline_growth.csv:29); Run 7 uses these | -0.206 (-22 %); total flow 1200 against 649 sccm (x1.85) | two BYU recipes, a decade apart; runs mix them, and REQ-311 does not name one | integration: name the recipe REQ-311 reproduces (the 2018-2024 theses use 649 sccm, 338/311) and use it in REQ-302 and Run 3; at 649 sccm the MTI tube's 0.88 s at 750 C becomes 1.63 s, which meets REQ-302's 1 s (requirements/requirements.yaml:214) |
+| H2/C2H4 ratio and total flow of the 'BYU recipe' | [sim input] Run 8 20/28 = 0.71 (= Run 3's 500/700, gas-chemistry/README.md:40; Hutchison 2008, design/growth/analysis/out/sizing.md:25); REQ-302 'the BYU flow of 1200 sccm' (requirements/requirements.yaml:205) | [pub] BYU 2018-2024 (Kane, Sypherd, Fagergren, Olsen, Syme): 311/338 = 0.92 at 649 sccm (validation-data/growth/byu_baseline_growth.csv:29); Run 7 uses these. All 14 BYU sources in that file: 480 to 1402 sccm, H2/C2H4 0.40 to 1.83; the 10 from 2013 on: 480 to 728 sccm | -0.206 (-22 %); total flow 1200 against 649 sccm (x1.85) | BYU's recipe has changed: 1200 sccm in Hutchison 2008, 590 to 1402 sccm in 2010 to 2012, 480 to 728 sccm since 2013; runs mix them, and REQ-311 does not name one | integration: name the recipe REQ-311 reproduces (the 2018-2024 theses use 649 sccm, 338/311) and use it in REQ-302 and Run 3; at 649 sccm the MTI tube's 0.88 s at 750 C becomes 1.63 s (1.45 to 2.2 s for every BYU recipe since 2013), which meets REQ-302's 1 s (requirements/requirements.yaml:214) |
 | Run 7 deposition Ea against Run 8 surface steps | [sim fit] Run 7 244 kJ/mol = 2.53 eV (pyrocarbon on carbon, no Fe) | [sim] Run 8 0.13 to 0.32 eV = 13 to 31 kJ/mol (C2H4 on Fe65) | x8 | not comparable: different surface and steps (Run 7 is checked against Run 10's sets, table E3) | none |
 
 ### F5. Shared inputs: the same published figures digitized by two runs
@@ -188,6 +188,8 @@ crosscheck.py writes; rerun it and paste them again rather than editing a row by
 | Li 2016 Fig. 3a and inset (decoupled recipe, 10 s to 30 min) | [pub, digitized] Run 9: 12 points (mesoscale/data/growth_curves/li2016_fig3a.csv) | [pub, digitized] Run 10: 12 points (validation-data/growth/li2016_fig3a.csv) | main: height at most 0.38 um apart, time 0.031 min; inset: height at most 0.07 um apart, time 0.0018 min | yes (Run 9 states +/-6.3 um on the main panel) | none |
 | Meshot 2020 Fig. 6b (Fe and Fe/Mo, to full termination) | [pub, digitized] Run 9: color trace on a 2 min grid, +/-11 um stated (mesoscale/data/growth_curves/meshot2020_fig6b.csv:4) | [pub, digitized] Run 10: 5 min grid, about +/-10 um stated (validation-data/growth/meshot2020_fig6b.csv:11) | Fe: 49 common times, at most 5.3 um (3.3 % above 100 um); plateau 1676 against 1674 um; Fe/Mo: 49 common times, at most 5.2 um (2.6 % above 100 um); plateau 768.4 against 768 um | yes | none |
 | Einarsson 2008 Fig. 3 curves behind the Weibull and lifetime fits (F3) | [pub, digitized] Run 9 reads growth-kinetics' file (mesoscale/termination/fit_published.py:38) | [pub, digitized] growth-kinetics, 25 curves (growth-kinetics/kinetics.py:10) | same file | yes (identical input) | none: the k and tau differences in F3 come from the fit models, not the data |
+
+<!-- tables:end -->
 
 ## Ranked inconsistencies, by consequence for the design
 
@@ -230,17 +232,20 @@ citations.
    softest published forests. *Move:* Run 10 (add Tong 2005 and 2008 to H10, or say why they are
    left out). *Affects:* the REQ-504 punch rule (same conclusion as item 2: 1 mm in situ for soft
    forests).
-4. **Two "BYU recipes", 1200 and 649 sccm** (F4). Run 3, REQ-302 ("the BYU flow of 1200 sccm",
-   `requirements/requirements.yaml:205`) and Run 8's H2/C2H4 ratio of 0.71 use Hutchison's 700/500
-   sccm; the 2018 to 2024 BYU theses (Kane, Sypherd, Fagergren, Olsen, Syme) [pub] and Run 7 use
-   338/311 sccm, 649 sccm in all, at Provo's 86 kPa (C2H4 partial pressure 44.8 kPa against 59.1 kPa
-   [hand]). At 649 sccm the MTI tube's 0.88 s mean residence at 750 C becomes 1.63 s [hand, mean
-   residence scaled with flow], which meets REQ-302's 1 s. DEC-330 (`decisions/decisions.csv:136` at
-   `ae90604`) lists a lower flow as an option, with a 1 s mean within 25 K of the set point needing
-   about 840 sccm or less at 750 C and 650 sccm at 1000 C; 649 sccm meets both, yet DEC-330 restates
-   REQ-302 at 1200 sccm. MTI's "<200 SCCM" thermal-shock note applies at either flow. *Move:*
-   integration (name the recipe REQ-311 reproduces and use it in REQ-302 and Run 3). *Affects:*
-   REQ-302, REQ-311, DEC-330 and Run 3's gas chemistry inputs.
+4. **The "BYU recipe" is 1200 sccm in some runs and 649 sccm in others** (F4). Run 3, REQ-302 ("the
+   BYU flow of 1200 sccm", `requirements/requirements.yaml:205`) and Run 8's H2/C2H4 ratio of 0.71
+   use Hutchison 2008's 700/500 sccm; Run 7 and the 2018 to 2024 BYU theses (Kane, Sypherd,
+   Fagergren, Olsen, Syme) [pub] use 338/311 sccm, 649 sccm in all, at Provo's 86 kPa (C2H4 partial
+   pressure 44.8 kPa against 59.1 kPa [hand]). Across the 14 BYU sources in Run 10's file the total
+   runs from 480 to 1402 sccm and H2/C2H4 from 0.40 to 1.83, but every one from 2013 on used 480 to
+   728 sccm [pub]. At 649 sccm the MTI tube's 0.88 s mean residence at 750 C becomes 1.63 s (1.45 to
+   2.2 s for every recipe since 2013) [hand, mean residence scaled with flow], which meets REQ-302's
+   1 s. DEC-330 (`decisions/decisions.csv:136` at `ae90604`) lists a lower flow as an option, with a
+   1 s mean within 25 K of the set point needing about 840 sccm or less at 750 C and 650 sccm at
+   1000 C; 649 sccm meets both (at 1000 C only just), yet DEC-330 restates REQ-302 at 1200 sccm. MTI's "<200 SCCM"
+   thermal-shock note applies at either flow. *Move:* integration (name the recipe REQ-311
+   reproduces and use it in REQ-302 and Run 3). *Affects:* REQ-302, REQ-311, DEC-330 and Run 3's gas
+   chemistry inputs.
 5. **Different buckling-stress ranges and force bases in Runs 6, 9 and 10** (D2, D3). Ranges: Run 6
    0.177 to 2.02 MPa [sim], Run 9 0.85 to 2.5 MPa [pub], Run 10 0.225 to 1.3 MPa [pub]; each misses
    sources the others have, and the union is 0.021 to 2.5 MPa (plus Misra 2011's 10 to 30 MPa at 50
