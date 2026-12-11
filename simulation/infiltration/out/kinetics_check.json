@@ -173,7 +173,23 @@
    "0_60min": 0.10973619248416759,
    "60_120min": 0.16343688242322835
   },
-  "note": "TEM diameters of dispersed tubes; Faraji's bulk density rises less than these diameters imply (Run 10's note)"
+  "note": "TEM diameters of dispersed tubes; Faraji's bulk density rises less than these diameters imply (Run 10's note)",
+  "phd_single_sheet_radial_nm_min": {
+   "0_10min": 0.3,
+   "10_20min": 0.1,
+   "20_30min": 0.35,
+   "30_40min": 0.3,
+   "40_80min": 0.5875,
+   "0_80min": 0.425
+  },
+  "phd_ratio_to_li": {
+   "0_10min": 0.08405325381766028,
+   "10_20min": 0.028017751272553428,
+   "20_30min": 0.098062129453937,
+   "30_40min": 0.08405325381766028,
+   "40_80min": 0.1646042887262514,
+   "0_80min": 0.11907544290835206
+  }
  },
  "offset": {
   "offset_C": 35.0,

@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T08:48:55Z",
-  "git_commit": "2b4ccc078cd4398c61a0ecfb399540ef063f6241",
+  "generated_utc": "2026-12-11T08:50:41Z",
+  "git_commit": "23d45bd406f766dfa4885bb213131f0c94ac520a",
   "git_dirty": false,
   "sources": [
     "simulation/infiltration/cvi_model.py",
@@ -153,13 +153,13 @@
     },
     {
       "path": "kinetics_check.json",
-      "bytes": 5049,
-      "sha256": "a7a4ff7139e9409c7a60175a8f7501e34b3fa7ec18482d8de822139acba6dd32"
+      "bytes": 5454,
+      "sha256": "aa00913db2a33cd8037449f30444220896f6eaf93b6165666cfbd7feaf1ed46b"
     },
     {
       "path": "kinetics_check.md",
-      "bytes": 1662,
-      "sha256": "44508f303d2a4a066d4b4145274a0488badd1056878d186dee13501cc624fef0"
+      "bytes": 1847,
+      "sha256": "1030afbc8897f4a714f5cd2c909ad17eb8d5c3a875c00467a7d79e0c01187f17"
     },
     {
       "path": "map_tortuosity.json",
