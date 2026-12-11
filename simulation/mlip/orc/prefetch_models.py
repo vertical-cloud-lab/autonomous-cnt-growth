@@ -15,6 +15,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "bench"))
 os.environ.setdefault("DEVICE", "cpu")
+# The check runs on the CPU, so hide every GPU: ORC's login nodes have their own GPU in Prohibited compute mode, and
+# TensorFlow (DeePMD, GRACE) and ORB's torch.compile open a CUDA context even for a CPU energy, which failed 5 of 15
+# models in the first ORC session (2026-12-11; results/README.md).
+os.environ["CUDA_VISIBLE_DEVICES"] = ""
 from ase.build import bulk  # noqa: E402
 from calculators import MODELS, get_calc  # noqa: E402
 

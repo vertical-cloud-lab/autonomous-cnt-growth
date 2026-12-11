@@ -20,9 +20,10 @@ set -uo pipefail
 module load miniforge3; eval "$(conda shell.bash hook)"; conda activate "mlip-$ENV" || exit 1
 M=$REPO/simulation/mlip; W=${MLIP_WORK:-$HOME/cnt_hpc/mlip}
 export DEVICE=cuda OMP_NUM_THREADS=4 TF_FORCE_GPU_ALLOW_GROWTH=true TF_CPP_MIN_LOG_LEVEL=2
+export NVIDIA_TF32_OVERRIDE=${NVIDIA_TF32_OVERRIDE:-0}   # no TF32, as J0 was checked (results/README.md)
 TS=(1100 1300); KS=(1 0.1); i=${SLURM_ARRAY_TASK_ID:-0}; T=${TS[$((i % 2))]}; K=${KS[$((i / 2))]}
 RUN=$W/j1x/${PICK}_T${T}_k${K}; mkdir -p "$RUN"; cd "$RUN" || exit 1
-rm -rf md_src bench && cp -r "$M/md" md_src && cp -r "$M/bench" bench   # csupply.py writes md_src/out
+rm -rf md_src bench && cp -r "$M/md" md_src && rm -rf md_src/out && cp -r "$M/bench" bench   # csupply.py writes md_src/out (this task's only)
 IV=$(python -c "print(1 / $K)")
 echo "job ${SLURM_JOB_ID:-?} task $i on $(hostname -s): $PICK T=$T k=$K per ps"
 python -I md_src/csupply.py --model "$PICK" --T "$T" --interval-ps "$IV" --nadd 60 --seed 11 --frame-ps 1

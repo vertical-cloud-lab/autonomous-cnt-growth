@@ -16,9 +16,10 @@ set -uo pipefail
 module load miniforge3; eval "$(conda shell.bash hook)"; conda activate "mlip-$ENV" || exit 1
 M=$REPO/simulation/mlip; W=${MLIP_WORK:-$HOME/cnt_hpc/mlip}
 export DEVICE=cuda OMP_NUM_THREADS=4 TF_FORCE_GPU_ALLOW_GROWTH=true TF_CPP_MIN_LOG_LEVEL=2
+export NVIDIA_TF32_OVERRIDE=${NVIDIA_TF32_OVERRIDE:-0}   # no TF32, as J0 was checked (results/README.md)
 TEMPS=(973 1073 1173); i=${SLURM_ARRAY_TASK_ID:-0}; T=${TEMPS[$((i / 2))]}; SEED=$((i % 2))
 RUN=$W/j2/${PICK}_T${T}_s${SEED}; mkdir -p "$RUN"; cd "$RUN" || exit 1
-rm -rf md_src bench && cp -r "$M/md" md_src && cp -r "$M/bench" bench   # gas.py writes md_src/out and imports bench/
+rm -rf md_src bench && cp -r "$M/md" md_src && rm -rf md_src/out && cp -r "$M/bench" bench   # gas.py writes md_src/out (this task's only) and imports bench/
 echo "job ${SLURM_JOB_ID:-?} task $i on $(hostname -s): $PICK T=$T seed=$SEED, ${PS:-500} ps"
 python -I md_src/gas.py --model "$PICK" --T "$T" --nfe 55 --n-c2h4 30 --n-h2 20 --box 25 --ps "${PS:-500}" --dt 0.75 \
     --seed "$SEED"

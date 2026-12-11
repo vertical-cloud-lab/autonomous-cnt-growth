@@ -5,8 +5,8 @@
 # two exceptions:
 #   - torch: 2.15.0 has CUDA wheels only for CUDA 13.2, newer than the L40S nodes' 580 driver (CUDA 13.0), so the
 #     torch families get 2.14.1 from the CUDA 12.6 index, the build byu-vcl's GPU smoke test ran on these nodes;
-#   - DeePMD: deepmd-kit 3.2.1's own GPU extras (TensorFlow 2.18.1 with the CUDA 12 libraries, and the LAMMPS
-#     build it was compiled against, 2025.7.22.2; the runner's CPU environment had TensorFlow 2.21.0).
+#   - DeePMD: deepmd-kit 3.2.1's own GPU extras (on ORC pip resolved TensorFlow 2.21.0, the runner's version, with
+#     the CUDA 12.9 libraries, 2026-12-11) and the LAMMPS build it was compiled against, 2025.7.22.2.
 # J0's energy check against the runner's values (energy_check.py) is what shows these changes do not matter.
 #   bash setup_env.sh                       deepmd orb grace sevenn mace
 #   bash setup_env.sh mattersim chgnet      others, one family per argument

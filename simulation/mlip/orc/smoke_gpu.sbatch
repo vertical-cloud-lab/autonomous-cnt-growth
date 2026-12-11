@@ -21,6 +21,10 @@ set -uo pipefail
 M=$REPO/simulation/mlip; W=${MLIP_WORK:-$HOME/cnt_hpc/mlip}
 export DEVICE=cuda DEEPCNT_PB=$W/models/deepcnt-22.pb TF_FORCE_GPU_ALLOW_GROWTH=true TF_CPP_MIN_LOG_LEVEL=2 \
        OMP_NUM_THREADS=1 DP_INTRA_OP_PARALLELISM_THREADS=1 DP_INTER_OP_PARALLELISM_THREADS=1
+# No TF32: DeepCNT-22 is a float32 TensorFlow model, and TensorFlow's default TF32 matmuls on the L40S moved its
+# energy 6 meV/atom and a force 0.42 eV/A from the runner's (job 16288276); with this, at most 0.0005 meV/atom and
+# 0.0001 eV/A, at the same speed (job 16289912; results/README.md)
+export NVIDIA_TF32_OVERRIDE=${NVIDIA_TF32_OVERRIDE:-0}
 mkdir -p "$OUT"; cd "$OUT" || exit 1
 module load miniforge3; eval "$(conda shell.bash hook)"
 fail=0
@@ -41,6 +45,9 @@ for pair in ${MODELS_J0:-deepmd:deepcnt-22 orb:orb-v3-c-inf-mpa orb:orb-v3-c-inf
   if conda activate "mlip-$env"; then
     python -I "$M/orc/energy_check.py" --model "$model" --check "energy_$model.json" 2>&1 | grep -E "PASS|FAIL|Error" \
       || { echo "$model: energy check did not run"; fail=1; }
+    # a FAIL fails the step too (job 16288276 printed "all steps passed" over DeepCNT-22's FAIL)
+    python3 -c "import json, sys; sys.exit(0 if json.load(open(sys.argv[1]))['pass'] else 1)" "energy_$model.json" \
+      2> /dev/null || { echo "$model: energy check did not pass"; fail=1; }
     conda deactivate
   else
     echo "no environment mlip-$env: orc_mlip.sh setup"; fail=1
@@ -63,7 +70,7 @@ done
 conda deactivate
 
 echo "== 4. foundation potentials on the J2 system (275 atoms, 400 steps of 0.75 fs)"
-mkdir -p md_src && cp -r "$M/md/." md_src/ && cp -r "$M/bench" ./bench
+mkdir -p md_src && cp -r "$M/md/." md_src/ && rm -rf md_src/out && cp -r "$M/bench" ./bench   # out/: this job's only
 for pair in ${MODELS_J2:-orb:orb-v3-c-inf-mpa orb:orb-v3-c-inf-omat grace:grace-2l-omat grace:grace-2l-oam \
             sevenn:7net-mf-ompa-omat sevenn:7net-omni-mpa mace:mace-matpes-pbe-0 mace:mace-mpa-0-m}; do
   env=${pair%%:*}; model=${pair#*:}

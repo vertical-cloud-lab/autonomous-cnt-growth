@@ -1,10 +1,14 @@
 # Run 11 on BYU's supercomputer (ORC): GPU production for the MLIP study
 
-**Status (2026-12-11, run 11 resume):** ready to run; nothing has run on ORC yet. This repo's
-approval-gated ORC session went live today (described in words on purpose; [`BRIEF.md`](BRIEF.md) is
-what to post to start it). Every script here ran on the GitHub runner first, on the CPU and at small
-size. The LAMMPS input for J1 ran both fresh and resumed from a restart file there. The runner numbers
-are in [`../results/`](../results/).
+**Status (2026-12-11, first ORC session):**
+- Setup and J0 ran (jobs 16288276 and 16289912); no production slice has been submitted.
+- J0 passes with TF32 off, which every sbatch here now sets (`NVIDIA_TF32_OVERRIDE=0`). With TensorFlow's
+  default TF32, DeepCNT-22 failed the energy check.
+- Results, the sizing from J0 and the next session's steps are in [`results/README.md`](results/README.md).
+- Every script here ran on the GitHub runner first, on the CPU and at small size. The LAMMPS input for J1
+  ran both fresh and resumed from a restart file there. The runner numbers are in [`../results/`](../results/).
+- [`BRIEF.md`](BRIEF.md) is what was posted to start the approval-gated ORC session (described in words on
+  purpose).
 
 ## Why GPUs, and what each job answers
 
@@ -74,10 +78,18 @@ uses the package versions the runner benchmarked ([`../env/`](../env/)), with tw
   - That is newer than the L40S nodes' 580 driver, which supports CUDA 13.0.
   - byu-vcl's GPU smoke test ran the cu126 build on these nodes.
 - **DeePMD with deepmd-kit 3.2.1's own GPU extras:**
-  - TensorFlow 2.18.1 with the CUDA 12 libraries.
-  - `lammps[mpi]` 2025.7.22.2.0 and `mpich` 5.0.2. The runner's CPU environment had TensorFlow 2.21.0.
+  - On ORC, pip resolved TensorFlow 2.21.0 (the runner's version) with the CUDA 12.9 libraries
+    (2026-12-11).
+  - `lammps[mpi]` 2025.7.22.2.0 and `mpich` 5.0.2.
   - deepmd-kit 3.2.1 needs LAMMPS 2025.7.22.2 exactly: the .4 build loads the plugin but stops with
     "All pair coeffs are not set" (found on the runner, 2026-12-11).
+- **No TF32 on the GPU:** every sbatch sets `NVIDIA_TF32_OVERRIDE=0`.
+  - DeepCNT-22 is a float32 TensorFlow model, and TensorFlow's default TF32 matrix products on the L40S
+    moved its energy on the Fe55 + 20 C check structure by 6 meV/atom, and a force by 0.42 eV/Å.
+  - With TF32 off it matches the runner within 0.0005 meV/atom and 0.0001 eV/Å, at the same speed.
+  - GRACE turns TF32 off itself, and torch leaves it off by default.
+- **The login node's own GPU is in Prohibited compute mode,** so [`prefetch_models.py`](prefetch_models.py)
+  hides it for its CPU check.
 
 J0's energy check is what shows these changes don't matter:
 [`energy_check.py`](energy_check.py) against [`ref_energies.json`](ref_energies.json), the runner's

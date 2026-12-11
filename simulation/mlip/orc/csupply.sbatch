@@ -24,6 +24,9 @@ module load miniforge3; eval "$(conda shell.bash hook)"; conda activate mlip-dee
 M=$REPO/simulation/mlip; W=${MLIP_WORK:-$HOME/cnt_hpc/mlip}; MODEL=$W/models/deepcnt-22.pb
 export OMP_NUM_THREADS=1 TF_FORCE_GPU_ALLOW_GROWTH=true DP_INTRA_OP_PARALLELISM_THREADS=1 \
        DP_INTER_OP_PARALLELISM_THREADS=1 TF_CPP_MIN_LOG_LEVEL=2
+# no TF32 for the float32 DeepCNT-22: J0 matches the runner only with it off, at the same speed (results/README.md);
+# a run continued from a restart must keep the setting it started with
+export NVIDIA_TF32_OVERRIDE=${NVIDIA_TF32_OVERRIDE:-0}
 mapfile -t ROWS < <(awk -F, -v s="$SET" 'NR > 1 && $1 == s' "$M/orc/j1_runs.csv")
 i=${SLURM_ARRAY_TASK_ID:-0}
 echo "job ${SLURM_JOB_ID:-?} task $i on $(hostname -s): set $SET, rows $((i * PACK)) to $((i * PACK + PACK - 1))"
