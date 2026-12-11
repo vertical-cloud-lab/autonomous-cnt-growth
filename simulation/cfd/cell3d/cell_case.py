@@ -687,7 +687,7 @@ def main():
                 shutil.rmtree(case)
             src = Path(a.from_case)
             ft = a.from_time or F.latest_time(src)
-            shutil.copytree(src, case, ignore=shutil.ignore_patterns("processor*", "postProcessing", "log.*"))
+            shutil.copytree(src, case, ignore=shutil.ignore_patterns("processor*", "postProcessing*", "log.*", "time_*"))
             for d in list(case.iterdir()):
                 if d.is_dir() and d.name[0].isdigit() and d.name not in ("0", ft):
                     shutil.rmtree(d)

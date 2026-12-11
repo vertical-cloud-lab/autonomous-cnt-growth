@@ -226,7 +226,7 @@ def main():
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         fig, axs = plt.subplots(1, 2, figsize=(11, 4.6), constrained_layout=True)
-        names = ("nominal (CFD h, coupon at y = 4 mm)", "design option: SiC carrier, coupon centered")
+        names = ("nominal (CFD h, coupon at y = 4 mm)", "design option: 2 in. button, SiC carrier, coupon centered")
         fig.set_size_inches(11, 4.6)
         for ax, name in zip(axs, names):
             X, Y, S, Tc = maps[name]
@@ -235,10 +235,11 @@ def main():
                    out["nominal (CFD h, coupon at y = 4 mm)"]["coupon_max_K"] - 273.15)
             cs = ax.pcolormesh(X, Y, S - 273.15, cmap="inferno", vmin=lim[0], vmax=lim[1], shading="nearest")
             th = np.linspace(0, 2 * np.pi, 200)
-            ax.plot(G.HEATER_D / 2 * np.cos(th), G.HEATER_D / 2 * np.sin(th), color="#5c5c5c", lw=1, ls="--")
+            rb = runs[name].get("rb", G.HEATER_D / 2)
+            ax.plot(rb * np.cos(th), rb * np.sin(th), color="#5c5c5c", lw=1, ls="--")
             ax.add_patch(plt.Rectangle((-G.CARRIER[0] / 2, -G.CARRIER[1] / 2), G.CARRIER[0], G.CARRIER[1], fill=False,
                                        ec="#5c5c5c", lw=0.8))
-            ax.set_aspect("equal"); ax.set_xlim(-23, 23); ax.set_ylim(-17, 17)
+            ax.set_aspect("equal"); ax.set_xlim(-27, 27); ax.set_ylim(-27, 27)
             ax.set_xlabel("x (mm), jet from -x"); ax.set_ylabel("y (mm), viewport at +y")
             ax.set_title(f"{name}\nrange {r['coupon_range_K']:.1f} K, button {r['T_button_K'] - 273.15:.0f} °C",
                          fontsize=10, loc="left")
