@@ -54,7 +54,7 @@ def load():
         if not (d / "done.json").exists() or not (d / "metrics.json").exists():
             continue
         c = json.loads((d / "done.json").read_text())
-        if c.get("placeholder"):
+        if c.get("placeholder") or c.get("set") in ("D", "P4"):  # D and P4: summarize_dissolution.py
             continue
         m = json.loads((d / "metrics.json").read_text())
         ts = list(csv.DictReader(open(d / "timeseries.csv")))

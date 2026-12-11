@@ -47,6 +47,12 @@ def cases():
     for seed in (1, 2):
         out.append(dict(set="C", tag=f"C_R7.5_T1073_s{seed}", T=1073, seed=seed,
                         **{**BASE, "radius": 7.5, "box": 40.0, "n_c2h4": 46, "n_h2": 33}))
+    # D: carbon dissolution from the surface: 20 bare C adatoms on Fe65 (no gas, 30 A box), the state
+    # after full dehydrogenation, which set A does not reach in 100 ps
+    for seed in (1, 2):
+        for T in (973, 1073, 1173):
+            out.append(dict(set="D", tag=f"D_Cads20_T{T}_s{seed}", T=T, seed=seed,
+                            **{**BASE, "box": 30.0, "n_c2h4": 0, "n_h2": 0, "c_adatoms": 20, "ps": 40.0}))
     return out
 
 
@@ -62,6 +68,7 @@ def run_case(c, a):
         c = {**c, "ps": a.ps}
     subprocess.run([a.py, str(ORC / "build_system.py"), "--radius", str(c["radius"]), "--box", str(c["box"]),
                     "--n-c2h4", str(c["n_c2h4"]), "--n-h2", str(c["n_h2"]), "--seed", str(c["seed"]),
+                    "--c-adatoms", str(c.get("c_adatoms", 0)),
                     "--out", "data.fe_c2h4"], cwd=w, check=True, capture_output=True)
     nsteps = int(round(c["ps"] * 1000 / a.dt))
     t0 = time.time()

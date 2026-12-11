@@ -6,6 +6,9 @@ to 1 ns per run, more temperatures and replicas, larger particles and a carbon-s
   P1  temperature: 973 to 1173 K in 50 K steps, 8 seeds, Fe65 in 28 C2H4 + 20 H2 (34 A box)
   P2  particle size at 1023 K (BYU's 750 C): radius 7.5 and 9.5 A, gas scaled to the same density
   P3  carbon supply and hydrogen at 1023 K: C2H4 x0.5 and x2, H2 x0 and x3, 4 seeds each
+  P4  carbon dissolution from the surface: 20 bare C adatoms on Fe65 (no gas, 30 A box), 973 to
+      1173 K in 50 K steps, 4 seeds (the runner's set D; the state after full dehydrogenation,
+      which P1 reaches only slowly)
 Cores: one per task below 600 atoms; 4 MPI ranks above.
 
     python make_cases.py > cases.csv
@@ -37,9 +40,13 @@ for name, g in (("C2H4x0.5", {**BASE, "n_c2h4": 14}), ("C2H4x2", {**BASE, "n_c2h
     for s in range(1, 5):
         rows.append(("P3", f"P3_{name}_T1023_s{s}", 1023, s, g, 1.0))
 
-print("task,set,tag,T_K,seed,radius_A,box_A,n_c2h4,n_h2,ns,ranks")
+for T in (973, 1023, 1073, 1123, 1173):
+    for s in range(1, 5):
+        rows.append(("P4", f"P4_Cads20_T{T}_s{s}", T, s, {**BASE, "box": 30.0, "n_c2h4": 0, "n_h2": 0, "n_c_ads": 20}, 1.0))
+
+print("task,set,tag,T_K,seed,radius_A,box_A,n_c2h4,n_h2,ns,ranks,n_c_ads")
 for i, (st, tag, T, s, g, ns) in enumerate(rows):
     n_fe = round(4 / 3 * math.pi * g["radius"] ** 3 / (2.85 ** 3 / 2))  # rough
-    atoms = n_fe + 6 * g["n_c2h4"] + 2 * g["n_h2"]
+    atoms = n_fe + 6 * g["n_c2h4"] + 2 * g["n_h2"] + g.get("n_c_ads", 0)
     ranks = 1 if atoms < 600 else 4
-    print(f"{i},{st},{tag},{T},{s},{g['radius']},{g['box']},{g['n_c2h4']},{g['n_h2']},{ns},{ranks}")
+    print(f"{i},{st},{tag},{T},{s},{g['radius']},{g['box']},{g['n_c2h4']},{g['n_h2']},{ns},{ranks},{g.get('n_c_ads', 0)}")

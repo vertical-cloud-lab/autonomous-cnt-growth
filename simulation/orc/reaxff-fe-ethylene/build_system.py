@@ -71,6 +71,9 @@ def main():
     ap.add_argument("--n-h2", type=int, default=20)
     ap.add_argument("--gap", type=float, default=5.0)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--c-adatoms", type=int, default=0,
+                    help="bare C atoms placed just outside the particle (the state after full dehydrogenation)")
+    ap.add_argument("--adatom-gap", type=float, default=1.0, help="adatom distance beyond the outermost Fe (A)")
     ap.add_argument("--out", default="data.fe_c2h4")
     a = ap.parse_args()
     rng = np.random.default_rng(a.seed)
@@ -97,14 +100,30 @@ def main():
             placed.append(center)
             for t, p in (ethylene(rng) if kind == "c2h4" else hydrogen(rng)):
                 atoms.append((t, (center + p) % L))
+    ads = []
+    for _ in range(a.c_adatoms):
+        for _try in range(20000):
+            u = rng.normal(size=3)
+            u /= np.linalg.norm(u)
+            p = c + (rmax + a.adatom_gap) * u
+            if np.min(np.linalg.norm(fe - p, axis=1)) < 1.6:
+                continue
+            if ads and np.min(np.linalg.norm(np.array(ads) - p, axis=1)) < 2.8:
+                continue
+            break
+        else:
+            raise SystemExit("could not place a C adatom; use fewer")
+        ads.append(p)
+        atoms.append((1, p % L))
     vol_m3 = (L * 1e-10) ** 3 - 4 / 3 * math.pi * (rmax * 1e-10) ** 3
     kB = 1.380649e-23
-    info = {"n_fe": len(fe), "n_c2h4": a.n_c2h4, "n_h2": a.n_h2, "n_atoms": len(atoms), "box_A": L,
+    info = {"n_fe": len(fe), "n_c2h4": a.n_c2h4, "n_h2": a.n_h2, "n_c_adatoms": a.c_adatoms, "n_atoms": len(atoms), "box_A": L,
             "particle_rmax_A": round(rmax, 3), "lat_A": a.lat, "seed": a.seed,
             "p_c2h4_bar_at_1073K": round(a.n_c2h4 * kB * 1073 / vol_m3 / 1e5, 1),
             "p_h2_bar_at_1073K": round(a.n_h2 * kB * 1073 / vol_m3 / 1e5, 1)}
     with open(a.out, "w") as f:
-        f.write(f"Fe{len(fe)} particle + {a.n_c2h4} C2H4 + {a.n_h2} H2 (build_system.py, seed {a.seed})\n\n")
+        f.write(f"Fe{len(fe)} particle + {a.n_c2h4} C2H4 + {a.n_h2} H2 + {a.c_adatoms} C adatoms "
+                f"(build_system.py, seed {a.seed})\n\n")
         f.write(f"{len(atoms)} atoms\n3 atom types\n\n")
         f.write(f"0 {L} xlo xhi\n0 {L} ylo yhi\n0 {L} zlo zhi\n\nMasses\n\n")
         for t in (1, 2, 3):
