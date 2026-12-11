@@ -123,3 +123,69 @@ should cite or reuse these files rather than re-digitize the same figures:
   label-transposition note.
 
 `check_datasets.py` and `SCHEMA.md` could become the shared format for every run's validation data.
+
+## H8. REQ-401: 1 Hz covers every published growth curve, with little margin on the fastest stops
+
+- **Targets:** `requirements/requirements.yaml`, REQ-401 `source` (no change to the statement).
+- **Change:** add "Checked against 36 published in-situ height curves and Meshot 2009's table
+  (`simulation/validation-data/synthesis/out/requirement_checks.md`, table A)", with the numbers below.
+- **Reason:** from [`synthesis/out/requirement_checks.md`](synthesis/out/requirement_checks.md), table A
+  (agent-derived arithmetic on the digitized curves):
+  - The shortest published growth is about 24 s (Meshot 2009, Ts/Tp 875/1120 C: 18.9 um/s to
+    0.45 mm). At 1 Hz that is 24 frames, above REQ-401's floor of 10 samples per catalyst lifetime.
+  - The fastest natural stop (80 to 98 % of the terminal height) takes 16 s (Meshot 2008, Tp
+    1120 C), so 16 frames at 1 Hz. Stops forced by cutting the gas or cooling the substrate take 12
+    to 27 s (Bedewy 2009). The digitized traces are sampled every 2 to 3 s, so a sharper true stop
+    would not show in them.
+  - The fastest rate in any curve is 19.9 um/s, so the top moves at most 20 um between frames.
+  - 2 um is under 1 % of every published terminal height except the shortest Hart 2006 forest
+    (109 um: 1.8 %). For forests under 200 um, the 2 um floor is coarser than the "1 % of final
+    height" basis in REQ-401's source.
+- **Suggestion (for Rob):** keep 1 Hz as the requirement. If the camera can log at 5 Hz or more at
+  no extra cost, do so during the last minutes of growth, because the termination question (SQ-01)
+  and the lifetime question (SQ-03) are decided by the shape of the stop.
+
+## H9. REQ-302: the published preheat effects used about 0.1 s, not 1 s, of residence
+
+- **Targets:** `requirements/requirements.yaml`, REQ-302 (statement and `result_note`); Run 3's plan.
+- **Change:**
+  - Replace "with at least 1 s residence at the BYU flow of 1200 sccm" with a clause that the preheat
+    set point must span the published optimum for the residence the chosen tube gives. Run 3 checks
+    it with its mechanism: the MTI tube's 0.71 to 0.88 s must reach, inside off to 1000 C, the
+    ethylene conversion that the heated-pipe studies got at 920 to 1020 C in about 0.1 s.
+  - Add a control tolerance: hold the preheat within 5 C of set point.
+- **Reason:** [`synthesis/out/requirement_checks.md`](synthesis/out/requirement_checks.md), table B,
+  and [`synthesis/out/preheat_effect.png`](synthesis/out/preheat_effect.png):
+  - The tallest forests in the heated-pipe studies came at Tp 920 C (Plata 2009, about 130 ms
+    transit) and 980 to 1020 C (Meshot 2009, under 0.1 s; Meshot 2008 at its lowest tested Tp,
+    1010 C). Hart 2006's heated pipe reached about 1000 C in about 0.1 s.
+  - Nessim 2009's three-zone furnace, with a longer residence (not stated; about 0.8 s per 10 cm of
+    heated length, agent-derived), peaked at 750 C.
+  - So 0.7 to 0.9 s at up to 1000 C is more thermal treatment than the heated-pipe studies used,
+    not less. REQ-302's "not met on paper" result rests on a 1 s floor that the literature does not
+    need. Whether it over-treats near 1000 C is Run 3's question.
+  - Above the optimum the terminal height falls by 0.5 to 1.2 % per C (Meshot 2008, Ts 825 C: 1.53 mm
+    at 1010 C to 0.55 mm at 1120 C). Holding the preheat within 5 C keeps that under about 6 %, well
+    inside the 15 % run-to-run height spread of the best automated system (Oliver 2013, n = 26).
+  - The growth rate changes 1.8 to 22 times across each study's preheat range.
+
+## H10. Forces in REQ-501 and REQ-505 against published buckling stresses: which punch where
+
+- **Targets:** `requirements/requirements.yaml`, REQ-504 `result_note` and REQ-501 `source`; Run 6's
+  plan.
+- **Change:**
+  - REQ-504 note: "In situ (1 N), use the 0.1 to 1 mm punches. The 2 mm punch reaches only 0.32 MPa
+    at 1 N, below most published first-buckle stresses, so it is for the at-line station (10 N)."
+  - REQ-501 source: add the published stress range below and the punch it implies.
+- **Reason:** [`synthesis/out/requirement_checks.md`](synthesis/out/requirement_checks.md), table C:
+  - Published first-buckle, plateau and peak stresses of as-grown forests here are 0.225 to 1.3 MPa
+    (Pathak 2013, Abadi 2012 and 2013, Poelma 2014). At 1 N a 1 mm punch reaches 1.27 MPa, a 0.5 mm
+    punch 5.1 MPa, and a 2 mm punch 0.32 MPa.
+  - A dense forest (0.225 g/cm3, Bhowmick 2018) first buckles at 27.2 MPa at 25 C and 6.3 MPa at
+    750 C. In situ at 1 N that needs the 0.1 mm punch at room temperature (0.21 N) and 0.25 mm or
+    smaller at 750 C (0.31 N). At-line, 10 N with the 0.5 mm punch reaches 51 MPa.
+  - At the low end, the softest published forest (1.7 MPa, Cebeci 2014, 1 vol. %) gives 0.13 mN at
+    1 % strain under the 0.1 mm punch: under three times REQ-501's 0.05 mN resolution. Moduli of the
+    softest forests need the 0.25 mm punch or larger (0.83 mN or more).
+  - These stresses come from five sources, mostly micropillars tested in an SEM. Run 6 should treat
+    them as a range to cover, not as this instrument's forests.

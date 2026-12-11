@@ -166,6 +166,16 @@ shared axes. It adds no numbers: every point comes from a CSV above. The figures
     17.5 GPa (Sypherd's densest infiltrated beam).
   - That range is what the in-situ load cell and indenter (Run 6) must cover.
 
+[`synthesis/requirement_checks.py`](synthesis/requirement_checks.py) sets REQ-302, REQ-401, REQ-501,
+REQ-504 and REQ-505 against these data and writes
+[`synthesis/out/requirement_checks.md`](synthesis/out/requirement_checks.md). It covers:
+
+- frames per growth and per stop at 1 Hz for 36 published curves;
+- where the preheat optimum falls and the residence time behind it;
+- the stress each punch reaches against published buckling stresses.
+
+[`HANDOFF.md`](HANDOFF.md) items H8 to H10 carry the results.
+
 [`synthesis/animate_growth.py`](synthesis/animate_growth.py) animates the six in-situ height curves of
 the first figure on per-panel clocks (20 s plus a 3 s hold, 30 frames/s).
 
@@ -200,6 +210,7 @@ cd simulation/validation-data
 /tmp/vd/bin/python check_datasets.py            # every CSV against SCHEMA.md; exit 1 on any error
 /tmp/vd/bin/python check_datasets.py --index    # also rewrites INDEX.csv and the tables above
 /tmp/vd/bin/python synthesis/plot_synthesis.py  # the three synthesis PNGs into synthesis/out/
+/tmp/vd/bin/python synthesis/requirement_checks.py  # synthesis/out/requirement_checks.md
 /tmp/vd/bin/python synthesis/animate_growth.py /tmp/growth_insitu.mp4
 ```
 
