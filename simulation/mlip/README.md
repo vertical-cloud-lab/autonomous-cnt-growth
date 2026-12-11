@@ -85,6 +85,27 @@ How to read it:
 ## 3. Uncertainty
 
 <!-- unc:start -->
+Four kinds of uncertainty, each shown where it applies:
+
+- **Reference.** The spread between DFT studies, or one study's stated error (the "unc." in the
+  table's reference column). A potential is only marked wrong (✗) when it misses by more than the
+  larger of that spread and the tolerance.
+- **Numerical.** The largest change in a value when the test is tightened: 54 to 128 Fe atoms, fmax
+  0.02 to 0.005 eV/Å, a 4- to 6-layer slab (`bench/convergence.py`, run on MatterSim-1M and
+  ORB-v3-c-inf-OMAT; "Num. unc." column). It is 0.06 eV for the C solution energy, 0.01 eV for the C
+  migration barrier and 0.05 eV for C on Fe(100), all below the tolerances.
+- **C-C scission barrier.** The drag gives the highest point along the C-C distance. That is an
+  upper bound on the saddle, because the other coordinates relax at each fixed distance and can jump
+  between valleys. Near the top the scan steps 0.02 Å, which leaves at most about 0.07 eV of the
+  climb unsampled (slopes there are 3 to 4 eV/Å).
+- **Statistical.**
+  - The ± on each score is a bootstrap over the quantities a potential has (1,000 resamples). It is
+    0.2 to 0.3 for the leading potentials, so their order in the table is not significant. The pick
+    rests on the groups that matter for each job, not on the overall rank.
+  - The ± on the test-set errors is a bootstrap over structures (200 resamples). All potentials are
+    compared on the same structures: the slowest SevenNet models ran every second one, and the table
+    uses only the structures every model has.
+  - For the MD, two seeds per condition. The spread between them is in the MD table (section 4).
 <!-- unc:end -->
 
 ## 4. Runner MD: what bears on termination

@@ -4,8 +4,8 @@ Sterling: to start the session, post the text between the two rules below as a c
 the comment with the ORC handle (the usual Claude handle with `-orc` added; named in words here on
 purpose). Approve the run in the `byu-rc` environment, then give it the verification code when it asks.
 
-It costs about 1.5 L40S GPU-hours for J0. The two slices it may start without asking cost about 21
-GPU-hours more (J1a 11, J3 10, before J0's measured speeds). Everything else waits for your go-ahead on
+It costs about 1.5 L40S GPU-hours for J0. The three slices it may start without asking cost about 24
+GPU-hours more (J1a 11, J3 10, J1x 3, before J0's measured speeds). Everything else waits for your go-ahead on
 the rescaled table. The plan, sizing and checks are in [`README.md`](README.md).
 
 ---
@@ -56,6 +56,8 @@ failed check and report it.
 5. **Start the first slices, if J0 passed:**
    - `submit j1a` if the rescaled J1a is at most 25 GPU-hours.
    - `submit j3 orb-v3-c-inf-mpa orb` if the rescaled J3 is at most 20 GPU-hours.
+   - `submit j1x orb-v3-c-inf-omat orb` (the carbon-supply cross-check with a second potential) if
+     the rescaled J1x is at most 10 GPU-hours.
 
    Post the job ids. Do not submit `j1b`, `j1c` or `j2`: they wait for Sterling's go-ahead on the
    rescaled table. If either slice is over its limit, post the table and ask.
@@ -67,7 +69,7 @@ failed check and report it.
    - the sizing table.
 
    Before the session ends, post `orc_mlip.sh status`. J1a takes about 5 h per task, so a later
-   session brings it back with `fetch j1`, and J3 with `fetch j3`. The final comment has:
+   session brings it back with `fetch j1`, J3 with `fetch j3` and J1x with `fetch j1x`. The final comment has:
    - the energy check per model (energy difference in meV/atom, largest force difference);
    - DeepCNT-22's steps/s at 1, 2, 4 and 8 runs per card;
    - seconds per step for each foundation potential;

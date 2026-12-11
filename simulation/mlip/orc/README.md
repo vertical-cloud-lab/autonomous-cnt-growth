@@ -17,6 +17,7 @@ chemistry needs nanoseconds with hydrogen. One L40S does either in hours to days
 |---|---|---|---|
 | J0 smoke | [`smoke_gpu.sbatch`](smoke_gpu.sbatch) | does every candidate give the runner's energies and forces on the GPU, and how fast is each on the production systems? Its speeds replace the assumptions below | all six used here |
 | J1 carbon supply | [`csupply.sbatch`](csupply.sbatch), [`in.csupply.lmp`](in.csupply.lmp), [`j1_runs.csv`](j1_runs.csv) | above what carbon feed rate per particle does carbon stop dissolving and start covering the particle, and how does that threshold move with temperature? | DeepCNT-22 (Fe-C, no H) |
+| J1x cross-check | [`xsupply.sbatch`](xsupply.sbatch) | does a second potential give the same partition as DeepCNT-22 at the runner grid's condition (1 C per ps) and a 10 times slower feed? | ORB-v3-c-inf-OMAT (lowest force error on DeepCNT-22's own test set) |
 | J2 gas | [`fm_gas.sbatch`](fm_gas.sbatch) | what C2H4 and H2 do on Fe55 at 973 to 1173 K: decomposition, carbon delivered per ns, and whether H removes surface carbon | the picked foundation potential (H-capable) |
 | J3 melting | [`melt.sbatch`](melt.sbatch) | is the particle solid, surface-melted or liquid at growth temperatures, with 0, 10 and 17 at% C? | DeepCNT-22 and the pick |
 | J4 fine-tune (optional) | not written; see the fine-tuning plan in [`../README.md`](../README.md) | one potential with DeepCNT-22's carbon and a foundation model's hydrogen | MACE multihead fine-tuning |
@@ -36,6 +37,7 @@ as the J2 pick:
 | j1c | 4 runs (1100 and 1300 K, 2 seeds), k = 0.5 per ns (Hedman's rate), 4 per GPU | 1 | 8.0e+07 | 4.8 ms | 105.6 h (5 x 24 h) | 106 |
 | j2 | 6 tasks (973, 1073, 1173 K x 2 seeds), 0.5 ns, ORB-v3-c-inf-MPA | 6 | 6.7e+05 | 34 ms | 6.4 h | 38 |
 | j3 | 3 DeepCNT-22 + 3 pick | 6 | 1.7e+05 | - | 1.9 / 1.6 h | 10 |
+| j1x | 4 tasks (1100 and 1300 K, 1 and 0.1 C per ps), ORB-v3-c-inf-OMAT through ASE | 4 | 3e4 / 3e5 | 17 ms | 0.1 / 1.4 h | 3 |
 | **total** | | | | | | **about 220** |
 
 - **J1 assumptions:** 2.5 ms per step for one 65-atom DeePMD run on an L40S, scaled linearly to the
@@ -96,6 +98,7 @@ Work stays in `~/cnt_hpc/mlip`, and the repo's partial clone is in `~/autonomous
 | `size [PICK]` | login node | the table above from J0's speeds |
 | `submit j1a`, `j1b`, `j1c` | GPU array | a J1 set: PACK runs per card, resumed from restarts when resubmitted |
 | `submit j2 PICK ENV`, `submit j3 PICK ENV` | GPU array | J2 and J3 with the picked potential and its environment |
+| `submit j1x PICK ENV` | GPU array | J1x with a second potential (ORB-v3-c-inf-OMAT, environment `orb`) |
 | `status` | login node | the queue, this work's jobs (`sacct`), each J1 run's progress and the quota |
 | `pack smoke`, `j1`, `j2`, `j3` | login node | the small results as one tarball, home paths, the username and the user id scrubbed |
 | `fetch smoke`, `j1`, `j2`, `j3` | **the runner** | pack over the connection, copy, unpack into `results/<what>/<stamp>/` |
@@ -124,6 +127,10 @@ No QOS is set, so ORC chooses; the L40S partition `m13l` admits `gpu`, `gstandby
     at 1100 and 1300 K and 2 or 4 C per ps, 16 to 20 of the first 30 carbon atoms were dissolved and none
     were in networks of 5 or more.
   - A run whose particle leaves the deposition shell (center drift above 2 Å) is discarded.
+- **J1x:** 60 carbon atoms added in each task. At 1 C per ps, set its partition (dissolved, C-C bonded,
+  networks) beside the runner's DeepCNT-22 rows at the same temperature
+  ([`../results/csupply_grid.md`](../results/csupply_grid.md)). A difference larger than the two seeds'
+  spread there means the J1 numbers depend on the potential, and that goes in the report.
 - **J2:**
   - C and H counts are conserved.
   - The census at 1 ps matches the runner's 10 ps run at the same temperature within the seed spread.
@@ -141,7 +148,7 @@ it, then commit it on the thread's branch:
 - **J1:** per run, `summary.json`, `final.data`, the thermo lines of each `log.lammps`, and the tail of
   `lmp.out`. Trajectories only with `TRAJ=1` (about 1 MB per run); one per condition is enough for the
   video.
-- **J2, J3:** the JSON per task. Frames only with `TRAJ=1`.
+- **J1x, J2, J3:** the JSON per task. Frames only with `TRAJ=1`.
 
 Public log rules (from [`../../orc/HANDOFF-orc.md`](../../orc/HANDOFF-orc.md) and `CLAUDE.md`):
 
@@ -158,6 +165,6 @@ Public log rules (from [`../../orc/HANDOFF-orc.md`](../../orc/HANDOFF-orc.md) an
 | [`setup_env.sh`](setup_env.sh), [`fetch_models.sh`](fetch_models.sh), [`prefetch_models.py`](prefetch_models.py) | environments, DeepCNT-22, weights |
 | [`smoke_gpu.sbatch`](smoke_gpu.sbatch), [`energy_check.py`](energy_check.py), [`ref_structures.extxyz`](ref_structures.extxyz), [`ref_energies.json`](ref_energies.json) | J0 |
 | [`csupply.sbatch`](csupply.sbatch), [`in.csupply.lmp`](in.csupply.lmp), [`make_data.py`](make_data.py), [`analyze_csupply.py`](analyze_csupply.py), [`j1_runs.csv`](j1_runs.csv) | J1 |
-| [`fm_gas.sbatch`](fm_gas.sbatch), [`melt.sbatch`](melt.sbatch) | J2, J3 (they run `../md/gas.py` and `../md/melt.py` with `DEVICE=cuda`) |
+| [`fm_gas.sbatch`](fm_gas.sbatch), [`melt.sbatch`](melt.sbatch), [`xsupply.sbatch`](xsupply.sbatch) | J2, J3, J1x (they run `../md/gas.py`, `../md/melt.py` and `../md/csupply.py` with `DEVICE=cuda`) |
 | [`size_jobs.py`](size_jobs.py) | the sizing table and J1's progress |
 | [`BRIEF.md`](BRIEF.md) | what the gated ORC session runs, checks and brings back |

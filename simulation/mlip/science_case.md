@@ -63,7 +63,10 @@ rate to within a factor of 1 to 20 of Hedman et al.'s 0.5 per ns and maps k*(T) 
   or forms a cap), M1 is unlikely at growth temperatures and the supply sweep becomes a test of M2 and M4.
 - If the melting runs show Fe55 with 10 to 17 at% carbon is liquid-like at 973 K in every potential, M3 is
   unlikely within the growth window for particles this small. Larger particles (J3) may differ.
-- DeepCNT-22 has no hydrogen and gets bulk Fe wrong (benchmark table): its C migration barrier in bcc Fe
-  is 0.40 eV against 0.86 eV in DFT. Its carbon on Fe clusters is in its training distribution, and its
-  test-set errors are the lowest of all candidates. A k* from DeepCNT-22 is therefore a cluster-scale
-  number. It needs a cross-check with an H-capable potential (J2), and eventually a fine-tuned one.
+- DeepCNT-22 has no hydrogen and gets bulk Fe-C wrong (benchmark table). Its C migration barrier in bcc
+  Fe is 0.40 eV against 0.86 eV in DFT, and its C solution energy is 1.80 eV against 0.74 eV. Carbon on
+  Fe clusters is in its training distribution: its energy error on its own DFT test set is the lowest
+  of all candidates (13.9 meV/atom, same-composition configurations). Its force error there (0.32 eV/Å)
+  is beaten by two ORB v3 models (0.26 and 0.27 eV/Å), which also get bulk Fe-C closer. A k* from
+  DeepCNT-22 is therefore a cluster-scale number. It needs a cross-check with a second potential on one
+  J1 condition, and with an H-capable potential (J2), and eventually a fine-tuned one.

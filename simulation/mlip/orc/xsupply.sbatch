@@ -1,0 +1,26 @@
+#!/bin/bash
+# J1x: the carbon-supply cross-check with a second potential (PICK in environment mlip-ENV, through ASE on the
+# GPU; default ORB-v3-c-inf-OMAT, the candidate with the lowest force error on DeepCNT-22's own DFT test set).
+# The runner grid's condition, 60 C added to Fe55 at 1 C per ps (../md/csupply.py, Nose-Hoover chain, 2 fs, seed
+# 11), and a 10 times slower feed, 0.1 C per ps, each at 1100 and 1300 K: 4 array tasks, 3e4 and 3e5 steps. Same
+# analysis as the runner's (dissolved, surface monomer, C-C bonded, networks of 5 or more), so the partition
+# DeepCNT-22 gives can be set beside a second potential's at the same condition.
+#   orc_mlip.sh submit j1x PICK ENV          (for example orb-v3-c-inf-omat orb)
+#SBATCH --job-name=mlip-j1x
+#SBATCH --gpus=l40s:1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=24G
+#SBATCH --time=12:00:00
+#SBATCH --array=0-3
+#SBATCH --output=logs/%x_%A_%a.out
+set -uo pipefail
+: "${REPO:?orc_mlip.sh sets REPO}" "${PICK:?orc_mlip.sh sets PICK}" "${ENV:?orc_mlip.sh sets ENV}"
+module load miniforge3; eval "$(conda shell.bash hook)"; conda activate "mlip-$ENV" || exit 1
+M=$REPO/simulation/mlip; W=${MLIP_WORK:-$HOME/cnt_hpc/mlip}
+export DEVICE=cuda OMP_NUM_THREADS=4 TF_FORCE_GPU_ALLOW_GROWTH=true TF_CPP_MIN_LOG_LEVEL=2
+TS=(1100 1300); KS=(1 0.1); i=${SLURM_ARRAY_TASK_ID:-0}; T=${TS[$((i % 2))]}; K=${KS[$((i / 2))]}
+RUN=$W/j1x/${PICK}_T${T}_k${K}; mkdir -p "$RUN"; cd "$RUN" || exit 1
+rm -rf md_src bench && cp -r "$M/md" md_src && cp -r "$M/bench" bench   # csupply.py writes md_src/out
+IV=$(python -c "print(1 / $K)")
+echo "job ${SLURM_JOB_ID:-?} task $i on $(hostname -s): $PICK T=$T k=$K per ps"
+python -I md_src/csupply.py --model "$PICK" --T "$T" --interval-ps "$IV" --nadd 60 --seed 11 --frame-ps 1

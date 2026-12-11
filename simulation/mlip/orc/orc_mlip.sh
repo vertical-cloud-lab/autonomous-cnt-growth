@@ -13,10 +13,11 @@
 #   orc_mlip.sh submit j1a|j1b|j1c     a J1 set: DeepCNT-22 carbon supply in LAMMPS, PACK runs per GPU (csupply.sbatch)
 #   orc_mlip.sh submit j2 PICK ENV     J2: Fe55 in C2H4 + H2 with the picked foundation potential (fm_gas.sbatch)
 #   orc_mlip.sh submit j3 PICK ENV     J3: melting of Fe55 with carbon, DeepCNT-22 and the pick (melt.sbatch)
+#   orc_mlip.sh submit j1x PICK ENV    J1x: the runner's carbon-supply conditions with a second potential (xsupply.sbatch)
 #   orc_mlip.sh status                 the queue, this work's jobs (sacct), each J1 run's progress, the quota
-#   orc_mlip.sh pack smoke|j1|j2|j3    the small results as one tarball with home paths, the username and the user
+#   orc_mlip.sh pack smoke|j1|j1x|j2|j3  the small results as one tarball with home paths, the username and the user
 #                                      id scrubbed; prints its path under the home directory (TRAJ=1 adds frames)
-#   orc_mlip.sh fetch smoke|j1|j2|j3   ON THE RUNNER, in this repo's checkout: pack over the open connection, copy,
+#   orc_mlip.sh fetch smoke|j1|j1x|j2|j3  ON THE RUNNER, in this repo's checkout: pack over the open connection, copy,
 #                                      unpack into simulation/mlip/orc/results/<what>/<stamp>/ for review and commit
 #
 # submit is safe to repeat: a set with a job queued or running is not submitted again, a J1 run with final.data is
@@ -115,17 +116,17 @@ submit() {
         record "$WHAT" "$jid"
         echo "$WHAT: $n runs, $pack per GPU, job $jid (array 0-$((tasks - 1)))"
         ;;
-    j2 | j3)
+    j2 | j3 | j1x)
         local pick="${3:-}" env="${4:-}"
         [ -n "$pick" ] && [ -n "$env" ] || die "usage: orc_mlip.sh submit $WHAT PICK ENV (for example orb-v3-c-inf-mpa orb)"
         queued "mlip-$WHAT" && { echo "$WHAT has a job queued or running; not submitted again"; return 0; }
-        local script=fm_gas.sbatch; [ "$WHAT" = j3 ] && script=melt.sbatch
+        local script=fm_gas.sbatch; [ "$WHAT" = j3 ] && script=melt.sbatch; [ "$WHAT" = j1x ] && script=xsupply.sbatch
         jid="$(cd "$W" && sbatch --parsable --gpus="$GPUS" ${TIME:+--time=$TIME} \
             --export=ALL,REPO="$REPO",PICK="$pick",ENV="$env",PS="${PS:-500}",MLIP_WORK="$W" "$M/orc/$script")"
         record "$WHAT" "$jid"
         echo "$WHAT: $pick ($env), job $jid"
         ;;
-    *) die "usage: orc_mlip.sh submit j1a|j1b|j1c | j2 PICK ENV | j3 PICK ENV" ;;
+    *) die "usage: orc_mlip.sh submit j1a|j1b|j1c | j2 PICK ENV | j3 PICK ENV | j1x PICK ENV" ;;
     esac
 }
 
@@ -170,7 +171,7 @@ pack() {
         done
         mkdir -p "$tmp/logs"; cp "$W"/logs/mlip-j1*.out "$tmp/logs/" 2> /dev/null || true
         ;;
-    j2 | j3)
+    j2 | j3 | j1x)
         for r in "$W/$WHAT"/*/; do
             r="${r%/}"; d="$tmp/$WHAT/$(basename "$r")"; mkdir -p "$d"
             cp "$r"/md_src/out/*.json "$d/" 2> /dev/null || true
@@ -178,7 +179,7 @@ pack() {
         done
         mkdir -p "$tmp/logs"; cp "$W"/logs/mlip-"$WHAT"_*.out "$tmp/logs/" 2> /dev/null || true
         ;;
-    *) die "usage: orc_mlip.sh pack smoke|j1|j2|j3" ;;
+    *) die "usage: orc_mlip.sh pack smoke|j1|j1x|j2|j3" ;;
     esac
     cp "$W/jobs.txt" "$tmp/" 2> /dev/null || true
     echo "$stamp" > "$tmp/stamp.txt"
