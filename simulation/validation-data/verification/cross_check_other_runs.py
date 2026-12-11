@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Compare Run 10's digitizations with Run 9's independent digitizations of the same figures.
+"""Compare Run 10's digitizations with Run 9's and Run 3's independent digitizations of the same figures.
 
-    python simulation/validation-data/verification/cross_check_run9.py [out.md]
+    python simulation/validation-data/verification/cross_check_other_runs.py [out.md]
 
 Run 9 (simulation/mesoscale/data/growth_curves/) and Run 10 (simulation/validation-data/growth/)
 digitized three of the same published figures, separately, with different scripts and methods:
@@ -12,7 +12,7 @@ digitized three of the same published figures, separately, with different script
 
 Points are paired by panel or series and nearest time (markers), or Run 9's trace is interpolated
 onto Run 10's times (Meshot 2020 lines). Each difference is set against the two files' stated
-reading uncertainties added in quadrature. Writes verification/cross_check_run9.md.
+reading uncertainties added in quadrature. Writes verification/cross_check_other_runs.md.
 Agreement here is evidence that neither digitizer made a calibration or identification error; it
 cannot catch an error in the source figure itself.
 """
@@ -27,7 +27,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 VD = HERE.parent
 R9 = VD.parent / "mesoscale" / "data" / "growth_curves"
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "cross_check_run9.md"
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "cross_check_other_runs.md"
 
 
 def read(p: Path) -> pd.DataFrame:
@@ -48,8 +48,8 @@ def pair_nearest(a: pd.DataFrame, b: pd.DataFrame, key: str, tcol_a: str, tcol_b
     return rows
 
 
-def summarize(name: str, d: list[tuple], unit: str) -> tuple[str, list[str]]:
-    """d: (label, t, v10, v9, u_comb)."""
+def summarize(name: str, d: list[tuple], unit: str, other: str = "Run 9", tname: str | None = "t", tunit: str = "min") -> tuple[str, list[str]]:
+    """d: (label, t, v10, v_other, u_comb)."""
     if not d:
         return f"| {name} | 0 | | | | |", []
     df = pd.DataFrame(d, columns=["label", "t", "v10", "v9", "u"])
@@ -60,8 +60,9 @@ def summarize(name: str, d: list[tuple], unit: str) -> tuple[str, list[str]]:
     line = (f"| {name} | {len(df)} | {df['diff'].mean():+.3g} {unit} | {df['diff'].abs().max():.3g} {unit} | "
             f"{rel:.1f} % | {within:.0f} % / {within2:.0f} % |")
     worst = df.loc[df["diff"].abs().sort_values(ascending=False).index[:3]]
-    det = [f"- {name}, largest: {r.label} at t = {r.t:g} min: Run 10 {r.v10:.4g}, Run 9 {r.v9:.4g} {unit} "
-           f"(difference {r['diff']:+.3g}, combined uncertainty {r.u:.3g})" for _, r in worst.iterrows()]
+    det = [f"- {name}, largest: {r.label}{f' at {tname} = {r.t:g} {tunit}' if tname else ''}: Run 10 {r.v10:.4g}, "
+           f"{other} {r.v9:.4g} {unit} (difference {r['diff']:+.3g}, combined uncertainty {r.u:.3g})".replace("  (", " (")
+           for _, r in worst.iterrows()]
     return line, det
 
 
@@ -107,6 +108,53 @@ def main() -> int:
     ln, det = summarize("Meshot 2020 Fig. 6b: height", d, "um")
     lines.append(ln); details += det
 
+    # Run 3's independent digitizations (simulation/gas-chemistry/literature/validation_data/)
+    R3 = VD.parent / "gas-chemistry" / "literature" / "validation_data"
+    lines3, details3 = [], []
+    a = read(VD / "gas-chemistry" / "Meshot2009_growth_vs_preheat.csv")
+    b = read(R3 / "meshot2009-fig8-kinetics-vs-Tp-pi.csv")
+    m = a.merge(b, on=["Ts_C", "Tp_C"], how="inner")
+    m["rate10"] = m.rate_fig8a_um_s.fillna(m.rate_fig8d_um_s)
+    m["u_rate10"] = np.where(m.rate_fig8a_um_s.notna(), 0.08, 0.03 * m.rate_fig8d_um_s)
+    for col10, col3, u, unit, nm in [
+        ("rate10", "avg_growth_rate_um_per_s", None, "um/s", "Meshot 2009 Fig. 8: growth rate"),
+        ("terminal_height_mm_x", "terminal_height_mm_y", 0.03 * np.sqrt(2), "mm", "Meshot 2009 Fig. 8: terminal height"),
+        ("catalyst_lifetime_min_x", "catalyst_lifetime_min_y", 0.3 * np.sqrt(2), "min", "Meshot 2009 Fig. 8: lifetime"),
+    ]:
+        mm = m.dropna(subset=[col10, col3])
+        uu = np.hypot(mm.u_rate10, 0.15) if u is None else np.full(len(mm), u)
+        d = [(f"Ts/Tp {r.Ts_C:.0f}/{r.Tp_C:.0f} C", r.Tp_C, r[col10], r[col3], float(uc))
+             for (_, r), uc in zip(mm.iterrows(), uu)]
+        ln, det = summarize(nm, d, unit, other="Run 3", tname=None)
+        lines3.append(ln); details3 += det
+
+    a = read(VD / "gas-chemistry" / "Norinaga2008_reactor_temperature_profiles.csv")
+    b = read(R3 / "norinaga2008-fig2-temperature-profiles-pi.csv")
+    d = []
+    for _, ra in a.iterrows():
+        col = f"T_{int(ra.T_iso_nominal_K)}_K"
+        if col not in b.columns:
+            continue
+        bb = b.dropna(subset=[col])
+        if bb.empty:
+            continue
+        j = (bb.x_m - ra.z_m).abs().idxmin()
+        if abs(bb.loc[j, "x_m"] - ra.z_m) <= 0.004:
+            u10 = 20.0 if "visual" in str(ra.how) else 10.0
+            d.append((f"{int(ra.T_iso_nominal_K)} K series, z = {ra.z_m:g} m", ra.z_m, ra.T_K, bb.loc[j, col],
+                      float(np.hypot(u10, bb.loc[j, "T_unc_K"]))))
+    ln, det = summarize("Norinaga 2008 Fig. 2: wall temperature", d, "K", other="Run 3", tname=None)
+    lines3.append(ln); details3 += det
+
+    a = read(VD / "gas-chemistry" / "Norinaga2008_c2h4_pyrolysis_8kPa_major.csv")
+    b = read(R3 / "norinaga2008-fig5-ethylene-8kPa-pi.csv")
+    m = a.merge(b, left_on=["species", "T_nominal_K"], right_on=["species", "T_iso_K"], how="inner")
+    d = [(f"{r.species} at {r.T_nominal_K} K", r.T_nominal_K, r.mole_fraction_x, r.mole_fraction_y,
+          float(np.hypot(r.reading_uncertainty_rel * r.mole_fraction_x, r.reading_rel_uncertainty * r.mole_fraction_y)))
+         for _, r in m.iterrows()]
+    ln, det = summarize("Norinaga 2008 Fig. 5: mole fraction", d, "", other="Run 3", tname=None)
+    lines3.append(ln); details3 += det
+
     # Forest mechanics values both runs transcribed from the same papers
     m9 = read(VD.parent / "mesoscale" / "data" / "forest_modulus_literature.csv").set_index("source_key")
     m10 = read(VD / "forest-mechanics" / "forest_mechanics_compiled.csv")
@@ -129,9 +177,9 @@ def main() -> int:
                     f"{fmt(r9.buckling_or_plateau_stress_MPa)} | {rec10} / {fmt(r9.recovery_percent)} |")
 
     text = [
-        "# Cross-check: Run 10 and Run 9 digitized the same figures independently",
+        "# Cross-check: Runs 10, 9 and 3 digitized the same figures independently",
         "",
-        "Written by `cross_check_run9.py`. Run 9's files are in `simulation/mesoscale/data/growth_curves/`;",
+        "Written by `cross_check_other_runs.py`. Run 9's files are in `simulation/mesoscale/data/growth_curves/`;",
         "Run 10's are in `simulation/validation-data/growth/`. The two were made separately, with different",
         "scripts and point-finding methods, from the same open copies of the papers.",
         "",
@@ -145,6 +193,20 @@ def main() -> int:
         "Largest differences:",
         "",
         *details,
+        "",
+        "## Run 3's digitizations of the same gas-chemistry figures",
+        "",
+        "Run 3 (`simulation/gas-chemistry/literature/validation_data/`, files ending `-pi.csv`) digitized",
+        "Meshot 2009 Fig. 8 and Norinaga 2008 Figs. 2 and 5 separately. Same columns as above; for",
+        "Meshot 2009, Run 10's panel (a) rate is used where it exists, otherwise its panel (d) rate.",
+        "",
+        "| Comparison | Pairs | Mean difference (Run 10 - Run 3) | Largest difference | Median relative difference | Within 1 / 2 combined uncertainties |",
+        "|---|---|---|---|---|---|",
+        *lines3,
+        "",
+        "Largest differences:",
+        "",
+        *details3,
         "",
         "## Forest mechanics values both runs transcribed",
         "",

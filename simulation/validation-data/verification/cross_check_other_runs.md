@@ -1,6 +1,6 @@
-# Cross-check: Run 10 and Run 9 digitized the same figures independently
+# Cross-check: Runs 10, 9 and 3 digitized the same figures independently
 
-Written by `cross_check_run9.py`. Run 9's files are in `simulation/mesoscale/data/growth_curves/`;
+Written by `cross_check_other_runs.py`. Run 9's files are in `simulation/mesoscale/data/growth_curves/`;
 Run 10's are in `simulation/validation-data/growth/`. The two were made separately, with different
 scripts and point-finding methods, from the same open copies of the papers.
 
@@ -32,6 +32,38 @@ Largest differences:
 - Meshot 2020 Fig. 6b: height, largest: Fe at t = 15 min: Run 10 167, Run 9 161.7 um (difference +5.3, combined uncertainty 14.9)
 - Meshot 2020 Fig. 6b: height, largest: Fe/Mo at t = 195 min: Run 10 699, Run 9 693.8 um (difference +5.25, combined uncertainty 14.9)
 - Meshot 2020 Fig. 6b: height, largest: Fe at t = 155 min: Run 10 1195, Run 9 1200 um (difference -4.6, combined uncertainty 14.9)
+
+## Run 3's digitizations of the same gas-chemistry figures
+
+Run 3 (`simulation/gas-chemistry/literature/validation_data/`, files ending `-pi.csv`) digitized
+Meshot 2009 Fig. 8 and Norinaga 2008 Figs. 2 and 5 separately. Same columns as above; for
+Meshot 2009, Run 10's panel (a) rate is used where it exists, otherwise its panel (d) rate.
+
+| Comparison | Pairs | Mean difference (Run 10 - Run 3) | Largest difference | Median relative difference | Within 1 / 2 combined uncertainties |
+|---|---|---|---|---|---|
+| Meshot 2009 Fig. 8: growth rate | 25 | -0.0209 um/s | 0.19 um/s | 2.5 % | 92 % / 100 % |
+| Meshot 2009 Fig. 8: terminal height | 26 | -0.00346 mm | 0.04 mm | 0.5 % | 100 % / 100 % |
+| Meshot 2009 Fig. 8: lifetime | 22 | +0.00909 min | 0.5 min | 1.2 % | 95 % / 100 % |
+| Norinaga 2008 Fig. 2: wall temperature | 109 | +0.367 K | 38 K | 0.4 % | 95 % / 100 % |
+| Norinaga 2008 Fig. 5: mole fraction | 42 | -0.000165  | 0.011  | 0.8 % | 100 % / 100 % |
+
+Largest differences:
+
+- Meshot 2009 Fig. 8: growth rate, largest: Ts/Tp 775/1070 C: Run 10 3.38, Run 3 3.57 um/s (difference -0.19, combined uncertainty 0.17)
+- Meshot 2009 Fig. 8: growth rate, largest: Ts/Tp 825/980 C: Run 10 3.226, Run 3 3.4 um/s (difference -0.174, combined uncertainty 0.179)
+- Meshot 2009 Fig. 8: growth rate, largest: Ts/Tp 775/980 C: Run 10 1.59, Run 3 1.76 um/s (difference -0.17, combined uncertainty 0.17)
+- Meshot 2009 Fig. 8: terminal height, largest: Ts/Tp 775/1020 C: Run 10 1.05, Run 3 1.09 mm (difference -0.04, combined uncertainty 0.0424)
+- Meshot 2009 Fig. 8: terminal height, largest: Ts/Tp 875/980 C: Run 10 3.33, Run 3 3.3 mm (difference +0.03, combined uncertainty 0.0424)
+- Meshot 2009 Fig. 8: terminal height, largest: Ts/Tp 725/1000 C: Run 10 1.37, Run 3 1.34 mm (difference +0.03, combined uncertainty 0.0424)
+- Meshot 2009 Fig. 8: lifetime, largest: Ts/Tp 775/1020 C: Run 10 5.6, Run 3 6.1 min (difference -0.5, combined uncertainty 0.424)
+- Meshot 2009 Fig. 8: lifetime, largest: Ts/Tp 825/980 C: Run 10 16.4, Run 3 16.1 min (difference +0.3, combined uncertainty 0.424)
+- Meshot 2009 Fig. 8: lifetime, largest: Ts/Tp 725/900 C: Run 10 8.9, Run 3 8.7 min (difference +0.2, combined uncertainty 0.424)
+- Norinaga 2008 Fig. 2: wall temperature, largest: 1373 K series, z = 0.399 m: Run 10 535, Run 3 573 K (difference -38, combined uncertainty 25)
+- Norinaga 2008 Fig. 2: wall temperature, largest: 1373 K series, z = 0.3579 m: Run 10 862, Run 3 886 K (difference -24, combined uncertainty 25)
+- Norinaga 2008 Fig. 2: wall temperature, largest: 1373 K series, z = 0.0421 m: Run 10 618, Run 3 637 K (difference -19, combined uncertainty 25)
+- Norinaga 2008 Fig. 5: mole fraction, largest: C2H4 at 1123 K: Run 10 0.848, Run 3 0.859 (difference -0.011, combined uncertainty 0.0462)
+- Norinaga 2008 Fig. 5: mole fraction, largest: C2H4 at 1073 K: Run 10 0.962, Run 3 0.953 (difference +0.009, combined uncertainty 0.107)
+- Norinaga 2008 Fig. 5: mole fraction, largest: C2H4 at 1223 K: Run 10 0.446, Run 3 0.455 (difference -0.009, combined uncertainty 0.0244)
 
 ## Forest mechanics values both runs transcribed
 
