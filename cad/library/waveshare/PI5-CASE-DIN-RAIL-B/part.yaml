@@ -17,7 +17,29 @@ reconstruction:
   - {feature: "front section height", value_mm: "45", source: "agent estimate: standard modular DIN front; the image shows the step but no value", confidence: "medium"}
   - {feature: "rail centerline", value_mm: "mid-height", source: "agent assumption", confidence: "medium"}
   - {feature: "side vents", value_mm: "7 slots 2 x 16", source: "product photo (vents on the side face)", confidence: "low"}
-fidelity: "Key dimensions equal Waveshare's (0 % on 71, 90, 62, 48.3); vents, rail lock and port openings are not modeled."
+fidelity:
+  note: "Key dimensions equal Waveshare's (0 % on 71, 90, 62, 48.3); vents, rail lock and port openings are not modeled."
+  dimension_checks:
+    - name: width along the rail (4 modules)
+      stated_mm: 71.0
+      tol_mm: 0.05
+      source: "Waveshare product page, outline-dimension image PI5-CASE-DIN-RAIL-B-details-size.jpg ('Unit: mm'): 71"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[35.5, -30, 30], [-35.5, -30, 30]]}}
+    - name: height across the rail
+      stated_mm: 90.0
+      tol_mm: 0.05
+      source: "Waveshare outline-dimension image PI5-CASE-DIN-RAIL-B-details-size.jpg: 90"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, 45, 24], [0, -45, 24]]}}
+    - name: overall depth from the rail seat
+      stated_mm: 62.0
+      tol_mm: 0.05
+      source: "Waveshare outline-dimension image PI5-CASE-DIN-RAIL-B-details-size.jpg: 62"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 0, 62], [0, -31, 0]]}}
+    - name: depth to the shoulders
+      stated_mm: 48.3
+      tol_mm: 0.05
+      source: "Waveshare outline-dimension image PI5-CASE-DIN-RAIL-B-details-size.jpg: 48.3"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, -33.75, 48.3], [0, -31, 0]]}}
 datums:
   rail_seat: {origin: [0, 0, 0], normal: [0, 0, -1]}
   front: {origin: [0, 0, 62], normal: [0, 0, 1]}
