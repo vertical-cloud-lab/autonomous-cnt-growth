@@ -4,7 +4,9 @@ Reconstruction 11 of the ultra-fidelity series (PR 40, method in [`../RECONSTRUC
 Scope: the 15 CF parts the instrument uses: C6-0450, FN-0275, F0275X000N, RF450X275, F0450XQF40,
 F0450XQF63, GA-0275, GA-0450, VZCUA38, HBS25028138, HBS31224200, HCUU2528-175S4, HSS25028125P-7,
 VPZL-275Q and VPZL-450. Lesker's STEP files need an account, and runs never sign in, so every part is
-rebuilt as parametric CadQuery from the evidence below. The shared CF geometry is in [`_cf.py`](_cf.py): knife
+rebuilt as parametric CadQuery from the evidence below. (Update, 2026-12-11, issue 45: Lesker's VacuCAD STP files were since downloaded
+signed in, registered by hash in each `part.yaml` and compared with these reconstructions; the differences are in
+[`vendor_vs_reconstruction.md`](../../../design/integrated/fidelity/vendor_vs_reconstruction.md).) The shared CF geometry is in [`_cf.py`](_cf.py): knife
 edge, recess, holes, grooves, rotatable flanges, installed gaskets, bolt-set hardware and joint checks.
 Each part folder has `build.py`, `part.yaml` (sources by id, every number with its uncertainty, views,
 deviation, datums, hand-offs), `render.png` and a short `RECONSTRUCTION.md`.

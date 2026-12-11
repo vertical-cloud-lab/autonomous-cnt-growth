@@ -105,27 +105,27 @@
  },
  "kurt-j-lesker/ASVQF25-24DC": {
   "result": "not compared (none offered)",
-  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in outreach draft 58."
+  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in the Lesker questions draft."
  },
  "kurt-j-lesker/HCUU2528-175S4": {
   "result": "not compared (none offered)",
-  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in outreach draft 58."
+  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in the Lesker questions draft."
  },
  "kurt-j-lesker/HSS25028125P-7": {
   "result": "not compared (none offered)",
-  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in outreach draft 58."
+  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in the Lesker questions draft."
  },
  "kurt-j-lesker/KJL275808": {
   "result": "not compared (none offered)",
-  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in outreach draft 58."
+  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in the Lesker questions draft."
  },
  "kurt-j-lesker/MH-QF-B24": {
   "result": "not compared (none offered)",
-  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in outreach draft 58."
+  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in the Lesker questions draft."
  },
  "kurt-j-lesker/C41411000": {
   "result": "pass (CAD-true variant)",
-  "note": "Compared with build(heights='cad', neck_od=45.0): box within 0.01 %; the KF40 ports, port faces and pilot port match. The default follows Edwards' Table 2 (connector top 1.69 mm and indicator top 3.27 mm lower than the file) with necks 2.0 mm thinner by choice; asked in outreach draft 58. Unmatched: the internal recess at the body-actuator parting line (ours fills it) and screw, fitting and connector details; the 3.7 mm section is the connector's cable gland."
+  "note": "Compared with build(heights='cad', neck_od=45.0): box within 0.01 %; the KF40 ports, port faces and pilot port match. The default follows Edwards' Table 2 (connector top 1.69 mm and indicator top 3.27 mm lower than the file) with necks 2.0 mm thinner by choice; asked in the Lesker questions draft. Unmatched: the internal recess at the body-actuator parting line (ours fills it) and screw, fitting and connector details; the 3.7 mm section is the connector's cable gland."
  },
  "kurt-j-lesker/C6-0450": {
   "result": "pass",
@@ -173,7 +173,7 @@
  },
  "kurt-j-lesker/QF16-075-C": {
   "result": "pass",
-  "note": "Unmatched: wing nut, hinge and outer-arc details; the groove, ring and bolt match."
+  "note": "Unmatched: wing nut, hinge and outer-arc details. The file is drawn fully closed: in a made-up joint its groove flanks sit about 0.55 mm (radially) inside the backs of two KF16 flanges, 35 mm3 per flange (the census counts cylinders and knife tips, not these cone flanks; the growth model's overlap check found it). Kept out of the models (fidelity_only)."
  },
  "kurt-j-lesker/QF16-075-SRV": {
   "result": "pass",
@@ -181,7 +181,7 @@
  },
  "kurt-j-lesker/QF25-100-C": {
   "result": "explained",
-  "note": "Lesker's file simplifies this clamp: the ring is a thin-walled channel with no V-groove, and the wing nut is turned 90 deg on its bolt (box 13 mm thicker). The outer envelope, hinge pins and swing-bolt axis match; ours keeps the V-groove from Lesker's 3D view and turntable video (asked in outreach draft 58). Kept out of the models (fidelity_only)."
+  "note": "Lesker's file simplifies this clamp: the ring is a thin-walled channel with no V-groove, and the wing nut is turned 90 deg on its bolt (box 13 mm thicker). The outer envelope, hinge pins and swing-bolt axis match; ours keeps the V-groove from Lesker's 3D view and turntable video (asked in the Lesker questions draft). Kept out of the models (fidelity_only)."
  },
  "kurt-j-lesker/QF25-100-SRV": {
   "result": "pass",
@@ -197,7 +197,7 @@
  },
  "kurt-j-lesker/QF40-150-C": {
   "result": "pass; conflict",
-  "note": "Conflict: the file's groove bottom is 2.16 mm smaller in radius than ours over most of the clamp's width, inside the KF40 flange rim (55 mm OD), so the clamp could not close on the flanges; Lesker's QF50-200-C file has our groove profile. Ring, flanks, hinge and wing nut match (box within 0.03 %). Ours kept; asked in outreach draft 58. Kept out of the models (fidelity_only)."
+  "note": "Conflict: the file's groove bottom is 2.16 mm smaller in radius than ours over most of the clamp's width, inside the KF40 flange rim (55 mm OD), so the clamp could not close on the flanges; Lesker's QF50-200-C file has our groove profile. Ring, flanks, hinge and wing nut match (box within 0.03 %). Ours kept; asked in the Lesker questions draft. Kept out of the models (fidelity_only)."
  },
  "kurt-j-lesker/QF40-150-SB": {
   "result": "pass",
@@ -229,7 +229,7 @@
  },
  "kurt-j-lesker/QF50XQF40": {
   "result": "pass (CAD-true variant); conflict",
-  "note": "Compared with build(length=39.878, bore=34.798): the file, like Lesker's 3D view, is 3.30 mm shorter than the 1.70 in. (43.18 mm) on the drawing and spec table. The default keeps 43.18 until Lesker says which ships (asked in outreach draft 58). Kept out of the models (fidelity_only)."
+  "note": "Compared with build(length=39.878, bore=34.798): the file, like Lesker's 3D view, is 3.30 mm shorter than the 1.70 in. (43.18 mm) on the drawing and spec table. The default keeps 43.18 until Lesker says which ships (asked in the Lesker questions draft). Kept out of the models (fidelity_only)."
  },
  "kurt-j-lesker/QF63-SAVR": {
   "result": "pass",
@@ -253,6 +253,6 @@
  },
  "kurt-j-lesker/VZCUA38": {
   "result": "pass; conflict",
-  "note": "The file is a generic gasket, as Lesker's 3D view was: its ID is 2.19 mm smaller than the 39.19 mm on Lesker's drawing and page, which ours follows (asked in outreach draft 58). Kept out of the models (fidelity_only)."
+  "note": "The file is a generic gasket, as Lesker's 3D view was: its ID is 2.19 mm smaller than the 39.19 mm on Lesker's drawing and page, which ours follows (asked in the Lesker questions draft). Kept out of the models (fidelity_only)."
  }
 }
