@@ -62,6 +62,14 @@ reconstruction:
   value_mm: drawing W 63.0 H 125.2 D 113.5
   source: https://www.meanwell.com/Upload/PDF/SDR-240/SDR-240-SPEC.PDF (page 2, case 979A)
   confidence: drawing values; see design/safety/out/cad/library_fidelity.md
+- feature: "side silhouette re-measured finer (box faces to the STEP's)"
+  value_mm: "Y-Z outline at 0.02 mm tessellation, simplified to 0.05 mm"
+  source: "maker's STEP, measured (issue 48)"
+  confidence: "high for the outline and box"
+- feature: "the STEP's length of DIN rail left out of the comparison"
+  value_mm: "build.py vendor() drops it (it made the file's box 47 mm longer along X)"
+  source: "maker's STEP (issue 48)"
+  confidence: "high"
 datums:
   rail_seat:
     origin:
@@ -120,3 +128,4 @@ datums:
     - 0.0
     - -1.0
     - 0.0
+fidelity_note: "Envelope model (issue 48): the bounding box, the side silhouette with the DIN-rail clip and its seat are faithful to MEAN WELL's STEP (rail dropped); terminals, vents, the inside and lettering are not drawn (the housing is the outline extruded across the width), so the surface and volume gates fail by design."
