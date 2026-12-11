@@ -47,4 +47,6 @@ fidelity:
         Conflict between two maker sources, left failing: the drawing's extension line lands on the rail's front face
         (checked to scale: 36.5 against 58.0 across), while the vendor STEP (DN-G10.STEP, sha256 in vendor_cad.reference)
         that the outline was measured on puts the top 34.5 above it, and its feet 5.5 below (the drawing about 5.0).
-        The drawing (2020) and the STEP may show different revisions of the housing.
+        The drawing (2020) and the STEP may show different revisions of the housing. Rechecked on the STEP itself
+        (issue 48, read in /tmp): its origin is on the seat, a face at y = 0 spanning -17.5 to 17.5, and its box runs
+        from -5.5 to 34.5, so the model matches the STEP and the 2.0 mm is between the maker's two documents.
