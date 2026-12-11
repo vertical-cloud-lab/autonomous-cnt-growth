@@ -90,11 +90,13 @@ def build(out: Path, size: float = 2.0, fine: float = 0.5, purge_r: float = 0.0)
             lab = "stage_flange"
         elif abs(z0 - Z_TOP) < e and abs(z1 - Z_TOP) < e:
             lab = "top_blank"
-        elif (z0 >= Z_PL + CT - e and abs(cx) <= SW / 2 + e and abs(cy - SY0) <= SD / 2 + e):
+        elif (z0 >= Z_PL + CT - e and z1 <= Z_PL + CT + ST + e and x0 >= -SW / 2 - e and x1 <= SW / 2 + e
+              and y0 >= SY0 - SD / 2 - e and y1 <= SY0 + SD / 2 + e):
             lab = "substrate"
-        elif z0 >= Z_PL - e and z1 <= Z_PL + CT + e and max(abs(x0), abs(x1)) <= CW / 2 + e:
+        elif (z0 >= Z_PL - e and z1 <= Z_PL + CT + e and x0 >= -CW / 2 - e and x1 <= CW / 2 + e
+              and y0 >= -CD / 2 - e and y1 <= CD / 2 + e):
             lab = "carrier"
-        elif max(abs(x0), abs(x1), abs(y0), abs(y1)) <= BTN_R + e and z1 <= Z_PL + e:
+        elif max(abs(x0), abs(x1), abs(y0), abs(y1)) <= BTN_R + e and z1 <= Z_PL + e and z0 >= -C - e:
             lab = "heater"
         else:
             lab = "walls"
@@ -109,11 +111,11 @@ def build(out: Path, size: float = 2.0, fine: float = 0.5, purge_r: float = 0.0)
     dfield = f.add("Distance"); f.setNumbers(dfield, "SurfacesList", small)
     th = f.add("Threshold"); f.setNumber(th, "InField", dfield)
     f.setNumber(th, "SizeMin", fine); f.setNumber(th, "SizeMax", size)
-    f.setNumber(th, "DistMin", 1.0); f.setNumber(th, "DistMax", 15.0)
+    f.setNumber(th, "DistMin", 0.5); f.setNumber(th, "DistMax", 6.0)
     f.setAsBackgroundMesh(th)
     gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 0)
     gmsh.option.setNumber("Mesh.MeshSizeFromPoints", 0)
-    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 24)
+    gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", 10)
     gmsh.model.mesh.generate(2)
     gmsh.option.setNumber("Mesh.StlOneSolidPerSurface", 2)
     gmsh.option.setNumber("Mesh.Binary", 0)
