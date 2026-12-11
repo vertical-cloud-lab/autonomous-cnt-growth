@@ -499,6 +499,10 @@ CASES = {
     "heatup_sapphire": [("heatup_950_dt20_sapphire", base(part_mat={"VP_GLASS": "sapphire"},
                                                           amplitude=[(0.0, 295.15), (556.8, 1223.15), (1800.0, 1223.15)],
                                                           transient=dict(dt=20, t_end=900.0, out_every_s=60.0)))],
+    # the same at the heater's top set point: 100 C/min to 1200 C ends at 706.8 s; 960 s covers the window's fastest rise
+    "heatup_sapphire1200": [("heatup_1200_dt20_sapphire", base(T_set_C=1200.0, part_mat={"VP_GLASS": "sapphire"},
+                                                               amplitude=[(0.0, 295.15), (706.8, 1473.15), (1800.0, 1473.15)],
+                                                               transient=dict(dt=20, t_end=960.0, out_every_s=60.0)))],
     # with --heat-shield: a loose fused-silica disc in the viewport arm (geometry.py HS_*), gray like every surface
     "heatshield": [("h2ar60_950_bare_hshield", base(design="fused-silica heat-shield disc in the viewport arm"))],
     # the same, with the light a real disc passes (clear to 3.5 um best estimate, 4.0 um high side) reaching the glass
