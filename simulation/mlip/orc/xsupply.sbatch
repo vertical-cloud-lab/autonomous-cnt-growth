@@ -1,11 +1,12 @@
 #!/bin/bash
 # J1x: the carbon-supply cross-check with a second potential (PICK in environment mlip-ENV, through ASE on the
-# GPU; default ORB-v3-c-inf-OMAT, the candidate with the lowest force error on DeepCNT-22's own DFT test set).
+# GPU; proposed: ORB-v3-c-inf-MPA, the foundation potential with the best carbon-on-iron values in run 11's
+# benchmark and the J2 candidate, so J1x also checks that J2's potential gives J1's partition without H).
 # The runner grid's condition, 60 C added to Fe55 at 1 C per ps (../md/csupply.py, Nose-Hoover chain, 2 fs, seed
 # 11), and a 10 times slower feed, 0.1 C per ps, each at 1100 and 1300 K: 4 array tasks, 3e4 and 3e5 steps. Same
 # analysis as the runner's (dissolved, surface monomer, C-C bonded, networks of 5 or more), so the partition
 # DeepCNT-22 gives can be set beside a second potential's at the same condition.
-#   orc_mlip.sh submit j1x PICK ENV          (for example orb-v3-c-inf-omat orb)
+#   orc_mlip.sh submit j1x PICK ENV          (for example orb-v3-c-inf-mpa orb)
 #SBATCH --job-name=mlip-j1x
 #SBATCH --gpus=l40s:1
 #SBATCH --cpus-per-task=4

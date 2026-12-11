@@ -85,7 +85,7 @@ A proposal, per job; nothing here is decided. The groups in the table are what e
 
 | Job | Proposed potential | Why | What it gets wrong | Check |
 |---|---|---|---|---|
-| J1 carbon supply (Fe-C, 10 to 160 ns per run) | **DeepCNT-22** | trained on DFT of CNT growth on Fe particles (optB86b-vdW); the lowest energy error on its own test set (13.9 meV/atom, same-composition configurations); in LAMMPS it is cheap enough for 100 ns runs (13 steps/s on one CPU core here) | bulk Fe-C, which it never saw: C solution energy in bcc Fe 1.80 eV (DFT 0.74), migration barrier 0.40 eV (0.86), bcc lattice constant 3 % short; no H. Its partitions are trends, not numbers | J1x: the same carbon supply with ORB-v3-c-inf-OMAT, which has the lowest force error on DeepCNT-22's own test set (0.26 against 0.32 eV/Å) and a better bulk Fe-C score (about 3 GPU-hours) |
+| J1 carbon supply (Fe-C, 10 to 160 ns per run) | **DeepCNT-22** | trained on DFT of CNT growth on Fe particles (optB86b-vdW); the lowest energy error on its own test set (13.9 meV/atom, same-composition configurations); in LAMMPS it is cheap enough for 100 ns runs (13 steps/s on one CPU core here) | bulk Fe-C, which it never saw: C solution energy in bcc Fe 1.80 eV (DFT 0.74), migration barrier 0.40 eV (0.86), bcc lattice constant 3 % short; no H. Its partitions are trends, not numbers | J1x: the same carbon supply with ORB-v3-c-inf-MPA (about 3 GPU-hours). Of the foundation potentials it has the best carbon-on-iron values (C on Fe(110) and C below the Fe(100) surface within tolerance; C solution energy in bcc Fe 0.89 eV against 0.74), an energy error on DeepCNT-22's test set second only to DeepCNT-22 (15 meV/atom) and a force error 0.01 eV/Å above the lowest. It is also the J2 candidate, so J1x checks that J2's potential gives J1's partition without H |
 | J2 C2H4 + H2 on Fe55 | <!-- j2pick -->pending the scission barriers | | | |
 | J3 melting | **DeepCNT-22 and the J2 pick** | two potentials with independent training data; if both put the solid-liquid change at the same temperature, that is the number | DeepCNT-22's Fe surface energies are 25 % high and its bulk modulus 15 % low | the carbon-free particle melts within 100 K of the runner's estimate, and carbon lowers the melting point (`orc/README.md`) |
 
@@ -168,7 +168,7 @@ is the ready-to-post brief for the approval-gated ORC session (named in words on
 |---|---|---|---|
 | J0 smoke | does every candidate reproduce the runner's energies on the GPU (all 18 in [`orc/ref_energies.json`](orc/ref_energies.json)), and how fast is each on the production systems? Its speeds rescale the rest | the nine candidates for the pick | 1.5 |
 | J1 carbon supply (LAMMPS, 20 runs packed 4 per card) | the feed rate per particle above which carbon covers the particle instead of dissolving, k*(T), at 1000 to 1300 K and down to Hedman's 0.5 C per ns | DeepCNT-22 | 170 (j1a 11, j1b 53, j1c 106) |
-| J1x cross-check (4 tasks) | does a second potential give the same partition at the runner grid's 1 C per ps and at 0.1 C per ps? | ORB-v3-c-inf-OMAT | 3 |
+| J1x cross-check (4 tasks) | does a second potential give the same partition at the runner grid's 1 C per ps and at 0.1 C per ps? | ORB-v3-c-inf-MPA | 3 |
 | J2 C2H4/H2 (6 tasks, 0.5 ns) | decomposition, carbon delivered per ns, whether H removes surface carbon | the J2 pick (section 2) | 38 |
 | J3 melting (6 tasks) | solid, surface-melted or liquid at growth temperatures, with 0, 10 and 17 at% C | DeepCNT-22 and the J2 pick | 10 |
 | **Total** | | | **about 220** |

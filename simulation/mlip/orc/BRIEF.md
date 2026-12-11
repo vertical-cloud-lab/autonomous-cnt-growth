@@ -56,7 +56,7 @@ failed check and report it.
 5. **Start the first slices, if J0 passed:**
    - `submit j1a` if the rescaled J1a is at most 25 GPU-hours.
    - `submit j3 orb-v3-c-inf-mpa orb` if the rescaled J3 is at most 20 GPU-hours.
-   - `submit j1x orb-v3-c-inf-omat orb` (the carbon-supply cross-check with a second potential) if
+   - `submit j1x orb-v3-c-inf-mpa orb` (the carbon-supply cross-check with a second potential) if
      the rescaled J1x is at most 10 GPU-hours.
 
    Post the job ids. Do not submit `j1b`, `j1c` or `j2`: they wait for Sterling's go-ahead on the
