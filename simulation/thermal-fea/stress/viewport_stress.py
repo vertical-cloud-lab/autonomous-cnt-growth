@@ -1074,8 +1074,11 @@ def write_readme():
             fe = h["fe_vs_analytic"]
             away = h["refinement_change_away_from_seal_pct"]
             lines.append(f"- {p.stem}, {k} (level {h['level']}): peak {h['peak_s1_MPa']} MPa at {h['where']}; "
-                         f"{h['verdict']}. Change on refinement {h['refinement_change_pct']} %"
-                         f"{f' ({away} % 0.5 mm or more from the seal)' if away is not None else ''}. FE against the "
+                         f"{h['verdict']}. "
+                         + (f"Change on refinement {h['refinement_change_pct']} %"
+                            f"{f' ({away} % 0.5 mm or more from the seal)' if away is not None else ''}"
+                            if h['refinement_change_pct'] is not None else "One level only (refinement in the base case)")
+                         + f". FE against the "
                          f"analytic checks: rim hoop {fe['rim_hoop_thickness_mean']['fe']} vs "
                          f"{fe['rim_hoop_thickness_mean']['free_thin_disc']} MPa, mid-plane center "
                          f"{fe['center_mid_plane_in_plane']['fe']} vs {fe['center_mid_plane_in_plane']['free_thin_disc']} "

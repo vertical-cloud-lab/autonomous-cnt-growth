@@ -29,7 +29,9 @@ Append as items 8 to 10. Renumber if other runs add items first.
 >    reaches 90 C with 44 K across it at 950 C, and ramps at 8.0 C/min heating and 7.6 C/min cooling during a
 >    REQ-301 run (100 C/min). That is within Accu-Glass's 10 C/min for the same 7056 glass. The glass's rim tension is
 >    8.3 MPa at steady state and 9.3 MPa during the heat-up, against a generic long-term allowable of 4 to 6 MPa
->    (run 1 README, section 6; conservative, since the glass is modeled as absorbing everything). Options:
+>    (run 1 README, section 6). Letting the glass's clear band (0.35 to 2.1 um) pass instead of heating it lowers
+>    the steady value only to 7.6 MPa (6.6 MPa if the band reached 2.8 um). The glass is heated by the stage's
+>    long-wave radiation, which no glass thickness passes. Options:
 >    - a shutter or a gold-coated or polished shield in front of the glass, opened only to image (it cuts the
 >      glass's heat load; needs a motion feedthrough or a solenoid; no price yet);
 >    - a sapphire or fused-silica viewport (higher shock tolerance; different spectral range for the camera;

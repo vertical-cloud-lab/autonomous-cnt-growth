@@ -273,6 +273,11 @@ class Model:
                     if math.hypot(cm[0], cm[1]) < G.SHIELD_R and cm[2] > -40.0:
                         e = eps["moly_foil"]             # the lower Mo shield lies on the plate there
                 fh.write(f"{eid}, R{f}CR, {t_cav}, {e}\n")
+            if case.get("glass_sw"):        # short-wave band the gray model put into the glass (cell/glass_sw.py)
+                gsw = json.loads((OUT / self.level / case["glass_sw"]).read_text())
+                fh.write("*DFLUX\n")
+                for eid, f, q in gsw["faces"]:
+                    fh.write(f"{eid}, S{f}, {q:.6g}\n")
             if vf == "write":
                 fh.write("*VIEWFACTOR, WRITE\n")
             elif vf:
@@ -353,9 +358,13 @@ class Model:
                 q_coil += h * area * (Tm - T_WATER)
             else:
                 q_conv += H_AIR * area * (Tm - T_ROOM)
+        q_gsw = 0.0
+        if case.get("glass_sw"):        # taken out of the glass faces by *DFLUX: passes through the window
+            gsw = json.loads((OUT / self.level / case["glass_sw"]).read_text())
+            q_gsw = -sum(q * self.face_geom(e, f)[0] for e, f, q in gsw["faces"])
         r["energy_W"] = dict(heater=round(P, 2), coil=round(q_coil, 2), outside_convection=round(q_conv, 2),
-                             outside_radiation=round(q_rad, 2),
-                             residual=round(P - q_coil - q_conv - q_rad, 2))      # sink share (if open) plus error
+                             outside_radiation=round(q_rad, 2), **({"through_glass": round(q_gsw, 2)} if q_gsw else {}),
+                             residual=round(P - q_coil - q_conv - q_rad - q_gsw, 2))      # sink share (if open) plus error
         r["coil_water_rise_K"] = round(q_coil / (COIL_LPM / 60 * 4182.0), 3)
         return r
 
@@ -446,6 +455,10 @@ CASES = {
     "ccxvf": [("h2ar60_950_bare_ccx_open", base(vf_method="ccx_open")),
               ("h2ar60_950_bare_ccx_scaled", base(vf_method="ccx_scaled"))],
     "rays": [("h2ar60_950_bare_r500", base(rays=500)), ("h2ar60_950_bare_r8000", base(rays=8000))],
+    # the Kodial glass's clear band (0.35-2.1 um best estimate; to 2.8 um as an upper bound) passes instead of heating
+    # the glass: flux files from cell/glass_sw.py on the h2ar60_950_bare field
+    "glass_sw": [("h2ar60_950_bare_gsw21", base(glass_sw="glass_sw_h2ar60_950_bare_l21.json")),
+                 ("h2ar60_950_bare_gsw28", base(glass_sw="glass_sw_h2ar60_950_bare_l28.json"))],
 }
 
 

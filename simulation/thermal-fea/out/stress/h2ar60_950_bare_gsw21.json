@@ -1,0 +1,799 @@
+{
+ "field": {
+  "kind": "npz",
+  "path": "simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare_gsw21_T.npz",
+  "case": "h2ar60_950_bare_gsw21",
+  "level": "coarse",
+  "expected_mesh_hash": "72bb4f7991a2",
+  "mesh_hash": "72bb4f7991a2"
+ },
+ "command": "python3 simulation/thermal-fea/stress/viewport_stress.py --field simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare_gsw21_T.npz --mounts sleeve,free --levels sleeve=2;free=2 --no-sanity",
+ "question": "peak tensile stress in the VPZL-450 glass from the cell's temperature field, against a long-term allowable: does the window need shielding?",
+ "thermal_model_glass_C": {
+  "max": 85.52,
+  "min": 44.84,
+  "center_vac": 85.25,
+  "center_air": 82.11,
+  "rim": 47.41,
+  "dT_max_min": 40.68
+ },
+ "analytic": {
+  "alpha_E_MPa_per_K": 0.3296,
+  "free_disc_mid_plane": {
+   "T_center_C": 83.53,
+   "T_rim_C": 47.35,
+   "T_area_mean_C": 65.76,
+   "hoop_rim_MPa": 6.067,
+   "radial_hoop_center_MPa": -2.929
+  },
+  "free_disc_thickness_mean": {
+   "T_center_C": 83.6,
+   "T_rim_C": 47.23,
+   "T_area_mean_C": 65.83,
+   "hoop_rim_MPa": 6.131,
+   "radial_hoop_center_MPa": -2.928
+  },
+  "restrained_plate_bending": {
+   "dT_vac_minus_air_center_K": 3.15,
+   "dT_vac_minus_air_rim_K": -4.43,
+   "sigma_center_MPa": 0.657,
+   "sigma_rim_MPa": -0.923,
+   "note": "alpha E dT_z / (2 (1 - nu)), each face of a plate held flat; a free plate bends to the linear part of T(z) with no stress"
+  },
+  "formulas": {
+   "hoop_rim": "sigma_theta(b) = alpha E (T_mean - T(b)), T_mean area-weighted (free thin disc, plane stress; Timoshenko and Goodier sec. 152, as validation V4)",
+   "center": "sigma_r(0) = sigma_theta(0) = alpha E (T_mean - T(0)) / 2"
+  },
+  "profile_C": {
+   "vac": [
+    85.31,
+    84.83,
+    83.3,
+    80.63,
+    76.84,
+    71.81,
+    65.32,
+    57.0,
+    44.78
+   ],
+   "mid": [
+    83.53,
+    83.04,
+    81.51,
+    78.89,
+    75.13,
+    70.13,
+    63.73,
+    55.84,
+    47.35
+   ],
+   "air": [
+    82.16,
+    81.68,
+    80.17,
+    77.6,
+    73.9,
+    68.99,
+    62.69,
+    55.18,
+    49.21
+   ],
+   "thickness_mean": [
+    83.6,
+    83.12,
+    81.59,
+    78.96,
+    75.21,
+    70.22,
+    63.82,
+    55.92,
+    47.23
+   ]
+  },
+  "profile_r_mm": [
+   0.0,
+   3.97,
+   7.93,
+   11.9,
+   15.87,
+   19.84,
+   23.8,
+   27.77,
+   31.74
+  ]
+ },
+ "materials": {
+  "KODIAL": {
+   "E_GPa": 64.0,
+   "nu": 0.21,
+   "cte_per_K": 5.15e-06,
+   "cte_reference_K": 295.15,
+   "sources": {
+    "E": "simulation/thermal-fea/literature/properties.yaml kodial_glass youngs_modulus: 64 GPa, SCHOTT 8250 sheet (schott8250_ds); Corning 7056 gives 62.8-63.4",
+    "nu": "simulation/thermal-fea/literature/properties.yaml kodial_glass poisson_ratio: 0.21 (SCHOTT 8250 and Corning 7056 sheets)",
+    "cte": "simulation/thermal-fea/literature/properties.yaml kodial_glass cte_mean_corning7056: 5.15e-6/K mean 0-300 C (Kodial = 7056 per Lesker); SCHOTT 8250 gives 5.0e-6. Constant: the glass stays below 100 C",
+    "note": "alpha*E = 0.330 MPa/K; the SCHOTT 8250 pair (5.0e-6, 64 GPa) gives 0.320 and Corning's own E 0.323, so the glass's thermal stresses carry about -3 % of material spread"
+   }
+  },
+  "KOVAR": {
+   "E_GPa": 137.9,
+   "nu": 0.317,
+   "cte_per_K": [
+    [
+     295.15,
+     5.85e-06
+    ],
+    [
+     373.15,
+     5.85e-06
+    ],
+    [
+     473.15,
+     5.211e-06
+    ],
+    [
+     573.15,
+     5.138e-06
+    ],
+    [
+     673.15,
+     5.066e-06
+    ],
+    [
+     773.15,
+     6.138e-06
+    ]
+   ],
+   "cte_reference_K": 295.15,
+   "sources": {
+    "E": "simulation/thermal-fea/literature/properties.yaml kovar youngs_modulus: 137.9 GPa (carpenter_kovar_ds)",
+    "nu": "0.317: not in properties.yaml and not in the Carpenter, Special Metals (NILO K) or Ulbrich sheets (checked 2026-12-11); distributor value 'Poissons Ratio 0.317' with E 138 and G 51.7 GPa (Alloys International Kovar sheet, https://alloysintl.com/?p=6562, seen in search results only; the page did not render for a plain fetch). Low confidence; G = E/2(1+nu) = 52.4 GPa agrees within 1.4 %. The glass stress is insensitive to it",
+    "cte": "simulation/thermal-fea/literature/properties.yaml kovar cte_mean_from_25C_carpenter (carpenter_kovar_ds, mean from 25 C, annealed); points to 500 C, enough here (strongly nonlinear only above about 400 C)"
+   }
+  },
+  "SS304L": {
+   "E_GPa": 193.0,
+   "nu": 0.3,
+   "cte_per_K": [
+    [
+     295.15,
+     1.67e-05
+    ],
+    [
+     373.15,
+     1.67e-05
+    ],
+    [
+     473.15,
+     1.7206e-05
+    ],
+    [
+     573.15,
+     1.7707e-05
+    ],
+    [
+     673.15,
+     1.8107e-05
+    ],
+    [
+     773.15,
+     1.8407e-05
+    ]
+   ],
+   "cte_reference_K": 295.15,
+   "sources": {
+    "E": "simulation/thermal-fea/literature/properties.yaml ss304 E_clf2021: 193 GPa (clf2021ss304, Cleveland-Cliffs 304/304L bulletin)",
+    "nu": "0.30: SCI P413 Design Manual for Structural Stainless Steel, 4th ed. (2017), p. 23: 'A value of 0,3 can be taken for Poisson's ratio' (sci2017designmanual; https://www.cedinox.es/export/sites/cedinox/.galleries/publicaciones-tecnicas/Design-manual-for-structural-stainless-steel-4ed-English.pdf)",
+    "cte": "simulation/thermal-fea/literature/properties.yaml ss304 cte_mean_sci2017 (Table 8.4, mean from 20 C), the file's recommended stress-model CTE"
+   }
+  }
+ },
+ "allowable": {
+  "low_MPa": 4.0,
+  "high_MPa": 6.0,
+  "quote": "one could use the established safe values of 4 - 6 MPa for glass and 10 MPa for glass ceramics anyway",
+  "source": "SCHOTT TIE-33 'Bending strength of optical glass and ZERODUR' (2015), p. 6 (schott_tie33_2015 in simulation/thermal-fea/literature/properties.yaml: design_tensile_stress_allowable)",
+  "url": "https://media.schott.com/api/public/content/6f39e2197d504f2d9281685c08bdc8e4",
+  "note": "Generic long-term value for glass with an as-used surface, not specific to 7056; the SCHOTT technical-glasses brochure adds that permanent strength is about 1/2 to 1/3 of fast-test strength. Verdict: below 4 MPa within the allowable, 4-6 marginal, above 6 exceeds it."
+ },
+ "stress_free_K": 295.15,
+ "stretch": 6.0,
+ "mesh_level_sizes_stretched_mm": {
+  "1": {
+   "h_glass": 3.6,
+   "h_rim": 1.8,
+   "h_kov": 2.6,
+   "h_fl": 14.0
+  },
+  "2": {
+   "h_glass": 2.88,
+   "h_rim": 1.44,
+   "h_kov": 2.08,
+   "h_fl": 11.2
+  },
+  "3": {
+   "h_glass": 2.3,
+   "h_rim": 1.15,
+   "h_kov": 1.66,
+   "h_fl": 9.0
+  }
+ },
+ "geometry_notes": {
+  "sleeve": [
+   "Glass and flange OD, thickness and vacuum bore as cell/geometry.py; Kovar profile and air-side bore, step and counterbore from cad/library/kurt-j-lesker/VPZL-450/build.py (part.yaml: read from Lesker's own model)",
+   "Lip inner diameter 63.523 set to the glass's 63.477: the glass is bonded to the lip over the lip's 0.508 mm at the vacuum-side edge (the glass-to-metal seal; part.yaml leaves the seal fillet unmodeled)",
+   "Lip top and shoulder underside snapped to geometry.py's glass faces (build.py's inch values differ by 0.4 um)",
+   "Bend arcs (r 1.393 and 1.376) drawn as 4-segment polylines",
+   "Air-side bore widened from 74.371 to 75.346 mm (0.5 mm radial clearance around the sleeve instead of 12.5 um) so that the faceted surfaces cannot cross; no contact is modeled either way",
+   "Weld (agent-proposed; its shape is not in part.yaml): a 304L ring under the sleeve's air-side end filling the counterbore from the sleeve's inner diameter to the counterbore wall, 0.787 mm thick, bonded to both",
+   "Temperatures: the thermal model has the annulus, not the sleeve, so the sleeve takes the flange's and annulus's temperatures there (43-47 C); the real sleeve's longer path would run the glass rim warmer, i.e. a smaller center-to-rim difference than mapped (conservative for the rim hoop stress)"
+  ],
+  "free": [
+   "Glass alone (r 31.7385 x 3.632), 3-2-1 support at its mid-plane: the center (x, y, z), a node on +x at r = R/2 (y, z) and one on +z at r = R/2 (y); statically determinate, as validation V4"
+  ]
+ },
+ "assumptions": [
+  "Linear elastic, isotropic, small strain; stress-free at 295.15 K: the glass-to-metal seal's residual stress from its manufacture (sealed near the 7056 set point, 477 C) is not included",
+  "Flange mating face held flat (u_y = 0) and frictionless; radial expansion free (the cross's flange next to it is 304 at a similar temperature); bolts, knife edge and gasket left out",
+  "No pressure load: 1 atm process gas on both sides of the window (a vacuum pump-down would add a plate bending stress of its own)",
+  "Perfect bonds at the seal and the weld; no contact between the sleeve and the flange bore",
+  "Temperatures from the cell's coarse thermal mesh (1 element through the glass, 6 mm in-plane)"
+ ],
+ "mounts": {
+  "sleeve": {
+   "levels": [
+    {
+     "mesh": {
+      "level": 2,
+      "stretch": 6.0,
+      "sizes_stretched_mm": {
+       "h_glass": 2.88,
+       "h_rim": 1.44,
+       "h_kov": 2.08,
+       "h_fl": 11.2
+      },
+      "nodes": 84157,
+      "elements": {
+       "GLASS": 24074,
+       "KOVAR": 14077,
+       "FLANGE": 9237,
+       "WELD": 1075
+      },
+      "mesh_seconds": 2.1,
+      "quality_minSICN_stretched": {
+       "min": 0.162,
+       "p1": 0.364,
+       "median": 0.778
+      },
+      "glass_through_thickness": {
+       "p5": 4.75,
+       "median": 6.51,
+       "bulk_r_lt_28mm": {
+        "p5": 4.75,
+        "median": 6.51,
+        "height_median_mm": 0.558,
+        "height_p95_mm": 0.765
+       },
+       "rim_band_r_gt_28mm": {
+        "p5": 7.06,
+        "median": 11.32,
+        "height_median_mm": 0.321,
+        "height_p95_mm": 0.515
+       },
+       "tets_crossed_by_a_vertical_line": {
+        "min": 21,
+        "max": 49
+       }
+      },
+      "max_edge_ratio_real": {
+       "GLASS": 17.8,
+       "KOVAR": 14.7,
+       "FLANGE": 18.7,
+       "WELD": 4.2
+      }
+     },
+     "mapped_temperature_C": {
+      "glass": {
+       "max": 85.45,
+       "min": 44.42,
+       "center_vac": 85.06,
+       "center_air": 82.16,
+       "rim": 47.37,
+       "dT_max_min": 41.03
+      },
+      "routes": {
+       "GLASS": {
+        "linear": 30349,
+        "extrapolated": 8297,
+        "pulled": 0,
+        "nearest": 0
+       },
+       "KOVAR": {
+        "linear": 27240,
+        "extrapolated": 0,
+        "pulled": 0,
+        "nearest": 0
+       },
+       "WELD": {
+        "linear": 1960,
+        "extrapolated": 0,
+        "pulled": 0,
+        "nearest": 0
+       },
+       "FLANGE": {
+        "linear": 15412,
+        "extrapolated": 445,
+        "pulled": 0,
+        "nearest": 228
+       }
+      },
+      "kovar": {
+       "max": 46.31,
+       "min": 42.66
+      },
+      "flange": {
+       "max": 43.44,
+       "min": 42.48
+      },
+      "weld": {
+       "max": 42.81,
+       "min": 42.64
+      }
+     },
+     "supports": {
+      "kind": "mating face y = C fixed in y; node A (+x) in x and z; node B (-x) in z (tangential)",
+      "face_nodes": 518,
+      "node_A": 21655,
+      "node_A_mm": [
+       46.723,
+       104.775,
+       0.508
+      ],
+      "node_B": 21824,
+      "node_B_mm": [
+       -46.872,
+       104.775,
+       0.016
+      ]
+     },
+     "ccx": {
+      "seconds": 27.9,
+      "log": "simulation/thermal-fea/out/stress/h2ar60_950_bare_gsw21/sleeve_L2.log",
+      "warnings": 0,
+      "check_vs_frd_glass_interior": {
+       "nodes": 37453,
+       "max_abs_diff_MPa": 7e-05,
+       "max_abs_stress_MPa": 6.483
+      }
+     },
+     "glass": {
+      "peak_first_principal": {
+       "value_MPa": 7.62,
+       "r_mm": 31.722,
+       "y_mm": 109.576,
+       "depth_from_vacuum_face_mm": 0.0,
+       "theta_deg": 99.4,
+       "surface": "vacuum face, rim",
+       "region": "rim region",
+       "on_seal": true,
+       "hoop_MPa": 7.62,
+       "radial_MPa": 3.366,
+       "axial_MPa": 0.164,
+       "temperature_C": 45.22
+      },
+      "peak_first_principal_0p5mm_from_seal": {
+       "value_MPa": 6.556,
+       "r_mm": 31.733,
+       "y_mm": 110.79,
+       "depth_from_vacuum_face_mm": 1.214,
+       "theta_deg": 74.0,
+       "surface": "rim",
+       "region": "rim region",
+       "on_seal": false,
+       "hoop_MPa": 6.556,
+       "radial_MPa": 0.087,
+       "axial_MPa": 0.025,
+       "temperature_C": 45.68
+      },
+      "seal_nodes": 1193,
+      "min_third_principal_MPa": -7.856,
+      "center_vacuum_face": {
+       "nodes": 4,
+       "in_plane_xx_MPa": -4.056,
+       "in_plane_zz_MPa": -4.08,
+       "axial_MPa": -0.002,
+       "first_principal_MPa": -0.002
+      },
+      "center_air_face": {
+       "nodes": 5,
+       "in_plane_xx_MPa": -2.58,
+       "in_plane_zz_MPa": -2.592,
+       "axial_MPa": 0.002,
+       "first_principal_MPa": 0.002
+      },
+      "center_mid_plane": {
+       "nodes": 9,
+       "in_plane_xx_MPa": -3.299,
+       "in_plane_zz_MPa": -3.315,
+       "axial_MPa": 0.0,
+       "first_principal_MPa": 0.0
+      },
+      "rim": [
+       {
+        "where": "vacuum-face edge",
+        "nodes": 192,
+        "hoop_mean_MPa": 6.926,
+        "hoop_max_MPa": 7.62,
+        "radial_mean_MPa": 2.466,
+        "axial_mean_MPa": -0.638,
+        "first_principal_max_MPa": 7.62
+       },
+       {
+        "where": "mid-thickness",
+        "nodes": 1616,
+        "hoop_mean_MPa": 5.796,
+        "hoop_max_MPa": 6.337,
+        "radial_mean_MPa": -0.071,
+        "axial_mean_MPa": 0.009,
+        "first_principal_max_MPa": 6.338
+       },
+       {
+        "where": "air-face edge",
+        "nodes": 278,
+        "hoop_mean_MPa": 5.397,
+        "hoop_max_MPa": 5.708,
+        "radial_mean_MPa": 0.051,
+        "axial_mean_MPa": -0.001,
+        "first_principal_max_MPa": 5.708
+       },
+       {
+        "where": "whole rim surface",
+        "nodes": 8561,
+        "hoop_mean_MPa": 5.719,
+        "hoop_max_MPa": 7.62,
+        "radial_mean_MPa": -0.358,
+        "axial_mean_MPa": -0.08,
+        "first_principal_max_MPa": 7.62
+       }
+      ],
+      "rim_hoop_thickness_mean_MPa": 5.742,
+      "rim_surface_area_mm2": {
+       "fe": 724.7,
+       "exact": 724.3
+      }
+     },
+     "kovar": {
+      "max_von_mises_MPa": 47.65,
+      "r_mm": 36.091,
+      "y_from_flange_face_mm": 16.485,
+      "max_first_principal_MPa": 67.19
+     },
+     "flange": {
+      "max_von_mises_MPa": 19.72,
+      "r_mm": 39.105,
+      "y_from_flange_face_mm": 17.272,
+      "max_first_principal_MPa": 10.61
+     },
+     "weld": {
+      "max_von_mises_MPa": 48.88,
+      "r_mm": 36.106,
+      "y_from_flange_face_mm": 16.485,
+      "max_first_principal_MPa": 52.25
+     },
+     "max_displacement_mm": 0.03627,
+     "seconds": 34.5
+    }
+   ],
+   "refinement": [
+    {
+     "level": 2,
+     "nodes": 84157,
+     "glass_elements": 24074,
+     "through_thickness_p5_median": [
+      4.75,
+      6.51
+     ],
+     "glass_peak_s1_MPa": 7.62,
+     "glass_peak_s1_away_from_seal_MPa": 6.556,
+     "rim_hoop_mean_MPa": 5.742,
+     "center_vac_in_plane_MPa": -4.056,
+     "center_air_in_plane_MPa": -2.58,
+     "kovar_vm_MPa": 47.65,
+     "flange_vm_MPa": 19.72,
+     "ccx_s": 27.9
+    }
+   ],
+   "allowable_check": {
+    "peak_s1_finest_MPa": 7.62,
+    "ratio_to_4MPa": 1.91,
+    "ratio_to_6MPa": 1.27,
+    "verdict": "exceeds the allowable"
+   }
+  },
+  "free": {
+   "levels": [
+    {
+     "mesh": {
+      "level": 2,
+      "stretch": 6.0,
+      "sizes_stretched_mm": {
+       "h_glass": 2.88,
+       "h_rim": 1.44,
+       "h_kov": 2.08,
+       "h_fl": 11.2
+      },
+      "nodes": 36541,
+      "elements": {
+       "GLASS": 22823
+      },
+      "mesh_seconds": 0.5,
+      "quality_minSICN_stretched": {
+       "min": 0.296,
+       "p1": 0.362,
+       "median": 0.822
+      },
+      "glass_through_thickness": {
+       "p5": 4.7,
+       "median": 6.5,
+       "bulk_r_lt_28mm": {
+        "p5": 4.7,
+        "median": 6.5,
+        "height_median_mm": 0.559,
+        "height_p95_mm": 0.773
+       },
+       "rim_band_r_gt_28mm": {
+        "p5": 6.84,
+        "median": 10.84,
+        "height_median_mm": 0.335,
+        "height_p95_mm": 0.531
+       },
+       "tets_crossed_by_a_vertical_line": {
+        "min": 19,
+        "max": 47
+       }
+      },
+      "max_edge_ratio_real": {
+       "GLASS": 15.6
+      }
+     },
+     "mapped_temperature_C": {
+      "glass": {
+       "max": 85.48,
+       "min": 44.41,
+       "center_vac": 85.08,
+       "center_air": 82.16,
+       "rim": 47.48,
+       "dT_max_min": 41.07
+      },
+      "routes": {
+       "GLASS": {
+        "linear": 28849,
+        "extrapolated": 7692,
+        "pulled": 0,
+        "nearest": 0
+       }
+      }
+     },
+     "supports": {
+      "kind": "3-2-1 at the glass mid-plane",
+      "nodes": {
+       "center_xyz": 16912,
+       "plus_x_yz": 16336,
+       "plus_z_y": 17550
+      }
+     },
+     "ccx": {
+      "seconds": 11.1,
+      "log": "simulation/thermal-fea/out/stress/h2ar60_950_bare_gsw21/free_L2.log",
+      "warnings": 0,
+      "check_vs_frd_glass_interior": {
+       "nodes": 36541,
+       "max_abs_diff_MPa": 8e-05,
+       "max_abs_stress_MPa": 7.737
+      }
+     },
+     "glass": {
+      "peak_first_principal": {
+       "value_MPa": 7.761,
+       "r_mm": 31.709,
+       "y_mm": 109.576,
+       "depth_from_vacuum_face_mm": 0.0,
+       "theta_deg": 97.4,
+       "surface": "vacuum face, rim",
+       "region": "rim region",
+       "on_seal": false,
+       "hoop_MPa": 7.761,
+       "radial_MPa": 0.122,
+       "axial_MPa": 0.047,
+       "temperature_C": 45.02
+      },
+      "min_third_principal_MPa": -3.063,
+      "center_vacuum_face": {
+       "nodes": 4,
+       "in_plane_xx_MPa": -3.032,
+       "in_plane_zz_MPa": -3.044,
+       "axial_MPa": -0.002,
+       "first_principal_MPa": -0.002
+      },
+      "center_air_face": {
+       "nodes": 5,
+       "in_plane_xx_MPa": -2.831,
+       "in_plane_zz_MPa": -2.842,
+       "axial_MPa": -0.001,
+       "first_principal_MPa": -0.001
+      },
+      "center_mid_plane": {
+       "nodes": 4,
+       "in_plane_xx_MPa": -2.903,
+       "in_plane_zz_MPa": -2.92,
+       "axial_MPa": -0.006,
+       "first_principal_MPa": -0.006
+      },
+      "rim": [
+       {
+        "where": "vacuum-face edge",
+        "nodes": 146,
+        "hoop_mean_MPa": 7.296,
+        "hoop_max_MPa": 7.761,
+        "radial_mean_MPa": 0.104,
+        "axial_mean_MPa": 0.008,
+        "first_principal_max_MPa": 7.761
+       },
+       {
+        "where": "mid-thickness",
+        "nodes": 1628,
+        "hoop_mean_MPa": 6.109,
+        "hoop_max_MPa": 6.777,
+        "radial_mean_MPa": -0.014,
+        "axial_mean_MPa": -0.037,
+        "first_principal_max_MPa": 6.778
+       },
+       {
+        "where": "air-face edge",
+        "nodes": 278,
+        "hoop_mean_MPa": 5.204,
+        "hoop_max_MPa": 5.557,
+        "radial_mean_MPa": 0.006,
+        "axial_mean_MPa": 0.002,
+        "first_principal_max_MPa": 5.557
+       },
+       {
+        "where": "whole rim surface",
+        "nodes": 7931,
+        "hoop_mean_MPa": 6.056,
+        "hoop_max_MPa": 7.761,
+        "radial_mean_MPa": -0.008,
+        "axial_mean_MPa": -0.016,
+        "first_principal_max_MPa": 7.761
+       }
+      ],
+      "rim_hoop_thickness_mean_MPa": 6.138,
+      "rim_surface_area_mm2": {
+       "fe": 724.8,
+       "exact": 724.3
+      }
+     },
+     "kovar": null,
+     "flange": null,
+     "weld": null,
+     "max_displacement_mm": 0.00785,
+     "seconds": 14.6
+    }
+   ],
+   "refinement": [
+    {
+     "level": 2,
+     "nodes": 36541,
+     "glass_elements": 22823,
+     "through_thickness_p5_median": [
+      4.7,
+      6.5
+     ],
+     "glass_peak_s1_MPa": 7.761,
+     "glass_peak_s1_away_from_seal_MPa": null,
+     "rim_hoop_mean_MPa": 6.138,
+     "center_vac_in_plane_MPa": -3.032,
+     "center_air_in_plane_MPa": -2.831,
+     "kovar_vm_MPa": null,
+     "flange_vm_MPa": null,
+     "ccx_s": 11.1
+    }
+   ],
+   "allowable_check": {
+    "peak_s1_finest_MPa": 7.761,
+    "ratio_to_4MPa": 1.94,
+    "ratio_to_6MPa": 1.29,
+    "verdict": "exceeds the allowable"
+   }
+  }
+ },
+ "headline": {
+  "sleeve": {
+   "level": 2,
+   "nodes": 84157,
+   "peak_s1_MPa": 7.62,
+   "where": "r 31.72 mm, 0.00 mm from the vacuum face (vacuum face, rim, rim region, on the seal)",
+   "peak_s1_0p5mm_from_seal_MPa": 6.556,
+   "rim_hoop_thickness_mean_MPa": 5.742,
+   "center_vacuum_face_MPa": -4.056,
+   "center_air_face_MPa": -2.58,
+   "kovar_max_von_mises_MPa": 47.65,
+   "flange_max_von_mises_MPa": 19.72,
+   "refinement_change_pct": null,
+   "refinement_change_away_from_seal_pct": null,
+   "verdict": "exceeds the allowable",
+   "temperature_difference_factor_for_4_6_MPa": [
+    0.52,
+    0.79
+   ],
+   "fe_vs_analytic": {
+    "rim_hoop_thickness_mean": {
+     "fe": 5.742,
+     "free_thin_disc": 6.131,
+     "ratio": 0.937
+    },
+    "center_mid_plane_in_plane": {
+     "fe": -3.307,
+     "free_thin_disc": -2.928
+    },
+    "bending_center": {
+     "fe_half_difference_vac_minus_air": -0.738,
+     "restrained_plate": -0.657
+    },
+    "bending_rim_hoop": {
+     "fe_half_difference_vac_minus_air": 0.764,
+     "restrained_plate": 0.923
+    },
+    "note": "restrained_plate is the vacuum face's stress if the plate were held flat (a hotter face goes into compression); the free FE half-difference shows how much of it the bending plate keeps"
+   }
+  },
+  "free": {
+   "level": 2,
+   "nodes": 36541,
+   "peak_s1_MPa": 7.761,
+   "where": "r 31.71 mm, 0.00 mm from the vacuum face (vacuum face, rim, rim region)",
+   "peak_s1_0p5mm_from_seal_MPa": null,
+   "rim_hoop_thickness_mean_MPa": 6.138,
+   "center_vacuum_face_MPa": -3.032,
+   "center_air_face_MPa": -2.831,
+   "kovar_max_von_mises_MPa": null,
+   "flange_max_von_mises_MPa": null,
+   "refinement_change_pct": null,
+   "refinement_change_away_from_seal_pct": null,
+   "verdict": "exceeds the allowable",
+   "temperature_difference_factor_for_4_6_MPa": [
+    0.52,
+    0.77
+   ],
+   "fe_vs_analytic": {
+    "rim_hoop_thickness_mean": {
+     "fe": 6.138,
+     "free_thin_disc": 6.131,
+     "ratio": 1.001
+    },
+    "center_mid_plane_in_plane": {
+     "fe": -2.912,
+     "free_thin_disc": -2.928
+    },
+    "bending_center": {
+     "fe_half_difference_vac_minus_air": -0.101,
+     "restrained_plate": -0.657
+    },
+    "bending_rim_hoop": {
+     "fe_half_difference_vac_minus_air": 1.046,
+     "restrained_plate": 0.923
+    },
+    "note": "restrained_plate is the vacuum face's stress if the plate were held flat (a hotter face goes into compression); the free FE half-difference shows how much of it the bending plate keeps"
+   }
+  }
+ },
+ "versions": {
+  "python": "3.14.4",
+  "gmsh": "4.14.0",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "calculix": "This is Version 2.21 (apt calculix-ccx)"
+ },
+ "run_seconds": 52.2,
+ "date": "2026-12-11"
+}

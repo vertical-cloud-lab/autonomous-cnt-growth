@@ -62,6 +62,17 @@ marks numbers derived here, not read from a source.
 10. **Fused quartz k above about 600 K** (Heraeus) probably includes radiative transport; for a 1.6 mm carrier
     treat radiation separately and use the phonon part.
 
+## Kodial transmission (added for the glass band correction, `cell/glass_sw.py`)
+
+- Accu-Glass's catalog curve for 1 mm 7056 (`accuglass_glass_vp_catalog`): about 92-93 % from about 0.35 to
+  2.0 um, rolling off at 2.1 um, then 27-54 % to 2.8 um and about 11 % or less beyond (about 1 % near 4.7 um). The
+  text says "375~1900nm >90%". A 3.6 mm disc passes less in the partly absorbing bands than the 1 mm curve shows.
+- Corning 7056 PI sheet: n_d 1.4864, so two faces reflect about 7.4 %; light absorption at most 1.5 %/cm in the
+  visible.
+- Hot parts at 680-950 C emit 4-14 % of their energy below 2.1 um. The glass's clear band carries 0.49 W to the glass
+  at 950 C, two thirds of it reflected off the stainless walls, so the opaque-glass assumption changes the glass's
+  max-min by only 8 % (21 % if the band reached 2.8 um).
+
 ## Still missing
 
 - **Molybdenum shield emissivity, 300-1300 K, measured** (Otsuka et al. 2005, doi:10.1016/j.energy.2004.04.019,

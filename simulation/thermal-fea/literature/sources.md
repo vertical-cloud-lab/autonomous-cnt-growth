@@ -562,3 +562,16 @@ no copper estimate is given.
 5. Sova et al. 1998: fused silica spectral data 600-2000 K, to build a band model for the 1.6 mm carrier.
 6. Mizuno et al. 2009 full text (PMC2669394): band-resolved absorptance of the SWCNT forest.
 7. Balat-Pichelin et al. 2022 and Maynard et al. 2010: hot (not ambient) 304/316L total hemispherical data.
+
+### Kodial transmission (glass band correction, 2026-12-11, about 08:45 UTC)
+
+| Engine | Query | Date | Results | Used |
+|---|---|---|---|---|
+| WebSearch | `Kodial 7056 glass viewport transmission range wavelength µm infrared cutoff` | 2026-12-11 | 10 | none on 7056 (SCHOTT optical-glass notes only) |
+| WebSearch | `SCHOTT 8250 glass spectral transmittance infrared 2.7 µm water band borosilicate Kovar sealing` | 2026-12-11 | 10 | 8250 data sheet again (no curve) |
+| WebSearch | `viewport glass transmission curves 7056 borosilicate fused silica sapphire "transmission" vacuum viewport technical notes` | 2026-12-11 | 10 | Accu-Glass glass viewport catalog (curve for 1 mm 7056), JLab vacuum window notes |
+| local | Accu-Glass catalog PDF already downloaded for the ratings, page 1 rendered with pypdfium2 and the curve read by eye | 2026-12-11 | 1 | `accuglass_glass_vp_catalog` |
+| local | Corning 7056 PI sheet (Wayback copy, read earlier) | 2026-12-11 | 1 | n_d 1.4864, light absorption at most 1.5 %/cm |
+
+The SCHOTT "Technical Glasses" brochure copies on hand are truncated (32 KB and 1 MB), so its transmittance section
+(5.3) was not read.
