@@ -19,9 +19,10 @@ in section 1; how to rerun is in section 3.
   touched the hot stage, and a parcel spends 0.11 s above 600 °C.
 - REQ-304 is not met: a feed step reaches 90 % at the coupon after 134 s.
 - REQ-301 is not met by the stage as drawn (172 K across the coupon); a 2 in. button under a SiC carrier with the
-  coupon centered gives 11 K.
+  coupon centered gives 11 K (±5.6 °C), and 7 K over the central 16 mm, which meets ±5 °C.
 - A purge spread over the open viewport window does not keep the cell's gas off it (200 sccm leaves 63 % tube gas
-  at the window, 600 sccm 28 %); a purged sleeve, or feeding the process gas through the viewport, would.
+  at the window, 600 sccm 28 %); a purged sleeve, or feeding the process gas through the viewport, is the likely fix
+  (estimated, not yet modeled).
 - Below 1 atm (REQ-306) the tube's temperatures are unchanged and its times scale with pressure; the cell's hold-up
   and plume shrink (section 1.7).
 - The quartz's thermal stress from the gas is below 1 MPa in steady state at every flow and below 3 MPa for a
@@ -176,8 +177,9 @@ The two-layer conduction model (section 7) with the CFD's film coefficients, hol
   Convection adds 30 K to the radiation-only range; its distribution over the coupon (the jet side against the lee
   side) adds 2 K. The button would have to run at about 924 °C, 124 K above the 800 °C assumed in the CFD (section 6).
 - **Best option modeled:** a 2 in. button under a SiC carrier with the coupon centered, 11 K over the coupon and 7 K
-  over its central 16 mm. The rest is the coupon's own edge loss; 5 °C needs a further step that this model does not
-  include (a heated or reflective guard around the coupon, or a smaller qualified area).
+  over its central 16 mm. REQ-301's "within 5 °C of set point" allows a 10 K spread, so this stage meets it over the
+  central 16 mm (±3.7 °C) and nearly over the whole coupon (±5.6 °C); the rest is the coupon's own edge loss, which
+  a heated or reflective guard around the coupon would reduce (not modeled).
 - Run 1's 3D thermal model, with its own shield geometry and a 950 °C button, puts the coupon at 714 to 789 °C (a
   75 K spread; `simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json`), the same order as this model.
 
