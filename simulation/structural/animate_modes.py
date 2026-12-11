@@ -38,6 +38,12 @@ NCYC, NPER = 2, 30
 PEAK_MM = 30.0
 ORANGE = "#f47230"
 SUPPORT = {q["name"]: q["support"] for q in GEO["parts"]}
+# cameras chosen for visibility: the camera train sits behind the cell (y 180..365 mm), so its modes are seen from
+# the back left, where neither the cell cross nor the exhaust drop is in the line of sight
+VIEWS = {
+    "default": ([(-2350.0, -2700.0, 1100.0), (-300.0, 0.0, -420.0), (0.0, 0.0, 1.0)], 1.25),
+    "camera": ([(-1250.0, 1700.0, 350.0), (0.0, 250.0, -250.0), (0.0, 0.0, 1.0)], 0.9),
+}
 
 
 def load_meshes(path="/tmp/run4_meshes.npz", max_tri=25000):
@@ -176,7 +182,8 @@ def describe(r):
     return f"{r['f_hz']:.1f} Hz: mostly {parts}; {r['direction']} effective mass {eff * 100:.0f} %"
 
 
-def render(path="/tmp/run4_modes.mp4"):
+def render(path="/tmp/run4_modes.mp4", only=None, still_only=False):
+    """only: list of (case index, mode number) to render (default all); still_only: write the stills, no movie."""
     t0 = time.time()
     meshes = load_meshes()
     cases = [
@@ -187,13 +194,16 @@ def render(path="/tmp/run4_modes.mp4"):
     stills = HERE / "out" / "mode_stills"
     stills.mkdir(exist_ok=True)
     pl = pv.Plotter(off_screen=True, window_size=(W, H))
-    pl.open_movie(path, framerate=FPS, quality=8)
+    if not still_only:
+        pl.open_movie(path, framerate=FPS, quality=8)
     log = []
     for ci, (title, p, which) in enumerate(cases):
         S = Scene(p, meshes)
         f, Phi, rows, mtot = analyze(S.m, S.info, n=16)
         picks = mode_list(rows, which)
         for (k, _) in picks:
+            if only is not None and (ci, k + 1) not in only:
+                continue
             phi = Phi[:, k]
             # scale: the largest translation of any drawn FE node reaches PEAK_MM
             tmax = np.max(np.linalg.norm(phi.reshape(-1, 6)[:, :3], axis=1)) / MM
@@ -224,12 +234,13 @@ def render(path="/tmp/run4_modes.mp4"):
             pl.add_text(f"{title}\nMode {k + 1}: {describe(r)}", position="upper_left", font_size=11, color="#191919")
             pl.add_text(f"Simulation (Run 4 FE model), not measured. Motion exaggerated: the largest displacement is drawn as {PEAK_MM:.0f} mm.",
                         position="lower_left", font_size=8, color="#666666")
-            pl.camera_position = [(-2350.0, -2700.0, 1100.0), (-300.0, 0.0, -420.0), (0.0, 0.0, 1.0)]
+            cpos, zoom = VIEWS["camera" if r["main"] == "camera" else "default"]
+            pl.camera_position = cpos
             # vtkCamera.Zoom changes the view angle, which setting camera_position does not reset,
             # so reset it first or the zoom compounds from mode to mode
             pl.camera.view_angle = 30.0
-            pl.camera.zoom(1.25)
-            for fr in range(NCYC * NPER):
+            pl.camera.zoom(zoom)
+            for fr in (range(NPER // 4, NPER // 4 + 1) if still_only else range(NCYC * NPER)):
                 s = sc * np.sin(2 * np.pi * fr / NPER)
                 U = phi * s
                 pts, t, rr = S.displaced(U)
@@ -241,12 +252,16 @@ def render(path="/tmp/run4_modes.mp4"):
                 if lens is not None:
                     n = S.lens
                     lens.points = lens_P0 + t[n] + np.cross(rr[n], lens_P0 - S.X[n])
-                pl.write_frame()
+                if not still_only:
+                    pl.write_frame()
                 if fr == NPER // 4:
                     pl.screenshot(str(stills / f"{'designed' if ci == 0 else 'recommended'}_mode{k + 1}.png"))
             log.append(f"{title}: mode {k + 1} {describe(r)}")
             print(log[-1], f"{time.time() - t0:.0f} s", flush=True)
     pl.close()
+    if only is not None:
+        print(f"partial render ({only}) in {time.time() - t0:.0f} s -> {path}")
+        return
     (HERE / "out" / "mode_stills" / "README.md").write_text(
         "# Mode-shape stills (animate_modes.py)\n\nSimulation, not measured; motion exaggerated. Frames at the peak of "
         "each mode from the video.\n\n" + "\n".join(f"- {l}" for l in log) + "\n")
@@ -254,4 +269,11 @@ def render(path="/tmp/run4_modes.mp4"):
 
 
 if __name__ == "__main__":
-    render()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="/tmp/run4_modes.mp4")
+    ap.add_argument("--only", nargs="*", default=None, help="case:mode pairs, e.g. 0:7 (0 = as designed, 1 = recommended)")
+    ap.add_argument("--still-only", action="store_true")
+    a = ap.parse_args()
+    only = None if a.only is None else [tuple(int(v) for v in q.split(":")) for q in a.only]
+    render(a.out, only=only, still_only=a.still_only)
