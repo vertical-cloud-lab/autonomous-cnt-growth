@@ -22,6 +22,8 @@ in section 1; how to rerun is in section 3.
   coupon centered gives 11 K.
 - A purge spread over the open viewport window does not keep the cell's gas off it (200 sccm leaves 63 % tube gas
   at the window, 600 sccm 28 %); a purged sleeve, or feeding the process gas through the viewport, would.
+- Below 1 atm (REQ-306) the tube's temperatures are unchanged and its times scale with pressure; the cell's hold-up
+  and plume shrink (section 1.7).
 - The quartz's thermal stress from the gas is below 1 MPa in steady state at every flow and below 3 MPa for a
   sudden step of cold gas into a hot tube, against about 50 MPa strength; what MTI's flow limit protects is open.
 
@@ -228,6 +230,28 @@ there); a window that a purge protects would see both near 0.
 
 
 
+### 1.7 Other pressures (REQ-306: 10 to 800 Torr), by scaling
+
+Every run here is at 760 Torr. At a fixed mass flow (sccm) the results carry to other pressures as follows; these are
+scaling arguments, not simulations.
+
+- **Preheat tube: temperatures unchanged, times proportional to pressure.** In laminar flow at a fixed mass flow the
+  Reynolds, Prandtl and Péclet numbers do not depend on pressure, so the gas temperature field, the heat-up length
+  and `out/profiles.csv`'s temperatures hold at any pressure; the velocity goes as 1/p, so every time (heated zone,
+  within 25 K, transit, age) scales with p/760 Torr. At 100 Torr the gas spends 0.09 s within 25 K at 1200 sccm and
+  750 °C. REQ-302 can only get harder below 1 atm. Buoyancy (Grashof number as p²) only weakens.
+- **Cell: shorter hold-up, weaker plume.** The cell's hold-up scales with p (77 s at 760 Torr, about 10 s at 100 Torr)
+  and its Rayleigh number with p² (about 10⁶ at 760 Torr, 2 × 10⁴ at 100 Torr, 200 at 10 Torr), so below roughly
+  100 Torr the plume no longer stirs the cell and the jet and diffusion (D as 1/p) take over. The 90 % switching time
+  at the coupon falls at least as fast as the hold-up, so REQ-304 may be met at reduced pressure; this needs its own
+  run.
+- **Purge:** the purge's speed and the diffusivity both go as 1/p, so its Péclet number at a fixed sccm does not
+  change, while the buoyant exchange that defeats it weakens as p²: a purge works better at low pressure.
+- **Coupon:** convection (30 K of the 172 K range at 760 Torr) falls with the Rayleigh number (h as about p^(1/2)),
+  moving the range toward the radiation-only 142 K; from about 10 Torr down, where the mean free path in H2 at
+  1000 K (about 30 µm at 10 Torr) reaches the 10 to 100 µm gas gaps under the carrier and coupon, their contact
+  conductances drop, which the brackets of section 7 only partly cover.
+
 ## 2. Layout
 
 | Path | What it is |
@@ -283,9 +307,11 @@ $PY cell3d/cell_case.py --name m6 --base 6 --level 2 --np 1 --setup-only
 $PY cell3d/cell_case.py --name base-m6 --mesh-from /tmp/cfd-runs/cell3d/m6 --q 1200 --tin 315 --ttube 315 \
     --tsub 1023.15 --np 2 --iters 500 --no-tracers
 $PY cell3d/cell_case.py --name base-m6 --transient 6 --t-avg 3 --np 2
-$PY cell3d/post_cell.py base-m4 purge200-m4 purge600-m4 base-m6 base-m4-co2.5 --plots
+$PY cell3d/post_cell.py base-m4 purge200-m4 purge600-m4 --plots && $PY cell3d/post_cell.py base-m6 base-m4-co2.5
+$PY cell3d/compare_cells.py base-m4 base-m6 base-m4-co2.5
 $PY cell3d/animate_cell.py base-m4
 $PY cell3d/coupon_conduction.py --htc cell3d/out/htc_base-m4.csv --plot
+$PY cell3d/coupon_conduction.py --htc cell3d/out/htc_base-m6.csv          # mesh check of the coupon range
 ```
 
 The runner has two physical cores (four hardware threads): the cell transient takes about an hour on four threads,
