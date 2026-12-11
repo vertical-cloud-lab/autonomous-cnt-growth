@@ -243,12 +243,22 @@ $P vib_convergence.py          # out/vib_convergence.{json,md}                  
 $P plots.py                    # out/fig_*.png
 CNT_VENDOR_CAD=off $P render_meshes.py                                  # /tmp/run4_meshes.npz (2 min)
 CNT_VENDOR_CAD=off xvfb-run -a -s "-screen 0 1920x1080x24" $P animate_modes.py   # video and stills (20 min)
+$P provenance.py               # out/provenance.json: output hashes, script and input hashes, versions, commit
 ```
 
 The scripts import the growth model, so they need the repo's `design/growth` and `cad/library` at the same
 commit. Renders use the library's own reconstructions with `CNT_VENDOR_CAD=off`, never vendor CAD. If the
 growth geometry or a mass changes, rerun from `geometry.py` down; `study.py`, `vib.py` and `checks.py` are the
 ones whose numbers feed the decisions.
+
+## Self-check
+
+`python .claude/skills/autonomous-prototyping/scripts/check_all.py` at commit 94fcefa (this folder has no check of
+its own there; the scripts above are its checks): exit 0 with the runner's Python (36 pass, 7 skipped for want of
+CadQuery and pytest). With `--cad-python /tmp/sv/bin/python`: 41 pass, and the robotics CAD check failed only
+because the venv lacked `trimesh` and `python-fcl`; with them installed it passes (pod mount, clearance and route;
+1367 motion frames, 919 s), and the control tests pass (82) once `pytest`, `jsonschema` and `event-model` are in
+the venv.
 
 ## Video
 
