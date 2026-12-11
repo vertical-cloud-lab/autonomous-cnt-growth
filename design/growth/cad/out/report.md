@@ -1,10 +1,10 @@
 # Growth module CAD report
 
-Built by `design/growth/cad/model.py` at commit `d436ca3` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
+Built by `design/growth/cad/model.py` at commit `bd86ead` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
 
 | Part | Material | Volume (cm3) | Mass (g) | BOM line | Assembly step |
 |---|---|---|---|---|---|
-| cell_cross | stainless 304 | 809.8 | 6478 | G10 | 7 |
+| cell_cross | stainless 304 | 809.7 | 6478 | G10 | 7 |
 | inlet_adapter | stainless 304 | 156.3 | 1250 | G13 | 10 |
 | hw_inlet_kf | aluminum 6061 | 37.0 | 100 | G49; G114 | 14 |
 | tube_seal | stainless 304 | 32.1 | 257 | G14 | 14 |
@@ -19,7 +19,7 @@ Built by `design/growth/cad/model.py` at commit `d436ca3` (the commit before the
 | top_nipple | stainless 304 | 78.5 | 628 | G19 | 9 |
 | top_blank | stainless 304 | 41.3 | 330 | G20 | 9 |
 | hw_stage | stainless 304 | 35.2 | 282 | G63; G64 | 8 |
-| hw_top | stainless 304 | 93.3 | 747 | G63; G64; G65; G66; G110 | 9 |
+| hw_top | stainless 304 | 93.4 | 747 | G63; G64; G65; G66; G110 | 9 |
 | hw_ports | stainless 304 | 70.4 | 563 | G63; G64 | 10 |
 | hw_gate | stainless 304 | 35.2 | 282 | G63; G64 | 13 |
 | cooling_coil | copper | 69.5 | 623 | G50 | 11 |
@@ -48,8 +48,8 @@ Built by `design/growth/cad/model.py` at commit `d436ca3` (the commit before the
 | substrate | silicon | 0.2 | 0 | G31 | 12 |
 | preheat_tube | fused quartz | 120.6 | 265 | G2 | 8 |
 | furnace | envelope | 18362.2 | not modeled | G1 | 7 |
-| furnace_chamber | envelope | 5248.8 | not modeled | G1 | 7 |
-| furnace_lid | envelope | 5310.1 | not modeled | G1 | 7 |
+| furnace_chamber | envelope | 5250.4 | not modeled | G1 | 7 |
+| furnace_lid | envelope | 5311.7 | not modeled | G1 | 7 |
 | inlet_cap | stainless 304 | 106.4 | 851 | G15 | 9 |
 | exhaust_adapter | stainless 304 | 156.3 | 1250 | G21 | 10 |
 | exhaust_cross | stainless 304 | 78.4 | 628 | G22 | 15 |
@@ -58,7 +58,7 @@ Built by `design/growth/cad/model.py` at commit `d436ca3` (the commit before the
 | hygrometer_flange | stainless 316 | 14.8 | not modeled | G119 | 15 |
 | hygrometer | envelope | 54.6 | not modeled | G44; G120 | 15 |
 | vent_reducer | stainless 304 | 14.7 | 118 | G47 | 15 |
-| vent_valve | stainless 304 | 739.5 | 5916 | G42 | 15 |
+| vent_valve | stainless 304 | 739.3 | 5914 | G42 | 15 |
 | vent_reducer_2 | stainless 304 | 14.7 | 118 | G47 | 15 |
 | vent_check_valve | stainless 304 | 86.4 | 691 | G112 | 15 |
 | pump_valve | aluminum | 626.8 | not modeled | G39 | 15 |
@@ -70,33 +70,33 @@ Built by `design/growth/cad/model.py` at commit `d436ca3` (the commit before the
 | hw_exhaust_kf | stainless 304 | 148.0 | 1184 | G49; G114 | 15 |
 | hw_vent_kf | stainless 304 | 125.8 | 1006 | G49; G114; G115; G116 | 15 |
 | hw_drop_kf | stainless 304 | 147.5 | 1180 | G49; G114; G115; G116; G117; G118 | 15 |
-| frame | aluminum 6061 | 2965.5 | 8007 | G70 | 0 |
-| frame_top | aluminum 6061 | 1953.6 | 5275 | G70 | 3 |
+| frame | aluminum 6061 | 2962.8 | 8000 | G70 | 0 |
+| frame_top | aluminum 6061 | 1952.0 | 5270 | G70 | 3 |
 | shelf | aluminum 6061 | 5560.1 | 15012 | G72 | 1 |
-| shelf_screws | stainless 18-8 | 10.9 | not modeled | G70e | 1 |
+| shelf_screws | stainless 18-8 | 11.4 | not modeled | G70e | 1 |
 | deck | aluminum 6061 | 10921.7 | 29489 | G71 | 3 |
-| deck_screws | stainless 18-8 | 20.2 | not modeled | G70f | 3 |
-| gas_panel_posts | aluminum 6061 | 376.4 | 1016 | G70 | 4 |
+| deck_screws | stainless 18-8 | 20.8 | not modeled | G70f | 3 |
+| gas_panel_posts | aluminum 6061 | 376.9 | 1018 | G70 | 4 |
 | gas_panel | aluminum 6061 | 2798.1 | 7555 | G73 | 4 |
-| gas_panel_screws | stainless 18-8 | 4.5 | not modeled | G70e | 4 |
+| gas_panel_screws | stainless 18-8 | 4.7 | not modeled | G70e | 4 |
 | cell_stand | aluminum 6061 | 2581.9 | 6971 | G60 | 5 |
-| cell_stand_screws | stainless 18-8 | 6.9 | not modeled | G60a | 5 |
+| cell_stand_screws | stainless 18-8 | 7.1 | not modeled | G60a | 5 |
 | furnace_riser | aluminum 6061 | 1619.8 | 4373 | G61 | 5 |
-| furnace_riser_screws | stainless 18-8 | 2.9 | not modeled | G70i | 5 |
+| furnace_riser_screws | stainless 18-8 | 3.0 | not modeled | G70i | 5 |
 | furnace_shims | aluminum 6061 | 15.4 | 42 | G61a | 5 |
-| controls_hangers | aluminum 6061 | 431.0 | 1164 | G70b | 3 |
-| controls_hanger_screws | stainless 18-8 | 3.4 | not modeled | G70h | 3 |
+| controls_hangers | aluminum 6061 | 430.8 | 1163 | G70b | 3 |
+| controls_hanger_screws | stainless 18-8 | 3.5 | not modeled | G70h | 3 |
 | controls_box | steel, ANSI 61 gray | 1094.6 | not modeled | G80 | 3 |
-| controls_subpanel | steel, white | 198.9 | not modeled | G80a | 3 |
-| controls_din | steel | 26.9 | not modeled | G80b | 3 |
-| contactors | envelope | 1447.8 | not modeled | G85 | 3 |
-| breakers | envelope | 404.3 | not modeled | G80c | 3 |
-| psu_24v | envelope | 443.1 | not modeled | G82 | 3 |
-| terminal_blocks | envelope | 215.4 | not modeled | G80e | 3 |
+| controls_subpanel | steel, white | 197.8 | not modeled | G80a | 3 |
+| controls_din | steel | 26.3 | not modeled | G80b | 3 |
+| contactors | envelope | 1447.9 | not modeled | G85 | 3 |
+| breakers | envelope | 404.2 | not modeled | G80c | 3 |
+| psu_24v | envelope | 442.5 | not modeled | G82 | 3 |
+| terminal_blocks | envelope | 215.3 | not modeled | G80e | 3 |
 | limit_controllers | envelope | 249.5 | not modeled | G83 | 3 |
 | limit_controller_adapters | envelope | 22.3 | not modeled | G83 | 3 |
-| heater_supply | envelope | 2046.0 | not modeled | G84 | 3 |
-| daq | envelope | 371.1 | not modeled | G81 | 3 |
+| heater_supply | envelope | 2045.9 | not modeled | G84 | 3 |
+| daq | envelope | 447.3 | not modeled | G81 | 3 |
 | daq_screws | stainless 18-8 | 0.5 | not modeled | G81a | 3 |
 | gas_manual_valves | 316 SS, blue handle | 331.7 | not modeled | G87 | 16 |
 | gas_filters | 316L SS | 67.8 | not modeled | G56 | 17 |
@@ -145,7 +145,7 @@ Built by `design/growth/cad/model.py` at commit `d436ca3` (the commit before the
 | robot fork retracts with clearance | pass | 3.3 mm (to gate_adapter at 0 mm out); limit 3.0 mm |
 | preheat tube outlet to carrier | pass | 10.0 mm; limit 5.0 mm |
 | tube O-ring seal kept out of the hot zone | pass | 100.1 mm from the furnace's end cap; limit 80.0 mm |
-| quartz tube runs through the furnace's liner channel and end-cap bores | pass | tube 25.0 mm OD (MTI: +-0.5 mm) in the 26.0 mm liner channel; overlap 0.000 mm3 |
+| quartz tube runs through the furnace's liner channel and end-cap bores | pass | tube 25.0 mm OD (MTI: +-0.5 mm) in the 25.0 mm liner channel; overlap 0.000 mm3 |
 | viewport glass distance from the heater | pass | 96.9 mm; limit 50.0 mm |
 | gate seal distance from the heater | pass | 237.1 mm; limit 60.0 mm |
 | stage passes the cross bore | pass | 3.1 mm radial (widest 54.0 mm); limit 3.0 mm |
@@ -155,7 +155,7 @@ Built by `design/growth/cad/model.py` at commit `d436ca3` (the commit before the
 | frame: tapped joints engage at least one diameter and stop 0.5 mm short of the thread bottom | pass | 22 joints, min engagement 7.0 mm |
 | frame: furnace feet on shims that can set the tube axis +-4.5 mm | pass | shim 4.80 mm under each foot (range 0 to 9 mm) |
 | frame: furnace platform fits the left deck plate's offcut (349 x 610 mm, G71) | pass | 338.0 x 378.0 mm |
-| frame: no overlap inside the frame's multi-solid parts (rails, brackets, nuts, screws, feet) | pass | 463 touching or near pairs tested |
+| frame: no overlap inside the frame's multi-solid parts (rails, brackets, nuts, screws, feet) | pass | 475 touching or near pairs tested |
 | frame: rail lengths are McMaster cut steps (0.25 cm) | pass | 27 rails |
 | Params agree with the library parts (cross, adapters, nipple, pump, stage frame) | pass | 9 numbers agree |
 | exhaust bellows: route as long as the hose, no bend tighter than MH-QF-B24's single static bend | pass | tightest centerline radius 104.1 mm, limit 81.0 (Leybold DN25 rule; 121.0 for repeated flexing); 609.6 mm along the route for the 609.6 mm hose (neither stretched nor compressed), bow 34.4 mm, drop 545.4, offset 162.1 |
@@ -166,7 +166,7 @@ Built by `design/growth/cad/model.py` at commit `d436ca3` (the commit before the
 | -CM-2 switch, boot and cable bend room above V1 and V2 (96 mm, 2 valves) | pass | clear |
 | limit controllers with their E53-COV17 terminal covers (72.1 mm behind the door's face) clear | pass | clear |
 | heater supply Z20-10-U rear keep-out clear (55 mm x 70 wide x 89.5 tall) | pass | clear |
-| heater supply Z20-10-U knob room clear (12 mm x 70 wide x 89.5 tall) | pass | clear |
+| heater supply Z20-10-U knob room clear (11.3 mm x 70 wide x 89.5 tall) | pass | clear |
 | planted fault found: -x bolts on a 17.272 grip through the 19.05 rotatable ring | pass | 1298 mm3 bolt/cross overlap |
 | planted fault found: studs drawn at a 5.41 tap drill in the 5.367 holes | pass | 9.9 mm3 with the fault, 0.000 mm3 as built |
 | planted fault found: inlet KF40 ring and clamp 0.3 mm into the adapter's face | pass | 181.60 mm3 with the fault, 0.000 mm3 as built |

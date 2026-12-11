@@ -1,6 +1,6 @@
 {
   "generated_utc": "2026-12-11T02:51:21Z",
-  "git_commit": "79cb3ee9d5f7beb27c75a74a2ef3ccfa3c11629c",
+  "git_commit": "bd86ead6e189d406f764c75fac5070b0c2dfeac6",
   "git_dirty": false,
   "sources": [
     "design/growth/cad/model.py",
@@ -44,8 +44,8 @@
     },
     {
       "path": "growth_module.step.gz",
-      "bytes": 23300301,
-      "sha256": "4cace6e372467ff1c106cab48b578a2a8a06033803fd0219b58c5e1b3072b871"
+      "bytes": 27447658,
+      "sha256": "de6986d45d98de35b7fccb78c7f1b34bfef3dda3a7ffab2e477d7380a079ad76"
     },
     {
       "path": "parts.txt",
@@ -54,9 +54,9 @@
     },
     {
       "path": "report.md",
-      "bytes": 13331,
-      "sha256": "a38dd0a11289c575f4ff3554355c70254a24ee6edd7f4f866bc362e579b88ea3"
+      "bytes": 13333,
+      "sha256": "a005bf455ee1ec0ca38cba15057cad0a2af0380a9666e8b5ad6c238335604641"
     }
   ],
-  "rewritten": "manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at f6e5b7a: since 8f9a405 the sources changed only in cad/library/MANUAL_DOWNLOADS.md (documentation); the HeatWave 102746 part's own regenerated outputs (12 files: its out/ folder and its render.png), which the models do not read"
+  "rewritten": "manifest rewritten at bd86ead (issue 48): report.md, parts.txt, growth_module.step.gz and the gas cut list and wrench table regenerated with the recorded commands (CNT_VENDOR_CAD=off): 33 checks pass, 8911 pairs with no overlap, 80 nuts with wrench access; bench_turntable_still.png is kept (the library parts in view moved at most 0.70 mm, the legs are unchanged at 677.5 mm) and fidelity_frame_controls.md is kept as fidelity task 3's record (the issue 48 vendor table supersedes it); earlier: manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at f6e5b7a: since 8f9a405 the sources changed only in cad/library/MANUAL_DOWNLOADS.md (documentation); the HeatWave 102746 part's own regenerated outputs (12 files: its out/ folder and its render.png), which the models do not read"
 }
