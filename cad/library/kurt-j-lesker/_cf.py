@@ -455,7 +455,7 @@ def hex_bolt(size: str, length: float, unthreaded: float) -> cq.Workplane:
     then the threaded length at the cosmetic thread diameter with a 45 degree point chamfer."""
     h = HARDWARE[size]
     head = hex_prism(h["head_af"], -h["head_h"], 0.0, top=False, bottom=h["chamfer"])
-    c = 0.4
+    c = 0.254                       # point chamfer 0.010 in. (Lesker's VacuCAD STEPs of both bolt sets; was 0.4)
     shank = _rev([(0, 0), (h["d"] / 2, 0), (h["d"] / 2, unthreaded), (h["thread_d"] / 2, unthreaded),
                   (h["thread_d"] / 2, length - c), (h["thread_d"] / 2 - c, length), (0, length)])
     return head.union(shank)

@@ -417,6 +417,10 @@ def fidelity_rows(y: dict) -> tuple[list[dict], str]:
     (one row, or feature name -> row or text), and a sentence (waveshare/PI5-CASE-DIN-RAIL-B). The reference value is
     drawing_mm, else published_mm, so both spellings read the same."""
     f = y.get("fidelity")
+    if isinstance(f, dict):                # issue 48: old rows under fidelity.checks; the new gate keys are not rows
+        f = f["checks"] if "checks" in f else (
+            {k: v for k, v in f.items() if k not in ("dimension_checks", "exceptions", "mating_faces", "scores_file")}
+            or None)
     rows, text = [], ""
     if isinstance(f, list):
         rows = [dict(q) for q in f if isinstance(q, dict)]

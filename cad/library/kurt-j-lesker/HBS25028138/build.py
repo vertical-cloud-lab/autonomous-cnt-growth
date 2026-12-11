@@ -45,12 +45,18 @@ def hexagon(af: float, z0: float, z1: float) -> cq.Workplane:
     return cq.Workplane("XY").polygon(6, af / math.cos(math.pi / 6)).extrude(z1 - z0).translate((0, 0, z0))
 
 
+HEAD_TURN = 5.89                        # head clocked as on Lesker's VacuCAD STEP (cosmetic; issue 48)
+
+
 def bolt(length: float = LEN) -> cq.Workplane:
-    return CF.hex_bolt(THREAD, length, PLAIN)
+    return CF.hex_bolt(THREAD, length, PLAIN).rotate((0, 0, 0), (0, 0, 1), HEAD_TURN)
+
+
+NUT_TURN = 5.43                         # nut clocked from the head as on Lesker's VacuCAD STEP (cosmetic; issue 48)
 
 
 def nut(z: float) -> cq.Workplane:
-    return CF.hex_nut(THREAD, z)
+    return CF.hex_nut(THREAD, z, turn=NUT_TURN)
 
 
 def washer(z: float) -> cq.Workplane:

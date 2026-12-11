@@ -9,7 +9,7 @@ frame: "+Z from the head toward the tip; origin at the bearing face under the he
 vendor_cad: {terms: "No STEP link found on the item page (2026-12-10); drawn from the standard.", files: []}
 reconstruction:
   - {feature: "thread and length", source: "Thorlabs item title", confidence: "high"}
-  - {feature: "head and socket", source: "ASME B18.3 1/4-20: head 9.53 x 6.35, 3/16 in. hex (agent-applied; the text said 5/32, the No. 10 size, while the model drew 3/16)", confidence: "medium"}
+  - {feature: "head and socket", source: "ASME B18.3 1/4-20: head 9.525 x 6.35, 3/16 in. hex (agent-applied; the text said 5/32, the No. 10 size, while the model drew 3/16)", confidence: "medium"}
 datums:
   head_bearing: {origin: [0, 0, 0], normal: [0, 0, -1]}
 fidelity:
@@ -25,14 +25,15 @@ fidelity:
       source: "Thorlabs item title (1/2 in.)"
       measure: {plane_gap: {normal: [0, 0, 1], near: [[4.0, 0, 0.0], [0, 0, 12.7]]}}
     - name: head diameter
-      stated_mm: 9.525
-      tol_mm: 0.254
-      source: "ASME B18.3 Table 1, 1/4 in.: head diameter 0.375 in. max, 0.365 in. min"
+      stated_mm: 9.398
+      tol_mm: 0.127
+      source: "ASME B18.3 Table 1, 1/4 in.: head diameter 0.375 in. max, 0.365 in. min (as tabulated in fastener references; the standard is paywalled and was not opened)"
+      note: "Midpoint 0.370 in. and half the range, the rule group C used for SH25S075. The model drew 9.53, 0.005 mm over the maximum; build.py now draws 9.525 (issue 48)."
       measure: {cyl_d: {near: [4.76, 0, -3], axis: [0, 0, 1]}}
     - name: head height
-      stated_mm: 6.35
-      tol_mm: 0.152
-      source: "ASME B18.3 Table 1, 1/4 in.: head height 0.250 in. max, 0.244 in. min"
+      stated_mm: 6.2738
+      tol_mm: 0.0762
+      source: "ASME B18.3 Table 1, 1/4 in.: head height 0.250 in. max, 0.244 in. min (as tabulated in fastener references)"
       measure: {bbox: {axis: z, region: [-10, 10, -10, 10, -10, 0]}}
     - name: hex socket across flats (3/16 in.)
       stated_mm: 4.7625

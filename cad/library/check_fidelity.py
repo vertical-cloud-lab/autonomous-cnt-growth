@@ -334,7 +334,7 @@ def table(rows: list[dict], gates: dict = F.GATES) -> str:
         s = r.get("surface") or {}
         mm = r["mating"]
         txt = "; ".join(r["misses"] + r["excused"])
-        out.append(f"| {name} | {r['status']} | {_f(mm['worst'])} | {mm['matched']} of {mm['n']}"
+        out.append(f"| {name} | {r['status']} | {_f(mm.get('worst_gated', mm['worst']))} | {mm['matched']} of {mm['n']}"
                    + (f" ({len(mm['excepted'])} excepted)" if mm["excepted"] else "") + f" | {_f(r['envelope']['worst'])} | "
                    + (f"{_f(s['mating']['max'])} / {_f(s['other']['max'])} | {_f(s['all']['rms'])}" if s else " | ")
                    + f" | {_f(r['volume']['pct'], 2)} | {txt[:400]} |")
