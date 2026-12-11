@@ -90,6 +90,23 @@ def racks(stroke: float) -> cq.Workplane:
     return out
 
 
+def vendor():
+    """Robotiq's file in the part frame without the four M5 x 25 mounting screws it draws in the base (issue 48: they
+    are HND-SCREW-KIT hardware, not the gripper, and their tips made the file's box 4.9 mm deeper); used by
+    check_fidelity.py. None when the file is not cached."""
+    v = L.vendor_shape(HERE)
+    if v is None:
+        return None
+    keep = []
+    for x in v.vals():
+        for sol in (x.Solids() if hasattr(x, "Solids") else []):
+            bb = sol.BoundingBox()
+            if bb.zmin < -4.0 and bb.xlen < 9.0 and bb.ylen < 9.0:     # a mounting screw (8.5 head, tip at z -4.9)
+                continue
+            keep.append(sol)
+    return cq.Workplane("XY").add(cq.Compound.makeCompound(keep))
+
+
 def drawing(stroke: float | None = None) -> cq.Workplane:
     s = body()
     # slots in the housing for the racks, then the racks themselves
