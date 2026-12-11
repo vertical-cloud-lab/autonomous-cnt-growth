@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T09:07:29Z",
-  "git_commit": "e31728eddcb74f2899d8fffafd1c277cc04614b9",
+  "generated_utc": "2026-12-11T09:07:39Z",
+  "git_commit": "b2bbd892fe63332caf732bcfc0373910bbc03a98",
   "git_dirty": false,
   "sources": [],
   "command": "cd simulation/forest-mechanics && PYTHONPATH=. python validation/run_validation.py && python cases/calibrate.py && python validation/chain_checks.py && python cases/indent_lu2012.py && python cases/sizing.py && python cases/bending.py && python cases/poelma2014_check.py && python cases/cyclic_pathak2013.py",
