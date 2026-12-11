@@ -513,7 +513,7 @@ All are labeled "simulation". Each figure's numbers are in the CSV/JSON beside i
 
 | File | What |
 |---|---|
-| [`out/figures/validation_parity.png`](out/figures/validation_parity.png) | four mechanisms against four data sets |
+| [`out/figures/validation_parity.png`](out/figures/validation_parity.png) | five mechanisms against four data sets, with the validation table's scores |
 | [`out/figures/dose_vs_preheat.png`](out/figures/dose_vs_preheat.png) | species leaving the tube against preheat setting, with Plata's measured range |
 | [`out/figures/axial_profiles.png`](out/figures/axial_profiles.png) | temperature and species along the gas path at 750 and 900 C |
 | [`out/figures/cfd_readings.png`](out/figures/cfd_readings.png) | four readings of run 2's field against flow |
@@ -591,8 +591,8 @@ cd ../../.. && python .claude/skills/provenance/scripts/manifest.py check simula
 - Norinaga-Deutschmann: the published file cannot be integrated as it stands (five reactions dropped,
   see "Mechanisms"); how DETCHEM integrates them is not documented. Its O-free chemistry rules it out
   for the water and O2 cases.
-- Rerun on run 2's next `profiles.csv` version and cell cases (done for version 1.1 and the base and
-  purge cells). The cell result rests on mean exposure times; run 2's parcel-by-parcel histories
+- Rerun on run 2's next `profiles.csv` version and cell cases (done for version 1.1, the base and
+  purge cells, and its tube mesh, wall-shape and gravity variants). The cell result rests on mean exposure times; run 2's parcel-by-parcel histories
   would test the stirred-cell reading.
 - The thermal blocks inside the tube are not modeled.
 - The benzene underprediction at 710 to 770 C (all mechanisms) is unexplained. Deposition and wall

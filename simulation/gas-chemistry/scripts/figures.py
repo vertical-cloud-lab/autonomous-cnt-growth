@@ -61,11 +61,23 @@ def fig_validation():
             y = [p["model"] for p in pts]
             ax.scatter(x, y, s=22, color=style.C[i], edgecolor="white", linewidth=0.6, zorder=3,
                        label=lab if mech == "creck" else None)
-            meds.append(f"{k} {np.median(np.abs([p['log10_ratio'] for p in pts])):.2f}")
+            # the README table's score: per species the median |log10|, then the median over species
+            sm = data[k]["summary"][mech]
+            if k == "V2":
+                meds.append("V2 not scored (see README)")
+            elif k == "V3":
+                meds.append(f"V3 {sm['zones 15 cm']['_all']['median_abs_log10']:.2f} / "
+                            f"{sm['zones 30 cm']['_all']['median_abs_log10']:.2f} (15 / 30 cm)")
+            elif k == "V4":
+                v4 = [x["_all"]["median_abs_log10"] for v, x in sm.items() if "L 60 cm" in v]
+                meds.append(f"V4 {min(v4):.2f} to {max(v4):.2f}")
+            else:
+                meds.append(f"{k} {sm[var]['_all']['median_abs_log10']:.2f}")
         ax.set_xscale("log"); ax.set_yscale("log")
         ax.set_xlim(*lim); ax.set_ylim(*lim)
         ax.set_title(style.MECH_NAME[mech], loc="left")
-        ax.text(0.03, 0.97, "median |log10(model/measured)|\n" + "\n".join(meds), transform=ax.transAxes,
+        ax.text(0.03, 0.97, "median over species of each species'\nmedian |log10(model/measured)|\n" + "\n".join(meds),
+                transform=ax.transAxes,
                 va="top", fontsize=8.5, color=style.INK2)
         ax.set_xlabel("measured mole fraction")
     axs[0].set_ylabel("model mole fraction")
