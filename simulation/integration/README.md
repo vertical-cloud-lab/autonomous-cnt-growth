@@ -14,7 +14,7 @@ never `fail`, and every decision row this pass added is proposed, not accepted.
 
 | Record | What changed |
 |---|---|
-| [`requirements/requirements.yaml`](../../requirements/requirements.yaml) | The runs' results as notes on REQ-301, 302, 304, 305, 308, 310, 311, 312, 401, 403, 404, 405, 501, 504, 505, 506, 507, 913, 931, 932; notes headed "Integration cross-check" on REQ-301, 302, 306, 310, 312, 401, 404, 405, 407, 504, 505 (21 existing requirements changed); REQ-301 and REQ-304 `not verified`; new REQ-314 (gas analysis), REQ-407 (mass during infiltration), REQ-951 (bench stiffness and anchoring) |
+| [`requirements/requirements.yaml`](../../requirements/requirements.yaml) | The runs' results as notes on REQ-301, 302, 304, 305, 308, 310, 311, 312, 401, 403, 404, 405, 501, 504, 505, 506, 507, 913, 931, 932; notes headed "Integration cross-check" on REQ-301, 302, 306, 310, 312, 401, 404, 405, 407, 504, 505 (21 existing requirements changed); REQ-301, REQ-304 and REQ-310 `not verified`; new REQ-314 (gas analysis), REQ-407 (mass during infiltration), REQ-951 (bench stiffness and anchoring) |
 | [`requirements/risks.csv`](../../requirements/risks.csv) | New RISK-312, 313, 314, 315, 525, 526, 527, 601, 602, 925, 926; updated RISK-303, 304, 402, 403, 912, 919 |
 | [`decisions/decisions.csv`](../../decisions/decisions.csv) | Proposed DEC-328 to 334, DEC-411, 412, DEC-524, DEC-608 to 613, DEC-957, DEC-986 (run 7's proposed DEC-410 and 411 became DEC-411 and 412, since DEC-410 was taken) |
 | [`requirements/questions.yaml`](../../requirements/questions.yaml) | Notes on SQ-01 and SQ-31; SQ-07's measurement and `only_this_instrument` from run 7 |
@@ -123,4 +123,5 @@ instrument: design progression" (all unlisted):
 | 8, reactive MD | [lNUyHCY8pFQ](https://www.youtube.com/watch?v=lNUyHCY8pFQ) |
 | 9, mesoscale | [oWmeqKw5QAw](https://www.youtube.com/watch?v=oWmeqKw5QAw), [MVv_7O3JWuM](https://www.youtube.com/watch?v=MVv_7O3JWuM) |
 | 10, validation data | [-cetVXF_L0I](https://www.youtube.com/watch?v=-cetVXF_L0I) (only this one; run 10's README explains the older upload) |
+| 11, machine-learned potentials (still running during this pass; ids from its commit messages) | [FOtW2JpmjLY](https://www.youtube.com/watch?v=FOtW2JpmjLY), [IDQ7El2zPKY](https://www.youtube.com/watch?v=IDQ7El2zPKY) |
 | Integration: results reel | [Ny7ET-ujzeM](https://www.youtube.com/watch?v=Ny7ET-ujzeM), 101 s, made by [`reel/make_reel.py`](reel/make_reel.py) from the runs' committed figures (poster: [`reel/out/poster.png`](reel/out/poster.png)); the MP4 (16 MB) is not committed and the script remakes it |
