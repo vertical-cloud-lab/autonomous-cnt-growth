@@ -4,6 +4,102 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-11: Lesker VacuCAD files downloaded signed in and compared, issue 45 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48740349176))
+
+- **Asked for:** [issue 45](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/45): download the
+  Kurt J. Lesker VacuCAD files (STP, and DXF where offered) for the 39 Lesker parts in `cad/library/MANUAL_DOWNLOADS.md`,
+  signed in with Sterling's account in a plain headed browser driven by `xdotool`. Register them in `part.yaml`, compare
+  every reconstruction with them, fix any mating feature off by more than 1 %, and hand the files to Sterling only as an
+  age-encrypted pre-release.
+- **State:** done; every reading below is agent-proposed and waits for Sterling.
+- **Downloads:**
+  - Headed Chrome on Xvfb, with its own profile in /tmp, through the CubXL Pi tunnel (exit network: AS6510 Brigham
+    Young University). Driven only by `xdotool`, with the page read from screenshots by OCR; no CDP, no Playwright,
+    no stealth. Scripts and lessons are in `scripts/lesker_vacucad/`.
+  - Signed in once, with no captcha. The dashboard redirect looped, but the session held.
+  - **64 files for 34 of 39 parts** (34 STP, 30 DXF), one part at a time, 4 to 7 s apart, between 08:00 and 08:28 UTC.
+  - Five part pages offer no VacuCAD file: ASVQF25-24DC, KJL275808, MH-QF-B24, HCUU2528-175S4 and HSS25028125P-7.
+  - The real part pages for VPZL-275Q and VZCUA38 were found and their links fixed.
+- **Handed over:** the pre-release `vendor-cad-lesker-20261211` carries one asset, the tar of /tmp/lesker encrypted
+  with age v1.3.2 to Sterling's key. Its sha256 is `4e109d5f8c32f12ec774980214dd3e4b3878f36463cb138e2b7f11bc3281128b`
+  (17,535,352 bytes). Nothing unencrypted left the runner. `cad/library/MANUAL_DOWNLOADS.md` gives each part's status.
+- **Registered:** all 64 files are in their `part.yaml` `vendor_cad.files`, each with name and sha256:
+  - Every STP has `to_part_frame`. DXFs are listed by hash only (`kind: 2D drawing`).
+  - The terms quote Lesker's Use Limitation.
+  - The `cad_source.vendor_step` lines now say what was downloaded or that none is offered.
+  - The 64 hashes match the download log and the cached files.
+- **Tools changed:**
+  - `libcad.py` reads a STEP's free shapes through XDE, because Lesker's files list every component twice, and
+    skips 2D entries.
+  - `register_vendor_cache.py` takes an extra manifest, 2D entries, terms and notes, `--whole` and `build_kwargs`.
+  - `fetch_vendor_cad.py` passes over entries with no URL.
+  - `check_fidelity.py` handles a surface file that carries a stray solid (CV0150SVQF).
+  - The new `check_mating.py` matches every cylinder of 1 mm radius or more and every knife-edge tip between the
+    maker's file and ours: radius within 1 %, axis within 1 % of the radius.
+  - `vendor_table.py` has the new mating column.
+  - `kf_recon/write_part_yaml.py` now carries `fidelity_note` and the source line through, so a re-run no longer
+    drops them.
+  - `libcad.vendor_shape()` caches each imported file per process. It is a speedup only: a model that rebuilds its
+    parts (the growth model's 41-step load path) now imports and hashes each file once.
+  - A `part.yaml` file entry can carry `fidelity_only: "<why>"`. `build("auto")` then keeps the reconstruction,
+    as it does for `surfaces_only`, while `check_fidelity.py` and `check_mating.py` still compare the file.
+    `register_vendor_cache.py` keeps both flags on re-registration.
+- **Found:**
+  - 34 parts compared: 31 pass, 3 explained, 0 fail. The 3 explained are AGV0250PVIF (air fittings and a closed
+    body in the file), QF25-100-C (a simplified channel) and QF50-200-SRV (the O-ring at its free ID).
+  - The whole table now has 64 parts: 54 pass, 5 explained, 0 fail and 5 not compared
+    (`design/integrated/fidelity/vendor_vs_reconstruction.md`).
+  - Mating features over 1 %: four, each in Lesker's file or an open question, so no reconstruction geometry was
+    changed:
+    - QF50XQF40's file is 3.30 mm shorter than its drawing and spec table.
+    - QF40-150-C's groove bottom would sit inside the KF40 flange rim.
+    - VZCUA38 is a generic gasket, with its ID 2.19 mm under the part page.
+    - QF25-100-C is a channel with no V-groove.
+  - Non-mating differences, left as they are:
+    - The CF parts' leak-check groove is 0.31 mm larger in radius in Lesker's files.
+    - Bolt-hole chamfers.
+    - Lesker draws the -SRV O-rings at their free ID.
+    - The AGV's tapped holes are at the minor diameter.
+    - C41411000's heights (Table 2 against the file) and an internal recess.
+    - Thread and fitting detail.
+- **Models with Lesker's files standing in:** the growth model's interference check failed on 21 pairs, every KF
+  joint and the ISO63 gate ring, with overlaps of 160 to 1900 mm3. Lesker's rings are drawn as sold, with round
+  O-rings, and QF40-150-C's groove sits inside the flange rims. With nine files flagged, one pair was left: the
+  KF16 clamp QF16-075-C is drawn fully closed, so in a made-up joint its groove flanks sit about 0.55 mm (radially)
+  inside both flanges, 35 mm3 each. `check_mating.py` counts cylinders and knife-edge tips, not cone flanks, so only
+  the overlap check could see it.
+  - Ten files are now marked `fidelity_only` (DEC-986, agent-proposed): the four -SRV rings, QF63-SAVR, QF16-075-C,
+    QF40-150-C, QF25-100-C, VZCUA38 and QF50XQF40.
+  - The other 23 stand in. CV0150SVQF is surfaces only, so its reconstruction stays in the models too.
+- **Decided (working):**
+  - Where the default build follows a published drawing and Lesker's file differs, compare a CAD-true variant
+    (`build_kwargs`) and keep the default: C41411000, QF50XQF40, and the rings as sold.
+  - Committed text gives differences from Lesker's files, never sizes taken from them (as in PR 40).
+  - The mating column is filled for the Lesker rows only.
+  - The questions for Lesker went to `outreach/growth/kurt-j-lesker-vacucad-questions.txt`, not
+    `outreach/vendors/`, which holds issue 9's capability inquiries and is checked against that format.
+  - Eight output manifests were rewritten at 79cb3ee with the reason, as PR 40 did. They were stale because
+    `cad/library` changed, but no `build.py` changed and those outputs are made with `CNT_VENDOR_CAD=off`.
+- **Checks:** `check_all.py` at c3b6940 (11:46 to 12:30 UTC, with the Lesker files cached, so `build("auto")` used the
+  23 that stand in): exit 0, 40 pass and 1 skipped (the `cntctl` tests: pytest, jsonschema and event-model aren't
+  installed on the runner).
+  - Covered: growth 33 of 33, in-situ, mechanical, robotics (8 checks), safety, both assembly replays, the
+    interfaces, every BOM against its model's parts list, the trace, the vendors check, the memo quotes and all
+    19 output manifests.
+  - Fixed on the way:
+    - the growth overlaps (the `fidelity_only` flags);
+    - `trimesh` and `python-fcl` installed in /tmp/cadvenv for the robotics model;
+    - the questions draft moved out of `outreach/vendors/`;
+    - the eight manifests rewritten.
+- **Unsure / blocked:** Lesker's answers to `outreach/growth/kurt-j-lesker-vacucad-questions.txt` (a draft, for
+  Sterling to send).
+- **Next:**
+  - Sterling decrypts the release in his local session and adds the files to `vertical-cloud-lab/cnt-vendor-cad`.
+  - He accepts or changes DEC-986 (which Lesker files stand in for the models) and sends the Lesker questions draft.
+  - Decide whether to adopt Lesker's leak-check groove size in `_cf.py`.
+- **Time:** agent about 4.7 h: 0.9 h downloads and release, 2 h registration and fidelity, 1.3 h model checks and
+  fixes, 0.5 h records.
+
 ## 2026-12-11: integration pass of the 18 reconstruction runs, PR 40 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48671291126))
 
 - **Asked for:** Sterling's "Integration pass for the 18 reconstructions" comment on PR 40: register the private
