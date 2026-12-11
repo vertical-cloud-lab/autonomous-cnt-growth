@@ -32,6 +32,15 @@ Could you tell us:
    cost, and can raw data be exported in an open format?
 5. Where it is made, and whether you can quote delivery to Provo, Utah, with duties included.
 6. Whether STEP models and dimensioned drawings are available.
+7. We're designing around your OTF-1200X-S with the 1 in. quartz tube (TQ25D1000) as a gas preheater
+   at 750 to 850 °C, with about 1,200 sccm of argon, hydrogen and ethylene. Your page limits the flow
+   to "<200 SCCM" to reduce thermal shock to the tube. Is the limit for the tube itself, its end
+   seals, or cold gas entering a hot tube? Would starting the flow before heating, or ramping it,
+   allow 1,200 sccm? Our estimate is at most about 40 K across the tube wall at 1,200 sccm, and
+   about 2.8 MPa of stress for a sudden cold-gas step.
+8. The manual for this furnace family advises against flammable gas in the tube. Which of your
+   furnace packages, if any, do you support for hydrogen and ethylene at one atmosphere, and with
+   what safety parts?
 
 A reply by December 22 would let us use it in the proposal; anything by January 8 still helps.
 

@@ -3,7 +3,8 @@
 
 Where the autonomous CNT growth instrument stands after the kickoff's ten tasks were merged (issue 9,
 2026-12-09), the eleven fidelity runs were integrated (PR 38, 2026-12-10) and the 18 reconstruction runs
-were integrated (PR 40, 2026-12-11). Everything here is a concept: nothing is built, ordered or approved, most numbers are
+were integrated (PR 40, 2026-12-11), and the ten analyses of the simulation wave were integrated (PR 42,
+2026-12-11; [section 3a](#3a-analyses)). Everything here is a concept: nothing is built, ordered or approved, most numbers are
 agent-proposed, and every image is a render, not a photo. The records behind it are
 [`requirements/`](../requirements/), [`bom/cost.md`](../bom/cost.md),
 [`docs/interfaces.md`](interfaces.md) and [`decisions/decisions.csv`](../decisions/decisions.csv).
@@ -65,7 +66,7 @@ merges or drops each one ([`requirements/questions.yaml`](../requirements/questi
 | **Robotics** ([`design/robotics/`](../design/robotics/README.md)) | UR12e-1300 arm on a MiR250 base (MiR's MC250 package), Hand-E gripper, wrist camera, sample hotel, transport pod; one sample's path is planned and checked for reach, collisions, tipping and keep-out | ![robotics](../design/robotics/out/cell_overview.png) | $128,330 to $211,347 |
 | **Control and data** ([`control/`](../control/README.md)) | `cntctl`: recipes as data, an operating envelope a person approves, a supervisor with fault codes, simulated devices so the whole workflow runs on the runner, one run record per run, an exhaustively checked interlock chain | ![control](../control/viz/out/baseline-still.png) | $1,035 to $2,475 |
 | **Safety and facility** ([`design/safety/`](../design/safety/README.md), [`facility/`](../facility/requirements.md)) | Exhausted gas cabinet with restrictive flow orifices, flammable inventory under 200 cu ft, gas detection, a hard-wired safety controller that trips everything, ventilated enclosure | ![safety](../design/safety/out/cad/safety_layout_still.png) | $23,526 to $51,330 |
-| **Simulation** ([`simulation/`](../simulation/plan.md)) | A growth-kinetics model with catalyst termination fitted to 25 published height curves, used to size the in-situ sensor and to test the closed loop; reactor and mesoscale models as hand calculations and supercomputer job scripts | ![simulation](../simulation/growth-kinetics/out/closed_loop.png) | none (compute) |
+| **Simulation** ([`simulation/`](../simulation/plan.md)) | A growth-kinetics model with catalyst termination fitted to 25 published height curves, used to size the in-situ sensor and to test the closed loop; since PR 42, ten analyses (heat, flow, gas chemistry, structure, power, forest mechanics, infiltration, reactive MD, mesoscale, and a library of published data to check them against), summarized in [section 3a](#3a-analyses) | ![simulation](../simulation/growth-kinetics/out/closed_loop.png) | none (compute) |
 
 The robotics line is 58 % of the parts total (high end), almost all of it the MC250 package (a quote
 placeholder). NSF 27-500 excludes general-purpose equipment (II.A.2), so the arm, the base and the
@@ -73,6 +74,34 @@ computers need a reason tied to a measurement, such as moving a forest between g
 test stations without a person touching it ([`proposal/solicitation.md`](../proposal/solicitation.md)).
 The vendor survey and the quote drafts are in [`vendors/`](../vendors/) and
 [`outreach/vendors/`](../outreach/vendors/), ready for Sterling to send.
+
+## 3a. Analyses
+
+The simulation wave of PR 42 (2026-12-11) ran ten analyses on the concept. Every number is from a
+simulation or from published data, not from this instrument, which is not built. How the analyses agree
+with each other and with the published data is in [`simulation/integration/`](../simulation/integration/README.md);
+each run's own README has its inputs, checks and limits.
+
+| Analysis | Key result (simulation) | Validation | What it settles |
+|---|---|---|---|
+| Thermal FEA, run 1 ([CalculiX](../simulation/thermal-fea/README.md)) | Substrate 63, 112 and 171 K below the heater's thermocouple at 550, 750 and 950 C set points; heater 50, 82 and 124 W; Kodial glass 8.3 to 13.3 MPa against a 4 to 6 MPa allowable, sapphire under 3 % of its strength; PEEK connector 110 C (144 C at 1200 C) | six closed-form cases within 1.25 %; heat balance within 1 %; mesh convergence | REQ-301 not met as drawn (7a item 8); REQ-308's window (item 9); REQ-913 seals pass, PEEK close (item 10) |
+| CFD, run 2 ([OpenFOAM](../simulation/cfd/README.md)) | Preheat residence 0.90 s mean, 0.66 s within 25 K of the set point (0.49 to 0.69 s over the furnace-profile brackets); gas at the cell 38 to 43 C; a feed step at the coupon 50 % at 27 s, 90 % at 134 s; a purged 10 mm sleeve keeps the window's gas below 1e-6 | Graetz heat-up within 1 %; laminar residence-time distribution within 0.01; Taylor-Aris dispersion within 4 %; conservation | REQ-302 bounded (item 1); REQ-304 not met as designed (item 11); REQ-308 deposits (DEC-333) |
+| Gas chemistry, run 3 ([Cantera](../simulation/gas-chemistry/README.md)) | BYU's 750 C hot-wall treatment at a 768 to 809 C setting, Plata's range at 744 to 870 C, three mechanisms within about 10 C; 39 to 77 % of the dosed O2 leaves as CO | four published data sets; CRECK's median error a factor of 1.6 or better, 1.05 to 1.35 on Nessim's and Nakashio's | REQ-302 restated (DEC-330); REQ-314 gas analysis (new); CO hazard (item 17) |
+| Structural, run 4 ([own FE, OpenSees](../simulation/structural/README.md)) | Growth bench first mode 4.0 Hz as designed, 14.2 Hz braced; image motion 9.6 um RMS (4.9 to 20.5) on an upper floor, 0.27 um with the camera carried by the cell | 49 of 49 closed-form checks; OpenSees modes within 0.9 %; hand calculations; mesh within 1.2 % | REQ-951 (new); REQ-401's camera mount (item 12) |
+| Power and utilities, run 5 ([Monte Carlo](../simulation/power-utilities/README.md)) | REQ-310 cycle 41.9 min (P95 45.9; 10.5 % over 45 min); the stage needs 12.9 A for a 750 C substrate, so the 10 A supply stalls at 480 C; chiller 200 W or more at 20 C; every circuit under 16 A | stage model within 3.0 % of HeatWave's in-vacuum points; analytic cases; energy books balance | REQ-310 (item 16); G84 (item 13); seven circuits (DEC-986); IF-13 |
+| Forest mechanics, run 6 ([FE](../simulation/forest-mechanics/README.md)) | Buckling onset within the 1 N and 10 N cells for punches up to 1 mm (soft forests) and 0.5 mm (floating catalyst); 80 % strain on a 1.5 mm dense pillar takes 37 to 70 N | Sneddon, Hertz and Timoshenko within 0.5 %; blind check against Lu 2012's indentation plateau | REQ-505's ranges (item 14) |
+| Infiltration, run 7 ([CVI model](../simulation/infiltration/README.md)) | With the preheater off, forests up to 2 mm fill uniformly (0.9 or more) to about 880 C; with it on, the fill drops below 0.9 above about 850 C; 50 to 155 mg added per cm2 | analytic Thiele profile to 1e-7; Devlin 1990 within 0.5 %; BYU beams left out of the fit within 100 to 270 kg/m3 RMS | REQ-407 (new); preheater off for infiltration (DEC-411); a +/-500 mg balance (DEC-412) |
+| Reactive MD, run 8 ([ReaxFF](../simulation/md/README.md)) | Surface steps on Fe65: C-H scission 0.13 eV (0.09 to 0.17), full dehydrogenation 0.32 eV (0.23 to 0.41), far below the 1.0 to 2.8 eV of forests; the termination mechanism is out of its reach | screen of five force fields against DFT and experiment; Zou 2012's test cases | trends for SQ-01 only (DEC-613) |
+| Mesoscale, run 9 ([LAMMPS mesocnt, termination models](../simulation/mesoscale/README.md)) | Height alone cannot separate a collective stop from a synchronous one; height plus mass at 10 ug does (48 of 48 Monte Carlo runs) | mesocnt against five independent answers (patched build within 3 %; stock 44 times too stiff) | REQ-401's 1 Hz (margin about 8); REQ-404's basis (item 15) |
+| Validation data, run 10 ([library](../simulation/validation-data/README.md)) | 92 published datasets (growth, gas chemistry, heat, mechanics, infiltration, mass) with source, page and reading uncertainty; maker ratings | spot checks against the sources; [`check_datasets.py`](../simulation/validation-data/check_datasets.py) | the 0.1 s preheat precedent (item 1); REQ-401's 1 Hz; REQ-404's conditions |
+
+| | |
+|---|---|
+| ![Run 1, thermal FEA](../simulation/thermal-fea/out/figures/cut_h2ar60_950_bare.png) **Run 1, thermal FEA** ([README](../simulation/thermal-fea/README.md)): the cell at a 950 C set point in 60/40 H2/Ar; right, the cool parts on a 20 to 150 C scale. Simulation | ![Run 2, CFD](../simulation/cfd/figures/tube_exposure.png) **Run 2, CFD** ([README](../simulation/cfd/README.md)): time each gas parcel spends within 25 K of the set point (left) and in the 200 mm heated zone (right), against REQ-302's 1 s. Simulation |
+| ![Run 3, gas chemistry](../simulation/gas-chemistry/out/figures/dose_vs_preheat.png) **Run 3, gas chemistry** ([README](../simulation/gas-chemistry/README.md)): species leaving the preheater against its setting, with the range Plata measured. Simulation | ![Run 4, structural](../simulation/structural/out/fig_options.png) **Run 4, structural** ([README](../simulation/structural/README.md)): the growth bench's first mode and gate stiffness for each bracing option. Simulation |
+| ![Run 5, power and utilities](../simulation/power-utilities/figures/fig_monte_carlo.png) **Run 5, power and utilities** ([README](../simulation/power-utilities/README.md)): Monte Carlo of the REQ-310 cycle, the day's energy, heat to the room and to the cooling water. Simulation | ![Run 6, forest mechanics](../simulation/forest-mechanics/figures/indent_lu2012.png) **Run 6, forest mechanics** ([README](../simulation/forest-mechanics/README.md)): blind check: a forest model fitted to compression only, indented with a 100 um flat punch, against Lu 2012's plateau. Simulation |
+| ![Run 7, infiltration](../simulation/infiltration/out/fig_fill_map.png) **Run 7, infiltration** ([README](../simulation/infiltration/README.md)): how full the forest is when its top seals, by forest height and temperature, with the preheater on and off. Simulation | ![Run 8, reactive MD](../simulation/md/runner/out/fig_arrhenius.png) **Run 8, reactive MD** ([README](../simulation/md/README.md)): apparent activation energies of the surface steps on an Fe65 particle (ReaxFF; trends only). Simulation |
+| ![Run 9, mesoscale](../simulation/mesoscale/out/termination/discrimination.png) **Run 9, mesoscale** ([README](../simulation/mesoscale/README.md)): which termination hypotheses height alone, and height plus mass, can tell apart. Simulation | ![Run 10, validation data](../simulation/validation-data/growth/out/hart2006_insitu_kinetics.png) **Run 10, validation data** ([README](../simulation/validation-data/README.md)): one of the 92 checked datasets: Hart's in-situ height curves, digitized. Published data |
 
 ## 4. Cost and the MRI request
 
@@ -155,7 +184,8 @@ fixed at integration, and 13 need a decision before design freeze. In short:
 The eleven fidelity runs of 2026-12-10 replaced placeholders with real parts. Seven results conflict
 with a requirement, a maker's own limits or another subsystem. Each is written up below with its options
 and what they cost; none is decided here. Prices come from the BOMs, and "no price yet" means no source
-gives one.
+gives one. The simulation wave of 2026-12-11 (PR 42, [section 3a](#3a-analyses)) bounded item 1 and added items
+8 to 17; their numbers are simulation, not measurement, and each names the test that would settle it.
 
 1. **Preheat residence (REQ-302) against the MTI furnace.** REQ-302 asks for at least 1 s of residence
    at 1200 sccm. The MTI OTF-1200X-S (G1) heats 200 mm of the 20.5 mm ID TQ25D1000 tube (G2), or
@@ -173,10 +203,28 @@ gives one.
    - a revised REQ-302 (its 1 s is agent-proposed): no cost, but SQ-31 assumes the gas reaches the set
      preheat temperature, so the number should come from Rob.
 
-   With any of them, the "<200 SCCM" limit stands until MTI answers (no draft yet) or POC-301 shows the
-   tube survives. POC-301 now measures the exit gas temperature at 1200 and 600 sccm. **Rob** (the number)
+   With any of them, the "<200 SCCM" limit stands until MTI answers (question 7 of the unsent
+   [`outreach/vendors/11-mti.txt`](../outreach/vendors/11-mti.txt)) or POC-301 shows the tube survives
+   (run 2: the gas-driven thermal stress is below 3 MPa even for a sudden cold-gas step, so the gas flow alone
+   does not explain the limit). POC-301 now measures the exit gas temperature at 1200 and 600 sccm. **Rob** (the number)
    **and Sterling** (the hardware). Records: [`requirements/requirements.yaml:202`](../requirements/requirements.yaml),
    [`requirements/risks.csv:14`](../requirements/risks.csv), [`design/growth/poc/POC-301-decoupled-growth/README.md:68`](../design/growth/poc/POC-301-decoupled-growth/README.md)
+
+   **Bounded by the simulation wave (PR 42; simulation and published data).** The 1 s is not what the
+   chemistry needs. At 1200 sccm and a 750 C setting the gas spends 0.90 s on average in the heated zone
+   (CFD, run 2; the hand calculation's 0.88 s), but only 0.66 s within 25 K of the set point (0.49 to 0.69 s
+   over the furnace-profile brackets; 2.5 % of the gas gets 1 s), and it cools to 38 to 43 C before the cell.
+   What the substrate receives is a treatment: the preheater gives the 1200 sccm feed the treatment of BYU's
+   750 C hot-wall recipe at a setting of 768 to 809 C, and Plata's published range at 744 to 870 C (Cantera,
+   run 3; three mechanisms within about 10 C). The published preheat effects used about 0.1 s at 920 to
+   1020 C (run 10), so 0.7 to 0.9 s is more treatment, not less. A 10 C error in the setting moves methane
+   1.6 to 2 times, so the setting's accuracy matters more than the residence. Proposed (DEC-330): replace the
+   1 s with "At 1200 sccm and a setting of 850 C or less, deliver to the substrate at least the gas treatment
+   of BYU's 750 C hot-wall recipe, judged by the measured gas composition (POC-301), with the setting held
+   within 2 C" (5 C as the outer bound, from run 10's literature). It needs no new furnace, tube or lower
+   flow, and the gas analysis (REQ-314) shows whether it is met. Infiltration does not need the 1 s either
+   (run 7). The number is still **Rob's**. Records: [`decisions/decisions.csv:136`](../decisions/decisions.csv),
+   [`simulation/cfd/README.md`](../simulation/cfd/README.md), [`simulation/gas-chemistry/README.md`](../simulation/gas-chemistry/README.md)
 2. **Robot loading of the commercial nanoindenter (KLA G200X, M90).** The G200X is the fallback at-line
    indenter (qty 0, $185,000 to $455,000 from NSF award totals; DEC-519 proposes the model). As sold, its
    lid lifts by hand and the tray lock and thumb screws are manual. At the test position the tray sits
@@ -247,6 +295,124 @@ gives one.
    and the gate) and cutting the furnace's feet (it voids MTI's hardware). Cost: none beyond shop time;
    the deck sits 40 mm lower; REQ-930 is unaffected. Agent-proposed, awaiting **Sterling**. Records:
    [`decisions/decisions.csv:124`](../decisions/decisions.csv), [`design/growth/cad/model.py:101`](../design/growth/cad/model.py)
+8. **Substrate temperature on the stage as drawn (REQ-301, RISK-312).** Two models agree that the stage as
+   drawn misses REQ-301's 5 C. With the 44 x 32 x 1.6 mm quartz carrier the substrate runs 63, 112 and 171 K
+   below the heater's thermocouple at 550, 750 and 950 C set points, most of it across the 1.35 mm gas gap of
+   the button's recess (thermal FEA, run 1); with the coupon 4 mm off center it spans 172 K at a 750 C mean
+   (138 to 190 K over the contact, emissivity and shield brackets) with the button at about 924 C (CFD with
+   conduction, run 2). A 950 C substrate needs the heater at about 1190 C, 10 K under its rating. Options
+   (DEC-331):
+   - accept the offset and calibrate on the coupon at each preheat setting: no cost, but the 5 C uniformity
+     is not met;
+   - center the coupon: 78 K across it; no cost;
+   - a Mo carrier: 5 K across the footprint, but still 138 K low (no price yet);
+   - a carrier or insert that fills the button's recess: 870 to 889 C at a 950 C set point (no price yet);
+   - a 2 in. button with a SiC carrier and the coupon centered: 11 K (7 K over the central 16 mm), which the
+     analyses favor and the thermal FEA has not yet modeled (no price yet).
+
+   POC-302 measures the offset with thermocouples on the carrier's center and edge. **Sterling** (the
+   hardware) and **Rob** (whether a 950 C substrate is needed). Records: [`requirements/requirements.yaml:185`](../requirements/requirements.yaml), [`requirements/risks.csv:16`](../requirements/risks.csv),
+   [`decisions/decisions.csv:137`](../decisions/decisions.csv)
+9. **The side viewport's glass (REQ-308, RISK-313, RISK-303).** The Kodial viewport (G17) sees the stage and
+   carrier, which Lesker's rules for it exclude (no direct thermal radiation; 2 to 3 C/min). In the thermal
+   model it ramps at 8.0 C/min and its rim carries 8.3 MPa of tension steady, 9.3 MPa during the heat-up and
+   13.3 MPa at a 1200 C set point, against a generic long-term allowable of 4 to 6 MPa (run 1). A cracked
+   viewport lets air into a cell with hydrogen in it (RISK-313). Options (DEC-332):
+   - sapphire in the same mount: peak 8.2 MPa, under 3 % of its strength, 1.9 C/min (3.0 C/min on a ramp to
+     a 1200 C set point); no 4.5 in. CF sapphire viewport verified or priced yet;
+   - a loose fused-silica shield disc in front of the Kodial glass: halves the peak to 3.9 to 4.4 MPa, the
+     allowable's low edge, so no margin (no price yet);
+   - a shutter opened only to image: it blocks REQ-308's side view during growth.
+
+   Separately, deposits: 200 sccm across the open 60 mm window leaves it in 63 % of the tube gas, while a
+   purged sleeve of 10 mm bore, 15 to 30 mm long, at 100 to 200 sccm keeps the tube gas below 1e-6 (CFD,
+   run 2). Its cost is a field of about +/-62 mm at the coupon (15 mm sleeve) at a numerical aperture of about
+   0.05, which the camera and pyrometer optics must be checked against (DEC-333, proposed). **Sterling.**
+   Records: [`requirements/requirements.yaml:356`](../requirements/requirements.yaml), [`requirements/risks.csv:17`](../requirements/risks.csv), [`decisions/decisions.csv:138`](../decisions/decisions.csv), [`decisions/decisions.csv:139`](../decisions/decisions.csv)
+10. **The PEEK stage connector (RISK-314, REQ-913).** The stage's PEEK connector (rated 250 C, with a glass
+    transition from 143 C) reaches 110 C at a 950 C set point and 144 C with the heater at 1200 C (run 1).
+    Proposed (DEC-334): two turns of the cooling coil on the stage arm at 40 and 48 mm (about 0.5 m more of the
+    G50 tube), which give 85 and 111 C, add 12 to 24 W to the coil and move the substrate and heater power by
+    under 1 %. The other options are a radiation shield between the stage plate and the connector, or a
+    ceramic-bodied connector (no price yet for either). Every other seal stays at least 150 K inside its
+    rating, coil or no coil, and the gate valve's actuator 30 K. **Sterling.** Records: [`requirements/risks.csv:18`](../requirements/risks.csv),
+    [`decisions/decisions.csv:140`](../decisions/decisions.csv)
+11. **Gas switching at the substrate (REQ-304).** REQ-304 asks for a 10 to 90 % composition step in 5 s
+    (agent-proposed, from a 2 s plug-flow transit). In the CFD (run 2) a feed step reaches the cell 7.1 s after
+    the mass flow controllers at 1200 sccm, then rises at the coupon 10 % at 0.2 s, 50 % at 27 s and 90 % at
+    134 s, because the heater's plume stirs the 1.9 L cell (77 s of flow) like a tank. Options:
+    - deliver the feed onto the coupon (the tube end or a nozzle a few millimeters above it), switch run and
+      vent at the cell, and fill the gas volume around the stage (not modeled; no price yet);
+    - run below about 100 Torr, where the plume stops stirring the cell (a scaling argument, not simulated);
+      the pressure regime is POC-301's to test;
+    - relax REQ-304 to the step the science questions need (SQ-32, SQ-03, SQ-02), if slower steps answer them.
+
+    **Rob** (the step the science needs) and **Sterling** (the hardware). Records: [`requirements/requirements.yaml:274`](../requirements/requirements.yaml)
+12. **The growth bench's stiffness and the camera's mount (REQ-951, REQ-401, IF-20).** As designed, the bench's
+    first mode is 4.0 Hz, a 150 N push moves the substrate 2.08 mm, a 500 N robot collision pinches the quartz
+    tube, the bench tips at 0.28 g or a 432 N push (RISK-926), and floor vibration moves the camera's view of
+    the substrate by 9.6 um RMS on an upper floor (structural, run 4). Proposed (DEC-957): four diagonals,
+    floor anchors, knee braces on the gas panel, 30 x 60 rails under the cell stands, and the camera on a 1 in.
+    post carried by the cell stands on a bracket whose first mode is 55 Hz or more. That gives 14.2 Hz,
+    0.15 mm, 0.31 mm and 0.27 um (0.034 um on a slab). Bracing without moving the camera makes the image
+    worse (15 um). A slab-on-grade room (VC-D) lowers every vibration number about eight times (IF-08). Cost:
+    shop parts, not yet in the growth BOM. **Sterling**, with the room (item 5). Records: [`requirements/requirements.yaml:1672`](../requirements/requirements.yaml),
+    [`requirements/risks.csv:94`](../requirements/risks.csv), [`decisions/decisions.csv:150`](../decisions/decisions.csv)
+13. **The stage heater's supply (G84).** The stage model needs 12.9 A at 9.6 V (124 W DC) to hold a 750 C
+    substrate in the growth gas and 15.9 A for 900 C in He/H2; the 20 V 10 A supply in the BOM stalls at
+    480 C on the REQ-310 recipe (run 5). Run 1's heater powers are in the same range (124 W at a 950 C set
+    point, about 190 W for a 950 C substrate). Proposed (DEC-328): a 20 V 20 A unit of the same family
+    (400 W, about 5.0 A at 100 VAC); the fully specified part, price and lead time are still to find. Whether
+    the button's element takes 16 A is HeatWave's to say (question 3 of the unsent
+    [`outreach/growth/heatwave-102746-stage-heater.txt`](../outreach/growth/heatwave-102746-stage-heater.txt)),
+    and POC-302 measures it. **Sterling.** Records: [`decisions/decisions.csv:134`](../decisions/decisions.csv), [`design/growth/bom.csv`](../design/growth/bom.csv)
+14. **Load-cell ranges for dense forests (REQ-505).** The 1 N and 10 N cells cover buckling onset for flat
+    punches up to 1 mm on soft and LPCVD forests and up to 0.5 mm on floating-catalyst forests (forest
+    mechanics, run 6). Compressing a dense floating-catalyst forest to 80 % strain takes 37 to 70 N on a
+    1.5 mm pillar, and a 2 mm punch on it takes 5 to 23 N, so 10 N does not reach 80 % strain on dense forests
+    wider than about 0.6 mm; at 1 N the 2 mm punch reaches only 0.32 MPa (run 10). With a punch chosen per
+    forest, 20 of 22 measured forests stay within 1 N in situ (run 9). The cells' own stiffness is not on the
+    maker's page (a question in [`design/mechanical/vendor-questions.md`](../design/mechanical/vendor-questions.md)),
+    and it is below the stiffest contacts, so displacement must be read at the punch (RISK-525). Options
+    (DEC-524):
+    - keep 1 N and 10 N and limit dense specimens to about 0.6 mm wide or 50 % strain: no cost;
+    - add a 100 N cell at the at-line station (no price yet);
+    - a punch-selection rule per forest (REQ-504): no hardware;
+    - a second cell of about 10 N in situ for the 1 and 2 mm punches (no price yet).
+
+    **Rob** (which forests need 80 %) and **Sterling**. Records: [`requirements/requirements.yaml:755`](../requirements/requirements.yaml), [`requirements/risks.csv:47`](../requirements/risks.csv), [`decisions/decisions.csv:143`](../decisions/decisions.csv)
+15. **What REQ-404's 10 ug is for (in-situ mass).** The termination models (run 9) separate all six
+    termination hypotheses with mass noise up to about 13 % of the final areal mass per 10 s sample: about
+    390 ug on 1 cm2 for a 1 mm, 0.03 g/cm3 forest grown in 40 min, but about 13 ug for a 100 um, 0.01 g/cm3
+    forest. So 10 ug has a margin of about 40 on millimeter forests and about 1 on thin sparse ones. On Bedewy
+    2011's cold-wall forest the last 50 to 100 s before the plateau add only 4.5 to 7.7 ug per 10 s, and
+    thermobalances shift 0.1 to 1.8 mg when the gas or flow changes (run 10). Options:
+    - keep 10 ug absolute and state the conditions (constant total flow and composition, tared at full flow,
+      blank run subtracted), with POC-IS-02 measuring the ethylene-switch transient;
+    - state the noise relative to the forest's areal mass (13 % per 10 s), which relaxes it for tall forests
+      and tightens it for thin ones.
+
+    Infiltration needs range more than noise (REQ-407, +/-500 mg). **Rob.** Records: [`requirements/requirements.yaml:587`](../requirements/requirements.yaml), [`requirements/requirements.yaml:660`](../requirements/requirements.yaml)
+16. **The REQ-310 cycle and the cell's volume.** With the purge-out of six volumes of IF-12's 2.92 L at
+    1000 sccm Ar and cooling to 50 C for the robot, a run takes 41.9 min (P95 45.9 min; 10.5 % of samples
+    over 45 min; run 5), 40.7 min with the cool and purge-out at 2000 sccm, and 48.7 min with a 4.31 L cell.
+    The records give the cell four volumes (1.9 L in the CFD's fluid domain, 2.92 L in IF-12's text, 4.31 L in
+    the safety calculation and IF-12's table, 1.66 L in `control/envelope.yaml`), and the stage's heat
+    capacity (20 to 35 J/K, agent-proposed) decides most of the cycle (rank correlation +0.80).
+    How runs 1 and 5 compare on the cool-down and the heater is in
+    [`simulation/integration/`](../simulation/integration/README.md). Options (DEC-329): 1000 sccm Ar as in the recipe; 2000 sccm (G26's full scale); pump and
+    backfill (REQ-306). The gripper's pick temperature is question 91. **Rob and Sterling.** Records:
+    [`requirements/requirements.yaml:401`](../requirements/requirements.yaml), [`decisions/decisions.csv:135`](../decisions/decisions.csv), [`docs/interfaces.md`](interfaces.md) (IF-12)
+17. **CO from the O2 mix (IF-14, RISK-925).** With ethylene in the same stream, most of the dosed O2 becomes CO,
+    not water, above about 750 C: 39 to 77 % leaves as CO and 28 to 35 % as water, tens to about 1,500 ppm of
+    CO at 25 to 1000 ppm O2 (Cantera, run 3). So the recipe's water dose is not what reaches the forest, and CO
+    belongs in the hazard review. Options:
+    - burn the O2 in H2 before the ethylene joins (a separate premix path; not drawn, no price yet);
+    - dose water directly (REQ-305; a source not chosen, no price yet);
+    - with either, measure water and CO after the preheater (REQ-314), and a CO monitor at the instrument if
+      EHS asks for one.
+
+    **Sterling**, and BYU EHS for the monitor. Records: [`requirements/risks.csv:93`](../requirements/risks.csv), [`requirements/requirements.yaml:300`](../requirements/requirements.yaml), [`requirements/requirements.yaml:495`](../requirements/requirements.yaml)
 
 ## 8. Open questions for Rob and Brian
 
@@ -280,6 +446,11 @@ Needed first, by the dates in [`proposal/timeline.md`](../proposal/timeline.md):
 12. How many grown and tested forests does the science need, and over what time (the growth design allows about 41 runs a day if the robot keeps up, and the proposal needs a runs-per-year number)? **Rob** (the runs-per-year number with Sterling). Sources: [`design/autonomy.md:313`](../design/autonomy.md), [`design/growth/README.md:246`](../design/growth/README.md), [`proposal/national-priorities.md:183`](../proposal/national-priorities.md)
 13. How sharp is the growth window in your furnace (does height fall off gradually or drop suddenly away from a good recipe), and is the POC-A06 model fair? **Rob.** Sources: [`simulation/plan.md:365`](../simulation/plan.md), [`control/poc-plan.md:238`](../control/poc-plan.md)
 14. Is a molecular dynamics aim worth it for this proposal, or only as a small later effort? **Rob.** Sources: [`simulation/plan.md:358`](../simulation/plan.md), [`meetings/2026-12-08-davis-jensen-debrief/actions.md:46`](../meetings/2026-12-08-davis-jensen-debrief/actions.md)
+    Run 8 (PR 42): a ReaxFF set good enough exists only for trends ([`simulation/md/README.md`](../simulation/md/README.md)).
+    The runner MD gives temperature slopes as ranges (C-H scission 0.13 eV, 95 % interval 0.05 to 0.20 eV;
+    carbon stripped of all its H 0.32 eV, 0.21 to 0.50 eV; first-10-ps adsorption -0.08 eV, -0.18 to 0.00 eV),
+    and 84 runs of 1 ns on ORC (about 440 core-hours) would tighten them. The mechanism question (nucleation,
+    encapsulation) needs the machine-learned potentials (run 11).
 15. What does AIST's automatic reactor do today, does Muroga et al. 2026 change how SQ-03 is pitched, which telecentric system did AIST use for the height curves in your 2015 Nanoscale paper, and what did NSF's Missouri forest robot (award 2026847) achieve? **Rob.** Sources: [`science/questions.md:559`](../science/questions.md), [`vendors/landscape.md:439`](../vendors/landscape.md), [`science/questions.md:564`](../science/questions.md)
 16. Do you or Brian have, or know of, unpublished growth logs, in-reactor indentation or CI-CNT nanoindentation data that could seed or check the models (kept in `private/`)? **Rob and Brian.** Sources: [`science/questions.md:557`](../science/questions.md), [`design/mechanical/literature/review.md:296`](../design/mechanical/literature/review.md), [`design/mechanical/literature/review.md:298`](../design/mechanical/literature/review.md)
 
@@ -395,6 +566,40 @@ beside the comparison of the reconstructions with the makers' own CAD.
     - Macurco's listing (question 79).
     - KLA's isolator question (question 9 of its draft).
     - Enabled Robotics' payload envelope.
+
+### Added at the integration pass of the simulation wave (2026-12-11)
+
+Raised by the ten analyses of PR 42 and not already in section 7a. Nothing has been sent to anyone.
+
+91. What carrier temperature may the robot's fingers pick at? The REQ-310 cycle assumes 50 C; heater off in
+    Ar, the substrate is below 150 C at 15 min and 100 C at 24 min (run 1). **Sterling.** Source:
+    [`simulation/integration/`](../simulation/integration/README.md)
+92. Does infiltration belong in this instrument (question 5)? Run 7 finds that a cold-wall cell with the
+    preheater off fills forests up to 2 mm uniformly to about 880 C, where a hot-wall furnace like BYU's
+    stays uniform only below about 760 to 830 C; the in-situ balance then needs a +/-500 mg range (REQ-407).
+    **Rob.** Source: [`simulation/infiltration/README.md`](../simulation/infiltration/README.md)
+93. The growth bench's floor: will BYU measure the vibration at the chosen spot for a day before the build
+    (IF-08)? On an upper floor at the VC-A limit the camera image moves about eight times more than on a slab.
+    **Rob**, with Facilities.
+94. Will you send the vendor questions the wave added? HeatWave, the button's maximum continuous current
+    (question 3 of [`outreach/growth/heatwave-102746-stage-heater.txt`](../outreach/growth/heatwave-102746-stage-heater.txt));
+    MTI, what its <200 sccm limit protects and its rule against flammable gas (questions 7 and 8 of
+    [`outreach/vendors/11-mti.txt`](../outreach/vendors/11-mti.txt)); Matheson, standard or actual cfm
+    (question 8 of [`outreach/vendors/51-nippon-sanso-matheson.txt`](../outreach/vendors/51-nippon-sanso-matheson.txt));
+    Transducer Techniques, the load cells' stiffness and natural frequency
+    ([`design/mechanical/vendor-questions.md`](../design/mechanical/vendor-questions.md)). **Sterling.**
+95. Run 9 patched LAMMPS's `mesocnt` angle style (force prefactor, restart units, `single()`); its README ends
+    with a draft issue for the LAMMPS developers. Send it? **Sterling.** Source:
+    [`simulation/mesoscale/lammps-patch/README.md`](../simulation/mesoscale/lammps-patch/README.md)
+96. The supercomputer rounds are written and not run: ReaxFF, about 440 core-hours (300 to 560); mesocnt,
+    about 270 core-hours for phase 1 and about 2,300 for phase 2; run 11's MLIP jobs are its own. Start them in
+    an ORC session? **Sterling.** Source: [`simulation/orc/`](../simulation/orc/)
+97. Edison returns 403 to the repository's key, the same answer a made-up key gets, so the key is not
+    accepted (not a network block). Check or renew it? **Sterling.** Source:
+    [`simulation/integration/edison/README.md`](../simulation/integration/edison/README.md)
+98. The upload token can't edit playlists: will you add the simulation wave's videos to "Autonomous CNT growth
+    instrument: design progression"? The ids are in [`simulation/integration/README.md`](../simulation/integration/README.md).
+    **Sterling.**
 
 ### For BYU offices (in unsent drafts)
 

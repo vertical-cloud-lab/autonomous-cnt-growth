@@ -33,6 +33,8 @@ these questions to its nanoindentation and motion drafts rather than sending a s
 
 1. Stainless versions of the GSO-100 and GSO-1K; temperature-compensated range; behavior in dry
    hydrogen and ethylene at room temperature.
+2. The full-scale deflection (or stiffness) and the unloaded natural frequency of the GSO-100 and
+   GSO-1K. (Simulation wave, run 6: they set RISK-525, RISK-526 and REQ-506's frequency range.)
 
 ## TA Instruments (Discovery DMA 850, BOM M91; fidelity task 11)
 
