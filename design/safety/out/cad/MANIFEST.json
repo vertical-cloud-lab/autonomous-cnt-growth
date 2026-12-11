@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T02:49:53Z",
-  "git_commit": "79cb3ee9d5f7beb27c75a74a2ef3ccfa3c11629c",
+  "generated_utc": "2026-12-11T19:38:22Z",
+  "git_commit": "0ac41daf0fae98dd09f4a5f24e9d9f201354b778",
   "git_dirty": false,
   "sources": [
     "design/safety/cad",
@@ -53,7 +53,7 @@
   ],
   "command": "CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/safety/cad/panel.py --render && CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' /tmp/cadvenv/bin/python design/safety/cad/model.py --render && CNT_VENDOR_CAD=off /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check --sheet (SOURCES.md written by hand)",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
@@ -63,7 +63,7 @@
     "imageio": "2.38.2",
     "imageio-ffmpeg": "0.8.2",
     "pyyaml": "6.0.4",
-    "shapely": "not installed"
+    "shapely": "2.2.0"
   },
   "files": [
     {
@@ -74,42 +74,42 @@
     {
       "path": "checks.md",
       "bytes": 3983,
-      "sha256": "4c5ebce2dceac86ef6408a2eab95058b25a64354937edc2fa381e321a4c67d04"
+      "sha256": "3344527db3faa07d1134cbcc7361e61d0a6f2486d782ca7786f13817a48c2f6e"
     },
     {
       "path": "library_fidelity.md",
-      "bytes": 12030,
-      "sha256": "831ed0621062ede72dd82ad75e858ab67c3dcc3e747f19cb2bae44c8d911b4c6"
+      "bytes": 12082,
+      "sha256": "5b55278873734fdd35e51a6b32db218e164ef062b0ff0e1addf3179c1a476a99"
     },
     {
       "path": "library_renders.png",
-      "bytes": 737413,
-      "sha256": "380842d05816760e32341b49389dcd6e879a7537c1469f6d080d734bb4e6c54a"
+      "bytes": 736426,
+      "sha256": "969afc2f01d758c2a0b31169e9e451561cb72dd06d58c15b768e5ac7116639c8"
     },
     {
       "path": "panel_checks.md",
-      "bytes": 13767,
-      "sha256": "902cc7cec3ca63e1938cd228c0b3ef916188664cb8c13e6337312444c5ec6b69"
+      "bytes": 13763,
+      "sha256": "b6abf2e329952f3d5d3db00b93dbef2849096f2bff7bc895bdfacbbc26b50812"
     },
     {
       "path": "panel_parts.txt",
-      "bytes": 5155,
-      "sha256": "dfc2773ac28f62519b91635adf81324d3bebb240324d0661161bf26439d28d5a"
+      "bytes": 5152,
+      "sha256": "9a3410b28014970ccdc5563e81b073f10a2d0b1c0c007fe6dd102f0f25326008"
     },
     {
       "path": "panel_still.png",
-      "bytes": 198777,
-      "sha256": "dfa48734e125c143e3ddd12410b6fe91b99f4430497fdde93f24a73a7a71f89b"
+      "bytes": 202416,
+      "sha256": "cbfdfbfefe09f45514b5340bfc2cb0d2f38789ee8c14a41cd264157d74377461"
     },
     {
       "path": "panel_turntable.gif",
-      "bytes": 908832,
-      "sha256": "60946136c086394ff00d7879df0e4dedc096cf824131a421022de87a3d157852"
+      "bytes": 960754,
+      "sha256": "a34423e125f6cdf328161d485b9f17cd6500b75db52594c040d9d45b36b59a15"
     },
     {
       "path": "panel_turntable.mp4",
-      "bytes": 268656,
-      "sha256": "82f768564e7a224cb2700eee07f5e70e964125c663becf518f22b03fa9127f62"
+      "bytes": 285473,
+      "sha256": "c91b60ca2e07c69597d0dd0291a3edd20ec173fc26a0dcc667b4f8c9345d1fb0"
     },
     {
       "path": "parts.txt",
@@ -118,24 +118,23 @@
     },
     {
       "path": "safety_layout_revB.step.gz",
-      "bytes": 4794554,
-      "sha256": "40e116c13bf9616ee2815695b8649c03c7285fee9d13d28a6686b413ae6fd92d"
+      "bytes": 4789709,
+      "sha256": "320d2386036c369ea764df89e36dcff33589718a1562f27272b9f0fec22843d7"
     },
     {
       "path": "safety_layout_still.png",
-      "bytes": 227993,
-      "sha256": "f8e665488626918b4b26f94a5b87afa700fb44f9a87af693d9ce03282a20b6e8"
+      "bytes": 228516,
+      "sha256": "ef52d6e9f47b88bb0f0d0e874bc1dc5f2db98ff059611cc4324e57448ef2539c"
     },
     {
       "path": "safety_layout_turntable.gif",
-      "bytes": 1219532,
-      "sha256": "cae1e9ce86a1c98319695a5ecae6fb99bf9dc113109e9fb468e3115b80bcd1ea"
+      "bytes": 1220954,
+      "sha256": "8ea3c9c5d76fd75b534a06a2947615058bece3a7a7cd967bef4628e161b0229a"
     },
     {
       "path": "safety_layout_turntable.mp4",
-      "bytes": 232852,
-      "sha256": "e286f3d568b4f87e6e1888cdd9de0fa68d7cd3a25bd76835526ca84cb927cd41"
+      "bytes": 232106,
+      "sha256": "9e1db32478c9e77836ac63ce9e76b83f6d566cbb284f16541e8a162db6cff009"
     }
-  ],
-  "rewritten": "manifest rewritten at 79cb3ee (issue 45): since 850b8bf only cad/library/libcad.py changed among the sources, in its vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only); these outputs are made with CNT_VENDOR_CAD=off and no build.py changed; the output files match their recorded hashes; earlier: manifest rewritten at 850b8bf (PR 40 integration pass): outputs made at 46ee2ab with the robotics and safety changes not yet committed; those sources were committed unchanged in ddf279b, together with these outputs. Since then libcad changed only in its vendor-file path (unused under CNT_VENDOR_CAD=off) and 2283T1 only in its fidelity note's wording, which the sheet does not print. model.py writes the layout STEP gzipped (safety_layout_revB.step.gz)."
+  ]
 }
