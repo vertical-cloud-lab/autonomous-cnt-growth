@@ -180,3 +180,30 @@ to seal, so the tail deposits only on the sealed top.
 `fill_fraction_at_seal`.
 
 **Why:** the paired experiment and the balance analysis need these keys.
+
+## H12. The work log entry
+
+**Target:** `worklog.md` (repository root), at the top.
+
+**Change:** add
+
+```markdown
+## 2026-12-11: agent run, simulation wave Run 7 (carbon infiltration), retry ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48719927874))
+
+- **Asked for:** Run 7 of the simulation and analysis wave on PR 42: a CVI model of CNT forests (Thiele modulus,
+  Knudsen diffusion), fill against temperature, pressure and time, the in-situ balance signal, validation, and which
+  conditions fill uniformly. Retry after the first attempt ran out of allowance.
+- **Changed:** `simulation/infiltration/` only (model, calibration, Monte Carlo, checks, figures, video 6Y7mZ1Fr5BY
+  unlisted, `README.md`, `HANDOFF.md`, `out/MANIFEST.json`).
+- **Found:** uniform fill (0.9 or more) with the gas preheater off up to about 880 C for forests up to 2 mm, +/-50 C over
+  the tortuosity range; the cap that limits BYU's furnace infiltrations matches no gas species in three mechanisms at
+  the fitted reaction probability (slow-reacting PAH are the nearest candidate); the balance resolves the deposition
+  rate to 3 % in 1 min and, with the preheater off, the forest's tortuosity to 1 % from one run. All simulation.
+- **Decided (working):** tortuosity sampled 0.54 to 4.4 until measured; DEC-410 and DEC-411 proposed, not accepted.
+- **Unsure / blocked:** the capping precursor's identity; the forest's tortuosity (BYU's data lean to 1 or below);
+  Edison returned 403 on every call (the key needs regenerating).
+- **Next:** hand-offs H1 to H11 at integration; the preheater on/off experiment on sister chips.
+- **Time:** agent about 4 h (this retry) on literature, modeling, checks and write-up; person hands-on 0 h.
+```
+
+**Why:** the provenance skill asks for one work log entry per agent run, and this run edits only its own folder.
