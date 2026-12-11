@@ -148,6 +148,83 @@ fidelity:
     - "lead y: the leads leave the button 4.87 mm (4.62-5.07) off the axis against D1's 3.86 mm, 0.040 in. (low: one view trades it against the lead length)"
     - "inside tolerance: thickness 7.24 against 7.62, stem Ø6.22 against 6.35, stem length 25.68 against 25.40, lead x ±9.95 against ±9.65 mm"
     - "hypothesis (low): the leads at ±9.95 mm sit where a 14-run element's outer runs would be (±9.91 mm at 0.060 in. pitch), so the 2000 unit may carry the same 14-run element with its outer two runs under a narrower rim"
+  # Issue 48 item 3 (cad/library/check_dimensions.py): every dimension D1 and D2 print, measured on build("drawing"),
+  # which is the -01 (build.py's self-check also measures the -02's Table A values). D1 and D2 read 2026-12-11, sha256
+  # as above. D1's title block: .XX = +-.020 in., .XXX = +-.005 in.; D2 has no tolerance block, so a value D2 prints is
+  # checked at 0.05 mm. Not checked: what D1 does not dimension (field diameter, run pitch and count, lead positions and
+  # coil, measured off its views: measured_on_d1_views above) and the 101689, 101470 and 101471 (separate parts).
+  dimension_checks:
+    - name: button diameter (Ø1.00 in.)
+      stated_mm: 25.4
+      tol_mm: 0.05
+      source: "D2 (101275 rev K) sheet 2 table, dash -40 (= 102746-01): A 1.00, no tolerance given; D1 (102746 rev A1) face view: Ø1.00 (.XX, +-.020 in.)"
+      measure: {cyl_d: {near: [12.7, 0, -3.8], axis: [0, 0, 1]}}
+    - name: button thickness (A, .30 in.)
+      stated_mm: 7.62
+      tol_mm: 0.05
+      source: "D2 sheet 2, dash -40: B .30, no tolerance given; D1 Table A, -01: 'A' .30 (.XX, +-.020 in.)"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 11.7, 0], [0, 8, -7.62]]}}
+    - name: heating surface to the stem end (1.30 in.)
+      stated_mm: 33.02
+      tol_mm: 0.05
+      source: "D2 sheet 2, dash -40: C 1.30, no tolerance given (D1 Table A, -01: 'A' + 'L' = .30 + 1.00)"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 11.7, 0], [0, 2.2, -33.02]]}}
+    - name: stem diameter (Ø.25 in.)
+      stated_mm: 6.35
+      tol_mm: 0.05
+      source: "D2 sheet 2, dash -40: D .250, no tolerance given; D1 side view: Ø.25 (.XX, +-.020 in.)"
+      measure: {cyl_d: {near: [0, 3.175, -15], axis: [0, 0, 1]}}
+    - name: stem length below the button (L, 1.00 in.)
+      stated_mm: 25.4
+      tol_mm: 0.508
+      source: "D1 Table A, -01: 'L' 1.00 (side view: back face to the stem end); title block .XX = +-.020 in."
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 8, -7.62], [0, 2.2, -33.02]]}}
+    - name: clip groove from the stem end (B, .46 in.)
+      stated_mm: 11.684
+      tol_mm: 0.508
+      source: "D1 Table A, -01: 'B' .46 (side view: from the stem end to the groove's edge toward it); title block .XX = +-.020 in."
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 2.2, -33.02], [0, 2.9, -21.336]]}}
+      note: "the side view draws the groove about 0.025 in. (0.64 mm) farther from the stem end; the title block says do not scale the drawing, so Table A is kept (open_questions)"
+    - name: clip groove width (.03 in.)
+      stated_mm: 0.762
+      tol_mm: 0.508
+      source: "D1 side view: .03; title block .XX = +-.020 in."
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 2.9, -21.336], [0, 2.9, -20.574]]}}
+    - name: clip groove bottom diameter (Ø.25 less twice the .02 in. depth)
+      stated_mm: 5.334
+      tol_mm: 0.05
+      source: "D1 side view: stem Ø.25, groove .02 deep (radial); the bottom diameter (Ø.21 in.) is not printed, so no tolerance is given for it"
+      measure: {cyl_d: {near: [0, 2.667, -20.955], axis: [0, 0, 1]}}
+      note: "no primitive measures a radial depth between two coaxial cylinders, so the depth is checked as the bottom diameter; D1's +-.020 in. on the depth alone would allow +-1.016 mm on it"
+    - name: thermocouple bore diameter (Ø.11 in.)
+      stated_mm: 2.794
+      tol_mm: 0.508
+      source: "D1 side view: 'Ø.11 Thru'; title block .XX = +-.020 in."
+      measure: {cyl_d: {near: [1.397, 0, -30], axis: [0, 0, 1]}}
+      note: "D1 conflicts with itself on where the bore ends: the side view says Thru, the face view draws no center hole; the model follows the face view (next entry)"
+    - name: thermocouple bore through to the element field ('Thru')
+      stated_mm: 31.674
+      tol_mm: 0.05
+      source: "D1 side view: 'Ø.11 Thru'; from the stem end to the field floor (33.02 - 1.346 mm, the floor depth from P1: features.element_field)"
+      represented: false
+      why: "D1's face view draws no center hole, so the model stops the bore 0.080 in. (2.03 mm) under the heating surface, 0.69 mm under the field floor (agent-proposed: features.tc_bore, open_questions); Params.tc_bore_top = None opens it, as in the photo-2000 variant"
+    - name: power lead length below the button (1.25 in.)
+      stated_mm: 31.75
+      tol_mm: 0.508
+      source: "D1 side view: 1.25, from the button's back face to the lead end; title block .XX = +-.020 in."
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 8, -7.62], [9.652, -3.8608, -39.37]]}}
+    - name: element wire diameter (Ø.020 in.)
+      stated_mm: 0.508
+      tol_mm: 0.127
+      source: "D1 face view note: 'Ø.020 Pt/Rh Wire'; title block .XXX = +-.005 in."
+      measure: {cyl_d: {near: [0.762, 0, -1.2192], axis: [0, 1, 0]}}
+      note: "measured on the top of an exposed run (the eighth of 14, x = 0.762 mm)"
+    - name: edge and corner break (.005 R max)
+      stated_mm: 0.0635
+      tol_mm: 0.0635
+      source: "D1 title block: 'EDGES AND CORNERS .005 R MAX' (a 0 to 0.127 mm range: its midpoint and half range)"
+      measure: {value: 0.127}
+      note: "no primitive measures a fillet's (toroidal face's) radius; build.py break_edges() applies Params.edge_r = 0.005 in. (0.127 mm), the maximum, to the button's outer edges, the field's top edge and the stem end"
 
 mating:   # what the heater joins, with this repo's choice for the growth cell (stage.py)
   carrier: "the 44 x 32 x 1.6 mm fused quartz carrier (G30) rests on the rim top (datum heating_surface); the wire tops sit 1.22 mm below it (recess 1.35 mm, from the photo: +-0.06 mm)"
