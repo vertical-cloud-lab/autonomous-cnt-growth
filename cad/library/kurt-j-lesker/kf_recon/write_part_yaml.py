@@ -505,6 +505,9 @@ def main():
         f["result"] = fam["result"]
         f["not_faithful"] = fam["not_faithful"]
         f["scores_file"] = "kf_recon/scores_vs_cad.json (score_vs_cad.py)"
+        for k in ("exceptions", "mating_faces", "dimension_checks"):   # written by hand (issue 48): keep them
+            if k in (y.get("fidelity") or {}):
+                f[k] = y["fidelity"][k]
         out["fidelity"] = f
         out["sources"] = srcs
         out["still_guessed"] = fam["still"]

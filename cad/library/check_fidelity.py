@@ -1,30 +1,42 @@
 #!/usr/bin/env python3
-"""Compare each part's reconstruction, build("drawing"), with the maker's own CAD, build("vendor"), where cached.
+"""Compare each part's reconstruction, build("drawing"), with the maker's own CAD where cached, at hundredths of a mm.
 
-    python cad/library/fetch_vendor_cad.py edmund-optics/62-932          # fill cad/vendor-cache/ first
-    python cad/library/check_fidelity.py edmund-optics/62-932 thorlabs/TR6 --out design/in-situ/cad/FIDELITY.md
+    python cad/library/fetch_vendor_cad.py                                  # fill cad/vendor-cache/ first
+    python cad/library/check_fidelity.py --all-cached --out /tmp/fidelity.md --json /tmp/fidelity.json
+    python cad/library/check_fidelity.py kurt-j-lesker/C6-0450 thorlabs/TR6
 
-Both shapes are in the part frame (part.yaml), so the bounding boxes compare directly: lengths along X, Y
-and Z, and how far each face of the box moved (a mating face drawn in the wrong place shows up there even
-when the lengths agree). A part passes when every length is within --tol percent (default 2) of the
-vendor's and no face moved more than --tol percent of the largest length. Volume is reported, not gated:
-vendor files carry internals (lens elements, boards, threads) that a drawing-based envelope leaves out or
-fills in. Parts without a cached vendor file, and drawn parts, are listed as not compared.
-Mating datums are compared too (reported, not gated): both shapes are cut by thin slabs 0.5 mm either side of each
-axis-aligned datum plane in build.py's DATUMS, and the sections' outlines should agree within --datum-tol percent
-(default 1) of the section's size or 0.05 mm, with material on the same side of each datum point; a datum over the
-limit is reviewed by hand, since chamfers, fillets and socket bottoms near a face show up there too.
-A `fidelity_note` in part.yaml turns a miss into "explained" (for example when the maker's drawing and STEP
-disagree). Exit 1 if a compared part fails without one.
+Both shapes are in the part frame (part.yaml), built with the first vendor file's `build_kwargs` (the variant the file
+shows: a cut-to-length size, a CAD-true variant, a ring as sold). Four gates, the defaults since issue 48
+(fidelity_gates.py has them and the exception format):
+
+  mating    every cylinder of 1 mm radius or more, every knife-edge tip (and its two cone angles) and every planar face
+            on one of the part's DATUMS planes in the maker's file has a counterpart in ours: diameter within 0.025 mm,
+            axis, center or plane within 0.05 mm, direction and cone angle within 0.1 deg;
+  envelope  every bounding-box length, and each face of the box, within 0.1 mm or 0.1 %, whichever is larger;
+  surface   the maker's faces sampled densely, the distance from each point to our surface: max within 0.1 mm on
+            mating faces (the census's, tori of 1 mm minor radius or more, and part.yaml fidelity.mating_faces) and
+            0.25 mm elsewhere; RMS, and the reverse direction (ours to theirs), reported;
+  volume    within 0.5 % (not gated for a surfaces-only file).
+
+A part passes when every gate holds. A miss covered by an entry of part.yaml `fidelity.exceptions` (a reason for
+each: cosmetic detail, or the maker's file at odds with its own drawing) makes the part "explained"; any other miss is a
+FAIL, and the script exits 1. `fidelity_note` stays a note and no longer explains a miss by itself. With
+--with-default, parts compared through build_kwargs are also compared in their default variant (reported, not gated):
+how far the drawing-true default sits from the file. --sections adds the old reports (12 section outlines along z,
+sections at each datum). Vendor files are only read; the reports carry differences, never the maker's sizes.
 """
 from __future__ import annotations
 
 import argparse
+import json
+import math
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import fidelity_gates as F  # noqa: E402
 import libcad as L  # noqa: E402
 
 
@@ -174,97 +186,216 @@ def datum_check(datums, drawn, vend, d_bb) -> list[dict]:
     return rows
 
 
-def compare(ref: str, tol: float, datum_tol: float = 1.0) -> dict:
+def _build(mod, kw):
+    res = mod.build("drawing", **kw)
+    return res[0] if isinstance(res, tuple) else res
+
+
+def envelope(vb, db, gates, exc) -> dict:
+    """Box lengths and faces, per axis: differences (mm), the limit, and misses not covered by an exception."""
+    rows, misses, excused = [], [], []
+    for i, ax in enumerate("xyz"):
+        lv, ld = vb[2 * i + 1] - vb[2 * i], db[2 * i + 1] - db[2 * i]
+        lim = max(gates["env_mm"], gates["env_pct"] / 100.0 * lv)
+        dl, d0, d1 = ld - lv, db[2 * i] - vb[2 * i], db[2 * i + 1] - vb[2 * i + 1]
+        worst = max(abs(dl), abs(d0), abs(d1))
+        rows.append(dict(axis=ax, dl=dl, dmin=d0, dmax=d1, lim=lim, pct=100.0 * dl / lv if lv > 1e-9 else 0.0))
+        if worst > lim + 1e-9:
+            e = F.gate_excepted(exc, "envelope", ax)
+            (excused if e else misses).append(dict(axis=ax, worst=worst, lim=lim, by=(e or {}).get("what")))
+    return dict(rows=rows, worst=max(max(abs(r["dl"]), abs(r["dmin"]), abs(r["dmax"])) for r in rows),
+                misses=misses, excused=excused)
+
+
+def measure(drawn, vend, meta, datums, gates, exc, surface=True) -> dict:
+    """Every gate for one pair of shapes (workplanes in the part frame)."""
+    t0 = time.time()
+    ds, vs = F.compound(drawn), F.compound(vend)
+    vb, db = F.exact_box(vs), F.exact_box(ds)
+    env = envelope(vb, db, gates, exc)
+    v_vol, d_vol = F.volume(vend), F.volume(drawn)
+    dvol = 100.0 * (d_vol - v_vol) / v_vol if v_vol == v_vol and v_vol > 1e-9 else float("nan")
+    vol = dict(vendor=v_vol, drawn=d_vol, pct=dvol, ok=True, by=None)
+    if dvol == dvol and abs(dvol) > gates["vol_pct"] + 1e-9:
+        e = F.gate_excepted(exc, "volume")
+        vol.update(ok=False, by=(e or {}).get("what"))
+    vc, dc = F.census(vs, datums), F.census(ds, datums)
+    dc["all_planes"] = F.all_planes(ds)
+    mrows = F.match(vc, dc, gates, exc)
+    ids = set()
+    for f in vc["cylinders"] + vc["knives"] + vc["planes"]:
+        ids.update(f["faces"])
+    mis = [r for r in mrows if not r["ok"] and not r["excepted"]]
+    exm = [r for r in mrows if not r["ok"] and r["excepted"]]
+
+    def wdiff(r):
+        if r["dd"] is None:
+            return float("inf")
+        return max(abs(r["dd"]), r["pos"] or 0.0)
+    worst_all = max((wdiff(r) for r in mrows), default=0.0)
+    worst_gated = max((wdiff(r) for r in mrows if not r["excepted"]), default=0.0)
+    out = dict(box_vendor=[round(x, 4) for x in vb], box_drawn=[round(x, 4) for x in db], envelope=env, volume=vol,
+               mating=dict(n=len(mrows), matched=sum(r["ok"] for r in mrows), misses=mis, excepted=exm,
+                           worst=worst_all, worst_gated=worst_gated,
+                           worst_ang=max((r["ang"] or 0.0 for r in mrows if r["ang"] is not None), default=0.0),
+                           rows=mrows))
+    if surface:
+        out["surface"] = F.surface_deviation(vs, ds, ids, meta, gates, exc)
+    out["seconds"] = round(time.time() - t0, 1)
+    return out
+
+
+def status_of(m: dict) -> tuple[str, list, list]:
+    """(status, misses, excused): pass, explained (every miss covered by an exception) or FAIL."""
+    misses, excused = [], []
+    for x in m["envelope"]["misses"]:
+        misses.append(f"envelope {x['axis']} {x['worst']:.3f} > {x['lim']:.3f} mm")
+    for x in m["envelope"]["excused"]:
+        excused.append(f"envelope {x['axis']}: {x['by']}")
+    v = m["volume"]
+    if not v["ok"]:
+        (excused if v["by"] else misses).append(f"volume {v['pct']:+.2f} %" + (f": {v['by']}" if v["by"] else ""))
+    for r in m["mating"]["misses"]:
+        misses.append(f"{r['kind']} d {r['d']} at {r['c']}: " + ("no counterpart" if r["dd"] is None else
+                      f"dd {r['dd']:+.4f}, pos {r['pos']:.4f}, ang {r['ang']:.3f}"))
+    if m["mating"]["excepted"]:
+        excused.append(f"{len(m['mating']['excepted'])} mating features: " +
+                       "; ".join(sorted({r['excepted'] for r in m['mating']['excepted']})))
+    s = m.get("surface")
+    if s:
+        if not s["ok_mating"]:
+            misses.append(f"surface (mating) max {s['mating']['max']:.3f} mm at {s['mating']['at']} ({s['mating']['type']})")
+        if not s["ok_other"]:
+            misses.append(f"surface (other) max {s['other']['max']:.3f} mm at {s['other']['at']} ({s['other']['type']})")
+        if s["exceptions_used"]:
+            excused.append(f"surface: {', '.join(s['exceptions_used'])} ({100 * s['excepted_share']:.1f} % of the area)")
+    st = "FAIL" if misses else ("explained" if excused else "pass")
+    return st, misses, excused
+
+
+def compare(ref: str, gates: dict = F.GATES, with_default: bool = False, sections: bool = False,
+            surface: bool = True) -> dict:
     mod = L.load_module(ref)
     part_dir = Path(mod.__file__).resolve().parent
     meta = L.info(part_dir)
-    row = dict(ref=ref, pn=str(meta.get("part_number", part_dir.name)), vendor=str(meta.get("vendor", "")))
-    files = (meta.get("vendor_cad") or {}).get("files") or []
-    kw = (files[0].get("build_kwargs") if files and isinstance(files[0], dict) else None) or {}
-    res = mod.build("drawing", **kw)          # build_kwargs: the vendor file's size of a cut-to-length part
-    drawn = res[0] if isinstance(res, tuple) else res
+    row = dict(ref=L.ref_of(part_dir) if (part_dir / "part.yaml").exists() else ref,
+               pn=str(meta.get("part_number", part_dir.name)), vendor=str(meta.get("vendor", "")))
+    files = F.part_frame_files(meta)
+    kw = (files[0].get("build_kwargs") if files else None) or {}
     vend = L.vendor_shape(part_dir) if (part_dir / "part.yaml").exists() else None
     if vend is None:
         row["status"] = "not compared (no vendor CAD cached, or a drawn part)"
         return row
-    (d_bb, d_vol), (v_bb, v_vol) = _bb(drawn), _bb(vend)
-    d_len = [d_bb[1] - d_bb[0], d_bb[3] - d_bb[2], d_bb[5] - d_bb[4]]
-    v_len = [v_bb[1] - v_bb[0], v_bb[3] - v_bb[2], v_bb[5] - v_bb[4]]
-    dl = [100.0 * (a - b) / b if b > 1e-9 else 0.0 for a, b in zip(d_len, v_len)]
-    shift = max(abs(a - b) for a, b in zip(d_bb, v_bb))
-    big = max(v_len)
-    ok = all(abs(x) <= tol for x in dl) and shift <= tol / 100.0 * big
-    prof = profile(drawn, vend)
-    try:
-        dat = datum_check(getattr(mod, "DATUMS", None), drawn, vend, d_bb)
-    except Exception as e:  # noqa: BLE001
-        dat = [dict(datum=f"error: {type(e).__name__}", diff_mm=0.0, pct=0.0, flags=str(e)[:80])]
-    worst = max(dat, key=lambda r: r["pct"]) if dat else None
-    dat_ok = worst is None or worst["pct"] <= datum_tol or (worst["diff_mm"] <= 0.05 and not worst["flags"])
-    note = meta.get("fidelity_note")          # a documented reason, e.g. the maker's drawing and STEP disagree
-    row.update(datums=dat, worst_datum=worst, dat_ok=dat_ok)
-    row.update(status="pass" if ok else ("explained" if note else "FAIL"), note=note, d_len=d_len, v_len=v_len, dl=dl, shift=shift,
-               shift_pct=100.0 * shift / big, d_vol=d_vol, v_vol=v_vol, prof=prof,
-               dvol=100.0 * (d_vol - v_vol) / v_vol if v_vol and v_vol == v_vol else float("nan"))
+    drawn = _build(mod, kw)
+    datums = getattr(mod, "DATUMS", None)
+    exc = F.exceptions(meta)
+    m = measure(drawn, vend, meta, datums, gates, exc, surface=surface)
+    st, misses, excused = status_of(m)
+    row.update(m, status=st, misses=misses, excused=excused, build_kwargs=kw, note=meta.get("fidelity_note"),
+               exceptions=[dict(gates=e["gates"], what=e.get("what"), kind=e.get("kind"), reason=e.get("reason"))
+                           for e in exc],
+               surfaces_only=all(f.get("surfaces_only") for f in files),
+               fidelity_only=[f.get("fidelity_only") for f in files if f.get("fidelity_only")])
+    if with_default and kw:
+        try:
+            dm = measure(_build(mod, {}), vend, meta, datums, gates, [], surface=surface)
+            row["default_variant"] = dict(status=status_of(dm)[0], envelope_worst=dm["envelope"]["worst"],
+                                          volume_pct=dm["volume"]["pct"], mating_worst=dm["mating"]["worst"],
+                                          mating_matched=dm["mating"]["matched"], mating_n=dm["mating"]["n"],
+                                          surface=dm.get("surface", {}).get("all"))
+        except Exception as e:  # noqa: BLE001
+            row["default_variant"] = dict(status=f"error: {type(e).__name__}: {e}"[:120])
+    if sections:
+        d_bb = tuple(m["box_drawn"])
+        row["prof"] = profile(drawn, vend)
+        row["datums"] = datum_check(datums, drawn, vend, d_bb)
     return row
 
 
-def table(rows: list[dict], tol: float, datum_tol: float = 1.0) -> str:
-    out = ["| Part | Status | Vendor box X x Y x Z (mm) | Drawn box (mm) | Length diff X / Y / Z (%) "
-           "| Largest face shift (mm, % of size) | Worst section outline diff (mm, at z) | Volume vendor / drawn (cm3, diff %) "
-           "| Mating datums: worst (mm, %) |",
+def _f(x, nd=3):
+    if x is None or (isinstance(x, float) and (math.isnan(x) or math.isinf(x))):
+        return "n/a" if x is None or math.isnan(x) else "none"
+    return f"{x:.{nd}f}"
+
+
+def table(rows: list[dict], gates: dict = F.GATES) -> str:
+    out = ["| Part | Status | Worst mating difference (mm) | Mating features matched | Envelope worst (mm) "
+           "| Surface max, mating / elsewhere (mm) | Surface RMS (mm) | Volume (%) | Misses or exceptions |",
            "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        name = f"{r['vendor']} {r['pn']}".strip()
-        if "d_len" not in r:
+        name = f"{r.get('vendor', '')} {r.get('pn', r.get('ref'))}".strip()
+        if "envelope" not in r:
             out.append(f"| {name} | {r['status']} | | | | | | | |")
             continue
-        f3 = lambda v: " x ".join(f"{x:.1f}" for x in v)  # noqa: E731
-        st = r["status"] + (f": {r['note']}" if r["status"] == "explained" else "")
-        out.append(f"| {name} | {st} | {f3(r['v_len'])} | {f3(r['d_len'])} | "
-                   f"{' / '.join(f'{x:+.1f}' for x in r['dl'])} | {r['shift']:.2f} ({r['shift_pct']:.1f} %) | "
-                   f"{r['prof'][0]:.2f}" + (f" (z {r['prof'][1]:.1f})" if r['prof'][1] is not None else "") + " | "
-                   f"{r['v_vol'] / 1000:.1f} / {r['d_vol'] / 1000:.1f} ({r['dvol']:+.0f} %) | "
-                   + (f"{len(r['datums'])} datums; {r['worst_datum']['datum']}: {r['worst_datum']['diff_mm']:.2f} "
-                      f"({r['worst_datum']['pct']:.1f} %)" + (f", {r['worst_datum']['flags']}" if r['worst_datum']['flags'] else "")
-                      if r.get("worst_datum") else "no datum points") + " |")
-    out.append("")
-    out.append("Section outline: the part is cut into 12 thin slabs along its own Z and each slab's outline box is "
-               "compared (reported, not gated; it catches a step or waist drawn in the wrong place).")
-    out.append("")
-    out.append("Mating datums: both shapes are cut 0.5 mm either side of each datum plane in build.py's DATUMS and the "
-               "sections' outlines compared (worst edge difference, mm, and percent of the section's size), and the "
-               "material at the datum point must agree on both sides.")
-    out.append("")
-    out.append(f"Pass: every bounding-box length within {tol:g} % of the vendor file's and no box face moved more "
-               f"than {tol:g} % of the part's largest size. Volume and the datum sections are reported, not gated: a "
-               f"datum over {datum_tol:g} % is reviewed by hand (chamfers, fillets and socket bottoms show up there too). \"Explained\" means the part "
-               f"misses that limit for the reason its part.yaml gives (fidelity_note).")
+        s = r.get("surface") or {}
+        mm = r["mating"]
+        txt = "; ".join(r["misses"] + r["excused"])
+        out.append(f"| {name} | {r['status']} | {_f(mm['worst'])} | {mm['matched']} of {mm['n']}"
+                   + (f" ({len(mm['excepted'])} excepted)" if mm["excepted"] else "") + f" | {_f(r['envelope']['worst'])} | "
+                   + (f"{_f(s['mating']['max'])} / {_f(s['other']['max'])} | {_f(s['all']['rms'])}" if s else " | ")
+                   + f" | {_f(r['volume']['pct'], 2)} | {txt[:400]} |")
+    out += ["", f"Gates (defaults, issue 48): mating diameter {gates['mating_d_mm']} mm, position {gates['mating_pos_mm']} mm, "
+            f"axis and cone angle {gates['mating_axis_deg']} deg; every box length and face within {gates['env_mm']} mm or "
+            f"{gates['env_pct']} %, whichever is larger; surface max {gates['surf_mating_mm']} mm on mating faces and "
+            f"{gates['surf_other_mm']} mm elsewhere (the maker's faces to ours); volume {gates['vol_pct']} %. \"Explained\": "
+            "every miss is covered by the part's fidelity.exceptions, each with its reason."]
     return "\n".join(out)
+
+
+def cached_refs() -> list[str]:
+    """Every library part with a 3D vendor file registered and present in the cache."""
+    out = []
+    for y in sorted(HERE.glob("*/*/part.yaml")):
+        meta = L.info(y.parent)
+        files = F.part_frame_files(meta)
+        if files and all((L.cache_dir(y.parent) / f["file"]).exists() for f in files):
+            out.append(L.ref_of(y.parent))
+    return out
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("refs", nargs="+", help="library refs (vendor/part) or folders with a build.py")
-    ap.add_argument("--tol", type=float, default=2.0, help="percent")
-    ap.add_argument("--datum-tol", type=float, default=1.0, help="percent, for the mating datums")
+    ap.add_argument("refs", nargs="*", help="library refs (vendor/part) or folders with a build.py")
+    ap.add_argument("--all-cached", action="store_true", help="every part whose vendor file is in cad/vendor-cache/")
+    ap.add_argument("--mating-d", type=float, default=F.GATES["mating_d_mm"], help="mm, diameter")
+    ap.add_argument("--mating-pos", type=float, default=F.GATES["mating_pos_mm"], help="mm")
+    ap.add_argument("--mating-axis", type=float, default=F.GATES["mating_axis_deg"], help="deg")
+    ap.add_argument("--env-mm", type=float, default=F.GATES["env_mm"])
+    ap.add_argument("--env-pct", type=float, default=F.GATES["env_pct"])
+    ap.add_argument("--surf-mating", type=float, default=F.GATES["surf_mating_mm"], help="mm")
+    ap.add_argument("--surf-other", type=float, default=F.GATES["surf_other_mm"], help="mm")
+    ap.add_argument("--vol", type=float, default=F.GATES["vol_pct"], help="percent")
+    ap.add_argument("--no-surface", action="store_true", help="skip the surface-deviation gate (faster)")
+    ap.add_argument("--with-default", action="store_true", help="also compare the default variant of build_kwargs parts")
+    ap.add_argument("--sections", action="store_true", help="also the old section-outline and datum-section reports")
     ap.add_argument("--out", type=Path, help="write the table here (markdown)")
-    ap.add_argument("--json", type=Path, help="write every row, with each datum's distances, here")
+    ap.add_argument("--json", type=Path, help="write every row here")
     a = ap.parse_args()
+    gates = dict(mating_d_mm=a.mating_d, mating_pos_mm=a.mating_pos, mating_axis_deg=a.mating_axis, env_mm=a.env_mm,
+                 env_pct=a.env_pct, surf_mating_mm=a.surf_mating, surf_other_mm=a.surf_other, vol_pct=a.vol)
+    refs = list(a.refs) + (cached_refs() if a.all_cached else [])
     rows = []
-    for ref in a.refs:
+    for ref in dict.fromkeys(refs):
+        t0 = time.time()
         try:
-            rows.append(compare(ref, a.tol, a.datum_tol))
+            rows.append(compare(ref, gates, a.with_default, a.sections, surface=not a.no_surface))
         except Exception as e:  # noqa: BLE001
-            rows.append(dict(ref=ref, pn=ref, vendor="", status=f"error: {type(e).__name__}: {e}"[:160]))
-        print(f"{rows[-1]['status']:<10} {ref}")
-    text = table(rows, a.tol, a.datum_tol)
+            rows.append(dict(ref=ref, pn=ref, vendor="", status=f"error: {type(e).__name__}: {e}"[:200]))
+        r = rows[-1]
+        extra = ""
+        if "mating" in r:
+            s = r.get("surface") or {}
+            extra = (f" mating {_f(r['mating']['worst'])} ({r['mating']['matched']}/{r['mating']['n']}) env {_f(r['envelope']['worst'])}"
+                     + (f" surf {_f(s['mating']['max'])}/{_f(s['other']['max'])} rms {_f(s['all']['rms'])}" if s else "")
+                     + f" vol {_f(r['volume']['pct'], 2)}")
+        print(f"{r['status']:<10} {ref:<44}{extra} ({time.time() - t0:.0f} s)", flush=True)
+    text = table(rows, gates)
     if a.json:
-        import json
         a.json.write_text(json.dumps(rows, indent=1, default=str))
     if a.out:
         a.out.write_text(text + "\n")
-    print(text)
+    else:
+        print(text)
     return 1 if any(r["status"] == "FAIL" or r["status"].startswith("error") for r in rows) else 0
 
 
