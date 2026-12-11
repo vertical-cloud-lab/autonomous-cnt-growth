@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 import _shcs  # noqa: E402
 import libcad as L  # noqa: E402
 
-D, LEN, HEAD_D, HEAD_H, KEY = 6.35, 19.05, 9.53, 6.35, 4.76
+D, LEN, HEAD_D, HEAD_H, KEY = 6.35, 19.05, 9.525, 6.35, 4.76  # head: 0.375 in., B18.3's maximum (was 9.53)
 DATUMS = _shcs.datums(LEN)
 
 
