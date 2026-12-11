@@ -45,7 +45,7 @@ def census(ref: str, gates: dict | None = None) -> dict:
     meta = L.info(d)
     files = F.part_frame_files(meta)
     kw = (files[0].get("build_kwargs") if files else None) or {}
-    v = L.vendor_shape(d)
+    v = F.vendor_in_part_frame(mod, d)
     if v is None:
         return dict(ref=ref, status="not compared (no vendor CAD cached)")
     w = mod.build("drawing", **kw)

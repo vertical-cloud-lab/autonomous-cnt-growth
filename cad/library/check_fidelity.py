@@ -282,7 +282,7 @@ def compare(ref: str, gates: dict = F.GATES, with_default: bool = False, section
                pn=str(meta.get("part_number", part_dir.name)), vendor=str(meta.get("vendor", "")))
     files = F.part_frame_files(meta)
     kw = (files[0].get("build_kwargs") if files else None) or {}
-    vend = L.vendor_shape(part_dir) if (part_dir / "part.yaml").exists() else None
+    vend = F.vendor_in_part_frame(mod, part_dir) if (part_dir / "part.yaml").exists() else None
     if vend is None:
         row["status"] = "not compared (no vendor CAD cached, or a drawn part)"
         return row

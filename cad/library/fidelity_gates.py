@@ -19,6 +19,7 @@ vendor file contradicts its own drawing, one entry per reason:
         - gates: [surface]                 # any of mating, surface, envelope, volume
           region: [x0, x1, y0, y1, z0, z1] # optional box in the part frame (mm); omitted = the whole part
           face_types: [bspline]            # optional (surface): plane cylinder cone sphere torus bspline revolution ...
+          near_edges: 0.55                 # optional (surface): only points within this many mm of a vendor face edge
           kinds: [cylinder]                # optional (mating): cylinder, knife, plane
           d_range: [6.0, 7.0]              # optional (mating): the vendor feature's diameter (mm)
           axes: [z]                        # optional (envelope): which box lengths
@@ -146,23 +147,31 @@ def feature_excepted(exc: list[dict], kind: str, d: float, center) -> dict | Non
 
 
 def gate_excepted(exc: list[dict], gate: str, axis: str | None = None) -> dict | None:
+    """The first entry that covers a whole-part gate (envelope, volume); its region and face types, if any, only
+    scope the surface and mating gates of the same entry. `axes` limits an envelope entry to those box lengths."""
     for e in exc:
-        if gate in e["gates"] and not e.get("region") and not e.get("regions") and not e.get("face_types"):
+        if gate in e["gates"]:
             if axis and e.get("axes") and axis not in e["axes"]:
                 continue
             return e
     return None
 
 
-def surface_mask(exc_or_sel: list[dict], pts: np.ndarray, ftype: np.ndarray, gate: str | None = "surface") -> tuple:
+def surface_mask(exc_or_sel: list[dict], pts: np.ndarray, ftype: np.ndarray, gate: str | None = "surface",
+                 edge_dist: np.ndarray | None = None) -> tuple:
     """Boolean mask of sample points covered by any entry (with gate `gate`, or every entry when gate is None), and
-    the entries that covered at least one point."""
+    the entries that covered at least one point. `near_edges: x` (mm) limits an entry to points within x of one of the
+    vendor's face edges (an edge break: a chamfer or round one file draws and the other doesn't)."""
     m = np.zeros(len(pts), dtype=bool)
     used = []
     for e in exc_or_sel:
         if gate is not None and gate not in e.get("gates", []):
             continue
         sel = np.ones(len(pts), dtype=bool)
+        if e.get("near_edges") is not None:
+            if edge_dist is None:
+                continue
+            sel &= edge_dist <= float(e["near_edges"]) + 1e-9
         if e.get("face_types"):
             sel &= np.isin(ftype, [FACE_TYPES.index(t) if t in FACE_TYPES else -1 for t in e["face_types"]])
         regs = _regions(e)
@@ -511,21 +520,91 @@ def sample(faces, spacing: float, seed: int = 0):
     return np.vstack(P), np.concatenate(Fi), np.concatenate(U)
 
 
+def edge_distance(faces, pts: np.ndarray, step: float = 0.05) -> np.ndarray:
+    """Distance from each point to the nearest face-boundary edge of a meshed shape (the boundary of each face's
+    triangulation, resampled every `step` mm)."""
+    from scipy.spatial import cKDTree
+    E = []
+    for nodes, tris, _, _ in faces:
+        if not len(tris):
+            continue
+        ed = np.sort(np.vstack([tris[:, [0, 1]], tris[:, [1, 2]], tris[:, [2, 0]]]), axis=1)
+        u, cnt = np.unique(ed, axis=0, return_counts=True)
+        b = u[cnt == 1]
+        a, c = nodes[b[:, 0]], nodes[b[:, 1]]
+        ln = np.linalg.norm(c - a, axis=1)
+        k = np.maximum(1, np.ceil(ln / step).astype(int))
+        for j in range(int(k.max()) + 1):
+            t = np.minimum(j / k, 1.0)[:, None]
+            E.append(a + t * (c - a))
+    if not E:
+        return np.full(len(pts), np.inf)
+    tree = cKDTree(np.vstack(E))
+    return tree.query(pts)[0]
+
+
 def distances(V: np.ndarray, F: np.ndarray, pts: np.ndarray) -> np.ndarray:
-    """Unsigned distance from each point to the triangle mesh (V, F), exact point-to-triangle (open3d)."""
-    import open3d as o3d
+    """Unsigned distance from each point to the triangle mesh (V, F): exact point-to-triangle in double precision
+    (libigl's AABB tree; `pip install libigl`). open3d's float32 scene was tried first and overstated distances to long,
+    thin triangles (a tube's side) by up to 0.04 mm, so it is not used."""
     if not len(F) or not len(pts):
         return np.full(len(pts), np.inf)
-    c = V.mean(axis=0)
-    scene = o3d.t.geometry.RaycastingScene()
-    mesh = o3d.t.geometry.TriangleMesh(o3d.core.Tensor((V - c).astype(np.float32)),
-                                       o3d.core.Tensor(F.astype(np.int32)))
-    scene.add_triangles(mesh)
-    out = np.empty(len(pts))
-    step = 2_000_000
-    for i in range(0, len(pts), step):
-        q = o3d.core.Tensor((pts[i:i + step] - c).astype(np.float32))
-        out[i:i + step] = scene.compute_distance(q).numpy()
+    try:
+        import igl
+        d2 = igl.point_mesh_squared_distance(np.ascontiguousarray(pts, dtype=np.float64),
+                                             np.ascontiguousarray(V, dtype=np.float64),
+                                             np.ascontiguousarray(F, dtype=np.int64))[0]
+        return np.sqrt(np.maximum(d2, 0.0))
+    except ImportError:  # slower, same result
+        import trimesh
+        m = trimesh.Trimesh(V, F, process=False)
+        return trimesh.proximity.closest_point(m, pts)[1]
+
+
+def contact_mask(shape, faces, fid: np.ndarray, pts: np.ndarray, tol: float = 0.01) -> np.ndarray:
+    """True for sample points on a face where one solid of a multi-body file touches another (a tube end in its
+    flange's socket, a nut on its washer): within `tol` of another solid's surface, or on a face two solids share.
+    Those faces are inside the part as built, so the surface gate leaves them out (the count is reported)."""
+    from OCP.TopAbs import TopAbs_FACE
+    from OCP.TopExp import TopExp
+    from OCP.TopTools import TopTools_IndexedMapOfShape
+    solids = shape.Solids()
+    out = np.zeros(len(pts), dtype=bool)
+    if len(solids) < 2:
+        return out
+    fmap = TopTools_IndexedMapOfShape()
+    TopExp.MapShapes_s(shape.wrapped, TopAbs_FACE, fmap)
+    f2s = np.full(fmap.Extent(), -1)
+    shared = np.zeros(fmap.Extent(), dtype=bool)
+    for si, so in enumerate(solids):
+        for f in so.Faces():
+            k = fmap.FindIndex(f.wrapped) - 1
+            if k < 0:
+                continue
+            if f2s[k] >= 0 and f2s[k] != si:
+                shared[k] = True
+            f2s[k] = si
+    out |= shared[fid]
+    meshes = []
+    for si in range(len(solids)):
+        ids = np.flatnonzero(f2s == si)
+        V, Fc = _stack([faces[i] for i in ids])
+        if len(Fc):
+            meshes.append((si, V, Fc, V.min(axis=0) - tol, V.max(axis=0) + tol))
+    for si, V, Fc, lo, hi in meshes:
+        sel = np.flatnonzero(f2s[fid] == si)
+        if not len(sel):
+            continue
+        nb = [(V2, F2) for sj, V2, F2, lo2, hi2 in meshes if sj != si and np.all(lo2 <= hi) and np.all(lo <= hi2)]
+        if not nb:
+            continue
+        Vs, Fs, off = [], [], 0
+        for V2, F2 in nb:
+            Vs.append(V2)
+            Fs.append(F2 + off)
+            off += len(V2)
+        d = distances(np.vstack(Vs), np.vstack(Fs), pts[sel])
+        out[sel[d <= tol]] = True
     return out
 
 
@@ -547,9 +626,13 @@ def surface_deviation(vend_shape, drawn_shape, mating_face_ids: set, meta: dict,
     ftype = np.array([fv[i][2] for i in fid]) if len(fid) else np.zeros(0, dtype=int)
     minor = np.array([fv[i][3] for i in fid]) if len(fid) else np.zeros(0)
     mating = np.isin(fid, list(mating_face_ids)) | ((ftype == 4) & (minor >= R_MIN))
-    msel, _ = surface_mask(mating_selectors(meta), pts, ftype, gate=None)
+    want_edges = any(e.get("near_edges") is not None for e in list(exc or []) + mating_selectors(meta))
+    edist = edge_distance(fv, pts) if want_edges else None
+    msel, _ = surface_mask(mating_selectors(meta), pts, ftype, gate=None, edge_dist=edist)
     mating |= msel
-    exm, used = surface_mask(exc or [], pts, ftype, gate="surface")
+    exm, used = surface_mask(exc or [], pts, ftype, gate="surface", edge_dist=edist)
+    contact = contact_mask(vend_shape, fv, fid, pts)
+    exm_all = exm | contact
 
     def stat(mask):
         if not mask.any():
@@ -563,8 +646,9 @@ def surface_deviation(vend_shape, drawn_shape, mating_face_ids: set, meta: dict,
                     type=FACE_TYPES[int(ftype[idx])])
     allm = np.ones(len(d), dtype=bool)
     res = dict(spacing=round(spacing, 3), samples=int(len(d)), deflection=LIN_DEFL,
-               all=stat(allm), mating=stat(mating & ~exm), other=stat(~mating & ~exm),
-               excepted=stat(exm), excepted_share=float(exm[uni].mean()) if uni.any() else 0.0,
+               all=stat(~contact), mating=stat(mating & ~exm_all), other=stat(~mating & ~exm_all),
+               excepted=stat(exm & ~contact), excepted_share=float(exm[uni].mean()) if uni.any() else 0.0,
+               contact=stat(contact), contact_share=float(contact[uni].mean()) if uni.any() else 0.0,
                mating_share=float(mating[uni].mean()) if uni.any() else 0.0,
                exceptions_used=[e.get("what") or e.get("reason") for e in used])
     # the reverse direction (ours to the vendor's), reported only
@@ -581,6 +665,24 @@ def surface_deviation(vend_shape, drawn_shape, mating_face_ids: set, meta: dict,
     res["ok_mating"] = res["mating"]["max"] <= gates["surf_mating_mm"] + 1e-9
     res["ok_other"] = res["other"]["max"] <= gates["surf_other_mm"] + 1e-9
     return res
+
+
+def vendor_in_part_frame(mod, part_dir):
+    """The maker's file in the part frame: the part's own vendor() when its build.py defines one that loads the file
+    (fourteen Thorlabs, Edmund and Accu-Glass parts do, some moving a carriage or plunger to the reconstruction's
+    default position), else libcad.vendor_shape() with part.yaml's to_part_frame. None if not cached."""
+    import libcad as L
+    fn = getattr(mod, "vendor", None)
+    v = None
+    if callable(fn):
+        try:
+            v = fn()
+        except TypeError:
+            v = None
+    if v is not None and not isinstance(v, tuple):
+        L.VENDOR_USED.add(L.ref_of(part_dir))
+        return v
+    return L.vendor_shape(part_dir)
 
 
 def part_frame_files(meta: dict) -> list[dict]:
