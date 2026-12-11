@@ -1,0 +1,65 @@
+# Needs full text: infiltration (pyrolytic carbon kinetics, CVI of CNT assemblies)
+
+Papers that matter for Run 7 but that the runner could not read in full (closed journal versions, or
+an open copy behind a bot check). Each item says exactly what to take. Run 10 helper (infiltration 2),
+2026-12-11.
+
+## High
+
+1. **Becker A, Huettinger KJ**, "Chemistry and kinetics of chemical vapor deposition of pyrocarbon - II.
+   Pyrocarbon deposition from ethylene, acetylene and 1,3-butadiene in the low temperature regime",
+   Carbon 36, 177-199 (1998), https://doi.org/10.1016/S0008-6223(97)00175-9.
+   Needed, for ethylene only: (a) the temperature range, pressures, residence times and A/V values
+   of the experiments (and whether A/V is per free volume); (b) the figures or tables of deposition
+   rate against residence time at each temperature and ethylene pressure (digitize, keep the units);
+   (c) the activation energy and the reaction order the paper states, and the "zero residence time"
+   rates that Li et al. 2008 fitted (`pyc_deposition_rate_ethylene_compiled.csv`, rows Li2008:
+   A = 72.4 m/s, EA = 155 kJ/mol). This is the primary source of the ethylene surface kinetics.
+2. **Norinaga K, Huettinger KJ**, "Kinetics of surface reactions in carbon deposition from light
+   hydrocarbons", Carbon 41, 1509-1514 (2003), https://doi.org/10.1016/S0008-6223(03)00097-6.
+   Needed: the measured deposition rates (deposit weights) from ethylene at 900 C, 2-15 kPa,
+   residence time 0.1-1.6 s, on the honeycomb with A/V = 3.2 /mm, as a figure or table; any rate law
+   fitted (order, Langmuir-Hinshelwood constants); the A/V definition. Norinaga et al. 2006 computed
+   its PyC yields from these data; our rates in the compiled CSV (rows Norinaga2006) are derived from
+   those yields and should be checked against the directly measured rates.
+3. **Becker A, Hu Z, Huettinger KJ**, "A hydrogen inhibition model of carbon deposition from light
+   hydrocarbons", Fuel 79, 1573-1580 (2000), https://doi.org/10.1016/S0016-2361(00)00030-2.
+   Needed: deposition rate from ethylene against added H2 partial pressure (figure or table) with
+   T, p(C2H4), residence time and A/V; the fitted inhibition constant for ethylene (Li et al. give
+   1.104 at 1273 K) and whether it was measured at other temperatures. BYU infiltrates with
+   H2/C2H4 about 0.9-1.5, so this sets the H2 penalty in Run 7.
+
+## Medium
+
+4. **Faraji S**, "Pyrolytic Carbon Coatings on Aligned Carbon Nanotube Assemblies and Fabrication of
+   Advanced Carbon Nanotube/Carbon Composites", PhD dissertation, North Carolina State University
+   (2015), https://www.lib.ncsu.edu/resolver/1840.16/10928 (etd.pdf, 107 MB; the NC State
+   repository returns a bot check to the runner, and the Internet Archive has only the 2019 item
+   page). Needed: CVI conditions (precursor, T, p, flow) and every table or figure of coating
+   thickness, CNT diameter, mass gain or density against infiltration time and temperature, for
+   sheets and for vertically aligned arrays; any ethylene runs.
+5. **Faraji S, Stano KL, Rost CM, Maria J-P, Zhu YT, Bradford PD**, "Structural annealing of carbon
+   coated aligned multi-walled carbon nanotube sheets", Carbon 79, 113-122 (2014),
+   https://doi.org/10.1016/j.carbon.2014.07.049 (likely the "Stano et al. 2014" Run 7 asked for).
+   Needed: CVI recipe and the PyC coating thickness (or CNT diameter) against CVI time, with spread.
+6. **Bradford PD, Wang X, Zhao H, Zhu YT**, "Tuning the compressive mechanical properties of carbon
+   nanotube foam", Carbon 49, 2834-2841 (2011), https://doi.org/10.1016/j.carbon.2011.03.012.
+   Needed: carbon deposition recipe on the CNT arrays and density or mass gain against deposition
+   time (vertically aligned arrays, i.e. closest to a forest).
+
+## Low
+
+7. **Faraji S, Yildiz O, Rost C, et al.**, "Radial growth of multi-walled carbon nanotubes in aligned
+   sheets through cyclic carbon deposition and graphitization", Carbon 111, 411-418 (2017),
+   https://doi.org/10.1016/j.carbon.2016.10.012 (CityU Scholars record behind a bot check).
+   Needed: CNT diameter against the number of CVI cycles and the CVI time per cycle.
+8. **Neuschuetz D, Zimdahl S, Zimmermann E**, "Kinetics of carbon deposition by CVD from
+   ethylene-hydrogen-argon mixtures at 1000-1100 C and 1 bar total pressure", Proc. 12th Int. Conf.
+   on CVD, Electrochemical Society (1993) (no DOI found; cited as ref. 87 in Norinaga et al. 2006).
+   The only ethylene + H2 + Ar deposition kinetics at 1 bar found; needed: rate against p(C2H4),
+   p(H2) and T, and the stated order and activation energy. Check the BYU library for the volume.
+9. **Zhang WG, Huettinger KJ**, "Chemical vapor infiltration of carbon fiber felt: optimization of
+   densification and carbon microstructure", Carbon 40, 2529-2545 (2002),
+   https://doi.org/10.1016/S0008-6223(02)00206-3. Needed: confirm that the felt densities against
+   time in `li2008_methane_cvi_felt_density_vs_time.csv` are these experiments, and add the
+   measured density profiles (layer densities) if tabulated.
