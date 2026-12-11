@@ -4,6 +4,56 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-11: main merged into issue 48's branch, SS-400-3 at the tight gates, PR 57 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48873545390))
+
+- **Asked for:** [PR 57](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/57) (Sterling approved
+  merging it): merge `main` (PRs 49, 53, 54, 55, 56, 58, 60) into the branch without a force-push, resolve the 12
+  conflicts keeping both sides' intent, make SS-400-3's TraceParts fixes (PR 53) pass issue 48's gates, rebuild the
+  generated outputs with their scripts, run `check_fidelity.py`, `check_mating.py` and `check_all.py`, and update the
+  PR's before/after table.
+- **State:** merged ([c979de3](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/commit/c979de3)) and
+  pushed; GitHub reports the PR mergeable.
+- **Conflicts, by hand:** `decisions.csv`: both sides added DEC-987; main's (SS-400-3) keeps it and issue 48's gates
+  decision is DEC-988 (its two mentions in issue 48's entry follow). `worklog.md`: both sides' entries, newest on
+  top; PR 54 left the file with CRLF line endings on main, kept. `vendor_table.py`: issue 48's rewrite, plus main's
+  SS-400-3 row (growth G52) and a note on its TraceParts source; main's "tight gates by hand" section, meant for
+  until issue 48's scripts merged, is superseded by the scripted row. Swagelok's `_write_yaml.py` (both sides changed
+  it, merged cleanly): a rewrite now also keeps `fidelity.exceptions` and `fidelity.mating_faces`, as main's change
+  keeps `tight_gates`; every Swagelok part.yaml was regenerated from the merged sources (the twelve others unchanged).
+- **SS-400-3 at issue 48's gates:** as merged it failed (tube sockets and threads at 0.100 and 0.0625 mm in diameter,
+  surface 0.497 / 0.621 mm, volume -6.02 %): PR 53's exceptions sat in its `tight_gates` block, which the scripts
+  don't read, and PR 53 had not applied the 0.25 mm surface gate. They are now `fidelity.exceptions`, each scoped by
+  region and face type (tube sockets, the 7/16-20 threads, edge breaks within 0.3 mm of an edge, the internal
+  volume), plus one PR 53 did not list: the inside corners between the arms, which MS-01-140's p. 40 art rounds (1.5
+  mm, as the model draws them) and the file draws sharp (0.62 mm). Result: explained, with the worst gated mating
+  feature 0.001 mm, the box 0.000 mm and the surface 0.040 / 0.225 mm; `check_mating.py` explained (6 of 10 matched,
+  4 excepted); `check_dimensions.py` passes its 19 catalog dimensions.
+- **Vendor table:** `check_fidelity.py --all-cached --with-default` over all 112 cached files (MB3030_M's Thorlabs
+  file was missing from this run's cache clone and was fetched again, sha256 matching). The 111 earlier rows
+  reproduce issue 48's table byte for byte; with SS-400-3, 31 pass, 32 explained and 49 fail. The Before column is
+  now a committed file, `design/integrated/fidelity/before_issue48.json` (issue 48's before rows, read back from its
+  table, and SS-400-3 as merged), so the table can be regenerated. `check_mating.py --all-cached`: 52 pass, 14
+  explained, 46 fail. `check_dimensions.py --all`: 87 parts, 962 dimensions, 70 pass and the same 17 fail; 86 have no
+  vendor CAD now (69 pass).
+- **Rebuilt:** growth, with each folder's recorded command (CNT_VENDOR_CAD=off): `model.py` (33 checks pass; 8911
+  pairs, no overlap), the STEP, `report.md` (only the two tee groups change, 25.3 to 25.7 and 16.8 to 17.1 cm3, as in
+  PR 53), the gas tables (unchanged), the bench still, `render.py --only all` and the 19 build-step images
+  (ASSEMBLY.md unchanged). In-situ and mechanical: the merge changed `cad/library` only in Swagelok's folder and
+  `MANUAL_DOWNLOADS.md`; these models load no Swagelok part, and the 17 other parts that use `_swagelok.py` build
+  with the same volume and box before and after the merge. Their `model.py --out`, re-run at c979de3 into a
+  temporary folder, matched the committed outputs (checks and parts lists identical, reports but for the commit line,
+  STEP exports the same solids, volumes and boxes), so their three manifests were written at c979de3 with that reason.
+- **Checks:** `check_all.py` (48 min, after the rebuilds): trace, the roll-up, the rolled-up BOM and the six subsystem BOMs, the CAD checks of
+  all five models (growth, in-situ, mechanical, robotics, safety), the in-situ assembly replay, the interfaces (6
+  pass, 8 open, 0 unexpected), vendors, safety calculations, bibliography, memo quotes and 18 of the 19 manifests
+  pass. The two failures are the ones issue 48 left on purpose: the growth assembly's step 3 (the LabJack T7's
+  screws, left for Sterling) and `design/integrated/out` (the video waits for PR 46). The cntctl tests were skipped
+  (pytest, jsonschema or event-model not installed).
+- **Unsure / for Sterling:** the SS-400-3 exceptions are agent-proposed (DEC-987, DEC-988); the inside-corner one is
+  new, a reading of catalog art against Swagelok's file. The earlier items in issue 48's entry still stand (the
+  LabJack T7 screws, the video once PR 46 is in, 5537T536, DN-T12-A, 63-442, BOM G70).
+- **Time:** agent about 1.7 h; person 0 h.
+
 ## 2026-12-11: CAD fidelity gates at hundredths of a millimeter, issue 48 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48809124755))
 
 - **Asked for:** [issue 48](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/48): tighten
