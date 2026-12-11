@@ -1,0 +1,6 @@
+=== 2026-12-11T12:41:15Z bench_neb.py --model mattersim-5m  --reactions c2h2_ccd,c2h4_ads  (threads 1)
+/home/runner/mlenv/mattersim/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/mattersim/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[32m2026-12-11 12:41:32.787 +00:00[0m | [1mINFO    [0m | [36mmattersim.forcefield.potential[0m:[36mfrom_checkpoint[0m:[36m936[0m - [1mLoading the pre-trained mattersim-v1.0.0-5M.pth model[0m

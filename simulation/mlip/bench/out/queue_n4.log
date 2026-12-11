@@ -7,3 +7,5 @@
 12:13:34 start bench_neb.py orb-v3-c-inf-omat  --reactions c2h2_ccd,c2h4_ads 
 12:30:02 end   bench_neb.py orb-v3-c-inf-omat exit exit 0
 12:30:02 start bench_neb.py mace-mpa-0-m  --reactions c2h2_ccd,c2h4_ads 
+12:41:15 end   bench_neb.py mace-mpa-0-m exit exit 0
+12:41:15 start bench_neb.py mattersim-5m  --reactions c2h2_ccd,c2h4_ads 

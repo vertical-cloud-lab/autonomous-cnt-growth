@@ -44,6 +44,8 @@ def main():
     res = {"model": a.model, "nC": a.nc, "dt_fs": a.dt, "ps_per_T": a.ps, "T": [], "lindemann_Fe": [],
            "pe_per_atom": [], "pe_sd": [], "carbon": [], "s_per_step": None}
     nsteps = int(round(a.ps * 1000 / a.dt)); nsettle = int(round(1000 / a.dt))
+    if nsteps - nsettle < 20:
+        ap.error("--ps must leave at least 20 steps after the 1 ps settle at each temperature")
     t0 = time.time(); steps = 0
     first = True
     for T in np.arange(a.tmin, a.tmax + 1e-6, a.dT):

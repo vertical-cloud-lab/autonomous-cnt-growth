@@ -14,3 +14,10 @@
 /home/runner/mlenv/mace/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
   warnings.warn(
 WARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using medium MPA-0 model as default MACE-MP model, to use previous (before 3.10) default model please specify 'medium' as model argument
+Using Materials Project MACE for MACECalculator with /home/runner/.cache/mace/macempa0mediummodel
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+mace-mpa-0-m c2h2_ccd {'E_ads_initial': -2.889772415161133, 'Ea': 1.5126953125, 'd_TS_A': 2.0599397847242837, 'max_at_end': False, 'dE_end_constrained': -0.36370849609375, 'dE_end_released': -0.38055419921875, 'd_CC_end_released_A': 3.058299479801093, 'points_converged': 16, 'points': 16, 'method': 'drag', 'Ea_coarse': 1.50079345703125, 'fine': [[2.06, 1.5127], [2.08, 0.7397]], 'Ea_fine': 1.5126953125, 'd_TS_fine_A': 2.0599397847242837, 'seconds': 626.6}
+mace-mpa-0-m c2h4_ads {'E_ads_initial': -0.8488178253173828, 'seconds': 32.9}
+exit 0
