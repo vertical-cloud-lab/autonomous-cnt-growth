@@ -38,31 +38,52 @@ SIM = "Simulation"
 
 
 def numerics(t_end=3 * 3600.0, N=100, n_out=361):
-    return cm.Numerics(N=N, grade=20.0, t_end=t_end, n_out=n_out, rtol=1e-6, max_step=60.0)
+    # strong grading at the top: the capping precursor deposits within a micrometer or so of it
+    return cm.Numerics(N=N, grade=100.0, t_end=t_end, n_out=n_out, rtol=1e-6, max_step=60.0)
 
 
 # ---------------------------------------------------------------------------------------------
 # Scenarios
 # ---------------------------------------------------------------------------------------------
-def process(T_C: float, x: dict | None = None, cold_wall: bool = False, P_Pa: float = P.P_CELL,
-            k_scale: float = 1.0, thermal_over: dict | None = None, species=None) -> cm.Process:
-    x = dict(x or P.FEED)
-    sp = species or [s for s in x if s in P.KIN]
-    return cm.Process(T=T_C + P.C2K, P=P_Pa, x=x, kinetics=P.kinetics(sp), delta_bl=P.DELTA_BL[0],
-                      rho_pyc=P.RHO_PYC[0], k_scale=k_scale,
-                      thermal=P.thermal(**(thermal_over or {})) if cold_wall else None)
+def gas(T_hot_C: float, tau_hot: float, x_feed: dict | None = None) -> dict:
+    """Feed plus the capping precursor made in tau_hot seconds at T_hot_C (params.x_matured)."""
+    x = dict(x_feed or P.FEED)
+    xm = P.x_matured(T_hot_C, tau_hot, x["C2H4"]) if tau_hot > 0 else 0.0
+    if xm > 0:
+        x["C6H6"] = xm
+        x["AR"] = x.get("AR", 0.0) - xm
+    return x
+
+
+def process(T_C: float, tau_hot: float = P.TAU_HOT["preheater_off"][0], cold_wall: bool = False, P_Pa: float = P.P_CELL,
+            k_scale: float = 1.0, thermal_over: dict | None = None, x_feed: dict | None = None,
+            T_hot_C: float | None = None, gamma_scale: float = 1.0, delta_bl: float | None = None) -> cm.Process:
+    x = gas(T_C if T_hot_C is None else T_hot_C, tau_hot, x_feed)
+    sp = [s for s in x if s in P.KIN]
+    kin = P.kinetics(sp, scale={"C6H6": gamma_scale}, T_C=T_C)
+    if k_scale != 1.0:
+        kin["C2H4"] = replace(kin["C2H4"], k_ref=kin["C2H4"].k_ref * k_scale)
+    return cm.Process(T=T_C + P.C2K, P=P_Pa, x=x, kinetics=kin, delta_bl=delta_bl or P.DELTA_BL[0],
+                      rho_pyc=P.RHO_PYC[0], thermal=P.thermal(**(thermal_over or {})) if cold_wall else None)
+
+
+SCEN = {
+    # name: (tau_hot key or seconds, cold_wall)
+    "hot-wall furnace (BYU-like)": ("byu_furnace", False),
+    "cold-wall, preheater on": ("preheater_on", True),
+    "cold-wall, preheater off": ("preheater_off", True),
+    "isothermal, no precursor": (0.0, False),
+}
+
+
+def scenario_process(name: str, T_C: float, **kw) -> cm.Process:
+    tau, cold = SCEN[name]
+    tau = P.TAU_HOT[tau][0] if isinstance(tau, str) else tau
+    return process(T_C, tau_hot=tau, cold_wall=cold, **kw)
 
 
 def scenarios(T_C: float = 900.0) -> dict:
-    """The four reference cases at one substrate temperature."""
-    mat = P.MATURED if hasattr(P, "MATURED") else None
-    out = {
-        "hot-wall, matured gas (BYU furnace)": process(T_C, mat, cold_wall=False) if mat else None,
-        "hot-wall, fresh gas": process(T_C, None, cold_wall=False),
-        "cold-wall, preheater off": process(T_C, None, cold_wall=True),
-        "cold-wall, preheater on": process(T_C, mat, cold_wall=True) if mat else None,
-    }
-    return {k: v for k, v in out.items() if v is not None}
+    return {name: scenario_process(name, T_C) for name in SCEN}
 
 
 # ---------------------------------------------------------------------------------------------
@@ -83,14 +104,14 @@ def reference(out: Path, T_C: float = 900.0, H: float | None = None) -> dict:
 # ---------------------------------------------------------------------------------------------
 # 2. Maps
 # ---------------------------------------------------------------------------------------------
-def fill_map(T_list, H_list, cold_wall: bool, x=None, spacing=None, P_Pa=P.P_CELL, t_end=12 * 3600.0):
+def fill_map(T_list, H_list, scen: str, spacing=None, P_Pa=P.P_CELL, t_end=12 * 3600.0):
     fill = np.full((len(H_list), len(T_list)), np.nan)
     tseal = np.full_like(fill, np.nan)
     phi0 = np.full_like(fill, np.nan)
     for i, H in enumerate(H_list):
         f = P.forest(H=H, spacing=spacing)
         for j, T_C in enumerate(T_list):
-            p = process(T_C, x, cold_wall=cold_wall, P_Pa=P_Pa)
+            p = scenario_process(scen, T_C, P_Pa=P_Pa)
             res = cm.simulate(f, p, replace(numerics(t_end=t_end, N=60, n_out=61), stop_at_seal=True))
             s = cm.summarize(f, p, res)
             fill[i, j] = s.get("fill_fraction_at_seal", s["fill_fraction_end"])
@@ -103,21 +124,17 @@ def maps(out: Path, quick: bool) -> dict:
     T_list = np.arange(750.0, 1001.0, 50.0 if quick else 25.0)
     H_list = np.geomspace(50e-6, 2000e-6, 6 if quick else 11)
     res = {"T_C": T_list, "H_m": H_list}
-    res["isothermal_fresh"] = fill_map(T_list, H_list, cold_wall=False)
-    res["cold_wall_fresh"] = fill_map(T_list, H_list, cold_wall=True)
-    if hasattr(P, "MATURED"):
-        res["isothermal_matured"] = fill_map(T_list, H_list, cold_wall=False, x=P.MATURED)
-        res["cold_wall_matured"] = fill_map(T_list, H_list, cold_wall=True, x=P.MATURED)
-    # pressure at 900 C (isothermal, fresh): 10 to 101 kPa, same mole fractions
-    P_list = np.array([10e3, 25e3, 50e3, 101.325e3])
-    res["P_Pa"] = P_list
-    res["pressure_900C"] = {k: np.array([fill_map([900.0], H_list, False, P_Pa=pp)[k][:, 0] for pp in P_list]).T
-                            for k in ("fill_at_seal", "t_seal_s", "phi0")}
-    # spacing at 900 C
-    S_list = np.array([200e-9, 300e-9, 450e-9, 600e-9, 800e-9])
-    res["spacing_m"] = S_list
-    res["spacing_900C"] = {k: np.array([fill_map([900.0], H_list, False, spacing=ss)[k][:, 0] for ss in S_list]).T
-                           for k in ("fill_at_seal", "t_seal_s", "phi0")}
+    for name in SCEN:
+        res[name] = fill_map(T_list, H_list, name)
+    # pressure and spacing at 900 C, hot-wall furnace and cold-wall preheater off
+    P_list = np.array([10e3, 25e3, 50e3, 86e3, 101.325e3])
+    S_list = np.array([100e-9, 125e-9, 150e-9, 175e-9, 200e-9])
+    res["P_Pa"], res["spacing_m"] = P_list, S_list
+    for name in ("hot-wall furnace (BYU-like)", "cold-wall, preheater off"):
+        res[f"pressure_900C | {name}"] = {k: np.array([fill_map([900.0], H_list, name, P_Pa=pp)[k][:, 0] for pp in P_list]).T
+                                          for k in ("fill_at_seal", "t_seal_s", "phi0")}
+        res[f"spacing_900C | {name}"] = {k: np.array([fill_map([900.0], H_list, name, spacing=ss)[k][:, 0] for ss in S_list]).T
+                                         for k in ("fill_at_seal", "t_seal_s", "phi0")}
     return res
 
 
@@ -226,7 +243,7 @@ def figures(out: Path, ref: dict, mp: dict | None, sigs: dict | None, rd: dict |
     plt.close(fig)
     # --- maps -----------------------------------------------------------------------------------
     if mp is not None:
-        keys = [k for k in ("isothermal_fresh", "cold_wall_fresh", "isothermal_matured", "cold_wall_matured") if k in mp]
+        keys = [k for k in SCEN if k in mp]
         fig, axs = plt.subplots(1, len(keys), figsize=(3.3 * len(keys), 3.6), sharey=True)
         axs = np.atleast_1d(axs)
         T, Hs = mp["T_C"], np.array(mp["H_m"]) * 1e6
@@ -236,7 +253,7 @@ def figures(out: Path, ref: dict, mp: dict | None, sigs: dict | None, rd: dict |
             cs = ax.contour(T, Hs, Z, levels=[0.5, 0.8, 0.9], colors="k", linewidths=0.8)
             ax.clabel(cs, fmt="%.1f", fontsize=7)
             ax.set_yscale("log")
-            ax.set_title(k.replace("_", " "), fontsize=8.5)
+            ax.set_title(k, fontsize=8.5)
             ax.set_xlabel("substrate temperature (C)")
         axs[0].set_ylabel("forest height (um)")
         fig.colorbar(pc, ax=axs, label="fill fraction when the top seals", shrink=0.9)
@@ -287,12 +304,22 @@ def main() -> int:
     for name, p in scenarios(a.T).items():
         _REF_PROCS[name] = p
     ref = reference(a.out, a.T)
+    # mesh check on every reference case (deciding outputs: seal time and fill fraction at seal)
+    mesh_check = {}
+    for name, pr in _REF_PROCS.items():
+        rows = []
+        for N in (50, 100, 200, 400):
+            res = cm.simulate(ref["forest"], pr, replace(numerics(N=N), stop_at_seal=True))
+            sm = cm.summarize(ref["forest"], pr, res)
+            rows.append({"N": N, "t_seal_min": res.t_seal / 60, "fill_at_seal": sm.get("fill_fraction_at_seal")})
+        mesh_check[name] = rows
     sigs = signals(ref)
     rd = reed(ref)
     mp = None if a.skip_maps else maps(a.out, a.quick)
     figures(a.out, ref, mp, sigs, rd)
     (a.out / "cases.json").write_text(json.dumps(jsonable({"T_C": a.T, "forest": ref["forest"].__dict__,
-                                                            "summary": ref["summary"]}), indent=1))
+                                                            "gas": {k: v.x for k, v in _REF_PROCS.items()},
+                                                            "summary": ref["summary"], "mesh_check": mesh_check}), indent=1))
     (a.out / "signals.json").write_text(json.dumps(jsonable({"balance": sigs, "reed": rd}), indent=1))
     if mp is not None:
         (a.out / "maps.json").write_text(json.dumps(jsonable(mp), indent=1))

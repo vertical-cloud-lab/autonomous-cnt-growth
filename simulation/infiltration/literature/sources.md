@@ -197,3 +197,28 @@ short scripts; nothing downloaded is committed.
 | 06:02 | OpenAlex (DOI lookup) | 10.1016/j.carbon.2013.12.001 | 1 | 0 (repeat of the 05:53 lookup) |
 | 06:04 | Crossref (DOI metadata) | api.crossref.org/works/<doi> for the 47 DOIs in references.bib (authors, title, journal, volume, pages) | 47 | 47 |
 | 06:05 | local re-read | Szmyt 2021 Table 3 (PDF p. 14) and Bowden 2025 sec. 2.1 from earlier downloads | 2 | 2 |
+| 06:11 | figure image fetch | https://pmc.ncbi.nlm.nih.gov/articles/PMC9418787/bin/c8na00101d-f3.jpg (Noyce 2019 Fig. 3) | 1 | 0 (HTTP Error 404: Not Found) |
+| 06:11 | figure image fetch | https://pubs.rsc.org/image/article/2019/na/c8na00101d/c8na00101d-f3_hi-res.gif (Noyce 2019 Fig. 3) | 1 | 0 (HTTP Error 403: Forbidden) |
+| 06:12 | OpenAlex | Tomadakis Sotirchos tortuosity percolation threshold fibrous gas diffusion layer effective diffusivity anisotropic [filter is_oa:true] | 28 | 0 |
+| 06:12 | repository OA PDF | rgu-repository.worktribe.com file 248380 (Hossain 2012 GDL effective diffusivity, for Tomadakis-Sotirchos constants) | 1 | 0 (HTTP Error 403: Forbidden) |
+| 06:12 | arXiv | Tomadakis Sotirchos fibrous tortuosity | 555 | 0 |
+| 06:12 | arXiv | effective diffusivity random fibrous media percolation threshold Archie exponent fibers | 1037926 | 0 |
+| 06:13 | OpenAlex (citing works) | cites:W2906683271 (10.1039/c8na00101d) | 13 | 0 |
+| 06:13 | OpenAlex (citing works) | cites:W2335314615 (10.1109/jmems.2014.2312847) | 21 | 1 |
+| 06:13 | PMC idconv API | DOIs: Westover 2022 OE, ACS ANM 2022, JOR 2021, Surf Interfaces 2022 and 2026, Langmuir 2024 | 0 | 0 |
+| 06:13 | publisher OA page | doi.org/10.1364/oe.458656 (Westover 2022, Optics Express, open access) | 1 | 0 (bot check page; stopped) |
+| 06:13 | Wayback Machine | https://scholarsarchive.byu.edu/context/facpub/article/10542/viewcontent/02_Influence_of_surface_features.pdf | 0 | 0 |
+| 06:13 | Wayback Machine | https://scholarsarchive.byu.edu/context/facpub/article/8308/viewcontent/lyons_et_al_2024_drop_retention_and_departure_in_adiabatic_shear_flow_on_structured_superhydrophobic_surfaces.pdf | 0 | 0 |
+| 06:13 | Wayback Machine | https://scholarsarchive.byu.edu/context/etd/article/8376/viewcontent/etd10753.pdf | 0 | 0 |
+| 06:14 | Wayback Machine | https://scholarsarchive.byu.edu/context/etd/article/8767/viewcontent/etd11222.pdf | 0 | 0 |
+| 06:14 | Wayback Machine | https://scholarsarchive.byu.edu/cgi/viewcontent.cgi?article=10542&context=facpub | 0 | 0 |
+| 06:14 | Wayback Machine | https://scholarsarchive.byu.edu/cgi/viewcontent.cgi?article=8308&context=facpub | 0 | 0 |
+| 06:14 | Wayback Machine | https://scholarsarchive.byu.edu/cgi/viewcontent.cgi?article=8376&context=etd | 1 | 1 (Syme 2019 thesis) |
+| 06:14 | Wayback Machine | https://scholarsarchive.byu.edu/cgi/viewcontent.cgi?article=8767&context=etd | 1 | 0 (Dodson 2019 thesis; no infiltration data) |
+| 06:15 | Crossref | High-strength carbon nanotube/carbon composite fibers via chemical vapor infiltration Nanoscale 2016 | 1705079 | 1 |
+| 06:15 | OpenAlex (DOI lookup) | 10.1039/c6nr06479e | 1 | 1 |
+| 06:16 | OpenAlex | pyrolytic carbon density deposited from ethylene atmospheric pressure chemical vapor deposition [filter is_oa:true] | 1288 | 0 |
+| 06:17 | local re-read | Sypherd 2019 pp. 7-8 (SEM and weighing method) and pp. 13-14, 23 (to check the Table 2.1 label transposition found by Run 10); Snow 2020 pp. 24-26 (flange and web thickness, capping) | 2 | 2 |
+| 06:19 | repo files (read-only) | simulation/infiltration/params.py and calibrate_byu.py; simulation/validation-data/infiltration/sypherd2019_infiltration_matrix.csv and references.md | 4 | 4 (for the params.py comparison and the label correction) |
+| 06:23 | OpenAlex | tapered element oscillating microbalance carbon nanotube growth in situ mass [filter is_oa:true] | 78 | 0 |
+| 06:23 | local re-read | Li 2008 pp. 7, 9-10 and 20 (rate basis, CVI conditions, Fig. 5 axis); Chollon 2014 PDF pp. 5 and 15 (S/V from initial weight gain; residence-time effect) | 2 | 2 |

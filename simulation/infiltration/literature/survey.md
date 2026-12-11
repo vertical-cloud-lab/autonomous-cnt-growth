@@ -1,12 +1,12 @@
 # Run 7 literature survey: carbon infiltration (CVI) of CNT forests
 
-Literature helper A for Run 7 (carbon infiltration model), 2026-12-11, about 05:28 to 07:40 UTC.
+Literature helper A for Run 7 (carbon infiltration model), 2026-12-11, about 05:28 to 06:30 UTC.
 The goal is to give the reaction-diffusion model (Thiele modulus, Knudsen and transition diffusion,
 pore closure) published numbers for BYU's CI-CNT recipe: substrate 800 to 900 C, about 200 sccm Ar
 + 190 sccm C2H4 (about 49 % C2H4), 1 atm, 30 to 120 min (Wood2011 sec. 3.6). Each number is backed
 by a source.
 
-- `data-extract.csv`: one row per number (313 rows). Every row has its unit, conditions, location
+- `data-extract.csv`: one row per number (331 rows). Every row has its unit, conditions, location
   (page, table or section), access tag and a quote of at most 25 words. Rows are cited below as
   X001 and so on.
 - `references.bib`: one entry per source, each with a DOI or a stable URL. The `note` field gives
@@ -31,8 +31,8 @@ by a source.
 
 ### 1.1 Recipes
 
-All of the following use a 1-inch (24 to 25 mm inner diameter) quartz tube furnace at about
-1 atm. Forests are grown at 750 C from Fe on Al2O3, then infiltrated by raising the temperature
+The BYU sources describe a 1-inch (24 to 25 mm inner diameter) quartz tube furnace at about 1 atm
+(Bowden and Morco do not restate the furnace). Forests are grown at 750 C from Fe on Al2O3, then infiltrated by raising the temperature
 in C2H4.
 
 | Source | Catalyst | Growth | Infiltration | Heights | Tag |
@@ -46,6 +46,7 @@ in C2H4.
 | Morco2022 | 30-40 nm Al2O3 + 4 nm Fe | 750 C, H2 235.5 + C2H4 249.3 + Ar 220.6 sccm | 900 C, 16 min | 63 um (1 min), 389 um (10 min) | [VF] X216-X222 |
 | Bowden2023 | n/a | 1 min growth on Ti6Al4V | 900 C, H2 + C2H4, 2 to 15.5 min | short | [VF] X211-X214 |
 | Roberts2026 | n/a | posts 40 um diameter, 294 to 710 um tall | 900 C, C2H4 337 + H2 310 sccm, 15 or 30 s | 294 to 710 um | [VF] X205-X208 |
+| Syme2019 | 4 nm Fe lanes | 750 C, C2H4 about 340 + H2 about 310 sccm, about 3 min | rolled flat, then 900 C, C2H4 about 340 + H2 about 400 sccm, 3 min | 180 to 200 um forests rolled into 2 to 5 um films | [VF] X314-X317 |
 
 Two recipe families appear:
 
@@ -101,25 +102,37 @@ All at 900 C unless stated:
 | Bowden2023 | H2 + C2H4, short forests on Ti6Al4V | final diameters 50, 150, 250, 350 nm at 2, 8, 12, 15.5 min [VF] X211-X214 | 0.14 to 0.24 [D] X262 |
 | Morco2022 | 16 min | top-surface CI-CNTs 216 to 248 nm across, 8.0 to 10.35 per um² [VF] X220-X221 | about 0.11 (top surface) [D] |
 | Bowden2025 | recipe of its ref. 10 | final diameter about 150 nm [VF] X229 | n/a |
-| Sypherd2019 | H2 311 + C2H4 338, 25 min, 800/850/900 C | Table 2.1 mean diameters 39.7, 92.0, 110.9 nm [VF] | 0.011, 0.028, 0.034 [D] X265 |
+| Sypherd2019 | H2 311 + C2H4 338, 25 min, 800/850/900/950 C | Table 2.1 (corrected labels, see below) mean diameters 55.0, 92.0, 92.5, 134.4 nm; one beam each [VF] | 0.016, 0.028, 0.028, 0.042 [D] X265 |
 | Sypherd2019 | 850 C, H2 311, 150 min | 104.9 nm, 1278 kg/m3, E 17.5 GPa [VF] Table 2.1 | 0.005 over 150 min [D] |
 
 What the table shows:
 
 - **Early rates are fast and slow down.** Near the base of tall posts the radial rate is 0.25 nm/s
   over the first 30 s (Roberts). Noyce's rate falls about threefold after the first minute.
-  Sypherd's 25-min means are about ten times lower than the early rates. This is what a forest
+  Sypherd's 25-min means are about 6 to 15 times lower than the early rates. This is what a forest
   does when the interior starves, or when a cap or skin forms.
 - **Density against time:**
   - Noyce's cantilevers go from below 100 to above 1000 kg/m3 over 0 to 18 min, reaching half
     their maximum at about 6 min [VF] X199-X200. Measured density matches the density computed
     from tube count and coated radius to within 15 % over 1 to 6 min [VF] X201. That match supports
     a uniform-coating (geometric) model of the early stage.
-  - Sypherd's Table 2.1, H2 311 sccm [VF] X016-X147:
-    - 850 C: 74, 473, 1158, 660 kg/m3 at 10, 25, 45, 70 min.
-    - 900 C: 202, 978, 1117, 711 kg/m3 at the same times.
-    - 950 C: 395 (10 min), 1198 (25 min), 1252 (45 min) kg/m3.
-    - The highest density measured is 1278 kg/m3, at 850 C after 150 min.
+  - **Sypherd's Table 2.1 is printed with its temperature and time columns transposed.** The
+    printed 800, 850, 900 and 950 C stand for 10, 25, 45 and 70 min, and the reverse. Run 10 found
+    this (validation-data `sypherd2019_infiltration_matrix.csv`, with Snow 2020's tables as a second
+    source). I confirmed it against the thesis text [VF]:
+    - The text says 800 C beams never reached 1 GPa even after 70 min (pp. 13, 23). That is true
+      only with the corrected labels (0.47 GPa).
+    - The text says 900 C strength saturates at about 100 to 140 MPa (pp. 13-14). With the
+      corrected labels, 900 C gives 45, 120, 98 and 111 MPa.
+    - The rows X016-X147 carry the corrected labels, with the printed ones in their conditions.
+  - Corrected densities, H2 311 sccm [VF] X016-X147:
+    - 800 C: 74, 202, 395 kg/m3 at 25, 45, 70 min (10 min removed by the author).
+    - 850 C: 304, 473, 978, 1198 kg/m3 at 10, 25, 45, 70 min, and 1278 kg/m3 at 150 min.
+    - 900 C: 641, 1158, 1117, 1252 kg/m3, a plateau after about 25 min.
+    - 950 C: 810, 660, 711 kg/m3 at 10, 25, 45 min, below the 900 C plateau, which fits an
+      earlier cap.
+    - The tube diameters come from one beam per condition, imaged at the top and middle (p. 8), and
+      scatter widely (900 C: 56, 92, 108, 70 nm). Fit densities, not diameters.
 - **Coating thickness near the base:** 68 nm at 950 C and 45 min, with a cap, against 121 nm at
   850 C and 45 min with no cap [VF] Sypherd2019 X149-X150. The colder, uncapped run coated the
   bottom of the beam more.
@@ -138,7 +151,8 @@ What the table shows:
   - Deposition from C2H4 "begins" at about 800 C in this furnace.
   - [VF] Wood2011 X174-X177.
 - **Same recipe family, Fazio:** fracture surfaces after 30 and 120 min at 900 C show voids
-  "fairly uniform", not completely filled [VF] Fazio2012 X185. Moduli are 4.1 to 15.7 GPa.
+  "fairly uniform", not completely filled [VF] Fazio2012 X185. (The conference version is Fazio2011
+  [MO].) Moduli are 4.1 to 15.7 GPa.
   - 4 nm Fe does not stiffen from 30 to 120 min (8.66 and 7.43 GPa).
   - 10 nm Fe stiffens from 4.1 to 15.7 GPa [VF] X187-X192.
   - Hanna2014 reads the same pattern as complete infiltration of 4 nm Fe forests within 30 min,
@@ -155,6 +169,10 @@ What the table shows:
 - **Cap geometry:** the cap covers three faces (top and two sides; the substrate seals the
   bottom), and the top cap is about twice as thick as the sidewalls [VF] Snow2020 X160-X161.
   - Porosity rises with H2 flow and falls with temperature [VF] X162-X163.
+  - Fitting a C-section model to the stiffness gives thinner, denser edges at higher temperature,
+    and wider, less dense edges at lower temperature [VF] Snow2020 X323. Those edge widths come
+    from the model, not from images. Still, it is the Thiele-modulus trend, and the model should
+    reproduce it.
 - **Large samples:** 1 mm cubes are not fully penetrated at 900 C after 30 min [VF] Jones2013
   X225.
 - **Other fillers in BYU forests:**
@@ -163,6 +181,10 @@ What the table shows:
     PI-008.
   - W ALD at about 1 Torr leaves a top-to-bottom gradient in 100 to 400 um forests [VF] Brown2014
     X227.
+- **Thin rolled films:** laterally aligned CNT films 2 to 5 um thick were fully infiltrated in 3 min
+  at 900 C (C2H4 about 340 + H2 about 400 sccm) [VF] Syme2019 X315-X317. Raising H2 from 310 to
+  400 sccm reduced the film's internal stress, which otherwise made films curl on release [VF]
+  X318.
 - **Furnace non-uniformity:** the 25 cm x 2.5 cm tube "results in significant temperature and gas
   composition gradients" [VF] Roberts2026 X210. Sample position matters, and the tube itself should
   be modeled, not only the forest.
@@ -183,8 +205,11 @@ there.
   - The ALD-on-forest study with measured transport parameters (Szmyt2021) is the most useful
     quantitative analog; see sec. 4.
 - **Methane CVI of aligned CNT films at 950 C:** density goes from 0.4 to 1.4 g/cm3 [AO]
-  Manocha2009 X298. The starting density is far above BYU's, because the film was purified and
-  densified first.
+  Manocha2009 X298. The starting density (0.4 g/cm3) is far above BYU's (under 0.1 g/cm3), so that
+  film was much more compact to begin with.
+- **Acetylene CVI of CNT fibers:** this densifies spun CNT fibers at only 650 to 750 C, raising
+  strength from 0.6 to 1.7 GPa [AO] Lee2016 X319. If the instrument's gas set includes C2H2, it
+  could infiltrate at lower temperature than C2H4.
 - **MIT:** aligned CNT/carbon matrix composites made by resin pyrolysis, not CVI [MO]
   SteinWardle2014.
 
@@ -227,12 +252,17 @@ Rate constants at the instrument's temperatures (inhibition factor not applied) 
 
 Caveats:
 
-- **Fitting conditions.** The constants were fitted at 900 C and 15 kPa with residence times up to
-  about 1.6 s [VF] X243, and tested on felts with 7.1 % and 14.2 % fiber volume fractions [VF] X244.
-  BYU runs at 101 kPa with a hot-zone residence time of about 2.4 s (Sypherd flows) to 4.5 s
-  (Wood flows), computed for a 25 cm hot zone [D].
+- **Fitting conditions.** The surface constants were fitted to earlier CVD experiments (Li2008's
+  refs. 19-21) [VF] p. 7. The gas-phase model was validated at 900 C and 15 kPa with residence
+  times up to about 1.6 s [VF] X243. The whole model was tested on felts with 7.1 % and 14.2 % fiber
+  volume fractions, densified from 22.5 kPa methane at 1368 K [VF] X244, X329. The 800 to 950 C values
+  above come from the Arrhenius form. Li's own CVI test is hotter (1368 K).
+  BYU runs at nominal atmospheric pressure. That is about 86 kPa at Provo's 1390 m; the theses do
+  not state it, and calibrate_byu.py uses 86 kPa. The hot-zone residence time is about 2.4 s
+  (Sypherd flows) to 4.5 s (Wood flows), computed for a 25 cm hot zone at 101 kPa; it is 15 % less
+  at 86 kPa [D].
 - **Gas-phase maturation.** Maturation to C2H2 and aromatics should be larger at BYU conditions
-  than in Li's fit range. With the C2H2 and C6H6 terms it raises the rate downstream. The tube
+  (higher pressure, longer residence) than in Li's validation range. With the C2H2 and C6H6 terms it raises the rate downstream. The tube
   model therefore needs at least a lumped gas-phase scheme, or an effective k fitted per furnace
   position.
 - **Units ambiguity.** The text I read does not settle whether r counts moles of the precursor or
@@ -240,11 +270,16 @@ Caveats:
   2 C per C2H4; halve them for the per-carbon reading.
 - **Mechanism of inhibition.** H abstraction by H2 deactivates radical surface sites [VF]
   ZieglerDevin2015 X246.
+- **Reaction probability.** The same k, expressed as a probability per wall collision
+  (gamma = 4k/vbar for C2H4), is 9.2e-9, 1.9e-8, 3.9e-8 and 7.2e-8 at 800, 850, 900 and 950 C
+  [D] X324-X327. That is far below ALD sticking probabilities. In the Knudsen limit the
+  penetration depth is long, so the early coating should be uniform.
 
 ### 3.2 Comparison with BYU's observed rates
 
 I converted the Li rate for the inlet gas (no depletion, no H2 from the reaction) into a radial
-growth rate, assuming PyC at 1800 kg/m3 [D] X251-X261:
+growth rate, assuming PyC at 1800 kg/m3 and 101 kPa [D] X251-X261. Multiply by 0.85 for Provo's
+86 kPa.
 
 | T (C) | Wood Ar + C2H4 recipe (f = 1) | Sypherd H2 311 recipe (f = 0.545) |
 |---|---|---|
@@ -259,20 +294,24 @@ Against the observed 900 C rates for the H2 recipes:
 - Bowden's 0.14 to 0.24 nm/s is 0.4 to 0.7 times.
 - Noyce's 0.1 nm/s in the first minute is 0.3 times.
 
-**Li's kinetics land within a factor of about 1.4 to 3.6 of BYU's earliest observations, with no
+**Li's kinetics land within a factor of about 1.4 to 3.3 of BYU's earliest observations, with no
 fitting.** The per-carbon reading (half the prediction, 0.18 nm/s for the H2 recipe at 900 C)
 would bracket Roberts and Bowden. That is suggestive, not proof.
 
-Sypherd's 25-min means are about 10 times below the prediction. This is the transport-limited or
-capped regime that the model must reproduce.
+Sypherd's 25-min means (corrected labels) are about 6 to 13 times below the prediction: 0.016,
+0.028 and 0.028 nm/s against 0.089, 0.184 and 0.358 nm/s at 800, 850 and 900 C. This is the
+transport-limited or capped regime that the model must reproduce.
 
 ### 3.3 Activation energy and hydrogen
 
 - **Activation energy:**
   - Li2008 gives 155 kJ/mol for C2H4 [VF].
-  - Sypherd's 25-min diameters give an apparent 190 kJ/mol between 800 and 850 C [D] X266, but the
-    rate barely rises from 850 to 900 C. That fits a shift to diffusion control, which roughly
-    halves the apparent Ea.
+  - Sypherd's corrected Table 2.1 gives these apparent values [D] X265-X266:
+    - From the 10-min density gain: about 170 kJ/mol between 850 and 900 C, close to Li's 155, and
+      only about 60 kJ/mol between 900 and 950 C.
+    - From the noisy 25-min diameters: about 120 kJ/mol between 800 and 850 C, and no rise from
+      850 to 900 C.
+    - The fall-off above 900 C fits a shift to diffusion or cap control.
   - Propane CVI of carbon foams in an in-situ microbalance shows 200 to 350 kJ/mol, rising with
     pressure (2 to 8 kPa) [VF] Chollon2013 X247. That is a different precursor, so use it only to
     bound sensitivity.
@@ -280,12 +319,15 @@ capped regime that the model must reproduce.
   - For Sypherd's three H2 levels (311, 396.5 and 492.4 sccm with 338 sccm C2H4), the inlet
     C2H4 fraction is 0.52, 0.46 and 0.41, f is 0.545, 0.485 and 0.431, and the product falls
     1 : 0.79 : 0.62 [D].
-  - That is a testable prediction against Table 2.1, which shows slower densification at higher
-    H2 (at 850 C and 25 min: 473, 184 and 220 kg/m3) [VF] X016-X147.
+  - That is a testable prediction against Table 2.1 (corrected labels) [VF] X016-X147, which shows
+    slower densification at higher H2:
+    - At 850 C and 25 min: 473, 184 and 220 kg/m3.
+    - At 850 C and 45 min: 978, 688 and 334 kg/m3. The gains above the as-grown density run
+      1 : 0.70 : 0.34, a stronger H2 effect than the inlet-gas estimate.
   - Snow2020 states that porosity rises with H2 [VF] X162.
   - In the Ar + C2H4 recipe, f starts at 1 in the inlet gas. Deposition (C2H4 to 2 C + 2 H2)
     releases H2 inside the forest, so inhibition grows with depth even without H2 in the feed [D].
-- **The Hüttinger school** (Becker and Hüttinger 1998, parts II and V; Benzinger1996;
+- **The Hüttinger school** (BeckerHuttinger1998b and BeckerHuttinger1998e, parts II and V; Benzinger1996;
   NorinagaHuttinger2003; Huttinger1998; NorinagaDeutschmann2007) is the origin of the
   surface-to-volume ("A/V") effect, the maturation sequence and the H2-inhibition form above. I
   could not read these, so they are tagged [MO] and no number here comes from them.
@@ -394,6 +436,13 @@ temperature is about 5e-3 Torr·cm, so do not reuse Brown's rule without checkin
 - **Chollon2013 [VF] X248-X249:** a Setaram B92 microbalance weighed 10 mm x 10 mm foam cylinders
   during propane CVI. The weight gain was linear at 2 kPa at all temperatures, and at 5 kPa below
   1050 C. It is the closest published template for an in-situ infiltration balance.
+  - Its S/V calibration is directly reusable [VF] X330. The authors took the initial weight-gain
+    rate under a condition that coats the specimen uniformly, and combined it with the measured
+    coating thickness and density.
+  - The instrument could do the same: weigh in situ at a low temperature where the Thiele modulus is
+    small, then image the coating, to get the forest's S_v.
+  - Longer residence times mature the gas toward reactive aromatics and steepen thickness gradients
+    [VF] X331. That matters for any preheated or recirculating gas path.
 - **TEOM:** sensitivity below 1 ug during MWCNT CCVD, with linear uptake for arrays on Si(100)
   [AO] Svrcek2006 X292-X293. A steady-state growth Ea of about 100 kJ/mol has been measured by
   TEOM [AO] LeNormand2009 X294.
@@ -410,40 +459,50 @@ temperature is about 5e-3 Torr·cm, so do not reuse Brown's rule without checkin
 ## 7. Disagreements, inconsistencies and gaps
 
 1. **Radial rates at 900 C differ about tenfold across BYU sources:** 0.25 nm/s for Roberts in the
-   first 30 s, against 0.034 nm/s for Sypherd's 25-min mean. Time, forest height, H2 fraction and
+   first 30 s, against 0.028 nm/s for Sypherd's 25-min mean. Time, forest height, H2 fraction and
    measurement position all differ. These are not conflicting measurements; they are different
    points of one transport-limited process.
 2. **Sypherd: modulus and run times.**
    - The abstract's best modulus is 20.4 GPa and strength 289.8 MPa, but the Table 2.1 row
-     average for the same condition is 17.5 GPa [VF] X154.
+     average for the same condition is 17.5 GPa and 252.8 MPa [VF] X154. These are probably a
+     best beam against the mean.
    - The run time is 70 min in sec. 1.3 and Table 2.1, but 75 min in sec. 2.1.3 [VF] X014.
-3. **Sypherd: density falls at 70 min.** Density drops from 45 to 70 min at 850 and 900 C at every
-   H2 level (for example 1158 to 660 kg/m3) [VF] Table 2.1.
-   - Infiltration cannot remove mass, so this is a batch or measurement effect. It could come from
-     forest density, or from the volume of a capped hollow beam.
-   - Do not fit kinetics to the 70-min points without that caveat.
-   - Table 2.1 diameters are also non-monotonic (900 C, H2 492.4: 115.8, 82.3 and 43.9 nm at
-     25, 45 and 70 min).
+3. **Sypherd: the printed Table 2.1 labels are transposed** (sec. 1.3).
+   - Read as printed, density appears to fall between 45 and 70 min. With the labels corrected,
+     density rises monotonically at 800 and 850 C and plateaus at 900 C.
+   - Diameters (one beam per condition) stay noisy either way.
+   - The printed standard deviations often exceed their means, so they may be mis-assigned in the
+     source (Run 10 note). Treat them as unreliable.
 4. **Noyce2019:** a void fraction of 8 to 92 % against bulk density from below 100 to above
-   1000 kg/m3 implies a solid density of about 1100 to 1250 kg/m3, lower than the 1800 kg/m3 Snow
-   assumed [VF] X199, X202. Either the coating is less dense, or the two ranges use different
-   samples.
+   1000 kg/m3 implies a solid density of 1087 to 1250 kg/m3 [D] X322, lower than the 1800 kg/m3
+   Snow assumed [VF] X199, X202.
+   - Noyce's own statement that the void fraction is below 50 % after about 6 min, when density is
+     about half its maximum, points the same way [VF] X321.
+   - Either BYU's CVD carbon is much less dense than 1800 kg/m3, or Noyce's void fractions rest on
+     an unstated solid density.
+   - This is the largest single uncertainty in converting mass to coating thickness. The
+     instrument could settle it with in-situ mass plus SEM diameter on the same sample.
 5. **Morco2022** prints the CI-CNT diameter in um, but the values (216 to 248) are nm [VF] X221.
 6. **Hutchison2010** uses 600 nm spacing at 1 % volume fraction, inconsistent with 7.5 nm tubes
    (sec. 1.2) [Pi].
 7. **PyC density has never been measured for BYU CI-CNT.**
    - Snow2020 assumed 1800 kg/m3 and 15 GPa [VF] X158-X159.
-   - The only hard bound is that the solid density must be at least 1278 kg/m3, the highest bulk
-     density measured (Sypherd, 850 C, 150 min).
+   - Sypherd's highest bulk density, 1278 kg/m3 (850 C, 150 min), means the carbon in those beams
+     is at least that dense. Noyce's implied 1087 to 1250 kg/m3 (900 C, under 18 min) is below that.
+   - Either the carbon density depends on temperature and time, or one of the two void-fraction
+     and density pairs is off.
+   - Until it is measured, carry 1800 kg/m3 with a range down to about 1100 kg/m3.
 8. **"Hancock 2025" was not found.** The 2025 BYU CI-CNT paper is Bowden2025 (Nanomaterials).
 9. **Li2008's rate basis** (per molecule or per carbon atom) is unresolved in the text I read
    (factor 2).
 
 ## 8. Not obtained (for the Pi helper or a later run)
 
-- **BYU ScholarsArchive PDFs** that return 403 to the runner and have no archived copy:
-  - Song 2011 dissertation (silicon infiltration model). The CORE copy was an HTML page.
-  - Fagergren MS thesis (Raman and density against stiffness).
+- **BYU ScholarsArchive PDFs** that return 403 to the runner and have no archived copy at the URLs
+  I tried:
+  - Song 2011 dissertation (etd/3086; silicon infiltration profile). The CORE copy was an HTML
+    page. Run 10's `validation-data/infiltration` already holds an extraction.
+  - Fagergren 2018 MS thesis (etd/8817; diameter against density). Run 10 holds an extraction.
   - Lund 2019.
   - Stevens 2018 facpub.
   - D. Jensen 2012.
@@ -460,6 +519,14 @@ temperature is about 5e-3 Torr·cm, so do not reuse Brown's rule without checkin
   - Gupta and Evans 1991.
   - Melkote and Jensen 1989 and 1992.
 - **Forest structure:** SteinWardle2013, 2014 and 2016 full texts, and BrielandShoultz2014.
+- **Recent BYU CI-CNT papers** that may report infiltration time against post or wall size:
+  - Westover 2022, Optics Express 30(13):22679, CNT parallel-hole collimators (doi
+    10.1364/oe.458656): open access, but the publisher shows a bot check.
+  - Surface and Interfaces 2022 and 2026 (doi 10.1016/j.surfin.2022.102248 and
+    10.1016/j.surfin.2026.110518).
+  - Langmuir 2024 (doi 10.1021/acs.langmuir.4c00777).
+  - ACS Applied Nano Materials 2022 (doi 10.1021/acsanm.2c00947).
+  - The BYU facpub copies (articles 10542 and 8308) are not archived.
 
 ## 9. What the model should use
 
@@ -474,10 +541,10 @@ temperature is about 5e-3 Torr·cm, so do not reuse Brown's rule without checkin
 | k_C2H4(T), first order in C2H4 | 72.4 exp(-155 kJ/mol / RT) m/s, times f = 1.104/(1.104 + [H2]/[C2H4]) | factor 0.3 to 1.5 for fitting; factor 2 for the per-carbon ambiguity | Li2008 [VF] X230-X233 |
 | k_C2H4 at 800, 850, 900, 950 C | 2.07e-6, 4.48e-6, 9.08e-6, 1.74e-5 m/s | same | [D] X250, X253, X256, X259 |
 | Matured species | k_C2H2 = 13.5 exp(-126 kJ/mol / RT) with K = 3.269; k_C6H6 = 4.71e5 exp(-217 kJ/mol / RT) with K = 0.5887 | 800 to 950 C values: X306-X313 | Li2008 [VF] X234-X241 |
-| Activation energy (C2H4) | 155 kJ/mol | 130 to 220 kJ/mol; BYU apparent 190 kJ/mol at 800 to 850 C | Li2008 [VF]; Sypherd [D] X266 |
+| Activation energy (C2H4) | 155 kJ/mol | 130 to 220 kJ/mol; BYU apparent about 170 kJ/mol at 850 to 900 C (10-min density gain), about 60 kJ/mol above 900 C | Li2008 [VF]; Sypherd [D] X266 |
 | H2 effect | f above; also count H2 released by deposition (2 H2 per C2H4) | K from 0.5 to 2 for sensitivity | Li2008 [VF] X233; ZieglerDevin2015 [VF] X246 |
 | Target early radial rate at 900 C (validation) | 0.25 nm/s near the base in the first 30 s (H2 310 + C2H4 337) | 0.1 to 0.25 nm/s in the first minutes | Roberts2026, Noyce2019, Bowden2023 [VF] plus [D] |
-| PyC density | 1800 kg/m3 (assumed, not measured) | 1300 to 2100 kg/m3; lower bound 1278 kg/m3 measured | Snow2020 [VF] X158; Sypherd Table 2.1 [VF] |
+| PyC density | 1800 kg/m3 (assumed, not measured) | 1100 to 2100 kg/m3: Noyce implies 1087 to 1250 kg/m3; Sypherd's 1278 kg/m3 bulk density bounds the carbon density from below for those beams | Snow2020 [VF] X158; Noyce2019 [D] X322; Sypherd Table 2.1 [VF] |
 | Transport regime | transition; Bosanquet with a flag on the axial direction | Kn about 0.1 to 4 over the run | MelkoteJensen1992 [AO]; TomadakisSotirchos1993 [AO]; [D] sec. 4.3 |
 | Wall flight length | 4 epsilon / S_v | check against Szmyt's measured 0.247 and 0.126 um | Szmyt2021 [VF] X305 |
 | Closure | sideways first; vertical channels at 9.3 % void when hexagonal tubes touch | residual void 8 % (Noyce) to about 29 % (Sypherd's 1278 kg/m3 if PyC is 1800 kg/m3) | [D]; Noyce2019 [VF] X202 |
@@ -495,10 +562,26 @@ temperature is about 5e-3 Torr·cm, so do not reuse Brown's rule without checkin
 - **800 C:** slow, with no cap after 120 min in Ar + C2H4 [VF] Wood2011. 10 min is too little to
   release beams [VF] Sypherd2019.
 - **1 mm cubes at 900 C for 30 min:** not fully infiltrated [VF] Jones2013.
+- **2 to 5 um rolled films at 900 C (H2 about 400 + C2H4 about 340 sccm):** fully infiltrated in
+  3 min [VF] Syme2019. This is the thin limit, where the Thiele modulus is small.
 - **Time series for fitting:**
   - Roberts2026: diameter at 0, 15 and 30 s near the base.
   - Noyce2019: density against time, half the maximum at 6 min, within 15 % of the geometric
     model.
   - Bowden2023: diameter against time.
-  - Sypherd2019 Table 2.1: density and diameter against T, H2 and t. Treat the 70-min points with
-    caution.
+  - Sypherd2019 Table 2.1: density against T, H2 and t, with the corrected labels (Run 10's
+    `sypherd2019_infiltration_matrix.csv`). Diameters are single-beam and noisy, so fit densities
+    first.
+
+**Against the current `params.py` (read at about 06:20 UTC; provisional values):**
+
+| Entry | params.py | Literature | Note |
+|---|---|---|---|
+| FOREST spacing | 600 nm (300 to 800), Hutchison2010 | 87 to 128 nm hexagonal from FIB counts (Noyce2019 [VF]) | calibrate_byu.py already uses 150 nm. Hutchison's 600 nm does not fit 7.5 nm tubes at 1 %. |
+| FOREST d_out | 20 nm (8 to 45), provisional | 7.5 ± 1.6 nm (Roberts2026 [VF]) | calibrate_byu.py uses 8 nm, which agrees. |
+| RHO_PYC | 1900 (1600 to 2100) kg/m3 | 1800 assumed (Snow2020 [VF]); Noyce implies 1087 to 1250 [D] | Widen the low side to about 1100 kg/m3. |
+| KIN C2H4 | k(900 C) = 1e-6 m/s, Ea 250 kJ/mol (placeholder) | 9.08e-6 m/s times f, Ea 155 kJ/mol, K 1.104 (Li2008 [VF]) | For the cold-wall cell, little maturation is expected, so Li's C2H4 term is the natural prior. The BYU hot-wall fit is an effective constant. |
+| KIN C2H2 | 1e-5 m/s, 150 kJ/mol | 3.31e-5 m/s, 126 kJ/mol, K 3.269 (Li2008 [VF]) | |
+| KIN C6H6 | 1e-5 m/s, 150 kJ/mol | 1.02e-4 m/s, 217 kJ/mol, K 0.5887 (Li2008 [VF]) | |
+| H2 inhibition | not modeled (only dilution, per calibrate_byu.py) | f = K/(K + [H2]/[CxHy]) (Li2008 [VF]) | Sypherd's gains at 850 C and 45 min fall 1 : 0.70 : 0.34 over the three H2 levels, against 1 : 0.88 : 0.78 from dilution alone and 1 : 0.79 : 0.62 with Li's f [D]. |
+| Pressure | P_ATM; calibrate_byu.py 86 kPa | BYU theses say "atmospheric" | 86 kPa for Provo is right for the BYU data. |
