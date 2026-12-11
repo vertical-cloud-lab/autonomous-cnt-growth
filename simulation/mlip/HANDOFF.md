@@ -7,20 +7,23 @@ pass and for Rob and Sterling to accept or reject. Nothing here is decided.
    - Verdict: from "later, if Rob wants a mechanism aim" to "year 1 for carbon-only questions". DeepCNT-22
      (Hedman et al. 2024) runs today and is the most accurate candidate on DFT data from CNT growth.
      H-containing chemistry stays later and needs fine-tuning.
-   - Scale and cost: "GPU-days per trajectory" becomes about 300 L40S GPU-hours for the first round
-     (`orc/README.md`), after a 1.5 GPU-hour smoke test.
+   - Scale and cost: "GPU-days per trajectory" becomes about 220 L40S GPU-hours for the first round
+     (`orc/README.md`, sized before the smoke test), after a 1.5 GPU-hour smoke test (J0) that measures
+     the real speeds and rescales the table.
    - Validation column: point to `results/benchmark_table.md`.
 2. **`simulation/plan.md`, section 1, short answer 4** ("ML-potential MD at microseconds would use ORC's
-   L40S GPUs (not sized here)"): sized now. About 300 GPU-hours for J0 to J3; the k = 0.5 per ns tasks
-   (Hedman's rate) are 111 of them.
+   L40S GPUs (not sized here)"): sized now. About 220 GPU-hours for J0 to J3 and the J1x cross-check;
+   the k = 0.5 per ns runs (Hedman's rate) are 106 of them. The gated ORC session's brief is
+   `simulation/mlip/orc/BRIEF.md`: J0, then J1a, J3 and J1x (about 24 GPU-hours) without asking.
 3. **`simulation/plan.md`, section 1, short answer 6, and section 5 ("The force-field risk").** Add the MLIP
    version of the warning: no tested potential handles Fe-C-H at DFT accuracy.
-   - Every foundation potential underestimates the C migration barrier in bcc Fe. The best are 0.72 to
-     0.73 eV against 0.86 eV in DFT, which makes C diffusion about 4 times too fast at 800 C.
+   - Every foundation potential underestimates the C migration barrier in bcc Fe. The best are 0.67 to
+     0.73 eV against 0.86 eV in DFT, which makes C diffusion 4 to 8 times too fast at 800 C.
    - DeepCNT-22 has no hydrogen at all.
    - Results from either need the caveats in `science_case.md`.
 4. **`simulation/orc/HANDOFF-orc.md`**: add a row for the MLIP GPU jobs: `simulation/mlip/orc/`, J0 smoke
-   first, about 300 GPU-hours, with the brief in `simulation/mlip/orc/BRIEF.md`.
+   first, about 220 GPU-hours, with the brief in `simulation/mlip/orc/BRIEF.md`. The MLIP jobs share the
+   repo's clone on ORC (`~/autonomous-cnt-growth`) and work in `~/cnt_hpc/mlip`.
 5. **`requirements/questions.yaml`, SQ-01**: under `measurements`, the supply sweep and timed C2H4 cut in
    `science_case.md` ("The discriminating experiment") are what separate encapsulation (M1) from
    catalyst loss (M2). They need:
@@ -41,7 +44,7 @@ pass and for Rob and Sterling to accept or reject. Nothing here is decided.
 8. **`docs/overview.md`, open questions**: one new question for Rob. "Is a mechanism aim (why one catalyst
    particle stops, with MD) wanted in the proposal? If so, budget the DFT labeling for fine-tuning:
    about 20,000 core-hours for a 200-structure pilot, up to about 0.5 M core-hours for the full set, on
-   ORC CPU nodes, plus about 300 GPU-hours." If not, J1 and J3 alone (DeepCNT-22, about 250 GPU-hours)
+   ORC CPU nodes, plus about 220 GPU-hours." If not, J1 and J3 alone (DeepCNT-22, about 180 GPU-hours)
    still give the encapsulation threshold.
 9. **Run 8 (ReaxFF)**: `bench/bench_static.py` computes the same quantities as run 8's force-field
    screen (C in bcc Fe, C migration, Fe3C, surfaces).

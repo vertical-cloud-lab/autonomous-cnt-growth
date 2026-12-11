@@ -80,6 +80,52 @@ How to read it:
 ## 2. The pick, per job
 
 <!-- pick:start -->
+A proposal, per job; nothing here is decided. The groups in the table are what each job needs: Fe-C
+(carbon in and on iron), Fe, H, and carbon (graphene, nanotubes).
+
+| Job | Proposed potential | Why | What it gets wrong | Check |
+|---|---|---|---|---|
+| J1 carbon supply (Fe-C, 10 to 160 ns per run) | **DeepCNT-22** | trained on DFT of CNT growth on Fe particles (optB86b-vdW); the lowest energy error on its own test set (13.9 meV/atom, same-composition configurations); in LAMMPS it is cheap enough for 100 ns runs (13 steps/s on one CPU core here) | bulk Fe-C, which it never saw: C solution energy in bcc Fe 1.80 eV (DFT 0.74), migration barrier 0.40 eV (0.86), bcc lattice constant 3 % short; no H. Its partitions are trends, not numbers | J1x: the same carbon supply with ORB-v3-c-inf-OMAT, which has the lowest force error on DeepCNT-22's own test set (0.26 against 0.32 eV/Å) and a better bulk Fe-C score (about 3 GPU-hours) |
+| J2 C2H4 + H2 on Fe55 | <!-- j2pick -->pending the scission barriers | | | |
+| J3 melting | **DeepCNT-22 and the J2 pick** | two potentials with independent training data; if both put the solid-liquid change at the same temperature, that is the number | DeepCNT-22's Fe surface energies are 25 % high and its bulk modulus 15 % low | the carbon-free particle melts within 100 K of the runner's estimate, and carbon lowers the melting point (`orc/README.md`) |
+
+**Fine-tuning plan** (only if Rob wants a mechanism aim; each stage has a gate before the next):
+
+- **Why it would be needed.** No tested potential handles Fe-C-H at DFT accuracy.
+  - The foundation potentials are systematically soft where growth is decided. The best of them put
+    the C migration barrier in bcc Fe at 0.67 to 0.73 eV against 0.86 eV, so carbon diffuses 4 to 8
+    times too fast at 800 °C. The rest go down to 0.25 eV. Nine of the 16 bulk moduli are 20 to 75 %
+    below the 198 GPa reference.
+  - This is the pattern Deng et al. found in universal potentials and corrected by fine-tuning on a
+    handful of high-energy structures (npj Comput. Mater. 11, 9 (2025), doi:10.1038/s41524-024-01500-6;
+    `verified-full-text` in the survey).
+  - DeepCNT-22 has no hydrogen at all.
+- **Stage 0 (no DFT, now):** J1 and J3 with DeepCNT-22, J1x as the cross-check, and J2 with the
+  foundation potential above, all read as trends.
+- **Stage 1, pilot** (about 200 structures, about 20,000 core-hours on ORC CPU nodes):
+  - Spin-polarized PBE single points of two kinds of structure:
+    - the benchmark's own structures where the potentials miss: C at the octahedral and tetrahedral
+      sites of bcc Fe, the C2H2 scission drag frames on Fe(100), and C2H2 and C2H4 adsorption;
+    - frames from J1x and J2 where the three best potentials disagree most on forces (query by
+      committee).
+  - Fine-tune the J2 pick, or a MACE model: MACE's multi-head fine-tuning replays pre-training data,
+    which guards against forgetting what the model already knew.
+  - Rerun the static suite and the drag.
+  - Gate: the migration barrier within 0.1 eV, the scission barrier within 0.15 eV, and the force
+    error on DeepCNT-22's test set no worse.
+- **Stage 2, active learning** (2,000 to 7,000 structures, 0.1 to 0.5 million core-hours):
+  - Iterate on J1- and J2-like trajectories at 973 to 1173 K: Fe55 and larger particles, carbon caps,
+    CNT-Fe interfaces, H2 and C2H4.
+  - Precedents:
+    - FT2DP fine-tuned DPA-2 on 30,656 Fe-C-H-O frames (Liu et al. 2025, doi:10.20517/jmi.2024.105).
+    - Khazieva et al. fine-tuned an Fe-Cr-C DeePMD model with 600 spin-polarized structures on top
+      of about 5,000 (2025, doi:10.1103/913y-p6qf).
+- **Stage 3, catalyst loss (M2) only:** Fe on Al2O3. None of the tested potentials has it; it would
+  be a separate DFT campaign.
+- **One functional:**
+  - The new data would be spin-polarized PBE, the foundation models' level.
+  - DeepCNT-22's optB86b-vdW data can join only through a multi-head model, as MACE's multi-head
+    fine-tuning does.
 <!-- pick:end -->
 
 ## 3. Uncertainty
