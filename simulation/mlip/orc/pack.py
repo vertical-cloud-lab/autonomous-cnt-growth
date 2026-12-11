@@ -453,6 +453,18 @@ def cmd_fetch(a) -> int:
     if subprocess.run(["ssh", "-O", "check", "orc"], capture_output=True).returncode != 0:
         print("fetch runs on the runner, where the ORC connection is open (ssh -O check orc failed)")
         return 2
+    arts = artifact_step_present(top)
+    links = {c: bool(os.environ.get(v)) for c, v in LINKS.items()}
+    if (arts or any(links.values())) and not shutil.which("age"):
+        print("age is not on PATH, and the encrypted copies need it; nothing fetched. Put an age binary on PATH, "
+              "or fetch the small files only with ORC_ARTIFACTS=0 and the upload links unset")
+        return 2
+    if not arts:
+        up = [n for c, n in (("box", "Box"), ("onedrive", "OneDrive")) if links[c]]
+        print("note: this run's workflow has no artifact step (workflow-artifacts.yml), so there is no Actions "
+              "artifact copy; " + (f"the encrypted bundles go to {' and '.join(up)} only, and stay on ORC"
+                                   if up else "fetching the small files only, and the bundles stay on ORC")
+              + " (ORC_ARTIFACTS=1 forces the outbox)")
     remote = f"{a.remote}/fetch/{camp}"
     tmp = Path(a.tmp) / camp if a.tmp else Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "orc-fetch" / camp
     tmp.mkdir(parents=True, exist_ok=True)
@@ -463,13 +475,7 @@ def cmd_fetch(a) -> int:
     old_bundles = {b["bundle"]: b for b in read_csv(res / "bundles.csv")}
     old_manifest = {(r["path"], r["kept_sha256"]): r for r in read_csv(res / "MANIFEST.csv")}
     used = sum(int(r["kept_bytes"] or 0) for r in old_manifest.values() if r.get("repo"))
-    arts = artifact_step_present(top)
     outbox = Path(a.outbox or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "orc-artifacts")
-    links = {c: bool(os.environ.get(v)) for c, v in LINKS.items()}
-    if not arts:
-        print("note: this run's workflow has no artifact step (workflow-artifacts.yml), so the encrypted bundles "
-              "would vanish with the runner; fetching the small files only, and the bundles stay on ORC "
-              "(ORC_ARTIFACTS=1 forces the outbox)")
     slots = sorted(outbox.glob("slot-*")) if outbox.exists() else []
     slot_use = {s.name: sum(f.stat().st_size for f in s.iterdir()) for s in slots}
     run_id = os.environ.get("GITHUB_RUN_ID", "local")

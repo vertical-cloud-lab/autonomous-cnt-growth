@@ -148,10 +148,11 @@ j1x-grace-2l-omat (4 tasks)
   Slurm cancels them (reason `DependencyNeverSatisfied`) and nothing big starts; `tree` shows them
   cancelled and prints the check's reasons. To go on anyway after reading them, rerun the gate with
   looser settings, for example `J1CHECK_ARGS="--soft partition" orc_mlip.sh submit gated`.
-- **`afterany`, not `afterok`, from j1a to the check:** with `afterok`, a crashed j1a task would leave
-  the check pending forever and nothing would say why. With `afterany` the check always runs once j1a
-  has ended, and a crashed run fails it with the reason written down. The gate on the big jobs is the
-  same either way. `CHECK_DEP=afterok` restores the literal form.
+- **`afterany`, not `afterok`, from j1a to the check:** with `afterok`, a crashed j1a task would make
+  Slurm cancel the check (or leave it pending, without `--kill-on-invalid-dep`), and no check report would
+  say what went wrong. With `afterany` the check always runs once j1a has ended, and a crashed run fails it
+  with the reason written down. The gate on the big jobs is the same either way. `CHECK_DEP=afterok`
+  restores the literal form.
 
 ## Provenance
 
@@ -238,8 +239,10 @@ Three steps, each safe to repeat. The rules are CLAUDE.md's "ORC provenance and 
      `$RUNNER_TEMP/orc-artifacts/slot-NN/` (each slot under 4.9 GB), and deletes the plain copy. The
      workflow uploads the slots after the session ([`workflow-artifacts.yml`](workflow-artifacts.yml): a
      session cannot upload artifacts itself, and the GitHub App cannot add those steps, so Sterling
-     adds them). Until the workflow has them, fetch brings back the small files only and leaves the bundles
-     on ORC.
+     adds them). Until the workflow has them, the only copies off ORC are the Box and OneDrive uploads
+     below, if those links are set; with neither, fetch brings back the small files only and leaves the
+     bundles on ORC. Every encrypted copy needs `age` on the runner (the runner image has it); fetch
+     checks for it before copying anything.
    - Before any of that, scans every member again on the runner for a home path, a `/run/user` id or a BYU
      hostname. A bundle that fails a check is uploaded nowhere, nothing from it goes into the repo, and it
      stays on ORC.

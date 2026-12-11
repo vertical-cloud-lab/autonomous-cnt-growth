@@ -5,7 +5,15 @@ report (the test ran on the working tree just before the commit). Command:
 `bash simulation/mlip/orc/tests/run_fake_campaign.sh` (README, "Tests on the runner"). Slurm, `module`,
 `conda`, `ssh` and `scp` are stand-ins; LAMMPS with DeepCNT-22 and ORB-v3-c-inf-MPA ran for real on the
 CPU, at tiny sizes, and the job ids are the fake Slurm's. **63 checks, 0 failed.** The separate uploader
-test (`tests/test_request_upload.py`) passed 15 of 15.
+test (`tests/test_request_upload.py`) passed 15 of 15. The Actions artifact, Box and OneDrive entries in
+section 4's tables are the test's outbox folder and a local mock of the two request pages: nothing left
+the runner.
+
+**Re-run, 20:38 UTC,** after fetch gained its check for `age` (and a clearer note when the workflow has no
+artifact step): section 4 alone (`ONLY_FETCH=1`), 20 of 20. Five direct runs of fetch against the fake
+ORC then tested the check itself: with an artifact step or an upload link and no `age` on PATH, fetch
+stops with exit 2 before copying anything; with neither, it goes on; the note names Box when only that
+link is set.
 
 ## 1. Gate passes (campaign prod-test)
 

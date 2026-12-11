@@ -27,7 +27,8 @@ Newest at the top. Kept in this folder while the simulation wave's runs work in 
     `orc/tests/test_request_upload.py`; the report is `orc/tests/REPORT.md`.
 - **Found by the tests and fixed:** the LAMMPS timer floor could exceed a short allocation; `__pycache__`
   files hold absolute paths (jobs no longer write them, and pack skips them); a left-out file aborted the
-  fetch; fetch couldn't write results outside the repo.
+  fetch; fetch couldn't write results outside the repo. Later, fetch gained a check that `age` is on PATH
+  before it copies anything an encrypted copy needs (section 4 re-run: 20 of 20).
 - **Deviation, flagged:** the check starts `afterany` on j1a, not `afterok`, so a crashed j1a task still
   gets a written reason; the gate on the big jobs is unchanged (`CHECK_DEP=afterok` restores it).
 - **Needs Sterling (workflow changes the app can't make):** the artifact upload steps, the two link
