@@ -90,7 +90,7 @@ treatment that changed forest growth in Meshot et al. (2009) and Plata et al. (2
 | **CRECK C1-C3 HT** (CRECKMODELING/Kinetic-Mechanisms, commit e70c7b72cb27) | 114 / 1,999 | high-temperature pyrolysis and oxidation of C1-C3 fuels, including ethylene and acetylene pyrolysis and soot precursors | base; best on V1, V1b, V3, V4 |
 | AramcoMech 3.0 (University of Galway) | 581 / 3,037 | C1-C4 combustion: ignition, flames, speciation | second opinion; brackets V3 from below |
 | ABF (Appel, Bockhorn, Frenklach 2000) | 101 / 544 | PAH growth in C2 flames | poor on minor species (V1b 0.58 decades); no He or C3H6 |
-| GRI-Mech 3.0 | 53 / 325 | natural-gas combustion; not a pyrolysis mechanism | reference only: no C4 species, no aromatics, methane about 10^4 times low at 8 kPa (V1b) |
+| GRI-Mech 3.0 | 53 / 325 | natural-gas combustion | reference only: no C4 species, no aromatics, methane about 10^4 times low at 8 kPa (V1b) |
 | Norinaga-Deutschmann (DETCHEM file, version 1.0, March 2005, detchem.com) | 229 / 758 (231 / 753 as converted) | carbon CVD from C2H2, C2H4 and C3H6 at 8 to 15 kPa and 900 to 1100 C; no O chemistry | best on its own V1 and V1b (0.11 to 0.12); low on methane and propene below 800 C (V3 0.34 to 0.75) |
 
 - **Norinaga-Deutschmann conversion** (`scripts/detchem2ck.py`, from the DETCHEM-format file, because the
@@ -142,8 +142,8 @@ the per-species median |log10| (0.30 = a factor of 2).
   only C4H8 forms from H + i-C4H7: it has no ethyl + ethylene addition, no butyl radicals and no
   n-butane, the low-temperature route to methane (see "Why the mechanisms disagree").
 
-- GRI-Mech looks good on V3 and V4 only because it is scored on the four small species it has. It has
-  no butadiene, no vinylacetylene and no benzene.
+- GRI-Mech looks good on V3 and V4 only because it is scored on the four small species it has. It lacks
+  butadiene, vinylacetylene and benzene.
 - **V2** is not a usable gas-phase check below 920 C. Plata's measured ethane is flat (8,660 to 11,500
   ppm) from 690 to 1040 C, while any mechanism makes almost nothing in 30 to 40 ms at 690 C. At 1040 C,
   CRECK matches methane (−0.01), butadiene (−0.06) and benzene (+0.11 decades).
@@ -207,8 +207,8 @@ the per-species median |log10| (0.30 = a factor of 2).
   1e-6 / 1e-15 got benzene wrong by a factor of 3.7 at 750 C and failed at 1000 C, so tolerances
   matter here.
 - AramcoMech with the adaptive preconditioner broke the oxygen balance on the O2 cases (2,875 ppm CO
-  from 250 ppm O2), so those cases run on the direct solver. 11 of its 21 O2 cases still fail; they are
-  recorded as errors, not hidden.
+  from 250 ppm O2), so those cases run on the direct solver. 11 of its 21 O2 cases still fail; the CSVs
+  record them as errors.
 
 ## Results
 

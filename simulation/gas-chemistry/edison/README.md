@@ -1,9 +1,9 @@
 # Edison literature tasks: run 3 (gas-phase chemistry)
 
-**Status (2026-12-11, 05:24 UTC, retried 07:35 UTC): not run.** Edison refused the repository's API key
+**Status (2026-12-11, 05:24 UTC, retried 07:35 and 08:14 UTC): not run.** Edison refused the repository's API key
 at login: a plain `POST /auth/login` returned `403 {"detail":"Forbidden"}`, as it did for run 11 at
 04:53 UTC and on 2026-12-09. The 07:35 retry built a client (the constructor does not authenticate) but
-`submit` failed with the same 403 at `/auth/login`. No task was created and there are no task ids. Nothing in this folder is Edison output.
+`submit` failed with the same 403 at `/auth/login`; at 08:14 `create_task` raised "Failed to authenticate". No task was created and there are no task ids. Nothing in this folder is Edison output.
 
 ## What would be asked
 

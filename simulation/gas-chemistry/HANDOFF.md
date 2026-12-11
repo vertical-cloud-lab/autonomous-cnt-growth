@@ -8,8 +8,8 @@ simulations (see [`README.md`](README.md)); all requirement wording is a proposa
 
 Append to `result_note`:
 
-> Chemistry (simulation, run 3, simulation/gas-chemistry): the gas treatment, not the residence time,
-> is what SQ-31 needs. With the parts as specified, the preheater gives the BYU feed at 1200 sccm the
+> Chemistry (simulation, run 3, simulation/gas-chemistry): SQ-31 needs a known gas treatment, which
+> the preheat setting can supply at any of these residence times. With the parts as specified, the preheater gives the BYU feed at 1200 sccm the
 > same treatment as BYU's 750 C hot-wall recipe (gas 1.7 to 3.4 s old) at a setting of 768 to 809 C
 > (CRECK, AramcoMech 3.0 and Norinaga-Deutschmann agree within about 10 C). It reaches the full range of Plata's published
 > thermal treatment (860 to 1040 C in a 4 mm preheater, growth rate 1.7 to 9.1 um/s) at 744 to 870 C.
