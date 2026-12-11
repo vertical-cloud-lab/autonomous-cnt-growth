@@ -1,6 +1,6 @@
 {
- "written_utc": "2026-12-11T09:04:30Z",
- "commit": "e7eb74c",
+ "written_utc": "2026-12-11T09:07:19Z",
+ "commit": "509d06b",
  "folder_differs_from_commit": [],
  "inputs_differ_from_commit": [],
  "inputs_sha256": {
@@ -25,11 +25,12 @@
   "modes.py": "6665b7b79581ad372337826d86a17c474d47b89aec963782c69a8e183e81609e",
   "plots.py": "c12d42a7c8b28668c546b9e1ea0c90ca310108212988fe2e199d739c9279b894",
   "probe_vibration.py": "48084be5d8e6cb15c8755bc0ea0c3d0ec3d2764b336faa46460c916e21d59087",
-  "provenance.py": "599c8846bddec65ba86e451adfb9e975867bc371aeb25d1562b30c323795629f",
+  "provenance.py": "644dc01c0e8f409917bdba9f506103d9f5032d1252634b40a401500cf0b05cf5",
   "render_meshes.py": "1931c41e8600f7583287f5f50d5bbf80a44a01097e8474cea5589b359ae6b684",
   "sections.py": "cd600e56ebb37dd36868fe8494200cb5686ad4dc0cdedc822f829e5c9c7ec0cb",
   "statics.py": "7d2e677823f91d4ed748e3c3968a63d5237c273e737c3b4213cbd8d701129836",
   "study.py": "9f3451d48d696e5ccb09558cec0cf3456a012c54997c29d0c85c2561cbe8bbbd",
+  "study_recommended.py": "8ad485c49c472ec97b0983a4d8fa2fa99b9c16be87321e0674fe80ab3653f0d0",
   "vib.py": "642c39e3f244f3a34f13cd844cb3101dba1c8d32b048445c2c1c51790e1de07c",
   "vib_convergence.py": "3d68ef791a263840d4854d3ac3d7bb558fdf19d111a6f8621ee6f3841d57f5c2"
  },
@@ -216,6 +217,16 @@
    "sha256": "13ef0ffb61bf3e359931e33f57209cd551fd2df402d29dc32ef8319ad7f5135a",
    "bytes": 8239,
    "made_by": "study.py"
+  },
+  "study_recommended.json": {
+   "sha256": "949d08aaca079e080ae7068ffc91c9e89e35ed0e0cbf8a8a0c68d58dc4ce0305",
+   "bytes": 24354,
+   "made_by": "study_recommended.py"
+  },
+  "study_recommended.md": {
+   "sha256": "bb84b9c8f08962b358eeeb048d7fcce5dab2a41a4659a8057accf6e951845552",
+   "bytes": 3000,
+   "made_by": "study_recommended.py"
   },
   "validation.json": {
    "sha256": "e2bb372723952f84e26a2ee4603d8aabd9120e597c10e7a39d24ef50a1355e9e",
