@@ -23,6 +23,7 @@ Newest at the top. Kept in this folder while the simulation wave's runs work in 
     8 runs per card).
   - Sizing: 210 GPU-hours in all; first slices 12 + 6 + 1 + 1.
   - **No slices submitted** (J0 as briefed did not pass).
+  - Setup re-run at the fixed `dc70f5e` with no manual GPU hiding: 15 of 15 models loaded, "setup done".
 - **Changed:**
   - `orc/results/`: both J0 runs, `sizing.json` and the results README.
   - The scripts: no TF32 in every sbatch; the prefetch hides the GPU; J0 fails on an energy FAIL; jobs

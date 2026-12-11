@@ -162,7 +162,8 @@ Verified by the two J0 runs and the second setup pass:
    (`REF=$(git log -1 --format=%H origin/claude/simulation-wave -- simulation/mlip/orc)`) with
    `REF=$REF orc_mlip.sh setup`.
    - The environments exist, so this takes minutes.
-   - Expect 15 "loaded" lines and "setup done" without hiding the GPU by hand.
+   - Expect 15 "loaded" lines and "setup done" without hiding the GPU by hand. That is what this session
+     got at `dc70f5e` (17:44 to 17:49 UTC), and ORC's checkout was left at the newest `REF`.
 3. Optional, about 35 min on one L40S: a full `orc_mlip.sh smoke` with the fixed scripts, to put all nine
    energy checks with TF32 off on record. The first slices don't need it: job 16289912 checked the three
    potentials they use.
