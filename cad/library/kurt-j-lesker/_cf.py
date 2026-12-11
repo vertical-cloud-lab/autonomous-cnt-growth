@@ -260,7 +260,7 @@ def fixed(size: str, bore: float | None = None, t: float | None = None, od: floa
     if socket and not blank:
         sd, sl = (s["socket_d"], s["socket_l"]) if socket is True else socket
         if sd / 2 > bore_r + 0.05:
-            sc = s["socket_ch"]
+            sc = 0.0 if simplified else s["socket_ch"]      # Lesker's flat-recess STEPs leave the socket mouth sharp
             body = body.cut(_rev([(bore_r - 0.5, -t - 1), (sd / 2 + sc + 1, -t - 1), (sd / 2, -t + sc),
                                   (sd / 2, -t + sl), (bore_r - 0.5, -t + sl)]))
             if not simplified:
@@ -278,31 +278,33 @@ def fixed(size: str, bore: float | None = None, t: float | None = None, od: floa
 
 
 def rotatable(size: str, bore: float | None = None, socket: bool = True, groove: bool = True,
-              parts: str = "both", simplified: bool = False, hole: float | None = None):
+              parts: str = "both", simplified: bool = False, hole: float | None = None, slots: bool | None = None):
     """Rotatable CF flange made up (knife ring seated on the bolt ring's step), face at z = 0, body toward -z.
     The bolt ring carries the holes and a counterbore that is also the gasket recess; the knife ring carries
     the knife edge and the tube socket on its back. parts: 'both' (a list of two solids), 'bolt_ring', 'ring'.
     The bolt ring's face carries two leak-check grooves, as on the fixed flange.
     simplified: square-edged bolt ring and holes, no OD groove or leak-check grooves, as on Lesker's C6-0450 model
-    (comparison only)."""
+    (comparison only). slots: the bolt ring's leak-check grooves (None: unless simplified); Lesker's C6-0450 STEP
+    has them on its square-edged bolt rings."""
     s = SIZES[size]
     r = s["rot"]
     bore_r = (bore if bore is not None else s["bore"]) / 2
     T, R, c = r["t"], s["od"] / 2, 0.0 if simplified else s["chamfer"]
     groove = groove and not simplified
-    cb, br, cr, bc = r["cb_d"] / 2, r["back_d"] / 2, r["cb_round"], r["back_ch"]
+    cb, br, cr, bc = r["cb_d"] / 2, r["back_d"] / 2, 0.0 if simplified else r["cb_round"], r["back_ch"]
     ring_pts = [(cb + cr, 0.0), (R - c, 0.0), (R, -c), (R, -T + c), (R - c, -T), (br + bc, -T), (br, -T + bc),
                 (br, -r["cb_l"]), (cb, -r["cb_l"]), (cb, -cr)]
     bolt_ring = _rev(ring_pts)
     if groove:
         bolt_ring = bolt_ring.cut(od_groove(s["od"], T, s["od_groove_r"], s["od_groove_depth"]))
     bolt_ring = bolt_ring.cut(clearance_holes(size, 0.0, -T, ch=0.0 if simplified else None, hole=hole))
-    if not simplified:              # the bolt ring's face has the fixed flange's two leak-check grooves (FN-0275's model)
+    if (not simplified) if slots is None else slots:    # the fixed flange's two leak-check grooves (FN-0275's model)
         bolt_ring = bolt_ring.cut(leak_slots(size, {"wall_r": cb + 0.5}, s["od"]))
     k = knife(size, "rotatable")
     ro, fe = r["ring_od"] / 2, r["flank_end_d"] / 2
     fz = k["tip_z"] + (fe - k["tip_r"]) * TAN20
-    pts = [(bore_r + s["bore_round"], -k["floor_z"]), (k["base_r"], -k["floor_z"]), (k["tip_r"], -k["tip_z"]),
+    bround = 0.0 if simplified else s["bore_round"]     # the simplified STEP leaves the bore edge sharp
+    pts = [(bore_r + bround, -k["floor_z"]), (k["base_r"], -k["floor_z"]), (k["tip_r"], -k["tip_z"]),
            (fe, -fz)]
     if ro > fe + 0.01:
         pts.append((ro, -fz - (ro - fe)))
@@ -313,7 +315,7 @@ def rotatable(size: str, bore: float | None = None, socket: bool = True, groove:
         pts += [(sr + sc, zb), (sr, zb + sc), (sr, zb + sl), (bore_r, zb + sl)]
     else:
         pts.append((bore_r, zb))
-    pts.append((bore_r, -k["floor_z"] - s["bore_round"]))
+    pts.append((bore_r, -k["floor_z"] - bround))
     ring = _rev(pts)
     if socket and not simplified:
         ring = ring.cut(relief_cutter(r["sock_d"] / 2, zb + r["sock_l"]))

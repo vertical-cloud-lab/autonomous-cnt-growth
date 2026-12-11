@@ -49,8 +49,9 @@ def _orient(wp, port):
 
 
 def reconstruction(parts: str = "all", lesker_simplified: bool = False) -> cq.Workplane:
-    """parts 'all' or 'body'. lesker_simplified draws the fixed flanges the way Lesker's own model of this part
-    does (flat recess floor, no knife edge, square OD edges), only to compare with it."""
+    """parts 'all' or 'body'. lesker_simplified draws the flanges the way Lesker's STEP of this part does (fixed
+    flanges: flat recess floor, no knife edge, square OD edges and socket mouth; bolt rings square-edged with their
+    leak-check grooves), only to compare with it; Lesker's DXF drawing has the knife edges and chamfers."""
     sys.path.insert(0, str(HERE.parents[1] / "standards"))
     ro, ri = TUBE_OD / 2, TUBE_OD / 2 - WALL
     end = C - S["t"] + S["socket_l"]                       # 95.25: tube ends (same for the rotatable sockets)
@@ -64,7 +65,7 @@ def reconstruction(parts: str = "all", lesker_simplified: bool = False) -> cq.Wo
     rings = []
     for port in AXES:
         if port in ROTATABLE:
-            br, ring = CF.rotatable(SIZE, simplified=lesker_simplified)
+            br, ring = CF.rotatable(SIZE, simplified=lesker_simplified, slots=True)   # the STEP has them on every ring
             body = body.union(_orient(ring, port))
             rings.append(_orient(br, port))
         else:
