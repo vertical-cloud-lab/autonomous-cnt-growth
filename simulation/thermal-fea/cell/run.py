@@ -48,8 +48,8 @@ MAT = {
     "kovar": dict(k=(17.3, 19.5, 21.0), cp=(439, 520, 600), rho=8360),              # 300 K [carpenter]; rise agent-proposed
     "al6061": dict(k=(167, 167, 167), cp=(896, 1000, 1000), rho=2700),              # [protolabs2026al6061]
     "alumina": dict(k=(32.69, 11.18, 7.83), cp=(761, 1170, 1242), rho=3890),        # 99.5 % [nist_srd150_alumina]
-    "moly_foil": dict(k=(138 * 0.25, 118 * 0.25, 105 * 0.25), cp=(250, 286, 307), rho=10220 * 0.25),
-    "moly": dict(k=(138, 118, 105), cp=(250, 286, 307), rho=10220),                    # [ho1972] bulk Mo (carrier variant)  # [ho1972] x 0.25 (1 mm model of 0.25 mm foil)
+    "moly_foil": dict(k=(138 * 0.25, 118 * 0.25, 105 * 0.25), cp=(250, 286, 307), rho=10220 * 0.25),  # [ho1972] x 0.25 (1 mm model of 0.25 mm foil)
+    "moly": dict(k=(138, 118, 105), cp=(250, 286, 307), rho=10220),                    # [ho1972] bulk Mo (carrier variant)
     "quartz": dict(k=(1.39, 2.22, 2.65), cp=(773, 966, 1050), rho=2200),            # [heraeus_hbq100]
     "silicon": dict(k=(148, 42.2, 25.7), cp=(714, 903, 968), rho=2330),             # [ho1972thermal], [nistjanaf]
     "peek": dict(k=(0.25, 0.25, 0.25), cp=(1340, 1340, 1340), rho=1300),            # maker data class (Victrex 450G)
@@ -93,10 +93,11 @@ def excluded(c_mm):
 
 
 class Model:
-    def __init__(self, level: str, with_carrier=True):
+    def __init__(self, level: str, with_carrier=True, fill_recess=False):
         t0 = time.time()
         self.level = level
-        self.nodes, self.elems, self.surfs, self.info = cellmesh.make(level, with_carrier=with_carrier)
+        self.nodes, self.elems, self.surfs, self.info = cellmesh.make(level, with_carrier=with_carrier,
+                                                                      fill_recess=fill_recess)
         self.by_id = {e: c for lst in self.elems.values() for e, c in lst}
         self.part_of = {e: n for n, lst in self.elems.items() for e, _ in lst}
         self.fidx = ccx.face_index(self.elems)
@@ -434,6 +435,10 @@ CASES = {
     "eps": [("h2ar60_950_bare_epsAl30", base(eps_override={"alumina": 0.30}))],
     # design variant: the 44 x 32 x 1.6 mm carrier in molybdenum instead of quartz (emissivity 0.15, polished)
     "carrier": [("h2ar60_950_bare_Mocarrier", base(part_mat={"CARRIER": "moly"}, eps_override={"moly": 0.15}))],
+    # with --fill-recess: the 1.35 mm recess under the carrier filled (flat, solid button top); quartz, then Mo carrier
+    "boss": [("h2ar60_950_bare_flat", base(design="recess filled: flat button top")),
+             ("h2ar60_950_bare_Moflat", base(design="recess filled: flat button top", part_mat={"CARRIER": "moly"},
+                                             eps_override={"moly": 0.15}))],
     "vacuum_eps": [(f"vacuum_1000_button_epsAl{int(e * 100)}", base(gas="vacuum", T_set_C=1000.0, eps_override={"alumina": e}))
                    for e in (0.30, 0.20)],
     "ttest": [("ttest_heatup_dt20", base(amplitude=[(0.0, 295.15), (556.8, 1223.15)],
@@ -475,9 +480,10 @@ def main():
     ap.add_argument("--only", default="", help="comma-separated case names within the groups")
     ap.add_argument("--rays", type=int, default=2000, help="Monte Carlo rays per face for the view factors")
     ap.add_argument("--no-carrier", action="store_true", help="bare button: no carrier, substrate or forest")
+    ap.add_argument("--fill-recess", action="store_true", help="button without its recessed field (flat top)")
     a = ap.parse_args()
     gas_tab = json.loads((OUT / "gas_tables.json").read_text())
-    model = Model(a.level, with_carrier=not a.no_carrier)
+    model = Model(a.level, with_carrier=not a.no_carrier, fill_recess=a.fill_recess)
     print(f"[{time.strftime('%H:%M:%S')}] mesh {a.level}: {len(model.nodes)} nodes, {len(model.cav)} radiating faces, "
           f"{len(model.out)} outside faces, {len(model.coil)} coil faces, setup {model.info['setup_s']} s", flush=True)
     for group in a.cases.split(","):

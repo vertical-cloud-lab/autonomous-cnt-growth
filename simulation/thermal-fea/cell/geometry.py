@@ -86,8 +86,7 @@ DEFEATURING = [
     "set point: the thermocouple's tip sits 2.0 mm under the rim (part.yaml tc_bore), at this depth on the axis.",
     "Contacts (carrier on the rim, coupon on the carrier, posts on the flange, joints) are perfect.",
     "The quartz tube ends 10 mm before the carrier and is cut at the coupling's far end (adiabatic); a quartz plug "
-    "2 mm thick closes its bore there and carries the radiation that comes down the tube (its outer face held at "
-    "room temperature with the preheater off).",
+    "2 mm thick closes its bore there and takes part in the cavity radiation; the cut faces of the tube and plug are adiabatic (preheater off; light piped down the tube from a hot preheater is not modeled).",
 ]
 
 
@@ -111,9 +110,10 @@ def _box(occ, x0, x1, y0, y1, z0, z1):
     return occ.addBox(x0, y0, z0, x1 - x0, y1 - y0, z1 - z0)
 
 
-def build(with_carrier: bool = True, with_gas: bool = True):
+def build(with_carrier: bool = True, with_gas: bool = True, fill_recess: bool = False):
     """Create the solids in the current gmsh model. Returns {part name: [volume tags]} after fragmenting, so that
-    every interface is shared (conformal mesh)."""
+    every interface is shared (conformal mesh). fill_recess: design variant (run 1): the button's recessed field
+    filled with the button's alumina (a flat top), so the carrier rests on solid material over the element."""
     occ = gmsh.model.occ
     parts: dict[str, list[int]] = {}
 
@@ -217,7 +217,10 @@ def build(with_carrier: bool = True, with_gas: bool = True):
     add("SHIELD_UP", [t for d, t in shc])
     add("STEM", stem)
     btn = _cyl(occ, "z", z_back, Z_FACE, BTN_R)
-    btnc, _ = occ.cut([(3, btn)], [(3, _cyl(occ, "z", Z_FACE - REC_D, Z_FACE + 1, REC_R))])
+    if fill_recess:          # variant: no recessed field, the carrier sits on a flat, solid button top
+        btnc = [(3, btn)]
+    else:
+        btnc, _ = occ.cut([(3, btn)], [(3, _cyl(occ, "z", Z_FACE - REC_D, Z_FACE + 1, REC_R))])
     btn_t = [t for d, t in btnc]
     z_e1 = Z_FACE - REC_D - ELEM_DZ
     elem = _cyl(occ, "z", z_e1 - ELEM_T, z_e1, REC_R)

@@ -28,14 +28,14 @@ POST = ("POSTS", "CONNECTOR")
 GLASS = ("VP_GLASS", "VP_KOVAR")
 
 
-def make(level: str, with_carrier=True, threads=1, order=2):
+def make(level: str, with_carrier=True, threads=1, order=2, fill_recess=False):
     L = LEVELS[level]
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     gmsh.logger.start()
     gmsh.option.setNumber("General.NumThreads", threads)
     gmsh.model.add("cell")
-    res = G.build(with_carrier=with_carrier)
+    res = G.build(with_carrier=with_carrier, fill_recess=fill_recess)
     groups = G.tag_surfaces(res)
     fl = []
     f1 = gmsh.model.mesh.field.add("MathEval")     # grows away from the stage, capped at h_far

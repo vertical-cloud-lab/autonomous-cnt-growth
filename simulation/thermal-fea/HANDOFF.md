@@ -1,0 +1,129 @@
+# Hand-offs from run 1 (thermal FEA of the reaction cell)
+
+This run edited only `simulation/thermal-fea/`. Below are the changes it proposes elsewhere: target file, the exact
+change, and why. Nothing here is decided. The numbers are simulation results (README, sections 1 and 5), not
+measurements.
+
+## 1. `docs/overview.md`, section 7a: three new conflicts
+
+Append as items 8 to 10. Renumber if other runs add items first.
+
+> 8. **The substrate runs far below the heater's thermocouple (REQ-301).** The thermal model of the cell
+>    (`simulation/thermal-fea/`, run 1) puts the coupon center 171 K below the 102746's thermocouple at a 950 C
+>    set point (779 C), 112 K at 750 C and 63 K at 550 C, with the 44 x 32 x 1.6 mm quartz carrier in 60/40 H2/Ar.
+>    The forest footprint spans 21 K at 950 C, against REQ-301's 5 C. A 950 C substrate needs the heater at about
+>    1190 C, 10 K under its 1200 C rating. Most of the drop is across the 1.35 mm gas gap of the button's recess: the floor is at 945 C, the
+>    carrier's underside above it at 809 C. Two assumptions behind it are unmeasured: the
+>    element fills only the recess radius, and the contacts are perfect. Options:
+>    - a molybdenum carrier: the model gives 812 C and a 5 K spread, still 138 K low (no price yet);
+>    - a carrier or insert that fills the recess so it touches the heated floor: the model gives 870 C with quartz
+>      and 889 C with Mo (custom part, no price yet);
+>    - a larger heater (a 2 in. button) for the 44 x 32 mm carrier (no price yet);
+>    - accept the offset, run the heater hotter, and calibrate with a substrate-side measurement as REQ-301
+>      already allows. There is no margin at a 950 C substrate.
+>
+>    POC-302 should measure the offset first, with thermocouples on the carrier center and edge. **Rob** (whether
+>    950 C at the substrate is needed) **and Sterling** (hardware).
+> 9. **The viewport against its maker's rules (REQ-308).** Lesker says no viewport should see direct thermal
+>    radiation or ramp faster than 2 to 3 C/min. In the model, the VPZL-450's glass sees the stage and carrier,
+>    reaches 90 C with 44 K across it at 950 C, and ramps at 8.0 C/min heating and 7.6 C/min cooling during a
+>    REQ-301 run (100 C/min). That is within Accu-Glass's 10 C/min for the same 7056 glass. The glass's rim tension is
+>    8.3 MPa at steady state and 9.3 MPa during the heat-up, against a generic long-term allowable of 4 to 6 MPa
+>    (run 1 README, section 6; conservative, since the glass is modeled as absorbing everything). Options:
+>    - a shutter or a gold-coated or polished shield in front of the glass, opened only to image (it cuts the
+>      glass's heat load; needs a motion feedthrough or a solenoid; no price yet);
+>    - a sapphire or fused-silica viewport (higher shock tolerance; different spectral range for the camera;
+>      no price yet);
+>    - accept it with a rim thermocouple and slower ramps near the end of the heat-up: not advised, the margin is
+>      negative.
+>
+>    **Sterling.**
+> 10. **The PEEK stage connector near its glass transition.** The Accu-Glass 100970 (PEEK, rated 250 C) reaches
+>    110 C at a 950 C set point, 129 C with no coil or in Ar, and 144 C with the heater at 1200 C (a 950 C
+>    substrate). PEEK's glass transition starts at 143 C. The stage arm is the only arm without a coil turn.
+>    Options:
+>    - a coil turn on the stage arm or on the 100800 flange;
+>    - a radiation shield between the stage plate and the connector;
+>    - a ceramic-bodied connector.
+>
+>    **Sterling.**
+
+## 2. `docs/interfaces.md`, IF-13 (cooling water)
+
+Add to IF-13's numbers:
+
+> Heat to the coil (run 1, simulation): 28 W at 550 C, 46 W at 750 C and 68 W at 950 C with the copper tube
+> wound bare. That is 82 W if bonded with epoxy or solder, 94 W with sooted walls and 105 W with the heater at
+> 1200 C. At 1 L/min of 20 C water the rise is 1.5 K or less. A supply rated 150 W at 1 L/min covers every case.
+> Without the coil the cell still keeps every seal inside its rating; the coil lowers the PEEK connector by 20 K
+> and the glass by 17 K.
+
+## 3. `requirements/requirements.yaml`
+
+- **REQ-301:** add a note to its rationale or verification. "Run 1's thermal model puts the substrate 63 to 171 K
+  below the heater's thermocouple at 550 to 950 C with the quartz carrier. Calibration needs a substrate-side
+  measurement (a thermocouple on a dummy carrier or a pyrometer), and a 950 C substrate needs the heater at about
+  1190 C. Footprint spread 21 K at 950 C (quartz) or 5 K (Mo carrier)."
+- **REQ-310:** add "Cool-down in Ar with the heater off: substrate below 200 C at 10 min, 150 C at 15 min and
+  100 C at 24 min (run 1). The unload temperature the robot and carrier allow sets this part of the 45 min
+  budget; it is not yet a number." Also add a question for section 7 of the overview: what temperature may the
+  gripper pick the carrier at?
+- **REQ-308:** link run 1's viewport results (README, sections 6 and 7).
+
+## 4. `requirements/risks.csv`
+
+Add three rows, each with the next free id in the growth block:
+
+- **Substrate offset.** The substrate cannot reach 950 C with the 1 in. button and the quartz carrier, or reaches
+  it only at the heater's rating. Likelihood: likely (simulation; unmeasured). Mitigation: POC-302 offset
+  measurement; Mo or recess-filling carrier; larger heater.
+- **Viewport thermal shock.** Glass ramps at 8 C/min against Lesker's 2 to 3 C/min, and sees the heater.
+  Mitigation: shutter or shield, sapphire window, rim thermocouple.
+- **PEEK connector softening** at heater set points above about 1100 C (144 C at 1200 C against Tg 143 C).
+  Mitigation: cool the stage arm, shield the connector, or use a ceramic connector.
+
+## 5. `design/growth/README.md` and the growth BOM
+
+- Add a "Thermal model (run 1)" paragraph linking `simulation/thermal-fea/README.md`. Cover:
+  - heater power 50, 82 and 124 W at 550, 750 and 950 C, peaking at 144 W during the 100 C/min ramp, and about
+    190 W for a 950 C substrate;
+  - the substrate offset (item 1, number 8);
+  - seal and window temperatures against ratings (README, section 7).
+- **G11 (HeatWave 102746):** note "about 10 K of margin at a 950 C substrate (run 1)". Ask HeatWave's maximum
+  continuous power for the 101/102746 driver; the outreach draft is Sterling's call, nothing sent.
+- **G50 (coil):** a bare wound tube is enough: bonding raises its capture by 14 W and lowers the glass by 4 K.
+  Consider one turn on the stage arm (item 1, number 10).
+
+## 6. Other runs in the wave
+
+- **Run 2 (CFD):** wall and stage temperatures for its boundary conditions are in `out/cell/coarse/*.json`:
+  per-part max, min and mean, glass, seals and substrate. Full fields can be rebuilt (`_T.npz`, README section 10).
+  The substrate is 779 C at a 950 C set point. The glass's vacuum face is 90 C (for window-purge studies).
+- **Run 5 (power and utilities):**
+  - heater 50 to 194 W steady (124 W at 950 C), with a 144 W peak during the ramp;
+  - coil water 28 to 105 W;
+  - heat to the room from the cell's outside 21 to 88 W (convection plus radiation), 122 W with no coil.
+- **Run 7 (infiltration):** at a 900 C set point in Ar/C2H4 the substrate is 742 C (742 to 755 C over the
+  footprint). The heater must run about 150 K hotter than the CVI temperature asked for.
+- **Run 9 (growth models):** with the forest's conductivity at 0.5 W/m K, a 1 mm forest's top runs 95 K below its
+  base at 950 C. The base temperature is what the substrate numbers give.
+- **Run 10 (validation data):** a measured substrate-versus-heater offset for a button heater with a carrier, if
+  one exists, would test the largest number here.
+
+## 7. `.claude/skills/simulation/SKILL.md`, section 3C (pitfalls)
+
+Add two bullets:
+
+> - CalculiX's cavity view factors can fall well short of 1 in concave cavities: 11 % on average on the growth
+>   cell, so 26 % of the heat went to the sink. Check closure with `simulation/thermal-fea/cell/vf_diag.py`.
+>   Ray-traced, reciprocal and closed view factors written as a `.vwf` (`simulation/thermal-fea/fea/viewfactors.py`,
+>   validated in V6) fix it. CalculiX's own scaling to 1 (a negative sink temperature) is close but breaks
+>   reciprocity.
+> - Name a mesh include file by the mesh's hash. Run 1 reused a stale `mesh_coarse.inp` after the mesh changed, and
+>   the loads landed on the wrong elements without any error.
+
+## 8. `simulation/worklog.md`
+
+Add a line: "2026-12-11, run 1 (thermal FEA): steady cases at 550 to 950 C with variants, mesh and time-step
+studies, heat-up and cool-down transients, viewport stress, V1 to V6 validations; ray-traced view factors replace
+CalculiX's. Results: `simulation/thermal-fea/README.md`."
