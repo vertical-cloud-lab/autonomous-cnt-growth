@@ -4,6 +4,37 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-11: Used-market sourcing through the lab Pi, issue 52 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48816352862))
+
+- **Asked for:** [issue 52](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/52): used, surplus
+  and refurbished alternatives for the expensive and long-lead BOM items, searched through the lab Pi with headed
+  Chrome and plain automation; no sign-ins, bids, offers, messages or carts; safety-critical sensing stays new;
+  `bom/bom.csv` untouched because the issue 51 audit is rewriting it.
+- **State:** done; every ranking and recommendation is agent-proposed. Nothing was bought, offered or asked of any
+  seller.
+- **How:** `rig.sh check` first (exit network AS6510, Brigham Young University). Chrome driven over CDP with
+  Playwright: plain loads, typing and scrolling, one shared pace per site. The lead searched robotics while three
+  helper agents searched growth and vacuum, gas and safety, and characterization and testing through the same
+  browser. 307 page loads, 15:44 to 16:37 UTC, plus a university and government surplus round at 17:07 to 17:13.
+- **Blocks:** eBay returned a 403 error page at 15:44, so eBay listings were read through search snippets and
+  PicClick; BidSpotter showed a bot check at 15:55, so the MiR250 auction catalog is unread. Two false positives
+  (LabX's footer text, Google result snippets) were checked on the screenshot and cleared, and the detector was
+  narrowed.
+- **Outputs:** `sourcing/2026-12-11-used-market.md`, `sourcing/used-candidates.csv` (145 rows),
+  `sourcing/used_savings.py` and 42 listing crops in `sourcing/img/2026-12-11/` (seller names covered, no contact
+  details).
+- **Found:** rank-1 used candidates could save $16,468 to $21,561 against the BOM's new prices on lines marked
+  `consider`, and a further $22,857 to $39,183 where an open question decides (mostly a used UR10e arm on a new
+  MiR250, and a HEPA balance enclosure instead of the XPert Nano). Several BOM new prices look off (Hand-E high;
+  MiR Charge, MiR250 and XPert Nano low); the list is in the report for issue 51.
+- **Working decisions (agent-proposed):** spec match and evidence rank before price; savings count only each
+  line's rank-1 `consider` or `check-first` candidate, options excluded; recalibration adders are estimates (Alicat
+  $250 plus $136 for supply and cable, Transducer Techniques $200, Vaisala $600); SF13, SF16, SF1, G86, G87 and G56
+  stay new.
+- **For Sterling:** open any eBay listing by hand before relying on it; the seller questions in the report; whether
+  BYU purchasing and the MRI budget allow used items; whether MiR or Enabled Robotics will commission a customer's
+  UR arm on a new MiR250.
+
 ## 2026-12-11: Lesker VacuCAD files downloaded signed in and compared, issue 45 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48740349176))
 
 - **Asked for:** [issue 45](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/45): download the

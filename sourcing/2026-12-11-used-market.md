@@ -2,8 +2,9 @@
 
 A search of the used, surplus and refurbished market for the instrument's expensive and long-lead parts:
 the mobile cobot, the furnace, pump and hygrometer, the mass flow controllers, the vacuum hardware and
-gas valves, the enclosure and gas cabinet, and the characterization and test parts. The searching was done in one
-hour (15:44 to 16:37 UTC) through the lab Pi, and the review after it. Every price below is an asking price
+gas valves, the enclosure and gas cabinet, and the characterization and test parts. The searching was done through the lab Pi
+in one hour (15:44 to 16:37 UTC) plus a short university and government surplus round (17:07 to 17:13
+UTC), and the review after it. Every price below is an asking price
 read on 2026-12-11, and most listings will be gone in a few weeks. The tables are evidence of what used
 units cost and how they differ from the BOM spec. Nothing here is a quote, an offer or an order.
 
@@ -221,7 +222,7 @@ Top three per BOM id (all candidates are in the CSV). **Rec.**: `consider` (wort
 | 2 | Listed as MTI Corporation OTF-1200X-S 'dual heating zone' compact split tube furnace, 1.2 kW, 1200 C, 110 V ... | partial | check-first | used, not stated as tested | 2,000 | 2,300 | 1,096 | listing, 15:53 | [bid-on-equipment.com](https://www.bid-on-equipment.com/metal-shaping-and-finishing/metal-finishing-equipment/heat-treating-equipment/419462~mti-corporation-otf-1200x-s-tube-furnace.htm) |
 | 3 | MTI Corporation OTF-1200X-S compact split tube furnace, 1.5 kW, 1100 C, 110 V 50/60 Hz, chamber 80 mm dia x ... | partial | check-first | used, not stated as tested | 2,000 | 2,300 | 1,096 | listing, 15:52 | [bid-on-equipment.com](https://www.bid-on-equipment.com/metal-shaping-and-finishing/metal-finishing-equipment/heat-treating-equipment/419459~mti-corporation-otf-1200x-s-tube-furnace.htm) |
 
-*Verdict:* Buy used if it powers on. Rank 1 is the BOM's model and voltage with free 30-day returns; add MTI's 1 in. flange set and tube (about $300). The two Bid on Equipment units need nameplate photos (one listing says "dual zone", the photos say otherwise). A refurbished Lindberg/Blue M Mini-Mite ($880, 90-day warranty) suits proofs of concept, but its manual excludes flammable process gas (BOM note, issue 25).
+*Verdict:* Buy used if it powers on. Rank 1 is the BOM's model and voltage with free 30-day returns; add MTI's 1 in. flange set and tube (about $300). The two Bid on Equipment units need nameplate photos (one listing says "dual zone", the photos say otherwise). A refurbished Lindberg/Blue M Mini-Mite ($880, 90-day warranty) suits proofs of concept, but its manual excludes flammable process gas (BOM note, issue 25). A university surplus lot of eleven split-tube heaters (untested, no controllers, $100 bid) is listed as a reference only.
 
 <img src="img/2026-12-11/G1-1-ebay-via-picclick.png" width="420" alt="G1 listing, rank 1"> <img src="img/2026-12-11/G1-2-bid-on-equipment.png" width="420" alt="G1 listing, rank 2">
 
@@ -420,7 +421,7 @@ Top three per BOM id (all candidates are in the CSV). **Rec.**: `consider` (wort
 | 2 | Labconco 3' XPert Balance Enclosure 3930301 with FilterMate HEPA blower 3970002, Guardian Jr airflow monitor ... | partial | check-first | used, excellent cosmetic and operational condition (seller) | 4,887 | 5,887 | 2,341 / 5,134 | search-snippet, 16:12 | [eBay](https://www.ebay.com/itm/192919883716) |
 | 3 | Labconco 3' XPert Filtered Balance Station with Guardian airflow monitor (cat. no. as listed 39403019162A) ... | partial | check-first | refurbished (seller) | 3,465 | 4,465 | 3,763 / 6,556 | listing, 16:08 | [labx.com](https://www.labx.com/item/labconco-3-xpert-filtered-balance-station-with-guardian/DIS-63231-33495) |
 
-*Verdict:* No used XPert Nano was found. Used 3 ft XPert balance enclosures (HEPA rather than the Nano's ULPA, and no bag-in/bag-out) sell for $500 to $4,900; with a new HEPA filter ($735) and a certification (about $300, estimate), rank 1 comes to about $2,085. Worth it only if Rob and BYU EHS accept HEPA without bag-in/bag-out for CNT handling; otherwise buy the Nano new (new prices seen: $14,072 and $14,257.69, above the BOM).
+*Verdict:* No used XPert Nano was found. Used 3 ft XPert balance enclosures (HEPA rather than the Nano's ULPA, and no bag-in/bag-out) sell for $500 to $4,900; with a new HEPA filter ($735) and a certification (about $300, estimate), rank 1 comes to about $2,085. Worth it only if Rob and BYU EHS accept HEPA without bag-in/bag-out for CNT handling; otherwise buy the Nano new (new prices seen: $14,072 and $14,257.69, above the BOM). A 4 ft Labconco Purifier Class I enclosure (HEPA, ducted) at a college auction in Arizona opens at $1,500, pick-up only, and needs a decontamination certificate (rank 5).
 
 <img src="img/2026-12-11/SF28-1-ebay-via-picclick.png" width="420" alt="SF28 listing, rank 1"> <img src="img/2026-12-11/SF28-2-ebay-via-picclick.png" width="420" alt="SF28 listing, rank 2">
 
@@ -819,7 +820,7 @@ For Sterling to ask, if any of these is worth pursuing; nobody was contacted. Li
 and rank (see the CSV for the links). Brokers are named as businesses; individual sellers by location.
 
 **Robotics**
-- UR10e (R1a ranks 1 to 3: Surplus Record's dealer listing, Half Price Robots, Zuronix): serial number and
+- UR10e (R1a ranks 1 and 2, both Half Price Robots, rank 1 listed on Surplus Record; rank 3, Zuronix): serial number and
   build date; power-on and motion hours; PolyScope version; control box variant (standard AC, or the OEM
   box, and if so AC or DC) and its serial; pendant, cables and calibration included; a joint-health or log
   export and the safety checksum; any collision or joint replacement; warranty in writing, and whether UR
@@ -880,6 +881,9 @@ and rank (see the CSV for the links). Brokers are named as businesses; individua
   interior dimensions; voltage; crate weight and freight to Provo. N&R Scientific: still available; filter
   age; would they fit a new filter and certify it? American Laboratory Trading: what the refurbishment
   covered, warranty, voltage.
+- SF28 rank 5 (Public Surplus auction 4139784, through the site's question form after signing in, which
+  only Sterling can do): is the base stand included; filter age and last certification; what it was used
+  for, and is there a decontamination certificate (it is a biosafety enclosure); the reserve price?
 - SF22 ranks 1 and 2: nameplate photo (maker, model, listing, date); steel gauge; self-closing door
   hardware; exhaust collar size and rated flow; sprinkler head condition; gases it held; crated weight and
   freight to Provo.
@@ -910,11 +914,19 @@ and rank (see the CSV for the links). Brokers are named as businesses; individua
 ## Sites, blocks and limits
 
 - **Exit network:** AS6510, Brigham Young University (`rig.sh check`).
-- **Page loads:** 280, from 15:44 to 16:37 UTC: PicClick 133, Google 67, LabX 23, DuckDuckGo 18, Radwell
-  5, Machinio 4, Half Price Robots 3, Bing, Bid on Equipment and Surplus Record 2 each, and one each on
-  eBay, BidSpotter, HiBid, AllSurplus, HGR, CAEOnline, BTM Industrial, Zuronix, Exapro, RobotsTrader,
-  Robot Overflow, Cobot Team, PTB Sales, Protech Supply, TEquipment, FPE Automation, Allied Automation,
-  Alicat, Swagelok, TruMetric and Panasonic. No item took more than 11 loads.
+- **Page loads:** 307, from 15:44 to 16:37 UTC and 17:07 to 17:13 UTC: PicClick 133, Google 67, LabX 23,
+  DuckDuckGo 18, Public Surplus 14, AllSurplus 10, Radwell 5, Machinio 4, BioSurplus 4, Half Price Robots
+  3, Bing, Bid on Equipment and Surplus Record 2 each, and one each on eBay, BidSpotter, HiBid, HGR,
+  CAEOnline, BTM Industrial, Zuronix, Exapro, RobotsTrader, Robot Overflow, Cobot Team, PTB Sales, Protech
+  Supply, TEquipment, FPE Automation, Allied Automation, Alicat, Swagelok, TruMetric and Panasonic. No item
+  took more than 11 loads.
+- **University and government surplus** (17:07 to 17:13 UTC): AllSurplus, which carries GovDeals'
+  university and agency lots (tube furnace, scroll pump, Alicat, Universal Robots, gas cabinet, Labconco
+  balance, mass flow controller), Public Surplus (tube furnace, furnace, scroll pump, Alicat, Universal
+  Robot, Raman, Labconco, vacuum pump, mass flow, gas cabinet, spectrometer, Thorlabs, Edmund Optics) and
+  BioSurplus (four searches, no results). Two finds: a university lot of eleven split-tube heaters (G1,
+  reference only) and a Labconco Class I enclosure at a college auction (SF28 rank 5). The MiR250 auction
+  is listed only on BidSpotter, which stayed off limits after its bot check.
 
 | Site | Time (UTC) | What happened | What was done |
 |---|---|---|---|
@@ -956,9 +968,8 @@ redirected (gone); none of these was a bot check.
   Techniques are estimates.
 - **Dimensions not checked:** the used 4.5 in. CF crosses and the VAT 12.1 valve body; `check_interfaces.py`
   was not re-run with them.
-- **University and government surplus** was searched only through AllSurplus and HiBid results that turned
-  up in other searches; GovDeals, Public Surplus, EquipNet, BioSurplus and BYU's own surplus were not
-  opened.
+- **University and government surplus** was searched in one short round (AllSurplus with GovDeals' lots,
+  Public Surplus, BioSurplus); EquipNet and BYU's own surplus were not opened.
 - **Not searched:** R13 (tool changer option), M37 (reed excitation; its part is chosen in POC-503), the
   options E801 and E816 (they stay new), C23 (counted as G44), and lines with no used market (shop time,
   custom quartz and machined parts, services, freight).
