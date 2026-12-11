@@ -204,7 +204,7 @@ def figures(out: Path, ref: dict, mp: dict | None, sigs: dict | None, rd: dict |
     f = ref["forest"]
     names = list(ref["results"])
     # --- profiles: one panel per case, lines = times (light to dark) --------------------------
-    fig, axs = plt.subplots(1, len(names), figsize=(3.2 * len(names), 3.6), sharey=True)
+    fig, axs = plt.subplots(1, len(names), figsize=(3.2 * len(names), 4.3), sharey=True)
     axs = np.atleast_1d(axs)
     for ax, name in zip(axs, names):
         res = ref["results"][name]
@@ -217,7 +217,8 @@ def figures(out: Path, ref: dict, mp: dict | None, sigs: dict | None, rd: dict |
                     label=f"{res.t[k] / 60:.0f} min")
         ax.set_title(name, fontsize=8.5)
         ax.set_xlabel("local density (kg/m$^3$)")
-        ax.legend(fontsize=7, title="time", title_fontsize=7, loc="lower right", frameon=False)
+        ax.legend(fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, frameon=False,
+                  handlelength=1.2, columnspacing=0.8)
     axs[0].set_ylabel("height above substrate (um)")
     fig.suptitle(f"{SIM}: density profile, {f.H * 1e6:.0f} um forest, "
                  f"{ref_proc(names[0]).T - 273.15:.0f} C substrate\n(last line: top sealed or end of run)", fontsize=9)
@@ -272,7 +273,7 @@ def figures(out: Path, ref: dict, mp: dict | None, sigs: dict | None, rd: dict |
         ax.set_ylabel("reed first resonance (Hz)")
         ax.set_yscale("log")
         ax.legend(fontsize=7, frameon=False, title="thick: simulated profile; thin: same mass, uniform", title_fontsize=7)
-        ax.set_title(f"{SIM}: 25 um x 15 mm reed carrying the forest (composite-beam estimate)", fontsize=9)
+        ax.set_title(f"{SIM}: 25 um x 15 mm reed carrying the forest\n(composite-beam estimate)", fontsize=9)
         fig.tight_layout()
         fig.savefig(out / "fig_reed.png", dpi=150)
         plt.close(fig)

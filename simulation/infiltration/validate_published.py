@@ -89,26 +89,29 @@ def solid_depth(f: cm.Forest, res: cm.Result, eps_solid: float) -> float:
 
 
 def case_v1() -> dict:
+    """No vapor-access holes: depth of the solidly filled skin when the top seals or the run ends."""
     rows = []
     for arrangement in ("hex", "random"):
-        for d_out in (20e-9, 45e-9):
-            for H in (50e-6, 100e-6, 200e-6, 400e-6):
-                for kf in (0.5, 1.0, 2.0):
-                    f = si_forest(H, arrangement, d_out)
-                    p = si_process(kf)
+        for spacing in (500e-9, 600e-9):
+            for order in (1.0, 0.5):
+                for H in (170e-6, 400e-6):
+                    f = si_forest(H, arrangement, 20e-9, spacing)
+                    p = si_process(1.0)
+                    p = replace(p, kinetics={"SIH4": replace(p.kinetics["SIH4"], order=order)})
                     nm = cm.Numerics(N=120, grade=40.0, t_end=SI["t_end_s"], n_out=171, rtol=1e-6)
                     t0 = time.time()
                     res = cm.simulate(f, p, nm)
-                    s = cm.summarize(f, p, res)
+                    s_ = cm.summarize(f, p, res)
                     rows.append({
-                        "arrangement": arrangement, "d_out_nm": d_out * 1e9, "H_um": H * 1e6, "k_factor": kf,
-                        "phi0": s["phi0"], "t_seal_min": res.t_seal / 60 if np.isfinite(res.t_seal) else None,
-                        "solid_depth_um": solid_depth(f, res, SI["solid_eps"]) * 1e6,
-                        "fill_fraction_end": s["fill_fraction_end"],
-                        "bottom_to_top_end": s["bottom_to_top_added_density_end"],
+                        "arrangement": arrangement, "spacing_nm": spacing * 1e9, "order": order, "H_um": H * 1e6,
+                        "phi0": s_["phi0"], "t_seal_min": res.t_seal / 60 if np.isfinite(res.t_seal) else None,
+                        "solid_depth_um_eps10": solid_depth(f, res, 0.10) * 1e6,
+                        "solid_depth_um_eps20": solid_depth(f, res, 0.20) * 1e6,
+                        "porosity_bottom_end": float(res.eps[-1][0]),
+                        "fill_fraction_end": s_["fill_fraction_end"],
                         "coating_needed_nm": (cm.r_closed(f) - f.r0) * 1e9,
                         "cpu_s": round(time.time() - t0, 2)})
-    return {"rows": rows}
+    return {"observed": "only the top 20 um or so solidly filled (Fig. 3 caption)", "rows": rows}
 
 
 def case_v1_holes(pitch: float, H: float = 170e-6, d_out: float = 20e-9, arrangement: str = "hex",
@@ -133,7 +136,8 @@ def case_v1_holes(pitch: float, H: float = 170e-6, d_out: float = 20e-9, arrange
     worst = float(np.max(eps_end[:, forest_cols]))
     mid = forest_cols[len(forest_cols) // 2]
     top_mid = float(eps_end[-1, mid])
-    return {"pitch_um": pitch * 1e6, "H_um": H * 1e6, "R_cell_um": R * 1e6, "spacing_nm": f.spacing * 1e9,
+    return {"pitch_um": pitch * 1e6, "H_um": H * 1e6, "R_cell_um": R * 1e6, "spacing_nm": (spacing or SI["spacing"]) * 1e9,
+            "hex_equivalent_spacing_nm": f.spacing * 1e9,
             "max_porosity_end": worst, "porosity_bottom_mid_end": float(eps_end[0, mid]),
             "porosity_top_mid_end": top_mid, "nfev": nfev,
             "filled_top_to_bottom": bool(worst <= SI["solid_eps"] + 0.05)}
@@ -255,15 +259,45 @@ def case_v3_song() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=HERE / "out")
-    ap.add_argument("--pitches-um", type=float, nargs="*", default=[10.0, 20.0, 40.0])
+    ap.add_argument("--pitches-um", type=float, nargs="*", default=[5.0, 5.4, 5.8])
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     v1 = case_v1()
-    holes = [case_v1_holes(pp * 1e-6) for pp in a.pitches_um]
-    out = {"V1_si_lpcvd_no_holes": v1, "V1_si_lpcvd_holes": holes, "inputs": SI, "cpu_s": round(time.time() - t0, 1)}
+    holes = [case_v1_holes(pp * 1e-6, spacing=sp) for sp in (500e-9, 600e-9) for pp in a.pitches_um]
+    v2 = case_v2()
+    v3 = case_v3_song()
+    out = {"V1_hutchison2010_no_holes": v1, "V1_hutchison2010_holes": holes, "V2_devlin1990": v2, "V3_song2011": v3,
+           "inputs_V1": SI, "inputs_V3": SONG, "cpu_s": round(time.time() - t0, 1)}
     (a.out / "validate_published.json").write_text(json.dumps(out, indent=1, default=float))
-    print(json.dumps(out, indent=1, default=float)[:4000])
+    md = ["# Validation against published infiltration (simulation)", "",
+          "## V1: Si LPCVD into BYU forests, Hutchison et al. 2010", "",
+          "No holes. Observed: \"only the top 20 um or so of the forest is solidly filled\".", "",
+          "| arrangement | spacing (nm) | order | H (um) | top seals (min) | solid depth, porosity <= 0.10 (um) | <= 0.20 (um) | bottom porosity |",
+          "|---|---|---|---|---|---|---|---|"]
+    for r in v1["rows"]:
+        md.append(f"| {r['arrangement']} | {r['spacing_nm']:.0f} | {r['order']:g} | {r['H_um']:.0f} | "
+                  + (f"{r['t_seal_min']:.0f}" if r["t_seal_min"] else "no") + f" | {r['solid_depth_um_eps10']:.1f} | "
+                  f"{r['solid_depth_um_eps20']:.1f} | {r['porosity_bottom_end']:.2f} |")
+    md += ["", "3 um square vapor-access holes, 170 um forest (axisymmetric unit cell). Observed: filled top to bottom.", "",
+           "| spacing (nm) | pitch (um) | max porosity at end | filled top to bottom |", "|---|---|---|---|"]
+    for h in holes:
+        md.append(f"| {h['spacing_nm']:.0f} | {h['pitch_um']:.1f} | {h['max_porosity_end']:.3f} | {h['filled_top_to_bottom']} |")
+    md += ["", "## V2: CH4 CVI of carbon-fiber bundles weighed in situ, Devlin et al. 1990", "",
+           "| T (C) | phi0 | max rel. diff. vs Currier closed form | porosity 24 h, model | reported |", "|---|---|---|---|---|"]
+    for r in v2["rows"]:
+        md.append(f"| {r['T_C']} | {r['phi0']:.3f} | {r['max_rel_diff_vs_currier_closed_form']:.4f} | {r['eps_24h_model']:.3f} | {r['eps_final_reported']} |")
+    md += ["", f"Refit Ea {v2['Ea_kJ_mol_refit']:.0f} kJ/mol (report: 364). Pass (closed form within 0.5 %): {v2['pass']}.", "",
+           "## V3: Si LPCVD depth profile in a 400 um BYU forest, Song 2011", "",
+           "Measured coated diameter 48 nm at the top to 40 nm at the bottom; k_s fixed by the top value.", "",
+           "| spacing (nm) | d0 (nm) | order | phi0 | phi end | RMS (nm) | bottom diameter model / measured (nm) | coating bottom/top model / measured |",
+           "|---|---|---|---|---|---|---|---|"]
+    for r in v3["rows"]:
+        md.append(f"| {r['spacing_nm']:.0f} | {r['d0_nm']:.0f} | {r['order']:g} | {r['phi0']:.2f} | {r['phi_end']:.2f} | {r['rms_nm']:.1f} | "
+                  f"{r['d_bottom_model_nm']:.1f} / {r['d_bottom_measured_nm']:.0f} | {r['coating_bottom_over_top_model']:.2f} / {r['coating_bottom_over_top_measured']:.2f} |")
+    md += ["", f"Run time {out['cpu_s']} s. Command: `python validate_published.py`."]
+    (a.out / "validate_published.md").write_text("\n".join(md) + "\n")
+    print("\n".join(md))
     return 0
 
 
