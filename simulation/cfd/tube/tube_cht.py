@@ -4,7 +4,7 @@ The gas path from the inlet cap (x = -782 mm) to the tube outlet in the cell (x 
 quartz wall as its own region, so axial conduction in the quartz and the gas, the wall's resistance, and the loss of
 heat outside the furnace are all solved, not assumed. Geometry: ../geometry.py (from the growth CAD model).
 
-Boundary conditions on the quartz outer surface, by zone (sources and brackets in ../README.md, section 3):
+Boundary conditions on the quartz outer surface, by zone (sources and brackets in ../README.md, section 4):
   furnace (cap, liner and heated zone, x = -638.6 to -308.6): the furnace wall profile (fixed temperature), shape
       from furnace_profile() (MTI: 200 mm heated, 60 mm within +-2 C at 600 C);
   air outside the furnace: natural convection h = 10 W/m2/K and radiation (emissivity 0.80) to a 25 C room;
@@ -13,7 +13,7 @@ Boundary conditions on the quartz outer surface, by zone (sources and brackets i
       emissivity 0.34) to 30 C stainless;
   inside the cell arm: h = 10 W/m2/K and radiation (emissivity 0.80) to 40 C (water-cooled walls, warm gas).
 Gas: laminar, steady, perfect gas with Cp, mu and k fitted to Cantera 3.2 (gri30, mixture-averaged) for the recipe;
-frozen composition; no gravity (gravity is across the axis of this horizontal tube; see ../tube3d/ for buoyancy).
+frozen composition; no gravity (gravity is across the axis of this horizontal tube; tube3d.py checks buoyancy in 3D).
 
 Usage: python tube_cht.py --case byuA --q 1200 --tset 750 [--mesh medium] [--work /tmp/cfd-runs/tube] [--g100 0.85]
 """

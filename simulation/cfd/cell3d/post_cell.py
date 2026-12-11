@@ -19,7 +19,8 @@ sys.path.insert(0, str(HERE.parent / "scripts"))
 import foamcase as F  # noqa: E402
 import geometry as G  # noqa: E402
 from make_geometry import C, Y_GATE, Z_TOP, Z_PL, BTN_H, BTN_R, CW, CD, CT, SW, SD, ST, SY0, R as R_ARM, TOP_R, \
-    X_TIP, R_TO  # noqa: E402
+    X_TIP, R_TO, X_OUT, OUT_R  # noqa: E402
+from cell_case import PROBES  # noqa: E402
 
 OUT = HERE / "out"
 FIG = HERE.parent / "figures"
@@ -86,8 +87,10 @@ def summarize(case: Path) -> dict:
     # substrate: top face of the coupon
     cut = case / "postProcessing" / "cuts" / tt
     sub = read_xy(cut / "sub.xy")
+    qk = "wallHeatFluxMean" if "wallHeatFluxMean" in sub else "wallHeatFlux"
+    out["heat_flux_field"] = qk
     top = np.abs(sub["face_z"] * 1e3 - Z_SUB) < 0.15
-    q = sub["wallHeatFlux"][top]
+    q = sub[qk][top]
     out["coupon_top_faces"] = int(top.sum())
     out["coupon_top_q_W_m2"] = {"mean": float(q.mean()), "min": float(q.min()), "max": float(q.max()),
                                 "p05": float(np.percentile(q, 5)), "p95": float(np.percentile(q, 95)),
@@ -101,9 +104,67 @@ def summarize(case: Path) -> dict:
     out["gas_1mm_above_coupon"]["speed_m_s"] = {
         "mean": float(np.hypot(np.hypot(zs["U_x"][on], zs["U_y"][on]), zs["U_z"][on]).mean()),
         "max": float(np.hypot(np.hypot(zs["U_x"][on], zs["U_y"][on]), zs["U_z"][on]).max())}
-    # probes
-    prb = case / "postProcessing" / "probesZ" / tt
     out["tracer_time"] = tt
+    # window arm: mean-flow exchange through planes at y = 60 and 100 mm (faces of a cut plane ~ equal area)
+    W = json.loads((case / "meta.json").read_text())["W"]
+    for nm in ("yarm", "ywin"):
+        f = cut / f"{nm}.xy"
+        if f.exists():
+            d = read_xy(f)
+            A = np.pi * (R_ARM * 1e-3) ** 2 / len(d["T"])
+            rho = 101325 * W * 1e-3 / (8.314462618 * d["T"])
+            v = d["U_y"]
+            out[f"{nm}_exchange_kg_s"] = float(np.sum(rho * np.clip(v, 0, None)) * A)
+            out[f"{nm}_net_kg_s"] = float(np.sum(rho * v) * A)
+            out[f"{nm}_vy_rms_mean_flow_m_s"] = float(np.sqrt(np.mean(v ** 2)))
+            out[f"{nm}_hz_mean"] = float(np.mean(d["hz"]))
+            out[f"{nm}_s_mean"] = float(np.mean(d["s"]))
+            out[f"{nm}_T_mean_K"] = float(np.mean(d["T"]))
+    # the transient run: probe statistics and the substrate heat flux history over the averaging window
+    tr = case / "postProcessing_transient"
+    if tr.exists():
+        t_avg = 3.0
+        cd = (case / "system" / "controlDict.flow").read_text() if (case / "system" / "controlDict.flow").exists() else ""
+        import re as _re
+        m = _re.search(r"timeStart\s+([0-9.eE+-]+);", cd)
+        if m:
+            t_avg = float(m.group(1))
+        out["average_from_s"] = t_avg
+
+        def series(sub_dir, fname):
+            rows = []
+            for d in sorted((tr / sub_dir).iterdir(), key=lambda d: float(d.name)):
+                f = d / fname
+                if f.exists():
+                    for ln in f.read_text().splitlines():
+                        if ln.strip() and not ln.startswith("#"):
+                            rows.append([float(x) for x in ln.replace("(", " ").replace(")", " ").split()])
+            return np.array(rows) if rows else None
+        q = series("subQ", "surfaceFieldValue.dat")
+        if q is not None:
+            w = q[:, 0] >= t_avg
+            out["coupon_q_history_W_m2"] = {"mean": float(q[w, 1].mean()), "std": float(q[w, 1].std()),
+                                            "min": float(q[w, 1].min()), "max": float(q[w, 1].max()),
+                                            "t_end_s": float(q[-1, 0])}
+        o = series("outT", "surfaceFieldValue.dat")
+        ph = series("outPhi", "surfaceFieldValue.dat")
+        if o is not None and ph is not None:
+            n = min(len(o), len(ph))
+            w = o[:n, 0] >= t_avg
+            out["outlet_T_history_K"] = {"mean": float(np.mean(o[:n][w, 1] / ph[:n][w, 1])),
+                                         "std": float(np.std(o[:n][w, 1] / ph[:n][w, 1]))}
+        pt = series("probesZ", "T")
+        if pt is not None:
+            w = pt[:, 0] >= t_avg
+            out["probe_T_K"] = {"mean": [round(float(x), 1) for x in pt[w, 1:].mean(axis=0)],
+                                "std": [round(float(x), 1) for x in pt[w, 1:].std(axis=0)]}
+        pu = series("probesZ", "U")
+        if pu is not None:
+            w = pu[:, 0] >= t_avg
+            u = pu[w, 1:].reshape(w.sum(), -1, 3)
+            out["probe_speed_m_s"] = {"mean": [round(float(x), 4) for x in np.linalg.norm(u, axis=2).mean(axis=0)],
+                                      "vy_std": [round(float(x), 4) for x in u[:, :, 1].std(axis=0)]}
+        out["probe_locations_m"] = PROBES
     out["mean_residence_V_over_Q_s"] = None
     return out
 
@@ -114,9 +175,10 @@ def htc(case: Path, t_ref: float) -> np.ndarray:
     rows = []
     for nm, lab in (("sub", 0), ("car", 1)):
         d = read_xy(case / "postProcessing" / "cuts" / tt / f"{nm}.xy")
-        h = d["wallHeatFlux"] / (d["T"] - t_ref)
+        qk = "wallHeatFluxMean" if "wallHeatFluxMean" in d else "wallHeatFlux"
+        h = d[qk] / (d["T"] - t_ref)
         rows.append(np.column_stack([np.full(len(h), lab), d["face_x"] * 1e3, d["face_y"] * 1e3, d["face_z"] * 1e3,
-                                     d["T"], d["wallHeatFlux"], h]))
+                                     d["T"], d[qk], h]))
     return np.vstack(rows)
 
 
@@ -198,7 +260,8 @@ def plot_planes(case: Path, tag: str) -> list:
     d = read_xy(cut / "sub.xy")
     top = np.abs(d["face_z"] * 1e3 - Z_SUB) < 0.15
     fig, ax = plt.subplots(figsize=(6.2, 5.2), constrained_layout=True)
-    sc = ax.scatter(d["face_x"][top] * 1e3, d["face_y"][top] * 1e3, c=d["wallHeatFlux"][top] / 1e3, s=28, marker="s",
+    qk = "wallHeatFluxMean" if "wallHeatFluxMean" in d else "wallHeatFlux"
+    sc = ax.scatter(d["face_x"][top] * 1e3, d["face_y"][top] * 1e3, c=d[qk][top] / 1e3, s=28, marker="s",
                     cmap="viridis")
     fig.colorbar(sc, ax=ax, label="Convective heat flux from the coupon to the gas (kW/m²)")
     th = np.linspace(0, 2 * np.pi, 200)
@@ -225,7 +288,7 @@ def main():
     for nm in a.names:
         case = Path(a.work) / nm
         s = summarize(case)
-        vol_l = 1.8794
+        vol_l = 1.9265
         s["cell_gas_volume_L"] = vol_l
         meta = json.loads((case / "meta.json").read_text())
         q_m3s = (meta["mdot_kg_s"] + meta["mdot_purge_kg_s"]) / (101325 * meta["W"] * 1e-3 / (8.314462618 * 303.15))

@@ -3,7 +3,7 @@
 **Status (2026-12-11, 05:30 UTC): not run.** Edison refused the repository's API key when the first task was
 created (`403 Forbidden` from `/auth/login`), as it did for run 11 at 04:53 UTC and on 2026-12-09. Building the
 client object succeeds; the refusal comes at the first authenticated call. No task was created and there are no
-task ids. Nothing in this folder is Edison output.
+task ids. Nothing in this folder is Edison output. Re-checked at 07:00 UTC the same day: the client builds, and the first task creation fails with "Failed to authenticate" (no task created).
 
 ## What was asked
 

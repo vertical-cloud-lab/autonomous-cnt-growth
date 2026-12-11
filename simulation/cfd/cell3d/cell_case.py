@@ -2,8 +2,10 @@
 over the heated stage, the cold walls, the exhaust, and gas exchange with the viewport arm.
 
 Steps: make_geometry.py (labeled STL) -> blockMesh (background) -> surfaceFeatures -> snappyHexMesh -> fields ->
-steady buoyant laminar solve with a feed tracer (s = 1 in the tube gas, 0 in the purge gas), the mean age of the
-gas, and wall heat fluxes. A purge flow (sccm) enters uniformly over the window disk when --purge > 0.
+500 steady buoyant laminar iterations as a start -> transient restart (PIMPLE, Courant-limited time step, maxCo 5)
+with the time average of U, T, p_rgh, phi and the wall heat flux over its last 3 s -> on that mean flow, the steady
+feed tracer s (1 in the tube gas, 0 in purge gas), the hot-surface contact tracer hz and the mean age of the gas.
+The steady iterations alone oscillate: the plume over the 800 C heater is unsteady (Ra ~ 1e6 in the cell).
 
 Boundary conditions (agent-set; sources and brackets in ../README.md, section 5):
   inlet (tube bore at x = -32 mm): the recipe's mass flow, developed laminar profile, at the tube outlet's bulk
@@ -11,11 +13,18 @@ Boundary conditions (agent-set; sources and brackets in ../README.md, section 5)
   substrate: --tsub (K); carrier: tsub - 30 K; heater button and stem: tsub + 50 K at the button, falling linearly to
       the flange temperature at the flange (posts and shields simplified);
   water-cooled cross walls, flanges, gate and top blank: 303 K; window: 323 K; tube outer wall: --ttube (K);
-  exhaust: 1 atm, gravity -z.
-Gas: the recipe's mixture as one pseudo-species (Cantera-fitted Cp, mu, k; perfect gas), frozen composition; the
-purge gas is given the same properties (its density difference is not modeled).
+  exhaust: the KF40 end of the CF-to-KF40 adapter, 1 atm, no backflow (the vent line ends in a check valve);
+  gravity -z. A purge (sccm) enters uniformly over the window disk when --purge > 0.
+Gas: the recipe's mixture as one pseudo-species (Cantera-fitted Cp, mu, k; perfect gas), frozen composition; purge
+gas is the same mixture (a split of the feed, as in Saedi et al. 2020), so its buoyancy is the feed's.
 
-Usage: python cell_case.py --name base --q 1200 --tin 315 --tsub 1023.15 [--purge 0] [--level 2] [--np 4]
+Usage (the baseline, as run):
+  python cell_case.py --name m4 --base 4 --level 2 --np 1 --setup-only                     # mesh
+  python cell_case.py --name base-m4 --mesh-from /tmp/cfd-runs/cell3d/m4 --q 1200 --tin 315 --ttube 315 \
+      --tsub 1023.15 --np 2 --iters 500 --no-tracers                                     # steady start
+  python cell_case.py --name base-m4 --transient 6 --t-avg 3 --np 4                       # transient, tracers
+  python cell_case.py --name purge200-m4 --from-case /tmp/cfd-runs/cell3d/base-m4 --purge 200 \
+      --transient 2 --t-avg 0.5 --np 4                                                     # purge restart
 """
 from __future__ import annotations
 
@@ -149,7 +158,7 @@ mergeTolerance 1e-6;
     F.run(case, "surfaceFeatures")
     if np_ > 1:
         F.run(case, "decomposePar -force", log="decomposeMesh")
-        F.run(case, f"mpirun -np {np_} snappyHexMesh -overwrite -parallel", log="snappyHexMesh", timeout=7200)
+        F.run(case, f"mpirun --use-hwthread-cpus -np {np_} snappyHexMesh -overwrite -parallel", log="snappyHexMesh", timeout=7200)
         F.run(case, "reconstructPar -constant", log="reconstructMesh")
         for d in case.glob("processor*"):
             shutil.rmtree(d)
@@ -302,6 +311,10 @@ def tracers(case: Path, t_flow: str, n: int = 6) -> None:
     converged flow (foamRun -solver functions), then cut planes and the viewport and exhaust averages."""
     zs = (Z_PL + 1.6 + 0.5 + 1.0) * 1e-3
     SFV = globals()["SFV"].replace("writeControl timeStep; writeInterval 10;", "writeControl writeTime;")
+    has_mean = (case / "0" / "wallHeatFluxMean").exists()
+    rd = ('readMean { type readFields; libs ("libfieldFunctionObjects.so"); fields (wallHeatFluxMean); }'
+          if has_mean else "")
+    cut_fields = "T U s hz age wallHeatFlux" + (" wallHeatFluxMean" if has_mean else "")
     F.write(case, "system/controlDict", f"""solver functions;
 subSolver fluid;
 subSolverTime {t_flow};
@@ -318,6 +331,7 @@ timeFormat general;
 runTimeModifiable false;
 functions
 {{
+    {rd}
     s {{ type scalarTransport; libs ("libsolverFunctionObjects.so"); field s; diffusivity viscosity; alphal {1/SC:.6g};
         alphat 0; schemesField s; nCorr 2; writeControl writeTime; }}
     hz {{ type scalarTransport; libs ("libsolverFunctionObjects.so"); field hz; diffusivity viscosity; alphal {1/SC:.6g};
@@ -338,7 +352,7 @@ functions
     cuts
     {{
         type surfaces; libs ("libsampling.so"); writeControl writeTime; surfaceFormat raw; interpolationScheme cell;
-        fields (T U s hz age wallHeatFlux);
+        fields ({cut_fields});
         surfaces
         (
             y0 {{ type cutPlane; point (0 0 0); normal (0 1 0); interpolate false; }}
@@ -346,6 +360,8 @@ functions
             x0 {{ type cutPlane; point (0 0 0); normal (1 0 0); interpolate false; }}
             z0 {{ type cutPlane; point (0 0 0); normal (0 0 1); interpolate false; }}
             zsub {{ type cutPlane; point (0 0 {zs}); normal (0 0 1); interpolate false; }}
+            yarm {{ type cutPlane; point (0 0.06 0); normal (0 1 0); interpolate false; }}
+            ywin {{ type cutPlane; point (0 0.1 0); normal (0 1 0); interpolate false; }}
             sub {{ type patch; patches (substrate); interpolate false; }}
             car {{ type patch; patches (carrier); interpolate false; }}
             win {{ type patch; patches (window); interpolate false; }}
@@ -392,7 +408,7 @@ stopAt endTime;
 endTime {t_end};
 deltaT 0.002;
 adjustTimeStep yes;
-maxCo 2;
+maxCo 5;
 maxDeltaT 0.02;
 writeControl adjustableRunTime;
 writeInterval {t_end / 2};
@@ -462,6 +478,13 @@ def mean_flow_time(case: Path, t_name: str = "1000") -> str:
         (d / f).write_text(txt)
     txt = (case / last / "wallHeatFluxMean").read_text()
     (d / "wallHeatFluxMean").write_text(txt)
+    (case / "0" / "wallHeatFluxMean").write_text(txt)
+    # keep the transient run's monitors apart from the tracer stage's
+    pp, keep = case / "postProcessing", case / "postProcessing_transient"
+    if pp.exists():
+        if keep.exists():
+            shutil.rmtree(keep)
+        pp.rename(keep)
     return t_name
 
 
@@ -481,6 +504,7 @@ def main():
     ap.add_argument("--mesh-from", default="", help="reuse constant/polyMesh (and its meta.json base/level) from this case")
     ap.add_argument("--work", default="/tmp/cfd-runs/cell3d")
     ap.add_argument("--setup-only", action="store_true")
+    ap.add_argument("--no-tracers", action="store_true", help="steady flow only (a start for --transient)")
     ap.add_argument("--tracers-only", default="", help="flow time to run the tracer stage on (existing case)")
     ap.add_argument("--transient", type=float, default=0.0, help="restart an existing case as transient to this time")
     ap.add_argument("--from-case", default="", help="copy this case (mesh and fields) before the transient restart")
@@ -509,9 +533,12 @@ def main():
         props = fit_properties(COMPOSITIONS[a.comp])
         transient(case, ft, a.transient, a.t_avg, purge=a.purge if a.from_case else None, props=props,
                   frames=a.frames)
+        F.write(case, "system/decomposeParDict", f"numberOfSubdomains {a.np};\nmethod scotch;\n")
+        for d in case.glob("processor*"):
+            shutil.rmtree(d)
         if a.np > 1:
             F.run(case, "decomposePar -force", log="decompose")
-            F.run(case, f"mpirun -np {a.np} foamRun -parallel", log="foamRun", timeout=5 * 3600)
+            F.run(case, f"mpirun --use-hwthread-cpus -np {a.np} foamRun -parallel", log="foamRun", timeout=5 * 3600)
             F.run(case, "reconstructPar", log="reconstruct")
         else:
             F.run(case, "foamRun", log="foamRun", timeout=5 * 3600)
@@ -540,12 +567,13 @@ def main():
         return
     if a.np > 1:
         F.run(case, "decomposePar -force", log="decompose")
-        F.run(case, f"mpirun -np {a.np} foamRun -parallel", log="foamRun", timeout=4 * 3600)
+        F.run(case, f"mpirun --use-hwthread-cpus -np {a.np} foamRun -parallel", log="foamRun", timeout=4 * 3600)
         F.run(case, "reconstructPar -latestTime", log="reconstruct")
     else:
         F.run(case, "foamRun", log="foamRun", timeout=4 * 3600)
     shutil.copy(case / "system" / "controlDict", case / "system" / "controlDict.flow")
-    tracers(case, F.latest_time(case))
+    if not a.no_tracers:
+        tracers(case, F.latest_time(case))
     print(f"{a.name}: done in {(time.time() - t0) / 60:.1f} min")
 
 
