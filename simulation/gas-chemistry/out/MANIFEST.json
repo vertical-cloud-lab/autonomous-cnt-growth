@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T08:25:29Z",
-  "git_commit": "ca59b89b3a96f6901985bdf3a1892b57513bb7e7",
+  "generated_utc": "2026-12-11T08:30:21Z",
+  "git_commit": "697ba41b8e24d5e181f5faa4f3c61ab3edbb5e85",
   "git_dirty": false,
   "sources": [
     "simulation/gas-chemistry/scripts",
@@ -9,7 +9,7 @@
     "simulation/cfd/cell3d/out/summary_base-m4.json",
     "simulation/cfd/cell3d/out/summary_purge200-m4.json"
   ],
-  "command": "cd simulation/gas-chemistry/scripts && python mechanisms.py && python validate.py --workers 4 && python norinaga_drop_check.py && python convergence.py && python sweeps.py --workers 3 && python cfd_rerun.py --workers 4 && python cell_exposure.py --workers 4 && python dose.py --rerun && python sensitivity.py && python bonaparte.py && python animate.py --recompute && python figures.py (Python 3.12.16 venv; see simulation/gas-chemistry/README.md, How to regenerate)",
+  "command": "cd simulation/gas-chemistry/scripts && python mechanisms.py && python validate.py --workers 4 && python norinaga_drop_check.py && python convergence.py && python sweeps.py --workers 3 && python cfd_rerun.py --workers 4 && python cell_exposure.py --workers 4 && python poc301_predictions.py --workers 4 && python dose.py --rerun && python sensitivity.py && python bonaparte.py && python animate.py --recompute && python figures.py (Python 3.12.16 venv; see simulation/gas-chemistry/README.md, How to regenerate)",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -105,6 +105,16 @@
       "path": "figures/validation_parity.png",
       "bytes": 321112,
       "sha256": "145dbea4e13d8e0103ae1ec694b663062e07f264e8d15f1b241920de1bdcac80"
+    },
+    {
+      "path": "poc301/predictions.csv",
+      "bytes": 9709,
+      "sha256": "c408a24d13669b318413bb8f5d6ab3bf0bf93292b5fbecf59874cbcc5c6a551c"
+    },
+    {
+      "path": "poc301/predictions.json",
+      "bytes": 66382,
+      "sha256": "e364a30ef7cf915cc44ef8531659fd96fafb9701e0391ccb70594fd98e1bcc6a"
     },
     {
       "path": "sensitivity/sensitivity_750C.csv",
