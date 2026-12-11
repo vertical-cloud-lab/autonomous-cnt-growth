@@ -889,7 +889,7 @@
      },
      "diff": "3.9 to 4.4 x REQ-401",
      "within": "no",
-     "verdict": "Against REQ-401's 2 um the drift is 3.9 to 4.4 times too large if height is read against a cell-fixed reference; it cancels if the forest's base (the coupon's top edge) is in every frame. REQ-405 (0.5 um over the first 5 um): 0.6 to 0.8 um per minute uses the 0.5 um within a minute of incubation. Run 4's reference edge should be on the carrier or coupon, not the cell. The drift is largest during the ramp (about 200 um in 10 min)."
+     "verdict": "Against REQ-401's 2 um the drift is 3.9 to 4.4 times too large if height is read against a cell-fixed reference; it cancels if the forest's base (the coupon's top edge) is in every frame. REQ-405 (0.5 um over the first 5 um): 0.6 to 0.8 um per minute uses the 0.5 um within a minute of incubation. Run 4's reference edge should be on the carrier or coupon, not the cell. The drift is largest during the ramp (213 um in the first 10 min)."
     },
     {
      "quantity": "Cell stand vertical growth (camera on the deck vs on the stands)",
@@ -909,7 +909,7 @@
      },
      "diff": "-",
      "within": "-",
-     "verdict": "Common to cell and a stand-carried camera, so run 4's choice removes it; a deck-mounted camera would see it. The bracket's own growth is a few um per 10 K over 100 mm."
+     "verdict": "Common to cell and a stand-carried camera, so run 4's choice removes it; a deck-mounted camera would see it, 8.9 um of it during the 10 min growth (the adapters warm 3.0 K then; run 1's heat-up). A stand-carried bracket grows 2.3 um per K per 100 mm of 6061 between the cradle and the camera's axis, so it must change by well under 1 K during a growth, or the height is read against the coupon's edge (run 4's hand-off No. 9; bracket geometry not drawn yet)."
     },
     {
      "quantity": "Furnace bore axis against the cell axis (0.5 mm tube clearance)",
@@ -1478,7 +1478,13 @@
    "basis": "6061 stand block (deck top z = -300 to stand top z = -40, frame.py), linear from the hotter KF adapter flange (run 1 max) at the top to room at the deck",
    "stand_height_mm": 260.0,
    "top_C": 40.7,
-   "growth_um": 55.888690000000004
+   "growth_um": 55.888690000000004,
+   "top_C_at_growth_window": [
+    25.085,
+    28.056666666666665
+   ],
+   "growth_in_window_um": 8.88142016666666,
+   "bracket_6061_um_per_K_per_100mm": 2.299
   },
   "furnace_axis_rise": {
    "basis": "furnace body from feet to tube axis (282.8 mm) and the 1/2 in. 6061 platform, both at run 5's shell temperature rise (carbon steel 12e-6/K, agent-proposed; run 10's 6061 CTE): an upper bound; minus the cell stand's growth",

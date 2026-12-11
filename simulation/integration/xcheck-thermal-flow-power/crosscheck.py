@@ -795,8 +795,8 @@ def main():
     a_ss_nom = 0.5 * (ss_lo + ss_hi_v)
     res950 = r1["c950"]["result"]
     L_post = prose(f"{R1}/cell/geometry.py", r"POST_R, POST_L, POST_RC = [^,]+, ([\d.]+),")[0]
-    L_plate = 0.120 * 25.4
-    L_btn = 0.30 * 25.4
+    L_plate = prose(f"{R1}/cell/geometry.py", r"PLATE_R, PLATE_T = [^,]+, ([\d.]+) \* 25.4")[0] * 25.4
+    L_btn = prose(f"{R1}/cell/geometry.py", r"BTN_R, BTN_T = [^,]+, ([\d.]+) \* 25.4")[0] * 25.4
     L_stem = STACK_TOTAL_MM - L_post - L_plate - L_btn
     L_arm = prose(f"{R1}/cell/geometry.py", r"^C = ([\d.]+)")[0]
 
@@ -871,21 +871,33 @@ def main():
               "a cell-fixed reference; it cancels if the forest's base (the coupon's top edge) is in every frame. "
               f"REQ-405 (0.5 um over the first 5 um): {rate_mid:.1f} to {rate_mid_b:.1f} um per minute uses the 0.5 um "
               "within a minute of incubation. Run 4's reference edge should be on the carrier or coupon, not the cell. "
-              "The drift is largest during the ramp (about 200 um in 10 min).",
+              f"The drift is largest during the ramp ({float(np.interp(600.0, th, gh)):.0f} um in the first 10 min).",
         diff=f"{drift_window / 2:.1f} to {drift_window_b / 2:.1f} x REQ-401")
     stand_top = max(res950["IN_ADAPTER"]["max"], res950["EX_ADAPTER"]["max"])
     stand_h = -40.0 - (-300.0)
     stand_g = a_al(30.0) * stand_h * 0.5 * (stand_top - T_ROOM) * 1e3
+    # the same stand through run 1's heat-up: the adapter maxima (proxy for the stand's top) at the growth window
+    def hist_part(part, t):
+        return float(np.interp(t, [x["t_s"] for x in H1], [x["parts"][part] for x in H1]))
+    top_w = [max(hist_part("IN_ADAPTER", t), hist_part("EX_ADAPTER", t)) for t in GROWTH_WINDOW_S]
+    stand_g_window = a_al(30.0) * stand_h * 0.5 * (top_w[1] - top_w[0]) * 1e3
+    bracket_um_per_K_100mm = a_al(30.0) * 100.0 * 1e3
     hand("stand_growth", basis="6061 stand block (deck top z = -300 to stand top z = -40, frame.py), linear from "
                                "the hotter KF adapter flange (run 1 max) at the top to room at the deck",
-         stand_height_mm=stand_h, top_C=stand_top, growth_um=stand_g)
+         stand_height_mm=stand_h, top_C=stand_top, growth_um=stand_g,
+         top_C_at_growth_window=top_w, growth_in_window_um=stand_g_window,
+         bracket_6061_um_per_K_per_100mm=bracket_um_per_K_100mm)
     row("D", "Cell stand vertical growth (camera on the deck vs on the stands)",
         V(stand_g, "um", r1_src(c950, "EX_ADAPTER", "max"), "hand",
           f"260 mm 6061, top at {stand_top:.0f} C (the KF adapters; upper bound, stands not in run 1)"),
         V("camera carried by the stands", "", ref(f"{R4}/HANDOFF.md", r"Compute the thermal drift of a camera bracket"),
           "sim", "run 4's recommendation"),
         "-", "Common to cell and a stand-carried camera, so run 4's choice removes it; a deck-mounted camera would "
-             "see it. The bracket's own growth is a few um per 10 K over 100 mm.", diff="-")
+             f"see it, {stand_g_window:.1f} um of it during the 10 min growth (the adapters warm "
+             f"{top_w[1] - top_w[0]:.1f} K then; run 1's heat-up). A stand-carried bracket grows "
+             f"{bracket_um_per_K_100mm:.1f} um per K per 100 mm of 6061 between the cradle and the camera's axis, so "
+             "it must change by well under 1 K during a growth, or the height is read against the coupon's edge "
+             "(run 4's hand-off No. 9; bracket geometry not drawn yet).", diff="-")
     shell5 = F5["table"]["shell_max_c_at_750"]
     fur_g = ALPHA_STEEL_SHELL * FURNACE_AXIS_ABOVE_FEET_MM * (shell5 - T_ROOM) * 1e3
     plat_g = a_al(40.0) * 12.7 * (shell5 - T_ROOM) * 1e3      # 1/2 in. 6061 platform at the shell's rise (bound)
@@ -996,7 +1008,13 @@ def main():
 
     # ================================================================================================= write out
     write_tables()
-    fig(cd1, cool5, t50_1, tau1, sp, sub, pw, tab5, p750_corr, p950_corr, th, gh, gh_b)
+    fig(cd1, cool5, t50_1, tau1, sp, sub, pw, tab5, p750_corr, p950_corr, th, gh, gh_b,
+        extra=dict(sub750sp=r1["c750"]["result"]["substrate"]["center"],
+                   sub950sp=r1["c950"]["result"]["substrate"]["center"],
+                   p_corr_750sub=p_corr_750sub, p_corr_950sub=p_corr_950sub,
+                   p_imax=[imax5 ** 2 * R_of(t) for t in sp], imax=imax5,
+                   t_allow=t_allow, T_pick_45=T_pick_45,
+                   drift=(drift_window, drift_window_b)))
     payload = {"status": "simulation cross-check, not validated by measurement",
                "tables": {k: {**{kk: vv for kk, vv in t.items() if kk != "rows"},
                               "rows": [{**r, "x": r["x"].js(), "y": r["y"].js()} for r in t["rows"]]}
@@ -1036,13 +1054,13 @@ def write_tables():
             readme.write_text(s)
 
 
-def fig(cd1, cool5, t50_1, tau1, sp, sub, pw, tab5, p750c, p950c, th, gh, gh_b):
+def fig(cd1, cool5, t50_1, tau1, sp, sub, pw, tab5, p750c, p950c, th, gh, gh_b, extra):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
     ink, c1, c2, c3 = "#222222", "#1f77b4", "#d62728", "#7f7f7f"
-    fig_, ax = plt.subplots(1, 3, figsize=(15, 4.6))
+    fig_, ax = plt.subplots(1, 3, figsize=(15, 5.8))
     # cool-down
     a = ax[0]
     a.plot([t for t, _ in cd1], [T for _, T in cd1], "-o", ms=3, color=c1, label="Run 1 FEA, substrate (Ar, from 950 C set point)")
@@ -1052,7 +1070,11 @@ def fig(cd1, cool5, t50_1, tau1, sp, sub, pw, tab5, p750c, p950c, th, gh, gh_b):
            label=f"Run 1 tail extrapolated (tau {tau1:.0f} min)")
     a.plot([t for t, _ in cool5], [T for _, T in cool5], "-", color=c2, label="Run 5 lumped stage (Ar 1000 sccm, from 750 C)")
     a.axhline(50, color=c3, lw=0.8, ls=":")
-    a.text(16, 60, "recipe's unload condition: below 50 C", color=c3, fontsize=8)
+    a.text(t50_1 + 1.5, 52, "unload\nbelow 50 C", color=c3, fontsize=7, va="bottom", ha="right")
+    a.axvline(extra["t_allow"], color=ink, lw=0.8, ls="-.")
+    a.annotate(f"45 min run needs the pick here:\n{extra['t_allow']:.1f} min, {extra['T_pick_45']:.0f} C (run 1)",
+               xy=(extra["t_allow"], extra["T_pick_45"]), xytext=(extra["t_allow"] + 2, 330), fontsize=7, color=ink,
+               arrowprops=dict(arrowstyle="->", color=ink, lw=0.7))
     a.set_xlabel("minutes after heater off")
     a.set_ylabel("temperature (C)")
     a.set_title("Cool-down (REQ-310)", fontsize=10)
@@ -1064,17 +1086,24 @@ def fig(cd1, cool5, t50_1, tau1, sp, sub, pw, tab5, p750c, p950c, th, gh, gh_b):
     b = [r for r in tab5 if r["case"].startswith("BYU-type")]
     a.plot([r["t_sub_c"] for r in g], [r["p_el_w"] for r in g], "-s", color=c2, label="Run 5, Ar/H2/C2H4 700 sccm")
     a.plot([r["t_sub_c"] for r in b], [r["p_el_w"] for r in b], "--s", color=c2, mfc="none", label="Run 5, BYU-type 1200 sccm")
-    a.plot([638.1, 778.6], [p750c, p950c], "^", color=ink, ms=8,
-           label="Run 1 + run 2's convection (upper estimate)")
+    a.plot([extra["sub750sp"], extra["sub950sp"]], [p750c, p950c], "^", color=ink, ms=7, mfc="none",
+           label="Run 1 + run 2's convection, at run 1's 750 and 950 C set points (hand)")
+    a.plot([750.0, 950.0], [extra["p_corr_750sub"], extra["p_corr_950sub"]], "^", color=ink, ms=8,
+           label="the same, at 750 and 950 C substrate (hand)")
+    a.plot(sub, extra["p_imax"], ":", color=c3, lw=1.2,
+           label=f"BOM supply G84 ({extra['imax']:.0f} A) through HeatWave's R(T) at run 1's button temperature")
     a.set_xlabel("substrate temperature (C)")
     a.set_ylabel("stage heater power (W)")
     a.set_title("Stage power (G84 sizing)", fontsize=10)
-    a.legend(fontsize=7)
+    a.legend(fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=1, frameon=False)
     # drift
     a = ax[2]
     a.plot(th / 60, gh, "-", color=c1, label="part means from maxima (a)")
     a.plot(th / 60, gh_b, "--", color=c1, label="posts follow their slow foot (b)")
     a.axvspan(GROWTH_WINDOW_S[0] / 60, GROWTH_WINDOW_S[1] / 60, color=c3, alpha=0.2, label="10 min growth step")
+    a.text(GROWTH_WINDOW_S[0] / 60 + 0.3, 120,
+           f"{extra['drift'][0]:.1f} to {extra['drift'][1]:.1f} um\nduring growth;\nREQ-401: 2 um",
+           fontsize=7, color=ink)
     a.set_xlabel("minutes after heater on (100 C/min to 950 C)")
     a.set_ylabel("substrate rise relative to the cell (um)\nhand calculation on run 1's temperatures")
     a.set_title("Stage thermal growth (REQ-401, REQ-405)", fontsize=10)

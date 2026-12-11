@@ -13,8 +13,10 @@ every comparison uses the committed outputs and hand calculations.
 ![Cross-check summary (simulation)](out/fig_crosscheck.png)
 
 *Figure (simulation and hand calculation, not measured): left, substrate cool-down in run 1 (FEA, extrapolated
-past 30 min) and run 5 (lumped model) against REQ-310's cycle; middle, stage power against the BOM's 10 A supply;
-right, the stage stack's thermal growth through run 1's heat-up, with the 10 min growth window.*
+past 30 min) and run 5 (lumped model), with the latest pick that still gives a 45 min run (REQ-310); middle, stage
+power against substrate temperature in runs 1 and 5, the same corrected for run 2's convection (triangles), and
+what the BOM's 10 A supply can deliver (dotted); right, the stage stack's thermal growth relative to the cell
+through run 1's heat-up, with the 10 min growth step shaded.*
 
 ## What was compared
 
@@ -56,18 +58,20 @@ if not, which result should move and the corrected value. The tables are generat
    said; run 5's 20 V 20 A replacement still holds, with 10 % current margin at 950 C; the BeCu connector (20 A)
    keeps 17 and 10 %. The HeatWave draft (question 3, as updated in `ae90604`) quotes 13 to 16 A; it should ask
    about 18 A continuous in 1 atm H2. At a fixed set point the correction is an upper estimate (the carrier would
-   run cooler); holding the substrate temperature needs more. Run 1's alumina emissivity overpredicts the vacuum
-   point (96 against 64.1 W at 1000 C [pub]); its emissivity-0.30 case lowers the 950 C power by 9 W, small beside
-   the convection.
+   run cooler); holding the substrate temperature needs more. Run 1's radiation runs high in its own vacuum check
+   (96.2 W [sim] against HeatWave's 64.1 W at 1000 C [pub]; an alumina emissivity near 0.24 matches); its
+   emissivity-0.30 cell case is 8.8 W lower at the 950 C set point, small beside the convection.
 
 3. **The stage's thermal growth moves the forest's base by four times REQ-401's noise during one growth (REQ-401,
-   REQ-405, run 4's hand-off No. 8).** Hand calculation from run 1's part temperatures and run 10's expansion
+   REQ-405, run 4's hand-offs No. 8 and 9).** Hand calculation from run 1's part temperatures and run 10's expansion
    coefficients: the substrate rises **210 um** relative to the cross's center on each heat-up, and **7.7 to 8.8 um
    during the 10 min growth step** (0.63 to 0.75 um/min), against REQ-401's 2 um (1 sigma) and REQ-405's 0.5 um
    over the first 5 um, which the drift uses up within a minute. Run 4 applied no thermal load; *run 4 should add
-   it.* Consequence: read the height against the coupon's top edge or the carrier in every frame (a reference on the
-   cell fails both requirements), or start growth only after the stack settles. The stand-carried camera that run 4
-   recommends removes the stands' 56 um, not the stage's growth.
+   it.* The cell stands grow 56 um in all and 8.9 um during the growth (their top warms 3.0 K then, taking run 1's
+   adapter flanges as the proxy), which a deck-mounted camera would see and the stand-carried camera that run 4
+   recommends does not; that bracket in turn grows 2.3 um per K per 100 mm of 6061 between the cradle and the
+   camera's axis. Consequence: read the height against the coupon's top edge or the carrier in every frame (a
+   reference on the cell or the camera fails both requirements), or start growth only after the stack settles.
 
 4. **The chiller (IF-13): run 1's 150 W is too small, and run 5's 200 W (the figure IF-13 adopts in `ae90604`) is
    at its limit.** With run 2's convection, heat to the water [hand]: **159 to 197 W** while infiltrating at a 900 C
@@ -257,8 +261,8 @@ Run 4 applied no thermal load; it lists thermal drift as not modeled and asks ru
 |---|---|---|---|---|---|
 | Thermal loads applied in the structural model | not applicable [sim] | none [sim] `simulation/structural/README.md:227` | - | - | Run 4 should add the drift below to its imaging budget (or run 1 to its hand-off). |
 | Substrate rise relative to the cross center, steady 950 C set point | 210.2 um (posts 154, stem 57, button 54 up; -Z arm 68 down; CTE +-11 %) [hand] `simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json:146` | - (not modeled) [sim] | - | - | Each run moves the forest's base about a quarter of a millimeter relative to the cell, and hence relative to a reference edge on the cell (run 4's handoff No. 8). |
-| Substrate drift during a 10 min growth step (S8 cycle) | 7.73 um (t = 857 to 1457 s of run 1's heat-up; 0.6 um/min mid-window; 9 um and 0.8 um/min if the posts follow their slow foot) [hand] `simulation/thermal-fea/out/cell/coarse/heatup_950_dt20.json` | 2 um (REQ-401, 1 sigma) [design] `requirements/requirements.yaml:398` | 3.9 to 4.4 x REQ-401 | no | Against REQ-401's 2 um the drift is 3.9 to 4.4 times too large if height is read against a cell-fixed reference; it cancels if the forest's base (the coupon's top edge) is in every frame. REQ-405 (0.5 um over the first 5 um): 0.6 to 0.8 um per minute uses the 0.5 um within a minute of incubation. Run 4's reference edge should be on the carrier or coupon, not the cell. The drift is largest during the ramp (about 200 um in 10 min). |
-| Cell stand vertical growth (camera on the deck vs on the stands) | 55.9 um (260 mm 6061, top at 41 C (the KF adapters; upper bound, stands not in run 1)) [hand] `simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json:99` | camera carried by the stands (run 4's recommendation) [sim] `simulation/structural/HANDOFF.md:26` | - | - | Common to cell and a stand-carried camera, so run 4's choice removes it; a deck-mounted camera would see it. The bracket's own growth is a few um per 10 K over 100 mm. |
+| Substrate drift during a 10 min growth step (S8 cycle) | 7.73 um (t = 857 to 1457 s of run 1's heat-up; 0.6 um/min mid-window; 9 um and 0.8 um/min if the posts follow their slow foot) [hand] `simulation/thermal-fea/out/cell/coarse/heatup_950_dt20.json` | 2 um (REQ-401, 1 sigma) [design] `requirements/requirements.yaml:398` | 3.9 to 4.4 x REQ-401 | no | Against REQ-401's 2 um the drift is 3.9 to 4.4 times too large if height is read against a cell-fixed reference; it cancels if the forest's base (the coupon's top edge) is in every frame. REQ-405 (0.5 um over the first 5 um): 0.6 to 0.8 um per minute uses the 0.5 um within a minute of incubation. Run 4's reference edge should be on the carrier or coupon, not the cell. The drift is largest during the ramp (213 um in the first 10 min). |
+| Cell stand vertical growth (camera on the deck vs on the stands) | 55.9 um (260 mm 6061, top at 41 C (the KF adapters; upper bound, stands not in run 1)) [hand] `simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json:99` | camera carried by the stands (run 4's recommendation) [sim] `simulation/structural/HANDOFF.md:26` | - | - | Common to cell and a stand-carried camera, so run 4's choice removes it; a deck-mounted camera would see it, 8.9 um of it during the 10 min growth (the adapters warm 3.0 K then; run 1's heat-up). A stand-carried bracket grows 2.3 um per K per 100 mm of 6061 between the cradle and the camera's axis, so it must change by well under 1 K during a growth, or the height is read against the coupon's edge (run 4's hand-off No. 9; bracket geometry not drawn yet). |
 | Furnace bore axis against the cell axis (0.5 mm tube clearance) | 88.6 um (furnace body and 1/2 in. platform rise 145 um (shell 61 C, run 5; platform 11 um) minus the stand's 56 um; upper bound) [hand] `simulation/power-utilities/out/furnace_nominal.json:110` | 309.5 um (500 N collision, recommended bench) [sim] `simulation/structural/out/checks.json:270` | sum 398 of 500 um | yes (margin shrinks) | Sum 398 um against 500 um: still clear on the recommended bench, about 102 um left. The furnace stays hot all day, so this offset is set once; the shims (+-4.5 mm) should be set with the furnace hot. As designed (0.71 mm collision) it fails anyway. |
 | Furnace mass | 18 kg (MTI manual, S50-LVT (same family); also run 5's furnace.py) [pub] `cad/library/mti/OTF-1200X-S/RECONSTRUCTION.md:22` | 35 kg (MTI product page, used by run 4) [pub] `simulation/structural/out/masses.md:8` | +17 kg (+94 %) | no | Run 4's 35 kg is the maker's page for this model; the CAD library and run 5 still say 18 kg. Only run 5's heat-up and cool-down of the shell (5000 J/K, about 10 kg) would change; holding power does not. Update the CAD library (run 4's handoff No. 20). |
 
