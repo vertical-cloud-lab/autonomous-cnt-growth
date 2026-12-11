@@ -58,11 +58,20 @@ def cycle_path(eps_max, hold=0.1):
 # ---------------------------------------------------------------------------------------------------
 # parameterizations: theta (log values) -> ForestParams. Fixed values and their basis are inline.
 def params_S(th):
-    gp, gpost, g125, g16, EB = np.exp(th)
-    return X.ForestParams(
+    """Soft forest with a local softening well (Hutchens 2011 Ch. 5: hardening, softening, rehardening).
+
+    After its peak a fold softens to a valley (0.6 of the propagation stress, agent-proposed from the
+    0.02-0.03 MPa humps on a 0.1 MPa plateau, Hutchens Fig. 4.1) and only rehardens once it has closed
+    (log compaction 0.9, about 60 % local strain, as Hutchens' folds close before the next forms); its neighbors, which have lost their peak, then yield at the propagation
+    stress. This gives discrete folds that form one after another from the weakest (base) end.
+    """
+    gp, gpost, g125, g16, EB, ratio = np.exp(th)
+    p = X.ForestParams(
         EA_z=10e6 - EB, EA_t=1e6, GA=1e6, EB_z=EB, EB_t=0.1 * EB, GB=0.1 * EB,   # E = 10 MPa (Hutchens: E/sigma0 = 100)
-        g_e=(0.0, 0.003, 0.05, 0.95, 1.25, 1.6), g_s=(0.9 * gp, gp, gpost, 1.1 * gpost, g125, g16),
-        e_peak=0.003, g_min_post=gpost, e_soft_end=0.95, Kd=0.0, rho=110, rho_ref=110, nE=2, nS=2)
+        g_e=(0.0, 0.003, 0.05, 0.9, 1.25, 1.6), g_s=(0.9 * gp, gp, 0.6 * gpost, 1.05 * gpost, max(g125, 1.1 * gpost), g16),
+        e_peak=0.003, g_min_post=gpost, e_soft_end=0.05, Kd=0.0, rho=110, rho_ref=110, nE=2, nS=2)
+    p._ratio = float(ratio)        # fitted top-to-base density ratio (bounded by the literature's 1.8-4.4)
+    return p
 
 
 def params_L(th):
@@ -94,7 +103,9 @@ def params_D(th):
 
 CLASSES = {
     "S": dict(label="soft fixed-catalyst forest (Hutchens 2011, 0.11 g/cm3)", make=params_S,
-              th0=np.log([0.3e6, 0.14e6, 0.8e6, 4.0e6, 0.3e6]), lo=[0.05e6, 0.02e6, 0.1e6, 0.5e6, 0.01e6], hi=[1e6, 0.5e6, 5e6, 20e6, 5e6], ratio=1.4, eps_max=0.84,
+              th0=np.log([0.3e6, 0.14e6, 0.8e6, 4.0e6, 0.03e6, 2.5]), lo=[0.05e6, 0.02e6, 0.1e6, 0.5e6, 0.003e6, 1.8], hi=[1e6, 0.5e6, 5e6, 20e6, 0.15e6, 4.4],
+              # top-to-base density ratio 1.9: literature range 1.8-4.4 (literature/review.md)
+              ratio=1.9, eps_max=0.84,
               points=[(0.05, 0.10e6), (0.20, 0.13e6), (0.45, 0.27e6), (0.60, 0.40e6)], peak=(0.05, 0.20e6),
               final_strain=0.80, W_diss=None, diss_frac=None,
               source="Hutchens2011thesis Fig. 4.1a,b p. 49 and Ch. 5.3 p. 68 (plateau ratio 1.3; linear 40 % property gradient)",
@@ -123,7 +134,8 @@ def simulate(cls, params, n=None, transits=None, n_snaps=0):
     c = CLASSES[cls]
     n = n or c.get("fit_n", FIT_N)
     transits = transits or c.get("fit_transits", FIT_TRANSITS)
-    r = C1.run(params, 1e-3, n, cycle_path(c["eps_max"]), ratio=c["ratio"], transits=transits, n_snaps=n_snaps)
+    r = C1.run(params, 1e-3, n, cycle_path(c["eps_max"]), ratio=getattr(params, "_ratio", c["ratio"]),
+               transits=transits, n_snaps=n_snaps)
     eps, sig = r["strain"], r["stress"]
     k = int(np.argmax(eps))
     m = COL.loop_metrics(eps, sig)
@@ -161,7 +173,7 @@ def fit(cls, quick=False):
     fn, ft = c.get("final_n", FINAL_N), c.get("final_transits", FINAL_TRANSITS)
     r, m, pts = simulate(cls, p, n=fn, transits=ft, n_snaps=60)
     _, m_fit, pts_fit = simulate(cls, p)
-    out = {"class": cls, "label": c["label"], "source": c["source"], "density_ratio_top_to_base": c["ratio"],
+    out = {"class": cls, "label": c["label"], "source": c["source"], "density_ratio_top_to_base": getattr(p, "_ratio", c["ratio"]),
            "params": {k: (list(v) if isinstance(v, tuple) else v) for k, v in dataclasses.asdict(p).items()},
            "theta": sol.x.tolist(), "cost": float(sol.cost), "nfev": int(sol.nfev),
            "targets": {"points": c["points"], "peak": c.get("peak"), "final_strain": c["final_strain"], "W_diss": c["W_diss"],

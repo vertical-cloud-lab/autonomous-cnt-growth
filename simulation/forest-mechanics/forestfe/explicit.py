@@ -567,8 +567,11 @@ def run(mesh, params: ForestParams, history, indenter: Indenter, rho_of_z=None, 
             nbf[:-ner] |= bk[ner:]
         if not np.isfinite(fe).all():
             bad = np.where(~np.isfinite(fe).all(axis=1))[0]
-            raise FloatingPointError(f"non-finite internal force at step {step}, t={t:.3e}, delta={d1:.3e}, "
+            err = FloatingPointError(f"non-finite internal force at step {step}, t={t:.3e}, delta={d1:.3e}, "
                                      f"elements {bad[:5]} (of {len(bad)}), dt={dt:.3e}")
+            err.partial = res          # the curve up to the instability
+            err.bad_elements = bad
+            raise err
         f_int = np.zeros(2 * n_nodes)
         np.add.at(f_int, dofs.ravel(), fe.ravel())
         f_int -= fc
