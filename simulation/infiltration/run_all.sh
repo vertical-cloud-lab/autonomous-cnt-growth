@@ -22,5 +22,6 @@ step diffusivity_check.py
 step kinetics_check.py
 step balance_inference.py
 step precursor_chem.py
+step map_tortuosity.py
 step fig_validation.py
 if [ "${ANIMATE:-0}" = "1" ]; then step animate.py; fi

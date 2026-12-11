@@ -56,8 +56,10 @@ infiltration exceeds +/-100 mg, and the carrier already uses the capacity.
 
 **Change:** append "One infiltration's mass record, with the preheater off, identifies the forest's gas tortuosity, on
 which BYU's own measurements disagree by a factor of 5 to 50 (Kane 2018 against Song 2011). The same chip pair run with
-the preheater off and on tests whether a precursor made in the hot gas caps the forest, which is what limits fill above
-about 850 C in a hot-wall furnace (simulation/infiltration/README.md, items 1, 3, 4 and 6)."
+the preheater off and on tests where the cap that stops BYU's furnace infiltrations comes from. A species made in the
+hot gas predicts a lower fill with the preheater on. A surface or deposit effect predicts no difference. No species in
+Run 3's CRECK mechanisms matches the fitted cap precursor, so the question is open (simulation/infiltration/README.md,
+items 1, 3, 4 and 6)."
 
 **Change, `measurements`:** replace "deposited mass during infiltration: resolution as SQ-01, range up to tens of
 milligrams on 1 cm2" with "deposited mass during infiltration: 100 ug or better per 10 s, 0 to 200 mg on 1 cm2 (REQ-407)".
@@ -70,9 +72,10 @@ can't run the paired experiment on one chip history, and it can't weigh the fore
 **Target:** `simulation/plan.md`, the Q-S3 row (line 75) and model I (line 95).
 
 **Change:** add to model I's "decides" cell: "first pass done (Run 7, simulation/infiltration/): uniform fill (0.9 or
-more of full) with the preheater off up to about 880 C for forests up to 2 mm; capping by a hot-zone precursor limits
-fill above about 850 C with the preheater on and in hot-wall furnaces; the forest's tortuosity is the largest open
-input".
+more of full) with the preheater off up to about 880 C for forests up to 2 mm (+/-50 C over the tortuosity range);
+if the cap comes from a species made in the hot zone, it limits fill above about 850 C with the preheater on and in
+hot-wall furnaces, but no species in the CRECK mechanisms matches the fitted precursor, and the paired preheater
+experiment decides; the forest's tortuosity is the largest open input".
 
 **Why:** keeps the plan current with the model's state.
 
@@ -82,8 +85,10 @@ input".
 
 **Change:** append "The infiltration model (simulation/infiltration/) gives the case for 'in': two things only the cell
 can do. First, the cell weighs the forest as it fills and seals. Second, it can switch the gas preheater on and off on
-sister chips, which tests the capping that stops BYU's furnace infiltrations at 730 to 1250 kg/m3. At 900 C the
-predicted off-minus-on difference in fill exceeds 0.05 in 85 % of the Monte Carlo samples."
+sister chips, which tests where the cap that stops BYU's furnace infiltrations at 730 to 1250 kg/m3 comes from. If a
+species made in the hot gas makes the cap, the off-minus-on difference in fill at 900 C exceeds 0.05 in 85 % of the
+Monte Carlo samples. A surface or deposit effect gives no difference. No gas-phase species in the CRECK mechanisms
+matches the fit, so either outcome is new information."
 
 **Why:** Rob decides scope. This gives him the simulation's evidence in one sentence.
 
@@ -101,12 +106,24 @@ rank correlation +0.42 to +0.48). The gas temperature sets the top's cooling in 
 
 **Target:** `simulation/gas-chemistry/` (Run 3); `requirements/requirements.yaml`, REQ-302 notes.
 
-**Change:** see [`out/precursor_chem.md`](out/precursor_chem.md) for which species match the fitted precursor's level and
-temperature dependence in BYU's furnace. Add them to the species the in-situ gas analysis watches during infiltration,
-and note under REQ-302 that the residence REQ-302 asks for also makes the capping precursor. Infiltration recipes should
-state whether the preheater is on.
+**Change:**
+- In Run 3's notes, record that the fitted capping precursor (7.3e-5 at 900 C, 389 +/- 33 kJ/mol) matches no species
+  or group in CRECK C1-C3 HT or CRECK's soot mechanism at BYU's conditions ([`out/precursor_chem.md`](out/precursor_chem.md)).
+  - The abundant products are 100 to 1000 times the level and much flatter in temperature (acetylene 115 kJ/mol,
+    aromatics 193).
+  - The radical pool matches the level but falls with temperature.
+  - Phenyl matches the temperature dependence at 1/1800 of the level.
+- Have the in-situ gas analysis watch C2H2, C6H6 and C10H8 at the cell exit during infiltration, with the preheater on
+  and off. They are the abundant candidates. If the fill difference follows them, the cap comes from a slowly reacting
+  abundant species and needs a refit with its reaction probability free.
+- Note under REQ-302 that the residence it asks for also sets the aromatics: about 0.78 times BYU's level in REQ-312's
+  H2-free Ar recipe at 900 C and 1.5 s.
+- Infiltration recipes should state whether the preheater is on.
 
-**Why:** the model's preheater-on prediction rests on that lumped species.
+**Why:** the model's preheater-on prediction rests on the lumped species, and the gas analysis can tell which
+hypothesis the paired experiment supports. A sectional soot model could test a third candidate, particles that deposit
+on the outer surface. Sypherd 2019 dropped its 950 C, 70 min runs because carbon flashed onto the substrate
+(literature/data-extract.csv X148, from Table 2.2, p. 13).
 
 ## H8. Run 10 (validation data): the forest diffusivity conflict
 
@@ -125,7 +142,7 @@ state whether the preheater is on.
 **Target:** `decisions/decisions.csv`.
 
 ```csv
-DEC-410,2026-12-11,growth,Gas preheater during carbon infiltration,"preheater on (REQ-302 residence); preheater off; both, on sister chips","off by default; on only in the paired capping experiment (agent-proposed, awaiting Rob)","simulation: fill when the top seals at 900 C is 0.92 (0.78-0.99) off against 0.75 (0.35-0.93) on; uniform fill up to about 880 C needs it off (simulation/infiltration/README.md)",REQ-312; SQ-07; SQ-34,agent-proposed,,simulation/infiltration/out/uncertainty.md,
+DEC-410,2026-12-11,growth,Gas preheater during carbon infiltration,"preheater on (REQ-302 residence); preheater off; both, on sister chips","off by default; on only in the paired capping experiment (agent-proposed, awaiting Rob)","simulation: fill when the top seals at 900 C is 0.92 (0.78-0.99) off against 0.75 (0.35-0.93) on if the cap comes from a hot-gas species; uniform fill up to about 880 C needs it off; the on/off pair tests the cap's origin (simulation/infiltration/README.md)",REQ-312; SQ-07; SQ-34,agent-proposed,,simulation/infiltration/out/uncertainty.md,
 DEC-411,2026-12-11,in-situ,Balance range for infiltration,"+/-100 mg; +/-500 mg (MK2-M5 options)","+/-500 mg if REQ-407 is accepted (agent-proposed)","a 1 mm forest adds 155 mg on 1 cm2 (simulation/infiltration/out/signals.json)",REQ-407; REQ-404,agent-proposed,,simulation/infiltration/README.md,
 ```
 
