@@ -345,7 +345,9 @@ See [`../orc/reaxff-fe-ethylene/README.md`](../orc/reaxff-fe-ethylene/README.md)
     [`../orc/reaxff-fe-ethylene/`](../orc/reaxff-fe-ethylene/)) would reach C-C scission and dissolution
     and tighten the slopes. It is cheap, but its answers inherit the barrier and carbide faults.
   - The bulk steps need the Fe-C machine-learned potential (run 11, DeepCNT-22) or a refit ReaxFF.
-- **Risk.** A new model risk (HANDOFF H8): ReaxFF trends over-predict carbon uptake into the particle.
+- **Risk.** A new model risk (HANDOFF H8): over long runs, the force field's faults (bulk hop barrier
+  about half of DFT's, cementite too stable) can over-predict carbon uptake into the particle; within
+  40 ps, surface binding still holds bare C at the surface (set D).
   Use MD for slopes and rankings only.
 
 ## 6. How to rerun
