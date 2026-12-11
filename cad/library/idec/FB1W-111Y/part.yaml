@@ -40,28 +40,160 @@ reconstruction:
   - {feature: "bosses", value_mm: "cover-screw columns ø9 with corner webs; M4 bosses ø8 to z 11; front-hole bosses ø8 to z 4", source: "internal plan view (positions); diameters guessed", confidence: "low"}
   - {feature: "internal clear height", value_mm: "54 (59.5 - 0.5 pads - 2 floor - 3 cover)", source: "the internal section prints 55 with 3 and 2, which does not close with 59.5; 59.5 kept", confidence: "medium"}
 fidelity:
-  - {feature: "outside width (front view; widest at the cover/base split)", drawing_mm: 76, model_mm: 76, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "outside height (front view)", drawing_mm: 76, model_mm: 76, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "depth, wall face to cover face (top view)", drawing_mm: 59.5, model_mm: 59.5, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "operator hole diameter (front view)", drawing_mm: 22.3, model_mm: 22.3, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "switch and pilot device mounting area thickness (internal dimensions)", drawing_mm: 3, model_mm: 3, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "floor thickness (internal dimensions, 2)", drawing_mm: 2, model_mm: 2, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "top knockout diameter (top view, 2-ø21.3)", drawing_mm: 21.3, model_mm: 21.3, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "top knockout center from the wall face (top view)", drawing_mm: 18, model_mm: 18, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "bottom knockout diameter (top view, 2-ø21.3)", drawing_mm: 21.3, model_mm: 21.3, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "bottom knockout center from the wall face (top view)", drawing_mm: 18, model_mm: 18, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "rear knockout diameter (back view)", drawing_mm: 14, model_mm: 14, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "rear knockout, horizontal offset from the center (back view)", drawing_mm: 15.5, model_mm: 15.5, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "rear knockout, vertical offset from the center (back view)", drawing_mm: 21, model_mm: 21, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "front-mounting hole at (31, 20.5) diameter (back view, 2-ø4.6)", drawing_mm: 4.6, model_mm: 4.6, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "front-mounting hole at (-31, -20.5) diameter (back view, 2-ø4.6)", drawing_mm: 4.6, model_mm: 4.6, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "M4 rear-mounting hole at (31, 10.5): depth (tapped 10)", drawing_mm: 10, model_mm: 10, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05, note: "modeled as the ø3.3 tap drill"}
-  - {feature: "M4 rear-mounting hole at (-31, -10.5): depth (tapped 10)", drawing_mm: 10, model_mm: 10, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05, note: "modeled as the ø3.3 tap drill"}
-  - {feature: "M4 rear-mounting hole at (31, -20.5): depth (tapped 10)", drawing_mm: 10, model_mm: 10, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05, note: "modeled as the ø3.3 tap drill"}
-  - {feature: "M4 rear-mounting hole at (-31, 20.5): depth (tapped 10)", drawing_mm: 10, model_mm: 10, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05, note: "modeled as the ø3.3 tap drill"}
-  - {feature: "hole columns apart (back view, 62)", drawing_mm: 62, model_mm: 62, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "front-mounting holes apart vertically (back view, 41)", drawing_mm: 41, model_mm: 41, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "inner M4 holes apart vertically (back view, 21)", drawing_mm: 21, model_mm: 21, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  outside_width_front_view_widest_at: {feature: "outside width (front view; widest at the cover/base split)", drawing_mm: 76, model_mm: 76, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  outside_height_front_view: {feature: "outside height (front view)", drawing_mm: 76, model_mm: 76, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  depth_wall_face_to_cover_face: {feature: "depth, wall face to cover face (top view)", drawing_mm: 59.5, model_mm: 59.5, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  operator_hole_diameter_front_view: {feature: "operator hole diameter (front view)", drawing_mm: 22.3, model_mm: 22.3, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  switch_and_pilot_device_mounting_area: {feature: "switch and pilot device mounting area thickness (internal dimensions)", drawing_mm: 3, model_mm: 3, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  floor_thickness_internal_dimensions_2: {feature: "floor thickness (internal dimensions, 2)", drawing_mm: 2, model_mm: 2, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  top_knockout_diameter_top_view_2: {feature: "top knockout diameter (top view, 2-ø21.3)", drawing_mm: 21.3, model_mm: 21.3, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  top_knockout_center_from_the_wall: {feature: "top knockout center from the wall face (top view)", drawing_mm: 18, model_mm: 18, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  bottom_knockout_diameter_top_view_2: {feature: "bottom knockout diameter (top view, 2-ø21.3)", drawing_mm: 21.3, model_mm: 21.3, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  bottom_knockout_center_from_the_wall: {feature: "bottom knockout center from the wall face (top view)", drawing_mm: 18, model_mm: 18, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  rear_knockout_diameter_back_view: {feature: "rear knockout diameter (back view)", drawing_mm: 14, model_mm: 14, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  rear_knockout_horizontal_offset_from_the: {feature: "rear knockout, horizontal offset from the center (back view)", drawing_mm: 15.5, model_mm: 15.5, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  rear_knockout_vertical_offset_from_the: {feature: "rear knockout, vertical offset from the center (back view)", drawing_mm: 21, model_mm: 21, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  front_mounting_hole_at_31_20: {feature: "front-mounting hole at (31, 20.5) diameter (back view, 2-ø4.6)", drawing_mm: 4.6, model_mm: 4.6, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  front_mounting_hole_at_31_20_2: {feature: "front-mounting hole at (-31, -20.5) diameter (back view, 2-ø4.6)", drawing_mm: 4.6, model_mm: 4.6, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  m4_rear_mounting_hole_at_31: {feature: "M4 rear-mounting hole at (31, 10.5): depth (tapped 10)", drawing_mm: 10, model_mm: 10, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05, note: "modeled as the ø3.3 tap drill"}
+  m4_rear_mounting_hole_at_31_2: {feature: "M4 rear-mounting hole at (-31, -10.5): depth (tapped 10)", drawing_mm: 10, model_mm: 10, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05, note: "modeled as the ø3.3 tap drill"}
+  m4_rear_mounting_hole_at_31_3: {feature: "M4 rear-mounting hole at (31, -20.5): depth (tapped 10)", drawing_mm: 10, model_mm: 10, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05, note: "modeled as the ø3.3 tap drill"}
+  m4_rear_mounting_hole_at_31_4: {feature: "M4 rear-mounting hole at (-31, 20.5): depth (tapped 10)", drawing_mm: 10, model_mm: 10, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05, note: "modeled as the ø3.3 tap drill"}
+  hole_columns_apart_back_view_62: {feature: "hole columns apart (back view, 62)", drawing_mm: 62, model_mm: 62, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  front_mounting_holes_apart_vertically_back: {feature: "front-mounting holes apart vertically (back view, 41)", drawing_mm: 41, model_mm: 41, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  inner_m4_holes_apart_vertically_back: {feature: "inner M4 holes apart vertically (back view, 21)", drawing_mm: 21, model_mm: 21, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  dimension_checks:   # issue 48 item 3: every dimension IDEC's drawing states, measured on build("drawing") by cad/library/check_dimensions.py
+    - name: outside width (widest, at the cover/base split)
+      stated_mm: 76.0
+      tol_mm: 0.05
+      source: "IDEC FB Enclosures datasheet, catalog p. 653 (distributor copy PDF p. 2), External Dimensions, FB1W-111Y/Z front view: 76"
+      measure: {bbox: x}
+    - name: outside height
+      stated_mm: 76.0
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Dimensions, FB1W-111Y/Z front view: 76"
+      measure: {bbox: y}
+    - name: depth, wall face (pads) to cover face
+      stated_mm: 59.5
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Dimensions, FB1W-111Y/Z top view: 59.5"
+      measure: {bbox: z}
+    - name: operator hole diameter
+      stated_mm: 22.3
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Dimensions front view (ø22.3) and Mounting Hole Dimensions table, FB1 shape (ø22.3)"
+      measure: {cyl_d: {near: [-7.885, -7.885, 58.0], axis: [0, 0, 1]}}
+    - name: anti-rotation notch width, +Y notch
+      stated_mm: 3.2
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, Mounting Hole Dimensions table, FB1 shape: 3.2"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[-1.6, 12.0, 58.0], [1.6, 12.0, 58.0]]}}
+    - name: anti-rotation notch width, +X notch
+      stated_mm: 3.2
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, Mounting Hole Dimensions table, FB1 shape: 3.2"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[12.0, -1.6, 58.0], [12.0, 1.6, 58.0]]}}
+    - name: hole center to the end of the +Y notch
+      stated_mm: 13.0
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, Mounting Hole Dimensions table, FB1 shape: 13"
+      measure: {plane_pos: {normal: [0, 1, 0], near: [0.0, 13.0, 58.0]}}
+    - name: hole center to the end of the +X notch
+      stated_mm: 13.0
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, Mounting Hole Dimensions table, FB1 shape: 13"
+      measure: {plane_pos: {normal: [1, 0, 0], near: [13.0, 0.0, 58.0]}}
+    - name: side knockout diameter, top wall
+      stated_mm: 21.3
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Dimensions, FB1W-111Y/Z top view: 2-ø21.3 Knockout"
+      measure: {cyl_d: {near: [0.0, 37.6, 7.35], axis: [0, 1, 0]}}
+    - name: side knockout diameter, bottom wall
+      stated_mm: 21.3
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Dimensions, FB1W-111Y/Z top view: 2-ø21.3 Knockout"
+      measure: {cyl_d: {near: [0.0, -37.6, 7.35], axis: [0, 1, 0]}}
+    - name: side knockout center from the wall face, top wall
+      stated_mm: 18.0
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Dimensions, FB1W-111Y/Z top view: 18"
+      measure: {axis_radius: {near: [0.0, 37.6, 7.35], about: [0, 1, 0]}}
+    - name: side knockout center from the wall face, bottom wall
+      stated_mm: 18.0
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Dimensions, FB1W-111Y/Z top view: 18"
+      measure: {axis_radius: {near: [0.0, -37.6, 7.35], about: [0, 1, 0]}}
+    - name: rear knockout diameter
+      stated_mm: 14.0
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Back Dimensions, 76mm (FB1): ø14 Knockout"
+      measure: {cyl_d: {near: [-8.5, 21.0, 0.75], axis: [0, 0, 1]}}
+    - name: rear knockout center from the box center (15.5 across, 21 up)
+      stated_mm: 26.101
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Back Dimensions, 76mm (FB1): 15.5 and 21"
+      note: "26.101 = hypot(15.5, 21), both printed from the box center; check_dimensions.py has no primitive for one coordinate of a hole axis"
+      measure: {axis_radius: {near: [-8.5, 21.0, 0.75], about: [0, 0, 1]}}
+    - name: front-mounting hole diameter, hole at (31, 20.5)
+      stated_mm: 4.6
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Back Dimensions, 76mm (FB1): 2-ø4.6 (2-Front Mounting Holes)"
+      measure: {cyl_d: {near: [33.3, 20.5, 1.5], axis: [0, 0, 1]}}
+    - name: front-mounting hole diameter, hole at (-31, -20.5)
+      stated_mm: 4.6
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Back Dimensions, 76mm (FB1): 2-ø4.6 (2-Front Mounting Holes)"
+      measure: {cyl_d: {near: [-28.7, -20.5, 1.5], axis: [0, 0, 1]}}
+    - name: hole columns apart
+      stated_mm: 62.0
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Back Dimensions, 76mm (FB1): 62"
+      measure: {axis_gap: {near: [[33.3, 20.5, 1.5], [-29.35, 20.5, 5.0]], axis: [0, 0, 1]}}
+    - name: outer holes apart vertically (front-mounting hole to M4 hole)
+      stated_mm: 41.0
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Back Dimensions, 76mm (FB1): 41"
+      measure: {axis_gap: {near: [[33.3, 20.5, 1.5], [32.65, -20.5, 5.0]], axis: [0, 0, 1]}}
+    - name: inner M4 holes, 21 apart vertically and 62 across (axis to axis)
+      stated_mm: 65.46
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Back Dimensions, 76mm (FB1): 21 (right of the view) and 62"
+      note: "the two M4 holes 21 apart vertically sit in opposite columns, so the axis distance is hypot(62, 21) = 65.46"
+      measure: {axis_gap: {near: [[32.65, 10.5, 5.0], [-29.35, -10.5, 5.0]], axis: [0, 0, 1]}}
+    - name: M4 rear-mounting hole depth from the back (pad) face
+      stated_mm: 10.0
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, External Back Dimensions, 76mm (FB1): 4-M4 Tapped Holes for Rear Mounting (Depth: 10 mm)"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[34.5, 15.5, 0.0], [31.0, 10.5, 10.0]]}}
+    - name: M4 thread of the rear-mounting holes
+      stated_mm: 4.0
+      source: "IDEC FB datasheet p. 653, External Back Dimensions: 4-M4 Tapped Holes"
+      represented: false
+      why: "thread not modeled: each hole is the ø3.3 M4 tap drill, 10 deep"
+    - name: cover thickness at the operator (switch and pilot device mounting area)
+      stated_mm: 3.0
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, Internal Dimensions section: 3 (Switch & Pilot Device Mounting Area Thickness)"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[-20.0, 0.0, 59.5], [-20.0, 0.0, 56.5]]}}
+    - name: floor thickness
+      stated_mm: 2.0
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, Internal Dimensions section: 2"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0.0, -10.0, 0.5], [0.0, -10.0, 2.5]]}}
+    - name: cover face to the inside of the floor
+      stated_mm: 55.0
+      tol_mm: 0.05
+      source: "IDEC FB datasheet p. 653, Internal Dimensions section: 55 (vector: from the cover's outer face to the inner floor line)"
+      note: >-
+        Conflict inside IDEC's drawing: 55 + 2 (floor) does not close with the 59.5 outside depth of the top view
+        (the model keeps 59.5, its 0.5 pads, 2 floor and 3 cover, so this reads 57.0). Left failing until IDEC's
+        CAD or a measured box settles it.
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[-20.0, 0.0, 59.5], [0.0, -10.0, 2.5]]}}
+    - name: internal mounting space, 45 x D (D = 45 for FB1)
+      stated_mm: 45.0
+      source: "IDEC FB datasheet p. 653, Internal Dimensions plan view and table (FB1: D = 45)"
+      represented: false
+      why: "a dash-dot usable-space outline inside the box, not an edge of the molding"
 validation:
   method: >-
     Orthographic silhouette IoU of build("drawing") against the front, top and back views (20 px/mm, outlines

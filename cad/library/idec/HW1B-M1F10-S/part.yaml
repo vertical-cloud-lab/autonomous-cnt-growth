@@ -35,18 +35,81 @@ reconstruction:
   - {feature: "safety lever lock", value_mm: "4.6 wide (X -4.73 to -0.12), top at Y 25 (published; 26.5 swing envelope), slot 1.54 wide", source: "vector front view", confidence: "medium"}
   - {feature: "contact block side silhouette with latch arms", value_mm: "Y -20.7 to 20.7 (41.4 published), z -15.2 to -49.4 (49.4 published)", source: "vector side view, 69 points", confidence: "high"}
   - {feature: "contact block width and side", value_mm: "19.85 (X -14.7 to 5.15), one block on -X", source: "vector bottom view (page 53); two blocks give the published 29.4", confidence: "high"}
-  - {feature: "mounting frame", value_mm: "□29.6 for two blocks (published); one block X -14.8 to 5.15, z -17 to -12.75", source: "vector front view", confidence: "medium"}
+  - {feature: "mounting frame", value_mm: "□29.6 for two blocks (published); one block X -14.8 to 5.15, Y ±14.8 (□29.6 printed vertically; was -14.45 to 14.0 from the side view, 2026-12-11), z -17 to -12.75", source: "vector front view", confidence: "medium"}
   - {feature: "terminal screws", value_mm: "2 x M3.5 at (-10.4, ±16.8), heads ø6.2 at z -47.6 to -45.3, wire entries top and bottom", source: "vector bottom view; head height estimated", confidence: "medium"}
 fidelity:
-  - {feature: "bezel diameter (side view)", drawing_mm: 29, model_mm: 29, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "button diameter (front view)", drawing_mm: 23.6, model_mm: 23.6, diff_mm: -0, diff_pct: -0, uncertainty_mm: 0.05}
-  - {feature: "panel front face to bezel front (side view)", drawing_mm: 13, model_mm: 13, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "panel front face to the rear of one tier of contact blocks (side view)", drawing_mm: 49.4, model_mm: 49.4, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "contact block height (side and front views)", drawing_mm: 41.4, model_mm: 41.4, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "width of two contact blocks side by side (front view)", drawing_mm: 29.4, model_mm: 29.4, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "square 29.6 (front view; the blocks' mounting frame, two blocks)", drawing_mm: 29.6, model_mm: 29.6, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "button axis to the top of the safety lever lock (front view)", drawing_mm: 25, model_mm: 25, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
-  - {feature: "panel cutout (IDEC) and the barrel that passes through it", drawing_mm: "cutout ø22.3", model_mm: "barrel ø22.00", diff_mm: null, diff_pct: null, uncertainty_mm: 0.05, note: "clearance 0.15 mm a side; not a matched pair"}
+  bezel_diameter_side_view: {feature: "bezel diameter (side view)", drawing_mm: 29, model_mm: 29, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  button_diameter_front_view: {feature: "button diameter (front view)", drawing_mm: 23.6, model_mm: 23.6, diff_mm: -0, diff_pct: -0, uncertainty_mm: 0.05}
+  panel_front_face_to_bezel_front: {feature: "panel front face to bezel front (side view)", drawing_mm: 13, model_mm: 13, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  panel_front_face_to_the_rear: {feature: "panel front face to the rear of one tier of contact blocks (side view)", drawing_mm: 49.4, model_mm: 49.4, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  contact_block_height_side_and_front: {feature: "contact block height (side and front views)", drawing_mm: 41.4, model_mm: 41.4, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  width_of_two_contact_blocks_side: {feature: "width of two contact blocks side by side (front view)", drawing_mm: 29.4, model_mm: 29.4, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  square_29_6_front_view_the: {feature: "square 29.6 (front view; the blocks' mounting frame, two blocks)", drawing_mm: 29.6, model_mm: 29.6, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  button_axis_to_the_top_of: {feature: "button axis to the top of the safety lever lock (front view)", drawing_mm: 25, model_mm: 25, diff_mm: 0, diff_pct: 0, uncertainty_mm: 0.05}
+  panel_cutout_idec_and_the_barrel: {feature: "panel cutout (IDEC) and the barrel that passes through it", drawing_mm: "cutout ø22.3", model_mm: "barrel ø22.00", diff_mm: null, diff_pct: null, uncertainty_mm: 0.05, note: "clearance 0.15 mm a side; not a matched pair"}
+  dimension_checks:   # issue 48 item 3: every dimension IDEC's drawing states, measured on build("drawing") by cad/library/check_dimensions.py
+    - name: bezel diameter
+      stated_mm: 29.0
+      tol_mm: 0.05
+      source: "IDEC HW series catalog 2019 (DigiKey copy), catalog p. 685 (PDF p. 52), Dimensions, Flush (HW1B-M1, -A1), side view: ø29"
+      measure: {cyl_d: {near: [14.5, 0.0, 3.45], axis: [0, 0, 1]}}
+    - name: button diameter
+      stated_mm: 23.6
+      tol_mm: 0.05
+      source: "IDEC HW catalog p. 685, Flush (HW1B-M1, -A1), front view: ø23.6"
+      measure: {cyl_d: {near: [11.8, 0.0, 11.6], axis: [0, 0, 1]}}
+    - name: panel front face to the bezel front
+      stated_mm: 13.0
+      tol_mm: 0.05
+      source: "IDEC HW catalog p. 685, Flush (HW1B-M1, -A1), side view: 13"
+      measure: {plane_pos: {normal: [0, 0, 1], near: [12.8, 0.0, 13.0]}}
+    - name: panel front face to the rear of the contact block (1 or 2 blocks)
+      stated_mm: 49.4
+      tol_mm: 0.05
+      source: "IDEC HW catalog p. 685, Flush (HW1B-M1, -A1), side view: 49.4 (1 or 2 blocks)"
+      measure: {plane_pos: {normal: [0, 0, -1], near: [-4.77, 6.54, -49.4]}}
+    - name: panel front face to the rear of 3 or 4 blocks
+      stated_mm: 69.4
+      source: "IDEC HW catalog p. 685, Flush (HW1B-M1, -A1), side view: 69.4 (3 or 4 blocks)"
+      represented: false
+      why: "this part has one contact block (49.4 applies)"
+    - name: contact block height
+      stated_mm: 41.4
+      tol_mm: 0.05
+      source: "IDEC HW catalog p. 685, Flush (HW1B-M1, -A1), side view: 41.4"
+      measure: {bbox: {axis: y, region: [-20, 10, -30, 30, -49.5, -22]}}
+    - name: width of two contact blocks side by side (twice the -X half; one block is fitted)
+      stated_mm: 29.4
+      tol_mm: 0.05
+      source: "IDEC HW catalog p. 685, Flush (HW1B-M1, -A1), front view: 29.4 (two blocks drawn; vector extension lines 14.70 each side of the axis)"
+      measure: {bbox: {axis: x, region: [-20, 0, -30, 30, -45, -22]}, x2: true}
+    - name: square frame behind the panel, height
+      stated_mm: 29.6
+      tol_mm: 0.05
+      source: "IDEC HW catalog p. 685, Flush (HW1B-M1, -A1), front view: □29.6, dimensioned vertically (vector extension lines 14.80 above and below the axis)"
+      note: "the side view draws this frame 0.3 to 0.9 smaller (y -14.46 to 13.94, traced); the printed □29.6 is kept"
+      measure: {bbox: {axis: y, region: [-14, -5, -20, 20, -15.0, -12.9]}}
+    - name: square frame behind the panel, width (twice the -X half; one block is fitted)
+      stated_mm: 29.6
+      tol_mm: 0.05
+      source: "IDEC HW catalog p. 685, Flush (HW1B-M1, -A1), front view: □29.6 (square; vector outline 14.80 right of the axis)"
+      measure: {bbox: {axis: x, region: [-20, 0, -14, 14, -16.9, -12.9]}, x2: true}
+    - name: button axis to the top of the safety lever lock
+      stated_mm: 25.0
+      tol_mm: 0.05
+      source: "IDEC HW catalog p. 685, Flush (HW1B-M1, -A1), front view: 25"
+      measure: {plane_pos: {normal: [0, 1, 0], near: [-2.4, 25.0, -14.42]}}
+    - name: button axis to the top of the safety lever lock's swing
+      stated_mm: 26.5
+      source: "IDEC HW catalog p. 685, Flush (HW1B-M1, -A1), front view: 26.5"
+      represented: false
+      why: "the swing envelope of the lever (phantom outline); the model draws the lever at rest (25)"
+    - name: panel thickness the operator is drawn for (IDEC accepts 0.8 to 6)
+      stated_mm: 3.4
+      tol_mm: 2.6
+      source: "IDEC HW catalog p. 685, Flush (HW1B-M1, -A1), side view: Panel Thickness 0.8 to 6 (midpoint and half range)"
+      note: "measured as the locking ring's front face, which sits on the panel's back (PANEL_T = 3.0, the FB1W-111Z cover)"
+      measure: {plane_pos: {normal: [0, 0, -1], near: [12.5, 0.0, -3.0]}}
 validation:
   method: >-
     Orthographic silhouette IoU of build("drawing") against each drawing view (rasterized at 20 px/mm, outlines
