@@ -145,7 +145,10 @@ should cite or reuse these files rather than re-digitize the same figures:
     1120 C), so 16 frames at 1 Hz. Stops forced by cutting the gas or cooling the substrate take 12
     to 27 s (Bedewy 2009). The digitized traces are sampled every 2 to 3 s, so a sharper true stop
     would not show in them.
-  - The fastest rate in any curve is 19.9 um/s, so the top moves at most 20 um between frames.
+  - The fastest rate in any digitized curve is 13.2 um/s (Plata 2009, preheat 1200 C), and the
+    fastest tabulated average is 18.9 um/s (Meshot 2009, 875/1120 C), so the top moves at most about
+    20 um between frames. (An earlier 19.9 um/s for the Meshot 2008 Tp 1120 C trace came from
+    the trace following the edge of an overlapping curve; it was removed after the batch 4 recheck.)
   - 2 um is under 1 % of every published terminal height except the shortest Hart 2006 forest
     (109 um: 1.8 %). For forests under 200 um, the 2 um floor is coarser than the "1 % of final
     height" basis in REQ-401's source.

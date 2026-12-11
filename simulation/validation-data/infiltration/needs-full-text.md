@@ -9,12 +9,16 @@ an open copy behind a bot check). Each item says exactly what to take. Run 10 he
 1. **Becker A, Huettinger KJ**, "Chemistry and kinetics of chemical vapor deposition of pyrocarbon - II.
    Pyrocarbon deposition from ethylene, acetylene and 1,3-butadiene in the low temperature regime",
    Carbon 36, 177-199 (1998), https://doi.org/10.1016/S0008-6223(97)00175-9.
-   Needed, for ethylene only: (a) the temperature range, pressures, residence times and A/V values
+   Lacroix 2009 (thesis, p. 22; secondary) says these runs were at 1000 C and that the rate rose with
+   residence time. Needed, for ethylene only: (a) the temperature range, pressures, residence times and A/V values
    of the experiments (and whether A/V is per free volume); (b) the figures or tables of deposition
    rate against residence time at each temperature and ethylene pressure (digitize, keep the units);
    (c) the activation energy and the reaction order the paper states, and the "zero residence time"
    rates that Li et al. 2008 fitted (`pyc_deposition_rate_ethylene_compiled.csv`, rows Li2008:
    A = 72.4 m/s, EA = 155 kJ/mol). This is the primary source of the ethylene surface kinetics.
+   Norinaga and Deutschmann 2007 (Ind. Eng. Chem. Res. 46, 3547, p. 3547) describe the Becker-Huettinger
+   model as lumped C2, C4 and C6 species with first-order deposition and seven parameters (five
+   adjustable rate constants) fitted to deposition rate against residence time; take those constants too.
 2. **Norinaga K, Huettinger KJ**, "Kinetics of surface reactions in carbon deposition from light
    hydrocarbons", Carbon 41, 1509-1514 (2003), https://doi.org/10.1016/S0008-6223(03)00097-6.
    Needed: the measured deposition rates (deposit weights) from ethylene at 900 C, 2-15 kPa,
@@ -62,4 +66,24 @@ an open copy behind a bot check). Each item says exactly what to take. Run 10 he
    densification and carbon microstructure", Carbon 40, 2529-2545 (2002),
    https://doi.org/10.1016/S0008-6223(02)00206-3. Needed: confirm that the felt densities against
    time in `li2008_methane_cvi_felt_density_vs_time.csv` are these experiments, and add the
-   measured density profiles (layer densities) if tabulated.
+   measured density profiles (layer densities) if tabulated. Li2008 Fig. 7 and Li2007 Fig. 7 reproduce
+   some of them (`li2008_methane_cvi_felt_density_profiles.csv`,
+   `li2007_methane_h2_cvi_felt_density_profiles.csv`); check whether the runs used 20 kPa CH4 with a
+   0.1 s residence time (Li2007) or 22.5 kPa with 0.45 m/s inlet velocity (Li2008), the piece sizes,
+   and the 30 h second-layer value that Li2008 Fig. 7 omits.
+
+## Added late (Run 10 helper, 07:00 UTC)
+
+10. **Li X, Ci L, Kar S, Soldano C, Kilpatrick SJ, Ajayan PM**, "Densified aligned carbon nanotube films
+    via vapor phase infiltration of carbon", Carbon 45, 847-851 (2007),
+    https://doi.org/10.1016/j.carbon.2006.11.010 (priority high for Run 7: carbon CVI of vertically
+    aligned CNT films, the closest precedent to infiltrating a forest; no open copy found). Same group:
+    Kilpatrick S, Cao A, Li X, Renna N, Ajayan P, "Densified vertically-aligned carbon nanotube arrays
+    by chemical vapor infiltration", 2005 International Semiconductor Device Research Symposium,
+    pp. 352-353, https://doi.org/10.1109/ISDRS.2005.1596131. Needed: precursor, temperature, pressure
+    and flows; film height and initial density; density, mass gain or CNT diameter against
+    infiltration time (and temperature if varied), with any depth profile across the film height.
+    The abstract (read on the Harbin Institute of Technology research portal record) says growth and
+    infiltration ran in one CVD/CVI step, and that SEM and microbalance measurements showed the CNT
+    diameter and the film bulk density rising by an order of magnitude, with conformal, partially
+    graphitized pyrolytic carbon and a compressive modulus three orders of magnitude higher.

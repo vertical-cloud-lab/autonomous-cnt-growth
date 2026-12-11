@@ -86,6 +86,8 @@ def metrics(t: np.ndarray, h: np.ndarray) -> dict:
         sl = np.polyfit(t[i:j + 1], h[i:j + 1], 1)[0] if j - i >= 2 else (h[j] - h[i]) / (t[j] - t[i])
         rmax = max(rmax, sl)
     tail = t >= t[-1] - 0.10 * (t[-1] - t[0])
+    if tail.sum() < 3:  # a gap in the trace (dropped overlap columns) can leave too few points: use the last three
+        tail = np.arange(len(t)) >= len(t) - 3
     tail_slope = np.polyfit(t[tail], h[tail], 1)[0] if tail.sum() >= 3 else np.nan
     plateau = bool(np.isfinite(tail_slope) and tail_slope < 0.10 * rmax)
     return dict(H_f_um=hf, t02_s=t02, t98_s=t98, growth_s=tg, stop_s=t98 - t80, rate_max_um_s=rmax,

@@ -4,7 +4,7 @@
 # source: J. Li, M. Bedewy, A. Orbaek White, E. S. Polsen, S. Tawfick, A. J. Hart, J. Phys. Chem. C 120, 11277-11287 (2016)
 # doi: 10.1021/acs.jpcc.6b02878
 # access: oa (author's final manuscript, MIT DSpace, http://hdl.handle.net/1721.1/119379)
-# location: Fig. 3b, PDF p. 5 (journal p. 11280)
+# location: Fig. 3b, PDF p. 5 of the author manuscript (no journal page numbers printed; the article is pp. 11277-11287 per Crossref)
 # extraction: digitized-raster (curve traced as mean dark-pixel row per column; axes fitted on 7-9 major ticks, max residual 1.4 in axis units; resampled every 1 s to 40 s, then every 5 s; script digitize_li2016.py)
 # uncertainty: reading +/-3 C and +/-0.3 s; thermocouple on the boat, not on the catalyst surface
 # verified: Run 10 growth helper (Fork B), 2026-12-11: full text read; the text gives a rise from 50 to 550 C during insertion and a further 100 s to reach the 775 C set point, and nucleation at 650-700 C; the digitized curve passes 550 C near t = 0 and is within 10 C of 775 C by about 100 s

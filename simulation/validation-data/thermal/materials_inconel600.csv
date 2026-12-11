@@ -1,9 +1,9 @@
 # dataset: materials_inconel600
 # title: INCONEL alloy 600 (UNS N06600) thermal conductivity, specific heat, mean CTE, resistivity, Young's and shear modulus, Poisson's ratio and emissivity against temperature
 # serves: Run 1 (thermal FEA: heater and thermocouple sheaths, any Inconel hardware in the cell); Run 5 (power and heat budget)
-# source: Special Metals Corporation, INCONEL alloy 600 technical bulletin, publication SMC-027 (web revision dated Sept 2008), Tables 2-5, p. 2
+# source: Special Metals Corporation, INCONEL alloy 600 technical bulletin, publication SMC-027 (web revision dated Sept 2008), Tables 2-5, pp. 1-2 (Table 2 on p. 1, Tables 3-5 on p. 2)
 # doi: https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-600.pdf
-# location: Table 2 (physical constants), Table 3 (thermal properties, SI rows), Table 4 (modulus of elasticity, SI rows), Table 5 (emissivity), p. 2
+# location: Table 2 (physical constants, p. 1; no data column comes from it), Table 3 (thermal properties, SI rows), Table 4 (modulus of elasticity, SI rows), Table 5 (emissivity), p. 2
 # access: vendor-page (maker's PDF, fetched 2026-12-11)
 # extraction: table-transcribed (SI rows as printed by the maker; no unit conversion by us)
 # uncertainty: transcription exact; the maker states no uncertainty; typical-value tables, not minimums; lot-to-lot spread of a few percent is usual for k and E

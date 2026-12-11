@@ -135,7 +135,7 @@ def main():
             "# title: CNT forest height vs growth time (C2H4/H2/He, Fe/Al2O3, 775 C, 1 atm, rapid sample insertion): quasi-linear growth and abrupt termination at 20-30 min, with the first-minute inset",
             "# serves: Run 9 (population and collective termination models; nucleation delay during the insertion heat-up); Run 2 and Run 3 (1 atm tube-furnace C2H4 baseline)",
         ] + common + [
-            "# location: Fig. 3a and its inset, PDF p. 5 (journal p. 11280); text p. 6 of the PDF (Results, height kinetics)",
+            "# location: Fig. 3a and its inset, PDF p. 5 of the author manuscript (no journal page numbers printed; the article is pp. 11277-11287 per Crossref); text p. 6 of the PDF (Results, height kinetics)",
             f"# extraction: digitized-raster (embedded 1385x1055 px figure image; axes fitted on 5-7 major ticks each, max residual {max(ry, rx):.2g} (main) and {max(iry, irx):.2g} (inset) in axis units; filled-square marker centroids after a 5x5 binary opening; script digitize_li2016.py)",
             "# uncertainty: marker centroid +/-1 px = +/-6 um and +/-0.06 min (main), +/-0.2 um and +/-0.25 s (inset); no error bars shown; one run per time point",
             "# verified: Run 10 growth helper (Fork B), 2026-12-11: full text read; the text states first forest at 15 s, nonlinear growth 0-60 s, quasi-linear to 20 min, termination between 20 and 30 min, and 1.93 mm average height after 30 min; the digitized 30 min point matches",
@@ -155,7 +155,7 @@ def main():
             "# title: Quartz-boat temperature vs time after rapid insertion into a 775 C tube furnace (thermocouple on the boat), the heat-up that precedes CNT nucleation",
             "# serves: Run 9 (nucleation-delay and heat-up term in growth models); thermal runs (sample heat-up transient in a hot-wall tube)",
         ] + common + [
-            "# location: Fig. 3b, PDF p. 5 (journal p. 11280)",
+            "# location: Fig. 3b, PDF p. 5 of the author manuscript (no journal page numbers printed; the article is pp. 11277-11287 per Crossref)",
             f"# extraction: digitized-raster (curve traced as mean dark-pixel row per column; axes fitted on 7-9 major ticks, max residual {max(bry, brx):.2g} in axis units; resampled every 1 s to 40 s, then every 5 s; script digitize_li2016.py)",
             "# uncertainty: reading +/-3 C and +/-0.3 s; thermocouple on the boat, not on the catalyst surface",
             "# verified: Run 10 growth helper (Fork B), 2026-12-11: full text read; the text gives a rise from 50 to 550 C during insertion and a further 100 s to reach the 775 C set point, and nucleation at 650-700 C; the digitized curve passes 550 C near t = 0 and is within 10 C of 775 C by about 100 s",

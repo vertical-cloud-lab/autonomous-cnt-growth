@@ -4,7 +4,7 @@
 # source: J. Li, M. Bedewy, A. Orbaek White, E. S. Polsen, S. Tawfick, A. J. Hart, J. Phys. Chem. C 120, 11277-11287 (2016)
 # doi: 10.1021/acs.jpcc.6b02878
 # access: oa (author's final manuscript, MIT DSpace, http://hdl.handle.net/1721.1/119379)
-# location: Fig. 3a and its inset, PDF p. 5 (journal p. 11280); text p. 6 of the PDF (Results, height kinetics)
+# location: Fig. 3a and its inset, PDF p. 5 of the author manuscript (no journal page numbers printed; the article is pp. 11277-11287 per Crossref); text p. 6 of the PDF (Results, height kinetics)
 # extraction: digitized-raster (embedded 1385x1055 px figure image; axes fitted on 5-7 major ticks each, max residual 1.7 (main) and 0.022 (inset) in axis units; filled-square marker centroids after a 5x5 binary opening; script digitize_li2016.py)
 # uncertainty: marker centroid +/-1 px = +/-6 um and +/-0.06 min (main), +/-0.2 um and +/-0.25 s (inset); no error bars shown; one run per time point
 # verified: Run 10 growth helper (Fork B), 2026-12-11: full text read; the text states first forest at 15 s, nonlinear growth 0-60 s, quasi-linear to 20 min, termination between 20 and 30 min, and 1.93 mm average height after 30 min; the digitized 30 min point matches

@@ -32,11 +32,11 @@ the definitions are in the script's docstring. Agent-derived, for the hand-offs 
 | Plata 2009 thesis | preheat 920 C | 1975 | 612 | 3.84 | False | 114 | 612 |  | 0.10 |
 | Plata 2009 thesis | preheat 970 C | 1512 | 282 | 7.25 | True | 84 | 282 | 84 | 0.13 |
 | Plata 2009 thesis | preheat 1040 C | 541 | 66 | 12.62 | False | 24 | 66 |  | 0.37 |
-| Plata 2009 thesis | preheat 1200 C | 522 | 60 | 13.22 | False | 18 | 60 |  | 0.38 |
-| Meshot 2008 | Tp 1010 C, Ts 825 C | 1528 | 314 | 6.30 | True | 82 | 314 | 82 | 0.13 |
-| Meshot 2008 | Tp 1040 C, Ts 825 C | 1188 | 204 | 8.38 | True | 72 | 204 | 72 | 0.17 |
-| Meshot 2008 | Tp 1070 C, Ts 825 C | 747 | 96 | 12.94 | True | 32 | 96 | 32 | 0.27 |
-| Meshot 2008 | Tp 1120 C, Ts 825 C | 554 | 60 | 19.94 | True | 16 | 60 | 16 | 0.36 |
+| Plata 2009 thesis | preheat 1200 C | 522 | 60 | 13.22 | True | 18 | 60 | 18 | 0.38 |
+| Meshot 2008 | Tp 1010 C, Ts 825 C | 1528 | 312 | 6.33 | True | 78 | 312 | 78 | 0.13 |
+| Meshot 2008 | Tp 1040 C, Ts 825 C | 1188 | 202 | 7.87 | True | 68 | 202 | 68 | 0.17 |
+| Meshot 2008 | Tp 1070 C, Ts 825 C | 747 | 84 | 11.45 | True | 32 | 84 | 32 | 0.27 |
+| Meshot 2008 | Tp 1120 C, Ts 825 C | 554 | 56 | 12.49 | True | 16 | 56 | 16 | 0.36 |
 | Bedewy 2009 | self-termination | 1476 | 312 | 6.45 | True | 78 | 312 | 78 | 0.14 |
 | Bedewy 2009 | gas-induced termination | 805 | 132 | 7.81 | True | 27 | 132 | 27 | 0.25 |
 | Bedewy 2009 | temperature-induced termination | 493 | 66 | 8.57 | True | 12 | 66 | 12 | 0.41 |
@@ -46,9 +46,9 @@ the definitions are in the script's docstring. Agent-derived, for the hand-offs 
 | Meshot 2020 | Fig. 6b Fe/Mo | 768 | 12000 | 0.12 | True | 1200 | 12000 | 1200 | 0.26 |
 
 - Meshot 2009 (no curves; summary table): fastest average rate 18.9 um/s at Ts/Tp 875/1120 C with terminal height 0.45 mm, so about 24 s of growth, 24 frames at 1 Hz; shortest lifetime 1.1 min (66 frames) at Ts/Tp 875/1120 C.
-- Curves: 36; ending in a plateau: 13.
+- Curves: 36; ending in a plateau: 14.
 - Shortest growth time among the curves: 45 s; fewest frames in a stop that ends in a plateau: 12; largest share of H_f that 2 um represents: 9.60 %.
-- Fastest rate among the curves: 19.94 um/s (Meshot 2008, Tp 1120 C, Ts 825 C), so the forest top moves at most that far between 1 Hz frames.
+- Fastest rate among the curves: 13.22 um/s (Plata 2009 thesis, preheat 1200 C), so the forest top moves at most that far between 1 Hz frames.
 
 ## B. REQ-302: where the preheat optimum falls, and the residence time behind it
 
@@ -71,9 +71,9 @@ growth rate across the preheat temperatures tested.
 Sensitivity of the terminal height to the preheat above the optimum (Meshot 2008, Ts 825 C), against
 the published run-to-run spread:
 
-- 1010-1040 C: 1.53 to 1.19 mm, 0.73 % of the lower-Tp height per C
-- 1040-1070 C: 1.19 to 0.76 mm, 1.22 % of the lower-Tp height per C
-- 1070-1120 C: 0.76 to 0.55 mm, 0.54 % of the lower-Tp height per C
+- 1010-1040 C: 1.53 to 1.19 mm, 0.74 % of the lower-Tp height per C
+- 1040-1070 C: 1.19 to 0.75 mm, 1.23 % of the lower-Tp height per C
+- 1070-1120 C: 0.75 to 0.55 mm, 0.52 % of the lower-Tp height per C
 - run-to-run height CV, Oliver 2013 (RSI): 15 % (automated tube furnace (Robofurnace), n = 26); 31 % (manual tube furnace (data of Oliver et al. 2013 ACS Nano), n = not given)
 
 ## C. REQ-501 and REQ-505: stress each REQ-504 punch reaches, against published stresses

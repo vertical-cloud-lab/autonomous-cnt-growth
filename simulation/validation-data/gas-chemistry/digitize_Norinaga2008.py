@@ -125,6 +125,7 @@ ser = {
     1273: ("open", ((Hh >= 345) | (Hh < 12)) & (Ss > 0.25) & (Vv >= 0.72)),
     1373: ("open", (Hh >= 135) & (Hh < 192) & (Ss > 0.2) & (Vv > 0.3)),
 }
+# z comes from this common list of hand-set pixel columns, not from each marker's own center (+/-2 mm; batch 4 recheck)
 pos = [64.5, 72, 105, 147, 180, 196, 213, 221, 238, 260, 283, 306, 329, 345, 353, 371, 387, 420, 461, 494, 501]
 prof = {}
 for Ti, (kind, m) in ser.items():

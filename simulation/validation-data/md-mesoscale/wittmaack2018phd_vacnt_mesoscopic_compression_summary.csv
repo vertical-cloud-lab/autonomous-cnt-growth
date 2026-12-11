@@ -47,15 +47,15 @@ FA (Ch. 4),relaxation after each unloading in cyclic tests,7.6,ns,p. 82 (Fig. 4.
 FA (Ch. 5),CNT length,2000,nm,p. 95,"2,498 CNTs on 0.64 x 0.64 um2; 2-nm segments; 2,500,498 nodes"
 FA (Ch. 5),number of nodes,2500498,-,p. 95,
 FA (Ch. 5),density,0.02,g/cm3,p. 95,all Ch. 5 samples
-FA (Ch. 5),maximum initial inclination,12,deg,Table 5.1 p. 97,
-FA (Ch. 5),mean tilt of CNT segments,17.6,deg,Table 5.1 p. 97,
-FA (Ch. 5),mean bundle size,42,CNTs,Table 5.1 p. 97,
-FA (Ch. 5),maximum bundle size,163,CNTs,Table 5.1 p. 97,
-FA (Ch. 5),Herman orientation factor,0.82,-,Table 5.1 p. 97,
-FB (Ch. 5),maximum initial inclination,0.6,deg,Table 5.1 p. 97,0.6-um CNTs on 0.60 x 0.60 um2
-FB (Ch. 5),mean bundle size,28,CNTs,Table 5.1 p. 97,HOF 0.95
-FC (Ch. 5),maximum initial inclination,12,deg,Table 5.1 p. 97,mean bundle 22; HOF 0.82
-FD (Ch. 5),maximum initial inclination,27,deg,Table 5.1 p. 97,mean bundle 10; HOF 0.72
+FA (Ch. 5),maximum initial inclination,12,deg,Table 5.1 printed p. 98 (PDF p. 119),
+FA (Ch. 5),mean tilt of CNT segments,17.6,deg,Table 5.1 printed p. 98 (PDF p. 119),
+FA (Ch. 5),mean bundle size,42,CNTs,Table 5.1 printed p. 98 (PDF p. 119),
+FA (Ch. 5),maximum bundle size,163,CNTs,Table 5.1 printed p. 98 (PDF p. 119),
+FA (Ch. 5),Herman orientation factor,0.82,-,Table 5.1 printed p. 98 (PDF p. 119),
+FB (Ch. 5),maximum initial inclination,0.6,deg,Table 5.1 printed p. 98 (PDF p. 119),0.6-um CNTs on 0.60 x 0.60 um2
+FB (Ch. 5),mean bundle size,28,CNTs,Table 5.1 printed p. 98 (PDF p. 119),HOF 0.95
+FC (Ch. 5),maximum initial inclination,12,deg,Table 5.1 printed p. 98 (PDF p. 119),mean bundle 22; HOF 0.82
+FD (Ch. 5),maximum initial inclination,27,deg,Table 5.1 printed p. 98 (PDF p. 119),mean bundle 10; HOF 0.72
 FA (Ch. 5),indenter velocity,50,m/s,p. 96,strain rate 2.5e7 1/s (2 um) and 8.3e7 1/s (0.6 um)
 FA (Ch. 5),simulated time for compression to 0.9 strain at 50 m/s,36,ns,p. 96,
 FA (Ch. 5),CPU hours for that compression,1200000,CPU h,p. 96,Comet supercomputer

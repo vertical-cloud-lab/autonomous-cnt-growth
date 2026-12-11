@@ -9,8 +9,9 @@ Reads the CSVs in this folder's parent (simulation/validation-data/) and writes 
    (Hart 2006 thesis, Plata 2009 thesis, Meshot 2008, Bedewy 2009, Li 2016, Meshot 2020).
 2. preheat_effect.png: (a) growth rate relative to each study's lowest preheat, (b) terminal height,
    both against the gas preheat temperature (Nessim 2009 thesis, Plata 2009, Meshot 2008 and 2009).
-3. modulus_vs_density.png: modulus against density for as-grown, densified and carbon-infiltrated
-   forests (Cebeci 2014, Yaglioglu 2007, Sypherd 2019), with E ~ rho^2 and rho^3 guides.
+3. modulus_vs_density.png: modulus against density for as-grown, densified, carbon-infiltrated and
+   ceramic-coated forests (Cebeci 2014, Yaglioglu 2012, Sypherd 2019, Brieland-Shoultz 2014), with
+   E ~ rho^2 and rho^3 guides; color encodes the treatment and marker shape the source.
 
 Colors: the dataviz skill's reference palette (categorical slots 1-3 validated all-pairs; the blue
 ordinal ramp validated with --ordinal), recessive grid and axes, direct labels plus legends.
@@ -182,22 +183,31 @@ def preheat_effect(out: Path) -> None:
 
 # --------------------------------------------------------------------------------------------
 def modulus_vs_density(out: Path) -> None:
-    fig, ax = plt.subplots(figsize=(7.2, 5.0), constrained_layout=True)
+    # Color encodes the treatment (three slots, validated all-pairs for a scatter): as grown or
+    # mechanically densified, carbon-infiltrated, ceramic-coated. Marker shape encodes the source.
+    fig, ax = plt.subplots(figsize=(7.4, 5.2), constrained_layout=True)
     ce = read("forest-mechanics/cebeci2014_modulus_vs_volume_fraction.csv")
     for ind, mk in [("spherical", "o"), ("Berkovich", "^")]:
         d = ce[ce.indenter == ind]
         ax.errorbar(d.density_g_cm3, d.modulus_MPa, yerr=d.modulus_sd_MPa, fmt=mk, ms=6.5,
                     color=CAT[0], mec="white", mew=0.8, ecolor=CAT[0], elinewidth=1,
-                    label=f"Cebeci 2014: as-grown 1 vol. % and densified, axial, {ind} tip")
-    fm = read("forest-mechanics/forest_mechanics_compiled.csv")
-    y7 = fm[(fm.source_key == "Yaglioglu2007") & fm.density_g_cm3.notna()]
-    ax.plot(y7.density_g_cm3, y7.modulus_MPa, "s", ms=6.5, color=CAT[1], mec="white", mew=0.8,
-            label="Yaglioglu 2007: as-grown columns, axial compression")
+                    label=f"Cebeci 2014: as grown (1 vol. %) and densified, axial, {ind} tip")
+    yg = read("forest-mechanics/yaglioglu2012_fixed_vs_floating_catalyst.csv")
+    lo = (yg.modulus_MPa - yg.modulus_low_MPa).fillna(0)
+    hi = (yg.modulus_high_MPa - yg.modulus_MPa).fillna(0)
+    ax.errorbar(yg.density_kg_m3 / 1000, yg.modulus_MPa, yerr=[lo, hi], fmt="s", ms=6.5, color=CAT[0],
+                mec="white", mew=0.8, ecolor=CAT[0], elinewidth=1,
+                label="Yaglioglu 2012: as grown, fixed and floating catalyst, column compression")
     sy = read("infiltration/sypherd2019_infiltration_matrix.csv")
     sy = sy[sy.density.notna() & sy.modulus.notna()]
     # means only: the printed SDs are unreliable (several exceed their means; see the CSV header)
     ax.plot(sy.density / 1000, sy.modulus * 1000, "D", ms=5.5, color=CAT[2], mec="white", mew=0.6,
             label="Sypherd 2019: carbon-infiltrated (BYU), bending (means)")
+    bs = read("forest-mechanics/brieland2014_ald_modulus_strength_vs_density.csv")
+    for coated, col, lab in [("no", CAT[0], "Brieland-Shoultz 2014: as grown, micropillar compression"),
+                             ("yes", CAT[1], "Brieland-Shoultz 2014: Al2O3-coated (ALD), micropillar compression")]:
+        d = bs[bs.coated == coated]
+        ax.plot(d.density_kg_m3 / 1000, d.modulus_GPa * 1000, "h", ms=7, color=col, mec="white", mew=0.7, label=lab)
     # guides through the as-grown spherical point
     r0, e0 = 0.017, 8.9
     rr = np.logspace(np.log10(0.006), np.log10(2.0), 50)
@@ -205,19 +215,20 @@ def modulus_vs_density(out: Path) -> None:
         ax.plot(rr, e0 * (rr / r0) ** n, color="#9c9c9c", lw=1, ls=ls)
         ax.annotate(f"E ~ rho^{n}", (xl, e0 * (xl / r0) ** n), fontsize=7, color=INK2,
                     xytext=(-44, 4), textcoords="offset points")
-    ax.annotate("Sypherd 2019 (CI-CNT)", (0.2, 3e3), fontsize=7.5, color=INK2)
+    ax.annotate("Sypherd 2019 (CI-CNT)", (0.6, 4.2e2), fontsize=7.5, color=INK2)
     ax.annotate("Cebeci 2014", (0.0195, 10.5), fontsize=7.5, color=INK2)
-    ax.annotate("Yaglioglu 2007", (0.0085, 1.0), fontsize=7.5, color=INK2)
+    ax.annotate("Yaglioglu 2012", (0.0068, 0.9), fontsize=7.5, color=INK2)
+    ax.annotate("Brieland-Shoultz 2014\n(ALD Al2O3)", (0.5, 2.2e4), fontsize=7.5, color=INK2, ha="right")
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(0.006, 2.5)
     ax.set_ylim(0.5, 1e5)
     ax.set_xlabel("forest density (g/cm3)")
     ax.set_ylabel("modulus (MPa)")
-    ax.set_title("Forest modulus against density: as grown, densified and carbon-infiltrated\n"
+    ax.set_title("Forest modulus against density: as grown, densified, carbon-infiltrated and ceramic-coated\n"
                  "(axial indentation and compression vs transverse bending; guides through Cebeci's 1 vol. %)",
                  fontsize=9)
-    ax.legend(loc="lower right", fontsize=7)
+    ax.legend(loc="lower right", fontsize=6.6)
     fig.savefig(out / "modulus_vs_density.png")
     plt.close(fig)
 

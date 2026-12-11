@@ -32,6 +32,7 @@ FIG2 = dict(page=1, image=0, plot=(111, 30, 906, 609),
                    (105, 1.4), (34, 1.6)],
             legend=(548, 365, 915, 592),
             curves=[(1010, "blue"), (1040, "red"), (1070, "green"), (1120, "black")])
+FULL_RUN, RUN_WIN, CONTACT = 0.75, 15, 3
 FIG5 = dict(page=2, image=1,
             xgrid=[(99, 0), (199.5, 0.2), (300, 0.4), (402, 0.6), (503, 0.8), (605, 1.0), (707, 1.2),
                    (808, 1.4), (910, 1.6)],
@@ -98,7 +99,7 @@ def track(mk, start_row, max_jump=14, max_gap=60):
         best = min(runs, key=lambda q: abs(np.mean(q) - last))
         if abs(np.mean(best) - last) <= max_jump + 3 * gap:
             last = float(np.mean(best))
-            pts.append((j, last))
+            pts.append((j, last, len(best), best[0], best[-1]))
             gap = 0
         else:
             gap += 1
@@ -120,17 +121,32 @@ def fig2(pdf, dt=2.0):
     for p, _ in FIG2["ygrid"]:
         gridfree[max(int(p) - y0 - 3, 0):int(p) - y0 + 4, :] = False
     row0 = -ay_ / by_ - y0
-    out = {}
+    out, dropped = {}, {}
+    masks = {col: hue_mask(sub, col) & (gridfree if col == "black" else True) for _, col in FIG2["curves"]}
     for Tp, col in FIG2["curves"]:
-        mk = hue_mask(sub, col)
-        if col == "black":
-            mk &= gridfree
+        mk = masks[col]
+        others = np.zeros_like(mk)
+        for c2, m2 in masks.items():
+            if c2 != col:
+                others |= m2
         pts = track(mk, row0)
-        xy = np.array([(ax_ + bx_ * (c + x0), ay_ + by_ * (r + y0)) for c, r in pts])
+        # A column where the line is partly hidden under another curve, or cut by the end of a dash,
+        # shows only an edge or a corner: its run is shorter than the full line there and its center
+        # is biased by up to half a line width (the overlaps found by the independent recheck, batch 4).
+        # Keep a column only if its run is at least FULL_RUN of the median run over +/-RUN_WIN columns.
+        # Also drop a column where another curve touches the run (within CONTACT px above or below).
+        lens = np.array([p[2] for p in pts], float)
+        keep = [n >= FULL_RUN * np.median(lens[max(i - RUN_WIN, 0):i + RUN_WIN + 1])
+                and not others[max(r0 - CONTACT, 0):r1 + CONTACT + 1, c].any()
+                for i, (n, (c, _, _, r0, r1)) in enumerate(zip(lens, pts))]
+        dropped[Tp] = int(len(pts) - sum(keep))
+        pts = [p for p, k in zip(pts, keep) if k]
+        xy = np.array([(ax_ + bx_ * (p[0] + x0), ay_ + by_ * (p[1] + y0)) for p in pts])
         grid = np.arange(0, xy[-1, 0] + 1e-9, dt)
         res = [(t, float(np.median(xy[np.abs(xy[:, 0] - t) <= dt / 2, 1])))
                for t in grid if (np.abs(xy[:, 0] - t) <= dt / 2).any()]
         out[Tp] = np.array(res)
+    print("columns dropped as partial runs:", dropped, file=sys.stderr)
     return out, (rx, ry, abs(bx_), abs(by_))
 
 
@@ -170,12 +186,12 @@ def main():
         fh.write(HEAD)
         fh.write("# location: Fig. 2 (top panel), p. 113107-2; average rates in the text, p. 113107-2\n"
                  "# extraction: digitized-raster (embedded figure image, 932 x 1395 px; axes calibrated on the axis lines and the dotted grid lines at 50 s and 0.2 mm steps; curves by hue mask and tracking; script digitize_meshot2008.py)\n"
-                 f"# uncertainty: calibration residual {rx:.2f} s and {ry*1000:.1f} um; one pixel = {px:.2f} s x {py*1000:.1f} um; line width about 8 px (+/-4 px, about +/-0.01 mm); the 1040 and 1070 C curves are dashed, so points are missing in the gaps; the first 20-40 s of all curves overlap\n"
-                 "# verified: Run 10 growth helper, 2026-12-11: full text read (3 pp.); conditions from p. 113107-1; the text gives average growth rates before termination of 4.7, 6.0, 7.2 and 8.5 um/s at Tp = 1010, 1040, 1070, 1120 C (p. 113107-2), compared with the digitized curves in README.md\n"
+                 f"# uncertainty: calibration residual {rx:.2f} s and {ry*1000:.1f} um; one pixel = {px:.2f} s x {py*1000:.1f} um; line width about 8 px (+/-4 px, about +/-0.01 mm); the 1040 and 1070 C curves are dashed, so points are missing in the gaps; the first 20-40 s of all curves overlap. A pixel column is used only if the curve's run there is at least 75 % of the local median run and no other curve comes within 3 px: where a line is cut by a dash end or runs under another curve, only an edge or a corner shows, and the independent recheck (batch 4) found the unfiltered trace off by up to 0.04 mm there (for example Tp 1010 C at 238-244 s under the dashed 1040 C plateau, and 1040 C at 82-86 s under the 1120 C plateau). Those stretches are now gaps; the remaining points agree with the recheck's line-center readings within 0.011 mm\n"
+                 "# verified: Run 10 growth helper, 2026-12-11: full text read (3 pp.); conditions from p. 113107-1; the text gives average growth rates before termination of 4.7, 6.0, 7.2 and 8.5 um/s at Tp = 1010, 1040, 1070, 1120 C (p. 113107-2), compared with the digitized curves in README.md; independent recheck (batch 4, verification/independent_recheck_batch4.md) re-read 15 points in the overlap stretches, after which the overlap filter above was added\n"
                  "# units: preheat_T_C=C; substrate_T_C=C; time_s=s; height_mm=mm\n"
                  "# notes: the lower panel of Fig. 2 (growth rate from numerical differentiation) is not digitized; differentiate these points instead. Fig. 3 fits (Tp = 1040 C) predict 2.9 mm (exponential decay) and > 6 mm (diffusion-limited) versus the measured termination (p. 113107-2).\n"
                  "# use: the reference case for abrupt termination after a slow rate decay; terminal height falls and rate rises with preheat temperature (1.53, 1.19, 0.75, 0.55 mm at 1010-1120 C). A cap rests on the forest (sensor target).\n")
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator="\n")
         w.writerow(["preheat_T_C", "substrate_T_C", "time_s", "height_mm"])
         for Tp, xy in curves.items():
             for t, h in xy:
@@ -195,7 +211,7 @@ def main():
                  "# units: distance_above_substrate_mm=mm; hermans_orientation=-\n"
                  "# notes: distance 0 = substrate (last-grown material, bottom of the forest); the top of the forest (first-grown crust) is at about 1.6 mm, consistent with the 1.53 mm terminal height of the Tp = 1010 C curve in Fig. 2. Hermans parameter 1 = perfect vertical alignment, 0 = random.\n"
                  "# use: alignment profile through a self-terminated forest: low at the top crust, about 0.45-0.50 in the bulk, abrupt drop in the bottom 0.1 mm.\n")
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator="\n")
         w.writerow(["distance_above_substrate_mm", "hermans_orientation"])
         for x, y, _ in pts:
             w.writerow([f"{x:.3f}", f"{y:.4f}"])

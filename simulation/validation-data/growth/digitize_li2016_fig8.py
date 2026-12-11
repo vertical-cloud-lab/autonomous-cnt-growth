@@ -143,13 +143,13 @@ def main():
             "# title: CNT forest height and volumetric density vs growth time at four moisture levels during growth (C2H4/H2/He, Fe/Al2O3, 775 C, 1 atm): growth to termination near 20 min and density decay",
             "# serves: Run 9 (population and collective termination models: height and density decay from the same samples; effect of water on rate but not lifetime); Run 7 (forest density vs time); Run 2 and Run 3 (water level as a growth input)",
         ] + common + [
-            "# location: Fig. 8b (height) and Fig. 8d (density), PDF p. 9; text PDF pp. 9-10 (journal pp. 11284-11285)",
+            "# location: Fig. 8b (height) and Fig. 8d (density), PDF p. 9; text PDF pp. 9-10 of the author manuscript (the manuscript prints no journal page numbers; the article is pp. 11277-11287 per Crossref)",
             "# extraction: digitized-raster (embedded 1381x1048 px figure image; axes fitted through 6-10 labeled major ticks each, max residual 0.6 % of the axis span; marker centroids by color mask after a 3x3 binary opening; legend areas excluded; script digitize_li2016_fig8.py); panel b and d points of the same sample are merged on time",
             "# uncertainty: marker centroid +/-1 px = +/-4 um height, +/-0.2 ug/mm3 density, +/-0.1 min; partly overlapping markers (40/120/450 ppm at 3, 5, 10 and 15 min) can shift by up to +/-3 px (+/-12 um, +/-0.6 ug/mm3); no error bars; one sample per point",
             "# verified: Run 10 growth helper (Fork B), 2026-12-11: full text read; the text states growth rates from a linear fit over the first 20 min, a 30 % rate gain from <15 to 40 ppm, then 8.6 % (40 to 120 ppm) and 5.6 % (120 to 450 ppm), and no change in lifetime or density with moisture; the digitized curves show the same ordering and termination near 20 min",
             cond,
             "# use: moisture_ppm=15 is the baseline marked <15 ppm in the source; density_ug_per_mm3 equals mg/cm3; the <15 ppm series stops at 25 min, the others have a 40 min point after termination",
-            "# notes: reading=manual-occluded-* marks a value read by eye because that marker is hidden under another series' marker (120 ppm at 3 and 5 min and 40 ppm at 10 min in 8b; 120 ppm at 5 and 20 min in 8d); treat those as +/-15 um or +/-1.5 ug/mm3",
+            "# notes: reading=manual-occluded-* marks a value read by eye because that marker is hidden under another series' marker (120 ppm at 3 and 5 min and 40 ppm at 10 min in 8b; 120 ppm at 5 and 20 min in 8d); treat those as +/-15 um or +/-1.5 ug/mm3 The Fig. 8 caption calls panel d the average density of the forests, while the text calls it the differential volumetric density (noted by the batch 4 recheck).",
             "# units: moisture_ppm=ppm; moisture_upper_bound=-; time_min=min; height_um=um; density_ug_per_mm3=ug/mm3; density_g_per_cm3=g/cm3; reading=-",
             "moisture_ppm,moisture_upper_bound,time_min,height_um,density_ug_per_mm3,density_g_per_cm3,reading",
         ] + lines) + "\n")

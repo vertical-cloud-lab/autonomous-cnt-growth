@@ -87,3 +87,11 @@ give both. Neither is an error, but a user comparing the two files should know w
 Run 6's `simulation/forest-mechanics/literature/calibration-data.csv` (rows Pathak2013density) gives
 the same Pathak 2013 numbers: 9.11 MPa (6.4-11.8), 20 rising to 31 MPa, 0.15-0.3 MPa, and recovery
 63.4 / 39.8 % (edge) and 65.6 / 57.9 % (interior), before / after densification.
+
+## Run 7's transcription of the same kinetics table
+
+Run 7's `simulation/infiltration/literature/data-extract.csv` (source_key Li2008) gives Li et al. 2008
+Table 1 as A = 72.4, 13.5 and 4.71e5 m/s, EA = 155.0, 126.0 and 217.0 kJ/mol, k(1368 K) = 8.74e-5,
+2.09e-4 and 2.44e-3 m/s and inhibition constants 1.104, 3.269 and 0.5887 for C2H4, C2H2 and C6H6:
+identical to `infiltration/pyc_deposition_rate_ethylene_compiled.csv` (Run 7 cites the accepted
+manuscript's p. 18, Run 10 the published layout's p. 1099).
