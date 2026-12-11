@@ -35,7 +35,7 @@ Append as items 8 to 10. Renumber if other runs add items first.
 >    - a shutter or a gold-coated or polished shield in front of the glass, opened only to image (it cuts the
 >      glass's heat load; needs a motion feedthrough or a solenoid; no price yet);
 >    - **a sapphire viewport (modeled in the same mount):** the window runs at 54 C with a 4.1 K max-min (treated as
->      gray), and its rim hoop is 1.0 to 6.2 MPa, about 2 % of its 300 MPa strength or less. It heats at most
+>      gray), and its rim hoop is 1.0 to 6.2 MPa (peak 8 MPa at most), under 3 % of its 300 MPa strength. It heats at most
 >      1.9 C/min during the 100 C/min ramp, inside the 2 to 3 C/min rule. It transmits 0.17 to 5.5 um. Sapphire CF
 >      viewports are catalog items (Accu-Glass, 350 C bake); the 4.5 in. size and price are not checked. This
 >      fixes the stress and the ramp without moving parts;
@@ -121,7 +121,7 @@ Add three rows, each with the next free id in the growth block:
 
 ## 7. `.claude/skills/simulation/SKILL.md`, section 3C (pitfalls)
 
-Add two bullets:
+Add three bullets:
 
 > - CalculiX's cavity view factors can fall well short of 1 in concave cavities: 11 % on average on the growth
 >   cell, so 26 % of the heat went to the sink. Check closure with `simulation/thermal-fea/cell/vf_diag.py`.
@@ -130,9 +130,24 @@ Add two bullets:
 >   reciprocity.
 > - Name a mesh include file by the mesh's hash. Run 1 reused a stale `mesh_coarse.inp` after the mesh changed, and
 >   the loads landed on the wrong elements without any error.
+> - A gray cavity model makes a window absorb at every wavelength. For Kodial at a 950 C set point that overstates
+>   the glass's max-min by 8 % (21 % at most), because the hot parts emit little in its clear band. For a sapphire
+>   window it matters more (clear to 5.5 um). `simulation/thermal-fea/cell/glass_sw.py` corrects it with a band
+>   radiosity on the converged field.
 
 ## 8. `simulation/worklog.md`
 
 Add a line: "2026-12-11, run 1 (thermal FEA): steady cases at 550 to 950 C with variants, mesh and time-step
 studies, heat-up and cool-down transients, viewport stress, V1 to V6 validations; ray-traced view factors replace
-CalculiX's. Results: `simulation/thermal-fea/README.md`."
+CalculiX's. Design variants: Mo carrier, filled recess, coil turns on the stage arm, the glass's clear band and a
+sapphire window. Results: `simulation/thermal-fea/README.md`."
+
+## 9. `.claude/skills/provenance/scripts/manifest.py`
+
+`manifest.py write` hashes every file in a folder, including gitignored ones. Run 1's `out/` holds 6.8 GB of
+gitignored fields (`.frd`, `.vwf`, `_T.npz`) next to its committed results. A MANIFEST.json there would list files a
+fresh clone does not have, and `check_all.py` would fail for everyone. So run 1 wrote none: each case's JSON records
+its inputs, mesh hash, view-factor file and run time, and README section 10 records the versions.
+
+Proposal: have `files()` skip what `git check-ignore` reports (or list `git ls-files` plus untracked files that are
+not ignored). Then mixed folders can carry a manifest.
