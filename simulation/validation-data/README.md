@@ -330,8 +330,8 @@ Sets added after batch 4 carry their maker's checks (each file's `verified` line
   Bougher 2015's text-versus-table uncertainties, the Han 2026 silicon comparison, Quijada 2011's
   emittance (directional, not hemispherical), Wang 2011's tilted-sphere geometry and Lenert 2014's
   page. `thermal/graphite_cp_janaf.csv` regenerates byte-identical from a fresh NIST download.
-  Mizuno 2009's printed page numbers are still not pinned, because PMC's PDF link returns a download
-  challenge page.
+  Mizuno 2009's printed pages were pinned, and its SI (Fig. S1, Table S1) read, from Internet Archive
+  copies of the pnas.org PDFs, because PMC's PDF links return a download challenge page.
 - **Their maker's checks only, so far:** none.
 
 ## What is still missing

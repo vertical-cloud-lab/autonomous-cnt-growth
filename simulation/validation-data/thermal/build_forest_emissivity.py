@@ -31,24 +31,27 @@ rows = []
 
 # ---------------------------------------------------------------- Mizuno et al. 2009 (PNAS 106, 6044)
 MZ = dict(source_key="Mizuno2009", doi="10.1073/pnas.0900155106",
-          access="oa (PubMed Central PMC2669394: publisher's full text as HTML and its figure images; the PDF and SI PDF sit behind a browser challenge and were not read)",
+          access="oa (PubMed Central PMC2669394: publisher's full text as HTML and its figure images; printed pages and the SI (Fig. S1, Table S1) from Internet Archive copies of the pnas.org PDFs, captures of 2017-05-06 and 2018-04-11, because the PMC PDF and SI PDF sit behind a browser challenge)",
           sample="SWCNT forest (super-growth), on Si",
-          growth="water-assisted CVD (super-growth), ethylene, 750 C, Si substrate (Methods)")
-MZ_UNC = "source: estimated standard relative uncertainty below 1 % for the emission measurement (Methods)"
-rows.append(dict(MZ, location="Results, 2nd paragraph, and Fig. 1 (PMC full text; printed page not pinned, PDF unreachable)", extraction="text-transcribed",
+          growth="water-assisted CVD (super-growth), ethylene, 750 C, Si substrate (Methods, p. 6047)")
+MZ_UNC = "source: estimated standard relative uncertainty below 1 % for the emission measurement (Methods, p. 6047)"
+MZ_SI = "integration pass, 2026-12-11 (SI read from an Internet Archive copy; own digitizing of SI Fig. S1 with verification/check_mizuno2009_si.py, y on the tick marks, 0.00035 per px)"
+rows.append(dict(MZ, location="Results and Discussion, 2nd paragraph, p. 6045, and Fig. 1, p. 6044 (PMC full text)", extraction="text-transcribed",
                  height_um="460", density_g_cm3="0.07", quantity="normal spectral emissivity",
                  geometry="direct emission, home-built FT-IR (NMIJ), sample and two reference blackbodies (-20 and 100 C) in vacuum",
                  wavelength_low_um="5", wavelength_high_um="12", temp_c="100", value_min="0.98", value_max="0.99", bound="range",
-                 uncertainty=MZ_UNC + "; spectral standard deviation 0.003 across 5-12 um (Results)",
+                 uncertainty=MZ_UNC + "; spectral standard deviation 0.003 across 5-12 um (Results and Discussion, p. 6045)",
                  note="sample in thermal equilibrium at 373 K; 'nearly wavelength independent'"))
-rows.append(dict(MZ, location="Results, 2nd paragraph (PMC full text; SI Fig. S1 not read)", extraction="text-transcribed",
-                 height_um="2", quantity="normal emissivity (height series)", geometry="as Fig. 1 (method not restated)",
-                 value="0.97", bound="lower bound", uncertainty=MZ_UNC,
-                 note="'an emissivity of >0.97 even for a 2-um-tall forest'; band, temperature and density of the height series are not restated in the main text (agent judgment: same FT-IR emission method, 5-12 um, 373 K); the Si substrate is part of what was measured"))
-rows.append(dict(MZ, location="Results, 2nd paragraph (PMC full text; SI Fig. S1 not read)", extraction="text-transcribed",
-                 height_low_um="50", height_high_um="460", quantity="normal emissivity (height series)", geometry="as Fig. 1 (method not restated)",
-                 value="0.98", bound="lower bound", uncertainty=MZ_UNC,
-                 note="'an emissivity of >0.98 for forests taller than 50 um' (heights studied 2-460 um)"))
+rows.append(dict(MZ, location="Results and Discussion, 2nd paragraph, p. 6045 (PMC full text), and SI Fig. S1 (SI p. 1)", extraction="text-transcribed",
+                 height_um="2", quantity="normal emissivity (height series)", geometry="as Fig. 1 (SI Fig. S1: normal spectral emissivity; method not restated)",
+                 wavelength_low_um="5", wavelength_high_um="12", value="0.97", bound="lower bound", uncertainty=MZ_UNC,
+                 note="'an emissivity of >0.97 even for a 2-um-tall forest'; SI Fig. S1 plots normal spectral emissivity over 5-12 um for 2, 53, 118, 210 and 460 um forests; temperature and density of the height series are not restated (agent judgment: 373 K, as Fig. 1); the Si substrate is part of what was measured; "
+                      + MZ_SI + ": the 2 um curve reads 0.968-0.987 (mean 0.974); it averages 0.970 over 10-12 um and dips to 0.968 near 10.7 um, at or just below the text's >0.97"))
+rows.append(dict(MZ, location="Results and Discussion, 2nd paragraph, p. 6045 (PMC full text), and SI Fig. S1 (SI p. 1)", extraction="text-transcribed",
+                 height_low_um="50", height_high_um="460", quantity="normal emissivity (height series)", geometry="as Fig. 1 (SI Fig. S1: normal spectral emissivity; method not restated)",
+                 wavelength_low_um="5", wavelength_high_um="12", value="0.98", bound="lower bound", uncertainty=MZ_UNC,
+                 note="'an emissivity of >0.98 for forests taller than 50 um' (heights studied 2-460 um; SI Fig. S1 shows 53, 118, 210 and 460 um); "
+                      + MZ_SI + ": the 53 um curve reads 0.981-0.987 (mean 0.984), consistent with >0.98"))
 
 # Fig. 3 (six forests): density (A) and area mass density (B) against average emissivity, matched by marker color
 f3 = run("digitize_mizuno2009_fig3.py", fig3)
@@ -62,7 +65,7 @@ for rgbA, dens, epsA in mk["A"]:
     assert abs(epsA - epsB) < 0.0003, (rgbA, epsA, epsB)
     eps = 0.5 * (epsA + epsB)
     h = 10.0 * amd / dens  # mg/cm2 over g/cm3 -> 1e-3 cm = 10 um per unit
-    rows.append(dict(MZ, location="Fig. 3A (density) and Fig. 3B (area mass density), PMC figure image; printed page not pinned, PDF unreachable",
+    rows.append(dict(MZ, location="Fig. 3A (density) and Fig. 3B (area mass density), p. 6045, PMC figure image",
                      extraction="digitized-raster (PMC image 412 x 637 px; frame and tick marks located by darkness-weighted centroids: 0.005 emissivity per 100.0 px, 0.02 g/cm3 per 92.8 px, 0.5 mg/cm2 per 73.8 px; marker centroids; digitize_mizuno2009_fig3.py)",
                      height_um=f"{h:.0f}", density_g_cm3=f"{dens:.4f}", area_density_mg_cm2=f"{amd:.3f}",
                      quantity="average normal emissivity", geometry="as Fig. 1 (direct emission, FT-IR)",
@@ -73,62 +76,62 @@ for rgbA, dens, epsA in mk["A"]:
 # Fig. 1 and Fig. 4 curves, and the Planck-weighted totals
 f14 = run("digitize_mizuno2009_fig1_fig4.py", fig1, fig4)
 for wl, v in re.findall(r"Fig1 wl ([\d.]+) um emissivity ([\d.]+)", f14):
-    rows.append(dict(MZ, location="Fig. 1 (red line, 'SWNT forest'), PMC figure image; printed page not pinned, PDF unreachable",
+    rows.append(dict(MZ, location="Fig. 1 (red line, 'SWNT forest'), p. 6044, PMC figure image",
                      extraction="digitized-raster (PMC image 499 x 364 px; y calibrated on the 0.80-0.96 tick marks, 0.000788 per px, frame top reads 0.9998 for the 1.00 label; x 5-12 um, 0.0175 um per px; red-curve row centroid, mean over +/-3 columns; digitize_mizuno2009_fig1_fig4.py)",
                      height_um="460", density_g_cm3="0.07", quantity="normal spectral emissivity", geometry="direct emission, FT-IR (NMIJ), in vacuum",
                      wavelength_um=wl, temp_c="100", value=v, emissivity_equiv=v,
                      uncertainty="reading +/-0.002; " + MZ_UNC,
                      note="curve mean over 5-12 um 0.988 (digitized), consistent with the text's 0.98-0.99 and with this sample's Fig. 3 average (0.987)"))
-for panel, refstd in (("4A", "Spectralon white standard"), ("4B", "gold mirror")):
+for panel, refstd, angle in (("4A", "Spectralon white standard", "8"), ("4B", "gold mirror", "5")):
     for wl, v in re.findall(rf"Fig{panel} wl ([\d.]+) um reflectance (-?[\d.]+)", f14):
-        rows.append(dict(MZ, location=f"Fig. {panel} (red line), PMC figure image; printed page not pinned, PDF unreachable",
+        rows.append(dict(MZ, location=f"Fig. {panel} (red line), p. 6046, PMC figure image",
                          extraction="digitized-raster (PMC image 405 x 885 px; y calibrated on the 0.05-0.15 tick marks, 0.00096 per px, frame reads 0.200 and -0.0006 for the 0.20 and 0.00 labels; x on the inner tick marks; red-curve row centroid, mean over +/-3 columns; digitize_mizuno2009_fig1_fig4.py)",
                          height_low_um="300", height_high_um="500", quantity="hemispherical reflectance",
-                         geometry=f"near-normal incidence, integrating sphere (hemispherical-directional), normalized to a {refstd}",
+                         geometry=f"near-normal incidence ({angle} deg, SI Table S1), integrating sphere (hemispherical-directional), normalized to a {refstd}",
                          wavelength_um=wl, value=v, emissivity_equiv=f"{1 - float(v):.4f}",
                          uncertainty="reading +/-0.002 (a 2 px error); the text gives no uncertainty for the reflectance spectra",
                          note="room temperature (not stated); forest density not given for these samples; emissivity_equiv = 1 - reflectance, valid because transmittance was below detection (text); panels 4A and 4B come from different instruments and references and do not join at 2 um (about 0.019 at the end of 4A, 0.008 at the start of 4B), as published"))
-rows.append(dict(MZ, location="Results, 4th paragraph and Fig. 4A, B (PMC full text; printed page not pinned, PDF unreachable)", extraction="text-transcribed",
+rows.append(dict(MZ, location="Results and Discussion, 4th paragraph, p. 6045, and Fig. 4A, B, p. 6046 (PMC full text)", extraction="text-transcribed",
                  height_low_um="300", height_high_um="500", quantity="hemispherical reflectance",
                  geometry="near-normal incidence, integrating sphere", wavelength_low_um="0.2", wavelength_high_um="20",
                  value_min="0.01", value_max="0.02", bound="range", uncertainty="not stated",
-                 note="text: 'extremely low at 0.01-0.02' and wavelength independent; the digitized curves dip to 0.005 below 0.45 um and in 3-8 um"))
-rows.append(dict(MZ, location="Results, 11th paragraph (Fig. 6C discussion; PMC full text; printed page not pinned, PDF unreachable)", extraction="text-transcribed",
+                 note="text: 'extremely low at 0.01-0.02' and wavelength independent; the digitized curves dip to 0.005 below 0.45 um and in 3-8 um; SI Table S1 gives band averages of 0.0160 (standard deviation 0.0048) over 0.2-2 um at 8 deg incidence and 0.0097 (0.0041) over 2-20 um at 5 deg"))
+rows.append(dict(MZ, location="Results and Discussion, 11th paragraph, p. 6047 (Fig. 6C discussion; PMC full text)", extraction="text-transcribed",
                  quantity="hemispherical reflectance", geometry="near-normal incidence, integrating sphere", wavelength_um="5",
                  value="0.007", emissivity_equiv="0.993", uncertainty="not stated",
                  note="quoted against the specular 0.0003 at 5 um; Fig. 4B digitized gives 0.0047 at 5 um, so text and figure differ by 0.002 (about the reading uncertainty)"))
-rows.append(dict(MZ, location="Results, 11th paragraph (PMC full text; printed page not pinned, PDF unreachable)", extraction="text-transcribed",
+rows.append(dict(MZ, location="Results and Discussion, 11th paragraph, p. 6047 (PMC full text)", extraction="text-transcribed",
                  quantity="specular reflectance", geometry="FT-IR with a geminated ellipsoid mirror system, nonpolarized (the Fig. 6C series; the text gives no angle for this value, and Fig. 6C's 11 and 20 deg points read about 3E-4, agent reading)", wavelength_um="5", value="0.0003",
                  uncertainty="not stated", note="'the observed specular reflectance (0.03% at 5 um) is much smaller than the hemispherical reflectance (0.7% at 5 um)'"))
-rows.append(dict(MZ, location="Results, 11th paragraph and Fig. 6C (PMC full text; printed page not pinned, PDF unreachable)", extraction="text-transcribed",
+rows.append(dict(MZ, location="Results and Discussion, 11th paragraph, p. 6047, and Fig. 6C, p. 6046 (PMC full text)", extraction="text-transcribed",
                  quantity="specular reflectance against incidence angle 11-70 deg", geometry="FT-IR with a geminated ellipsoid mirror system, nonpolarized",
                  wavelength_low_um="2", wavelength_high_um="10", value="0.02", bound="upper bound", uncertainty="not stated",
                  note="'Although the intensity of the specular reflectance increased with incident angle, it remained considerably <2%' (Fig. 6C at about 5 um); bears on hemispherical against normal emissivity; "
                       "integration pass, 2026-12-11 (own digitizing of the PMC Fig. 6C image, log axis): the markers read about 3E-4 at 11 and 20 deg, 5E-4 at 30, 1.0E-3 at 40, 4E-3 at 50, 0.013 at 60 and 0.06 at 70 deg, so the text's <2 % holds to 60 deg and the 70 deg point, about 6 %, exceeds it"))
-rows.append(dict(MZ, location="Results, 5th paragraph and Fig. 4C (PMC full text; printed page not pinned, PDF unreachable)", extraction="text-transcribed",
-                 height_low_um="300", height_high_um="500", quantity="specular reflectance", geometry="FT-IR, normalized to an aluminum mirror",
+rows.append(dict(MZ, location="Results and Discussion, 5th paragraph, p. 6045, and Fig. 4C, p. 6046 (PMC full text)", extraction="text-transcribed",
+                 height_low_um="300", height_high_um="500", quantity="specular reflectance", geometry="FT-IR, 10 deg incidence (SI Table S1), normalized to an aluminum mirror",
                  wavelength_low_um="25", wavelength_high_um="200", value="0.002", bound="upper bound", uncertainty="not stated",
                  note="only specular measured beyond 20 um; the authors note that diffuse reflectance may be much larger there; "
-                      "integration pass, 2026-12-11 (own digitizing of the PMC Fig. 4C image, y on the 0.02-0.06 tick marks, about +/-0.001): the red line reads above the text's <0.002, about 0.003 in 25-100 um, 0.004 in 100-150 um and 0.006 in 150-200 um (highest about 0.008 near 165 um)"))
-rows.append(dict(MZ, location="Results, 3rd paragraph and Fig. 4C (PMC full text; printed page not pinned, PDF unreachable)", extraction="text-transcribed",
+                      "integration pass, 2026-12-11 (own digitizing of the PMC Fig. 4C image, y on the 0.02-0.06 tick marks, about +/-0.001): the red line reads above the text's <0.002, about 0.003 in 25-100 um, 0.004 in 100-150 um and 0.006 in 150-200 um (highest about 0.008 near 165 um); SI Table S1 gives the 25-200 um average as 0.0017 with a standard deviation of 0.0027, so the text's <0.002 bounds the band average, not every point of the spectrum"))
+rows.append(dict(MZ, location="Results and Discussion, 3rd paragraph, p. 6045, and Fig. 4C, p. 6046 (PMC full text)", extraction="text-transcribed",
                  quantity="transmittance of forest + Si substrate", geometry="FT-IR (incidence angle not stated)", wavelength_low_um="25", wavelength_high_um="200",
                  value="0.002", bound="upper bound", uncertainty="not stated",
                  note="'the transmittance of a Si substrate with a SWNT forest (600-um thickness) dramatically decreased <0.002 compared with that of a bare Si substrate (0.2-0.5)'; transmittance below detection in the other bands; "
                       "the Fig. 4 caption gives the colors as substrate black and forest + substrate blue, the reverse of the figure's own legend; the legend matches the text (the blue curve is the bare substrate at 0.2-0.5)"))
 for samp, vmin, vmax, val in (("SWCNT roll-pressed sheet and filtrated buckypaper made from forest SWCNTs (not a forest)", "0.62", "0.76", ""),
                               ("SWCNT spray-coated film made from forest SWCNTs (not a forest)", "", "", "0.92")):
-    rows.append(dict(MZ, sample=samp, location="Results, 7th paragraph and Fig. 5 (PMC full text; printed page not pinned, PDF unreachable)", extraction="text-transcribed",
+    rows.append(dict(MZ, sample=samp, location="Results and Discussion, 7th paragraph, p. 6045, and Fig. 5, p. 6046 (PMC full text)", extraction="text-transcribed",
                      quantity="normal spectral emissivity", geometry="as Fig. 1 (direct emission, FT-IR)", wavelength_low_um="5", wavelength_high_um="12",
                      value=val, value_min=vmin, value_max=vmax, bound="range" if vmin else "", emissivity_equiv=val, uncertainty=MZ_UNC,
                      note="against 0.98 for the forest: densifying or dispersing the tubes removes the forest's blackness; relevant to a forest top crushed by a flat punch (agent judgment)"))
 for T, eps, frac in re.findall(r"\[Planck\] T (\d+) K: normal total emissivity \(0.2-20 um\) ([\d.]+); band holds ([\d.]+) %", f14):
     if T not in ("773", "1023", "1173"):
         continue
-    rows.append(dict(MZ, location="Fig. 4A and 4B (digitized spectra, as the rows above)", extraction="computed (agent-derived: 1 - Planck-weighted mean of the digitized Fig. 4A/4B hemispherical reflectance over 0.2-20 um; digitize_mizuno2009_fig1_fig4.py)",
+    rows.append(dict(MZ, location="Fig. 4A and 4B, p. 6046 (digitized spectra, as the rows above)", extraction="computed (agent-derived: 1 - Planck-weighted mean of the digitized Fig. 4A/4B hemispherical reflectance over 0.2-20 um; digitize_mizuno2009_fig1_fig4.py)",
                      height_low_um="300", height_high_um="500", quantity="normal total emissivity (computed from the room-temperature spectrum)",
                      geometry="near-normal", wavelength_low_um="0.2", wavelength_high_um="20", temp_c=f"{int(T) - 273.15:.0f}", value=eps, emissivity_equiv=eps,
                      uncertainty="+/-0.002 from the digitizing; larger unknown error from assuming the room-temperature spectrum holds at temperature (no measurement found)",
-                     note=f"agent-derived, not a measurement at {int(T) - 273.15:.0f} C; the 0.2-20 um band holds {frac} % of blackbody emission at {T} K; direct emission (Fig. 1) reads about 0.005 below 1 - R in 5-12 um, so 0.985-0.993 is the defensible span"))
+                     note=f"agent-derived, not a measurement at {int(T) - 273.15:.0f} C; the 0.2-20 um band holds {frac} % of blackbody emission at {T} K; direct emission (Fig. 1) reads about 0.005 below 1 - R in 5-12 um, so 0.985-0.993 is the defensible span; SI Table S1's band averages (0.0160 over 0.2-2 um, 0.0097 over 2-20 um) weighted flat by band give 0.990 at 500, 750 and 900 C (integration pass, verification/check_mizuno2009_si.py), inside that span"))
 
 # ---------------------------------------------------------------- Quijada et al. 2011 (SPIE 8150, 815002; NASA NTRS copy)
 QJ = dict(source_key="Quijada2011", doi="10.1117/12.894601",
@@ -244,7 +247,7 @@ header = """# dataset: forest_emissivity_compiled
 # access: per row
 # extraction: per row
 # uncertainty: per row (column uncertainty); Mizuno 2009 states below 1 % standard relative uncertainty for its emission measurement; raster digitizing of the PMC figure images adds +/-0.0001 (Fig. 3) to +/-0.002 (Figs. 1, 4) in emissivity or reflectance; the Lenert 2014 SI curves are vector paths (reading below 0.0001); Wang 2011 gives 0.1-0.3 % in absorptance between methods and 15-50 % in density; the other sources state no uncertainty
-# verified: Run 10 emissivity fork, 2026-12-11: Mizuno 2009 read in full as PMC HTML (all text values, Methods and captions), Figs. 1, 3 and 4 digitized from the PMC images with tick-mark calibration (frame corners read back to 0.9998 for 1.00, 0.200 for 0.20 and 0.0200 g/cm3 for 0.02; panels 3A and 3B give the same emissivity within 0.0002 for all six forests; the Fig. 1 forest's curve mean 0.988 matches its Fig. 3 average 0.987); Quijada 2011 read in full from the NTRS scan (OCR checked against page renders); Lenert 2014 author manuscript and SI read in full, SI Fig. 1 vector-extracted (frame corners read 250 nm, 1753 nm, 2.80 um and 10.01 um); Wang 2011 thesis Tables 4.1, 4.2, 5.1 and 5.2 transcribed and checked on page renders; Kaul 2012 tech brief read in full; integration pass, 2026-12-11: every row re-read from fresh downloads, independently of the helper. Mizuno: PMC HTML, all 11 text-row values match (the 0.03 % specular row's geometry and the transmittance row's unstated 'normal incidence' corrected) (paragraph numbers count the PMC <p> elements; the PMC PDF link returns a 'Preparing to download' page and the Europe PMC render 403, so printed pages stay unpinned); own re-digitizing with its own tick calibration at positions fixed before reading the CSV: Fig. 1 8 of 8 within 0.0002, Fig. 3 all six forests within 0.00001 in emissivity, 0.0001 g/cm3 and 0.001 mg/cm2, Fig. 4 26 of 26 within 0.0010 (the CSV reads 0.0004 lower on average, inside its +/-0.002); the 500, 750 and 900 C totals recomputed from the CSV's own 26 Fig. 4 rows (0.9936, 0.9928, 0.9920) and band fractions (97.1, 98.6, 99.1 %) agree; Figs. 6C and 4C read against the text (the 70 deg point and the 25-200 um reflectance exceed the text's bounds; noted on those rows). Lenert: Internet Archive copy of the DSpace PDF (DSpace answered 405), SI Fig. 1 re-extracted with a new script, 18 of 18 means within 0.00003 and all min/max identical; main-text page corrected to p. 5 and the clipped near-IR curve disclosed. Quijada: values match; the quantity is the paper's total directional emittance (Eq. 7), not hemispherical, and the instruments are completed. Wang: 86 of 86 table values and 9 of 9 page citations match (repository PDF via DSpace REST); the 7 deg tilt, the 15 % Rdh uncertainty and the Sec. 5.1 gas-order conflict added. Kaul: both values match
+# verified: Run 10 emissivity fork, 2026-12-11: Mizuno 2009 read in full as PMC HTML (all text values, Methods and captions), Figs. 1, 3 and 4 digitized from the PMC images with tick-mark calibration (frame corners read back to 0.9998 for 1.00, 0.200 for 0.20 and 0.0200 g/cm3 for 0.02; panels 3A and 3B give the same emissivity within 0.0002 for all six forests; the Fig. 1 forest's curve mean 0.988 matches its Fig. 3 average 0.987); Quijada 2011 read in full from the NTRS scan (OCR checked against page renders); Lenert 2014 author manuscript and SI read in full, SI Fig. 1 vector-extracted (frame corners read 250 nm, 1753 nm, 2.80 um and 10.01 um); Wang 2011 thesis Tables 4.1, 4.2, 5.1 and 5.2 transcribed and checked on page renders; Kaul 2012 tech brief read in full; integration pass, 2026-12-11: every row re-read from fresh downloads, independently of the helper. Mizuno: PMC HTML, all 11 text-row values match (the 0.03 % specular row's geometry and the transmittance row's unstated 'normal incidence' corrected) (paragraph numbers count the PMC <p> elements of Results and Discussion; the PMC PDF link returns a 'Preparing to download' page and the Europe PMC render 403, so the printed pages were pinned from the PNAS PDF's Internet Archive copy, capture of 2017-05-06: every cited sentence found by text search on pp. 6044-6047, and the -20 C reference furnace and the <1 % uncertainty, which the PDF sets in a symbol font, checked on a page render; the SI, from an Internet Archive copy of 2018-04-11, read in full: Fig. S1 confirms that the height series is normal spectral emissivity over 5-12 um (the 2 um curve dips to 0.968 near 10.7 um), and Table S1's incidence angles (8, 5, 10 deg) and band averages (0.0160, 0.0097, 0.0017) are added to the reflectance rows); own re-digitizing with its own tick calibration at positions fixed before reading the CSV: Fig. 1 8 of 8 within 0.0002, Fig. 3 all six forests within 0.00001 in emissivity, 0.0001 g/cm3 and 0.001 mg/cm2, Fig. 4 26 of 26 within 0.0010 (the CSV reads 0.0004 lower on average, inside its +/-0.002); the 500, 750 and 900 C totals recomputed from the CSV's own 26 Fig. 4 rows (0.9936, 0.9928, 0.9920) and band fractions (97.1, 98.6, 99.1 %) agree; Figs. 6C and 4C read against the text (the 70 deg point and the 25-200 um reflectance exceed the text's bounds; noted on those rows). Lenert: Internet Archive copy of the DSpace PDF (DSpace answered 405), SI Fig. 1 re-extracted with a new script, 18 of 18 means within 0.00003 and all min/max identical; main-text page corrected to p. 5 and the clipped near-IR curve disclosed. Quijada: values match; the quantity is the paper's total directional emittance (Eq. 7), not hemispherical, and the instruments are completed. Wang: 86 of 86 table values and 9 of 9 page citations match (repository PDF via DSpace REST); the 7 deg tilt, the 15 % Rdh uncertainty and the Sec. 5.1 gas-order conflict added. Kaul: both values match
 # conditions: Mizuno: SWCNT super-growth forests on Si (water-assisted CVD, C2H4, 750 C), heights 2-460 um, densities 0.029-0.084 g/cm3; emission measured at 373 K in vacuum; reflectance at room temperature. Quijada: MWCNT on Si, Ti, SiN, C2H4 at 750 C, 50-100 um, about 1 % fill factor; emittance computed from reflectance for 20-300 K. Lenert: MWCNT 80-100 um, 10-15 nm diameter, on W-coated Si, room temperature, before and after use near 1000-1300 K in vacuum. Wang: MWCNT forests 34-166 um, 0.025-0.33 g/cm3, at 635 nm only. Kaul: plasma-grown MWCNT under 10 um. None of the forests was measured in H2/Ar/C2H4 or at growth temperature
 # notes: GAP: no open full text gives a measured emissivity of a CNT forest above 100 C (the open search covered PMC, NASA NTRS, OSTI, arXiv, J-STAGE, MIT DSpace, the Georgia Tech repository and NPL e-prints; closed candidates are in needs-full-text.md, e.g. Shimizu et al. 2014 JJAP, a VACNT-coated blackbody radiator). The rows at 500, 750 and 900 C are agent-derived: 1 - Planck-weighted mean of Mizuno's room-temperature hemispherical reflectance (0.2-20 um holds 97-99 % of the emission at those temperatures), which assumes the forest's optics do not change with temperature. Lenert's absorber showed no change in emittance after operation near 1000-1300 K in vacuum (text, no numbers). Mizuno's 5-12 um emission at 100 C reads about 0.005 below 1 - R from the reflectance spectra, a method difference to carry as uncertainty. Densified or dispersed SWCNTs (roll-pressed sheet, buckypaper, spray coat) fall to 0.62-0.92, so a forest top crushed by mechanical testing should not keep 0.98. Mizuno's thinnest forest (2 um) already exceeds 0.97, and Wang's 34 um, 2 min forest absorbs 99.9 % at 635 nm, so a forest is effectively opaque after its first few micrometers; no source covers sub-micrometer early growth or a 0.01-0.03 g/cm3 MWCNT forest that thin (agent judgment)
 # use: Run 1's 0.98 is supported, near the low end of the measured span. Measured forest normal emissivity at 100 C: 0.980-0.987 (six SWCNT forests, 170-590 um, 0.029-0.084 g/cm3) and 0.984-0.991 spectral (5-12 um); 1 - hemispherical reflectance at room temperature: 0.98-0.995 (SWCNT, 0.2-20 um) and above 0.99 (MWCNT, 80-100 um); visible absorptance 0.973-0.999 (MWCNT, 34-166 um, 0.025-0.33 g/cm3); total directional emittance averaging 0.95-0.98 over 20-300 K (MWCNT, computed by the authors from near-normal reflectance; the Ti and SiN curves dip to about 0.88 near 25 K). Run 1 should keep 0.98 as the nominal total emissivity of a grown forest (taller than about 50 um) at 750 C and run its sensitivity over 0.95-0.995 (the low end covers hemispherical against normal, less ideal MWCNT tops and the unmeasured temperature dependence; the high end is the computed 0.993). For a forest top densified by a flat punch use 0.6-0.9. For the first micrometers of growth let the coupon emissivity rise from the bare-Si value toward 0.98 rather than starting at 0.98
