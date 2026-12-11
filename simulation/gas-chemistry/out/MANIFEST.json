@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T08:37:02Z",
-  "git_commit": "0c431242ab1a393b2a84cc08b276a4fb1b322cdd",
+  "generated_utc": "2026-12-11T08:38:42Z",
+  "git_commit": "e2dce56071189e1fe48f2ddeb71521750dc84035",
   "git_dirty": false,
   "sources": [
     "simulation/gas-chemistry/scripts",
@@ -121,8 +121,8 @@
     },
     {
       "path": "figures/validation_parity.png",
-      "bytes": 321112,
-      "sha256": "145dbea4e13d8e0103ae1ec694b663062e07f264e8d15f1b241920de1bdcac80"
+      "bytes": 363974,
+      "sha256": "020a4096ffa73ee7c50008a1b5c08595ff82e1b49b7aea955b4e29df5e6f1a3c"
     },
     {
       "path": "poc301/predictions.csv",
