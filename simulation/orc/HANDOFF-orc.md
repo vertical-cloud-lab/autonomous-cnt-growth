@@ -1,6 +1,6 @@
 # Hand-off: simulation jobs for BYU's supercomputer (ORC)
 
-**Status (2026-12-09):** ready for Sterling to decide; nothing has run on ORC. This repo's workflow
+**Status (2026-12-11):** ready for Sterling to decide; nothing has run on ORC. The ReaxFF and mesocnt rows were updated from runs 8 and 9 of the simulation wave (PR 42); run 11's machine-learned-potential jobs are described in its own folder. This repo's workflow
 has no ORC credentials. byu-vcl has a gated ORC workflow that only Sterling starts and approves
 (described here in words on purpose; see the simulation skill, section 4). Every job below ran as
 a smoke case on the GitHub runner first; its log is committed beside it.
@@ -10,10 +10,10 @@ a smoke case on the GitHub runner first; its log is committed beside it.
 | Job | Folder | Smoke case (run first) | Production | Request | Core-hours | Bring back |
 |---|---|---|---|---|---|---|
 | Closed-loop sweep | [`closed-loop-sweep/`](closed-loop-sweep/) | none needed (the runner ran 16 seeds) | 12 array tasks | 28 cores, 16 GB, 1 h each | about 100 at most | `out_sweep/*.json`, `*.png` |
-| Mesoscale forest compression | [`mesocnt-forest/`](mesocnt-forest/) | `SMOKE=1`, array task 0, 30 min | 12 array tasks | 32 cores, 24 GB, 12 h each | about 2,000 | each run's `press.txt`, `log.lammps`, the last frame of `forest.lammpstrj` |
-| ReaxFF, Fe particle in C2H4/H2 | [`reaxff-fe-ethylene/`](reaxff-fe-ethylene/) | `NSTEPS=2000`, array task 0, 30 min | 16 array tasks, **only after an Fe/C/H force field is chosen** | 32 cores, 16 GB, 24 h each | about 6,100 | `species.out`, `log.lammps`, trajectory every 50,000 steps |
+| Mesoscale forest compression | [`mesocnt-forest/`](mesocnt-forest/) | `SMOKE=1`, array task 0, 30 min | phase 1: `--array=0-6,9-10 --time=12:00:00 --export=ALL,PHASE=1` and `--array=7-8 --time=24:00:00 --export=ALL,PHASE=1`; then phase 2: `--array=0-13 --export=ALL,PHASE=2,LOAD_NS=<from phase 1>` | 32 cores, 32 GB; 12 h (phase 1); phase 2 set from phase 1's measured speed (6 h per task at the runner's speed, up to four times that if kinks slow it) | about 270 + 2,300 at the runner's speed | each task's JSON and `*_relaxed.lammpstrj`, the Slurm `.out` files and `sacct` lines (`mesocnt-forest/README.md`) |
+| ReaxFF, Fe particle in C2H4/H2 | [`reaxff-fe-ethylene/`](reaxff-fe-ethylene/) | `sbatch smoke.slurm` (30 min, 1 core) | 84 array tasks (`cases.csv`) | 1 core and 4 GB each (tasks 44-47: 4 cores, 8 GB), 16 h limit each | about 440 (300-560) | `runs/<tag>/{log.lammps,species.out,data.fe_c2h4.json,analysis/}` |
 
-Total for the first round: about 8,000 core-hours.
+Total for the first round: about 3,100 core-hours (sweep about 100, mesocnt about 270 + 2,300, ReaxFF about 440); mesocnt's phase 2 could take up to ten times its estimate if kinks slow it, so set its time from phase 1.
 
 ## Steps for whoever runs it
 
@@ -39,9 +39,10 @@ Total for the first round: about 8,000 core-hours.
 - Mesocnt: total energy drift during the relaxation under 1 % per ns with the thermostat off (add
   a 50 ps NVE check run); force on the plane is zero before contact; the run is repeated at half
   and double the compression rate, since a rate this high inflates the force.
-- ReaxFF: temperature holds the set point; `species.out` conserves the C and H counts; the
-  production force field reproduces its paper's test case (adsorption energy of C or C2H4 on Fe)
-  before any production run.
+- ReaxFF: the step-0 potential energy of the smoke case matches the runner's to 1e-6 relative;
+  `species.out` conserves C and H; the mean Fe temperature is within 2 % of the set point; P1 at
+  973/1073/1173 K reproduces the runner's first 60 ps (the window every runner run covers) within
+  the seed spread.
 
 ## Public log rules
 

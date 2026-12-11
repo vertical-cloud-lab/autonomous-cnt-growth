@@ -39,7 +39,7 @@ a room which cannot take 750 cfm of exhaust is a weak proposal.
 | Ceiling | 3 m or more, with a detector mounting point about 0.3 m below it | hydrogen rises (detector maker's instructions) |
 | Floor | Level, without thresholds or steps on the mobile base's path; path at least 1.2 m wide | agent-proposed *(robotics task)* |
 | Gas cabinet location | Against an outside wall or a shaft, so its exhaust duct is short and the cylinders can be changed from the corridor side | agent-proposed |
-| Vibration and temperature | For the indentation and bending tests: ground-floor slab preferred, away from pumps, elevators and the furnace's own fans; room temperature stable to a limit the mechanical testing task sets | *(mechanical testing task, issue 21)* |
+| Vibration and temperature | For the indentation and bending tests: ground-floor slab preferred, away from pumps, elevators and the furnace's own fans; room temperature stable to a limit the mechanical testing task sets. Since the simulation wave (PR 42; simulation): the growth bench goes on a slab on grade (VC-D or better); an upper floor at the VC-A limit raises every vibration number about eight times (run 4), and the at-line compression station needs VC-C or its own isolation (run 10). Measure the floor at the chosen spot for a day with an accelerometer before the build. With no thermostat action the room would swing 1.7 to 3.6 K over a campaign day, at up to 0.11 to 0.58 K/min; the HVAC must hold the limit against the instrument's 0.9 kW mean and 2.0 kW peak (run 5) | *(mechanical testing task, issue 21)* |
 | Access | Card access; door window or vision panel; NFPA 704 and hazard signs on the door | NFPA 45 practice; BYU EHS |
 | Storage | Only cylinders in use in the room. Spares in BYU's gas storage area | NFPA 45 (2024) 10.1.2 |
 
@@ -47,12 +47,12 @@ a room which cannot take 750 cfm of exhaust is a weak proposal.
 
 | Item | Requirement | Basis |
 |---|---|---|
-| Gas cabinet | At least 450 cfm, continuous, with negative pressure | the Matheson 1179F's own requirement (SF22, DEC-981); `safety_calcs.py` keeps REQ-902's 300 cfm floor for its release check: a full release through the 0.004 in. hydrogen orifice reaches 14.3 % of LFL at 300 cfm, about 9.5 % at 450 |
+| Gas cabinet | At least 450 cfm, continuous, with negative pressure | the Matheson 1179F's own requirement (SF22, DEC-981); `safety_calcs.py` keeps REQ-902's 300 cfm floor for its release check: a full release through the 0.004 in. hydrogen orifice reaches 14.3 % of LFL at 300 cfm, about 9.5 % at 450. At Provo (86 kPa), 1 scfm is 1.18 acfm at 22 C; if the 450 is scfm at standard conditions, the cabinet needs 531 acfm and the total about 830 acfm (run 5; question 8 of the unsent Matheson draft) |
 | Instrument enclosure | At least 150 cfm, continuous | captures a line break near the hot zone and dilutes the process exhaust. Both MFCs failed open reach 2.0 % of LFL; 12.3 cfm is the minimum for 25 % |
 | HEPA or snorkel station | About 150 cfm | NIOSH CIB 65 controls for nanotube handling (REQ-919) |
-| Total | At least 750 cfm of non-recirculating laboratory exhaust | NFPA 45 (2024) 7.3.1, 7.4.1 |
+| Total | At least 750 cfm (actual cfm at the instrument) of non-recirculating laboratory exhaust | NFPA 45 (2024) 7.3.1, 7.4.1 |
 | Fan status | A dry contact per exhaust branch (or a flow switch the instrument supplies, BOM SF19) wired to the safety controller | REQ-909 |
-| Room | Negative to the corridor, with make-up air for the 750 cfm; at least 6 air changes an hour used in the calculations | NFPA 45; EHS |
+| Room | Negative to the corridor, with make-up air for the 750 cfm; at least 6 air changes an hour used in the calculations. Make-up air design loads for 750 cfm of outside air: heating 13.4 kW (NOAA 99.6 %, -15.0 C, to 22 C), sensible cooling 8.0 kW (0.4 %, 35.0 C, to a 12.8 C supply); about $1,650 to $3,000 a year to condition and move it. The instrument adds 0.9 kW mean and 1.9 kW (P95) 15 min peak to the room; make-up air supplied at 12.8 C absorbs 3.3 kW (run 5, simulation) | NFPA 45; EHS; [`simulation/power-utilities/facilities.md`](../simulation/power-utilities/facilities.md) |
 | Emergency power | Exhaust fans on emergency or standby power if the building has it | lets the purge vent safely during an outage (ask Facilities) |
 
 ### Electrical (REQ-932)
@@ -60,8 +60,9 @@ a room which cannot take 750 cfm of exhaust is a weak proposal.
 | Item | Requirement | Basis |
 |---|---|---|
 | Growth module | Two dedicated 120 V 20 A circuits: the tube furnace (BOM G1, 120 V single phase) and the stage-heater supply (G84) | the growth task's choices (design/growth, PR 31); the earlier 208/240 V 50 A placeholder for a large hot-wall furnace is withdrawn at integration (issue 9, 2026-12-09); confirm with both datasheets *(agent-proposed)* |
-| Instrument | Four dedicated 120 V 20 A circuits: control panel, robot charger, in-situ optics and computers, mechanical testing | agent-proposed |
-| Disconnect | A lockable disconnect at the instrument, within sight of it | lockout; NFPA 70, 79 |
+| Instrument | Four dedicated 120 V 20 A circuits: control panel, robot charger, in-situ optics and computers, mechanical testing. Proposed by run 5 (DEC-986, not yet accepted): five, adding the cell's chiller unless building process water cools it, plus a general-purpose 120 V 20 A outlet for the HEPA enclosure; no 208/240 V (at 120 V the robot charger keeps the battery above 82 % state of charge) | agent-proposed; every circuit's simulated peak and nameplate sum is under 16 A ([`simulation/power-utilities/facilities.md`](../simulation/power-utilities/facilities.md)) |
+| Receptacles | NEMA 5-20R; a single 5-20R for the furnace | NEC 210.21(B)(1) (run 5) |
+| Disconnect | A lockable disconnect at the instrument, within sight of it. One lockout point for seven circuits is simplest as a small panelboard at the instrument with a lockable main on one feeder (6.7 kVA of nameplates: a 40 A 120/240 V or 30 A 120/208 V feeder) | lockout; NFPA 70, 79; feeder sizes agent-proposed (run 5) |
 | Safety loads | Detectors, safety controller and alarms stay up at least 30 min after mains loss. The instrument carries its own UPS (BOM SF12); the room needs only the outlet | REQ-920, REQ-932 |
 | Hydrogen generator (option C only) | One more 120 V circuit, and deionized water for the generator | maker's requirements |
 
@@ -82,6 +83,12 @@ the heater interlock), but no BOM has a chiller yet (integration, issue 9: inter
 [`docs/interfaces.md`](../docs/interfaces.md)). Either a small recirculating chiller goes into the growth
 BOM, self-contained and needing only a circuit, or building process water supplies it, with a supply and
 return and the flow switch into the safety controller (REQ-912).
+
+Sized by the simulation wave (PR 42, run 5; simulation): heat to the water 51 W mean and 105 W peak on the
+REQ-310 cycle (Monte Carlo P95 126 W), 127 W infiltrating at 900 C; run 1's thermal model gives 46 W at a 750 C
+set point and up to 129 W in its worst case. So a recirculating chiller of at least 200 W at 20 C, or process
+water at 0.5 to 1.0 L/min (about 1.8 K rise at 1 L/min). The G50 coil drops 26 to 41 kPa at 1 L/min. A
+thermoelectric unit adds 0.3 to 0.6 kW to the room and a compressor unit 0.5 to 0.95 kW (mean, estimated).
 
 ### Fire protection
 
