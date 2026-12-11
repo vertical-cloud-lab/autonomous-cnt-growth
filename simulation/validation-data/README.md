@@ -272,6 +272,11 @@ sit on top of that:
   and 9 read some of the same sources with their own scripts or by hand, and every pair agrees
   within two combined reading uncertainties. The Run 8 comparison (six Zou 2012 ReaxFF values) also
   caught a wrong page number in our Henriksson 2008 citation.
+- Run 1's material properties:
+  [`verification/cross_check_run1_properties.md`](verification/cross_check_run1_properties.md).
+  - All 64 same-source values at 300, 800 and 1200 K agree within 1 %.
+  - Two inputs of Run 1's cell model differ from the source their comments name: 304 cp at 300 K
+    and PEEK k. They are reported to Run 1 in [`HANDOFF.md`](HANDOFF.md) H12.
 
 Sets added after the re-checks carry their maker's checks (each file's `verified` line), plus these:
 - **Spot-checked by the main thread:**

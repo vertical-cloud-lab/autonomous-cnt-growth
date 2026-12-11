@@ -130,6 +130,12 @@ should cite or reuse these files rather than re-digitize the same figures:
   Pathak 2013's recovery is reported two ways: Run 9's file gives the plateau value and this
   folder the post-densification value.
 
+- Run 1 (`simulation/thermal-fea/`): `thermal/`. Where both runs transcribed the same source (Kim
+  1975, NIST alumina, Heraeus, SCHOTT and Corning glass, CoorsTek AD-96, Ho 1972 and JANAF copper,
+  CDA C10100, the NIST 6061 fits), all 64 values agree within 1 %
+  ([`verification/cross_check_run1_properties.md`](verification/cross_check_run1_properties.md));
+  see H12 for the inputs that do not.
+
 `check_datasets.py` and `SCHEMA.md` could become the shared format for every run's validation data.
 
 ## H8. REQ-401: 1 Hz covers every published growth curve, with little margin on the fastest stops
@@ -251,3 +257,27 @@ should cite or reuse these files rather than re-digitize the same figures:
     more, a larger sample (2 cm2 doubles the signal), or a 3 ug target.
   - Treat the first minute after the ethylene switch as height-only (REQ-401 and REQ-405) unless
     POC-IS-02 shows the switch transient settles below 10 ug within 10 s.
+
+## H12. Run 1's cell model: two inputs that differ from their named source, and two sensitivity runs
+
+- **Targets:** `simulation/thermal-fea/cell/run.py`, `MAT` and `EPS_CLEAN` (Run 1's folder).
+- **Change:**
+  - `ss304` cp at 300 K: use 510 J/(kg K) from Kim 1975, the source the comment names, instead of
+    477. Or say where 477 comes from: it lies within the 457-510 spread of the sources Run 1 lists.
+  - `peek` k: use 0.29 W/(m K) instead of 0.25. That is the current Victrex 450G datasheet (average,
+    ISO 22007-4; 0.32 along flow). Or name the edition or method the 0.25 comes from.
+  - One run with Run 1's own `alumina_96` conductivity for STEM, BUTTON and ELEMENT. HeatWave's
+    drawing says only "all-alumina construction", and the fish-spine beads are 95 %. If the heater
+    ceramic is 94-96 %, k is about 25 % below the 99.5 % values used now (24.7 against 32.7 W/(m K)
+    at room temperature).
+  - One run with alumina emissivity 0.6 instead of 0.45. The only alumina data here, Wade 1959's
+    flame-sprayed coating, give 0.57 at 750 C by interpolation; dense ceramic may differ.
+- **Reason:** [`verification/cross_check_run1_properties.md`](verification/cross_check_run1_properties.md).
+  - All 64 same-source values agree within 1 %, so these two inputs are the only ones that differ
+    from the source their comment names.
+  - Spreads between different sources, for context: 304 k is -9 % to +7 % (Hust 1984 against Kim
+    1975); 6061 k at 20 C is 152 (MIL-HDBK-5J) against 167 W/(m K).
+- **Effect:** the cp only changes the warm-up transient. The PEEK k scales the connector's heat leak
+  (16 % more). The alumina grade and emissivity set how much heat the heater loses through its stem
+  and by radiation, so they move the heater power needed for 750 C.
+
