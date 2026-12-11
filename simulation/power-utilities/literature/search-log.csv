@@ -1,0 +1,288 @@
+date,service,query_or_url,n_results_or_status,notes
+2026-12-11,openalex,chemical vapor deposition carbon nanotubes energy requirements life cycle,15880,T1 CNT CVD energy LCA
+2026-12-11,openalex,vertically aligned carbon nanotube synthesis emissions energy Plata,172,T1 Plata VACNT emissions
+2026-12-11,openalex,thermodynamic analysis of resources used in manufacturing processes,95645,T1 Gutowski 2009/2010
+2026-12-11,openalex,minimum exergy requirements manufacturing carbon nanotubes,859,T1 Gutowski Liow Sekulic 2010 ISSST
+2026-12-11,openalex,early evaluation potential environmental impacts carbon nanotube synthesis chemical vapor deposition,16024,T1 Plata 2009 ES&T
+2026-12-11,openalex,environmental assessment single-walled carbon nanotube processes,52097,T1 Healy Dahlben Isaacs 2008
+2026-12-11,openalex,life cycle greenhouse gas emissions long pure carbon nanotubes on-substrate fluidized-bed,1140,T1 Teah 2020 ACS SCE
+2026-12-11,s2,energy consumption laboratory scale carbon nanotube synthesis tube furnace life cycle assessment,ERROR,T1 lab-scale CNT furnace energy LCA ERROR <HTTPError 429: ''>
+2026-12-11,s2,Kushnir Sanden energy requirements carbon nanoparticle production,ERROR,T1 Kushnir abstract via S2 ERROR <HTTPError 429: ''>
+2026-12-11,openalex,laboratory scale carbon nanotube synthesis electricity consumption furnace life cycle assessment,1318,T1 lab-scale CNT electricity LCA
+2026-12-11,openalex,fume hood ventilation energy life cycle assessment laboratory synthesis nanomaterials,154,T1 ventilation share in lab-scale LCA
+2026-12-11,openalex,energy use and savings potential for laboratory fume hoods,1582,T2 Mills Sartor 2005
+2026-12-11,crossref,Mills Sartor energy use savings potential laboratory fume hoods,6769158,T2 Mills Sartor 2005 crossref
+2026-12-11,openalex,laboratory ventilation energy cost per cfm exhaust benchmark,610,T2 lab exhaust energy per cfm
+2026-12-11,osti,"""fume hoods"" Mills Sartor",10,T2 Mills Sartor LBNL report version
+2026-12-11,osti,Right-Sizing Laboratory Equipment Loads,12,T6 Labs21 plug-load bulletin
+2026-12-11,osti,Optimizing Laboratory Ventilation Rates,12,T2 Labs21 ventilation guide
+2026-12-11,osti,laboratory fume hood energy savings outside air cost per cfm,12,T2 hood energy cost per cfm
+2026-12-11,osti,title=right-sizing laboratory equipment loads,2,T6 Labs21 plug-load bulletin (title search)
+2026-12-11,osti,title=laboratory ventilation,12,T2 Labs21 ventilation (title search)
+2026-12-11,osti,title=laboratory fume hoods,12,T2 fume hood (title search)
+2026-12-11,osti,title=low-energy design laboratories,0,T2 Labs21 intro to low-energy design
+2026-12-11,osti,title=laboratories for the 21st century best practices,8,T2/T6 Labs21 best practice guides
+2026-12-11,openalex,annual energy cost conditioning outdoor air per cfm laboratory exhaust climate,1215,T2 cost per cfm-yr outdoor air
+2026-12-11,openalex,dehumidification and cooling loads from ventilation air,6388,T2 Harriman ventilation load index
+2026-12-11,crossref,laboratory fume hood energy consumption annual kWh per hood outdoor air heating cooling,324033,T2 hood annual energy crossref
+2026-12-11,openalex,life cycle assessment graphene chemical vapor deposition electricity furnace energy per square meter,152,T1 graphene CVD energy (analogous lab CVD)
+2026-12-11,openalex,carbon nanotube forest growth energy consumption kWh per run furnace,92,T1 CNT forest energy per run
+2026-12-11,s2,energy requirements of carbon nanoparticle production,ERROR,T1 Kushnir abstract via S2 retry ERROR <HTTPError 429: ''>
+2026-12-11,websearch,"laboratory exhaust ""per cfm"" per year energy cost Labs21 fume hood 100% outside air",10,"T2 $/cfm-yr rules of thumb (Labconco, LBNL, Tufts)"
+2026-12-11,websearch,"Mills Sartor 2005 fume hood ""3.5 times"" energy house annual cost per hood LBNL",10,T2 Mills Sartor abstract and OSTI record
+2026-12-11,websearch,"""Smart Labs"" toolkit cost per cfm per year outside air laboratory ventilation energy kWh therms per cfm",20,"T2 Smart Labs, UCI, PG&E sourcebook"
+2026-12-11,websearch,annual heating energy per cfm outside air Btu per cfm-year degree days 1.08 formula laboratory 100% outside air kWh per cfm,19,T2 method: BPI formula sheet 1.08 x cfm x HDD x 24
+2026-12-11,web-fetch,https://ideas.repec.org/a/eee/energy/v30y2005i10p1859-1864.html,1,T2 Mills Sartor 2005 Energy abstract (RePEc)
+2026-12-11,web-fetch,https://www.osti.gov/biblio/862161,1,T2 LBNL-55400 record with per-hood costs
+2026-12-11,web-fetch,https://fumehoodcalculator.lbl.gov/docs/about,0,"T2 JS-only page, no text"
+2026-12-11,web-fetch,https://fumehoods.lbl.gov/,0,T2 DNS failure
+2026-12-11,web-fetch,https://www.osti.gov/servlets/purl/983250,1,T2/T6 LBNL Self-benchmarking Guide for Laboratory Buildings (2009) full text
+2026-12-11,web-fetch,https://www.osti.gov/servlets/purl/919399,1,T2/T6 Metrics and Benchmarks for Energy Efficiency in Laboratories (2007) full text
+2026-12-11,web-fetch,https://www.osti.gov/servlets/purl/922847,1,T6 Labs21 Right-Sizing Laboratory Equipment Loads (LBNL-60604) full text
+2026-12-11,web-fetch,https://www.osti.gov/servlets/purl/929009,1,T6 LBNL-58497 HPAC version full text
+2026-12-11,web-fetch,https://www.osti.gov/servlets/purl/1350977,1,T2/T6 LBNL-1007254 Characterizing the Laboratory Market full text
+2026-12-11,web-fetch,https://www.osti.gov/servlets/purl/1762252,BLOCKED,403 CloudFront
+2026-12-11,web-fetch,https://www.osti.gov/servlets/purl/2341998,0,404
+2026-12-11,web-fetch,https://www.osti.gov/servlets/purl/1219826 and 15004824,0,404 (Labs21 energy recovery guides)
+2026-12-11,web-fetch,https://www.nrel.gov/docs/fy05osti/36907.pdf and fy22osti/82413.pdf,0,timeout from runner
+2026-12-11,web-fetch,https://escholarship.org/content/qt3mz1k09q/qt3mz1k09q.pdf,BLOCKED,403 (eScholarship challenge)
+2026-12-11,web-fetch,https://escholarship.org/uc/item/5hh93790,BLOCKED,202 empty challenge (Gavankar 2014)
+2026-12-11,web-fetch,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1530-9290.2008.00057.x,BLOCKED,403 (Kushnir & Sanden 2008)
+2026-12-11,web-fetch,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jiec.12175,BLOCKED,403 (Gavankar 2014)
+2026-12-11,web-fetch,https://research.chalmers.se/en/publication/86680,1,"T1 Kushnir abstract only, no full text"
+2026-12-11,web-fetch,https://darchive.mblwhoilibrary.org/bitstream/1912/2970/1/Plata_thesis.pdf,BLOCKED,captcha redirect (Plata 2009 thesis)
+2026-12-11,web-fetch,https://dspace.mit.edu/server/api/core/bitstreams/761f942a-9a6e-432d-a291-5af71ce0dccc/content,1,T1 Gutowski Liow Sekulic 2010 full text (MIT OA)
+2026-12-11,web-fetch,https://dukespace.lib.duke.edu/handle/10161/9128,BLOCKED,bot challenge (Duke thesis on CVD LCA)
+2026-12-11,web-fetch,https://conservancy.umn.edu/server/api/core/bitstreams/bbadc66b-f50f-4c35-abcc-d88bde024337/content,1,T2 UMN Duluth fume hood report (gray lit)
+2026-12-11,web-fetch,https://sustainability.tufts.edu/wp-content/uploads/FumeHoodPaper.pdf,1,"T2 Tufts 2004 fume hood study (gray lit, $/cfm-yr)"
+2026-12-11,web-fetch,https://ehs.uci.edu/energy/_docs/SafelyCutYourLaboratoryEnergyUseinHalf.pdf,1,T2 UCI Labs21 2012 training ($4-5/cfm)
+2026-12-11,web-fetch,https://PGE.com/assets/pge/docs/save-energy-and-money/rebate-and-incentives/Labs_BestPractices.pdf,1,T2 PG&E High Performance Laboratories sourcebook 2011 (W/cfm table)
+2026-12-11,web-fetch,https://exams.bpi.org/site/resources/public/online-testing/Formula_Sheet_1-23-14.pdf,1,T2 BPI ventilation heat-loss formula
+2026-12-11,web-fetch,https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a,1,T2 EIA Utah commercial electricity price Sep 2026
+2026-12-11,web-fetch,https://www.eia.gov/dnav/ng/ng_pri_sum_dcu_SUT_a.htm,1,T2 EIA Utah natural gas prices
+2026-12-11,web-fetch,https://www.research.unipd.it/bitstream/11577/3591804/1/Visentin%20et%20al%202026.pdf,BLOCKED,timeout then 0-byte 200 (Visentin 2026 OA copy)
+2026-12-11,web-fetch,https://hdl.handle.net/11577/3591804,BLOCKED,timeout
+2026-12-11,noaa-ncei,normals-annualseasonal-1991-2020 station USC00427064 all ANN degree-day fields,1,T7/T2 Provo BYU HDD/CDD at several bases for derived ventilation energy
+2026-12-11,websearch,Carbolite Gero MTF 12/25/250 mini tube furnace holding power max power datasheet,16,"T3 (furnace holding power) candidate URLs (keison, horiba, carbolite catalog PDFs) [helper agent]"
+2026-12-11,websearch,Nabertherm tube furnace catalog pdf R 50/250/12 connected load kW,19,T3 (furnace holding power) nabertherm product page + laboratory_english.pdf [helper agent]
+2026-12-11,websearch,Lindberg Blue M Mini-Mite tube furnace TF55030A manual pdf heat-up time watts,16,T3 (furnace holding power) thermo knowledge base manual 304243H01 [helper agent]
+2026-12-11,websearch,MTI OTF-1200X-S split tube furnace 1 inch 1.2 KW specifications,17,T3 (furnace holding power) mtixtl product page [helper agent]
+2026-12-11,websearch,CSB GP1272 F2 datasheet constant current discharge table 15 min 1.60V,19,T5 (UPS/VRLA) csb-battery.com datasheets [helper agent]
+2026-12-11,websearch,IEEE 485 aging factor 1.25 temperature correction design margin battery sizing UFC OR TM 5-693 pdf,10,T5 (UPS/VRLA) vertiv battcon aging factor paper [helper agent]
+2026-12-11,openalex,tube furnace power consumption measured steady state,16238,T3 (furnace holding power) measured holding power lab tube furnace [helper agent]
+2026-12-11,openalex,life cycle energy carbon nanotube chemical vapor deposition furnace electricity measured,1469,T3 (furnace holding power) LCA CNT furnace metered electricity [helper agent]
+2026-12-11,openalex,laboratory tube furnace energy consumption kWh,5128,T3 (furnace holding power) lab tube furnace energy [helper agent]
+2026-12-11,phy.uniri.hr,https://phy.uniri.hr/wp-content/uploads/2025/03/Carbolite20catalog.8.pdf,404,T3 (furnace holding power) probe Carbolite Gero catalog page for MTF table [helper agent]
+2026-12-11,phy.uniri.hr,https://phy.uniri.hr/wp-content/uploads/2025/03/Carbolite20catalog.9.pdf,404,T3 (furnace holding power) probe Carbolite Gero catalog page for MTF table [helper agent]
+2026-12-11,phy.uniri.hr,https://phy.uniri.hr/wp-content/uploads/2025/03/Carbolite20catalog.10.pdf,404,T3 (furnace holding power) probe Carbolite Gero catalog page for MTF table [helper agent]
+2026-12-11,phy.uniri.hr,https://phy.uniri.hr/wp-content/uploads/2025/03/Carbolite20catalog.12.pdf,404,T3 (furnace holding power) probe Carbolite Gero catalog page for MTF table [helper agent]
+2026-12-11,phy.uniri.hr,https://phy.uniri.hr/wp-content/uploads/2025/03/Carbolite20catalog.13.pdf,404,T3 (furnace holding power) probe Carbolite Gero catalog page for MTF table [helper agent]
+2026-12-11,crossref,life-cycle energy analysis single wall carbon nanotubes laser vaporization,856253,T3 (furnace holding power) Ganter 2009 metered tube furnace? [helper agent]
+2026-12-11,crossref,minimum exergy requirements manufacturing carbon nanotubes,1989929,T3 (furnace holding power) Gutowski CVD reactor measured electricity [helper agent]
+2026-12-11,openalex,life cycle greenhouse gas emissions long and pure carbon nanotubes on-substrate fluidized-bed chemical vapor deposition,540,T3 (furnace holding power) Teah 2020 measured furnace electricity [helper agent]
+2026-12-11,openalex,abstracts: 10.1109/issst.2010.5507687; 10.1109/issst.2009.5156708; 10.1021/acssuschemeng.9b04542; W124097693,4,T3 (furnace holding power) abstract check for metered furnace power [helper agent]
+2026-12-11,openalex,"fulltext.search:""power consumption of the tube furnace""",0,T3 (furnace holding power) full-text phrase search for measured tube furnace power [helper agent]
+2026-12-11,openalex,"fulltext.search:""tube furnace consumed""",11,T3 (furnace holding power) full-text phrase search for measured tube furnace power [helper agent]
+2026-12-11,openalex,"fulltext.search:""electricity consumption of the tube furnace""",0,T3 (furnace holding power) full-text phrase search for measured tube furnace power [helper agent]
+2026-12-11,carbolite-reseller,https://keison.co.uk/carbolite/carb21.htm,1,T3 (furnace holding power) MTF table with holding power (reseller copy of Carbolite catalog) [helper agent]
+2026-12-11,carbolite-catalog-copy,https://phy.uniri.hr/wp-content/uploads/2025/03/Carbolite20catalog.11.pdf,1,T3 (furnace holding power) Carbolite Gero catalog p53 CTF/TZF holding power [helper agent]
+2026-12-11,carbolite-catalog-copy,https://www.clarksonlab.com/car/PDF/Tube_Furnace_all.pdf,1,T3 (furnace holding power) Carbolite 1999 tube furnace brochure: MTF and HST/VST split holding power [helper agent]
+2026-12-11,carbolite.com,https://www.carbolite-gero.com/files/96107/product-overview.pdf,1,T3 (furnace holding power) current overview; no MTF holding power [helper agent]
+2026-12-11,carbolite-gero.com,https://www.carbolite-gero.com/products/tube-furnaces/single-zone-tube-furnaces/mtf-mini-tube-furnace/,0,T3 (furnace holding power) guessed URL 404 [helper agent]
+2026-12-11,nabertherm.com,https://nabertherm.com/en/products/labor/tube-furnaces/compact-tube-furnaces-1300-degc,1,T3 (furnace holding power) R 50/250/12 connected load 1.9 kW [helper agent]
+2026-12-11,nabertherm.com,https://nabertherm.com/sites/default/files/2021-10/laboratory_english.pdf,0,T3 (furnace holding power) 404 [helper agent]
+2026-12-11,mtixtl.com,https://mtixtl.com/en-internon/products/OTF-1200X-S,1,T3 (furnace holding power) OTF-1200X-S specs 1.2 kW 8in zone [helper agent]
+2026-12-11,mse.ucr.edu,https://www.mse.ucr.edu/media/466/download,1,T3 (furnace holding power) MTI OTF-1200X-S manual (UCR copy) 1200W 16A breaker [helper agent]
+2026-12-11,thermofisher-kb,https://knowledge1.thermofisher.com/Lab_Equipment/Lab_Ovens_and_Furnaces/Furnaces/Furnace_Operator_Manuals/304243H01_-_Lindberg_Blue_Mini-Mite_Tube_Furnace_-_Installation_and_Operation_Manual,1,T3 (furnace holding power) Mini-Mite watts table [helper agent]
+2026-12-11,thermofisher-kb,https://knowledge1.thermofisher.com/@api/deki/files/5355/304243H01_-_Rev_F_-_Lindberg_Blue_Mini-Mite_Tube_Furnace_-_Installation_and_Operation_Manual.pdf?revision=2,1,T3 (furnace holding power) Mini-Mite manual Rev F 800 W 6.7 A [helper agent]
+2026-12-11,pubs.acs.org,https://pubs.acs.org/doi/suppl/10.1021/acssuschemeng.9b04542/suppl_file/sc9b04542_si_001.pdf,BLOCKED,T3 (furnace holding power) Teah 2020 SI 403 [helper agent]
+2026-12-11,vertiv.com,https://www.vertiv.com/48dd3b/globalassets/documents/battcon-static-assets/2000/aging-factors-in-battery-sizing.pdf,1,T5 (UPS/VRLA) McDowall Battcon 2000 aging factor 1.25 [helper agent]
+2026-12-11,vertiv.com,https://www.vertiv.com/4afb99/globalassets/documents/battcon-static-assets/2018/alternative-battery-sizing-method-for-end-of-life-run-time.pdf,1,T5 (UPS/VRLA) C&D Battcon 2018 EOL run time [helper agent]
+2026-12-11,wbdg.org,https://www.wbdg.org/FFC/DOD/STC/twewg_tp4.pdf,1,T5 (UPS/VRLA) TSEWG TP-4 aging 1.25 temp table design margin 10-15% [helper agent]
+2026-12-11,tpub.com,https://buildingcriteria2.tpub.com/ufc_3_520_01/ufc_3_520_010231.htm,1,T5 (UPS/VRLA) UFC 3-520-01 (2002) App E same factors [helper agent]
+2026-12-11,site.ieee.org,https://site.ieee.org/houston/files/2020/03/Battery-Sizing-Considerations-IEEE-2020.pdf,0,T5 (UPS/VRLA) Saft talk 504 then 404 [helper agent]
+2026-12-11,csb-battery.com,https://csb-battery.com/wp-content/uploads/2026/03/CSB-Datasheet-GP1272F2-12V28W-01312026.pdf,1,T5 (UPS/VRLA) GP1272F2 CC and CP tables [helper agent]
+2026-12-11,lightingsupply.com,https://lightingsupply.com/cdn/shop/files/PS1270.pdf,1,"T5 (UPS/VRLA) Power-Sonic PS-1270 datasheet copy, 15-min 3.5 Ah [helper agent]"
+2026-12-11,power-sonic.com,https://www.power-sonic.com/?p=1511,0,T5 (UPS/VRLA) 404 [helper agent]
+2026-12-11,mouser.com,https://www.mouser.com/datasheet/2/331/PS_Summary_Specification_Sheet_rEV_2-3477649.pdf,0,T5 (UPS/VRLA) returned HTML not PDF [helper agent]
+2026-12-11,farnell.com,https://www.farnell.com/datasheets/1791987.pdf,1,T5 (UPS/VRLA) Century Yuasa NP7.2-12FR datasheet [helper agent]
+2026-12-11,rs-online.com,https://docs.rs-online.com/0504/A700000016238796.pdf,0,"T5 (UPS/VRLA) image-only PDF, 59 chars [helper agent]"
+2026-12-11,panasonic.com,https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/3551,1,T5 (UPS/VRLA) Panasonic LC-P127R2P sheet (Aug 2005) [helper agent]
+2026-12-11,mikrocontroller.net,https://mikrocontroller.net/attachment/642826/LC-R127R2P.pdf,BLOCKED,T5 (UPS/VRLA) 403 [helper agent]
+2026-12-11,websearch,Yuasa NP7-12 datasheet pdf discharge characteristics capacity 20 hour rate 1 hour rate,18,T5 (UPS/VRLA) [helper agent]
+2026-12-11,websearch,Power-Sonic PS-1270 datasheet pdf rated capacity 20 hr 10 hr 5 hr 1 hr 15 min,18,T5 (UPS/VRLA) [helper agent]
+2026-12-11,websearch,IEEE 1184 UPS battery sizing aging factor 1.25 design margin open pdf white paper,10,"T5 (UPS/VRLA) TSEWG TP-4, Saft talk, UFC [helper agent]"
+2026-12-11,websearch,Panasonic LC-R127R2P datasheet pdf discharge current 1 hour rate 20 hour rate 7.2Ah,20,T5 (UPS/VRLA) [helper agent]
+2026-12-11,websearch,carbolite-gero.com MTF 12/38/250 tube furnace holding power,15,"T3 (furnace holding power) clarksonlab brochure, product overview [helper agent]"
+2026-12-11,standards.ieee.org,https://standards.ieee.org/ieee/1184/10651/,1,T5 (UPS/VRLA) IEEE 1184 page (title/status) [helper agent]
+2026-12-11,openalex,split tube furnace thermal model heat loss measured power validation,5216,T3 (furnace holding power) tube furnace heat loss model with measured power [helper agent]
+2026-12-11,osti,title=tube furnace,12,T3 (furnace holding power) OSTI title tube furnace [helper agent]
+2026-12-11,mdpi.com,https://www.mdpi.com/2071-1050/17/19/8940/pdf?version=1760008646,1,T3 (furnace holding power) Brzychczyk 2025 tube furnace modernization: no power data [helper agent]
+2026-12-11,osti.gov,https://www.osti.gov/servlets/purl/1571074,1,"T3 (furnace holding power) IR tube furnace 150 W to 1100 C (IR lamp, context only) [helper agent]"
+2026-12-11,iopscience.iop.org,https://iopscience.iop.org/article/10.1088/0950-7671/20/1/412/pdf,BLOCKED,T3 (furnace holding power) 1943 Small Electric Tube Furnaces 403 [helper agent]
+2026-12-11,web.archive.org,https://web.archive.org/web/2024id_/https://site.ieee.org/houston/files/2020/03/Battery-Sizing-Considerations-IEEE-2020.pdf,0,T5 (UPS/VRLA) 429 rate limited [helper agent]
+2026-12-11,yuasaeurope-copy,https://res.cloudinary.com/sonepar-fr/raw/upload/s--wpLzFKbh--/v1/documents/894/NP7-12.pdf,1,T5 (UPS/VRLA) Yuasa Europe NP7-12 tech data sheet (distributor copy) [helper agent]
+2026-12-11,openalex,"fulltext.search:""tube furnace"",fulltext.search:""Kill A Watt""",2,T3 (furnace holding power) full-text: tube furnace + power meter terms [helper agent]
+2026-12-11,openalex,"fulltext.search:""tube furnace"",fulltext.search:""wattmeter""",21,T3 (furnace holding power) full-text: tube furnace + power meter terms [helper agent]
+2026-12-11,openalex,"fulltext.search:""tube furnace"",fulltext.search:""electricity consumption was measured""",2,T3 (furnace holding power) full-text: tube furnace + power meter terms [helper agent]
+2026-12-11,osti.gov,https://www.osti.gov/servlets/purl/1981328,1,"T3 (furnace holding power) UND/NETL coal graphene report: Kill-A-Watt/Fluke metered kWh per batch (1600 C tube furnace, context) [helper agent]"
+2026-12-11,worktribe.com,https://nottingham-repository.worktribe.com/file/893646/1/A%20comparative%20LCA%20of%20different%20graphene%20-%20green%20open%20access.pdf,BLOCKED,T3 (furnace holding power) Cossutta 2017 403 [helper agent]
+2026-12-11,pubs.rsc.org,https://pubs.rsc.org/en/content/articlepdf/2017/gc/c7gc02444d,BLOCKED,T3 (furnace holding power) Cossutta 2017 403 [helper agent]
+2026-12-11,nvlpubs.nist.gov,https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir10170.pdf,0,T3 (furnace holding power) guessed path 404 [helper agent]
+2026-12-11,nvlpubs.nist.gov,https://nvlpubs.nist.gov/nistpubs/Legacy/RPT/nbsreport10170.pdf,1,T3 (furnace holding power) NBS Report 10170 ISO noncombustibility furnace 0.95 kW at 750 C wattmeter [helper agent]
+2026-12-11,csb-battery.com,https://csb-battery.com/wp-content/uploads/2026/03/CSB-Datasheet-GP1272-01312026.pdf,1,T5 (UPS/VRLA) GP1272 sheet for nominal Ah and 20 h column [helper agent]
+2026-12-11,csb-battery.com,https://csb-battery.com/wp-content/uploads/2026/03/CSB-Datasheet-GP1272-01312026.pdf,0,T5 (UPS/VRLA) 429 rate limited [helper agent]
+2026-12-11,ncei.noaa.gov,https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USC00427064&dataTypes=ANN-HTDD-NORMAL%2CANN-CLDD-NORMAL&format=json,1,"T7 (design weather) weather: Provo BYU HDD 4968.0 CDD 1204.8 (base 65 F, 1991-2020) [helper agent]"
+2026-12-11,ncei.noaa.gov,https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USW00024127&dataTypes=ANN-HTDD-NORMAL%2CANN-CLDD-NORMAL&format=json,1,"T7 (design weather) weather: SLC Intl HDD 5153.9 CDD 1419.7 (base 65 F, 1991-2020) [helper agent]"
+2026-12-11,openalex,cold wall CVD graphene resistive heating hydrogen heat loss,1025,T4 (heater H2 vs vacuum) A: cold-wall CVD heat loss in H2 [helper agent]
+2026-12-11,ashrae-meteo.info,https://ashrae-meteo.info/v2.0/index.php?lat=40.788&lng=-111.968&place=%27%27&wmo=725720&ashrae_version=2021,BLOCKED,"T7 (design weather) weather: HTTP 429 rate-limited, 0 bytes [helper agent]"
+2026-12-11,webbook.nist.gov,https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C1333740&Type=IsoBar&Digits=5&P=0.101325&THigh=1200&TLow=300&TInc=100&TUnit=K&PUnit=MPa (normal H2 isobar 1 atm),1,T4 (heater H2 vs vacuum) A: k_H2 0.1867 W/m/K at 300 K; 0.3839 at 800 K; 0.4604 at 1000 K (table stops at 1000 K) [helper agent]
+2026-12-11,webbook.nist.gov,https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7440371&Type=IsoBar&Digits=5&P=0.101325&THigh=1200&TLow=300&TInc=100&TUnit=K&PUnit=MPa (Ar isobar 1 atm),1,T4 (heater H2 vs vacuum) A: k_Ar 0.01784 at 300 K; 0.03746 at 800 K; 0.04358 at 1000 K; 0.04916 at 1200 K [helper agent]
+2026-12-11,openalex,suspended heated silicon platform rapid thermal control carbon nanotube synthesis,3181,T4 (heater H2 vs vacuum) A: van Laake/Hart heated Si platform [helper agent]
+2026-12-11,openalex,MEMS nanoreactor atomic resolution electron microscopy heater power hydrogen 1 bar,25,T4 (heater H2 vs vacuum) A: MEMS nanoreactor heater power in H2 [helper agent]
+2026-12-11,crossref,heater power vacuum versus hydrogen atmosphere heat loss substrate heater CVD,109110,T4 (heater H2 vs vacuum) A: heater power vacuum vs H2 [helper agent]
+2026-12-11,openalex,Hart chemical mechanical thermal control substrate-bound carbon nanotube growth thesis MIT,76,T4 (heater H2 vs vacuum) A: Hart 2006 MIT thesis (heated Si platform) [helper agent]
+2026-12-11,openalex,Atomic-scale electron microscopy at ambient pressure nanoreactor,1429,T4 (heater H2 vs vacuum) A: Creemer 2008 nanoreactor [helper agent]
+2026-12-11,websearch,ASHRAE climatic design conditions Salt Lake City 99.6% heating dry bulb 0.4% cooling mean coincident wet bulb,10,T7 (design weather) weather: found NCEI engineering weather PDFs (KPVU) and FGIA ASHRAE 2005 city list; ashrae handbook pages paywalled [helper agent]
+2026-12-11,websearch,heater power vacuum versus 1 atm hydrogen substrate heater heat loss cold-wall CVD reactor watts,10,T4 (heater H2 vs vacuum) A: no direct vacuum-vs-H2 power data; Bointon arXiv 1506.08569 found [helper agent]
+2026-12-11,repository.tudelft.nl,https://repository.tudelft.nl/file/File_fad40373-6317-4c78-9d61-f3f00e94a885 (Spruit 2017 MSc thesis),1,T4 (heater H2 vs vacuum) A: Fig 4.3 power vs T in vacuum and 1 bar N2/He for MEMS nanoreactor; text p.~25: 10-65 mW vacuum vs 100-250 mW air at 1000 C [helper agent]
+2026-12-11,ncei.noaa.gov,https://www.ncei.noaa.gov/pub/access/cebrequests/engineeringwx/ICAO_KPVU_EWD_SI.pdf,1,T7 (design weather) weather: Provo Muni 1988-2017 0.4% 35 C/MCWB 17 C; 99.6% -15 C [helper agent]
+2026-12-11,ncei.noaa.gov,https://www.ncei.noaa.gov/pub/data/EngineeringWeatherData_CDROM/engwx/provo_ut.pdf,1,T7 (design weather) weather: Provo WMO 725724 1980-1996 0.4% 95 F/MCWB 64 F; 99.6% 4 F (older EWD 2000) [helper agent]
+2026-12-11,fgiaonline.org,https://fgiaonline.org/wp-content/uploads/2025/02/ASHRAE-Temperatures-for-Major-US-Cities.pdf,BLOCKED,"T7 (design weather) weather: returned 3 KB HTML page, not the PDF [helper agent]"
+2026-12-11,ncei.noaa.gov,https://www.ncei.noaa.gov/pub/access/cebrequests/engineeringwx/ICAO_KSLC_EWD_IP.pdf,1,T7 (design weather) weather: SLC Intl 1988-2017 0.4% 99 F/MCWB 63 F; 99.6% 10 F [helper agent]
+2026-12-11,ncei.noaa.gov,https://www.ncei.noaa.gov/pub/access/cebrequests/engineeringwx/ICAO_KPVU_EWD_IP.pdf,1,T7 (design weather) weather: Provo Muni 1988-2017 0.4% 95 F/MCWB 63 F; 99.6% 5 F [helper agent]
+2026-12-11,arxiv.org,https://arxiv.org/pdf/1506.08569 (Bointon et al. 2015 preprint with SI),1,T4 (heater H2 vs vacuum) A: Moorfield nanoCVD-8G; SI assumes 0.3 kW draw; vacuum 0.05 Torr and 5 Torr gas only; no 1 atm power data [helper agent]
+2026-12-11,openalex,thermal conductivity hydrogen argon gas mixtures measurement high temperature,41166,T4 (heater H2 vs vacuum) A: H2-Ar mixture conductivity [helper agent]
+2026-12-11,crossref,Langmuir convection and conduction of heat in gases,1015160,T4 (heater H2 vs vacuum) A: Langmuir 1912 heat loss in H2 [helper agent]
+2026-12-11,ashrae-meteo.info,https://ashrae-meteo.info/v2.0/request_meteo_parametres.php (POST wmo=725720 and 725724; ashrae_version=2021; IP),BLOCKED,T7 (design weather) weather: HTTP 429 both; WebFetch of index page returned no station data (JS-rendered) [helper agent]
+2026-12-11,websearch,van Laake Hart Slocum suspended heated silicon platform power consumption helium hydrogen atmosphere watts temperature,10,T4 (heater H2 vs vacuum) A: found MIT mechanosynthesis page for van Laake 2007 [helper agent]
+2026-12-11,mechanosynthesis.mit.edu,https://mechanosynthesis.mit.edu/journals/016_lcvlaake_rsi_platform.pdf,0,T4 (heater H2 vs vacuum) A: 404; Wayback copy also 404; full text not read [helper agent]
+2026-12-11,openalex,substrate heater power atmospheric pressure hydrogen versus vacuum heat loss gas conduction,2236,T4 (heater H2 vs vacuum) A: macroscale heater power vacuum vs H2 [helper agent]
+2026-12-11,openalex,button heater hydrogen bar power,58,T4 (heater H2 vs vacuum) A: OpenAlex fulltext 'button heater' + H2 [helper agent]
+2026-12-11,s2-snippet,heater power vacuum 1 bar hydrogen button heater,BLOCKED,T4 (heater H2 vs vacuum) A: Semantic Scholar snippet search HTTP 429 [helper agent]
+2026-12-11,s2-snippet,substrate heater power atmospheric pressure hydrogen compared to vacuum watts,BLOCKED,T4 (heater H2 vs vacuum) A: Semantic Scholar snippet search HTTP 429 [helper agent]
+2026-12-11,openalex,thermal conductivity hydrogen-argon mixtures,52080,T4 (heater H2 vs vacuum) A: H2-Ar mixture k data [helper agent]
+2026-12-11,crossref,thermal conductivity of binary gas mixtures hydrogen argon experimental,4440305,T4 (heater H2 vs vacuum) A: H2-Ar mixture k data [helper agent]
+2026-12-11,websearch,"""button heater"" hydrogen ""1 bar"" OR ""1 atm"" heater power watts vacuum high-pressure cell sample temperature",10,T4 (heater H2 vs vacuum) A: no vacuum-vs-1 atm heater power found; EPFL H2 XRD cell water-cooled due to H2 conductivity (not read) [helper agent]
+2026-12-11,pubs.aip.org,https://pubs.aip.org/aip/rsi/article-pdf/doi/10.1063/1.5021641/15768930/045104_1_online.pdf,BLOCKED,T4 (heater H2 vs vacuum) A: HTTP 403; WebFetch redirected to silverchair article-minimal; not read [helper agent]
+2026-12-11,scholarlypublications.universiteitleiden.nl,https://scholarlypublications.universiteitleiden.nl/download/1887/4286904/1,1,T4 (heater H2 vs vacuum) A: Motaee 2026 thesis cover file only (2 pages); chapters not fetched [helper agent]
+2026-12-11,iopscience.iop.org,https://iopscience.iop.org/article/10.1088/0022-3727/42/5/055213/pdf,BLOCKED,T4 (heater H2 vs vacuum) A: HTTP 403 (Ar-H2 plasma transport properties) [helper agent]
+2026-12-11,heatwavelabs.com,https://www.heatwavelabs.com/,BLOCKED,T4 (heater H2 vs vacuum) A: curl timeout (000); WebFetch TLS certificate mismatch; no app notes read [helper agent]
+2026-12-11,websearch,"Hart 2006 MIT PhD thesis ""Chemical, mechanical, and thermal control of substrate-bound carbon nanotube growth"" dspace",10,T4 (heater H2 vs vacuum) A: DSpace handle 1721.1/38257 [helper agent]
+2026-12-11,dspace.mit.edu,https://dspace.mit.edu/server/api/core/bitstreams/181c845d-d9a9-4d4b-8a9e-f4040384b2ac/content (Hart 2006 PhD thesis; handle 1721.1/38257),1,T4 (heater H2 vs vacuum) A: full text; p.237 1x5 cm Si platform 800 C with 140 W; Fig 6-14 p.248 constant 4.87 A: Ar ~876 C vs Ar/H2 ~845 C vs He/H2 ~823 C; Fig 6-15a power vs T [helper agent]
+2026-12-11,ashrae-meteo.info,http://ashrae-meteo.info/v2.0/request_meteo_parametres.php (POST wmo=725724; ashrae_version=2017),BLOCKED,T7 (design weather) weather: retry over http; HTTP 429 again [helper agent]
+2026-12-11,websearch,Provo Utah ASHRAE 99.6% heating design temperature 0.4% cooling design dry bulb mean coincident wet bulb design standards,16,T7 (design weather) weather: only NCEI EWD PDFs and paywalled ASHRAE handbook/Std 169 pages; no open table with Provo/SLC ASHRAE values [helper agent]
+2026-12-11,arxiv,"all:""cold wall"" AND all:CVD AND all:heater",0,T4 arXiv cold-wall CVD heater
+2026-12-11,arxiv,"all:""carbon nanotube"" AND all:forest AND all:energy AND all:consumption",0,T1 arXiv CNT forest energy consumption
+2026-12-11,crossref,laboratory equipment heat gain W/m2 plug load measured laboratory buildings,929044,T6 crossref lab plug load density
+2026-12-11,arxiv,all:cold AND all:wall AND all:chemical AND all:vapor AND all:deposition AND all:heater,0,T4 arXiv cold-wall CVD heater (no-quote syntax)
+2026-12-11,arxiv,all:carbon AND all:nanotube AND all:life AND all:cycle AND all:energy,1,T1 arXiv CNT life cycle energy
+2026-12-11,websearch,Carbolite Gero MTF 12/25/250 mini tube furnace holding power max power datasheet,16,"TA candidate URLs (keison, horiba, carbolite catalog PDFs)"
+2026-12-11,websearch,Nabertherm tube furnace catalog pdf R 50/250/12 connected load kW,19,TA nabertherm product page + laboratory_english.pdf
+2026-12-11,websearch,Lindberg Blue M Mini-Mite tube furnace TF55030A manual pdf heat-up time watts,16,TA thermo knowledge base manual 304243H01
+2026-12-11,websearch,MTI OTF-1200X-S split tube furnace 1 inch 1.2 KW specifications,17,TA mtixtl product page
+2026-12-11,websearch,CSB GP1272 F2 datasheet constant current discharge table 15 min 1.60V,19,TB csb-battery.com datasheets
+2026-12-11,websearch,IEEE 485 aging factor 1.25 temperature correction design margin battery sizing UFC OR TM 5-693 pdf,10,TB vertiv battcon aging factor paper
+2026-12-11,openalex,tube furnace power consumption measured steady state,16238,TA measured holding power lab tube furnace
+2026-12-11,openalex,life cycle energy carbon nanotube chemical vapor deposition furnace electricity measured,1469,TA LCA CNT furnace metered electricity
+2026-12-11,openalex,laboratory tube furnace energy consumption kWh,5128,TA lab tube furnace energy
+2026-12-11,phy.uniri.hr,https://phy.uniri.hr/wp-content/uploads/2025/03/Carbolite20catalog.8.pdf,404,TA probe Carbolite Gero catalog page for MTF table
+2026-12-11,phy.uniri.hr,https://phy.uniri.hr/wp-content/uploads/2025/03/Carbolite20catalog.9.pdf,404,TA probe Carbolite Gero catalog page for MTF table
+2026-12-11,phy.uniri.hr,https://phy.uniri.hr/wp-content/uploads/2025/03/Carbolite20catalog.10.pdf,404,TA probe Carbolite Gero catalog page for MTF table
+2026-12-11,phy.uniri.hr,https://phy.uniri.hr/wp-content/uploads/2025/03/Carbolite20catalog.12.pdf,404,TA probe Carbolite Gero catalog page for MTF table
+2026-12-11,phy.uniri.hr,https://phy.uniri.hr/wp-content/uploads/2025/03/Carbolite20catalog.13.pdf,404,TA probe Carbolite Gero catalog page for MTF table
+2026-12-11,crossref,life-cycle energy analysis single wall carbon nanotubes laser vaporization,856253,TA Ganter 2009 metered tube furnace?
+2026-12-11,crossref,minimum exergy requirements manufacturing carbon nanotubes,1989929,TA Gutowski CVD reactor measured electricity
+2026-12-11,openalex,life cycle greenhouse gas emissions long and pure carbon nanotubes on-substrate fluidized-bed chemical vapor deposition,540,TA Teah 2020 measured furnace electricity
+2026-12-11,openalex,abstracts: 10.1109/issst.2010.5507687; 10.1109/issst.2009.5156708; 10.1021/acssuschemeng.9b04542; W124097693,4,TA abstract check for metered furnace power
+2026-12-11,openalex,"fulltext.search:""power consumption of the tube furnace""",0,TA full-text phrase search for measured tube furnace power
+2026-12-11,openalex,"fulltext.search:""tube furnace consumed""",11,TA full-text phrase search for measured tube furnace power
+2026-12-11,openalex,"fulltext.search:""electricity consumption of the tube furnace""",0,TA full-text phrase search for measured tube furnace power
+2026-12-11,carbolite-reseller,https://keison.co.uk/carbolite/carb21.htm,1,TA MTF table with holding power (reseller copy of Carbolite catalog)
+2026-12-11,carbolite-catalog-copy,https://phy.uniri.hr/wp-content/uploads/2025/03/Carbolite20catalog.11.pdf,1,TA Carbolite Gero catalog p53 CTF/TZF holding power
+2026-12-11,carbolite-catalog-copy,https://www.clarksonlab.com/car/PDF/Tube_Furnace_all.pdf,1,TA Carbolite 1999 tube furnace brochure: MTF and HST/VST split holding power
+2026-12-11,carbolite.com,https://www.carbolite-gero.com/files/96107/product-overview.pdf,1,TA current overview; no MTF holding power
+2026-12-11,carbolite-gero.com,https://www.carbolite-gero.com/products/tube-furnaces/single-zone-tube-furnaces/mtf-mini-tube-furnace/,0,TA guessed URL 404
+2026-12-11,nabertherm.com,https://nabertherm.com/en/products/labor/tube-furnaces/compact-tube-furnaces-1300-degc,1,TA R 50/250/12 connected load 1.9 kW
+2026-12-11,nabertherm.com,https://nabertherm.com/sites/default/files/2021-10/laboratory_english.pdf,0,TA 404
+2026-12-11,mtixtl.com,https://mtixtl.com/en-internon/products/OTF-1200X-S,1,TA OTF-1200X-S specs 1.2 kW 8in zone
+2026-12-11,mse.ucr.edu,https://www.mse.ucr.edu/media/466/download,1,TA MTI OTF-1200X-S manual (UCR copy) 1200W 16A breaker
+2026-12-11,thermofisher-kb,https://knowledge1.thermofisher.com/Lab_Equipment/Lab_Ovens_and_Furnaces/Furnaces/Furnace_Operator_Manuals/304243H01_-_Lindberg_Blue_Mini-Mite_Tube_Furnace_-_Installation_and_Operation_Manual,1,TA Mini-Mite watts table
+2026-12-11,thermofisher-kb,https://knowledge1.thermofisher.com/@api/deki/files/5355/304243H01_-_Rev_F_-_Lindberg_Blue_Mini-Mite_Tube_Furnace_-_Installation_and_Operation_Manual.pdf?revision=2,1,TA Mini-Mite manual Rev F 800 W 6.7 A
+2026-12-11,pubs.acs.org,https://pubs.acs.org/doi/suppl/10.1021/acssuschemeng.9b04542/suppl_file/sc9b04542_si_001.pdf,BLOCKED,TA Teah 2020 SI 403
+2026-12-11,vertiv.com,https://www.vertiv.com/48dd3b/globalassets/documents/battcon-static-assets/2000/aging-factors-in-battery-sizing.pdf,1,TB McDowall Battcon 2000 aging factor 1.25
+2026-12-11,vertiv.com,https://www.vertiv.com/4afb99/globalassets/documents/battcon-static-assets/2018/alternative-battery-sizing-method-for-end-of-life-run-time.pdf,1,TB C&D Battcon 2018 EOL run time
+2026-12-11,wbdg.org,https://www.wbdg.org/FFC/DOD/STC/twewg_tp4.pdf,1,TB TSEWG TP-4 aging 1.25 temp table design margin 10-15%
+2026-12-11,tpub.com,https://buildingcriteria2.tpub.com/ufc_3_520_01/ufc_3_520_010231.htm,1,TB UFC 3-520-01 (2002) App E same factors
+2026-12-11,site.ieee.org,https://site.ieee.org/houston/files/2020/03/Battery-Sizing-Considerations-IEEE-2020.pdf,0,TB Saft talk 504 then 404
+2026-12-11,csb-battery.com,https://csb-battery.com/wp-content/uploads/2026/03/CSB-Datasheet-GP1272F2-12V28W-01312026.pdf,1,TB GP1272F2 CC and CP tables
+2026-12-11,lightingsupply.com,https://lightingsupply.com/cdn/shop/files/PS1270.pdf,1,"TB Power-Sonic PS-1270 datasheet copy, 15-min 3.5 Ah"
+2026-12-11,power-sonic.com,https://www.power-sonic.com/?p=1511,0,TB 404
+2026-12-11,mouser.com,https://www.mouser.com/datasheet/2/331/PS_Summary_Specification_Sheet_rEV_2-3477649.pdf,0,TB returned HTML not PDF
+2026-12-11,farnell.com,https://www.farnell.com/datasheets/1791987.pdf,1,TB Century Yuasa NP7.2-12FR datasheet
+2026-12-11,rs-online.com,https://docs.rs-online.com/0504/A700000016238796.pdf,0,"TB image-only PDF, 59 chars"
+2026-12-11,panasonic.com,https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/3551,1,TB Panasonic LC-P127R2P sheet (Aug 2005)
+2026-12-11,mikrocontroller.net,https://mikrocontroller.net/attachment/642826/LC-R127R2P.pdf,BLOCKED,TB 403
+2026-12-11,websearch,Yuasa NP7-12 datasheet pdf discharge characteristics capacity 20 hour rate 1 hour rate,18,TB
+2026-12-11,websearch,Power-Sonic PS-1270 datasheet pdf rated capacity 20 hr 10 hr 5 hr 1 hr 15 min,18,TB
+2026-12-11,websearch,IEEE 1184 UPS battery sizing aging factor 1.25 design margin open pdf white paper,10,"TB TSEWG TP-4, Saft talk, UFC"
+2026-12-11,websearch,Panasonic LC-R127R2P datasheet pdf discharge current 1 hour rate 20 hour rate 7.2Ah,20,TB
+2026-12-11,websearch,carbolite-gero.com MTF 12/38/250 tube furnace holding power,15,"TA clarksonlab brochure, product overview"
+2026-12-11,standards.ieee.org,https://standards.ieee.org/ieee/1184/10651/,1,TB IEEE 1184 page (title/status)
+2026-12-11,openalex,split tube furnace thermal model heat loss measured power validation,5216,TA tube furnace heat loss model with measured power
+2026-12-11,osti,title=tube furnace,12,TA OSTI title tube furnace
+2026-12-11,mdpi.com,https://www.mdpi.com/2071-1050/17/19/8940/pdf?version=1760008646,1,TA Brzychczyk 2025 tube furnace modernization: no power data
+2026-12-11,osti.gov,https://www.osti.gov/servlets/purl/1571074,1,"TA IR tube furnace 150 W to 1100 C (IR lamp, context only)"
+2026-12-11,iopscience.iop.org,https://iopscience.iop.org/article/10.1088/0950-7671/20/1/412/pdf,BLOCKED,TA 1943 Small Electric Tube Furnaces 403
+2026-12-11,web.archive.org,https://web.archive.org/web/2024id_/https://site.ieee.org/houston/files/2020/03/Battery-Sizing-Considerations-IEEE-2020.pdf,0,TB 429 rate limited
+2026-12-11,yuasaeurope-copy,https://res.cloudinary.com/sonepar-fr/raw/upload/s--wpLzFKbh--/v1/documents/894/NP7-12.pdf,1,TB Yuasa Europe NP7-12 tech data sheet (distributor copy)
+2026-12-11,openalex,"fulltext.search:""tube furnace"",fulltext.search:""Kill A Watt""",2,TA full-text: tube furnace + power meter terms
+2026-12-11,openalex,"fulltext.search:""tube furnace"",fulltext.search:""wattmeter""",21,TA full-text: tube furnace + power meter terms
+2026-12-11,openalex,"fulltext.search:""tube furnace"",fulltext.search:""electricity consumption was measured""",2,TA full-text: tube furnace + power meter terms
+2026-12-11,osti.gov,https://www.osti.gov/servlets/purl/1981328,1,"TA UND/NETL coal graphene report: Kill-A-Watt/Fluke metered kWh per batch (1600 C tube furnace, context)"
+2026-12-11,worktribe.com,https://nottingham-repository.worktribe.com/file/893646/1/A%20comparative%20LCA%20of%20different%20graphene%20-%20green%20open%20access.pdf,BLOCKED,TA Cossutta 2017 403
+2026-12-11,pubs.rsc.org,https://pubs.rsc.org/en/content/articlepdf/2017/gc/c7gc02444d,BLOCKED,TA Cossutta 2017 403
+2026-12-11,nvlpubs.nist.gov,https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir10170.pdf,0,TA guessed path 404
+2026-12-11,nvlpubs.nist.gov,https://nvlpubs.nist.gov/nistpubs/Legacy/RPT/nbsreport10170.pdf,1,TA NBS Report 10170 ISO noncombustibility furnace 0.95 kW at 750 C wattmeter
+2026-12-11,csb-battery.com,https://csb-battery.com/wp-content/uploads/2026/03/CSB-Datasheet-GP1272-01312026.pdf,1,TB GP1272 sheet for nominal Ah and 20 h column
+2026-12-11,csb-battery.com,https://csb-battery.com/wp-content/uploads/2026/03/CSB-Datasheet-GP1272-01312026.pdf,0,TB 429 rate limited
+2026-12-11,ncei.noaa.gov,https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USC00427064&dataTypes=ANN-HTDD-NORMAL%2CANN-CLDD-NORMAL&format=json,1,"TB weather: Provo BYU HDD 4968.0 CDD 1204.8 (base 65 F, 1991-2020)"
+2026-12-11,ncei.noaa.gov,https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-annualseasonal-1991-2020&stations=USW00024127&dataTypes=ANN-HTDD-NORMAL%2CANN-CLDD-NORMAL&format=json,1,"TB weather: SLC Intl HDD 5153.9 CDD 1419.7 (base 65 F, 1991-2020)"
+2026-12-11,openalex,cold wall CVD graphene resistive heating hydrogen heat loss,1025,TB A: cold-wall CVD heat loss in H2
+2026-12-11,ashrae-meteo.info,https://ashrae-meteo.info/v2.0/index.php?lat=40.788&lng=-111.968&place=%27%27&wmo=725720&ashrae_version=2021,BLOCKED,"TB weather: HTTP 429 rate-limited, 0 bytes"
+2026-12-11,webbook.nist.gov,https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C1333740&Type=IsoBar&Digits=5&P=0.101325&THigh=1200&TLow=300&TInc=100&TUnit=K&PUnit=MPa (normal H2 isobar 1 atm),1,TB A: k_H2 0.1867 W/m/K at 300 K; 0.3839 at 800 K; 0.4604 at 1000 K (table stops at 1000 K)
+2026-12-11,webbook.nist.gov,https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7440371&Type=IsoBar&Digits=5&P=0.101325&THigh=1200&TLow=300&TInc=100&TUnit=K&PUnit=MPa (Ar isobar 1 atm),1,TB A: k_Ar 0.01784 at 300 K; 0.03746 at 800 K; 0.04358 at 1000 K; 0.04916 at 1200 K
+2026-12-11,openalex,suspended heated silicon platform rapid thermal control carbon nanotube synthesis,3181,TB A: van Laake/Hart heated Si platform
+2026-12-11,openalex,MEMS nanoreactor atomic resolution electron microscopy heater power hydrogen 1 bar,25,TB A: MEMS nanoreactor heater power in H2
+2026-12-11,crossref,heater power vacuum versus hydrogen atmosphere heat loss substrate heater CVD,109110,TB A: heater power vacuum vs H2
+2026-12-11,openalex,Hart chemical mechanical thermal control substrate-bound carbon nanotube growth thesis MIT,76,TB A: Hart 2006 MIT thesis (heated Si platform)
+2026-12-11,openalex,Atomic-scale electron microscopy at ambient pressure nanoreactor,1429,TB A: Creemer 2008 nanoreactor
+2026-12-11,websearch,ASHRAE climatic design conditions Salt Lake City 99.6% heating dry bulb 0.4% cooling mean coincident wet bulb,10,TB weather: found NCEI engineering weather PDFs (KPVU) and FGIA ASHRAE 2005 city list; ashrae handbook pages paywalled
+2026-12-11,websearch,heater power vacuum versus 1 atm hydrogen substrate heater heat loss cold-wall CVD reactor watts,10,TB A: no direct vacuum-vs-H2 power data; Bointon arXiv 1506.08569 found
+2026-12-11,repository.tudelft.nl,https://repository.tudelft.nl/file/File_fad40373-6317-4c78-9d61-f3f00e94a885 (Spruit 2017 MSc thesis),1,TB A: Fig 4.3 power vs T in vacuum and 1 bar N2/He for MEMS nanoreactor; text p.~25: 10-65 mW vacuum vs 100-250 mW air at 1000 C
+2026-12-11,ncei.noaa.gov,https://www.ncei.noaa.gov/pub/access/cebrequests/engineeringwx/ICAO_KPVU_EWD_SI.pdf,1,TB weather: Provo Muni 1988-2017 0.4% 35 C/MCWB 17 C; 99.6% -15 C
+2026-12-11,ncei.noaa.gov,https://www.ncei.noaa.gov/pub/data/EngineeringWeatherData_CDROM/engwx/provo_ut.pdf,1,TB weather: Provo WMO 725724 1980-1996 0.4% 95 F/MCWB 64 F; 99.6% 4 F (older EWD 2000)
+2026-12-11,fgiaonline.org,https://fgiaonline.org/wp-content/uploads/2025/02/ASHRAE-Temperatures-for-Major-US-Cities.pdf,BLOCKED,"TB weather: returned 3 KB HTML page, not the PDF"
+2026-12-11,ncei.noaa.gov,https://www.ncei.noaa.gov/pub/access/cebrequests/engineeringwx/ICAO_KSLC_EWD_IP.pdf,1,TB weather: SLC Intl 1988-2017 0.4% 99 F/MCWB 63 F; 99.6% 10 F
+2026-12-11,ncei.noaa.gov,https://www.ncei.noaa.gov/pub/access/cebrequests/engineeringwx/ICAO_KPVU_EWD_IP.pdf,1,TB weather: Provo Muni 1988-2017 0.4% 95 F/MCWB 63 F; 99.6% 5 F
+2026-12-11,arxiv.org,https://arxiv.org/pdf/1506.08569 (Bointon et al. 2015 preprint with SI),1,TB A: Moorfield nanoCVD-8G; SI assumes 0.3 kW draw; vacuum 0.05 Torr and 5 Torr gas only; no 1 atm power data
+2026-12-11,openalex,thermal conductivity hydrogen argon gas mixtures measurement high temperature,41166,TB A: H2-Ar mixture conductivity
+2026-12-11,crossref,Langmuir convection and conduction of heat in gases,1015160,TB A: Langmuir 1912 heat loss in H2
+2026-12-11,ashrae-meteo.info,https://ashrae-meteo.info/v2.0/request_meteo_parametres.php (POST wmo=725720 and 725724; ashrae_version=2021; IP),BLOCKED,TB weather: HTTP 429 both; WebFetch of index page returned no station data (JS-rendered)
+2026-12-11,websearch,van Laake Hart Slocum suspended heated silicon platform power consumption helium hydrogen atmosphere watts temperature,10,TB A: found MIT mechanosynthesis page for van Laake 2007
+2026-12-11,mechanosynthesis.mit.edu,https://mechanosynthesis.mit.edu/journals/016_lcvlaake_rsi_platform.pdf,0,TB A: 404; Wayback copy also 404; full text not read
+2026-12-11,openalex,substrate heater power atmospheric pressure hydrogen versus vacuum heat loss gas conduction,2236,TB A: macroscale heater power vacuum vs H2
+2026-12-11,openalex,button heater hydrogen bar power,58,TB A: OpenAlex fulltext 'button heater' + H2
+2026-12-11,s2-snippet,heater power vacuum 1 bar hydrogen button heater,BLOCKED,TB A: Semantic Scholar snippet search HTTP 429
+2026-12-11,s2-snippet,substrate heater power atmospheric pressure hydrogen compared to vacuum watts,BLOCKED,TB A: Semantic Scholar snippet search HTTP 429
+2026-12-11,openalex,thermal conductivity hydrogen-argon mixtures,52080,TB A: H2-Ar mixture k data
+2026-12-11,crossref,thermal conductivity of binary gas mixtures hydrogen argon experimental,4440305,TB A: H2-Ar mixture k data
+2026-12-11,websearch,"""button heater"" hydrogen ""1 bar"" OR ""1 atm"" heater power watts vacuum high-pressure cell sample temperature",10,TB A: no vacuum-vs-1 atm heater power found; EPFL H2 XRD cell water-cooled due to H2 conductivity (not read)
+2026-12-11,pubs.aip.org,https://pubs.aip.org/aip/rsi/article-pdf/doi/10.1063/1.5021641/15768930/045104_1_online.pdf,BLOCKED,TB A: HTTP 403; WebFetch redirected to silverchair article-minimal; not read
+2026-12-11,scholarlypublications.universiteitleiden.nl,https://scholarlypublications.universiteitleiden.nl/download/1887/4286904/1,1,TB A: Motaee 2026 thesis cover file only (2 pages); chapters not fetched
+2026-12-11,iopscience.iop.org,https://iopscience.iop.org/article/10.1088/0022-3727/42/5/055213/pdf,BLOCKED,TB A: HTTP 403 (Ar-H2 plasma transport properties)
+2026-12-11,heatwavelabs.com,https://www.heatwavelabs.com/,BLOCKED,TB A: curl timeout (000); WebFetch TLS certificate mismatch; no app notes read
+2026-12-11,websearch,"Hart 2006 MIT PhD thesis ""Chemical, mechanical, and thermal control of substrate-bound carbon nanotube growth"" dspace",10,TB A: DSpace handle 1721.1/38257
+2026-12-11,dspace.mit.edu,https://dspace.mit.edu/server/api/core/bitstreams/181c845d-d9a9-4d4b-8a9e-f4040384b2ac/content (Hart 2006 PhD thesis; handle 1721.1/38257),1,TB A: full text; p.237 1x5 cm Si platform 800 C with 140 W; Fig 6-14 p.248 constant 4.87 A: Ar ~876 C vs Ar/H2 ~845 C vs He/H2 ~823 C; Fig 6-15a power vs T
+2026-12-11,ashrae-meteo.info,http://ashrae-meteo.info/v2.0/request_meteo_parametres.php (POST wmo=725724; ashrae_version=2017),BLOCKED,TB weather: retry over http; HTTP 429 again
+2026-12-11,websearch,Provo Utah ASHRAE 99.6% heating design temperature 0.4% cooling design dry bulb mean coincident wet bulb design standards,16,TB weather: only NCEI EWD PDFs and paywalled ASHRAE handbook/Std 169 pages; no open table with Provo/SLC ASHRAE values
