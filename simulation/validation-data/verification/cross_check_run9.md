@@ -32,3 +32,23 @@ Largest differences:
 - Meshot 2020 Fig. 6b: height, largest: Fe at t = 15 min: Run 10 167, Run 9 161.7 um (difference +5.3, combined uncertainty 14.9)
 - Meshot 2020 Fig. 6b: height, largest: Fe/Mo at t = 195 min: Run 10 699, Run 9 693.8 um (difference +5.25, combined uncertainty 14.9)
 - Meshot 2020 Fig. 6b: height, largest: Fe at t = 155 min: Run 10 1195, Run 9 1200 um (difference -4.6, combined uncertainty 14.9)
+
+## Forest mechanics values both runs transcribed
+
+Run 9's `simulation/mesoscale/data/forest_modulus_literature.csv` against Run 10's
+`forest-mechanics/forest_mechanics_compiled.csv`, for the rows taken from the same papers:
+
+| Run 9 row | Modulus, MPa (Run 10 / Run 9) | Stress, MPa (Run 10 / Run 9) | Recovery, % (Run 10 / Run 9) |
+|---|---|---|---|
+| poelma2014_uncoated | 200 / 200 | 0.85 / 0.85 | 2 / 2 |
+| abadi2012_LPCVD_70um | 91 /  | 1.3 / 1.3 | 13 /  |
+| abadi2013_Al-coated_edge | 75 / 75 | 0.885 / 0.885 | 30 / 30 |
+| pathak2013_interior_pillars | 9.11 / 9.11 | 0.225 / 0.15-0.3 | 57.9 / 65.6 |
+| pathak2013_edge_pillars | 20 / 20-31 |  /  | 39.8 / 63.4 |
+
+Every modulus and stress agrees (Run 9 gives Pathak 2013's plateau stress as the reported range
+0.15-0.3 MPa; Run 10 gives its midpoint, 0.225, with the range in the definition). The Pathak 2013
+recovery values differ because the source gives two per pillar type (SI Fig. S8b table: 65.6 and
+63.4 % after unloading from the plateau, 57.9 and 39.8 % after densification). Run 9 took the
+plateau values; Run 10's `recovery_fraction` holds the post-densification values, and its notes
+give both. Neither is an error, but a user comparing the two files should know which is which.

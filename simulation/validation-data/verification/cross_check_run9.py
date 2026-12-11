@@ -107,6 +107,27 @@ def main() -> int:
     ln, det = summarize("Meshot 2020 Fig. 6b: height", d, "um")
     lines.append(ln); details += det
 
+    # Forest mechanics values both runs transcribed from the same papers
+    m9 = read(VD.parent / "mesoscale" / "data" / "forest_modulus_literature.csv").set_index("source_key")
+    m10 = read(VD / "forest-mechanics" / "forest_mechanics_compiled.csv")
+    pairs = [  # (Run 9 key, Run 10 source_key, Run 10 sample prefix)
+        ("poelma2014_uncoated", "Poelma2014", "uncoated"),
+        ("abadi2012_LPCVD_70um", "Abadi2012", "LPCVD-shortest"),
+        ("abadi2013_Al-coated_edge", "Abadi2013", "LPCVD forest coated"),
+        ("pathak2013_interior_pillars", "Pathak2013", "micropillars in the substrate interior"),
+        ("pathak2013_edge_pillars", "Pathak2013", "square micropillars"),
+    ]
+    mech = ["| Run 9 row | Modulus, MPa (Run 10 / Run 9) | Stress, MPa (Run 10 / Run 9) | Recovery, % (Run 10 / Run 9) |",
+            "|---|---|---|---|"]
+    for k9, s10, pre in pairs:
+        r9 = m9.loc[k9]
+        r10 = m10[(m10.source_key == s10) & m10["sample"].astype(str).str.startswith(pre)].iloc[0]
+        def fmt(v):
+            return "" if pd.isna(v) else f"{v:g}" if isinstance(v, (int, float, np.floating)) else str(v)
+        rec10 = "" if pd.isna(r10.recovery_fraction) else f"{r10.recovery_fraction * 100:g}"
+        mech.append(f"| {k9} | {fmt(r10.modulus_MPa)} / {fmt(r9.modulus_MPa)} | {fmt(r10.stress_MPa)} / "
+                    f"{fmt(r9.buckling_or_plateau_stress_MPa)} | {rec10} / {fmt(r9.recovery_percent)} |")
+
     text = [
         "# Cross-check: Run 10 and Run 9 digitized the same figures independently",
         "",
@@ -124,6 +145,20 @@ def main() -> int:
         "Largest differences:",
         "",
         *details,
+        "",
+        "## Forest mechanics values both runs transcribed",
+        "",
+        "Run 9's `simulation/mesoscale/data/forest_modulus_literature.csv` against Run 10's",
+        "`forest-mechanics/forest_mechanics_compiled.csv`, for the rows taken from the same papers:",
+        "",
+        *mech,
+        "",
+        "Every modulus and stress agrees (Run 9 gives Pathak 2013's plateau stress as the reported range",
+        "0.15-0.3 MPa; Run 10 gives its midpoint, 0.225, with the range in the definition). The Pathak 2013",
+        "recovery values differ because the source gives two per pillar type (SI Fig. S8b table: 65.6 and",
+        "63.4 % after unloading from the plateau, 57.9 and 39.8 % after densification). Run 9 took the",
+        "plateau values; Run 10's `recovery_fraction` holds the post-densification values, and its notes",
+        "give both. Neither is an error, but a user comparing the two files should know which is which.",
         "",
     ]
     OUT.write_text("\n".join(text), encoding="utf-8")

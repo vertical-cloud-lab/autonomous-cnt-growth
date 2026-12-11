@@ -121,6 +121,12 @@ should cite or reuse these files rather than re-digitize the same figures:
 - Run 6 (`simulation/forest-mechanics/`): `forest-mechanics/`.
 - Run 7 (`simulation/infiltration/`): `infiltration/`, especially the Sypherd matrix and its
   label-transposition note.
+- Run 9 (`simulation/mesoscale/`): `growth/` adds in-situ curves that Run 9's own set lacks (Hart
+  2006: 20 runs; Plata 2009; Meshot 2008; Bedewy 2009) and BYU's baseline growth. Where both runs
+  digitized the same figure (Li 2016 Figs. 3a and 8, Meshot 2020 Fig. 6b), the values agree within
+  the reading uncertainty: [`verification/cross_check_run9.md`](verification/cross_check_run9.md).
+  Pathak 2013's recovery is reported two ways: Run 9's file gives the plateau value and this
+  folder the post-densification value.
 
 `check_datasets.py` and `SCHEMA.md` could become the shared format for every run's validation data.
 
