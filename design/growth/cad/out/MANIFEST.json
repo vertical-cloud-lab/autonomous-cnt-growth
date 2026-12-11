@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-11T01:13:36Z",
-  "git_commit": "46ee2ab3045969e95e9eee5837302ac18401bbc4",
-  "git_dirty": true,
+  "generated_utc": "2026-12-11T02:31:35Z",
+  "git_commit": "8f9a405487ef17deb039987ec08fab9cd0dac649",
+  "git_dirty": false,
   "sources": [
     "design/growth/cad/model.py",
     "design/growth/cad/groups",
     "design/growth/cad/turntable_bench.py",
     "cad/library"
   ],
-  "command": "CNT_VENDOR_CAD=off python design/growth/cad/model.py --out design/growth/cad/out --parts-list design/growth/cad/out/parts.txt && rm design/growth/cad/out/*.stl && gzip -9 -n -f design/growth/cad/out/growth_module.step && CNT_VENDOR_CAD=off python design/growth/cad/groups/gas.py --cut-list design/growth/cad/out/gas_cut_list.csv --wrench design/growth/cad/out/gas_wrench_access.csv; bench_turntable_still.png: CNT_VENDOR_CAD=off xvfb-run -a python design/growth/cad/turntable_bench.py /tmp/bench.mp4 2 && cp /tmp/bench_still.png design/growth/cad/out/bench_turntable_still.png; cell_exhaust_turntable_still.png and fidelity_frame_controls.md from fidelity tasks 1 and 3 (not regenerated; the still shows the pump where it stood before the PR 40 integration pass)",
+  "command": "CNT_VENDOR_CAD=off python design/growth/cad/model.py --out design/growth/cad/out --parts-list design/growth/cad/out/parts.txt && rm design/growth/cad/out/*.stl && gzip -9 -n -f design/growth/cad/out/growth_module.step && CNT_VENDOR_CAD=off python design/growth/cad/groups/gas.py --cut-list design/growth/cad/out/gas_cut_list.csv --wrench design/growth/cad/out/gas_wrench_access.csv; bench_turntable_still.png: CNT_VENDOR_CAD=off xvfb-run -a python design/growth/cad/turntable_bench.py /tmp/bench.mp4 2 && cp /tmp/bench_still.png design/growth/cad/out/bench_turntable_still.png; fidelity_frame_controls.md from fidelity task 3 (not regenerated). Model at d436ca3 (PR 40 integration pass)",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
   "packages": {
@@ -24,13 +24,8 @@
     },
     {
       "path": "bench_turntable_still.png",
-      "bytes": 203328,
-      "sha256": "584a5dc4b5fefa7e4fe982aa148d8af0610b6a6d448f77c5e42fa77f0475a8fe"
-    },
-    {
-      "path": "cell_exhaust_turntable_still.png",
-      "bytes": 123223,
-      "sha256": "8fe53e1c81b6dbe22f8d664241f5840873cbb3835e037a8bbffa27dc8cc0b0a4"
+      "bytes": 203255,
+      "sha256": "4344619fafba07b314b3b2fa9ae9cdee48f3341cb3fd29160510b60339bbbc79"
     },
     {
       "path": "fidelity_frame_controls.md",
@@ -49,18 +44,18 @@
     },
     {
       "path": "growth_module.step.gz",
-      "bytes": 23299087,
-      "sha256": "32bccbb5098805776721cdc969e1e50a3108b05a9e3a3b2aa9963c0d7ff41313"
+      "bytes": 23300301,
+      "sha256": "4cace6e372467ff1c106cab48b578a2a8a06033803fd0219b58c5e1b3072b871"
     },
     {
       "path": "parts.txt",
-      "bytes": 1722,
-      "sha256": "32d0c3fa5ecdbd13e094537df6b10423bad4e7f38bce825c50d2480458c7adf3"
+      "bytes": 1748,
+      "sha256": "d85db1cc428ba3619cb448e320c8786842793766c857d12b57bb390cc10e5bfd"
     },
     {
       "path": "report.md",
-      "bytes": 13259,
-      "sha256": "b17711570dfa541ec71c62867ced30e9926aff9f4f77600117801bf7a0158970"
+      "bytes": 13331,
+      "sha256": "a38dd0a11289c575f4ff3554355c70254a24ee6edd7f4f866bc362e579b88ea3"
     }
   ]
 }
