@@ -29,6 +29,16 @@ KB = 8.617333e-5  # eV/K
 COL = {973: "#257de0", 1073: "#f47230", 1173: "#00b894"}  # validated categorical slots 1-3 (dataviz)
 VCOL = ["#257de0", "#f47230", "#00b894", "#f2a600"]
 TWIN, AVG = 60.0, 5.0  # ps: common window end and averaging width
+BASE_SETS = ("A", "P1")  # temperature series: runner set A, ORC set P1
+
+
+def tcolor(T, Ts):
+    """Validated categorical slots for the runner's three temperatures; a one-hue ramp otherwise."""
+    if set(Ts) <= set(COL):
+        return COL[T]
+    import matplotlib.cm as cm
+    Ts = sorted(Ts)
+    return cm.Blues(0.4 + 0.55 * Ts.index(T) / max(len(Ts) - 1, 1))
 WKEYS = ["C_bound", "C_dissolved", "C_in_clusters_ge3", "C_bound_bare", "n_CH_bonds", "H2_molecules", "H_on_Fe",
          "C_gas", "sp_C2H4", "Rg_Fe_A"]
 
@@ -65,7 +75,7 @@ def load():
                 "f_bound_C_bare": w["C_bound_bare"] / max(w["C_bound"], 1e-9),
                 "f_C_dissolved": w["C_dissolved"] / n_c,
                 "uptake_per_nm2_ps": rates["uptake_10ps"] / area_nm2}
-        variant = "base" if c["set"] == "A" else c["tag"].split("_T")[0].replace("B_", "").replace("C_", "")
+        variant = "base" if c["set"] in BASE_SETS else c["tag"].split("_T")[0].split("_", 1)[1]
         runs.append({"c": c, "m": m, "t": t, "ts": {k: get(k) for k in ts[0].keys()}, "rates": rates, "w": w,
                      "frac": frac, "variant": variant})
     return runs
@@ -107,21 +117,26 @@ def mean_band(runs, key, tgrid):
 
 
 def main():
-    global OUT
+    global OUT, TWIN
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(OUT), help="folder with one subfolder per run (default: out/ here)")
-    OUT = Path(ap.parse_args().out)
+    ap.add_argument("--twin", type=float, default=TWIN, help="end of the common window, ps (60 on the runner, "
+                    "1000 for the ORC runs)")
+    args = ap.parse_args()
+    OUT = Path(args.out)
+    TWIN = args.twin
     runs = load()
     if not runs:
         print("no finished runs")
         return
-    # per-run table (window values are means over 55 to 60 ps)
+    # per-run table (window values are means over the last AVG ps of the window, 55 to 60 ps by default)
+    wl = f"{TWIN - AVG:g}_{TWIN:g}ps"
     keys_m = ["T_Fe_mean_K", "T_gas_mean_K", "lindemann_50_60ps", "lindemann_last10ps", "t_first_dissolved_ps", "t_end_ps"]
     with open(OUT / "summary_runs.csv", "w", newline="") as f:
         wr = csv.writer(f)
         wr.writerow(["tag", "set", "variant", "T_K", "seed", "radius_A", "production_ps", "wall_min"] + keys_m
-                    + [f"{k}_55_60ps" for k in WKEYS] + list(runs[0]["rates"]) + list(runs[0]["frac"]))
+                    + [f"{k}_{wl}" for k in WKEYS] + list(runs[0]["rates"]) + list(runs[0]["frac"]))
         for r in runs:
             m = r["m"]
             wr.writerow([r["c"]["tag"], r["c"]["set"], r["variant"], r["c"]["T"], r["c"]["seed"], r["c"]["radius"],
@@ -136,7 +151,7 @@ def main():
     summ = []
     for (st, var, T), rs in sorted(groups.items()):
         row = {"set": st, "variant": var, "T_K": T, "n_seeds": len(rs)}
-        vals = {**{f"{k}_55_60ps": [r["w"][k] for r in rs] for k in WKEYS},
+        vals = {**{f"{k}_{wl}": [r["w"][k] for r in rs] for k in WKEYS},
                 **{k: [r["rates"][k] for r in rs] for k in rs[0]["rates"]},
                 **{k: [r["frac"][k] for r in rs] for k in rs[0]["frac"]},
                 "lindemann_50_60ps": [r["m"].get("lindemann_50_60ps") or np.nan for r in rs],
@@ -151,7 +166,7 @@ def main():
         wr = csv.DictWriter(f, fieldnames=list(summ[0].keys()))
         wr.writeheader()
         wr.writerows(summ)
-    base = [r for r in runs if r["c"]["set"] == "A"]
+    base = [r for r in runs if r["c"]["set"] in BASE_SETS]
     arr = {k: arrhenius(base, k) for k in base[0]["rates"]} if base else {}
     (OUT / "arrhenius.json").write_text(json.dumps(arr, indent=1) + "\n")
     print(json.dumps(arr, indent=1))
@@ -173,11 +188,12 @@ def plot(runs, base, arr):
               ("n_CH_bonds", "C-H bonds remaining"), ("H2_molecules", "H2 molecules in the gas")]
     fig, axs = plt.subplots(2, 2, figsize=(10, 7), sharex=True)
     for ax, (k, lab) in zip(axs.flat, panels):
-        for T in sorted({r["c"]["T"] for r in base}):
+        Ts = sorted({r["c"]["T"] for r in base})
+        for T in Ts:
             rs = [r for r in base if r["c"]["T"] == T]
             m, s, n = mean_band(rs, k, tg)
-            ax.fill_between(tg, m - s, m + s, color=COL[T], alpha=0.18, linewidth=0)
-            ax.plot(tg, m, color=COL[T], lw=2, label=f"{T} K ({T - 273} °C), n = {n}")
+            ax.fill_between(tg, m - s, m + s, color=tcolor(T, Ts), alpha=0.18, linewidth=0)
+            ax.plot(tg, m, color=tcolor(T, Ts), lw=2, label=f"{T} K ({T - 273} °C), n = {n}")
             ax.annotate(f"{T} K", (tg[-1], m[-1]), xytext=(4, 0), textcoords="offset points", va="center",
                         color="#191919", fontsize=9)
         ax.set_title(lab, loc="left", fontsize=10, color="#191919")
@@ -203,9 +219,11 @@ def plot(runs, base, arr):
             for r in base:
                 v = r["rates"][k]
                 if v > 0:
-                    ax.plot(1000 / r["c"]["T"], v, "o", ms=6, color=COL[r["c"]["T"]], mec="white", mew=1)
+                    ax.plot(1000 / r["c"]["T"], v, "o", ms=6, color=tcolor(r["c"]["T"], sorted({q["c"]["T"] for q in base})),
+                            mec="white", mew=1)
             a = arr[k]
-            xs = np.linspace(1000 / 1173, 1000 / 973, 20)
+            Tb = [r["c"]["T"] for r in base]
+            xs = np.linspace(1000 / max(Tb), 1000 / min(Tb), 20)
             Ts = 1000 / xs
             vals = [r["rates"][k] for r in base if r["rates"][k] > 0]
             x0 = np.mean([1 / (KB * r["c"]["T"]) for r in base if r["rates"][k] > 0])
@@ -218,30 +236,40 @@ def plot(runs, base, arr):
         fig.tight_layout()
         fig.savefig(OUT / "fig_arrhenius.png", dpi=150)
         plt.close(fig)
-    # conditions at 1073 K: hydrogen and particle size, as intensive measures
-    var_runs = [r for r in runs if r["c"]["T"] == 1073]
-    variants = [v for v in ("base", "noH2", "H2x3", "R7.5") if any(r["variant"] == v for r in var_runs)]
+    # conditions at the variants' temperature (1073 K on the runner, 1023 K on ORC): intensive measures
+    others = [r for r in runs if r["variant"] != "base"]
+    Tv = max({r["c"]["T"] for r in others}, key=lambda T: sum(r["c"]["T"] == T for r in others)) if others else None
+    var_runs = [r for r in runs if r["c"]["T"] == Tv]
+    order = ["base", "noH2", "H2x0", "H2x3", "C2H4x0.5", "C2H4x2", "R7.5", "R9.5"]
+    variants = [v for v in order if any(r["variant"] == v for r in var_runs)]
+    variants += sorted({r["variant"] for r in var_runs} - set(variants))
     if len(variants) > 1:
         mets = [("uptake_per_nm2_ps", "C bound per nm² per ps\n(first 10 ps)"),
-                ("f_C_bound", "fraction of the carbon bound\n(55 to 60 ps)"),
-                ("f_CH_broken", "fraction of C-H bonds broken\n(55 to 60 ps)"),
-                ("f_bound_C_bare", "fraction of bound C with no H\n(55 to 60 ps)")]
-        fig, axs = plt.subplots(1, len(mets), figsize=(12, 3.6))
-        names = {"base": "Fe65\n20 H2", "noH2": "Fe65\nno H2", "H2x3": "Fe65\n60 H2", "R7.5": "Fe137\n(R 7.5 Å)"}
+                ("f_C_bound", f"fraction of the carbon bound\n({TWIN - AVG:g} to {TWIN:g} ps)"),
+                ("f_CH_broken", f"fraction of C-H bonds broken\n({TWIN - AVG:g} to {TWIN:g} ps)"),
+                ("f_bound_C_bare", f"fraction of bound C with no H\n({TWIN - AVG:g} to {TWIN:g} ps)")]
+        fig, axs = plt.subplots(1, len(mets), figsize=(max(12, 1.6 * len(variants) * len(mets) / 2), 3.6))
+        names = {"base": "Fe65\nbase", "noH2": "Fe65\nno H2", "H2x0": "Fe65\nno H2", "H2x3": "Fe65\n3x H2",
+                 "C2H4x0.5": "Fe65\n0.5x C2H4", "C2H4x2": "Fe65\n2x C2H4", "R7.5": "Fe169\n(R 7.5 Å)",
+                 "R9.5": "Fe331\n(R 9.5 Å)"}
         for ax, (k, lab) in zip(axs, mets):
             for i, v in enumerate(variants):
                 vals = [r["frac"][k] for r in var_runs if r["variant"] == v]
-                ax.plot([i] * len(vals), vals, "o", ms=7, color=VCOL[i], mec="white", mew=1, zorder=3)
+                ax.plot([i] * len(vals), vals, "o", ms=7, color=VCOL[0], mec="white", mew=1, zorder=3)
                 ax.plot([i - 0.22, i + 0.22], [np.mean(vals)] * 2, color="#191919", lw=2, zorder=2)
+                if len(vals) > 1:
+                    sd = np.std(vals, ddof=1)
+                    ax.plot([i + 0.3] * 2, [np.mean(vals) - sd, np.mean(vals) + sd], color="#666666", lw=1.5)
             ax.set_xticks(range(len(variants)))
-            ax.set_xticklabels([names.get(v, v) for v in variants], fontsize=8.5)
+            ax.set_xticklabels([names.get(v, v) + f"\nn = {sum(r['variant'] == v for r in var_runs)}" for v in variants],
+                               fontsize=8.5)
             ax.set_title(lab, loc="left", fontsize=9.5, color="#191919")
             ax.margins(x=0.15)
-        fig.suptitle("1073 K: hydrogen and particle size (dots: seeds; bars: means). Both sizes have about "
+        fig.suptitle(f"{Tv} K: gas and particle size (dots: seeds; black bars: means; gray lines: ±1 SD). Both sizes have about "
                      "15 to 16 Å² of particle surface per C2H4, so fractions compare directly.",
                      fontsize=9.5, x=0.01, ha="left", color="#191919")
         fig.tight_layout(rect=(0, 0, 1, 0.92))
-        fig.savefig(OUT / "fig_conditions_1073K.png", dpi=150)
+        fig.savefig(OUT / f"fig_conditions_{Tv}K.png", dpi=150)
         plt.close(fig)
 
 

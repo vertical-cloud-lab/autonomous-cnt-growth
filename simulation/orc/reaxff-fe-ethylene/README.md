@@ -27,10 +27,12 @@ C and H by a Nosé-Hoover thermostat.
   (`module spider lammps`). Otherwise use the runner's wheel in a Python 3.12 venv:
   `pip install lammps==2025.7.22.4.0 numpy scipy ase` with `module load mpich`. Record which one was
   used. Also needs numpy and scipy for `analyze.py`, `curl` and `sha256sum`.
-- **Core-hours:** about 320 for the 64 tasks, plus 1 for the smoke case. This is sized from the
-  runner's measured 85 to 120 katom-steps/s per core: 1 ns of the 273-atom case is about 3 to 4
-  core-hours. The 9.5 Å particle (about 790 atoms) runs on 4 MPI ranks for about 8 core-hours.
-  Each task asks for 8 h of wall time, twice the estimate.
+- **Core-hours:** about 400 for the 64 tasks (280 to 520), plus 1 for the smoke case. One runner core
+  (Intel Xeon 6973P-C) ran the 273-atom case at 50 to 90 katom-steps/s, busy to idle, so 1 ns is 3.4
+  to 6.3 core-hours. Cost grows with the atom count: 189 to 495 atoms on one core, and 857 atoms (the
+  9.5 Å particle) on 4 MPI ranks. Per group, at 5 core-hours per ns for 273 atoms: P1 200, P2 120
+  (R 7.5 Å 36, R 9.5 Å 84 at 75 % parallel efficiency), P3 89. Each task asks for 16 h of wall
+  time, because the largest one-core tasks (R 7.5 Å, 495 atoms; C2H4 x2, 441 atoms) need up to 11 h.
 - **Memory:** 4 GB per single-core task, 8 GB for the 4-rank tasks.
 - **Storage:** about 25 MB per task with frames every 1 ps (60 MB for the largest particle), under 2 GB in total.
   Bring back about 2 MB per task.
@@ -51,8 +53,10 @@ C and H by a Nosé-Hoover thermostat.
    `sbatch --array=44-47 --ntasks=4 --mem=8G job.slurm`.
 6. Bring back, for each task, `runs/<tag>/{log.lammps,species.out,data.fe_c2h4.json,analysis/}` to
    `simulation/orc/reaxff-fe-ethylene/results/<date>/` on a new branch, with a short README: commit,
-   environment, job ids, wall time per task, failures. Then run `simulation/md/runner/summarize.py`
-   on them (copy each `analysis/` to `simulation/md/runner/out/<tag>/` with a `done.json`).
+   environment, job ids, wall time per task, failures. Then summarize over the full 1 ns:
+   `python collect_results.py --runs results/<date> --out ../../md/runner/out-orc` and
+   `python ../../md/runner/summarize.py --out ../../md/runner/out-orc --twin 1000` (P1 is the
+   temperature series; P2 and P3 are compared at 1023 K).
 
 ## Checks on what comes back
 
@@ -77,3 +81,4 @@ Ask before deleting files or cancelling jobs you did not submit.
 | `make_cases.py`, `cases.csv` | the 64 tasks |
 | `job.slurm` | the array job, one task per line of `cases.csv` |
 | `run_smoke.sh`, `smoke.slurm`, `smoke/` | smoke case and the runner's reference output |
+| `collect_results.py` | copies each task's analysis into the layout `simulation/md/runner/summarize.py` reads, with a `done.json` per task |

@@ -44,7 +44,23 @@ Rejected:
 
 These limits bound every MD result below.
 
-FAULTS
+| Property | Islam 2016 | Reference | Effect on the MD |
+|---|---|---|---|
+| C in bcc Fe, octahedral site | unstable: C relaxes 0.29 Å off center | stable minimum (DFT) | The hop path is not DFT's octahedral-tetrahedral-octahedral path |
+| C hop barrier in bcc Fe | NEB_SUMMARY | 0.86 eV (DFT), 0.87 eV (expt) | Bulk C diffusion is far too fast: at 0.4 eV, about 150 times too fast at 1073 K; at 0.23 eV, about 900 times |
+| Fe3C formation vs bcc Fe + graphite | -0.116 eV/atom | +0.01 (DFT), +0.05 (expt) | A carbide is favored over graphite by about 0.13 to 0.17 eV/atom. This pushes carbon into the particle (Wang 2018 saw FeC3.39 with a sibling set) |
+| C2H4 on Fe55, best flat site | -2.12 eV, C-C stretched to 1.62 Å | -1.72 eV (C09-vdW-DF, Orbán & Höltzl 2024) | Adsorption is too strong by about 0.4 eV, so uptake is too fast at low coverage |
+| H in bcc Fe (tetrahedral) vs ½ H2 | +0.45 eV | +0.22 to 0.24 eV (DFT, no zero-point energy) | Too little H dissolves in the particle |
+| 2 CH4 → C2H4 + 2 H2 | 1.65 eV | 2.10 eV (NIST 298 K enthalpies) | Methane is too weakly bound next to ethylene, which matters only if CH4 forms |
+| bcc Fe bulk modulus; surface energies | 147 GPa; 2.19 and 2.32 J/m² | 170 GPa (expt); 2.50 and 2.54 J/m² (DFT PBE) | The particle is a little soft; the surface-energy ratio is right (1.486 against 1.470) |
+
+What it gets right: the lattice constant (2.850 Å), cohesive energy (4.34 against 4.28 eV), the C
+solution energy in the relaxed site (0.615 eV against 0.58 to 0.74 eV), C and H on Fe(110) (inside
+the spread of the DFT and experimental values), and the hydrogenation and dehydrogenation energies of
+C2H4 (within 0.11 eV). So the model can rank surface
+chemistry and the temperature dependence of uptake. It cannot give the rate of carbon diffusion
+through the particle, or whether carbide or graphite forms, which are the steps that decide when a
+particle stops growing a tube (SQ-01). Those need the Fe-C machine-learned potential from run 11.
 
 ### Published test cases
 
@@ -58,7 +74,36 @@ PI_TESTS
 
 ## 2. Convergence
 
-CONVERGENCE
+[`convergence/run_convergence.py`](convergence/run_convergence.py) starts from a reacting state
+(Fe65 in C2H4/H2 after 10 ps at 1173 K) and runs 2 ps of NVE at each setting. The drift is the slope
+of a straight-line fit of total energy against time
+([`convergence/out/convergence.json`](convergence/out/convergence.json)):
+
+| Time step (fs) | QEq tolerance | Drift (meV/atom/ps) | RMS fluctuation (meV/atom) |
+|---|---|---|---|
+| 0.10 | 1e-6 | +0.20 | 0.13 |
+| 0.20 | 1e-6 | +0.01 | 0.09 |
+| **0.25** | **1e-6** | **+0.37** | **0.22** |
+| 0.40 | 1e-6 | +1.88 | 0.60 |
+| 0.50 | 1e-6 | +4.70 | 0.81 |
+| 0.25 | 1e-4 | +0.04 | 0.33 |
+| 0.25 | 1e-5 | +0.08 | 0.30 |
+| 0.25 | 1e-8 | -0.02 | 0.23 |
+
+- **Time step.** At 0.25 fs and below, the drift is at a floor of 0.1 ± 0.15 meV/atom/ps (mean and SD of
+  the six runs at 0.25 fs or less). That floor comes from the bond-order cutoffs and reactions during
+  the 2 ps, not from the integrator. At 0.4 fs the drift is ten times the floor's spread. Production
+  uses 0.25 fs, the largest step on the floor. Both thermostats remove the remaining drift, which
+  adds 0.4 meV/atom/ps against a thermal energy of about 140 meV/atom at 1073 K.
+- **QEq tolerance.** From 1e-4 to 1e-8 there is no trend in the drift. Production uses 1e-6, the
+  LAMMPS default for ReaxFF.
+- **System size.** The 34 Å box leaves 22 Å of gas between periodic images of the particle, more
+  than twice the 10 Å interaction cutoff, so images do not interact directly. The finite-size effect
+  that remains is the gas reservoir: 28 C2H4 drain as they react. Section 3 compares a larger
+  particle (Fe169, R 7.5 Å, 40 Å box) with the gas scaled to the same density. Both have 15 to 16 Å²
+  of particle surface per C2H4, so the fraction of gas used up and the uptake per area are directly
+  comparable. Particle size itself changes the physics (melting and curvature), so this is a check
+  of size dependence, not a convergence test that has to pass.
 
 ## 3. Runner MD: an Fe65 particle in C2H4/H2
 

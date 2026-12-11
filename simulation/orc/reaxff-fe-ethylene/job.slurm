@@ -5,10 +5,11 @@
 #   P2 (40-47): particle radius 7.5 and 9.5 A at 1023 K x 4 seeds (gas at the same density)
 #   P3 (48-63): C2H4 x0.5 and x2, H2 x0 and x3 at 1023 K x 4 seeds
 #
-# Sizing (simulation/md/README.md, "Cost"): on the GitHub runner one core ran the 273-atom case at
-# 85 to 120 katom-steps/s, so 1 ns (4,000,000 steps of 0.25 fs) is about 3 to 4 core-hours; the
-# 9.5 A particle (about 790 atoms) runs on 4 MPI ranks. Request 8 h per task (twice the estimate).
-# Total about 64 tasks x 5 core-hours = 320 core-hours, plus the smoke job; storage under 2 GB.
+# Sizing (README.md, "What it needs"): one runner core did the 273-atom case at 50 to 90 katom-steps/s
+# (busy to idle), so 1 ns (4,000,000 steps of 0.25 fs) is 3.4 to 6.3 core-hours, and the cost grows
+# with the atom count (189 to 857 atoms here). The 9.5 A particle (857 atoms) runs on 4 MPI ranks.
+# Each task asks for 16 h: the largest one-core tasks (R 7.5 A, 495 atoms; C2H4 x2, 441 atoms) need
+# up to 11 h. Total about 400 core-hours (280 to 520), plus the smoke job; storage under 2 GB.
 #
 # Before submitting:
 #   1. Environment (record which): ORC's LAMMPS module if it has REAXFF and QEQ (`module spider lammps`),
@@ -26,7 +27,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=4G
-#SBATCH --time=08:00:00
+#SBATCH --time=16:00:00
 #SBATCH --array=0-43,48-63
 #SBATCH --output=reaxff_%A_%a.out
 
