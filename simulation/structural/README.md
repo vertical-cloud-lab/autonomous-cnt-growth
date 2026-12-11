@@ -229,7 +229,9 @@ The measurements that would validate it, cheapest first (for the proof-of-concep
   can give up to twice the static deflection, so the 500 N case also covers a sudden 250 N push); the robot's own
   stand (its maker asks for at least 45 Hz, which applies to the robot's base, not this bench).
 - Footfall near the bench, doors, HVAC and acoustic excitation; the floor spectra are generic criteria.
-- The in-situ probe's internal modes and the at-line station.
+- The in-situ probe's internal modes and its stepper push actuator (BOM M21) as a vibration source; the at-line
+  station and its motorized stage (M01), which stand on their own isolation table. The BOMs list no other
+  rotating machine on the bench than the pump; the fans are inside the furnace and the heater supply.
 - Nonlinear tipping and sliding during an earthquake (the check is the ASCE 7-22 chapter 13 static method).
 
 ## Rerun
