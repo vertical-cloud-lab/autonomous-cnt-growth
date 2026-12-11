@@ -15,6 +15,9 @@ Boundary conditions (agent-set; sources and brackets in ../README.md, section 5)
   water-cooled cross walls, flanges, gate and top blank: 303 K; window: 323 K; tube outer wall: --ttube (K);
   exhaust: the KF40 end of the CF-to-KF40 adapter, 1 atm, no backflow (the vent line ends in a check valve);
   gravity -z. A purge (sccm) enters uniformly over the window disk when --purge > 0.
+  Purged sleeve (--sleeve-r > 0, mm): a plug fills the last --sleeve-l mm of the viewport arm, leaving a bore of that
+  radius on the arm's axis; the window is the bore's far end (the purge enters there) and the plug's faces are the
+  wall patch 'sleeve' (303 K, inert to the tracers).
 Gas: the recipe's mixture as one pseudo-species (Cantera-fitted Cp, mu, k; perfect gas), frozen composition; purge
 gas is the same mixture (a split of the feed, as in Saedi et al. 2020), so its buoyancy is the feed's.
 
@@ -25,6 +28,9 @@ Usage (the baseline, as run):
   python cell_case.py --name base-m4 --transient 6 --t-avg 3 --np 4                       # transient, tracers
   python cell_case.py --name purge200-m4 --from-case /tmp/cfd-runs/cell3d/base-m4 --purge 200 \
       --transient 2 --t-avg 0.5 --np 4                                                     # purge restart
+  python cell_case.py --name sleeve5-purge200-m4 --base 4 --level 2 --sleeve-r 5 --sleeve-l 30 --purge 200 \
+      --map-from /tmp/cfd-runs/cell3d/base-m4:6 --setup-only                                # sleeve: mesh, mapped start
+  python cell_case.py --name sleeve5-purge200-m4 --purge 200 --from-time 0 --transient 1.5 --t-avg 0.5 --np 4
 """
 from __future__ import annotations
 
@@ -49,12 +55,18 @@ from make_geometry import C, X_OUT, X_TIP, Y_GATE, Z_TOP, Z_PL, BTN_H, SW, SY0, 
 from tube_cht import COMPOSITIONS, fit_properties  # noqa: E402
 
 PATCHES = ["inlet", "walls", "outlet", "window", "stage_flange", "gate", "flange_in", "heater", "tube_wall",
-           "top_blank", "carrier", "substrate"]
+           "top_blank", "carrier", "substrate", "sleeve"]
 T_WALL, T_WINDOW = 303.15, 323.15
 SC = 1.05   # Schmidt number of a C2H4 tracer in the BYU A gas (Blanc's law, Cantera; 1.04 to 1.06 over 300-1000 K)
 
 
-def mesh(case: Path, base: float, level: int, np_: int, stl: Path) -> None:
+def mesh_patches(case: Path) -> set:
+    """Names of the patches in the case's mesh (the 'sleeve' patch exists only in sleeve meshes)."""
+    txt = (case / "constant" / "polyMesh" / "boundary").read_text()
+    return set(re.findall(r"\n    (\w+)\n    \{", txt))
+
+
+def mesh(case: Path, base: float, level: int, np_: int, stl: Path, sleeve: bool = False) -> None:
     (case / "constant" / "geometry").mkdir(parents=True, exist_ok=True)
     shutil.copy(stl, case / "constant" / "geometry" / "cell.stl")
     lo = np.array([-C - 1.5, Y_GATE - 1.5, -C - 1.5]) * 1e-3
@@ -76,6 +88,9 @@ writeObj no;
            "carrier": (L, L, "wall"), "heater": (L - 1, L, "wall"), "tube_wall": (L - 1, L, "wall"),
            "walls": (0, 0, "wall"), "stage_flange": (0, 0, "wall"), "gate": (0, 0, "wall"),
            "flange_in": (0, 0, "wall"), "top_blank": (0, 0, "wall")}
+    if sleeve:   # the bore (10 mm across for the 5 mm option) needs about ten cells across: 1 mm at level 2
+        reg["window"] = (L, L, "patch")
+        reg["sleeve"] = (L, L, "wall")
     regs = "\n".join(f"                {k} {{ level ({a} {b}); patchInfo {{ type {t}; }} }}"
                      for k, (a, b, t) in reg.items())
     names = "\n".join(f"            {k} {{ name {k}; }}" for k in reg)
@@ -167,6 +182,10 @@ mergeTolerance 1e-6;
     F.run(case, "checkMesh", log="checkMesh")
 
 
+def _only(bcs: dict, present: set) -> dict:
+    return {k: v for k, v in bcs.items() if k in present}
+
+
 def setup(case: Path, props: dict, q: float, tin: float, tsub: float, ttube: float, purge: float,
           n_iter: int, np_: int) -> dict:
     cp = " ".join(f"{c:.12g}" for c in props["Cp"])
@@ -198,13 +217,14 @@ mixture
     frac = np.clip((ch[:, 2] + C * 1e-3) / (zb + C * 1e-3), 0, 1)
     th = np.where(ch[:, 2] >= zb - 1e-6, t_btn, T_WALL + (t_btn - T_WALL) * frac)
     fixedT = {"walls": T_WALL, "stage_flange": T_WALL, "gate": T_WALL, "flange_in": T_WALL, "top_blank": T_WALL,
-              "tube_wall": ttube, "substrate": tsub, "carrier": tsub - 30.0}
+              "tube_wall": ttube, "substrate": tsub, "carrier": tsub - 30.0, "sleeve": T_WALL}
+    present = mesh_patches(case)
     TB = {k: {"type": "fixedValue", "value": f"uniform {v}"} for k, v in fixedT.items()}
     TB["heater"] = {"type": "fixedValue", "value": F.nonuniform_scalar(th)}
     TB["inlet"] = {"type": "fixedValue", "value": f"uniform {tin}"}
     TB["outlet"] = {"type": "inletOutlet", "inletValue": f"uniform {T_WALL}", "value": f"uniform {T_WALL}"}
     TB["window"] = {"type": "fixedValue", "value": f"uniform {T_WINDOW}"}
-    F.field(case, "0/T", "volScalarField", "[temperature]", f"uniform {T_WALL}", TB)
+    F.field(case, "0/T", "volScalarField", "[temperature]", f"uniform {T_WALL}", _only(TB, present))
     UB = {k: {"type": "noSlip"} for k in PATCHES}
     UB["inlet"] = {"type": "flowRateInletVelocity", "massFlowRate": f"constant {mdot:.10g}", "profile": "laminarBL",
                    "value": "uniform (0 0 0)"}
@@ -213,18 +233,18 @@ mixture
     if purge > 0:
         UB["window"] = {"type": "flowRateInletVelocity", "massFlowRate": f"constant {mdot_p:.10g}",
                         "value": "uniform (0 0 0)"}
-    F.field(case, "0/U", "volVectorField", "[velocity]", "uniform (0 0 0)", UB)
+    F.field(case, "0/U", "volVectorField", "[velocity]", "uniform (0 0 0)", _only(UB, present))
     PB = {k: {"type": "fixedFluxPressure", "value": "uniform 101325"} for k in PATCHES}
     PB["outlet"] = {"type": "prghPressure", "p": "uniform 101325", "value": "uniform 101325"}
-    F.field(case, "0/p_rgh", "volScalarField", "[pressure]", "uniform 101325", PB)
+    F.field(case, "0/p_rgh", "volScalarField", "[pressure]", "uniform 101325", _only(PB, present))
     F.field(case, "0/p", "volScalarField", "[pressure]", "uniform 101325",
-            {k: {"type": "calculated", "value": "uniform 101325"} for k in PATCHES})
+            {k: {"type": "calculated", "value": "uniform 101325"} for k in PATCHES if k in present})
     SB = {k: {"type": "zeroGradient"} for k in PATCHES}
     SB["inlet"] = {"type": "fixedValue", "value": "uniform 1"}
     SB["outlet"] = {"type": "inletOutlet", "inletValue": "uniform 0", "value": "uniform 0"}
     if purge > 0:
         SB["window"] = {"type": "fixedValue", "value": "uniform 0"}
-    F.field(case, "0/s", "volScalarField", "[]", "uniform 1", SB)
+    F.field(case, "0/s", "volScalarField", "[]", "uniform 1", _only(SB, present))
     # hz: contact tracer, 1 at the hot surfaces (substrate, carrier, heater), carried off by the gas: a stand-in for
     # products formed at or near the hot stage (deposit precursors); every other wall is inert (zero flux)
     HB = {k: {"type": "zeroGradient"} for k in PATCHES}
@@ -234,7 +254,7 @@ mixture
     HB["outlet"] = {"type": "inletOutlet", "inletValue": "uniform 0", "value": "uniform 0"}
     if purge > 0:
         HB["window"] = {"type": "fixedValue", "value": "uniform 0"}
-    F.field(case, "0/hz", "volScalarField", "[]", "uniform 0", HB)
+    F.field(case, "0/hz", "volScalarField", "[]", "uniform 0", _only(HB, present))
     F.write(case, "system/controlDict", f"""solver fluid;
 startFrom latestTime;
 startTime 0;
@@ -489,9 +509,10 @@ def transient(case: Path, from_time: str, t_end: float, t_avg: float, purge: flo
     cell), so the time mean of the transient run is the result."""
     src = case / from_time
     z = case / "0"
-    for f in src.iterdir():
-        if f.is_file() and f.name in ("U", "T", "p", "p_rgh", "phi"):
-            shutil.copy(f, z / f.name)
+    if src.resolve() != z.resolve():
+        for f in src.iterdir():
+            if f.is_file() and f.name in ("U", "T", "p", "p_rgh", "phi"):
+                shutil.copy(f, z / f.name)
     for d in list(case.iterdir()):
         if d.is_dir() and d.name not in ("0", "constant", "system", "dynamicCode") and d.name[0].isdigit():
             shutil.rmtree(d)
@@ -503,8 +524,9 @@ def transient(case: Path, from_time: str, t_end: float, t_avg: float, purge: flo
         txt = re.sub(r"(window\s*\{)[^}]*\}", r"\1 type flowRateInletVelocity; massFlowRate constant "
                      + f"{mdot_p:.10g}" + r"; value uniform (0 0 0); }", txt, count=1)
         (z / "U").write_text(txt)
-        danckwerts_window(case, props, mdot_p)
         m = json.loads((case / "meta.json").read_text())
+        rs = m.get("sleeve_r", 0.0) * 1e-3
+        danckwerts_window(case, props, mdot_p, area=math.pi * rs ** 2 if rs > 0 else 2.839e-3)
         m["purge"], m["mdot_purge_kg_s"] = purge, mdot_p
         (case / "meta.json").write_text(json.dumps(m, indent=1))
     F.write(case, "system/controlDict", f"""solver fluid;
@@ -571,7 +593,7 @@ relaxationFactors { equations { ".*" 1; } }
 """)
 
 
-def danckwerts_window(case: Path, props: dict, mdot_p: float) -> None:
+def danckwerts_window(case: Path, props: dict, mdot_p: float, area: float = 2.839e-3) -> None:
     """Tracer boundary condition on the purged window: zero total (advective plus diffusive) flux of tube gas (s) and
     of hot-contacted gas (hz) through the face, the Danckwerts inlet condition, written as OpenFOAM's 'mixed' type with
     s_b = (1 - f) s_P and f = 1 / (1 + (mu/Sc) delta / G) per face (delta: inverse distance from the face to its cell
@@ -591,7 +613,8 @@ def danckwerts_window(case: Path, props: dict, mdot_p: float) -> None:
     cc = F.read_internal_vector(case / "0" / "C")
     cf = np.atleast_2d(F.read_patch_vector_centres(case / "0" / "C", "window"))
     delta = 1.0 / np.abs(cf[:, 1] - cc[owner, 1])            # the window is the plane y = C (normal +y)
-    area = 2.839e-3              # window patch area, m2 (surfaceFieldValue header of the window average)
+    # area: window patch area, m2 (open window: 2.839e-3 from the surfaceFieldValue header of the window average;
+    # sleeve: the bore's cross-section)
     mu = np.polynomial.polynomial.polyval(T_WINDOW, props["mu"])
     f = 1.0 / (1.0 + (mu / SC) * delta / (mdot_p / area))
     bc = ("type mixed; refValue uniform 0; refGradient uniform 0; valueFraction "
@@ -643,6 +666,30 @@ def mean_flow_time(case: Path, t_name: str = "1000") -> str:
     return t_name
 
 
+def map_start(case: Path, src: Path, t_src: str) -> None:
+    """Start from another case's developed flow: map its U, T, p and p_rgh onto this mesh (mapFields, the source's
+    internal field interpolated to this mesh's cells) and keep only the internal fields, so every boundary condition
+    and the tracers stay as setup() wrote them. Used for the sleeve case, whose mesh differs from the baseline's only
+    at the end of the viewport arm."""
+    z = case / "0"
+    keep = {f.name: f.read_text() for f in z.iterdir() if f.is_file()}
+    common = sorted(mesh_patches(case) & mesh_patches(src))
+    cut = sorted(mesh_patches(case) - mesh_patches(src))
+    F.write(case, "system/mapFieldsDict", f"patchMap ({' '.join(f'{k} {k}' for k in common)});\n"
+            f"cuttingPatches ({' '.join(cut)});\n")
+    F.run(case, f"mapFields {src} -sourceTime {t_src}", log="mapFields")
+    for f in list(z.iterdir()):
+        if f.is_file() and f.name not in keep:
+            f.unlink()
+    for name, txt in keep.items():
+        if name in ("U", "T", "p", "p_rgh"):
+            new = (z / name).read_text()
+            i, j = new.index("internalField"), new.index("boundaryField")
+            k, m = txt.index("internalField"), txt.index("boundaryField")
+            txt = txt[:k] + new[i:j] + txt[m:]
+        (z / name).write_text(txt)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", default="base")
@@ -670,6 +717,9 @@ def main():
     ap.add_argument("--t-avg", type=float, default=5.0, help="start of the time average (s)")
     ap.add_argument("--frames", type=float, default=0.2, help="animation frame interval (s)")
     ap.add_argument("--max-co", type=float, default=5.0, help="Courant limit of the transient (time-step check)")
+    ap.add_argument("--sleeve-r", type=float, default=0.0, help="purged sleeve bore radius, mm (0: open window)")
+    ap.add_argument("--sleeve-l", type=float, default=30.0, help="purged sleeve length, mm")
+    ap.add_argument("--map-from", default="", help="CASE:TIME, map U, T, p, p_rgh from there as the start (new case)")
     a = ap.parse_args()
     case = Path(a.work) / a.name
     t0 = time.time()
@@ -694,7 +744,7 @@ def main():
         else:
             ft = a.from_time or F.latest_time(case)
         props = fit_properties(COMPOSITIONS[a.comp])
-        transient(case, ft, a.transient, a.t_avg, purge=a.purge if a.from_case else None, props=props,
+        transient(case, ft, a.transient, a.t_avg, purge=a.purge if a.purge > 0 else None, props=props,
                   frames=a.frames, max_co=a.max_co)
         F.write(case, "system/decomposeParDict", f"numberOfSubdomains {a.np};\nmethod scotch;\n")
         for d in case.glob("processor*"):
@@ -719,13 +769,16 @@ def main():
         F.write(case, "system/controlDict", {"solver": "fluid", "startTime": 0, "endTime": 1, "deltaT": 1,
                                             "writeControl": "timeStep", "writeInterval": 1})
     else:
-        stl = Path(a.work) / "cell.stl"
+        stl = Path(a.work) / ("cell.stl" if a.sleeve_r <= 0 else f"cell_sleeve{a.sleeve_r:g}x{a.sleeve_l:g}.stl")
         if not stl.exists():
-            build_stl(stl, 3.0, 0.6)
-        mesh(case, a.base, a.level, a.np, stl)
+            build_stl(stl, 3.0, 0.6, 0.0, a.sleeve_r, a.sleeve_l)
+        mesh(case, a.base, a.level, a.np, stl, sleeve=a.sleeve_r > 0)
     props = fit_properties(COMPOSITIONS[a.comp])
     meta = setup(case, props, a.q, a.tin, a.tsub, a.ttube, a.purge, a.iters, a.np)
     (case / "meta.json").write_text(json.dumps({**vars(a), **meta, "W": props["W"], "X": props["X"]}, indent=1))
+    if a.map_from:
+        src, t_src = a.map_from.rsplit(":", 1)
+        map_start(case, Path(src), t_src)
     if a.setup_only:
         return
     if a.np > 1:

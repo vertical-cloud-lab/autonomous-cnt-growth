@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -150,13 +151,18 @@ def summarize(case: Path) -> dict:
                 if f"Solving for {k}," in ln:
                     conv.setdefault(k, []).append(float(ln.split("Initial residual = ")[1].split(",")[0]))
         out["tracer_outer_initial_residuals"] = {k: [float(f"{x:.3g}") for x in v] for k, v in conv.items()}
-    # window arm: mean-flow exchange through planes at y = 60 and 100 mm (faces of a cut plane ~ equal area)
-    W = json.loads((case / "meta.json").read_text())["W"]
+    # window arm: mean-flow exchange through planes at y = 60 and 100 mm (faces of a cut plane ~ equal area); a plane
+    # inside a purged sleeve cuts only its bore
+    m0 = json.loads((case / "meta.json").read_text())
+    W = m0["W"]
     for nm in ("yarm", "ywin"):
         f = cut / f"{nm}.xy"
         if f.exists():
             d = read_xy(f)
-            A = np.pi * (R_ARM * 1e-3) ** 2 / len(d["T"])
+            r_pl = R_ARM
+            if m0.get("sleeve_r", 0) > 0 and np.mean(d["face_y"]) * 1e3 > C - m0.get("sleeve_l", 0.0):
+                r_pl = m0["sleeve_r"]
+            A = np.pi * (r_pl * 1e-3) ** 2 / len(d["T"])
             rho = 101325 * W * 1e-3 / (8.314462618 * d["T"])
             v = d["U_y"]
             out[f"{nm}_exchange_kg_s"] = float(np.sum(rho * np.clip(v, 0, None)) * A)
@@ -165,6 +171,41 @@ def summarize(case: Path) -> dict:
             out[f"{nm}_hz_mean"] = float(np.mean(d["hz"]))
             out[f"{nm}_s_mean"] = float(np.mean(d["s"]))
             out[f"{nm}_T_mean_K"] = float(np.mean(d["T"]))
+    # purged sleeve: the instantaneous axial velocity in the first 4 mm of the bore (from the animation frames of the
+    # x = 0 plane); positive U_y is cell gas flowing into the bore, which the mean-flow tracers do not see
+    fr_dir = case / "postProcessing_transient" / "frames"
+    if m0.get("sleeve_r", 0) > 0 and fr_dir.exists():
+        rows = []
+        for td in sorted(fr_dir.iterdir(), key=lambda q: float(q.name)):
+            if (td / "x0.xy").exists():
+                d = read_xy(td / "x0.xy")
+                y, z = d["face_y"] * 1e3, d["face_z"] * 1e3
+                sel = (y > C - m0["sleeve_l"]) & (y < C - m0["sleeve_l"] + 4) & (np.abs(z) < m0["sleeve_r"] - 0.5)
+                rows.append((float(td.name), float(d["U_y"][sel].max() * 1e3), float(d["U_y"][sel].min() * 1e3)))
+        out["sleeve_mouth_Uy_mm_s"] = {"t_s": [r[0] for r in rows], "max_into_bore": [round(r[1], 2) for r in rows],
+                                       "min": [round(r[2], 2) for r in rows],
+                                       "note": "x = 0 plane, faces within 4 mm of the bore's mouth and 0.5 mm of its "
+                                               "wall; positive = toward the window"}
+        # how deep gas from the cell flows into the bore: by depth from the mouth, the largest axial velocity toward
+        # the window in the frames after the start and in the time-mean flow, and the largest tracer shares there
+        mean = read_xy(cut / "x0.xy")
+        frames = [read_xy(td / "x0.xy") for td in sorted(fr_dir.iterdir(), key=lambda q: float(q.name))[1:]
+                  if (td / "x0.xy").exists()]
+        y0 = C - m0["sleeve_l"]
+
+        def band(d, b0, b1):
+            return ((d["face_y"] * 1e3 > y0 + b0) & (d["face_y"] * 1e3 <= y0 + b1)
+                    & (np.abs(d["face_z"] * 1e3) < m0["sleeve_r"]))
+        depth = []
+        for b0, b1 in ((0, 4), (4, 8), (8, 12), (12, 16), (16, 20), (20, 25), (25, 30)):
+            inst = [float(fd["U_y"][band(fd, b0, b1)].max() * 1e3) for fd in frames]
+            mb = band(mean, b0, b1)
+            depth.append({"depth_mm": [b0, b1], "frames_max_Uy_mm_s": round(max(inst), 2),
+                          "frames_with_inflow": int(sum(v > 0 for v in inst)), "frames": len(inst),
+                          "mean_flow_max_Uy_mm_s": round(float(mean["U_y"][mb].max() * 1e3), 2),
+                          "mean_flow_s_max": float(f"{mean['s'][mb].max():.3g}"),
+                          "mean_flow_hz_max": float(f"{mean['hz'][mb].max():.3g}")})
+        out["sleeve_inflow_by_depth"] = depth
     # the transient run: probe statistics and the substrate heat flux history over the averaging window
     tr = case / "postProcessing_transient"
     if tr.exists():
@@ -562,9 +603,11 @@ def main():
     for nm in a.names:
         case = Path(a.work) / nm
         s = summarize(case)
-        vol_l = 1.9265
-        s["cell_gas_volume_L"] = vol_l
         meta = json.loads((case / "meta.json").read_text())
+        # gas volume of the geometry (make_geometry.py prints it); a purged sleeve's plug fills the end of the arm
+        vol_l = 1.9265 - math.pi * (R_ARM ** 2 - meta.get("sleeve_r", 0.0) ** 2) * meta.get("sleeve_l", 0.0) * 1e-6 * (
+            meta.get("sleeve_r", 0.0) > 0)
+        s["cell_gas_volume_L"] = vol_l
         q_m3s = (meta["mdot_kg_s"] + meta["mdot_purge_kg_s"]) / (101325 * meta["W"] * 1e-3 / (8.314462618 * 303.15))
         s["mean_residence_V_over_Q_s"] = vol_l * 1e-3 / q_m3s
         try:

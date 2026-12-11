@@ -21,8 +21,8 @@ in section 1; how to rerun is in section 3.
 - REQ-301 is not met by the stage as drawn (172 K across the coupon); a 2 in. button under a SiC carrier with the
   coupon centered gives 11 K (±5.6 °C), and 7 K over the central 16 mm, which meets ±5 °C.
 - A purge spread over the open viewport window does not keep the cell's gas off it (200 sccm leaves 63 % tube gas
-  at the window, 600 sccm 28 %); a purged sleeve, or feeding the process gas through the viewport, is the likely fix
-  (estimated, not yet modeled).
+  at the window, 600 sccm 28 %). The same 200 sccm through a purged sleeve in front of the window (a 10 mm bore,
+  30 mm long) keeps both the feed gas and the gas that has touched the hot stage below 1e-6 at the window.
 - Below 1 atm (REQ-306) the tube's temperatures are unchanged and its times scale with pressure; the cell's hold-up
   and plume shrink (section 1.7).
 - The quartz's thermal stress from the gas is below 1 MPa in steady state at every flow and below 3 MPa for a
@@ -185,20 +185,25 @@ The two-layer conduction model (section 7) with the CFD's film coefficients, hol
 
 ### 1.6 Viewport purge
 
+![viewport arm: open window and purged sleeves](figures/cell_viewport_sleeve.png)
 ![purge 200 sccm, x = 0](figures/cell_purge200-m4_x0.png)
 ![purge 600 sccm, x = 0](figures/cell_purge600-m4_x0.png)
 
-Purge gas enters uniformly over the 60 mm window (section 5), restarted from the baseline
-([`cell3d/out/summary_purge200-m4.json`](cell3d/out/summary_purge200-m4.json),
-[`summary_purge600-m4.json`](cell3d/out/summary_purge600-m4.json)). `s` is the share of tube gas
-(hydrocarbon feed), `hz` the share of gas that has touched the hot stage (a stand-in for deposit precursors made
+Purge gas enters uniformly over the 60 mm window, or over the far end of a purged sleeve's bore (section 5),
+restarted from the baseline ([`cell3d/out/summary_purge200-m4.json`](cell3d/out/summary_purge200-m4.json),
+[`summary_purge600-m4.json`](cell3d/out/summary_purge600-m4.json),
+[`summary_sleeve5-purge200-m4.json`](cell3d/out/summary_sleeve5-purge200-m4.json),
+[`summary_sleeve10-purge200-m4.json`](cell3d/out/summary_sleeve10-purge200-m4.json)). `s` is the share of tube
+gas (hydrocarbon feed), `hz` the share of gas that has touched the hot stage (a stand-in for deposit precursors made
 there); a window that a purge protects would see both near 0.
 
-| Purge over the open window | Tube gas at the window face (3 mm out) | Hot-contacted gas at the window face (3 mm out) | Purge gas 1 mm above the coupon |
+| Purge | Tube gas at the window face (3 mm out) | Hot-contacted gas at the window face (3 mm out) | Purge gas 1 mm above the coupon |
 |---|---|---|---|
 | none | 100 % (100 %) | 67 % (67 %) | 0 |
-| 200 sccm (14 % of the inflow) | 63 % (75 %) | 46 % (55 %) | 11 % |
-| 600 sccm (33 % of the inflow) | 28 % (47 %) | 22 % (38 %) | 24 % |
+| 200 sccm over the open 60 mm window (14 % of the inflow) | 63 % (75 %) | 46 % (55 %) | 11 % |
+| 600 sccm over the open window (33 % of the inflow) | 28 % (47 %) | 22 % (38 %) | 24 % |
+| 200 sccm through a 10 mm bore, 30 mm long (0.050 m/s, Pe 90) | below 1e-6 (below 1e-6) | below 1e-6 (below 1e-6) | 11 % |
+| 200 sccm through a 20 mm bore, 30 mm long (0.013 m/s, Pe 23) | 0.02 % (0.10 %), but not safe (below) | 0.01 % (0.07 %), but not safe | 10 % |
 
 - **The one-dimensional estimate does not apply.** For plug flow up the open arm, `literature/survey-cell-purge.md`
   (Table 1) gives 0.6 % of the cell's gas at the window at 200 sccm (exp(-Pe), Pe 5.2 for C2H4); the CFD gives 63 %,
@@ -214,12 +219,34 @@ there); a window that a purge protects would see both near 0.
   share falls by a factor e for every 470 sccm, so a tenfold cut needs about 1100 sccm over the open window (1200 sccm
   for the hot-contacted gas, extrapolated), as much as the process flow, and would make about a third of the gas at
   the coupon purge gas.
-- **What would work** (estimate, not modeled): concentrate the purge in a sleeve or aperture in front of the window,
-  so the purge speed through the opening is several times the arm's circulation (about 0.02 m/s rms here) and the
-  Péclet number u L/D along the sleeve is above about 10, as the purged-window designs in
-  `literature/survey-cell-purge.md` (Table 1) do. A 10 mm bore, 30 mm long sleeve at 200 sccm gives 0.05 m/s and
-  Pe about 45 (D about 3e-5 m²/s); it still sees ±22 mm at 50 mm beyond its mouth, enough for the 20 mm coupon, at the
-  cost of optical aperture. That geometry needs its own mesh and is the next CFD step for the viewport.
+- **A purged sleeve keeps the cell's gas off the window.** The same 200 sccm sent through a 10 mm bore, 30 mm long,
+  in front of the window leaves less than 1e-6 of tube gas or hot-contacted gas at the window, against 63 % and 46 %
+  when it is spread over the open window. The purge leaves the bore at 0.050 m/s on average (0.10 m/s on its axis),
+  and the cell's gas diffuses into it against that flow over a length of only D/u = 0.3 mm (Péclet number u L/D = 90
+  along the bore, D = 1.7e-5 m²/s for ethylene in the BYU A gas at 50 °C), while the arm outside the sleeve stays full
+  of cell gas (84 % tube gas 15 mm in front of the sleeve's mouth). The plume's fluctuations, which the mean-flow
+  tracers leave out (section 6), do not change this: in the animation frames after the start, the instantaneous flow
+  at the bore's mouth reverses by at most 2.5 mm/s at its edge for moments, against 50 to 100 mm/s out of the bore,
+  which carries cell gas a fraction of a millimeter in (`sleeve_mouth_Uy_mm_s` in the summary).
+- **A 20 mm bore at the same flow is not safe.** At 0.013 m/s the purge is slower than the arm's circulation
+  (0.03 m/s rms 15 mm in front of the mouth), which drives a recirculation about 20 mm into the 30 mm bore along its
+  lower side: time-mean inflow up to 43 mm/s, and the cell's gas reaches 85 % at 12 to 16 mm deep, 60 % at 16 to
+  20 mm, 9 % at 20 to 25 mm and 0.9 % within 5 mm of the window (the largest value at each depth). The window's
+  time-mean value (0.02 %) is therefore a thin margin, and the instantaneous flow is worse: in
+  every frame, gas flows toward the window at up to 23 mm/s 20 to 25 mm deep and 8 mm/s in the last 5 mm, so the
+  plume's fluctuations, which the mean-flow tracers leave out, carry cell gas to the window
+  (`sleeve_inflow_by_depth` in the summaries). The Péclet number alone (23 here) is not the criterion: the purge's
+  mean speed in the bore must also be above the arm's circulation, as the 10 mm bore's 0.05 m/s is. A larger
+  aperture needs proportionally more purge (about 800 sccm for a 20 mm bore at 0.05 m/s), so the bore should stay
+  small: 10 mm at 200 sccm as modeled, or for example 7 mm at 100 sccm (the same speed; not modeled).
+- **What the sleeve costs** is optical aperture: a 10 mm bore 30 mm long sees about ±29 mm around the coupon (71 mm
+  beyond its mouth), enough for the 20 mm coupon and the forest above it, and limits the light collected to a
+  numerical aperture of about 0.05 (a 5 mm radius 100 mm from the coupon; diffraction-limited resolution about 6 µm
+  in visible light). The purge gas still ends up in the cell: 11 % of the gas at the coupon at 200 sccm, as over the
+  open window, so the purge should be the recipe's inert gas or the feed itself, counted in the gas budget. The plug
+  shortens the arm's dead end, which lowers the exchange through the arm (2.4e-5 against 4.0e-5 kg/s 60 mm out), and
+  leaves the heat from the stage to the gas within 0.2 % and the gas at the coupon (89 % tube gas, 95 %
+  hot-contacted) as with the open-window purge.
 - **Or let the feed be the purge**, as Saedi et al. 2020 did for an in-situ graphene reactor at 1 bar (the process
   gas enters through a ring around the optical window and funnels down a 45° cone to the sample, so the window
   only meets fresh gas). Because the treated gas reaches the cell at 38 to 43 °C (section 1.1), the tube's outlet
@@ -270,6 +297,7 @@ scaling arguments, not simulations.
 | `cell3d/make_geometry.py`, `cell3d/cell_case.py` | Labeled STL of the cell's gas volume (gmsh) and the 3D OpenFOAM case (snappyHexMesh, steady start, transient, tracers) |
 | `cell3d/post_cell.py`, `cell3d/animate_cell.py` | Viewport, coupon and exhaust numbers, field plots, film coefficients for Run 1, and the animation |
 | `cell3d/compare_cells.py` | Mesh and time-step checks of the cell (`cell3d/out/cell_checks.json`) |
+| `cell3d/plot_viewport.py` | The viewport arm with an open-window purge and with purged sleeves (`figures/cell_viewport_sleeve.png`, `cell3d/out/viewport_axis_profiles.csv`) |
 | `cell3d/coupon_conduction.py` | Two-layer conduction model of the quartz carrier and Si coupon: coupon temperature range |
 | `out/profiles.csv` | Hand-off to Run 3: wall, centerline and bulk temperature, velocity, time and mean age along the tube for 13 recipes, flows and set points |
 | `literature/` | Surveys (`survey-reactor.md`, `survey-cell-purge.md`), sources, BibTeX, the digitized MTI furnace profile and the Edison queries |
@@ -309,7 +337,14 @@ $PY cell3d/cell_case.py --name m6 --base 6 --level 2 --np 1 --setup-only
 $PY cell3d/cell_case.py --name base-m6 --mesh-from /tmp/cfd-runs/cell3d/m6 --q 1200 --tin 315 --ttube 315 \
     --tsub 1023.15 --np 2 --iters 500 --no-tracers
 $PY cell3d/cell_case.py --name base-m6 --transient 6 --t-avg 3 --np 2
+# purged sleeves in front of the window (10 and 20 mm bores, 30 mm long, 200 sccm): own meshes, started from the
+# baseline's flow at t = 6 s mapped onto them, then the same 1.5 s restart as the open-window purges
+for r in 5 10; do $PY cell3d/cell_case.py --name sleeve$r-purge200-m4 --base 4 --level 2 --sleeve-r $r --sleeve-l 30 \
+    --purge 200 --np 1 --map-from /tmp/cfd-runs/cell3d/base-m4:6 --setup-only
+  $PY cell3d/cell_case.py --name sleeve$r-purge200-m4 --purge 200 --from-time 0 --transient 1.5 --t-avg 0.5 --np 4; done
 $PY cell3d/post_cell.py base-m4 purge200-m4 purge600-m4 --plots && $PY cell3d/post_cell.py base-m6 base-m4-co2.5
+$PY cell3d/post_cell.py sleeve5-purge200-m4 sleeve10-purge200-m4
+$PY cell3d/plot_viewport.py purge200-m4 sleeve5-purge200-m4 sleeve10-purge200-m4
 $PY cell3d/compare_cells.py base-m4 base-m6 base-m4-co2.5
 $PY cell3d/animate_cell.py base-m4
 $PY cell3d/coupon_conduction.py --htc cell3d/out/htc_base-m4.csv --plot
@@ -409,6 +444,13 @@ imageio 2.38.2, ffmpeg 8.0.1, edison-client 0.19.0.
   purge the window is closed, and the mean flow's flux through it, a rounding residue of the averaging (1e-25 kg/s
   per face), is set exactly to zero before the tracers run (`zero_window_flux`): the age solver treats any
   non-wall face with inflow as a zero-age inlet.
+- **Purged sleeve** (`--sleeve-r`, `--sleeve-l`): a plug fills the last 30 mm of the viewport arm, leaving a bore on
+  the arm's axis (10 or 20 mm across); the window is the bore's far end, and the purge enters there, uniformly, with
+  the same Danckwerts tracer condition over the bore's area. The plug's faces are walls at 303 K, inert to the
+  tracers (`sleeve` patch); the bore is meshed at 1 mm (ten and twenty cells across). The plug takes 0.08 L of the
+  cell's gas volume (1.84 to 1.85 L remain). Each sleeve case has its own mesh (178,000 and 182,000 cells), starts
+  from the baseline's flow at t = 6 s interpolated onto it (`mapFields`; boundary conditions as above), and is run
+  1.5 s and averaged over its last second, like the open-window purges.
 
 
 ## 6. Uncertainty
@@ -435,7 +477,7 @@ furnace's wall profile beyond MTI's chart for the tube, and the stage's geometry
 | Mesh | within 1.5 % for the heat from the hot stage to the gas, the gas's age at the coupon and the cell's mean age; 7 % for the hot-exposure times (0.099 against 0.106 s above 600 °C); 10 % for the window's hot-contact fraction (0.74 against 0.67); 16 % for the coupon's top-face heat flux (film coefficient 17 against 21 W/m²K), which moves the coupon's range by 5 K (167 against 172 K; best stage option 9 against 11 K); up to 47 K for local gas temperatures in the first cells above the coupon and in the flapping plume. The differences include the statistical noise of two 3 s averages; `cell3d/out/cell_checks.json` | the same case on a 6 mm background mesh (same refinement levels, so 1.5 mm at the coupon instead of 1 mm; 81,002 cells) against the 4 mm one (166,158 cells) |
 | Time step | within 1.6 % for the heat from the hot stage to the gas and 0.5 % for the hot-contact fractions at the coupon and the window; 5 to 10 % for the ages and hot-exposure times (0.111 against 0.106 s above 600 °C) and 12 % for the coupon's top-face heat flux; up to 19 K at the probes. All of these are within the statistical noise of the shorter average, whose two halves differ by 11 % in the coupon's heat flux and 9 K at the exhaust, so no time-step effect is resolved | restart at t = 6 s with the Courant limit halved (2.5, time step about 1.5 ms), averaged over t = 0.5 to 2 s, against the baseline's 3 s average at a limit of 5; `cell3d/out/cell_checks.json` |
 | Finite averaging window | coupon heat flux ±3.6 % (13.4 ± 0.5 kW/m² over the whole coupon patch, one standard error), exhaust ±0.5 K, gas temperatures at the 13 probes ±1 to 29 K (largest in the flapping plume) | six 0.5 s batch means over t = 3 to 6 s; the window's two halves agree within 0.6 % (coupon) and 1.2 K (exhaust) |
-| Tracers on the time-mean flow (model form) | the fluctuations' transport is left out: mixing into the viewport arm and the early part of the step response are understated; the stirred-tank tail of the step response (set by the 77 s hold-up, which is exact) and the conclusions on REQ-304 and the purge do not depend on it | by construction; a time-accurate tracer in the transient run would remove it but needs about 300 s of flow time (days on the runner) |
+| Tracers on the time-mean flow (model form) | the fluctuations' transport is left out: mixing into the viewport arm and the early part of the step response are understated; the stirred-tank tail of the step response (set by the 77 s hold-up, which is exact) and the conclusions on REQ-304 and the purge do not depend on it; in the 10 mm purged sleeve the instantaneous flow turns toward the window only at the mouth (at most 2.5 mm/s), but in the 20 mm one it does so 20 to 30 mm deep, so its time-mean window value understates the exposure | by construction; a time-accurate tracer in the transient run would remove it but needs about 300 s of flow time (days on the runner); the sleeve's mouth from the animation frames |
 | Exhaust boundary (model form) | the time-mean flow crosses the exhaust face both ways (4.5 times the net flow) and the returning gas is given zero tube gas, zero age and no hot contact; the returned gas fills the adapter's last 20 mm, is 12 % of the gas on the axis at the adapter's entrance and 0.4 % at the window (`s` 0.996 with no purge), and it cools the exhaust gas | per-face fluxes on the exhaust; the age balance closes (13.7 s on the outflowing faces, the hold-up over the outflow) |
 | Boundary temperatures (model form) | heater button 800 °C in the CFD, while the coupon model needs about 924 °C with the stage as drawn; a hotter button drives the plume about 8 % faster (velocity as the square root of the temperature difference), which shortens ages and switching times by about as much and leaves the purge and hot-contact fractions of a well-mixed cell nearly unchanged. Walls 30 °C, window 50 °C; Run 1's coarse model at a 950 °C button has the viewport glass at 46 to 90 °C, the cross at 29 to 112 °C and the tube tip up to 250 °C | Run 1's `simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json`; scaling |
 | Gas properties and chemistry | as for the tube; the composition is frozen, and the heat of reaction is not fed back | Run 3 computes the chemistry on these fields |

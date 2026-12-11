@@ -14,8 +14,10 @@ Geometry (cell frame, mm; ../geometry.py and design/growth/cad/model.py):
 - +y: the viewport glass (at the flange face).
 Labels (patch names): inlet, tube_wall, flange_in, outlet, window, gate, stage_flange, top_blank, substrate,
 carrier, heater, walls. Optionally a purge inlet: a disk of radius 'purge_r' on the window (purge through it).
+Optionally a purged sleeve ('sleeve_r' > 0): the last 'sleeve_l' mm of the viewport arm are filled by a plug with a
+bore of radius 'sleeve_r' on the axis; the window is the bore's far end and the plug's faces are the patch 'sleeve'.
 
-Usage: python make_geometry.py --out constant/geometry/cell.stl [--size 2.0] [--purge-r 0]
+Usage: python make_geometry.py --out constant/geometry/cell.stl [--size 2.0] [--purge-r 0] [--sleeve-r 0 --sleeve-l 30]
 """
 from __future__ import annotations
 
@@ -45,7 +47,8 @@ SW, SD, ST = G.SUBSTRATE
 SY0 = G.SUB_Y0
 
 
-def build(out: Path, size: float = 2.0, fine: float = 0.5, purge_r: float = 0.0):
+def build(out: Path, size: float = 2.0, fine: float = 0.5, purge_r: float = 0.0, sleeve_r: float = 0.0,
+          sleeve_l: float = 30.0):
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     gmsh.model.add("cell")
@@ -63,6 +66,11 @@ def build(out: Path, size: float = 2.0, fine: float = 0.5, purge_r: float = 0.0)
     sub = occ.addBox(-SW / 2, SY0 - SD / 2, Z_PL + CT, SW, SD, ST)
     solids, _ = occ.fuse([(3, btn)], [(3, stem), (3, car), (3, sub)])
     fluid, _ = occ.cut(fl, [(3, rod)] + solids)
+    if sleeve_r > 0:
+        plug = occ.addCylinder(0, C - sleeve_l, 0, 0, sleeve_l + 1.0, 0, R + 1.0)
+        bore = occ.addCylinder(0, C - sleeve_l - 1.0, 0, 0, sleeve_l + 3.0, 0, sleeve_r)
+        plug_cut, _ = occ.cut([(3, plug)], [(3, bore)])
+        fluid, _ = occ.cut(fluid, plug_cut)
     # split the tube's end face into the bore (inlet) and the wall annulus; optional purge disk on the window
     disk = occ.addDisk(X_TIP, 0, 0, R_TI, R_TI, zAxis=[1, 0, 0])
     tools = [(2, disk)]
@@ -88,6 +96,11 @@ def build(out: Path, size: float = 2.0, fine: float = 0.5, purge_r: float = 0.0)
             lab = "outlet"
         elif abs(y0 - C) < e and abs(y1 - C) < e:
             lab = "purge" if (purge_r > 0 and max(abs(x0), abs(x1), abs(z0), abs(z1)) <= purge_r + e) else "window"
+        elif sleeve_r > 0 and abs(y0 - (C - sleeve_l)) < e and abs(y1 - (C - sleeve_l)) < e:
+            lab = "sleeve"
+        elif (sleeve_r > 0 and y0 >= C - sleeve_l - e and y1 <= C + e
+              and max(abs(x0), abs(x1), abs(z0), abs(z1)) <= sleeve_r + e):
+            lab = "sleeve"
         elif abs(y0 - Y_GATE) < e and abs(y1 - Y_GATE) < e:
             lab = "gate"
         elif abs(z0 + C) < e and abs(z1 + C) < e:
@@ -110,7 +123,8 @@ def build(out: Path, size: float = 2.0, fine: float = 0.5, purge_r: float = 0.0)
     # mesh sizes: fine on the small parts, coarse on the vessel
     gmsh.option.setNumber("Mesh.MeshSizeMax", size)
     gmsh.option.setNumber("Mesh.MeshSizeMin", fine)
-    small = [t for k in ("inlet", "tube_wall", "substrate", "carrier", "heater", "purge") for t in groups.get(k, [])]
+    small = [t for k in ("inlet", "tube_wall", "substrate", "carrier", "heater", "purge", "sleeve")
+             for t in groups.get(k, [])]
     f = gmsh.model.mesh.field
     dfield = f.add("Distance"); f.setNumbers(dfield, "SurfacesList", small)
     th = f.add("Threshold"); f.setNumber(th, "InField", dfield)
@@ -139,6 +153,8 @@ if __name__ == "__main__":
     ap.add_argument("--size", type=float, default=2.0)
     ap.add_argument("--fine", type=float, default=0.5)
     ap.add_argument("--purge-r", type=float, default=0.0)
+    ap.add_argument("--sleeve-r", type=float, default=0.0)
+    ap.add_argument("--sleeve-l", type=float, default=30.0)
     a = ap.parse_args()
-    info = build(Path(a.out), a.size, a.fine, a.purge_r)
+    info = build(Path(a.out), a.size, a.fine, a.purge_r, a.sleeve_r, a.sleeve_l)
     print({k: round(v, 1) for k, v in info["areas_mm2"].items()}, "volume L", round(info["volume_mm3"] / 1e6, 4))
