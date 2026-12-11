@@ -13,8 +13,10 @@
 #          BOX_ORC_UPLOAD_LINK: ${{ secrets.BOX_ORC_UPLOAD_LINK }}
 #          ONEDRIVE_ORC_UPLOAD_LINK: ${{ secrets.ONEDRIVE_ORC_UPLOAD_LINK }}
 #   2. Copy the `claude` job's "Connect to Tailscale" step (same tags) to before "Run Claude Code", so the Pi
-#      fallback works when Box or OneDrive refuses the runner (blocked-site-search skill). The job also needs the
-#      `id-token: write` permission that step uses, if it doesn't have it.
+#      fallback works when Box or OneDrive refuses the runner (blocked-site-search skill). The job already has the
+#      `id-token: write` permission that step uses. A job in the byu-rc environment gets an OIDC token whose subject
+#      is repo:vertical-cloud-lab/autonomous-cnt-growth:environment:byu-rc, not a branch or pull request, so the
+#      tailnet's federated identity has to accept that subject too if it is limited by subject.
 
       - name: Upload ORC data slot 01
         if: always()
