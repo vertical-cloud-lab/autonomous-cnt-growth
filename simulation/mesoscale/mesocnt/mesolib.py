@@ -57,8 +57,8 @@ def run_lammps(infile: str, workdir: Path, np_: int = 1, variables: dict | None 
     """Run LAMMPS in workdir; return (log text, wall seconds). Raises on error."""
     workdir.mkdir(parents=True, exist_ok=True)
     cmd = []
-    if np_ > 1:
-        cmd += [MPIRUN, "--use-hwthread-cpus", "-np", str(np_)]
+    if np_ > 1:  # on a Slurm cluster: MPIRUN=srun MPIRUN_ARGS="" (srun takes the task count from Slurm)
+        cmd += [MPIRUN] + os.environ.get("MPIRUN_ARGS", "--use-hwthread-cpus -np {np}").format(np=np_).split()
     cmd += [LMP, "-in", infile, "-log", log, "-screen", "none"]
     for k, v in (variables or {}).items():
         cmd += ["-var", k, str(v)]

@@ -1,0 +1,15 @@
+# Futaba et al., Phys. Rev. Lett. 95, 056104 (2005), doi:10.1103/PhysRevLett.95.056104; Fig. 1 (p. 056104-2)
+# water-assisted (supergrowth) SWCNT forest height vs growth time at one fixed condition; each point a separate growth measured after the run; published fit beta = 207 um/min, tau0 = 4.74 min (Hmax 980 um)
+# method: open-circle marker centroids from the 618x471 raster (digitize_futaba2005.py); the t = 0 point is hidden in the axis corner and is not included
+# uncertainty: +/- 0.33 min, +/- 6 um (2 px); calibration rms 0.09 min, 1.2 um; nominal times are round numbers (2, 3, 5, 7, 10, 15, 20, 30, 45, 60 min); mass axis = height x 0.038 g/cm3 (axis rescaling, not independent)
+time_min,height_um,time_nominal_min,u_t_min,u_h_um
+1.91,298.1,2,0.33,6.0
+2.89,439.7,3,0.33,6.0
+5.03,636.4,5,0.33,6.0
+6.98,799.1,7,0.33,6.0
+9.88,848.7,10,0.33,6.0
+14.93,982.6,15,0.33,6.0
+20.01,955.0,20,0.33,6.0
+29.91,972.6,30,0.33,6.0
+44.88,976.0,45,0.33,6.0
+60.05,955.0,60,0.33,6.0
