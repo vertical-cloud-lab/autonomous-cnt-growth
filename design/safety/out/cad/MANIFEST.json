@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T19:38:22Z",
-  "git_commit": "0ac41daf0fae98dd09f4a5f24e9d9f201354b778",
+  "generated_utc": "2026-12-11T20:16:34Z",
+  "git_commit": "f760ec5342d40cb9ba18b467b04a4fbaf13dd9ce",
   "git_dirty": false,
   "sources": [
     "design/safety/cad",
@@ -74,7 +74,7 @@
     {
       "path": "checks.md",
       "bytes": 3983,
-      "sha256": "3344527db3faa07d1134cbcc7361e61d0a6f2486d782ca7786f13817a48c2f6e"
+      "sha256": "a426bec3b938a2b4f01dba64e8b7a8a9080a15eb8be9572027ba7ce8b391ddcd"
     },
     {
       "path": "library_fidelity.md",
@@ -118,23 +118,23 @@
     },
     {
       "path": "safety_layout_revB.step.gz",
-      "bytes": 4789709,
-      "sha256": "320d2386036c369ea764df89e36dcff33589718a1562f27272b9f0fec22843d7"
+      "bytes": 4789704,
+      "sha256": "a7e9323342bbfbe36414745992d5ad65c5da2d46540baf20868b3bbeaf1bfb4d"
     },
     {
       "path": "safety_layout_still.png",
-      "bytes": 228516,
-      "sha256": "ef52d6e9f47b88bb0f0d0e874bc1dc5f2db98ff059611cc4324e57448ef2539c"
+      "bytes": 228172,
+      "sha256": "53a3a9c1112cd7556247c9ed3ff4d387d329a1a38a11f16271ecd856ab60d294"
     },
     {
       "path": "safety_layout_turntable.gif",
-      "bytes": 1220954,
-      "sha256": "8ea3c9c5d76fd75b534a06a2947615058bece3a7a7cd967bef4628e161b0229a"
+      "bytes": 1218072,
+      "sha256": "dd091d5be36e87228f1aba72a6e0661d2a5b75289583f38bba7f05b142027a0c"
     },
     {
       "path": "safety_layout_turntable.mp4",
-      "bytes": 232106,
-      "sha256": "9e1db32478c9e77836ac63ce9e76b83f6d566cbb284f16541e8a162db6cff009"
+      "bytes": 232177,
+      "sha256": "14f77331cc48616dd56b3a98d158af0842797c703342f73189293efba3043621"
     }
   ]
 }
