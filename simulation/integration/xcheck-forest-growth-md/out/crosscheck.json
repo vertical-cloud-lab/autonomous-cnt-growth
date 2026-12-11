@@ -29,7 +29,7 @@
    "s30": 3.9647316695913744
   }
  },
- "run6_force_basis": "F = c_f sigma A (1 +/- spread), c_f = (1.15, 1.41), spread = 0.3 (reproduced to 1e-6)",
+ "run6_force_basis": "F = c_f sigma A (1 +/- spread), c_f = (1.15, 1.41), spread = 0.3 (reproduced to 1e-6 for all 20 class and punch pairs)",
  "published_density_exponents": {
   "Yaglioglu 2012 E, fixed catalyst (2 forests)": 2.205337677647884,
   "Yaglioglu 2012 yield, fixed catalyst (2 forests)": 2.732465535318385,
@@ -232,6 +232,10 @@
   "byu_like_750C_mN": [
    3.487273504430418,
    4.365283417068486
+  ],
+  "byu_like_750C_0.5mm_mN": [
+   0.8718183761076045,
+   1.3380542647970795
   ],
   "run9_dense_750C_N": [
    0.1536435157146258,

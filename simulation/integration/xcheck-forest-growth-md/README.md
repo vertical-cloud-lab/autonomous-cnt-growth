@@ -104,7 +104,7 @@ and the tables give the values.
 | detection rule and noise | [sim] Run 6: 20x the cell noise, 1 N cell 0.05 mN, 10 N cell 0.5 mN (forest-mechanics/out/sizing/sizing.json:8) | Run 9: smallest signal 1 mN = 20 steps of 0.05 mN (mesoscale/README.md:342); REQ-501: 0.05 mN resolution (requirements/requirements.yaml:496) | same (1 mN) | yes | none |
 | which punch in situ (1 N cell) | [sim] Run 6: onset within the 1 N cell for punches up to 1 mm (soft, LPCVD) and 0.5 mm (floating catalyst) (forest-mechanics/README.md:18) | Run 9: 1 or 2 mm for soft forests, 0.1 to 0.5 mm for 0.85 to 2.5 MPa (mesoscale/HANDOFF.md:13); Run 10: 0.1 to 1 mm in situ, 2 mm at-line only (validation-data/HANDOFF.md:198) | Run 9 keeps the 2 mm punch in situ for soft forests; Run 10 moves it at-line | yes once Run 9's coverage is read per punch: no forest needs the 2 mm punch alone (per-punch counts 0.1 mm 7, 0.25 mm 14, 0.5 mm 13, 1 mm 12, 2 mm 10) | none needed; say in REQ-504 that 1 mm covers the softest forests in situ (1.77 mN at 1 % strain on E = 0.225 MPa) |
 | onset-stress range the load cells and punches were sized on (MPa) | [hand, design] design/mechanical calc: 0.005 to 5 (E 0.25 to 47 MPa x onset strain 2 to 5 %; design/mechanical/calc/sizing.py:35) | [sim] Run 6 classes 0.177 to 2.02; [pub] union of Run 9's and Run 10's sources and Yaglioglu 0.021 to 2.5 (table D2) | all inside: the design range is x4.2 below the softest and x2.0 above the stiffest onset | yes | none: the cells and punch set still bracket every run; only the punch-picking rule moves (D2, D4, D6) |
-| in-situ flat punch in the BOM against the punches the runs recommend | [design] one in-situ tip: M25 alumina rod 1.98 mm, 'the in-situ 1 mm punch (ground on the end)' (design/mechanical/bom.csv:31); no BOM line for the 0.1, 0.25 or 0.5 mm flat punches, the square punches, the wedge or the needle of REQ-504 (0 found) | [sim, hand] Run 6: 0.25 mm or larger at 750 C on soft forests; Run 9: 0.1 to 0.5 mm for 0.85 to 2.5 MPa forests; Run 10: 0.1 to 1 mm in situ; here: a BYU-like forest needs 1 mm at 750 C (3.5 to 4.4 mN at onset, c_f 1.15, knock-down 0.18 to 0.23) | the BOM's 1 mm tip is the size BYU-like forests need hot; on Run 9's dense forests it needs 0.67 to 2.3 N at 25 C (over the 1 N cell) and 0.15 to 0.52 N at 750 C | n/a (design against simulation) | mechanical BOM: keep the 1 mm in-situ tip; add 0.25 and 0.5 mm in-situ tips (or a tip-change step) only if dense forests are to be tested in situ near room temperature, and give the at-line 0.1 to 0.5 mm punches, square punches, wedge and needle of REQ-504 their own lines |
+| in-situ flat punch in the BOM against the punches the runs recommend | [design] one in-situ tip: M25 alumina rod 1.98 mm, 'the in-situ 1 mm punch (ground on the end)' (design/mechanical/bom.csv:31); no BOM line for the 0.1, 0.25 or 0.5 mm flat punches, the square punches, the wedge or the needle of REQ-504 (0 found) | [sim, hand] Run 6: 0.25 mm or larger at 750 C on soft forests; Run 9: 0.1 to 0.5 mm for 0.85 to 2.5 MPa forests; Run 10: 0.1 to 1 mm in situ; here: a BYU-like forest needs 1 mm at 750 C (3.5 to 4.4 mN at onset, c_f 1.15, knock-down 0.18 to 0.23; the 0.5 mm punch gives 0.87 to 1.3 mN with c_f 1.15 to 1.41, marginal) | the BOM's 1 mm tip is the size BYU-like forests need hot; on Run 9's dense forests it needs 0.67 to 2.3 N at 25 C (over the 1 N cell) and 0.15 to 0.52 N at 750 C | n/a (design against simulation) | mechanical BOM: keep the 1 mm in-situ tip; add 0.25 and 0.5 mm in-situ tips (or a tip-change step) only if dense forests are to be tested in situ near room temperature, and give the at-line 0.1 to 0.5 mm punches, square punches, wedge and needle of REQ-504 their own lines |
 
 ### D5. Recovery and loss coefficient
 
@@ -320,7 +320,7 @@ citations.
 - **Run 9's coverage** of 20 of 22 measured forests is reproduced, and it holds at the measured
   constraint factor of 1.15 (D3).
 - **Run 6's force basis** (c_f sigma A, c_f 1.15 to 1.41, plus or minus 30 %) is reproduced to 1e-6
-  from its sizing JSON (D2).
+  for every class and punch in its sizing JSON (D2).
 - **Runs 9 and 10 agree on the in-situ punch** once Run 9's coverage is read per punch: no forest
   needs the 2 mm punch alone (D4).
 - **The design's sizing range** (onset 5 kPa to 5 MPa, `design/mechanical/calc/sizing.py:35`)
@@ -349,7 +349,6 @@ citations.
   within 0.14 ug/mm3, Li 2016 Fig. 3a within 0.4 um, Meshot 2020 Fig. 6b within 5.3 um (3.3 %) (F5).
 
 ## Not checked, or not testable here
-
 
 - Run 9's recovery (0.23 to 0.65) and dissipated fraction (0.84 to 0.94) are rate effects at 5 m/s
   and cannot be compared with published quasi-static values; its density exponent (n_A^1.0) waits

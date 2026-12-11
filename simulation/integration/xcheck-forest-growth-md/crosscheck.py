@@ -206,11 +206,15 @@ RESULTS["run6_classes"] = {c: {k: v for k, v in d.items() if not k.startswith("c
                            for c, d in cls6.items()}
 
 # Run 6 internal: is F_onset = c_f sigma A (1 +/- spread)? (check of the basis)
-chk = cls6["S"]
-lo = CF[0] * (1 - SPREAD) * chk["onset"] * 1e6 * area(0.1)
-hi = CF[1] * (1 + SPREAD) * chk["onset"] * 1e6 * area(0.1)
-assert abs(lo - chk["punch"][0.1][0][0]) / lo < 1e-6 and abs(hi - chk["punch"][0.1][0][1]) / hi < 1e-6
-RESULTS["run6_force_basis"] = "F = c_f sigma A (1 +/- spread), c_f = %s, spread = %s (reproduced to 1e-6)" % (CF, SPREAD)
+n_basis = 0
+for chk in cls6.values():
+    for pd_, (f_on, _) in chk["punch"].items():
+        lo = CF[0] * (1 - SPREAD) * chk["onset"] * 1e6 * area(pd_)
+        hi = CF[1] * (1 + SPREAD) * chk["onset"] * 1e6 * area(pd_)
+        assert abs(lo - f_on[0]) / lo < 1e-6 and abs(hi - f_on[1]) / hi < 1e-6, (pd_, f_on, lo, hi)
+        n_basis += 1
+RESULTS["run6_force_basis"] = ("F = c_f sigma A (1 +/- spread), c_f = %s, spread = %s (reproduced to 1e-6 for all %d class and punch pairs)"
+                               % (CF, SPREAD, n_basis))
 
 # Published modulus and strength against density (Run 10 CSVs, Run 9 literature table)
 yag = rd_csv("r10_yag")
@@ -526,15 +530,17 @@ ln_m25 = next(i for i, l in enumerate(mbom) if l.startswith("M25,")) + 1
 assert "the in-situ 1 mm punch (ground on the end)" in mbom[ln_m25 - 1]
 small = [l.split(",")[0] for l in mbom if any(k in l for k in ("0.1 mm flat", "0.25 mm flat", "0.5 mm flat", "0.25 mm punch", "0.5 mm punch", "square punch", "wedge", "needle"))]
 f1_hot = [CF[0] * s_min * 1e6 * area(1.0) * kd_lo * 1e3, CF[0] * s_min * 1e6 * area(1.0) * ratios["sigma_A"] * 1e3]
+f05_hot = [CF[0] * s_min * 1e6 * area(0.5) * kd_lo * 1e3, CF[1] * s_min * 1e6 * area(0.5) * ratios["sigma_A"] * 1e3]
 dense_hot = [b9[0] * 1e6 * area(1.0) * ratios["sigma_A"], CF[0] * b9[2] * 1e6 * area(1.0) * ratios["sigma_A"]]
 dense_rt = [b9[0] * 1e6 * area(1.0), CF[0] * b9[2] * 1e6 * area(1.0)]
-RESULTS["in_situ_tip_1mm"] = {"byu_like_750C_mN": f1_hot, "run9_dense_750C_N": dense_hot, "run9_dense_25C_N": dense_rt,
+RESULTS["in_situ_tip_1mm"] = {"byu_like_750C_mN": f1_hot, "byu_like_750C_0.5mm_mN": f05_hot, "run9_dense_750C_N": dense_hot, "run9_dense_25C_N": dense_rt,
                               "bom_lines_for_small_tips": small}
 row(T, "in-situ flat punch in the BOM against the punches the runs recommend",
     f"[design] one in-situ tip: M25 alumina rod 1.98 mm, 'the in-situ 1 mm punch (ground on the end)' (design/mechanical/bom.csv:{ln_m25}); "
     f"no BOM line for the 0.1, 0.25 or 0.5 mm flat punches, the square punches, the wedge or the needle of REQ-504 ({len(small)} found)",
     "[sim, hand] Run 6: 0.25 mm or larger at 750 C on soft forests; Run 9: 0.1 to 0.5 mm for 0.85 to 2.5 MPa forests; Run 10: 0.1 to 1 mm in situ; "
-    f"here: a BYU-like forest needs 1 mm at 750 C ({g(f1_hot[0], 2)} to {g(f1_hot[1], 2)} mN at onset, c_f 1.15, knock-down {g(kd_lo, 2)} to {g(ratios['sigma_A'], 2)})",
+    f"here: a BYU-like forest needs 1 mm at 750 C ({g(f1_hot[0], 2)} to {g(f1_hot[1], 2)} mN at onset, c_f 1.15, knock-down {g(kd_lo, 2)} to {g(ratios['sigma_A'], 2)}; "
+    f"the 0.5 mm punch gives {g(f05_hot[0], 2)} to {g(f05_hot[1], 2)} mN with c_f 1.15 to 1.41, marginal)",
     f"the BOM's 1 mm tip is the size BYU-like forests need hot; on Run 9's dense forests it needs {g(dense_rt[0], 2)} to {g(dense_rt[1], 2)} N at 25 C "
     f"(over the 1 N cell) and {g(dense_hot[0], 2)} to {g(dense_hot[1], 2)} N at 750 C",
     "n/a (design against simulation)",
