@@ -1,0 +1,24 @@
+To: Enabled Robotics (MC250 top module), sales engineering, through the MiR / Universal Robots distributor (address from the website)
+Subject: MC250 with a UR12e: center of mass against the MiR250 payload envelope
+
+Hello,
+
+We are planning a MiR250 with your MC250 top module and a UR12e-1300 arm to carry samples between
+instruments in a carbon nanotube growth lab. Using our own estimate of the module (about 95 kg,
+center of mass about 145 mm behind the base's center and 486 mm above the floor) and a folded UR12e,
+the combined center of mass falls behind the rear limit of the 150 kg payload envelope in the MiR250
+user guide (Fig. 19.1, at 1.2 m/s). Could you tell us:
+
+1. The MC250's mass and center of mass, with and without the arm, in MiR's base frame.
+2. Whether the MC250 runs under its own speed, acceleration or payload limits on the MiR250, and what
+   they are, with the arm folded and with it reaching.
+3. The arm mount's position on the module, and the module's height and outline (a drawing or an
+   envelope STEP model would answer most of this).
+4. Any limits on payload carried by the arm while the base drives.
+
+This is an early technical inquiry for a grant proposal, not a purchase.
+
+Thank you,
+
+Sterling Baird
+Mechanical Engineering, Brigham Young University

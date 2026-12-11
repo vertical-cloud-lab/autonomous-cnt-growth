@@ -619,7 +619,7 @@
   verification: test
   verified_by: TP-510
   result: not verified
-  result_note: "Custom station: modeled, but IF-17 is open (at-line parts stand over the seat in the robot's top-down place). The commercial fallbacks cannot meet it as sold (fidelity tasks 10 and 11): the KLA G200X's lid and tray lock are manual and the tray sits 22 mm under the head, so a robot would slide a custom tray with a gripper tab in along +y at the stage's front limit, and the lid needs an actuator (RISK-520); the DMA 850's furnace opens by hand (RISK-519)."
+  result_note: "Custom station: modeled, but IF-17 is open (at-line parts stand over the seat in the robot's top-down place). The commercial fallbacks cannot meet it as sold (fidelity tasks 10 and 11): the KLA G200X's lid and tray lock are manual and the tray sits 22 mm under the head, so a robot would slide a custom tray with a gripper tab in along +y at the stage's front limit, and the lid needs an actuator (RISK-520); the DMA 850's furnace opens by hand in two moves, unlatch, lift 65 mm, tilt 82.9 deg, on a spring mechanism (RISK-519); the NETZSCH TMA's furnace hoist is motorized (25.7 mm/s) but its swivel was turned by hand, so robot loading needs the lift under software control, a turn of about 33 deg into the loading corridor (or a lift of about 250 mm) and a carrier placed on the sample axis (reconstruction runs 4 and 5, PR 40)."
   evidence: null
 
 - id: REQ-511
@@ -633,7 +633,7 @@
   verification: review
   verified_by: review
   result: not verified
-  result_note: "Open for the commercial options: KLA publishes no API for the G200X (asked in outreach/vendors/13-kla-nano-indenter.txt); TA's DMA 850 exports JSON from TRIOS, and whether TRIOS can start a stored procedure from outside is asked in outreach/mechanical/ta-dma850-automation.txt; Netzsch is asked in outreach/mechanical/netzsch-tma-growth-gas.txt. RISK-516 stays open until they answer."
+  result_note: "Open for the commercial options: KLA publishes no API for the G200X (asked in outreach/vendors/13-kla-nano-indenter.txt); TA's DMA 850 exports JSON from TRIOS, and whether TRIOS can start a stored procedure from outside is asked in outreach/mechanical/ta-dma850-automation.txt; Netzsch is asked in outreach/mechanical/netzsch-tma-growth-gas.txt and outreach/mechanical/netzsch-tma-integration-questions.txt (hoist command, swivel drive, command-line start; the TMA 512 is badged 'LabV-ready', which may mean data export only). RISK-516 stays open until they answer."
   evidence: null
 
 - id: REQ-512
@@ -661,6 +661,32 @@
   result: null
   result_note: null
   evidence: null
+
+- id: REQ-514
+  statement: "The at-line station's overload stop acts on force, measured or taken from the stiffness calibrated in place, at no more than 150 % of the installed load cell's rated output (1.47 N for the GSO-100, 14.7 N for the GSO-1K), and never on the datasheet's travel."
+  traces_to: [SQ-53, SQ-04]
+  enabling: safety
+  subsystem: mechanical/at-line
+  source: "agent-proposed (reconstruction run 7, PR 40): the maker's FAQ gives 150 % of rated output as safe overload and asks for a hard stop on the fixture; with the sized flexure 150 % is 0.046 mm (GSO-100) and 0.026 mm (GSO-1K) of travel, so a stop at the published 0.15 mm would let about 5 and 9 times rated output through"
+  standard: null
+  verification: test
+  verified_by: TP-514
+  result: null
+  result_note: "The in-situ probe already has this as REQ-513 and the overload cartridge M42; the free block's 0.010 in. gaps close only at about 8 times rated output, near where its webs yield, so they are not a stop (RISK-523)."
+  evidence: cad/library/transducer-techniques/GSO-100/part.yaml
+
+- id: REQ-515
+  statement: "The thermocouple plug and its mated SMPW-K-F jack inside the KF50 tee stay at or below 180 C in every growth recipe, in the thermal model and then in a measured run."
+  traces_to: [SQ-05]
+  enabling: operation
+  subsystem: mechanical/in-situ
+  source: "agent-proposed (reconstruction run 8, PR 40): Omega's product page rates the connector 0 to 180 C (the catalog rates the body to 220 C)"
+  standard: null
+  verification: analysis
+  verified_by: "thermal model of the tee, then a thermocouple on the jack in the first hot run"
+  result: null
+  result_note: "The glass-filled nylon body also outgasses in the vacuum side of the tee (RISK-524)."
+  evidence: cad/library/omega/KMQIN-062U-24/part.yaml
 
 # ===== robotics (issue 23, PR 27); moved from requirements/requirements.yaml =====
 
@@ -1082,7 +1108,7 @@
   verification: test
   verified_by: "POC-901; TP-906"
   result: null
-  result_note: "an exhaust-stream detector at 150 cfm only sees leaks above about 17 slpm (hydrogen, 10 % LFL); small leaks are caught by REQ-907, not by detectors"
+  result_note: "an exhaust-stream detector at 150 cfm only sees leaks above about 17 slpm (hydrogen, 10 % LFL); small leaks are caught by REQ-907, not by detectors. The GD-6's printed side label reads 'Conforms to Std. UL 2075 and ULC S588, Methane (NG) Only' (reconstruction run 6, PR 40), so its performance listing appears to cover methane, not the hydrogen setting SF13 relies on: if BYU EHS or the code official wants a UL 2075 listed hydrogen detector, Macurco must confirm (draft in outreach/safety/macurco-gd6-hydrogen-listing.txt) or another detector is chosen. For Rob, Sterling and EHS (DEC-973)."
   evidence: design/safety/out/safety_calcs.md
 
 - id: REQ-907
@@ -1313,7 +1339,7 @@
   verification: inspection
   verified_by: "facility survey (facility/requirements.md)"
   result: not verified
-  result_note: "Room not chosen (IF-08): the safety layout uses 7 x 6 m (42 m2), the robotics layout 7 x 5 m (35 m2, under this requirement). Space claims so far: the control panel's NEC 110.26 working space (914 mm in front of the back-wall panel, clear of the robot path); the KLA G200X fallback, 813 x 915 mm plus 300 mm at the sides and rear and 900 mm in front, lid peak 2534 mm or less, under the 2700 mm below the 0.3 m detector zone; the DMA option, 38 x 47 cm, 31 cm to the wall, 686 mm of headroom (fidelity tasks 7, 10 and 11)."
+  result_note: "Room not chosen (IF-08): the safety layout uses 7 x 6 m (42 m2), the robotics layout 7 x 5 m (35 m2, under this requirement). Space claims so far: the control panel's NEC 110.26 working space (914 mm in front of the back-wall panel, clear of the robot path); the KLA G200X fallback, 813 x 885 mm (+-16) plus 300 mm at the sides and rear and 900 mm in front, lid peak 2671 mm at the assumed 110 deg stop (2339 mm at the fitted 80 deg), under the 2700 mm below the 0.3 m detector zone but above the G200 site guide's 102 in. ceiling; the DMA option, 38 x 47 cm, 31 cm to the wall (its rear details stand 27.5 mm proud, inside that gap), 710 mm of headroom (the hood peaks at 709.4 mm partway through its tilt, not at the open end pose); the TMA option, 600 x 600 mm, 937 mm with the furnace raised, plus the H2Secure box's 269 x 296 mm of bench (fidelity tasks 7, 10 and 11; reconstruction runs 3, 4 and 5, PR 40)."
   evidence: null
 
 - id: REQ-931

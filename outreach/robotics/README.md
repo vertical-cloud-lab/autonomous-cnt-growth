@@ -5,6 +5,7 @@ Drafts only. Nothing here has been sent; Sterling reviews and sends.
 | File | To (role) | BOM lines | What the answer settles |
 |---|---|---|---|
 | [`mir-ur-mobile-cobot-quote-request.txt`](mir-ur-mobile-cobot-quote-request.txt) | MiR / Universal Robots authorized distributor | R1, R2, R7, R11, XR1; options R13, R14 | The MC250 price (now a $110,000 to $170,000 build-up, not a quote), lead time, whether the UR12e-1300 and CB7 fit the MC250, interfaces, safety documents, and a demo or loan for POC-702 and POC-703 |
+| [`enabled-robotics-mc250-payload-envelope.txt`](enabled-robotics-mc250-payload-envelope.txt) | Enabled Robotics, through the MiR / UR distributor | R1 | Whether the MC250 with a folded UR12e sits inside the MiR250's payload envelope (reconstruction run 16, PR 40: the estimated center of mass is behind its rear limit), and the module's own limits |
 
 ## Notes for Sterling (not part of the message)
 

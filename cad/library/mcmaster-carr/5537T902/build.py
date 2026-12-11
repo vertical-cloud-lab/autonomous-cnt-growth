@@ -87,7 +87,12 @@ def drawing(length: float = 300.0) -> cq.Workplane:
     return cq.Workplane("XY").newObject([solid(length)])
 
 
+VENDOR_LENGTH = 304.8   # McMaster's STEP is the rail cut to 12 in. (part.yaml vendor_cad build_kwargs)
+
+
 def build(source: str = "auto", length: float = 300.0):
+    if source == "auto" and abs(length - VENDOR_LENGTH) > 0.01:
+        source = "drawing"                    # the vendor file has one length; other lengths are drawn
     return libcad.choose(HERE, lambda: drawing(length), source)
 
 

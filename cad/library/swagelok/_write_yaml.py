@@ -9,7 +9,6 @@ _evidence.py; prices, links and descriptions come from the BOM row so the two ca
     /tmp/cadvenv/bin/python cad/library/swagelok/_write_yaml.py            # all Swagelok parts, part.yaml only
     xvfb-run -a /tmp/cadvenv/bin/python cad/library/swagelok/_write_yaml.py --render   # and render.png
     /tmp/cadvenv/bin/python cad/library/swagelok/_write_yaml.py swagelok/SS-400-3   # one part
-    /tmp/cadvenv/bin/python cad/library/swagelok/_write_yaml.py agilent/KASW025025  # the Agilent adapter (only when named)
 
 The Alicat MC parts have their own writer now (cad/library/alicat/_write_yaml.py). Units: mm.
 """
@@ -242,23 +241,9 @@ for _v, _pn, _lock, _bom in (("C", "6LVV-DPS4-C", False, "G32"), ("O", "6LVV-DPS
                              ("CM-2", "6LVV-DPS4-CM-2", False, "G86"), ("L", "6LVV-DPLS4", True, "G87")):
     PARTS[f"swagelok/{_pn}"] = {**dp_part(_v, _lock), "bom": ("growth", _bom)}
 
-# Not a Swagelok part, kept here because this writer made its part.yaml first; written only when named.
-OTHER = {
-    "agilent/KASW025025": {
-        "bom": ("growth", "G90"), "drawing_override": ("https://www.agilent.com/store/productDetail.jsp?catalogId=KASW025025", "Agilent store page (HTTP 403 to the runner on 2026-12-10)"),
-        "cad": "No vendor CAD or drawing reachable: agilent.com returned HTTP 403 to the runner (store page and the Swagelok-adapter family page). Envelope reconstruction.",
-        "frame": "KF sealing face at z = 0 facing +Z, adapter body below, 1/4 in. tube port pointing -Z.",
-        "recon": [
-            {"feature": "KF25 flange: OD 1.57 in., rim 0.12 in., 15 deg clamp taper, ring-lip counterbore 1.04 in. x 2.0", "value_mm": "39.88; 3.05; -; 26.4 x 2.0",
-             "source": "shared ISO-KF profile cad/library/standards/vacuum_flanges.py (Lesker KF note Figure 6C)", "confidence": "high (OD, taper), medium (counterbore)"},
-            {"feature": "Swagelok end: D 0.60 in., 9/16 in. nut", "value_mm": 15.24, "source": "MS-01-140", "confidence": "high"},
-            {"feature": "KF face to the tube stop", "value_mm": 34.0, "source": "agent estimate", "confidence": "low"},
-            {"feature": "hub 19.05 dia to z = -20, then the 1/2 in. hex of the Swagelok end", "value_mm": "19.05; 20", "source": "agent estimate", "confidence": "low"},
-        ],
-        "meas": [("KF25 flange OD", 1.57 * IN, lambda s, d: section_max(s, "z", -2.0, -1.0), "slice through the flange")],
-        "not_faithful": "body length and hub are estimates; fetch Agilent's drawing through the lab Pi (blocked-site-search) and redraw",
-    },
-}
+# agilent/KASW025025's part.yaml was first written here; since reconstruction run 17 (PR 40) it is edited by hand
+# (Agilent's listed 1.47 in. length), so this writer no longer carries an entry that could overwrite it.
+OTHER: dict = {}
 
 
 def load(ref: str):

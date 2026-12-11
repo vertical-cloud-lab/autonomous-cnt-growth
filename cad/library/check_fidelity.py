@@ -74,7 +74,9 @@ def compare(ref: str, tol: float) -> dict:
     part_dir = Path(mod.__file__).resolve().parent
     meta = L.info(part_dir)
     row = dict(ref=ref, pn=str(meta.get("part_number", part_dir.name)), vendor=str(meta.get("vendor", "")))
-    res = mod.build("drawing")
+    files = (meta.get("vendor_cad") or {}).get("files") or []
+    kw = (files[0].get("build_kwargs") if files and isinstance(files[0], dict) else None) or {}
+    res = mod.build("drawing", **kw)          # build_kwargs: the vendor file's size of a cut-to-length part
     drawn = res[0] if isinstance(res, tuple) else res
     vend = L.vendor_shape(part_dir) if (part_dir / "part.yaml").exists() else None
     if vend is None:
