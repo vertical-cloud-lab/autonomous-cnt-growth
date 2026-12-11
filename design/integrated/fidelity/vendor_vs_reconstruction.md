@@ -1,6 +1,6 @@
 # Vendor CAD against our reconstructions, at hundredths of a millimeter (issue 48, 2026-12-11)
 
-The 111 vendor files cached privately in `cad/vendor-cache/` compared with the reconstructions by
+The 112 vendor files cached privately in `cad/vendor-cache/` compared with the reconstructions by
 `cad/library/check_fidelity.py` at the issue 48 gates, the defaults of both checkers (`fidelity_gates.py`):
 
 - **mating features** (every cylinder of 1 mm radius or more, every knife-edge tip and its cone angles, every planar
@@ -19,12 +19,15 @@ file and the drawing disagree, the model keeps the drawing and the check compare
 of complex products (power supplies, PLC modules, sensors) fail the surface and volume gates on purpose; their
 `fidelity_note` says what is faithful. The vendor files are never committed, published or rendered; this table gives
 only the differences. The hand readings of the earlier 1 % pass (PR 40, issue 45) are in `vendor_notes.json`.
+Swagelok's SS-400-3 STEP came from TraceParts signed in (issue 50) and reaches the private cache the way the Lesker
+files did (release `vendor-cad-traceparts-20261211`, encrypted). It was first checked at these gates by hand
+(`scripts/traceparts/tight_gates.py`, the `tight_gates` block of its `part.yaml`); its row here is the scripted check.
 
-Re-run (needs the private cache):
+Re-run (needs the private cache; the Before column is `before_issue48.json`, from issue 48's run of the same gates):
 
 ```bash
 /tmp/cadvenv/bin/python cad/library/check_fidelity.py --all-cached --with-default --json /tmp/fidelity.json
-/tmp/cadvenv/bin/python design/integrated/fidelity/vendor_table.py /tmp/fidelity.json [--before /tmp/before*.json]
+/tmp/cadvenv/bin/python design/integrated/fidelity/vendor_table.py /tmp/fidelity.json --before design/integrated/fidelity/before_issue48.json
 ```
 
 | Part | Used in | Status | Before: status, worst mating (mm), surface max (mm), volume (%) | Worst mating (mm) | Mating matched | Envelope worst (mm) | Surface max, mating / elsewhere (mm) | Surface RMS (mm) | Volume (%) | Variant | Misses or exceptions |
@@ -120,6 +123,7 @@ Re-run (needs the private cache):
 | [DigiKey E5CC-QX2ASM-800](../../../cad/library/omron/E5CC-QX2ASM-800/) | growth controls (temperature controller) | FAIL | FAIL, 0.000, 7.000, n/a | 0.000 | 0 of 0 | 0.000 | 0.000 / 7.000 | 1.240 | n/a | cad_true=True | surface (other) max 7.000 mm at [15.28, 15.4, -22.2] (bspline) |
 | [Robotiq (in kit HND-ES-UR-KIT) GRP-ES-CPL-077](../../../cad/library/robotiq/grp-es-cpl-077/) |  | FAIL | FAIL, none, 5.507, 28.28 | none | 22 of 149 | 0.005 | 5.507 / 5.500 | 2.045 | 28.28 |  | volume +28.28 %; cylinder d 2.0 at [1.986, -31.903, -1.25]: dd +4.0000, pos 7.8206, ang 0.000; cylinder d 3.3 at [-9.675, -29.8, 3.0]: dd +4.7000, pos 30.3626, ang 0.000; cylinder d 3.3 at [11.325, -29.8, 3.0]: dd +4.7000, pos 30.0148, ang 0.000; cylinder d 2.0 at [-2.46, -32.554, 3.465]: dd +4.0000 |
 | [Robotiq (in kit HND-ES-UR-KIT) HND-GRP](../../../cad/library/robotiq/hnd-grp/) |  | FAIL | FAIL, none, 11.054, 2.96 | none | 23 of 133 | 0.000 | 11.054 / 11.054 | 2.148 | 3.90 |  | volume +3.90 %; cylinder d 3.3 at [9.0, 27.05, 75.375]: dd +0.1000, pos 0.2000, ang 0.000; cylinder d 3.3 at [-9.0, 27.05, 75.375]: dd +0.1000, pos 0.2000, ang 0.000; cylinder d 5.3 at [-27.0, 14.675, 9.85]: dd -3.3000, pos 1.8173, ang 0.000; cylinder d 5.3 at [-27.0, -17.325, 9.85]: dd -2.8000, pos |
+| [Swagelok SS-400-3](../../../cad/library/swagelok/SS-400-3/) | growth G52 | explained | FAIL, 0.100, 0.621, -6.02 | 0.001 | 6 of 10 | 0.000 | 0.040 / 0.225 | 0.074 | -6.02 | nut=cad | excepted: 7/16-20 body threads, edge breaks, inside corners between the arms, internal detail, tube sockets |
 | [DigiKey Z20-10-U](../../../cad/library/tdk-lambda/Z20-10-U/) | growth controls (heater supply) | FAIL | FAIL, none, 34.999, 554.79 | none | 60 of 694 | 0.000 | 34.715 / 34.962 | 4.569 | 554.76 |  | volume +554.76 %; cylinder d 3.6 at [22.6, 280.0, 7.4]: dd +9.3000, pos 0.0006, ang 0.000; cylinder d 3.6 at [-24.4, 280.0, 7.4]: dd +9.3000, pos 0.0006, ang 0.000; cylinder d 3.6 at [22.6, 35.0, 7.4]: dd +0.4000, pos 13.0092, ang 0.000; cylinder d 3.6 at [-24.4, 35.0, 7.4]: dd +0.4000, pos 13.0092, |
 | [Thorlabs AV4/M](../../../cad/library/thorlabs/AV4_M/) |  | pass | FAIL, 1.500, 0.002, -0.00 | 0.000 | 6 of 6 | 0.000 | 0.002 / 0.000 | 0.001 | -0.00 |  |  |
 | [Thorlabs BA2](../../../cad/library/thorlabs/BA2/) |  | pass | FAIL, 0.788, 0.600, 0.55 | 0.000 | 14 of 14 | 0.000 | 0.002 / 0.003 | 0.000 | 0.00 |  |  |
@@ -141,4 +145,4 @@ Re-run (needs the private cache):
 | [Vaisala DMT153A2AA1A1A0A0N](../../../cad/library/vaisala/DMT153A2AA1A1A0A0N/) |  | FAIL | FAIL, none, 7.499, 1.21 | none | 6 of 17 | 0.019 | 3.814 / 7.499 | 1.157 | 1.21 |  | volume +1.21 %; cylinder d 2.1424 at [15.841, 2.333, 2.736]: no counterpart; cylinder d 2.1624 at [-9.946, 12.555, 2.741]: no counterpart; cylinder d 2.1348 at [-5.9, -14.884, 2.734]: no counterpart; cylinder d 11.97 at [2.993, 0.0, 89.815]: dd +0.0300, pos 0.0000, ang 0.000; cylinder d 8.375 at [-2 |
 | [Wasatch Photonics WP-532X-F13-C-IC](../../../cad/library/wasatch-photonics/WP-532X-F13-C-IC/) |  | FAIL | FAIL, none, 29.369, 476.87 | none | 31 of 666 | 0.055 | 26.195 / 29.369 | 4.187 | 476.87 |  | volume +476.87 %; cylinder d 2.0 at [118.675, -39.25, 45.0]: dd +4.3000, pos 29.0293, ang 0.000; cylinder d 4.0 at [121.525, -39.25, 45.0]: dd +2.3000, pos 29.0293, ang 0.000; cylinder d 2.0 at [118.675, -39.25, 5.0]: dd +4.3000, pos 27.9052, ang 0.000; cylinder d 4.0 at [121.525, -39.25, 5.0]: dd + |
 
-111 parts: 31 pass, 31 explained, 49 fail. Before: 9 pass, 0 explained, 102 fail of 111.
+112 parts: 31 pass, 32 explained, 49 fail. Before: 9 pass, 0 explained, 103 fail of 112.
