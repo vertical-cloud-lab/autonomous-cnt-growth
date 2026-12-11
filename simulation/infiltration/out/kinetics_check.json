@@ -1,0 +1,177 @@
+{
+ "fit": {
+  "k900_m_s": 1.1984512972646543e-06,
+  "k900_sd_log": 0.12524462678953474,
+  "Ea_kJ_mol": 244.14101496010542,
+  "Ea_sd_kJ_mol": 21.325939503945563,
+  "radial_nm_min_900C": 4.408153837627279
+ },
+ "h2_inhibition_factor": 0.5454226546147639,
+ "li2008": {
+  "A_m_s": 72.4,
+  "Ea_kJ_mol": 155.0,
+  "k900_byu_recipe_m_s": 4.956937996020348e-06,
+  "ratio_to_fit_900C": 4.136119679901942,
+  "ratio_to_fit_800C": 9.692436518737592,
+  "ratio_to_fit_950C": 2.8467587707180986
+ },
+ "norinaga2006": {
+  "orders": [
+   0.6,
+   0.64,
+   0.66,
+   0.71
+  ],
+  "p_byu_kPa": 44.806,
+  "rows": [
+   {
+    "p_kPa": 2.0,
+    "tau_s": 0.25,
+    "k_measured_m_s": 2e-05,
+    "k_byu_recipe_low": 3.1451451771687345e-06,
+    "k_byu_recipe_high": 4.4276611475738425e-06
+   },
+   {
+    "p_kPa": 2.0,
+    "tau_s": 0.5,
+    "k_measured_m_s": 1.187e-05,
+    "k_byu_recipe_low": 1.8666436626496438e-06,
+    "k_byu_recipe_high": 2.6278168910850756e-06
+   },
+   {
+    "p_kPa": 2.0,
+    "tau_s": 0.75,
+    "k_measured_m_s": 9.167e-06,
+    "k_byu_recipe_low": 1.4415772919552895e-06,
+    "k_byu_recipe_high": 2.0294184869904707e-06
+   },
+   {
+    "p_kPa": 2.0,
+    "tau_s": 1.0,
+    "k_measured_m_s": 7.813e-06,
+    "k_byu_recipe_low": 1.228650963460966e-06,
+    "k_byu_recipe_high": 1.7296658272997213e-06
+   },
+   {
+    "p_kPa": 4.0,
+    "tau_s": 0.25,
+    "k_measured_m_s": 1.375e-05,
+    "k_byu_recipe_low": 2.8531552099898106e-06,
+    "k_byu_recipe_high": 3.7217378378097955e-06
+   },
+   {
+    "p_kPa": 4.0,
+    "tau_s": 0.5,
+    "k_measured_m_s": 8.125e-06,
+    "k_byu_recipe_low": 1.6859553513576152e-06,
+    "k_byu_recipe_high": 2.1992087223421515e-06
+   },
+   {
+    "p_kPa": 4.0,
+    "tau_s": 0.75,
+    "k_measured_m_s": 6.667e-06,
+    "k_byu_recipe_low": 1.3834171480001503e-06,
+    "k_byu_recipe_high": 1.8045691756129386e-06
+   },
+   {
+    "p_kPa": 4.0,
+    "tau_s": 1.0,
+    "k_measured_m_s": 5.937e-06,
+    "k_byu_recipe_low": 1.2319405441243276e-06,
+    "k_byu_recipe_high": 1.6069787304055822e-06
+   },
+   {
+    "p_kPa": 8.0,
+    "tau_s": 0.25,
+    "k_measured_m_s": 1.125e-05,
+    "k_byu_recipe_low": 3.0802588938363716e-06,
+    "k_byu_recipe_high": 3.723010841059238e-06
+   },
+   {
+    "p_kPa": 8.0,
+    "tau_s": 0.5,
+    "k_measured_m_s": 6.875e-06,
+    "k_byu_recipe_low": 1.882380435122227e-06,
+    "k_byu_recipe_high": 2.2751732917584236e-06
+   },
+   {
+    "p_kPa": 8.0,
+    "tau_s": 0.75,
+    "k_measured_m_s": 5.417e-06,
+    "k_byu_recipe_low": 1.483178882481033e-06,
+    "k_byu_recipe_high": 1.792671086757146e-06
+   },
+   {
+    "p_kPa": 8.0,
+    "tau_s": 1.0,
+    "k_measured_m_s": 4.687e-06,
+    "k_byu_recipe_low": 1.2833043053698731e-06,
+    "k_byu_recipe_high": 1.5510890499595243e-06
+   },
+   {
+    "p_kPa": 15.0,
+    "tau_s": 0.25,
+    "k_measured_m_s": 8.75e-06,
+    "k_byu_recipe_low": 3.080656382190538e-06,
+    "k_byu_recipe_high": 3.474723090841384e-06
+   },
+   {
+    "p_kPa": 15.0,
+    "tau_s": 0.5,
+    "k_measured_m_s": 5.625e-06,
+    "k_byu_recipe_low": 1.980421959979632e-06,
+    "k_byu_recipe_high": 2.2337505583980328e-06
+   },
+   {
+    "p_kPa": 15.0,
+    "tau_s": 0.75,
+    "k_measured_m_s": 4.583e-06,
+    "k_byu_recipe_low": 1.613559794237627e-06,
+    "k_byu_recipe_high": 1.8199606771801219e-06
+   },
+   {
+    "p_kPa": 15.0,
+    "tau_s": 1.0,
+    "k_measured_m_s": 4.375e-06,
+    "k_byu_recipe_low": 1.540328191095269e-06,
+    "k_byu_recipe_high": 1.737361545420692e-06
+   }
+  ],
+  "k_byu_recipe_range_15kPa": [
+   1.540328191095269e-06,
+   3.474723090841384e-06
+  ],
+  "k_byu_recipe_range_all": [
+   1.228650963460966e-06,
+   4.4276611475738425e-06
+  ]
+ },
+ "byu_radial_900C": {
+  "roberts2026_0_30s": {
+   "v_nm_min": 15.100000000000001,
+   "k_m_s": 4.105259311557266e-06
+  },
+  "roberts2026_15_30s": {
+   "v_nm_min": 24.800000000000004,
+   "k_m_s": 6.742412644147034e-06
+  },
+  "bowden2023_2_15min": {
+   "v_nm_min": 11.049037864680319,
+   "k_m_s": 3.0039182501806417e-06
+  }
+ },
+ "offset": {
+  "offset_C": 35.0,
+  "source": "Hart 2006 MIT thesis p. 234 (22 x 26 mm tube; inside reads higher)",
+  "li_at_true_T_over_fit": 6.5542340466240665,
+  "fit_Ea_unchanged": "a constant offset shifts 1/T almost uniformly over 800-950 C, so Ea changes by under 6 %"
+ },
+ "ratio_to_fit_900C": {
+  "Li 2008 (with H2 inhibition)": 4.136119679901942,
+  "Norinaga 2006, 15 kPa carried to 44.8 kPa (low)": 1.2852655711674847,
+  "Norinaga 2006, 15 kPa carried to 44.8 kPa (high)": 2.899344427906327,
+  "Roberts 2026, 0-30 s": 3.425470288969699,
+  "Roberts 2026, 15-30 s": 5.62593795804295,
+  "Bowden 2023, 2-15.5 min": 2.5065000614015656
+ }
+}
