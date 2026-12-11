@@ -19,7 +19,8 @@ reconstruction:
   - {feature: "external thread", value_mm: "SM2 (2.035-40), 51.69 major dia", source: "Thorlabs drawing SM2RR rev A", confidence: "high"}
   - {feature: "thickness", value_mm: "2.5 (0.10 in.)", source: "Thorlabs drawing", confidence: "high"}
   - {feature: "bore", value_mm: "48.3 (1.90 in.)", source: "Thorlabs drawing", confidence: "high"}
-  - {feature: "spanner slots for SPW801 and SPW604", value_mm: "width and depth agent-drawn", source: "Thorlabs drawing (no dimensions)", confidence: "low"}
+  - {feature: "spanner slots for SPW801 and SPW604", value_mm: "0.762 wide x 0.635 deep, through the wall at x = 0, both sides", source: "Thorlabs' STEP, measured (issue 48); the drawing gives no dimensions", confidence: "high"}
+  - {feature: "edge chamfers", value_mm: "0.254 x 45 deg, all four edges", source: "Thorlabs' STEP, measured (issue 48)", confidence: "high"}
 datums:
   bearing_face: {origin: [0, 0, 0], normal: [0, 0, -1], thread: 'SM2 2.035-40 external', mates: 'edmund-optics/19-346 face_object_side'}
   spanner_face: {origin: [0, 0, 2.54], normal: [0, 0, 1]}
