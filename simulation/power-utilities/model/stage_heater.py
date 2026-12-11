@@ -355,6 +355,14 @@ def check() -> dict:
     m = math.sqrt(2 * h / (p2.k_q * p2.carrier[2]))
     q_an = annular_fin_linear_analytic(m, 0.0127, 0.0212, p2.k_q, p2.carrier[2], 1.0)
     out["fin_vs_analytic"] = {"q_num_W": q_num, "q_analytic_W": q_an, "dev_pct": 100 * (q_num / q_an - 1)}
+    # relative gas penalty against Hart 2006 (MIT thesis, Fig. 6-14 read at a constant 4.87 A: Ar/H2 about +15 %
+    # and He/H2 about +25 % over Ar; H2 fractions not stated). Same total flow, substrate at 800 C.
+    ar = steady(800.0, GasCase("Ar 600", {"AR": 600}), p)["p_el_w"]
+    arh = steady(800.0, GasCase("Ar 400 / H2 200", {"AR": 400, "H2": 200}), p)["p_el_w"]
+    heh = steady(800.0, GasCase("He 400 / H2 200", {"HE": 400, "H2": 200}), p)["p_el_w"]
+    out["hart_2006_relative"] = {"ArH2_over_Ar_pct": 100 * (arh / ar - 1), "HeH2_over_Ar_pct": 100 * (heh / ar - 1),
+                                 "hart_ArH2_pct": 15.0, "hart_HeH2_pct": 25.0,
+                                 "note": "Hart's 5 cm2 Si platform also loses heat to its electrodes; indicative only"}
     return out
 
 
@@ -367,6 +375,8 @@ def main() -> None:
     if a.check:
         res["checks"] = check()
         print(json.dumps(res["checks"], indent=1))
+        OUT.mkdir(exist_ok=True)
+        (OUT / "stage_heater_checks.json").write_text(json.dumps(res["checks"], indent=1))
     if a.table:
         p = Params()
         rows = []

@@ -162,7 +162,8 @@ GAS = {  # sccm; Cantera species names (stage_heater.gasprops)
     "anneal": {"AR": 400, "H2": 200}, "grow": {"AR": 400, "H2": 200, "C2H4": 100},
     "infiltrate": {"AR": 200, "C2H4": 190},      # REQ-312
 }
-CELL_VOLUME_L = 1.2      # design/growth/analysis/out/sizing.md, S4
+CELL_VOLUME_L = 2.92     # growth module with lines, docs/interfaces.md IF-12 (sizing S4 used 1.2 L for the cross alone;
+                         # the safety calculation uses 4.31 L)
 P_CELL = 88.0e3          # Pa (stage_heater.Params.p_pa)
 
 
@@ -171,11 +172,12 @@ def tube_volume_minutes(n: float, sccm: float, t_room_c: float = 22.0) -> float:
     return n * CELL_VOLUME_L * 1000.0 / q_actual
 
 
-def recipe(name: str, s: Settings, infiltrate_min: float = 60.0) -> list[Phase]:
+def recipe(name: str, s: Settings, infiltrate_min: float = 60.0, cool_gas: str = "ar1000") -> list[Phase]:
     """Cell steps of control/recipes/baseline-grow-and-indent.yaml ("baseline"), the fast cycle of
     design/growth sizing S8 / REQ-310 ("fast"), and the baseline with REQ-312 infiltration ("infiltration").
     Post-run steps (weigh, transfer, indent, store) follow; they do not occupy the cell."""
-    six = tube_volume_minutes(6, 1000.0, s.t_room_c)
+    six = tube_volume_minutes(6, 1000.0, s.t_room_c)                      # 6 volumes at 1000 sccm
+    six_cool = tube_volume_minutes(6, sum(GAS[cool_gas].values()), s.t_room_c)
     load = Phase("load", 2.0, gas="ar1000", robot=1.0, gate=True)
     unload = Phase("unload", 2.0, gas="ar1000", robot=1.0, gate=True)
     post = [Phase("weigh", 2.0, gas=None, robot=0.5, weigh=True, cell=False),
@@ -195,7 +197,7 @@ def recipe(name: str, s: Settings, infiltrate_min: float = 60.0) -> list[Phase]:
                             flows=2, valves=3, imaging=True),
                       Phase("infiltrate", infiltrate_min, stage="hold", gas="infiltrate", t_set=900.0, flows=2, valves=3,
                             imaging=True, reed=True)]
-        steps += [Phase("cool", None, stage="cool", gas="ar1000", cool_to=50.0, min_minutes=six), unload]
+        steps += [Phase("cool", None, stage="cool", gas=cool_gas, cool_to=50.0, min_minutes=six_cool), unload]
         return steps + post
     if name == "fast":   # S8: pump-and-backfill purge, 150 C/min ramp in H2/Ar, 5 min anneal, 10 min growth
         return [load,
@@ -204,7 +206,7 @@ def recipe(name: str, s: Settings, infiltrate_min: float = 60.0) -> list[Phase]:
                       imaging=True),
                 Phase("reduce", 5.0, stage="hold", gas="anneal", t_set=750.0, flows=2, valves=3, imaging=True),
                 Phase("grow", 10.0, stage="hold", gas="grow", t_set=750.0, flows=3, valves=4, imaging=True, reed=True),
-                Phase("cool", None, stage="cool", gas="ar1000", cool_to=50.0, min_minutes=six),
+                Phase("cool", None, stage="cool", gas=cool_gas, cool_to=50.0, min_minutes=six_cool),
                 unload] + post
     raise ValueError(name)
 
@@ -520,8 +522,8 @@ def group_series(ac: dict) -> dict:
 
 # ---------------------------------------------------------------- one run and one campaign day
 def simulate_run(name: str, s: Settings, devs: list[dict], tab=None, soc0: float = 0.6, infiltrate_min: float = 60.0,
-                 robot_mode: str = "average"):
-    phases, prof = resolve(recipe(name, s, infiltrate_min), s, tab)
+                 robot_mode: str = "average", cool_gas: str = "ar1000"):
+    phases, prof = resolve(recipe(name, s, infiltrate_min, cool_gas), s, tab)
     total = sum(p.duration_s for p in phases)
     tl = build_timeline([(0.0, phases, prof)], total, s)
     res = device_series(tl, devs, s, soc0=soc0, robot_mode=robot_mode)
@@ -941,7 +943,7 @@ def pct(x) -> list[float]:
 
 def monte_carlo(n: int, devs: list[dict], wx: dict, seed: int = 5) -> dict:
     sets = mc_settings(n, devs, seed)
-    keys = ("fast_cycle_min", "fast_kwh_run", "fast_peak_kw", "fast_peak_with_charger_kw", "base_cycle_min",
+    keys = ("fast_cycle_min", "fast2k_cycle_min", "fast_kwh_run", "fast_peak_kw", "fast_peak_with_charger_kw", "base_cycle_min",
             "base_kwh_run", "base_peak_kw", "infil_kwh_run", "day_kwh", "day_mean_kw", "day_peak_kw", "day_runs",
             "room_mean_kw", "room_peak15_kw", "water_peak_w", "water_mean_w", "exhaust_mean_w", "stage_peak_w",
             "C1_peak_a", "C2_peak_a", "C3_peak_a", "C4_peak_a", "C5_peak_a", "C6_peak_a",
@@ -949,11 +951,13 @@ def monte_carlo(n: int, devs: list[dict], wx: dict, seed: int = 5) -> dict:
     rec = {k: [] for k in keys}
     for s in sets:
         fast = simulate_run("fast", s, devs)
+        fast2k = simulate_run("fast", s, devs, cool_gas="ar2000")
         base = simulate_run("baseline", s, devs)
         infil = simulate_run("infiltration", s, devs)
         day = simulate_day("fast", s, devs, heatup=False)
         fr = fast["res"]
         rec["fast_cycle_min"].append(fast["cell_s"] / 60)
+        rec["fast2k_cycle_min"].append(fast2k["cell_s"] / 60)
         rec["fast_kwh_run"].append(fr["total"].sum() * s.dt / 3.6e6)
         rec["fast_peak_kw"].append(fr["total"].max() / 1e3)
         rec["fast_peak_with_charger_kw"].append((fr["total"] - fr["ac"]["CHARGER"]).max() / 1e3 + s.charger_ac_w / 1e3)
@@ -984,6 +988,7 @@ def monte_carlo(n: int, devs: list[dict], wx: dict, seed: int = 5) -> dict:
             "eta_ranges": ETA_RANGE, "device_quantiles": "independent U(0,1) per device row inside [lo, hi]",
             "p5_p50_p95": {k: pct(v) for k, v in rec.items()}, "sample_size_check": conv,
             "frac_fast_cycle_over_45min": float(np.mean(np.array(rec["fast_cycle_min"]) > 45.0)),
+            "frac_fast2k_cycle_over_45min": float(np.mean(np.array(rec["fast2k_cycle_min"]) > 45.0)),
             "samples": {k: [float(f"{x:.5g}") for x in v] for k, v in rec.items()}}
 
 
@@ -1122,6 +1127,15 @@ def main() -> None:
         runs[name] = sim
         res[f"run_{name}"] = run_summary(sim, s, devs)
         series_csv(OUT / f"timeseries_run_{name}.csv", sim, s, every_s=10.0)
+    # cool and purge out at 2000 sccm Ar (G26's full scale): 6 volumes take half as long
+    sim2k = simulate_run("fast", s, devs, cool_gas="ar2000")
+    res["run_fast_cool_ar2000"] = run_summary(sim2k, s, devs)
+    # cell volume: the safety calculation's 4.31 L instead of the growth module's 2.92 L (IF-12)
+    global CELL_VOLUME_L
+    v0, CELL_VOLUME_L = CELL_VOLUME_L, 4.31
+    res["run_fast_volume_4p31L"] = {"cell_min": simulate_run("fast", s, devs)["cell_s"] / 60.0,
+                                    "cell_min_cool_ar2000": simulate_run("fast", s, devs, cool_gas="ar2000")["cell_s"] / 60.0}
+    CELL_VOLUME_L = v0
     # the as-designed supply (Z20-10-U, 10 A) on the fast recipe
     s10 = replace(s, supply="10A", eta_stage=0.82, stage_standby_w=15.0)
     sim10 = simulate_run("fast", s10, devs)
