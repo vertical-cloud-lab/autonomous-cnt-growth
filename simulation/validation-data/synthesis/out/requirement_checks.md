@@ -1,7 +1,7 @@
 # Requirement checks against the published data (Run 10)
 
 Written by `requirement_checks.py` from the CSVs in this folder. Arithmetic on published values only;
-the definitions are in the script's docstring. Agent-derived, for the hand-offs H8 to H10 and H13 in
+the definitions are in the script's docstring. Agent-derived, for the hand-offs H8 to H10, H13 and H14 in
 `../../HANDOFF.md`.
 
 ## A. REQ-401: frames per growth and per stop at 1 Hz, and 2 um against the terminal height
@@ -172,3 +172,17 @@ at the early rate; a slower onset gives more frames.
 - Curves: 33. Early rate 0.05 to 11.1 um/s (median 1.69).
 - At 1 Hz the first 5 um fall in 0.5 to 98 frames (median 3.0); 17 of 33 curves give fewer than 3.
 - Ten frames over the first 5 um need up to 22 Hz (median 3.4 Hz).
+
+## E. REQ-311: how many runs a 25 % height match needs
+
+Chance that the mean heights of n runs on each side fall within 25 % of each other when the instrument
+reproduces BYU's process exactly, from published run-to-run spreads (Oliver 2013, same recipe in a manual
+tube furnace and in an automated one; normal approximation):
+
+| case | cv_byu_pct | cv_instrument_pct | P_within_25pct_n1 | P_within_25pct_n3 | P_within_25pct_n5 | P_within_25pct_n10 | n_for_95pct |
+|---|---|---|---|---|---|---|---|
+| manual BYU furnace, automated instrument | 31 | 15 | 53 | 79 | 90 | 98 | 8 |
+| both at the manual-furnace spread | 31 | 31 | 43 | 68 | 80 | 93 | 12 |
+
+- BYU's own manual furnace (Fagergren 2018, one recipe): sample-average beam heights from 224 to 633 um, a ratio of 2.8.
+- Meshot 2020 (cold-wall LPCVD, five consecutive runs): growth rate 2.4 to 3.8 um/min, rising with each run.

@@ -4,7 +4,7 @@
     python simulation/validation-data/synthesis/requirement_checks.py [out.md]
 
 Writes synthesis/out/requirement_checks.md (or the path given) with three tables, which HANDOFF.md
-items H8 to H10 and H13 cite:
+items H8 to H10, H13 and H14 cite:
 
 A. REQ-401 (height camera, 2 um at 1 Hz): for every published in-situ height curve here, the
    terminal height, growth time, fastest rate and how long the stop takes, and so how many 1 Hz
@@ -17,6 +17,8 @@ C. REQ-501 and REQ-505 (in-situ force to 1 N, at-line to 10 N) with the REQ-504 
    and the force at 1 % strain on the softest published forest.
 D. REQ-403 (heights 0 to 6 mm) and REQ-405 (0.5 um over the first 5 um): the tallest forest in each
    dataset, and the early growth rate of each curve, so how many frames the first 5 um give at 1 Hz.
+E. REQ-311 (BYU's baseline within 25 % in height): how many runs a fair comparison needs, from the
+   published run-to-run spreads.
 
 Every input is a CSV in this folder. Definitions (agent-chosen, stated in the output):
 - terminal height H_f: the largest value of a 3-point running median of the curve;
@@ -242,6 +244,43 @@ def table_d() -> tuple[pd.DataFrame, pd.DataFrame]:
     return tl, pd.DataFrame(rows)
 
 
+# ------------------------------------------------------------------------------------------ E
+def table_e() -> tuple[pd.DataFrame, list[str]]:
+    """REQ-311 (BYU's baseline height within 25 %): how many runs a fair comparison needs.
+
+    The published run-to-run coefficients of variation of forest height (Oliver 2013: 31 % in a manual tube
+    furnace, 15 % in the automated Robofurnace, same recipe) set the spread of a mean of n runs. With n runs on
+    each side and equal true means, the relative difference of the two means has a standard deviation of
+    sqrt(CV_byu^2 + CV_inst^2) / sqrt(n) (normal approximation); the table gives the chance that it falls within
+    25 %, and the n for a 95 % chance.
+    """
+    from math import erf, sqrt
+    rr = read("growth/run_to_run_variation.csv")
+    cv = rr[(rr.source_key == "Oliver2013RSI") & (rr.metric == "forest height")]
+    cv_manual = float(cv.cv_percent.iloc[0]) / 100
+    auto = rr[(rr.source_key == "Oliver2013RSI") & rr.metric.astype(str).str.startswith("forest height, side-view")]
+    cv_auto = float(auto.cv_percent.iloc[0]) / 100
+    rows = []
+    for label, c_b, c_i in (("manual BYU furnace, automated instrument", cv_manual, cv_auto),
+                            ("both at the manual-furnace spread", cv_manual, cv_manual)):
+        sd1 = sqrt(c_b ** 2 + c_i ** 2)
+        row = dict(case=label, cv_byu_pct=c_b * 100, cv_instrument_pct=c_i * 100)
+        for n in (1, 3, 5, 10):
+            z = 0.25 / (sd1 / sqrt(n))
+            row[f"P_within_25pct_n{n}"] = erf(z / sqrt(2)) * 100
+        row["n_for_95pct"] = int(np.ceil((1.96 * sd1 / 0.25) ** 2))
+        rows.append(row)
+    fag = rr[(rr.source_key == "Fagergren2018") & rr.metric.astype(str).str.startswith("sample-average")].iloc[0]
+    m20 = rr[(rr.source_key == "Meshot2020") & rr.metric.astype(str).str.startswith("forest height growth rate")].iloc[0]
+    notes = [
+        f"BYU's own manual furnace (Fagergren 2018, one recipe): sample-average beam heights from {fag['min']:.0f} to "
+        f"{fag['max']:.0f} um, a ratio of {fag['max'] / fag['min']:.1f}.",
+        f"Meshot 2020 (cold-wall LPCVD, five consecutive runs): growth rate {m20['min']:g} to {m20['max']:g} um/min, rising "
+        "with each run.",
+    ]
+    return pd.DataFrame(rows), notes
+
+
 # ------------------------------------------------------------------------------------------ out
 def md(df: pd.DataFrame, fmt: dict[str, str] | None = None) -> str:
     fmt = fmt or {}
@@ -264,6 +303,7 @@ def main() -> int:
     b = table_b()
     reach, pubs = table_c()
     tl, early = table_d()
+    e311, e_notes = table_e()
     soft = read("forest-mechanics/cebeci2014_modulus_vs_volume_fraction.csv").modulus_MPa.min()
     f1 = {d: soft * 0.01 * np.pi * (d / 2) ** 2 * 1e3 for d in PUNCH_MM}  # mN at 1 % strain
     showa = a[["source", "curve", "H_f_um", "growth_s", "rate_max_um_s", "plateau", "stop_s",
@@ -272,7 +312,7 @@ def main() -> int:
         "# Requirement checks against the published data (Run 10)",
         "",
         "Written by `requirement_checks.py` from the CSVs in this folder. Arithmetic on published values only;",
-        "the definitions are in the script's docstring. Agent-derived, for the hand-offs H8 to H10 and H13 in",
+        "the definitions are in the script's docstring. Agent-derived, for the hand-offs H8 to H10, H13 and H14 in",
         "`../../HANDOFF.md`.",
         "",
         "## A. REQ-401: frames per growth and per stop at 1 Hz, and 2 um against the terminal height",
@@ -334,6 +374,16 @@ def main() -> int:
         "curves give fewer than 3.",
         f"- Ten frames over the first 5 um need up to {early.Hz_for_10_frames.max():.0f} Hz "
         f"(median {early.Hz_for_10_frames.median():.1f} Hz).",
+        "",
+        "## E. REQ-311: how many runs a 25 % height match needs",
+        "",
+        "Chance that the mean heights of n runs on each side fall within 25 % of each other when the instrument",
+        "reproduces BYU's process exactly, from published run-to-run spreads (Oliver 2013, same recipe in a manual",
+        "tube furnace and in an automated one; normal approximation):",
+        "",
+        md(e311, {"cv_byu_pct": ".0f", "cv_instrument_pct": ".0f", **{f"P_within_25pct_n{n}": ".0f" for n in (1, 3, 5, 10)}}),
+        "",
+        *[f"- {n}" for n in e_notes],
         "",
     ]
     OUT.parent.mkdir(parents=True, exist_ok=True)

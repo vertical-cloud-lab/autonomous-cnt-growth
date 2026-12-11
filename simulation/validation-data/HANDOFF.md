@@ -306,3 +306,30 @@ should cite or reuse these files rather than re-digitize the same figures:
     summary gives 3.60 mm), 61 % of the 6 mm range. So 6 mm covers every published forest here with
     a margin of 1.6.
 
+## H14. REQ-311: a 25 % height match needs about 8 runs on each side
+
+- **Targets:** `requirements/requirements.yaml`, REQ-311 (statement or verification method), and the
+  plan for the acceptance test that uses it.
+- **Change:** state the comparison as the means of n runs on each side, with n given. Eight runs each
+  give a 95 % chance of passing when the instrument reproduces BYU's process exactly. Or keep fewer
+  runs and widen the tolerance, or use an equivalence test (two one-sided tests) with n stated.
+- **Reason:** [`synthesis/out/requirement_checks.md`](synthesis/out/requirement_checks.md), section E.
+  - Published run-to-run spread of forest height for one recipe: CV 31 % in a manual tube furnace,
+    15 % in an automated one (Oliver 2013, Hart group; [`growth/run_to_run_variation.csv`](growth/run_to_run_variation.csv)).
+  - BYU's own manual furnace gave sample-average heights from 224 to 633 um for one recipe
+    (Fagergren 2018), a ratio of 2.8.
+  - With CVs of 31 % (BYU) and 15 % (instrument), two equal processes pass a 25 % match with this
+    probability (normal approximation):
+
+    | Runs on each side | Chance of passing |
+    |---|---|
+    | 1 | 53 % |
+    | 3 | 79 % |
+    | 5 | 90 % |
+    | 10 | 98 % |
+
+    If both sides spread like the manual furnace, the chances drop to 43 %, 68 %, 80 % and 93 %, and
+    a 95 % chance takes 12 runs.
+  - The same reasoning applies to the 20 % G/D criterion, but there are no published run-to-run Raman
+    data here to size it.
+
