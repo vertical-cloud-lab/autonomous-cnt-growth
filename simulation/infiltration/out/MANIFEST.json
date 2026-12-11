@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T08:55:38Z",
-  "git_commit": "4b19311df3ab5013b790861ea6ce6bbfc760b185",
+  "generated_utc": "2026-12-11T09:01:27Z",
+  "git_commit": "1abab821738db4298e4985d72491f7af289a14bb",
   "git_dirty": false,
   "sources": [
     "simulation/infiltration/cvi_model.py",
@@ -20,6 +20,7 @@
     "simulation/infiltration/alt_precursor.py",
     "simulation/infiltration/map_tortuosity.py",
     "simulation/infiltration/thiele_history.py",
+    "simulation/infiltration/stano_check.py",
     "simulation/infiltration/fig_validation.py",
     "simulation/infiltration/animate.py",
     "simulation/infiltration/run_all.sh",
@@ -196,6 +197,16 @@
       "path": "signals.json",
       "bytes": 23225,
       "sha256": "0bd1f03ec8d2beba925d4632fad82d467290afa6681fe4722113013b5161692a"
+    },
+    {
+      "path": "stano_check.json",
+      "bytes": 6308,
+      "sha256": "e746ce1a99edd74a2512d57e1f068d63d25355ab388aa6d7e84f52e9ecad34ec"
+    },
+    {
+      "path": "stano_check.md",
+      "bytes": 3604,
+      "sha256": "c1e870b2ef4290ab7979a33bc44da36b3426fca715113bf008759fcb358d80dd"
     },
     {
       "path": "thiele_history.json",
