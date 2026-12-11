@@ -19,18 +19,19 @@ and a 16 x 16 x 1 mm forest, and the water coil on the cross's arms.
 | T2 | Do the seals, windows and feedthroughs stay inside their makers' limits? | **Every seal and the feedthrough stay inside their ratings at 950 C, coil or no coil.** CF copper joints reach 70 C (rating 450 C), FKM O-rings 25 to 34 C (204 C) and the gate 25 C (120 C seat). The feedthrough flange reaches 74 C (250 C) and the PEEK connector **110 C** (250 C rating, but its glass transition starts at **143 C**). The connector is the tightest: 129 C with no coil or in Ar, and **144 C** with the heater at 1200 C. **Two coil turns on the stage arm**, which the design leaves bare, bring it to 85 C at 950 C and **111 C** with the heater at 1200 C. Four turns give 71 and 93 C. The **viewport breaks its maker's rules**: the glass sees the heater directly, which Lesker says to avoid, and it ramps at up to 8 C/min against a 2 to 3 C/min limit (T4). Its stress is in T5. | REQ-308, REQ-313, IF-13; G50; shields |
 | T3 | What must the coil remove? | **68 W at 950 C** with the copper tube wound bare (46 W at 750 C, 28 W at 550 C). That is 82 W if the coil is bonded with epoxy or solder, 94 W with sooted walls and 105 W with the heater at 1200 C. At 1 L/min the water warms 1.0 to 1.5 K. Two or four coil turns on the stage arm (for the PEEK connector, T2) add 12 to 24 W: 129 W at most, with the water 1.9 K warmer. A chiller or tap supply rated **150 W at 1 L/min** covers every case, with 16 % margin in the worst. Without the coil the walls shed the heat to the room, and every seal still stays inside its rating. The coil mainly buys margin at the PEEK connector (-20 K) and at the glass (-17 K). | IF-13 (chiller), utilities (run 5), REQ-310 |
 | T4 | Heat-up and cool-down | **Heat-up** at 100 C/min: the substrate heats at up to 92 C/min and is within 5 K of its steady value at the first output after the ramp ends (600 s; the ramp ends at 557 s). The walls lag: at 30 min the glass has made 90 % of its steady rise, the PEEK connector 65 % and the feedthrough flange 36 %. **Cool-down**, heater off in Ar: the substrate is below 400 C at 4 min, 200 C at 10 min, 150 C at 15 min and 100 C at 24 min. The glass ramps at **8.0 C/min** heating and **7.6 C/min** cooling. That is above Lesker's 2 to 3 C/min for 8 and 7 min, and below Accu-Glass's 10 C/min for the same glass. A sapphire window in the same mount heats at 1.9 C/min at most (section 6). | REQ-301, REQ-310 (45 min run), recipe limits |
-| T5 | Thermal stress in the viewport | Glass rim tension **8.3 MPa** at steady 950 C and **9.3 MPa** 20 min into the heat-up, with the glass treated as opaque. The generic long-term allowable is **4 to 6 MPa** (SCHOTT). The analytic free-disc rim hoop is 6.7 and 7.6 MPa. The glass's clear band (0.35 to 2.1 um) passing instead of heating the glass lowers the steady peak to **7.6 MPa** (6.6 MPa if the band reached 2.8 um), so the verdict holds. The cool-down is benign. **The window needs another rating or a shield.** **A sapphire window in the same mount (modeled) passes**: 54 C max with a 4.1 K max-min treated as gray, and a rim hoop of 1.0 to 6.2 MPa (peak 8 MPa at most), under 3 % of its 300 MPa strength. It heats at most 1.9 C/min during the ramp. A loose fused-silica disc in front of the glass (modeled) halves the peak to 3.9 to 4.4 MPa, the allowable's low edge, because it passes the 2.1 to 3.5 um light that Kodial absorbs (section 6). | REQ-308, window choice |
+| T5 | Thermal stress in the viewport | Glass rim tension **8.3 MPa** at steady 950 C and **9.3 MPa** 20 min into the heat-up, with the glass treated as opaque; **13.3 MPa** at a 1200 C set point (a 955 C substrate; a 950 C substrate needs about 1190 C). The generic long-term allowable is **4 to 6 MPa** (SCHOTT). The analytic free-disc rim hoop is 6.7 and 7.6 MPa. The glass's clear band (0.35 to 2.1 um) passing instead of heating the glass lowers the steady peak to **7.6 MPa** (6.6 MPa if the band reached 2.8 um), so the verdict holds. The cool-down is benign. **The window needs another rating or a shield.** **A sapphire window in the same mount (modeled) passes**: 54 C max with a 4.1 K max-min treated as gray, and a rim hoop of 1.0 to 6.2 MPa (peak 8 MPa at most), under 3 % of its 300 MPa strength (under 5 % at 1200 C, scaled). It heats at most 1.9 C/min during the ramp. A loose fused-silica disc in front of the glass (modeled) halves the peak to 3.9 to 4.4 MPa, the allowable's low edge, because it passes the 2.1 to 3.5 um light that Kodial absorbs; at 1200 C that scales to 6 to 7 MPa (section 6). | REQ-308, window choice |
 
 **Conclusions (simulation, not yet validated).**
 
 - **Needs another rating or shielding: the Kodial viewport.**
-  - Its glass's rim tension is 7.6 to 8.3 MPa at steady 950 C, and 9.3 MPa during the heat-up. The generic long-term
-    allowable is 4 to 6 MPa.
+  - Its glass's rim tension is 7.6 to 8.3 MPa at steady 950 C, 9.3 MPa during the heat-up, and 13.3 MPa at a 1200 C
+    set point (a 955 C substrate). The generic long-term allowable is 4 to 6 MPa.
   - It ramps at 8 C/min, against Lesker's 2 to 3 C/min, and it sees the heater.
-  - A sapphire window in the same mount passes both: under 3 % of its strength, and 1.9 C/min.
+  - A sapphire window in the same mount passes both: under 3 % of its strength (under 5 % at 1200 C, scaled), and
+    1.9 C/min.
   - A loose fused-silica disc in front of the glass halves the peak, to 3.9 to 4.4 MPa: the allowable's low edge,
-    so on its own it does not clear the glass. It passes the 2.1 to 3.5 um light that Kodial absorbs (section 6).
-    A shutter would have to stay open during growth for REQ-308's side view.
+    so on its own it does not clear the glass; at 1200 C it scales to 6 to 7 MPa. It passes the 2.1 to 3.5 um light
+    that Kodial absorbs (section 6). A shutter would have to stay open during growth for REQ-308's side view.
 - **Needs cooling: the PEEK stage connector.** It has 33 K to its glass transition at 950 C and none with the heater
   at 1200 C. Two coil turns on the stage arm (about 0.5 m of tube) give 85 C at 950 C and 111 C with the heater at 1200 C.
 - **The coil must remove 68 W at 950 C** (28 to 105 W over the modeled cases, 129 W with four stage-arm turns). A
@@ -180,6 +181,8 @@ and reviewed here; each JSON in [`out/stress/`](out/stress/) records its inputs,
 | steady, 950 C set point | free disc | 8.5, rim at the vacuum face | - | 6.7 | 6.7 (FE/analytic 1.001) |
 | heat-up, 20 min (largest glass max-min, 50.5 K) | Kovar sleeve | **9.3**, same place | 8.2 | 7.1 | 7.6 |
 | heat-up, 20 min | free disc | 9.6 | - | 7.6 | 7.6 |
+| steady, 1100 C set point (substrate 885 C) | Kovar sleeve | 11.1 | 9.6 | 8.4 | 9.0 |
+| steady, 1200 C set point (substrate 955 C) | Kovar sleeve | **13.3** | 11.4 | 10.0 | 10.7 |
 
 - **Mesh refinement:** +4.1 % at the seal corner (a near-singular point), +0.9 % 0.5 mm from it, +1.2 % for the free
   disc.
@@ -199,6 +202,14 @@ and reviewed here; each JSON in [`out/stress/`](out/stress/) records its inputs,
 tension, with peaks of 7.1 to 9.3 MPa at the vacuum face. That is 1.2 to 2.3 times the allowable, for hours per run
 and 25 runs a day (REQ-310). Getting inside the allowable would need the glass's center-to-rim difference cut to 0.43 to
 0.72 of today's.
+
+**Higher set points make it worse.** A 950 C substrate needs the heater near 1190 C (section 5).
+- At a 1100 C set point (substrate 885 C) the glass runs at 114 C with a 59 K max-min, and the sleeve peak is
+  11.1 MPa.
+- At 1200 C (substrate 955 C) it is 131 C, 70 K and **13.3 MPa**, 2.2 to 3.3 times the allowable
+  ([`out/stress/h2ar60_1200_bare.json`](out/stress/h2ar60_1200_bare.json)).
+- The peak tracks the glass's max-min, at 0.19 MPa per K for all three set points. The design variants below are
+  scaled to 1200 C by the same ratio, 1.6; those are estimates, not runs.
 
 **Glass transparency** ([`cell/glass_sw.py`](cell/glass_sw.py)). The cell model makes the glass absorb 90 % of
 every wavelength. In fact, 1 mm of 7056 passes about 92 % from about 0.35 to 2.1 um, then 27 to 54 % up to 2.8 um, and about
@@ -295,6 +306,8 @@ What it means:
 
   One pushes it down: the rim's heat path through the Kovar annulus (above), which applies to every row.
   So on its own the disc does not clear the glass. The sapphire window does, by a wide margin.
+- **At a 1200 C set point**, scaled by the bare glass's 1.6, the disc gives about 6.2 to 7.1 MPa: over the
+  allowable.
 - **A disc that also absorbed 2.1 to 3.5 um** would land near the gray row (2.5 MPa), but it would carry that heat
   itself, as the gray disc does (112 to 145 C). Its own stress was not checked.
 - **The disc itself is no concern.** Fused silica's alpha E is about 0.04 MPa/K (0.55e-6/K and 72.5 GPa in
@@ -329,7 +342,8 @@ Properties ([`cell/run.py`](cell/run.py), [`stress/viewport_stress.py`](stress/v
 | sapphire, gray | 53.9 | 4.1 | 2.9 to 6.2 | 2.1 % |
 | sapphire, clear band passing | 41.8 | 1.5 | 1.0 to 2.2 | 0.7 % |
 
-With the Kodial sleeve's peak-to-rim-hoop factor (1.32), the peak would be 1.4 to 8.2 MPa, under 3 % of 300 MPa.
+With the Kodial sleeve's peak-to-rim-hoop factor (1.32), the peak would be 1.4 to 8.2 MPa, under 3 % of 300 MPa. At a
+1200 C set point, scaled by the bare Kodial glass's 1.6, it would be about 13 MPa at most, under 5 % of 300 MPa.
 
 ![Kodial against sapphire](out/figures/window_kodial_sapphire.png)
 
@@ -366,7 +380,7 @@ center is an insulated hot spot.
 | PEEK connector (Accu-Glass 100970) | 250 C rating; Tg onset 143 C (Victrex 450G) | 110 C at 950 C; 129 C with no coil or in Ar; **144 C** with the heater at 1200 C | 33 K to Tg at 950 C; none at 1200 C | **tight**: two coil turns on the stage arm give 111 C at the 1200 C heater (32 K to Tg), four give 93 C |
 | Viewport glass, temperature | 350 C bake (Lesker); 250 C (Accu-Glass, 7056) | 140 C (bare button, 1200 C) | > 100 K | fine |
 | Viewport glass, ramp | 2 to 3 C/min (Lesker); 10 C/min (Accu-Glass) | 8.0 C/min heating, 7.6 C/min cooling | -5 C/min against Lesker | **breaks Lesker's rule** for 7 to 8 min per run |
-| Viewport glass, thermal stress | 4 to 6 MPa long-term tension (SCHOTT TIE-33, generic glass) | 8.3 MPa steady (7.6 with the glass's clear band passing), 9.3 MPa during the heat-up | -1.6 to -5.3 MPa | **exceeds**: use sapphire; a fused-silica disc in front reaches 3.9 to 4.4 MPa, the allowable's low edge (section 6) |
+| Viewport glass, thermal stress | 4 to 6 MPa long-term tension (SCHOTT TIE-33, generic glass) | 8.3 MPa steady (7.6 with the glass's clear band passing), 9.3 MPa during the heat-up; 13.3 MPa at a 1200 C set point | -1.6 to -9.3 MPa | **exceeds**: use sapphire; a fused-silica disc in front reaches 3.9 to 4.4 MPa, the allowable's low edge (6 to 7 MPa at 1200 C, scaled; section 6) |
 | Sapphire window (variant), thermal stress and ramp | 300 MPa apparent elastic limit (Crystran); 2 to 3 C/min (Lesker, for Kodial) | peak 8.2 MPa at most (rim hoop 6.2); 1.9 C/min (gray) | about 37 times; 0.1 to 1.1 C/min | **passes** (section 6) |
 | Viewport glass, "no direct thermal radiation" | Lesker | the glass sees the heater, carrier and forest | - | **breaks the rule**; a shield or a different window is a design choice for the growth model |
 | HeatWave 102746 | 1200 C | 1190 C needed for a 950 C substrate | 10 K | **no margin**: the carrier and recess limit the substrate |
@@ -440,6 +454,8 @@ for c in sw35 sw40; do python3 simulation/thermal-fea/stress/viewport_stress.py 
     --field simulation/thermal-fea/out/cell/medium/h2ar60_950_bare_hshield_${c}_T.npz \
     --heat-shield --mounts sleeve,free --levels "sleeve=2;free=2" --no-sanity; done
 python3 simulation/thermal-fea/viz/shield_figure.py     # out/figures/window_shield_disc.png
+for c in h2ar60_1100_bare h2ar60_1200_bare; do python3 simulation/thermal-fea/stress/viewport_stress.py \
+    --field simulation/thermal-fea/out/cell/coarse/${c}_T.npz --mounts sleeve,free --levels "sleeve=2;free=2" --no-sanity; done
 for c in h2ar60_950_bare_sapphire h2ar60_950_bare_sapphire_sw; do python3 simulation/thermal-fea/stress/viewport_stress.py \
     --field simulation/thermal-fea/out/cell/coarse/${c}_T.npz --analytic-only sapphire; done
 python3 simulation/thermal-fea/cell/run.py --level coarse --cases heatup,cooldown --threads 1     # 15 to 25 min each

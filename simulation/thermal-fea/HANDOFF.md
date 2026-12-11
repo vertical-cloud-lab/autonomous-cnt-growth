@@ -29,7 +29,7 @@ Append as items 8 to 10. Renumber if other runs add items first.
 >    reaches 90 C with 44 K across it at 950 C, and ramps at 8.0 C/min heating and 7.6 C/min cooling during a
 >    REQ-301 run (100 C/min). That is within Accu-Glass's 10 C/min for the same 7056 glass. The glass's rim tension is
 >    8.3 MPa at steady state and 9.3 MPa during the heat-up, against a generic long-term allowable of 4 to 6 MPa
->    (run 1 README, section 6). Letting the glass's clear band (0.35 to 2.1 um) pass instead of heating it lowers
+>    (run 1 README, section 6). At a 1200 C set point (a 955 C substrate; a 950 C substrate needs about 1190 C) it is 13.3 MPa. Letting the glass's clear band (0.35 to 2.1 um) pass instead of heating it lowers
 >    the steady value only to 7.6 MPa (6.6 MPa if the band reached 2.8 um). The glass is heated by the stage's
 >    long-wave radiation, which no glass thickness passes. Options:
 >    - a shutter in front of the glass, opened only to image: it cuts the glass's heat load, but REQ-308 asks for the
@@ -37,9 +37,11 @@ Append as items 8 to 10. Renumber if other runs add items first.
 >    - **a loose fused-silica disc in front of the glass (modeled):** clear in the visible, so the side view stays.
 >      With the disc's own clear band (to about 3.5 um) passing to the glass, it halves the glass's peak to 3.9 MPa
 >      (4.4 MPa if the disc is clear to 4 um): the allowable's low edge, with no margin, so on its own it does not
->      clear the glass. A disc that stopped all the light would give 2.5 MPa, but would then carry that heat itself;
+>      clear the glass; at a 1200 C set point it scales to 6 to 7 MPa. A disc that stopped all the light would give
+>      2.5 MPa, but would then carry that heat itself;
 >    - **a sapphire viewport (modeled in the same mount):** the window runs at 54 C with a 4.1 K max-min (treated as
->      gray), and its rim hoop is 1.0 to 6.2 MPa (peak 8 MPa at most), under 3 % of its 300 MPa strength. It heats at most
+>      gray), and its rim hoop is 1.0 to 6.2 MPa (peak 8 MPa at most), under 3 % of its 300 MPa strength
+>      (under 5 % at a 1200 C set point, scaled). It heats at most
 >      1.9 C/min during the 100 C/min ramp, inside the 2 to 3 C/min rule. It transmits 0.17 to 5.5 um. Sapphire CF
 >      viewports are catalog items (Accu-Glass, 350 C bake); the 4.5 in. size and price are not checked. This
 >      fixes the stress and the ramp without moving parts;
