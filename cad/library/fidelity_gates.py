@@ -325,10 +325,12 @@ def census(shape, datums=None) -> dict:
         if key in seen:
             continue
         seen.add(key)
-        angles = sorted(math.degrees(x.Cone().SemiAngle()) for x in surfs)
+        # half angles unsigned before sorting: OCC's sign follows how each cone is oriented, so sorting signed values
+        # could pair one file's 20 deg flank with the other's 50 deg one
+        angles = sorted(abs(math.degrees(x.Cone().SemiAngle())) for x in surfs)
         ids = [fmap.FindIndex(x) - 1 for x in faces]
         knives.append(dict(d=2 * circ.Radius(), center=(p.X(), p.Y(), p.Z()), u=_canon((ax.X(), ax.Y(), ax.Z())),
-                           angles=[abs(a) for a in angles], faces=ids))
+                           angles=angles, faces=ids))
     return dict(cylinders=list(cyl.values()), knives=knives, planes=planes, n_faces=fmap.Extent())
 
 
