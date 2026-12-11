@@ -64,14 +64,15 @@ def key_quantities():
 
 
 def dataset_bars():
+    """Same structures and bootstrap as the table (compare.py): the test structures every model was run on."""
+    import compare
+    ids = compare.common_ids()
     rows = []
-    rng = np.random.default_rng(2)
     for f in sorted((B / "out" / "dataset").glob("*.json")):
-        d = json.loads(f.read_text()); s = d["summary"]; recs = d["records"]
-        comps = sorted({(r["nFe"], r["nC"]) for r in recs})
-        by = {c: [r for r in recs if (r["nFe"], r["nC"]) == c] for c in comps}
-        bs = [rel_energy_rmse([r for c in rng.choice(len(comps), len(comps)) for r in by[comps[c]]]) for _ in range(300)]
-        rows.append((s["model"], s["f_rmse_eV_A"], s["f_rmse_bs_sd"], rel_energy_rmse(recs), float(np.nanstd(bs))))
+        d = json.loads(f.read_text())
+        recs = [r for r in d["records"] if ids is None or r["id"] in ids]
+        rows.append((d["summary"]["model"], compare.f_rmse(recs), compare.boot(recs, compare.f_rmse),
+                     rel_energy_rmse(recs), compare.boot(recs, rel_energy_rmse), len(recs)))
     if not rows:
         return
     rows.sort(key=lambda r: r[1])
@@ -79,11 +80,12 @@ def dataset_bars():
     y = np.arange(len(rows))
     axs[0].barh(y, [r[1] for r in rows], xerr=[2 * r[2] for r in rows], color=[SERIES[1] if r[0] == "deepcnt-22" else SERIES[0] for r in rows], height=0.7, ecolor=MUTED)
     axs[0].set_yticks(y, [r[0] for r in rows]); axs[0].invert_yaxis()
-    axs[0].set_xlabel("force RMSE [eV/Å] (±2 bootstrap SD)")
+    axs[0].set_xlabel("force RMSE [eV/Å] (±2 bootstrap SD over structures)")
     axs[1].barh(y, [r[3] for r in rows], xerr=[2 * r[4] for r in rows], color=[SERIES[1] if r[0] == "deepcnt-22" else SERIES[0] for r in rows], height=0.7, ecolor=MUTED)
     axs[1].set_yticks(y, [r[0] for r in rows]); axs[1].invert_yaxis()
-    axs[1].set_xlabel("energy RMSE [meV/atom] among configurations of the same composition\n(±2 bootstrap SD over compositions)")
-    fig.suptitle("Errors on 300 DFT-labeled Fe-C configurations from CNT growth (DeepCNT-22 test set, optB86b-vdW)\n"
+    axs[1].set_xlabel("energy RMSE [meV/atom], same-composition configurations\n(±2 bootstrap SD over structures)")
+    fig.suptitle(f"Errors on the {rows[0][5]} DFT-labeled Fe-C configurations from CNT growth that every model was run on "
+                 "(DeepCNT-22 test set, optB86b-vdW)\n"
                  "DeepCNT-22 (orange) was trained on this distribution; the others were not", fontsize=10)
     fig.tight_layout()
     fig.savefig(RES / "deepcnt22_testset_errors.png", dpi=150)

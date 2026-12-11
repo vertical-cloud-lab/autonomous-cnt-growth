@@ -166,14 +166,19 @@ is the ready-to-post brief for the approval-gated ORC session (named in words on
 
 | Job | What it answers | Potential | L40S GPU-hours |
 |---|---|---|---|
-| J0 smoke | measured speed of every candidate on the production systems (rescales the rest) | all | 1.5 |
-| J1 carbon supply (LAMMPS, 18 tasks) | the feed rate per particle above which carbon covers the particle instead of dissolving, k*(T), at 1000 to 1300 K and down to Hedman's 0.5 C per ns | DeepCNT-22 | 244 |
-| J2 C2H4/H2 (6 tasks, 0.5 ns) | decomposition, carbon delivered per ns, whether H removes surface carbon | GRACE-2L-OAM (section 2) | 44 |
-| J3 melting (6 tasks) | solid, surface-melted or liquid at growth temperatures, with 0, 10 and 17 at% C | DeepCNT-22 and GRACE-2L-OAM | 11 |
-| **Total** | | | **about 300** |
+| J0 smoke | does every candidate reproduce the runner's energies on the GPU (all 18 in [`orc/ref_energies.json`](orc/ref_energies.json)), and how fast is each on the production systems? Its speeds rescale the rest | the nine candidates for the pick | 1.5 |
+| J1 carbon supply (LAMMPS, 20 runs packed 4 per card) | the feed rate per particle above which carbon covers the particle instead of dissolving, k*(T), at 1000 to 1300 K and down to Hedman's 0.5 C per ns | DeepCNT-22 | 170 (j1a 11, j1b 53, j1c 106) |
+| J1x cross-check (4 tasks) | does a second potential give the same partition at the runner grid's 1 C per ps and at 0.1 C per ps? | ORB-v3-c-inf-OMAT | 3 |
+| J2 C2H4/H2 (6 tasks, 0.5 ns) | decomposition, carbon delivered per ns, whether H removes surface carbon | the J2 pick (section 2) | 38 |
+| J3 melting (6 tasks) | solid, surface-melted or liquid at growth temperatures, with 0, 10 and 17 at% C | DeepCNT-22 and the J2 pick | 10 |
+| **Total** | | | **about 220** |
 
-The LAMMPS input for J1 ran on the runner's CPU with the DeePMD plugin (10 carbon atoms deposited,
-9.4 steps/s). J0 should run first; it costs 1.5 GPU-hours.
+These are estimates before J0, from the runner's speeds scaled by published GPU speedups
+([`orc/size_jobs.py`](orc/size_jobs.py)); `orc_mlip.sh size` redoes the table from J0's measured speeds.
+The brief lets the gated session start J0 and then three small slices on its own (J1a, J3 and J1x, about
+24 GPU-hours, each only if J0's rescaled cost stays under a cap). J1b, J1c and J2 (about 200 GPU-hours)
+wait for Sterling's go-ahead. The LAMMPS input for J1 ran on the runner's CPU with the DeePMD plugin
+(10 carbon atoms deposited, 9.4 steps/s), and `orc_mlip.sh pack` was tested on a mock results tree.
 
 ## 6. Science case (Q-S1)
 
@@ -182,11 +187,53 @@ phase change, collective stop). It gives the mark each leaves on the height curv
 D/G, and says which ones these potentials can simulate.
 
 <!-- sci:start -->
+What run 11 adds, in short:
+
+- **Encapsulation (M1) is the mechanism these potentials can test now.** DeepCNT-22 was trained on
+  carbon on Fe clusters, and on its own DFT test set its energy error is the lowest; three ORB v3 models
+  have lower force errors (section 1). A foundation potential cross-checks it on two J1 conditions (J1x). The number
+  to compute is k*(T): the carbon feed per particle above which surface carbon forms networks instead of
+  dissolving.
+- **The runner MD shows the trend M1 needs, at feeds far above experiment** (section 4). Fe55 takes up
+  a limited amount of carbon, after which new carbon stays on the surface in C-C bonds; networks of 5 or
+  more C appear sooner at the faster feed and later at the higher temperature. That is the direction
+  "k* rises with T" predicts, from one seed per condition so far.
+- **Phase change (M3)** is partly in reach (J3 melting with DeepCNT-22 and the J2 pick). **Catalyst loss
+  (M2)**, Fe on alumina, needs new DFT data (fine-tuning stage 3), and the **collective stop (M4)** is
+  mesoscale (run 9).
+- **The test only this instrument can run** is a supply sweep at two or three substrate temperatures,
+  with in-situ height and mass on the same forest. M1 predicts the lifetime to fall once the supply per
+  particle passes k*(T); catalyst loss predicts it flat. Converting the supply to atoms per particle per
+  second needs the forest's density, so the in-situ mass is part of the measurement. A timed C2H4 cut
+  when the growth rate halves (SQ-01) then separates covered particles (they stay dead) from a supply
+  limit (growth recovers).
 <!-- sci:end -->
 
 ## 7. Visuals
 
 <!-- viz:start -->
+Figures (made by [`viz/figures.py`](viz/figures.py) from the committed JSON; colors from the validated
+palette, with pass and fail also shown by marker shape):
+
+| Figure | What it shows |
+|---|---|
+| [`results/benchmark_heatmap.png`](results/benchmark_heatmap.png) | every potential's error on every quantity, in units of max(tol., unc.) |
+| [`results/key_quantities.png`](results/key_quantities.png) | eight quantities that matter most for growth (C in bcc Fe, C and H on Fe surfaces, H in Fe, the C2H2 scission barrier, Fe3C, CNT strain), each potential against the reference band |
+| [`results/deepcnt22_testset_errors.png`](results/deepcnt22_testset_errors.png) | force and energy errors on DeepCNT-22's DFT test set, on the structures every model was run on, with bootstrap SDs |
+| [`results/csupply_grid.png`](results/csupply_grid.png) | the runner MD of section 4: the fraction of carbon dissolved and in networks as it is fed to Fe55 |
+| [`results/csupply_partition.png`](results/csupply_partition.png) | the same for the 1 C per ps runs, every class |
+
+![Errors on DeepCNT-22's test set](results/deepcnt22_testset_errors.png)
+
+Videos, unlisted because the results are partial ([`results/videos.md`](results/videos.md), rendered by
+[`viz/animate.py`](viz/animate.py); Sterling adds them to the playlist "Autonomous CNT growth instrument:
+design progression", which the upload token can't edit):
+<!-- videos:start -->
+- [FOtW2JpmjLY](https://www.youtube.com/watch?v=FOtW2JpmjLY): carbon fed to Fe55 at 1100 K, 2 C per ps
+  (DeepCNT-22).
+- [IDQ7El2zPKY](https://www.youtube.com/watch?v=IDQ7El2zPKY): the same at 4 C per ps, where the first
+  carbon network forms earliest (37 C).
+<!-- videos:end -->
 <!-- viz:end -->
 
 ## 8. Literature, and what was blocked
