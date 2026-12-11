@@ -1,0 +1,36 @@
+# Norinaga & Deutschmann 2007, Ind. Eng. Chem. Res. 46, 3547-3557, doi:10.1021/ie061207p. Figure 3: acetylene
+# pyrolysis in the flow reactor at 900 C and 8 kPa (no diluent), experimental SYMBOLS only (the caption says
+# "minor species"; the text, Section 3.2, calls these the six major compounds). Read through BYU's network
+# (2026-12-11) from the inline figure at 100% zoom; screenshots kept on the runner only.
+# Feed as modeled (Table 1): 0.980 C2H2, 0.002 CH4, 0.018 ACETONE (acetylene cylinders carry acetone; measured 2% by
+# GC/MS). Model results for this feed depend on the acetone and methane traces (Section 2.3).
+# Text: "The consumption of acetylene was well-predicted, and product formation was predicted fairly well, although
+# vinylacetylene was significantly overpredicted."
+# Axis calibration: frame 1e0 at y 216.5 px to 1e-3 at 843.5 px (209 px per decade; 1e-2 gridline at 634 px vs 634.5
+# predicted); x 0 to 1.6 s over px 520 to 901.5 (238.4 px per s). Marker centers from color masks and class maps.
+# reading_rel_uncertainty = reading only (1 px = 1.1% in mole fraction).
+time_s,species,mole_fraction,reading_rel_uncertainty,marker,notes
+0.266,C2H2,0.825,0.03,filled black triangle,top edge merges with the model line
+0.556,C2H2,0.768,0.02,filled black triangle,
+0.854,C2H2,0.695,0.02,filled black triangle,
+1.177,C2H2,0.609,0.02,filled black triangle,
+0.266,H2,0.0719,0.02,filled navy diamond,
+0.554,H2,0.127,0.02,filled navy diamond,
+0.856,H2,0.178,0.02,filled navy diamond,
+1.177,H2,0.226,0.02,filled navy diamond,
+0.266,C6H6,0.0236,0.02,open brown diamond,
+0.556,C6H6,0.0489,0.02,open brown diamond,
+0.854,C6H6,0.0703,0.02,open brown diamond,
+1.177,C6H6,0.0857,0.02,open brown diamond,
+0.262,C4H4,0.0209,0.02,filled green circle,vinylacetylene
+0.552,C4H4,0.0196,0.02,filled green circle,vinylacetylene
+0.854,C4H4,0.0148,0.02,filled green circle,vinylacetylene
+1.172,C4H4,0.014,0.02,filled green circle,vinylacetylene
+0.264,CH4,0.00676,0.02,filled pink square,
+0.554,CH4,0.0112,0.02,filled pink square,
+0.854,CH4,0.0169,0.02,filled pink square,
+1.174,CH4,0.0243,0.02,filled pink square,
+0.266,C2H4,0.00438,0.02,open black triangle,
+0.556,C2H4,0.00596,0.02,open black triangle,
+0.854,C2H4,0.00962,0.02,open black triangle,
+1.177,C2H4,0.0131,0.03,open black triangle,apex hidden behind the C4H4 circle; center from the base

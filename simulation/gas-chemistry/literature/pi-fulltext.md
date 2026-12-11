@@ -18,7 +18,11 @@ what is publicly indexed was read here; `captcha` notes which check.
 | 2 | Plata et al. 2010, ACS Nano 4, 7185 | pubs.acs.org | `byu-network` (HTML full text and figures; SI read in the embedded figshare viewer; "Open PDF" hit a captcha) |
 | 2 | Plata et al. 2009, Environ. Sci. Technol. 43, 8367 | pubs.acs.org | `byu-network` (HTML full text; inline figures at 200% zoom because "View Large" hit a captcha; SI read in the embedded viewer) |
 | 3c | Norinaga, Janardhanan, Deutschmann 2008, Int. J. Chem. Kinet. 40, 199 | onlinelibrary.wiley.com | `byu-network` (full text in Wiley's reader; the PDF download link hit a captcha) |
+| 3a | Norinaga & Deutschmann 2007, Ind. Eng. Chem. Res. 46, 3547 | pubs.acs.org; figshare | `byu-network` (HTML full text; inline figures because "View Large" hit a captcha; 50-page SI read in the viewer and downloaded from figshare to the runner's temporary folder) |
+| 3 | Mechanism files, detchem.com v1.0 (2005) | detchem.com | open site (plain fetch and through the tunnel); CHEMKIN, DETCHEM and thermo files downloaded to the runner's temporary folder; no license text |
 | 3b | Norinaga et al. 2009, J. Anal. Appl. Pyrolysis 86, 148 | sciencedirect.com | `abstract-only` (Cloudflare captcha, not solved) |
+| 5 | Ruiz et al. 2007, J. Anal. Appl. Pyrolysis 79, 244 | sciencedirect.com | `abstract-only` (captcha, not solved) |
+| 5 | Kunugi, Sakai, Soma, Sasaki 1969, Ind. Eng. Chem. Fundam. 8, 374 | pubs.acs.org | `abstract-only` plus the first-page preview (captcha on the first visit, not solved; page loaded on return; PDF not tried) |
 | 4 | Google Scholar, three queries | scholar.google.com | captcha on the home page before any query (reCAPTCHA, not solved) |
 
 ---
@@ -318,8 +322,20 @@ Meshot 2009 Fig. 2b, and it also gives how much carbon the preheater tube itself
 - Calibration checks against the six values quoted in the text all agree within 4%.
 - Text: "Relatively small increases in the preheater temperature led to order-of-magnitude increases"
   in methane, benzene, propyne and pentane; ethane and the butadienes were less sensitive.
-- Fig. 1b (VOCs versus H2 partial pressure 0, 0.5 and 0.8 atm at Tp = 920 C) was captured but not
-  digitized.
+- Fig. 1b (Tp = 920 C, pH2 = 0, 0.5 and 0.8 atm) plots each species' partial pressure divided by
+  ethene's. Digitized in `plata2009-fig1b-voc-vs-pH2-920C-pi.csv`.
+  - Its 0.8 atm column times pC2H4 = 0.171 atm reproduces the Fig. 1a 920 C values within 1%.
+  - With no H2 fed, the preheater makes its own (H2/C2H4 about 6.7e-3), and most products are 4-20
+    times lower than at 0.5 atm H2. Methane is 17 times lower (9.5e-4 vs 1.6e-2) and propyne 18 times
+    lower.
+  - From 0.5 to 0.8 atm H2, methane (2x) and ethane (1.8x) rise. 1,3-butadiene, propene, propyne and
+    vinylacetylene fall 15-30%, and benzene is unchanged (2.0e-3).
+  - All of these are ratios to ethene.
+  - Text: "Ethane and methane abundance relative to ethene increased with pH2, while all the other VOCs
+    showed a maximum presence at mid pH2." The flows for this series are not given.
+  - Terminal heights were 230, 1300 and 1950 um at pH2 = 0, 0.5 and 0.8 atm. The 1950 um at 920 C and
+    0.8 atm differs from the 3.6 mm in Fig. 2c at the same nominal condition, so run-to-run spread
+    in terminal height is large.
 
 **Growth (Fig. 2, digitized):**
 - Growth rate: 0.10, 0.17, 0.30, 0.55 and 0.52 mm/min at Tp = 860, 920, 970, 1040 and 1200 C.
@@ -335,6 +351,7 @@ Meshot 2009 Fig. 2b, and it also gives how much carbon the preheater tube itself
 
 **Data extracted:**
 - [`validation_data/plata2009-fig1a-voc-vs-Tp-pi.csv`](validation_data/plata2009-fig1a-voc-vs-Tp-pi.csv)
+- [`validation_data/plata2009-fig1b-voc-vs-pH2-920C-pi.csv`](validation_data/plata2009-fig1b-voc-vs-pH2-920C-pi.csv)
 - [`validation_data/plata2009-fig2-growth-vs-Tp-pi.csv`](validation_data/plata2009-fig2-growth-vs-Tp-pi.csv)
 - [`validation_data/plata2009-tableS2-S3-preheater-carbon-pi.csv`](validation_data/plata2009-tableS2-S3-preheater-carbon-pi.csv)
 
@@ -344,3 +361,192 @@ Meshot 2009 Fig. 2b, and it also gives how much carbon the preheater tube itself
 - No acetylene data.
 - The abstract's "up to 36000 ppmv" conflicts with the 3600 ppmv in the text and figure.
 - The paper gives no kinetic model or mechanism.
+
+---
+
+## Norinaga & Deutschmann 2007 (target 3, first paper) and the mechanism files
+
+K. Norinaga, O. Deutschmann, "Detailed kinetic modeling of gas-phase reactions in the chemical vapor
+deposition of carbon from light hydrocarbons," *Ind. Eng. Chem. Res.* **46** (2007) 3547-3557.
+[doi:10.1021/ie061207p](https://doi.org/10.1021/ie061207p)
+
+**Access:** `byu-network`. Article page loaded with no challenge ("Subscribed", Brigham Young Univ);
+HTML full text read from screenshots. Figure 1's "View Large" hit a Cloudflare captcha (not solved), so
+the figures were read inline at 100-200% zoom.
+
+The 50-page Supporting Information was read in the embedded figshare viewer. It was then downloaded
+with curl through the tunnel from the viewer's own download link
+(`https://ndownloader.figstatic.com/files/4706962`) to the runner's temporary folder only, not the repo:
+- file `ie061207p_si_001.pdf`, 513,233 bytes, 50 pages, sha256 starts `31ecec018c4683c9`;
+- PDF metadata: made 2007-02-16 from a Word file;
+- no license or copyright text inside the file.
+
+**Experiment (Section 2.1, from the authors' earlier database, their ref. 37):**
+- Vertical flow reactor at 900 C, 2-15 kPa, residence times up to 1.6 s.
+- "No inert diluent gas was used", so the pressure is the hydrocarbon partial pressure.
+- "A 4-cm-long isothermal zone was located at the center of the reactor (total length of 44 cm)",
+  holding a cordierite honeycomb (400 channels per square inch).
+- On-line and off-line GC. Uncertainties: +/-9% (gases), +/-28% (major condensing products),
+  +/-32% (minor condensing products, mainly PAHs).
+- Model inputs (Table 1): ethylene 0.994 C2H4 + 0.002 CH4 + 0.004 C2H6. Acetylene 0.980 C2H2 +
+  0.002 CH4 + 0.018 acetone, because acetylene cylinders carry acetone (measured 2% by GC/MS).
+- "the calculation always led to incorrect predictions if pure (100%) hydrocarbons were used as the
+  input"; trace impurities start the chemistry.
+
+**Model (Sections 2.2-2.3):**
+- Mechanism: 227 species and 827 reactions (798 reversible), built from Wang & Frenklach / Appel et
+  al., Marinov, Hidaka, Tsang and Richter (PAHs up to coronene). It includes acetone reactions for the
+  acetylene feed. NASA polynomial thermo.
+- Computed with HOMREA, isobaric and isothermal. DETCHEM-PLUG with the measured axial temperature
+  profile gave "almost the same outputs", so pre- and post-reactions outside the hot zone were
+  neglected.
+
+**Results that matter for Run 3:**
+- Ethylene at 8 kPa (Fig. 1): the model predicts ethylene consumption and the formation of H2,
+  acetylene and methane. It overpredicts 1,3-butadiene at all residence times and benzene slightly at
+  short ones.
+- Rate analysis at 0.5 s (Fig. 2): ethylene is consumed mainly by H abstraction (C2H4 + H -> C2H3 + H2,
+  44%) and vinyl addition to 1,3-butadiene (C2H4 + C2H3 -> 1,3-C4H6 + H, 31%).
+- Acetylene comes mainly from vinylacetylene decomposition (C4H4 -> 2 C2H2, 40%) and C2H3 + M (16%).
+- Methane comes mainly from CH3 + H2 (31%) and CH3 + C2H4 (25%).
+- Benzene comes mainly from 1,3-cyclohexadiene (52%), which comes from 1,3-C4H6 + C2H3.
+- Sensitivity (Fig. 7): ethylene consumption is most sensitive to E07 (C2H4 + H) and E08 (C2H4 + C2H3).
+- Pressure (Fig. 8, 2-15 kPa): the trends are captured. Acetylene "is maximal at 8 kPa at longer
+  residence times" and is consumed faster at 15 kPa.
+- Acetylene feed (Section 3.2): consumption is well predicted; vinylacetylene is "significantly
+  overpredicted".
+
+**Data extracted (experimental symbols only, not the model lines):**
+- [`validation_data/norinaga2007-fig1-ethylene-900C-8kPa-pi.csv`](validation_data/norinaga2007-fig1-ethylene-900C-8kPa-pi.csv):
+  C2H4, H2, C2H2, CH4, 1,3-C4H6 and C6H6 at 0.24, 0.48, 0.71 and 0.95 s. For example, C2H4 falls from
+  0.82 to 0.56, H2 rises from 0.11 to 0.27, C2H2 rises from 0.024 to 0.051, and CH4 from 0.017 to
+  0.060.
+- [`validation_data/norinaga2007-fig8-ethylene-900C-pressure-pi.csv`](validation_data/norinaga2007-fig8-ethylene-900C-pressure-pi.csv):
+  the same six species at 2, 4, 8 and 15 kPa (96 points). The 8 kPa points agree with Fig. 1 within 4%.
+- [`validation_data/norinaga2007-fig3-acetylene-900C-8kPa-pi.csv`](validation_data/norinaga2007-fig3-acetylene-900C-8kPa-pi.csv):
+  acetylene feed (modeled as 0.980 C2H2 + 0.018 acetone + 0.002 CH4) at 0.27-1.18 s.
+  - C2H2 falls from 0.83 to 0.61.
+  - H2 rises from 0.072 to 0.23, benzene from 0.024 to 0.086, and CH4 from 0.0068 to 0.024.
+  - Vinylacetylene stays at 0.014-0.021, and C2H4 rises from 0.0044 to 0.013.
+- [`validation_data/norinaga2007-figS6-ethylene-minor-species-8kPa-pi.csv`](validation_data/norinaga2007-figS6-ethylene-minor-species-8kPa-pi.csv):
+  vinylacetylene (1.3-1.7e-3), propylene (2.5-5.0e-3), propyne (2.4-3.1e-3) and allene (about 6e-4),
+  plus toluene, phenylacetylene, xylenes plus ethylbenzene, styrene, naphthalene, indene, biphenyl and
+  acenaphthylene (48 points).
+- Comparison with Norinaga 2008 Fig. 5 at 1173 K and a 0.5 s space time (both 8 kPa pure ethylene, 900 C):
+  - Ethylene agrees: 0.704 here at 0.48 s against 0.707 in 2008.
+  - The products do not: H2 0.176 vs 0.200, C2H2 0.042 vs 0.031, CH4 0.034 vs 0.022, benzene 0.0062
+    vs 0.0099.
+  - The two papers define time differently (effective residence time in a 4 cm isothermal zone here,
+    space time with the measured profile in 2008). Do not merge the two sets without that context.
+
+**Where the mechanism is, and which version:**
+1. *SI Table S1-S3 (2007, the version validated in this paper).* Table S1 is the reaction mechanism
+   (A in cm3 mol-1 s-1, Ea in kJ, numbered 1-827, with LOW/TROE lines). Table S2 lists the species and
+   Table S3 gives NASA-7 thermo, as PDF text.
+   - `pdftotext -layout` extracts it cleanly; 740 of the 827 reactions parse with a simple regex.
+   - It is not a CHEMKIN file and would need converting.
+   - It is ACS Supporting Information: use it for research, but do not commit the PDF or a verbatim
+     copy of the table to this public repo without checking ACS's terms.
+2. *detchem.com, version 1.0 (March 2005).* Page "Pyrolysis of ethylene, acetylene, and propylene in
+   CVD of carbon"; reference Norinaga & Deutschmann, Proc. EUROCVD-15, Bochum, 2005; its header says
+   "That is a first version that needs further improvements."
+   - Three files (fetched at 05:46 by plain fetch; the thermo file fetched again at 06:18 through the
+     tunnel with an identical sha256), kept in the runner's temporary folder:
+
+     | File | Bytes | sha256 starts |
+     |---|---|---|
+     | `gm_C2H4_C2H2_C3H6_2005_chemkin.txt` | 66,249 | `947731dd` |
+     | `gm_C2H4_C2H2_C3H6_2005_detchem.txt` | 64,808 | `5fd9ffc5` |
+     | `td__C2H4_C2H2_C3H6_2005.txt` | 75,445 | `8a043785` |
+
+   - The thermo file (NASA-7, CRLF line ends, 921 lines ending in `END`, 230 species records) has no
+     link on the page. The "Thermodynamic data" tab shows it as text, and the file name sits in the
+     page's embedded data. Its direct URL is
+     `https://detchem.com/mechanisms/pyrolysis-of-ethylene-acetylene-and-propylene-in-cvd-of-carbon-10-march-2005/download/td__C2H4_C2H2_C3H6_2005.txt`
+     (note the double underscore). The `www.` host answers with a 301 to the bare host.
+   - First five lines:
+     ```
+     1-C6H12           T 5/83C   6H  12    0    0G   300.     4000.    1000.        1
+      0.18663635E+02 0.20971451E-01-0.31082809E-05-0.68651618E-09 0.16023608E-12    2
+     -0.13590895E+05-0.70915860E+02 0.19686203E+01 0.47656231E-01 0.66015373E-05    3
+     -0.37148173E-07 0.16922463E-10-0.77118789E+04 0.20859230E+02-0.50138854E+04    4
+     1CH2     CH2(S)    31287C   1H   2          G  0300.00   4000.00  1000.00      1
+     ```
+   - The page's "Export" dialog says "No guarantee is made that the data is complete or correct" and
+     offers only a DETCHEM-format export. Its "Compact" or "Original" thermo option and its transport
+     data are "generated from the master species database", so they are not part of the original
+     mechanism. Nothing was exported.
+   - No license or terms text anywhere on the page or in the files. The imprint names the provider
+     (omegadot software & consulting GmbH) and says DETCHEM is a registered trademark of Olaf
+     Deutschmann.
+
+**The two versions differ, and the detchem CHEMKIN file has a units bug:**
+- *Size.* detchem v1.0 has 230 species and 758 reactions; the 2007 SI has 227 species and 827
+  reactions. The 2008 paper (above) uses the 227/827 version and points to detchem.com for it, but the
+  site still serves v1.0.
+- *Matching reactions.* Of the 740 SI reactions I could parse, 565 appear in the detchem
+  DETCHEM-format file with identical A, n and Ea, and 50 have different parameters. Another 125 were
+  not found by exact string; some are only reordered reactants.
+- *Ethylene initiation differs.* C2H4 + C2H4 = C2H3 + C2H5 is A = 4.82e14, Ea = 299.33 kJ in the SI
+  versus 5.01e14 and 270.72 kJ in detchem v1.0. That is a 29 kJ difference in an ethylene initiation
+  step.
+- *Other examples:* CH + H = C + H2 (1.5e14 vs 1.1e14), C3H6 = C2H2 + CH4 (1.8e12 vs 3.5e12), and
+  C3H6 + C2H3 = AC3H5 + C2H4 (2.2 T^3.5 vs 1.0e12).
+- *Units bug.* In the detchem CHEMKIN-format file, all 23 matched falloff reactions have k_inf
+  A-factors 1e6 too large and LOW A-factors 1e6 too small compared with the DETCHEM-format file. Some
+  LOW values also lack the "E" (for example `3.800+121`).
+- The DETCHEM-format file agrees with the SI on these falloff entries, for example 3CH2 + H (+M):
+  k_inf 2.5e16, LOW 3.2e27, TROE 0.68/78/1995/5590. So the CHEMKIN file is the outlier.
+- The 664 other matched reactions agree exactly between the two detchem files.
+
+**Recommendation for Run 3:** to reproduce the 2007/2008 papers, build the mechanism from the SI
+tables (2007 version) rather than detchem v1.0. If v1.0 is used anyway, take the falloff parameters
+from the DETCHEM-format file, not the CHEMKIN file, and say which version was used.
+
+---
+
+## Norinaga et al. 2009 (target 3, third paper)
+
+K. Norinaga, V. M. Janardhanan, O. Deutschmann, et al., *J. Anal. Appl. Pyrolysis* **86** (2009) 148.
+[doi:10.1016/j.jaap.2009.05.001](https://doi.org/10.1016/j.jaap.2009.05.001)
+
+**Access:** `abstract-only`. ScienceDirect showed "Are you a robot?" with a Cloudflare checkbox at
+05:30; not solved. Nothing was read through the Pi.
+
+---
+
+## Ruiz et al. 2007 and Kunugi et al. 1969 (target 5, if time allowed)
+
+- M. P. Ruiz, A. Callejas, A. Millera, et al., "Soot formation from C2H2 and C2H4 pyrolysis at
+  different temperatures," *J. Anal. Appl. Pyrolysis* **79** (2007) 244-251,
+  [doi:10.1016/j.jaap.2006.10.012](https://doi.org/10.1016/j.jaap.2006.10.012).
+  `abstract-only` (ScienceDirect captcha at 06:43, not solved).
+- T. Kunugi, T. Sakai, K. Soma, Y. Sasaki, "Kinetics and mechanism of thermal reaction of ethylene,"
+  *Ind. Eng. Chem. Fundam.* **8** (1969) 374-383,
+  [doi:10.1021/i160031a002](https://doi.org/10.1021/i160031a002).
+  - **Access:** `abstract-only`, plus the first page. The first visit (06:43) hit a Cloudflare checkbox,
+    which was not clicked. Four minutes later the browser's Back button returned to the article page,
+    which then loaded ("Subscribed", BYU).
+  - Only the "Article PDF first page preview" (p. 374: abstract, Table I) could be read: "This content
+    is only available via PDF", and the PDF was not tried.
+  - Conditions: 703-854 C, atmospheric pressure, with and without N2 dilution.
+  - Primary products: "hydrogen, ethane, acetylene, propylene, 1-butene, and 1,3-butadiene".
+    Secondary: "methane, cycloolefins, and aromatics".
+  - Mechanism: product ethane is the initiator, and butadiene slows H2, ethane and butadiene formation
+    by trapping H atoms. Confirmed with added ethane and butadiene.
+  - Global rate: ethylene disappearance is 3/2 order, "k = 10^11.72 exp(-49,600/RT), cc.^1/2 x
+    (mole^1/2 sec.)^-1", which I read as cal/mol.
+  - My extrapolation, not the paper's: at 1000 C and 0.2 atm C2H4 this gives a pseudo-first-order rate
+    of about 2.2 s-1. A 30 ms hot residence would convert about 6% of the ethylene, consistent with the
+    nearly unchanged ethylene in Plata 2009 Fig. 1a.
+  - Use this only as an order-of-magnitude check above 854 C.
+  - Table I gives the GC columns (molecular sieve 5A for H2, silica gel for C1-C2, and so on).
+- DOIs from Crossref (plain fetch).
+
+---
+
+## Google Scholar (target 4)
+
+The Scholar home page redirected to Google's "unusual traffic" page with a reCAPTCHA at 05:30, before
+any query was typed. None of the three queries were run and no results were recorded. The helper's
+OpenAlex, Semantic Scholar and Crossref searches have to stand in for Scholar in this run.

@@ -33,8 +33,8 @@ gas-phase chemistry run (Run 3 of the simulation wave). The companion summaries 
 | 05:45 | detchem.com (plain fetch from the runner, not through the Pi; the site does not block runners) | /mechanisms, its search index, and the page "Pyrolysis of ethylene, acetylene, and propylene in CVD of carbon", version 1.0 (March 2005) | ok | the site the 2008 paper names for downloading the mechanism (p. 201); no forms, no sign-in, no license or terms text on the page; the imprint names the provider (omegadot software & consulting GmbH) and says DETCHEM is a registered trademark of Olaf Deutschmann |
 | 05:46 | detchem.com (plain fetch) | /mechanisms/pyrolysis-of-ethylene-acetylene-and-propylene-in-cvd-of-carbon-10-march-2005/download/{gm_C2H4_C2H2_C3H6_2005_chemkin.txt, td__C2H4_C2H2_C3H6_2005.txt, gm_C2H4_C2H2_C3H6_2005_detchem.txt} | ok | saved to a temporary folder on the runner (not committed); 66,249 / 75,445 / 64,808 bytes |
 | 05:49 | pubs.acs.org (via doi.org) | doi:10.1021/nn101842g (Plata et al. 2010, ACS Nano) | ok | article page loaded with no challenge this time; "Subscribed", institution shown as Brigham Young Univ |
-| 05:51 | pubs.acs.org | "Open PDF" for doi:10.1021/nn101842g (/ancac3/article-pdf/...) | captcha | Cloudflare "Verify you are human" checkbox; not clicked; tab closed; full text read from the HTML article page instead |
 | 05:50 | pubs.acs.org (via doi.org) | doi:10.1021/nn900446a (Meshot et al. 2009, ACS Nano), second visit | ok | article page loaded with no challenge; "Subscribed", Brigham Young Univ; full text read from the HTML page (screenshots) |
+| 05:51 | pubs.acs.org | "Open PDF" for doi:10.1021/nn101842g (/ancac3/article-pdf/...) | captcha | Cloudflare "Verify you are human" checkbox; not clicked; tab closed; full text read from the HTML article page instead |
 | 05:51 | pubs.acs.org | doi:10.1021/nn900446a, Figure 2 "View Large" (opens the figure image in a new tab) | ok | figure read at 150% zoom; digitized from screenshots kept on the runner only |
 | 05:55 | pubs.acs.org | doi:10.1021/nn900446a, Figure 8 "View Large" | ok | figure read at 150% zoom; digitized from screenshots |
 | 05:59 | pubs.acs.org | doi:10.1021/nn900446a, reference list (ref. 45) | ok | in-page link from the Figure 2 caption did nothing; ref. 45 read from the list: Plata et al. |
@@ -48,3 +48,25 @@ gas-phase chemistry run (Run 3 of the simulation wave). The companion summaries 
 | 06:20 | pubs.acs.org | doi:10.1021/es901626p, Figure 1 "View Large" (/view-large/figure/...) | captcha | Cloudflare "Performing security verification ... Verify you are human" checkbox; not clicked; tab closed; Figure 1 read from the inline image on the article page instead |
 | 06:26 | pubs.acs.org (via doi.org) | doi:10.1021/ie061207p (Norinaga & Deutschmann 2007, Ind. Eng. Chem. Res.) | ok | no challenge; "Subscribed", Brigham Young Univ; full text read from the HTML page |
 | 06:28 | pubs.acs.org | doi:10.1021/ie061207p, Figure 1 "View Large" | captcha | Cloudflare "Verifying..." then "Verify you are human" checkbox after about 10 s; not clicked; tab closed; figures read from the inline images instead |
+| 06:37 | pubs.acs.org | doi:10.1021/ie061207p, Supporting Information, embedded figshare viewer (expanded) | ok | 50-page SI: Table S1 reaction mechanism, Table S2 species, Table S3 thermodynamic data (NASA-7), Figures S1-S9; Figure S6 (ethylene minor species, 900 C, 8 kPa) digitized from screen |
+| 06:41 | ndownloader.figstatic.com (curl through the tunnel) | https://ndownloader.figstatic.com/files/4706962 (the viewer's "Download" link, read from the browser status bar; the article's own link, pubs.acs.org/iecred/article-supplement/3486637/pdf/ie061207p_si_001/, was not used) | ok | 200, application/pdf, 513,233 bytes, 50 pages (PDF made 2007-02-16 from a Word file); saved to a temporary folder on the runner only, not committed; no license or copyright text inside the PDF |
+| 06:42 | pubs.acs.org (via doi.org) | doi:10.1021/i160031a028 (a wrong guess for Kunugi 1969) | ok | loaded with no challenge, but it is a different paper (Brownfield & McKillop 1969, fluid flow in a heated rotated cylinder); not read |
+| 06:42 | api.crossref.org (plain fetch from the runner, not through the Pi) | bibliographic queries for Kunugi 1969 and Ruiz 2007 | ok | Kunugi, Sakai, Soma 1969, "Kinetics and Mechanism of Thermal Reaction of Ethylene", Ind. Eng. Chem. Fundam. 8, 374-383, doi:10.1021/i160031a002; Ruiz, Callejas, Millera et al. 2007, "Soot formation from C2H2 and C2H4 pyrolysis at different temperatures", J. Anal. Appl. Pyrolysis 79, 244-251, doi:10.1016/j.jaap.2006.10.012 |
+| 06:43 | pubs.acs.org (via doi.org) | doi:10.1021/i160031a002 (Kunugi, Sakai, Soma 1969) | captcha | Cloudflare "Verify you are human" checkbox; waited about 15 s, it did not clear; not clicked; stopped |
+| 06:43 | sciencedirect.com (via doi.org) | doi:10.1016/j.jaap.2006.10.012 (Ruiz et al. 2007, J. Anal. Appl. Pyrolysis 79, 244) | captcha | "Are you a robot? ... completing the captcha challenge below", Cloudflare checkbox; not clicked; stopped |
+| 06:47 | pubs.acs.org | doi:10.1021/i160031a002 (Kunugi et al. 1969), reached again with the browser's Back button from the ScienceDirect captcha page | ok | the article page now loaded with no challenge shown ("Subscribed", Brigham Young Univ); the checkbox was never clicked; only the "Article PDF first page preview" was read (abstract, Table I); "This content is only available via PDF", and "Open PDF" was not tried (ACS PDF links hit captchas all session) |
+| 06:48 | pubs.acs.org (via doi.org) | doi:10.1021/ie061207p, second visit (Figure 3, acetylene feed) | ok | no challenge; Figure 3 read inline at 100% zoom and digitized |
+| 06:50 | pubs.acs.org (via doi.org) | doi:10.1021/es901626p, second visit (Experimental Methods; hydrogen-content section) | ok | no challenge; read from screenshots |
+
+## Close
+
+- 06:51 UTC: the browser, the SSH tunnel and the virtual display were stopped. The temporary Chrome
+  profile was deleted.
+- Screenshots, the downloaded SI PDF and the detchem files stay in temporary folders on the runner.
+  None of them is in this repo.
+- Captchas met: Google Scholar (home page), ScienceDirect (twice: Norinaga 2009, Ruiz 2007), and
+  pubs.acs.org.
+  - On ACS: the first Meshot visit, every PDF link, two "View Large" figure pages, and the first
+    Kunugi visit.
+  - Wiley's PDF and supplement download links also hit captchas.
+- None of the captchas was clicked or solved.
