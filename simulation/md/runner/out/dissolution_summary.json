@@ -1,0 +1,74 @@
+{
+ "window_ps": [
+  30.0,
+  40.0
+ ],
+ "by_T": {
+  "973": {
+   "n_seeds": 1,
+   "f_in05_mean": 0.1634,
+   "f_in05_sd": null,
+   "f_sub_mean": 0.0805,
+   "f_sub_sd": null,
+   "f_cn6_mean": 0.378,
+   "f_cn6_sd": null,
+   "depth_mean": -0.3433,
+   "depth_sd": null,
+   "f_chain_mean": 0.0,
+   "f_chain_sd": null
+  },
+  "1073": {
+   "n_seeds": 1,
+   "f_in05_mean": 0.2293,
+   "f_in05_sd": null,
+   "f_sub_mean": 0.0671,
+   "f_sub_sd": null,
+   "f_cn6_mean": 0.3902,
+   "f_cn6_sd": null,
+   "depth_mean": -0.3091,
+   "depth_sd": null,
+   "f_chain_mean": 0.0,
+   "f_chain_sd": null
+  },
+  "1173": {
+   "n_seeds": 1,
+   "f_in05_mean": 0.1232,
+   "f_in05_sd": null,
+   "f_sub_mean": 0.0134,
+   "f_sub_sd": null,
+   "f_cn6_mean": 0.2732,
+   "f_cn6_sd": null,
+   "depth_mean": -0.2289,
+   "depth_sd": null,
+   "f_chain_mean": 0.0,
+   "f_chain_sd": null
+  }
+ },
+ "trend_vs_T": {
+  "f_in05": {
+   "slope_per_100K": -0.0201,
+   "p2.5": -0.0201,
+   "p97.5": -0.0201
+  },
+  "f_sub": {
+   "slope_per_100K": -0.0335,
+   "p2.5": -0.0335,
+   "p97.5": -0.0335
+  },
+  "f_cn6": {
+   "slope_per_100K": -0.0524,
+   "p2.5": -0.0524,
+   "p97.5": -0.0524
+  },
+  "depth": {
+   "slope_per_100K": 0.0572,
+   "p2.5": 0.0572,
+   "p97.5": 0.0572
+  },
+  "f_chain": {
+   "slope_per_100K": 0.0,
+   "p2.5": 0.0,
+   "p97.5": 0.0
+  }
+ }
+}

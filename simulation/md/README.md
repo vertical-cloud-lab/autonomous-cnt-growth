@@ -9,7 +9,7 @@ asks for three things, in order:
 
 Everything here is simulation. None of it has been checked against this instrument's measurements.
 
-**Status: RESULTS_STATUS**
+**Status:** <!--v:status-->runner results partial (7 runs still running or queued when this was written: A_T1073_s2, A_T1173_s2, A_T1173_s3, A_T973_s3, C_R7.5_T1073_s1, C_R7.5_T1073_s2, D_Cads20_T1173_s2). 4 temperature runs (set A), 0 size runs (set C) and 3 carbon-adatom runs (set D): 400 ps of production MD in sets A and C and 120 ps in set D. The supercomputer round (section 4) is ready to submit and has not run.<!--/v-->
 
 ## 1. Force-field choice
 
@@ -54,6 +54,10 @@ are in [`literature/reference_values.csv`](literature/reference_values.csv).
 | C2H4 on Fe55 (flat, best site) | eV | -1.72 (C09-vdW-DF) | -2.12 | -1.26 | n/a |
 | C2H2 on Fe55 (flat, best site) | eV | -3.58 (C09-vdW-DF) | n/a | -2.75 | n/a |
 <!-- screen:end -->
+
+C2H2 on Fe55 is n/a for Islam 2016 because its site search was stopped for time. The best of the 21 sites
+it had tried was −2.25 eV (read from the live log, which was not kept), against −3.58 eV from C09-vdW-DF.
+The search was unfinished, so a stronger site may exist; the value is not used anywhere below.
 
 Rejected:
 - Shabnam 2019 (`2019X1`) has its Fe-C and Fe-H σ-bond energies set to zero.
@@ -192,10 +196,10 @@ of a straight-line fit of total energy against time
     its set point.
   - Stage 1 equilibrates the bare particle for 5 ps with the gas held still. Stage 2 releases the gas
     for 60 or 100 ps.
-  - The mean Fe and gas temperatures are within 0.3 % of the set point in every run (table below).
+  - The mean Fe and gas temperatures are within <!--v:Tdev-->0.3 %<!--/v--> of the set point in every run (table below).
 - **Run settings:** time step 0.25 fs and QEq tolerance 1e-6 (section 2). Temperatures 973, 1073 and
-  1173 K (700, 800 and 900 °C) bracket BYU's 750 °C. There are three seeds per temperature; a seed sets
-  both the gas placement and the velocities.
+  1173 K (700, 800 and 900 °C) bracket BYU's 750 °C. There are <!--v:seeds_text-->two seeds at 973 K and one seed at 1073 and 1173 K<!--/v-->; a seed
+  sets both the gas placement and the velocities.
 - **Classification** ([`runner/analyze.py`](runner/analyze.py), one frame every 0.25 ps):
   - A C is **bound** if its C cluster touches Fe (C-Fe under 2.3 Å).
   - It is **dissolved** if it is bound, more than 0.5 Å inside the convex hull of the Fe atoms, and has
@@ -227,7 +231,11 @@ of a straight-line fit of total energy against time
 
 | T (K) | Seeds | Inside the hull by > 0.5 Å | Deeper than 1.0 Å (subsurface) | 6 or more Fe neighbors | Mean depth (Å) | In C chains of 3 or more |
 |---|---|---|---|---|---|---|
+| 973 | 1 | 0.16 | 0.08 | 0.38 | -0.34 | 0.00 |
+| 1073 | 1 | 0.23 | 0.07 | 0.39 | -0.31 | 0.00 |
 | 1173 | 1 | 0.12 | 0.01 | 0.27 | -0.23 | 0.00 |
+
+Change per 100 K (least-squares slope; 95 % bootstrap interval over seeds): inside by > 0.5 Å -0.020 (-0.020 to -0.020); subsurface -0.034 (-0.034 to -0.034); 6 or more Fe neighbors -0.052 (-0.052 to -0.052); mean depth (Å) +0.057 (+0.057 to +0.057); C chains +0.000 (+0.000 to +0.000).
 <!-- tables:end -->
 
 ![Time series by temperature](runner/out/fig_timeseries_T.png)
@@ -245,28 +253,27 @@ gas, blue on the surface and orange when dissolved. The last frame is
 
 **What the trends say** (uncertainties are the spread over seeds; the tables above give every value):
 
-1. **Adsorption is fast and does not depend on temperature.** About half of the carbon is bound
-   within 10 ps at every temperature, and 89 to 95 % by 60 ps. The apparent activation energy of the
-   first-10-ps uptake is ⟨Ea_uptake⟩, zero within the seed spread: at 100 bar each C2H4 sticks
-   on its first few contacts.
+1. **Adsorption is fast and hardly depends on temperature.** By 10 ps, <!--v:f10-->37 to 48 %<!--/v--> of the carbon is bound
+   at every temperature, and by 60 ps, <!--v:fb60-->89 to 95 %<!--/v-->. The apparent activation energy of the first-10-ps
+   uptake is <!--v:Ea_uptake-->−0.06 eV (95 % interval −0.10 to −0.01 eV), slightly negative<!--/v-->: at 100 bar each C2H4 sticks on its first few contacts.
 2. **C-H scission rises weakly with temperature.** The fraction of C-H bonds broken by 60 ps goes from
-   ⟨fCH_973⟩ at 973 K to ⟨fCH_1173⟩ at 1173 K, an apparent activation energy of ⟨Ea_CH⟩. The H moves onto
-   the Fe (⟨H_on_Fe⟩ H atoms on a 65-atom particle by 60 ps), and almost none leaves as H2 (net
-   change within ±⟨dH2⟩ molecules). By 60 ps, the particle is covered with C2Hx fragments and H.
+   <!--v:fCH_973-->0.41 ± 0.06 (two seeds)<!--/v--> at 973 K to <!--v:fCH_1173-->0.50 (one seed)<!--/v--> at 1173 K, an apparent activation energy of <!--v:Ea_CH-->0.10 eV (95 % interval 0.05 to 0.15 eV)<!--/v-->. The H moves onto
+   the Fe (<!--v:H_on_Fe-->44 to 52<!--/v--> H atoms on a 65-atom particle by 60 ps), and almost none leaves as H2 (the net
+   change in H2 molecules is between <!--v:dH2-->−1.0 and +0.8<!--/v--> in every run, against 20 at the start). By 60 ps, the particle is covered with C2Hx fragments and H.
 3. **No C-C bond breaks and no carbon dissolves within 60 to 100 ps** at any temperature. Every
    bound C still has a C partner, and none is more than 0.5 Å inside the particle. Full
    dehydrogenation and C-C scission, the steps that free carbon to enter the particle, take longer than
    100 ps here.
 4. **Bare carbon stays in the surface layer (set D).** 20 C adatoms settle into surface hollows
-   within about 5 ps, at a mean depth of ⟨depth⟩ Å, with ⟨fcn6⟩ of them in sites with six or more Fe
-   neighbors. In 40 ps, ⟨fsub⟩ of them go a full Fe interlayer down (deeper than 1.0 Å), and none
-   form C chains. Trend with temperature: ⟨D_trend⟩.
+   within about 5 ps, at a mean depth of <!--v:depth-->−0.34 to −0.23<!--/v--> Å (negative is inside the Fe hull), with <!--v:fcn6-->27 to 39 %<!--/v--> of
+   them in sites with six or more Fe neighbors. In 40 ps, <!--v:fsub-->1 to 8 %<!--/v--> of them go a full Fe interlayer down (deeper than 1.0 Å), and none
+   form C chains. Trend with temperature: <!--v:D_trend-->the subsurface fraction: falls (−0.034 per 100 K, 95 % interval −0.034 to −0.034); the fraction more than 0.5 Å inside: falls (−0.020 per 100 K, 95 % interval −0.020 to −0.020); the fraction with six or more Fe neighbors: falls (−0.052 per 100 K, 95 % interval −0.052 to −0.052); the mean depth: carbon sits shallower (0.057 Å per 100 K, 95 % interval 0.057 to 0.057) (1 seeds per temperature)<!--/v-->.
 5. **Particle size (Fe169 against Fe65 at 1073 K).** ⟨size_text⟩
 6. **Against experiment.** Measured apparent activation energies for ethylene on Fe are 0.25 to 0.8
    eV in laser-heated growth, where adsorption, dissociation or surface diffusion limits the rate
    (van de Burgt et al. 2014). For thermal-CVD forests they are 1.0 to 2.8 eV, including the 2.8 to 1.0
    eV of Chen, Davis et al. 2015 ([`literature/survey.md`](literature/survey.md), section D). The steps
-   this MD resolves have 0 to ⟨Ea_CH_hi⟩ eV, so they are not what limits growth. What limits it lies in
+   this MD resolves have 0 to <!--v:Ea_CH_hi-->0.16<!--/v--> eV, so they are not what limits growth. What limits it lies in
    steps the MD does not reach in 100 ps (C-C scission, full dehydrogenation, carbon entering the
    particle) or in gas-phase chemistry, which the MD leaves out.
 
@@ -288,9 +295,10 @@ See [`../orc/reaxff-fe-ethylene/README.md`](../orc/reaxff-fe-ethylene/README.md)
     deactivation from supply limits stays with the instrument's own measurements (height and mass of
     the same forest, SQ-01's `only_this_instrument`).
 - **REQ-302 (independent gas preheat).** The MD's surface steps have apparent activation energies of 0
-  to about 0.1 eV, while forests give 1.0 to 2.8 eV. The large measured values must therefore come
-  from slower steps or from gas-phase chemistry; Meshot et al. 2009 saw the measured value move from
-  1.0 to 1.9 eV with the preheat temperature. This is consistent with REQ-302's reason for a
+  to <!--v:Ea_CH_hi-->0.16<!--/v--> eV (upper end of the 95 % intervals), while forests give 1.0 to 2.8 eV. The large measured values must therefore come
+  from slower steps or from gas-phase chemistry. Meshot et al. 2009 saw the measured value rise from
+  1.0 to 1.9 eV as the preheat temperature went from 980 to 1120 °C (as tabulated by Kharlamova 2017,
+  Table 3, p. 846; [`literature/references.md`](literature/references.md)). This is consistent with REQ-302's reason for a
   separately controlled preheater, which lets the instrument tell gas-phase from surface kinetics,
   but it does not test it: the MD has no gas-phase chemistry.
 - **Open question 14 in `docs/overview.md` (is an MD aim worth it?).** The evidence supports the
@@ -327,8 +335,9 @@ python h_sites.py         --ffield $FF --label islam2016 --a0 $A0 --out out/isla
 python validation_table.py                                     # -> out/validation_table.md and .csv
 cd ../convergence && python run_convergence.py --lmp ~/venv-md/bin/lmp --py ~/venv-md/bin/python --ffield ../$FF   # 15 min
 cd ../runner
-# sets A (973, 1073, 1173 K), C (Fe169) and D (C adatoms); run 8 ran A seeds 1-2 at 100 ps and the
-# rest at 60 ps (--ps 60), D at 40 ps, 3 seeds each; B (H2) and A seed 4 were left to ORC for time
+# sets A (973, 1073, 1173 K), C (Fe169) and D (C adatoms). Run 8 ran A_T973_s1, A_T973_s2, A_T1073_s1
+# and A_T1173_s1 at 100 ps and the rest at 60 ps (--ps 60), D at 40 ps; A_T1073_s3, A seed 4 and
+# set B (H2) were left to ORC for time (their out/ folders hold a 'skipped' done.json)
 python run_matrix.py --lmp ~/venv-md/bin/lmp --py ~/venv-md/bin/python --ffield ../$FF \
     --work /tmp/md_runs --workers 4 --only A,C,D                # about 4 h on 4 cores
 python analyze.py --work /tmp/md_runs                          # 5 s per run
@@ -353,6 +362,6 @@ The other screened sets run the same way with their file names (see `fetch_ffiel
 | `bench/` | Screening, second pass, C hop (pinned path, drag, NEB that did not converge), Zou 2012 test cases, H sites, validation table; outputs in `bench/out/` |
 | `convergence/` | Time step and QEq tolerance (NVE drift on a reacting state) |
 | `runner/` | Production queue, analysis, summaries, report tables, figures, movie; per-run outputs in `runner/out/<case>/` |
-| `fill_readme.py` | Copies the generated tables into this README |
+| `fill_readme.py` | Copies the generated tables, and the numbers quoted in the text, into this README and `HANDOFF.md` |
 | `HANDOFF.md` | Changes for other folders (plan, ORC hand-off, risks, overview, run 11's table) |
 | `../orc/reaxff-fe-ethylene/` | Supercomputer jobs (84 tasks of 1 ns, about 440 core-hours), smoke case, results collector, README with what ORC needs |

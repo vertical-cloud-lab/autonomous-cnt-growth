@@ -113,9 +113,9 @@ def main():
                          "ytick.color": "#666666", "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.6})
     tg = np.linspace(0, a.twin, 161)
     fig, axs = plt.subplots(1, 3, figsize=(13, 3.8), sharex=True)
-    for ax, key, lab in ((axs[0], "f_in05", "fraction of the 20 C inside the Fe\n(more than 0.5 Å below the surface hull)"),
-                         (axs[1], "f_cn6", "fraction with 6 or more Fe neighbors\n(octahedral-like sites)"),
-                         (axs[2], "depth", "mean depth of the C below the hull (Å)\n(negative = inside)")):
+    for ax, key, lab in ((axs[0], "f_in05", "Fraction of the 20 C inside the Fe\n(more than 0.5 Å below the surface hull)"),
+                         (axs[1], "f_cn6", "Fraction with 6 or more Fe neighbors\n(octahedral-like sites)"),
+                         (axs[2], "depth", "Mean depth of the C below the hull (Å)\n(negative = inside)")):
         for T in Ts:
             rs = [r for r in runs if r["c"]["T"] == T]
             ys = np.array([np.interp(tg, r["t"], r[key]) for r in rs])
@@ -132,11 +132,12 @@ def main():
         ax.set_title(lab, loc="left", fontsize=9.5, color="#191919")
         ax.set_xlabel("time (ps)")
         ax.margins(x=0.12)
-    axs[0].legend(frameon=False, fontsize=9, loc="upper left")
+    h, lb = axs[0].get_legend_handles_labels()
+    fig.legend(h, lb, frameon=False, fontsize=9, loc="upper left", ncol=len(lb), bbox_to_anchor=(0.01, 0.95))
     fig.suptitle("ReaxFF (Islam 2016): 20 bare C adatoms on Fe65, mean ± 1 SD over seeds (2 ps running mean). "
                  "Bulk C diffusion is too fast in this force field, so these are upper bounds.",
                  fontsize=9.5, x=0.01, ha="left", color="#191919")
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.tight_layout(rect=(0, 0, 1, 0.89))
     fig.savefig(out / "fig_dissolution_T.png", dpi=150)
     plt.close(fig)
 

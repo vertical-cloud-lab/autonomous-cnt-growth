@@ -179,13 +179,14 @@ def plot(runs, base, arr):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.ticker import MaxNLocator
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "axes.edgecolor": "#666666", "axes.labelcolor": "#191919", "xtick.color": "#666666",
                          "ytick.color": "#666666", "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.6})
     tmax = TWIN
     tg = np.linspace(0, tmax, 241)
     panels = [("C_bound", "C atoms bound to the particle (of 56)"), ("n_CH_bonds", "C-H bonds remaining (of 112)"),
-              ("C_bound_bare", "bound C atoms with no H left"), ("H_on_Fe", "H atoms on the Fe (not bonded to C or H)")]
+              ("C_bound_bare", "Bound C atoms with no H left"), ("H_on_Fe", "H atoms on the Fe (not bonded to C or H)")]
     fig, axs = plt.subplots(2, 2, figsize=(10, 7), sharex=True)
     for ax, (k, lab) in zip(axs.flat, panels):
         Ts = sorted({r["c"]["T"] for r in base})
@@ -206,6 +207,7 @@ def plot(runs, base, arr):
             ax.annotate(f"{T} K", (tg[-1], y), xytext=(4, 0), textcoords="offset points", va="center",
                         color="#191919", fontsize=9, annotation_clip=False)
         ax.set_title(lab, loc="left", fontsize=10, color="#191919")
+        ax.yaxis.set_major_locator(MaxNLocator(integer=True))
         ax.margins(x=0.08)
     for ax in axs[1]:
         ax.set_xlabel("time after the gas is released (ps)")
@@ -245,8 +247,14 @@ def plot(runs, base, arr):
             ax.yaxis.set_major_formatter(FormatStrFormatter("%g"))
             ax.yaxis.set_minor_formatter(FormatStrFormatter(""))
             ax.set_title(f"{names[k]}\nEa = {a['Ea_eV']:.2f} eV (68 %: {a['Ea_p16_eV']:.2f} to {a['Ea_p84_eV']:.2f})",
-                         loc="left", fontsize=9, color="#191919")
+                         loc="left", fontsize=9, color="#191919", pad=16)
             ax.set_xlabel("1000 / T (1/K)")
+            ax.margins(x=0.08)
+            top = ax.secondary_xaxis("top", functions=(lambda x: 1000 / np.maximum(x, 1e-9),
+                                                       lambda t: 1000 / np.maximum(t, 1e-9)))
+            top.set_xticks(sorted(set(Tb)))
+            top.set_xticklabels([f"{t} K" for t in sorted(set(Tb))], fontsize=8, color="#666666")
+            top.tick_params(length=2)
         fig.tight_layout()
         fig.savefig(OUT / "fig_arrhenius.png", dpi=150)
         plt.close(fig)
