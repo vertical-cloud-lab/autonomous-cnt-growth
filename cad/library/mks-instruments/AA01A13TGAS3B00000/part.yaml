@@ -11,7 +11,9 @@ frame: KF16 sealing face at z = 0 facing -z; port, body and connector along +z; 
   end view); +x to the right in that end view seen from behind (RUN LED at -x, ZERO button at +x)
 reconstruction_run: 13 (2026-12-10)
 cad_source:
-  vendor_step: neither MKS nor Lesker lists a 3D model for the AA01A (checked 2026-12-10)
+  vendor_step: "none offered: MKS has no STEP, DXF or other 3D file for any AA01A (checked signed in, 2026-12-11, issue 59:
+    the 3D icon is grayed for all four AA01A parts, and the part's 'Drawings' list holds only the public dimensional drawing
+    used here); Lesker lists none either (2026-12-10)"
   drawing: MKS dimensional drawing a-baratron-AA01-DIM.pdf (https://api.p1.mks.com/medias/sys_master/resources/h42/he6/9954651734046/a-baratron-AA01-DIM/a-baratron-AA01-DIM.pdf),
     the same vector drawing as Lesker's DWG-IG-a-baratron-AA01.svg and the data sheet's page 2
   own_model: build.py reconstruction(), by feature (shell, ribs, joint, rear panel, DA-15 connector, port, KF16 flange); every number below,
@@ -139,5 +141,6 @@ still_guessed:
 - the rib's inset label (photo) is not modeled; which of the two ribs carries the label is not known from the drawing
 render: render.png, made by cad/library/render_library.py
 vendor_cad:
-  terms: neither MKS nor Lesker lists a 3D model for the AA01A (checked 2026-12-10)
+  terms: 'none offered: MKS has no 3D model or DXF for any AA01A (checked signed in, 2026-12-11, issue 59); the only file on
+    the part''s Drawings list is the public dimensional drawing a-baratron-AA01-DIM.pdf (cad_source.drawing)'
   files: []

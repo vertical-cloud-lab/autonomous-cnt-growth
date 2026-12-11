@@ -8,7 +8,10 @@ bom: [design/growth/bom.csv, G46]
 units: mm
 frame: base (mounting face) at z = 0 facing -z, centered; flow along +x (IN at -x, OUT at +x); coil on top; FLOW arrow on the -y face
 cad_source:
-  vendor_step: MKS lists '248D Flow Control Valve 3D Model Files' behind an MKS sign-in; runs never sign in
+  vendor_step: "MKS offers no CAD for 0248D-10000SV itself (checked signed in, 2026-12-11, issue 59: its 2D and 3D icons are grayed
+    in the 248D table). The 248D page's '248D Flow Control Valve 3D Model Files' resource (sign-in) links MKS's own 248A file
+    with 1/4 in. tube compression fittings, 0248A_1-4TUBE.stp: cached as the closest configuration (vendor_cad). The per-variant
+    STEP of the same-body 0248D-20000SV failed twice ('There was an error downloading your model')"
   drawing: 248A/B/C instruction manual Figure 3 and Table 1 (https://api.p1.mks.com/medias/sys_master/resources/hed/h07/9952802832414/248ABCman/248ABCman.pdf,
     the same file as https://web.archive.org/web/20240518134657/https://www.idealvac.com/files/manuals/MKS-248ABCman.pdf); the figure is to scale and draws
     the 4 VCR version; MKS's 248D drawing is behind a sign-in
@@ -136,6 +139,19 @@ still_guessed:
 - coil-lead exit (248A photos), lettering size and place, orifice slot direction and the collar chamfer
 render: render.png, made by cad/library/render_library.py
 vendor_cad:
-  terms: MKS lists '248D Flow Control Valve 3D Model Files' behind an MKS sign-in; runs never sign in
-  files: []
+  terms: 'MKS Terms of Use (https://www.mks.com/terms-of-use, read 2026-12-11): ''all text, photographs, drawings, and descriptions
+    on the MKS web site are to be considered copyright material owned by MKS. Any reproduction or redistribution is prohibited
+    unless the recipient has the prior expressed, written consent of MKS.'' So the file is used for fit and fidelity checks
+    only: never committed, published or rendered.'
+  cache_note: 'Downloaded 2026-12-11 (issue 59) from the link on MKS''s "248 Flow Control Valve 3D Model Files" page, opened signed
+    in with Sterling''s mks.com account (the file URL itself answered without a sign-in), and handed to Sterling encrypted (release
+    vendor-cad-mks-20261211) for the private cnt-vendor-cad repo; until it is there, a fresh run has no copy and build(''auto'')
+    keeps the reconstruction. Cached in cad/vendor-cache/ for fit and fidelity checks only.'
+  files:
+  - file: 0248A_1-4TUBE.stp
+    sha256: 5e0eed40f670910678e42c226206f16d6d8c2e907874d50d2080737208c4fa98
+    configuration: 'MKS 248A with 1/4 in. tube compression fittings (the STEP product is named for the 248A with MKS fitting
+      117-6762, 2015): the 248D''s predecessor, same 1/4 in. tube ends; not the exact 0248D-10000SV, which MKS offers no CAD for'
+    fidelity_only: 'the 248A, not the 248D-10000SV, and simplified: one solid with no threads, the fitting nuts drawn as plain
+      9/16 in. cylinders, a tube socket 7.9 mm deep and no coil leads, so the models keep the reconstruction'
 reconstruction_run: 13 (2026-12-10)
