@@ -1,6 +1,6 @@
 # Growth module CAD report
 
-Built by `design/growth/cad/model.py` at commit `9300cd5` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
+Built by `design/growth/cad/model.py` at commit `d436ca3` (the commit before these outputs). Concept model: bought parts are envelopes from listed dimensions or agent-proposed until vendor drawings replace them (README section 7). Units: mm.
 
 | Part | Material | Volume (cm3) | Mass (g) | BOM line | Assembly step |
 |---|---|---|---|---|---|
@@ -64,7 +64,7 @@ Built by `design/growth/cad/model.py` at commit `9300cd5` (the commit before the
 | pump_valve | aluminum | 626.8 | not modeled | G39 | 15 |
 | pump_valve_solenoid | aluminum | 34.8 | not modeled | G41 | 15 |
 | drop_reducer | stainless 304 | 14.7 | 118 | G47 | 15 |
-| pump | envelope | 6328.4 | not modeled | G40 | 3 |
+| pump | envelope | 6328.9 | not modeled | G40 | 3 |
 | pump_reducer | stainless 304 | 8.4 | 68 | G111 | 15 |
 | exhaust_line | stainless 304 | 40.7 | 325 | G23 | 15 |
 | hw_exhaust_kf | stainless 304 | 148.0 | 1184 | G49; G114 | 15 |
@@ -93,8 +93,9 @@ Built by `design/growth/cad/model.py` at commit `9300cd5` (the commit before the
 | breakers | envelope | 404.3 | not modeled | G80c | 3 |
 | psu_24v | envelope | 443.1 | not modeled | G82 | 3 |
 | terminal_blocks | envelope | 215.4 | not modeled | G80e | 3 |
-| limit_controllers | envelope | 271.8 | not modeled | G83 | 3 |
-| heater_supply | envelope | 2046.1 | not modeled | G84 | 3 |
+| limit_controllers | envelope | 249.5 | not modeled | G83 | 3 |
+| limit_controller_adapters | envelope | 22.3 | not modeled | G83 | 3 |
+| heater_supply | envelope | 2046.0 | not modeled | G84 | 3 |
 | daq | envelope | 371.1 | not modeled | G81 | 3 |
 | daq_screws | stainless 18-8 | 0.5 | not modeled | G81a | 3 |
 | gas_manual_valves | 316 SS, blue handle | 331.7 | not modeled | G87 | 16 |
@@ -126,7 +127,7 @@ Built by `design/growth/cad/model.py` at commit `9300cd5` (the commit before the
 | screws_m5x18 | 18-8 SS | 2.0 | not modeled | G97 | 17 |
 | screws_832 | 18-8 SS | 3.3 | not modeled | G98 | 16 |
 | screws_m5x16 | 18-8 SS | 1.1 | not modeled | G58 | 16 |
-| nuts_m5 | 18-8 SS | 0.3 | not modeled | G79 | 16 |
+| nuts_m5 | 18-8 SS | 0.4 | not modeled | G79 | 16 |
 | gas_brackets_deck | aluminum 6061 | 45.8 | 124 | G94 | 17 |
 | screws_m5x12_deck | 18-8 SS | 1.8 | not modeled | G99 | 17 |
 | gas_spacers_mfc | aluminum 6061 | 88.2 | 238 | G77 | 16 |
@@ -137,7 +138,7 @@ Built by `design/growth/cad/model.py` at commit `9300cd5` (the commit before the
 
 | Check | Result | Detail |
 |---|---|---|
-| interference, run configuration (all pairs) | pass | 8778 pairs; no overlap |
+| interference, run configuration (all pairs) | pass | 8911 pairs; no overlap |
 | robot load path: no collision (41 positions, gate open) | pass | clear |
 | robot load path: minimum clearance in transit | pass | 3.7 mm (fork_envelope to heater_body at t=0.80); limit 3.0 mm |
 | gate valve: open gate clears the bore | pass | gate/carrier overlap 0.000 mm3 |
@@ -158,7 +159,7 @@ Built by `design/growth/cad/model.py` at commit `9300cd5` (the commit before the
 | frame: rail lengths are McMaster cut steps (0.25 cm) | pass | 27 rails |
 | Params agree with the library parts (cross, adapters, nipple, pump, stage frame) | pass | 9 numbers agree |
 | exhaust bellows: route as long as the hose, no bend tighter than MH-QF-B24's single static bend | pass | tightest centerline radius 104.1 mm, limit 81.0 (Leybold DN25 rule; 121.0 for repeated flexing); 609.6 mm along the route for the 609.6 mm hose (neither stretched nor compressed), bow 34.4 mm, drop 545.4, offset 162.1 |
-| pump exhaust: 80 mm in front of the hose barb free for its hose (16 mm) | pass | barb tip at (175.0, 197.2, -851.2) pointing (0, 1, 0); clear |
+| pump exhaust: 80 mm in front of the hose barb free for its hose (16 mm) | pass | barb tip at (175.0, 199.8, -851.2) pointing (0, 1, 0); clear |
 | convection gauge DE-9P: 45 mm in front of it free for the plug (30 mm) | pass | clear |
 | gate valve position-switch cables and plugs (AGV0250PVIF part='connectors') clear | pass | clear |
 | MFC DB-9 hood and cable bend room, 60 mm (5 MFCs) | pass | clear |

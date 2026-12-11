@@ -40,6 +40,7 @@ Time: not estimated until a build has been timed.
 | B3 | DAQ, LabJack T7 | 1 | G81 |
 | B4 | 24 V DC DIN-rail supply, Mean Well HDR-150-24 | 1 | G82 |
 | B5 | Over-temperature limit controller, Omron E5CC-QX2ASM-800 | 2 | G83 |
+| B106 | Mounting adapter for the E5CC (in the controller's box) | 0 | G83 |
 | B6 | Heater power supply, TDK-Lambda Z20-10-U | 1 | G84 |
 | B7 | Safety contactor, WEG CWBS12-33-30C03 | 4 | G85 |
 | B8 | 6-way cross, 4.5 in. CF, Lesker C6-0450 | 1 | G10 |
@@ -209,11 +210,11 @@ Lower the two shelf plates over the legs (notches at the legs, seam over the cro
 
 ![Step 3](img/step03.png)
 
-**Parts:** B72 x2, H70 x4, B2 x1, H73 x0, H81 x1, B80 x1, B81 x1, B7 x4, B82 x1, B83 x1, B4 x1, B84 x1, B85 x1, B86 x1, B87 x1, B5 x2, B1 x1, B6 x1, B3 x1, H80 x1
+**Parts:** B72 x2, H70 x4, B2 x1, H73 x0, H81 x1, B80 x1, B81 x1, B7 x4, B82 x1, B83 x1, B4 x1, B84 x1, B85 x1, B86 x1, B87 x1, B5 x2, B106 x0, B1 x1, B6 x1, B3 x1, H80 x1
 
 **Tools:** 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 4 mm hex key, ball end (M6 button head), 2.5 mm hex key (M4 button head), 2.5 mm hex key (M4 button head)
 
-Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (436.6 mm apart, the feet's 17.19 in. hole pitch) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers into the door cutouts from the front and clamp them from behind. Lower the pump (exhaust end toward the back, NW16 inlet right of its centerline), the heater supply and the DAQ onto the right shelf plate (the deck is not on yet) and screw the DAQ down with two M4 x 10.
+Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (436.6 mm apart, the feet's 17.19 in. hole pitch) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers (packing on) into the door's 45 mm cutouts from the front, then slide each one's mounting adapter over its body from behind (it cannot pass the cutout) and tighten its two screws until the bezel seats. Lower the pump (exhaust end toward the back, NW16 inlet right of its centerline), the heater supply and the DAQ onto the right shelf plate (the deck is not on yet) and screw the DAQ down with two M4 x 10.
 
 - [ ] **Check:** Pump NW16 inlet 150 mm toward -X and 60 mm toward +Y (the back) of the deck hole's axis, so the bellows runs as a gentle S with no bend tighter than 81 mm radius; 14 mm between the pump's front end and the DAQ
 - [ ] **Check:** Enclosure feet flat on the rail faces, washers under every head; open the door to 90 deg and check it clears the front-left leg
