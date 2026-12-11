@@ -504,14 +504,16 @@ def main():
 
     q2_at_950 = scale2("c950")
     q2_at_750 = scale2("c750")
-    p950_corr = (r1["c950"]["result"]["energy_W"]["heater"] - q_gas1_lo_950 + q2_at_950)
-    p750_corr = (r1["c750"]["result"]["energy_W"]["heater"] - q_gas1_lo_A + q2_at_750)
-
-    # the same correction at the 1100 and 1200 C set points (no Raithby-Hollands case there: run 1's own gas
-    # share is the 950 C lower bound scaled by the button's (T - 42 C)^1.25), then a 950 C substrate (REQ-301 top)
+    # run 1's own gas share in H2/Ar 60/40: the 950 C lower bound, scaled to other set points by the button's
+    # (T - 42 C)^1.25 (its only other Raithby-Hollands case, at 750 C, is in BYU A)
     def gas1_lo(case):
         b, b0 = r1[case]["result"]["BUTTON"]["mean"], r1["c950"]["result"]["BUTTON"]["mean"]
         return q_gas1_lo_950 * ((b - Tg2) / (b0 - Tg2)) ** 1.25
+
+    p950_corr = (r1["c950"]["result"]["energy_W"]["heater"] - q_gas1_lo_950 + q2_at_950)
+    p750_corr = (r1["c750"]["result"]["energy_W"]["heater"] - gas1_lo("c750") + q2_at_750)
+
+    # the same correction at the 1100 and 1200 C set points, then a 950 C substrate (REQ-301 top)
 
     hi = ("c950", "c1100", "c1200")
     sub_hi = [r1[k]["result"]["substrate"]["center"] for k in hi]
@@ -541,7 +543,8 @@ def main():
         "no", f"Run 1 should move. Its stagnant-gas model (+{rh950:.1f} W for convection at 950 C) cannot carry the "
               f"plume run 2 resolves (mesh +-1.5 %). Run 2's per-part heat scaled to run 1's part temperatures, "
               f"(T - 42 C)^1.25: {q2_at_750:.0f} W at the 750 C set point and {q2_at_950:.0f} W at 950 C. "
-              f"Corrected heater power = run 1's power - its gas share (>= {q_gas1_lo_A:.0f} / {q_gas1_lo_950:.0f} W) + that: "
+              f"Corrected heater power = run 1's power - its own gas share (H2/Ar, >= {gas1_lo('c750'):.0f} / "
+              f"{q_gas1_lo_950:.0f} W) + that: "
               f"about {p750_corr:.0f} W at 750 C and {p950_corr:.0f} W at 950 C (against 82 and 124 W). At a fixed "
               "set point this is an upper estimate (the carrier and coupon would run cooler); holding the substrate "
               "temperature instead needs a higher set point and more power.")
@@ -610,13 +613,19 @@ def main():
         V(T_win2 - 273.15, "C", src_win2, "sim", "fixed"),
         "no (small effect)", "Affects only the purge study's near-window buoyancy; the purged-sleeve verdict "
                              "(below 1e-6) has decades of margin.")
+    sl1 = next(x for x in jload(f"{R1}/out/handcalc/handcalc.json")["stage_loss"]
+               if x["gas"].startswith("BYU growth A") and x["lo"]["T_C"] == 750)["lo"]
+    T_wall_hc1, src_Twall_hc1 = prose(f"{R1}/handcalc.py", r"T_wall: float = ([\d.]+)")
+    q_hc1, A_hc1 = sl1["q_gas"], sl1["A_cm2"]
+    h_hc1 = q_hc1 / (A_hc1 * 1e-4 * (750.0 + 273.15 - T_wall_hc1))
+    hand("run1_handcalc_stage_to_gas_750C_byuA", q_gas_W=q_hc1, area_cm2=A_hc1, T_wall_K=T_wall_hc1, h_W_m2K=h_hc1)
     row("B", "Film coefficient on the coupon top (referred to the 42 C inlet gas)",
         V(None, "", ref(f"{R1}/README.md", r"The gas is a meshed, conducting, radiatively transparent solid"), "sim",
           "run 1 uses gas conduction, not a film coefficient"),
         V(h_coupon2, "W/m2K", htc2, "sim", f"face mean; carrier {h_carrier2:.1f} W/m2K"),
-        "n/a", "Run 1's hand calculation (`out/handcalc/handcalc.json`, stage_loss) implies "
-               f"{jload(f'{R1}/out/handcalc/handcalc.json')['stage_loss'][1]['lo']['q_gas'] / (jload(f'{R1}/out/handcalc/handcalc.json')['stage_loss'][1]['lo']['A_cm2'] * 1e-4 * (750 - 47)):.0f} "
-               "W/m2K for the whole stage at 750 C in BYU A (with Raithby-Hollands): the same size as run 2's. "
+        "n/a", f"Run 1's hand calculation (`{R1}/out/handcalc/handcalc.json`, stage_loss) puts {q_hc1:.0f} W into "
+               f"the gas at 750 C in BYU A (with Raithby-Hollands, walls at {T_wall_hc1 - 273.15:.0f} C, "
+               f"`{src_Twall_hc1}`), {h_hc1:.0f} W/m2K over its {A_hc1:.0f} cm2: the same size as run 2's. "
                "Run 1's FEA uses neither, which is row 1's gap.", diff="n/a")
     row("B", "KF O-ring on the quartz tube",
         V(r1["c950"]["result"]["seals"]["tube_oring"], "C", r1_src(c950, "seals", "tube_oring"), "sim",

@@ -293,7 +293,7 @@
      },
      "diff": "+97.5 W (+677 %)",
      "within": "no",
-     "verdict": "Run 1 should move. Its stagnant-gas model (+6.4 W for convection at 950 C) cannot carry the plume run 2 resolves (mesh +-1.5 %). Run 2's per-part heat scaled to run 1's part temperatures, (T - 42 C)^1.25: 88 W at the 750 C set point and 115 W at 950 C. Corrected heater power = run 1's power - its gas share (>= 14 / 18 W) + that: about 156 W at 750 C and 221 W at 950 C (against 82 and 124 W). At a fixed set point this is an upper estimate (the carrier and coupon would run cooler); holding the substrate temperature instead needs a higher set point and more power."
+     "verdict": "Run 1 should move. Its stagnant-gas model (+6.4 W for convection at 950 C) cannot carry the plume run 2 resolves (mesh +-1.5 %). Run 2's per-part heat scaled to run 1's part temperatures, (T - 42 C)^1.25: 88 W at the 750 C set point and 115 W at 950 C. Corrected heater power = run 1's power - its own gas share (H2/Ar, >= 14 / 18 W) + that: about 156 W at 750 C and 221 W at 950 C (against 82 and 124 W). At a fixed set point this is an upper estimate (the carrier and coupon would run cooler); holding the substrate temperature instead needs a higher set point and more power."
     },
     {
      "quantity": "Heater button for a 750 C coupon",
@@ -473,7 +473,7 @@
      },
      "diff": "n/a",
      "within": "n/a",
-     "verdict": "Run 1's hand calculation (`out/handcalc/handcalc.json`, stage_loss) implies 27 W/m2K for the whole stage at 750 C in BYU A (with Raithby-Hollands): the same size as run 2's. Run 1's FEA uses neither, which is row 1's gap."
+     "verdict": "Run 1's hand calculation (`simulation/thermal-fea/out/handcalc/handcalc.json`, stage_loss) puts 69 W into the gas at 750 C in BYU A (with Raithby-Hollands, walls at 47 C, `simulation/thermal-fea/handcalc.py:115`), 27 W/m2K over its 36 cm2: the same size as run 2's. Run 1's FEA uses neither, which is row 1's gap."
     },
     {
      "quantity": "KF O-ring on the quartz tube",
@@ -1296,7 +1296,7 @@
    "run1_gas_share_lower_bound_950_W": 18.100427987131358,
    "run1_gas_share_lower_bound_750_byuA_W": 14.404110390515317,
    "run1_heater_if_run2_convection_950_W": 221.1835592548821,
-   "run1_heater_if_run2_convection_750_W": 155.5904454086031,
+   "run1_heater_if_run2_convection_750_W": 156.43535913599698,
    "run1_set_point_for_950C_substrate_C": 1192.3836389280677,
    "run1_heater_for_950C_substrate_W": 191.39700987306065,
    "run1_heater_if_run2_convection_950C_substrate_W": 317.4789462874185,
@@ -1306,9 +1306,15 @@
     "1100": 278.17194226159893,
     "1200": 320.7195237185548
    },
-   "run1_heater_if_run2_convection_750C_substrate_W": 207.83150903421605,
-   "current_750C_substrate_A": 16.54163919156984,
+   "run1_heater_if_run2_convection_750C_substrate_W": 208.0034985901126,
+   "current_750C_substrate_A": 16.548482236801807,
    "current_950C_substrate_A": 18.082625210818506
+  },
+  "run1_handcalc_stage_to_gas_750C_byuA": {
+   "q_gas_W": 69.38594561943967,
+   "area_cm2": 36.355797574734034,
+   "T_wall_K": 320.0,
+   "h_W_m2K": 27.142500447178236
   },
   "coil_share_run1_950": {
    "bare": 0.5513988551156979,
