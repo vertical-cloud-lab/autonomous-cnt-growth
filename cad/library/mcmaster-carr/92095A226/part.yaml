@@ -16,14 +16,39 @@ vendor_cad:
     blocked-site-search browser: open the product page, the viewer loads the file).
   cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
   files:
-    - {file: "92095A226.step", sha256: 310bf3f9f04476d2422b69ec99ca4f4922db1313a5448f89a61361de36390865, to_part_frame: {translate: [0.0, 0.0, -6.0]}}
+    - {file: "92095A226.step", sha256: 310bf3f9f04476d2422b69ec99ca4f4922db1313a5448f89a61361de36390865, to_part_frame: {rotate: [{axis: [0, 0, 1], deg: 90}], translate: [0.0, 0.0, -6.0]}}
 reconstruction:
   - {feature: "head diameter x height", value_mm: "10.5 x 3.3", source: "McMaster listing table", confidence: high}
   - {feature: "length under the head", value_mm: "12", source: "McMaster listing table", confidence: high}
   - {feature: "hex socket", value_mm: "4 across flats", source: "ISO 7380", confidence: high}
+  - {feature: "head rim, dome and flat top", value_mm: "0.495 high rim, then a sphere to a 6.0 dia flat top", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "socket depth and mouth", value_mm: "2.31 deep to a flat floor; 90 deg countersink to the hex corners", source: "McMaster's STEP, measured (issue 48)", confidence: high}
+  - {feature: "point chamfer", value_mm: "0.75 x 45 deg", source: "McMaster's STEP, measured (issue 48)", confidence: high}
   - {feature: "thread", value_mm: "6 dia cylinder (major diameter; thread form not drawn)", source: "agent convention, so tapped holes drawn at major diameter touch without overlap", confidence: high}
 family: one builder (this folder) draws 92095A226 (M6 x 12), 92095A240 (M6 x 20) and 92095A242 (M6 x 25)
 datums:
   bearing_face: {origin: [0, 0, 0], normal: [0, 0, -1]}
   tip: {origin: [0, 0, -12]}
   drive: {origin: [0, 0, 3.3], hex_af: 4, axis: [0, 0, -1]}
+fidelity:
+  exceptions:
+    - gates: [surface, volume]
+      face_types: [bspline]
+      region: [-3.1, 3.1, -3.1, 3.1, -12.01, 0.01]
+      what: the thread on the shank
+      kind: cosmetic
+      reason: McMaster's STEP draws the thread form as helical B-spline flanks; the model draws the shank at the major diameter, so the file's flanks sit up to a thread depth inside ours and its volume is smaller by the thread's grooves (the head and the neck above the thread match the file's volume)
+    - gates: [mating, surface]
+      kinds: [cylinder]
+      d_range: [4.6, 4.8]
+      face_types: [cylinder]
+      region: [-2.4, 2.4, -2.4, 2.4, -12.01, -1.0]
+      what: the thread's root (minor diameter)
+      kind: cosmetic
+      reason: McMaster's STEP draws the thread's root as a cylinder at the minor diameter between the flanks; the model draws no thread form
+    - gates: [surface]
+      face_types: [cone]
+      region: [-3.1, 3.1, -3.1, 3.1, -1.2, -0.45]
+      what: the thread's run-out cone under the head
+      kind: cosmetic
+      reason: McMaster's STEP starts the thread with a conical run-out just under the head, inside the major-diameter shank the model draws
