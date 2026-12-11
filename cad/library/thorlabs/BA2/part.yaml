@@ -13,13 +13,13 @@ vendor_cad:
       url: https://media.thorlabs.com/globalassets/items/b/ba/ba2/ba2/0080-e0w.step
       sha256: 6c50cec00468edabf7ba6018821b567df32c1ab38258ed23cd30bd45235f2f3f
       bytes: 1039672
-      to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}], translate: [49.063, 0.575, -2.538]}
+      to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}], translate: [49.063, 0.5746, -2.5258]}
   drawing: {url: "https://media.thorlabs.com/globalassets/items/b/ba/ba2/ba2/0080-e0w.pdf"}
 reconstruction:
-  - {feature: "plate", value_mm: "76.2 x 50.8 x 9.5", source: "Thorlabs drawing BA2 rev I", confidence: "high"}
-  - {feature: "three 1/4 in. (M6) counterbored holes on the center line", value_mm: "12.7 apart", source: "Thorlabs drawing BA2", confidence: "high"}
-  - {feature: "two 1/4 in. cap-screw clearance slots", value_mm: "at x = +/-25.4, 31.8 long", source: "Thorlabs drawing BA2", confidence: "high"}
-  - {feature: "counterbore size", value_mm: "11.1 dia x 6.4", source: "agent-assumed (standard 1/4-20 socket head)", confidence: "low"}
+  - {feature: "plate", value_mm: "76.2 x 50.8 x 9.525 (3/8 in.)", source: "Thorlabs drawing BA2 rev I; thickness Thorlabs' STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "three 1/4 in. (M6) holes on the center line, counterbored from the bottom", value_mm: "12.7 apart; 6.731 thru, counterbore 10.312 dia x 6.858 deep", source: "Thorlabs drawing BA2; sizes Thorlabs' STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "two 1/4 in. cap-screw clearance slots", value_mm: "at x = +/-25.4, 6.731 wide, end centers 31.75 apart", source: "Thorlabs drawing BA2; sizes Thorlabs' STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "relief across the bottom (the base sits on its two ends); the top face is flat", value_mm: "|x| < 12.7, 0.381 deep", source: "Thorlabs' STEP, measured (issue 48); replaces two top grooves misread from the drawing", confidence: "high"}
 datums:
   bottom: {origin: [0, 0, 0], normal: [0, 0, -1], slots: 'two 1/4-20 cap screws into the deck at x = +/-25.4', mates: 'growth deck (1/4-20 tapped holes; see design/in-situ/cad/out/report.md)'}
-  top: {origin: [0, 0, 9.5], normal: [0, 0, 1], holes: '1/4 in. counterbored thru at y = 0, +/-12.7', mates: 'thorlabs/PH6 bottom'}
+  top: {origin: [0, 0, 9.525], normal: [0, 0, 1], holes: '1/4 in. counterbored thru at y = 0, +/-12.7', mates: 'thorlabs/PH6 bottom'}
