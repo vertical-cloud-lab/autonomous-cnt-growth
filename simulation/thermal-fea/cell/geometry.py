@@ -45,6 +45,10 @@ TEE_RI = TEE_RO - 1.65
 TUBE_RO, TUBE_RI, TUBE_GAP = 12.5, 10.25, 10.0
 # stage: HeatWave 102746-01 on Accu-Glass 100800 (stage.py StageParams; heating surface at z = -12)
 Z_FACE = -12.0
+# design variant (run 1): a loose fused-silica heat-shield disc in the viewport arm, in front of the Kodial glass. A
+# standard 2 in. window (50.8 mm, 3 mm thick; agent-proposed size), held by tabs (not drawn, so it floats); its
+# vacuum-side face is 34.6 mm in front of the glass and its rim clears the 60.2 mm bore by 4.7 mm.
+HS_R, HS_T, HS_Y0 = 25.4, 3.0, 72.0
 BTN_R, BTN_T = 25.4 / 2, 0.30 * 25.4            # 1.00 in. x 0.30 in. (-01)
 REC_R, REC_D = 18.3 / 2, 1.35                   # recessed field under the rim (part.yaml photo fit: 18.3 mm, 1.35 deep)
 STEM_R, STEM_L = 0.25 * 25.4 / 2, 1.00 * 25.4
@@ -110,7 +114,7 @@ def _box(occ, x0, x1, y0, y1, z0, z1):
     return occ.addBox(x0, y0, z0, x1 - x0, y1 - y0, z1 - z0)
 
 
-def build(with_carrier: bool = True, with_gas: bool = True, fill_recess: bool = False):
+def build(with_carrier: bool = True, with_gas: bool = True, fill_recess: bool = False, heat_shield: bool = False):
     """Create the solids in the current gmsh model. Returns {part name: [volume tags]} after fragmenting, so that
     every interface is shared (conformal mesh). fill_recess: design variant (run 1): the button's recessed field
     filled with the button's alumina (a flat top), so the carrier rests on solid material over the element."""
@@ -232,6 +236,9 @@ def build(with_carrier: bool = True, with_gas: bool = True, fill_recess: bool = 
         zs = Z_FACE + CARRIER[2]
         add("SI", _box(occ, -SUB[0] / 2, SUB[0] / 2, -SUB[1] / 2, SUB[1] / 2, zs, zs + SUB[2]))
         add("FOREST", _box(occ, -FOREST[0] / 2, FOREST[0] / 2, -FOREST[1] / 2, FOREST[1] / 2, zs + SUB[2], zs + SUB[2] + FOREST[2]))
+
+    if heat_shield:
+        add("HEAT_SHIELD", _cyl(occ, "y", HS_Y0, HS_Y0 + HS_T, HS_R))
 
     occ.synchronize()
     solids = [(3, t) for v in parts.values() for t in v]

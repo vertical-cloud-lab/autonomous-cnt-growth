@@ -66,7 +66,7 @@ PART_MAT = {
     "IN_COUPLING": "ss304", "EX_TEE": "ss304", "EX_CAP": "ss304", "QUARTZ_TUBE": "quartz", "TUBE_PLUG": "quartz",
     "STAGE_FLANGE": "ss304", "CONNECTOR": "peek", "POSTS": "ss304", "PLATE": "ss304", "CLAMP": "ss304",
     "SHIELD_UP": "moly_foil", "STEM": "alumina", "BUTTON": "alumina", "ELEMENT": "alumina", "CARRIER": "quartz",
-    "SI": "silicon", "FOREST": "forest",
+    "SI": "silicon", "FOREST": "forest", "HEAT_SHIELD": "quartz",
 }
 # emissivity inside the cell, clean (as built) and sooted (carbon film after use); literature/properties.yaml radiative
 EPS_CLEAN = {"ss304": 0.25, "kodial": 0.90, "kovar": 0.30, "al6061": 0.10, "alumina": 0.45, "moly_foil": 0.12,
@@ -98,11 +98,11 @@ def excluded(c_mm):
 
 
 class Model:
-    def __init__(self, level: str, with_carrier=True, fill_recess=False):
+    def __init__(self, level: str, with_carrier=True, fill_recess=False, heat_shield=False):
         t0 = time.time()
         self.level = level
         self.nodes, self.elems, self.surfs, self.info = cellmesh.make(level, with_carrier=with_carrier,
-                                                                      fill_recess=fill_recess)
+                                                                      fill_recess=fill_recess, heat_shield=heat_shield)
         self.by_id = {e: c for lst in self.elems.values() for e, c in lst}
         self.part_of = {e: n for n, lst in self.elems.items() for e, _ in lst}
         self.fidx = ccx.face_index(self.elems)
@@ -495,6 +495,8 @@ CASES = {
     "heatup_sapphire": [("heatup_950_dt20_sapphire", base(part_mat={"VP_GLASS": "sapphire"},
                                                           amplitude=[(0.0, 295.15), (556.8, 1223.15), (1800.0, 1223.15)],
                                                           transient=dict(dt=20, t_end=900.0, out_every_s=60.0)))],
+    # with --heat-shield: a loose fused-silica disc in the viewport arm (geometry.py HS_*), gray like every surface
+    "heatshield": [("h2ar60_950_bare_hshield", base(design="fused-silica heat-shield disc in the viewport arm"))],
     "glass_sw": [("h2ar60_950_bare_gsw21", base(glass_sw="glass_sw_h2ar60_950_bare_l21.json")),
                  ("h2ar60_950_bare_gsw28", base(glass_sw="glass_sw_h2ar60_950_bare_l28.json"))],
 }
@@ -532,9 +534,10 @@ def main():
     ap.add_argument("--rays", type=int, default=2000, help="Monte Carlo rays per face for the view factors")
     ap.add_argument("--no-carrier", action="store_true", help="bare button: no carrier, substrate or forest")
     ap.add_argument("--fill-recess", action="store_true", help="button without its recessed field (flat top)")
+    ap.add_argument("--heat-shield", action="store_true", help="fused-silica heat-shield disc in the viewport arm")
     a = ap.parse_args()
     gas_tab = json.loads((OUT / "gas_tables.json").read_text())
-    model = Model(a.level, with_carrier=not a.no_carrier, fill_recess=a.fill_recess)
+    model = Model(a.level, with_carrier=not a.no_carrier, fill_recess=a.fill_recess, heat_shield=a.heat_shield)
     print(f"[{time.strftime('%H:%M:%S')}] mesh {a.level}: {len(model.nodes)} nodes, {len(model.cav)} radiating faces, "
           f"{len(model.out)} outside faces, {len(model.coil)} coil faces, setup {model.info['setup_s']} s", flush=True)
     for group in a.cases.split(","):

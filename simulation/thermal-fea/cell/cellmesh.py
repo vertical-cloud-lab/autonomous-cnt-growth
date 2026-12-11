@@ -25,17 +25,17 @@ LEVELS = {   # element sizes (mm) for C3D10: stage hot parts, shield/plate/clamp
 HOT = ("BUTTON", "ELEMENT", "CARRIER", "SI", "FOREST", "STEM")
 MID = ("SHIELD_UP", "CLAMP", "PLATE")
 POST = ("POSTS", "CONNECTOR")
-GLASS = ("VP_GLASS", "VP_KOVAR")
+GLASS = ("VP_GLASS", "VP_KOVAR", "HEAT_SHIELD")
 
 
-def make(level: str, with_carrier=True, threads=1, order=2, fill_recess=False):
+def make(level: str, with_carrier=True, threads=1, order=2, fill_recess=False, heat_shield=False):
     L = LEVELS[level]
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
     gmsh.logger.start()
     gmsh.option.setNumber("General.NumThreads", threads)
     gmsh.model.add("cell")
-    res = G.build(with_carrier=with_carrier, fill_recess=fill_recess)
+    res = G.build(with_carrier=with_carrier, fill_recess=fill_recess, heat_shield=heat_shield)
     groups = G.tag_surfaces(res)
     fl = []
     f1 = gmsh.model.mesh.field.add("MathEval")     # grows away from the stage, capped at h_far
@@ -51,6 +51,14 @@ def make(level: str, with_carrier=True, threads=1, order=2, fill_recess=False):
         gmsh.model.mesh.field.setNumber(f, "VOut", 1e3)
         gmsh.model.mesh.field.setNumber(f, "IncludeBoundary", 1)
         fl.append(f)
+    if heat_shield:          # the disc's 4.7 mm gap to the bore needs the bore wall meshed as fine as the disc
+        fb = gmsh.model.mesh.field.add("Box")
+        gmsh.model.mesh.field.setNumber(fb, "VIn", L["h_glass"])
+        gmsh.model.mesh.field.setNumber(fb, "VOut", 1e3)
+        for k, v in (("XMin", -G.RO - 2), ("XMax", G.RO + 2), ("ZMin", -G.RO - 2), ("ZMax", G.RO + 2),
+                     ("YMin", G.HS_Y0 - 12), ("YMax", G.HS_Y0 + G.HS_T + 12)):
+            gmsh.model.mesh.field.setNumber(fb, k, v)
+        fl.append(fb)
     f5 = gmsh.model.mesh.field.add("Min")
     gmsh.model.mesh.field.setNumbers(f5, "FieldsList", fl)
     gmsh.model.mesh.field.setAsBackgroundMesh(f5)

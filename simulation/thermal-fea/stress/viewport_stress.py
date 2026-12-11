@@ -408,8 +408,8 @@ def edge_ratio(nodes_mm, elems):
 class CellField:
     """The cell model's temperature, interpolated one part at a time (mm, K)."""
 
-    def __init__(self, level, T: dict):
-        nodes, elems, _, _ = cellmesh.make(level, with_carrier=True)          # the mesh run.Model(level) builds
+    def __init__(self, level, T: dict, heat_shield=False):
+        nodes, elems, _, _ = cellmesh.make(level, with_carrier=True, heat_shield=heat_shield)   # as run.Model(level) builds
         h = hashlib.sha256()
         for n in sorted(nodes):
             h.update(np.round(nodes[n], 9).tobytes())
@@ -896,6 +896,7 @@ def main():
                     help="submodel mesh levels per mount (level 3 of the sleeve and annulus, 100k+ nodes, is left out "
                          "to stay small next to the thermal runs)")
     ap.add_argument("--no-sanity", action="store_true", help="skip the uniform 100 C case")
+    ap.add_argument("--heat-shield", action="store_true", help="the field is from a --heat-shield cell case")
     ap.add_argument("--kovar-nu", type=float, help="sensitivity: Kovar's Poisson ratio (default 0.317, low confidence)")
     ap.add_argument("--tag", default="", help="suffix for the output name (sensitivity runs)")
     ap.add_argument("--analytic-only", choices=sorted(ALT_WINDOWS), help="free-disc check of another window material "
@@ -907,7 +908,7 @@ def main():
         MATERIALS["KOVAR"]["nu"] = a.kovar_nu
         meta["kovar_nu_override"] = a.kovar_nu
     name += a.tag
-    cf = CellField(meta["level"], T)
+    cf = CellField(meta["level"], T, heat_shield=a.heat_shield)
     meta["mesh_hash"] = cf.mesh_hash
     if meta.get("expected_mesh_hash") and meta["expected_mesh_hash"] != cf.mesh_hash:
         raise SystemExit(f"mesh hash {cf.mesh_hash} differs from the case's {meta['expected_mesh_hash']}")

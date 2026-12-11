@@ -27,8 +27,9 @@ and a 16 x 16 x 1 mm forest, and the water coil on the cross's arms.
   - Its glass's rim tension is 7.6 to 8.3 MPa at steady 950 C, and 9.3 MPa during the heat-up. The generic long-term
     allowable is 4 to 6 MPa.
   - It ramps at 8 C/min, against Lesker's 2 to 3 C/min, and it sees the heater.
-  - A sapphire window in the same mount passes both: under 3 % of its strength, and 1.9 C/min. A shutter or shield
-    is the other route; it was not modeled.
+  - A sapphire window in the same mount passes both: under 3 % of its strength, and 1.9 C/min. A fused-silica disc
+    in front of the glass, modeled gray, brings the peak to 2.5 MPa, but a gray disc stops light a real one passes
+    (section 6).
 - **Needs cooling: the PEEK stage connector.** It has 33 K to its glass transition at 950 C and none with the heater
   at 1200 C. Two coil turns on the stage arm (about 0.5 m of tube) give 85 C at 950 C and 111 C with the heater at 1200 C.
 - **The coil must remove 68 W at 950 C** (28 to 105 W over the modeled cases, 129 W with four stage-arm turns). A
@@ -136,6 +137,7 @@ measure of the radiation model's own uncertainty.
 | heater 1200 C, 4 turns on the stage arm | 195.0 | 955.1 | 129.4 (69.4) | **93.1** | 45.2 | 57.3 | 40.9 / 27.8 | 128.7 (1.85) |
 | 950 C, **sapphire window** (gray) | 124.0 | 778.6 | 53.9 (4.1) | 109.9 | 74.4 | 70.3 | 33.6 / 25.4 | 68.5 (0.98) |
 | 950 C, sapphire window, its 0.17-5 um band passing | 124.0 | 778.6 | 41.8 (1.5) | 109.9 | 74.3 | 70.3 | 33.6 / 25.4 | 67.9 (0.97) |
+| 950 C, **fused-silica heat-shield disc** in the viewport arm, *medium mesh* (baseline 89.5 C, 44.1 K) | 123.4 | 776.8 | 53.9 (13.6) | 111.1 | 74.3 | 70.2 | 33.6 / 25.5 | 69.5 (1.00) |
 | bare button in vacuum, 800 / 1000 / 1200 C | 57.1 / 96.2 / 152.6 (HeatWave: 49.8 / 64.1 / 88.4) | - | 67.1 / 98.9 / 139.7 | 114.5 / 142.0 / 174.1 | - | - | - | - |
 | bare button, 1000 C, alumina emissivity 0.30 / 0.20 | 74.1 / 57.2 | - | - | - | - | - | - | - |
 
@@ -235,6 +237,32 @@ and the difference smaller.
 Even so, the margin is negative or nil in every case. At the seal the stress is 6.6 to 8.3 MPa; 0.5 mm away it is
 5.6 to 7.1 MPa. That agrees with Lesker's rule against direct radiation: shield the glass (a shutter or a reflective
 shield opened only to image), or use a sapphire window.
+
+### Heat-shield disc (design variant)
+
+A loose, standard 2 in. fused-silica window, 3 mm thick, sits in the viewport arm 34.6 mm in front of the Kodial
+glass ([`cell/geometry.py`](cell/geometry.py) `HS_*`, `--heat-shield`). It is held by tabs that are not drawn, so it
+floats. Its rim clears the bore by 4.7 mm. It is clear in the visible, so the side view of REQ-308 stays open; a
+shutter would have to open during growth, when the stage is hottest.
+
+The disc meshes only at the medium level, like the filled recess. Results at a steady 950 C, gray like every surface
+(so the disc absorbs more than a real one and runs hot):
+
+| | Glass max C | Glass max-min K | Peak, Kovar sleeve (MPa) | Rim hoop (MPa) | Disc C |
+|---|---|---|---|---|---|
+| no disc (temperatures: medium mesh; stress: coarse and fine fields, which agree within 0.5 %) | 89.5 | 44.1 | 8.3 | 6.25 | - |
+| fused-silica disc, gray | **53.9** | **13.6** | **2.46** | 1.85 | 112 to 145 |
+
+- **With the disc gray, the glass is inside the 4 to 6 MPa allowable**
+  ([`out/stress/h2ar60_950_bare_hshield_medium.json`](out/stress/h2ar60_950_bare_hshield_medium.json)).
+- **That is a lower bound on the glass's stress.** Clear fused quartz transmits from the UV to about 3.5 to 4 um
+  (Momentive, in [`literature/properties.yaml`](literature/properties.yaml)), so a real disc passes the 2.1 to
+  3.5 um light that Kodial absorbs, about a third of a 950 C surface's emission. The gray disc stops it.
+- **The disc itself is no concern.** Fused silica's alpha E is about 0.04 MPa/K (0.55e-6/K and 72.5 GPa in
+  [`literature/properties.yaml`](literature/properties.yaml)). Even the fully constrained bound on its 33 K spread,
+  alpha E dT/(1 - nu), is 1.6 MPa, against the 48 MPa design tensile strength Momentive gives for fused quartz.
+- **Nothing else moves:** heater power 123.4 W against 123.5 W, and the substrate 776.8 C against 776.4 C.
+- **What it costs:** soot or carbon on the disc will need cleaning, but the disc is a loose part, easy to swap.
 
 ### Sapphire window (design variant)
 
@@ -360,6 +388,9 @@ python3 simulation/thermal-fea/cell/run.py --level coarse --cases sapphire --onl
 python3 simulation/thermal-fea/cell/glass_sw.py --case h2ar60_950_bare_sapphire --lam1 0.17 --lam2 5.0 --rho 0.14 --absorbed 0.02
 python3 simulation/thermal-fea/cell/run.py --level coarse --cases sapphire --only h2ar60_950_bare_sapphire_sw
 python3 simulation/thermal-fea/cell/run.py --level coarse --cases heatup_sapphire --threads 4     # 10 min
+python3 simulation/thermal-fea/cell/run.py --level medium --cases heatshield --heat-shield --threads 4     # the coarse sizes fail to mesh it
+python3 simulation/thermal-fea/stress/viewport_stress.py --field simulation/thermal-fea/out/cell/medium/h2ar60_950_bare_hshield_T.npz \
+    --heat-shield --mounts sleeve,free --levels "sleeve=2;free=2" --no-sanity
 for c in h2ar60_950_bare_sapphire h2ar60_950_bare_sapphire_sw; do python3 simulation/thermal-fea/stress/viewport_stress.py \
     --field simulation/thermal-fea/out/cell/coarse/${c}_T.npz --analytic-only sapphire; done
 python3 simulation/thermal-fea/cell/run.py --level coarse --cases heatup,cooldown --threads 1     # 15 to 25 min each
