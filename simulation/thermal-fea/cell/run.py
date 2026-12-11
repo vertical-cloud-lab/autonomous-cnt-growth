@@ -48,7 +48,8 @@ MAT = {
     "kovar": dict(k=(17.3, 19.5, 21.0), cp=(439, 520, 600), rho=8360),              # 300 K [carpenter]; rise agent-proposed
     "al6061": dict(k=(167, 167, 167), cp=(896, 1000, 1000), rho=2700),              # [protolabs2026al6061]
     "alumina": dict(k=(32.69, 11.18, 7.83), cp=(761, 1170, 1242), rho=3890),        # 99.5 % [nist_srd150_alumina]
-    "moly_foil": dict(k=(138 * 0.25, 118 * 0.25, 105 * 0.25), cp=(250, 286, 307), rho=10220 * 0.25),  # [ho1972] x 0.25 (1 mm model of 0.25 mm foil)
+    "moly_foil": dict(k=(138 * 0.25, 118 * 0.25, 105 * 0.25), cp=(250, 286, 307), rho=10220 * 0.25),
+    "moly": dict(k=(138, 118, 105), cp=(250, 286, 307), rho=10220),                    # [ho1972] bulk Mo (carrier variant)  # [ho1972] x 0.25 (1 mm model of 0.25 mm foil)
     "quartz": dict(k=(1.39, 2.22, 2.65), cp=(773, 966, 1050), rho=2200),            # [heraeus_hbq100]
     "silicon": dict(k=(148, 42.2, 25.7), cp=(714, 903, 968), rho=2330),             # [ho1972thermal], [nistjanaf]
     "peek": dict(k=(0.25, 0.25, 0.25), cp=(1340, 1340, 1340), rho=1300),            # maker data class (Victrex 450G)
@@ -177,7 +178,8 @@ class Model:
         mesh_file = job.parent / f"mesh_{self.level}_{self.mesh_hash}.inp"      # by hash: never a stale mesh
         if not mesh_file.exists():
             ccx.write_mesh(mesh_file, self.nodes, self.elems)
-        eps = EPS_SOOT if case.get("soot") else EPS_CLEAN
+        eps = dict(EPS_SOOT if case.get("soot") else EPS_CLEAN, **case.get("eps_override", {}))
+        pm = dict(PART_MAT, **case.get("part_mat", {}))          # per-part material override (design variants)
         T_set = case["T_set_C"] + 273.15 if case.get("T_set_C") is not None else None
         coil_ids = {(e, f) for e, f, _ in self.coil}
         with open(job, "w") as fh:
@@ -193,7 +195,10 @@ class Model:
                 for cp, T in tab(m["cp"]):
                     fh.write(f"{cp:.6g}, {T}\n")
                 fh.write(f"*DENSITY\n{m['rho']}\n")
-            g = gas_tab["gases"][case["gas"]]
+            if case["gas"] == "vacuum":          # the gas mesh kept but inert: no conduction, no heat storage
+                g = dict(k=[1e-5] * len(gas_tab["T_K"]), cp=[1.0] * len(gas_tab["T_K"]), rho=[1e-6] * len(gas_tab["T_K"]))
+            else:
+                g = gas_tab["gases"][case["gas"]]
             fconv = case.get("f_conv", 1.0)
             fh.write("*MATERIAL, NAME=GASMIX\n*CONDUCTIVITY\n")
             for k, T in zip(g["k"], gas_tab["T_K"]):
@@ -205,7 +210,7 @@ class Model:
             for r, T in zip(g["rho"], gas_tab["T_K"]):
                 fh.write(f"{r:.6g}, {T}\n")
             for part in self.elems:
-                mat = "GASMIX" if part == "GAS" else PART_MAT[part].upper()
+                mat = "GASMIX" if part == "GAS" else pm[part].upper()
                 fh.write(f"*SOLID SECTION, ELSET=E_{part}, MATERIAL={mat}\n")
             # initial temperatures: the stage near its set point helps the radiation Newton iterations
             if case.get("init_file"):
@@ -251,7 +256,7 @@ class Model:
                     fh.write(f"{eid}, F{f}, {T_ROOM}, {H_AIR}\n")
             fh.write("*RADIATE\n")
             for eid, f, solid in self.out:
-                e_out = EPS_OUT.get(PART_MAT[solid], 0.3)
+                e_out = EPS_OUT.get(pm[solid], 0.3)
                 fh.write(f"{eid}, R{f}, {T_ROOM}, {e_out}\n")
             plate_mo = case.get("plate_mo", True)
             # The gas region is closed by solids on every side, so each face's view factors must sum to 1. The default
@@ -260,7 +265,7 @@ class Model:
             # temperature; "ccx_scaled" uses its row scaling to 1 (negative sink temperature, postview.f).
             t_cav = -1.0 if case.get("vf_method", "mc") == "ccx_scaled" else T_ROOM
             for eid, f, solid in self.cav:
-                e = eps[PART_MAT[solid]]
+                e = eps[pm[solid]]
                 if plate_mo and solid == "PLATE":
                     _, corner, _ = self.face_geom(eid, f)
                     cm = np.mean([self.xyz[n] for n in corner], axis=0)
@@ -420,6 +425,17 @@ CASES = {
                                                transient=dict(dt=30, t_end=1800.0, out_every_s=60.0))),
                  ("cooldown_950_ar_dt15", base(gas="ar", T_set_C=None, init_from="h2ar60_950_bare",
                                                transient=dict(dt=15, t_end=600.0, out_every_s=60.0)))],
+    # how hot must the heater run for the substrate to reach 950 C? (the 102746 is rated 1200 C)
+    "hot": [("h2ar60_1100_bare", base(T_set_C=1100.0)), ("h2ar60_1200_bare", base(T_set_C=1200.0))],
+    # HeatWave's 102746 power in vacuum (part.yaml: 49.8 W at 800 C, 64.1 W at 1000 C, 88.4 W at 1200 C); run with
+    # --no-carrier (bare button) and the gas inert
+    "vacuum": [(f"vacuum_{T}_button", base(gas="vacuum", T_set_C=float(T))) for T in (800, 1000, 1200)],
+    # emissivity of the alumina parts (button, heater layer, carrier): 0.45 by default (literature/properties.yaml)
+    "eps": [("h2ar60_950_bare_epsAl30", base(eps_override={"alumina": 0.30}))],
+    # design variant: the 44 x 32 x 1.6 mm carrier in molybdenum instead of quartz (emissivity 0.15, polished)
+    "carrier": [("h2ar60_950_bare_Mocarrier", base(part_mat={"CARRIER": "moly"}, eps_override={"moly": 0.15}))],
+    "vacuum_eps": [(f"vacuum_1000_button_epsAl{int(e * 100)}", base(gas="vacuum", T_set_C=1000.0, eps_override={"alumina": e}))
+                   for e in (0.30, 0.20)],
     "ttest": [("ttest_heatup_dt20", base(amplitude=[(0.0, 295.15), (556.8, 1223.15)],
                                          transient=dict(dt=20, t_end=200.0, out_every_s=100.0)))],
     "ccxvf": [("h2ar60_950_bare_ccx_open", base(vf_method="ccx_open")),
@@ -458,9 +474,10 @@ def main():
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--only", default="", help="comma-separated case names within the groups")
     ap.add_argument("--rays", type=int, default=2000, help="Monte Carlo rays per face for the view factors")
+    ap.add_argument("--no-carrier", action="store_true", help="bare button: no carrier, substrate or forest")
     a = ap.parse_args()
     gas_tab = json.loads((OUT / "gas_tables.json").read_text())
-    model = Model(a.level)
+    model = Model(a.level, with_carrier=not a.no_carrier)
     print(f"[{time.strftime('%H:%M:%S')}] mesh {a.level}: {len(model.nodes)} nodes, {len(model.cav)} radiating faces, "
           f"{len(model.out)} outside faces, {len(model.coil)} coil faces, setup {model.info['setup_s']} s", flush=True)
     for group in a.cases.split(","):

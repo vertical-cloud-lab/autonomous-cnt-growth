@@ -1,0 +1,213 @@
+{
+ "case": "vacuum_1200_button",
+ "level": "coarse",
+ "mesh": {
+  "level": "coarse",
+  "seconds": 1.5,
+  "h_hot": 4.0,
+  "h_mid": 5.5,
+  "h_post": 8.0,
+  "h_glass": 6.0,
+  "h_far": 18.0,
+  "grad": 0.35,
+  "setup_s": 3.5
+ },
+ "mesh_hash": "3b5c18c9dc9a",
+ "nodes": 57874,
+ "view_factors": "vf_3b5c18c9dc9a_mc2000.vwf",
+ "radiating_faces": 7236,
+ "coil_faces": 201,
+ "inputs": {
+  "gas": "vacuum",
+  "f_conv": 1.0,
+  "coil": "bare",
+  "soot": false,
+  "T_set_C": 1200.0
+ },
+ "ccx": {
+  "seconds": 85.8,
+  "log": "/tmp/wt-run1/simulation/thermal-fea/out/cell/coarse/vacuum_1200_button.log",
+  "warnings": 0
+ },
+ "result": {
+  "CROSS": {
+   "max": 81.6,
+   "min": 33.0,
+   "mean": 54.5
+  },
+  "VP_FLANGE": {
+   "max": 56.1,
+   "min": 53.9,
+   "mean": 54.8
+  },
+  "VP_GLASS": {
+   "max": 139.7,
+   "min": 58.5,
+   "mean": 91.1
+  },
+  "VP_KOVAR": {
+   "max": 60.6,
+   "min": 55.0,
+   "mean": 57.4
+  },
+  "GV_NIPPLE": {
+   "max": 49.9,
+   "min": 27.6,
+   "mean": 41.0
+  },
+  "GV_ISORING": {
+   "max": 27.6,
+   "min": 27.5,
+   "mean": 27.6
+  },
+  "GV_BODY": {
+   "max": 27.6,
+   "min": 27.5,
+   "mean": 27.5
+  },
+  "GV_GATE": {
+   "max": 27.5,
+   "min": 27.5,
+   "mean": 27.5
+  },
+  "TOP_REDUCER": {
+   "max": 54.3,
+   "min": 52.3,
+   "mean": 53.0
+  },
+  "TOP_NIPPLE": {
+   "max": 53.5,
+   "min": 31.5,
+   "mean": 42.2
+  },
+  "TOP_BLANK": {
+   "max": 31.7,
+   "min": 31.5,
+   "mean": 31.5
+  },
+  "IN_ADAPTER": {
+   "max": 47.6,
+   "min": 40.5,
+   "mean": 44.5
+  },
+  "IN_KFRING": {
+   "max": 40.6,
+   "min": 40.6,
+   "mean": 40.6
+  },
+  "EX_ADAPTER": {
+   "max": 52.9,
+   "min": 41.3,
+   "mean": 48.1
+  },
+  "EX_KFRING": {
+   "max": 41.3,
+   "min": 41.2,
+   "mean": 41.3
+  },
+  "IN_COUPLING": {
+   "max": 41.5,
+   "min": 39.2,
+   "mean": 39.9
+  },
+  "EX_TEE": {
+   "max": 41.3,
+   "min": 29.7,
+   "mean": 34.5
+  },
+  "EX_CAP": {
+   "max": 29.7,
+   "min": 29.7,
+   "mean": 29.7
+  },
+  "QUARTZ_TUBE": {
+   "max": 361.8,
+   "min": 39.3,
+   "mean": 157.4
+  },
+  "TUBE_PLUG": {
+   "max": 39.8,
+   "min": 39.4,
+   "mean": 39.5
+  },
+  "STAGE_FLANGE": {
+   "max": 88.8,
+   "min": 74.6,
+   "mean": 77.0
+  },
+  "CONNECTOR": {
+   "max": 174.1,
+   "min": 78.4,
+   "mean": 131.0
+  },
+  "POSTS": {
+   "max": 400.8,
+   "min": 82.3,
+   "mean": 259.1
+  },
+  "PLATE": {
+   "max": 448.6,
+   "min": 387.9,
+   "mean": 415.5
+  },
+  "CLAMP": {
+   "max": 482.2,
+   "min": 428.8,
+   "mean": 456.7
+  },
+  "SHIELD_UP": {
+   "max": 497.0,
+   "min": 458.5,
+   "mean": 466.6
+  },
+  "STEM": {
+   "max": 1062.8,
+   "min": 443.3,
+   "mean": 572.2
+  },
+  "BUTTON": {
+   "max": 1200.0,
+   "min": 1017.5,
+   "mean": 1134.5
+  },
+  "ELEMENT": {
+   "max": 1200.0,
+   "min": 1200.0,
+   "mean": 1200.0
+  },
+  "glass": {
+   "max": 139.7,
+   "min": 58.5,
+   "mean": 91.1,
+   "center_vac": 139.3,
+   "center_air": 132.9,
+   "rim": 64.3,
+   "dT_max_min": 81.2
+  },
+  "gasket_joint_max": {
+   "EX_ADAPTER": 52.2,
+   "TOP_REDUCER": 53.6,
+   "VP_FLANGE": 55.5,
+   "STAGE_FLANGE": 77.7,
+   "GV_NIPPLE": 49.9,
+   "IN_ADAPTER": 47.1
+  },
+  "seals": {
+   "inlet_kf_ring": 40.6,
+   "exhaust_kf_ring": 41.3,
+   "iso63_ring": 27.6,
+   "gate": 27.5,
+   "tube_oring": 39.4,
+   "feedthrough_flange": 88.8,
+   "connector_peek": 174.1
+  },
+  "energy_W": {
+   "heater": 152.64,
+   "coil": 77.32,
+   "outside_convection": 57.77,
+   "outside_radiation": 18.72,
+   "residual": -1.17
+  },
+  "coil_water_rise_K": 1.109
+ }
+}
