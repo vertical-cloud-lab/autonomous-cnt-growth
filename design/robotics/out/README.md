@@ -11,7 +11,7 @@ says whether they still match the model.
 | [`cell_top.png`](cell_top.png) | Render | Top view with the docking lanes and the route |
 | [`growth_handoff.png`](growth_handoff.png) | Render | Hand-off at the growth tray, 150 mm outside the enclosure face; the arm stays outside the face |
 | [`mechanical_handoff.png`](mechanical_handoff.png) | Render | Placing the carrier on the mechanical test stage through the enclosure door |
-| [`sample_path.mp4`](sample_path.mp4) | Render (animation) | One sample's path: charger, hotel, balance, growth, balance, mechanical test, hotel, charger. 15 frames a second from every second frame of the 1346-frame motion replay, so time is compressed |
+| [`sample_path.mp4`](sample_path.mp4) | Render (animation) | One sample's path: charger, hotel, balance, growth, balance, mechanical test, hotel, charger. 15 frames a second from every second frame of the 1367-frame motion replay, so time is compressed |
 | [`sample_path.gif`](sample_path.gif) | Render (animation) | The same at 640 x 360, every third frame of the MP4 |
 | [`checks.md`](checks.md) | Simulation | The eight checks on the rev B geometry with the ER-FLEX reconstruction (tower and arm at the robot's rear): reach, interference (1.5 mm), keep-out, pockets (every hotel and pod pocket), tip-over (with the proposed REQ-707 reach, payload and acceleration limits), the pod's mount on the deck grid, placement clearance, route; with the vendor mesh hashes and every parameter |
 | [`fidelity.md`](fidelity.md) | Simulation | Each library part's reconstruction against its maker's CAD or mesh (bounding box, volume, sampled surface deviation), from `../cad/fidelity.py` |
@@ -46,9 +46,12 @@ Rev B was made in two passes: the checks, `checks.md`, `ik.json` and `parts.txt`
 holes, the render's frame pick (for the real 34 mm open gap) and its footer, none of which the checks see.
 
 The PR 40 integration pass (2026-12-11: ER-FLEX reconstruction, arm at the robot's rear, pod on the
-measured deck grid) re-made `checks.md`, `ik.json`, `parts.txt` and `parts/` with
-`CNT_VENDOR_CAD=off model.py --out design/robotics/out`, then the four stills with the same `render()`
-from the same plan in a second process (the combined `--render` run lost its X server after 22
-minutes). `sample_path.mp4` and `sample_path.gif` were not re-made: they still show rev B before that
-pass (arm at the deck's front, 1346 frames). `fidelity.md` and `ur7e-reach.md` were not re-run either.
+measured deck grid) re-made everything here except `fidelity.md` and `ur7e-reach.md` in one run at
+`1c3a152`: `CNT_VENDOR_CAD=off xvfb-run -a model.py --out /tmp/robo_out --render --animate`, with the
+outputs copied here. That covers `checks.md`, `ik.json`, `parts.txt`, `parts/`, the four stills and
+`sample_path.mp4` and `.gif` (1367 frames, arm at the rear).
+
+An earlier run in the same pass had made the same checks and parts (identical but for the STEP files'
+timestamps). Its combined `--render` run lost its X server after 22 minutes, so its stills came from a
+second process. `fidelity.md` and `ur7e-reach.md` were not re-run.
 
