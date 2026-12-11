@@ -144,6 +144,9 @@ in line with Song 2011's 0.08 to 0.9.
 **Change:** keep these two items open on the list:
 - a measured tube count for Song 2011's forest (2 nm Fe), against Noyce 2019's FIB counts;
 - Becker and Huttinger 1998 for the temperature range of Li 2008's C2H4 fit.
+- Stano et al. 2014's supporting information (DOI 10.1021/am505107s; the Knudsen analysis and any EDS depth
+  profile in numbers), which an ACS captcha blocked. With the TMA exposure it would turn `stano_check.py`'s
+  order-of-magnitude agreement into a tortuosity estimate for a third forest.
 
 **Why:** the tortuosity is still the largest input to the fill (`out/uncertainty.md`), and the Monte Carlo keeps 0.54 to
 4.4 until a measurement narrows it.
