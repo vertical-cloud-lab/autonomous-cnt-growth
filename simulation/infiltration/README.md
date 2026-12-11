@@ -242,6 +242,8 @@ experiment that tests the scaling (Results, item 3).
 | Devlin 1990, CH4 CVI of fiber bundles weighed in situ | Currier closed form within 0.5 %; refit Ea 363 kJ/mol (paper 364) | V2 |
 | Song 2011, Si depth profile in a 400 µm BYU forest | 1.0 to 1.2 nm RMS at 150 nm spacing, no transport fitting | V3; `out/fig_validation.png` |
 | BYU beams, data the fit did not use (250, 300 µm; three H2 flows) | RMS 100 to 270 kg/m3, bias -32 to +57 | `out/calibrate_byu.md` |
+| Wood 2011, REQ-312's Ar + C2H4 recipe in BYU's furnace, 200 µm beams (not used in the fit): capped by 30 min at 900 C; no cap after 120 min at 800 C | model (hot-wall, same recipe, 72 to 457 µm, central inputs) seals at 12 to 13 min at 900 C and 139 to 141 min at 800 C: consistent, with a small margin at 800 C | `out/maps.json`; Run 10's `wood2011_ar_c2h4_infiltration_mechanics.csv` |
+| Fazio 2012, same recipe family, 900 C: "not completely filled", voids fairly uniform | model fill when the top seals 0.77 to 0.79 (100 to 220 µm): consistent with incomplete filling | `out/maps.json` |
 | C2H4 kinetics against Li 2008, Norinaga 2006, BYU radial rates | fit 1.3 to 5.6 times lower (item 5) | `out/kinetics_check.md` |
 | Forest diffusivity against Kane 2018 and Song 2011 | implied tortuosity 4.4 (2.5 to 18), or 0.26 (0.15 to 1.1) with the site density Kane counted, and 0.08 to 0.9 | `out/diffusivity_check.md` |
 | C2H2 coating of aligned CNT sheets (Faraji 2015, 800 C, 4.0 kPa) against Li 2008's C2H2 rate | measured 0.11 and 0.16 of Li 2008, so slower than the classical kinetics, as the beam fit is | `out/kinetics_check.md` |
