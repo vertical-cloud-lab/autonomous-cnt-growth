@@ -25,7 +25,9 @@ drawings or spec tables, and we'd like to know which one matches what ships:
    manual's Table 2 (200.6 mm and 183.0 mm). Which matches current production?
 
 5. QF25-100-C (KF25 machined clamp): the STEP file draws the clamp ring as a thin-walled channel
-   with no V-groove. Is there a detailed model?
+   with no V-groove, and turns the wing nut 90 degrees on its bolt (wings along the joint axis
+   rather than in the joint plane, as your QF16-075-C and QF50-200-C files draw it). Is there a
+   detailed model?
 
 6. These part pages offer no VacuCAD file: ASVQF25-24DC, KJL275808, MH-QF-B24, HCUU2528-175S4,
    HSS25028125P-7. Is a STEP file available for any of them?
