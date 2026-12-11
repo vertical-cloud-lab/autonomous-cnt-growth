@@ -333,3 +333,25 @@ should cite or reuse these files rather than re-digitize the same figures:
   - The same reasoning applies to the 20 % G/D criterion, but there are no published run-to-run Raman
     data here to size it.
 
+## H15. Run 7's H8 (the forest diffusivity conflict): what the open sources say
+
+- **Targets:** `simulation/infiltration/` (Run 7): `diffusivity_check.py` and its inputs.
+- **Change:** refit Kane 2018's diffusivity with the nucleation-site density counted in the same
+  thesis, or say why 600 um^-2 is right.
+  - Kane's fit used Gamma_CNT = 600 um^-2 (p. 21), but Sec. 2.5 counted 10^4 um^-2 on STEM images
+    (p. 13): 17 times more.
+  - In Kane's model L^2/D = gamma t, with gamma set by the ratio of dose molecules to adsorption
+    sites (pp. 17-18). So the fitted D rises with the assumed site density, and the tortuosity Run 7
+    infers from it falls accordingly.
+- **Reason:** the three items Run 7 asked for, answered in
+  [`infiltration/needs-full-text.md`](infiltration/needs-full-text.md) ("Run 7's requests"):
+  - Kane's fit inputs are now rows of
+    [`infiltration/kane2018_knudsen_diffusion_in_forest.csv`](infiltration/kane2018_knudsen_diffusion_in_forest.csv):
+    Gamma_CNT, the counted density, Gamma_Al2O3 = 3.7 nm^-2, sigma, d, the TMA pressure and the
+    printed growth per cycle. The sticking coefficient was already there: 0.003, range 2e-4 to 5e-2.
+  - Song 2011 gives no tube count, only an average spacing of about 100-150 nm (p. 30) for 2 nm Fe on
+    30 nm alumina. That is 51 to 115 tubes per um^2 with hexagonal packing, which overlaps Noyce's FIB
+    counts (70 to 152).
+  - Neither Li 2008 (p. 1098) nor Li and Deutschmann 2007 (p. 4978) states the temperature range of
+    the C2H4 constants. That needs Becker and Huettinger 1998, behind an Elsevier captcha.
+

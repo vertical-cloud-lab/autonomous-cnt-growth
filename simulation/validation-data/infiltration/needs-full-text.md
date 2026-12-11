@@ -37,6 +37,39 @@ session on the BYU library's access.
    1.104 at 1273 K) and whether it was measured at other temperatures. BYU infiltrates with
    H2/C2H4 about 0.9-1.5, so this sets the H2 penalty in Run 7.
 
+## Run 7's requests (its HANDOFF H8)
+
+Run 7 asked for three items that decide whether the forest's tortuosity is near 0.5 or near 4.4. What
+the open sources give, read by Run 10's main thread on 2026-12-11:
+
+- **Kane 2018's site density and sticking coefficient** (thesis open; answered, no full text needed):
+  - The diffusion fit used a nucleation-site density on the tubes of Gamma_CNT = 600 um^-2 (p. 21).
+    The same thesis counted 10^4 um^-2 on STEM images (Sec. 2.5, p. 13), 17 times more, and does not
+    explain the difference.
+  - Kane's model sets L^2/D equal to gamma t, where gamma is set by the ratio of dose molecules to
+    adsorption sites (pp. 17-18). So for the same measured step depths, the fitted D rises with the
+    assumed site density.
+  - The other fit inputs (p. 21) are Gamma_Al2O3 = 3.7 nm^-2 (from the literature), sigma = 120 um^-2,
+    d = 11 nm and a TMA pressure of 36 Pa. The growth per cycle is printed as 0.8 nm/cycle.
+  - The sticking coefficient is 0.003, with a range of 2e-4 to 5e-2 (p. 27).
+  - All are now rows of `kane2018_knudsen_diffusion_in_forest.csv`. What remains is Run 7's own refit
+    with Gamma_CNT = 10^4 um^-2.
+- **Song 2011's tube count against Noyce 2019's FIB counts** (open thesis; partly answered):
+  - Song gives no count. He states an average spacing of about 100-150 nm (p. 30, PDF p. 41) for the
+    standard catalyst of 2 nm Fe on 30 nm alumina (p. 18).
+  - With hexagonal packing, that is 51 to 115 tubes per um^2 (agent-derived), against Noyce's FIB
+    counts of 89-152 (4 nm Fe) and 70-139 (7 nm Fe) per um^2.
+  - Run 7's survey cites Fazio 2012 for thinner Fe giving denser BYU forests, so Song's forest may sit
+    at the dense end.
+  - Still open: a measured count for Song's forest.
+- **The temperature range of Li 2008's C2H4 fit** (open; needs item 1 below):
+  - Li 2008 says only that the zero-residence-time constants were fitted to CVD experiments (p. 1098,
+    refs. 19-21, all Becker and Huettinger).
+  - Li and Deutschmann 2007 (Chem. Eng. Sci. 62, p. 4978) add that the constants came from CVD
+    experiments (Brueggert et al. 1999; Becker and Huettinger 1998a, b). They give the hydrogen
+    inhibition functions "at given temperatures" only, because there were not enough data.
+  - Neither states the temperature range, so it needs Becker and Huettinger 1998 (item 1).
+
 ## Medium
 
 4. **Faraji S**, "Pyrolytic Carbon Coatings on Aligned Carbon Nanotube Assemblies and Fabrication of
