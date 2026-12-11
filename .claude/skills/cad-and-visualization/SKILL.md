@@ -16,9 +16,11 @@ visuals and much better with CAD rendered in 3D (Kelvin's notes, issue 5; byu-vc
 export PIP_TIMEOUT=600 PIP_RETRIES=2
 sudo apt-get update -qq && sudo apt-get install -y -qq xvfb ffmpeg gifsicle   # a stale index 404s without the update
 /opt/hostedtoolcache/Python/3.12.*/x64/bin/python3 -m venv /tmp/cadvenv       # or: uv venv /tmp/cadvenv --python 3.12
-/tmp/cadvenv/bin/pip install "cadquery==2.8.0" pyvista pillow imageio imageio-ffmpeg trimesh manifold3d
+/tmp/cadvenv/bin/pip install "cadquery==2.8.0" pyvista pillow imageio imageio-ffmpeg trimesh manifold3d python-fcl scipy
 ```
 
+- `python-fcl` and `scipy` are for the robotics model and the integrated animation's motion checks; without
+  `python-fcl`, `check_all.py` fails the robotics model with "No FCL Available" (2026-12-11, PR 42).
 - The runner's default Python (3.14) has no `cadquery-ocp` wheel; use 3.12.
 - CadQuery 2.8 needs `cadquery-ocp` 7.9 and build123d 0.14 needs OCP 8.0: they break each other in one
   venv. CadQuery is the default here because DAL's and byu-vcl's code uses it; build123d is fine in
