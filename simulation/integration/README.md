@@ -62,3 +62,4 @@ instrument: design progression" (all unlisted):
 | 8, reactive MD | [lNUyHCY8pFQ](https://www.youtube.com/watch?v=lNUyHCY8pFQ) |
 | 9, mesoscale | [oWmeqKw5QAw](https://www.youtube.com/watch?v=oWmeqKw5QAw), [MVv_7O3JWuM](https://www.youtube.com/watch?v=MVv_7O3JWuM) |
 | 10, validation data | [-cetVXF_L0I](https://www.youtube.com/watch?v=-cetVXF_L0I) (only this one; run 10's README explains the older upload) |
+| Integration: results reel | [Ny7ET-ujzeM](https://www.youtube.com/watch?v=Ny7ET-ujzeM), 101 s, made by [`reel/make_reel.py`](reel/make_reel.py) from the runs' committed figures (poster: [`reel/out/poster.png`](reel/out/poster.png)); the MP4 (16 MB) is not committed and the script remakes it |
