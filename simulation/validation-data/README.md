@@ -266,8 +266,8 @@ cd simulation/validation-data
 
 ## Verification
 
-Every file's `verified` line says what its maker checked against the full text. Three further checks
-sit on top of that:
+Every file's `verified` line says what its maker checked against the full text. Further checks sit
+on top of that:
 
 - **Main-thread spot checks:** [`VERIFICATION.md`](VERIFICATION.md). Values were re-read from the
   full text by Run 10's main thread, independently of the helper that made the file, before each push.
@@ -279,6 +279,11 @@ sit on top of that:
     other 45 datasets, 366 rows. One wrong value was found: the Meshot 2008 trace followed an edge
     where curves overlap, and its digitizer now drops those stretches. There were also 17 page or
     description fixes.
+  - [`verification/independent_recheck_batch5.md`](verification/independent_recheck_batch5.md): the
+    19 newest datasets, which only their makers had checked, 83 rows drawn with a fixed seed
+    (`verification/sample_batch5.py`). Three wrong values were found: the Bedewy 2011 Fig. 6 marker
+    rows had followed the fit line (the digitizer now counts the whole marker band), and the
+    gravimetric N2-to-feed transient is -0.28 mg, not -0.17 mg (two rows).
 
   Every fix is applied, and each is listed in its report.
 - **Cross-checks against other runs' digitizations:**
@@ -297,8 +302,14 @@ sit on top of that:
   - All 64 same-source values at 300, 800 and 1200 K agree within 1 %.
   - Two inputs of Run 1's cell model differ from the source their comments name: 304 cp at 300 K
     and PEEK k. They are reported to Run 1 in [`HANDOFF.md`](HANDOFF.md) H12.
+- **Reference check of the five sets held back until their references were written**
+  (`forest_mechanics_anisotropy`, `forest_mechanics_temperature`, `byu_baseline_growth`,
+  `byu_forest_density`, `run_to_run_variation`; listed in the batch 2 index, committed in batch 3):
+  every source key, DOI (Crossref) and thesis page (ScholarsArchive) is checked in
+  [`verification/held_back_sets.md`](verification/held_back_sets.md). All match after four reference
+  fixes: three entries added to `forest-mechanics/references.md`, one author name and two page counts.
 
-Sets added after the re-checks carry their maker's checks (each file's `verified` line), plus these:
+Sets added after batch 4 carry their maker's checks (each file's `verified` line), plus these:
 - **Spot-checked by the main thread:**
   - the gravimetric set (`growth/gravimetric_*`): the Mettler specifications, and the Bedewy 2011
     cold-wall recipe in its supplementary Fig. S1;
@@ -308,7 +319,19 @@ Sets added after the re-checks carry their maker's checks (each file's `verified
   - Zheng 2013 and Li K 2013, against their text;
   - Faraji's 2015 dissertation: Table 4.1, the chapter 4 and 6 densities and diameters, the transverse
     conductivities and the heat-treated diffusivity against its text layer, and the six Fig. 4.3
-    points re-extracted from the drawing paths (all within 0.011 mg/cm3).
+    points re-extracted from the drawing paths (all within 0.011 mg/cm3);
+  - the forest thermal sets for H16: all 16 JANAF rows and Gu 2011's Table 4.3.
+- **Blind re-check:** all of them in batch 5 (above), except the three forest thermal sets, which
+  were re-read in full instead.
+- **Re-read in full in the integration pass** (after Run 10's job ended; [`VERIFICATION.md`](VERIFICATION.md),
+  rows from 10:44): every row of the three forest thermal sets for H16, by threads that had not made
+  them. No transcribed number in `thermal/forest_thermal_conductivity_compiled.csv` (38 rows) or
+  `thermal/forest_emissivity_compiled.csv` (97 rows) was wrong. Notes and descriptions were corrected:
+  Bougher 2015's text-versus-table uncertainties, the Han 2026 silicon comparison, Quijada 2011's
+  emittance (directional, not hemispherical), Wang 2011's tilted-sphere geometry and Lenert 2014's
+  page. `thermal/graphite_cp_janaf.csv` regenerates byte-identical from a fresh NIST download.
+  Mizuno 2009's printed page numbers are still not pinned, because PMC's PDF link returns a download
+  challenge page.
 - **Their maker's checks only, so far:** none.
 
 ## What is still missing
