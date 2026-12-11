@@ -7,6 +7,9 @@ the forest's local density as it fills, and the mass the in-situ balance would r
 Part 2: BYU's 200 um carbon-infiltrated beams (calibrate_byu.py) at 850, 900 and 950 C: the
 beam cross-section as it fills and caps, with the measured mean densities (Sypherd 2019 /
 Snow 2020).
+Part 3: how the forest's gas diffusivity changes the fill (diffusivity_check.py): tortuosity 0.54
+(straight parallel fibers; what Song 2011's Si profile needs), 1 (central) and 4.4 (Kane 2018's TMA
+diffusivity), cold-wall cell at 900 C with the preheater off and on.
 
     python animate.py [--out out] [--fps 12]
 
@@ -45,6 +48,21 @@ def part1_data(T_C=900.0, H=300e-6, t_end=30 * 60.0):
     return f, out
 
 
+TAUS = (0.54, 1.0, 4.4)
+TAU_PAL = {0.54: "#257de0", 1.0: "#f47230", 4.4: "#00b894"}
+
+
+def part3_data(T_C=900.0, H=300e-6, t_end=30 * 60.0):
+    out = {}
+    for tau in TAUS:
+        f = P.forest(H=H, tau=tau)
+        for name in ("cold-wall, preheater off", "cold-wall, preheater on"):
+            p = rc.scenario_process(name, T_C)
+            res = cm.simulate(f, p, rc.numerics(t_end=t_end, N=100, n_out=181))
+            out[(tau, name)] = (res, cm.summarize(f, p, res))
+    return P.forest(H=H), out
+
+
 def part2_data(cal: dict, temps=(850.0, 900.0, 950.0), t_end_min=70):
     fit = cal["fit"]
     out = {}
@@ -73,6 +91,7 @@ def main() -> int:
     f, d1 = part1_data()
     cal = json.loads((HERE / "out" / "calibrate_byu.json").read_text())
     d2 = part2_data(cal)
+    f3, d3 = part3_data()
     meas = {}
     for r in cal["fit_table"]:
         meas.setdefault(r["T_C"], []).append((r["t_min"], r["rho_measured"]))
@@ -190,6 +209,61 @@ def main() -> int:
             fig.suptitle(f"Simulation. Part 2: BYU 200 um beams, calibrated model     t = {t2[k] / 60:4.0f} min", fontsize=19, x=0.05, ha="left")
             writer.grab_frame()
             writer.grab_frame()          # part 2 at half speed
+        for _ in range(2 * a.fps):
+            writer.grab_frame()
+        title_card(["Part 3: how fast gas moves through the forest matters",
+                    "BYU's own measurements disagree: Song 2011's Si profile needs tortuosity 0.1 to 0.9,",
+                    "Kane 2018's TMA diffusivity implies 4.4 (2.5 to 18). Cold-wall cell, 900 C, 300 um forest",
+                    "Tortuosity 0.54, 1 and 4.4, each with the gas preheater off and on"], 3 * a.fps)
+        # ---------------- part 3 ----------------
+        r3 = d3[(TAUS[0], "cold-wall, preheater off")][0]
+        for k in range(len(r3.t)):
+            fig.clf()
+            gs = fig.add_gridspec(1, 11, width_ratios=[1, 1, 0.35, 1, 1, 0.35, 1, 1, 0.22, 1.6, 7.0], left=0.05, right=0.97,
+                                  top=0.78, bottom=0.16, wspace=0.12)
+            slots = [0, 1, 3, 4, 6, 7]
+            i = 0
+            for tau in TAUS:
+                for name in ("cold-wall, preheater off", "cold-wall, preheater on"):
+                    res, sm = d3[(tau, name)]
+                    ax = fig.add_subplot(gs[0, slots[i]])
+                    zf = np.concatenate([[0.0], np.cumsum(res.w)]) * 1e6
+                    img = np.tile(res.rho[k][:, None], (1, 2))
+                    ax.pcolormesh([0, 0.5, 1], zf, img, cmap=cmap, vmin=0, vmax=RHO_MAX, shading="flat")
+                    ax.set_xticks([])
+                    ax.set_ylim(0, f3.H * 1e6)
+                    if i == 0:
+                        ax.set_ylabel("height above substrate (um)")
+                    else:
+                        ax.set_yticklabels([])
+                    ax.set_title("off" if "off" in name else "on", fontsize=13)
+                    if "off" in name:
+                        ax.text(1.0, 1.09, f"tortuosity {tau:g}", transform=ax.transAxes, ha="center", fontsize=14,
+                                color=TAU_PAL[tau], weight="bold")
+                    if np.isfinite(res.t_seal) and res.t[k] >= res.t_seal:
+                        ax.text(0.5, -0.03, f"sealed\n{res.t_seal / 60:.1f} min\nfill {sm['fill_fraction_at_seal']:.2f}",
+                                transform=ax.transAxes, ha="center", va="top", fontsize=11)
+                    i += 1
+            cax = fig.add_subplot(gs[0, 8])
+            fig.colorbar(plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(0, RHO_MAX)), cax=cax, label="local density (kg/m3)")
+            ax = fig.add_subplot(gs[0, 10])
+            for tau in TAUS:
+                for name, ls in (("cold-wall, preheater off", "-"), ("cold-wall, preheater on", "--")):
+                    res, sm = d3[(tau, name)]
+                    mg = res.m_area * 1e-4 * 1e6
+                    ax.plot(res.t[: k + 1] / 60, mg[: k + 1], color=TAU_PAL[tau], ls=ls, lw=3,
+                            label=f"tortuosity {tau:g}, preheater {'off' if 'off' in name else 'on'}")
+                    ax.plot(res.t[k] / 60, mg[k], "o", color=TAU_PAL[tau], ms=8)
+            ax.set_xlim(0, r3.t[-1] / 60)
+            ax.set_ylim(0, 1.08 * max(v[0].m_area.max() for v in d3.values()) * 1e-4 * 1e6)
+            ax.set_xlabel("time (min)")
+            ax.set_ylabel("deposited mass on a 1 cm2 chip (mg)")
+            ax.grid(color="0.9")
+            ax.legend(loc="lower right", frameon=False, fontsize=12)
+            ax.set_title("What the balance records (the record pins the tortuosity: balance_inference.py)", fontsize=13)
+            fig.suptitle(f"Simulation. Part 3: forest diffusivity, cold-wall cell at 900 C, 300 um forest"
+                         f"     t = {r3.t[k] / 60:4.1f} min", fontsize=17, x=0.05, ha="left")
+            writer.grab_frame()
         for _ in range(3 * a.fps):
             writer.grab_frame()
     plt.close(fig)
