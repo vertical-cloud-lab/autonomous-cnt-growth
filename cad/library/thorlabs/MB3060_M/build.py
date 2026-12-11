@@ -11,11 +11,13 @@ y along the 300 mm width. Tap (i, j), i = 0..23, j = 0..11, is at x = -287.5 + 2
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import cadquery as cq
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))   # cad/library: libcad
 ROOT = HERE.parents[3]
 STEP = ROOT / "cad" / "vendor-cache" / "thorlabs" / "MB3060_M" / "6281-e0w.step"
 
@@ -66,9 +68,11 @@ def vendor():
 
 def build(source: str = "auto", **kw):
     """(workplane, source used), the cad/library/libcad.py convention."""
-    if source in ("auto", "vendor"):
+    import libcad as _L          # the render guard: renders and CNT_VENDOR_CAD=off keep the reconstruction (issue 48)
+    if source == "vendor" or (source == "auto" and _L.vendor_allowed()):
         v = vendor()
         if v is not None:
+            _L.VENDOR_USED.add(_L.ref_of(HERE))   # arms libcad's write guard in this process
             return v, "vendor"
         if source == "vendor":
             raise FileNotFoundError("vendor CAD not cached: run cad/library/fetch_vendor_cad.py")
