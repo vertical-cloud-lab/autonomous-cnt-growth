@@ -191,10 +191,10 @@ almost only on the purge-out flow and the cell volume.
    cooling, $1,650 to $3,000 a year) is the largest facility load the instrument creates, far above
    the instrument's own 1.2 kW.
 
-## Reproduce
+## How to regenerate
 
-From the repository root, in a Python 3.12 environment (`PIP_TIMEOUT=600 PIP_RETRIES=2 pip install
-numpy==2.5.5 scipy==1.18.1 cantera==3.2.0 matplotlib==3.11.2 imageio-ffmpeg==0.8.2`):
+From the repository root, in a Python 3.12 environment
+(`PIP_TIMEOUT=600 PIP_RETRIES=2 pip install -r simulation/power-utilities/requirements.txt`):
 
 ```bash
 python simulation/power-utilities/model/inventory_scan.py             # inventory check, out/inventory_scan.md (1 s)
@@ -204,13 +204,37 @@ python simulation/power-utilities/model/furnace.py --check --table    # furnace 
 python simulation/power-utilities/model/run_model.py                  # runs, days, circuits, water, UPS, HVAC, Monte Carlo (42 s)
 python simulation/power-utilities/model/report.py                     # out/summary.md and out/output.json (1 s)
 python simulation/power-utilities/model/plots.py --anim               # figures and the animation (2 min)
+python simulation/power-utilities/model/check_outputs.py              # the checks below; exit 1 on any failure
 python simulation/power-utilities/model/fetch_weather.py              # only to refresh the weather file (network)
+```
+
+After regenerating, commit, then record the outputs (`MANIFEST.json` in `out/` and `figures/`, checked by
+`check_all.py`):
+
+```bash
+python .claude/skills/provenance/scripts/manifest.py write simulation/power-utilities/out --cmd "<the out/ commands above>" \
+    --packages numpy,scipy,cantera --sources simulation/power-utilities/model simulation/power-utilities/data \
+    simulation/validation-data/thermal/materials_water.csv bom/bom.csv
+python .claude/skills/provenance/scripts/manifest.py write simulation/power-utilities/figures \
+    --cmd "python simulation/power-utilities/model/plots.py --anim" --packages numpy,matplotlib,imageio-ffmpeg \
+    --sources simulation/power-utilities/model simulation/power-utilities/data
 ```
 
 Ran on the GitHub runner (4 vCPU), 2026-12-11: Python 3.12.16, numpy 2.5.5, scipy 1.18.1, Cantera 3.2.0,
 matplotlib 3.11.2, imageio-ffmpeg 0.8.2. `out/run_model.json` records the input hash, versions, commit
 and run time; `run_model.py --skip-mc` skips the Monte Carlo. A full rerun at b812712 reproduced every
 result in `out/run_model.json` and `out/stage_heater_mc.json` exactly, and the figures byte for byte.
+
+## Checks that must pass
+
+- `model/check_outputs.py`: 19 checks, all passing at this commit: the inventory scan has no
+  unbudgeted, stale or mismatched rows; the known answers and the Hart 2006 Ar/H2 comparison in the
+  "Checks" table are within their tolerances; every energy, circuit and heat book balances to 1e-9; the
+  5 s step is within 2 % of 1 s; the Monte Carlo surrogate is within 2 % and its P95 values are stable
+  to 5 %; every circuit stays under 16 A; the UPS meets 30 min.
+- `manifest.py check` on `out/` and `figures/` (run by `check_all.py`): every output matches its hash
+  and no source has changed since. Changing `bom/bom.csv` marks `out/` stale on purpose: rerun
+  `inventory_scan.py` to see whether `data/devices.csv` still covers every powered line.
 
 **Videos** (BYU Vertical Cloud Lab channel, unlisted; for the playlist "Autonomous CNT growth
 instrument: design progression"): [nUaNSfll3oI](https://www.youtube.com/watch?v=nUaNSfll3oI), the run
@@ -221,12 +245,15 @@ superseded) is YDsBi3JEnCk.
 
 | Path | What |
 |---|---|
-| [`facilities.md`](facilities.md) | what BYU must provide: circuits, receptacles, disconnect, water, exhaust and make-up air, UPS, network |
+| [`facilities.md`](facilities.md) | what BYU must provide: circuits, receptacles, disconnect, water, exhaust and make-up air, room heat, UPS |
 | [`HANDOFF.md`](HANDOFF.md) | proposed changes outside this folder (target file, exact change, reason) |
 | [`data/devices.csv`](data/devices.csv), [`data/options.csv`](data/options.csv) | every powered device and option, with sources |
 | [`data/nameplates/`](data/nameplates/) | nameplate notes per subsystem |
 | [`data/provo_hourly_2015-2024.csv.gz`](data/provo_hourly_2015-2024.csv.gz) | hourly ERA5 temperature, humidity and pressure for Provo (Open-Meteo, CC BY 4.0; Hersbach et al. 2020, doi:10.1002/qj.3803) |
-| [`model/`](model/) | the scripts above, plus `gasprops.py` (Cantera gas properties) |
+| [`model/`](model/) | the scripts above, plus `gasprops.py` (Cantera gas properties) and `check_outputs.py` (the checks) |
 | [`out/`](out/) | JSON and CSV results, time series at 10 s (runs) and 30 s (day 1), the generated summary |
 | [`figures/`](figures/) | figures and the animation (each labeled "Simulation, not measured") |
 | [`literature/`](literature/) | sources, search log and the Edison attempt |
+| [`requirements.txt`](requirements.txt) | pinned packages (Python 3.12) |
+| [`worklog.md`](worklog.md) | this run's work-log entry (to merge into `simulation/worklog.md`) |
+| [`figures/SOURCES.md`](figures/SOURCES.md), `out/MANIFEST.json`, `figures/MANIFEST.json` | what each figure shows, and the hashes, command, versions and commit behind the outputs |

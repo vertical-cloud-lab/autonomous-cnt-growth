@@ -168,6 +168,25 @@ Each needs a fully specified link, price and lead time (bom-and-sourcing skill).
 | POC-304 (gas, water, purge) | Coil inlet and outlet water temperatures and the flow, during a hold and a ramp; the exhaust O2 reading during the purge-out | heat to the water (105 W peak); the purge-out time (14.1 min for 6 volumes at 1000 sccm) |
 | First furnace bake-out (POC-301 or commissioning) | Holding power at 750 C with a logging plug-in power meter or clamp meter | the furnace model's 189 W (Carbolite-based 162 to 324 W) |
 
+## H14. Proposed decision rows (decisions)
+
+- **Target:** [`decisions/decisions.csv`](../../decisions/decisions.csv); ids assigned at integration
+  (the simulation block ends at DEC-607 today).
+- **Change:** append these rows; all are agent-proposed until a person accepts them.
+
+```csv
+DEC-6xx,2026-12-11,growth,Stage-heater supply (G84),"keep the Z20-10-U (20 V 10 A, 200 W); a 20 V 20 A Z+ (400 W); a supply with a higher voltage and the same current","20 V 20 A Z+ (400 W), same family and interface","the stage model needs 12.9 A at 750 C in the growth gas and 15.9 A at 900 C in He/H2; the 10 A supply stalls at 480 C on the REQ-310 recipe; a higher voltage does not help a 0.7 to 0.9 ohm button; the 400 W unit draws about 5.0 A at 100 VAC and keeps circuit C2 under 16 A","REQ-301; REQ-310; REQ-932",agent-proposed,,simulation/power-utilities/out/stage_heater_nominal.json; simulation/power-utilities/out/run_model.json,
+DEC-6xx,2026-12-11,growth,Flow for the cool and purge-out step of the REQ-310 cycle,"1000 sccm Ar (as in the recipe); 2000 sccm Ar (G26's full scale); pump-and-backfill purge-out (REQ-306)","none yet: for Rob and Sterling","at 1000 sccm the run takes 41.9 min (P95 45.9; 10.5 % of samples over 45); at 2000 sccm 40.7 min (P95 45.0; 4.7 %); with 4.31 L instead of 2.92 L, 48.7 min at 1000 sccm; pump-and-backfill would leave the stage's own cooling (13.5 min to 50 C) as the limit","REQ-310; REQ-306; IF-12",agent-proposed (options only),,simulation/power-utilities/out/run_model.json,
+DEC-6xx,2026-12-11,facility,Branch circuits for the instrument,"six dedicated 120 V 20 A circuits as in REQ-932; seven (adding the chiller) plus a general-purpose outlet; a 208/240 V circuit for full-power robot charging","seven dedicated 120 V 20 A circuits plus a general-purpose outlet for the HEPA enclosure; six if building process water cools the cell; no 208/240 V","every simulated peak and every circuit's nameplate sum is under 16 A; at 120 V the robot charger keeps the battery above 82 % state of charge over a campaign day","REQ-932; IF-13; IF-16",agent-proposed,,simulation/power-utilities/facilities.md,
+```
+
+## H15. Work log (integration)
+
+- **Target:** [`simulation/worklog.md`](../worklog.md).
+- **Change:** copy the entry in [`worklog.md`](worklog.md) (this folder) to the top of the simulation work
+  log at integration.
+- **Reason:** the ten runs keep their logs in their own folders so their pushes do not collide.
+
 ## No change needed (checked)
 
 - **24 V supplies:** the simulated peak bus loads are G82 41 W (HDR-150-24, 127 W at 115 VAC), E811 34 W
