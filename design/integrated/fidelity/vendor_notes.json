@@ -1,0 +1,102 @@
+{
+ "mcmaster-carr/2283T1": {
+  "result": "explained; fixed",
+  "note": "Fixed in this pass: the two mounting holes are 76.2 mm apart (were 190, an estimate) and the arms flare as in the file. The file hangs the chain lock as 27 loose links below the rack, ours draws a bar between the arm tips (box Y and Z). Left: the strap bends into the arms with about a 4 mm radius where ours is square (3.9 mm at the ends of the strap, away from the holes)."
+ },
+ "mcmaster-carr/5537T536": {
+  "result": "explained",
+  "note": "The file adds the drop-in nuts' spring clips (box Y and Z). Leg faces, screw axes and the 27 x 30 mm leg outline match; the diagonal web differs by up to 2 mm and touches nothing."
+ },
+ "mcmaster-carr/5537T67": {
+  "result": "pass; conflict",
+  "note": "Conflict: the file draws the locating boss 1.2 mm wider than McMaster's 3D viewer model (7.78 mm, which ours follows), too wide for the rail's 8 mm slot opening. Kept 7.78; measure a nut on arrival."
+ },
+ "mcmaster-carr/5537T902": {
+  "result": "pass",
+  "note": "The file is the 304.8 mm stock length; compared at that length."
+ },
+ "mcmaster-carr/5537T983": {
+  "result": "pass",
+  "note": "The 4.0 mm section at the rail end is the jam nut's place on the stem, which is set at assembly."
+ },
+ "mcmaster-carr/7592T663": {
+  "result": "pass",
+  "note": ""
+ },
+ "mcmaster-carr/91292A113": {
+  "result": "pass",
+  "note": "Tip section: the thread's end chamfer."
+ },
+ "mcmaster-carr/91828A251": {
+  "result": "pass; fixed",
+  "note": "Fixed in this pass: 5.0 mm tall (DIN 934), was 5.2."
+ },
+ "mcmaster-carr/92095A226": {
+  "result": "pass",
+  "note": "Drive section: the hex socket and the dome's top."
+ },
+ "mcmaster-carr/92095A240": {
+  "result": "pass",
+  "note": "As 92095A226."
+ },
+ "mcmaster-carr/92095A242": {
+  "result": "pass",
+  "note": "As 92095A226."
+ },
+ "mcmaster-carr/92095A286": {
+  "result": "pass",
+  "note": "As 92095A226."
+ },
+ "mcmaster-carr/92095A290": {
+  "result": "pass",
+  "note": "As 92095A226."
+ },
+ "mcmaster-carr/92196A146": {
+  "result": "pass",
+  "note": "Tip section: the thread's end chamfer."
+ },
+ "mcmaster-carr/92196A148": {
+  "result": "pass",
+  "note": "As 92196A146."
+ },
+ "mcmaster-carr/92196A151": {
+  "result": "pass",
+  "note": "As 92196A146."
+ },
+ "mcmaster-carr/92196A198": {
+  "result": "pass; new",
+  "note": "New library part drawn in this pass (growth G98). Tip: thread chamfer."
+ },
+ "mcmaster-carr/93625A200": {
+  "result": "pass; new",
+  "note": "New library part (growth G79). Ours has sharp hex corners (0.13 mm more across corners) and no bearing-face chamfer; 8 mm across flats matches."
+ },
+ "mcmaster-carr/91292A125": {
+  "result": "pass; new",
+  "note": "New library part (growth G99). Tip: thread chamfer."
+ },
+ "mcmaster-carr/91292A126": {
+  "result": "pass; new",
+  "note": "New library part (growth G58)."
+ },
+ "mcmaster-carr/91292A127": {
+  "result": "pass; new",
+  "note": "New library part (growth G97)."
+ },
+ "mcmaster-carr/91292A128": {
+  "result": "pass; new",
+  "note": "New library part (growth G96)."
+ },
+ "agilent/IDP3B01": {
+  "result": "pass; fixed",
+  "note": "Fixed in this pass: the exhaust barb's root is 9.65 mm and a 2.55 mm lead-in puts its tip 18.39 mm beyond the exhaust face (we had 8.3 mm and 15.84 +- 3). NW16 inlet, exhaust axis, power inlet and the four mounting slots agree within 0.8 mm. The file is surfaces only, so its volume means nothing; the 10 mm base and slot sections are the rubber feet's shape; the slots themselves agree within 0.1 mm."
+ },
+ "tdk-lambda/Z20-10-U": {
+  "result": "pass; fixed",
+  "note": "Fixed in this pass: the output busbars are 2.5 x 10.0 mm with their top (where the cable lugs bolt on) at 76.4 mm, as in the file (the drawing read 2.6 x 10.8 at 75.6); their M6 holes were already within 0.3 mm, and the three M4 mounting holes match exactly. The datum sections at the busbars and the front panel differ by design: ours carries the M6 screws, washers and nuts, which the file leaves out, and the file's case is hollow sheet metal (hence the volume)."
+ },
+ "omron/E5CC-QX2ASM-800": {
+  "result": "pass; registration fixed",
+  "note": "Registered on the bezel's back face. The file draws bezel and packing as one 5.0 mm block and its key strip 1.0 mm proud (ours keeps the keys inside the rim), so its box is 1.1 mm deeper. Bezel, body, depth to the terminals (0.13 mm apart) and the adapter's 58 mm match."
+ }
+}

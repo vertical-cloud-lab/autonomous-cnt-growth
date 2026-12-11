@@ -59,11 +59,11 @@ records (BOM CSVs, `requirements/`, `decisions/`, `docs/interfaces.md`, `cad/lib
 
 | # | From | Hand-off | Owner | Status |
 |---|---|---|---|---|
-| R1 | R16 | `design/robotics/cad/model.py` PARAMS: `arm_mount_x` +258 -> -247 +- 6; `module_mass` 81.5 -> 95 +- 3; `module_com_x, module_com_z` (98, 490) -> (-145 +- 36, 486 +- 43); tower 297.5 mm at the rear | R | todo |
-| R2 | R16 | transport pod: `POD_XY` (-250, 0) is inside the tower; move into the load area (x -92 to +390), e.g. x 150; deck grid 100 mm, so the pod's 50 mm bolt pattern changes | R | todo |
-| R3 | R16 | tip-over (REQ-707): negative margins at 0.3 g reaching back 600 mm with 12.5 kg (-51) and 1000 mm sideways (-68): speed or payload limits | R, S | todo |
-| R4 | R6, R15 | `design/safety/cad/library_parts.py`: honor `fidelity_note` (as `check_fidelity.py` does); read `drawing_mm` or `published_mm`; accept `fidelity` as a mapping (waveshare); regenerate `design/safety/out/cad` (`panel.py --render`, `model.py --render`, `library_parts.py --check --sheet`; never `--render` on the IDEC parts) | R | todo |
-| R5 | R15 | safety C10 measures the reset button at the `panel_hole` datum, not the bounding-box center (1200 -> 1202 artifact) | R | todo |
+| R1 | R16 | `design/robotics/cad/model.py` PARAMS: `arm_mount_x` +258 -> -247 +- 6; `module_mass` 81.5 -> 95 +- 3; `module_com_x, module_com_z` (98, 490) -> (-145 +- 36, 486 +- 43); tower 297.5 mm at the rear | R | done (ddf279b): arm mount at the rear, 95 kg; stow pose and route hub moved |
+| R2 | R16 | transport pod: `POD_XY` (-250, 0) is inside the tower; move into the load area (x -92 to +390), e.g. x 150; deck grid 100 mm, so the pod's 50 mm bolt pattern changes | R | done (ddf279b): pod at x 235 (150 failed the forearm check), bolts (+/-100, +/-100), lid on +y |
+| R3 | R16 | tip-over (REQ-707): negative margins at 0.3 g reaching back 600 mm with 12.5 kg (-51) and 1000 mm sideways (-68): speed or payload limits | R, S | done (ddf279b): limits in REQ-707 note (proposed), RISK-706 |
+| R4 | R6, R15 | `design/safety/cad/library_parts.py`: honor `fidelity_note` (as `check_fidelity.py` does); read `drawing_mm` or `published_mm`; accept `fidelity` as a mapping (waveshare); regenerate `design/safety/out/cad` (`panel.py --render`, `model.py --render`, `library_parts.py --check --sheet`; never `--render` on the IDEC parts) | R | done (ddf279b) |
+| R5 | R15 | safety C10 measures the reset button at the `panel_hole` datum, not the bounding-box center (1200 -> 1202 artifact) | R | done (ddf279b): 1200 mm |
 
 ## Shared records
 

@@ -198,7 +198,7 @@
     "limit_controllers"
    ]
   },
-  "B5a": {
+  "B106": {
    "bom_id": "G83",
    "label": "Mounting adapter for the E5CC (in the controller's box)",
    "cad_parts": [
@@ -1249,8 +1249,8 @@
      ]
     },
     {
-     "callout": "B5a",
-     "qty": 2,
+     "callout": "B106",
+     "qty": 0,
      "insert": [
       0,
       -1,

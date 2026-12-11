@@ -49,7 +49,7 @@ Before PR 40 the distinct parts were 202: 73 (36 %) maker's CAD, 94 (47 %) drawi
 
 - **Maker's own CAD (128):**
   - 34 Lesker parts were measured on or checked against Lesker's own 3D-viewer models (runs 11 to 13): the CF flanges, cross, nipple, reducer, gaskets, bolt sets and viewports, all 18 KF and ISO parts, and the gate valve, pilot solenoid, isolation valve and check valve.
-  - 25 parts were checked in the integration pass against the maker's STEP (the IGES for the Omron E5CC), now cached privately: 22 McMaster parts (six of them, the gas panel's M5 and 8-32 screws and the M5 locknut, are new library parts drawn to the cached files), Agilent's IDP-3, TDK-Lambda's Z20-10-U and the E5CC.
+  - 25 parts were checked in the integration pass against the maker's STEP (the IGES for the Omron E5CC), now cached privately: 22 McMaster parts (six of them, the gas panel's M5 and 8-32 screws and the M5 locknut, are new library parts drawn to the cached files), Agilent's IDP-3, TDK-Lambda's Z20-10-U and the E5CC. The part-by-part differences, and the five reconstructions this fixed, are in [`vendor_vs_reconstruction.md`](vendor_vs_reconstruction.md) (`vendor_table.py`).
 - **Photos or video (6):**
   - The KLA G200X, TA DMA 850 and NETZSCH TMA 512 come from camera and silhouette fits to the makers' renders, images and video, with only a few documented overall sizes.
   - CI Precision's MK2-M5 comes from two calibrated maker's photos and its three published sizes.
