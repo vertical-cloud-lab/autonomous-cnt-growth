@@ -17,6 +17,10 @@ cad_source:
     what: Intel's native CAD (SolidWorks parts) for the D405, not used
     url: https://dev.realsenseai.com/docs/cad-files
     note: named by RealSense support (community post "RealSense D405 / D401 official CAD files now available"); not fetched
+  - id: d400-datasheet
+    what: Table 3-54 (D405 mechanical dimensions, p. 67), Table 4-22 (depth origin, p. 92), Figure 10-14 (drawing MD0603901 rev 02, p. 144)
+    url: https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf
+    note: "read 2026-12-11 (issue 48), sha256 96cb5706bd879479bab36648bd3ec67f6338b4616d696dda55007f898182454f; the drawing's dimensions are all in parentheses (reference) and only Table 3-54 gives limits"
   - id: intel-product-page
     url: https://intelrealsense.com/depth-camera-d405/
     note: >-
@@ -24,12 +28,12 @@ cad_source:
       page, 2026-12-10)
 
 dimensions:
-  body: {value: "42 x 42 x 23", unit: mm, source: "intel-ros-mesh (42.09 x 42.0 x 23.0); URDF d405_cam_width, _height, _depth", confidence: high}
-  back_m3_holes: {value: "2 x M3, 20.0 mm apart, on the horizontal center line of the back face, at least 4 deep", source: "intel-ros-mesh: two Ø2.49 holes at x = ±10.0, open at z = -19", confidence: medium}
-  tripod_hole: {value: "1/4-20 UNC underneath, 14.65 mm behind the front glass", source: "intel-ros-mesh (Ø6.3 hole at z = -14.65); URDF d405_cam_mount_from_center_offset 0.01465", confidence: high}
-  usb_c: {value: "USB-C on the +x side, slot 13.9 x 3.6 centered 16.2 behind the glass, locking-screw holes 18.0 apart", source: intel-ros-mesh, confidence: medium}
+  body: {value: "42 x 42 x 23", unit: mm, source: "d400-datasheet Table 3-54 (42, 42, 23, each +/-0.15); intel-ros-mesh (42.09 x 42.0 x 23.0); URDF d405_cam_width, _height, _depth", confidence: high}
+  back_m3_holes: {value: "2 x M3 x 0.5, 20.0 mm apart, on the horizontal center line of the back face, 4.0 maximum insert", source: "d400-datasheet Figure 10-14 back view ((20.00), 2X M3x0.5 MAXIMUM INSERT 4.0mm); intel-ros-mesh: two Ø2.49 holes at x = ±10.0, open at z = -19", confidence: high}
+  tripod_hole: {value: "1/4-20 UNC underneath, 14.65 mm behind the front glass (8.35 from the back), 5.0 maximum insert", source: "d400-datasheet Figure 10-14 bottom view ((23.00), (8.35), 1/4-20 MAXIMUM INSERT 5.0MM); intel-ros-mesh (Ø6.3 hole at z = -14.65); URDF d405_cam_mount_from_center_offset 0.01465", confidence: high}
+  usb_c: {value: "USB-C on the +x side, slot 13.9 x 3.6 centered 16.2 behind the glass (drawing: 6.82 from the back, 16.18 behind the glass), 2 x M2 x 0.4 locking-screw holes 18.0 apart, 3 mm maximum insert", source: "intel-ros-mesh; d400-datasheet Figure 10-14 side view ((6.82), (18.00), 2X M2x0.4 MAXIMUM INSERT 3MM)", confidence: medium}
   back_edge_round: {value: 4.0, unit: mm, source: "intel-ros-mesh section areas (1502 mm² at 0.5 mm from the back against 1710 mm² at 4 mm)", confidence: low}
-  mass: {value: 60, unit: g, source: agent estimate, confidence: low}
+  mass: {value: 58, unit: g, source: "d400-datasheet Table 3-54: 58 g, +/-10 % (was a 60 g agent estimate until issue 48)", confidence: high}
 
 datums:
   optical_axis: {point: [0, 0, 0], axis: [0, 0, 1], note: center of the front glass, between the two imagers}
@@ -38,9 +42,77 @@ datums:
   usb_c: {point: [21.0, 0, -16.2], axis: [1, 0, 0]}
 
 fidelity:
-  - feature: body envelope
-    model: "42.0 x 42.0 x 23.0"
-    reference: "Intel mesh 42.09 x 42.0 x 23.0 (0.2 % in x)"
-  - feature: M3 hole spacing
-    model: 20.0
-    reference: "Intel mesh 20.0"
+  checks:
+    - feature: body envelope
+      model: "42.0 x 42.0 x 23.0"
+      reference: "Intel mesh 42.09 x 42.0 x 23.0 (0.2 % in x)"
+    - feature: M3 hole spacing
+      model: 20.0
+      reference: "Intel mesh 20.0"
+  dimension_checks:
+    - name: width
+      stated_mm: 42.0
+      tol_mm: 0.15
+      source: "RealSense D400 Series datasheet 337029-017 (Mar 2026), Table 3-54 (p. 67): width 41.85 min, 42 nominal, 42.15 max"
+      measure: {bbox: x}
+    - name: height
+      stated_mm: 42.0
+      tol_mm: 0.15
+      source: "RealSense D400 Series datasheet 337029-017 (Mar 2026), Table 3-54 (p. 67): height 41.85 min, 42 nominal, 42.15 max"
+      measure: {bbox: y}
+    - name: depth
+      stated_mm: 23.0
+      tol_mm: 0.15
+      source: "RealSense D400 Series datasheet 337029-017 (Mar 2026), Table 3-54 (p. 67): depth 22.85 min, 23 nominal, 23.15 max"
+      measure: {bbox: z}
+    - name: back M3 pair spacing
+      stated_mm: 20.0
+      tol_mm: 0.05
+      source: "RealSense D400 Series datasheet 337029-017 (Mar 2026), Figure 10-14 (p. 144), drawing MD0603901 rev 02, back view: (20.00), 2X M3x0.5"
+      measure: {axis_gap: {near: [[11.25, 0, -21.0], [-8.75, 0, -21.0]]}}
+    - name: back M3 x 0.5 tapped hole bore
+      stated_mm: 2.49
+      tol_mm: 0.05
+      source: "RealSense D400 Series datasheet 337029-017 (Mar 2026), Figure 10-14 (p. 144), drawing MD0603901 rev 02, back view: 2X M3x0.5; bore as Intel's mesh draws it (intel-ros-mesh, Ø2.49, as recorded in dimensions.back_m3_holes)"
+      measure: {cyl_d: {near: [11.25, 0, -21.0], axis: [0, 0, 1]}}
+    - name: back M3 hole depth (maximum insert)
+      stated_mm: 4.0
+      tol_mm: 0.05
+      source: "RealSense D400 Series datasheet 337029-017 (Mar 2026), Figure 10-14 (p. 144), drawing MD0603901 rev 02, back view: MAXIMUM INSERT 4.0mm"
+      note: "A maximum screw insertion, so a lower bound on the thread depth; the model's holes are drawn exactly that deep."
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 0, -23.0], [10.0, 0, -19.0]]}}
+    - name: tripod 1/4-20 hole behind the front glass
+      stated_mm: 14.65
+      tol_mm: 0.05
+      source: "RealSense D400 Series datasheet 337029-017 (Mar 2026), Figure 10-14 (p. 144), drawing MD0603901 rev 02, bottom view: (23.00) less (8.35) from the back face; URDF d405_cam_mount_from_center_offset 0.01465 m"
+      note: "Measured as the hole axis's distance from the frame's Y axis, valid because the hole is on the x = 0 center line (Table 4-22, p. 92, puts the left imager 9 mm from it, half the 18 mm baseline)."
+      measure: {axis_radius: {near: [3.175, -19.0, -14.65], about: [0, 1, 0]}}
+    - name: tripod 1/4-20 UNC hole diameter
+      stated_mm: 6.35
+      tol_mm: 0.05
+      source: "RealSense D400 Series datasheet 337029-017 (Mar 2026), Figure 10-14 (p. 144), drawing MD0603901 rev 02, bottom view: 1/4-20, MAXIMUM INSERT 5.0MM; ASME B1.1 basic major diameter 0.2500 in."
+      note: "Drawn at the basic major diameter (Intel's mesh: Ø6.3); the hole is 6.0 deep, past the 5.0 mm maximum insert."
+      measure: {cyl_d: {near: [3.175, -19.0, -14.65], axis: [0, 1, 0]}}
+    - name: USB-C port centerline from the back face
+      stated_mm: 6.82
+      tol_mm: 0.05
+      source: "RealSense D400 Series datasheet 337029-017 (Mar 2026), Figure 10-14 (p. 144), drawing MD0603901 rev 02, side view: (6.82)"
+      note: "No measure primitive gives an obround slot's center or a plane-to-axis distance, so this is the model's stated value: usb_z = -16.2 (Intel's mesh), 23.0 - 16.2 = 6.8 from the back face."
+      measure: {value: 6.8}
+    - name: USB-C locking-screw pair spacing (2X M2x0.4)
+      stated_mm: 18.0
+      tol_mm: 0.05
+      source: "RealSense D400 Series datasheet 337029-017 (Mar 2026), Figure 10-14 (p. 144), drawing MD0603901 rev 02, side view: (18.00), 2X M2x0.4 MAXIMUM INSERT 3MM"
+      note: "build() did not cut these holes although its docstring named them; build.py now cuts two Ø1.6 x 3.0 holes, the mesh's bore and the maximum insert (issue 48)."
+      measure: {axis_gap: {near: [[19.5, 9.8, -16.2], [19.5, -8.2, -16.2]]}}
+    - name: USB-C locking-screw hole bore (M2 x 0.4)
+      stated_mm: 1.6
+      tol_mm: 0.05
+      source: "RealSense D400 Series datasheet 337029-017 (Mar 2026), Figure 10-14 (p. 144), drawing MD0603901 rev 02, side view: 2X M2x0.4; bore as Intel's mesh draws it (intel-ros-mesh, Ø1.6, as recorded in dimensions.usb_c)"
+      measure: {cyl_d: {near: [19.5, 9.8, -16.2], axis: [1, 0, 0]}}
+    - name: left imager from the 1/4-20 centerline
+      stated_mm: 9.0
+      tol_mm: 0.05
+      source: "RealSense D400 Series datasheet 337029-017 (Mar 2026), Table 4-22 (p. 92): D405, from centerline of 1/4-20 to left imager, 9 mm; Figure 10-14 front view: imagers (18.00) apart"
+      represented: false
+      why: "The imagers and lenses are not modeled; the optical_axis datum sits midway between them, on the tripod hole's x = 0 line."

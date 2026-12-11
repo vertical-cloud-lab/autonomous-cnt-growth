@@ -1,13 +1,36 @@
 part_number: "66-855"
 vendor: Edmund Optics
-manufacturer: Edmund Optics
+manufacturer: Advanced Illumination
+manufacturer_pn: "PS24-TL"
 description: "24 V power supply with tinned leads (USA), for the #73-830 backlight"
 link: https://www.edmundoptics.com/p/24v-power-supply-with-tinned-leads-cdeb26f1/21360/
 price_usd: {value: 95.00, basis: fetched, date: 2026-12-10}
 used_in: ["design/in-situ C4 (backlight supply; not placed in the model)"]
-frame: "Envelope only: base at z = 0."
-vendor_cad: {terms: "No STEP or dimensions on Edmund's page (2026-12-10). Envelope only.", files: []}
+frame: "Envelope only: base at z = 0, centered; X along the body's 94.66 mm length."
+vendor_cad: {terms: "No STEP on Edmund's page (2026-12-10). Advanced Illumination's PS24-TL datasheet gives the body's outline; envelope only.", files: []}
+drawing:
+  url: https://www.edmundoptics.eu/document/download/525877
+  note: "Advanced Illumination PS24-TL datasheet (c) 2021, p. 2 Mechanical Specs, 'UNITS ARE IN INCHES [MILLIMETERS]'; read 2026-12-11 (issue 48), sha256 aac73d8c6d36238bff87778aedffc03eb1805caec980876113e848c0568479cb"
 reconstruction:
-  - {feature: "60 x 45 x 35 wall-plug body with US blades", source: "agent-assumed envelope (no dimensions published)", confidence: "low"}
+  - {feature: "94.66 x 53.60 x 31.00 desktop supply body", source: "PS24-TL datasheet p. 2 (3.73 x 2.11 x 1.22 in.); until issue 48 an agent-assumed 60 x 45 x 35 wall-plug body with US blades", confidence: "high"}
+  - {feature: "detachable US AC cord and the tinned DC lead", source: "PS24-TL datasheet p. 2 (drawn, not dimensioned); not modeled", confidence: "n/a"}
 datums:
   base: {origin: [0, 0, 0], normal: [0, 0, -1]}
+fidelity:
+  dimension_checks:
+    - name: body length
+      stated_mm: 94.66
+      tol_mm: 0.05
+      source: "Advanced Illumination PS24-TL datasheet (Edmund document 525877), p. 2 Mechanical Specs: 3.73 in. [94.66]; no tolerance printed"
+      note: "The bracketed mm value is used; 3.73 in. converts to 94.74, the inch value being the rounded one."
+      measure: {bbox: x}
+    - name: body width
+      stated_mm: 53.60
+      tol_mm: 0.05
+      source: "PS24-TL datasheet p. 2: 2.11 in. [53.60]"
+      measure: {bbox: y}
+    - name: body height
+      stated_mm: 31.00
+      tol_mm: 0.05
+      source: "PS24-TL datasheet p. 2: 1.22 in. [31.00]"
+      measure: {bbox: z}

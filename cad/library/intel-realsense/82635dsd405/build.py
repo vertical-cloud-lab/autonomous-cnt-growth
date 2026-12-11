@@ -2,7 +2,9 @@
 """Intel RealSense D405 depth camera (82635DSD405): reconstruction from Intel's own mesh, and the mesh itself.
 
     build()          CadQuery solid: 42 x 42 x 23 mm body, 2 x M3 holes in the back (20 mm apart), the 1/4-20
-                     tripod hole underneath, the USB-C port with its two locking-screw holes on the +x side
+                     tripod hole underneath, the USB-C port with its two M2 locking-screw holes on the +x side
+                     (build("drawing") gives the same: the library's build(source) call; this part has no
+                     vendor solid to choose)
     vendor_mesh()    Intel's d405.stl from IntelRealSense/realsense-ros (Apache-2.0), fetched once into
                      cad/vendor-cache/ with its SHA-256; None when offline (CAD_OFFLINE=1 or no network)
 
@@ -29,8 +31,9 @@ D = dict(w=42.0, h=42.0, d=23.0,          # Intel mesh 42.09 x 42.0 x 23.0; URDF
          tripod_z=-14.65,                   # URDF d405_cam_mount_from_center_offset; mesh hole centered at z = -14.65
          tripod_d=6.35,                     # 1/4-20 UNC (mesh hole Ø6.3)
          usb_w=13.9, usb_h=3.6, usb_z=-16.2,  # mesh: slot on +x, 13.9 x 3.6, centered at z = -16.2
-         usb_screw_spacing=18.0,            # mesh: two Ø1.6 holes at y = ±9.0
-         mass_g=60.0)                       # agent estimate; Intel's figure to confirm
+         usb_screw_spacing=18.0,            # mesh: two Ø1.6 holes at y = ±9.0; datasheet Fig 10-14: 2X M2x0.4, (18.00)
+         usb_screw_drill=1.6, usb_screw_depth=3.0,  # mesh Ø1.6; Fig 10-14: maximum insert 3 mm
+         mass_g=58.0)                       # datasheet 337029-017 Table 3-54: 58 g (+/-10 %); was a 60 g estimate
 DATUMS = {"optical_axis": ((0, 0, 0), (0, 0, 1)),
           "back_m3_pair": ((0, 0, -23.0), (0, 0, -1)),
           "tripod_quarter_20": ((0, -21.0, -14.65), (0, -1, 0)),
@@ -57,7 +60,7 @@ def vendor_mesh():
     return m
 
 
-def build():
+def build(source: str = "drawing"):
     import cadquery as cq
 
     s = (cq.Workplane("XY").workplane(offset=-D["d"]).rect(D["w"], D["h"]).extrude(D["d"])
@@ -66,6 +69,9 @@ def build():
               .circle(D["m3_drill"] / 2).extrude(D["m3_depth"]))
     s = s.cut(cq.Workplane("XZ", origin=(0, -D["h"] / 2, 0)).center(0, D["tripod_z"]).circle(D["tripod_d"] / 2).extrude(-6.0))
     s = s.cut(cq.Workplane("YZ", origin=(D["w"] / 2, 0, 0)).center(0, D["usb_z"]).slot2D(D["usb_w"], D["usb_h"]).extrude(-7.0))
+    s = s.cut(cq.Workplane("YZ", origin=(D["w"] / 2, 0, 0))                         # M2 locking-screw holes beside it
+              .pushPoints([(-D["usb_screw_spacing"] / 2, D["usb_z"]), (D["usb_screw_spacing"] / 2, D["usb_z"])])
+              .circle(D["usb_screw_drill"] / 2).extrude(-D["usb_screw_depth"]))
     return s
 
 
