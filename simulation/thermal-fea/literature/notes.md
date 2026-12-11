@@ -73,6 +73,15 @@ marks numbers derived here, not read from a source.
   at 950 C, two thirds of it reflected off the stainless walls, so the opaque-glass assumption changes the glass's
   max-min by only 8 % (21 % if the band reached 2.8 um).
 
+## Sapphire (window variant)
+
+- Conductivity 27.2 W/m K at 300 K (Crystran) or 42 W/m K at 20 C (Kyocera); E 335 (Crystran) or 470 GPa (Kyocera);
+  CTE 5.0-5.6e-6/K near room temperature (Crystran) and 7.0-7.7e-6/K as a 40-400 C mean (Kyocera). Strength: 300 MPa
+  apparent elastic limit (Crystran), 690 MPa flexural (Kyocera). Clear 0.17-5.5 um (Crystran); emittance below 0.02
+  at 2.6-3.7 um and 880 C (Kyocera).
+- Viewports: Accu-Glass sapphire CF viewports bake to 350 C. Vacgen (3 C/min) and Agilent (450 C bake) were seen only
+  in search snippets; both pages returned 403.
+
 ## Still missing
 
 - **Molybdenum shield emissivity, 300-1300 K, measured** (Otsuka et al. 2005, doi:10.1016/j.energy.2004.04.019,

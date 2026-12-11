@@ -124,6 +124,22 @@ MATERIALS = {
 }
 PART_MAT = {"GLASS": "KODIAL", "KOVAR": "KOVAR", "FLANGE": "SS304L", "WELD": "SS304L"}
 
+# Window alternatives for the analytic free-disc check only (--analytic-only; no FE, since a sapphire viewport's
+# brazed mount is not the Kodial seal modeled here). Ends of the sources' ranges, low and high alpha E.
+ALT_WINDOWS = {
+    "sapphire": dict(
+        cases={"low": dict(E=335e9, nu=0.25, cte_const=5.0e-6), "high": dict(E=470e9, nu=0.25, cte_const=7.7e-6)},
+        strength_MPa=dict(apparent_elastic_limit=300.0, flexural_3pt=690.0),
+        sources=dict(
+            E="335 GPa, Poisson 0.25: Crystran, Sapphire (Al2O3) data page (crystran_sapphire); 470 GPa, Poisson "
+              "0.18-0.29: Kyocera single-crystal sapphire catalog p. 4 (kyocera_sapphire). Sapphire is anisotropic",
+            cte="low: 5.0e-6/K perpendicular to the c axis (Crystran; 5.6e-6 parallel; it notes that makers disagree). "
+                "high: 7.7e-6/K parallel to the c axis, mean 40-400 C (Kyocera; 7.0e-6 perpendicular), an upper bound "
+                "for a window at 20-60 C",
+            strength="apparent elastic limit 300 MPa (Crystran); flexural strength 690 MPa (Kyocera). No maker gives "
+                     "a long-term design allowable")),
+}
+
 # long-term design tensile stress of annealed glass (the glass maker's guidance)
 ALLOWABLE = dict(
     low_MPa=4.0, high_MPa=6.0,
@@ -732,9 +748,9 @@ def part_vm(nodes_mm, nod, part):
                 max_first_principal_MPa=round(float(np.linalg.eigvalsh(tensors(S))[:, 2].max()), 2))
 
 
-def analytic_checks(cf: CellField, T_level=None):
+def analytic_checks(cf: CellField, T_level=None, m=None):
     """Free thin disc (plane stress) with the mapped radial profile, and the fully restrained plate's bending stress."""
-    m = MATERIALS["KODIAL"]
+    m = m or MATERIALS["KODIAL"]
     aE = m["cte_const"] * m["E"] / 1e6          # MPa/K
     r = np.linspace(0.0, R_G, 161)
     th = np.linspace(0, 2 * math.pi, 72, endpoint=False)
@@ -880,6 +896,8 @@ def main():
                     help="submodel mesh levels per mount (level 3 of the sleeve and annulus, 100k+ nodes, is left out "
                          "to stay small next to the thermal runs)")
     ap.add_argument("--no-sanity", action="store_true", help="skip the uniform 100 C case")
+    ap.add_argument("--analytic-only", choices=sorted(ALT_WINDOWS), help="free-disc check of another window material "
+                    "on this field (no FE); writes out/stress/analytic/<field>_<material>.json")
     a = ap.parse_args()
     t_start = time.time()
     T, name, meta = load_field(a)
@@ -887,6 +905,24 @@ def main():
     meta["mesh_hash"] = cf.mesh_hash
     if meta.get("expected_mesh_hash") and meta["expected_mesh_hash"] != cf.mesh_hash:
         raise SystemExit(f"mesh hash {cf.mesh_hash} differs from the case's {meta['expected_mesh_hash']}")
+    if a.analytic_only:
+        alt = ALT_WINDOWS[a.analytic_only]
+        res = dict(field=meta, material=a.analytic_only, thermal_model_window_C=cf.own_glass(),
+                   command="python3 " + " ".join([str(Path(sys.argv[0]).resolve().relative_to(REPO))] + sys.argv[1:]),
+                   note="free thin disc and restrained-plate bending only (the formulas of the Kodial runs); the "
+                        "Kodial sleeve FE put its peak at 1.24-1.32 times the free disc's rim hoop (seal corner)",
+                   cases={k: analytic_checks(cf, m=v) for k, v in alt["cases"].items()},
+                   strength_MPa=alt["strength_MPa"], sources=alt["sources"])
+        worst = max(max(c["free_disc_thickness_mean"]["hoop_rim_MPa"], c["free_disc_mid_plane"]["hoop_rim_MPa"])
+                    for c in res["cases"].values())
+        res["worst_rim_hoop_MPa"] = worst
+        res["fraction_of_lower_strength"] = round(worst / min(alt["strength_MPa"].values()), 4)
+        (OUT / "analytic").mkdir(parents=True, exist_ok=True)
+        out = OUT / "analytic" / f"{name}_{a.analytic_only}.json"
+        out.write_text(json.dumps(res, indent=1, default=float) + "\n")
+        print(json.dumps({k: res[k] for k in ("thermal_model_window_C", "worst_rim_hoop_MPa", "fraction_of_lower_strength")}))
+        print(f"wrote {out.relative_to(REPO)}")
+        return
     work = OUT / name
     work.mkdir(parents=True, exist_ok=True)
     print(f"[{time.strftime('%H:%M:%S')}] field {name}: cell mesh {meta['level']} {cf.mesh_hash}, glass "

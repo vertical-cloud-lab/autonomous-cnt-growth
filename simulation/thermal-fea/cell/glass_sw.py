@@ -36,6 +36,9 @@ Run (system python3, after the steady case):
     python3 simulation/thermal-fea/cell/glass_sw.py --case h2ar60_950_bare --lam2 2.8
     python3 simulation/thermal-fea/cell/run.py --level coarse --cases glass_sw
     python3 simulation/thermal-fea/cell/glass_sw.py --case h2ar60_950_bare --lam2 2.1 --check-from h2ar60_950_bare_gsw21
+    # sapphire window (cases "sapphire"): clear 0.17-5.0 um (Crystran: 0.17-5.5 um), n 1.75 so the two faces
+    # reflect 0.14, absorptance 0.02 (agent-proposed)
+    python3 simulation/thermal-fea/cell/glass_sw.py --case h2ar60_950_bare_sapphire --lam1 0.17 --lam2 5.0 --rho 0.14 --absorbed 0.02
 """
 from __future__ import annotations
 
@@ -147,9 +150,14 @@ def main():
     ap.add_argument("--level", default="coarse")
     ap.add_argument("--lam2", type=float, default=2.1, help="long edge of the clear band (um)")
     ap.add_argument("--rays", type=int, default=2000)
+    ap.add_argument("--lam1", type=float, default=LAM1, help="short edge of the clear band (um)")
+    ap.add_argument("--rho", type=float, default=RHO_G, help="window reflectance in the band (both faces)")
+    ap.add_argument("--absorbed", type=float, default=A_G, help="window absorptance in the band")
     ap.add_argument("--check-from", default=None, help="recompute the band irradiation from this case's field and "
                     "compare (second-pass size); writes no flux file")
     a = ap.parse_args()
+    lam1, rho_g, a_g = a.lam1, a.rho, a.absorbed
+    tau_g = 1.0 - rho_g - a_g
     t0 = time.time()
     d = R.OUT / a.level
     meta = json.loads((d / f"{a.case}.json").read_text())
@@ -167,9 +175,9 @@ def main():
     rows = F.sum(axis=1)
     recip = np.abs(area[:, None] * F - (area[:, None] * F).T).max() / (area[:, None] * F).max()
 
-    band = planck_fraction(a.lam2 * T) - planck_fraction(LAM1 * T)
+    band = planck_fraction(a.lam2 * T) - planck_fraction(lam1 * T)
     E = np.where(glass, 0.0, eps * R.SIG * T ** 4 * band)
-    rho = np.where(glass, RHO_G, 1.0 - eps)
+    rho = np.where(glass, rho_g, 1.0 - eps)
     J = E.copy()
     for it in range(2000):
         Jn = E + rho * (F @ J)
@@ -179,14 +187,14 @@ def main():
         J = Jn
     Gb = F @ J
     eps_glass = eps[glass][0]
-    q = -(eps_glass - A_G) * Gb[glass]
+    q = -(eps_glass - a_g) * Gb[glass]
     # band energy check: emitted = absorbed by opaque faces + absorbed and passed by the glass
     emitted = float((E * area).sum())
     absorbed_opaque = float((eps * Gb * area)[~glass].sum())
-    leaving_glass = float(((1 - RHO_G) * Gb * area)[glass].sum())
+    leaving_glass = float(((1 - rho_g) * Gb * area)[glass].sum())
     total_glass = dict(
         irradiation_W=round(float((Gb * area)[glass].sum()), 3),
-        transmitted_W=round(float((TAU_G * Gb * area)[glass].sum()), 3),
+        transmitted_W=round(float((tau_g * Gb * area)[glass].sum()), 3),
         removed_from_glass_W=round(float((-q * area[glass]).sum()), 3),
         gray_model_glass_absorbed_band_W=round(float((eps_glass * Gb * area)[glass].sum()), 3))
     # where the band irradiation of the glass comes from (direct share of each part's emission)
@@ -199,8 +207,8 @@ def main():
     rg = np.hypot(cm[glass][:, 0], cm[glass][:, 2])
     r_out = dict(
         question="radiation in the clear band of the Kodial glass that the gray model puts into the glass",
-        case=a.case, field=field, level=a.level, mesh_hash=mesh_hash, band_um=[LAM1, a.lam2],
-        glass_band=dict(rho=RHO_G, absorbed=A_G, tau=round(TAU_G, 3), eps_gray_model=eps_glass),
+        case=a.case, field=field, level=a.level, mesh_hash=mesh_hash, band_um=[lam1, a.lam2],
+        glass_band=dict(rho=rho_g, absorbed=a_g, tau=round(tau_g, 3), eps_gray_model=eps_glass),
         checks=dict(planck=check_planck(), view_factor_rows_min_max=[round(float(rows.min()), 6), round(float(rows.max()), 6)],
                     reciprocity_rel_max=float(f"{recip:.2e}"), radiosity_iterations=it + 1,
                     band_energy_balance_rel=float(f"{(emitted - absorbed_opaque - leaving_glass) / emitted:.2e}")),

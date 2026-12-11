@@ -34,8 +34,11 @@ Append as items 8 to 10. Renumber if other runs add items first.
 >    long-wave radiation, which no glass thickness passes. Options:
 >    - a shutter or a gold-coated or polished shield in front of the glass, opened only to image (it cuts the
 >      glass's heat load; needs a motion feedthrough or a solenoid; no price yet);
->    - a sapphire or fused-silica viewport (higher shock tolerance; different spectral range for the camera;
->      no price yet);
+>    - **a sapphire viewport (modeled in the same mount):** the window runs at 54 C with a 4.1 K max-min (treated as
+>      gray), and its rim hoop is 1.0 to 6.2 MPa, about 2 % of its 300 MPa strength or less. It heats at most
+>      1.9 C/min during the 100 C/min ramp, inside the 2 to 3 C/min rule. It transmits 0.17 to 5.5 um. Sapphire CF
+>      viewports are catalog items (Accu-Glass, 350 C bake); the 4.5 in. size and price are not checked. This
+>      fixes the stress and the ramp without moving parts;
 >    - accept it with a rim thermocouple and slower ramps near the end of the heat-up: not advised, the margin is
 >      negative.
 >

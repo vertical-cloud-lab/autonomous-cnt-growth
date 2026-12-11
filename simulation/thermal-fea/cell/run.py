@@ -55,6 +55,9 @@ MAT = {
     "silicon": dict(k=(148, 42.2, 25.7), cp=(714, 903, 968), rho=2330),             # [ho1972thermal], [nistjanaf]
     "peek": dict(k=(0.25, 0.25, 0.25), cp=(1340, 1340, 1340), rho=1300),            # maker data class (Victrex 450G)
     "forest": dict(k=(0.5, 0.5, 0.5), cp=(700, 1300, 1600), rho=20),                # agent-proposed (VA-CNT forest, 0.01-0.03 g/cm3)
+    # window variant: k at 300 K and rho [crystran_sapphire] (Kyocera gives 42 W/m K at 20 C: the lower value is the
+    # conservative one); the fall with T agent-proposed (the window stays at 300-420 K); cp as the alumina row
+    "sapphire": dict(k=(27.2, 10.0, 6.0), cp=(761, 1170, 1242), rho=3970),
 }
 PART_MAT = {
     "CROSS": "ss304", "VP_FLANGE": "ss304", "VP_GLASS": "kodial", "VP_KOVAR": "kovar", "GV_NIPPLE": "ss304",
@@ -67,10 +70,11 @@ PART_MAT = {
 }
 # emissivity inside the cell, clean (as built) and sooted (carbon film after use); literature/properties.yaml radiative
 EPS_CLEAN = {"ss304": 0.25, "kodial": 0.90, "kovar": 0.30, "al6061": 0.10, "alumina": 0.45, "moly_foil": 0.12,
-             "quartz": 0.75, "silicon": 0.65, "peek": 0.90, "forest": 0.98}
+             "quartz": 0.75, "silicon": 0.65, "peek": 0.90, "forest": 0.98,
+             "sapphire": 0.85}       # sapphire: agent-proposed gray value beyond its 5.5 um edge; glass_sw.py corrects below
 EPS_SOOT = {k: max(v, 0.85) for k, v in EPS_CLEAN.items()}
 EPS_SOOT.update(kodial=0.90, forest=0.98)
-EPS_OUT = {"ss304": 0.25, "kodial": 0.90, "kovar": 0.30, "al6061": 0.30, "quartz": 0.75, "peek": 0.90}
+EPS_OUT = {"ss304": 0.25, "kodial": 0.90, "kovar": 0.30, "al6061": 0.30, "quartz": 0.75, "peek": 0.90, "sapphire": 0.85}
 COIL_GP = {"none": 0.0, "bare": 2.0, "epoxy": 40.0, "solder": 300.0}   # W/m K contact conductance per length (handcalc.py)
 
 
@@ -481,6 +485,16 @@ CASES = {
                   ("h2ar60_950_bare_stagecoil4", base(stage_coil=(40.0, 48.0, 72.0, 80.0))),
                   ("h2ar60_1200_bare_stagecoil2", base(T_set_C=1200.0, stage_coil=(40.0, 48.0))),
                   ("h2ar60_1200_bare_stagecoil4", base(T_set_C=1200.0, stage_coil=(40.0, 48.0, 72.0, 80.0)))],
+    # design variant: a sapphire window in the same mount (gray first, then with its 0.17-5 um clear band passing:
+    # glass_sw.py --case h2ar60_950_bare_sapphire --lam1 0.17 --lam2 5.0 --rho 0.14 --absorbed 0.02)
+    "sapphire": [("h2ar60_950_bare_sapphire", base(part_mat={"VP_GLASS": "sapphire"})),
+                 ("h2ar60_950_bare_sapphire_sw", base(part_mat={"VP_GLASS": "sapphire"},
+                                                      glass_sw="glass_sw_h2ar60_950_bare_sapphire_l50.json"))],
+    # the sapphire window through the heat-up (gray, so its heating is an upper bound); 900 s covers the window's
+    # fastest rise, which for Kodial came at 540 s
+    "heatup_sapphire": [("heatup_950_dt20_sapphire", base(part_mat={"VP_GLASS": "sapphire"},
+                                                          amplitude=[(0.0, 295.15), (556.8, 1223.15), (1800.0, 1223.15)],
+                                                          transient=dict(dt=20, t_end=900.0, out_every_s=60.0)))],
     "glass_sw": [("h2ar60_950_bare_gsw21", base(glass_sw="glass_sw_h2ar60_950_bare_l21.json")),
                  ("h2ar60_950_bare_gsw28", base(glass_sw="glass_sw_h2ar60_950_bare_l28.json"))],
 }

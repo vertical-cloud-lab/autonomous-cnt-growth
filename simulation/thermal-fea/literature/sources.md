@@ -575,3 +575,13 @@ no copper estimate is given.
 
 The SCHOTT "Technical Glasses" brochure copies on hand are truncated (32 KB and 1 MB), so its transmittance section
 (5.3) was not read.
+
+### Sapphire window variant (2026-12-11, about 09:00 UTC)
+
+| Engine | Query or page | Date | Results | Used |
+|---|---|---|---|---|
+| WebFetch | crystran.com sapphire data page | 2026-12-11 | 200 | `crystran_sapphire` |
+| WebSearch | `sapphire viewport 4.5" CF zero length bakeout temperature maximum heating rate sapphire window vacuum` | 2026-12-11 | 10 | Accu-Glass sapphire CF page; Vacgen and Agilent pages (both 403 to a plain fetch, not read: the 3 C/min and 450 C figures are search snippets only) |
+| WebSearch | `sapphire single crystal thermal conductivity versus temperature 300 K 400 K W/mK flexural strength MPa data sheet Kyocera` | 2026-12-11 | 10 | Kyocera catalog PDF |
+| WebFetch, then pypdfium2 text | Kyocera single-crystal sapphire catalog PDF (kept in /tmp, not committed) | 2026-12-11 | 8 pages | `kyocera_sapphire` (p. 4 table) |
+| WebFetch | accuglassproducts.com sapphire CF viewports | 2026-12-11 | 200 | `accuglass_sapphire_vp` |
