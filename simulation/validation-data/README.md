@@ -3,9 +3,8 @@
 Published measurements that the simulation wave's models (Runs 1 to 9, and Run 11's machine-learned
 potentials) can be checked against, each as a CSV with units, its source (DOI, figure or table, page)
 and how the numbers were extracted. Part of the simulation and analysis wave on PR 42
-([`../WAVE.md`](../WAVE.md)). **Status: in progress (2026-12-11).** Batches land in this order:
-forest mechanics and growth curves, then pyrolysis species, then thermal properties and part ratings,
-then infiltration, ReaxFF and mesocnt benchmarks.
+([`../WAVE.md`](../WAVE.md)). **Status: in progress (2026-12-11).** All eight topic folders have
+landed; the last batches add CVI kinetics and in-situ mass (gravimetric) growth data.
 
 Every number here is a literature value or a maker's rating. None was measured on this instrument,
 which does not exist yet.
@@ -114,7 +113,7 @@ exactly from the vector figure of arXiv:0708.1682v2, in
 | [`infiltration/fazio2012_infiltration_time_mechanics.csv`](infiltration/fazio2012_infiltration_time_mechanics.csv) | Bending strength, modulus and failure strain of carbon-infiltrated CNT cantilevers against catalyst Fe thickness and infiltration time (900 C, Ar + C2H4), BYU | Run 7 (carbon infiltration with an Ar + C2H4 recipe close to REQ-312: 30 vs 120 min); Run 6 (forest mechanics) | 6 | table-transcribed | oa |
 | [`infiltration/kane2018_knudsen_diffusion_in_forest.csv`](infiltration/kane2018_knudsen_diffusion_in_forest.csv) | Gas diffusivity inside a BYU MWCNT forest: Knudsen diffusion constant of trimethylaluminum fitted from ALD penetration depths, sticking coefficient, and the Szmyt et al. random-cylinder-array formulas evaluated for the same forest | Run 7 (carbon infiltration, CVI: the effective diffusivity and its geometric model in the Thiele modulus) | 6 | computed+text-transcribed | oa |
 | [`infiltration/li2008_methane_cvi_felt_density_vs_time.csv`](infiltration/li2008_methane_cvi_felt_density_vs_time.csv) | Bulk density of carbon-fiber felts (initial fiber volume fraction 0.071 and 0.142) against methane CVI time at 1368 K and 22.5 kPa, experimental points (classical CVI benchmark) | Run 7 (carbon infiltration: classical CVI case to check the solver's densification curve, porosity evolution and the hydrogen-inhibition kinetics of pyc_deposition_rate_ethylene_compiled.csv, which the same authors used to simulate it) | 13 | vector-extracted | oa |
-| [`infiltration/pyc_deposition_rate_ethylene_compiled.csv`](infiltration/pyc_deposition_rate_ethylene_compiled.csv) | Pyrolytic carbon deposition kinetics from ethylene (and its main products C2H2, C6H6): Arrhenius surface rate constants with hydrogen inhibition (Li et al. 2007/2008, fitted to Huettinger-group CVD data), and mean surface deposition rates and apparent order at 900 C, 2-15 kPa, 0.25-1 s, A/V 3.2 /mm computed from the measured pyrolytic carbon yields of Norinaga et al. 2006 | Run 7 (carbon infiltration: surface rate constant, activation energy, order in C2H4, hydrogen inhibition, residence-time dependence); Run 3 (gas chemistry: deposition as a carbon sink) | 27 | computed+table-transcribed+text-transcribed | oa |
+| [`infiltration/pyc_deposition_rate_ethylene_compiled.csv`](infiltration/pyc_deposition_rate_ethylene_compiled.csv) | Pyrolytic carbon deposition kinetics from ethylene (and its main products C2H2, C6H6): Arrhenius surface rate constants with hydrogen inhibition (Li et al. 2007/2008, fitted to Huettinger-group CVD data), an independent lumped set for C2H2, C6H6 and PAHs from a propane CVD/CVI model (Vignoles et al. 2004), and mean surface deposition rates and apparent order at 900 C, 2-15 kPa, 0.25-1 s, A/V 3.2 /mm computed from the measured pyrolytic carbon yields of Norinaga et al. 2006 | Run 7 (carbon infiltration: surface rate constant, activation energy, order in C2H4, hydrogen inhibition, residence-time dependence); Run 3 (gas chemistry: deposition as a carbon sink) | 30 | computed+table-transcribed+text-transcribed | oa |
 | [`infiltration/snow2020_density_vs_beam_width.csv`](infiltration/snow2020_density_vs_beam_width.csv) | Beam density and bending stiffness after carbon infiltration of CNT-forest beams 200, 250 and 300 um wide, against infiltration temperature, time and H2 flow (non-uniform infiltration, BYU) | Run 7 (carbon infiltration, CVI: width dependence of mean density as a test of diffusion-limited, skin-forming infiltration); Run 6 (forest mechanics, infiltrated beams) | 96 | table-transcribed | oa |
 | [`infiltration/song2011_si_infiltration_depth_profile.csv`](infiltration/song2011_si_infiltration_depth_profile.csv) | Coated-tube diameter against depth in a 400 um CNT forest after LPCVD silicon infiltration (SiH4, 530 C, 150 mTorr, 40 min): a measured reaction-diffusion profile in a BYU forest | Run 7 (carbon infiltration, CVI: tests the Knudsen-diffusion and Thiele-modulus geometry of a BYU forest with a different precursor; analog, not carbon) | 11 | digitized-raster | oa |
 | [`infiltration/sypherd2019_infiltration_matrix.csv`](infiltration/sypherd2019_infiltration_matrix.csv) | Carbon infiltration of patterned CNT-forest beams (200 um wide): tube diameter, beam density, bending modulus and strength against infiltration temperature, H2 flow and time (full factorial, BYU) | Run 7 (carbon infiltration, CVI); Run 6 (forest mechanics, infiltrated beams) | 44 | table-transcribed | oa |
@@ -141,6 +140,75 @@ exactly from the vector figure of arXiv:0708.1682v2, in
 | [`thermal/part_ratings_compiled.csv`](thermal/part_ratings_compiled.csv) | Makers' limits for the reaction-cell and preheater parts (temperature, ramp rate, pressure, current, flow), one row per stated value | Run 1 (thermal FEA of the reaction cell); Run 2 (reactor CFD); Run 5 (power, heat and utilities budget); Run 4 (structural FEA, pressure and material rows) | 88 | computed+table-transcribed+text-transcribed+vector-extracted | vendor-page |
 | [`vibration/amick2005_vibration_criteria.csv`](vibration/amick2005_vibration_criteria.csv) | Generic floor-vibration criteria (VC curves, ISO guidelines for people, NIST-A) as one-third octave band rms velocity limits, with the detail size each suits | Run 4 (structural FEA and modal analysis: floor excitation and whether imaging and the mechanical module see vibration that matters) | 12 | table-transcribed | oa |
 <!-- index:end -->
+
+## Synthesis figures
+
+[`synthesis/plot_synthesis.py`](synthesis/plot_synthesis.py) re-plots data from several sources on
+shared axes. It adds no numbers: every point comes from a CSV above. The figures are in
+[`synthesis/out/`](synthesis/out/).
+
+- `growth_insitu_small_multiples.png`: in-situ forest height against time from six studies (Hart 2006
+  thesis, Plata 2009 thesis, Meshot 2008, Bedewy 2009, Li 2016, Meshot 2020).
+  - Growth stops after 1 to 30 min, and in some studies the stop is abrupt.
+  - The same group's terminal heights differ two-fold at similar conditions: 1.53 mm in Meshot 2008
+    against 3.5-3.7 mm in Meshot 2009.
+  - So a model should be judged against the spread between runs
+    ([`growth/run_to_run_variation.csv`](growth/run_to_run_variation.csv)), not against one curve.
+- `preheat_effect.png`: growth rate and terminal height against the gas preheat temperature (Nessim
+  2009 thesis, Plata 2009 thesis, Meshot 2008 and 2009).
+  - Thermally treating the gas raises the rate 5 to 20 times over each study's lowest preheat.
+  - Terminal height peaks at an intermediate preheat and falls beyond it.
+  - This is the effect the preheater (REQ-302) exists to exploit; see [`HANDOFF.md`](HANDOFF.md).
+- `modulus_vs_density.png`: compressive or indentation modulus against density for as-grown,
+  mechanically densified and carbon-infiltrated forests (Cebeci 2014, Yaglioglu 2007, Sypherd 2019 BYU
+  beams), with E ~ rho^2 and rho^3 guides.
+  - The moduli span four orders of magnitude, from 1.7 MPa (Cebeci, as-grown, Berkovich tip) to
+    17.5 GPa (Sypherd's densest infiltrated beam).
+  - That range is what the in-situ load cell and indenter (Run 6) must cover.
+
+[`synthesis/animate_growth.py`](synthesis/animate_growth.py) animates the six in-situ height curves of
+the first figure on per-panel clocks (20 s plus a 3 s hold, 30 frames/s).
+
+- The render is not committed. It is on YouTube as an unlisted video, ID `OMddHV-KP5U`, for the
+  playlist "Autonomous CNT growth instrument: design progression".
+- Its description cites Meshot 2008 wrongly, and the upload token cannot edit it. The correct
+  citation is E. R. Meshot and A. J. Hart, Appl. Phys. Lett. 92, 113107 (2008),
+  doi:10.1063/1.2889497.
+
+## Rerunning
+
+The datasets are text and need nothing to read. Rebuilding the figures, the derived tables or the
+digitized points needs Python and a few packages. These are the versions used on 2026-12-11:
+
+| Package | Version | Used by |
+|---|---|---|
+| Python | 3.14.4 | everything |
+| numpy | 2.5.5 | digitizers, synthesis |
+| pandas | 3.1.2 | synthesis, a few builders |
+| matplotlib | 3.11.2 | re-plots in each `out/`, synthesis, animation |
+| scipy | 1.18.1 | axis fits and curve smoothing in digitizers |
+| pymupdf | 2.2 | vector extraction and page rendering from source PDFs |
+| pillow | 13.0.0 | raster digitizers |
+| imageio-ffmpeg | 0.8.2 (bundles ffmpeg) | animation only |
+| CoolProp | 8.1.0 | `thermal/compute_water_coolprop.py` only (kept in its own environment) |
+| poppler-utils | 26.01 (`pdfimages`, `pdftotext`) | three gas-chemistry digitizers, one thermal builder |
+
+```bash
+export PIP_TIMEOUT=600 PIP_RETRIES=2
+python -m venv /tmp/vd && /tmp/vd/bin/pip install numpy pandas matplotlib scipy pymupdf pillow imageio-ffmpeg
+cd simulation/validation-data
+/tmp/vd/bin/python check_datasets.py            # every CSV against SCHEMA.md; exit 1 on any error
+/tmp/vd/bin/python check_datasets.py --index    # also rewrites INDEX.csv and the tables above
+/tmp/vd/bin/python synthesis/plot_synthesis.py  # the three synthesis PNGs into synthesis/out/
+/tmp/vd/bin/python synthesis/animate_growth.py /tmp/growth_insitu.mp4
+```
+
+- Each digitizer takes the source PDF as its first argument and documents its own command in its
+  docstring. The PDFs are not committed (publisher copyright). Fetch each from the DOI or the open
+  copy named in the dataset's `access` line.
+- Run the digitizers with `python -I` so that nothing in the download folder is imported.
+- A rerun that gives different numbers from the committed CSV means the source file or the script
+  changed. The CSV header names which one was used.
 
 ## Sources and method
 
