@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T09:06:50Z",
-  "git_commit": "3f492b4ed8ec147207833389b13880d6aa50c534",
+  "generated_utc": "2026-12-11T09:07:29Z",
+  "git_commit": "e31728eddcb74f2899d8fffafd1c277cc04614b9",
   "git_dirty": false,
   "sources": [],
   "command": "cd simulation/forest-mechanics && PYTHONPATH=. python validation/run_validation.py && python cases/calibrate.py && python validation/chain_checks.py && python cases/indent_lu2012.py && python cases/sizing.py && python cases/bending.py && python cases/poelma2014_check.py && python cases/cyclic_pathak2013.py",
@@ -121,13 +121,13 @@
     },
     {
       "path": "sizing/sizing.json",
-      "bytes": 25703,
-      "sha256": "791078c816d93b0c4642bfd8cca73e4100ad56b2e5c81fd1194976040c4f0330"
+      "bytes": 28875,
+      "sha256": "679f1d0c16f8b192c226ad1e742cc7865b31c6ce5eba8b523a78e137888532d6"
     },
     {
       "path": "sizing/tables.md",
-      "bytes": 4352,
-      "sha256": "03dfa8de3afa85ceecaaed67cfa0a6a273cc82ddec12c5402e8a31e0a709eb02"
+      "bytes": 4741,
+      "sha256": "f336dd97d29e29a9099d24416a0a3c66780c0727e1e3d8c1b255ed20f1206ad6"
     },
     {
       "path": "validation/c2_chain_vs_2d.csv",
