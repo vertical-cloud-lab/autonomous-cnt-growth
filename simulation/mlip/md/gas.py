@@ -9,7 +9,7 @@ that slows hydrogen's motion by sqrt(2) but leaves energies and barriers unchang
 
 Every 100 fs it counts: C2H4 intact in the gas, adsorbed carbon-containing species, C-H bonds left,
 H2 left, H on the particle, carbon atoms that lost all hydrogen, carbon dissolved (>= 4 Fe), C-C
-bonds. Writes out/gas_<model>_T<T>.json and an .extxyz every 0.5 ps.
+bonds. Writes out/gas_<model>_T<T>.json (every 0.5 ps) and an .extxyz frame every --frame-ps (default 0.5 ps).
 """
 import argparse
 import sys
@@ -107,9 +107,12 @@ def main():
     ap.add_argument("--ps", type=float, default=10.0)
     ap.add_argument("--dt", type=float, default=0.75)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--frame-ps", type=float, default=0.5,
+                    help="extxyz frame interval, a multiple of the 0.1 ps census (ORC's J2 keeps 0.1 ps)")
     a = ap.parse_args()
     out = HERE / "out"; out.mkdir(exist_ok=True)
     tag = f"gas_{a.model}_T{a.T:.0f}_s{a.seed}"
+    frame_every = max(1, int(round(a.frame_ps * 10)))
     at = build(a.nfe, a.n_c2h4, a.n_h2, a.box, a.seed)
     calc = get_calc(a.model)
     dyn = langevin(at, calc, a.T, a.dt, seed=a.seed + 3)
@@ -123,8 +126,9 @@ def main():
         res["t_ps"].append((b + 1) / 10); res["census"].append(census(at))
         res["s_per_step"] = (time.time() - t0) / ((b + 1) * every)
         res["s_per_step_last_block"] = (time.time() - tb) / every  # without the first block's start-up (GPU)
-        if (b + 1) % 5 == 0:
+        if (b + 1) % frame_every == 0:
             write(out / f"{tag}.extxyz", at, append=True)
+        if (b + 1) % 5 == 0:
             dump_json(out / f"{tag}.json", res)
             print(f"{tag} t={(b+1)/10:.1f} ps {res['census'][-1]} {res['s_per_step']:.3f} s/step", flush=True)
     dump_json(out / f"{tag}.json", res)

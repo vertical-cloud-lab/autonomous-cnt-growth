@@ -79,6 +79,7 @@ def main():
     ap.add_argument("--tag", default="", help="suffix for the output names")
     ap.add_argument("--thermostat", choices=["nhc", "langevin"], default="nhc")
     ap.add_argument("--nadd", type=int, default=0, help="carbon atoms to add (sets --total-ps = nadd / k)")
+    ap.add_argument("--equil-ps", type=float, default=2.0, help="equilibration before the first carbon")
     a = ap.parse_args()
     if a.nadd:
         a.total_ps = a.nadd * a.interval_ps
@@ -96,7 +97,7 @@ def main():
         MaxwellBoltzmannDistribution(at, temperature_K=a.T, rng=np.random.default_rng(a.seed + 10))
         Stationary(at); ZeroRotation(at)
         dyn = nhc(at, a.T, a.dt)
-    dyn.run(int(2000 / a.dt))  # 2 ps to equilibrate
+    dyn.run(int(round(a.equil_ps * 1000 / a.dt)))  # 2 ps by default
     res = {"model": a.model, "T_K": a.T, "k_per_ps": k, "dt_fs": a.dt, "seed": a.seed, "thermostat": a.thermostat,
            "chunk_ps": a.chunk_ps, "t_ps": [], "state": [], "T_inst_K": [], "s_per_step": None}
     steps_chunk = int(round(a.chunk_ps * 1000 / a.dt)); next_add = 0.0

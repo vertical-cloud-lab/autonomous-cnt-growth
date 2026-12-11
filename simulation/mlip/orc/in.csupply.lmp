@@ -8,19 +8,31 @@
 #
 #   lmp -in in.csupply.lmp -var MODEL deepcnt-22.pb -var DATA data.fe55 -var T 1100 \
 #       -var EVERY 50000 -var NADD 80 -var SEED 1 -var CX 20 -var CY 20 -var CZ 20
-#   continue a run that hit its time limit (same variables, plus the newer restart file):
-#       ... -var RESUME 1 -var RESTART restart.b
+#   continue a run that stopped before the end (same variables, plus the newest restart file):
+#       ... -var RESUME 1 -var RESTART restart.400000
 # Variables: MODEL, DATA, T (K), EVERY (steps between additions), NADD (atoms to add), SEED,
-# CX CY CZ (particle center, A), RP (particle radius, A, default 5.6), DUMPEVERY (default EVERY/2),
-# RESTARTEVERY (default 200000), RESUME (1 to continue from RESTART; default 0), RESTART (a restart file).
-# Tested on the GitHub runner's CPU (2026-12-11, run 11 resume): deepmd-kit 3.2.1 with lammps 2025.7.22.2.0,
-# the version its [lmp] extra pins; lammps 2025.7.22.4.0 loads the plugin but stops with "All pair coeffs
-# are not set". Fresh run: 10 C added in 1,000 steps, 13 steps/s on one shared CPU thread (65 atoms).
+# CX CY CZ (particle center, A), RP (particle radius, A, default 5.6), DUMPEVERY (analysis frames, default EVERY/2),
+# TRAJEVERY (the kept trajectory, default 500 steps = 1 ps; 0 = off), RESTARTEVERY (a numbered restart file every
+# this many steps, default 200000 = 0.4 ns; every one is kept), TIMEOUT (hh:mm:ss: stop cleanly after this much wall
+# time and write a restart, so a job ends before Slurm's limit; default off; checked every TIMEOUTEVERY steps,
+# default 1000), RESUME (1 to continue from RESTART;
+# default 0), RESTART (a restart file).
+#
+# Ends with one of two lines in the screen output (csupply.sbatch reads them):
+#   J1 FINISHED: every carbon atom added; final.data and a last restart written
+#   J1 STOPPED: TIMEOUT reached first; a restart written at that step, and the next job continues from it
+# Tested on the GitHub runner's CPU (2026-12-11): deepmd-kit 3.2.1 with lammps 2025.7.22.2.0, the version its
+# [lmp] extra pins; lammps 2025.7.22.4.0 loads the plugin but stops with "All pair coeffs are not set".
+# Fresh run: 10 C added in 1,000 steps, 13 steps/s on one shared CPU thread (65 atoms); a run stopped by TIMEOUT
+# and continued from its restart adds the same atoms (tests/run_tests.sh).
 
 variable RP           index 5.6
 variable RESUME       index 0
 variable RESTART      index none
 variable RESTARTEVERY index 200000
+variable TRAJEVERY    index 500
+variable TIMEOUT      index off
+variable TIMEOUTEVERY index 1000
 variable HALF  equal ${EVERY}/2
 variable DUMPEVERY    index ${HALF}
 variable RIN  equal ${RP}+1.5
@@ -53,9 +65,15 @@ variable        nC equal count(all)-55
 thermo_style    custom step time temp pe etotal v_nC cpu
 thermo          5000
 thermo_modify   flush yes lost ignore
+# analysis frames (analyze_csupply.py): two per carbon atom added
 dump            traj all custom ${DUMPEVERY} traj.lammpstrj id type x y z
 dump_modify     traj sort id
 if "${RESUME} > 0" then "dump_modify traj append yes"
-restart         ${RESTARTEVERY} restart.a restart.b
+# the kept trajectory at a fixed cadence (README.md, "Data kept"), four decimals
+if "${TRAJEVERY} > 0" then "dump fine all custom ${TRAJEVERY} traj_fine.lammpstrj id type x y z" "dump_modify fine sort id format float %.4f"
+if "${TRAJEVERY} > 0 && ${RESUME} > 0" then "dump_modify fine append yes"
+restart         ${RESTARTEVERY} restart.*
+timer           timeout ${TIMEOUT} every ${TIMEOUTEVERY}
 run             ${NSTEPS} upto
-write_data      final.data
+variable        s equal step
+if "${s} >= ${NSTEPS}" then "write_data final.data" "write_restart restart.*" "print 'J1 FINISHED at step ${s}'" else "write_restart restart.*" "print 'J1 STOPPED at step ${s} of ${NSTEPS} (TIMEOUT); continue from restart.${s}'"

@@ -32,6 +32,10 @@ def main():
     ap.add_argument("--dT", type=float, default=100)
     ap.add_argument("--ps", type=float, default=3.0)
     ap.add_argument("--dt", type=float, default=1.5)
+    ap.add_argument("--settle-ps", type=float, default=1.0, help="settling time at each temperature")
+    ap.add_argument("--relax-steps", type=int, default=300, help="FIRE steps before heating")
+    ap.add_argument("--frame-ps", type=float, default=0.0,
+                    help="also write a frame every this many ps while sampling (0: only the last frame per T)")
     a = ap.parse_args()
     out = HERE / "out"; out.mkdir(exist_ok=True)
     tag = f"melt_{a.model}_C{a.nc}"
@@ -39,13 +43,15 @@ def main():
     calc = get_calc(a.model)
     from ase.optimize import FIRE
     at.calc = calc
-    FIRE(at, logfile=None).run(fmax=0.05, steps=300)
+    FIRE(at, logfile=None).run(fmax=0.05, steps=a.relax_steps)
     ife = [i for i, s in enumerate(at.get_chemical_symbols()) if s == "Fe"]
     res = {"model": a.model, "nC": a.nc, "dt_fs": a.dt, "ps_per_T": a.ps, "T": [], "lindemann_Fe": [],
            "pe_per_atom": [], "pe_sd": [], "carbon": [], "s_per_step": None}
-    nsteps = int(round(a.ps * 1000 / a.dt)); nsettle = int(round(1000 / a.dt))
+    nsteps = int(round(a.ps * 1000 / a.dt)); nsettle = int(round(a.settle_ps * 1000 / a.dt))
     if nsteps - nsettle < 20:
-        ap.error("--ps must leave at least 20 steps after the 1 ps settle at each temperature")
+        ap.error("--ps must leave at least 20 steps after the settle at each temperature")
+    frame_every = max(1, int(round(a.frame_ps * 1000 / a.dt / 10))) if a.frame_ps > 0 else 0  # in 10-step blocks
+    res["frame_ps"] = a.frame_ps
     t0 = time.time(); steps = 0
     first = True
     for T in np.arange(a.tmin, a.tmax + 1e-6, a.dT):
@@ -58,6 +64,8 @@ def main():
         for k in range((nsteps - nsettle) // 10):
             dyn.run(10)
             pos.append(at.get_positions()[ife].copy()); pes.append(at.get_potential_energy() / len(at))
+            if frame_every and (k + 1) % frame_every == 0:
+                write(out / f"{tag}_frames.extxyz", at, append=True)
         steps += nsteps
         res["T"].append(float(T)); res["lindemann_Fe"].append(lindemann(np.array(pos)))
         res["pe_per_atom"].append(float(np.mean(pes))); res["pe_sd"].append(float(np.std(pes)))
