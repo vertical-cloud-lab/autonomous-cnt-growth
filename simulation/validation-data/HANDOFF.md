@@ -135,6 +135,10 @@ should cite or reuse these files rather than re-digitize the same figures:
   CDA C10100, the NIST 6061 fits), all 64 values agree within 1 %
   ([`verification/cross_check_run1_properties.md`](verification/cross_check_run1_properties.md));
   see H12 for the inputs that do not.
+- Runs 2, 4 and 5: their own readings of the MTI chart, Amick 2005 and the HeatWave 102746 drawing
+  agree with `furnace/mti_otf1200xs_temperature_profile.csv`, `vibration/amick2005_vibration_criteria.csv`
+  and `thermal/part_ratings_compiled.csv` (all values identical, or within 1.2 C for the traced
+  furnace curve; `verification/cross_check_other_runs.md`).
 
 `check_datasets.py` and `SCHEMA.md` could become the shared format for every run's validation data.
 

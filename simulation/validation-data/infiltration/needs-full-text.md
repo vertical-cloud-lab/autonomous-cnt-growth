@@ -6,6 +6,10 @@ an open copy behind a bot check). Each item says exactly what to take. Run 10 he
 
 ## High
 
+Items 1-3 are Elsevier papers. On 2026-12-11 at 07:54 UTC, ScienceDirect showed a Cloudflare captcha to
+the lab browser too, so I stopped without solving it (main thread). Items 1-3 need Sterling's local
+session on the BYU library's access.
+
 1. **Becker A, Huettinger KJ**, "Chemistry and kinetics of chemical vapor deposition of pyrocarbon - II.
    Pyrocarbon deposition from ethylene, acetylene and 1,3-butadiene in the low temperature regime",
    Carbon 36, 177-199 (1998), https://doi.org/10.1016/S0008-6223(97)00175-9.

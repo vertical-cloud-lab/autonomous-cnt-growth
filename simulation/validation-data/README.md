@@ -217,12 +217,13 @@ digitized points needs Python and a few packages. These are the versions used on
 | pymupdf | 2.2 | vector extraction and page rendering from source PDFs |
 | pillow | 13.0.0 | raster digitizers |
 | imageio-ffmpeg | 0.8.2 (bundles ffmpeg) | animation only |
+| PyYAML | 6.0.4 | `verification/cross_check_run1_properties.py` only (reads Run 1's `properties.yaml`) |
 | CoolProp | 8.1.0 | `thermal/compute_water_coolprop.py` only (kept in its own environment) |
 | poppler-utils | 26.01 (`pdfimages`, `pdftotext`) | three gas-chemistry digitizers, one thermal builder |
 
 ```bash
 export PIP_TIMEOUT=600 PIP_RETRIES=2
-python -m venv /tmp/vd && /tmp/vd/bin/pip install numpy pandas matplotlib scipy pymupdf pillow imageio-ffmpeg
+python -m venv /tmp/vd && /tmp/vd/bin/pip install numpy pandas matplotlib scipy pymupdf pillow imageio-ffmpeg pyyaml
 cd simulation/validation-data
 /tmp/vd/bin/python check_datasets.py            # every CSV against SCHEMA.md; exit 1 on any error
 /tmp/vd/bin/python check_datasets.py --index    # also rewrites INDEX.csv and the tables above
@@ -268,10 +269,16 @@ sit on top of that:
 
   Every fix is applied, and each is listed in its report.
 - **Cross-checks against other runs' digitizations:**
-  [`verification/cross_check_other_runs.md`](verification/cross_check_other_runs.md). Runs 3, 6, 7, 8
-  and 9 read some of the same sources with their own scripts or by hand, and every pair agrees
-  within two combined reading uncertainties. The Run 8 comparison (six Zou 2012 ReaxFF values) also
-  caught a wrong page number in our Henriksson 2008 citation.
+  [`verification/cross_check_other_runs.md`](verification/cross_check_other_runs.md). Runs 2 to 9
+  read some of the same sources with their own scripts or by hand, and every pair agrees within two
+  combined reading uncertainties:
+  - Run 2's digitization of the MTI furnace chart: 10 printed labels identical, and 30 traced points
+    within 1.2 C;
+  - Run 4's Amick 2005 vibration criteria: 18 of 18 identical;
+  - Run 5's HeatWave operating points and the furnace nameplate: 10 of 10 identical.
+
+  The Run 8 comparison (six Zou 2012 ReaxFF values) also caught a wrong page number in our
+  Henriksson 2008 citation.
 - Run 1's material properties:
   [`verification/cross_check_run1_properties.md`](verification/cross_check_run1_properties.md).
   - All 64 same-source values at 300, 800 and 1200 K agree within 1 %.

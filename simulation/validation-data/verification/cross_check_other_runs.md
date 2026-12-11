@@ -109,3 +109,69 @@ separately from Run 10's `md-mesoscale/zou2012_reaxff_fech_scalars.csv`. The num
 - bcc Fe lattice constant (Run 8: angstrom): Run 8 [2.83, 2.84, 2.86], Run 10 [2.83, 2.84, 2.86]: same
 - bcc Fe surface energy (Run 8: kcal/mol): Run 8 [9.78, 9.96, 14.38, 14.5], Run 10 [9.78, 9.96, 14.38, 14.5]: same
 - fcc - bcc energy difference (Run 8: kcal/mol): Run 8 [3.17, 3.64], Run 10 [3.17, 3.64]: same
+
+## Run 2's digitization of the MTI furnace profile
+
+Run 2 (`simulation/cfd/literature/mti_profile_digitized.csv`) digitized MTI's temperature-distribution
+chart for the OTF-1200X-S separately from Run 10's `furnace/mti_otf1200xs_temperature_profile.csv`. Run 2
+gives x from the center in mm, which is (chart cm - 10.5) x 10; Run 10's traced curve is interpolated
+to Run 2's positions, and the printed labels are compared directly. Run 2 calls the lower curve 450 C,
+Run 10 about 445 C (the chart does not state its set points).
+
+| Comparison | Pairs | Mean difference (Run 10 - Run 2) | Largest difference | Median relative difference | Within 1 / 2 combined uncertainties |
+|---|---|---|---|---|---|
+| MTI chart, printed labels (both set points) | 10 | +0 C | 0 C | 0.0 % | 100 % / 100 % |
+| MTI chart, traced curve (both set points) | 30 | +0.213 C | 1.2 C | 0.0 % | 100 % / 100 % |
+
+- MTI chart, traced curve (both set points), largest: 450 C trace at position = 2 cm: Run 10 429.5, Run 2 428.3 C (difference +1.2, combined uncertainty 2.5)
+- MTI chart, traced curve (both set points), largest: 600 C trace at position = 1 cm: Run 10 575.2, Run 2 574.1 C (difference +1.1, combined uncertainty 2.5)
+- MTI chart, traced curve (both set points), largest: 600 C trace at position = 19 cm: Run 10 580.6, Run 2 579.6 C (difference +1, combined uncertainty 2.5)
+
+## Run 4's vibration criteria from Amick et al. 2005
+
+Run 4's `simulation/structural/literature/criteria_A.json` (entries with source key
+`amick2005evolving`) against Run 10's `vibration/amick2005_vibration_criteria.csv`:
+
+18 of 18 values identical.
+
+| Criterion | Run 4 | Run 10 |
+|---|---|---|
+| VC-A velocity, um/s (Table 1) | 50 | 50 |
+| VC-A velocity, uin/s | 2000 | 2000 |
+| VC-B velocity, um/s (Table 1) | 25 | 25 |
+| VC-B velocity, uin/s | 1000 | 1000 |
+| VC-C velocity, um/s (Table 1) | 12.5 | 12.5 |
+| VC-C velocity, uin/s | 500 | 500 |
+| VC-D velocity, um/s (Table 1) | 6.25 | 6.25 |
+| VC-D velocity, uin/s | 250 | 250 |
+| VC-E velocity, um/s (Table 1) | 3.1 | 3.1 |
+| VC-E velocity, uin/s | 125 | 125 |
+| VC-F velocity, um/s (Table 1) | 1.6 | 1.6 |
+| VC-F velocity, uin/s | 62.5 | 62.5 |
+| VC-G velocity, um/s (Table 1) | 0.78 | 0.78 |
+| VC-G velocity, uin/s | 31.3 | 31.3 |
+| VC-A acceleration 4-8 Hz, micro-g | 260 | 260 |
+| VC-B acceleration 4-8 Hz, micro-g | 130 | 130 |
+| NIST-A displacement 1-20 Hz, nm | 25 | 25 |
+| NIST-A velocity 20-100 Hz, um/s | 3.1 | 3.1 |
+
+## Run 5's heater and furnace ratings
+
+Run 5's `simulation/power-utilities/model/stage_heater.py` (`VENDOR`, from HeatWave drawing 102746
+rev A1, note 1) and `data/devices.csv` (furnace nameplate) against Run 10's
+`thermal/part_ratings_compiled.csv`:
+
+10 of 10 values identical.
+
+| Quantity | Run 5 | Run 10 |
+|---|---|---|
+| HeatWave 102746 at 800 C, voltage (V) | 6 | 6 |
+| HeatWave 102746 at 800 C, current (A) | 8.3 | 8.3 |
+| HeatWave 102746 at 800 C, power (W) | 49.8 | 49.8 |
+| HeatWave 102746 at 1000 C, voltage (V) | 7.2 | 7.2 |
+| HeatWave 102746 at 1000 C, current (A) | 8.9 | 8.9 |
+| HeatWave 102746 at 1000 C, power (W) | 64.1 | 64.1 |
+| HeatWave 102746 at 1200 C, voltage (V) | 9.3 | 9.3 |
+| HeatWave 102746 at 1200 C, current (A) | 9.5 | 9.5 |
+| HeatWave 102746 at 1200 C, power (W) | 88.4 | 88.4 |
+| MTI OTF-1200X-S rated power (VA against kW) | 1200 | 1200 |

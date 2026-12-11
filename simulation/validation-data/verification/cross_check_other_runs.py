@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compare Run 10's digitizations and transcriptions with other runs' independent readings of the same
-sources: Run 9's and Run 3's digitizations, Runs 6 and 7's tables, and Run 8's ReaxFF reference values.
+sources: Run 9's and Run 3's digitizations, Runs 6 and 7's tables, Run 8's ReaxFF reference values, Run 2's
+digitization of the MTI furnace profile, Run 4's vibration criteria and Run 5's heater and furnace ratings.
 
     python simulation/validation-data/verification/cross_check_other_runs.py [out.md]
 
@@ -64,6 +65,76 @@ def run8_zou() -> list[str]:
         ours = {round(float(v), 4) for c in cols for v in sel[c].dropna()}
         same = "same" if theirs == ours else "DIFFERENT"
         out.append(f"- {prefix} (Run 8: {row.unit}): Run 8 {sorted(theirs)}, Run 10 {sorted(ours)}: {same}")
+    return out
+
+
+def run2_mti() -> list[str]:
+    """Run 2's digitization of the MTI OTF-1200X-S temperature-distribution chart against Run 10's."""
+    r2 = pd.read_csv(VD.parent / "cfd" / "literature" / "mti_profile_digitized.csv")
+    r10 = read(VD / "furnace" / "mti_otf1200xs_temperature_profile.csv")
+    r2["cm"] = r2.x_mm_from_center / 10.0 + 10.5   # Run 2: x = 0 at the chart's 10.5 cm (its -95 mm is 1 cm)
+    out, d = [], []
+    for sp, curve in ((600, "setpoint_about_600C"), (450, "setpoint_about_445C")):
+        c10 = r10[r10.curve == curve]
+        lab = c10[c10.kind == "labeled"].set_index("position_cm").temperature_C
+        dig = c10[c10.kind == "digitized"].sort_values("position_cm")
+        for _, r in r2[r2.setpoint_C == sp].iterrows():
+            if "printed label" in r.note:
+                v10, u10, kind = (lab.get(r.cm, np.nan), 0.1, "label")
+            else:
+                v10, u10, kind = (float(np.interp(r.cm, dig.position_cm, dig.temperature_C)), 1.5, "trace")
+            if pd.isna(v10):
+                continue
+            d.append((f"{sp} C {kind}", r.cm, v10, r.T_C, float(np.hypot(u10, r.uncertainty_C))))
+    for kind in ("label", "trace"):
+        sub = [x for x in d if x[0].endswith(kind)]
+        ln, det = summarize(f"MTI chart, {'printed labels' if kind == 'label' else 'traced curve'} (both set points)",
+                            sub, "C", other="Run 2", tname="position", tunit="cm")
+        out.append(ln)
+        if kind == "trace":
+            out += [""] + det
+    return out
+
+
+def run4_vibration() -> list[str]:
+    """Run 4's Amick 2005 vibration criteria (structural/literature/criteria_A.json) against Run 10's table."""
+    import json
+    crit = json.load(open(VD.parent / "structural" / "literature" / "criteria_A.json", encoding="utf-8"))["criteria"]
+    r4 = {c["id"]: c for c in crit if c["source_key"] == "amick2005evolving"}
+    t = read(VD / "vibration" / "amick2005_vibration_criteria.csv").set_index("criterion")
+    rows = []
+    for x in "ABCDEFG":
+        rows.append((f"VC-{x} velocity, um/s (Table 1)", r4[f"vc_{x}_velocity"]["value"], t.loc[f"VC-{x}", "velocity_table1_um_s"]))
+        rows.append((f"VC-{x} velocity, uin/s", r4[f"vc_{x}_velocity_uin"]["value"], t.loc[f"VC-{x}", "velocity_uin_s"]))
+    for x in "AB":
+        rows.append((f"VC-{x} acceleration 4-8 Hz, micro-g", r4[f"vc_{x}_accel_4_8Hz"]["value"], t.loc[f"VC-{x}", "accel_4_8Hz_ug"]))
+    rows.append(("NIST-A displacement 1-20 Hz, nm", r4["nist_A_displacement"]["value"] * 1000, t.loc["NIST-A", "displacement_1_20Hz_nm"]))
+    rows.append(("NIST-A velocity 20-100 Hz, um/s", r4["nist_A_velocity"]["value"], t.loc["NIST-A", "velocity_table1_um_s"]))
+    n_ok = sum(abs(float(a) - float(b)) <= 1e-9 * max(abs(float(a)), 1) for _, a, b in rows)
+    out = [f"{n_ok} of {len(rows)} values identical.", "", "| Criterion | Run 4 | Run 10 |", "|---|---|---|"]
+    out += [f"| {k} | {a:g} | {float(b):g} |" for k, a, b in rows]
+    return out
+
+
+def run5_ratings() -> list[str]:
+    """Run 5's HeatWave 102746 operating points and MTI furnace rating against Run 10's part ratings."""
+    import ast
+    src = (VD.parent / "power-utilities" / "model" / "stage_heater.py").read_text(encoding="utf-8")
+    vendor = next(ast.literal_eval(n.value) for n in ast.parse(src).body
+                  if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "VENDOR")
+    pr = read(VD / "thermal" / "part_ratings_compiled.csv")
+    g11 = pr[pr.bom_id == "G11"].set_index("property").limit_value
+    rows = []
+    for tc, v, a, w in vendor:
+        for q, val, unit in (("voltage", v, "V"), ("current", a, "A"), ("power", w, "W")):
+            rows.append((f"HeatWave 102746 at {tc:.0f} C, {q} ({unit})", val, g11[f"estimated operation at {tc:.0f} C: {q}"]))
+    dev = pd.read_csv(VD.parent / "power-utilities" / "data" / "devices.csv")
+    furn = dev[dev.dev == "FURN"].iloc[0]
+    g1 = pr[pr.bom_id == "G1"].set_index("property").limit_value
+    rows.append(("MTI OTF-1200X-S rated power (VA against kW)", float(furn.nameplate_va), g1["rated power"] * 1000))
+    n_ok = sum(abs(float(a) - float(b)) <= 1e-9 * max(abs(float(a)), 1) for _, a, b in rows)
+    out = [f"{n_ok} of {len(rows)} values identical.", "", "| Quantity | Run 5 | Run 10 |", "|---|---|---|"]
+    out += [f"| {k} | {a:g} | {float(b):g} |" for k, a, b in rows]
     return out
 
 
@@ -278,6 +349,33 @@ def main() -> int:
         "(DFT or experiment, and the ReaxFF value, as sets):",
         "",
         *run8_zou(),
+        "",
+        "## Run 2's digitization of the MTI furnace profile",
+        "",
+        "Run 2 (`simulation/cfd/literature/mti_profile_digitized.csv`) digitized MTI's temperature-distribution",
+        "chart for the OTF-1200X-S separately from Run 10's `furnace/mti_otf1200xs_temperature_profile.csv`. Run 2",
+        "gives x from the center in mm, which is (chart cm - 10.5) x 10; Run 10's traced curve is interpolated",
+        "to Run 2's positions, and the printed labels are compared directly. Run 2 calls the lower curve 450 C,",
+        "Run 10 about 445 C (the chart does not state its set points).",
+        "",
+        "| Comparison | Pairs | Mean difference (Run 10 - Run 2) | Largest difference | Median relative difference | Within 1 / 2 combined uncertainties |",
+        "|---|---|---|---|---|---|",
+        *run2_mti(),
+        "",
+        "## Run 4's vibration criteria from Amick et al. 2005",
+        "",
+        "Run 4's `simulation/structural/literature/criteria_A.json` (entries with source key",
+        "`amick2005evolving`) against Run 10's `vibration/amick2005_vibration_criteria.csv`:",
+        "",
+        *run4_vibration(),
+        "",
+        "## Run 5's heater and furnace ratings",
+        "",
+        "Run 5's `simulation/power-utilities/model/stage_heater.py` (`VENDOR`, from HeatWave drawing 102746",
+        "rev A1, note 1) and `data/devices.csv` (furnace nameplate) against Run 10's",
+        "`thermal/part_ratings_compiled.csv`:",
+        "",
+        *run5_ratings(),
         "",
     ]
     OUT.write_text("\n".join(text), encoding="utf-8")
