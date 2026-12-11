@@ -4,6 +4,38 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-11: CAD fidelity gates at hundredths of a millimeter, issue 48 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48809124755))
+
+- **Asked for:** [issue 48](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/48): tighten
+  `check_fidelity.py` and `check_mating.py` from 1 to 2 % to absolute gates (mating 0.025 mm in radius or diameter,
+  0.05 mm in position, 0.1 deg in axis; envelope 0.1 mm or 0.1 %; surface max 0.1 mm on mating faces and 0.25 mm
+  elsewhere; volume 0.5 %), re-run every cached vendor file, fix what misses, check the parts with no vendor CAD
+  dimension by dimension, and carry the changes downstream.
+- **State:** done for this run; every reading, exception and CAD-true variant is agent-proposed and waits for
+  Sterling (DEC-987).
+- **Gates and tools:** `cad/library/fidelity_gates.py` holds the gates, the exception format
+  (`fidelity.exceptions` in part.yaml: gates, region, face types, what, kind, reason) and the measurements both
+  checkers share: a feature census (cylinders, knife edges, datum planes), exact point-to-surface distances with libigl
+  on about 400,000 samples of the maker's faces, and a guard that drops mesh triangles cutting across their own face
+  (one on QF50-200-T read as a 23.5 mm miss) and faces with no area (point-sized empty shells in McMaster's screw
+  files). `check_dimensions.py` checks parts with no vendor CAD against their drawings (`fidelity.dimension_checks`,
+  each with its source). `design/integrated/fidelity/vendor_table.py` writes the before and after table.
+- **Vendor files:** all 111 cached vendor files (Lesker, Thorlabs, McMaster-Carr, Edmund, Accu-Glass, AutomationDirect, MEAN WELL, Banner, Robotiq, Agilent, Omron and the rest) re-run at the new gates: 9 passed and 102 failed before; now 31 pass, 31 are explained by listed exceptions and 49 fail, each with a note saying what matches (mostly envelope models of complex products, the cast KF clamps and the valve bodies). The files that contradict their own drawings (QF50XQF40, QF40-150-C, VZCUA38, C41411000, QF25-100-C, and CV0150SVQF's neck) keep the drawing as the default, which the assemblies use, and are compared with a CAD-true variant. The volume gate is skipped where the maker's file is surfaces only. Table: `design/integrated/fidelity/vendor_vs_reconstruction.md`.
+- **No vendor CAD:** all 87 library parts with no 3D vendor file are checked dimension by dimension by `check_dimensions.py` (962 dimensions, each at the drawing's tolerance or 0.05 mm, with its source in part.yaml): 70 pass, 17 fail, each a conflict between two of the maker's sources or between a published figure and the evidence the model was fitted to, noted in its part.yaml.
+- **Downstream:** one full `check_all.py` run (18:50 to 20:15 UTC, while the last fixes landed) passed every BOM, trace, interface, safety-calculation, bibliography and memo-quote check and the in-situ, mechanical, robotics and safety CAD checks. What the tighter parts changed in the assemblies, each fixed and re-checked: the DIN rail profile turned right way up, so the growth controls' devices take it out of their backs (they had overlapped the rail by 6 to 636 mm3); the leveling mount's hex top 0.5 mm lower, so 6.0 mm of exposed stem keeps the legs at 677.5 mm, on McMaster's cut step; the in-situ BA2 base screw seats on the measured 6.858 mm counterbore floor, and the PH6's spring plunger is an engaged joint in the model and an allowed contact in the assembly replay; the 9D-K40's jackscrew holes clear the PEEK cable in the mechanical model; the safety panel takes the 105 mm WMZT2C10, the duct screws go through the ducts' base slots (BOM E827's placement list), and the enclosure hangs on its feet, 5.461 mm off the wall, in the safety layout and the integrated animation. Regenerated: the safety, in-situ, mechanical and growth outputs and the renders of the six library parts that changed visibly; manifests of renders that still stand say why. `bom/rollup.py --check` passes. Still failing on purpose: the growth assembly's step 3 (LabJack T7, below) and `design/integrated/out` (the video, below).
+- **Unsure / for Sterling:** every exception, reading and CAD-true variant is agent-proposed (DEC-987). To
+  review first: the 5537T536 exception (its STEP draws each T-nut's spring strip uncompressed, curling 2.7 mm past
+  the slot floor, so the strips are left out); DN-T12-A, whose passing model (850 coordinates traced from
+  AutomationDirect's STEP) was left out as close to a copy of reserved geometry; the LabJack T7's keyhole mount, which
+  needs longer screws (M4 x 14 in place of BOM G81a's M4 x 10) and a lift-and-slide step 3; the safety panel's duct
+  ends, which cover the subpanel's stud holes (there before this run); Edmund's 63-442 STEP, which swaps the base's tapped and clearance holes against our reading of its drawing; and BOM line G70, which still cuts the legs to 717.5 mm while the model has had 677.5 mm since the deck was lowered 40 mm (before this run). The Lesker questions draft
+  (`outreach/growth/kurt-j-lesker-vacucad-questions.txt`) is ready for Sterling to send.
+- **Next:** re-render the assembly video once PR 46 (issue 41's camera rules) is merged,
+  since the safety panel's devices moved visibly, and upload it unlisted; the T7 screw change; the cast clamps, valve bodies and envelope models of products that still fail are listed with
+  their notes in the vendor table; the subsystem screening reports (mechanical and safety `library_fidelity.md`,
+  robotics `fidelity.md`) still use their own 2 % box check.
+- **Time:** agent about 6 h (one session plus six sub-agents in worktrees); person 0 h.
+
 ## 2026-12-11: Lesker VacuCAD files downloaded signed in and compared, issue 45 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48740349176))
 
 - **Asked for:** [issue 45](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/45): download the
