@@ -1110,6 +1110,20 @@ class Movie:
             self.writer.append_data(img)
         return img
 
+    def snapshot(self, shot, title="", section="", total=None, caption=""):
+        """A still from another camera, not written to the video (the cell from a wide view)."""
+        if self.measure_only or shot is None:
+            return None
+        keep_shot, keep_cam = self.shot, self.cam
+        self.use(shot)
+        self.apply_cam()
+        self.pl.render()
+        img = self.pl.screenshot(return_img=True)
+        img, _ = self.overlay(img, title, section, None, total, (), (), caption, None, self.legend_on)
+        self.shot, self.cam = keep_shot, keep_cam
+        self.apply_cam()
+        return img
+
     def pick_still(self, img):
         """Keep the frames that best show the transparency at work: a section cut while a part goes in, and the
         most ghosting with the part and its joint fully in view."""
@@ -1244,14 +1258,17 @@ class Movie:
                 y += 19 * s
             if panel.get("foot"):
                 d.text((x0 + 10 * s, y + 3 * s), panel["foot"], fill=(90, 90, 90), font=self.f_small)
+        lg = self.legend(d) if legend else None
         if total:
             tw = d.textlength(total, font=self.f_bold)
             box = (W - tw - 26 * s, H - 64 * s, W - 10 * s, H - 36 * s)
+            if lg is not None and lg[2] > box[0] - 6 * s:      # small frames: the total goes above the key
+                box = (box[0], box[1] - 32 * s, box[2], box[3] - 32 * s)
             d.rounded_rectangle(box, 5 * s, fill=(235, 245, 255, 250), outline=(120, 150, 190, 255))
-            d.text((W - tw - 18 * s, H - 60 * s), total, fill=(20, 40, 80), font=self.f_bold)
+            d.text((W - tw - 18 * s, box[1] + 4 * s), total, fill=(20, 40, 80), font=self.f_bold)
             rects.append(box)
-        if legend:
-            rects.append(self.legend(d))
+        if lg is not None:
+            rects.append(lg)
         d.rectangle((0, H - 28 * s, W, H), fill=(255, 255, 255, 250))
         d.text((14 * s, H - 23 * s), self.tag, fill=(80, 80, 80), font=self.f_small)
         rects.append((0, H - 28 * s, W, H))
@@ -2129,8 +2146,11 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
         mv.ctx(phase="seated", window=True)
         for k in range(int(0.8 * FPS)):
             mv.frame(**rkw)
-        # the planned sample path, up to the drive that leads to the first failure; the camera re-plans every
-        # 2 s of path for the best view of the gripper and carrier, and glides between those views
+        # the planned sample path, up to the drive that leads to the first failure. It is filmed in segments (each
+        # drive, and each stay at a station): every segment gets the view that shows the gripper and carrier best
+        # over the whole segment, close up at a station and wide enough for the whole robot while it drives, with
+        # whatever hides them ghosted (the closed pod while driving, arm links, station parts); the camera glides
+        # from one view to the next, starting half a move before the next segment does
         end = len(L.frames)
         if first_fail is not None:
             j = first_fail
@@ -2141,47 +2161,158 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
         fails_cap = (f"Path stops here: the robot's place at the next station is not clear of the integrated "
                      f"geometry (frame {first_fail}; motion_check.md)") if first_fail is not None else ""
         growth_wait = "Growth run (carrier transfer from the tray into the cell is not designed yet: IF-02; time not to scale)"
-        keyf = list(range(0, len(sub), 16)) + ([len(sub) - 1] if sub and (len(sub) - 1) % 16 else [])
-        kshots, kroles = {}, {}
-        mv.uncut_all()
-        for j in keyf:
-            f = L.frames[sub[j]]
-            cw = f.carrier_world
+        ptitle = "B. One sample's path, as the robotics task planned it"
+
+        def carrier_at(f):
             if f.station == "growth" and f.phase == "wait":
-                cw = rob.carrier_tf(L.sts["growth"].handoff, L.sts["growth"].carrier_yaw)
-            robot_pose(f, carrier_world=cw)
-            Ms = {k: mv.M(k) for k in ee}
-            P = mv.world(ee, Ms=Ms, planes=False)[0]
-            c, rad = sphere([P])
-            smp = [sample(ee, Ms, {}, None, 1.0)]
-            sh = plan_shot(smp, c, rad, None, panel=False, rmin=650.0, el_pref=32.0, elevations=(15.0, 35.0, 55.0))
-            kshots[j] = sh
-            roles, cuts, hide = assign(sh, ee, [Ms], {}, None)
-            roles.update({k: "show" for k in rkeys if k not in ee})
-            kroles[j] = roles
-            note("path", f"B-path frame {sub[j]}", sh, hide, cuts)
+                return rob.carrier_tf(L.sts["growth"].handoff, L.sts["growth"].carrier_yaw)
+            return f.carrier_world
+
+        segs = []
+        for idx, i in enumerate(sub):
+            kind = "drive" if L.frames[i].phase == "drive" else "station"
+            if segs and (segs[-1][0] == kind or len(segs[-1][1]) < 10):
+                segs[-1][1].append(idx)
+            else:
+                segs.append([kind, [idx]])
+        mv.uncut_all()
+        rbody = [k for k in rkeys if k != "r:carrier"]
+
+        def act_of(kind, f):
+            """What the viewer must see: gripper and carrier (while driving, the carrier only if in hand)."""
+            return ee if (kind == "station" or f.carrier_in_hand) else [k for k in ee if k != "r:carrier"]
+
+        def pose_at(idx):
+            f = L.frames[sub[idx]]
+            robot_pose(f, carrier_world=carrier_at(f))
+            return f, {k: mv.M(k) for k in rkeys}
+
+        cam_keep, prev, seg_plans = mv.shot, mv.shot, []
+        for kind, idxs in segs:
+            picks = sorted({int(round(x)) for x in np.linspace(0, len(idxs) - 1, min(5, len(idxs)))})
+            follow = {}
+            if kind == "station":           # one view for the stay, close on the gripper and carrier
+                pts, smp = [], []
+                for p_ in picks:
+                    f, Ms = pose_at(idxs[p_])
+                    a = act_of(kind, f)
+                    pts.append(mv.world(a, Ms=Ms, planes=False)[0])
+                    smp.append(sample(a, Ms, {}, None, 1.0, extra={k: Ms[k] for k in rkeys if k not in a}))
+                c, rad = sphere(pts)
+                if prev is not None:
+                    mv.use(prev)                # the turn is scored from the view before
+                sh = plan_shot(smp, c, rad, None, panel=False, rmin=250.0, el_pref=32.0, elevations=(15.0, 35.0, 55.0))
+            else:                           # one direction for the drive, framed on the whole robot as it moves
+                tot = {}
+                for p_ in picks:
+                    f, Ms = pose_at(idxs[p_])
+                    a = act_of(kind, f)
+                    body = rbody + (["r:carrier"] if f.carrier_in_hand else [])
+                    c, rad = sphere([mv.world(body, Ms=Ms, planes=False)[0]])
+                    if prev is not None:
+                        mv.use(prev)
+                    plan_shot([sample(a, Ms, {}, None, 1.0, extra={k: Ms[k] for k in rkeys if k not in a})], c, rad,
+                              None, panel=False, rmin=650.0, el_pref=32.0, elevations=(15.0, 35.0, 55.0))
+                    for row in plan_shot.rows:
+                        key = (round(row.info["az"], 1), round(row.info["el"], 1))
+                        t_ = tot.setdefault(key, [0, 0.0, row])
+                        t_[0] += 1
+                        t_[1] += row.info["score"]
+                key = max(tot, key=lambda k: (tot[k][0], tot[k][1]))
+                sh = tot[key][2]
+                sh.info = dict(sh.info, score=tot[key][1] / max(1, tot[key][0]))
+                u = V.unit(sh.u)
+                rng = list(range(max(0, idxs[0] - 30), idxs[-1] + 1))
+                cs, rs = [], []
+                for idx in rng:
+                    f, Ms = pose_at(idx)
+                    body = rbody + (["r:carrier"] if f.carrier_in_hand else [])
+                    c, rad = sphere([mv.world(body, Ms=Ms, planes=False)[0]])
+                    cs.append(c)
+                    rs.append(max(rad, 650.0))
+                cs, rs = np.array(cs), np.array(rs)
+                for j, idx in enumerate(rng):          # smoothed over 0.4 s so the follow does not jitter
+                    w = slice(max(0, j - 5), j + 6)
+                    follow[idx] = V.frame(cs[w].mean(0), float(rs[w].mean()), u, safe(False), mv.aspect, 0.9)
+                    follow[idx].info = dict(sh.info)
+                sh = follow[idxs[len(idxs) // 2]]
+            # ghosts and cuts from the poses of the whole segment (every third frame)
+            roles, cuts, hide = {}, {}, {}
+            for idx in sorted(set(idxs[::3]) | {idxs[-1]}):
+                f, Ms = pose_at(idx)
+                a = act_of(kind, f)
+                r_, c_, h_ = assign(follow.get(idx, sh), a, [{k: Ms[k] for k in a}], {}, None)
+                for k, v in h_.items():
+                    hide[k] = max(hide.get(k, 0.0), v)
+                for k, v in r_.items():
+                    if roles.get(k) not in ("active", "ghost"):
+                        roles[k] = v
+                for k, v in c_.items():
+                    cuts.setdefault(k, v)
+            for k in rkeys:                         # robot parts move: ghost them rather than cut them
+                if k in cuts:
+                    cuts.pop(k)
+                    roles[k] = "ghost"
+                if roles.get(k) not in ("active", "ghost"):
+                    roles[k] = "show"
+            note("path", f"B-path {kind}, frames {sub[idxs[0]]} to {sub[idxs[-1]]}", sh, hide, cuts)
+            seg_plans.append((kind, idxs, sh, roles, cuts, follow))
+            prev = sh
+        if cam_keep is not None:
+            mv.use(cam_keep)
         robot_pose(f0)
-        cur = None
+        starts, seg_of, ref = {}, {}, cam_keep
+        for si, (kind, idxs, sh, roles, cuts, follow) in enumerate(seg_plans):
+            first = follow.get(idxs[0], sh)
+            n_mv = max(6, int(round(min(1.2, V.move_seconds(ref, first)) * FPS))) if ref is not None else 6
+            k0 = 0 if si == 0 else max(seg_plans[si - 1][1][0] + 1, idxs[0] - n_mv // 2)
+            starts.setdefault(k0, []).append((si, n_mv))
+            seg_of.update({idx: si for idx in idxs})
+            ref = follow.get(idxs[-1], sh)
+        trans = fade = None
+        tgt = None                          # the segment the camera is on or moving to
         for idx, i in enumerate(sub):
             f = L.frames[i]
-            j0 = max(j for j in keyf if j <= idx)
-            j1 = min((j for j in keyf if j > idx), default=j0)
-            tgt = kshots[j0] if j1 == j0 else V.lerp_shot(kshots[j0], kshots[j1], (idx - j0) / (j1 - j0), eased=False)
-            if idx in kroles:
-                mv.set_roles(kroles[idx], n=10)
-            cur = tgt if cur is None else V.lerp_shot(cur, tgt, 0.12, eased=False)
-            mv.use(V.lerp_shot(mv.shot, cur, min(1.0, (idx + 1) / 20), eased=False) if idx < 20 else cur)
-            cw = f.carrier_world
-            if f.station == "growth" and f.phase == "wait":
-                cw = rob.carrier_tf(L.sts["growth"].handoff, L.sts["growth"].carrier_yaw)
-            robot_pose(f, carrier_world=cw)
+            for si, n_mv in starts.get(idx, ()):
+                tgt = si
+                sh, roles, cuts, follow = seg_plans[si][2:]
+                apply_plan(roles, cuts, n_mv)
+                cur = mv.shot
+                dest = follow.get(idx, sh)
+                if cur is not None and V.angle_deg(cur.u, dest.u) > 120.0 and mv.last is not None:
+                    fade, trans = (mv.last, idx, int(0.45 * FPS)), None
+                else:
+                    trans = (cur if cur is not None else dest, idx, n_mv)
+            if tgt is not None:
+                sh, follow = seg_plans[tgt][2], seg_plans[tgt][5]
+                dest = follow.get(idx, sh)
+                if trans is not None:
+                    a, k0, n_ = trans
+                    x = min(1.0, (idx - k0 + 1) / n_)
+                    mv.use(V.lerp_shot(a, dest, x))
+                    if x >= 1.0:
+                        trans = None
+                else:
+                    mv.use(dest)
+            ff = None
+            if fade is not None:
+                x = (idx - fade[1] + 1) / fade[2]
+                ff = (fade[0], x) if x < 1.0 else None
+                if x >= 1.0:
+                    fade = None
+            robot_pose(f, carrier_world=carrier_at(f))
             caption = growth_wait if (f.station == "growth" and f.phase == "wait") else (f.caption or "Driving")
-            mv.ctx(act=ee, mates=[], joint=None, step="B-path", part="gripper and carrier", phase=f.phase, window=False)
-            img = mv.frame("B. One sample's path, as the robotics task planned it", f"frame {i} of {len(L.frames)}",
-                           None, rtotal, caption=caption)
+            kind = seg_plans[seg_of.get(idx, 0)][0]
+            mv.ctx(act=act_of(kind, f), mates=[], joint=None, step="B-path", part="gripper and carrier",
+                   phase=f.phase, window=False)
+            img = mv.frame(ptitle, f"frame {i} of {len(L.frames)}", None, rtotal, caption=caption, fade_from=ff)
             if img is not None and f.station == "growth" and f.phase == "arm" and f.carrier_in_hand is False \
                     and f.opening > rob.P["grip_gap"] + 1.0 and "still_cell.png" not in stills:
-                stills["still_cell.png"] = img
+                si = seg_of.get(idx, 0)          # the cell from the wide view of the drive before this stay
+                wide = next((seg_plans[j][5].get(seg_plans[j][1][-1], seg_plans[j][2]) for j in range(si, -1, -1)
+                             if seg_plans[j][0] == "drive"), None)   # the drive's view as the robot arrives
+                snap = mv.snapshot(wide, ptitle, f"frame {i} of {len(L.frames)}", rtotal, caption) if wide else None
+                stills["still_cell.png"] = snap if snap is not None else img
         last = L.frames[sub[-1]] if sub else f0
         if fails_cap:
             for k in range(int(2.0 * FPS)):
@@ -2321,7 +2452,11 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
 # ---------------------------------------------------------------------------------------------
 # The visibility table: per step and per move, over the frames in which the joint is made
 # ---------------------------------------------------------------------------------------------
-JUSTIFY = {}   # (step, part) -> why a move below target is accepted; filled after review of the table
+JUSTIFY = {    # (step, part) -> why a move below target is accepted, after review of the table and the frames
+    ("A3", "B106"): "the adapter slides over the E5CC's body from behind the door; once on, its inner faces (about "
+                    "30 % of its surface) lie against the body, where no view can show them. It is fully in view "
+                    "until it reaches the body, and the joint stays fully in view",
+}
 RENDER_STATE = {}
 
 
@@ -2398,8 +2533,14 @@ def visibility_report(log: list, plans: list, out: Path, preview: bool) -> dict:
     path = [r for r in log if r["step"] == "B-path" and r["v_part"] is not None]
     if path:
         vp = [r["v_part"] for r in path]
-        md += ["", f"Robot path (no joint; for information): gripper and carrier visible {pct(min(vp))} at the lowest, "
-                   f"{pct(float(np.median(vp)))} median over {len(vp)} frames."]
+        stn = [r["v_part"] for r in path if r["phase"] != "drive"]
+        drv = [r["v_part"] for r in path if r["phase"] == "drive"]
+        part_ = lambda v: (f"{pct(min(v))} at the lowest, {pct(float(np.median(v)))} median, "  # noqa: E731
+                           f"{pct(sum(x >= V.TARGET_PART for x in v) / len(v))} of {len(v)} frames at "
+                           f"{100 * V.TARGET_PART:.0f} % or more") if v else "n/a"
+        md += ["", f"Robot path (no joint, so no target; for information): gripper and carrier visible {part_(vp)}. "
+                   f"At the stations (close views): {part_(stn)}. While driving (wide views; the carrier rides in "
+                   f"the pod, which goes see-through): {part_(drv)}."]
     allw = [r for r in log if r["window"] and r["v_part"] is not None]
     if allw:
         vp = [r["v_part"] for r in allw]

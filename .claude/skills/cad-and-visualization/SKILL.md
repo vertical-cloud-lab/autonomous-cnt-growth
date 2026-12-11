@@ -100,8 +100,9 @@ used by [`animate_assembly.py`](../../../design/integrated/animate_assembly.py).
    of the part and of its mating features with every fitted part opaque (so the view that needs the
    least ghosting wins), the part's on-screen size, how much of the joint faces the camera, how square
    the view is to the insertion path, elevation (about 30 degrees preferred) and the turn from the
-   current shot. Then apply that shot's ghosts and cuts, predict the fractions again, and if they fall
-   short of the targets, try the next best (up to four) instead.
+   current shot. Score the part seated and 30 % of the way back along its path, and frame both, so the
+   part is in view before its joint is made. Then apply that shot's ghosts and cuts, predict the fractions
+   again, and if they fall short of the targets, try the next best (up to four) instead.
 2. **Move the camera on eased paths.** Slerp the view direction, interpolate the distance
    logarithmically, and time it with smootherstep (no velocity or acceleration jump at either end),
    0.5 to 2.0 s by turn and zoom. Cut instead (a 0.45 s cross-fade) only when the turn is over 120
@@ -111,6 +112,10 @@ used by [`animate_assembly.py`](../../../design/integrated/animate_assembly.py).
    the next fastener reuses it only if it is still on target there. After each step, pull back to the
    whole subassembly so the viewer sees where the step's parts sit. Open with an establishing shot of
    the whole cell, and show it again, with an orange box where it goes, before each subassembly goes in.
+   A long motion (the robot's path) is filmed in segments, one per drive and one per stay at a station,
+   each planned over several poses of the segment: close at a station, wide while driving, with whatever
+   hides the gripper and carrier (the closed pod, the arm's own links) see-through. Moving parts are
+   ghosted, never cut, since a section plane does not follow them.
 4. **One transparency language for the whole video, with a legend in every frame that uses it:**
    - *Fitting now:* full color, orange feature-edge outline.
    - *What it fits to* (mates: fitted parts within 2 mm of the seated part): full color.
@@ -133,7 +138,7 @@ used by [`animate_assembly.py`](../../../design/integrated/animate_assembly.py).
    shape does not hide. Do the same for the mating features: surface samples of the part and of each
    mate within 4 mm of the other side (flange faces and rims, holes, tube ends, the seat under a part),
    with both sides of the joint in the own pass so faces the joint itself closes do not count. While the
-   joint is made (the last 40 % of the approach and the seated hold), targets are **at least 70 % of the
+   joint is made (the last 25 % of the approach and the seated hold), targets are **at least 70 % of the
    part and 90 % of its mating features in every frame**. Commit the per-step table
    (`out/visibility.md`), the per-frame log (`out/visibility_frames.csv`) and the planned shots with
    their scores, ghosts and cuts (`out/camera_plan.json`); fix or justify, in the table, every move

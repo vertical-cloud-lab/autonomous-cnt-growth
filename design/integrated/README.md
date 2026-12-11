@@ -43,7 +43,10 @@ The camera is planned from visibility, not placed by hand: for each step and for
 moving part and of its mating features is visible with every fitted part opaque, the part's on-screen size, how
 much of the joint faces the camera, how square the view is to the insertion path, elevation, and the turn from
 the current shot); the best is then checked with its ghosts and section cuts applied and replaced by the next
-best if it misses the targets. The camera moves between shots on eased paths and cross-fades only for turns over
+best if it misses the targets. The robot's path is filmed the same way in segments, one per drive and one per
+stay at a station: each segment gets the view that shows the gripper and carrier best over the whole segment
+(close at a station, wide enough for the whole robot while it drives, with the closed pod see-through so the
+carrier inside shows). The camera moves between shots on eased paths and cross-fades only for turns over
 120 degrees. One transparency language runs through the whole video, with a key in the corner: the part being
 fitted in full color with an orange outline, what it fits to in full color, parts fitted earlier muted, anything
 in front of the action (and walls, enclosures and qty-0 options) see-through at 15 % with gray edges, and a red
