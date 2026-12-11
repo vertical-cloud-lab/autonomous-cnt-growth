@@ -206,6 +206,16 @@ def _build(p, P: dict) -> dict:
         rails.append(_moved(r, EX, EY, EZ, (xc - DIN_LEN / 2, y_crown, zc + dz)))
     out["controls_din"] = cq.Compound.makeCompound(rails)
 
+    def rail_cut(w):
+        """The rail's EN 60715 profile (as DN-R35S1-2 draws it since issue 48: base on the panel, 1 mm lips out to
+        35 mm at the front, z = -1 to 0) over a device's width, in the DIN device frame. The library models' clips
+        were drawn for the profile the wrong way up, so each device takes this out of its back where it clips on,
+        as its real clip channel does; the seat (the device's back on the lips' front face, z = 0) is unchanged."""
+        c, o, W2, H, T = rail.CROWN / 2, rail.CROWN / 2 + rail.T, rail.W / 2, rail.HT, rail.T
+        pts = [(-W2, 0.0), (-c, 0.0), (-c, -H + T), (c, -H + T), (c, 0.0), (W2, 0.0), (W2, -T), (o, -T), (o, -H),
+               (-o, -H), (-o, -T), (-W2, -T)]
+        return cq.Workplane("YZ").polyline(pts).close().extrude(w + 2.0).translate((-w / 2 - 1.0, 0, 0)).val()
+
     def row_items(items, dz):
         """items: list of (library ref, count); packed left to right from the rail's center."""
         width = sum(_lib(ref).WIDTH * n for ref, n in items)
@@ -214,6 +224,7 @@ def _build(p, P: dict) -> dict:
         for ref, n in items:
             m = _lib(ref)
             sol = m.drawing().val()
+            sol = sol.cut(rail_cut(m.WIDTH))
             for _ in range(n):
                 placed.setdefault(ref, []).append(_place_din(sol, x + m.WIDTH / 2, zc + dz, y_crown))
                 x += m.WIDTH
