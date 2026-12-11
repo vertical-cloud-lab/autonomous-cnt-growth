@@ -57,7 +57,7 @@ case "$ACTION" in tree | status | pack | fetch) [ -n "$WHAT" ] && [ "${WHAT#-}" 
 C="$W/campaigns/$CAMPAIGN"
 # Slurm time limits: about 4 times J0's hours per run for the short jobs, 24 h for j1c's first segment (README.md)
 TIME_J1A="${TIME_J1A:-06:00:00}" TIME_J1B="${TIME_J1B:-16:00:00}" TIME_J1C="${TIME_J1C:-24:00:00}"
-TIME_J1C2="${TIME_J1C2:-12:00:00}" TIME_J2="${TIME_J2:-10:00:00}" TIME_J3="${TIME_J3:-08:00:00}"
+TIME_J1C2="${TIME_J1C2:-24:00:00}" TIME_J2="${TIME_J2:-10:00:00}" TIME_J3="${TIME_J3:-08:00:00}"
 TIME_J1X="${TIME_J1X:-04:00:00}" TIME_J1CHECK="${TIME_J1CHECK:-01:00:00}"
 XPICKS="${XPICKS:-orb-v3-c-inf-mpa:orb grace-2l-omat:grace}"
 

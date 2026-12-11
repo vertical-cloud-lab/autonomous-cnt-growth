@@ -10,10 +10,11 @@ J1 checks; if it doesn't, Slurm cancels them and the report says why. Most of th
 the session ends: it brings back what has finished, and a later fetch session brings back the rest. Two
 things only you can do, and neither blocks this session:
 - **Artifact upload:** add the steps in [`workflow-artifacts.yml`](workflow-artifacts.yml) to the
-  `claude-orc` job in `.github/workflows/claude.yml`. Until they're there, `fetch` brings back the small
-  files only and leaves the bundles on ORC.
-- **OneDrive copy (optional):** add `ONEDRIVE_ORC_UPLOAD_LINK` to the `byu-rc` environment's secrets,
-  and pass it to the "Run Claude Code" step's environment.
+  `claude-orc` job in `.github/workflows/claude.yml`. Until they're there, `fetch` leaves the bundles on
+  ORC unless a Box or OneDrive link is set.
+- **Box and OneDrive copies:** pass `BOX_ORC_UPLOAD_LINK` and `ONEDRIVE_ORC_UPLOAD_LINK` from the `byu-rc`
+  environment to the "Run Claude Code" step's `env:` in the same job, and add the "Connect to Tailscale"
+  step from the `claude` job, which the Pi fallback needs (both in the same file's notes).
 
 The plan, sizing, gate and what each job keeps are in [`README.md`](README.md).
 
@@ -73,10 +74,14 @@ failed step and report it.
    runner's disk has room, checks every sha256, puts the small files in
    `simulation/mlip/orc/results/prod1/files/`, encrypts each bundle into an artifact slot (only if the
    workflow has the upload steps; it says which), and writes `results/prod1/DATA.md`. Unfinished runs
-   stay on ORC for a later fetch. If `ONEDRIVE_ORC_UPLOAD_LINK` is set in this run (check with
-   `[ -n "${ONEDRIVE_ORC_UPLOAD_LINK:-}" ] && echo set`, never by printing it), first install Playwright
-   in a venv (`python3 -m venv /tmp/pw && /tmp/pw/bin/pip install playwright`) and run fetch with
-   `ONEDRIVE_PYTHON=/tmp/pw/bin/python`. If J0 ran and has finished, `fetch smoke` brings it back the same
+   stay on ORC for a later fetch. If `BOX_ORC_UPLOAD_LINK` or `ONEDRIVE_ORC_UPLOAD_LINK` is set in this
+   run (check with `[ -n "${BOX_ORC_UPLOAD_LINK:-}" ] && echo set`, never by printing it), first install
+   Playwright in a venv (`python3 -m venv /tmp/pw && /tmp/pw/bin/pip install playwright`, with
+   `PIP_TIMEOUT=600`) and run fetch with `UPLOAD_PYTHON=/tmp/pw/bin/python`. If a service refuses the
+   runner, fetch says so; then start the Pi rig as the blocked-site-search skill says (`rig.sh start`, after
+   `tailscale status` shows the tailnet) and run fetch again: it sends those uploads through the Pi at
+   16 Mbit/s and stops at any captcha. Stop the rig in a Bash call of its own afterwards. If J0 ran and
+   has finished, `fetch smoke` brings it back the same
    way. Check that `results/prod1/files/` holds no `/home/` path, username or full hostname
    (`grep -rlE "/home/|/run/user/[0-9]" simulation/mlip/orc/results/prod1` prints nothing).
 8. **Commit and report.** Commit `simulation/mlip/orc/results/prod1/` (and `results/smoke/`, if J0
@@ -88,12 +93,14 @@ failed step and report it.
      force difference), and DeepCNT-22's steps/s at 1, 2, 4 and 8 runs per card;
    - what is still running, and that a later session fetches it with `orc_mlip.sh fetch prod1`;
    - **at the end, the data table** from `results/prod1/DATA.md`: per bundle, what it holds, its size, its
-     sha256, and where each copy lives (ORC, the artifact slot and run, OneDrive, the repo).
+     sha256, and where each copy lives (ORC, the artifact slot and run, Box, OneDrive, the repo).
 9. **Rules:**
    - The thread and the run log are public. Post counts, job ids, trees and tables only.
    - Never post the ORC username, a home path or the numeric user id. Write `~/...`, and never print
      `~/.ssh/config`. `pack` scrubs bundles, and `tree` and `status` print no paths.
-   - Never put a token on ORC, and never send `ONEDRIVE_ORC_UPLOAD_LINK` there or print it.
+   - Never put a token on ORC, and never send `BOX_ORC_UPLOAD_LINK` or `ONEDRIVE_ORC_UPLOAD_LINK` there
+     or print them.
+   - Through the Pi: nothing but the tunnel runs there, no sign-ins, and stop at any captcha.
    - Ask before deleting files on ORC or cancelling a job this session did not submit.
    - Re-mint the GitHub token before minute 55 and each hour after
      (`python scripts/refresh_github_app_token.py`).

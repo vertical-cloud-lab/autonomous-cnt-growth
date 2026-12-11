@@ -6,6 +6,15 @@
 # that started the run and, if it is missing, leaves the bundles on ORC and fetches only the small files.
 # Artifacts of a public repository can be downloaded by any signed-in GitHub user, which is why only .age files go
 # up; decrypt with `age -d -i <key file> <bundle>.tar.zst.age > <bundle>.tar.zst`.
+#
+# Two more changes to the same job, for the optional Box and OneDrive copies (request_upload.py):
+#   1. In "Run Claude Code", add to `env:` (both are in the byu-rc environment; the session reads them only on the
+#      runner and never prints them or sends them to ORC):
+#          BOX_ORC_UPLOAD_LINK: ${{ secrets.BOX_ORC_UPLOAD_LINK }}
+#          ONEDRIVE_ORC_UPLOAD_LINK: ${{ secrets.ONEDRIVE_ORC_UPLOAD_LINK }}
+#   2. Copy the `claude` job's "Connect to Tailscale" step (same tags) to before "Run Claude Code", so the Pi
+#      fallback works when Box or OneDrive refuses the runner (blocked-site-search skill). The job also needs the
+#      `id-token: write` permission that step uses, if it doesn't have it.
 
       - name: Upload ORC data slot 01
         if: always()

@@ -23,10 +23,17 @@ REPO_DIR="$(git -C "$ORC" rev-parse --show-toplevel)"
 FAKE="${1:-/tmp/fakeorc}"
 MLENV="${MLENV:-/tmp/mlenv}"
 PB_SRC="${DEEPCNT_PB_SRC:-/tmp/r11models/deepcnt-22.pb}"
-case "$FAKE" in /tmp/?*) rm -rf "$FAKE" ;; *) echo "FAKE_DIR must be under /tmp"; exit 2 ;; esac
-mkdir -p "$FAKE/bin" "$FAKE/home/cnt_hpc/mlip/models" "$FAKE/slurm"
-ln -s "$REPO_DIR" "$FAKE/home/autonomous-cnt-growth"
-cp "$PB_SRC" "$FAKE/home/cnt_hpc/mlip/models/deepcnt-22.pb"
+# ONLY_FETCH=1 reruns section 4 on the campaign a full run left in FAKE_DIR
+case "$FAKE" in /tmp/?*) ;; *) echo "FAKE_DIR must be under /tmp"; exit 2 ;; esac
+if [ -z "${ONLY_FETCH:-}" ]; then
+    rm -rf "$FAKE"
+    mkdir -p "$FAKE/bin" "$FAKE/home/cnt_hpc/mlip/models" "$FAKE/slurm"
+    ln -s "$REPO_DIR" "$FAKE/home/autonomous-cnt-growth"
+    cp "$PB_SRC" "$FAKE/home/cnt_hpc/mlip/models/deepcnt-22.pb"
+else
+    rm -rf "$FAKE/home/cnt_hpc/mlip/fetch" "$FAKE/results" "$FAKE/outbox" "$FAKE/runner-tmp" \
+        "$FAKE/home/cnt_hpc/mlip/campaigns/prod-test/MANIFEST.csv"
+fi
 
 # ------------------------------------------------------------------------------------------------------ shims
 for c in sbatch squeue sacct scontrol scancel; do
@@ -99,7 +106,7 @@ python3 -I "$ORC/provenance.py" models "$W/models" --out "$W/models/models.json"
 
 fails=0
 REPORT="$FAKE/report.md"
-echo "# Fake-Slurm test of the ORC production round ($(date -u +%Y-%m-%dT%H:%M:%SZ), commit $(git -C "$REPO_DIR" rev-parse --short HEAD))" > "$REPORT"
+[ -z "${ONLY_FETCH:-}" ] && echo "# Fake-Slurm test of the ORC production round ($(date -u +%Y-%m-%dT%H:%M:%SZ), commit $(git -C "$REPO_DIR" rev-parse --short HEAD))" > "$REPORT"
 check() {  # NAME CONDITION...: PASS or FAIL, into the report
     local name=$1
     shift
@@ -117,6 +124,8 @@ state_of() {  # CAMPAIGN WHAT: the Slurm states of that job's tasks, sorted and 
 prov_state() { python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['state'])" "$1" 2> /dev/null; }
 nsegs() { python3 -c "import json,sys; print(len(json.load(open(sys.argv[1]))['segments']))" "$1" 2> /dev/null; }
 
+C1="$W/campaigns/prod-test"
+if [ -z "${ONLY_FETCH:-}" ]; then
 # ------------------------------------------------------------------------------------------ 1. the gate passes
 echo "== 1. submit production (gate passes)"
 export CAMPAIGN=prod-test
@@ -186,6 +195,7 @@ for w in j1b j1c j2; do
     check "$w cancelled" test "$(state_of crash-test "$w")" = CANCELLED
 done
 
+fi   # ONLY_FETCH
 # ---------------------------------------------------------------------------------------------- 4. pack, fetch
 echo "== 4. pack and fetch prod-test"
 export CAMPAIGN=prod-test
@@ -216,6 +226,30 @@ check "fetch: the plain bundles were deleted from the runner" test "$(find "$FAK
 echo "== 4b. a second fetch brings nothing new"
 (cd "$REPO_DIR" && HOME=/home/runner $OM fetch prod-test) > "$FAKE/fetch2.txt" 2>&1
 check "second fetch: 0 bundles" grep -q "fetch prod-test: 0 bundle(s) brought back" "$FAKE/fetch2.txt"
+echo "== 4c. the Box and OneDrive copies, through stand-in request pages"
+if [ -x "${UPLOAD_PYTHON:-/tmp/mlenv/pw/bin/python}" ]; then
+    export UPLOAD_PYTHON="${UPLOAD_PYTHON:-/tmp/mlenv/pw/bin/python}"
+    rm -f "$FAKE/uploads.log" "$FAKE/port"
+    python3 "$T/test_request_upload.py" serve "$FAKE/port" "$FAKE/uploads.log" &
+    srv=$!
+    for _ in $(seq 1 50); do [ -s "$FAKE/port" ] && break; python3 -c "import time; time.sleep(0.2)"; done
+    port=$(cat "$FAKE/port")
+    BOX_ORC_UPLOAD_LINK="http://127.0.0.1:$port/request?token=FAKE-BOX-TOKEN-77&box=1" \
+    ONEDRIVE_ORC_UPLOAD_LINK="http://127.0.0.1:$port/request?token=FAKE-OD-TOKEN-88" PI_RIG_CDP=http://127.0.0.1:9 \
+        bash -c "cd '$REPO_DIR' && HOME=/home/runner $OM fetch prod-test" > "$FAKE/fetch3.txt" 2>&1
+    kill "$srv" 2> /dev/null
+    nb=$(ls "$B"/*.tar.zst | wc -l)
+    check "Box: every bundle uploaded once" test "$(grep -c '^box ' "$FAKE/uploads.log")" -eq "$nb"
+    check "OneDrive: every bundle uploaded once" test "$(grep -c '^onedrive ' "$FAKE/uploads.log")" -eq "$nb"
+    check "bundles.csv records both copies with the encrypted sha256" python3 -c "import csv,sys; r=list(csv.DictReader(open('$MLIP_RESULTS/bundles.csv'))); sys.exit(0 if all('sha256' in b['box'] and 'sha256' in b['onedrive'] for b in r) else 1)"
+    check "MANIFEST.csv rows marked box and onedrive" python3 -c "import csv,sys; r=list(csv.DictReader(open('$MLIP_RESULTS/MANIFEST.csv'))); sys.exit(0 if all(x['box']=='yes' and x['onedrive']=='yes' for x in r if x['bundle']) else 1)"
+    check "neither link printed by fetch" sh -c "! grep -q -e FAKE-BOX-TOKEN -e FAKE-OD-TOKEN -e '127.0.0.1:$port' '$FAKE/fetch3.txt'"
+    check "artifact slots untouched (no second artifact copy)" test "$(find "$FAKE/outbox" -name '*.age' | wc -l)" -eq "$nb"
+else
+    echo "no Playwright Python (UPLOAD_PYTHON); 4c skipped" | tee -a "$REPORT"
+fi
+echo "== 4d. the runner's own scan stops a bundle with a home path"
+check "a bundle with a home path: flagged, nothing placed in the repo" python3 "$T/check_runner_scan.py" "$FAKE"
 { echo "## 4. Pack and fetch"; echo; sed -n '/^# Data kept/,$p' "$MLIP_RESULTS/DATA.md" | sed 's/^# /### /'; echo; } >> "$REPORT"
 echo
 echo "checks failed: $fails"

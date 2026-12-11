@@ -24,8 +24,11 @@ Copies bundles.csv and MANIFEST.csv, then bundle by bundle while the runner's di
 scp, sha256 check, every member checked against the bundle's own list, the small files into the repo
 (results/CAMPAIGN/files/, at most --repo-budget bytes per campaign), age-encrypted into an artifact slot
 (OUTBOX/slot-NN/, uploaded by the workflow step in workflow-artifacts.yml), the plain copy deleted, and, when
-ONEDRIVE_ORC_UPLOAD_LINK is set, a third copy through onedrive_upload.py. A bundle that does not fit is left on
-ORC for a later fetch. Writes results/CAMPAIGN/MANIFEST.csv, bundles.csv and DATA.md (the data table).
+BOX_ORC_UPLOAD_LINK or ONEDRIVE_ORC_UPLOAD_LINK is set, more copies of the same encrypted bundle through
+request_upload.py (Box, then OneDrive). Every member is scanned on the runner for home paths, /run/user ids and
+BYU hostnames first; a bundle that fails any check is not uploaded, and nothing from it goes into the repo. A
+bundle that does not fit is left on ORC for a later fetch. Writes results/CAMPAIGN/MANIFEST.csv, bundles.csv and
+DATA.md (the data table).
 
     pack.py table RESULTS_CAMPAIGN_DIR      DATA.md again, from bundles.csv and MANIFEST.csv
 """
@@ -53,9 +56,14 @@ from provenance import NAME, NUMERIC_DATA, PROV_DIR, Scrubber, is_binary, sha256
 TERMINAL = {"finished", "ok", "pass", "fail", "failed"}
 FATAL = {"home path", "/home path", "/run/user", "username", "full hostname", "private (test)"}
 MANIFEST_COLS = ["path", "job", "state", "bytes", "sha256", "scrubbed", "kept_bytes", "kept_sha256", "bundle",
-                 "orc", "repo", "artifact", "onedrive", "note"]
+                 "orc", "repo", "artifact", "box", "onedrive", "note"]
 BUNDLE_COLS = ["bundle", "job", "files", "bytes_in", "bytes", "sha256", "created_utc", "orc", "fetched_utc",
-               "age_file", "age_bytes", "age_sha256", "artifact", "onedrive", "repo_files"]
+               "age_file", "age_bytes", "age_sha256", "artifact", "box", "onedrive", "repo_files"]
+LINKS = {"box": "BOX_ORC_UPLOAD_LINK", "onedrive": "ONEDRIVE_ORC_UPLOAD_LINK"}   # request_upload.py
+# what the runner looks for in every member before anything is uploaded (ORC's own username, home and host are
+# checked on ORC by pack; these catch any home path, user id path or BYU hostname that got through)
+GENERIC_PRIVATE = [("/home path", re.compile(rb"/home/[^/\s\"'<>]+/")), ("/run/user", re.compile(rb"/run/user/\d+")),
+                   ("full hostname", re.compile(rb"\b[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.byu\.edu\b"))]
 AGE_RECIPIENT = "age1kf0wgmqu2h03tmr3v5q48ql4dwafyhf7m7fdamhlns7kdlqv03kq2e69pf"   # the transcript key
 # small files that go into the repo, most useful first; trajectories, restarts, frames and data files never do
 REPO_TIERS = [
@@ -391,8 +399,14 @@ def extract_checked(bundle: Path, dest: Path, budget_left: int, campaign: str) -
                 tier = repo_pick(name, m.size) if ".BUNDLE-" not in name else 0
                 out = staged / f"{len(seen):06d}" if tier is not None else None
                 fo = open(out, "wb") if out else None
+                tail = b""
                 for chunk in iter(lambda: data_f.read(1 << 22), b""):
                     h.update(chunk)
+                    buf = tail + chunk
+                    for kind, pat in GENERIC_PRIVATE:
+                        if pat.search(buf):
+                            problems.append(f"{kind} in {name}")
+                    tail = buf[-256:]
                     if fo:
                         fo.write(chunk)
                 if fo:
@@ -411,6 +425,9 @@ def extract_checked(bundle: Path, dest: Path, budget_left: int, campaign: str) -
         elif seen[p][0] != s:
             problems.append(f"sha256 differs: {p}")
     placed, used = {}, 0
+    if problems:   # nothing from a bundle that fails a check goes into the repo
+        shutil.rmtree(staged, ignore_errors=True)
+        return placed, sorted(set(problems)), used
     order = sorted((v[2], k) for k, v in seen.items() if v[1] is not None)
     for tier, name in order:
         h, out, _, size = seen[name]
@@ -429,7 +446,8 @@ def cmd_fetch(a) -> int:
     camp = a.campaign
     top = Path(subprocess.run(["git", "-C", str(Path(__file__).parent), "rev-parse", "--show-toplevel"],
                               capture_output=True, text=True).stdout.strip())
-    res = Path(a.results or top / "simulation/mlip/orc/results" / camp)
+    res = Path(a.results or top / "simulation/mlip/orc/results" / camp).resolve()
+    top = top.resolve()
     res.mkdir(parents=True, exist_ok=True)
     files_dir = res / "files"
     if subprocess.run(["ssh", "-O", "check", "orc"], capture_output=True).returncode != 0:
@@ -447,7 +465,7 @@ def cmd_fetch(a) -> int:
     used = sum(int(r["kept_bytes"] or 0) for r in old_manifest.values() if r.get("repo"))
     arts = artifact_step_present(top)
     outbox = Path(a.outbox or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "orc-artifacts")
-    onedrive = bool(os.environ.get("ONEDRIVE_ORC_UPLOAD_LINK"))
+    links = {c: bool(os.environ.get(v)) for c, v in LINKS.items()}
     if not arts:
         print("note: this run's workflow has no artifact step (workflow-artifacts.yml), so the encrypted bundles "
               "would vanish with the runner; fetching the small files only, and the bundles stay on ORC "
@@ -459,12 +477,13 @@ def cmd_fetch(a) -> int:
     fetched = left = 0
     for b in orc_bundles:
         rec = {**b, **{k: v for k, v in old_bundles.get(b["bundle"], {}).items() if v and not b.get(k)}}
-        done = rec.get("age_sha256") or (not arts and rec.get("fetched_utc"))
+        done = rec.get("fetched_utc") and (rec.get("artifact") or not arts) \
+            and all(rec.get(c) or not links[c] for c in LINKS)
         if done:
             merged_b.append(rec)
             continue
         size = int(b["bytes"])
-        need = (2 * size if arts else size) + a.reserve
+        need = (2 * size if arts or any(links.values()) else size) + a.reserve
         if free_bytes(tmp) < need or fetched >= a.max_bundles:
             rec["fetched_utc"] = ""
             merged_b.append(rec)
@@ -485,38 +504,50 @@ def cmd_fetch(a) -> int:
             print(f"{b['bundle']}: {p}")
         rec.update(fetched_utc=utc(), repo_files=len(placed))
         for name, target in placed.items():
+            where = target.relative_to(top) if top in target.parents else target.relative_to(res.parent)
             for r in orc_manifest:
                 if r["path"] == name and r["bundle"] == b["bundle"]:
-                    r["repo"] = target.relative_to(top).as_posix()
-        if arts and not problems:
-            slot = next((s for s in sorted(slot_use) if slot_use[s] + size < a.slot_bytes), None)
-            if slot is None:
-                slot = f"slot-{len(slot_use) + 1:02d}"
-                slot_use[slot] = 0
-            if int(slot.split("-")[1]) > a.slots:
-                print(f"{b['bundle']}: all {a.slots} artifact slots are full; left for a later fetch")
-                local.unlink()
-                merged_b.append(rec)
-                left += 1
-                continue
-            (outbox / slot).mkdir(parents=True, exist_ok=True)
-            enc = outbox / slot / (b["bundle"] + ".age")
+                    r["repo"] = where.as_posix()
+        want = [c for c in ("box", "onedrive") if links[c] and not rec.get(c)]
+        if problems:
+            print(f"{b['bundle']}: not uploaded anywhere and nothing put in the repo; it stays on ORC")
+        elif (arts and not rec.get("artifact")) or want:
+            enc_dir = tmp
+            slot = None
+            if arts and not rec.get("artifact"):
+                slot = next((s for s in sorted(slot_use) if slot_use[s] + size < a.slot_bytes), None)
+                if slot is None:
+                    slot = f"slot-{len(slot_use) + 1:02d}"
+                    slot_use[slot] = 0
+                if int(slot.split("-")[1]) > a.slots:
+                    print(f"{b['bundle']}: all {a.slots} artifact slots are full; the artifact copy waits for a later fetch")
+                    slot = None
+                else:
+                    enc_dir = outbox / slot
+            enc_dir.mkdir(parents=True, exist_ok=True)
+            enc = enc_dir / (b["bundle"] + ".age")
             subprocess.run(["age", "-r", a.recipient, "-o", str(enc), str(local)], check=True)
-            slot_use[slot] += enc.stat().st_size
-            rec.update(age_file=enc.name, age_bytes=enc.stat().st_size, age_sha256=sha256(enc),
-                       artifact=f"run {run_id}, orc-data-{slot.split('-')[1]}")
-            if onedrive:
-                py = os.environ.get("ONEDRIVE_PYTHON", sys.executable)   # a Python with Playwright
-                r = subprocess.run([py, "-I", str(Path(__file__).with_name("onedrive_upload.py")), str(enc)],
-                                   capture_output=True, text=True)
+            enc_sha = sha256(enc)   # age encrypts with a fresh key each time, so each copy records its own
+            if slot:
+                slot_use[slot] += enc.stat().st_size
+                rec.update(age_file=enc.name, age_bytes=enc.stat().st_size, age_sha256=enc_sha,
+                           artifact=f"run {run_id}, orc-data-{slot.split('-')[1]}")
+            for c in want:   # Box first (the raw-data archive), then OneDrive (the second copy)
+                py = os.environ.get("UPLOAD_PYTHON", sys.executable)   # a Python with Playwright
+                r = subprocess.run([py, "-I", str(Path(__file__).with_name("request_upload.py")), str(enc),
+                                    "--service", c], capture_output=True, text=True)
                 ok = r.returncode == 0
-                rec["onedrive"] = f"uploaded {utc()}" if ok else ""
-                print(f"{b['bundle']}: OneDrive copy {'uploaded' if ok else 'failed: ' + r.stdout.strip()[-200:]}")
+                rec[c] = f"uploaded {utc()}, {enc.name} sha256 {enc_sha}" if ok else ""
+                print(f"{b['bundle']}: {r.stdout.strip().splitlines()[-1] if r.stdout.strip() else c + ' failed'}")
+                if r.returncode == 4:
+                    links[c] = False   # a captcha on the Pi route: stop that service for this fetch
+            if not slot:
+                enc.unlink()
         local.unlink()
         fetched += 1
         merged_b.append(rec)
-        print(f"{b['bundle']}: checked, {len(placed)} small files into the repo"
-              + (f", encrypted into {rec['artifact']}" if rec.get("artifact") else ""), flush=True)
+        print(f"{b['bundle']}: {'checked' if not problems else 'FAILED its checks'}, {len(placed)} small files "
+              f"into the repo" + (f", encrypted into {rec['artifact']}" if rec.get("artifact") else ""), flush=True)
     by_bundle = {r["bundle"]: r for r in merged_b}
     rows = []
     for r in orc_manifest:
@@ -525,8 +556,9 @@ def cmd_fetch(a) -> int:
         bb = by_bundle.get(r.get("bundle", ""), {})
         if bb.get("artifact"):
             r["artifact"] = bb["artifact"]
-        if bb.get("onedrive"):
-            r["onedrive"] = "yes"
+        for c in LINKS:
+            if bb.get(c):
+                r[c] = "yes"
         rows.append(r)
     write_csv(res / "MANIFEST.csv", rows, MANIFEST_COLS)
     write_csv(res / "bundles.csv", merged_b, BUNDLE_COLS)
@@ -549,6 +581,8 @@ def table(res: Path) -> str:
         where = [f"ORC `{b['orc'].removeprefix('work:')}`" if b.get("orc") else "ORC"]
         if b.get("artifact"):
             where.append(f"Actions artifact ({b['artifact']}; `{b['age_file']}`, age sha256 `{b['age_sha256'][:16]}...`)")
+        if b.get("box"):
+            where.append(f"Box, VCL ORC data ({b['box']})")
         if b.get("onedrive"):
             where.append(f"OneDrive ({b['onedrive']})")
         if b.get("repo_files") not in (None, "", "0"):
