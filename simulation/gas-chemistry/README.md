@@ -75,12 +75,15 @@ treatment that changed forest growth in Meshot et al. (2009) and Plata et al. (2
    - **Water at the substrate is therefore not set by the O2 flow** (REQ-305, IF-14).
 6. **Uncertainty at the nominal case** (1200 sccm, preheat 750 C), largest first:
    - mechanism: 20 to 40 times on methane, 130 to 3,300 times on benzene;
-   - radial nonuniformity (run 2's centerline against its bulk): 3 times on methane, 5 to 6 on benzene;
    - wall profile: 1.5 to 2.5 times (run 2's own bracket of the furnace wall beyond MTI's chart, carried
      through the chemistry, gives 1.6 to 2.4 times);
    - the cell: run 2's 3-D field puts the gas at the catalyst at 0.6 to 0.7 times this model's nominal
      methane and 0.5 to 0.6 times its benzene (the nominal assumes 0.2 s at 750 C); see item 7;
    - MFC reference temperature: 1.1 to 1.4 times;
+   - radial spread in the laminar tube: at most 1.06 times on methane and 1.23 times on benzene at the
+     substrate (1.15 and 1.23 with AramcoMech), from run 2's 20,000-molecule random walk with
+     diffusion (`scripts/tube_rtd.py`). The centerline reading without diffusion (3 times less
+     methane), which an earlier version of this list put second, overstates it;
    - heat-transfer coefficient: 10 % or less;
    - run 2's mesh: 0.3 % or less; gravity in the horizontal tube (run 2's 3-D runs): +2 to +3 % on
      methane and +3 to +4 % on benzene, under 10 % if run 2's 1.5 % longer hot time is added.
@@ -331,10 +334,33 @@ On it, 13 cases ran with CRECK (four readings each) and 7 with AramcoMech:
   within 13 %. (Version 0, with an assumed wall, gave 0.4 to 0.6 times at 750 C.)
 - Run 2's wall in this folder's heat-transfer model gives 8 to 14 % more methane than the MTI-chart
   nominal: run 2's wall is slightly hotter, but its gas lags the wall more than a Nu 3.66 plug does.
-- At 750 C, the centerline gas (twice the mean speed) carries 0.30 to 0.33 times the bulk's methane
-  and 0.15 to 0.19 times its benzene. A laminar tube therefore delivers a mixture of treatments, and
-  the 750 C results are uncertain by that much until run 2's 3-D cell field shows how the streams mix
-  before the substrate.
+- At 750 C, the centerline gas (twice the mean speed, no diffusion) carries 0.30 to 0.33 times the
+  bulk's methane and 0.15 to 0.19 times its benzene. That is the bound without diffusion; run 2's
+  parcel tracking (next item) shows that diffusion keeps the spread much narrower.
+- **The spread of treatments, from run 2's parcels** (`scripts/tube_rtd.py`,
+  [`out/cfd_rerun/tube_rtd.csv`](out/cfd_rerun/tube_rtd.csv)). Run 2 tracked 20,000 molecules through
+  its tube field with molecular diffusion and gives percentiles of each one's time with the gas within
+  10, 25 and 50 K of the set point (`simulation/cfd/tube/out/exposure_*-medium.json`). A lognormal
+  fits the five percentiles within 0.03 in log (σ 0.17 to 0.30) and reproduces run 2's means within
+  1 %. Each molecule is given run 2's bulk profile stretched by its time factor, and the results are
+  mixed in proportion:
+
+  | Case (CRECK unless noted; ranges over the three windows) | One molecule, 5th / 95th percentile: CH4 | Mixed, tube exit: CH4, C6H6 | Mixed, substrate after 0.2 s: CH4, C6H6 |
+  |---|---|---|---|
+  | BYU 1200 sccm, 750 C | 0.27 to 0.40 / 2.1 to 2.8 times | 1.06 to 1.13, 1.21 to 1.44 | 1.03 to 1.06, 1.12 to 1.23 |
+  | same, AramcoMech 3.0 | 0.20 to 0.32 / 2.7 to 3.9 | 1.15 to 1.32, 1.26 to 1.56 | 1.08 to 1.15, 1.12 to 1.23 |
+  | same, Norinaga-Deutschmann | 0.33 to 0.46 / 2.1 to 2.7 | 1.07 to 1.14, 1.29 to 1.64 | 1.04 to 1.08, 1.12 to 1.25 |
+  | BYU 600 and 200 sccm, BYU-B 322 sccm (750 C); MIT 598 sccm (650 C) | 0.43 to 0.60 / 1.6 to 2.0 | 1.01 to 1.04, 1.03 to 1.15 | 1.01 to 1.04, 1.03 to 1.13 |
+  | BYU 1200 sccm and infiltration 389 sccm, 900 C | 0.60 to 0.74 / 1.25 to 1.44 | 0.98 to 0.99, 0.98 to 0.99 | 0.98 to 0.99, 0.98 to 0.99 |
+
+  Factors are against the plug flow on run 2's bulk temperature (reading A). Treating each molecule
+  as its own batch reactor is the segregated limit. Diffusion also mixes radicals and products between
+  molecules of different age, which pulls the result toward the plug flow, so the mixed factors are
+  upper bounds and 1.00 the lower one. Below 800 C, methane and benzene grow faster than linearly
+  with time, so the mix carries a little more than the mean molecule; at 900 C conversion saturates
+  and it carries slightly less. **The radial spread moves the gas at the substrate by at most 6 % on
+  methane and 23 % on benzene at the nominal case (CRECK), not the factor 3 to 6 of the centerline
+  reading.** It does not move the POC-301 threshold (methane 18 times apart between the mechanisms).
 - **Run 2's tube sensitivity runs** (`scripts/cfd_variants.py`,
   [`out/cfd_rerun/tube_variants.csv`](out/cfd_rerun/tube_variants.csv); 1200 sccm, 750 C, three
   mechanisms, reading A and the 0.2 s substrate zone). Each run 2 variant's mixing-cup temperature is
@@ -403,12 +429,15 @@ C4H4 45, C4H6 4,221, C6H6 40 ppm):
 | MFC at 25 C | +0.09 | +0.03 | +0.05 | +0.09 | +0.05 | +0.14 |
 | substrate zone 0.05 / 2 s (assumed) | −0.18 / +0.90 | −0.07 / +0.34 | −0.10 / +0.45 | −0.20 / +0.83 | −0.10 / +0.38 | −0.24 / +1.37 |
 | cell, run 2's 3-D field, bands low / high | −0.24 / −0.18 | −0.11 / −0.09 | −0.13 / −0.09 | −0.28 / −0.22 | −0.13 / −0.10 | −0.30 / −0.22 |
-| run 2 field v1.1, bulk / centerline | −0.11 / −0.59 | −0.05 / −0.20 | −0.06 / −0.36 | −0.13 / −0.66 | −0.06 / −0.34 | −0.16 / −0.91 |
+| run 2 field v1.1, bulk | −0.11 | −0.05 | −0.06 | −0.13 | −0.06 | −0.16 |
+| radial spread with diffusion (run 2's parcels; segregated limit, 10 K window) | +0.03 | 0.00 | 0.00 | +0.02 | 0.00 | +0.09 |
 | run 2 wall beyond the chart: 60 mm Gaussian zone / 0.7 at the cap | −0.16 / +0.06 | −0.06 / +0.01 | −0.09 / +0.04 | −0.18 / +0.05 | −0.09 / +0.03 | −0.24 / +0.10 |
 | run 2 mesh (coarse, fine) / 3-D gravity on against off | 0.00 / +0.01 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / +0.01 | 0.00 / 0.00 | 0.00 / +0.01 |
 
 Figure: [`out/figures/uncertainty_750C.png`](out/figures/uncertainty_750C.png). The mechanism dominates
-at 750 C and shrinks above 850 C (sweep S1); measuring the gas removes it.
+at 750 C and shrinks above 850 C (sweep S1); measuring the gas removes it. The centerline reading of
+run 2's field (−0.59 on methane, −0.91 on benzene), listed here before, ignores diffusion and is
+replaced by the parcel row.
 
 ### Why the mechanisms disagree at 750 C (`scripts/sensitivity.py`, `out/sensitivity/`)
 
@@ -540,6 +569,7 @@ not committed; `scripts/animate.py` regenerates it.
 | `scripts/sweeps.py` | S1 to S7 → `out/sweeps/` |
 | `scripts/cfd_rerun.py` | run 2's fields → `out/cfd_rerun/` |
 | `scripts/cfd_variants.py` | run 2's tube sensitivity runs (mesh, wall shape, gravity) → `out/cfd_rerun/tube_variants.*` |
+| `scripts/tube_rtd.py` | the spread of treatments from run 2's parcel times, mixed at the tube exit and at the substrate → `out/cfd_rerun/tube_rtd.*` |
 | `scripts/cell_exposure.py` | the cell's graded hot exposure from run 2's 3-D field → `out/cell/` |
 | `scripts/poc301_predictions.py` | predicted exit-gas samples for POC-301, three mechanisms → `out/poc301/` |
 | `scripts/dose.py` | published treatment range and hot-wall equivalence → `out/dose/` |
@@ -567,6 +597,7 @@ python convergence.py
 python sweeps.py --workers 3             # S1 to S7
 python cfd_rerun.py --workers 4          # needs simulation/cfd/out/profiles.csv
 python cfd_variants.py --workers 4       # needs simulation/cfd/tube/out/profile_byuA-1200sccm-750C-*.csv
+python tube_rtd.py --workers 4           # needs simulation/cfd/tube/out/exposure_*-medium.json
 python cell_exposure.py --workers 4      # needs simulation/cfd/cell3d/out/summary_*.json
 python poc301_predictions.py --workers 4
 python dose.py --rerun
@@ -577,13 +608,14 @@ python figures.py
 cd ../../.. && python .claude/skills/provenance/scripts/manifest.py check simulation/gas-chemistry/out \
     --sources simulation/gas-chemistry/scripts simulation/gas-chemistry/literature/validation_data \
     simulation/cfd/out/profiles.csv simulation/cfd/cell3d/out/summary_base-m4.json \
-    simulation/cfd/cell3d/out/summary_purge200-m4.json simulation/cfd/tube/out/profile_byuA-1200sccm-750C-*.csv
+    simulation/cfd/cell3d/out/summary_purge200-m4.json simulation/cfd/tube/out/profile_byuA-1200sccm-750C-*.csv \
+    simulation/cfd/tube/out/exposure_*-medium.json
 ```
 
 - Ran here with Python 3.12.16, Cantera 3.2.0, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, pandas
   3.1.2 and imageio-ffmpeg 0.8.2 on the 4-vCPU runner, 2026-12-11.
 - Rerun `cfd_rerun.py`, then `figures.py`, when run 2 publishes a new version of `profiles.csv`, and
-  `cfd_variants.py` when it changes its tube sensitivity profiles.
+  `cfd_variants.py` and `tube_rtd.py` when it changes its tube sensitivity profiles or parcel statistics.
 
 ## Open items
 
@@ -592,7 +624,9 @@ cd ../../.. && python .claude/skills/provenance/scripts/manifest.py check simula
   see "Mechanisms"); how DETCHEM integrates them is not documented. Its O-free chemistry rules it out
   for the water and O2 cases.
 - Rerun on run 2's next `profiles.csv` version and cell cases (done for version 1.1, the base and
-  purge cells, and its tube mesh, wall-shape and gravity variants). The cell result rests on mean exposure times; run 2's parcel-by-parcel histories
+  purge cells, its tube mesh, wall-shape and gravity variants, and its parcel statistics). The
+  radial-spread estimate stretches run 2's bulk profile per molecule; run 2's per-molecule
+  time-temperature histories would replace that assumption. The cell result rests on mean exposure times; run 2's parcel-by-parcel histories
   would test the stirred-cell reading.
 - The thermal blocks inside the tube are not modeled.
 - The benzene underprediction at 710 to 770 C (all mechanisms) is unexplained. Deposition and wall

@@ -236,8 +236,10 @@ def uncertainty_table():
         return [r for r in cfd if r["case"] == "byuA-1200sccm-750C" and r["mech"] == "creck" and r["reading"] == rd][0]["X_cat"]
     own = cfdpick("D own nominal")
     ver = open(REPO / "simulation" / "cfd" / "out" / "profiles.csv").readline().split("VERSION")[1].split("(")[0].strip()
-    rows += [(f"run 2 field v{ver}, bulk", {k: cfdpick("A bulk")[k] * base[k] / own[k] for k in keys}),
-             (f"run 2 field v{ver}, centerline", {k: cfdpick("B centerline")[k] * base[k] / own[k] for k in keys})]
+    rows += [(f"run 2 field v{ver}, bulk", {k: cfdpick("A bulk")[k] * base[k] / own[k] for k in keys})]
+    # radial spread with diffusion: run 2's parcel times, segregated cup mix at the substrate (tube_rtd.py, w10)
+    rtd = json.loads((OUTD / "cfd_rerun" / "tube_rtd.json").read_text())["summary"]["creck"]["byuA-1200sccm-750C"]["w10"]
+    rows += [("radial spread, run 2 parcels (max)", {k: base[k] * rtd[k]["cat_cup_over_plug"] for k in keys})]
     cell = [r for r in json.loads((OUTD / "cell" / "cell_exposure.json").read_text())["results"]
             if r["mech"] == "creck" and r["t_pre"] == 750.0][0]
     rows += [("cell, run 2 3-D field: bands low", cell["cell_base_low"]),
@@ -253,7 +255,7 @@ def uncertainty_table():
         w = csv.writer(f)
         w.writerow(["source", "nominal (CRECK) ppm ->"] + [f"{k} ({base[k] * 1e6:.4g} ppm)" for k in keys])
         for r in out:
-            w.writerow([r["source"], "log10 factor"] + [f"{r[k]:+.2f}" for k in keys])
+            w.writerow([r["source"], "log10 factor"] + [f"{(r[k] if abs(r[k]) >= 0.005 else 0.0):+.2f}" for k in keys])
     return out, keys, base
 
 
