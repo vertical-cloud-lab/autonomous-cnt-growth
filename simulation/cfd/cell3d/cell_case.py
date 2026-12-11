@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import shutil
 import sys
 import time
@@ -35,7 +36,7 @@ sys.path.insert(0, str(HERE.parent / "scripts"))
 sys.path.insert(0, str(HERE.parent / "tube"))
 import foamcase as F  # noqa: E402
 import geometry as G  # noqa: E402
-from make_geometry import C, Y_GATE, Z_TOP, Z_PL, BTN_H, build as build_stl  # noqa: E402
+from make_geometry import C, X_OUT, Y_GATE, Z_TOP, Z_PL, BTN_H, build as build_stl  # noqa: E402
 from tube_cht import COMPOSITIONS, fit_properties  # noqa: E402
 
 PATCHES = ["inlet", "walls", "outlet", "window", "stage_flange", "gate", "flange_in", "heater", "tube_wall",
@@ -48,7 +49,7 @@ def mesh(case: Path, base: float, level: int, np_: int, stl: Path) -> None:
     (case / "constant" / "geometry").mkdir(parents=True, exist_ok=True)
     shutil.copy(stl, case / "constant" / "geometry" / "cell.stl")
     lo = np.array([-C - 1.5, Y_GATE - 1.5, -C - 1.5]) * 1e-3
-    hi = np.array([C + 1.5, C + 1.5, Z_TOP + 1.5]) * 1e-3
+    hi = np.array([X_OUT + 1.5, C + 1.5, Z_TOP + 1.5]) * 1e-3
     n = np.ceil((hi - lo) / (base * 1e-3)).astype(int)
     F.write(case, "system/blockMeshDict", f"""convertToMeters 1;
 vertices ( ({lo[0]} {lo[1]} {lo[2]}) ({hi[0]} {lo[1]} {lo[2]}) ({hi[0]} {hi[1]} {lo[2]}) ({lo[0]} {hi[1]} {lo[2]})
@@ -198,7 +199,8 @@ mixture
     UB = {k: {"type": "noSlip"} for k in PATCHES}
     UB["inlet"] = {"type": "flowRateInletVelocity", "massFlowRate": f"constant {mdot:.10g}", "profile": "laminarBL",
                    "value": "uniform (0 0 0)"}
-    UB["outlet"] = {"type": "pressureInletOutletVelocity", "value": "uniform (0 0 0)"}
+    # exhaust: no backflow (the vent line ends in a check valve; an open face would draw cold gas back in)
+    UB["outlet"] = {"type": "inletOutlet", "inletValue": "uniform (0 0 0)", "value": "uniform (0 0 0)"}
     if purge > 0:
         UB["window"] = {"type": "flowRateInletVelocity", "massFlowRate": f"constant {mdot_p:.10g}",
                         "value": "uniform (0 0 0)"}
@@ -224,8 +226,6 @@ mixture
     if purge > 0:
         HB["window"] = {"type": "fixedValue", "value": "uniform 0"}
     F.field(case, "0/hz", "volScalarField", "[]", "uniform 0", HB)
-    sfv = ('type surfaceFieldValue; libs ("libfieldFunctionObjects.so"); writeControl timeStep; writeInterval 20; '
-           'log false; writeFields false;')
     F.write(case, "system/controlDict", f"""solver fluid;
 startFrom latestTime;
 startTime 0;
@@ -233,7 +233,7 @@ stopAt endTime;
 endTime {n_iter};
 deltaT 1;
 writeControl timeStep;
-writeInterval {n_iter};
+writeInterval 500;
 purgeWrite 2;
 writeFormat ascii;
 writePrecision 10;
@@ -241,41 +241,14 @@ timeFormat general;
 runTimeModifiable true;
 functions
 {{
-    s {{ type scalarTransport; libs ("libsolverFunctionObjects.so"); field s; diffusivity viscosity; alphal {1/SC:.6g};
-        alphat 0; schemesField s; writeControl writeTime; }}
-    hz {{ type scalarTransport; libs ("libsolverFunctionObjects.so"); field hz; diffusivity viscosity; alphal {1/SC:.6g};
-        alphat 0; schemesField s; writeControl writeTime; }}
-    age {{ type age; libs ("libsolverFunctionObjects.so"); diffusion true; nCorrectors 5; tolerance 1e-6;
-          executeControl writeTime; writeControl writeTime; }}
+    outT {{ {SFV} patch outlet; operation sum; weightField phi; fields (T); }}
+    outPhi {{ {SFV} patch outlet; operation sum; fields (phi); }}
     wallHeatFlux {{ type wallHeatFlux; libs ("libfieldFunctionObjects.so"); executeControl writeTime;
                    writeControl writeTime; log false; }}
-    subT {{ {sfv} select patch; patch substrate; operation areaAverage; fields (wallHeatFlux); executeControl writeTime;
+    subQ {{ {SFV} patch substrate; operation areaIntegrate; fields (wallHeatFlux); executeControl writeTime;
            writeControl writeTime; }}
-    outT {{ {sfv} select patch; patch outlet; operation sum; weightField phi; fields (T s hz); }}
-    outPhi {{ {sfv} select patch; patch outlet; operation sum; fields (phi); }}
-    winP {{ {sfv} select patch; patch window; operation areaAverage; fields (s hz T); }}
-    subP {{ {sfv} select patch; patch substrate; operation areaIntegrate; fields (wallHeatFlux); executeControl writeTime;
-           writeControl writeTime; }}
-    cuts
-    {{
-        type surfaces; libs ("libsampling.so"); writeControl writeTime; surfaceFormat raw; interpolationScheme cell;
-        fields (T U s hz age wallHeatFlux);
-        surfaces
-        (
-            y0 {{ type cutPlane; point (0 0 0); normal (0 1 0); interpolate false; }}
-            x0 {{ type cutPlane; point (0 0 0); normal (1 0 0); interpolate false; }}
-            z0 {{ type cutPlane; point (0 0 0); normal (0 0 1); interpolate false; }}
-            zsub {{ type cutPlane; point (0 0 {(Z_PL + 1.6 + 0.5 + 1.0) * 1e-3}); normal (0 0 1); interpolate false; }}
-            sub {{ type patch; patches (substrate); interpolate false; }}
-            win {{ type patch; patches (window); interpolate false; }}
-        );
-    }}
-    winS {{ {sfv} sampledSurface {{ type cutPlane; point (0 {(C - 3.0) * 1e-3} 0);
-           normal (0 1 0); interpolate false; }} operation areaAverage; fields (s T); }}
-    probesZ {{ type probes; libs ("libsampling.so"); writeControl timeStep; writeInterval 20;
-              fields (T U s);
-              probeLocations ( (0 0.004 -0.0085) (0 0.004 -0.007) (0 0.004 -0.004) (0 0.004 0.0) (0 0.004 0.01)
-                               (-0.009 0.004 -0.0085) (0.009 0.004 -0.0085) (0 0.06 0) (0 0.1 0) ); }}
+    probesZ {{ type probes; libs ("libsampling.so"); writeControl timeStep; writeInterval 10; fields (T U);
+              probeLocations ({PROBES}); }}
 }}
 """)
     F.write(case, "system/fvSchemes", """ddtSchemes { default steadyState; }
@@ -299,7 +272,8 @@ snGradSchemes { default limited corrected 0.5; }
 {
     rho { solver diagonal; }
     p_rgh { solver GAMG; smoother DIC; tolerance 1e-8; relTol 0.05; maxIter 50; }
-    "(U|h|s|hz|age)" { solver PBiCGStab; preconditioner DILU; tolerance 1e-10; relTol 0.05; }
+    "(U|h)" { solver PBiCGStab; preconditioner DILU; tolerance 1e-10; relTol 0.05; }
+    "(s|hz|age)" { solver PBiCGStab; preconditioner DILU; tolerance 1e-10; relTol 0; maxIter 5000; }
 }
 PIMPLE
 {
@@ -315,6 +289,180 @@ relaxationFactors
 """)
     F.write(case, "system/decomposeParDict", f"numberOfSubdomains {np_};\nmethod scotch;\n")
     return {"mdot_kg_s": mdot, "mdot_purge_kg_s": mdot_p, "t_button_K": t_btn}
+
+
+SFV = ('type surfaceFieldValue; libs ("libfieldFunctionObjects.so"); writeControl timeStep; writeInterval 10; '
+       'log false; writeFields false;')
+PROBES = ("(0 0.004 -0.0085) (0 0.004 -0.007) (0 0.004 -0.004) (0 0.004 0.0) (0 0.004 0.01) (0 0.004 0.03) "
+          "(-0.009 0.004 -0.0085) (0.009 0.004 -0.0085) (0 0.03 0) (0 0.06 0) (0 0.1 0) (0.06 0 0) (0 0 0.08)")
+
+
+def tracers(case: Path, t_flow: str, n: int = 6) -> None:
+    """Feed tracer s, hot-surface contact tracer hz and the mean age, solved as steady linear problems on the
+    converged flow (foamRun -solver functions), then cut planes and the viewport and exhaust averages."""
+    zs = (Z_PL + 1.6 + 0.5 + 1.0) * 1e-3
+    SFV = globals()["SFV"].replace("writeControl timeStep; writeInterval 10;", "writeControl writeTime;")
+    F.write(case, "system/controlDict", f"""solver functions;
+subSolver fluid;
+subSolverTime {t_flow};
+startFrom startTime;
+startTime 0;
+stopAt endTime;
+endTime {n};
+deltaT 1;
+writeControl timeStep;
+writeInterval {n};
+writeFormat ascii;
+writePrecision 10;
+timeFormat general;
+runTimeModifiable false;
+functions
+{{
+    s {{ type scalarTransport; libs ("libsolverFunctionObjects.so"); field s; diffusivity viscosity; alphal {1/SC:.6g};
+        alphat 0; schemesField s; nCorr 2; writeControl writeTime; }}
+    hz {{ type scalarTransport; libs ("libsolverFunctionObjects.so"); field hz; diffusivity viscosity; alphal {1/SC:.6g};
+        alphat 0; schemesField s; nCorr 2; writeControl writeTime; }}
+    age {{ type age; libs ("libsolverFunctionObjects.so"); diffusion true; nCorrectors 5; tolerance 1e-8;
+          executeControl writeTime; writeControl writeTime; }}
+    wallHeatFlux {{ type wallHeatFlux; libs ("libfieldFunctionObjects.so"); executeControl writeTime;
+                   writeControl writeTime; log false; }}
+    outT {{ {SFV} patch outlet; operation sum; weightField phi; fields (T s hz); }}
+    outPhi {{ {SFV} patch outlet; operation sum; fields (phi); }}
+    winP {{ {SFV} patch window; operation areaAverage; fields (s hz T); }}
+    winS {{ {SFV} sampledSurface {{ type cutPlane; point (0 {(C - 3.0) * 1e-3} 0); normal (0 1 0); interpolate false; }}
+           operation areaAverage; fields (s hz T); }}
+    subQ {{ {SFV} patch substrate; operation areaIntegrate; fields (wallHeatFlux); executeControl writeTime;
+           writeControl writeTime; }}
+    probesZ {{ type probes; libs ("libsampling.so"); writeControl writeTime; fields (T U s hz age);
+              probeLocations ({PROBES}); }}
+    cuts
+    {{
+        type surfaces; libs ("libsampling.so"); writeControl writeTime; surfaceFormat raw; interpolationScheme cell;
+        fields (T U s hz age wallHeatFlux);
+        surfaces
+        (
+            y0 {{ type cutPlane; point (0 0 0); normal (0 1 0); interpolate false; }}
+            ysub {{ type cutPlane; point (0 0.004 0); normal (0 1 0); interpolate false; }}
+            x0 {{ type cutPlane; point (0 0 0); normal (1 0 0); interpolate false; }}
+            z0 {{ type cutPlane; point (0 0 0); normal (0 0 1); interpolate false; }}
+            zsub {{ type cutPlane; point (0 0 {zs}); normal (0 0 1); interpolate false; }}
+            sub {{ type patch; patches (substrate); interpolate false; }}
+            car {{ type patch; patches (carrier); interpolate false; }}
+            win {{ type patch; patches (window); interpolate false; }}
+        );
+    }}
+}}
+""")
+    F.run(case, "foamRun", log="tracers", timeout=3600)
+
+
+def transient(case: Path, from_time: str, t_end: float, t_avg: float, purge: float | None = None,
+              props: dict | None = None, frames: float = 0.2) -> None:
+    """Restart a case as a transient run (PIMPLE, Courant-limited time step) from the fields at from_time (time reset
+    to 0), averaging U, T, p_rgh, phi and the wall heat flux from t_avg to t_end, and writing the y = 0 and x = 0 planes
+    every 'frames' seconds for the animation. The steady iterations of a buoyant plume oscillate (Ra ~ 1e6 in the
+    cell), so the time mean of the transient run is the result."""
+    src = case / from_time
+    z = case / "0"
+    for f in src.iterdir():
+        if f.is_file() and f.name in ("U", "T", "p", "p_rgh", "phi"):
+            shutil.copy(f, z / f.name)
+    for d in list(case.iterdir()):
+        if d.is_dir() and d.name not in ("0", "constant", "system", "dynamicCode") and d.name[0].isdigit():
+            shutil.rmtree(d)
+    if (case / "postProcessing").exists():
+        shutil.rmtree(case / "postProcessing")
+    if purge is not None and purge > 0:
+        mdot_p = purge * 1e-6 / 60.0 * props["rho_std"]
+        txt = (z / "U").read_text()
+        txt = re.sub(r"(window\s*\{)[^}]*\}", r"\1 type flowRateInletVelocity; massFlowRate constant "
+                     + f"{mdot_p:.10g}" + r"; value uniform (0 0 0); }", txt, count=1)
+        (z / "U").write_text(txt)
+        for fld in ("s", "hz"):
+            txt = (z / fld).read_text()
+            txt = re.sub(r"(window\s*\{)[^}]*\}", r"\1 type fixedValue; value uniform 0; }", txt, count=1)
+            (z / fld).write_text(txt)
+        m = json.loads((case / "meta.json").read_text())
+        m["purge"], m["mdot_purge_kg_s"] = purge, mdot_p
+        (case / "meta.json").write_text(json.dumps(m, indent=1))
+    F.write(case, "system/controlDict", f"""solver fluid;
+startFrom startTime;
+startTime 0;
+stopAt endTime;
+endTime {t_end};
+deltaT 0.002;
+adjustTimeStep yes;
+maxCo 2;
+maxDeltaT 0.02;
+writeControl adjustableRunTime;
+writeInterval {t_end / 2};
+purgeWrite 0;
+writeFormat ascii;
+writePrecision 10;
+timeFormat general;
+timePrecision 6;
+runTimeModifiable true;
+functions
+{{
+    wallHeatFlux {{ type wallHeatFlux; libs ("libfieldFunctionObjects.so"); executeControl timeStep;
+                   writeControl writeTime; log false; }}
+    avg {{ type fieldAverage; libs ("libfieldFunctionObjects.so"); writeControl writeTime; timeStart {t_avg};
+          fields (U T p_rgh phi wallHeatFlux); mean yes; prime2Mean no; }}
+    outT {{ {SFV} patch outlet; operation sum; weightField phi; fields (T); }}
+    outPhi {{ {SFV} patch outlet; operation sum; fields (phi); }}
+    subQ {{ {SFV} patch substrate; operation areaAverage; fields (wallHeatFlux); }}
+    probesZ {{ type probes; libs ("libsampling.so"); writeControl timeStep; writeInterval 5; fields (T U);
+              probeLocations ({PROBES}); }}
+    frames
+    {{
+        type surfaces; libs ("libsampling.so"); writeControl adjustableRunTime; writeInterval {frames};
+        surfaceFormat raw; interpolationScheme cell; fields (T U);
+        surfaces
+        (
+            y0 {{ type cutPlane; point (0 0 0); normal (0 1 0); interpolate false; }}
+            x0 {{ type cutPlane; point (0 0 0); normal (1 0 0); interpolate false; }}
+        );
+    }}
+}}
+""")
+    txt = (case / "system" / "fvSchemes").read_text()
+    txt = txt.replace("ddtSchemes { default steadyState; }", "ddtSchemes { default Euler; }")
+    txt = txt.replace("bounded Gauss", "Gauss")
+    (case / "system" / "fvSchemes").write_text(txt)
+    F.write(case, "system/fvSolution", """solvers
+{
+    "rho.*" { solver diagonal; }
+    p_rgh { solver GAMG; smoother DIC; tolerance 1e-7; relTol 0.01; }
+    p_rghFinal { $p_rgh; relTol 0; }
+    "(U|h)" { solver PBiCGStab; preconditioner DILU; tolerance 1e-9; relTol 0.05; }
+    "(U|h)Final" { $U; relTol 0; }
+    "(s|hz|age)" { solver PBiCGStab; preconditioner DILU; tolerance 1e-10; relTol 0; maxIter 5000; }
+}
+PIMPLE
+{
+    momentumPredictor yes;
+    nOuterCorrectors 2;
+    nCorrectors 2;
+    nNonOrthogonalCorrectors 1;
+}
+relaxationFactors { equations { ".*" 1; } }
+""")
+
+
+def mean_flow_time(case: Path, t_name: str = "1000") -> str:
+    """Write the time-averaged U, T, p_rgh and phi as a time directory the tracer stage can read."""
+    last = F.latest_time(case)
+    d = case / t_name
+    d.mkdir(exist_ok=True)
+    for f in ("p",):
+        shutil.copy(case / last / f, d / f)
+    for f in ("U", "T", "p_rgh", "phi"):
+        txt = (case / last / f"{f}Mean").read_text()
+        txt = re.sub(r"(object\s+)\w+;", rf"\g<1>{f};", txt, count=1)
+        (d / f).write_text(txt)
+    txt = (case / last / "wallHeatFluxMean").read_text()
+    (d / "wallHeatFluxMean").write_text(txt)
+    return t_name
 
 
 def main():
@@ -333,9 +481,44 @@ def main():
     ap.add_argument("--mesh-from", default="", help="reuse constant/polyMesh (and its meta.json base/level) from this case")
     ap.add_argument("--work", default="/tmp/cfd-runs/cell3d")
     ap.add_argument("--setup-only", action="store_true")
+    ap.add_argument("--tracers-only", default="", help="flow time to run the tracer stage on (existing case)")
+    ap.add_argument("--transient", type=float, default=0.0, help="restart an existing case as transient to this time")
+    ap.add_argument("--from-case", default="", help="copy this case (mesh and fields) before the transient restart")
+    ap.add_argument("--from-time", default="", help="fields to restart from (default: latest)")
+    ap.add_argument("--t-avg", type=float, default=5.0, help="start of the time average (s)")
+    ap.add_argument("--frames", type=float, default=0.2, help="animation frame interval (s)")
     a = ap.parse_args()
     case = Path(a.work) / a.name
     t0 = time.time()
+    if a.tracers_only:
+        tracers(case, a.tracers_only)
+        print(f"{a.name}: tracers done in {(time.time() - t0) / 60:.1f} min")
+        return
+    if a.transient > 0:
+        if a.from_case:
+            if case.exists():
+                shutil.rmtree(case)
+            src = Path(a.from_case)
+            ft = a.from_time or F.latest_time(src)
+            shutil.copytree(src, case, ignore=shutil.ignore_patterns("processor*", "postProcessing", "log.*"))
+            for d in list(case.iterdir()):
+                if d.is_dir() and d.name[0].isdigit() and d.name not in ("0", ft):
+                    shutil.rmtree(d)
+        else:
+            ft = a.from_time or F.latest_time(case)
+        props = fit_properties(COMPOSITIONS[a.comp])
+        transient(case, ft, a.transient, a.t_avg, purge=a.purge if a.from_case else None, props=props,
+                  frames=a.frames)
+        if a.np > 1:
+            F.run(case, "decomposePar -force", log="decompose")
+            F.run(case, f"mpirun -np {a.np} foamRun -parallel", log="foamRun", timeout=5 * 3600)
+            F.run(case, "reconstructPar", log="reconstruct")
+        else:
+            F.run(case, "foamRun", log="foamRun", timeout=5 * 3600)
+        shutil.copy(case / "system" / "controlDict", case / "system" / "controlDict.flow")
+        tracers(case, mean_flow_time(case))
+        print(f"{a.name}: transient and tracers done in {(time.time() - t0) / 60:.1f} min")
+        return
     if case.exists():
         shutil.rmtree(case)
     case.mkdir(parents=True)
@@ -361,6 +544,8 @@ def main():
         F.run(case, "reconstructPar -latestTime", log="reconstruct")
     else:
         F.run(case, "foamRun", log="foamRun", timeout=4 * 3600)
+    shutil.copy(case / "system" / "controlDict", case / "system" / "controlDict.flow")
+    tracers(case, F.latest_time(case))
     print(f"{a.name}: done in {(time.time() - t0) / 60:.1f} min")
 
 

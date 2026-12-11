@@ -9,7 +9,9 @@ Geometry (cell frame, mm; ../geometry.py and design/growth/cad/model.py):
 - -z: the stage: the HeatWave button (25.4 mm diameter, top at z = -12, 8 mm tall, assumed) on a 10 mm stem
   standing for the posts and shields (simplified), the 44 x 32 x 1.6 mm quartz carrier on it and the
   20 x 20 x 0.5 mm Si coupon centered at y = +4 mm;
-- +x: exhaust (outlet at the flange face); +y: the viewport glass (at the flange face).
+- +x: exhaust: the Lesker F0450XQF40 CF-to-KF40 adapter (1.5 in. tube, 34.8 mm bore assumed for a 0.065 in. wall,
+  49.5 mm long); the outlet is its KF40 end (the KF40 cross and vent line beyond it are not modeled);
+- +y: the viewport glass (at the flange face).
 Labels (patch names): inlet, tube_wall, flange_in, outlet, window, gate, stage_flange, top_blank, substrate,
 carrier, heater, walls. Optionally a purge inlet: a disk of radius 'purge_r' on the window (purge through it).
 
@@ -36,6 +38,7 @@ Z_TOP = C + 17.272 + 125.197
 X_TIP = G.X_TUBE_END
 R_TI, R_TO = G.TUBE_ID / 2, G.TUBE_OD / 2
 Z_PL = G.Z_PLATEN
+OUT_R, X_OUT = 34.8 / 2, C + 1.95 * 25.4      # exhaust adapter bore radius and its KF40 end
 BTN_R, BTN_H, STEM_R = G.HEATER_D / 2, 8.0, 5.0
 CW, CD, CT = G.CARRIER
 SW, SD, ST = G.SUBSTRATE
@@ -51,7 +54,8 @@ def build(out: Path, size: float = 2.0, fine: float = 0.5, purge_r: float = 0.0)
     ay = occ.addCylinder(0, Y_GATE, 0, 0, C - Y_GATE, 0, R)
     az = occ.addCylinder(0, 0, -C, 0, 0, 2 * C, R)
     top = occ.addCylinder(0, 0, C - 1.0, 0, 0, Z_TOP - C + 1.0, TOP_R)
-    fl, _ = occ.fuse([(3, ax)], [(3, ay), (3, az), (3, top)])
+    exh = occ.addCylinder(C - 1.0, 0, 0, X_OUT - C + 1.0, 0, 0, OUT_R)
+    fl, _ = occ.fuse([(3, ax)], [(3, ay), (3, az), (3, top), (3, exh)])
     rod = occ.addCylinder(-C - 5.0, 0, 0, X_TIP + C + 5.0, 0, 0, R_TO)
     btn = occ.addCylinder(0, 0, Z_PL - BTN_H, 0, 0, BTN_H, BTN_R)
     stem = occ.addCylinder(0, 0, -C - 5.0, 0, 0, (Z_PL - BTN_H) + C + 5.0 + 0.5, STEM_R)
@@ -80,7 +84,7 @@ def build(out: Path, size: float = 2.0, fine: float = 0.5, purge_r: float = 0.0)
             lab = "tube_wall"
         elif abs(x0 + C) < e and abs(x1 + C) < e:
             lab = "flange_in"
-        elif abs(x0 - C) < e and abs(x1 - C) < e:
+        elif abs(x0 - X_OUT) < e and abs(x1 - X_OUT) < e:
             lab = "outlet"
         elif abs(y0 - C) < e and abs(y1 - C) < e:
             lab = "purge" if (purge_r > 0 and max(abs(x0), abs(x1), abs(z0), abs(z1)) <= purge_r + e) else "window"

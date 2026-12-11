@@ -1,0 +1,246 @@
+"""Post-process the 3D cell runs (cell_case.py): viewport exposure, substrate heat flux, heat balance, field plots,
+and the convective film coefficient on the coupon and carrier for Run 1's conduction model.
+
+Usage: python post_cell.py base-m4 [purge50-m4 ...] [--work /tmp/cfd-runs/cell3d] [--plots]
+Writes cell3d/out/summary_<name>.json, cell3d/out/htc_<name>.csv and figures/cell_<name>_*.png.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parent / "scripts"))
+import foamcase as F  # noqa: E402
+import geometry as G  # noqa: E402
+from make_geometry import C, Y_GATE, Z_TOP, Z_PL, BTN_H, BTN_R, CW, CD, CT, SW, SD, ST, SY0, R as R_ARM, TOP_R, \
+    X_TIP, R_TO  # noqa: E402
+
+OUT = HERE / "out"
+FIG = HERE.parent / "figures"
+Z_SUB = Z_PL + CT + ST      # coupon top, mm
+
+
+def read_xy(p: Path) -> dict:
+    with open(p) as fh:
+        head = fh.readline().lstrip("#").split()
+    a = np.loadtxt(p, comments="#")
+    return {h: a[:, i] for i, h in enumerate(head)}
+
+
+def last_dat(p: Path) -> dict:
+    """Last row of a surfaceFieldValue .dat file as {column: value}."""
+    lines = [ln for ln in p.read_text().splitlines() if ln.strip()]
+    head = [ln for ln in lines if ln.startswith("# Time")][-1].lstrip("#").split()
+    row = lines[-1].split()
+    return {h: float(v) for h, v in zip(head, row)}
+
+
+def tracer_time(case: Path) -> str:
+    ts = sorted((case / "postProcessing" / "cuts").iterdir(), key=lambda d: float(d.name))
+    return ts[-1].name
+
+
+def summarize(case: Path) -> dict:
+    meta = json.loads((case / "meta.json").read_text())
+    pp = case / "postProcessing"
+    tt = tracer_time(case)
+    out = {"name": case.name, "q_sccm": meta["q"], "purge_sccm": meta["purge"], "T_sub_K": meta["tsub"],
+           "T_in_K": meta["tin"], "mesh_base_mm": meta["base"], "mesh_level": meta["level"]}
+    log = (case / "log.foamRun").read_text().splitlines()
+    out["flow_iterations"] = len([1 for ln in log if ln.startswith("Time = ")])
+    res = [ln for ln in log if "Solving for p_rgh" in ln]
+    if res:
+        out["p_rgh_initial_residual_last"] = float(res[-1].split("Initial residual = ")[1].split(",")[0])
+    cells = (case / "constant" / "polyMesh" / "owner").read_text()
+    out["cells"] = int(cells.split("nCells:")[1].split()[0]) if "nCells:" in cells else None
+    # exhaust: mass-weighted T, s, hz (sum(phi*x) / sum(phi))
+    o = last_dat(pp / "outT" / "0" / "surfaceFieldValue.dat") if (pp / "outT" / "0").exists() else {}
+    ph = last_dat(pp / "outPhi" / "0" / "surfaceFieldValue.dat")
+    phi = ph["sum(phi)"]
+    out["outlet_mass_flow_kg_s"] = phi
+    out["inlet_mass_flow_kg_s"] = meta["mdot_kg_s"] + meta["mdot_purge_kg_s"]
+    for k in ("T", "s", "hz"):
+        if f"sum({k})" in o:
+            out[f"outlet_{k}_massavg"] = o[f"sum({k})"] / phi
+    w = last_dat(pp / "winP" / "0" / "surfaceFieldValue.dat")
+    out.update({f"window_{k}_areaavg": w[f"areaAverage({k})"] for k in ("s", "hz", "T")})
+    ws = last_dat(pp / "winS" / "0" / "surfaceFieldValue.dat")
+    out.update({f"window3mm_{k}_areaavg": ws[f"areaAverage({k})"] for k in ("s", "hz", "T")})
+    if "outlet_hz_massavg" in out and out["outlet_hz_massavg"] > 0:
+        out["window_exposure_ratio_hz"] = out["window_hz_areaavg"] / out["outlet_hz_massavg"]
+    # wall heat flows (W): the last row of wallHeatFlux.dat lists per patch min, max, integral, average
+    whf = pp / "wallHeatFlux" / "0" / "wallHeatFlux.dat"
+    flows = {}
+    for ln in whf.read_text().splitlines():
+        if ln.startswith("#") or not ln.strip():
+            continue
+        t, patch, mn, mx, integ, avg = ln.split()[:6]
+        flows[patch] = float(integ)
+    out["heat_to_gas_W"] = flows
+    # substrate: top face of the coupon
+    cut = case / "postProcessing" / "cuts" / tt
+    sub = read_xy(cut / "sub.xy")
+    top = np.abs(sub["face_z"] * 1e3 - Z_SUB) < 0.15
+    q = sub["wallHeatFlux"][top]
+    out["coupon_top_faces"] = int(top.sum())
+    out["coupon_top_q_W_m2"] = {"mean": float(q.mean()), "min": float(q.min()), "max": float(q.max()),
+                                "p05": float(np.percentile(q, 5)), "p95": float(np.percentile(q, 95)),
+                                "std": float(q.std())}
+    out["coupon_top_age_s"] = {"mean": float(sub["age"][top].mean()), "min": float(sub["age"][top].min())}
+    # gas 1 mm above the coupon
+    zs = read_xy(cut / "zsub.xy")
+    on = ((np.abs(zs["face_x"] * 1e3) <= SW / 2) & (np.abs(zs["face_y"] * 1e3 - SY0) <= SD / 2))
+    out["gas_1mm_above_coupon"] = {k: {"mean": float(zs[k][on].mean()), "min": float(zs[k][on].min()),
+                                       "max": float(zs[k][on].max())} for k in ("T", "s", "hz", "age")}
+    out["gas_1mm_above_coupon"]["speed_m_s"] = {
+        "mean": float(np.hypot(np.hypot(zs["U_x"][on], zs["U_y"][on]), zs["U_z"][on]).mean()),
+        "max": float(np.hypot(np.hypot(zs["U_x"][on], zs["U_y"][on]), zs["U_z"][on]).max())}
+    # probes
+    prb = case / "postProcessing" / "probesZ" / tt
+    out["tracer_time"] = tt
+    out["mean_residence_V_over_Q_s"] = None
+    return out
+
+
+def htc(case: Path, t_ref: float) -> np.ndarray:
+    """Film coefficient h = q / (T_wall - t_ref) on the coupon and carrier faces, with face centers (mm)."""
+    tt = tracer_time(case)
+    rows = []
+    for nm, lab in (("sub", 0), ("car", 1)):
+        d = read_xy(case / "postProcessing" / "cuts" / tt / f"{nm}.xy")
+        h = d["wallHeatFlux"] / (d["T"] - t_ref)
+        rows.append(np.column_stack([np.full(len(h), lab), d["face_x"] * 1e3, d["face_y"] * 1e3, d["face_z"] * 1e3,
+                                     d["T"], d["wallHeatFlux"], h]))
+    return np.vstack(rows)
+
+
+# ------------------------------------------------------------------ plots
+def _tri(x, y, maxedge):
+    import matplotlib.tri as mtri
+    tri = mtri.Triangulation(x, y)
+    p = np.column_stack([x, y])[tri.triangles]
+    e = np.max(np.linalg.norm(p - np.roll(p, 1, axis=1), axis=2), axis=1)
+    tri.set_mask(e > maxedge)
+    return tri
+
+
+def outline(ax, plane):
+    """Gray outlines of the solids in the plane (mm)."""
+    import matplotlib.patches as mp
+    kw = dict(facecolor="0.55", edgecolor="0.2", lw=0.6, zorder=5)
+    if plane in ("y0", "ysub"):          # x-z
+        ax.add_patch(mp.Rectangle((-C - 2, -R_TO), X_TIP + C + 2, 2 * R_TO, **kw))
+        ax.add_patch(mp.Rectangle((-BTN_R, Z_PL - BTN_H), 2 * BTN_R, BTN_H, **kw))
+        ax.add_patch(mp.Rectangle((-5, -C - 2), 10, Z_PL - BTN_H + C + 2, **kw))
+        ax.add_patch(mp.Rectangle((-CW / 2, Z_PL), CW, CT, facecolor="#cfe3f0", edgecolor="0.2", lw=0.6, zorder=5))
+        ax.add_patch(mp.Rectangle((-SW / 2, Z_PL + CT), SW, ST, facecolor="0.15", edgecolor="0.1", lw=0.6, zorder=6))
+    elif plane == "x0":                    # y-z
+        ax.add_patch(mp.Rectangle((-BTN_R, Z_PL - BTN_H), 2 * BTN_R, BTN_H, **kw))
+        ax.add_patch(mp.Rectangle((-5, -C - 2), 10, Z_PL - BTN_H + C + 2, **kw))
+        ax.add_patch(mp.Rectangle((-CD / 2, Z_PL), CD, CT, facecolor="#cfe3f0", edgecolor="0.2", lw=0.6, zorder=5))
+        ax.add_patch(mp.Rectangle((SY0 - SD / 2, Z_PL + CT), SD, ST, facecolor="0.15", edgecolor="0.1", lw=0.6,
+                                  zorder=6))
+    elif plane == "z0":                    # x-y
+        ax.add_patch(mp.Rectangle((-C - 2, -R_TO), X_TIP + C + 2, 2 * R_TO, **kw))
+
+
+def plot_planes(case: Path, tag: str) -> list:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    tt = tracer_time(case)
+    cut = case / "postProcessing" / "cuts" / tt
+    FIG.mkdir(parents=True, exist_ok=True)
+    files = []
+    specs = {"y0": ("face_x", "face_z", "x (mm), exhaust to the right", "z (mm), up"),
+             "x0": ("face_y", "face_z", "y (mm), viewport to the right, gate valve to the left", "z (mm), up")}
+    fields = [("T", "Gas temperature (K)", "inferno", None),
+              ("speed", "Speed (mm/s)", "viridis", None),
+              ("hz", "Hot-surface contact tracer (1 = at the hot stage)", "magma", (0, 1)),
+              ("age", "Mean age of the gas since the tube outlet (s)", "cividis", None)]
+    for plane, (xa, ya, xl, yl) in specs.items():
+        d = read_xy(cut / f"{plane}.xy")
+        x, y = d[xa] * 1e3, d[ya] * 1e3
+        d["speed"] = np.sqrt(d["U_x"] ** 2 + d["U_y"] ** 2 + d["U_z"] ** 2) * 1e3
+        tri = _tri(x, y, 9.0)
+        fig, axs = plt.subplots(1, 4, figsize=(17, 6.2) if plane == "x0" else (17, 5.2), constrained_layout=True)
+        for ax, (k, lab, cmap, lim) in zip(axs, fields):
+            v = d[k]
+            if lim is None:
+                lim = (np.percentile(v, 0.5), np.percentile(v, 99.5)) if k != "T" else (300, float(v.max()))
+            if k == "speed":
+                lim = (0, min(np.percentile(v, 99.5), 150))
+            cs = ax.tricontourf(tri, np.clip(v, *lim), levels=np.linspace(*lim, 41), cmap=cmap, extend="both")
+            fig.colorbar(cs, ax=ax, shrink=0.8, label=lab, ticks=np.linspace(*lim, 6))
+            outline(ax, plane)
+            ax.set_aspect("equal")
+            ax.set_xlabel(xl)
+            ax.set_ylabel(yl)
+            if plane == "y0":
+                ax.set_xlim(-C, C); ax.set_ylim(-C, C)
+            else:
+                ax.set_xlim(Y_GATE, C); ax.set_ylim(-C, Z_TOP)
+        meta = json.loads((case / "meta.json").read_text())
+        fig.suptitle(f"Reaction cell, {plane[0]} = 0 plane: {meta['q']:g} sccm BYU recipe A, coupon at "
+                     f"{meta['tsub'] - 273.15:.0f} °C, gas in at {meta['tin'] - 273.15:.0f} °C"
+                     + (f", viewport purge {meta['purge']:g} sccm" if meta["purge"] > 0 else ", no purge"), fontsize=12)
+        f = FIG / f"cell_{tag}_{plane}.png"
+        fig.savefig(f, dpi=110)
+        plt.close(fig)
+        files.append(f)
+    # coupon heat flux map
+    d = read_xy(cut / "sub.xy")
+    top = np.abs(d["face_z"] * 1e3 - Z_SUB) < 0.15
+    fig, ax = plt.subplots(figsize=(6.2, 5.2), constrained_layout=True)
+    sc = ax.scatter(d["face_x"][top] * 1e3, d["face_y"][top] * 1e3, c=d["wallHeatFlux"][top] / 1e3, s=28, marker="s",
+                    cmap="viridis")
+    fig.colorbar(sc, ax=ax, label="Convective heat flux from the coupon to the gas (kW/m²)")
+    th = np.linspace(0, 2 * np.pi, 200)
+    ax.plot(BTN_R * np.cos(th), BTN_R * np.sin(th), "w--", lw=1, label="heater button edge (below the carrier)")
+    ax.annotate("", xy=(6, -12), xytext=(-6, -12), arrowprops=dict(arrowstyle="->", color="0.2"))
+    ax.text(0, -14.5, "jet from the tube (+x)", ha="center", fontsize=9)
+    ax.set_aspect("equal"); ax.set_xlabel("x (mm)"); ax.set_ylabel("y (mm)")
+    ax.legend(loc="upper right", fontsize=8)
+    ax.set_title("Coupon top face", fontsize=11)
+    f = FIG / f"cell_{tag}_coupon_q.png"
+    fig.savefig(f, dpi=120)
+    plt.close(fig)
+    files.append(f)
+    return files
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("names", nargs="+")
+    ap.add_argument("--work", default="/tmp/cfd-runs/cell3d")
+    ap.add_argument("--plots", action="store_true")
+    a = ap.parse_args()
+    OUT.mkdir(parents=True, exist_ok=True)
+    for nm in a.names:
+        case = Path(a.work) / nm
+        s = summarize(case)
+        vol_l = 1.8794
+        s["cell_gas_volume_L"] = vol_l
+        meta = json.loads((case / "meta.json").read_text())
+        q_m3s = (meta["mdot_kg_s"] + meta["mdot_purge_kg_s"]) / (101325 * meta["W"] * 1e-3 / (8.314462618 * 303.15))
+        s["mean_residence_V_over_Q_s"] = vol_l * 1e-3 / q_m3s
+        (OUT / f"summary_{nm}.json").write_text(json.dumps(s, indent=1))
+        h = htc(case, meta["tin"])
+        np.savetxt(OUT / f"htc_{nm}.csv", h, delimiter=",", fmt="%.6g",
+                   header=(f"film coefficient on the coupon (part 0) and carrier (part 1) from {nm}: h = q/(T_wall - "
+                           f"{meta['tin']:.2f} K), the gas inlet temperature; x,y,z face centers in mm (cell frame)\n"
+                           "part,x_mm,y_mm,z_mm,T_wall_K,q_W_m2,h_W_m2K"), comments="# ")
+        print(json.dumps({k: s[k] for k in s if k not in ("heat_to_gas_W",)}, indent=1)[:2500])
+        if a.plots:
+            for f in plot_planes(case, nm):
+                print("figure", f)
+
+
+if __name__ == "__main__":
+    main()
