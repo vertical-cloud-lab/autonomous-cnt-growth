@@ -23,6 +23,26 @@ never `fail`, and every decision row this pass added is proposed, not accepted.
 | Drafts (nothing sent) | HeatWave question 3, MTI questions 7 and 8, Matheson question 8, Transducer Techniques question 2 in [`design/mechanical/vendor-questions.md`](../../design/mechanical/vendor-questions.md) |
 | [`edison/`](edison/README.md) | One login test: the repository's key gets the same 403 as a made-up key |
 
+## Run 10's loose ends
+
+Run 10's job ended with 88 datasets pushed, three thermal sets awaiting spot checks and five held back for
+their references. This pass finished them (helper agents, threads that had not made the files; details in
+[`../validation-data/VERIFICATION.md`](../validation-data/VERIFICATION.md)):
+
+- **The three thermal sets** (forest conductivity, forest emissivity, graphite heat capacity): every source
+  re-read from its full text. Conductivity: all 38 rows match (notes corrected; the range in the README and
+  hand-off is now 0.2 to 1.3 W/(m K)). Emissivity: all 97 rows re-read and no number changed; descriptions
+  corrected (Quijada's value is directional, Mizuno's printed pages and supplement added). JANAF graphite cp:
+  16 of 16 rows and conversions match with an independent parser.
+- **The five held-back sets:** all 22 source keys, 15 DOIs and 12 theses match after 4 reference fixes
+  ([`../validation-data/verification/held_back_sets.md`](../validation-data/verification/held_back_sets.md)).
+  No CSV changed.
+- **A fifth blind re-check** (seed 20261211, 19 datasets, 83 rows): 77 match, 3 within reading uncertainty and
+  3 wrong, all fixed. The Bedewy 2011 digitizer had read the fitted line instead of the markers on 80 of 87
+  marker rows; the script was fixed and the CSV regenerated. The Gompertz fit rows, which REQ-404's numbers come
+  from, are unchanged ([`../validation-data/verification/independent_recheck_batch5.md`](../validation-data/verification/independent_recheck_batch5.md)).
+- `check_datasets.py`: 92 datasets, 92 passing (16,334 rows), 0 errors.
+
 ## Cross-checks between the analyses
 
 Two checks compared the runs with each other and with run 10's published data, from the committed outputs

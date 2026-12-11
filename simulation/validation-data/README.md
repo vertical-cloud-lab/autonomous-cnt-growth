@@ -3,8 +3,10 @@
 Published measurements that the simulation wave's models (Runs 1 to 9, and Run 11's machine-learned
 potentials) can be checked against, each as a CSV with units, its source (DOI, figure or table, page)
 and how the numbers were extracted. Part of the simulation and analysis wave on PR 42
-([`../WAVE.md`](../WAVE.md)). **Status: in progress (2026-12-11).** All eight topic folders have
-landed, including the CVI kinetics and the in-situ mass (gravimetric) growth data; see [Verification](#verification) for how the numbers were checked.
+([`../WAVE.md`](../WAVE.md)). **Status: complete (2026-12-11, integration pass).** All eight topic folders have
+landed, including the CVI kinetics and the in-situ mass (gravimetric) growth data; the three thermal sets and the five
+held-back sets were finished in the integration pass, and `check_datasets.py` passes 92 of 92 datasets. See
+[Verification](#verification) for how the numbers were checked.
 
 Every number here is a literature value or a maker's rating. None was measured on this instrument,
 which does not exist yet.
