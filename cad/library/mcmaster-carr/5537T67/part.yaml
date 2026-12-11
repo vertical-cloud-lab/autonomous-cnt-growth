@@ -16,7 +16,7 @@ vendor_cad:
     cad/library/mcmaster-carr/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
     compares against when it is in cad/vendor-cache/mcmaster-carr/<part number>/ (fetched through the
     blocked-site-search browser: open the product page, the viewer loads the file).
-  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; the file is fidelity_only (its boss is wider than the rail's slot opening), so build('auto') keeps the reconstruction, as renders and exports do (libcad)."
   files:
     - {file: "5537T67.step", sha256: 5a4ce84545ba6833e44e322b51a57140d568fbadbfba41fb88b2627f4e24ee04, fidelity_only: "McMaster's STEP draws the locating boss 9.0 mm across, too wide for the rail's 8 mm slot opening and 1.2 mm wider than McMaster's 3-D viewer model (7.78); the model keeps the viewer's boss until a nut is measured, and the check compares the file with the cad_true variant", to_part_frame: {translate: [-2.25, 0.0, -2.25]}, build_kwargs: {cad_true: true}}
   viewer:

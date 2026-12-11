@@ -17,7 +17,7 @@ vendor_cad:
     cad/library/mcmaster-carr/webc.py) gave the measurements marked 'viewer model' and is what fidelity.py
     compares against when it is in cad/vendor-cache/mcmaster-carr/<part number>/ (fetched through the
     blocked-site-search browser: open the product page, the viewer loads the file).
-  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; the file is fidelity_only (its nuts hang free), so build('auto') keeps the reconstruction, as renders and exports do (libcad)."
   files:
     - {file: "5537T536.step", sha256: 20a46fa59900491cdc283ac53c30ba477ec2575adbc5398eacf7c9c791ccf69e, build_kwargs: {nut_drop: 0.9},
        fidelity_only: "the STEP draws each drop-in nut hanging free, its shoulders 0.9 mm below the slot lip and its spring tab uncompressed; the default seats the shoulders on the lip, as tightened, and the assemblies use that"}
