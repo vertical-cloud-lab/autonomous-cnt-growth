@@ -4,6 +4,48 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-11: assembly animation re-filmed so every step is visible, issue 41 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48713483915))
+
+- **Asked for:** Sterling's issue 41: re-render the animated assembly so every step is visible. Plan the camera
+  per step from visibility (depth-buffer scoring of candidate views, eased camera paths, zoom in on small parts
+  and fasteners, then pull back), use transparency deliberately (occluders at 10 to 30 % or ghosted, fitted
+  parts muted, the active part and its mates in full color, section cuts where the action is inside, a
+  legend), measure every frame (at least 70 % of the part and 90 % of its mating features visible while the
+  joint is made), keep text readable, add establishing shots, keep the robot path stopping before the IF-17
+  clash, write the rules into the cad-and-visualization skill, render with reconstructions only, upload
+  unlisted and list the video ID for the playlist.
+- **State:** done; the filming rules and the targets' application are agent-proposed (DEC-986) and wait for
+  Sterling. Commits d0ceed1 (visibility engine), 2784e5e and 3a5ef69 (planned shots, ghosting, section cuts,
+  per-frame metric, skill rules), f6ccd33 (each part's final approach framed), 7cad4e3 (robot path in planned
+  segments, DEC-986), 0beb960 (pinned stills, links), 4a87ace (outputs), and the records' commit.
+- **How each step is filmed:** `design/integrated/visibility.py` (new) scores 37 to 49 candidate views per
+  shot with a depth-only pass at twice the movie's field of view (the frame edge and the text boxes count as
+  hiding); `animate_assembly.py` plans a view per step and a close view for each fastener or small part,
+  checks it with its ghosts and cuts applied, and replans from the next best if it falls short. Transparency
+  language: fitting now (full color, orange outline), what it fits to (full color), already fitted (muted),
+  see-through (15 %, gray edges: anything in front, walls, enclosures, qty-0 options), section cut (red
+  outline). The robot path is filmed in segments: close at each station, a follow view while driving, with the
+  closed pod and the arm's links see-through where they hide the gripper and carrier.
+- **Result (full render at 7cad4e3, 4757 s, 7123 frames):** 126 of 127 moves meet both targets in every joint
+  frame; 1 is below target with a reason: A3 B106, the E5CC's mounting adapter, whose inner faces (about 30 %
+  of its surface) lie against the controller's body once it slides on, so it stays at 68 % while its joint stays
+  at 100 %. Over all 1600 joint frames the part is on target in 1593 (the other 7 are B106; median 100 %) and
+  the mates in all 1332 frames that have mates (lowest 91 %). Robot path (no joint): gripper and carrier at
+  74 % or more in all 329 frames, median 100 % (0 % at the lowest before the path was filmed in segments).
+  Table: `design/integrated/out/visibility.md`; every frame: `visibility_frames.csv`; planned shots:
+  `camera_plan.json`. The motion check is unchanged: the path stops before the IF-17 clash (frame 970).
+- **Video:** [UNrAEQ3AlH4](https://www.youtube.com/watch?v=UNrAEQ3AlH4) (unlisted, 4 min 57 s), uploaded from
+  the committed MP4 (the render re-encoded at CRF 25, 21.7 MB; the render's own file is 90 MB); GIF under
+  5 MB. Stills: `still_section.png` (step 8, the cross cut open as the stage rises in), `still_ghost.png`
+  (step 15, G12 behind the see-through exhaust cross) and a new `still_cell.png` (the robot arriving at the
+  growth module, carrier in hand; the overview's caption follows it).
+- **Also fixed:** the money box's id column no longer overlaps its text (noted in the PR 40 entry); tags sit
+  above the part and its joint; the module total moves above the key when they would overlap.
+- **Open:**
+  - Sterling adds the new video to "Autonomous CNT growth instrument: design progression" (overview
+    question 89, updated); the upload token can't edit playlists.
+  - DEC-986 (how the animation films each step) is proposed.
+
 ## 2026-12-11: integration pass of the 18 reconstruction runs, PR 40 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48671291126))
 
 - **Asked for:** Sterling's "Integration pass for the 18 reconstructions" comment on PR 40: register the private
