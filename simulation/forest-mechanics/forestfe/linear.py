@@ -122,3 +122,45 @@ def punch_problem(mesh, D, delta: float, bonded: bool = False, sets=("punch",)):
     F = -reac[2 * punch + 1].sum()
     F_base = reac[2 * mesh.sets["bottom"] + 1].sum()
     return F, u, F_base
+
+
+def rigid_indenter_problem(mesh, D, delta: float, surface, max_iter: int = 60):
+    """Frictionless rigid indenter on the top surface by an active-set iteration (small strain).
+
+    surface(r) is the indenter's lower surface height above its tip; the tip sits delta below the
+    undeformed top. A top node is in contact when it would otherwise penetrate; it is released
+    when its contact force turns tensile. Returns (force, contact radius, u).
+    """
+    x = mesh.x
+    n_dof = 2 * x.shape[0]
+    K, B, dV = assemble(x, mesh.conn, D, mesh.axisym)
+    top = mesh.sets["top"]
+    order = np.argsort(x[top, 0])
+    top = top[order]
+    gap0 = surface(x[top, 0]) - delta  # prescribed u_z if in contact (negative = down)
+    active = np.zeros(len(top), bool)
+    active[0] = True  # the node on the axis touches first
+    base = {}
+    for n in mesh.sets["bottom"]:
+        base[2 * n] = 0.0
+        base[2 * n + 1] = 0.0
+    if mesh.axisym:
+        for n in mesh.sets["axis"]:
+            base[2 * n] = 0.0
+    for _ in range(max_iter):
+        fixed = dict(base)
+        for k in np.where(active)[0]:
+            fixed[2 * top[k] + 1] = gap0[k]
+        u, reac = solve(K, n_dof, fixed)
+        fc = reac[2 * top + 1]           # reaction on contact nodes (negative = pushes down)
+        uz = u[2 * top + 1]
+        new = active.copy()
+        new[active & (fc > 0)] = False   # tensile contact force: release
+        cand = np.isfinite(gap0)
+        new[~active & cand & (uz > np.where(cand, gap0, 0.0) + 1e-12 * abs(delta))] = True  # penetration: add
+        if (new == active).all():
+            break
+        active = new
+    F = -fc[active].sum()
+    a_c = x[top[active], 0].max() if active.any() else 0.0
+    return F, a_c, u

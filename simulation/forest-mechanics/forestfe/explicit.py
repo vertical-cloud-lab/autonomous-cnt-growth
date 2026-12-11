@@ -507,6 +507,10 @@ def run(mesh, params: ForestParams, history, indenter: Indenter, rho_of_z=None, 
         internal_forces(u, u_old, conn, dNdX, Nv, Rg, dV0, axisym, sA, eT, ev, kap, emax, sig,
                         CA, CB, sS, Mt, Ms, ge, gs, params.e_peak, params.g_min_post, params.e_soft_end,
                         params.Kd, params.cd, params.pd, params.eta * 1.0, dt, params.linear, fe, ktan, work)
+        if not np.isfinite(fe).all():
+            bad = np.where(~np.isfinite(fe).all(axis=1))[0]
+            raise FloatingPointError(f"non-finite internal force at step {step}, t={t:.3e}, delta={d1:.3e}, "
+                                     f"elements {bad[:5]} (of {len(bad)}), dt={dt:.3e}")
         f_int = np.zeros(2 * n_nodes)
         np.add.at(f_int, dofs.ravel(), fe.ravel())
         f_int -= fc
