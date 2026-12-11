@@ -199,18 +199,20 @@ def oring_installed(size: str, height: float = ORING_SQUEEZE_H):
     return _rev(pts)
 
 
-def oring_free(size: str):
-    """The O-ring as sold, stretched onto the groove (round cord)."""
+def oring_free(size: str, free_id: bool = False):
+    """The O-ring as sold, stretched onto the groove (round cord). free_id: at the AS568 ring's free ID instead,
+    overlapping the groove, the way Lesker's QF16, QF40 and QF50 centering-ring STEPs draw it (comparison only)."""
     rw = RING[size][2] / 2
-    rc = rw - RING_GROOVE[0] + ORING_CS / 2
+    rc = (RING[size][3] * IN / 2 if free_id else rw - RING_GROOVE[0]) + ORING_CS / 2
     return cq.Workplane("XY").newObject([cq.Solid.makeTorus(rc, ORING_CS / 2, cq.Vector(0, 0, 0), cq.Vector(0, 0, 1))])
 
 
-def ring(size: str, installed: bool = True):
+def ring(size: str, installed: bool = True, free_id: bool = False):
     """(metal, oring) of the centering ring on the joint plane z = 0. installed=True: the O-ring squeezed to the
-    joint (what assemblies use); False: the free cord, as sold (overlaps the faces of a closed joint)."""
+    joint (what assemblies use); False: the free cord, as sold (overlaps the faces of a closed joint); free_id: the
+    free cord at its free ID (see oring_free)."""
     metal = _rev(_ring_metal_profile(size))
-    return metal, (oring_installed(size) if installed else oring_free(size))
+    return metal, (oring_installed(size) if installed else oring_free(size, free_id))
 
 
 def oring_stretch(size: str) -> float:
