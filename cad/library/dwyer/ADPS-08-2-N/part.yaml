@@ -21,22 +21,85 @@ reconstruction:
   - {feature: "base depth from the back face", value_mm: "18", source: "Dwyer drawing 45/64 [18]", confidence: "high"}
   - {feature: "lug hole spacing (horizontal)", value_mm: "65", source: "Dwyer drawing 2-9/16 [65]", confidence: "high"}
   - {feature: "lug holes / lug width", value_mm: "4.5 dia / 8.5", source: "Dwyer drawing ø11/64 [4.5], 21/64 [8.5]", confidence: "high"}
-  - {feature: "lug hole vertical positions", value_mm: "+31 and -50 from the center", source: "scaled from the front and rear views (they disagree by 4 mm)", confidence: "low"}
+  - {feature: "lug hole vertical positions", value_mm: "+32.5 and -32.5 from the center (a 65 mm square)", source: "drawn, not dimensioned: the vector drawing's front and rear views both put the four holes on a square about the axis (measured 2026-12-11; was +31 / -50, scaled from a raster)", confidence: "medium"}
   - {feature: "rear bracket holes", value_mm: "2 at 50 apart", source: "Dwyer drawing 1-31/32 [50]", confidence: "high (spacing), low (height)"}
-  - {feature: "ports P1 (+, high) and P2 (-, low)", value_mm: "6 dia barbs pointing down, 7 and 18 from the back face, ending 59 below the center", source: "Dwyer drawing 9/32 [7], 51/64 [18], 2-21/64 [59], ø15/64 [6]", confidence: "high"}
+  - {feature: "ports P1 (+, high) and P2 (-, low)", value_mm: "6 dia barbs pointing down, P1 7 from the back face, P2 18 in front of P1 (25 from the back), ending 59 below the center", source: "Dwyer drawing 9/32 [7] (P1 to the back face), 51/64 [18] (P2 to P1: its arrows end on the two port centerlines; was read as 18 from the back until 2026-12-11), 2-21/64 [59], ø15/64 [6]", confidence: "high"}
   - {feature: "housing diameter", value_mm: "85", source: "estimate (not dimensioned; about the 65 mm lug pattern)", confidence: "low"}
   - {feature: "cover profile and knob ring", value_mm: "front chamfer 12, knob ring 28 dia", source: "photo on the bulletin", confidence: "low"}
-  - {feature: "M20 cable gland at the bottom", value_mm: "27 across corners, 16 long, 36 from the back", source: "drawing (CABLE GLAND INSERT) and photo; size estimate", confidence: "low"}
+  - {feature: "M20 cable gland at the bottom", value_mm: "27 across corners, 16 long, 42.4 from the back", source: "drawing (CABLE GLAND INSERT; the side view spans 30.5 to 54.3 from the back, measured 2026-12-11, was 36) and photo; size estimate", confidence: "low"}
 datums:
   wall_face: {origin: [0, 0, 0], normal: [0, 0, -1], note: "mount vertical, ports down"}
-  lug_holes: {points: [[-32.5, 31, 0], [-32.5, -50, 0], [32.5, 31, 0], [32.5, -50, 0]], diameter: 4.5}
+  lug_holes: {points: [[-32.5, 32.5, 0], [-32.5, -32.5, 0], [32.5, 32.5, 0], [32.5, -32.5, 0]], diameter: 4.5}
   bracket_holes: {points: [[-25, 0, 0], [25, 0, 0]]}
   port_P1_high: {origin: [0, -59, 7], normal: [0, -1, 0], barb_od: 6.0, tube: "1/4 in. (6 mm) ID"}
-  port_P2_low: {origin: [0, -59, 18], normal: [0, -1, 0], barb_od: 6.0}
-  cable_gland: {origin: [0, -42.5, 36], normal: [0, -1, 0], thread: M20}
+  port_P2_low: {origin: [0, -59, 25], normal: [0, -1, 0], barb_od: 6.0}
+  cable_gland: {origin: [0, -42.5, 42.4], normal: [0, -1, 0], thread: M20}
 safety_note: "Bulletin: service 'Air and noncombustible, compatible gases' only. SF19 puts it on exhausts that can carry hydrogen; keep it on air-side duct taps or choose a switch rated for that service (decision for Sterling)."
 fidelity:
-  - {feature: "overall depth", drawing_mm: 57.0, model_mm: 57.0, diff_pct: 0.0}
-  - {feature: "lug hole spacing", drawing_mm: 65.0, model_mm: 65.0, diff_pct: 0.0}
-  - {feature: "port ends below the center", drawing_mm: 59.0, model_mm: 59.0, diff_pct: 0.0}
-  - {feature: "housing diameter", drawing_mm: "not dimensioned", model_mm: 85.0, diff_pct: null}
+  checks:
+    - {feature: "overall depth", drawing_mm: 57.0, model_mm: 57.0, diff_pct: 0.0}
+    - {feature: "lug hole spacing", drawing_mm: 65.0, model_mm: 65.0, diff_pct: 0.0}
+    - {feature: "port ends below the center", drawing_mm: 59.0, model_mm: 59.0, diff_pct: 0.0}
+    - {feature: "housing diameter", drawing_mm: "not dimensioned", model_mm: 85.0, diff_pct: null}
+  # Bulletin E-80-ADPS is dual-dimensioned, fractional inches with mm in brackets. The views are drawn to the mm values
+  # (the side and rear views measure 57.0, 18.0, 7.0, 18.0, 65.0 and 50.0 mm at one 0.857 pt/mm scale) and each fraction
+  # is the nearest 1/64 in. to its mm value (51/64 excepted, a misprint of 45/64), so the bracketed mm value is the one
+  # checked. No tolerances are given (0.05 mm).
+  dimension_checks:
+    - name: overall depth, back face to the cover's front
+      stated_mm: 57.0
+      tol_mm: 0.05
+      source: "Dwyer Bulletin E-80-ADPS (PDF of 2020-04-30) p. 1, side view: 2-1/4 [57]"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 20, 0], [0, 20, 57]]}}
+    - name: base depth from the back face
+      stated_mm: 18.0
+      tol_mm: 0.05
+      source: "Dwyer Bulletin E-80-ADPS p. 1, side view: 45/64 [18]"
+      measure: {plane_gap: {normal: [0, 0, 1], near: [[0, 20, 0], [41.5, 0, 18]]}}
+    - name: lug hole spacing (horizontal)
+      stated_mm: 65.0
+      tol_mm: 0.05
+      source: "Dwyer Bulletin E-80-ADPS p. 1, rear view: 2-9/16 [65]"
+      measure: {axis_gap: {axis: [0, 0, 1], near: [[34.091, 34.091, 1.5], [-34.091, 34.091, 1.5]]}}
+    - name: lug hole diameter
+      stated_mm: 4.5
+      tol_mm: 0.05
+      source: "Dwyer Bulletin E-80-ADPS p. 1, front view: Ø11/64 [Ø4.5]"
+      measure: {cyl_d: {axis: [0, 0, 1], near: [34.091, 34.091, 1.5]}}
+    - name: lug width
+      stated_mm: 8.5
+      tol_mm: 0.05
+      source: "Dwyer Bulletin E-80-ADPS p. 1, front view: 21/64 [8.5]"
+      measure: {plane_gap: {normal: [-0.70711, 0.70711, 0], near: [[29.495, 35.505, 1.5], [35.505, 29.495, 1.5]]}}
+    - name: rear bracket hole spacing
+      stated_mm: 50.0
+      tol_mm: 0.05
+      source: "Dwyer Bulletin E-80-ADPS p. 1, rear view: 1-31/32 [50]"
+      measure: {axis_gap: {axis: [0, 0, 1], near: [[26.75, 0, 2], [-26.75, 0, 2]]}}
+    - name: port P1 (+) from the back face
+      stated_mm: 7.0
+      tol_mm: 0.05
+      source: "Dwyer Bulletin E-80-ADPS p. 1, side view: 9/32 [7], back face to the P1 centerline"
+      measure: {axis_radius: {about: [0, 1, 0], near: [0, -50, 10]}}
+    - name: port P2 (-) to port P1 (+), centers
+      stated_mm: 18.0
+      tol_mm: 0.05
+      source: "Dwyer Bulletin E-80-ADPS p. 1, side view: 51/64 [18], its arrows on the P2 and P1 centerlines"
+      note: "the drawing conflicts with itself: 51/64 in. is 20.24 mm, while the bracket says 18 and the views are drawn at 18.0 (and at 7.0 for 9/32 [7]); 18 is kept (45/64 in. is its nearest 1/64). The model had P2 18 from the back face until 2026-12-11; it is now 25"
+      measure: {axis_gap: {axis: [0, 1, 0], near: [[0, -50, 10], [0, -50, 28]]}}
+    - name: port ends below the center
+      stated_mm: 59.0
+      tol_mm: 0.05
+      source: "Dwyer Bulletin E-80-ADPS p. 1, side view: 2-21/64 [59]"
+      measure: {plane_pos: {normal: [0, -1, 0], near: [0, -59, 7]}}
+    - name: barb outside diameter
+      stated_mm: 6.0
+      tol_mm: 0.05
+      source: "Dwyer Bulletin E-80-ADPS p. 1, rear view: Ø15/64 [Ø6]; specifications: 1/4 in. (6.0 mm) ID tubing"
+      measure: {cyl_d: {axis: [0, 1, 0], near: [0, -50, 10]}}
+    - name: cable gland thread M20 x 1.5
+      stated_mm: 20.0
+      tol_mm: 0.05
+      source: "Dwyer Bulletin E-80-ADPS p. 1, specifications: Electrical Connections, M20x1.5 with cable strain relief"
+      represented: false
+      why: "the gland's thread is inside the housing; the model draws only the gland's outside (hex and cap, sizes estimated)"
