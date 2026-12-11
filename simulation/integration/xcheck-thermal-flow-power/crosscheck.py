@@ -775,10 +775,14 @@ def main():
                                          f"({t_allow:.1f} min of cooling)"),
         V(cyc5, "min", ref(rm5, r'"cell_min"', after=r'"run_fast"'), "sim",
           f"cool step {cool_step5:.1f} min; {O5['req310_frac_over_45min']:.1%} of samples over 45 min"),
-        "no", f"REQ-310 fails by {cyc_corr100 - 45:.0f} to {cyc_corr - 45:.0f} min (pick at 100 or 50 C) unless the "
-              f"robot may pick at about {T_pick_45:.0f} C or hotter, or the stage is cooled (gas jet, lighter carrier, "
-              "cooled posts). Run 1 starts 29 K hotter (779 C substrate), worth under a minute. The unload limit "
-              "(envelope `robot_pick_below_C` 60, a placeholder; overview question 91) is the number to settle.")
+        "no", f"With run 1's cool-down REQ-310 fails by {cyc_corr100 - 45:.0f} to {cyc_corr - 45:.0f} min (pick at 100 or "
+              f"50 C) unless the robot may pick at about {T_pick_45:.0f} C or hotter, or the stage is cooled (gas jet, "
+              "lighter carrier, cooled posts). Natural convection in Ar, which run 1 leaves out, would have to make "
+              f"the cool-down {t50_1 / t_allow:.1f} times faster than run 1's for a 50 C pick, or "
+              f"{TR1['cooldown']['substrate_below_100C_t_s'] / 60 / t_allow:.1f} times for a 100 C pick; a heater-off "
+              "cool-down in POC-302 settles it. Run 1 starts 29 K hotter (779 C substrate), worth under a minute. "
+              "The unload limit (envelope `robot_pick_below_C` 60, a placeholder; overview question 91) is the number "
+              "to settle.")
     rm5py_ = f"{R5}/model/run_model.py"
     # the recipe file against the S8 cycle that REQ-310 rests on, and run 1's settling after the ramp
     rcp = "control/recipes/baseline-grow-and-indent.yaml"

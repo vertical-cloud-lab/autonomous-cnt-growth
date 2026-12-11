@@ -781,7 +781,7 @@
      },
      "diff": "-29.4 min (-41 %)",
      "within": "no",
-     "verdict": "REQ-310 fails by 7 to 26 min (pick at 100 or 50 C) unless the robot may pick at about 129 C or hotter, or the stage is cooled (gas jet, lighter carrier, cooled posts). Run 1 starts 29 K hotter (779 C substrate), worth under a minute. The unload limit (envelope `robot_pick_below_C` 60, a placeholder; overview question 91) is the number to settle."
+     "verdict": "With run 1's cool-down REQ-310 fails by 7 to 26 min (pick at 100 or 50 C) unless the robot may pick at about 129 C or hotter, or the stage is cooled (gas jet, lighter carrier, cooled posts). Natural convection in Ar, which run 1 leaves out, would have to make the cool-down 2.5 times faster than run 1's for a 50 C pick, or 1.4 times for a 100 C pick; a heater-off cool-down in POC-302 settles it. Run 1 starts 29 K hotter (779 C substrate), worth under a minute. The unload limit (envelope `robot_pick_below_C` 60, a placeholder; overview question 91) is the number to settle."
     },
     {
      "quantity": "Heat step: the recipe file against run 5's S8 cycle (REQ-301 ramp, REQ-310 growth)",
