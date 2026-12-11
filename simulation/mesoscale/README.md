@@ -146,7 +146,7 @@ from the (10,10) preset, R = 6.785 Å.
 | Check | Known answer | Patched | Stock |
 |---|---|---|---|
 | V1 adhesion of two parallel tubes, energy per length against spacing (20 Å segments) | my surface integral of the same switched Lennard-Jones over two cylinders; an atomistic sum over two explicit (10,10) tubes (ASE), averaged over registry | well at 16.734 Å, −0.098067 eV/Å: equals the integral to 3 × 10⁻⁷ and the atomistic well to 0.08 % (depth) | same (pair style only) |
-| V2 cantilever, 200 nm, tip moved 15 Å | 3EIδ/L³ | 40, 20 and 10 Å segments: −3.0, −1.5 and −0.5 %, or 0.016, 0.013 and 0.24 % with the clamp taken half a segment low | 43 times too stiff (20 Å) |
+| V2 cantilever, 200 nm, tip moved 15 Å | 3EIδ/L³ | 40, 20 and 10 Å segments: −3.0, −1.5 and −0.5 %, or 0.016, 0.013 and 0.24 % with the clamp taken half a segment low | 44 times too stiff (20 Å) |
 | V3 clamped-free column pushed past buckling, 0.01 Å imperfection | elastica, P = P_cr (1 + Δ/2L) | 1.0002 to 1.0019 times the elastica at the last five shortenings (12 to 20 Å) | 5.4 to 7.0 times |
 | V4 axial stiffness, tip pulled 1 Å | EA/L | exact (−1 × 10⁻¹⁰) | |
 | V5 wavy tubes of the forest builder (amplitude 10, 20, 40 Å) | (EI/2)∫κ² ds of the same centerline at 1 Å; a released tube must straighten (no natural curvature) | stored energy 1.8 to 1.9 % below the 1 Å integral at all three amplitudes (20 Å chords; 0.98, 3.89 and 15.0 eV); released, each keeps 0.3 to 0.5 % of it, nearly straight and tilted by its clamped base angle | |

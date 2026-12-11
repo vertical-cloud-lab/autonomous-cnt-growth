@@ -13,7 +13,7 @@ runs the production array. Nothing here has run on ORC yet.
   `pair_coeff * * file 2 3`), `mesocnt` runs at 2.4 to 3.6 million node-steps/s per core on the runner,
   against about 0.17 million in the old smoke log, and the forces are those of continuous tubes.
 - **Stock `angle_style mesocnt` (stable 30 Sep 2026) gives wrong bending forces on nearly straight
-  tubes** (it clamps 1/sin θ at 1/0.001; a cantilever came out 43 times too stiff) and resets θ0 to
+  tubes** (it clamps 1/sin θ at 1/0.001; a cantilever came out 44 times too stiff) and resets θ0 to
   180 radians after `read_restart`. [`build_lammps.sh`](build_lammps.sh) builds the same release with
   run 9's three-hunk patch, [`../../mesoscale/lammps-patch/`](../../mesoscale/lammps-patch/).
 - `in.mesocnt`, `build_forest.py` and the old smoke log were removed (they are in the git history);

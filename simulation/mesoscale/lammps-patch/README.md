@@ -6,7 +6,7 @@ Apply with `patch -p1 < angle_mesocnt_run9.patch` in the LAMMPS source tree;
 
 | Hunk | Stock behavior | Effect | Patched |
 |---|---|---|---|
-| `compute()`, harmonic branch | the force prefactor uses 1/sin θ clamped at 1/SMALL (SMALL = 0.001), so for bending below 1 mrad per node the force is dθ × 1000 instead of dθ / sin θ ≈ −1 | forces on nearly straight tubes are not the gradient of the energy: a 200 nm cantilever came out 43 times too stiff and CG minimization stopped with "linesearch alpha is zero"; Euler columns 5 to 7 times too stiff | exact dθ / sin θ with a series limit at θ → 180° |
+| `compute()`, harmonic branch | the force prefactor uses 1/sin θ clamped at 1/SMALL (SMALL = 0.001), so for bending below 1 mrad per node the force is dθ × 1000 instead of dθ / sin θ ≈ −1 | forces on nearly straight tubes are not the gradient of the energy: a 200 nm cantilever came out 44 times too stiff and CG minimization stopped with "linesearch alpha is zero"; Euler columns 5 to 7 times too stiff | exact dθ / sin θ with a series limit at θ → 180° |
 | `read_restart()` | `theta0[i] = 180.0` (radians, while `coeff()` stores radians from degrees) | any run continued from a restart file bends every tube toward 180 rad | `DEG2RAD * 180.0` |
 | `single()` | `dtheta < thetab` without `fabs`, and the buckled branch without `fabs` | `compute bond/local`-style per-angle energies wrong for negative dθ | `fabs`, as in `compute()` |
 
@@ -26,7 +26,7 @@ issue tracker (or a pull request with the patch):
 > straight tubes (bending below 1 mrad per node, the common case for long CNTs) the prefactor becomes
 > `-2 K dtheta / SMALL` instead of `-2 K dtheta / sin(theta)`, which tends to `+2 K` as dtheta → 0.
 > The forces are then not the gradient of the energy. A clamped (10,10) tube, 200 nm long with 20 Å
-> segments, displaced 15 Å at the tip comes out 43 times stiffer than 3EIδ/L³ with EI from the same
+> segments, displaced 15 Å at the tip comes out 44 times stiffer than 3EIδ/L³ with EI from the same
 > preset, and CG stops with "linesearch alpha is zero". Using dtheta/sin(theta) with its limit at
 > theta → 180° gives 0.01 % agreement. Separately, `read_restart()` sets `theta0[i] = 180.0` where
 > `coeff()` stores radians, and `single()` lacks the `fabs()` used in `compute()`. A three-hunk patch
