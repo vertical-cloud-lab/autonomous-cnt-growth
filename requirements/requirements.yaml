@@ -1712,7 +1712,7 @@
     published data, not measured on this instrument): Power and utilities (run 5,
     simulation/power-utilities/facilities.md): every circuit's simulated peak and its nameplate sum
     stay under the 16 A continuous limit (largest: the robot charger, 11.1 A); instrument mean 1.20
-    kW (1.09 to 1.39), peak 2.44 kW (2.28 to 2.65); 208/240 V is not needed. Proposed (DEC-986):
+    kW (1.09 to 1.39), peak 2.44 kW (2.28 to 2.65); 208/240 V is not needed. Proposed (DEC-987):
     seven dedicated 120 V 20 A circuits (adding the cell's chiller unless building process water
     cools it) plus a general-purpose outlet for the HEPA enclosure, with one lockable point as a
     small panelboard at the instrument. The UPS runs the safety loads 3.6 h at end of life (1.9 h

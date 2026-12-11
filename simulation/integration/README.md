@@ -16,7 +16,7 @@ never `fail`, and every decision row this pass added is proposed, not accepted.
 |---|---|
 | [`requirements/requirements.yaml`](../../requirements/requirements.yaml) | The runs' results as notes on REQ-301, 302, 304, 305, 308, 310, 311, 312, 401, 403, 404, 405, 501, 504, 505, 506, 507, 913, 931, 932; notes headed "Integration cross-check" on REQ-301, 302, 306, 310, 312, 401, 404, 405, 407, 504, 505 (21 existing requirements changed); REQ-301, REQ-304 and REQ-310 `not verified`; new REQ-314 (gas analysis), REQ-407 (mass during infiltration), REQ-951 (bench stiffness and anchoring) |
 | [`requirements/risks.csv`](../../requirements/risks.csv) | New RISK-312, 313, 314, 315, 525, 526, 527, 601, 602, 925, 926; updated RISK-303, 304, 402, 403, 912, 919 |
-| [`decisions/decisions.csv`](../../decisions/decisions.csv) | Proposed DEC-328 to 334, DEC-411, 412, DEC-524, DEC-608 to 613, DEC-957, DEC-986 (run 7's proposed DEC-410 and 411 became DEC-411 and 412, since DEC-410 was taken) |
+| [`decisions/decisions.csv`](../../decisions/decisions.csv) | Proposed DEC-328 to 334, DEC-411, 412, DEC-524, DEC-608 to 613, DEC-957, DEC-987 (run 7's proposed DEC-410 and 411 became DEC-411 and 412, since DEC-410 was taken) |
 | [`requirements/questions.yaml`](../../requirements/questions.yaml) | Notes on SQ-01 and SQ-31; SQ-07's measurement and `only_this_instrument` from run 7 |
 | [`docs/interfaces.md`](../../docs/interfaces.md) | IF-07, IF-08, IF-11, IF-13, IF-14, IF-20 |
 | [`docs/overview.md`](../../docs/overview.md) | Section 3a (one figure per analysis); section 7a item 1 bounded, items 8 to 17 added; questions 91 to 98; a note under question 14 |
