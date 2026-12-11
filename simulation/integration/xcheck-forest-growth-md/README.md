@@ -46,17 +46,23 @@ It needs numpy, pandas and matplotlib, and writes [`out/tables.md`](out/tables.m
 below), [`out/crosscheck.json`](out/crosscheck.json) (every computed number) and
 [`fig_crosscheck.png`](fig_crosscheck.png).
 
-![Cross-check summary: punch force against diameter, modulus and stress against density](fig_crosscheck.png)
+![Cross-check summary: punch forces, modulus and stress against density, REQ-404 margins, activation energies, BYU recipe flows](fig_crosscheck.png)
 
-*Figure.* (a) Force at buckling onset against flat-punch diameter: Run 6's four classes as a band
-[simulation], Run 9's and Run 10's published stress ranges times the punch area [published], and
-Yaglioglu 2012's fixed-catalyst forests, the closest published match to BYU's [published]; dashed
-lines at 1 mN (20 times the 1 N cell's noise), 1 N and 10 N. (b) Modulus and (c) buckling, peak or
-flow stress against forest density, with BYU's estimated density range (4 to 18 kg/m3) shaded.
-Run 9's mesocnt points are simulated at 5 m/s and are upper bounds, not comparable in value with
-the published points. The four series colors pass the dataviz palette validator for color vision
-deficiency; two are below 3:1 contrast on white, so every series also has its own marker shape and
-a legend entry, and the tables give the values.
+*Figure.* Top row, pair (d). (a) Force at buckling onset against flat-punch diameter: Run 6's four
+classes as a band [simulation], Run 9's and Run 10's published stress ranges times the punch area
+[published], and Yaglioglu 2012's fixed-catalyst forests, the closest published match to BYU's
+[published]; dashed lines at 1 mN (20 times the 1 N cell's noise), 1 N and 10 N. (b) Modulus and (c)
+buckling, peak or flow stress against forest density, with BYU's estimated density range (4 to 18
+kg/m3) shaded; Run 9's mesocnt points are simulated at 5 m/s and are upper bounds, not comparable in
+value with the published points. Bottom row, pairs (e) and (f). (d) The margin of REQ-404's 10 ug
+for telling the termination hypotheses apart: Run 9's two stated cases [simulation] against BYU
+forests under Run 9's own 13 % rule [hand]. (e) Activation energies: Run 8's MD steps and carbon hop
+[simulation], the growth-kinetics and Run 7 fits [simulation fit] and the published values Run 10
+compiled [published]. (f) Total flow of the BYU recipes in Run 10's file by year [published],
+against REQ-302's 1200 sccm and the flow below which the MTI tube gives REQ-302's 1 s at 750 C
+[hand]. Each panel's colors pass the dataviz palette validator for color vision deficiency; several
+are below 3:1 contrast on white, so every series also has its own marker shape and a legend entry,
+and the tables give the values.
 
 <!-- tables:start (written by crosscheck.py --sync-readme; do not edit by hand) -->
 

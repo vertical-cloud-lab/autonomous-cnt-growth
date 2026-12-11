@@ -1000,8 +1000,12 @@ def figure(path: Path) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    C = {"r6": "#257de0", "r9": "#f47230", "r10": "#00b894", "byu": "#6a4ce2", "ink": "#3d3d3d", "ink2": "#6b6b6b", "grid": "#e4e4e4"}
-    fig, axs = plt.subplots(1, 3, figsize=(16, 7.4), constrained_layout=True)
+    C = {"r6": "#257de0", "r9": "#f47230", "r10": "#00b894", "byu": "#6a4ce2", "r7": "#f2a600", "r8": "#ec4647", "gk": "#008a17",
+         "ink": "#3d3d3d", "ink2": "#6b6b6b", "grid": "#e4e4e4"}
+    fig = plt.figure(figsize=(16, 16.5), layout="constrained")
+    top, bot = fig.subfigures(2, 1, height_ratios=[1.0, 0.92], hspace=0.02)
+    axs = top.subplots(1, 3)
+    axb = bot.subplots(1, 3, gridspec_kw={"width_ratios": [1.0, 1.0, 0.9]})
     # (a) punch force against punch diameter
     ax = axs[0]
     d = np.array(PUNCH)
@@ -1015,9 +1019,9 @@ def figure(path: Path) -> None:
                               ("yaglioglu_fixed_N", C["byu"], "Yaglioglu 2012 fixed catalyst (BYU-like) 0.021 to 0.117 MPa", "-.")]:
         ax.plot(d, [d2[p][key][0] for p in PUNCH], color=col, lw=2, ls=ls, marker="o", ms=8, mec="white", label=lab)
         ax.plot(d, [d2[p][key][1] for p in PUNCH], color=col, lw=2, ls=ls, marker="s", ms=8, mec="white")
-    for y, t in [(20 * NOISE_1N, "1 mN = 20x noise of the 1 N cell"), (1.0, "1 N cell range"), (10.0, "10 N cell range")]:
+    for y, t, x0 in [(20 * NOISE_1N, "1 mN = 20x noise of the 1 N cell", 0.55), (1.0, "1 N cell range", 0.105), (10.0, "10 N cell range", 0.105)]:
         ax.axhline(y, color=C["ink2"], lw=1, ls=(0, (4, 3)))
-        ax.annotate(t, (0.55, y * 1.15), fontsize=7.5, color=C["ink2"])
+        ax.annotate(t, (x0, y * 1.15), fontsize=7.5, color=C["ink2"])
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xticks(PUNCH); ax.set_xticklabels([f"{p:g}" for p in PUNCH])
     ax.set_xlabel("flat punch diameter (mm)"); ax.set_ylabel("force at onset / buckling (N)")
@@ -1038,7 +1042,7 @@ def figure(path: Path) -> None:
     b0 = bri[bri.coated == "no"]
     ax.plot(b0.density_kg_m3 / 1000, b0.modulus_GPa * 1000, "h", ms=9, color=C["r10"], mec="white", label="Brieland-Shoultz 2014, as grown (Run 10) [published]")
     ax.axvspan(0.004, 0.018, color=C["byu"], alpha=0.12, lw=0)
-    ax.annotate("BYU forests\n(Run 7 to Kane 2018 density)", (0.0045, 2000), fontsize=7.5, color=C["byu"])
+    ax.annotate("BYU forests\n(Run 7 to Kane 2018 density)", (0.0042, 5200), fontsize=7.5, color=C["byu"])
     ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(0.002, 0.5)
     ax.set_xlabel("forest density (g/cm3)"); ax.set_ylabel("modulus (MPa)")
     ax.set_title("(b) Modulus against density\n(Run 9 points are rate-dominated: not comparable in value)", fontsize=9)
@@ -1066,7 +1070,95 @@ def figure(path: Path) -> None:
     ax.set_xlabel("forest density (g/cm3)"); ax.set_ylabel("buckling, peak or flow stress (MPa)")
     ax.set_title("(c) Stress against density\n(Run 9 exponent 1.0 holds at 5 m/s only)", fontsize=9)
     ax.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.12), frameon=False); ax.grid(color=C["grid"], lw=0.6)
-    fig.suptitle("Cross-check of forest mechanics: simulation (Runs 6, 9) against published data (Runs 9, 10). Simulated values are labeled [simulation].",
+    # (d) REQ-404 margin: Run 9's stated cases against BYU forests
+    ax = axb[0]
+    rows_d = [("Run 9: 100 um at 0.01 g/cm3 (13 ug needed)", 1.3, C["r9"], "o", "Run 9 termination discrimination [simulation]"),
+              ("Run 9: 1 mm at 0.03 g/cm3 (390 ug needed)", 39.0, C["r9"], "o", None)]
+    rows_d += [(f"BYU {k}", v[1], C["byu"], "s", "BYU forests, Run 9's 13 % rule [hand, published and simulated densities]" if i == 0 else None)
+               for i, (k, v) in enumerate(marg.items())]
+    for i, (lab, val, col, mk, leg) in enumerate(rows_d):
+        ax.plot([val], [i], mk, ms=10, color=col, mec="white", label=leg)
+        ax.annotate(f"{val:.2g}", (val, i), xytext=(8, 0), textcoords="offset points", va="center", fontsize=8, color=C["ink"])
+    yl = len(rows_d)
+    ax.plot(long_marg, [yl, yl], "-", lw=3, color=C["byu"], solid_capstyle="round")
+    ax.plot(long_marg, [yl, yl], "s", ms=8, color=C["byu"], mec="white")
+    ax.annotate(f"{long_marg[0]:.2g} to {long_marg[1]:.2g}", (long_marg[1], yl), xytext=(8, 0), textcoords="offset points", va="center",
+                fontsize=8, color=C["ink"])
+    labels_d = [r[0] for r in rows_d] + ["BYU long growths, 1 to 1.3 mm"]
+    ax.axvline(1.0, color=C["ink2"], lw=1, ls=(0, (4, 3)))
+    ax.annotate("needed noise = 10 ug\n(no margin)", (1.08, -0.6), fontsize=7.5, color=C["ink2"])
+    ax.set_yticks(range(len(labels_d))); ax.set_yticklabels(labels_d, fontsize=7.5)
+    ax.set_xscale("log"); ax.set_xlim(0.5, 200); ax.set_ylim(-1, len(labels_d))
+    ax.set_xlabel("margin of REQ-404's 10 ug (noise that still separates the hypotheses / 10 ug)")
+    ax.set_title("(d) REQ-404 margin: Run 9's forests against BYU's\n(Run 9 assumes 0.03 g/cm3; BYU forests are 0.004 to 0.018 g/cm3)", fontsize=9)
+    ax.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.1), frameon=False); ax.grid(color=C["grid"], lw=0.6, axis="x")
+    # (e) activation energies
+    ax = axb[1]
+    ea_rows = [
+        ("C2H4 uptake on Fe65 (Run 8 MD)", arr["uptake_10ps"], C["r8"], "o"),
+        ("C-H scission (Run 8 MD)", arr["ch_scission"], C["r8"], "o"),
+        ("full dehydrogenation (Run 8 MD)", arr["full_dehydrogenation"], C["r8"], "o"),
+    ]
+    yy = 0
+    labels_e = []
+    first = {"r8": True, "gk": True, "r7": True, "pub": True}
+
+    def leg(key, text):
+        if first[key]:
+            first[key] = False
+            return text
+        return None
+    for lab, a_, col, mk in ea_rows:
+        ax.errorbar([a_["Ea_eV"]], [yy], xerr=[[a_["Ea_eV"] - a_["Ea_p2.5_eV"]], [a_["Ea_p97.5_eV"] - a_["Ea_eV"]]], fmt=mk, ms=9, color=col,
+                    mec="white", capsize=3, lw=1.6, label=leg("r8", "Run 8 ReaxFF MD [simulation]"))
+        labels_e.append(lab); yy += 1
+    ax.plot([0.39, hop], [yy, yy], "-", lw=3, color=C["r8"], solid_capstyle="round")
+    ax.plot([0.39, hop], [yy, yy], "o", ms=8, color=C["r8"], mec="white")
+    labels_e.append("C hop in bcc Fe (Run 8 MD, 0.39 to 0.47)"); yy += 1
+    ax.plot([wert], [yy], "s", ms=9, color=C["r10"], mec="white", label=leg("pub", "published (Run 10's compilations) [published]"))
+    labels_e.append("C hop in bcc Fe (Wert 1950)"); yy += 1
+    ax.errorbar([th["E_b"]], [yy], xerr=[se["E_b"]], fmt="D", ms=9, color=C["gk"], mec="white", capsize=3, lw=1.6,
+                label=leg("gk", "growth-kinetics fit to Einarsson [simulation fit]"))
+    labels_e.append("forest growth, fixed pressure (growth-kinetics E_b)"); yy += 1
+    ax.errorbar([ea_opt_lin], [yy], xerr=[ea_opt_se], fmt="D", ms=9, color=C["gk"], mec="white", capsize=3, lw=1.6)
+    labels_e.append("forest growth, optimum pressure (growth-kinetics)"); yy += 1
+    for r in eaT.itertuples():
+        ax.plot([r.Ea_eV], [yy], "s", ms=9, color=C["r10"], mec="white")
+        nm = re.sub(r"(\d{4})", r" \1", r.source_key).replace("thesis", " thesis")
+        labels_e.append(f"forest growth, {nm}" + ("" if "not stated" in str(r.gas) else f" ({r.gas})")); yy += 1
+    ax.errorbar([Ea7 * EV_PER_KJMOL], [yy], xerr=[sEa7 * EV_PER_KJMOL], fmt="^", ms=9, color=C["r7"], mec="white", capsize=3, lw=1.6,
+                label=leg("r7", "Run 7 fit to BYU infiltration [simulation fit]"))
+    labels_e.append("C2H4 to pyrocarbon (Run 7)"); yy += 1
+    for nm, val in (("Li 2008", li08.Ea_kJ_mol), ("Lacroix 2009", lac.Ea_kJ_mol)):
+        ax.plot([val * EV_PER_KJMOL], [yy], "s", ms=9, color=C["r10"], mec="white")
+        labels_e.append(f"C2H4 to pyrocarbon ({nm})"); yy += 1
+    ax.axvline(0, color=C["ink2"], lw=0.8)
+    ax.set_yticks(range(len(labels_e))); ax.set_yticklabels(labels_e, fontsize=7.5); ax.set_ylim(-1, len(labels_e))
+    ax.set_xlabel("activation energy (eV)")
+    ax.set_title("(e) Activation energies: MD, kinetics fits, published\n(MD steps sit at least 0.9 eV below forest growth)", fontsize=9)
+    ax.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.1), frameon=False); ax.grid(color=C["grid"], lw=0.6, axis="x")
+    # (f) BYU recipe flows
+    ax = axb[2]
+    ax.plot(bg.year, bg.total, "s", ms=9, color=C["byu"], mec="white", label="BYU theses and papers (Run 10's file) [published]")
+    ax.plot([2008], [1200], "s", ms=9, color=C["byu"], mfc="none", mew=1.6, label="Hutchison 2008 700/500 sccm (Run 3, Run 8, REQ-302) [published]")
+    for k, r in bg.iterrows():
+        if k in ("Kane2018", "JensenDS2012", "Lund2019", "Tanner2013", "Moulton2010"):
+            off, ha = {"Kane2018": ((7, -9), "left"), "Lund2019": ((0, -13), "center"), "Moulton2010": ((0, -13), "center")}.get(k, ((7, 0), "left"))
+            ax.annotate(re.sub(r"(\d{4})", r" \1", k).replace("DS", ""), (r.year, r.total), xytext=off, ha=ha,
+                        textcoords="offset points", fontsize=7, color=C["ink"], va="center")
+    q1s = 0.88 * 1200 / 1.0
+    ax.axhline(1200, color=C["ink2"], lw=1, ls=(0, (4, 3)))
+    ax.annotate("REQ-302: 'the BYU flow of 1200 sccm'", (2007.4, 1225), fontsize=7.5, color=C["ink2"])
+    ax.axhline(q1s, color=C["ink"], lw=1, ls=":")
+    ax.annotate(f"{q1s:.0f} sccm: 1 s mean residence\nat 750 C (MTI tube) [hand];\nbelow it REQ-302 is met",
+                (2014.6, q1s - 20), va="top", fontsize=7.5, color=C["ink"])
+    ax.set_xlim(2007, 2025.5); ax.set_ylim(0, 1550)
+    ax.set_xlabel("year of the BYU source"); ax.set_ylabel("total flow, H2 + C2H4 (+ Ar) (sccm)")
+    ax.set_title("(f) Which 'BYU recipe'? Total flow by year\n(every BYU source since 2013: 480 to 728 sccm)", fontsize=9)
+    ax.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.1), frameon=False); ax.grid(color=C["grid"], lw=0.6)
+    top.suptitle("Pair (d): forest mechanics, simulation (Runs 6, 9) against published data (Runs 9, 10). Simulated values are labeled [simulation].",
+                 fontsize=10)
+    bot.suptitle("Pairs (e) and (f): REQ-404 margin, activation energies and recipe flows across Runs 7, 8, 9, growth-kinetics and published data",
                  fontsize=10)
     fig.savefig(path, dpi=150)
     plt.close(fig)
