@@ -41,7 +41,7 @@ SIZES = {
         bc=_in(2.312), n=6, hole=_in(0.265), hole_ch=_in(0.020),
         recess_d=_in(1.900), tip_d=_in(1.650), tip_z=_in(0.026), floor_z=_in(0.046), inner=20.0,
         bore=_in(1.440), bore_round=_in(0.010), socket_d=_in(1.5101), socket_l=_in(0.291), socket_ch=_in(0.020),
-        slot_angles=(0.0, 180.0), slot_r=_in(0.093), slot_depth=_in(0.031),
+        slot_angles=(0.0, 180.0), slot_r=_in(0.09375), slot_depth=_in(0.031),   # 3/16 in. round bottom (VacuCAD STEP; was 0.186 from the mesh)
         thread="1/4-28", pitch=IN / 28, tap_drill=_in(0.2113), drill_depth=_in(0.4715), thread_depth=_in(0.375),
         csk_d=_in(0.250),
         gasket=(_in(1.8951), _in(1.4501), _in(0.080)),
@@ -56,7 +56,7 @@ SIZES = {
         bc=_in(3.628), n=8, hole=_in(0.332), hole_ch=_in(0.020),
         recess_d=_in(3.250), tip_d=_in(3.040), tip_z=_in(0.026), floor_z=_in(0.046), inner=20.0,
         bore=_in(2.440), bore_round=_in(0.010), socket_d=_in(2.510), socket_l=_in(0.305), socket_ch=_in(0.020),
-        slot_angles=(90.0, 270.0), slot_r=_in(0.0815), slot_depth=_in(0.031),
+        slot_angles=(90.0, 270.0), slot_r=_in(0.09375), slot_depth=_in(0.031),  # 3/16 in. (VacuCAD STEP and DXF; was 0.163 from the mesh)
         # 5/16-24 blind taps are not on any part of this set: I drill, depth 1.5 D, assumed by analogy
         thread="5/16-24", pitch=IN / 24, tap_drill=_in(0.272), drill_depth=_in(0.560), thread_depth=_in(0.469),
         csk_d=_in(0.3125),
