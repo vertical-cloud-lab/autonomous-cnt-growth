@@ -173,19 +173,23 @@ at the early rate; a slower onset gives more frames.
 - At 1 Hz the first 5 um fall in 0.5 to 98 frames (median 3.0); 17 of 33 curves give fewer than 3.
 - Ten frames over the first 5 um need up to 22 Hz (median 3.4 Hz).
 
-## E. REQ-311: how many runs a 25 % height match needs
+## E. REQ-311: how many runs a 25 % height match and a 20 % G/D match need
 
-Chance that the mean heights of n runs on each side fall within 25 % of each other when the instrument
-reproduces BYU's process exactly, from published run-to-run spreads (Oliver 2013, same recipe in a manual
-tube furnace and in an automated one; normal approximation):
+Chance (%) that the means of n runs on each side fall within the tolerance of each other when the
+instrument reproduces BYU's process exactly, from published run-to-run spreads (height: Oliver 2013, same
+recipe in a manual tube furnace and in an automated one; G/D: Meshot 2020, five consecutive runs in an
+automated reactor, as no manual-furnace G/D spread is published; normal approximation):
 
-| case | cv_byu_pct | cv_instrument_pct | P_within_25pct_n1 | P_within_25pct_n3 | P_within_25pct_n5 | P_within_25pct_n10 | n_for_95pct |
-|---|---|---|---|---|---|---|---|
-| manual BYU furnace, automated instrument | 31 | 15 | 53 | 79 | 90 | 98 | 8 |
-| both at the manual-furnace spread | 31 | 31 | 43 | 68 | 80 | 93 | 12 |
+| criterion | case | cv_byu_pct | cv_instrument_pct | P_within_n1 | P_within_n3 | P_within_n5 | P_within_n10 | n_for_95pct |
+|---|---|---|---|---|---|---|---|---|
+| height within 25 % | manual BYU furnace, automated instrument (Oliver 2013) | 31 | 15 | 53 | 79 | 90 | 98 | 8 |
+| height within 25 % | both at the manual-furnace spread (Oliver 2013) | 31 | 31 | 43 | 68 | 80 | 93 | 12 |
+| G/D within 20 % | both at Meshot 2020's runs 2-5 spread | 7 | 7 | 95 | 100 | 100 | 100 | 1 |
+| G/D within 20 % | both at Meshot 2020's runs 1-5 spread (first-run drift) | 17 | 17 | 59 | 85 | 94 | 99 | 6 |
 
 - BYU's own manual furnace (Fagergren 2018, one recipe): sample-average beam heights from 224 to 633 um, a ratio of 2.8.
 - Meshot 2020 (cold-wall LPCVD, five consecutive runs): growth rate 2.4 to 3.8 um/min, rising with each run.
+- Meshot 2020 Fig. 2e: wafer-map mean G/D 12.5, 18.2, 19.3, 16.9, 20.0 in runs 1 to 5 (CV 17 %, or 7 % without run 1); across each wafer the G/D CV was 14 to 18 %, so a single Raman spot adds that spread unless G/D is averaged over a map.
 
 ## F. REQ-305, REQ-306 and REQ-506: published conditions against the required ranges
 

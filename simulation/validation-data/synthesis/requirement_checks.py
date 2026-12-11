@@ -254,7 +254,10 @@ def table_e() -> tuple[pd.DataFrame, list[str]]:
     furnace, 15 % in the automated Robofurnace, same recipe) set the spread of a mean of n runs. With n runs on
     each side and equal true means, the relative difference of the two means has a standard deviation of
     sqrt(CV_byu^2 + CV_inst^2) / sqrt(n) (normal approximation); the table gives the chance that it falls within
-    25 %, and the n for a 95 % chance.
+    the tolerance (25 % for height, 20 % for G/D), and the n for a 95 % chance.
+
+    The G/D rows use the only published run-to-run G/D spread found: Meshot 2020 Fig. 2e, five consecutive wafer
+    runs in an automated cold-wall reactor (CV of the five wafer-map means, with and without the first run).
     """
     from math import erf, sqrt
     rr = read("growth/run_to_run_variation.csv")
@@ -262,15 +265,21 @@ def table_e() -> tuple[pd.DataFrame, list[str]]:
     cv_manual = float(cv.cv_percent.iloc[0]) / 100
     auto = rr[(rr.source_key == "Oliver2013RSI") & rr.metric.astype(str).str.startswith("forest height, side-view")]
     cv_auto = float(auto.cv_percent.iloc[0]) / 100
+    m2 = read("growth/meshot2020_fig2_serial_wafer_runs.csv")
+    gd_all = float(m2.g_d.std(ddof=1) / m2.g_d.mean())
+    gd_late = float(m2.g_d[1:].std(ddof=1) / m2.g_d[1:].mean())
     rows = []
-    for label, c_b, c_i in (("manual BYU furnace, automated instrument", cv_manual, cv_auto),
-                            ("both at the manual-furnace spread", cv_manual, cv_manual)):
+    for crit, tol, label, c_b, c_i in (
+            ("height within 25 %", 0.25, "manual BYU furnace, automated instrument (Oliver 2013)", cv_manual, cv_auto),
+            ("height within 25 %", 0.25, "both at the manual-furnace spread (Oliver 2013)", cv_manual, cv_manual),
+            ("G/D within 20 %", 0.20, "both at Meshot 2020's runs 2-5 spread", gd_late, gd_late),
+            ("G/D within 20 %", 0.20, "both at Meshot 2020's runs 1-5 spread (first-run drift)", gd_all, gd_all)):
         sd1 = sqrt(c_b ** 2 + c_i ** 2)
-        row = dict(case=label, cv_byu_pct=c_b * 100, cv_instrument_pct=c_i * 100)
+        row = dict(criterion=crit, case=label, cv_byu_pct=c_b * 100, cv_instrument_pct=c_i * 100)
         for n in (1, 3, 5, 10):
-            z = 0.25 / (sd1 / sqrt(n))
-            row[f"P_within_25pct_n{n}"] = erf(z / sqrt(2)) * 100
-        row["n_for_95pct"] = int(np.ceil((1.96 * sd1 / 0.25) ** 2))
+            z = tol / (sd1 / sqrt(n))
+            row[f"P_within_n{n}"] = erf(z / sqrt(2)) * 100
+        row["n_for_95pct"] = int(np.ceil((1.96 * sd1 / tol) ** 2))
         rows.append(row)
     fag = rr[(rr.source_key == "Fagergren2018") & rr.metric.astype(str).str.startswith("sample-average")].iloc[0]
     m20 = rr[(rr.source_key == "Meshot2020") & rr.metric.astype(str).str.startswith("forest height growth rate")].iloc[0]
@@ -279,6 +288,10 @@ def table_e() -> tuple[pd.DataFrame, list[str]]:
         f"{fag['max']:.0f} um, a ratio of {fag['max'] / fag['min']:.1f}.",
         f"Meshot 2020 (cold-wall LPCVD, five consecutive runs): growth rate {m20['min']:g} to {m20['max']:g} um/min, rising "
         "with each run.",
+        f"Meshot 2020 Fig. 2e: wafer-map mean G/D {m2.g_d.iloc[0]:.1f}, " + ", ".join(f"{v:.1f}" for v in m2.g_d.iloc[1:])
+        + f" in runs 1 to 5 (CV {gd_all * 100:.0f} %, or {gd_late * 100:.0f} % without run 1); across each wafer the G/D CV was "
+        f"{m2.g_d_cv_pct.min():.0f} to {m2.g_d_cv_pct.max():.0f} %, so a single Raman spot adds that spread unless G/D is "
+        "averaged over a map.",
     ]
     return pd.DataFrame(rows), notes
 
@@ -404,13 +417,14 @@ def main() -> int:
         f"- Ten frames over the first 5 um need up to {early.Hz_for_10_frames.max():.0f} Hz "
         f"(median {early.Hz_for_10_frames.median():.1f} Hz).",
         "",
-        "## E. REQ-311: how many runs a 25 % height match needs",
+        "## E. REQ-311: how many runs a 25 % height match and a 20 % G/D match need",
         "",
-        "Chance that the mean heights of n runs on each side fall within 25 % of each other when the instrument",
-        "reproduces BYU's process exactly, from published run-to-run spreads (Oliver 2013, same recipe in a manual",
-        "tube furnace and in an automated one; normal approximation):",
+        "Chance (%) that the means of n runs on each side fall within the tolerance of each other when the",
+        "instrument reproduces BYU's process exactly, from published run-to-run spreads (height: Oliver 2013, same",
+        "recipe in a manual tube furnace and in an automated one; G/D: Meshot 2020, five consecutive runs in an",
+        "automated reactor, as no manual-furnace G/D spread is published; normal approximation):",
         "",
-        md(e311, {"cv_byu_pct": ".0f", "cv_instrument_pct": ".0f", **{f"P_within_25pct_n{n}": ".0f" for n in (1, 3, 5, 10)}}),
+        md(e311, {"cv_byu_pct": ".0f", "cv_instrument_pct": ".0f", **{f"P_within_n{n}": ".0f" for n in (1, 3, 5, 10)}}),
         "",
         *[f"- {n}" for n in e_notes],
         "",

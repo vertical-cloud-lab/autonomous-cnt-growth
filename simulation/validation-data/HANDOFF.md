@@ -306,7 +306,7 @@ should cite or reuse these files rather than re-digitize the same figures:
     summary gives 3.60 mm), 61 % of the 6 mm range. So 6 mm covers every published forest here with
     a margin of 1.6.
 
-## H14. REQ-311: a 25 % height match needs about 8 runs on each side
+## H14. REQ-311: a 25 % height match needs about 8 runs on each side; G/D needs 1 to 6
 
 - **Targets:** `requirements/requirements.yaml`, REQ-311 (statement or verification method), and the
   plan for the acceptance test that uses it.
@@ -330,8 +330,20 @@ should cite or reuse these files rather than re-digitize the same figures:
 
     If both sides spread like the manual furnace, the chances drop to 43 %, 68 %, 80 % and 93 %, and
     a 95 % chance takes 12 runs.
-  - The same reasoning applies to the 20 % G/D criterion, but there are no published run-to-run Raman
-    data here to size it.
+  - **G/D (20 %):** the only published run-to-run G/D spread found is Meshot 2020 Fig. 2e: five
+    consecutive wafer runs in an automated cold-wall reactor, with wafer-map means of 12.5, 18.2, 19.3,
+    16.9 and 20.0 ([`growth/meshot2020_fig2_serial_wafer_runs.csv`](growth/meshot2020_fig2_serial_wafer_runs.csv),
+    vector-extracted; the read-back matches the text).
+    - Runs 2 to 5 spread 7 %, so with that spread on both sides one run each passes 95 % of the time.
+    - With the first run's drift included (17 %), one run each passes 59 % of the time and a 95 %
+      chance takes 6 runs.
+    - No manual-furnace G/D spread is published. If BYU's is twice the automated one, as Oliver's
+      heights were (my assumption: 15 % against 7 %), one run each passes 77 % of the time and 3
+      runs give 95 %.
+    - Across each wafer the G/D CV was 14-18 %, so the test should average G/D over a map of spots
+      rather than read one spot. A 1 cm2 coupon will vary less than a 4 in. wafer.
+    - Add to the acceptance plan: discard or report the first run after a reactor change, since
+      Meshot's largest G/D step (12.5 to 18.2) came between runs 1 and 2.
 
 ## H15. Run 7's H8 (the forest diffusivity conflict): what the open sources say
 
