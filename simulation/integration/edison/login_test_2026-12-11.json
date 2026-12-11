@@ -1,0 +1,11 @@
+{
+ "time_utc": "2026-12-11 10:36:55",
+ "endpoint": "POST https://api.platform.edisonscientific.com/auth/login (edison-client 0.19.0's Stage.PROD), body {\"api_key\": <key>}",
+ "key_set": true,
+ "key_has_surrounding_whitespace": false,
+ "login_with_repo_key": {"status": 403, "reason": "Forbidden", "body": "{\"detail\":\"Forbidden\"}",
+   "headers": {"content-type": "application/json", "server": "Google Frontend", "Via": "1.1 google"}},
+ "control_login_with_invalid_key": {"status": 403, "reason": "Forbidden", "body": "{\"detail\":\"Forbidden\"}",
+   "headers": {"content-type": "application/json", "server": "Google Frontend", "Via": "1.1 google"}},
+ "control_get_docs": {"status": 404, "content_type": "application/json"}
+}
