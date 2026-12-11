@@ -287,10 +287,11 @@ What it means:
 - **The disc halves the glass's stress, to the allowable's low edge, with no margin:** 3.9 MPa with the disc clear
   to 3.5 um and 4.4 MPa to 4.0 um, against 4 to 6 MPa
   ([`out/stress/h2ar60_950_bare_hshield_sw35_medium.json`](out/stress/h2ar60_950_bare_hshield_sw35_medium.json)).
-  Two things not run would push it up:
+  Two things left out would push it up:
   - the heat-up, which raised the bare glass's peak by 12 %, was not run with the disc;
   - metals emit more at short wavelengths than their total emissivity (the same lean as in `glass_sw.py`).
 
+  One pushes it down: the rim's heat path through the Kovar annulus (above), which applies to every row.
   So on its own the disc does not clear the glass. The sapphire window does, by a wide margin.
 - **A disc that also absorbed 2.1 to 3.5 um** would land near the gray row (2.5 MPa), but it would carry that heat
   itself, as the gray disc does (112 to 145 C). Its own stress was not checked.
