@@ -75,6 +75,39 @@ def crossing(tp: list, x: np.ndarray, target: float):
     return None
 
 
+def hotwall_equivalence(res: list) -> list[dict]:
+    """The preheat setting that gives the gas the same treatment as BYU's own hot-wall furnace.
+
+    BYU's published recipe (Sypherd 2019 thesis, as in simulation/reactor): C2H4/H2 338/311 sccm at 750 C in
+    a 24 mm tube; 3.4 s through a 30 cm hot zone (zone length agent-proposed there), so a substrate at the
+    zone center sees gas about 1.7 s old. Each mechanism is compared with itself (isothermal batch at 750 C
+    against its own preheater sweep), so most of the mechanism error cancels.
+    """
+    import mechanisms as M
+    import pfr
+    import species as S
+    rows = []
+    for mech in MECHS:
+        m = pfr.Model(M.yaml_path(mech))
+        ts, Xs = m.isothermal(1023.15, {"C2H4": 338.0, "H2": 311.0}, 3.4, n_out=34)
+        for age in (1.7, 3.4):
+            Xa = Xs[int(round(age / 0.1))]
+            for cname in ("BYU feed 1200 sccm", "BYU feed 200 sccm"):
+                rr = sorted([r for r in res if r["case"]["mech"] == mech and r["case"]["condition"] == cname
+                             and r["case"]["t_pre"] is not None and "error" not in r], key=lambda r: r["case"]["t_pre"])
+                tp = [r["case"]["t_pre"] for r in rr]
+                for k in ("CH4", "C2H2", "C4H4", "C6H6"):
+                    tgt = S.value(m.gas, mech, Xa, k)
+                    tx = crossing(tp, np.array([r["X_exit"][k] for r in rr]), tgt)
+                    rows.append({"mech": mech, "hotwall_gas_age_s": age, "condition": cname, "species": k,
+                                 "hotwall_X": tgt, "Tpre_needed_C": tx})
+    with open(OUT / "hotwall_equivalence.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=4)
@@ -113,6 +146,10 @@ def main():
         w.writeheader()
         w.writerows(rows)
     print(f"{len(res)} runs, {time.time() - t0:.0f} s, errors {sum('error' in r for r in res)}")
+    for r in hotwall_equivalence(res):
+        tn = "never" if r["Tpre_needed_C"] is None else f"{r['Tpre_needed_C']:.0f} C"
+        print(f"hot-wall 750 C, gas age {r['hotwall_gas_age_s']} s, {r['mech']:8s} {r['condition']:20s} {r['species']:5s} "
+              f"{1e6 * r['hotwall_X']:9.3g} ppm -> preheat {tn}")
     for r in rows:
         if r["species"] in ("CH4", "C4H4", "C6H6", "propyne"):
             tn = "never" if r["Tpre_needed_C"] is None else f"{r['Tpre_needed_C']:.0f} C"
