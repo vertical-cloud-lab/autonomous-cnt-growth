@@ -1,0 +1,38 @@
+# Puretzky, Geohegan, Jesse, Ivanov, Eres, Appl. Phys. A 81, 223 (2005), doi:10.1007/s00339-005-3256-7
+# Fig. 12a (p. 231): VANTA length from Fabry-Perot fringes of in-situ 633 nm reflectivity; Fe(1 nm)/Mo(0.2 nm) on Al(10 nm), Ar/H2/C2H2 2000/400/6 sccm, 760 Torr
+# method: marker centroids from the 3044x2395 raster figure (digitize_puretzky2005.py); axes calibrated on frame lines + detected ticks (residuals in README.md)
+# each marker is one reflectivity minimum: first at 150 +/- 20 nm, then every 300 +/- 30 nm (arrested-growth SEM calibration, pp. 228-229); t = 0 when growth starts (C2H2 admitted at -22 s)
+# uncertainty: digitization +/- u_t_s, u_L_um (2 px of the raster); length calibration +/- 10 % (fringe increment); height only, no mass or density for these forests
+panel,temperature_C,marker,time_s,length_um,u_t_s,u_L_um
+a,575,filled_circle,42.32,0.4428,0.83,0.02
+a,575,filled_circle,65.35,0.7394,0.83,0.02
+a,575,filled_circle,90.32,1.039,0.83,0.02
+a,575,filled_circle,122.09,1.3373,0.83,0.02
+a,600,open_circle,12.99,0.1432,0.83,0.02
+a,600,open_circle,24.16,0.4431,0.83,0.02
+a,600,open_circle,32.41,0.7438,0.83,0.02
+a,600,open_circle,41.14,1.0388,0.83,0.02
+a,600,open_circle,58.84,1.6531,0.83,0.02
+a,600,open_circle,67.76,1.9358,0.83,0.02
+a,600,open_circle,76.54,2.2479,0.83,0.02
+a,600,open_circle,85.84,2.5439,0.83,0.02
+a,600,open_circle,95.33,2.8454,0.83,0.02
+a,600,open_circle,105.2,3.1427,0.83,0.02
+a,600,open_circle,115.15,3.44,0.83,0.02
+a,600,open_circle,125.55,3.7379,0.83,0.02
+a,600,open_circle,135.44,4.0408,0.83,0.02
+a,600,open_circle,146.04,4.3511,0.83,0.02
+a,600,open_circle,157.08,4.6492,0.83,0.02
+a,600,open_circle,179.65,5.247,0.83,0.02
+a,600,open_circle,191.24,5.5459,0.83,0.02
+a,600,open_circle,202.96,5.8409,0.83,0.02
+a,600,open_circle,216.09,6.1394,0.83,0.02
+a,600,open_circle,228.68,6.4389,0.83,0.02
+a,600,open_circle,242.96,6.7386,0.83,0.02
+a,600,open_circle,259.06,7.0471,0.83,0.02
+a,600,open_circle,275.6,7.3455,0.83,0.02
+a,600,open_circle,292.76,7.6484,0.83,0.02
+a,600,open_circle,312.57,7.9464,0.83,0.02
+a,600,open_circle,335.79,8.2411,0.83,0.02
+a,600,open_circle,368.31,8.5414,0.83,0.02
+a,600,open_circle,405.83,8.8463,0.83,0.02
