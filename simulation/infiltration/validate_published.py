@@ -197,6 +197,61 @@ def case_v2() -> dict:
             "pass": bool(all(r["max_rel_diff_vs_currier_closed_form"] < 5e-3 for r in rows))}
 
 
+# ---- Case V3: Song 2011, Si LPCVD depth profile in a 400 um BYU forest -------------------------------
+# Run 10 dataset ../validation-data/infiltration/song2011_si_infiltration_depth_profile.csv (Fig. 2.10,
+# dissertation p. 29): coated diameter 48 nm at the top to 40 nm at the bottom after SiH4 20 sccm,
+# 150 mTorr, 530 C, 40 min; MWCNTs 8-10 nm, spacing 100-150 nm (p. 30). The top diameter fixes k_s
+# (as for V1); the test is the depth profile, which only the transport and the geometry set.
+SONG = {"T_K": 530.0 + 273.15, "P_Pa": 0.150 * 133.322, "t_end_s": 40 * 60.0, "H": 400e-6, "d_top_nm": 48.0}
+
+
+def song_data() -> tuple[np.ndarray, np.ndarray]:
+    path = HERE.parent / "validation-data" / "infiltration" / "song2011_si_infiltration_depth_profile.csv"
+    rows = [ln.strip().split(",") for ln in open(path) if not ln.startswith("#")][1:]
+    depth = np.array([float(r[0]) for r in rows]) * 1e-6
+    dia = np.array([float(r[1]) for r in rows]) * 1e-9
+    return depth, dia
+
+
+def song_run(spacing: float, d0: float, order: float, k: float, N: int = 80):
+    m_line = 2100.0 * math.pi / 4 * (d0**2 - (d0 / 2) ** 2)
+    n = 2.0 / (math.sqrt(3.0) * spacing**2)
+    f = cm.Forest(H=SONG["H"], d_out=d0, d_in=d0 / 2, rho_f=n * m_line, rho_wall=2100.0, arrangement="hex")
+    p = cm.Process(T=SONG["T_K"], P=SONG["P_Pa"], x={"SIH4": 1.0},
+                   kinetics={"SIH4": cm.Kinetics(k, 0.0, SONG["T_K"], order=order)}, delta_bl=5e-3,
+                   rho_pyc=SI["rho_si"], M_dep=SI["M_si"])
+    nm = cm.Numerics(N=N, grade=10.0, t_end=SONG["t_end_s"], n_out=41, rtol=1e-7)
+    res = cm.simulate(f, p, nm)
+    zc = np.concatenate([[0.0], np.cumsum(res.w)])
+    zc = 0.5 * (zc[1:] + zc[:-1])
+    return f, res, zc
+
+
+def case_v3_song() -> dict:
+    from scipy.optimize import brentq
+    depth, dia = song_data()
+    rows = []
+    for spacing in (100e-9, 125e-9, 150e-9):
+        for d0 in (8e-9, 10e-9):
+            for order in (1.0, 0.5):
+                def top_err(lk):
+                    f, res, zc = song_run(spacing, d0, order, math.exp(lk))
+                    return 2 * res.r[-1][-1] * 1e9 - SONG["d_top_nm"]
+                lk = brentq(top_err, math.log(1e-6), math.log(1e-1), xtol=1e-4)
+                f, res, zc = song_run(spacing, d0, order, math.exp(lk))
+                d_model = 2 * np.interp(SONG["H"] - depth, zc, res.r[-1])
+                coat_ratio_model = (d_model[-1] - d0) / (d_model[0] - d0)
+                coat_ratio_meas = (dia[-1] - d0) / (dia[0] - d0)
+                rows.append({"spacing_nm": spacing * 1e9, "d0_nm": d0 * 1e9, "order": order, "k_s_m_s": math.exp(lk),
+                             "phi0": float(res.phi[0]), "phi_end": float(res.phi[-1]),
+                             "rms_nm": float(np.sqrt(np.mean((d_model - dia) ** 2)) * 1e9),
+                             "d_bottom_model_nm": float(d_model[-1] * 1e9), "d_bottom_measured_nm": float(dia[-1] * 1e9),
+                             "coating_bottom_over_top_model": float(coat_ratio_model),
+                             "coating_bottom_over_top_measured": float(coat_ratio_meas),
+                             "d_model_nm": (d_model * 1e9).round(2).tolist()})
+    return {"depth_um": (depth * 1e6).tolist(), "d_measured_nm": (dia * 1e9).tolist(), "rows": rows}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=HERE / "out")
