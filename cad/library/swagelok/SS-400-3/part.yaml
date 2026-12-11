@@ -16,10 +16,36 @@ used_in:
 units: mm
 frame: Run along X (port a at -X, b at +X), branch c along +Z, body flats normal to Y; origin at the body center.
 vendor_cad:
-  terms: 'No vendor STEP: Swagelok serves its 2D/3D CAD through TraceParts (swagelok.navigator.traceparts.com, named
-    on every product page), which needs an account to download, and runs never sign in. The catalog drawings and
-    product photos are Swagelok''s copyright: read and rendered in /tmp only, never committed.'
-  files: []
+  terms: 'Swagelok''s CAD from TraceParts (the Swagelok Company catalog on traceparts.com; STEP AP214 from the part
+    page''s ''CAD models'' list), which needs a traceparts.com sign-in. TraceParts'' General Terms and Conditions
+    of Use (last update June 10, 2026), section 5: ''Users may only use the Data for the purposes of computer-aided
+    design or viewing data. Unless Users have received prior written consent from TraceParts, they may not: i) distribute
+    the Data as part of an external service, or ii) copy or post the Data on a website, or iii) distribute the Data
+    on any storage medium whatsoever, or iv) use the Data with the aim of competing with the Website service.''
+    So the file is used for fit and fidelity checks only: never committed, published or rendered.'
+  cache_note: 'Downloaded 2026-12-11 (issue 50) in a headed browser signed in with Sterling''s traceparts.com account,
+    and handed to Sterling encrypted (release vendor-cad-traceparts-20261211) for the private cnt-vendor-cad repo;
+    until it is there, a fresh run has no copy and build(''auto'') keeps the reconstruction. Cached in cad/vendor-cache/
+    for fit and fidelity checks only: never committed, published or rendered; renders and exports use the reconstruction
+    (libcad, CNT_VENDOR_CAD).'
+  files:
+  - file: ss-400-3.stp
+    sha256: eefa270501e1d9d00066106880ec88373083c130e44b9e6e00abc03a34f4483b
+    fidelity_only: 'simplified envelope: one solid (nut fused to the body), no ferrules, thread form or nut cavity,
+      and the tube sockets line-to-line at the tube OD, so a tube in them would touch along its length'
+    to_part_frame:
+      rotate:
+      - axis:
+        - 1
+        - 0
+        - 0
+        deg: 180
+      translate:
+      - -26.924
+      - 0.0
+      - 0.0
+    build_kwargs:
+      nut: cad
 drawing:
   url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
   note: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings
@@ -41,6 +67,12 @@ sources:
   url: https://www.idealvac.com/files/images/Swagelok-Tee-Union-1.jpg
   gives: a silhouette check (supplementary view below); the nut-scale scan fits 1/4 in. proportions, not 1/2 in.
   confidence: low to medium
+- what: 'Swagelok''s STEP of SS-400-3 (TraceParts, Swagelok Company catalog, STEP AP214; issue 50). Cached for checks
+    only, never committed: see vendor_cad'
+  url: https://www.traceparts.com/en/product/swagelok-company-union-tee-fractional-ss4003?CatalogPath=SWAGELOK_1244912171%3ASWAGELOK_COMPANY.070.130.010&Product=90-14122021-064789
+  gives: the arm end faces, the thread relief and lead-in, and a CAD-true nut (hex 0.064 mm under the catalog's);
+    a simplified envelope otherwise (no ferrules or thread form, tube socket line-to-line)
+  confidence: high
 - what: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings, dimension tables
     pp. 14-57
   url: https://www.swagelok.com/downloads/webcatalogs/en/ms-01-140.pdf
@@ -120,10 +152,28 @@ reconstruction:
   sd_mm: 0.0
   source: MS-01-140 p. 40, 1/2 in.
   confidence: high
-- feature: center to each arm's end face; inner fillet radius
-  value_mm: 8.3; 1.5
+- feature: center to each arm's end face
+  value_mm: 9.144
+  sd_mm: 0.0
+  source: Swagelok's STEP via TraceParts (issue 50; the p. 40 art read 8.3 +-0.3)
+  confidence: high
+- feature: inner fillet radius
+  value_mm: 1.5
   sd_mm: 0.3
-  source: p. 40 art (section fit below)
+  source: p. 40 art (section fit below); the STEP draws sharp corners
+  confidence: medium
+- feature: thread relief radius, to the tube stop's plane; 45 deg thread lead-in from there
+  value_mm: 4.477
+  sd_mm: 0.0
+  source: Swagelok's STEP via TraceParts (issue 50; the shared joint's p. 17 art reading is 4.65, to 0.98 behind
+    the stop)
+  confidence: high
+- feature: 'nut across flats: 9/16 in. in the default (catalog SS-402-1 G); the file''s in the CAD-true variant
+    drawing(nut=''cad'')'
+  value_mm: 14.2875; 14.224
+  sd_mm: 0.0
+  source: MS-01-140 (SS-402-1 G); Swagelok's STEP via TraceParts, whose hex is 0.064 mm smaller and whose collar
+    matches its hex (issue 50)
   confidence: high
 - feature: branch bore ends at the run's axis (far wall solid)
   value_mm: '-'
@@ -203,7 +253,7 @@ validation:
     outline_rms_mm: 0.212
     outline_p95_mm: 0.4
     note: 'residual: the thread rings'' phase against the art''s drawn threads and the art''s 0.4 mm narrower run
-      bore'
+      bore. Fitted with the 8.3 mm arms read from this art, before issue 50 took 9.144 from Swagelok''s STEP'
   - id: distributor photo Swagelok-Tee-Union-1 (supplementary)
     kind: stock photo on the SS-400-3 product page, front view with the branch down; size not stated
     image_px:
@@ -302,11 +352,11 @@ datums:
         - 0.0
         - 0.0
       body_face:
-      - -8.3
+      - -9.144
       - 0.0
       - 0.0
-      gap_finger_tight: 5.924
-      gap_made_up: 4.3365
+      gap_finger_tight: 5.08
+      gap_made_up: 3.4925
       makeup_advance: 1.5875
       thread_engagement:
         finger_tight: 5.46
@@ -337,11 +387,11 @@ datums:
         - 0.0
         - 0.0
       body_face:
-      - 8.3
+      - 9.144
       - 0.0
       - 0.0
-      gap_finger_tight: 5.924
-      gap_made_up: 4.3365
+      gap_finger_tight: 5.08
+      gap_made_up: 3.4925
       makeup_advance: 1.5875
       thread_engagement:
         finger_tight: 5.46
@@ -374,9 +424,9 @@ datums:
       body_face:
       - 0.0
       - 0.0
-      - 8.3
-      gap_finger_tight: 5.924
-      gap_made_up: 4.3365
+      - 9.144
+      gap_finger_tight: 5.08
+      gap_made_up: 3.4925
       makeup_advance: 1.5875
       thread_engagement:
         finger_tight: 5.46
@@ -519,6 +569,111 @@ fidelity:
     measure: {value: 6.35}
     note: the fitting holds no tube; its socket is drawn 0.05 mm per side over the tube OD (_swagelok.py CLR), so
       this is the model's stated tube size, not a measurement
+  exceptions:
+  - gates:
+    - mating
+    - surface
+    kinds:
+    - cylinder
+    d_range:
+    - 6.3
+    - 6.4
+    face_types:
+    - cylinder
+    regions:
+    - - 11.69
+      - 26.93
+      - -3.3
+      - 3.3
+      - -3.3
+      - 3.3
+    - - -26.93
+      - -11.69
+      - -3.3
+      - 3.3
+      - -3.3
+      - 3.3
+    - - -3.3
+      - 3.3
+      - -3.3
+      - 3.3
+      - 11.69
+      - 26.93
+    what: tube sockets
+    kind: file detail
+    reason: the file's socket is one line-to-line bore at the tube OD from the stop to the nut's back face; the
+      library keeps 0.05 mm radial clearance in every tube bore (CLR, so a tube never overlaps its fitting), and
+      the fitting's camming mouth ahead of the front ferrule (0.15 mm), the gap between the ferrules (0.19 mm),
+      the nut's back bore (0.085 mm) and its entry chamfer (0.44 mm at the back face) are internal
+  - gates:
+    - mating
+    - surface
+    kinds:
+    - cylinder
+    d_range:
+    - 11.0
+    - 11.2
+    face_types:
+    - cylinder
+    - cone
+    regions:
+    - - 12.6
+      - 14.23
+      - -5.7
+      - 5.7
+      - -5.7
+      - 5.7
+    - - -14.23
+      - -12.6
+      - -5.7
+      - 5.7
+      - -5.7
+      - 5.7
+    - - -5.7
+      - 5.7
+      - -5.7
+      - 5.7
+      - 12.6
+      - 14.23
+    what: 7/16-20 body threads
+    kind: cosmetic
+    reason: the file draws each thread as a plain cylinder at the basic major diameter (7/16 in.) ending in its
+      45 deg lead-in; ours draws 60 deg rings at the UNF-2A major (11.05 mm), so the file's cylinder sits up to
+      0.50 mm off our flanks
+  - gates:
+    - surface
+    face_types:
+    - plane
+    regions:
+    - - 6.3
+      - 7.0
+      - -6.4
+      - 6.4
+      - 6.3
+      - 7.0
+    - - -7.0
+      - -6.3
+      - -6.4
+      - 6.4
+      - 6.3
+      - 7.0
+    what: inside corners between the arms
+    kind: file vs drawing
+    reason: MS-01-140's p. 40 art shows the tee's inside corners rounded (read as 1.5 mm, which the model draws);
+      the file draws them sharp, so its faces run up to 0.62 mm into our round, within 0.6 mm of each corner
+  - gates:
+    - surface
+    near_edges: 0.3
+    what: edge breaks
+    kind: cosmetic
+    reason: ours has 0.4 mm chamfers on the body's edges and arm ends and on the nut's back, and the nut's entry
+      chamfer; the file's edges are sharp (up to 0.46 mm off where three chamfers meet, within 0.25 mm of an edge)
+  - gates:
+    - volume
+    what: internal detail
+    kind: file detail
+    reason: the file is one solid with no ferrules, thread form or nut cavity (raw -6.0 %); with each port's joint
+      zone filled in both shapes the volumes agree within 0.12 % (tight_gates, issue 50)
 fidelity_summary:
   compared_to: Swagelok MS-01-140 rev AJ (February 2026), Gaugeable Tube Fittings and Adapter Fittings
   source_used: drawing
@@ -526,3 +681,115 @@ fidelity_summary:
 not_faithful: internal flow passages and poppet or element not drawn (bores only); threads drawn as 60 deg rings,
   not helices; ferrules shown undeformed when made up (trimmed by the nut's advance)
 render: render.png (cad/library/swagelok/_write_yaml.py --render)
+fidelity_note: 'Swagelok''s STEP (TraceParts, issue 50) is a simplified envelope: one solid with the nut fused to
+  the body, no ferrules, thread form or nut cavity, and line-to-line tube sockets. Compared with drawing(nut=''cad'')
+  (the file''s nut, 0.064 mm smaller across flats; the catalog''s 9/16 in. hex is the default), the box, port axes,
+  tube stops, flow bore, thread relief, body flats and nut flats agree within 0.001 mm; the tube sockets differ
+  by the library''s 0.05 mm tube clearance, and the volume by the internal detail the file leaves out (within 0.12
+  % with each joint zone filled in both). At issue 48''s gates (check_fidelity.py) it is explained: every miss is
+  one of fidelity.exceptions (tube sockets, threads, the inside corners the catalog art rounds, edge breaks, the
+  internal volume). tight_gates keeps the hand check that came first.'
+tight_gates:
+  by: 'scripts/traceparts/tight_gates.py: issue 48''s targets applied by hand (issue 50, 2026-12-11), before issue
+    48''s scripts merged'
+  targets: mating features 0.025 mm in radius and 0.05 mm in position; every box length within 0.1 mm or 0.1 %;
+    surface max 0.1 mm on mating faces; volume 0.5 %
+  compared: build('drawing', nut='cad') against ss-400-3.stp (vendor_cad.files, build_kwargs)
+  results:
+    box_mm:
+      lengths:
+      - 0.0
+      - -0.0
+      - -0.0
+      faces_max: 0.0
+      pass: true
+    mating_mm:
+      port_axes_and_tube_stops: 0.0
+      flow_bore_radius: 0.0
+      thread_relief_radius: 0.0003
+      nut_collar_radius: 0.0
+      tube_socket_radius: 0.05
+      thread_major_radius: -0.031
+      worst: 0.0003 outside the exceptions; 0.050 at the tube sockets (exception)
+    surface_mm:
+      near_edge_excluded_mm: 0.6
+      points: 572096
+      tube_stops_max: 0.0
+      body_flats_max_away: 0.0
+      nut_flats_max: 0.0
+      nut_back_faces_max_away: 0.0
+      tube_sockets_max_away: 0.194
+      tube_sockets_rms_away: 0.062
+      mating_rms_away: 0.034
+      near_edges_max: 0.443
+      all_faces_max: 0.621
+      all_faces_rms: 0.076
+    volume_pct:
+      raw: -6.017
+      envelope: -0.116
+      envelope_how: each port's joint zone (stop to nut back face, tube OD to the nut thread's major radius) filled
+        in both shapes
+  default_variant:
+    what: 'build(''drawing''): the catalog''s 9/16 in. nut, which the assembly uses'
+    box_lengths_mm:
+    - 0.0
+    - 0.064
+    - 0.037
+    nut_flats_max_mm: 0.032
+    nut_collar_radius_mm: 0.048
+    envelope_volume_pct: 0.78
+  fixed:
+  - 'arm end faces 0.844 mm farther from the center (the p. 40 art''s reading was short): body flats max 0.99 mm
+    -> 0.000 away from edges'
+  - thread relief radius 0.173 mm smaller, the relief run to the stop's plane and a 45 deg lead-in (was a thread
+    from 0.98 mm behind it)
+  - 'to_part_frame: the run axis on the file''s (translate z 0, not the box-centering 0.018)'
+  - CAD-true nut variant (nut='cad', NUT_CAD in _swagelok.py) for the file's hex, 0.064 mm smaller across flats
+  exceptions:
+  - gates:
+    - mating
+    - surface
+    kinds:
+    - cylinder
+    d_range:
+    - 6.3
+    - 6.4
+    what: tube sockets
+    kind: file detail
+    reason: the file's socket is one line-to-line bore at the tube OD from the stop to the nut's back face; the
+      library keeps 0.05 mm radial clearance in every tube bore (CLR, so a tube never overlaps its fitting), and
+      the fitting's camming mouth ahead of the front ferrule (0.15 mm), the gap between the ferrules (0.19 mm) and
+      the nut's back bore (0.085 mm) are internal
+  - gates:
+    - mating
+    kinds:
+    - cylinder
+    d_range:
+    - 11.0
+    - 11.2
+    what: thread major diameter
+    kind: cosmetic
+    reason: the file draws the 7/16-20 thread as a plain cylinder at the basic major diameter (7/16 in.); ours draws
+      60 deg rings at the UNF-2A major (11.05 mm)
+  - gates:
+    - surface
+    near_edges: 0.6
+    what: edge breaks
+    kind: cosmetic
+    reason: ours has 0.4 mm chamfers on the body arms and the nut's back, and the nut's entry chamfer; the file's
+      edges are sharp (up to 0.44 mm within 0.6 mm of an edge)
+  - gates:
+    - volume
+    what: internal detail
+    kind: file detail
+    reason: the file is one solid with no ferrules, thread form or nut cavity (raw -6.0 %); with each port's joint
+      zone filled in both shapes the volumes agree within 0.12 %
+  - gates:
+    - envelope
+    - mating
+    - surface
+    what: nut size (default variant only)
+    kind: file vs drawing
+    reason: MS-01-140 gives SS-402-1 a 9/16 in. hex (G); the file's hex is 0.064 mm smaller across flats, its collar
+      matches its hex and its chamfers are shorter. The default keeps the catalog (0.032 mm per flat, 0.064 mm in
+      the box), and the checks compare the CAD-true variant

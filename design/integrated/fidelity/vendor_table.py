@@ -2,11 +2,12 @@
 Needs the private vendor cache only to make the JSON files:
 
     python cad/library/check_fidelity.py --all-cached --with-default --json /tmp/fidelity.json
-    python design/integrated/fidelity/vendor_table.py /tmp/fidelity*.json [--before /tmp/before*.json]
+    python design/integrated/fidelity/vendor_table.py /tmp/fidelity*.json --before design/integrated/fidelity/before_issue48.json
 
 --before adds each part's status and worst numbers from an earlier run of the same gates (the "before" of a fixing
-pass). The table carries differences only, never the maker's sizes. The hand readings of the earlier 1 % pass (PR 40,
-issue 45) stay in vendor_notes.json.
+pass). before_issue48.json keeps issue 48's: the models as they stood before its fixes, and SS-400-3 as PR 53 left it
+(issue 50), before its hand-checked exceptions were written as fidelity.exceptions. The table carries differences
+only, never the maker's sizes. The hand readings of the earlier 1 % pass (PR 40, issue 45) stay in vendor_notes.json.
 """
 import json
 import sys
@@ -50,6 +51,7 @@ USED.update({f"kurt-j-lesker/{k}": v for k, v in {   # issue 45: Lesker's VacuCA
  "QF50-200-C": "mechanical in-situ probe", "QF50-200-SRV": "mechanical in-situ probe", "QF50-200-T": "mechanical in-situ probe",
  "QF50XQF40": "mechanical in-situ probe", "QF63-SAVR": "growth G37", "RF450X275": "growth G18", "SE024D3XX": "growth G41",
  "VPZL-275Q": "in-situ C10", "VPZL-450": "growth G17", "VZCUA38": "in-situ C13"}.items()})
+USED["swagelok/SS-400-3"] = "growth G52"   # issue 50: Swagelok's STEP from TraceParts
 
 
 def f(x, nd=3):
@@ -96,9 +98,13 @@ out = ["# Vendor CAD against our reconstructions, at hundredths of a millimeter 
  "of complex products (power supplies, PLC modules, sensors) fail the surface and volume gates on purpose; their",
  "`fidelity_note` says what is faithful. The vendor files are never committed, published or rendered; this table gives",
  "only the differences. The hand readings of the earlier 1 % pass (PR 40, issue 45) are in `vendor_notes.json`.",
- "", "Re-run (needs the private cache):", "", "```bash",
+ "Swagelok's SS-400-3 STEP came from TraceParts signed in (issue 50) and reaches the private cache the way the Lesker",
+ "files did (release `vendor-cad-traceparts-20261211`, encrypted). It was first checked at these gates by hand",
+ "(`scripts/traceparts/tight_gates.py`, the `tight_gates` block of its `part.yaml`); its row here is the scripted check.",
+ "", "Re-run (needs the private cache; the Before column is `before_issue48.json`, from issue 48's run of the same gates):",
+ "", "```bash",
  "/tmp/cadvenv/bin/python cad/library/check_fidelity.py --all-cached --with-default --json /tmp/fidelity.json",
- "/tmp/cadvenv/bin/python design/integrated/fidelity/vendor_table.py /tmp/fidelity.json [--before /tmp/before*.json]",
+ "/tmp/cadvenv/bin/python design/integrated/fidelity/vendor_table.py /tmp/fidelity.json --before design/integrated/fidelity/before_issue48.json",
  "```", ""]
 head = ["Part", "Used in", "Status", "Worst mating (mm)", "Mating matched", "Envelope worst (mm)",
         "Surface max, mating / elsewhere (mm)", "Surface RMS (mm)", "Volume (%)", "Variant", "Misses or exceptions"]

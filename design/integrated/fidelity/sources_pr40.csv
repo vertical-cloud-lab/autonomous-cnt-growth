@@ -36,7 +36,7 @@ Growth,mks-instruments/0248D-10000SV,D,pr40-r13 manual figure and fitted photos 
 Growth,kurt-j-lesker/QF40-150-C,C,pr40-r12 shared: KF standard and Lesker spec page; checked against Lesker's 3D view,0.183,"part.yaml: +- of fitted dimensions and fidelity rows (n=4+3, max 2.71)"
 Growth,kurt-j-lesker/QF40-150-SRV,C,pr40-r12 shared: KF standard and Lesker spec page; checked against Lesker's 3D view,0.0261,"part.yaml: +- of fitted dimensions and fidelity rows (n=5+4, max 0.95)"
 Growth,kurt-j-lesker/HBS25028138,C,pr40-r11 shared: ASME B18.2 and Lesker page; checked against Lesker's 3D view,0.0787,"part.yaml: +- of fitted dimensions (n=3+0, max 0.21)"
-Growth,swagelok/SS-400-3,D,pr40-r14 Swagelok catalog drawing MS-01-140; cutaways and photos,0,"part.yaml: fidelity rows (n=0+3, max 0.00)"
+Growth,swagelok/SS-400-3,C,"i50 checked against Swagelok's STEP (TraceParts, cached privately; arms and thread relief fixed from it, tight gates in part.yaml); Swagelok catalog drawing MS-01-140, cutaways and photos (pr40-r14)",0,"part.yaml: fidelity rows (n=0+3, max 0.00)"
 Growth,swagelok/SS-400-4,D,pr40-r14 Swagelok catalog drawing; cutaways and photos,0,"part.yaml: fidelity rows (n=0+3, max 0.00)"
 Growth,swagelok/SS-400-61,D,pr40-r14 Swagelok catalog drawing; cutaways and photos,0,"part.yaml: fidelity rows (n=0+2, max 0.00)"
 Growth,swagelok/SS-400-1-2,D,pr40-r14 Swagelok catalog drawing; cutaways and photos,0.02,"part.yaml: fidelity rows (n=0+2, max 0.04)"

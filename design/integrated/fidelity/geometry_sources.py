@@ -9,7 +9,8 @@ Class (one per part number):
 Each entry: <library folder or 'nofolder:<PN>'> <class> <run tag> <basis>. Run tags: r1..r9 are the 2026-12-10
 fidelity rounds (PR 38); pr40-r1..pr40-r18 are the 18 reconstruction runs of PR 40; pr40-int marks the 19
 parts whose maker's STEP (IGES for the Omron) is now cached privately in cnt-vendor-cad and was compared with
-the reconstruction in the PR 40 integration pass (the run that drew the part is named after the semicolon).
+the reconstruction in the PR 40 integration pass (the run that drew the part is named after the semicolon); i50 marks
+a part whose maker's STEP came from TraceParts in issue 50 and was compared at issue 48's tight gates by hand.
 '(option)' marks qty-0 options.
 
 Fit uncertainty per part (fit_uncertainty_pct in sources_pr40.csv): the median of every relative
@@ -79,7 +80,7 @@ mks-instruments/0248D-10000SV D pr40-r13 manual figure and fitted photos (option
 kurt-j-lesker/QF40-150-C C pr40-r12 shared: KF standard and Lesker spec page; checked against Lesker's 3D view
 kurt-j-lesker/QF40-150-SRV C pr40-r12 shared: KF standard and Lesker spec page; checked against Lesker's 3D view
 kurt-j-lesker/HBS25028138 C pr40-r11 shared: ASME B18.2 and Lesker page; checked against Lesker's 3D view
-swagelok/SS-400-3 D pr40-r14 Swagelok catalog drawing MS-01-140; cutaways and photos
+swagelok/SS-400-3 C i50 checked against Swagelok's STEP (TraceParts, cached privately; arms and thread relief fixed from it, tight gates in part.yaml); Swagelok catalog drawing MS-01-140, cutaways and photos (pr40-r14)
 swagelok/SS-400-4 D pr40-r14 Swagelok catalog drawing; cutaways and photos
 swagelok/SS-400-61 D pr40-r14 Swagelok catalog drawing; cutaways and photos
 swagelok/SS-400-1-2 D pr40-r14 Swagelok catalog drawing; cutaways and photos

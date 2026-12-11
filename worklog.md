@@ -12,7 +12,7 @@ release notes).
   elsewhere; volume 0.5 %), re-run every cached vendor file, fix what misses, check the parts with no vendor CAD
   dimension by dimension, and carry the changes downstream.
 - **State:** done for this run; every reading, exception and CAD-true variant is agent-proposed and waits for
-  Sterling (DEC-987).
+  Sterling (DEC-988).
 - **Gates and tools:** `cad/library/fidelity_gates.py` holds the gates, the exception format
   (`fidelity.exceptions` in part.yaml: gates, region, face types, what, kind, reason) and the measurements both
   checkers share: a feature census (cylinders, knife edges, datum planes), exact point-to-surface distances with libigl
@@ -23,7 +23,7 @@ release notes).
 - **Vendor files:** all 111 cached vendor files (Lesker, Thorlabs, McMaster-Carr, Edmund, Accu-Glass, AutomationDirect, MEAN WELL, Banner, Robotiq, Agilent, Omron and the rest) re-run at the new gates: 9 passed and 102 failed before; now 31 pass, 31 are explained by listed exceptions and 49 fail, each with a note saying what matches (mostly envelope models of complex products, the cast KF clamps and the valve bodies). The files that contradict their own drawings (QF50XQF40, QF40-150-C, VZCUA38, C41411000, QF25-100-C, and CV0150SVQF's neck) keep the drawing as the default, which the assemblies use, and are compared with a CAD-true variant. The volume gate is skipped where the maker's file is surfaces only. Table: `design/integrated/fidelity/vendor_vs_reconstruction.md`.
 - **No vendor CAD:** all 87 library parts with no 3D vendor file are checked dimension by dimension by `check_dimensions.py` (962 dimensions, each at the drawing's tolerance or 0.05 mm, with its source in part.yaml): 70 pass, 17 fail, each a conflict between two of the maker's sources or between a published figure and the evidence the model was fitted to, noted in its part.yaml.
 - **Downstream:** one full `check_all.py` run (18:50 to 20:15 UTC, while the last fixes landed) passed every BOM, trace, interface, safety-calculation, bibliography and memo-quote check and the in-situ, mechanical, robotics and safety CAD checks. What the tighter parts changed in the assemblies, each fixed and re-checked: the DIN rail profile turned right way up, so the growth controls' devices take it out of their backs (they had overlapped the rail by 6 to 636 mm3); the leveling mount's hex top 0.5 mm lower, so 6.0 mm of exposed stem keeps the legs at 677.5 mm, on McMaster's cut step; the in-situ BA2 base screw seats on the measured 6.858 mm counterbore floor, and the PH6's spring plunger is an engaged joint in the model and an allowed contact in the assembly replay; the 9D-K40's jackscrew holes clear the PEEK cable in the mechanical model; the safety panel takes the 105 mm WMZT2C10, the duct screws go through the ducts' base slots (BOM E827's placement list), and the enclosure hangs on its feet, 5.461 mm off the wall, in the safety layout and the integrated animation. Regenerated: the safety, in-situ, mechanical and growth outputs and the renders of the six library parts that changed visibly; manifests of renders that still stand say why. `bom/rollup.py --check` passes. Still failing on purpose: the growth assembly's step 3 (LabJack T7, below) and `design/integrated/out` (the video, below).
-- **Unsure / for Sterling:** every exception, reading and CAD-true variant is agent-proposed (DEC-987). To
+- **Unsure / for Sterling:** every exception, reading and CAD-true variant is agent-proposed (DEC-988). To
   review first: the 5537T536 exception (its STEP draws each T-nut's spring strip uncompressed, curling 2.7 mm past
   the slot floor, so the strips are left out); DN-T12-A, whose passing model (850 coordinates traced from
   AutomationDirect's STEP) was left out as close to a copy of reserved geometry; the LabJack T7's keyhole mount, which
@@ -35,6 +35,114 @@ release notes).
   their notes in the vendor table; the subsystem screening reports (mechanical and safety `library_fidelity.md`,
   robotics `fidelity.md`) still use their own 2 % box check.
 - **Time:** agent about 6 h (one session plus six sub-agents in worktrees); person 0 h.
+
+## 2026-12-11: Used-market sourcing through the lab Pi, issue 52 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48816352862))
+
+- **Asked for:** [issue 52](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/52): used, surplus
+  and refurbished alternatives for the expensive and long-lead BOM items, searched through the lab Pi with headed
+  Chrome and plain automation; no sign-ins, bids, offers, messages or carts; safety-critical sensing stays new;
+  `bom/bom.csv` untouched because the issue 51 audit is rewriting it.
+- **State:** done; every ranking and recommendation is agent-proposed. Nothing was bought, offered or asked of any
+  seller.
+- **How:** `rig.sh check` first (exit network AS6510, Brigham Young University). Chrome driven over CDP with
+  Playwright: plain loads, typing and scrolling, one shared pace per site. The lead searched robotics while three
+  helper agents searched growth and vacuum, gas and safety, and characterization and testing through the same
+  browser. 307 page loads, 15:44 to 16:37 UTC, plus a university and government surplus round at 17:07 to 17:13.
+- **Blocks:** eBay returned a 403 error page at 15:44, so eBay listings were read through search snippets and
+  PicClick; BidSpotter showed a bot check at 15:55, so the MiR250 auction catalog is unread. Two false positives
+  (LabX's footer text, Google result snippets) were checked on the screenshot and cleared, and the detector was
+  narrowed.
+- **Outputs:** `sourcing/2026-12-11-used-market.md`, `sourcing/used-candidates.csv` (145 rows),
+  `sourcing/used_savings.py` and 42 listing crops in `sourcing/img/2026-12-11/` (seller names covered, no contact
+  details).
+- **Found:** rank-1 used candidates could save $16,468 to $21,561 against the BOM's new prices on lines marked
+  `consider`, and a further $22,857 to $39,183 where an open question decides (mostly a used UR10e arm on a new
+  MiR250, and a HEPA balance enclosure instead of the XPert Nano). Several BOM new prices look off (Hand-E high;
+  MiR Charge, MiR250 and XPert Nano low); the list is in the report for issue 51.
+- **Working decisions (agent-proposed):** spec match and evidence rank before price; savings count only each
+  line's rank-1 `consider` or `check-first` candidate, options excluded; recalibration adders are estimates (Alicat
+  $250 plus $136 for supply and cable, Transducer Techniques $200, Vaisala $600); SF13, SF16, SF1, G86, G87 and G56
+  stay new.
+- **For Sterling:** open any eBay listing by hand before relying on it; the seller questions in the report; whether
+  BYU purchasing and the MRI budget allow used items; whether MiR or Enabled Robotics will commission a customer's
+  UR arm on a new MiR250.
+## 2026-12-11: TraceParts vendor CAD signed in, SS-400-3 compared at the tight gates, issue 50 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48812118006))
+
+- **Asked for:** [issue 50](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/50): download vendor CAD
+  from TraceParts signed in with Sterling's new account, first the 13 Swagelok parts in `cad/library/MANUAL_DOWNLOADS.md`
+  and then every other wanted row, at the exact part number and the BOM's configuration; register the files in
+  `part.yaml`, check each part at issue 48's tight gates and fix what misses; hand the files to Sterling only as an
+  age-encrypted pre-release; stop at any MTCaptcha.
+- **State:** stopped early at TraceParts' captchas, as the issue asks; one file obtained and used. Every reading below is
+  agent-proposed and waits for Sterling.
+- **Browser:** the issue 45 method. Headed Chrome on Xvfb with its own profile in /tmp, through the CubXL Pi tunnel,
+  driven only by `xdotool`, with the page read from screenshots by OCR; no CDP, Playwright or stealth. Scripts and
+  lessons are in `scripts/traceparts/` (README). Signed in once with no captcha.
+- **Downloads and the two stops:**
+  - Swagelok SS-400-3: STEP AP214 at 15:24 UTC (a zip with `ss-400-3.stp` and a properties `.txt`).
+  - Swagelok SS-400-1-2: "The CAD file delivery of this product has failed" for AP214 and for AP242 (one try each).
+  - 15:30 UTC: an MTCaptcha in the download box on the third part. Not solved, not retried; downloads stopped.
+  - A search-only pass (no part pages, no downloads): 32 searches 23 to 41 s apart from 15:32 UTC. At 15:46 UTC
+    TraceParts showed "Temporarily unavailable" and then a site-wide "CheckPoint" captcha. Not solved, not retried; the
+    browser was closed and its signed-in profile deleted.
+  - The page counted "0 / 6 CAD downloads from limited catalogs, renews every 24 hours".
+- **On TraceParts at the exact part number:** Swagelok SS-400-3 (downloaded), SS-400-1-2 (delivery failed), 6LVV-DPS4-C,
+  6LVV-DPS4-O, SS-400-4, SS-400-61 and SS-400-9; IDEC FB1W-111Y, FB1W-111Z, HW1B-M1F10-S and XW1E-BV402M-R (only in
+  the RS Americas distributor catalog); Omega KMQIN-062U-24 (DwyerOmega catalog). **Not on TraceParts:** Swagelok
+  6LVV-DPLS4, 6LVV-DPS4-CM-2, SS-4C-1/3, SS-4FW-7, SS-CHS8-1/3 and SS-SS4; Agilent KASW025025; Macurco GD-6 and OX-6;
+  MKS 0248D-10000SV and AA01A13TGAS3B00000; Alicat's three MFCs; Transducer Techniques GSO-100 and GSO-1K; ER-FLEX,
+  MiR250 and MiR Charge 48V; McMaster 14035T22; MTI TQ25D1000. **Not checked:** MK2-M5 and OTF-1200X-S (page errors),
+  102746, G200X, DMA850 and TMA512 (the captcha). Each row of `MANUAL_DOWNLOADS.md` now says which.
+- **Handed over:** the pre-release `vendor-cad-traceparts-20261211` carries one asset, the tar of the download tree
+  (with `MANIFEST-traceparts.md`, the download and search logs) encrypted with age v1.3.2 to Sterling's key: sha256
+  `4d2f4bec6a8b49eb8df08f8f99f469ab01ee2bdf254f797aceaf4d82db3f3891` (276,744 bytes). Downloaded back and checked;
+  nothing unencrypted left the runner.
+- **Registered:** `swagelok/SS-400-3/part.yaml` lists `ss-400-3.stp` (sha256 `eefa2705...`), its `to_part_frame`,
+  `fidelity_only` (a simplified envelope: nut fused to the body, no ferrules or thread form, the tube socket at the tube
+  OD) and `build_kwargs: {nut: cad}`. The terms quote TraceParts' General Terms of Use, section 5.
+- **Fixed from the file** (the catalog gives none of these; they had come from catalog art):
+  - each arm's end face is 0.844 mm farther from the center (body flats: max 0.99 mm off, now 0.000 away from edges);
+  - the thread relief radius is 0.173 mm smaller, and the relief runs to the stop's plane with a 45 deg lead-in;
+  - `to_part_frame` keeps the run axis on the file's (translate z 0, not the box-centering 0.018 mm).
+  - The nut's hex differs from the catalog's 9/16 in. (0.064 mm smaller across flats), so the default keeps the catalog
+    and `build_kwargs` select a CAD-true variant (`nut='cad'`) for the checks, as issue 45 did for QF50XQF40 (DEC-987).
+  - `_swagelok.py`'s `port_body`, `nut` and `tube_port` take per-part options; the defaults leave the other parts as
+    they were.
+- **Found (CAD-true variant, `scripts/traceparts/tight_gates.py`, issue 48's targets by hand):** box lengths and faces
+  0.000 mm; port axes, tube stops, flow bore and nut collar 0.000 mm, thread relief 0.0003 mm; on the mating faces away
+  from edges (0.6 mm), stops, body flats, nut flats and nut back faces 0.000 mm. Exceptions, each with its reason in
+  `part.yaml`: the tube sockets (+0.050 mm, the library's tube clearance; surface max 0.194 mm, RMS 0.062 mm, from the
+  ferrule zone the file fills in), the thread major (-0.031 mm, cosmetic), edge breaks (up to 0.443 mm within 0.6 mm of
+  an edge) and the raw volume (-6.0 %, internal detail; -0.12 % with each joint zone filled in both). The default
+  variant differs by 0.064 mm in box Y and 0.032 mm per nut flat. `check_fidelity.py` passes and `check_mating.py`
+  matches 10 of 10; a made-up joint shows no solid overlaps.
+- **Records:** SS-400-3 is class C (i50) in `geometry_sources.py` and the fidelity README; `vendor_table.py` adds its
+  row and a section built from `part.yaml` `tight_gates`; `MANUAL_DOWNLOADS.md` section (a) and every wanted row.
+  The fidelity table was re-run over all 65 cached files: every earlier row reproduces, and SS-400-3 passes
+  (55 pass, 5 explained, 0 fail, 5 not compared).
+- **Outputs regenerated:** SS-400-3's reconstruction changed, so the growth model's STEP, report, renders and build-step
+  images and the integrated animation were regenerated as their manifests say (CNT_VENDOR_CAD=off). Only the two tee
+  groups changed in the growth report (25.3 to 25.7 and 16.8 to 17.1 cm3); the gas cut list, wrench access (80 nuts,
+  0 fail), parts list, ASSEMBLY.md and the motion check's results are unchanged. All twelve other Swagelok parts build
+  with identical volume and box on main and on this branch, and the in-situ and mechanical models load no Swagelok
+  part, so their manifests were rewritten with that reason. Running the three renders at once crashed VTK's shader
+  build once (`vtkSSAAPass`); the build-step images were re-run on their own.
+- **Checks:** `check_all.py` with the CadQuery venv passes on the final tree: trace, BOMs, the five models' CAD checks, the
+  growth and in-situ assembly replays, interfaces, vendors, safety, bibliography, memo quotes and all 19 manifests
+  (cntctl tests skipped: pytest, jsonschema and event-model aren't installed). The run before regenerating failed only
+  on robotics, because the venv lacked python-fcl (installed; every robotics check passes), and on seven stale manifests.
+- **Unsure / for Sterling:**
+  - TraceParts' terms say each account is for the person who registered it; this run used Sterling's account from CI,
+    as the issue asked. They also bar distributing the data "on any storage medium" without consent: the drop is
+    encrypted to Sterling alone, but he may want to delete the release once it is in `cnt-vendor-cad`.
+  - SS-400-4 (the union cross) still has the tee's old 8.3 mm arms from the art; its file (on TraceParts, not
+    downloaded) would confirm whether it shares the tee's 0.844 mm longer arms.
+  - The four IDEC parts are only in a distributor's catalog; check a file is IDEC's before relying on it.
+- **Next:** Sterling downloads and decrypts the release, adds SS-400-3 to `cnt-vendor-cad`, deletes the release; the
+  ten carried parts and SS-400-1-2 can be fetched by hand (a few per session) or by a later run; accept or change
+  DEC-987; once issue 48's scripts merge, re-run them on SS-400-3.
+- **Time:** agent about 4 h (30 min on TraceParts, the rest on fixes, checks, regenerated outputs and records); person
+  hands-on 0 h.
 
 ## 2026-12-11: Lesker VacuCAD files downloaded signed in and compared, issue 45 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48740349176))
 

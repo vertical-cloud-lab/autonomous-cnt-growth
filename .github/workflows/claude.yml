@@ -93,6 +93,14 @@ jobs:
       # "Vendor CAD". Never print it; never commit the downloaded files.
       LESKER_USERNAME: ${{ secrets.LESKER_USERNAME }}
       LESKER_PASSWORD: ${{ secrets.LESKER_PASSWORD }}
+      # TraceParts account (sterling.baird@byu.edu), the same way: vendor CAD
+      # (Swagelok and others hosted on TraceParts) for fit and fidelity checks only.
+      TRACEPARTS_USERNAME: ${{ secrets.TRACEPARTS_USERNAME }}
+      TRACEPARTS_PASSWORD: ${{ secrets.TRACEPARTS_PASSWORD }}
+      # MKS Instruments account (sterling.baird@byu.edu), the same way: CAD from mks.com
+      # product pages for fit and fidelity checks only.
+      MKS_USERNAME: ${{ secrets.MKS_USERNAME }}
+      MKS_PASSWORD: ${{ secrets.MKS_PASSWORD }}
       # Allow long-blocking foreground commands (e.g., Edison polling)
       BASH_DEFAULT_TIMEOUT_MS: "900000" # 15 min default per Bash call
       BASH_MAX_TIMEOUT_MS: "3600000" # 60 min ceiling per Bash call
@@ -1117,6 +1125,16 @@ jobs:
 
 
       # The only step that sees the ORC password.
+      # The Pi fallback for Box/OneDrive uploads (blocked-site-search skill). Before
+      # "Drop root access": the Tailscale action needs sudo.
+      - name: Connect to Tailscale
+        continue-on-error: true
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:rpi-5-des4
+
       - name: Connect to ORC
         env:
           BYU_HPC_USERNAME: ${{ secrets.BYU_HPC_USERNAME }}
@@ -1143,6 +1161,11 @@ jobs:
       # One token, as in this repo's other gated workflows, not the seat pool.
       - name: Run Claude Code
         uses: anthropics/claude-code-action@v1
+        env:
+          # Upload-only request links for the optional Box and OneDrive copies of
+          # encrypted ORC bundles (CLAUDE.md, ORC provenance). Read on the runner only.
+          BOX_ORC_UPLOAD_LINK: ${{ secrets.BOX_ORC_UPLOAD_LINK }}
+          ONEDRIVE_ORC_UPLOAD_LINK: ${{ secrets.ONEDRIVE_ORC_UPLOAD_LINK }}
         with:
           claude_code_oauth_token: ${{ secrets[format('CLAUDE_TOKEN_{0}', steps.pick.outputs.seat)] || secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # claude-code-action v1.0.273+ denies python, pip, node and other code-running
@@ -1162,6 +1185,129 @@ jobs:
             ${{ steps.select.outputs.primary_args }}
             --permission-mode bypassPermissions
             --thinking-display summarized
+
+      # Age-encrypted ORC bundles that `orc_mlip.sh fetch` left in
+      # $RUNNER_TEMP/orc-artifacts/ (simulation/mlip/orc/workflow-artifacts.yml).
+      # Only .age files go there; the weekly local archive task copies them to OneDrive.
+      - name: Upload ORC data slot 01
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-01
+          path: ${{ runner.temp }}/orc-artifacts/slot-01/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 02
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-02
+          path: ${{ runner.temp }}/orc-artifacts/slot-02/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 03
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-03
+          path: ${{ runner.temp }}/orc-artifacts/slot-03/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 04
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-04
+          path: ${{ runner.temp }}/orc-artifacts/slot-04/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 05
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-05
+          path: ${{ runner.temp }}/orc-artifacts/slot-05/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 06
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-06
+          path: ${{ runner.temp }}/orc-artifacts/slot-06/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 07
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-07
+          path: ${{ runner.temp }}/orc-artifacts/slot-07/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 08
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-08
+          path: ${{ runner.temp }}/orc-artifacts/slot-08/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 09
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-09
+          path: ${{ runner.temp }}/orc-artifacts/slot-09/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 10
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-10
+          path: ${{ runner.temp }}/orc-artifacts/slot-10/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 11
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-11
+          path: ${{ runner.temp }}/orc-artifacts/slot-11/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
+
+      - name: Upload ORC data slot 12
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orc-data-12
+          path: ${{ runner.temp }}/orc-artifacts/slot-12/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 90
 
       - name: Close the ORC connection
         if: always()
