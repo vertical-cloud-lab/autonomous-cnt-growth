@@ -25,8 +25,8 @@ from post_cell import read_xy, tracer_time, _tri  # noqa: E402
 
 FIG = HERE.parent / "figures"
 OUT = HERE / "out"
-PAL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]  # validated categorical order (dataviz validator)
-DASH = ["-", "--", "-.", (0, (5, 1.5, 1, 1.5, 1, 1.5)), ":"]    # second encoding besides color
+PAL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]  # validated categorical order (dataviz)
+DASH = ["-", "--", "-.", (0, (5, 1.5, 1, 1.5, 1, 1.5)), ":", (0, (8, 2))]  # second encoding besides color
 TEXT = "0.15"
 
 
