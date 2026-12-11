@@ -1,0 +1,15 @@
+Table 1 ReaxFF ﬁt for Fe parameters (rr o and rvdW in A˚ ;Dijand Dr e in kcal/mol; all the others are unitless)
+Atom rr o rvdW Dij acw
+Fe 1.9029 2.099 0.1181 10.8548 2.6084
+Bond Dr e pbe;1 povun;1 pbe;2 pbo;1 pbo;2
+Fe–Fe 41.4611 0.2931 0.2682 0.6294 -0.0512 6.8013
+For a deﬁnition of the parameters, see reference [25]
+Table 2 ReaxFF ﬁt for C/H/Fe bond parameters (Dr e and Dp e in kcal/mol, all the other parameters are unitless)
+Bond Dr e pbe;1 povun;1 pbe;2 pbo;1 pbo;2 pbo;3 pbo;4
+C–Fe 103.2582 0.8660 0.01 0.9651 -0.1399 4.3334 -0.35 15
+H–Fe 77.3903 0.4011 0.1228 0.6165 -0.1658 5.2955
+For a deﬁnition of the parameters, see reference [25]
+Table 3 ReaxFF ﬁt for C/H/Fe selected off diagonal bond parame-
+ters (Dij in kcal/mol, RvdW,rr o and rp o in A˚ , all the other parameters are
+unitless)
+Dij RvdW a rr o

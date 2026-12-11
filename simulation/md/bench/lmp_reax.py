@@ -62,7 +62,7 @@ def run(atoms, ffield: str, elements: list[str], relax: str = "none", fix_below:
     pbc = "p p p"
     cmds = [
         "units real", "atom_style charge", f"boundary {pbc}", f"read_data {data}",
-        "pair_style reaxff NULL checkqeq yes", f"pair_coeff * * {ffield} {' '.join(elements)}",
+        "pair_style reaxff NULL checkqeq yes safezone 3.0 mincap 400 minhbonds 150", f"pair_coeff * * {ffield} {' '.join(elements)}",
         f"fix qeq all qeq/reaxff 1 0.0 10.0 {qeq_tol} reaxff", "neighbor 2.0 bin",
         "neigh_modify every 1 delay 0 check yes", "thermo_style custom step pe press vol",
     ]

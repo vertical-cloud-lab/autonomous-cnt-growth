@@ -1,0 +1,36 @@
+{
+ "label": "islam2016",
+ "ffield": "/home/runner/work/run8/simulation/md/ffields/files/ffield.reax.2016X5.CHFe",
+ "a0": 2.8498479315785246,
+ "partial": true,
+ "results": {
+  "C_migration_path": [
+   {
+    "y_frac": 0.5,
+    "E_vs_graphite_eV": 0.6148204065419245,
+    "dE_eV": 0.0
+   },
+   {
+    "y_frac": 0.4375,
+    "E_vs_graphite_eV": 0.9848063729280634,
+    "dE_eV": 0.3699859663861389
+   },
+   {
+    "y_frac": 0.375,
+    "E_vs_graphite_eV": 1.008854907459921,
+    "dE_eV": 0.3940345009179964
+   },
+   {
+    "y_frac": 0.3125,
+    "E_vs_graphite_eV": 1.0088548971718305,
+    "dE_eV": 0.39403449062990603
+   },
+   {
+    "y_frac": 0.25,
+    "E_vs_graphite_eV": 1.0088548949236733,
+    "dE_eV": 0.3940344883817488
+   }
+  ],
+  "C_migration_barrier_eV": 0.3940345009179964
+ }
+}
