@@ -49,6 +49,7 @@ GATES = dict(
     vol_pct=0.5,
 )
 R_MIN = 1.0          # mm: smaller cylinders are fillets, thread roots and pins (as before)
+R_TOL = 1e-4         # mm: a radius this far under R_MIN still counts (a 2.0 mm hole built at r 0.99995)
 PLANE_MIN_AREA = 0.5  # mm2: smaller planar faces are not mating faces
 DATUM_NEAR = 0.5     # mm: a vendor plane this close to a datum plane is that datum's mating face
 LIN_DEFL = 0.004     # mm: mesh deflection for the surface check (both shapes); adds at most 2x this to a distance
@@ -277,7 +278,7 @@ def census(shape, datums=None) -> dict:
         if t == 1:
             c = s.Cylinder()
             r = c.Radius()
-            if r < R_MIN:
+            if r < R_MIN - R_TOL:
                 continue
             a = c.Axis()
             p, d = a.Location(), a.Direction()
@@ -677,7 +678,7 @@ def surface_deviation(vend_shape, drawn_shape, mating_face_ids: set, meta: dict,
     d = distances(Vd, Fd, pts)
     ftype = np.array([fv[i][2] for i in fid]) if len(fid) else np.zeros(0, dtype=int)
     minor = np.array([fv[i][3] for i in fid]) if len(fid) else np.zeros(0)
-    mating = np.isin(fid, list(mating_face_ids)) | ((ftype == 4) & (minor >= R_MIN))
+    mating = np.isin(fid, list(mating_face_ids)) | ((ftype == 4) & (minor >= R_MIN - R_TOL))
     want_edges = any(e.get("near_edges") is not None for e in list(exc or []) + mating_selectors(meta))
     edist = edge_distance(fv, pts) if want_edges else None
     msel, _ = surface_mask(mating_selectors(meta), pts, ftype, gate=None, edge_dist=edist)
