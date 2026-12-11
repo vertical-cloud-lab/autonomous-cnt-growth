@@ -135,9 +135,37 @@ for thin forests without a microbalance (HANDOFF.md).
 Animation: [same areal mass, different height (unlisted, MVv_7O3JWuM)](https://www.youtube.com/watch?v=MVv_7O3JWuM),
 M2 and M4 with identical mass curves, made by [`termination/animate_termination.py`](termination/animate_termination.py).
 
-## 3. LAMMPS `mesocnt` validation ([`mesocnt/validate_mesocnt.py`](mesocnt/validate_mesocnt.py))
+## 3. LAMMPS `mesocnt` validation ([`mesocnt/validate_mesocnt.py`](mesocnt/validate_mesocnt.py), [`out/validation/validation.json`](out/validation/validation.json))
 
-FOREST_VALIDATION_PLACEHOLDER
+Five checks with answers computed independently of LAMMPS, run on the build in section 5 with and
+without run 9's patch ([`lammps-patch/`](lammps-patch/README.md)); EI = 17,427 eV·Å and EA = 768.9 eV/Å
+from the (10,10) preset, R = 6.785 Å.
+
+![validation](out/validation/validation.png)
+
+| Check | Known answer | Patched | Stock |
+|---|---|---|---|
+| V1 adhesion of two parallel tubes, energy per length against spacing (20 Å segments) | my surface integral of the same switched Lennard-Jones over two cylinders; an atomistic sum over two explicit (10,10) tubes (ASE), averaged over registry | well at 16.734 Å, −0.098067 eV/Å: equals the integral to 3 × 10⁻⁷ and the atomistic well to 0.08 % (depth) | same (pair style only) |
+| V2 cantilever, 200 nm, tip moved 15 Å | 3EIδ/L³ | 40, 20 and 10 Å segments: −3.0, −1.5 and −0.5 %, or 0.016, 0.013 and 0.24 % with the clamp taken half a segment low | 43 times too stiff (20 Å) |
+| V3 clamped-free column pushed past buckling, 0.01 Å imperfection | elastica, P = P_cr (1 + Δ/2L) | 1.0002 to 1.0019 times the elastica at the last five shortenings (12 to 20 Å) | 5.4 to 7.0 times |
+| V4 axial stiffness, tip pulled 1 Å | EA/L | exact (−1 × 10⁻¹⁰) | |
+| V5 wavy tubes of the forest builder (amplitude 10, 20, 40 Å) | (EI/2)∫κ² ds of the same centerline at 1 Å; a released tube must straighten (no natural curvature) | stored energy 1.8 to 1.9 % below the 1 Å integral at all three amplitudes (20 Å chords; 0.98, 3.89 and 15.0 eV); released, each keeps 0.3 to 0.5 % of it, nearly straight and tilted by its clamped base angle | |
+
+- In V3 the straight column overshoots the Euler load until the minimizer finds the buckled branch
+  (displacement steps with a 0.01 Å imperfection); past buckling the patched force sits on the elastica.
+- The stock angle style clamps 1/sin θ at 1000, so forces on nearly straight tubes are not the gradient
+  of the energy: minimization stops early and the structure is too stiff (V2, V3). The patch also fixes
+  θ0 after `read_restart` (180 *radians*) and a missing `fabs` in `single()`. Upstream issue drafted,
+  not sent ([`lammps-patch/README.md`](lammps-patch/README.md)).
+- `pair_style mesocnt` forces are not the exact gradient of its energy: a forest's minimization stalls
+  at residual forces of 0.3 to 4 eV/Å, so forests are loaded by damped dynamics, and a FIRE
+  quasi-static trial ([`mesocnt/forest_qs.py`](mesocnt/forest_qs.py)) did not converge in budget
+  (bending modes are about 10⁴ times slower than bond stretching).
+- V5 replaced a first version that compared a wavy tube's compliance with Castigliano's integral for a
+  stress-free curved beam: `angle_style mesocnt` has no natural curvature (its energy is zero only for a
+  straight tube), so that reference does not apply. Built waviness is stored energy (section 4).
+- The old ORC input flagged every interior node as a tube end; with correct ends `mesocnt` runs 15 to
+  20 times faster (2.4 to 3.6 million node-steps/s per core on a free runner core).
 
 ## 4. Forest compression at runner scale
 

@@ -474,8 +474,9 @@ def figure(res, out):
         ax[3].bar(x - 0.2, [c["E_bend_continuum_1A_eV"] for c in v5], 0.4, label="(EI/2) ∫κ² ds, centerline at 1 Å")
         ax[3].bar(x + 0.2, [c["E_angle_lammps_eV"] for c in v5], 0.4, label="LAMMPS angle energy, 20 Å segments")
         for k, c in enumerate(v5):
-            ax[3].annotate(f"{100 * c['rel_err']:+.2f} %\nafter release:\n{c['E_angle_after_release_eV']:.1e} eV,\n"
-                           f"offset {c['max_offset_from_base_line_after_release_A']:.1e} Å",
+            ax[3].annotate(f"{100 * c['rel_err']:+.2f} %\nafter release:\n"
+                           f"{100 * c['E_angle_after_release_eV'] / c['E_angle_lammps_eV']:.1f} % left\n(nearly straight,\ntilted"
+                           f" by its base angle)",
                            (k, max(c["E_bend_continuum_1A_eV"], c["E_angle_lammps_eV"])), ha="center", fontsize=7,
                            xytext=(0, 4), textcoords="offset points")
         ax[3].set_xticks(x, [f"waviness {c['amp_A']:g} Å" for c in v5])
