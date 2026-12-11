@@ -38,16 +38,17 @@ Review that table, not the totals, when a part's CAD changes. The per-part table
 
 | Subsystem | Modeled parts | Maker's own CAD | Dimensioned drawing or datasheet | Photos or video | Standard, estimate or envelope | Median fit uncertainty |
 |---|---|---|---|---|---|---|
-| Growth | 98 | 64 (65 %) | 29 (30 %) | 0 (0 %) | 5 (5 %) | 0.02 % (59) |
+| Growth | 98 | 65 (66 %) | 28 (29 %) | 0 (0 %) | 5 (5 %) | 0.02 % (59) |
 | In-situ characterization | 26 | 16 (62 %) | 4 (15 %) | 1 (4 %) | 5 (19 %) | 0.08 % (5) |
 | Mechanical testing | 42 | 24 (57 %) | 5 (12 %) | 3 (7 %) | 10 (24 %) | 0.02 % (21) |
 | Robotics | 7 | 4 (57 %) | 3 (43 %) | 0 (0 %) | 0 (0 %) | 0.53 % (3) |
 | Control and safety | 43 | 24 (56 %) | 16 (37 %) | 2 (5 %) | 1 (2 %) | 0.00 % (16) |
-| **All, distinct parts** | **210** | **128 (61 %)** | **57 (27 %)** | **6 (3 %)** | **19 (9 %)** | **0.02 % (101)** |
+| **All, distinct parts** | **210** | **129 (61 %)** | **56 (27 %)** | **6 (3 %)** | **19 (9 %)** | **0.02 % (101)** |
 
 Before PR 40 the distinct parts were 202: 73 (36 %) maker's CAD, 94 (47 %) drawings, 7 (3 %) photos and 28 (14 %) standards or estimates.
 
-- **Maker's own CAD (128):**
+- **Maker's own CAD (129):**
+  - Swagelok's SS-400-3 union tee was checked against Swagelok's STEP, downloaded from TraceParts in issue 50, at issue 48's tight gates (by hand; the results are in its `part.yaml` and the fidelity table). Its arms and thread relief were fixed from the file.
   - 34 Lesker parts were measured on or checked against Lesker's own 3D-viewer models (runs 11 to 13): the CF flanges, cross, nipple, reducer, gaskets, bolt sets and viewports, all 18 KF and ISO parts, and the gate valve, pilot solenoid, isolation valve and check valve.
   - 25 parts were checked in the integration pass against the maker's STEP (the IGES for the Omron E5CC), now cached privately: 22 McMaster parts (six of them, the gas panel's M5 and 8-32 screws and the M5 locknut, are new library parts drawn to the cached files), Agilent's IDP-3, TDK-Lambda's Z20-10-U and the E5CC. The part-by-part differences, and the five reconstructions this fixed, are in [`vendor_vs_reconstruction.md`](vendor_vs_reconstruction.md) (`vendor_table.py`).
 - **Photos or video (6):**

@@ -124,19 +124,31 @@ EVIDENCE = {
             photo("SS-810-3", "the forged shape and the flats (a 1/2 in. tee: proportions not used)", "low"),
             iv_photo("Swagelok-Tee-Union-1", "SS-400-3", "a silhouette check (supplementary view below); the nut-scale scan "
                      "fits 1/4 in. proportions, not 1/2 in.", "low to medium"),
+            {"what": "Swagelok's STEP of SS-400-3 (TraceParts, Swagelok Company catalog, STEP AP214; issue 50). Cached for checks "
+                     "only, never committed: see vendor_cad",
+             "url": "https://www.traceparts.com/en/product/swagelok-company-union-tee-fractional-ss4003?CatalogPath=SWAGELOK_1244912171%3ASWAGELOK_COMPANY.070.130.010&Product=90-14122021-064789",
+             "gives": "the arm end faces, the thread relief and lead-in, and a CAD-true nut (hex 0.064 mm under the catalog's); "
+                      "a simplified envelope otherwise (no ferrules or thread form, tube socket line-to-line)", "confidence": "high"},
         ],
         "recon": [
             {"feature": "end to end A, nuts finger-tight", "value_mm": 53.85, "sd_mm": 0.13, "source": "MS-01-140 p. 40, 2.12 in.", "confidence": "high"},
             {"feature": "center to the branch nut's back face Ax", "value_mm": 26.92, "sd_mm": 0.13, "source": "MS-01-140 p. 40, 1.06 in.", "confidence": "high"},
             {"feature": "body flats F (thickness, and the arms' height)", "value_mm": 12.7, "sd_mm": 0.0, "source": "MS-01-140 p. 40, 1/2 in.", "confidence": "high"},
-            {"feature": "center to each arm's end face; inner fillet radius", "value_mm": "8.3; 1.5", "sd_mm": 0.3, "source": "p. 40 art (section fit below)", "confidence": "high"},
+            {"feature": "center to each arm's end face", "value_mm": 9.144, "sd_mm": 0.0,
+             "source": "Swagelok's STEP via TraceParts (issue 50; the p. 40 art read 8.3 +-0.3)", "confidence": "high"},
+            {"feature": "inner fillet radius", "value_mm": 1.5, "sd_mm": 0.3, "source": "p. 40 art (section fit below); the STEP draws sharp corners", "confidence": "medium"},
+            {"feature": "thread relief radius, to the tube stop's plane; 45 deg thread lead-in from there", "value_mm": 4.477, "sd_mm": 0.0,
+             "source": "Swagelok's STEP via TraceParts (issue 50; the shared joint's p. 17 art reading is 4.65, to 0.98 behind the stop)", "confidence": "high"},
+            {"feature": "nut across flats: 9/16 in. in the default (catalog SS-402-1 G); the file's in the CAD-true variant drawing(nut='cad')", "value_mm": "14.2875; 14.224", "sd_mm": 0.0,
+             "source": "MS-01-140 (SS-402-1 G); Swagelok's STEP via TraceParts, whose hex is 0.064 mm smaller and whose collar matches its hex (issue 50)", "confidence": "high"},
             {"feature": "branch bore ends at the run's axis (far wall solid)", "value_mm": "-", "sd_mm": None, "source": "p. 40 art", "confidence": "high"},
         ],
         "views": [
             {"id": "MS-01-140 p. 40 art", "kind": "vector cutaway, body section in the T's plane (art polygons 298, 301, 302)",
              "camera": {"model": "orthographic, two scales", "sx_pt_per_mm": 2.2859, "sy_pt_per_mm": 2.2491, "aspect": 1.0163},
              "iou": 0.860, "outline_rms_mm": 0.212, "outline_p95_mm": 0.40,
-             "note": "residual: the thread rings' phase against the art's drawn threads and the art's 0.4 mm narrower run bore"},
+             "note": "residual: the thread rings' phase against the art's drawn threads and the art's 0.4 mm narrower run bore. "
+                     "Fitted with the 8.3 mm arms read from this art, before issue 50 took 9.144 from Swagelok's STEP"},
             {"id": "distributor photo Swagelok-Tee-Union-1 (supplementary)",
              "kind": "stock photo on the SS-400-3 product page, front view with the branch down; size not stated", "image_px": [740, 740],
              "camera": {"model": "perspective (weak)", "az_deg": 14.2, "el_deg": 4.54, "roll_deg": 1.76, "scale_px_per_mm": 12.927,

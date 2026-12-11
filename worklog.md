@@ -4,6 +4,84 @@ Newest at the top. One entry per working session or agent run. A work log entry 
 working decisions; it is not an approval (approvals are quoted in `decisions/decisions.csv` and in
 release notes).
 
+## 2026-12-11: TraceParts vendor CAD signed in, SS-400-3 compared at the tight gates, issue 50 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48812118006))
+
+- **Asked for:** [issue 50](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/50): download vendor CAD
+  from TraceParts signed in with Sterling's new account, first the 13 Swagelok parts in `cad/library/MANUAL_DOWNLOADS.md`
+  and then every other wanted row, at the exact part number and the BOM's configuration; register the files in
+  `part.yaml`, check each part at issue 48's tight gates and fix what misses; hand the files to Sterling only as an
+  age-encrypted pre-release; stop at any MTCaptcha.
+- **State:** stopped early at TraceParts' captchas, as the issue asks; one file obtained and used. Every reading below is
+  agent-proposed and waits for Sterling.
+- **Browser:** the issue 45 method. Headed Chrome on Xvfb with its own profile in /tmp, through the CubXL Pi tunnel,
+  driven only by `xdotool`, with the page read from screenshots by OCR; no CDP, Playwright or stealth. Scripts and
+  lessons are in `scripts/traceparts/` (README). Signed in once with no captcha.
+- **Downloads and the two stops:**
+  - Swagelok SS-400-3: STEP AP214 at 15:24 UTC (a zip with `ss-400-3.stp` and a properties `.txt`).
+  - Swagelok SS-400-1-2: "The CAD file delivery of this product has failed" for AP214 and for AP242 (one try each).
+  - 15:30 UTC: an MTCaptcha in the download box on the third part. Not solved, not retried; downloads stopped.
+  - A search-only pass (no part pages, no downloads): 32 searches 23 to 41 s apart from 15:32 UTC. At 15:46 UTC
+    TraceParts showed "Temporarily unavailable" and then a site-wide "CheckPoint" captcha. Not solved, not retried; the
+    browser was closed and its signed-in profile deleted.
+  - The page counted "0 / 6 CAD downloads from limited catalogs, renews every 24 hours".
+- **On TraceParts at the exact part number:** Swagelok SS-400-3 (downloaded), SS-400-1-2 (delivery failed), 6LVV-DPS4-C,
+  6LVV-DPS4-O, SS-400-4, SS-400-61 and SS-400-9; IDEC FB1W-111Y, FB1W-111Z, HW1B-M1F10-S and XW1E-BV402M-R (only in
+  the RS Americas distributor catalog); Omega KMQIN-062U-24 (DwyerOmega catalog). **Not on TraceParts:** Swagelok
+  6LVV-DPLS4, 6LVV-DPS4-CM-2, SS-4C-1/3, SS-4FW-7, SS-CHS8-1/3 and SS-SS4; Agilent KASW025025; Macurco GD-6 and OX-6;
+  MKS 0248D-10000SV and AA01A13TGAS3B00000; Alicat's three MFCs; Transducer Techniques GSO-100 and GSO-1K; ER-FLEX,
+  MiR250 and MiR Charge 48V; McMaster 14035T22; MTI TQ25D1000. **Not checked:** MK2-M5 and OTF-1200X-S (page errors),
+  102746, G200X, DMA850 and TMA512 (the captcha). Each row of `MANUAL_DOWNLOADS.md` now says which.
+- **Handed over:** the pre-release `vendor-cad-traceparts-20261211` carries one asset, the tar of the download tree
+  (with `MANIFEST-traceparts.md`, the download and search logs) encrypted with age v1.3.2 to Sterling's key: sha256
+  `4d2f4bec6a8b49eb8df08f8f99f469ab01ee2bdf254f797aceaf4d82db3f3891` (276,744 bytes). Downloaded back and checked;
+  nothing unencrypted left the runner.
+- **Registered:** `swagelok/SS-400-3/part.yaml` lists `ss-400-3.stp` (sha256 `eefa2705...`), its `to_part_frame`,
+  `fidelity_only` (a simplified envelope: nut fused to the body, no ferrules or thread form, the tube socket at the tube
+  OD) and `build_kwargs: {nut: cad}`. The terms quote TraceParts' General Terms of Use, section 5.
+- **Fixed from the file** (the catalog gives none of these; they had come from catalog art):
+  - each arm's end face is 0.844 mm farther from the center (body flats: max 0.99 mm off, now 0.000 away from edges);
+  - the thread relief radius is 0.173 mm smaller, and the relief runs to the stop's plane with a 45 deg lead-in;
+  - `to_part_frame` keeps the run axis on the file's (translate z 0, not the box-centering 0.018 mm).
+  - The nut's hex differs from the catalog's 9/16 in. (0.064 mm smaller across flats), so the default keeps the catalog
+    and `build_kwargs` select a CAD-true variant (`nut='cad'`) for the checks, as issue 45 did for QF50XQF40 (DEC-987).
+  - `_swagelok.py`'s `port_body`, `nut` and `tube_port` take per-part options; the defaults leave the other parts as
+    they were.
+- **Found (CAD-true variant, `scripts/traceparts/tight_gates.py`, issue 48's targets by hand):** box lengths and faces
+  0.000 mm; port axes, tube stops, flow bore and nut collar 0.000 mm, thread relief 0.0003 mm; on the mating faces away
+  from edges (0.6 mm), stops, body flats, nut flats and nut back faces 0.000 mm. Exceptions, each with its reason in
+  `part.yaml`: the tube sockets (+0.050 mm, the library's tube clearance; surface max 0.194 mm, RMS 0.062 mm, from the
+  ferrule zone the file fills in), the thread major (-0.031 mm, cosmetic), edge breaks (up to 0.443 mm within 0.6 mm of
+  an edge) and the raw volume (-6.0 %, internal detail; -0.12 % with each joint zone filled in both). The default
+  variant differs by 0.064 mm in box Y and 0.032 mm per nut flat. `check_fidelity.py` passes and `check_mating.py`
+  matches 10 of 10; a made-up joint shows no solid overlaps.
+- **Records:** SS-400-3 is class C (i50) in `geometry_sources.py` and the fidelity README; `vendor_table.py` adds its
+  row and a section built from `part.yaml` `tight_gates`; `MANUAL_DOWNLOADS.md` section (a) and every wanted row.
+  The fidelity table was re-run over all 65 cached files: every earlier row reproduces, and SS-400-3 passes
+  (55 pass, 5 explained, 0 fail, 5 not compared).
+- **Outputs regenerated:** SS-400-3's reconstruction changed, so the growth model's STEP, report, renders and build-step
+  images and the integrated animation were regenerated as their manifests say (CNT_VENDOR_CAD=off). Only the two tee
+  groups changed in the growth report (25.3 to 25.7 and 16.8 to 17.1 cm3); the gas cut list, wrench access (80 nuts,
+  0 fail), parts list, ASSEMBLY.md and the motion check's results are unchanged. All twelve other Swagelok parts build
+  with identical volume and box on main and on this branch, and the in-situ and mechanical models load no Swagelok
+  part, so their manifests were rewritten with that reason. Running the three renders at once crashed VTK's shader
+  build once (`vtkSSAAPass`); the build-step images were re-run on their own.
+- **Checks:** `check_all.py` with the CadQuery venv passes on the final tree: trace, BOMs, the five models' CAD checks, the
+  growth and in-situ assembly replays, interfaces, vendors, safety, bibliography, memo quotes and all 19 manifests
+  (cntctl tests skipped: pytest, jsonschema and event-model aren't installed). The run before regenerating failed only
+  on robotics, because the venv lacked python-fcl (installed; every robotics check passes), and on seven stale manifests.
+- **Unsure / for Sterling:**
+  - TraceParts' terms say each account is for the person who registered it; this run used Sterling's account from CI,
+    as the issue asked. They also bar distributing the data "on any storage medium" without consent: the drop is
+    encrypted to Sterling alone, but he may want to delete the release once it is in `cnt-vendor-cad`.
+  - SS-400-4 (the union cross) still has the tee's old 8.3 mm arms from the art; its file (on TraceParts, not
+    downloaded) would confirm whether it shares the tee's 0.844 mm longer arms.
+  - The four IDEC parts are only in a distributor's catalog; check a file is IDEC's before relying on it.
+- **Next:** Sterling downloads and decrypts the release, adds SS-400-3 to `cnt-vendor-cad`, deletes the release; the
+  ten carried parts and SS-400-1-2 can be fetched by hand (a few per session) or by a later run; accept or change
+  DEC-987; once issue 48's scripts merge, re-run them on SS-400-3.
+- **Time:** agent about 4 h (30 min on TraceParts, the rest on fixes, checks, regenerated outputs and records); person
+  hands-on 0 h.
+
 ## 2026-12-11: Lesker VacuCAD files downloaded signed in and compared, issue 45 ([Actions run](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48740349176))
 
 - **Asked for:** [issue 45](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/issues/45): download the

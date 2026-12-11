@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T02:51:21Z",
-  "git_commit": "79cb3ee9d5f7beb27c75a74a2ef3ccfa3c11629c",
+  "generated_utc": "2026-12-11T17:43:24Z",
+  "git_commit": "8f6aa9d34531e2d94f856a4f6509c45eefc78eae",
   "git_dirty": false,
   "sources": [
     "design/growth/cad/model.py",
@@ -8,9 +8,9 @@
     "design/growth/cad/turntable_bench.py",
     "cad/library"
   ],
-  "command": "CNT_VENDOR_CAD=off python design/growth/cad/model.py --out design/growth/cad/out --parts-list design/growth/cad/out/parts.txt && rm design/growth/cad/out/*.stl && gzip -9 -n -f design/growth/cad/out/growth_module.step && CNT_VENDOR_CAD=off python design/growth/cad/groups/gas.py --cut-list design/growth/cad/out/gas_cut_list.csv --wrench design/growth/cad/out/gas_wrench_access.csv; bench_turntable_still.png: CNT_VENDOR_CAD=off xvfb-run -a python design/growth/cad/turntable_bench.py /tmp/bench.mp4 2 && cp /tmp/bench_still.png design/growth/cad/out/bench_turntable_still.png; fidelity_frame_controls.md from fidelity task 3 (not regenerated). Model at d436ca3 (PR 40 integration pass)",
+  "command": "CNT_VENDOR_CAD=off python design/growth/cad/model.py --out design/growth/cad/out --parts-list design/growth/cad/out/parts.txt && rm design/growth/cad/out/*.stl && gzip -9 -n -f design/growth/cad/out/growth_module.step && CNT_VENDOR_CAD=off python design/growth/cad/groups/gas.py --cut-list design/growth/cad/out/gas_cut_list.csv --wrench design/growth/cad/out/gas_wrench_access.csv; bench_turntable_still.png: CNT_VENDOR_CAD=off xvfb-run -a python design/growth/cad/turntable_bench.py /tmp/bench.mp4 2 && cp /tmp/bench_still.png design/growth/cad/out/bench_turntable_still.png; fidelity_frame_controls.md from fidelity task 3 (not regenerated). Model at 8f6aa9d (issue 50: SS-400-3's arms and thread relief from Swagelok's STEP); python is the CadQuery venv's",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
@@ -24,8 +24,8 @@
     },
     {
       "path": "bench_turntable_still.png",
-      "bytes": 203255,
-      "sha256": "4344619fafba07b314b3b2fa9ae9cdee48f3341cb3fd29160510b60339bbbc79"
+      "bytes": 203240,
+      "sha256": "0c2874095fb067016a1595773b251e5a8ab4f9560c4c1427e39ed0e68caaba57"
     },
     {
       "path": "fidelity_frame_controls.md",
@@ -44,8 +44,8 @@
     },
     {
       "path": "growth_module.step.gz",
-      "bytes": 23300301,
-      "sha256": "4cace6e372467ff1c106cab48b578a2a8a06033803fd0219b58c5e1b3072b871"
+      "bytes": 23272612,
+      "sha256": "c562572e64a6e9bded7f0aa44b36db77ded15c9bc6a717f479384624e8622636"
     },
     {
       "path": "parts.txt",
@@ -55,8 +55,7 @@
     {
       "path": "report.md",
       "bytes": 13331,
-      "sha256": "a38dd0a11289c575f4ff3554355c70254a24ee6edd7f4f866bc362e579b88ea3"
+      "sha256": "f1549744ad09c8548ba496f02818af5f52de25e90adb8eeb414b98981dd845ad"
     }
-  ],
-  "rewritten": "manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at f6e5b7a: since 8f9a405 the sources changed only in cad/library/MANUAL_DOWNLOADS.md (documentation); the HeatWave 102746 part's own regenerated outputs (12 files: its out/ folder and its render.png), which the models do not read"
+  ]
 }
