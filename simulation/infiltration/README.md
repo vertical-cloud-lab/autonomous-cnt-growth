@@ -66,8 +66,8 @@ stated otherwise. Ranges are 5 to 95 % of a 1000-sample Monte Carlo over every u
      90 % of it 0.6 (preheater on, hot-wall) to 1.1 (preheater off). A 2 mm forest starts at 0.13 to 0.26, is at 0.95 to
      1.6 half-way and 2.2 to 4.5 at 90 %. At 850 C the as-grown values are about 40 % lower, but the 2 mm forest still
      reaches 0.9 to 1.4 by half-way. So C2H4 alone keeps forests of a few hundred µm reaction-limited for most of the fill;
-     what spoils the fill there is the capping precursor and the pores closing at the very end. (The modulus is not quoted at the seal itself: the closing top layer's diffusivity goes to
-     zero, so it diverges by construction.)
+     what spoils the fill there is the capping precursor and the pores closing at the very end. (The modulus is not
+     quoted at the seal itself: the closing top layer's diffusivity goes to zero, so it diverges by construction.)
    - **These limits move with the forest's tortuosity** ([`out/map_tortuosity.md`](out/map_tortuosity.md),
      [`out/fig_map_tortuosity.png`](out/fig_map_tortuosity.png)). Highest temperature (C) for a fill of 0.9 or more, at
      tortuosity 4.4 and at 0.54 (item 4):
