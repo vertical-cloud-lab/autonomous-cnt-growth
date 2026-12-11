@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Compare Run 10's digitizations with Run 9's independent digitizations of the same figures.
+
+    python simulation/validation-data/verification/cross_check_run9.py [out.md]
+
+Run 9 (simulation/mesoscale/data/growth_curves/) and Run 10 (simulation/validation-data/growth/)
+digitized three of the same published figures, separately, with different scripts and methods:
+
+- Li et al. 2016 (J. Phys. Chem. C 120, 11277) Fig. 3a and its inset: height against time;
+- Li et al. 2016 Fig. 8b (height) and 8d (average density) at four moisture levels;
+- Meshot et al. 2020 (Carbon 159, 236) Fig. 6b: height against time, Fe and Fe/Mo catalysts.
+
+Points are paired by panel or series and nearest time (markers), or Run 9's trace is interpolated
+onto Run 10's times (Meshot 2020 lines). Each difference is set against the two files' stated
+reading uncertainties added in quadrature. Writes verification/cross_check_run9.md.
+Agreement here is evidence that neither digitizer made a calibration or identification error; it
+cannot catch an error in the source figure itself.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+VD = HERE.parent
+R9 = VD.parent / "mesoscale" / "data" / "growth_curves"
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "cross_check_run9.md"
+
+
+def read(p: Path) -> pd.DataFrame:
+    return pd.read_csv(p, comment="#")
+
+
+def pair_nearest(a: pd.DataFrame, b: pd.DataFrame, key: str, tcol_a: str, tcol_b: str, tol: float):
+    """For each row of a, the row of b with the same key and the nearest time within tol."""
+    rows = []
+    for k, ga in a.groupby(key):
+        gb = b[b[key] == k]
+        if gb.empty:
+            continue
+        for _, ra in ga.iterrows():
+            j = (gb[tcol_b] - ra[tcol_a]).abs().idxmin()
+            if abs(gb.loc[j, tcol_b] - ra[tcol_a]) <= tol:
+                rows.append((k, ra, gb.loc[j]))
+    return rows
+
+
+def summarize(name: str, d: list[tuple], unit: str) -> tuple[str, list[str]]:
+    """d: (label, t, v10, v9, u_comb)."""
+    if not d:
+        return f"| {name} | 0 | | | | |", []
+    df = pd.DataFrame(d, columns=["label", "t", "v10", "v9", "u"])
+    df["diff"] = df.v10 - df.v9
+    within = (df["diff"].abs() <= df.u).mean() * 100
+    within2 = (df["diff"].abs() <= 2 * df.u).mean() * 100
+    rel = (df["diff"].abs() / df[["v10", "v9"]].abs().max(axis=1).replace(0, np.nan)).median() * 100
+    line = (f"| {name} | {len(df)} | {df['diff'].mean():+.3g} {unit} | {df['diff'].abs().max():.3g} {unit} | "
+            f"{rel:.1f} % | {within:.0f} % / {within2:.0f} % |")
+    worst = df.loc[df["diff"].abs().sort_values(ascending=False).index[:3]]
+    det = [f"- {name}, largest: {r.label} at t = {r.t:g} min: Run 10 {r.v10:.4g}, Run 9 {r.v9:.4g} {unit} "
+           f"(difference {r['diff']:+.3g}, combined uncertainty {r.u:.3g})" for _, r in worst.iterrows()]
+    return line, det
+
+
+def main() -> int:
+    lines, details = [], []
+
+    # Li 2016 Fig. 3a (main and inset); Run 10: +/-6 um, +/-0.06 min (main), +/-0.2 um (inset)
+    a = read(VD / "growth" / "li2016_fig3a.csv")
+    b = read(R9 / "li2016_fig3a.csv")
+    for panel, u10, tol in [("main", 6.0, 0.5), ("inset", 0.2, 0.1)]:
+        pa, pb = a[a.panel == panel], b[b.panel == panel]
+        d = [(panel, ra.time_min, ra.height_um, rb.height_um, float(np.hypot(u10, rb.u_height_um)))
+             for _, ra, rb in pair_nearest(pa, pb, "panel", "time_min", "time_min", tol)]
+        ln, det = summarize(f"Li 2016 Fig. 3a {panel}: height", d, "um")
+        lines.append(ln); details += det
+
+    # Li 2016 Fig. 8b (height) and 8d (density); Run 10: +/-4 um and +/-0.2 ug/mm3, up to +/-12 um and
+    # +/-0.6 ug/mm3 for overlapping markers (we take the larger value: conservative)
+    a = read(VD / "growth" / "li2016_fig8.csv")
+    b = read(R9 / "li2016_fig8bd.csv")
+    b["moist"] = b.moisture_ppm.astype(str).str.replace("<", "", regex=False).astype(float)
+    a["moist"] = a.moisture_ppm.astype(float)
+    for quantity, col10, u10, unit in [("height_um", "height_um", 12.0, "um"),
+                                       ("avg_density_ug_per_mm3", "density_ug_per_mm3", 0.6, "ug/mm3")]:
+        bb = b[b.quantity == quantity]
+        d = [(f"{k:g} ppm", ra.time_min, ra[col10], rb.value, float(np.hypot(u10, rb.u_value)))
+             for k, ra, rb in pair_nearest(a, bb, "moist", "time_min", "time_min", 0.6)]
+        ln, det = summarize(f"Li 2016 Fig. 8{'b' if quantity == 'height_um' else 'd'}: {quantity.split('_')[0] if quantity == 'height_um' else 'density'}", d, unit)
+        lines.append(ln); details += det
+
+    # Meshot 2020 Fig. 6b; Run 10 +/-10 um; Run 9 +/-11 um; Run 9's trace interpolated to Run 10's times
+    a = read(VD / "growth" / "meshot2020_fig6b.csv")
+    b = read(R9 / "meshot2020_fig6b.csv")
+    d = []
+    for cat, ga in a.groupby("curve"):
+        gb = b[b.catalyst == cat].sort_values("time_min")
+        if gb.empty:
+            continue
+        for _, ra in ga.iterrows():
+            if gb.time_min.min() <= ra.time_min <= gb.time_min.max():
+                v9 = float(np.interp(ra.time_min, gb.time_min, gb.height_um))
+                d.append((cat, ra.time_min, ra.height_um, v9, float(np.hypot(10.0, 11.0))))
+    ln, det = summarize("Meshot 2020 Fig. 6b: height", d, "um")
+    lines.append(ln); details += det
+
+    text = [
+        "# Cross-check: Run 10 and Run 9 digitized the same figures independently",
+        "",
+        "Written by `cross_check_run9.py`. Run 9's files are in `simulation/mesoscale/data/growth_curves/`;",
+        "Run 10's are in `simulation/validation-data/growth/`. The two were made separately, with different",
+        "scripts and point-finding methods, from the same open copies of the papers.",
+        "",
+        "| Comparison | Pairs | Mean difference (Run 10 - Run 9) | Largest difference | Median relative difference | Within 1 / 2 combined uncertainties |",
+        "|---|---|---|---|---|---|",
+        *lines,
+        "",
+        "Combined uncertainty: the two files' stated reading uncertainties added in quadrature (for Li 2016",
+        "Fig. 8, Run 10's larger value for overlapping markers is used throughout).",
+        "",
+        "Largest differences:",
+        "",
+        *details,
+        "",
+    ]
+    OUT.write_text("\n".join(text), encoding="utf-8")
+    print("\n".join(text))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
