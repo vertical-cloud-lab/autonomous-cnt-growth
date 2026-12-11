@@ -41,7 +41,7 @@ def scaled(feed: dict, total: float) -> dict:
 def cases() -> dict[str, list[dict]]:
     C = {}
     # S1: preheat temperature, mechanism spread
-    C["S1_mech"] = [dict(BASE, mech=m, t_pre=t) for m in ("creck", "abf", "aramco3") for t in TPRE]
+    C["S1_mech"] = [dict(BASE, mech=m, t_pre=t) for m in ("creck", "abf", "aramco3", "norinaga") for t in TPRE]
     # S1b: wall bracket and heat-transfer coefficient (CRECK)
     C["S1_bracket"] = [dict(BASE, bracket=b, t_pre=t) for b in ("cold", "hot") for t in TPRE] + \
                       [dict(BASE, nu=8.0, t_pre=t) for t in TPRE]

@@ -26,8 +26,9 @@ Changes to the published files (each is listed in norinaga2005_patches.txt next 
   endothermic by much more than its activation energy, so detailed balance gives a reverse rate
   constant 10^3 to 10^23 times the collision limit at 800 C). In DETCHEM these run in partial
   equilibrium that lies far to the reactant side and carry almost no net flux; with their reverse
-  rates, Cantera's integrator fails. Removing them is the closest integrable equivalent; the
-  validation run reports the effect of the drop on the deciding species.
+  rates, Cantera's integrator fails. Removing them is the closest integrable equivalent.
+  norinaga_drop_check.py bounds the effect: it keeps them irreversible as written (their whole
+  forward rate, none of the reverse) and reruns V1, V1b and V3.
 
     python simulation/gas-chemistry/scripts/detchem2ck.py <mechanism.txt> <thermo.txt> <out.yaml>
 """
@@ -78,7 +79,9 @@ def inert_thermo() -> list[str]:
     return out
 
 
-def parse(path: Path):
+def parse(path: Path, dropped_as: str = "drop"):
+    """dropped_as="drop" removes the DROP reactions; "forward" keeps them, irreversible as written (the
+    worst case used by norinaga_drop_check.py: their full forward rate with none of the reverse)."""
     lines = Path(path).read_text(errors="replace").splitlines()
     rxns, eff = [], {}
     i = 0
@@ -116,7 +119,16 @@ def parse(path: Path):
                      "A": float(m.group("A").replace("D", "E")), "b": float(m.group("b")), "Ea": float(m.group("Ea"))})
         i += 1
     # the LOW/TROE lines follow their reaction directly; the loop above attached them
-    return [r for r in rxns if r["line"] not in DROP], eff
+    if dropped_as == "drop":
+        return [r for r in rxns if r["line"] not in DROP], eff
+    if dropped_as.startswith("forward"):
+        # "forward": all five kept, irreversible as written; "forward:<line>": only that one kept
+        keep = set(DROP) if dropped_as == "forward" else {int(dropped_as.split(":")[1])}
+        rxns = [r for r in rxns if r["line"] not in DROP or r["line"] in keep]
+        for r in rxns:
+            if r["line"] in keep:
+                r["rev"] = False
+    return rxns, eff  # "reversible": as published (DETCHEM's treatment; Cantera cannot integrate it)
 
 
 def write_chemkin(rxns, eff, thermo_in: Path, ck_out: Path, th_out: Path):
@@ -189,13 +201,16 @@ def write_chemkin(rxns, eff, thermo_in: Path, ck_out: Path, th_out: Path):
     return names
 
 
-def convert(mech: Path, thermo: Path, out_yaml: Path) -> Path:
-    rxns, eff = parse(mech)
+def convert(mech: Path, thermo: Path, out_yaml: Path, dropped_as: str = "drop") -> Path:
+    rxns, eff = parse(mech, dropped_as)
     d = Path(out_yaml).parent
-    ck, th = d / "norinaga2005.ck", d / "norinaga2005.therm"
+    stem = "norinaga2005" if dropped_as == "drop" else f"norinaga2005_{dropped_as.replace(':', '_')}"
+    ck, th = d / f"{stem}.ck", d / f"{stem}.therm"
     names = write_chemkin(rxns, eff, thermo, ck, th)
     subprocess.run([sys.executable, "-I", "-m", "cantera.ck2yaml", f"--input={ck}", f"--thermo={th}",
                     f"--output={out_yaml}", "--permissive", "--quiet"], check=True, cwd=str(d))
+    if dropped_as != "drop":
+        return Path(out_yaml)
     (d / "norinaga2005_names.txt").write_text("\n".join(f"{k} -> {v}" for k, v in names.items() if k != v) + "\n")
     (d / "norinaga2005_patches.txt").write_text(
         "".join(f"dropped, source line {k}: {v}\n" for k, v in sorted(DROP.items()))

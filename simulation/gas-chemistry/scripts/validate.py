@@ -357,7 +357,7 @@ def _job(case: str, mech: str) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mechs", nargs="*", default=["creck", "abf", "aramco3", "gri30"])
+    ap.add_argument("--mechs", nargs="*", default=["creck", "abf", "aramco3", "gri30", "norinaga"])
     ap.add_argument("--cases", nargs="*", default=list(CASES))
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()

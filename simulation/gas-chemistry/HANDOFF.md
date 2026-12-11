@@ -123,9 +123,9 @@ Entry to append (the provenance skill's format):
 
 > ### 2026-12-11, run 3: gas-phase chemistry (simulation/gas-chemistry)
 > - **Did:**
->   - Chose CRECK C1-C3 HT and validated it, with AramcoMech 3.0, ABF and GRI-Mech 3.0, against four
->     published data sets: Norinaga 2008 with its measured profile, Plata 2009, Nessim 2009 and
->     Nakashio 1972.
+>   - Chose CRECK C1-C3 HT and validated it, with AramcoMech 3.0, ABF, GRI-Mech 3.0 and the
+>     Norinaga-Deutschmann carbon-CVD mechanism (converted from DETCHEM here), against four published
+>     data sets: Norinaga 2008 with its measured profile, Plata 2009, Nessim 2009 and Nakashio 1972.
 >   - Ran plug-flow chemistry with wall heat transfer along the CAD gas path (MTI chart wall profile),
 >     with convergence, sweeps (preheat, flow, H2, water, O2, substrate zone, MFC reference, recipes),
 >     run 2's field (version 0), an uncertainty budget and a sensitivity analysis.
@@ -134,30 +134,28 @@ Entry to append (the provenance skill's format):
 >   - The published thermal treatment (Plata 860 to 1040 C) lies in a 50 to 80 C window of this
 >     preheater's setting (744 to 870 C at 1200 sccm).
 >   - BYU's hot-wall treatment needs 768 to 809 C.
->   - Below 800 C the mechanisms disagree 20 times or more, through the ethyl + ethylene channel.
+>   - Below 800 C the mechanisms disagree 20 times or more on methane. Two steps carry most of it:
+>     ethyl + ethylene to 1-butene + H, and 1-butene to allyl + methyl (swap test: 69 to 92 % of the
+>     log gap). Norinaga-Deutschmann lacks the first step.
 >   - Dosed O2 mostly becomes CO with ethylene present.
 > - **Decided (working):** CRECK as the base mechanism (agent-proposed).
 > - **Unsure / blocked:**
 >   - Edison returned 403.
 >   - Google Scholar showed a captcha through the Pi.
->   - The Norinaga-Deutschmann mechanism is not converted.
+>   - Norinaga-Deutschmann as published cannot be integrated; five reactions were dropped (checked).
 >   - Not validated on this instrument.
-> - **Next:** POC-301 gas sampling; run 2's next field; the Norinaga mechanism.
+> - **Next:** POC-301 gas sampling (with 1-butene, n-butane and propene); run 2's next field.
 > - **Time:** agent about 6 h (05:21 to about 11:00 UTC), with two literature helpers and one Pi
 >   full-text helper; person hands-on 0 h.
 
 ## 10. Follow-up runs (no file outside this folder)
 
-- **Norinaga-Deutschmann mechanism** (DETCHEM, 2005):
-  - Mechanism: `detchem.com/mechanisms/pyrolysis-of-ethylene-acetylene-and-propylene-in-cvd-of-carbon-10-march-2005/`.
-  - Thermo: `.../download/td__C2H4_C2H2_C3H6_2005.txt`, SHA-256
-    `8a043785ba1554b8dfe01a65830a96a220acbfb83d46efd14b439498272ffbb3`.
-  - Convert from the DETCHEM-format file, not the CHEMKIN one, whose falloff A-factors are off by
-    10^6.
-  - Check the 50 reactions whose parameters differ from the 2007 supporting information, including
-    the ethylene initiation step (Ea 299.3 in the paper, 270.7 kJ/mol in the file).
-  - Then run V1b and V4 (`scripts/validate.py`). Its terms of use need checking before anything is
-    committed.
+- **Norinaga-Deutschmann mechanism** (DETCHEM, 2005): converted and run in this session
+  (`scripts/detchem2ck.py`; changes and checks in the README, "Mechanisms"). Still open:
+  - the 50 reactions whose parameters differ from the 2007 supporting information, including the
+    ethylene initiation step (Ea 299.3 in the paper, 270.7 kJ/mol in the file);
+  - its terms of use. Only the converter is committed; the files are downloaded at run time and not
+    redistributed.
 - **Edison:** the four queries in `edison/queries.md`, once the API key works.
 - **Google Scholar:** the queries in `literature/sources.md`, from a session where it does not show a
   captcha.

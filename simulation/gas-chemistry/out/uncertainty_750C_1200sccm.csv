@@ -1,6 +1,7 @@
 source,nominal (CRECK) ppm ->,CH4 (2971 ppm),C2H2 (523.8 ppm),C2H6 (3.537e+04 ppm),C4H4 (45.11 ppm),C4H6 (4221 ppm),C6H6 (40.43 ppm)
 mechanism: AramcoMech 3.0,log10 factor,-1.33,-1.67,-0.63,-2.64,-1.00,-2.13
 mechanism: ABF,log10 factor,-1.58,-1.22,-0.25,-1.08,-0.32,-3.52
+mechanism: Norinaga 2005,log10 factor,-1.55,-0.89,-0.22,-1.11,+0.30,-2.25
 wall profile: cold bracket,log10 factor,-0.15,-0.06,-0.09,-0.18,-0.09,-0.23
 wall profile: hot bracket,log10 factor,+0.10,+0.04,+0.06,+0.11,+0.05,+0.16
 heat transfer: Nu 8,log10 factor,+0.02,+0.00,+0.02,+0.01,+0.01,+0.04

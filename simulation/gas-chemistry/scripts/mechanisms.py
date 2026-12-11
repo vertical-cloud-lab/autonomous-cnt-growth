@@ -81,7 +81,7 @@ REGISTRY: dict[str, dict] = {
     },
     "norinaga": {
         "label": "Norinaga-Deutschmann gas-phase mechanism for carbon CVD, DETCHEM version 1.0 (March 2005), "
-                 "229 species, 756 reactions, C and H only, no transport; converted by detchem2ck.py with Ar and N2 "
+                 "229 species, 758 reactions (2 irreversible), C and H only, no transport; converted by detchem2ck.py with Ar and N2 "
                  "added as inerts, one thermo typo fixed and 5 thermodynamically impossible reactions dropped "
                  "(231 species, 753 reactions; list in mechanisms/cache/norinaga2005_patches.txt)",
         "files": {

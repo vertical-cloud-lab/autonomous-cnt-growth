@@ -40,9 +40,9 @@ def fig_validation():
             ("V3", None, "Nessim 2009, C2H4/H2/Ar, 710-770 C"),
             ("V4", None, "Nakashio 1972, C2H4 in H2, 900-1100 C")]
     data = {k: json.loads((OUTD / "validation" / f"{k}.json").read_text()) for k, _, _ in sets}
-    mechs = ["creck", "aramco3", "abf", "gri30"]
-    fig, axs = plt.subplots(1, 4, figsize=(15, 4.4), sharex=True, sharey=True)
-    fig.subplots_adjust(left=0.06, right=0.99, top=0.80, bottom=0.14, wspace=0.08)
+    mechs = ["creck", "aramco3", "abf", "gri30", "norinaga"]
+    fig, axs = plt.subplots(1, 5, figsize=(18.5, 4.4), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.05, right=0.99, top=0.80, bottom=0.14, wspace=0.08)
     for ax, mech in zip(axs, mechs):
         lim = (1e-7, 1.0)
         xx = np.array(lim)
@@ -69,9 +69,9 @@ def fig_validation():
         ax.set_xlabel("measured mole fraction")
     axs[0].set_ylabel("model mole fraction")
     axs[0].text(2e-7, 1.2e-6 * 2, "x2", color=style.INK2, fontsize=8)
-    fig.legend(loc="upper left", bbox_to_anchor=(0.06, 0.93), ncol=4, fontsize=9)
+    fig.legend(loc="upper left", bbox_to_anchor=(0.05, 0.93), ncol=4, fontsize=9)
     fig.suptitle("Ethylene pyrolysis mechanisms against published product measurements (bands: x2 and x10)",
-                 x=0.06, ha="left", y=0.995, fontsize=12)
+                 x=0.05, ha="left", y=0.995, fontsize=12)
     _save(fig, "validation_parity.png")
 
 
@@ -209,6 +209,7 @@ def uncertainty_table():
     base = pick(s1, mech="creck", t_pre=750.0, bracket="nominal", nu=3.66)
     rows = [("mechanism: AramcoMech 3.0", pick(s1, mech="aramco3", t_pre=750.0)),
             ("mechanism: ABF", pick(s1, mech="abf", t_pre=750.0)),
+            ("mechanism: Norinaga 2005", pick(s1, mech="norinaga", t_pre=750.0)),
             ("wall profile: cold bracket", pick(s1, mech="creck", t_pre=750.0, bracket="cold")),
             ("wall profile: hot bracket", pick(s1, mech="creck", t_pre=750.0, bracket="hot")),
             ("heat transfer: Nu 8", pick(s1, mech="creck", t_pre=750.0, bracket="nominal", nu=8.0)),

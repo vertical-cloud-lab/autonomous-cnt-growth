@@ -24,10 +24,13 @@ treatment that changed forest growth in Meshot et al. (2009) and Plata et al. (2
 ## Answer in brief
 
 1. **Mechanism.** CRECK C1-C3 HT (Ranzi, Frassoldati, Faravelli and co-workers) is the base mechanism.
-   - It is the closest of four candidates on four published data sets:
+   - Of five candidates, it is the only one close on all four published data sets:
      - Norinaga 2008: median error 0.21 decades.
      - Nakashio 1972, ethylene in H2 at 1 atm, the case nearest this instrument: 0.02 to 0.09 decades.
      - Nessim 2009, 710 to 770 C: 0.08 to 0.13 decades on the per-species medians.
+   - Norinaga and Deutschmann's mechanism, built for carbon CVD, does better on its own data (Norinaga
+     2008: 0.11 to 0.12 decades). It has no ethyl + ethylene step, though, and at 710 to 770 C it makes
+     3 to 17 times too little methane and 23 to 65 times too little propene (Nessim).
    - Every mechanism matches the major species at 900 C and above.
    - Below 800 C they diverge, by 10 to 100 times on methane, acetylene and the aromatics. Nessim's
      data falls between CRECK (high) and AramcoMech 3.0 (low).
@@ -46,14 +49,20 @@ treatment that changed forest growth in Meshot et al. (2009) and Plata et al. (2
    - Both mechanisms agree within about 10 C here, because each is compared with itself.
    - So the missing 1 s of REQ-302 is made up by about 20 to 60 C more preheat. It does not need a
      longer furnace (a proposed revision is in [`HANDOFF.md`](HANDOFF.md)).
-4. **What drives the spread.** At 750 C the products are set by one channel:
-   - ethyl radical adding to ethylene: C2H5 + C2H4 to 1-butene + H;
-   - against ethyl recombination to n-butane.
-   - The two mechanisms' rate constants for that channel differ 31 times. At the computed sensitivities
-     (1.1 to 1.5), that is enough to account for their 16- to 21-fold disagreement on methane.
-   - So 1-butene, n-butane, propene and methane measured at 700 to 800 C would pin this rate down. The
+4. **What drives the spread.** At 750 C two steps in series make most of the methane:
+   - ethyl radical adding to ethylene and losing H: C2H5 + C2H4 to 1-butene + H;
+   - 1-butene splitting into allyl + methyl; the methyl becomes methane.
+   - Ethyl recombination to n-butane competes with the first step.
+   - CRECK's rate constants for the two steps are 2.1 and 3.8 times AramcoMech's (1023 K). Swapping
+     just those two between the mechanisms closes 69 to 92 % of their methane gap on a log scale, and
+     45 to 57 % of the benzene gap.
+   - Norinaga-Deutschmann has no ethyl + ethylene step at all, and at 750 C makes about as little
+     methane as ABF (85 and 78 ppm against CRECK's 2,971).
+   - So 1-butene, n-butane, propene and methane measured at 700 to 800 C would pin these steps down. The
      instrument's gas analysis can do that, and a commercial CVD system with no independent preheat
      cannot (central question).
+   - (An earlier version said the first step's rate constants differ 31 times. That compared one of
+     two duplicate reactions; `sensitivity.py` now sums duplicates.)
 5. **Dosed O2 does not become water.** In the preheater, with ethylene present, oxygen dosed as 1 % O2
    in Ar mostly reaches the substrate as CO, not water, above about 750 C.
    - At 800 C, 28 to 35 % of the oxygen atoms reach the substrate as water and 39 to 77 % as CO (CRECK
@@ -81,15 +90,32 @@ treatment that changed forest growth in Meshot et al. (2009) and Plata et al. (2
 | AramcoMech 3.0 (University of Galway) | 581 / 3,037 | C1-C4 combustion: ignition, flames, speciation | second opinion; brackets V3 from below |
 | ABF (Appel, Bockhorn, Frenklach 2000) | 101 / 544 | PAH growth in C2 flames | poor on minor species (V1b 0.58 decades); no He or C3H6 |
 | GRI-Mech 3.0 | 53 / 325 | natural-gas combustion; not a pyrolysis mechanism | reference only: no C4 species, no aromatics, methane about 10^4 times low at 8 kPa (V1b) |
+| Norinaga-Deutschmann (DETCHEM file, version 1.0, March 2005, detchem.com) | 229 / 758 (231 / 753 as converted) | carbon CVD from C2H2, C2H4 and C3H6 at 8 to 15 kPa and 900 to 1100 C; no O chemistry | best on its own V1 and V1b (0.11 to 0.12); low on methane and propene below 800 C (V3 0.34 to 0.75) |
 
-- **Norinaga-Deutschmann** (2005, DETCHEM; Norinaga et al. 2007 and 2008) is the one mechanism built for
-  carbon CVD from ethylene, and V1 and V1b are its own validation cases. It has not been converted yet.
-  - The CHEMKIN file on detchem.com has falloff A-factors off by 10^6, according to the Pi extraction's
-    comparison with the DETCHEM-format file and the 2007 supporting information.
-  - Its thermodynamic data was found late in the run: `td__C2H4_C2H2_C3H6_2005.txt`, SHA-256
+- **Norinaga-Deutschmann conversion** (`scripts/detchem2ck.py`, from the DETCHEM-format file, because the
+  CHEMKIN file on the same page has falloff A-factors off by 10^6 according to the Pi extraction's
+  comparison with the 2007 supporting information). Changes, each listed in the script:
+  - Ar and N2 added as inert species (thermo from Cantera's bundled GRI-Mech 3.0) for the diluted feeds;
+    the file has C and H only.
+  - One thermo typo fixed. Xylene's high-temperature a1 has the wrong sign (+2.9605 against −2.9605 in
+    its low-temperature set; the low set gives 17.6 kJ/mol at 298 K, as xylene should). As published,
+    xylene would be 10^15 times too stable above 1000 K.
+  - The two reactions written with ">" are kept irreversible.
+  - Five reactions are dropped. As written, each runs uphill by more than its activation energy, so its
+    reverse rate constant comes out 10^4 to 10^23 times the collision limit at 800 C, and Cantera
+    cannot integrate the mechanism with them (fails at rtol 1e-9 to 1e-6). In DETCHEM they sit in
+    partial equilibrium far on the reactant side.
+  - Check (`scripts/norinaga_drop_check.py`, `out/validation/norinaga_drop_check.json`): kept as
+    irreversible forward steps (the worst case), four of the five change no V1, V1b or V3 value by more
+    than 0.004 decades. The fifth, C2H2 + H to CH + CH2(S) (uphill by 566 kJ/mol with a 48 kJ/mol
+    barrier), cuts acetylene to 1 to 35 % of the measured value at 850 to 1100 C if run forward. With it
+    dropped, butadiene and vinylacetylene come out 2 to 3 times high at 850 to 950 C, close to the 3 to
+    4 times the authors report for their own model (Norinaga 2008, pp. 204-206).
+  - No transport data: the wall heat-transfer coefficient uses CRECK's conductivity for the species the
+    two mechanisms share.
+  - Its ethylene initiation step differs between the paper and the file (Ea 299.3 against 270.7 kJ/mol);
+    the file is used as published. The thermo file is `td__C2H4_C2H2_C3H6_2005.txt`, SHA-256
     `8a043785ba1554b8dfe01a65830a96a220acbfb83d46efd14b439498272ffbb3`.
-  - Its ethylene initiation step differs between the paper and the file (Ea 299.3 against 270.7 kJ/mol).
-  - Converting it is in [`HANDOFF.md`](HANDOFF.md).
 - **NUIGMech1.1 HT** (923 species) is listed in [`literature/mechanisms.md`](literature/mechanisms.md) as
   a larger alternative. No mechanism has been validated against ethylene pyrolysis lasting seconds at
   1 atm and 700 to 800 C, the regime this instrument runs in. That gap is part of the science case.
@@ -102,13 +128,18 @@ treatment that changed forest growth in Meshot et al. (2009) and Plata et al. (2
 Metric: log10(model/measured) per species and condition; the tables give the median over species of
 the per-species median |log10| (0.30 = a factor of 2).
 
-| Case | What was measured | CRECK | AramcoMech 3.0 | ABF | GRI-Mech 3.0 |
-|---|---|---|---|---|---|
-| V1 Norinaga 2008 Fig. 5, isothermal 0.5 s | pure C2H4, 8 kPa, 1073-1373 K, 7 species | 0.21 | 0.45 | 0.79 | 1.30 |
-| V1b same, measured Fig. 2 profile imposed (the authors' own setup) | same | **0.21** | 0.44 | 0.58 | 1.19 |
-| V2 Plata 2009 thesis Ch. 4 Fig. 3 | C2H4/H2 70/330 sccm, 4 mm preheater, 30-40 ms hot | see note | | | |
-| V3 Nessim 2009 thesis Fig. 9.4 (zones 15 / 30 cm) | C2H4/H2/Ar, 710-770 C, 2.6-5.2 s | **0.13 / 0.08** | 0.70 / 0.24 | 0.16 / 0.29 | 0.09 / 0.25 |
-| V4 Nakashio 1972 Figs. 3-5 (L = 60 cm) | 10-15 % C2H4 in H2, 1 atm, 900-1100 C, 0.008-0.9 s | **0.02-0.08** | 0.03-0.12 | 0.06-0.12 | 0.04-0.12 |
+| Case | What was measured | CRECK | AramcoMech 3.0 | ABF | GRI-Mech 3.0 | Norinaga-Deutschmann |
+|---|---|---|---|---|---|---|
+| V1 Norinaga 2008 Fig. 5, isothermal 0.5 s | pure C2H4, 8 kPa, 1073-1373 K, 7 species | 0.21 | 0.45 | 0.79 | 1.30 | **0.12** |
+| V1b same, measured Fig. 2 profile imposed (the authors' own setup) | same | 0.21 | 0.44 | 0.58 | 1.19 | **0.11** |
+| V2 Plata 2009 thesis Ch. 4 Fig. 3 | C2H4/H2 70/330 sccm, 4 mm preheater, 30-40 ms hot | see note | | | | |
+| V3 Nessim 2009 thesis Fig. 9.4 (zones 15 / 30 cm) | C2H4/H2/Ar, 710-770 C, 2.6-5.2 s | **0.13 / 0.08** | 0.70 / 0.24 | 0.16 / 0.29 | 0.09 / 0.25 | 0.75 / 0.34 |
+| V4 Nakashio 1972 Figs. 3-5 (L = 60 cm) | 10-15 % C2H4 in H2, 1 atm, 900-1100 C, 0.008-0.9 s | **0.02-0.08** | 0.03-0.12 | 0.06-0.12 | 0.04-0.12 | 0.05-0.08 |
+
+- Norinaga-Deutschmann is best on its own data (V1, V1b) and matches Nakashio, but at Nessim's 710 to
+  770 C it underpredicts methane (3 to 17 times) and propene (23 to 65 times), as AramcoMech does. Its
+  only C4H8 forms from H + i-C4H7: it has no ethyl + ethylene addition, no butyl radicals and no
+  n-butane, the low-temperature route to methane (see "Why the mechanisms disagree").
 
 - GRI-Mech looks good on V3 and V4 only because it is scored on the four small species it has. It has
   no butadiene, no vinylacetylene and no benzene.
@@ -291,6 +322,7 @@ C4H4 45, C4H6 4,221, C6H6 40 ppm):
 |---|---|---|---|---|---|---|
 | AramcoMech 3.0 | −1.33 | −1.67 | −0.63 | −2.64 | −1.00 | −2.13 |
 | ABF | −1.58 | −1.22 | −0.25 | −1.08 | −0.32 | −3.52 |
+| Norinaga-Deutschmann | −1.55 | −0.89 | −0.22 | −1.11 | +0.30 | −2.25 |
 | wall bracket cold / hot | −0.15 / +0.10 | −0.06 / +0.04 | −0.09 / +0.06 | −0.18 / +0.11 | −0.09 / +0.05 | −0.23 / +0.16 |
 | Nu 8 | +0.02 | 0.00 | +0.02 | +0.01 | +0.01 | +0.04 |
 | MFC at 25 C | +0.09 | +0.03 | +0.05 | +0.09 | +0.05 | +0.14 |
@@ -304,14 +336,21 @@ at 750 C and shrinks above 850 C (sweep S1); measuring the gas removes it.
 
 The analysis is a brute-force doubling of each of the 40 most active rates plus the initiation steps,
 in an isothermal batch at 750 C for 0.83 s with the BYU feed. Both mechanisms put the largest
-sensitivities on the same few reactions:
+sensitivities on the same few reactions. Rate constants are compared at 1023 K in the direction of
+CRECK's net flux, duplicate reactions summed:
 
-| Reaction | d ln(CH4)/d ln k: CRECK / AramcoMech | k_CRECK / k_Aramco at 1023 K |
+| Reaction (direction of net flux) | d ln(CH4)/d ln k: CRECK / AramcoMech | k_CRECK / k_Aramco |
 |---|---|---|
-| C4H8-1 + H = C2H4 + C2H5 (the ethyl + ethylene channel, reverse) | +1.10 / +1.47 | 31 |
-| n-C4H10 (+M) = 2 C2H5 (ethyl recombination) | −0.79 / −0.87 | (different fall-off forms) |
-| C3H5-A + CH3 (+M) = C4H8-1 | +0.67 / +1.08 | 5.6 |
-| C2H6 + H = C2H5 + H2 | +0.10 / +0.41 | 1.0 |
+| C2H5 + C2H4 to 1-C4H8 + H (the ethyl + ethylene step) | +1.10 / +1.47 | 2.1 |
+| 2 C2H5 to n-C4H10 (ethyl recombination) | −0.79 / −0.87 | not matched (species named differently) |
+| 1-C4H8 to C3H5-A + CH3 (1-butene splitting) | +0.67 / +1.08 | 3.8 |
+| C2H5 + H2 to C2H6 + H | +0.10 / +0.41 | 1.4 |
+
+Swap test (`out/sensitivity/swap_test_750C.csv`): AramcoMech run with CRECK's rate constants for the
+first and third rows moves its methane from 161 to 2,000 ppm (92 % of the log gap to CRECK's 2,510)
+and its benzene from 0.40 to 4.8 ppm (57 %). CRECK run with AramcoMech's two moves the other way by
+69 % (methane) and 45 % (benzene). The rest of the gap lies in other reactions and in the
+thermochemistry, which sets the reverse rates.
 
 - The channel's products are hundreds of ppm at 750 C, easy for GC:
   - 1-butene: 963 (CRECK) against 377 ppm (AramcoMech);
@@ -329,7 +368,7 @@ sensitivities on the same few reactions:
 | acetylene | 157 → 524 → 7,245 ppm | alkyne hypothesis (Plata 2010) | co-elutes with ethylene on many GC columns (Plata could not measure it) and MS m/z 26 is an ethylene fragment, so FTIR, laser absorption or a resolving GC column |
 | propyne, vinylacetylene | 0.3 → 34 → 549 ppm; 0.5 → 45 → 3,711 ppm | alkynes; growth rate linear in vinylacetylene (Plata 2010) | GC-FID |
 | 1,3-butadiene, propene | 441 → 4,221 → 21,000 ppm; 104 → 2,791 → 8,963 ppm | chain products; propene discriminates the mechanisms | GC-FID |
-| **1-butene, n-butane** | hundreds of ppm at 750 C | pins down the ethyl + ethylene rate that makes the mechanisms disagree | GC-FID |
+| **1-butene, n-butane** | hundreds of ppm at 750 C | pin down the two steps (ethyl + ethylene, 1-butene splitting) behind the mechanism spread | GC-FID |
 | benzene (and naphthalene above 800 C) | 0.2 → 40 → 8,800 ppm | aromatics and soot; growth rate linear in benzene (Plata 2010) | GC-FID or MS m/z 78 |
 | H2O | as dosed | REQ-305 | hygrometers foul with hydrocarbons (literature/survey.md); MS m/z 18 or a laser hygrometer, after the preheater |
 | CO, CO2, O2 | tens to thousands of ppm when O2 is dosed | O2 goes to CO, not water | FTIR or GC with a methanizer; MS cannot separate CO from C2H4 at m/z 28 |
@@ -382,6 +421,8 @@ not committed; `scripts/animate.py` regenerates it.
 | Path | What it is |
 |---|---|
 | `scripts/mechanisms.py` | downloads, checks (SHA-256) and converts the mechanisms into `mechanisms/cache/` (gitignored) |
+| `scripts/detchem2ck.py` | converts the Norinaga-Deutschmann DETCHEM file to CHEMKIN and Cantera YAML (changes listed in its docstring) |
+| `scripts/norinaga_drop_check.py` | effect of the five dropped Norinaga reactions → `out/validation/norinaga_drop_check.json` |
 | `scripts/geometry.py`, `scripts/profiles.py` | gas path from the CAD parameters; wall profiles (MTI chart, three brackets); run 2 loader |
 | `scripts/pfr.py`, `scripts/species.py` | plug-flow model with wall heat transfer and substrate zone; species names across mechanisms |
 | `scripts/validate.py` | V1, V1b, V2, V3, V4 → `out/validation/` |
@@ -389,7 +430,7 @@ not committed; `scripts/animate.py` regenerates it.
 | `scripts/sweeps.py` | S1 to S7 → `out/sweeps/` |
 | `scripts/cfd_rerun.py` | run 2's fields → `out/cfd_rerun/` |
 | `scripts/dose.py` | published treatment range and hot-wall equivalence → `out/dose/` |
-| `scripts/sensitivity.py` | sensitivity at 750 C → `out/sensitivity/` |
+| `scripts/sensitivity.py` | sensitivity, shared rate constants and swap test at 750 C → `out/sensitivity/` |
 | `scripts/bonaparte.py` | water and CO in Bonaparte's O2 series → `out/bonaparte_o2.csv` |
 | `scripts/animate.py`, `scripts/figures.py`, `scripts/style.py` | tracks, video, figures |
 | `literature/` | survey, mechanism review, sources and search logs, Pi full-text notes, BibTeX, digitized data |
@@ -406,8 +447,9 @@ export PIP_TIMEOUT=600 PIP_RETRIES=2
 python3.12 -m venv /tmp/venv-chem && . /tmp/venv-chem/bin/activate
 pip install cantera==3.2.0 numpy==2.5.5 scipy==1.18.1 matplotlib==3.11.2 pandas==3.1.2 imageio-ffmpeg==0.8.2
 cd simulation/gas-chemistry/scripts
-python mechanisms.py                     # download, check and convert (CRECK, ABF, AramcoMech 3.0)
-python validate.py --workers 4           # V1, V1b, V2, V3, V4
+python mechanisms.py                     # download, check and convert (CRECK, ABF, AramcoMech 3.0, Norinaga)
+python validate.py --workers 4           # V1, V1b, V2, V3, V4, five mechanisms
+python norinaga_drop_check.py
 python convergence.py
 python sweeps.py --workers 3             # S1 to S7
 python cfd_rerun.py --workers 4          # needs simulation/cfd/out/profiles.csv
@@ -427,8 +469,9 @@ cd ../../.. && python .claude/skills/provenance/scripts/manifest.py check simula
 ## Open items
 
 - Not validated on this instrument: POC-301 sampling as above.
-- Convert the Norinaga-Deutschmann mechanism (sources and checks in [`HANDOFF.md`](HANDOFF.md)) and run
-  V1b and V4 with it.
+- Norinaga-Deutschmann: the published file cannot be integrated as it stands (five reactions dropped,
+  see "Mechanisms"); how DETCHEM integrates them is not documented. Its O-free chemistry rules it out
+  for the water and O2 cases.
 - Run 2's version 0 field used an assumed wall. Rerun on its next version, and on its 3-D cell field
   for the substrate zone.
 - The thermal blocks inside the tube are not modeled.
