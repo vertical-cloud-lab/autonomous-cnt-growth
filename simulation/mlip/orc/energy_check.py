@@ -75,7 +75,8 @@ def main():
     if a.write_ref:
         ref = json.loads(REF.read_text()) if REF.exists() else {}
         ref[a.model] = res
-        REF.write_text(json.dumps(ref, indent=0))
+        # one model per line, so adding a model is a one-line diff
+        REF.write_text("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, separators=(',', ':'))}" for k, v in sorted(ref.items())) + "\n}\n")
         print(a.model, {k: round(v["e_per_atom"], 6) for k, v in res.items()})
         return
     ref = json.loads(REF.read_text())[a.model]

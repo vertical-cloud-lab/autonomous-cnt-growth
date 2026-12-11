@@ -32,3 +32,10 @@ WARNING: All log messages before absl::InitializeLog() is called are written to 
 I0000 00:00:1796989699.691083   10840 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING:tensorflow:UserWarning: enabling the new type promotion must happen at the beginning of the program. Please ensure no TF APIs have been used yet.
 E0000 00:00:1796989702.250389   10840 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+[tensorpotential] Info: Environment variable TF_USE_LEGACY_KERAS is automatically set to '1'.
+[tensorpotential] Info: tf.experimental.numpy behavior enabled.
+[tensorpotential] Info: TensorFloat-32 execution disabled.
+Using cached GRACE model from /home/runner/.cache/grace/GRACE-2L-OMAT
+Model license: Academic Software License
+grace-2l-omat c2h2_ccd {'E_ads_initial': -1.9807897367246028, 'Ea': 1.3186014815942144, 'd_TS_A': 1.851490900209109, 'max_at_end': False, 'dE_end_constrained': -0.898092101271061, 'dE_end_released': -0.898092101271061, 'd_CC_end_released_A': 2.9914909002091106, 'points_converged': 17, 'points': 17, 'method': 'drag', 'Ea_coarse': 1.129641230935249, 'fine': [[1.811, 1.1954], [1.831, 1.2594], [1.851, 1.3186], [1.871, 0.6724]], 'Ea_fine': 1.3186014815942144, 'd_TS_fine_A': 1.851490900209109, 'seconds': 148.8}
+exit 0

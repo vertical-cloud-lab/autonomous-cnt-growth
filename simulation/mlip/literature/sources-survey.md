@@ -362,3 +362,27 @@ contact parameter in any request; no Google Scholar, no browser. OpenAlex began 
 | NIST Interatomic Potentials Repository, C-Fe-H and C-Fe system pages and the Meng Fe-C-H entry | ctcms.nist.gov/potentials | dataset-card |
 | Materials Cloud record for the Dragoni Fe GAP data | 10.24435/materialscloud:2017.0006/v2 | dataset-card (API metadata) |
 | MatPES on Hugging Face and matpes.ai | huggingface.co/api/datasets/materialyze/matpes; matpes.ai | dataset-card |
+
+## Run 11 resume (2026-12-11): DeePMD GPU speed for J1's sizing
+
+Edison refused the key again (403 at login, 10:41 UTC; `edison/README.md`), so this was manual only.
+
+| Time (UTC) | Engine | Query | Result |
+|---|---|---|---|
+| 11:49 | OpenAlex | `DeePMD-kit performance GPU molecular dynamics` | 458 works; read the top 8 titles. DeePMD-kit v2 (10.1063/5.0155600) and v3 (10.1021/acs.jctc.5c00340) are the ones with benchmarks |
+| 11:49 | Semantic Scholar | `DeePMD-kit v2 multiple backends performance` | no records returned |
+| 11:49 | Europe PMC full-text API | PMC12213307 (DeePMD-kit v3) | HTTP 500 |
+| 11:50 | PMC article page, plain curl | PMC12213307 | full text read (one request had gone out first with a browser user agent by mistake; it was discarded, and the plain request repeated) |
+| 11:50 | PMC supporting information | NIHMS2092628 SI PDF | stopped at PMC's "Preparing to download" bot check; not retried |
+
+What it gives (DeePMD-kit v3, Zeng et al. 2025, J. Chem. Theory Comput., `verified-full-text` for the
+main text):
+
+- LAMMPS MD speed in ms per step was measured for DPA-1 (L = 0, the attention-free descriptor closest
+  to DeepCNT-22's `se_e2_a`), DPA-1 (L = 2) and DPA-2. The runs used water boxes of several sizes, FP64
+  and FP32, three backends, and single H100, A800 and 4090 cards.
+- The numbers are in Fig. 4 and SI Tables S1 to S3, and the SI was behind the bot check. So J1's
+  assumption (2.5 ms per step for a 65-atom run on an L40S) still has no published number behind it.
+  J0 measures it before anything long is submitted (`../orc/README.md`).
+- DeepCNT-22 itself is `se_e2_a` with a 5.0 Å cutoff, `sel` [60, 80], embedding [16, 32, 64] and fitting
+  [256, 256, 256]. This was read from the model file.

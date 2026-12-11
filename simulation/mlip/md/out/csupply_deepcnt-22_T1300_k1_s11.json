@@ -38,7 +38,11 @@
   29.0,
   30.0,
   31.0,
-  32.0
+  32.0,
+  33.0,
+  34.0,
+  35.0,
+  36.0
  ],
  "state": [
   {
@@ -360,6 +364,46 @@
    "largest_C_cluster": 3,
    "fe_surface_atoms": 40,
    "fe_surface_coverage_by_network": 0.0
+  },
+  {
+   "nC": 33,
+   "dissolved": 16,
+   "surface_mono": 1,
+   "in_CC_bonds": 16,
+   "networked_ge5": 0,
+   "largest_C_cluster": 4,
+   "fe_surface_atoms": 39,
+   "fe_surface_coverage_by_network": 0.0
+  },
+  {
+   "nC": 34,
+   "dissolved": 15,
+   "surface_mono": 1,
+   "in_CC_bonds": 18,
+   "networked_ge5": 0,
+   "largest_C_cluster": 4,
+   "fe_surface_atoms": 39,
+   "fe_surface_coverage_by_network": 0.0
+  },
+  {
+   "nC": 35,
+   "dissolved": 14,
+   "surface_mono": 1,
+   "in_CC_bonds": 20,
+   "networked_ge5": 0,
+   "largest_C_cluster": 4,
+   "fe_surface_atoms": 42,
+   "fe_surface_coverage_by_network": 0.0
+  },
+  {
+   "nC": 36,
+   "dissolved": 13,
+   "surface_mono": 1,
+   "in_CC_bonds": 22,
+   "networked_ge5": 0,
+   "largest_C_cluster": 4,
+   "fe_surface_atoms": 40,
+   "fe_surface_coverage_by_network": 0.0
   }
  ],
  "T_inst_K": [
@@ -394,7 +438,11 @@
   1460.4,
   1255.3,
   1198.3,
-  1379.8
+  1379.8,
+  1200.4,
+  1316.2,
+  1265.2,
+  1313.6
  ],
- "s_per_step": 0.08564895756542683
+ "s_per_step": 0.08562593482600318
 }

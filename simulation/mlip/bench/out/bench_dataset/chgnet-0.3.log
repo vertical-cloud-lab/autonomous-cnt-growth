@@ -7,3 +7,44 @@ Structure graph_id=None has 4 isolated atom(s) with atom_graph_cutoff=6. CHGNet 
 Structure graph_id=None has 2 isolated atom(s) with atom_graph_cutoff=6. CHGNet calculation will likely go wrong
 Structure graph_id=None has 1 isolated atom(s) with atom_graph_cutoff=6. CHGNet calculation will likely go wrong
 Structure graph_id=None has 4 isolated atom(s) with atom_graph_cutoff=6. CHGNet calculation will likely go wrong
+CHGNet v0.3.0 initialized with 412,525 parameters
+CHGNet will run on cpu
+{
+ "model": "chgnet-0.3",
+ "desc": "CHGNet 0.3.0 (MPtrj)",
+ "n_struct": 300,
+ "n_atoms": 27245,
+ "stride": 1,
+ "e_rmse_meV_atom": 56.1670641588982,
+ "e_rmse_meV_atom_bs_sd": 4.493988966870021,
+ "f_rmse_eV_A": 0.6200808222830704,
+ "f_rmse_bs_sd": 0.009581731079860097,
+ "f_mae_eV_A": 0.45910997731595066,
+ "f_rmse_Fe": 0.4904999346479328,
+ "f_rmse_C": 0.6699430656083837,
+ "ref_force_rms": 1.7178120741837768,
+ "mu_fit_eV": {
+  "Fe": 2.9436113325944913,
+  "C": 1.1838839807598736
+ },
+ "by_group": {
+  "FeC": {
+   "n_struct": 210,
+   "e_rmse_meV_atom": 58.362857478262995,
+   "f_rmse": 0.6461697053147983
+  },
+  "Fe": {
+   "n_struct": 45,
+   "e_rmse_meV_atom": 20.418158629212872,
+   "f_rmse": 0.27535134526616145
+  },
+  "C": {
+   "n_struct": 45,
+   "e_rmse_meV_atom": 68.6948674860553,
+   "f_rmse": 0.555567689524888
+  }
+ },
+ "seconds": 264.4,
+ "s_per_atom_eval": 0.009706018097489487
+}
+exit 0

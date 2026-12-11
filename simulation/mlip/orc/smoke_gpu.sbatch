@@ -34,8 +34,9 @@ partition=os.environ.get('SLURM_JOB_PARTITION'), qos=os.environ.get('SLURM_JOB_Q
 cat gpu.json
 
 echo "== 2. energy check against the runner"
-for pair in ${MODELS_J0:-deepmd:deepcnt-22 grace:grace-2l-oam grace:grace-2l-omat orb:orb-v3-c-inf-omat orb:orb-v3-c-inf-mpa \
-            mattersim:mattersim-5m mace:mace-mpa-0-m mace:mace-omat-0-m sevenn:7net-mf-ompa-omat sevenn:7net-0}; do
+# the candidates for the pick (../README.md, section 2) and DeepCNT-22; every family here is one setup_env.sh builds
+for pair in ${MODELS_J0:-deepmd:deepcnt-22 orb:orb-v3-c-inf-mpa orb:orb-v3-c-inf-omat grace:grace-2l-omat grace:grace-2l-oam \
+            sevenn:7net-mf-ompa-omat sevenn:7net-omni-mpa mace:mace-matpes-pbe-0 mace:mace-mpa-0-m}; do
   env=${pair%%:*}; model=${pair#*:}
   if conda activate "mlip-$env"; then
     python -I "$M/orc/energy_check.py" --model "$model" --check "energy_$model.json" 2>&1 | grep -E "PASS|FAIL|Error" \
@@ -63,8 +64,8 @@ conda deactivate
 
 echo "== 4. foundation potentials on the J2 system (275 atoms, 400 steps of 0.75 fs)"
 mkdir -p md_src && cp -r "$M/md/." md_src/ && cp -r "$M/bench" ./bench
-for pair in ${MODELS_J2:-grace:grace-2l-oam grace:grace-2l-omat orb:orb-v3-c-inf-omat mattersim:mattersim-5m mace:mace-mpa-0-m \
-            mace:mace-omat-0-m sevenn:7net-mf-ompa-omat}; do
+for pair in ${MODELS_J2:-orb:orb-v3-c-inf-mpa orb:orb-v3-c-inf-omat grace:grace-2l-omat grace:grace-2l-oam \
+            sevenn:7net-mf-ompa-omat sevenn:7net-omni-mpa mace:mace-matpes-pbe-0 mace:mace-mpa-0-m}; do
   env=${pair%%:*}; model=${pair#*:}
   conda activate "mlip-$env" || { fail=1; continue; }
   timeout 1200 python md_src/gas.py --model "$model" --T 1073 --nfe 55 --n-c2h4 30 --n-h2 20 --box 25 --ps 0.3 --dt 0.75 \

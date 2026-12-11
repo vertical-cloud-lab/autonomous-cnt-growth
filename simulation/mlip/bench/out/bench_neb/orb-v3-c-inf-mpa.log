@@ -30,3 +30,11 @@ W1211 11:45:02.761000 9327 torch/_dynamo/convert_frame.py:2061] [15/256]    func
 W1211 11:45:02.761000 9327 torch/_dynamo/convert_frame.py:2061] [15/256]    last reason: None
 W1211 11:45:02.761000 9327 torch/_dynamo/convert_frame.py:2061] [15/256] To log all recompilation reasons, use TORCH_LOGS="recompiles".
 W1211 11:45:02.761000 9327 torch/_dynamo/convert_frame.py:2061] [15/256] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+=== 2026-12-11T11:50:54Z bench_neb.py --model orb-v3-c-inf-mpa  --reactions c2h2_ccd,c2h4_ads --reactions c2h2_ccd (threads 1)
+/home/runner/mlenv/orb/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/common/training/util.py:20: UserWarning: Setting global torch default dtype to torch.float32.
+  warnings.warn(f"Setting global torch default dtype to {torch_dtype}.")
+/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/common/training/util.py:22: UserWarning: Consider passing 'precision=float32-high' for significantly higher (>2x) model throughput if high precision is not required.
+  warnings.warn(
