@@ -196,11 +196,11 @@ REQ-504 and REQ-505 against these data and writes
 [`synthesis/animate_growth.py`](synthesis/animate_growth.py) animates the six in-situ height curves of
 the first figure on per-panel clocks (20 s plus a 3 s hold, 30 frames/s).
 
-- The render is not committed. It is on YouTube as an unlisted video, ID `OMddHV-KP5U`, for the
+- The render is not committed. It is on YouTube as an unlisted video, ID `-cetVXF_L0I`, for the
   playlist "Autonomous CNT growth instrument: design progression".
-- Its description cites Meshot 2008 wrongly, and the upload token cannot edit it. The correct
-  citation is E. R. Meshot and A. J. Hart, Appl. Phys. Lett. 92, 113107 (2008),
-  doi:10.1063/1.2889497.
+- That upload replaces `OMddHV-KP5U`, whose Meshot 2008 traces predate the overlap filter (up to
+  0.04 mm off where one curve runs under another) and whose description cites Meshot 2008 wrongly.
+  The upload token cannot edit or delete the old one, so put only `-cetVXF_L0I` in the playlist.
 
 ## Rerunning
 
