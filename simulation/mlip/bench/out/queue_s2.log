@@ -1,0 +1,3 @@
+10:38:31 start bench_static.py mace-mp-0a-m  --tests surfaces,adsorption_atoms
+10:39:37 end   bench_static.py mace-mp-0a-m exit exit 0
+10:39:37 start bench_static.py orb-v3-c-inf-mpa  --tests surfaces,adsorption_atoms,nanotubes

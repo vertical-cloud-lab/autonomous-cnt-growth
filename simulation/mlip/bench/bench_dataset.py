@@ -54,9 +54,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--n", type=int, default=300)
+    ap.add_argument("--stride", type=int, default=1,
+                    help="every stride-th structure of the subset (2 for the slowest potentials; compare.py "
+                         "then compares every potential on the structures they share)")
     a = ap.parse_args()
     out = HERE / "out" / "dataset"; out.mkdir(parents=True, exist_ok=True)
     db, ids = subset(a.n)
+    ids = ids[::a.stride]
     calc = get_calc(a.model)
     recs = []
     t0 = time.time()
@@ -99,7 +103,7 @@ def main():
         by_group[g] = {"n_struct": int(m.sum()),
                        "e_rmse_meV_atom": float(np.sqrt(np.mean(resid[m] ** 2)) * 1000),
                        "f_rmse": float(np.sqrt(fsq[m].sum() / (3 * n[m].sum())))}
-    summ = {"model": a.model, "desc": MODELS[a.model][2], "n_struct": len(recs), "n_atoms": int(n.sum()),
+    summ = {"model": a.model, "desc": MODELS[a.model][2], "n_struct": len(recs), "n_atoms": int(n.sum()), "stride": a.stride,
             "e_rmse_meV_atom": float(np.sqrt(np.mean(resid ** 2)) * 1000),
             "e_rmse_meV_atom_bs_sd": float(np.std(bs_e) * 1000),
             "f_rmse_eV_A": f_rmse, "f_rmse_bs_sd": float(np.std(bs_f)), "f_mae_eV_A": f_mae,

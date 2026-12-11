@@ -10,6 +10,9 @@ for every potential:
   c2h2_cc  C2H2* -> CH* + CH*   (C-C scission)
   c2h2_ch  C2H2* -> C2H* + H*   (first C-H scission)
   c2h4_ch  C2H4* -> C2H3* + H*  (first C-H scission)
+  c2h4_ads, c2h2_ads   adsorption only (the initial state, no NEB): the cheap way to get both
+                       adsorption energies for every potential
+Results are merged into an existing out/neb/<model>.json, so reactions can be added in later passes.
 The initial state is the molecule laid flat with its center over a fourfold hollow, C-C along [100],
 then relaxed; its energy against the clean slab and the gas molecule is the adsorption energy. The
 final state moves the leaving H (or one CH) to the nearest free hollow 2.5 to 3.2 A away and relaxes.
@@ -101,7 +104,7 @@ def run_neb(ini, fin, nimg=5, steps=250):
     images = [ini] + [ini.copy() for _ in range(nimg)] + [fin]
     for im in images:
         im.calc = bs.CALC
-    neb = NEB(images, climb=True, allow_shared_calculator=True)
+    neb = NEB(images, climb=True, allow_shared_calculator=True, method="improvedtangent")
     try:
         neb.interpolate(method="idpp", mic=True)
     except Exception:
@@ -121,6 +124,10 @@ def main():
     out = HERE / "out" / "neb"; out.mkdir(parents=True, exist_ok=True)
     setup(a.model)
     res = {"model": a.model, "desc": MODELS[a.model][2], "reactions": {}}
+    prev = out / f"{a.model}.json"
+    if prev.exists():  # add to the earlier passes
+        res = json.loads(prev.read_text())
+        res.setdefault("reactions", {})
     for rx in a.reactions.split(","):
         t0 = time.time()
         try:
@@ -132,6 +139,11 @@ def main():
             g = molecule(mol); g.center(vacuum=7.0); g.pbc = True
             e_gas = relax(g)
             e_ads = e_ini - e_slab - e_gas
+            if rx.endswith("_ads"):
+                res["reactions"][rx] = {"E_ads_initial": float(e_ads), "seconds": round(time.time() - t0, 1)}
+                print(a.model, rx, res["reactions"][rx], flush=True)
+                (out / f"{a.model}.json").write_text(json.dumps(res, indent=1))
+                continue
             sym = ini.get_chemical_symbols()
             ic = [i for i in range(n_slab, len(ini)) if sym[i] == "C"]
             ih = [i for i in range(n_slab, len(ini)) if sym[i] == "H"]
@@ -151,9 +163,8 @@ def main():
             else:
                 d_end = fin.get_distance(ic[0], ic[1])
             prof, conv = run_neb(ini, fin, a.nimg, a.steps)
-            res["nimg"] = a.nimg
             res["reactions"][rx] = {"E_ads_initial": float(e_ads), "Ea": float(prof.max()), "dE": float(prof[-1]), "profile": prof.tolist(),
-                                    "converged": conv, "final_separation_A": float(d_end),
+                                    "converged": conv, "final_separation_A": float(d_end), "nimg": a.nimg, "steps": a.steps,
                                     "seconds": round(time.time() - t0, 1)}
         except Exception as ex:
             res["reactions"][rx] = {"error": f"{type(ex).__name__}: {str(ex)[:300]}"}

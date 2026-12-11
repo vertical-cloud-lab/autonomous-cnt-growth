@@ -1,8 +1,10 @@
 # Edison literature tasks: run 11 (MLIPs)
 
-**Status (2026-12-11, 04:53 UTC): not run.** Edison refused the repository's API key at login, as it
-did on 2026-12-09 ([`../../../literature/edison/README.md`](../../../literature/edison/README.md)).
-No task was created and there are no task ids. Nothing in this folder is Edison output.
+**Status (2026-12-11, 10:41 UTC): not run.** Edison refused the repository's API key at login, as it
+did on 2026-12-09 ([`../../../literature/edison/README.md`](../../../literature/edison/README.md)),
+at 04:53 UTC in run 11's first session, and again at 10:41 UTC in the resume session (one more try,
+as Sterling asked). No task was created and there are no task ids. Nothing in this folder is Edison
+output.
 
 ## What was asked
 
@@ -25,6 +27,12 @@ same scrubbing of e-mails, signed URLs and account fields before anything is wri
   task; the script stopped.
 - A plain `POST /auth/login` with the key gave the same `403 {"detail":"Forbidden"}`. The secret has no
   whitespace; it is not shaped like a JWT, and passing it as `jwt=` also failed to authenticate.
+
+- Resume session, 10:40 to 10:41 UTC, `edison-client` 0.19.0 in a fresh Python 3.12.16 venv:
+  `EdisonClient(api_key=...)` returned without error, because the client does not log in until the
+  first request. `edison_tasks.py submit` then failed on the first task with `403 Forbidden` from
+  `https://api.platform.edisonscientific.com/auth/login`. The key is present in the environment
+  (213 characters; its value was never printed). One attempt, as asked; no retries.
 
 So the manual searches (OpenAlex, Semantic Scholar, Crossref, arXiv, publisher pages through the lab Pi)
 carried the literature step alone; see [`../sources-survey.md`](../sources-survey.md) and

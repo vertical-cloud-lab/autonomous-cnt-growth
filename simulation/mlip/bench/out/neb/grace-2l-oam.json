@@ -1,0 +1,10 @@
+{
+ "model": "grace-2l-oam",
+ "desc": "GRACE-2L-OAM (OMat24 then sAlex + MPtrj)",
+ "reactions": {
+  "c2h4_ads": {
+   "E_ads_initial": -1.4979333982279144,
+   "seconds": 20.1
+  }
+ }
+}

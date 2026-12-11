@@ -13,6 +13,13 @@ surface monomers, C-C bonded, in networks of 5 or more, and the fraction of Fe s
 by networked carbon (rising to 1 means encapsulation). Writes out/csupply_<model>_T<T>_k<k>.json and
 an .extxyz with a frame every 4 ps.
 
+Thermostat (resume run, 2026-12-11): --thermostat nhc (default) is a Nose-Hoover chain (3 links,
+100 fs damping) with linear and angular momentum zeroed every chunk, the same as the ORC input
+(../orc/in.csupply.lmp: fix nvt, Tdamp 0.1 ps, fix momentum) and Hedman et al. 2024. The first run used
+--thermostat langevin (friction 0.01 per fs, a 0.1 ps velocity memory), which slows diffusion; its
+partial runs are kept but not pooled with the NHC runs. The analysis grid (--chunk-ps) is shortened to
+the feed interval when carbon arrives faster than once per ps, so every scheduled atom is added.
+
 The rates reachable in hundreds of picoseconds (k = 0.1 to 1 per ps) are 10^5 to 10^7 times the
 experimental carbon flux per particle, so read trends (how the partition shifts with k and T), not
 absolute times. The production version on GPUs (../orc/) runs k down to 0.5 per ns, Hedman's rate.
@@ -31,6 +38,12 @@ sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / "bench"))
 from calculators import get_calc  # noqa: E402
 from md_tools import carbon_state, dump_json, fe55_c, langevin, langevin_keep  # noqa: E402
 from ase import units
+from ase.md.nose_hoover_chain import NoseHooverChainNVT
+from ase.md.velocitydistribution import MaxwellBoltzmannDistribution, Stationary, ZeroRotation
+
+
+def nhc(at, T, dt_fs, tdamp_fs=100.0):
+    return NoseHooverChainNVT(at, timestep=dt_fs * units.fs, temperature_K=T, tdamp=tdamp_fs * units.fs, tchain=3)
 
 
 def add_carbon(at, rng, T):
@@ -64,17 +77,28 @@ def main():
     ap.add_argument("--chunk-ps", type=float, default=1.0, help="analysis grid; carbon is added on this grid")
     ap.add_argument("--frame-ps", type=float, default=4.0, help="extxyz frame interval (0.1 for a movie)")
     ap.add_argument("--tag", default="", help="suffix for the output names")
+    ap.add_argument("--thermostat", choices=["nhc", "langevin"], default="nhc")
+    ap.add_argument("--nadd", type=int, default=0, help="carbon atoms to add (sets --total-ps = nadd / k)")
     a = ap.parse_args()
+    if a.nadd:
+        a.total_ps = a.nadd * a.interval_ps
+    a.chunk_ps = min(a.chunk_ps, a.interval_ps)
     out = HERE / "out"; out.mkdir(exist_ok=True)
     k = 1 / a.interval_ps
     tag = f"csupply_{a.model}_T{a.T:.0f}_k{k:.3g}_s{a.seed}{a.tag}"
     rng = np.random.default_rng(a.seed)
     at = fe55_c(a.nc0, box=24.0)
     calc = get_calc(a.model)
-    dyn = langevin(at, calc, a.T, a.dt, seed=a.seed + 10)
+    if a.thermostat == "langevin":
+        dyn = langevin(at, calc, a.T, a.dt, seed=a.seed + 10)
+    else:
+        at.calc = calc
+        MaxwellBoltzmannDistribution(at, temperature_K=a.T, rng=np.random.default_rng(a.seed + 10))
+        Stationary(at); ZeroRotation(at)
+        dyn = nhc(at, a.T, a.dt)
     dyn.run(int(2000 / a.dt))  # 2 ps to equilibrate
-    res = {"model": a.model, "T_K": a.T, "k_per_ps": k, "dt_fs": a.dt, "seed": a.seed, "t_ps": [], "state": [],
-           "s_per_step": None}
+    res = {"model": a.model, "T_K": a.T, "k_per_ps": k, "dt_fs": a.dt, "seed": a.seed, "thermostat": a.thermostat,
+           "chunk_ps": a.chunk_ps, "t_ps": [], "state": [], "T_inst_K": [], "s_per_step": None}
     steps_chunk = int(round(a.chunk_ps * 1000 / a.dt)); next_add = 0.0
     frame_every = max(1, int(round(a.frame_ps / a.chunk_ps))); json_every = max(1, int(round(4.0 / a.chunk_ps)))
     t0 = time.time(); n = 0
@@ -83,11 +107,18 @@ def main():
         if t >= next_add - 1e-9:
             add_carbon(at, rng, a.T)
             at.calc = calc
-            dyn = langevin_keep(at, a.T, a.dt, seed=a.seed + 100 + i)
+            if a.thermostat == "langevin":
+                dyn = langevin_keep(at, a.T, a.dt, seed=a.seed + 100 + i)
+            else:  # a new chain for the new atom count; keep the velocities, drop drift and spin
+                Stationary(at); ZeroRotation(at)
+                dyn = nhc(at, a.T, a.dt)
             next_add += a.interval_ps
+        elif a.thermostat == "nhc":
+            Stationary(at); ZeroRotation(at)
         dyn.run(steps_chunk); n += steps_chunk
         st = carbon_state(at)
         res["t_ps"].append(round(t + a.chunk_ps, 4)); res["state"].append(st)
+        res["T_inst_K"].append(round(float(at.get_temperature()), 1))
         res["s_per_step"] = (time.time() - t0) / n
         if (i + 1) % frame_every == 0:
             write(out / f"{tag}.extxyz", at, append=True)
@@ -95,6 +126,7 @@ def main():
             dump_json(out / f"{tag}.json", res)
             print(f"{tag} t={t + a.chunk_ps:.1f} ps {st} {res['s_per_step']:.3f} s/step", flush=True)
     dump_json(out / f"{tag}.json", res)
+    write(out / f"{tag}_final.extxyz", at)
 
 
 if __name__ == "__main__":

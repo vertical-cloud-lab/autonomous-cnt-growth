@@ -155,9 +155,9 @@ def load(model):
     p = OUT / "neb" / f"{model}.json"
     if p.exists():
         d = json.loads(p.read_text())["reactions"]
-        for rx, key in (("c2h2_cc", "c2h2_cc"), ("c2h2_ch", "c2h2_ch"), ("c2h4_ch", "c2h4_ch")):
+        for rx, key in (("c2h2_ads", None), ("c2h4_ads", None), ("c2h2_cc", "c2h2_cc"), ("c2h2_ch", "c2h2_ch"), ("c2h4_ch", "c2h4_ch")):
             r = d.get(rx, {})
-            if "Ea" in r:
+            if "Ea" in r and key:
                 v[f"Ea_{key}_fe100"] = r["Ea"]
                 v[f"_conv_{key}"] = r.get("converged")
             if "E_ads_initial" in r:

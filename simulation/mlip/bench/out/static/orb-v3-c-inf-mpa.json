@@ -9,7 +9,8 @@
   "c_in_bcc": 124.3,
   "c_in_fcc": 34.4,
   "h_in_bcc": 34.1,
-  "surfaces": 26.4
+  "surfaces": 109.9,
+  "adsorption_atoms": 171.4
  },
  "errors": {},
  "fe_bcc_a": 2.837338366031262,
@@ -45,6 +46,15 @@
  ],
  "E_sol_C_oct_fcc": 0.5030065774917603,
  "E_sol_H_tet_bcc_vs_halfH2": 0.14087754860520363,
- "gamma_fe110_Jm2": 2.4200927162540316,
- "gamma_fe100_Jm2": 2.4521210385546186
+ "gamma_fe110_Jm2": 2.4200947293500015,
+ "gamma_fe100_Jm2": 2.4521231474047096,
+ "E_ads_C_fe100_hollow_vs_graphene": -0.24033546447753906,
+ "E_C_fe100_subsurface_vs_graphene": 0.9351215362548828,
+ "C_fe100_subsurface_depth_A": 1.4347313020903503,
+ "E_ads_C_fe110_sites_vs_graphene": {
+  "LB": 0.03830146789550781,
+  "3F": 0.038906097412109375
+ },
+ "E_ads_C_fe110_vs_graphene": 0.03830146789550781,
+ "E_ads_H_fe110_vs_halfH2": -0.7731328010559082
 }
