@@ -39,6 +39,9 @@ release notes).
   - `outreach/growth/mks-248d-cad-questions.txt` (a draft for Sterling);
   - the fidelity registry and table;
   - the encrypted pre-release `vendor-cad-mks-20261211`.
+- **Checks:** `check_all.py` with CadQuery (21:10 to 21:57 UTC) exited 0 with 40 of 41 checks passing; the
+  control tests were skipped there (no pytest in the venv) and pass when run separately (82 tests). The fast
+  checks re-run on the final tree pass (34 of 34). The interfaces are unchanged (6 pass, 8 known open).
 - **Next (Sterling):**
   - decrypt the drop into `cnt-vendor-cad` and delete the pre-release;
   - accept or change DEC-988;
