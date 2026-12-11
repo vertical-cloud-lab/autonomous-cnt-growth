@@ -197,7 +197,8 @@ holes). Inputs and their sources are in [`params.py`](params.py).
     ([`gas_props.py`](gas_props.py), [`out/gas_props_check.json`](out/gas_props_check.json)).
 - **Kinetics.** First-order surface deposition per species, k_s(T) Arrhenius.
   - C2H4: the BYU fit, divided by Li 2008's hydrogen-inhibition factor 0.545 for REQ-312's H2-free Ar recipe.
-  - The capping precursor: benzene's transport properties, reaction probability 1e-3 (bracket 1e-4 to 1e-2).
+  - The capping precursor: benzene's transport properties, reaction probability 1e-3 (the Monte Carlo brackets 1e-4 to
+    1e-2; the beams also fit at 2.5e-5 but not at 5e-6, `out/alt_precursor.md`).
   - Its level scales with the time the gas spends hot and with its temperature (`params.x_matured`):
     - preheater off: about 0.05 s in the thermal boundary layer (agent-proposed);
     - preheater on: 1.5 s (0.5 to 3 s);
