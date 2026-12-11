@@ -27,20 +27,33 @@ stated otherwise. Ranges are 5 to 95 % of a 1000-sample Monte Carlo over every u
    - **Diffusion can't stand in for the precursor.** With C2H4 as the only depositing species, the 950 C plateau needs the
      forest's diffusivity cut 300 to 3000 times ([`out/diffusivity_check.md`](out/diffusivity_check.md), check 3). The
      Thiele modulus of C2H4 across a 100 µm half-beam is about 0.01.
-   - **No gas-phase species matches it** ([`out/precursor_chem.md`](out/precursor_chem.md),
-     [`out/fig_precursor_chem.png`](out/fig_precursor_chem.png)). The check runs Run 3's CRECK C1-C3 HT mechanism, and
-     CRECK's soot mechanism as a cross-check, in Cantera 3.2.0. BYU's furnace is modeled as an isothermal plug flow, sampled
-     at 1.0 to 3.0 s.
-     - The abundant products are 100 to 1000 times the fitted level at 900 C. They also rise much more slowly with
-       temperature: acetylene 0.021 at 115 kJ/mol, aromatics 0.046 at 193 kJ/mol.
-     - The radical pool sits at the fitted level (6.6e-5) but falls with temperature (-70 kJ/mol).
-     - Phenyl alone has a similar temperature dependence (371 kJ/mol), but at 1/1800 of the level.
-     - The mechanism is off by at most a factor of 3.4 against Norinaga's measured products, far less than these gaps.
+   - **No gas-phase species matches it at the fitted reaction probability** ([`out/precursor_chem.md`](out/precursor_chem.md),
+     [`out/fig_precursor_chem.png`](out/fig_precursor_chem.png)). The check runs three mechanisms in Cantera 3.2.0, with
+     BYU's furnace as an isothermal plug flow sampled at 1.0 to 3.0 s:
+     - Run 3's CRECK C1-C3 HT;
+     - CRECK's soot mechanism;
+     - the Norinaga-Deutschmann mechanism, the one built for carbon CVD from ethylene.
 
-     So the precursor is a fitted lump, not a named species. The 389 kJ/mol could instead sit in:
-     - the surface step. An abundant species that reacts slowly would infiltrate rather than cap, so testing this needs a
-       refit with the reaction probability free.
-     - a closure porosity that changes with temperature.
+     What they give:
+     - The abundant products are 100 to 1000 times the fitted level at 900 C. They also rise much more slowly with
+       temperature: in CRECK, acetylene 0.021 at 115 kJ/mol and aromatics 0.046 at 193 kJ/mol.
+     - The radical pool sits near the fitted level (6.6e-5 in CRECK, 2.4e-4 in Norinaga-Deutschmann). But it falls with
+       temperature in CRECK (-70 kJ/mol) and rises too slowly in Norinaga-Deutschmann (227 kJ/mol).
+     - Phenyl alone has a similar temperature dependence (371 to 398 kJ/mol), but at 1/1800 to 1/3700 of the level.
+     - The mechanisms are off by at most a factor of 3.4 against Norinaga's measured products, far less than these gaps.
+   - **An abundant, slowly reacting species can make the cap too** ([`out/alt_precursor.md`](out/alt_precursor.md)).
+     - Refit with the reaction probability fixed at 2.5e-5 instead of 1e-3, the beams fit almost as well (RMS 97 against
+       92 kg/m3). The precursor then sits at 6.9e-4 with 403 +/- 44 kJ/mol.
+     - At 5e-6 the fit fails (RMS 158). A species that slow infiltrates the beam instead of capping it.
+     - The nearest real candidate is the PAH with two or more rings in the Norinaga-Deutschmann mechanism. At 1.0 to
+       1.5 s they are 2.4 to 4.3 times that level, at 321 to 291 kJ/mol (1.8 to 2.4 SD below the refit).
+     - An activation energy of about 100 kJ/mol in their uptake would make up the difference. Both mechanisms overstate
+       the temperature dependence of Norinaga 2008's measured benzene, though (380 and 517 against 116 kJ/mol at 8 kPa),
+       so the match is not settled.
+
+     So the cap comes either from a rare, reactive species that no mechanism predicts, or from PAH that react about once
+     per 40,000 collisions. Both form in the hot gas. A closure porosity that changes with temperature remains the
+     alternative without a gas species.
 2. **When the fill is uniform** ([`out/fig_fill_map.png`](out/fig_fill_map.png), central inputs). The figure gives the
    fill fraction at the moment the top seals, where 1 means a uniform fill.
    - Cold-wall cell, preheater off: 0.9 or more up to about 880 C for forests up to 2 mm tall, and up to 1000 C for forests
@@ -78,9 +91,11 @@ stated otherwise. Ranges are 5 to 95 % of a 1000-sample Monte Carlo over every u
    0.05 in 60 % of samples).
 
    That difference assumes the capping precursor forms in the hot gas, at a level proportional to its time there
-   (`params.x_matured`). Item 1 finds no species that behaves that way, so running the preheater both ways on sister chips
-   tests the hypotheses against each other rather than confirming one:
-   - **A species formed in the hot gas.** The fill is lower with the preheater on, as above.
+   (`params.x_matured`). Item 1 finds no species that behaves exactly that way, so running the preheater both ways on
+   sister chips tests the hypotheses against each other rather than confirming one:
+   - **A species formed in the hot gas** (the fitted lump, or slowly reacting PAH). The fill is lower with the preheater
+     on. With the PAH-like calibration the central difference at 900 C is 0.26 rather than 0.16
+     ([`out/alt_precursor.md`](out/alt_precursor.md)).
    - **A surface or deposit effect, or radicals made at the hot substrate itself.** No difference.
 4. **Gas transport in the forest is the largest open input.** BYU's two measurements disagree by a factor of 5 to 50
    ([`out/diffusivity_check.md`](out/diffusivity_check.md)).
@@ -225,7 +240,8 @@ experiment that tests the scaling (Results, item 3).
 | C2H4 kinetics against Li 2008, Norinaga 2006, BYU radial rates | fit 1.3 to 5.6 times lower (item 5) | `out/kinetics_check.md` |
 | Forest diffusivity against Kane 2018 and Song 2011 | implied tortuosity 4.4 (2.5 to 18) and 0.08 to 0.9 | `out/diffusivity_check.md` |
 | C2H2 coating of aligned CNT sheets (Faraji 2015, 800 C, 4.0 kPa) against Li 2008's C2H2 rate | measured 0.11 and 0.16 of Li 2008, so slower than the classical kinetics, as the beam fit is | `out/kinetics_check.md` |
-| Gas-phase chemistry setup (precursor check) against Run 3's V1 and Norinaga and Deutschmann 2007 | V1 reproduced to 4e-10; per-species median error against the 2 to 15 kPa data at most 0.53 in log10 (benzene) | `out/precursor_chem.md` |
+| Gas-phase chemistry setup (precursor check) against Run 3's V1 and Norinaga and Deutschmann 2007 | V1 reproduced to 4e-10 (CRECK) and 7e-11 (Norinaga-Deutschmann); per-species median error against the 2 to 15 kPa data at most 0.53 in log10 (CRECK, benzene) and 0.40 (Norinaga-Deutschmann, C4H6) | `out/precursor_chem.md` |
+| Capping species: beam refits at reaction probability 1e-3, 2.5e-5 and 5e-6 | RMS 92, 97 and 158 kg/m3 | `out/alt_precursor.md`, `out/calibrate_byu_gamma*.md` |
 
 The held-out H2 rows miss by more (RMS 160 to 270 kg/m3) because only the C2H4 dilution is modeled. Any extra hydrogen
 inhibition shows up as scatter.
@@ -239,7 +255,7 @@ Python 3.12.16, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, Cantera 3.2.0, pan
 export PIP_TIMEOUT=600 PIP_RETRIES=2
 python3.12 -m venv /tmp/venv-infil && /tmp/venv-infil/bin/pip install -r simulation/infiltration/requirements.txt
 cd simulation/infiltration
-bash run_all.sh            # every step below in order, about 25 min on the 4-vCPU runner
+bash run_all.sh            # every step below in order, about 55 min on the 4-vCPU runner
 ```
 
 | step | command | run time | writes |
@@ -247,7 +263,8 @@ bash run_all.sh            # every step below in order, about 25 min on the 4-vC
 | gas properties against Cantera | `python gas_props.py --check --json out/gas_props_check.json` | seconds | `out/gas_props_check.json` |
 | analytic and convergence checks | `python validate.py` | 1 s | `out/validate.*` |
 | published cases (Hutchison, Devlin, Song) | `python validate_published.py` | 25 s | `out/validate_published.*` |
-| calibration on BYU beams | `python calibrate_byu.py --gamma 0.001` | 11 min | `out/calibrate_byu.*` |
+| calibration on BYU beams | `python calibrate_byu.py --gamma 0.001` | 12 min | `out/calibrate_byu.*` |
+| the same at reaction probability 2.5e-5 and 5e-6 | `python calibrate_byu.py --gamma 2.5e-5 --tag _gamma2.5e-5` (and `5e-6`, `_gamma5e-6`) | 12 and 16 min | `out/calibrate_byu_gamma*.*` |
 | reference cases, maps, signals, figures | `python run_cases.py` | a few min | `out/cases.json`, `maps.json`, `signals.json`, `fig_*.png` |
 | Monte Carlo | `python uncertainty.py --n 1000 --seed 7` | 3 min | `out/uncertainty.*` |
 | forest diffusivity checks | `python diffusivity_check.py` | 2 min | `out/diffusivity_check.*` |
@@ -255,6 +272,7 @@ bash run_all.sh            # every step below in order, about 25 min on the 4-vC
 | balance record (Cramer-Rao) | `python balance_inference.py` | 12 s | `out/balance_inference.*` |
 | capping precursor against gas chemistry | `python precursor_chem.py` | 1 min (mechanisms fetched into `/tmp/cnt-mech-cache`, never committed) | `out/precursor_chem.*`, `out/fig_precursor_chem.png` |
 | fill map at tortuosity 0.54, 1 and 4.4 | `python map_tortuosity.py` | 2 min | `out/map_tortuosity.*`, `out/fig_map_tortuosity.png` |
+| reference cases under each precursor calibration | `python alt_precursor.py` | seconds | `out/alt_precursor.*` |
 | validation figure | `python fig_validation.py` | seconds | `out/fig_validation.png` |
 | animation | `python animate.py` | 2 min | `out/infiltration_animation.mp4` |
 

@@ -9,7 +9,8 @@ the beam's outer surface and seals it: mole fraction at the sample x_M(900 C) = 
 reaction probability 1e-3 fixed; out/calibrate_byu.json). This script asks whether any species or lumped
 group predicted by CRECK C1-C3 HT (Run 3's choice, simulation/gas-chemistry/literature/mechanisms.md) has
 that level and that temperature dependence at BYU's conditions, and cross-checks with CRECK's soot
-mechanism (TOT_HT_SOOT_452_24041), which carries PAH beyond naphthalene and soot-particle lumps (BINs).
+mechanism (TOT_HT_SOOT_452_24041), which carries PAH beyond naphthalene and soot-particle lumps (BINs), and
+with the Norinaga-Deutschmann mechanism (DETCHEM 2005), the one built for carbon CVD from ethylene.
 
 How: the furnace is an isothermal, isobaric plug flow, i.e. a Lagrangian gas parcel at constant T and P
 (Cantera IdealGasConstPressureMoleReactor, energy off) at 86 kPa (Provo, 1390 m). The hot-zone temperature
@@ -33,7 +34,7 @@ so a copy with the same counts written as integers is converted; its transport f
 validation (CSOLID declared nonlinear) and is not needed for kinetics, so it is left out.
 
 Run:
-    /tmp/venv-infil/bin/python simulation/infiltration/precursor_chem.py [--cache /tmp/cnt-mech-cache] [--no-soot]
+    /tmp/venv-infil/bin/python simulation/infiltration/precursor_chem.py [--cache /tmp/cnt-mech-cache] [--no-soot] [--no-norinaga]
 
 Writes out/precursor_chem.json, out/precursor_chem.md and out/fig_precursor_chem.png. Run time on the
 runner: about 50 to 80 s with the mechanisms already in --cache (load-dependent), about 70 s from an empty cache (downloads plus
@@ -93,7 +94,9 @@ SOOT_CITE = ("Pejpichestakul et al. 2019, doi:10.1016/j.proci.2018.06.104 "
 
 # Name lists (CRECK naming): C>=6 and H/C<=1.2 species that are not aromatic, and alkylbenzenes the
 # H/C rule misses (soot mechanism); cyclic C5/C6 non-aromatics
-NONAROMATIC = {"FULVENE", "LC6H6", "LC6H5", "C6H2", "C6H3", "C6H4", "C8H2", "FC10H10"}
+NONAROMATIC = {"FULVENE", "LC6H6", "LC6H5", "C6H2", "C6H3", "C6H4", "C8H2", "FC10H10",
+               # Norinaga-Deutschmann names: linear and branched C6, C6H, and the cyclohexadienyl ring radical
+               "L-C6H4", "L-C6H6", "N-C6H5", "N-C6H7", "I-C6H5", "I-C6H7", "C6H", "C-C6H7"}
 ALKYLBENZENES = ["C6H5C2H5", "XYLENE", "TMBENZ", "NPBENZ", "RC9H11", "C6H5C4H9", "RC6H5C4H8"]
 CYCLIC_NONAROM = ["FULVENE", "C5H6", "C5H5", "MCPTD"]
 CARBENES = {"C", "CH2", "CH2(S)", "C3H2"}
@@ -117,6 +120,7 @@ FIG_SERIES = [  # (label, Okabe-Ito color, marker)
     ("phenyl C6H5", "#6A4CE2", "X"),
 ]
 OFFSET = {"naphthalene C10H8": (-38, 6), "acetylene C2H2": (8, -10)}
+PAH_LAB, PAH_COL = "PAH (2+ rings, C >= 10)", "#8C564B"
 SHORT = {"acetylene C2H2": "C2H2", "C4H4 + C4H6 + C3H4": "C4H4+C4H6+C3H4", "aromatics (benzene and heavier)": "aromatics",
          "naphthalene C10H8": "C10H8", "all radicals": "radicals", "H atom": "H", "phenyl C6H5": "C6H5"}
 
@@ -139,6 +143,19 @@ def load_creck(cache: Path) -> tuple[str, str, dict]:
         except Exception as e:  # noqa: BLE001 - record and try the next mechanism
             errors[name] = repr(e)[:300]
     raise SystemExit(f"no mechanism could be fetched: {errors}")
+
+
+def load_norinaga(cache: Path) -> tuple[str, dict]:
+    """Norinaga-Deutschmann carbon-CVD mechanism through Run 3's registry and DETCHEM converter (cache at `cache`)."""
+    sys.dont_write_bytecode = True           # nothing written into simulation/gas-chemistry/
+    sys.path.insert(0, str(GASCHEM_SCRIPTS))
+    import mechanisms as M                   # Run 3's script, read-only
+    sys.path.pop(0)
+    M.CACHE = cache
+    y = M.fetch("norinaga")
+    e = M.REGISTRY["norinaga"]
+    files = {role: {"url": u, "sha256": h} for role, (u, h) in e["files"].items()}
+    return str(y), {"label": e["label"], "cite": e["cite"], "files": files}
 
 
 def sha256(path: Path) -> str:
@@ -276,13 +293,13 @@ def read_csv_commented(path: Path) -> list[dict]:
     return list(csv.DictReader(lines))
 
 
-def sanity_v1(gas) -> dict:
+def sanity_v1(gas, mech: str = "creck") -> dict:
     """Norinaga 2008 Fig. 5, 1173 K: pure C2H4, 8 kPa, isothermal 0.5 s (Run 3's V1, isothermal variant)."""
     X = run_iso(gas, 1173.0 - 273.15, 8000.0, {"C2H4": 1.0}, [0.5])[0.5]
     pts = []
     if V1_JSON.exists():
         for p in json.load(open(V1_JSON))["points"]:
-            if p["mech"] == "creck" and p["T_K"] == 1173 and p["species"] in gas.species_names:
+            if p["mech"] == mech and p["T_K"] == 1173 and p["species"] in gas.species_names:
                 mine = float(X[gas.species_index(p["species"])])
                 pts.append({"species": p["species"], "measured": p["measured"], "run3_model": p["model"], "this_model": mine,
                             "rel_diff_vs_run3": (mine - p["model"]) / p["model"] if p["model"] else None,
@@ -405,7 +422,7 @@ def fmt(x, d=2):
     return f"{x:.{d}e}" if (abs(x) < 1e-2 or abs(x) >= 1e4) and x != 0 else f"{x:.{d + 1}g}"
 
 
-def make_figure(path: Path, st15, st10, st30, soot15, fit, mech_label):
+def make_figure(path: Path, st15, st10, st30, soot15, fit, mech_label, nor15=None, fit_alt=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -430,6 +447,15 @@ def make_figure(path: Path, st15, st10, st30, soot15, fit, mech_label):
         handles.append((Line2D([], [], color=col, lw=2.0, marker=mk, ms=6, mec="white"), lab))
     handles += [(Line2D([], [], color="0.3", lw=1.5, ls="--"), "dashed (a) / open (b): CRECK soot mechanism"),
                 (Line2D([], [], color="0.3", lw=1.0), "thin line (b): residence 1.0 to 3.0 s")]
+    if nor15:
+        handles.append((Line2D([], [], color="0.6", marker="o", ms=6, mec="black", mew=1.3, ls="none"),
+                        "black edge (b): Norinaga-Deutschmann mechanism"))
+        if PAH_LAB in nor15:
+            handles.append((Line2D([], [], color=PAH_COL, marker="h", ms=8, mec="black", mew=1.3, ls="none"),
+                            "PAH with 2+ rings (Norinaga-Deutschmann)"))
+    if fit_alt:
+        handles.append((Rectangle((0, 0), 1, 1, fill=False, ec="black", ls="--", lw=1.0),
+                        "dashed box (b): beam refit, reaction probability 2.5e-5 (2 SD)"))
     ax.set_yscale("log")
     ax.set_xlabel("1000 / T (1/K)")
     ax.set_ylabel("mole fraction at the sample")
@@ -457,6 +483,22 @@ def make_figure(path: Path, st15, st10, st30, soot15, fit, mech_label):
             bx.plot([soot15[lab]["x900"]], [soot15[lab]["E_kJ_mol"]], color=col, marker=mk, ms=7, mfc="white", ls="none")
         bx.annotate(SHORT.get(lab, lab), (s["x900"], s["E_kJ_mol"]), xytext=OFFSET.get(lab, (7, -3)), textcoords="offset points",
                     fontsize=7.5, color="0.15")
+        if nor15 and lab in nor15:
+            bx.plot([nor15[lab]["x900"]], [nor15[lab]["E_kJ_mol"]], color=col, marker=mk, ms=6, mec="black", mew=1.3, ls="none")
+    if nor15 and PAH_LAB in nor15:
+        q = nor15[PAH_LAB]
+        bx.errorbar([q["x900"]], [q["E_kJ_mol"]], yerr=[[q["E_se_kJ_mol"]]], color=PAH_COL, marker="h", ms=8, mec="black",
+                    mew=1.3, ls="none", capsize=2)
+        bx.annotate("PAH 2+ rings", (q["x900"], q["E_kJ_mol"]), xytext=(8, -3), textcoords="offset points", fontsize=7.5,
+                    color="0.15")
+    if fit_alt:
+        fa = fit_alt
+        bx.add_patch(Rectangle((fa["x900"] * math.exp(-2 * fa["sd_ln"]), fa["E"] - 2 * fa["E_sd"]),
+                               fa["x900"] * (math.exp(2 * fa["sd_ln"]) - math.exp(-2 * fa["sd_ln"])), 4 * fa["E_sd"],
+                               fill=False, ec="black", ls="--", lw=1.0))
+        bx.plot([fa["x900"]], [fa["E"]], marker="*", ms=10, color="white", mec="black", ls="none")
+        bx.annotate("refit, 2.5e-5", (fa["x900"], fa["E"] + 2 * fa["E_sd"]), xytext=(-30, 5), textcoords="offset points",
+                    fontsize=7.5)
     bx.set_xscale("log")
     bx.set_xlim(1e-8, 0.3)
     bx.set_xlabel("mole fraction at 900 C")
@@ -476,6 +518,7 @@ def main() -> None:
     ap.add_argument("--cache", type=Path, default=Path("/tmp/cnt-mech-cache"), help="mechanism cache (not in the repo)")
     ap.add_argument("--out", type=Path, default=HERE / "out")
     ap.add_argument("--no-soot", action="store_true", help="skip the CRECK soot-mechanism cross-check")
+    ap.add_argument("--no-norinaga", action="store_true", help="skip the Norinaga-Deutschmann mechanism cross-check")
     a = ap.parse_args()
     t_start = time.time()
     import cantera as ct
@@ -582,6 +625,29 @@ def main() -> None:
         except Exception as e:  # noqa: BLE001 - the cross-check is optional; record why it failed
             soot = {"error": repr(e)[:500]}
 
+    # ---- Norinaga-Deutschmann cross-check: the one mechanism built for carbon CVD from C2H4 (Run 3's converter)
+    nor = None
+    if not a.no_norinaga:
+        try:
+            c0 = time.time()
+            nyaml, ninfo = load_norinaga(a.cache)
+            t_conv = time.time() - c0
+            ngas = ct.Solution(nyaml)
+            ncands = candidates(ngas)
+            c0 = time.time()
+            nrun = analyze_mech(ngas, ncands, [BASE, "REQ-312 Ar"], T_FIT_C, REPORT_TIMES)
+            nv = nrun["values"]
+            nst = {t: stats_for(nv[BASE], list(ncands), t, fit) for t in REPORT_TIMES}
+            nor = {"info": ninfo, "n_species": ngas.n_species, "n_reactions": ngas.n_reactions,
+                   "convert_or_load_s": t_conv, "run_s": time.time() - c0, "stats": {f"{t:g}": nst[t] for t in REPORT_TIMES},
+                   "REQ312_900C_1.5s": {lab: nv["REQ-312 Ar"][lab][T_REF_C]["1.5"] for lab in ncands},
+                   "groups": {k: v for k, v in ncands.items() if k in classify(ngas)},
+                   "sanity_V1": sanity_v1(ngas, "norinaga"), "sanity_nor2007_summary": sanity_nor2007(ngas)["summary"],
+                   "sanity_temperature_dependence_Norinaga2008": sanity_v1_E(ngas),
+                   "cpu_s": nrun["cpu_s"]}
+        except Exception as e:  # noqa: BLE001 - the cross-check is optional; record why it failed
+            nor = {"error": repr(e)[:500]}
+
     # ---- matches
     def matches(stt):
         lvl = [lab for lab, s in stt.items() if abs(s["level_z"]) <= 2]
@@ -620,18 +686,24 @@ def main() -> None:
           "ranking_level_and_E": rank_rows[:25], "ranking_E_only_x_gt_1e-8": rank_E[:25],
           "convergence": conv, "convergence_E": conv_E, "sanity_V1": san_v1, "sanity_Norinaga2007": san_n7,
           "sanity_temperature_dependence_Norinaga2008": san_E, "stats_0.5s": st_short,
-          "soot": soot, "cpu_s": run["cpu_s"], "wall_s": wall}
+          "soot": soot, "norinaga": nor, "cpu_s": run["cpu_s"], "wall_s": wall}
     (a.out / "precursor_chem.json").write_text(json.dumps(sig(js), indent=1))
+    fit_alt = None
+    alt_json = HERE / "out" / "calibrate_byu_gamma2.5e-5.json"
+    if alt_json.exists():
+        cf2 = json.load(open(alt_json))["fit"]
+        fit_alt = {"x900": cf2["xM900"], "sd_ln": cf2["xM900_sd_log"], "E": cf2["EM_kJ_mol"], "E_sd": cf2["EM_sd_kJ_mol"]}
     make_figure(a.out / "fig_precursor_chem.png", st[1.5], st[1.0], st[3.0],
-                (soot or {}).get("stats", {}).get("1.5") if soot and "error" not in soot else None, fit, mech_label)
+                (soot or {}).get("stats", {}).get("1.5") if soot and "error" not in soot else None, fit, mech_label,
+                nor15=(nor or {}).get("stats", {}).get("1.5") if nor and "error" not in nor else None, fit_alt=fit_alt)
     md = write_md(js, st, geo, scal, conv, conv_E, san_v1, san_n7, soot, rank_rows, rank_E, match, fit, mech_label, wall,
-                  req_expected, st_short, san_E)
+                  req_expected, st_short, san_E, nor=nor)
     (a.out / "precursor_chem.md").write_text(md)
     print(f"done in {wall:.0f} s -> {a.out / 'precursor_chem.md'}")
 
 
 def write_md(js, st, geo, scal, conv, conv_E, san_v1, san_n7, soot, rank_rows, rank_E, match, fit, mech_label, wall,
-             req_expected, st_short, san_E) -> str:
+             req_expected, st_short, san_E, nor=None) -> str:
     f = fit
     L = []
     L.append("# Is the capping precursor a real gas-phase species? (simulation)")
@@ -644,7 +716,7 @@ def write_md(js, st, geo, scal, conv, conv_E, san_v1, san_n7, soot, rank_rows, r
     L.append("")
     L.append("## Conclusion")
     L.append("")
-    L += conclusion(st, scal, soot, rank_rows, rank_E, match, fit, req_expected, st_short, san_n7, san_E)
+    L += conclusion(st, scal, soot, rank_rows, rank_E, match, fit, req_expected, st_short, san_n7, san_E, nor=nor)
     L.append("")
     L.append("## Setup and assumptions")
     L.append("")
@@ -726,6 +798,25 @@ def write_md(js, st, geo, scal, conv, conv_E, san_v1, san_n7, soot, rank_rows, r
     elif soot:
         L.append(f"Soot-mechanism cross-check failed: {soot['error']}")
         L.append("")
+    if nor and "error" not in nor:
+        L.append("## Cross-check: Norinaga-Deutschmann mechanism (built for carbon CVD from C2H4), BYU recipe, 1.5 s")
+        L.append("")
+        L.append(f"{nor['info']['label']}; {nor['n_species']} species and {nor['n_reactions']} reactions as loaded. "
+                 f"Fetched and converted by Run 3's mechanisms.py and detchem2ck.py into the cache outside the repo. {nor['info']['cite']}.")
+        L.append("")
+        L.append("| Candidate | x 850 C | x 900 C | x 950 C | x900 / x_fit | E (kJ/mol) | z level | z E | REQ-312 x 900 C |")
+        L.append("|---|---|---|---|---|---|---|---|---|")
+        for lab, s in nor["stats"]["1.5"].items():
+            L.append(f"| {lab} | {fmt(s['x']['850'])} | {fmt(s['x']['900'])} | {fmt(s['x']['950'])} | {fmt(s['level_ratio'])} | "
+                     f"{s['E_kJ_mol']:.0f} +/- {s['E_se_kJ_mol']:.0f} | {s['level_z']:+.1f} | {s['E_z']:+.1f} | {fmt(nor['REQ312_900C_1.5s'][lab])} |")
+        L.append("")
+        e10 = nor["stats"]["1"]; e30 = nor["stats"]["3"]
+        L.append("Apparent E at 1.0 / 3.0 s (Norinaga-Deutschmann): " + "; ".join(
+            f"{lab} {e10[lab]['E_kJ_mol']:.0f} / {e30[lab]['E_kJ_mol']:.0f}" for lab in nor["stats"]["1.5"] if lab in e10 and lab in e30) + " kJ/mol.")
+        L.append("")
+    elif nor:
+        L.append(f"Norinaga-Deutschmann cross-check failed: {nor['error']}")
+        L.append("")
     L.append(f"## Closest single species ({mech_label}, 1.5 s)")
     L.append("")
     L.append("Ranked by the combined distance in level and E: " + "; ".join(
@@ -763,6 +854,19 @@ def write_md(js, st, geo, scal, conv, conv_E, san_v1, san_n7, soot, rank_rows, r
         s7s = soot["sanity_nor2007_summary"]
         L.append("   Soot mechanism on the same points: " + ", ".join(
             f"{k} {v['median_log10']:+.2f}" for k, v in s7s.items()) + ".")
+    if nor and "error" not in nor:
+        s7n = nor["sanity_nor2007_summary"]
+        L.append("   Norinaga-Deutschmann mechanism on the same points: " + ", ".join(
+            f"{k} {v['median_log10']:+.2f}" for k, v in s7n.items()) + ".")
+        npts = nor["sanity_V1"]["points"]
+        if npts:
+            nmx = max(abs(q["rel_diff_vs_run3"]) for q in npts if q["rel_diff_vs_run3"] is not None)
+            L.append(f"   Norinaga-Deutschmann on Run 3's V1 (1173 K): matches Run 3's stored values to a relative {nmx:.1e}; "
+                     "log10(model/measured): " + ", ".join(f"{q['species']} {q['log10_model_over_measured']:+.2f}" for q in npts) + ".")
+        nE = nor.get("sanity_temperature_dependence_Norinaga2008") or {}
+        if nE:
+            L.append("   Norinaga-Deutschmann, apparent E over 1123-1223 K in Norinaga 2008 Fig. 5, measured / model: " +
+                     ", ".join(f"{k} {v['E_measured']:.0f} / {v['E_model']:.0f}" for k, v in nE.items()) + " kJ/mol.")
     if san_E:
         L.append("3. Temperature dependence, Norinaga 2008 Fig. 5 (8 kPa, 0.5 s), apparent E over 1123-1223 K, measured / "
                  f"{mech_label}: " + ", ".join(f"{k} {v['E_measured']:.0f} / {v['E_model']:.0f}" for k, v in san_E.items()) +
@@ -774,7 +878,7 @@ def write_md(js, st, geo, scal, conv, conv_E, san_v1, san_n7, soot, rank_rows, r
     return "\n".join(L)
 
 
-def conclusion(st, scal, soot, rank_rows, rank_E, match, fit, req_expected, st_short, san_n7, san_E) -> list[str]:
+def conclusion(st, scal, soot, rank_rows, rank_E, match, fit, req_expected, st_short, san_n7, san_E, nor=None) -> list[str]:
     """Data-driven statements, then the interpretation built from the same numbers."""
     L = []
     s15 = st[1.5]
@@ -792,6 +896,11 @@ def conclusion(st, scal, soot, rank_rows, rank_E, match, fit, req_expected, st_s
         sb = sorted({lab for t, sst in soot["stats"].items() for lab, s in sst.items() if abs(s["level_z"]) <= 2 and abs(s["E_z"]) <= 2})
         se = sorted({lab for t, sst in soot["stats"].items() for lab, s in sst.items() if abs(s["E_z"]) <= 2})
         L.append(f"- Soot mechanism: both within 2 SD: {', '.join(sb) if sb else 'none'}; E within 2 SD: {', '.join(se) if se else 'none'}.")
+    if nor and "error" not in nor:
+        nb = sorted({lab for t, sst in nor["stats"].items() for lab, s in sst.items() if abs(s["level_z"]) <= 2 and abs(s["E_z"]) <= 2})
+        ne = sorted({lab for t, sst in nor["stats"].items() for lab, s in sst.items() if abs(s["E_z"]) <= 2})
+        L.append(f"- Norinaga-Deutschmann mechanism (built for carbon CVD from C2H4): both within 2 SD: {', '.join(nb) if nb else 'none'}; "
+                 f"E within 2 SD: {', '.join(ne) if ne else 'none'}.")
     L.append("")
     g = lambda lab, k="x900": s15.get(lab, {}).get(k, float("nan"))  # noqa: E731
     ar, ac, c4, rad, ph, hh = ("aromatics (benzene and heavier)", "acetylene C2H2", "C4H4 + C4H6 + C3H4", "all radicals",
@@ -824,25 +933,50 @@ def conclusion(st, scal, soot, rank_rows, rank_E, match, fit, req_expected, st_s
             f"checks (per-species medians up to {mx_err:.2f} in log10, a factor of {10 ** mx_err:.1f}, on Norinaga's products at "
             f"900 C) are much "
             f"smaller than these gaps, and where Norinaga's data test the temperature dependence the mechanism is steeper than "
-            f"measured ({tdep}), so the real species are, if anything, flatter still. So the capping "
-            f"precursor, read literally as a gas-phase species whose mole fraction rises 30-fold from 850 to 950 C at about 7e-5, is "
-            f"not chemically plausible on this evidence; no candidate species can be named.")
+            f"measured ({tdep}), so the real species are, if anything, flatter still. ")
+    ok_nor = nor and "error" not in nor
+    if ok_nor:
+        pah = "PAH (2+ rings, C >= 10)"
+        ns, n1, n3 = nor["stats"]["1.5"], nor["stats"]["1"], nor["stats"]["3"]
+        b7 = nor["sanity_nor2007_summary"].get("C6H6", {}).get("median_log10", float("nan"))
+        txt += (f"The Norinaga-Deutschmann mechanism, the one built for carbon CVD from ethylene (benzene within "
+                f"{abs(b7):.2f} in log10 of Norinaga's measurements, against {abs(san_n7['summary'].get('C6H6', {}).get('median_log10', float('nan'))):.2f} for CRECK), "
+                f"is steeper: aromatics {ns[ar]['E_kJ_mol']:.0f}, PAH with 2+ rings {ns[pah]['E_kJ_mol']:.0f} kJ/mol "
+                f"({n1[pah]['E_kJ_mol']:.0f} at 1.0 s, within 2 SD of the fit) and the radical pool {ns[rad]['E_kJ_mol']:.0f}. But the "
+                f"PAH sit at {n1[pah]['level_ratio']:.0f} to {n3[pah]['level_ratio']:.0f} times the fitted level (1.0 to 3.0 s) and the "
+                f"radicals at {ns[rad]['level_ratio']:.1f} times with too flat a rise. ")
+    txt += ("So the capping precursor, read literally as a gas-phase species whose mole fraction rises 30-fold from 850 to 950 C "
+            "at about 7e-5 with the assumed reaction probability, is not chemically plausible on this evidence"
+            + ("; the closest candidates are the PAH with two or more rings, which would need a reaction probability lower by the "
+               "same factor (next paragraph)." if ok_nor else "; no candidate species can be named."))
     L.append(txt)
     L.append("")
     # what could carry the steep temperature dependence instead
     gam = fit.get("gamma", 1e-3)
+    def rms_of(tag):  # beam-fit RMS (kg/m3) from calibrate_byu.py runs with the given output tag, if present
+        pth = HERE / "out" / f"calibrate_byu{tag}.json"
+        return json.load(open(pth))["fit"]["rms_kg_m3"] if pth.exists() else float("nan")
     need = lambda lab: (gam * fit["x900"] / g(lab), fit["E"] - g(lab, "E_kJ_mol"))  # noqa: E731
     ga, ea = need(ar)
     gc, ec = need(ac)
-    L.append("**What could carry the 389 kJ/mol instead (for Run 7 to test, not shown here).** (1) The surface step. The fit "
+    L.append("**What could carry the 389 kJ/mol instead (refits in alt_precursor.md).** (1) The surface step. The fit "
              "fixes the precursor's reaction probability, so its E is all in the gas-phase level. If the capping species were an "
              "abundant closed-shell molecule whose uptake is reaction-limited, the deposition rate would go as gamma(T) x(T): "
              f"the aromatics would need gamma of about {ga:.0e} at 900 C with an activation energy near {ea:.0f} kJ/mol, acetylene "
              f"about {gc:.0e} and {ec:.0f} kJ/mol (for comparison, the same fit's C2H4 deposition has Ea = 244 +/- 21 kJ/mol). "
              f"But a species that reacts {gam / ga:.0f} times more slowly than the fitted one penetrates about "
              f"{math.sqrt(gam / ga):.0f} times deeper (the penetration depth goes as gamma^-1/2), so it would infiltrate the beam "
-             "rather than cap it; testing it needs a refit with gamma and its "
-             "activation energy free. (2) A temperature-dependent step that the lumped precursor absorbs, for example the "
+             "rather than cap it. Refitting the beams with gamma fixed lower (calibrate_byu.py --gamma) bears this out: "
+             f"2.5e-5 still fits (RMS {rms_of('_gamma2.5e-5'):.0f} against {rms_of(''):.0f} kg/m3) and 5e-6 does not "
+             f"(RMS {rms_of('_gamma5e-6'):.0f})."
+             + (f" The PAH with two or more rings in the Norinaga-Deutschmann mechanism are the closest case: gamma of about "
+                f"{gam * fit['x900'] / nor['stats']['1.5']['PAH (2+ rings, C >= 10)']['x900']:.1e} with about "
+                f"{fit['E'] - nor['stats']['1.5']['PAH (2+ rings, C >= 10)']['E_kJ_mol']:.0f} kJ/mol in the uptake, so "
+                f"{math.sqrt(nor['stats']['1.5']['PAH (2+ rings, C >= 10)']['x900'] / fit['x900']):.0f} times deeper, inside the "
+                "range that still fits. Both mechanisms rise more steeply with temperature than Norinaga 2008's measured benzene "
+                "(sanity check 3), so the real PAH may be flatter, which would leave more of the 389 kJ/mol to the uptake."
+                if nor and "error" not in nor else "")
+             + " (2) A temperature-dependent step that the lumped precursor absorbs, for example the "
              "closure porosity, which the fit holds at 0.05 for every temperature.")
     L.append("")
     # scaling consequences for params.x_matured
