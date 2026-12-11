@@ -88,6 +88,11 @@ jobs:
       # BYU Vertical Cloud Lab YouTube channel, upload + read ONLY (cannot
       # edit, unlist or delete). Same token as byu-vcl and DAL. See CLAUDE.md.
       YOUTUBE_UPLOAD_TOKEN_PICKLE_B64: ${{ secrets.YOUTUBE_UPLOAD_TOKEN_PICKLE_B64 }}
+      # Kurt J. Lesker account (sterling.baird@byu.edu), only for downloading
+      # Lesker's VacuCAD STEP/DXF files for fit and fidelity checks. See CLAUDE.md,
+      # "Vendor CAD". Never print it; never commit the downloaded files.
+      LESKER_USERNAME: ${{ secrets.LESKER_USERNAME }}
+      LESKER_PASSWORD: ${{ secrets.LESKER_PASSWORD }}
       # Allow long-blocking foreground commands (e.g., Edison polling)
       BASH_DEFAULT_TIMEOUT_MS: "900000" # 15 min default per Bash call
       BASH_MAX_TIMEOUT_MS: "3600000" # 60 min ceiling per Bash call
