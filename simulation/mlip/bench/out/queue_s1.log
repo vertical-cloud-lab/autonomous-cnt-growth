@@ -1,1 +1,3 @@
 10:38:31 start bench_static.py 7net-mf-ompa-omat  --tests surfaces,adsorption_atoms,nanotubes
+11:18:05 end   bench_static.py 7net-mf-ompa-omat exit [7net-mf-ompa-omat] adsorption_atoms done in 348.5 s
+11:18:05 start bench_static.py 7net-omni-mpa  --tests fe_bulk,carbon_refs,h2,fe3c,c_in_bcc,c_in_fcc,h_in_bcc,surfaces,adsorption_atoms,nanotubes

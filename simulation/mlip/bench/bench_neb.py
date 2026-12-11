@@ -13,11 +13,14 @@ for every potential:
   c2h4_ads, c2h2_ads   adsorption only (the initial state, no NEB): the cheap way to get both
                        adsorption energies for every potential
   c2h2_ccd C2H2* -> CH* + CH* as a constrained C-C drag instead of an NEB: d(C-C) is stepped from its
-           relaxed value to 3.0 A (0.1 A steps, the two CH units moved apart symmetrically) and every
-           other coordinate is relaxed at each point (FixBondLength, FIRE to 0.05 eV/A). The barrier
+           relaxed value to 3.0 A (0.1 A steps, one CH unit pulled along the bond, the other left where it is) and every
+           other coordinate is relaxed at each point (FixDistance below, FIRE to 0.05 eV/A). The barrier
            is the highest point. This is how Lee et al. 2002 (PRB 66, 081403) got their 1.25 eV, and
            it does not depend on guessing the final state: with three images on a busy runner the
            NEB let the CH fragment drift 5.5 A and gave no clean maximum (GRACE-2L-OAM, 2026-12-11).
+           A drag can jump between valleys (GRACE-2L-OMAT dropped 0.46 eV between 1.79 and 1.89 A), so a
+           climbing-image NEB is then started from the drag's own frames (7 images, no interpolation):
+           "Ea" is the drag's highest point, "Ea_neb_from_drag" the refined saddle.
 Results are merged into an existing out/neb/<model>.json, so reactions can be added in later passes.
 The initial state is the molecule laid flat with its center over a fourfold hollow, C-C along [100],
 then relaxed; its energy against the clean slab and the gas molecule is the adsorption energy. The
@@ -37,7 +40,7 @@ from pathlib import Path
 import numpy as np
 from ase import Atoms
 from ase.build import molecule
-from ase.constraints import FixAtoms
+from ase.constraints import FixAtoms, FixConstraint
 from ase.mep import NEB
 from ase.optimize import BFGS, FIRE
 
@@ -120,9 +123,38 @@ def run_neb(ini, fin, nimg=5, steps=250):
     return es - es[0], bool(conv)
 
 
+class FixDistance(FixConstraint):
+    """d(i, j) held at d: positions corrected along the bond, and the relative force along it removed (the two
+    atoms have the same mass here, C and C). Not ASE's FixBondLength: its iteration wants a 1e-13 tolerance that
+    float32 forces (ORB) never reach, and it stopped with "Did not converge" (2026-12-11)."""
+
+    def __init__(self, i, j, d):
+        self.i, self.j, self.d = int(i), int(j), float(d)
+
+    def get_removed_dof(self, atoms):
+        return 1
+
+    def adjust_positions(self, atoms, new):
+        v = new[self.j] - new[self.i]
+        r = np.linalg.norm(v)
+        corr = 0.5 * (r - self.d) * v / r
+        new[self.i] += corr
+        new[self.j] -= corr
+
+    def adjust_forces(self, atoms, forces):
+        v = atoms.positions[self.j] - atoms.positions[self.i]
+        u = v / np.linalg.norm(v)
+        fi, fj = float(np.dot(forces[self.i], u)), float(np.dot(forces[self.j], u))
+        mean = 0.5 * (fi + fj)
+        forces[self.i] -= (fi - mean) * u
+        forces[self.j] -= (fj - mean) * u
+
+    def todict(self):
+        return {"name": "FixDistance", "kwargs": {"i": self.i, "j": self.j, "d": self.d}}
+
+
 def drag(ini, n_slab, i, j, d_end=3.0, dd=0.1, fmax=0.05, steps=300):
     """Constrained bond-length scan of atoms i, j (each moved with the H atoms bonded to it)."""
-    from ase.constraints import FixBondLength
     at = ini.copy()
     base = list(ini.constraints)
     sym = at.get_chemical_symbols()
@@ -131,26 +163,40 @@ def drag(ini, n_slab, i, j, d_end=3.0, dd=0.1, fmax=0.05, steps=300):
     fi, fj = frag(i), frag(j)
     d0 = at.get_distance(i, j)
     targets = np.arange(d0, d_end + 1e-6, dd)
-    ds, es, conv = [], [], []
+    ds, es, conv, frames = [], [], [], []
     for d in targets:
         v = at.positions[j] - at.positions[i]
         v /= np.linalg.norm(v)
         step = d - at.get_distance(i, j)
-        at.positions[fi] -= v * step / 2
-        at.positions[fj] += v * step / 2
-        at.set_constraint(base + [FixBondLength(i, j)])
+        at.positions[fj] += v * step   # one CH pulled toward the next hollow, the other left in place: a symmetric
+                                       # pull left both CH on bridge sites with nothing to break the symmetry
+        at.set_constraint(base + [FixDistance(i, j, d)])
         at.calc = bs.CALC
         ok = FIRE(at, logfile=None).run(fmax=fmax, steps=steps)
         ds.append(float(at.get_distance(i, j)))
         es.append(float(at.get_potential_energy()))
         conv.append(bool(ok))
+        fr = at.copy(); fr.set_constraint(base); frames.append(fr)
     es = np.array(es) - es[0]
     # let the end point go: does it stay apart (a real 2 CH* state) or recombine?
     end = at.copy(); end.set_constraint(base); end.calc = bs.CALC
     FIRE(end, logfile=None).run(fmax=fmax, steps=steps)
     d_free = float(end.get_distance(i, j))
     e_free = float(end.get_potential_energy())
-    return np.array(ds), es, conv, d_free, e_free
+    return np.array(ds), es, conv, d_free, e_free, frames
+
+
+def neb_from_path(frames, nimg=7, steps=200):
+    """Climbing-image NEB started from a drag's relaxed frames (no interpolation): the saddle between drag points,
+    where a drag can jump from one valley to another."""
+    idx = np.unique(np.round(np.linspace(0, len(frames) - 1, nimg + 2)).astype(int))
+    images = [frames[k].copy() for k in idx]
+    for im in images:
+        im.calc = bs.CALC
+    neb = NEB(images, climb=True, allow_shared_calculator=True, method="improvedtangent")
+    conv = FIRE(neb, logfile=None).run(fmax=0.1, steps=steps)
+    es = np.array([float(im.get_potential_energy()) for im in images])
+    return es - es[0], bool(conv)
 
 
 def main():
@@ -187,15 +233,21 @@ def main():
             ic = [i for i in range(n_slab, len(ini)) if sym[i] == "C"]
             ih = [i for i in range(n_slab, len(ini)) if sym[i] == "H"]
             if rx == "c2h2_ccd":
-                ds, prof, convs, d_free, e_free = drag(ini, n_slab, ic[0], ic[1])
+                ds, prof, convs, d_free, e_free, frames = drag(ini, n_slab, ic[0], ic[1])
                 k = int(np.argmax(prof))
+                try:
+                    nprof, nconv = neb_from_path(frames, steps=a.steps)
+                    neb_part = {"Ea_neb_from_drag": float(nprof.max()), "neb_profile": [round(float(x), 4) for x in nprof],
+                                "neb_converged": nconv}
+                except Exception as ex:
+                    neb_part = {"neb_error": f"{type(ex).__name__}: {str(ex)[:200]}"}
                 res["reactions"][rx] = {"E_ads_initial": float(e_ads), "Ea": float(prof[k]), "d_TS_A": float(ds[k]),
                                         "max_at_end": bool(k == len(prof) - 1), "dE_end_constrained": float(prof[-1]),
                                         "dE_end_released": float(e_free - e_ini), "d_CC_end_released_A": d_free,
                                         "d_CC_A": [round(x, 3) for x in ds], "profile": [round(float(x), 4) for x in prof],
                                         "points_converged": int(sum(convs)), "points": len(convs), "method": "drag",
-                                        "seconds": round(time.time() - t0, 1)}
-                print(a.model, rx, {k2: v for k2, v in res["reactions"][rx].items() if k2 not in ("d_CC_A", "profile")}, flush=True)
+                                        **neb_part, "seconds": round(time.time() - t0, 1)}
+                print(a.model, rx, {k2: v for k2, v in res["reactions"][rx].items() if k2 not in ("d_CC_A", "profile", "neb_profile")}, flush=True)
                 (out / f"{a.model}.json").write_text(json.dumps(res, indent=1))
                 continue
             if rx.endswith("_ch"):

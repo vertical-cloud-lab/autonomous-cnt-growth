@@ -1,0 +1,13 @@
+{
+ "model": "orb-v3-c-inf-mpa",
+ "desc": "ORB v3 conservative, inf neighbors, MPtrj + Alex",
+ "reactions": {
+  "c2h2_ccd": {
+   "error": "RuntimeError: Did not converge"
+  },
+  "c2h4_ads": {
+   "E_ads_initial": -1.022606372833252,
+   "seconds": 59.9
+  }
+ }
+}

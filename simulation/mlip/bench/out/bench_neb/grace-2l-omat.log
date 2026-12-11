@@ -11,3 +11,17 @@ E0000 00:00:1796986562.576345    6559 cuda_platform.cc:52] failed call to cuInit
 Using cached GRACE model from /home/runner/.cache/grace/GRACE-2L-OMAT
 Model license: Academic Software License
 grace-2l-omat c2h4_ads {'E_ads_initial': -0.7869240635570129, 'seconds': 31.1}
+=== 2026-12-11T11:09:55Z bench_neb.py --model grace-2l-omat  --reactions c2h2_ccd,c2h4_ads --reactions c2h2_ccd (threads 1)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796987397.458326    7996 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796987401.893927    7996 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:UserWarning: enabling the new type promotion must happen at the beginning of the program. Please ensure no TF APIs have been used yet.
+E0000 00:00:1796987406.775298    7996 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+[tensorpotential] Info: Environment variable TF_USE_LEGACY_KERAS is automatically set to '1'.
+[tensorpotential] Info: tf.experimental.numpy behavior enabled.
+[tensorpotential] Info: TensorFloat-32 execution disabled.
+Using cached GRACE model from /home/runner/.cache/grace/GRACE-2L-OMAT
+Model license: Academic Software License
+grace-2l-omat c2h2_ccd {'E_ads_initial': -1.9807897367246028, 'Ea': 2.1922102796195304, 'd_TS_A': 2.591490900209112, 'max_at_end': False, 'dE_end_constrained': 2.1415966597268152, 'dE_end_released': -0.8987135432429341, 'd_CC_end_released_A': 5.51705027790343, 'points_converged': 17, 'points': 17, 'method': 'drag', 'seconds': 77.2}
+exit 0

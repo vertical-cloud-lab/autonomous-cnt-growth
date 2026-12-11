@@ -1,0 +1,18 @@
+=== 2026-12-11T11:18:05Z bench_static.py --model 7net-omni-mpa  --tests fe_bulk,carbon_refs,h2,fe3c,c_in_bcc,c_in_fcc,h_in_bcc,surfaces,adsorption_atoms,nanotubes (threads 1)
+/home/runner/mlenv/sevenn/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/sevenn/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/sevenn/lib/python3.12/site-packages/sevenn/calculator.py:93: UserWarning: No tensor product accelerator is enabled for SevenNetCalculator. SevenNet may run much slower without a TP accelerator. Please refer to the accelerator section of the documentation.
+  util.warn_no_tp_accelerator('SevenNetCalculator')
+Downloading checkpoint_sevennet_omni.pth:   0%|          | 0.00/103M [00:00<?, ?B/s]Downloading checkpoint_sevennet_omni.pth:   3%|▎         | 3.22M/103M [00:00<00:03, 32.2MB/s]Downloading checkpoint_sevennet_omni.pth:  10%|▉         | 10.1M/103M [00:00<00:01, 53.3MB/s]Downloading checkpoint_sevennet_omni.pth:  16%|█▌        | 16.3M/103M [00:00<00:01, 56.0MB/s]Downloading checkpoint_sevennet_omni.pth:  21%|██        | 21.8M/103M [00:00<00:01, 55.5MB/s]Downloading checkpoint_sevennet_omni.pth:  28%|██▊       | 28.6M/103M [00:00<00:01, 59.3MB/s]Downloading checkpoint_sevennet_omni.pth:  33%|███▎      | 34.5M/103M [00:00<00:01, 56.9MB/s]Downloading checkpoint_sevennet_omni.pth:  41%|████▏     | 42.8M/103M [00:00<00:00, 65.0MB/s]Downloading checkpoint_sevennet_omni.pth:  48%|████▊     | 49.8M/103M [00:00<00:00, 66.6MB/s]Downloading checkpoint_sevennet_omni.pth:  58%|█████▊    | 59.4M/103M [00:00<00:00, 75.6MB/s]Downloading checkpoint_sevennet_omni.pth:  65%|██████▍   | 67.0M/103M [00:01<00:00, 65.5MB/s]Downloading checkpoint_sevennet_omni.pth:  72%|███████▏  | 73.9M/103M [00:01<00:00, 65.8MB/s]Downloading checkpoint_sevennet_omni.pth:  78%|███████▊  | 80.7M/103M [00:01<00:00, 65.7MB/s]Downloading checkpoint_sevennet_omni.pth:  85%|████████▍ | 87.4M/103M [00:01<00:00, 64.7MB/s]Downloading checkpoint_sevennet_omni.pth:  94%|█████████▍| 97.2M/103M [00:01<00:00, 74.3MB/s]Downloading checkpoint_sevennet_omni.pth: 100%|██████████| 103M/103M [00:01<00:00, 67.3MB/s] 
+Checkpoint downloaded: /home/runner/mlenv/sevenn/lib/python3.12/site-packages/sevenn/pretrained_potentials/SevenNet_omni/checkpoint_sevennet_omni.pth
+Converting model backend...
+[7net-omni-mpa] fe_bulk done in 8.3 s
+[7net-omni-mpa] carbon_refs done in 46.3 s
+[7net-omni-mpa] h2 done in 2.9 s
+[7net-omni-mpa] fe3c done in 293.6 s
+[7net-omni-mpa] c_in_bcc done in 210.1 s
+[7net-omni-mpa] c_in_fcc done in 84.2 s
+[7net-omni-mpa] h_in_bcc done in 80.5 s
+[7net-omni-mpa] surfaces done in 44.0 s
