@@ -8,6 +8,12 @@ S4 operation of the tetrahedral site: near (1/2,1/2,0)a displaced (-d,-d,0) and 
 displaced (0,+d,+d). Both ends are relaxed first; the Fe lattice is re-centered so that no image
 slides rigidly. ASE NEB (climbing image, FIRE, fmax 0.02 eV/A) with LAMMPS through LAMMPSlib.
 
+Status (run 8, 2026-12-11): on the runner it did not converge in 1500 FIRE steps. The images left the
+path (one C ended outside the cell, energies of tens of eV), so the output was kept as
+out/islam2016_neb_not_converged.json and gives no barrier. drag_c_bcc.py replaces it. Likely next
+steps if it is retried: fewer images, a plain NEB before climbing, a smaller FIRE maxstep, and a
+check of the image energies every few steps.
+
     python neb_c_bcc.py --ffield PATH --a0 A --out out/NAME_neb.json [--n 4] [--images 9]
 """
 import argparse

@@ -243,7 +243,32 @@ of a straight-line fit of total energy against time
 gas, blue on the surface and orange when dissolved. The last frame is
 [`runner/out/anim_A_T1173_s1.last.png`](runner/out/anim_A_T1173_s1.last.png).
 
-TRENDS_TEXT
+**What the trends say** (uncertainties are the spread over seeds; the tables above give every value):
+
+1. **Adsorption is fast and does not depend on temperature.** About half of the carbon is bound
+   within 10 ps at every temperature, and 89 to 95 % by 60 ps. The apparent activation energy of the
+   first-10-ps uptake is ⟨Ea_uptake⟩, zero within the seed spread: at 100 bar each C2H4 sticks
+   on its first few contacts.
+2. **C-H scission rises weakly with temperature.** The fraction of C-H bonds broken by 60 ps goes from
+   ⟨fCH_973⟩ at 973 K to ⟨fCH_1173⟩ at 1173 K, an apparent activation energy of ⟨Ea_CH⟩. The H moves onto
+   the Fe (⟨H_on_Fe⟩ H atoms on a 65-atom particle by 60 ps), and almost none leaves as H2 (net
+   change within ±⟨dH2⟩ molecules). By 60 ps, the particle is covered with C2Hx fragments and H.
+3. **No C-C bond breaks and no carbon dissolves within 60 to 100 ps** at any temperature. Every
+   bound C still has a C partner, and none is more than 0.5 Å inside the particle. Full
+   dehydrogenation and C-C scission, the steps that free carbon to enter the particle, take longer than
+   100 ps here.
+4. **Bare carbon stays in the surface layer (set D).** 20 C adatoms settle into surface hollows
+   within about 5 ps, at a mean depth of ⟨depth⟩ Å, with ⟨fcn6⟩ of them in sites with six or more Fe
+   neighbors. In 40 ps, ⟨fsub⟩ of them go a full Fe interlayer down (deeper than 1.0 Å), and none
+   form C chains. Trend with temperature: ⟨D_trend⟩.
+5. **Particle size (Fe169 against Fe65 at 1073 K).** ⟨size_text⟩
+6. **Against experiment.** Measured apparent activation energies for ethylene on Fe are 0.25 to 0.8
+   eV in laser-heated growth, where adsorption, dissociation or surface diffusion limits the rate
+   (van de Burgt et al. 2014). For thermal-CVD forests they are 1.0 to 2.8 eV, including the 2.8 to 1.0
+   eV of Chen, Davis et al. 2015 ([`literature/survey.md`](literature/survey.md), section D). The steps
+   this MD resolves have 0 to ⟨Ea_CH_hi⟩ eV, so they are not what limits growth. What limits it lies in
+   steps the MD does not reach in 100 ps (C-C scission, full dehydrogenation, carbon entering the
+   particle) or in gas-phase chemistry, which the MD leaves out.
 
 ## 4. Supercomputer production
 
@@ -251,7 +276,33 @@ See [`../orc/reaxff-fe-ethylene/README.md`](../orc/reaxff-fe-ethylene/README.md)
 
 ## 5. What it means for the instrument
 
-MEANING
+- **SQ-01 (what stops a forest from growing) and plan model E.**
+  - This force field and the runner MD can rank the fast surface steps: adsorption, first C-H
+    scission, H spillover onto the Fe. These steps saturate the particle's surface with C2Hx and H
+    within tens of picoseconds at 100 bar.
+  - The MD cannot yet say whether a particle dies by encapsulation (surface carbon chains) or by
+    filling with carbon (carbide). Those are the steps it does not reach. They are also the steps
+    where Islam 2016 is biased toward carbon entering the iron: the C hop barrier is at most 0.47 eV
+    against 0.86 eV, and Fe3C is 0.13 to 0.17 eV/atom too stable.
+  - So the MD gives priors on which steps are fast, not on the termination mechanism. Separating
+    deactivation from supply limits stays with the instrument's own measurements (height and mass of
+    the same forest, SQ-01's `only_this_instrument`).
+- **REQ-302 (independent gas preheat).** The MD's surface steps have apparent activation energies of 0
+  to about 0.1 eV, while forests give 1.0 to 2.8 eV. The large measured values must therefore come
+  from slower steps or from gas-phase chemistry; Meshot et al. 2009 saw the measured value move from
+  1.0 to 1.9 eV with the preheat temperature. This is consistent with REQ-302's reason for a
+  separately controlled preheater, which lets the instrument tell gas-phase from surface kinetics,
+  but it does not test it: the MD has no gas-phase chemistry.
+- **Open question 14 in `docs/overview.md` (is an MD aim worth it?).** The evidence supports the
+  plan's answer: a small, later effort.
+  - The one usable Fe/C/H ReaxFF set is good for surface trends and poor for the bulk steps that
+    decide termination.
+  - The ORC round (84 × 1 ns, about 440 core-hours, ready in
+    [`../orc/reaxff-fe-ethylene/`](../orc/reaxff-fe-ethylene/)) would reach C-C scission and dissolution
+    and tighten the slopes. It is cheap, but its answers inherit the barrier and carbide faults.
+  - The bulk steps need the Fe-C machine-learned potential (run 11, DeepCNT-22) or a refit ReaxFF.
+- **Risk.** A new model risk (HANDOFF H8): ReaxFF trends over-predict carbon uptake into the particle.
+  Use MD for slopes and rankings only.
 
 ## 6. How to rerun
 
@@ -262,23 +313,34 @@ the movie.
 
 ```bash
 export PIP_TIMEOUT=600 PIP_RETRIES=2
-python3.12 -m venv ~/venv-md && ~/venv-md/bin/pip install lammps==2025.7.22.4.0 ase==3.30.0 numpy scipy matplotlib
+python3.12 -m venv ~/venv-md && ~/venv-md/bin/pip install lammps==2025.7.22.4.0 ase==3.30.0 numpy==2.5.5 \
+    scipy==1.18.1 matplotlib==3.11.2
 bash simulation/md/ffields/fetch_ffields.sh                     # -> simulation/md/ffields/files/
 cd simulation/md/bench
-FF=../ffields/files
-python screen_ffields.py  --ffield $FF/ffield.reax.2016X5.CHFe --label islam2016 --out out/islam2016.json   # 13 min
-python extra_checks.py    --ffield $FF/ffield.reax.2016X5.CHFe --label islam2016 --a0 2.8498 --out out/islam2016_extra.json
-python migration_path.py  --ffield $FF/ffield.reax.2016X5.CHFe --label islam2016 --a0 2.8498 --out out/islam2016_migration.json
-python neb_c_bcc.py       --ffield $FF/ffield.reax.2016X5.CHFe --a0 2.8498 --out out/islam2016_neb.json
-python published_tests.py --ffield $FF/ffield.reax.2016X5.CHFe --label islam2016 --a0 2.8498 --out out/islam2016_zou2012_tests.json
-cd ../convergence && python run_convergence.py --lmp ~/venv-md/bin/lmp --py ~/venv-md/bin/python \
-    --ffield ../ffields/files/ffield.reax.2016X5.CHFe                       # 15 min
+FF=../ffields/files/ffield.reax.2016X5.CHFe; A0=2.8498479315785246
+python screen_ffields.py  --ffield $FF --label islam2016 --out out/islam2016.json                  # 13 min
+python extra_checks.py    --ffield $FF --label islam2016 --a0 $A0 --out out/islam2016_extra.json    # C2H4 and C2H2 on slabs and Fe55
+python migration_path.py  --ffield $FF --label islam2016 --a0 $A0 --out out/islam2016_migration.json  # 2 min
+python drag_c_bcc.py      --ffield $FF --a0 $A0 --out out/islam2016_drag.json                       # 3 min
+python published_tests.py --ffield $FF --label islam2016 --a0 $A0 --out out/islam2016_zou2012_tests.json
+python h_sites.py         --ffield $FF --label islam2016 --a0 $A0 --out out/islam2016_h_sites.json
+python validation_table.py                                     # -> out/validation_table.md and .csv
+cd ../convergence && python run_convergence.py --lmp ~/venv-md/bin/lmp --py ~/venv-md/bin/python --ffield ../$FF   # 15 min
 cd ../runner
-python run_matrix.py --lmp ~/venv-md/bin/lmp --py ~/venv-md/bin/python \
-    --ffield ../ffields/files/ffield.reax.2016X5.CHFe --work /tmp/md_runs --workers 4   # about 2 h on 4 cores
-python analyze.py --work /tmp/md_runs && python summarize.py
-python animate.py --run /tmp/md_runs/A_T1173_s1 --out out/anim_A_T1173_s1.mp4 --T "1173 K"
+# sets A (973, 1073, 1173 K), C (Fe169) and D (C adatoms); run 8 ran A seeds 1-2 at 100 ps and the
+# rest at 60 ps (--ps 60), D at 40 ps, 3 seeds each; B (H2) and A seed 4 were left to ORC for time
+python run_matrix.py --lmp ~/venv-md/bin/lmp --py ~/venv-md/bin/python --ffield ../$FF \
+    --work /tmp/md_runs --workers 4 --only A,C,D                # about 4 h on 4 cores
+python analyze.py --work /tmp/md_runs                          # 5 s per run
+python summarize.py && python summarize_dissolution.py && python report_tables.py
+python animate.py --run /tmp/md_runs/A_T1173_s1 --out out/anim_A_T1173_s1.mp4 --T "1173 K" --view 12
+cd .. && python fill_readme.py                                 # copies the tables into this README
 ```
+
+`neb_c_bcc.py` (ASE NEB through LAMMPSlib) is kept, but it did not converge here; `drag_c_bcc.py`
+replaces it. The movie was uploaded with `youtube/yt_service.py` (google-api-python-client,
+google-auth, google-auth-oauthlib in a separate venv). Wall times are for one core of the runner
+(Intel Xeon 6973P-C) with other jobs running.
 
 The other screened sets run the same way with their file names (see `fetch_ffields.sh`).
 
@@ -286,10 +348,11 @@ The other screened sets run the same way with their file names (see `fetch_ffiel
 
 | Path | What |
 |---|---|
-| `literature/` | Survey, 96 reference values, file availability, references, query log; Edison queries (key refused, 403) |
+| `literature/` | Survey, 96 reference values, file availability, references, query log; Edison queries (key refused, 403); `pi-fulltext.md`, the publisher pages tried through the lab Pi (all blocked by captchas) |
 | `ffields/fetch_ffields.sh` | Where each parameter file comes from (pinned commit, SHA-256); the files are not committed (no license stated) |
-| `bench/` | Screening, second pass, C migration path and NEB, Zou 2012 test cases; outputs in `bench/out/` |
+| `bench/` | Screening, second pass, C hop (pinned path, drag, NEB that did not converge), Zou 2012 test cases, H sites, validation table; outputs in `bench/out/` |
 | `convergence/` | Time step and QEq tolerance (NVE drift on a reacting state) |
-| `runner/` | Production queue, analysis, summary and figures, movie; per-run outputs in `runner/out/<case>/` |
-| `HANDOFF.md` | Changes for other folders (plan, ORC hand-off, risks, overview) |
-| `../orc/reaxff-fe-ethylene/` | Supercomputer jobs (64 tasks of 1 ns), smoke case, README with what ORC needs |
+| `runner/` | Production queue, analysis, summaries, report tables, figures, movie; per-run outputs in `runner/out/<case>/` |
+| `fill_readme.py` | Copies the generated tables into this README |
+| `HANDOFF.md` | Changes for other folders (plan, ORC hand-off, risks, overview, run 11's table) |
+| `../orc/reaxff-fe-ethylene/` | Supercomputer jobs (84 tasks of 1 ns, about 440 core-hours), smoke case, results collector, README with what ORC needs |

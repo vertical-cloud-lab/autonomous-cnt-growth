@@ -189,13 +189,22 @@ def plot(runs, base, arr):
     fig, axs = plt.subplots(2, 2, figsize=(10, 7), sharex=True)
     for ax, (k, lab) in zip(axs.flat, panels):
         Ts = sorted({r["c"]["T"] for r in base})
+        ends = []
         for T in Ts:
             rs = [r for r in base if r["c"]["T"] == T]
             m, s, n = mean_band(rs, k, tg)
             ax.fill_between(tg, m - s, m + s, color=tcolor(T, Ts), alpha=0.18, linewidth=0)
             ax.plot(tg, m, color=tcolor(T, Ts), lw=2, label=f"{T} K ({T - 273} °C), n = {n}")
-            ax.annotate(f"{T} K", (tg[-1], m[-1]), xytext=(4, 0), textcoords="offset points", va="center",
-                        color="#191919", fontsize=9)
+            ends.append([float(np.mean(m[-5:])), T])
+        # direct labels at the line ends, nudged apart so they do not overlap
+        lo, hi = ax.get_ylim()
+        gap = 0.07 * (hi - lo)
+        ends.sort()
+        for i in range(1, len(ends)):
+            ends[i][0] = max(ends[i][0], ends[i - 1][0] + gap)
+        for y, T in ends:
+            ax.annotate(f"{T} K", (tg[-1], y), xytext=(4, 0), textcoords="offset points", va="center",
+                        color="#191919", fontsize=9, annotation_clip=False)
         ax.set_title(lab, loc="left", fontsize=10, color="#191919")
         ax.margins(x=0.08)
     for ax in axs[1]:
@@ -230,7 +239,12 @@ def plot(runs, base, arr):
             y0 = np.mean(np.log(vals))
             ax.plot(xs, np.exp(y0 - a["Ea_eV"] * (1 / (KB * Ts) - x0)), color="#666666", lw=1.5)
             ax.set_yscale("log")
-            ax.set_title(f"{names[k]}\nEa = {a['Ea_eV']:.2f} eV ({a['Ea_p16_eV']:.2f} to {a['Ea_p84_eV']:.2f})",
+            from matplotlib.ticker import FormatStrFormatter, LogLocator
+            ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
+            ax.yaxis.set_minor_locator(LogLocator(base=10, subs=np.arange(1, 10)))
+            ax.yaxis.set_major_formatter(FormatStrFormatter("%g"))
+            ax.yaxis.set_minor_formatter(FormatStrFormatter(""))
+            ax.set_title(f"{names[k]}\nEa = {a['Ea_eV']:.2f} eV (68 %: {a['Ea_p16_eV']:.2f} to {a['Ea_p84_eV']:.2f})",
                          loc="left", fontsize=9, color="#191919")
             ax.set_xlabel("1000 / T (1/K)")
         fig.tight_layout()
