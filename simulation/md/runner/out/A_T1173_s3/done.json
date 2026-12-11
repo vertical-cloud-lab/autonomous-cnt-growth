@@ -1,1 +1,15 @@
-{"placeholder": false, "skipped": "running in a separate queue (run_matrix.py --only A_T1173_s3); this file is replaced when it finishes"}
+{
+ "set": "A",
+ "tag": "A_T1173_s3",
+ "T": 1173,
+ "seed": 3,
+ "radius": 6.0,
+ "box": 34.0,
+ "n_c2h4": 28,
+ "n_h2": 20,
+ "ps": 60.0,
+ "dt_fs": 0.25,
+ "returncode": 0,
+ "wall_s": 2441.2,
+ "workdir": "/tmp/md_runs/A_T1173_s3"
+}

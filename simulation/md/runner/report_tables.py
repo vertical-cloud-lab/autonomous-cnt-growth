@@ -43,7 +43,8 @@ def main():
                  f"{pm(r, 'f_bound_C_bare')} | {h2} | {pm(r, f'H_on_Fe_{wl}', 1)} | {pm(r, f'C_dissolved_{wl}', 2)} | "
                  f"{pm(r, 'lindemann_50_60ps', 3)} | {pm(r, 'T_Fe_mean_K', 0)} |")
     names = {"ch_scission": "C-H bonds broken per ps", "uptake_10ps": "C bound per ps, first 10 ps",
-             "h2_release": "net H2 release per ps", "dissolution": "C dissolved per ps"}
+             "h2_release": "net H2 release per ps", "dissolution": "C dissolved per ps",
+             "full_dehydrogenation": "bound C with no H left, per ps"}
     L += ["", "**Apparent activation energies** (slope of ln rate against 1/kT; bootstrap over seeds within each "
           "temperature, 4000 resamples):", "", "| Rate | Ea (eV) | 68 % interval | 95 % interval | Runs used per T |",
           "|---|---|---|---|---|"]
@@ -54,7 +55,7 @@ def main():
         L.append(f"| {names.get(k, k)} | {a['Ea_eV']:.2f} | {a['Ea_p16_eV']:.2f} to {a['Ea_p84_eV']:.2f} | "
                  f"{a['Ea_p2.5_eV']:.2f} to {a['Ea_p97.5_eV']:.2f} | "
                  + ", ".join(f"{T} K: {n}" for T, n in a["n_per_T"].items())
-                 + (f" ({a['n_zero_rate_runs_dropped']} runs with no events left out)" if a.get("n_zero_rate_runs_dropped") else "") + " |")
+                 + (f" ({a['n_zero_rate_runs_dropped']} runs with a zero or negative rate left out, so the value is biased upward)" if a.get("n_zero_rate_runs_dropped") else "") + " |")
     others = [r for r in rows if r["variant"] != "base"]
     if others:
         Tv = others[0]["T_K"]

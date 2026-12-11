@@ -69,6 +69,7 @@ def load():
         area_nm2 = 4 * np.pi * (c["radius"] / 10.0) ** 2
         rates = {"uptake_10ps": around(t, get("C_bound"), 9.0, 11.0) / 10.0,
                  "ch_scission": (ch0 - w["n_CH_bonds"]) / tm,
+                 "full_dehydrogenation": w["C_bound_bare"] / tm,
                  "dissolution": w["C_dissolved"] / tm,
                  "h2_release": (w["H2_molecules"] - h20) / tm}
         frac = {"f_C_bound": w["C_bound"] / n_c, "f_CH_broken": (ch0 - w["n_CH_bonds"]) / ch0,
@@ -109,6 +110,33 @@ def arrhenius(runs, key, nboot=4000, seed=0):
             "Ea_p2.5_eV": float(np.percentile(bs, 2.5)), "Ea_p97.5_eV": float(np.percentile(bs, 97.5)),
             "n_per_T": {int(T): len(by_t[T]) for T in Ts}, "n_zero_rate_runs_dropped":
             sum(1 for r in runs if r["rates"][key] <= 0)}
+
+
+def arrhenius_diff(runs, k1, k2, nboot=4000, seed=0):
+    """Ea(k1) - Ea(k2) with the same seeds resampled for both rates (they come from the same runs)."""
+    by_t = {}
+    for r in runs:
+        if r["rates"][k1] > 0 and r["rates"][k2] > 0:
+            by_t.setdefault(r["c"]["T"], []).append((r["rates"][k1], r["rates"][k2]))
+    Ts = sorted(by_t)
+    if len(Ts) < 2:
+        return None
+    def fit(pairs_by_t):
+        x = np.concatenate([[1 / (KB * T)] * len(v) for T, v in pairs_by_t])
+        y = np.log(np.concatenate([v for _, v in pairs_by_t]))
+        return -np.polyfit(x, y[:, 0], 1)[0] + np.polyfit(x, y[:, 1], 1)[0]
+    d0 = fit([(T, np.array(by_t[T])) for T in Ts])
+    rng = np.random.default_rng(seed)
+    bs = []
+    for _ in range(nboot):
+        res = []
+        for T in Ts:
+            v = np.array(by_t[T])
+            res.append((T, v[rng.integers(0, len(v), len(v))]))
+        bs.append(fit(res))
+    bs = np.array(bs)
+    return {"rates": [k1, k2], "dEa_eV": float(d0), "p2.5_eV": float(np.percentile(bs, 2.5)),
+            "p97.5_eV": float(np.percentile(bs, 97.5)), "n_per_T": {int(T): len(by_t[T]) for T in Ts}}
 
 
 def mean_band(runs, key, tgrid):
@@ -168,6 +196,9 @@ def main():
         wr.writerows(summ)
     base = [r for r in runs if r["c"]["set"] in BASE_SETS]
     arr = {k: arrhenius(base, k) for k in base[0]["rates"]} if base else {}
+    if base:
+        dd = arrhenius_diff(base, "full_dehydrogenation", "ch_scission")
+        (OUT / "arrhenius_diff.json").write_text(json.dumps(dd, indent=1) + "\n")
     (OUT / "arrhenius.json").write_text(json.dumps(arr, indent=1) + "\n")
     print(json.dumps(arr, indent=1))
     for row in summ:
@@ -220,12 +251,15 @@ def plot(runs, base, arr):
     fig.savefig(OUT / "fig_timeseries_T.png", dpi=150)
     plt.close(fig)
     # Arrhenius panels
-    keys = [k for k in ("ch_scission", "dissolution", "h2_release", "uptake_10ps") if arr.get(k)]
+    # rates with runs left out (zero or negative) are biased, so they stay in the table only
+    keys = [k for k in ("uptake_10ps", "ch_scission", "full_dehydrogenation", "dissolution")
+            if arr.get(k) and not arr[k].get("n_zero_rate_runs_dropped")]
     if keys:
         fig, axs = plt.subplots(1, len(keys), figsize=(3.3 * len(keys), 3.4))
         axs = np.atleast_1d(axs)
         names = {"ch_scission": "C-H bonds broken per ps", "dissolution": "C dissolved per ps",
-                 "h2_release": "H2 formed per ps", "uptake_10ps": "C bound per ps (first 10 ps)"}
+                 "h2_release": "H2 formed per ps", "uptake_10ps": "C bound per ps (first 10 ps)",
+                 "full_dehydrogenation": "Bound C with no H left, per ps"}
         for ax, k in zip(axs, keys):
             for r in base:
                 v = r["rates"][k]
@@ -241,11 +275,13 @@ def plot(runs, base, arr):
             y0 = np.mean(np.log(vals))
             ax.plot(xs, np.exp(y0 - a["Ea_eV"] * (1 / (KB * Ts) - x0)), color="#666666", lw=1.5)
             ax.set_yscale("log")
-            from matplotlib.ticker import FormatStrFormatter, LogLocator
-            ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
-            ax.yaxis.set_minor_locator(LogLocator(base=10, subs=np.arange(1, 10)))
+            from matplotlib.ticker import FixedLocator, FormatStrFormatter, MaxNLocator, NullLocator
+            lo, hi = ax.get_ylim()
+            ticks = [t for t in MaxNLocator(nbins=5).tick_values(lo, hi) if lo <= t <= hi and t > 0]
+            ax.yaxis.set_major_locator(FixedLocator(ticks))
+            ax.yaxis.set_minor_locator(NullLocator())
             ax.yaxis.set_major_formatter(FormatStrFormatter("%g"))
-            ax.yaxis.set_minor_formatter(FormatStrFormatter(""))
+            ax.set_ylabel("per ps (log scale)", fontsize=9)
             ax.set_title(f"{names[k]}\nEa = {a['Ea_eV']:.2f} eV (68 %: {a['Ea_p16_eV']:.2f} to {a['Ea_p84_eV']:.2f})",
                          loc="left", fontsize=9, color="#191919", pad=16)
             ax.set_xlabel("1000 / T (1/K)")
@@ -267,9 +303,9 @@ def plot(runs, base, arr):
     variants += sorted({r["variant"] for r in var_runs} - set(variants))
     if len(variants) > 1:
         mets = [("uptake_per_nm2_ps", "C bound per nm² per ps\n(first 10 ps)"),
-                ("f_C_bound", f"fraction of the carbon bound\n({TWIN - AVG:g} to {TWIN:g} ps)"),
-                ("f_CH_broken", f"fraction of C-H bonds broken\n({TWIN - AVG:g} to {TWIN:g} ps)"),
-                ("f_bound_C_bare", f"fraction of bound C with no H\n({TWIN - AVG:g} to {TWIN:g} ps)")]
+                ("f_C_bound", f"Fraction of the carbon bound\n({TWIN - AVG:g} to {TWIN:g} ps)"),
+                ("f_CH_broken", f"Fraction of C-H bonds broken\n({TWIN - AVG:g} to {TWIN:g} ps)"),
+                ("f_bound_C_bare", f"Fraction of bound C with no H\n({TWIN - AVG:g} to {TWIN:g} ps)")]
         fig, axs = plt.subplots(1, len(mets), figsize=(max(12, 1.6 * len(variants) * len(mets) / 2), 3.6))
         names = {"base": "Fe65\nbase", "noH2": "Fe65\nno H2", "H2x0": "Fe65\nno H2", "H2x3": "Fe65\n3x H2",
                  "C2H4x0.5": "Fe65\n0.5x C2H4", "C2H4x2": "Fe65\n2x C2H4", "R7.5": "Fe169\n(R 7.5 Å)",
@@ -287,7 +323,8 @@ def plot(runs, base, arr):
                                fontsize=8.5)
             ax.set_title(lab, loc="left", fontsize=9.5, color="#191919")
             ax.margins(x=0.15)
-        fig.suptitle(f"{Tv} K: gas and particle size (dots: seeds; black bars: means; gray lines: ±1 SD). Both sizes have about "
+        what = "particle size" if all(v.startswith("R") or v == "base" for v in variants) else "gas and particle size"
+        fig.suptitle(f"{Tv} K: {what} (dots: seeds; black bars: means; gray lines: ±1 SD). Both sizes have about "
                      "15 to 16 Å² of particle surface per C2H4, so fractions compare directly.",
                      fontsize=9.5, x=0.01, ha="left", color="#191919")
         fig.tight_layout(rect=(0, 0, 1, 0.92))

@@ -63,7 +63,7 @@ C and H by a Nosé-Hoover thermostat.
 
 - Every `species.out` conserves C and H: 56 C and 152 H in the base case.
 - The mean Fe temperature is within 2 % of the set point (`metrics.json`, `T_Fe_mean_K`).
-- The P1 runs at 973, 1073 and 1173 K reproduce the runner's first 100 ps (`simulation/md/runner/out/`)
+- The P1 runs at 973, 1073 and 1173 K reproduce the runner's first 60 ps (`simulation/md/runner/out/`)
   within the seed-to-seed spread.
 - Report Arrhenius slopes as ranges (bootstrap over seeds), never as absolute rates. The gas is near
   100 bar.

@@ -10,8 +10,10 @@ the common window (41 frames), from analyze.py:
   depth      mean depth of the bound C below the hull (negative = inside), A
   f_chain    fraction in C chains of 3 or more (the start of graphitic carbon)
 Per temperature: mean and SD over seeds. Trend: least-squares slope against temperature (per 100 K)
-with a bootstrap over seeds within each temperature (4000 resamples). Bulk C diffusion in this force
-field is too fast (README, section 1), so these are upper bounds on how readily carbon enters Fe.
+with a bootstrap over seeds within each temperature (4000 resamples). The force field's bulk C hop
+barrier is about half of DFT's (README, section 1), which speeds C once it is inside; and it puts
+surface C 0.8 to 1.1 eV below bulk C (README, section 3), which holds C at the surface. Read these as
+trends, not as rates.
 
     python summarize_dissolution.py [--out out] [--twin 40]
 """
@@ -116,6 +118,7 @@ def main():
     for ax, key, lab in ((axs[0], "f_in05", "Fraction of the 20 C inside the Fe\n(more than 0.5 Å below the surface hull)"),
                          (axs[1], "f_cn6", "Fraction with 6 or more Fe neighbors\n(octahedral-like sites)"),
                          (axs[2], "depth", "Mean depth of the C below the hull (Å)\n(negative = inside)")):
+        ends = []
         for T in Ts:
             rs = [r for r in runs if r["c"]["T"] == T]
             ys = np.array([np.interp(tg, r["t"], r[key]) for r in rs])
@@ -127,15 +130,22 @@ def main():
             col = tcolor(T, Ts)
             ax.fill_between(tg[4:-4], (m - s)[4:-4], (m + s)[4:-4], color=col, alpha=0.18, linewidth=0)
             ax.plot(tg[4:-4], m[4:-4], color=col, lw=2, label=f"{T} K, n = {len(rs)}")
-            ax.annotate(f"{T} K", (tg[-5], m[-5]), xytext=(4, 0), textcoords="offset points", va="center",
-                        fontsize=9, color="#191919")
+            ends.append([float(m[-5]), T])
+        # direct labels at the line ends, nudged apart so they do not overlap
+        lo, hi = ax.get_ylim()
+        ends.sort()
+        for i in range(1, len(ends)):
+            ends[i][0] = max(ends[i][0], ends[i - 1][0] + 0.08 * (hi - lo))
+        for y, T in ends:
+            ax.annotate(f"{T} K", (tg[-5], y), xytext=(4, 0), textcoords="offset points", va="center",
+                        fontsize=9, color="#191919", annotation_clip=False)
         ax.set_title(lab, loc="left", fontsize=9.5, color="#191919")
         ax.set_xlabel("time (ps)")
         ax.margins(x=0.12)
     h, lb = axs[0].get_legend_handles_labels()
     fig.legend(h, lb, frameon=False, fontsize=9, loc="upper left", ncol=len(lb), bbox_to_anchor=(0.01, 0.95))
     fig.suptitle("ReaxFF (Islam 2016): 20 bare C adatoms on Fe65, mean ± 1 SD over seeds (2 ps running mean). "
-                 "Bulk C diffusion is too fast in this force field, so these are upper bounds.",
+                 "Simulation only: trends, not rates (README, section 3).",
                  fontsize=9.5, x=0.01, ha="left", color="#191919")
     fig.tight_layout(rect=(0, 0, 1, 0.89))
     fig.savefig(out / "fig_dissolution_T.png", dpi=150)

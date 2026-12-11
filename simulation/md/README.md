@@ -9,7 +9,7 @@ asks for three things, in order:
 
 Everything here is simulation. None of it has been checked against this instrument's measurements.
 
-**Status:** <!--v:status-->runner results partial (7 runs still running or queued when this was written: A_T1073_s2, A_T1173_s2, A_T1173_s3, A_T973_s3, C_R7.5_T1073_s1, C_R7.5_T1073_s2, D_Cads20_T1173_s2). 4 temperature runs (set A), 0 size runs (set C) and 3 carbon-adatom runs (set D): 400 ps of production MD in sets A and C and 120 ps in set D. The supercomputer round (section 4) is ready to submit and has not run.<!--/v-->
+**Status:** <!--v:status-->runner results final for this run. 8 temperature runs (set A), 2 size runs (set C) and 9 carbon-adatom runs (set D): 760 ps of production MD in sets A and C and 360 ps in set D. The supercomputer round (section 4) is ready to submit and has not run.<!--/v-->
 
 ## 1. Force-field choice
 
@@ -196,46 +196,68 @@ of a straight-line fit of total energy against time
     its set point.
   - Stage 1 equilibrates the bare particle for 5 ps with the gas held still. Stage 2 releases the gas
     for 60 or 100 ps.
-  - The mean Fe and gas temperatures are within <!--v:Tdev-->0.3 %<!--/v--> of the set point in every run (table below).
+  - The mean Fe and gas temperatures are within <!--v:Tdev-->1.1 %<!--/v--> of the set point in every run (table below).
 - **Run settings:** time step 0.25 fs and QEq tolerance 1e-6 (section 2). Temperatures 973, 1073 and
-  1173 K (700, 800 and 900 °C) bracket BYU's 750 °C. There are <!--v:seeds_text-->two seeds at 973 K and one seed at 1073 and 1173 K<!--/v-->; a seed
+  1173 K (700, 800 and 900 °C) bracket BYU's 750 °C. There are <!--v:seeds_text-->three seeds at 973 and 1173 K and two seeds at 1073 K<!--/v-->; a seed
   sets both the gas placement and the velocities.
+- **Sets:** A is the temperature series above.
+  - C checks particle size: Fe169 (R 7.5 Å) in 46 C2H4 and 33 H2 in a 40 Å box, at 1073 K, two
+    seeds, the same gas per unit of particle surface as A.
+  - D starts where A does not get to, after full dehydrogenation: 20 bare C adatoms placed 0.5 to
+    1.8 Å outside Fe65, no gas, in a 30 Å box. It runs 40 ps at 973, 1073 and 1173 K, three seeds each.
 - **Classification** ([`runner/analyze.py`](runner/analyze.py), one frame every 0.25 ps):
   - A C is **bound** if its C cluster touches Fe (C-Fe under 2.3 Å).
   - It is **dissolved** if it is bound, more than 0.5 Å inside the convex hull of the Fe atoms, and has
     no C or H neighbor.
   - A C-H bond is under 1.35 Å. H2 is an H pair under 0.95 Å with no other partner. H on Fe is within
     2.0 Å of Fe and has no C or H partner.
+  - For set D, a C is **subsurface** if it is more than 1.0 Å inside the hull (one Fe interlayer is
+    about 1.4 Å) with no C or H neighbor; the coordination count is Fe atoms within 2.3 Å (the bulk
+    octahedral site has 6).
+  - The **Lindemann index** is the mean over Fe-Fe pairs of the standard deviation of their distance
+    divided by its mean, over 50 to 60 ps. Bulk solids melt at about 0.1.
 - **Comparison window:** every run is compared over 0 to 60 ps, and "at 60 ps" means the mean over 55
   to 60 ps (21 frames). The first wave ran 100 ps and the rest 60 ps, to fit the runner's 6 hours.
+- **Rates for the Arrhenius fits:** a count at 60 ps (C-H bonds broken, bound C with no H left, net
+  H2 made) divided by 57.5 ps, the middle of the window. The uptake rate is the C bound at 9 to 11 ps
+  divided by 10 ps. A rate that is zero or negative in some runs (net H2) cannot go on a log scale;
+  those runs are left out, which biases the value upward, and the table says so.
 
 <!-- tables:start -->
 **Temperature series** (Fe65 in 28 C2H4 + 20 H2; counts are means over 55 to 60 ps; mean ± SD over seeds):
 
 | T (K) | Seeds | C bound per ps, first 10 ps | Fraction of C bound | Fraction of C-H bonds broken | Bound C with no H | Net change in H2 molecules | H atoms on Fe | C dissolved | Lindemann index, 50 to 60 ps | Fe T (K) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 973 | 2 | 2.68 ± 0.32 | 0.93 ± 0.08 | 0.41 ± 0.06 | 0.15 ± 0.02 | -0.2 ± 0.3 | 44.3 ± 5.7 | 0.00 ± 0.00 | 0.073 ± 0.019 | 975 ± 1 |
-| 1073 | 1 | 2.09 | 0.89 | 0.44 | 0.17 | -1.0 | 50.6 | 0.00 | 0.071 | 1072 |
-| 1173 | 1 | 2.49 | 0.95 | 0.50 | 0.23 | +0.8 | 52.2 | 0.00 | 0.077 | 1172 |
+| 973 | 3 | 2.60 ± 0.27 | 0.95 ± 0.06 | 0.40 ± 0.04 | 0.14 ± 0.01 | +0.5 ± 1.3 | 42.6 ± 5.0 | 0.00 ± 0.00 | 0.067 ± 0.017 | 978 ± 5 |
+| 1073 | 2 | 2.26 ± 0.24 | 0.91 ± 0.02 | 0.48 ± 0.06 | 0.22 ± 0.07 | +0.0 ± 1.4 | 52.8 ± 3.2 | 0.00 ± 0.00 | 0.078 ± 0.010 | 1070 ± 2 |
+| 1173 | 3 | 2.23 ± 0.39 | 0.93 ± 0.06 | 0.52 ± 0.07 | 0.29 ± 0.09 | +0.8 ± 2.2 | 55.5 ± 4.2 | 0.00 ± 0.00 | 0.077 ± 0.005 | 1174 ± 2 |
 
 **Apparent activation energies** (slope of ln rate against 1/kT; bootstrap over seeds within each temperature, 4000 resamples):
 
 | Rate | Ea (eV) | 68 % interval | 95 % interval | Runs used per T |
 |---|---|---|---|---|
-| C bound per ps, first 10 ps | -0.06 | -0.10 to -0.01 | -0.10 to -0.01 | 973 K: 2, 1073 K: 1, 1173 K: 1 |
-| C-H bonds broken per ps | 0.10 | 0.05 to 0.15 | 0.05 to 0.15 | 973 K: 2, 1073 K: 1, 1173 K: 1 |
+| C bound per ps, first 10 ps | -0.08 | -0.13 to -0.03 | -0.18 to 0.00 | 973 K: 3, 1073 K: 2, 1173 K: 3 |
+| C-H bonds broken per ps | 0.13 | 0.09 to 0.17 | 0.05 to 0.20 | 973 K: 3, 1073 K: 2, 1173 K: 3 |
+| bound C with no H left, per ps | 0.32 | 0.23 to 0.41 | 0.21 to 0.50 | 973 K: 3, 1073 K: 2, 1173 K: 3 |
 | C dissolved per ps | not defined (no positive rates at two or more temperatures) | | | |
-| net H2 release per ps | not defined (no positive rates at two or more temperatures) | | | |
+| net H2 release per ps | -0.08 | -0.42 to 0.27 | -0.42 to 0.27 | 973 K: 1, 1073 K: 1, 1173 K: 2 (4 runs with a zero or negative rate left out, so the value is biased upward) |
+
+**Particle size and gas at 1073 K** (intensive measures; both sizes have 15 to 16 Å² of particle surface per C2H4):
+
+| Case | Seeds | C bound per nm² per ps, first 10 ps | Fraction of C bound | Fraction of C-H bonds broken | Bound C with no H | Lindemann index, 50 to 60 ps |
+|---|---|---|---|---|---|---|
+| Fe65 (R 6 Å) | 2 | 0.50 ± 0.05 | 0.91 ± 0.02 | 0.48 ± 0.06 | 0.22 ± 0.07 | 0.078 ± 0.010 |
+| Fe169 (R 7.5 Å) | 2 | 0.59 ± 0.09 | 0.91 ± 0.00 | 0.42 ± 0.00 | 0.17 ± 0.02 | 0.046 ± 0.002 |
 
 **Carbon from the surface into the particle** (20 bare C adatoms on Fe65, no gas; means over 30 to 40 ps; mean ± SD over seeds):
 
 | T (K) | Seeds | Inside the hull by > 0.5 Å | Deeper than 1.0 Å (subsurface) | 6 or more Fe neighbors | Mean depth (Å) | In C chains of 3 or more |
 |---|---|---|---|---|---|---|
-| 973 | 1 | 0.16 | 0.08 | 0.38 | -0.34 | 0.00 |
-| 1073 | 1 | 0.23 | 0.07 | 0.39 | -0.31 | 0.00 |
-| 1173 | 1 | 0.12 | 0.01 | 0.27 | -0.23 | 0.00 |
+| 973 | 3 | 0.17 ± 0.02 | 0.06 ± 0.02 | 0.34 ± 0.05 | -0.29 ± 0.05 | 0.00 ± 0.00 |
+| 1073 | 3 | 0.17 ± 0.06 | 0.03 ± 0.03 | 0.31 ± 0.07 | -0.25 ± 0.05 | 0.00 ± 0.00 |
+| 1173 | 3 | 0.12 ± 0.00 | 0.03 ± 0.03 | 0.28 ± 0.05 | -0.22 ± 0.01 | 0.00 ± 0.00 |
 
-Change per 100 K (least-squares slope; 95 % bootstrap interval over seeds): inside by > 0.5 Å -0.020 (-0.020 to -0.020); subsurface -0.034 (-0.034 to -0.034); 6 or more Fe neighbors -0.052 (-0.052 to -0.052); mean depth (Å) +0.057 (+0.057 to +0.057); C chains +0.000 (+0.000 to +0.000).
+Change per 100 K (least-squares slope; 95 % bootstrap interval over seeds): inside by > 0.5 Å -0.027 (-0.040 to -0.019); subsurface -0.019 (-0.034 to -0.001); 6 or more Fe neighbors -0.029 (-0.061 to +0.002); mean depth (Å) +0.034 (+0.014 to +0.060); C chains +0.000 (+0.000 to +0.000).
 <!-- tables:end -->
 
 ![Time series by temperature](runner/out/fig_timeseries_T.png)
@@ -253,28 +275,38 @@ gas, blue on the surface and orange when dissolved. The last frame is
 
 **What the trends say** (uncertainties are the spread over seeds; the tables above give every value):
 
-1. **Adsorption is fast and hardly depends on temperature.** By 10 ps, <!--v:f10-->37 to 48 %<!--/v--> of the carbon is bound
-   at every temperature, and by 60 ps, <!--v:fb60-->89 to 95 %<!--/v-->. The apparent activation energy of the first-10-ps
-   uptake is <!--v:Ea_uptake-->−0.06 eV (95 % interval −0.10 to −0.01 eV), slightly negative<!--/v-->: at 100 bar each C2H4 sticks on its first few contacts.
+1. **Adsorption is fast and hardly depends on temperature.** By 10 ps, <!--v:f10-->40 to 46 %<!--/v--> of the carbon is bound
+   at every temperature, and by 60 ps, <!--v:fb60-->91 to 95 %<!--/v-->. The apparent activation energy of the first-10-ps
+   uptake is <!--v:Ea_uptake-->−0.08 eV (95 % interval −0.18 to 0.00 eV), zero within the seed spread<!--/v-->, as expected if each C2H4 sticks within its first few contacts at 100 bar.
 2. **C-H scission rises weakly with temperature.** The fraction of C-H bonds broken by 60 ps goes from
-   <!--v:fCH_973-->0.41 ± 0.06 (two seeds)<!--/v--> at 973 K to <!--v:fCH_1173-->0.50 (one seed)<!--/v--> at 1173 K, an apparent activation energy of <!--v:Ea_CH-->0.10 eV (95 % interval 0.05 to 0.15 eV)<!--/v-->. The H moves onto
-   the Fe (<!--v:H_on_Fe-->44 to 52<!--/v--> H atoms on a 65-atom particle by 60 ps), and almost none leaves as H2 (the net
-   change in H2 molecules is between <!--v:dH2-->−1.0 and +0.8<!--/v--> in every run, against 20 at the start). By 60 ps, the particle is covered with C2Hx fragments and H.
-3. **No C-C bond breaks and no carbon dissolves within 60 to 100 ps** at any temperature. Every
-   bound C still has a C partner, and none is more than 0.5 Å inside the particle. Full
-   dehydrogenation and C-C scission, the steps that free carbon to enter the particle, take longer than
-   100 ps here.
+   <!--v:fCH_973-->0.40 ± 0.04 (three seeds)<!--/v--> at 973 K to <!--v:fCH_1173-->0.52 ± 0.07 (three seeds)<!--/v--> at 1173 K, an apparent activation energy of <!--v:Ea_CH-->0.13 eV (95 % interval 0.05 to 0.20 eV)<!--/v-->. <!--v:bare_sentence-->Stripping a carbon of all its H is more strongly activated: the count of bound C with no H left gives 0.32 eV (95 % interval 0.21 to 0.50 eV), 0.19 eV (95 % interval 0.09 to 0.30 eV, resampling the same seeds for both rates) above C-H scission.<!--/v--> The H moves onto
+   the Fe (<!--v:H_on_Fe-->43 to 55<!--/v--> H atoms on a 65-atom particle by 60 ps), and almost none leaves as H2 (the net
+   change in H2 molecules is between <!--v:dH2-->−1.4 and +3.0<!--/v--> in every run, against 20 at the start). By 60 ps, the particle is covered with C2Hx fragments and H.
+3. **No C-C bond breaks and no carbon dissolves within 60 to 100 ps** at any temperature. At the end
+   of every run, every bound C still has a C partner and none is more than 0.5 Å inside the particle.
+   One frame of one run (973 K, seed 2, at 65.75 ps) counts one C as dissolved; the frames 0.25 ps
+   before and after do not, so it is a flicker of the classification. The bare C of item 2 stays
+   bonded to its C partner: C-C scission, the step that frees single carbon atoms to enter the
+   particle, takes longer than 100 ps here.
 4. **Bare carbon stays in the surface layer (set D).** 20 C adatoms settle into surface hollows
-   within about 5 ps, at a mean depth of <!--v:depth-->−0.34 to −0.23<!--/v--> Å (negative is inside the Fe hull), with <!--v:fcn6-->27 to 39 %<!--/v--> of
-   them in sites with six or more Fe neighbors. In 40 ps, <!--v:fsub-->1 to 8 %<!--/v--> of them go a full Fe interlayer down (deeper than 1.0 Å), and none
-   form C chains. Trend with temperature: <!--v:D_trend-->the subsurface fraction: falls (−0.034 per 100 K, 95 % interval −0.034 to −0.034); the fraction more than 0.5 Å inside: falls (−0.020 per 100 K, 95 % interval −0.020 to −0.020); the fraction with six or more Fe neighbors: falls (−0.052 per 100 K, 95 % interval −0.052 to −0.052); the mean depth: carbon sits shallower (0.057 Å per 100 K, 95 % interval 0.057 to 0.057) (1 seeds per temperature)<!--/v-->.
-5. **Particle size (Fe169 against Fe65 at 1073 K).** ⟨size_text⟩
+   within a few picoseconds, at a mean depth of <!--v:depth-->−0.29 to −0.22<!--/v--> Å (negative is inside the Fe hull), with <!--v:fcn6-->28 to 34 %<!--/v--> of
+   them in sites with six or more Fe neighbors. In 40 ps, <!--v:fsub-->3 to 6 %<!--/v--> of them go a full Fe interlayer down (deeper than 1.0 Å), and none
+   form C chains. Trend with temperature: <!--v:D_trend-->the subsurface fraction falls (−0.019 per 100 K, 95 % interval −0.034 to −0.001); the fraction more than 0.5 Å inside falls (−0.027 per 100 K, 95 % interval −0.040 to −0.019); the fraction with six or more Fe neighbors shows no resolved trend (−0.029 per 100 K, 95 % interval −0.061 to 0.002); the mean depth gets shallower (0.034 Å per 100 K, 95 % interval 0.014 to 0.060) (3 seeds per temperature)<!--/v-->.
+   So more heat does not push carbon into the particle within 40 ps; if anything it sits a little
+   shallower, as it would if thermal motion spreads it over less-coordinated surface sites.
+   The energies predict that carbon stays at the surface. In this force field a C atom in the Fe(100) hollow is 1.1 eV, and on
+   Fe(110) 0.8 eV, below C in the bulk interstitial site (section 1 values, all relative to a free C
+   atom: −8.01 and −7.67 eV against −7.50 + 0.62 = −6.89 eV). So carbon stays at the surface in
+   equilibrium here. The too-low bulk hop barrier speeds C once it is inside the particle, but it does
+   not change where C prefers to sit. Whether DFT gives the same surface preference was not checked
+   here, so read set D as a trend, not as a dissolution rate.
+5. **Particle size (Fe169 against Fe65 at 1073 K).** <!--v:size_text-->With the same gas per unit of particle surface (two seeds each), Fe169 against Fe65: first-10-ps uptake (C per nm² per ps) 0.59 against 0.50; fraction of C bound 0.91 against 0.91; fraction of C-H bonds broken 0.42 against 0.48; bound C with no H 0.17 against 0.22. Every difference is within two standard errors of the seed means, so these measures do not depend on particle size at this resolution. The particle itself differs: the Lindemann index is 0.046 against 0.078 (outside two standard errors), so the larger particle is more ordered at this temperature.<!--/v-->
 6. **Against experiment.** Measured apparent activation energies for ethylene on Fe are 0.25 to 0.8
    eV in laser-heated growth, where adsorption, dissociation or surface diffusion limits the rate
    (van de Burgt et al. 2014). For thermal-CVD forests they are 1.0 to 2.8 eV, including the 2.8 to 1.0
    eV of Chen, Davis et al. 2015 ([`literature/survey.md`](literature/survey.md), section D). The steps
-   this MD resolves have 0 to <!--v:Ea_CH_hi-->0.16<!--/v--> eV, so they are not what limits growth. What limits it lies in
-   steps the MD does not reach in 100 ps (C-C scission, full dehydrogenation, carbon entering the
+   this MD resolves have apparent activation energies of 0 to <!--v:Ea_CH_hi-->0.50<!--/v--> eV (upper end of the 95 % intervals), so they are not what limits growth.
+   What limits it lies in steps the MD does not reach in 100 ps (C-C scission, carbon entering the
    particle) or in gas-phase chemistry, which the MD leaves out.
 
 ## 4. Supercomputer production
@@ -284,9 +316,13 @@ See [`../orc/reaxff-fe-ethylene/README.md`](../orc/reaxff-fe-ethylene/README.md)
 ## 5. What it means for the instrument
 
 - **SQ-01 (what stops a forest from growing) and plan model E.**
-  - This force field and the runner MD can rank the fast surface steps: adsorption, first C-H
-    scission, H spillover onto the Fe. These steps saturate the particle's surface with C2Hx and H
+  - This force field and the runner MD can rank the fast surface steps. Adsorption is not activated
+    (<!--v:Ea_up_s-->−0.08 eV, 95 % interval −0.18 to 0.00<!--/v-->), breaking C-H bonds takes <!--v:Ea_CH_s-->0.13 eV, 95 % interval 0.05 to 0.20<!--/v-->, and stripping a carbon of its last H takes
+    <!--v:Ea_bare_s-->0.32 eV, 95 % interval 0.21 to 0.50<!--/v-->. H spills over onto the Fe. These steps cover the particle's surface with C2Hx and H
     within tens of picoseconds at 100 bar.
+  - The deeper the dehydrogenation, the higher the apparent activation energy. That fits the 1.0 to
+    2.8 eV of forests coming from the steps after it, which 100 ps does not reach (C-C scission,
+    carbon entering the particle), or from gas-phase chemistry. The MD does not test this.
   - The MD cannot yet say whether a particle dies by encapsulation (surface carbon chains) or by
     filling with carbon (carbide). Those are the steps it does not reach. They are also the steps
     where Islam 2016 is biased toward carbon entering the iron: the C hop barrier is at most 0.47 eV
@@ -295,7 +331,7 @@ See [`../orc/reaxff-fe-ethylene/README.md`](../orc/reaxff-fe-ethylene/README.md)
     deactivation from supply limits stays with the instrument's own measurements (height and mass of
     the same forest, SQ-01's `only_this_instrument`).
 - **REQ-302 (independent gas preheat).** The MD's surface steps have apparent activation energies of 0
-  to <!--v:Ea_CH_hi-->0.16<!--/v--> eV (upper end of the 95 % intervals), while forests give 1.0 to 2.8 eV. The large measured values must therefore come
+  to <!--v:Ea_CH_hi-->0.50<!--/v--> eV (upper end of the 95 % intervals), while forests give 1.0 to 2.8 eV. The large measured values must therefore come
   from slower steps or from gas-phase chemistry. Meshot et al. 2009 saw the measured value rise from
   1.0 to 1.9 eV as the preheat temperature went from 980 to 1120 °C (as tabulated by Kharlamova 2017,
   Table 3, p. 846; [`literature/references.md`](literature/references.md)). This is consistent with REQ-302's reason for a

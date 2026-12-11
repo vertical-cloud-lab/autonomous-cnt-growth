@@ -1,0 +1,2402 @@
+#  Timestep    No_Moles    No_Specs       Fe169        C2H4          H2
+          0          80           3           1          46          33
+#  Timestep    No_Moles    No_Specs       Fe169        C2H4          H2
+        200          80           3           1          46          33
+#  Timestep    No_Moles    No_Specs       Fe169        C2H4          H2
+        400          80           3           1          46          33
+#  Timestep    No_Moles    No_Specs       Fe169        C2H4          H2
+        600          80           3           1          46          33
+#  Timestep    No_Moles    No_Specs       Fe169        C2H4          H2
+        800          80           3           1          46          33
+#  Timestep    No_Moles    No_Specs       Fe169        C2H4          H2
+       1000          80           3           1          46          33
+#  Timestep    No_Moles    No_Specs       Fe169        C2H4          H2
+       1200          80           3           1          46          33
+#  Timestep    No_Moles    No_Specs       Fe169        C2H4          H2
+       1400          80           3           1          46          33
+#  Timestep    No_Moles    No_Specs       Fe169        C2H4          H2
+       1600          80           3           1          46          33
+#  Timestep    No_Moles    No_Specs       Fe169        C2H4          H2
+       1800          80           3           1          46          33
+#  Timestep    No_Moles    No_Specs       Fe169        C2H4          H2
+       2000          80           3           1          46          33
+#  Timestep    No_Moles    No_Specs       Fe169        C2H4          H2
+       2200          80           3           1          46          33
+#  Timestep    No_Moles    No_Specs       Fe169        C2H4          H2
+       2400          80           3           1          46          33
+#  Timestep    No_Moles    No_Specs       Fe169        C2H4          H2
+       2600          80           3           1          46          33
+#  Timestep    No_Moles    No_Specs   C2H4Fe169        C2H4          H2
+       2800          79           3           1          45          33
+#  Timestep    No_Moles    No_Specs   C4H8Fe169        C2H4          H2
+       3000          78           3           1          44          33
+#  Timestep    No_Moles    No_Specs   C2H4Fe169        C2H4          H2
+       3200          79           3           1          45          33
+#  Timestep    No_Moles    No_Specs   C2H4Fe169        C2H4          H2
+       3400          79           3           1          45          33
+#  Timestep    No_Moles    No_Specs   C2H6Fe169        C2H4          H2
+       3600          78           3           1          45          32
+#  Timestep    No_Moles    No_Specs  C6H12Fe169        C2H4          H2
+       3800          77           3           1          43          33
+#  Timestep    No_Moles    No_Specs  C6H12Fe169        C2H4          H2
+       4000          77           3           1          43          33
+#  Timestep    No_Moles    No_Specs  C6H12Fe169        C2H4          H2
+       4200          77           3           1          43          33
+#  Timestep    No_Moles    No_Specs  C6H12Fe169        C2H4          H2
+       4400          77           3           1          43          33
+#  Timestep    No_Moles    No_Specs  C6H12Fe169        C2H4          H2
+       4600          77           3           1          43          33
+#  Timestep    No_Moles    No_Specs  C6H12Fe169        C2H4          H2
+       4800          77           3           1          43          33
+#  Timestep    No_Moles    No_Specs  C6H12Fe169        C2H4          H2
+       5000          77           3           1          43          33
+#  Timestep    No_Moles    No_Specs  C8H16Fe169        C2H4          H2
+       5200          76           3           1          42          33
+#  Timestep    No_Moles    No_Specs C10H20Fe169        C2H4          H2
+       5400          75           3           1          41          33
+#  Timestep    No_Moles    No_Specs C10H20Fe169        C2H4          H2
+       5600          75           3           1          41          33
+#  Timestep    No_Moles    No_Specs C10H20Fe169        C2H4          H2
+       5800          75           3           1          41          33
+#  Timestep    No_Moles    No_Specs C10H20Fe169        C2H4          H2
+       6000          75           3           1          41          33
+#  Timestep    No_Moles    No_Specs C10H20Fe169        C2H4          H2
+       6200          75           3           1          41          33
+#  Timestep    No_Moles    No_Specs C10H20Fe169        C2H4          H2
+       6400          75           3           1          41          33
+#  Timestep    No_Moles    No_Specs C12H24Fe169        C2H4          H2
+       6600          74           3           1          40          33
+#  Timestep    No_Moles    No_Specs C10H20Fe169        C2H4          H2
+       6800          75           3           1          41          33
+#  Timestep    No_Moles    No_Specs C10H20Fe169        C2H4          H2
+       7000          75           3           1          41          33
+#  Timestep    No_Moles    No_Specs  C8H16Fe169        C2H4          H2
+       7200          76           3           1          42          33
+#  Timestep    No_Moles    No_Specs C10H22Fe169        C2H4          H2
+       7400          74           3           1          41          32
+#  Timestep    No_Moles    No_Specs C10H22Fe169        C2H4          H2
+       7600          74           3           1          41          32
+#  Timestep    No_Moles    No_Specs  C8H18Fe169        C2H4          H2
+       7800          75           3           1          42          32
+#  Timestep    No_Moles    No_Specs C10H22Fe169        C2H4          H2
+       8000          74           3           1          41          32
+#  Timestep    No_Moles    No_Specs C12H26Fe169        C2H4          H2
+       8200          73           3           1          40          32
+#  Timestep    No_Moles    No_Specs C12H26Fe169        C2H4          H2
+       8400          73           3           1          40          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+       8600          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C12H26Fe169        C2H4          H2
+       8800          73           3           1          40          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+       9000          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+       9200          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+       9400          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+       9600          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+       9800          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+      10000          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+      10200          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+      10400          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+      10600          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C12H26Fe169        C2H4          H2
+      10800          73           3           1          40          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+      11000          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+      11200          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+      11400          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+      11600          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+      11800          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+      12000          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+      12200          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+      12400          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+      12600          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C14H30Fe169        C2H4          H2
+      12800          72           3           1          39          32
+#  Timestep    No_Moles    No_Specs C16H34Fe169        C2H4          H2
+      13000          71           3           1          38          32
+#  Timestep    No_Moles    No_Specs C16H34Fe169        C2H4          H2
+      13200          71           3           1          38          32
+#  Timestep    No_Moles    No_Specs C18H38Fe169        C2H4          H2
+      13400          70           3           1          37          32
+#  Timestep    No_Moles    No_Specs C18H38Fe169        C2H4          H2
+      13600          70           3           1          37          32
+#  Timestep    No_Moles    No_Specs C20H42Fe169        C2H4          H2
+      13800          69           3           1          36          32
+#  Timestep    No_Moles    No_Specs C20H42Fe169        C2H4          H2
+      14000          69           3           1          36          32
+#  Timestep    No_Moles    No_Specs C20H42Fe169        C2H4          H2
+      14200          69           3           1          36          32
+#  Timestep    No_Moles    No_Specs C22H46Fe169        C2H4          H2
+      14400          68           3           1          35          32
+#  Timestep    No_Moles    No_Specs C22H46Fe169        C2H4          H2
+      14600          68           3           1          35          32
+#  Timestep    No_Moles    No_Specs C20H42Fe169        C2H4          H2
+      14800          69           3           1          36          32
+#  Timestep    No_Moles    No_Specs C22H46Fe169        C2H4          H2
+      15000          68           3           1          35          32
+#  Timestep    No_Moles    No_Specs C22H46Fe169        C2H4          H2
+      15200          68           3           1          35          32
+#  Timestep    No_Moles    No_Specs C22H46Fe169        C2H4          H2
+      15400          68           3           1          35          32
+#  Timestep    No_Moles    No_Specs C22H46Fe169        C2H4          H2
+      15600          68           3           1          35          32
+#  Timestep    No_Moles    No_Specs C22H46Fe169        C2H4          H2
+      15800          68           3           1          35          32
+#  Timestep    No_Moles    No_Specs C22H46Fe169        C2H4          H2
+      16000          68           3           1          35          32
+#  Timestep    No_Moles    No_Specs C20H42Fe169        C2H4          H2
+      16200          69           3           1          36          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      16400          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      16600          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      16800          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      17000          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      17200          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      17400          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      17600          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      17800          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C24H52Fe169        C2H4          H2
+      18000          66           3           1          34          31
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      18200          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      18400          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C22H46Fe169        C2H4          H2
+      18600          68           3           1          35          32
+#  Timestep    No_Moles    No_Specs C22H46Fe169        C2H4          H2
+      18800          68           3           1          35          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      19000          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C22H48Fe169        C2H4          H2
+      19200          67           3           1          35          31
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      19400          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      19600          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      19800          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      20000          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      20200          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C28H60Fe169        C2H4          H2
+      20400          64           3           1          32          31
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      20600          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      20800          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      21000          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      21200          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      21400          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      21600          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      21800          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      22000          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      22200          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      22400          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      22600          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      22800          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      23000          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C28H60Fe169        C2H4          H2
+      23200          64           3           1          32          31
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      23400          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      23600          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      23800          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      24000          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      24200          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      24400          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      24600          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      24800          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      25000          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      25200          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      25400          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      25600          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      25800          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      26000          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      26200          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      26400          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      26600          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C28H60Fe169        C2H4          H2
+      26800          64           3           1          32          31
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      27000          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      27200          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      27400          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      27600          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C24H50Fe169        C2H4          H2
+      27800          67           3           1          34          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      28000          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      28200          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      28400          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      28600          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      28800          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      29000          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      29200          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C26H54Fe169        C2H4          H2
+      29400          66           3           1          33          32
+#  Timestep    No_Moles    No_Specs C28H58Fe169        C2H4          H2
+      29600          65           3           1          32          32
+#  Timestep    No_Moles    No_Specs C30H62Fe169        C2H4          H2
+      29800          64           3           1          31          32
+#  Timestep    No_Moles    No_Specs C30H62Fe169        C2H4          H2
+      30000          64           3           1          31          32
+#  Timestep    No_Moles    No_Specs C30H62Fe169        C2H4          H2
+      30200          64           3           1          31          32
+#  Timestep    No_Moles    No_Specs C30H62Fe169        C2H4          H2
+      30400          64           3           1          31          32
+#  Timestep    No_Moles    No_Specs C30H62Fe169        C2H4          H2
+      30600          64           3           1          31          32
+#  Timestep    No_Moles    No_Specs C32H66Fe169        C2H4          H2
+      30800          63           3           1          30          32
+#  Timestep    No_Moles    No_Specs C32H66Fe169        C2H4          H2
+      31000          63           3           1          30          32
+#  Timestep    No_Moles    No_Specs C30H62Fe169        C2H4          H2
+      31200          64           3           1          31          32
+#  Timestep    No_Moles    No_Specs C30H62Fe169        C2H4          H2
+      31400          64           3           1          31          32
+#  Timestep    No_Moles    No_Specs C32H66Fe169        C2H4          H2
+      31600          63           3           1          30          32
+#  Timestep    No_Moles    No_Specs C30H62Fe169        C2H4          H2
+      31800          64           3           1          31          32
+#  Timestep    No_Moles    No_Specs C30H62Fe169        C2H4          H2
+      32000          64           3           1          31          32
+#  Timestep    No_Moles    No_Specs C32H66Fe169        C2H4          H2
+      32200          63           3           1          30          32
+#  Timestep    No_Moles    No_Specs C30H62Fe169        C2H4          H2
+      32400          64           3           1          31          32
+#  Timestep    No_Moles    No_Specs C32H66Fe169        C2H4          H2
+      32600          63           3           1          30          32
+#  Timestep    No_Moles    No_Specs C32H66Fe169        C2H4          H2
+      32800          63           3           1          30          32
+#  Timestep    No_Moles    No_Specs C32H66Fe169        C2H4          H2
+      33000          63           3           1          30          32
+#  Timestep    No_Moles    No_Specs C32H66Fe169        C2H4          H2
+      33200          63           3           1          30          32
+#  Timestep    No_Moles    No_Specs C32H66Fe169        C2H4          H2
+      33400          63           3           1          30          32
+#  Timestep    No_Moles    No_Specs C32H68Fe169        C2H4          H2
+      33600          62           3           1          30          31
+#  Timestep    No_Moles    No_Specs C30H63Fe169        C2H4        C2H3          H2
+      33800          64           4           1          30           1          32
+#  Timestep    No_Moles    No_Specs C34H70Fe169        C2H4          H2
+      34000          62           3           1          29          32
+#  Timestep    No_Moles    No_Specs C34H71Fe169        C2H4        C2H3          H2
+      34200          62           4           1          28           1          32
+#  Timestep    No_Moles    No_Specs C34H70Fe169        C2H4          H2
+      34400          62           3           1          29          32
+#  Timestep    No_Moles    No_Specs C36H74Fe169        C2H4          H2
+      34600          61           3           1          28          32
+#  Timestep    No_Moles    No_Specs C36H74Fe169        C2H4          H2
+      34800          61           3           1          28          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      35000          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      35200          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C34H70Fe169        C2H4          H2
+      35400          62           3           1          29          32
+#  Timestep    No_Moles    No_Specs C34H70Fe169        C2H4          H2
+      35600          62           3           1          29          32
+#  Timestep    No_Moles    No_Specs C32H66Fe169        C2H4          H2
+      35800          63           3           1          30          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      36000          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      36200          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C36H74Fe169        C2H4          H2
+      36400          61           3           1          28          32
+#  Timestep    No_Moles    No_Specs C36H74Fe169        C2H4          H2
+      36600          61           3           1          28          32
+#  Timestep    No_Moles    No_Specs C34H70Fe169        C2H4          H2
+      36800          62           3           1          29          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      37000          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C36H76Fe169        C2H4          H2
+      37200          60           3           1          28          31
+#  Timestep    No_Moles    No_Specs C36H74Fe169        C2H4          H2
+      37400          61           3           1          28          32
+#  Timestep    No_Moles    No_Specs C36H74Fe169        C2H4          H2
+      37600          61           3           1          28          32
+#  Timestep    No_Moles    No_Specs C38H80Fe169        C2H4          H2
+      37800          59           3           1          27          31
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      38000          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      38200          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      38400          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      38600          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C36H74Fe169        C2H4          H2
+      38800          61           3           1          28          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      39000          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C36H74Fe169        C2H4          H2
+      39200          61           3           1          28          32
+#  Timestep    No_Moles    No_Specs C36H74Fe169        C2H4          H2
+      39400          61           3           1          28          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      39600          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      39800          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      40000          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      40200          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C36H74Fe169        C2H4          H2
+      40400          61           3           1          28          32
+#  Timestep    No_Moles    No_Specs C36H74Fe169        C2H4          H2
+      40600          61           3           1          28          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      40800          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      41000          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      41200          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C36H74Fe169        C2H4          H2
+      41400          61           3           1          28          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      41600          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      41800          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      42000          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      42200          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      42400          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      42600          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      42800          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C40H82Fe169        C2H4          H2
+      43000          59           3           1          26          32
+#  Timestep    No_Moles    No_Specs C40H82Fe169        C2H4          H2
+      43200          59           3           1          26          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      43400          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      43600          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      43800          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      44000          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      44200          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C38H78Fe169        C2H4          H2
+      44400          60           3           1          27          32
+#  Timestep    No_Moles    No_Specs C42H86Fe169        C2H4          H2
+      44600          58           3           1          25          32
+#  Timestep    No_Moles    No_Specs C42H86Fe169        C2H4          H2
+      44800          58           3           1          25          32
+#  Timestep    No_Moles    No_Specs C42H86Fe169        C2H4          H2
+      45000          58           3           1          25          32
+#  Timestep    No_Moles    No_Specs C42H86Fe169        C2H4          H2
+      45200          58           3           1          25          32
+#  Timestep    No_Moles    No_Specs C40H82Fe169        C2H4          H2
+      45400          59           3           1          26          32
+#  Timestep    No_Moles    No_Specs C42H86Fe169        C2H4          H2
+      45600          58           3           1          25          32
+#  Timestep    No_Moles    No_Specs C42H88Fe169        C2H4          H2
+      45800          57           3           1          25          31
+#  Timestep    No_Moles    No_Specs C42H87Fe169        C2H4        C2H3          H2
+      46000          58           4           1          24           1          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      46200          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C42H86Fe169        C2H4          H2
+      46400          58           3           1          25          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      46600          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      46800          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      47000          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C42H86Fe169        C2H4          H2
+      47200          58           3           1          25          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      47400          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      47600          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      47800          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      48000          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      48200          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      48400          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      48600          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C42H86Fe169        C2H4          H2
+      48800          58           3           1          25          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      49000          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C42H86Fe169        C2H4          H2
+      49200          58           3           1          25          32
+#  Timestep    No_Moles    No_Specs C42H86Fe169        C2H4          H2
+      49400          58           3           1          25          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      49600          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      49800          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C46H94Fe169        C2H4          H2
+      50000          56           3           1          23          32
+#  Timestep    No_Moles    No_Specs C46H94Fe169        C2H4          H2
+      50200          56           3           1          23          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      50400          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      50600          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      50800          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      51000          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      51200          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      51400          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      51600          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      51800          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C46H94Fe169        C2H4          H2
+      52000          56           3           1          23          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      52200          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C50H102Fe169        C2H4          H2
+      52400          54           3           1          21          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      52600          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      52800          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C46H94Fe169        C2H4          H2
+      53000          56           3           1          23          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      53200          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      53400          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C46H94Fe169        C2H4          H2
+      53600          56           3           1          23          32
+#  Timestep    No_Moles    No_Specs C46H94Fe169        C2H4          H2
+      53800          56           3           1          23          32
+#  Timestep    No_Moles    No_Specs C48H100Fe169        C2H4          H2
+      54000          54           3           1          22          31
+#  Timestep    No_Moles    No_Specs C46H96Fe169        C2H4          H2
+      54200          55           3           1          23          31
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      54400          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C46H94Fe169        C2H4          H2
+      54600          56           3           1          23          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      54800          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      55000          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      55200          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C50H102Fe169        C2H4          H2
+      55400          54           3           1          21          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      55600          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      55800          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C50H102Fe169        C2H4          H2
+      56000          54           3           1          21          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      56200          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      56400          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      56600          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C44H90Fe169        C2H4          H2
+      56800          57           3           1          24          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      57000          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      57200          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      57400          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      57600          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C50H102Fe169        C2H4          H2
+      57800          54           3           1          21          32
+#  Timestep    No_Moles    No_Specs C50H102Fe169        C2H4          H2
+      58000          54           3           1          21          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      58200          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      58400          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C48H97Fe169        C2H4        C2H5          H2
+      58600          55           4           1          21           1          32
+#  Timestep    No_Moles    No_Specs C50H102Fe169        C2H4          H2
+      58800          54           3           1          21          32
+#  Timestep    No_Moles    No_Specs C50H102Fe169        C2H4          H2
+      59000          54           3           1          21          32
+#  Timestep    No_Moles    No_Specs C50H102Fe169        C2H4          H2
+      59200          54           3           1          21          32
+#  Timestep    No_Moles    No_Specs C48H98Fe169        C2H4          H2
+      59400          55           3           1          22          32
+#  Timestep    No_Moles    No_Specs C50H102Fe169        C2H4          H2
+      59600          54           3           1          21          32
+#  Timestep    No_Moles    No_Specs C50H100Fe169        C2H4          H2
+      59800          55           3           1          21          33
+#  Timestep    No_Moles    No_Specs C50H102Fe169        C2H4          H2
+      60000          54           3           1          21          32
+#  Timestep    No_Moles    No_Specs C50H100Fe169        C2H4          H2
+      60200          55           3           1          21          33
+#  Timestep    No_Moles    No_Specs C50H100Fe169        C2H4          H2
+      60400          55           3           1          21          33
+#  Timestep    No_Moles    No_Specs C52H104Fe169        C2H4          H2
+      60600          54           3           1          20          33
+#  Timestep    No_Moles    No_Specs C50H100Fe169        C2H4          H2
+      60800          55           3           1          21          33
+#  Timestep    No_Moles    No_Specs C50H100Fe169        C2H4          H2
+      61000          55           3           1          21          33
+#  Timestep    No_Moles    No_Specs C52H104Fe169        C2H4          H2
+      61200          54           3           1          20          33
+#  Timestep    No_Moles    No_Specs C52H104Fe169        C2H4          H2
+      61400          54           3           1          20          33
+#  Timestep    No_Moles    No_Specs C54H108Fe169        C2H4          H2
+      61600          53           3           1          19          33
+#  Timestep    No_Moles    No_Specs C52H104Fe169        C2H4          H2
+      61800          54           3           1          20          33
+#  Timestep    No_Moles    No_Specs C54H108Fe169        C2H4          H2
+      62000          53           3           1          19          33
+#  Timestep    No_Moles    No_Specs C54H108Fe169        C2H4          H2
+      62200          53           3           1          19          33
+#  Timestep    No_Moles    No_Specs C52H104Fe169        C2H4          H2
+      62400          54           3           1          20          33
+#  Timestep    No_Moles    No_Specs C54H108Fe169        C2H4          H2
+      62600          53           3           1          19          33
+#  Timestep    No_Moles    No_Specs C56H112Fe169        C2H4          H2
+      62800          52           3           1          18          33
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      63000          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C54H106Fe169        C2H4          H2
+      63200          54           3           1          19          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      63400          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C52H101Fe169        C2H4        C2H5          H2
+      63600          55           4           1          19           1          34
+#  Timestep    No_Moles    No_Specs C54H106Fe169        C2H4          H2
+      63800          54           3           1          19          34
+#  Timestep    No_Moles    No_Specs C54H106Fe169        C2H4          H2
+      64000          54           3           1          19          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      64200          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C54H106Fe169        C2H4          H2
+      64400          54           3           1          19          34
+#  Timestep    No_Moles    No_Specs C54H105Fe169        C2H4        C2H5          H2
+      64600          54           4           1          18           1          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      64800          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      65000          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      65200          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      65400          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      65600          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      65800          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      66000          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      66200          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      66400          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C52H101Fe169        C2H4        C2H5          H2
+      66600          55           4           1          19           1          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      66800          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      67000          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      67200          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      67400          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      67600          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C54H106Fe169        C2H4          H2
+      67800          54           3           1          19          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      68000          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      68200          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      68400          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      68600          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C54H106Fe169        C2H4          H2
+      68800          54           3           1          19          34
+#  Timestep    No_Moles    No_Specs C54H106Fe169        C2H4          H2
+      69000          54           3           1          19          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      69200          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C54H106Fe169        C2H4          H2
+      69400          54           3           1          19          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      69600          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C52H103Fe169        C2H4          H2        C2H3
+      69800          55           4           1          19          34           1
+#  Timestep    No_Moles    No_Specs C52H102Fe169        C2H4          H2
+      70000          55           3           1          20          34
+#  Timestep    No_Moles    No_Specs C54H106Fe169        C2H4          H2
+      70200          54           3           1          19          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      70400          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      70600          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      70800          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      71000          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      71200          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C54H106Fe169        C2H4          H2
+      71400          54           3           1          19          34
+#  Timestep    No_Moles    No_Specs C54H106Fe169        C2H4          H2
+      71600          54           3           1          19          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      71800          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C56H110Fe169        C2H4          H2
+      72000          53           3           1          18          34
+#  Timestep    No_Moles    No_Specs C54H107Fe169        C2H4          H2        C2H3
+      72200          54           4           1          18          34           1
+#  Timestep    No_Moles    No_Specs C58H114Fe169        C2H4          H2
+      72400          52           3           1          17          34
+#  Timestep    No_Moles    No_Specs C54H106Fe169        C2H4          H2
+      72600          54           3           1          19          34
+#  Timestep    No_Moles    No_Specs C60H118Fe169        C2H4          H2
+      72800          51           3           1          16          34
+#  Timestep    No_Moles    No_Specs C60H118Fe169        C2H4          H2
+      73000          51           3           1          16          34
+#  Timestep    No_Moles    No_Specs C58H114Fe169        C2H4          H2
+      73200          52           3           1          17          34
+#  Timestep    No_Moles    No_Specs C58H114Fe169        C2H4          H2
+      73400          52           3           1          17          34
+#  Timestep    No_Moles    No_Specs C58H114Fe169        C2H4          H2
+      73600          52           3           1          17          34
+#  Timestep    No_Moles    No_Specs C60H118Fe169        C2H4          H2
+      73800          51           3           1          16          34
+#  Timestep    No_Moles    No_Specs C58H114Fe169        C2H4          H2
+      74000          52           3           1          17          34
+#  Timestep    No_Moles    No_Specs C60H118Fe169        C2H4          H2
+      74200          51           3           1          16          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      74400          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C58H114Fe169        C2H4          H2
+      74600          52           3           1          17          34
+#  Timestep    No_Moles    No_Specs C60H118Fe169        C2H4          H2
+      74800          51           3           1          16          34
+#  Timestep    No_Moles    No_Specs C60H118Fe169        C2H4          H2
+      75000          51           3           1          16          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      75200          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      75400          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C64H126Fe169        C2H4          H2
+      75600          49           3           1          14          34
+#  Timestep    No_Moles    No_Specs C64H126Fe169        C2H4          H2
+      75800          49           3           1          14          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      76000          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      76200          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C62H121Fe169        C2H4        C2H5          H2
+      76400          50           4           1          14           1          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      76600          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C64H126Fe169        C2H4          H2
+      76800          49           3           1          14          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      77000          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C60H119Fe169        C2H4          H2        C2H3
+      77200          51           4           1          15          34           1
+#  Timestep    No_Moles    No_Specs C64H126Fe169        C2H4          H2
+      77400          49           3           1          14          34
+#  Timestep    No_Moles    No_Specs C60H118Fe169        C2H4          H2
+      77600          51           3           1          16          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      77800          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C60H118Fe169        C2H4          H2
+      78000          51           3           1          16          34
+#  Timestep    No_Moles    No_Specs C60H118Fe169        C2H4          H2
+      78200          51           3           1          16          34
+#  Timestep    No_Moles    No_Specs C64H126Fe169        C2H4          H2
+      78400          49           3           1          14          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      78600          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      78800          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      79000          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C64H126Fe169        C2H4          H2
+      79200          49           3           1          14          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      79400          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      79600          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      79800          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C64H126Fe169        C2H4          H2
+      80000          49           3           1          14          34
+#  Timestep    No_Moles    No_Specs C64H126Fe169        C2H4          H2
+      80200          49           3           1          14          34
+#  Timestep    No_Moles    No_Specs C64H126Fe169        C2H4          H2
+      80400          49           3           1          14          34
+#  Timestep    No_Moles    No_Specs C62H123Fe169        C2H4          H2        C2H3
+      80600          50           4           1          14          34           1
+#  Timestep    No_Moles    No_Specs C64H126Fe169        C2H4          H2
+      80800          49           3           1          14          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      81000          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      81200          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      81400          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      81600          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C64H126Fe169        C2H4          H2
+      81800          49           3           1          14          34
+#  Timestep    No_Moles    No_Specs C60H119Fe169        C2H4          H2        C2H3
+      82000          51           4           1          15          34           1
+#  Timestep    No_Moles    No_Specs C64H126Fe169        C2H4          H2
+      82200          49           3           1          14          34
+#  Timestep    No_Moles    No_Specs C62H121Fe169        C2H4        C2H5          H2
+      82400          50           4           1          14           1          34
+#  Timestep    No_Moles    No_Specs C62H122Fe169        C2H4          H2
+      82600          50           3           1          15          34
+#  Timestep    No_Moles    No_Specs C66H130Fe169        C2H4          H2
+      82800          48           3           1          13          34
+#  Timestep    No_Moles    No_Specs C66H130Fe169        C2H4          H2
+      83000          48           3           1          13          34
+#  Timestep    No_Moles    No_Specs C66H130Fe169        C2H4          H2
+      83200          48           3           1          13          34
+#  Timestep    No_Moles    No_Specs C66H130Fe169        C2H4          H2
+      83400          48           3           1          13          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      83600          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      83800          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C66H130Fe169        C2H4          H2
+      84000          48           3           1          13          34
+#  Timestep    No_Moles    No_Specs C66H130Fe169        C2H4          H2
+      84200          48           3           1          13          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      84400          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C64H126Fe169        C2H4          H2
+      84600          49           3           1          14          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      84800          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      85000          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C66H130Fe169        C2H4          H2
+      85200          48           3           1          13          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      85400          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      85600          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      85800          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C66H130Fe169        C2H4          H2
+      86000          48           3           1          13          34
+#  Timestep    No_Moles    No_Specs C66H129Fe169        C2H4        C2H5          H2
+      86200          48           4           1          12           1          34
+#  Timestep    No_Moles    No_Specs C64H126Fe169        C2H4          H2
+      86400          49           3           1          14          34
+#  Timestep    No_Moles    No_Specs C68H133Fe169        C2H4        C2H5          H2
+      86600          47           4           1          11           1          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      86800          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      87000          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      87200          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      87400          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      87600          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      87800          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      88000          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      88200          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      88400          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      88600          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      88800          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      89000          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C66H130Fe169        C2H4          H2
+      89200          48           3           1          13          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      89400          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C66H130Fe169        C2H4          H2
+      89600          48           3           1          13          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      89800          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      90000          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      90200          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      90400          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      90600          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      90800          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      91000          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C66H130Fe169        C2H4          H2
+      91200          48           3           1          13          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      91400          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      91600          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C66H130Fe169        C2H4          H2
+      91800          48           3           1          13          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      92000          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      92200          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      92400          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      92600          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      92800          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      93000          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      93200          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      93400          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      93600          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      93800          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C66H129Fe169        C2H4        C2H5          H2
+      94000          48           4           1          12           1          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      94200          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C66H129Fe169        C2H4        C2H5          H2
+      94400          48           4           1          12           1          34
+#  Timestep    No_Moles    No_Specs C68H135Fe169        C2H3        C2H4          H2
+      94600          47           4           1           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      94800          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      95000          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      95200          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      95400          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      95600          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      95800          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C68H133Fe169        C2H4        C2H5          H2
+      96000          47           4           1          11           1          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      96200          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      96400          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      96600          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      96800          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      97000          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      97200          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C68H134Fe169        C2H4          H2
+      97400          47           3           1          12          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      97600          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      97800          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      98000          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169          H2        C2H4
+      98200          46           3           1          34          11
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      98400          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169          H2        C2H4
+      98600          46           3           1          34          11
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      98800          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+      99000          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+      99200          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+      99400          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+      99600          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+      99800          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C70H138Fe169        C2H4          H2
+     100000          46           3           1          11          34
+#  Timestep    No_Moles    No_Specs C70H138Fe169          H2        C2H4
+     100200          46           3           1          34          11
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     100400          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     100600          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C68H133Fe169          H2        C2H4        C2H5
+     100800          47           4           1          34          11           1
+#  Timestep    No_Moles    No_Specs C68H135Fe169        C2H3          H2        C2H4
+     101000          47           4           1           1          34          11
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     101200          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C70H138Fe169          H2        C2H4
+     101400          46           3           1          34          11
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     101600          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     101800          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C70H137Fe169          H2        C2H4        C2H5
+     102000          46           4           1          34          10           1
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     102200          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     102400          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C70H138Fe169          H2        C2H4
+     102600          46           3           1          34          11
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     102800          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     103000          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     103200          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     103400          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     103600          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C70H137Fe169          H2        C2H4        C2H5
+     103800          46           4           1          34          10           1
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     104000          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     104200          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C70H138Fe169          H2        C2H4
+     104400          46           3           1          34          11
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     104600          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     104800          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     105000          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     105200          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     105400          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     105600          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     105800          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C70H138Fe169          H2        C2H4
+     106000          46           3           1          34          11
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     106200          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     106400          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C70H137Fe169        C2H5          H2        C2H4
+     106600          46           4           1           1          34          10
+#  Timestep    No_Moles    No_Specs C70H137Fe169        C2H5          H2        C2H4
+     106800          46           4           1           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     107000          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     107200          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     107400          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     107600          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     107800          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     108000          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     108200          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     108400          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     108600          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     108800          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     109000          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     109200          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     109400          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     109600          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     109800          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     110000          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     110200          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     110400          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     110600          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     110800          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     111000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     111200          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     111400          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C70H138Fe169          H2        C2H4
+     111600          46           3           1          34          11
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     111800          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     112000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     112200          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C72H141Fe169          H2        C2H4        C2H5
+     112400          45           4           1          34           9           1
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     112600          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H148Fe169          H2        C2H4
+     112800          43           3           1          33           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     113000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     113200          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     113400          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     113600          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     113800          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     114000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     114200          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     114400          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     114600          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     114800          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     115000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     115200          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     115400          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     115600          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     115800          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     116000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     116200          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     116400          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     116600          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     116800          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     117000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     117200          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C72H141Fe169          H2        C2H4        C2H5
+     117400          45           4           1          34           9           1
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     117600          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C72H141Fe169          H2        C2H4        C2H5
+     117800          45           4           1          34           9           1
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     118000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     118200          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     118400          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C72H142Fe169        C2H4          H2
+     118600          45           3           1          10          34
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     118800          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     119000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     119200          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     119400          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     119600          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C72H142Fe169        C2H4          H2
+     119800          45           3           1          10          34
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     120000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C72H141Fe169          H2        C2H4        C2H5
+     120200          45           4           1          34           9           1
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     120400          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C72H141Fe169          H2        C2H4        C2H5
+     120600          45           4           1          34           9           1
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     120800          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     121000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     121200          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     121400          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     121600          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     121800          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     122000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     122200          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     122400          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     122600          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     122800          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     123000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C72H144Fe169        C2H4          H2
+     123200          44           3           1          10          33
+#  Timestep    No_Moles    No_Specs C72H141Fe169          H2        C2H4        C2H5
+     123400          45           4           1          34           9           1
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     123600          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     123800          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     124000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     124200          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     124400          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     124600          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     124800          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     125000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     125200          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     125400          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     125600          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C72H142Fe169          H2        C2H4
+     125800          45           3           1          34          10
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     126000          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     126200          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     126400          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     126600          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C74H146Fe169          H2        C2H4
+     126800          44           3           1          34           9
+#  Timestep    No_Moles    No_Specs C76H150Fe169          H2        C2H4
+     127000          43           3           1          34           8
+#  Timestep    No_Moles    No_Specs C72H139Fe169          H2        C2H4        C2H5
+     127200          46           4           1          35           9           1
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     127400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     127600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     127800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     128000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     128200          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     128400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     128600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     128800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     129000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     129200          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     129400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     129600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     129800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     130000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     130200          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     130400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     130600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     130800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     131000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     131200          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C74H144Fe169          H2        C2H4
+     131400          45           3           1          35           9
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     131600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     131800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     132000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     132200          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     132400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     132600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     132800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     133000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C74H144Fe169          H2        C2H4
+     133200          45           3           1          35           9
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     133400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     133600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     133800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     134000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     134200          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     134400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     134600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     134800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     135000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     135200          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     135400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     135600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     135800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     136000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     136200          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     136400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     136600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     136800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     137000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     137200          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     137400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     137600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     137800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     138000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     138200          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     138400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     138600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     138800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     139000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C74H143Fe169          H2        C2H4        C2H5
+     139200          45           4           1          35           8           1
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     139400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     139600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     139800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     140000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     140200          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     140400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     140600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     140800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     141000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     141200          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     141400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H147Fe169          H2        C2H4        C2H5
+     141600          44           4           1          35           7           1
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     141800          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     142000          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     142200          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     142400          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     142600          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     142800          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     143000          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C76H148Fe169          H2        C2H4
+     143200          44           3           1          35           8
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     143400          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     143600          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     143800          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     144000          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     144200          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     144400          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     144600          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     144800          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     145000          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     145200          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     145400          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     145600          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     145800          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     146000          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     146200          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     146400          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     146600          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     146800          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     147000          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     147200          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     147400          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     147600          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     147800          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     148000          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     148200          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     148400          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     148600          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     148800          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     149000          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     149200          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     149400          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     149600          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     149800          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C78H151Fe169          H2        C2H4        C2H5
+     150000          43           4           1          35           6           1
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     150200          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     150400          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     150600          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     150800          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H158Fe169          H2        C2H4
+     151000          41           3           1          34           6
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     151200          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     151400          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     151600          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     151800          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     152000          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     152200          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     152400          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     152600          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     152800          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     153000          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     153200          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C78H152Fe169          H2        C2H4
+     153400          43           3           1          35           7
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     153600          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     153800          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     154000          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     154200          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     154400          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     154600          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     154800          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     155000          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     155200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C80H155Fe169          H2        C2H4        C2H5
+     155400          42           4           1          35           5           1
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     155600          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     155800          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     156000          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     156200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     156400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     156600          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     156800          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     157000          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     157200          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     157400          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     157600          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H155Fe169          H2        C2H4        C2H5
+     157800          42           4           1          35           5           1
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     158000          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C80H155Fe169          H2        C2H4        C2H5
+     158200          42           4           1          35           5           1
+#  Timestep    No_Moles    No_Specs C82H159Fe169          H2        C2H4        C2H5
+     158400          41           4           1          35           4           1
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     158600          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     158800          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     159000          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     159200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     159400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     159600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     159800          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     160000          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     160200          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     160400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     160600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     160800          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     161000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     161200          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     161400          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     161600          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C82H159Fe169          H2        C2H4        C2H5
+     161800          41           4           1          35           4           1
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     162000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     162200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     162400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     162600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     162800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     163000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     163200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     163400          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     163600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     163800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     164000          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     164200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     164400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     164600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     164800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     165000          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     165200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     165400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     165600          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     165800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     166000          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     166200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     166400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     166600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     166800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     167000          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     167200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     167400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C80H156Fe169          H2        C2H4
+     167600          42           3           1          35           6
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     167800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     168000          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     168200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     168400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     168600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     168800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     169000          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     169200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     169400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     169600          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     169800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     170000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     170200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     170400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     170600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     170800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     171000          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     171200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     171400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     171600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     171800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     172000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     172200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     172400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     172600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H165Fe169          H2        C2H3        C2H4
+     172800          40           4           1          35           1           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     173000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     173200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     173400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     173600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     173800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     174000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     174200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     174400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     174600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     174800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     175000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     175200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     175400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     175600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     175800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     176000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     176200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     176400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     176600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     176800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     177000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     177200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H165Fe169          H2        C2H4        C2H3
+     177400          40           4           1          35           3           1
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     177600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     177800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     178000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     178200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     178400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     178600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     178800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     179000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     179200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     179400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     179600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     179800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     180000          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     180200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     180400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     180600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     180800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     181000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     181200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     181400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     181600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     181800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H165Fe169          H2        C2H4        C2H3
+     182000          40           4           1          35           3           1
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     182200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     182400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     182600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     182800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     183000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     183200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     183400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C80H155Fe169          H2        C2H4        C2H5
+     183600          42           4           1          35           5           1
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     183800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     184000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H163Fe169          H2        C2H4        C2H5
+     184200          40           4           1          35           3           1
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     184400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     184600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     184800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     185000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     185200          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     185400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     185600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     185800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     186000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     186200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     186400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     186600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     186800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     187000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     187200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     187400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     187600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     187800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     188000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     188200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     188400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     188600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     188800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C82H161Fe169          H2        C2H4        C2H3
+     189000          41           4           1          35           4           1
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     189200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     189400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     189600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     189800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     190000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H163Fe169          H2        C2H4        C2H5
+     190200          40           4           1          35           3           1
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     190400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     190600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     190800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     191000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     191200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     191400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     191600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     191800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     192000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     192200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     192400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     192600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     192800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     193000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     193200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     193400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     193600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     193800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     194000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     194200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     194400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     194600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     194800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C82H161Fe169          H2        C2H4        C2H3
+     195000          41           4           1          35           4           1
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     195200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     195400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     195600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     195800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     196000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     196200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     196400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H165Fe169          H2        C2H4        C2H3
+     196600          40           4           1          35           3           1
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     196800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     197000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     197200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     197400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     197600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     197800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     198000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     198200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     198400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     198600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     198800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     199000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     199200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     199400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     199600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     199800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     200000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     200200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     200400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     200600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     200800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     201000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     201200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     201400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     201600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     201800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     202000          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H163Fe169          H2        C2H4        C2H5
+     202200          40           4           1          35           3           1
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     202400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     202600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     202800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     203000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     203200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     203400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     203600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     203800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     204000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     204200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     204400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     204600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     204800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     205000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     205200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     205400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     205600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     205800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     206000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     206200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     206400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H165Fe169        C2H3          H2        C2H4
+     206600          40           4           1           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     206800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     207000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     207200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     207400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     207600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     207800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     208000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     208200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H163Fe169          H2        C2H4        C2H5
+     208400          40           4           1          35           3           1
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     208600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     208800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     209000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     209200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     209400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     209600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     209800          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     210000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     210200          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     210400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     210600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     210800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     211000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H163Fe169          H2        C2H4        C2H5
+     211200          40           4           1          35           3           1
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     211400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     211600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     211800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     212000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     212200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     212400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C82H160Fe169          H2        C2H4
+     212600          41           3           1          35           5
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     212800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     213000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     213200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     213400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     213600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     213800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     214000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     214200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     214400          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C84H164Fe169          H2        C2H4
+     214600          40           3           1          35           4
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     214800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     215000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H163Fe169          H2        C2H4        C2H5
+     215200          40           4           1          35           3           1
+#  Timestep    No_Moles    No_Specs C84H163Fe169          H2        C2H4        C2H5
+     215400          40           4           1          35           3           1
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     215600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     215800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     216000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H163Fe169          H2        C2H4        C2H5
+     216200          40           4           1          35           3           1
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     216400          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     216600          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     216800          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     217000          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     217200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H163Fe169          H2        C2H4        C2H5
+     217400          40           4           1          35           3           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     217600          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     217800          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     218000          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     218200          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     218400          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     218600          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     218800          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     219000          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     219200          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     219400          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     219600          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     219800          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H161Fe169          H2        C2H4        C2H5
+     220000          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     220200          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H161Fe169          H2        C2H4        C2H5
+     220400          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     220600          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H161Fe169          H2        C2H4        C2H5
+     220800          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     221000          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     221200          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H161Fe169          H2        C2H4        C2H5
+     221400          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     221600          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H162Fe169          H2        C2H4
+     221800          41           3           1          36           4
+#  Timestep    No_Moles    No_Specs C84H161Fe169          H2        C2H4        C2H5
+     222000          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     222200          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     222400          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     222600          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     222800          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     223000          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     223200          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     223400          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     223600          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     223800          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H162Fe169          H2        C2H4
+     224000          41           3           1          36           4
+#  Timestep    No_Moles    No_Specs C82H157Fe169          H2        C2H4        C2H6        C2H3
+     224200          42           5           1          36           3           1           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     224400          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     224600          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H161Fe169          H2        C2H4        C2H5
+     224800          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H161Fe169          H2        C2H4        C2H5
+     225000          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     225200          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     225400          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     225600          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     225800          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     226000          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     226200          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     226400          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     226600          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     226800          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     227000          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     227200          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     227400          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     227600          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     227800          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     228000          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     228200          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     228400          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     228600          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     228800          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     229000          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     229200          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     229400          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     229600          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     229800          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     230000          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C86H168Fe169          H2        C2H4
+     230200          39           3           1          35           3
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     230400          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     230600          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     230800          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     231000          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     231200          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H162Fe169          H2        C2H4        C2H6
+     231400          40           4           1          35           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     231600          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     231800          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     232000          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     232200          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     232400          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     232600          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C82H156Fe169          H2        C2H4        C2H6
+     232800          42           4           1          36           4           1
+#  Timestep    No_Moles    No_Specs C82H156Fe169          H2        C2H4        C2H6
+     233000          42           4           1          36           4           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     233200          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     233400          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     233600          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     233800          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     234000          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     234200          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     234400          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C82H155Fe169          H2        C2H4        C2H6        C2H5
+     234600          42           5           1          36           3           1           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     234800          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     235000          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     235200          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     235400          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     235600          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     235800          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     236000          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C82H156Fe169          H2        C2H4        C2H6
+     236200          42           4           1          36           4           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     236400          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     236600          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     236800          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     237000          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H161Fe169          H2        C2H4        C2H5
+     237200          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     237400          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     237600          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C82H157Fe169          H2        C2H4        C2H6        C2H3
+     237800          42           5           1          36           3           1           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     238000          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C82H155Fe169          H2        C2H4        C2H6        C2H5
+     238200          42           5           1          36           3           1           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     238400          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     238600          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     238800          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C86H166Fe169          H2        C2H4
+     239000          40           3           1          36           3
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     239200          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C82H155Fe169          H2        C2H4        C2H6        C2H5
+     239400          42           5           1          36           3           1           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     239600          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     239800          41           4           1          36           3           1
+#  Timestep    No_Moles    No_Specs C84H160Fe169          H2        C2H4        C2H6
+     240000          41           4           1          36           3           1

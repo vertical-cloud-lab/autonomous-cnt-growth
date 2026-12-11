@@ -87,11 +87,27 @@ def values():
         v[f"fCH_{T}"] = f"{num(f(r, 'f_CH_broken_mean'))}" + (f" ± {num(float(sd))}" if sd not in ("", "None", None) else "") \
             + f" ({words(int(r['n_seeds']))} seed{'s' if int(r['n_seeds']) > 1 else ''})"
     v["Ea_CH"] = ea_text(arr["ch_scission"])
+    short = lambda a: f"{num(a['Ea_eV'])} eV, 95 % interval {num(a['Ea_p2.5_eV'])} to {num(a['Ea_p97.5_eV'])}"  # noqa: E731
+    v["Ea_up_s"] = short(arr["uptake_10ps"])
+    v["Ea_CH_s"] = short(arr["ch_scission"])
+    if arr.get("full_dehydrogenation"):
+        v["Ea_bare_s"] = short(arr["full_dehydrogenation"])
+    if arr.get("full_dehydrogenation"):
+        v["Ea_bare"] = ea_text(arr["full_dehydrogenation"])
+        dd = json.loads((out / "arrhenius_diff.json").read_text())
+        d = (f"{num(dd['dEa_eV'])} eV (95 % interval {num(dd['p2.5_eV'])} to {num(dd['p97.5_eV'])} eV, "
+             "resampling the same seeds for both rates)")
+        if dd["p2.5_eV"] > 0:
+            v["bare_sentence"] = (f"Stripping a carbon of all its H is more strongly activated: the count of bound C "
+                                  f"with no H left gives {v['Ea_bare']}, {d} above C-H scission.")
+        else:
+            v["bare_sentence"] = (f"Stripping a carbon of all its H gives {v['Ea_bare']} (from the count of bound C with "
+                                  f"no H left); its difference from C-H scission, {d}, is not resolved.")
     w = [k for k in runs[0] if k.startswith("H_on_Fe_")][0]
     v["H_on_Fe"] = rng([f(base[T], w + "_mean") for T in Ts], 0)
     dh2 = [f(r, "h2_release") * 57.5 for r in A]
     v["dH2"] = f"{num(min(dh2), 1)} and {'+' if max(dh2) > 0 else ''}{num(max(dh2), 1)}"
-    hi = max(arr[k]["Ea_p97.5_eV"] for k in ("uptake_10ps", "ch_scission") if arr.get(k))
+    hi = max(arr[k]["Ea_p97.5_eV"] for k in ("uptake_10ps", "ch_scission", "full_dehydrogenation") if arr.get(k))
     v["Ea_CH_hi"] = num(math.ceil(100 * hi) / 100)
     bt = dis["by_T"]
     v["depth"] = rng([r["depth_mean"] for r in bt.values()], 2)
@@ -104,11 +120,11 @@ def values():
     for k in ("f_sub", "f_in05", "f_cn6", "depth"):
         if k in tr:
             t = tr[k]
-            sense = "no trend resolved" if t["p2.5"] <= 0 <= t["p97.5"] else ("falls" if t["slope_per_100K"] < 0 else "rises")
-            if k == "depth" and sense != "no trend resolved":
-                sense = "carbon sits shallower" if t["slope_per_100K"] > 0 else "carbon sits deeper"
+            sense = "shows no resolved trend" if t["p2.5"] <= 0 <= t["p97.5"] else ("falls" if t["slope_per_100K"] < 0 else "rises")
+            if k == "depth" and sense != "shows no resolved trend":
+                sense = "gets shallower" if t["slope_per_100K"] > 0 else "gets deeper"
             u = " Å" if k == "depth" else ""
-            bits.append(f"{nm[k]}: {sense} ({num(t['slope_per_100K'], 3)}{u} per 100 K, 95 % interval "
+            bits.append(f"{nm[k]} {sense} ({num(t['slope_per_100K'], 3)}{u} per 100 K, 95 % interval "
                         f"{num(t['p2.5'], 3)} to {num(t['p97.5'], 3)})")
     nD = sorted({r["n_seeds"] for r in bt.values()})
     v["D_trend"] = "; ".join(bits) + f" ({'/'.join(map(str, nD))} seeds per temperature)"
@@ -122,13 +138,20 @@ def values():
         items = [cmp("uptake_per_nm2_ps", "first-10-ps uptake (C per nm² per ps)"), cmp("f_C_bound", "fraction of C bound"),
                  cmp("f_CH_broken", "fraction of C-H bonds broken"), cmp("f_bound_C_bare", "bound C with no H")]
         outside = [lab for lab, _, ok in items if ok is False]
-        txt = (f"With the same gas per unit of particle surface ({s7['n_seeds']} and {b7['n_seeds']} seeds), Fe169 against "
-               "Fe65: " + "; ".join(t for _, t, _ in items) + ". ")
+        ns = (f"{words(int(s7['n_seeds']))} seeds each" if s7["n_seeds"] == b7["n_seeds"]
+              else f"{s7['n_seeds']} and {b7['n_seeds']} seeds")
+        txt = (f"With the same gas per unit of particle surface ({ns}), Fe169 against Fe65: "
+               + "; ".join(t for _, t, _ in items) + ". ")
         if not outside:
             txt += ("Every difference is within two standard errors of the seed means, so these measures do not depend on "
                     "particle size at this resolution.")
         else:
             txt += ("Outside two standard errors of the seed means: " + ", ".join(outside) + "; the rest are within.")
+        lab, lt, lok = cmp("lindemann_50_60ps", "Lindemann index", 3)
+        txt += (f" The particle itself differs: the {lt.replace('Lindemann index ', 'Lindemann index is ')} "
+                + ("(outside two standard errors), so the larger particle is more ordered at this temperature."
+                   if lok is False and f(s7, "lindemann_50_60ps_mean") < f(b7, "lindemann_50_60ps_mean") else
+                   "(within two standard errors)." if lok else "."))
         v["size_text"] = txt.strip()
     n = {"A": len(A), "C": sum(r["variant"] == "R7.5" for r in runs), "D": sum(r["n_seeds"] for r in bt.values())}
     ps = sum(f(r, "production_ps") for r in runs)
@@ -143,11 +166,14 @@ def values():
     v["status"] = (f"{head}. {n['A']} temperature runs (set A), {n['C']} size runs (set C) and {n['D']} carbon-adatom "
                    f"runs (set D): {ps:.0f} ps of production MD in sets A and C and {40 * n['D']} ps in set D. "
                    "The supercomputer round (section 4) is ready to submit and has not run.")
+    fd = arr.get("full_dehydrogenation") or {}
     v["ARRHENIUS_SUMMARY"] = (f"C-H scission {num(arr['ch_scission']['Ea_eV'])} eV, 95 % interval "
                               f"{num(arr['ch_scission']['Ea_p2.5_eV'])} to {num(arr['ch_scission']['Ea_p97.5_eV'])} eV; "
+                              + (f"carbon stripped of all its H {num(fd['Ea_eV'])} eV, {num(fd['Ea_p2.5_eV'])} to "
+                                 f"{num(fd['Ea_p97.5_eV'])} eV; " if fd else "") +
                               f"first-10-ps adsorption {num(arr['uptake_10ps']['Ea_eV'])} eV, "
                               f"{num(arr['uptake_10ps']['Ea_p2.5_eV'])} to {num(arr['uptake_10ps']['Ea_p97.5_eV'])} eV")
-    v["MD_SQ01_SUMMARY"] = (f"the fast surface steps (C2H4 adsorption, first C-H scission, H moving onto the Fe) have apparent "
+    v["MD_SQ01_SUMMARY"] = (f"the fast surface steps (C2H4 adsorption, C-H scission down to bare carbon, H moving onto the Fe) have apparent "
                             f"activation energies of 0 to {v['Ea_CH_hi']} eV, far below the 1.0 to 2.8 eV of forests, so they "
                             "do not limit growth. C-C scission and carbon dissolution do not happen within 100 ps at about 100 bar, "
                             "and bare C adatoms stay in the surface layer. The force field's C hop barrier in bcc Fe (at most "
