@@ -3,6 +3,37 @@
 Newest at the top. Kept in this folder while the simulation wave's runs work in parallel; merge into
 [`../../worklog.md`](../../worklog.md) at integration (see [`HANDOFF.md`](HANDOFF.md), item 10).
 
+## 2026-12-11: production round prepared, with provenance ([Actions run 48858337441](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48858337441))
+
+- **Asked for:** Sterling's comment on [PR 42](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/42)
+  (all six ORC jobs approved, about 210 GPU-hours), plus his later note on the Box upload path:
+  - provenance per job, data kept by default, per-job scrubbed bundles with a campaign manifest;
+  - fetch to the runner within its disk; small files in the repo; the rest as encrypted artifacts;
+    optional Box and OneDrive copies, with a Pi fallback;
+  - the big jobs gated automatically on a J1 check of j1a; j1c in two segments through restart files;
+  - tests on the runner; a new brief. Rules: CLAUDE.md "ORC provenance and data retention" (PR 55 and
+    PR 56, both merged during the run).
+- **Done (19:28 to about 21:00 UTC, on the runner; nothing ran on ORC):**
+  - `orc/provenance.py` and `orc/lib.sh`: `PROVENANCE.json` per run directory (Slurm ids, partition, node,
+    UTC times, commit, command lines, settings, environment-lock hash, inputs and outputs with sha256).
+  - The job scripts keep restarts every 0.4 ns, a 1 ps J1 trajectory, 0.1 ps J2 and J3 frames, all logs.
+    J1 stops on a LAMMPS timer before the Slurm limit and resumes from its newest restart.
+  - `orc_mlip.sh submit production`: j1a, j3, j1x; the check (`afterany` on j1a); j1b, j1c and j2
+    (`afterok` on the check, `--kill-on-invalid-dep`); j1c's second segment (`aftercorr`).
+  - `orc/pack.py`: per-job `tar.zst` bundles (scrubbed, scanned, at most 4.5 GB), `MANIFEST.csv`,
+    `bundles.csv`; fetch with sha256 checks, a second scan on the runner, the repo budget, age-encrypted
+    artifact slots, Box and OneDrive copies (`orc/request_upload.py`), `DATA.md`.
+  - Tests: `orc/tests/run_fake_campaign.sh` (fake Slurm, tiny CPU jobs, four scenarios) and
+    `orc/tests/test_request_upload.py`; the report is `orc/tests/REPORT.md`.
+- **Found by the tests and fixed:** the LAMMPS timer floor could exceed a short allocation; `__pycache__`
+  files hold absolute paths (jobs no longer write them, and pack skips them); a left-out file aborted the
+  fetch; fetch couldn't write results outside the repo.
+- **Deviation, flagged:** the check starts `afterany` on j1a, not `afterok`, so a crashed j1a task still
+  gets a written reason; the gate on the big jobs is unchanged (`CHECK_DEP=afterok` restores it).
+- **Needs Sterling (workflow changes the app can't make):** the artifact upload steps, the two link
+  variables and the Tailscale step for the `claude-orc` job (`orc/workflow-artifacts.yml`).
+- **Next:** the ORC session in [`orc/BRIEF.md`](orc/BRIEF.md).
+
 ## 2026-12-11: first ORC session ([Actions run 48798272924](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/actions/runs/48798272924))
 
 - **Asked for:** Sterling's ORC comment on [PR 42](https://github.com/vertical-cloud-lab/autonomous-cnt-growth/pull/42)

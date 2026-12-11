@@ -157,24 +157,12 @@ Verified by the two J0 runs and the second setup pass:
 
 ## Next ORC session
 
-1. `ssh -O check orc`.
-2. Update the checkout to the new `REF`
-   (`REF=$(git log -1 --format=%H origin/claude/simulation-wave -- simulation/mlip/orc)`) with
-   `REF=$REF orc_mlip.sh setup`.
-   - The environments exist, so this takes minutes.
-   - Expect 15 "loaded" lines and "setup done" without hiding the GPU by hand. That is what this session
-     got at `dc70f5e` (17:44 to 17:49 UTC), and ORC's checkout was left at the newest `REF`.
-3. Optional, about 35 min on one L40S: a full `orc_mlip.sh smoke` with the fixed scripts, to put all nine
-   energy checks with TF32 off on record. The first slices don't need it: job 16289912 checked the three
-   potentials they use.
-4. `orc_mlip.sh size grace-2l-omat`, then the first slices, about 20 GPU-hours:
-   - `submit j1a`: 8 array tasks of one run each, about 1.5 h.
-   - `submit j3 grace-2l-omat grace`
-   - `submit j1x orb-v3-c-inf-mpa orb`
-   - `submit j1x grace-2l-omat grace`
-5. A later session brings them back with `fetch j1`, `fetch j3` and `fetch j1x`.
-   j1b, j1c and j2 still wait for Sterling's go-ahead on the table above.
+Superseded on 2026-12-11 (evening): Sterling approved all six jobs, about 210 GPU-hours, with full provenance
+and data retention. The next session runs [`../BRIEF.md`](../BRIEF.md): setup at the new `REF`, `size`,
+`submit production` (j1a, j3 and j1x now; j1b, j1c and j2 behind the automatic J1 check on j1a), the
+optional full J0 with TF32 off, then `fetch prod1` for whatever has finished. The results of that round go
+in `prod1/` here, with `MANIFEST.csv` and `DATA.md` ([`../README.md`](../README.md), "Bring back").
 
-**A note for J2 (not a first slice):** `fm_gas.sbatch` deletes its task's `md_src` at the start, so a J2
-task resubmitted after hitting its time limit would delete what it wrote before (`gas.py` doesn't resume).
-Set `PS` so a task fits `TIME` (2.4 h for 500 ps from the table).
+**The J2 note from this session is fixed:** a resubmitted J2, J3 or J1x task now moves its unfinished output
+aside to `earlier-<UTC>/` in the run directory instead of deleting it, and every task keeps its frames and
+JSON as it goes.

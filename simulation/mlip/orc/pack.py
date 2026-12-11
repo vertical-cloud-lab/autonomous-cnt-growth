@@ -563,6 +563,11 @@ def cmd_fetch(a) -> int:
     write_csv(res / "MANIFEST.csv", rows, MANIFEST_COLS)
     write_csv(res / "bundles.csv", merged_b, BUNDLE_COLS)
     (res / "DATA.md").write_text(table(res))
+    # the repo's own record of the committed folder (provenance skill), which check_all.py re-hashes
+    mpy = top / ".claude/skills/provenance/scripts/manifest.py"
+    if mpy.exists() and top in res.parents:
+        subprocess.run([sys.executable, str(mpy), "write", str(res.relative_to(top)), "--cmd",
+                        f"bash simulation/mlip/orc/orc_mlip.sh fetch {camp}"], cwd=top, capture_output=True)
     print(f"fetch {camp}: {fetched} bundle(s) brought back and checked, {left} left on ORC for a later fetch; "
           f"{human(used)} of the campaign's {human(a.repo_budget)} repo budget used")
     print((res / "DATA.md").read_text())

@@ -253,7 +253,8 @@ Three steps, each safe to repeat. The rules are CLAUDE.md's "ORC provenance and 
      captcha on the Pi route stops that service for the rest of the fetch; it is never solved. The links
      never leave the runner's environment: they are not printed, logged or sent to ORC.
    - Writes `results/<campaign>/MANIFEST.csv`, `bundles.csv` and `DATA.md`, the data table for the report
-     (bundle, what, files, size, sha256, and where each copy lives).
+     (bundle, what, files, size, sha256, and where each copy lives), and the folder's `MANIFEST.json` (the
+     provenance skill's `manifest.py`), which `check_all.py` re-hashes.
 3. **Commit** `results/<campaign>/` on the thread's branch (about 30 MB for the approved round).
 
 **Where copies live,** per bundle: on ORC (the run directories and `fetch/<campaign>/`), in an Actions
