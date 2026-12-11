@@ -406,6 +406,11 @@ row(T, "forests covered within 1 N by at least one REQ-504 punch (Run 9's rule)"
 pmods = r9s["punch"]["E_min_median_max_n"]
 soft10 = 1.7
 soft10_c = loc("r10_req", "Softest published forest modulus here: 1.7 MPa")
+works = {r.source_key: [p for p in PUNCH if r.smallest_signal_MPa * 1e6 * area(p) >= 1e-3 and r.largest_stress_MPa * 1e6 * area(p) <= 1.0]
+         for _, r in cov.iterrows()}
+only2 = sorted(k for k, v in works.items() if v == [2.0])
+only2_text = "no forest needs the 2 mm punch alone" if not only2 else f"{len(only2)} forests need the 2 mm punch alone ({', '.join(only2)})"
+RESULTS["run9_working_punches_cf1"] = works
 T = "D4"
 row(T, "softest published as-grown forest modulus (MPa)",
     f"[pub] Run 9: {g(pmods[0])} (Tong 2005, 500 um; {short(loc('r9_cov', 'tong2005_500um'))}); median {g(pmods[1])}, {pmods[3]} forests",
@@ -424,7 +429,7 @@ row(T, "which punch in situ (1 N cell)",
     f"Run 9: 1 or 2 mm for soft forests, 0.1 to 0.5 mm for 0.85 to 2.5 MPa ({short(at('r9_handoff', 13, 'Keep REQ-501'))}); "
     f"Run 10: 0.1 to 1 mm in situ, 2 mm at-line only ({short(at('r10_handoff', 198, 'In situ (1 N), use the 0.1 to 1 mm punches'))})",
     "Run 9 keeps the 2 mm punch in situ for soft forests; Run 10 moves it at-line",
-    "yes once Run 9's coverage is read per punch: no forest needs the 2 mm punch alone (per-punch counts "
+    f"yes once Run 9's coverage is read per punch: {only2_text} (per-punch counts "
     + ", ".join(f"{k} {v}" for k, v in r9s['punch_coverage']['per_punch_count'].items()) + ")",
     "none needed; say in REQ-504 that 1 mm covers the softest forests in situ (1.77 mN at 1 % strain on E = 0.225 MPa)")
 
@@ -618,6 +623,12 @@ byu_cases = {"300 um, Run 7 density": (fo["rho_f"], 300), "300 um, cited 9 kg/m3
              "1.3 mm, Kane 2018 tube density": (rho_kane, 1300)}
 marg = {k: margin(*v) for k, v in byu_cases.items()}
 RESULTS["req404_margin_byu"] = marg
+longg = byg[byg.height_um >= 1000].sort_values("source_key")     # BYU's long growths (closest to termination)
+long_marg = (margin(fo["rho_f"], float(longg.height_um.min()))[1], margin(rho_kane, float(longg.height_um.max()))[1])
+long_txt = (f"BYU's longest growths are {g(longg.height_um.min() / 1000, 2)} to {g(longg.height_um.max() / 1000, 2)} mm in "
+            f"{longg.growth_time_s.min() / 60:.0f} to {longg.growth_time_s.max() / 60:.0f} min ({', '.join(longg.source_key)}): margin "
+            f"{g(long_marg[0], 2)} to {g(long_marg[1], 2)}")
+RESULTS["req404_margin_byu_long_growths"] = {"sources": list(longg.source_key), "margin": long_marg}
 syp = byg[byg.source_key == "Sypherd2019"]
 v_syp = (syp.height_um / syp.growth_time_s).to_numpy()            # um/s
 sig_10s = {f"{r:.3g} kg/m3": [r * 1e-3 * v * 1e-4 * 1e6 * 10 for v in (v_syp.min(), v_syp.max())] for r in (fo["rho_f"], rho_cited, rho_kane)}
@@ -634,7 +645,8 @@ row(T, "REQ-404 margin for telling the termination hypotheses apart (needed nois
     f"{g(marg['300 um, Run 7 density'][1], 2)} to {g(marg['300 um, cited 9 kg/m3'][1], 2)} at 300 um",
     f"no: Run 9's 40 assumes {g(rho9 / 1000)} g/cm3, x{rho9 / rho_kane:.1f} to x{rho9 / fo['rho_f']:.1f} BYU's density",
     f"Run 9's HANDOFF row for REQ-404 and the overview question: state the margin for BYU forests ({g(marg['300 um, Run 7 density'][1], 2)} to "
-    f"{g(marg['300 um, cited 9 kg/m3'][1], 2)} at 300 um, {g(marg['1.3 mm (Kane), Run 7 density'][1], 2)} to {g(marg['1.3 mm, Kane 2018 tube density'][1], 2)} at 1.3 mm), not 40")
+    f"{g(marg['300 um, cited 9 kg/m3'][1], 2)} at 300 um, {g(marg['1.3 mm (Kane), Run 7 density'][1], 2)} to {g(marg['1.3 mm, Kane 2018 tube density'][1], 2)} at 1.3 mm), not 40. "
+    f"The termination question needs long growths: {long_txt}; the 300 um growths (5.5 min, Sypherd 2019) are stopped by time")
 row(T, "Run 9 internal: the mass noise at which M2 or M3 against M1s reaches dAIC 10 (ug per 10 s)",
     f"[sim] README 'about 390' ({short(at('r9_readme', 111, '390'))})",
     f"[hand] from the dAIC table (dAIC = A/sigma^2 + c through 300 and 1000 ug; {short(loc('r9_disc', 'height_2um_1Hz_plus_mass_10s'))}): "

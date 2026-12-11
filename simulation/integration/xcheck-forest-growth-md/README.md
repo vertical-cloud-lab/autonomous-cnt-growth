@@ -128,7 +128,7 @@ a legend entry, and the tables give the values.
 
 | quantity | run X value (file:line) | run Y or data value (file:line) | difference | within stated uncertainty? | which should move, and corrected value |
 |---|---|---|---|---|---|
-| REQ-404 margin for telling the termination hypotheses apart (needed noise / 10 ug) | [sim] Run 9: about 40 for mm forests ('390 ug ... 13 % of 3 mg/cm2', mesoscale/README.md:111); about 1 for a 100 um, 0.01 g/cm3 forest (mesoscale/README.md:113) | [hand] Run 9's rule (13 % of rho0 H) on BYU forests: 300 um, Run 7 density: 1.6; 300 um, cited 9 kg/m3: 3.5; 1.3 mm (Kane), Run 7 density: 6.9; 1.3 mm, cited 9 kg/m3: 15; 1.3 mm, Kane 2018 tube density: 30 | x0.18 to x0.78 of 'about 40' at 1.3 mm; 1.6 to 3.5 at 300 um | no: Run 9's 40 assumes 0.03 g/cm3, x1.7 to x7.4 BYU's density | Run 9's HANDOFF row for REQ-404 and the overview question: state the margin for BYU forests (1.6 to 3.5 at 300 um, 6.9 to 30 at 1.3 mm), not 40 |
+| REQ-404 margin for telling the termination hypotheses apart (needed noise / 10 ug) | [sim] Run 9: about 40 for mm forests ('390 ug ... 13 % of 3 mg/cm2', mesoscale/README.md:111); about 1 for a 100 um, 0.01 g/cm3 forest (mesoscale/README.md:113) | [hand] Run 9's rule (13 % of rho0 H) on BYU forests: 300 um, Run 7 density: 1.6; 300 um, cited 9 kg/m3: 3.5; 1.3 mm (Kane), Run 7 density: 6.9; 1.3 mm, cited 9 kg/m3: 15; 1.3 mm, Kane 2018 tube density: 30 | x0.18 to x0.78 of 'about 40' at 1.3 mm; 1.6 to 3.5 at 300 um | no: Run 9's 40 assumes 0.03 g/cm3, x1.7 to x7.4 BYU's density | Run 9's HANDOFF row for REQ-404 and the overview question: state the margin for BYU forests (1.6 to 3.5 at 300 um, 6.9 to 30 at 1.3 mm), not 40. The termination question needs long growths: BYU's longest growths are 1 to 1.3 mm in 15 to 50 min (Kane2018, Olsen2024, Roberts2023): margin 5.3 to 30; the 300 um growths (5.5 min, Sypherd 2019) are stopped by time |
 | Run 9 internal: the mass noise at which M2 or M3 against M1s reaches dAIC 10 (ug per 10 s) | [sim] README 'about 390' (mesoscale/README.md:111) | [hand] from the dAIC table (dAIC = A/sigma^2 + c through 300 and 1000 ug; mesoscale/out/termination/discrimination.json:470): M2 369, M3 361; M2's own final mass 1575 ug/cm2 at 903 um, not 3000 | -21.3 (-5 %); threshold = 23 % of M2's mass, 12 % of rho0 x 1 mm | yes within 10 % for the threshold; the '13 %' is of rho0 H (3 mg/cm2), not of the forest's mass | Run 9: say '13 % of rho0 H' (the scaling rule used above), or 23 % of the final mass |
 | mass gained per 10 s sample during growth, 1 cm2 (ug) | [pub, hand] Run 10 H11: Bedewy 2011 peak 133 (validation-data/HANDOFF.md:232); recomputed from the digitized fit: 135 | [hand] BYU forest at Sypherd 2019's mean rate 0.91 to 1.3 um/s (validation-data/growth/byu_baseline_growth.csv:29): 4.06 kg/m3: 3.7 to 5.2; 9 kg/m3: 8.2 to 12; 18 kg/m3: 16 to 23 | BYU at Run 7 density x0.039 of Bedewy's peak | no: Run 10's 'signal-to-noise about 13 at the peak' is for a Hart-group forest (about 2 mg/cm2 in 400 s); BYU forests give 0.4 to 2.3 per sample | Run 10 H11 and REQ-404's source: add the BYU case; per-sample SNR below 1 means BYU growth curves are read from fits over many samples, a larger substrate, or optical absorbance (Run 9 HANDOFF) |
 | infiltration starting rate on 1 cm2 and how fast REQ-404 resolves it | [sim] Run 7 443 to 529 ug/min at central inputs (infiltration/out/signals.json:7; README says 450 to 900, infiltration/README.md:158); resolved to 8 to 10 % in 30 s | [pub] Run 10 H11: gas-switch dips 0.1 to 0.8 mg recovering in 0.5 to 1.2 min; +0.56 mg heating 700 to 800 C (validation-data/HANDOFF.md:252, validation-data/HANDOFF.md:251) | first-minute infiltration gain 0.44 to 0.53 mg, the same size as the switch dip | no: Run 7's 30 s and 1 min resolutions assume white noise only | Run 7: quote the starting rate after the switch transient (blank-subtracted), or from 1.2 min on; the seal (7 to 26 min) and tortuosity results are unaffected |
@@ -201,19 +201,22 @@ citations.
    kg/m3 in Run 7 [sim input], 9 kg/m3 as cited by BYU [pub] and 18 kg/m3 from Kane 2018's areal
    tube density of 120 per um2 [hand]. With Run 9's own rule (noise up to 13 % of rho0 H tells the
    six hypotheses apart), the 10 ug noise has a margin of 1.6 to 3.5 on a 300 um BYU forest and 6.9
-   to 30 on a 1.3 mm one [hand], not "about 40". During growth a BYU forest on 1 cm2 gains 3.7 to 23
-   ug per 10 s sample at Sypherd 2019's rates [hand], against the 133 ug per 10 s on Bedewy 2011's
-   forest that Run 10 H11 quotes [pub, hand]: a signal-to-noise ratio of 0.4 to 2.3 per sample, not
-   13. Run 9's threshold itself checks out (369 and 361 ug from its dAIC table [hand] against "about
-   390", -5 %), but its "13 % of the final areal mass" is 13 % of rho0 H; of the forest's own final
-   mass it is 23 %. *Move:* Run 9's HANDOFF row for REQ-404 and Run 10 H11 (add the BYU case). At
-   the tip, REQ-404's result note carries "a margin of about 40 on millimeter forests" and
-   "signal-to-noise about 13" (`requirements/requirements.yaml` lines 607 and 610 at `ae90604`) and
-   should give the BYU numbers. *Affects:* REQ-404 and RISK-403 (the instrument's highest-risk
-   requirement), the pass criterion of POC-IS-02 and whether the C20 balance head
-   (`design/in-situ/bom.csv:21`) is enough. A 10 ug balance still separates the hypotheses on
-   millimeter BYU forests, but BYU growth curves have to be read from fits over many samples, a
-   larger substrate or the optical height, not sample by sample.
+   to 30 on a 1.3 mm one [hand], not "about 40". The termination question needs long growths: BYU's
+   longest (1 to 1.3 mm in 15 to 50 min; Kane 2018, Olsen 2024, Roberts 2023) give 5.3 to 30 [hand],
+   while the 300 um growths of 5.5 min (Sypherd 2019) are stopped by time. During growth a BYU
+   forest on 1 cm2 gains 3.7 to 23 ug per 10 s sample at Sypherd 2019's rates [hand], against the
+   133 ug per 10 s on Bedewy 2011's forest that Run 10 H11 quotes [pub, hand]: a signal-to-noise
+   ratio of 0.4 to 2.3 per sample, not 13. Run 9's threshold itself checks out (369 and 361 ug from
+   its dAIC table [hand] against "about 390", -5 %), but its "13 % of the final areal mass" is 13 %
+   of rho0 H; of the forest's own final mass it is 23 %. *Move:* Run 9's HANDOFF row for REQ-404 and
+   Run 10 H11 (add the BYU case). At the tip, REQ-404's result note carries "a margin of about 40 on
+   millimeter forests" and "signal-to-noise about 13" (`requirements/requirements.yaml` lines 607
+   and 610 at `ae90604`) and should give the BYU numbers. *Affects:* REQ-404 and RISK-403 (the
+   instrument's highest-risk requirement), the pass criterion of POC-IS-02 and whether the C20
+   balance head (`design/in-situ/bom.csv:21`) is enough. A 10 ug balance still separates the
+   hypotheses on BYU's millimeter forests, though with less margin than stated, and BYU growth
+   curves have to be read from fits over many samples, a larger substrate or the optical height, not
+   sample by sample.
 2. **The in-situ punch rule for soft forests at 750 C fails for BYU's own forests** (D1, D6, D4).
    Run 6's softest class (S: 0.11 g/cm3, onset 0.177 MPa) [sim] is 6 to 28 times denser than BYU
    forests, and its onset is 8.4 times that of Yaglioglu 2012's fixed-catalyst forests (0.021 MPa at
