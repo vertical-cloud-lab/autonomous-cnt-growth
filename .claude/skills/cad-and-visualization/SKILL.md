@@ -16,10 +16,15 @@ visuals and much better with CAD rendered in 3D (Kelvin's notes, issue 5; byu-vc
 export PIP_TIMEOUT=600 PIP_RETRIES=2
 sudo apt-get update -qq && sudo apt-get install -y -qq xvfb ffmpeg gifsicle   # a stale index 404s without the update
 /opt/hostedtoolcache/Python/3.12.*/x64/bin/python3 -m venv /tmp/cadvenv       # or: uv venv /tmp/cadvenv --python 3.12
-/tmp/cadvenv/bin/pip install "cadquery==2.8.0" pyvista pillow imageio imageio-ffmpeg trimesh manifold3d
+/tmp/cadvenv/bin/pip install "cadquery==2.8.0" pyvista pillow imageio imageio-ffmpeg trimesh manifold3d \
+    libigl python-fcl shapely pycollada scipy
 ```
 
 - The runner's default Python (3.14) has no `cadquery-ocp` wheel; use 3.12.
+- The checks need the second line: `libigl` for the fidelity gates' exact surface distances
+  (`cad/library/fidelity_gates.py`), `python-fcl` for the robotics model's motion check (trimesh's collision manager),
+  `shapely` and `pycollada` for `design/robotics/cad/fidelity.py`, `scipy` for the simulations (tested 2026-12-11:
+  libigl 2.6.3, python-fcl 0.7.0.11, shapely 2.2.0, pycollada 0.9.3, scipy 1.18.1).
 - CadQuery 2.8 needs `cadquery-ocp` 7.9 and build123d 0.14 needs OCP 8.0: they break each other in one
   venv. CadQuery is the default here because DAL's and byu-vcl's code uses it; build123d is fine in
   its own venv.
