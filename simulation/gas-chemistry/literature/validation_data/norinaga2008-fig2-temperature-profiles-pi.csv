@@ -1,0 +1,48 @@
+# Measured axial temperature profiles of the flow reactor used for the ethylene (and acetylene,
+# propylene) pyrolysis validation data, one profile per quasi-isothermal-zone setpoint.
+# Source: K. Norinaga, V. M. Janardhanan, O. Deutschmann, Int. J. Chem. Kinet. 40 (2008) 199-208,
+#   doi:10.1002/kin.20302, Figure 2 (p. 202): "Experimentally obtained temperature profiles along the
+#   reactor at seven temperatures of the quasi-isothermal zone." The authors connected the measured
+#   points with straight lines and used them as the imposed temperature in their plug-flow model
+#   (DETCHEM-PLUG; energy equation not solved).
+# Access: read in Wiley's online reader on BYU's network through the lab Pi, 2026-12-11 (see sources-pi.md).
+# Measurement (p. 201): type K thermocouple moved axially along the reactor under an argon flow
+#   (not under the reacting flow). Reactor: 440 mm long; real geometry 8 mm i.d. inlet and outlet tubes,
+#   conical nozzles, 22 mm i.d. x 40 mm deposition space with a cordierite channel insert starting
+#   188 + 12 mm from the inlet (Fig. 1, left). Idealized for the plug-flow model (Fig. 1, right) as a
+#   constant 9.7 mm i.d. tube, 440 mm long, with a 92 mm long deposition space starting at 174 mm.
+# x = reactor length from the inlet, m (figure axis 0 to 0.44 m). T in K.
+# How values were read: screenshot of the figure at 1597.5 px per m (x) and 2.589 K per px (y);
+#   calibration from the frame and ticks: x 0.00 m at px 125, ticks every 0.10 m at 159.75 px spacing
+#   (residual under 2 px); y 1400 K at px 18.5, 200 K at px 482. Marker centers = bounding boxes of each
+#   series' marker color within the column (filled markers: 1323, 1173, 1073 K; open markers: 1373,
+#   1273, 1123 K; crosses: 1223 K), checked by eye on 4x enlargements at several columns.
+# Reading uncertainty: T_unc_K column gives the per-row value that applies to every series in the row
+#   (+-5 K where markers are fully resolved in the hot zone, +-10 to +-15 K on the steep flanks where
+#   markers merge with the connecting lines, +-25 K at the cold ends where all series overlap); x +-0.001 m.
+# Blank = marker hidden under other series' markers (cold ends); at those positions all series lie in
+#   the range given in the notes column.
+# Peak plateau temperatures read here (1371, 1320, 1265, 1223, 1171, 1123, 1072 K) match the nominal
+#   isothermal-zone temperatures within about 10 K.
+x_m,T_1373_K,T_1323_K,T_1273_K,T_1223_K,T_1173_K,T_1123_K,T_1073_K,T_unc_K,notes
+0.000,,,,,,,,25,all series overlap at about 372 K (range 360-385 K)
+0.008,,446,,,414,,,25,other series hidden; all within 390-480 K
+0.042,637,595,,556,547,,500,15,1273 and 1123 hidden (between 500 and 600 K)
+0.082,948,899,865,821,796,748,711,15,
+0.116,1199,1145,1096,1040,1001,941,900,10,
+0.132,1280,1228,1176,1118,1075,1019,978,10,
+0.149,1331,1281,1228,1180,1123,1069,1026,5,
+0.158,1335,1287,1233,1183,1128,1075,1035,5,
+0.174,1346,1296,1243,1194,1141,1092,1047,5,
+0.197,1364,1309,1255,1212,1159,1104,1061,5,
+0.219,1363,1320,1263,1215,1166,1115,1069,5,
+0.243,1368,1320,1265,1221,1167,1123,1072,5,1373 K value is the mean of the automated (1365) and by-eye (1371) readings
+0.265,1365,1315,1260,1223,1171,1123,1069,5,
+0.282,1350,1300,1251,1197,1159,1098,1062,10,
+0.291,1318,1277,1230,1182,1136,1087,1045,10,
+0.307,1264,1216,1177,1130,1087,1053,994,10,
+0.324,1166,1129,1083,1039,1013,952,920,10,
+0.358,886,855,810,802,761,714,,15,1073 hidden (about 710-740 K)
+0.398,573,533,,,486,,477,15,1273/1223/1123 hidden (between 475 and 575 K)
+0.432,,370,,,,,,25,all series overlap at about 350-385 K
+0.438,,304,,,,,,25,all series overlap at about 295-310 K (reactor outlet at 0.44 m)

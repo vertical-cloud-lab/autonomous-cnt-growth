@@ -1,0 +1,27 @@
+# bonaparte2009_thesis_O2_series.csv: CNT carpet height versus O2 added as 1% O2 in Ar, with H2-rich C2H4 feed through a gas preheat
+#   (direct precedent for making ppm water by burning O2 with excess H2 in the preheater)
+# Source: Bonaparte RK (2009) "Effects of oxygen on the growth characteristics of carbon nanotubes on conductive substrates",
+#   SB thesis, MIT (supervisor C.V. Thompson; same furnace and recipe family as Nessim's PhD thesis), hdl:1721.1/57675 (open to
+#   view; MIT reserves reproduction rights). Read 2026-12-11 via the DSpace REST bitstream (32 pp.; page = PDF page index).
+# Apparatus (p. 18): 22 mm ID fused-silica tube, three-zone atmospheric-pressure furnace (Lindberg Blue); zones 1-2 preheat the gas,
+#   zone 3 holds the sample; furnace thermocouple set points. Oxygen series (p. 21): set points 770/770/475 C, 15 min growth,
+#   "399.5Ar/0.5Ar-O2/800H2/250C2H4" sccm recipe (Fig. 11 caption) with the Ar/O2 flow varied 0-30 sccm and pure Ar keeping
+#   Ar + Ar/O2 at 400 sccm, so total flow about 1450 sccm. O2 fraction of the Ar/O2 cylinder is not stated in this thesis;
+#   Nessim's PhD thesis (hdl 1721.1/53249, p. 249) says the group added "small flows of argon containing 1% of oxygen".
+#   Catalyst: Fe on Ta (Fe-Ta-Cu-Ta-SiO2 "Standard" and Fe-Ta-Cu-Pd-Ta-SiO2 "Conductive" stacks, p. 20).
+# Water is NOT measured. The thesis estimates about 70 ppm H2O at the optimum (5 sccm), assuming complete reaction of the O2 with
+#   H2 at reaction temperature (p. 29), and compares it with the 150 ppm H2O of Futaba/Hata water-assisted growth.
+#   Columns O2_ppm_feed and H2O_ppm_if_complete are OUR arithmetic (1% O2, 1450 sccm total, 2 H2O per O2); whether all O2 ends
+#   as H2O (rather than CO, CO2 or oxygenates from C2H4) at 770 C is exactly what our gas-phase model must check.
+# how_read: "plot" = read by us from Fig. 14 (p. 25) on a 150 dpi render: y axis "Relative Height" 0-5000 (unit not stated),
+#   about 98 px per 1000; uncertainty about +/-100 for isolated points; at 0-0.5 sccm the two series overlap and the
+#   assignment is uncertain (flagged). Text (p. 28): little growth at 0-0.5 sccm, large carpets from 2 sccm, less defined
+#   above 10 sccm, very little growth at 30 sccm; best at 5 sccm (p. 25).
+ArO2_flow_sccm,O2_ppm_feed,H2O_ppm_if_complete,relative_height_standard,relative_height_conductive,how_read,notes
+0,0,0,1000,0,plot,low-flow points of the two series overlap; assignment uncertain
+0.1,0.7,1.4,500,200,plot,overlapping points; uncertain
+0.5,3.4,6.9,500,400,plot,overlapping points; uncertain
+2,14,28,1500,1300,plot,
+5,34,69,4730,3330,plot,optimum; thesis estimate about 70 ppm H2O (p. 29)
+10,69,138,1500,2500,plot,
+30,207,414,400,200,plot,very little growth (p. 28)

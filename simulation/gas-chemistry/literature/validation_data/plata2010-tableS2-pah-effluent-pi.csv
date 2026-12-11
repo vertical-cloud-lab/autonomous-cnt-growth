@@ -1,0 +1,70 @@
+# Plata et al. 2010, ACS Nano 4, 7185-7192, doi:10.1021/nn101842g. Supporting Information nn101842g_si_001.pdf,
+# Table S2 (a) and (b), "PAH content of test gas reaction effluents" (SI pages S7-S8). Read on screen in the publisher's
+# embedded figshare viewer through BYU's network (2026-12-11); typed from the printed table. Units: ng PAH per g C in
+# the feedstock (integrated over the whole growth, polyurethane foam filters, GC-MS); sd as printed (italics).
+# gC_per_synthesis = grams of feedstock carbon delivered in that synthesis, as printed in the table's last row.
+# Same conditions as Table S1 (see plata2010-tableS1-voc-effluent-pi.csv). Blank = not reported.
+# Caution: the main text says naphthalene, fluoranthene and pyrene fell 20-, 60- and 40-fold when the preheater was
+# turned off; the table gives 23-, 6- and 5-fold for those three. Use the table values.
+case,pah,ng_per_gC_printed,sd_printed,ng_per_gC,sd_ng_per_gC,gC_per_synthesis
+preheater_on,naphthalene,8.3(3),8(2),8.3e+03,800,2.1
+preheater_on,acenaphthylene,5.4(2),1(1),540,10,2.1
+preheater_on,acenaphthene,1.2(2),1(1),120,10,2.1
+preheater_on,fluorene,5.2(1),2,52,2,2.1
+preheater_on,phenanthrene,1.1(1),2(-1),11,0.2,2.1
+preheater_on,anthracene,2.2,1(-1),2.2,0.1,2.1
+preheater_on,fluoranthene,1.2(1),4(-1),12,0.4,2.1
+preheater_on,pyrene,2.2,1(-1),2.2,0.1,2.1
+preheater_on,sum_PAH,9.1(3),8(2),9.1e+03,800,2.1
+preheater_off,naphthalene,3.6(2),3(1),360,30,2.3
+preheater_off,acenaphthylene,2.9(2),1(1),290,10,2.3
+preheater_off,acenaphthene,8.2(1),5,82,5,2.3
+preheater_off,fluorene,3.2(1),1,32,1,2.3
+preheater_off,phenanthrene,7.0,1,7,1,2.3
+preheater_off,anthracene,1.7,1(-1),1.7,0.1,2.3
+preheater_off,fluoranthene,2.0,1(-1),2,0.1,2.3
+preheater_off,pyrene,4.5(-1),5(-2),0.45,0.05,2.3
+preheater_off,sum_PAH,7.7(2),3(1),770,30,2.3
++methane,naphthalene,2.8(2),2(1),280,20,2.5
++methane,acenaphthylene,1.2(2),1(1),120,10,2.5
++methane,acenaphthene,4.1(1),1,41,1,2.5
++methane,fluorene,2.7(1),1,27,1,2.5
++methane,phenanthrene,5.5,3(-1),5.5,0.3,2.5
++methane,anthracene,1.1,1(-1),1.1,0.1,2.5
++methane,fluoranthene,1.7,1(-1),1.7,0.1,2.5
++methane,pyrene,4.0(-1),3(-2),0.4,0.03,2.5
++methane,sum_PAH,4.7(2),2(1),470,20,2.5
++ethane,naphthalene,2.4(2),3(1),240,30,2.7
++ethane,acenaphthylene,7.0(1),3,70,3,2.7
++ethane,acenaphthene,2.2(1),1,22,1,2.7
++ethane,fluorene,1.3(1),1,13,1,2.7
++ethane,phenanthrene,5.2,1(-1),5.2,0.1,2.7
++ethane,anthracene,1.1,1(-1),1.1,0.1,2.7
++ethane,fluoranthene,7.4(-1),1(-2),0.74,0.01,2.7
++ethane,pyrene,2.6(-1),1(-2),0.26,0.01,2.7
++ethane,sum_PAH,3.6(2),3(1),360,30,2.7
+"+1,3-butadiene",naphthalene,4.6(2),6(1),460,60,1.7
+"+1,3-butadiene",acenaphthylene,9.0(1),5(-1),90,0.5,1.7
+"+1,3-butadiene",acenaphthene,3.1(1),2,31,2,1.7
+"+1,3-butadiene",fluorene,2.6(1),1,26,1,1.7
+"+1,3-butadiene",phenanthrene,1.2(1),6,12,6,1.7
+"+1,3-butadiene",anthracene,2.4,3(-1),2.4,0.3,1.7
+"+1,3-butadiene",sum_PAH,6.2(2),6(1),620,60,1.7
++but-1-en-3-yne,naphthalene,7.2(2),1(1),720,10,2.4
++but-1-en-3-yne,acenaphthylene,1.6(2),1(1),160,10,2.4
++but-1-en-3-yne,acenaphthene,4.4(1),2,44,2,2.4
++but-1-en-3-yne,fluorene,3.8(1),1,38,1,2.4
++but-1-en-3-yne,phenanthrene,1.4(1),1,14,1,2.4
++but-1-en-3-yne,anthracene,2.3,1(-1),2.3,0.1,2.4
++but-1-en-3-yne,fluoranthene,3.4,3(-1),3.4,0.3,2.4
++but-1-en-3-yne,pyrene,1.1,2(-1),1.1,0.2,2.4
++but-1-en-3-yne,sum_PAH,9.8(2),1(1),980,10,2.4
++propyne,naphthalene,4.7(2),5(1),470,50,0.9
++propyne,acenaphthylene,9.4(1),1,94,1,0.9
++propyne,acenaphthene,3.3(1),3,33,3,0.9
++propyne,fluorene,2.7(1),1,27,1,0.9
++propyne,phenanthrene,2.7(1),1,27,1,0.9
++propyne,anthracene,5.8,2(-1),5.8,0.2,0.9
++propyne,fluoranthene,3.9,3(-1),3.9,0.3,0.9
++propyne,pyrene,1.7,1(-1),1.7,0.1,0.9
++propyne,sum_PAH,6.6(2),5(1),660,50,0.9

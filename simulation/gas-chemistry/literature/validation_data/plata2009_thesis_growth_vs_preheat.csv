@@ -1,0 +1,23 @@
+# plata2009_thesis_growth_vs_preheat.csv: CNT forest growth versus preheater setting, same reactor as plata2009_thesis_effluent.csv
+# Source: Plata DL (2009) PhD thesis, MIT/WHOI, hdl:1721.1/53118, Ch. 4 Fig. 4 (p. 137) and text p. 138-139 (pre-publication
+#   version of Plata et al., Environ. Sci. Technol. 43, 8367 (2009), doi:10.1021/es901626p). Read 2026-12-11.
+# Conditions: C2H4/H2 = 70/330 sccm through the 4 mm ID, 75 mm heated quartz preheater; Fe 1.2 nm / Al2O3 10 nm on Si on a
+#   resistively heated platform in a cold-wall tube; substrate 825 C per the Ch. 5 Fig. 1 caption (p. 179), which re-plots these
+#   runs ("the catalyst substrate temperature was 825C"); Ch. 4 itself does not state it. Height measured in situ by laser
+#   displacement sensor. Preheater temperature = outside-wall thermocouple at the coil center (p. 152); current map from the
+#   Fig. 4 caption (1.75, 1.86, 2.0, 2.25 A = 860, 920, 1040, 1200 C) and p. 147 (1.93 A = 970 C). One run per condition (no
+#   error bars shown).
+# how_read: "plot" = digitized by us from the 400 dpi scan, linear axes calibrated on the tick marks (panel b 170.25 px/mm,
+#   panel c 1132.5 px per mm/min); reading uncertainty about +/-0.02 mm and +/-0.003 mm/min (marker center +/-3 px). Our
+#   readings reproduce the text values 3.6 mm (1.86 A) and 0.52 mm (2.0 A) (p. 138).
+# lifetime_min_derived = terminal_height / average_growth_rate: OUR derivation, not a thesis number (the thesis defines the end of
+#   growth as the time the height stopped increasing, p. 153).
+# Correlations stated in the thesis: growth rate vs methane, benzene and 1-buten-3-yne partial pressures r = 0.99 (n = 3, p. 138;
+#   n = 4 in Ch. 5, p. 178); terminal height vs ethane r = 0.97 (n = 3, p. 138); vs H2: terminal heights 230, 1300, 1950 um at
+#   feed pH2 = 0, 0.5, 0.8 atm at 920 C (p. 139, text).
+preheater_current_A,preheat_T_C,terminal_height_mm,terminal_height_how_read,average_growth_rate_mm_per_min,growth_rate_how_read,lifetime_min_derived,notes
+1.75,860,0.81,plot,0.101,plot,8.0,
+1.86,920,3.6,text p.138 (plot reads 3.60),0.171,plot,21,maximum terminal height
+1.93,970,1.50,plot,0.300,plot,5.0,
+2.00,1040,0.52,text p.138 (plot reads 0.526),0.548,plot,0.96,growth rate plateau begins
+2.25,1200,0.53,plot,0.521,plot,1.0,

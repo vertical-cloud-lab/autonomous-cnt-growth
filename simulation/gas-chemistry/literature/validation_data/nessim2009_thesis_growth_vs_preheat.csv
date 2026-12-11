@@ -1,0 +1,17 @@
+# nessim2009_thesis_growth_vs_preheat.csv: CNT carpet height after 15 min versus gas preheat temperature (growth zone set to 475 C)
+# Source: Nessim GD (2009) PhD thesis, MIT, hdl:1721.1/53249, Ch. 8, Fig. 8.1 (p. 190) labels and text p. 191; same furnace,
+#   feed (C2H4/H2/Ar about 150/400/200 sccm, 1 atm, 22 mm ID tube) and Fe 2 nm / Ta 30 nm / Cu 200 nm catalyst as
+#   nessim2009_thesis_effluent.csv. Read 2026-12-11.
+# how_read: "figure label" = number printed on the SEM panels of Fig. 8.1 (height = average of more than 10 SEM images; T_sample =
+#   in-tube thermocouple just behind the sample, Omega TJ36). The panel-to-label pairing was read from the OCR layer and checked
+#   against the text ("about 270 nm" at 710 C, "almost 600 nm" at 750 C, below 200 nm when preheat is below 650 C, p. 191).
+# Thesis interpretation (p. 191, p. 208): above 710 C preheat, density, alignment and height rise quickly; near 800 C soot may
+#   inhibit growth; CNTs become crystalline only at 770 C preheat, where methane, benzene, naphthalene, pyrene and fluoranthene
+#   peak and chrysene and benz[a]anthracene first appear (p. 206, 208).
+preheat_T_C,growth_zone_set_C,sample_thermocouple_C,carpet_height_nm_after_15min,how_read,notes
+none,475,414,70,figure label,no preheat
+650,475,483,170,figure label,
+710,475,494,273,figure label (text: about 270 nm),
+730,475,504,401,figure label,
+750,475,509,597,figure label (text: almost 600 nm),maximum
+770,475,511,526,figure label,"crystalline MWCNTs only at this preheat (HRTEM, Fig. 9.3)"

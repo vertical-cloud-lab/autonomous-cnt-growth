@@ -1,0 +1,48 @@
+# Partial pressures of species in a C2H4/H2 mixture after a short, hot preheater (thermal treatment)
+# versus the untreated mixture, analyzed ex situ.
+# Source: E. R. Meshot, D. L. Plata, S. Tawfick, Y. Zhang, E. A. Verploegen, A. J. Hart, "Engineering
+#   vertically aligned carbon nanotube growth by decoupled thermal treatment of precursor and catalyst",
+#   ACS Nano 3 (2009) 2477-2486, doi:10.1021/nn900446a, Figure 2b. The figure reproduces data of
+#   Plata et al. (their ref. 45, the Environ. Sci. Technol. 2009 paper, doi:10.1021/es901626p).
+# Access: read on pubs.acs.org (HTML full text and the "View Large" figure, browser zoom 150%) on BYU's
+#   network through the lab Pi, 2026-12-11 (see sources-pi.md).
+# Conditions (Fig. 2 caption and text, p. 2478): "thermally treated gas mixture of C2H4/H2 = 0.2/0.8 atm,
+#   analyzed ex situ by GC-MS and GC-FID"; Tp approximately 1020 C (open squares) versus 25 C (filled
+#   circles, plotted only where measured: hydrogen, ethylene, naphthalene, acenaphthylene). Atmospheric
+#   pressure; preheater = quartz pipe, 4 mm i.d., residence time in the heated pipe under 0.1 s (p. 2478).
+#   Sampled "from the preheater output". Error bars (one standard deviation of triplicate analyses) are
+#   drawn inside the markers, i.e. smaller than the marker (under about +-10%).
+# Acetylene is not among the species plotted (not reported in this figure).
+# How values were read: figure screenshot with log y axis calibrated from the 13 decade ticks
+#   (1e1 at px 5 down to 1e-11 at px 697, 57.67 px per decade, residuals under 1 px). Each value is the
+#   bounding-box center of the marker outline (squares 24 px tall); the overlapping ethylene circle and
+#   square were separated from a pixel map (circle center at px 97.8, square center at px 104.5).
+# Reading uncertainty: +-0.02 decade (about +-5%) on each value; +-10% for the overlapping hydrogen and
+#   ethylene markers.
+# Units: atm (partial pressure in a 1 atm mixture, so also about the mole fraction).
+species,nominal_mass_amu,Tp_C,partial_pressure_atm,reading_rel_uncertainty,notes
+hydrogen,2,25,0.79,0.10,circle and square coincide
+hydrogen,2,1020,0.79,0.10,circle and square coincide
+ethylene,28,25,0.25,0.10,feed nominally 0.2 atm
+ethylene,28,1020,0.19,0.10,
+methane,16,1020,0.0175,0.05,
+ethane,30,1020,0.0098,0.05,
+"1,3-butadiene",54,1020,0.0037,0.05,
+benzene,78,1020,0.0015,0.05,
+propene,42,1020,5.8e-4,0.05,
+propyne,40,1020,4.6e-4,0.05,
+pentane,72,1020,2.8e-4,0.05,
+but-1-en-3-yne (vinylacetylene),52,1020,1.45e-4,0.05,
+"1,2-butadiene",54,1020,4.2e-5,0.05,
+"1,3-butadiyne",50,1020,3.25e-5,0.05,
+"1,3-CPD",132,1020,1.8e-5,0.05,"axis label ""1,3-CPD (132)""; caption: 1,3-CPD = 1,3 cyclopentadiene (the 132 amu label matches its dimer)"
+naphthalene,128,25,1.45e-10,0.05,
+naphthalene,128,1020,3.2e-7,0.05,
+acenaphthylene,152,25,3.4e-11,0.05,
+acenaphthylene,152,1020,7.1e-9,0.05,
+acenaphthene,154,1020,1.2e-9,0.05,
+fluorene,166,1020,1.3e-9,0.05,
+phenanthrene,178,1020,7.0e-10,0.05,
+anthracene,178,1020,1.6e-10,0.05,
+fluoranthene,202,1020,4.5e-10,0.05,
+pyrene,202,1020,6.2e-10,0.05,
