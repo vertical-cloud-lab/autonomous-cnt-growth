@@ -403,6 +403,20 @@ Inputs, all cited above or in topic 7:
 - Replace the estimate with a plug-in power-logger measurement at 750, 900 and 1000 C (a cheap
   proof-of-concept test).
 
+### 3.9 TDK-Lambda Z+ datasheet: the 400 W stage supply proposed for G84 (full text)
+- TDK-Lambda. *Z+ programmable DC power supplies, 200 W, 400 W, 600 W and 800 W* datasheet, distributor
+  copy <https://static.rapidonline.com/pdf/515765_da_en_01.pdf> (4 pages; text read with pypdf 6.1.1).
+- p. 1, model table: "Z20-20 0 - 20 0 - 20 400 5 50 30 81 / 83" (0 to 20 V, 0 to 20 A, 400 W, efficiency
+  81 % at 100 VAC and 83 % at 200 VAC); the Z20-10 (200 W, in the BOM as G84) is 82 / 84 %.
+- p. 2: "Power Factor Correction - Complies with EN61000-3-2 Class A (0.99 typ)"; "Input Voltage /
+  Frequency (3) VAC 85-265VAC, 47-63Hz"; "Inrush Current A < 25A".
+- Not in this copy: the input current per power class. A web search summary attributes 5.25 A at
+  100 VAC and 2.57 A at 200 VAC for 400 W to TDK's newer Z+ low-voltage datasheet, but TDK's EMEA copy
+  returned "Access Denied" and Arrow's copy reset the connection, so that figure is **not verified**.
+- Derived (our arithmetic): 400 W / 0.81 / 0.99 / 100 V = 5.0 A at 100 VAC at full output, about 4.2 A at
+  120 VAC. The budget carries 5.5 A for the circuit check and an efficiency of 0.83 (0.78 to 0.86 in the
+  Monte Carlo), which covers the stated 81 %.
+
 ## 4. Heat loss from small substrate heaters in 1 atm H2 vs. vacuum (cold-wall CVD)
 
 **What the literature supports.** No source was found that reports the same cm-scale heater's power

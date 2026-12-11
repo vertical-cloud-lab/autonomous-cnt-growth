@@ -286,3 +286,9 @@ date,service,query_or_url,n_results_or_status,notes
 2026-12-11,dspace.mit.edu,https://dspace.mit.edu/server/api/core/bitstreams/181c845d-d9a9-4d4b-8a9e-f4040384b2ac/content (Hart 2006 PhD thesis; handle 1721.1/38257),1,TB A: full text; p.237 1x5 cm Si platform 800 C with 140 W; Fig 6-14 p.248 constant 4.87 A: Ar ~876 C vs Ar/H2 ~845 C vs He/H2 ~823 C; Fig 6-15a power vs T
 2026-12-11,ashrae-meteo.info,http://ashrae-meteo.info/v2.0/request_meteo_parametres.php (POST wmo=725724; ashrae_version=2017),BLOCKED,TB weather: retry over http; HTTP 429 again
 2026-12-11,websearch,Provo Utah ASHRAE 99.6% heating design temperature 0.4% cooling design dry bulb mean coincident wet bulb design standards,16,TB weather: only NCEI EWD PDFs and paywalled ASHRAE handbook/Std 169 pages; no open table with Provo/SLC ASHRAE values
+2026-12-11,websearch,TDK-Lambda Z+ 400W Z20-20 datasheet input current 100VAC,19,summary cites 5.25 A at 100 VAC for 400 W (Z+ LV datasheet V1 2022); not verified in the document
+2026-12-11,web-fetch,https://www.emea.lambda.tdk.com/fr/KB/Zplus-Shortform-Datasheet.pdf,BLOCKED,Akamai Access Denied (HTML instead of PDF)
+2026-12-11,web-fetch,https://static6.arrow.com/aropdfconversion/6ef72afb49672440a9e0bd7e8d1fd2bb8344cafa/zplus-shortform-datasheet.pdf,BLOCKED,HTTP/2 stream reset
+2026-12-11,web-fetch,https://static.rapidonline.com/pdf/515765_da_en_01.pdf,1,"Z+ 200-800 W datasheet: Z20-20 efficiency 81/83 %, PF 0.99, inrush < 25 A; no per-model input current"
+2026-12-11,web-fetch,https://www.us.lambda.tdk.com/products/programmable-power/z-plus.html,BLOCKED,403
+2026-12-11,edison,"4 literature tasks (queries.md), retry",BLOCKED,"403 at /auth/login again, 06:52 UTC; no task created"

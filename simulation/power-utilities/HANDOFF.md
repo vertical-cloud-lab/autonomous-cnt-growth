@@ -16,8 +16,10 @@ or BYU are for Sterling to send.
 - **Reason:** the stage model needs 12.9 A at 9.6 V (124 W DC) to hold a 750 C substrate in the growth gas
   (Ar 400, H2 200, C2H4 100 sccm), 13.8 A at 900 C, and 15.9 A at 900 C in He/H2
   ([`out/stage_heater_nominal.json`](out/stage_heater_nominal.json)). On the REQ-310 recipe the 10 A
-  supply stalls at 480 C. A 400 W unit is budgeted at 5.5 A input (twice the Z20-10-U's stated 2.76 A at
-  100 VAC; check the maker's figure), so circuit C2's nameplates sum to 11.0 A (16 A limit).
+  supply stalls at 480 C. TDK's Z+ datasheet lists the Z20-20 (0 to 20 V, 0 to 20 A, 400 W) at 81 %
+  efficiency at 100 VAC with a power factor of 0.99 ([`literature/sources.md`](literature/sources.md),
+  3.9), so at full output it draws about 5.0 A at 100 VAC and 4.2 A at 120 V. The budget carries 5.5 A,
+  and circuit C2's nameplates sum to 11.0 A (16 A limit).
 
 ## H2. Ask HeatWave about current, not only power (growth, draft only)
 
@@ -28,7 +30,10 @@ or BYU are for Sterling to send.
   your drawing lists at 1200 °C in vacuum. What is the button's maximum continuous current, and does a
   cooler element allow more?"
 - **Reason:** in 1 atm of gas the button runs cooler but at more current than any operating point on the
-  drawing; the leads, the 101470 connectors and the feedthrough pins (20 A) carry it. POC-302 measures it.
+  drawing. The 101470-03 connectors are rated 20 A (Run 10's
+  [`part_ratings_compiled.csv`](../validation-data/thermal/part_ratings_compiled.csv), HeatWave accessories
+  page 7.1.1) and the feedthrough's power pins 20 A, so the open question is the button's element. POC-302
+  measures it.
 
 ## H3. REQ-310 cycle: the purge-out sets the cool step (growth, safety; Rob and Sterling decide)
 

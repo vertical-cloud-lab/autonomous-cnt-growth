@@ -24,10 +24,13 @@ same scrubbing of e-mails, signed URLs and account fields before anything is wri
 
 - `submit` with `edison-client` 0.19.0 (Python 3.12.16): `403 Forbidden` from `/auth/login` for the first
   task; the script stopped before creating anything.
+- Retried at 06:52 UTC the same day: the same `403 Forbidden` from `/auth/login`; no task created.
 
-So the manual searches (OpenAlex, Semantic Scholar, Crossref, makers' datasheets, and blocked pages
-through the lab Pi) carried the literature step alone; see [`../sources.md`](../sources.md) and
-[`../search-log.csv`](../search-log.csv).
+So the manual searches (OpenAlex, Semantic Scholar, Crossref, OSTI, arXiv, web search and makers'
+datasheets) carried the literature step alone; see [`../sources.md`](../sources.md) and
+[`../search-log.csv`](../search-log.csv). The lab-browser route through the Pi was not used in this run:
+the pages that blocked the runner are marked BLOCKED in the search log for a later retry, and none of them
+holds a number the budget's decisions depend on.
 
 ## To run it
 
