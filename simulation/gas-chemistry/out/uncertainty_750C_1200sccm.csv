@@ -12,3 +12,6 @@ substrate zone 2 s (assumed),log10 factor,+0.90,+0.34,+0.45,+0.83,+0.38,+1.37
 "run 2 field v1.1, centerline",log10 factor,-0.59,-0.20,-0.36,-0.66,-0.34,-0.91
 "cell, run 2 3-D field: bands low",log10 factor,-0.24,-0.11,-0.13,-0.28,-0.13,-0.30
 "cell, run 2 3-D field: bands high",log10 factor,-0.18,-0.09,-0.09,-0.22,-0.10,-0.22
+"run 2 wall: 60 mm zone, Gaussian",log10 factor,-0.16,-0.06,-0.09,-0.18,-0.09,-0.24
+run 2 wall: 0.7 of rise at cap,log10 factor,+0.06,+0.01,+0.04,+0.05,+0.03,+0.10
+run 2 3-D: gravity on vs off,log10 factor,+0.01,+0.00,+0.00,+0.01,+0.00,+0.01

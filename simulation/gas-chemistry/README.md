@@ -76,11 +76,14 @@ treatment that changed forest growth in Meshot et al. (2009) and Plata et al. (2
 6. **Uncertainty at the nominal case** (1200 sccm, preheat 750 C), largest first:
    - mechanism: 20 to 40 times on methane, 130 to 3,300 times on benzene;
    - radial nonuniformity (run 2's centerline against its bulk): 3 times on methane, 5 to 6 on benzene;
-   - wall profile: 1.5 to 2.5 times;
+   - wall profile: 1.5 to 2.5 times (run 2's own bracket of the furnace wall beyond MTI's chart, carried
+     through the chemistry, gives 1.6 to 2.4 times);
    - the cell: run 2's 3-D field puts the gas at the catalyst at 0.6 to 0.7 times this model's nominal
      methane and 0.5 to 0.6 times its benzene (the nominal assumes 0.2 s at 750 C); see item 7;
    - MFC reference temperature: 1.1 to 1.4 times;
-   - heat-transfer coefficient: 10 % or less.
+   - heat-transfer coefficient: 10 % or less;
+   - run 2's mesh: 0.3 % or less; gravity in the horizontal tube (run 2's 3-D runs): +2 to +3 % on
+     methane and +3 to +4 % on benzene, under 10 % if run 2's 1.5 % longer hot time is added.
 
    At 900 C and above, the mechanism spread falls to 1.0 to 1.4 times on methane and about 4 times on
    benzene.
@@ -332,6 +335,26 @@ On it, 13 cases ran with CRECK (four readings each) and 7 with AramcoMech:
   and 0.15 to 0.19 times its benzene. A laminar tube therefore delivers a mixture of treatments, and
   the 750 C results are uncertain by that much until run 2's 3-D cell field shows how the streams mix
   before the substrate.
+- **Run 2's tube sensitivity runs** (`scripts/cfd_variants.py`,
+  [`out/cfd_rerun/tube_variants.csv`](out/cfd_rerun/tube_variants.csv); 1200 sccm, 750 C, three
+  mechanisms, reading A and the 0.2 s substrate zone). Each run 2 variant's mixing-cup temperature is
+  imposed, and each factor is taken against its own reference:
+
+  | Variant (run 2's file) | Against | Time within 50 K | CH4 | C2H2 | C4H6 | C6H6 |
+  |---|---|---|---|---|---|---|
+  | coarse / fine mesh | medium mesh | 1.000 / 1.000 | 1.001 to 1.002 / 1.000 | 1.001 / 1.000 | 1.001 / 1.000 | 1.002 to 1.003 / 0.999 to 1.000 |
+  | wall 0.3 of the rise at the end cap | 0.5 (medium) | 0.97 | 0.89 to 0.92 | 0.94 to 0.98 | 0.93 to 0.95 | 0.85 to 0.86 |
+  | wall 0.7 of the rise at the end cap | 0.5 (medium) | 1.09 | 1.13 to 1.19 | 1.03 to 1.08 | 1.07 to 1.10 | 1.22 to 1.25 |
+  | MTI's 60 mm uniform zone, Gaussian fall | 0.5 (medium) | 0.82 | 0.60 to 0.70 | 0.77 to 0.87 | 0.73 to 0.82 | 0.52 to 0.57 |
+  | 3-D tube, gravity on | 3-D, gravity off | 1.000 | 1.019 to 1.027 | 1.007 to 1.014 | 1.011 to 1.016 | 1.030 to 1.035 |
+
+  Ranges span CRECK, AramcoMech 3.0 and Norinaga. The medium-mesh run reproduces the `profiles.csv`
+  reading within 0.05 %. Run 2's wall bracket, from an independent conjugate model, matches this
+  folder's own (CRECK, methane: −0.16 / +0.06 decades against −0.15 / +0.10). Buoyancy barely changes
+  the mixing-cup temperature, so this plug flow does not see the 1.5 % longer hot time in run 2's age
+  field (its section 1.2); adding it at the scaling seen across the wall variants (methane about
+  t^1.5 to t^1.9, benzene about t^2.5) puts gravity's whole effect under 6 % on methane and under 10 %
+  on benzene. No variant changes a conclusion here.
 - Figure: [`out/figures/cfd_readings.png`](out/figures/cfd_readings.png).
 
 ### The cell, from run 2's 3-D field (`scripts/cell_exposure.py`, [`out/cell/`](out/cell/))
@@ -381,6 +404,8 @@ C4H4 45, C4H6 4,221, C6H6 40 ppm):
 | substrate zone 0.05 / 2 s (assumed) | −0.18 / +0.90 | −0.07 / +0.34 | −0.10 / +0.45 | −0.20 / +0.83 | −0.10 / +0.38 | −0.24 / +1.37 |
 | cell, run 2's 3-D field, bands low / high | −0.24 / −0.18 | −0.11 / −0.09 | −0.13 / −0.09 | −0.28 / −0.22 | −0.13 / −0.10 | −0.30 / −0.22 |
 | run 2 field v1.1, bulk / centerline | −0.11 / −0.59 | −0.05 / −0.20 | −0.06 / −0.36 | −0.13 / −0.66 | −0.06 / −0.34 | −0.16 / −0.91 |
+| run 2 wall beyond the chart: 60 mm Gaussian zone / 0.7 at the cap | −0.16 / +0.06 | −0.06 / +0.01 | −0.09 / +0.04 | −0.18 / +0.05 | −0.09 / +0.03 | −0.24 / +0.10 |
+| run 2 mesh (coarse, fine) / 3-D gravity on against off | 0.00 / +0.01 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / +0.01 | 0.00 / 0.00 | 0.00 / +0.01 |
 
 Figure: [`out/figures/uncertainty_750C.png`](out/figures/uncertainty_750C.png). The mechanism dominates
 at 750 C and shrinks above 850 C (sweep S1); measuring the gas removes it.
@@ -514,6 +539,7 @@ not committed; `scripts/animate.py` regenerates it.
 | `scripts/convergence.py` | step and tolerance study → `out/convergence.json` |
 | `scripts/sweeps.py` | S1 to S7 → `out/sweeps/` |
 | `scripts/cfd_rerun.py` | run 2's fields → `out/cfd_rerun/` |
+| `scripts/cfd_variants.py` | run 2's tube sensitivity runs (mesh, wall shape, gravity) → `out/cfd_rerun/tube_variants.*` |
 | `scripts/cell_exposure.py` | the cell's graded hot exposure from run 2's 3-D field → `out/cell/` |
 | `scripts/poc301_predictions.py` | predicted exit-gas samples for POC-301, three mechanisms → `out/poc301/` |
 | `scripts/dose.py` | published treatment range and hot-wall equivalence → `out/dose/` |
@@ -540,6 +566,7 @@ python norinaga_drop_check.py
 python convergence.py
 python sweeps.py --workers 3             # S1 to S7
 python cfd_rerun.py --workers 4          # needs simulation/cfd/out/profiles.csv
+python cfd_variants.py --workers 4       # needs simulation/cfd/tube/out/profile_byuA-1200sccm-750C-*.csv
 python cell_exposure.py --workers 4      # needs simulation/cfd/cell3d/out/summary_*.json
 python poc301_predictions.py --workers 4
 python dose.py --rerun
@@ -550,12 +577,13 @@ python figures.py
 cd ../../.. && python .claude/skills/provenance/scripts/manifest.py check simulation/gas-chemistry/out \
     --sources simulation/gas-chemistry/scripts simulation/gas-chemistry/literature/validation_data \
     simulation/cfd/out/profiles.csv simulation/cfd/cell3d/out/summary_base-m4.json \
-    simulation/cfd/cell3d/out/summary_purge200-m4.json
+    simulation/cfd/cell3d/out/summary_purge200-m4.json simulation/cfd/tube/out/profile_byuA-1200sccm-750C-*.csv
 ```
 
 - Ran here with Python 3.12.16, Cantera 3.2.0, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, pandas
   3.1.2 and imageio-ffmpeg 0.8.2 on the 4-vCPU runner, 2026-12-11.
-- Rerun `cfd_rerun.py`, then `figures.py`, when run 2 publishes a new version of `profiles.csv`.
+- Rerun `cfd_rerun.py`, then `figures.py`, when run 2 publishes a new version of `profiles.csv`, and
+  `cfd_variants.py` when it changes its tube sensitivity profiles.
 
 ## Open items
 

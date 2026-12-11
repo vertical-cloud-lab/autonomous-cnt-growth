@@ -105,9 +105,15 @@ Add a bullet:
   gas through the cell's mean time in each temperature band (base and 200 sccm purge cases;
   `out/cell/`). Parcel-by-parcel time-temperature histories through the cell, if run 2 can export
   them, would test the stirred-cell reading.
-- When run 2 publishes a new version of `profiles.csv` or the cell summaries, rerun
-  `scripts/cfd_rerun.py`, `scripts/cell_exposure.py` and `scripts/figures.py` here, or ask the next
-  gas-chemistry run to.
+- Run 2's tube sensitivity runs (1200 sccm, 750 C) are carried through the chemistry
+  (`scripts/cfd_variants.py`, `out/cfd_rerun/tube_variants.csv`), three mechanisms: its mesh moves
+  the species at the catalyst by 0.3 % or less; gravity in the 3-D tube adds 2 to 3 % to methane and 3
+  to 4 % to benzene (under 6 and 10 % with its 1.5 % longer hot time from the age field); its wall
+  bracket beyond MTI's chart gives 0.60 to 1.19 times the methane and 0.52 to 1.25 times the benzene,
+  matching this folder's own wall bracket. Nothing for run 2 to change.
+- When run 2 publishes a new version of `profiles.csv`, the cell summaries or the tube sensitivity
+  profiles, rerun `scripts/cfd_rerun.py`, `scripts/cell_exposure.py`, `scripts/cfd_variants.py` and
+  `scripts/figures.py` here, or ask the next gas-chemistry run to.
 - Neither model includes the thermal blocks inside the tube (19.5 mm diameter at ±140 mm,
   `cad/library/mti/OTF-1200X-S/part.yaml`). Please say whether the 3-D model will.
 
@@ -139,7 +145,8 @@ Entry to append (the provenance skill's format):
 >     data sets: Norinaga 2008 with its measured profile, Plata 2009, Nessim 2009 and Nakashio 1972.
 >   - Ran plug-flow chemistry with wall heat transfer along the CAD gas path (MTI chart wall profile),
 >     with convergence, sweeps (preheat, flow, H2, water, O2, substrate zone, MFC reference, recipes),
->     run 2's field (versions 0 and 1.1), an uncertainty budget and a sensitivity analysis.
+>     run 2's field (versions 0 and 1.1) and its mesh, wall-shape and gravity variants, an uncertainty
+>     budget and a sensitivity analysis.
 >   - Mapped Plata's measured preheater output onto this instrument's settings.
 > - **Found:**
 >   - The published thermal treatment (Plata 860 to 1040 C) lies in a 50 to 80 C window of this

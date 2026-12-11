@@ -230,6 +230,12 @@ def uncertainty_table():
             if r["mech"] == "creck" and r["t_pre"] == 750.0][0]
     rows += [("cell, run 2 3-D field: bands low", cell["cell_base_low"]),
              ("cell, run 2 3-D field: bands high", cell["cell_base_high"])]
+    # run 2's own tube sensitivity runs (cfd_variants.py): the pure factor against each run's reference
+    tv = json.loads((OUTD / "cfd_rerun" / "tube_variants.json").read_text())["summary_log10_factor"]["creck"]
+    rows += [(lbl, {k: base[k] * 10 ** tv[v][k] for k in keys})
+             for lbl, v in (("run 2 wall: 60 mm zone, Gaussian", "medium-gauss085"),
+                            ("run 2 wall: 0.7 of rise at cap", "medium-gcap07"),
+                            ("run 2 3-D: gravity on vs off", "3d-g1"))]
     out = [{"source": n, **{k: math.log10(x[k] / base[k]) for k in keys}} for n, x in rows]
     with open(OUTD / "uncertainty_750C_1200sccm.csv", "w", newline="") as f:
         w = csv.writer(f)
@@ -241,8 +247,8 @@ def uncertainty_table():
 
 def fig_uncertainty():
     out, keys, base = uncertainty_table()
-    fig, axs = plt.subplots(1, len(keys), figsize=(15, 4.6), sharey=True)
-    fig.subplots_adjust(left=0.19, right=0.99, top=0.80, bottom=0.12, wspace=0.08)
+    fig, axs = plt.subplots(1, len(keys), figsize=(15, 5.3), sharey=True)
+    fig.subplots_adjust(left=0.19, right=0.99, top=0.82, bottom=0.11, wspace=0.08)
     y = np.arange(len(out))[::-1]
     for ax, k in zip(axs, keys):
         v = [r[k] for r in out]
@@ -259,7 +265,7 @@ def fig_uncertainty():
     axs[0].set_yticklabels([r["source"] for r in out])
     fig.suptitle("What moves the prediction at the substrate (BYU feed, 1200 sccm, preheat 750 C; CRECK nominal = 0)",
                  x=0.01, ha="left", y=0.985, fontsize=12)
-    fig.text(0.01, 0.905, "Orange: the kinetic mechanism. Blue: inputs of this instrument's model. -1 = ten times lower.",
+    fig.text(0.01, 0.915, "Orange: the kinetic mechanism. Blue: inputs of this instrument's model. -1 = ten times lower.",
              fontsize=9, color=style.INK2)
     _save(fig, "uncertainty_750C.png")
 
