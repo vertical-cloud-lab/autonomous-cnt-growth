@@ -200,3 +200,54 @@ should cite or reuse these files rather than re-digitize the same figures:
     softest forests need the 0.25 mm punch or larger (0.83 mN or more).
   - These stresses come from five sources, mostly micropillars tested in an SEM. Run 6 should treat
     them as a range to cover, not as this instrument's forests.
+
+## H11. REQ-404: 10 ug holds at the growth peak; the stop and the first minute need more
+
+- **Targets:** `requirements/requirements.yaml`, REQ-404 (statement conditions and `source`), RISK-403,
+  and the POC-IS-02 plan.
+- **Change:**
+  - REQ-404: add "at constant total flow and gas composition, with the balance tared at the full
+    flow and a blank run (no catalyst, same gas program) subtracted".
+  - Add a note or a sub-requirement for the gas-switch transient: the offset when ethylene goes in at
+    constant total flow, and the time it takes to settle.
+  - POC-IS-02: measure three things with a dummy substrate at 750 C and about 650 sccm:
+    (a) the 1-sigma noise of 10 s averages over 10 min;
+    (b) the drift;
+    (c) the amplitude and settling time of the ethylene switch.
+- **Reason:** from [`growth/gravimetric_README.md`](growth/gravimetric_README.md) and its six
+  datasets (the gravimetric helper's extraction; the arithmetic below is agent-derived from the
+  digitized Bedewy 2011 Gompertz curve):
+  - Signal on 1 cm2, from the cold-wall forest of Bedewy 2011 (Fe/Al2O3, 775 C, C2H4/H2/He
+    120/310/180 sccm, the recipe closest to this instrument's):
+    - the largest 10 s gain is 133 ug, so 10 ug (1 sigma) gives a signal-to-noise ratio of about 13
+      at the peak rate;
+    - in the last 50 to 100 s before the plateau the gain is 4.5 to 7.7 ug per 10 s, below the noise.
+      The rate decay into termination (SQ-01) is then readable only from fits over 100 s or more:
+      with white noise, ten 10 s averages fix a slope to about 0.11 ug/s, against end rates of 0.45 to
+      0.77 ug/s;
+    - the first 30 s add only 51 ug and the first 60 s 227 ug.
+  - Noise evidence, all at lower flows than 650 sccm:
+    - laboratory thermobalances resolve 0.1 to 1 ug, with repeatability under 1 ug (Mettler XP1U
+      under 0.8 ug);
+    - Mettler states a blank-curve reproducibility better than +/-10 ug over a whole temperature
+      program at purge flows up to 200 mL/min;
+    - a hanging-sample thermobalance at 700 C in 200 N mL/min stayed within one 9.2 ug plot level
+      for 47 min, with a drift of about 0.2 ug/min (Martinez Hansen 2021, Fig. II-13).
+
+    No open source states a 1-sigma noise for 10 s averages near 650 sccm over a flat substrate,
+    which is why POC-IS-02 has to measure it.
+  - Offsets from gas and flow changes are 10 to 180 times the target:
+    - +1.77 mg going from 200 to 600 N mL/min of N2;
+    - +0.56 mg heating from 700 to 800 C at constant flow;
+    - dips of 0.1 to 0.8 mg when the reaction gas goes in at the same total flow, recovering in 0.5
+      to 1.2 min (Martinez Hansen 2021, Fig. II-13, Fig. IV-26, Table IV-17).
+
+    Both groups that report these tare at the full reaction flow before every run, and Chen 2013
+    subtracts a blank run. Such a dip would hide the first minute of growth, which in Bedewy's forest
+    is 0.23 mg/cm2.
+- **Suggestion (for Rob):**
+  - Keep 10 ug, but state the flow conditions above.
+  - Decide how the termination question will read the mass record: a fit over the last 100 s or
+    more, a larger sample (2 cm2 doubles the signal), or a 3 ug target.
+  - Treat the first minute after the ethylene switch as height-only (REQ-401 and REQ-405) unless
+    POC-IS-02 shows the switch transient settles below 10 ug within 10 s.
