@@ -75,11 +75,11 @@ fidelity:
       stated_mm: 35.5
       tol_mm: 0.05
       source: "AutomationDirect drawing FAZ-C20-2-NA-L.pdf (in FAZ-C20-2-NA-L.zip), side view: 1.40 [35.5], 35mm DIN RAIL"
-      measure: {value: 35.37}
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[0, -17.5, -0.5], [0, 18.0, -0.1]]}}
       note: >-
-        No primitive measures a gap between two sloping faces: 35.37 is the span between the two hook tips in the
-        model's outline, (17.91, -0.79) and (-17.46, -1.02), measured on the vendor STEP and simplified to 0.25 mm;
-        left failing rather than moved, because the drawing does not say which hook is short.
+        The seat between the two hooks. Issue 48: the simplified outline gave 35.37 (hook points at -17.2/-17.46 and
+        17.76/17.91); sections of the vendor STEP (sha256 above) at five places across the width all put the lower
+        hook's face at -17.5 (z 0 to -1.0) and the upper at 18.0 (z 0 to -0.2), and the outline now follows them.
     - name: pole pitch
       stated_mm: 17.7
       tol_mm: 0.05
