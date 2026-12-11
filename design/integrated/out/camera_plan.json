@@ -1,0 +1,4807 @@
+[
+ {
+  "kind": "step",
+  "label": "A1",
+  "az": 248.8,
+  "el": 34.0,
+  "dist_mm": 4619,
+  "center_mm": [
+   2085.0,
+   4570.3,
+   356.0
+  ],
+  "score": {
+   "score": 3.404,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.027,
+   "exposure": 0.5,
+   "motion": 1.0,
+   "turn": 0.0,
+   "az": 248.816,
+   "el": 34.0,
+   "r": 869.206
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A1 B70",
+  "parts": [
+   "frame"
+  ],
+  "mates": [
+   "room:floor"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {}
+ },
+ {
+  "kind": "step",
+  "label": "A2",
+  "az": 248.8,
+  "el": 34.0,
+  "dist_mm": 4219,
+  "center_mm": [
+   2085.0,
+   4570.3,
+   124.7
+  ],
+  "score": {
+   "score": 3.356,
+   "vp": 0.981,
+   "vm": 1.0,
+   "size": 0.029,
+   "exposure": 0.376,
+   "motion": 0.829,
+   "turn": 0.0,
+   "az": 248.816,
+   "el": 34.0,
+   "r": 793.904
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A2 A2",
+  "parts": [
+   "shelf"
+  ],
+  "mates": [
+   "g:frame"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {
+   "g:frame": 0.035
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A2 H73",
+  "parts": [
+   "shelf_screws"
+  ],
+  "mates": [
+   "g:frame",
+   "g:shelf"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:shelf"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:shelf": 0.091,
+   "g:frame": 0.038
+  }
+ },
+ {
+  "kind": "step",
+  "label": "A3",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 3957,
+  "center_mm": [
+   2009.9,
+   4579.3,
+   379.9
+  ],
+  "score": {
+   "score": 2.944,
+   "vp": 0.879,
+   "vm": 0.965,
+   "size": 0.012,
+   "exposure": 0.316,
+   "motion": 0.705,
+   "turn": 7.331,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 744.539
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A3 B72",
+  "parts": [
+   "controls_hangers"
+  ],
+  "mates": [
+   "g:frame"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:frame"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:frame": 0.129
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A3 B2",
+  "parts": [
+   "controls_box"
+  ],
+  "mates": [
+   "g:controls_hangers"
+  ],
+  "ghosted": [
+   "g:frame"
+  ],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {
+   "g:frame": 0.038
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A3 H73",
+  "parts": [
+   "controls_hanger_screws"
+  ],
+  "mates": [
+   "g:controls_box",
+   "g:controls_hangers"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:controls_box"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:controls_box": 0.292
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A3 B80 subpanel 13 x 9 in. (saginaw",
+  "az": 240.0,
+  "el": 15.0,
+  "dist_mm": 1067,
+  "center_mm": [
+   1570.0,
+   4821.7,
+   402.7
+  ],
+  "score": {
+   "score": 2.283,
+   "vp": 0.102,
+   "vm": 1.0,
+   "size": 0.116,
+   "exposure": 0.039,
+   "motion": 1.0,
+   "turn": 20.0,
+   "az": 240.0,
+   "el": 15.0,
+   "r": 200.845
+  },
+  "ghosted": [],
+  "cut": [
+   "g:controls_box"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A3 B80",
+  "parts": [
+   "controls_subpanel"
+  ],
+  "mates": [
+   "g:controls_box"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:controls_box"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:controls_box": 0.58
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A3 B81",
+  "parts": [
+   "controls_din"
+  ],
+  "mates": [
+   "g:controls_subpanel"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:controls_box"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:controls_box": 0.491
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A3 B7",
+  "parts": [
+   "contactors"
+  ],
+  "mates": [
+   "g:controls_din",
+   "g:controls_subpanel"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:controls_box"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:controls_box": 0.489,
+   "g:controls_din": 0.008
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A3 B82 breaker, 2-pole 20 a c curve",
+  "az": 240.0,
+  "el": 15.0,
+  "dist_mm": 409,
+  "center_mm": [
+   1517.5,
+   4781.4,
+   397.7
+  ],
+  "score": {
+   "score": 1.225,
+   "vp": 0.144,
+   "vm": 0.026,
+   "size": 0.117,
+   "exposure": 0.054,
+   "motion": 1.0,
+   "turn": 0.0,
+   "az": 240.0,
+   "el": 15.0,
+   "r": 76.892
+  },
+  "ghosted": [
+   "g:controls_din"
+  ],
+  "cut": [
+   "g:controls_box"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A3 B82",
+  "parts": [
+   "breakers"
+  ],
+  "mates": [
+   "g:controls_din",
+   "g:controls_subpanel"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:controls_box"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:controls_box": 0.392,
+   "g:controls_din": 0.024
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A3 B4",
+  "parts": [
+   "psu_24v"
+  ],
+  "mates": [
+   "g:breakers",
+   "g:controls_din",
+   "g:controls_subpanel"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:breakers",
+   "g:controls_box"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:controls_box": 0.496,
+   "g:breakers": 0.243,
+   "g:controls_din": 0.021
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A3 B84 feed-through terminal, dn-t12-a, pack of 100",
+  "az": 300.0,
+  "el": 15.0,
+  "dist_mm": 912,
+  "center_mm": [
+   1569.4,
+   4795.4,
+   395.0
+  ],
+  "score": {
+   "score": 1.066,
+   "vp": 0.117,
+   "vm": 0.152,
+   "size": 0.027,
+   "exposure": 0.131,
+   "motion": 1.0,
+   "turn": 57.758,
+   "az": 300.0,
+   "el": 15.0,
+   "r": 171.651
+  },
+  "ghosted": [
+   "g:breakers",
+   "g:contactors",
+   "g:controls_din"
+  ],
+  "cut": [
+   "g:controls_box"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A3 B84",
+  "parts": [
+   "terminal_blocks"
+  ],
+  "mates": [
+   "g:breakers",
+   "g:contactors",
+   "g:controls_din",
+   "g:controls_subpanel",
+   "g:psu_24v"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:controls_box"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:controls_box": 0.457,
+   "g:contactors": 0.054,
+   "g:breakers": 0.039,
+   "g:controls_din": 0.009
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A3 B5 over-temperature limit controller, omron e5cc-qx2asm-800",
+  "az": 330.0,
+  "el": 35.0,
+  "dist_mm": 647,
+  "center_mm": [
+   1570.0,
+   4578.0,
+   287.8
+  ],
+  "score": {
+   "score": 3.105,
+   "vp": 0.662,
+   "vm": 1.0,
+   "size": 0.042,
+   "exposure": 0.429,
+   "motion": 0.912,
+   "turn": 33.521,
+   "az": 330.0,
+   "el": 35.0,
+   "r": 121.731
+  },
+  "ghosted": [],
+  "cut": [
+   "g:controls_box"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A3 B5",
+  "parts": [
+   "limit_controllers"
+  ],
+  "mates": [
+   "g:controls_box"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:controls_box"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:controls_box": 0.268
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A3 B106 mounting adapter for the e5cc (in",
+  "az": 330.0,
+  "el": 35.0,
+  "dist_mm": 584,
+  "center_mm": [
+   1569.6,
+   4682.4,
+   287.8
+  ],
+  "score": {
+   "score": 2.233,
+   "vp": 0.15,
+   "vm": 1.0,
+   "size": 0.026,
+   "exposure": 0.104,
+   "motion": 0.912,
+   "turn": 0.0,
+   "az": 330.0,
+   "el": 35.0,
+   "r": 109.906
+  },
+  "ghosted": [],
+  "cut": [
+   "g:controls_box",
+   "g:limit_controllers"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A3 B106",
+  "parts": [
+   "limit_controller_adapters"
+  ],
+  "mates": [
+   "g:controls_box",
+   "g:limit_controllers"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:controls_box",
+   "g:limit_controllers"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:controls_box": 0.441,
+   "g:limit_controllers": 0.241
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A3 B1",
+  "parts": [
+   "pump"
+  ],
+  "mates": [
+   "g:shelf"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A3 B6 heater power supply, tdk-lambda z20-10-u",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 1185,
+  "center_mm": [
+   2305.0,
+   4482.0,
+   233.8
+  ],
+  "score": {
+   "score": 3.489,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.044,
+   "exposure": 0.328,
+   "motion": 0.819,
+   "turn": 0.0,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 222.94
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A3 B6",
+  "parts": [
+   "heater_supply"
+  ],
+  "mates": [
+   "g:shelf"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "A3 B3",
+  "parts": [
+   "daq"
+  ],
+  "mates": [
+   "g:shelf"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A3 H80 m4 x 10 button head, 18-8",
+  "az": 270.0,
+  "el": 35.0,
+  "dist_mm": 613,
+  "center_mm": [
+   2494.0,
+   4339.3,
+   188.1
+  ],
+  "score": {
+   "score": 2.827,
+   "vp": 0.806,
+   "vm": 1.0,
+   "size": 0.001,
+   "exposure": 0.413,
+   "motion": 0.819,
+   "turn": 24.481,
+   "az": 270.0,
+   "el": 35.0,
+   "r": 115.268
+  },
+  "ghosted": [],
+  "cut": [
+   "g:daq",
+   "g:shelf"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A3 H80",
+  "parts": [
+   "daq_screws"
+  ],
+  "mates": [
+   "g:daq",
+   "g:shelf"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:daq",
+   "g:shelf"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:daq": 0.183,
+   "g:shelf": 0.1
+  }
+ },
+ {
+  "kind": "step",
+  "label": "A4",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 4224,
+  "center_mm": [
+   2085.0,
+   4570.3,
+   688.0
+  ],
+  "score": {
+   "score": 3.004,
+   "vp": 0.835,
+   "vm": 0.846,
+   "size": 0.028,
+   "exposure": 0.442,
+   "motion": 0.819,
+   "turn": 0.0,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 794.776
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A4 B71",
+  "parts": [
+   "frame_top"
+  ],
+  "mates": [
+   "g:frame"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:frame"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:frame": 0.103
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A4 A3",
+  "parts": [
+   "deck"
+  ],
+  "mates": [
+   "g:frame",
+   "g:frame_top"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "A4 H74",
+  "parts": [
+   "deck_screws"
+  ],
+  "mates": [
+   "g:deck",
+   "g:frame_top"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:deck"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:deck": 0.226,
+   "g:frame_top": 0.019
+  }
+ },
+ {
+  "kind": "step",
+  "label": "A5",
+  "az": 60.0,
+  "el": 35.0,
+  "dist_mm": 2516,
+  "center_mm": [
+   1745.0,
+   4846.2,
+   991.3
+  ],
+  "score": {
+   "score": 2.811,
+   "vp": 0.884,
+   "vm": 0.803,
+   "size": 0.04,
+   "exposure": 0.425,
+   "motion": 0.705,
+   "turn": 110.0,
+   "az": 60.0,
+   "el": 35.0,
+   "r": 473.394
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A5 B74",
+  "parts": [
+   "gas_panel_posts"
+  ],
+  "mates": [
+   "g:deck"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {
+   "g:deck": 0.019
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A5 A4",
+  "parts": [
+   "gas_panel"
+  ],
+  "mates": [
+   "g:deck",
+   "g:frame",
+   "g:frame_top",
+   "g:gas_panel_posts"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "A5 H73",
+  "parts": [
+   "gas_panel_screws"
+  ],
+  "mates": [
+   "g:frame_top",
+   "g:gas_panel",
+   "g:gas_panel_posts"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:gas_panel"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:gas_panel": 0.218,
+   "g:frame_top": 0.021,
+   "g:gas_panel_posts": 0.02
+  }
+ },
+ {
+  "kind": "step",
+  "label": "A6",
+  "az": 300.0,
+  "el": 35.0,
+  "dist_mm": 2401,
+  "center_mm": [
+   2143.8,
+   4580.3,
+   844.7
+  ],
+  "score": {
+   "score": 2.987,
+   "vp": 1.0,
+   "vm": 0.996,
+   "size": 0.014,
+   "exposure": 0.359,
+   "motion": 0.819,
+   "turn": 90.373,
+   "az": 300.0,
+   "el": 35.0,
+   "r": 451.746
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A6 A5",
+  "parts": [
+   "cell_stand"
+  ],
+  "mates": [
+   "g:deck"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "A6 H75",
+  "parts": [
+   "cell_stand_screws"
+  ],
+  "mates": [
+   "g:cell_stand",
+   "g:deck"
+  ],
+  "ghosted": [
+   "g:frame_top"
+  ],
+  "cut": [
+   "g:cell_stand",
+   "g:deck"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:deck": 0.517,
+   "g:cell_stand": 0.47,
+   "g:frame_top": 0.2
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A6 A6",
+  "parts": [
+   "furnace_riser"
+  ],
+  "mates": [
+   "g:deck"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "A6 H76",
+  "parts": [
+   "furnace_riser_screws"
+  ],
+  "mates": [
+   "g:deck",
+   "g:frame_top",
+   "g:furnace_riser"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:furnace_riser"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:furnace_riser": 0.23,
+   "g:deck": 0.057
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A6 B75",
+  "parts": [
+   "furnace_shims"
+  ],
+  "mates": [
+   "g:furnace_riser"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {}
+ },
+ {
+  "kind": "step",
+  "label": "A7",
+  "az": 270.0,
+  "el": 35.0,
+  "dist_mm": 964,
+  "center_mm": [
+   2400.0,
+   4570.3,
+   1022.7
+  ],
+  "score": {
+   "score": 3.393,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.077,
+   "exposure": 0.244,
+   "motion": 0.819,
+   "turn": 24.481,
+   "az": 270.0,
+   "el": 35.0,
+   "r": 181.476
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A7 B8",
+  "parts": [
+   "cell_cross"
+  ],
+  "mates": [
+   "g:cell_stand"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {
+   "g:cell_stand": 0.034
+  }
+ },
+ {
+  "kind": "step",
+  "label": "A8",
+  "az": 270.0,
+  "el": 15.0,
+  "dist_mm": 1425,
+  "center_mm": [
+   2400.0,
+   4570.4,
+   754.8
+  ],
+  "score": {
+   "score": 2.507,
+   "vp": 0.61,
+   "vm": 0.932,
+   "size": 0.005,
+   "exposure": 0.263,
+   "motion": 0.966,
+   "turn": 20.0,
+   "az": 270.0,
+   "el": 15.0,
+   "r": 268.16
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A8 B10",
+  "parts": [
+   "stage_flange",
+   "stage_feedthrough_pins"
+  ],
+  "mates": [],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A8 B9 button heater, heatwave 102746-01, with its",
+  "az": 270.0,
+  "el": 15.0,
+  "dist_mm": 239,
+  "center_mm": [
+   2400.0,
+   4570.3,
+   591.0
+  ],
+  "score": {
+   "score": 3.269,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.018,
+   "exposure": 0.441,
+   "motion": 1.0,
+   "turn": 0.0,
+   "az": 270.0,
+   "el": 15.0,
+   "r": 45.0
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A8 B9",
+  "parts": [
+   "heater_body",
+   "heater_element",
+   "heater_leads"
+  ],
+  "mates": [],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "A8 B95",
+  "parts": [
+   "heater_tc",
+   "heater_tc_wires",
+   "heater_tc_extension"
+  ],
+  "mates": [
+   "g:heater_body",
+   "g:heater_element"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:heater_body"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:heater_body": 0.271,
+   "g:heater_element": 0.016
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A8 A49",
+  "parts": [
+   "stage_clamp_px",
+   "stage_clamp_mx"
+  ],
+  "mates": [
+   "g:heater_body",
+   "g:heater_leads",
+   "g:heater_tc",
+   "g:heater_tc_wires"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:heater_body"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:heater_body": 0.176,
+   "g:heater_tc": 0.057,
+   "g:heater_tc_wires": 0.01
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A8 H98",
+  "parts": [
+   "stage_screws"
+  ],
+  "mates": [
+   "g:heater_body",
+   "g:heater_leads",
+   "g:stage_clamp_mx",
+   "g:stage_clamp_px"
+  ],
+  "ghosted": [
+   "g:heater_tc",
+   "g:heater_tc_wires"
+  ],
+  "cut": [
+   "g:heater_body",
+   "g:stage_clamp_mx",
+   "g:stage_clamp_px"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:stage_clamp_px": 0.16,
+   "g:stage_clamp_mx": 0.106,
+   "g:heater_body": 0.103,
+   "g:heater_tc": 0.043,
+   "g:heater_tc_wires": 0.013
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A8 B96",
+  "parts": [
+   "heater_inline_connectors"
+  ],
+  "mates": [
+   "g:heater_leads",
+   "g:stage_screws"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:stage_screws": 0.014
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A8 A50",
+  "parts": [
+   "stage_shield_lower",
+   "stage_shield_upper"
+  ],
+  "mates": [
+   "g:heater_body",
+   "g:heater_leads",
+   "g:heater_tc",
+   "g:heater_tc_wires",
+   "g:stage_clamp_mx",
+   "g:stage_clamp_px",
+   "g:stage_screws"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:heater_body",
+   "g:stage_clamp_px"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:heater_body": 0.103,
+   "g:stage_clamp_px": 0.084,
+   "g:stage_clamp_mx": 0.079,
+   "g:stage_screws": 0.077,
+   "g:heater_tc": 0.031,
+   "g:heater_tc_wires": 0.009,
+   "g:heater_leads": 0.008
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A8 A48",
+  "parts": [
+   "stage_plate"
+  ],
+  "mates": [
+   "g:heater_body",
+   "g:heater_leads",
+   "g:heater_tc",
+   "g:heater_tc_wires",
+   "g:stage_clamp_mx",
+   "g:stage_clamp_px",
+   "g:stage_screws",
+   "g:stage_shield_lower"
+  ],
+  "ghosted": [
+   "g:stage_shield_upper"
+  ],
+  "cut": [
+   "g:heater_body",
+   "g:stage_clamp_mx",
+   "g:stage_screws"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:stage_screws": 0.108,
+   "g:stage_shield_upper": 0.104,
+   "g:stage_clamp_mx": 0.09,
+   "g:heater_body": 0.086,
+   "g:stage_clamp_px": 0.072,
+   "g:stage_shield_lower": 0.041,
+   "g:heater_tc": 0.024,
+   "g:heater_tc_wires": 0.014
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A8 A47 stage posts, 3 x 2.50 in.,",
+  "az": 210.0,
+  "el": 15.0,
+  "dist_mm": 279,
+  "center_mm": [
+   2399.9,
+   4573.6,
+   549.1
+  ],
+  "score": {
+   "score": 3.193,
+   "vp": 0.944,
+   "vm": 1.0,
+   "size": 0.033,
+   "exposure": 0.331,
+   "motion": 1.0,
+   "turn": 57.758,
+   "az": 210.0,
+   "el": 15.0,
+   "r": 52.44
+  },
+  "ghosted": [
+   "g:stage_flange",
+   "g:stage_screws",
+   "g:stage_shield_lower"
+  ],
+  "cut": [
+   "g:stage_plate"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A8 A47",
+  "parts": [
+   "stage_posts"
+  ],
+  "mates": [
+   "g:stage_flange",
+   "g:stage_plate",
+   "g:stage_screws",
+   "g:stage_shield_lower"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:stage_plate"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:stage_plate": 0.126,
+   "g:stage_shield_lower": 0.016,
+   "g:stage_screws": 0.016,
+   "g:stage_flange": 0.009
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A8 H100",
+  "parts": [
+   "stage_post_studs"
+  ],
+  "mates": [
+   "g:stage_flange",
+   "g:stage_posts"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:stage_flange",
+   "g:stage_posts"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:stage_flange": 0.15,
+   "g:stage_posts": 0.127
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A8 B97",
+  "parts": [
+   "heater_beads"
+  ],
+  "mates": [
+   "g:heater_tc_extension"
+  ],
+  "ghosted": [
+   "g:heater_inline_connectors",
+   "g:stage_posts"
+  ],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:stage_posts": 0.117,
+   "g:heater_inline_connectors": 0.041,
+   "g:heater_tc_extension": 0.012
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A8 B105",
+  "parts": [
+   "heater_power_wires"
+  ],
+  "mates": [
+   "g:heater_beads",
+   "g:heater_inline_connectors",
+   "g:heater_leads",
+   "g:heater_tc_extension"
+  ],
+  "ghosted": [
+   "g:stage_posts"
+  ],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:stage_posts": 0.253,
+   "g:heater_beads": 0.042,
+   "g:heater_inline_connectors": 0.023,
+   "g:heater_tc_extension": 0.02
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A8 B99",
+  "parts": [
+   "stage_contacts"
+  ],
+  "mates": [
+   "g:heater_power_wires",
+   "g:heater_tc_extension",
+   "g:stage_feedthrough_pins",
+   "g:stage_flange"
+  ],
+  "ghosted": [
+   "g:stage_post_studs",
+   "g:stage_posts"
+  ],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:stage_posts": 0.12,
+   "g:stage_flange": 0.054,
+   "g:stage_feedthrough_pins": 0.015,
+   "g:stage_post_studs": 0.01,
+   "g:heater_tc_extension": 0.009
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A8 B98",
+  "parts": [
+   "stage_connector"
+  ],
+  "mates": [
+   "g:heater_beads",
+   "g:heater_power_wires",
+   "g:heater_tc_extension",
+   "g:stage_contacts",
+   "g:stage_feedthrough_pins",
+   "g:stage_flange"
+  ],
+  "ghosted": [
+   "g:stage_post_studs",
+   "g:stage_posts"
+  ],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:stage_posts": 0.122,
+   "g:stage_contacts": 0.076,
+   "g:stage_flange": 0.048,
+   "g:heater_power_wires": 0.017,
+   "g:stage_post_studs": 0.013,
+   "g:stage_feedthrough_pins": 0.013,
+   "g:heater_beads": 0.009,
+   "g:heater_tc_extension": 0.009
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A8 B10",
+  "parts": [
+   "heater_body",
+   "heater_element",
+   "heater_leads",
+   "heater_tc",
+   "heater_tc_wires",
+   "heater_tc_extension",
+   "stage_clamp_px",
+   "stage_clamp_mx",
+   "stage_screws",
+   "heater_inline_connectors",
+   "stage_shield_lower",
+   "stage_shield_upper",
+   "stage_plate",
+   "stage_posts",
+   "stage_post_studs",
+   "heater_beads",
+   "heater_power_wires",
+   "stage_contacts",
+   "stage_connector",
+   "stage_flange",
+   "stage_feedthrough_pins"
+  ],
+  "mates": [
+   "g:cell_cross"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:cell_cross"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:cell_cross": 0.428
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A8 H2 bolt sets, 5/16-24 x 2 in.,",
+  "az": 270.0,
+  "el": 15.0,
+  "dist_mm": 432,
+  "center_mm": [
+   2399.6,
+   4570.6,
+   915.0
+  ],
+  "score": {
+   "score": 2.529,
+   "vp": 0.318,
+   "vm": 1.0,
+   "size": 0.044,
+   "exposure": 0.074,
+   "motion": 1.0,
+   "turn": 0.0,
+   "az": 270.0,
+   "el": 15.0,
+   "r": 81.262
+  },
+  "ghosted": [
+   "g:stage_connector",
+   "g:stage_contacts",
+   "g:stage_post_studs",
+   "g:stage_posts"
+  ],
+  "cut": [
+   "g:cell_cross",
+   "g:stage_flange"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A8 H2",
+  "parts": [
+   "hw_stage"
+  ],
+  "mates": [
+   "g:cell_cross",
+   "g:stage_flange"
+  ],
+  "ghosted": [
+   "g:stage_connector",
+   "g:stage_contacts",
+   "g:stage_post_studs",
+   "g:stage_posts"
+  ],
+  "cut": [
+   "g:cell_cross",
+   "g:stage_flange"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:cell_cross": 0.336,
+   "g:stage_flange": 0.19,
+   "g:stage_connector": 0.071,
+   "g:stage_posts": 0.059,
+   "g:stage_post_studs": 0.016,
+   "g:stage_contacts": 0.006
+  }
+ },
+ {
+  "kind": "step",
+  "label": "A9",
+  "az": 150.0,
+  "el": 35.0,
+  "dist_mm": 1044,
+  "center_mm": [
+   2400.1,
+   4610.7,
+   1126.5
+  ],
+  "score": {
+   "score": 2.19,
+   "vp": 0.701,
+   "vm": 0.661,
+   "size": 0.015,
+   "exposure": 0.277,
+   "motion": 0.819,
+   "turn": 99.491,
+   "az": 150.0,
+   "el": 35.0,
+   "r": 196.393
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A9 B12",
+  "parts": [
+   "viewport_flange",
+   "viewport_glass"
+  ],
+  "mates": [
+   "g:cell_cross"
+  ],
+  "ghosted": [
+   "g:gas_panel_posts"
+  ],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {
+   "g:cell_cross": 0.016,
+   "g:gas_panel_posts": 0.016
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A9 G1",
+  "parts": [
+   "top_reducer"
+  ],
+  "mates": [
+   "g:cell_cross"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {
+   "g:cell_cross": 0.008
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A9 G2",
+  "parts": [
+   "top_nipple"
+  ],
+  "mates": [
+   "g:top_reducer"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A9 G3 blank, 2.75 in. cf, lesker f0275x000n",
+  "az": 150.0,
+  "el": 35.0,
+  "dist_mm": 445,
+  "center_mm": [
+   2400.0,
+   4570.3,
+   1332.6
+  ],
+  "score": {
+   "score": 3.239,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.029,
+   "exposure": 0.243,
+   "motion": 0.819,
+   "turn": 0.0,
+   "az": 150.0,
+   "el": 35.0,
+   "r": 83.771
+  },
+  "ghosted": [
+   "g:top_nipple"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A9 G3",
+  "parts": [
+   "top_blank"
+  ],
+  "mates": [
+   "g:top_nipple"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:top_nipple": 0.011
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A9 H3 copper gaskets, 2.75 in. cf, lesker",
+  "az": 150.0,
+  "el": 35.0,
+  "dist_mm": 1029,
+  "center_mm": [
+   2399.9,
+   4611.8,
+   1128.1
+  ],
+  "score": {
+   "score": 2.595,
+   "vp": 0.453,
+   "vm": 0.992,
+   "size": 0.022,
+   "exposure": 0.175,
+   "motion": 1.0,
+   "turn": 0.0,
+   "az": 150.0,
+   "el": 35.0,
+   "r": 193.674
+  },
+  "ghosted": [
+   "g:gas_panel_posts",
+   "g:top_blank"
+  ],
+  "cut": [
+   "g:cell_cross",
+   "g:top_nipple",
+   "g:top_reducer",
+   "g:viewport_flange"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A9 H3",
+  "parts": [
+   "hw_top"
+  ],
+  "mates": [
+   "g:cell_cross",
+   "g:top_blank",
+   "g:top_nipple",
+   "g:top_reducer",
+   "g:viewport_flange"
+  ],
+  "ghosted": [
+   "g:gas_panel_posts"
+  ],
+  "cut": [
+   "g:cell_cross",
+   "g:top_nipple",
+   "g:top_reducer",
+   "g:viewport_flange"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:top_nipple": 0.11,
+   "g:cell_cross": 0.108,
+   "g:top_reducer": 0.104,
+   "g:viewport_flange": 0.089,
+   "g:top_blank": 0.049,
+   "g:gas_panel_posts": 0.014
+  }
+ },
+ {
+  "kind": "step",
+  "label": "A10",
+  "az": 90.0,
+  "el": 35.0,
+  "dist_mm": 925,
+  "center_mm": [
+   2400.0,
+   4570.3,
+   1022.8
+  ],
+  "score": {
+   "score": 2.209,
+   "vp": 0.394,
+   "vm": 0.935,
+   "size": 0.014,
+   "exposure": 0.128,
+   "motion": 1.0,
+   "turn": 48.356,
+   "az": 90.0,
+   "el": 35.0,
+   "r": 174.031
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A10 G4",
+  "parts": [
+   "inlet_adapter"
+  ],
+  "mates": [
+   "g:cell_cross",
+   "g:cell_stand"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:cell_cross"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:cell_cross": 0.39
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A10 G5",
+  "parts": [
+   "exhaust_adapter"
+  ],
+  "mates": [
+   "g:cell_cross",
+   "g:cell_stand"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:cell_cross"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:cell_cross": 0.385,
+   "g:cell_stand": 0.008
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A10 H2 bolt sets, 5/16-24 x 2 in.,",
+  "az": 90.0,
+  "el": 35.0,
+  "dist_mm": 831,
+  "center_mm": [
+   2400.9,
+   4569.5,
+   1022.8
+  ],
+  "score": {
+   "score": 2.4,
+   "vp": 0.318,
+   "vm": 1.0,
+   "size": 0.025,
+   "exposure": 0.089,
+   "motion": 1.0,
+   "turn": 0.0,
+   "az": 90.0,
+   "el": 35.0,
+   "r": 156.373
+  },
+  "ghosted": [],
+  "cut": [
+   "g:cell_cross",
+   "g:exhaust_adapter",
+   "g:inlet_adapter"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A10 H2",
+  "parts": [
+   "hw_ports"
+  ],
+  "mates": [
+   "g:cell_cross",
+   "g:exhaust_adapter",
+   "g:inlet_adapter"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:cell_cross",
+   "g:exhaust_adapter",
+   "g:inlet_adapter"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:cell_cross": 0.303,
+   "g:exhaust_adapter": 0.109,
+   "g:inlet_adapter": 0.085
+  }
+ },
+ {
+  "kind": "step",
+  "label": "A11",
+  "az": 60.0,
+  "el": 35.0,
+  "dist_mm": 452,
+  "center_mm": [
+   2400.0,
+   4570.3,
+   1029.3
+  ],
+  "score": {
+   "score": 2.727,
+   "vp": 0.447,
+   "vm": 1.0,
+   "size": 0.085,
+   "exposure": 0.098,
+   "motion": 1.0,
+   "turn": 24.481,
+   "az": 60.0,
+   "el": 35.0,
+   "r": 84.966
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A11 B13",
+  "parts": [
+   "cooling_coil"
+  ],
+  "mates": [
+   "g:cell_cross"
+  ],
+  "ghosted": [
+   "g:hw_top",
+   "g:viewport_flange"
+  ],
+  "cut": [
+   "g:cell_cross"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:cell_cross": 0.344,
+   "g:hw_top": 0.046,
+   "g:viewport_flange": 0.039
+  }
+ },
+ {
+  "kind": "step",
+  "label": "A12",
+  "az": 90.0,
+  "el": 15.0,
+  "dist_mm": 319,
+  "center_mm": [
+   2400.0,
+   4570.3,
+   1011.8
+  ],
+  "score": {
+   "score": 2.679,
+   "vp": 1.0,
+   "vm": 0.903,
+   "size": 0.006,
+   "exposure": 0.313,
+   "motion": 0.259,
+   "turn": 33.521,
+   "az": 90.0,
+   "el": 15.0,
+   "r": 60.0
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A12 A7",
+  "parts": [
+   "carrier"
+  ],
+  "mates": [
+   "g:heater_body",
+   "g:heater_element",
+   "g:heater_tc",
+   "g:heater_tc_wires"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:heater_body"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:heater_body": 0.088,
+   "g:heater_element": 0.014
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A12 B15 si wafer, 100 mm (coupons 20",
+  "az": 90.0,
+  "el": 15.0,
+  "dist_mm": 239,
+  "center_mm": [
+   2400.0,
+   4558.3,
+   1009.8
+  ],
+  "score": {
+   "score": 2.877,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.004,
+   "exposure": 0.323,
+   "motion": 0.259,
+   "turn": 0.0,
+   "az": 90.0,
+   "el": 15.0,
+   "r": 45.0
+  },
+  "ghosted": [
+   "g:heater_body"
+  ],
+  "cut": [
+   "g:carrier"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A12 B15",
+  "parts": [
+   "substrate"
+  ],
+  "mates": [
+   "g:carrier",
+   "g:heater_body",
+   "g:heater_element"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:carrier"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:carrier": 0.218,
+   "g:heater_body": 0.05
+  }
+ },
+ {
+  "kind": "step",
+  "label": "A13",
+  "az": 150.0,
+  "el": 35.0,
+  "dist_mm": 1314,
+  "center_mm": [
+   2408.8,
+   4388.3,
+   1170.4
+  ],
+  "score": {
+   "score": 2.566,
+   "vp": 0.652,
+   "vm": 0.942,
+   "size": 0.02,
+   "exposure": 0.19,
+   "motion": 0.912,
+   "turn": 53.515,
+   "az": 150.0,
+   "el": 35.0,
+   "r": 247.219
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A13 G6",
+  "parts": [
+   "gate_adapter"
+  ],
+  "mates": [
+   "g:cell_cross"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:cell_cross"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:cell_cross": 0.431
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A13 H5 centering ring, iso63, lesker qf63-savr",
+  "az": 210.0,
+  "el": 35.0,
+  "dist_mm": 547,
+  "center_mm": [
+   2399.1,
+   4420.3,
+   1022.6
+  ],
+  "score": {
+   "score": 2.777,
+   "vp": 0.521,
+   "vm": 1.0,
+   "size": 0.045,
+   "exposure": 0.174,
+   "motion": 1.0,
+   "turn": 48.356,
+   "az": 210.0,
+   "el": 35.0,
+   "r": 102.94
+  },
+  "ghosted": [],
+  "cut": [
+   "g:cell_cross",
+   "g:gate_adapter"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A13 H5",
+  "parts": [
+   "gate_ring",
+   "hw_gate"
+  ],
+  "mates": [
+   "g:cell_cross",
+   "g:gate_adapter"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:cell_cross",
+   "g:gate_adapter"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:gate_adapter": 0.271,
+   "g:cell_cross": 0.11
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A13 H6",
+  "parts": [
+   "gate_claws"
+  ],
+  "mates": [
+   "g:gate_adapter",
+   "g:gate_ring"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:gate_adapter",
+   "g:gate_ring"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:gate_adapter": 0.179,
+   "g:gate_ring": 0.123
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A13 B16",
+  "parts": [
+   "gate_valve",
+   "gate_valve_gate"
+  ],
+  "mates": [
+   "g:gate_claws",
+   "g:gate_ring"
+  ],
+  "ghosted": [
+   "g:gate_adapter"
+  ],
+  "cut": [
+   "g:gate_ring"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:gate_adapter": 0.391,
+   "g:gate_ring": 0.176,
+   "g:gate_claws": 0.078
+  }
+ },
+ {
+  "kind": "step",
+  "label": "A14",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 2618,
+  "center_mm": [
+   1963.0,
+   4581.8,
+   940.2
+  ],
+  "score": {
+   "score": 2.515,
+   "vp": 0.75,
+   "vm": 0.697,
+   "size": 0.023,
+   "exposure": 0.397,
+   "motion": 0.819,
+   "turn": 70.793,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 492.582
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "close-up",
+  "label": "A14 G7 tube coupling, kf40 to 1 in.",
+  "az": 150.0,
+  "el": 35.0,
+  "dist_mm": 469,
+  "center_mm": [
+   2161.9,
+   4570.3,
+   1022.6
+  ],
+  "score": {
+   "score": 3.278,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.026,
+   "exposure": 0.331,
+   "motion": 0.705,
+   "turn": 0.0,
+   "az": 150.0,
+   "el": 35.0,
+   "r": 88.283
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A14 G7",
+  "parts": [
+   "tube_seal"
+  ],
+  "mates": [],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "A14 H9",
+  "parts": [
+   "hw_inlet_kf"
+  ],
+  "mates": [
+   "g:inlet_adapter",
+   "g:tube_seal"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:tube_seal"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:tube_seal": 0.302,
+   "g:inlet_adapter": 0.036
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A14 B17",
+  "parts": [
+   "furnace",
+   "furnace_chamber",
+   "furnace_lid"
+  ],
+  "mates": [
+   "g:furnace_shims"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "A14 B18",
+  "parts": [
+   "preheat_tube"
+  ],
+  "mates": [
+   "g:furnace_chamber",
+   "g:furnace_lid",
+   "g:tube_seal"
+  ],
+  "ghosted": [
+   "g:cell_cross",
+   "g:hw_inlet_kf",
+   "g:hw_ports",
+   "g:inlet_adapter"
+  ],
+  "cut": [
+   "g:furnace_lid",
+   "g:tube_seal"
+  ],
+  "shot": "step",
+  "hidden_by": {
+   "g:furnace_lid": 0.268,
+   "g:tube_seal": 0.084,
+   "g:cell_cross": 0.046,
+   "g:inlet_adapter": 0.044,
+   "g:furnace_chamber": 0.034,
+   "g:hw_ports": 0.02,
+   "g:hw_inlet_kf": 0.017
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A14 G8 tube coupling, kf25 to 1 in.",
+  "az": 270.0,
+  "el": 35.0,
+  "dist_mm": 549,
+  "center_mm": [
+   1539.7,
+   4570.3,
+   1022.7
+  ],
+  "score": {
+   "score": 3.051,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.023,
+   "exposure": 0.133,
+   "motion": 1.0,
+   "turn": 24.481,
+   "az": 270.0,
+   "el": 35.0,
+   "r": 103.373
+  },
+  "ghosted": [],
+  "cut": [
+   "g:preheat_tube"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A14 G8",
+  "parts": [
+   "inlet_cap"
+  ],
+  "mates": [
+   "g:preheat_tube"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:preheat_tube"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:preheat_tube": 0.196
+  }
+ },
+ {
+  "kind": "step",
+  "label": "A15",
+  "az": 0.0,
+  "el": 35.0,
+  "dist_mm": 2664,
+  "center_mm": [
+   2672.8,
+   4608.1,
+   733.7
+  ],
+  "score": {
+   "score": 2.8,
+   "vp": 0.908,
+   "vm": 0.95,
+   "size": 0.005,
+   "exposure": 0.383,
+   "motion": 1.0,
+   "turn": 90.373,
+   "az": 0.0,
+   "el": 35.0,
+   "r": 501.281
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "close-up",
+  "label": "A15 G10 cross, kf40 6-way (exhaust), lesker qf40-150-6x",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 825,
+  "center_mm": [
+   2683.4,
+   4570.3,
+   1022.7
+  ],
+  "score": {
+   "score": 3.341,
+   "vp": 0.937,
+   "vm": 0.937,
+   "size": 0.039,
+   "exposure": 0.336,
+   "motion": 0.912,
+   "turn": 0.0,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 155.201
+  },
+  "ghosted": [
+   "g:exhaust_adapter",
+   "g:gate_valve"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A15 G10",
+  "parts": [
+   "exhaust_cross"
+  ],
+  "mates": [],
+  "ghosted": [
+   "g:exhaust_adapter",
+   "g:gate_valve"
+  ],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:gate_valve": 0.043,
+   "g:exhaust_adapter": 0.017
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A15 B19 convection gauge, kf40, lesker kjl275808",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 605,
+  "center_mm": [
+   2623.8,
+   4551.3,
+   1187.5
+  ],
+  "score": {
+   "score": 3.321,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.025,
+   "exposure": 0.408,
+   "motion": 0.819,
+   "turn": 0.0,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 113.879
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A15 B19",
+  "parts": [
+   "pressure_gauge"
+  ],
+  "mates": [],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A15 G22 blank, kf40, lesker qf40-150-sb",
+  "az": 240.0,
+  "el": -10.0,
+  "dist_mm": 420,
+  "center_mm": [
+   2623.4,
+   4523.7,
+   951.2
+  ],
+  "score": {
+   "score": 2.795,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.007,
+   "exposure": 0.376,
+   "motion": 0.522,
+   "turn": 45.0,
+   "az": 240.0,
+   "el": -10.0,
+   "r": 78.989
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A15 G22",
+  "parts": [
+   "exhaust_blank"
+  ],
+  "mates": [],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A15 B35 nw40 mounting flange for the hygrometer,",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 371,
+  "center_mm": [
+   2623.2,
+   4443.1,
+   1022.6
+  ],
+  "score": {
+   "score": 3.202,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.027,
+   "exposure": 0.428,
+   "motion": 0.705,
+   "turn": 45.0,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 69.788
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A15 B35",
+  "parts": [
+   "hygrometer_flange"
+  ],
+  "mates": [],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A15 B22 hygrometer, vaisala dmt153 (dmt153a2aa1a1a0a0n)",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 696,
+  "center_mm": [
+   2623.4,
+   4390.6,
+   1022.7
+  ],
+  "score": {
+   "score": 2.952,
+   "vp": 0.926,
+   "vm": 1.0,
+   "size": 0.01,
+   "exposure": 0.251,
+   "motion": 0.705,
+   "turn": 0.0,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 130.991
+  },
+  "ghosted": [],
+  "cut": [
+   "g:hygrometer_flange"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A15 B22",
+  "parts": [
+   "hygrometer"
+  ],
+  "mates": [
+   "g:hygrometer_flange"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:hygrometer_flange"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:hygrometer_flange": 0.116
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A15 G12",
+  "parts": [
+   "vent_reducer"
+  ],
+  "mates": [],
+  "ghosted": [
+   "g:exhaust_cross",
+   "g:gate_valve"
+  ],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:exhaust_cross": 0.397,
+   "g:gate_valve": 0.209
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A15 G13 vent valve, kf25, 24 v dc,",
+  "az": 210.0,
+  "el": 35.0,
+  "dist_mm": 898,
+  "center_mm": [
+   2623.4,
+   4820.4,
+   1040.4
+  ],
+  "score": {
+   "score": 3.397,
+   "vp": 0.991,
+   "vm": 0.991,
+   "size": 0.044,
+   "exposure": 0.292,
+   "motion": 0.912,
+   "turn": 24.481,
+   "az": 210.0,
+   "el": 35.0,
+   "r": 168.994
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A15 G13",
+  "parts": [
+   "vent_valve"
+  ],
+  "mates": [],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "A15 G12",
+  "parts": [
+   "vent_reducer_2"
+  ],
+  "mates": [],
+  "ghosted": [
+   "g:vent_valve"
+  ],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:vent_valve": 0.191
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A15 G21",
+  "parts": [
+   "vent_check_valve"
+  ],
+  "mates": [],
+  "ghosted": [
+   "g:cell_cross",
+   "g:hw_top",
+   "g:top_reducer",
+   "g:vent_reducer_2",
+   "g:viewport_flange"
+  ],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:cell_cross": 0.251,
+   "g:viewport_flange": 0.164,
+   "g:hw_top": 0.145,
+   "g:vent_reducer_2": 0.12,
+   "g:top_reducer": 0.033
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A15 B20 angle valve, kf40, pneumatic, normally closed,",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 827,
+  "center_mm": [
+   2804.9,
+   4570.4,
+   1057.6
+  ],
+  "score": {
+   "score": 3.506,
+   "vp": 0.99,
+   "vm": 0.99,
+   "size": 0.054,
+   "exposure": 0.339,
+   "motion": 0.912,
+   "turn": 24.481,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 155.56
+  },
+  "ghosted": [
+   "g:exhaust_cross"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A15 B20",
+  "parts": [
+   "pump_valve"
+  ],
+  "mates": [],
+  "ghosted": [
+   "g:exhaust_cross"
+  ],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:exhaust_cross": 0.006
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A15 B21 pilot solenoid, 3-way, 24 v dc,",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 371,
+  "center_mm": [
+   2725.3,
+   4688.7,
+   778.2
+  ],
+  "score": {
+   "score": 3.376,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.032,
+   "exposure": 0.336,
+   "motion": 0.819,
+   "turn": 0.0,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 69.859
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A15 B21",
+  "parts": [
+   "pump_valve_solenoid"
+  ],
+  "mates": [
+   "g:deck"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A15 G12 reducing nipple, kf40 to kf25, lesker",
+  "az": 270.0,
+  "el": -10.0,
+  "dist_mm": 467,
+  "center_mm": [
+   2810.6,
+   4570.2,
+   932.2
+  ],
+  "score": {
+   "score": 3.014,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.016,
+   "exposure": 0.376,
+   "motion": 1.0,
+   "turn": 53.2,
+   "az": 270.0,
+   "el": -10.0,
+   "r": 87.82
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A15 G12",
+  "parts": [
+   "drop_reducer"
+  ],
+  "mates": [],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A15 G20 reducing nipple, kf25 to kf16, lesker",
+  "az": 270.0,
+  "el": 35.0,
+  "dist_mm": 365,
+  "center_mm": [
+   2649.0,
+   4630.7,
+   335.7
+  ],
+  "score": {
+   "score": 3.257,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.024,
+   "exposure": 0.356,
+   "motion": 1.0,
+   "turn": 45.0,
+   "az": 270.0,
+   "el": 35.0,
+   "r": 68.603
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A15 G20",
+  "parts": [
+   "pump_reducer"
+  ],
+  "mates": [],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "A15 G11",
+  "parts": [
+   "exhaust_line"
+  ],
+  "mates": [],
+  "ghosted": [
+   "g:deck",
+   "g:drop_reducer",
+   "g:frame_top"
+  ],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {
+   "g:frame_top": 0.075,
+   "g:deck": 0.03,
+   "g:drop_reducer": 0.013
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A15 H9 centering ring, kf40, lesker qf40-150-srv",
+  "az": 300.0,
+  "el": 15.0,
+  "dist_mm": 599,
+  "center_mm": [
+   2605.1,
+   4553.5,
+   1022.7
+  ],
+  "score": {
+   "score": 2.828,
+   "vp": 0.73,
+   "vm": 0.955,
+   "size": 0.062,
+   "exposure": 0.094,
+   "motion": 1.0,
+   "turn": 57.039,
+   "az": 300.0,
+   "el": 15.0,
+   "r": 112.785
+  },
+  "ghosted": [
+   "g:exhaust_adapter",
+   "g:exhaust_blank",
+   "g:hygrometer",
+   "g:pressure_gauge"
+  ],
+  "cut": [
+   "g:exhaust_cross",
+   "g:hygrometer_flange"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A15 H9",
+  "parts": [
+   "hw_exhaust_kf"
+  ],
+  "mates": [
+   "g:exhaust_adapter",
+   "g:exhaust_blank",
+   "g:exhaust_cross",
+   "g:hygrometer_flange",
+   "g:pressure_gauge"
+  ],
+  "ghosted": [
+   "g:hygrometer"
+  ],
+  "cut": [
+   "g:exhaust_cross",
+   "g:hygrometer_flange"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:exhaust_cross": 0.184,
+   "g:hygrometer_flange": 0.124,
+   "g:hygrometer": 0.059,
+   "g:pressure_gauge": 0.044,
+   "g:exhaust_adapter": 0.011,
+   "g:exhaust_blank": 0.011
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A15 H7",
+  "parts": [
+   "hw_vent_kf"
+  ],
+  "mates": [
+   "g:exhaust_cross",
+   "g:vent_check_valve",
+   "g:vent_reducer",
+   "g:vent_reducer_2",
+   "g:vent_valve"
+  ],
+  "ghosted": [
+   "g:pump_valve"
+  ],
+  "cut": [
+   "g:exhaust_cross",
+   "g:vent_reducer_2"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:exhaust_cross": 0.241,
+   "g:pump_valve": 0.167,
+   "g:vent_reducer_2": 0.082,
+   "g:vent_valve": 0.065,
+   "g:vent_reducer": 0.064,
+   "g:vent_check_valve": 0.019
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A15 H10 centering ring, kf25, lesker qf25-100-srv",
+  "az": 270.0,
+  "el": 15.0,
+  "dist_mm": 2143,
+  "center_mm": [
+   2686.5,
+   4597.8,
+   679.5
+  ],
+  "score": {
+   "score": 2.833,
+   "vp": 0.828,
+   "vm": 1.0,
+   "size": 0.004,
+   "exposure": 0.31,
+   "motion": 1.0,
+   "turn": 28.955,
+   "az": 270.0,
+   "el": 15.0,
+   "r": 403.201
+  },
+  "ghosted": [
+   "g:drop_reducer",
+   "g:exhaust_cross",
+   "g:exhaust_line",
+   "g:pump",
+   "g:pump_reducer",
+   "g:pump_valve"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A15 H10",
+  "parts": [
+   "hw_drop_kf"
+  ],
+  "mates": [
+   "g:drop_reducer",
+   "g:exhaust_cross",
+   "g:exhaust_line",
+   "g:pump",
+   "g:pump_reducer",
+   "g:pump_valve"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:pump_valve": 0.075,
+   "g:drop_reducer": 0.046,
+   "g:exhaust_line": 0.039,
+   "g:pump_reducer": 0.026,
+   "g:exhaust_cross": 0.016,
+   "g:pump": 0.009
+  }
+ },
+ {
+  "kind": "step",
+  "label": "A16",
+  "az": 270.0,
+  "el": 15.0,
+  "dist_mm": 1444,
+  "center_mm": [
+   1592.5,
+   4800.6,
+   1103.0
+  ],
+  "score": {
+   "score": 2.921,
+   "vp": 0.998,
+   "vm": 0.998,
+   "size": 0.005,
+   "exposure": 0.416,
+   "motion": 0.966,
+   "turn": 81.463,
+   "az": 270.0,
+   "el": 15.0,
+   "r": 271.781
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A16 A41",
+  "parts": [
+   "gas_spacers"
+  ],
+  "mates": [
+   "g:gas_panel"
+  ],
+  "ghosted": [
+   "g:preheat_tube"
+  ],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {
+   "g:preheat_tube": 0.01
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A16 B29 purge valve, no, swagelok 6lvv-dps4-o (v7)",
+  "az": 210.0,
+  "el": 15.0,
+  "dist_mm": 551,
+  "center_mm": [
+   1742.0,
+   4821.3,
+   996.9
+  ],
+  "score": {
+   "score": 3.119,
+   "vp": 1.0,
+   "vm": 0.999,
+   "size": 0.023,
+   "exposure": 0.311,
+   "motion": 0.966,
+   "turn": 57.758,
+   "az": 210.0,
+   "el": 15.0,
+   "r": 103.767
+  },
+  "ghosted": [
+   "g:gas_spacers"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A16 B29",
+  "parts": [
+   "gas_valves_no"
+  ],
+  "mates": [
+   "g:gas_spacers"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_spacers": 0.03
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A16 B28",
+  "parts": [
+   "gas_valves"
+  ],
+  "mates": [
+   "g:gas_spacers"
+  ],
+  "ghosted": [
+   "g:inlet_cap"
+  ],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {
+   "g:inlet_cap": 0.005
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A16 B92",
+  "parts": [
+   "gas_valves_sw"
+  ],
+  "mates": [
+   "g:gas_spacers"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "A16 A44",
+  "parts": [
+   "gas_spacers_mfc"
+  ],
+  "mates": [
+   "g:gas_panel"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A16 B23 mfc, c2h4, 1 slpm, alicat mc",
+  "az": 330.0,
+  "el": 15.0,
+  "dist_mm": 641,
+  "center_mm": [
+   1442.9,
+   4807.7,
+   1149.3
+  ],
+  "score": {
+   "score": 3.262,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.04,
+   "exposure": 0.292,
+   "motion": 0.966,
+   "turn": 57.758,
+   "az": 330.0,
+   "el": 15.0,
+   "r": 120.686
+  },
+  "ghosted": [
+   "g:gas_spacers_mfc"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A16 B23",
+  "parts": [
+   "mfc_c2h4"
+  ],
+  "mates": [
+   "g:gas_spacers_mfc"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_spacers_mfc": 0.011
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A16 B24",
+  "parts": [
+   "mfc_h2"
+  ],
+  "mates": [
+   "g:gas_spacers_mfc"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_spacers_mfc": 0.012
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A16 B25 mfc, ar, 2 slpm, alicat mc",
+  "az": 210.0,
+  "el": 15.0,
+  "dist_mm": 641,
+  "center_mm": [
+   1682.9,
+   4807.7,
+   1083.9
+  ],
+  "score": {
+   "score": 3.107,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.04,
+   "exposure": 0.278,
+   "motion": 0.966,
+   "turn": 113.548,
+   "az": 210.0,
+   "el": 15.0,
+   "r": 120.672
+  },
+  "ghosted": [
+   "g:gas_spacers_mfc",
+   "g:mfc_h2"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A16 B25",
+  "parts": [
+   "mfc_ar"
+  ],
+  "mates": [
+   "g:gas_spacers_mfc"
+  ],
+  "ghosted": [
+   "g:mfc_h2"
+  ],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:mfc_h2": 0.014,
+   "g:gas_spacers_mfc": 0.005
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A16 B26",
+  "parts": [
+   "mfc_he"
+  ],
+  "mates": [
+   "g:gas_spacers_mfc"
+  ],
+  "ghosted": [
+   "g:mfc_h2"
+  ],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:mfc_h2": 0.164
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A16 B27",
+  "parts": [
+   "mfc_o2mix"
+  ],
+  "mates": [
+   "g:gas_spacers_mfc"
+  ],
+  "ghosted": [
+   "g:mfc_c2h4",
+   "g:mfc_h2"
+  ],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:mfc_h2": 0.486,
+   "g:mfc_c2h4": 0.076
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A16 H91 screw, 8-32 x 7/8 in. socket",
+  "az": 150.0,
+  "el": 35.0,
+  "dist_mm": 907,
+  "center_mm": [
+   1562.9,
+   4925.2,
+   1041.4
+  ],
+  "score": {
+   "score": 2.62,
+   "vp": 0.721,
+   "vm": 1.0,
+   "size": 0.003,
+   "exposure": 0.273,
+   "motion": 0.912,
+   "turn": 57.039,
+   "az": 150.0,
+   "el": 35.0,
+   "r": 170.741
+  },
+  "ghosted": [
+   "g:gas_panel_posts",
+   "g:mfc_c2h4",
+   "g:mfc_h2"
+  ],
+  "cut": [
+   "g:gas_panel",
+   "g:gas_spacers_mfc"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A16 H91",
+  "parts": [
+   "screws_832"
+  ],
+  "mates": [
+   "g:gas_panel",
+   "g:gas_spacers_mfc",
+   "g:mfc_ar",
+   "g:mfc_c2h4",
+   "g:mfc_h2",
+   "g:mfc_he",
+   "g:mfc_o2mix"
+  ],
+  "ghosted": [
+   "g:gas_panel_posts"
+  ],
+  "cut": [
+   "g:gas_panel",
+   "g:gas_spacers_mfc"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_panel": 0.302,
+   "g:gas_spacers_mfc": 0.084,
+   "g:mfc_c2h4": 0.013,
+   "g:gas_panel_posts": 0.01,
+   "g:mfc_h2": 0.006
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A16 A45",
+  "parts": [
+   "gas_spacers_hv"
+  ],
+  "mates": [
+   "g:gas_panel"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "A16 B93",
+  "parts": [
+   "gas_manual_valves"
+  ],
+  "mates": [
+   "g:gas_spacers_hv"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A16 A42 metering-valve bracket, 5052 channel",
+  "az": 270.0,
+  "el": 15.0,
+  "dist_mm": 357,
+  "center_mm": [
+   1739.3,
+   4849.7,
+   1116.2
+  ],
+  "score": {
+   "score": 3.314,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.024,
+   "exposure": 0.463,
+   "motion": 0.966,
+   "turn": 0.0,
+   "az": 270.0,
+   "el": 15.0,
+   "r": 67.218
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A16 A42",
+  "parts": [
+   "gas_brackets"
+  ],
+  "mates": [
+   "g:gas_panel"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "A16 H95",
+  "parts": [
+   "nuts_m5"
+  ],
+  "mates": [
+   "g:gas_brackets",
+   "g:gas_panel"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:gas_brackets"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_brackets": 0.288
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A16 H93 screw, m5 x 16 mm socket",
+  "az": 180.0,
+  "el": 35.0,
+  "dist_mm": 239,
+  "center_mm": [
+   1745.5,
+   4892.1,
+   1080.2
+  ],
+  "score": {
+   "score": 2.471,
+   "vp": 0.651,
+   "vm": 1.0,
+   "size": 0.009,
+   "exposure": 0.18,
+   "motion": 1.0,
+   "turn": 81.463,
+   "az": 180.0,
+   "el": 35.0,
+   "r": 45.0
+  },
+  "ghosted": [
+   "g:nuts_m5"
+  ],
+  "cut": [
+   "g:gas_brackets",
+   "g:gas_panel"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A16 H93",
+  "parts": [
+   "screws_m5x16"
+  ],
+  "mates": [
+   "g:gas_brackets",
+   "g:gas_panel",
+   "g:nuts_m5"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:gas_brackets",
+   "g:gas_panel"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_panel": 0.353,
+   "g:gas_brackets": 0.182,
+   "g:nuts_m5": 0.059
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A16 B94",
+  "parts": [
+   "gas_metering_valve"
+  ],
+  "mates": [
+   "g:gas_brackets"
+  ],
+  "ghosted": [
+   "g:gas_panel"
+  ],
+  "cut": [
+   "g:gas_brackets"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_panel": 0.537,
+   "g:gas_brackets": 0.362
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A16 H90 screw, m5 x 20 mm socket",
+  "az": 150.0,
+  "el": 35.0,
+  "dist_mm": 1357,
+  "center_mm": [
+   1591.4,
+   4926.9,
+   1102.7
+  ],
+  "score": {
+   "score": 2.83,
+   "vp": 0.793,
+   "vm": 1.0,
+   "size": 0.006,
+   "exposure": 0.294,
+   "motion": 0.912,
+   "turn": 24.481,
+   "az": 150.0,
+   "el": 35.0,
+   "r": 255.402
+  },
+  "ghosted": [
+   "g:gas_manual_valves",
+   "g:gas_panel_posts",
+   "g:gas_spacers",
+   "g:gas_spacers_hv"
+  ],
+  "cut": [
+   "g:gas_panel"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A16 H90",
+  "parts": [
+   "screws_m5x20"
+  ],
+  "mates": [
+   "g:gas_manual_valves",
+   "g:gas_panel",
+   "g:gas_spacers",
+   "g:gas_spacers_hv",
+   "g:gas_valves",
+   "g:gas_valves_no",
+   "g:gas_valves_sw"
+  ],
+  "ghosted": [
+   "g:gas_panel_posts"
+  ],
+  "cut": [
+   "g:gas_panel"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_panel": 0.359,
+   "g:gas_spacers_hv": 0.056,
+   "g:gas_spacers": 0.034,
+   "g:gas_manual_valves": 0.011,
+   "g:gas_panel_posts": 0.009
+  }
+ },
+ {
+  "kind": "step",
+  "label": "A17",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 2174,
+  "center_mm": [
+   1582.2,
+   4699.0,
+   1050.3
+  ],
+  "score": {
+   "score": 3.01,
+   "vp": 0.978,
+   "vm": 0.95,
+   "size": 0.004,
+   "exposure": 0.484,
+   "motion": 1.0,
+   "turn": 29.236,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 409.143
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "close-up",
+  "label": "A17 A43 vent bulkhead angle and v9 bracket,",
+  "az": 210.0,
+  "el": 35.0,
+  "dist_mm": 679,
+  "center_mm": [
+   1515.2,
+   4710.9,
+   740.1
+  ],
+  "score": {
+   "score": 3.175,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.021,
+   "exposure": 0.432,
+   "motion": 0.912,
+   "turn": 53.515,
+   "az": 210.0,
+   "el": 35.0,
+   "r": 127.738
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A17 A43",
+  "parts": [
+   "gas_brackets_deck"
+  ],
+  "mates": [
+   "g:deck"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A17 G17 bulkhead union, swagelok ss-400-61 (vent outlet)",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 239,
+  "center_mm": [
+   1481.7,
+   4780.4,
+   742.6
+  ],
+  "score": {
+   "score": 2.921,
+   "vp": 0.77,
+   "vm": 1.0,
+   "size": 0.031,
+   "exposure": 0.151,
+   "motion": 1.0,
+   "turn": 24.481,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 45.0
+  },
+  "ghosted": [],
+  "cut": [
+   "g:gas_brackets_deck"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A17 G17",
+  "parts": [
+   "gas_bulkhead"
+  ],
+  "mates": [
+   "g:gas_brackets_deck"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:gas_brackets_deck"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_brackets_deck": 0.154
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A17 A46 v8 base plate, 6061 (on the",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 350,
+  "center_mm": [
+   1622.9,
+   4710.6,
+   767.6
+  ],
+  "score": {
+   "score": 3.323,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.025,
+   "exposure": 0.368,
+   "motion": 0.819,
+   "turn": 0.0,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 65.847
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A17 A46",
+  "parts": [
+   "gas_spacers_deck"
+  ],
+  "mates": [
+   "g:deck"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A17 B90 run valve, nc, swagelok 6lvv-dps4-c (v8)",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 594,
+  "center_mm": [
+   1623.0,
+   4710.6,
+   831.7
+  ],
+  "score": {
+   "score": 3.168,
+   "vp": 0.992,
+   "vm": 1.0,
+   "size": 0.018,
+   "exposure": 0.28,
+   "motion": 0.819,
+   "turn": 0.0,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 111.767
+  },
+  "ghosted": [
+   "g:gas_spacers_deck",
+   "g:inlet_cap"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A17 B90",
+  "parts": [
+   "gas_valves_deck"
+  ],
+  "mates": [
+   "g:gas_spacers_deck"
+  ],
+  "ghosted": [
+   "g:inlet_cap"
+  ],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_spacers_deck": 0.024,
+   "g:inlet_cap": 0.011
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A17 H96",
+  "parts": [
+   "screws_m5x8"
+  ],
+  "mates": [
+   "g:deck",
+   "g:gas_spacers_deck",
+   "g:gas_valves_deck"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:gas_spacers_deck",
+   "g:gas_valves_deck"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_valves_deck": 0.41,
+   "g:gas_spacers_deck": 0.2
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A17 H97",
+  "parts": [
+   "screws_m5x16_deck"
+  ],
+  "mates": [
+   "g:deck",
+   "g:gas_spacers_deck"
+  ],
+  "ghosted": [
+   "g:gas_valves_deck"
+  ],
+  "cut": [
+   "g:gas_spacers_deck"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_spacers_deck": 0.241,
+   "g:gas_valves_deck": 0.079,
+   "g:deck": 0.07
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A17 B91",
+  "parts": [
+   "gas_valves_no_deck"
+  ],
+  "mates": [
+   "g:deck",
+   "g:gas_brackets_deck"
+  ],
+  "ghosted": [
+   "g:gas_valves_deck"
+  ],
+  "cut": [
+   "g:gas_brackets_deck"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_valves_deck": 0.28,
+   "g:gas_brackets_deck": 0.273
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A17 H92",
+  "parts": [
+   "screws_m5x18"
+  ],
+  "mates": [
+   "g:gas_brackets_deck",
+   "g:gas_valves_no_deck"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:gas_brackets_deck"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_brackets_deck": 0.261,
+   "g:gas_valves_no_deck": 0.034
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A17 H94 screw, m5 x 12 mm socket",
+  "az": 210.0,
+  "el": 35.0,
+  "dist_mm": 533,
+  "center_mm": [
+   1516.2,
+   4771.5,
+   782.9
+  ],
+  "score": {
+   "score": 2.906,
+   "vp": 0.867,
+   "vm": 0.998,
+   "size": 0.003,
+   "exposure": 0.384,
+   "motion": 0.819,
+   "turn": 24.481,
+   "az": 210.0,
+   "el": 35.0,
+   "r": 100.245
+  },
+  "ghosted": [
+   "g:deck",
+   "g:gas_bulkhead"
+  ],
+  "cut": [
+   "g:gas_brackets_deck"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A17 H94",
+  "parts": [
+   "screws_m5x12_deck"
+  ],
+  "mates": [
+   "g:deck",
+   "g:gas_brackets_deck"
+  ],
+  "ghosted": [
+   "g:gas_bulkhead"
+  ],
+  "cut": [
+   "g:gas_brackets_deck"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_brackets_deck": 0.214,
+   "g:deck": 0.055,
+   "g:gas_bulkhead": 0.006
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A17 G16 male connector, 1/4 in. tube x",
+  "az": 240.0,
+  "el": -10.0,
+  "dist_mm": 881,
+  "center_mm": [
+   1563.3,
+   4849.5,
+   1056.6
+  ],
+  "score": {
+   "score": 2.637,
+   "vp": 0.813,
+   "vm": 1.0,
+   "size": 0.011,
+   "exposure": 0.229,
+   "motion": 1.0,
+   "turn": 53.2,
+   "az": 240.0,
+   "el": -10.0,
+   "r": 165.813
+  },
+  "ghosted": [
+   "g:mfc_ar",
+   "g:mfc_c2h4"
+  ],
+  "cut": [
+   "g:mfc_h2",
+   "g:mfc_he",
+   "g:mfc_o2mix"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "A17 G16",
+  "parts": [
+   "gas_mfc_connectors"
+  ],
+  "mates": [
+   "g:mfc_ar",
+   "g:mfc_c2h4",
+   "g:mfc_h2",
+   "g:mfc_he",
+   "g:mfc_o2mix"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:mfc_h2",
+   "g:mfc_he",
+   "g:mfc_o2mix"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:mfc_he": 0.119,
+   "g:mfc_h2": 0.088,
+   "g:mfc_o2mix": 0.083,
+   "g:mfc_c2h4": 0.071,
+   "g:mfc_ar": 0.059
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A17 G19",
+  "parts": [
+   "gas_filters"
+  ],
+  "mates": [],
+  "ghosted": [
+   "g:gas_manual_valves"
+  ],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {
+   "g:gas_manual_valves": 0.017
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A17 G18",
+  "parts": [
+   "gas_check_valves"
+  ],
+  "mates": [],
+  "ghosted": [
+   "g:gas_valves",
+   "g:gas_valves_sw"
+  ],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {
+   "g:gas_valves_sw": 0.028,
+   "g:gas_valves": 0.011
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A17 G15 union tee, swagelok ss-400-3 (header, ar",
+  "az": 270.0,
+  "el": 35.0,
+  "dist_mm": 1083,
+  "center_mm": [
+   1593.0,
+   4850.3,
+   993.5
+  ],
+  "score": {
+   "score": 3.121,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.005,
+   "exposure": 0.478,
+   "motion": 1.0,
+   "turn": 24.481,
+   "az": 270.0,
+   "el": 35.0,
+   "r": 203.729
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A17 G15",
+  "parts": [
+   "gas_tees"
+  ],
+  "mates": [],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A17 G41 union cross, swagelok ss-400-4 (header)",
+  "az": 270.0,
+  "el": 35.0,
+  "dist_mm": 239,
+  "center_mm": [
+   1623.0,
+   4850.3,
+   834.7
+  ],
+  "score": {
+   "score": 3.444,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.047,
+   "exposure": 0.217,
+   "motion": 1.0,
+   "turn": 0.0,
+   "az": 270.0,
+   "el": 35.0,
+   "r": 45.0
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A17 G41",
+  "parts": [
+   "gas_cross"
+  ],
+  "mates": [],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "A17 G40 union tee, swagelok ss-400-3 (run/vent split,",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 534,
+  "center_mm": [
+   1623.0,
+   4710.6,
+   742.7
+  ],
+  "score": {
+   "score": 3.177,
+   "vp": 0.988,
+   "vm": 0.988,
+   "size": 0.014,
+   "exposure": 0.346,
+   "motion": 1.0,
+   "turn": 24.481,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 100.546
+  },
+  "ghosted": [
+   "g:gas_valves_deck"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A17 G40",
+  "parts": [
+   "gas_tees_deck"
+  ],
+  "mates": [],
+  "ghosted": [
+   "g:gas_valves_deck"
+  ],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_valves_deck": 0.009
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "A17 G42 kf25 to 1/4 in. tube adapter,",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 239,
+  "center_mm": [
+   1623.4,
+   4570.6,
+   950.1
+  ],
+  "score": {
+   "score": 3.487,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.04,
+   "exposure": 0.317,
+   "motion": 1.0,
+   "turn": 0.0,
+   "az": 240.0,
+   "el": 35.0,
+   "r": 45.0
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "A17 G42",
+  "parts": [
+   "gas_kf_adapter"
+  ],
+  "mates": [],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "A17 G43",
+  "parts": [
+   "gas_kf_ring"
+  ],
+  "mates": [
+   "g:gas_kf_adapter"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_kf_adapter": 0.021
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A17 G44",
+  "parts": [
+   "gas_kf_clamp"
+  ],
+  "mates": [
+   "g:gas_kf_adapter",
+   "g:gas_kf_ring"
+  ],
+  "ghosted": [],
+  "cut": [
+   "g:gas_kf_adapter",
+   "g:gas_kf_ring"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "g:gas_kf_ring": 0.185,
+   "g:gas_kf_adapter": 0.088
+  }
+ },
+ {
+  "kind": "move",
+  "label": "A17 G14",
+  "parts": [
+   "gas_lines"
+  ],
+  "mates": [
+   "g:gas_bulkhead",
+   "g:gas_check_valves",
+   "g:gas_cross",
+   "g:gas_filters",
+   "g:gas_kf_adapter",
+   "g:gas_manual_valves",
+   "g:gas_metering_valve",
+   "g:gas_mfc_connectors",
+   "g:gas_tees",
+   "g:gas_tees_deck",
+   "g:gas_valves",
+   "g:gas_valves_deck",
+   "g:gas_valves_no",
+   "g:gas_valves_no_deck",
+   "g:gas_valves_sw"
+  ],
+  "ghosted": [
+   "g:gas_brackets",
+   "g:gas_brackets_deck",
+   "g:inlet_cap",
+   "g:mfc_ar",
+   "g:mfc_c2h4",
+   "g:mfc_h2",
+   "g:mfc_o2mix"
+  ],
+  "cut": [],
+  "shot": "step",
+  "hidden_by": {
+   "g:gas_valves_sw": 0.026,
+   "g:gas_manual_valves": 0.022,
+   "g:inlet_cap": 0.017,
+   "g:gas_filters": 0.016,
+   "g:mfc_ar": 0.016,
+   "g:mfc_o2mix": 0.013,
+   "g:mfc_h2": 0.011,
+   "g:gas_valves": 0.01
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "B-optics shelf shelf",
+  "az": 150.0,
+  "el": 35.0,
+  "dist_mm": 677,
+  "center_mm": [
+   2399.9,
+   4840.5,
+   771.4
+  ],
+  "score": {
+   "score": 3.229,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.068,
+   "exposure": 0.195,
+   "motion": 0.819,
+   "turn": 67.671,
+   "az": 150.0,
+   "el": 35.0,
+   "r": 127.457
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "B-optics shelf",
+  "parts": [
+   "optics_shelf"
+  ],
+  "mates": [
+   "g:deck",
+   "g:deck_screws"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "B-optics C17 C16 C25",
+  "parts": [
+   "base_cam",
+   "post_holder_cam",
+   "base_screw_cam",
+   "deck_screw_cam_1",
+   "deck_screw_cam_2"
+  ],
+  "mates": [
+   "g:deck",
+   "g:deck_screws",
+   "o:optics_shelf"
+  ],
+  "ghosted": [],
+  "cut": [
+   "o:optics_shelf"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "o:optics_shelf": 0.085
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "B-optics C8 C8",
+  "az": 150.0,
+  "el": 35.0,
+  "dist_mm": 670,
+  "center_mm": [
+   2400.0,
+   4889.3,
+   937.1
+  ],
+  "score": {
+   "score": 2.618,
+   "vp": 0.689,
+   "vm": 1.0,
+   "size": 0.008,
+   "exposure": 0.157,
+   "motion": 0.819,
+   "turn": 0.0,
+   "az": 150.0,
+   "el": 35.0,
+   "r": 126.004
+  },
+  "ghosted": [],
+  "cut": [
+   "o:post_holder_cam"
+  ]
+ },
+ {
+  "kind": "move",
+  "label": "B-optics C8",
+  "parts": [
+   "post_cam"
+  ],
+  "mates": [
+   "o:post_holder_cam"
+  ],
+  "ghosted": [],
+  "cut": [
+   "o:post_holder_cam"
+  ],
+  "shot": "close",
+  "hidden_by": {
+   "o:post_holder_cam": 0.414
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "B-optics C2 C2",
+  "az": 150.0,
+  "el": 35.0,
+  "dist_mm": 773,
+  "center_mm": [
+   2400.0,
+   4850.4,
+   1048.4
+  ],
+  "score": {
+   "score": 3.329,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.04,
+   "exposure": 0.221,
+   "motion": 0.819,
+   "turn": 0.0,
+   "az": 150.0,
+   "el": 35.0,
+   "r": 145.538
+  },
+  "ghosted": [
+   "o:post_cam"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "B-optics C2",
+  "parts": [
+   "telecentric_lens",
+   "camera",
+   "filter_cell",
+   "bandpass_filter",
+   "kg3_filter",
+   "retaining_ring",
+   "lens_clamp",
+   "lens_clamp_caps",
+   "clamp_setscrew"
+  ],
+  "mates": [
+   "o:post_cam"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "o:post_cam": 0.064
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "B-mech riser riser",
+  "az": 240.0,
+  "el": 15.0,
+  "dist_mm": 1865,
+  "center_mm": [
+   3012.7,
+   562.8,
+   870.1
+  ],
+  "score": {
+   "score": 3.363,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.071,
+   "exposure": 0.205,
+   "motion": 0.966,
+   "turn": 19.529,
+   "az": 240.0,
+   "el": 15.0,
+   "r": 350.89
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "B-mech riser",
+  "parts": [
+   "riser"
+  ],
+  "mates": [
+   "st:isolation_table"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "move",
+  "label": "B-mech M station",
+  "parts": [
+   "atline_base",
+   "iso_feet",
+   "screw_specimen_riser_1",
+   "screw_specimen_riser_2",
+   "specimen_riser",
+   "kinematic_base",
+   "screw_kb_base",
+   "atline_punch",
+   "atline_tip_holder",
+   "atline_flag",
+   "atline_load_cell_1n",
+   "screw_cell_atline",
+   "atline_cell_bracket",
+   "screw_piezo_tip",
+   "atline_piezo",
+   "atline_z_stage",
+   "atline_arm",
+   "screw_piezo_base",
+   "screw_arm_1",
+   "screw_arm_2",
+   "screw_arm_3",
+   "screw_arm_4",
+   "screw_stage_1",
+   "screw_stage_2",
+   "screw_stage_3",
+   "screw_stage_4",
+   "screw_stage_5",
+   "screw_stage_6",
+   "screw_stage_7",
+   "screw_stage_8",
+   "atline_laser_sensor",
+   "laser_bracket",
+   "screw_laser_1",
+   "screw_laser_2",
+   "screw_laser_bracket_1",
+   "screw_laser_bracket_2",
+   "screw_atline_column_1",
+   "screw_atline_column_2",
+   "screw_atline_column_3",
+   "screw_atline_column_4",
+   "atline_column",
+   "atline_lens",
+   "atline_camera",
+   "screw_camera_mount_1",
+   "screw_camera_mount_2",
+   "camera_mount",
+   "screw_camera",
+   "screw_lens_mount_1",
+   "screw_lens_mount_2",
+   "lens_mount",
+   "screw_lens_clamp",
+   "atline_collimator",
+   "atline_backlight",
+   "screw_backlight_mount_1",
+   "screw_backlight_mount_2",
+   "backlight_mount",
+   "backlight_cap",
+   "screw_backlight_cap_1",
+   "screw_backlight_cap_2",
+   "bend_fixture",
+   "bend_rollers",
+   "bend_foil",
+   "forest_bend"
+  ],
+  "mates": [
+   "riser"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {
+   "riser": 0.039
+  }
+ },
+ {
+  "kind": "close-up",
+  "label": "B-dma850 DMA 850 (M91, option) DMA 850 (M91, option)",
+  "az": 240.0,
+  "el": 15.0,
+  "dist_mm": 4451,
+  "center_mm": [
+   2149.8,
+   301.9,
+   715.1
+  ],
+  "score": {
+   "score": 3.295,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.09,
+   "exposure": 0.146,
+   "motion": 0.966,
+   "turn": 19.529,
+   "az": 240.0,
+   "el": 15.0,
+   "r": 837.573
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "B-dma850 DMA 850 (M91, option)",
+  "parts": [
+   "dma850:00",
+   "dma850:01",
+   "dma850:02",
+   "dma850:03",
+   "dma850:04",
+   "dma850:05",
+   "dma850:06",
+   "dma850:07",
+   "dma850:08",
+   "dma850:09",
+   "dma850:10",
+   "dma850:11"
+  ],
+  "mates": [
+   "room:floor"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "B-panel Safety and control panel Safety and control panel",
+  "az": 235.0,
+  "el": 34.0,
+  "dist_mm": 2863,
+  "center_mm": [
+   4835.0,
+   4823.4,
+   1376.4
+  ],
+  "score": {
+   "score": 3.479,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.116,
+   "exposure": 0.285,
+   "motion": 0.734,
+   "turn": 0.0,
+   "az": 235.0,
+   "el": 34.0,
+   "r": 538.63
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "B-panel Safety and control panel",
+  "parts": [
+   "panel:00",
+   "panel:01",
+   "panel:02",
+   "panel:03",
+   "panel:04",
+   "panel:05",
+   "panel:06",
+   "panel:07",
+   "panel:08",
+   "panel:09",
+   "panel:10",
+   "panel:11",
+   "panel:12",
+   "panel:13",
+   "panel:14",
+   "panel:15",
+   "panel:16"
+  ],
+  "mates": [],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "B-cabinet 1179F gas cabinet (SF22) 1179F gas cabinet (SF22)",
+  "az": 235.0,
+  "el": 34.0,
+  "dist_mm": 7150,
+  "center_mm": [
+   6442.0,
+   4672.2,
+   1198.2
+  ],
+  "score": {
+   "score": 3.209,
+   "vp": 0.999,
+   "vm": 1.0,
+   "size": 0.08,
+   "exposure": 0.049,
+   "motion": 0.734,
+   "turn": 0.0,
+   "az": 235.0,
+   "el": 34.0,
+   "r": 1345.329
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "move",
+  "label": "B-cabinet 1179F gas cabinet (SF22)",
+  "parts": [
+   "cabinet:00",
+   "cabinet:01",
+   "cabinet:02",
+   "cabinet:03",
+   "cabinet:04"
+  ],
+  "mates": [
+   "room:floor"
+  ],
+  "ghosted": [],
+  "cut": [],
+  "shot": "close",
+  "hidden_by": {}
+ },
+ {
+  "kind": "close-up",
+  "label": "B-robot lowered in",
+  "az": 240.0,
+  "el": 15.0,
+  "dist_mm": 4647,
+  "center_mm": [
+   6342.2,
+   1109.7,
+   707.9
+  ],
+  "score": {
+   "score": 3.499,
+   "vp": 1.0,
+   "vm": 1.0,
+   "size": 0.079,
+   "exposure": 0.324,
+   "motion": 0.966,
+   "turn": 19.529,
+   "az": 240.0,
+   "el": 15.0
+  },
+  "ghosted": [],
+  "cut": []
+ },
+ {
+  "kind": "path",
+  "label": "B-path drive, frames 0 to 117",
+  "az": 240.0,
+  "el": 15.0,
+  "dist_mm": 5046,
+  "center_mm": [
+   3168.2,
+   2241.4,
+   707.9
+  ],
+  "score": {
+   "score": 2.623,
+   "vp": 0.889,
+   "vm": 0.889,
+   "size": 0.001,
+   "exposure": 0.493,
+   "motion": 1.0,
+   "turn": 0.0,
+   "az": 240.0,
+   "el": 15.0
+  },
+  "ghosted": [
+   "r:arm_forearm",
+   "r:arm_upperarm",
+   "r:arm_wrist3"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "path",
+  "label": "B-path station, frames 120 to 174",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 2965,
+  "center_mm": [
+   841.8,
+   3158.7,
+   1107.4
+  ],
+  "score": {
+   "score": 2.798,
+   "vp": 0.855,
+   "vm": 0.855,
+   "size": 0.003,
+   "exposure": 0.43,
+   "motion": 1.0,
+   "turn": 20.0,
+   "az": 240.0,
+   "el": 35.0
+  },
+  "ghosted": [
+   "r:arm_wrist2",
+   "r:arm_wrist3"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "path",
+  "label": "B-path drive, frames 177 to 282",
+  "az": 240.0,
+  "el": 35.0,
+  "dist_mm": 4964,
+  "center_mm": [
+   3744.4,
+   2357.2,
+   707.9
+  ],
+  "score": {
+   "score": 2.945,
+   "vp": 0.9,
+   "vm": 0.9,
+   "size": 0.001,
+   "exposure": 0.445,
+   "motion": 1.0,
+   "turn": 0.0,
+   "az": 240.0,
+   "el": 35.0
+  },
+  "ghosted": [
+   "r:arm_wrist2",
+   "r:arm_wrist3"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "path",
+  "label": "B-path station, frames 285 to 393",
+  "az": 240.0,
+  "el": 15.0,
+  "dist_mm": 2014,
+  "center_mm": [
+   6297.9,
+   2971.8,
+   1075.0
+  ],
+  "score": {
+   "score": 2.852,
+   "vp": 0.893,
+   "vm": 0.893,
+   "size": 0.006,
+   "exposure": 0.377,
+   "motion": 1.0,
+   "turn": 20.0,
+   "az": 240.0,
+   "el": 15.0
+  },
+  "ghosted": [
+   "r:arm_wrist3"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "path",
+  "label": "B-path drive, frames 396 to 492",
+  "az": 240.0,
+  "el": 15.0,
+  "dist_mm": 4916,
+  "center_mm": [
+   4008.1,
+   2734.4,
+   707.9
+  ],
+  "score": {
+   "score": 2.926,
+   "vp": 0.91,
+   "vm": 0.91,
+   "size": 0.001,
+   "exposure": 0.448,
+   "motion": 1.0,
+   "turn": 0.0,
+   "az": 240.0,
+   "el": 15.0
+  },
+  "ghosted": [
+   "r:arm_shoulder",
+   "r:arm_upperarm",
+   "r:arm_wrist3"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "path",
+  "label": "B-path station, frames 495 to 630",
+  "az": 270.0,
+  "el": 15.0,
+  "dist_mm": 1329,
+  "center_mm": [
+   2429.5,
+   4034.8,
+   1178.1
+  ],
+  "score": {
+   "score": 2.876,
+   "vp": 0.875,
+   "vm": 0.875,
+   "size": 0.014,
+   "exposure": 0.368,
+   "motion": 1.0,
+   "turn": 28.955,
+   "az": 270.0,
+   "el": 15.0
+  },
+  "ghosted": [
+   "r:arm_wrist3"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "path",
+  "label": "B-path drive, frames 633 to 729",
+  "az": 270.0,
+  "el": 15.0,
+  "dist_mm": 4898,
+  "center_mm": [
+   4262.8,
+   2499.2,
+   707.9
+  ],
+  "score": {
+   "score": 2.923,
+   "vp": 0.936,
+   "vm": 0.936,
+   "size": 0.001,
+   "exposure": 0.476,
+   "motion": 1.0,
+   "turn": 0.0,
+   "az": 270.0,
+   "el": 15.0
+  },
+  "ghosted": [
+   "r:arm_forearm",
+   "r:arm_shoulder",
+   "r:arm_upperarm",
+   "r:arm_wrist3"
+  ],
+  "cut": []
+ },
+ {
+  "kind": "path",
+  "label": "B-path station, frames 732 to 840",
+  "az": 270.0,
+  "el": 15.0,
+  "dist_mm": 2018,
+  "center_mm": [
+   6297.6,
+   2969.6,
+   1075.0
+  ],
+  "score": {
+   "score": 2.904,
+   "vp": 0.896,
+   "vm": 0.896,
+   "size": 0.005,
+   "exposure": 0.375,
+   "motion": 1.0,
+   "turn": 0.0,
+   "az": 270.0,
+   "el": 15.0
+  },
+  "ghosted": [
+   "r:arm_wrist3"
+  ],
+  "cut": []
+ }
+]
