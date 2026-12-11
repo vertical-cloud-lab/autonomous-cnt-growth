@@ -263,9 +263,10 @@ sit on top of that:
 
   Every fix is applied, and each is listed in its report.
 - **Cross-checks against other runs' digitizations:**
-  [`verification/cross_check_other_runs.md`](verification/cross_check_other_runs.md). Runs 3, 6, 7
-  and 9 digitized some of the same figures with their own scripts, and every pair agrees within two
-  combined reading uncertainties.
+  [`verification/cross_check_other_runs.md`](verification/cross_check_other_runs.md). Runs 3, 6, 7, 8
+  and 9 read some of the same sources with their own scripts or by hand, and every pair agrees
+  within two combined reading uncertainties. The Run 8 comparison (six Zou 2012 ReaxFF values) also
+  caught a wrong page number in our Henriksson 2008 citation.
 
 Sets added after the re-checks carry their maker's checks (each file's `verified` line), plus these:
 - **Spot-checked by the main thread:**

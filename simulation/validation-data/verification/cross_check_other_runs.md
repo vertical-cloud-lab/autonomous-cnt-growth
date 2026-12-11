@@ -44,7 +44,7 @@ Meshot 2009, Run 10's panel (a) rate is used where it exists, otherwise its pane
 | Meshot 2009 Fig. 8: growth rate | 25 | -0.0209 um/s | 0.19 um/s | 2.5 % | 92 % / 100 % |
 | Meshot 2009 Fig. 8: terminal height | 26 | -0.00346 mm | 0.04 mm | 0.5 % | 100 % / 100 % |
 | Meshot 2009 Fig. 8: lifetime | 22 | +0.00909 min | 0.5 min | 1.2 % | 95 % / 100 % |
-| Norinaga 2008 Fig. 2: wall temperature | 109 | +0.367 K | 38 K | 0.4 % | 95 % / 100 % |
+| Norinaga 2008 Fig. 2: wall temperature | 109 | +0.413 K | 38 K | 0.4 % | 95 % / 100 % |
 | Norinaga 2008 Fig. 5: mole fraction | 42 | -0.000165  | 0.011  | 0.8 % | 100 % / 100 % |
 
 Largest differences:
@@ -95,3 +95,17 @@ Table 1 as A = 72.4, 13.5 and 4.71e5 m/s, EA = 155.0, 126.0 and 217.0 kJ/mol, k(
 2.09e-4 and 2.44e-3 m/s and inhibition constants 1.104, 3.269 and 0.5887 for C2H4, C2H2 and C6H6:
 identical to `infiltration/pyc_deposition_rate_ethylene_compiled.csv` (Run 7 cites the accepted
 manuscript's p. 18, Run 10 the published layout's p. 1099).
+
+## Run 8's ReaxFF reference values from Zou et al. 2012
+
+Run 8's `simulation/md/literature/reference_values.csv` quotes six ReaxFF-against-DFT comparisons
+from Zou, van Duin and Sorescu 2012 (Top. Catal. 55, 391; doi 10.1007/s11244-012-9796-0), read
+separately from Run 10's `md-mesoscale/zou2012_reaxff_fech_scalars.csv`. The numbers in each pair
+(DFT or experiment, and the ReaxFF value, as sets):
+
+- Fe3C heat of formation from the Zou 2012 ReaxFF set (Run 8: kcal/mol): Run 8 [5.94], Run 10 [5.94]: same
+- H2 dissociation barrier on Fe(100) (Run 8: kcal/mol): Run 8 [3.87, 4.06], Run 10 [3.87, 4.06]: same
+- H2 dissociative chemisorption reaction energy (Run 8: kcal/mol): Run 8 [-16.99, -15.0], Run 10 [-16.99, -15.0]: same
+- bcc Fe lattice constant (Run 8: angstrom): Run 8 [2.83, 2.84, 2.86], Run 10 [2.83, 2.84, 2.86]: same
+- bcc Fe surface energy (Run 8: kcal/mol): Run 8 [9.78, 9.96, 14.38, 14.5], Run 10 [9.78, 9.96, 14.38, 14.5]: same
+- fcc - bcc energy difference (Run 8: kcal/mol): Run 8 [3.17, 3.64], Run 10 [3.17, 3.64]: same

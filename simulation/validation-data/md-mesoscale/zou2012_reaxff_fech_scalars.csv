@@ -18,7 +18,7 @@ bcc lattice constant,bulk Fe,2.84,2.86,2.86,angstrom,DFT 2.86 with USPP (ref. 36
 bcc lattice constant (PAW value),bulk Fe,2.84,2.83,2.86,angstrom,PAW (ref. 35),Sect. 3.2 p. 393
 surface energy bcc(100),Fe(100),14.5,14.38,,kcal/mol,Blonski and Kiejna 2007 Surf. Sci. 601 123 (ref. 44),Sect. 3.2 pp. 393-394
 surface energy bcc(110),Fe(110),9.96,9.78,,kcal/mol,Blonski and Kiejna 2007 Surf. Sci. 601 123 (ref. 44),Sect. 3.2 pp. 393-394
-heat of formation,Fe3C cementite,5.94,4.14,4.37,kcal/mol,QM Henriksson et al. 2008 APL 93 191215 (ref. 45); experiment Miyamoto et al. 2007 Acta Mater. 55 5027 (ref. 46),Sect. 3.3 p. 394
+heat of formation,Fe3C cementite,5.94,4.14,4.37,kcal/mol,QM Henriksson et al. 2008 APL 93 191912 (ref. 45; Zou prints the pages as 191215-191912; Crossref gives article 191912 with doi 10.1063/1.3026175); experiment Miyamoto et al. 2007 Acta Mater. 55 5027 (ref. 46),Sect. 3.3 p. 394
 heat of formation,FeH iron hydride,1.73,1.888,,kcal/mol,ref. 47 (Tkacz 2002 J. Alloys Compd. 330-332 25; called a QM value in the text),Sect. 3.4 p. 395
 H2 dissociation barrier (two-fold start to two adjacent four-fold hollows),H2 on Fe(100),4.06,3.87,,kcal/mol,Sorescu 2005 Catal. Today 105 44 (ref. 13); not in the training set,Sect. 3.5 p. 395
 H2 dissociation reaction energy (two adjacent four-fold hollows),H2 on Fe(100),-16.99,-15,,kcal/mol,Sorescu 2005 (ref. 13); DFT value stated as about -15,Sect. 3.5 p. 395

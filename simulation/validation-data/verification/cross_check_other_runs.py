@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Compare Run 10's digitizations with Run 9's and Run 3's independent digitizations of the same figures.
+"""Compare Run 10's digitizations and transcriptions with other runs' independent readings of the same
+sources: Run 9's and Run 3's digitizations, Runs 6 and 7's tables, and Run 8's ReaxFF reference values.
 
     python simulation/validation-data/verification/cross_check_other_runs.py [out.md]
 
@@ -28,6 +29,42 @@ HERE = Path(__file__).resolve().parent
 VD = HERE.parent
 R9 = VD.parent / "mesoscale" / "data" / "growth_curves"
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "cross_check_other_runs.md"
+
+# Run 8 (simulation/md/literature/reference_values.csv) quotes six Zou et al. 2012 ReaxFF/DFT comparisons
+# that md-mesoscale/zou2012_reaxff_fech_scalars.csv also transcribes: (Run 8 quantity prefix, Run 10
+# property prefixes, Run 10 columns holding the numbers)
+R8_ZOU = [
+    ("Fe3C heat of formation from the Zou 2012 ReaxFF set", ["heat of formation"], ["reaxff"], "Fe3C"),
+    ("H2 dissociation barrier on Fe(100)", ["H2 dissociation barrier (two-fold start"], ["dft", "reaxff"]),
+    ("H2 dissociative chemisorption reaction energy", ["H2 dissociation reaction energy (two adjacent"], ["dft", "reaxff"]),
+    ("bcc Fe lattice constant", ["bcc lattice constant"], ["experiment", "dft", "reaxff"]),
+    ("bcc Fe surface energy", ["surface energy bcc(100)", "surface energy bcc(110)"], ["dft", "reaxff"]),
+    ("fcc - bcc energy difference", ["energy of fcc relative to bcc"], ["dft", "reaxff"]),
+]
+
+
+def run8_zou() -> list[str]:
+    import re
+    num = lambda t: [round(float(x), 4) for x in re.findall(r"-?\d+(?:\.\d+)?", t)]
+    r8 = pd.read_csv(VD.parent / "md" / "literature" / "reference_values.csv")
+    r8 = r8[r8.reference_doi == "10.1007/s11244-012-9796-0"]
+    zs = read(VD / "md-mesoscale" / "zou2012_reaxff_fech_scalars.csv")
+    out = []
+    for prefix, props, cols, *system in R8_ZOU:
+        row = r8[r8.quantity.str.startswith(prefix)]
+        if row.empty:
+            out.append(f"- {prefix}: not found in Run 8's file")
+            continue
+        row = row.iloc[0]
+        m = re.search(r"gives\s+([-0-9.\s/]+)", str(row.method))
+        theirs = set(num(str(row.value)) + (num(m.group(1)) if m else []))
+        sel = zs[zs.property.apply(lambda q: any(str(q).startswith(p) for p in props))]
+        if system:
+            sel = sel[sel.system.str.contains(system[0], regex=False)]
+        ours = {round(float(v), 4) for c in cols for v in sel[c].dropna()}
+        same = "same" if theirs == ours else "DIFFERENT"
+        out.append(f"- {prefix} (Run 8: {row.unit}): Run 8 {sorted(theirs)}, Run 10 {sorted(ours)}: {same}")
+    return out
 
 
 def read(p: Path) -> pd.DataFrame:
@@ -232,6 +269,15 @@ def main() -> int:
         "2.09e-4 and 2.44e-3 m/s and inhibition constants 1.104, 3.269 and 0.5887 for C2H4, C2H2 and C6H6:",
         "identical to `infiltration/pyc_deposition_rate_ethylene_compiled.csv` (Run 7 cites the accepted",
         "manuscript's p. 18, Run 10 the published layout's p. 1099).",
+        "",
+        "## Run 8's ReaxFF reference values from Zou et al. 2012",
+        "",
+        "Run 8's `simulation/md/literature/reference_values.csv` quotes six ReaxFF-against-DFT comparisons",
+        "from Zou, van Duin and Sorescu 2012 (Top. Catal. 55, 391; doi 10.1007/s11244-012-9796-0), read",
+        "separately from Run 10's `md-mesoscale/zou2012_reaxff_fech_scalars.csv`. The numbers in each pair",
+        "(DFT or experiment, and the ReaxFF value, as sets):",
+        "",
+        *run8_zou(),
         "",
     ]
     OUT.write_text("\n".join(text), encoding="utf-8")
