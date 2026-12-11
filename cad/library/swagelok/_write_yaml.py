@@ -361,6 +361,14 @@ def main() -> int:
         if p.get("note"):
             y["note"] = p["note"]
         out = LIB / ref / "part.yaml"
+        # Keys other tools write into part.yaml survive a rewrite: the vendor files register_vendor_cache.py lists
+        # (vendor_cad with files), and the fidelity notes and tight-gate results of a check against them.
+        old = yaml.safe_load(out.read_text()) if out.exists() else {}
+        if ((old or {}).get("vendor_cad") or {}).get("files"):
+            y["vendor_cad"] = old["vendor_cad"]
+        for k in ("fidelity_note", "tight_gates"):
+            if (old or {}).get(k):
+                y[k] = old[k]
         hdr = (f"# Written by cad/library/swagelok/_write_yaml.py from build.py, _evidence.py and design/{p['bom'][0] if p.get('bom') else 'growth'}/bom.csv; "
                f"edit those, not this file.\n")
         out.write_text(hdr + yaml.safe_dump(y, sort_keys=False, allow_unicode=True, width=110))

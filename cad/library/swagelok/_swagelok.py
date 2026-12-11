@@ -202,9 +202,9 @@ def port_bore(s: float, depth_below: float = 30.0, bore: float = BORE) -> cq.Sha
 
 
 NUT_FACE_R = 7.27              # where the front 30 deg chamfer leaves the nut's front face (art)
-# Swagelok's STEP of SS-400-3 (TraceParts, issue 50) draws the nut at 0.560 in. across flats, both 30 deg chamfers
-# 0.025 in. long starting on the across-flats circle, and the collar at that diameter: the CAD-true variant
-# (`nut_kw=NUT_CAD`), compared with the file. The default keeps the catalog's 9/16 in. hex and the p. 17 art.
+# The nut as Swagelok's STEP of SS-400-3 draws it (TraceParts, issue 50): a hex 0.064 mm smaller across flats than the
+# catalog's 9/16 in., 30 deg chamfers starting on the across-flats circle, and the collar at that diameter. This is the
+# CAD-true variant (`nut_kw=NUT_CAD`) the fidelity checks compare; the default keeps the catalog's hex and the p. 17 art.
 NUT_CAD = {"af": 0.560 * IN, "face_r": 0.280 * IN, "hex_z": (0.125 * IN, 0.455 * IN), "collar_r": 0.280 * IN}
 
 
