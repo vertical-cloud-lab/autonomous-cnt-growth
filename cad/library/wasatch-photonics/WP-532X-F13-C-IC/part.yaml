@@ -28,3 +28,4 @@ reconstruction:
 datums:
   base: {origin: [0, 0, 0], normal: [0, 0, -1]}
   fiber_input: {origin: [-121.65, -59.5, 24.2], normal: [-1, 0, 0], connector: "SMA 905"}
+fidelity_note: "Envelope model (issue 48): the bounding box (within the gate), the base with its 3 x M6 taps and the SMA 905 input position follow Wasatch's drawing; the heat sink fins, connectors and lettering are not drawn, so the surface and volume gates fail by design."
