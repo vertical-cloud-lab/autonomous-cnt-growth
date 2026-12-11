@@ -389,8 +389,10 @@ should cite or reuse these files rather than re-digitize the same figures:
     the NIST table.
   - [`thermal/forest_thermal_conductivity_compiled.csv`](thermal/forest_thermal_conductivity_compiled.csv):
     - Laser flash on coated forests gives a diffusivity of 29-62 mm2/s, so k = alpha x density x cp
-      = 0.35-1.3 W/(m K) at 0.01-0.03 g/cm3. Gu 2011 measured 0.41 and 1.15 W/(m K) at 0.012 and
-      0.026 g/cm3; I re-read his Table 4.3.
+      = 0.2-1.3 W/(m K) at 0.01-0.03 g/cm3 (0.35-1.3 from Gu's 49-62 mm2/s, 0.2-0.7 from Lin's
+      29-34 mm2/s; corrected in the integration pass from 0.35-1.3). Gu 2011's diffusivities and fill factors give 0.41 and 1.15 W/(m K)
+      at 0.012 and 0.026 g/cm3 (agent-derived: he measured alpha, not the layer's k); I re-read his
+      Table 4.3.
     - Several papers quote 27-76 W/(m K) for "VACNT". That is alpha times the tubes' own density
       (1.3 g/cm3), so it describes the tube material, about 100 times the layer's value. Don't use it
       for the forest.

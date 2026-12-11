@@ -98,20 +98,23 @@ rows.append(dict(MZ, location="Results, 11th paragraph (Fig. 6C discussion; PMC 
                  value="0.007", emissivity_equiv="0.993", uncertainty="not stated",
                  note="quoted against the specular 0.0003 at 5 um; Fig. 4B digitized gives 0.0047 at 5 um, so text and figure differ by 0.002 (about the reading uncertainty)"))
 rows.append(dict(MZ, location="Results, 11th paragraph (PMC full text; printed page not pinned, PDF unreachable)", extraction="text-transcribed",
-                 quantity="specular reflectance", geometry="near-normal incidence", wavelength_um="5", value="0.0003",
+                 quantity="specular reflectance", geometry="FT-IR with a geminated ellipsoid mirror system, nonpolarized (the Fig. 6C series; the text gives no angle for this value, and Fig. 6C's 11 and 20 deg points read about 3E-4, agent reading)", wavelength_um="5", value="0.0003",
                  uncertainty="not stated", note="'the observed specular reflectance (0.03% at 5 um) is much smaller than the hemispherical reflectance (0.7% at 5 um)'"))
 rows.append(dict(MZ, location="Results, 11th paragraph and Fig. 6C (PMC full text; printed page not pinned, PDF unreachable)", extraction="text-transcribed",
                  quantity="specular reflectance against incidence angle 11-70 deg", geometry="FT-IR with a geminated ellipsoid mirror system, nonpolarized",
                  wavelength_low_um="2", wavelength_high_um="10", value="0.02", bound="upper bound", uncertainty="not stated",
-                 note="'Although the intensity of the specular reflectance increased with incident angle, it remained considerably <2%' (Fig. 6C at about 5 um); bears on hemispherical against normal emissivity"))
+                 note="'Although the intensity of the specular reflectance increased with incident angle, it remained considerably <2%' (Fig. 6C at about 5 um); bears on hemispherical against normal emissivity; "
+                      "integration pass, 2026-12-11 (own digitizing of the PMC Fig. 6C image, log axis): the markers read about 3E-4 at 11 and 20 deg, 5E-4 at 30, 1.0E-3 at 40, 4E-3 at 50, 0.013 at 60 and 0.06 at 70 deg, so the text's <2 % holds to 60 deg and the 70 deg point, about 6 %, exceeds it"))
 rows.append(dict(MZ, location="Results, 5th paragraph and Fig. 4C (PMC full text; printed page not pinned, PDF unreachable)", extraction="text-transcribed",
                  height_low_um="300", height_high_um="500", quantity="specular reflectance", geometry="FT-IR, normalized to an aluminum mirror",
                  wavelength_low_um="25", wavelength_high_um="200", value="0.002", bound="upper bound", uncertainty="not stated",
-                 note="only specular measured beyond 20 um; the authors note that diffuse reflectance may be much larger there"))
+                 note="only specular measured beyond 20 um; the authors note that diffuse reflectance may be much larger there; "
+                      "integration pass, 2026-12-11 (own digitizing of the PMC Fig. 4C image, y on the 0.02-0.06 tick marks, about +/-0.001): the red line reads above the text's <0.002, about 0.003 in 25-100 um, 0.004 in 100-150 um and 0.006 in 150-200 um (highest about 0.008 near 165 um)"))
 rows.append(dict(MZ, location="Results, 3rd paragraph and Fig. 4C (PMC full text; printed page not pinned, PDF unreachable)", extraction="text-transcribed",
-                 quantity="transmittance of forest + Si substrate", geometry="FT-IR, normal incidence", wavelength_low_um="25", wavelength_high_um="200",
+                 quantity="transmittance of forest + Si substrate", geometry="FT-IR (incidence angle not stated)", wavelength_low_um="25", wavelength_high_um="200",
                  value="0.002", bound="upper bound", uncertainty="not stated",
-                 note="'the transmittance of a Si substrate with a SWNT forest (600-um thickness) dramatically decreased <0.002 compared with that of a bare Si substrate (0.2-0.5)'; transmittance below detection in the other bands"))
+                 note="'the transmittance of a Si substrate with a SWNT forest (600-um thickness) dramatically decreased <0.002 compared with that of a bare Si substrate (0.2-0.5)'; transmittance below detection in the other bands; "
+                      "the Fig. 4 caption gives the colors as substrate black and forest + substrate blue, the reverse of the figure's own legend; the legend matches the text (the blue curve is the bare substrate at 0.2-0.5)"))
 for samp, vmin, vmax, val in (("SWCNT roll-pressed sheet and filtrated buckypaper made from forest SWCNTs (not a forest)", "0.62", "0.76", ""),
                               ("SWCNT spray-coated film made from forest SWCNTs (not a forest)", "", "", "0.92")):
     rows.append(dict(MZ, sample=samp, location="Results, 7th paragraph and Fig. 5 (PMC full text; printed page not pinned, PDF unreachable)", extraction="text-transcribed",
@@ -133,41 +136,44 @@ QJ = dict(source_key="Quijada2011", doi="10.1117/12.894601",
           growth="thermal CVD, ethylene at 750 C in a reducing environment, aluminum/iron thin-film catalyst, alumina sticking layer (Sec. 3.1-3.2, PDF p. 7)")
 rows.append(dict(QJ, location="Sec. 4.3 and Fig. 10, PDF p. 11; samples Sec. 3.1 (PDF p. 7) and Sec. 4.1 (PDF p. 8)", extraction="text-transcribed",
                  sample="MWCNT forest on Si (t=0 hydrogen pre-treat), GSFC", height_low_um="50", height_high_um="100",
-                 quantity="total hemispherical emittance (computed by the authors from total hemispherical reflectance, 0.2-110 um)",
-                 geometry="integrating-sphere total hemispherical reflectance (Bruker IFS125 sphere at 300 K; OPASI-T cryo-sphere at 5-100 K for >15 um)",
+                 quantity="total directional emittance (computed by the authors with their Eq. 7 from total hemispherical reflectance measured near normal incidence, 0.2-110 um; Eqs. 6-7, PDF p. 3, define it as directional, not hemispherical)",
+                 geometry="integrating-sphere total hemispherical reflectance (PerkinElmer Lambda 950 with a 60 mm sphere, 0.2-2.5 um; Bruker IFS 125HR sphere at 300 K and 13 deg incidence, 2-25 um; OPASI-T cryo-sphere on a Bruker IFS 113 at 5-100 K for >15 um; Sec. 2.3-2.5, PDF pp. 4-6)",
                  temp_low_c="-253", temp_high_c="27", value_min="0.97", value_max="0.98", bound="range", uncertainty="not stated",
                  note="'The average value of e(T) stays around 97-98% over the range of temperature shown in Fig. 10' (20-300 K); tubes 30-100 nm outer diameter, spacing 100-500 nm, 'about a 1% fill factor' (p. 8), i.e. a volume fraction near Run 1's 0.01-0.03 g/cm3 (agent-derived)"))
 rows.append(dict(QJ, location="Sec. 4.3 and Fig. 10, PDF p. 11", extraction="text-transcribed",
                  sample="MWCNT forests on Ti and on SiN, GSFC", height_low_um="50", height_high_um="100",
-                 quantity="total hemispherical emittance (computed by the authors from total hemispherical reflectance)",
+                 quantity="total directional emittance (computed by the authors with their Eq. 7 from total hemispherical reflectance; see the row above)",
                  geometry="as above", temp_low_c="-253", temp_high_c="27", value="0.95", bound="lower bound", uncertainty="not stated",
-                 note="'average values over 95% for both samples'; their far-IR reflectance climbs to about 10 % (Ti) and 14 % (SiN) near 100-110 um (p. 10), which matters only at cryogenic temperature"))
+                 note="'average values over 95% for both samples' (a 20-300 K average, not a floor: Fig. 10, read by eye on a 300 dpi render, shows both curves at about 0.88 near 25 K, 0.94 at 150 K and 0.97 at 300 K; integration pass, 2026-12-11); their far-IR reflectance climbs to about 10 % (Ti) and 14 % (SiN) near 100-110 um (p. 10), which matters only at cryogenic temperature"))
 
 # ---------------------------------------------------------------- Lenert et al. 2014 (Nature Nanotechnology 9, 126)
 LN = dict(source_key="Lenert2014", doi="10.1038/nnano.2013.286",
           access="oa (MIT Open Access Articles author manuscript with SI, DSpace hdl 1721.1/93174)",
           sample="MWCNT array absorber on W-coated Si (STPV absorber)", growth="as-grown MWCNT, 10-15 nm outer diameter (main text)",
           height_low_um="80", height_high_um="100")
-rows.append(dict(LN, location="main text, author manuscript p. 6; SI 'Absorber Characterization', PDF p. 18", extraction="text-transcribed",
+rows.append(dict(LN, location="main text, author manuscript p. 5 (PDF p. 6); SI 'Absorber Characterization', SI p. 2 (PDF p. 18)", extraction="text-transcribed",
                  quantity="absorptance (broad spectrum)", geometry="total reflectance 0.25-1.75 um and 30 deg specular reflectance 2.8-10 um",
                  wavelength_low_um="0.25", wavelength_high_um="10", value="0.99", bound="lower bound", uncertainty="not stated",
-                 note="'The broad-spectrum absorptance of the nanotube array in this study exceeds 0.99'; SI: 'Significant variations in emittance before and after high-temperature operation and amongst samples (AR=1 to 10) were not observed' (the device ran in vacuum near 1000-1300 K; Lenert's thesis, MIT 2014, hdl 1721.1/92164, PDF p. 49, gives about 1 h at 1000-1300 K)"))
+                 note="'The broad-spectrum absorptance of the nanotube array in this study exceeds 0.99'; SI: 'Significant variations in emittance before and after high-temperature operation and amongst samples (AR=1 to 10) were not observed' (the device ran in vacuum, below 0.5 Pa (main text, PDF p. 7), near 1000-1300 K; SI p. 3 (PDF p. 19): SEMs 'after approximately 1 hr of high-temperature operation (1000-1300 K)'; also Lenert's thesis, MIT 2014, hdl 1721.1/92164, PDF p. 49, not re-read in the integration pass)"))
 fl = run("digitize_lenert2014_si_fig1.py", lenert_pdf)
 LN_EXT = "vector-extracted (PyMuPDF paths of the blue curve; axes from the PDF's own tick-mark paths, max tick residual 1.6 nm / 0.009 um in x and 0.009 % in y; digitize_lenert2014_si_fig1.py)"
 LN_UNC = "reading below 0.0001 (plotted coordinates step 0.019 % in reflectance); value_min and value_max are the curve's spread in the bin (data noise)"
+LN_CLIP = ("; in 1.2-1.75 um the plotted curve runs below the frame bottom and is clipped there (38 of 116 plotted 5 nm columns and 42 of about 317 vertices "
+           "sit on the clip line at -0.0002), so value_min is the clip level, not the data minimum, and the data's true mean is lower than this "
+           "clipped-curve mean by an amount the figure cannot show (integration pass, 2026-12-11)")
 for lo, hi, n, mean, vmin, vmax in re.findall(r"panel a (\d+)-(\d+) nm: n (\d+), mean (-?[\d.]+) %, min (-?[\d.]+) %, max (-?[\d.]+) %", fl):
     rows.append(dict(LN, location="SI Fig. 1a, PDF p. 18", extraction=LN_EXT, quantity="total (diffuse + specular) reflectance, band mean",
                      geometry="UV-Vis-NIR spectrophotometer with diffuse reflectance accessory, Labsphere SRS-99-010 reference",
                      wavelength_low_um=f"{int(lo)/1000:.3f}", wavelength_high_um=f"{int(hi)/1000:.3f}", value=f"{float(mean)/100:.5f}",
                      value_min=f"{float(vmin)/100:.5f}", value_max=f"{float(vmax)/100:.5f}", emissivity_equiv=f"{1-float(mean)/100:.4f}",
-                     uncertainty=LN_UNC, note=f"mean of {n} plotted vertices; data near 1 um omitted by the authors (lamp/detector change); room temperature (not stated)"))
+                     uncertainty=LN_UNC, note=f"mean of {n} plotted vertices; data near 1 um omitted by the authors (lamp/detector change); room temperature (not stated)" + (LN_CLIP if int(lo) >= 1150 else "")))
 for c, mean, vmin, vmax, n in re.findall(r"a bin (\d+)\+/-25 nm: mean (-?[\d.]+) %, min (-?[\d.]+), max (-?[\d.]+), n (\d+)", fl):
     if c not in ("300", "500", "700", "800", "1250", "1450", "1650"):
         continue
     rows.append(dict(LN, location="SI Fig. 1a, PDF p. 18", extraction=LN_EXT, quantity="total (diffuse + specular) reflectance",
                      geometry="UV-Vis-NIR spectrophotometer with diffuse reflectance accessory", wavelength_um=f"{int(c)/1000:.3f}",
                      value=f"{float(mean)/100:.5f}", value_min=f"{float(vmin)/100:.5f}", value_max=f"{float(vmax)/100:.5f}",
-                     emissivity_equiv=f"{1-float(mean)/100:.4f}", uncertainty=LN_UNC, note=f"bin +/-25 nm, {n} vertices; room temperature (not stated)"))
+                     emissivity_equiv=f"{1-float(mean)/100:.4f}", uncertainty=LN_UNC, note=f"bin +/-25 nm, {n} vertices; room temperature (not stated)" + (LN_CLIP if int(c) >= 1150 else "")))
 m = re.search(r"panel b: .*?\n.*?\n\s+\d+ curve vertices; lambda ([\d.]+)-([\d.]+) um; reflectance mean ([\d.]+) %, median [\d.]+ %, min ([\d.]+) %, max ([\d.]+) %", fl)
 rows.append(dict(LN, location="SI Fig. 1b, PDF p. 18", extraction=LN_EXT, quantity="specular reflectance at 30 deg incidence, band mean",
                  geometry="FT-IR with variable-angle specular accessory (VeeMax II)", wavelength_low_um="2.8", wavelength_high_um="10",
@@ -201,7 +207,7 @@ t41 = [  # sample, growth mechanism, thickness um, +/-, density g/cm3, volume fr
     (3, "base-growth", 141, 9, 0.046, 2.2, 98.7, 98.4), (4, "tip-growth", 56, 13, 0.180, 8.2, 97.8, 97.6),
     (5, "tip-growth", 54, 8, 0.330, 15, 97.6, 97.3), (6, "tip-growth", 88, 14, 0.025, 1.1, 98.3, None)]
 for n, mech, d, dd, rho, f, a_is, a_brdf in t41:
-    for meth, a in (("integrating sphere, normal incidence", a_is), ("integration of the measured BRDF at normal incidence", a_brdf)):
+    for meth, a in (("integrating sphere, center mount, sample tilted about 7 deg (printed pp. 46-47)", a_is), ("integration of the measured BRDF at normal incidence", a_brdf)):
         if a is None:
             continue
         rows.append(dict(WG, location="Table 4.1 (printed p. 44, PDF p. 64) and Table 4.2 (printed p. 52, PDF p. 72)", extraction="table-transcribed",
@@ -209,7 +215,7 @@ for n, mech, d, dd, rho, f, a_is, a_brdf in t41:
                          growth="thermal CVD, about 10 nm Fe on Si, 820 C, CH4 + C2H4 + H2 in Ar (Sec. 4.1, printed p. 40)",
                          height_um=str(d), density_g_cm3=f"{rho:.3f}", quantity="absorptance (1 - directional-hemispherical reflectance)",
                          geometry=meth, value=f"{a/100:.3f}", emissivity_equiv=f"{a/100:.3f}",
-                         uncertainty="the two methods differ by 0.2-0.3 % (Table 4.2); density and volume fraction uncertain by up to 50 % (printed p. 44)",
+                         uncertainty="integrating-sphere Rdh relative expanded uncertainty 15 % (printed p. 47; 0.1-0.4 % in absorptance, agent-derived); the two methods differ by 0.2-0.3 % (Table 4.2); density and volume fraction uncertain by up to 50 % (printed p. 44)",
                          note=f"thickness +/-{dd} um (SEM standard deviation); volume fraction {f} % (density / 2.2 g/cm3, Table 4.1)" +
                               ("; the thesis says this density is unreliable (surface damaged, substrate not fully covered, printed p. 45)" if n == 6 else
                                "; tip-growth densities may include catalyst and impurities (printed p. 45)" if n in (4, 5) else "") +
@@ -219,15 +225,15 @@ t51 = [  # sample, pressure kPa, C2H2:H2 sccm, time min, thickness, +/-, density
     (2, "0.13", "100:700", 10, 48, 5, 0.129, 0.019, 5.9, 0.9, ((0.16, 99.84), (0.20, 99.80), (0.21, 99.79))),
     (3, "70", "160:100", 2, 34, 3, 0.190, 0.028, 8.6, 1.3, ((0.10, 99.90), (0.13, 99.87), (0.18, 99.82)))]
 for n, pk, gas, tmin, d, dd, rho, drho, f, df, res in t51:
-    for meth, (rdh, a) in zip(("integrating sphere, center mount (monochromator)", "integrating sphere, back mount (635 nm diode laser)",
+    for meth, (rdh, a) in zip(("integrating sphere, center mount (diode laser or monochromator, which the text says agree closely at 635 nm, printed pp. 68-69)", "integrating sphere, back mount (635 nm diode laser)",
                                "integration of the measured BRDF at normal incidence"), res):
         rows.append(dict(WG, location="Table 5.1 (printed p. 61, PDF p. 81) and Table 5.2 (printed p. 69, PDF p. 89)", extraction="table-transcribed",
                          sample=f"MWCNT forest, Cola group (Aixtron Black Magic), Ch. 5 sample {n}",
-                         growth=f"thermal CVD, Ti/Al/Fe 30/10/3 nm on Si, C2H2:H2 {gas} sccm (Table 5.1 order), {pk} kPa, 750 C, {tmin} min (Sec. 5.1, Table 5.1)",
+                         growth=f"thermal CVD, Ti/Al/Fe 30/10/3 nm on Si, C2H2:H2 {gas} sccm (Table 5.1 order" + ("; the Sec. 5.1 text, printed p. 59, gives C2H2 and H2 at 100 and 160 sccm, the reverse" if gas == "160:100" else "") + f"), {pk} kPa, 750 C, {tmin} min (Sec. 5.1, Table 5.1)",
                          height_um=str(d), density_g_cm3=f"{rho:.3f}", quantity="absorptance (1 - directional-hemispherical reflectance)",
                          geometry=meth, value=f"{a/100:.4f}", emissivity_equiv=f"{a/100:.4f}",
-                         uncertainty=f"Rdh relative uncertainty about 30 %, i.e. 0.1-0.2 % in absorptance (printed p. 69); density +/-{drho} g/cm3 (about 15 %, printed p. 61)",
-                         note=f"Rdh {rdh} % (Table 5.2); thickness +/-{dd} um; volume fraction {f} +/-{df} % (density / 2.2 g/cm3); visible wavelength only; room temperature (not stated)"))
+                         uncertainty=f"Rdh relative uncertainty 30 %, i.e. 0.1-0.2 % in absorptance (printed p. 69); density +/-{drho:.3f} g/cm3 (about 15 %, printed p. 61)",
+                         note=f"Rdh {rdh:.2f} % (Table 5.2); thickness +/-{dd} um; volume fraction {f} +/-{df} % (density / 2.2 g/cm3); visible wavelength only; room temperature (not stated)"))
 
 header = """# dataset: forest_emissivity_compiled
 # title: Emissivity, absorptance and reflectance of vertically aligned CNT forests (SWCNT super-growth and MWCNT, 2-600 um tall, 0.025-0.33 g/cm3 where stated), 0.2-200 um, measured at room temperature and 100 C, one row per value
@@ -238,10 +244,10 @@ header = """# dataset: forest_emissivity_compiled
 # access: per row
 # extraction: per row
 # uncertainty: per row (column uncertainty); Mizuno 2009 states below 1 % standard relative uncertainty for its emission measurement; raster digitizing of the PMC figure images adds +/-0.0001 (Fig. 3) to +/-0.002 (Figs. 1, 4) in emissivity or reflectance; the Lenert 2014 SI curves are vector paths (reading below 0.0001); Wang 2011 gives 0.1-0.3 % in absorptance between methods and 15-50 % in density; the other sources state no uncertainty
-# verified: Run 10 emissivity fork, 2026-12-11: Mizuno 2009 read in full as PMC HTML (all text values, Methods and captions), Figs. 1, 3 and 4 digitized from the PMC images with tick-mark calibration (frame corners read back to 0.9998 for 1.00, 0.200 for 0.20 and 0.0200 g/cm3 for 0.02; panels 3A and 3B give the same emissivity within 0.0002 for all six forests; the Fig. 1 forest's curve mean 0.988 matches its Fig. 3 average 0.987); Quijada 2011 read in full from the NTRS scan (OCR checked against page renders); Lenert 2014 author manuscript and SI read in full, SI Fig. 1 vector-extracted (frame corners read 250 nm, 1753 nm, 2.80 um and 10.01 um); Wang 2011 thesis Tables 4.1, 4.2, 5.1 and 5.2 transcribed and checked on page renders; Kaul 2012 tech brief read in full
+# verified: Run 10 emissivity fork, 2026-12-11: Mizuno 2009 read in full as PMC HTML (all text values, Methods and captions), Figs. 1, 3 and 4 digitized from the PMC images with tick-mark calibration (frame corners read back to 0.9998 for 1.00, 0.200 for 0.20 and 0.0200 g/cm3 for 0.02; panels 3A and 3B give the same emissivity within 0.0002 for all six forests; the Fig. 1 forest's curve mean 0.988 matches its Fig. 3 average 0.987); Quijada 2011 read in full from the NTRS scan (OCR checked against page renders); Lenert 2014 author manuscript and SI read in full, SI Fig. 1 vector-extracted (frame corners read 250 nm, 1753 nm, 2.80 um and 10.01 um); Wang 2011 thesis Tables 4.1, 4.2, 5.1 and 5.2 transcribed and checked on page renders; Kaul 2012 tech brief read in full; integration pass, 2026-12-11: every row re-read from fresh downloads, independently of the helper. Mizuno: PMC HTML, all 11 text-row values match (the 0.03 % specular row's geometry and the transmittance row's unstated 'normal incidence' corrected) (paragraph numbers count the PMC <p> elements; the PMC PDF link returns a 'Preparing to download' page and the Europe PMC render 403, so printed pages stay unpinned); own re-digitizing with its own tick calibration at positions fixed before reading the CSV: Fig. 1 8 of 8 within 0.0002, Fig. 3 all six forests within 0.00001 in emissivity, 0.0001 g/cm3 and 0.001 mg/cm2, Fig. 4 26 of 26 within 0.0010 (the CSV reads 0.0004 lower on average, inside its +/-0.002); the 500, 750 and 900 C totals recomputed from the CSV's own 26 Fig. 4 rows (0.9936, 0.9928, 0.9920) and band fractions (97.1, 98.6, 99.1 %) agree; Figs. 6C and 4C read against the text (the 70 deg point and the 25-200 um reflectance exceed the text's bounds; noted on those rows). Lenert: Internet Archive copy of the DSpace PDF (DSpace answered 405), SI Fig. 1 re-extracted with a new script, 18 of 18 means within 0.00003 and all min/max identical; main-text page corrected to p. 5 and the clipped near-IR curve disclosed. Quijada: values match; the quantity is the paper's total directional emittance (Eq. 7), not hemispherical, and the instruments are completed. Wang: 86 of 86 table values and 9 of 9 page citations match (repository PDF via DSpace REST); the 7 deg tilt, the 15 % Rdh uncertainty and the Sec. 5.1 gas-order conflict added. Kaul: both values match
 # conditions: Mizuno: SWCNT super-growth forests on Si (water-assisted CVD, C2H4, 750 C), heights 2-460 um, densities 0.029-0.084 g/cm3; emission measured at 373 K in vacuum; reflectance at room temperature. Quijada: MWCNT on Si, Ti, SiN, C2H4 at 750 C, 50-100 um, about 1 % fill factor; emittance computed from reflectance for 20-300 K. Lenert: MWCNT 80-100 um, 10-15 nm diameter, on W-coated Si, room temperature, before and after use near 1000-1300 K in vacuum. Wang: MWCNT forests 34-166 um, 0.025-0.33 g/cm3, at 635 nm only. Kaul: plasma-grown MWCNT under 10 um. None of the forests was measured in H2/Ar/C2H4 or at growth temperature
 # notes: GAP: no open full text gives a measured emissivity of a CNT forest above 100 C (the open search covered PMC, NASA NTRS, OSTI, arXiv, J-STAGE, MIT DSpace, the Georgia Tech repository and NPL e-prints; closed candidates are in needs-full-text.md, e.g. Shimizu et al. 2014 JJAP, a VACNT-coated blackbody radiator). The rows at 500, 750 and 900 C are agent-derived: 1 - Planck-weighted mean of Mizuno's room-temperature hemispherical reflectance (0.2-20 um holds 97-99 % of the emission at those temperatures), which assumes the forest's optics do not change with temperature. Lenert's absorber showed no change in emittance after operation near 1000-1300 K in vacuum (text, no numbers). Mizuno's 5-12 um emission at 100 C reads about 0.005 below 1 - R from the reflectance spectra, a method difference to carry as uncertainty. Densified or dispersed SWCNTs (roll-pressed sheet, buckypaper, spray coat) fall to 0.62-0.92, so a forest top crushed by mechanical testing should not keep 0.98. Mizuno's thinnest forest (2 um) already exceeds 0.97, and Wang's 34 um, 2 min forest absorbs 99.9 % at 635 nm, so a forest is effectively opaque after its first few micrometers; no source covers sub-micrometer early growth or a 0.01-0.03 g/cm3 MWCNT forest that thin (agent judgment)
-# use: Run 1's 0.98 is supported, near the low end of the measured span. Measured forest normal emissivity at 100 C: 0.980-0.987 (six SWCNT forests, 170-590 um, 0.029-0.084 g/cm3) and 0.984-0.991 spectral (5-12 um); 1 - hemispherical reflectance at room temperature: 0.98-0.995 (SWCNT, 0.2-20 um) and above 0.99 (MWCNT, 80-100 um); visible absorptance 0.973-0.999 (MWCNT, 34-166 um, 0.025-0.33 g/cm3); total hemispherical emittance 0.95-0.98 (MWCNT, 20-300 K, computed). Run 1 should keep 0.98 as the nominal total emissivity of a grown forest (taller than about 50 um) at 750 C and run its sensitivity over 0.95-0.995 (the low end covers hemispherical against normal, less ideal MWCNT tops and the unmeasured temperature dependence; the high end is the computed 0.993). For a forest top densified by a flat punch use 0.6-0.9. For the first micrometers of growth let the coupon emissivity rise from the bare-Si value toward 0.98 rather than starting at 0.98
+# use: Run 1's 0.98 is supported, near the low end of the measured span. Measured forest normal emissivity at 100 C: 0.980-0.987 (six SWCNT forests, 170-590 um, 0.029-0.084 g/cm3) and 0.984-0.991 spectral (5-12 um); 1 - hemispherical reflectance at room temperature: 0.98-0.995 (SWCNT, 0.2-20 um) and above 0.99 (MWCNT, 80-100 um); visible absorptance 0.973-0.999 (MWCNT, 34-166 um, 0.025-0.33 g/cm3); total directional emittance averaging 0.95-0.98 over 20-300 K (MWCNT, computed by the authors from near-normal reflectance; the Ti and SiN curves dip to about 0.88 near 25 K). Run 1 should keep 0.98 as the nominal total emissivity of a grown forest (taller than about 50 um) at 750 C and run its sensitivity over 0.95-0.995 (the low end covers hemispherical against normal, less ideal MWCNT tops and the unmeasured temperature dependence; the high end is the computed 0.993). For a forest top densified by a flat punch use 0.6-0.9. For the first micrometers of growth let the coupon emissivity rise from the bare-Si value toward 0.98 rather than starting at 0.98
 # units: source_key=-; doi=-; location=-; access=-; extraction=-; sample=-; growth=-; height_um=um; height_low_um=um; height_high_um=um; density_g_cm3=g/cm3; area_density_mg_cm2=mg/cm2; quantity=-; geometry=-; wavelength_um=um; wavelength_low_um=um; wavelength_high_um=um; temp_c=C; temp_low_c=C; temp_high_c=C; value=-; value_min=-; value_max=-; bound=-; emissivity_equiv=-; uncertainty=-; note=-
 """
 with open(out, "w", newline="", encoding="utf-8") as fh:

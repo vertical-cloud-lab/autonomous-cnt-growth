@@ -108,7 +108,7 @@ that did not open are in [`needs-full-text.md`](needs-full-text.md).
 
 | Property | Run 1 now | What the open data say | Take |
 |---|---|---|---|
-| k along the tubes, room temperature | 0.5 W/(m K) | laser flash on coated forests gives diffusivity 29-62 mm2/s, so alpha x density x cp = 0.35-1.3 W/(m K) at 0.01-0.03 g/cm3 (0.41 and 1.15 W/(m K) measured on 0.012 and 0.026 g/cm3 forests, Gu 2011); photoacoustic layer values 0.44-3.8 W/(m K) at 0.08 g/cm3 (Bougher 2015) | 0.5 W/(m K), range 0.2-1.5 |
+| k along the tubes, room temperature | 0.5 W/(m K) | laser flash on coated forests gives diffusivity 29-62 mm2/s, so alpha x density x cp = 0.2-1.3 W/(m K) at 0.01-0.03 g/cm3 (0.35-1.3 from Gu's 49-62 mm2/s, 0.2-0.7 from Lin's 29-34 mm2/s; 0.41 and 1.15 W/(m K) for Gu 2011's 0.012 and 0.026 g/cm3 forests, agent-derived from his measured diffusivities and fill factors); photoacoustic layer values 0.44-3.8 W/(m K) at 0.08 g/cm3 (Bougher 2015) | 0.5 W/(m K), range 0.2-1.5 |
 | k across the tubes | 0.5 (isotropic) | no open forest measurement; a MWCNT mat through its thickness: 0.11-0.14 W/(m K) | 0.05 W/(m K), range 0.02-0.15, if the model is anisotropic |
 | k against temperature | constant | no clean open data above room temperature: the only 25-400 C series (Han 2026) tracks its silicon substrate | constant; run 0.2 and 1.5 W/(m K) as sensitivities |
 | cp | 700, 1300, 1600 J/(kg K) | graphite (NIST-JANAF): 714, 1651, 1895 J/(kg K) at 300, 800, 1200 K | JANAF graphite (Run 1 is 21 % low at 800 K) |

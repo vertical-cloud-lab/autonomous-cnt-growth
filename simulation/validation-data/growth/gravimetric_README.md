@@ -31,7 +31,7 @@ header blocks in this folder were written by hand around their output.
   one 9 ug plot level for 47 min (drift about 0.2 ug/min; MartinezHansen2021, Fig. II-13).
 - Flow and gas offsets dominate: replacing the reduction gas (200 N mL/min) by N2 at the reaction flow
   (600 N mL/min) moved the reading by +1.8 mg, heating 700 to 800 C at constant flow by +0.56 mg, and the
-  switch from N2 to the reaction feed at the same total flow gave a dip of 0.1-0.2 mg (Fig. II-13, Table IV-17)
+  switch from N2 to the reaction feed at the same total flow gave a dip of 0.1-0.3 mg (Fig. II-13, Table IV-17)
   and, across four flows and two feeds, of 0.0005-0.0034 g/g of mesh, about 0.1-0.8 mg on a 250 mg monolith,
   largest with the most ethane and hydrogen and recovered within about 1.2 min (Fig. IV-26).
   Both Zaragoza groups tare the balance at the full reaction flow before every run, and Chen2013AFM
@@ -57,7 +57,8 @@ header blocks in this folder were written by hand around their output.
 
 - Bedewy2011 is not a balance measurement: mass comes from post-growth X-ray mapping of 10 um slices,
   timed by the in situ height, and assumes no densification after a slice forms; the measured markers
-  form a band one marker high, so only the fit is resolved.
+  form a dense band 0.03-0.3 mg/cm2 tall around the fit, so the marker rows give the band center (within
+  -0.05 to +0.04 mg/cm2 of the fit) and individual points are not resolved.
 - ZasTerciana2025 is methane on a powder catalyst (about 10 mg), giving 10-50 mg of carbon, far above
   the instrument's forest mass; it tests curve shape and the two-site deactivation law, not noise.
 - MartinezHansen2021 is ethane on stainless steel; the weight path is quantized at 9.2 ug, so noise
