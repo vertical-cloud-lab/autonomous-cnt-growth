@@ -17,6 +17,12 @@ behind it. All numbers are simulation, not yet validated against this instrument
    wider than about 0.6 mm. **Decision for Rob and Sterling** (also a candidate for `docs/overview.md`
    section 7a): limit dense specimens to about 0.6 mm or 50 % strain, or add a 100 N cell (the M01
    stage is specified for 25 N or more).
+1b. **REQ-501, `result_note`** (in situ, at temperature). Set to: "Simulation (run 6): with the forest's
+   modulus and buckling stress at 0.23 to 0.30 of room temperature at 750 C (Bhowmick 2018, dense
+   interconnected pillars in vacuum, via Run 10; a trend only), buckling onset under a 0.25 mm punch is
+   1.6 to 13 mN on soft and LPCVD forests, 20x the 1 N cell's noise or more; a 0.1 mm punch is not
+   (0.25 to 0.8 mN on the softest class)." **Reason:** REQ-504 lists 0.1 mm punches; in situ they
+   resolve only denser forests.
 2. **REQ-506, `result_note`.** Set to: "Simulation (run 6): 0.1 um amplitude gives 0.7 to 6.5 mN on a
    1 mm punch or 1.5 mm pillar of a 1 mm forest (14 to 130x the 1 N cell noise); 15 um gives 0.1 to 1 N.
    With the 1 N cell's stiffness assumed from a 50 to 150 um full-scale deflection and a 20 to 100 g

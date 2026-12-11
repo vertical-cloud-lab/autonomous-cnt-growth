@@ -67,3 +67,12 @@ E_z 37.0 MPa; onset 2.02 MPa at strain 0.10; stress at 0.3 / 0.8 strain 3.96 / n
 
 Contact stiffness of as-grown forests: 283 N/m (0.1 mm punch, 3 mm forest, softest class) to 2.34e+06 N/m (2 mm punch, 0.05 mm forest) and 1.31e+06 N/m for the 1.5 mm pillar 0.05 mm tall. Cell stiffness (assumed 50-150 um full-scale deflection): 1 N cell 6.67e+03-2e+04 N/m, 10 N cell 6.67e+04-2e+05 N/m.
 
+
+## In situ at 750 C (trend only)
+
+Modulus and buckling stress taken as 0.23-0.30 of room temperature (Bhowmick 2018, dense interconnected pillars in vacuum). Smallest punch whose onset force stays at 20x the 1 N cell's noise:
+
+- class S: 0.25 mm (onset 1.6 to 4.8 mN)
+- class L: 0.25 mm (onset 4.3 to 13 mN)
+- class M: 0.1 mm (onset 1.6 to 4.9 mN)
+- class D: 0.1 mm (onset 2.9 to 8.7 mN)

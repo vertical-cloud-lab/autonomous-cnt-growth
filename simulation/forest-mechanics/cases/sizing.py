@@ -212,11 +212,31 @@ def main():
     m_train = (0.02, 0.1)   # kg, punch + holder + cell moving end, agent-proposed
     out["load_train_resonance_Hz"] = {c: [float(np.sqrt(k_cell[c][0] / m_train[1]) / (2 * np.pi)),
                                           float(np.sqrt(k_cell[c][1] / m_train[0]) / (2 * np.pi))] for c in k_cell}
+    # in situ at growth temperature: knock-down of modulus and buckling stress at 750 C, 0.23-0.30 of room
+    # temperature (Bhowmick et al. 2018, Carbon 140, 290, doi:10.1016/j.carbon.2018.09.075, dense interconnected
+    # pillars in vacuum; via simulation/validation-data/forest-mechanics/forest_mechanics_temperature.csv).
+    # A trend only: different material and atmosphere.
+    KD = (0.23, 0.30)
+    hot = {}
+    for cls, d in out["classes"].items():
+        for r in d["flat_punch_on_film"]:
+            lo = r["F_onset_N"][0] * KD[0]
+            hot.setdefault(cls, {})[f"{r['punch_d_mm']:g} mm"] = {
+                "F_onset_750C_N": [lo, r["F_onset_N"][1] * KD[1]],
+                "at_least_20x_noise_1N_cell": bool(lo >= 20 * NOISE["1 N (GSO-100)"])}
+    out["in_situ_750C"] = {"knock_down": KD, "source": "Bhowmick2018 via Run 10 (trend only)", "classes": hot}
     (OUT / "sizing.json").write_text(json.dumps(out, indent=1))
     lines.append(f"\n## Stiffness\n\nContact stiffness of as-grown forests: {kmin:.3g} N/m (0.1 mm punch, 3 mm forest, softest class) "
                  f"to {kmax:.3g} N/m (2 mm punch, 0.05 mm forest) and {kmax_p:.3g} N/m for the 1.5 mm pillar 0.05 mm tall. "
                  f"Cell stiffness (assumed 50-150 um full-scale deflection): 1 N cell {k_cell['1 N (GSO-100)'][0]:.3g}-"
                  f"{k_cell['1 N (GSO-100)'][1]:.3g} N/m, 10 N cell {k_cell['10 N (GSO-1K)'][0]:.3g}-{k_cell['10 N (GSO-1K)'][1]:.3g} N/m.\n")
+    lines.append("\n## In situ at 750 C (trend only)\n\nModulus and buckling stress taken as 0.23-0.30 of room temperature "
+                 "(Bhowmick 2018, dense interconnected pillars in vacuum). Smallest punch whose onset force stays at 20x the 1 N "
+                 "cell's noise:\n")
+    for cls, v in out["in_situ_750C"]["classes"].items():
+        ok = [k for k, x in v.items() if x["at_least_20x_noise_1N_cell"]]
+        lines.append(f"- class {cls}: {ok[0] if ok else 'none'} (onset {v[ok[0]]['F_onset_750C_N'][0] * 1e3:.2g} to "
+                     f"{v[ok[0]]['F_onset_750C_N'][1] * 1e3:.2g} mN)" if ok else f"- class {cls}: none")
     (OUT / "tables.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     plot(out)
