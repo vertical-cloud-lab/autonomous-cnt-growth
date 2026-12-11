@@ -180,8 +180,29 @@ if not getattr(sys, "_cnt_vendor_audit", False):
     sys._cnt_vendor_audit = True
 
 
+def _step_free_shapes(f: Path) -> list:
+    """The top-level shapes of a STEP file (XDE free shapes): an assembly once, with its parts placed.
+
+    Some exporters (Lesker's VacuCAD files) also write every part and subassembly as a root of its own, so
+    the plain reader returns each part twice, once at its own origin. The free shapes leave those out."""
+    from OCP.IFSelect import IFSelect_RetDone
+    from OCP.STEPCAFControl import STEPCAFControl_Reader
+    from OCP.TCollection import TCollection_ExtendedString
+    from OCP.TDF import TDF_LabelSequence
+    from OCP.TDocStd import TDocStd_Document
+    from OCP.XCAFDoc import XCAFDoc_DocumentTool
+    doc = TDocStd_Document(TCollection_ExtendedString("XmlOcaf"))
+    r = STEPCAFControl_Reader()
+    if r.ReadFile(str(f)) != IFSelect_RetDone or not r.Transfer(doc):
+        return []
+    tool = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
+    labels = TDF_LabelSequence()
+    tool.GetFreeShapes(labels)
+    return [cq.Shape.cast(tool.GetShape_s(labels.Value(i))) for i in range(1, labels.Length() + 1)]
+
+
 def _import_cad(f: Path) -> list:
-    """Shapes from a STEP or IGES file."""
+    """Shapes from a STEP or IGES file (a STEP file's top-level shapes; see _step_free_shapes)."""
     if f.suffix.lower() in (".igs", ".iges"):
         from OCP.IGESControl import IGESControl_Reader
         from OCP.IFSelect import IFSelect_RetDone
@@ -190,7 +211,11 @@ def _import_cad(f: Path) -> list:
             raise ValueError(f"cannot read IGES {f}")
         r.TransferRoots()
         return [cq.Shape.cast(r.OneShape())]
-    return [v for v in cq.importers.importStep(str(f)).vals() if isinstance(v, cq.Shape)]
+    try:
+        shapes = _step_free_shapes(f)
+    except Exception:  # noqa: BLE001 - an OCP without XDE: the plain reader
+        shapes = []
+    return shapes or [v for v in cq.importers.importStep(str(f)).vals() if isinstance(v, cq.Shape)]
 
 
 def _place(shape: cq.Shape, tf: dict | None) -> cq.Shape:

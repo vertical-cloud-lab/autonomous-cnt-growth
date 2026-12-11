@@ -125,13 +125,13 @@ def _main(shape):
     return max(sols, key=lambda x: x.Volume()) if sols else shape
 
 
-def align(vendor_raw, drawn, n_iou: int = 200) -> dict:
+def align(vendor_raw, drawn, n_iou: int = 200, whole: bool = False) -> dict:
     """Best axis-aligned rotation and translation of the vendor file onto the reconstruction.
 
     Matches the largest solid of each (bounding-box sizes, then overlap), identity first on ties, and centers
     the two bodies' boxes. Reports the body's size error and overlap, and the whole file's box error.
     """
-    mv, md = _main(vendor_raw), _main(drawn)
+    mv, md = (vendor_raw, drawn) if whole else (_main(vendor_raw), _main(drawn))
     d = _bb(md)
     dl = [d[1] - d[0], d[3] - d[2], d[5] - d[4]]
     dc = [(d[0] + d[1]) / 2, (d[2] + d[3]) / 2, (d[4] + d[5]) / 2]
@@ -230,6 +230,9 @@ def main() -> int:
     ap.add_argument("--iou-samples", type=int, default=200, help="0: match box sizes only (large vendor files)")
     ap.add_argument("--manifest", type=Path, action="append", default=[],
                     help="more rows in MANIFEST.md's table format (files cached here but not yet in the private repo)")
+    ap.add_argument("--whole", action="store_true",
+                    help="align the whole file on the whole reconstruction, not the largest solid of each "
+                         "(assemblies whose reconstruction has the same parts, like Lesker's fittings)")
     ap.add_argument("--terms", help="replace vendor_cad.terms in every part.yaml written")
     ap.add_argument("--note", help="the cache_note for every part.yaml written")
     a = ap.parse_args()
@@ -259,11 +262,11 @@ def main() -> int:
                 mod = L.load_module(ref)
                 r = mod.build("drawing")
                 drawn = (r[0] if isinstance(r, tuple) else r).val()
-                if not isinstance(drawn, cq.Shape) or len(drawn.Solids()) == 0:
+                if a.whole or not isinstance(drawn, cq.Shape) or len(drawn.Solids()) == 0:
                     drawn = cq.Compound.makeCompound([v for v in (r[0] if isinstance(r, tuple) else r).vals()
                                                       if isinstance(v, cq.Shape)])
                 raw = cq.Compound.makeCompound(L._import_cad(f))
-                tf = align(raw, drawn, a.iou_samples)
+                tf = align(raw, drawn, a.iou_samples, a.whole)
                 res.update(tf)
                 # a file with no solids (surfaces only) is kept for fidelity checks; build("auto") then keeps the
                 # reconstruction, since interference checks need solids (libcad.choose)

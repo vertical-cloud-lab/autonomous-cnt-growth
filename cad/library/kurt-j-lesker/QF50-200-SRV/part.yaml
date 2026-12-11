@@ -206,6 +206,8 @@ still_guessed:
 - the lip's lead-in rounds (0.25) and the lip-to-web fillet (0.15 used so the ring clears the flanges' counterbore edges)
 render: render.png (cad/library/render_library.py at 915c5d0)
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign
-    in'
-  files: []
+  terms: "Kurt J. Lesker VacuCAD files (STP, and DXF where offered) from the part page's 'Product VacuCAD Files' panel, which needs a lesker.com sign-in. Lesker's Terms of Use (Use Limitation): the site is 'for your personal and non-commercial use. You may not modify, copy, distribute, transmit, display, perform, reproduce, publish, license, create derivative works from, transfer, or sell any information, software, products or services obtained from the Services and the Website.' So the files are used for fit and fidelity checks only: never committed, published or rendered."
+  cache_note: "Downloaded 2026-12-11 (issue 45) in a headed browser signed in with Sterling's lesker.com account, and handed to Sterling encrypted (release vendor-cad-lesker-20261211) for the private cnt-vendor-cad repo; until it is there, a fresh run has no copy and build('auto') keeps the reconstruction. Cached in cad/vendor-cache/ for fit and fidelity checks only: never committed, published or rendered; renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "qf50-200-srv.stp", sha256: b7766c5982b7c11e5f27bc16a55a833e24e8356f97559e8ac9613db5785bef99, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}]}, build_kwargs: {installed: false}}
+    - {file: "qf50-200-srv.dxf", sha256: ba1d15b8652a3a562a00936bcb65a41355b509e730b0344d456fa8ddd5582501, kind: 2D drawing}

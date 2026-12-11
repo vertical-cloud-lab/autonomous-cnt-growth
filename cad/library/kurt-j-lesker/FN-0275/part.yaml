@@ -180,7 +180,8 @@ render: >-
   is https://www.youtube.com/watch?v=-6j2-gpASfE (video ID -6j2-gpASfE, for the playlist 'Autonomous CNT growth instrument: design
   progression')
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in.
-    A person with an account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/FN-0275/ and list it under files (file,
-    sha256, to_part_frame); build(''auto'') then returns it instead of the reconstruction.'
-  files: []
+  terms: "Kurt J. Lesker VacuCAD files (STP, and DXF where offered) from the part page's 'Product VacuCAD Files' panel, which needs a lesker.com sign-in. Lesker's Terms of Use (Use Limitation): the site is 'for your personal and non-commercial use. You may not modify, copy, distribute, transmit, display, perform, reproduce, publish, license, create derivative works from, transfer, or sell any information, software, products or services obtained from the Services and the Website.' So the files are used for fit and fidelity checks only: never committed, published or rendered."
+  cache_note: "Downloaded 2026-12-11 (issue 45) in a headed browser signed in with Sterling's lesker.com account, and handed to Sterling encrypted (release vendor-cad-lesker-20261211) for the private cnt-vendor-cad repo; until it is there, a fresh run has no copy and build('auto') keeps the reconstruction. Cached in cad/vendor-cache/ for fit and fidelity checks only: never committed, published or rendered; renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "fn-0275.stp", sha256: c810fcb09672d41cea23a600a9ae3b921eb8919953763e913b36a9ac4f9af35c, to_part_frame: {rotate: [{axis: [0, 0, 1], deg: 90}], translate: [0.0, 0.0, -6.35]}}
+    - {file: "fn-0275.dxf", sha256: 2cf24748c7d811b794c6baf5f4f8c8235603c4346f36c92166c715171e5db426, kind: 2D drawing}
