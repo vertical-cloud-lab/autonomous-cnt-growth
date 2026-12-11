@@ -5,3 +5,42 @@
   warnings.warn(
 /home/runner/mlenv/sevenn/lib/python3.12/site-packages/sevenn/calculator.py:93: UserWarning: No tensor product accelerator is enabled for SevenNetCalculator. SevenNet may run much slower without a TP accelerator. Please refer to the accelerator section of the documentation.
   util.warn_no_tp_accelerator('SevenNetCalculator')
+{
+ "model": "7net-0",
+ "desc": "SevenNet-0 (11Jul2024, MPtrj)",
+ "n_struct": 300,
+ "n_atoms": 27245,
+ "stride": 1,
+ "e_rmse_meV_atom": 270.463273318417,
+ "e_rmse_meV_atom_bs_sd": 88.19316428567555,
+ "f_rmse_eV_A": 1.0878266335375009,
+ "f_rmse_bs_sd": 0.294879780306445,
+ "f_mae_eV_A": 0.4716342658743389,
+ "f_rmse_Fe": 1.746898762052942,
+ "f_rmse_C": 0.5901675085410141,
+ "ref_force_rms": 1.7178120741837768,
+ "mu_fit_eV": {
+  "Fe": 2.676611179432587,
+  "C": 1.0947552377195409
+ },
+ "by_group": {
+  "FeC": {
+   "n_struct": 210,
+   "e_rmse_meV_atom": 304.77571952190294,
+   "f_rmse": 1.1826228247896755
+  },
+  "Fe": {
+   "n_struct": 45,
+   "e_rmse_meV_atom": 206.1732110475955,
+   "f_rmse": 0.7086777717199103
+  },
+  "C": {
+   "n_struct": 45,
+   "e_rmse_meV_atom": 108.08964871795885,
+   "f_rmse": 0.29173983577476775
+  }
+ },
+ "seconds": 337.8,
+ "s_per_atom_eval": 0.012397479704704431
+}
+exit 0

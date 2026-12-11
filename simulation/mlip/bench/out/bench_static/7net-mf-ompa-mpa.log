@@ -1,0 +1,11 @@
+=== 2026-12-11T12:12:43Z bench_static.py --model 7net-mf-ompa-mpa  --tests fe_bulk,carbon_refs,h2,fe3c,c_in_bcc,c_in_fcc,h_in_bcc,surfaces,adsorption_atoms,nanotubes (threads 1)
+/home/runner/mlenv/sevenn/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/sevenn/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/runner/mlenv/sevenn/lib/python3.12/site-packages/sevenn/calculator.py:93: UserWarning: No tensor product accelerator is enabled for SevenNetCalculator. SevenNet may run much slower without a TP accelerator. Please refer to the accelerator section of the documentation.
+  util.warn_no_tp_accelerator('SevenNetCalculator')
+[7net-mf-ompa-mpa] fe_bulk done in 5.6 s
+[7net-mf-ompa-mpa] carbon_refs done in 30.5 s
+[7net-mf-ompa-mpa] h2 done in 2.5 s
+[7net-mf-ompa-mpa] fe3c done in 221.8 s

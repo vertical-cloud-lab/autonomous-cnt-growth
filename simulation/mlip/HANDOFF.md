@@ -5,7 +5,8 @@ pass and for Rob and Sterling to accept or reject. Nothing here is decided.
 
 1. **`simulation/plan.md`, section 3, row K (machine-learned potentials).**
    - Verdict: from "later, if Rob wants a mechanism aim" to "year 1 for carbon-only questions". DeepCNT-22
-     (Hedman et al. 2024) runs today and is the most accurate candidate on DFT data from CNT growth.
+     (Hedman et al. 2024) runs today and has the lowest energy error on DFT data from CNT growth (three
+     ORB v3 models have lower force errors).
      H-containing chemistry stays later and needs fine-tuning.
    - Scale and cost: "GPU-days per trajectory" becomes about 220 L40S GPU-hours for the first round
      (`orc/README.md`, sized before the smoke test), after a 1.5 GPU-hour smoke test (J0) that measures
@@ -14,7 +15,7 @@ pass and for Rob and Sterling to accept or reject. Nothing here is decided.
 2. **`simulation/plan.md`, section 1, short answer 4** ("ML-potential MD at microseconds would use ORC's
    L40S GPUs (not sized here)"): sized now. About 220 GPU-hours for J0 to J3 and the J1x cross-check;
    the k = 0.5 per ns runs (Hedman's rate) are 106 of them. The gated ORC session's brief is
-   `simulation/mlip/orc/BRIEF.md`: J0, then J1a, J3 and J1x (about 24 GPU-hours) without asking.
+   `simulation/mlip/orc/BRIEF.md`: J0, then J1a, J3 and J1x (about 26 GPU-hours) without asking.
 3. **`simulation/plan.md`, section 1, short answer 6, and section 5 ("The force-field risk").** Add the MLIP
    version of the warning: no tested potential handles Fe-C-H at DFT accuracy.
    - Every foundation potential underestimates the C migration barrier in bcc Fe. The best are 0.67 to
@@ -40,7 +41,9 @@ pass and for Rob and Sterling to accept or reject. Nothing here is decided.
      stage-gated).
    - Fallback: report trends only, as the plan already says for ReaxFF.
 7. **`decisions/decisions.csv`**: record the potential choice proposed in `README.md`, section 2, as
-   "proposed" (Sterling or Rob to accept).
+   "proposed" (Sterling or Rob to accept): J1 DeepCNT-22; J1x ORB-v3-c-inf-MPA and GRACE-2L-OMAT; J2
+   GRACE-2L-OMAT (the only one with the C2H2 scission barrier within tolerance; Academic Software
+   License, non-commercial); J3 DeepCNT-22 and GRACE-2L-OMAT.
 8. **`docs/overview.md`, open questions**: one new question for Rob. "Is a mechanism aim (why one catalyst
    particle stops, with MD) wanted in the proposal? If so, budget the DFT labeling for fine-tuning:
    about 20,000 core-hours for a 200-structure pilot, up to about 0.5 M core-hours for the full set, on

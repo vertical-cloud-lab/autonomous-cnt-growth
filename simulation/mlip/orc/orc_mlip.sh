@@ -119,9 +119,10 @@ submit() {
     j2 | j3 | j1x)
         local pick="${3:-}" env="${4:-}"
         [ -n "$pick" ] && [ -n "$env" ] || die "usage: orc_mlip.sh submit $WHAT PICK ENV (for example orb-v3-c-inf-mpa orb)"
-        queued "mlip-$WHAT" && { echo "$WHAT has a job queued or running; not submitted again"; return 0; }
+        local name="mlip-$WHAT-$pick"   # one job per job type and potential (J1x may run for two potentials)
+        queued "$name" && { echo "$WHAT with $pick has a job queued or running; not submitted again"; return 0; }
         local script=fm_gas.sbatch; [ "$WHAT" = j3 ] && script=melt.sbatch; [ "$WHAT" = j1x ] && script=xsupply.sbatch
-        jid="$(cd "$W" && sbatch --parsable --gpus="$GPUS" ${TIME:+--time=$TIME} \
+        jid="$(cd "$W" && sbatch --parsable --job-name="$name" --gpus="$GPUS" ${TIME:+--time=$TIME} \
             --export=ALL,REPO="$REPO",PICK="$pick",ENV="$env",PS="${PS:-500}",MLIP_WORK="$W" "$M/orc/$script")"
         record "$WHAT" "$jid"
         echo "$WHAT: $pick ($env), job $jid"
@@ -177,7 +178,7 @@ pack() {
             cp "$r"/md_src/out/*.json "$d/" 2> /dev/null || true
             [ "${TRAJ:-0}" = 1 ] && cp "$r"/md_src/out/*.extxyz "$d/" 2> /dev/null || true
         done
-        mkdir -p "$tmp/logs"; cp "$W"/logs/mlip-"$WHAT"_*.out "$tmp/logs/" 2> /dev/null || true
+        mkdir -p "$tmp/logs"; cp "$W"/logs/mlip-"$WHAT"[-_]*.out "$tmp/logs/" 2> /dev/null || true
         ;;
     *) die "usage: orc_mlip.sh pack smoke|j1|j1x|j2|j3" ;;
     esac

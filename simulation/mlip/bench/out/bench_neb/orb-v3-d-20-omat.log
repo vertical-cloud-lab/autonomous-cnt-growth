@@ -1,0 +1,19 @@
+=== 2026-12-11T11:59:34Z bench_neb.py --model orb-v3-d-20-omat  --reactions c2h2_ads,c2h4_ads  (threads 1)
+/home/runner/mlenv/orb/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/common/training/util.py:20: UserWarning: Setting global torch default dtype to torch.float32.
+  warnings.warn(f"Setting global torch default dtype to {torch_dtype}.")
+/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/common/training/util.py:22: UserWarning: Consider passing 'precision=float32-high' for significantly higher (>2x) model throughput if high precision is not required.
+  warnings.warn(
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "CPU"
+   Kernel cache:
+     /home/runner/.cache/warp/1.20.0
+Module nvalchemiops.neighbors.neighbor_utils 76ba775 load on device 'cpu' took 6.77 ms  (cached)
+Module nvalchemiops.neighbors.naive 315579a load on device 'cpu' took 6.03 ms  (cached)
+orb-v3-d-20-omat c2h2_ads {'E_ads_initial': -2.5431365999538684, 'seconds': 24.6}
+orb-v3-d-20-omat c2h4_ads {'E_ads_initial': -1.3080514151006355, 'seconds': 24.5}
+exit 0

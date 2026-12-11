@@ -1,0 +1,14 @@
+{
+ "model": "mattersim-1m",
+ "desc": "MatterSim v1 1M",
+ "reactions": {
+  "c2h2_ads": {
+   "E_ads_initial": -1.6807518005371094,
+   "seconds": 8.2
+  },
+  "c2h4_ads": {
+   "E_ads_initial": -0.6133041381835938,
+   "seconds": 8.1
+  }
+ }
+}

@@ -4,8 +4,8 @@ Sterling: to start the session, post the text between the two rules below as a c
 the comment with the ORC handle (the usual Claude handle with `-orc` added; named in words here on
 purpose). Approve the run in the `byu-rc` environment, then give it the verification code when it asks.
 
-It costs about 1.5 L40S GPU-hours for J0. The three slices it may start without asking cost about 24
-GPU-hours more (J1a 11, J3 10, J1x 3, before J0's measured speeds). Everything else waits for your go-ahead on
+It costs about 1.5 L40S GPU-hours for J0. The three slices it may start without asking cost about 26
+GPU-hours more (J1a 11, J3 9, J1x 3 for each of two potentials, before J0's measured speeds). Everything else waits for your go-ahead on
 the rescaled table. The plan, sizing and checks are in [`README.md`](README.md).
 
 ---
@@ -49,15 +49,16 @@ failed check and report it.
    - `throughput.json` lists every potential.
 
    Then size the rest from J0's speeds, with the pick from `simulation/mlip/README.md`, section 2
-   (`orb-v3-c-inf-mpa`, environment `orb`, unless that section says otherwise):
+   (`grace-2l-omat`, environment `grace`, unless that section says otherwise):
    ```
-   ssh orc 'bash -lc "bash ~/autonomous-cnt-growth/simulation/mlip/orc/orc_mlip.sh size orb-v3-c-inf-mpa"'
+   ssh orc 'bash -lc "bash ~/autonomous-cnt-growth/simulation/mlip/orc/orc_mlip.sh size grace-2l-omat"'
    ```
 5. **Start the first slices, if J0 passed:**
    - `submit j1a` if the rescaled J1a is at most 25 GPU-hours.
-   - `submit j3 orb-v3-c-inf-mpa orb` if the rescaled J3 is at most 20 GPU-hours.
-   - `submit j1x orb-v3-c-inf-mpa orb` (the carbon-supply cross-check with a second potential) if
-     the rescaled J1x is at most 10 GPU-hours.
+   - `submit j3 grace-2l-omat grace` if the rescaled J3 is at most 20 GPU-hours.
+   - `submit j1x orb-v3-c-inf-mpa orb` and `submit j1x grace-2l-omat grace` (the carbon-supply
+     cross-check with two more potentials; one job each) if each rescaled J1x row is at most 10
+     GPU-hours.
 
    Post the job ids. Do not submit `j1b`, `j1c` or `j2`: they wait for Sterling's go-ahead on the
    rescaled table. If either slice is over its limit, post the table and ask.
@@ -86,6 +87,6 @@ failed check and report it.
 ---
 
 What comes after (not part of this session): when J1a and J3 are back, Sterling decides on `j1b`
-(53 GPU-hours before J0), `j1c` (106) and `j2` (38 with ORB-v3-c-inf-MPA). Each is one `submit` line,
+(53 GPU-hours before J0), `j1c` (106) and `j2` (31 with GRACE-2L-OMAT). Each is one `submit` line,
 and `submit` is safe to repeat: resubmitting a J1 set continues its unfinished runs from their restart
 files.

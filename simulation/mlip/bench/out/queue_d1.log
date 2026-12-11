@@ -13,3 +13,7 @@
 11:45:19 start bench_dataset.py chgnet-0.3  
 11:49:51 end   bench_dataset.py chgnet-0.3 exit exit 0
 11:49:51 start bench_dataset.py 7net-0  
+11:55:41 end   bench_dataset.py 7net-0 exit exit 0
+11:55:41 start bench_dataset.py mace-mpa-0-m  
+12:07:44 end   bench_dataset.py mace-mpa-0-m exit exit 0
+12:07:45 start bench_dataset.py mace-omat-0-m  

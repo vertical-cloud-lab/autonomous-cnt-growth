@@ -115,6 +115,7 @@ def csupply_grid():
     fig, axs = plt.subplots(2, len(temps), figsize=(4.4 * len(temps), 5.6), squeeze=False, sharex=True, sharey="row")
     rows_md = []
     for j, T in enumerate(temps):
+        labels = []  # end labels of the seed-11 lines, spread below so they don't overlap
         for f, d in runs:
             if d["T_K"] != T:
                 continue
@@ -127,12 +128,16 @@ def csupply_grid():
             for ax, y in ((axs[0, j], dis), (axs[1, j], net)):
                 ax.plot(nC[ok], y, color=col[d["k_per_ps"]], lw=2, ls=ls)
             if d["seed"] == 11:
-                axs[0, j].annotate(f"{d['k_per_ps']:g}/ps", (nC[ok][-1], dis[-1]), xytext=(4, 0), textcoords="offset points",
-                                   fontsize=7, color=INK, va="center")
+                labels.append([dis[-1], f"{d['k_per_ps']:g}/ps", nC[ok][-1]])
             last = S[-1]
             mid = min(S, key=lambda s: abs(s["nC"] - 30))
             onset = next((s["nC"] for s in S if s["networked_ge5"] > 0), None)
             rows_md.append((T, d["k_per_ps"], d["seed"], mid, last, onset))
+        labels.sort(key=lambda lab: lab[0])
+        for i in range(1, len(labels)):
+            labels[i][0] = max(labels[i][0], labels[i - 1][0] + 0.06)
+        for y, txt, x in labels:
+            axs[0, j].annotate(txt, (x, y), xytext=(4, 0), textcoords="offset points", fontsize=7, color=INK, va="center")
         axs[0, j].set_title(f"{T:.0f} K", fontsize=9)
         axs[1, j].set_xlabel("carbon atoms added to Fe55")
     axs[0, 0].set_ylabel("fraction dissolved\n(≥4 Fe neighbors, no C)")

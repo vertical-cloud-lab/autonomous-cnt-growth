@@ -1,0 +1,16 @@
+11:52:44 start bench_neb.py 7net-omni-mpa  --reactions c2h2_ads,c2h4_ads 
+11:58:58 end   bench_neb.py 7net-omni-mpa exit exit 0
+11:58:58 start bench_neb.py mattersim-1m  --reactions c2h2_ads,c2h4_ads 
+11:59:34 end   bench_neb.py mattersim-1m exit exit 0
+11:59:34 start bench_neb.py orb-v3-d-20-omat  --reactions c2h2_ads,c2h4_ads 
+12:00:44 end   bench_neb.py orb-v3-d-20-omat exit exit 0
+12:00:44 start bench_neb.py mace-mp-0a-m  --reactions c2h2_ads,c2h4_ads 
+12:02:17 end   bench_neb.py mace-mp-0a-m exit exit 0
+12:02:17 start bench_neb.py 7net-0  --reactions c2h2_ads,c2h4_ads 
+12:03:33 end   bench_neb.py 7net-0 exit exit 0
+12:03:33 start bench_neb.py chgnet-0.3  --reactions c2h2_ads,c2h4_ads 
+12:04:22 end   bench_neb.py chgnet-0.3 exit exit 0
+12:04:22 start bench_neb.py mace-mp-0b3-m  --reactions c2h2_ads,c2h4_ads 
+12:05:56 end   bench_neb.py mace-mp-0b3-m exit exit 0
+12:05:56 start bench_neb.py 7net-mf-ompa-mpa  --reactions c2h2_ads,c2h4_ads 
+12:10:42 end   bench_neb.py 7net-mf-ompa-mpa exit exit 0

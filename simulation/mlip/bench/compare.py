@@ -64,7 +64,7 @@ GROUPS = {
     "Fe surfaces and C on Fe": ["gamma_fe110_Jm2", "gamma_fe100_Jm2", "E_ads_C_fe110_vs_graphene",
                                 "E_ads_C_fe100_hollow_vs_graphene", "dE_C_subsurface_minus_surface_fe100"],
     "H and hydrocarbons": ["E_ads_H_fe110_vs_halfH2", "E_sol_H_tet_bcc_vs_halfH2", "E_ads_c2h2_fe100", "E_ads_c2h4_fe100",
-                           "Ea_c2h2_cc_fe100"],
+                           "Ea_c2h2_cc_fe100", "dE_c2h2_cc_fe100"],
     "carbon nanostructures": ["dE_diamond_graphene", "dE_C60_graphene", "cnt_strain_C_eVA2"],
 }
 

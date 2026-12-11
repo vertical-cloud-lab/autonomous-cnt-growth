@@ -17,7 +17,7 @@ chemistry needs nanoseconds with hydrogen. One L40S does either in hours to days
 |---|---|---|---|
 | J0 smoke | [`smoke_gpu.sbatch`](smoke_gpu.sbatch) | does every candidate give the runner's energies and forces on the GPU, and how fast is each on the production systems? Its speeds replace the assumptions below | all six used here |
 | J1 carbon supply | [`csupply.sbatch`](csupply.sbatch), [`in.csupply.lmp`](in.csupply.lmp), [`j1_runs.csv`](j1_runs.csv) | above what carbon feed rate per particle does carbon stop dissolving and start covering the particle, and how does that threshold move with temperature? | DeepCNT-22 (Fe-C, no H) |
-| J1x cross-check | [`xsupply.sbatch`](xsupply.sbatch) | does a second potential give the same partition as DeepCNT-22 at the runner grid's condition (1 C per ps) and a 10 times slower feed? | ORB-v3-c-inf-MPA (the best carbon-on-iron values of the foundation potentials, and the J2 candidate: J1x also checks that J2's potential gives J1's partition without H) |
+| J1x cross-check | [`xsupply.sbatch`](xsupply.sbatch) | does a second potential give the same partition as DeepCNT-22 at the runner grid's condition (1 C per ps) and a 10 times slower feed? | ORB-v3-c-inf-MPA (the best carbon-on-iron values of the foundation potentials) and GRACE-2L-OMAT (the J2 pick: J1x also checks that J2's potential gives J1's partition without H) |
 | J2 gas | [`fm_gas.sbatch`](fm_gas.sbatch) | what C2H4 and H2 do on Fe55 at 973 to 1173 K: decomposition, carbon delivered per ns, and whether H removes surface carbon | the picked foundation potential (H-capable) |
 | J3 melting | [`melt.sbatch`](melt.sbatch) | is the particle solid, surface-melted or liquid at growth temperatures, with 0, 10 and 17 at% C? | DeepCNT-22 and the pick |
 | J4 fine-tune (optional) | not written; see the fine-tuning plan in [`../README.md`](../README.md) | one potential with DeepCNT-22's carbon and a foundation model's hydrogen | MACE multihead fine-tuning |
@@ -26,7 +26,7 @@ chemistry needs nanoseconds with hydrogen. One L40S does either in hours to days
 
 `orc_mlip.sh size [PICK]` prints this table. Before J0 it uses the assumptions in
 [`size_jobs.py`](size_jobs.py). After J0 it uses J0's measured speeds (`throughput.json`), and the J1
-packing that gave the most steps per GPU-second. Table as of 2026-12-11, before J0, with ORB-v3-c-inf-MPA
+packing that gave the most steps per GPU-second. Table as of 2026-12-11, before J0, with GRACE-2L-OMAT
 as the J2 pick:
 
 | job | what | array tasks | steps per run | time per step | hours per run | GPU-hours |
@@ -35,9 +35,10 @@ as the J2 pick:
 | j1a | 8 runs (1000 to 1300 K, 2 seeds), k = 10 per ns, 4 per GPU | 2 | 4.0e+06 | 4.8 ms | 5.3 h | 11 |
 | j1b | 8 runs, k = 2 per ns, 4 per GPU | 2 | 2.0e+07 | 4.8 ms | 26.4 h (2 x 24 h) | 53 |
 | j1c | 4 runs (1100 and 1300 K, 2 seeds), k = 0.5 per ns (Hedman's rate), 4 per GPU | 1 | 8.0e+07 | 4.8 ms | 105.6 h (5 x 24 h) | 106 |
-| j2 | 6 tasks (973, 1073, 1173 K x 2 seeds), 0.5 ns, ORB-v3-c-inf-MPA | 6 | 6.7e+05 | 34 ms | 6.4 h | 38 |
-| j3 | 3 DeepCNT-22 + 3 pick | 6 | 1.7e+05 | - | 1.9 / 1.6 h | 10 |
+| j2 | 6 tasks (973, 1073, 1173 K x 2 seeds), 0.5 ns, GRACE-2L-OMAT | 6 | 6.7e+05 | 28 ms | 5.1 h | 31 |
+| j3 | 3 DeepCNT-22 + 3 GRACE-2L-OMAT | 6 | 1.7e+05 | - | 1.9 / 1.3 h | 9 |
 | j1x | 4 tasks (1100 and 1300 K, 1 and 0.1 C per ps), ORB-v3-c-inf-MPA through ASE | 4 | 3e4 / 3e5 | 17 ms | 0.1 / 1.4 h | 3 |
+| j1x | the same with GRACE-2L-OMAT | 4 | 3e4 / 3e5 | 14 ms | 0.1 / 1.1 h | 3 |
 | **total** | | | | | | **about 220** |
 
 - **J1 assumptions:** 2.5 ms per step for one 65-atom DeePMD run on an L40S, scaled linearly to the
@@ -98,7 +99,7 @@ Work stays in `~/cnt_hpc/mlip`, and the repo's partial clone is in `~/autonomous
 | `size [PICK]` | login node | the table above from J0's speeds |
 | `submit j1a`, `j1b`, `j1c` | GPU array | a J1 set: PACK runs per card, resumed from restarts when resubmitted |
 | `submit j2 PICK ENV`, `submit j3 PICK ENV` | GPU array | J2 and J3 with the picked potential and its environment |
-| `submit j1x PICK ENV` | GPU array | J1x with a second potential (ORB-v3-c-inf-MPA, environment `orb`) |
+| `submit j1x PICK ENV` | GPU array | J1x with a second potential (ORB-v3-c-inf-MPA in `orb`, then GRACE-2L-OMAT in `grace`; one job per potential) |
 | `status` | login node | the queue, this work's jobs (`sacct`), each J1 run's progress and the quota |
 | `pack smoke`, `j1`, `j2`, `j3` | login node | the small results as one tarball, home paths, the username and the user id scrubbed |
 | `fetch smoke`, `j1`, `j2`, `j3` | **the runner** | pack over the connection, copy, unpack into `results/<what>/<stamp>/` |

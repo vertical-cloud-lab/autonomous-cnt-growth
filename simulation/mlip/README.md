@@ -18,45 +18,44 @@ and the heatmap is [`results/benchmark_heatmap.png`](results/benchmark_heatmap.p
 ✗ marks a value outside max(tolerance, reference uncertainty).
 
 <!-- table:start -->
-| Quantity | Unit | Reference (unc.) | Tol. | Num. unc. | 7net-mf-ompa-omat | grace-2l-oam | orb-v3-c-inf-omat | mace-mpa-0-m | mattersim-5m | deepcnt-22 | ReaxFF (Zou 2012, published) |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| bcc Fe lattice constant | A | 2.832 (0.005) | 0.015 |  | 2.85 | 2.84 | 2.84 | 2.88 ✗ | 2.84 | 2.75 ✗ | 2.84 |
-| bcc Fe bulk modulus | GPa | 198 (15) | 20 |  | 206 | 157 ✗ | 137 ✗ | 207 | 177 ✗ | 168 ✗ |  |
-| fcc - bcc Fe (magnetism-dependent) (not scored) | eV/atom | 0.1 (0.05) | 0.05 |  | 0.116 | 0.117 | 0.119 | 0.118 | 0.149 | 0.00796 | 0.137 |
-| Fe3C formation energy vs bcc Fe + graphite | eV/f.u. | 0.2 (0.04) | 0.1 |  | 0.185 | 0.16 | 0.201 | 0.215 | 0.267 | 0.0167 ✗ | 0.258 |
-| Fe3C cell volume error vs PBE | % | 0 (0.5) | 2 |  | 0.657 | 0.438 | -0.703 | 0.542 | 0.0416 | -3.83 ✗ |  |
-| C solution energy, octahedral site of bcc Fe, vs graphite | eV | 0.74 (0.1) | 0.1 | 0.0577 | 0.86 ✗ | 0.834 | 1.1 ✗ | 1.07 ✗ | 1.37 ✗ | 1.8 ✗ |  |
-| C migration barrier in bcc Fe (tetrahedral saddle) | eV | 0.86 (0.05) | 0.1 | 0.00858 | 0.721 ✗ | 0.674 ✗ | 0.688 ✗ | 0.597 ✗ | 0.721 ✗ | 0.398 ✗ |  |
-| C solution energy in fcc Fe (magnetism-dependent) (not scored) | eV | 0.2 (0.35) | 0.35 |  | 0.369 | 0.144 | 0.33 | 0.854 | 0.163 | 1.66 |  |
-| C vacancy in Fe3C (vs graphene) (not scored) | eV | n/a | 0.2 |  | 0.577 | 0.531 | 0.445 | 0.427 | 0.586 | 0.78 |  |
-| Fe(110) surface energy | J/m2 | 2.45 (0.05) | 0.15 |  | 2.45 | 2.71 ✗ | 2.68 ✗ | 2.36 | 2.17 ✗ | 3.09 ✗ |  |
-| Fe(100) surface energy | J/m2 | 2.5 (0.05) | 0.15 |  | 2.53 | 2.78 ✗ | 2.44 | 2.51 | 2.3 ✗ | 3.11 ✗ |  |
-| C on Fe(110), vs graphite (0.11 ML) | eV | -0.065 (0.1) | 0.15 | 0.0538 | 0.0687 | -0.444 ✗ | -0.534 ✗ | 0.488 ✗ | 0.729 ✗ | -0.0129 |  |
-| C on Fe(100) hollow, vs graphite (0.11 ML) | eV | -0.49 (0.1) | 0.15 | 0.0538 | -0.00735 ✗ | -0.642 ✗ | -0.192 ✗ | 0.151 ✗ | 0.391 ✗ | -0.455 |  |
-| C subsurface minus surface, Fe(100) | eV | 1.18 (0.1) | 0.15 | 0.0538 | 1.1 | 1.35 ✗ | 1.2 | 1.36 ✗ | 0.995 ✗ | 1.9 ✗ |  |
-| H on Fe(110), vs 1/2 H2 | eV | -0.72 (0.05) | 0.1 |  | -0.874 ✗ | -0.809 | -0.961 ✗ | -0.64 | -0.453 ✗ |  | -0.466 ✗ |
-| H solution energy, tetrahedral site of bcc Fe, vs 1/2 H2 | eV | 0.2 (0.03) | 0.1 |  | 0.142 | 0.182 | 0.249 | 0.396 ✗ | 1.1 ✗ |  |  |
-| C2H2 adsorption on Fe(100) (PW91 + ZPE) | eV | -2.83 (0.3) | 0.3 |  |  |  |  |  |  |  |  |
-| C2H4 adsorption on Fe(100) (PW91 + ZPE) | eV | -0.83 (0.3) | 0.3 |  |  | -1.5 ✗ |  |  |  |  |  |
-| C2H2* -> 2 CH* barrier, Fe(100) (constrained C-C drag, highest point) | eV | 1.25 (0.1) | 0.15 |  |  |  |  |  |  |  |  |
-| C2H2* -> 2 CH* barrier, Fe(100), climbing-image NEB from the drag frames (check) (not scored) | eV | 1.25 (0.1) | 0.15 |  |  |  |  |  |  |  |  |
-| C2H2* -> 2 CH* reaction energy, Fe(100) (PW91 + ZPE) | eV | -0.64 (0.15) | 0.2 |  |  |  |  |  |  |  |  |
-| C2H2* -> C2H* + H* barrier, Fe(100) (studies disagree) (not scored) | eV | 0.67 (0.29) | 0.3 |  |  |  |  |  |  |  |  |
-| C2H4* -> C2H3* + H* barrier, Fe(100) (one study) (not scored) | eV | 0.38 (0.15) | 0.2 |  |  |  |  |  |  |  |  |
-| diamond - graphene | eV/atom | 0.128 (0.01) | 0.03 |  | 0.14 | 0.115 | 0.128 | 0.123 | 0.128 | 0.336 ✗ |  |
-| C60 - graphene | eV/atom | 0.4 (0.03) | 0.05 |  | 0.38 | 0.37 | 0.44 | 0.368 | 0.403 | 0.507 ✗ |  |
-| CNT curvature energy, E = C/d^2 | eV A2/atom | 8.4 (0.4) | 0.8 |  | 8.29 | 7.81 | 8.57 | 8.11 | 7.81 | 8.44 |  |
-| graphene zigzag edge (unpassivated) (not scored) | eV/A | n/a | 0.1 |  | 1.17 | 1.02 | 1.27 | 1.2 | 1.15 | 1.1 |  |
-| graphene armchair edge (unpassivated) (not scored) | eV/A | n/a | 0.1 |  | 1.03 | 0.96 | 1.11 | 1.16 | 1.04 | 0.995 |  |
-| force RMSE on the DeepCNT-22 DFT test subset (optB86b-vdW), structures every model has (not scored) | eV/A | n/a | 0.5 |  |  | 0.42 ± 0.0091 | 0.264 ± 0.0054 |  | 0.494 ± 0.053 | 0.316 ± 0.0074 |  |
-| energy RMSE on the DeepCNT-22 test subset, same-composition configurations (means removed), structures every model has (not scored) | meV/atom | n/a | 30 |  |  | 44.2 ± 7.1 | 18.4 ± 1.7 |  | 37.1 ± 4.3 | 13.9 ± 1.9 |  |
-| **score (RMS of error/tol.) ± bootstrap SD** | | | | | **1.09** ± 0.28 | **1.36** ± 0.17 | **1.73** ± 0.29 | **2.04** ± 0.35 | **3.55** ± 0.79 | **4.52** ± 0.86 |
-| score, Fe-C bulk | | | | | 0.88 (6) | 1.24 (6) | 2.04 (6) | 2.17 (6) | 2.69 (6) | 5.40 (6) |
-| score, Fe surfaces and C on Fe | | | | | 1.51 (5) | 1.74 (5) | 1.81 (5) | 2.59 (5) | 3.72 (5) | 3.42 (5) |
-| score, H and hydrocarbons | | | | | 1.16 (2) | 1.39 (3) | 1.74 (2) | 1.50 (2) | 6.64 (2) |  |
-| score, carbon nanostructures | | | | | 0.34 (3) | 0.61 (3) | 0.48 (3) | 0.43 (3) | 0.43 (3) | 4.19 (3) |
-| within tolerance | | | | | 12/16 | 9/17 | 9/16 | 9/16 | 6/16 | 3/14 |
-| CPU s per force call, 54-atom Fe | s | | | | 4.04 | 0.27 | 0.59 | 1.11 | 0.40 | 0.02 |
+| Quantity | Unit | Reference (unc.) | Tol. | Num. unc. | 7net-mf-ompa-omat | grace-2l-omat | orb-v3-c-inf-mpa | mace-matpes-pbe-0 | mattersim-1m | chgnet-0.3 | deepcnt-22 | ReaxFF (Zou 2012, published) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bcc Fe lattice constant | A | 2.832 (0.005) | 0.015 |  | 2.85 | 2.84 | 2.84 | 2.85 ✗ | 2.83 | 2.85 ✗ | 2.75 ✗ | 2.84 |
+| bcc Fe bulk modulus | GPa | 198 (15) | 20 |  | 206 | 184 | 144 ✗ | 106 ✗ | 174 ✗ | 92 ✗ | 168 ✗ |  |
+| fcc - bcc Fe (magnetism-dependent) (not scored) | eV/atom | 0.1 (0.05) | 0.05 |  | 0.116 | 0.124 | 0.0952 | 0.12 | 0.136 | 0.011 | 0.00796 | 0.137 |
+| Fe3C formation energy vs bcc Fe + graphite | eV/f.u. | 0.2 (0.04) | 0.1 |  | 0.185 | 0.181 | 0.136 | 0.155 | 0.241 | -0.0804 ✗ | 0.0167 ✗ | 0.258 |
+| Fe3C cell volume error vs PBE | % | 0 (0.5) | 2 |  | 0.657 | -1.43 | 0.0174 | -3.23 ✗ | 0.67 | 0.115 | -3.83 ✗ |  |
+| C solution energy, octahedral site of bcc Fe, vs graphite | eV | 0.74 (0.1) | 0.1 | 0.0577 | 0.86 ✗ | 0.848 ✗ | 0.887 ✗ | 0.96 ✗ | 1.39 ✗ | 0.378 ✗ | 1.8 ✗ |  |
+| C migration barrier in bcc Fe (tetrahedral saddle) | eV | 0.86 (0.05) | 0.1 | 0.00858 | 0.721 ✗ | 0.734 ✗ | 0.665 ✗ | 0.617 ✗ | 0.684 ✗ | 0.267 ✗ | 0.398 ✗ |  |
+| C solution energy in fcc Fe (magnetism-dependent) (not scored) | eV | 0.2 (0.35) | 0.35 |  | 0.369 | 0.00721 | 0.503 | 0.0427 | -0.254 | 0.0892 | 1.66 |  |
+| C vacancy in Fe3C (vs graphene) (not scored) | eV | n/a | 0.2 |  | 0.577 | 0.487 | 0.593 | 0.619 | 0.438 | 0.299 | 0.78 |  |
+| Fe(110) surface energy | J/m2 | 2.45 (0.05) | 0.15 |  | 2.45 | 2.4 | 2.42 | 2.3 | 1.96 ✗ | 1.16 ✗ | 3.09 ✗ |  |
+| Fe(100) surface energy | J/m2 | 2.5 (0.05) | 0.15 |  | 2.53 | 2.44 | 2.45 | 2.4 | 2.09 ✗ | 1.6 ✗ | 3.11 ✗ |  |
+| C on Fe(110), vs graphite (0.11 ML) | eV | -0.065 (0.1) | 0.15 | 0.0538 | 0.0687 | 0.197 ✗ | 0.0383 | 0.134 ✗ | 0.843 ✗ | 0.677 ✗ | -0.0129 |  |
+| C on Fe(100) hollow, vs graphite (0.11 ML) | eV | -0.49 (0.1) | 0.15 | 0.0538 | -0.00735 ✗ | -0.154 ✗ | -0.24 ✗ | -0.227 ✗ | 0.442 ✗ | -0.145 ✗ | -0.455 |  |
+| C subsurface minus surface, Fe(100) | eV | 1.18 (0.1) | 0.15 | 0.0538 | 1.1 | 0.925 ✗ | 1.18 | 1.2 | 1.18 | 0.75 ✗ | 1.9 ✗ |  |
+| H on Fe(110), vs 1/2 H2 | eV | -0.72 (0.05) | 0.1 |  | -0.874 ✗ | -0.823 ✗ | -0.773 | -0.649 | -0.299 ✗ | -0.623 |  | -0.466 ✗ |
+| H solution energy, tetrahedral site of bcc Fe, vs 1/2 H2 | eV | 0.2 (0.03) | 0.1 |  | 0.142 | 0.173 | 0.141 | 0.285 | 0.847 ✗ | -0.136 ✗ |  |  |
+| C2H2 adsorption on Fe(100) (PW91 + ZPE) | eV | -2.83 (0.3) | 0.3 |  |  | -1.98 ✗ | -2.41 ✗ |  | -1.68 ✗ | -3 |  |  |
+| C2H4 adsorption on Fe(100) (PW91 + ZPE) | eV | -0.83 (0.3) | 0.3 |  |  | -0.787 | -1.02 |  | -0.613 | -1.63 ✗ |  |  |
+| C2H2* -> 2 CH* barrier, Fe(100) (constrained C-C drag, highest point, 0.02 A steps at the top) | eV | 1.25 (0.1) | 0.15 |  |  | 1.32 | 0.676 ✗ |  |  |  |  |  |
+| C2H2* -> 2 CH* reaction energy, Fe(100) (PW91 + ZPE) | eV | -0.64 (0.15) | 0.2 |  |  | -0.898 ✗ | -0.786 |  |  |  |  |  |
+| C2H2* -> C2H* + H* barrier, Fe(100) (studies disagree) (not scored) | eV | 0.67 (0.29) | 0.3 |  |  |  |  |  |  |  |  |  |
+| C2H4* -> C2H3* + H* barrier, Fe(100) (one study) (not scored) | eV | 0.38 (0.15) | 0.2 |  |  |  |  |  |  |  |  |  |
+| diamond - graphene | eV/atom | 0.128 (0.01) | 0.03 |  | 0.14 | 0.0902 ✗ | 0.13 | 0.196 ✗ | 0.116 | 0.12 | 0.336 ✗ |  |
+| C60 - graphene | eV/atom | 0.4 (0.03) | 0.05 |  | 0.38 | 0.528 ✗ | 0.357 | 0.438 | 0.418 | 0.376 | 0.507 ✗ |  |
+| CNT curvature energy, E = C/d^2 | eV A2/atom | 8.4 (0.4) | 0.8 |  | 8.29 | 9.09 | 7.34 ✗ | 8.14 | 7.32 ✗ | 6.1 ✗ | 8.44 |  |
+| graphene zigzag edge (unpassivated) (not scored) | eV/A | n/a | 0.1 |  | 1.17 | 1.11 | 1.19 | 1.09 | 1.23 | 1.04 | 1.1 |  |
+| graphene armchair edge (unpassivated) (not scored) | eV/A | n/a | 0.1 |  | 1.03 | 1 | 1.06 | 1.05 | 1.05 | 1 | 0.995 |  |
+| force RMSE on the DeepCNT-22 DFT test subset (optB86b-vdW), structures every model has (not scored) | eV/A | n/a | 0.5 |  |  | 0.35 ± 0.019 | 0.274 ± 0.0054 |  | 0.429 ± 0.0086 | 0.62 ± 0.0096 | 0.316 ± 0.0074 |  |
+| energy RMSE on the DeepCNT-22 test subset, same-composition configurations (means removed), structures every model has (not scored) | meV/atom | n/a | 30 |  |  | 32.1 ± 5.2 | 15.3 ± 1.4 |  | 23.6 ± 2.6 | 28.4 ± 3 | 13.9 ± 1.9 |  |
+| **score (RMS of error/tol.) ± bootstrap SD** | | | | | **1.09** ± 0.28 | **1.33** ± 0.18 | **1.37** ± 0.27 | **1.76** ± 0.33 | **3.47** ± 0.56 | **3.81** ± 0.56 | **4.52** ± 0.86 |
+| score, Fe-C bulk | | | | | 0.88 (6) | 0.81 (6) | 1.51 (6) | 2.46 (6) | 2.79 (6) | 3.77 (6) | 5.40 (6) |
+| score, Fe surfaces and C on Fe | | | | | 1.51 (5) | 1.50 (5) | 0.82 (5) | 1.12 (5) | 4.32 (5) | 5.44 (5) | 3.42 (5) |
+| score, H and hydrocarbons | | | | | 1.16 (2) | 1.36 (6) | 1.74 (6) | 0.79 (2) | 4.32 (4) | 2.21 (4) |  |
+| score, carbon nanostructures | | | | | 0.34 (3) | 1.72 (3) | 0.92 (3) | 1.39 (3) | 0.84 (3) | 1.69 (3) | 4.19 (3) |
+| within tolerance | | | | | 12/16 | 10/20 | 13/20 | 8/16 | 7/18 | 5/18 | 3/14 |
+| CPU s per force call, 54-atom Fe | s | | | | 4.04 | 0.29 | 0.58 | 1.69 | 0.15 | 0.75 | 0.02 |
 
 Num. unc.: the largest change in any of mattersim-1m, orb-v3-c-inf-omat on going from 54 to 128 Fe atoms, tightening fmax from 0.02 to 0.005 eV/A, or going from a 4- to a 6-layer slab (`bench/convergence.py`). Group scores give the number of quantities in parentheses. Bootstrap SD: 1,000 resamples of the quantities.
 <!-- table:end -->
@@ -86,8 +85,8 @@ A proposal, per job; nothing here is decided. The groups in the table are what e
 | Job | Proposed potential | Why | What it gets wrong | Check |
 |---|---|---|---|---|
 | J1 carbon supply (Fe-C, 10 to 160 ns per run) | **DeepCNT-22** | trained on DFT of CNT growth on Fe particles (optB86b-vdW); the lowest energy error on its own test set (13.9 meV/atom, same-composition configurations); in LAMMPS it is cheap enough for 100 ns runs (13 steps/s on one CPU core here) | bulk Fe-C, which it never saw: C solution energy in bcc Fe 1.80 eV (DFT 0.74), migration barrier 0.40 eV (0.86), bcc lattice constant 3 % short; no H. Its partitions are trends, not numbers | J1x: the same carbon supply with ORB-v3-c-inf-MPA (about 3 GPU-hours). Of the foundation potentials it has the best carbon-on-iron values (C on Fe(110) and C below the Fe(100) surface within tolerance; C solution energy in bcc Fe 0.89 eV against 0.74), an energy error on DeepCNT-22's test set second only to DeepCNT-22 (15 meV/atom) and a force error 0.01 eV/Å above the lowest. It is also the J2 candidate, so J1x checks that J2's potential gives J1's partition without H |
-| J2 C2H4 + H2 on Fe55 | <!-- j2pick -->pending the scission barriers | | | |
-| J3 melting | **DeepCNT-22 and the J2 pick** | two potentials with independent training data; if both put the solid-liquid change at the same temperature, that is the number | DeepCNT-22's Fe surface energies are 25 % high and its bulk modulus 15 % low | the carbon-free particle melts within 100 K of the runner's estimate, and carbon lowers the melting point (`orc/README.md`) |
+| J2 C2H4 + H2 on Fe55 | **GRACE-2L-OMAT** (provisional until this run's last drags are in) | the only potential so far with the C2H2 C-C scission barrier on Fe(100) within tolerance (1.32 eV, DFT 1.25). That step turns adsorbed hydrocarbon into carbon, so it sets J2's carbon delivered per ns. C2H4 adsorption and H in bcc Fe are within tolerance too, and its Fe-C bulk score is the best (0.81); 28 ms per step on the L40S (assumed) | binds C2H2 0.85 eV too weakly (−1.98 against −2.83 eV), which barely matters in 0.5 ns (desorption at 1173 K still takes far longer); binds C on Fe surfaces 0.26 to 0.34 eV too weakly, so it may overstate how much surface carbon H removes; H on Fe(110) 0.10 eV too strong; C60 0.13 eV/atom too high against graphene. Academic Software License (non-commercial) | J1x with GRACE-2L-OMAT (J1's partition without H). The other candidates miss the barrier: ORB-v3-c-inf-MPA (0.68 eV) would break C-C about 500 times too fast at 1073 K, GRACE-2L-OAM (1.62 eV) about 50 times too slowly. GRACE-2L-OAM also binds C on Fe too strongly, so a J2 repeat with it (31 GPU-hours) would bracket the H question from the other side |
+| J3 melting | **DeepCNT-22 and the J2 pick (GRACE-2L-OMAT)** | two potentials with independent training data; if both put the solid-liquid change at the same temperature, that is the number | DeepCNT-22's Fe surface energies are 25 % high and its bulk modulus 15 % low | the carbon-free particle melts within 100 K of the runner's estimate, and carbon lowers the melting point (`orc/README.md`) |
 
 **Fine-tuning plan** (only if Rob wants a mechanism aim; each stage has a gate before the next):
 
@@ -157,6 +156,45 @@ Four kinds of uncertainty, each shown where it applies:
 ## 4. Runner MD: what bears on termination
 
 <!-- md:start -->
+DeepCNT-22 MD of carbon fed to an Fe55 particle, on the runner ([`md/csupply.py`](md/csupply.py)). Every
+0.25, 0.5 or 1 ps (4, 2 or 1 C per ps) a carbon atom appears 1.9 Å outside a random surface Fe atom, where
+a decomposed C2H4 would leave it, up to 60 atoms. Runs are at 1100 and 1300 K, with a Nose-Hoover chain
+thermostat, 2 fs steps and 0.095 s per step on one core. Every 0.5 ps each carbon atom is classed as
+dissolved (four or more Fe neighbors, no C neighbor), a surface monomer, C-C bonded, or in a network of five
+or more bonded C. Seed 11 is complete. Seed 12 repeats it; rows with fewer than 60 C were still running when
+the table was made.
+
+![Carbon partition as carbon is fed to Fe55](results/csupply_grid.png)
+
+<!-- md-table:start -->
+| T (K) | feed (C/ps) | seed | C added | dissolved | surface monomer | C-C bonded | in networks ≥5 C | largest C cluster | Fe surface under networks | first network (≥5 C) at | at 30 C: dissolved / networks |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1100 | 4 | 11 | 60 | 15 | 1 | 44 | 16 | 11 | 0.35 | 37 C | 18 / 0 of 30 |
+| 1100 | 4 | 12 | 16 | 9 | 1 | 6 | 0 | 2 | 0.00 | none by 16 C | 9 / 0 of 16 |
+| 1100 | 2 | 11 | 60 | 14 | 1 | 45 | 12 | 6 | 0.26 | 52 C | 16 / 0 of 30 |
+| 1100 | 1 | 11 | 60 | 19 | 0 | 41 | 0 | 4 | 0.00 | none by 60 C | 20 / 0 of 30 |
+| 1300 | 4 | 11 | 60 | 13 | 4 | 43 | 5 | 5 | 0.12 | 53 C | 20 / 0 of 30 |
+| 1300 | 4 | 12 | 16 | 12 | 2 | 2 | 0 | 2 | 0.00 | none by 16 C | 12 / 0 of 16 |
+| 1300 | 2 | 11 | 60 | 15 | 0 | 45 | 10 | 5 | 0.16 | 55 C | 16 / 0 of 30 |
+| 1300 | 1 | 11 | 60 | 15 | 1 | 44 | 5 | 5 | 0.12 | 56 C | 15 / 0 of 30 |
+<!-- md-table:end -->
+
+What it shows (one seed per condition so far, so trends only):
+
+- **The particle takes up a limited amount of carbon.** The dissolved count peaks at 18 to 26 atoms and
+  ends at 13 to 19 (19 to 26 at% of the particle), whatever the feed. Everything after that stays on the
+  surface in C-C bonds.
+- **At 1100 K the feed decides when networks form.** The first network of five or more C appears at 37 C
+  at 4 C per ps and at 52 C at 2 C per ps. At 1 C per ps none forms by 60 C, and the particle dissolves the
+  most (26 atoms at the peak).
+- **At 1300 K the feed hardly matters.** Networks appear at 53 to 56 C at all three feeds and stay small
+  (5 C). Even at 4 C per ps the particle keeps up, and networks start only once it is saturated.
+- This is the pattern a feed threshold k*(T) that rises with temperature would give: between 1 and 4 C
+  per ps at 1100 K on this time scale, and above 4 at 1300 K. The feeds are 10^5 to 10^7 times the real
+  carbon flux per particle, so these are not the furnace's numbers. J1 on ORC maps k*(T) at 1000 to 1300 K
+  down to 0.5 C per ns, and J1x checks the partition with two foundation potentials.
+- The first run's Langevin runs (`md/out/csupply_*_s1`, `_s2`, `_s3`) are kept but left out of the grid
+  because they use a different thermostat.
 <!-- md:end -->
 
 ## 5. GPU production on ORC (prepared, not run)
@@ -168,15 +206,15 @@ is the ready-to-post brief for the approval-gated ORC session (named in words on
 |---|---|---|---|
 | J0 smoke | does every candidate reproduce the runner's energies on the GPU (all 18 in [`orc/ref_energies.json`](orc/ref_energies.json)), and how fast is each on the production systems? Its speeds rescale the rest | the nine candidates for the pick | 1.5 |
 | J1 carbon supply (LAMMPS, 20 runs packed 4 per card) | the feed rate per particle above which carbon covers the particle instead of dissolving, k*(T), at 1000 to 1300 K and down to Hedman's 0.5 C per ns | DeepCNT-22 | 170 (j1a 11, j1b 53, j1c 106) |
-| J1x cross-check (4 tasks) | does a second potential give the same partition at the runner grid's 1 C per ps and at 0.1 C per ps? | ORB-v3-c-inf-MPA | 3 |
-| J2 C2H4/H2 (6 tasks, 0.5 ns) | decomposition, carbon delivered per ns, whether H removes surface carbon | the J2 pick (section 2) | 38 |
-| J3 melting (6 tasks) | solid, surface-melted or liquid at growth temperatures, with 0, 10 and 17 at% C | DeepCNT-22 and the J2 pick | 10 |
+| J1x cross-check (4 tasks per potential) | does a second potential give the same partition at the runner grid's 1 C per ps and at 0.1 C per ps? | ORB-v3-c-inf-MPA and GRACE-2L-OMAT | 6 |
+| J2 C2H4/H2 (6 tasks, 0.5 ns) | decomposition, carbon delivered per ns, whether H removes surface carbon | GRACE-2L-OMAT (section 2) | 31 |
+| J3 melting (6 tasks) | solid, surface-melted or liquid at growth temperatures, with 0, 10 and 17 at% C | DeepCNT-22 and GRACE-2L-OMAT | 9 |
 | **Total** | | | **about 220** |
 
 These are estimates before J0, from the runner's speeds scaled by published GPU speedups
 ([`orc/size_jobs.py`](orc/size_jobs.py)); `orc_mlip.sh size` redoes the table from J0's measured speeds.
 The brief lets the gated session start J0 and then three small slices on its own (J1a, J3 and J1x, about
-24 GPU-hours, each only if J0's rescaled cost stays under a cap). J1b, J1c and J2 (about 200 GPU-hours)
+26 GPU-hours, each only if J0's rescaled cost stays under a cap). J1b, J1c and J2 (about 190 GPU-hours)
 wait for Sterling's go-ahead. The LAMMPS input for J1 ran on the runner's CPU with the DeePMD plugin
 (10 carbon atoms deposited, 9.4 steps/s), and `orc_mlip.sh pack` was tested on a mock results tree.
 
@@ -251,6 +289,11 @@ design progression", which the upload token can't edit):
 - **Google Scholar** showed a reCAPTCHA through the lab Pi at 04:56 UTC, so this run stopped using it.
   ACS, ScienceDirect, AIP and RSC pages showed bot checks through the Pi, and the runs stopped at each.
   Those papers are `abstract-only` unless an open copy was found.
+- **Resume run (2026-12-11):** Edison refused the key again (403 at 10:41 UTC). Manual searches (OpenAlex,
+  Semantic Scholar) for DeePMD-kit's GPU speed found DeePMD-kit v3's benchmark (main text read in full). Its
+  SI tables, with the small-system timings, sat behind PMC's bot check from the runner and a reCAPTCHA
+  through the lab Pi, so this run stopped there. J0 measures the speed instead
+  ([`literature/sources-survey.md`](literature/sources-survey.md), last section).
 - **UMA** (Meta's fairchem models) is gated on Hugging Face (manual approval, sign-in). This run does not
   sign in, so UMA and eSEN are not benchmarked. Sterling could request access and stage the weights.
 

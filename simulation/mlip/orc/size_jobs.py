@@ -93,13 +93,16 @@ def table(tp, pick, ps, hours_limit=24.0):
     h3_fm = n3 * s_gas * 0.5 / 3600 if g else n3 * assumed_gas_s_per_step(pick) / 3600
     total += 3 * (h3_dp + h3_fm)
     rows.append(("j3", "3 DeepCNT-22 + 3 pick", 6, f"{n3:.1e}", "-", f"{h3_dp:.1f} / {h3_fm:.1f} h", f"{3 * (h3_dp + h3_fm):.0f}"))
-    # J1x: csupply.py through ASE with a second potential, 3e4 + 3e5 steps at each of two temperatures, about
-    # 100 atoms: assumed at most 2 times faster per step than the same potential on J2's 275 atoms
-    s_x = assumed_gas_s_per_step(os.environ.get("XPICK", "orb-v3-c-inf-mpa")) * 0.5
-    hx = 2 * (3e4 + 3e5) * s_x / 3600
-    total += hx
-    rows.append(("j1x", "4 tasks, " + os.environ.get("XPICK", "orb-v3-c-inf-mpa"), 4, "3e4 / 3e5", f"{s_x * 1e3:.0f} ms",
-                 f"{3e4 * s_x / 3600:.1f} / {3e5 * s_x / 3600:.1f} h", f"{hx:.0f}"))
+    # J1x: csupply.py through ASE with each cross-check potential (XPICK, comma-separated), 3e4 + 3e5 steps at each
+    # of two temperatures, about 100 atoms: at most 2 times faster per step than the same potential on J2's 275
+    # atoms (J0's measured J2-size speed when there is one, else the assumption)
+    for xp in os.environ.get("XPICK", "orb-v3-c-inf-mpa,grace-2l-omat").split(","):
+        gx = gas.get(xp, {})
+        s_x = (gx.get("s_per_step_last_block") or gx.get("s_per_step") or assumed_gas_s_per_step(xp)) * 0.5
+        hx = 2 * (3e4 + 3e5) * s_x / 3600
+        total += hx
+        rows.append(("j1x", f"4 tasks, {xp}", 4, "3e4 / 3e5", f"{s_x * 1e3:.0f} ms",
+                     f"{3e4 * s_x / 3600:.1f} / {3e5 * s_x / 3600:.1f} h", f"{hx:.0f}"))
     out = [f"speeds: J1 {src} ({p1:.0f} steps/s for one run; {each:.0f} each with {pack} per GPU), "
            f"J2 {src_g}, J3 assumed", "",
            "| job | what | array tasks | steps per run | time per step | hours per run | GPU-hours |",
