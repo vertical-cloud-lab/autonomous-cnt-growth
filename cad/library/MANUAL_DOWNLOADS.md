@@ -7,12 +7,16 @@
 - **19 parts the models use.** Each was compared with its reconstruction in this pass, so each is class C in [`sources_pr40.csv`](../../design/integrated/fidelity/sources_pr40.csv):
   - McMaster-Carr STEP (16): 2283T1, 5537T536, 5537T67, 5537T902, 5537T983, 7592T663, 91292A113, 91828A251, 92095A226, 92095A240, 92095A242, 92095A286, 92095A290, 92196A146, 92196A148 and 92196A151;
   - Agilent IDP3B01 (the `IDP-3 3D Drawing.zip`), TDK-Lambda Z20-10-U (STEP) and Omron E5CC-QX2ASM-800 (IGES).
-- **Six McMaster files no model uses yet.** They give growth BOM lines G99, G58, G97, G96, G98 and G79 their part numbers, and each has a library folder:
+- **Six McMaster files the models still draw generically.** They give growth BOM lines G99, G58, G97, G96, G98 and G79 their part numbers, and each has a library folder. The gas panel now takes two sizes from them, the M5 nylon-insert nut's 5.0 mm height and the 8-32 head's 6.858 mm:
   - 91292A125, 91292A126, 91292A127 and 91292A128: M5 socket head screws, 12, 16, 18 and 20 mm long;
   - 92196A198: an 8-32 x 7/8 in. socket head screw;
   - 93625A200: an M5 nylon-insert locknut.
   - G59 (M5 x 8 mm) still has no part number.
-- **The cache is for checks only.** Its files are never committed, rendered or published. Renders and exports keep the reconstructions: render scripts never load vendor CAD, and `CNT_VENDOR_CAD=off` keeps vendor files out of exports.
+- **Two files have surfaces only.** Agilent's STEP and Omron's IGES have no solids, so their `part.yaml` entries say `surfaces_only: true`. `build("auto")` keeps the reconstruction for them, since interference checks need solids, and `check_fidelity.py` still compares boxes and sections.
+- **The cache is for checks only.** Its files are never committed, rendered or published. Renders and exports keep the reconstructions:
+  - render scripts never load vendor CAD;
+  - `CNT_VENDOR_CAD=off` keeps vendor files out of exports;
+  - once a process has loaded a vendor file, `libcad` refuses any image, video, CAD or archive write into the repo (`check_vendor_guard.py` plants six such writes).
 - **sha256 values.** The manifest's sha256 values are of the original downloads, which have CRLF line endings. The cache stores the files with LF line endings, and libcad accepts either form.
 
 **(b) What is reconstructed, and how well.** The class and basis of each modeled part come from the registry [`geometry_sources.py`](../../design/integrated/fidelity/geometry_sources.py):
