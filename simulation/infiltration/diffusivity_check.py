@@ -41,6 +41,11 @@ HERE = Path(__file__).resolve().parent
 KANE = {"T_C": 332.0, "sigma_um2": 120.0, "d_nm": 11.0, "D_fit_cm2_s": 0.3, "D_rel_unc": 0.75, "M_TMA": 72.09e-3,
         "source": "Kane 2018 BYU MS thesis (scholarsarchive.byu.edu/etd/7124), Sec. 4, p. 22; sigma and d from p. 21"}
 TAU_K_PARALLEL = 0.541   # Ofori and Sotirchos 1996 (J. Electrochem. Soc. 143:1962) Table I, parallel fibers, axial Knudsen
+# Kane's fit inputs (Run 10's rows in the same file, Kane 2018 Sec. 2.5 p. 13 and Sec. 4.2 p. 21): the active-site density
+# on the tubes used in the diffusion fit, and the ALD nucleation density counted on STEM images of more than 100 tubes.
+# In Kane's model L^2/D = gamma t with gamma set by dose molecules per adsorption site (pp. 17-18), so for the same
+# measured step depths the fitted D scales with the assumed site density (Run 10's note; agent-derived scaling).
+KANE_SITES = {"used_um2": 600.0, "counted_um2": 1e4}
 
 
 def model_knudsen_D(sigma_m2: float, d: float, T: float, M: float, tau_k: float = 1.0) -> dict:
@@ -70,6 +75,11 @@ def check_kane() -> dict:
             "implied_tau_k_kane_geometry_range": [iso["D_m2_s"] / hi, iso["D_m2_s"] / lo],
             "model_D_run_geometry_m2_s": run["D_m2_s"],
             "implied_tau_k_run_geometry": run["D_m2_s"] / meas,
+            "site_density": {**KANE_SITES, "ratio": KANE_SITES["counted_um2"] / KANE_SITES["used_um2"],
+                             "D_with_counted_sites_m2_s": meas * KANE_SITES["counted_um2"] / KANE_SITES["used_um2"],
+                             "implied_tau_k_kane_geometry": iso["D_m2_s"] / (meas * KANE_SITES["counted_um2"] / KANE_SITES["used_um2"]),
+                             "implied_tau_k_kane_geometry_range": [iso["D_m2_s"] / (hi * KANE_SITES["counted_um2"] / KANE_SITES["used_um2"]),
+                                                                   iso["D_m2_s"] / (lo * KANE_SITES["counted_um2"] / KANE_SITES["used_um2"])]},
             "note": "Kane's fitted D scales with the assumed sigma and d (its +/-75 %); the run geometry row asks what the same "
                     "measured D would mean if Kane's forest had the spacing and diameter the CVI runs use"}
 
@@ -156,6 +166,13 @@ def main() -> int:
           f"Implied tortuosity factor along the tubes: **{k['implied_tau_k_kane_geometry']:.1f}** "
           f"({k['implied_tau_k_kane_geometry_range'][0]:.1f} to {k['implied_tau_k_kane_geometry_range'][1]:.1f}) on Kane's geometry; "
           f"{k['implied_tau_k_run_geometry']:.0f} if the forest had this run's 150 nm spacing and 8 nm tubes.", "",
+          f"Kane's fit assumed {k['site_density']['used_um2']:.0f} active sites per um^2 of tube surface, {k['site_density']['ratio']:.0f} "
+          f"times fewer than the {k['site_density']['counted_um2']:,.0f} um^-2 nucleation density Kane counted on STEM images "
+          "(Sec. 2.5 against Sec. 4.2; the thesis does not explain the difference). The fitted D scales with the assumed site "
+          f"density, so with the counted density the same depths give {k['site_density']['D_with_counted_sites_m2_s'] * 1e4:.1f} cm2/s "
+          f"and a tortuosity of **{k['site_density']['implied_tau_k_kane_geometry']:.2f}** "
+          f"({k['site_density']['implied_tau_k_kane_geometry_range'][0]:.2f} to {k['site_density']['implied_tau_k_kane_geometry_range'][1]:.2f}), "
+          "in line with Song 2011 (check 2).", "",
           "## 2. Song 2011: Si depth profile in a 400 um BYU forest", "",
           f"Measured bottom diameter {song['d_bottom_measured_nm']:.0f} nm (48 nm at the top). k_s refitted to the top diameter at every tortuosity.", "",
           "| spacing (nm) | d0 (nm) | order | RMS, tau_k = 1 (nm) | RMS, tau_k = 0.541 (nm) | best tau_k | RMS at best (nm) |",

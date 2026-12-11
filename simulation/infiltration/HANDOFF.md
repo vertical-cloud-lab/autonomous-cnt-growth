@@ -55,7 +55,8 @@ infiltration exceeds +/-100 mg, and the carrier already uses the capacity.
 **Target:** `requirements/questions.yaml`, SQ-07, `only_this_instrument`.
 
 **Change:** append "One infiltration's mass record, with the preheater off, identifies the forest's gas tortuosity, on
-which BYU's own measurements disagree by a factor of 5 to 50 (Kane 2018 against Song 2011). The same chip pair run with
+which BYU's own measurements disagree by a factor of 5 to 50 as published (Kane 2018 against Song 2011; an assumed site
+density in Kane's fit may explain it). The same chip pair run with
 the preheater off and on tests where the cap that stops BYU's furnace infiltrations comes from. A species made in the
 hot gas predicts a lower fill with the preheater on. A surface or deposit effect predicts no difference. No gas-phase
 species in Run 3's three mechanisms matches the fitted cap precursor; PAH that react about once per 40,000 collisions
@@ -135,13 +136,17 @@ on the outer surface. Sypherd 2019 dropped its 950 C, 70 min runs because carbon
 
 **Target:** `simulation/validation-data/infiltration/needs-full-text.md` (Run 10).
 
-**Change:** add these items to the list:
-- Kane 2018's assumed surface site density and sticking coefficient: the fitted diffusivity scales with them.
-- The tube count of Song 2011's forest, against Noyce 2019's FIB counts.
-- The temperature range of Li 2008's C2H4 fit, from Becker and Huttinger 1998.
+**Status:** Run 10 answered the three requests during the wave. Kane 2018's fit assumed 600 active sites per um2, 17
+times fewer than the 10^4 um^-2 the thesis counted, and the fitted diffusivity scales with that assumption.
+`diffusivity_check.py` now reads both: with the counted density, Kane's data imply a tortuosity of 0.26 (0.15 to 1.1),
+in line with Song 2011's 0.08 to 0.9.
 
-**Why:** together these decide whether the forest's tortuosity is near 0.5 or near 4.4, the largest open input here
-(`out/diffusivity_check.md`).
+**Change:** keep these two items open on the list:
+- a measured tube count for Song 2011's forest (2 nm Fe), against Noyce 2019's FIB counts;
+- Becker and Huttinger 1998 for the temperature range of Li 2008's C2H4 fit.
+
+**Why:** the tortuosity is still the largest input to the fill (`out/uncertainty.md`), and the Monte Carlo keeps 0.54 to
+4.4 until a measurement narrows it.
 
 ## H9. Proposed decisions
 
