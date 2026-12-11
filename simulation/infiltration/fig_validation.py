@@ -41,9 +41,9 @@ def main() -> int:
         sel = [h for h in held if h["width_um"] == w]
         ax.plot([h["rho_measured"] for h in sel], [h["rho_model"] for h in sel], marks[w], ms=5, mfc="white",
                 mec="#f47230", mew=1.2, ls="none",
-                label=f"held out: {w:.0f} um beams" + (", H2 396.5 and 492.4 sccm" if w == 200.0 else ", all H2 flows"))
+                label=f"held out: {w:.0f} µm beams" + (", H2 396.5 and 492.4 sccm" if w == 200.0 else ", all H2 flows"))
     ax.plot([r["rho_measured"] for r in fit], [r["rho_model"] for r in fit], "o", ms=6, color="#257de0", ls="none",
-            label="fit: 200 um beams, H2 311 sccm")
+            label="fit: 200 µm beams, H2 311 sccm")
     ax.plot([0, 1500], [0, 1500], color="0.5", lw=0.8)
     ax.plot([0, 1500], [100, 1600], color="0.8", lw=0.6, ls="--")
     ax.plot([0, 1500], [-100, 1400], color="0.8", lw=0.6, ls="--")
@@ -68,8 +68,8 @@ def main() -> int:
                 label=f"model, {r['spacing_nm']:.0f} nm spacing, order {r['order']:g} (RMS {r['rms_nm']:.1f} nm)")
     ax.invert_yaxis()
     ax.set_xlabel("coated tube diameter (nm)")
-    ax.set_ylabel("depth below the forest top (um)")
-    ax.set_title("(b) Si LPCVD into a 400 um BYU forest, 530 C, 150 mTorr, 40 min\n(top value fixes the rate; the profile tests transport)", fontsize=9)
+    ax.set_ylabel("depth below the forest top (µm)")
+    ax.set_title("(b) Si LPCVD into a 400 µm BYU forest, 530 C, 150 mTorr, 40 min\n(top value fixes the rate; the profile tests transport)", fontsize=9)
     ax.legend(fontsize=7, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2)
     ax.grid(color="0.92")
     fig.suptitle("Simulation: validation against BYU measurements", fontsize=10)

@@ -114,7 +114,8 @@ def fill_map(T_list, H_list, scen: str, spacing=None, P_Pa=P.P_CELL, t_end=12 * 
             p = scenario_process(scen, T_C, P_Pa=P_Pa)
             res = cm.simulate(f, p, replace(numerics(t_end=t_end, N=60, n_out=61), stop_at_seal=True))
             s = cm.summarize(f, p, res)
-            fill[i, j] = s.get("fill_fraction_at_seal", s["fill_fraction_end"])
+            # NaN where the top had not sealed by t_end (the slowest corner: 750 C, tallest cold-wall forests)
+            fill[i, j] = s.get("fill_fraction_at_seal", np.nan)
             tseal[i, j] = res.t_seal
             phi0[i, j] = s["phi0"]
     return {"fill_at_seal": fill, "t_seal_s": tseal, "phi0": phi0}
@@ -219,8 +220,8 @@ def figures(out: Path, ref: dict, mp: dict | None, sigs: dict | None, rd: dict |
         ax.set_xlabel("local density (kg/m$^3$)")
         ax.legend(fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, frameon=False,
                   handlelength=1.2, columnspacing=0.8)
-    axs[0].set_ylabel("height above substrate (um)")
-    fig.suptitle(f"{SIM}: density profile, {f.H * 1e6:.0f} um forest, "
+    axs[0].set_ylabel("height above substrate (µm)")
+    fig.suptitle(f"{SIM}: density profile, {f.H * 1e6:.0f} µm forest, "
                  f"{ref_proc(names[0]).T - 273.15:.0f} C substrate\n(last line: top sealed or end of run)", fontsize=9)
     fig.tight_layout()
     fig.savefig(out / "fig_profiles.png", dpi=150)
@@ -235,10 +236,10 @@ def figures(out: Path, ref: dict, mp: dict | None, sigs: dict | None, rd: dict |
         if np.isfinite(res.t_seal):
             axs[0].axvline(res.t_seal / 60, color=PAL[i], lw=0.8, ls=":")
     axs[0].set_xlabel("time (min)"); axs[0].set_ylabel("deposited mass on 1 cm$^2$ (mg)")
-    axs[1].set_xlabel("time (min)"); axs[1].set_ylabel("deposition rate on 1 cm$^2$ (ug/min)")
+    axs[1].set_xlabel("time (min)"); axs[1].set_ylabel("deposition rate on 1 cm$^2$ (µg/min)")
     axs[1].set_yscale("log")
     axs[0].legend(fontsize=7, frameon=False)
-    fig.suptitle(f"{SIM}: what the balance sees (dotted: top sealed). Balance noise 10 ug per 10 s (REQ-404) is far below these scales", fontsize=9)
+    fig.suptitle(f"{SIM}: what the balance sees (dotted: top sealed). Balance noise 10 µg per 10 s (REQ-404) is far below these scales", fontsize=9)
     fig.tight_layout()
     fig.savefig(out / "fig_mass_rate.png", dpi=150)
     plt.close(fig)
@@ -249,14 +250,17 @@ def figures(out: Path, ref: dict, mp: dict | None, sigs: dict | None, rd: dict |
         axs = np.atleast_1d(axs)
         T, Hs = mp["T_C"], np.array(mp["H_m"]) * 1e6
         for ax, k in zip(axs, keys):
-            Z = np.array(mp[k]["fill_at_seal"])
+            Z = np.ma.masked_invalid(np.array(mp[k]["fill_at_seal"], dtype=float))
+            ax.set_facecolor("0.82")  # masked cells show this gray: not sealed within 12 h
             pc = ax.pcolormesh(T, Hs, Z, cmap="Blues", vmin=0, vmax=1, shading="nearest")
             cs = ax.contour(T, Hs, Z, levels=[0.5, 0.8, 0.9], colors="k", linewidths=0.8)
             ax.clabel(cs, fmt="%.1f", fontsize=7)
             ax.set_yscale("log")
             ax.set_title(k, fontsize=8.5)
             ax.set_xlabel("substrate temperature (C)")
-        axs[0].set_ylabel("forest height (um)")
+        axs[0].set_ylabel("forest height (µm)")
+        axs[0].plot([], [], ls="none", marker="s", ms=8, color="0.82", label="not sealed within 12 h")
+        axs[0].legend(fontsize=7, frameon=True, loc="upper right")
         fig.colorbar(pc, ax=axs, label="fill fraction when the top seals", shrink=0.9)
         fig.suptitle(f"{SIM}: how full the forest is when its top seals (1 = uniform fill)", fontsize=9)
         fig.savefig(out / "fig_fill_map.png", dpi=150, bbox_inches="tight")
@@ -273,7 +277,7 @@ def figures(out: Path, ref: dict, mp: dict | None, sigs: dict | None, rd: dict |
         ax.set_ylabel("reed first resonance (Hz)")
         ax.set_yscale("log")
         ax.legend(fontsize=7, frameon=False, title="thick: simulated profile; thin: same mass, uniform", title_fontsize=7)
-        ax.set_title(f"{SIM}: 25 um x 15 mm reed carrying the forest\n(composite-beam estimate)", fontsize=9)
+        ax.set_title(f"{SIM}: 25 µm x 15 mm reed carrying the forest\n(composite-beam estimate)", fontsize=9)
         fig.tight_layout()
         fig.savefig(out / "fig_reed.png", dpi=150)
         plt.close(fig)
