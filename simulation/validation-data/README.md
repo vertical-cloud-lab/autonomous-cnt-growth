@@ -304,3 +304,25 @@ Sets added after the re-checks carry their maker's checks (each file's `verified
     conductivities and the heat-treated diffusivity against its text layer, and the six Fig. 4.3
     points re-extracted from the drawing paths (all within 0.011 mg/cm3).
 - **Their maker's checks only, so far:** none.
+
+## What is still missing
+
+Data this folder could not supply, by the run that needs them. Each folder's `needs-full-text.md`
+says exactly what to take from each source.
+
+- **Run 1 (thermal FEA):**
+  - total emissivity of fused quartz and of the Kodial (7056-type) glass against temperature and
+    thickness. No open measurement was found, and both are semi-transparent below about 3-4 um, so
+    one gray value does not fit a hot tube or window;
+  - FKM (Viton) density, conductivity and specific heat (the makers' pages refuse the runner);
+  - SCHOTT's technical-glasses brochure (site down; the only archived copy is truncated).
+- **Runs 6 and 9 (forest mechanics):** the main texts of Hutchens 2010 (Wiley) and of Pathak 2012
+  and 2013 (ACS). The publishers show a captcha, so only their supporting information was read.
+- **Run 7 (infiltration):** the primary ethylene pyrocarbon kinetics: Becker and Huettinger 1998,
+  Norinaga and Huettinger 2003, and Becker, Hu and Huettinger 2000 (Elsevier, captcha). Until they
+  are read, the ethylene deposition rate against temperature at 1 atm rests on the constants Li
+  2008 fitted. Faraji's dissertation covers acetylene at 800 C only.
+- **REQ-311:** no published run-to-run spread of the Raman G/D ratio, so its 20 % criterion cannot
+  be sized the way H14 sizes the height criterion.
+- **REQ-404:** no published balance noise at this instrument's 650 sccm. The noise data here are
+  all at lower flows (H11).
