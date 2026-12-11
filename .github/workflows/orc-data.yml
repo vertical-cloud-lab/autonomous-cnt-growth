@@ -1,7 +1,8 @@
-# Archive one ORC campaign's data as an UNPUBLISHED Zenodo dataset draft, with an OneDrive copy and
-# optionally a public Hugging Face dataset, through the lab's reusable workflow
-# (vertical-cloud-lab/.github zenodo-dataset.yml). It never publishes: Sterling publishes on zenodo.org,
-# then reruns this with mode: community to add the record to the vcl community.
+# Archive one ORC campaign's data as an UNPUBLISHED Zenodo dataset draft through the lab's reusable
+# workflow (vertical-cloud-lab/.github zenodo-dataset.yml). It never publishes: Sterling publishes on
+# zenodo.org, then reruns this with mode: community (plus hf_repo) to add the record to the vcl community
+# and push the same, unchanged files to a public Hugging Face dataset. Box and OneDrive copies come from
+# the ORC session, not from here.
 #
 # The artifact must hold plain, already-scrubbed bundles plus MANIFEST.csv (this is public data). The
 # claude-orc job's own artifacts are age-encrypted, so they are re-uploaded plain only after review
@@ -15,7 +16,7 @@ on:
       run_id: {description: "Run that uploaded the data artifact", required: true}
       artifact: {description: "Artifact name", required: true}
       mode: {description: "draft, or community after publishing", default: draft}
-      hf_repo: {description: "Optional public HF dataset, e.g. vertical-cloud-lab/cnt-orc-<campaign>", default: ""}
+      hf_repo: {description: "community mode only: public HF dataset, e.g. vertical-cloud-lab/cnt-orc-<campaign>", default: ""}
 
 jobs:
   dataset:
@@ -27,5 +28,5 @@ jobs:
       artifact: ${{ inputs.artifact }}
       mode: ${{ inputs.mode }}
       hf_repo: ${{ inputs.hf_repo }}
-      target: ${{ vars.ZENODO_DATASET_TARGET || 'sandbox' }}
+      target: ${{ vars.ZENODO_DATASET_TARGET || 'sandbox' }}  # production in CNT; drafts only
     secrets: inherit
