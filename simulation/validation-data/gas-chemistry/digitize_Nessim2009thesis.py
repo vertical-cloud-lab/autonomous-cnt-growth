@@ -19,6 +19,7 @@ tables; the curated datasets in this folder were written from them) and a re-plo
 """
 from __future__ import annotations
 
+import csv
 import subprocess
 import sys
 import tempfile
@@ -165,10 +166,11 @@ def main() -> int:
     for x, y, sp, conf, how in MARKERS_94:
         lp = float(log10p(x, y))
         rows.append((temp(x), sp, 10 ** lp, lp, conf, how, x, y))
-    with open(outdir / "Nessim2009thesis_fig9-4_digitized.csv", "w") as fh:
-        fh.write("plotted_T_C,species,p_atm,log10_p,confidence,how_identified,x_px,y_px\n")
+    with open(outdir / "Nessim2009thesis_fig9-4_digitized.csv", "w", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["plotted_T_C", "species", "p_atm", "log10_p", "confidence", "how_identified", "x_px", "y_px"])
         for r in rows:
-            fh.write(f"{r[0]},{r[1]},{r[2]:.3g},{r[3]:.3f},{r[4]},\"{r[5]}\",{r[6]},{r[7]}\n")
+            w.writerow([r[0], r[1], f"{r[2]:.3g}", f"{r[3]:.3f}", r[4], r[5], r[6], r[7]])
     for r in rows:
         print(f"  {r[0]:6.1f} C  {r[1]:18s} {r[2]:.3g} atm  ({r[4]})")
 

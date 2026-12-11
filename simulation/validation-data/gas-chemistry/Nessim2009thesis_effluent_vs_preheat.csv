@@ -1,0 +1,57 @@
+# dataset: Nessim2009thesis_effluent_vs_preheat
+# title: Partial pressures of H2, Ar, C2H4 and its pyrolysis products at the furnace outlet vs gas preheat temperature (C2H4/H2/Ar 150/400/200 sccm, 1 atm, growth zone at 475 C)
+# serves: Run 3 (gas-phase chemistry: mechanism validation for preheated C2H4/H2 near 700-770 C); Run 7 (pyrolytic carbon precursors); Run 2 (preheat residence time)
+# source: G. D. Nessim, "Carbon nanotube synthesis for integrated circuit interconnects", PhD thesis, Massachusetts Institute of Technology (2009), Ch. 9; plot by D. L. Plata; the same data appear in G. D. Nessim et al., Carbon 49, 804-810 (2011), doi 10.1016/j.carbon.2010.10.018 (not read)
+# doi: http://hdl.handle.net/1721.1/53249
+# location: Fig. 9.4 (thesis p. 205); methods Sec. 9.2 (p. 201); flows and furnace Sec. 8.2 (pp. 188-189) and p. 142
+# access: oa (MIT DSpace thesis PDF, a 200 dpi grayscale scan)
+# extraction: digitized-raster with digitize_Nessim2009thesis.py: log y axis calibrated on the 7 decade ticks on each side of the frame (108.3 px/decade, residual under 0.01 decade), x axis on the 9 top ticks 700-780 C (residual 0.25 C); marker centers picked by hand from connected components and pixel-row profiles of each column; species told apart by marker shape and legend gray level (the scan is grayscale)
+# uncertainty: u_log10 is the reading uncertainty in decades: 0.02 for isolated markers, 0.04-0.06 where markers overlap or the species assignment rests on gray level (confidence column). The thesis states no measurement uncertainty; a few points carry error bars of unstated meaning (H2 and Ar at 750 C, about +/-0.1 decade for Ar). Species sharing a marker style in the grayscale scan (vinylacetylene vs 1,2-butadiene; ethane vs propyne; propane vs 1,3-butadiene) are flagged or assigned as explained in notes
+# verified: Run 10 (fork B), 2026-12-11: Ch. 9 text and page image p. 205 read; consistent with the text (p. 205): methane and benzene rise with preheat from 710 to 770 C; ethane, propylene and 1,3-butadiene peak at 750-770 C (p. 208). agent-derived checks: the inlet mole fractions (C2H4 0.200, H2 0.533, Ar 0.267) are recovered at the no-preheat columns within 0.03 atm, and C2H4 + C2H6 = 0.195-0.207 atm at every preheat temperature, which closes the C2 balance and supports reading the percent-level medium-gray circles as ethane
+# conditions: same furnace and recipe as Nessim2009thesis_height_vs_preheat: three-zone Lindberg Blue furnace, fused-silica tube 22 mm ID, about 1 atm; zones 1-2 = preheat (setpoint), zone 3 (growth zone) at 475 C with the catalyst sample (Fe 2 nm on Ta/Cu pads) in place; Ar 200 + H2 400 + C2H4 150 sccm; 15 min growth. Sampling: evacuated 300 mL stainless-steel canister at the furnace outlet, a 24 s integrated sample; light gases by GC-FID calibrated with standard gas mixtures, unknowns by GC-MS, H2 (and CO2, He) by GC-TCD (p. 201, methods after Plata et al. 2009)
+# notes: The gas sampled has passed the preheat zones and then the 475 C growth zone, so this is the composition reaching (and leaving) the sample, not inside the preheater. The two no-preheat columns are plotted at 0 C and about 22 C on a broken axis; the thesis does not say what they are (agent guess: the feed or a room-temperature-preheat run, sampled the same way); benzene at 1.6e-4 atm with no preheat is as plotted and unexplained. Marker assignment (agent-derived): the medium-gray circles at 4-7 % are read as ethane (ethane and propyne share a gray level; percent-level propyne is implausible and the C2 balance closes with ethane); the medium-gray circle near 7e-5 atm at 770 C is read as propyne; the dark-gray circle just below methane is read as 1,3-butadiene (propane is darker in the legend); the black squares are vinylacetylene or 1,2-butadiene and are reported as either. Not digitized: propane, 1,2-butadiene, 1,3-butadiyne, cyclopentadiene, pentene, pentane, hexene/hexane, cyclohexane (overlapping markers between 1e-5 and 1e-4 atm), and the PAH plot (Fig. 9.6, pptr to ppm range). Residence time in the preheat zones is not stated (zone lengths not given); see the height dataset for an agent estimate per 10 cm of heated length.
+# use: Validation case for a plug-flow model of a 22 mm quartz tube at 710-770 C with H2-rich feed (H2/C2H4 = 2.7, 27 % Ar): conversion is small (C2H4 0.20 to 0.14 atm, mostly hydrogenation to ethane), CH4 rises from 1.8e-3 to 1.3e-2 atm and benzene from 1.2e-4 to 1.8e-3 atm. Run 3 needs a furnace temperature profile (not given) to reproduce it; treat the comparison as order-of-magnitude per species. Pair with Plata's preheater data (Plata 2009, parent's datasets) for higher preheat temperatures.
+# units: preheat_C=C; preheat_on=-; species=-; species_name=-; p_atm=atm; log10_p=-; u_log10=-; confidence=-
+preheat_C,preheat_on,species,species_name,p_atm,log10_p,u_log10,confidence
+0,0,H2,hydrogen,0.555,-0.256,0.02,high
+0,0,Ar,argon,0.23,-0.639,0.04,medium
+0,0,C2H4,ethylene,0.202,-0.694,0.04,medium
+0,0,CH4,methane,0.00000373,-5.428,0.02,high
+22,0,H2,hydrogen,0.513,-0.290,0.02,high
+22,0,Ar,argon,0.286,-0.544,0.02,high
+22,0,C2H4,ethylene,0.191,-0.719,0.02,high
+22,0,C6H6,benzene,0.000157,-3.805,0.04,medium
+710,1,H2,hydrogen,0.496,-0.304,0.02,high
+710,1,Ar,argon,0.293,-0.532,0.02,high
+710,1,C2H4,ethylene,0.156,-0.808,0.02,high
+710,1,C2H6,ethane,0.0389,-1.410,0.04,medium
+710,1,CH4,methane,0.00184,-2.735,0.02,high
+710,1,C4H6,"1,3-butadiene",0.00144,-2.841,0.04,medium
+710,1,C3H6,propylene,0.000788,-3.103,0.04,medium
+710,1,C4H4 or C4H6,"vinylacetylene or 1,2-butadiene (same marker)",0.000244,-3.612,0.06,low
+710,1,C6H6,benzene,0.000121,-3.917,0.02,high
+730,1,H2,hydrogen,0.488,-0.312,0.02,high
+730,1,Ar,argon,0.302,-0.520,0.02,high
+730,1,C2H4,ethylene,0.147,-0.834,0.02,high
+730,1,C2H6,ethane,0.0498,-1.303,0.04,medium
+730,1,CH4,methane,0.00353,-2.452,0.02,high
+730,1,C4H6,"1,3-butadiene",0.00197,-2.706,0.04,medium
+730,1,C3H6,propylene,0.00111,-2.955,0.04,medium
+730,1,C6H6,benzene,0.000323,-3.491,0.02,high
+750,1,H2,hydrogen,0.493,-0.308,0.02,high
+750,1,Ar,argon,0.272,-0.566,0.02,high
+750,1,C2H4,ethylene,0.14,-0.852,0.02,high
+750,1,C2H6,ethane,0.0665,-1.177,0.04,medium
+750,1,CH4,methane,0.00867,-2.062,0.02,high
+750,1,C4H6,"1,3-butadiene",0.00209,-2.681,0.04,medium
+750,1,C3H6,propylene,0.00136,-2.866,0.06,low
+750,1,C6H6,benzene,0.00103,-2.986,0.04,medium
+750,1,C4H4 or C4H6,"vinylacetylene or 1,2-butadiene (same marker)",0.000331,-3.481,0.06,low
+770,1,H2,hydrogen,0.445,-0.352,0.02,high
+770,1,Ar,argon,0.28,-0.553,0.02,high
+770,1,C2H4,ethylene,0.142,-0.847,0.02,high
+770,1,C2H6,ethane,0.0621,-1.207,0.04,medium
+770,1,CH4,methane,0.0126,-1.899,0.02,high
+770,1,C6H6,benzene,0.00182,-2.739,0.06,low
+770,1,C3H6,propylene,0.00135,-2.869,0.06,low
+770,1,C3H4,propyne,0.0000695,-4.158,0.06,low

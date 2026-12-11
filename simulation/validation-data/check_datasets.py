@@ -166,7 +166,19 @@ def write_readme_table(infos: list[dict]) -> None:
                      f"{i['extraction']} | {i['access']} |")
     head, rest = text.split(start, 1)
     _, tail = rest.split(end, 1)
-    readme.write_text(head + start + "\n" + "\n".join(lines) + "\n" + end + tail, encoding="utf-8")
+    text = head + start + "\n" + "\n".join(lines) + "\n" + end + tail
+    bstart, bend = "<!-- byrun:start -->", "<!-- byrun:end -->"
+    if bstart in text and bend in text:
+        by_run: dict[int, list[str]] = {}
+        for i in infos:
+            for n in sorted({int(m) for m in re.findall(r"Run (\d+)", i["serves"])}):
+                by_run.setdefault(n, []).append(f"[`{Path(i['file']).name}`]({i['file']})")
+        blines = ["| Run | Datasets that name it in `serves` |", "|---|---|"]
+        blines += [f"| {n} | {', '.join(v)} |" for n, v in sorted(by_run.items())]
+        h2, r2 = text.split(bstart, 1)
+        _, t2 = r2.split(bend, 1)
+        text = h2 + bstart + "\n" + "\n".join(blines) + "\n" + bend + t2
+    readme.write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,43 @@
+plotted_T_C,species,p_atm,log10_p,confidence,how_identified,x_px,y_px
+0.1,H2,0.555,-0.256,high,"open thin circle, top",456.0,633.5
+0.1,Ar,0.23,-0.639,medium,"open bold circle, overlaps the ethylene marker; center from its top edge",456.0,675.0
+0.1,C2H4,0.202,-0.694,medium,"black circle, overlaps Ar; center from its bottom edge",456.0,681.0
+0.1,CH4,3.73e-06,-5.428,high,"black circle, isolated",456.0,1193.6
+22.0,H2,0.513,-0.290,high,open thin circle,550.7,637.0
+22.0,Ar,0.286,-0.544,high,open bold circle,550.7,664.5
+22.0,C2H4,0.191,-0.719,high,black circle,550.7,683.5
+22.0,C6H6,0.000157,-3.805,medium,"very light diamond, isolated",550.7,1017.6
+710.2,H2,0.496,-0.304,high,open thin circle,656.8,638.3
+710.2,Ar,0.293,-0.532,high,open bold circle,656.8,663.0
+710.2,C2H4,0.156,-0.808,high,black circle,656.8,692.8
+710.2,C2H6,0.0389,-1.410,medium,medium-gray circle at percent level (ethane and propyne share a gray level; propyne assigned to the medium-gray circles near 1e-4 atm),656.8,758.0
+710.2,CH4,0.00184,-2.735,high,black circle on the methane line; overlaps a dark-gray circle; center from its top edge,656.8,901.5
+710.2,"1,3-C4H6",0.00144,-2.841,medium,dark-gray circle below methane; center from its bottom edge (propane is a darker gray),656.8,913.0
+710.2,C3H6,0.000788,-3.103,medium,"very light circle, isolated",656.8,941.4
+710.2,"C4H4_or_1,2-C4H6",0.000244,-3.612,low,"black square: vinylacetylene and 1,2-butadiene share the black square",656.8,996.5
+710.2,C6H6,0.000121,-3.917,high,very light diamond on the dashed benzene line,656.8,1029.5
+730.1,H2,0.488,-0.312,high,open thin circle,796.6,638.8
+730.1,Ar,0.302,-0.520,high,open bold circle,796.6,661.3
+730.1,C2H4,0.147,-0.834,high,black circle,796.6,695.3
+730.1,C2H6,0.0498,-1.303,medium,medium-gray circle at percent level,796.6,746.1
+730.1,CH4,0.00353,-2.452,high,black circle on the methane line,796.6,870.5
+730.1,"1,3-C4H6",0.00197,-2.706,medium,dark-gray circle,796.6,898.0
+730.1,C3H6,0.00111,-2.955,medium,very light circle,796.6,925.0
+730.1,C6H6,0.000323,-3.491,high,very light diamond on the dashed benzene line,796.6,983.0
+750.1,H2,0.493,-0.308,high,open thin circle,936.2,638.0
+750.1,Ar,0.272,-0.566,high,open bold circle with error bar,936.2,666.0
+750.1,C2H4,0.14,-0.852,high,black circle,936.2,697.0
+750.1,C2H6,0.0665,-1.177,medium,medium-gray circle at percent level,936.2,732.2
+750.1,CH4,0.00867,-2.062,high,black circle on the methane line,936.2,828.0
+750.1,"1,3-C4H6",0.00209,-2.681,medium,dark-gray circle,936.2,895.0
+750.1,C3H6,0.00136,-2.866,low,very light circle overlapping the benzene diamond; center from its top edge,936.2,915.0
+750.1,C6H6,0.00103,-2.986,medium,very light diamond overlapping the propylene circle; center from its bottom edge,936.2,928.0
+750.1,"C4H4_or_1,2-C4H6",0.000331,-3.481,low,"black square: vinylacetylene and 1,2-butadiene share the black square",936.2,981.6
+770.0,H2,0.445,-0.352,high,open thin circle,1075.9,642.5
+770.0,Ar,0.28,-0.553,high,open bold circle,1075.9,664.3
+770.0,C2H4,0.142,-0.847,high,black circle,1075.9,696.1
+770.0,C2H6,0.0621,-1.207,medium,medium-gray circle at percent level,1075.9,735.1
+770.0,CH4,0.0126,-1.899,high,black circle on the methane line,1075.9,810.0
+770.0,C6H6,0.00182,-2.739,low,very light diamond under the legend arrowhead; overlaps other markers,1075.9,901.0
+770.0,C3H6,0.00135,-2.869,low,very light circle below the benzene diamond; overlapping,1075.9,915.0
+770.0,C3H4_propyne,6.95e-05,-4.158,low,medium-gray circle near 1e-4 atm,1075.9,1054.6
