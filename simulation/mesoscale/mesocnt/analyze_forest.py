@@ -549,7 +549,9 @@ def figures(runs, rows, lit, out):
     ax.set_yscale("log")
     ax.set_ylim(bottom=1e-3)
     seed2 = any(r["inputs"]["seed"] != 1 and r["inputs"]["amp"] == 40 for r in runs.values())
-    ax.set_title("Load (thick) and unload (thin), waviness 40 Å" + ("; seed 2 dashed" if seed2 else ""),
+    cut = sorted({f"{r['inputs']['pitch']:g}" for r in runs.values() if r.get("unload_partial") and r["inputs"]["amp"] == 40})
+    ax.set_title("Load (thick) and unload (thin), waviness 40 Å" + ("; seed 2 dashed" if seed2 else "")
+                 + (f"\npitch {', '.join(cut)} Å: unloading cut off for time" if cut else ""),
                  fontsize=9.5, loc="left")
     ax.set_xlabel("engineering strain", fontsize=8.5)
     ax.set_ylabel("punch stress (MPa)", fontsize=8.5)
@@ -608,14 +610,18 @@ def figures(runs, rows, lit, out):
     ax.plot(nn, e_per_n * nn, color=MUTED, lw=1.2, ls=":")
     ax.text(nn[-1], e_per_n * nn[-1] * 1.15, "Euler load of free\n200 nm tubes", ha="right", va="bottom", fontsize=7.5,
             color=MUTED)
-    dmp = out / "damping" / "damp600_rate0.25.json"
-    if dmp.exists():
-        rq = json.loads(dmp.read_text())
+    # the slowest 200 nm near-critical damping case (damping_test.py), to show how far the sweep sits above it
+    slow = [r for r in load_runs(out / "damping").values()
+            if r["inputs"]["height"] == 2000 and r["inputs"]["damp_ps"] == 600] if (out / "damping").exists() else []
+    if slow:
+        rq = max(slow, key=lambda r: r["inputs"]["load_ns"] / r["inputs"]["max_strain"])
         qd = measures(rq)
         nd = rq["areal_density_per_cm2"]
-        ax.plot([nd], [qd["peak_stress_MPa"]], "*", ms=13, color="#257de0", mec="white", mew=0.8)
-        ax.plot([nd], [qd["mean_1_2pct_MPa"]], "*", ms=13, color="#f47230", mec="white", mew=0.8,
-                label="4 × 4, 600 ps damping, 4 times slower\n(peak and 1 to 2 % mean)")
+        vq = rq["H0_A"] * rq["inputs"]["max_strain"] / (rq["inputs"]["load_ns"] * 1e3) * 100.0
+        if rq["inputs"]["max_strain"] >= 0.02 and np.isfinite(qd["mean_1_2pct_MPa"]):
+            ax.plot([nd], [qd["peak_stress_MPa"]], "*", ms=13, color="#257de0", mec="white", mew=0.8)
+            ax.plot([nd], [qd["mean_1_2pct_MPa"]], "*", ms=13, color="#f47230", mec="white", mew=0.8,
+                    label=f"4 × 4, 600 ps damping, {vq:.2g} m/s\n(peak and 1 to 2 % mean)")
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel("areal density of tubes (cm⁻²)", fontsize=8.5)

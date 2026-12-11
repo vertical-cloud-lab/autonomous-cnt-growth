@@ -210,7 +210,9 @@ committed); each refuses a file whose SHA-256 differs from the one it was writte
 - (10,10) single-wall tubes only (the one tabulated `mesocnt` potential); measured forests are 5 to
   30 nm multiwall tubes, with 10² to 10⁴ times the bending stiffness per tube.
 - `mesocnt` has no natural curvature: built waviness is stored bending energy that neighbors must hold
-  (V5). Waviness amplitude over wavelength is 0.01 to 0.04 here, against about 0.1 to 0.2 in grown forests.
+  (V5). Waviness amplitude over wavelength is at most 0.01 (10 Å) and 0.04 (40 Å) here, against about 0.1
+  to 0.2 measured in grown forests (Stein, Lewis and Wardle 2015, in
+  [`literature/forest-mechanics.md`](literature/forest-mechanics.md)).
 - The published-curve fits treat every curve as height; the absorbance curves are areal mass (section
   2.1), which leaves M2 and M4 indistinguishable there.
 - The termination models are deterministic mean-field curves; they ignore radial variation across a
