@@ -61,7 +61,7 @@ failed check and report it.
      GPU-hours.
 
    Post the job ids. Do not submit `j1b`, `j1c` or `j2`: they wait for Sterling's go-ahead on the
-   rescaled table. If either slice is over its limit, post the table and ask.
+   rescaled table. If any slice is over its limit, post the table and ask.
 6. **Commit and report.** Commit `results/smoke/<stamp>/` on the thread's branch. Add a row to
    `simulation/mlip/orc/results/README.md` (create it if needed) with:
    - the date, the commit (`REF`) and the job ids;

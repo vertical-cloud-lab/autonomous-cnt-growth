@@ -146,10 +146,11 @@ Four kinds of uncertainty, each shown where it applies:
   0.02 to 0.005 eV/Å, a 4- to 6-layer slab (`bench/convergence.py`, run on MatterSim-1M and
   ORB-v3-c-inf-OMAT; "Num. unc." column). It is 0.06 eV for the C solution energy, 0.01 eV for the C
   migration barrier and 0.05 eV for C on Fe(100), all below the tolerances.
-- **C-C scission barrier.** The drag gives the highest point along the C-C distance. That is an
-  upper bound on the saddle, because the other coordinates relax at each fixed distance and can jump
-  between valleys. Near the top the scan steps 0.02 Å, which leaves at most about 0.07 eV of the
-  climb unsampled (slopes there are 3 to 4 eV/Å).
+- **C-C scission barrier.** The drag's highest point estimates the saddle, with two errors that pull
+  opposite ways. Relaxing everything else at each fixed C-C distance can only put the profile at or
+  below the true path. Staying on the intact branch past the crossing point (the snap) puts it above.
+  Near the top the scan steps 0.02 Å, which leaves at most about 0.07 eV of the climb unsampled (slopes
+  there are 3 to 4 eV/Å). The fine steps raised the coarse (0.1 Å) maximum by 0.09 to 0.19 eV.
 - **Statistical.**
   - The ± on each score is a bootstrap over the quantities a potential has (1,000 resamples). It is
     0.2 to 0.3 for the leading potentials, so their order in the table is not significant. The pick
@@ -308,18 +309,20 @@ design progression", which the upload token can't edit):
 
 ```bash
 bash env/install_envs.sh                       # one uv venv per family in ~/mlenv/<name>, Python 3.12
-cd bench
-bash run_static_queue.sh all <model> ...       # static tests  -> out/static/<model>.json
-bash run_queue.sh "bench_neb.py --reactions c2h2_cc,c2h2_ch --nimg 3 --steps 200" <model> ...
-bash run_queue.sh "bench_dataset.py" <model> ...   # DeepCNT-22 test subset -> out/dataset/<model>.json
-bash run_queue.sh "convergence.py" <model>     # cell size, slab, fmax
-python3 compare.py                             # -> ../results/benchmark_table.{md,csv}, heatmap
-cd ../md
-python csupply.py --model deepcnt-22 --T 1100 --interval-ps 1 --total-ps 60
-python gas.py --model grace-2l-oam --T 1173 --nfe 38 --n-c2h4 8 --n-h2 6 --box 16 --ps 3
-python melt.py --model deepcnt-22 --nc 11 --tmin 700 --tmax 1700 --dT 100 --ps 4
-cd ../viz && python figures.py && python animate.py <trajectory.extxyz> <out.mp4>
+cd bench                                        # each queue runs its models one after another, one thread each
+bash queue.sh s "bench_static.py" <model> ...   # static suite -> out/static/<model>.json
+bash queue.sh n "bench_neb.py --reactions c2h2_ccd,c2h4_ads" <model> ...   # C-C drag, C2H4 adsorption -> out/neb/
+bash queue.sh a "bench_neb.py --reactions c2h2_ads,c2h4_ads" <model> ...   # adsorption only
+bash queue.sh d "bench_dataset.py" <model> <slow-model>:--stride\ 2 ...    # DeepCNT-22 test set -> out/dataset/
+bash queue.sh c "convergence.py" <model>        # cell size, slab, fmax
+~/mlenv/mace/bin/python -I compare.py           # -> ../results/benchmark_table{,_short}.{md,csv}, heatmap
+cd ../md && bash run_grid.sh 1100 11 4 2 1      # carbon-supply grid: T, seed, feeds in C per ps
+cd ../viz && ~/mlenv/mace/bin/python -I figures.py && ~/mlenv/mace/bin/python -I fill_readme.py
+~/mlenv/mace/bin/python -I animate.py ../md/out/<run>.extxyz --title "..." --out <run>.mp4 --dt-ps 1
 ```
+
+The J2 and J3 scripts (`md/gas.py`, `md/melt.py`) run on ORC through `orc/fm_gas.sbatch` and
+`orc/melt.sbatch`; [`orc/README.md`](orc/README.md) has the commands.
 
 The model names and loaders are in [`bench/calculators.py`](bench/calculators.py). Package versions are
 frozen in [`env/`](env/). DeepCNT-22 comes from Zenodo (doi:10.5281/zenodo.10215578, CC BY-SA 4.0) and is

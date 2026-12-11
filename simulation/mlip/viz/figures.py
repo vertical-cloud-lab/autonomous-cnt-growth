@@ -38,6 +38,11 @@ plt.rcParams.update({"font.size": 9, "axes.edgecolor": BASE, "axes.labelcolor": 
 def key_quantities():
     keys = ["E_tet_minus_oct_bcc", "E_sol_C_oct_bcc", "E_ads_C_fe100_hollow_vs_graphene", "E_ads_H_fe110_vs_halfH2",
             "E_sol_H_tet_bcc_vs_halfH2", "Ea_c2h2_cc_fe100", "dE_f_fe3c_per_fu", "cnt_strain_C_eVA2"]
+    short = {"E_tet_minus_oct_bcc": "C migration barrier in bcc Fe", "E_sol_C_oct_bcc": "C solution energy in bcc Fe (vs graphite)",
+             "E_ads_C_fe100_hollow_vs_graphene": "C on Fe(100) hollow (vs graphite)", "E_ads_H_fe110_vs_halfH2": "H on Fe(110) (vs ½ H2)",
+             "E_sol_H_tet_bcc_vs_halfH2": "H solution energy in bcc Fe (vs ½ H2)",
+             "Ea_c2h2_cc_fe100": "C2H2* → 2 CH* barrier, Fe(100) (C-C drag)", "dE_f_fe3c_per_fu": "Fe3C formation energy",
+             "cnt_strain_C_eVA2": "CNT curvature energy C (E = C/d²)"}
     vals = {m: load(m) for m in MODELS}
     models = [m for m in MODELS if any(k in vals[m] for k in keys)]
     fig, axs = plt.subplots(2, 4, figsize=(13, 6.6))
@@ -54,9 +59,8 @@ def key_quantities():
         xs, ys = np.array(xs), np.array(ys)
         ax.scatter(xs[ok], ys[ok], marker="o", s=36, color=GOOD, edgecolor="white", linewidth=1, zorder=3, label="within tolerance")
         ax.scatter(xs[~ok], ys[~ok], marker="X", s=44, color=BAD, edgecolor="white", linewidth=1, zorder=3, label="outside")
-        ax.set_xticks(range(len(models)), models, rotation=75, fontsize=6.5)
-        ax.set_title(f"{lab}\n[{unit}], ref. {tgt:g} ± {max(tol, unc):g}", fontsize=8)
-    axs.flat[0].legend(fontsize=7, frameon=False, loc="best")
+        ax.set_xticks(range(len(models)), models, rotation=75, fontsize=6.5, ha="right", rotation_mode="anchor")
+        ax.set_title(f"{short.get(k, lab)}\n[{unit}], ref. {tgt:g} ± {max(tol, unc):g}", fontsize=8)
     fig.suptitle("Run 11: key quantities for each potential (gray band: reference ± tolerance; ● within, ✕ outside)", fontsize=10)
     fig.tight_layout()
     fig.savefig(RES / "key_quantities.png", dpi=150)
