@@ -2,9 +2,10 @@
 
 Gas cabinet and lab door. Part frame (part.yaml `frame`, wall-device convention): origin on the wall
 at the center of the sign's back face; +Z out of the wall; +Y up; +X to the right facing the sign.
-Accuform sizes read height x width, so the sign is landscape, 14 in. wide x 10 in. high. The 'VA'
-aluminum is 0.040 in. with 3/16 in. holes on other Accuform 10 x 14 in. aluminum listings; hole
-positions and corner radius are estimates. Reuses the plate builder of mcmaster-carr/7592T663.
+Accuform sizes read height x width, so the sign is landscape, 14 in. wide x 10 in. high. The Airgas
+listing gives rounded corners and 3/16 in. holes; the 'VA' aluminum is 0.040 in. on other Accuform
+10 x 14 in. aluminum listings; hole count, positions and corner radius are estimates. Reuses the plate
+builder of mcmaster-carr/7592T663.
 """
 from __future__ import annotations
 
@@ -20,7 +21,7 @@ _P = L.load_module("mcmaster-carr/7592T663")
 
 IN = 25.4
 W, H, T = 14 * IN, 10 * IN, 0.040 * IN   # 355.6 x 254 x 1.016
-D_HOLE = 3 / 16 * IN                      # 4.76 (other Accuform 10 x 14 in. aluminum listings; medium)
+D_HOLE = 3 / 16 * IN                      # 4.7625 (Airgas listing features: 3/16 in. mounting holes)
 INSET = 3 / 8 * IN                        # estimate
 R_CORNER = 6.35                           # estimate
 HEADER_H = 0.25 * H                       # Danger header band (estimate)
