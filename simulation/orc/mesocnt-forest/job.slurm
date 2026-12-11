@@ -16,7 +16,7 @@
 #
 # Before production:
 #   1. bash build_lammps.sh               (patched LAMMPS stable 30 Sep 2026 and the potential file)
-#   2. sbatch --array=0 --time=00:30:00 --export=ALL,SMOKE=1 job.slurm
+#   2. sbatch --array=0 --time=00:30:00 --export=ALL,SMOKE=1 job.slurm   (or bash run_smoke.sh)
 #      compare node_steps_per_s in the smoke JSON with smoke/smoke.json from the runner; a factor of 2
 #      lower per core stops the hand-off (POC-S3).
 #   3. `sinfo` for the partitions, then `sbatch --test-only job.slurm`.

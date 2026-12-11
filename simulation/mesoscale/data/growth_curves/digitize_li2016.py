@@ -3,7 +3,7 @@
 
 Source: J. Li, M. Bedewy, A. O. White, E. S. Polsen, S. Tawfick, A. J. Hart, "Highly consistent
 atmospheric pressure synthesis of carbon nanotube forests by mitigation of moisture transients",
-J. Phys. Chem. C 120, 11277-11285 (2016), doi:10.1021/acs.jpcc.6b02878. Open copy: MIT DSpace,
+J. Phys. Chem. C 120, 11277-11287 (2016), doi:10.1021/acs.jpcc.6b02878. Open copy: MIT DSpace,
 https://hdl.handle.net/1721.1/119379 (ASAP-format PDF). Fig. 8 (p. H of that file): (b) CNT forest
 height vs time and (d) average forest density vs time for the same series of growths at four
 moisture levels (<15, 40, 120, 450 ppm) with the "decoupled" recipe (Fe/Al2O3, C2H4/H2/He, tube

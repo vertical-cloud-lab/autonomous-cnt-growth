@@ -7,6 +7,11 @@ stretched) and a height-limited supply (M5). Where a source gives height and ave
 same recipe (Li et al. 2016), the density separates "each tube slows" (constant density: M1, M1s, M5)
 from "fewer tubes" (density falling: M2, M3, M4); average density is m(t) / H(t).
 
+Joint fits are held to physical values: initial density rho0 from 0.003 to 0.3 g/cm3 (as-grown forests are
+0.01 to 0.1 g/cm3; Li's highest average is 0.07), and the "c" variants add a dense top crust laid down in the
+first 5 um (models.with_crust) of at most 250 ug/cm2, which is 0.5 g/cm3 over 5 um. The crust variants test
+whether a dense top layer, rather than fewer growing tubes, could explain a falling average density.
+
 Noise: each observable's noise level is unknown and profiled out (Gaussian, constant per observable),
 so -2 ln L = sum_obs n_obs ln(RSS_obs / n_obs); AICc ranks the models. Uncertainty: 16th to 84th
 percentiles over a residual bootstrap of the AICc-best model (--boot fits per curve).
@@ -42,6 +47,7 @@ HMODELS = {
 BOUNDS = {"v0": (1e-5, 1e3), "tau": (0.1, 1e7), "ts": (0.1, 1e6), "t0": (1e-3, 1e5), "tau_d": (0.1, 1e7),
           "k": (0.15, 8.0), "LD": (1e-3, 1e7), "rho0": (1e-4, 3.0), "fc": (1e-4, 0.9999), "tau_v": (0.1, 1e7),
           "mc": (1e-2, 1e4)}
+JBOUNDS = dict(BOUNDS, rho0=(0.003, 0.3), mc=(1e-2, 250.0))  # physical limits for the joint fits (docstring)
 
 
 def load_sets():
@@ -66,6 +72,13 @@ def load_sets():
     d = pd.read_csv(DATA / "xiang2007_figS1a.csv", comment="#")
     sets.append(dict(name="Xiang2007 S1a ACCVD", src="doi:10.1021/jp710730x, Fig. S1a",
                      t=d.time_min.values * 60, H=d.length_um.values))
+    d = pd.read_csv(DATA / "puretzky2008_fig3a.csv", comment="#")
+    sets.append(dict(name="Puretzky2008 Fig3a 730 C", src="doi:10.1088/0957-4484/19/05/055605, Fig. 3a",
+                     t=d.time_min.values * 60, H=d.length_um.values))
+    d = pd.read_csv(DATA / "li2016_fig3a.csv", comment="#")
+    d = d[d.panel == "main"]
+    sets.append(dict(name="Li2016 Fig3a", src="doi:10.1021/acs.jpcc.6b02878, Fig. 3a",
+                     t=d.time_min.values * 60, H=d.height_um.values))
     d = pd.read_csv(DATA / "li2016_fig8bd.csv", comment="#")
     for mo, g in d.groupby("moisture_ppm"):
         h = g[g.panel == "8b"].sort_values("time_min")
@@ -133,12 +146,12 @@ def joint_pred(model, p, t, trho):
     return H, rho
 
 
-def fit_joint(model, t, H, trho, rho):
+def fit_joint(model, t, H, trho, rho, x0s=None):
     names = JMODELS[model]
-    lo = np.log([BOUNDS[n][0] for n in names]); hi = np.log([BOUNDS[n][1] for n in names])
+    lo = np.log([JBOUNDS[n][0] for n in names]); hi = np.log([JBOUNDS[n][1] for n in names])
     # two-stage: weights from a first pass, then the profiled likelihood (iteratively reweighted)
     best = None
-    for x0 in starts(names, t, H):
+    for x0 in (x0s or starts(names, t, H)):
         x = np.clip(np.log(x0), lo + 1e-6, hi - 1e-6)
         wH, wr = 1.0 / max(np.std(H) * 0.05, 1e-6), 1.0 / max(np.std(rho) * 0.05, 1e-9)
         for _ in range(4):
@@ -158,8 +171,19 @@ def fit_joint(model, t, H, trho, rho):
         Hp, rp = joint_pred(model, np.exp(x), t, trho)
         nll2 = len(H) * np.log(np.mean((Hp - H) ** 2) + 1e-30) + len(rho) * np.log(np.mean((np.nan_to_num(rp, nan=1e3) - rho) ** 2) + 1e-30)
         if best is None or nll2 < best[0]:
-            best = (float(nll2), np.exp(x))
+            rr = np.nan_to_num(rp, nan=1e3) - rho
+            best = (float(nll2), np.exp(x), float(np.sqrt(np.mean((Hp - H) ** 2))), float(np.sqrt(np.mean(rr ** 2))))
     return best
+
+
+def at_bound(names, p, tol=1.02):
+    """Names of parameters within 2 % (in log) of a joint-fit bound: not identified by these data."""
+    out = []
+    for n, v in zip(names, p):
+        lo, hi = JBOUNDS[n]
+        if v < lo * tol or v > hi / tol:
+            out.append(n)
+    return out
 
 
 def main():
@@ -212,11 +236,26 @@ def main():
                 b = fit_joint(m, t, H, trho, rho)
                 k = len(JMODELS[m]) + 2
                 row["joint"][m] = {"nll2": b[0], "aicc": aicc(b[0], k, n + len(rho)),
-                                   "params": dict(zip(JMODELS[m], b[1].tolist()))}
+                                   "params": dict(zip(JMODELS[m], b[1].tolist())),
+                                   "rmse_H_um": b[2], "rmse_rho_g_cm3": b[3], "at_bound": at_bound(JMODELS[m], b[1])}
             bj = min(row["joint"], key=lambda m: row["joint"][m]["aicc"])
             for m in row["joint"]:
                 row["joint"][m]["daicc"] = row["joint"][m]["aicc"] - row["joint"][bj]["aicc"]
             row["best_joint"] = bj
+            # residual bootstrap of the best joint model (residuals resampled within each observable)
+            pj = np.array([row["joint"][bj]["params"][nm] for nm in JMODELS[bj]])
+            Hf, rf = joint_pred(bj, pj, t, trho)
+            eH, er = H - Hf, rho - rf
+            bootj = []
+            for _ in range(max(20, a.boot // 2)):
+                bb = fit_joint(bj, t, Hf + rng.choice(eH, n, replace=True), trho,
+                               rf + rng.choice(er, len(rho), replace=True), x0s=[pj.tolist()])
+                if bb is not None:
+                    bootj.append(bb[1])
+            bootj = np.array(bootj)
+            row["best_joint_ci"] = {nm: {"fit": float(pj[i]), "p16": float(np.percentile(bootj[:, i], 16)),
+                                         "p84": float(np.percentile(bootj[:, i], 84))}
+                                    for i, nm in enumerate(JMODELS[bj])}
             row["rho_data_g_cm3"] = {"t_s": trho.tolist(), "rho": rho.tolist()}
         row["data"] = {"t_s": t.tolist(), "H_um": H.tolist()}
         results.append(row)

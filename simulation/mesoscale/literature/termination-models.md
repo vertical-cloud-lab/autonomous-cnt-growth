@@ -15,22 +15,32 @@ could not be read. `secondary`: restated in another paper that was read in full 
 Symbols: H or L = forest height (array length), t = growth time, N = areal number density of growing
 CNTs (cm^-2), m = areal mass (g cm^-2), rho = forest mass density, d = CNT outer diameter.
 
+
+> **Labels.** This review numbers the published *mechanisms* L1 to L8. The hypotheses fitted in
+> [`../termination/models.py`](../termination/models.py) are M1 to M5, and they map as follows:
+> L1 (single lifetime) and L2 (Puretzky's catalyst rate equations, in their long-time form) are M1, every
+> tube slowing; L4 (abrupt stop) is M1s; L5 (collective population, Bedewy and Hart) is M2 (fewer tubes,
+> dead tubes carried, collective stop) or M4 (fewer tubes, each anchored where it stopped), and M3 adds
+> slowing to M2; L6 (mechanical coupling) is what separates M2 (carried) from M4 (anchored); L3
+> (diffusion through the forest) and L8 (carbon-starved supply) are M5, supply limited by height.
+> L7 (catalyst ripening) has no kinetic law and would act through M1 or M4.
+
 ## 1. Summary
 
 | ID | Model (source) | Termination mechanism | H(t) shape | Key published parameters | Status |
 |---|---|---|---|---|---|
-| M1 | Single-lifetime ("radioactive decay") catalyst deactivation (Futaba 2005; Einarsson 2008) | every catalyst loses activity at the same first-order rate | H = beta tau (1 - e^(-t/tau)), smooth saturation | supergrowth: beta = 207 um/min, tau = 4.74 min; ACCVD: tau = 4.5 +/- 2.5 min | verified-full-text |
-| M2 | Catalyst rate-equation model: carbon flux, surface-bulk penetration, bulk diffusion, poisoning by a carbonaceous layer (Puretzky 2005) | carbonaceous layer covers the particle; high-T deactivation term | three exponentials; long-time = M1 with tau_term = alpha S0 n_m k_sb / (F_c1 k_cl) | E_sb = 2.2 eV, E_cl = 0, E_a1 = 0.6 eV, k_cl = 3e-3 s^-1, ... (Sect. 2.2) | verified-full-text |
-| M3 | Feedstock diffusion through the forest (Grove-Deal form; Puretzky 2008; Xiang 2008; Louchev 2003; Zhu 2006) | supply falls as 1/H; no termination by itself | linear, then H ~ t^(1/2) | D = 0.36 cm^2 s^-1 fitted vs 0.16 Knudsen (Puretzky 2008); phi = 0.054 for 30 um ACCVD forests (Xiang) | verified-full-text (Puretzky 2008, Xiang preprint) |
-| M4 | Abrupt self-termination as a separate event (Meshot & Hart 2008; Vinten 2010; Stadermann 2009) | a distinct event ends growth before the decay model saturates | M1 or linear, then a kink to dH/dt = 0 | Vinten: H_t from ~700 to ~200 um over 720-900 C, E = -1.0 +/- 0.5 eV (H_t) vs -2.0 +/- 0.5 eV (H_f = beta tau) | verified-full-text (Vinten); abstract-only (Meshot & Hart, Stadermann) |
-| M5 | Collective population mechanism (Bedewy 2009, 2011, 2012, 2016) | number density N(t) rises (activation), plateaus, decays (deactivation); forest stops when N falls below the self-supporting density | H nearly linear; m(t) S-shaped (Gompertz) | threshold about 1e9 CNT cm^-2 (restated in Bedewy 2016); ETEM: logistic nucleation alpha ~ 229, tau_p ~ 3.2 s, k ~ 0.96; EELS tau_c ~ 6.1 min | secondary + verified-full-text (2016); abstract-only (2009, 2011, 2012) |
-| M6 | Mechanical coupling and mechanochemistry (Han 2008; Bedewy & Hart 2013; Hart & Slocum 2006; Dee 2019; Maschmann 2015 FE) | forces between coupled CNTs of unequal rates load the catalysts; collapse when stress exceeds sigma_c(phi) | rate reduced by load; collapse at a height set by density decay | 0.16 nN per CNT output (Hart & Slocum); 10 pN to 1 nN per CNT, 100x force -> ~4x slower lengthening (Dee 2019) | verified-full-text (Dee 2019); abstract-only (others) |
-| M7 | Catalyst morphology: Ostwald ripening and subsurface diffusion (Amama 2009; Kim 2010) | particles coarsen or sink into the support | gradual decay (no explicit kinetic law) | none quantitative in abstracts | abstract-only |
-| M8 | Carbon-starved supply limit (Meshot 2020) | none; mass rate fixed by delivered carbon, so height rate rises as N decays | linear with late acceleration, then abrupt stop | eq. (1): dh/dt = SSA_G m_CNT_dot / (pi d), epsilon = 47.7 % | verified-full-text |
+| L1 | Single-lifetime ("radioactive decay") catalyst deactivation (Futaba 2005; Einarsson 2008) | every catalyst loses activity at the same first-order rate | H = beta tau (1 - e^(-t/tau)), smooth saturation | supergrowth: beta = 207 um/min, tau = 4.74 min; ACCVD: tau = 4.5 +/- 2.5 min | verified-full-text |
+| L2 | Catalyst rate-equation model: carbon flux, surface-bulk penetration, bulk diffusion, poisoning by a carbonaceous layer (Puretzky 2005) | carbonaceous layer covers the particle; high-T deactivation term | three exponentials; long-time = L1 with tau_term = alpha S0 n_m k_sb / (F_c1 k_cl) | E_sb = 2.2 eV, E_cl = 0, E_a1 = 0.6 eV, k_cl = 3e-3 s^-1, ... (Sect. 2.2) | verified-full-text |
+| L3 | Feedstock diffusion through the forest (Grove-Deal form; Puretzky 2008; Xiang 2008; Louchev 2003; Zhu 2006) | supply falls as 1/H; no termination by itself | linear, then H ~ t^(1/2) | D = 0.36 cm^2 s^-1 fitted vs 0.16 Knudsen (Puretzky 2008); phi = 0.054 for 30 um ACCVD forests (Xiang) | verified-full-text (Puretzky 2008, Xiang preprint) |
+| L4 | Abrupt self-termination as a separate event (Meshot & Hart 2008; Vinten 2010; Stadermann 2009) | a distinct event ends growth before the decay model saturates | L1 or linear, then a kink to dH/dt = 0 | Vinten: H_t from ~700 to ~200 um over 720-900 C, E = -1.0 +/- 0.5 eV (H_t) vs -2.0 +/- 0.5 eV (H_f = beta tau); ordinary least squares on the digitized Fig. 4 points gives -0.61 +/- 0.07 and -1.07 +/- 0.24 eV (sect. 2.4) | verified-full-text (Vinten); abstract-only (Meshot & Hart, Stadermann) |
+| L5 | Collective population mechanism (Bedewy 2009, 2011, 2012, 2016) | number density N(t) rises (activation), plateaus, decays (deactivation); forest stops when N falls below the self-supporting density | H nearly linear; m(t) S-shaped (Gompertz) | threshold about 1e9 CNT cm^-2 (restated in Bedewy 2016); ETEM: logistic nucleation alpha ~ 229, tau_p ~ 3.2 s, k ~ 0.96; EELS tau_c ~ 6.1 min | secondary + verified-full-text (2016); abstract-only (2009, 2011, 2012) |
+| L6 | Mechanical coupling and mechanochemistry (Han 2008; Bedewy & Hart 2013; Hart & Slocum 2006; Dee 2019; Maschmann 2015 FE) | forces between coupled CNTs of unequal rates load the catalysts; collapse when stress exceeds sigma_c(phi) | rate reduced by load; collapse at a height set by density decay | 0.16 nN per CNT output (Hart & Slocum); 10 pN to 1 nN per CNT, 100x force -> ~4x slower lengthening (Dee 2019) | verified-full-text (Dee 2019); abstract-only (others) |
+| L7 | Catalyst morphology: Ostwald ripening and subsurface diffusion (Amama 2009; Kim 2010) | particles coarsen or sink into the support | gradual decay (no explicit kinetic law) | none quantitative in abstracts | abstract-only |
+| L8 | Carbon-starved supply limit (Meshot 2020) | none; mass rate fixed by delivered carbon, so height rate rises as N decays | linear with late acceleration, then abrupt stop | eq. (1): dh/dt = SSA_G m_CNT_dot / (pi d), epsilon = 47.7 % | verified-full-text |
 
 ## 2. Models and equations
 
-### 2.1 M1: single-lifetime decay (Futaba 2005; Einarsson 2008; also used by Vinten 2010 and Bedewy 2016)
+### 2.1 L1: single-lifetime decay (Futaba 2005; Einarsson 2008; also used by Vinten 2010 and Bedewy 2016)
 
 Futaba et al., Phys. Rev. Lett. 95, 056104 (2005), doi:10.1103/PhysRevLett.95.056104,
 p. 056104-2 (`verified-full-text`, APS PDF on the university network). Assumptions: identical
@@ -58,9 +68,9 @@ arXiv:0708.1682v2, pp. 5-6 (`verified-full-text`, preprint). In-situ absorbance,
 Eq. (4) is Puretzky's simplified model (Sect. 2.2) with J the carbon flux to the catalyst. Many fits
 give tau ≈ 4.5 +/- 2.5 min while gamma0 spans an order of magnitude (p. 5). Data: 25 curves already
 in the repo (`simulation/growth-kinetics/data/einarsson2008_fig3.csv`). Eq. (6) is the paper's
-argument against diffusion limitation: M1 predicts dL/dt linear in L, M3 predicts dL/dt ∝ 1/L.
+argument against diffusion limitation: L1 predicts dL/dt linear in L, L3 predicts dL/dt ∝ 1/L.
 
-### 2.2 M2: Puretzky 2005 catalyst rate-equation model
+### 2.2 L2: Puretzky 2005 catalyst rate-equation model
 
 Puretzky, Geohegan, Jesse, Ivanov, Eres, Appl. Phys. A 81, 223 (2005),
 doi:10.1007/s00339-005-3256-7, Sect. 7, pp. 233-237 (`verified-full-text`, Springer PDF on the
@@ -85,8 +95,8 @@ F~_c1 = F_c1/n, F~_c2 = F_c2/n_p; g(t) = 1 - exp(-kappa t) is the arrival of the
     (8) k_sb = B exp(-E_sb/k_B T),  k_cl = A exp(-E_cl/k_B T)
     (9) k_t = (D0 / R^2) exp(-E_b/k_B T),  D0 ~ 0.1-0.5 cm^2 s^-1, E_b ~ 1.4-1.6 eV
 
-High-temperature deactivation, two alternatives (p. 235): K_r = M1 exp(-E_r1/k_B T) (oxygen
-desorption) or K_r = F~_H2 n_H2 k_r2 with k_r2 = M2 exp(-E_r2/k_B T) (H2 reduction). Wall number:
+High-temperature deactivation, two alternatives (p. 235): K_r = L1 exp(-E_r1/k_B T) (oxygen
+desorption) or K_r = F~_H2 n_H2 k_r2 with k_r2 = L2 exp(-E_r2/k_B T) (H2 reduction). Wall number:
 N_w = max(N_C)/(alpha~ S0 n_m) if > 1, else 1.
 
 Simplified analytic solution (no pyrolysis, no 5c, g = 1, k_d1 negligible), L = N_T/z with
@@ -98,7 +108,7 @@ m2 = F_c1 k_cl / (alpha S0 n_m)); for k_sb << k_cl:
                 - k_sb exp(-k_t t)/(k_t (k_t - k_sb)) + k_t exp(-k_sb t)/(k_sb (k_t - k_sb))]
     (12) tau_term ≈ alpha S0 n_m k_sb / (F_c1 k_cl),   L_term ≈ alpha S0 n_m k_sb / (z k_cl)
 
-So L_term ∝ exp[-(E_sb - E_cl)/k_B T] at low T, and the long-time form is M1 with tau = tau_term.
+So L_term ∝ exp[-(E_sb - E_cl)/k_B T] at low T, and the long-time form is L1 with tau = tau_term.
 The fast terms have tau_t = 1/k_t ≈ 6e-5 s and tau_sb = 1/k_sb ≈ 1.2e-3 s at 700 C (D0 = 0.25
 cm^2 s^-1, E_sb = 2.2 eV), far below the reflectivity system's ~0.14 s resolution (p. 235).
 
@@ -118,7 +128,7 @@ first reflectivity minimum at 150 +/- 20 nm, then every 300 +/- 30 nm (pp. 228-2
 index n_b = 1.075 + 0.045i, porosity ~0.92 (Looyenga, eq. 4). Data: `puretzky2005_fig12a.csv`,
 `puretzky2005_fig12b.csv`.
 
-### 2.3 M3: diffusion of feedstock through the forest
+### 2.3 L3: diffusion of feedstock through the forest
 
 Puretzky et al., Nanotechnology 19, 055605 (2008), doi:10.1088/0957-4484/19/05/055605, p. 5
 (`verified-full-text`, IOP PDF on the university network). Fluxes F_dif = -D(n_i - n0)/R and
@@ -135,7 +145,12 @@ alpha = 0.8 and 0.6 for t_gr = 1200 and 2400 s (2.4 sccm, linear) and ≈ 5.5 fo
 (1.2 sccm, diffusion limited). The same paper reports pauses, retraction, "catching up" of lagging
 regions and sudden termination in videos (pp. 3-4). Data: `puretzky2008_fig3a.csv` (Fig. 3a, 2.4 sccm,
 58 points: 0.52 um/s over 2-20 min by our fit vs 0.5 um/s in the text, stop at 28 min at 674 um, down
-to 645 um at 41 min, 776 um at 59 min).
+to 645 um at 41 min, 776 um at 59 min), `puretzky2008_fig3b.csv` (three repeat runs at the same
+conditions: one stops at 835 um near 55 min, the others pause near 640 and 510 um and regrow; a direct
+measure of run-to-run spread) and `puretzky2008_fig4b.csv` (Fig. 4b, the 1.2 sccm run fitted
+above: 88 points to 180 min; the dots scatter 23 um (sd) about the drawn fit, which lies 15 um above
+eq. 1 with the caption's rounded A, B, t0; growth stops near 1.65 mm at about 155 min and the
+length then falls to 1.42 mm by 180 min, which eq. 1 cannot produce).
 
 Xiang et al., J. Phys. Chem. C 112, 4892 (2008), doi:10.1021/jp710730x; preprint arXiv:0708.0661,
 pp. 6-10 (`verified-full-text`, preprint):
@@ -158,7 +173,7 @@ title and listing only, not read). Han et al. 2008 (Sect. 2.6) computed the Thie
 several reported systems and found them **not** diffusion limited (`abstract-only`), which
 disagrees with Xiang's Table 1 for mm-scale SWNT forests; the difference is the assumed D_e and k_s.
 
-### 2.4 M4: abrupt self-termination as a separate event
+### 2.4 L4: abrupt self-termination as a separate event
 
 Meshot & Hart, Appl. Phys. Lett. 92, 113107 (2008), doi:10.1063/1.2889497 (`abstract-only`; AIP
 page behind a human-verification check). Real-time height of mm-tall forests: a steady decay in
@@ -193,7 +208,7 @@ C2H4/H2/H2O/Ar MWCNT arrays: rate peaks near 750 Torr total; water above 3000 pp
 "abrupt and irreversible termination", modeled by accumulation of amorphous carbon patches on the
 catalyst plus carbon diffusion to the growing perimeter. Equations not read.
 
-### 2.5 M5: collective population mechanism (Bedewy, Meshot, Hart and coworkers)
+### 2.5 L5: collective population mechanism (Bedewy, Meshot, Hart and coworkers)
 
 Bedewy, Meshot, Guo, Verploegen, Lu, Hart, J. Phys. Chem. C 113, 20576 (2009),
 doi:10.1021/jp904152v (`abstract-only`; ACS blocked). Mass and height vs time plus SAXS alignment
@@ -227,7 +242,7 @@ logistic curve
     n_p(t) = alpha / (1 + exp(-k (t - tau_p))),   alpha ≈ 229, tau_p ≈ 3.2 s, k ≈ 0.96 (s^-1), R^2 = 0.999
 
 (~3e11 particles cm^-2 at 6 s). The EELS carbon K-edge (pi*) area, a proxy for collective carbon
-uptake, fits an M1 form m(t) = beta tau_c (1 - exp(-t/tau_c)) with tau_c ≈ 6.1 min at low pressure;
+uptake, fits an L1 form m(t) = beta tau_c (1 - exp(-t/tau_c)) with tau_c ≈ 6.1 min at low pressure;
 "atmospheric pressure CNT growth with the same catalyst system ... typically gives a lifetime (i.e.,
 time of collective termination of forest growth) of 15-30 minutes" (p. 14). At 9 s, 8 CNTs in a
 260 nm x 260 nm field already exceed the ≈1e9 cm^-2 threshold.
@@ -238,9 +253,11 @@ average density of the same tube-furnace growths vs time (Fig. 8b,d): height qua
 abrupt termination at 20-30 min; average density falls from ~60-70 ug/mm^3 at 3 min to ~12-25
 ug/mm^3 at 15-40 min. Moisture during growth (<15 to 450 ppm) raises the rate (52 to 78 um/min,
 Fig. 8c). This is the only dataset found with height and density for the same forests vs time.
-Data: `li2016_fig8bd.csv`.
+Data: `li2016_fig8bd.csv`; also `li2016_fig3a.csv` (Fig. 3a, decoupled recipe, 1-30 min with the stop
+between 20 and 30 min, 1934 um at 30 min vs 1.93 mm in the text, p. D; inset 10-60 s, nonlinear
+start: 0 um at 10 s, 6 um at 30 s, 29 um at 60 s).
 
-### 2.6 M6: mechanical coupling and mechanochemistry
+### 2.6 L6: mechanical coupling and mechanochemistry
 
 Han, Graff, Welch, Marsh, Franks, Strano, ACS Nano 2, 53 (2008), doi:10.1021/nn700200c
 (`abstract-only`). Thiele-modulus check: several reported systems are not diffusion limited;
@@ -292,7 +309,7 @@ new elements added at the substrate each step, linearized van der Waals contacts
 distributions of growth rate (mean 50 nm per step, 5 % SD), orientation (5 deg SD), N from 0.25e10
 to 1e10 cm^-2 and above, outer diameters 5-20 nm; ~2.5 h to grow a 55 um forest at 100 nm pitch.
 
-### 2.7 M7: catalyst morphology (no kinetic law found)
+### 2.7 L7: catalyst morphology (no kinetic law found)
 
 Amama et al., Nano Lett. 9, 44 (2009), doi:10.1021/nl801876h and Kim et al., J. Phys. Chem. Lett. 1,
 918 (2010), doi:10.1021/jz9004762 (`abstract-only`): Ostwald ripening of Fe on alumina during
@@ -300,7 +317,7 @@ growth, plus subsurface diffusion of Fe into the support, removes catalyst and c
 termination; water slows ripening. No rate law in the abstracts; in a population model this enters
 as a deactivation rate that depends on particle size (cf. Bedewy 2012 title).
 
-### 2.8 M8: carbon-starved supply (Meshot 2020)
+### 2.8 L8: carbon-starved supply (Meshot 2020)
 
 Meshot et al., Carbon 159, 236 (2020), doi:10.1016/j.carbon.2019.12.023, OSTI 1642502 accepted
 manuscript, p. 23 (`verified-full-text`). Low-pressure cold-wall C2H2 growth on 4-6 in. wafers:
@@ -318,7 +335,7 @@ and Fig. S14 show. Data: `meshot2020_fig6b.csv` (Fe: 1676 um, Fe/Mo: 768 um term
 
 ## 3. What the models predict for each observable
 
-| Observable | M1 single lifetime | M2 Puretzky | M3 diffusion | M4 abrupt event | M5 collective | M6 mechanical | M8 carbon-starved |
+| Observable | L1 single lifetime | L2 Puretzky | L3 diffusion | L4 abrupt event | L5 collective | L6 mechanical | L8 carbon-starved |
 |---|---|---|---|---|---|---|---|
 | H(t) | exponential approach to beta tau | same at long t, plus sub-second transients | linear then t^(1/2) | kink to zero rate before beta tau | quasi-linear, then decay, then abrupt stop | slower under load; stop at collapse | linear; rate rises as N decays; abrupt stop |
 | dH/dt vs H | linear decrease (Einarsson eq. 6) | same | ∝ 1/H at long t | drops to zero within a sample | not a function of H alone | depends on applied stress | rises near the end |
@@ -327,13 +344,13 @@ and Fig. S14 show. Data: `meshot2020_fig6b.csv` (Fe: 1676 um, Fe/Mo: 768 um term
 | Termination height vs T | L_term ∝ exp[-(E_sb - E_cl)/kT] at low T | same | none | separate energy (H_t vs H_f, Vinten) | set by N(t) crossing N_c | set by sigma_c(phi) | set by catalyst death |
 
 **Discriminating measurements** (details and best resolutions in `../data/insitu_methods.csv`):
-height alone at 1-10 Hz and about 1 um separates M3 (t^(1/2), dH/dt ∝ 1/H) from M1/M2 (dH/dt
-linear in H) and resolves the M4 kink (Vinten: sampling every 10 s barely separates linear from
-exponential). It cannot separate per-CNT slowing (M1/M2) from loss of active CNTs (M5): both give
-saturating H(t). That needs **mass with height on the same forest** (rho_bar(t) constant for M1,
-falling for M5; Li 2016 is the only published pair, ex situ), or density vs height after growth
-(SAXS, X-ray or optical attenuation; Bedewy 2011, Park 2013) mapped back to time through H(t). M8
-predicts a late rise in dH/dt with constant dm/dt, testable with the same height-plus-mass pair. M6
+height alone at 1-10 Hz and about 1 um separates L3 (t^(1/2), dH/dt ∝ 1/H) from L1/L2 (dH/dt
+linear in H) and resolves the L4 kink (Vinten: sampling every 10 s barely separates linear from
+exponential). It cannot separate per-CNT slowing (L1/L2) from loss of active CNTs (L5): both give
+saturating H(t). That needs **mass with height on the same forest** (rho_bar(t) constant for L1,
+falling for L5; Li 2016 is the only published pair, ex situ), or density vs height after growth
+(SAXS, X-ray or optical attenuation; Bedewy 2011, Park 2013) mapped back to time through H(t). L8
+predicts a late rise in dH/dt with constant dm/dt, testable with the same height-plus-mass pair. L6
 needs force: a known load during growth (Dee 2019: 1.2-125 kPa) changes the lengthening rate and
 the collapse height.
 
@@ -347,4 +364,8 @@ the collapse height.
 - The Bedewy 2009 critical density (brief: ~1.7e9 cm^-2) is unverified; ~1e9 cm^-2 is the restated
   value.
 - No published dataset found with in-situ height **and** in-situ mass on the same forest; Li 2016
-  (ex situ, separate growths per time point) is the closest.
+  (ex situ, separate growths per time point) is the closest. Muroga, Tsuji, Sakurai, Futaba,
+  arXiv:2611.00739 (2026, `verified-full-text`) pair in-situ height curves with the final height,
+  mass and density of each forest, but the data are "available from the corresponding author upon
+  reasonable request" (Data availability). Asking would be a message for Sterling to send (not
+  drafted here).
