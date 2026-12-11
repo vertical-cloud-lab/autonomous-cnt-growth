@@ -17,7 +17,7 @@ configurations:
   reconstruction: 'reconstruction(): the zero-length reducer'
 cad_source:
   source: 'reconstruction: build.py from Lesker''s model (S3), ISO/TS 3669-2 (S6) and the catalog (S1)'
-  vendor_step: not downloaded (login)
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
 sources:
 - {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/flanges-cf-reducer/part/rf450x275', read: 2026-12-10
     (plain fetch), gives: 'zero-length reducer, 304L, thickness 0.68 in. (17.272), bore 1.57 in., large bolt circle 3.628 with

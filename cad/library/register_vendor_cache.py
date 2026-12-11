@@ -168,7 +168,7 @@ def align(vendor_raw, drawn, n_iou: int = 200, whole: bool = False) -> dict:
                 vendor_solids=len(vendor_raw.Solids()))
 
 
-def yaml_entry(fname: str, sha: str, tf: dict, surfaces_only: bool = False) -> str:
+def yaml_entry(fname: str, sha: str, tf: dict, surfaces_only: bool = False, build_kwargs: dict | None = None) -> str:
     rot = ", ".join(f"{{axis: {r['axis']}, deg: {r['deg']}}}" for r in tf["rotate"])
     parts = [f"file: {json.dumps(fname)}", f"sha256: {sha}"] + (["surfaces_only: true"] if surfaces_only else [])
     frame = []
@@ -178,6 +178,8 @@ def yaml_entry(fname: str, sha: str, tf: dict, surfaces_only: bool = False) -> s
         frame.append(f"translate: {tf['translate']}")
     if frame:
         parts.append("to_part_frame: {" + ", ".join(frame) + "}")
+    if build_kwargs:      # the reconstruction's variant that the file is compared with (check_fidelity.py)
+        parts.append("build_kwargs: {" + ", ".join(f"{k}: {json.dumps(v)}" for k, v in build_kwargs.items()) + "}")
     return "{" + ", ".join(parts) + "}"
 
 
@@ -260,7 +262,10 @@ def main() -> int:
         else:
             try:
                 mod = L.load_module(ref)
-                r = mod.build("drawing")
+                old = {x.get("file"): x for x in (L.info(part_dir).get("vendor_cad") or {}).get("files") or []
+                       if isinstance(x, dict)}
+                kw = (old.get(Path(row["file"]).name) or {}).get("build_kwargs") or {}   # kept, and aligned with
+                r = mod.build("drawing", **kw)
                 drawn = (r[0] if isinstance(r, tuple) else r).val()
                 if a.whole or not isinstance(drawn, cq.Shape) or len(drawn.Solids()) == 0:
                     drawn = cq.Compound.makeCompound([v for v in (r[0] if isinstance(r, tuple) else r).vals()
@@ -270,7 +275,8 @@ def main() -> int:
                 res.update(tf)
                 # a file with no solids (surfaces only) is kept for fidelity checks; build("auto") then keeps the
                 # reconstruction, since interference checks need solids (libcad.choose)
-                entry = yaml_entry(Path(row["file"]).name, row["sha256"], tf, surfaces_only=len(raw.Solids()) == 0)
+                entry = yaml_entry(Path(row["file"]).name, row["sha256"], tf, surfaces_only=len(raw.Solids()) == 0,
+                                   build_kwargs=kw)
                 res["entry"] = entry
                 res["status"] = write_entry(part_dir, entry, note, a.terms) if a.write else "dry run"
             except Exception as e:  # report and go on

@@ -20,7 +20,7 @@ configurations:
     only)'
 cad_source:
   source: 'reconstruction: build.py from Lesker''s model (S3), ISO/TS 3669-2 (S6) and the catalog (S1)'
-  vendor_step: not downloaded (login)
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
 sources:
 - {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/fittings-cf-crosses/part/c6-0450', read: 2026-12-10
     (plain fetch), gives: '6-way cross, 304L, DN63CF, 2-1/2 in. tube, Dim A 4.12 in. (104.648)', confidence: high for the printed

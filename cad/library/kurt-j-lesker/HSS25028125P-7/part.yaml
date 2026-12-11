@@ -20,7 +20,7 @@ configurations:
   engagement: engagement(engage)
 cad_source:
   source: 'reconstruction: build.py; ASME B18.3 socket set screw; Lesker''s 1/4-28 nut and washer (HBS25028138''s model)'
-  vendor_step: not downloaded (login)
+  vendor_step: "none offered: the part page has no VacuCAD file (checked signed in, 2026-12-11, issue 45; asked in outreach draft 58)"
 sources:
 - {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/stud-nut-washer-sets/part/hss25028125p-7', read: 2026-12-10
     (plain fetch), gives: '7 silver-plated 1/4-28 x 1.25 in. socket set screws, 7 nuts, 7 washers, for blind tapped DN40CF', confidence: high
@@ -63,8 +63,6 @@ render: >-
   is https://www.youtube.com/watch?v=-6j2-gpASfE (video ID -6j2-gpASfE, for the playlist 'Autonomous CNT growth instrument: design
   progression')
 vendor_cad:
-  terms: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in.
-    A person with an account can save Lesker''s STEP in cad/vendor-cache/kurt-j-lesker/HSS25028125P-7/ and list it under files
-    (file, sha256, to_part_frame); build(''auto'') then returns it instead of the reconstruction.'
+  terms: "No VacuCAD file: the part page offers none (checked signed in with Sterling's lesker.com account, 2026-12-11, issue 45); asked in outreach draft 58 (outreach/vendors/58-kurt-j-lesker-cad-questions.txt). If Lesker sends one, save it in cad/vendor-cache/kurt-j-lesker/HSS25028125P-7/ and list it under vendor_cad.files (file, sha256, to_part_frame); build('auto') then returns it instead of the reconstruction"
   files: []
 views: 'none: Lesker has no 3D model or render of this part'

@@ -19,7 +19,7 @@ configurations:
     the loose bolt ring'
 cad_source:
   source: 'reconstruction: build.py from Lesker''s model (S3), ISO/TS 3669-2 (S6) and the catalog (S1)'
-  vendor_step: not downloaded (login)
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
 sources:
 - {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/fittings-cf-nipples/part/fn-0275', read: 2026-12-10
     (plain fetch), gives: 'DN40CF full nipple, 304L, 1-1/2 in. tube, overall length 4.93 in. (125.222)', confidence: high for the

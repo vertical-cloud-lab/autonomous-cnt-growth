@@ -98,5 +98,161 @@
  "omron/E5CC-QX2ASM-800": {
   "result": "pass; registration fixed",
   "note": "Registered on the bezel's back face. The file draws bezel and packing as one 5.0 mm block and its key strip 1.0 mm proud (ours keeps the keys inside the rim), so its box is 1.1 mm deeper. Bezel, body, depth to the terminals (0.13 mm apart) and the adapter's 58 mm match."
+ },
+ "kurt-j-lesker/AGV0250PVIF": {
+  "result": "explained",
+  "note": "Lesker's file adds the two push-in air fittings (box 85 mm longer in x) and draws the body closed, with no gate pocket, so the seat and switch datums can't be compared. Mating features match: ISO63 flange OD within 0.05 mm, face to face exact, the 4 tapped holes' axes within 0.01 mm. The file draws the tapped holes at the M8 minor diameter (0.15 mm under our tap drill) and our bore is 0.6 mm wider by choice. Unmatched: actuator, body and fitting details. Frame set by hand (ours turned 90 deg about z)."
+ },
+ "kurt-j-lesker/ASVQF25-24DC": {
+  "result": "not compared (none offered)",
+  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in outreach draft 58."
+ },
+ "kurt-j-lesker/HCUU2528-175S4": {
+  "result": "not compared (none offered)",
+  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in outreach draft 58."
+ },
+ "kurt-j-lesker/HSS25028125P-7": {
+  "result": "not compared (none offered)",
+  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in outreach draft 58."
+ },
+ "kurt-j-lesker/KJL275808": {
+  "result": "not compared (none offered)",
+  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in outreach draft 58."
+ },
+ "kurt-j-lesker/MH-QF-B24": {
+  "result": "not compared (none offered)",
+  "note": "No VacuCAD file on the part page (checked signed in, 2026-12-11); asked in outreach draft 58."
+ },
+ "kurt-j-lesker/C41411000": {
+  "result": "pass (CAD-true variant)",
+  "note": "Compared with build(heights='cad', neck_od=45.0): box within 0.01 %; the KF40 ports, port faces and pilot port match. The default follows Edwards' Table 2 (connector top 1.69 mm and indicator top 3.27 mm lower than the file) with necks 2.0 mm thinner by choice; asked in outreach draft 58. Unmatched: the internal recess at the body-actuator parting line (ours fills it) and screw, fitting and connector details; the 3.7 mm section is the connector's cable gland."
+ },
+ "kurt-j-lesker/C6-0450": {
+  "result": "pass",
+  "note": "Unmatched: the leak-check groove, drawn 0.31 mm larger in radius in the file at the same depth (not a sealing surface), one per flange. The bolt-hole chamfers differ by 0.25 mm."
+ },
+ "kurt-j-lesker/CV0150SVQF": {
+  "result": "pass",
+  "note": "The file draws the body as surfaces plus one stray small solid, so its entry is surfaces_only and the surfaces' box is compared: within 0.02 %. The KF16 ports match. Unmatched: the body cylinder (0.6 mm wider in the file) and bonnet and spring details."
+ },
+ "kurt-j-lesker/F0275X000N": {
+  "result": "pass",
+  "note": "Every mating surface matches."
+ },
+ "kurt-j-lesker/F0450XQF40": {
+  "result": "pass",
+  "note": "Unmatched: the leak-check groove, drawn 0.31 mm larger in radius in the file at the same depth (not a sealing surface)."
+ },
+ "kurt-j-lesker/F0450XQF63": {
+  "result": "pass",
+  "note": "Unmatched: the leak-check groove, drawn 0.31 mm larger in radius in the file at the same depth (not a sealing surface)."
+ },
+ "kurt-j-lesker/FN-0275": {
+  "result": "pass",
+  "note": "Every mating surface matches."
+ },
+ "kurt-j-lesker/GA-0275": {
+  "result": "pass",
+  "note": "Every mating surface matches."
+ },
+ "kurt-j-lesker/GA-0450": {
+  "result": "pass",
+  "note": "Every mating surface matches."
+ },
+ "kurt-j-lesker/HBS25028138": {
+  "result": "pass",
+  "note": "Unmatched: a thread-end detail. The hex head's chamfer outline at the bearing face differs by 0.26 mm (ours follows ASME B18.2.1)."
+ },
+ "kurt-j-lesker/HBS31224200": {
+  "result": "pass",
+  "note": "Unmatched: a thread-end detail."
+ },
+ "kurt-j-lesker/QF-SSC-ALM": {
+  "result": "pass",
+  "note": "The file draws the clamp screw as a plain rod at the thread's major diameter with a conical tip; ours has the minor diameter and a flat tip, so the flange-face section differs by 0.75 mm. The claw, its lip and the screw axis (within 0.14 mm) match."
+ },
+ "kurt-j-lesker/QF16-075-C": {
+  "result": "pass",
+  "note": "Unmatched: wing nut, hinge and outer-arc details; the groove, ring and bolt match."
+ },
+ "kurt-j-lesker/QF16-075-SRV": {
+  "result": "pass",
+  "note": "Compared with build(installed=False), the ring as sold. The file draws the AS568-314 O-ring at its free ID, overlapping the ring; ours stretches it onto the groove, so its OD is 0.95 % larger."
+ },
+ "kurt-j-lesker/QF25-100-C": {
+  "result": "explained",
+  "note": "Lesker's file simplifies this clamp: the ring is a thin-walled channel with no V-groove, and the wing nut is turned 90 deg on its bolt (box 13 mm thicker). The outer envelope, hinge pins and swing-bolt axis match; ours keeps the V-groove from Lesker's 3D view and turntable video (asked in outreach draft 58)."
+ },
+ "kurt-j-lesker/QF25-100-SRV": {
+  "result": "pass",
+  "note": "Compared with build(installed=False), the ring as sold. Every mating surface matches."
+ },
+ "kurt-j-lesker/QF25XQF16": {
+  "result": "pass",
+  "note": "Every mating surface matches."
+ },
+ "kurt-j-lesker/QF40-150-6X": {
+  "result": "pass",
+  "note": "Every mating surface matches."
+ },
+ "kurt-j-lesker/QF40-150-C": {
+  "result": "pass; conflict",
+  "note": "Conflict: the file's groove bottom is 2.16 mm smaller in radius than ours over most of the clamp's width, inside the KF40 flange rim (55 mm OD), so the clamp could not close on the flanges; Lesker's QF50-200-C file has our groove profile. Ring, flanks, hinge and wing nut match (box within 0.03 %). Ours kept; asked in outreach draft 58."
+ },
+ "kurt-j-lesker/QF40-150-SB": {
+  "result": "pass",
+  "note": "Every mating surface matches."
+ },
+ "kurt-j-lesker/QF40-150-SRV": {
+  "result": "pass",
+  "note": "Compared with build(installed=False), the ring as sold. The file draws the AS568-326 O-ring at its free ID, overlapping the ring; ours stretches it onto the groove, so its OD is 1.17 % larger."
+ },
+ "kurt-j-lesker/QF40XQF25": {
+  "result": "pass",
+  "note": "Every mating surface matches."
+ },
+ "kurt-j-lesker/QF40XVC100": {
+  "result": "pass",
+  "note": "Every mating surface matches."
+ },
+ "kurt-j-lesker/QF50-200-C": {
+  "result": "pass",
+  "note": "Unmatched: the outer arc (centered 1.0 mm off axis in the file), wing nut and hinge details; the groove matches."
+ },
+ "kurt-j-lesker/QF50-200-SRV": {
+  "result": "explained",
+  "note": "Compared with build(installed=False), the ring as sold. The file draws the AS568-330 O-ring at its free ID, overlapping the groove; ours stretches it onto the groove bottom, so its OD is 2.4 % larger. The metal ring matches; assemblies use the installed, squeezed O-ring."
+ },
+ "kurt-j-lesker/QF50-200-T": {
+  "result": "pass",
+  "note": "Every mating surface matches."
+ },
+ "kurt-j-lesker/QF50XQF40": {
+  "result": "pass (CAD-true variant); conflict",
+  "note": "Compared with build(length=39.878, bore=34.798): the file, like Lesker's 3D view, is 3.30 mm shorter than the 1.70 in. (43.18 mm) on the drawing and spec table. The default keeps 43.18 until Lesker says which ships (asked in outreach draft 58)."
+ },
+ "kurt-j-lesker/QF63-SAVR": {
+  "result": "pass",
+  "note": "Compared with build(installed=False): the file draws the O-ring round, as sold. Face sections within 0.3 mm."
+ },
+ "kurt-j-lesker/RF450X275": {
+  "result": "pass",
+  "note": "Unmatched: the leak-check groove, drawn 0.31 mm larger in radius in the file at the same depth (not a sealing surface)."
+ },
+ "kurt-j-lesker/SE024D3XX": {
+  "result": "pass",
+  "note": "Unmatched: port thread and boss radii (0.3 to 2.7 mm apart on the same axes; the ports' axes match within 0.01 mm) and lead details."
+ },
+ "kurt-j-lesker/VPZL-275Q": {
+  "result": "pass",
+  "note": "Every mating surface matches."
+ },
+ "kurt-j-lesker/VPZL-450": {
+  "result": "pass",
+  "note": "Unmatched: the leak-check groove, drawn 0.31 mm larger in radius in the file at the same depth (not a sealing surface). The cf_face datum flag is a sectioning artifact: the two faces overlay exactly."
+ },
+ "kurt-j-lesker/VZCUA38": {
+  "result": "pass; conflict",
+  "note": "The file is a generic gasket, as Lesker's 3D view was: its ID is 2.19 mm smaller than the 39.19 mm on Lesker's drawing and page, which ours follows (asked in outreach draft 58)."
  }
 }

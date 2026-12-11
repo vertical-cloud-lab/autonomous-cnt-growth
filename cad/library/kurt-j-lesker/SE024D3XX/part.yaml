@@ -11,7 +11,7 @@ frame: 'valve lying on its right side face (the face the two #6-32 bracket screw
   toward the coil and override, y from port 2 (OUT) toward ports 1 and 3; origin at the center of the body''s side face'
 reconstruction_run: 13 (2026-12-10)
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never sign in'
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
   drawing: https://www.lesker.com/newweb/images/product_drawings/Dwg-VA-31024VDC.svg
   spec_table: https://www.lesker.com/gas-liquid-management/compressedair-solenoid-humphrey-solenoids/part/se024d3xx
   catalog: https://www.lesker.com/NewWeb/Valves/pdf/manuals/Manual-310-410-Series-Inline-Solenoid-Valves.pdf

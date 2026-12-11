@@ -23,8 +23,7 @@ reconstruction:
   volume_mm3: 8366.0
   uncertainty: 'measured on Lesker''s CAD: 0.01 mm (vertex levels) to 0.03 mm (sections); rules 0.3 to 0.5 mm'
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never
-    sign in'
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
   maker_mesh: https://www.lesker.com/inline3d/qf-ssc-alm.iv3d (check only)
   own_model: build.py
 dimensions:
@@ -133,3 +132,4 @@ vendor_cad:
   files:
     - {file: "qf-ssc-alm.stp", sha256: b4ccc050bee2be629cf79ab01960faf8bbbbdef49d8ebfbe5faee8292a817fe8, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}, {axis: [0, 0, 1], deg: 180}], translate: [8.938, 0.0, 7.688]}}
     - {file: "qf-ssc-alm.dxf", sha256: 687e85f64902840a7089325f492d1d0e11b995a7ecb1fa067304e927a755c202, kind: 2D drawing}
+fidelity_note: "Lesker's STEP draws the clamp screw as a plain rod at the thread's major diameter with a conical tip; ours has the thread's minor diameter and a flat tip, so the section at the flange face differs by 0.75 mm. The claw, its lip and the screw axis (within 0.14 mm) match. (Lesker VacuCAD STEP, issue 45, 2026-12-11)"

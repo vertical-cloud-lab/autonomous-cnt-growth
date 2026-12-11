@@ -19,7 +19,7 @@ configurations:
     of this part does (for the comparison only)'
 cad_source:
   source: 'reconstruction: build.py from Lesker''s model (S3), its KF technical note, ISO/TS 3669-2 (S6)'
-  vendor_step: not downloaded (login)
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
 sources:
 - {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/adapters-flanged-1/part/f0450xqf40', read: 2026-12-10
     (plain fetch), gives: 'DN63CF to KF40 adapter, 1-1/2 in. tube, Dim A 1.95 in. (49.5)', confidence: high for the printed numbers

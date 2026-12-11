@@ -22,8 +22,7 @@ reconstruction:
   volume_mm3: 14692.7
   uncertainty: 'measured on Lesker''s CAD: 0.01 mm (vertex levels) to 0.03 mm (sections); rules 0.3 to 0.5 mm'
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never
-    sign in'
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
   maker_mesh: https://www.lesker.com/inline3d/qf40xqf25.iv3d (check only)
   own_model: build.py
 dimensions:

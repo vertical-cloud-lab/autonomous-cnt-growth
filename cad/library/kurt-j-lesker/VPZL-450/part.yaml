@@ -17,7 +17,7 @@ configurations:
   reconstruction: reconstruction(part='both' | 'flange' | 'glass')
 cad_source:
   source: 'reconstruction: build.py from Lesker''s model (S3), its shaded drawing (S2), spec table (S1), ISO/TS 3669-2 (S6)'
-  vendor_step: not downloaded (login)
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
 sources:
 - {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/viewports/viewports-cf-flanged-kodial-glass/part/vpzl-450',
   read: 2026-12-10 (plain fetch), gives: 'zero-length, Kodial glass, Kovar sleeve, 304L flange; view area 2.56 in. (65.0); window

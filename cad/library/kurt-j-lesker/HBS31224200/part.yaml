@@ -19,7 +19,7 @@ configurations:
   protrusion: 'protrusion(grip): thread past the nut (mm)'
 cad_source:
   source: 'reconstruction: build.py from Lesker''s model (S3) and catalog (S1)'
-  vendor_step: not downloaded (login)
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
 sources:
 - {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/hardware-cf-boltsets/part/hbs31224200', read: 2026-12-10
     (plain fetch), gives: '5/16-24 x 2.000 in. hex bolts, nuts and 2 washers each, stainless', confidence: high for the printed

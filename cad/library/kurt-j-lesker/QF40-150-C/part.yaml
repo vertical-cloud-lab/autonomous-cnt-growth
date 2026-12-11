@@ -23,8 +23,7 @@ reconstruction:
   volume_mm3: 32195.6
   uncertainty: 'measured on Lesker''s CAD: 0.01 mm (vertex levels) to 0.03 mm (sections); rules 0.3 to 0.5 mm'
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never
-    sign in'
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
   maker_mesh: https://www.lesker.com/inline3d/qf40-150-c.iv3d (check only)
   own_model: build.py
 dimensions:
@@ -193,3 +192,4 @@ vendor_cad:
   files:
     - {file: "qf40-150-c.stp", sha256: 9b54c927447b9cc1957804ccbe738c4ecad9fa84bc2c537c8c18eaea72d7bbee, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 180}, {axis: [0, 0, 1], deg: 90}], translate: [0.013, -0.003, 0.0]}}
     - {file: "qf40-150-c.dxf", sha256: 7249126c88aa827e8f2840e1f502e66f9d973bde197fe4071966c9b0a0017e74, kind: 2D drawing}
+fidelity_note: "Lesker's STEP draws the groove bottom 2.16 mm smaller in radius than ours (r 29.19) over most of the clamp's width, which would put it inside the KF40 flange rims (55 mm OD), so the clamp could not close; Lesker's QF50-200-C file has exactly our groove profile. The outer ring, the flanks, the hinge and the wing nut match (box within 0.03 %). Ours is kept; the question is in outreach/vendors/58-kurt-j-lesker-cad-questions.txt for Sterling to send. (Lesker VacuCAD STEP, issue 45, 2026-12-11)"

@@ -23,7 +23,7 @@ configurations:
   crush: 'crush(kinds, gap): penetration, copper left between the tips, crush, clearances'
 cad_source:
   source: 'reconstruction: build.py; installed shape pressed by the knives of ../_cf.py with the copper volume kept'
-  vendor_step: not downloaded (login)
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
 sources:
 - {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/hardware-cf-gaskets/part/vzcua38', read: 2026-12-10
     (plain fetch), gives: 'annealed OFHC copper, OD 1.895 in., ID 1.543 in. (39.2), 0.08 in. thick, 5 per package', confidence: high
@@ -116,3 +116,4 @@ vendor_cad:
   files:
     - {file: "vzcua38.stp", sha256: a19b4b5ede5d07e439f0877772275a45eefe74a6e5da9f3470f5a8fde988f280, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}], translate: [0.0, 0.0, -1.0]}}
     - {file: "vzcua38.dxf", sha256: 1ba5d19202fe64b0c6112896bc9858d06811cd59617ab9cdce43b85cbd56cfd9, kind: 2D drawing}
+fidelity_note: "Lesker's STEP is a generic gasket, as its 3D view was: its ID is 2.19 mm smaller than the 39.19 mm on Lesker's drawing and page for this part, which ours follows (annealed). The difference is on purpose; the question is in outreach/vendors/58-kurt-j-lesker-cad-questions.txt. (Lesker VacuCAD STEP, issue 45, 2026-12-11)"

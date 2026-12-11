@@ -20,7 +20,7 @@ configurations:
   crush: 'crush(kinds, gap): penetration, copper left between the tips, crush, clearances'
 cad_source:
   source: 'reconstruction: build.py; installed shape pressed by the knives of ../_cf.py with the copper volume kept'
-  vendor_step: not downloaded (login)
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
 sources:
 - {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/hardware-cf-gaskets/part/ga-0275', read: 2026-12-10
     (plain fetch), gives: 'OFHC copper, OD 1.895 in., ID 1.450 in., 0.08 in.', confidence: high for the printed numbers (rounded

@@ -17,7 +17,7 @@ configurations:
   reconstruction: 'reconstruction(): the full-nipple adapter'
 cad_source:
   source: 'reconstruction: build.py from Lesker''s model (S3), ISO/TS 3669-2 (S6)'
-  vendor_step: not downloaded (login)
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
 sources:
 - {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/adapters-flanged-1/part/f0450xqf63', read: 2026-12-10
     (plain fetch), gives: 'DN63CF fixed to ISO63-K, 2-1/2 in. tube, 4.31 in. overall (109.5)', confidence: high for the printed

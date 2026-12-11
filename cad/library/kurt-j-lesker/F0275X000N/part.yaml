@@ -18,7 +18,7 @@ configurations:
   reconstruction: 'reconstruction(): the blank (CF.fixed(''DN40CF'', blank=True))'
 cad_source:
   source: 'reconstruction: build.py from Lesker''s model (S3), ISO/TS 3669-2 (S6) and the catalog (S1)'
-  vendor_step: not downloaded (login)
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
 sources:
 - {id: S1, kind: product page and spec table, url: 'https://www.lesker.com/flanges/flanges-cf-304ss/part/f0275x000n', read: 2026-12-10
     (plain fetch), gives: 'DN40CF fixed blank, 304L; thickness 0.50 in., bolt circle 2.312, 6 holes 0.265', confidence: high for

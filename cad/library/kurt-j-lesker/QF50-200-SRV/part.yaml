@@ -22,8 +22,7 @@ reconstruction:
   volume_mm3: 7022.8
   uncertainty: 'measured on Lesker''s CAD: 0.01 mm (vertex levels) to 0.03 mm (sections); rules 0.3 to 0.5 mm'
 cad_source:
-  vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never
-    sign in'
+  vendor_step: "Lesker VacuCAD STP (and DXF where offered), downloaded signed in on 2026-12-11 (issue 45); private cache only, listed under vendor_cad.files"
   maker_mesh: https://www.lesker.com/inline3d/qf50-200-srv.iv3d (check only)
   own_model: build.py
 dimensions:
@@ -211,3 +210,4 @@ vendor_cad:
   files:
     - {file: "qf50-200-srv.stp", sha256: b7766c5982b7c11e5f27bc16a55a833e24e8356f97559e8ac9613db5785bef99, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}]}, build_kwargs: {installed: false}}
     - {file: "qf50-200-srv.dxf", sha256: ba1d15b8652a3a562a00936bcb65a41355b509e730b0344d456fa8ddd5582501, kind: 2D drawing}
+fidelity_note: "Compared with build(installed=False), the ring as sold. Lesker's STEP draws the AS568-330 O-ring at its nominal free ID (2.100 in.), overlapping the groove; ours stretches it onto the groove bottom, where it sits on the ring, so its OD is 1.53 mm (2.4 %) larger. The metal ring (lip, web OD, web thickness, lip length) matches the file; assemblies use the installed, squeezed O-ring. (Lesker VacuCAD STEP, issue 45, 2026-12-11)"
