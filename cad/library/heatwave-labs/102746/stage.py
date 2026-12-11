@@ -35,7 +35,7 @@ for every render that gets committed, build(source="drawing") uses reconstructio
 outline drawings and dimensions measured on those STEP files; fidelity() compares the two.
 
 Frame: the growth cell's (design/growth/cad/model.py): origin at the cross center, +Z up, -Y toward the
-robot; the -Z flange face at z = -104.648 mm (Lesker C6-0450, 4.12 in. center to face) and the heating
+robot; the -Z flange face at z = -104.775 mm (Lesker C6-0450, 4.125 in. center to face) and the heating
 surface at z = -12.0 mm (model.py z_platen). Dimensions with sources in `StageParams`.
 
     python cad/library/heatwave-labs/102746/stage.py --fetch         # Accu-Glass STEP files into cad/vendor-cache
@@ -71,7 +71,8 @@ class StageParams:
     """mm unless noted; source and confidence on each line."""
     dash: str = "-01"              # long stem: 0.51 in. of alumina between button and clamp (thermal isolation)
     z_face: float = -12.0          # heating surface, growth model.py z_platen (agent-proposed there)
-    z_flange: float = -104.648     # -Z flange face of the 6-way cross: Lesker C6-0450 dim A 4.12 in. (model.py cross_c2f)
+    z_flange: float = -104.775     # -Z flange face of the 6-way cross: Lesker C6-0450 4.125 in. center to face
+                                   #   (reconstruction 11; the page's dim A 4.12 rounds it; model.py cross_c2f)
     bore_r: float = 30.1           # cross tube ID / 2: 63.5 / 2 - 1.65 (model.py cross_tube_od, cross_wall)
     rot_z: float = 0.0             # heater turned about Z; 0 puts the leads on the -Y (robot) side
     # posts: cut from Accu-Glass 111309 (304 SST rod, 0.250 in. OD x 12 in.; three per rod), BYU shop

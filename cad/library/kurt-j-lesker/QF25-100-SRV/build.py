@@ -42,7 +42,7 @@ DATUMS = {
     "mid_plane": dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0], note="joint plane"),
     "joint_plane": dict(origin=(0.0, 0.0, 0.0), normal=(0, 0, 1)),
     "face_a": dict(origin=(0.0, 0.0, -kf.JOINT_GAP / 2), normal=(0, 0, -1),
-                   note="flange face; kf.JOINT_GAP is the subsystem models' 4.0 until they adopt the 3.937 web"),
+                   note="flange face; kf.JOINT_GAP is the closed joint's 3.937 web (4.0 until the PR 40 integration pass)"),
     "face_b": dict(origin=(0.0, 0.0, kf.JOINT_GAP / 2), normal=(0, 0, 1)),
 }
 

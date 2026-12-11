@@ -40,7 +40,7 @@ def main() -> int:
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/bench.mp4")
     frames = int(sys.argv[2]) if len(sys.argv) > 2 else 120
     sha = subprocess.run(["git", "rev-parse", "--short=7", "HEAD"], capture_output=True, text=True, cwd=HERE).stdout.strip()
-    parts = model.build(model.Params())
+    parts = model.build(model.Params(), hose="full")
     pl = pv.Plotter(off_screen=True, window_size=(1280, 720))
     pl.set_background("white")
     for name, p in parts.items():

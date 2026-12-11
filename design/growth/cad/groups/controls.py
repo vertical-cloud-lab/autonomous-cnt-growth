@@ -14,10 +14,15 @@ Layout (agent-proposed; every part from cad/library, numbers in each part.yaml):
     row B  Eaton FAZ-C20-2-NA-L (furnace branch), FAZ-C6-2-NA-L (supplies branch), Mean Well HDR-150-24
     row C  16 DN-T12-A feed-through terminals, end cover, 2 DN-G10 ground blocks
     every row closed by two DN-EB35 end brackets
-  Two Omron E5CC-QX2ASM-800 limit controllers in 45 mm cutouts in the door, in front of row C (they need
-  72 mm behind the door; row A's contactors, 132.9 mm deep with their front contact block, leave 64 mm there).
+  Two Omron E5CC-QX2ASM-800 limit controllers in 45 mm cutouts in the door, in front of row C: 59.0 mm behind the
+  door's outer face as drawn, 72.1 mm with the E53-COV17 terminal cover each should get (its 100-240 VAC terminals
+  are bare without it; reconstruction 15). The cover goes on from behind after wiring, so it is not drawn on the
+  part the assembly replay pushes through the cutout; check() keeps its depth clear. Row A's contactors, 132.9 mm
+  deep with their front contact block, leave 64 mm there.
   TDK-Lambda Z20-10-U (stage heater supply) and the LabJack T7 sit on the right shelf plate, clear of the
-  pump and of the shelf screws; the T7 is screwed down through its end slots (M4, tapped shelf).
+  pump and of the shelf screws; the T7 is screwed down through its end slots (M4, tapped shelf). The Z+ stands
+  89.5 mm tall on its rubber legs, 388 mm deep overall (12 mm knobs, 350 mm case, 26 mm busbars), and keeps the
+  maker's 55 mm clear behind its rear panel (check() below).
 """
 from __future__ import annotations
 
@@ -247,3 +252,49 @@ def _build(p, P: dict) -> dict:
         sc.append(head.fuse(shank).clean())
     out["daq_screws"] = cq.Compound.makeCompound(sc)
     return out
+
+
+def check(p, parts: dict) -> list[tuple[str, bool, str]]:
+    """Room the reconstructions ask for around the controls: the Z20-10-U's 55 mm rear keep-out (busbars and
+    airflow, full width and height behind the rear panel), 12 mm in front of its panel for the knobs, and each E5CC
+    with its E53-COV17 terminal cover (72.1 mm behind the door)."""
+    e5 = _lib("omron/E5CC-QX2ASM-800")
+    door_z = 122.2                                       # door outer face, enclosure frame (as in build())
+    hit = []
+    for dx in E5CC_X:
+        wx, wy, wz = _to_world_encl((dx, E5CC_Z, door_z))
+        sh = _moved(e5.drawing(cover=True).val(), EX, EY, EZ, (wx, wy, wz))
+        bb = sh.BoundingBox()
+        for n, d in parts.items():
+            if n == "limit_controllers":
+                continue
+            o = d["shape"].val() if hasattr(d["shape"], "val") else d["shape"]
+            b = o.BoundingBox()
+            if b.xmax < bb.xmin or bb.xmax < b.xmin or b.ymax < bb.ymin or bb.ymax < b.ymin or b.zmax < bb.zmin or bb.zmax < b.zmin:
+                continue
+            v = sh.intersect(o).Volume()
+            if v > 1e-3:
+                hit.append(f"E5CC at {dx:+.0f}: {n} ({v:.0f} mm3)")
+    rows = [("limit controllers with their E53-COV17 terminal covers (72.1 mm behind the door's face) clear", not hit,
+             "clear" if not hit else "; ".join(hit))]
+    z = _lib("tdk-lambda/Z20-10-U")
+    zs = p.shelf_z + _frame().FP.plate_t_shelf
+    sx, sy = SUPPLY
+    zones = {"rear keep-out": cq.Solid.makeBox(z.W, z.REAR_KEEPOUT, z.H_TOTAL, cq.Vector(sx - z.W / 2, sy + z.D, zs)),
+             "knob room": cq.Solid.makeBox(z.W, z.KNOB_PROUD, z.H_TOTAL, cq.Vector(sx - z.W / 2, sy - z.KNOB_PROUD, zs))}
+    for what, box in zones.items():
+        bb = box.BoundingBox()
+        hit = []
+        for n, d in parts.items():
+            if n == "heater_supply":
+                continue
+            sh = d["shape"].val() if hasattr(d["shape"], "val") else d["shape"]
+            b = sh.BoundingBox()
+            if b.xmax < bb.xmin or bb.xmax < b.xmin or b.ymax < bb.ymin or bb.ymax < b.ymin or b.zmax < bb.zmin or bb.zmax < b.zmin:
+                continue
+            v = box.intersect(sh).Volume()
+            if v > 1e-3:
+                hit.append(f"{n} ({v:.0f} mm3)")
+        rows.append((f"heater supply Z20-10-U {what} clear ({z.REAR_KEEPOUT if what == 'rear keep-out' else z.KNOB_PROUD:g} mm"
+                     f" x {z.W:g} wide x {z.H_TOTAL:g} tall)", not hit, "clear" if not hit else "; ".join(hit)))
+    return rows

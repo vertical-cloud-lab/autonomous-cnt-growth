@@ -41,4 +41,4 @@ M4,run/vent tee to V9 (vent),42,0,,42.0,ok,
 M5,V9 to vent bulkhead,42,0,,42.0,ok,
 M6,vent stub (field run to the exhaust),60,0,,60.0,ok,
 P5,"purge: CV6 down to the deck, along the back, forward and into P_t",400,3,90 90 90,87.9 23.9 171.3 26.3,ok,warning: 23.9 mm straight between bends; check on the bender
-M7,feed: purge-join tee to the inlet tee's KF25 branch,243,1,90,39.9 172.9,ok,
+M7,feed: purge-join tee to the inlet tee's KF25 branch,255,1,90,39.9 184.9,ok,

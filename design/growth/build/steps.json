@@ -1280,7 +1280,7 @@
    ],
    "render": "img/step03.png",
    "checks": [
-    "Pump NW16 inlet 15 mm toward -X from the deck hole's axis (the bellows takes up the offset)",
+    "Pump NW16 inlet 150 mm toward -X and 60 mm toward +Y (the back) of the deck hole's axis, so the bellows runs as a gentle S with no bend tighter than 81 mm radius; 14 mm between the pump's front end and the DAQ",
     "Enclosure feet flat on the rail faces, washers under every head; open the door to 90 deg and check it clears the front-left leg",
     "Each DIN row closed by an end bracket at both ends; nothing hangs past the subpanel",
     "Mains wiring stays inside the enclosure; no wiring yet (issue 24 wires it)"

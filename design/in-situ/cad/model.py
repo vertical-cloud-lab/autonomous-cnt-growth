@@ -17,7 +17,10 @@ sits on a drawn bracket in its M6 nut channel, on the same post stack. Cold-wall
 2.75 in. CF: port flange, VZCUA38 gasket, drawn purge spacer (tapped both faces), gasket, Lesker
 VPZL-275Q. The viewport bolts into the spacer with Lesker HBS25028138 bolts; the port side uses Lesker
 HCUU2528-175S4 studs screwed into the spacer with nuts behind the port flange, because a 1-3/8 in. bolt
-cannot be fed in from the 24 mm gap between that flange and the chamber wall.
+cannot be fed in from the 24 mm gap between that flange and the chamber wall. Every CF joint is drawn made
+up (faces meet, as Lesker specifies; VP.JOINT_GAP 0.711 is only the hand-tight gap) with the gasket as
+installed (VZCUA38 reconstruction(installed=True)), the bolt set's washers under heads and nuts, and the
+port flanges' and spacer's knife faces from Lesker's fixed-flange profile (cad/library/kurt-j-lesker/_cf.py).
 
     python model.py --out out                      build both, export STEP/STL, run the checks (exit 1 on a failure)
     xvfb-run -a -s "-screen 0 1920x1080x24" python model.py --out out --render   also renders stills
@@ -33,8 +36,10 @@ along Y. Every dimension in Params has a source; "agent-proposed" means a placeh
 chosen. Checks: interference (exact booleans, all pairs; threaded joints listed and bounded), line of
 sight from every forest's height range to the lens and to the backlight, view volume through the ports,
 windows and filter apertures, field of view and depth of field against REQ-402 and REQ-403, working
-distance, standoff of the optics from hot parts, the top viewport's line of sight (cold wall), C-Mount
-seating, post insertion, bolt engagement and wrench room at the CF joints.
+distance, standoff of the optics from hot parts, the top viewport's line of sight (cold wall), what the
+camera needs from the growth cross's VPZL-450 (G17) window and what the MK2-M5 balance head needs from the
+top port (library datums, for IF-05 to IF-07), C-Mount seating, post insertion, bolt engagement, gasket crush
+and wrench room at the CF joints.
 """
 from __future__ import annotations
 
@@ -98,6 +103,8 @@ class Params:
     n_fs: float = 1.464            # fused silica (window, quartz tube) at 470 nm, Malitson 1965
     n_kg3: float = 1.51            # agent-assumed for KG3 (check the SCHOTT datasheet)
     n_bp: float = 1.52             # agent-assumed for the filter's 'optical glass'
+    n_kodial: float = 1.487        # agent-assumed for the growth cross's VPZL-450 window (Kodial, a Kovar-sealing
+                                   # borosilicate; Lesker's page gives no index): g17_window()
     bl_w: float = 106.7            # Edmund #73-830 470 nm collimated backlight: 106.7 x 106.7 x 19.1 mm
     bl_t: float = 19.1
     bl_gap: float = 20.0           # agent-proposed: backlight face to viewport face; >= min_standoff because the
@@ -200,6 +207,46 @@ def plate_shift(plates: list[tuple[float, float]]) -> float:
     return sum(t * (1.0 - 1.0 / n) for t, n in plates)
 
 
+def g17_window(p: Params) -> dict:
+    """The growth cross's G17 viewport (kurt-j-lesker/VPZL-450) as this camera sees it, from the library part:
+    the glass's vacuum face sits 4.801 behind the knife face, 3.632 thick and 63.48 across (VIEW; the page's
+    65.0 is VIEW_SPEC, larger than the glass), the flange's air face 17.272 behind the knife face; and the focus
+    shift through that glass and the filters. For IF-05 and IF-06 (design/integrated/check_interfaces.py) and the
+    integrated animation, which otherwise treat this window as fused silica and take its bounding box."""
+    w = LIB.load_module("kurt-j-lesker/VPZL-450")
+    glass_in = -w.GLASS_Z
+    return dict(glass_in=glass_in, glass_out=glass_in + w.GLASS_T, glass_t=w.GLASS_T, aperture=w.VIEW,
+                aperture_spec=w.VIEW_SPEC, air_face=w.T, n=p.n_kodial,
+                shift=plate_shift([(w.GLASS_T, p.n_kodial), (p.kg3_t, p.n_kg3), (p.bp_t, p.n_bp)]))
+
+
+def mk2m5_interface(plug_room: float = 80.0) -> dict:
+    """What the MK2-M5 balance head (option C20, OPT-2) asks of the single top port (IF-07), from the library
+    part's datums (ci-precision/MK2-M5, reconstruction 10; head frame: origin at the mounting face's center, +Z up):
+    the two S35 sockets hang below the mounting face 80 mm apart (only the sample side enters the cell; the
+    counterweight side needs its own closed tube), the NW10 purge inlet's sealing face, and the two connectors on
+    -X, whose plugs and cable bends need about plug_room mm (R10's reading of the maker's video)."""
+    m = LIB.load_module("ci-precision/MK2-M5")
+    d = m.DATUMS
+    s, c = d["sample_s35_seat"]["origin"], d["counter_s35_seat"]["origin"]
+    xmin = min(d[k]["origin"][0] for k in ("connector_a", "connector_b"))
+    return dict(sample_seat=tuple(round(v, 2) for v in s), counter_seat=tuple(round(v, 2) for v in c),
+                spacing=round(math.dist(s, c), 2), nw10=tuple(round(v, 2) for v in d["vacuum_port"]["origin"]),
+                connectors_x=round(xmin, 2), keep_clear_x=round(xmin - plug_room, 2), published_spacing=m.S_HANG)
+
+
+def g17_limits(p: Params) -> dict:
+    """What the camera train needs from the G17 port, from g17_window(): the farthest the forest may sit from the
+    VPZL-450's knife face with the lens still min_standoff outside the flange's air face (filter cell included),
+    and, at that distance, how far the camera axis may sit from the port axis with the field and its NA cone still
+    inside the glass."""
+    w = g17_window(p)
+    lens_front = p.lens_wd + w["shift"] + p.lens_offset
+    d_max = lens_front - w["air_face"] - p.filt_len - p.min_standoff
+    off_max = w["aperture"] / 2 - p.fov_z / 2 - p.lens_na * (d_max + w["glass_out"])
+    return dict(w, lens_front=lens_front, d_max=d_max, off_max=off_max)
+
+
 X, Y, Z = (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)
 NX, NY, NZ = (-1.0, 0.0, 0.0), (0.0, -1.0, 0.0), (0.0, 0.0, -1.0)
 
@@ -272,14 +319,31 @@ def optics(p: Params, parts: dict, zax: float, vp_face: float, shift: float, pos
     meta.update(z_deck=z_deck, posts={"cam": cam, "bl": bl}, z_clamp_base=z_clamp_base)
 
 
-def cf_flange(bore: float, t: float = 12.7) -> cq.Workplane:
-    """2.75 in. CF flange with clearance holes, seal face at z = 0 (knife edge per VPZL-275Q), body toward -z."""
-    fl = LIB.cyl(VP.OD / 2, -t, 0.0).cut(LIB.cyl(bore / 2, -t - 1, 1.0)).cut(LIB.cyl(VP.RECESS_D / 2, -VP.RECESS_H, 1.0))
-    fl = fl.union(LIB.revolve_profile([(VP.KNIFE_D / 2, -VP.RECESS_H), (VP.KNIFE_D / 2 + 1.0, -VP.RECESS_H),
-                                       (VP.KNIFE_D / 2, -VP.RECESS_H + VP.KNIFE_H)]))
-    for x, y in LIB.bolt_circle(VP.N_BOLT, VP.BC, 0.0):
-        fl = fl.cut(LIB.cyl(VP.HOLE / 2, -t - 1, 1.0, x, y))
-    return fl
+CF = VP.CF                                  # Lesker's ConFlat geometry (cad/library/kurt-j-lesker/_cf.py)
+FL_T = CF.SIZES["DN40CF"]["t"]               # 12.7: a fixed DN40 flange's thickness (the placeholder port flanges)
+GAP = CF.MADE_UP_GAP                         # made-up CF joint: the faces meet (Lesker); VP.JOINT_GAP 0.711 is hand-tight
+
+
+def cf_flange(bore: float) -> cq.Workplane:
+    """2.75 in. CF port flange (placeholder for the growth-reactor task): Lesker's fixed DN40 flange from _cf.py,
+    clearance holes straddling +x, seal face at z = 0, body toward -z, welded to the port tube (no socket)."""
+    return CF.fixed("DN40CF", bore=bore, socket=False)
+
+
+def bolt_with_washer() -> cq.Workplane:
+    """HBS25028138 bolt with its washer under the head, in the bolt frame: head bearing face at z = 0 on the
+    washer (0 to WASHER_T), shank along +z."""
+    return CFB.bolt().union(CFB.washer(0.0))
+
+
+def nut_with_washer(z0: float) -> cq.Workplane:
+    """The set's washer (z0 to z0 + WASHER_T) and nut on it, along +z."""
+    return CFB.washer(z0).union(CFB.nut(z0 + CFB.WASHER_T))
+
+
+def gasket(kinds) -> cq.Workplane:
+    """VZCUA38 as installed in a made-up joint: both knives' grooves pressed in (kinds: flange above, below)."""
+    return GASKET.reconstruction(installed=True, kinds=kinds, gap=GAP)
 
 
 def clock(axis, deg: float):
@@ -294,37 +358,40 @@ def clock(axis, deg: float):
 def cf_side_port(p: Params, parts: dict, name: str, s: int, zax: float, bom_vp: str, bom_ps: str) -> dict:
     """Port flange | gasket | purge spacer | gasket | VPZL-275Q along s*X, bolted into the spacer's taps from both sides."""
     ax = (float(s), 0.0, 0.0)
-    g = VP.JOINT_GAP
+    nx = (-ax[0], 0.0, 0.0)
+    g = GAP
+    t_sp = PS.VARIANTS["275"]["t"]
     x_pf = s * p.port_face
     x_sp = s * (p.port_face + g)
-    x_vp = s * (p.port_face + g + PS.VARIANTS["275"]["t"] + g)
+    x_vp = s * (p.port_face + g + t_sp + g)
     vp_face = abs(x_vp) + VP.T
     at = lambda x: (x, 0.0, zax)
-    parts[f"port_flange_{name}"] = part(put(cf_flange(p.port_id), at(x_pf), clock(ax, 30), ax), "(growth-reactor task)", "#aab4bd", "stainless 304")
-    parts[f"gasket_{name}_port"] = part(put(lib("kurt-j-lesker/VZCUA38"), at(s * (p.port_face + g / 2)), clock(ax, 0), ax), "C13", "#c87533", "OFE copper")
+    parts[f"port_flange_{name}"] = part(put(cf_flange(p.port_id), at(x_pf), clock(ax, 0), ax), "(growth-reactor task)", "#aab4bd", "stainless 304")
+    parts[f"gasket_{name}_port"] = part(put(gasket(("fixed", "fixed")), at(s * (p.port_face + g / 2)), clock(ax, 0), ax), "C13", "#c87533", "OFE copper")
     parts[f"purge_spacer_{name}"] = part(put(PS.drawing("275", p.purge_id), at(x_sp), clock(ax, 30), ax), bom_ps, "#6d7883", "stainless 304L")
-    parts[f"gasket_{name}_vp"] = part(put(lib("kurt-j-lesker/VZCUA38"), at(x_vp - s * g / 2), clock(ax, 0), ax), "C13", "#c87533", "OFE copper")
+    parts[f"gasket_{name}_vp"] = part(put(gasket(("VPZL-275Q", "fixed")), at(x_vp - s * g / 2), clock(ax, 0), ax), "C13", "#c87533", "OFE copper")
     parts[f"viewport_{name}"] = part(put(VP.flange(), at(x_vp), clock(ax, 0), ax), bom_vp, "#8f9aa5", "stainless 304L")
     parts[f"window_{name}"] = part(put(VP.window(), at(x_vp), clock(ax, 0), ax), bom_vp, "#cfe8f3", "fused silica", 0.3)
     r = VP.BC / 2
     heads = []
     stud_in = PS.VARIANTS["275"]["depth"] - 1.0          # studs run into the spacer's port-face taps, 1 mm short of the bottom
-    for k in range(VP.N_BOLT):   # port side: studs in the spacer's taps, nuts on the port flange's back face
+    x_back = x_pf - s * FL_T                             # the port flange's back face (toward the chamber)
+    for k in range(VP.N_BOLT):   # port side: studs in the spacer's taps, washers and nuts on the port flange's back face
         u = clock(ax, 30 + 60 * k)
         yz = (u[1] * r, zax + u[2] * r)
-        tip_in = s * (p.port_face + g + stud_in)
-        parts[f"cf_stud_{name}_port_{k+1}"] = part(put(lib("kurt-j-lesker/HCUU2528-175S4"), (tip_in, *yz), clock(ax, 0), (-ax[0], 0.0, 0.0)),
+        x_cup = s * (p.port_face + g + stud_in)           # cup point at the tap's end, socket end toward the chamber
+        parts[f"cf_stud_{name}_port_{k+1}"] = part(put(lib("kurt-j-lesker/HCUU2528-175S4"), (x_cup - s * STUD.LEN, *yz), clock(ax, 0), ax),
                                                    "C31", "#8f949a", "stainless")
-        parts[f"cf_nut_{name}_port_{k+1}"] = part(put(CFB.nut(0.0), (x_pf - s * 12.7, *yz), clock(ax, 0), (-ax[0], 0.0, 0.0)),
+        parts[f"cf_nut_{name}_port_{k+1}"] = part(put(nut_with_washer(0.0), (x_back, *yz), clock(ax, 0), nx),
                                                   "C28", "#8f949a", "stainless")
         heads.append(f"cf_nut_{name}_port_{k+1}")
-    for k in range(VP.N_BOLT):   # viewport side: heads on the viewport's air face, into the spacer's other taps
+    for k in range(VP.N_BOLT):   # viewport side: heads and washers on the viewport's air face, into the spacer's other taps
         u = clock(ax, 60 * k)
-        o = (s * vp_face, u[1] * r, zax + u[2] * r)
-        parts[f"cf_bolt_{name}_vp_{k+1}"] = part(put(CFB.bolt(), o, clock(ax, 0), (-ax[0], 0.0, 0.0)), "C28", "#8f949a", "stainless")
+        o = (s * (vp_face + CFB.WASHER_T), u[1] * r, zax + u[2] * r)
+        parts[f"cf_bolt_{name}_vp_{k+1}"] = part(put(bolt_with_washer(), o, clock(ax, 0), nx), "C28", "#8f949a", "stainless")
     engage_port = stud_in
-    engage_vp = CFB.LEN - VP.T - g
-    stud_past_nut = STUD.LEN - stud_in - g - 12.7 - CFB.NUT_H
+    engage_vp = CFB.LEN - CFB.WASHER_T - VP.T - g
+    stud_past_nut = CF.stud(STUD.LEN, stud_in, FL_T + g, CFB.WASHER_T, CFB.NUT_H)
     return dict(vp_face=vp_face, heads=heads, engage=(engage_port, engage_vp), hole_depth=PS.VARIANTS["275"]["depth"],
                 stud_past_nut=stud_past_nut)
 
@@ -366,19 +433,19 @@ def build_coldwall(p: Params) -> tuple[dict, dict]:
     ports = {name: cf_side_port(p, parts, name, s, zax, "C10", "C11") for name, s in (("cam", -1), ("bl", 1))}
     vp_face = ports["cam"]["vp_face"]
     # top viewport: port flange | gasket | VPZL-275Q, through-bolted with HBS25028138 bolts and nuts
-    g = VP.JOINT_GAP
-    parts["port_flange_top"] = part(put(cf_flange(p.port_id), (0, 0, tp1), clock(Z, 30), Z), "(growth-reactor task)", "#aab4bd", "stainless 304")
-    parts["gasket_top"] = part(put(lib("kurt-j-lesker/VZCUA38"), (0, 0, tp1 + g / 2), X, Z), "C13", "#c87533", "OFE copper")
+    g = GAP
+    parts["port_flange_top"] = part(put(cf_flange(p.port_id), (0, 0, tp1), clock(Z, 0), Z), "(growth-reactor task)", "#aab4bd", "stainless 304")
+    parts["gasket_top"] = part(put(gasket(("VPZL-275Q", "fixed")), (0, 0, tp1 + g / 2), X, Z), "C13", "#c87533", "OFE copper")
     z_vp0 = tp1 + g
     parts["viewport_top"] = part(put(VP.flange(), (0, 0, z_vp0), clock(Z, 30), Z), "C10 (TRR or Raman)", "#8f9aa5", "stainless 304L")
     parts["window_top"] = part(put(VP.window(), (0, 0, z_vp0), clock(Z, 30), Z), "C10", "#cfe8f3", "fused silica", 0.3)
     r = VP.BC / 2
-    grip = VP.T + g + 12.7
-    for k in range(VP.N_BOLT):
+    grip = VP.T + g + FL_T
+    for k in range(VP.N_BOLT):   # heads and washers on the viewport's air face, washers and nuts under the port flange
         u = clock(Z, 30 + 60 * k)
-        o = (u[0] * r, u[1] * r, z_vp0 + VP.T)
-        parts[f"cf_bolt_top_{k+1}"] = part(put(CFB.bolt(), o, X, NZ), "C28", "#8f949a", "stainless")
-        parts[f"cf_nut_top_{k+1}"] = part(put(CFB.nut(grip), o, X, NZ), "C28", "#8f949a", "stainless")
+        o = (u[0] * r, u[1] * r, z_vp0 + VP.T + CFB.WASHER_T)
+        parts[f"cf_bolt_top_{k+1}"] = part(put(bolt_with_washer(), o, X, NZ), "C28", "#8f949a", "stainless")
+        parts[f"cf_nut_top_{k+1}"] = part(put(nut_with_washer(CFB.WASHER_T + grip), o, X, NZ), "C28", "#8f949a", "stainless")
     parts["heater_stage"] = part(box(-p.stage_x / 2, p.stage_x / 2, -p.stage_y / 2, p.stage_y / 2, -p.stage_h, 0.0),
                                  "(growth-reactor task)", "#e8e2d0", "boron nitride")
     posts = cyl_z(3.0, p.ch_z0, -p.stage_h, y=-7).union(cyl_z(3.0, p.ch_z0, -p.stage_h, y=7))
@@ -386,7 +453,7 @@ def build_coldwall(p: Params) -> tuple[dict, dict]:
     substrates(p, parts, sub_top)
     shift = plate_shift([(p.win_t, p.n_fs), (p.kg3_t, p.n_kg3), (p.bp_t, p.n_bp)])
     meta = dict(reactor="coldwall", z_axis=zax, sub_top=sub_top, vp_face=vp_face, plate_shift=shift,
-                top_view=(z_vp0 + VP.T - VP.WIN_T,), cf=ports, wall=wall_only, lid_plate=lid_plate, top_bolt_tip=z_vp0 + VP.T - CFB.LEN, top_nut_far=z_vp0 + VP.T - grip - CFB.NUT_H)
+                top_view=(z_vp0 + VP.T - VP.WIN_T,), cf=ports, wall=wall_only, lid_plate=lid_plate, top_past_nut=CFB.protrusion(grip))
     optics(p, parts, zax, vp_face, shift, meta=meta)
     meta["hot"] = ["chamber_body", "lid", "base_flange"] + [n for n in parts if n.startswith(("viewport_", "port_flange_", "purge_spacer_", "cf_bolt_", "cf_nut_"))]
     return parts, meta
@@ -513,6 +580,22 @@ def check(parts: dict, meta: dict, p: Params) -> list[tuple[str, bool, str]]:
         prism = box(-p.sub_x / 2 + 0.2, p.sub_x / 2 - 0.2, -p.sub_y / 2, p.sub_y / 2, top + 0.05, z_top)
         bl = [n for n in opaque if vol(prism.intersect(parts[n]["shape"])) > 1e-3]
         res.append(("top viewport sees the middle substrate (OPT-4, OPT-5)", not bl, "clear" if not bl else "blocked by " + ", ".join(bl)))
+    # 7b. the growth cross's G17 viewport (VPZL-450): what this camera train needs from it (IF-05, IF-06)
+    if meta["reactor"] == "coldwall":
+        g = g17_limits(p)
+        res.append(("G17 viewport (VPZL-450): lens standoff and field through its glass (needs for IF-05, IF-06)",
+                    g["d_max"] > 0 and g["off_max"] >= 0,
+                    f"glass {g['glass_in']:.3f} to {g['glass_out']:.3f} mm behind the knife face, {g['aperture']:.2f} across "
+                    f"(page {g['aperture_spec']:.1f}), n {g['n']}; focus shift {g['shift']:.2f} mm; the forest may sit up to "
+                    f"{g['d_max']:.1f} mm from the knife face (lens front {g['lens_front']:.1f} = air face {g['air_face']:.3f} + filters "
+                    f"{p.filt_len:g} + standoff {p.min_standoff:g}); there the field fits the glass with the camera axis up to "
+                    f"{g['off_max']:.1f} mm off the port axis"))
+        m = mk2m5_interface()
+        res.append(("MK2-M5 head (option C20) at the top port: S35 hang-downs and purge inlet from the library datums (IF-07)",
+                    abs(m["spacing"] - m["published_spacing"]) < 0.05 and m["sample_seat"][2] < 0 and m["nw10"][2] < 0,
+                    f"head frame (mounting face center, +Z up): sample S35 seat {m['sample_seat']}, counterweight seat {m['counter_seat']} "
+                    f"({m['spacing']:.2f} apart; published {m['published_spacing']:g}); NW10 purge inlet face {m['nw10']}; "
+                    f"connectors at X {m['connectors_x']}, keep X down to {m['keep_clear_x']} clear for the plugs"))
     # 8. joints: C-Mount seating, filter-cell thread, post insertion, CF bolt engagement and wrench room
     cb = parts["camera"]["shape"].val().BoundingBox()
     seat = abs(cb.xmax - meta["x_cmount"])
@@ -534,12 +617,22 @@ def check(parts: dict, meta: dict, p: Params) -> list[tuple[str, bool, str]]:
             for side, e in zip(("port", "viewport"), c["engage"]):
                 ok_e &= need <= e <= c["hole_depth"] - 0.5
                 e_msgs.append(f"{name} {side} {e:.1f}")
-        prot = meta["top_nut_far"] - meta["top_bolt_tip"]
+        prot = meta["top_past_nut"]
         studs = min(c["stud_past_nut"] for c in meta["cf"].values())
         ok_e &= prot >= 0.9 and studs >= 0.9
         res.append(("CF studs and bolts engage the purge spacers' taps and clear their nuts", ok_e,
                     f"engagement (mm) {', '.join(e_msgs)} (>= {need:.1f}, <= {c['hole_depth'] - 0.5:.1f}); port studs {studs:.1f} mm past their nuts, "
-                    f"top bolts {prot:.1f} mm past theirs (>= 0.9)"))
+                    f"top bolts {prot:.1f} mm past theirs (>= 0.9); faces meet (gap {GAP:g}), washers {CFB.WASHER_T:.3f} under heads and nuts"))
+        # made-up joints: each VZCUA38 is bitten by both knives and stays inside the smaller recess (VZCUA38.crush())
+        c_msgs, ok_c = [], True
+        for joint, kinds in (("port flange / spacer", ("fixed", "fixed")), ("spacer / viewport", ("VPZL-275Q", "fixed")),
+                             ("top port / viewport", ("VPZL-275Q", "fixed"))):
+            j = GASKET.crush(kinds, gap=GAP)
+            ok_c &= min(j["penetration"]) > 0.2 and j["copper_left"] > 0.5 and j["radial_clear"] >= 0.0
+            c_msgs.append(f"{joint}: knives {j['penetration'][0]:.3f} / {j['penetration'][1]:.3f} mm into the copper, "
+                          f"{j['crush_pct']:.1f} % crush, {j['copper_left']:.3f} mm left between the tips, {j['radial_clear']:.3f} mm to the recess wall")
+        res.append(("CF gaskets crushed in made-up joints (faces meet; Lesker knives on the spacer and port flanges)", ok_c,
+                    "; ".join(c_msgs) + f" (hand-tight gap {VP.JOINT_GAP:.3f})"))
         room = []
         for name, c in meta["cf"].items():
             for h in c["heads"]:

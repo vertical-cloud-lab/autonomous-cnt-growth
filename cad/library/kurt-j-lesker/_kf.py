@@ -25,9 +25,9 @@ LIP_DEPTH = CB_DEPTH  # older name
 PLATE_T = 5.080       # 0.200 in. plate-style flange (blank, tee and cross rings, reducer ends; Figure 6C)
 GAP = 3.937           # 0.155 in. centering-ring web: the closed joint's true face-to-face gap (all four Lesker
                       # rings; Leybold h1 = 3.9). Was 4.0 before reconstruction 12.
-JOINT_GAP = 4.0       # face-to-face gap the subsystem models still place KF joints at (standards/vacuum_flanges
-                      # KF_GAP = 4.0, whose agent-proposed flanges have a 2.0 deep counterbore). The ring datums and
-                      # the clamp seat use it so nothing overlaps; set both to GAP in the integration pass.
+JOINT_GAP = GAP       # face-to-face gap the subsystem models place KF joints at (standards/vacuum_flanges KF_GAP
+                      # reads it; its flanges' counterbore is CB_DEPTH). The ring datums and the clamp seat use it.
+                      # Was 4.0 (with a 2.0 deep counterbore) until the integration pass of PR 40 set it to GAP.
 _TAN = math.tan(math.radians(TAPER))
 
 SIZES = {
@@ -156,8 +156,10 @@ RING = {
 RING_LIP_LEN = 8.000          # 0.315 in. = 8.001 on all four meshes (Leybold h = 8); drawn 8.000 so the lip end
                               # just meets a 2.0 deep counterbore at the models' 4.0 gap
 RING_LIP_ROUND = 0.254        # lip-end edge breaks (meshes)
-RING_FILLET = 0.15            # lip-to-web fillet; the meshes show 0.38, which would cut into the flange's counterbore
-                              # edge (lip OD + fillet must stay inside the counterbore radius): rule
+RING_FILLET = 0.10            # lip-to-web fillet; the meshes show 0.38, which would cut into the flange's counterbore
+                              # edge (lip OD + fillet must stay inside the counterbore radius): rule. 0.10, not 0.15,
+                              # so the KF40 ring also clears CV0150SVQF's 41.1 mm inlet counterbore once the faces
+                              # close to the 3.937 web (JOINT_GAP = GAP; PR 40 integration pass)
 RING_WEB_ROUND = 0.25
 RING_GROOVE = (0.572, 2.41)   # web-OD O-ring groove: depth, radius (QF25 and QF50 meshes; applied to all sizes)
 ORING_CS = 0.210 * IN         # 5.334 mm AS568 -3xx cord

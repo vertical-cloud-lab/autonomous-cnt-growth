@@ -157,7 +157,7 @@ cannot share a run with C21 or C22.
 **Since the reconstructions (PR 40):** the MK2-M5 balance head (C20, run 10) needs two S35 sockets 80 mm apart
 under its mounting face: the sample side at X 39.65, Y -18.29, seat center Z -43.55, and the counterweight side
 at X -40.35, same Y and Z, in the head's frame. Only the sample side enters the cell; the counterweight side needs
-its own closed tube. Its NW10 purge inlet is at the `vacuum_port` datum, and its plugs need about 80 mm on -X.
+its own closed tube. Its NW10 purge inlet's sealing face is at X 21.74, Y 8.67, Z -55.03; its two connectors reach X -96.83 and their plugs and cable bends need the space out to X -176.83; it bolts down through four 7.3 mm (M6) holes at X +-74.95, Y -51.22 and 30.56 (two measured on the maker's photos, two mirrored). The in-situ model computes these from the library part's datums (`mk2m5_interface()` in `design/in-situ/cad/model.py`) and checks them.
 The GSO-100 load cell in the probe's KF50 tee (run 7) is 34.29 x 22.86 x 16.00 mm (23.01 mm over its labels)
 with a low cable exit toward -y and a 25 mm cable stub, which the tee has to take.
 

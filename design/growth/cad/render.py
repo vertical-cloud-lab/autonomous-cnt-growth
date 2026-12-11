@@ -150,8 +150,8 @@ def exploded(parts, meshes, out: Path, tagline: str):
 
 
 def animate(p, out: Path, tmp: Path, tagline: str, frames: int):
-    run = M.build(p, envelopes=True, config="run")
-    ld = M.build(p, envelopes=True, config="load", load_t=0.8)    # carrier and fork over the stage, lifted
+    run = M.build(p, envelopes=True, config="run", hose="full")
+    ld = M.build(p, envelopes=True, config="load", load_t=0.8, hose="full")   # carrier and fork over the stage, lifted
     mr = meshes_for(run, tmp, "run")
     fork0 = meshes_for({"fork_envelope": ld["fork_envelope"]}, tmp, "fork")["fork_envelope"]
     fork_lift = M.load_pose(p, 0.8)[2]
@@ -253,7 +253,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         if a.only in ("stills", "all"):
-            run = M.build(p, envelopes=True, config="run")
+            run = M.build(p, envelopes=True, config="run", hose="full")
             # forest drawn x5 in the stills too
             mr = meshes_for(run, tmp, "s")
             fo = mr["forest"]

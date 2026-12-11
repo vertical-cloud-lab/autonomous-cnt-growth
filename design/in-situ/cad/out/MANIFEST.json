@@ -1,16 +1,16 @@
 {
-  "generated_utc": "2026-12-10T07:14:10Z",
-  "git_commit": "fec02da1330f2b93f2f40b44b00d20c07b96b799",
-  "git_dirty": false,
+  "generated_utc": "2026-12-11T01:10:10Z",
+  "git_commit": "46ee2ab3045969e95e9eee5837302ac18401bbc4",
+  "git_dirty": true,
   "sources": [
     "design/in-situ/cad/model.py",
     "design/in-situ/cad/render.py",
     "design/in-situ/cad/orbit.py",
     "cad/library/"
   ],
-  "command": "xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/model.py --out design/in-situ/cad/out --render && xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/orbit.py --out design/in-situ/cad/out --frames 240",
+  "command": "CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/model.py --out design/in-situ/cad/out --render && CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' python design/in-situ/cad/orbit.py --out design/in-situ/cad/out --frames 240",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
@@ -24,38 +24,38 @@
   "files": [
     {
       "path": "checks.json",
-      "bytes": 4848,
-      "sha256": "5f05af20cc8dcce1a0aa9da40e04b0c4b6b542a64435ce88629adbe8e653e067"
+      "bytes": 6389,
+      "sha256": "d72a431c4735cccfeeb5d6b3b434d6fefc2e585a959739d9a2be0d4cba0d95a2"
     },
     {
       "path": "coldwall_assembly_revB.step",
-      "bytes": 4694934,
-      "sha256": "3036ad560e0123b4285b5e5af1399cfaa991c819db9a3bcfbe4214734615c036"
+      "bytes": 6288514,
+      "sha256": "c2aa226aba16acf13dcf3ecc3e910e31d2db4131b6a66a6836e500c3fb1f0f2e"
     },
     {
       "path": "coldwall_closeup.png",
-      "bytes": 63450,
-      "sha256": "3ac55df1c7e532a8c56f5cb71888c46d074447885f10192297e88a015494fff5"
+      "bytes": 62827,
+      "sha256": "cda0f1a2345f45442cf49b701abbe6bf2cffd9a4864bf961b8a3822f90b91378"
     },
     {
       "path": "coldwall_orbit.mp4",
-      "bytes": 3049374,
-      "sha256": "18f02f8ec101c9bcfb99d1f8bac44e53dfcb9a8b5f3a1e03ce8ca3ebdc7044c8"
+      "bytes": 3179232,
+      "sha256": "94e2a3973199686507959933d3d2cacd15230e82550a8560752339deec72aca6"
     },
     {
       "path": "coldwall_orbit_first.png",
-      "bytes": 149404,
-      "sha256": "a791c5b5c7071fce466bf6b559520a2af9f1cf7aae1139cd457162b04762dadf"
+      "bytes": 155423,
+      "sha256": "b7deccd0d7929bdeef271a9965fbacc3da7bc268e8a168252a8156c409038305"
     },
     {
       "path": "coldwall_overview.png",
-      "bytes": 294960,
-      "sha256": "e31e63ea1839f3c29be16c93c4d4ca8b293fef284fd9b73c1356bff5b5285416"
+      "bytes": 306405,
+      "sha256": "a0be9936b703e08c04cbdf9d9ded5e2957f5c4eb7d6ca21e6ea738ad8ab82fb5"
     },
     {
       "path": "coldwall_section.png",
-      "bytes": 117843,
-      "sha256": "b137dfeef6a027f2d82fb2fde7bf435a42e52a4b7d09a0ffcd127aed2735e791"
+      "bytes": 130487,
+      "sha256": "c4b9cd2a92f75ad3d355b738763800044b73e003f530426b4268cbc122d2ef62"
     },
     {
       "path": "growth_sim.gif",
@@ -79,23 +79,23 @@
     },
     {
       "path": "report.md",
-      "bytes": 11146,
-      "sha256": "603d4fd1349b293eb3464717cda4aaa88224b91a9c9ac13e0fc1b85e8f8ac6c4"
+      "bytes": 12559,
+      "sha256": "f74302c176d83c76d6cc41ccbb9192bded45f84343ca12aed723295a6de2f59d"
     },
     {
       "path": "tube_assembly_revB.step",
       "bytes": 2039240,
-      "sha256": "cf667408544cd088e36897fcda0472465cb894de531728ddba6736957860f97d"
+      "sha256": "c527f684c37c602e0910e32f50d4e107e04df9774cf5024f1ba5473a23c43e09"
     },
     {
       "path": "tube_overview.png",
-      "bytes": 287002,
-      "sha256": "ea5d2317fbcb0b40bf15ea136082ae96d30b7dee7cf960a29062b5ad8c9d0f1d"
+      "bytes": 286123,
+      "sha256": "38e7085f45776a51815d957900855b782a586a6401744758d28e14d04cc1f003"
     },
     {
       "path": "tube_section.png",
-      "bytes": 95411,
-      "sha256": "54f6c9ac3f3009afc08e5f708a5792c4850b2aadc4a22acec39f0201cdaa4f0d"
+      "bytes": 95028,
+      "sha256": "4ab83876bdc8836498d78e02eea4e4d1ee311932fff220df63d69ed281a1d172"
     }
   ],
   "not_redone": {

@@ -10,6 +10,8 @@ Every dimension's source, uncertainty and the measured-versus-rule split are in 
 Frame: straight hose along z, end_a's KF25 face at z = 0 (hose toward -z), end_b's face at z = -L.
 build(path=[...]) sweeps the hose along a centerline (first and last points on the two faces, end segments along the
 face normals); each convolution is placed on the curve with its axis along the local tangent.
+build(path=[...], envelope=True) draws the check envelope instead (real end flanges, a solid of the crest OD between
+the cuffs): use it for interference checks and assembly replays, the convolutions for exports and renders.
 """
 from __future__ import annotations
 
@@ -46,6 +48,7 @@ CUFF_OD = FL["cuff_od"]
 # the same OD (33 to 36) an inside bend radius of 63 mm once and 103 mm for repeated bending: plus half the 36.0 OD.
 MIN_BEND_R = 63.0 + OD / 2              # 81.0: single (static) bend, centerline (rule; see part.yaml)
 MIN_BEND_R_REPEATED = 103.0 + OD / 2    # 121.0: repeated bending, centerline (rule)
+ENVELOPE_PAD = 0.1                      # envelope_hose(): radial margin over the crest OD (see there)
 DATUMS = dict(end_a=dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0], note="KF25 face, straight hose"),
               end_b=dict(origin=[0, 0, -L], normal=[0, 0, -1], xref=[1, 0, 0], note="KF25 face, straight hose"))
 
@@ -172,8 +175,44 @@ def swept(path) -> cq.Workplane:
     return cq.Workplane("XY").newObject([cq.Compound.makeCompound(solids)])
 
 
-def reconstruction(path=None) -> cq.Workplane:
-    """Straight hose, or the hose swept along `path`."""
+def envelope_hose(path=None) -> cq.Workplane:
+    """Check envelope of the hose: the two real end flanges and, between the cuff ends, one solid of the 36.0 crest
+    OD plus ENVELOPE_PAD along the centerline (a cylinder per path segment, a sphere at each inner vertex so the outside of a bend
+    stays closed). It contains every convolution, so a check that finds nothing in it finds nothing in the hose;
+    the bore is drawn solid (nothing belongs inside it). A Boolean against it takes well under a second, against
+    the 103 separate convolutions about 55 s (integration pass of PR 40)."""
+    if path is None:
+        path = [(0, 0, 0), (0, 0, -L)]
+    p = [cq.Vector(*q) for q in path]
+    seg = [(a, b, (b - a).Length) for a, b in zip(p, p[1:])]
+    total = sum(x[2] for x in seg)
+    f0 = dict(origin=[0, 0, 0], normal=[0, 0, 1], xref=[1, 0, 0])
+    from libload import place
+    solids = []
+    for q, n in ((p[0], (p[0] - p[1]).normalized()), (p[-1], (p[-1] - p[-2]).normalized())):
+        xr = (1, 0, 0) if abs(n.x) < 0.9 else (0, 1, 0)
+        solids += place(end_flange(), f0, at=tuple(q), normal=tuple(n), xref=xr).solids().vals()
+    s0, s1 = FLANGE_LEN, total - FLANGE_LEN          # the convolved length, cuff end to cuff end
+    pts, acc = [_at(seg, total, s0)], 0.0
+    for a, b, ln in seg:
+        acc += ln
+        if s0 + 1e-6 < acc < s1 - 1e-6:
+            pts.append(b)
+    pts.append(_at(seg, total, s1))
+    r = OD / 2 + ENVELOPE_PAD                       # a convolution placed on a chord pokes up to 0.05 mm past
+    body = []
+    for a, b in zip(pts, pts[1:]):
+        if (b - a).Length > 1e-6:
+            body.append(cq.Solid.makeCylinder(r, (b - a).Length, a, (b - a).normalized()))
+    body += [cq.Solid.makeSphere(r, q, cq.Vector(0, 0, 1), -90, 90, 360) for q in pts[1:-1]]
+    hose = body[0].fuse(*body[1:]).clean() if len(body) > 1 else body[0]
+    return cq.Workplane("XY").newObject([cq.Compound.makeCompound(solids + hose.Solids())])
+
+
+def reconstruction(path=None, envelope: bool = False) -> cq.Workplane:
+    """Straight hose, or the hose swept along `path`. envelope=True: the check envelope (envelope_hose)."""
+    if envelope:
+        return envelope_hose(path)
     return straight() if path is None else swept(path)
 
 

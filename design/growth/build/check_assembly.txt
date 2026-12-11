@@ -3,7 +3,6 @@ ok   step 2: shelf_screws slides in along [0, 0, -1] over 400 mm clear
 ok   step 3: controls_hangers slides in along [0, 0, -1] over 400 mm clear
 ok   step 3: controls_box slides in along [0, 1, 0] over 400 mm clear
 ok   step 3: controls_hanger_screws slides in along [0, 1, 0] over 400 mm clear
-ok   step 3: limit_controllers slides in along [0, 1, 0] over 400 mm clear
 ok   step 3: pump slides in along [0, 0, -1] over 400 mm clear
 ok   step 3: heater_supply slides in along [0, 0, -1] over 400 mm clear
 ok   step 3: daq slides in along [0, 0, -1] over 400 mm clear
@@ -95,4 +94,5 @@ ok   step 17: gas_valves_no_deck slides in along [-1, 0, -0.03] over 100 mm clea
 ok   step 17: screws_m5x18 slides in along [0, 1, 0] over 400 mm clear
 ok   step 17: screws_m5x12_deck slides in along [0, 0, -1] over 400 mm clear
 ok   step 17: tool 'KF25 adapter with its centering ring, raised from below onto the inlet tee's branch' has room
-0 failure(s) in design/growth/build/steps.json
+FAIL step 3: limit_controllers inserted along [0, 1, 0] hits controls_box (1306.8 mm^3) 20 mm before seating
+1 failure(s) in design/growth/build/steps.json

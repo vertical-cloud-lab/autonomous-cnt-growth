@@ -35,4 +35,4 @@ datums:
 fidelity:
   - {feature: "width x height x depth", drawing_mm: "279.4 x 38.1 x 152.4", model_mm: "279.4 x 38.1 x 152.4", diff_pct: 0.0}
   - {feature: "hole diameter", drawing_mm: 9.53, model_mm: 9.53, diff_pct: 0.0}
-fidelity_note: "McMaster's STEP includes the chain lock as 27 loose links hanging below the rack (box 289 x 180 x 169 mm); the reconstruction draws the chain as a straight 6 mm bar between the arm tips, so the box lengths differ by design. The rack itself (back strip, arms, holes) matches within 2 mm."
+fidelity_note: "McMaster's STEP includes the chain lock as 27 loose links hanging below the rack (box 289 x 180 x 169 mm); the reconstruction draws the chain as a straight 6 mm bar between the arm tips, so the box lengths differ by design. The rack itself matches: hole spacing 76.2 mm, arm faces within 0.1 mm at mid-depth and at the flare; the strap is bent into the arms with about a 4 mm radius where the reconstruction has square corners, so the sections at the wall face differ by 3.9 mm at the two ends of the strap, away from the holes (PR 40 integration pass)."

@@ -40,12 +40,22 @@
    {
     "check": "optics stand off hot parts",
     "pass": true,
-    "detail": "lens 17.7 mm, camera 192.6 mm, backlight 16.0 mm (limit 15.0 each); filter cell 4.9 mm (limit 0.9)"
+    "detail": "lens 18.0 mm, camera 193.0 mm, backlight 15.2 mm (limit 15.0 each); filter cell 5.2 mm (limit 0.9)"
    },
    {
     "check": "top viewport sees the middle substrate (OPT-4, OPT-5)",
     "pass": true,
     "detail": "clear"
+   },
+   {
+    "check": "G17 viewport (VPZL-450): lens standoff and field through its glass (needs for IF-05, IF-06)",
+    "pass": true,
+    "detail": "glass 4.801 to 8.433 mm behind the knife face, 63.48 across (page 65.0), n 1.487; focus shift 3.06 mm; the forest may sit up to 131.0 mm from the knife face (lens front 176.1 = air face 17.272 + filters 12.84 + standoff 15); there the field fits the glass with the camera axis up to 20.7 mm off the port axis"
+   },
+   {
+    "check": "MK2-M5 head (option C20) at the top port: S35 hang-downs and purge inlet from the library datums (IF-07)",
+    "pass": true,
+    "detail": "head frame (mounting face center, +Z up): sample S35 seat (39.65, -18.29, -43.55), counterweight seat (-40.35, -18.29, -43.55) (80.00 apart; published 80); NW10 purge inlet face (21.74, 8.67, -55.03); connectors at X -96.83, keep X down to -176.83 clear for the plugs"
    },
    {
     "check": "C-Mount seated and filter cell engaged",
@@ -60,12 +70,17 @@
    {
     "check": "CF studs and bolts engage the purge spacers' taps and clear their nuts",
     "pass": true,
-    "detail": "engagement (mm) cam port 22.0, cam viewport 21.7, bl port 22.0, bl viewport 21.7 (>= 9.5, <= 22.5); port studs 3.6 mm past their nuts, top bolts 3.4 mm past theirs (>= 0.9)"
+    "detail": "engagement (mm) cam port 22.0, cam viewport 21.4, bl port 22.0, bl viewport 21.4 (>= 9.5, <= 22.5); port studs 3.4 mm past their nuts, top bolts 2.3 mm past theirs (>= 0.9); faces meet (gap 0), washers 0.813 under heads and nuts"
+   },
+   {
+    "check": "CF gaskets crushed in made-up joints (faces meet; Lesker knives on the spacer and port flanges)",
+    "pass": true,
+    "detail": "port flange / spacer: knives 0.356 / 0.356 mm into the copper, 35.0 % crush, 1.321 mm left between the tips, 0.063 mm to the recess wall; spacer / viewport: knives 0.356 / 0.356 mm into the copper, 35.0 % crush, 1.321 mm left between the tips, 0.063 mm to the recess wall; top port / viewport: knives 0.356 / 0.356 mm into the copper, 35.0 % crush, 1.321 mm left between the tips, 0.063 mm to the recess wall (hand-tight gap 0.711)"
    },
    {
     "check": "wrench room at the CF bolts (heads and nuts facing the chamber wall or lid)",
     "pass": true,
-    "detail": "closest: cf_nut_top_1 11.7 mm from the wall or lid (>= 6; a 7/16 in. open-end wrench, since a socket cannot reach between the flange and the wall)"
+    "detail": "closest: cf_nut_top_1 10.9 mm from the wall or lid (>= 6; a 7/16 in. open-end wrench, since a socket cannot reach between the flange and the wall)"
    }
   ],
   "z_axis": 4.325

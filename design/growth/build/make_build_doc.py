@@ -32,7 +32,7 @@ def render(doc, out: Path):
     import imageio.v2 as imageio
     import numpy as np
     R = load_render()
-    parts = R.M.build(R.M.Params())
+    parts = R.M.build(R.M.Params(), hose="full")
     tag = f"Concept model at commit {R.commit()}; render, not a photo. Gray: fitted earlier. Color: this step."
     with tempfile.TemporaryDirectory() as tmp:
         meshes = R.meshes_for(parts, Path(tmp), "s")

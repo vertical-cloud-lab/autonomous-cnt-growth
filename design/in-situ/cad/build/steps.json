@@ -291,7 +291,7 @@
     {
       "n": 2,
       "title": "Purge spacer on the cam port",
-      "action": "Screw six studs into the spacer's port-face taps (1/8 in. hex key) until each bottoms, then back off a half turn. Seat a new gasket in the port flange's recess, slide the spacer's studs through the flange holes and run the nuts up from the chamber side; tighten in a star pattern until the flange faces nearly meet.",
+      "action": "Screw six studs, cup point first, into the spacer's port-face taps (1/8 in. hex key in the socket end) until each bottoms, then back off a half turn. Seat a new gasket in the port flange's recess, slide the spacer's studs through the flange holes and run a washer and nut up each stud from the chamber side; tighten in a star pattern until the flange faces meet (Lesker gives no torque: the faces touching is the end point).",
       "parts": [
         {
           "callout": "G1",
@@ -350,13 +350,13 @@
       "render": "img/step02.png",
       "checks": [
         "Gasket seated in both knife-edge recesses before the faces close",
-        "Even gap all round after tightening"
+        "Flange faces meet all round after tightening (a 0.05 mm feeler does not enter)"
       ],
       "tools_at": [
         {
           "tool": "7/16 in. open-end wrench jaws",
           "at": [
-            -93.96,
+            -101.487,
             14.68,
             29.752
           ],
@@ -375,7 +375,7 @@
         {
           "tool": "7/16 in. open-end wrench jaws",
           "at": [
-            -93.96,
+            -101.487,
             29.36,
             4.325
           ],
@@ -394,7 +394,7 @@
         {
           "tool": "7/16 in. open-end wrench jaws",
           "at": [
-            -93.96,
+            -101.487,
             14.68,
             -21.102
           ],
@@ -413,7 +413,7 @@
         {
           "tool": "7/16 in. open-end wrench jaws",
           "at": [
-            -93.96,
+            -101.487,
             -14.68,
             -21.102
           ],
@@ -432,7 +432,7 @@
         {
           "tool": "7/16 in. open-end wrench jaws",
           "at": [
-            -93.96,
+            -101.487,
             -29.36,
             4.325
           ],
@@ -451,7 +451,7 @@
         {
           "tool": "7/16 in. open-end wrench jaws",
           "at": [
-            -93.96,
+            -101.487,
             -14.68,
             29.752
           ],
@@ -473,7 +473,7 @@
     {
       "n": 3,
       "title": "Viewport on the cam spacer",
-      "action": "Seat a new gasket in the spacer's outer recess, set the viewport on it clocked 30 deg to the port flange (holes on the spacer's outer taps) and run six bolts in; tighten in a star pattern. Window faces out.",
+      "action": "Seat a new gasket in the spacer's outer recess, set the viewport on it clocked 30 deg to the port flange (holes on the spacer's outer taps) and run six bolts in, each with its washer under the head; tighten in a star pattern until the faces meet. Window faces out.",
       "parts": [
         {
           "callout": "G1",
@@ -526,7 +526,7 @@
         {
           "tool": "7/16 in. socket",
           "at": [
-            -158.17,
+            -157.875,
             0.0,
             33.685
           ],
@@ -544,7 +544,7 @@
         {
           "tool": "7/16 in. socket",
           "at": [
-            -158.17,
+            -157.875,
             25.427,
             19.005
           ],
@@ -562,7 +562,7 @@
         {
           "tool": "7/16 in. socket",
           "at": [
-            -158.17,
+            -157.875,
             25.427,
             -10.355
           ],
@@ -580,7 +580,7 @@
         {
           "tool": "7/16 in. socket",
           "at": [
-            -158.17,
+            -157.875,
             0.0,
             -25.035
           ],
@@ -598,7 +598,7 @@
         {
           "tool": "7/16 in. socket",
           "at": [
-            -158.17,
+            -157.875,
             -25.427,
             -10.355
           ],
@@ -616,7 +616,7 @@
         {
           "tool": "7/16 in. socket",
           "at": [
-            -158.17,
+            -157.875,
             -25.427,
             19.005
           ],
@@ -636,7 +636,7 @@
     {
       "n": 4,
       "title": "Purge spacer on the bl port",
-      "action": "Screw six studs into the spacer's port-face taps (1/8 in. hex key) until each bottoms, then back off a half turn. Seat a new gasket in the port flange's recess, slide the spacer's studs through the flange holes and run the nuts up from the chamber side; tighten in a star pattern until the flange faces nearly meet.",
+      "action": "Screw six studs, cup point first, into the spacer's port-face taps (1/8 in. hex key in the socket end) until each bottoms, then back off a half turn. Seat a new gasket in the port flange's recess, slide the spacer's studs through the flange holes and run a washer and nut up each stud from the chamber side; tighten in a star pattern until the flange faces meet (Lesker gives no torque: the faces touching is the end point).",
       "parts": [
         {
           "callout": "G1",
@@ -695,13 +695,13 @@
       "render": "img/step04.png",
       "checks": [
         "Gasket seated in both knife-edge recesses before the faces close",
-        "Even gap all round after tightening"
+        "Flange faces meet all round after tightening (a 0.05 mm feeler does not enter)"
       ],
       "tools_at": [
         {
           "tool": "7/16 in. open-end wrench jaws",
           "at": [
-            93.96,
+            101.487,
             -14.68,
             29.752
           ],
@@ -720,7 +720,7 @@
         {
           "tool": "7/16 in. open-end wrench jaws",
           "at": [
-            93.96,
+            101.487,
             -29.36,
             4.325
           ],
@@ -739,7 +739,7 @@
         {
           "tool": "7/16 in. open-end wrench jaws",
           "at": [
-            93.96,
+            101.487,
             -14.68,
             -21.102
           ],
@@ -758,7 +758,7 @@
         {
           "tool": "7/16 in. open-end wrench jaws",
           "at": [
-            93.96,
+            101.487,
             14.68,
             -21.102
           ],
@@ -777,7 +777,7 @@
         {
           "tool": "7/16 in. open-end wrench jaws",
           "at": [
-            93.96,
+            101.487,
             29.36,
             4.325
           ],
@@ -796,7 +796,7 @@
         {
           "tool": "7/16 in. open-end wrench jaws",
           "at": [
-            93.96,
+            101.487,
             14.68,
             29.752
           ],
@@ -818,7 +818,7 @@
     {
       "n": 5,
       "title": "Viewport on the bl spacer",
-      "action": "Seat a new gasket in the spacer's outer recess, set the viewport on it clocked 30 deg to the port flange (holes on the spacer's outer taps) and run six bolts in; tighten in a star pattern. Window faces out.",
+      "action": "Seat a new gasket in the spacer's outer recess, set the viewport on it clocked 30 deg to the port flange (holes on the spacer's outer taps) and run six bolts in, each with its washer under the head; tighten in a star pattern until the faces meet. Window faces out.",
       "parts": [
         {
           "callout": "G1",
@@ -871,7 +871,7 @@
         {
           "tool": "7/16 in. socket",
           "at": [
-            158.17,
+            157.875,
             -0.0,
             33.685
           ],
@@ -889,7 +889,7 @@
         {
           "tool": "7/16 in. socket",
           "at": [
-            158.17,
+            157.875,
             -25.427,
             19.005
           ],
@@ -907,7 +907,7 @@
         {
           "tool": "7/16 in. socket",
           "at": [
-            158.17,
+            157.875,
             -25.427,
             -10.355
           ],
@@ -925,7 +925,7 @@
         {
           "tool": "7/16 in. socket",
           "at": [
-            158.17,
+            157.875,
             -0.0,
             -25.035
           ],
@@ -943,7 +943,7 @@
         {
           "tool": "7/16 in. socket",
           "at": [
-            158.17,
+            157.875,
             25.427,
             -10.355
           ],
@@ -961,7 +961,7 @@
         {
           "tool": "7/16 in. socket",
           "at": [
-            158.17,
+            157.875,
             25.427,
             19.005
           ],
@@ -981,7 +981,7 @@
     {
       "n": 6,
       "title": "Top viewport",
-      "action": "Seat a gasket on the top port flange, set the viewport on it and through-bolt it with six bolts and nuts.",
+      "action": "Seat a gasket on the top port flange, set the viewport on it and through-bolt it with six bolts and nuts, a washer under each head and each nut; tighten in a star pattern until the faces meet.",
       "parts": [
         {
           "callout": "G1",
@@ -1122,7 +1122,7 @@
     {
       "n": 9,
       "title": "Lens with its filter cell",
-      "action": "At the bench: drop the 470 nm bandpass into the cell (coating toward the lens), then the KG3, and screw the SM2RR ring down with a spanner; screw the cell into the lens's M46 filter thread hand-tight. With the clamp's caps off, lower the lens (cell on) into the clamp's lower half so the cell is 9 mm from the viewport's bolt heads.",
+      "action": "At the bench: drop the 470 nm bandpass into the cell (coating toward the lens), then the KG3, and screw the SM2RR ring down with a spanner; screw the cell into the lens's M46 filter thread hand-tight. With the clamp's caps off, lower the lens (cell on) into the clamp's lower half so the cell's front is 5.2 mm from the viewport's bolt heads (the model's lens position).",
       "parts": [
         {
           "callout": "B5",
@@ -1188,7 +1188,7 @@
       "render": "img/step09.png",
       "replay_note": "The filters, ring, cell and lens are one bench sub-assembly lowered together; the replay lowers each along the same path, checking each against everything already fitted, and allows contact only between members.",
       "checks": [
-        "Cell 9 mm clear of the viewport's bolt heads",
+        "Cell about 5 mm clear of the viewport's bolt heads (a 5.2 mm gap in the model)",
         "Filters seated flat against the cell's lip (no rattle)"
       ]
     },

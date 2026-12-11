@@ -36,6 +36,8 @@ LIB = ROOT / "cad" / "library"
 sys.path.insert(0, str(LIB / "swagelok"))
 import _swagelok as S  # noqa: E402
 import _tube as TUBE  # noqa: E402
+sys.path.insert(0, str(LIB / "standards"))
+import vacuum_flanges as V  # noqa: E402
 
 # ------------------------------------------------------------------------------------------- parameters
 Y_PANEL = 300.0            # G73 front face (frame.py)
@@ -50,7 +52,7 @@ PANEL_TOP_NEEDED = 280.0   # G73 reaches this z (groups/frame.py panel_top, inte
                            #   extension plate G95 is gone)
 X_INLET_TEE = X_COL["He"]  # assumed center of the inlet KF25 tee (G36), inside the inlet cap's x span; branch points -Z
 Z_INLET_FACE = -50.04      # tee center to KF25 face, Lesker QF25-100-T listing "A 1.97 in." (medium)
-KF_RING_GAP = 4.0          # face-to-face gap across a KF25 centering ring (agent estimate)
+KF_RING_GAP = V.KF_GAP     # face-to-face gap across a KF25 centering ring: the Lesker rings' 3.937 web (was 4.0)
 Y_TRV = 210.0              # run/vent tee on the deck (V9's actuator, pointing +Y, ends 15 mm short of G73)
 STUB = 100.0               # supply-tube stub drawn above each manual valve (field run continues)
 GAS_ORDER = ["C2H4", "H2", "O2mix", "He", "Ar"]
@@ -523,12 +525,72 @@ def build(p, P: dict, part) -> dict:
     for name, shapes in groups.items():
         comp = cq.Compound.makeCompound([s for sh in shapes for s in (sh.Solids() if hasattr(sh, "Solids") else [sh])])
         if name in MFC_GROUPS:
-            mat, col, bom, step = "aluminum body, 316 wetted", "#20639b", MFC_GROUPS[name], 16
+            mat, col, bom, step = "stainless flow body", "#20639b", MFC_GROUPS[name], 16   # Alicat S1 (reconstruction 18)
         else:
             mat, col, bom, step = GROUP_STYLE[name]
         ex = EXPLODE.get(name, (0, -70, 0) if not name.startswith("screws") else (0, 60, 0))
         out[name] = part(comp, mat, col, bom, step, explode=ex)
+        if name in MFC_GROUPS:
+            out[name]["mass_g"] = MFC_MASS_G    # the model is solid inside, so its volume would overstate the mass
     return out
+
+
+MFC_MASS_G = 544    # Alicat MC 100 SCCM to 20 SLPM body: about 1.2 lb (S1 p. 2; cad/library/alicat/*/part.yaml mass_g)
+
+
+def room_checks(p, parts: dict) -> list[tuple[str, bool, str]]:
+    """Cable room the reconstructions ask for, as solids that must stay clear of every other part:
+    - each MFC's DB-9: a 40 x 18 mm column 60 mm out from the connector shell (hood and cable bend; reconstruction
+      18 found 173 mm free on the worst column);
+    - the -CM-2 indicator switches on V1 and V2 (G86): a 20 mm column from the actuator top, 56 mm of switch, boot
+      and cable stub plus a 40 mm cable bend (about 6 x its 6 mm cable; reconstruction 14 asks for about 60 mm plus
+      the bend)."""
+    L = layout(p)
+    rows = []
+
+    def hits(solid, skip):
+        bb = solid.BoundingBox()
+        out = []
+        for n, d in parts.items():
+            if n in skip:
+                continue
+            sh = d["shape"].val() if hasattr(d["shape"], "val") else d["shape"]
+            b = sh.BoundingBox()
+            if b.xmax < bb.xmin or bb.xmax < b.xmin or b.ymax < bb.ymin or bb.ymax < b.ymin or b.zmax < bb.zmin or bb.zmax < b.zmin:
+                continue
+            v = solid.intersect(sh).Volume()
+            if v > 1e-3:
+                out.append(f"{n} ({v:.0f} mm3)")
+        return out
+
+    def column(it, x0, x1, y0, y1, z0, z1):
+        """Box in the item's own frame, placed like the item."""
+        b = cq.Solid.makeBox(x1 - x0, y1 - y0, z1 - z0, cq.Vector(x0, y0, z0))
+        return place(b, it.R, it.t)
+
+    bad = []
+    for it in L["items"]:
+        if it.vendor == "alicat":
+            g = lib(it.vendor, it.pn)._mc                      # cad/library/alicat/_mc.py: the DB-9 on the top face
+            x, y, top = g.DB9_X, g.DB9_Y, g.H + g.DB9_SHELL_TOP
+            h = hits(column(it, x - 20, x + 20, y - 9, y + 9, top, top + 60.0), {it.group})
+            if h:
+                bad.append(f"{it.tag} DB-9: {', '.join(h)}")
+    n_mfc = sum(1 for it in L["items"] if it.vendor == "alicat")
+    rows.append((f"MFC DB-9 hood and cable bend room, 60 mm ({n_mfc} MFCs)", not bad, "clear" if not bad else "; ".join(bad)))
+    bad = []
+    sw = [it for it in L["items"] if it.pn.endswith("-CM-2")]
+    for it in sw:
+        d = it.datums["switch"]
+        ax = np.asarray(d["axis_point"], float)
+        c = cq.Solid.makeCylinder(10.0, 56.0 + 40.0, cq.Vector(*ax), cq.Vector(*d["axis"]))
+        c = place(c, it.R, it.t)
+        h = hits(c, {it.group})
+        if h:
+            bad.append(f"{it.tag}: {', '.join(h)}")
+    rows.append((f"-CM-2 switch, boot and cable bend room above V1 and V2 (96 mm, {len(sw)} valves)", bool(sw) and not bad,
+                 "clear" if (sw and not bad) else ("no -CM-2 valve found" if not sw else "; ".join(bad))))
+    return rows
 
 
 MFC_GROUPS = {v[0]: v[1] for v in MFC_PART.values()}

@@ -16,7 +16,9 @@ vendor_cad:
   terms: >-
     No vendor STEP read for this part: TDK-Lambda's CAD downloads and DigiKey's model links need sign-in or block the
     runner, and runs never sign in. The reconstruction is from the outline drawing and video frames below.
-  files: []
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "zplus-lv-70mm.STEP", sha256: 556c34317e927c985210598dfe1313b99ed59a7c0a64168757a5c3852713b056, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}, {axis: [0, 0, 1], deg: 90}], translate: [-14.389, 376.508, 26.839]}}
   reference: []
   drawing:
     url: https://static.rapidonline.com/pdf/515763_an_ml_01.pdf

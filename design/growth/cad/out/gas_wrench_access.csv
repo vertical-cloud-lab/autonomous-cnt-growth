@@ -6,7 +6,7 @@ F2.outlet,L2b,9/16 in. combination,120,120,120,,ok
 mfc_c2h4-inlet.tube,L2b,9/16 in. combination,120,120,120,,ok
 mfc_c2h4-outlet.tube,L2c,9/16 in. combination,120,120,120,,ok
 V2.inlet,L2c,9/16 in. combination,120,120,120,,ok
-V2.outlet,L2d,9/16 in. combination,90,90,90,,ok
+V2.outlet,L2d,9/16 in. combination,120,120,120,,ok
 CV2.inlet,L2d,9/16 in. combination,120,120,120,,ok
 HV1.inlet,S1,9/16 in. combination,135,135,135,,ok
 HV1.outlet,L1a,9/16 in. combination,135,135,135,,ok
@@ -15,7 +15,7 @@ F1.outlet,L1b,9/16 in. combination,135,135,135,,ok
 mfc_h2-inlet.tube,L1b,9/16 in. combination,135,135,135,,ok
 mfc_h2-outlet.tube,L1c,9/16 in. combination,135,135,135,,ok
 V1.inlet,L1c,9/16 in. combination,135,135,135,,ok
-V1.outlet,L1d,9/16 in. combination,105,105,105,,ok
+V1.outlet,L1d,9/16 in. combination,135,135,135,,ok
 CV1.inlet,L1d,9/16 in. combination,135,135,135,,ok
 HV3.inlet,S3,9/16 in. combination,135,135,135,,ok
 HV3.outlet,L3a,9/16 in. combination,135,135,135,,ok
@@ -24,7 +24,7 @@ F3.outlet,L3b,9/16 in. combination,135,135,135,,ok
 mfc_o2mix-inlet.tube,L3b,9/16 in. combination,135,135,135,,ok
 mfc_o2mix-outlet.tube,L3c,9/16 in. combination,120,120,120,,ok
 V3.inlet,L3c,9/16 in. combination,120,120,120,,ok
-V3.outlet,L3d,9/16 in. combination,120,120,120,,ok
+V3.outlet,L3d,9/16 in. combination,150,150,150,,ok
 CV3.inlet,L3d,9/16 in. combination,135,135,135,,ok
 HV4.inlet,S4,9/16 in. combination,135,135,135,,ok
 HV4.outlet,L4a,9/16 in. combination,135,135,135,,ok
@@ -56,7 +56,7 @@ CV4.outlet,H6,9/16 in. combination,120,120,120,,ok
 X-He.c,H6,9/16 in. combination,120,135,120,,ok
 CV5.outlet,H7,9/16 in. combination,90,90,90,,ok
 X-He.b,H7,9/16 in. combination,105,120,105,,ok
-TP.c,P1,9/16 in. combination,150,165,150,,ok
+TP.c,P1,9/16 in. combination,195,195,195,,ok
 NV6.inlet,P1,9/16 in. combination,75,135,75,,ok
 NV6.outlet,P2,9/16 in. combination,75,120,75,,ok
 V6.inlet,P2,9/16 in. combination,75,105,75,,ok

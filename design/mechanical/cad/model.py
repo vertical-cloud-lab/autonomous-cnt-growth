@@ -6,7 +6,10 @@ joints (CadQuery). Every dimension is in millimeters.
     xvfb-run -a -s "-screen 0 1920x1080x24" python model.py --out out --render
                                                      also write stills and an animation (MP4, GIF)
     python model.py --cad vendor                     use every cached vendor STEP (cad/vendor-cache/)
-    python model.py --out /tmp/x --fault narrow-sheath    plant a fault: the checks must fail
+    python model.py --out /tmp/x --fault narrow-sheath    plant a fault: the checks must fail (also long-cell,
+                                                     low-pressure, short-reach, fat-nose, short-bolt, tc-bend)
+    python model.py --out /tmp/x --qf50x cad         the reducers at Lesker's 3D-model length (checks only; fails as
+                                                     drawn: the 3.30 mm shorter hub's lug meets its shaft screws)
 
 What is mine and what is context: the reactor tube, furnace and end cap (with its KF40 port) are
 PLACEHOLDERS for the growth child's reactor; they are drawn only so the probe has something to mount
@@ -21,7 +24,11 @@ branch), a second reducer and the PHTL-K40-1 bellows push-pull feedthrough, push
 a 1986K22 return spring; the branch carries a reducer and the 9D-K40 electrical feedthrough with the
 PEEK 9D cable inside and the air cable outside. Every KF joint is a centering ring with its O-ring and
 a hinged clamp. The quartz pushrod runs from the cell's overload cartridge through the reference sheath
-to the alumina flat punch over the forest; the KMQIN-062U-24 thermocouple runs beside it.
+to the alumina flat punch over the forest; the KMQIN-062U-24 thermocouple runs beside it, bent at 5 x its
+diameter, and its plug mates an SMPW-K-F jack in the tee whose leads run to the PEEK cable's ribbon. Both
+GSO-100 cells take load on the inner block's face inside the U-notch, through a 5 mm nose on the overload
+cartridge (in situ) and on the punch holder (at line); each is bolted down by a 6-32 x 3/4 in. cap screw
+seated on the counterbore floor.
 
 At-line station (local frame on the MB3060/M breadboard's top, placed by atline_at): column, MTS25/M-Z8
 vertical stage, arm, PAS005 piezo, GSO-100 cell on its bracket, punch holder and alumina punch, flag
@@ -35,8 +42,10 @@ the only allowed overlaps), the moving probe clear of the tee and reducers over 
 reach, KF clamps bearing on both flanges, the reference sheath and cup clearances, the load cell's
 distance from the heated length, the bellows pressure load, the return spring preload, the stroke,
 lines of sight (reed readout, camera, backlight, displacement sensor and its range), the lens's object
-plane on the forest, the thermocouple's route length and tip, tool access for the screws fastened in
-place, and the robot corridor.
+plane on the forest, the thermocouple's bends (library bent_route and check_route at 5 x D, first bend
+>= 10 mm from the junction) and tip, its mated jack and leads, the load noses (GSO-100 LOAD_NOSE_MAX_D_MM and
+LOAD_NOSE_MIN_LEN_MM, clear of the housing), the bolt-down screws' thread engagement, tool access for the
+screws fastened in place, and the robot corridor.
 """
 from __future__ import annotations
 
@@ -106,6 +115,14 @@ class Params:
     cart_d: float = 9.5          # BOM M42: overload cartridge OD under 10 mm
     cart_len: float = 24.0       # agent-proposed
     cart_socket: float = 10.0    # agent-proposed: rod socket depth
+    # The GSO cells take load only on the inner block's face (load_seat_top), 2.29 mm inside the housing's top
+    # face, through a 6.35 mm U-notch (transducer-techniques/GSO-100). The cartridge (in situ) and the punch
+    # holder (at line) bear on it with a nose:
+    load_nose_d: float = 5.0     # agent-proposed: <= GSO-100 LOAD_NOSE_MAX_D_MM (5.24), so it clears the notch
+    load_nose_len: float = 3.0   # agent-proposed: >= LOAD_NOSE_MIN_LEN_MM (2.29) + min_nose_clear: shoulder 0.71 mm off the housing
+    min_nose_clear: float = 0.25  # GSO-100 build.py: 0.25 mm radial clearance in the notch; also the shoulder's gap
+    cell_screw: str = "92196A151"  # 6-32 x 3/4 in. SHCS through the GSO's counterbored bolt-down hole (fault short-bolt: 1/2 in.)
+    min_engage_d: float = 1.5    # agent-applied rule (as design/in-situ): thread engagement >= 1.5 x the screw diameter
     spider_x: float = 400.0      # agent-proposed: sheath mount inside the cold end
     shield_x: float = 300.0      # agent-proposed: radiation shield between hot zone and load cell
     substrate: float = 8.0       # agent-proposed: 8 mm square silicon chip
@@ -117,6 +134,19 @@ class Params:
     tc_y: float = 12.8           # agent-proposed: thermocouple run beside the sheath and cup
     tc_y2: float = 16.0          # agent-proposed: thermocouple run inside the tee, clear of the moving hub
     tc_tip: tuple = (-4.0, 4.0)  # agent-proposed (x, y): junction beside the forest, through the cup's window
+    tc_leg_dx: float = 15.0      # agent-proposed: the first leg runs out through the cup's window diagonally, 15 mm along
+                                 # x, so the first bend is a 30 deg turn well away from the junction (0 = the old square leg)
+    tc_bend_d: float = 5.0       # bend radius in sheath diameters: WIKA's minimum for sheathed thermocouples (KMQIN part.yaml S7)
+    tc_tip_clear: float = 10.0   # KMQIN hand-off: the first bend starts >= 10 mm from the junction (18 mm leg for a square bend)
+    tc_lead_d: float = 2.0       # agent-proposed: the SMPW-K-F jack's two leads as one 2 mm bundle (M26b)
+    tc_lead_z: float = 16.0      # agent-proposed: the leads' run over the moving cell (its top at z 11.5) and down the branch
+    tc_lead_run_y: float = 8.0   # agent-proposed: ... at this y over the hub, 4.8 mm inside the tee's 47.5 mm bore
+    tc_lead_y: float = -56.0     # agent-proposed: the leads drop toward the PEEK ribbon's end below the cell's cable stub (y -56.1)
+    tc_lead_bend_r: float = 4.0  # agent-proposed: bend radius of the lead bundle (2 x its diameter)
+    qf50x_cad_true: bool = False  # QF50XQF40 at Lesker's 3D-model length 39.878 (CAD_TRUE) instead of the drawing's 43.18:
+                                  # each reducer 3.30 shorter. As drawn this fails: the hub, cut 3.30 shorter, puts its
+                                  # lug on its shaft screws; keeping the hub instead puts the cell on the branch wall at
+                                  # full stroke. So measure the reducers before the hub is machined (report, M5)
     reed_len: float = 15.0       # sizing.py: 15 mm reed
     reed_w: float = 4.0          # agent-proposed
     reed_t_draw: float = 0.1     # drawn thicker than the real 0.025 mm foil so it shows
@@ -126,6 +156,7 @@ class Params:
     min_cup_wall_clearance: float = 5.0  # agent-proposed: gas flow and expansion around the cup
     min_cell_from_hot: float = 150.0   # agent-proposed: load cell this far outside the heated length
     min_bore_margin: float = 2.5       # agent-proposed: moving probe parts clear the tee and reducers by this much
+    min_wall_clear: float = 1.0        # agent-proposed: the thermocouple jack and leads clear the tee and reducer walls
     # At-line station (this module). Local origin: MB3060/M top face, center; placed by atline_at.
     x_spec: float = -87.5        # a tap of the breadboard (i = 8): the load axis and the lens's object point
     y_spec: float = -37.5        # a tap (j = 4)
@@ -167,6 +198,25 @@ ALLOWED = {
     frozenset(("kinematic_base", "specimen_carrier")): {"*"},
     # the stage's own moving carriage modeled in one solid with the base (MTS25/M-Z8 library part)
 }
+RECESS_9D = 1.9         # the PEEK D's face sits 1.9 mm into the 9D's 2.0 mm pin recess
+RIBBON = 40.0           # mm of the PEEK cable's ribbon drawn (the rest of its 19 in. is coiled in the branch)
+# Joints the last build placed, for the checks: each GSO cell's pose, its load nose and its bolt-down screw.
+SEATS: dict = {}
+_TC_PARTS: dict = {}
+
+
+def tc_bend_r(p: Params) -> float:
+    return p.tc_bend_d * L.module("omega", "KMQIN-062U-24").SHEATH_D
+
+
+def tc_parts(p: Params) -> dict:
+    """The thermocouple's named solids on its route (sheath, plug, pins, mated SMPW-K-F jack), from the library
+    part's own parts(), cached per route."""
+    route, r = tc_route(p), tc_bend_r(p)
+    key = (route, round(r, 6))
+    if key not in _TC_PARTS:
+        _TC_PARTS[key] = L.module("omega", "KMQIN-062U-24").parts(path=list(route), bend_r=r)
+    return _TC_PARTS[key]
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -216,10 +266,16 @@ def screw(pn, at, axis, into, bom, group, moves=None, color="#6b6f73"):
 
 
 # ---------------------------------------------------------------------------------------- layout
+def qf50x_kw(p: Params) -> dict:
+    """Build options for the three QF50XQF40 reducers: {} (the drawing's 43.18) or the library's CAD_TRUE."""
+    return dict(L.module(LESKER, "QF50XQF40").CAD_TRUE) if p.qf50x_cad_true else {}
+
+
 def chain(p: Params) -> dict:
     """Positions along the in-situ KF chain (x on the probe axis; the branch along -y)."""
     tee_a = L.datum(LESKER, "QF50-200-T", "face_run_pos")["origin"][2]          # 70.104
-    r_len = L.datum(LESKER, "QF50XQF40", "face_kf40")["origin"][2]              # 43.18
+    r_draw = L.datum(LESKER, "QF50XQF40", "face_kf40")["origin"][2]           # 43.18 (drawing)
+    r_len = qf50x_kw(p).get("length") or r_draw
     gap = 2 * L.datum(LESKER, "QF40-150-SRV", "face_b")["origin"][2]            # 4.0 (face to face)
     c = dict(tee_a=tee_a, r_len=r_len, gap=gap)
     c["x_in"] = p.tube_len / 2 - p.cap_recess + 2.0
@@ -311,21 +367,20 @@ def build_insitu(p: Params, c: dict, config: str, fault: str | None = None) -> d
         parts.update(kf_joint(name, size, at, axis, 90.0))
     parts.update(kf_joint("j5", "KF50", (xT, c["yj5"], 0), "-y", 0.0))     # the -y turn sends local +y to +z
     parts.update(kf_joint("j6", "KF40", (xT, c["yj6"], 0), "-y", 0.0))
-    parts["probe_reducer_reactor"] = part(lib(LESKER, "QF50XQF40", Pose(rot=TO["-x"], at=(c["r1_kf50"], 0, 0))),
+    parts["probe_reducer_reactor"] = part(lib(LESKER, "QF50XQF40", Pose(rot=TO["-x"], at=(c["r1_kf50"], 0, 0)), **qf50x_kw(p)),
                                           "stainless 304", "#b8c4ce", f"{LESKER}/QF50XQF40", "insitu",
                                           source=f"{LESKER}/QF50XQF40")
     parts["probe_kf_tee"] = part(lib(LESKER, "QF50-200-T", Pose(rot=TO["+x"], at=(xT, 0, 0))), "stainless 304",
                                  "#b8c4ce", f"{LESKER}/QF50-200-T", "insitu", source=f"{LESKER}/QF50-200-T")
-    parts["probe_reducer_bellows"] = part(lib(LESKER, "QF50XQF40", Pose(rot=TO["+x"], at=(c["r2_kf50"], 0, 0))),
+    parts["probe_reducer_bellows"] = part(lib(LESKER, "QF50XQF40", Pose(rot=TO["+x"], at=(c["r2_kf50"], 0, 0)), **qf50x_kw(p)),
                                           "stainless 304", "#b8c4ce", f"{LESKER}/QF50XQF40", "insitu",
                                           source=f"{LESKER}/QF50XQF40")
-    parts["probe_reducer_branch"] = part(lib(LESKER, "QF50XQF40", Pose(rot=TO["-y"], at=(xT, c["y_r3_kf50"], 0))),
+    parts["probe_reducer_branch"] = part(lib(LESKER, "QF50XQF40", Pose(rot=TO["-y"], at=(xT, c["y_r3_kf50"], 0)), **qf50x_kw(p)),
                                          "stainless 304", "#b8c4ce", f"{LESKER}/QF50XQF40", "insitu",
                                          source=f"{LESKER}/QF50XQF40")
     parts["probe_feedthrough"] = part(lib(AG, "100201", Pose(rot=TO["+y"], at=(xT, c["y9d"], 0))), "stainless 304",
                                       "#7f8c8d", f"{AG}/100201", "insitu", source=f"{AG}/100201")
-    recess = 1.9            # the PEEK D's face sits 1.9 mm into the 9D's 2.0 mm pin recess
-    parts["probe_vac_cable"] = part(lib(AG, "100330", Pose(rot=TO["-y"], at=(xT, c["y9d"] - recess, 0)), ribbon=40.0),
+    parts["probe_vac_cable"] = part(lib(AG, "100330", Pose(rot=TO["-y"], at=(xT, c["y9d"] - RECESS_9D, 0)), ribbon=RIBBON),
                                     "PEEK", "#d8c9a3", f"{AG}/100330", "insitu", source=f"{AG}/100330")
     d9 = L.module(AG, "100201").DEPTH_TOTAL
     parts["probe_air_cable"] = part(lib(AG, "101040", Pose(rot=TO["+y"], at=(xT, c["y9d"] - d9, 0)), cable=60.0),
@@ -407,21 +462,30 @@ def build_insitu(p: Params, c: dict, config: str, fault: str | None = None) -> d
     parts["probe_load_cell"] = part(lib(TT, "GSO-100", cell), None, "#3c78d8", f"{TT}/GSO-100", "insitu",
                                     moves="probe", source=f"{TT}/GSO-100")
     seat = cell.point(L.datum(TT, "GSO-100", "bolt_down_seat")["origin"])
-    parts["screw_cell_insitu"] = screw("92196A151", seat, "+x", "probe_cell_plate", "92196A151", "insitu", moves="probe")
+    parts["screw_cell_insitu"] = screw(p.cell_screw, seat, "+x", "probe_cell_plate", p.cell_screw, "insitu", moves="probe")
+    # the screw runs +x from the counterbore floor through the mount face (x = xm) into the 1 mm pad and the
+    # 8 mm plate, tapped through to x = xm + 1 + tp
+    SEATS["insitu"] = dict(pose=cell, offset=(0.0, 0.0, 0.0), holder="probe_overload_cartridge",
+                           screw=p.cell_screw, seat_ax=seat[0], mount_ax=xm, tapped_end_ax=xm + 1 + tp,
+                           tapped_in="probe_cell_plate (stainless 304)")
     for i, x in enumerate(xh):
         parts[f"screw_hub_{i + 1}"] = screw("92196A146", (x, -7.0, 0), "+y", "probe_bellows", "92196A146",
                                             "insitu", moves="probe")
     for i, z in enumerate((-3.5, 3.5)):
         parts[f"screw_lug_{i + 1}"] = screw("92196A148", (xm + 5 + tp, -14.0, z), "+y", "probe_cell_hub", "92196A148",
                                             "insitu", moves="probe")
-    x_lp = xm - L.datum(TT, "GSO-100", "load_point")["origin"][2]   # the cell's top face (load point side), facing -x
-    cart = cyl_x(p.cart_d / 2, x_lp - p.cart_len, x_lp).union(cyl_x(1.70, x_lp, x_lp + 6.0))
-    cart = cart.cut(cyl_x(p.pushrod_d / 2 + 0.05, x_lp - p.cart_len - 1, x_lp - p.cart_len + p.cart_socket))
+    # the cartridge's nose reaches through the U-notch to the inner block's face (load_seat_top, 2.29 mm inside the
+    # housing's top face); its 9.5 mm shoulder stands load_nose_len - 2.29 off the housing; a 6-32 stud into the tap
+    x_seat = xm - L.datum(TT, "GSO-100", "load_seat_top")["origin"][2]
+    x_sh = x_seat - p.load_nose_len
+    cart = cyl_x(p.cart_d / 2, x_sh - p.cart_len, x_sh).union(cyl_x(p.load_nose_d / 2, x_sh, x_seat))
+    cart = cart.union(cyl_x(1.70, x_seat, x_seat + 6.0))
+    cart = cart.cut(cyl_x(p.pushrod_d / 2 + 0.05, x_sh - p.cart_len - 1, x_sh - p.cart_len + p.cart_socket))
     parts["probe_overload_cartridge"] = part(cart, "stainless 304", "#b0a080", "M42", "insitu", moves="probe")
     # ---- pushrod, tip ----
     x_tip = forest_top_insitu(p) + p.tip_gap - (s - p.stroke_ret)
     x_rod0 = x_tip + p.tip_len + p.shank_out
-    x_rod1 = x_lp - p.cart_len + p.cart_socket
+    x_rod1 = x_sh - p.cart_len + p.cart_socket
     rod = cyl_x(p.pushrod_d / 2, x_rod0, x_rod1).cut(cyl_x(1.0, x_rod0 - 1, x_rod0 + p.shank_in))
     parts["probe_pushrod"] = part(rod, "fused quartz", "#e8f4fa", "M24", "insitu", moves="probe")
     tip = cyl_x(p.tip_d / 2, x_tip, x_tip + p.tip_len).union(
@@ -473,24 +537,52 @@ def build_insitu(p: Params, c: dict, config: str, fault: str | None = None) -> d
     parts["reed_sensor"] = part(box(p.sight_hole_x - 25, p.sight_hole_x + 25, -10, 30, zs, zs + 65), None,
                                 "#d9822b", "M36", "insitu")
     # ---- thermocouple: junction beside the forest, out through the cup's window, along the sheath ----
-    tx, ty = p.tc_tip
-    route = tc_route(p)
-    parts["probe_thermocouple"] = part(L.part("omega", "KMQIN-062U-24", path=route), "Inconel 600", "#8a7f6a",
-                                       "omega/KMQIN-062U-24", "insitu", source="omega/KMQIN-062U-24")
+    # bent at tc_bend_d x D by the library part; the plug mates the SMPW-K-F jack (M26b) in the tee, whose two
+    # leads go to the PEEK 9D cable (M23b)
+    parts["probe_thermocouple"] = part(L.part("omega", "KMQIN-062U-24", path=tc_route(p), bend_r=tc_bend_r(p)),
+                                       "Inconel 600", "#8a7f6a", "omega/KMQIN-062U-24", "insitu",
+                                       source="omega/KMQIN-062U-24")
+    parts["probe_tc_jack"] = part(tc_parts(p)["jack"], "glass-filled nylon", "#e3c84a", "M26b", "insitu",
+                                  source="omega/KMQIN-062U-24 jack() (SMPW-K-F)")
+    parts["probe_tc_leads"] = part(tc_leads(p, c), "Kapton-insulated type K wire", "#b03a2e",
+                                   "M26b (its two leads, spliced to two M23b conductors)", "insitu")
     return parts
 
 
 def tc_route(p: Params):
-    """The thermocouple's polyline: junction beside the forest, out through the cup's window, along the
-    sheath at tc_y, a jog to tc_y2 inside the tee (clear of the moving cell hub), then straight until the
-    24 in. sheath ends; the molded plug sits in the tee (mated to an in-chamber jack on the PEEK cable)."""
+    """The thermocouple's polyline: junction beside the forest, a diagonal first leg out through the cup's
+    window to the run at tc_y beside the sheath and cup, a jog to tc_y2 inside the tee (clear of the moving
+    cell hub), then straight until the 24 in. sheath ends (the last point is set so the bent route, at
+    tc_bend_r, is exactly the sheath's length); the molded plug sits in the tee, mated to the SMPW-K-F jack."""
     c = chain(p)
+    km = L.module("omega", "KMQIN-062U-24")
     tx, ty = p.tc_tip
-    length = L.module("omega", "KMQIN-062U-24").SHEATH_L
     xj0, xj1 = c["xT"] - 50.0, c["xT"] - 40.0
-    used = (p.tc_y - ty) + (xj0 - tx) + math.hypot(xj1 - xj0, p.tc_y2 - p.tc_y)
-    return ((tx, ty, 0.0), (tx, p.tc_y, 0.0), (xj0, p.tc_y, 0.0), (xj1, p.tc_y2, 0.0),
-            (xj1 + (length - used), p.tc_y2, 0.0))
+    pts = [(tx, ty, 0.0), (tx + p.tc_leg_dx, p.tc_y, 0.0), (xj0, p.tc_y, 0.0), (xj1, p.tc_y2, 0.0),
+           (xj1 + 100.0, p.tc_y2, 0.0)]
+    _, length = km.bent_route(pts, tc_bend_r(p))
+    pts[-1] = (round(pts[-1][0] + km.SHEATH_L - length, 6), p.tc_y2, 0.0)
+    return tuple(pts)
+
+
+def tc_leads(p: Params, c: dict):
+    """The jack's two leads as one bundle: out of its back face (+x), a U-turn up over the jack, back along -x
+    above the moving hub and cell, down the branch (-y) past the cell and its cable stub, and in to the free end
+    of the PEEK cable's ribbon, where they are spliced to two of its conductors (M26b, M23b)."""
+    km = L.module("omega", "KMQIN-062U-24")
+    segs, _ = km.bent_route(tc_route(p), tc_bend_r(p))
+    end = segs[-1][2]                                          # the sheath's end (the plug's boss); the run is +x
+    back = end[0] + km.face_z() + km.JACK_L                    # the mated jack's back face, its cable hole
+    rib = Pose(rot=TO["-y"], at=(c["xT"], c["y9d"] - RECESS_9D, 0)).point(L.datum(AG, "100330", "ribbon_exit")["origin"])
+    y_rib = rib[1] + RIBBON                                    # the drawn ribbon's free end (it runs +y)
+    xb, zr, yr = c["xT"], p.tc_lead_z, p.tc_lead_run_y
+    pts = [(back - 4.0, end[1], 0.0), (back + 8.0, end[1], 0.0), (back + 8.0, yr, zr), (xb, yr, zr),
+           (xb, p.tc_lead_y, zr), (xb, y_rib + 4.0, 0.0), (xb, y_rib + 0.05, 0.0)]
+    lsegs, _ = km.bent_route(pts, p.tc_lead_bend_r)
+    wire = km._path_wire(lsegs)
+    d0, _ = km._unit(tuple(lsegs[0][2][k] - lsegs[0][1][k] for k in range(3)))
+    circ = cq.Wire.makeCircle(p.tc_lead_d / 2, cq.Vector(*pts[0]), cq.Vector(*d0))
+    return cq.Workplane("XY").add(cq.Solid.sweep(circ, [], wire, transitionMode="round"))
 
 
 # ---------------------------------------------------------------------------------------- at-line
@@ -569,15 +661,18 @@ def build_atline(p: Params, config: str) -> dict:
     z_punch = pillar_top + p.atline_gap + dz
     z_hold0 = z_punch + p.punch_out
     cell_h = L.datum(TT, "GSO-100", "load_point")["origin"][2]
-    z_cell_top = z_hold0 + 10.0                            # the cell's load-point face, facing down
-    z_mount = z_cell_top + cell_h                          # the cell's mount face, facing up
+    z_sh = z_hold0 + 10.0                                  # the holder's shoulder (8 mm body below it)
+    z_seat = z_sh + p.load_nose_len                        # its nose bears on the inner block's face (load_seat_top)
+    z_mount = z_seat + L.datum(TT, "GSO-100", "load_seat_top")["origin"][2]   # the cell's mount face, facing up
+    z_cell_top = z_mount - cell_h                          # the housing's load-end face, facing down
     z_brk0, z_brk1 = z_mount + 1.0, z_mount + 9.0          # bracket, 1 mm over the cell (a pad under the fixed end)
     pz_len = L.datum(TH, "PAS005", "tip_face")["origin"][2]
     z_arm0 = z_brk1 + pz_len
     z_arm1 = z_arm0 + 10.0
     A["atline_punch"] = part(cyl_z(p.punch_d / 2, z_punch, z_hold0 + 6.0, xs, ys), "alumina", "#f4f1e8",
                              "M25", "atline", moves="atline")
-    hold = cyl_z(4.0, z_hold0, z_cell_top, xs, ys).union(cyl_z(1.70, z_cell_top, z_cell_top + 6.0, xs, ys))
+    hold = cyl_z(4.0, z_hold0, z_sh, xs, ys).union(cyl_z(p.load_nose_d / 2, z_sh, z_seat, xs, ys))
+    hold = hold.union(cyl_z(1.70, z_seat, z_seat + 6.0, xs, ys))         # 6-32 stud into the load-point tap
     hold = hold.cut(cyl_z(1.0, z_hold0 - 1, z_hold0 + 6.0, xs, ys))
     A["atline_tip_holder"] = part(hold, "stainless 304", "#a7b3bf", "XM1 (custom: punch holder)", "atline",
                                   moves="atline")
@@ -590,8 +685,13 @@ def build_atline(p: Params, config: str) -> dict:
     A["atline_load_cell_1n"] = part(lib(TT, "GSO-100", cellp), None, "#3c78d8", f"{TT}/GSO-100", "atline",
                                     moves="atline", source=f"{TT}/GSO-100")
     seat = cellp.point(L.datum(TT, "GSO-100", "bolt_down_seat")["origin"])
-    A["screw_cell_atline"] = screw("92196A151", seat, "+z", "atline_cell_bracket", "92196A151", "atline",
+    A["screw_cell_atline"] = screw(p.cell_screw, seat, "+z", "atline_cell_bracket", p.cell_screw, "atline",
                                    moves="atline")
+    # the screw runs +z from the counterbore floor through the mount face into the 1 mm pad and the 8 mm bracket,
+    # tapped through to z_brk1 (local frame: build() moves the station by atline_at)
+    SEATS["atline"] = dict(pose=cellp, offset=tuple(p.atline_at), holder="atline_tip_holder", screw=p.cell_screw,
+                           seat_ax=seat[2], mount_ax=z_mount, tapped_end_ax=z_brk1,
+                           tapped_in="atline_cell_bracket (aluminum 6061)")
     y_bolt = seat[1]
     brk = box(xs - 7, xs + 7, ys - 8, ys + 34, z_brk0, z_brk1)
     brk = brk.union(box(xs - 5, xs + 5, y_bolt - 4.4, ys + x_lp, z_mount, z_brk0))            # pad under the fixed end
@@ -829,7 +929,8 @@ def check(p: Params, fault: str | None = None) -> list[tuple[str, bool, str]]:
             out.append(("loaded: at-line punch compresses the forest", v > 1e-3, f"{v:.3f} mm3 (intended)"))
     # the moving probe over the actuator's whole reach: clear of the tee, reducers and rings
     static = ["probe_kf_tee", "probe_reducer_reactor", "probe_reducer_bellows", "probe_reducer_branch",
-              "kf_ring_j2", "kf_ring_j3", "kf_ring_j5", "probe_vac_cable", "probe_thermocouple"]
+              "kf_ring_j2", "kf_ring_j3", "kf_ring_j5", "probe_vac_cable", "probe_thermocouple", "probe_tc_jack",
+              "probe_tc_leads"]
     moving = ["probe_load_cell", "probe_cell_plate", "probe_cell_hub", "probe_overload_cartridge",
               "screw_cell_insitu", "screw_hub_1", "screw_hub_2", "screw_lug_1", "screw_lug_2"]
     worst = (1e9, "")
@@ -841,7 +942,7 @@ def check(p: Params, fault: str | None = None) -> list[tuple[str, bool, str]]:
                 d = dist(parts[a]["shape"], parts[b]["shape"])
                 if d < worst[0]:
                     worst = (d, f"{a} to {b} at stroke {s:.1f} mm")
-    out.append(("moving probe clears the tee, reducers and thermocouple over the DRV225's reach",
+    out.append(("moving probe clears the tee, reducers, thermocouple, its jack and leads over the DRV225's reach",
                 worst[0] >= p.min_bore_margin,
                 f"closest {worst[0]:.2f} mm ({worst[1]}); stroke 0 to {c['s_max']:.1f} mm "
                 f"(limit {p.min_bore_margin} mm, agent-proposed)"))
@@ -897,14 +998,58 @@ def check(p: Params, fault: str | None = None) -> list[tuple[str, bool, str]]:
     out.append(("probe stroke covers the forest plus margin (REQ-502)", reach >= max(5.0, need),
                 f"DRV225 reach {c['s_max']:.1f} mm, working start {p.stroke_ret} mm: {reach:.1f} mm past the start, "
                 f"need {max(5.0, need):.1f} mm"))
-    # thermocouple: route length and junction position
-    route = tc_route(p)
-    rl = sum(math.dist(a, b) for a, b in zip(route[:-1], route[1:]))
-    sheath_l = L.module("omega", "KMQIN-062U-24").SHEATH_L
+    # thermocouple: the route as the library part bends it (bent_route, check_route), junction position
+    km = L.module("omega", "KMQIN-062U-24")
+    route, r_tc = tc_route(p), tc_bend_r(p)
+    segs, rl = km.bent_route(route, r_tc)
+    ok_r, notes = km.check_route(route, r_tc)
+    first = math.dist(segs[0][1], segs[0][2]) if segs[0][0] == "line" else 0.0
     dj = dist(cq.Workplane("XY").add(cq.Solid.makeSphere(0.01, cq.Vector(*route[0]))), S("forest_insitu"))
-    out.append(("thermocouple: route uses the 24 in. sheath, junction within 3 mm of the forest",
-                abs(rl - sheath_l) < 1.0 and dj <= 3.0,
-                f"route {rl:.1f} mm of {sheath_l:.1f}; junction {dj:.2f} mm from the forest"))
+    out.append(("thermocouple: bends at 5 x D fit, first bend clear of the junction, 24 in. sheath, junction by the forest",
+                ok_r and first >= p.tc_tip_clear and abs(rl - km.SHEATH_L) < 0.1 and dj <= 3.0,
+                f"bend radius {r_tc:.2f} mm ({p.tc_bend_d:g} x D, WIKA minimum); "
+                + "; ".join(n for n in notes if not n.startswith("first bend")) + ("; " if len(notes) > 1 else "")
+                + f"first bend starts {first:.1f} mm from the tip (limit {p.tc_tip_clear:g}); bent route {rl:.1f} mm "
+                f"of {km.SHEATH_L:.1f}; junction {dj:.2f} mm from the forest (limit 3)"))
+    # the mated SMPW-K-F jack and its leads (M26b): clear of the tee's and reducer's walls
+    d_j = min(dist(S("probe_tc_jack"), S(n)) for n in ("probe_kf_tee", "probe_reducer_bellows"))
+    d_l = min(dist(S("probe_tc_leads"), S(n)) for n in ("probe_kf_tee", "probe_reducer_branch", "probe_reducer_bellows"))
+    d_r = dist(S("probe_tc_leads"), S("probe_vac_cable"))
+    d_m = dist(S("probe_tc_jack"), S("probe_thermocouple"))
+    out.append(("thermocouple jack mated in the tee, its leads reach the PEEK ribbon, both clear of the walls",
+                min(d_j, d_l) >= p.min_wall_clear and d_r <= 0.1 and d_m <= 0.01,
+                f"jack {d_j:.2f} mm and leads {d_l:.2f} mm from the tee and reducers (limit {p.min_wall_clear:g}, "
+                f"agent-proposed); jack on the plug's mating face ({d_m:.2f} mm); leads end {d_r:.2f} mm from the ribbon"))
+    # load noses on the GSO cells' inner block (M1) and the bolt-down screws' thread engagement (M2)
+    gso = L.module(TT, "GSO-100")
+    gp = gso.parts("GSO-100")
+    msgs, ok_n = [], True
+    for tag in ("insitu", "atline"):
+        sd = SEATS[tag]
+        housing = sd["pose"].apply(gp["housing"]).translate(sd["offset"])
+        element = sd["pose"].apply(gp["element"]).translate(sd["offset"])
+        hold = S(sd["holder"])
+        dh, de = dist(hold, housing), dist(hold, element)
+        ok = (p.load_nose_d <= gso.LOAD_NOSE_MAX_D_MM and p.load_nose_len >= gso.LOAD_NOSE_MIN_LEN_MM + p.min_nose_clear
+              and dh >= p.min_nose_clear - 1e-6 and de <= 0.01)
+        ok_n &= ok
+        msgs.append(f"{tag} ({sd['holder']}): {dh:.2f} mm from the housing, {de:.3f} mm from the inner block")
+    out.append(("load noses bear on the GSO's inner block through the U-notch, clear of the housing", ok_n,
+                f"nose {p.load_nose_d:g} mm dia (limit {gso.LOAD_NOSE_MAX_D_MM:.2f}) x {p.load_nose_len:g} mm "
+                f"(limit {gso.LOAD_NOSE_MIN_LEN_MM:.2f} + {p.min_nose_clear:g}); " + "; ".join(msgs)
+                + f" (limit {p.min_nose_clear:g} and 0.01)"))
+    msgs, ok_b = [], True
+    for tag in ("insitu", "atline"):
+        sd = SEATS[tag]
+        sm = L.module(SCREW_LIB[sd["screw"]], sd["screw"])
+        tip = sd["seat_ax"] + sm.LEN
+        eng = min(tip, sd["tapped_end_ax"]) - sd["mount_ax"]
+        ok = eng >= p.min_engage_d * sm.D and tip <= sd["tapped_end_ax"] + 1e-6
+        ok_b &= ok
+        msgs.append(f"{tag}: {sd['screw']} ({sm.LEN:.2f} long) engages {eng:.2f} mm of the "
+                    f"{sd['tapped_end_ax'] - sd['mount_ax']:.1f} mm tapped through {sd['tapped_in']}")
+    out.append(("GSO bolt-down screws: thread engagement in the tapped plate (seat at the counterbore floor)", ok_b,
+                "; ".join(msgs) + f" (>= {p.min_engage_d:g} x D = {p.min_engage_d * 3.505:.2f} mm, tip inside the plate)"))
     # line of sight: reed sensor down to the active reed tip, through the sight hole and the quartz
     tipx = S("reed_active").val().BoundingBox().xmin + 1.0
     z1 = S("reed_sensor").val().BoundingBox().zmin
@@ -1050,12 +1195,16 @@ def main() -> int:
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--cad", choices=["own", "vendor"], default="own",
                     help="own: our reconstructions (default, the same everywhere); vendor: cached vendor STEP files")
-    ap.add_argument("--fault", choices=["narrow-sheath", "long-cell", "low-pressure", "short-reach"], default=None,
+    ap.add_argument("--qf50x", choices=["drawing", "cad"], default="drawing",
+                    help="QF50XQF40 length: Lesker's drawing (43.18, default) or its 3D model (39.878); checks only")
+    ap.add_argument("--fault", choices=["narrow-sheath", "long-cell", "low-pressure", "short-reach", "fat-nose",
+                                        "short-bolt", "tc-bend"], default=None,
                     help="plant a fault to show the checks fail")
     a = ap.parse_args()
     L.PREFER = a.cad
     a.out.mkdir(parents=True, exist_ok=True)
     p = Params()
+    p.qf50x_cad_true = a.qf50x == "cad"
     if a.fault == "low-pressure":
         p.min_reactor_kPa = 1.3     # low-pressure growth: the bellows feedthrough is overloaded
     if a.fault == "long-cell":
@@ -1063,10 +1212,16 @@ def main() -> int:
         p.furnace_len = 900.0   # a longer heated length: the load cell is too close
     if a.fault == "short-reach":
         p.drv_contact_ext = 26.0    # the DRV225 meets the pad late: not enough stroke left
+    if a.fault == "fat-nose":
+        p.load_nose_d = 8.0         # the old 8 mm holder face: bears on the GSO's housing, not its inner block
+    if a.fault == "short-bolt":
+        p.cell_screw = "92196A148"  # 6-32 x 1/2 in.: ends in the counterbore, no thread in the plate
+    if a.fault == "tc-bend":
+        p.tc_leg_dx = 0.0           # the old square first leg: at 5 x D the bend starts 0.9 mm from the junction
     results = check(p, a.fault)
     parts = build(p, "retracted", a.fault)
     files = []
-    if not a.fault and a.cad == "own":
+    if not a.fault and a.cad == "own" and a.qf50x == "drawing":
         export(parts, a.out)
         files = ["mechanical_module_revB.step.gz", "parts.txt", "report.md"]
         if a.render:

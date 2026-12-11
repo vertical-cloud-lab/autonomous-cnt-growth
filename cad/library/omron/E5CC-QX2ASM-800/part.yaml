@@ -15,7 +15,9 @@ vendor_cad:
   terms: >-
     No vendor STEP read for this part: Omron's CAD downloads need a sign-in and its dimension page returns 403 to
     the runner; runs never sign in. The reconstruction is from the datasheet's vector drawing and a video frame below.
-  files: []
+  cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
+  files:
+    - {file: "E5CC.igs", sha256: a8c2346e2aa458d8ba19a5ac45f891b28880e6c7e65eee3938335048352b37e8, to_part_frame: {translate: [0.0, 0.0, 1.009]}}
   reference: []
   drawing:
     url: https://baa.vn/document/e5cc-800-series-omron-bo-dieu-khien-nhiet-do-267-datasheet.pdf

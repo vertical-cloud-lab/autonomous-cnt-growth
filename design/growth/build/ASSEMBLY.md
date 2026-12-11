@@ -215,7 +215,7 @@ Lower the two shelf plates over the legs (notches at the legs, seam over the cro
 
 Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (436.6 mm apart, the feet's 17.19 in. hole pitch) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers into the door cutouts from the front and clamp them from behind. Lower the pump (exhaust end toward the back, NW16 inlet right of its centerline), the heater supply and the DAQ onto the right shelf plate (the deck is not on yet) and screw the DAQ down with two M4 x 10.
 
-- [ ] **Check:** Pump NW16 inlet 15 mm toward -X from the deck hole's axis (the bellows takes up the offset)
+- [ ] **Check:** Pump NW16 inlet 150 mm toward -X and 60 mm toward +Y (the back) of the deck hole's axis, so the bellows runs as a gentle S with no bend tighter than 81 mm radius; 14 mm between the pump's front end and the DAQ
 - [ ] **Check:** Enclosure feet flat on the rail faces, washers under every head; open the door to 90 deg and check it clears the front-left leg
 - [ ] **Check:** Each DIN row closed by an end bracket at both ends; nothing hangs past the subpanel
 - [ ] **Check:** Mains wiring stays inside the enclosure; no wiring yet (issue 24 wires it)
