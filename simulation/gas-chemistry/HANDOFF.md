@@ -1,0 +1,163 @@
+# Hand-off from run 3 (gas-phase chemistry)
+
+This run edited only `simulation/gas-chemistry/`. The changes below are for files owned by others or
+shared across runs. Each gives the target file, the exact change and the reason. All numbers are
+simulations (see [`README.md`](README.md)); all requirement wording is a proposal for its owner.
+
+## 1. `requirements/requirements.yaml`, REQ-302 (owner: Rob for the number, Sterling for the hardware)
+
+Append to `result_note`:
+
+> Chemistry (simulation, run 3, simulation/gas-chemistry): the gas treatment, not the residence time,
+> is what SQ-31 needs. With the parts as specified, the preheater gives the BYU feed at 1200 sccm the
+> same treatment as BYU's 750 C hot-wall recipe (gas 1.7 to 3.4 s old) at a setting of 768 to 809 C
+> (CRECK and AramcoMech 3.0 agree within about 10 C). It reaches the full range of Plata's published
+> thermal treatment (860 to 1040 C in a 4 mm preheater, growth rate 1.7 to 9.1 um/s) at 744 to 870 C.
+
+Proposed restatement, for Rob (replaces the 1 s clause):
+
+> Heat the incoming gas in a preheat zone whose temperature is set independently of the substrate,
+> from off (room temperature) to 1000 C, held within ±2 C. At 1200 sccm and a setting of 850 C or less,
+> it shall deliver to the substrate at least the gas treatment of BYU's 750 C hot-wall recipe, judged
+> by the measured gas composition (POC-301).
+
+Reason: with this preheater, the whole published effect falls in a 50 to 80 C window of setting. A
+10 C error moves methane 1.6 to 2 times, so set-point control matters more than 1 s of residence.
+Docs: [`README.md`](README.md), "The published thermal-treatment range" and "Hot-wall equivalence".
+
+## 2. `requirements/requirements.yaml`, REQ-305, and `docs/interfaces.md`, IF-14 (owners: gas handling, safety)
+
+- **REQ-305**, append to the statement or its `result_note`:
+
+  > Water at the substrate is not set by the O2 flow when the O2 burns in the preheater with ethylene
+  > present. Above about 750 C, 39 to 77 % of the dosed oxygen reaches the substrate as CO and 28 to
+  > 35 % as water (simulation, run 3). Dose water directly, or burn the O2 in H2 (and inert) before the
+  > ethylene joins, and measure the water after the preheater.
+
+- **IF-14**, after "the last burned with H2 in the preheater to make water (the Robofurnace method)",
+  add:
+
+  > With ethylene in the same stream, most of the O2 becomes CO, not water, above about 750 C
+  > (simulation, simulation/gas-chemistry): burn it in H2 before the ethylene joins, or dose water
+  > directly. The hazard review should list CO as a product (tens to about 1,500 ppm at 25 to
+  > 1000 ppm O2).
+
+- Reason: sweep S4_o2, [`out/figures/oxygen_fate.png`](out/figures/oxygen_fate.png). Robofurnace
+  (Oliver et al. 2013) dosed O2 in He, and Nessim et al. (2012) measured about 50 % of the O2 converted
+  to water, with Ar replacing the ethylene.
+- Bonaparte's thesis optimum (MIT 2009, 34 ppm O2 with ethylene at 770 C) gave about 22 to 26 ppm water
+  and 33 to 44 ppm CO at the sample in this model, not the "about 70 ppm" water assumed there
+  (`out/bonaparte_o2.csv`). REQ-305's 5 ppm lower end matters for reproducing it.
+
+## 3. `requirements/requirements.yaml`, new requirement (gas handling; id to be assigned)
+
+> Sample the gas between the preheater and the substrate (or at the cell exhaust) and report, at least
+> once per recipe step: methane, ethane, acetylene, propene, propyne, 1-butene, 1,3-butadiene,
+> vinylacetylene and benzene from 10 ppm, plus H2O, CO and CO2 when O2 or water is dosed. Traces to
+> SQ-31 (which species matter), REQ-302 (verification) and REQ-305.
+
+Reason: at 750 C the kinetic mechanisms disagree 20 to 40 times on methane and up to 3,300 times on
+benzene, and that uncertainty dominates every other input. The disagreement traces to the ethyl +
+ethylene channel (`out/sensitivity/`), so 1-butene, n-butane, propene and methane pin it down.
+
+Measurement notes:
+
+- Acetylene co-elutes with ethylene on common GC columns, and m/z 26 is an ethylene fragment in a mass
+  spectrometer. It needs FTIR, laser absorption or a resolving GC column.
+- CO cannot be separated from C2H4 at m/z 28.
+- Hygrometers foul with hydrocarbons.
+
+## 4. `design/growth/poc/POC-301-decoupled-growth/README.md` (owner: growth)
+
+Add to the measurements:
+
+> Exit-gas sampling (gas bag or syringe after the tube outlet, analyzed off-site by GC-FID/TCD) at
+> preheat 700, 750, 800 and 850 C and 1200 and 600 sccm of the BYU feed, and from the hot-wall
+> furnace at 750 C. It picks the kinetic mechanism (CRECK and AramcoMech 3.0 differ 20 times on
+> methane at 750 C) and sets the dose scale for SQ-31.
+
+Reason: one afternoon of sampling removes the largest uncertainty in the preheater model.
+
+## 5. `docs/overview.md`, section 7a, item 1 (owner: Sterling)
+
+Add a bullet:
+
+> - simulation (run 3, simulation/gas-chemistry): the chemistry favors the revised-requirement option.
+>   The present tube and furnace reach BYU's hot-wall gas treatment at 1200 sccm with a setting of 768
+>   to 809 C, and Plata's whole published range at 744 to 870 C, so a longer furnace is not needed for
+>   the gas chemistry. The "<200 SCCM" limit is unaffected.
+
+## 6. `simulation/cfd/` (run 2)
+
+- **Use the digitized MTI chart** for the wall profile in place of the assumed one. The function is
+  `wall_c(s_mm, t_set_c, bracket)` in [`scripts/profiles.py`](scripts/profiles.py) (s from the tube
+  inlet, so x = s − 782 mm in run 2's frame). The chart file is `Temp._Distribution_OTF-1200X-S.jpg`,
+  SHA-256 starting `9bec23c9`; its source and readings are in the function's docstring.
+- Run 2's version 0 wall gives 22 to 30 % less hot time and 0.4 to 0.6 times the methane and benzene
+  at 750 C (`out/cfd_rerun/`).
+- When run 2 publishes a new version of `profiles.csv`, rerun `scripts/cfd_rerun.py` and
+  `scripts/figures.py` here, or ask the next gas-chemistry run to.
+- Neither model includes the thermal blocks inside the tube (19.5 mm diameter at ±140 mm,
+  `cad/library/mti/OTF-1200X-S/part.yaml`). Please say whether the 3-D model will.
+
+## 7. `simulation/plan.md` (shared)
+
+In the model C row (gas-phase chemistry), set the status to:
+
+> done in silico (run 3, 2026-12-11; simulation/gas-chemistry): CRECK C1-C3 HT chosen and validated
+> against four published data sets, sweeps, run 2 field, uncertainty, sensitivity. Validation on the
+> instrument: POC-301 gas sampling.
+
+## 8. `requirements/risks.csv` (owner: safety)
+
+New hazard line:
+
+> RISK-3xx, hazard, chemical, "CO formed in the preheater when O2 is dosed with ethylene", O2 dosed
+> for water while C2H4 flows through the hot preheater, "tens to about 1,500 ppm CO in the cell and
+> exhaust (simulation, run 3)", controls: dose water directly or burn O2 in H2 before mixing; CO in the
+> gas analysis; exhaust to the house vent; CO monitor at the instrument.
+
+## 9. `simulation/worklog.md` (shared)
+
+Entry to append (the provenance skill's format):
+
+> ### 2026-12-11, run 3: gas-phase chemistry (simulation/gas-chemistry)
+> - **Did:**
+>   - Chose CRECK C1-C3 HT and validated it, with AramcoMech 3.0, ABF and GRI-Mech 3.0, against four
+>     published data sets: Norinaga 2008 with its measured profile, Plata 2009, Nessim 2009 and
+>     Nakashio 1972.
+>   - Ran plug-flow chemistry with wall heat transfer along the CAD gas path (MTI chart wall profile),
+>     with convergence, sweeps (preheat, flow, H2, water, O2, substrate zone, MFC reference, recipes),
+>     run 2's field (version 0), an uncertainty budget and a sensitivity analysis.
+>   - Mapped Plata's measured preheater output onto this instrument's settings.
+> - **Found:**
+>   - The published thermal treatment (Plata 860 to 1040 C) lies in a 50 to 80 C window of this
+>     preheater's setting (744 to 870 C at 1200 sccm).
+>   - BYU's hot-wall treatment needs 768 to 809 C.
+>   - Below 800 C the mechanisms disagree 20 times or more, through the ethyl + ethylene channel.
+>   - Dosed O2 mostly becomes CO with ethylene present.
+> - **Decided (working):** CRECK as the base mechanism (agent-proposed).
+> - **Unsure / blocked:**
+>   - Edison returned 403.
+>   - Google Scholar showed a captcha through the Pi.
+>   - The Norinaga-Deutschmann mechanism is not converted.
+>   - Not validated on this instrument.
+> - **Next:** POC-301 gas sampling; run 2's next field; the Norinaga mechanism.
+> - **Time:** agent about 6 h (05:21 to about 11:00 UTC), with two literature helpers and one Pi
+>   full-text helper; person hands-on 0 h.
+
+## 10. Follow-up runs (no file outside this folder)
+
+- **Norinaga-Deutschmann mechanism** (DETCHEM, 2005):
+  - Mechanism: `detchem.com/mechanisms/pyrolysis-of-ethylene-acetylene-and-propylene-in-cvd-of-carbon-10-march-2005/`.
+  - Thermo: `.../download/td__C2H4_C2H2_C3H6_2005.txt`, SHA-256
+    `8a043785ba1554b8dfe01a65830a96a220acbfb83d46efd14b439498272ffbb3`.
+  - Convert from the DETCHEM-format file, not the CHEMKIN one, whose falloff A-factors are off by
+    10^6.
+  - Check the 50 reactions whose parameters differ from the 2007 supporting information, including
+    the ethylene initiation step (Ea 299.3 in the paper, 270.7 kJ/mol in the file).
+  - Then run V1b and V4 (`scripts/validate.py`). Its terms of use need checking before anything is
+    committed.
+- **Edison:** the four queries in `edison/queries.md`, once the API key works.
+- **Google Scholar:** the queries in `literature/sources.md`, from a session where it does not show a
+  captcha.
