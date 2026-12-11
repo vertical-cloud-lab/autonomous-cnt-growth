@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T09:27:15Z",
-  "git_commit": "1f9b2a9c1ca8475904ad90875b0456f611a97dec",
+  "generated_utc": "2026-12-11T10:11:23Z",
+  "git_commit": "e20cb87d6d5429d8211ed8316add30f0d5355ced",
   "git_dirty": false,
   "sources": [
     "simulation/mesoscale/mesocnt/forest.py",
@@ -48,6 +48,16 @@
       "path": "damping/damp600_v0.078_2pct.log",
       "bytes": 201,
       "sha256": "691840345f6985acfbed2e6bcccb6e71f53a1fe69d2359774222d7e110ab8393"
+    },
+    {
+      "path": "damping/damp600_v0.078_2pct_s2.json",
+      "bytes": 2200,
+      "sha256": "76f390d12e64ba52db87394c4259342bc66c30674ac9ef06ae892f1fe4e0da5f"
+    },
+    {
+      "path": "damping/damp600_v0.078_2pct_s2.log",
+      "bytes": 660,
+      "sha256": "efcd6cd7bfbf38cd8f264e706eff91a7977c6c69c239a857ae560f6249663415"
     },
     {
       "path": "damping/damp600_v0.31_2pct.json",
@@ -256,13 +266,13 @@
     },
     {
       "path": "rate_series.json",
-      "bytes": 11967,
-      "sha256": "261420326be533b4a02810958ad71ba5f3d55e1b6675e716d893376ed940b350"
+      "bytes": 13199,
+      "sha256": "161e90d34a57b8012aa2860771df3862e2588c817f53a2175ed5b7cd2fa14e30"
     },
     {
       "path": "rate_series.png",
-      "bytes": 289637,
-      "sha256": "0154eb08fd622113ce6ba0cc39a15bebe2a7b711af8ca52ea314a6070940402f"
+      "bytes": 310301,
+      "sha256": "d1851e6331dce1d87d5e22de82ed11d7ea69da362acc635b35290b2a4a8bc21a"
     },
     {
       "path": "summary.csv",
