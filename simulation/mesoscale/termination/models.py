@@ -139,3 +139,33 @@ def density_profile(t, H, m):
     with np.errstate(divide="ignore", invalid="ignore"):
         rho = np.where(dH > 1e-12, dm / dH / G_UM_TO_UG_CM2, np.nan)
     return rho
+
+
+def identities():
+    """Identities between the models (run: python models.py). Returns the largest relative difference of each."""
+    t = np.linspace(0.0, 3000.0, 601)
+    v0, tau, rho0, t0 = 1.5, 600.0, 0.03, 20.0
+    H1, m1_ = m1(t, v0, tau, rho0, t0)
+    H4, m4_ = m4(t, v0, tau, 1.0, rho0, t0)
+    H2, m2_ = m2(t, v0, tau, 0.6, 1e-12, rho0, t0)
+    H4k, _ = m4(t, v0, tau, 0.6, rho0, t0)
+    H3, m3_ = m3(t, v0, 1e12, tau, 0.3, rho0, t0)
+    H2e, m2e = m2(t, v0, tau, 1.0, 0.3, rho0, t0)
+    H3v, m3v = m3(t, v0, 400.0, tau, 1e-12, rho0, t0)
+    teff = 1.0 / (1.0 / 400.0 + 1.0 / tau)
+    H1t, _ = m1(t, v0, teff, rho0, t0)
+
+    def rel(a, b):
+        return float(np.max(np.abs(a - b)) / np.max(np.abs(b)))
+    return {
+        "M4 height at k = 1 equals M1 height": rel(H4, H1),
+        "M3 with tau_v -> infinity equals M2 at k = 1 (height)": rel(H3, H2e),
+        "M3 with tau_v -> infinity equals M2 at k = 1 (mass)": rel(m3_, m2e),
+        "M2 mass (no stop) equals rho0 x M4 height, any k: absorbance cannot tell M2 from M4": rel(m2_, rho0 * G_UM_TO_UG_CM2 * H4k),
+        "M3 mass (no stop) equals rho0 x M1 height with 1/tau = 1/tau_v + 1/tau_d": rel(m3v, rho0 * G_UM_TO_UG_CM2 * H1t),
+    }
+
+
+if __name__ == "__main__":
+    for k_, v_ in identities().items():
+        print(f"{v_:.2e}  {k_}")

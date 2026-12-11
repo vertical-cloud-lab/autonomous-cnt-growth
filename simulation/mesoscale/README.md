@@ -36,8 +36,9 @@ slice, dm/dH). Root growth: the newest material is at the bottom.
 | M4 | tubes die one by one and each stays anchored where it stopped; mean-field forest front | v0 ∫ f dt (stretched exponential) | ρ0 f |
 | M5 | supply limited by diffusion through the forest: rate v0 / (1 + H/L_D) | L_D (√(1 + 2 v0 t / L_D) − 1) | constant |
 
-Identities checked in the code: M4 at k = 1 has exactly M1's height curve (to 3e-13), and M3 with
-τ_v → ∞ is M2. The literature review ([`literature/termination-models.md`](literature/termination-models.md))
+Identities checked in the code (`python termination/models.py`, all to 1e-7 or better): M4 at k = 1
+has M1's height curve; M3 with τ_v → ∞ is M2; **M2's areal mass has exactly M4's height form**
+(ρ0 v0 ∫f dt), and M3's mass has M1's height form with 1/τ = 1/τ_v + 1/τ_d. The literature review ([`literature/termination-models.md`](literature/termination-models.md))
 numbers the published mechanisms L1 to L8 and maps them onto these.
 
 ### 2.1 Published curves ([`out/termination/published_fits.json`](out/termination/published_fits.json))
@@ -64,6 +65,14 @@ Height-only fits with the noise level profiled out, ranked by AICc; 16 to 84 % r
 Reading: smooth, stretched decays (M4, a spread of lifetimes) dominate the in-situ absorbance data;
 video and laser-ranging data with dense sampling often show an abrupt stop (M1s). Height alone
 cannot say whether an abrupt stop is synchronous (M1s) or collective (M2, M3): section 2.3.
+
+**Caveat on the absorbance curves (Einarsson, Xiang).** They are optical absorbance through the forest,
+converted to thickness with one factor (L = A × 6.78 µm for Einarsson). Absorbance counts the tubes in
+the beam, so it tracks the areal mass, not the height. Read as mass, a stretched curve is what M2
+predicts exactly (identity above), and an exponential is M3's mass. So the 25 of 25 "M4" wins say the
+number of growing tubes fell with a spread of lifetimes (Weibull k about 0.6); they cannot say whether
+the forest front kept moving (M2) or slowed with the live fraction (M4). The fits here treat every
+curve as height; the direct height data (video, laser ranging) are the ones that show abrupt stops.
 
 ### 2.2 Height and density of the same growths (Li et al. 2016, Fig. 8b and 8d)
 
@@ -105,6 +114,21 @@ Monte Carlo check: 8 noisy runs per hypothesis, all six refitted, AICc.
   8.5 at 60 s). REQ-401 (2 µm, 1 Hz) has a margin of about 8 in noise and 15 in rate for this question.
 - Nested pairs (a rival that contains the truth: M1 → M1s, M3 or M4; M1s → M3; M2 → M3) can only be
   separated by parsimony (ΔAIC = 2Δk); the extra parameters go to their limits, which is the answer.
+
+**Which methods reach these numbers** ([`data/insitu_methods.csv`](data/insitu_methods.csv), 44 rows;
+resolution and rate as published):
+
+| Need | Methods that reach it | Notes |
+|---|---|---|
+| Height, 17 µm at 1 Hz, or 2 µm every 15 s (M5 against M4) | telecentric imaging, 1 µm over more than 1 cm (Yasuda 2008, [10.1063/1.2987480](https://doi.org/10.1063/1.2987480), abstract); long-distance video, about 5 µm at 30 frames/s (Puretzky et al. 2008, [10.1088/0957-4484/19/05/055605](https://doi.org/10.1088/0957-4484/19/05/055605)); side-view camera, 30 µm per pixel every 5 s (Hasegawa and Noda 2010, [10.1143/JJAP.49.085104](https://doi.org/10.1143/JJAP.49.085104)) | REQ-401 (2 µm, 1 Hz) is met by the telecentric class with margin |
+| Height in the first 5 µm (REQ-405) | time-resolved reflectivity, 0.3 µm per fringe every 140 ms (Puretzky 2005, [10.1007/s00339-005-3256-7](https://doi.org/10.1007/s00339-005-3256-7)) | fringes fade after the first few µm |
+| Areal mass, 13 % of the final areal mass per 10 s | microbalances: TEOM below 1 µg (Švrček et al. 2006, [10.1063/1.2192515](https://doi.org/10.1063/1.2192515), abstract; powders and patterned Si, no forests); optical absorbance through a forest on quartz, absorbance up to about 4 at about 30 µm of SWCNT film (Einarsson 2008, [10.1016/j.carbon.2008.02.021](https://doi.org/10.1016/j.carbon.2008.02.021)); synchrotron X-ray attenuation, absolute density at 10 µm spots (Bedewy et al. 2009, [10.1021/jp904152v](https://doi.org/10.1021/jp904152v); review [10.1557/jmr.2016.498](https://doi.org/10.1557/jmr.2016.498); beamline only) | absorbance tracks areal mass if the mass extinction stays constant (alignment and diameter change it) |
+
+The two mass methods cover opposite ends: absorbance works for thin forests (up to roughly 0.1 mg/cm²,
+where it saturates), which is where a 10 µg microbalance is marginal (section 2.3: 13 µg needed for a
+100 µm forest at 0.01 g/cm³); a microbalance has a margin of about 40 on millimeter forests, which are
+opaque. Absorbance plus telecentric height on a quartz substrate would give the height and mass pair
+for thin forests without a microbalance (HANDOFF.md).
 
 ## 3. LAMMPS `mesocnt` validation ([`mesocnt/validate_mesocnt.py`](mesocnt/validate_mesocnt.py))
 

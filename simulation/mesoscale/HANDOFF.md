@@ -11,7 +11,7 @@ none has been made.
 | `requirements.yaml`, REQ-404 `evidence` (value unchanged) | Add: "Run 9 (`simulation/mesoscale/README.md`, section 2.3): for SQ-01's termination hypotheses, mass noise up to about 13 % of the final areal mass per 10 s sample separates all six (about 390 µg on 1 cm² for a 1 mm, 0.03 g/cm³ forest in 40 min; about 13 µg for a 100 µm, 0.01 g/cm³ forest). Monte Carlo at 10 µg: 48 of 48 correct." | REQ-404 is the highest-risk requirement (RISK-403). Its 10 µg is about right for thin, sparse forests and has a margin of about 40 for millimeter forests. **Decision for Sterling and Rob:** keep 10 µg (thin forests in scope) or state it relative to the forest's areal mass, which lowers RISK-403. |
 | `requirements.yaml`, REQ-401 `evidence` | Add: "Run 9: the hardest height-separable pair (supply-limited against anchored population decay) needs 17 µm at 1 Hz, or 2 µm every 15 s. Height alone cannot separate a collective stop from a synchronous one at any noise or rate (8 of 8 Monte Carlo runs misassigned)." | Margin of about 8 in noise and 15 in rate for SQ-01; and the reason in-situ mass (REQ-404) is needed, not just better height. |
 | `requirements.yaml`, REQ-504 (and REQ-501 `evidence`) | Keep REQ-501's 0.1 mN to 1 N, and add to REQ-504 that the punch is chosen per forest: 1 or 2 mm for soft forests (moduli near 0.2 MPa), 0.1 to 0.5 mm for forests that buckle at 0.85 to 2.5 MPa. Add as evidence: "Run 9 (`out/forest/punch_coverage.csv`): for 20 of 22 measured as-grown forests 20 µm or taller, at least one REQ-504 punch keeps the smallest signal (force at 1 % strain or at buckling) at 1 mN or more and the largest force at 1 N or less. The exceptions are Misra 2011's densest floating-catalyst forest taken to 50 % strain (29.6 MPa: 1.45 N on the 0.25 mm punch)." | Run 9's punch table (`out/forest/punch_forces.csv`): buckling or plateau stresses of 0.85 to 2.5 MPa (6 forests) need 0.17 to 0.49 N on the 0.5 mm punch, 0.67 to 1.96 N on 1 mm and 2.7 to 7.9 N on 2 mm; moduli of 0.23 to 355 MPa (21 forests) give 0.018 mN at 1 % strain on the 0.1 mm punch for the softest (under the 0.1 mN floor) and 11 N on 2 mm for the stiffest. No single punch covers the range at 1 N; the set does. **Decision for Sterling and Rob:** a selection rule (above), or a second load cell of about 10 N for the 1 and 2 mm punches. |
-| `questions.yaml`, SQ-01 | Note under the question (or its evidence field): "Run 9: discriminating the hypotheses needs height and areal mass on the same run (simulation/mesoscale/README.md, 2.3). Published height curves favor a spread of lifetimes (Einarsson, 25 of 25) or an abrupt stop (Vinten 2010, Meshot 2020); Li 2016's falling density needs fewer tubes, not slower ones." | Traceability from SQ-01 to evidence. |
+| `questions.yaml`, SQ-01 | Note under the question (or its evidence field): "Run 9: discriminating the hypotheses needs height and areal mass on the same run (simulation/mesoscale/README.md, 2.3). Published in-situ absorbance curves (Einarsson, 25 of 25; Xiang 2007), which track areal mass, show the number of growing tubes falling with a spread of lifetimes, which M2 and M4 predict alike; direct height curves often stop abruptly (Vinten 2010, Meshot 2020); Li 2016's falling density needs fewer tubes, not slower ones." | Traceability from SQ-01 to evidence. |
 
 ## Simulation plan (`simulation/plan.md`)
 
@@ -44,6 +44,15 @@ Proposed records (next free ids in the simulation block):
 - Risk (project, simulation): mesoscale mechanics surrogates built on (10,10) tubes and rate-dominated
   or straightened forests mislead the design of the mechanical module. Mitigation: phase 1, the
   dimensionless comparison with measured forests, MWCNT potential tables. Likelihood medium, impact medium.
+
+## In-situ subsystem (`design/in-situ/`, for its owner)
+
+Consider an optical transmission channel (laser through the forest and a quartz substrate, photodiode
+below) beside the telecentric height camera. Absorbance tracks the areal mass of thin forests (up to
+roughly 0.1 mg/cm²; Einarsson 2008 reached absorbance 4 at about 30 µm of SWCNT film), which is where
+REQ-404's 10 µg microbalance is marginal; together with height it gives the height and mass pair that
+separates all six termination hypotheses (README section 2.3). It needs a transparent substrate and
+optical access from below; the mass extinction must be calibrated against weighed forests.
 
 ## Overview (`docs/overview.md`, section 7a or the questions list)
 
