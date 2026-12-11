@@ -177,15 +177,15 @@
  },
  "kurt-j-lesker/QF16-075-SRV": {
   "result": "pass",
-  "note": "Compared with build(installed=False), the ring as sold. The file draws the AS568-314 O-ring at its free ID, overlapping the ring; ours stretches it onto the groove, so its OD is 0.95 % larger."
+  "note": "Compared with build(installed=False), the ring as sold. The file draws the AS568-314 O-ring at its free ID, overlapping the ring; ours stretches it onto the groove, so its OD is 0.95 % larger. Kept out of the models (fidelity_only)."
  },
  "kurt-j-lesker/QF25-100-C": {
   "result": "explained",
-  "note": "Lesker's file simplifies this clamp: the ring is a thin-walled channel with no V-groove, and the wing nut is turned 90 deg on its bolt (box 13 mm thicker). The outer envelope, hinge pins and swing-bolt axis match; ours keeps the V-groove from Lesker's 3D view and turntable video (asked in outreach draft 58)."
+  "note": "Lesker's file simplifies this clamp: the ring is a thin-walled channel with no V-groove, and the wing nut is turned 90 deg on its bolt (box 13 mm thicker). The outer envelope, hinge pins and swing-bolt axis match; ours keeps the V-groove from Lesker's 3D view and turntable video (asked in outreach draft 58). Kept out of the models (fidelity_only)."
  },
  "kurt-j-lesker/QF25-100-SRV": {
   "result": "pass",
-  "note": "Compared with build(installed=False), the ring as sold. Every mating surface matches."
+  "note": "Compared with build(installed=False), the ring as sold. Every mating surface matches. Kept out of the models (fidelity_only)."
  },
  "kurt-j-lesker/QF25XQF16": {
   "result": "pass",
@@ -197,7 +197,7 @@
  },
  "kurt-j-lesker/QF40-150-C": {
   "result": "pass; conflict",
-  "note": "Conflict: the file's groove bottom is 2.16 mm smaller in radius than ours over most of the clamp's width, inside the KF40 flange rim (55 mm OD), so the clamp could not close on the flanges; Lesker's QF50-200-C file has our groove profile. Ring, flanks, hinge and wing nut match (box within 0.03 %). Ours kept; asked in outreach draft 58."
+  "note": "Conflict: the file's groove bottom is 2.16 mm smaller in radius than ours over most of the clamp's width, inside the KF40 flange rim (55 mm OD), so the clamp could not close on the flanges; Lesker's QF50-200-C file has our groove profile. Ring, flanks, hinge and wing nut match (box within 0.03 %). Ours kept; asked in outreach draft 58. Kept out of the models (fidelity_only)."
  },
  "kurt-j-lesker/QF40-150-SB": {
   "result": "pass",
@@ -205,7 +205,7 @@
  },
  "kurt-j-lesker/QF40-150-SRV": {
   "result": "pass",
-  "note": "Compared with build(installed=False), the ring as sold. The file draws the AS568-326 O-ring at its free ID, overlapping the ring; ours stretches it onto the groove, so its OD is 1.17 % larger."
+  "note": "Compared with build(installed=False), the ring as sold. The file draws the AS568-326 O-ring at its free ID, overlapping the ring; ours stretches it onto the groove, so its OD is 1.17 % larger. Kept out of the models (fidelity_only)."
  },
  "kurt-j-lesker/QF40XQF25": {
   "result": "pass",
@@ -221,7 +221,7 @@
  },
  "kurt-j-lesker/QF50-200-SRV": {
   "result": "explained",
-  "note": "Compared with build(installed=False), the ring as sold. The file draws the AS568-330 O-ring at its free ID, overlapping the groove; ours stretches it onto the groove bottom, so its OD is 2.4 % larger. The metal ring matches; assemblies use the installed, squeezed O-ring."
+  "note": "Compared with build(installed=False), the ring as sold. The file draws the AS568-330 O-ring at its free ID, overlapping the groove; ours stretches it onto the groove bottom, so its OD is 2.4 % larger. The metal ring matches; assemblies use the installed, squeezed O-ring. Kept out of the models (fidelity_only)."
  },
  "kurt-j-lesker/QF50-200-T": {
   "result": "pass",
@@ -229,11 +229,11 @@
  },
  "kurt-j-lesker/QF50XQF40": {
   "result": "pass (CAD-true variant); conflict",
-  "note": "Compared with build(length=39.878, bore=34.798): the file, like Lesker's 3D view, is 3.30 mm shorter than the 1.70 in. (43.18 mm) on the drawing and spec table. The default keeps 43.18 until Lesker says which ships (asked in outreach draft 58)."
+  "note": "Compared with build(length=39.878, bore=34.798): the file, like Lesker's 3D view, is 3.30 mm shorter than the 1.70 in. (43.18 mm) on the drawing and spec table. The default keeps 43.18 until Lesker says which ships (asked in outreach draft 58). Kept out of the models (fidelity_only)."
  },
  "kurt-j-lesker/QF63-SAVR": {
   "result": "pass",
-  "note": "Compared with build(installed=False): the file draws the O-ring round, as sold. Face sections within 0.3 mm."
+  "note": "Compared with build(installed=False): the file draws the O-ring round, as sold. Face sections within 0.3 mm. Kept out of the models (fidelity_only)."
  },
  "kurt-j-lesker/RF450X275": {
   "result": "pass",
@@ -253,6 +253,6 @@
  },
  "kurt-j-lesker/VZCUA38": {
   "result": "pass; conflict",
-  "note": "The file is a generic gasket, as Lesker's 3D view was: its ID is 2.19 mm smaller than the 39.19 mm on Lesker's drawing and page, which ours follows (asked in outreach draft 58)."
+  "note": "The file is a generic gasket, as Lesker's 3D view was: its ID is 2.19 mm smaller than the 39.19 mm on Lesker's drawing and page, which ours follows (asked in outreach draft 58). Kept out of the models (fidelity_only)."
  }
 }

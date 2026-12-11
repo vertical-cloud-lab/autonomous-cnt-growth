@@ -168,9 +168,12 @@ def align(vendor_raw, drawn, n_iou: int = 200, whole: bool = False) -> dict:
                 vendor_solids=len(vendor_raw.Solids()))
 
 
-def yaml_entry(fname: str, sha: str, tf: dict, surfaces_only: bool = False, build_kwargs: dict | None = None) -> str:
+def yaml_entry(fname: str, sha: str, tf: dict, surfaces_only: bool = False, build_kwargs: dict | None = None,
+               fidelity_only=None) -> str:
     rot = ", ".join(f"{{axis: {r['axis']}, deg: {r['deg']}}}" for r in tf["rotate"])
     parts = [f"file: {json.dumps(fname)}", f"sha256: {sha}"] + (["surfaces_only: true"] if surfaces_only else [])
+    if fidelity_only:     # compared, but build("auto") keeps the reconstruction (libcad.choose); the value says why
+        parts.append(f"fidelity_only: {json.dumps(fidelity_only)}")
     frame = []
     if tf["rotate"]:
         frame.append(f"rotate: [{rot}]")
@@ -264,7 +267,8 @@ def main() -> int:
                 mod = L.load_module(ref)
                 old = {x.get("file"): x for x in (L.info(part_dir).get("vendor_cad") or {}).get("files") or []
                        if isinstance(x, dict)}
-                kw = (old.get(Path(row["file"]).name) or {}).get("build_kwargs") or {}   # kept, and aligned with
+                prev = old.get(Path(row["file"]).name) or {}   # hand-set keys are kept on re-registration
+                kw = prev.get("build_kwargs") or {}   # kept, and aligned with
                 r = mod.build("drawing", **kw)
                 drawn = (r[0] if isinstance(r, tuple) else r).val()
                 if a.whole or not isinstance(drawn, cq.Shape) or len(drawn.Solids()) == 0:
@@ -275,8 +279,9 @@ def main() -> int:
                 res.update(tf)
                 # a file with no solids (surfaces only) is kept for fidelity checks; build("auto") then keeps the
                 # reconstruction, since interference checks need solids (libcad.choose)
-                entry = yaml_entry(Path(row["file"]).name, row["sha256"], tf, surfaces_only=len(raw.Solids()) == 0,
-                                   build_kwargs=kw)
+                entry = yaml_entry(Path(row["file"]).name, row["sha256"], tf,
+                                   surfaces_only=len(raw.Solids()) == 0 or bool(prev.get("surfaces_only")),
+                                   build_kwargs=kw, fidelity_only=prev.get("fidelity_only"))
                 res["entry"] = entry
                 res["status"] = write_entry(part_dir, entry, note, a.terms) if a.write else "dry run"
             except Exception as e:  # report and go on
