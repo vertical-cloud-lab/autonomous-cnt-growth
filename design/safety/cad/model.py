@@ -10,7 +10,7 @@ It builds named parts (room, gas cabinet, cylinders and their valves, instrument
 tube, nanomaterial enclosure, ducts, detectors, O2 monitor, flow switches, E-stops, reset button, tower
 light, signs, inert cylinders and brackets, the safety and control panel, mobile robot envelope and its
 path), runs
-the checks below, writes out/checks.md, out/parts.txt and out/safety_layout_revB.step, and renders a
+the checks below, writes out/checks.md, out/parts.txt and out/safety_layout_revB.step.gz, and renders a
 labeled still and a turntable (MP4 and GIF). Units: millimeters. Every size is an agent-proposed
 placeholder unless PARAMS says otherwise. Rev B places the bought safety parts from the shared library
 (cad/library/<vendor>/<part>/, their committed reconstructions, never a vendor file) by their mounting
@@ -98,6 +98,14 @@ def at(shape, x, y, z):
     return shape.moved(cq.Location(cq.Vector(x, y, z)))
 
 
+def datum_vertex(ref, name="panel_hole"):
+    """A vertex at a library part's datum origin, in the part frame: placed like the part, it gives the datum's
+    position in the room (C10 measures an operator's height at its panel hole, not at its bounding-box center)."""
+    d = LIB.load_module(ref).DATUMS[name]
+    o = d["origin"] if isinstance(d, dict) else d[0]
+    return cq.Vertex.makeVertex(*o)
+
+
 def on_back_wall(shape, x, z, y_face=None):
     """Wall-device frame (X right facing it, Y up, Z out of the wall) onto the back wall (or a face parallel to it)."""
     W = P("room")[1]
@@ -125,8 +133,10 @@ def build(plant_fault: bool = False) -> dict:
     L, W, H = P("room")
     parts = {}
 
-    def add(name, shape, color, opacity=1.0, role="equipment", label=None):
+    def add(name, shape, color, opacity=1.0, role="equipment", label=None, anchor=None):
         parts[name] = dict(shape=shape, color=color, opacity=opacity, role=role, label=label)
+        if anchor is not None:   # a datum vertex placed with the part (see datum_vertex)
+            parts[name]["anchor"] = anchor
 
     # room: floor, back wall and left wall (with a door opening); the others are left open for the view
     add("floor", box(0, 0, -100, L, W, 100), "#e9ebee", role="room")
@@ -220,14 +230,19 @@ def build(plant_fault: bool = False) -> dict:
     # tower light (Banner TL50GYRAQ) on the enclosure roof; E-stops (IDEC XW1E) and the reset button (HW1B)
     add("stack_light", at(lib("banner/TL50GYRAQ"), light_xy[0], light_xy[1], eh), "#27ae60", label="TL50 tower light (SF6)")
     xw = lib("idec/XW1E-BV402M-R")
-    add("estop_enclosure", on_back_wall(xw, estop_xz[0], estop_xz[1], y_face=ey0), "#e74c3c", label="E-stop XW1E (SF4)")
+    xw_hole, hw_hole = datum_vertex("idec/XW1E-BV402M-R"), datum_vertex("idec/HW1B-M1F10-S")
+    add("estop_enclosure", on_back_wall(xw, estop_xz[0], estop_xz[1], y_face=ey0), "#e74c3c", label="E-stop XW1E (SF4)",
+        anchor=on_back_wall(xw_hole, estop_xz[0], estop_xz[1], y_face=ey0))
     fb_y, fb_z = lib("idec/FB1W-111Y"), lib("idec/FB1W-111Z")
     add("reset_box", on_back_wall(fb_z, reset_xz[0], reset_xz[1], y_face=ey0), "#d8cfb8", label="Reset HW1B in FB1W-111Z")
-    add("reset_button", on_back_wall(at(lib("idec/HW1B-M1F10-S"), 0, 0, 59.5), reset_xz[0], reset_xz[1], y_face=ey0), "#2471a3")
+    add("reset_button", on_back_wall(at(lib("idec/HW1B-M1F10-S"), 0, 0, 59.5), reset_xz[0], reset_xz[1], y_face=ey0), "#2471a3",
+        anchor=on_back_wall(at(hw_hole, 0, 0, 59.5), reset_xz[0], reset_xz[1], y_face=ey0))
     add("estop_cabinet_box", on_back_wall(fb_y, 230, 1200), "#f1c40f", label="E-stop in FB1W-111Y (SF5)")
-    add("estop_cabinet", on_back_wall(at(xw, 0, 0, 59.5), 230, 1200), "#e74c3c")
+    add("estop_cabinet", on_back_wall(at(xw, 0, 0, 59.5), 230, 1200), "#e74c3c",
+        anchor=on_back_wall(at(xw_hole, 0, 0, 59.5), 230, 1200))
     add("estop_door_box", on_left_wall(fb_y, 1700, 1200), "#f1c40f")
-    add("estop_door", on_left_wall(at(xw, 0, 0, 59.5), 1700, 1200), "#e74c3c", label="E-stop at the door")
+    add("estop_door", on_left_wall(at(xw, 0, 0, 59.5), 1700, 1200), "#e74c3c", label="E-stop at the door",
+        anchor=on_left_wall(at(xw_hole, 0, 0, 59.5), 1700, 1200))
 
     # signs: NFPA 704 and both danger signs outside the door; danger signs above the cabinet (SF30)
     add("sign_nfpa704", on_left_wall_outside(lib("mcmaster-carr/14035T22"), 1850, 1750), "#e74c3c", role="sign")
@@ -350,10 +365,15 @@ def checks(parts) -> list[dict]:
             and vol(ws, p["shape"]) > 1.0]
     res.append(dict(check="C9 working space in front of the safety and control panel clear", limit="NEC 110.26(A): 914 deep, 762 wide, 1981 high",
                     result=", ".join(hits) or f"clear (x {pb.xmin:.0f} to {pb.xmin + max(ww, pb.xlen):.0f}, y {pb.ymin - wd:.0f} to {pb.ymin:.0f})", ok=not hits))
-    # C10 E-stops and the reset button within reach
-    heights = {n: parts[n]["shape"].BoundingBox().center.z for n in ("estop_enclosure", "estop_cabinet", "estop_door", "reset_button")}
+    # C10 E-stops and the reset button within reach, measured at each operator's panel_hole datum (the operator's axis;
+    # a bounding-box center moves with uneven parts such as the HW1B's lever lock and block)
+    def op_z(n):
+        a = parts[n].get("anchor")
+        return a.Center().z if a is not None else parts[n]["shape"].BoundingBox().center.z
+    heights = {n: op_z(n) for n in ("estop_enclosure", "estop_cabinet", "estop_door", "reset_button")}
     bad = {n: round(z) for n, z in heights.items() if not 380 <= z <= 1219}
-    res.append(dict(check="C10 E-stops and reset within forward reach", limit="380 to 1219 mm (ADA 308.2.1)",
+    res.append(dict(check="C10 E-stops and reset within forward reach (operator axis, panel_hole datum)",
+                    limit="380 to 1219 mm (ADA 308.2.1)",
                     result=", ".join(f"{n} {z:.0f}" for n, z in heights.items()), ok=not bad))
     # C11 O2 monitor at breathing height (Macurco OX-6 manual: 4 to 6 ft)
     oz = parts["o2_monitor"]["shape"].BoundingBox().center.z
@@ -501,7 +521,15 @@ def main() -> int:
         if n == "control_panel":  # the room STEP carries the panel's enclosure only; panel.py writes the full panel
             shape = cq.Compound.makeCompound([s for s in shape.Solids() if s.BoundingBox().zlen > 800 and s.BoundingBox().xlen > 600])
         asm.add(shape, name=n, color=cq.Color(p["color"]))
-    asm.export(str(a.out / "safety_layout_revB.step"))
+    step = a.out / "safety_layout_revB.step"
+    asm.export(str(step))
+    # gzip it (30 MB plain since the IDEC and Macurco reconstructions; the growth export does the same); mtime 0 keeps
+    # the archive byte-identical for identical geometry
+    import gzip
+    import shutil
+    with open(step, "rb") as fi, gzip.GzipFile(str(step) + ".gz", "wb", compresslevel=9, mtime=0) as fo:
+        shutil.copyfileobj(fi, fo)
+    step.unlink()
     if not ok:
         return 1
     if a.render:

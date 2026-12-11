@@ -13,7 +13,7 @@ says whether they still match the model.
 | [`mechanical_handoff.png`](mechanical_handoff.png) | Render | Placing the carrier on the mechanical test stage through the enclosure door |
 | [`sample_path.mp4`](sample_path.mp4) | Render (animation) | One sample's path: charger, hotel, balance, growth, balance, mechanical test, hotel, charger. 15 frames a second from every second frame of the 1346-frame motion replay, so time is compressed |
 | [`sample_path.gif`](sample_path.gif) | Render (animation) | The same at 640 x 360, every third frame of the MP4 |
-| [`checks.md`](checks.md) | Simulation | The seven checks on the rev B geometry: reach, interference (1.5 mm), keep-out, pockets (every hotel and pod pocket), tip-over, placement clearance, route; with the vendor mesh hashes and every parameter |
+| [`checks.md`](checks.md) | Simulation | The eight checks on the rev B geometry with the ER-FLEX reconstruction (tower and arm at the robot's rear): reach, interference (1.5 mm), keep-out, pockets (every hotel and pod pocket), tip-over (with the proposed REQ-707 reach, payload and acceleration limits), the pod's mount on the deck grid, placement clearance, route; with the vendor mesh hashes and every parameter |
 | [`fidelity.md`](fidelity.md) | Simulation | Each library part's reconstruction against its maker's CAD or mesh (bounding box, volume, sampled surface deviation), from `../cad/fidelity.py` |
 | [`ik.json`](ik.json) | Simulation | Joint angles at every via point and every pocket |
 | [`ur7e-reach.md`](ur7e-reach.md) | Simulation | Rev A: the same checks with a UR7e-920 (`--arm ur7e`): reach fails at the hotel, which is why DEC-702 picks the UR12e-1300. Not re-run on the rev B geometry |
@@ -44,4 +44,11 @@ Rev B was made in two passes: the checks, `checks.md`, `ik.json` and `parts.txt`
 `ccbbc0d`; then the stills, the animation and `parts/` by the same `render()` and `export_parts()` at
 `c2a68bb`. The commits between changed only the finger's unused middle hole, the ER-FLEX tower's arm
 holes, the render's frame pick (for the real 34 mm open gap) and its footer, none of which the checks see.
+
+The PR 40 integration pass (2026-12-11: ER-FLEX reconstruction, arm at the robot's rear, pod on the
+measured deck grid) re-made `checks.md`, `ik.json`, `parts.txt` and `parts/` with
+`CNT_VENDOR_CAD=off model.py --out design/robotics/out`, then the four stills with the same `render()`
+from the same plan in a second process (the combined `--render` run lost its X server after 22
+minutes). `sample_path.mp4` and `sample_path.gif` were not re-made: they still show rev B before that
+pass (arm at the deck's front, 1346 frames). `fidelity.md` and `ur7e-reach.md` were not re-run either.
 

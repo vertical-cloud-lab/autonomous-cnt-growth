@@ -779,7 +779,7 @@
   verification: analysis
   verified_by: POC-705
   result: not verified
-  result_note: "model: 40 mm margin on the sample path; -79 mm at full payload, full reach, 0.3 g, so heavy parts need limits; POC-705 measures wheel loads"
+  result_note: "model: 40 mm margin on the sample path; -79 mm at full payload, full reach, 0.3 g, so heavy parts need limits; POC-705 measures wheel loads. Since the ER-FLEX reconstruction (arm at the rear, module 95 kg, PR 40 integration) the sample-path margin is 10 mm, and the reach that keeps the 0.3 g margin non-negative (largest distance from the arm axis, tool down at 900 mm; agent-proposed limits for Rob and Sterling) is: forward over the deck, full reach for any payload up to 12.5 kg; rear over the tower 709 / 574 / 436 / under 300 mm for 12 g / 2 / 5 / 12.5 kg; left 1100+ / 951 / 758 / 496; right 1100+ / 986 / 787 / 518. At full reach the arm alone tips rear, left and right at 0.3 g; a gentler stop allows 12.5 kg at full reach up to 0.06 g rear, 0.13 g left and 0.14 g right. These rest on the module's center-of-mass estimate: 36 mm further back cuts the 2 kg rear limit from 574 to 355 mm"
   evidence: design/robotics/out/checks.md
 
 - id: REQ-708

@@ -12,13 +12,13 @@ placeholder unless the parameter tables in [`checks.md`](checks.md) and
 |---|---|---|
 | `safety_layout_still.png` | **Render** | Labeled view of the room. It shows the Matheson 1179F gas cabinet with two cylinders and their RFO valves, the instrument enclosure (placeholder) with the furnace and quartz tube, and the Labconco nano enclosure on its bench. Also shown: the exhaust main and branches, three GD-6 detectors and the OX-6 O2 monitor on 4S boxes, the ADPS flow switches, the E-stops and reset button, the TL50 tower light, the signs, two inert cylinders in their brackets, the safety and control panel, a MiR250-sized mobile base envelope, and its 1.2 m path |
 | `safety_layout_turntable.mp4`, `.gif` | **Render** | The same scene turning through 80 degrees and back over the two open walls (from facing the back wall to facing the left wall), without labels |
-| `safety_layout_revB.step` | CAD export | The room assembly (the path strip is left out; the panel is its enclosure only). A layout concept, not for fabrication |
+| `safety_layout_revB.step.gz` | CAD export | The room assembly (the path strip is left out; the panel is its enclosure only). A layout concept, not for fabrication |
 | `checks.md` | generated | The eleven layout checks and the parameter table |
 | `parts.txt` | generated | Part names from `build()`, for `bom_check.py --model-parts` |
 | `panel_still.png` | **Render** | The safety and control panel with the door removed: three rails (power, control, terminals), duct, every DIN device, the battery tray |
 | `panel_turntable.mp4`, `.gif` | **Render** | The panel turning through about 100 degrees and back, enclosure shown faintly |
 | `library_renders.png` | **Render** | Contact sheet of the 43 library parts' committed `render.png` files (reconstructions only), from `library_parts.py --sheet` |
-| `library_fidelity.md` | generated | Every library part of this task (43): its reconstruction's extents against the maker's STEP (cached, not committed) and the maker's drawing, from `library_parts.py --check` |
+| `library_fidelity.md` | generated | Every library part of this task (43): its reconstruction's extents against the maker's drawing, from `library_parts.py --check` with `CNT_VENDOR_CAD=off` (no number measured on a maker's file is committed; the check against the cached makers' STEP runs with `--out` in `/tmp`) |
 | `panel_checks.md` | generated | The nine panel checks, the joints that overlap by design, rail contents, BOM counts and parameters |
 | `panel_parts.txt` | generated | Every panel part with its library reference and BOM role |
 
@@ -32,8 +32,8 @@ Regenerate with:
 ```bash
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/panel.py --render
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/model.py --render
-/tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check     # library_fidelity.md
-/tmp/cadvenv/bin/python design/safety/cad/library_parts.py --sheet     # library_renders.png from the render.png files
+CNT_VENDOR_CAD=off /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check --sheet  # library_fidelity.md, library_renders.png
+/tmp/cadvenv/bin/python design/safety/cad/library_parts.py --check --out /tmp/lib-check  # vs the makers' STEP; not committed
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/safety/cad/library_parts.py --render
 ```
 

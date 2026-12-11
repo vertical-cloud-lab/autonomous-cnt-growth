@@ -40,4 +40,4 @@ datums:
   boss_top: {origin: [0, 0, 0], normal: [0, 0, 1], note: "faces the slot opening, 0.5 mm below the rail face when tight"}
   plate_top: {origin: [0, 0, -1.5], normal: [0, 0, 1], mates: "mcmaster-carr/5537T902 lip_underside"}
   thread: {origin: [0, 0, 0], axis: [0, 0, -1], size: "M6 x 1"}
-fidelity_note: "McMaster's STEP draws the locating boss 9.0 mm across, while McMaster's 3-D viewer model (which this reconstruction was measured on) gives 7.78 mm; only the smaller one fits the rail's 8 mm slot opening, so the reconstruction keeps 7.78 until a nut is measured on arrival. Plate, thread position and outline match the STEP (PR 40 integration pass)."
+fidelity_note: "McMaster's STEP draws the locating boss 1.2 mm wider than McMaster's 3-D viewer model (which this reconstruction was measured on, 7.78 mm), too wide for the rail's 8 mm slot opening; so the reconstruction keeps 7.78 until a nut is measured on arrival. Plate, thread position and outline match the STEP (PR 40 integration pass)."

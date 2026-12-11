@@ -11,7 +11,7 @@ units: mm
 frame: >-
   Panel frame: the panel's (door's) outer face at z = 0, +Z out of the panel toward the operator, X to the right
   and Y up when facing the front; the body is behind the panel at z < 0.
-fidelity_note: "The maker's IGES (cached privately; PR 40 integration pass) draws the bezel and its packing as one 5.0 mm block and the key strip 1.0 mm proud of the bezel front, where this reconstruction keeps the keys inside the rim (side view), so the box is 65.1 mm deep against 64.0. Registered on the bezel's back face (the panel face): the 48 x 48 bezel, the 44.8 body, the depth to the terminals (59.13 against 59.0) and the adapter's 58 mm match."
+fidelity_note: "The maker's IGES (cached privately; PR 40 integration pass) draws the bezel and its packing as one 5.0 mm block and the key strip 1.0 mm proud of the bezel front, where this reconstruction keeps the keys inside the rim (side view), so its box is 1.1 mm deeper. Registered on the bezel's back face (the panel face): the 48 x 48 bezel, the 44.8 body, the depth to the terminals (0.13 mm apart) and the adapter's 58 mm match."
 vendor_cad:
   terms: >-
     No vendor STEP read for this part: Omron's CAD downloads need a sign-in and its dimension page returns 403 to
