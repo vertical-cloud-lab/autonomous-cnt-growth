@@ -205,7 +205,7 @@ def main():
                     r[k] = "" if rv[k] == "-" else rv[k]
             if "price_breaks" in rv:
                 breaks = rv["price_breaks"]
-            if rv.get("notes_add"):
+            if rv.get("notes_add") and rv["notes_add"] not in r["notes"]:  # rows start from the current BOM: add once
                 r["notes"] = (r["notes"].rstrip() + " " + rv["notes_add"]).strip()
             if "price_basis" not in rv and unit is None and r["price_basis"] == "fetched" and r["price_date"] < DATE:
                 pass  # an earlier fetched price that this audit could not re-read keeps its own date

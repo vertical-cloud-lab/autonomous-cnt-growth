@@ -3,6 +3,8 @@
 price or lead time (quote only). Drafts only: nothing is sent, and nobody is contacted.
 
     python scripts/bom_audit/rfq.py          # writes outreach/rfq/2026-12-11-<slug>.md and outreach/rfq/README.md
+    python scripts/bom_audit/rfq.py --mark-review   # also points each line at its draft in review-2026-12-11.csv
+                                                    # (then: build_audit.py --write-boms and bom/rollup.py)
 
 Each draft follows the bom-and-sourcing template: the lines (id, part, quantity, spec) come from bom/bom.csv,
 so a draft never disagrees with the BOM; the questions ask for an itemized budgetary price at that quantity,
@@ -19,10 +21,11 @@ REPLY_BY = "January 6, 2027"
 GROUPS = [
     dict(slug="mobile-cobot-distributor", to="A MiR / Universal Robots authorized distributor or integrator serving Utah (sales; from the MiR and UR distributor finders)",
          subject="Budgetary quote and lead time: MiR MC250 mobile cobot with a UR12e-1300, charger and commissioning",
-         ids=["R1", "R11", "XR1", "R1a", "R1b", "R1d", "R13", "R14"],
+         ids=["R1", "R11", "XR1", "R1a", "R1b", "R2", "R1d", "R13", "R14"],
          use="A mobile arm carries small sample carriers (about 12 g) between the growth, weighing and testing stations in one room, docking to VL-markers.",
          extra=["Please confirm the MC250 top module carries a UR12e-1300 (the MC250 sheet names the UR10e/UR12e family) and list anything else the package needs to run (pendant, CB7 controller, cabling, safety configuration).",
-                "Lines R1a, R1b, R1d, R13 and R14 are options: a price for each as a separate line is enough."],
+                "Lines R1a, R1b, R1d, R13 and R14 are options: a price for each as a separate line is enough.",
+                "R2, the Robotiq Hand-E kit, is listed in stock by a distributor; quote it only if you supply it with the arm, with the GRP-ES-CPL-077 coupling the UR12e's female tool connector needs."],
          note="Supersedes the price and lead-time part of `outreach/robotics/mir-ur-mobile-cobot-quote-request.txt` (keep that draft's technical questions)."),
     dict(slug="heatwave-labs", to="HeatWave Labs sales (website contact form, https://www.cathode.com/)",
          subject="Budgetary quote and lead time: 102746-01 button heater with 101689-01, 101470-03 and 101471-01",
@@ -40,7 +43,7 @@ GROUPS = [
          note=""),
     dict(slug="swagelok-sales-service-center", to="The Swagelok authorized sales and service center serving Utah (sales)",
          subject="Budgetary quote and lead time: diaphragm valves, fittings, tube bender and gap gauge for a gas panel",
-         ids=["G32", "G32a", "G32b", "G32c", "G52", "G53", "G54", "G55", "G56", "G57", "G57a", "G57b", "C29", "G74", "G75", "SF25", "G112a"],
+         ids=["G32", "G32a", "G32b", "G32c", "G34", "G52", "G53", "G54", "G55", "G56", "G57", "G57a", "G57b", "G86", "G87", "G88", "G89", "C29", "G74", "G75", "SF25", "G112a"],
          use="A small gas panel (hydrogen, ethylene, argon, helium and 1 % O2 in Ar, 1/4 in. 316 tube) feeds the growth cell.",
          extra=["Swagelok's online catalog shows prices only to signed-in accounts, so please quote each part number at the quantity shown.",
                 "Which items are stocked locally and which ship from the factory, with the lead time of each."],
@@ -74,6 +77,70 @@ GROUPS = [
          extra=["The deliverable we need is a written report by a qualified person (NFPA 45 11.3.3.8).",
                 "Your lead time to start, and the turnaround of the report."],
          note=""),
+    dict(slug="airgas", to="Airgas, the BYU account's branch or the Airgas specialty gases desk (sales)",
+         subject="Budgetary quote and lead time: a certified 1 % O2 in Ar standard, RFO cylinder valves, H2 detectors and signs",
+         ids=["G62", "SF23", "SF13", "SF36"],
+         use="Hydrogen, ethylene, argon and helium cylinders feed a small growth cell; the certified mixture calibrates the exhaust oxygen sensor.",
+         extra=["G62: please confirm the valve outlet you fill 1 % O2 in Ar with (we read CGA 580 on your page) and the certification grade.",
+                "SF23: which cylinder valves with a restrictive flow orifice you fit on hydrogen and ethylene cylinders, the orifice sizes you offer, and any rental or fitting charge.",
+                "SF13 and SF36: your price at this quantity (the web pages hide prices and stock until sign-in)."],
+         note="The older survey draft `outreach/vendors/53-airgas.txt` asks about the gas cabinet and supply; send them together or merge."),
+    dict(slug="agilent-vacuum", to="Agilent Vacuum Products sales or an authorized Agilent vacuum distributor (sales)",
+         subject="Budgetary quote and lead time: IDP-3 dry scroll pump (IDP3B01) and a KF25 to 1/4 in. Swagelok adapter",
+         ids=["G40", "G90"],
+         use="The pump evacuates the small growth cell before each run and backs its leak check.",
+         extra=["Agilent's online store refuses our network, so the BOM's prices come from resellers' listings: please quote list and academic prices.",
+                "The price and part number of the spare tip seal kit for the IDP-3."],
+         note=""),
+    dict(slug="ci-precision", to="CI Precision sales (website contact form, ciprecision.com) (option C20)",
+         subject="Budgetary quote and lead time: a hang-down recording microbalance head for a tube furnace (option)",
+         ids=["C20"],
+         use="An optional recording microbalance would weigh a substrate in the furnace while the forest grows.",
+         extra=["Which head and controller fit a 25 mm quartz tube at 750 to 950 C in hydrogen and ethylene, with its hang-down wire and baffle.",
+                "Whether its readings can be logged from our own software (USB or serial protocol)."],
+         note="Option only (qty 0): it is left out of the total."),
+    dict(slug="wasatch-photonics", to="Wasatch Photonics sales (option C22, C22a)",
+         subject="Budgetary quote and lead time: a 532 nm Raman spectrometer and fiber-coupled laser (option)",
+         ids=["C22", "C22a"],
+         use="An optional in-situ Raman channel would read the forest's G and D bands through the furnace's view port.",
+         extra=["Whether the spectrometer's SDK runs on Linux, and the data format it writes."],
+         note="Option only (qty 0). Technical questions are in `outreach/vendors/34-wasatch-photonics.txt`."),
+    dict(slug="ocean-optics", to="Ocean Optics sales (option C22b)",
+         subject="Budgetary quote and lead time: a 532 nm Raman probe with a long-working-distance lens (option)",
+         ids=["C22b"],
+         use="An optional Raman probe would look through the furnace's view port at the growing forest.",
+         extra=["The full part numbers of the probe and lens (ORP-532-B and ORP-LWD-47 appear only on a family page)."],
+         note="Option only (qty 0). Technical questions are in `outreach/vendors/37-ocean-optics.txt`."),
+    dict(slug="kla-nanoindenter", to="KLA Instruments nanoindentation sales (option M90)",
+         subject="Budgetary quote and lead time: a G200X nanoindenter for at-line testing (option)",
+         ids=["M90"],
+         use="An optional commercial nanoindenter would test grown forests next to the growth station.",
+         extra=["The configuration and price with the dynamic (CSM) option, and whether a robot can load samples through a documented interface."],
+         note="Option only (qty 0). Technical questions are in `outreach/vendors/13-kla-nano-indenter.txt`."),
+    dict(slug="ta-instruments", to="TA Instruments sales (option M91)",
+         subject="Budgetary quote and lead time: a DMA 850 with 3-point bending and film tension clamps (option)",
+         ids=["M91"],
+         use="An optional DMA would run foil bending and cyclic tests on forests grown on foil.",
+         extra=[],
+         note="Option only (qty 0). Technical questions are in `outreach/mechanical/ta-dma850-automation.txt`."),
+    dict(slug="netzsch", to="NETZSCH Instruments sales (option M92)",
+         subject="Budgetary quote and lead time: a hydrogen-rated TMA (option)",
+         ids=["M92"],
+         use="An optional thermomechanical analyzer would grow a forest under load in hydrogen and ethylene.",
+         extra=[],
+         note="Option only (qty 0). Technical questions are in `outreach/mechanical/netzsch-tma-growth-gas.txt` and `netzsch-tma-integration-questions.txt`."),
+    dict(slug="southland-sensing", to="Southland Sensing sales (option E816)",
+         subject="Budgetary quote and lead time: an exhaust oxygen analyzer, ppm and 0 to 25 % ranges (option)",
+         ids=["E816"],
+         use="An optional analyzer would read the oxygen in the growth cell's exhaust during purge.",
+         extra=["Its output (4-20 mA or Modbus) and the sample flow it needs."],
+         note="Option only (qty 0)."),
+    dict(slug="accu-glass", to="Accu-Glass Products sales (G12)",
+         subject="Budgetary quote and lead time: the 15D-4TC2P-450 stage flange with three blind 4-40 holes added",
+         ids=["G12"],
+         use="The flange carries the heated stage's thermocouple and power feedthroughs into the growth cell.",
+         extra=["The stock flange is listed at $514 with stock shown; please quote it with the three blind 4-40 holes on our drawing added, or say if we should add them here."],
+         note="Technical questions are in `outreach/growth/accu-glass-stage-feedthrough.txt`."),
     dict(slug="vaisala", to="Vaisala sales (website contact form) or a Vaisala distributor",
          subject="Budgetary quote and lead time: DMT153 dew point transmitter with a KF40 mounting flange and copper rings",
          ids=["G44", "G119", "G120"],
@@ -131,8 +198,43 @@ Thank you,
 {note}"""
 
 
+def mark_review(rows, drafts):
+    """Point every line of a draft at it in the hand review: its lead-time basis names the draft, and a line with
+    no public price (estimate, search snippet or placeholder) that is still a candidate becomes a quote-draft."""
+    path = ROOT / "bom/audit/review-2026-12-11.csv"
+    fh = open(path, newline="")
+    rd = csv.DictReader(fh)
+    cols, review = rd.fieldnames, list(rd)
+    fh.close()
+    by_id = {rv["id"]: rv for rv in review}
+    changed = 0
+    for i, draft in drafts.items():
+        r = rows[i]
+        rv = by_id.get(i)
+        if rv is None:
+            rv = {c: "" for c in cols}
+            rv["id"] = i
+            review.append(rv)
+            by_id[i] = rv
+        basis = rv["lead_time_basis"] or r["lead_time_basis"]
+        if "outreach/rfq/" not in basis:
+            rv["lead_time_basis"] = f"{basis.rstrip('; ')}; RFQ draft {draft} (unsent)".lstrip("; ")
+            changed += 1
+        status = rv["status"] or r["status"]
+        if status == "candidate" and r["price_basis"] in ("estimate", "search-snippet", "quote-placeholder"):
+            rv["status"] = "quote-draft"
+            changed += 1
+    with open(path, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
+        w.writeheader()
+        w.writerows(review)
+    print(f"{path.relative_to(ROOT)}: {changed} fields set")
+
+
 def main():
+    import sys
     rows = {r["id"]: r for r in csv.DictReader(open(ROOT / "bom/bom.csv", newline=""))}
+    drafts = {}
     OUT.mkdir(parents=True, exist_ok=True)
     index = ["# RFQ drafts from the BOM audit (issue 51, 2026-12-11)", "",
              "Drafts only: none has been sent. Sterling reviews and sends them. Each is generated by",
@@ -165,9 +267,14 @@ def main():
                            note=f"- {g['note']}" if g["note"] else "")
         path = OUT / f"{DATE}-{g['slug']}.md"
         path.write_text(text.rstrip() + "\n")
-        index.append(f"| [`{path.name}`]({path.name}) | {g['to'].split(' (')[0]} | {', '.join(ids)} | ${val:,.0f} |")
+        for i in ids:
+            drafts.setdefault(i, str(path.relative_to(ROOT)))
+        value = f"${val:,.0f}" if any(rows[i]["qty"] not in ("0", "") for i in ids) else "option, not in the total"
+        index.append(f"| [`{path.name}`]({path.name}) | {g['to'].split(' (')[0]} | {', '.join(ids)} | {value} |")
         print(path.relative_to(ROOT), len(ids))
     (OUT / "README.md").write_text("\n".join(index) + "\n")
+    if "--mark-review" in sys.argv:
+        mark_review(rows, drafts)
 
 
 if __name__ == "__main__":
