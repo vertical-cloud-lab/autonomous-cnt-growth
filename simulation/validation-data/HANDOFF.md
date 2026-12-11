@@ -27,6 +27,19 @@ Sterling decides. Each reason points to a dataset in this folder and to the line
     at the forest beside the heater.
   - What matters is the glass's own temperature history, not the heater's. That is a Run 1 output.
     No requirement or risk carries the limit yet.
+- **Other makers (cross-check, read 2026-12-11):** the limits differ by maker and glass, so the
+  requirement should name the part that is bought.
+
+  | Maker, sheet | Window | Maximum bake | Ramp limit | Where |
+  |---|---|---|---|---|
+  | Lesker, VPZL-450 part page and CF Kodial page | Kodial (borosilicate) | 350 C | 2-3 C/min; no direct thermal radiation | part page Notes |
+  | Accu-Glass, viewport precautions (2022-02-01) | Corning 7056 | 250 C (200 C fused silica, 350 C sapphire) | 10 C/min | 1 p. |
+  | INFICON, DN 16 to DN 160 CF-F datasheet | kodial glass | 400 C; 1 bar maximum at 400 C | none stated | Specifications table, p. 2 |
+  | MDC, Zero Profile 7056 page | Corning 7056 | not given on the page | not given | drawings need an account |
+
+  The Lesker limit (2-3 C/min) is the strictest and belongs to the part in the BOM, so it stays the
+  design value. A window that tolerates a faster ramp (Accu-Glass's 10 C/min) would ease the shutter
+  requirement but would not remove it, because a 100 C/min stage ramp is still ten times faster.
 
 ## H2. Stage feedthrough flange (G12): 250 C
 
