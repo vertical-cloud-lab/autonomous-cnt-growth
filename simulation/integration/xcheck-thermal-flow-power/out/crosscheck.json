@@ -105,7 +105,7 @@
      },
      "diff": "+0.0288 s (+4 %)",
      "within": "yes",
-     "verdict": "Run 3's nominal wall model holds the gas 4 % longer than run 2's walk and 8 % longer than run 2's bulk (0.773 s in the same row); run 3 carries the difference as a stated -0.11 decade term on methane. No change."
+     "verdict": "Run 3's nominal wall model holds the gas 4 % longer than run 2's walk and 8 % longer than run 2's bulk (0.773 s in the same row); run 3 carries the difference as a stated \u22120.11 decade term on methane (`simulation/gas-chemistry/README.md:432`). No change."
     },
     {
      "quantity": "Preheat: time within 25 K of the set point (REQ-302's 1 s)",
@@ -433,7 +433,7 @@
      },
      "diff": "-22.2 C (-43 %)",
      "within": "no (small effect)",
-     "verdict": "Run 2's fixed 30 C walls are 20 K below run 1's mean; plume speed scales with the root of the stage-to-wall difference (about 1 %). No change needed."
+     "verdict": "Run 2's fixed walls are 22 K below run 1's mean; plume speed scales with the root of the stage-to-wall difference (1.5 %). No change needed."
     },
     {
      "quantity": "Viewport glass",
@@ -841,7 +841,7 @@
      },
      "diff": "-25.4 min (-68 %)",
      "within": "no",
-     "verdict": "Run 5 should move; the UPS hold times (1.3 to 3.6 h) still exceed it, so no change to SF12."
+     "verdict": "Run 5 should move; the UPS hold times (1.3 to 3.6 h at end of life with margin, `simulation/power-utilities/out/run_model.json:1538`) still exceed it, so no change to SF12."
     }
    ]
   },
@@ -949,7 +949,7 @@
      },
      "diff": "sum 398 of 500 um",
      "within": "yes (margin shrinks)",
-     "verdict": "Sum 398 um against 500 um: still clear on the recommended bench, about 102 um left. The furnace stays hot all day, so this offset is set once; the shims (+-4.5 mm) should be set with the furnace hot. As designed (0.71 mm collision) it fails anyway."
+     "verdict": "Sum 398 um against 500 um: still clear on the recommended bench, about 102 um left. The furnace stays hot all day, so this offset is set once; the shims (+-4.5 mm, `design/growth/cad/groups/frame.py:392`) should be set with the furnace hot. As designed (0.71 mm collision) it fails anyway."
     },
     {
      "quantity": "Furnace mass",
@@ -969,7 +969,7 @@
      },
      "diff": "+17 kg (+94 %)",
      "within": "no",
-     "verdict": "Run 4's 35 kg is the maker's page for this model; the CAD library and run 5 still say 18 kg. Only run 5's heat-up and cool-down of the shell (5000 J/K, about 10 kg) would change; holding power does not. Update the CAD library (run 4's handoff No. 20)."
+     "verdict": "Run 4's 35 kg is the maker's page for this model; the CAD library and run 5 still say 18 kg. Only run 5's heat-up and cool-down of the shell (5000 J/K, `simulation/power-utilities/model/furnace.py:45`) would change; holding power does not. Update the CAD library (run 4's handoff No. 20)."
     }
    ]
   },
@@ -1145,7 +1145,7 @@
      },
      "diff": "1.52 x run 2",
      "within": "-",
-     "verdict": "Consistent with run 2: 1.92 L plus the gate valve body, preheat tube, tee and 0.3 L of lines is about 2.9 L. Keep for REQ-310's purge-out."
+     "verdict": "Consistent with run 2: 1.93 L plus the gate valve body, preheat tube, tee and lines (IF-12's components) is about 2.9 L. Keep for REQ-310's purge-out."
     },
     {
      "quantity": "IF-12 text: cross 1.48, gate valve 0.60, tube 0.25, exhaust 0.20, top 0.10, lines 0.3",
@@ -1205,7 +1205,7 @@
      },
      "diff": "2.24 x run 2",
      "within": "-",
-     "verdict": "A conservative bound (1.5 x 2.92 L) for the flammable-gas purge; fine for safety, but state that REQ-310's cycle uses 2.92 L (run 5: 48.7 min with 4.31 L)."
+     "verdict": "A conservative bound (1.48 x IF-12's component sum) for the flammable-gas purge; fine for safety, but state that REQ-310's cycle uses 2.92 L (run 5: 48.7 min with 4.31 L)."
     },
     {
      "quantity": "control envelope: placeholder for a 46 mm x 1 m hot-wall tube",

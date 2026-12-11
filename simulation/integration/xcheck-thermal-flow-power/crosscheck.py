@@ -434,12 +434,15 @@ def main():
           ref("requirements/requirements.yaml", r"66.0 cm3 heated, so 0.88 s"), "hand",
           "66.0 cm3 over the flow at 750 C, 1 atm; REQ-302 note and simulation/reactor method"),
         "yes (2.6 %)", "Agree: plug flow over the heated volume misses only the profile ends (run 2's own reading).")
+    meth3 = prose(f"{R3}/README.md", r"^\| run 2 field v1\.1, bulk \| (\S+) \|", cast=str)
     row("A", "Preheat: time within 50 K of the set point",
         V(EX2["w50"]["mean"], "s", ref(ex2, r'"mean"', after=r'"w50"'), "sim", "exposure walk, with diffusion"),
         V(float(own3["t_within_50K_s"]), "s", f"{cfdcsv3}:{own3_line}", "sim", "run 3's own nominal plug flow"),
-        "yes", "Run 3's nominal wall model holds the gas 4 % longer than run 2's walk and 8 % longer than run 2's "
-               f"bulk ({float(own3['run2_t_bulk_within_50K_s']):.3f} s in the same row); run 3 carries the "
-               "difference as a stated -0.11 decade term on methane. No change.")
+        "yes", f"Run 3's nominal wall model holds the gas "
+               f"{100 * (float(own3['t_within_50K_s']) / EX2['w50']['mean'] - 1):.0f} % longer than run 2's walk and "
+               f"{100 * (float(own3['t_within_50K_s']) / float(own3['run2_t_bulk_within_50K_s']) - 1):.0f} % longer "
+               f"than run 2's bulk ({float(own3['run2_t_bulk_within_50K_s']):.3f} s in the same row); run 3 carries "
+               f"the difference as a stated {meth3[0]} decade term on methane (`{meth3[1]}`). No change.")
     row("A", "Preheat: time within 25 K of the set point (REQ-302's 1 s)",
         V(EX2["w25"]["mean"], "s", ref(ex2, r'"mean"', after=r'"w25"'), "sim"),
         V(0.88, "s", ref("requirements/requirements.yaml", r"66.0 cm3 heated, so 0.88 s"), "hand",
@@ -605,8 +608,10 @@ def main():
         V(r1["c950"]["result"]["CROSS"]["mean"], "C", r1_src(c950, "CROSS", "mean"), "sim",
           f"range {r1['c950']['result']['CROSS']['min']:.0f}-{r1['c950']['result']['CROSS']['max']:.0f} C"),
         V(T_wall2 - 273.15, "C", src_wall2, "sim", "fixed"),
-        "no (small effect)", "Run 2's fixed 30 C walls are 20 K below run 1's mean; plume speed scales with the "
-                             "root of the stage-to-wall difference (about 1 %). No change needed.")
+        "no (small effect)", f"Run 2's fixed walls are {r1['c950']['result']['CROSS']['mean'] - (T_wall2 - 273.15):.0f} K "
+                             "below run 1's mean; plume speed scales with the root of the stage-to-wall difference "
+                             f"({100 * (math.sqrt((T_btn2 - T_wall2) / (T_btn2 - 273.15 - r1['c950']['result']['CROSS']['mean'])) - 1):.1f} %). "
+                             "No change needed.")
     row("B", "Viewport glass",
         V(r1["c950"]["result"]["glass"]["max"], "C", r1_src(c950, "glass", "max"), "sim",
           f"min {r1['c950']['result']['glass']['min']:.0f} C"),
@@ -808,10 +813,13 @@ def main():
               f"0.66 s becomes {0.664 * p5 / 101325:.2f} s; the hold-up {he2['hold_up_over_throughput_s']:.0f} s becomes "
               f"{he2['hold_up_over_throughput_s'] * p5 / 101325:.0f} s) and run 3's partial pressures by the same "
               "factor. Run 1's temperatures barely change (gas conduction does not depend on pressure).")
+    ups5 = [c["runtime_end_of_life_with_margin_h"] for c in RM5["ups"]["cases"]
+            if not c["case"].startswith("safety loads, normal")]
     row("C", "Stage cools below 60 C after a mains loss (REQ-932 UPS)",
         V(t60_1, "min", cd1p, "hand", "run 1's tail extrapolated"),
         VP(prose(f"{R5}/README.md", r"below 60 C in (\d+) min with the heater off"), "min", "sim"),
-        "no", "Run 5 should move; the UPS hold times (1.3 to 3.6 h) still exceed it, so no change to SF12.")
+        "no", f"Run 5 should move; the UPS hold times ({min(ups5):.1f} to {max(ups5):.1f} h at end of life with margin, "
+              f"`{ref(rm5, r'runtime_end_of_life_with_margin_h')}`) still exceed it, so no change to SF12.")
 
     # ================================================================================================= TABLE D
     table("D", "Run 1 temperatures into run 4 (structural): thermal growth and drift", "Run 1 / hand", "Run 4",
@@ -938,6 +946,7 @@ def main():
                                     "run 10's 6061 CTE): an upper bound; minus the cell stand's growth", shell_C=shell5,
          rise_um=fur_g, platform_um=plat_g, stand_um=stand_g, collision_recommended_um=coll[("recommended", "C1")] * 1e3,
          sum_um=rel_tot, clearance_um=clear4 * 1e3)
+    shim = prose("design/growth/cad/groups/frame.py", r"the shims set the axis \(\+-([\d.]+) mm\)")
     row("D", "Furnace bore axis against the cell axis (0.5 mm tube clearance)",
         V(fur_g - stand_g, "um", ref(fur5, r'"shell_max_c_at_750"'), "hand",
           f"furnace body and 1/2 in. platform rise {fur_g:.0f} um (shell {shell5:.0f} C, run 5; platform "
@@ -946,15 +955,17 @@ def main():
         "yes (margin shrinks)", f"Sum {coll[('recommended', 'C1')] * 1e3 + fur_g - stand_g:.0f} um against "
                                 f"{clear4 * 1e3:.0f} um: still clear on the recommended bench, about "
                                 f"{clear4 * 1e3 - coll[('recommended', 'C1')] * 1e3 - (fur_g - stand_g):.0f} um left. "
-                                "The furnace stays hot all day, so this offset is set once; the shims (+-4.5 mm) "
-                                "should be set with the furnace hot. As designed (0.71 mm collision) it fails anyway.",
+                                f"The furnace stays hot all day, so this offset is set once; the shims (+-{shim[0]:.1f} mm, "
+                                f"`{shim[1]}`) should be set with the furnace hot. As designed "
+                                f"({coll[('as designed', 'C1')]:.2f} mm collision) it fails anyway.",
         diff=f"sum {coll[('recommended', 'C1')] * 1e3 + fur_g - stand_g:.0f} of {clear4 * 1e3:.0f} um")
+    cshell5 = prose(f"{R5}/model/furnace.py", r"c_shell: float = ([\d.]+)")
     row("D", "Furnace mass",
         VP(prose("cad/library/mti/OTF-1200X-S/RECONSTRUCTION.md", r"net weight (\d+) kg"), "kg", "pub",
           "MTI manual, S50-LVT (same family); also run 5's furnace.py"),
         V(m_fur4, "kg", src_mfur4, "pub", "MTI product page, used by run 4"),
         "no", "Run 4's 35 kg is the maker's page for this model; the CAD library and run 5 still say 18 kg. Only "
-              "run 5's heat-up and cool-down of the shell (5000 J/K, about 10 kg) would change; holding power does "
+              f"run 5's heat-up and cool-down of the shell ({cshell5[0]:.0f} J/K, `{cshell5[1]}`) would change; holding power does "
               "not. Update the CAD library (run 4's handoff No. 20).")
 
     # ================================================================================================= TABLE E
@@ -1056,12 +1067,15 @@ def main():
                                     "verdict": ""})
     TABLES["F"]["rows"][0]["verdict"] = "Cell only, as meshed: right for the plume, hold-up and switching."
     TABLES["F"]["rows"][1]["verdict"] = "Same as run 2."
-    TABLES["F"]["rows"][2]["verdict"] = ("Consistent with run 2: 1.92 L plus the gate valve body, preheat tube, "
-                                         "tee and 0.3 L of lines is about 2.9 L. Keep for REQ-310's purge-out.")
+    TABLES["F"]["rows"][2]["verdict"] = (f"Consistent with run 2: {S2['cell_gas_volume_L']:.2f} L plus the gate valve "
+                                         "body, preheat tube, tee and lines (IF-12's components) is about 2.9 L. Keep "
+                                         "for REQ-310's purge-out.")
     TABLES["F"]["rows"][3]["verdict"] = "The component estimate; keep."
     TABLES["F"]["rows"][4]["verdict"] = "Within 1 % of IF-12's 2.92 L; keep."
-    TABLES["F"]["rows"][5]["verdict"] = ("A conservative bound (1.5 x 2.92 L) for the flammable-gas purge; fine for "
-                                         "safety, but state that REQ-310's cycle uses 2.92 L (run 5: 48.7 min with 4.31 L).")
+    TABLES["F"]["rows"][5]["verdict"] = (f"A conservative bound ({vols[5][0] / vols[3][0]:.2f} x IF-12's component sum) "
+                                         "for the flammable-gas purge; fine for safety, but state that REQ-310's cycle "
+                                         f"uses {vols[3][0]:.2f} L (run 5: {RM5['run_fast_volume_4p31L']['cell_min']:.1f} "
+                                         f"min with {vols[5][0]:.2f} L).")
     TABLES["F"]["rows"][6]["verdict"] = "Should move to IF-12's value (the hot-wall tube is gone)."
     TABLES["F"]["rows"][7]["verdict"] = "Should move to the cell's volume (it sizes the leak check)."
 
