@@ -90,7 +90,9 @@ for f in sorted(glob.glob(str(d / "md_src/out/gas_*.json"))):
     if r.get("s_per_step"):
         n = 55 + 30 * 6 + 20 * 2
         model = r.get("model") or Path(f).stem.split("_T")[0].removeprefix("gas_")
-        out["gas_models"][model] = {"s_per_step": r["s_per_step"], "atoms": n, "atom_steps_per_s": n / r["s_per_step"]}
+        last = r.get("s_per_step_last_block") or r["s_per_step"]   # without the first block's start-up
+        out["gas_models"][model] = {"s_per_step": r["s_per_step"], "s_per_step_last_block": last, "atoms": n,
+                                    "atom_steps_per_s": n / last}
 (d / "throughput.json").write_text(json.dumps(out, indent=1))
 print(json.dumps(out, indent=1))
 PY

@@ -12,6 +12,12 @@ for every potential:
   c2h4_ch  C2H4* -> C2H3* + H*  (first C-H scission)
   c2h4_ads, c2h2_ads   adsorption only (the initial state, no NEB): the cheap way to get both
                        adsorption energies for every potential
+  c2h2_ccd C2H2* -> CH* + CH* as a constrained C-C drag instead of an NEB: d(C-C) is stepped from its
+           relaxed value to 3.0 A (0.1 A steps, the two CH units moved apart symmetrically) and every
+           other coordinate is relaxed at each point (FixBondLength, FIRE to 0.05 eV/A). The barrier
+           is the highest point. This is how Lee et al. 2002 (PRB 66, 081403) got their 1.25 eV, and
+           it does not depend on guessing the final state: with three images on a busy runner the
+           NEB let the CH fragment drift 5.5 A and gave no clean maximum (GRACE-2L-OAM, 2026-12-11).
 Results are merged into an existing out/neb/<model>.json, so reactions can be added in later passes.
 The initial state is the molecule laid flat with its center over a fourfold hollow, C-C along [100],
 then relaxed; its energy against the clean slab and the gas molecule is the adsorption energy. The
@@ -114,6 +120,39 @@ def run_neb(ini, fin, nimg=5, steps=250):
     return es - es[0], bool(conv)
 
 
+def drag(ini, n_slab, i, j, d_end=3.0, dd=0.1, fmax=0.05, steps=300):
+    """Constrained bond-length scan of atoms i, j (each moved with the H atoms bonded to it)."""
+    from ase.constraints import FixBondLength
+    at = ini.copy()
+    base = list(ini.constraints)
+    sym = at.get_chemical_symbols()
+    def frag(c):
+        return [c] + [k for k in range(n_slab, len(at)) if sym[k] == "H" and at.get_distance(k, c) < 1.3]
+    fi, fj = frag(i), frag(j)
+    d0 = at.get_distance(i, j)
+    targets = np.arange(d0, d_end + 1e-6, dd)
+    ds, es, conv = [], [], []
+    for d in targets:
+        v = at.positions[j] - at.positions[i]
+        v /= np.linalg.norm(v)
+        step = d - at.get_distance(i, j)
+        at.positions[fi] -= v * step / 2
+        at.positions[fj] += v * step / 2
+        at.set_constraint(base + [FixBondLength(i, j)])
+        at.calc = bs.CALC
+        ok = FIRE(at, logfile=None).run(fmax=fmax, steps=steps)
+        ds.append(float(at.get_distance(i, j)))
+        es.append(float(at.get_potential_energy()))
+        conv.append(bool(ok))
+    es = np.array(es) - es[0]
+    # let the end point go: does it stay apart (a real 2 CH* state) or recombine?
+    end = at.copy(); end.set_constraint(base); end.calc = bs.CALC
+    FIRE(end, logfile=None).run(fmax=fmax, steps=steps)
+    d_free = float(end.get_distance(i, j))
+    e_free = float(end.get_potential_energy())
+    return np.array(ds), es, conv, d_free, e_free
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
@@ -147,6 +186,18 @@ def main():
             sym = ini.get_chemical_symbols()
             ic = [i for i in range(n_slab, len(ini)) if sym[i] == "C"]
             ih = [i for i in range(n_slab, len(ini)) if sym[i] == "H"]
+            if rx == "c2h2_ccd":
+                ds, prof, convs, d_free, e_free = drag(ini, n_slab, ic[0], ic[1])
+                k = int(np.argmax(prof))
+                res["reactions"][rx] = {"E_ads_initial": float(e_ads), "Ea": float(prof[k]), "d_TS_A": float(ds[k]),
+                                        "max_at_end": bool(k == len(prof) - 1), "dE_end_constrained": float(prof[-1]),
+                                        "dE_end_released": float(e_free - e_ini), "d_CC_end_released_A": d_free,
+                                        "d_CC_A": [round(x, 3) for x in ds], "profile": [round(float(x), 4) for x in prof],
+                                        "points_converged": int(sum(convs)), "points": len(convs), "method": "drag",
+                                        "seconds": round(time.time() - t0, 1)}
+                print(a.model, rx, {k2: v for k2, v in res["reactions"][rx].items() if k2 not in ("d_CC_A", "profile")}, flush=True)
+                (out / f"{a.model}.json").write_text(json.dumps(res, indent=1))
+                continue
             if rx.endswith("_ch"):
                 # the H bonded to the first C, leaving away from the other C
                 hs = [h for h in ih if ini.get_distance(h, ic[0]) < 1.3]

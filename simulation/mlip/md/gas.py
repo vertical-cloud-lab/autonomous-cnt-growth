@@ -118,9 +118,11 @@ def main():
     every = int(round(100 / a.dt)); nblocks = int(a.ps * 10)
     t0 = time.time()
     for b in range(nblocks):
+        tb = time.time()
         dyn.run(every)
         res["t_ps"].append((b + 1) / 10); res["census"].append(census(at))
         res["s_per_step"] = (time.time() - t0) / ((b + 1) * every)
+        res["s_per_step_last_block"] = (time.time() - tb) / every  # without the first block's start-up (GPU)
         if (b + 1) % 5 == 0:
             write(out / f"{tag}.extxyz", at, append=True)
             dump_json(out / f"{tag}.json", res)
