@@ -16,8 +16,18 @@ vendor_cad:
       to_part_frame: {rotate: [{axis: [0, 1, 0], deg: 180}], translate: [0, 0, 5.827]}
   drawing: {url: "https://media.thorlabs.com/globalassets/items/s/ss/ss2/ss25s050/ttn007168-e0w.pdf"}
 reconstruction:
-  - {feature: "thread x length", value_mm: "1/4-20 x 12.7", source: "Thorlabs drawing SS25S050 rev A", confidence: "high"}
-  - {feature: "1/8 in. hex socket", value_mm: "", source: "Thorlabs drawing", confidence: "high"}
+  - {feature: "thread x length", value_mm: "1/4-20 x 12.7, drawn at the 6.35 major diameter", source: "Thorlabs drawing SS25S050 rev A", confidence: "high"}
+  - {feature: "hex-end chamfer, 55 deg from the axis", value_mm: "to 5.08 dia, 0.444 long", source: "Thorlabs' STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "point-end chamfer (45 deg) and 118 deg cup", value_mm: "to 3.480 dia; cup 1.045 deep", source: "Thorlabs' STEP, measured (issue 48)", confidence: "high"}
+  - {feature: "1/8 in. hex socket", value_mm: "3.175 A/F, 1.984 deep, 3.666 countersink, 120 deg drill-point floor", source: "Thorlabs drawing; sizes Thorlabs' STEP, measured (issue 48)", confidence: "high"}
 datums:
   hex_end: {origin: [0, 0, 0], normal: [0, 0, -1]}
   point_end: {origin: [0, 0, 12.7], normal: [0, 0, 1]}
+fidelity:
+  exceptions:
+    - gates: [surface, volume]
+      face_types: [bspline]
+      region: [-3.2, 3.2, -3.2, 3.2, -0.01, 12.71]
+      what: the 1/4-20 thread
+      kind: cosmetic
+      reason: Thorlabs' STEP draws the thread form as helical B-spline faces; the model draws the screw at the major diameter, so the file's flanks sit up to a thread depth inside ours and its volume is smaller by the grooves
