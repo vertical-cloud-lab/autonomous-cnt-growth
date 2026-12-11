@@ -789,7 +789,8 @@ LEGEND = (("active", "Fitting now"), ("mate", "What it fits to"), ("fitted", "Al
 FASTENER = ("screw", "bolt", "nut", "washer", "clamp", "claw", "centering ring", "gasket", "ferrule", "union",
             "connector", "stud", "coupling", "terminal", "socket", "contact", "set screw", "locknut")
 TRAVEL_MIN = 70.0     # mm: shortest animated approach (small parts); the motion check replays SWEEP mm for every part
-APPROACH = 0.6        # share of a move after which the joint is 'being made': the metric's targets apply from here
+WINDOW = 0.25         # the joint is 'being made' over the last quarter of the approach: the metric's targets apply
+PLAN_AT = 0.30        # planning also scores the part this far back along its path, and frames that much of the approach
 SEE_KEYS = ("room:wall", "st:encl_", "st:shield_", "enclosure", "x:g200x:", "x:dma850:")
 
 
@@ -1068,7 +1069,10 @@ class Movie:
     def tag_anchor(self, key):
         """Screen point just above an actor's projected box (a tag there does not cover the part)."""
         b = self.bounds(key)
-        xy = np.array([self.project((x, y, z)) for x in b[0:2] for y in b[2:4] for z in b[4:6]])
+        return self.box_anchor(b[0::2], b[1::2])
+
+    def box_anchor(self, lo, hi):
+        xy = np.array([self.project((x, y, z)) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])])
         return float(xy[:, 0].mean()), float(xy[:, 1].min()) - 4 * self.s
 
     # frames -------------------------------------------------------------------------------------------
@@ -1186,7 +1190,10 @@ class Movie:
                 d.text((box[0] + 6 * s, box[1] + 2 * s), txt, fill=(20, 20, 20), font=self.f_bold)
                 rects.append(tuple(box))
         for (who, txt) in tags:
-            x, y = self.tag_anchor(who) if isinstance(who, str) else self.project(who)
+            if isinstance(who, tuple) and len(who) == 3 and who[0] == "box":
+                x, y = self.box_anchor(who[1], who[2])
+            else:
+                x, y = self.tag_anchor(who) if isinstance(who, str) else self.project(who)
             if 0 < x < W and 0 < y < H:
                 tw = d.textlength(txt, font=self.f_bold)
                 y = max(y, 92 * s)
@@ -1652,7 +1659,17 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
         """One part (or carried group) moving along its insertion path, or fading in, with its tag."""
         keys, d, base = mvd["keys"], mvd["d"], np.asarray(mvd["base"], float)
         n = max(6, int(round(secs * FPS)))
-        tagk = biggest(keys)
+        joint = mvd["joint"] or {}
+
+        def tag_box():
+            """The tag goes above the part and its joint (so it covers neither)."""
+            bs = np.array([mv.bounds(k) for k in keys])
+            lo, hi = bs[:, 0::2].min(0), bs[:, 1::2].max(0)
+            if joint:
+                J = mv.world(list(joint), joint)[0]
+                if len(J):
+                    lo, hi = np.minimum(lo, J.min(0)), np.maximum(hi, J.max(0))
+            return ("box", lo, hi)
         mv.ctx(act=keys, mates=list(mvd["mates"]), joint=mvd["joint"], step=step_label, part=mvd["cid"],
                phase="insert" if d is not None else "place", window=False)
         for k in range(n + 1):
@@ -1662,11 +1679,11 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
                     mv.set(kk, visible=True, offset=tuple(base - (1 - x) * travel * d), fade=1.0)
                 else:
                     mv.set(kk, visible=k > 0, offset=tuple(base), fade=x)
-            mv.ctx(window=(k / n) >= APPROACH)
-            mv.frame(**frame_kw_fn(mvd["cid"]), tags=[(tagk, mvd["cid"])])
+            mv.ctx(window=(1.0 - x) <= WINDOW + 1e-9)
+            mv.frame(**frame_kw_fn(mvd["cid"]), tags=[(tag_box(), mvd["cid"])])
         mv.ctx(phase="seated", window=True)
         for k in range(int(0.25 * FPS)):
-            mv.frame(**frame_kw_fn(mvd["cid"]), tags=[(tagk, mvd["cid"])])
+            mv.frame(**frame_kw_fn(mvd["cid"]), tags=[(tag_box(), mvd["cid"])])
 
     def run_move(mvd, frame_kw_fn, step_label, step_shot=None, step_r=None, kind="move"):
         """Joint, shot (the step's, or a planned close-up for a fastener or a small part), roles and cuts, camera,
@@ -1684,14 +1701,14 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
         if mvd.get("travel"):
             travel = mvd["travel"]
         mvd["travel"] = travel
-        app = {k: T(tuple(np.asarray(mvd["base"], float) - (1 - APPROACH) * travel * (mvd["d"] if mvd["d"] is not None
-                                                                                       else np.zeros(3)))) @ mv.actors[k]["home"]
+        app = {k: T(tuple(np.asarray(mvd["base"], float) - PLAN_AT * travel * (mvd["d"] if mvd["d"] is not None
+                                                                                else np.zeros(3)))) @ mv.actors[k]["home"]
                for k in keys} if mvd.get("Ms") is None else Ms
         label = " ".join(co[mvd["cid"]]["label"].lower().split()[:6]) if mvd["cid"] in co else mvd["cid"]
         small = step_r is not None and size < 0.55 * step_r
         fast = any(w in label for w in FASTENER)
         JPs = [V.apply(mv.M(k), joint[k][0]) if k not in keys else V.apply(Ms[k], joint[k][0]) for k in joint]
-        center, radius = sphere([AP] + JPs)
+        center, radius = sphere([AP, mv.world(keys, Ms=app, planes=False)[0]] + JPs)   # the final approach too
         poses = [Ms, app]
         tries = []                       # shots to try in order: the step's view, or the close view already up
         cur = mv.shot
@@ -1727,7 +1744,7 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
                           mates=sorted(mates), ghosted=sorted(k for k, r in roles.items() if r == "ghost"),
                           cut=sorted(cuts), shot=shot.info.get("kind", "step"),
                           hidden_by={k: round(float(v), 3) for k, v in sorted(hide.items(), key=lambda kv: -kv[1])[:8]}))
-        n = V.move_seconds(mv.shot, shot) if mv.shot is not None else 0.6
+        n = V.move_seconds(mv.shot, shot) if (mv.shot is not None and mv.shot is not shot) else 0.25
         apply_plan(roles, cuts, max(6, int(n * FPS)))
         mv.ctx(act=keys, mates=list(mates), joint=joint, step=step_label, part=mvd["cid"], phase="camera", window=False)
         cam_to(shot, frame_kw_fn(mvd["cid"]))
@@ -2107,7 +2124,7 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
             x = ease(k / n)
             robot_pose(f0, lift=(0, 0, (1 - x) * 600))
             robot_visible(k > 0)
-            mv.ctx(phase="insert", window=(k / n) >= APPROACH)
+            mv.ctx(phase="insert", window=(1.0 - x) <= WINDOW + 1e-9)
             mv.frame(**rkw)
         mv.ctx(phase="seated", window=True)
         for k in range(int(0.8 * FPS)):
@@ -2354,7 +2371,7 @@ def visibility_report(log: list, plans: list, out: Path, preview: bool) -> dict:
           f"(the part's own self-hidden side does not count), and the same for its mating features: the surface of the "
           f"part and of each mate (an already-fitted part within {V.MATE_GAP:g} mm of it when seated) within "
           f"{V.JOINT_ZONE:g} mm of the other side. The table covers the frames in which the joint is made (the last "
-          f"{100 * (1 - APPROACH):.0f} % of each approach and the seated hold). Targets (issue 41): part at least "
+          f"{100 * WINDOW:.0f} % of each approach and the seated hold). Targets (issue 41): part at least "
           f"{100 * V.TARGET_PART:.0f} %, mating features at least {100 * V.TARGET_MATE:.0f} %, in every such frame. "
           f"Every frame is in [`visibility_frames.csv`](visibility_frames.csv); the planned shots, their scores and the "
           f"parts ghosted or cut for each are in [`camera_plan.json`](camera_plan.json).", ""]
@@ -2461,8 +2478,12 @@ def main() -> int:
     except Exception:
         import traceback
         traceback.print_exc()
-        if RENDER_STATE.get("mv") is not None:          # keep what was measured before the error
+        if RENDER_STATE.get("mv") is not None:          # keep what was measured and drawn before the error
             visibility_report(RENDER_STATE["mv"].log, RENDER_STATE["plans"], out, a.preview)
+            try:
+                RENDER_STATE["mv"].close()
+            except Exception:
+                pass
         return 2
     if not a.measure_only:
         stills.update({k: v[1] for k, v in mv.stills.items()})
