@@ -89,12 +89,12 @@ Add a bullet:
 
 ## 6. `simulation/cfd/` (run 2)
 
-- **Use the digitized MTI chart** for the wall profile in place of the assumed one. The function is
-  `wall_c(s_mm, t_set_c, bracket)` in [`scripts/profiles.py`](scripts/profiles.py) (s from the tube
-  inlet, so x = s − 782 mm in run 2's frame). The chart file is `Temp._Distribution_OTF-1200X-S.jpg`,
-  SHA-256 starting `9bec23c9`; its source and readings are in the function's docstring.
-- Run 2's version 0 wall gives 22 to 30 % less hot time and 0.4 to 0.6 times the methane and benzene
-  at 750 C (`out/cfd_rerun/`).
+- Done on run 2's side: version 1.1 of `profiles.csv` uses MTI's published wall-profile shape. On it,
+  run 2's bulk gas at 750 C gives 0.78 to 0.86 times this folder's methane and 0.68 to 0.81 times its
+  benzene (version 0: 0.4 to 0.6), and the time bases agree within 1 to 11 % (`out/cfd_rerun/`). For
+  comparison, this folder's digitization is `wall_c(s_mm, t_set_c, bracket)` in
+  [`scripts/profiles.py`](scripts/profiles.py) (chart `Temp._Distribution_OTF-1200X-S.jpg`, SHA-256
+  starting `9bec23c9`).
 - When run 2 publishes a new version of `profiles.csv`, rerun `scripts/cfd_rerun.py` and
   `scripts/figures.py` here, or ask the next gas-chemistry run to.
 - Neither model includes the thermal blocks inside the tube (19.5 mm diameter at ±140 mm,
@@ -128,7 +128,7 @@ Entry to append (the provenance skill's format):
 >     data sets: Norinaga 2008 with its measured profile, Plata 2009, Nessim 2009 and Nakashio 1972.
 >   - Ran plug-flow chemistry with wall heat transfer along the CAD gas path (MTI chart wall profile),
 >     with convergence, sweeps (preheat, flow, H2, water, O2, substrate zone, MFC reference, recipes),
->     run 2's field (version 0), an uncertainty budget and a sensitivity analysis.
+>     run 2's field (versions 0 and 1.1), an uncertainty budget and a sensitivity analysis.
 >   - Mapped Plata's measured preheater output onto this instrument's settings.
 > - **Found:**
 >   - The published thermal treatment (Plata 860 to 1040 C) lies in a 50 to 80 C window of this

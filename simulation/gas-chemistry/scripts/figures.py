@@ -21,6 +21,7 @@ import style
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUTD = ROOT / "out"
+REPO = ROOT.parent.parent
 FIG = OUTD / "figures"
 VD = ROOT / "literature" / "validation_data"
 
@@ -188,7 +189,9 @@ def fig_cfd():
     fig.legend(loc="center left", bbox_to_anchor=(0.805, 0.5), fontsize=9)
     fig.suptitle("Preheat 750 C, BYU feed: how much the answer depends on the temperature field and the mechanism",
                  x=0.06, ha="left", y=0.985, fontsize=12)
-    fig.text(0.06, 0.90, "Run 2's field is its version 0 (wall profile assumed). Substrate zone 0.2 s at 750 C after the tube in every case.",
+    ver = open(REPO / "simulation" / "cfd" / "out" / "profiles.csv").readline().split("VERSION")[1].split("(")[0].strip()
+    fig.text(0.06, 0.90, f"Run 2's field is its version {ver} (conjugate OpenFOAM tube, MTI wall-profile shape). "
+             "Substrate zone 0.2 s at 750 C after the tube in every case.",
              fontsize=9, color=style.INK2)
     _save(fig, "cfd_readings.png")
 
@@ -220,8 +223,9 @@ def uncertainty_table():
     def cfdpick(rd):
         return [r for r in cfd if r["case"] == "byuA-1200sccm-750C" and r["mech"] == "creck" and r["reading"] == rd][0]["X_cat"]
     own = cfdpick("D own nominal")
-    rows += [("run 2 field v0, bulk", {k: cfdpick("A bulk")[k] * base[k] / own[k] for k in keys}),
-             ("run 2 field v0, centerline", {k: cfdpick("B centerline")[k] * base[k] / own[k] for k in keys})]
+    ver = open(REPO / "simulation" / "cfd" / "out" / "profiles.csv").readline().split("VERSION")[1].split("(")[0].strip()
+    rows += [(f"run 2 field v{ver}, bulk", {k: cfdpick("A bulk")[k] * base[k] / own[k] for k in keys}),
+             (f"run 2 field v{ver}, centerline", {k: cfdpick("B centerline")[k] * base[k] / own[k] for k in keys})]
     out = [{"source": n, **{k: math.log10(x[k] / base[k]) for k in keys}} for n, x in rows]
     with open(OUTD / "uncertainty_750C_1200sccm.csv", "w", newline="") as f:
         w = csv.writer(f)

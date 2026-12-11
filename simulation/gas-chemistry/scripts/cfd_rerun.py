@@ -1,9 +1,11 @@
 """Chemistry on run 2's temperature field (simulation/cfd/out/profiles.csv), against this folder's own model.
 
-Run 2 (reactor CFD) marches a 2-D axisymmetric laminar model along the same gas path (tube inlet to
-the cell, 750 mm; same frame: tube inlet at x = -782 mm, heated zone -573.6 to -373.6 mm, end of the
-path at x = -32 mm) with frozen composition. Its file gives, per case, the wall, centerline and
-mixing-cup (bulk) gas temperatures along x. Here each case is run four ways:
+Run 2 (reactor CFD) models the same gas path (tube inlet to the cell, 750 mm; same frame: tube inlet
+at x = -782 mm, heated zone -573.6 to -373.6 mm, end of the path at x = -32 mm) with frozen
+composition: version 0 was a 2-D axisymmetric marching model with an assumed wall, version 1.1 a
+conjugate axisymmetric OpenFOAM model of gas, quartz and surroundings with MTI's published wall-profile
+shape. Its file gives, per case, the wall, centerline and mixing-cup (bulk) gas temperatures along x.
+Here each case is run four ways:
 
   A  bulk        gas temperature imposed = run 2's T_bulk(x) (energy equation off), plug flow at the
                  reacting gas's own velocity. The reading closest to the CFD.
@@ -13,9 +15,10 @@ mixing-cup (bulk) gas temperatures along x. Here each case is run four ways:
   D  own         this folder's nominal wall bracket (MTI chart, profiles.py) at the same flow and
                  setpoint, energy model on: the model the sweeps use.
 
-then the substrate zone (0.2 s at the substrate temperature) as in the sweeps. Run 2's file is version
-0 (its wall profile was assumed until the MTI chart is digitized); its SHA-256 goes in the output so a
-later version is a rerun, not a silent change.
+then the substrate zone (0.2 s at the substrate temperature) as in the sweeps. The file's SHA-256 and
+header line go in the output so a later version is a rerun, not a silent change. Run 2's own time
+within 50 K of the peak bulk temperature is computed from the same file (t_bulk_from_inlet_s, T_bulk_K)
+as a cross-check of the time base.
 
     python simulation/gas-chemistry/scripts/cfd_rerun.py [--mechs creck aramco3] [--workers 4]
 """
@@ -40,7 +43,7 @@ X_INLET = -782.0           # run 2's frame: tube inlet; s (this folder) = x - X_
 T_SUB = {"byuA": 750.0, "byuB": 750.0, "mit": 650.0, "infil": 900.0}
 FEEDS = {"byuA": {"C2H4": 700.0, "H2": 500.0}, "byuB": {"C2H4": 129.0, "H2": 193.0},
          "mit": {"H2": 302.0, "C2H4": 121.0, "AR": 175.0}, "infil": {"AR": 199.5, "C2H4": 189.9}}
-ARAMCO_CASES = {"byuA-600sccm-750C", "byuA-1200sccm-750C", "byuA-600sccm-900C", "byuA-1200sccm-900C",
+ARAMCO_CASES = {"byuA-600sccm-750C", "byuA-1200sccm-750C", "byuA-200sccm-750C", "byuA-1200sccm-900C",
                 "byuB-322sccm-750C", "mit-598sccm-650C", "infil-389.4sccm-900C"}
 
 
@@ -58,6 +61,16 @@ def load(path: Path = CFD) -> dict:
         for k in ("T_wall_K", "T_centerline_K", "T_bulk_K", "t_bulk_from_inlet_s", "u_mean_m_s"):
             c[k] = np.array([float(r[k]) for r in rows])
     return cases
+
+
+def run2_times(c: dict) -> dict:
+    """Run 2's bulk-gas time within 50 K of its peak bulk temperature, from its own profile."""
+    t, T = c["t_bulk_from_inlet_s"], c["T_bulk_K"]
+    tf = np.linspace(t[0], t[-1], 20001)
+    Tf = np.interp(tf, t, T)
+    hot = Tf >= T.max() - 50.0
+    return {"t_bulk_within_50K_s": float(hot.sum() * (tf[1] - tf[0])), "T_bulk_max_K": float(T.max()),
+            "t_bulk_total_s": float(t[-1])}
 
 
 _M = {}
@@ -131,10 +144,8 @@ def main():
     t0 = time.time()
     with ProcessPoolExecutor(a.workers) as ex:
         res = list(ex.map(run, jobs))
-    # run 2's own residence-time numbers for the same cases, as a cross-check of the time base
-    summ_path = CFD.parent / "marching_summary.json"
-    run2 = {d["case"]: {k: d[k] for k in ("t_bulk_within_50K_s", "t_center_within_50K_s", "T_bulk_max_K")}
-            for d in json.loads(summ_path.read_text())} if summ_path.exists() else {}
+    # run 2's own residence-time numbers for the same cases, from the same file (cross-check of the time base)
+    run2 = {name: run2_times(c) for name, c in cases.items()}
     out = {"source": str(CFD.relative_to(REPO)), "sha256": hashlib.sha256(CFD.read_bytes()).hexdigest(),
            "header": open(CFD).readline().strip(), "run2_summary": run2, "results": res, "wall_s": time.time() - t0}
     (OUT / "cfd_rerun.json").write_text(json.dumps(out, indent=1, default=float))

@@ -74,7 +74,7 @@ treatment that changed forest growth in Meshot et al. (2009) and Plata et al. (2
 6. **Uncertainty at the nominal case** (1200 sccm, preheat 750 C), largest first:
    - mechanism: 20 to 40 times on methane, 130 to 3,300 times on benzene;
    - substrate-zone time, 0.05 to 2 s: up to 23 times on benzene;
-   - radial nonuniformity (run 2's centerline against its bulk): 3 times on methane, 5 on benzene;
+   - radial nonuniformity (run 2's centerline against its bulk): 3 times on methane, 5 to 6 on benzene;
    - wall profile: 1.5 to 2.5 times;
    - MFC reference temperature: 1.1 to 1.4 times;
    - heat-transfer coefficient: 10 % or less.
@@ -187,8 +187,10 @@ the per-species median |log10| (0.30 = a factor of 2).
 
 **Hand calculations inside the scripts:**
 
-- The plug-flow time base on run 2's bulk temperature reproduces run 2's own residence times within 2 to
-  6 % (`out/cfd_rerun/cfd_rerun.csv`, columns `t_within_50K_s` and `run2_t_bulk_within_50K_s`).
+- The plug-flow time base on run 2's bulk temperature reproduces run 2's own residence times within 1 to
+  11 % on its version 1.1 (2 to 6 % on version 0; `out/cfd_rerun/cfd_rerun.csv`, columns
+  `t_within_50K_s` and `run2_t_bulk_within_50K_s`); the larger gaps are at low flow, where the moles
+  change.
 - Carbon and oxygen balances are checked in every sweep case (`carbon_check`, `oxygen_check`).
 - Equilibrium: C2H4 + H2 = C2H6 (K 4.4 atm⁻¹ at 700 C) favors ethane below about 800 C, which is why
   ethane is the largest product at 750 C (also measured by Nessim and by Nakashio at 900 C).
@@ -300,17 +302,22 @@ at the zone center. This preheater matches that gas at 768 to 786 C (1200 sccm) 
 
 ### On run 2's temperature fields (`scripts/cfd_rerun.py`, `out/cfd_rerun/`)
 
-Run 2's `profiles.csv` is version 0 (SHA-256 `d0610759…` in the output; its wall profile was assumed).
-On it, 23 cases ran with CRECK and 7 with AramcoMech:
+Run 2's `profiles.csv` is now version 1.1: a conjugate OpenFOAM model of gas, quartz and surroundings
+with MTI's published wall-profile shape (SHA-256 `f74e70c2…` and the header line are in the output).
+On it, 13 cases ran with CRECK (four readings each) and 7 with AramcoMech:
 
-- The time base agrees within 2 to 6 %.
-- Run 2's assumed wall gives 22 to 30 % less hot time than the MTI chart, so 0.4 to 0.6 times the
-  methane and benzene of this folder's nominal case at 750 C.
-- At 750 C, the centerline gas (twice the mean speed) carries about 0.3 times the bulk's methane and
-  0.15 to 0.2 times its benzene. A laminar tube therefore delivers a mixture of treatments, and the 750 C results
-  are uncertain by that much until run 2's 3-D cell field shows how the streams mix before the
-  substrate.
-- **Run 2 should use this folder's MTI chart digitization** ([`HANDOFF.md`](HANDOFF.md)).
+- The time base agrees within 1 to 11 %: run 2's own time within 50 K of the peak, against this
+  folder's plug flow on run 2's bulk temperature. The larger differences are at low flow, where the
+  reaction changes the number of moles and frozen-composition CFD cannot see it.
+- At 750 C, run 2's bulk gas spends 5 to 10 % less time hot than this folder's nominal model and
+  carries 0.78 to 0.86 times the methane and 0.68 to 0.81 times the benzene. At 1000 C the two agree
+  within 13 %. (Version 0, with an assumed wall, gave 0.4 to 0.6 times at 750 C.)
+- Run 2's wall in this folder's heat-transfer model gives 8 to 14 % more methane than the MTI-chart
+  nominal: run 2's wall is slightly hotter, but its gas lags the wall more than a Nu 3.66 plug does.
+- At 750 C, the centerline gas (twice the mean speed) carries 0.30 to 0.33 times the bulk's methane
+  and 0.15 to 0.19 times its benzene. A laminar tube therefore delivers a mixture of treatments, and
+  the 750 C results are uncertain by that much until run 2's 3-D cell field shows how the streams mix
+  before the substrate.
 - Figure: [`out/figures/cfd_readings.png`](out/figures/cfd_readings.png).
 
 ### Uncertainty budget at 750 C ([`out/uncertainty_750C_1200sccm.csv`](out/uncertainty_750C_1200sccm.csv))
@@ -327,7 +334,7 @@ C4H4 45, C4H6 4,221, C6H6 40 ppm):
 | Nu 8 | +0.02 | 0.00 | +0.02 | +0.01 | +0.01 | +0.04 |
 | MFC at 25 C | +0.09 | +0.03 | +0.05 | +0.09 | +0.05 | +0.14 |
 | substrate zone 0.05 / 2 s | −0.18 / +0.90 | −0.07 / +0.34 | −0.10 / +0.45 | −0.20 / +0.83 | −0.10 / +0.38 | −0.24 / +1.37 |
-| run 2 field v0, bulk / centerline | −0.24 / −0.70 | −0.10 / −0.24 | −0.14 / −0.43 | −0.28 / −0.81 | −0.14 / −0.41 | −0.37 / −1.08 |
+| run 2 field v1.1, bulk / centerline | −0.11 / −0.59 | −0.05 / −0.20 | −0.06 / −0.36 | −0.13 / −0.66 | −0.06 / −0.34 | −0.16 / −0.91 |
 
 Figure: [`out/figures/uncertainty_750C.png`](out/figures/uncertainty_750C.png). The mechanism dominates
 at 750 C and shrinks above 850 C (sweep S1); measuring the gas removes it.
@@ -472,7 +479,7 @@ cd ../../.. && python .claude/skills/provenance/scripts/manifest.py check simula
 - Norinaga-Deutschmann: the published file cannot be integrated as it stands (five reactions dropped,
   see "Mechanisms"); how DETCHEM integrates them is not documented. Its O-free chemistry rules it out
   for the water and O2 cases.
-- Run 2's version 0 field used an assumed wall. Rerun on its next version, and on its 3-D cell field
+- Rerun on run 2's next `profiles.csv` version (done for version 1.1), and on its 3-D cell field
   for the substrate zone.
 - The thermal blocks inside the tube are not modeled.
 - The benzene underprediction at 710 to 770 C (all mechanisms) is unexplained. Deposition and wall
