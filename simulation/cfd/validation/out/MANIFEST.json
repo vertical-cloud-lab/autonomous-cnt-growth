@@ -1,0 +1,60 @@
+{
+  "generated_utc": "2026-12-11T09:05:30Z",
+  "git_commit": "46a4c9174f528db6cc0a9544f337b4c7920c3e51",
+  "git_dirty": false,
+  "sources": [
+    "simulation/cfd/validation/graetz.py",
+    "simulation/cfd/validation/rtd.py",
+    "simulation/cfd/geometry.py",
+    "simulation/cfd/scripts/foamcase.py"
+  ],
+  "command": "python simulation/cfd/validation/graetz.py; python simulation/cfd/validation/rtd.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "cantera": "3.2.0",
+    "gmsh": "4.15.2",
+    "imageio": "2.38.2",
+    "imageio-ffmpeg": "0.8.2"
+  },
+  "files": [
+    {
+      "path": "graetz_nr10.csv",
+      "bytes": 18810,
+      "sha256": "7221f6fb8f123689ccef04b60b188d985cb66a1389b667083730cbad4aae2200"
+    },
+    {
+      "path": "graetz_nr20.csv",
+      "bytes": 37560,
+      "sha256": "5d73b451238116cd845fa792cf0fc52b00fc9ecad437cbb1d88a5b878944f434"
+    },
+    {
+      "path": "graetz_nr40.csv",
+      "bytes": 75060,
+      "sha256": "85135f3644036307b0970462ad487ec5b6421b587e0ee433842796b8add53742"
+    },
+    {
+      "path": "graetz_summary.json",
+      "bytes": 2052,
+      "sha256": "43586cb89ad77c5ddb203fb7fb645218b9a3f7c8a8f0eeddd8e10d3f6d0d6360"
+    },
+    {
+      "path": "rtd_D0_foam.csv",
+      "bytes": 360483,
+      "sha256": "a0beb6d35928bb256bfc6cf1895ab810a315a46838474d5913aa025d40815994"
+    },
+    {
+      "path": "rtd_Dtaylor_foam.csv",
+      "bytes": 360150,
+      "sha256": "384157939d03ab453205551baa198b2269cd728ab4fae2f4fd5d4e6cef2dc988"
+    },
+    {
+      "path": "rtd_summary.json",
+      "bytes": 1775,
+      "sha256": "6604b6f1c05ed86607f46d618f9ff0a1cc8b82aa516d8583bc5479658541f56f"
+    }
+  ]
+}
