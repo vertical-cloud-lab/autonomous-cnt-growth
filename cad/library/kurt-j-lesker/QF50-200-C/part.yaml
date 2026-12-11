@@ -17,7 +17,7 @@ reconstruction:
   record: RECONSTRUCTION.md here; method and sources in ../RECONSTRUCTION-KF-ISO.md
   model: build.py reconstruction(); shared KF code in ../_kf.py
   bounding_box_mm:
-  - 91.97
+  - 92.0
   - 120.77
   - 20.0
   volume_mm3: 62978.0
@@ -28,9 +28,9 @@ cad_source:
   own_model: build.py
 dimensions:
 - name: ring OD
-  value_mm: 91.97
-  u_mm: 0.03
-  source: Lesker's QF50-200-C model (detailed)
+  value_mm: 92.0
+  u_mm: 0.01
+  source: Lesker's QF50-200-C STEP (issue 48; the 3D-viewer mesh read 91.97)
   confidence: high
 - name: ring width (along the joint axis)
   value_mm: 20.0
@@ -122,8 +122,8 @@ fidelity:
   checks:
   - name: ring OD vs Leybold clamping ring a (KF50)
     stated_mm: 92.0
-    model_mm: 91.97
-    diff_pct: -0.03
+    model_mm: 92.0
+    diff_pct: 0.0
     mating: false
     source: Leybold p. 15 (another maker)
   - name: length over the lugs vs Leybold b
@@ -187,5 +187,7 @@ vendor_cad:
   terms: "Kurt J. Lesker VacuCAD files (STP, and DXF where offered) from the part page's 'Product VacuCAD Files' panel, which needs a lesker.com sign-in. Lesker's Terms of Use (Use Limitation): the site is 'for your personal and non-commercial use. You may not modify, copy, distribute, transmit, display, perform, reproduce, publish, license, create derivative works from, transfer, or sell any information, software, products or services obtained from the Services and the Website.' So the files are used for fit and fidelity checks only: never committed, published or rendered."
   cache_note: "Downloaded 2026-12-11 (issue 45) in a headed browser signed in with Sterling's lesker.com account, and handed to Sterling encrypted (release vendor-cad-lesker-20261211) for the private cnt-vendor-cad repo; until it is there, a fresh run has no copy and build('auto') keeps the reconstruction. Cached in cad/vendor-cache/ for fit and fidelity checks only: never committed, published or rendered; renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
   files:
-    - {file: "qf50-200-c.stp", sha256: b9e13fa861cf223c6128df97c93317d9745a19fff3fc370cb851d4bab9d24eee, to_part_frame: {rotate: [{axis: [0, 0, 1], deg: 270}], translate: [0.0, 0.08, 0.0]}}
+    - {file: "qf50-200-c.stp", sha256: b9e13fa861cf223c6128df97c93317d9745a19fff3fc370cb851d4bab9d24eee, to_part_frame: {rotate: [{axis: [0, 0, 1], deg: 270}]}}
     - {file: "qf50-200-c.dxf", sha256: b9add0953a7caeeca551b059193452298d59f19811185c6b35deeedc271d8251, kind: 2D drawing}
+
+fidelity_note: "Issue 48: Lesker's STEP sits in our frame turned 270 deg about z with no shift (the 0.08 mm shift used before split the wing nut's length difference and moved the ring off its axis). OD, pin holes, bolt neck and thread and washer now take the STEP's round values (92.0, 3.4, 5.2, 6.0, 13.0 x 6.4); 17 of the file's 47 mating features match at 0.025 mm. The rest are cast detail drawn from the 3D-viewer mesh and the rules: the hinge ears' arcs, the groove bottom's arcs (centered 1.0 mm off the axis on each half in the file), the pin and rivet ends and the wing nut's wings (0.16 mm shorter in the file), so the clamp still fails at the new gates."

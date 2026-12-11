@@ -264,15 +264,17 @@ CLAMP = {
         washer=dict(od=12.88, id=5.18, t=1.015),
         nut=dict(hub=(10.61, 10.61), hub_h=10.033, top=22.984, inner=6.33, top_r=1.52, t=1.524, web_t=None, twist=0.0,
                  outer=[(6.80, 0.50), (10.59, 6.00), (13.47, 12.54), (14.60, 16.88), (14.60, 21.46)])),
-    "KF50": dict(  # Lesker QF50-200-C model (detailed); M6 swing bolt
-        od=91.97, w=20.0, lip_r=31.00, bot_r=40.00, split=2.0, ro_round=0.5, ri_round=0.3,
+    "KF50": dict(  # Lesker QF50-200-C model (detailed); M6 swing bolt. Issue 48: OD, pin holes, bolt neck and
+        # thread and washer take the round values of Lesker's STEP (92.0, 3.4, 5.2, 6.0, 13.0 x 6.4; the 3D-viewer
+        # mesh read 91.97, 3.48, 5.17, 5.97, 12.95 x 6.36)
+        od=92.00, w=20.0, lip_r=31.00, bot_r=40.00, split=2.0, ro_round=0.5, ri_round=0.3,
         ear_top=(17.0, 17.0), hinge=dict(x=48.30, y=8.50, end="round", end_r=8.0, end_c=(47.30, 9.0)),
         bolt_ear=dict(x_end=-57.70, r_top=3.0, r_bot=0.0), slot_h=(1.60, 41.594), slot_b=(3.20, -43.701),
-        pin_d=3.24, hole_d=3.48, pin_len=19.8, link=dict(w=9.50, t=3.00),
+        pin_d=3.24, hole_d=3.40, pin_len=19.8, link=dict(w=9.50, t=3.00),
         pivot=(-50.70, -8.50),
-        bolt=dict(eye_w=6.20, eye_t=6.20, ball=(3.10, -11.50), eye_top=-3.167, neck_d=5.17, neck_y=(-2.301, 6.199),
-                  thread_d=5.97, end_y=41.20, chamfer=0.4),
-        washer=dict(od=12.95, id=6.36, t=1.0),
+        bolt=dict(eye_w=6.20, eye_t=6.20, ball=(3.10, -11.50), eye_top=-3.167, neck_d=5.20, neck_y=(-2.301, 6.199),
+                  thread_d=6.00, end_y=41.20, chamfer=0.4),
+        washer=dict(od=13.00, id=6.40, t=1.0),
         nut=dict(hub=(10.93, 8.71), hub_h=10.0, top=23.5, inner=4.584, top_r=2.0, t=4.5, web_t=None, twist=8.0,
                  outer=[(5.36, 2.00), (8.95, 6.04), (11.90, 11.00), (13.98, 16.63), (14.60, 21.36)])),
 }
