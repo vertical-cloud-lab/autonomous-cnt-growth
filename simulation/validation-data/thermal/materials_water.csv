@@ -3,7 +3,7 @@
 # serves: Run 1 (thermal FEA, copper cooling coil convection); Run 5 (power, heat and utilities budget)
 # source: IAPWS-95 equation of state (Wagner and Pruss, J. Phys. Chem. Ref. Data 31, 387-535, 2002), IAPWS 2008 viscosity (Huber et al., J. Phys. Chem. Ref. Data 38, 101-125, 2009) and IAPWS 2011 thermal conductivity (Huber et al., J. Phys. Chem. Ref. Data 41, 033102, 2012), evaluated with CoolProp 8.1.0 (PropsSI, fluid "Water")
 # doi: 10.1063/1.1461829
-# location: not applicable (computed from the formulations; script /tmp/run10/forkA_scripts/water.py, reproduced in notes)
+# location: not applicable (computed from the formulations; script compute_water_coolprop.py in this folder)
 # access: oa (CoolProp open-source implementation; NIST Chemistry WebBook fluid page used for the cross-check)
 # extraction: computed (IAPWS-95 density and cp, IAPWS 2008 viscosity, IAPWS 2011 conductivity, via CoolProp 8.1.0 PropsSI; nu = mu/density; Pr from CoolProp)
 # uncertainty: the formulations' own uncertainties are stated in the IAPWS releases and the papers cited (not re-read in this run); values are printed to 4-5 significant figures; the agreement with NIST's independent implementation (verified) is to every printed digit

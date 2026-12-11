@@ -8,6 +8,8 @@ repository accepted manuscript (PDF page index 6, manuscript p. 7).
 Writes poelma2014_fig2b_pillar_force_displacement.csv next to this script.
 Run 10 forest-mechanics helper, 2026-12-11.
 """
+import sys
+sys.dont_write_bytecode = True
 import csv, importlib.util, math, sys
 from pathlib import Path
 import numpy as np

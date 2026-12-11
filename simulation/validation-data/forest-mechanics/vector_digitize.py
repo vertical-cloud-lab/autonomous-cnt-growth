@@ -67,6 +67,8 @@ def axis_calibration(page, box):
         return pairs
     py, px = match(ty, ylab), match(tx, xlab)
     def fit(pairs):
+        if len(pairs) < 2:          # axis without its own labels (e.g. a shared x axis)
+            return None, float("nan"), len(pairs)
         p = np.array(pairs)
         A = np.vstack([p[:, 0], np.ones(len(p))]).T
         coef, *_ = np.linalg.lstsq(A, p[:, 1], rcond=None)

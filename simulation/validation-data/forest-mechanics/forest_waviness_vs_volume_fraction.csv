@@ -1,0 +1,29 @@
+# dataset: forest_waviness_vs_volume_fraction
+# title: CNT waviness ratio w (and tortuosity) of aligned MWCNT arrays against CNT volume fraction Vf, measured from SEM and fitted, with the best-fit CNT shear modulus that reproduces measured array moduli
+# serves: Run 9 (mesoscale mesocnt compression: waviness to impose at a given density, and the stiffness knock-down it implies); Run 6 (forest mechanics FEA: why the homogenized modulus is orders of magnitude below the rule of mixtures)
+# source: multiple (per row)
+# doi: per row
+# location: per row
+# access: per row
+# extraction: per row
+# uncertainty: w values carry the +/- given by the source (standard error of the mean over about 30 CNTs per Vf); computed rows inherit the fit (R2 = 0.9996 for the mean); the source notes w is from 2D SEM projections corrected for the hidden direction (ESI, not read)
+# verified: Run 10 forest-mechanics helper, 2026-12-11: full text of Stein et al. 2015 read (MIT Open Access Articles copy of the published version, CC BY 3.0); eq. (1a) coefficients checked to reproduce the stated w of 0.2 at Vf 1 % and 0.1 at Vf 20 % and w = 0 at the maximum Vf of 83.45 %
+# conditions: as-grown aligned MWCNT arrays (Wardle group, thermal CVD with C2H4 on Fe/Al2O3, about 1 vol.% as grown) densified mechanically (biaxially) to about 20 vol.%; w = a / lambda for a sinusoid (amplitude over wavelength)
+# notes: Vf in percent; computed rows use mu_w(Vf) = a1 Vf^b1 + c1 with a1 = -0.04967, b1 = 0.3646, c1 = 0.2489 (eq. 1a, p. 19428); the tortuosity rows are values the paper quotes from Lee et al., APL 106, 053110 (2015) (its ref. 32), not re-read here
+# use: Run 9 can draw CNT waviness for a target density from these rows (as-grown forests near 1 vol.% have w about 0.2); with mass density rho = Vf x rho_CNT (about 1.6-2.1 g/cm3 for MWCNT walls including the hollow core, agent note) 1 vol.% is about 0.02 g/cm3. Stein et al. reproduce the measured E(Vf) of Cebeci et al. 2014 (their ref. 12, closed here) only with a CNT shear modulus G = 0.9 +/- 0.3 GPa
+# units: source_key=-; doi=-; location=-; access=-; extraction=-; quantity=-; volume_fraction_pct=percent; value=-; value_sd=-; notes=-
+source_key,doi,location,access,extraction,quantity,volume_fraction_pct,value,value_sd,notes
+Stein2015,10.1039/c5nr06436h,p. 19428 text and Fig. 3b,"oa (MIT Open Access Articles, published version, CC BY 3.0, hdl 1721.1/101916)",text-transcribed,waviness ratio w (mean),1,0.2,0.02,as-grown arrays
+Stein2015,10.1039/c5nr06436h,p. 19428 text and Fig. 3b,"oa (MIT Open Access Articles, published version, CC BY 3.0, hdl 1721.1/101916)",text-transcribed,waviness ratio w (mean),20,0.1,0.01,densified arrays; w falls by about 50 % from 1 to 20 vol.%
+Stein2015,10.1039/c5nr06436h,"p. 19428 text (quoting its ref. 32, Lee et al. 2015)","oa (MIT Open Access Articles, published version, CC BY 3.0, hdl 1721.1/101916)",text-transcribed,tortuosity L_cnt/H,3,1.2,,as-grown; the paper equates it to w about 0.15
+Stein2015,10.1039/c5nr06436h,"p. 19428 text (quoting its ref. 32, Lee et al. 2015)","oa (MIT Open Access Articles, published version, CC BY 3.0, hdl 1721.1/101916)",text-transcribed,tortuosity L_cnt/H,20,1.06,,densified 6x; the paper equates it to w about 0.08
+Stein2015,10.1039/c5nr06436h,p. 19429 text and Fig. 4c,"oa (MIT Open Access Articles, published version, CC BY 3.0, hdl 1721.1/101916)",text-transcribed,best-fit CNT shear modulus G (GPa) reproducing measured array E(Vf),,0.9,0.3,value in GPa; with intrinsic Y = 1 TPa; shear and torsion give at least 98 % of the compliance of wavy CNTs at w >= 0.05
+Stein2015,10.1039/c5nr06436h,"p. 19429 text (describing its ref. 12, Cebeci et al. 2014)","oa (MIT Open Access Articles, published version, CC BY 3.0, hdl 1721.1/101916)",text-transcribed,"array modulus E at Vf = 1 % (MPa), starting point of the ref. 12 model",1,4,,"approximate (the text gives 'E(Vf = 1%) ~ 4 MPa'); measured by spherical and Berkovich nanoindentation in ref. 12 (closed, not read)"
+Stein2015,10.1039/c5nr06436h,p. 19428 eq. (1a),"oa (MIT Open Access Articles, published version, CC BY 3.0, hdl 1721.1/101916)",computed,"waviness ratio w (mean), from the fit",1,0.1992,,computed from eq. (1a)
+Stein2015,10.1039/c5nr06436h,p. 19428 eq. (1a),"oa (MIT Open Access Articles, published version, CC BY 3.0, hdl 1721.1/101916)",computed,"waviness ratio w (mean), from the fit",2,0.1849,,computed from eq. (1a)
+Stein2015,10.1039/c5nr06436h,p. 19428 eq. (1a),"oa (MIT Open Access Articles, published version, CC BY 3.0, hdl 1721.1/101916)",computed,"waviness ratio w (mean), from the fit",3,0.1748,,computed from eq. (1a)
+Stein2015,10.1039/c5nr06436h,p. 19428 eq. (1a),"oa (MIT Open Access Articles, published version, CC BY 3.0, hdl 1721.1/101916)",computed,"waviness ratio w (mean), from the fit",5,0.1596,,computed from eq. (1a)
+Stein2015,10.1039/c5nr06436h,p. 19428 eq. (1a),"oa (MIT Open Access Articles, published version, CC BY 3.0, hdl 1721.1/101916)",computed,"waviness ratio w (mean), from the fit",10,0.1339,,computed from eq. (1a)
+Stein2015,10.1039/c5nr06436h,p. 19428 eq. (1a),"oa (MIT Open Access Articles, published version, CC BY 3.0, hdl 1721.1/101916)",computed,"waviness ratio w (mean), from the fit",20,0.1008,,computed from eq. (1a)
+Stein2015,10.1039/c5nr06436h,p. 19428 eq. (1a),"oa (MIT Open Access Articles, published version, CC BY 3.0, hdl 1721.1/101916)",computed,"waviness ratio w (mean), from the fit",30,0.0772,,computed from eq. (1a)
+Stein2015,10.1039/c5nr06436h,p. 19428 eq. (1a),"oa (MIT Open Access Articles, published version, CC BY 3.0, hdl 1721.1/101916)",computed,"waviness ratio w (mean), from the fit",40,0.0583,,computed from eq. (1a)

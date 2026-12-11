@@ -10,6 +10,8 @@ Writes, next to this script:
 PDF page indices (0-based): Fig. S4/S5 on index 7 (SI p. 8), Fig. S9 on index 14 (SI p. 15).
 Run 10 forest-mechanics helper, 2026-12-11.
 """
+import sys
+sys.dont_write_bytecode = True
 import csv, importlib.util, sys
 from pathlib import Path
 import numpy as np

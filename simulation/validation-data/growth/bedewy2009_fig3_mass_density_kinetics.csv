@@ -1,0 +1,27 @@
+# dataset: bedewy2009_fig3_mass_density_kinetics
+# title: Forest mass per unit area, height, differential mass density and CNT number density vs growth time (ex situ, hot-wall tube furnace, C2H4/H2/He on Fe/Al2O3, 775 C)
+# serves: Run 9 (population and collective growth-termination models: density decay before termination); Run 7 (forest density)
+# source: M. Bedewy, E. R. Meshot, H. Guo, E. A. Verploegen, W. Lu, A. J. Hart, "Collective mechanism for the evolution and self-termination of vertically aligned carbon nanotube growth", J. Phys. Chem. C 113, 20576-20582 (2009)
+# doi: 10.1021/jp904152v
+# access: oa (authors' copy with supporting information posted on the Hart group website, mechanosynthesis.mit.edu/journals/041_bedewy_09_densitydecay.pdf, read from the Internet Archive snapshot of 2015-09-23 because the live link now returns 404)
+# location: Fig. 3A and 3B, p. 20579; text p. 20579 (Eqs. 3-4; steady density about 24 ug/mm3 for about 15 min, then about 3 ug/mm3; termination at t = 25 min)
+# extraction: digitized-raster (embedded figure image 815 x 1358 px; axes calibrated on the axis lines and grid lines; '+' and 'x' markers located as black and dark-blue blobs at the plotted times; script digitize_bedewy2009.py)
+# uncertainty: calibration from axis lines and grid lines (pixel = 0.057 min and 0.0469 ug/mm2 in A; 0.058 min and 0.0846 ug/mm3 in B); marker centers +/-1.5 px; the B '+' markers at 17.5 and 22.5 min are half hidden under the 'x' markers, so those two mass densities read about 0.3-0.5 ug/mm3 low; each point is an average of three forests but the figure has no error bars
+# verified: Run 10 growth helper, 2026-12-11: full text and SI read; digitized stage I-II mass density 22.8-25.0 ug/mm3 vs text about 24; stage III 2.4 (partly hidden marker) vs text about 3; maximum height 0.64 mm vs text about 600 um; termination at 25 min as stated
+# conditions: hot-wall horizontal quartz tube furnace (Thermo-Fisher Mini-Mite, 22 mm ID, 12 in. heated length), 775 C, 1 atm; 1/10 nm Fe/Al2O3 (e-beam) on thermally oxidized Si(100); anneal in H2/He 400/100 sccm, growth in C2H4/H2/He 100/400/100 sccm for t = 2.5-30 min (SI Fig. S1); mass by weighing the substrate before and after (0.01 mg balance), height by SEM/laser; each point an average of three 5 x 5 mm forests from the same furnace position (p. 20578)
+# units: panel=-; time_min=min; mass_per_area_ug_per_mm2=ug/mm2; height_mm=mm; mass_density_ug_per_mm3=ug/mm3; number_density_axis_1e9_per_cm2=1e9/cm2; number_density_eq4_per_cm2=1/cm2
+# notes: A rows are cumulative values at each growth time; B rows are differential values between consecutive growth times, plotted at the interval midpoints. number_density_axis_1e9_per_cm2 is read on the right axis as labeled (x1e9 cm-2). number_density_eq4_per_cm2 (agent-derived) recomputes it from the digitized mass density with the paper's Eq. 4 (rho = 2.2 g/cm3, do = 11 nm, di = 6 nm): it is 10x the axis reading, and the text's 'about 1.7 x 10^9 CNTs/cm2' at the stage III-IV transition matches the Eq. 4 value (1.8e9), not the axis (0.18e9), so the axis label is probably off by 10x. Use the Eq. 4 column. 1 ug/mm3 = 0.001 g/cm3.
+# use: the decay of the growing-CNT density by about 10x (stage III) about 10 min before abrupt termination, while the height keeps rising nearly linearly; validates population models that predict mass (Gompertz-like) vs height kinetics.
+panel,time_min,mass_per_area_ug_per_mm2,height_mm,mass_density_ug_per_mm3,number_density_axis_1e9_per_cm2,number_density_eq4_per_cm2
+A,0,0.000,0.0012,,,
+A,2.5,1.503,0.0818,,,
+A,7.5,4.323,0.2278,,,
+A,15,8.974,0.3626,,,
+A,20,9.334,0.5082,,,
+A,25,9.678,0.6432,,,
+A,30,10.011,0.6246,,,
+B,1.25,,,24.09,1.6427,1.641e+10
+B,5,,,22.76,1.5494,1.550e+10
+B,11.25,,,25.00,1.7025,1.702e+10
+B,17.5,,,2.40,0.1783,1.637e+09
+B,22.5,,,2.40,0.1773,1.634e+09

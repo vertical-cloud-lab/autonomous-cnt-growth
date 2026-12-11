@@ -1,0 +1,48 @@
+# dataset: Nessim2011_pah_vs_preheat
+# title: Partial pressures of ten PAHs (naphthalene to chrysene) in the furnace exhaust vs gas preheat temperature, integrated over a 15 min growth (C2H4/H2/Ar 150/400/200 sccm, 1 atm, growth zone at 475 C)
+# serves: Run 3 (gas-phase chemistry: PAH growth in a mechanism); Run 7 (pyrolytic carbon and soot precursors)
+# source: G. D. Nessim, M. Seita, D. L. Plata, K. P. O'Brien, A. J. Hart, E. R. Meshot, C. M. Reddy, P. M. Gschwend, C. V. Thompson, Precursor gas chemistry determines the crystallinity of carbon nanotubes synthesized at low temperature, Carbon 49, 804-810 (2011)
+# doi: 10.1016/j.carbon.2010.10.018
+# access: oa (author-hosted copy linked from the MIT Mechanosynthesis Group publications page, mechanosynthesis.mit.edu/publications-2008-2012); the VOC chart is also Fig. 9.4 of Nessim's open MIT thesis (hdl 1721.1/53249)
+# location: Fig. 3 bottom chart (p. 808, PDF p. 5); methods Sec. 2.1 (p. 806); results Sec. 3.1 (p. 807); also thesis Fig. 9.6 (p. 206)
+# extraction: digitized-raster with digitize_Nessim2011.py: log y axis calibrated on 7 decade marks (60.6 px/decade, residual 0.005 decade); x on 7 ticks 710-770 C (4.76 px/C) and the 20/22/24 C marks of the broken axis; markers classified by legend color and shape
+# uncertainty: reading +/-0.02 decade for clean markers (u_log10); the paper states a PAH detection limit of 0.1 parts per trillion by volume (1e-13 atm) and recoveries checked with deuterated standards; no other uncertainty is given
+# verified: Run 10 (fork B), 2026-12-11: full text read; consistent with the text (p. 807): phenanthrene and anthracene highest near 750 C (digitized phenanthrene 9.0e-9 at both 730 and 750 C, anthracene 2.1e-9 at 750 C), naphthalene, pyrene and fluoranthene highest at 770 C, chrysene and benz[a]anthracene seen only at 770 C
+# conditions: three-zone atmospheric-pressure tube furnace (Lindberg Blue; fused-silica tube 22 mm ID per Nessim's thesis p. 142); zones 1-2 preheat the gas (setpoint = built-in furnace thermocouple), zone 3 (growth zone) at Ts = 475 C with catalyst-coated samples (Fe 2 nm on Ta 30 nm / Cu 200 nm / Ta 5 nm on oxidized Si) in place; Ar 200 + C2H4 150 + H2 400 sccm (inlet mole fractions 0.267/0.200/0.533), about 1 atm; gas samples collected on a different day from the growth runs, same temperatures and procedure (p. 806). PAHs concentrated on two polyurethane foam filters in place for the whole growth period (integrated signal), extracted (accelerated solvent extraction, dichloromethane/methanol 90:10) and analyzed by GC-MS with deuterated standards
+# notes: 22 C is the no-preheat case; its naphthalene and acenaphthylene are probably background (the Meshot et al. 2009 paper calls them ambient pollutants present in the untreated gas). Acenaphthene above 22 C is hidden behind the fluorene markers and was not digitized (the thesis text says acenaphthene and fluorene stayed nearly constant above 710 C). The partial pressure is the time average over the growth run, so it is not directly comparable to the 24 s VOC canister samples.
+# use: Order-of-magnitude check for a mechanism's PAH growth in the preheater: total PAH about 1e-6 atm at 710-750 C and about 3e-6 atm at 770 C, dominated by naphthalene and acenaphthylene; four-ring PAHs near 1e-10 atm. Useful to test whether a mechanism (CRECK, ABF, Norinaga) overpredicts soot precursors at these mild conditions.
+# units: preheat_C=C; preheat_on=-; species=-; p_atm=atm; log10_p=-; u_log10=-; confidence=-; how=-
+preheat_C,preheat_on,species,p_atm,log10_p,u_log10,confidence,how
+22,0,naphthalene,0.00000092,-6.036,0.04,medium,auto (partly hidden by acenaphthylene)
+710,1,naphthalene,0.000000168,-6.774,0.02,high,auto
+730,1,naphthalene,0.000000212,-6.673,0.02,high,auto
+750,1,naphthalene,0.000000603,-6.219,0.02,high,auto
+770,1,naphthalene,0.00000214,-5.67,0.02,high,auto
+22,0,acenaphthylene,0.000000654,-6.185,0.02,high,auto
+710,1,acenaphthylene,0.000000547,-6.262,0.02,high,auto
+730,1,acenaphthylene,0.00000073,-6.137,0.02,high,auto
+750,1,acenaphthylene,0.000000334,-6.477,0.02,high,auto
+770,1,acenaphthylene,0.000000354,-6.45,0.02,high,auto
+22,0,acenaphthene,0.000000103,-6.985,0.02,high,auto
+22,0,fluorene,0.0000000665,-7.177,0.02,high,auto
+710,1,fluorene,0.00000002,-7.699,0.02,high,auto
+730,1,fluorene,0.0000000213,-7.672,0.02,high,auto
+750,1,fluorene,0.0000000172,-7.765,0.02,high,auto
+770,1,fluorene,0.0000000174,-7.76,0.02,high,auto
+22,0,phenanthrene,0.00000000363,-8.44,0.02,high,auto
+710,1,phenanthrene,0.00000000734,-8.134,0.02,high,auto
+730,1,phenanthrene,0.00000000904,-8.044,0.02,high,auto
+750,1,phenanthrene,0.00000000898,-8.047,0.02,high,auto
+770,1,phenanthrene,0.00000000573,-8.242,0.02,high,auto
+22,0,anthracene,0.000000000831,-9.08,0.02,high,auto
+710,1,anthracene,0.00000000136,-8.866,0.02,high,auto
+730,1,anthracene,0.00000000176,-8.755,0.02,high,auto
+750,1,anthracene,0.00000000215,-8.668,0.02,high,auto
+770,1,anthracene,0.00000000108,-8.968,0.02,high,auto
+730,1,pyrene,0.0000000000634,-10.198,0.02,high,auto
+750,1,pyrene,0.00000000024,-9.62,0.02,high,auto
+770,1,pyrene,0.000000000378,-9.422,0.02,high,auto
+750,1,fluoranthene,0.00000000017,-9.771,0.02,high,auto
+770,1,fluoranthene,0.000000000198,-9.703,0.02,high,auto
+770,1,benz[a]anthracene,0.000000000114,-9.942,0.02,high,auto
+770,1,chrysene,0.0000000000796,-10.099,0.02,high,auto

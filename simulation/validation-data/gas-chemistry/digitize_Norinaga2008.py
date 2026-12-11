@@ -215,3 +215,68 @@ with open(os.path.join(outdir, "norinaga2008_fig2_raw.csv"), "w", newline="") as
         for z in sorted(prof[Ti]):
             w.writerow([Ti, z, prof[Ti][z][0], prof[Ti][z][1]])
 print("Fig. 2 points:", sum(len(v) for v in prof.values()), {k: len(v) for k, v in sorted(prof.items())})
+
+# ---------- Fig. 8 (minor products of ethylene pyrolysis, three log panels) ----------
+im8 = page_image(8, 0)
+H8, S8, V8 = hsv(im8)
+S8 = np.where(V8 > 0, S8, 0.0)
+FX0_8, FX1_8 = 74.0, 348.0        # 1000 and 1400 K
+pan = {"upper": (5, 207, -1, -4), "middle": (223, 425, -2, -5), "bottom": (442, 643, -2, -6)}
+# frame rows found as the darkest long rows; dashed decade lines checked at 72/140 (upper), 492/543 (bottom)
+spmap = {("upper", "green"): "C4H4", ("upper", "black"): "C3H6", ("upper", "blue"): "propadiene (H2CCCH2)",
+         ("upper", "pink"): "propyne (HCCCH3)", ("middle", "green"): "styrene", ("middle", "pink"): "toluene",
+         ("middle", "black"): "phenylacetylene", ("bottom", "blue"): "indene", ("bottom", "pink"): "naphthalene",
+         ("bottom", "green"): "acenaphthylene", ("bottom", "black"): "biphenyl"}
+m8 = {"green": ("filled", (H8 >= 55) & (H8 < 110) & (S8 > 0.35) & (V8 > 0.4)),
+      "black": ("filled", V8 < 0.3),
+      "blue": ("filled", (H8 >= 200) & (H8 < 250) & (S8 > 0.35) & (V8 > 0.2)),
+      "pink": ("open", (H8 >= 300) & (H8 < 350) & (S8 > 0.2) & (V8 > 0.5))}
+nominal = [1073, 1123, 1173, 1223, 1273, 1323, 1373]
+rows8 = []
+for pn, (py0, py1, lt, lb) in pan.items():
+    inside = np.zeros(V8.shape, bool); inside[py0 + 2:py1 - 1, int(FX0_8) + 2:int(FX1_8) - 1] = True
+    for cn, (kind, m) in m8.items():
+        if (pn, cn) not in spmap:
+            continue
+        m = m & inside
+        cand = []
+        if kind == "filled":
+            o = ndi.binary_opening(m, structure=np.ones((4, 4)))
+            lab, n = ndi.label(o)
+            for i in range(1, n + 1):
+                ys, xs = np.nonzero(lab == i)
+                hh, ww = ys.max() - ys.min() + 1, xs.max() - xs.min() + 1
+                if len(ys) >= 10 and hh <= 12 and ww <= 12:
+                    cand.append(((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, min(hh, ww)))
+        else:
+            cl = ndi.binary_closing(m, structure=np.ones((2, 2)))
+            holes = ndi.binary_fill_holes(cl) & ~cl
+            lab, n = ndi.label(holes)
+            for i in range(1, n + 1):
+                ys, xs = np.nonzero(lab == i)
+                hh, ww = ys.max() - ys.min() + 1, xs.max() - xs.min() + 1
+                if len(ys) >= 3 and hh <= 8 and ww <= 8:     # ring holes of the structure drawings are larger
+                    cand.append(((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, 9))
+        for xc, yc, sz in cand:
+            Tp = 1000 + (xc - FX0_8) / (FX1_8 - FX0_8) * 400
+            Tn = min(nominal, key=lambda t: abs(t - Tp))
+            if abs(Tn - Tp) > 4:
+                continue                                    # labels, leaders, structure drawings
+            val = 10 ** (lt - (yc - py0) / (py1 - py0) * (lt - lb))
+            note = "" if sz >= 7 else "marker partly hidden; center of the visible part"
+            rows8.append([spmap[(pn, cn)], Tn, round(Tp, 1), float("%.3g" % val), note])
+# drop the propyne label artifact at 1321 K (the 1323 K marker is the lower one, 0.0010) and add
+# markers clipped by the panel frame, read by eye on 6x crops (+/-2 px)
+rows8 = [q for q in rows8 if not (q[0].startswith("propyne") and q[1] == 1323 and q[3] > 0.0015)]
+for sp, Tn, yc, py0, py1, lt, lb in [("toluene", 1073, 422.0, 223, 425, -2, -5),
+                                      ("naphthalene", 1373, 444.0, 442, 643, -2, -6)]:
+    rows8.append([sp, Tn, float(Tn), float("%.3g" % 10 ** (lt - (yc - py0) / (py1 - py0) * (lt - lb))),
+                  "marker clipped by the panel frame; center read by eye on a 6x crop (+/-2 px)"])
+rows8.sort(key=lambda q: (q[0], q[1]))
+with open(os.path.join(outdir, "norinaga2008_fig8_raw.csv"), "w", newline="") as fh:
+    w = csv.writer(fh)
+    w.writerow(["species", "T_nominal_K", "T_from_pixels_K", "mole_fraction", "note"])
+    w.writerows(rows8)
+print("Fig. 8 points:", len(rows8))
+for q in rows8:
+    print(q)

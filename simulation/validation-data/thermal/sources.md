@@ -66,3 +66,15 @@ Engine or site, query or URL, date (UTC), result (HTTP status or hits), what was
 | 2026-12-11 05:47 | WebSearch + everyspec.com | MIL-HDBK-5J pdf; download.php?spec=MIL_HDBK_5J.139.pdf | 200, 70.9 MB, 1733 pp. | Sec. 3.6.2 (6061): Table 3.6.2.0(b2), Figs. 3.6.2.0, 3.6.2.2.1(b), 3.6.2.2.4 |
 | 2026-12-11 05:52 | curl (cathode.com) | temp.htm (HeatWave temperature controllers) | 200 | no numeric ramp limit for HeatWave heaters; controllers have programmable ramps and soft start (noted in README) |
 | 2026-12-11 05:53 | curl (viton.com) | https://www.viton.com/en/-/media/files/viton/viton-selection-guide.pdf | 200, same MD5 as the materials helper's copy | Viton heat limits (204 C indefinite in air aging; 3,000 h at 232 C to 48 h at 316 C) |
+| 2026-12-11 05:52 | WebSearch (fork B) | total hemispherical emissivity oxidized copper ...; emissivity table pdf infrared thermometer manufacturer ... | 10 and 19 hits | leads: Sandia SAND2018-13271, SAND84-0237, NASA NTRS 19980228304, Optris table |
+| 2026-12-11 05:52 | publications.vtt.fi (curl) | https://publications.vtt.fi/pdf/tiedotteet/2005/T2299.pdf | 200 | 304 stainless emissivity (Tables 3-4; Figs. 33-34 vector-extracted) |
+| 2026-12-11 05:52 | omega.com (curl) | https://www.omega.com/en-us/resources/emissivity-of-common-materials | 403 | none |
+| 2026-12-11 05:53 | sandia.gov; osti.gov (curl) | publication page; https://www.osti.gov/servlets/purl/1483461 (first try truncated over HTTP/2, re-fetched with --http1.1) | 200 | SAND2018-13271 Tables 2-3, 2-4, 3-1 |
+| 2026-12-11 05:53 | pubdocserve.sandia.gov (curl) | SAND84-0237 (total normal emittance of copper, solar furnace) | 200 (scanned) | not used: copper oxidized during the runs and the OCR of its table is unreliable |
+| 2026-12-11 05:53 | core.ac.uk (curl) | /download/225175575.pdf (Ramanathan and Yen, copper emissivity) | 403 | none |
+| 2026-12-11 05:54 | ntrs.nasa.gov (curl) | citation 19980228304 and its PDF (Wade 1959) | 200 (scanned) | 347 stainless and alumina text values, read from page images |
+| 2026-12-11 05:54 | optris.com (curl) | https://optris.com/us/technology/emissivity-table/ | 200 | stainless and copper rows (cross-check) |
+| 2026-12-11 05:56 | WebSearch (fork B) | total emittance fused silica / fused quartz NASA | 10 hits | none relevant (fused quartz emissivity left open) |
+| 2026-12-11 05:52 | MIL-HDBK-5J (local copy) | Sec. 2.7 austenitic stainless steels: Table 2.7.1.0(b), Figs. 2.7.1.0, 2.7.1.1.1(a), 2.7.1.3.4 | found by caption search (pp. 274-290 of the PDF) | room-temperature allowables, K/C/alpha(T), Fty(T), E(T) ratio -> materials_ss304_316.csv |
+| 2026-12-11 05:55 | srd.nist.gov reprint (local copy) | Ledbetter and Naimon 1974, Fig. 9 (p. 928) | raster figure | polycrystal E(T) line digitized at 600 dpi -> materials_copper_ofhc.csv |
+| 2026-12-11 05:56 | WebSearch | Ho Powell Liley; MIL-HDBK-5J; Outokumpu handbook; Special Metals 600; 6061 producer datasheets | see rows above | WebSearch used only to locate files; every number was read from the fetched file |

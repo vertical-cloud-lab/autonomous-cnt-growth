@@ -1,0 +1,31 @@
+# dataset: Norinaga2006_c2h4_pyrolysis_1173K_carbon_yields
+# title: Carbon-based product yields (CH4, C2, C3, C4, benzene, other aromatics, pyrolytic carbon) and volume expansion vs residence time in pure-ethylene pyrolysis at 900 C (1173 K) and 2-15 kPa, flow reactor with a honeycomb deposition space (tabulated)
+# serves: Run 3 (ethylene pyrolysis vs residence time and pressure; carbon balance); Run 7 (pyrolytic carbon yield and aromatics as carbon precursors); Run 2 (residence-time definitions and volume expansion)
+# source: K. Norinaga, O. Deutschmann, K. J. Huettinger, "Analysis of gas phase compounds in chemical vapor deposition of carbon from light hydrocarbons", Carbon 44, 1790-1800 (2006)
+# doi: 10.1016/j.carbon.2005.12.050
+# location: Table 1 (tau, epsilon, tau_eff) and Table 2 (yields), p. 1794-1795; definitions Eqs. 1-4, p. 1791-1792; reactor p. 1791
+# access: oa (authors' copy formerly posted on the KIT ITCP Deutschmann group website, retrieved from its Internet Archive snapshot of 2016-08-09; the journal version is closed)
+# extraction: table-transcribed (ethylene rows of Tables 1 and 2; acetylene and propylene rows of the same tables not transcribed)
+# uncertainty: source states relative errors of the yields generally within +/-5 % (gaseous products) and +/-20 % (condensing products) (p. 1792); PyC yields were calculated from deposit weights measured in an earlier study (ref. 82), not in these runs
+# verified: Run 10 (gas-chemistry helper A), 2026-12-11: full text read (pp. 1790-1800); every row's species yields add up to the stated total within 0.2 %; agent-derived mole fractions x = Y * 2 / (n_C * epsilon) for CH4 and benzene agree with the separately digitized Norinaga2007 Fig. 8 points within -9 % to +13 % (median ratio 1.00, 32 comparisons)
+# conditions: pure ethylene (purity > 99.4 %, no diluent), 900 C (deposition space within +/-2 K of the target), total pressure 2, 4, 8 or 15 kPa; vertical reactor 440 mm long, 8 mm i.d. inlet and outlet tubes with conical nozzles, deposition space 22 mm i.d. x 40 mm alumina tube filled with a cordierite honeycomb (400 channels per square inch), surface-to-volume ratio of the deposition space 3.2 /mm; tau = V_R / v_u (free volume of the deposition space over upstream volumetric flow at temperature and pressure); epsilon = outlet / inlet volumetric flow at ambient conditions (water displacement); tau_eff = tau / epsilon; the authors say tau and tau_eff bracket the real residence time
+# notes: C2 lumps ethylene (unconverted) with the other C2 products, as in the source; C3, C4 likewise lumped; AHs = aromatic hydrocarbons other than benzene; PyC = pyrolytic carbon deposited on the substrate (honeycomb). The full per-species yields are in the paper's Supplementary data (not available here). The carbon balance is less complete for ethylene at low pressure and long times; the authors suspect ethylene polymerization products (p. 1795).
+# use: Run 3: same modeling setup as Norinaga2007_c2h4_pyrolysis_1173K_vs_time_pressure (isothermal 1173 K, stated pressure, feed 0.994 C2H4 / 0.002 CH4 / 0.004 C2H6); compare C1-based yields or convert to mole fractions with epsilon. Run 7: PyC yield is 0.7-2.5 % of the inlet carbon here on a high-S/V honeycomb, i.e. homogeneous products dominate at these low pressures.
+# units: pressure_kPa=kPa; tau_s=s; epsilon=-; tau_eff_s=s; Y_CH4_pctC=%; Y_C2_pctC=%; Y_C3_pctC=%; Y_C4_pctC=%; Y_benzene_pctC=%; Y_AHs_pctC=%; Y_PyC_pctC=%; Y_total_pctC=%
+pressure_kPa,tau_s,epsilon,tau_eff_s,Y_CH4_pctC,Y_C2_pctC,Y_C3_pctC,Y_C4_pctC,Y_benzene_pctC,Y_AHs_pctC,Y_PyC_pctC,Y_total_pctC
+2,0.25,1.00,0.25,0.44,88.9,0.3,3.9,0.4,0.1,1.6,95.7
+2,0.50,1.02,0.49,0.77,82.4,0.4,4.3,1.1,0.3,1.9,91.2
+2,0.75,1.05,0.71,1.01,76.5,0.5,4.3,1.7,0.4,2.2,86.7
+2,1.00,1.09,0.92,1.28,74.2,0.5,4.4,2.2,1.1,2.5,86.1
+4,0.25,1.02,0.24,0.42,87.5,0.6,6.1,0.7,0.4,1.1,96.8
+4,0.50,1.03,0.48,0.88,80.2,0.8,6.4,1.5,1.1,1.3,92.1
+4,0.75,1.07,0.70,1.16,74.4,0.8,6.1,2.7,1.9,1.6,88.7
+4,1.00,1.11,0.90,1.57,71.5,0.7,5.4,2.9,2.6,1.9,86.6
+8,0.25,1.06,0.24,0.88,88.3,0.8,5.6,0.9,0.4,0.9,97.7
+8,0.50,1.05,0.47,1.75,78.8,1.0,7.0,2.0,1.2,1.1,92.8
+8,0.75,1.05,0.71,2.47,72.1,0.9,6.2,3.9,3.1,1.3,90.1
+8,1.00,1.05,0.95,3.25,67.7,0.9,5.8,7.0,4.9,1.5,91.1
+15,0.25,1.06,0.24,1.51,84.3,1.2,7.7,2.5,0.9,0.7,99.0
+15,0.50,1.08,0.46,2.77,74.8,1.1,6.6,5.1,2.2,0.9,93.5
+15,0.75,1.09,0.69,3.87,68.8,1.1,6.0,8.3,3.7,1.1,92.8
+15,1.00,1.08,0.93,4.67,63.1,1.0,5.4,14.2,6.3,1.4,95.9

@@ -137,7 +137,8 @@ def main() -> int:
     for p in files:
         e, info = check(p, refs)
         all_errs += e
-        infos.append(info)
+        if not e:  # the index lists only passing datasets (failing ones are held back from a push)
+            infos.append(info)
     for e in all_errs:
         print("FAIL", e)
     if a.index:
@@ -146,7 +147,8 @@ def main() -> int:
             w.writeheader()
             w.writerows(infos)
         write_readme_table(infos)
-    print(f"{len(files)} datasets, {sum(i['rows'] for i in infos)} rows, {len(all_errs)} errors")
+    print(f"{len(files)} datasets, {len(infos)} passing ({sum(i['rows'] for i in infos)} rows), "
+          f"{len(all_errs)} errors")
     return 1 if all_errs else 0
 
 

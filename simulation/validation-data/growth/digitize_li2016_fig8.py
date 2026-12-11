@@ -160,10 +160,10 @@ def main():
             "# title: CNT forest growth rate (linear fit, first 20 min) vs moisture level during growth (C2H4/H2/He, Fe/Al2O3, 775 C, 1 atm)",
             "# serves: Run 9 (water dependence of growth rate); Run 2 and Run 3 (water as a growth input)",
         ] + common + [
-            "# location: Fig. 8c, PDF p. 9; text PDF p. 10",
+            "# location: Fig. 8c, PDF p. 9; text PDF p. 9",
             "# extraction: digitized-raster (embedded 1381x1048 px figure image; axes fitted through labeled major ticks, max residual below 0.5 % of span; black square marker centroids; script digitize_li2016_fig8.py)",
             "# uncertainty: +/-0.1 um/min and +/-1.5 ppm reading; the <15 ppm point is plotted at about 15 ppm; source gives no error bars",
-            "# verified: Run 10 growth helper (Fork B), 2026-12-11: full text read; relative gains computed from the digitized rates (about 30 %, 9 % and 6 %) match the stated 30 %, 8.6 % and 5.6 % (text PDF p. 10)",
+            "# verified: Run 10 growth helper (Fork B), 2026-12-11: full text read; relative gains computed from the digitized rates (29.6 %, 8.6 % and 5.6 %) match the stated 30 %, 8.6 % and 5.6 % (text PDF p. 9)",
             cond,
             "# units: moisture_ppm=ppm; growth_rate_um_per_min=um/min",
             "moisture_ppm,growth_rate_um_per_min",
