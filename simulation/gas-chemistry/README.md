@@ -491,6 +491,9 @@ wall brackets as the model-input spread. Two of the eight tube samples and the h
   (under a tenth of CRECK).
 - All values are 1 ppm or more where they decide, within reach of a GC-FID. The full table covers 700
   to 850 C at 1200 and 600 sccm.
+- These are plug-flow values. The radial spread in the tube (run 2's parcels, segregated limit) raises
+  the mixed exit methane at 750 C and 1200 sccm by at most 13 % with CRECK, 32 % with AramcoMech and
+  14 % with Norinaga-Deutschmann, so the threshold stands. Sample the whole flow, not one radius.
 
 ## What the in-situ gas analysis should watch
 
@@ -630,7 +633,9 @@ cd ../../.. && python .claude/skills/provenance/scripts/manifest.py check simula
   would test the stirred-cell reading.
 - The thermal blocks inside the tube are not modeled.
 - The benzene underprediction at 710 to 770 C (all mechanisms) is unexplained. Deposition and wall
-  chemistry in Nessim's tube are candidates.
+  chemistry in Nessim's tube are candidates. The radial spread is unlikely to explain it: in this
+  instrument's tube at 1.5 to 5 s near the set point (run 2's parcels, 200 to 600 sccm), it adds at most 15 % to the
+  mixed benzene, against the factor of 2.5 to 17 missing in Nessim's similar tube.
 - Edison: the queries are in `edison/`; rerun when the API key works.
 - Literature: Google Scholar showed a captcha through the Pi, so it was not used. ScienceDirect blocked
   Norinaga 2009 and Ruiz 2007. Searches and access are in [`literature/sources.md`](literature/sources.md)
