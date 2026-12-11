@@ -29,11 +29,13 @@ runs the production array. Nothing here has run on ORC yet.
 On the runner, the punch loading turned out to be rate-dominated
 ([`../../mesoscale/out/forest/rate_series.png`](../../mesoscale/out/forest/rate_series.png)). On one
 4 × 4 forest, 200 nm tall, the peak stress was 1.67 MPa with 10 ps Langevin damping at 5 m/s, 0.80 MPa
-with 600 ps damping and 0.22 MPa at a quarter of the speed. A 200 nm (10,10) tube's lowest bending mode
+with 600 ps damping and 0.24 MPa at a quarter of the speed. A 200 nm (10,10) tube's lowest bending mode
 has a 7.7 ns period; 10 ps damping makes it relax in about 150 ns, so a 6 ns load never lets the tubes
 bend out of the way. At near-critical damping (100 nm tubes, 150 ps), the mean stress over 1 to 2 %
-strain reaches 4 % of its extrapolated quasi-static value (0.103 MPa) at 0.125 m/s, while the peak
-needs about 0.035 m/s for 10 %. Relaxation times grow as the height squared. The old plan (1 µm
+strain comes within 4 % of its extrapolated quasi-static value (0.103 MPa) at 0.125 m/s (16 ns to 2 %),
+and a 64 ns case held out of the fit matched the extrapolation to 0.04 % (0.7 % above quasi-static).
+The peak is a poor measure at slow rates: the overshoot disappears and it becomes the stress at 2 %.
+Relaxation times should grow as the height squared. The old plan (1 µm
 forests, 20 ns per load) would have been rate-dominated, so phase 1 measures the convergence on the
 production forest size before phase 2 spends the bulk of the hours.
 
