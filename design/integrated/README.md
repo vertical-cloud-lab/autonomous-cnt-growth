@@ -7,7 +7,8 @@ script imports the subsystem's `build()` and parameters at run time. Units are m
 | File | What it does | Output |
 |---|---|---|
 | [`check_interfaces.py`](check_interfaces.py) | 14 interface checks between the subsystems (carrier, transfer, heights, windows, ports, rooms, interlocks, data keys, purge volume, the at-line place); known open items do not fail the run, new failures do; `--plant-fault` must exit 1. `check_all.py` runs it | [`out/interfaces.json`](out/interfaces.json); explained in [`docs/interfaces.md`](../../docs/interfaces.md) |
-| [`animate_assembly.py`](animate_assembly.py) | Checks the motion, then renders the animated assembly: the growth module's 19 steps; the cell (camera train on its post stack, at-line station, DMA 850 option, safety and control panel, 1179F gas cabinet) with the robot's planned path and the Hand-E's real finger pair; the exploded instrument, with the G200X option outside the room | [`out/assembly.mp4`](out/assembly.mp4), [`out/assembly.gif`](out/assembly.gif), [`out/still_growth.png`](out/still_growth.png), [`out/still_cell.png`](out/still_cell.png), [`out/still_exploded.png`](out/still_exploded.png), [`out/motion_check.md`](out/motion_check.md) |
+| [`animate_assembly.py`](animate_assembly.py) | Checks the motion, then renders the animated assembly: an establishing shot of the finished cell; the growth module's 19 steps; the cell (camera train on its post stack, at-line station, DMA 850 option, safety and control panel, 1179F gas cabinet), each brought in after a wide shot that marks where it goes, with the robot's planned path and the Hand-E's real finger pair; the exploded instrument, with the G200X option outside the room. Every shot is planned from visibility and every frame is measured (issue 41) | [`out/assembly.mp4`](out/assembly.mp4), [`out/assembly.gif`](out/assembly.gif), [`out/still_growth.png`](out/still_growth.png), [`out/still_cell.png`](out/still_cell.png), [`out/still_exploded.png`](out/still_exploded.png), [`out/still_section.png`](out/still_section.png), [`out/still_ghost.png`](out/still_ghost.png), [`out/motion_check.md`](out/motion_check.md), [`out/visibility.md`](out/visibility.md), [`out/visibility_frames.csv`](out/visibility_frames.csv), [`out/camera_plan.json`](out/camera_plan.json) |
+| [`visibility.py`](visibility.py) | The camera planner and the visibility metric the animation uses: a depth-only second plotter with twice the field of view, surface samples per part, mates and joint points, the occluder search, framing into the free part of the frame, candidate scoring | imported by `animate_assembly.py` |
 
 ## Regenerate
 
@@ -15,8 +16,9 @@ script imports the subsystem's `build()` and parameters at run time. Units are m
 # CadQuery venv: cad-and-visualization skill (Python 3.12, cadquery 2.8.0, pyvista, trimesh, python-fcl)
 /tmp/cadvenv/bin/python design/integrated/check_interfaces.py
 /tmp/cadvenv/bin/python design/integrated/animate_assembly.py --check-only      # motion checks only (about 7 min)
-xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/integrated/animate_assembly.py --preview   # every 6th frame, 640 x 360, into /tmp
-xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/integrated/animate_assembly.py             # about 30 min on the runner (checks, then 4,000 frames)
+xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/integrated/animate_assembly.py --measure-only --out /tmp/m   # plan and measure every frame, no drawing
+xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/integrated/animate_assembly.py --preview --steps 7,8 --parts A --reuse-check   # a few steps, every 6th frame, 640 x 360, into /tmp
+CNT_VENDOR_CAD=off xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/cadvenv/bin/python design/integrated/animate_assembly.py             # the full render (see out/MANIFEST.json for its time)
 # GIF for GitHub (under 5 MB) from the MP4
 ffmpeg -i design/integrated/out/assembly.mp4 -vf "fps=5,scale=440:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" -loop 0 /tmp/assembly_raw.gif
 gifsicle -O3 --lossy=120 -o design/integrated/out/assembly.gif /tmp/assembly_raw.gif
@@ -33,6 +35,22 @@ render, not a photo, and carries the commit it was rendered from. Money captions
 and robotics shares of the parts total, the science-case request) are read from `bom/bom.csv` and
 `bom/cost.md` at run time. [`out/MANIFEST.json`](out/MANIFEST.json) records
 the commit, the commands, the package versions and each file's hash.
+
+## How each step is filmed (issue 41)
+
+The camera is planned from visibility, not placed by hand: for each step and for each fastener or small part,
+48 candidate directions are framed into the free part of the frame and scored with a depth pass (how much of the
+moving part and of its mating features is visible with every fitted part opaque, the part's on-screen size, how
+much of the joint faces the camera, how square the view is to the insertion path, elevation, and the turn from
+the current shot); the best is then checked with its ghosts and section cuts applied and replaced by the next
+best if it misses the targets. The camera moves between shots on eased paths and cross-fades only for turns over
+120 degrees. One transparency language runs through the whole video, with a key in the corner: the part being
+fitted in full color with an orange outline, what it fits to in full color, parts fitted earlier muted, anything
+in front of the action (and walls, enclosures and qty-0 options) see-through at 15 % with gray edges, and a red
+outline where a section plane cuts open the chamber or an enclosure. Every frame logs the visible share of the
+active part and of its mating features; [`out/visibility.md`](out/visibility.md) is the per-step table
+(targets: 70 % and 90 % while the joint is made) and gives the reason for every move below target. The rules
+are in the cad-and-visualization skill, section 5.1.
 
 ## What the animation assumes
 

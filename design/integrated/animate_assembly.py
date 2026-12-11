@@ -823,6 +823,7 @@ class Movie:
         self.trans, self.pts_cache, self.markers = {}, {}, {}
         self.shot, self.cam, self.meas, self.last = None, None, None, None
         self.log = []
+        self.stills = {}
         self.legend_on = False
         self.section_name = ""
 
@@ -1100,9 +1101,26 @@ class Movie:
         img, rects = self.overlay(img, title, section, panel, total, tags, labels, caption, card, show_legend)
         if card is None:
             self.measure(rects)
+            self.pick_still(img)
         if self.writer is not None:
             self.writer.append_data(img)
         return img
+
+    def pick_still(self, img):
+        """Keep the frames that best show the transparency at work: a section cut while a part goes in, and the
+        most ghosting with the part and its joint fully in view."""
+        r = self.log[-1] if self.log else None
+        if r is None or not r["window"] or r["v_part"] is None or r["v_part"] < 0.85:
+            return
+        vm = r["v_mate"] if r["v_mate"] is not None else 1.0
+        if r["cuts"] and vm >= 0.9:
+            sc = (10.0 if (r["step"], r["part"]) == ("A8", "B10") else 0.0) + r["v_part"] + vm
+            if sc > self.stills.get("still_section.png", (-1, None))[0]:
+                self.stills["still_section.png"] = (sc, img)
+        if r["ghosts"] >= 3 and vm >= 0.9:
+            sc = r["ghosts"] + r["v_part"] + vm
+            if sc > self.stills.get("still_ghost.png", (-1, None))[0]:
+                self.stills["still_ghost.png"] = (sc, img)
 
     def measure(self, rects):
         c = self.meas or {}
@@ -1201,19 +1219,20 @@ class Movie:
             rects.append((x0, y0, x0 + w, y0 + h))
             d.text((x0 + 10 * s, y0 + 6 * s), panel["head"], fill=(40, 40, 40), font=self.f_bold)
             y = y0 + 28 * s
+            idw = max([42 * s] + [d.textlength(r["id"], font=self.f_bold) + 8 * s for r in rows])  # id column
             for r in rows:
                 if r.get("hl"):
                     d.rectangle((x0 + 3 * s, y - 1 * s, x0 + w - 3 * s, y + 17 * s), fill=(255, 224, 138, 255))
                 d.text((x0 + 10 * s, y), r["id"], fill=(20, 20, 20), font=self.f_bold)
                 pr = r.get("price", "")
                 tw = d.textlength(pr, font=self.f_small)
-                room = w - 52 * s - tw - 18 * s
+                room = w - (idw + 10 * s) - tw - 18 * s
                 item = r["text"]
                 while d.textlength(item + "...", font=self.f_small) > room and len(item) > 4:
                     item = item[:-1]
                 if item != r["text"]:
                     item = item.rstrip(" ,;(") + "..."
-                d.text((x0 + 52 * s, y + 1 * s), item, fill=(40, 40, 40), font=self.f_small)
+                d.text((x0 + 10 * s + idw, y + 1 * s), item, fill=(40, 40, 40), font=self.f_small)
                 d.text((x0 + w - tw - 10 * s, y + 1 * s), pr, fill=(40, 40, 40), font=self.f_small)
                 y += 19 * s
             if panel.get("foot"):
@@ -1359,6 +1378,8 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
     size = (640, 360) if preview else (1280, 720)
     mv = Movie(L, size, preview, out, tag, measure_only)
     s_ = mv.s
+    plans = []   # one row per planned shot, for camera_plan.json
+    RENDER_STATE.update(mv=mv, plans=plans)
     tmp = Path(tempfile.mkdtemp())
     t_start = time.time()
 
@@ -1619,8 +1640,6 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
     def biggest(keys):
         return max(keys, key=lambda k: mv.actors[k]["mesh"].area)
 
-    plans = []   # one row per planned shot, for camera_plan.json
-
     def note(kind, label, shot, hide=None, cuts=None):
         az, el = shot.az_el()
         plans.append(dict(kind=kind, label=label, az=round(az, 1), el=round(el, 1), dist_mm=round(float(shot.d)),
@@ -1646,7 +1665,7 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
             mv.ctx(window=(k / n) >= APPROACH)
             mv.frame(**frame_kw_fn(mvd["cid"]), tags=[(tagk, mvd["cid"])])
         mv.ctx(phase="seated", window=True)
-        for k in range(int(0.3 * FPS)):
+        for k in range(int(0.25 * FPS)):
             mv.frame(**frame_kw_fn(mvd["cid"]), tags=[(tagk, mvd["cid"])])
 
     def run_move(mvd, frame_kw_fn, step_label, step_shot=None, step_r=None, kind="move"):
@@ -1678,8 +1697,8 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
         cur = mv.shot
         if step_shot is not None and not (small or fast):
             tries.append(step_shot)
-        if (cur is not None and cur.info.get("kind") == "close" and np.linalg.norm(cur.c - center) < 0.35 * cur.d
-                and 0.5 < max(radius, 45.0) / max(cur.info.get("r", 1.0), 1.0) < 2.0):
+        if (cur is not None and cur.info.get("kind") == "close" and np.linalg.norm(cur.c - center) < 0.5 * cur.d
+                and 0.4 < max(radius, 45.0) / max(cur.info.get("r", 1.0), 1.0) < 2.5):
             tries.append(cur)                                    # the next fastener may be in the same close view
         shot = None
         for sh in tries:
@@ -1704,7 +1723,7 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
             _, shot, roles, cuts, hide = best
             shot.info.update(kind="close", r=max(radius, 45.0))
             note("close-up", f"{step_label} {mvd['cid']} {label}", shot, hide, cuts)
-        plans.append(dict(kind=kind, label=f"{step_label} {mvd['cid']}", parts=[k.split(":", 1)[1] for k in keys],
+        plans.append(dict(kind=kind, label=f"{step_label} {mvd['cid']}", parts=[k.split(":", 1)[-1] for k in keys],
                           mates=sorted(mates), ghosted=sorted(k for k, r in roles.items() if r == "ghost"),
                           cut=sorted(cuts), shot=shot.info.get("kind", "step"),
                           hidden_by={k: round(float(v), 3) for k, v in sorted(hide.items(), key=lambda kv: -kv[1])[:8]}))
@@ -1712,7 +1731,7 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
         apply_plan(roles, cuts, max(6, int(n * FPS)))
         mv.ctx(act=keys, mates=list(mates), joint=joint, step=step_label, part=mvd["cid"], phase="camera", window=False)
         cam_to(shot, frame_kw_fn(mvd["cid"]))
-        play_move(mvd, frame_kw_fn, step_label, travel, 0.55 if size < 250 else 0.8)
+        play_move(mvd, frame_kw_fn, step_label, travel, 0.5 if size < 250 else 0.75)
         return shot
 
     stills = {}
@@ -1852,7 +1871,7 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
         mv.ctx(act=allk, mates=mates_all, joint=joint_all, step=step_label, part="all", phase="pull back", window=False)
         cam_to(cx, fkw())
         mv.ctx(phase="context")
-        for k in range(int(0.6 * FPS)):
+        for k in range(int(0.5 * FPS)):
             mv.frame(**fkw())
         mv.uncut_all()
         print(f"step {s['n']}: {len(moves)} moves, frame {mv.k}, {time.time() - t_step:.0f} s "
@@ -2286,6 +2305,7 @@ def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool =
 # The visibility table: per step and per move, over the frames in which the joint is made
 # ---------------------------------------------------------------------------------------------
 JUSTIFY = {}   # (step, part) -> why a move below target is accepted; filled after review of the table
+RENDER_STATE = {}
 
 
 def visibility_report(log: list, plans: list, out: Path, preview: bool) -> dict:
@@ -2386,7 +2406,25 @@ def main() -> int:
     ap.add_argument("--out", default="", help="output folder (default design/integrated/out, /tmp/... for previews)")
     ap.add_argument("--reuse-check", action="store_true",
                     help="partial runs only: take the motion check's result from the last full check (/tmp)")
+    ap.add_argument("--report-only", action="store_true",
+                    help="rewrite visibility.md from the committed visibility_frames.csv and camera_plan.json "
+                         "(after editing JUSTIFY), without the layout or any frame")
     a = ap.parse_args()
+    if a.report_only:
+        import json
+        out = Path(a.out) if a.out else OUT
+        log = []
+        with open(out / "visibility_frames.csv", newline="") as fh:
+            for r in csv.DictReader(fh):
+                for k in ("v_part", "v_mate", "size", "t"):
+                    r[k] = float(r[k]) if r[k] not in ("", "None") else None
+                for k in ("frame", "n_part", "n_mate", "ghosts", "cuts"):
+                    r[k] = int(float(r[k])) if r[k] not in ("", "None") else 0
+                r["window"] = r["window"] == "True"
+                log.append(r)
+        rep = visibility_report(log, json.loads((out / "camera_plan.json").read_text()), out, False)
+        print(f"visibility.md rewritten: {rep['ok']} of {rep['moves']} moves on target")
+        return 0
     t0 = time.time()
     L = Layout()
     print(f"layout: {len(L.gparts)} growth parts, {len(L.opt)} optics parts, {len(L.mparts)} at-line parts, "
@@ -2418,7 +2456,16 @@ def main() -> int:
         print("an insertion sweep failed: not rendering")
         return 1
     only = {int(x) for x in a.steps.split(",") if x.strip()} or None
-    stills, mv, plans = render(L, first_fail, a.preview, out, a.measure_only, only, a.parts)
+    try:
+        stills, mv, plans = render(L, first_fail, a.preview, out, a.measure_only, only, a.parts)
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        if RENDER_STATE.get("mv") is not None:          # keep what was measured before the error
+            visibility_report(RENDER_STATE["mv"].log, RENDER_STATE["plans"], out, a.preview)
+        return 2
+    if not a.measure_only:
+        stills.update({k: v[1] for k, v in mv.stills.items()})
     rep = visibility_report(mv.log, plans, out, a.preview)
     import imageio.v2 as imageio
     for n, img in stills.items():

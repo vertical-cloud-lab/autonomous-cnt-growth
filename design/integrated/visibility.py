@@ -132,7 +132,7 @@ def move_seconds(s0: Shot, s1: Shot) -> float:
     turn = angle_deg(s0.u, s1.u)
     zoom = abs(math.log(max(s1.d, 1.0) / max(s0.d, 1.0)))
     pan = np.linalg.norm(np.asarray(s1.c, float) - np.asarray(s0.c, float)) / max(min(s0.d, s1.d), 1.0)
-    return min(2.2, max(0.6, 0.45 + turn / 95.0 + 0.45 * zoom + 0.35 * min(pan, 2.0)))
+    return min(2.0, max(0.5, 0.35 + turn / 110.0 + 0.4 * zoom + 0.3 * min(pan, 2.0)))
 
 
 # --- surface samples ------------------------------------------------------------------------------------------
