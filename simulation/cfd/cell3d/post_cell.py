@@ -190,19 +190,24 @@ def summarize(case: Path) -> dict:
             w = q[:, 0] >= t_avg
             out["coupon_q_history_W_m2"] = {"mean": float(q[w, 1].mean()), "std": float(q[w, 1].std()),
                                             "min": float(q[w, 1].min()), "max": float(q[w, 1].max()),
-                                            "t_end_s": float(q[-1, 0])}
+                                            "t_end_s": float(q[-1, 0]),
+                                            "note": "area average over the whole coupon patch (top and sides)",
+                                            **batch_stats(q[:, 0], q[:, 1], t_avg)}
         o = series("outT", "surfaceFieldValue.dat")
         ph = series("outPhi", "surfaceFieldValue.dat")
         if o is not None and ph is not None:
             n = min(len(o), len(ph))
             w = o[:n, 0] >= t_avg
             out["outlet_T_history_K"] = {"mean": float(np.mean(o[:n][w, 1] / ph[:n][w, 1])),
-                                         "std": float(np.std(o[:n][w, 1] / ph[:n][w, 1]))}
+                                         "std": float(np.std(o[:n][w, 1] / ph[:n][w, 1])),
+                                         **batch_stats(o[:n, 0], o[:n, 1] / ph[:n, 1], t_avg)}
         pt = series("probesZ", "T")
         if pt is not None:
             w = pt[:, 0] >= t_avg
+            bs = [batch_stats(pt[:, 0], pt[:, j], t_avg) for j in range(1, pt.shape[1])]
             out["probe_T_K"] = {"mean": [round(float(x), 1) for x in pt[w, 1:].mean(axis=0)],
-                                "std": [round(float(x), 1) for x in pt[w, 1:].std(axis=0)]}
+                                "std": [round(float(x), 1) for x in pt[w, 1:].std(axis=0)],
+                                "se_batch": [round(b.get("se_batch", float("nan")), 1) for b in bs]}
         pu = series("probesZ", "U")
         if pu is not None:
             w = pu[:, 0] >= t_avg
@@ -212,6 +217,22 @@ def summarize(case: Path) -> dict:
         out["probe_locations_m"] = PROBES
     out["mean_residence_V_over_Q_s"] = None
     return out
+
+
+def batch_stats(t: np.ndarray, y: np.ndarray, t0: float, nb: int = 6) -> dict:
+    """Mean of a sampled history y(t) over t >= t0 with its statistical uncertainty: the standard error from nb
+    equal-time batch means (the batches must be longer than the plume's correlation time for this to hold) and the
+    means of the window's first and second halves (a drift check)."""
+    w = t >= t0
+    t, y = t[w], y[w]
+    if len(t) < 2 * nb:
+        return {}
+    edges = np.linspace(t[0], t[-1], nb + 1)
+    b = np.array([y[(t >= a) & (t <= c)].mean() for a, c in zip(edges[:-1], edges[1:])])
+    h = 0.5 * (t[0] + t[-1])
+    return {"mean": float(y.mean()), "std": float(y.std()), "se_batch": float(b.std(ddof=1) / np.sqrt(nb)),
+            "batches": nb, "batch_s": float(edges[1] - edges[0]),
+            "first_half": float(y[t <= h].mean()), "second_half": float(y[t > h].mean())}
 
 
 def hot_exposure(case: Path) -> dict:
@@ -490,6 +511,45 @@ def plot_lines(names: list) -> Path | None:
     return f
 
 
+def plot_step(name: str) -> Path | None:
+    """F(t) after a feed step at the tube outlet: coupon, window and exhaust, with an ideal stirred tank of the same
+    hold-up for comparison; full time and the first 10 s."""
+    f = OUT / f"step_response_{name}.csv"
+    sf = OUT / f"summary_{name}.json"
+    if not f.exists():
+        return None
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    a = np.loadtxt(f, delimiter=",", comments="#")
+    tau = json.loads(sf.read_text())["hot_exposure"]["hold_up_over_throughput_s"] if sf.exists() else None
+    pal = ["#257de0", "#f47230", "#00b894", "#f2a600"]   # validated categorical order (dataviz validator)
+    labs = ["coupon, 1.4 mm above its center", "coupon, mean over its faces", "window, mean over its face",
+            "exhaust, mass-weighted"]
+    fig, axs = plt.subplots(1, 2, figsize=(12, 4.6), constrained_layout=True)
+    for ax, tmax in zip(axs, (a[-1, 0], 10.0)):
+        for i, lab in enumerate(labs):
+            ax.plot(a[:, 0], a[:, 1 + i], color=pal[i], lw=2, label=lab)
+        if tau:
+            tt = np.linspace(0, tmax, 300)
+            ax.plot(tt, 1 - np.exp(-tt / tau), color="0.45", lw=1.2, ls="--",
+                    label=f"ideal stirred tank, hold-up {tau:.0f} s")
+        ax.axhspan(0.1, 0.9, color="0.95", lw=0)
+        ax.set_xlim(0, tmax)
+        ax.set_ylim(0, 1)
+        ax.set_xlabel("Time after the step at the tube outlet (s)")
+        ax.set_ylabel("Fraction of new feed")
+        ax.grid(color="0.88", lw=0.6)
+        ax.spines[["top", "right"]].set_visible(False)
+    axs[0].set_title("Full response (gray band: 10 to 90 %)", fontsize=11)
+    axs[1].set_title("First 10 s (REQ-304 asks for 10 to 90 % within 5 s)", fontsize=11)
+    axs[0].legend(fontsize=9, frameon=False, loc="lower right")
+    out = FIG / f"cell_step_response_{name}.png"
+    fig.savefig(out, dpi=120)
+    plt.close(fig)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("names", nargs="+")
@@ -527,6 +587,10 @@ def main():
                 print("figure", f)
     if a.plots:
         print("figure", plot_lines(a.names))
+        for nm in a.names:
+            f = plot_step(nm)
+            if f:
+                print("figure", f)
 
 
 if __name__ == "__main__":

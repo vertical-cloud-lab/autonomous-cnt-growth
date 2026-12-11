@@ -466,7 +466,7 @@ functions
 
 
 def transient(case: Path, from_time: str, t_end: float, t_avg: float, purge: float | None = None,
-              props: dict | None = None, frames: float = 0.2) -> None:
+              props: dict | None = None, frames: float = 0.2, max_co: float = 5.0) -> None:
     """Restart a case as a transient run (PIMPLE, Courant-limited time step) from the fields at from_time (time reset
     to 0), averaging U, T, p_rgh, phi and the wall heat flux from t_avg to t_end, and writing the y = 0 and x = 0 planes
     every 'frames' seconds for the animation. The steady iterations of a buoyant plume oscillate (Ra ~ 1e6 in the
@@ -487,10 +487,7 @@ def transient(case: Path, from_time: str, t_end: float, t_avg: float, purge: flo
         txt = re.sub(r"(window\s*\{)[^}]*\}", r"\1 type flowRateInletVelocity; massFlowRate constant "
                      + f"{mdot_p:.10g}" + r"; value uniform (0 0 0); }", txt, count=1)
         (z / "U").write_text(txt)
-        for fld in ("s", "hz"):
-            txt = (z / fld).read_text()
-            txt = re.sub(r"(window\s*\{)[^}]*\}", r"\1 type fixedValue; value uniform 0; }", txt, count=1)
-            (z / fld).write_text(txt)
+        danckwerts_window(case, props, mdot_p)
         m = json.loads((case / "meta.json").read_text())
         m["purge"], m["mdot_purge_kg_s"] = purge, mdot_p
         (case / "meta.json").write_text(json.dumps(m, indent=1))
@@ -501,8 +498,8 @@ stopAt endTime;
 endTime {t_end};
 deltaT 0.002;
 adjustTimeStep yes;
-maxCo 5;
-maxDeltaT 0.02;
+maxCo {max_co:g};
+maxDeltaT {0.004 * max_co:g};
 writeControl adjustableRunTime;
 writeInterval {t_end / 2};
 purgeWrite 0;
@@ -556,6 +553,38 @@ PIMPLE
 }
 relaxationFactors { equations { ".*" 1; } }
 """)
+
+
+def danckwerts_window(case: Path, props: dict, mdot_p: float) -> None:
+    """Tracer boundary condition on the purged window: zero total (advective plus diffusive) flux of tube gas (s) and
+    of hot-contacted gas (hz) through the face, the Danckwerts inlet condition, written as OpenFOAM's 'mixed' type with
+    s_b = (1 - f) s_P and f = 1 / (1 + (mu/Sc) delta / G) per face (delta: inverse distance from the face to its cell
+    center; G: purge mass flux). A fixed s = 0 would let tube gas diffuse out through the window as if the purge supply
+    absorbed it: at 1.3 mm/s the purge is diffusion-dominated at the cell scale, and that sink lost 24 % of the tube's
+    tracer in the first 200 sccm run."""
+    pm = case / "constant" / "polyMesh"
+    btxt = (pm / "boundary").read_text()
+    blk = btxt[btxt.index("\n    window\n"):]
+    n_f = int(re.search(r"nFaces\s+(\d+);", blk).group(1))
+    s_f = int(re.search(r"startFace\s+(\d+);", blk).group(1))
+    otxt = (pm / "owner").read_text()
+    m = re.search(r"\n(\d+)\s*\n\(", otxt)
+    owner = np.array(otxt[m.end(): otxt.index(")", m.end())].split(), dtype=int)[s_f: s_f + n_f]
+    if not (case / "0" / "C").exists():
+        F.run(case, "foamPostProcess -func writeCellCentres -time 0", log="C")
+    cc = F.read_internal_vector(case / "0" / "C")
+    cf = np.atleast_2d(F.read_patch_vector_centres(case / "0" / "C", "window"))
+    delta = 1.0 / np.abs(cf[:, 1] - cc[owner, 1])            # the window is the plane y = C (normal +y)
+    area = 2.839e-3              # window patch area, m2 (surfaceFieldValue header of the window average)
+    mu = np.polynomial.polynomial.polyval(T_WINDOW, props["mu"])
+    f = 1.0 / (1.0 + (mu / SC) * delta / (mdot_p / area))
+    bc = ("type mixed; refValue uniform 0; refGradient uniform 0; valueFraction "
+          + F.nonuniform_scalar(f) + "; value uniform 0;")
+    for fld in ("s", "hz"):
+        txt = (case / "0" / fld).read_text()
+        txt = re.sub(r"(window\s*\{)[^}]*\}", lambda mm: mm.group(1) + " " + bc + " }", txt, count=1)
+        (case / "0" / fld).write_text(txt)
+    print(f"window tracer BC: valueFraction {f.min():.3f} to {f.max():.3f} (mean {f.mean():.3f})")
 
 
 def zero_window_flux(case: Path, t_name: str) -> None:
@@ -624,6 +653,7 @@ def main():
     ap.add_argument("--from-time", default="", help="fields to restart from (default: latest)")
     ap.add_argument("--t-avg", type=float, default=5.0, help="start of the time average (s)")
     ap.add_argument("--frames", type=float, default=0.2, help="animation frame interval (s)")
+    ap.add_argument("--max-co", type=float, default=5.0, help="Courant limit of the transient (time-step check)")
     a = ap.parse_args()
     case = Path(a.work) / a.name
     t0 = time.time()
@@ -649,7 +679,7 @@ def main():
             ft = a.from_time or F.latest_time(case)
         props = fit_properties(COMPOSITIONS[a.comp])
         transient(case, ft, a.transient, a.t_avg, purge=a.purge if a.from_case else None, props=props,
-                  frames=a.frames)
+                  frames=a.frames, max_co=a.max_co)
         F.write(case, "system/decomposeParDict", f"numberOfSubdomains {a.np};\nmethod scotch;\n")
         for d in case.glob("processor*"):
             shutil.rmtree(d)

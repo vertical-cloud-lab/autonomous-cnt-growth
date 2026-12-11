@@ -1,0 +1,96 @@
+{
+ "method": "steady radial stress E alpha dT / (2 (1 - nu)) from the quartz inner and outer wall temperatures of the conjugate runs; E 72 GPa, alpha 0.55e-6 /K, nu 0.17; steady state only",
+ "cases": {
+  "byuA-1050sccm-750C-medium": {
+   "wall_dT_max_K": -26.88,
+   "at_x_mm": -638.1,
+   "radial_stress_MPa": 0.641,
+   "axial_gradient_max_K_per_mm": 26.59,
+   "axial_gradient_at_x_mm": -639.1
+  },
+  "byuA-1200sccm-1000C-medium": {
+   "wall_dT_max_K": -39.94,
+   "at_x_mm": -638.1,
+   "radial_stress_MPa": 0.953,
+   "axial_gradient_max_K_per_mm": 37.72,
+   "axial_gradient_at_x_mm": -639.1
+  },
+  "byuA-1200sccm-600C-medium": {
+   "wall_dT_max_K": -20.78,
+   "at_x_mm": -638.1,
+   "radial_stress_MPa": 0.496,
+   "axial_gradient_max_K_per_mm": 20.73,
+   "axial_gradient_at_x_mm": -640.1
+  },
+  "byuA-1200sccm-750C-medium": {
+   "wall_dT_max_K": -27.5,
+   "at_x_mm": -638.1,
+   "radial_stress_MPa": 0.656,
+   "axial_gradient_max_K_per_mm": 26.84,
+   "axial_gradient_at_x_mm": -639.1
+  },
+  "byuA-1200sccm-900C-medium": {
+   "wall_dT_max_K": -34.78,
+   "at_x_mm": -638.1,
+   "radial_stress_MPa": 0.83,
+   "axial_gradient_max_K_per_mm": 33.26,
+   "axial_gradient_at_x_mm": -639.1
+  },
+  "byuA-200sccm-1000C-medium": {
+   "wall_dT_max_K": -29.68,
+   "at_x_mm": -638.1,
+   "radial_stress_MPa": 0.708,
+   "axial_gradient_max_K_per_mm": 33.77,
+   "axial_gradient_at_x_mm": -639.1
+  },
+  "byuA-200sccm-750C-medium": {
+   "wall_dT_max_K": -20.28,
+   "at_x_mm": -638.1,
+   "radial_stress_MPa": 0.484,
+   "axial_gradient_max_K_per_mm": 23.87,
+   "axial_gradient_at_x_mm": -640.1
+  },
+  "byuA-600sccm-1000C-medium": {
+   "wall_dT_max_K": -35.59,
+   "at_x_mm": -638.1,
+   "radial_stress_MPa": 0.849,
+   "axial_gradient_max_K_per_mm": 36.14,
+   "axial_gradient_at_x_mm": -639.1
+  },
+  "byuA-600sccm-750C-medium": {
+   "wall_dT_max_K": -24.41,
+   "at_x_mm": -638.1,
+   "radial_stress_MPa": 0.582,
+   "axial_gradient_max_K_per_mm": 25.6,
+   "axial_gradient_at_x_mm": -639.1
+  },
+  "byuA-850sccm-1000C-medium": {
+   "wall_dT_max_K": -37.72,
+   "at_x_mm": -638.1,
+   "radial_stress_MPa": 0.9,
+   "axial_gradient_max_K_per_mm": 36.92,
+   "axial_gradient_at_x_mm": -639.1
+  },
+  "byuB-322sccm-750C-medium": {
+   "wall_dT_max_K": -21.7,
+   "at_x_mm": -638.1,
+   "radial_stress_MPa": 0.518,
+   "axial_gradient_max_K_per_mm": 24.28,
+   "axial_gradient_at_x_mm": -640.1
+  },
+  "infil-389.4sccm-900C-medium": {
+   "wall_dT_max_K": -25.4,
+   "at_x_mm": -638.1,
+   "radial_stress_MPa": 0.606,
+   "axial_gradient_max_K_per_mm": 30.33,
+   "axial_gradient_at_x_mm": -639.1
+  },
+  "mit-598sccm-650C-medium": {
+   "wall_dT_max_K": -19.18,
+   "at_x_mm": -638.1,
+   "radial_stress_MPa": 0.457,
+   "axial_gradient_max_K_per_mm": 21.32,
+   "axial_gradient_at_x_mm": -640.1
+  }
+ }
+}
