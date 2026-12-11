@@ -114,6 +114,7 @@ The Edison queries were written but not run: the key was refused at login (HTTP 
 | Furnace model against the constant-k analytic case | 1e-11 % |
 | Furnace mesh (10 to 80 cells) and time step (20 to 1 s) | heat-up energy within 0.1 % |
 | Run model time step (20, 10, 5, 2 s against 1 s; 5 s used) | at 5 s: cycle time 0.00 %, energy 0.01 %, stage peak power 1.5 % low |
+| Stage loss table spacing: cool-down 750 to 50 C in 1000 sccm Ar, the model's table against a 5 C table | 13.6 and 13.6 min (converged). `stage_heater.py`'s own 18-point transient gives 12.7 min (recorded in `out/stage_heater_mc.json`; `run_model.py` does not use it) |
 | Energy books: stage integrator, circuit sums, heat split | balance to 3e-15 relative |
 | Monte Carlo surrogate (scaled loss tables) against recomputed tables, 8 samples | stage energy within 0.7 %, cycle time within 1.2 % |
 | Monte Carlo sample size: P95 from 250 samples against 1000 | within 4 % for every deciding output (water peak 131 vs 126 W) |
@@ -198,17 +199,23 @@ numpy==2.5.5 scipy==1.18.1 cantera==3.2.0 matplotlib==3.11.2 imageio-ffmpeg==0.8
 ```bash
 python simulation/power-utilities/model/inventory_scan.py             # inventory check, out/inventory_scan.md (1 s)
 python simulation/power-utilities/model/stage_heater.py --check --table   # stage checks and tables (1 s)
-python simulation/power-utilities/model/stage_heater_mc.py --n 300    # stage loss factor spread (6 min)
+python simulation/power-utilities/model/stage_heater_mc.py --n 300    # stage loss factor spread (15 s)
 python simulation/power-utilities/model/furnace.py --check --table    # furnace checks and tables (5 s)
-python simulation/power-utilities/model/run_model.py                  # runs, days, circuits, water, UPS, HVAC, Monte Carlo (45 s)
+python simulation/power-utilities/model/run_model.py                  # runs, days, circuits, water, UPS, HVAC, Monte Carlo (42 s)
 python simulation/power-utilities/model/report.py                     # out/summary.md and out/output.json (1 s)
-python simulation/power-utilities/model/plots.py --anim               # figures and the animation (40 s)
+python simulation/power-utilities/model/plots.py --anim               # figures and the animation (2 min)
 python simulation/power-utilities/model/fetch_weather.py              # only to refresh the weather file (network)
 ```
 
 Ran on the GitHub runner (4 vCPU), 2026-12-11: Python 3.12.16, numpy 2.5.5, scipy 1.18.1, Cantera 3.2.0,
 matplotlib 3.11.2, imageio-ffmpeg 0.8.2. `out/run_model.json` records the input hash, versions, commit
-and run time; `run_model.py --skip-mc` skips the Monte Carlo.
+and run time; `run_model.py --skip-mc` skips the Monte Carlo. A full rerun at b812712 reproduced every
+result in `out/run_model.json` and `out/stage_heater_mc.json` exactly, and the figures byte for byte.
+
+**Videos** (BYU Vertical Cloud Lab channel, unlisted; for the playlist "Autonomous CNT growth
+instrument: design progression"): [nUaNSfll3oI](https://www.youtube.com/watch?v=nUaNSfll3oI), the run
+animation as committed at 5210804 (cell volume 2.92 L). An earlier render at ef99dc9 (1.2 L cell,
+superseded) is YDsBi3JEnCk.
 
 ## Files
 

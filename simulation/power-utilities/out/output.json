@@ -84,7 +84,7 @@
   3244.6970117851793
  ],
  "provenance": {
-  "input_sha256_16": "5445b8b3dcfe24ae",
+  "input_sha256_16": "36da9c8751fefd6a",
   "inputs": [
    "simulation/power-utilities/data/devices.csv",
    "simulation/power-utilities/data/options.csv",
@@ -94,14 +94,15 @@
    "simulation/power-utilities/model/gasprops.py",
    "simulation/power-utilities/data/provo_hourly_2015-2024.csv.gz"
   ],
+  "inputs_match_commit": true,
   "versions": {
    "python": "3.12.16",
    "numpy": "2.5.5",
    "scipy": "1.18.1",
    "cantera": "3.2.0",
-   "commit": "ef99dc9"
+   "commit": "b812712"
   },
-  "run_time_s": 44.7,
+  "run_time_s": 42.2,
   "command": "python simulation/power-utilities/model/run_model.py"
  }
 }
