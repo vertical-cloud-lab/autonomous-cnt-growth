@@ -45,6 +45,14 @@ sudo apt-get update -qq && sudo apt-get install -y -qq xvfb ffmpeg gifsicle   # 
    vendor's file. Where there is no vendor CAD, model from the maker's drawing and flag every feature
    not on the drawing as unconfirmed. A fit margin smaller than the uncertainty of its inputs is a
    failure, not a pass.
+   **Fidelity gates** (issue 48; defaults of `cad/library/check_fidelity.py` and `check_mating.py`):
+   mating features within 0.025 mm in diameter, 0.05 mm in position and 0.1 deg; every bounding-box
+   length within max(0.1 mm, 0.1 %); the maker's faces within 0.1 mm of ours on mating faces and
+   0.25 mm elsewhere; volume within 0.5 %. Measure each miss from the maker's STEP and drawing and fix
+   it; list only the honestly cosmetic (threads, knurls, lettering) and file-vs-drawing conflicts in
+   `part.yaml`'s `fidelity.exceptions` with a reason. Where the file contradicts its drawing, the
+   drawing stays the default and a CAD-true variant (`build_kwargs`) is compared. Parts with no
+   vendor file: `check_dimensions.py` against the drawing, a source for each dimension.
 4. **Units:** millimeters in the model; say so in every export's README.
 
 ## 3. Check before rendering
