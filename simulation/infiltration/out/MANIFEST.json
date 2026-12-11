@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T08:50:41Z",
-  "git_commit": "23d45bd406f766dfa4885bb213131f0c94ac520a",
+  "generated_utc": "2026-12-11T08:55:38Z",
+  "git_commit": "4b19311df3ab5013b790861ea6ce6bbfc760b185",
   "git_dirty": false,
   "sources": [
     "simulation/infiltration/cvi_model.py",
@@ -19,6 +19,7 @@
     "simulation/infiltration/precursor_chem.py",
     "simulation/infiltration/alt_precursor.py",
     "simulation/infiltration/map_tortuosity.py",
+    "simulation/infiltration/thiele_history.py",
     "simulation/infiltration/fig_validation.py",
     "simulation/infiltration/animate.py",
     "simulation/infiltration/run_all.sh",
@@ -195,6 +196,16 @@
       "path": "signals.json",
       "bytes": 23225,
       "sha256": "0bd1f03ec8d2beba925d4632fad82d467290afa6681fe4722113013b5161692a"
+    },
+    {
+      "path": "thiele_history.json",
+      "bytes": 2925,
+      "sha256": "9edbc5f717f8bad961b3d274fae85c801c9459370997ad92e826d4e582d1308b"
+    },
+    {
+      "path": "thiele_history.md",
+      "bytes": 1405,
+      "sha256": "42cb43b1215127cda5f1e681a36e21956e4f8f2ed676e02212fce4d36986282e"
     },
     {
       "path": "uncertainty.json",
