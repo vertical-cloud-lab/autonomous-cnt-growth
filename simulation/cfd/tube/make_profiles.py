@@ -2,7 +2,8 @@
 runs in tube/out/: one block per recipe, flow and set point, on a common 2 mm grid along the tube axis.
 
 The baseline furnace wall profile is MTI's chart shape (literature/mti_profile_digitized.csv) with g_cap 0.5; the
-finest mesh available is used for each case. Usage: python make_profiles.py [--version 1]
+medium mesh is used for every case (coarse and medium agree within 0.05 K at the tube outlet; the fine run of the
+1200 sccm, 750 C case stopped at an enthalpy residual of 7e-7 and is 1.4 K lower there). Usage: python make_profiles.py [--version 1]
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ import geometry as G  # noqa: E402
 
 RU = 8.314462618
 P0 = 101325.0
-RANK = {"fine": 3, "medium": 2, "coarse": 1}
+RANK = {"medium": 3, "fine": 2, "coarse": 1}   # medium: mesh- and iteration-converged (README section 6)
 COLS = ["case", "composition", "Q_sccm_0C_1atm", "T_preheat_set_C", "mesh", "x_mm", "zone", "T_wall_K",
         "T_quartz_outer_K", "T_centerline_K", "T_bulk_K", "u_centerline_m_s", "u_mean_m_s",
         "t_bulk_from_inlet_s", "t_centerline_from_inlet_s", "age_bulk_s", "rho_bulk_kg_m3"]
@@ -77,8 +78,10 @@ def main():
             "the cell) x=-32. T_wall_K: quartz inner surface; T_bulk_K: mixing-cup; u_mean: mass-flux mean; "
             "t_*_from_inlet_s: integral of dx/u (plug flow at the mean or centerline speed); age_bulk_s: mean age "
             "of the gas (OpenFOAM age function, with diffusion), flux-weighted. sccm at 0 C and 1 atm. "
-            "Uncertainty: about 3 K in T from the mesh (fine vs medium) and 10 to 60 K near the heated-zone ends "
-            "from the furnace profile (see README section 6). Compositions (mole fractions): "
+            "Medium mesh (1 mm x 20 radial cells), mesh-converged within 0.1 K in the furnace and 0.05 K at the outlet. "
+            "Uncertainty is dominated by the furnace wall profile beyond MTI's chart: up to 47 K in the bulk gas at the "
+            "heated-zone ends and 90 K at the end caps, 3 K at the zone center, 1 K at the tube outlet (README section 6). "
+            "Compositions (mole fractions): "
             + "; ".join(f"{c} {x}" for c, x in comps).replace(",", " ") + "\n")
     out = Path(a.out)
     with open(out, "w", newline="") as fh:
