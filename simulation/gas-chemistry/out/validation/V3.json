@@ -1,0 +1,2132 @@
+{
+ "case": "V3 Nessim thesis Fig. 9.4",
+ "points": [
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C2H4",
+   "measured": 0.157,
+   "model": 0.18161536367662887,
+   "log10_ratio": 0.0632529322920822,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C2H6",
+   "measured": 0.039,
+   "model": 0.01933292565828934,
+   "log10_ratio": -0.30476702609126305,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "CH4",
+   "measured": 0.0019,
+   "model": 0.00043019804876196546,
+   "log10_ratio": -0.6450851647150372,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C3H6",
+   "measured": 0.00079,
+   "model": 0.00034524861596405953,
+   "log10_ratio": -0.35949514504013896,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C6H6",
+   "measured": 0.00012,
+   "model": 2.817897645816358e-06,
+   "log10_ratio": -1.6292560318180969,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C2H4",
+   "measured": 0.149,
+   "model": 0.16455962422949982,
+   "log10_ratio": 0.04313701856777584,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C2H6",
+   "measured": 0.05,
+   "model": 0.036088758370012214,
+   "log10_ratio": -0.14159806387607615,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "CH4",
+   "measured": 0.0036,
+   "model": 0.0016689822137885254,
+   "log10_ratio": -0.3338507923053303,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C3H6",
+   "measured": 0.0011,
+   "model": 0.0008136263687261514,
+   "log10_ratio": -0.13096767001407467,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C6H6",
+   "measured": 0.00033,
+   "model": 1.6364259590336444e-05,
+   "log10_ratio": -1.3046175796750867,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C2H4",
+   "measured": 0.144,
+   "model": 0.14612434775074215,
+   "log10_ratio": 0.006360093536506847,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C2H6",
+   "measured": 0.068,
+   "model": 0.05215029805852032,
+   "log10_ratio": -0.11525211778068102,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "CH4",
+   "measured": 0.0088,
+   "model": 0.004986981413000459,
+   "log10_ratio": -0.24664492258959167,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C3H6",
+   "measured": 0.0015,
+   "model": 0.0012239100136843413,
+   "log10_ratio": -0.08834177098222923,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C6H6",
+   "measured": 0.001,
+   "model": 7.176224964818099e-05,
+   "log10_ratio": -1.144103955213726,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C2H4",
+   "measured": 0.146,
+   "model": 0.13396131247982207,
+   "log10_ratio": -0.03737346191547288,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C2H6",
+   "measured": 0.064,
+   "model": 0.05853351451571334,
+   "log10_ratio": -0.038775372833020384,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "CH4",
+   "measured": 0.013,
+   "model": 0.011136704422228126,
+   "log10_ratio": -0.0671866590443803,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C3H6",
+   "measured": 0.0014,
+   "model": 0.0013176345234935927,
+   "log10_ratio": -0.026333070367830166,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C6H6",
+   "measured": 0.0019,
+   "model": 0.00023777166059135984,
+   "log10_ratio": -0.902593510057131,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C2H4",
+   "measured": 0.157,
+   "model": 0.15575140525488887,
+   "log10_ratio": -0.0034676786723075426,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C2H6",
+   "measured": 0.039,
+   "model": 0.046613827630633826,
+   "log10_ratio": 0.07745015886707435,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "CH4",
+   "measured": 0.0019,
+   "model": 0.002114856573146354,
+   "log10_ratio": 0.0465273184635542,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C3H6",
+   "measured": 0.00079,
+   "model": 0.0009940145872339983,
+   "log10_ratio": 0.09976566645571193,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C6H6",
+   "measured": 0.00012,
+   "model": 2.5616487665581284e-05,
+   "log10_ratio": -0.6706616636532636,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C2H4",
+   "measured": 0.149,
+   "model": 0.13326234282323163,
+   "log10_ratio": -0.04847882428386618,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C2H6",
+   "measured": 0.05,
+   "model": 0.06785583974083632,
+   "log10_ratio": 0.13261722508177534,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "CH4",
+   "measured": 0.0036,
+   "model": 0.006268359490101723,
+   "log10_ratio": 0.2408513945102039,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C3H6",
+   "measured": 0.0011,
+   "model": 0.0013845080103840578,
+   "log10_ratio": 0.0999027876395331,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C6H6",
+   "measured": 0.00033,
+   "model": 0.00010128033408881186,
+   "log10_ratio": -0.5129888146148747,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C2H4",
+   "measured": 0.144,
+   "model": 0.11982012979236864,
+   "log10_ratio": -0.07983270640125256,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C2H6",
+   "measured": 0.068,
+   "model": 0.07599827369848351,
+   "log10_ratio": 0.048294814683270376,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "CH4",
+   "measured": 0.0088,
+   "model": 0.014012162971571814,
+   "log10_ratio": 0.20202250768323568,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C3H6",
+   "measured": 0.0015,
+   "model": 0.00137179770150238,
+   "log10_ratio": -0.038801188209018206,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C6H6",
+   "measured": 0.001,
+   "model": 0.0003053002698083882,
+   "log10_ratio": -0.5152728118944518,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C2H4",
+   "measured": 0.146,
+   "model": 0.11648167374273866,
+   "log10_ratio": -0.09809525332772573,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C2H6",
+   "measured": 0.064,
+   "model": 0.06893465008640129,
+   "log10_ratio": 0.032257601460082636,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "CH4",
+   "measured": 0.013,
+   "model": 0.024870894626080803,
+   "log10_ratio": 0.28174805516584495,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C3H6",
+   "measured": 0.0014,
+   "model": 0.0012200147585442822,
+   "log10_ratio": -0.05976295130219937,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "creck",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C6H6",
+   "measured": 0.0019,
+   "model": 0.0007513915358557478,
+   "log10_ratio": -0.4028873023626027,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C2H4",
+   "measured": 0.157,
+   "model": 0.17099357286115818,
+   "log10_ratio": 0.03708013445432035,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C2H6",
+   "measured": 0.039,
+   "model": 0.034180872566817795,
+   "log10_ratio": -0.05728146186246279,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "CH4",
+   "measured": 0.0019,
+   "model": 0.0001360285372470894,
+   "log10_ratio": -1.1451235729588356,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C3H6",
+   "measured": 0.00079,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C6H6",
+   "measured": 0.00012,
+   "model": 2.3081829452656696e-08,
+   "log10_ratio": -3.7159110182664343,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C2H4",
+   "measured": 0.149,
+   "model": 0.12650043566379193,
+   "log10_ratio": -0.07109424720039784,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C2H6",
+   "measured": 0.05,
+   "model": 0.08586739492348117,
+   "log10_ratio": 0.23485828297729594,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "CH4",
+   "measured": 0.0036,
+   "model": 0.001997572194827013,
+   "log10_ratio": -0.25580001653675094,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C3H6",
+   "measured": 0.0011,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C6H6",
+   "measured": 0.00033,
+   "model": 4.459329383493667e-06,
+   "log10_ratio": -1.8692443876559983,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C2H4",
+   "measured": 0.144,
+   "model": 0.11587272181194704,
+   "log10_ratio": -0.09438128357679737,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C2H6",
+   "measured": 0.068,
+   "model": 0.09607528639098467,
+   "log10_ratio": 0.1501027750212396,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "CH4",
+   "measured": 0.0088,
+   "model": 0.007117182707889723,
+   "log10_ratio": -0.09217455724219803,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C3H6",
+   "measured": 0.0015,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C6H6",
+   "measured": 0.001,
+   "model": 3.6174610118658066e-05,
+   "log10_ratio": -1.4415961409063087,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C2H4",
+   "measured": 0.146,
+   "model": 0.12011598551524084,
+   "log10_ratio": -0.08475204689047008,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C2H6",
+   "measured": 0.064,
+   "model": 0.08479361189384817,
+   "log10_ratio": 0.12218316101158212,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "CH4",
+   "measured": 0.013,
+   "model": 0.015795108796125407,
+   "log10_ratio": 0.08457926934896794,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C3H6",
+   "measured": 0.0014,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C6H6",
+   "measured": 0.0019,
+   "model": 0.00011258777917145888,
+   "log10_ratio": -1.2272623483277052,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C2H4",
+   "measured": 0.157,
+   "model": 0.10090819953259793,
+   "log10_ratio": -0.19197319512100144,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C2H6",
+   "measured": 0.039,
+   "model": 0.11904635981310882,
+   "log10_ratio": 0.4846515131070901,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "CH4",
+   "measured": 0.0019,
+   "model": 0.002242516133566866,
+   "log10_ratio": 0.07198197526446397,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C3H6",
+   "measured": 0.00079,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C6H6",
+   "measured": 0.00012,
+   "model": 5.058262350504781e-06,
+   "log10_ratio": -1.375179895451699,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C2H4",
+   "measured": 0.149,
+   "model": 0.09697631851424997,
+   "log10_ratio": -0.186520575323781,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C2H6",
+   "measured": 0.05,
+   "model": 0.12138810945873847,
+   "log10_ratio": 0.38520614328157704,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "CH4",
+   "measured": 0.0036,
+   "model": 0.007375684144651831,
+   "log10_ratio": 0.31149980950552086,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C3H6",
+   "measured": 0.0011,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C6H6",
+   "measured": 0.00033,
+   "model": 3.2156547918814387e-05,
+   "log10_ratio": -1.0112445198350404,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C2H4",
+   "measured": 0.144,
+   "model": 0.10604123211693256,
+   "log10_ratio": -0.13288772683958677,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C2H6",
+   "measured": 0.068,
+   "model": 0.10389664312388987,
+   "log10_ratio": 0.184092603125026,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "CH4",
+   "measured": 0.0088,
+   "model": 0.016920199352175497,
+   "log10_ratio": 0.2839228033991569,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C3H6",
+   "measured": 0.0015,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C6H6",
+   "measured": 0.001,
+   "model": 9.809986615007512e-05,
+   "log10_ratio": -1.008331585181962,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C2H4",
+   "measured": 0.146,
+   "model": 0.11418239361998049,
+   "log10_ratio": -0.10675371284811119,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C2H6",
+   "measured": 0.064,
+   "model": 0.08362017133249462,
+   "log10_ratio": 0.11613107907361751,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "CH4",
+   "measured": 0.013,
+   "model": 0.032625189334228005,
+   "log10_ratio": 0.3996096883941938,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C3H6",
+   "measured": 0.0014,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "abf",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C6H6",
+   "measured": 0.0019,
+   "model": 0.00023267925448418883,
+   "log10_ratio": -0.9119959373252166,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C2H4",
+   "measured": 0.157,
+   "model": 0.19511229986214976,
+   "log10_ratio": 0.09438499573404986,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C2H6",
+   "measured": 0.039,
+   "model": 0.005593699655519035,
+   "log10_ratio": -0.8433654630911903,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "CH4",
+   "measured": 0.0019,
+   "model": 3.3398938824505164e-05,
+   "log10_ratio": -1.7550209326437523,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C3H6",
+   "measured": 0.00079,
+   "model": 2.4578310373751776e-05,
+   "log10_ratio": -1.5070750671166433,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C6H6",
+   "measured": 0.00012,
+   "model": 4.7783730503089356e-08,
+   "log10_ratio": -3.39990119369232,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C2H4",
+   "measured": 0.149,
+   "model": 0.1867310486634287,
+   "log10_ratio": 0.09803026775902705,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C2H6",
+   "measured": 0.05,
+   "model": 0.014890662292096915,
+   "log10_ratio": -0.5260559900353842,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "CH4",
+   "measured": 0.0036,
+   "model": 0.00024308730424416102,
+   "log10_ratio": -1.1705402232924595,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C3H6",
+   "measured": 0.0011,
+   "model": 0.0001450499394545574,
+   "log10_ratio": -0.8798751332988053,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C6H6",
+   "measured": 0.00033,
+   "model": 6.648578652812483e-07,
+   "log10_ratio": -2.6957851290436197,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C2H4",
+   "measured": 0.144,
+   "model": 0.17016773067173568,
+   "log10_ratio": 0.07251471512272137,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C2H6",
+   "measured": 0.068,
+   "model": 0.03263028501119832,
+   "log10_ratio": -0.3188880455303708,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "CH4",
+   "measured": 0.0088,
+   "model": 0.0013527285974826036,
+   "log10_ratio": -0.8132720007846809,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C3H6",
+   "measured": 0.0015,
+   "model": 0.00044907655971655205,
+   "log10_ratio": -0.5237708721101599,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C6H6",
+   "measured": 0.001,
+   "model": 6.9470117483657696e-06,
+   "log10_ratio": -2.1582019666724834,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C2H4",
+   "measured": 0.146,
+   "model": 0.1510540202427232,
+   "log10_ratio": 0.014779432553735122,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C2H6",
+   "measured": 0.064,
+   "model": 0.051357139306211025,
+   "log10_ratio": -0.09557914930720107,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "CH4",
+   "measured": 0.013,
+   "model": 0.005184136213122464,
+   "log10_ratio": -0.39926694821160835,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C3H6",
+   "measured": 0.0014,
+   "model": 0.0006638172679826957,
+   "log10_ratio": -0.3240794900882438,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C6H6",
+   "measured": 0.0019,
+   "model": 4.3522949898205084e-05,
+   "log10_ratio": -1.6400352776566476,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C2H4",
+   "measured": 0.157,
+   "model": 0.1824910663847431,
+   "log10_ratio": 0.06534195657628031,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C2H6",
+   "measured": 0.039,
+   "model": 0.020040725731177694,
+   "log10_ratio": -0.28915116251896816,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "CH4",
+   "measured": 0.0019,
+   "model": 0.0003153491225796659,
+   "log10_ratio": -0.7799619739930466,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C3H6",
+   "measured": 0.00079,
+   "model": 0.00018671129196243111,
+   "log10_ratio": -0.6264565071995472,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C6H6",
+   "measured": 0.00012,
+   "model": 6.775980745767892e-07,
+   "log10_ratio": -2.248209082789118,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C2H4",
+   "measured": 0.149,
+   "model": 0.16138707640306504,
+   "log10_ratio": 0.03468248581792443,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C2H6",
+   "measured": 0.05,
+   "model": 0.04345743805845129,
+   "log10_ratio": -0.06090588451151085,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "CH4",
+   "measured": 0.0036,
+   "model": 0.001692950035682953,
+   "log10_ratio": -0.327658359874766,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C3H6",
+   "measured": 0.0011,
+   "model": 0.0005303560484214746,
+   "log10_ratio": -0.3168251590505892,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C6H6",
+   "measured": 0.00033,
+   "model": 6.691424846209069e-06,
+   "log10_ratio": -1.6929953352701934,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C2H4",
+   "measured": 0.144,
+   "model": 0.13813825999324067,
+   "log10_ratio": -0.018048510818152636,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C2H6",
+   "measured": 0.068,
+   "model": 0.06760315582164321,
+   "log10_ratio": -0.0025419427418908445,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "CH4",
+   "measured": 0.0088,
+   "model": 0.006299977901865128,
+   "log10_ratio": -0.14514364604815316,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C3H6",
+   "measured": 0.0015,
+   "model": 0.0007157590569615111,
+   "log10_ratio": -0.3213244069187742,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C6H6",
+   "measured": 0.001,
+   "model": 4.0156814960249356e-05,
+   "log10_ratio": -1.3962407405852229,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C2H4",
+   "measured": 0.146,
+   "model": 0.12934372000101377,
+   "log10_ratio": -0.052607508430488684,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C2H6",
+   "measured": 0.064,
+   "model": 0.07151561647185437,
+   "log10_ratio": 0.0482209126704677,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "CH4",
+   "measured": 0.013,
+   "model": 0.015296556000309686,
+   "log10_ratio": 0.07065030867892333,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C3H6",
+   "measured": 0.0014,
+   "model": 0.0006572614706267699,
+   "log10_ratio": -0.32838986146059873,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "aramco3",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C6H6",
+   "measured": 0.0019,
+   "model": 0.00015955098710535872,
+   "log10_ratio": -1.0758541055346489,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C2H4",
+   "measured": 0.157,
+   "model": 0.1851693162495013,
+   "log10_ratio": 0.07166937050067289,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C2H6",
+   "measured": 0.039,
+   "model": 0.01845569922106385,
+   "log10_ratio": -0.3249341033037022,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "CH4",
+   "measured": 0.0019,
+   "model": 7.559719690913453e-05,
+   "log10_ratio": -1.400247908486866,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C3H6",
+   "measured": 0.00079,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 710.0,
+   "species": "C6H6",
+   "measured": 0.00012,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C2H4",
+   "measured": 0.149,
+   "model": 0.15461557406409732,
+   "log10_ratio": 0.016066968837816695,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C2H6",
+   "measured": 0.05,
+   "model": 0.05590856558664142,
+   "log10_ratio": 0.04850834562614607,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "CH4",
+   "measured": 0.0036,
+   "model": 0.0010640200153382005,
+   "log10_ratio": -0.5293527031943712,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C3H6",
+   "measured": 0.0011,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 730.0,
+   "species": "C6H6",
+   "measured": 0.00033,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C2H4",
+   "measured": 0.144,
+   "model": 0.13073740660433825,
+   "log10_ratio": -0.04196262633911677,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C2H6",
+   "measured": 0.068,
+   "model": 0.08275626875661139,
+   "log10_ratio": 0.08529198863322335,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "CH4",
+   "measured": 0.0088,
+   "model": 0.005770722763494216,
+   "log10_ratio": -0.18325246167390505,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C3H6",
+   "measured": 0.0015,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 750.0,
+   "species": "C6H6",
+   "measured": 0.001,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C2H4",
+   "measured": 0.146,
+   "model": 0.12835240655313537,
+   "log10_ratio": -0.05594883986346532,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C2H6",
+   "measured": 0.064,
+   "model": 0.080048327680321,
+   "log10_ratio": 0.0971722893570653,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "CH4",
+   "measured": 0.013,
+   "model": 0.015246462233423711,
+   "log10_ratio": 0.06922573001568444,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C3H6",
+   "measured": 0.0014,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 15 cm",
+   "T_C": 770.0,
+   "species": "C6H6",
+   "measured": 0.0019,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C2H4",
+   "measured": 0.157,
+   "model": 0.1318958734517345,
+   "log10_ratio": -0.0756684441651845,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C2H6",
+   "measured": 0.039,
+   "model": 0.08417158531689632,
+   "log10_ratio": 0.33410089987966457,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "CH4",
+   "measured": 0.0019,
+   "model": 0.001428049897199706,
+   "log10_ratio": -0.1240102186527956,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C3H6",
+   "measured": 0.00079,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 710.0,
+   "species": "C6H6",
+   "measured": 0.00012,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C2H4",
+   "measured": 0.149,
+   "model": 0.10945135977154444,
+   "log10_ratio": -0.13396510700708936,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C2H6",
+   "measured": 0.05,
+   "model": 0.1093210368959176,
+   "log10_ratio": 0.33973373793121703,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "CH4",
+   "measured": 0.0036,
+   "model": 0.006457953566948153,
+   "log10_ratio": 0.25379241732316327,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C3H6",
+   "measured": 0.0011,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 730.0,
+   "species": "C6H6",
+   "measured": 0.00033,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C2H4",
+   "measured": 0.144,
+   "model": 0.11217463804425847,
+   "log10_ratio": -0.10846781523299359,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C2H6",
+   "measured": 0.068,
+   "model": 0.1002416038490079,
+   "log10_ratio": 0.16853909397500516,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "CH4",
+   "measured": 0.0088,
+   "model": 0.016691737010833693,
+   "log10_ratio": 0.27801886135155107,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C3H6",
+   "measured": 0.0015,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 750.0,
+   "species": "C6H6",
+   "measured": 0.001,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C2H4",
+   "measured": 0.146,
+   "model": 0.1201997530255016,
+   "log10_ratio": -0.08444928046190953,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C2H6",
+   "measured": 0.064,
+   "model": 0.08111753645990723,
+   "log10_ratio": 0.10293477867950404,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "CH4",
+   "measured": 0.013,
+   "model": 0.03320802336107926,
+   "log10_ratio": 0.4072996735798948,
+   "identity": "certain",
+   "meas_unc_decades": 0.03
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C3H6",
+   "measured": 0.0014,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "tentative (gray level)",
+   "meas_unc_decades": 0.08
+  },
+  {
+   "mech": "gri30",
+   "variant": "zones 30 cm",
+   "T_C": 770.0,
+   "species": "C6H6",
+   "measured": 0.0019,
+   "model": NaN,
+   "log10_ratio": null,
+   "identity": "certain",
+   "meas_unc_decades": 0.08
+  }
+ ],
+ "tracks": {
+  "creck|710|zones 15 cm": {
+   "t_hot_s": 2.644089061002529,
+   "t_total_s": 8.485330403818159
+  },
+  "creck|730|zones 15 cm": {
+   "t_hot_s": 2.6066939022968842,
+   "t_total_s": 8.493600335255577
+  },
+  "creck|750|zones 15 cm": {
+   "t_hot_s": 2.5774378293053677,
+   "t_total_s": 8.509548822815871
+  },
+  "creck|770|zones 15 cm": {
+   "t_hot_s": 2.5479879558870997,
+   "t_total_s": 8.49592918620593
+  },
+  "creck|710|zones 30 cm": {
+   "t_hot_s": 5.255697940845477,
+   "t_total_s": 12.935000753637484
+  },
+  "creck|730|zones 30 cm": {
+   "t_hot_s": 5.216995270873826,
+   "t_total_s": 12.99777508414321
+  },
+  "creck|750|zones 30 cm": {
+   "t_hot_s": 5.174176911304325,
+   "t_total_s": 12.996882907318035
+  },
+  "creck|770|zones 30 cm": {
+   "t_hot_s": 5.102316723214065,
+   "t_total_s": 12.897118967167664
+  },
+  "abf|710|zones 15 cm": {
+   "t_hot_s": 2.6388487505686093,
+   "t_total_s": 8.512548225731262
+  },
+  "abf|730|zones 15 cm": {
+   "t_hot_s": 2.6162712392860774,
+   "t_total_s": 8.649177024478703
+  },
+  "abf|750|zones 15 cm": {
+   "t_hot_s": 2.608060055963858,
+   "t_total_s": 8.670182488931884
+  },
+  "abf|770|zones 15 cm": {
+   "t_hot_s": 2.5784954191705483,
+   "t_total_s": 8.603975323439283
+  },
+  "abf|710|zones 30 cm": {
+   "t_hot_s": 5.342520062700708,
+   "t_total_s": 13.358745374074468
+  },
+  "abf|730|zones 30 cm": {
+   "t_hot_s": 5.349964328834764,
+   "t_total_s": 13.377280000590584
+  },
+  "abf|750|zones 30 cm": {
+   "t_hot_s": 5.283528261966265,
+   "t_total_s": 13.233541677991772
+  },
+  "abf|770|zones 30 cm": {
+   "t_hot_s": 5.173106030685581,
+   "t_total_s": 13.04550912195078
+  },
+  "aramco3|710|zones 15 cm": {
+   "t_hot_s": 2.634415885286115,
+   "t_total_s": 8.430653326143958
+  },
+  "aramco3|730|zones 15 cm": {
+   "t_hot_s": 2.587262391733434,
+   "t_total_s": 8.403667064286276
+  },
+  "aramco3|750|zones 15 cm": {
+   "t_hot_s": 2.5496703455557066,
+   "t_total_s": 8.414991358797298
+  },
+  "aramco3|770|zones 15 cm": {
+   "t_hot_s": 2.523137151319197,
+   "t_total_s": 8.443398435536233
+  },
+  "aramco3|710|zones 30 cm": {
+   "t_hot_s": 5.196156607273672,
+   "t_total_s": 12.740284924631583
+  },
+  "aramco3|730|zones 30 cm": {
+   "t_hot_s": 5.136277273107246,
+   "t_total_s": 12.788682505276137
+  },
+  "aramco3|750|zones 30 cm": {
+   "t_hot_s": 5.105240363381722,
+   "t_total_s": 12.8748376074745
+  },
+  "aramco3|770|zones 30 cm": {
+   "t_hot_s": 5.067815265137411,
+   "t_total_s": 12.86266077209463
+  },
+  "gri30|710|zones 15 cm": {
+   "t_hot_s": 2.63644098659421,
+   "t_total_s": 8.46160336157797
+  },
+  "gri30|730|zones 15 cm": {
+   "t_hot_s": 2.5999363300046103,
+   "t_total_s": 8.536161090047377
+  },
+  "gri30|750|zones 15 cm": {
+   "t_hot_s": 2.5849889154710244,
+   "t_total_s": 8.604021094607369
+  },
+  "gri30|770|zones 15 cm": {
+   "t_hot_s": 2.564039767431672,
+   "t_total_s": 8.576208195144408
+  },
+  "gri30|710|zones 30 cm": {
+   "t_hot_s": 5.2715126458618435,
+   "t_total_s": 13.117215544911033
+  },
+  "gri30|730|zones 30 cm": {
+   "t_hot_s": 5.280386201894205,
+   "t_total_s": 13.249618775696058
+  },
+  "gri30|750|zones 30 cm": {
+   "t_hot_s": 5.245323525566318,
+   "t_total_s": 13.181220155216492
+  },
+  "gri30|770|zones 30 cm": {
+   "t_hot_s": 5.158251252772671,
+   "t_total_s": 13.02535393156832
+  }
+ },
+ "summary": {
+  "creck": {
+   "zones 15 cm": {
+    "C2H4": {
+     "n": 4,
+     "median_log10": 0.024748556052141345,
+     "median_abs_log10": 0.04025524024162436
+    },
+    "C2H6": {
+     "n": 4,
+     "median_log10": -0.12842509082837858,
+     "median_abs_log10": 0.12842509082837858
+    },
+    "CH4": {
+     "n": 4,
+     "median_log10": -0.290247857447461,
+     "median_abs_log10": 0.290247857447461
+    },
+    "C3H6": {
+     "n": 4,
+     "median_log10": -0.10965472049815195,
+     "median_abs_log10": 0.10965472049815195
+    },
+    "C6H6": {
+     "n": 4,
+     "median_log10": -1.2243607674444064,
+     "median_abs_log10": 1.2243607674444064
+    },
+    "_all": {
+     "species": 5,
+     "median_abs_log10": 0.12842509082837858,
+     "mean_abs_log10": 0.35858873529200447
+    }
+   },
+   "zones 30 cm": {
+    "C2H4": {
+     "n": 4,
+     "median_log10": -0.06415576534255937,
+     "median_abs_log10": 0.06415576534255937
+    },
+    "C2H6": {
+     "n": 4,
+     "median_log10": 0.06287248677517236,
+     "median_abs_log10": 0.06287248677517236
+    },
+    "CH4": {
+     "n": 4,
+     "median_log10": 0.2214369510967198,
+     "median_abs_log10": 0.2214369510967198
+    },
+    "C3H6": {
+     "n": 4,
+     "median_log10": 0.030482239123346862,
+     "median_abs_log10": 0.07976430887895565
+    },
+    "C6H6": {
+     "n": 4,
+     "median_log10": -0.5141308132546633,
+     "median_abs_log10": 0.5141308132546633
+    },
+    "_all": {
+     "species": 5,
+     "median_abs_log10": 0.07976430887895565,
+     "mean_abs_log10": 0.18847206506961406
+    }
+   }
+  },
+  "abf": {
+   "zones 15 cm": {
+    "C2H4": {
+     "n": 4,
+     "median_log10": -0.07792314704543396,
+     "median_abs_log10": 0.07792314704543396
+    },
+    "C2H6": {
+     "n": 4,
+     "median_log10": 0.13614296801641085,
+     "median_abs_log10": 0.13614296801641085
+    },
+    "CH4": {
+     "n": 4,
+     "median_log10": -0.17398728688947449,
+     "median_abs_log10": 0.17398728688947449
+    },
+    "C6H6": {
+     "n": 4,
+     "median_log10": -1.6554202642811535,
+     "median_abs_log10": 1.6554202642811535
+    },
+    "_all": {
+     "species": 4,
+     "median_abs_log10": 0.15506512745294265,
+     "mean_abs_log10": 0.5108684165581182
+    }
+   },
+   "zones 30 cm": {
+    "C2H4": {
+     "n": 4,
+     "median_log10": -0.1597041510816839,
+     "median_abs_log10": 0.1597041510816839
+    },
+    "C2H6": {
+     "n": 4,
+     "median_log10": 0.2846493732033015,
+     "median_abs_log10": 0.2846493732033015
+    },
+    "CH4": {
+     "n": 4,
+     "median_log10": 0.2977113064523389,
+     "median_abs_log10": 0.2977113064523389
+    },
+    "C6H6": {
+     "n": 4,
+     "median_log10": -1.0097880525085012,
+     "median_abs_log10": 1.0097880525085012
+    },
+    "_all": {
+     "species": 4,
+     "median_abs_log10": 0.2911803398278202,
+     "mean_abs_log10": 0.4379632208114564
+    }
+   }
+  },
+  "aramco3": {
+   "zones 15 cm": {
+    "C2H4": {
+     "n": 4,
+     "median_log10": 0.08344985542838562,
+     "median_abs_log10": 0.08344985542838562
+    },
+    "C2H6": {
+     "n": 4,
+     "median_log10": -0.42247201778287746,
+     "median_abs_log10": 0.42247201778287746
+    },
+    "CH4": {
+     "n": 4,
+     "median_log10": -0.9919061120385702,
+     "median_abs_log10": 0.9919061120385702
+    },
+    "C3H6": {
+     "n": 4,
+     "median_log10": -0.7018230027044826,
+     "median_abs_log10": 0.7018230027044826
+    },
+    "C6H6": {
+     "n": 4,
+     "median_log10": -2.4269935478580518,
+     "median_abs_log10": 2.4269935478580518
+    },
+    "_all": {
+     "species": 5,
+     "median_abs_log10": 0.7018230027044826,
+     "mean_abs_log10": 0.9253289071624735
+    }
+   },
+   "zones 30 cm": {
+    "C2H4": {
+     "n": 4,
+     "median_log10": 0.008316987499885896,
+     "median_abs_log10": 0.04364499712420655
+    },
+    "C2H6": {
+     "n": 4,
+     "median_log10": -0.03172391362670084,
+     "median_abs_log10": 0.05456339859098927
+    },
+    "CH4": {
+     "n": 4,
+     "median_log10": -0.23640100296145958,
+     "median_abs_log10": 0.23640100296145958
+    },
+    "C3H6": {
+     "n": 4,
+     "median_log10": -0.3248571341896864,
+     "median_abs_log10": 0.3248571341896864
+    },
+    "C6H6": {
+     "n": 4,
+     "median_log10": -1.5446180379277081,
+     "median_abs_log10": 1.5446180379277081
+    },
+    "_all": {
+     "species": 5,
+     "median_abs_log10": 0.23640100296145958,
+     "mean_abs_log10": 0.44081691415881
+    }
+   }
+  },
+  "gri30": {
+   "zones 15 cm": {
+    "C2H4": {
+     "n": 4,
+     "median_log10": -0.012947828750650038,
+     "median_abs_log10": 0.048955733101291046
+    },
+    "C2H6": {
+     "n": 4,
+     "median_log10": 0.0669001671296847,
+     "median_abs_log10": 0.09123213899514432
+    },
+    "CH4": {
+     "n": 4,
+     "median_log10": -0.35630258243413815,
+     "median_abs_log10": 0.35630258243413815
+    },
+    "_all": {
+     "species": 3,
+     "median_abs_log10": 0.09123213899514432,
+     "mean_abs_log10": 0.16549681817685782
+    }
+   },
+   "zones 30 cm": {
+    "C2H4": {
+     "n": 4,
+     "median_log10": -0.09645854784745156,
+     "median_abs_log10": 0.09645854784745156
+    },
+    "C2H6": {
+     "n": 4,
+     "median_log10": 0.25131999692733487,
+     "median_abs_log10": 0.25131999692733487
+    },
+    "CH4": {
+     "n": 4,
+     "median_log10": 0.26590563933735717,
+     "median_abs_log10": 0.26590563933735717
+    },
+    "_all": {
+     "species": 3,
+     "median_abs_log10": 0.25131999692733487,
+     "mean_abs_log10": 0.20456139470404788
+    }
+   }
+  }
+ },
+ "wall_s": 171.39662671089172
+}
