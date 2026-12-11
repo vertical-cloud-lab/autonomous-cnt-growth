@@ -224,14 +224,30 @@ def vendor_shape(part_dir: Path) -> cq.Workplane | None:
     return cq.Workplane("XY").add(cq.Compound.makeCompound(shapes))
 
 
+def _surfaces_only(part_dir: Path) -> bool:
+    """True when every registered vendor file is marked surfaces_only in part.yaml (no solids: no use for checks)."""
+    files = (info(part_dir).get("vendor_cad") or {}).get("files") or []
+    return bool(files) and all(rec.get("surfaces_only") for rec in files)
+
+
 def choose(part_dir: Path, drawing, source: str = "auto"):
-    """Return (workplane, source used) for build(source)."""
+    """Return (workplane, source used) for build(source).
+
+    "auto" keeps the reconstruction when the cached vendor file has no solids (surfaces only, like Agilent's IDP-3
+    STEP or Omron's E5CC IGES): interference and fit checks need solids. check_fidelity.py still compares them."""
     if source not in ("auto", "vendor", "drawing"):
         raise ValueError(source)
-    if source == "vendor" or (source == "auto" and vendor_allowed()):
+    if source == "vendor" or (source == "auto" and vendor_allowed() and not _surfaces_only(part_dir)):
+        ref = ref_of(part_dir)
+        seen = ref in VENDOR_USED
         v = vendor_shape(part_dir)
         if v is not None:
-            return v, "vendor"
+            if source == "vendor" or any(x.Solids() for x in v.vals() if isinstance(x, cq.Shape)):
+                return v, "vendor"
+            if not seen:
+                VENDOR_USED.discard(ref)
+            print(f"note: {ref}: the cached vendor file has no solids; build('auto') keeps the reconstruction",
+                  file=sys.stderr)
         if source == "vendor":
             raise FileNotFoundError(f"vendor CAD for {ref_of(part_dir)} is not in {cache_dir(part_dir)}; "
                                     "run cad/library/fetch_vendor_cad.py")

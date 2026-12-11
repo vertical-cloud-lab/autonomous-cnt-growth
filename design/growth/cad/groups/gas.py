@@ -336,7 +336,7 @@ def customs(L: dict, p) -> dict:
         if it.vendor == "alicat":
             for hx, hy in lib("alicat", it.pn).__dict__["_mc"].HOLES:
                 g = it.R @ np.array([hx, hy, 0.0]) + it.t
-                out["screws_832"].append(_shcs_y(g[0], g[2], 22.2, 3.3, 6.99, 4.166, Y_PANEL + PANEL_T))
+                out["screws_832"].append(_shcs_y(g[0], g[2], 22.2, 3.3, 6.858, 4.166, Y_PANEL + PANEL_T))   # 92196A198 (head 6.858)
                 holes.append(("panel", round(g[0], 2), round(g[2], 2), 4.5, f"{it.tag} 8-32 clearance"))
             c = it.R @ np.array([60.75, 13.35, 0.0]) + it.t      # spacer under x_m 30.4..91.1
             sp = _box(c[0] - 13.35, c[0] + 13.35, Y_PANEL - MFC_SPACER_T, Y_PANEL, c[2] - 30.35, c[2] + 30.35)
@@ -372,9 +372,9 @@ def customs(L: dict, p) -> dict:
     base = _box(xv - 19.2, xv + 14, Y_PANEL - BRACKET_T, Y_PANEL, zv - 16, zv + 16)
     for dz in (-9.0, 9.0):
         base = base.cut(_hole_y(xv + 4.0, zv + dz, 5.5, Y_PANEL - 5, Y_PANEL + 1))
-        # M5 x 16: panel 6.35 + channel 3.175 + nylon-insert nut 4.0 + 2.5 protruding
+        # M5 x 16: panel 6.35 + channel 3.175 + nylon-insert nut 5.0 (93625A200, McMaster's file) + 1.5 protruding
         out["screws_m5x16"].append(_shcs_y(xv + 4.0, zv + dz, 16.0, 5.0, 8.5, 5.0, Y_PANEL + PANEL_T))
-        out["nuts_m5"].append(_nut_y(xv + 4.0, zv + dz, Y_PANEL - BRACKET_T - 4.0, Y_PANEL - BRACKET_T))
+        out["nuts_m5"].append(_nut_y(xv + 4.0, zv + dz, Y_PANEL - BRACKET_T - 5.0, Y_PANEL - BRACKET_T))
         holes.append(("panel", round(xv + 4.0, 2), round(zv + dz, 2), 5.5, "metering-valve bracket M5"))
     out["gas_brackets"].append(fr.fuse(web).fuse(base).clean())
     # vent bulkhead angle on the deck: vertical leg holds SS-400-61 (axis X), horizontal leg screwed down

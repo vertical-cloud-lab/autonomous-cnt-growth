@@ -623,4 +623,4 @@ vendor_cad:
     sha256, to_part_frame); build('auto') then uses it
   cache_note: "Cached privately in cad/vendor-cache/ (vertical-cloud-lab/cnt-vendor-cad, retrieved 2026-12-10) for fit and fidelity checks only: never committed, published or rendered; build('auto') uses it in checks, and renders and exports use the reconstruction (libcad, CNT_VENDOR_CAD)."
   files:
-    - {file: "IDP-3_3D_Drawing.STEP", sha256: f8f5544ce89e625178183833d2a4967e92ab8867fabc0eb8df0991beeb53891e, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}], translate: [59.939, 189.568, 76.761]}}
+    - {file: "IDP-3_3D_Drawing.STEP", sha256: f8f5544ce89e625178183833d2a4967e92ab8867fabc0eb8df0991beeb53891e, surfaces_only: true, to_part_frame: {rotate: [{axis: [1, 0, 0], deg: 90}], translate: [59.939, 189.568, 76.761]}}

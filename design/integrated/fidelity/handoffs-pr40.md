@@ -15,45 +15,45 @@ records (BOM CSVs, `requirements/`, `decisions/`, `docs/interfaces.md`, `cad/lib
 
 | # | From | Hand-off | Owner | Status |
 |---|---|---|---|---|
-| J1 | R11 | `design/growth/cad/model.py`: `cross_c2f` 104.648 -> 104.775; nipple 125.197; `gv_adapter_len` 109.601; `exh_adapter_len` and the inlet adapter 49.657 (stage flange overlaps the cross by 499 mm3 until then) | G | todo |
-| J2 | R11 | `design/growth/cad/groups/cell.py`: bolt grip 19.05 through the rotatable rings on -x, -y, -z, 17.272 through fixed flanges (each hardware group overlaps 1298 mm3 until then); gasket kinds ('rotatable','fixed') and ('fixed','VPZL-450'); Lesker's 0.813 mm washers instead of `F.washer_t`; stud engaged part at the 5.367 tap drill | G | todo |
-| J3 | R11 | C6-0450 rotatable ports are -x, -y, -z (earlier model: -z and +x) | G | todo |
-| J4 | R11 | `cad/library/standards/vacuum_flanges.py` should build its CF flanges from `kurt-j-lesker/_cf.py` (one knife profile, 2.720 / 4.470 in. OD) | G | todo |
-| J5 | R12 | `vacuum_flanges.py`: ISO63 gap 8.0 -> 3.914 (QF63-SAVR web; claw heel 4.64 mm off the valve face otherwise) | G | todo |
-| J6 | R12 | `vacuum_flanges.py`: KF gap 4.0 -> 3.937 and counterbore 2.0 -> 2.667 together with `_kf.JOINT_GAP` | G | todo (or deferred with reason) |
-| J7 | R12 | `cell.py` can use QF40-150-SRV for the KF40 joints (40.895 lip fits the 41.402 counterbore) | G | todo |
-| J8 | R12 | `groups/exhaust.py`: check `info["bellows"]["min_bend_r"]` against `MH-QF-B24.MIN_BEND_R` (81.0 single, 121.0 repeated); the route bends to 59.6 mm (take up 64 mm by compression, 10.6 %, or widen the offset) | G | todo |
-| J9 | R13 | MH-QF-B24 is 103 convolutions; each Boolean with it takes about 55 s and the growth all-pairs check no longer finishes in 28 min: add an envelope build option for the checks | G | todo |
-| J10 | R11 | `cad/library/heatwave-labs/102746/stage.py` and `design/integrated/check_interfaces.py` use the cross lengths | G | todo |
-| J11 | R11 | `design/in-situ/cad/model.py`: `VP.JOINT_GAP` 0.711 is the hand-tight gap (made-up joint 0); viewport bolt engagement 21.5; purge spacer still draws the old generic knife (`RECESS_H` 1.0, `KNIFE_H` 0.25, `JOINT_GAP` 0.55) | M | todo |
-| J12 | R11 | VPZL-450 glass sits 4.801 behind the knife face, 63.48 across: camera standoff and field-of-view checks should use these | M | todo |
+| J1 | R11 | `design/growth/cad/model.py`: `cross_c2f` 104.648 -> 104.775; nipple 125.197; `gv_adapter_len` 109.601; `exh_adapter_len` and the inlet adapter 49.657 (stage flange overlaps the cross by 499 mm3 until then) | G | done (e846a7f): Params match the library parts, new check |
+| J2 | R11 | `design/growth/cad/groups/cell.py`: bolt grip 19.05 through the rotatable rings on -x, -y, -z, 17.272 through fixed flanges (each hardware group overlaps 1298 mm3 until then); gasket kinds ('rotatable','fixed') and ('fixed','VPZL-450'); Lesker's 0.813 mm washers instead of `F.washer_t`; stud engaged part at the 5.367 tap drill | G | done (e846a7f): grip with the mating flange and washers; 7.30 / 9.07 mm past the nut |
+| J3 | R11 | C6-0450 rotatable ports are -x, -y, -z (earlier model: -z and +x) | G | done (e846a7f): rotatable -x, -y, -z |
+| J4 | R11 | `cad/library/standards/vacuum_flanges.py` should build its CF flanges from `kurt-j-lesker/_cf.py` (one knife profile, 2.720 / 4.470 in. OD) | G | done (e846a7f): `vacuum_flanges.py` builds CF from `_cf.py` |
+| J5 | R12 | `vacuum_flanges.py`: ISO63 gap 8.0 -> 3.914 (QF63-SAVR web; claw heel 4.64 mm off the valve face otherwise) | G | done (e846a7f): ISO63 gap 3.914 |
+| J6 | R12 | `vacuum_flanges.py`: KF gap 4.0 -> 3.937 and counterbore 2.0 -> 2.667 together with `_kf.JOINT_GAP` | G | done (e846a7f): KF gap 3.937 and counterbore 2.667 from `_kf.py`; ring fillet 0.10; KF part.yaml regenerated (76b654f) |
+| J7 | R12 | `cell.py` can use QF40-150-SRV for the KF40 joints (40.895 lip fits the 41.402 counterbore) | G | done (e846a7f) |
+| J8 | R12 | `groups/exhaust.py`: check `info["bellows"]["min_bend_r"]` against `MH-QF-B24.MIN_BEND_R` (81.0 single, 121.0 repeated); the route bends to 59.6 mm (take up 64 mm by compression, 10.6 %, or widen the offset) | G | done (e846a7f): pump moved, S-routed bellows at 104.1 mm radius; DEC-327 (proposed) |
+| J9 | R13 | MH-QF-B24 is 103 convolutions; each Boolean with it takes about 55 s and the growth all-pairs check no longer finishes in 28 min: add an envelope build option for the checks | G | done (e846a7f): envelope option for checks |
+| J10 | R11 | `cad/library/heatwave-labs/102746/stage.py` and `design/integrated/check_interfaces.py` use the cross lengths | G | done (e846a7f): `z_flange` -104.775 |
+| J11 | R11 | `design/in-situ/cad/model.py`: `VP.JOINT_GAP` 0.711 is the hand-tight gap (made-up joint 0); viewport bolt engagement 21.5; purge spacer still draws the old generic knife (`RECESS_H` 1.0, `KNIFE_H` 0.25, `JOINT_GAP` 0.55) | M | done (e846a7f): joints made up, 35 % gasket crush, studs and bolts engaged 22.0 / 21.4 mm |
+| J12 | R11 | VPZL-450 glass sits 4.801 behind the knife face, 63.48 across: camera standoff and field-of-view checks should use these | M | done (e846a7f): `g17_window()` and `g17_limits()` with checks; IF-05 reads the Kodial index |
 | J13 | R11 | IF-05 "needs 145.9 (flange face 118.0)", IF-06 aperture radius 31.7 (was 35.5): regenerate `design/integrated/out/interfaces.json` | S | todo |
 
 ## Growth (other)
 
 | # | From | Hand-off | Owner | Status |
 |---|---|---|---|---|
-| G1 | R17 | `design/growth/cad/model.py` lines 95-97: `pump_l/w/h` 358.0/140.0/181.0 -> 357.91/139.70/181.12 (or read from the library part) | G | todo |
-| G2 | R17 | exhaust hose routing takes `datums("agilent")["exhaust"]` (tip at Y -15.84; old model 4 mm) | G | todo |
-| G3 | R18 | `groups/gas.py` line 526: "aluminum body, 316 wetted" -> stainless flow body; MFC mass 544 g each; DB-9 hood and bend need about 60 mm (room exists) | G | todo |
-| G4 | R14 | regenerate `design/growth/cad/out` (cut list M7 243 -> 255; wrench CSV, four wider arcs) and renders | G | todo |
-| G5 | R13 | exhaust notes: ASVQF25-24DC datums unchanged, new `seat`; C41411000 and CV0150SVQF necks 41.0 default; CV0150SVQF hangs six-pad (inlet) end up; AGV0250PVIF `build(part="full")` adds switch holders, cables, plugs (check within 155 mm of -x near y 182-194, 348-360); KJL275808 display toward the operator, DE-9 needs 45 mm; AA01A `rear` datum 115.1 -> 117.6 | G | todo |
-| G6 | R1 | furnace: re-run the growth model (feet on 4.80 shims; platform 338 x 378) | G | todo |
-| G7 | R2 | `stage.py` builds the heater `detail="light"`; `stage.py --full-heater` check | G | todo |
-| G8 | R14 | -CM-2 switches on V1 and V2: keep about 60 mm plus the cable bend clear above | G | todo |
-| G9 | R15 | Z+ 89.5 tall on legs, 388 deep overall, 55 mm rear keep-out; E5CC 59.0 behind the door without its cover, 72.1 with | G | todo |
+| G1 | R17 | `design/growth/cad/model.py` lines 95-97: `pump_l/w/h` 358.0/140.0/181.0 -> 357.91/139.70/181.12 (or read from the library part) | G | done (e846a7f) |
+| G2 | R17 | exhaust hose routing takes `datums("agilent")["exhaust"]` (tip at Y -15.84; old model 4 mm) | G | done (e846a7f); barb root and lead-in from the maker STEP (f7546bb) |
+| G3 | R18 | `groups/gas.py` line 526: "aluminum body, 316 wetted" -> stainless flow body; MFC mass 544 g each; DB-9 hood and bend need about 60 mm (room exists) | G | done (e846a7f) |
+| G4 | R14 | regenerate `design/growth/cad/out` (cut list M7 243 -> 255; wrench CSV, four wider arcs) and renders | G | done (e846a7f) |
+| G5 | R13 | exhaust notes: ASVQF25-24DC datums unchanged, new `seat`; C41411000 and CV0150SVQF necks 41.0 default; CV0150SVQF hangs six-pad (inlet) end up; AGV0250PVIF `build(part="full")` adds switch holders, cables, plugs (check within 155 mm of -x near y 182-194, 348-360); KJL275808 display toward the operator, DE-9 needs 45 mm; AA01A `rear` datum 115.1 -> 117.6 | G | done (e846a7f) |
+| G6 | R1 | furnace: re-run the growth model (feet on 4.80 shims; platform 338 x 378) | G | confirmed: shims 4.80 mm, platform 338.0 x 378.0 |
+| G7 | R2 | `stage.py` builds the heater `detail="light"`; `stage.py --full-heater` check | G | done (e846a7f): 37 pass |
+| G8 | R14 | -CM-2 switches on V1 and V2: keep about 60 mm plus the cable bend clear above | G | done (e846a7f): 96 mm clear |
+| G9 | R15 | Z+ 89.5 tall on legs, 388 deep overall, 55 mm rear keep-out; E5CC 59.0 behind the door without its cover, 72.1 with | G | done (e846a7f); the E5CC adapter is now its own part, fitted from behind (f7546bb) |
 
 ## In-situ and mechanical
 
 | # | From | Hand-off | Owner | Status |
 |---|---|---|---|---|
-| M1 | R7 | `design/mechanical/cad/model.py`: the punch bears on `load_seat_top` (z 13.72, 2.29 below the top) inside the 6.35 mm U-notch: load nose <= 5.24 mm dia (`LOAD_NOSE_MAX_D_MM`), >= 2.29 mm long (`LOAD_NOSE_MIN_LEN_MM`); same for the in-situ overload cartridge face | M | todo |
-| M2 | R7 | `bolt_down_seat` z 10.16 -> 12.95: a 6-32 x 3/4 SHCS leaves about 6.1 mm of thread below the mount face; check the tapped depth in the 8 mm plate | M | todo |
-| M3 | R8 | thermocouple route: first bend starts 4.1 mm from the tip at r 4.72 (3 x D); at WIKA's 5 x D (7.87) it starts 0.9 mm from the tip: lengthen the first leg to 18 mm or more; use `bent_route()` / `check_route()` from the part's build.py | M | todo |
-| M4 | R8 | add the mated SMPW-K-F jack (`parts(path)["jack"]`) and its leads to the module and the moving-probe sweep | M | todo |
-| M5 | R12 | QF50XQF40 is 43.18 (drawing) or 39.878 (Lesker CAD): the probe stack shortens 3.30 mm if the part matches the CAD | M | note |
-| M6 | R8, R9, R10 | `design/in-situ/cad/FIDELITY.md` lines 81-82 (Raman probe, MK2-M5), `design/mechanical/cad/out/library_fidelity.md` (KMQIN envelope 19.00 x 8.00 x 654.60 -> 17.02 x 8.28 x 644.55) | M | todo |
-| M7 | R10 | MK2-M5 at IF-07: two S35 sockets 80 mm apart under the mounting face (sample X 39.65, counterweight X -40.35, Y -18.29, seat Z -43.55); NW10 purge inlet at `vacuum_port`; allow 80 mm on -X for the plugs | M, S | todo |
+| M1 | R7 | `design/mechanical/cad/model.py`: the punch bears on `load_seat_top` (z 13.72, 2.29 below the top) inside the 6.35 mm U-notch: load nose <= 5.24 mm dia (`LOAD_NOSE_MAX_D_MM`), >= 2.29 mm long (`LOAD_NOSE_MIN_LEN_MM`); same for the in-situ overload cartridge face | M | done (e846a7f): fault `fat-nose` |
+| M2 | R7 | `bolt_down_seat` z 10.16 -> 12.95: a 6-32 x 3/4 SHCS leaves about 6.1 mm of thread below the mount face; check the tapped depth in the 8 mm plate | M | done (e846a7f): 6.10 mm engaged (needs 5.26) |
+| M3 | R8 | thermocouple route: first bend starts 4.1 mm from the tip at r 4.72 (3 x D); at WIKA's 5 x D (7.87) it starts 0.9 mm from the tip: lengthen the first leg to 18 mm or more; use `bent_route()` / `check_route()` from the part's build.py | M | done (e846a7f): first bend 15.3 mm from the junction |
+| M4 | R8 | add the mated SMPW-K-F jack (`parts(path)["jack"]`) and its leads to the module and the moving-probe sweep | M | done (e846a7f): jack and leads drawn; M26b maps them |
+| M5 | R12 | QF50XQF40 is 43.18 (drawing) or 39.878 (Lesker CAD): the probe stack shortens 3.30 mm if the part matches the CAD | M | option `--qf50x cad` added (e846a7f); it fails as drawn: measure the reducers before the hub is machined (for Rob/Sterling) |
+| M6 | R8, R9, R10 | `design/in-situ/cad/FIDELITY.md` lines 81-82 (Raman probe, MK2-M5), `design/mechanical/cad/out/library_fidelity.md` (KMQIN envelope 19.00 x 8.00 x 654.60 -> 17.02 x 8.28 x 644.55) | M | done (e846a7f) |
+| M7 | R10 | MK2-M5 at IF-07: two S35 sockets 80 mm apart under the mounting face (sample X 39.65, counterweight X -40.35, Y -18.29, seat Z -43.55); NW10 purge inlet at `vacuum_port`; allow 80 mm on -X for the plugs | M, S | done (e846a7f): IF-07 numbers |
 
 ## Robotics and safety
 
