@@ -43,7 +43,7 @@ def assumed_gas_s_per_step(pick):
 
 
 def j1_rows():
-    with open(HERE / "j1_runs.csv") as f:
+    with open(os.environ.get("J1_RUNS") or HERE / "j1_runs.csv") as f:
         return list(csv.DictReader(f))
 
 
@@ -137,7 +137,10 @@ def progress(d):
         th = last_thermo(logs[-1]) if logs else None
         step = int(th[0]) if th else 0
         nc = int(float(th[5])) if th else 0
-        state = "done" if (run / "final.data").exists() else ("running or stopped" if th else "no log yet")
+        prov = run / "PROVENANCE.json"
+        pst = json.loads(prov.read_text()).get("state") if prov.exists() else None
+        state = "done" if (run / "final.data").exists() else (f"{pst} (last job)" if pst else
+                                                               ("running" if th else "no log yet"))
         print(f"| {name} | {s} | {state} | {step} | {nsteps:.1e} | {step * 0.002 / 1000:.2f} | {nc} of {nadd} |")
 
 
@@ -146,9 +149,12 @@ def main():
     ap.add_argument("throughput", nargs="?")
     ap.add_argument("--pick", default=os.environ.get("PICK"))
     ap.add_argument("--ps", type=float, default=float(os.environ.get("PS", 500)))
-    ap.add_argument("--progress")
+    ap.add_argument("--progress", help="a campaign's j1 directory")
+    ap.add_argument("--runs", help="the J1 runs table (default j1_runs.csv, or J1_RUNS)")
     ap.add_argument("--json", help="also write the sizing here")
     a = ap.parse_args()
+    if a.runs:
+        os.environ["J1_RUNS"] = a.runs
     if a.progress:
         progress(a.progress)
         return

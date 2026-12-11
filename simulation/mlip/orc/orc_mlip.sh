@@ -2,30 +2,44 @@
 # Run 11 (MLIPs) on BYU's supercomputer (ORC): the login-node entry point, after byu-vcl's hpc/byu_rc/orc.sh. The
 # gated ORC session calls it over its open SSH connection,
 #   ssh orc 'bash -lc "bash ~/autonomous-cnt-growth/simulation/mlip/orc/orc_mlip.sh status"'
-# BRIEF.md says what to run, in which order, what to check and what to bring back; README.md has the sizing.
+# BRIEF.md says what to run, in which order, what to check and what to bring back; README.md has the sizing, the
+# gate and what each job keeps.
 #
-#   orc_mlip.sh setup [FAMILY ...]     login node (compute nodes have no internet): the partial clone at BRANCH's tip,
-#                                      the conda environments (setup_env.sh; default deepmd orb grace sevenn mace),
-#                                      DeepCNT-22 (fetch_models.sh, sha256-checked) and every foundation model's
-#                                      weights (prefetch_models.py, one CPU energy each)
-#   orc_mlip.sh smoke                  J0, one L40S for at most 1.5 h (smoke_gpu.sbatch)
-#   orc_mlip.sh size [PICK]            the GPU-hour table for J1 to J3 from J0's measured speeds (size_jobs.py)
-#   orc_mlip.sh submit j1a|j1b|j1c     a J1 set: DeepCNT-22 carbon supply in LAMMPS, PACK runs per GPU (csupply.sbatch)
-#   orc_mlip.sh submit j2 PICK ENV     J2: Fe55 in C2H4 + H2 with the picked foundation potential (fm_gas.sbatch)
-#   orc_mlip.sh submit j3 PICK ENV     J3: melting of Fe55 with carbon, DeepCNT-22 and the pick (melt.sbatch)
-#   orc_mlip.sh submit j1x PICK ENV    J1x: the runner's carbon-supply conditions with a second potential (xsupply.sbatch)
-#   orc_mlip.sh status                 the queue, this work's jobs (sacct), each J1 run's progress, the quota
-#   orc_mlip.sh pack smoke|j1|j1x|j2|j3  the small results as one tarball with home paths, the username and the user
-#                                      id scrubbed; prints its path under the home directory (TRAJ=1 adds frames)
-#   orc_mlip.sh fetch smoke|j1|j1x|j2|j3  ON THE RUNNER, in this repo's checkout: pack over the open connection, copy,
-#                                      unpack into simulation/mlip/orc/results/<what>/<stamp>/ for review and commit
+#   orc_mlip.sh setup [FAMILY ...]       login node (compute nodes have no internet): the partial clone at BRANCH's tip
+#                                        (or REF), the conda environments (setup_env.sh), DeepCNT-22 (fetch_models.sh,
+#                                        sha256-checked), every foundation model's weights (prefetch_models.py) and
+#                                        models.json (sha256 of every model file, an input of every job)
+#   orc_mlip.sh smoke                    J0, one L40S for at most 1.5 h (smoke_gpu.sbatch)
+#   orc_mlip.sh size [PICK]              the GPU-hour table for J1 to J3 from J0's measured speeds (size_jobs.py)
+#   orc_mlip.sh submit production [PICK ENV]
+#                                        all six jobs of the campaign with the gate (README.md, "The gate"): j1a, j3
+#                                        and j1x (XPICKS) now; j1check after j1a (CHECK_DEP, default afterany); j1b,
+#                                        j1c segment 1 and j2 afterok on j1check; j1c segment 2 aftercorr on segment 1
+#                                        (task i continues run i from its restart file). PICK ENV default
+#                                        grace-2l-omat grace, J0's pick for J2 and J3.
+#   orc_mlip.sh submit gated [PICK ENV]  j1check, j1b, j1c and j2 only (after j1a ran, or to rerun a failed gate
+#                                        with J1CHECK_ARGS)
+#   orc_mlip.sh submit j1a|j1b|j1c|j1check | j2|j3|j1x PICK ENV
+#                                        one job; DEP (a Slurm dependency such as afterok:123) chains it
+#   orc_mlip.sh tree [CAMPAIGN]          the campaign's jobs as a dependency tree, with Slurm states and reasons
+#   orc_mlip.sh status [CAMPAIGN]        the tree, each J1 run's progress and the quota
+#   orc_mlip.sh pack [CAMPAIGN] [--all]  finished runs into scrubbed tar.zst bundles of at most 4.5 GB, bundles.csv
+#                                        and the campaign's MANIFEST.csv (pack.py); prints work-relative paths only
+#   orc_mlip.sh fetch [CAMPAIGN]         ON THE RUNNER, in this repo's checkout: pack over the open connection, then
+#                                        pack.py fetch (bundles that fit the runner's disk, sha256-checked; small
+#                                        files into results/CAMPAIGN/files; age-encrypted artifact slots; DATA.md)
+#   orc_mlip.sh pack smoke | fetch smoke J0's results, the same way (its directories under smoke/ are the runs)
 #
-# submit is safe to repeat: a set with a job queued or running is not submitted again, a J1 run with final.data is
-# skipped and an unfinished one continues from its newest restart file, so resubmitting a set is how a run that hit
-# the time limit goes on. Settings from the environment: REPO (default ~/autonomous-cnt-growth), BRANCH (default
-# claude/simulation-wave), MLIP_WORK (default ~/cnt_hpc/mlip), PACK (J1 runs per GPU, default from J0 or 4), TIME
-# (Slurm --time), GPUS (default l40s:1), PS (J2 picoseconds, default 500), TRAJ (pack: 1 to add trajectories), REF
-# (setup: a commit on BRANCH instead of its tip).
+# Campaign: CAMPAIGN (default prod1) is one round of production jobs, in $MLIP_WORK/campaigns/CAMPAIGN with
+# logs/ (Slurm output), jobs.csv (every submission: job id, dependency, commit, command line) and a directory
+# per job type. submit is safe to repeat: a job with the same name queued or running is not submitted again, a
+# finished run is skipped and an unfinished J1 run continues from its newest restart file.
+# Settings from the environment: REPO (default ~/autonomous-cnt-growth), BRANCH (default claude/simulation-wave),
+# MLIP_WORK (default ~/cnt_hpc/mlip), GPUS (default l40s:1), PACK (J1 runs per GPU, default 1), PS (J2 ps, 500),
+# XPICKS (J1x potentials, default "orb-v3-c-inf-mpa:orb grace-2l-omat:grace"), CHECK_DEP (afterany or afterok),
+# KILL_INVALID (yes: Slurm cancels a job whose dependency can never be met, so a failed gate leaves no pending
+# jobs), J1CHECK_ARGS (check_j1.py options), TIME_<JOB> (Slurm --time per job, for example TIME_J1B=12:00:00),
+# REF (setup: a commit on BRANCH instead of its tip).
 # No QOS is set: ORC picks one (the L40S partition accepts gpu, gstandby and standby).
 set -eo pipefail
 ACTION="${1:-}"
@@ -38,6 +52,14 @@ W="$MLIP_WORK"
 M="$REPO/simulation/mlip"
 GPUS="${GPUS:-l40s:1}"
 ORC_REPO_PATH="${ORC_REPO_PATH:-~/autonomous-cnt-growth}"   # fetch: the clone on ORC, as the remote shell sees it
+export CAMPAIGN="${CAMPAIGN:-prod1}"
+case "$ACTION" in tree | status | pack | fetch) [ -n "$WHAT" ] && [ "${WHAT#-}" = "$WHAT" ] && CAMPAIGN="$WHAT" ;; esac
+C="$W/campaigns/$CAMPAIGN"
+# Slurm time limits: about 4 times J0's hours per run for the short jobs, 24 h for j1c's first segment (README.md)
+TIME_J1A="${TIME_J1A:-06:00:00}" TIME_J1B="${TIME_J1B:-16:00:00}" TIME_J1C="${TIME_J1C:-24:00:00}"
+TIME_J1C2="${TIME_J1C2:-12:00:00}" TIME_J2="${TIME_J2:-10:00:00}" TIME_J3="${TIME_J3:-08:00:00}"
+TIME_J1X="${TIME_J1X:-04:00:00}" TIME_J1CHECK="${TIME_J1CHECK:-01:00:00}"
+XPICKS="${XPICKS:-orb-v3-c-inf-mpa:orb grace-2l-omat:grace}"
 
 die() { echo "$*" >&2; exit 1; }
 
@@ -45,21 +67,44 @@ die() { echo "$*" >&2; exit 1; }
 scrub() {
     local uid; uid="$(id -u)"
     if [ -n "${USER:-}" ]; then
-        sed -e "s#$HOME#~#g" -e "s#/home/[^/[:space:]]*#~#g" -e "s#\b$USER\b#<user>#g" -e "s#\b$uid\b#<uid>#g"
+        sed -e "s#$HOME#~#g" -e "s#/home/[^/[:space:]]*#~#g" -e "s#\b$USER\b#<user>#g" -e "s#/run/user/$uid#/run/user/<uid>#g"
     else
-        sed -e "s#$HOME#~#g" -e "s#/home/[^/[:space:]]*#~#g" -e "s#\b$uid\b#<uid>#g"
+        sed -e "s#$HOME#~#g" -e "s#/home/[^/[:space:]]*#~#g" -e "s#/run/user/$uid#/run/user/<uid>#g"
     fi
 }
-scrub_tree() {  # every text file under DIR, in place (grep -I skips binary files)
-    local f
-    find "$1" -type f -size -50M -print0 | while IFS= read -r -d '' f; do
-        grep -Iq . "$f" 2> /dev/null || continue
-        scrub < "$f" > "$f.s" && mv "$f.s" "$f"
-    done
-}
-conda_on() { module load miniforge3; eval "$(conda shell.bash hook)"; }
-record() { echo "$1 $2 $(date -u +%Y-%m-%dT%H:%M:%SZ) $(git -C "$REPO" rev-parse --short HEAD)" >> "$W/jobs.txt"; }
+conda_on() { module load miniforge3 > /dev/null 2>&1 || true; eval "$(conda shell.bash hook)"; }
 queued() { squeue --me -h -n "$1" -o %i 2> /dev/null | grep -q .; }
+commit() { git -C "$REPO" rev-parse HEAD 2> /dev/null || echo unknown; }
+
+# sbatch with the campaign's settings; records the submission in $C/jobs.csv and prints the job id.
+#   sb WHAT NAME DEPENDENCY ARRAY TIME GPU(yes/no) SCRIPT [VAR=VALUE ...]
+sb() {
+    local what=$1 name=$2 dep=$3 array=$4 time=$5 gpu=$6 script=$7 jid
+    shift 7
+    local -a args=(--parsable --job-name="$name" --time="$time" --output="$C/logs/%x_%A_%a.out")
+    [ -n "$array" ] && args+=(--array="$array") || args[3]="--output=$C/logs/%x_%j.out"
+    [ "$gpu" = yes ] && args+=(--gpus="$GPUS")
+    [ -n "$dep" ] && args+=(--dependency="$dep" --kill-on-invalid-dep="${KILL_INVALID:-yes}")
+    mkdir -p "$C/logs"
+    [ -f "$C/jobs.csv" ] || echo "submitted_utc,campaign,what,job_id,name,dependency,array,time,commit,script,settings" \
+        > "$C/jobs.csv"
+    # the settings go through the environment (--export=ALL), never through --export's comma list
+    export MLIP_SUBMIT_CMD="orc_mlip.sh $ACTION ${WHAT} | sbatch ${args[*]} $script | $*"
+    jid="$(cd "$C" && env "$@" REPO="$REPO" MLIP_WORK="$W" CAMPAIGN="$CAMPAIGN" sbatch "${args[@]}" --export=ALL "$M/orc/$script")"
+    jid="${jid%%;*}"
+    [ -n "$jid" ] || die "sbatch gave no job id for $what"
+    echo "$(date -u +%Y-%m-%dT%H:%M:%SZ),$CAMPAIGN,$what,$jid,$name,${dep:-none},${array:-none},$time,$(commit),$script,$(echo "$*" | tr ',' ';')" \
+        >> "$C/jobs.csv"
+    echo "$jid"
+}
+
+j1_tasks() {  # the array range for a J1 set: one task per PACK rows of j1_runs.csv (or J1_RUNS)
+    local n pack
+    n="$(awk -F, -v s="$1" 'NR > 1 && $1 == s' "${J1_RUNS:-$M/orc/j1_runs.csv}" | wc -l)"
+    pack="${PACK:-1}"
+    [ "$n" -gt 0 ] || die "no rows for $1 in j1_runs.csv"
+    echo "0-$(( (n + pack - 1) / pack - 1 ))"
+}
 
 setup() {
     [ -d "$REPO/.git" ] || git clone -q --filter=blob:none --no-checkout \
@@ -77,6 +122,9 @@ setup() {
         DEEPCNT_PB="$W/models/deepcnt-22.pb" python -I "$M/orc/prefetch_models.py" --family "$fam" 2>&1 | scrub || bad=1
         conda deactivate
     done
+    # sha256 of every model file the jobs load (DeepCNT-22 and the foundation-model caches): an input of every job
+    python3 -I "$M/orc/provenance.py" models "$W/models" ~/.cache/orb ~/.cache/grace ~/.cache/mace \
+        ~/.cache/sevenn ~/.cache/torch/hub --out "$W/models/models.json.new" && mv "$W/models/models.json.new" "$W/models/models.json"
     [ "$bad" -eq 0 ] && echo "setup done" || die "setup: a family failed (above)"
 }
 
@@ -84,14 +132,14 @@ smoke() {
     local stamp out jid
     stamp="$(date -u +%Y%m%dT%H%M%SZ)"
     out="$W/smoke/$stamp"
-    mkdir -p "$out" "$W/logs"
+    mkdir -p "$out" "$W/smoke/logs"
     echo "$stamp" > "$out/stamp.txt"
     git -C "$REPO" rev-parse HEAD > "$out/commit.txt"
-    jid="$(cd "$W" && sbatch --parsable --gpus="$GPUS" ${TIME:+--time=$TIME} \
-        --export=ALL,REPO="$REPO",OUT="$out",MLIP_WORK="$W" "$M/orc/smoke_gpu.sbatch")"
+    export MLIP_SUBMIT_CMD="orc_mlip.sh smoke | sbatch --gpus=$GPUS ${TIME:+--time=$TIME} smoke_gpu.sbatch"
+    jid="$(cd "$W" && env REPO="$REPO" OUT="$out" MLIP_WORK="$W" sbatch --parsable --gpus="$GPUS" ${TIME:+--time=$TIME} \
+        --output="$W/smoke/logs/%x_%j.out" --export=ALL "$M/orc/smoke_gpu.sbatch")"
     echo "$jid" > "$out/jobs.txt"
     ln -sfn "$out" "$W/smoke/latest"
-    record smoke "$jid"
     echo "J0 submitted as job $jid; results in ${out/#$HOME/\~}"
 }
 
@@ -100,121 +148,115 @@ size() {
     python3 "$M/orc/size_jobs.py" "$W/smoke/latest/throughput.json" ${WHAT:+--pick "$WHAT"} --json "$W/sizing.json"
 }
 
-submit() {
-    local jid n pack tasks
-    mkdir -p "$W/logs"
-    case "$WHAT" in
+submit_one() {  # WHAT [PICK ENV]; DEP from the environment
+    local what=$1 pick=${2:-} env=${3:-} name script
+    case "$what" in
     j1a | j1b | j1c)
-        queued "mlip-$WHAT" && { echo "$WHAT has a job queued or running; not submitted again"; return 0; }
-        [ -f "$W/models/deepcnt-22.pb" ] || die "no DeepCNT-22: orc_mlip.sh setup"
-        n="$(awk -F, -v s="$WHAT" 'NR > 1 && $1 == s' "$M/orc/j1_runs.csv" | wc -l)"
-        pack="${PACK:-$(python3 -c "import json; print(json.load(open('$W/sizing.json'))['pack'])" 2> /dev/null || echo 4)}"
-        tasks=$(( (n + pack - 1) / pack ))
-        jid="$(cd "$W" && sbatch --parsable --job-name="mlip-$WHAT" --gpus="$GPUS" --array=0-$((tasks - 1)) \
-            ${TIME:+--time=$TIME} --export=ALL,REPO="$REPO",SET="$WHAT",PACK="$pack",MLIP_WORK="$W" \
-            "$M/orc/csupply.sbatch")"
-        record "$WHAT" "$jid"
-        echo "$WHAT: $n runs, $pack per GPU, job $jid (array 0-$((tasks - 1)))"
+        [ -f "${DEEPCNT_PB:-$W/models/deepcnt-22.pb}" ] || die "no DeepCNT-22: orc_mlip.sh setup"
+        name="mlip-$what"
+        queued "$name" && { echo "$name is queued or running; not submitted again" >&2; return 0; }
+        local tv="TIME_${what^^}"
+        sb "$what" "$name" "${DEP:-}" "$(j1_tasks "$what")" "${!tv}" yes csupply.sbatch SET="$what" PACK="${PACK:-1}"
+        ;;
+    j1check)
+        name="mlip-j1check"
+        queued "$name" && { echo "$name is queued or running; not submitted again" >&2; return 0; }
+        sb j1check "$name" "${DEP:-}" "" "$TIME_J1CHECK" no j1check.sbatch SET=j1a "J1CHECK_ARGS=${J1CHECK_ARGS:-}"
         ;;
     j2 | j3 | j1x)
-        local pick="${3:-}" env="${4:-}"
-        [ -n "$pick" ] && [ -n "$env" ] || die "usage: orc_mlip.sh submit $WHAT PICK ENV (for example orb-v3-c-inf-mpa orb)"
-        local name="mlip-$WHAT-$pick"   # one job per job type and potential (J1x may run for two potentials)
-        queued "$name" && { echo "$WHAT with $pick has a job queued or running; not submitted again"; return 0; }
-        local script=fm_gas.sbatch; [ "$WHAT" = j3 ] && script=melt.sbatch; [ "$WHAT" = j1x ] && script=xsupply.sbatch
-        jid="$(cd "$W" && sbatch --parsable --job-name="$name" --gpus="$GPUS" ${TIME:+--time=$TIME} \
-            --export=ALL,REPO="$REPO",PICK="$pick",ENV="$env",PS="${PS:-500}",MLIP_WORK="$W" "$M/orc/$script")"
-        record "$WHAT" "$jid"
-        echo "$WHAT: $pick ($env), job $jid"
+        [ -n "$pick" ] && [ -n "$env" ] || die "usage: orc_mlip.sh submit $what PICK ENV (for example grace-2l-omat grace)"
+        name="mlip-$what-$pick"   # one job per job type and potential (J1x runs for two potentials)
+        queued "$name" && { echo "$name is queued or running; not submitted again" >&2; return 0; }
+        case "$what" in
+        j2) sb j2 "$name" "${DEP:-}" 0-5 "$TIME_J2" yes fm_gas.sbatch PICK="$pick" ENV="$env" PS="${PS:-500}" ;;
+        j3) sb j3 "$name" "${DEP:-}" 0-5 "$TIME_J3" yes melt.sbatch PICK="$pick" ENV="$env" ;;
+        j1x) sb "j1x-$pick" "$name" "${DEP:-}" 0-3 "$TIME_J1X" yes xsupply.sbatch PICK="$pick" ENV="$env" ;;
+        esac
         ;;
-    *) die "usage: orc_mlip.sh submit j1a|j1b|j1c | j2 PICK ENV | j3 PICK ENV | j1x PICK ENV" ;;
+    *) die "usage: orc_mlip.sh submit production|gated [PICK ENV] | j1a|j1b|j1c|j1check | j2|j3|j1x PICK ENV" ;;
     esac
 }
 
+running_id() {  # the job id of NAME if it is queued or running
+    squeue --me -h -n "$1" -o %i 2> /dev/null | head -n 1 | sed 's/_.*//'
+}
+
+submit_gated() {  # PICK ENV J1A_ID: the check and the three big jobs behind it
+    local pick=$1 env=$2 j1a=$3 chk j1b j1c1 j1c2 j2
+    if [ -n "$j1a" ]; then
+        chk="$(DEP="${CHECK_DEP:-afterany}:$j1a" submit_one j1check)"
+    else
+        chk="$(DEP="" submit_one j1check)"
+    fi
+    [ -n "$chk" ] || chk="$(running_id mlip-j1check)"
+    j1b="$(DEP="afterok:$chk" submit_one j1b)"
+    j1c1="$(DEP="afterok:$chk" submit_one j1c)"
+    if [ -n "$j1c1" ]; then
+        j1c2="$(DEP="aftercorr:$j1c1" TIME_J1C="$TIME_J1C2" sb_seg2)"
+    fi
+    j2="$(DEP="afterok:$chk" submit_one j2 "$pick" "$env")"
+    echo "j1check $chk (${CHECK_DEP:-afterany} on j1a ${j1a:-none}); j1b ${j1b:-not submitted}, j1c ${j1c1:-not submitted}" \
+        "then ${j1c2:-none}, j2 ${j2:-not submitted} (afterok on j1check)"
+}
+
+sb_seg2() {  # j1c's second segment: same runs, continued from their restart files (aftercorr on segment 1)
+    sb j1c-2 mlip-j1c-2 "$DEP" "$(j1_tasks j1c)" "$TIME_J1C2" yes csupply.sbatch SET=j1c PACK="${PACK:-1}"
+}
+
+submit() {
+    mkdir -p "$C/logs"
+    local pick="${3:-grace-2l-omat}" env="${4:-grace}" j1a xp
+    case "$WHAT" in
+    production)
+        [ -f "${DEEPCNT_PB:-$W/models/deepcnt-22.pb}" ] || die "no DeepCNT-22: orc_mlip.sh setup"
+        j1a="$(DEP="" submit_one j1a)"
+        [ -n "$j1a" ] || j1a="$(running_id mlip-j1a)"
+        echo "j1a ${j1a:-?}; j3 $(DEP="" submit_one j3 "$pick" "$env" || echo failed)"
+        for xp in $XPICKS; do
+            echo "j1x ${xp%%:*}: $(DEP="" submit_one j1x "${xp%%:*}" "${xp#*:}" || echo failed)"
+        done
+        submit_gated "$pick" "$env" "$j1a"
+        tree
+        ;;
+    gated)
+        submit_gated "$pick" "$env" "$(running_id mlip-j1a)"
+        tree
+        ;;
+    *) submit_one "$WHAT" "${3:-}" "${4:-}" ;;
+    esac
+}
+
+tree() {
+    [ -f "$C/jobs.csv" ] || { echo "campaign $CAMPAIGN: no jobs yet"; return 0; }
+    python3 -I "$M/orc/tree.py" "$C/jobs.csv" | scrub
+}
+
 status() {
-    squeue --me -o "%.18i %.12j %.8T %.10M %.12l %.10q %R"
-    if [ -f "$W/jobs.txt" ]; then
-        local ids; ids="$(awk '{print $2}' "$W/jobs.txt" | paste -sd, -)"
-        echo "this work's jobs (jobs.txt):"
-        sacct -X -j "$ids" --format=JobID%20,JobName%12,Partition,QOS,State,Elapsed,NodeList%10 2> /dev/null | scrub
-    fi
-    if [ -d "$W/j1" ]; then
+    tree
+    if [ -d "$C/j1" ]; then
         echo "J1 runs:"
-        python3 "$M/orc/size_jobs.py" --progress "$W/j1"
+        python3 "$M/orc/size_jobs.py" --progress "$C/j1" ${J1_RUNS:+--runs "$J1_RUNS"}
     fi
+    for f in "$C"/check/*/check_*.md; do [ -f "$f" ] && { echo "J1 check ($(basename "$f")):"; head -n 40 "$f"; }; done
     echo "orcquota:"
     orcquota 2>&1 | scrub || true
 }
 
 pack() {
-    local stamp tmp out d r
-    stamp="$(date -u +%Y%m%dT%H%M%SZ)"
-    mkdir -p "$W/fetch"
-    tmp="$(mktemp -d "$W/fetch/.pack.XXXXXX")"
-    case "$WHAT" in
-    smoke)
-        [ -e "$W/smoke/latest" ] || die "no J0 yet: orc_mlip.sh smoke"
-        d="$(readlink -f "$W/smoke/latest")"
-        mkdir -p "$tmp/smoke/logs" "$tmp/smoke/env"
-        (cd "$d" && cp -r --parents ./*.json ./*.txt ./*.csv ./*.log md_src/out/*.json "$tmp/smoke/" 2> /dev/null || true)
-        cp "$W"/logs/mlip-smoke_"$(cat "$d/jobs.txt")".out "$tmp/smoke/logs/" 2> /dev/null || true
-        cp "$W"/env/freeze-*.txt "$tmp/smoke/env/" 2> /dev/null || true
-        [ -f "$W/sizing.json" ] && cp "$W/sizing.json" "$tmp/smoke/"
-        ;;
-    j1)
-        for r in "$W"/j1/*/; do
-            r="${r%/}"; d="$tmp/j1/$(basename "$r")"; mkdir -p "$d"
-            cp "$r"/summary.json "$r"/analyze.out "$r"/final.data "$d/" 2> /dev/null || true
-            # the thermo lines only (a 8e7-step run's log is long)
-            for f in "$r"/log.lammps.*; do [ -f "$f" ] && grep -E "^\s*[0-9]+ |Performance|ERROR|WARNING" "$f" | tail -2000 > "$d/$(basename "$f")"; done
-            [ -f "$r/lmp.out" ] && tail -50 "$r/lmp.out" > "$d/lmp.out.tail"
-            [ "${TRAJ:-0}" = 1 ] && cp "$r"/traj.lammpstrj "$d/" 2> /dev/null || true
-        done
-        mkdir -p "$tmp/logs"; cp "$W"/logs/mlip-j1*.out "$tmp/logs/" 2> /dev/null || true
-        ;;
-    j2 | j3 | j1x)
-        for r in "$W/$WHAT"/*/; do
-            r="${r%/}"; d="$tmp/$WHAT/$(basename "$r")"; mkdir -p "$d"
-            cp "$r"/md_src/out/*.json "$d/" 2> /dev/null || true
-            [ "${TRAJ:-0}" = 1 ] && cp "$r"/md_src/out/*.extxyz "$d/" 2> /dev/null || true
-        done
-        mkdir -p "$tmp/logs"; cp "$W"/logs/mlip-"$WHAT"[-_]*.out "$tmp/logs/" 2> /dev/null || true
-        ;;
-    *) die "usage: orc_mlip.sh pack smoke|j1|j1x|j2|j3" ;;
-    esac
-    cp "$W/jobs.txt" "$tmp/" 2> /dev/null || true
-    echo "$stamp" > "$tmp/stamp.txt"
-    scrub_tree "$tmp"
-    out="$W/fetch/$WHAT-$stamp.tar.gz"
-    tar -czf "$out" -C "$tmp" .
-    rm -rf "$tmp" 2> /dev/null || true
-    echo "${out#"$HOME"/}"
-}
-
-# pack's answer, the tarball's path, out of what ORC's login shell prints around it (a banner whose color codes run
-# into the next line).
-packed_path() {
-    sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | { grep -oE '[A-Za-z0-9._/~-]*fetch/[A-Za-z0-9._-]+\.tar\.gz' || true; } | tail -n1
+    local camp_dir=$C out=$W/fetch/$CAMPAIGN
+    [ "$CAMPAIGN" = smoke ] && camp_dir=$W/smoke
+    [ -d "$camp_dir" ] || die "no campaign $CAMPAIGN"
+    conda_on 2> /dev/null || true
+    echo "=== pack $CAMPAIGN"
+    MLIP_COMMIT="$(commit)" python3 -I "$M/orc/pack.py" pack "$camp_dir" --out "$out" "${@:3}" 2>&1 | scrub
+    echo "packed: fetch/$CAMPAIGN/bundles.csv"
 }
 
 fetch() {  # on the runner
-    local top remote tmp dest stamp
     ssh -O check orc 2> /dev/null || die "fetch runs on the runner, where the ORC connection is open (ssh -O check orc failed)"
-    top="$(git -C "$HERE" rev-parse --show-toplevel)"
-    remote="$(ssh orc "bash -lc \"bash $ORC_REPO_PATH/simulation/mlip/orc/orc_mlip.sh pack $WHAT\"" \
-        2> >(sed -E 's#/home/[^/[:space:]]+#~#g' >&2) | packed_path)"
-    case "$remote" in */fetch/*.tar.gz) ;; *) die "pack failed on ORC" ;; esac
-    tmp="$(mktemp -d)"
-    scp -q "orc:$remote" "$tmp/f.tar.gz"
-    mkdir -p "$tmp/x" && tar -xzf "$tmp/f.tar.gz" -C "$tmp/x"
-    stamp="$(cat "$tmp/x/stamp.txt" 2> /dev/null || date -u +%Y%m%dT%H%M%SZ)"
-    dest="$top/simulation/mlip/orc/results/$WHAT/$stamp"
-    mkdir -p "$dest" && cp -r "$tmp/x/." "$dest/"
-    rm -rf "$tmp"
-    if grep -rlE '/home/|/run/user/' "$dest" > /dev/null 2>&1; then
-        echo "WARNING: a home path is left in $(grep -rlE '/home/|/run/user/' "$dest" | wc -l) file(s); scrub before committing"
-    fi
-    echo "unpacked into ${dest#"$top"/} ($(find "$dest" -type f | wc -l) files, $(du -sh "$dest" | cut -f1)): review, then commit"
+    ssh orc "bash -lc \"CAMPAIGN=$CAMPAIGN bash $ORC_REPO_PATH/simulation/mlip/orc/orc_mlip.sh pack $CAMPAIGN\"" \
+        2> >(sed -E 's#/home/[^/[:space:]]+#~#g' >&2) | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' | sed -n '/^=== pack/,$p'
+    python3 -I "$HERE/pack.py" fetch "$CAMPAIGN" --remote "${ORC_WORK_REL:-cnt_hpc/mlip}"
 }
 
 case "$ACTION" in
@@ -222,8 +264,9 @@ setup) setup "$@" ;;
 smoke) smoke ;;
 size) size ;;
 submit) submit "$@" ;;
+tree) tree ;;
 status) status ;;
-pack) pack ;;
+pack) pack "$@" ;;
 fetch) fetch ;;
-*) sed -n '2,30p' "$0"; exit 1 ;;
+*) sed -n '2,46p' "$0"; exit 1 ;;
 esac

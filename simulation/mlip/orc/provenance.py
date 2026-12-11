@@ -8,6 +8,8 @@ Per run directory (one J1 run, one J1x/J2/J3 task, the J1 check, J0):
     provenance.py begin RUN --job j1c --campaign prod1 --lock LOCKFILE [--script FILE] [--resumed-from FILE]
                             [--seed S] [--input FILE ...]       open a segment (a j1c run has one per 24 h job)
     provenance.py cmd   RUN -- COMMAND ...                       record a command line before it runs
+    provenance.py lock  RUN --lock LOCKFILE --name ENV           one more environment's lock in this segment (J0
+                                                                 runs five conda environments)
     provenance.py end   RUN --exit CODE [--state STATE] [--input FILE ...] [--dropped "WHAT: WHY" ...]
                                                                  close the segment; hash every input and output;
                                                                  (re)write RUN/PROVENANCE.json
@@ -312,6 +314,17 @@ def cmd_begin(a) -> int:
     return 0
 
 
+def cmd_lock(a) -> int:
+    run = Path(a.run)
+    f = current_seg(run)
+    seg = json.loads(f.read_text()) if f.exists() else {"segment": seg_id(), "commands": []}
+    e = store_lock(Path(a.lock), run)
+    e["env"] = a.name
+    seg.setdefault("env_locks", []).append(e)
+    f.write_text(json.dumps(seg, indent=1))
+    return 0
+
+
 def cmd_cmd(a) -> int:
     run = Path(a.run)
     f = current_seg(run)
@@ -377,7 +390,8 @@ def write_record(run: Path) -> dict:
     last = segs[-1] if segs else {}
     rec = {"schema": SCHEMA, "campaign": last.get("campaign"), "job": last.get("job"), "run": run.name,
            "state": last.get("state"), "written_utc": utc(), "commit": last.get("commit"),
-           "env_lock_sha256": sorted({s["env_lock"]["sha256"] for s in segs if s.get("env_lock")}),
+           "env_lock_sha256": sorted({s["env_lock"]["sha256"] for s in segs if s.get("env_lock")}
+                                     | {e["sha256"] for s in segs for e in s.get("env_locks", [])}),
            "seeds": sorted({s["seed"] for s in segs if s.get("seed") is not None}),
            "segments": segs, "inputs": inputs, "outputs": outputs,
            "dropped": [d for s in segs for d in s.get("dropped", [])],
@@ -438,6 +452,10 @@ def main(argv=None) -> int:
     c = sub.add_parser("cmd")
     c.add_argument("run")
     c.add_argument("command", nargs=argparse.REMAINDER)
+    k = sub.add_parser("lock")
+    k.add_argument("run")
+    k.add_argument("--lock", required=True)
+    k.add_argument("--name", required=True)
     e = sub.add_parser("end")
     e.add_argument("run")
     e.add_argument("--exit", type=int, required=True)
@@ -452,7 +470,7 @@ def main(argv=None) -> int:
     m.add_argument("dirs", nargs="+")
     m.add_argument("--out", required=True)
     a = ap.parse_args(argv)
-    return {"begin": cmd_begin, "cmd": cmd_cmd, "end": cmd_end, "scrub": cmd_scrub, "scan": cmd_scan,
+    return {"begin": cmd_begin, "cmd": cmd_cmd, "lock": cmd_lock, "end": cmd_end, "scrub": cmd_scrub, "scan": cmd_scan,
             "models": cmd_models}[a.cmd](a)
 
 

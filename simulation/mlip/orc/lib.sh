@@ -111,3 +111,11 @@ prov_end() {  # RUN EXIT STATE [provenance.py end options]: close the segment, h
     shift 3
     "${PROV[@]}" end "$run" --exit "$rc" --state "$st" "$@"
 }
+
+prov_lock() {  # RUN NAME: the active conda environment's lock, added to RUN's open segment under NAME
+    local lock
+    lock=$(mktemp)
+    env_lock "$lock"
+    "${PROV[@]}" lock "$1" --lock "$lock" --name "$2"
+    rm -f "$lock"
+}
