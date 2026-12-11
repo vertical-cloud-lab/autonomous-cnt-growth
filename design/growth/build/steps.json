@@ -198,6 +198,13 @@
     "limit_controllers"
    ]
   },
+  "B5a": {
+   "bom_id": "G83",
+   "label": "Mounting adapter for the E5CC (in the controller's box)",
+   "cad_parts": [
+    "limit_controller_adapters"
+   ]
+  },
   "B6": {
    "bom_id": "G84",
    "label": "Heater power supply, TDK-Lambda Z20-10-U",
@@ -1149,7 +1156,7 @@
   {
    "n": 3,
    "title": "Hang the controls enclosure; set the pump, heater supply and DAQ",
-   "action": "Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (436.6 mm apart, the feet's 17.19 in. hole pitch) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers into the door cutouts from the front and clamp them from behind. Lower the pump (exhaust end toward the back, NW16 inlet right of its centerline), the heater supply and the DAQ onto the right shelf plate (the deck is not on yet) and screw the DAQ down with two M4 x 10.",
+   "action": "Slide two end-feed T-nuts into the front slot of each 675 mm hanger rail, then lower the two rails between the back legs at the enclosure's foot heights (436.6 mm apart, the feet's 17.19 in. hole pitch) and fix each end with a gusset bracket (4). Off the bench, cut the DIN rail into three 200 mm pieces, screw them to the subpanel, snap on the rows (top: four contactors; middle: 20 A and 6 A breakers and the 24 V supply; bottom: 16 terminals, end cover and 2 ground blocks; an end bracket at both ends of each row) and bolt the subpanel onto the enclosure's studs. Hold the enclosure against the rails and fix its four feet with M6 x 12 button heads and oversized washers. Push the two limit controllers (packing on) into the door's 45 mm cutouts from the front, then slide each one's mounting adapter over its body from behind (it cannot pass the cutout) and tighten its two screws until the bezel seats. Lower the pump (exhaust end toward the back, NW16 inlet right of its centerline), the heater supply and the DAQ onto the right shelf plate (the deck is not on yet) and screw the DAQ down with two M4 x 10.",
    "parts": [
     {
      "callout": "B72",
@@ -1240,6 +1247,16 @@
       1,
       0
      ]
+    },
+    {
+     "callout": "B5a",
+     "qty": 2,
+     "insert": [
+      0,
+      -1,
+      0
+     ],
+     "sweep": 60
     },
     {
      "callout": "B1",

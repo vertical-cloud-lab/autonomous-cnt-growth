@@ -84,7 +84,9 @@ def _rrect(x0, x1, y0, y1, z0, z1, r):
     return s.translate(((x0 + x1) / 2, (y0 + y1) / 2, z0))
 
 
-def drawing(panel_t: float = PANEL_T, cover: bool = False) -> cq.Workplane:
+def drawing(panel_t: float = PANEL_T, cover: bool = False, adapter: bool = True) -> cq.Workplane:
+    """The controller in its panel frame; adapter=False leaves out the mounting adapter, which is fitted from
+    behind the panel after the controller goes through the cutout (adapter_part() draws it alone)."""
     zb = PACKING_T                       # bezel back face
     zf = zb + BEZEL_T                    # bezel front face (rim)
     zr = zb - DEPTH                      # rear of the terminal block
@@ -118,7 +120,23 @@ def drawing(panel_t: float = PANEL_T, cover: bool = False) -> cq.Workplane:
                     .union(box(x - 0.35, x + 0.35, y - 2.0, y + 2.0, zr + TERM_SINK - 0.1, zr + TERM_SINK + 0.7)))
             tb = tb.union(head.cut(slot))
     body = front.union(mid).union(tb)
-    # adapter (accessory, in the box): clamps on the panel's back face, two diagonal screws
+    parts = [bezel.val(), packing.val(), body.val()] + ([_adapter(panel_t).val()] if adapter else [])
+    if cover:
+        c = COVER_H / 2
+        cov = (box(-c, c, -c, c, zb - DEPTH_COVER, zb - DEPTH + 18.6)
+               .cut(box(-c + 1.2, c - 1.2, -c + 1.2, c - 1.2, zb - DEPTH_COVER + 1.2, zb - DEPTH + 19)))
+        for x in TERM_X:   # wiring slots between the cover's fins (one per terminal row)
+            for k in range(6):
+                y = TERM_Y0 - k * TERM_PITCH
+                cov = cov.cut(box(x - 4.0, x + 4.0, y - 1.6, y + 1.6, zb - DEPTH_COVER - 1, zb - DEPTH_COVER + 2))
+        parts.append(cov.val())
+    return cq.Workplane("XY").newObject([cq.Compound.makeCompound(parts)])
+
+
+def _adapter(panel_t: float = PANEL_T) -> cq.Workplane:
+    """The mounting adapter alone (accessory, in the box): it clamps on the panel's back face with two diagonal
+    screws. It is 58 mm tall over its bars, so it cannot pass the 45 mm cutout: fit it from behind."""
+    b = BODY / 2
     za = -panel_t                        # adapter front = panel back face
     aw, ah, fh = ADAPTER_W / 2, ADAPTER_H / 2, FRAME_H / 2
     zs, zq = za - FRAME_SETBACK, za - ADAPTER_D        # frame front, adapter rear
@@ -141,17 +159,12 @@ def drawing(panel_t: float = PANEL_T, cover: bool = False) -> cq.Workplane:
         adapter = adapter.union(libcad.cyl(hd / 2, za - ADAPTER_D - SCREW_PROUD, za - ADAPTER_D - SCREW_PROUD + ht, x, y))
     if ADAPTER_HAND == "mirrored":      # the frame is symmetric in x, so only the bars and screws change sides
         adapter = adapter.mirror("YZ")
-    parts = [bezel.val(), packing.val(), body.val(), adapter.val()]
-    if cover:
-        c = COVER_H / 2
-        cov = (box(-c, c, -c, c, zb - DEPTH_COVER, zb - DEPTH + 18.6)
-               .cut(box(-c + 1.2, c - 1.2, -c + 1.2, c - 1.2, zb - DEPTH_COVER + 1.2, zb - DEPTH + 19)))
-        for x in TERM_X:   # wiring slots between the cover's fins (one per terminal row)
-            for k in range(6):
-                y = TERM_Y0 - k * TERM_PITCH
-                cov = cov.cut(box(x - 4.0, x + 4.0, y - 1.6, y + 1.6, zb - DEPTH_COVER - 1, zb - DEPTH_COVER + 2))
-        parts.append(cov.val())
-    return cq.Workplane("XY").newObject([cq.Compound.makeCompound(parts)])
+    return adapter
+
+
+def adapter_part(panel_t: float = PANEL_T) -> cq.Workplane:
+    """The mounting adapter as its own part, in the controller's panel frame (assembly steps fit it from behind)."""
+    return cq.Workplane("XY").newObject([_adapter(panel_t).val()])
 
 
 DATUMS = {

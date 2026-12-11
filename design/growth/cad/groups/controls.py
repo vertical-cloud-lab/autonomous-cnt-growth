@@ -144,6 +144,7 @@ def build(p, P: dict, part) -> dict:
         "psu_24v": (None, "#c8ccd0", "G82", 3, (0, -600, 0)),
         "terminal_blocks": (None, "#a7abaf", "G80e", 3, (0, -600, 0)),
         "limit_controllers": (None, "#2b2b2b", "G83", 3, (0, -700, 0)),
+        "limit_controller_adapters": (None, "#3a3a3a", "G83", 3, (0, -640, 0)),
         "heater_supply": (None, "#d4d6d8", "G84", 3, (0, -300, 0)),
         "daq": (None, "#cfd4c8", "G81", 3, (0, 0, 120)),
         "daq_screws": ("stainless 18-8", "#8c939a", "G81a", 3, (0, 0, 200)),
@@ -230,11 +231,15 @@ def _build(p, P: dict) -> dict:
     out["terminal_blocks"] = cq.Compound.makeCompound(a[EB] + b[EB] + c[EB] + c[TB] + c[EC] + c[GND])
 
     # ---------------------------------------------------------------- limit controllers in the door
-    lc = []
+    # the controller goes in through the 45 mm cutout from the front; its mounting adapter (58 mm over the bars, in
+    # the box) cannot pass the cutout, so it is its own part, slid on from behind (PR 40 integration)
+    lc, la = [], []
     for dx in E5CC_X:
         wx, wy, wz = _to_world_encl((dx, E5CC_Z, door_z))
-        lc.append(_moved(e5.drawing().val(), EX, EY, EZ, (wx, wy, wz)))
+        lc.append(_moved(e5.drawing(adapter=False).val(), EX, EY, EZ, (wx, wy, wz)))
+        la.append(_moved(e5.adapter_part().val(), EX, EY, EZ, (wx, wy, wz)))
     out["limit_controllers"] = cq.Compound.makeCompound(lc)
+    out["limit_controller_adapters"] = cq.Compound.makeCompound(la)
 
     # ---------------------------------------------------------------- heater supply and DAQ on the shelf
     zs = p.shelf_z + f.plate_t_shelf
@@ -266,7 +271,7 @@ def check(p, parts: dict) -> list[tuple[str, bool, str]]:
         sh = _moved(e5.drawing(cover=True).val(), EX, EY, EZ, (wx, wy, wz))
         bb = sh.BoundingBox()
         for n, d in parts.items():
-            if n == "limit_controllers":
+            if n in ("limit_controllers", "limit_controller_adapters"):
                 continue
             o = d["shape"].val() if hasattr(d["shape"], "val") else d["shape"]
             b = o.BoundingBox()

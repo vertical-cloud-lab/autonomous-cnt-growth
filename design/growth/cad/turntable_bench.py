@@ -23,7 +23,7 @@ import model  # noqa: E402
 MINE = {"frame", "frame_top", "shelf", "shelf_screws", "deck", "deck_screws", "gas_panel_posts", "gas_panel", "gas_panel_screws",
         "cell_stand", "cell_stand_screws", "furnace_riser", "furnace_riser_screws", "furnace_riser_screws_low",
         "controls_hangers", "controls_hanger_screws", "controls_box", "controls_subpanel", "controls_din", "contactors",
-        "breakers", "psu_24v", "terminal_blocks", "limit_controllers", "heater_supply", "daq", "daq_screws"}
+        "breakers", "psu_24v", "terminal_blocks", "limit_controllers", "limit_controller_adapters", "heater_supply", "daq", "daq_screws"}
 
 
 def mesh(shape, tol=0.4, ang=0.3) -> pv.PolyData:

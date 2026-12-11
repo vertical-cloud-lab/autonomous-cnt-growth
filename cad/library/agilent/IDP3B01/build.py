@@ -70,10 +70,14 @@ BARB = dict(tip=-2.54, ridges=3, ridge_len=4.31, od=10.8, root=8.3, shank_end=20
 # Agilent units: manual Figure 17's lower render (fitted camera, fit/views.json) puts the barb tip 13.3 mm (+-3) further
 # out than S5215's, and the 2026 teardown video shows a different (black body, white barb) fitting; Varian units as drawn
 EXHAUST_EXT = dict(agilent=13.3, varian=0.0)
+# Agilent units, checked on the maker's STEP (cached privately; PR 40 integration pass): the barb's root is 9.65 mm
+# (S5215 draws 8.3) and a plain 9.65 mm lead-in runs 2.55 mm ahead of the first ridge, so the tip (where the hose
+# starts) sits 18.39 mm beyond the exhaust face; the ridges (10.8 mm) and their pitch agree within 0.6 mm.
+BARB_AGILENT = dict(root=9.65, lead_in=2.55)
 
 
 def datums(variant: str = "agilent") -> dict:
-    tip = BARB["tip"] - EXHAUST_EXT.get(variant, 0.0)
+    tip = BARB["tip"] - EXHAUST_EXT.get(variant, 0.0) - (BARB_AGILENT["lead_in"] if variant == "agilent" else 0.0)
     return dict(
     inlet=dict(origin=[INLET[0], INLET[1], H], normal=[0, 0, 1], xref=[1, 0, 0],
                note="NW16 (KF16) sealing face, pointing up"),
@@ -398,14 +402,19 @@ def exhaust_fitting(variant: str = "agilent") -> cq.Workplane:
     if ext:                                                     # Agilent units: longer body ahead of the hex
         fit = fit.union(cq.Workplane("XZ", origin=(0, shank0, 0)).center(0, z).circle(11.5 / 2).extrude(ext))
         shank0 -= ext
+    root = BARB_AGILENT["root"] if variant == "agilent" else b["root"]
+    lead = BARB_AGILENT["lead_in"] if variant == "agilent" else 0.0
     y_r = tip + b["ridges"] * b["ridge_len"]
-    fit = fit.union(cq.Workplane("XZ", origin=(0, shank0, 0)).center(0, z).circle(b["root"] / 2).extrude(shank0 - y_r))
+    fit = fit.union(cq.Workplane("XZ", origin=(0, shank0, 0)).center(0, z).circle(root / 2).extrude(shank0 - y_r))
     for k in range(b["ridges"]):
         y0 = tip + k * b["ridge_len"]
-        ridge = (cq.Workplane("XZ", origin=(0, y0, 0)).center(0, z).circle(b["root"] / 2)
+        ridge = (cq.Workplane("XZ", origin=(0, y0, 0)).center(0, z).circle(root / 2)
                  .workplane(offset=-b["ridge_len"]).circle(b["od"] / 2).loft())
         fit = fit.union(ridge)
-    fit = fit.cut(cq.Workplane("XZ", origin=(0, b["wall"] + 1, 0)).center(0, z).circle(3.0).extrude(b["wall"] + 1 - tip + 1))
+    if lead:                                                    # plain lead-in ahead of the first ridge
+        fit = fit.union(cq.Workplane("XZ", origin=(0, tip, 0)).center(0, z).circle(root / 2).extrude(lead))
+    fit = fit.cut(cq.Workplane("XZ", origin=(0, b["wall"] + 1, 0)).center(0, z).circle(3.0)
+                  .extrude(b["wall"] + 1 - (tip - lead) + 1))
     for sx in (1, -1):                                          # front cowl M5 screws (exhaust end view)
         fit = fit.union(cq.Workplane("XZ", origin=(0, 5.6, 0)).center(sx * 53.97, 141.74).circle(4.0).extrude(-2.5))
         fit = fit.union(cq.Workplane("XZ", origin=(0, b["wall"] + 0.01, 0)).center(sx * 53.97, 46.47).circle(4.0).extrude(-2.5)

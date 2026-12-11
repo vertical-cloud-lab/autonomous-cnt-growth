@@ -107,10 +107,10 @@ fitted_dimensions:
   source: drawing S5215 vector paths (fit/s5215_profiles.py) (side and bottom views)
   confidence: high
 - name: exhaust barb tip beyond the exhaust face (variant agilent)
-  value_mm: 15.84
-  uncertainty_mm: 3.0
-  source: manual 2023 Figure 17 lower render, fitted orthographic camera (fit/views.json fig17C)
-  confidence: medium
+  value_mm: 18.39
+  uncertainty_mm: 0.3
+  source: maker's STEP, cached privately (PR 40 integration pass); the render fit gave 15.84 +- 3.0 (manual 2023 Figure 17 lower render, fit/views.json fig17C). The extra 2.55 mm is a plain 9.65 mm lead-in ahead of the first ridge, and the root is 9.65 mm, not S5215's 8.3
+  confidence: high
 - name: 'mounting slots: across, along, first row from the exhaust face'
   value_mm:
   - 127.0
@@ -482,7 +482,7 @@ datums:
     exhaust:
       origin:
       - 0
-      - -15.84
+      - -18.39
       - 42.47
       normal:
       - 0
@@ -492,8 +492,8 @@ datums:
       - 1
       - 0
       - 0
-      note: 'tip of the 10 mm hose barb (1/4 in. NPT fitting in the exhaust-end recess); Agilent units: 13.3 +- 3 mm further out than S5215 (manual
-        Figure 17 lower render)'
+      note: 'tip of the 10 mm hose barb (1/4 in. NPT fitting in the exhaust-end recess); Agilent units: 15.85 mm further out than S5215 (maker''s
+        STEP, PR 40 integration; the manual''s Figure 17 render gave 13.3 +- 3)'
     slots:
       origin:
       - 0
