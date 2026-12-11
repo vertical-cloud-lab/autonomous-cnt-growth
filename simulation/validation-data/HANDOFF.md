@@ -355,3 +355,41 @@ should cite or reuse these files rather than re-digitize the same figures:
   - Neither Li 2008 (p. 1098) nor Li and Deutschmann 2007 (p. 4978) states the temperature range of
     the C2H4 constants. That needs Becker and Huettinger 1998, behind an Elsevier captcha.
 
+
+## H16. Run 1's CNT forest layer: cp is 16-21 % low above 800 K; k and emissivity hold
+
+- **Targets:** `simulation/thermal-fea/cell/run.py`, `MAT["forest"]` and `EPS_CLEAN["forest"]` (Run 1's
+  folder). None of the three values names a source now.
+- **Change:**
+  - cp: use graphite's NIST-JANAF values, 714, 1651 and 1895 J/(kg K) at 300, 800 and 1200 K, instead
+    of 700, 1300 and 1600 (2 %, 21 % and 16 % low). No open measurement of CNT or forest cp above
+    400 K was found; above about 100 K a forest's cp follows graphite's, since the same carbon
+    phonons set both.
+  - k: keep 0.5 W/(m K) along the tubes and run 0.2 and 1.5 W/(m K) as sensitivity cases. If the
+    model can take k by direction, use about 0.05 W/(m K) (0.02-0.15) across the tubes. That number
+    is the helper's estimate from a CNT mat (0.11-0.14 W/(m K) through its thickness) and gas
+    conduction; no open forest measurement exists.
+  - Emissivity: keep 0.98, with 0.95 and 0.995 as sensitivity cases. For a top crushed by the punch,
+    use 0.6-0.9: Mizuno 2009's pressed sheets and buckypaper measured 0.62-0.76 and a sprayed film
+    0.92, against 0.98 for the forest.
+- **Reason:**
+  - [`thermal/graphite_cp_janaf.csv`](thermal/graphite_cp_janaf.csv): I re-read all 16 rows against
+    the NIST table.
+  - [`thermal/forest_thermal_conductivity_compiled.csv`](thermal/forest_thermal_conductivity_compiled.csv):
+    - Laser flash on coated forests gives a diffusivity of 29-62 mm2/s, so k = alpha x density x cp
+      = 0.35-1.3 W/(m K) at 0.01-0.03 g/cm3. Gu 2011 measured 0.41 and 1.15 W/(m K) at 0.012 and
+      0.026 g/cm3; I re-read his Table 4.3.
+    - Several papers quote 27-76 W/(m K) for "VACNT". That is alpha times the tubes' own density
+      (1.3 g/cm3), so it describes the tube material, about 100 times the layer's value. Don't use it
+      for the forest.
+  - [`thermal/forest_emissivity_compiled.csv`](thermal/forest_emissivity_compiled.csv): six SWCNT
+    forests measured 0.980-0.987 at 100 C (Mizuno 2009). No open measurement exists above 100 C.
+- **Effect:**
+  - cp barely matters: a 1 mm forest at 0.02 g/cm3 holds about 1/30 of the heat of a 0.5 mm Si
+    coupon.
+  - k sets how much cooler the top is than the base. My one-dimensional estimate for a 1 mm forest
+    on a 750 C coupon, its top radiating at 0.98 to 300 K walls: about 85 K cooler at 0.5 W/(m K),
+    35 K at 1.5 and 155 K at 0.2.
+  - Hotter surroundings (the quartz tube, a shield) shrink that drop.
+  - Growth at the base doesn't see it, but anything read at the top does: a pyrometer, the
+    thermal-treatment temperature, a mechanical test at temperature.

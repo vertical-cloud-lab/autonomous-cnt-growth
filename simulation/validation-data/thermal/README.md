@@ -13,6 +13,9 @@ and values Run 10's main thread read through the lab browser in [`lab-browser-va
 
 | File | What | Serves | Rows | Extraction | Access |
 |---|---|---|---|---|---|
+| [`forest_emissivity_compiled.csv`](forest_emissivity_compiled.csv) | Emissivity, absorptance and reflectance of vertically aligned CNT forests (SWCNT super-growth and MWCNT, 2-600 um tall, 0.025-0.33 g/cm3 where stated), 0.2-200 um, measured at room temperature and 100 C, ... | Run 1 (thermal FEA of the reaction cell: forest surface emissivity on the heated coupon); Run 5 (heat budget) | 97 | computed, digitized-raster, table-transcribed, text-transcribed, vector-extracted | oa |
+| [`forest_thermal_conductivity_compiled.csv`](forest_thermal_conductivity_compiled.csv) | Thermal diffusivity and thermal conductivity of vertically aligned CNT forests (MWCNT, 0.9-5 vol. %, 15-1500 um tall; one dense forest and one CNT mat for comparison), ... | Run 1 (thermal FEA of the reaction cell: the CNT forest layer on the Si coupon); Run 5 (heat budget); Run 9 (mesoscale forest model, transport check) | 38 | table-transcribed, text-transcribed | oa |
+| [`graphite_cp_janaf.csv`](graphite_cp_janaf.csv) | Heat capacity of graphite (carbon reference state, NIST-JANAF table C-002) at 298.15-1500 K in J/(mol K) and J/(kg K), as the specific heat of a CNT forest, ... | Run 1 (thermal FEA of the reaction cell: CNT forest on the Si coupon); Run 5 (heat budget) | 16 | table-transcribed | oa |
 | [`materials_al6061t6.csv`](materials_al6061t6.csv) | Aluminum 6061-T6/T651: room-temperature design allowables, and conductivity, specific heat, mean CTE, modulus and yield strength against ... | Run 4 (structural FEA of the aluminum frame and plates); Run 1 (thermal FEA where aluminum parts touch the cell); Run 5 (heat budget) | 21 | computed, table-transcribed, vector-extracted | oa |
 | [`materials_alumina.csv`](materials_alumina.csv) | Alumina ceramics, 96 % to 99.8 % Al2O3 (heater insulators G11a, fish-spine beads G11c, feedthrough insulators): density, elastic constants, k, cp, ... | Run 1 (thermal FEA of the reaction cell: heater stem insulators, beads, feedthroughs); Run 5 (power and heat budget) | 87 | table-transcribed | oa, vendor-page |
 | [`materials_copper_ofhc.csv`](materials_copper_ofhc.csv) | Oxygen-free copper (C10100/C10200, OFHC): thermal conductivity and heat capacity 273-1300 K, thermal expansion 293-800 K, room-temperature density ... | Run 1 (thermal FEA: CF copper gaskets, cooling coil, heater power conductors); Run 5 (heat budget, coil) | 70 | table-transcribed | oa, vendor-page |
@@ -93,3 +96,30 @@ In the order they are likely to bind (agent judgment from the BOM layout, to be 
 The `materials_*.csv` files were compiled by two helper threads of this run (metals and water; glasses,
 ceramics, polymers and emissivities). Their disagreements and limits are summarized below once both have
 reported (in progress at the time of this snapshot).
+
+## CNT forest properties for Run 1
+
+Run 1's cell model (`simulation/thermal-fea/cell/run.py`, `MAT["forest"]` and `EPS_CLEAN`) gives the 1 mm, 0.01-0.03 g/cm3
+forest on the Si coupon k = 0.5 W/(m K), cp = 700/1300/1600 J/(kg K) at 300/800/1200 K and emissivity 0.98, all without a
+read source. Gathered by Run 10's forest-properties helper and its emissivity fork on 2026-12-11 from open full texts only
+(conductivity: three Georgia Tech theses, four PMC articles and a Nature Communications Source Data workbook; emissivity:
+Mizuno 2009 on PMC, a Georgia Tech thesis, an MIT author manuscript and two NASA reports; cp: the NIST-JANAF table); the papers
+that did not open are in [`needs-full-text.md`](needs-full-text.md).
+
+| Property | Run 1 now | What the open data say | Take |
+|---|---|---|---|
+| k along the tubes, room temperature | 0.5 W/(m K) | laser flash on coated forests gives diffusivity 29-62 mm2/s, so alpha x density x cp = 0.35-1.3 W/(m K) at 0.01-0.03 g/cm3 (0.41 and 1.15 W/(m K) measured on 0.012 and 0.026 g/cm3 forests, Gu 2011); photoacoustic layer values 0.44-3.8 W/(m K) at 0.08 g/cm3 (Bougher 2015) | 0.5 W/(m K), range 0.2-1.5 |
+| k across the tubes | 0.5 (isotropic) | no open forest measurement; a MWCNT mat through its thickness: 0.11-0.14 W/(m K) | 0.05 W/(m K), range 0.02-0.15, if the model is anisotropic |
+| k against temperature | constant | no clean open data above room temperature: the only 25-400 C series (Han 2026) tracks its silicon substrate | constant; run 0.2 and 1.5 W/(m K) as sensitivities |
+| cp | 700, 1300, 1600 J/(kg K) | graphite (NIST-JANAF): 714, 1651, 1895 J/(kg K) at 300, 800, 1200 K | JANAF graphite (Run 1 is 21 % low at 800 K) |
+| emissivity | 0.98 | measured at 100 C: 0.980-0.987 normal total (six SWCNT forests, 170-590 um, 0.029-0.084 g/cm3, Mizuno 2009); 1 - hemispherical reflectance at room temperature 0.98-0.995 (SWCNT) and above 0.99 (MWCNT, 80-100 um); no open measurement above 100 C; computed from the room-temperature spectrum for 500-900 C: 0.992-0.994 (agent-derived) | 0.98, sensitivity 0.95-0.995; 0.6-0.9 for a forest top crushed by the flat punch; ramp up from bare Si during the first micrometers of growth |
+
+Cautions. (1) Several sources state a "VACNT conductivity" of 27-76 W/(m K) computed as diffusivity x the CNT's own density
+(1.3 g/cm3) x cp: that is the conductivity of the tube material, not of the forest layer, and overstates a 1 vol. % forest's
+conductivity by about 100 times; the CSV gives both, with the basis in `k_stated_basis` and `k_film_basis`. (2) Uncoated forests
+read high in laser flash because the pulse is absorbed inside the forest (Lin 2011, Fig. 4.7), so the 32-40 W/(m K) of a dense
+(0.39 g/cm3), uncoated forest (Park 2026) is an upper value for dense forests and does not transfer to Run 1's. (3) The single
+thermoreflectance fit of 18 W/(m K) at 0.038 g/cm3 (Pei 2018) implies a diffusivity of 680 mm2/s, ten times every laser-flash
+value, and is treated as an outlier. (4) A forest compressed past its buckling strain conducts much less (Lin 2011: diffusivity
+falls from about 30 to 9 mm2/s at 50 % compression), which matters if the in-situ mechanical test crushes the forest before a
+thermal measurement.
