@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-10T18:29:00Z",
-  "git_commit": "28ec64aec402a47160fdf8785c599c0e014a8a5a",
+  "generated_utc": "2026-12-11T02:49:41Z",
+  "git_commit": "5d25af54e3fc8609ffdc600de085d08e79aef50a",
   "git_dirty": false,
   "sources": [
     "cad/library/heatwave-labs/102746/build.py",
@@ -9,9 +9,9 @@
     "cad/library/heatwave-labs/102746/recon/results/p1_calibration.json",
     "cad/library/heatwave-labs/102746/recon/results/p1_segmentation.json"
   ],
-  "command": "python cad/library/heatwave-labs/102746/build.py --export cad/library/heatwave-labs/102746/out && xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/heatwave-labs/102746/render.py --turntable /tmp/turntable.mp4",
+  "command": "CNT_VENDOR_CAD=off python cad/library/heatwave-labs/102746/build.py --export cad/library/heatwave-labs/102746/out && CNT_VENDOR_CAD=off xvfb-run -a -s '-screen 0 1920x1080x24' python cad/library/heatwave-labs/102746/render.py --turntable /tmp/turntable.mp4",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
@@ -22,7 +22,7 @@
     "imageio-ffmpeg": "0.8.2",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
-    "opencv-python-headless": "5.1.0.95"
+    "opencv-python-headless": "not installed"
   },
   "files": [
     {
@@ -32,53 +32,53 @@
     },
     {
       "path": "connector_joint.png",
-      "bytes": 394528,
-      "sha256": "3613947c01d85c6819d756ee3ab4b9283db5c552907fbc501bd6b8d4e9402189"
+      "bytes": 393724,
+      "sha256": "2e1202967dcbab0aba332616f8552cc6d9383ecdaa8abfd60dec27b4e283c039"
     },
     {
       "path": "cutaway.png",
-      "bytes": 307823,
-      "sha256": "5dd8b6ba9b6411f08539e0663db04cea936c2a43784e5dda8aa7c362704d092c"
+      "bytes": 307586,
+      "sha256": "358a189850dcc7b1fff9295cbde627232450f78c5bfe98744390c609e12f6158"
     },
     {
       "path": "heatwave_102746-01.step",
       "bytes": 5022916,
-      "sha256": "5307a71f2a1f5858c12f9817d9eb6124afc4d4f75d3635d2d12ad5747112e8c5"
+      "sha256": "2c30901156b8b0696d6e7d4b816463d730ed9aac08b795fcbaf9e1cfb16cfcdd"
     },
     {
       "path": "heatwave_102746-02.step",
       "bytes": 5023022,
-      "sha256": "668b21318f53c6ced6fe43c857f5335adbf0376831b6b5e7884d6b651a5d81cd"
+      "sha256": "62acc5a9ee7037afcd3dca0c94e754e76b5a851a12241b4c129e0b1f54cb52cb"
     },
     {
       "path": "heatwave_102746_photo-2000.step",
       "bytes": 4787504,
-      "sha256": "c51184f9c148325835864dfc45503195ccb5771886c40e8084340edfef0245ce"
+      "sha256": "c49b19a805677fef5c0aba405bd48124a4339ecb444027adb90aa865309700e6"
     },
     {
       "path": "p1_view.png",
-      "bytes": 677564,
-      "sha256": "b4eb04a90fd00b8d62a3b552a982bd5d8981a4b40023d808edfd67c4fdb93977"
+      "bytes": 677541,
+      "sha256": "fecf2197e26aefa415b08a9ed9761bf399ae3eb8d2827670b7c6731abbac805b"
     },
     {
       "path": "stage.png",
-      "bytes": 171588,
-      "sha256": "5ab4972107edaa630dff4aee42340b7a1a44a151dc8ef41e20e32bd2e67aee7a"
+      "bytes": 171324,
+      "sha256": "b721f71f34d4b366360d9b47614da1ff1b31fa3a9eec9112820482a3a371ca90"
     },
     {
       "path": "turntable.gif",
-      "bytes": 1974854,
-      "sha256": "7cb738cc7d14fc5276dfc97d28d7e33123f138af441c15017e026b556de1b704"
+      "bytes": 1965660,
+      "sha256": "b08ac616c3c7dcb4948dd79cd188261586cf5fbec3f81dff725d8f1e4d236aef"
     },
     {
       "path": "views.png",
-      "bytes": 173744,
-      "sha256": "ba226c4c7a753ea7850b59c06eac6b38531210c89cede90945335c1d9f63648f"
+      "bytes": 173711,
+      "sha256": "e57d833c5bf4e8e56e60665f501d87324772a11bd7d4f88637ab15473958d7da"
     },
     {
       "path": "views_photo-2000.png",
-      "bytes": 164187,
-      "sha256": "2f26fc0947954b0d13fb2688aa7d20977282e1b95d4011dab9d1fd95d1d6055d"
+      "bytes": 164167,
+      "sha256": "09b1f0407ce37962f76707326fdd7e6f1b1c7bf0b2dc3f1fdf492f8bbac9c379"
     }
   ]
 }
