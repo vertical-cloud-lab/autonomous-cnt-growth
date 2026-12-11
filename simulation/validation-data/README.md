@@ -272,6 +272,7 @@ Sets added after the re-checks carry their maker's checks (each file's `verified
   - the gravimetric set (`growth/gravimetric_*`): the Mettler specifications, and the Bedewy 2011
     cold-wall recipe in its supplementary Fig. S1;
   - Yaglioglu 2012;
-  - Brieland-Shoultz 2014.
-- **Their maker's checks only, so far:** Li 2007 and Li 2008 Fig. 7, Zheng 2013, Li K 2013, and
-  Faraji's 2015 dissertation if present.
+  - Brieland-Shoultz 2014;
+  - Li 2007 Fig. 7 (all 12 markers re-extracted) and Li 2008 Fig. 7 (the 30 h panel);
+  - Zheng 2013 and Li K 2013, against their text.
+- **Their maker's checks only, so far:** Faraji's 2015 dissertation, if present.
