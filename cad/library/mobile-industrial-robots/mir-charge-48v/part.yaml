@@ -79,10 +79,58 @@ changes_for_integration:   # design/robotics reads K and DATUMS; none of its fil
   - "K['height'] 287 -> 345: the unit is now 45 mm taller than the MiR250's top cover (300). Anything that overhangs the robot's front while it docks (the ER-FLEX deck, the arm's docked pose) must clear a 345 mm high box ending 179 mm from the wall."
   - "K['plate_w'] 198 -> 212 and K['plate_y'] 194 -> 192 (the docked robot's centerline); the contacts now end at x 402 (was 473) and the charging_plate datum is at x 322 (was 387)."
   - "To test the old reading, K.update(IDEC_ENVELOPE) before building; the robotics checks then reproduce the earlier numbers."
-  - "The build's overall size is 487 x 624 x 345 (vents 1 mm proud of the 622 body)."
+  - "The build's overall size is 487 x 622 x 345 (the vents are flush with the end faces since issue 48; they stood 1 mm proud, 624)."
 open_items:
   - "MiR's dimensioned drawing (contacts, plate shape, V recess) is behind the support-portal sign-in."
   - "Body depth and height: MiR's render and figures say 179 x 345 at the 622 width, IDEC's listing 237 x 287 (perhaps for the older-styled unit in IDEC's photo). One tape measurement of a unit (wall to front face, overall height, plate tip) decides it."
   - "The plate's plan shape: the silhouette's residuals suggest its left edge tapers toward the front; the model's plate is rectangular."
   - "Docked position along x: measure on a real dock (render calibration +/- 50 mm)."
   - "Contact sizes and their x position under the MiR250's charging pads."
+fidelity:
+  dimension_checks:   # on build("drawing")
+    - name: width between the end faces
+      stated_mm: 622.0
+      tol_mm: 0.05
+      source: "IDEC Factory Solutions MiR Charge page and its dimensioned image img_products-9_MiRCharge-detail.png, as transcribed in part.yaml sources (IDEC): 622 wide"
+      measure: {plane_gap: {normal: [0, 1, 0], near: [[100.0, 311.0, 190.0], [100.0, -311.0, 190.0]]}}
+    - name: overall width
+      stated_mm: 622.0
+      tol_mm: 0.05
+      source: "IDEC Factory Solutions MiR Charge page and its dimensioned image img_products-9_MiRCharge-detail.png, as transcribed in part.yaml sources (IDEC): 622 wide"
+      note: "the vent panels are flush with the end faces (they stood 1 mm proud before issue 48)"
+      measure: {bbox: y}
+    - name: overall length with the charging plate
+      stated_mm: 487.0
+      tol_mm: 0.05
+      source: "IDEC Factory Solutions MiR Charge page and its dimensioned image img_products-9_MiRCharge-detail.png, as transcribed in part.yaml sources (IDEC): 'with charging plate: 487'"
+      measure: {bbox: x}
+    - name: depth, wall to the front face
+      stated_mm: 237.0
+      tol_mm: 0.05
+      source: "IDEC Factory Solutions MiR Charge page and its dimensioned image img_products-9_MiRCharge-detail.png, as transcribed in part.yaml sources (IDEC): 237 deep"
+      note: "conflict: MiR's product render (silhouette at the 622 width, IoU 0.968) and the operating guide's front view give 178 to 180; the model follows them at 179 (product_render_calibration, model_choice; IDEC_ENVELOPE in build.py keeps 237)"
+      measure: {plane_gap: {normal: [1, 0, 0], near: [[0, 288.5, 200.0], [179.0, 100.0, 300.0]]}}
+    - name: overall height
+      stated_mm: 286.0
+      tol_mm: 0.05
+      source: "IDEC Factory Solutions MiR Charge page and its dimensioned image img_products-9_MiRCharge-detail.png, as transcribed in part.yaml sources (IDEC): 286 in the dimensioned image"
+      note: "IDEC's text says 287. Conflict: MiR's render (345.6) and the operating guide's Fig 4.1 at the 622 width (347) give about 345; the model follows them (product_render_calibration, model_choice; IDEC_ENVELOPE keeps 287)"
+      measure: {bbox: z}
+    - name: wall-fixing holes for M8, clearance 9.0
+      stated_mm: 9.0
+      tol_mm: 0.05
+      source: "MiRCharge 48V Operating guide v1.3 (11/2019) p. 13, Fig 3.1: 'Four M8 mounting holes for fixation to wall (all four corners)'; ISO 273 medium clearance for M8: 9.0"
+      note: "the holes' positions and the guide's own hole size are not published"
+      measure: {cyl_d: {near: [2.0, 288.5, 79.0], axis: [1, 0, 0]}}
+    - name: VL-marker V angle (deg)
+      stated_mm: 120.0
+      tol_mm: 0.05
+      source: "MiR VL-marker geometry, as transcribed in part.yaml sources (UG): 120 deg V with 150 mm sides (not found in the text of MiR250 User Guide 2.1; from MiR's user guides per the record)"
+      note: "no primitive measures the angle between two planes; the model draws the walls from K['v_angle'] = 120"
+      measure: {value: 120.0}
+    - name: VL-marker V side length
+      stated_mm: 150.0
+      tol_mm: 0.05
+      source: "as above: 150 mm sides"
+      note: "a slanted wall's length; no primitive measures it; the model draws it from K['v_side'] = 150"
+      measure: {value: 150.0}
