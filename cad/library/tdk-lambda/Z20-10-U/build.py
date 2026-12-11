@@ -85,7 +85,8 @@ BUSBAR_WIN = ((20.8, 37.2), (44.7, 61.1), 65.7, 71.6)
 SLOT_COLS = ((20.1, 35.4), (36.5, 52.0), (52.9, 68.1))
 SLOT_ROWS = ((73.9, 77.5), (60.7, 63.9), (56.1, 59.5), (51.6, 55.0), (47.1, 50.5), (42.5, 46.1))
 REAR_PROUD_CONN = 1.4                           # connector faces behind the rear panel (side view)
-BUSBAR = (2.6, 10.8, 66.5)                      # thickness, width, bottom v (side and bottom views)
+BUSBAR = (2.5, 10.0, 67.4)                      # thickness, width, bottom v: the maker's STEP (cached privately, PR 40
+                                                #   integration pass); the side and bottom views gave 2.6, 10.8, 66.5
 BUSBAR_SCREW = (12.0, 4.2, 10.0, 5.2, 6.0)      # M6 pan head dia, head h, nut AF, nut h, thread dia
 INSULATOR_PROUD = 2.0                           # busbar window insulators (+ red, - dark gray) stand 2.0 +/-1.0
                                                 # proud; outline = the drawn window (V1 1:42, V2 0:55)

@@ -54,7 +54,7 @@ dimensions:
 - {name: mounting screw engagement, value_mm: "6.0 max", source: "S1 note 1", confidence: high}
 - {name: "busbars: screw axis behind the rear panel, (+) from the +X side, (-) beyond it", value_mm: "16.0 +/- 1.0, 29.0 +/- 1.0, 24.0 +/- 1.0", source: S1, confidence: high}
 - {name: busbar keep-out outline (bottom view), value_mm: 55.0, tol_mm: 0.5, source: S1, confidence: high, note: "not drawn in the side view or seen in V1; kept as the rear keep-out datum, not as a solid"}
-- {name: "busbars: plate thickness, width, bottom above the case bottom", value_mm: "2.6, 10.8, 66.5", uncertainty_mm: 0.4, source: "S1 side and bottom views (read)", confidence: medium}
+- {name: "busbars: plate thickness, width, bottom above the case bottom", value_mm: "2.5, 10.0, 67.4", uncertainty_mm: 0.1, source: "maker's STEP, cached privately (PR 40 integration pass); S1's side and bottom views read 2.6, 10.8, 66.5 +- 0.4", confidence: high}
 - {name: "busbar hardware: M6 pan head, washer, nut", value_mm: "head 12 x 4.2, nut 10 AF x 5.2", source: "S1 side view (read); M6 standard sizes", confidence: medium, note: "both videos show the busbars bare (V1 1:42, V2 0:55), so the hardware probably ships loose; it is kept as drawn, for lug and wrench clearance"}
 - {name: "busbar window insulators, (+) red and (-) dark gray, the busbar leaving through a slot in each", value_mm: "fill the windows (u 20.8 to 37.2 and 44.7 to 61.1, v 65.7 to 71.6); 2.0 +/- 1.0 proud of the panel", source: "V1 1:42 rectified (the red one measures within 0.5 to 0.9 mm of the window, as the other rear features do); V2 0:55 (top and side faces seen from above and to the left: about 2 mm proud)", confidence: medium}
 - {name: "front face layout (u from the left edge facing the front, v up from the case bottom)", value_mm: "lens u 0.9 to 47 (arc apex 52), v 39.2 to 79.9; V window u 5.4 to 42.5, v 62.4 to 75.4; I window v 43.5 to 56.6; CV/CC LEDs u 46.0, v 69.4/50.1, 2.4 dia; encoders u 58.1, v 71.4/49.7, knob 10.4 dia; keys MENU, PROT, FINE, PREV, REM at u 7.0 + 10.5 k, v 35.1, 5.7 dia; OUTPUT u 60.4, 7.1 dia, 2.1 proud; rocker bezel u 4.7 to 26.4, v 4.1 to 20.1", uncertainty_mm: 0.3, source: "S1 front view, vector paths at the drawing's scale", confidence: high, photo_check: "V1 0:40 rectified: display windows within 0.4 mm"}
@@ -107,8 +107,8 @@ datums:
   feet: {origin: [0, 175, 0], normal: [0, 0, -1], points: [[-23.5, 35, 0], [23.5, 35, 0], [-23.5, 280, 0], [23.5, 280, 0]], note: "rubber legs, 12.9 dia, removable"}
   mount_holes_m4: {points: [[-24, 48, 6.5], [24, 48, 6.5], [0, 302, 6.5]], axis: [0, 0, 1], max_engagement_mm: 6.0, note: "case bottom; remove the legs to screw the supply down"}
   rear_panel: {origin: [0, 350, 48.0], normal: [0, 1, 0], keepout_mm: 55.0, note: "busbars to 26.0 behind; cables need more"}
-  busbar_plus: {origin: [6.0, 366, 75.6], normal: [0, 0, 1], screw: M6}
-  busbar_minus: {origin: [-18.0, 366, 75.6], normal: [0, 0, 1], screw: M6}
+  busbar_plus: {origin: [6.0, 366, 76.4], normal: [0, 0, 1], screw: M6}
+  busbar_minus: {origin: [-18.0, 366, 76.4], normal: [0, 0, 1], screw: M6}
   ac_inlet: {origin: [-16.75, 350, 31.05], normal: [0, 1, 0], type: "IEC 60320 C16 (takes a C15 cord set)"}
   comm_rj45_usb: {origin: [15.7, 350, 38.3], normal: [0, 1, 0], note: "J4 RS-232/RS-485 IN/OUT (RJ-45); J5 USB-B below at x = +22.4"}
   analog_j1: {origin: [24.3, 350, 77.3], normal: [0, 1, 0], note: "J1 Samtec IPL1-106 (mates IPD1-06-D-K); J2 sense below, J3 signals below that"}

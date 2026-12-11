@@ -309,7 +309,7 @@ def ring(pn, m):
                        f"{S[pn + ':metal']['iou_mean']:.4f} (metal) and {S[pn]['iou_mean']:.4f} (with O-ring) against Lesker's CAD",
                 not_faithful=note,
                 joints=[f"sits between two {size} flanges: the lip in both 2.667-deep counterbores, the web sets the "
-                        f"{m.kf.GAP} face gap (models use 4.0, _kf.JOINT_GAP)",
+                        f"{m.kf.GAP} face gap (the models use it too: _kf.JOINT_GAP, since the PR 40 integration pass)",
                         "build(installed=True) is the squeezed O-ring assemblies use; installed=False is the free cord "
                         "(it overlaps the faces of a closed joint)"])
 

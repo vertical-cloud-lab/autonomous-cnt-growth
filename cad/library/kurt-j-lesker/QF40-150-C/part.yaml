@@ -20,7 +20,7 @@ reconstruction:
   - 72.33
   - 97.11
   - 16.43
-  volume_mm3: 32131.2
+  volume_mm3: 32195.6
   uncertainty: 'measured on Lesker''s CAD: 0.01 mm (vertex levels) to 0.03 mm (sections); rules 0.3 to 0.5 mm'
 cad_source:
   vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never

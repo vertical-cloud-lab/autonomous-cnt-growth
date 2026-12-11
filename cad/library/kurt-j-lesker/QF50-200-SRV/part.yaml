@@ -19,7 +19,7 @@ reconstruction:
   - 68.01
   - 68.01
   - 8.0
-  volume_mm3: 7023.7
+  volume_mm3: 7022.8
   uncertainty: 'measured on Lesker''s CAD: 0.01 mm (vertex levels) to 0.03 mm (sections); rules 0.3 to 0.5 mm'
 cad_source:
   vendor_step: 'not downloaded: Lesker''s STEP and DXF need an account login (''Log in to download files''), and runs never
@@ -90,24 +90,24 @@ datums:
     origin:
     - 0.0
     - 0.0
-    - -2.0
+    - -1.9685
     normal:
     - 0.0
     - 0.0
     - -1.0
-    note: flange face; kf.JOINT_GAP is the subsystem models' 4.0 until they adopt the 3.937 web
+    note: flange face; kf.JOINT_GAP is the closed joint's 3.937 web (4.0 until the PR 40 integration pass)
   face_b:
     origin:
     - 0.0
     - 0.0
-    - 2.0
+    - 1.9685
     normal:
     - 0.0
     - 0.0
     - 1.0
 joints:
-- 'sits between two KF50 flanges: the lip in both 2.667-deep counterbores, the web sets the 3.937 face gap (models use 4.0,
-  _kf.JOINT_GAP)'
+- 'sits between two KF50 flanges: the lip in both 2.667-deep counterbores, the web sets the 3.937 face gap (the models use
+  it too: _kf.JOINT_GAP, since the PR 40 integration pass)'
 - build(installed=True) is the squeezed O-ring assemblies use; installed=False is the free cord (it overlaps the faces of
   a closed joint)
 fidelity:
