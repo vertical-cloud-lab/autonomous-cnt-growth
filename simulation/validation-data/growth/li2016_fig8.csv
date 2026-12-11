@@ -1,0 +1,39 @@
+# dataset: li2016_fig8
+# title: CNT forest height and volumetric density vs growth time at four moisture levels during growth (C2H4/H2/He, Fe/Al2O3, 775 C, 1 atm): growth to termination near 20 min and density decay
+# serves: Run 9 (population and collective termination models: height and density decay from the same samples; effect of water on rate but not lifetime); Run 7 (forest density vs time); Run 2 and Run 3 (water level as a growth input)
+# source: J. Li, M. Bedewy, A. Orbaek White, E. S. Polsen, S. Tawfick, A. J. Hart, J. Phys. Chem. C 120, 11277-11287 (2016)
+# doi: 10.1021/acs.jpcc.6b02878
+# access: oa (author's final manuscript, MIT DSpace, http://hdl.handle.net/1721.1/119379)
+# location: Fig. 8b (height) and Fig. 8d (density), PDF p. 9; text PDF pp. 9-10 (journal pp. 11284-11285)
+# extraction: digitized-raster (embedded 1381x1048 px figure image; axes fitted through 6-10 labeled major ticks each, max residual 0.6 % of the axis span; marker centroids by color mask after a 3x3 binary opening; legend areas excluded; script digitize_li2016_fig8.py); panel b and d points of the same sample are merged on time
+# uncertainty: marker centroid +/-1 px = +/-4 um height, +/-0.2 ug/mm3 density, +/-0.1 min; partly overlapping markers (40/120/450 ppm at 3, 5, 10 and 15 min) can shift by up to +/-3 px (+/-12 um, +/-0.6 ug/mm3); no error bars; one sample per point
+# verified: Run 10 growth helper (Fork B), 2026-12-11: full text read; the text states growth rates from a linear fit over the first 20 min, a 30 % rate gain from <15 to 40 ppm, then 8.6 % (40 to 120 ppm) and 5.6 % (120 to 450 ppm), and no change in lifetime or density with moisture; the digitized curves show the same ordering and termination near 20 min
+# conditions: decoupled recipe (rapid insertion) in a 22 mm ID quartz tube furnace (Lindberg/Blue M Mini-Mite), 775 C set point, 1 atm; 1 nm Fe on 10 nm Al2O3 (sputtered) on thermally oxidized Si, 4 x 8 mm pieces, 7 cm downstream of the control thermocouple; anneal H2/He 400/100 sccm, 10 min at 775 C; growth C2H4/H2/He 100/100/400 sccm (C2H4 about 16.9 kPa, agent-derived from flows at 1 atm); case IV: moisture set by diverting part of the He through a water bubbler, levels <15 (baseline, no added water), 40, 120, 450 ppm during growth; one sample per time and moisture level (Methods, PDF pp. 4-5)
+# use: moisture_ppm=15 is the baseline marked <15 ppm in the source; density_ug_per_mm3 equals mg/cm3; the <15 ppm series stops at 25 min, the others have a 40 min point after termination
+# notes: reading=manual-occluded-* marks a value read by eye because that marker is hidden under another series' marker (120 ppm at 3 and 5 min and 40 ppm at 10 min in 8b; 120 ppm at 5 and 20 min in 8d); treat those as +/-15 um or +/-1.5 ug/mm3
+# units: moisture_ppm=ppm; moisture_upper_bound=-; time_min=min; height_um=um; density_ug_per_mm3=ug/mm3; density_g_per_cm3=g/cm3; reading=-
+moisture_ppm,moisture_upper_bound,time_min,height_um,density_ug_per_mm3,density_g_per_cm3,reading
+15,yes,2.98,62,62.2,0.0622,auto
+15,yes,5.02,208,46.8,0.0468,auto
+15,yes,10.02,479,23.6,0.0236,auto
+15,yes,14.99,776,14.5,0.0145,auto
+15,yes,19.95,940,12.3,0.0123,auto
+15,yes,24.96,870,14.1,0.0141,auto
+40,no,2.98,149,71.5,0.0715,auto
+40,no,5.02,300,52.3,0.0523,auto
+40,no,10.00,893,24.8,0.0248,manual-occluded-height
+40,no,14.97,997,22.6,0.0226,auto
+40,no,19.96,1313,15.0,0.0150,auto
+40,no,40.02,1275,20.4,0.0204,auto
+120,no,3.00,182,63.6,0.0636,manual-occluded-height
+120,no,5.00,405,41.5,0.0415,manual-occluded-height-density
+120,no,10.00,832,25.9,0.0259,auto
+120,no,14.99,1343,17.9,0.0179,auto
+120,no,19.99,1355,22.0,0.0220,manual-occluded-density
+120,no,40.02,1327,23.4,0.0234,auto
+450,no,2.99,192,66.1,0.0661,auto
+450,no,5.02,409,41.5,0.0415,auto
+450,no,10.02,904,28.8,0.0288,auto
+450,no,15.01,1316,21.1,0.0211,auto
+450,no,19.99,1469,22.4,0.0224,auto
+450,no,40.02,1405,24.9,0.0249,auto

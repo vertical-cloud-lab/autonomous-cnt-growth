@@ -1,0 +1,32 @@
+# dataset: meshot2008_fig5_hermans_vs_height
+# title: Hermans orientation parameter (SAXS) vs distance above the substrate in a CNT forest grown to abrupt self-termination (Tp = 1010 C, Ts = 825 C)
+# serves: Run 9 (alignment loss at termination; collective model); Run 7 (forest structure vs height)
+# source: E. R. Meshot, A. J. Hart, "Abrupt self-termination of vertically aligned carbon nanotube growth", Appl. Phys. Lett. 92, 113107 (2008)
+# doi: 10.1063/1.2889497
+# access: oa (authors' complimentary copy posted on the Hart group website, mechanosynthesis.mit.edu/journals/020_emeshot_08_abruptterm.pdf, read from the Internet Archive snapshot of 2015-05-06 because the live link now returns 404)
+# conditions: atmospheric-pressure thermal CVD in a SabreTube desktop reactor (substrate on a suspended resistive heater inside a quartz tube); gas passes through a heated pipe (Tp) before the chamber and cools before reaching the substrate; 1/10 nm Fe/Al2O3 (e-beam) on 100 nm SiO2 on Si(100), 1 x 1 cm; anneal at Ts = 825 C in H2/He 310/300 sccm, growth in C2H4/H2/He 120/310/180 sccm; height by Keyence LK-G152 laser displacement sensor on a Si3N4-coated cap resting on the forest; drift from thermal expansion < 2 um/min; CNT diameter typically 5.5-6.5 nm (SAXS) (all p. 113107-1 and -2)
+# location: Fig. 5, p. 113107-3
+# extraction: digitized-raster (embedded figure image, 931 x 462 px; axes calibrated on the axis lines and dotted grid lines; filled square markers isolated by morphological opening, centroids; script digitize_meshot2008.py)
+# uncertainty: calibration residual 0.0020 mm and 0.0006; marker centroid about +/-1 px = +/-0.002 mm and +/-0.001 in the parameter; the source gives no error bars; SAXS beam spot size not stated in the letter
+# verified: Run 10 growth helper, 2026-12-11: full text read; the text says the parameter abruptly drops to near zero within the final 100 um of growth (p. 113107-2); digitized 0.11 at 0 mm vs 0.40 at 0.1 mm agrees
+# units: distance_above_substrate_mm=mm; hermans_orientation=-
+# notes: distance 0 = substrate (last-grown material, bottom of the forest); the top of the forest (first-grown crust) is at about 1.6 mm, consistent with the 1.53 mm terminal height of the Tp = 1010 C curve in Fig. 2. Hermans parameter 1 = perfect vertical alignment, 0 = random.
+# use: alignment profile through a self-terminated forest: low at the top crust, about 0.45-0.50 in the bulk, abrupt drop in the bottom 0.1 mm.
+distance_above_substrate_mm,hermans_orientation
+0.000,0.1117
+0.099,0.4018
+0.199,0.4572
+0.300,0.4716
+0.398,0.4805
+0.499,0.4932
+0.600,0.4949
+0.700,0.4916
+0.800,0.4816
+0.899,0.4766
+1.000,0.4661
+1.100,0.4539
+1.202,0.4391
+1.299,0.4099
+1.400,0.3598
+1.500,0.3016
+1.601,0.2402

@@ -13,14 +13,17 @@ and values Run 10's main thread read through the lab browser in [`lab-browser-va
 
 | File | What | Serves | Rows | Extraction | Access |
 |---|---|---|---|---|---|
+| [`materials_al6061t6.csv`](materials_al6061t6.csv) | Aluminum 6061-T6/T651: room-temperature design allowables, and conductivity, specific heat, mean CTE, modulus and yield strength against ... | Run 4 (structural FEA of the aluminum frame and plates); Run 1 (thermal FEA where aluminum parts touch the cell); Run 5 (heat budget) | 21 | computed, table-transcribed, vector-extracted | oa |
 | [`materials_alumina.csv`](materials_alumina.csv) | Alumina ceramics, 96 % to 99.8 % Al2O3 (heater insulators G11a, fish-spine beads G11c, feedthrough insulators): density, elastic constants, k, cp, ... | Run 1 (thermal FEA of the reaction cell: heater stem insulators, beads, feedthroughs); Run 5 (power and heat budget) | 87 | table-transcribed | oa, vendor-page |
 | [`materials_copper_ofhc.csv`](materials_copper_ofhc.csv) | Oxygen-free copper (C10100/C10200, OFHC): thermal conductivity and heat capacity 273-1300 K, thermal expansion 293-800 K, room-temperature density ... | Run 1 (thermal FEA: CF copper gaskets, cooling coil, heater power conductors); Run 5 (heat budget, coil) | 70 | table-transcribed | oa, vendor-page |
 | [`materials_fused_quartz.csv`](materials_fused_quartz.csv) | Fused quartz and fused silica (preheat tube G2, quartz viewports): density, elastic constants, k, cp, CTE, viscosity points, maximum working ... | Run 1 (thermal FEA of the reaction cell); Run 2 (reactor CFD, preheat tube); Run 5 (power and heat budget) | 121 | table-transcribed, text-transcribed | oa, vendor-page |
 | [`materials_inconel600.csv`](materials_inconel600.csv) | INCONEL alloy 600 (UNS N06600) thermal conductivity, specific heat, mean CTE, resistivity, Young's and shear modulus, Poisson's ratio and ... | Run 1 (thermal FEA: heater and thermocouple sheaths, any Inconel hardware in the cell); Run 5 (power and heat budget) | 18 | table-transcribed | vendor-page |
 | [`materials_kodial_glass.csv`](materials_kodial_glass.csv) | Kovar-sealing borosilicate glass of the Kodial viewport (G17, Lesker VPZL-450): density, elastic constants, CTE, viscosity points and conductivity ... | Run 1 (thermal FEA of the reaction cell: viewport window thermal stress) | 25 | table-transcribed, text-transcribed | vendor-page |
+| [`materials_polymers.csv`](materials_polymers.csv) | Polymers in or near the hot cell: FKM (Viton) O-ring elastomer thermal expansion, PEEK (Victrex 450G) and acetal (Delrin 500P NC010) density, ... | Run 1 (thermal FEA of the reaction cell: O-ring grooves and couplings, insulating standoffs); Run 4 (structural FEA of frame and fixtures, polymer parts) | 34 | table-transcribed | vendor-page |
 | [`materials_ss304_316.csv`](materials_ss304_316.csv) | Types 304/304L and 316/316L stainless steel: thermal conductivity, specific heat, density, mean thermal expansion (300-1300 K), and ... | Run 1 (thermal FEA of the CF six-way cross, flanges and stage hardware); Run 2 (reactor CFD wall properties); Run 4 (structural FEA of steel parts); Run 5 (heat budget) | 38 | table-transcribed | oa, vendor-page |
 | [`materials_water.csv`](materials_water.csv) | Liquid water properties at 101.325 kPa and 300 kPa, 15 to 60 C (cooling-coil water side) | Run 1 (thermal FEA, copper cooling coil convection); Run 5 (power, heat and utilities budget) | 20 | computed | oa |
-| [`part_ratings_compiled.csv`](part_ratings_compiled.csv) | Makers' limits for the reaction-cell and preheater parts (temperature, ramp rate, pressure, current, flow), one row per stated value | Run 1 (thermal FEA of the reaction cell); Run 2 (reactor CFD); Run 5 (power, heat and utilities budget); Run 4 (structural FEA, pressure and material rows) | 77 | computed, text-transcribed, vector-extracted | vendor-page |
+| [`parker_fkm_seal_life_fig2_28.csv`](parker_fkm_seal_life_fig2_28.csv) | Temperature a fluoroelastomer (FKM) seal withstands against exposure time, Parker "Seal Life at Temperature" curve | Run 1 (thermal FEA: FKM O-ring temperatures against time, REQ-913); integration pass (short excursions above 200 C) | 13 | vector-extracted | vendor-page |
+| [`part_ratings_compiled.csv`](part_ratings_compiled.csv) | Makers' limits for the reaction-cell and preheater parts (temperature, ramp rate, pressure, current, flow), one row per stated value | Run 1 (thermal FEA of the reaction cell); Run 2 (reactor CFD); Run 5 (power, heat and utilities budget); Run 4 (structural FEA, pressure and material rows) | 83 | computed, text-transcribed, vector-extracted | vendor-page |
 
 ## Which limit Run 1 should use, part by part
 
@@ -37,7 +40,7 @@ the part's own temperature, not a statement that the part works in the process g
 | Fish-spine beads, HeatWave 101471-01 (G11c) | 450 C | HeatWave_711 | 95 % alumina; material data in `materials_alumina.csv` |
 | Inline power connectors, HeatWave 101470-03 (G11b) | 400 C in vacuum, 150 C in air; 20 A | HeatWave_711 | 1 atm H2/Ar is neither case: use 150 C wherever air can reach them (venting, purge, a leak) and 400 C otherwise |
 | Button heater, HeatWave 102746-01 (G11) | 1200 C (rated in O2) | HeatWave_UHV | HeatWave's estimate (drawing note, environment not stated, vacuum assumed): 49.8 W at 800 C, 64.1 W at 1000 C, 88.4 W at 1200 C (V x A); 0.98 ohm hot. 1 atm H2 needs more power: Run 1 and Run 5 should compute it, not reuse these |
-| FKM O-rings: KF centering rings (G114, G115, G117; M28d on the KF50 tee) and the tube O-ring couplings (G14, G15) | 200 C (REQ-913) | ParkerORD5700 (Table 3-18, air), KJLC_OV* | Lesker's compound 9505-75: -26 to 210 C. Parker generic FKM: 204 C continuous (sec. 2.2.7), 205 C (sec. 7 legend), short term up to about 248-250 C (Fig. 2-3, hours not given). Lesker's KF notes: KF joints 120-180 C. G14, where the hot preheat tube passes through the O-ring, is the joint to check first |
+| FKM O-rings: KF centering rings (G114, G115, G117; M28d on the KF50 tee) and the tube O-ring couplings (G14, G15) | 200 C (REQ-913) | ParkerORD5700 (Table 3-18, air), KJLC_OV* | Lesker's compound 9505-75: -26 to 210 C. Parker generic FKM: 204 C continuous (sec. 2.2.7), 205 C (sec. 7 legend), short term up to about 248-250 C (Fig. 2-3, hours not given). Lesker's KF notes: KF joints 120-180 C. Chemours (the FKM polymer maker): elastic indefinitely in air oven aging to 204 C, service limits 3,000 h at 232 C to 48 h at 316 C. Time at temperature: `parker_fkm_seal_life_fig2_28.csv`. G14, where the hot preheat tube passes through the O-ring, is the joint to check first |
 | SMPW-K-F jack in the KF50 tee (REQ-515) | 180 C; discoloration possible from 150 C, electrically harmless | Omega_SMPW, Omega_SMPWKF_page | The probe's molded plug body is rated 220 C (Omega xMQSS page). HMPW (liquid crystal polymer) is rated 260 C |
 | 9-pin D-sub feedthrough on the tee, Accu-Glass 9D-K40 (M23) | 150 C operating ("limited by O-ring type used"), 200 C bake | AccuGlass_9DK40 | tighter than REQ-515's 180 C: the tee's limit is 150 C unless the O-ring is upgraded |
 | PEEK 9-way connector and Kapton ribbon, Accu-Glass 100330 (M23b) | 250 C | AccuGlass_100330 | |
@@ -57,8 +60,9 @@ In the order they are likely to bind (agent judgment from the BOM layout, to be 
    rated part near the heater after the beads and connectors.
 3. **The KF50 tee: 150 C for the 9D-K40 feedthrough, 180 C for the SMPW-K-F jack (REQ-515).**
 4. **FKM O-rings at 200 C (REQ-913)**, first at G14 where the preheat tube leaves the furnace and enters the
-   cell. Parker gives no hour figure for the short-term range above 204 C; the Chemours hours-versus-
-   temperature data are in needs-full-text.md.
+   cell. Parker's 204 C is a 1,000 h figure; its seal-life curve (vector-extracted) allows about 213 C for
+   100 h and 235 C for 10 h, so a seal that runs near 200 C for the instrument's life needs a replacement
+   interval, and brief excursions are tolerable.
 5. **Gas flow through the quartz tube (G2).** MTI says to keep flow below 200 sccm to limit thermal shock;
    the BYU recipe family runs about 311 sccm H2 + 338 sccm C2H4 (about 650 sccm), so Run 2 should look at
    the cold-gas inlet end of the hot tube, and the integration pass should decide whether to preheat the
@@ -76,6 +80,9 @@ In the order they are likely to bind (agent judgment from the BOM layout, to be 
 - **FKM upper limit:** Lesker's 9505-75 compound 210 C; Parker 204 C (text), 205 C (section 7), 200 C in air
   (Table 3-18), about 203 C read from Fig. 2-3; Lesker's KF notes 120-180 C for KF joints. REQ-913's 200 C
   matches Parker's air figure.
+- **FKM time at temperature:** Parker's seal-life curve gives about 1,000 h at 204 C, 100 h at 213 C and 10 h
+  at 235 C; Chemours, which makes the polymer, gives 3,000 h at 232 C and 1,000 h at 260 C. Parker's figures
+  are conservative estimates for a sealing O-ring, Chemours' are for the compound's elasticity; use Parker.
 - **FKM low limit (not binding here):** Parker's text says -26 C for static seals, while Fig. 2-3's bar starts
   near -17 C (close to the text's dynamic limit of -15 to -18 C).
 - **Omega connector:** 180 C on the SMPW datasheet and product page; 220 C on the xMQSS page, which is the

@@ -13,3 +13,16 @@
 # notes: The figure's temperature axis is linear in F with C labels; values here are converted exactly (C = (F - 32) x 5/9). Other curves on the figure (silicone, ethylene propylene and neoprene, two nitriles) were not extracted.
 # use: Read as "about this long at this temperature before the seal is expected to degrade": e.g. about 10 h at 235 C or about 100 h at 213 C. REQ-913's 200 C limit sits just below the 1000 h point, so a seal held near 200 C for thousands of hours is past Parker's basis and needs a replacement interval.
 curve,exposure_h,temperature_C,temperature_F
+fluoroelastomer,0.1,509.3,948.8
+fluoroelastomer,0.2,424.5,796.0
+fluoroelastomer,0.5,344.3,651.7
+fluoroelastomer,1,301.3,574.3
+fluoroelastomer,2,270.2,518.4
+fluoroelastomer,5,244.9,472.9
+fluoroelastomer,10,235.1,455.1
+fluoroelastomer,20,226.9,440.5
+fluoroelastomer,50,218.1,424.5
+fluoroelastomer,100,212.8,415.0
+fluoroelastomer,200,208.7,407.7
+fluoroelastomer,500,205.3,401.5
+fluoroelastomer,1000,204.1,399.3

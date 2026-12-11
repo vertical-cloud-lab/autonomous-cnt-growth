@@ -120,10 +120,11 @@ def main():
         "# doi: 10.1021/acs.jpcc.6b02878",
         "# access: oa (author's final manuscript, MIT DSpace, http://hdl.handle.net/1721.1/119379)",
     ]
-    cond = ("# conditions: horizontal 1 in. quartz tube furnace (Lindberg Mini-Mite) at 775 C set point, 1 atm; Fe/Al2O3 catalyst on Si "
-            "(see source Methods); decoupled recipe: anneal in H2/He, then gas changed to H2 100 + He 400 sccm, after 1 min C2H4 100 sccm added, "
-            "sample inserted rapidly into the hot zone by a magnetic transfer arm (t = 0 at insertion); moisture held below about 15 ppm during growth "
-            "for the baseline (dry) case; each point is a separate growth run with the stated time, height by SEM or optical side view")
+    cond = ("# conditions: decoupled recipe (rapid insertion) in a 22 mm ID quartz tube furnace (Lindberg/Blue M Mini-Mite), 775 C set point, 1 atm; "
+            "1 nm Fe on 10 nm Al2O3 (sputtered) on thermally oxidized Si, 4 x 8 mm pieces; anneal H2/He 400/100 sccm, 10 min at 775 C, sample withdrawn to the "
+            "load lock; gas changed to H2/He 100/400 sccm and after 1 min C2H4 100 sccm added (C2H4/H2/He 100/100/400 sccm, C2H4 about 16.9 kPa, agent-derived "
+            "from flows at 1 atm); sample then inserted 7 cm downstream of the control thermocouple in about 13-17 s (t = 0 when the arm stops); the moisture case is not "
+            "stated for Fig. 3 (agent-derived: its 10 min height, about 1.03 mm, is near cases I and III of Fig. 7a, not the dry case II, about 0.8 mm, or the <15 ppm series of Fig. 8b, 0.48 mm); each point is a separate run, height by SEM at the center of the leading edge (Methods, PDF pp. 4-5)")
     out_a = outdir / "li2016_fig3a.csv"
     rows = [("main", round(kx * x + bx, 3), round(ky * y + by, 1)) for x, y, a in main_pts]
     rows += [("inset", round((ikx * x + ibx) / 60.0, 4), round(iky * y + iby, 2)) for x, y, a in inset_pts]

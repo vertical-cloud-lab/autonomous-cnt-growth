@@ -1,0 +1,66 @@
+# dataset: wittmaack2018phd_vacnt_mesoscopic_compression_summary
+# title: Sample parameters, computational cost and mechanical results of the Zhigilei-group mesoscopic simulations of (10,10) SWCNT forest compression (Wittmaack 2018 dissertation; Ch. 4 = Compos. Sci. Technol. 2018 study, Ch. 5 = Carbon 2019 study, Ch. 3 = Carbon 2018 sample generation)
+# serves: Run 9 (mesoscale forest compression with LAMMPS mesocnt: sample size, density, rate, expected modulus, yield, densification and cost)
+# source: B. K. Wittmaack, Computer Modeling of the Mesoscale Structure and Mechanical Behavior of Carbon Nanotube Materials, PhD dissertation, University of Virginia (2018), license CC BY 4.0
+# doi: https://libraetd.lib.virginia.edu/public_view/qv33rx066
+# location: per row (printed page numbers; PDF page = printed + 21)
+# access: oa (UVA Libra open repository, CC BY 4.0)
+# extraction: text-transcribed (values stated in the text and in Tables 3.1, 4.2 and 5.1)
+# uncertainty: as printed; the source gives no error bars; values stated as approximate (about 25,000 elements, about 0.85 strain, about 0.25 g/cm3) are flagged in notes
+# verified: Run 10 (md-mesoscale helper), 2026-12-11: each value found in the PyMuPDF page text on the page given; agent-derived checks: 6.09e11 CNT/cm2 of (10,10) gives 0.0197 g/cm3, 13.77 nm hexagonal spacing and 0.88% occupancy (pi R^2 n), matching Table 3.1
+# conditions: (10,10) SWCNTs (diameter 1.357 nm, radius 0.6785 nm); 300 K Berendsen thermostat; flat rigid indenter, purely repulsive unless stated; periodic lateral boundaries; CNT bottoms fixed to the substrate
+# notes: Internal disagreements in the source: (1) the fraction of fractured CNTs for the 2-um sample FA is about 8% on p. 100 but 3% on p. 110 (where 9% and 17% are also given for FB and FC, apparently meaning FB-FD); (2) Table 3.1 lists the lateral size of Ch. 3 sample FC as 2.00 x 2.00 um2 while the text on p. 34 says 12.82 x 1.82 um2; the 20,438 CNTs at 6.09e11 CNT/cm2 imply 3.36 um2, i.e. 1.83 x 1.83 um2 (agent-derived), so both printed sizes look like typos; (3) the FD occupancy 4.52% is above pi R^2 n = 4.41% (agent-derived). Journal versions (Compos. Sci. Technol. 166, 66-85; Carbon 130, 69-86; Carbon 143, 587-597) were not read and may differ.
+# use: Run 9 should match density, tube type, length, lateral size and rate before comparing modulus, yield and the stress-strain curve (see wittmaack2018phd_vacnt_compression_stress_strain); cost rows size a supercomputer job (the dissertation code is not LAMMPS).
+# units: sample=-; quantity=-; value=unit column; unit=-; location=-; notes=-
+sample,quantity,value,unit,location,notes
+FA (Ch. 4),CNT length,200,nm,p. 58,
+FA (Ch. 4),lateral size (periodic),200,nm,p. 58,200 x 200 nm2
+FA (Ch. 4),number of CNTs,248,-,p. 58,same for FB
+FA (Ch. 4),dynamic elements (nodes),25000,-,p. 58,approximately; same for FB
+FA (Ch. 4),density,0.02,g/cm3,pp. 57 and 59 (Table 4.2),6.09e11 CNT/cm2
+FA (Ch. 4),areal density,609000000000,1/cm2,p. 57,
+FA (Ch. 4),mean tilt of CNT segments,5.6,deg,Table 4.2 p. 59,
+FA (Ch. 4),mean bundle size,4,CNTs,Table 4.2 p. 59,
+FA (Ch. 4),maximum bundle size,10,CNTs,Table 4.2 p. 59,
+FA (Ch. 4),Herman orientation factor,0.96,-,Table 4.2 p. 59,
+FB (Ch. 4),density,0.02,g/cm3,Table 4.2 p. 59,
+FB (Ch. 4),mean tilt of CNT segments,20.5,deg,Table 4.2 p. 59,
+FB (Ch. 4),mean bundle size,10,CNTs,Table 4.2 p. 59,
+FB (Ch. 4),maximum bundle size,36,CNTs,Table 4.2 p. 59,
+FB (Ch. 4),Herman orientation factor,0.73,-,Table 4.2 p. 59,
+FC (Ch. 4),density,0.1,g/cm3,pp. 57 and 59 (Table 4.2),3.05e12 CNT/cm2
+FC (Ch. 4),areal density,3050000000000,1/cm2,p. 57,
+FC (Ch. 4),mean tilt of CNT segments,16.4,deg,Table 4.2 p. 59,
+FC (Ch. 4),mean bundle size,108,CNTs,Table 4.2 p. 59,
+FC (Ch. 4),maximum bundle size,315,CNTs,Table 4.2 p. 59,
+FC (Ch. 4),Herman orientation factor,0.83,-,Table 4.2 p. 59,
+FA (Ch. 4),indenter velocity,10,m/s,p. 59,strain rate 5e7 1/s for 200 nm forests
+FA (Ch. 4),yield strength (elastic peak) at 10 m/s,1.66,MPa,p. 64,CNTs not attached to the indenter
+FA (Ch. 4),elastic modulus at 10 m/s,284,MPa,p. 64,slope of the initial stress rise
+FB (Ch. 4),yield strength (elastic peak) at 10 m/s,0.44,MPa,p. 64,
+FB (Ch. 4),elastic modulus at 10 m/s,8.67,MPa,p. 64,
+FA (Ch. 4),yield strength at 50 m/s,7.21,MPa,p. 68,strain rate 2.5e8 1/s
+FA (Ch. 4),strain at onset of densification at 10 m/s,0.85,-,p. 65,stated as above about 0.85
+FA (Ch. 4),simulated time for compression to 0.8 strain at 10 m/s,16,ns,p. 58,
+FA (Ch. 4),wall-clock time per ns of simulated time,12,h,p. 58,"16 Comet (SDSC) compute nodes; 248-CNT, 25,000-element system; 10 fs step"
+FA (Ch. 4),relaxation after each unloading in cyclic tests,7.6,ns,p. 82 (Fig. 4.15 caption),five load-unload cycles at 50 m/s to 0.8 or 0.6 strain
+FA (Ch. 5),CNT length,2000,nm,p. 95,"2,498 CNTs on 0.64 x 0.64 um2; 2-nm segments; 2,500,498 nodes"
+FA (Ch. 5),number of nodes,2500498,-,p. 95,
+FA (Ch. 5),density,0.02,g/cm3,p. 95,all Ch. 5 samples
+FA (Ch. 5),maximum initial inclination,12,deg,Table 5.1 p. 97,
+FA (Ch. 5),mean tilt of CNT segments,17.6,deg,Table 5.1 p. 97,
+FA (Ch. 5),mean bundle size,42,CNTs,Table 5.1 p. 97,
+FA (Ch. 5),maximum bundle size,163,CNTs,Table 5.1 p. 97,
+FA (Ch. 5),Herman orientation factor,0.82,-,Table 5.1 p. 97,
+FB (Ch. 5),maximum initial inclination,0.6,deg,Table 5.1 p. 97,0.6-um CNTs on 0.60 x 0.60 um2
+FB (Ch. 5),mean bundle size,28,CNTs,Table 5.1 p. 97,HOF 0.95
+FC (Ch. 5),maximum initial inclination,12,deg,Table 5.1 p. 97,mean bundle 22; HOF 0.82
+FD (Ch. 5),maximum initial inclination,27,deg,Table 5.1 p. 97,mean bundle 10; HOF 0.72
+FA (Ch. 5),indenter velocity,50,m/s,p. 96,strain rate 2.5e7 1/s (2 um) and 8.3e7 1/s (0.6 um)
+FA (Ch. 5),simulated time for compression to 0.9 strain at 50 m/s,36,ns,p. 96,
+FA (Ch. 5),CPU hours for that compression,1200000,CPU h,p. 96,Comet supercomputer
+FA (Ch. 5),peak local density of the densified layer at 0.8 strain,0.25,g/cm3,p. 103,"stated as about 0.25; 0.2 g/cm3 exceeded beyond 0.4 strain; close packing of (10,10) about 0.9 g/cm3"
+FA (Ch. 5),fraction of CNTs fractured by bending at 0.8 strain,8,%,p. 100,the text on p. 110 gives 3% for FA instead (see notes)
+FA-FC (Ch. 3),"CNT spacing (center to center, hexagonal) at 0.02 g/cm3",13.77,nm,Table 3.1 p. 34,volume occupancy 0.9%
+FD (Ch. 3),"CNT spacing (center to center, hexagonal) at 0.1 g/cm3",6.16,nm,Table 3.1 p. 34,"volume occupancy 4.52%; 12,676 CNTs on 0.64 x 0.64 um2"
+annealing (Ch. 5),self-organization anneal temperature,5000,K,p. 95,"1 ns, then quench to 300 K and relax until the inter-tube energy changes by under 0.05% per ns"

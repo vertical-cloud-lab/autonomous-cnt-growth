@@ -26,11 +26,11 @@ a = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pi
 r, g, b = a[..., 0] / 255, a[..., 1] / 255, a[..., 2] / 255
 mx = np.max(a / 255, axis=2); mn = np.min(a / 255, axis=2); dd = mx - mn + 1e-9
 H = np.where(mx == r, ((g - b) / dd) % 6, np.where(mx == g, (b - r) / dd + 2, (r - g) / dd + 4)) * 60
-S = dd / (mx + 1e-9); V = mx
+S = np.where(mx > 0, (mx - mn) / (mx + 1e-9), 0.0); V = mx
 # panel frames (px) and log10 y range (bottom, top)
 panels = {"H2": (70, 293.5, 4, 253, -2, 0), "CH4": (353, 579, 4, 253, -3, -1), "C2H2": (642, 867.5, 4, 253, -3, -1),
           "C2H4": (70, 293.5, 269.5, 519, -1, 0), "1,3-C4H6": (353, 579, 269.5, 519, -4, -1), "C6H6": (642, 867.5, 269.5, 519, -4, -1)}
-masks = {"2": ("filled", (V < 0.35) & (S < 0.35)),
+masks = {"2": ("filled", V < 0.3),   # black: darkness only (near-black pixels have unstable saturation)
          "8": ("filled", (H >= 110) & (H < 175) & (S > 0.3) & (V > 0.25)),
          "4": ("open", (H >= 300) & (H < 345) & (S > 0.2) & (V > 0.5)),
          "15": ("open", ((H >= 345) | (H < 20)) & (S > 0.3) & (V > 0.45))}
@@ -39,17 +39,29 @@ for sp, (x0, x1, y0, y1, lb, lt) in panels.items():
     inside = np.zeros(V.shape, bool)
     inside[int(y0) + 3:int(y1) - 2, int(x0) + 3:int(x1) - 2] = True
     if sp == "C2H4":
-        inside[400:519, 70:200] = False      # legend block in the C2H4 panel
+        inside[400:519, 70:245] = False      # legend block (markers and line samples) in the C2H4 panel
     for P, (kind, m) in masks.items():
         m = m & inside
         found = []
         if kind == "filled":
-            o = ndi.binary_opening(m, structure=np.ones((5, 5)))
+            if P == "2":
+                # black squares: keep pixels whose 5x5 neighborhood is mostly black (removes the
+                # solid black model line and text strokes), then grow back by one pixel
+                dens = ndi.uniform_filter(m.astype(float), size=5)
+                o = ndi.binary_dilation(m & (dens >= 0.68), structure=np.ones((3, 3))) & m
+            else:
+                o = ndi.binary_opening(m, structure=np.ones((5, 5)))
             lab, n = ndi.label(o)
             for i in range(1, n + 1):
                 ys, xs = np.nonzero(lab == i)
-                if len(ys) >= 20:
-                    found.append(((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, "filled marker, bounding-box center"))
+                if len(ys) >= (9 if P == "2" else 20):
+                    hgt, wid = ys.max() - ys.min() + 1, xs.max() - xs.min() + 1
+                    if P == "2" and (hgt > 12 or wid > 12):
+                        continue                  # text or merged clutter, not a marker
+                    how = "filled marker, bounding-box center"
+                    if P == "2" and min(hgt, wid) < 7:
+                        how = "filled marker partly hidden by another marker, center of the visible part (+/-2 px)"
+                    found.append(((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, how))
         else:
             cl = ndi.binary_closing(m, structure=np.ones((2, 2)))
             holes = ndi.binary_fill_holes(cl) & ~cl
@@ -75,6 +87,15 @@ for sp, (x0, x1, y0, y1, lb, lt) in panels.items():
             t = (xc - x0) / (x1 - x0) * 1.0
             lx = lt - (yc - y0) / (y1 - y0) * (lt - lb)
             rows.append([sp, int(P), round(t, 3), float("%.3g" % 10 ** lx), how])
+# markers hidden behind others: centers read by eye on 6x crops with a pixel grid (+/-2 px)
+manual = [("1,3-C4H6", 4, 410.0, 319.5), ("1,3-C4H6", 8, 461.5, 319.5), ("1,3-C4H6", 4, 464.0, 324.5),
+          ("1,3-C4H6", 8, 512.5, 325.0), ("1,3-C4H6", 4, 509.5, 320.5), ("C2H2", 4, 752.0, 63.0),
+          ("C2H4", 4, 123.0, 285.0), ("C6H6", 4, 696.0, 407.5), ("H2", 2, 180.0, 117.5)]
+for sp, P, xc, yc in manual:
+    x0, x1, y0, y1, lb, lt = panels[sp]
+    t = (xc - x0) / (x1 - x0)
+    lx = lt - (yc - y0) / (y1 - y0) * (lt - lb)
+    rows.append([sp, P, round(t, 3), float("%.3g" % 10 ** lx), "partly hidden marker, center read by eye on a 6x crop (+/-2 px)"])
 rows.sort(key=lambda q: (q[0], q[1], q[2]))
 with open(sys.argv[2], "w", newline="") as fh:
     w = csv.writer(fh)

@@ -78,13 +78,15 @@ def axis_calibration(page, box):
                 xpairs=px, ypairs=py)
 
 
-def markers(page, frame, color, tol=0.02, maxsize=7.0):
+def markers(page, frame, color, tol=0.02, maxsize=7.0, kinds=None):
     left, top, right, bottom = frame
     pts = []
     for d in page.get_drawings():
         for key in ("color", "fill"):
             c = d.get(key)
             if c and len(c) == 3 and all(abs(c[i] - color[i]) <= tol for i in range(3)):
+                if kinds and "".join(it[0] for it in d["items"]) != kinds:
+                    break
                 r = d["rect"]
                 if r.width <= maxsize and r.height <= maxsize:
                     cx, cy = (r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2
@@ -106,12 +108,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pdf"); ap.add_argument("page", type=int); ap.add_argument("box")
     ap.add_argument("color"); ap.add_argument("--out")
+    ap.add_argument("--kinds", help="only drawings whose item kinds join to this string, e.g. cccc for circles")
     a = ap.parse_args()
     page = pymupdf.open(a.pdf)[a.page]
     box = [float(v) for v in a.box.split(",")]
     col = [float(v) for v in a.color.split(",")]
     cal = axis_calibration(page, box)
-    pts = markers(page, cal["frame"], col)
+    pts = markers(page, cal["frame"], col, kinds=a.kinds)
     xs = [cal["cx"][0] * x + cal["cx"][1] for x, _ in pts]
     ys = [cal["cy"][0] * y + cal["cy"][1] for _, y in pts]
     print(f"frame {cal['frame']}; x ticks {cal['nx']} (max residual {cal['resx']:.2e}), "
