@@ -41,7 +41,7 @@ Append as items 8 to 10. Renumber if other runs add items first.
 >      2.5 MPa, but would then carry that heat itself;
 >    - **a sapphire viewport (modeled in the same mount):** the window runs at 54 C with a 4.1 K max-min (treated as
 >      gray), and its rim hoop is 1.0 to 6.2 MPa (peak 8 MPa at most), under 3 % of its 300 MPa strength
->      (under 5 % at a 1200 C set point, scaled). It heats at most
+>      (under 5 % at a 1200 C set point). It heats at most
 >      1.9 C/min during the 100 C/min ramp, inside the 2 to 3 C/min rule. It transmits 0.17 to 5.5 um. Sapphire CF
 >      viewports are catalog items (Accu-Glass, 350 C bake); the 4.5 in. size and price are not checked. This
 >      fixes the stress and the ramp without moving parts;

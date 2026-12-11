@@ -492,6 +492,8 @@ CASES = {
     "sapphire": [("h2ar60_950_bare_sapphire", base(part_mat={"VP_GLASS": "sapphire"})),
                  ("h2ar60_950_bare_sapphire_sw", base(part_mat={"VP_GLASS": "sapphire"},
                                                       glass_sw="glass_sw_h2ar60_950_bare_sapphire_l50.json"))],
+    # the sapphire window at the heater's top set point (a 955 C substrate), gray, so its stress is an upper bound
+    "sapphire1200": [("h2ar60_1200_bare_sapphire", base(T_set_C=1200.0, part_mat={"VP_GLASS": "sapphire"}))],
     # the sapphire window through the heat-up (gray, so its heating is an upper bound); 900 s covers the window's
     # fastest rise, which for Kodial came at 540 s
     "heatup_sapphire": [("heatup_950_dt20_sapphire", base(part_mat={"VP_GLASS": "sapphire"},

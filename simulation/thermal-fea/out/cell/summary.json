@@ -100,6 +100,26 @@
   "res": 0.53
  },
  {
+  "case": "h2ar60_1200_bare_sapphire",
+  "level": "coarse",
+  "P": 193.73,
+  "sub": 955.3,
+  "forest": "917.5-955.1",
+  "glass": 75.5,
+  "gdT": 7.2,
+  "peek": 144.1,
+  "ft": 92.5,
+  "cf": 87.4,
+  "kf": 41.5,
+  "iso": 27.9,
+  "gate": 27.8,
+  "tube": 37.9,
+  "coil": 105.2,
+  "dTw": 1.51,
+  "out": 88.0,
+  "res": 0.45
+ },
+ {
   "case": "h2ar60_1200_bare_stagecoil2",
   "level": "coarse",
   "P": 194.81,
