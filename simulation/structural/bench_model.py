@@ -96,6 +96,9 @@ class BenchParams:
     camera_mount: str = "deck"      # 'deck' (camera shelf bolted to the deck, as designed) or 'cell' (the post's base
                                     #   carried by a stiff bracket from the cell stands, so camera and cell move together;
                                     #   the bracket taken as rigid: an upper bound on the benefit)
+    cam_bracket_k: tuple = ()       # camera_mount 'cell' only: () rigid bracket; or (k_trans N/m, k_rot N m/rad) of the
+                                    #   bracket between the cell and the camera shelf, as one 6-DOF spring at the shelf's
+                                    #   center (agent-proposed sweep in cam_bracket.py)
     furnace_scale: float = 1.0      # multiplies the furnace mass (geometry.json has 35 kg; 18/35 is the manual's value)
     stand_rail: str = ""            # '' (as designed), '30x30' or '30x60': extra top-ring cross rails right under the two
                                     #   cell stands (x = +-104.8), to carry the stands' base moments straight into the frame
@@ -548,9 +551,19 @@ def build(p: BenchParams = BenchParams()):
         B.info["groups"]["camera_shelf"] = list(cg.values())
         # bearing on the deck over y 180..300 and the four screws (or, for camera_mount 'cell', every shelf node
         # carried rigidly by the cell)
+        nbr = None
+        if p.camera_mount == "cell" and p.cam_bracket_k:
+            # the shelf rides on a bracket root node; a cell-side node at the same point is carried rigidly by the
+            # cell; one 6-DOF spring between them stands for the bracket (coincident nodes, so no lever-arm error)
+            kt, kr = p.cam_bracket_k
+            xyz = (0.0, 272.75, z_cm)
+            nbr = B.node(xyz, tag="cam_bracket")
+            ncb = B.node(xyz)
+            B.link(ncb, B.info["nodes"]["cell_com"])
+            m.spring(nbr, ncb, [kt, kt, kt, kr, kr, kr], tag="cam_bracket")
         for (x, y), n in cg.items():
             if p.camera_mount == "cell":
-                B.link(n, B.info["nodes"]["cell_com"])
+                B.link(n, nbr if nbr is not None else B.info["nodes"]["cell_com"])
                 continue
             if y <= 300.0 + 1e-6:
                 try:

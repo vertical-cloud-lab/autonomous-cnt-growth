@@ -112,7 +112,10 @@ on grade, an ISO operating-theater floor), each applied along X, Y and Z ([`out/
 - **Bracing alone makes imaging worse:** it lifts the cell's sideways mode from 5.8 Hz to 22.7 Hz, onto the TR6
   post's 22.6 Hz rocking mode.
 - **Carry the camera from the cell** (a stiff bracket from the cell stands to a Ø1 in. pedestal post), so camera
-  and substrate move together. In the height direction that meets REQ-401 with margin on the VC-A, VC-B, VC-D
+  and substrate move together. The bracket must be stiff: with the camera train on it, its first mode should be
+  55 Hz or more (about 1e7 N/m and 3e4 N m/rad at the shelf). A soft bracket (camera mode near 28 Hz) is worse
+  than today's post, 5 to 12 um on VC-A; a 44 Hz one gives 0.5 um on the bench as designed but 1.8 um on the
+  braced bench ([`out/cam_bracket.md`](out/cam_bracket.md)). The numbers below are for a rigid bracket. In the height direction that meets REQ-401 with margin on the VC-A, VC-B, VC-D
   and NIST-A floors at any damping in the range (at most 1.1 um), and REQ-405 on a slab on grade. Only the poor
   ISO floor reaches 1.7 to 2.3 um at the lowest damping. Along the other image axis (X) the motion is larger,
   1.0 to 1.2 um on VC-A at 2 % damping and up to 3.5 um at 0.5 %, which blurs along the forest's edge rather than
@@ -178,7 +181,8 @@ motor speed; the margin comes from small forces and the isolation above.
   (L1 to L3), 1 g lateral (S0, S1). [`modes.py`](modes.py): modes and mesh convergence.
   [`study.py`](study.py): uncertainty sweep and design options; [`study_recommended.py`](study_recommended.py):
   the same sweep on the braced bench. [`vib.py`](vib.py): floor and pump vibration.
-  [`vib_convergence.py`](vib_convergence.py): modes and frequency grid.
+  [`vib_convergence.py`](vib_convergence.py): modes and frequency grid. [`cam_bracket.py`](cam_bracket.py): the
+  stiffness of a bracket carrying the camera from the cell.
   [`checks.py`](checks.py): seismic, SEFA, quartz tube. [`bolt_loads.py`](bolt_loads.py): bracket and brace
   screws. [`probe_vibration.py`](probe_vibration.py): force on the in-situ probe. [`handcalc.py`](handcalc.py): hand calculations against the model.
   [`crosscheck_opensees.py`](crosscheck_opensees.py): the same model in OpenSees.
@@ -259,6 +263,7 @@ $P probe_vibration.py          # out/probe_vibration.{json,md}                  
 $P handcalc.py                 # out/handcalc.{json,md}                                (seconds)
 $P crosscheck_opensees.py      # out/crosscheck_opensees.{json,md}                     (4 min)
 $P vib_convergence.py          # out/vib_convergence.{json,md}                        (25 s)
+$P cam_bracket.py              # out/cam_bracket.{json,md}                             (2 min)
 $P plots.py                    # out/fig_options.png, fig_joint_sweep.png, fig_image_motion.png
 $P fig_spectrum.py             # out/fig_image_spectrum.{png,json}                     (1 min)
 CNT_VENDOR_CAD=off $P render_meshes.py                                  # /tmp/run4_meshes.npz (2 min)
