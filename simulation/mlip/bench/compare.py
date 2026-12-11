@@ -44,8 +44,7 @@ TARGETS = {
     "E_sol_H_tet_bcc_vs_halfH2": ("H solution energy, tetrahedral site of bcc Fe, vs 1/2 H2", "eV", 0.20, 0.03, 0.10, "REF-D2a-h", True),
     "E_ads_c2h2_fe100": ("C2H2 adsorption on Fe(100) (PW91 + ZPE)", "eV", -2.83, 0.30, 0.30, "REF-E4a", True),
     "E_ads_c2h4_fe100": ("C2H4 adsorption on Fe(100) (PW91 + ZPE)", "eV", -0.83, 0.30, 0.30, "REF-E4b", True),
-    "Ea_c2h2_cc_fe100": ("C2H2* -> 2 CH* barrier, Fe(100) (constrained C-C drag, highest point)", "eV", 1.25, 0.10, 0.15, "REF-E6b-c", True),
-    "Ea_c2h2_cc_neb_fe100": ("C2H2* -> 2 CH* barrier, Fe(100), climbing-image NEB from the drag frames (check)", "eV", 1.25, 0.10, 0.15, "REF-E6b-c", False),
+    "Ea_c2h2_cc_fe100": ("C2H2* -> 2 CH* barrier, Fe(100) (constrained C-C drag, highest point, 0.02 A steps at the top)", "eV", 1.25, 0.10, 0.15, "REF-E6b-c", True),
     "dE_c2h2_cc_fe100": ("C2H2* -> 2 CH* reaction energy, Fe(100) (PW91 + ZPE)", "eV", -0.64, 0.15, 0.20, "REF-E6b", True),
     "Ea_c2h2_ch_fe100": ("C2H2* -> C2H* + H* barrier, Fe(100) (studies disagree)", "eV", 0.67, 0.29, 0.30, "REF-E5b-c", False),
     "Ea_c2h4_ch_fe100": ("C2H4* -> C2H3* + H* barrier, Fe(100) (one study)", "eV", 0.38, 0.15, 0.20, "REF-E5a", False),
@@ -184,12 +183,13 @@ def load(model):
         # profile had no clean maximum; c2h2_ccd (the constrained drag, Lee et al. 2002's method) replaces it
         for rx, key in (("c2h2_ads", None), ("c2h4_ads", None), ("c2h2_ccd", "c2h2_cc"), ("c2h2_ch", "c2h2_ch"), ("c2h4_ch", "c2h4_ch")):
             r = d.get(rx, {})
+            if rx == "c2h2_ccd" and "Ea_coarse" not in r:
+                r = {k2: x for k2, x in r.items() if k2 not in ("Ea", "dE_end_released")}  # coarse-only pass, superseded
             if "Ea" in r and key:
                 v[f"Ea_{key}_fe100"] = r["Ea"]
                 v[f"_conv_{key}"] = r.get("converged", r.get("points_converged") == r.get("points"))
             if rx == "c2h2_ccd" and "dE_end_released" in r:
                 v["dE_c2h2_cc_fe100"] = r["dE_end_released"]
-                v["Ea_c2h2_cc_neb_fe100"] = r.get("Ea_neb_from_drag")
             if "E_ads_initial" in r:
                 v["E_ads_c2h2_fe100" if rx.startswith("c2h2") else "E_ads_c2h4_fe100"] = r["E_ads_initial"]
     p = OUT / "dataset" / f"{model}.json"
@@ -254,7 +254,13 @@ def main():
     # markdown: one row per quantity, one column per model (top models first)
     conv, conv_models = convergence_unc()
     write_md(rows, conv, conv_models, RES / "benchmark_table.md")
-    short = [r for r in rows if r["model"] in SHORT]
+    # the README's short table: the best-scoring potential of each family, plus DeepCNT-22
+    best = {}
+    for r in rows:  # rows are sorted by score
+        fam = MODELS[r["model"]][0]
+        if fam not in best and not math.isnan(r["score_rms"]):
+            best[fam] = r["model"]
+    short = [r for r in rows if r["model"] in set(best.values()) | {"deepcnt-22"}]
     write_md(short, conv, conv_models, RES / "benchmark_table_short.md", reaxff=True)
     plot(rows)
     for r in rows:
@@ -262,8 +268,6 @@ def main():
               + "  ".join(f"{g.split()[0]} {r['score_' + g]:.2f}" for g in GROUPS))
 
 
-# the README's short table: the best of each family plus DeepCNT-22
-SHORT = ["grace-2l-oam", "orb-v3-c-inf-omat", "7net-mf-ompa-omat", "mace-mpa-0-m", "mattersim-5m", "deepcnt-22"]
 
 
 def fmt(x):

@@ -6,3 +6,55 @@ Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution 
   warnings.warn(f"Setting global torch default dtype to {torch_dtype}.")
 /home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/common/training/util.py:22: UserWarning: Consider passing 'precision=float32-high' for significantly higher (>2x) model throughput if high precision is not required.
   warnings.warn(
+W1211 11:42:35.725000 8787 torch/_dynamo/convert_frame.py:2061] [15/256] torch._dynamo hit config.accumulated_recompile_limit (256)
+W1211 11:42:35.725000 8787 torch/_dynamo/convert_frame.py:2061] [15/256]    function: 'torch_dynamo_resume_in_forward_at_205' (/home/runner/mlenv/orb/lib/python3.12/site-packages/orb_models/forcefield/models/conservative_regressor.py:205)
+W1211 11:42:35.725000 8787 torch/_dynamo/convert_frame.py:2061] [15/256]    last reason: None
+W1211 11:42:35.725000 8787 torch/_dynamo/convert_frame.py:2061] [15/256] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1211 11:42:35.725000 8787 torch/_dynamo/convert_frame.py:2061] [15/256] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "CPU"
+   Kernel cache:
+     /home/runner/.cache/warp/1.20.0
+Module nvalchemiops.neighbors.neighbor_utils 76ba775 load on device 'cpu' took 11.25 ms  (cached)
+Module nvalchemiops.neighbors.naive 315579a load on device 'cpu' took 0.69 ms  (cached)
+{
+ "model": "orb-v3-c-inf-mpa",
+ "desc": "ORB v3 conservative, inf neighbors, MPtrj + Alex",
+ "n_struct": 300,
+ "n_atoms": 27245,
+ "stride": 1,
+ "e_rmse_meV_atom": 32.41325094492539,
+ "e_rmse_meV_atom_bs_sd": 2.5573933422245205,
+ "f_rmse_eV_A": 0.27426596825036875,
+ "f_rmse_bs_sd": 0.0054865078113530055,
+ "f_mae_eV_A": 0.20168518047854317,
+ "f_rmse_Fe": 0.23622700733684382,
+ "f_rmse_C": 0.2896573232259305,
+ "ref_force_rms": 1.7178120741837768,
+ "mu_fit_eV": {
+  "Fe": 2.6596162960026573,
+  "C": 1.1559224926901326
+ },
+ "by_group": {
+  "FeC": {
+   "n_struct": 210,
+   "e_rmse_meV_atom": 33.21346180495033,
+   "f_rmse": 0.28297616953026605
+  },
+  "Fe": {
+   "n_struct": 45,
+   "e_rmse_meV_atom": 36.77915853114221,
+   "f_rmse": 0.18311951972000085
+  },
+  "C": {
+   "n_struct": 45,
+   "e_rmse_meV_atom": 22.437918788165558,
+   "f_rmse": 0.24982782430943015
+  }
+ },
+ "seconds": 1374.5,
+ "s_per_atom_eval": 0.050451407823721886
+}
+exit 0

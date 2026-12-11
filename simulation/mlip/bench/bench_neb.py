@@ -18,9 +18,12 @@ for every potential:
            is the highest point. This is how Lee et al. 2002 (PRB 66, 081403) got their 1.25 eV, and
            it does not depend on guessing the final state: with three images on a busy runner the
            NEB let the CH fragment drift 5.5 A and gave no clean maximum (GRACE-2L-OAM, 2026-12-11).
-           A drag can jump between valleys (GRACE-2L-OMAT dropped 0.46 eV between 1.79 and 1.89 A), so a
-           climbing-image NEB is then started from the drag's own frames (7 images, no interpolation):
-           "Ea" is the drag's highest point, "Ea_neb_from_drag" the refined saddle.
+           The drag snaps from the intact branch to the broken one between two points (GRACE-2L-OMAT
+           dropped 0.46 eV between 1.79 and 1.89 A), so the interval after the highest point is
+           re-scanned in 0.02 A steps until the snap: "Ea" is the highest point of both scans, an upper
+           bound on the saddle along this coordinate. A climbing-image NEB started from the drag's frames
+           (--neb-refine) is not used: on GRACE-2L-OMAT its images slid back to the two end states, left
+           d(C-C) from 1.39 to 2.77 A unsampled and reported 0.03 eV (2026-12-11).
 Results are merged into an existing out/neb/<model>.json, so reactions can be added in later passes.
 The initial state is the molecule laid flat with its center over a fourfold hollow, C-C along [100],
 then relaxed; its energy against the clean slab and the gas molecule is the adsorption energy. The
@@ -153,7 +156,7 @@ class FixDistance(FixConstraint):
         return {"name": "FixDistance", "kwargs": {"i": self.i, "j": self.j, "d": self.d}}
 
 
-def drag(ini, n_slab, i, j, d_end=3.0, dd=0.1, fmax=0.05, steps=300):
+def drag(ini, n_slab, i, j, d_end=3.0, dd=0.1, fmax=0.05, steps=300, fine_dd=0.02):
     """Constrained bond-length scan of atoms i, j (each moved with the H atoms bonded to it)."""
     at = ini.copy()
     base = list(ini.constraints)
@@ -177,13 +180,31 @@ def drag(ini, n_slab, i, j, d_end=3.0, dd=0.1, fmax=0.05, steps=300):
         es.append(float(at.get_potential_energy()))
         conv.append(bool(ok))
         fr = at.copy(); fr.set_constraint(base); frames.append(fr)
-    es = np.array(es) - es[0]
+    e0 = es[0]
+    es = np.array(es) - e0
+    # the drag snaps from the intact branch to the broken one between two points; the highest point is a step
+    # before the snap, and 0.1 A of a 3 to 4 eV/A slope is 0.3 eV, so re-scan that interval in 0.02 A steps
+    k = int(np.argmax(es))
+    fine = []
+    if 0 < k < len(es) - 1:
+        at = frames[k].copy()
+        for d in np.arange(ds[k] + fine_dd, ds[k + 1] - 1e-6, fine_dd):
+            v = at.positions[j] - at.positions[i]
+            v /= np.linalg.norm(v)
+            at.positions[fj] += v * (d - at.get_distance(i, j))
+            at.set_constraint(base + [FixDistance(i, j, d)])
+            at.calc = bs.CALC
+            FIRE(at, logfile=None).run(fmax=fmax, steps=steps)
+            e = float(at.get_potential_energy()) - e0
+            fine.append((float(at.get_distance(i, j)), e))
+            if e < (fine[-2][1] if len(fine) > 1 else es[k]) - 0.1:   # snapped
+                break
     # let the end point go: does it stay apart (a real 2 CH* state) or recombine?
-    end = at.copy(); end.set_constraint(base); end.calc = bs.CALC
+    end = frames[-1].copy(); end.set_constraint(base); end.calc = bs.CALC
     FIRE(end, logfile=None).run(fmax=fmax, steps=steps)
     d_free = float(end.get_distance(i, j))
     e_free = float(end.get_potential_energy())
-    return np.array(ds), es, conv, d_free, e_free, frames
+    return np.array(ds), es, conv, d_free, e_free, frames, fine
 
 
 def neb_from_path(frames, nimg=7, steps=200):
@@ -205,6 +226,7 @@ def main():
     ap.add_argument("--reactions", default="c2h2_cc,c2h2_ch,c2h4_ch")
     ap.add_argument("--nimg", type=int, default=5, help="intermediate images (3 on a busy runner)")
     ap.add_argument("--steps", type=int, default=250)
+    ap.add_argument("--neb-refine", action="store_true", help="c2h2_ccd: also a climbing-image NEB from the drag frames")
     a = ap.parse_args()
     out = HERE / "out" / "neb"; out.mkdir(parents=True, exist_ok=True)
     setup(a.model)
@@ -233,15 +255,21 @@ def main():
             ic = [i for i in range(n_slab, len(ini)) if sym[i] == "C"]
             ih = [i for i in range(n_slab, len(ini)) if sym[i] == "H"]
             if rx == "c2h2_ccd":
-                ds, prof, convs, d_free, e_free, frames = drag(ini, n_slab, ic[0], ic[1])
+                ds, prof, convs, d_free, e_free, frames, fine = drag(ini, n_slab, ic[0], ic[1])
                 k = int(np.argmax(prof))
-                try:
-                    nprof, nconv = neb_from_path(frames, steps=a.steps)
-                    neb_part = {"Ea_neb_from_drag": float(nprof.max()), "neb_profile": [round(float(x), 4) for x in nprof],
-                                "neb_converged": nconv}
-                except Exception as ex:
-                    neb_part = {"neb_error": f"{type(ex).__name__}: {str(ex)[:200]}"}
-                res["reactions"][rx] = {"E_ads_initial": float(e_ads), "Ea": float(prof[k]), "d_TS_A": float(ds[k]),
+                neb_part = {"Ea_coarse": float(prof[k]), "fine": [[round(x, 3), round(y, 4)] for x, y in fine]}
+                if fine and max(y for _, y in fine) > prof[k]:
+                    kf = int(np.argmax([y for _, y in fine]))
+                    neb_part["Ea_fine"], neb_part["d_TS_fine_A"] = fine[kf][1], fine[kf][0]
+                if a.neb_refine:  # off by default: it collapsed on GRACE-2L-OMAT (see the docstring)
+                    try:
+                        nprof, nconv = neb_from_path(frames, steps=a.steps)
+                        neb_part.update({"Ea_neb_from_drag": float(nprof.max()), "neb_profile": [round(float(x), 4) for x in nprof],
+                                         "neb_converged": nconv})
+                    except Exception as ex:
+                        neb_part["neb_error"] = f"{type(ex).__name__}: {str(ex)[:200]}"
+                res["reactions"][rx] = {"E_ads_initial": float(e_ads), "Ea": float(max(prof[k], neb_part.get("Ea_fine", -9))),
+                                        "d_TS_A": float(neb_part.get("d_TS_fine_A", ds[k])),
                                         "max_at_end": bool(k == len(prof) - 1), "dE_end_constrained": float(prof[-1]),
                                         "dE_end_released": float(e_free - e_ini), "d_CC_end_released_A": d_free,
                                         "d_CC_A": [round(x, 3) for x in ds], "profile": [round(float(x), 4) for x in prof],
