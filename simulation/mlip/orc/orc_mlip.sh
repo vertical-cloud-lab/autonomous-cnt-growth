@@ -49,10 +49,10 @@ scrub() {
         sed -e "s#$HOME#~#g" -e "s#/home/[^/[:space:]]*#~#g" -e "s#\b$uid\b#<uid>#g"
     fi
 }
-scrub_tree() {  # every text file under DIR, in place
+scrub_tree() {  # every text file under DIR, in place (grep -I skips binary files)
     local f
-    find "$1" -type f \( -name '*.json' -o -name '*.txt' -o -name '*.out' -o -name '*.log' -o -name '*.csv' \
-        -o -name 'log.lammps*' -o -name '*.md' \) -print0 | while IFS= read -r -d '' f; do
+    find "$1" -type f -size -50M -print0 | while IFS= read -r -d '' f; do
+        grep -Iq . "$f" 2> /dev/null || continue
         scrub < "$f" > "$f.s" && mv "$f.s" "$f"
     done
 }

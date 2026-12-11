@@ -89,7 +89,8 @@ def table(tp, pick, ps, hours_limit=24.0):
     rows.append(("j2", f"6 tasks, {pick or 'PICK'}", 6, f"{n2:.1e}", f"{s_gas * 1e3:.0f} ms", f"{h2:.1f} h", f"{6 * h2:.0f}"))
     n3 = int(25 * 10 * 1000 / 1.5)
     h3_dp = n3 / ASSUME["melt_dp_steps_s"] / 3600
-    h3_fm = n3 * s_gas * 66 / 275 / 3600 if g else n3 * assumed_gas_s_per_step(pick) / 3600
+    # 55 to 66 atoms against J2's 275: on a GPU a small system is launch-bound, so at most 2 times faster per step
+    h3_fm = n3 * s_gas * 0.5 / 3600 if g else n3 * assumed_gas_s_per_step(pick) / 3600
     total += 3 * (h3_dp + h3_fm)
     rows.append(("j3", "3 DeepCNT-22 + 3 pick", 6, f"{n3:.1e}", "-", f"{h3_dp:.1f} / {h3_fm:.1f} h", f"{3 * (h3_dp + h3_fm):.0f}"))
     out = [f"speeds: J1 {src} ({p1:.0f} steps/s for one run; {each:.0f} each with {pack} per GPU), "
