@@ -86,7 +86,10 @@ Add a bullet:
 > - simulation (run 3, simulation/gas-chemistry): the chemistry favors the revised-requirement option.
 >   The present tube and furnace reach BYU's hot-wall gas treatment at 1200 sccm with a setting of 768
 >   to 809 C, and Plata's whole published range at 744 to 870 C, so a longer furnace is not needed for
->   the gas chemistry. The "<200 SCCM" limit is unaffected.
+>   the gas chemistry. The "<200 SCCM" limit is unaffected. With run 2's 3-D cell field, the cell
+>   itself barely treats the gas (at a 750 C preheat the catalyst sees 3 to 18 % more methane than
+>   the tube exit; with the preheater off, under 4 ppm), so the preheater alone sets the treatment
+>   and the substrate temperature stays free: the decoupling SQ-31 asks for.
 
 ## 6. `simulation/cfd/` (run 2)
 
@@ -96,8 +99,13 @@ Add a bullet:
   comparison, this folder's digitization is `wall_c(s_mm, t_set_c, bracket)` in
   [`scripts/profiles.py`](scripts/profiles.py) (chart `Temp._Distribution_OTF-1200X-S.jpg`, SHA-256
   starting `9bec23c9`).
-- When run 2 publishes a new version of `profiles.csv`, rerun `scripts/cfd_rerun.py` and
-  `scripts/figures.py` here, or ask the next gas-chemistry run to.
+- Run 2's cell hand-off (its HANDOFF item 9) is used: `scripts/cell_exposure.py` holds the tube's exit
+  gas through the cell's mean time in each temperature band (base and 200 sccm purge cases;
+  `out/cell/`). Parcel-by-parcel time-temperature histories through the cell, if run 2 can export
+  them, would test the stirred-cell reading.
+- When run 2 publishes a new version of `profiles.csv` or the cell summaries, rerun
+  `scripts/cfd_rerun.py`, `scripts/cell_exposure.py` and `scripts/figures.py` here, or ask the next
+  gas-chemistry run to.
 - Neither model includes the thermal blocks inside the tube (19.5 mm diameter at ±140 mm,
   `cad/library/mti/OTF-1200X-S/part.yaml`). Please say whether the 3-D model will.
 
@@ -135,6 +143,7 @@ Entry to append (the provenance skill's format):
 >   - The published thermal treatment (Plata 860 to 1040 C) lies in a 50 to 80 C window of this
 >     preheater's setting (744 to 870 C at 1200 sccm).
 >   - BYU's hot-wall treatment needs 768 to 809 C.
+>   - The cell barely treats the gas (run 2's 3-D field): the preheater alone sets the treatment.
 >   - Below 800 C the mechanisms disagree 20 times or more on methane. Two steps carry most of it:
 >     ethyl + ethylene to 1-butene + H, and 1-butene to allyl + methyl (swap test: 69 to 92 % of the
 >     log gap). Norinaga-Deutschmann lacks the first step.

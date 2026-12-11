@@ -217,8 +217,8 @@ def uncertainty_table():
             ("wall profile: hot bracket", pick(s1, mech="creck", t_pre=750.0, bracket="hot")),
             ("heat transfer: Nu 8", pick(s1, mech="creck", t_pre=750.0, bracket="nominal", nu=8.0)),
             ("MFC standard 25 C (not 0 C)", pick(load("S6_tstd"), t_pre=750.0, t_std=298.15)),
-            ("substrate zone 0.05 s", pick(load("S5_sub"), t_pre=750.0, t_sub=750.0, tau_sub=0.05)),
-            ("substrate zone 2 s", pick(load("S5_sub"), t_pre=750.0, t_sub=750.0, tau_sub=2.0))]
+            ("substrate zone 0.05 s (assumed)", pick(load("S5_sub"), t_pre=750.0, t_sub=750.0, tau_sub=0.05)),
+            ("substrate zone 2 s (assumed)", pick(load("S5_sub"), t_pre=750.0, t_sub=750.0, tau_sub=2.0))]
     cfd = json.loads((OUTD / "cfd_rerun" / "cfd_rerun.json").read_text())["results"]
     def cfdpick(rd):
         return [r for r in cfd if r["case"] == "byuA-1200sccm-750C" and r["mech"] == "creck" and r["reading"] == rd][0]["X_cat"]
@@ -226,6 +226,10 @@ def uncertainty_table():
     ver = open(REPO / "simulation" / "cfd" / "out" / "profiles.csv").readline().split("VERSION")[1].split("(")[0].strip()
     rows += [(f"run 2 field v{ver}, bulk", {k: cfdpick("A bulk")[k] * base[k] / own[k] for k in keys}),
              (f"run 2 field v{ver}, centerline", {k: cfdpick("B centerline")[k] * base[k] / own[k] for k in keys})]
+    cell = [r for r in json.loads((OUTD / "cell" / "cell_exposure.json").read_text())["results"]
+            if r["mech"] == "creck" and r["t_pre"] == 750.0][0]
+    rows += [("cell, run 2 3-D field: bands low", cell["cell_base_low"]),
+             ("cell, run 2 3-D field: bands high", cell["cell_base_high"])]
     out = [{"source": n, **{k: math.log10(x[k] / base[k]) for k in keys}} for n, x in rows]
     with open(OUTD / "uncertainty_750C_1200sccm.csv", "w", newline="") as f:
         w = csv.writer(f)

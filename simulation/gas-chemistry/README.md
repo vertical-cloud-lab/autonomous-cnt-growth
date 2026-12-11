@@ -74,7 +74,8 @@ treatment that changed forest growth in Meshot et al. (2009) and Plata et al. (2
    - **Water at the substrate is therefore not set by the O2 flow** (REQ-305, IF-14).
 6. **Uncertainty at the nominal case** (1200 sccm, preheat 750 C), largest first:
    - mechanism: 20 to 40 times on methane, 130 to 3,300 times on benzene;
-   - substrate-zone time, 0.05 to 2 s: up to 23 times on benzene;
+   - the cell: run 2's 3-D field puts the gas at the catalyst at 0.6 to 0.7 times this model's nominal
+     methane and 0.5 to 0.6 times its benzene (the nominal assumes 0.2 s at 750 C); see item 7;
    - radial nonuniformity (run 2's centerline against its bulk): 3 times on methane, 5 to 6 on benzene;
    - wall profile: 1.5 to 2.5 times;
    - MFC reference temperature: 1.1 to 1.4 times;
@@ -82,6 +83,13 @@ treatment that changed forest growth in Meshot et al. (2009) and Plata et al. (2
 
    At 900 C and above, the mechanism spread falls to 1.0 to 1.4 times on methane and about 4 times on
    benzene.
+7. **The cell barely treats the gas** (run 2's 3-D cell field, `scripts/cell_exposure.py`). An average
+   parcel spends 0.11 s above 600 C near the 750 C stage. At a 750 C preheat, the gas at the catalyst
+   carries 3 to 18 % more methane and 8 to 31 % more benzene than the tube exit; the flat 0.2 s zone
+   assumed in the tables below adds 77 and 115 %. With the preheater off, the cell alone makes 0.1 to
+   4 ppm methane. **The preheater sets the gas treatment, independent of the substrate temperature**:
+   the decoupling SQ-31 needs, and what a hot-wall CVD system cannot do (central question). The
+   treatment-window and hot-wall results use the tube-exit gas and are unaffected.
 
 ## Mechanisms and why CRECK
 
@@ -174,7 +182,9 @@ the per-species median |log10| (0.30 = a factor of 2).
     buoyancy sensitivity.
   - Endothermic and exothermic chemistry is coupled to the gas temperature.
   - Then a substrate zone: 0.2 s at the substrate temperature (agent-proposed, about the 20 mm coupon at
-    the gas speed leaving the tube); 0.05 to 2 s in sweep S5.
+    the gas speed leaving the tube); 0.05 to 2 s in sweep S5. Run 2's 3-D cell field later showed this
+    overstates the cell's chemistry at settings of 750 C and below ("The cell, from run 2's 3-D
+    field"); the sweeps keep it as the conservative nominal.
   - Flows are sccm at 0 C and 1 atm (repo convention). An Alicat at 25 C reference adds 9 % residence
     (S6).
 - **Not modeled:**
@@ -240,7 +250,8 @@ AramcoMech 3.0 (no naphthalene in this mechanism):
 | 1000 | 216,334 | 55,830 | 9,058 | 744 | 10,136 | 4,376 | 26,650 |
 
 - "Off" is not zero, because the substrate zone (0.2 s at 750 C, taken as instantly hot) still makes
-  ethane and butadiene. That is an upper bound for a cold-wall cell.
+  ethane and butadiene. That is an upper bound for a cold-wall cell: with run 2's cell field, the gas
+  at the catalyst has 0.1 to 4 ppm methane and 5 to 37 ppm acetylene with the preheater off.
 - The preheater does almost nothing below about 650 C.
 - Above 850 C, ethylene is consumed fast: it falls from 58 % of the gas to 28 % at 900 C and 8 % at
   1000 C. Benzene reaches percent levels and naphthalene 0.1 to 0.5 %. Nessim's thesis links this
@@ -293,9 +304,9 @@ Norinaga-Deutschmann falls inside every range).
   Nessim's furnace, both zone lengths. The tallest forests (5 sccm, 34 ppm O2) got about 22 to 26 ppm
   water and 33 to 44 ppm CO at the sample, not the "about 70 ppm" water the thesis estimated from
   complete burning. Water was not measured there, so the published optimum is in O2 flow, not water.
-- **Substrate zone** (S5): its time and temperature matter as much as the preheater for the minor
-  species. Benzene changes 0.6 to 23 times for 0.05 to 2 s at 750 C. A cold-wall cell with a small
-  heated stage keeps this zone short; Run 5's stage model and Run 2's cell CFD set it.
+- **Substrate zone** (S5): its time and temperature would matter as much as the preheater for the
+  minor species if it were long: benzene changes 0.6 to 23 times for 0.05 to 2 s at 750 C. Run 2's
+  cell CFD shows it is short and graded (next section but two).
 - **Other recipes** (S7):
   - MIT's cold-wall, "no alkyne" recipe (Giannetto 2023, 650 C substrate) leaves under 2 ppm acetylene
     with the preheater off. This instrument can run the untreated baseline.
@@ -322,6 +333,36 @@ On it, 13 cases ran with CRECK (four readings each) and 7 with AramcoMech:
   before the substrate.
 - Figure: [`out/figures/cfd_readings.png`](out/figures/cfd_readings.png).
 
+### The cell, from run 2's 3-D field (`scripts/cell_exposure.py`, [`out/cell/`](out/cell/))
+
+Run 2's cell model (`simulation/cfd/cell3d/out/summary_base-m4.json`, 1200 sccm, coupon at 750 C)
+gives the mean time a parcel spends in each temperature band of the 1.9 L cell: 0.030 s at 700 to
+750 C, 0.076 s at 600 to 700 C, 0.097 s at 500 to 600 C, 0.16 s at 400 to 500 C, 0.38 s at 300 to
+400 C and about 10 s below 300 C (hold-up 77 s). The gas 1 mm above the coupon is at 670 C (600 to
+727 C), 53 s old, and 95 % of it has touched the stage, so the gas at the catalyst carries about the
+cell's mean exposure. Here the tube's exit gas is held for each band's time, coolest first, at the
+band's midpoint (nominal) or its lower or upper edge (the bracket):
+
+| Preheat (C) | Methane (ppm): tube exit / cell, low to high / flat 0.2 s at 750 C | Benzene (ppm): tube exit / cell / flat 0.2 s |
+|---|---|---|
+| off | 0 / 0.13 to 3.7 / 78 | 0 / 0.00001 to 0.002 / 0.19 |
+| 700 | 73 / 81 to 123 / 391 | 0.18 / 0.21 to 0.34 / 1.6 |
+| 750 | 1,677 / 1,724 to 1,973 / 2,971 | 19 / 20 to 25 / 40 |
+| 800 | 23,890 / 24,040 to 24,640 / 26,500 | 1,003 / 1,024 to 1,082 / 1,233 |
+| 850 | 75,980 / 76,220 to 77,040 / 79,140 | 8,270 / 8,322 to 8,471 / 8,832 |
+| 900 | 138,200 / 138,400 to 139,300 / 141,300 | 28,790 / 28,850 to 29,050 / 29,500 |
+
+- CRECK, BYU feed at 1200 sccm. AramcoMech at 750 C: methane 55 / 56 to 69 / 141 ppm.
+- The tables above, which use the flat 0.2 s zone, overstate the catalyst's gas at settings of 750 C
+  and below: 1.5 to 1.7 times on methane and 1.6 to 2.0 on benzene at 750 C, 3 to 5 and 5 to 8 at
+  700 C. At 800 C and above the difference is 20 % or less, because the preheater dominates.
+- Run 2's case with a 200 sccm window purge changes these by under 0.01 decades (its exposure times;
+  the purge gas's dilution is not modeled).
+- Not modeled: surface reactions on the stage and catalyst, and the mixing of old and new gas in the
+  stirred cell (small at these conversions, where products grow in proportion to the time hot).
+- So the substrate-zone term in the uncertainty budget (0.05 to 2 s: −0.18 to +0.90 decades on
+  methane) gives way to a known offset: −0.24 to −0.18 decades on methane at 750 C.
+
 ### Uncertainty budget at 750 C ([`out/uncertainty_750C_1200sccm.csv`](out/uncertainty_750C_1200sccm.csv))
 
 log10 factor on the species at the substrate against CRECK nominal (CH4 2,971, C2H2 524, C2H6 35,366,
@@ -335,7 +376,8 @@ C4H4 45, C4H6 4,221, C6H6 40 ppm):
 | wall bracket cold / hot | −0.15 / +0.10 | −0.06 / +0.04 | −0.09 / +0.06 | −0.18 / +0.11 | −0.09 / +0.05 | −0.23 / +0.16 |
 | Nu 8 | +0.02 | 0.00 | +0.02 | +0.01 | +0.01 | +0.04 |
 | MFC at 25 C | +0.09 | +0.03 | +0.05 | +0.09 | +0.05 | +0.14 |
-| substrate zone 0.05 / 2 s | −0.18 / +0.90 | −0.07 / +0.34 | −0.10 / +0.45 | −0.20 / +0.83 | −0.10 / +0.38 | −0.24 / +1.37 |
+| substrate zone 0.05 / 2 s (assumed) | −0.18 / +0.90 | −0.07 / +0.34 | −0.10 / +0.45 | −0.20 / +0.83 | −0.10 / +0.38 | −0.24 / +1.37 |
+| cell, run 2's 3-D field, bands low / high | −0.24 / −0.18 | −0.11 / −0.09 | −0.13 / −0.09 | −0.28 / −0.22 | −0.13 / −0.10 | −0.30 / −0.22 |
 | run 2 field v1.1, bulk / centerline | −0.11 / −0.59 | −0.05 / −0.20 | −0.06 / −0.36 | −0.13 / −0.66 | −0.06 / −0.34 | −0.16 / −0.91 |
 
 Figure: [`out/figures/uncertainty_750C.png`](out/figures/uncertainty_750C.png). The mechanism dominates
@@ -439,6 +481,7 @@ not committed; `scripts/animate.py` regenerates it.
 | `scripts/convergence.py` | step and tolerance study → `out/convergence.json` |
 | `scripts/sweeps.py` | S1 to S7 → `out/sweeps/` |
 | `scripts/cfd_rerun.py` | run 2's fields → `out/cfd_rerun/` |
+| `scripts/cell_exposure.py` | the cell's graded hot exposure from run 2's 3-D field → `out/cell/` |
 | `scripts/dose.py` | published treatment range and hot-wall equivalence → `out/dose/` |
 | `scripts/sensitivity.py` | sensitivity, shared rate constants and swap test at 750 C → `out/sensitivity/` |
 | `scripts/bonaparte.py` | water and CO in Bonaparte's O2 series → `out/bonaparte_o2.csv` |
@@ -463,6 +506,7 @@ python norinaga_drop_check.py
 python convergence.py
 python sweeps.py --workers 3             # S1 to S7
 python cfd_rerun.py --workers 4          # needs simulation/cfd/out/profiles.csv
+python cell_exposure.py --workers 4      # needs simulation/cfd/cell3d/out/summary_*.json
 python dose.py --rerun
 python sensitivity.py
 python bonaparte.py
@@ -483,8 +527,9 @@ cd ../../.. && python .claude/skills/provenance/scripts/manifest.py check simula
 - Norinaga-Deutschmann: the published file cannot be integrated as it stands (five reactions dropped,
   see "Mechanisms"); how DETCHEM integrates them is not documented. Its O-free chemistry rules it out
   for the water and O2 cases.
-- Rerun on run 2's next `profiles.csv` version (done for version 1.1), and on its 3-D cell field
-  for the substrate zone.
+- Rerun on run 2's next `profiles.csv` version and cell cases (done for version 1.1 and the base and
+  purge cells). The cell result rests on mean exposure times; run 2's parcel-by-parcel histories
+  would test the stirred-cell reading.
 - The thermal blocks inside the tube are not modeled.
 - The benzene underprediction at 710 to 770 C (all mechanisms) is unexplained. Deposition and wall
   chemistry in Nessim's tube are candidates.
