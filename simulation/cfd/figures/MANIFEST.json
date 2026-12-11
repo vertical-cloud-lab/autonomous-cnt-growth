@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T09:37:43Z",
-  "git_commit": "fbb5cf6dadea5113ba8d453a022a02e90f53981b",
+  "generated_utc": "2026-12-11T10:00:36Z",
+  "git_commit": "6591208c1bfefe8c97430ae9d98baecf4004f080",
   "git_dirty": false,
   "sources": [
     "simulation/cfd/validation/plot_validation.py",
@@ -13,7 +13,7 @@
     "simulation/cfd/geometry.py",
     "simulation/cfd/scripts/foamcase.py"
   ],
-  "command": "python simulation/cfd/validation/plot_validation.py; python simulation/cfd/tube/plot_tube.py; python simulation/cfd/tube/compare3d.py; python simulation/cfd/cell3d/post_cell.py base-m4 purge200-m4 purge600-m4 --plots; python simulation/cfd/cell3d/plot_viewport.py purge200-m4 sleeve5-purge200-m4 sleeve10-purge200-m4; python simulation/cfd/cell3d/animate_cell.py base-m4; python simulation/cfd/cell3d/coupon_conduction.py --htc simulation/cfd/cell3d/out/htc_base-m4.csv --plot",
+  "command": "python simulation/cfd/validation/plot_validation.py; python simulation/cfd/tube/plot_tube.py; python simulation/cfd/tube/compare3d.py; python simulation/cfd/cell3d/post_cell.py base-m4 purge200-m4 purge600-m4 --plots; python simulation/cfd/cell3d/plot_viewport.py purge200-m4 sleeve5-purge200-m4 sleeve5-purge100-m4 sleeve5x15-purge200-m4 sleeve10-purge200-m4 --maps purge200-m4 sleeve5-purge200-m4 sleeve10-purge200-m4; python simulation/cfd/cell3d/animate_cell.py base-m4; python simulation/cfd/cell3d/coupon_conduction.py --htc simulation/cfd/cell3d/out/htc_base-m4.csv --plot",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -93,8 +93,8 @@
     },
     {
       "path": "cell_viewport_sleeve.png",
-      "bytes": 337521,
-      "sha256": "c53947537c58dd3e935a5f050fabe591f841b416a1ec892868900fbf1a6913f7"
+      "bytes": 379575,
+      "sha256": "322dfe35799620d6b3b41ebc852c07f3d9e4ff690b47ad7de5df10294e62fe95"
     },
     {
       "path": "coupon_temperature_base-m4.png",

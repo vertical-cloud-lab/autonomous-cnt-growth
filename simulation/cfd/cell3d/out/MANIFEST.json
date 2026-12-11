@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T09:37:43Z",
-  "git_commit": "fbb5cf6dadea5113ba8d453a022a02e90f53981b",
+  "generated_utc": "2026-12-11T10:00:36Z",
+  "git_commit": "6591208c1bfefe8c97430ae9d98baecf4004f080",
   "git_dirty": false,
   "sources": [
     "simulation/cfd/cell3d/make_geometry.py",
@@ -12,7 +12,7 @@
     "simulation/cfd/geometry.py",
     "simulation/cfd/scripts/foamcase.py"
   ],
-  "command": "the cell3d/cell_case.py runs of simulation/cfd/README.md section 3, then python simulation/cfd/cell3d/post_cell.py base-m4 purge200-m4 purge600-m4 --plots; python simulation/cfd/cell3d/post_cell.py base-m6 base-m4-co2.5; python simulation/cfd/cell3d/post_cell.py sleeve5-purge200-m4 sleeve10-purge200-m4; python simulation/cfd/cell3d/plot_viewport.py purge200-m4 sleeve5-purge200-m4 sleeve10-purge200-m4; python simulation/cfd/cell3d/compare_cells.py base-m4 base-m6 base-m4-co2.5; python simulation/cfd/cell3d/coupon_conduction.py --htc simulation/cfd/cell3d/out/htc_base-m4.csv --plot; python simulation/cfd/cell3d/coupon_conduction.py --htc simulation/cfd/cell3d/out/htc_base-m6.csv",
+  "command": "the cell3d/cell_case.py runs of simulation/cfd/README.md section 3, then python simulation/cfd/cell3d/post_cell.py base-m4 purge200-m4 purge600-m4 --plots; python simulation/cfd/cell3d/post_cell.py base-m6 base-m4-co2.5; python simulation/cfd/cell3d/post_cell.py sleeve5-purge200-m4 sleeve10-purge200-m4 sleeve5-purge100-m4 sleeve5x15-purge200-m4; python simulation/cfd/cell3d/plot_viewport.py purge200-m4 sleeve5-purge200-m4 sleeve5-purge100-m4 sleeve5x15-purge200-m4 sleeve10-purge200-m4 --maps purge200-m4 sleeve5-purge200-m4 sleeve10-purge200-m4; python simulation/cfd/cell3d/compare_cells.py base-m4 base-m6 base-m4-co2.5; python simulation/cfd/cell3d/coupon_conduction.py --htc simulation/cfd/cell3d/out/htc_base-m4.csv --plot; python simulation/cfd/cell3d/coupon_conduction.py --htc simulation/cfd/cell3d/out/htc_base-m6.csv",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -61,9 +61,19 @@
       "sha256": "97367fe0a2a6d4d4c72217769e61e91a3fb00eb35be35d099875d63f261a7590"
     },
     {
+      "path": "cell_lines_sleeve5-purge100-m4.csv",
+      "bytes": 66228,
+      "sha256": "25f9b177afd8bab838335dbb5ce2b9d08165599290dffa59c191ac93b9d0dd31"
+    },
+    {
       "path": "cell_lines_sleeve5-purge200-m4.csv",
       "bytes": 66226,
       "sha256": "248d8e6cb6f2140c62415dd7a6d30321c3f703a8d139bea89215e8e64f8ff032"
+    },
+    {
+      "path": "cell_lines_sleeve5x15-purge200-m4.csv",
+      "bytes": 66338,
+      "sha256": "b2b2416e4231c0d7be1c47604607f0393cff0c23541730ba846f8c9f9d50836d"
     },
     {
       "path": "coupon_conduction_base-m4.json",
@@ -106,9 +116,19 @@
       "sha256": "ede8aac7523fcb3abfbc73dcee743b39ddcbdcbec16dd45e950a278b76908618"
     },
     {
+      "path": "htc_sleeve5-purge100-m4.csv",
+      "bytes": 119587,
+      "sha256": "1d21c2fc9322b16e67736030d8535a31a7d38a045526c3efd740bc9f7234f8b0"
+    },
+    {
       "path": "htc_sleeve5-purge200-m4.csv",
       "bytes": 119558,
       "sha256": "65b2482fcb86d3c2550daa8941d68114c8194d8c0ff8f21adf0753d4fb0c68bb"
+    },
+    {
+      "path": "htc_sleeve5x15-purge200-m4.csv",
+      "bytes": 119563,
+      "sha256": "784419d531546db067c0d5914ca5f4c0328ed63b8373feebec380ba308312e6f"
     },
     {
       "path": "step_response_base-m4.csv",
@@ -146,14 +166,24 @@
       "sha256": "18712e606bc7aa6f2c37104683c175eaf524ac9027936262c824335a5de46442"
     },
     {
+      "path": "summary_sleeve5-purge100-m4.json",
+      "bytes": 7692,
+      "sha256": "23c491cc58cc401649d3ef841c524d98b9e6ef1950cb34708cbb2bc004547a2f"
+    },
+    {
       "path": "summary_sleeve5-purge200-m4.json",
       "bytes": 7720,
       "sha256": "2fb2fb73da511029113b5d21ab16f17368d64412cee079f8dc29a006b15c2e3d"
     },
     {
+      "path": "summary_sleeve5x15-purge200-m4.json",
+      "bytes": 7045,
+      "sha256": "d82380634568b42e234a4cb7b1adbc1365847b0f50ee3c58f40fbe09ebf0fef1"
+    },
+    {
       "path": "viewport_axis_profiles.csv",
-      "bytes": 38474,
-      "sha256": "218f45f6fc30effefa1b2a74001ab4f397a1cf4667ba4ccd700c5c8ab7b4235f"
+      "bytes": 61367,
+      "sha256": "11379554a0ac3ed149d90ab242b40873c554eff8ffbb2d82f8cc1e2fcd7bdfc5"
     }
   ]
 }
