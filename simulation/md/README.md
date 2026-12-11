@@ -297,9 +297,12 @@ gas, blue on the surface and orange when dissolved. The last frame is
    The energies predict that carbon stays at the surface. In this force field a C atom in the Fe(100) hollow is 1.1 eV, and on
    Fe(110) 0.8 eV, below C in the bulk interstitial site (section 1 values, all relative to a free C
    atom: −8.01 and −7.67 eV against −7.50 + 0.62 = −6.89 eV). So carbon stays at the surface in
-   equilibrium here. The too-low bulk hop barrier speeds C once it is inside the particle, but it does
-   not change where C prefers to sit. Whether DFT gives the same surface preference was not checked
-   here, so read set D as a trend, not as a dissolution rate.
+   equilibrium here. DFT agrees that carbon prefers the surface: Jiang and Carter (2005, abstract) find
+   barriers of 1.18 eV (Fe(110)) and 1.47 eV (Fe(100)) for C entering the subsurface, the step they
+   name as rate-limiting for carbon entering bulk Fe. With an attempt frequency of 10^13 per second,
+   those barriers let under 0.4 % of the C in within 40 ps at 1173 K (0.03 % at 973 K). The 3 to 6 %
+   that go a full interlayer down here, on a small and rough particle, are more than that, as the
+   force field's too-low hop barrier would give. Read set D as a trend, not as a dissolution rate.
 5. **Particle size (Fe169 against Fe65 at 1073 K).** <!--v:size_text-->With the same gas per unit of particle surface (two seeds each), Fe169 against Fe65: first-10-ps uptake (C per nm² per ps) 0.59 against 0.50; fraction of C bound 0.91 against 0.91; fraction of C-H bonds broken 0.42 against 0.48; bound C with no H 0.17 against 0.22. Every difference is within two standard errors of the seed means, so these measures do not depend on particle size at this resolution. The particle itself differs: the Lindemann index is 0.046 against 0.078 (outside two standard errors), so the larger particle is more ordered at this temperature.<!--/v-->
 6. **Against experiment.** Measured apparent activation energies for ethylene on Fe are 0.25 to 0.8
    eV in laser-heated growth, where adsorption, dissociation or surface diffusion limits the rate
