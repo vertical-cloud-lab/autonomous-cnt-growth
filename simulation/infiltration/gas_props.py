@@ -30,7 +30,7 @@ class Species:
     M: float        # molar mass, kg/mol
     sigma: float    # Lennard-Jones diameter, m
     eps_k: float    # Lennard-Jones well depth / k_B, K
-    nC: int         # carbon atoms per molecule (carbon deposited if it all becomes pyrocarbon)
+    nC: int         # atoms deposited per molecule (carbon, or Si for silane)
     nH2: float      # H2 molecules released per molecule deposited
 
 
@@ -48,6 +48,9 @@ SPECIES = {
     "H2":   Species("H2",   2.016e-3, 2.920e-10, 38.0, 0, 0.0),
     "AR":   Species("AR",   39.948e-3, 3.330e-10, 136.5, 0, 0.0),
     "CH4":  Species("CH4",  16.043e-3, 3.746e-10, 141.4, 1, 2.0),
+    # silane, for the silicon LPCVD check against Hutchison et al. 2010 (one Si atom deposited per
+    # molecule; nC here counts deposited atoms); Chemkin transport values sigma 4.084 A, eps/k 207.6 K
+    "SIH4": Species("SIH4", 32.117e-3, 4.084e-10, 207.6, 1, 2.0),
 }
 
 

@@ -90,19 +90,34 @@ class Kinetics:
     Ea: float          # J/mol
     T_ref: float       # K
 
-    def k(self, T: float) -> float:
-        return self.k_ref * math.exp(-self.Ea / gp.R * (1.0 / T - 1.0 / self.T_ref))
+    def k(self, T):
+        return self.k_ref * np.exp(-self.Ea / gp.R * (1.0 / np.asarray(T, dtype=float) - 1.0 / self.T_ref))
+
+
+@dataclass
+class Thermal:
+    """Temperature drop across a forest heated from below in a cold-wall cell (the substrate is at
+    Process.T): steady 1-D conduction through the forest, radiation and convection from its top.
+    None (the default) means an isothermal forest, as in a hot-wall tube furnace."""
+    k_forest: float = 2.0     # axial thermal conductivity of the as-grown forest, W/(m K)
+    k_pyc: float = 6.0        # conductivity of pyrocarbon, applied to its volume fraction (parallel paths)
+    emissivity: float = 0.95  # forest top (forests are near-black)
+    T_wall: float = 300.0     # K, the water-cooled walls the top sees
+    h: float = 0.0            # convective coefficient from the top to the gas, W/(m^2 K)
+    T_gas: float = 300.0      # K
 
 
 @dataclass
 class Process:
-    T: float = 1173.15                     # substrate (forest) temperature, K
+    T: float = 1173.15                     # substrate (forest base) temperature, K
     P: float = gp.P_ATM                    # total pressure, Pa
     x: dict = field(default_factory=lambda: {"C2H4": 189.9 / 389.4, "AR": 199.5 / 389.4})
     kinetics: dict = field(default_factory=dict)   # species -> Kinetics
     delta_bl: float = 3e-3                 # boundary-layer thickness above the forest, m
-    rho_pyc: float = 1900.0                # pyrocarbon density, kg/m^3
+    rho_pyc: float = 1900.0                # density of the deposit (pyrocarbon unless stated), kg/m^3
+    M_dep: float = M_C                     # molar mass of the deposited atom, kg/mol (carbon; Si for checks)
     k_scale: float = 1.0                   # multiplies every k_s (uncertainty runs)
+    thermal: Thermal | None = None         # None: isothermal forest (hot-wall furnace)
 
 
 @dataclass
@@ -196,11 +211,42 @@ def density(f: Forest, p: Process, r: np.ndarray) -> np.ndarray:
 # --------------------------------------------------------------------------------------------
 # Transport and kinetics
 # --------------------------------------------------------------------------------------------
-def d_eff(f: Forest, p: Process, sp: str, eps: np.ndarray, sv: np.ndarray, dm: float) -> np.ndarray:
-    """Effective diffusivity along the forest (per unit total area), m^2/s."""
+SIGMA_SB = 5.670374419e-8
+
+
+def temperature_profile(f: Forest, p: Process, eps: np.ndarray, w: np.ndarray) -> tuple[np.ndarray, float, float]:
+    """Cell-center temperatures, the top temperature and the heat flux out of the top (W/m^2)."""
+    if p.thermal is None:
+        return np.full(len(eps), p.T), p.T, 0.0
+    th = p.thermal
+    eps0 = math.exp(-f.n * math.pi * f.r0**2) if f.arrangement == "random" else 1.0 - f.n * math.pi * f.r0**2
+    phi_pyc = np.clip(eps0 - eps, 0.0, 1.0)
+    k = th.k_forest + th.k_pyc * phi_pyc
+    res_cells = w / k
+    r_tot = float(res_cells.sum())
+    r_center = np.cumsum(res_cells) - 0.5 * res_cells
+
+    def q_of(tt):
+        return th.emissivity * SIGMA_SB * (tt**4 - th.T_wall**4) + th.h * (tt - th.T_gas)
+
+    lo, hi = min(th.T_wall, th.T_gas), p.T
+    for _ in range(60):                       # bisection on T_s - T_top - R q(T_top) = 0
+        mid = 0.5 * (lo + hi)
+        if p.T - mid - r_tot * q_of(mid) > 0:
+            lo = mid
+        else:
+            hi = mid
+    t_top = 0.5 * (lo + hi)
+    q = q_of(t_top)
+    return p.T - q * r_center, t_top, q
+
+
+def d_eff(f: Forest, p: Process, sp: str, eps: np.ndarray, sv: np.ndarray, dm, T=None) -> np.ndarray:
+    """Effective diffusivity along the forest (per unit total area), m^2/s. dm and T may be arrays."""
     with np.errstate(divide="ignore", invalid="ignore"):
         dp = np.where(sv > 0, 4.0 * eps / np.maximum(sv, 1e-300), 0.0)
-    dk = dp / 3.0 * gp.mean_speed(sp, p.T)
+    Tz = p.T if T is None else T
+    dk = dp / 3.0 * np.sqrt(8.0 * gp.R * np.asarray(Tz) / (math.pi * gp.SPECIES[sp].M))
     d = np.where(dk > 0, 1.0 / (1.0 / dm + 1.0 / np.maximum(dk, 1e-300)), 0.0)
     if f.alpha > 0 or f.eps_p > 0:
         g = np.clip((eps - f.eps_p) / (1.0 - f.eps_p), 0.0, 1.0) ** f.alpha
@@ -224,6 +270,10 @@ class State:
     flux_top: dict    # species -> molar flux into the forest through the top, mol/(m^2 s)
     sink: dict        # species -> volumetric consumption in each cell, mol/(m^3 s)
     deff: dict
+    ks: dict          # species -> surface rate constant in each cell, m/s
+    T: np.ndarray     # cell temperatures, K
+    T_top: float      # forest top temperature, K
+    q_top: float      # heat flux out of the top, W/m^2
 
 
 def solve_gas(f: Forest, p: Process, nm: Numerics, r: np.ndarray, cache: dict | None = None) -> State:
@@ -236,17 +286,19 @@ def solve_gas(f: Forest, p: Process, nm: Numerics, r: np.ndarray, cache: dict | 
         if cache is not None:
             cache[key] = (zf, zc, w)
     eps, sv = structure(f, r)
-    ctot = gp.concentration(p.T, p.P)
-    c, c_inf, flux, sink, deffs = {}, {}, {}, {}, {}
+    Tz, T_top, q_top = temperature_profile(f, p, eps, w)
+    ctot = gp.concentration(T_top, p.P)
+    c, c_inf, flux, sink, deffs, kss = {}, {}, {}, {}, {}, {}
     for sp in carbon_species(p):
         dm = (cache or {}).get(("dm", sp))
         if dm is None:
             dm = gp.d_mix(sp, p.x, p.T, p.P)
             if cache is not None:
                 cache[("dm", sp)] = dm
-        ks = p.kinetics[sp].k(p.T) * p.k_scale
-        De = np.maximum(d_eff(f, p, sp, eps, sv, dm), 1e-30)
-        km = dm / p.delta_bl
+        dmz = dm * (Tz / p.T) ** 1.75 if p.thermal is not None else dm
+        ks = p.kinetics[sp].k(Tz) * p.k_scale
+        De = np.maximum(d_eff(f, p, sp, eps, sv, dmz, Tz), 1e-30)
+        km = dm * (T_top / p.T) ** 1.75 / p.delta_bl
         cinf = p.x[sp] * ctot
         # face conductances (m/s): interior harmonic; top in series with the boundary layer
         g_int = 1.0 / ((zf[1:-1] - zc[:-1]) / De[:-1] + (zc[1:] - zf[1:-1]) / De[1:])
@@ -269,15 +321,16 @@ def solve_gas(f: Forest, p: Process, nm: Numerics, r: np.ndarray, cache: dict | 
         flux[sp] = g_top * (cinf - ci[-1])
         sink[sp] = sv * ks * ci
         deffs[sp] = De
-    return State(eps, sv, c, c_inf, flux, sink, deffs)
+        kss[sp] = ks
+    return State(eps, sv, c, c_inf, flux, sink, deffs, kss, Tz, T_top, q_top)
 
 
 def growth_velocity(p: Process, st: State) -> np.ndarray:
     """Normal growth velocity of the pyrocarbon surface in each cell, m/s."""
     v = np.zeros_like(st.eps)
     for sp, ci in st.c.items():
-        v += gp.SPECIES[sp].nC * p.kinetics[sp].k(p.T) * p.k_scale * ci
-    return v * M_C / p.rho_pyc
+        v += gp.SPECIES[sp].nC * st.ks[sp] * ci
+    return v * p.M_dep / p.rho_pyc
 
 
 def external_velocity(p: Process) -> float:
@@ -287,7 +340,7 @@ def external_velocity(p: Process) -> float:
     v = 0.0
     for sp in carbon_species(p):
         v += gp.SPECIES[sp].nC * p.kinetics[sp].k(p.T) * p.k_scale * p.x[sp] * ctot
-    return v * M_C / p.rho_pyc
+    return v * p.M_dep / p.rho_pyc
 
 
 def thiele(f: Forest, p: Process, st: State, sp: str = "C2H4") -> float:
@@ -295,8 +348,7 @@ def thiele(f: Forest, p: Process, st: State, sp: str = "C2H4") -> float:
     the reaction term and the harmonic mean of the diffusivity over the height."""
     if sp not in st.c:
         return float("nan")
-    ks = p.kinetics[sp].k(p.T) * p.k_scale
-    kv = np.mean(st.sv * ks)
+    kv = np.mean(st.sv * st.ks[sp])
     dh = 1.0 / np.mean(1.0 / st.deff[sp])
     return f.H * math.sqrt(kv / dh) if dh > 0 else float("inf")
 
@@ -375,6 +427,7 @@ def simulate(f: Forest, p: Process, nm: Numerics, eps_seal: float | None = None)
     rate = np.zeros(nt)
     phi = np.zeros(nt)
     eta = np.zeros(nt)
+    t_top = np.full(nt, np.nan)
     for k in range(nt):
         if top_eps(R[k]) <= eps_seal:
             rate[k] = p.rho_pyc * v_ext
@@ -382,16 +435,18 @@ def simulate(f: Forest, p: Process, nm: Numerics, eps_seal: float | None = None)
             eta[k] = 0.0
             continue
         st = solve_gas(f, p, nm, R[k], cache)
+        t_top[k] = st.T_top
         v = growth_velocity(p, st)
         rate[k] = p.rho_pyc * float(np.sum(st.sv * v * w))
         phi[k] = thiele(f, p, st, sp0)
         # rate if every cell saw the outside concentration
-        v_inf = sum(gp.SPECIES[s].nC * p.kinetics[s].k(p.T) * p.k_scale * st.c_inf[s] for s in st.c) * M_C / p.rho_pyc
+        v_inf = sum(gp.SPECIES[s].nC * st.ks[s] * st.c_inf[s] for s in st.c) * p.M_dep / p.rho_pyc
         r_inf = p.rho_pyc * float(np.sum(st.sv * v_inf * w))
         eta[k] = rate[k] / r_inf if r_inf > 0 else 0.0
     e0, s0 = structure(f, np.array([f.r0]))
     info = {"nfev": int(sol.nfev), "r_closed_m": rc, "n_per_m2": f.n, "spacing_m": f.spacing,
-            "eps0": float(e0[0]), "sv0_per_m": float(s0[0]), "v_external_m_s": v_ext}
+            "eps0": float(e0[0]), "sv0_per_m": float(s0[0]), "v_external_m_s": v_ext,
+            "T_top_K": t_top}
     return Result(sol.t, z, R, rho, eps, m_area, rate, phi, eta, t_seal, eps_seal, film, w, r_seal, m_seal, info)
 
 
@@ -414,6 +469,7 @@ def summarize(f: Forest, p: Process, res: Result) -> dict:
         "fill_fraction_end": float(m_end / m_max) if m_max > 0 else float("nan"),
         "m_end_kg_m2": float(m_end), "m_max_kg_m2": float(m_max), "rho_max": float(rho_max),
         "rate0_kg_m2_s": float(res.rate_area[0]),
+        "T_top0_C": float(res.info["T_top_K"][0] - 273.15),
     }
     if res.r_seal is not None:
         rho_s = density(f, p, res.r_seal)
