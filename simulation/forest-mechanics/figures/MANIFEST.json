@@ -1,0 +1,48 @@
+{
+  "generated_utc": "2026-12-11T09:06:20Z",
+  "git_commit": "3f32dadfa3b214682b6e24fdad0706cc8baf0e19",
+  "git_dirty": false,
+  "sources": [],
+  "command": "cd simulation/forest-mechanics && PYTHONPATH=. python cases/plot_calibration.py && python cases/sizing.py && python cases/cyclic_pathak2013.py && python cases/visuals.py",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "numba": "0.68.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2"
+  },
+  "files": [
+    {
+      "path": "calibration.png",
+      "bytes": 210118,
+      "sha256": "95e6f66b2afe744d536f465f34bd7f8a71869cf9101ed128459d032f40b3347f"
+    },
+    {
+      "path": "cyclic_pathak2013.png",
+      "bytes": 142927,
+      "sha256": "7e7602a1f0f5d691b3a5d3923a6cd02a8f9ded1d19b6c4cdac2f65eacdc0628a"
+    },
+    {
+      "path": "indent_fields.png",
+      "bytes": 408658,
+      "sha256": "29dbbe5e85d42b1a86d6676c6b83e0af78aff913bd8227cf3f0089b2e8af4744"
+    },
+    {
+      "path": "indent_lu2012.png",
+      "bytes": 137524,
+      "sha256": "c9eb30a863b90ee14cc73fc751b437e3f8c4b89944251924d55155c32446fb95"
+    },
+    {
+      "path": "pillar_folds.png",
+      "bytes": 68602,
+      "sha256": "82cd0be60c3133fdc278d77ea9034ca8667dc1794b1641b2597a7bd4fff918f7"
+    },
+    {
+      "path": "sizing_forces.png",
+      "bytes": 152685,
+      "sha256": "876b605050dff6853920fd5bcc03d11cb2c8ec253394a9994b168cdaa4fffb90"
+    }
+  ]
+}
