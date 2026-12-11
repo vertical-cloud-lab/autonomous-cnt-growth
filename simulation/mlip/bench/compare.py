@@ -44,7 +44,9 @@ TARGETS = {
     "E_sol_H_tet_bcc_vs_halfH2": ("H solution energy, tetrahedral site of bcc Fe, vs 1/2 H2", "eV", 0.20, 0.03, 0.10, "REF-D2a-h", True),
     "E_ads_c2h2_fe100": ("C2H2 adsorption on Fe(100) (PW91 + ZPE)", "eV", -2.83, 0.30, 0.30, "REF-E4a", True),
     "E_ads_c2h4_fe100": ("C2H4 adsorption on Fe(100) (PW91 + ZPE)", "eV", -0.83, 0.30, 0.30, "REF-E4b", True),
-    "Ea_c2h2_cc_fe100": ("C2H2* -> 2 CH* barrier, Fe(100)", "eV", 1.25, 0.10, 0.15, "REF-E6b-c", True),
+    "Ea_c2h2_cc_fe100": ("C2H2* -> 2 CH* barrier, Fe(100) (constrained C-C drag, highest point)", "eV", 1.25, 0.10, 0.15, "REF-E6b-c", True),
+    "Ea_c2h2_cc_neb_fe100": ("C2H2* -> 2 CH* barrier, Fe(100), climbing-image NEB from the drag frames (check)", "eV", 1.25, 0.10, 0.15, "REF-E6b-c", False),
+    "dE_c2h2_cc_fe100": ("C2H2* -> 2 CH* reaction energy, Fe(100) (PW91 + ZPE)", "eV", -0.64, 0.15, 0.20, "REF-E6b", True),
     "Ea_c2h2_ch_fe100": ("C2H2* -> C2H* + H* barrier, Fe(100) (studies disagree)", "eV", 0.67, 0.29, 0.30, "REF-E5b-c", False),
     "Ea_c2h4_ch_fe100": ("C2H4* -> C2H3* + H* barrier, Fe(100) (one study)", "eV", 0.38, 0.15, 0.20, "REF-E5a", False),
     "dE_diamond_graphene": ("diamond - graphene", "eV/atom", 0.128, 0.01, 0.03, "REF-G2g", True),
@@ -52,8 +54,8 @@ TARGETS = {
     "cnt_strain_C_eVA2": ("CNT curvature energy, E = C/d^2", "eV A2/atom", 8.4, 0.4, 0.8, "REF-G1a-b", True),
     "edge_zigzag_eV_per_A": ("graphene zigzag edge (unpassivated)", "eV/A", float("nan"), float("nan"), 0.1, "not in table", False),
     "edge_armchair_eV_per_A": ("graphene armchair edge (unpassivated)", "eV/A", float("nan"), float("nan"), 0.1, "not in table", False),
-    "dataset_f_rmse": ("force RMSE on the DeepCNT-22 DFT test subset (optB86b-vdW)", "eV/A", float("nan"), float("nan"), 0.5, "Hedman 2024 data", False),
-    "dataset_e_rmse": ("energy RMSE on the DeepCNT-22 test subset, same-composition configurations (means removed)", "meV/atom", float("nan"), float("nan"), 30, "Hedman 2024 data", False),
+    "dataset_f_rmse": ("force RMSE on the DeepCNT-22 DFT test subset (optB86b-vdW), structures every model has", "eV/A", float("nan"), float("nan"), 0.5, "Hedman 2024 data", False),
+    "dataset_e_rmse": ("energy RMSE on the DeepCNT-22 test subset, same-composition configurations (means removed), structures every model has", "meV/atom", float("nan"), float("nan"), 30, "Hedman 2024 data", False),
 }
 FE3C_PBE_ABC = (5.036, 6.721, 4.479)  # REF-B2e (verified)
 
@@ -140,6 +142,29 @@ def rel_energy_rmse(records):
     return float(np.sqrt(np.mean(np.square(d))) * 1000) if d else float("nan")
 
 
+COMMON_IDS = None  # the DeepCNT-22 test structures every model with a dataset result has (set in main)
+
+
+def common_ids():
+    sets = [set(r["id"] for r in json.loads(p.read_text())["records"]) for p in sorted((OUT / "dataset").glob("*.json"))]
+    return set.intersection(*sets) if sets else None
+
+
+def f_rmse(recs):
+    n = sum(r["n"] for r in recs)
+    return float(np.sqrt(sum(r["f_sq_Fe"] + r["f_sq_C"] for r in recs) / (3 * n))) if n else float("nan")
+
+
+def boot(recs, fn, n_boot=200):
+    """Bootstrap SD over structures (fixed seed)."""
+    if len(recs) < 3:
+        return float("nan")
+    rng = np.random.default_rng(1)
+    vals = [fn([recs[i] for i in rng.integers(0, len(recs), len(recs))]) for _ in range(n_boot)]
+    vals = [x for x in vals if not math.isnan(x)]
+    return float(np.std(vals)) if vals else float("nan")
+
+
 def load(model):
     v = {}
     p = OUT / "static" / f"{model}.json"
@@ -155,18 +180,28 @@ def load(model):
     p = OUT / "neb" / f"{model}.json"
     if p.exists():
         d = json.loads(p.read_text())["reactions"]
-        for rx, key in (("c2h2_ads", None), ("c2h4_ads", None), ("c2h2_cc", "c2h2_cc"), ("c2h2_ch", "c2h2_ch"), ("c2h4_ch", "c2h4_ch")):
+        # c2h2_cc (a plain NEB from a guessed final state) is not used: the CH fragment drifted 5.5 A and the
+        # profile had no clean maximum; c2h2_ccd (the constrained drag, Lee et al. 2002's method) replaces it
+        for rx, key in (("c2h2_ads", None), ("c2h4_ads", None), ("c2h2_ccd", "c2h2_cc"), ("c2h2_ch", "c2h2_ch"), ("c2h4_ch", "c2h4_ch")):
             r = d.get(rx, {})
             if "Ea" in r and key:
                 v[f"Ea_{key}_fe100"] = r["Ea"]
-                v[f"_conv_{key}"] = r.get("converged")
+                v[f"_conv_{key}"] = r.get("converged", r.get("points_converged") == r.get("points"))
+            if rx == "c2h2_ccd" and "dE_end_released" in r:
+                v["dE_c2h2_cc_fe100"] = r["dE_end_released"]
+                v["Ea_c2h2_cc_neb_fe100"] = r.get("Ea_neb_from_drag")
             if "E_ads_initial" in r:
                 v["E_ads_c2h2_fe100" if rx.startswith("c2h2") else "E_ads_c2h4_fe100"] = r["E_ads_initial"]
     p = OUT / "dataset" / f"{model}.json"
     if p.exists():
         d = json.loads(p.read_text())
-        v["dataset_f_rmse"] = d["summary"]["f_rmse_eV_A"]
-        v["dataset_e_rmse"] = rel_energy_rmse(d["records"])
+        recs = [r for r in d["records"] if COMMON_IDS is None or r["id"] in COMMON_IDS]
+        v["dataset_f_rmse"] = f_rmse(recs)
+        v["dataset_e_rmse"] = rel_energy_rmse(recs)
+        v["_dataset_f_rmse_sd"] = boot(recs, f_rmse)
+        v["_dataset_e_rmse_sd"] = boot(recs, rel_energy_rmse)
+        v["_dataset_n"] = len(recs)
+        v["_dataset_f_rmse_own"] = d["summary"]["f_rmse_eV_A"]
     p = OUT / "smoke" / f"{model}.json"
     if p.exists():
         s = json.loads(p.read_text())
@@ -180,6 +215,8 @@ def main():
     sys.path.insert(0, str(HERE))
     from calculators import MODELS
     RES.mkdir(exist_ok=True)
+    global COMMON_IDS
+    COMMON_IDS = common_ids()
     rows = []
     for m in MODELS:
         v = load(m)
@@ -205,6 +242,8 @@ def main():
             grp[f"score_{g}"] = gs; grp[f"score_sd_{g}"] = gsd; grp[f"n_{g}"] = gn
         rows.append({"model": m, "desc": MODELS[m][2], "score_rms": sc, "score_sd": sd,
                      "within_tol": f"{n_ok}/{n_tot}", "missing": missing, "s_per_step_fe54": v.get("_s_per_step_fe54"),
+                     "dataset_n": v.get("_dataset_n"), "dataset_f_rmse_sd": v.get("_dataset_f_rmse_sd"),
+                     "dataset_e_rmse_sd": v.get("_dataset_e_rmse_sd"),
                      **grp, **{k: v.get(k) for k in TARGETS}})
     rows.sort(key=lambda r: (math.isnan(r["score_rms"]), r["score_rms"]))
     with open(RES / "benchmark_table.csv", "w", newline="") as f:
@@ -247,7 +286,8 @@ def write_md(rows, conv, conv_models, path, reaxff=False):
                 mark = ""
                 if scored and not math.isnan(tgt):
                     mark = "" if abs(x - tgt) <= max(tol, unc) else " ✗"
-                cells.append(f"{x:.3g}{mark}")
+                sd = r.get(k + "_sd")
+                cells.append(f"{x:.3g} ± {sd:.2g}{mark}" if sd is not None and not math.isnan(sd) else f"{x:.3g}{mark}")
         if reaxff:
             x = REAXFF_ZOU2012.get(k)
             mark = "" if x is None or not scored or math.isnan(tgt) else ("" if abs(x - tgt) <= max(tol, unc) else " ✗")

@@ -90,8 +90,73 @@ def dataset_bars():
     plt.close(fig)
 
 
+def nhc_runs():
+    """The carbon-supply grid of the resume run: DeepCNT-22, Nose-Hoover chain (the first run's Langevin runs are
+    left out: a different thermostat)."""
+    out = []
+    for f in sorted(MD.glob("csupply_deepcnt-22_T*_k*_s*.json")):
+        d = json.loads(f.read_text())
+        if d.get("thermostat") == "nhc" and len(d.get("state", [])) > 1:
+            out.append((f, d))
+    return out
+
+
+def csupply_grid():
+    """Dissolved and networked fractions against carbon added, one panel column per temperature, one line per feed
+    rate (color = rate, fixed order), seeds as separate thin lines; plus the end-state table as markdown."""
+    runs = nhc_runs()
+    if not runs:
+        return
+    temps = sorted({d["T_K"] for _, d in runs})
+    rates = sorted({d["k_per_ps"] for _, d in runs}, reverse=True)
+    col = {k: SERIES[i % len(SERIES)] for i, k in enumerate(rates)}
+    fig, axs = plt.subplots(2, len(temps), figsize=(4.4 * len(temps), 5.6), squeeze=False, sharex=True, sharey="row")
+    rows_md = []
+    for j, T in enumerate(temps):
+        for f, d in runs:
+            if d["T_K"] != T:
+                continue
+            S = d["state"]
+            nC = np.array([s["nC"] for s in S], float)
+            ok = nC > 0
+            dis = np.array([s["dissolved"] for s in S], float)[ok] / nC[ok]
+            net = np.array([s["networked_ge5"] for s in S], float)[ok] / nC[ok]
+            ls = "-" if d["seed"] == 11 else "--"
+            for ax, y in ((axs[0, j], dis), (axs[1, j], net)):
+                ax.plot(nC[ok], y, color=col[d["k_per_ps"]], lw=2, ls=ls)
+            if d["seed"] == 11:
+                axs[0, j].annotate(f"{d['k_per_ps']:g}/ps", (nC[ok][-1], dis[-1]), xytext=(4, 0), textcoords="offset points",
+                                   fontsize=7, color=INK, va="center")
+            last = S[-1]
+            mid = min(S, key=lambda s: abs(s["nC"] - 30))
+            onset = next((s["nC"] for s in S if s["networked_ge5"] > 0), None)
+            rows_md.append((T, d["k_per_ps"], d["seed"], mid, last, onset))
+        axs[0, j].set_title(f"{T:.0f} K", fontsize=9)
+        axs[1, j].set_xlabel("carbon atoms added to Fe55")
+    axs[0, 0].set_ylabel("fraction dissolved\n(≥4 Fe neighbors, no C)")
+    axs[1, 0].set_ylabel("fraction in C networks\n(≥5 bonded C)")
+    for ax in axs.flat:
+        ax.set_ylim(0, 1)
+    handles = [plt.Line2D([], [], color=col[k], lw=2, label=f"feed {k:g} C/ps") for k in rates]
+    handles += [plt.Line2D([], [], color=MUTED, lw=2, ls="-", label="seed 11"), plt.Line2D([], [], color=MUTED, lw=2, ls="--", label="seed 12")]
+    axs[0, -1].legend(handles=handles, loc="upper right", fontsize=7, frameon=False)
+    fig.suptitle("DeepCNT-22, carbon fed to Fe55 (runner MD, Nose-Hoover chain): where the carbon goes as it arrives faster",
+                 fontsize=9)
+    fig.tight_layout()
+    fig.savefig(RES / "csupply_grid.png", dpi=150)
+    plt.close(fig)
+    lines = ["| T (K) | feed (C/ps) | seed | C added | dissolved | surface monomer | C-C bonded | in networks ≥5 C | largest C cluster | Fe surface under networks | first network (≥5 C) at | at 30 C: dissolved / networks |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for T, k, seed, mid, last, onset in sorted(rows_md, key=lambda r: (r[0], -r[1], r[2])):
+        on = f"{onset} C" if onset is not None else f"none by {last['nC']} C"
+        lines.append(f"| {T:.0f} | {k:g} | {seed} | {last['nC']} | {last['dissolved']} | {last['surface_mono']} | {last['in_CC_bonds']} | "
+                     f"{last['networked_ge5']} | {last['largest_C_cluster']} | {last['fe_surface_coverage_by_network']:.2f} | {on} | "
+                     f"{mid['dissolved']} / {mid['networked_ge5']} of {mid['nC']} |")
+    (RES / "csupply_grid.md").write_text("\n".join(lines) + "\n")
+
+
 def csupply():
-    files = sorted(MD.glob("csupply_*.json"))
+    files = [f for f, d in nhc_runs() if d["k_per_ps"] == 1 and d["seed"] == 11]
     if not files:
         return
     fig, axs = plt.subplots(2, len(files), figsize=(4.6 * len(files), 6.0), squeeze=False,
@@ -165,7 +230,7 @@ def melt():
 
 
 if __name__ == "__main__":
-    for fn in (key_quantities, dataset_bars, csupply, gas, melt):
+    for fn in (key_quantities, dataset_bars, csupply, csupply_grid, gas, melt):
         try:
             fn()
             print("ok", fn.__name__)

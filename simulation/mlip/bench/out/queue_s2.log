@@ -9,3 +9,8 @@
 11:14:21 start bench_static.py mace-mp-0b3-m  --tests fe_bulk,carbon_refs,h2,fe3c,c_in_bcc,c_in_fcc,h_in_bcc,surfaces,adsorption_atoms,nanotubes
 11:26:14 end   bench_static.py mace-mp-0b3-m exit exit 0
 11:26:14 start bench_static.py mace-matpes-pbe-0  --tests fe_bulk,carbon_refs,h2,fe3c,c_in_bcc,c_in_fcc,h_in_bcc,surfaces,adsorption_atoms,nanotubes
+11:37:10 end   bench_static.py mace-matpes-pbe-0 exit exit 0
+11:37:10 start bench_static.py mace-omat-0-m  --tests surfaces,c_sub100
+11:38:00 end   bench_static.py mace-omat-0-m exit exit 0
+11:38:00 start bench_static.py grace-2l-omat  --tests surfaces,c_sub100
+11:38:39 end   bench_static.py grace-2l-omat exit exit 0

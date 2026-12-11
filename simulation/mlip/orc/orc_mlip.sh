@@ -23,7 +23,8 @@
 # skipped and an unfinished one continues from its newest restart file, so resubmitting a set is how a run that hit
 # the time limit goes on. Settings from the environment: REPO (default ~/autonomous-cnt-growth), BRANCH (default
 # claude/simulation-wave), MLIP_WORK (default ~/cnt_hpc/mlip), PACK (J1 runs per GPU, default from J0 or 4), TIME
-# (Slurm --time), GPUS (default l40s:1), PS (J2 picoseconds, default 500), TRAJ (pack: 1 to add trajectories).
+# (Slurm --time), GPUS (default l40s:1), PS (J2 picoseconds, default 500), TRAJ (pack: 1 to add trajectories), REF
+# (setup: a commit on BRANCH instead of its tip).
 # No QOS is set: ORC picks one (the L40S partition accepts gpu, gstandby and standby).
 set -eo pipefail
 ACTION="${1:-}"
@@ -63,7 +64,7 @@ setup() {
     [ -d "$REPO/.git" ] || git clone -q --filter=blob:none --no-checkout \
         https://github.com/vertical-cloud-lab/autonomous-cnt-growth.git "$REPO"
     git -C "$REPO" fetch -q origin "$BRANCH"
-    git -C "$REPO" checkout -q --detach FETCH_HEAD
+    git -C "$REPO" checkout -q --detach "${REF:-FETCH_HEAD}"   # REF: a commit on BRANCH, to pin the brief's version
     echo "repo at $(git -C "$REPO" rev-parse --short HEAD) ($BRANCH)"
     mkdir -p "$W/logs" "$W/models" "$W/env"
     bash "$M/orc/setup_env.sh" "${@:2}"

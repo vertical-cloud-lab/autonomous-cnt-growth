@@ -29,6 +29,17 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 J0_ATOMS = 65            # J0's LAMMPS test: Fe55 + 0 to 20 C, mean about 65
 ASSUME = {"lmp_1": 400.0, "pack": 4, "pack_slowdown": 1.3, "gas_s_per_step": 275 / 7000.0, "melt_dp_steps_s": 25.0}
+# L40S atom-steps/s by family before J0 (../literature/survey.md, section 4): GRACE-1L 1.5e4 (2L taken as 1e4),
+# ORB v3 8e3, MatterSim and MACE 6e3 to 8e3, SevenNet-MF-ompa and -omni below 1e3, CHGNet and SevenNet-0 a few 1e3
+FAMILY_ATOM_STEPS = (("grace", 1.0e4), ("orb", 8e3), ("mattersim", 7e3), ("mace", 7e3), ("7net-mf", 1e3),
+                     ("7net-omni", 1e3), ("7net-0", 4e3), ("chgnet", 3e3))
+
+
+def assumed_gas_s_per_step(pick):
+    for prefix, rate in FAMILY_ATOM_STEPS:
+        if (pick or "").startswith(prefix):
+            return 275 / rate
+    return ASSUME["gas_s_per_step"]
 
 
 def j1_rows():
@@ -70,7 +81,7 @@ def table(tp, pick, ps, hours_limit=24.0):
                      f"{gpu_h:.0f}"))
     gas = (tp or {}).get("gas_models", {})
     g = gas.get(pick or "", {})
-    s_gas = g.get("s_per_step_last_block") or g.get("s_per_step") or ASSUME["gas_s_per_step"]
+    s_gas = g.get("s_per_step_last_block") or g.get("s_per_step") or assumed_gas_s_per_step(pick)
     src_g = "J0" if g else "assumed"
     n2 = int(round(ps * 1000 / 0.75))
     h2 = n2 * s_gas / 3600
@@ -78,7 +89,7 @@ def table(tp, pick, ps, hours_limit=24.0):
     rows.append(("j2", f"6 tasks, {pick or 'PICK'}", 6, f"{n2:.1e}", f"{s_gas * 1e3:.0f} ms", f"{h2:.1f} h", f"{6 * h2:.0f}"))
     n3 = int(25 * 10 * 1000 / 1.5)
     h3_dp = n3 / ASSUME["melt_dp_steps_s"] / 3600
-    h3_fm = n3 * s_gas * 66 / 275 / 3600 if g else n3 * ASSUME["gas_s_per_step"] / 3600
+    h3_fm = n3 * s_gas * 66 / 275 / 3600 if g else n3 * assumed_gas_s_per_step(pick) / 3600
     total += 3 * (h3_dp + h3_fm)
     rows.append(("j3", "3 DeepCNT-22 + 3 pick", 6, f"{n3:.1e}", "-", f"{h3_dp:.1f} / {h3_fm:.1f} h", f"{3 * (h3_dp + h3_fm):.0f}"))
     out = [f"speeds: J1 {src} ({p1:.0f} steps/s for one run; {each:.0f} each with {pack} per GPU), "

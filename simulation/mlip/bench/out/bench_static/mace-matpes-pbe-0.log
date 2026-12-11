@@ -31,3 +31,6 @@ Using float32 for MACECalculator, which is faster but less accurate. Recommended
 [mace-matpes-pbe-0] h_in_bcc done in 12.6 s
 [mace-matpes-pbe-0] surfaces done in 6.4 s
 [mace-matpes-pbe-0] adsorption_atoms done in 110.5 s
+[mace-matpes-pbe-0] nanotubes done in 398.9 s
+[mace-matpes-pbe-0] all done in 652 s
+exit 0

@@ -4,3 +4,7 @@
 10:57:43 start T=1100 k=2 seed=11
 10:58:03 end   T=1300 k=4 seed=11 (driver restarted)
 10:58:03 start T=1300 k=2 seed=11
+11:23:08 end   T=1100 k=2 seed=11 exit 0
+11:23:08 start T=1100 k=1 seed=11
+11:23:40 end   T=1300 k=2 seed=11 exit 0
+11:23:40 start T=1300 k=1 seed=11

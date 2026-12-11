@@ -1,30 +1,89 @@
 # Brief for the approval-gated ORC session (ready to post)
 
-Sterling: to start it, post the text below on PR 42 (or the thread you choose) as a comment that begins
-with the ORC handle, which is the usual Claude handle with `-orc` added (named in words here on purpose).
-Approve the run in the `byu-rc` environment, then give it the verification code when it asks.
+Sterling: to start the session, post the text between the two rules below as a comment on PR 42. Begin
+the comment with the ORC handle (the usual Claude handle with `-orc` added; named in words here on
+purpose). Approve the run in the `byu-rc` environment, then give it the verification code when it asks.
+
+It costs about 1.5 L40S GPU-hours for J0. The two slices it may start without asking cost about 21
+GPU-hours more (J1a 11, J3 10, before J0's measured speeds). Everything else waits for your go-ahead on
+the rescaled table. The plan, sizing and checks are in [`README.md`](README.md).
 
 ---
 
-**ORC session: run 11 (MLIPs), GPU smoke test and the first production slice.** Work from
-`simulation/mlip/orc/` at the commit named in this thread. The README there has the plan, sizing and
-checks. Keep ORC work in `~/cnt_hpc/mlip`, with the repo's partial clone in `~/autonomous-cnt-growth`.
+**ORC session: run 11 (MLIPs). Set up, run the GPU smoke test (J0), size the production runs from
+it, and start the first slices.** Read `simulation/mlip/orc/README.md` first. Do every step with
+`simulation/mlip/orc/orc_mlip.sh`, and don't write sbatch lines by hand. Use the commit that last
+changed `simulation/mlip/orc/` on `claude/simulation-wave`:
+`REF=$(git log -1 --format=%H origin/claude/simulation-wave -- simulation/mlip/orc)`. Stop at the first
+failed check and report it.
 
-1. Set up on the login node: `bash simulation/mlip/orc/setup_env.sh`, then `bash simulation/mlip/orc/fetch_models.sh`.
-   Report each env's torch and CUDA line, and the sha256 check.
-2. Submit J0 (`smoke_gpu.sbatch`, one L40S, about 1.5 h), wait for it, and bring back `gpu.txt`,
-   `throughput.txt` and `log.deepcnt`.
-   - Post the measured throughput per potential.
-   - Post the J1/J2/J3 GPU-hour table rescaled from it (README, "Sizing").
-   - Stop if any potential fails on the GPU or disagrees with the runner energy check.
-3. If J0 passes and the rescaled J1 slice at k = 10 per ns is under 40 GPU-hours, submit it:
-   `sbatch --array=0-15:2 csupply.sbatch` (8 tasks, one seed per temperature and rate).
-   - Post the job ids.
-   - Don't submit the k = 2 and 0.5 per ns tasks, J2 or J3. They wait for Sterling's go-ahead on the
-     rescaled budget.
-4. Bring results back to `simulation/mlip/orc/results/<date>/` on a new `claude/` branch, with a README:
-   commit, environment, job ids, wall time per task, failures. Report counts, job ids and tables only:
-   never the ORC username, home paths or numeric user id.
+1. **Connection.** Run `ssh -O check orc`. If it is gone, say so in the thread and stop.
+2. **Setup on the login node** (30 to 60 min; compute nodes have no internet):
+   ```
+   ssh orc 'bash -lc "[ -d ~/autonomous-cnt-growth/.git ] || git clone -q --filter=blob:none --no-checkout https://github.com/vertical-cloud-lab/autonomous-cnt-growth.git ~/autonomous-cnt-growth"'
+   ssh orc "bash -lc \"cd ~/autonomous-cnt-growth && git fetch -q origin claude/simulation-wave && git checkout -q --detach $REF\""
+   ssh orc "bash -lc \"REF=$REF bash ~/autonomous-cnt-growth/simulation/mlip/orc/orc_mlip.sh setup\"" 2>&1 | tail -40
+   ```
+   Check for:
+   - one line per environment (`mlip-deepmd`, `mlip-orb`, `mlip-grace`, `mlip-sevenn`, `mlip-mace`)
+     with its torch or TensorFlow, deepmd-kit and LAMMPS versions;
+   - `deepcnt-22.pb: OK` from the sha256 check;
+   - "loaded" for every model, and "setup done" at the end. UMA is skipped on purpose (gated on
+     Hugging Face).
 
-Ask before deleting anything on ORC or cancelling a job this session did not submit. Re-mint the GitHub
-token before minute 55, as `CLAUDE.md` says.
+   The clone is shared with this repo's other ORC work (`simulation/orc/HANDOFF-orc.md`). A detached
+   checkout of a later commit on the same branch is fine for both.
+3. **J0.** Submit it and post the job id:
+   ```
+   ssh orc 'bash -lc "bash ~/autonomous-cnt-growth/simulation/mlip/orc/orc_mlip.sh smoke"'
+   ```
+   Wait in one foreground loop with a long timeout, not in the background. Run `orc_mlip.sh status`
+   every 10 minutes until the job has left the queue. It runs for at most 1.5 h once it starts.
+4. **Bring J0 back and check it.** On the runner, in the repo checkout:
+   `bash simulation/mlip/orc/orc_mlip.sh fetch smoke`. It unpacks into
+   `simulation/mlip/orc/results/smoke/<stamp>/`. Check what the README's "Checks on what comes back"
+   lists for J0:
+   - `gpu.json` names an L40S;
+   - every `energy_<model>.json` says PASS (10^-3 eV/atom, 0.05 eV/Å against the runner);
+   - each `lammps_p<P>_c<n>.log` has a "Performance" line and no ERROR;
+   - `throughput.json` lists every potential.
+
+   Then size the rest from J0's speeds, with the pick from `simulation/mlip/README.md`, section 2
+   (`orb-v3-c-inf-mpa`, environment `orb`, unless that section says otherwise):
+   ```
+   ssh orc 'bash -lc "bash ~/autonomous-cnt-growth/simulation/mlip/orc/orc_mlip.sh size orb-v3-c-inf-mpa"'
+   ```
+5. **Start the first slices, if J0 passed:**
+   - `submit j1a` if the rescaled J1a is at most 25 GPU-hours.
+   - `submit j3 orb-v3-c-inf-mpa orb` if the rescaled J3 is at most 20 GPU-hours.
+
+   Post the job ids. Do not submit `j1b`, `j1c` or `j2`: they wait for Sterling's go-ahead on the
+   rescaled table. If either slice is over its limit, post the table and ask.
+6. **Commit and report.** Commit `results/smoke/<stamp>/` on the thread's branch. Add a row to
+   `simulation/mlip/orc/results/README.md` (create it if needed) with:
+   - the date, the commit (`REF`) and the job ids;
+   - J0's wall time;
+   - PASS or FAIL per check;
+   - the sizing table.
+
+   Before the session ends, post `orc_mlip.sh status`. J1a takes about 5 h per task, so a later
+   session brings it back with `fetch j1`, and J3 with `fetch j3`. The final comment has:
+   - the energy check per model (energy difference in meV/atom, largest force difference);
+   - DeepCNT-22's steps/s at 1, 2, 4 and 8 runs per card;
+   - seconds per step for each foundation potential;
+   - the rescaled GPU-hour table;
+   - the job ids, and the error line of anything that failed.
+7. **Rules:**
+   - The thread and the run log are public. Post counts, job ids and tables only.
+   - Never post the ORC username, a home path or the numeric user id. Write `~/...`, and never print
+     `~/.ssh/config`. `orc_mlip.sh pack` scrubs them, and `fetch` warns about any left.
+   - Ask before deleting files on ORC or cancelling a job this session did not submit.
+   - Re-mint the GitHub token before minute 55 and each hour after
+     (`python scripts/refresh_github_app_token.py`).
+
+---
+
+What comes after (not part of this session): when J1a and J3 are back, Sterling decides on `j1b`
+(53 GPU-hours before J0), `j1c` (106) and `j2` (38 with ORB-v3-c-inf-MPA). Each is one `submit` line,
+and `submit` is safe to repeat: resubmitting a J1 set continues its unfinished runs from their restart
+files.
