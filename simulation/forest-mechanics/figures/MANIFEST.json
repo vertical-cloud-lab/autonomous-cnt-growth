@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T09:06:20Z",
-  "git_commit": "3f32dadfa3b214682b6e24fdad0706cc8baf0e19",
+  "generated_utc": "2026-12-11T09:06:50Z",
+  "git_commit": "bc40a04941d95ef63754ade13ab50e91d2579306",
   "git_dirty": false,
   "sources": [],
   "command": "cd simulation/forest-mechanics && PYTHONPATH=. python cases/plot_calibration.py && python cases/sizing.py && python cases/cyclic_pathak2013.py && python cases/visuals.py",
