@@ -126,7 +126,7 @@ Add three rows, each with the next free id in the growth block:
 
 ## 7. `.claude/skills/simulation/SKILL.md`, section 3C (pitfalls)
 
-Add three bullets:
+Add four bullets:
 
 > - CalculiX's cavity view factors can fall well short of 1 in concave cavities: 11 % on average on the growth
 >   cell, so 26 % of the heat went to the sink. Check closure with `simulation/thermal-fea/cell/vf_diag.py`.
@@ -138,7 +138,12 @@ Add three bullets:
 > - A gray cavity model makes a window absorb at every wavelength. For Kodial at a 950 C set point that overstates
 >   the glass's max-min by 8 % (21 % at most), because the hot parts emit little in its clear band. For a sapphire
 >   window it matters more (clear to 5.5 um). `simulation/thermal-fea/cell/glass_sw.py` corrects it with a band
->   radiosity on the converged field.
+>   radiosity on the converged field. A gray shield in front of a window errs the other way: it stops light a real
+>   one passes. A fused-silica disc modeled gray gave the Kodial glass 2.5 MPa; with its clear band passing
+>   (`cell/shield_band.py`), 3.9 to 4.4 MPa.
+> - A switch that changes the mesh but not the case name (run 1's `--heat-shield`, `--fill-recess`) can overwrite
+>   another case's results, and a flux file made on one mesh lands on the wrong elements of another. Run 1's
+>   `cell/run.py` refuses both.
 
 ## 8. `simulation/worklog.md`
 

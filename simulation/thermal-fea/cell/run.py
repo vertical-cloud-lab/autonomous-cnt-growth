@@ -298,6 +298,8 @@ class Model:
                 fh.write(f"{eid}, R{f}CR, {t_cav}, {e}\n")
             if case.get("glass_sw"):        # short-wave band the gray model put into the glass (cell/glass_sw.py)
                 gsw = json.loads((OUT / self.level / case["glass_sw"]).read_text())
+                if gsw.get("mesh_hash", self.mesh_hash) != self.mesh_hash:     # element ids belong to one mesh
+                    raise SystemExit(f"{case['glass_sw']} was made on mesh {gsw['mesh_hash']}, this one is {self.mesh_hash}")
                 fh.write("*DFLUX\n")
                 for eid, f, q in gsw["faces"]:
                     fh.write(f"{eid}, S{f}, {q:.6g}\n")
@@ -542,6 +544,14 @@ def main():
     ap.add_argument("--fill-recess", action="store_true", help="button without its recessed field (flat top)")
     ap.add_argument("--heat-shield", action="store_true", help="fused-silica heat-shield disc in the viewport arm")
     a = ap.parse_args()
+    # the geometry flags change the mesh but not the case names: refuse a mix that would overwrite another case's results
+    for group in a.cases.split(","):
+        for name, _ in CASES[group]:
+            if a.only and name not in a.only.split(","):
+                continue
+            if ("hshield" in name) != a.heat_shield or ("flat" in name) != a.fill_recess:
+                raise SystemExit(f"{name}: run the hshield cases with --heat-shield and the flat cases with --fill-recess, "
+                                 "and no others with them")
     gas_tab = json.loads((OUT / "gas_tables.json").read_text())
     model = Model(a.level, with_carrier=not a.no_carrier, fill_recess=a.fill_recess, heat_shield=a.heat_shield)
     print(f"[{time.strftime('%H:%M:%S')}] mesh {a.level}: {len(model.nodes)} nodes, {len(model.cav)} radiating faces, "
