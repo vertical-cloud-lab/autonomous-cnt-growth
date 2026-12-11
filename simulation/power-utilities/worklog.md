@@ -14,8 +14,8 @@ Newest at the top. Kept in this folder while ten runs work in parallel; merge in
   queries), fc17091 (stage heater and furnace models, weather), 21a8fce (device table, literature),
   6fc12a8 (run and day model, options), ef99dc9 (figures, animation), 5210804 (cell volume from IF-12),
   32b2ada (README, report), b812712 (facilities table, hand-offs), e405c65 (full rerun, grid check,
-  video), bae025e (Z+ datasheet, Edison retry), and this provenance commit (pinned requirements,
-  manifests, figure sources, this log).
+  video), bae025e (Z+ datasheet, Edison retry), 0cffa46 (pinned requirements, figure sources, this log,
+  `check_outputs.py`), 9fb644f (manifests), and the sensitivity commit after it.
 - **Found:**
   - The BOM's stage supply (G84, Z20-10-U, 10 A) cannot hold 750 C in the growth gas: the model needs
     12.9 A (124 W DC); on the REQ-310 recipe the supply stalls at 480 C. A 400 W Z+ fixes it.
@@ -30,6 +30,9 @@ Newest at the top. Kept in this folder while ten runs work in parallel; merge in
   - The UPS holds the safety loads 3.6 h at end of life; adding the supervisor and switch, 1.9 h.
   - The model's stage penalty for Ar/H2 over Ar agrees with Hart 2006 (+18 % against +15 %); for
     He/H2 it does not (+58 % against +25 %).
+  - Rank correlations over the Monte Carlo: the stage's heat capacity (agent-proposed 20 to 35 J/K)
+    decides whether a run exceeds 45 min (+0.80); the chiller (+0.73), the furnace's holding power
+    (+0.44) and the robot's draw (+0.40) decide the daily energy.
   - ERA5 runs 1.8 C colder than NOAA's normal at Provo (24 % more heating degree days); results are
     given both ways.
   - The control envelope's open-below check reads the furnace, which REQ-310 keeps hot, and its cell
@@ -47,5 +50,5 @@ Newest at the top. Kept in this folder while ten runs work in parallel; merge in
   Z+'s input current (5.0 A derived from its datasheet; 5.5 A budgeted).
 - **Next:** the hand-offs H1 to H13; Sterling: a new Edison key, the playlist entry for nUaNSfll3oI,
   and sending the HeatWave and Matheson questions if he agrees with them.
-- **Time:** agent about 2.5 h of wall clock (05:21 to about 07:50 UTC), mostly literature and
+- **Time:** agent about 2 h of wall clock (05:21 to about 07:20 UTC), mostly literature and
   nameplates (with helper agents), modeling and checks; person hands-on 0 h.

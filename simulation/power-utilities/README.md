@@ -153,10 +153,22 @@ The Monte Carlo varies each device's idle and active power across its range in `
 | Share of enclosure heat leaving with its exhaust | 0.5 to 0.9 | estimate |
 | Robot charger input; efficiency | 1.1 to 1.3 kW; 0.85 to 0.93 | MiR Charge 48V at half power on 120 V (estimate) |
 
-The inputs that move the totals most are the chiller (none chosen: 4.4 kWh a day as modeled, 10.8 to
-22.8 kWh a day for the compressor and thermoelectric candidates in `options.csv`), the robot's duty and
-the furnace's holding power. The cycle time depends
-almost only on the purge-out flow and the cell volume.
+Which inputs drive the spread ([`model/sensitivity.py`](model/sensitivity.py), Spearman rank correlation
+over the same 1000 samples, [`out/sensitivity.md`](out/sensitivity.md)):
+
+| Output | Inputs with \|rho\| of 0.1 or more |
+|---|---|
+| REQ-310 cell time | stage heat capacity +0.80; stage loss factor -0.39 |
+| kWh per campaign day | chiller base load +0.73; furnace holding factor +0.44; robot draw +0.40; scroll pump +0.19; workstation +0.18 |
+| Heat to the room, 15 min peak | robot draw +0.53; chiller base load +0.37; share of enclosure heat to the exhaust -0.33; charger efficiency -0.22 |
+| Heat to the water, peak | stage loss factor +0.77; share of stage power to the water +0.60 |
+| Stage supply peak | stage heat capacity +0.72; stage loss factor +0.68 |
+
+The 105 samples over 45 min have, on average, a stage heat capacity 39 % of its range above the rest:
+a heavier stage cools more slowly than the 14.1 min purge-out. Its 20 to 35 J/K is agent-proposed, so
+weighing the carrier and clamp, or timing the cool-down in POC-302, settles most of the REQ-310 risk.
+The energy total turns on the chiller, which is not chosen (4.4 kWh a day as modeled; 10.8 to 22.8 kWh
+for the compressor and thermoelectric candidates in `options.csv`).
 
 ## Not modeled
 
@@ -203,6 +215,7 @@ python simulation/power-utilities/model/stage_heater_mc.py --n 300    # stage lo
 python simulation/power-utilities/model/furnace.py --check --table    # furnace checks and tables (5 s)
 python simulation/power-utilities/model/run_model.py                  # runs, days, circuits, water, UPS, HVAC, Monte Carlo (42 s)
 python simulation/power-utilities/model/report.py                     # out/summary.md and out/output.json (1 s)
+python simulation/power-utilities/model/sensitivity.py                # rank correlations, out/sensitivity.md (2 s)
 python simulation/power-utilities/model/plots.py --anim               # figures and the animation (2 min)
 python simulation/power-utilities/model/check_outputs.py              # the checks below; exit 1 on any failure
 python simulation/power-utilities/model/fetch_weather.py              # only to refresh the weather file (network)

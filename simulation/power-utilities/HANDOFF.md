@@ -45,7 +45,9 @@ or BYU are for Sterling to send.
   under the 60 C robot-pick limit, and purges 6 volumes after flammable gas; S8 has neither. The Monte
   Carlo gives 41.9 (41.9 to 45.9) min, 10.5 % of samples over 45 min; with the cool and purge-out at
   2000 sccm (G26's full scale), 40.9 (37.2 to 45.0) min and 4.7 %. With the safety calculation's 4.31 L,
-  48.7 min at 1000 sccm.
+  48.7 min at 1000 sccm. The samples over 45 min are the ones with a heavy stage: its heat capacity
+  (20 to 35 J/K, agent-proposed) has a rank correlation of +0.80 with the cell time
+  ([`out/sensitivity.md`](out/sensitivity.md)), so the carrier's and clamp's mass is worth keeping low.
 - **Target:** [`requirements/requirements.yaml`](../../requirements/requirements.yaml), REQ-310 `source`.
 - **Change:** append "; run 5 (simulation/power-utilities) gives 41.9 min with 6 volumes of 2.92 L purged
   at 1000 sccm (P95 45.9 min), 40.7 min at 2000 sccm (P95 45.0 min), 48.7 min with 4.31 L at 1000 sccm".
@@ -164,7 +166,7 @@ Each needs a fully specified link, price and lead time (bom-and-sourcing skill).
 
 | POC | Add | Checks |
 |---|---|---|
-| POC-302 (stage heater in H2) | Log the Z+ supply's voltage and current readback at 650, 750, 850 and 900 C in Ar, Ar/H2 and the growth gas | the stage model: 124 W at 12.9 A at 750 C in growth gas; Hart 2006's relative penalties |
+| POC-302 (stage heater in H2) | Log the Z+ supply's voltage and current readback at 650, 750, 850 and 900 C in Ar, Ar/H2 and the growth gas, and time the cool-down from 750 C to 50 C with the heater off | the stage model: 124 W at 12.9 A at 750 C in growth gas; Hart 2006's relative penalties; the stage heat capacity (13.5 min to 50 C at 27 J/K), which decides REQ-310's tail |
 | POC-304 (gas, water, purge) | Coil inlet and outlet water temperatures and the flow, during a hold and a ramp; the exhaust O2 reading during the purge-out | heat to the water (105 W peak); the purge-out time (14.1 min for 6 volumes at 1000 sccm) |
 | First furnace bake-out (POC-301 or commissioning) | Holding power at 750 C with a logging plug-in power meter or clamp meter | the furnace model's 189 W (Carbolite-based 162 to 324 W) |
 
