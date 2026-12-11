@@ -58,6 +58,7 @@ import math
 import subprocess
 import sys
 import time
+import zlib
 from dataclasses import replace
 from pathlib import Path
 
@@ -107,6 +108,8 @@ pnl = load("safety_panel", "design/safety/cad/panel.py")           # safety and 
 sys.modules.setdefault("panel", pnl)   # the safety room model imports it as `panel`: share one parts cache
 sys.path.insert(0, str(ROOT / "cad" / "library"))
 import libcad  # noqa: E402  (cad/library/libcad.py: the parts library)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import visibility as V  # noqa: E402  (visibility-planned cameras, transparency, the per-frame metric; issue 41)
 cq = g.cq
 
 
@@ -778,17 +781,30 @@ def check(L: Layout) -> tuple[int | None, list[str], bool]:
 
 
 # ---------------------------------------------------------------------------------------------
-# Rendering
+# Rendering (issue 41): visibility-planned cameras, a fixed transparency language, section cuts, and the
+# visible fractions of the active part and of its mating features measured on every frame (visibility.py)
 # ---------------------------------------------------------------------------------------------
+LEGEND = (("active", "Fitting now"), ("mate", "What it fits to"), ("fitted", "Already fitted (muted)"),
+          ("ghost", "See-through: in front, walls, options"), ("cut", "Section cut"))
+FASTENER = ("screw", "bolt", "nut", "washer", "clamp", "claw", "centering ring", "gasket", "ferrule", "union",
+            "connector", "stud", "coupling", "terminal", "socket", "contact", "set screw", "locknut")
+TRAVEL_MIN = 70.0     # mm: shortest animated approach (small parts); the motion check replays SWEEP mm for every part
+APPROACH = 0.6        # share of a move after which the joint is 'being made': the metric's targets apply from here
+SEE_KEYS = ("room:wall", "st:encl_", "st:shield_", "enclosure", "x:g200x:", "x:dma850:")
+
+
 class Movie:
-    def __init__(self, L: Layout, size, preview: bool, out: Path, tag: str):
+    def __init__(self, L: Layout, size, preview: bool, out: Path, tag: str, measure_only: bool = False):
         import imageio.v2 as imageio
         import pyvista as pv
         from PIL import ImageFont
         self.pv, self.L, self.preview, self.out, self.tag = pv, L, preview, out, tag
         self.W, self.H = size
+        self.s = self.H / 720
+        self.aspect = self.W / self.H
         self.k = 0
         self.stride = 6 if preview else 1
+        self.measure_only = measure_only
         self.f_title = ImageFont.truetype(FONT_B, max(14, self.H // 28))
         self.f_text = ImageFont.truetype(FONT, max(10, self.H // 48))
         self.f_bold = ImageFont.truetype(FONT_B, max(10, self.H // 48))
@@ -797,44 +813,249 @@ class Movie:
         pl = pv.Plotter(off_screen=True, window_size=size)
         pl.set_background("white")
         pl.enable_anti_aliasing("ssaa")
-        pl.enable_depth_peeling(4)
+        pl.enable_depth_peeling(6)
         self.pl = pl
-        self.writer = imageio.get_writer(out / ("preview.mp4" if preview else "assembly.mp4"), fps=FPS // self.stride,
-                                         codec="libx264", quality=8, pixelformat="yuv420p", macro_block_size=8)
-        self.actors = {}
-        self.cam = None
+        self.writer = None if measure_only else imageio.get_writer(
+            out / ("preview.mp4" if preview else "assembly.mp4"), fps=FPS // self.stride, codec="libx264", quality=8,
+            pixelformat="yuv420p", macro_block_size=8)
+        self.dv = V.DepthView(size, scale=320.0 / self.W)          # the metric's frame: 320 x 180 at any size
+        self.actors, self.edges, self.fe, self.planes, self.cutlines = {}, {}, {}, {}, {}
+        self.trans, self.pts_cache, self.markers = {}, {}, {}
+        self.shot, self.cam, self.meas, self.last = None, None, None, None
+        self.log = []
+        self.legend_on = False
+        self.section_name = ""
 
-    # actors -------------------------------------------------------------------------------
-    def add(self, key, mesh, color, opacity=1.0, M=None, smooth=True, visible=False):
-        a = self.pl.add_mesh(mesh, color=color, opacity=opacity, smooth_shading=smooth,
-                             split_sharp_edges=smooth)
+    # actors and their looks -----------------------------------------------------------------------
+    def add(self, key, mesh, color, opacity=1.0, M=None, smooth=True, visible=False, see=None):
+        a = self.pl.add_mesh(mesh, color=color, opacity=opacity, smooth_shading=smooth, split_sharp_edges=smooth,
+                             reset_camera=False)
         a.SetVisibility(visible)
-        self.actors[key] = dict(actor=a, op=opacity, home=np.eye(4) if M is None else M)
-        a.user_matrix = self.actors[key]["home"]
+        see = key.startswith(SEE_KEYS) if see is None else see
+        d = dict(actor=a, op=float(opacity), home=np.eye(4) if M is None else np.asarray(M, float), mesh=mesh,
+                 rgb=np.array(self.pv.Color(color).float_rgb, float), see=see, fade=1.0, role="fitted")
+        d["look"] = self.look_target(d, "ghost" if see else "fitted")
+        self.actors[key] = d
+        a.user_matrix = d["home"]
+        self.dv.add(key, mesh)
+        self.apply_look(key)
 
-    def set(self, key, visible=None, offset=None, M=None, opacity=None):
+    def set(self, key, visible=None, offset=None, M=None, fade=None):
         d = self.actors[key]
         a = d["actor"]
         if visible is not None:
             a.SetVisibility(bool(visible))
         if M is not None:
-            a.user_matrix = M
+            a.user_matrix = np.asarray(M, float)
         elif offset is not None:
             a.user_matrix = T(offset) @ d["home"]
-        if opacity is not None:
-            a.GetProperty().SetOpacity(float(opacity))
+        if M is not None or offset is not None:
+            for e in self.edges.get(key, {}).values():
+                if e is not None:
+                    e.user_matrix = a.user_matrix
+        if fade is not None:
+            d["fade"] = float(fade)
+        self.apply_look(key)
 
     def bounds(self, key):
         return np.array(self.actors[key]["actor"].GetBounds())
 
-    # camera -------------------------------------------------------------------------------
+    def M(self, key):
+        return np.asarray(self.actors[key]["actor"].user_matrix, float)
+
+    def shown(self, key):
+        return bool(self.actors[key]["actor"].GetVisibility())
+
+    @staticmethod
+    def look_target(d, role):
+        rgb, op = d["rgb"], d["op"]
+        muted = rgb * (1 - V.MUTE_AMOUNT) + np.asarray(V.MUTE_TOWARD) * V.MUTE_AMOUNT
+        if role in ("active", "mate", "show"):
+            return dict(rgb=rgb, op=op, ge=0.0, ae=1.0 if role == "active" else 0.0, cull=0.0)
+        if role == "ghost":
+            return dict(rgb=muted, op=min(op, V.GHOST_OPACITY), ge=1.0, ae=0.0, cull=1.0)
+        return dict(rgb=muted, op=op, ge=0.0, ae=0.0, cull=0.0)
+
+    def set_roles(self, roles: dict, n: int = 8, default: str = "fitted"):
+        """roles: {key: 'active' | 'mate' | 'show' | 'ghost'}; every other actor is 'fitted' (muted), and the
+        see-through items (walls, enclosures, qty-0 options) stay ghosted. Looks ease over n frames."""
+        for key, d in self.actors.items():
+            role = roles.get(key, default)
+            if d["see"] and role in ("fitted", "show"):
+                role = "ghost"
+            d["role"] = role
+            tgt = self.look_target(d, role)
+            cur = d["look"]
+            if any(np.any(np.abs(np.asarray(cur[f], float) - np.asarray(tgt[f], float)) > 1e-3) for f in tgt):
+                self.trans[key] = (dict(cur), tgt, 0, max(1, int(n)))
+            else:
+                self.trans.pop(key, None)
+
+    def tick(self):
+        for key in list(self.trans):
+            src, tgt, k, n = self.trans[key]
+            k += 1
+            x = ease(k / n)
+            self.actors[key]["look"] = {f: np.asarray(src[f], float) * (1 - x) + np.asarray(tgt[f], float) * x
+                                        for f in tgt}
+            self.apply_look(key)
+            if k >= n:
+                del self.trans[key]
+            else:
+                self.trans[key] = (src, tgt, k, n)
+
+    def eff_op(self, key):
+        d = self.actors[key]
+        return float(d["look"]["op"]) * d["fade"]
+
+    def apply_look(self, key):
+        d = self.actors[key]
+        a, lk = d["actor"], d["look"]
+        p = a.GetProperty()
+        p.SetColor(*[float(v) for v in lk["rgb"]])
+        p.SetOpacity(self.eff_op(key))
+        p.SetBackfaceCulling(bool(float(lk["cull"]) > 0.5))
+        on = bool(a.GetVisibility())
+        for kind, alpha in (("ghost", float(lk["ge"]) * V.GHOST_EDGE_OPACITY), ("active", float(lk["ae"]))):
+            alpha *= d["fade"]
+            e = self.edge_actor(key, kind) if (alpha > 0.02 and on) else self.edges.get(key, {}).get(kind)
+            if e is not None:
+                e.SetVisibility(on and alpha > 0.02)
+                e.GetProperty().SetOpacity(min(1.0, alpha))
+
+    def feature_edges(self, key):
+        if key not in self.fe:
+            m = self.actors[key]["mesh"]
+            try:
+                fe = m.clean().extract_feature_edges(feature_angle=35.0, boundary_edges=True, non_manifold_edges=False,
+                                                     feature_edges=True, manifold_edges=False)
+            except Exception:
+                fe = None
+            self.fe[key] = fe if fe is not None and fe.n_points else None
+        return self.fe[key]
+
+    def edge_actor(self, key, kind):
+        e = self.edges.setdefault(key, {})
+        if kind not in e:
+            fe = self.feature_edges(key)
+            if fe is None:
+                e[kind] = None
+            else:
+                col = V.GHOST_EDGE if kind == "ghost" else V.ACTIVE_EDGE
+                a = self.pl.add_mesh(fe, color=col, line_width=1.6 if kind == "ghost" else 3.4, lighting=False,
+                                     reset_camera=False)
+                a.user_matrix = self.actors[key]["actor"].user_matrix
+                a.SetVisibility(False)
+                self._clip(a, self.planes.get(key, ()))
+                e[kind] = a
+        return e[kind]
+
+    @staticmethod
+    def _clip(actor, planes):
+        import vtk
+        mp = actor.GetMapper()
+        mp.RemoveAllClippingPlanes()
+        for o, n in planes:
+            p = vtk.vtkPlane()
+            p.SetOrigin(*map(float, o))
+            p.SetNormal(*map(float, n))
+            mp.AddClippingPlane(p)
+
+    def cut(self, key, plane=None):
+        """Section plane (origin, normal; the normal's side is kept) on an actor and its edges, with the cut's
+        outline drawn in red; plane None removes it."""
+        d = self.actors[key]
+        if key in self.cutlines:
+            self.pl.remove_actor(self.cutlines.pop(key), render=False)
+        planes = [] if plane is None else [(np.asarray(plane[0], float), V.unit(plane[1]))]
+        for a in [d["actor"]] + [e for e in self.edges.get(key, {}).values() if e is not None]:
+            self._clip(a, planes)
+        if not planes:
+            self.planes.pop(key, None)
+            return
+        self.planes[key] = planes
+        mw = d["mesh"].copy()
+        mw.transform(self.M(key), inplace=True)
+        try:
+            sl = mw.slice(normal=planes[0][1], origin=planes[0][0])
+        except Exception:
+            sl = None
+        if sl is not None and sl.n_points:
+            la = self.pl.add_mesh(sl, color=V.SECTION_EDGE, line_width=4.5, lighting=False, reset_camera=False)
+            la.SetVisibility(self.shown(key))
+            self.cutlines[key] = la
+
+    def uncut_all(self):
+        for k in list(self.planes):
+            self.cut(k, None)
+
+    def marker(self, name, lo=None, hi=None, on=True):
+        """Orange outline box where the next subassembly goes (establishing shots)."""
+        if name not in self.markers and lo is not None:
+            b = self.pv.Box(bounds=(lo[0], hi[0], lo[1], hi[1], lo[2], hi[2])).extract_feature_edges()
+            self.markers[name] = self.pl.add_mesh(b, color=V.ACTIVE_EDGE, line_width=4.0, lighting=False,
+                                                  reset_camera=False)
+        if name in self.markers:
+            self.markers[name].SetVisibility(on)
+
+    # points and the scene for the metric -----------------------------------------------------------------
+    def pts(self, key):
+        if key not in self.pts_cache:
+            m = self.actors[key]["mesh"]
+            n = int(np.clip(m.area / 40.0, 300, 1500))
+            P, N, _ = V.sample_surface(m, n, seed=zlib.crc32(key.encode()) & 0x7FFFFFFF)
+            self.pts_cache[key] = (P, N)
+        return self.pts_cache[key]
+
+    def world(self, keys, local=None, Ms=None, planes=True):
+        """World points and normals of keys (their sample points, or `local` {key: (P, N)}), at their current
+        transforms or at Ms {key: M}; points on the removed side of a section plane are dropped."""
+        Ps, Ns = [], []
+        for k in keys:
+            P, N = local[k] if local is not None else self.pts(k)
+            if not len(P):
+                continue
+            Pw, Nw = V.apply(Ms[k] if Ms and k in Ms else self.M(k), P, N)
+            for o, n in (self.planes.get(k, ()) if planes else ()):
+                keep = (Pw - o) @ n >= -0.5
+                Pw, Nw = Pw[keep], Nw[keep]
+            Ps.append(Pw)
+            Ns.append(Nw)
+        if not Ps:
+            return np.zeros((0, 3)), np.zeros((0, 3))
+        return np.vstack(Ps), np.vstack(Ns)
+
+    def scene(self, force=(), near=None):
+        """{key: (M, planes)} of the shown actors that hide what is behind them (drawn above SEE_THROUGH_MAX),
+        plus `force`. near=(camera position, depth): skip actors wholly farther than that."""
+        st = {}
+        for key, d in self.actors.items():
+            if not d["actor"].GetVisibility():
+                continue
+            if key not in force and self.eff_op(key) <= V.SEE_THROUGH_MAX:
+                continue
+            if near is not None and key not in force:
+                b = d["actor"].GetBounds()
+                q = np.clip(near[0], [b[0], b[2], b[4]], [b[1], b[3], b[5]])
+                if np.linalg.norm(q - near[0]) > near[1]:
+                    continue
+            st[key] = (self.M(key), tuple(self.planes.get(key, ())))
+        return st
+
+    # camera -----------------------------------------------------------------------------------------
     def look(self, pos, focal):
-        self.cam = (np.array(pos, float), np.array(focal, float))
+        self.cam = (np.asarray(pos, float), np.asarray(focal, float))
+        self.shot = None
+
+    def use(self, shot):
+        self.shot = shot
+        self.cam = shot.pos_focal(self.aspect)
 
     def apply_cam(self):
         pos, focal = self.cam
         self.pl.camera_position = [tuple(pos), tuple(focal), (0, 0, 1)]
-        self.pl.camera.view_angle = 30.0
+        self.pl.camera.view_angle = V.VIEW_ANGLE
+        self.pl.renderer.ResetCameraClippingRange()
 
     def project(self, pt):
         ren = self.pl.renderer
@@ -843,27 +1064,81 @@ class Movie:
         x, y, _ = ren.GetDisplayPoint()
         return x, self.H - y
 
-    # frames -------------------------------------------------------------------------------
-    def frame(self, title="", section="", panel=None, total=None, tags=(), labels=(), caption="", card=None):
-        """Render one frame (or skip it in preview) and write it with its overlays."""
+    def tag_anchor(self, key):
+        """Screen point just above an actor's projected box (a tag there does not cover the part)."""
+        b = self.bounds(key)
+        xy = np.array([self.project((x, y, z)) for x in b[0:2] for y in b[2:4] for z in b[4:6]])
+        return float(xy[:, 0].mean()), float(xy[:, 1].min()) - 4 * self.s
+
+    # frames -------------------------------------------------------------------------------------------
+    def ctx(self, clear=False, **kw):
+        """What the next frames measure: act (keys), mates (keys), joint ({key: (P, N) local}), step, part,
+        phase, window (True while the joint is made)."""
+        self.meas = None if clear else dict(self.meas or {}, **kw)
+
+    def frame(self, title="", section="", panel=None, total=None, tags=(), labels=(), caption="", card=None,
+              legend=None, fade_from=None):
+        """Render one frame (or skip it in preview), overlay it, measure it and write it."""
         self.k += 1
+        self.tick()
         if (self.k - 1) % self.stride:
             return None
         if card is None:
             self.apply_cam()
-            self.pl.render()  # screenshot() alone can return the last image after actor changes
-            img = self.pl.screenshot(return_img=True)
+            if self.measure_only:
+                img = np.full((self.H, self.W, 3), 255, np.uint8)
+            else:
+                self.pl.render()  # screenshot() alone can return the last image after actor changes
+                img = self.pl.screenshot(return_img=True)
+                if fade_from is not None:
+                    src, x = fade_from
+                    img = (src.astype(float) * (1 - x) + img.astype(float) * x).round().astype(np.uint8)
+            self.last = img
         else:
             img = np.full((self.H, self.W, 3), 255, np.uint8)
-        img = self.overlay(img, title, section, panel, total, tags, labels, caption, card)
-        self.writer.append_data(img)
+        show_legend = (self.legend_on if legend is None else legend) and card is None
+        img, rects = self.overlay(img, title, section, panel, total, tags, labels, caption, card, show_legend)
+        if card is None:
+            self.measure(rects)
+        if self.writer is not None:
+            self.writer.append_data(img)
         return img
 
-    def overlay(self, img, title, section, panel, total, tags, labels, caption, card):
+    def measure(self, rects):
+        c = self.meas or {}
+        row = dict(frame=self.k, t=round((self.k - 1) / FPS, 3), section=self.section_name, step=c.get("step", ""),
+                   part=c.get("part", ""), phase=c.get("phase", ""), window=bool(c.get("window")), v_part=None,
+                   v_mate=None, n_part=0, n_mate=0, size=None,
+                   ghosts=sum(1 for d in self.actors.values() if d["role"] == "ghost" and not d["see"]
+                              and d["actor"].GetVisibility()),
+                   cuts=len(self.planes), az=None, el=None, dist=None)
+        if self.shot is not None:
+            row["az"], row["el"] = (round(v, 1) for v in self.shot.az_el())
+            row["dist"] = round(float(self.shot.d))
+        act = [k for k in c.get("act", ()) if self.shown(k)]
+        if act:
+            mates = [k for k in c.get("mates", ()) if self.shown(k)]
+            pos, focal = self.cam
+            AP = self.world(act)
+            joint = {k: v for k, v in (c.get("joint") or {}).items() if self.shown(k)}
+            JP = self.world(list(joint), joint) if joint else None
+            allp = np.vstack([AP[0]] + ([JP[0]] if JP is not None and len(JP[0]) else []))
+            dmax = float(np.linalg.norm(allp - pos, axis=1).max()) + 5.0 if len(allp) else 1e9
+            scene = self.scene(force=act + mates, near=(pos, dmax))
+            m = self.dv.measure(scene, act, act + mates, AP, JP, pos, focal, rects)
+            row.update(v_part=m["part"], v_mate=m["mate"], n_part=m["n_part"], n_mate=m["n_mate"],
+                       size=round(m["size"], 4))
+        self.log.append(row)
+
+    def overlay(self, img, title, section, panel, total, tags, labels, caption, card, legend):
+        """Text and boxes on the finished frame; returns the image and the boxes it drew (the metric treats them
+        as covering the geometry under them). Backgrounds are at least 96 % opaque, so text keeps its contrast
+        over translucent geometry."""
         from PIL import Image, ImageDraw
         im = Image.fromarray(img)
         d = ImageDraw.Draw(im, "RGBA")
-        W, H, s = self.W, self.H, self.H / 720
+        W, H, s = self.W, self.H, self.s
+        rects = []
         if card:
             y = H * 0.2
             for i, (ln, big) in enumerate(card):
@@ -889,39 +1164,46 @@ class Movie:
                     box[1] += dy
                     box[3] += dy
                 placed.append(box)
-                d.rounded_rectangle(tuple(box), 4 * s, fill=color + (225,), outline=(60, 60, 60, 255))
+                d.rounded_rectangle(tuple(box), 4 * s, fill=color + (248,), outline=(60, 60, 60, 255))
                 d.text((box[0] + 6 * s, box[1] + 2 * s), txt, fill=(20, 20, 20), font=self.f_bold)
-        for (pt, txt) in tags:
-            x, y = self.project(pt)
+                rects.append(tuple(box))
+        for (who, txt) in tags:
+            x, y = self.tag_anchor(who) if isinstance(who, str) else self.project(who)
             if 0 < x < W and 0 < y < H:
                 tw = d.textlength(txt, font=self.f_bold)
-                d.rectangle((x - tw / 2 - 5 * s, y - 20 * s, x + tw / 2 + 5 * s, y), fill=(255, 224, 138, 235),
-                            outline=(90, 90, 90, 255))
+                y = max(y, 92 * s)
+                box = (x - tw / 2 - 5 * s, y - 20 * s, x + tw / 2 + 5 * s, y)
+                d.rectangle(box, fill=(255, 224, 138, 250), outline=(90, 90, 90, 255))
                 d.text((x - tw / 2, y - 18 * s), txt, fill=(20, 20, 20), font=self.f_bold)
+                rects.append(box)
         if title:
             if d.textlength(title, font=self.f_title) > W - 28 * s:      # a long step title: cut it to the frame
                 while title and d.textlength(title + "...", font=self.f_title) > W - 28 * s:
                     title = title[:-1]
                 title = title.rstrip(" ,:;") + "..."
-            d.rectangle((0, 0, W, 40 * s), fill=(255, 255, 255, 235))
+            d.rectangle((0, 0, W, 40 * s), fill=(255, 255, 255, 250))
+            d.line((0, 40 * s, W, 40 * s), fill=(200, 200, 200, 255), width=max(1, int(s)))
             d.text((14 * s, 7 * s), title, fill=(20, 20, 20), font=self.f_title)
+            rects.append((0, 0, W, 41 * s))
             tt = d.textlength(title, font=self.f_title)
             if section and tt + d.textlength(section, font=self.f_text) + 50 * s < W:
                 tw = d.textlength(section, font=self.f_text)
                 d.text((W - tw - 14 * s, 12 * s), section, fill=(90, 90, 90), font=self.f_text)
         if caption:
-            d.rectangle((0, 42 * s, W, 68 * s), fill=(255, 250, 235, 235))
+            d.rectangle((0, 42 * s, W, 68 * s), fill=(255, 250, 235, 250))
             d.text((14 * s, 46 * s), caption, fill=(130, 70, 0), font=self.f_text)
+            rects.append((0, 42 * s, W, 68 * s))
         if panel:
             x0, y0, w = W - 470 * s, (74 if caption else 52) * s, 458 * s
             rows = panel["rows"]
             h = (30 + 19 * len(rows) + (22 if panel.get("foot") else 0)) * s
-            d.rounded_rectangle((x0, y0, x0 + w, y0 + h), 6 * s, fill=(255, 255, 255, 228), outline=(170, 170, 170, 255))
+            d.rounded_rectangle((x0, y0, x0 + w, y0 + h), 6 * s, fill=(255, 255, 255, 248), outline=(170, 170, 170, 255))
+            rects.append((x0, y0, x0 + w, y0 + h))
             d.text((x0 + 10 * s, y0 + 6 * s), panel["head"], fill=(40, 40, 40), font=self.f_bold)
             y = y0 + 28 * s
             for r in rows:
                 if r.get("hl"):
-                    d.rectangle((x0 + 3 * s, y - 1 * s, x0 + w - 3 * s, y + 17 * s), fill=(255, 224, 138, 200))
+                    d.rectangle((x0 + 3 * s, y - 1 * s, x0 + w - 3 * s, y + 17 * s), fill=(255, 224, 138, 255))
                 d.text((x0 + 10 * s, y), r["id"], fill=(20, 20, 20), font=self.f_bold)
                 pr = r.get("price", "")
                 tw = d.textlength(pr, font=self.f_small)
@@ -938,16 +1220,54 @@ class Movie:
                 d.text((x0 + 10 * s, y + 3 * s), panel["foot"], fill=(90, 90, 90), font=self.f_small)
         if total:
             tw = d.textlength(total, font=self.f_bold)
-            d.rounded_rectangle((W - tw - 26 * s, H - 64 * s, W - 10 * s, H - 36 * s), 5 * s, fill=(235, 245, 255, 235),
-                                outline=(120, 150, 190, 255))
+            box = (W - tw - 26 * s, H - 64 * s, W - 10 * s, H - 36 * s)
+            d.rounded_rectangle(box, 5 * s, fill=(235, 245, 255, 250), outline=(120, 150, 190, 255))
             d.text((W - tw - 18 * s, H - 60 * s), total, fill=(20, 40, 80), font=self.f_bold)
-        d.rectangle((0, H - 28 * s, W, H), fill=(255, 255, 255, 235))
+            rects.append(box)
+        if legend:
+            rects.append(self.legend(d))
+        d.rectangle((0, H - 28 * s, W, H), fill=(255, 255, 255, 250))
         d.text((14 * s, H - 23 * s), self.tag, fill=(80, 80, 80), font=self.f_small)
-        return np.asarray(im)
+        rects.append((0, H - 28 * s, W, H))
+        return np.asarray(im), rects
+
+    def legend(self, d):
+        """The transparency language, bottom left, the same in every frame that uses it."""
+        s, H = self.s, self.H
+        x, y0, y1 = 10 * s, H - 60 * s, H - 33 * s
+        sw = 15 * s
+        widths = [sw + 8 * s + d.textlength(t, font=self.f_small) + 14 * s for _, t in LEGEND]
+        box = (x, y0, x + sum(widths) + 8 * s, y1)
+        d.rounded_rectangle(box, 5 * s, fill=(255, 255, 255, 250), outline=(170, 170, 170, 255))
+        cx = x + 8 * s
+        cy = (y0 + y1) / 2
+        act = tuple(int(255 * v) for v in V.ACTIVE_EDGE)
+        sec = tuple(int(255 * v) for v in V.SECTION_EDGE)
+        gho = tuple(int(255 * v) for v in V.GHOST_EDGE)
+        for (kind, txt), w in zip(LEGEND, widths):
+            r = (cx, cy - 6 * s, cx + sw, cy + 6 * s)
+            if kind == "active":
+                d.rectangle(r, fill=(70, 110, 160, 255), outline=act + (255,), width=max(2, int(2.5 * s)))
+            elif kind == "mate":
+                d.rectangle(r, fill=(70, 110, 160, 255), outline=(40, 40, 40, 255))
+            elif kind == "fitted":
+                muted = tuple(int(255 * (c * (1 - V.MUTE_AMOUNT) + t * V.MUTE_AMOUNT))
+                              for c, t in zip((70 / 255, 110 / 255, 160 / 255), V.MUTE_TOWARD))
+                d.rectangle(r, fill=muted + (255,), outline=(150, 150, 150, 255))
+            elif kind == "ghost":
+                d.rectangle(r, fill=(70, 110, 160, int(255 * V.GHOST_OPACITY)), outline=gho + (255,))
+            else:
+                d.rectangle(r, fill=(235, 235, 235, 255))
+                d.line((cx, cy + 5 * s, cx + sw, cy - 5 * s), fill=sec + (255,), width=max(2, int(3 * s)))
+            d.text((cx + sw + 6 * s, cy - 7 * s), txt, fill=(30, 30, 30), font=self.f_small)
+            cx += w
+        return box
 
     def close(self):
-        self.writer.close()
+        if self.writer is not None:
+            self.writer.close()
         self.pl.close()
+        self.dv.pl.close()
 
 
 def callout_rows(ids_qty, bom, hl=()):
@@ -964,22 +1284,83 @@ def callout_rows(ids_qty, bom, hl=()):
     return rows, lo, hi
 
 
-def render(L: Layout, first_fail, preview: bool, out: Path):
-    pv = __import__("pyvista")
+def growth_moves(steps_doc, have) -> list:
+    """Per growth step, the moves the animation plays: [(step, [move])]; move = dict(cid, keys, d, base, own).
+    A part is animated once, by the first callout that lists it, except that a later callout with an insert
+    direction carries the parts earlier callouts of its step listed (the heated stage is built on its flange,
+    below the port, then raised in as one): those are put together at the carrier's start, then it moves."""
+    co = steps_doc["callouts"]
+    shown, out = set(), []
+    for s in steps_doc["steps"]:
+        ent = []
+        for p in s["parts"]:
+            c = co[p["callout"]]
+            d = p.get("insert") or c.get("insert")
+            names = [n for n in (p.get("cad_parts") or c.get("cad_parts") or []) if "g:" + n in have and n not in shown]
+            ent.append((p["callout"], names, None if not d else V.unit(d)))
+        moves, claimed = [], {}
+        carriers = {}
+        for i, (cid, names, d) in enumerate(ent):
+            if d is None:
+                continue
+            earlier = {n for j in range(i) for n in ent[j][1] if ent[j][2] is None}
+            car = [n for n in names if n in earlier]
+            if car:
+                carriers[i] = car
+        pre_done = set()
+        for i, (cid, names, d) in enumerate(ent):
+            own = [n for n in names if n not in claimed]
+            carried_by = next((j for j, car in carriers.items() if j > i and any(n in car for n in own)), None)
+            if carried_by is not None:
+                cj, cnames, cd = ent[carried_by]
+                base = -SWEEP * cd
+                if carried_by not in pre_done:        # the carrier's own parts first, where it starts from
+                    lead = [n for n in cnames if n not in claimed and n not in carriers[carried_by]]
+                    if lead:
+                        moves.append(dict(cid=cj, keys=["g:" + n for n in lead], d=None, base=base, own=lead))
+                        for n in lead:
+                            claimed[n] = cj
+                    pre_done.add(carried_by)
+                own = [n for n in own if n not in claimed]
+                if own:
+                    moves.append(dict(cid=cid, keys=["g:" + n for n in own], d=None, base=base, own=own))
+                    for n in own:
+                        claimed[n] = cid
+                continue
+            if i in carriers:
+                keys = list(names)
+                moves.append(dict(cid=cid, keys=["g:" + n for n in keys], d=d, base=np.zeros(3), own=keys, carrier=True))
+                for n in keys:
+                    claimed[n] = cid
+                continue
+            if own:
+                moves.append(dict(cid=cid, keys=["g:" + n for n in own], d=d, base=np.zeros(3), own=own))
+                for n in own:
+                    claimed[n] = cid
+        shown |= set(claimed)
+        out.append((s, moves))
+    return out
+
+
+def render(L: Layout, first_fail, preview: bool, out: Path, measure_only: bool = False, only=None,
+           parts: str = "ABC"):
+    import json
     import tempfile
+    pv = __import__("pyvista")
     bom = bom_lines()
     mod = module_totals(bom)
     share = shares(bom, mod)
     req = science_case()
-    steps_doc = __import__("json").loads((ROOT / "design/growth/build/steps.json").read_text())
+    steps_doc = json.loads((ROOT / "design/growth/build/steps.json").read_text())
     co = steps_doc["callouts"]
     cm = commit()
     tag = (f"Render, not a photo. Concept CAD at {cm} (growth, in-situ, mechanical, robotics models); "
            f"paths checked before rendering: motion_check.md")
     size = (640, 360) if preview else (1280, 720)
-    mv = Movie(L, size, preview, out, tag)
-    pl = mv.pl
+    mv = Movie(L, size, preview, out, tag, measure_only)
+    s_ = mv.s
     tmp = Path(tempfile.mkdtemp())
+    t_start = time.time()
 
     def pvm(shape, name, tol=0.1):
         f = tmp / f"{name}.stl"
@@ -997,8 +1378,6 @@ def render(L: Layout, first_fail, preview: bool, out: Path):
                    smooth=False)
     e = L.enclosure
     mv.add("enclosure", pv.Box(bounds=(e.lo[0], e.hi[0], e.lo[1], e.hi[1], e.lo[2], e.hi[2])), e.color, 0.10, smooth=False)
-    mv.add("enclosure_edges", pv.Box(bounds=(e.lo[0], e.hi[0], e.lo[1], e.hi[1], e.lo[2], e.hi[2])).extract_feature_edges(),
-           "#b07a3a", 1.0, smooth=False)
     r = L.riser
     mv.add("riser", pv.Box(bounds=(r.lo[0], r.hi[0], r.lo[1], r.hi[1], r.lo[2], r.hi[2])), r.color, 1.0, smooth=False)
     hotel = L.parts_tm["hotel_rack"].copy().apply_translation((250, 3200, L.P["bench_h"]))
@@ -1033,6 +1412,8 @@ def render(L: Layout, first_fail, preview: bool, out: Path):
         rparts["arm_" + ln] = R.link_meshes[ln]
     for n, m in rparts.items():
         mv.add("r:" + n, rob.pv_mesh(m), rob.COLORS.get(n, "#999999"), 1.0)
+    rkeys = ["r:" + n for n in rparts]
+    print(f"actors: {len(mv.actors)} ({time.time() - t_start:.0f} s)", flush=True)
 
     def robot_pose(f, lift=(0.0, 0.0, 0.0), arm_lift=0.0, carrier_world=None):
         arm, P = L.arm, L.P
@@ -1058,42 +1439,283 @@ def render(L: Layout, first_fail, preview: bool, out: Path):
             mv.set("r:carrier", M=carrier_world if carrier_world is not None else f.carrier_world)
 
     def robot_visible(v):
-        for n in rparts:
-            mv.set("r:" + n, visible=v)
+        for k in rkeys:
+            mv.set(k, visible=v)
 
-    def group(prefix, **kw):
-        for k in mv.actors:
-            if k.startswith(prefix):
-                mv.set(k, **kw)
+    def keys_of(*prefixes):
+        return [k for k in mv.actors if k.startswith(prefixes)]
 
-    view = np.array([-1170.0, -2300.0, 1250.0])
-    view /= np.linalg.norm(view)
+    # --- shots, joints, plans ---------------------------------------------------------------------------
+    def safe(panel=True):
+        x1 = mv.W - 486 * s_ if panel else mv.W - 16 * s_
+        return V.safe_ndc((16 * s_, 80 * s_, x1, mv.H - 68 * s_), mv.W, mv.H)
 
-    def frame_cam(keys, min_size=450.0, t=0.0, tilt=1.0, vdir=None):
-        bs = np.array([mv.bounds(k) for k in keys])
-        lo, hi = bs[:, 0::2].min(0), bs[:, 1::2].max(0)
-        ctr, sz = (lo + hi) / 2, max(float((hi - lo).max()), min_size)
-        a = math.radians(16.0 * math.sin(2 * math.pi * t / 32.0))
-        w = view if vdir is None else np.asarray(vdir, float) / np.linalg.norm(vdir)
-        v = np.array([w[0] * math.cos(a) - w[1] * math.sin(a), w[0] * math.sin(a) + w[1] * math.cos(a),
-                      w[2] * tilt])
-        v /= np.linalg.norm(v)
-        return ctr + v * sz * 2.4, ctr
+    def sphere(Ps, rmin=40.0):
+        P = np.vstack([p for p in Ps if len(p)])
+        lo, hi = P.min(0), P.max(0)
+        return (lo + hi) / 2, max(float(np.linalg.norm(hi - lo)) / 2, rmin)
 
-    def shift_right(cam, frac=0.2):
-        """Slide a view sideways (camera and focal point together) so the subject sits left of the cost panel."""
-        pos, foc = np.asarray(cam[0], float), np.asarray(cam[1], float)
-        r = np.cross(foc - pos, (0.0, 0.0, 1.0))
-        r *= frac * np.linalg.norm(foc - pos) / np.linalg.norm(r)
-        return pos + r, foc + r
+    def joint_of(keys, Ms):
+        act = {k: (mv.actors[k]["mesh"], Ms[k]) for k in keys}
+        inst = {k: (d["mesh"], mv.M(k)) for k, d in mv.actors.items()
+                if d["actor"].GetVisibility() and k not in act and not d["see"] and not k.startswith("r:")}
+        return V.joint_points(act, inst, seed=zlib.crc32(keys[0].encode()) & 0xFFFF)
 
-    def blend(c0, c1, x):
-        x = ease(x)
-        return c0[0] + (c1[0] - c0[0]) * x, c0[1] + (c1[1] - c0[1]) * x
+    def sample(keys, Ms, mates, joint, weight=1.0, extra=None, roles=None, cuts=None):
+        """The scene for planning: shown actors at their own opacity (no ghosting, no cuts), plus `extra`
+        {key: M} not shown yet, plus the active keys at Ms. With roles and cuts: as it will be drawn (ghosts
+        left out, cut actors and their joint points clipped)."""
+        scene = {}
+        cuts = cuts or {}
+        for k, d in mv.actors.items():
+            if d["actor"].GetVisibility() and not d["see"] and d["op"] > V.SEE_THROUGH_MAX and k not in keys:
+                scene[k] = (mv.M(k), ())
+        for k, M in (extra or {}).items():
+            if mv.actors[k]["op"] > V.SEE_THROUGH_MAX:
+                scene[k] = (M, ())
+        if roles is not None:
+            scene = {k: st for k, st in scene.items() if roles.get(k) != "ghost"}
+        for k in list(scene):
+            if k in cuts:
+                scene[k] = (scene[k][0], ((np.asarray(cuts[k][0], float), V.unit(cuts[k][1])),))
+        for k in keys:
+            scene[k] = (Ms[k], ())
+        AP = mv.world(keys, Ms=Ms, planes=False)
+        JP = None
+        if joint:
+            Ps, Ns = [], []
+            for k, (P, N) in joint.items():
+                Pw, Nw = V.apply(Ms[k] if k in Ms else mv.M(k), P, N)
+                if k in cuts:
+                    keep = (Pw - cuts[k][0]) @ V.unit(cuts[k][1]) >= -0.5
+                    Pw, Nw = Pw[keep], Nw[keep]
+                Ps.append(Pw)
+                Ns.append(Nw)
+            JP = (np.vstack(Ps), np.vstack(Ns)) if Ps else None
+        return V.Sample(scene, list(keys), AP, list(keys) + [k for k in mates if k in scene], JP, weight)
+
+    def predict(shot, keys, Ms_list, mates, joint, roles, cuts, rows=14):
+        """Lowest part and mate fractions over the poses, as the shot will be drawn (ghosts, cuts, the title,
+        BOM panel, legend and footer boxes)."""
+        pos, focal = shot.pos_focal(mv.aspect)
+        W, H = mv.W, mv.H
+        rects = [(0, 0, W, 41 * s_), (W - 470 * s_, 52 * s_, W - 12 * s_, (82 + 19 * rows) * s_),
+                 (0, H - 60 * s_, 0.62 * W, H), (0, H - 28 * s_, W, H)]
+        vp, vm = 1.0, None
+        for Ms in Ms_list:
+            smp = sample(keys, Ms, mates, joint, roles=roles, cuts=cuts)
+            m = mv.dv.measure(smp.scene, smp.act_keys, smp.joint_keys, smp.act_pts, smp.joint_pts, pos, focal, rects)
+            vp = min(vp, m["part"] if m["part"] is not None else 0.0)
+            if m["mate"] is not None:
+                vm = m["mate"] if vm is None else min(vm, m["mate"])
+        return vp, vm
+
+    def prune(samples, center, reach):
+        for smp in samples:
+            keep = {}
+            for k, st in smp.scene.items():
+                if k in smp.act_keys or k in smp.joint_keys:
+                    keep[k] = st
+                    continue
+                lo, hi = V.world_box(np.asarray(mv.actors[k]["mesh"].bounds, float), st[0])
+                if np.linalg.norm(np.clip(center, lo, hi) - center) <= reach:
+                    keep[k] = st
+            smp.scene = keep
+
+    def plan_shot(samples, center, radius, d_ins, panel=True, rmin=45.0, el_pref=30.0, elevations=None, fill=0.9):
+        radius = max(radius, rmin)
+        sf = safe(panel)
+        reach = V.frame(center, radius, (1.0, 0.0, 0.0), sf, mv.aspect, fill).d + 60.0
+        prune(samples, center, reach)
+        best, rows = V.plan(mv.dv, samples, center, radius, sf, mv.shot, d_ins, el_pref=el_pref, fill=fill,
+                            elevations=elevations or (-10.0, 15.0, 35.0, 60.0), zmin=150.0)
+        plan_shot.rows = rows
+        return best
+
+    enc_cache = {}
+
+    def enclosing(k, center):
+        """Share of six 56-degree views from `center` that the actor fills: 'center is inside it'."""
+        key = (k, tuple(np.round(center, 0)))
+        if key not in enc_cache:
+            st = {k: (mv.M(k), ())}
+            tot = 0.0
+            for u in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+                Z = mv.dv.depth(st, center, np.asarray(center, float) + np.asarray(u, float) * 100.0)
+                tot += float(np.isfinite(Z).mean())
+            enc_cache[key] = tot / 6.0
+        return enc_cache[key]
+
+    def assign(shot, keys, Ms_list, mates, joint):
+        """Roles and section cuts for a shot: each shown actor that hides the active part or its joint at any of
+        the poses in Ms_list is ghosted, or cut away by a plane through the part when it is a mate or
+        encloses it; see-through boxes that enclose the part are cut too (the enclosure)."""
+        pos, focal = shot.pos_focal(mv.aspect)
+        hide = {}
+        for Ms in Ms_list:
+            smp = sample(keys, Ms, mates, joint)
+            cand = [k for k in smp.scene if k not in keys]
+            nA = max(1, len(smp.act_pts[0]))
+            for k, n in mv.dv.occluders(smp.scene, cand, smp.act_pts, pos, focal).items():
+                hide[k] = max(hide.get(k, 0.0), n / nA)
+            if smp.joint_pts is not None and len(smp.joint_pts[0]):
+                nJ = len(smp.joint_pts[0])
+                for k, n in mv.dv.occluders(smp.scene, cand, smp.joint_pts, pos, focal).items():
+                    hide[k] = max(hide.get(k, 0.0), n / nJ)
+        c = mv.world(keys, Ms=Ms_list[0], planes=False)[0].mean(0)
+        nrm = c - pos
+        if abs(V.unit(nrm)[2]) < 0.8:
+            nrm[2] = 0.0
+        nrm = V.unit(nrm)
+        roles = {k: "mate" for k in mates if k in mv.actors}
+        roles.update({k: "active" for k in keys})
+        cuts = {}
+        for k, f in hide.items():
+            if k in mates:
+                if f >= 0.08:
+                    cuts[k] = (c, nrm)
+            elif f >= 0.15 and enclosing(k, c) >= 0.55:
+                cuts[k] = (c, nrm)
+                roles[k] = "fitted"
+            else:
+                roles[k] = "ghost"
+        for k, d in mv.actors.items():          # see-through enclosures around the part: cut open as well
+            if d["see"] and d["actor"].GetVisibility() and k not in cuts:
+                b = np.array(d["actor"].GetBounds())
+                if np.all(c > b[0::2]) and np.all(c < b[1::2]) and enclosing(k, c) >= 0.8:
+                    cuts[k] = (c, nrm)
+        return roles, cuts, hide
+
+    def apply_plan(roles, cuts, n):
+        mv.uncut_all()
+        mv.set_roles(roles, n=n)
+        for k, p in cuts.items():
+            mv.cut(k, p)
+
+    def cam_to(shot, frame_kw, secs=None, labels_fn=None):
+        """Eased move (smootherstep: no jerk at either end) to shot, or a short cross-fade when the turn is over
+        120 degrees (a cut is then clearer than a swing round the assembly)."""
+        cur = mv.shot
+        if cur is None:
+            mv.use(shot)
+            return 0
+        turn = V.angle_deg(cur.u, shot.u)
+        if turn > 120.0 and mv.last is not None:
+            src = mv.last
+            n = int(0.45 * FPS)
+            mv.use(shot)
+            for k in range(n):
+                mv.frame(**frame_kw, labels=labels_fn() if labels_fn else (), fade_from=(src, (k + 1) / n))
+            return n
+        n = max(2, int(round((secs or V.move_seconds(cur, shot)) * FPS)))
+        if (np.linalg.norm(np.asarray(cur.c) - np.asarray(shot.c)) < 1.0 and turn < 0.5
+                and abs(cur.d - shot.d) < 1.0 and secs is None):
+            return 0
+        for k in range(n):
+            mv.use(V.lerp_shot(cur, shot, (k + 1) / n))
+            mv.frame(**frame_kw, labels=labels_fn() if labels_fn else ())
+        return n
+
+    def biggest(keys):
+        return max(keys, key=lambda k: mv.actors[k]["mesh"].area)
+
+    plans = []   # one row per planned shot, for camera_plan.json
+
+    def note(kind, label, shot, hide=None, cuts=None):
+        az, el = shot.az_el()
+        plans.append(dict(kind=kind, label=label, az=round(az, 1), el=round(el, 1), dist_mm=round(float(shot.d)),
+                          center_mm=[round(float(v), 1) for v in shot.c],
+                          score={k: round(float(v), 3) for k, v in shot.info.items() if isinstance(v, (int, float))},
+                          ghosted=sorted(k for k, f in (hide or {}).items() if k not in (cuts or {})),
+                          cut=sorted(cuts or {})))
+
+    def play_move(mvd, frame_kw_fn, step_label, travel, secs):
+        """One part (or carried group) moving along its insertion path, or fading in, with its tag."""
+        keys, d, base = mvd["keys"], mvd["d"], np.asarray(mvd["base"], float)
+        n = max(6, int(round(secs * FPS)))
+        tagk = biggest(keys)
+        mv.ctx(act=keys, mates=list(mvd["mates"]), joint=mvd["joint"], step=step_label, part=mvd["cid"],
+               phase="insert" if d is not None else "place", window=False)
+        for k in range(n + 1):
+            x = ease(k / n)
+            for kk in keys:
+                if d is not None:
+                    mv.set(kk, visible=True, offset=tuple(base - (1 - x) * travel * d), fade=1.0)
+                else:
+                    mv.set(kk, visible=k > 0, offset=tuple(base), fade=x)
+            mv.ctx(window=(k / n) >= APPROACH)
+            mv.frame(**frame_kw_fn(mvd["cid"]), tags=[(tagk, mvd["cid"])])
+        mv.ctx(phase="seated", window=True)
+        for k in range(int(0.3 * FPS)):
+            mv.frame(**frame_kw_fn(mvd["cid"]), tags=[(tagk, mvd["cid"])])
+
+    def run_move(mvd, frame_kw_fn, step_label, step_shot=None, step_r=None, kind="move"):
+        """Joint, shot (the step's, or a planned close-up for a fastener or a small part), roles and cuts, camera,
+        then the move itself."""
+        keys = mvd["keys"]
+        Ms = {k: T(tuple(mvd["base"])) @ mv.actors[k]["home"] for k in keys}
+        if mvd.get("Ms") is not None:
+            Ms = mvd["Ms"]
+        mates, joint = joint_of(keys, Ms)
+        mvd["mates"], mvd["joint"] = mates, joint
+        AP = mv.world(keys, Ms=Ms, planes=False)[0]
+        size = float(np.linalg.norm(AP.max(0) - AP.min(0))) if len(AP) else 50.0
+        carrier = bool(mvd.get("carrier"))
+        travel = SWEEP if carrier or mvd["d"] is None else float(np.clip(4.0 * size, TRAVEL_MIN, SWEEP))
+        if mvd.get("travel"):
+            travel = mvd["travel"]
+        mvd["travel"] = travel
+        app = {k: T(tuple(np.asarray(mvd["base"], float) - (1 - APPROACH) * travel * (mvd["d"] if mvd["d"] is not None
+                                                                                       else np.zeros(3)))) @ mv.actors[k]["home"]
+               for k in keys} if mvd.get("Ms") is None else Ms
+        label = " ".join(co[mvd["cid"]]["label"].lower().split()[:6]) if mvd["cid"] in co else mvd["cid"]
+        small = step_r is not None and size < 0.55 * step_r
+        fast = any(w in label for w in FASTENER)
+        JPs = [V.apply(mv.M(k), joint[k][0]) if k not in keys else V.apply(Ms[k], joint[k][0]) for k in joint]
+        center, radius = sphere([AP] + JPs)
+        poses = [Ms, app]
+        tries = []                       # shots to try in order: the step's view, or the close view already up
+        cur = mv.shot
+        if step_shot is not None and not (small or fast):
+            tries.append(step_shot)
+        if (cur is not None and cur.info.get("kind") == "close" and np.linalg.norm(cur.c - center) < 0.35 * cur.d
+                and 0.5 < max(radius, 45.0) / max(cur.info.get("r", 1.0), 1.0) < 2.0):
+            tries.append(cur)                                    # the next fastener may be in the same close view
+        shot = None
+        for sh in tries:
+            roles, cuts, hide = assign(sh, keys, poses, mates, joint)
+            vp, vm = predict(sh, keys, poses, mates, joint, roles, cuts)
+            if vp >= V.TARGET_PART + 0.05 and (vm is None or vm >= V.TARGET_MATE + 0.02):
+                shot = sh
+                break
+        if shot is None:                 # plan a close view; of the best few by score, the first that is on target
+            smp = [sample(keys, Ms, mates, joint, 1.0), sample(keys, app, mates, joint, 0.5)]
+            plan_shot(smp, center, radius, mvd["d"], rmin=45.0)
+            best = None
+            for sh in plan_shot.rows[:4]:
+                r_, c_, h_ = assign(sh, keys, poses, mates, joint)
+                vp, vm = predict(sh, keys, poses, mates, joint, r_, c_)
+                ok = vp >= V.TARGET_PART + 0.05 and (vm is None or vm >= V.TARGET_MATE + 0.02)
+                key = (ok, min(vp, 1.0) + (vm if vm is not None else 1.0) + 0.3 * sh.info["score"])
+                if best is None or key > best[0]:
+                    best = (key, sh, r_, c_, h_)
+                if ok:
+                    break
+            _, shot, roles, cuts, hide = best
+            shot.info.update(kind="close", r=max(radius, 45.0))
+            note("close-up", f"{step_label} {mvd['cid']} {label}", shot, hide, cuts)
+        plans.append(dict(kind=kind, label=f"{step_label} {mvd['cid']}", parts=[k.split(":", 1)[1] for k in keys],
+                          mates=sorted(mates), ghosted=sorted(k for k, r in roles.items() if r == "ghost"),
+                          cut=sorted(cuts), shot=shot.info.get("kind", "step"),
+                          hidden_by={k: round(float(v), 3) for k, v in sorted(hide.items(), key=lambda kv: -kv[1])[:8]}))
+        n = V.move_seconds(mv.shot, shot) if mv.shot is not None else 0.6
+        apply_plan(roles, cuts, max(6, int(n * FPS)))
+        mv.ctx(act=keys, mates=list(mates), joint=joint, step=step_label, part=mvd["cid"], phase="camera", window=False)
+        cam_to(shot, frame_kw_fn(mvd["cid"]))
+        play_move(mvd, frame_kw_fn, step_label, travel, 0.55 if size < 250 else 0.8)
+        return shot
 
     stills = {}
-    t_sec = lambda: mv.k / FPS  # noqa: E731
-    gkeys = ["g:" + n for n in L.gparts]
 
     # --- title card ------------------------------------------------------------------------
     for _ in range(int(2.5 * FPS)):
@@ -1102,119 +1724,216 @@ def render(L: Layout, first_fail, preview: bool, out: Path):
                        ("A. The growth module, built in its 19 checked steps", 0),
                        ("B. The cell: in-situ camera, at-line station, options, panel and gas cabinet, UR12e on a MiR250", 0),
                        ("C. The whole instrument, exploded by subsystem, with parts costs", 0),
+                       ("Each step is filmed from the view that shows the part and what it fits to best; parts in", 0),
+                       ("front of it go see-through and enclosing parts are cut open (key, bottom left).", 0),
                        (f"Concept at commit {cm}. Render, not a photo. Prices: bom/bom.csv (mostly estimates).", 0)])
 
+    # --- opening: the finished cell (establishing shot) ----------------------------------------
+    floor = mv.bounds("room:floor")
+    room_lo = np.array([floor[0], floor[2], 0.0])
+    room_hi = np.array([floor[1], floor[3], L.wall_h])
+    room_c = (room_lo + room_hi) / 2
+    room_r = 0.5 * float(np.linalg.norm((room_hi - room_lo)[:2])) * 0.86
+
+    def est(az=235.0, el=34.0):
+        return V.frame(room_c, room_r, V.direction(az, el), safe(False), mv.aspect, fill=0.98)
+
+    f0 = L.frames[0]
+    src = None
+    inroom = [k for k in mv.actors if not (k.startswith("x:") and L.items[k.split(":")[1]]["where"] != "room")]
+    if "A" in parts:
+        mv.section_name = "opening"
+        for k in inroom:
+            mv.set(k, visible=True)
+        robot_pose(f0)
+        mv.set_roles({}, n=1, default="show")
+        mv.legend_on = True
+        n_op = int(3.2 * FPS)
+        for k in range(n_op):
+            sh = est(235.0 + 14.0 * k / n_op, 34.0)
+            mv.use(sh)
+            mv.frame("The finished cell: what this video assembles", "integrated concept",
+                     caption="Growth module, in-situ camera, at-line station, panel, gas cabinet, UR12e on a MiR250. "
+                             "Key to the transparency, bottom left")
+        src = mv.last
+        for k in mv.actors:
+            mv.set(k, visible=(k == "room:floor"), offset=(0, 0, 0), fade=1.0)
+        mv.marker("x", on=False)
+
     # --- Part A: growth module, step by step ------------------------------------------------
+    mv.section_name = "A"
+    gkeys = ["g:" + n for n in L.gparts]
+    allg = np.array([mv.bounds(k) for k in gkeys])
+    g_lo, g_hi = allg[:, 0::2].min(0), allg[:, 1::2].max(0)
+    g_c, g_r = (g_lo + g_hi) / 2, 0.5 * float(np.linalg.norm(g_hi - g_lo))
+
+    def context(u):
+        az, el = V.az_el(u)
+        return V.frame(g_c, g_r, V.direction(az, min(max(el, 22.0), 45.0)), safe(True), mv.aspect, fill=0.95)
+
     fitted_lo = fitted_hi = 0.0
-    see_through = {8, 12}
-    cell = set(getattr(__import__("growth_render") if "growth_render" in sys.modules else None, "CELL", set())) or {
-        "cell_cross", "gate_adapter", "gate_valve", "gate_valve_gate", "viewport_flange", "viewport_glass",
-        "cooling_coil", "top_reducer", "top_nipple", "top_blank", "stage_flange", "inlet_adapter", "exhaust_adapter",
-        "tube_seal", "cell_stand"}
-    shown = []
-    mv.look(*frame_cam(["g:frame"], t=0))
     nsteps = len(steps_doc["steps"])
-    for s in steps_doc["steps"]:
-        new = []
-        for p in s["parts"]:
-            c = co[p["callout"]]
-            d = p.get("insert") or c.get("insert")
-            for n in (p.get("cad_parts") or c.get("cad_parts") or []):
-                if "g:" + n in mv.actors:
-                    new.append((p["callout"], n, d))
+    moves_by_step = growth_moves(steps_doc, set(mv.actors))
+    first = True
+    for s, moves in moves_by_step:
         ids = [(p["callout"], co[p["callout"]]["bom_id"], co[p["callout"]]["label"], float(p["qty"])) for p in s["parts"]]
         rows, slo, shi = callout_rows(ids, bom)
         title = f"A. Growth module, step {s['n']} of {nsteps}: {s['title']}"
         sect = "design/growth/build/steps.json"
-        cap = "Cell drawn see-through for this step" if s["n"] in see_through else ""
-        for n in cell:
-            if "g:" + n in mv.actors and s["n"] in see_through:
-                mv.set("g:" + n, opacity=0.22)
-        cam0 = mv.cam
-        cam1 = frame_cam(["g:" + n for _, n, _ in new] or ["g:frame"], t=t_sec(),
-                         min_size=450.0 if new else 1500.0)
-        total_txt = lambda lo, hi: f"Fitted so far: {money(lo)} to {money(hi)}"  # noqa: E731
-        nhead = int(0.6 * FPS)
-        for k in range(nhead):
-            mv.look(*blend(cam0, cam1, (k + 1) / nhead))
-            mv.frame(title, sect, dict(head=f"Step {s['n']} BOM callouts (bom/bom.csv)",
-                                       rows=rows), total_txt(fitted_lo, fitted_hi), caption=cap)
-        nmove = int(0.55 * FPS)
-        for cid, n, d in new:
-            key = "g:" + n
-            hl_rows, _, _ = callout_rows(ids, bom, hl=(cid,))
-            for k in range(nmove + 1):
-                x = ease(k / nmove)
-                if d:
-                    off = tuple(-(1 - x) * SWEEP * c for c in d)
-                    mv.set(key, visible=True, offset=off)
-                else:
-                    base = L.gparts[n]["opacity"]
-                    mv.set(key, visible=k > 0, offset=(0, 0, 0), opacity=base * x if k < nmove else base)
-                b = mv.bounds(key)
-                mv.look(*frame_cam(["g:" + m for _, m, _ in new], t=t_sec(), min_size=450.0))
-                mv.look(*blend(cam1, mv.cam, 0.0))
-                mv.frame(title, sect, dict(head=f"Step {s['n']} BOM callouts (bom/bom.csv)",
-                                           rows=hl_rows), total_txt(fitted_lo, fitted_hi),
-                         tags=[(((b[0] + b[1]) / 2, (b[2] + b[3]) / 2, b[5] + 10), cid)], caption=cap)
-            if s["n"] in see_through and n in cell:
-                mv.set(key, opacity=0.22)
-            shown.append(n)
+        step_label = f"A{s['n']}"
+        if "A" not in parts or (only and s["n"] not in only):
+            for m in moves:
+                for k in m["keys"]:
+                    mv.set(k, visible=True, offset=(0, 0, 0), fade=1.0)
+            fitted_lo, fitted_hi = fitted_lo + slo, fitted_hi + shi
+            continue
+
+        def fkw(cid=None, lo=None, hi=None):
+            lo_ = fitted_lo if lo is None else lo
+            hi_ = fitted_hi if hi is None else hi
+            return dict(title=title, section=sect,
+                        panel=dict(head=f"Step {s['n']} BOM callouts (bom/bom.csv)",
+                                   rows=callout_rows(ids, bom, hl=(cid,) if cid else ())[0]),
+                        total=f"Fitted so far: {money(lo_)} to {money(hi_)}")
+
+        if not moves:      # nothing drawn in this step (leak check, spares): hold on the whole module
+            mv.ctx(clear=True)
+            mv.ctx(step=step_label, phase="no CAD part")
+            sh = context(mv.shot.u if mv.shot is not None else V.direction(240, 30))
+            cam_to(sh, fkw())
+            fitted_lo, fitted_hi = fitted_lo + slo, fitted_hi + shi
+            for k in range(int(1.6 * FPS)):
+                mv.frame(**fkw())
+            continue
+        t_step = time.time()
+        # the step's shot: the view that best shows its biggest moves and their joints, all of the step's
+        # parts in place
+        for m in moves:
+            m["Ms0"] = {k: T(tuple(m["base"])) @ mv.actors[k]["home"] for k in m["keys"]}
+        Pst = [mv.world(m["keys"], Ms=m["Ms0"], planes=False)[0] for m in moves]
+        st_c, st_r = sphere(Pst, rmin=60.0)
+        extra = {k: M for m in moves for k, M in m["Ms0"].items()}
+        reps = sorted(moves, key=lambda m: -sum(mv.actors[k]["mesh"].area for k in m["keys"]))[:3]
+        smp = []
+        for m in reps:
+            mates, joint = joint_of(m["keys"], m["Ms0"])
+            smp.append(sample(m["keys"], m["Ms0"], mates, joint, 1.0,
+                              extra={k: M for k, M in extra.items() if k not in m["keys"]}))
+        dmain = next((m["d"] for m in reps if m["d"] is not None), None)
+        step_shot = plan_shot(smp, st_c, st_r, dmain, rmin=60.0)
+        step_shot.info.update(kind="step", r=st_r)
+        note("step", step_label, step_shot)
+        if first:
+            ctx0 = context(step_shot.u)
+            mv.use(ctx0)
+            mv.ctx(clear=True)
+            mv.ctx(step=step_label, phase="establishing")
+            if src is not None:
+                n = int(0.6 * FPS)
+                for k in range(n):
+                    mv.frame(**fkw(), fade_from=(src, (k + 1) / n))
+            first = False
+        for m in moves:
+            run_move(m, fkw, step_label, step_shot=step_shot, step_r=st_r)
         fitted_lo, fitted_hi = fitted_lo + slo, fitted_hi + shi
-        nhold = int((0.5 if new else 1.6) * FPS)
-        for k in range(nhold):
-            mv.frame(title, sect, dict(head=f"Step {s['n']} BOM callouts (bom/bom.csv)",
-                                       rows=rows), total_txt(fitted_lo, fitted_hi), caption=cap,
-                     tags=[(((mv.bounds('g:' + n)[0] + mv.bounds('g:' + n)[1]) / 2,
-                             (mv.bounds('g:' + n)[2] + mv.bounds('g:' + n)[3]) / 2, mv.bounds('g:' + n)[5] + 10), cid)
-                           for cid, n, _ in new])
-        if s["n"] in see_through:
-            for n in cell:
-                if "g:" + n in mv.actors and n in shown:
-                    mv.set("g:" + n, opacity=L.gparts[n]["opacity"])
+        # pull back: where the step's parts sit in the module
+        allk = [k for m in moves for k in m["keys"]]
+        mates_all = sorted({k for m in moves for k in m.get("mates", {})} - set(allk))
+        joint_all = {}
+        for m in moves:
+            for k, v in (m.get("joint") or {}).items():
+                if k in joint_all:
+                    joint_all[k] = (np.vstack([joint_all[k][0], v[0]]), np.vstack([joint_all[k][1], v[1]]))
+                else:
+                    joint_all[k] = v
+        cx = context(step_shot.u)
+        roles, cuts, hide = assign(cx, allk, [{k: mv.M(k) for k in allk}], mates_all, joint_all)
+        apply_plan(roles, cuts, max(6, int(V.move_seconds(mv.shot, cx) * FPS)))
+        mv.ctx(act=allk, mates=mates_all, joint=joint_all, step=step_label, part="all", phase="pull back", window=False)
+        cam_to(cx, fkw())
+        mv.ctx(phase="context")
+        for k in range(int(0.6 * FPS)):
+            mv.frame(**fkw())
+        mv.uncut_all()
+        print(f"step {s['n']}: {len(moves)} moves, frame {mv.k}, {time.time() - t_step:.0f} s "
+              f"(depth renders {mv.dv.renders})", flush=True)
     glo, ghi = mod.get("growth", (0, 0))
-    cam0 = mv.cam
-    cam1 = frame_cam(gkeys, t=t_sec(), min_size=1500.0)
-    for k in range(int(2.4 * FPS)):
-        mv.look(*blend(cam0, cam1, (k + 1) / (1.2 * FPS)))
-        img = mv.frame("A. Growth module assembled: 19 steps", "design/growth",
-                       dict(head="Growth module", rows=[
-                           dict(id="BOM", text="all lines with qty > 0", price=krange(glo, ghi)),
-                           dict(id="Steps", text="fitted in the 19 steps",
-                                price=f"{money(fitted_lo)}-{money(fitted_hi)}")],
-                           foot="Gases, spares, tools and services are BOM lines without a build step."),
-                       f"Growth module parts: {krange(glo, ghi)}")
-        if img is not None and k > 1.4 * FPS:
-            stills["still_growth.png"] = img
+    if "A" in parts:
+        mv.set_roles({k: "show" for k in gkeys}, n=10)
+        mv.ctx(clear=True)
+        mv.ctx(step="A", phase="assembled")
+        cx = context(mv.shot.u if mv.shot is not None else V.direction(240, 30))
+        cam_to(cx, dict(title="A. Growth module assembled: 19 steps", section="design/growth"))
+        for k in range(int(2.0 * FPS)):
+            img = mv.frame("A. Growth module assembled: 19 steps", "design/growth",
+                           dict(head="Growth module", rows=[
+                               dict(id="BOM", text="all lines with qty > 0", price=krange(glo, ghi)),
+                               dict(id="Steps", text="fitted in the 19 steps",
+                                    price=f"{money(fitted_lo)}-{money(fitted_hi)}")],
+                               foot="Gases, spares, tools and services are BOM lines without a build step."),
+                           f"Growth module parts: {krange(glo, ghi)}")
+            if img is not None and k > 1.0 * FPS:
+                stills["still_growth.png"] = img
+    if "B" not in parts:
+        mv.close()
+        return stills, mv, plans
 
     # --- Part B: the cell ----------------------------------------------------------------------
-    room_keys = [k for k in mv.actors if k.startswith(("room:", "st:", "hotel_rack", "fid:"))]
+    mv.section_name = "B"
+    room_keys = keys_of("room:", "st:", "hotel_rack", "fid:")
     for k in room_keys:
-        mv.set(k, visible=True, opacity=0.0)
-    for n in ("o:", "m:", "riser"):
-        group(n, visible=False)
-    for k in [k for k in mv.actors if k.startswith("st:encl_")]:
+        mv.set(k, visible=True, fade=0.0)
+    for k in keys_of("o:", "m:", "riser", "x:", "st:encl_"):
         mv.set(k, visible=False)
-    f0 = L.frames[0]
     robot_pose(f0)
     robot_visible(False)
     mv.set("r:carrier", visible=True)
-    cam0 = mv.cam
-    cam_room = (np.array([3500 - 5200, 2500 - 6900, 6400.0]), np.array([3300.0, 2700.0, 500.0]))
+    mv.uncut_all()
+    mv.legend_on = True
+
+    def home_box(keys):
+        bs = [V.world_box(np.asarray(mv.actors[k]["mesh"].bounds, float), mv.actors[k]["home"]) for k in keys]
+        return np.min([b[0] for b in bs], 0), np.max([b[1] for b in bs], 0)
+
+    mv.set_roles({k: "show" for k in gkeys}, n=12)
+    mv.ctx(clear=True)
+    mv.ctx(step="B0", phase="establishing")
+    E = est()
+    cam0 = mv.shot or E
     nb = int(3.0 * FPS)
+    mv.marker("growth", g_lo - 40, g_hi + 40, on=True)
+    btitle = "B. The cell: the growth module in its ventilated enclosure"
+    bcap = "Room, benches and station shapes: robotics task placeholders (rooms differ: IF-08)"
     for k in range(nb):
         x = (k + 1) / nb
-        mv.look(*blend(cam0, cam_room, x))
+        mv.use(V.lerp_shot(cam0, E, x))
         for kk in room_keys:
-            a = mv.actors[kk]
-            mv.set(kk, opacity=a["op"] * ease(x * 1.5))
-        mv.set("enclosure", visible=True, opacity=0.10 * ease(x))
-        mv.set("enclosure_edges", visible=x > 0.4)
-        mv.frame("B. The cell: growth module in its ventilated enclosure", "design/robotics cell layout",
-                 caption="Room, benches and station shapes: robotics task placeholders (rooms differ: IF-08)")
+            if not kk.startswith("st:encl_"):
+                mv.set(kk, fade=ease(min(1.0, x * 1.5)))
+        mv.set("enclosure", visible=True, fade=ease(x))
+        mv.frame(btitle, "design/robotics cell layout", caption=bcap,
+                 labels=[(((g_lo[0] + g_hi[0]) / 2, (g_lo[1] + g_hi[1]) / 2, g_hi[2] + 150), "Growth module", (255, 224, 138))])
+    for k in range(int(0.8 * FPS)):
+        mv.frame(btitle, "design/robotics cell layout", caption=bcap,
+                 labels=[(((g_lo[0] + g_hi[0]) / 2, (g_lo[1] + g_hi[1]) / 2, g_hi[2] + 150), "Growth module", (255, 224, 138))])
+    mv.marker("growth", on=False)
+
+    def establish(name, keys, title, sect, caption, label, panel=None, total=None):
+        """Wide shot of the whole cell with an orange box where the next subassembly goes."""
+        lo, hi = home_box(keys)
+        mv.uncut_all()
+        mv.set_roles({}, n=10)
+        mv.ctx(clear=True)
+        mv.ctx(step=name, phase="establishing")
+        mv.marker(name, lo - 30, hi + 30, on=True)
+        lab = lambda: [(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, hi[2] + 160), label, (255, 224, 138))]  # noqa: E731
+        kw = dict(title=title, section=sect, caption=caption, panel=panel, total=total)
+        cam_to(est(), kw, labels_fn=lab)
+        for k in range(int(1.0 * FPS)):
+            mv.frame(**kw, labels=lab())
+        mv.marker(name, on=False)
+
     # in-situ camera train: shelf, BA2 base and PH6, post, then the train, each dropped in
-    ocam = shift_right(frame_cam(["g:cell_cross", "g:viewport_flange", "o:camera", "o:base_cam"], min_size=700.0,
-                                 t=0.0, vdir=(0.70, -0.20, 0.75)))   # from the east, above: the train runs north
     drawn = {}
     for n, d in L.opt.items():
         for bid in ids_of(d.get("bom", "")):
@@ -1235,35 +1954,24 @@ def render(L: Layout, first_fail, preview: bool, out: Path):
     otitle = "B. In-situ: side camera at the growth cell's viewport"
     opanel = dict(head="In-situ camera train (bom/bom.csv, parts drawn)", rows=rows)
     ototal = f"Shown: {money(olo)} to {money(ohi)}"
-    cam0 = mv.cam
-    for k in range(int(0.8 * FPS)):
-        mv.look(*blend(cam0, ocam, (k + 1) / (0.8 * FPS)))
-        mv.frame(otitle, "design/in-situ", opanel, ototal, caption=ocap)
-    okeys = [k for k in mv.actors if k.startswith("o:")]
+    okeys = keys_of("o:")
     base_keys = [k for k in okeys if k[2:] in ("base_cam", "post_holder_cam", "base_screw_cam")
                  or k[2:].startswith("deck_screw_cam")]
     train_keys = [k for k in okeys if k not in base_keys and k not in ("o:optics_shelf", "o:post_cam")]
-    stages = ([(["o:optics_shelf"], f"The camera's BA2 overhangs the deck's edge: a drawn {SHELF_T:.1f} mm shelf "
-                                    f"carries it (interface item, no BOM line yet)")] if L.shelf else []) + [
-        (base_keys, "BA2 base and PH6 post holder (C17, C16), two 1/4-20 cap screws (C25) into the "
-                    + ("shelf" if L.shelf else "deck")),
-        (["o:post_cam"], f"TR6 post (C8), {L.post_meta['ph_top'] - L.post_meta['post_bottom']:.0f} mm into the PH6"),
-        (train_keys, ocap)]
-
-    def cam_label():
-        b = mv.bounds("o:camera")
-        return [(((b[0] + b[1]) / 2, (b[2] + b[3]) / 2, b[5] + 20), "C2 camera", (255, 224, 138))]
-
-    no = int(1.1 * FPS)
-    for keys, cap in stages:
-        for k in range(no + 1):
-            x = ease(k / no)
-            for kk in keys:
-                mv.set(kk, visible=True, offset=(0, 0, (1 - x) * OPTICS_DROP))
-            mv.frame(otitle, "design/in-situ", opanel, ototal, caption=cap,
-                     labels=cam_label() if keys is train_keys else ())
-    for k in range(int(0.6 * FPS)):
-        mv.frame(otitle, "design/in-situ", opanel, ototal, caption=ocap, labels=cam_label())
+    stages = ([("shelf", ["o:optics_shelf"], f"The camera's BA2 overhangs the deck's edge: a drawn {SHELF_T:.1f} mm shelf "
+                                             f"carries it (interface item, no BOM line yet)")] if L.shelf else []) + [
+        ("C17 C16 C25", base_keys, "BA2 base and PH6 post holder (C17, C16), two 1/4-20 cap screws (C25) into the "
+                                   + ("shelf" if L.shelf else "deck")),
+        ("C8", ["o:post_cam"], f"TR6 post (C8), {L.post_meta['ph_top'] - L.post_meta['post_bottom']:.0f} mm into the PH6"),
+        ("C2", train_keys, ocap)]
+    if "B" in parts:
+        establish("optics", okeys, otitle, "design/in-situ", ocap, "In-situ camera train goes here", opanel, ototal)
+        for cid, keys, cap in stages:
+            mvd = dict(cid=cid, keys=keys, d=np.array([0.0, 0.0, -1.0]), base=np.zeros(3), travel=OPTICS_DROP)
+            run_move(mvd, lambda c=None, cap=cap: dict(title=otitle, section="design/in-situ", panel=opanel,
+                                                        total=ototal, caption=cap), "B-optics", kind="move")
+        for k in range(int(0.5 * FPS)):
+            mv.frame(otitle, "design/in-situ", opanel, ototal, caption=ocap)
     # mechanical at-line station
     m_ids = []
     for n, d in L.mparts.items():
@@ -1272,156 +1980,205 @@ def render(L: Layout, first_fail, preview: bool, out: Path):
                 m_ids.append((bid, bid, bom[bid]["item"], num(bom[bid]["qty"])))
     rows_m, mlo_s, mhi_s = callout_rows(m_ids[:12], bom)
     mlo, mhi = mod.get("mechanical", (0, 0))
-    tb = mv.bounds("st:isolation_table")
-    ho = np.array(L.sts["mechanical"].handoff, float)
-    mcam = (ho + np.array([1100.0, 1500.0, 950.0]), ho + np.array([0.0, -40.0, 60.0]))
-    cam0 = mv.cam
-    for k in range(int(1.2 * FPS)):
-        mv.look(*blend(cam0, mcam, (k + 1) / (1.2 * FPS)))
-        mv.frame("B. Mechanical testing: at-line indentation station", "design/mechanical",
-                 dict(head="At-line station (bom/bom.csv)", rows=rows_m,
-                      foot=f"First 12 of {len(m_ids)} lines in the model" if len(m_ids) > 12 else None),
-                 f"Mechanical module: {krange(mlo, mhi)}",
-                 caption=f"Placeholder riser {L.riser_h:.0f} mm puts the seat at the robot's hand-off height")
-    for keys, dz in ((["riser"], MECH_DROP), ([k for k in mv.actors if k.startswith("m:")], MECH_DROP)):
-        for k in range(int(1.0 * FPS) + 1):
-            x = ease(k / (1.0 * FPS))
-            for kk in keys:
-                mv.set(kk, visible=True, offset=(0, 0, (1 - x) * dz))
-            mv.frame("B. Mechanical testing: at-line indentation station", "design/mechanical",
-                     dict(head="At-line station (bom/bom.csv)", rows=rows_m,
-                          foot=f"First 12 of {len(m_ids)} lines in the model" if len(m_ids) > 12 else None),
-                     f"Mechanical module: {krange(mlo, mhi)}",
-                     caption=f"Placeholder riser {L.riser_h:.0f} mm puts the seat at the robot's hand-off height")
-    for k in range(int(0.8 * FPS)):
-        for kk in [kk for kk in mv.actors if kk.startswith("st:encl_")]:
-            mv.set(kk, visible=True, opacity=0.18 * ease((k + 1) / (0.8 * FPS)))
-        mv.frame("B. Mechanical testing: enclosure panels on", "design/mechanical", None,
-                 f"Mechanical module: {krange(mlo, mhi)}")
+    mtitle = "B. Mechanical testing: at-line indentation station"
+    mpanel = dict(head="At-line station (bom/bom.csv)", rows=rows_m,
+                  foot=f"First 12 of {len(m_ids)} lines in the model" if len(m_ids) > 12 else None)
+    mtotal = f"Mechanical module: {krange(mlo, mhi)}"
+    mcap = f"Placeholder riser {L.riser_h:.0f} mm puts the seat at the robot's hand-off height"
+    mkeys = keys_of("m:")
+    encl = keys_of("st:encl_")
+    if "B" in parts:
+        establish("mech", ["riser"] + mkeys, mtitle, "design/mechanical", mcap, "At-line station goes here", mpanel, mtotal)
+        for cid, keys in (("riser", ["riser"]), ("M station", mkeys)):
+            mvd = dict(cid=cid, keys=keys, d=np.array([0.0, 0.0, -1.0]), base=np.zeros(3), travel=MECH_DROP)
+            run_move(mvd, lambda c=None: dict(title=mtitle, section="design/mechanical", panel=mpanel, total=mtotal,
+                                              caption=mcap), "B-mech")
+        mv.ctx(clear=True)
+        mv.ctx(step="B-mech", phase="enclosure panels")
+        for k in range(int(0.8 * FPS)):
+            for kk in encl:
+                mv.set(kk, visible=True, fade=ease((k + 1) / (0.8 * FPS)))
+            mv.frame("B. Mechanical testing: enclosure panels on (see-through)", "design/mechanical", None, mtotal)
+
     # room items: the commercial options beside the at-line station, then the panel and the gas cabinet
     def item_labels(its, lift=0.0):
-        out = []
+        out_ = []
         for it in its:
-            ks = [k for k in mv.actors if k.startswith(f"x:{it}:")]
+            ks = keys_of(f"x:{it}:")
             bs = np.array([mv.bounds(k) for k in ks])
             lo, hi = bs[:, 0::2].min(0), bs[:, 1::2].max(0)
             col = (230, 230, 230) if L.items[it]["kind"] == "option" else (250, 215, 215)
-            out.append((((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, min(hi[2], 2000.0) + 80 + lift), L.items[it]["short"],
-                        col))
-        return out
+            out_.append((((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, min(hi[2], 2000.0) + 80 + lift), L.items[it]["short"],
+                         col))
+        return out_
 
-    def bring_in(its, title, sect, panel, total, caption, secs=1.4):
-        keys = {it: [k for k in mv.actors if k.startswith(f"x:{it}:")] for it in its}
-        allk = [k for ks in keys.values() for k in ks]
-        cam0 = mv.cam
-        cam1 = shift_right(frame_cam(allk, min_size=1800.0, t=t_sec(), tilt=0.8), 0.15)
-        for k in range(int(1.0 * FPS)):
-            mv.look(*blend(cam0, cam1, (k + 1) / (1.0 * FPS)))
-            mv.frame(title, sect, panel, total, caption=caption)
-        n = int(secs * FPS)
-        for k in range(n + 1):
-            x = ease(k / n)
-            for it, ks in keys.items():
-                d = L.items[it]
-                for kk in ks:
-                    mv.set(kk, visible=True, offset=tuple((1 - x) * d["drop"] * np.array(d["path"], float)))
-            mv.frame(title, sect, panel, total, caption=caption, labels=item_labels(its))
-        for k in range(int(1.4 * FPS)):
-            mv.frame(title, sect, panel, total, caption=caption, labels=item_labels(its))
+    def bring_in(its, title, sect, panel, total, caption):
+        for it in its:
+            d = L.items[it]
+            keys = keys_of(f"x:{it}:")
+            establish(it, keys, title, sect, caption, d["short"] + " goes here", panel, total)
+            mvd = dict(cid=d["short"], keys=keys, d=-np.asarray(d["path"], float), base=np.zeros(3), travel=d["drop"])
+            run_move(mvd, lambda c=None: dict(title=title, section=sect, panel=panel, total=total, caption=caption),
+                     f"B-{it}")
+            for k in range(int(0.6 * FPS)):
+                mv.frame(title, sect, panel, total, caption=caption, labels=item_labels([it]))
 
     opt_rows = []
     for bid, it in (("M90", "g200x"), ("M91", "dma850")):
-        r = bom.get(bid)
-        if r:
-            opt_rows.append(dict(id=bid, text=f"{r['item']} (qty {num(r['qty']):g})",
-                                 price=krange(num(r["unit_low_usd"]), num(r["unit_high_usd"]))))
+        r_ = bom.get(bid)
+        if r_:
+            opt_rows.append(dict(id=bid, text=f"{r_['item']} (qty {num(r_['qty']):g})",
+                                 price=krange(num(r_["unit_low_usd"]), num(r_["unit_high_usd"]))))
     cl = L.clearance
     in_room = [it for it in ("g200x", "dma850") if L.items[it]["where"] == "room"]
     away = [L.items[it]["short"].split(" (")[0] for it in ("g200x", "dma850") if it not in in_room]
-    if in_room:
-        bring_in(in_room, "B. Options beside the at-line station, not in the baseline", "cad/library (reconstructions)",
-                 dict(head="Commercial options (bom/bom.csv, qty 0)", rows=opt_rows,
-                      foot="Unit prices; qty 0, so neither is in the baseline parts total"),
-                 f"Mechanical module: {krange(mlo, mhi)}",
-                 f"Option, qty 0 (drawn see-through), {min(cl[it]['d'] for it in in_room):.0f} mm or more from the robot"
-                 + (f". {' and '.join(away)}: no clear floor in this 7 x 5 m room, shown in Part C (IF-08)"
-                    if away else ""))
     s_ids = [(bid, bid, bom[bid]["item"], num(bom[bid]["qty"])) for bid in ("E817", "SF22", "SF23") if bid in bom]
     rows_s, _, _ = callout_rows(s_ids, bom)
     slo_, shi_ = mod.get("safety", (0, 0))
-    bring_in(["panel", "cabinet"], "B. Safety: control panel and gas cabinet", "design/safety",
-             dict(head="Safety and control (bom/bom.csv)", rows=rows_s,
-                  foot="Panel: library reconstructions only, no vendor CAD"),
-             f"Safety module: {krange(slo_, shi_)}",
-             f"Panel working space clear; 1179F {cl['cabinet']['d']:.0f} mm from the robot (keep-out "
-             f"{rob.P['gas_cabinet_margin']:.0f}). Room: the robotics task's 7 x 5 m placeholder (IF-08)")
-    # robot
-    r_ids = [(r["id"], r["id"], r["item"], num(r["qty"])) for r in bom.values()
-             if r["module"] == "robotics" and num(r["qty"]) > 0]
+    if "B" in parts:
+        if in_room:
+            bring_in(in_room, "B. Options beside the at-line station, not in the baseline", "cad/library (reconstructions)",
+                     dict(head="Commercial options (bom/bom.csv, qty 0)", rows=opt_rows,
+                          foot="Unit prices; qty 0, so neither is in the baseline parts total"),
+                     f"Mechanical module: {krange(mlo, mhi)}",
+                     f"Option, qty 0 (drawn see-through), {min(cl[it]['d'] for it in in_room):.0f} mm or more from the robot"
+                     + (f". {' and '.join(away)}: no clear floor in this 7 x 5 m room, shown in Part C (IF-08)"
+                        if away else ""))
+        bring_in(["panel", "cabinet"], "B. Safety: control panel and gas cabinet", "design/safety",
+                 dict(head="Safety and control (bom/bom.csv)", rows=rows_s,
+                      foot="Panel: library reconstructions only, no vendor CAD"),
+                 f"Safety module: {krange(slo_, shi_)}",
+                 f"Panel working space clear; 1179F {cl['cabinet']['d']:.0f} mm from the robot (keep-out "
+                 f"{rob.P['gas_cabinet_margin']:.0f}). Room: the robotics task's 7 x 5 m placeholder (IF-08)")
+    else:
+        for k in keys_of("x:", "o:", "m:", "riser", "st:encl_"):
+            if not (k.startswith("x:") and L.items[k.split(":")[1]]["where"] != "room"):
+                mv.set(k, visible=True, offset=(0, 0, 0), fade=1.0)
+    # robot: lowered onto the floor at its first pose, then the planned sample path
+    r_ids = [(r_["id"], r_["id"], r_["item"], num(r_["qty"])) for r_ in bom.values()
+             if r_["module"] == "robotics" and num(r_["qty"]) > 0]
     rows_r, _, _ = callout_rows(r_ids, bom)
     rlo, rhi = mod.get("robotics", (0, 0))
-    cam0 = mv.cam
-    t_rb = f0.t_robot[:3, 3]
-    rcam = (np.array([t_rb[0] - 2600, t_rb[1] - 3200, 2600.0]), np.array([t_rb[0] - 300, t_rb[1] + 300, 600.0]))
-    for k in range(int(2.4 * FPS)):
-        x = (k + 1) / (1.0 * FPS)
-        mv.look(*blend(cam0, rcam, x))
-        robot_pose(f0, lift=(0, 0, (1 - ease(x)) * 600))
-        robot_visible(True)
-        mv.frame("B. Robotics: UR12e arm on a MiR250 base, Hand-E gripper, wrist camera", "design/robotics",
-                 dict(head="Robotics (bom/bom.csv)", rows=rows_r), f"Robotics module: {krange(rlo, rhi)}",
-                 caption=f"R1 (arm and base) is a quote placeholder, {share['R1']:.0f} % of the parts total; robotics "
-                         f"{share['robotics']:.0f} %. The arm and base are general-purpose equipment")
-    # the planned sample path, up to the drive that leads to the first failure
-    end = len(L.frames)
-    if first_fail is not None:
-        j = first_fail
-        while j > 0 and not (L.frames[j].phase == "drive" and L.frames[j - 1].phase != "drive"):
-            j -= 1
-        end = j
-    sub = list(range(0, end, 3))
-    focus = np.array([t_rb[0], t_rb[1], 600.0])
-    cam0 = mv.cam
-    fails_cap = (f"Path stops here: the robot's place at the next station is not clear of the integrated "
-                 f"geometry (frame {first_fail}; motion_check.md)") if first_fail is not None else ""
-    growth_wait = "Growth run (carrier transfer from the tray into the cell is not designed yet: IF-02; time not to scale)"
-    for idx, i in enumerate(sub):
-        f = L.frames[i]
-        tr = f.t_robot[:3, 3]
-        focus = 0.9 * focus + 0.1 * np.array([tr[0], tr[1], 700.0])
-        tgt = (focus + np.array([-2900.0, -3700.0, 2900.0]), focus.copy())
-        mv.look(*blend(cam0, tgt, min(1.0, (idx + 1) / 24)))
-        cw = f.carrier_world
-        if f.station == "growth" and f.phase == "wait":
-            cw = rob.carrier_tf(L.sts["growth"].handoff, L.sts["growth"].carrier_yaw)
-        robot_pose(f, carrier_world=cw)
-        caption = growth_wait if (f.station == "growth" and f.phase == "wait") else (f.caption or "Driving")
-        img = mv.frame("B. One sample's path, as the robotics task planned it", f"frame {i} of {len(L.frames)}",
-                       None, f"Robotics module: {krange(rlo, rhi)}", caption=caption)
-        # fingers open at the growth tray (the robotics model's own test; the real Hand-E pair opens to 34 mm)
-        if img is not None and f.station == "growth" and f.phase == "arm" and f.carrier_in_hand is False \
-                and f.opening > rob.P["grip_gap"] + 1.0 and "still_cell.png" not in stills:
-            stills["still_cell.png"] = img
-    last = L.frames[sub[-1]] if sub else f0
-    if fails_cap:
-        for k in range(int(2.0 * FPS)):
-            mv.frame("B. One sample's path, as the robotics task planned it", "", None,
-                     f"Robotics module: {krange(rlo, rhi)}", caption=fails_cap)
+    rtitle = "B. Robotics: UR12e arm on a MiR250 base, Hand-E gripper, wrist camera"
+    rpanel = dict(head="Robotics (bom/bom.csv)", rows=rows_r)
+    rtotal = f"Robotics module: {krange(rlo, rhi)}"
+    rcap = (f"R1 (arm and base) is a quote placeholder, {share['R1']:.0f} % of the parts total; robotics "
+            f"{share['robotics']:.0f} %. The arm and base are general-purpose equipment")
+    ee = ["r:gripper", "r:finger_0", "r:finger_1", "r:carrier", "r:camera", "r:bracket"]
+    last = f0
+    if "B" in parts:
+        robot_pose(f0)
+        establish("robot", [k for k in rkeys if k != "r:carrier"], rtitle, "design/robotics", rcap,
+                  "UR12e on a MiR250 goes here", rpanel, rtotal)
+        Ms = {k: mv.M(k) for k in rkeys}
+        up = {k: T((0, 0, 0.4 * 600.0)) @ M for k, M in Ms.items()}
+        base_keys_r = [k for k in rkeys if k != "r:carrier"]
+        mates, joint = joint_of(base_keys_r, Ms)
+        rc, rr = sphere([mv.world(base_keys_r, Ms=Ms, planes=False)[0]])
+        shot = plan_shot([sample(base_keys_r, Ms, mates, joint, 1.0), sample(base_keys_r, up, mates, joint, 0.5)],
+                         rc, rr, (0, 0, -1.0), rmin=300.0)
+        note("close-up", "B-robot lowered in", shot)
+        roles, cuts, hide = assign(shot, base_keys_r, [Ms, up], mates, joint)
+        apply_plan(roles, cuts, 10)
+        mv.ctx(act=base_keys_r, mates=list(mates), joint=joint, step="B-robot", part="R1", phase="camera", window=False)
+        rkw = dict(title=rtitle, section="design/robotics", panel=rpanel, total=rtotal, caption=rcap)
+        cam_to(shot, rkw)
+        n = int(1.2 * FPS)
+        for k in range(n + 1):
+            x = ease(k / n)
+            robot_pose(f0, lift=(0, 0, (1 - x) * 600))
+            robot_visible(k > 0)
+            mv.ctx(phase="insert", window=(k / n) >= APPROACH)
+            mv.frame(**rkw)
+        mv.ctx(phase="seated", window=True)
+        for k in range(int(0.8 * FPS)):
+            mv.frame(**rkw)
+        # the planned sample path, up to the drive that leads to the first failure; the camera re-plans every
+        # 2 s of path for the best view of the gripper and carrier, and glides between those views
+        end = len(L.frames)
+        if first_fail is not None:
+            j = first_fail
+            while j > 0 and not (L.frames[j].phase == "drive" and L.frames[j - 1].phase != "drive"):
+                j -= 1
+            end = j
+        sub = list(range(0, end, 3))
+        fails_cap = (f"Path stops here: the robot's place at the next station is not clear of the integrated "
+                     f"geometry (frame {first_fail}; motion_check.md)") if first_fail is not None else ""
+        growth_wait = "Growth run (carrier transfer from the tray into the cell is not designed yet: IF-02; time not to scale)"
+        keyf = list(range(0, len(sub), 16)) + ([len(sub) - 1] if sub and (len(sub) - 1) % 16 else [])
+        kshots, kroles = {}, {}
+        mv.uncut_all()
+        for j in keyf:
+            f = L.frames[sub[j]]
+            cw = f.carrier_world
+            if f.station == "growth" and f.phase == "wait":
+                cw = rob.carrier_tf(L.sts["growth"].handoff, L.sts["growth"].carrier_yaw)
+            robot_pose(f, carrier_world=cw)
+            Ms = {k: mv.M(k) for k in ee}
+            P = mv.world(ee, Ms=Ms, planes=False)[0]
+            c, rad = sphere([P])
+            smp = [sample(ee, Ms, {}, None, 1.0)]
+            sh = plan_shot(smp, c, rad, None, panel=False, rmin=650.0, el_pref=32.0, elevations=(15.0, 35.0, 55.0))
+            kshots[j] = sh
+            roles, cuts, hide = assign(sh, ee, [Ms], {}, None)
+            roles.update({k: "show" for k in rkeys if k not in ee})
+            kroles[j] = roles
+            note("path", f"B-path frame {sub[j]}", sh, hide, cuts)
+        robot_pose(f0)
+        cur = None
+        for idx, i in enumerate(sub):
+            f = L.frames[i]
+            j0 = max(j for j in keyf if j <= idx)
+            j1 = min((j for j in keyf if j > idx), default=j0)
+            tgt = kshots[j0] if j1 == j0 else V.lerp_shot(kshots[j0], kshots[j1], (idx - j0) / (j1 - j0), eased=False)
+            if idx in kroles:
+                mv.set_roles(kroles[idx], n=10)
+            cur = tgt if cur is None else V.lerp_shot(cur, tgt, 0.12, eased=False)
+            mv.use(V.lerp_shot(mv.shot, cur, min(1.0, (idx + 1) / 20), eased=False) if idx < 20 else cur)
+            cw = f.carrier_world
+            if f.station == "growth" and f.phase == "wait":
+                cw = rob.carrier_tf(L.sts["growth"].handoff, L.sts["growth"].carrier_yaw)
+            robot_pose(f, carrier_world=cw)
+            caption = growth_wait if (f.station == "growth" and f.phase == "wait") else (f.caption or "Driving")
+            mv.ctx(act=ee, mates=[], joint=None, step="B-path", part="gripper and carrier", phase=f.phase, window=False)
+            img = mv.frame("B. One sample's path, as the robotics task planned it", f"frame {i} of {len(L.frames)}",
+                           None, rtotal, caption=caption)
+            if img is not None and f.station == "growth" and f.phase == "arm" and f.carrier_in_hand is False \
+                    and f.opening > rob.P["grip_gap"] + 1.0 and "still_cell.png" not in stills:
+                stills["still_cell.png"] = img
+        last = L.frames[sub[-1]] if sub else f0
+        if fails_cap:
+            for k in range(int(2.0 * FPS)):
+                mv.frame("B. One sample's path, as the robotics task planned it", "", None, rtotal, caption=fails_cap)
+    if "C" not in parts:
+        mv.close()
+        return stills, mv, plans
 
     # --- Part C: exploded view of the whole instrument -----------------------------------------
+    mv.section_name = "C"
+    mv.uncut_all()
+    mv.ctx(clear=True)
+    mv.ctx(step="C", phase="exploded")
+    mv.legend_on = False
+    mv.set_roles({}, n=10, default="show")
     slo, shi = mod.get("safety", (0, 0))
     clo, chi = mod.get("control", (0, 0))
     tot_lo = sum(v[0] for v in mod.values())
     tot_hi = sum(v[1] for v in mod.values())
     gc = L.G2R[:3, 3]
     ctr = np.array([3400.0, 2600.0, 700.0])
-    cam0 = mv.cam
 
     def orbit(a_deg, dist=9200.0, el=0.58):
         a = math.radians(a_deg)
         v = np.array([math.cos(a), math.sin(a), el])
         v /= np.linalg.norm(v)
-        return ctr + v * dist, ctr
+        return V.Shot(ctr, v, dist, (0.0, 0.0))
+
+    def opt_labels():
+        """The options' labels where they stand now (item_labels follows the explode offsets)."""
+        its = ("g200x", "dma850")
+        return [(q[0], q[1] + (": outside the room, no clear floor" if L.items[it]["where"] != "room" else ""), q[2])
+                for it, q in zip(its, item_labels(list(its)))]
 
     lab_pts = lambda x: [  # noqa: E731
         ((gc[0] - 700, gc[1] - 100, 1900 + 300 * x), f"Growth module {krange(glo, ghi)}", (252, 228, 190)),
@@ -1432,28 +2189,21 @@ def render(L: Layout, first_fail, preview: bool, out: Path):
         ("cabinet", f"Safety {krange(slo, shi)}", (250, 215, 215)),
         ("panel", f"Control and panel {krange(clo, chi)}", (235, 235, 235)))] + opt_labels()
 
-    def opt_labels():
-        """The options' labels where they stand now (item_labels follows the explode offsets)."""
-        its = ("g200x", "dma850")
-        return [(q[0], q[1] + (": outside the room, no clear floor" if L.items[it]["where"] != "room" else ""), q[2])
-                for it, q in zip(its, item_labels(list(its)))]
-
     def explode(x):
         for n, d in L.gparts.items():
             ex = np.array(d.get("explode", (0, 0, 0)), float)
             mv.set("g:" + n, offset=tuple(ex * 1.6 * x + np.array([0, 0, 260 * x])))
-        for kk in [k for k in mv.actors if k.startswith("o:")]:
+        for kk in keys_of("o:"):
             mv.set(kk, offset=(0, 500 * x, 900 * x))
-        for kk in [k for k in mv.actors if k.startswith("m:")]:
+        for kk in keys_of("m:"):
             mv.set(kk, offset=(0, 0, 700 * x))
         mv.set("riser", offset=(0, 0, 350 * x))
         for it, off in (("g200x", (0, 0, 600)), ("dma850", (0, 0, 600)), ("panel", (0, -500, 300)), ("cabinet", (0, -600, 0))):
-            for kk in [k for k in mv.actors if k.startswith(f"x:{it}:")]:
+            for kk in keys_of(f"x:{it}:"):
                 mv.set(kk, offset=tuple(x * np.array(off, float)))
-        mv.set("enclosure", opacity=0.10 * (1 - x))
-        mv.set("enclosure_edges", visible=x < 0.5)
-        for kk in [k for k in mv.actors if k.startswith("st:encl_")]:
-            mv.set(kk, opacity=0.18 * (1 - x))
+        mv.set("enclosure", fade=1 - x)
+        for kk in keys_of("st:encl_"):
+            mv.set(kk, fade=1 - x)
         robot_pose(last, lift=(0, 0, 0), arm_lift=700 * x)
         mv.set("r:top_module", M=T((0, 0, 300 * x)) @ last.t_robot)
         mv.set("r:transport_pod", M=T((0, 0, 380 * x)) @ last.t_robot)
@@ -1469,20 +2219,21 @@ def render(L: Layout, first_fail, preview: bool, out: Path):
         dict(id="All", text="Baseline parts total", price=krange(tot_lo, tot_hi), hl=True)])
     nC = int(3.5 * FPS)
     outside = [k for k in mv.actors if k.startswith("x:") and L.items[k.split(":")[1]]["where"] != "room"]
+    cam0 = mv.shot or orbit(a0)
     for k in range(int(1.5 * FPS)):
-        mv.look(*blend(cam0, orbit(a0), (k + 1) / (1.5 * FPS)))
+        mv.use(V.lerp_shot(cam0, orbit(a0), (k + 1) / (1.5 * FPS)))
         for kk in outside:
-            mv.set(kk, visible=True, opacity=mv.actors[kk]["op"] * ease((k + 1) / (1.5 * FPS)))
+            mv.set(kk, visible=True, fade=ease((k + 1) / (1.5 * FPS)))
         mv.frame("C. The whole instrument", "", head, f"Baseline parts: {krange(tot_lo, tot_hi)}",
                  labels=opt_labels() if outside else ())
     for k in range(nC + 1):
         x = ease(k / nC)
         explode(x)
-        mv.look(*orbit(a0 + 40 * k / nC))
+        mv.use(orbit(a0 + 40 * k / nC))
         mv.frame("C. Exploded by subsystem", "", None, f"Baseline parts: {krange(tot_lo, tot_hi)}",
                  labels=lab_pts(x))
     for k in range(int(2.5 * FPS)):
-        mv.look(*orbit(a0 + 40 + 12 * k / (2.5 * FPS)))
+        mv.use(orbit(a0 + 40 + 12 * k / (2.5 * FPS)))
         img = mv.frame("C. Exploded by subsystem", "", None, f"Baseline parts: {krange(tot_lo, tot_hi)}",
                        labels=lab_pts(1.0))
         if img is not None and k == int(1.2 * FPS):
@@ -1490,7 +2241,7 @@ def render(L: Layout, first_fail, preview: bool, out: Path):
     for k in range(nC + 1):
         x = 1 - ease(k / nC)
         explode(x)
-        mv.look(*orbit(a0 + 52 + 30 * k / nC))
+        mv.use(orbit(a0 + 52 + 30 * k / nC))
         mv.frame("C. Collapsed: the integrated concept", "", None, f"Baseline parts: {krange(tot_lo, tot_hi)}",
                  labels=lab_pts(x) if x > 0.3 else ())
     # --- end card ----------------------------------------------------------------------------------
@@ -1528,37 +2279,152 @@ def render(L: Layout, first_fail, preview: bool, out: Path):
                      "Details: docs/interfaces.md, docs/overview.md.", 0),
                     (f"Render, not a photo. Concept CAD at {cm}. Nothing here is built, ordered or approved.", 0)])
     mv.close()
-    return stills
+    return stills, mv, plans
+
+
+# ---------------------------------------------------------------------------------------------
+# The visibility table: per step and per move, over the frames in which the joint is made
+# ---------------------------------------------------------------------------------------------
+JUSTIFY = {}   # (step, part) -> why a move below target is accepted; filled after review of the table
+
+
+def visibility_report(log: list, plans: list, out: Path, preview: bool) -> dict:
+    import json
+    from collections import OrderedDict
+    fields = ["frame", "t", "section", "step", "part", "phase", "window", "v_part", "v_mate", "n_part", "n_mate", "size",
+              "ghosts", "cuts", "az", "el", "dist"]
+    with open(out / "visibility_frames.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields)
+        w.writeheader()
+        for r in log:
+            w.writerow({k: (f"{r[k]:.3f}" if isinstance(r.get(k), float) else r.get(k)) for k in fields})
+    (out / "camera_plan.json").write_text(json.dumps(plans, indent=1) + "\n")
+    groups = OrderedDict()
+    for r in log:
+        if r["window"] and r["v_part"] is not None:
+            groups.setdefault((r["step"], r["part"]), []).append(r)
+
+    def stats(vals):
+        v = [x for x in vals if x is not None]
+        if not v:
+            return None, None, None
+        return min(v), float(np.median(v)), sum(1 for x in v if x is not None) and v
+
+    rows, by_step = [], OrderedDict()
+    for (step, part), rs in groups.items():
+        vp = [r["v_part"] for r in rs]
+        vm = [r["v_mate"] for r in rs if r["v_mate"] is not None]
+        ok_p = min(vp) >= V.TARGET_PART - 1e-9
+        ok_m = (min(vm) >= V.TARGET_MATE - 1e-9) if vm else True
+        row = dict(step=step, part=part, frames=len(rs), p_min=min(vp), p_med=float(np.median(vp)),
+                   m_min=min(vm) if vm else None, m_med=float(np.median(vm)) if vm else None,
+                   p_share=sum(v >= V.TARGET_PART for v in vp) / len(vp),
+                   m_share=(sum(v >= V.TARGET_MATE for v in vm) / len(vm)) if vm else None,
+                   ghosts=max(r["ghosts"] for r in rs), cuts=max(r["cuts"] for r in rs), ok=ok_p and ok_m,
+                   why=JUSTIFY.get((step, part), ""))
+        rows.append(row)
+        by_step.setdefault(step, []).append(row)
+    pct = lambda v: "n/a" if v is None else f"{100 * v:.0f} %"  # noqa: E731
+    md = ["# Visibility of each assembly step", "",
+          f"Generated by [`animate_assembly.py`](../animate_assembly.py) at {commit()}"
+          + (" (preview: every 6th frame)" if preview else "") + "; do not edit. Method: "
+          "[`visibility.py`](../visibility.py) and the cad-and-visualization skill, section 5.", "",
+          f"For every rendered frame the depth pass counts the share of the active part's surface samples that are on "
+          f"screen, outside the text boxes and not behind anything drawn above {100 * V.SEE_THROUGH_MAX:.0f} % opacity "
+          f"(the part's own self-hidden side does not count), and the same for its mating features: the surface of the "
+          f"part and of each mate (an already-fitted part within {V.MATE_GAP:g} mm of it when seated) within "
+          f"{V.JOINT_ZONE:g} mm of the other side. The table covers the frames in which the joint is made (the last "
+          f"{100 * (1 - APPROACH):.0f} % of each approach and the seated hold). Targets (issue 41): part at least "
+          f"{100 * V.TARGET_PART:.0f} %, mating features at least {100 * V.TARGET_MATE:.0f} %, in every such frame. "
+          f"Every frame is in [`visibility_frames.csv`](visibility_frames.csv); the planned shots, their scores and the "
+          f"parts ghosted or cut for each are in [`camera_plan.json`](camera_plan.json).", ""]
+    n_ok = sum(r["ok"] for r in rows)
+    md += [f"**{n_ok} of {len(rows)} moves meet both targets in every joint frame; "
+           f"{sum(1 for r in rows if not r['ok'] and r['why'])} more are below target with a reason given; "
+           f"{sum(1 for r in rows if not r['ok'] and not r['why'])} are below target without one.**", "",
+           "## Per step", "", "| Step | Moves | Joint frames | Part, lowest | Part, median | Mates, lowest | Mates, median | Moves on target |",
+           "|---|---|---|---|---|---|---|---|"]
+    for step, rs in by_step.items():
+        pm = [r["p_min"] for r in rs]
+        mm = [r["m_min"] for r in rs if r["m_min"] is not None]
+        pmed = [r["p_med"] for r in rs]
+        mmed = [r["m_med"] for r in rs if r["m_med"] is not None]
+        md.append(f"| {step} | {len(rs)} | {sum(r['frames'] for r in rs)} | {pct(min(pm))} | {pct(float(np.median(pmed)))} | "
+                  f"{pct(min(mm) if mm else None)} | {pct(float(np.median(mmed)) if mmed else None)} | "
+                  f"{sum(r['ok'] for r in rs)} of {len(rs)} |")
+    md += ["", "## Per move", "", "| Step | Callout | Joint frames | Part, lowest | Part, median | Mates, lowest | "
+           "Mates, median | Ghosted | Cut | Result |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        res = "on target" if r["ok"] else ("below: " + r["why"] if r["why"] else "**below target**")
+        md.append(f"| {r['step']} | {r['part']} | {r['frames']} | {pct(r['p_min'])} | {pct(r['p_med'])} | {pct(r['m_min'])} | "
+                  f"{pct(r['m_med'])} | {r['ghosts']} | {r['cuts']} | {res} |")
+    path = [r for r in log if r["step"] == "B-path" and r["v_part"] is not None]
+    if path:
+        vp = [r["v_part"] for r in path]
+        md += ["", f"Robot path (no joint; for information): gripper and carrier visible {pct(min(vp))} at the lowest, "
+                   f"{pct(float(np.median(vp)))} median over {len(vp)} frames."]
+    allw = [r for r in log if r["window"] and r["v_part"] is not None]
+    if allw:
+        vp = [r["v_part"] for r in allw]
+        vm = [r["v_mate"] for r in allw if r["v_mate"] is not None]
+        md += ["", f"Over all {len(allw)} joint frames: part {pct(float(np.median(vp)))} median, "
+                   f"{pct(sum(v >= V.TARGET_PART for v in vp) / len(vp))} of frames on target; mates "
+                   f"{pct(float(np.median(vm)) if vm else None)} median, "
+                   f"{pct(sum(v >= V.TARGET_MATE for v in vm) / len(vm) if vm else None)} of frames on target."]
+    (out / "visibility.md").write_text("\n".join(md) + "\n")
+    return dict(moves=len(rows), ok=n_ok, rows=rows)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--preview", action="store_true")
+    ap.add_argument("--measure-only", action="store_true",
+                    help="plan and measure every frame (visibility table) without drawing the movie")
+    ap.add_argument("--steps", default="", help="growth steps to play, e.g. 7,8 (the rest are fitted without frames)")
+    ap.add_argument("--parts", default="ABC", help="which parts to play: any of A, B, C")
+    ap.add_argument("--out", default="", help="output folder (default design/integrated/out, /tmp/... for previews)")
+    ap.add_argument("--reuse-check", action="store_true",
+                    help="partial runs only: take the motion check's result from the last full check (/tmp)")
     a = ap.parse_args()
     t0 = time.time()
     L = Layout()
     print(f"layout: {len(L.gparts)} growth parts, {len(L.opt)} optics parts, {len(L.mparts)} at-line parts, "
           f"{sum(len(d['parts']) for d in L.items.values())} room-item groups, {len(L.frames)} robot frames "
-          f"({time.time() - t0:.0f} s)")
-    first_fail, md, sweeps_ok = check(L)
-    out = Path("/tmp/assembly_preview") if a.preview else OUT
+          f"({time.time() - t0:.0f} s)", flush=True)
+    partial = a.preview or a.measure_only or a.steps or a.parts != "ABC"
+    cache = Path("/tmp/assembly_check.json")
+    if a.reuse_check and partial and cache.exists():
+        import json
+        c = json.loads(cache.read_text())
+        first_fail, md, sweeps_ok = c["first_fail"], c["md"], c["ok"]
+        L.clearance = {k: dict(v, lo=np.array(v["lo"]), hi=np.array(v["hi"])) for k, v in c["clearance"].items()}
+    else:
+        first_fail, md, sweeps_ok = check(L)
+        import json
+        cache.write_text(json.dumps(dict(first_fail=first_fail, md=md, ok=sweeps_ok, clearance={
+            k: dict(v, lo=[float(x) for x in v["lo"]], hi=[float(x) for x in v["hi"]],
+                    d=float(v["d"])) for k, v in L.clearance.items()}), default=str))
+    out = Path(a.out) if a.out else (Path("/tmp/assembly_preview") if partial else OUT)
     out.mkdir(parents=True, exist_ok=True)
-    if not a.preview:
+    if not partial:
         (OUT / "motion_check.md").write_text("\n".join(md) + "\n")
     print("\n".join(x for x in md if x.startswith(("**", "| camera", "| BA2", "| TR6", "| at-line", "TR6", "Lens",
                                                     "Panel working")) or any(x.startswith("| " + d["short"]) for d in L.items.values())))
-    print(f"checks done ({time.time() - t0:.0f} s); first robot failure: {first_fail}")
+    print(f"checks done ({time.time() - t0:.0f} s); first robot failure: {first_fail}", flush=True)
     if a.check_only:
         return 0 if (first_fail is None and sweeps_ok) else 1
     if not sweeps_ok:
         print("an insertion sweep failed: not rendering")
         return 1
-    stills = render(L, first_fail, a.preview, out)
+    only = {int(x) for x in a.steps.split(",") if x.strip()} or None
+    stills, mv, plans = render(L, first_fail, a.preview, out, a.measure_only, only, a.parts)
+    rep = visibility_report(mv.log, plans, out, a.preview)
     import imageio.v2 as imageio
     for n, img in stills.items():
         imageio.imwrite(out / n, img)
-    print(f"rendered ({time.time() - t0:.0f} s): {sorted(stills)}")
+    print(f"rendered ({time.time() - t0:.0f} s, {mv.k} frames, {mv.dv.renders} depth renders): {sorted(stills)}; "
+          f"visibility: {rep['ok']} of {rep['moves']} moves on target", flush=True)
     return 0
 
 

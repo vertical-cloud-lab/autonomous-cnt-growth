@@ -490,10 +490,11 @@ class Sample:
 
 def plan(dv: DepthView, samples: list, center, radius, safe, prev: Shot | None, insert_dir=None,
          solids: list = (), elevations=(-10.0, 15.0, 35.0, 60.0), azimuths=None, el_pref: float = 30.0,
-         fill: float = 0.90, dmin: float = 110.0, prefer=None):
+         fill: float = 0.90, dmin: float = 110.0, prefer=None, zmin: float | None = None):
     """Best shot for a move or a step, and the scored table of candidates (best first).
 
-    solids: [(lo, hi)] world boxes the camera must not stand in. prefer: extra directions to try."""
+    solids: [(lo, hi)] world boxes the camera must not stand in; zmin: lowest camera height (the floor);
+    prefer: extra directions to try."""
     azimuths = azimuths if azimuths is not None else list(range(0, 360, 30))
     dirs = [direction(a, e) for e in elevations for a in azimuths]
     if prev is not None:
@@ -506,6 +507,8 @@ def plan(dv: DepthView, samples: list, center, radius, safe, prev: Shot | None, 
         s = frame(center, radius, u, safe, dv.aspect, fill, dmin)
         pos, focal = s.pos_focal(dv.aspect)
         if any(np.all(pos > lo - 15.0) and np.all(pos < hi + 15.0) for lo, hi in solids):
+            continue
+        if zmin is not None and pos[2] < zmin:
             continue
         vp = vm = sz = ej = 0.0
         wsum = 0.0
