@@ -1,0 +1,187 @@
+{
+ "V1": {
+  "case": "V1 transient slab, insulated face temperature at 10, 20, 40 s",
+  "alpha": 2.849002849002849e-06,
+  "tau_s": 35.1,
+  "runs": [
+   {
+    "dt_s": 4.0,
+    "nodes": 3385,
+    "points": [
+     {
+      "t_s": 20.0,
+      "T_fe": 742.336,
+      "T_an": 781.5157541762276,
+      "err_K": -39.17975417622756
+     },
+     {
+      "t_s": 40.0,
+      "T_fe": 925.2019999999999,
+      "T_an": 946.4405793173181,
+      "err_K": -21.238579317318226
+     }
+    ],
+    "max_abs_err_K": 39.17975417622756,
+    "seconds": 1.1
+   },
+   {
+    "dt_s": 2.0,
+    "nodes": 3385,
+    "points": [
+     {
+      "t_s": 10.0,
+      "T_fe": 543.1849999999997,
+      "T_an": 559.2503293026895,
+      "err_K": -16.065329302689747
+     },
+     {
+      "t_s": 20.0,
+      "T_fe": 760.9109999999998,
+      "T_an": 781.5157541762276,
+      "err_K": -20.604754176227743
+     },
+     {
+      "t_s": 40.0,
+      "T_fe": 935.8189999999997,
+      "T_an": 946.4405793173181,
+      "err_K": -10.621579317318378
+     }
+    ],
+    "max_abs_err_K": 20.604754176227743,
+    "seconds": 2.0
+   },
+   {
+    "dt_s": 1.0,
+    "nodes": 3385,
+    "points": [
+     {
+      "t_s": 10.0,
+      "T_fe": 550.3689999999999,
+      "T_an": 559.2503293026895,
+      "err_K": -8.88132930268955
+     },
+     {
+      "t_s": 20.0,
+      "T_fe": 770.963,
+      "T_an": 781.5157541762276,
+      "err_K": -10.552754176227609
+     },
+     {
+      "t_s": 40.0,
+      "T_fe": 941.135,
+      "T_an": 946.4405793173181,
+      "err_K": -5.30557931731812
+     }
+    ],
+    "max_abs_err_K": 10.552754176227609,
+    "seconds": 3.7
+   },
+   {
+    "dt_s": 0.5,
+    "nodes": 3385,
+    "points": [
+     {
+      "t_s": 10.0,
+      "T_fe": 554.5680000000001,
+      "T_an": 559.2503293026895,
+      "err_K": -4.682329302689368
+     },
+     {
+      "t_s": 20.0,
+      "T_fe": 776.176,
+      "T_an": 781.5157541762276,
+      "err_K": -5.33975417622753
+     },
+     {
+      "t_s": 40.0,
+      "T_fe": 943.7900000000003,
+      "T_an": 946.4405793173181,
+      "err_K": -2.6505793173178063
+     }
+    ],
+    "max_abs_err_K": 5.33975417622753,
+    "seconds": 7.1
+   }
+  ],
+  "passed": true
+ },
+ "V3": {
+  "case": "V3 radiating fin (rod, insulated tip)",
+  "runs": [
+   {
+    "h_mm": 2.0,
+    "nodes": 2963,
+    "T_tip_fe": 454.35194594594594,
+    "T_tip_ode": 459.6618359635119,
+    "err_tip_K": -5.3098900175659764,
+    "Q_base_fe": 4.2685,
+    "Q_base_ode": 4.530255996008703,
+    "err_Q_pct": -5.777951538264469,
+    "seconds": 0.3
+   },
+   {
+    "h_mm": 1.2,
+    "nodes": 10898,
+    "T_tip_fe": 457.7619065420562,
+    "T_tip_ode": 459.6618359635119,
+    "err_tip_K": -1.899929421455738,
+    "Q_base_fe": 4.424441,
+    "Q_base_ode": 4.530255996008703,
+    "err_Q_pct": -2.3357398809676466,
+    "seconds": 0.7
+   },
+   {
+    "h_mm": 0.8,
+    "nodes": 31889,
+    "T_tip_fe": 458.83338341968914,
+    "T_tip_ode": 459.6618359635119,
+    "err_tip_K": -0.8284525438227774,
+    "Q_base_fe": 4.473691,
+    "Q_base_ode": 4.530255996008703,
+    "err_Q_pct": -1.24860484834719,
+    "seconds": 2.5
+   }
+  ],
+  "passed": true,
+  "note": "the faceted rod has slightly less perimeter than the circle; the error falls with h"
+ },
+ "V4": {
+  "case": "V4 thin disc, parabolic radial temperature (plane stress)",
+  "runs": [
+   {
+    "h_mm": 3.0,
+    "nodes": 5235,
+    "hoop_rim_fe_MPa": 3.196476083315228,
+    "hoop_rim_an_MPa": 3.2,
+    "err_rim_pct": -0.11012239639912602,
+    "radial_center_fe_MPa": -1.591645773257276,
+    "radial_center_an_MPa": -1.6,
+    "max_principal_fe_MPa": 3.2140777615846003,
+    "seconds": 0.5
+   },
+   {
+    "h_mm": 2.0,
+    "nodes": 14330,
+    "hoop_rim_fe_MPa": 3.200583202064142,
+    "hoop_rim_an_MPa": 3.2,
+    "err_rim_pct": 0.018225064504417965,
+    "radial_center_fe_MPa": -1.5892327296835322,
+    "radial_center_an_MPa": -1.6,
+    "max_principal_fe_MPa": 3.2170033892235184,
+    "seconds": 1.7
+   },
+   {
+    "h_mm": 1.2,
+    "nodes": 54032,
+    "hoop_rim_fe_MPa": 3.2009268149884926,
+    "hoop_rim_an_MPa": 3.2,
+    "err_rim_pct": 0.028962968390389143,
+    "radial_center_fe_MPa": -1.5899698929507362,
+    "radial_center_an_MPa": -1.6,
+    "max_principal_fe_MPa": 3.221055335659873,
+    "seconds": 12.0
+   }
+  ],
+  "passed": true
+ }
+}

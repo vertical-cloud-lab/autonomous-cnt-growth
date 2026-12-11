@@ -1,0 +1,413 @@
+#!/usr/bin/env python3
+"""Thermal FE cases of the reaction cell (CalculiX 2.21, C3D10): steady states at the set points, mesh levels, gas,
+convection, coil and emissivity variants, and transients. Writes one JSON per case into out/cell/<case>/result.json
+and a summary table out/cell/summary.md.
+
+    python3 simulation/thermal-fea/cell/run.py --cases baseline          # see CASES below
+    python3 simulation/thermal-fea/cell/run.py --cases mesh               # coarse, medium, fine at 950 C
+
+Physics (README section 3): conduction in every solid and in the gas (meshed, radiatively transparent; its
+conductivity from Cantera, optionally multiplied by the Raithby-Hollands ratio for natural convection); gray diffuse
+cavity radiation between all faces around the gas (validation V2, V5), radiation and natural convection from the
+outside to the room; the water coil as a film on its footprint; the heater layer held at the thermocouple set point.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import platform
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "fea"))
+import ccx  # noqa: E402
+import cellmesh  # noqa: E402
+import geometry as G  # noqa: E402
+
+OUT = HERE.parent / "out" / "cell"
+SIG = 5.670374419e-8
+T_ROOM = 295.15          # K, lab air and surroundings (agent-proposed)
+T_WATER = 293.15         # K, coil water inlet (agent-proposed: chiller at 20 C)
+H_AIR = 6.0              # W/m2 K natural convection outside (Churchill-Chu for a 64 mm horizontal cylinder 30 K above the room)
+COIL_LPM = 1.0           # water flow (sizing S5)
+
+# --------------------------------------------------------------------------- solids: k, cp at 300/800/1200 K; rho
+# literature/properties.yaml (solids.summary_interpolated); id in brackets
+MAT = {
+    "ss304": dict(k=(14.32, 21.75, 25.77), cp=(477, 575, 640), rho=7900),          # [hust1984srm] k; cp [kim1975]
+    "kodial": dict(k=(1.20, 1.45, 1.6), cp=(750, 1050, 1150), rho=2280),            # k(T) agent-proposed (gap, notes.md); rho [schott8250]
+    "kovar": dict(k=(17.3, 19.5, 21.0), cp=(439, 520, 600), rho=8360),              # 300 K [carpenter]; rise agent-proposed
+    "al6061": dict(k=(167, 167, 167), cp=(896, 1000, 1000), rho=2700),              # [protolabs2026al6061]
+    "alumina": dict(k=(32.69, 11.18, 7.83), cp=(761, 1170, 1242), rho=3890),        # 99.5 % [nist_srd150_alumina]
+    "moly_foil": dict(k=(138 * 0.25, 118 * 0.25, 105 * 0.25), cp=(250, 286, 307), rho=10220 * 0.25),  # [ho1972] x 0.25 (1 mm model of 0.25 mm foil)
+    "quartz": dict(k=(1.39, 2.22, 2.65), cp=(773, 966, 1050), rho=2200),            # [heraeus_hbq100]
+    "silicon": dict(k=(148, 42.2, 25.7), cp=(714, 903, 968), rho=2330),             # [ho1972thermal], [nistjanaf]
+    "peek": dict(k=(0.25, 0.25, 0.25), cp=(1340, 1340, 1340), rho=1300),            # maker data class (Victrex 450G)
+    "forest": dict(k=(0.5, 0.5, 0.5), cp=(700, 1300, 1600), rho=20),                # agent-proposed (VA-CNT forest, 0.01-0.03 g/cm3)
+}
+PART_MAT = {
+    "CROSS": "ss304", "VP_FLANGE": "ss304", "VP_GLASS": "kodial", "VP_KOVAR": "kovar", "GV_NIPPLE": "ss304",
+    "GV_ISORING": "al6061", "GV_BODY": "al6061", "GV_GATE": "al6061", "TOP_REDUCER": "ss304", "TOP_NIPPLE": "ss304",
+    "TOP_BLANK": "ss304", "IN_ADAPTER": "ss304", "IN_KFRING": "al6061", "EX_ADAPTER": "ss304", "EX_KFRING": "al6061",
+    "IN_COUPLING": "ss304", "EX_TEE": "ss304", "EX_CAP": "ss304", "QUARTZ_TUBE": "quartz", "TUBE_PLUG": "quartz",
+    "STAGE_FLANGE": "ss304", "CONNECTOR": "peek", "POSTS": "ss304", "PLATE": "ss304", "CLAMP": "ss304",
+    "SHIELD_UP": "moly_foil", "STEM": "alumina", "BUTTON": "alumina", "ELEMENT": "alumina", "CARRIER": "quartz",
+    "SI": "silicon", "FOREST": "forest",
+}
+# emissivity inside the cell, clean (as built) and sooted (carbon film after use); literature/properties.yaml radiative
+EPS_CLEAN = {"ss304": 0.25, "kodial": 0.90, "kovar": 0.30, "al6061": 0.10, "alumina": 0.45, "moly_foil": 0.12,
+             "quartz": 0.75, "silicon": 0.65, "peek": 0.90, "forest": 0.98}
+EPS_SOOT = {k: max(v, 0.85) for k, v in EPS_CLEAN.items()}
+EPS_SOOT.update(kodial=0.90, forest=0.98)
+EPS_OUT = {"ss304": 0.25, "kodial": 0.90, "kovar": 0.30, "al6061": 0.30, "quartz": 0.75, "peek": 0.90}
+COIL_GP = {"none": 0.0, "bare": 2.0, "epoxy": 40.0, "solder": 300.0}   # W/m K contact conductance per length (handcalc.py)
+
+
+def coil_water_side(lpm=COIL_LPM, d_i=4.57e-3):
+    m = lpm / 60.0
+    v = m / 1000.0 / (math.pi / 4 * d_i ** 2)
+    Re = v * d_i / 1.0e-6
+    f = (0.790 * math.log(Re) - 1.64) ** -2
+    Nu = (f / 8) * (Re - 1000) * 7.0 / (1 + 12.7 * (f / 8) ** 0.5 * (7.0 ** (2 / 3) - 1))
+    return Nu * 0.598 / d_i * math.pi * d_i       # W/m K per length of tube
+
+
+def tab(vals, T=(300.0, 800.0, 1200.0)):
+    return list(zip(vals, T))
+
+
+def excluded(c_mm):
+    """Faces left out of the cavity radiation: the inlet and exhaust channels beyond the cross's flange faces and
+    the top nipple; their openings radiate to the sink at room temperature (README)."""
+    return c_mm[0] < -G.C - 1 or c_mm[0] > G.C + 1 or c_mm[2] > G.C + G.TF + 1
+
+
+class Model:
+    def __init__(self, level: str, with_carrier=True):
+        t0 = time.time()
+        self.level = level
+        self.nodes, self.elems, self.surfs, self.info = cellmesh.make(level, with_carrier=with_carrier)
+        self.by_id = {e: c for lst in self.elems.values() for e, c in lst}
+        self.part_of = {e: n for n, lst in self.elems.items() for e, _ in lst}
+        self.fidx = ccx.face_index(self.elems)
+        self.xyz = {n: np.asarray(v) * 1e3 for n, v in self.nodes.items()}      # mm
+        self._faces()
+        self.info["setup_s"] = round(time.time() - t0, 1)
+        h = hashlib.sha256()
+        for n in sorted(self.nodes):
+            h.update(np.round(self.nodes[n], 9).tobytes())
+        self.mesh_hash = h.hexdigest()[:12]
+
+    def face_geom(self, eid, f):
+        c = self.by_id[eid]
+        corner = [c[i] for i in ccx.TET_FACES[f]]
+        mid = {1: (4, 5, 6), 2: (7, 8, 4), 3: (8, 9, 5), 4: (9, 7, 6)}[f]
+        p = np.array([self.xyz[n] for n in corner]) * 1e-3
+        area = 0.5 * np.linalg.norm(np.cross(p[1] - p[0], p[2] - p[0]))
+        return area, corner, [c[i] for i in mid]
+
+    def _faces(self):
+        self.cav, self.out, self.cut = [], [], []          # (eid, face, part)
+        for key, tris in self.surfs.items():
+            a, b = key.split("|")
+            if "GAS" in (a, b):
+                solid = b if a == "GAS" else a
+                for eid, f in ccx.surface_faces(tris, self.fidx, side_of={solid}):
+                    area, corner, _ = self.face_geom(eid, f)
+                    cm = np.mean([self.xyz[n] for n in corner], axis=0)
+                    if not excluded(cm):
+                        self.cav.append((eid, f, solid))
+            elif "AIR" in (a, b):
+                solid = a if b == "AIR" else b
+                for eid, f in ccx.surface_faces(tris, self.fidx, side_of={solid}):
+                    area, corner, _ = self.face_geom(eid, f)
+                    cm = np.mean([self.xyz[n] for n in corner], axis=0)
+                    x_cut = -(G.C + G.AD_L + G.KF_GAP + G.CPL_L)
+                    if solid in ("QUARTZ_TUBE", "TUBE_PLUG") and abs(cm[0] - x_cut) < 0.5:
+                        self.cut.append((eid, f, solid))          # artificial cut of the tube: adiabatic
+                    else:
+                        self.out.append((eid, f, solid))
+        # coil bands on the outside of the cross arms
+        self.coil = []          # (eid, face, turn id)
+        axes = {"+x": (0, 1), "-x": (0, -1), "+y": (1, 1), "-y": (1, -1), "+z": (2, 1)}
+        for eid, f, solid in self.out:
+            if solid != "CROSS":
+                continue
+            area, corner, _ = self.face_geom(eid, f)
+            cm = np.mean([self.xyz[n] for n in corner], axis=0)
+            for arm, (ax, sg) in axes.items():
+                rr = math.hypot(*[cm[i] for i in range(3) if i != ax])
+                if abs(rr - G.RO) > 1.0 or cm[ax] * sg <= 0:
+                    continue
+                for pos in G.COIL_POS:
+                    if abs(abs(cm[ax]) - pos) < 3.5:
+                        self.coil.append((eid, f, f"{arm}@{pos:g}"))
+        self.coil_area = {}
+        for eid, f, turn in self.coil:
+            self.coil_area[turn] = self.coil_area.get(turn, 0.0) + self.face_geom(eid, f)[0]
+
+    def write(self, job: Path, case: dict, gas_tab: dict, vf: str):
+        """vf: 'write' (compute and save view factors), or the path of a .vwf to read."""
+        mesh_file = job.parent / f"mesh_{self.level}.inp"
+        if not mesh_file.exists():
+            ccx.write_mesh(mesh_file, self.nodes, self.elems)
+        eps = EPS_SOOT if case.get("soot") else EPS_CLEAN
+        T_set = case["T_set_C"] + 273.15 if case.get("T_set_C") is not None else None
+        coil_ids = {(e, f) for e, f, _ in self.coil}
+        with open(job, "w") as fh:
+            fh.write(f"*INCLUDE, INPUT={mesh_file.name}\n")
+            ccx.write_nset(fh, "NELEM", [n for _, c in self.elems["ELEMENT"] for n in c])
+            fh.write("*PHYSICAL CONSTANTS, ABSOLUTE ZERO=0., STEFAN BOLTZMANN=5.670374419e-8\n")
+            for mname, m in MAT.items():
+                kscale = case.get("k_scale", {}).get(mname, 1.0)
+                fh.write(f"*MATERIAL, NAME={mname.upper()}\n*CONDUCTIVITY\n")
+                for k, T in tab(m["k"]):
+                    fh.write(f"{k * kscale:.6g}, {T}\n")
+                fh.write("*SPECIFIC HEAT\n")
+                for cp, T in tab(m["cp"]):
+                    fh.write(f"{cp:.6g}, {T}\n")
+                fh.write(f"*DENSITY\n{m['rho']}\n")
+            g = gas_tab["gases"][case["gas"]]
+            fconv = case.get("f_conv", 1.0)
+            fh.write("*MATERIAL, NAME=GASMIX\n*CONDUCTIVITY\n")
+            for k, T in zip(g["k"], gas_tab["T_K"]):
+                fh.write(f"{k * fconv:.6g}, {T}\n")
+            fh.write("*SPECIFIC HEAT\n")
+            for cp, T in zip(g["cp"], gas_tab["T_K"]):
+                fh.write(f"{cp:.6g}, {T}\n")
+            fh.write("*DENSITY\n")
+            for r, T in zip(g["rho"], gas_tab["T_K"]):
+                fh.write(f"{r:.6g}, {T}\n")
+            for part in self.elems:
+                mat = "GASMIX" if part == "GAS" else PART_MAT[part].upper()
+                fh.write(f"*SOLID SECTION, ELSET=E_{part}, MATERIAL={mat}\n")
+            # initial temperatures: the stage near its set point helps the radiation Newton iterations
+            if case.get("init_file"):
+                fh.write(f"*INITIAL CONDITIONS, TYPE=TEMPERATURE\n*INCLUDE, INPUT={case['init_file']}\n")
+            else:
+                hot = set()
+                if T_set and not case.get("transient"):
+                    hot = {n for p in ("ELEMENT", "BUTTON", "CARRIER", "SI", "FOREST", "STEM") if p in self.elems
+                           for _, c in self.elems[p] for n in c}
+                    ccx.write_nset(fh, "NHOT", hot)
+                fh.write(f"*INITIAL CONDITIONS, TYPE=TEMPERATURE\nNALL, {T_ROOM}\n")
+                if hot:
+                    fh.write(f"NHOT, {0.85 * T_set:.2f}\n")
+            if case.get("amplitude"):
+                fh.write("*AMPLITUDE, NAME=AHEAT\n")
+                for t, v in case["amplitude"]:
+                    fh.write(f"{t:.6g}, {v:.6g}\n")
+            if case.get("transient"):
+                tr = case["transient"]
+                fh.write(f"*STEP, INC=100000\n*HEAT TRANSFER, DIRECT\n{tr['dt']}, {tr['t_end']}\n")
+            else:
+                fh.write("*STEP, INC=1000\n*HEAT TRANSFER, STEADY STATE\n1., 1.\n")
+            if T_set is not None:
+                if case.get("amplitude"):
+                    fh.write("*BOUNDARY, AMPLITUDE=AHEAT\nNELEM, 11, 11, 1.0\n")
+                else:
+                    fh.write(f"*BOUNDARY\nNELEM, 11, 11, {T_set:.3f}\n")
+            # outside: natural convection (and the coil), radiation to the room
+            fh.write("*FILM\n")
+            gw = coil_water_side()
+            gp = COIL_GP[case.get("coil", "bare")]
+            for eid, f, solid in self.out:
+                if (eid, f) in coil_ids:
+                    continue
+                fh.write(f"{eid}, F{f}, {T_ROOM}, {H_AIR}\n")
+            if gp > 0:
+                g_tot = 1 / (1 / gp + 1 / gw)
+                for eid, f, turn in self.coil:
+                    h = g_tot * 2 * math.pi * G.RO * 1e-3 / self.coil_area[turn] + H_AIR * 0
+                    fh.write(f"{eid}, F{f}, {T_WATER}, {h:.6g}\n")
+            else:
+                for eid, f, turn in self.coil:
+                    fh.write(f"{eid}, F{f}, {T_ROOM}, {H_AIR}\n")
+            fh.write("*RADIATE\n")
+            for eid, f, solid in self.out:
+                e_out = EPS_OUT.get(PART_MAT[solid], 0.3)
+                fh.write(f"{eid}, R{f}, {T_ROOM}, {e_out}\n")
+            plate_mo = case.get("plate_mo", True)
+            for eid, f, solid in self.cav:
+                e = eps[PART_MAT[solid]]
+                if plate_mo and solid == "PLATE":
+                    _, corner, _ = self.face_geom(eid, f)
+                    cm = np.mean([self.xyz[n] for n in corner], axis=0)
+                    if math.hypot(cm[0], cm[1]) < G.SHIELD_R and cm[2] > -40.0:
+                        e = eps["moly_foil"]             # the lower Mo shield lies on the plate there
+                fh.write(f"{eid}, R{f}CR, {T_ROOM}, {e}\n")
+            if vf == "write":
+                fh.write("*VIEWFACTOR, WRITE\n")
+            elif vf:
+                fh.write(f"*VIEWFACTOR, READ, INPUT={vf}\n")
+            fh.write("*NODE PRINT, NSET=NELEM, TOTALS=ONLY\nRFL\n")
+            freq = case.get("transient", {}).get("out_every", 1)
+            fh.write(f"*NODE FILE, FREQUENCY={freq}\nNT\n*END STEP\n")
+
+    # ------------------------------------------------------------------ post-processing
+    def part_nodes(self, part):
+        return {n for _, c in self.elems.get(part, []) for n in c}
+
+    def surf_nodes(self, key):
+        return {n for tri in self.surfs.get(key, set()) for n in tri}
+
+    def face_mean(self, T, eid, f):
+        _, _, mid = self.face_geom(eid, f)
+        return float(np.mean([T[n] for n in mid]))
+
+    def post(self, T: dict, case: dict, P: float) -> dict:
+        r = {}
+        def stats(nodes):
+            v = np.array([T[n] for n in nodes if n in T]) - 273.15
+            return dict(max=round(float(v.max()), 1), min=round(float(v.min()), 1), mean=round(float(v.mean()), 1))
+        for part in self.elems:
+            if part != "GAS":
+                r[part] = stats(self.part_nodes(part))
+        def near(p):
+            ids = list(T)
+            pts = np.array([self.xyz[n] for n in ids])
+            return T[ids[int(np.argmin(np.linalg.norm(pts - np.array(p), axis=1)))]] - 273.15
+        zs = G.Z_FACE + G.CARRIER[2] + G.SUB[2]
+        if "SI" in self.elems:
+            si_top = [n for n in self.part_nodes("SI") if abs(self.xyz[n][2] - zs) < 1e-6]
+            inner = [n for n in si_top if max(abs(self.xyz[n][0]), abs(self.xyz[n][1])) <= G.FOREST[0] / 2 + 1e-6]
+            v_in = np.array([T[n] for n in inner]) - 273.15
+            v_all = np.array([T[n] for n in si_top]) - 273.15
+            r["substrate"] = dict(center=round(near((0, 0, zs)), 1), forest_area_max=round(float(v_in.max()), 1),
+                                  forest_area_min=round(float(v_in.min()), 1), coupon_min=round(float(v_all.min()), 1),
+                                  forest_top_center=round(near((0, 0, zs + G.FOREST[2])), 1))
+        # viewport glass
+        gl = self.part_nodes("VP_GLASS")
+        ys = np.array([self.xyz[n][1] for n in gl])
+        r["glass"] = dict(stats(gl), center_vac=round(near((0, G.C + G.VP_GLASS_Z0, 0)), 1),
+                          center_air=round(near((0, G.C + G.VP_GLASS_Z0 + G.VP_GLASS_T, 0)), 1),
+                          rim=round(float(np.mean([T[n] for n in gl if math.hypot(self.xyz[n][0], self.xyz[n][2]) > G.VP_GLASS_R - 0.05])) - 273.15, 1))
+        r["glass"]["dT_max_min"] = round(r["glass"]["max"] - r["glass"]["min"], 1)
+        # joint planes (copper gasket between the bore and r = 41.3 mm)
+        joints = {}
+        for key in self.surfs:
+            a, b = key.split("|")
+            if "CROSS" in (a, b) and "GAS" not in (a, b) and "AIR" not in (a, b):
+                ns = [n for n in self.surf_nodes(key)]
+                other = b if a == "CROSS" else a
+                ax = {"VP_FLANGE": 1, "GV_NIPPLE": 1, "TOP_REDUCER": 2, "STAGE_FLANGE": 2, "IN_ADAPTER": 0, "EX_ADAPTER": 0}[other]
+                gs = [n for n in ns if math.hypot(*[self.xyz[n][i] for i in range(3) if i != ax]) <= 41.3]
+                joints[other] = round(max(T[n] for n in gs) - 273.15, 1) if gs else None
+        r["gasket_joint_max"] = joints
+        cpl = [n for n in self.part_nodes("IN_COUPLING") if self.xyz[n][0] < -(G.C + G.AD_L + G.KF_GAP + G.CPL_L) + 10]
+        r["seals"] = dict(inlet_kf_ring=r["IN_KFRING"]["max"], exhaust_kf_ring=r["EX_KFRING"]["max"],
+                          iso63_ring=r["GV_ISORING"]["max"], gate=r["GV_GATE"]["max"],
+                          tube_oring=round(max(T[n] for n in cpl) - 273.15, 1),
+                          feedthrough_flange=r["STAGE_FLANGE"]["max"], connector_peek=r["CONNECTOR"]["max"])
+        # energy balance
+        gw = coil_water_side()
+        gp = COIL_GP[case.get("coil", "bare")]
+        coil_ids = {(e, f): t for e, f, t in self.coil}
+        q_conv = q_rad = q_coil = 0.0
+        for eid, f, solid in self.out:
+            area = self.face_geom(eid, f)[0]
+            Tm = self.face_mean(T, eid, f)
+            e_out = EPS_OUT.get(PART_MAT[solid], 0.3)
+            q_rad += e_out * SIG * area * (Tm ** 4 - T_ROOM ** 4)
+            if (eid, f) in coil_ids and gp > 0:
+                g_tot = 1 / (1 / gp + 1 / gw)
+                h = g_tot * 2 * math.pi * G.RO * 1e-3 / self.coil_area[coil_ids[(eid, f)]]
+                q_coil += h * area * (Tm - T_WATER)
+            else:
+                q_conv += H_AIR * area * (Tm - T_ROOM)
+        r["energy_W"] = dict(heater=round(P, 2), coil=round(q_coil, 2), outside_convection=round(q_conv, 2),
+                             outside_radiation=round(q_rad, 2),
+                             to_sink_and_error=round(P - q_coil - q_conv - q_rad, 2))
+        r["coil_water_rise_K"] = round(q_coil / (COIL_LPM / 60 * 4182.0), 3)
+        return r
+
+
+def run_case(model: Model, name: str, case: dict, gas_tab: dict, vf: str, threads=4):
+    d = OUT / model.level
+    d.mkdir(parents=True, exist_ok=True)
+    job = d / f"{name}.inp"
+    model.write(job, case, gas_tab, vf)
+    info = ccx.run_ccx(job, threads=threads, timeout=6 * 3600)
+    res = ccx.read_frd(job.with_suffix(".frd"))["NDTEMP"]
+    tots = [x for x in ccx.read_dat_totals(job.with_suffix(".dat")) if x["set"] == "NELEM"]
+    out = dict(case=name, level=model.level, mesh=model.info, mesh_hash=model.mesh_hash, nodes=len(model.nodes),
+               radiating_faces=len(model.cav), coil_faces=len(model.coil), inputs=case, ccx=info)
+    if case.get("transient"):
+        hist = []
+        tmap = {round(x["time"], 6): x["values"][0] for x in tots}
+        for t, vals in res:
+            T = {n: v[0] for n, v in vals.items()}
+            P = tmap.get(round(t, 6), float("nan"))
+            pr = model.post(T, case, P)
+            hist.append(dict(t_s=t, **{k: pr[k] for k in ("substrate", "glass", "seals", "energy_W", "gasket_joint_max")
+                                       if k in pr}, parts={k: pr[k]["max"] for k in pr if isinstance(pr[k], dict) and "max" in pr[k]}))
+        out["history"] = hist
+        last = {n: v[0] for n, v in res[-1][1].items()}
+    else:
+        last = {n: v[0] for n, v in res[-1][1].items()}
+        P = tots[-1]["values"][0] if tots else float("nan")
+        out["result"] = model.post(last, case, P)
+    # keep the final field for maps and as a restart (initial conditions of a later transient)
+    np.savez_compressed(d / f"{name}_T.npz", ids=np.array(sorted(last)), T=np.array([last[n] for n in sorted(last)]))
+    (d / f"{name}.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
+    return out
+
+
+def base(**kw):
+    c = dict(gas="h2ar60", f_conv=1.0, coil="bare", soot=False, T_set_C=950.0)
+    c.update(kw)
+    return c
+
+
+CASES = {
+    "baseline": [("h2ar60_950_bare", base()), ("h2ar60_750_bare", base(T_set_C=750.0)),
+                 ("h2ar60_550_bare", base(T_set_C=550.0))],
+    "coil": [("h2ar60_950_none", base(coil="none")), ("h2ar60_950_epoxy", base(coil="epoxy")),
+             ("h2ar60_950_solder", base(coil="solder"))],
+    "gas": [("byuA_750_bare", base(gas="byu_a", T_set_C=750.0)), ("infil_900_bare", base(gas="infil", T_set_C=900.0)),
+            ("ar_950_bare", base(gas="ar"))],
+    "conv": [("h2ar60_950_bare_RH", base(f_conv="RH")), ("byuA_750_bare_RH", base(gas="byu_a", T_set_C=750.0, f_conv="RH")),
+             ("infil_900_bare_RH", base(gas="infil", T_set_C=900.0, f_conv="RH"))],
+    "soot": [("h2ar60_950_bare_soot", base(soot=True)), ("infil_900_bare_soot_RH", base(gas="infil", T_set_C=900.0, soot=True, f_conv="RH"))],
+    "alumina96": [("h2ar60_950_bare_al96", base(k_scale={"alumina": 0.75}))],
+}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--level", default="medium")
+    ap.add_argument("--cases", default="baseline")
+    ap.add_argument("--threads", type=int, default=4)
+    a = ap.parse_args()
+    gas_tab = json.loads((OUT / "gas_tables.json").read_text())
+    model = Model(a.level)
+    print(f"[{time.strftime('%H:%M:%S')}] mesh {a.level}: {len(model.nodes)} nodes, {len(model.cav)} radiating faces, "
+          f"{len(model.out)} outside faces, {len(model.coil)} coil faces, setup {model.info['setup_s']} s", flush=True)
+    vf_file = OUT / a.level / f"vf_{model.mesh_hash}.vwf"
+    for group in a.cases.split(","):
+        for name, case in CASES[group]:
+            if case.get("f_conv") == "RH":
+                case = dict(case, f_conv=gas_tab["gases"][case["gas"]]["raithby_hollands"][str(int(case["T_set_C"]))]["ratio"])
+            vf = "write" if not vf_file.exists() else vf_file.name
+            t0 = time.time()
+            out = run_case(model, name, case, gas_tab, vf, a.threads)
+            if vf == "write":
+                src = OUT / a.level / f"{name}.vwf"
+                if src.exists():
+                    src.rename(vf_file)
+            r = out["result"]
+            print(f"[{time.strftime('%H:%M:%S')}] {name}: {time.time() - t0:.0f} s | P {r['energy_W']['heater']:.1f} W | "
+                  f"substrate {r.get('substrate', {}).get('center')} C | glass {r['glass']['max']} C (dT {r['glass']['dT_max_min']}) | "
+                  f"seals {r['seals']} | energy {r['energy_W']}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

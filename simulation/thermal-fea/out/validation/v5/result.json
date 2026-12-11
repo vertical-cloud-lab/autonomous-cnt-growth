@@ -1,0 +1,16 @@
+{
+ "case": "V5 shadowing by a radiating plate",
+ "F_AC": 0.19982489569838746,
+ "Q_direct_analytic_W": 17.982464205360237,
+ "open": {
+  "with_blocker": false,
+  "faces": 492,
+  "Q_into_C_W": 17.98552
+ },
+ "blocked": {
+  "with_blocker": true,
+  "faces": 4744,
+  "Q_into_C_W": -1.857873e-11
+ },
+ "shadowing_handled": true
+}
