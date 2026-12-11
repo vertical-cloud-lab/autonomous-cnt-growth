@@ -1,0 +1,13 @@
+=== 2026-12-11T10:55:53Z bench_neb.py --model grace-2l-omat  --reactions c2h4_ads,c2h2_cc --nimg 3 --steps 250  (threads 1)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796986555.724715    6559 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796986559.487459    6559 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:UserWarning: enabling the new type promotion must happen at the beginning of the program. Please ensure no TF APIs have been used yet.
+E0000 00:00:1796986562.576345    6559 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+[tensorpotential] Info: Environment variable TF_USE_LEGACY_KERAS is automatically set to '1'.
+[tensorpotential] Info: tf.experimental.numpy behavior enabled.
+[tensorpotential] Info: TensorFloat-32 execution disabled.
+Using cached GRACE model from /home/runner/.cache/grace/GRACE-2L-OMAT
+Model license: Academic Software License
+grace-2l-omat c2h4_ads {'E_ads_initial': -0.7869240635570129, 'seconds': 31.1}

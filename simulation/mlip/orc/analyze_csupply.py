@@ -24,14 +24,15 @@ ap.add_argument("--k", type=float, required=True, help="feed rate, per ns")
 ap.add_argument("--dt-fs", type=float, default=2.0)
 ap.add_argument("--out", default="summary.json")
 a = ap.parse_args()
-frames = []
-for at in iread(a.traj, format="lammps-dump-text", index=":"):
+by_step = {}
+for i, at in enumerate(iread(a.traj, format="lammps-dump-text", index=":")):
     sym = np.where(at.get_atomic_numbers() == 1, "Fe", "C")  # dump types 1, 2 read as H, He
     at.set_chemical_symbols(list(sym))
     st = carbon_state(at)
-    st["step"] = int(at.info.get("timestep", len(frames)))
+    st["step"] = int(at.info.get("timestep", i))
     st["t_ns"] = st["step"] * a.dt_fs * 1e-6
-    frames.append(st)
+    by_step[st["step"]] = st  # a resumed run rewrites the frames after its restart point: keep the later copy
+frames = [by_step[k] for k in sorted(by_step)]
 Path(a.out).write_text(json.dumps({"T_K": a.T, "k_per_ns": a.k, "frames": frames}, indent=0))
 last = frames[-1]
 print(f"T={a.T} k={a.k}/ns frames={len(frames)} last: {last}")

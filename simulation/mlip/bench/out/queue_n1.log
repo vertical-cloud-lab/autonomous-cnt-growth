@@ -1,1 +1,3 @@
 10:39:19 start bench_neb.py grace-2l-oam  --reactions c2h4_ads,c2h2_cc --nimg 3 --steps 250 
+10:55:53 end   bench_neb.py grace-2l-oam exit grace-2l-oam c2h4_ads {'E_ads_initial': -1.4979333982279144, 'seconds': 20.1}
+10:55:53 start bench_neb.py grace-2l-omat  --reactions c2h4_ads,c2h2_cc --nimg 3 --steps 250 

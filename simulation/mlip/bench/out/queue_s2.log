@@ -1,3 +1,5 @@
 10:38:31 start bench_static.py mace-mp-0a-m  --tests surfaces,adsorption_atoms
 10:39:37 end   bench_static.py mace-mp-0a-m exit exit 0
 10:39:37 start bench_static.py orb-v3-c-inf-mpa  --tests surfaces,adsorption_atoms,nanotubes
+11:00:22 end   bench_static.py orb-v3-c-inf-mpa exit [orb-v3-c-inf-mpa] adsorption_atoms done in 171.4 s
+11:00:23 start bench_static.py chgnet-0.3  --tests fe_bulk,carbon_refs,h2,fe3c,c_in_bcc,c_in_fcc,h_in_bcc,surfaces,adsorption_atoms,nanotubes

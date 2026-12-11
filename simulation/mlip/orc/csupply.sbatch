@@ -1,31 +1,52 @@
 #!/bin/bash
-# J1: DeepCNT-22 carbon supply against uptake on Fe55 (LAMMPS + DeePMD plugin, one L40S per task).
-# 18 tasks: T = 1000, 1100, 1200, 1300 K x k = 10, 2 per ns x 2 seeds (tasks 0-15), plus k = 0.5 per ns
-# (Hedman et al.'s rate) at 1100 and 1300 K (tasks 16-17). 80 carbon atoms added per run.
-# Steps per task = 80 / k at 2 fs: k = 10 -> 4e6, k = 2 -> 2e7, k = 0.5 -> 8e7.
-# Sizing (README.md): about 2.5 ms/step assumed until J0 measures it -> 2.8 h, 14 h, 56 h per task;
-# about 250 GPU-hours in all. Tasks 16-17 exceed a 48 h limit: they write restart files every 1e6
-# steps; resubmit with RESTART=restart.a (or .b, whichever is newer) to continue.
-#   sbatch --export=ALL,REPO=$HOME/autonomous-cnt-growth --array=0-15 csupply.sbatch
-#SBATCH --job-name=mlip-csupply
+# J1: DeepCNT-22 carbon supply against uptake on Fe55 (LAMMPS + DeePMD plugin), PACK runs at once on one L40S.
+# A 55 to 135 atom DeePMD system leaves the GPU idle for most of a step, so several runs share one card
+# (TF_FORCE_GPU_ALLOW_GROWTH keeps each TensorFlow process from taking the whole memory). J0 measures the
+# throughput at 1, 2, 4 and 8 runs per card and orc_mlip.sh size picks PACK from it.
+#
+# The runs are the rows of j1_runs.csv for one SET (j1a: k = 10 per ns, j1b: 2 per ns, j1c: 0.5 per ns, Hedman et
+# al.'s rate); array task i runs rows i*PACK to i*PACK+PACK-1. Each run adds NADD = 80 carbon atoms, one every
+# EVERY = 5e5/k steps (2 fs), so a run is 80/k ns: 4e6, 2e7 or 8e7 steps. A run that reaches the time limit
+# continues from its newer restart file the next time the same set is submitted (orc_mlip.sh submit is safe to
+# repeat); a run with final.data is done and is skipped.
+#
+#   orc_mlip.sh submit j1a        (sets REPO, SET, PACK and the array range)
+#SBATCH --job-name=mlip-j1
 #SBATCH --gpus=l40s:1
-#SBATCH --cpus-per-task=4
-#SBATCH --mem=16G
-#SBATCH --time=48:00:00
-#SBATCH --array=0-17
-#SBATCH --output=logs/mlip-csupply_%A_%a.out
-set -euo pipefail
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=32G
+#SBATCH --time=24:00:00
+#SBATCH --output=logs/%x_%A_%a.out
+set -uo pipefail
+: "${REPO:?orc_mlip.sh sets REPO}" "${SET:?orc_mlip.sh sets SET}"
+PACK=${PACK:-4}
 module load miniforge3; eval "$(conda shell.bash hook)"; conda activate mlip-deepmd
-M=$REPO/simulation/mlip; MODELS=${MODELS_DIR:-$HOME/cnt_hpc/mlip/models}
-i=$SLURM_ARRAY_TASK_ID
-TEMPS=(1000 1100 1200 1300); KS=(10 2)
-if [ "$i" -lt 16 ]; then T=${TEMPS[$((i / 4))]}; K=${KS[$(((i / 2) % 2))]}; SEED=$((101 + i % 2));
-else T=$([ "$i" = 16 ] && echo 1100 || echo 1300); K=0.5; SEED=101; fi
-EVERY=$(python -c "print(int(round(1 / ($K * 1e-3) / 0.002)))")  # steps between additions: (1/k ps) / 2 fs
-RUN=$HOME/cnt_hpc/mlip/csupply/T${T}_k${K}_s${SEED}; mkdir -p "$RUN"; cd "$RUN"
-[ -f data.fe55 ] || python "$M/orc/make_data.py" --nc 0 --box 40 --out data.fe55
-export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
-lmp -in "$M/orc/in.csupply.lmp" -var MODEL "$MODELS/deepcnt-22.pb" -var DATA data.fe55 -var T "$T" \
-    -var EVERY "$EVERY" -var NADD 80 -var SEED "$SEED" -var CX 20 -var CY 20 -var CZ 20 -var DUMPEVERY 25000 \
-    -log log.lammps
-python "$M/orc/analyze_csupply.py" traj.lammpstrj --T "$T" --k "$K" --out summary.json
+M=$REPO/simulation/mlip; W=${MLIP_WORK:-$HOME/cnt_hpc/mlip}; MODEL=$W/models/deepcnt-22.pb
+export OMP_NUM_THREADS=1 TF_FORCE_GPU_ALLOW_GROWTH=true DP_INTRA_OP_PARALLELISM_THREADS=1 \
+       DP_INTER_OP_PARALLELISM_THREADS=1 TF_CPP_MIN_LOG_LEVEL=2
+mapfile -t ROWS < <(awk -F, -v s="$SET" 'NR > 1 && $1 == s' "$M/orc/j1_runs.csv")
+i=${SLURM_ARRAY_TASK_ID:-0}
+echo "job ${SLURM_JOB_ID:-?} task $i on $(hostname -s): set $SET, rows $((i * PACK)) to $((i * PACK + PACK - 1))"
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
+for r in "${ROWS[@]:$((i * PACK)):$PACK}"; do
+  IFS=, read -r _set T K SEED NADD <<< "$r"
+  EVERY=$(python -c "print(int(round(5e5 / $K)))")
+  RUN=$W/j1/T${T}_k${K}_s${SEED}; mkdir -p "$RUN"
+  (
+    cd "$RUN" || exit 1
+    if [ -f final.data ]; then echo "T=$T k=$K seed=$SEED: done before, skipped"; exit 0; fi
+    [ -f data.fe55 ] || python "$M/orc/make_data.py" --nc 0 --box 40 --out data.fe55 > /dev/null
+    RES=(); newest=$(ls -t restart.a restart.b 2> /dev/null | head -1)
+    [ -n "$newest" ] && RES=(-var RESUME 1 -var RESTART "$newest")
+    lmp -in "$M/orc/in.csupply.lmp" -var MODEL "$MODEL" -var DATA data.fe55 -var T "$T" -var EVERY "$EVERY" \
+        -var NADD "$NADD" -var SEED "$SEED" -var CX 20 -var CY 20 -var CZ 20 "${RES[@]}" \
+        -log "log.lammps.$(date -u +%Y%m%dT%H%M%S)" > lmp.out 2>&1
+    if [ -f final.data ]; then
+      python "$M/orc/analyze_csupply.py" traj.lammpstrj --T "$T" --k "$K" --out summary.json > analyze.out 2>&1
+      echo "T=$T k=$K seed=$SEED: finished; $(tail -1 analyze.out | cut -c1-160)"
+    else
+      echo "T=$T k=$K seed=$SEED: stopped before the end (time limit or error); resubmit the set to continue"
+    fi
+  ) &
+done
+wait

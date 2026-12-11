@@ -1,0 +1,10 @@
+{
+ "model": "grace-2l-omat",
+ "desc": "GRACE-2L-OMAT",
+ "reactions": {
+  "c2h4_ads": {
+   "E_ads_initial": -0.7869240635570129,
+   "seconds": 31.1
+  }
+ }
+}

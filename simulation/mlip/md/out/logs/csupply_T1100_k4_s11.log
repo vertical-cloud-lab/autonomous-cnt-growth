@@ -1,0 +1,24 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796985815.292980    5366 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796985817.305423    5366 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+DeePMD-kit: Cannot find libcudart.so.12
+DeePMD-kit: Error message: libcudart.so.12: cannot open shared object file: No such file or directory
+implib-gen: libcudart.so.12: failed to load library 'libcudart.so.12' via callback 'DP_cudart_dlopen'
+implib-gen: libcudart.so.12: failed to resolve symbol '__cudaRegisterFatBinary', library failed to load
+implib-gen: libcudart.so.12: failed to load library 'libcudart.so.12' via callback 'DP_cudart_dlopen'
+implib-gen: libcudart.so.12: failed to resolve symbol '__cudaRegisterFunction', library failed to load
+implib-gen: libcudart.so.12: failed to load library 'libcudart.so.12' via callback 'DP_cudart_dlopen'
+implib-gen: libcudart.so.12: failed to resolve symbol '__cudaRegisterFatBinaryEnd', library failed to load
+implib-gen: libcudart.so.12: failed to load library 'libcudart.so.12' via callback 'DP_cudart_dlopen'
+implib-gen: libcudart.so.12: failed to resolve symbol '__cudaRegisterVar', library failed to load
+You can use the environment variable DP_INFER_BATCH_SIZE tocontrol the inference batch size (nframes * natoms). The default value is 1024.
+/home/runner/work/wt-mlip/simulation/mlip/md/csupply.py:96: DeprecationWarning: Use thermalize_momenta
+  MaxwellBoltzmannDistribution(at, temperature_K=a.T, rng=np.random.default_rng(a.seed + 10))
+/home/runner/mlenv/deepmd/lib/python3.12/site-packages/ase/atoms.py:1177: UserWarning: Periodic boundary conditions are ignored when calculating the inertial tensor.
+  warnings.warn(
+csupply_deepcnt-22_T1100_k4_s11 t=4.0 ps {'nC': 16, 'dissolved': 10, 'surface_mono': 1, 'in_CC_bonds': 5, 'networked_ge5': 0, 'largest_C_cluster': 3, 'fe_surface_atoms': 42, 'fe_surface_coverage_by_network': 0.0} 0.073 s/step
+csupply_deepcnt-22_T1100_k4_s11 t=8.0 ps {'nC': 32, 'dissolved': 19, 'surface_mono': 4, 'in_CC_bonds': 9, 'networked_ge5': 0, 'largest_C_cluster': 3, 'fe_surface_atoms': 42, 'fe_surface_coverage_by_network': 0.0} 0.084 s/step
+csupply_deepcnt-22_T1100_k4_s11 t=12.0 ps {'nC': 48, 'dissolved': 16, 'surface_mono': 2, 'in_CC_bonds': 30, 'networked_ge5': 9, 'largest_C_cluster': 9, 'fe_surface_atoms': 43, 'fe_surface_coverage_by_network': 0.11627906976744186} 0.092 s/step
+implib-gen: libcudart.so.12: failed to load library 'libcudart.so.12' via callback 'DP_cudart_dlopen'
+implib-gen: libcudart.so.12: failed to resolve symbol '__cudaUnregisterFatBinary', library failed to load

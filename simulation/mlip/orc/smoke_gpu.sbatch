@@ -1,36 +1,98 @@
 #!/bin/bash
-# J0, run first: measure every candidate's throughput on one L40S on the production systems, so the
-# GPU-hour estimates in README.md can be replaced by measured ones. About 1 GPU-hour.
-#   cd ~/cnt_hpc/mlip && sbatch --export=ALL,REPO=$HOME/autonomous-cnt-growth ~/autonomous-cnt-growth/simulation/mlip/orc/smoke_gpu.sbatch
+# J0, run first (about 0.5 GPU-hours): on one L40S,
+#   1. the GPU, driver and partition (gpu.json);
+#   2. every potential's energy and forces on three fixed structures against the runner's values
+#      (energy_check.py: 1e-3 eV/atom, 0.05 eV/A; energy_<model>.json);
+#   3. DeepCNT-22 in LAMMPS on Fe55 with 20 C added over 20,000 steps, with 1, 2, 4 and 8 copies sharing the card
+#      (steps/s per copy; lammps_p<P>_<copy>.log);
+#   4. each foundation potential's MD speed on the J2 system, Fe55 + 30 C2H4 + 20 H2 (275 atoms), 400 steps
+#      (gas_<model>.log).
+# throughput.json collects 3 and 4; orc_mlip.sh size turns it into the GPU-hour table for J1 to J3. Every step runs
+# even if one before it failed, and the job fails if any did.
+#   orc_mlip.sh smoke        (sets REPO and OUT)
 #SBATCH --job-name=mlip-smoke
 #SBATCH --gpus=l40s:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=01:30:00
-#SBATCH --output=logs/mlip-smoke_%j.out
+#SBATCH --output=logs/%x_%j.out
 set -uo pipefail
+: "${REPO:?orc_mlip.sh sets REPO}" "${OUT:?orc_mlip.sh sets OUT}"
+M=$REPO/simulation/mlip; W=${MLIP_WORK:-$HOME/cnt_hpc/mlip}
+export DEVICE=cuda DEEPCNT_PB=$W/models/deepcnt-22.pb TF_FORCE_GPU_ALLOW_GROWTH=true TF_CPP_MIN_LOG_LEVEL=2 \
+       OMP_NUM_THREADS=1 DP_INTRA_OP_PARALLELISM_THREADS=1 DP_INTER_OP_PARALLELISM_THREADS=1
+mkdir -p "$OUT"; cd "$OUT" || exit 1
 module load miniforge3; eval "$(conda shell.bash hook)"
-M=$REPO/simulation/mlip; MODELS=${MODELS_DIR:-$HOME/cnt_hpc/mlip/models}
-OUT=$HOME/cnt_hpc/mlip/smoke-$SLURM_JOB_ID; mkdir -p "$OUT"; cd "$OUT"
-nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv > gpu.txt
-# 1. DeepCNT-22 in LAMMPS: Fe55 + 20 C added over 20,000 steps
-conda activate mlip-deepmd
-python "$M/orc/make_data.py" --nc 0 --box 40 --out data.fe55
-lmp -sf gpu -in "$M/orc/in.csupply.lmp" -var MODEL "$MODELS/deepcnt-22.pb" -var DATA data.fe55 -var T 1100 \
-    -var EVERY 1000 -var NADD 20 -var SEED 1 -var CX 20 -var CY 20 -var CZ 20 -log log.deepcnt > /dev/null 2>&1 \
-  || lmp -in "$M/orc/in.csupply.lmp" -var MODEL "$MODELS/deepcnt-22.pb" -var DATA data.fe55 -var T 1100 \
-    -var EVERY 1000 -var NADD 20 -var SEED 1 -var CX 20 -var CY 20 -var CZ 20 -log log.deepcnt > /dev/null 2>&1
-grep -E "Performance|Loop time" log.deepcnt
-conda deactivate
-# 2. Foundation models through ASE on the GPU: Fe55 in C2H4/H2 (about 275 atoms), 2,000 steps each
-export DEVICE=cuda
-for pair in mace:mace-mpa-0-m mace:mace-omat-0-m orb:orb-v3-c-inf-omat sevenn:7net-mf-ompa-omat sevenn:7net-0 \
-            mattersim:mattersim-5m grace:grace-2l-oam; do
+fail=0
+echo "job $SLURM_JOB_ID on $(hostname -s)"
+
+echo "== 1. GPU"
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader | head -1 > nvidia_smi.csv || fail=1
+python3 -c "import json,os,sys; p=[x.strip() for x in open('nvidia_smi.csv').read().split(',')]+['','','']; \
+json.dump(dict(node=os.uname().nodename.split('.')[0], gpu=p[0], memory=p[1], driver=p[2], \
+partition=os.environ.get('SLURM_JOB_PARTITION'), qos=os.environ.get('SLURM_JOB_QOS')), open('gpu.json','w'), indent=1)"
+cat gpu.json
+
+echo "== 2. energy check against the runner"
+for pair in ${MODELS_J0:-deepmd:deepcnt-22 grace:grace-2l-oam grace:grace-2l-omat orb:orb-v3-c-inf-omat orb:orb-v3-c-inf-mpa \
+            mattersim:mattersim-5m mace:mace-mpa-0-m mace:mace-omat-0-m sevenn:7net-mf-ompa-omat sevenn:7net-0}; do
   env=${pair%%:*}; model=${pair#*:}
-  conda activate "mlip-$env"
-  timeout 900 python "$M/md/gas.py" --model "$model" --T 1073 --nfe 55 --n-c2h4 30 --n-h2 20 --box 25 \
-      --ps 1.5 --dt 0.75 > "gas_$model.log" 2>&1
-  python -c "import json,sys; d=json.load(open(sys.argv[1])); n=55+30*6+20*2; print(sys.argv[2], round(d['s_per_step'],4), 's/step', int(n/d['s_per_step']), 'atom-steps/s')" \
-      "$M/md/out/gas_${model}_T1073_s0.json" "$model" || echo "$model failed (see gas_$model.log)"
+  if conda activate "mlip-$env"; then
+    python -I "$M/orc/energy_check.py" --model "$model" --check "energy_$model.json" 2>&1 | grep -E "PASS|FAIL|Error" \
+      || { echo "$model: energy check did not run"; fail=1; }
+    conda deactivate
+  else
+    echo "no environment mlip-$env: orc_mlip.sh setup"; fail=1
+  fi
+done
+
+echo "== 3. DeepCNT-22 in LAMMPS, 1 to 8 copies per GPU"
+conda activate mlip-deepmd
+python "$M/orc/make_data.py" --nc 0 --box 40 --out data.fe55 > /dev/null
+for P in 1 2 4 8; do
+  for c in $(seq 1 "$P"); do
+    mkdir -p "p$P/c$c"
+    (cd "p$P/c$c" && lmp -in "$M/orc/in.csupply.lmp" -var MODEL "$DEEPCNT_PB" -var DATA ../../data.fe55 -var T 1100 \
+        -var EVERY 1000 -var NADD 20 -var SEED "$c" -var CX 20 -var CY 20 -var CZ 20 -var RESTARTEVERY 1000000 \
+        -log "../../lammps_p${P}_c$c.log" > /dev/null 2>&1) &
+  done
+  wait
+  grep -h "Performance" lammps_p${P}_c*.log | head -2 || fail=1
+done
+conda deactivate
+
+echo "== 4. foundation potentials on the J2 system (275 atoms, 400 steps of 0.75 fs)"
+mkdir -p md_src && cp -r "$M/md/." md_src/ && cp -r "$M/bench" ./bench
+for pair in ${MODELS_J2:-grace:grace-2l-oam grace:grace-2l-omat orb:orb-v3-c-inf-omat mattersim:mattersim-5m mace:mace-mpa-0-m \
+            mace:mace-omat-0-m sevenn:7net-mf-ompa-omat}; do
+  env=${pair%%:*}; model=${pair#*:}
+  conda activate "mlip-$env" || { fail=1; continue; }
+  timeout 1200 python md_src/gas.py --model "$model" --T 1073 --nfe 55 --n-c2h4 30 --n-h2 20 --box 25 --ps 0.3 --dt 0.75 \
+      > "gas_$model.log" 2>&1 || { echo "$model: gas MD failed (gas_$model.log)"; fail=1; }
   conda deactivate
-done | tee throughput.txt
+done
+
+python3 - "$OUT" <<'PY'
+import glob, json, re, sys
+from pathlib import Path
+d = Path(sys.argv[1]); out = {"lammps_deepcnt22": {}, "gas_models": {}}
+for P in (1, 2, 4, 8):
+    rates = []
+    for f in sorted(glob.glob(str(d / f"lammps_p{P}_c*.log"))):
+        m = re.search(r"([0-9.]+) timesteps/s", Path(f).read_text())
+        if m:
+            rates.append(float(m.group(1)))
+    if rates:
+        out["lammps_deepcnt22"][str(P)] = {"copies": len(rates), "steps_per_s_each": rates,
+                                          "steps_per_s_total": sum(rates)}
+for f in sorted(glob.glob(str(d / "md_src/out/gas_*.json"))):
+    r = json.loads(Path(f).read_text())
+    if r.get("s_per_step"):
+        n = 55 + 30 * 6 + 20 * 2
+        model = r.get("model") or Path(f).stem.split("_T")[0].removeprefix("gas_")
+        out["gas_models"][model] = {"s_per_step": r["s_per_step"], "atoms": n, "atom_steps_per_s": n / r["s_per_step"]}
+(d / "throughput.json").write_text(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1))
+PY
+echo "J0: $([ "$fail" -eq 0 ] && echo all steps passed || echo a step failed)"
+exit "$fail"
