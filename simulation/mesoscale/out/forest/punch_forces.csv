@@ -1,0 +1,26 @@
+punch_mm,case,force_N,within_REQ501,resolution_steps
+0.1,"E min = 0.225 MPa, force at 1 % strain",1.767e-05,False,0.3534
+0.1,"E median = 6.06 MPa, force at 1 % strain",0.000476,True,9.519
+0.1,"E max = 982 MPa, force at 1 % strain",0.07713,True,1543
+0.1,"plateau min = 0.85 MPa, plateau force",0.006676,True,133.5
+0.1,"plateau max = 29.6 MPa, plateau force",0.2325,True,4650
+0.25,"E min = 0.225 MPa, force at 1 % strain",0.0001104,True,2.209
+0.25,"E median = 6.06 MPa, force at 1 % strain",0.002975,True,59.49
+0.25,"E max = 982 MPa, force at 1 % strain",0.482,True,9641
+0.25,"plateau min = 0.85 MPa, plateau force",0.04172,True,834.5
+0.25,"plateau max = 29.6 MPa, plateau force",1.453,False,2.906e+04
+0.5,"E min = 0.225 MPa, force at 1 % strain",0.0004418,True,8.836
+0.5,"E median = 6.06 MPa, force at 1 % strain",0.0119,True,238
+0.5,"E max = 982 MPa, force at 1 % strain",1.928,False,3.856e+04
+0.5,"plateau min = 0.85 MPa, plateau force",0.1669,True,3338
+0.5,"plateau max = 29.6 MPa, plateau force",5.812,False,1.162e+05
+1,"E min = 0.225 MPa, force at 1 % strain",0.001767,True,35.34
+1,"E median = 6.06 MPa, force at 1 % strain",0.0476,True,951.9
+1,"E max = 982 MPa, force at 1 % strain",7.713,False,1.543e+05
+1,"plateau min = 0.85 MPa, plateau force",0.6676,True,1.335e+04
+1,"plateau max = 29.6 MPa, plateau force",23.25,False,4.65e+05
+2,"E min = 0.225 MPa, force at 1 % strain",0.007069,True,141.4
+2,"E median = 6.06 MPa, force at 1 % strain",0.1904,True,3808
+2,"E max = 982 MPa, force at 1 % strain",30.85,False,6.17e+05
+2,"plateau min = 0.85 MPa, plateau force",2.67,False,5.341e+04
+2,"plateau max = 29.6 MPa, plateau force",92.99,False,1.86e+06

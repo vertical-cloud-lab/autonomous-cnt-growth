@@ -11,8 +11,12 @@ V2  Cantilever bending: tip deflection under a transverse tip force against F L^
 V3  Euler buckling of a clamped-free column under a dead tip load: critical load by bisection
     against pi^2 EI / (4 L^2).
 V4  Axial stiffness under a dead tip load against L / EA.
-V5  Wavy tubes (the forest builder's shapes) under a vertical tip load: compliance against
-    Castigliano's integral  c = (1/EI) * int |r_perp(tip) - r_perp(s)|^2 ds + L/EA.
+V5  Wavy tubes (the forest builder's shapes). angle_style mesocnt has no natural curvature (its
+    energy is zero only for a straight tube), so a wavy tube is pre-stressed. Checks: its bending
+    energy in LAMMPS against (EI/2) int kappa^2 ds of the same centerline sampled at 1 A, and that a
+    released tube (base clamped, tip free) straightens fully. (A first version compared the
+    compliance under a tip load with Castigliano's integral for a stress-free curved beam; that
+    reference does not apply to a pre-stressed tube, and the run was stopped: run-9 README.)
 
     python validate_mesocnt.py --out ../out/validation      # about 10 min on 4 cores
 """
@@ -247,149 +251,219 @@ def castigliano(xyz: np.ndarray, seg: float) -> float:
     return float((arm2 * ds).sum() / ml.EI + (cos2 * ds).sum() / ml.EA)
 
 
+def bending_energy_fine(L: float, amp: float, seed: int) -> float:
+    """(EI/2) int kappa^2 ds of the builder's centerline sampled every 1 A (eV)."""
+    f = wavy(L, 1.0, amp, seed)
+    t = np.diff(f, axis=0)
+    ds = np.linalg.norm(t, axis=1)
+    t /= ds[:, None]
+    ang = np.arccos(np.clip((t[1:] * t[:-1]).sum(axis=1), -1, 1))
+    return float(ml.EI / 2 * np.sum(ang ** 2 / (0.5 * (ds[1:] + ds[:-1]))))
+
+
+def release(work: Path, xyz: np.ndarray, seg: float, lmp: str, tag: str, maxiter: int = 200000):
+    """Bending energy of the built shape, then CG with the tip free; returns E0, E1, fnorm, max offset."""
+    d = work / tag
+    d.mkdir(parents=True, exist_ok=True)
+    build_single(d / "data.tube", xyz, seg)
+    extra = f"""thermo_style    custom step pe eangle ebond fnorm
+run             0
+print           "$(eangle:%.10g) $(ebond:%.10g)" file e0.txt screen no
+min_style       cg
+min_modify      line quadratic
+minimize        0.0 1.0e-10 {maxiter} {2 * maxiter}
+print           "$(eangle:%.10g) $(ebond:%.10g) $(fnorm:%.4g)" file e1.txt screen no
+write_dump      all custom final.lammpstrj id x y z modify sort id
+"""
+    (d / "in.tube").write_text(single_tube_input(seg, extra))
+    old = ml.LMP
+    try:
+        ml.LMP = lmp
+        ml.run_lammps("in.tube", d, np_=1)
+    finally:
+        ml.LMP = old
+    e0 = np.loadtxt(d / "e0.txt")
+    e1 = np.loadtxt(d / "e1.txt")
+    lines = (d / "final.lammpstrj").read_text().splitlines()
+    i = lines.index(next(x for x in lines if x.startswith("ITEM: ATOMS")))
+    p = np.array([list(map(float, x.split()[1:4])) for x in lines[i + 1:]])
+    u = (p[1] - p[0]) / np.linalg.norm(p[1] - p[0])
+    r = p - p[0]
+    off = np.linalg.norm(r - np.outer(r @ u, u), axis=1)
+    return float(e0[0]), float(e1[0]), float(e1[2]), float(off.max())
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "out" / "validation"))
     ap.add_argument("--work", default="/tmp/run9/validate")
+    ap.add_argument("--sections", default="12345", help="which of V1 to V5 to run; others are kept from the JSON")
     a = ap.parse_args()
     out, work = Path(a.out), Path(a.work)
     out.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    res = {"lammps": ml.lmp_version(), "EI_eV_A": ml.EI, "EA_eV_per_A": ml.EA, "R_A": ml.R_CNT}
+    jf = out / "validation.json"
+    res = json.loads(jf.read_text()) if jf.exists() else {}
+    res.update({"lammps": ml.lmp_version(), "EI_eV_A": ml.EI, "EA_eV_per_A": ml.EA, "R_A": ml.R_CNT})
+    secs = a.sections
 
-    # V1
-    seg = 20.0
-    v1 = v1_lammps(work, seg)
-    D = v1["D"]
-    cont = v1_continuum(D)
-    atom = v1_atomistic(D)
-    seg10 = v1_lammps(work / "seg10", 10.0, d_list=D[::5])
-    wl, wc, wa = well(D, v1["u"]), well(D, cont), well(D, atom)
-    sel = cont < 0  # attractive branch and well, where forests live
-    res["V1_adhesion"] = {
-        "method": "two parallel (10,10) tubes; LAMMPS (E(8000 A) - E(4000 A)) / 4000 A, 20 A segments",
-        "D_A": D.round(3).tolist(), "u_lammps_eV_per_A": v1["u"].round(6).tolist(),
-        "u_continuum_eV_per_A": cont.round(6).tolist(), "u_atomistic_eV_per_A": atom.round(6).tolist(),
-        "u_lammps_seg10_eV_per_A": seg10["u"].round(6).tolist(), "D_seg10_A": seg10["D"].round(3).tolist(),
-        "well_lammps": {"D_A": wl[0], "u_eV_per_A": wl[1]},
-        "well_continuum": {"D_A": wc[0], "u_eV_per_A": wc[1]},
-        "well_atomistic": {"D_A": wa[0], "u_eV_per_A": wa[1]},
-        "max_abs_diff_lammps_vs_continuum_attractive_eV_per_A": float(np.abs(v1["u"] - cont)[sel].max()),
-        "well_depth_rel_diff_lammps_vs_continuum": (wl[1] - wc[1]) / abs(wc[1]),
-        "well_depth_rel_diff_lammps_vs_atomistic": (wl[1] - wa[1]) / abs(wa[1]),
-    }
-    print("V1 wells (D, u):", wl, wc, wa, flush=True)
+    def save():
+        res["wall_s"] = round(time.time() - t0, 1)
+        jf.write_text(json.dumps(res, indent=1, default=float))
 
-    # V2: cantilever by displacement control: tip moved 15 A sideways, free axially
-    L, dx = 2000.0, 15.0
-    v2 = []
-    for s_, binary in ((40.0, PATCHED), (20.0, PATCHED), (10.0, PATCHED), (20.0, STOCK)):
-        r = tip_reaction(work / "v2", straight(L, s_), s_, [(dx, 0.0, 0.0)], constrain=(True, True, False),
-                         lmp=binary, tag=f"seg{int(s_)}_{Path(binary).name}")[-1]
+    if "1" in secs:
+        # V1
+        seg = 20.0
+        v1 = v1_lammps(work, seg)
+        D = v1["D"]
+        cont = v1_continuum(D)
+        atom = v1_atomistic(D)
+        seg10 = v1_lammps(work / "seg10", 10.0, d_list=D[::5])
+        wl, wc, wa = well(D, v1["u"]), well(D, cont), well(D, atom)
+        sel = cont < 0  # attractive branch and well, where forests live
+        res["V1_adhesion"] = {
+            "method": "two parallel (10,10) tubes; LAMMPS (E(8000 A) - E(4000 A)) / 4000 A, 20 A segments",
+            "D_A": D.round(3).tolist(), "u_lammps_eV_per_A": v1["u"].round(6).tolist(),
+            "u_continuum_eV_per_A": cont.round(6).tolist(), "u_atomistic_eV_per_A": atom.round(6).tolist(),
+            "u_lammps_seg10_eV_per_A": seg10["u"].round(6).tolist(), "D_seg10_A": seg10["D"].round(3).tolist(),
+            "well_lammps": {"D_A": wl[0], "u_eV_per_A": wl[1]},
+            "well_continuum": {"D_A": wc[0], "u_eV_per_A": wc[1]},
+            "well_atomistic": {"D_A": wa[0], "u_eV_per_A": wa[1]},
+            "max_abs_diff_lammps_vs_continuum_attractive_eV_per_A": float(np.abs(v1["u"] - cont)[sel].max()),
+            "well_depth_rel_diff_lammps_vs_continuum": (wl[1] - wc[1]) / abs(wc[1]),
+            "well_depth_rel_diff_lammps_vs_atomistic": (wl[1] - wa[1]) / abs(wa[1]),
+        }
+        print("V1 wells (D, u):", wl, wc, wa, flush=True)
+
+        save()
+    L, s_ = 2000.0, 20.0
+    if "2" in secs:
+        # V2: cantilever by displacement control: tip moved 15 A sideways, free axially
+        L, dx = 2000.0, 15.0
+        v2 = []
+        for s_, binary in ((40.0, PATCHED), (20.0, PATCHED), (10.0, PATCHED), (20.0, STOCK)):
+            r = tip_reaction(work / "v2", straight(L, s_), s_, [(dx, 0.0, 0.0)], constrain=(True, True, False),
+                             lmp=binary, tag=f"seg{int(s_)}_{Path(binary).name}")[-1]
+            Lc = L - s_
+            k_th = 3 * ml.EI / Lc ** 3
+            k_th_half = 3 * ml.EI / (Lc + s_ / 2) ** 3
+            v2.append({"seg_A": s_, "binary": Path(binary).name, "reaction_eV_per_A": float(-r[3]), "fnorm": float(r[6]),
+                       "theory_eV_per_A": k_th * dx, "rel_err": float(-r[3] / (k_th * dx) - 1),
+                       "rel_err_vs_clamp_half_segment_low": float(-r[3] / (k_th_half * dx) - 1)})
+            print("V2", v2[-1], flush=True)
+        res["V2_cantilever"] = {"L_A": L, "tip_dx_A": dx, "note": "clamp = nodes 1 and 2 held; Lc = L - seg",
+                                "cases": v2}
+
+        save()
+    if "3" in secs:
+        # V3: Euler buckling, clamped-free column, tip pushed down in steps, free sideways; 0.01 A imperfection
+        s_ = 20.0
         Lc = L - s_
-        k_th = 3 * ml.EI / Lc ** 3
-        k_th_half = 3 * ml.EI / (Lc + s_ / 2) ** 3
-        v2.append({"seg_A": s_, "binary": Path(binary).name, "reaction_eV_per_A": float(-r[3]), "fnorm": float(r[6]),
-                   "theory_eV_per_A": k_th * dx, "rel_err": float(-r[3] / (k_th * dx) - 1),
-                   "rel_err_vs_clamp_half_segment_low": float(-r[3] / (k_th_half * dx) - 1)})
-        print("V2", v2[-1], flush=True)
-    res["V2_cantilever"] = {"L_A": L, "tip_dx_A": dx, "note": "clamp = nodes 1 and 2 held; Lc = L - seg",
-                            "cases": v2}
+        pcr = math.pi ** 2 * ml.EI / (4 * Lc ** 2)
+        pcr_half = math.pi ** 2 * ml.EI / (4 * (Lc + s_ / 2) ** 2)
+        steps = [(0.0, 0.0, -0.005)] * 4 + [(0.0, 0.0, -0.05)] * 4 + [(0.0, 0.0, -0.5)] * 4 + [(0.0, 0.0, -2.0)] * 9
+        v3 = {}
+        for binary in (PATCHED, STOCK):
+            rows = tip_reaction(work / "v3", straight(L, s_, lateral=0.01), s_, steps, constrain=(False, False, True),
+                                lmp=binary, tag=f"col_{Path(binary).name}")
+            v3[Path(binary).name] = {"shortening_A": (-rows[:, 2]).round(4).tolist(),
+                                     "force_eV_per_A": (-rows[:, 5]).round(7).tolist(),
+                                     "fnorm": rows[:, 6].tolist()}
+        plateau = np.array(v3["lmp_patched"]["force_eV_per_A"])[-5:]
+        sh = np.array(v3["lmp_patched"]["shortening_A"])[-5:]
+        elastica = pcr_half * (1 + sh / (2 * (Lc + s_ / 2)))  # P/Pcr = 1 + shortening/(2L), small post-buckling
+        res["V3_euler"] = {"Lc_A": Lc, "Pcr_theory_eV_per_A": pcr, "Pcr_theory_clamp_half_segment_low": pcr_half,
+                           "patched_last5_over_elastica": (plateau / elastica).round(4).tolist(),
+                           "stock_last5_over_elastica": (np.array(v3["lmp_stock"]["force_eV_per_A"])[-5:] / elastica).round(4).tolist(),
+                           "curves": v3}
+        print("V3 patched/elastica", res["V3_euler"]["patched_last5_over_elastica"],
+              "stock", res["V3_euler"]["stock_last5_over_elastica"], flush=True)
 
-    # V3: Euler buckling, clamped-free column, tip pushed down in steps, free sideways; 0.01 A imperfection
-    s_ = 20.0
-    Lc = L - s_
-    pcr = math.pi ** 2 * ml.EI / (4 * Lc ** 2)
-    pcr_half = math.pi ** 2 * ml.EI / (4 * (Lc + s_ / 2) ** 2)
-    steps = [(0.0, 0.0, -0.005)] * 4 + [(0.0, 0.0, -0.05)] * 4 + [(0.0, 0.0, -0.5)] * 4 + [(0.0, 0.0, -2.0)] * 9
-    v3 = {}
-    for binary in (PATCHED, STOCK):
-        rows = tip_reaction(work / "v3", straight(L, s_, lateral=0.01), s_, steps, constrain=(False, False, True),
-                            lmp=binary, tag=f"col_{Path(binary).name}")
-        v3[Path(binary).name] = {"shortening_A": (-rows[:, 2]).round(4).tolist(),
-                                 "force_eV_per_A": (-rows[:, 5]).round(7).tolist(),
-                                 "fnorm": rows[:, 6].tolist()}
-    plateau = np.array(v3["lmp_patched"]["force_eV_per_A"])[-5:]
-    sh = np.array(v3["lmp_patched"]["shortening_A"])[-5:]
-    elastica = pcr_half * (1 + sh / (2 * (Lc + s_ / 2)))  # P/Pcr = 1 + shortening/(2L), small post-buckling
-    res["V3_euler"] = {"Lc_A": Lc, "Pcr_theory_eV_per_A": pcr, "Pcr_theory_clamp_half_segment_low": pcr_half,
-                       "patched_last5_over_elastica": (plateau / elastica).round(4).tolist(),
-                       "stock_last5_over_elastica": (np.array(v3["lmp_stock"]["force_eV_per_A"])[-5:] / elastica).round(4).tolist(),
-                       "curves": v3}
-    print("V3 patched/elastica", res["V3_euler"]["patched_last5_over_elastica"],
-          "stock", res["V3_euler"]["stock_last5_over_elastica"], flush=True)
+        save()
+    if "4" in secs:
+        # V4: axial stiffness, tip pulled 1 A
+        r = tip_reaction(work / "v4", straight(L, s_), s_, [(0.0, 0.0, 1.0)], constrain=(False, False, True),
+                         lmp=PATCHED, tag="tension")[-1]
+        res["V4_axial"] = {"dz_A": 1.0, "reaction_eV_per_A": float(-r[5]), "theory_eV_per_A": ml.EA / Lc,
+                           "rel_err": float(-r[5] / (ml.EA / Lc) - 1)}
+        print("V4", res["V4_axial"], flush=True)
 
-    # V4: axial stiffness, tip pulled 1 A
-    r = tip_reaction(work / "v4", straight(L, s_), s_, [(0.0, 0.0, 1.0)], constrain=(False, False, True),
-                     lmp=PATCHED, tag="tension")[-1]
-    res["V4_axial"] = {"dz_A": 1.0, "reaction_eV_per_A": float(-r[5]), "theory_eV_per_A": ml.EA / Lc,
-                       "rel_err": float(-r[5] / (ml.EA / Lc) - 1)}
-    print("V4", res["V4_axial"], flush=True)
-
-    # V5: wavy tubes (the builder's shapes) under a small tip shortening, free sideways
-    v5 = []
-    for amp in (10.0, 20.0, 40.0):
-        for seed in (1, 2, 3):
+        save()
+    if "5" in secs:
+        # V5: the builder's wavy shapes: stored bending energy and release to straight (docstring)
+        L, s_ = 2000.0, 20.0
+        v5 = []
+        for amp in (10.0, 20.0, 40.0):
+            seed = 1
             xyz = wavy(L, s_, amp, seed)
-            c = castigliano(xyz, s_)
-            kappa = max_curvature(xyz)
-            dz = 0.02 * pcr * c        # load about 2 % of the straight column's Euler load
-            rows = tip_reaction(work / "v5", xyz, s_, [(0.0, 0.0, -dz)], constrain=(False, False, True),
-                                lmp=PATCHED, tag=f"a{int(amp)}_s{seed}")
-            P = float(-rows[-1, 5])
-            csim = dz / P
-            v5.append({"amp_A": amp, "seed": seed, "max_curvature_per_A": kappa,
-                       "pre_kinked": bool(kappa > 1 / ml.R_KINK), "dz_A": dz, "P_eV_per_A": P,
-                       "c_sim_A_per_eV": csim, "c_castigliano_A_per_eV": c, "rel_err": csim / c - 1,
-                       "fnorm": float(rows[-1, 6])})
+            e0, e1, fn, off = release(work / "v5", xyz, s_, PATCHED, tag=f"a{int(amp)}_s{seed}")
+            eth = bending_energy_fine(L, amp, seed)
+            v5.append({"amp_A": amp, "seed": seed, "max_curvature_per_A": max_curvature(xyz),
+                       "pre_kinked": bool(max_curvature(xyz) > 1 / ml.R_KINK), "E_angle_lammps_eV": e0,
+                       "E_bend_continuum_1A_eV": eth, "rel_err": e0 / eth - 1, "E_angle_after_release_eV": e1,
+                       "fnorm_after_release": fn, "max_offset_from_base_line_after_release_A": off})
             print("V5", v5[-1], flush=True)
-    res["V5_wavy"] = v5
-    res["wall_s"] = round(time.time() - t0, 1)
-    (out / "validation.json").write_text(json.dumps(res, indent=1, default=float))
+        res["V5_wavy"] = v5
+        save()
+    save()
+    figure(res, out)
 
-    # figure
+
+def figure(res, out):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, axs = plt.subplots(2, 2, figsize=(11.5, 8.4))
     ax = axs.ravel()
-    ax[0].plot(D, v1["u"], "o", ms=4, label="LAMMPS mesocnt (20 A segments)")
-    ax[0].plot(seg10["D"], seg10["u"], "s", ms=6, mfc="none", label="LAMMPS mesocnt (10 A segments)")
-    ax[0].plot(D, cont, "-", label="surface integral of the same LJ (this script)")
-    ax[0].plot(D, atom, "--", label="atomistic sum, two (10,10) tubes (ASE)")
-    ax[0].set(xlabel="center distance (A)", ylabel="energy per length (eV/A)", ylim=(-0.12, 0.08),
+    v1 = res["V1_adhesion"]
+    D = np.array(v1["D_A"])
+    ax[0].plot(D, v1["u_lammps_eV_per_A"], "o", ms=4, label="LAMMPS mesocnt (20 Å segments)")
+    ax[0].plot(v1["D_seg10_A"], v1["u_lammps_seg10_eV_per_A"], "s", ms=6, mfc="none", label="LAMMPS mesocnt (10 Å segments)")
+    ax[0].plot(D, v1["u_continuum_eV_per_A"], "-", label="surface integral of the same LJ (this script)")
+    ax[0].plot(D, v1["u_atomistic_eV_per_A"], "--", label="atomistic sum, two (10,10) tubes (ASE)")
+    ax[0].set(xlabel="center distance (Å)", ylabel="energy per length (eV/Å)", ylim=(-0.12, 0.08),
               title="V1: adhesion of two parallel (10,10) tubes")
     ax[0].legend(fontsize=7)
+    v2 = res["V2_cantilever"]["cases"]
     pat = [c for c in v2 if c["binary"] == "lmp_patched"]
     stk = [c for c in v2 if c["binary"] == "lmp_stock"]
     ax[1].plot([c["seg_A"] for c in pat], [100 * c["rel_err"] for c in pat], "o-", label="V2 cantilever, patched")
     ax[1].plot([c["seg_A"] for c in pat], [100 * c["rel_err_vs_clamp_half_segment_low"] for c in pat], "o--",
                label="V2, clamp taken half a segment low")
-    ax[1].axhline(100 * res["V4_axial"]["rel_err"], color="C2", ls=":", label="V4 axial (20 A), patched")
+    ax[1].axhline(100 * res["V4_axial"]["rel_err"], color="C2", ls=":", label="V4 axial (20 Å), patched")
     for c in stk:
         ax[1].annotate(f"stock LAMMPS: {100 * c['rel_err']:+.0f} %", (c["seg_A"], 0), fontsize=7,
                        xytext=(5, 8), textcoords="offset points")
-    ax[1].set(xlabel="segment length (A)", ylabel="reaction vs beam theory (%)",
+    ax[1].set(xlabel="segment length (Å)", ylabel="reaction against beam theory (%)",
               title="V2, V4: cantilever and axial stiffness", ylim=(-6, 6))
     ax[1].legend(fontsize=7)
     for name, sty in (("lmp_patched", "o-"), ("lmp_stock", "x--")):
         cv = res["V3_euler"]["curves"][name]
         ax[2].plot(cv["shortening_A"], np.array(cv["force_eV_per_A"]) / res["V3_euler"]["Pcr_theory_clamp_half_segment_low"],
-                   sty, ms=4, label=name.replace("lmp_", "LAMMPS ") )
+                   sty, ms=4, label=name.replace("lmp_", "LAMMPS "))
     ax[2].axhline(1.0, color="k", lw=0.8)
-    ax[2].set(xscale="symlog", xlabel="tip shortening (A)", ylabel="force / Euler load",
-              title="V3: clamped-free column, 0.01 A imperfection", ylim=(0, 1.6))
+    ax[2].set(xscale="symlog", xlabel="tip shortening (Å)", ylabel="force / Euler load",
+              title="V3: clamped-free column, 0.01 Å imperfection", ylim=(0, 1.6))
     ax[2].legend(fontsize=7)
-    ax[3].plot([c["c_castigliano_A_per_eV"] for c in v5], [c["c_sim_A_per_eV"] for c in v5], "o")
-    lim = [0, 1.1 * max(c["c_castigliano_A_per_eV"] for c in v5)]
-    ax[3].plot(lim, lim, "k-", lw=0.8)
-    ax[3].set(xlabel="Castigliano compliance (A/eV)", ylabel="LAMMPS compliance (A/eV)",
-              title="V5: wavy tubes under a small tip load")
+    v5 = res.get("V5_wavy", [])
+    if v5 and "E_angle_lammps_eV" in v5[0]:
+        x = np.arange(len(v5))
+        ax[3].bar(x - 0.2, [c["E_bend_continuum_1A_eV"] for c in v5], 0.4, label="(EI/2) ∫κ² ds, centerline at 1 Å")
+        ax[3].bar(x + 0.2, [c["E_angle_lammps_eV"] for c in v5], 0.4, label="LAMMPS angle energy, 20 Å segments")
+        for k, c in enumerate(v5):
+            ax[3].annotate(f"{100 * c['rel_err']:+.2f} %\nafter release:\n{c['E_angle_after_release_eV']:.1e} eV,\n"
+                           f"offset {c['max_offset_from_base_line_after_release_A']:.1e} Å",
+                           (k, max(c["E_bend_continuum_1A_eV"], c["E_angle_lammps_eV"])), ha="center", fontsize=7,
+                           xytext=(0, 4), textcoords="offset points")
+        ax[3].set_xticks(x, [f"waviness {c['amp_A']:g} Å" for c in v5])
+        ax[3].set(ylabel="bending energy (eV)", title="V5: wavy tubes: stored energy, and release to straight")
+        ax[3].legend(fontsize=7, loc="upper left")
+        ax[3].set_ylim(0, 1.6 * max(c["E_bend_continuum_1A_eV"] for c in v5))
     fig.suptitle("Simulation: validation of LAMMPS mesocnt (run 9)", fontsize=10)
     fig.tight_layout()
     fig.savefig(out / "validation.png", dpi=130)
-    print(f"wrote {out / 'validation.json'} in {res['wall_s']} s")
+    print(f"wrote {out / 'validation.json'} and validation.png ({res.get('wall_s')} s)")
 
 
 if __name__ == "__main__":

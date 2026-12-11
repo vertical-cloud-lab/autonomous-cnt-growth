@@ -65,6 +65,30 @@ def num(x):
     return float(m.group(1)) if m else None
 
 
+def measures(r):
+    """Initial modulus (contact to peak), peak (buckling) stress, plateau stress and unloading slope.
+
+    forest.py's own E_max_tangent uses 2 % windows from contact and E_unload fits the end of unloading
+    rather than its start; both are recomputed here from the stored curves.
+    """
+    e, s = np.array(r["load"]["strain"]), np.array(r["load"]["stress_MPa"])
+    eu, su = np.array(r["unload"]["strain"]), np.array(r["unload"]["stress_MPa"])
+    ec = r["contact_strain"]
+    ipk = int(np.argmax(s))
+    spk, epk = float(s[ipk]), float(e[ipk])
+    m = (e >= ec) & (e <= epk) & (s <= 0.6 * spk)
+    if m.sum() >= 3:
+        Ei = float(np.polyfit(e[m], s[m], 1)[0])
+    else:
+        Ei = spk / max(epk - ec, 1e-6)
+    emax = float(e.max())
+    pl = (e >= 0.05) & (e <= emax)
+    mu = eu >= eu.max() - 0.02
+    Eu = float(np.polyfit(eu[mu], su[mu], 1)[0]) if mu.sum() >= 3 else float("nan")
+    return {"E_initial_MPa": Ei, "n_points_initial": int(m.sum()), "peak_stress_MPa": spk, "peak_strain": epk,
+            "plateau_stress_MPa": float(s[pl].mean()) if pl.any() else float("nan"), "E_unload_start_MPa": Eu}
+
+
 def load_runs(d: Path):
     runs = {}
     for p in sorted(d.glob("*.json")):
@@ -150,23 +174,125 @@ def punch_table():
     return out, (min(Es), float(np.median(Es)), max(Es)), (min(Ss), max(Ss))
 
 
+def rate_series(out: Path):
+    """Damping and rate test (damping_test.py): peak stress against punch speed, rate fit, figure."""
+    d = out / "damping"
+    runs = load_runs(d) if d.exists() else {}
+    if not runs:
+        return None
+    rows = []
+    for nm, r in runs.items():
+        i = r["inputs"]
+        q = measures(r)
+        v = r["H0_A"] * i["max_strain"] / (i["load_ns"] / i.get("rate_factor", 1.0) * 1e3)  # A/ps
+        rows.append({"name": nm, "height_A": i["height"], "damp_ps": i["damp_ps"], "load_ns": i["load_ns"],
+                     "max_strain": i["max_strain"], "speed_A_per_ps": v, "speed_m_per_s": v * 100.0,
+                     "strain_rate_per_s": r["strain_rate_per_s"], "peak_stress_MPa": q["peak_stress_MPa"],
+                     "peak_strain": q["peak_strain"],
+                     "mean_stress_1_2pct_MPa": float(np.mean([b for a_, b in zip(r["load"]["strain"], r["load"]["stress_MPa"])
+                                                             if 0.01 <= a_ <= 0.02])),
+                     "recovery_fraction": r["recovery_fraction"],
+                     "loss_coefficient": r["loss_coefficient"], "euler_stress_MPa": euler(r)})
+    res = {"cases": rows}
+    # sigma_peak = s_qs + alpha * v^beta through the three critical-damping 100 nm cases (exact for 3 points)
+    S = sorted([x for x in rows if x["height_A"] == 1000.0], key=lambda x: x["speed_A_per_ps"])
+    if len(S) == 3:
+        for key, qn in (("fit_100nm", "peak_stress_MPa"), ("fit_100nm_mean_1_2pct", "mean_stress_1_2pct_MPa")):
+            (v1, s1), (v2, s2), (v3, s3) = [(x["speed_A_per_ps"], x[qn]) for x in S]
+            # equal speed ratios (4x): (s3 - q)(s1 - q) = (s2 - q)^2
+            qs = (s1 * s3 - s2 ** 2) / (s1 + s3 - 2 * s2)
+            beta = math.log((s3 - qs) / (s2 - qs)) / math.log(v3 / v2)
+            alpha = (s3 - qs) / v3 ** beta
+            v10 = (0.1 * qs / alpha) ** (1 / beta)
+            res[key] = {"measure": qn, "sigma_qs_MPa": qs, "beta": beta, "alpha_MPa_per_(A/ps)^beta": alpha,
+                        "speed_for_10pct_excess_A_per_ps": v10, "speed_for_10pct_excess_m_per_s": v10 * 100,
+                        "loading_time_to_2pct_ns_at_that_speed": 0.02 * 1000.0 / v10 / 1e3,
+                        "slowest_case_excess_fraction": s1 / qs - 1,
+                        "euler_free_tube_MPa": S[0]["euler_stress_MPa"],
+                        "note": "three points, three parameters: an exact fit, no uncertainty from it"}
+    (out / "rate_series.json").write_text(json.dumps(res, indent=1, default=float))
+    fig, axs = plt.subplots(1, 3, figsize=(15, 4.6))
+    cols = {"damp10_rate1": "#ec4647", "damp600_rate1": "#f47230", "damp600_rate0.25": "#257de0",
+            "h1000_damp150_t1": "#f47230", "h1000_damp150_t4": "#00b894", "h1000_damp150_t16": "#257de0"}
+    labs = {"damp10_rate1": "10 ps damping, sweep rate (2 ns to 5 %)", "damp600_rate1": "600 ps, sweep rate",
+            "damp600_rate0.25": "600 ps, quarter rate (8 ns to 5 %)",
+            "h1000_damp150_t1": "1 ns to 2 %", "h1000_damp150_t4": "4 ns to 2 %", "h1000_damp150_t16": "16 ns to 2 %"}
+    for k, (ax, H) in enumerate(((axs[0], 2000.0), (axs[1], 1000.0))):
+        for nm, r in sorted(runs.items()):
+            if r["inputs"]["height"] != H:
+                continue
+            ax.plot(r["load"]["strain"], r["load"]["stress_MPa"], color=cols.get(nm, MUTED), lw=1.6, label=labs.get(nm, nm))
+            ax.plot(r["unload"]["strain"], r["unload"]["stress_MPa"], color=cols.get(nm, MUTED), lw=0.8, ls="--")
+            eu = euler(r)
+        ax.axhline(eu, color=MUTED, lw=1, ls=":")
+        ax.text(ax.get_xlim()[1] * 0.98 if k else 0.049, eu * 1.04, "Euler load of free tubes", ha="right", fontsize=7.5, color=MUTED)
+        ax.set_title(("200 nm tubes: damping and rate" if H == 2000.0 else "100 nm tubes, critical damping (150 ps): rate")
+                     + "\nload solid, unload dashed; 4 × 4 forest, pitch 200 Å", fontsize=9.2, loc="left")
+        ax.set_xlabel("engineering strain", fontsize=8.5)
+        ax.set_ylabel("punch stress (MPa)", fontsize=8.5)
+        style(ax)
+        ax.legend(fontsize=7.5, frameon=False, loc="upper right")
+    ax = axs[2]
+    for H, mk, c in ((2000.0, "s", "#f47230"), (1000.0, "o", "#257de0")):
+        S = sorted([x for x in rows if x["height_A"] == H and x["damp_ps"] >= 100], key=lambda x: x["speed_m_per_s"])
+        if S:
+            ax.plot([x["speed_m_per_s"] for x in S], [x["peak_stress_MPa"] for x in S], mk + "-", color=c, ms=7,
+                    label=f"{H / 10:.0f} nm, near-critical damping")
+            ax.axhline(S[0]["euler_stress_MPa"], color=c, lw=0.9, ls=":")
+    S10 = [x for x in rows if x["damp_ps"] < 100]
+    if S10:
+        ax.plot([x["speed_m_per_s"] for x in S10], [x["peak_stress_MPa"] for x in S10], "x", color="#ec4647", ms=9, mew=2,
+                label="200 nm, 10 ps damping (the sweep's protocol)")
+    vv = np.logspace(-3, 1, 100)
+    f = res.get("fit_100nm")
+    if f:
+        ax.plot(vv, f["sigma_qs_MPa"] + f["alpha_MPa_per_(A/ps)^beta"] * (vv / 100) ** f["beta"], color="#257de0", lw=1, ls="--",
+                label=f"fit to peaks: {f['sigma_qs_MPa']:.3f} MPa + a v^{f['beta']:.2f}")
+    S = sorted([x for x in rows if x["height_A"] == 1000.0], key=lambda x: x["speed_m_per_s"])
+    ax.plot([x["speed_m_per_s"] for x in S], [x["mean_stress_1_2pct_MPa"] for x in S], "o", mfc="white", mec="#00b894",
+            ms=7, mew=1.5, label="100 nm, mean stress over 1 to 2 % strain")
+    g = res.get("fit_100nm_mean_1_2pct")
+    if g:
+        ax.plot(vv, g["sigma_qs_MPa"] + g["alpha_MPa_per_(A/ps)^beta"] * (vv / 100) ** g["beta"], color="#00b894", lw=1, ls="--",
+                label=f"fit to means: {g['sigma_qs_MPa']:.3f} MPa + a v^{g['beta']:.2f}")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlabel("punch speed (m/s)", fontsize=8.5)
+    ax.set_ylabel("peak stress (MPa)", fontsize=8.5)
+    ax.set_title("Peak stress against punch speed (dotted: Euler load of free tubes)", fontsize=9.2, loc="left")
+    style(ax)
+    ax.legend(fontsize=7, frameon=False, loc="upper left")
+    fig.suptitle("Is the punch loading quasi-static? Damping and rate test on one forest (simulation)", fontsize=10.5,
+                 x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.savefig(out / "rate_series.png", dpi=150)
+    plt.close(fig)
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default=str(HERE.parent / "out" / "forest"))
     a = ap.parse_args()
     out = Path(a.out)
+    rs = rate_series(out)
+    if rs:
+        print(json.dumps(rs.get("fit_100nm"), indent=1, default=float))
     runs = load_runs(out)
     rows = []
     for nm, r in runs.items():
         i = r["inputs"]
         nA_m2 = r["n_tubes"] / r["area_A2"] * 1e20
-        E = r["E_max_tangent_MPa"]
+        q = measures(r)
+        E = q["E_initial_MPa"]
         rows.append({
             "name": nm, "nx": i["nx"], "pitch_A": i["pitch"], "amp_A": i["amp"], "seed": i["seed"], "T_K": i["T"],
             "rate_factor": i.get("rate_factor", 1.0), "height_A": i["height"], "H0_relaxed_A": r["H0_A"],
             "areal_density_per_cm2": r["areal_density_per_cm2"], "mass_density_g_cm3": r["mass_density_g_cm3"],
             "strain_rate_per_s": r["strain_rate_per_s"], "contact_strain": r["contact_strain"],
-            "E_max_tangent_MPa": E, "E_unload_MPa": r["E_unload_MPa"], "peak_stress_MPa": r["peak_stress_MPa"],
+            "E_initial_MPa": E, "n_points_initial": q["n_points_initial"], "peak_stress_MPa": q["peak_stress_MPa"],
+            "peak_strain": q["peak_strain"], "plateau_stress_MPa": q["plateau_stress_MPa"],
+            "E_unload_start_MPa": q["E_unload_start_MPa"],
             "stress_5pct_MPa": r["stress_at_5pct_MPa"], "stress_10pct_MPa": r["stress_at_10pct_MPa"],
             "recovery_fraction": r["recovery_fraction"], "loss_coefficient": r["loss_coefficient"],
             "E_castigliano_MPa": r["E_noninteracting_castigliano_MPa"], "E_tong_MPa": tong(r),
@@ -177,7 +303,8 @@ def main():
         })
     for x in rows:
         x["l_eff_over_spacing"] = x["l_eff_nm"] / x["spacing_nm"] if x["l_eff_nm"] else None
-        x["E_over_castigliano"] = x["E_max_tangent_MPa"] / x["E_castigliano_MPa"]
+        x["E_over_castigliano"] = x["E_initial_MPa"] / x["E_castigliano_MPa"]
+        x["peak_over_euler"] = x["peak_stress_MPa"] / x["euler_stress_MPa"]
     keys = list(rows[0].keys()) if rows else []
     with open(out / "summary.csv", "w", newline="") as f:
         w = csv.DictWriter(f, keys)
@@ -192,15 +319,16 @@ def main():
         S = [x for x in rows if x["amp_A"] == amp and x["nx"] == 6 and x["T_K"] < 50 and x["rate_factor"] == 1.0]
         if len({x["pitch_A"] for x in S}) >= 2:
             X = np.log([x["areal_density_per_cm2"] for x in S])
-            Y = np.log([x["E_max_tangent_MPa"] for x in S])
-            b = float(np.polyfit(X, Y, 1)[0])
-            bs = []
-            for _ in range(2000):
-                k = rng.integers(0, len(S), len(S))
-                if len(set(X[k])) >= 2:
-                    bs.append(np.polyfit(X[k], Y[k], 1)[0])
-            summ[f"exponent_E_vs_nA_amp{amp:g}"] = {"b": b, "p16": float(np.percentile(bs, 16)),
-                                                     "p84": float(np.percentile(bs, 84)), "n": len(S)}
+            for qn in ("E_initial_MPa", "peak_stress_MPa", "plateau_stress_MPa"):
+                Y = np.log([x[qn] for x in S])
+                b = float(np.polyfit(X, Y, 1)[0])
+                bs = []
+                for _ in range(2000):
+                    k = rng.integers(0, len(S), len(S))
+                    if len(set(X[k])) >= 2:
+                        bs.append(np.polyfit(X[k], Y[k], 1)[0])
+                summ[f"exponent_{qn}_vs_nA_amp{amp:g}"] = {"b": b, "p16": float(np.percentile(bs, 16)),
+                                                            "p84": float(np.percentile(bs, 84)), "n": len(S)}
     # checks against the reference forest p200_a40_s1
     ref = by.get("p200_a40_s1")
     chk = {}
@@ -209,8 +337,8 @@ def main():
                         ("p200_a40_s1_T300", "300 K"), ("p200_a40_s1_10x10", "10 x 10 tubes"),
                         ("p200_a40_s2", "second seed")):
             if nm in by:
-                chk[lab] = {q: by[nm][q] / ref[q] - 1 for q in ("E_max_tangent_MPa", "stress_10pct_MPa", "peak_stress_MPa",
-                                                              "E_unload_MPa") if ref[q]}
+                chk[lab] = {q: by[nm][q] / ref[q] - 1 for q in ("E_initial_MPa", "peak_stress_MPa", "plateau_stress_MPa",
+                                                              "E_unload_start_MPa") if ref[q]}
         if ref["nve_drift_rel_ke_per_ns"] is not None:
             chk["NVE drift, fraction of kinetic energy per ns"] = ref["nve_drift_rel_ke_per_ns"]
     summ["checks_relative_to_p200_a40_s1"] = chk
@@ -302,22 +430,24 @@ def figures(runs, rows, lit, out):
         if not S:
             continue
         n = [x["areal_density_per_cm2"] for x in S]
-        ax.plot(n, [x["E_max_tangent_MPa"] for x in S], mk, ms=7, mfc="#257de0" if amp == 40 else "white",
-                mec="#257de0", label=f"simulation, waviness {amp:g} Å (max tangent)")
+        ax.plot(n, [x["E_initial_MPa"] for x in S], mk, ms=7, mfc="#257de0" if amp == 40 else "white",
+                mec="#257de0", label=f"initial modulus, waviness {amp:g} Å")
         ax.plot(n, [x["E_castigliano_MPa"] for x in S], mk + "--", ms=5, color="#f47230", mfc="none",
                 label=f"non-interacting tubes (Castigliano), {amp:g} Å")
+        ax.plot(n, [x["peak_stress_MPa"] for x in S], mk, ms=6, mfc="#00b894" if amp == 40 else "white", mec="#00b894",
+                label=f"peak stress, waviness {amp:g} Å")
     nn = np.logspace(np.log10(min(x["areal_density_per_cm2"] for x in rows) * 0.8),
                      np.log10(max(x["areal_density_per_cm2"] for x in rows) * 1.25), 50)
     r0 = next(iter(runs.values()))
     t_per_n = tong(r0) / r0["areal_density_per_cm2"]
     e_per_n = euler(r0) / r0["areal_density_per_cm2"]
     ax.plot(nn, t_per_n * nn, color="#6a4ce2", lw=1.4, label="Tong: 2π² n EI ⟨1/λ²⟩")
-    ax.plot(nn, e_per_n * nn, color=MUTED, lw=1.2, ls=":", label="Euler load of free tubes (stress)")
+    ax.plot(nn, e_per_n * nn, color="#00b894", lw=1.2, ls=":", label="Euler load of free tubes (as stress)")
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel("areal density of tubes (cm⁻²)", fontsize=8.5)
     ax.set_ylabel("modulus or stress (MPa)", fontsize=8.5)
-    ax.set_title("Modulus against areal density", fontsize=9.5, loc="left")
+    ax.set_title("Initial modulus and peak stress against areal density", fontsize=9.5, loc="left")
     style(ax)
     ax.legend(fontsize=7, frameon=False, loc="upper left")
     ax = axs[1]

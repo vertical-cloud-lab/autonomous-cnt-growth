@@ -24,26 +24,45 @@ runs the production array. Nothing here has run on ORC yet.
   approximate-chain method), so line searches stall. Loading is damped dynamics at 10 K with rate
   checks (half and double speed) and an NVE energy-drift check.
 
+## Why the plan has two phases
+
+On the runner, the punch loading turned out to be rate-dominated
+([`../../mesoscale/out/forest/rate_series.png`](../../mesoscale/out/forest/rate_series.png)). On one
+4 × 4 forest, 200 nm tall, the peak stress was 1.67 MPa with 10 ps Langevin damping at 5 m/s, 0.80 MPa
+with 600 ps damping and 0.22 MPa at a quarter of the speed. A 200 nm (10,10) tube's lowest bending mode
+has a 7.7 ns period; 10 ps damping makes it relax in about 150 ns, so a 6 ns load never lets the tubes
+bend out of the way. At near-critical damping (100 nm tubes, 150 ps), the mean stress over 1 to 2 %
+strain reaches 4 % of its extrapolated quasi-static value (0.103 MPa) at 0.125 m/s, while the peak
+needs about 0.035 m/s for 10 %. Relaxation times grow as the height squared. The old plan (1 µm
+forests, 20 ns per load) would have been rate-dominated, so phase 1 measures the convergence on the
+production forest size before phase 2 spends the bulk of the hours.
+
 ## Steps (for whoever runs it; this repo has no ORC access)
 
 1. `bash build_lammps.sh` on a compute node (about 15 min on 8 cores) after loading a compiler, CMake
    (3.20 or newer) and MPI with `module load` at pinned versions. It prints the potential file's
    SHA-256; it must match the value in the script.
 2. Smoke: `sbatch --array=0 --time=00:30:00 --export=ALL,SMOKE=1 job.slurm`. Compare its JSON with
-   [`smoke/smoke.json`](smoke/smoke.json) (runner): `E_max_tangent_MPa` and `peak_stress_MPa` within
-   10 % (different MPI decomposition, same seed), `nve_check.drift_rel_ke_per_ns` of the same order,
-   and `node_steps_per_s` per core at least half the runner's. Stop if any fails.
-3. `sbatch --test-only job.slurm`, then `sbatch job.slurm` (tasks 0 to 39; give task 36 12 h and task
-   39 24 h with `--time` on a separate submission).
+   [`smoke/smoke.json`](smoke/smoke.json) (runner): `peak_stress_MPa` within 10 % (different MPI
+   decomposition, same seed), `nve_check.drift_rel_ke_per_ns` of the same order, and
+   `node_steps_per_s` per core at least half the runner's. Stop if any fails.
+3. `sbatch --test-only job.slurm`, then phase 1: `sbatch --array=0-6 --time=12:00:00 --export=ALL,PHASE=1 job.slurm`.
+4. From phase 1, pick the loading time at which the mean stress over 1 to 2 % strain changes by less
+   than 5 % on a further fourfold slowdown (and say whether the peak converged). If the 20 fs timestep
+   (task 6) matches task 1 within 5 % with NVE drift below 1 % of the kinetic energy per ns, add `--dt 0.020`.
+5. Phase 2: `sbatch --array=0-13 --export=ALL,PHASE=2,LOAD_NS=<from step 4> job.slurm` (task 12 needs `--time=24:00:00`).
 
-| Item | Value |
-|---|---|
-| Partition | m12 (`--constraint zen3`), 32 tasks, 32 GB, 6 h per task |
-| Tasks | 36 grid (pitch 100, 150, 200, 300 Å × waviness 20, 40, 80 Å × 3 seeds) + 4 checks (half and double rate, 300 K, 32 × 32 tubes) |
-| Forest | 16 × 16 tubes, 1 µm tall (128,256 nodes), relaxed 1 ns, load-unload to 30 % strain over 20 ns each way |
-| Estimate | about 2.2 h and 70 core-hours per task; about 3,100 core-hours in all (runner speed, 70 % parallel efficiency assumed) |
-| Storage | JSON about 1 MB and relaxed frame about 8 MB per task (bring back, about 0.4 GB); trajectories about 160 MB per task on scratch (keep 30 days, don't bring back) |
-| Software | Python 3 with numpy (no other packages); LAMMPS from `build_lammps.sh` |
+| Item | Phase 1 | Phase 2 |
+|---|---|---|
+| Tasks | 7: 200 nm at 25, 100, 400 ns to 5 %; 100 nm at 6.25, 25, 100 ns; a 20 fs timestep check | 14: pitch 100, 150, 200, 300 Å × 3 seeds at 200 nm, 10 % strain; 32 × 32 tubes; 300 K |
+| Forest | 16 × 16 tubes (25,856 nodes at 200 nm), pitch 200 Å, near-critical damping (600 ps at 200 nm, 150 ps at 100 nm) | same, loading time from phase 1 (default 200 ns to 10 %, 0.1 m/s) |
+| Estimate | about 435 core-hours (task 2 about 9 h) | about 2,300 core-hours |
+| Partition | m12 (`--constraint zen3`), 32 tasks, 32 GB | same; 6 h per task, 24 h for task 12 |
+| Storage | JSON about 1 MB and relaxed frame about 8 MB per task (bring back); trajectories about 160 MB per task on scratch (keep 30 days, don't bring back) | same |
+| Software | Python 3 with numpy (no other packages); LAMMPS from `build_lammps.sh` | same |
+
+Estimates use the runner speed (2.4 to 3.6 million node-steps/s per core) and 70 % parallel
+efficiency at 32 ranks, about 67 million node-steps/s per task.
 
 ## What to bring back, and the checks
 
@@ -52,17 +71,18 @@ Commit, in a later run, to `simulation/mesoscale/out/forest-orc/<date>/`: every 
 (job ids and counts only; no user names or home paths). Then rerun
 `python simulation/mesoscale/mesocnt/analyze_forest.py --out simulation/mesoscale/out/forest-orc/<date>`.
 
-The round passes when:
-- half and double rate change the maximum tangent modulus by less than 10 % (otherwise slow the loading and rerun);
-- NVE drift stays below 1 % of the kinetic energy per ns;
-- the 32 × 32 forest is within 10 % of the 16 × 16 one (otherwise the box is too small);
-- the three seeds give a spread that the power-law fit of modulus against areal density reports as its uncertainty.
+Phase 2 passes when the 32 × 32 forest is within 10 % of the 16 × 16 one (otherwise the box is too
+small), NVE drift stays below 1 % of the kinetic energy per ns, and the three seeds' spread is reported as
+the uncertainty of the stress against areal density.
 
 ## Known limits (see `../../mesoscale/README.md`)
 
 (10,10) single-wall tubes only (the one tabulated potential); real forests are 5 to 30 nm multiwall
 tubes. Waviness amplitude over wavelength is 0.01 to 0.05 here, against about 0.1 to 0.2 in grown
 forests, because curvature is capped below the kink radius and overlapping shapes are redrawn. Both
-need new potential tables and a soft-start builder before the modulus can be compared with
-measurements in absolute terms; the dimensionless comparison (bending span over tube spacing) is in
-`../../mesoscale/out/forest/`.
+need new potential tables and a builder that holds waviness before the modulus can be compared with
+measurements in absolute terms: `angle_style mesocnt` has no natural curvature, so a sparse forest's
+built waviness straightens once the damping lets it (V5), and the waviness axis of the first plan was
+dropped. Options: grow the forest in the simulation (tubes added at the base while interacting, as in
+Maschmann's frame model), or give each angle its own rest angle (a harmonic angle style with binned
+rest angles, losing mesocnt's kink model).

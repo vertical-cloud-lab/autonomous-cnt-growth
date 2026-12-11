@@ -1,12 +1,154 @@
-# Run 9: mesoscale forest and population growth-termination models
+# Run 9: mesoscale forest mechanics and population growth-termination models
 
-**Status (2026-12-11, in progress):** simulation wave run 9 on PR 42. Nothing here is validated on this
-instrument, which does not exist yet; every figure is labeled "Simulation".
+**Status (2026-12-11):** simulation wave run 9 on PR 42, done on a 4-vCPU GitHub runner in 5.5 h.
+Nothing here is validated on this instrument, which does not exist yet. Every figure is labeled
+"simulation", and the fitted curves are published data digitized here. Changes needed outside this
+folder are in [`HANDOFF.md`](HANDOFF.md).
 
 | Folder | What |
 |---|---|
-| [`mesocnt/`](mesocnt/) | LAMMPS `mesocnt` (MESONT) validation cases and runner-scale forest compression |
-| [`lammps-patch/`](lammps-patch/) | a three-hunk patch to LAMMPS's `angle_mesocnt.cpp` (stable 30 Sep 2026) found during validation |
-| [`literature/`](literature/) | Edison queries (the key was refused, 403) and the manual literature synthesis |
+| [`termination/`](termination/) | six termination hypotheses as height and mass models, fits to 40 published curves with bootstrap uncertainty, and which in-situ measurements separate them |
+| [`mesocnt/`](mesocnt/) | LAMMPS `mesocnt` validation (V1 to V5), runner-scale forest compression, the damping and rate test, analysis and animation |
+| [`lammps-patch/`](lammps-patch/) | a three-hunk patch to LAMMPS's `angle_mesocnt.cpp` (stable 30 Sep 2026), found in validation |
+| [`data/`](data/) | digitized growth curves (14 datasets, SHA-256-checked scripts), 38 measured forest moduli, 44 in-situ methods |
+| [`literature/`](literature/) | forest mechanics and termination-mechanism reviews with sources; Edison queries (key refused) |
+| [`out/`](out/) | results as JSON and CSV, figures |
 
-The report, rerun commands and package versions are filled in at the end of the run.
+## 1. Questions and the decisions they feed
+
+| Question | Decides | Traces to |
+|---|---|---|
+| Which in-situ measurements, at what noise and rate, tell the termination hypotheses apart? | the height and mass requirements, and whether in-situ mass is needed at all | SQ-01, SQ-02, Q-S1; REQ-401, REQ-404, REQ-405 |
+| What do published growth curves say about the hypotheses, with uncertainty? | the priors and the first experiments | SQ-01, SQ-08 |
+| How do areal density and waviness set a forest's compressive response, and what does the in-situ punch have to cover? | force range, resolution and punch sizes; the supercomputer production plan | SQ-04, SQ-52, Q-S2; REQ-501, REQ-502, REQ-504 |
+
+## 2. Termination hypotheses ([`termination/models.py`](termination/models.py))
+
+Each hypothesis gives the forest height H(t) and the areal mass m(t) (so the density of each new
+slice, dm/dH). Root growth: the newest material is at the bottom.
+
+| Model | Mechanism | Height | Density of new slices |
+|---|---|---|---|
+| M1 | every tube slows (catalyst deactivation, one lifetime τ) | v0 τ (1 − e^(−t/τ)) | constant ρ0 |
+| M1s | every tube slows, then all stop at once at ts | M1, flat after ts | constant |
+| M2 | tubes die one by one (Weibull lifetimes τ_d, shape k); live tubes grow at v0 and carry the dead ones; collective stop when the live fraction falls to f_c | v0 t until the stop | ρ0 × live fraction |
+| M3 | M2 plus slowing of each tube (τ_v) | | |
+| M4 | tubes die one by one and each stays anchored where it stopped; mean-field forest front | v0 ∫ f dt (stretched exponential) | ρ0 f |
+| M5 | supply limited by diffusion through the forest: rate v0 / (1 + H/L_D) | L_D (√(1 + 2 v0 t / L_D) − 1) | constant |
+
+Identities checked in the code: M4 at k = 1 has exactly M1's height curve (to 3e-13), and M3 with
+τ_v → ∞ is M2. The literature review ([`literature/termination-models.md`](literature/termination-models.md))
+numbers the published mechanisms L1 to L8 and maps them onto these.
+
+### 2.1 Published curves ([`out/termination/published_fits.json`](out/termination/published_fits.json))
+
+Height-only fits with the noise level profiled out, ranked by AICc; 16 to 84 % ranges from a
+60-sample residual bootstrap of the best model. Units: s and µm (Puretzky 2005 in µm too).
+
+![published fits](out/termination/published_fits.png)
+
+| Curve | Points | Best (height only) | Next best | Best model's parameters (16 to 84 %) | rms (µm) |
+|---|---|---|---|---|---|
+| Einarsson 2008, 25 curves | 25 × 39 to 40 | M4 on 25 of 25 | M1 behind by ΔAICc 19 to several hundred (median 131) | Weibull k median 0.60 (0.35 to 0.85) | |
+| Futaba 2005, Fig. 1 | 11 | M1 | M1s, ΔAICc 5.9 | τ = 248 (235 to 264) s | 17.9 |
+| Vinten 2010, Fig. 3a, 900 °C | 41 | M1s | M4, ΔAICc 27.0 | stop = 231 (228 to 233) s; τ = 285 (266 to 296) s | 1.7 |
+| Meshot 2020, Fe | 124 | M1s | M4, ΔAICc 35.4 | stop = 13,200 (13,100 to 13,300) s | 36 |
+| Meshot 2020, Fe/Mo | 123 | M1s | M5, ΔAICc 8.8 | stop = 12,900 (12,700 to 13,200) s; τ unbounded (linear, then stop) | 33 |
+| Xiang 2007, Fig. S1a | 147 | M4 | M1s, ΔAICc 40.6 | τ_d = 54.4 (53.7 to 55.0) s; k = 1.08 (1.07 to 1.09) | 0.08 |
+| Puretzky 2005, 600 °C | 28 | M4 | M1s, ΔAICc 67.3 | τ_d = 321 (319 to 322) s; k = 2.17 (2.12 to 2.22) | 0.019 |
+| Puretzky 2005, 775 and 800 °C | 23, 8 | M5 or M1 (tie) | | L_D unbounded: no curvature to fit | |
+| Puretzky 2005, 850 °C | 6 | M1 | M5, ΔAICc 16.4 | τ = 70.9 (69.1 to 72.4) s | 0.005 |
+| Puretzky 2008, Fig. 3a, 730 °C | 58 | M1 | M4, ΔAICc 0.9 | τ = 773 (728 to 814) s | 37 |
+| Li 2016, Fig. 3a and 8b (5 curves) | 5 to 7 each | M1 (4), M1s (1) | | too few points for firm ranking | 10 to 72 |
+
+Reading: smooth, stretched decays (M4, a spread of lifetimes) dominate the in-situ absorbance data;
+video and laser-ranging data with dense sampling often show an abrupt stop (M1s). Height alone
+cannot say whether an abrupt stop is synchronous (M1s) or collective (M2, M3): section 2.3.
+
+### 2.2 Height and density of the same growths (Li et al. 2016, Fig. 8b and 8d)
+
+The only published height and density pairs from the same forests (separate ex-situ growths, four
+moisture levels, 4 to 7 points each). The joint fits hold the initial density to 0.003 to 0.3 g/cm³
+and test a dense top crust (up to 0.5 g/cm³ over the first 5 µm) as an alternative to fewer tubes.
+
+- The average density falls 3 to 5 times (62 to 71 mg/cm³ at 3 min, 12 to 25 mg/cm³ at 15 to 40 min)
+  while the height levels off. Constant-density models (M1, M1s, M5) miss it by 0.016 to 0.020 g/cm³
+  rms; population models (M2, M3, M4) fit it to 0.0006 to 0.004 g/cm³. The capped crust reaches only
+  0.005 to 0.010 g/cm³ and sits at its cap.
+- AICc ranks a population model first at three of four moisture levels, but decisively only at
+  < 15 ppm, where the best constant-density model trails by ΔAICc 26 (best: M2, Weibull k = 1.44, 16 to
+  84 % range 1.31 to 1.46, collective stop below 0.1 % live). At 40 and 450 ppm, M1s trails by only 1.8
+  and 0.6: with 6 density points, the AICc penalty for the extra parameters nearly cancels the density
+  misfit. At 120 ppm (5 heights, 4 densities) the 6-parameter models are not supported and M1 ranks
+  first despite missing the density.
+- What happens before the first density point (3 min) is not identified: at 40 ppm the initial density
+  goes to its 0.3 g/cm³ cap (bootstrap 0.13 to 0.3). In-situ mass from the first minute would pin it.
+
+### 2.3 Which measurements discriminate ([`termination/discriminate.py`](termination/discriminate.py), [`out/termination/discrimination.json`](out/termination/discrimination.json))
+
+Synthetic 40 min runs from each hypothesis (about 1 mm of forest at 0.03 g/cm³, base parameters in the
+script), every rival fitted to the noise-free data: expected ΔAIC = misfit/σ² + 2Δk, decisive above 10.
+Monte Carlo check: 8 noisy runs per hypothesis, all six refitted, AICc.
+
+![discrimination](out/termination/discrimination.png)
+
+- **Height alone cannot separate a collective stop from a synchronous one, at any noise or rate.**
+  M2 (fewer tubes, collective stop) and M3 are fitted by M1s (every tube slows, then all stop) with
+  ΔAIC of −1.75, so the simpler wrong model wins. Monte Carlo at REQ-401 (2 µm, 1 Hz): runs from M2
+  were called M1s in 8 of 8, runs from M3 in 4 of 8.
+- **Adding areal mass identifies all six:** 48 of 48 correct at REQ-404 (10 µg per 10 s on 1 cm²).
+  The expected ΔAIC for the hardest pairs (M2 or M3 against M1s) stays above 10 up to about 390 µg of
+  noise per 10 s sample, which is about 13 % of the final areal mass (3 mg/cm²). It scales with the
+  forest: a 100 µm forest at 0.01 g/cm³ (0.1 mg/cm²) needs about 13 µg, close to REQ-404's 10 µg.
+- **Height requirement for the pairs height can separate:** the hardest is M5 against M4, decisive
+  with height noise up to 17 µm at 1 Hz, or at 2 µm with samples every 15 s or faster (ΔAIC 34 at 15 s,
+  8.5 at 60 s). REQ-401 (2 µm, 1 Hz) has a margin of about 8 in noise and 15 in rate for this question.
+- Nested pairs (a rival that contains the truth: M1 → M1s, M3 or M4; M1s → M3; M2 → M3) can only be
+  separated by parsimony (ΔAIC = 2Δk); the extra parameters go to their limits, which is the answer.
+
+## 3. LAMMPS `mesocnt` validation ([`mesocnt/validate_mesocnt.py`](mesocnt/validate_mesocnt.py))
+
+FOREST_VALIDATION_PLACEHOLDER
+
+## 4. Forest compression at runner scale
+
+FOREST_RESULTS_PLACEHOLDER
+
+## 5. Rerun
+
+```bash
+# Python 3.12.16 venv: numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, pandas 3.1.2, ase 3.30.0
+# (V1 atomistic sum), pymupdf 2.2 (digitizers), edison-client 0.19.0 (queries only)
+# LAMMPS stable 30 Sep 2026 update 1, MPI, packages MESONT MOLECULE EXTRA-FIX EXTRA-COMPUTE MISC OPENMP,
+# with lammps-patch/angle_mesocnt_run9.patch (patch -p1); potential C_10_10.mesocnt, sha256 923f600a...dc346.
+# simulation/orc/mesocnt-forest/build_lammps.sh does the build. OpenMPI on the runner: mpirun --use-hwthread-cpus.
+export LMP=/path/to/lmp MESOCNT_POT=/path/to/C_10_10.mesocnt
+cd simulation/mesoscale/termination
+python fit_published.py --boot 60 --out ../out/termination      # 40 s
+python discriminate.py --mc 8 --out ../out/termination          # 20 min on one core
+python plot_termination.py --out ../out/termination
+cd ../mesocnt
+python validate_mesocnt.py --out ../out/validation              # V1 to V5; --sections 5 reruns one
+python sweep.py --workers 4 --lmp $LMP                          # 10 forests, about 2.5 h on 4 vCPUs
+python damping_test.py --lmp $LMP                               # 6 cases, about 40 min on 3 vCPUs
+python analyze_forest.py --out ../out/forest
+python animate_forest.py --work /tmp/run9/forest/p100_a40_s1 --json ../out/forest/p100_a40_s1.json \
+    --out ../out/forest/p100_a40_s1.mp4
+```
+
+The digitizers in [`data/growth_curves/`](data/growth_curves/README.md) need the source PDFs (not
+committed); each refuses a file whose SHA-256 differs from the one it was written for.
+
+## 6. Not modeled, and limits
+
+- (10,10) single-wall tubes only (the one tabulated `mesocnt` potential); measured forests are 5 to
+  30 nm multiwall tubes, with 10² to 10⁴ times the bending stiffness per tube.
+- `mesocnt` has no natural curvature: built waviness is stored bending energy that neighbors must hold
+  (V5). Waviness amplitude over wavelength is 0.01 to 0.04 here, against about 0.1 to 0.2 in grown forests.
+- The termination models are deterministic mean-field curves; they ignore radial variation across a
+  substrate, run-to-run catalyst variation (Einarsson's sd(ln τ) = 0.50 between curves) and gas transients.
+- The discrimination assumes the in-situ mass measures only the forest (no deposits on the holder or
+  walls, buoyancy and flow drag removed) and that height is the forest top. Both are REQ-404 and REQ-401
+  verification items.
+- Edison returned 403 for this run's key; the four queries are in [`literature/edison/`](literature/edison/)
+  for a later run.

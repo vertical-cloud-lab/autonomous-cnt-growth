@@ -137,7 +137,7 @@ timestep        {dt}
 # 1. relaxation: van der Waals bundling at T
 velocity        mobile create {T} {seed} dist gaussian
 fix             nve mobile nve/limit 0.5
-fix             bath mobile langevin {T} {T} 1.0 {seed}
+fix             bath mobile langevin {T} {T} {relax_damp} {seed}
 run             2000
 unfix           nve
 fix             nve mobile nve
@@ -176,7 +176,7 @@ NVE_CHECK = """unfix           bath
 fix             nvechk all ave/time 100 1 100 c_thermo_pe c_ke1 file nve.txt
 run             {nnve}
 unfix           nvechk
-fix             bath mobile langevin {T} {T} 1.0 {seed}
+fix             bath mobile langevin {T} {T} {relax_damp} {seed}
 """
 
 
@@ -204,6 +204,8 @@ def main():
     ap.add_argument("--load-ns", type=float, default=8.0, help="loading time to max strain at rate factor 1")
     ap.add_argument("--rate-factor", type=float, default=1.0, help="2 = twice as fast")
     ap.add_argument("--damp-ps", type=float, default=10.0, help="Langevin damping time during loading")
+    ap.add_argument("--relax-damp-ps", type=float, default=1.0,
+                    help="Langevin damping time during relaxation (near-critical: about 0.6 ns for 200 nm tubes)")
     ap.add_argument("--bin-strain", type=float, default=0.0025)
     ap.add_argument("--nve-ps", type=float, default=0.0, help="NVE energy-drift check after relaxation")
     ap.add_argument("--dumps", type=int, default=20, help="frames during loading")
@@ -222,10 +224,11 @@ def main():
     nload = int(round(a.load_ns * 1000.0 / a.rate_factor / a.dt))
     nbin = max(1, int(round(nload * a.bin_strain / a.max_strain)))
     nnve = int(round(a.nve_ps / a.dt))
-    nve = NVE_CHECK.format(nnve=nnve, T=a.T, seed=a.seed) if nnve > 0 else ""
+    nve = NVE_CHECK.format(nnve=nnve, T=a.T, seed=a.seed, relax_damp=a.relax_damp_ps) if nnve > 0 else ""
     inp = INPUT.format(seg=a.seg, neigh=max(60.0, 3 * a.seg), pot=ml.POT, skin=max(10.0, a.seg / 2),
                        commcut=max(80.0, 4 * a.seg), thermo=max(1000, nload // 20), dt=a.dt, T=a.T,
                        seed=a.seed, seed2=a.seed + 1000, nrelax=int(round(a.relax_ps / a.dt)), damp=a.damp_ps,
+                       relax_damp=a.relax_damp_ps,
                        nve_check=nve, max_strain=a.max_strain, nload=nload, kind=10.0, nbin=nbin,
                        ndump=max(1, nload // a.dumps))
     (work / "in.forest").write_text(inp)
@@ -257,7 +260,7 @@ def main():
     tans = [(lo, slope(e_l, s_l, lo, lo + 0.02)) for lo in np.arange(e_c, min(e_c + 0.06, a.max_strain - 0.02), 0.0025)]
     E_max_tan = max((t for _, t in tans if np.isfinite(t)), default=float("nan"))
     smax = float(s_l.max())
-    unl = slope(e_u, s_u, e_u.min(), e_u.min() + 0.02)  # first 2 % of unloading (e_u starts at max strain)
+    unl = slope(e_u, s_u, e_u.max() - 0.02, e_u.max())  # first 2 % of unloading (e_u starts at max strain)
     rec = e_u[np.argmax(s_u < 0.02 * smax)] if (s_u < 0.02 * smax).any() else float("nan")
     w_load = float(np.trapezoid(s_l, e_l))
     w_unload = float(np.trapezoid(s_u[::-1], e_u[::-1]))

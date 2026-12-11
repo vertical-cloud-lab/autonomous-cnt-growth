@@ -1,0 +1,18 @@
+source_key,doi,test_method,E_MPa,D_nm,walls,EI_N_m2,nA_per_cm2,nA_source,spacing_nm,l_eff_nm,l_eff_over_spacing,height_um,assumed
+li2015_E-CNT,10.1088/0957-4484/26/24/245701,macroscopic uniaxial compression of freestanding cube (Instr,6.06,7,2.5,7.913e-23,1.292e+11,from mass density,27.82,129.9,4.67,1000,none
+li2015_EH-CNT,10.1088/0957-4484/26/24/245701,macroscopic uniaxial compression of freestanding cube (Instr,0.59,23,22,1.353e-20,5.52e+09,from mass density,134.6,1125,8.36,1000,none
+li2015_X-CNT,10.1088/0957-4484/26/24/245701,macroscopic uniaxial compression of freestanding cube (Instr,2.89,25,20,1.835e-20,6.444e+09,from mass density,124.6,639.6,5.134,1000,none
+poelma2014_uncoated,10.1002/adfm.201400693,"flat-punch micropillar compression, Agilent G200 with CSM, 1",200,9,7,3.062e-22,1e+10,reported,100,12.37,0.1237,100,inner diameter D/2
+pathak2009_200nm,10.1016/j.carbon.2009.03.042,"spherical nanoindentation (Ri = 1 um), indentation stress-st",1.7e+04,2,2.5,7.85e-25,1.507e+13,from mass density,2.576,2.638,1.024,0.2,none
+pathak2009_1.3um,10.1016/j.carbon.2009.03.042,"spherical nanoindentation, Ri = 1, 5, 13.5 um",1.8e+04,2,2.5,7.85e-25,1.507e+13,from mass density,2.576,2.564,0.9953,1.2-1.4,none
+gheitaghy2020_pristine_D150,10.3390/nano10061189,"flat-punch micropillar compression, nanoindenter with CSM, 1",95,30,22,3.725e-20,1.1e+10,reported,95.35,207.7,2.178,120,inner diameter D/2
+gheitaghy2020_pristine_D80,10.3390/nano10061189,"flat-punch micropillar compression, nanoindenter with CSM, 1",170,30,22,3.725e-20,1.1e+10,reported,95.35,155.2,1.628,120,inner diameter D/2
+gheitaghy2020_pristine_D30-50,10.3390/nano10061189,"flat-punch micropillar compression, nanoindenter with CSM, 1",355,30,22,3.725e-20,1.1e+10,reported,95.35,107.4,1.127,120,inner diameter D/2
+tong2005_40um,,"mini-loading platform, rigid quartz plate edge (500 um x 2 m",0.23,25,18,1.787e-20,1e+10,reported,100,2788,27.88,40,inner diameter D/2
+tong2005_500um,,"mini-loading platform, rigid quartz plate edge (500 um x 2 m",0.225,25,18,1.787e-20,1e+10,reported,100,2818,28.18,500,inner diameter D/2
+cebeci2014_Vf1_Berkovich,10.1063/1.4862273,"nanoindentation to 3 um depth, trapezoidal load profile, 5 s",1.7,8,5,1.791e-22,2.26e+10,from mass density,66.51,154.3,2.32,1000,none
+cebeci2014_Vf1_spherical,10.1063/1.4862273,"nanoindentation to 3 um depth, trapezoidal load profile, 5 s",8.9,8,5,1.791e-22,2.26e+10,from mass density,66.51,67.44,1.014,1000,none
+cebeci2014_Vf10_Berkovich,10.1063/1.4862273,"nanoindentation to 1 um depth, trapezoidal load profile, 5 s",150,8,5,1.791e-22,2.26e+11,from mass density,21.03,51.95,2.47,1000,none
+cebeci2014_Vf10_spherical,10.1063/1.4862273,"nanoindentation to 1 um depth, trapezoidal load profile, 5 s",71.5,8,5,1.791e-22,2.26e+11,from mass density,21.03,75.24,3.577,1000,none
+cebeci2014_Vf20_Berkovich,10.1063/1.4862273,"nanoindentation to 1 um depth, trapezoidal load profile, 5 s",982,8,5,1.791e-22,4.521e+11,from mass density,14.87,28.71,1.931,1000,none
+cebeci2014_Vf20_spherical,10.1063/1.4862273,"nanoindentation to 1 um depth, trapezoidal load profile, 5 s",816,8,5,1.791e-22,4.521e+11,from mass density,14.87,31.5,2.118,1000,none

@@ -1,0 +1,92 @@
+{
+ "cases": [
+  {
+   "name": "damp10_rate1",
+   "height_A": 2000.0,
+   "damp_ps": 10.0,
+   "load_ns": 2.0,
+   "max_strain": 0.05,
+   "speed_A_per_ps": 0.050009478891769,
+   "speed_m_per_s": 5.0009478891769,
+   "strain_rate_per_s": 25000000.0,
+   "peak_stress_MPa": 1.67338,
+   "peak_strain": 0.0045,
+   "mean_stress_1_2pct_MPa": 0.9340780000000001,
+   "recovery_fraction": 0.3900240812067184,
+   "loss_coefficient": 0.9208853597319693,
+   "euler_stress_MPa": 0.043057593233707926
+  },
+  {
+   "name": "h1000_damp150_t1",
+   "height_A": 1000.0,
+   "damp_ps": 150.0,
+   "load_ns": 1.0,
+   "max_strain": 0.02,
+   "speed_A_per_ps": 0.020015735952708603,
+   "speed_m_per_s": 2.00157359527086,
+   "strain_rate_per_s": 20000000.0,
+   "peak_stress_MPa": 0.67808,
+   "peak_strain": 0.0061,
+   "mean_stress_1_2pct_MPa": 0.22307800000000003,
+   "recovery_fraction": 0.20498563365207423,
+   "loss_coefficient": 0.9497236989819626,
+   "euler_stress_MPa": 0.1722303729348317
+  },
+  {
+   "name": "h1000_damp150_t16",
+   "height_A": 1000.0,
+   "damp_ps": 150.0,
+   "load_ns": 16.0,
+   "max_strain": 0.02,
+   "speed_A_per_ps": 0.0012509834970442877,
+   "speed_m_per_s": 0.12509834970442876,
+   "strain_rate_per_s": 1250000.0,
+   "peak_stress_MPa": 0.11797,
+   "peak_strain": 0.0191,
+   "mean_stress_1_2pct_MPa": 0.10687500000000001,
+   "recovery_fraction": 0.9052346793586983,
+   "loss_coefficient": 0.21445643950144566,
+   "euler_stress_MPa": 0.1722303729348317
+  },
+  {
+   "name": "h1000_damp150_t4",
+   "height_A": 1000.0,
+   "damp_ps": 150.0,
+   "load_ns": 4.0,
+   "max_strain": 0.02,
+   "speed_A_per_ps": 0.005003933988177151,
+   "speed_m_per_s": 0.500393398817715,
+   "strain_rate_per_s": 5000000.0,
+   "peak_stress_MPa": 0.22435,
+   "peak_strain": 0.0029,
+   "mean_stress_1_2pct_MPa": 0.12452333333333332,
+   "recovery_fraction": 0.7950213949102944,
+   "loss_coefficient": 0.5595760717093092,
+   "euler_stress_MPa": 0.1722303729348317
+  }
+ ],
+ "fit_100nm": {
+  "measure": "peak_stress_MPa",
+  "sigma_qs_MPa": 0.08538988081186126,
+  "beta": 1.0463035548862307,
+  "alpha_MPa_per_(A/ps)^beta": 35.49021734379378,
+  "speed_for_10pct_excess_A_per_ps": 0.00034788949151306304,
+  "speed_for_10pct_excess_m_per_s": 0.03478894915130631,
+  "loading_time_to_2pct_ns_at_that_speed": 57.489520344563246,
+  "slowest_case_excess_fraction": 0.38154543463905544,
+  "euler_free_tube_MPa": 0.1722303729348317,
+  "note": "three points, three parameters: an exact fit, no uncertainty from it"
+ },
+ "fit_100nm_mean_1_2pct": {
+  "measure": "mean_stress_1_2pct_MPa",
+  "sigma_qs_MPa": 0.10302531782294203,
+  "beta": 1.240696120384713,
+  "alpha_MPa_per_(A/ps)^beta": 15.376361434287048,
+  "speed_for_10pct_excess_A_per_ps": 0.0027658689222442175,
+  "speed_for_10pct_excess_m_per_s": 0.27658689222442173,
+  "loading_time_to_2pct_ns_at_that_speed": 7.231000659196843,
+  "slowest_case_excess_fraction": 0.037366370309810604,
+  "euler_free_tube_MPa": 0.1722303729348317,
+  "note": "three points, three parameters: an exact fit, no uncertainty from it"
+ }
+}
