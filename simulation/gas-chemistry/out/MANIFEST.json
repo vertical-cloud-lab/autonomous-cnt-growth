@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T08:38:42Z",
-  "git_commit": "e2dce56071189e1fe48f2ddeb71521750dc84035",
+  "generated_utc": "2026-12-11T08:57:01Z",
+  "git_commit": "9653bff507b3f2badb89f41ec860488b45f5880a",
   "git_dirty": false,
   "sources": [
     "simulation/gas-chemistry/scripts",
@@ -8,6 +8,19 @@
     "simulation/cfd/out/profiles.csv",
     "simulation/cfd/cell3d/out/summary_base-m4.json",
     "simulation/cfd/cell3d/out/summary_purge200-m4.json",
+    "simulation/cfd/tube/out/exposure_byuA-1050sccm-750C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-1200sccm-1000C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-1200sccm-600C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-1200sccm-750C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-1200sccm-900C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-200sccm-1000C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-200sccm-750C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-600sccm-1000C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-600sccm-750C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuA-850sccm-1000C-medium.json",
+    "simulation/cfd/tube/out/exposure_byuB-322sccm-750C-medium.json",
+    "simulation/cfd/tube/out/exposure_infil-389.4sccm-900C-medium.json",
+    "simulation/cfd/tube/out/exposure_mit-598sccm-650C-medium.json",
     "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-3d-g0.csv",
     "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-3d-g1.csv",
     "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-coarse.csv",
@@ -17,7 +30,7 @@
     "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-medium-gcap07.csv",
     "simulation/cfd/tube/out/profile_byuA-1200sccm-750C-medium.csv"
   ],
-  "command": "cd simulation/gas-chemistry/scripts && python mechanisms.py && python validate.py --workers 4 && python norinaga_drop_check.py && python convergence.py && python sweeps.py --workers 3 && python cfd_rerun.py --workers 4 && python cfd_variants.py --workers 4 && python cell_exposure.py --workers 4 && python poc301_predictions.py --workers 4 && python dose.py --rerun && python sensitivity.py && python bonaparte.py && python animate.py --recompute && python figures.py (Python 3.12.16 venv; see simulation/gas-chemistry/README.md, How to regenerate)",
+  "command": "cd simulation/gas-chemistry/scripts && python mechanisms.py && python validate.py --workers 4 && python norinaga_drop_check.py && python convergence.py && python sweeps.py --workers 3 && python cfd_rerun.py --workers 4 && python cfd_variants.py --workers 4 && python tube_rtd.py --workers 4 && python cell_exposure.py --workers 4 && python poc301_predictions.py --workers 4 && python dose.py --rerun && python sensitivity.py && python bonaparte.py && python animate.py --recompute && python figures.py (Python 3.12.16 venv; see simulation/gas-chemistry/README.md, How to regenerate)",
   "python": "3.12.16",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
@@ -58,6 +71,16 @@
       "path": "cfd_rerun/cfd_rerun.json",
       "bytes": 240669,
       "sha256": "57da59e59e020068cddc71460e7aea7ed00c823362c70210b476e3fa8264d4c8"
+    },
+    {
+      "path": "cfd_rerun/tube_rtd.csv",
+      "bytes": 7890,
+      "sha256": "278c9a65430c81220465dd0dd9ac82b267186c91e738b8e3b7ba7cf6217acf44"
+    },
+    {
+      "path": "cfd_rerun/tube_rtd.json",
+      "bytes": 104791,
+      "sha256": "8333cc78caf632167354477eaece48e7c48a40719d0acbd8b65cd82c4d88fb83"
     },
     {
       "path": "cfd_rerun/tube_variants.csv",
@@ -116,8 +139,8 @@
     },
     {
       "path": "figures/uncertainty_750C.png",
-      "bytes": 158869,
-      "sha256": "8c99e840860a6fc1725f70d4c9767bc55e40eb77fbcd13be442172aac93b46bd"
+      "bytes": 161978,
+      "sha256": "d25151ae897e81b7d9f7d4f66b366996b9e251ee3ad0f1ef761475ac669d1d85"
     },
     {
       "path": "figures/validation_parity.png",
@@ -251,8 +274,8 @@
     },
     {
       "path": "uncertainty_750C_1200sccm.csv",
-      "bytes": 1384,
-      "sha256": "e06e32007230cb7fe7ae1dc32b2fca2c40094ad6f31851a8c215d6c8e8d39465"
+      "bytes": 1390,
+      "sha256": "a76f3c12c6c55d9824c281ab44f27ab4aeab1aefcbb6d5e5ca5a0c605f73a024"
     },
     {
       "path": "validation/V1.json",
