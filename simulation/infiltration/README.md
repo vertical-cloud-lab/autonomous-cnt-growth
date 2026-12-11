@@ -61,6 +61,13 @@ stated otherwise. Ranges are 5 to 95 % of a 1000-sample Monte Carlo over every u
    - With the preheater on (1.5 s hot), the capping precursor arrives with the gas. The fill drops below 0.9 above about
      850 C, at any height.
    - A BYU-like hot-wall furnace stays at 0.9 or more only below about 760 C (2 mm forests) to 830 C (50 µm).
+   - **Why height matters: the C2H4 Thiele modulus grows as the pores close** ([`out/thiele_history.md`](out/thiele_history.md),
+     900 C, central inputs). In an as-grown 300 µm forest it is 0.03 to 0.04; at half the time to seal 0.25 to 0.35, and at
+     90 % of it 0.6 (preheater on, hot-wall) to 1.1 (preheater off). A 2 mm forest starts at 0.13 to 0.26, is at 0.95 to
+     1.6 half-way and 2.2 to 4.5 at 90 %. At 850 C the as-grown values are about 40 % lower, but the 2 mm forest still
+     reaches 0.9 to 1.4 by half-way. So C2H4 alone keeps forests of a few hundred µm reaction-limited for most of the fill;
+     what spoils the fill there is the capping precursor and the pores closing at the very end. (The modulus is not quoted at the seal itself: the closing top layer's diffusivity goes to
+     zero, so it diverges by construction.)
    - **These limits move with the forest's tortuosity** ([`out/map_tortuosity.md`](out/map_tortuosity.md),
      [`out/fig_map_tortuosity.png`](out/fig_map_tortuosity.png)). Highest temperature (C) for a fill of 0.9 or more, at
      tortuosity 4.4 and at 0.54 (item 4):
@@ -282,6 +289,7 @@ bash run_all.sh            # every step below in order, about 55 min on the 4-vC
 | capping precursor against gas chemistry | `python precursor_chem.py` | 1 min (mechanisms fetched into `/tmp/cnt-mech-cache`, never committed) | `out/precursor_chem.*`, `out/fig_precursor_chem.png` |
 | fill map at tortuosity 0.54, 1 and 4.4 | `python map_tortuosity.py` | 2 min | `out/map_tortuosity.*`, `out/fig_map_tortuosity.png` |
 | reference cases under each precursor calibration | `python alt_precursor.py` | seconds | `out/alt_precursor.*` |
+| C2H4 Thiele modulus through the fill | `python thiele_history.py` | seconds | `out/thiele_history.*` |
 | validation figure | `python fig_validation.py` | seconds | `out/fig_validation.png` |
 | animation | `python animate.py` | 2 min | `out/infiltration_animation.mp4` |
 
