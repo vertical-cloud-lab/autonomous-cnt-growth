@@ -48,7 +48,7 @@ def sample(rng) -> dict:
         "d_out": rng.uniform(P.FOREST["d_out"][1], P.FOREST["d_out"][2]),
         "eps_p": tri(rng, P.FOREST["eps_p"][1], P.FOREST["eps_p"][0], P.FOREST["eps_p"][2]),
         "alpha": rng.uniform(P.FOREST["alpha"][1], P.FOREST["alpha"][2]),
-        "tau": rng.uniform(P.FOREST["tau"][1], P.FOREST["tau"][2]),
+        "tau": math.exp(rng.uniform(math.log(P.FOREST["tau"][1]), math.log(P.FOREST["tau"][2]))),
         "rho_pyc": rng.uniform(P.RHO_PYC[1], P.RHO_PYC[2]),
         "delta_bl": math.exp(rng.uniform(math.log(P.DELTA_BL[1]), math.log(P.DELTA_BL[2]))),
         "k_forest": math.exp(rng.uniform(math.log(P.THERMAL["k_forest"][1]), math.log(P.THERMAL["k_forest"][2]))),

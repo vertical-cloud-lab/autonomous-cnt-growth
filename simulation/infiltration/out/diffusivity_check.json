@@ -1,0 +1,270 @@
+{
+ "kane2018": {
+  "inputs": {
+   "T_C": 332.0,
+   "sigma_um2": 120.0,
+   "d_nm": 11.0,
+   "D_fit_cm2_s": 0.3,
+   "D_rel_unc": 0.75,
+   "M_TMA": 0.07209,
+   "source": "Kane 2018 BYU MS thesis (scholarsarchive.byu.edu/etd/7124), Sec. 4, p. 22; sigma and d from p. 21"
+  },
+  "model_isotropic_chord": {
+   "eps": 0.988596018667469,
+   "S_v_per_m": 4146902.3027385273,
+   "d_p_m": 9.535754126781535e-07,
+   "v_m_s": 421.5811223680183,
+   "D_m2_s": 0.0001324749617097
+  },
+  "model_parallel_fiber": {
+   "eps": 0.988596018667469,
+   "S_v_per_m": 4146902.3027385273,
+   "d_p_m": 9.535754126781535e-07,
+   "v_m_s": 421.5811223680183,
+   "D_m2_s": 0.000244870539204621
+  },
+  "measured_D_m2_s": 3e-05,
+  "measured_range_m2_s": [
+   7.5e-06,
+   5.25e-05
+  ],
+  "implied_tau_k_kane_geometry": 4.415832056989999,
+  "implied_tau_k_kane_geometry_range": [
+   2.523332603994285,
+   17.663328227959997
+  ],
+  "model_D_run_geometry_m2_s": 0.00043356044464071643,
+  "implied_tau_k_run_geometry": 14.452014821357213,
+  "note": "Kane's fitted D scales with the assumed sigma and d (its +/-75 %); the run geometry row asks what the same measured D would mean if Kane's forest had the spacing and diameter the CVI runs use"
+ },
+ "song2011": {
+  "d_bottom_measured_nm": 40.0,
+  "rows": [
+   {
+    "spacing_nm": 100.0,
+    "d0_nm": 8.0,
+    "order": 1.0,
+    "rms_nm_tau1": 12.990469290041247,
+    "d_bottom_nm_tau1": 24.952391986027674,
+    "phi0_tau1": 0.57202318848066,
+    "rms_nm_tau0541": 9.349030317420143,
+    "d_bottom_nm_tau0541": 29.414894138831094,
+    "tau_k_best": 0.07705372752171963,
+    "rms_nm_best": 0.9563208963014083,
+    "d_bottom_nm_best": 41.62886054244013,
+    "best_at_bound": false
+   },
+   {
+    "spacing_nm": 100.0,
+    "d0_nm": 8.0,
+    "order": 0.5,
+    "rms_nm_tau1": 10.716917004485628,
+    "d_bottom_nm_tau1": 26.313025764230467,
+    "phi0_tau1": 0.5824233602637211,
+    "rms_nm_tau0541": 6.7773341096276765,
+    "d_bottom_nm_tau0541": 31.834704362297114,
+    "tau_k_best": 0.1392778490736541,
+    "rms_nm_best": 0.8710610154460133,
+    "d_bottom_nm_best": 41.452363743759705,
+    "best_at_bound": false
+   },
+   {
+    "spacing_nm": 100.0,
+    "d0_nm": 10.0,
+    "order": 1.0,
+    "rms_nm_tau1": 12.563242117523039,
+    "d_bottom_nm_tau1": 25.483089927329036,
+    "phi0_tau1": 0.6991660746786136,
+    "rms_nm_tau0541": 8.97618763614322,
+    "d_bottom_nm_tau0541": 29.89265159754196,
+    "tau_k_best": 0.08137459000286894,
+    "rms_nm_best": 0.956539347039603,
+    "d_bottom_nm_best": 41.63933994941653,
+    "best_at_bound": false
+   },
+   {
+    "spacing_nm": 100.0,
+    "d0_nm": 10.0,
+    "order": 0.5,
+    "rms_nm_tau1": 10.308791287206995,
+    "d_bottom_nm_tau1": 26.86275397521137,
+    "phi0_tau1": 0.718663836843399,
+    "rms_nm_tau0541": 6.424213384668299,
+    "d_bottom_nm_tau0541": 32.33285792801221,
+    "tau_k_best": 0.1471575507004478,
+    "rms_nm_best": 0.8707323310256951,
+    "d_bottom_nm_best": 41.456008315813875,
+    "best_at_bound": false
+   },
+   {
+    "spacing_nm": 125.0,
+    "d0_nm": 8.0,
+    "order": 1.0,
+    "rms_nm_tau1": 7.357460895897248,
+    "d_bottom_nm_tau1": 31.898397312272852,
+    "phi0_tau1": 0.36503111787452625,
+    "rms_nm_tau0541": 4.125944452821958,
+    "d_bottom_nm_tau0541": 36.18535051398635,
+    "tau_k_best": 0.20707532447912005,
+    "rms_nm_best": 0.9493669049080623,
+    "d_bottom_nm_best": 41.61333532912336,
+    "best_at_bound": false
+   },
+   {
+    "spacing_nm": 125.0,
+    "d0_nm": 8.0,
+    "order": 0.5,
+    "rms_nm_tau1": 4.674697567572761,
+    "d_bottom_nm_tau1": 34.83143335120321,
+    "phi0_tau1": 0.36757646627503854,
+    "rms_nm_tau0541": 1.7088153184264623,
+    "d_bottom_nm_tau0541": 39.321594632002885,
+    "tau_k_best": 0.3752917025784822,
+    "rms_nm_best": 0.8667351131548121,
+    "d_bottom_nm_best": 41.44230179884939,
+    "best_at_bound": false
+   },
+   {
+    "spacing_nm": 125.0,
+    "d0_nm": 10.0,
+    "order": 1.0,
+    "rms_nm_tau1": 7.008570228384957,
+    "d_bottom_nm_tau1": 32.35643189817836,
+    "phi0_tau1": 0.4456086279454493,
+    "rms_nm_tau0541": 3.8436252648748757,
+    "d_bottom_nm_tau0541": 36.574626443640476,
+    "tau_k_best": 0.21831091326528412,
+    "rms_nm_best": 0.949604991138615,
+    "d_bottom_nm_best": 41.63329814710205,
+    "best_at_bound": false
+   },
+   {
+    "spacing_nm": 125.0,
+    "d0_nm": 10.0,
+    "order": 0.5,
+    "rms_nm_tau1": 4.355514705515954,
+    "d_bottom_nm_tau1": 35.293218665034736,
+    "phi0_tau1": 0.4504649576660864,
+    "rms_nm_tau0541": 1.5009929613436677,
+    "d_bottom_nm_tau0541": 39.675685405249,
+    "tau_k_best": 0.3962522185558468,
+    "rms_nm_best": 0.8662373561432768,
+    "d_bottom_nm_best": 41.45095947110113,
+    "best_at_bound": false
+   },
+   {
+    "spacing_nm": 150.0,
+    "d0_nm": 8.0,
+    "order": 1.0,
+    "rms_nm_tau1": 3.384347949618493,
+    "d_bottom_nm_tau1": 37.19212532949264,
+    "phi0_tau1": 0.2530998048551001,
+    "rms_nm_tau0541": 1.147345149398334,
+    "d_bottom_nm_tau0541": 40.72286525904164,
+    "tau_k_best": 0.44946975308642945,
+    "rms_nm_best": 0.9458118069114475,
+    "d_bottom_nm_best": 41.62345972691523,
+    "best_at_bound": false
+   },
+   {
+    "spacing_nm": 150.0,
+    "d0_nm": 8.0,
+    "order": 0.5,
+    "rms_nm_tau1": 1.1606517762995767,
+    "d_bottom_nm_tau1": 40.32226714957365,
+    "phi0_tau1": 0.25387920651892903,
+    "rms_nm_tau0541": 1.5778439692330684,
+    "d_bottom_nm_tau0541": 43.34607479220655,
+    "tau_k_best": 0.8164402442730199,
+    "rms_nm_best": 0.8644239671268333,
+    "d_bottom_nm_best": 41.45256794348324,
+    "best_at_bound": false
+   },
+   {
+    "spacing_nm": 150.0,
+    "d0_nm": 10.0,
+    "order": 1.0,
+    "rms_nm_tau1": 3.118866656390269,
+    "d_bottom_nm_tau1": 37.5665675070721,
+    "phi0_tau1": 0.30875749708219874,
+    "rms_nm_tau0541": 1.0432769776407604,
+    "d_bottom_nm_tau0541": 41.01148724005456,
+    "tau_k_best": 0.47612917654312525,
+    "rms_nm_best": 0.9459545741911681,
+    "d_bottom_nm_best": 41.62242801171416,
+    "best_at_bound": false
+   },
+   {
+    "spacing_nm": 150.0,
+    "d0_nm": 10.0,
+    "order": 0.5,
+    "rms_nm_tau1": 1.0222969642609654,
+    "d_bottom_nm_tau1": 40.64938431567563,
+    "phi0_tau1": 0.31029020601470453,
+    "rms_nm_tau0541": 1.7058558747290036,
+    "d_bottom_nm_tau0541": 43.563317986964044,
+    "tau_k_best": 0.8680780521546839,
+    "rms_nm_best": 0.8642468870263108,
+    "d_bottom_nm_best": 41.42461228487048,
+    "best_at_bound": false
+   }
+  ]
+ },
+ "beam_single_species_950C": {
+  "k900_m_s": 1.3214591593068349e-06,
+  "Ea_kJ_mol": 245.4946750094011,
+  "times_min": [
+   10.0,
+   25.0,
+   45.0
+  ],
+  "rho_measured": [
+   810.462,
+   659.737,
+   710.523
+  ],
+  "rows": [
+   {
+    "tau": 1.0,
+    "rho_model": [
+     1681.578898236464,
+     1691.859007723038,
+     1691.859007723038
+    ]
+   },
+   {
+    "tau": 4.5,
+    "rho_model": [
+     1640.131729104431,
+     1648.821400793494,
+     1648.821400793494
+    ]
+   },
+   {
+    "tau": 30.0,
+    "rho_model": [
+     1462.1414637302917,
+     1468.4606928442531,
+     1468.4606928442531
+    ]
+   },
+   {
+    "tau": 300.0,
+    "rho_model": [
+     947.0608422312595,
+     950.4160285685296,
+     950.4160285685296
+    ]
+   },
+   {
+    "tau": 3000.0,
+    "rho_model": [
+     418.9055538918737,
+     420.6887320611643,
+     420.6887320611643
+    ]
+   }
+  ]
+ },
+ "cpu_s": 131.8
+}

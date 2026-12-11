@@ -35,7 +35,11 @@ FOREST = {
                 "along-tube Knudsen diffusivity 1.5-2.5x the isotropic-chord value); Fagergren 2018 (1009 kg/m3 at 125 nm "
                 "top diameter) gives about 160 nm. Hutchison 2010's 'about 600 nm' is a different (2010) forest"),
     "H": (300e-6, 50e-6, 1000e-6, "agent-proposed range of BYU forest heights (cantilevers to tall forests); Sypherd 2019 beams 300-425 um"),
-    "tau": (1.0, 1.0, 1.5, "agent-proposed: diffusion along aligned, slightly wavy tubes (Tomadakis-Sotirchos parallel-fiber Knudsen tortuosity near 1 at high porosity)"),
+    "tau": (1.0, 0.54, 4.4, "tortuosity factor of the forest's gas diffusivity (bulk and Knudsen alike), sampled log-uniform. "
+            "Low: Ofori and Sotirchos 1996 parallel fibers, axial Knudsen (0.541), which Song 2011's Si depth profile needs "
+            "at 125-150 nm spacing (diffusivity_check.py: best 0.2-0.9). High: Kane 2018's TMA diffusivity in a 1.3 mm BYU "
+            "forest (0.3 cm2/s, +/-75 %) against the model's 1.32 cm2/s for that forest (diffusivity_check.py: 4.4, range "
+            "2.5-18). Central 1 (isotropic chord), which calibrate_byu.py and validate_published.py V3 use"),
     "eps_p": (0.05, 0.02, 0.15, "pore-closure porosity: Hutchison 2010 7 vol% voids; Devlin 1990 final porosity 7-17 %; fixed in calibrate_byu.py"),
     "alpha": (0.66, 0.5, 0.75, "Tomadakis-Sotirchos exponent for 3-D random fibers (0.661)"),
 }

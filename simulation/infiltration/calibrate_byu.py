@@ -94,13 +94,14 @@ def process(T_C: float, k900: float, Ea: float, x_c2h4: float = 0.521, xM900: fl
 def beam_density(T_C: float, times_min, k900: float, Ea: float, eps_p: float, width: float = 200e-6,
                  x_c2h4: float = 0.521, spacing: float = SPACING, Nx: int = 20, Nz: int = 30,
                  return_model: bool = False, xM900: float = 0.0, EM: float = 0.0, grade: float = 200.0,
-                 gamma: float = GAMMA_M):
-    """Mean density (kg/m3) of a beam of the given width at the given times."""
+                 gamma: float = GAMMA_M, tau: float = 1.0):
+    """Mean density (kg/m3) of a beam of the given width at the given times. tau divides the forest's
+    diffusivity in both directions (bulk and Knudsen alike: waviness, bundling); 1 is the as-modeled forest."""
     f = forest(spacing=spacing, eps_p=eps_p)
     p = process(T_C, k900, Ea, x_c2h4, xM900, EM, gamma)
     g = c2.Geometry2D(kind="planar", H=BEAM_H, x_max=width / 2, side="open", Nx=Nx, Nz=Nz,
                       grade_z=grade, grade_x=grade)
-    an = c2.Aniso(tau_z=1.0, eps_p_z=eps_p, alpha_z=0.66, tau_x=1.0, eps_p_x=max(eps_p, 0.0), alpha_x=0.66)
+    an = c2.Aniso(tau_z=tau, eps_p_z=eps_p, alpha_z=0.66, tau_x=tau, eps_p_x=max(eps_p, 0.0), alpha_x=0.66)
     m = c2.Model2D(f, p, g, an)
     t_end = max(times_min) * 60.0
     n_out = int(round(max(times_min))) + 1          # one output per minute
