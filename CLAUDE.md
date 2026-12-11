@@ -178,6 +178,33 @@ exception).
 - Ask before anything that deletes files on ORC or cancels jobs you did not submit in this session.
 - The GitHub token rules above still apply: re-mint before minute 55 with `python scripts/refresh_github_app_token.py`.
 
+### ORC provenance and data retention
+
+Every ORC result must be reproducible and its data kept, not just its summary.
+
+1. **Keep everything a result depends on.** For each job, keep:
+   - the commit, the exact inputs and Slurm script, and the seeds;
+   - the environment lock (`pip freeze` or `conda list --explicit`, `module list`, CUDA and driver versions, GPU model);
+   - every model, potential or mesh file, with its sha256;
+   - the Slurm log, restart and checkpoint files, and the intermediate outputs;
+   - trajectories or field outputs at a stated cadence;
+   - the analysis scripts with their outputs.
+
+   Save by default. Drop something only for size, and record what was dropped and why.
+2. **Provenance files.** Each job writes `PROVENANCE.json` with: the job id, partition and node type, start and end UTC, the commit, the command line, the hash of the environment lock, and every input and output with its size and sha256. Each campaign keeps a `MANIFEST.csv` listing every file and every place a copy lives.
+3. **Where data goes, by size:**
+   - **Up to about 50 MB per campaign:** in the repo, under the results folder.
+   - **Larger:** pack per job (`tar --zstd`, at most about 5 GB per bundle, sha256 in the manifest). Then put the bundles in a public archive: a Zenodo dataset record per campaign (up to 50 GB), or a public Hugging Face dataset for larger or many-file sets. Use CC-BY-4.0, and put the DOI or URL in the manifest and the results README. Keep a backup copy in the lab's OneDrive folder, through its upload-only "Request files" link.
+   - **ORC scratch and home** are working space, not the archive. A file counts as kept only when a copy with a matching sha256 is in one of the places above.
+4. **The path:** bundles come back over the session's existing `ssh orc` connection to the runner, in chunks that fit the runner's free disk (check `df` first), and are uploaded from the runner. Never put a token on ORC: its login nodes are shared, and command lines are visible there.
+5. **Publishing:**
+   - Zenodo deposits stay drafts (use the sandbox for a new pipeline). Publishing mints a permanent DOI, so that is Sterling's click.
+   - Hugging Face datasets are public the moment they are pushed, so scrub before pushing.
+6. **Scrub before anything leaves ORC:** no ORC username, home paths, numeric user id or full hostnames. Run the repo's scrub or scan on every bundle.
+7. **Report:** end each ORC report with a data table: what, size, sha256, and where each copy lives (repo path, Zenodo draft, Hugging Face, OneDrive).
+
+**Not wired yet (2026-12-11):** the gated job has no upload credentials, so until Sterling adds them to the `byu-rc` environment (a OneDrive request link, a Hugging Face write token for one lab dataset, and Zenodo draft access), bring bundles back to the runner and leave them as Actions artifacts encrypted with `age` to the transcript recipient key (as in issue 45), listed in the manifest, for Sterling's local session to archive.
+
 ## `@claude-super`
 
 `@claude-super` (Sterling only) runs a session that *plans* `@claude` hand-offs to other threads in
