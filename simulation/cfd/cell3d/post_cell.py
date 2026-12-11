@@ -197,7 +197,9 @@ def summarize(case: Path) -> dict:
             return ((d["face_y"] * 1e3 > y0 + b0) & (d["face_y"] * 1e3 <= y0 + b1)
                     & (np.abs(d["face_z"] * 1e3) < m0["sleeve_r"]))
         depth = []
-        for b0, b1 in ((0, 4), (4, 8), (8, 12), (12, 16), (16, 20), (20, 25), (25, 30)):
+        bands = [(b0, min(b1, m0["sleeve_l"])) for b0, b1 in ((0, 4), (4, 8), (8, 12), (12, 16), (16, 20), (20, 25),
+                                                             (25, 30)) if b0 < m0["sleeve_l"]]
+        for b0, b1 in bands:
             inst = [float(fd["U_y"][band(fd, b0, b1)].max() * 1e3) for fd in frames]
             mb = band(mean, b0, b1)
             depth.append({"depth_mm": [b0, b1], "frames_max_Uy_mm_s": round(max(inst), 2),

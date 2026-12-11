@@ -4,7 +4,8 @@ stage (hz) in the time-mean flow, as maps of the arm's last 75 mm and as profile
 Reads the tracer stage's cut plane (postProcessing/cuts/<time>/x0.xy) of each case in /tmp/cfd-runs/cell3d and the
 summaries in cell3d/out; writes figures/cell_viewport_sleeve.png and cell3d/out/viewport_axis_profiles.csv.
 
-Usage: python plot_viewport.py purge200-m4 sleeve5-purge200-m4 sleeve10-purge200-m4
+Usage: python plot_viewport.py purge200-m4 sleeve5-purge200-m4 sleeve10-purge200-m4 [more cases for the profiles]
+           [--maps purge200-m4 sleeve5-purge200-m4 sleeve10-purge200-m4]   (maps for these only; default: all)
 """
 from __future__ import annotations
 
@@ -24,7 +25,8 @@ from post_cell import read_xy, tracer_time, _tri  # noqa: E402
 
 FIG = HERE.parent / "figures"
 OUT = HERE / "out"
-PAL = ["#257de0", "#f47230", "#00b894", "#f2a600"]   # validated categorical order (dataviz validator), as post_cell
+PAL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]  # validated categorical order (dataviz validator)
+DASH = ["-", "--", "-.", (0, (5, 1.5, 1, 1.5, 1, 1.5)), ":"]    # second encoding besides color
 TEXT = "0.15"
 
 
@@ -44,6 +46,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("names", nargs="+")
     ap.add_argument("--work", default="/tmp/cfd-runs/cell3d")
+    ap.add_argument("--maps", nargs="*", default=None, help="cases to map (default: all)")
     a = ap.parse_args()
     cases = []
     for nm in a.names:
@@ -52,7 +55,8 @@ def main():
         d = read_xy(case / "postProcessing" / "cuts" / tracer_time(case) / "x0.xy")
         summ = json.loads((OUT / f"summary_{nm}.json").read_text())
         cases.append((nm, meta, d, summ))
-    n = len(cases)
+    mapped = [c for c in cases if a.maps is None or c[0] in a.maps]
+    n = len(mapped)
     fig = plt.figure(figsize=(4.3 * n + 1.2, 12.2), constrained_layout=True)
     gs = fig.add_gridspec(3, 2 * n, height_ratios=[1, 1, 1.05])
     y_lo = C - 75.0
@@ -60,7 +64,7 @@ def main():
     prof = {"y_mm": yy}
     for row, (k, lab, cmap) in enumerate([("s", "Share of tube (process) gas", "cividis"),
                                           ("hz", "Share of gas that has touched the hot stage", "magma")]):
-        for i, (nm, meta, d, summ) in enumerate(cases):
+        for i, (nm, meta, d, summ) in enumerate(mapped):
             ax = fig.add_subplot(gs[row, 2 * i: 2 * i + 2])
             y, z = d["face_y"] * 1e3, d["face_z"] * 1e3
             sel = y > y_lo - 10
@@ -83,27 +87,26 @@ def main():
             ax.set_title(f"{label(meta)}\nat the window (area mean): {ws}", fontsize=10, color=TEXT)
             if i == n - 1:
                 fig.colorbar(cs, ax=ax, shrink=0.9, label=lab, ticks=np.linspace(0, 1, 6))
-            if row == 0:
-                # profile along the arm's axis (x = z = 0), interpolated on the full plane
-                tri_all = _tri(y, z, 9.0)
-                for kk in ("s", "hz"):
-                    f = mtri.LinearTriInterpolator(tri_all, d[kk])
-                    prof[f"{kk}_{nm}"] = np.ma.filled(f(yy, np.zeros_like(yy)), np.nan)
+
+    for nm, meta, d, summ in cases:
+        # profile along the arm's axis (x = z = 0), interpolated on the full plane
+        tri_all = _tri(d["face_y"] * 1e3, d["face_z"] * 1e3, 9.0)
+        for kk in ("s", "hz"):
+            f = mtri.LinearTriInterpolator(tri_all, d[kk])
+            prof[f"{kk}_{nm}"] = np.ma.filled(f(yy, np.zeros_like(yy)), np.nan)
     for j, (k, lab) in enumerate([("s", "Share of tube (process) gas on the arm's axis"),
                                   ("hz", "Share of hot-contacted gas on the arm's axis")]):
         ax = fig.add_subplot(gs[2, j * n: (j + 1) * n])
         for i, (nm, meta, d, summ) in enumerate(cases):
-            ax.plot(yy, prof[f"{k}_{nm}"], color=PAL[i], lw=2, label=label(meta))
+            ax.plot(yy, prof[f"{k}_{nm}"], color=PAL[i], ls=DASH[i], lw=2, label=label(meta))
         ax.axvline(C, color="0.45", lw=1, ls=":")
         ax.text(C - 1, 1.02, "window", ha="right", va="bottom", fontsize=9, color=TEXT)
-        for i, (nm, meta, d, summ) in enumerate(cases):
-            ls = meta.get("sleeve_l", 0.0)
-            if meta.get("sleeve_r", 0) > 0:
-                ax.axvline(C - ls, color="0.45", lw=1, ls="--")
-                ax.text(C - ls - 1, 1.02, "sleeve mouth", ha="right", va="bottom", fontsize=9, color=TEXT)
-                break
+        for k_, sl in enumerate(sorted({m.get("sleeve_l", 0.0) for _, m, _, _ in cases if m.get("sleeve_r", 0) > 0})):
+            ax.axvline(C - sl, color="0.45", lw=1, ls="--")
+            ax.text(C - sl - 1, 1.02 + 0.05 * k_, f"mouth, {sl:g} mm sleeve", ha="right", va="bottom", fontsize=8.5,
+                    color=TEXT)
         ax.set_xlim(0, C + 2)
-        ax.set_ylim(0, 1.1)
+        ax.set_ylim(0, 1.13)
         ax.set_xlabel("y (mm) from the cell's center along the viewport arm")
         ax.set_ylabel(lab.replace(" on the arm's axis", ""))
         ax.set_title(lab, fontsize=10, color=TEXT)
