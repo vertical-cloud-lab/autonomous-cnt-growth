@@ -80,7 +80,9 @@ The vendor survey and the quote drafts are in [`vendors/`](../vendors/) and
 The simulation wave of PR 42 (2026-12-11) ran ten analyses on the concept. Every number is from a
 simulation or from published data, not from this instrument, which is not built. How the analyses agree
 with each other and with the published data is in [`simulation/integration/`](../simulation/integration/README.md);
-each run's own README has its inputs, checks and limits.
+each run's own README has its inputs, checks and limits. Run 11 (machine-learned potentials,
+[`simulation/mlip/`](../simulation/mlip/README.md)) was still running during the integration pass; its row and
+figure are added when it lands.
 
 | Analysis | Key result (simulation) | Validation | What it settles |
 |---|---|---|---|
