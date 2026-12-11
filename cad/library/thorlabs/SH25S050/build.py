@@ -1,4 +1,4 @@
-"""Thorlabs SH25S050: 1/4-20 x 1/2 in. stainless socket-head cap screw (pack of 25). Drawn from ASME B18.3: head 0.375 x 0.250 in., 5/32 in. hex (agent-applied)."""
+"""Thorlabs SH25S050: 1/4-20 x 1/2 in. stainless socket-head cap screw (pack of 25). Drawn from ASME B18.3: head 0.375 x 0.250 in., 3/16 in. hex (agent-applied; the text said 5/32, the No. 10 size, while the model drew 3/16)."""
 from __future__ import annotations
 
 import sys
