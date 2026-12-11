@@ -6,7 +6,8 @@ Per frame of traj.lammpstrj (every 0.25 ps) and per line of species.out (every 0
     dissolved (inside the convex hull of the Fe atoms by more than 0.5 A, no C or H neighbor);
     particle-bound C that has a C neighbor (C-C <= 1.75 A), and C in C-C clusters of 3 or more;
   - C-H bonds (<= 1.35 A), H2 molecules (H-H <= 0.95 A, no other neighbor), H on or in the Fe;
-  - Fe: radius of gyration, and the Lindemann index over the last 10 ps (liquid-like above 0.1).
+  - Fe: radius of gyration, and the Lindemann index over the last 10 ps and over 50 to 60 ps
+    (liquid-like above about 0.1).
 species.out gives the same particle's composition from ReaxFF bond orders (cutoff 0.3), a check on
 the distance cutoffs.
 
@@ -171,11 +172,16 @@ def run(tag, work, dt_fs, outdir=None):
         wr = csv.DictWriter(f, fieldnames=keys, restval=0)
         wr.writeheader()
         wr.writerows(ts)
-    # Lindemann index over the last 10 ps (40 frames)
-    F = np.array(fe_hist[-40:])
-    iu = np.triu_indices(F.shape[1], 1)
-    dij = np.linalg.norm(F[:, :, None, :] - F[:, None, :, :], axis=-1)[:, iu[0], iu[1]]
-    lind = float(np.mean(dij.std(axis=0) / dij.mean(axis=0)))
+    # Lindemann index over the last 10 ps (40 frames), and over 50 to 60 ps (the window every run reaches)
+    def lindemann(F):
+        F = np.array(F)
+        iu = np.triu_indices(F.shape[1], 1)
+        dij = np.linalg.norm(F[:, :, None, :] - F[:, None, :, :], axis=-1)[:, iu[0], iu[1]]
+        return float(np.mean(dij.std(axis=0) / dij.mean(axis=0)))
+    lind = lindemann(fe_hist[-40:])
+    tt = np.array([r["t_ps"] for r in ts])
+    sel = [i for i in range(len(ts)) if 50.0 < tt[i] <= 60.0 + 1e-6]
+    lind60 = lindemann([fe_hist[i] for i in sel]) if len(sel) >= 20 else None
     # mean temperatures from the log (stage 2 only)
     log = (w / "log.lammps").read_text().splitlines()
     tfe, tgas = [], []
@@ -201,7 +207,7 @@ def run(tag, work, dt_fs, outdir=None):
          "C_bound_with_C_neighbor_end": last["C_bound_with_C_neighbor"], "C_in_clusters_ge3_end": last["C_in_clusters_ge3"],
          "H2_t0": first["H2_molecules"], "H2_end": last["H2_molecules"], "H_on_Fe_end": last["H_on_Fe"],
          "spec_C_on_particle_end": last.get("sp_spec_C_on_particle"), "spec_H_on_particle_end": last.get("sp_spec_H_on_particle"),
-         "lindemann_last10ps": lind, "Rg_Fe_end_A": last["Rg_Fe_A"], "Rg_Fe_t0_A": first["Rg_Fe_A"],
+         "lindemann_last10ps": lind, "lindemann_50_60ps": lind60, "Rg_Fe_end_A": last["Rg_Fe_A"], "Rg_Fe_t0_A": first["Rg_Fe_A"],
          "T_Fe_mean_K": float(np.mean(tfe)) if tfe else None, "T_gas_mean_K": float(np.mean(tgas)) if tgas else None}
     # times to milestones
     def first_time(key, val):

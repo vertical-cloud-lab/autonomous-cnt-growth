@@ -2,11 +2,16 @@
 """Summarize the runner-scale ReaxFF runs (run 8): replica means and spreads, Arrhenius slopes with
 bootstrap intervals over seeds, and figures. Reads out/<tag>/{done.json,metrics.json,timeseries.csv}.
 
-Rates (per run, all net counts over the production time t_end):
-  uptake_10ps   carbon atoms bound to the particle after 10 ps, per ps (adsorption of C2H4)
-  ch_scission   C-H bonds broken (initial minus final C-H bond count), per ps
-  dissolution   carbon atoms dissolved in the particle at t_end, per ps
-  h2_release    H2 molecules formed (final minus initial), per ps
+Every run is compared on the same window, 0 to TWIN = 60 ps after the gas is released (the first wave
+ran 100 ps, the rest 60 ps). Counts "at 60 ps" are means over 55 to 60 ps (21 frames), which smooths
+single-frame noise. Rates per run:
+  uptake_10ps   carbon atoms bound to the particle at 9 to 11 ps, divided by 10 ps (adsorption of C2H4)
+  ch_scission   C-H bonds broken by 55 to 60 ps (initial minus window mean), divided by 57.5 ps
+  dissolution   carbon atoms dissolved in the particle at 55 to 60 ps, divided by 57.5 ps
+  h2_release    H2 molecules formed by 55 to 60 ps (window mean minus initial), divided by 57.5 ps
+Intensive measures for the particle-size comparison (both sizes have about 15 to 16 A^2 of particle
+surface per C2H4 molecule, so fractions are comparable): fraction of the carbon bound, fraction of the
+C-H bonds broken, fraction of the bound carbon with no H or C neighbor, and uptake per nm^2.
 The gas is about 100 bar of C2H4 (build_system.py), so only the temperature dependence (the slope),
 not the absolute rate, can be compared with experiment (literature/survey.md, section 4).
 
@@ -23,6 +28,14 @@ OUT = HERE / "out"
 KB = 8.617333e-5  # eV/K
 COL = {973: "#257de0", 1073: "#f47230", 1173: "#00b894"}  # validated categorical slots 1-3 (dataviz)
 VCOL = ["#257de0", "#f47230", "#00b894", "#f2a600"]
+TWIN, AVG = 60.0, 5.0  # ps: common window end and averaging width
+WKEYS = ["C_bound", "C_dissolved", "C_in_clusters_ge3", "C_bound_bare", "n_CH_bonds", "H2_molecules", "H_on_Fe",
+         "C_gas", "sp_C2H4", "Rg_Fe_A"]
+
+
+def around(t, y, t0, t1):
+    m = (t >= t0 - 1e-6) & (t <= t1 + 1e-6)
+    return float(np.mean(y[m])) if m.any() else float("nan")
 
 
 def load():
@@ -31,21 +44,30 @@ def load():
         if not (d / "done.json").exists() or not (d / "metrics.json").exists():
             continue
         c = json.loads((d / "done.json").read_text())
+        if c.get("placeholder"):
+            continue
         m = json.loads((d / "metrics.json").read_text())
         ts = list(csv.DictReader(open(d / "timeseries.csv")))
         t = np.array([float(r["t_ps"]) for r in ts])
         get = lambda k: np.array([float(r.get(k, 0) or 0) for r in ts])  # noqa: E731
-        tend = m["t_end_ps"]
-        i10 = int(np.argmin(abs(t - 10.0)))
-        rates = {"uptake_10ps": get("C_bound")[i10] / t[i10],
-                 "ch_scission": (m["CH_bonds_t0"] - m["CH_bonds_end"]) / tend,
-                 "dissolution": m["C_dissolved_end"] / tend,
-                 "h2_release": (m["H2_end"] - m["H2_t0"]) / tend}
-        variant = c["tag"].split("_T")[0] if c["set"] != "A" else "base"
-        if c["set"] == "A":
-            variant = "base"
-        runs.append({"c": c, "m": m, "t": t, "ts": {k: get(k) for k in ts[0].keys()}, "rates": rates,
-                     "variant": variant.replace("B_", "").replace("C_", "")})
+        if t[-1] < TWIN - 0.01:
+            print(f"{c['tag']}: ends at {t[-1]} ps, before the {TWIN} ps window; left out")
+            continue
+        tm = TWIN - AVG / 2
+        w = {k: around(t, get(k), TWIN - AVG, TWIN) for k in WKEYS}
+        n_c, ch0, h20 = m["n_C_total"], get("n_CH_bonds")[0], get("H2_molecules")[0]
+        area_nm2 = 4 * np.pi * (c["radius"] / 10.0) ** 2
+        rates = {"uptake_10ps": around(t, get("C_bound"), 9.0, 11.0) / 10.0,
+                 "ch_scission": (ch0 - w["n_CH_bonds"]) / tm,
+                 "dissolution": w["C_dissolved"] / tm,
+                 "h2_release": (w["H2_molecules"] - h20) / tm}
+        frac = {"f_C_bound": w["C_bound"] / n_c, "f_CH_broken": (ch0 - w["n_CH_bonds"]) / ch0,
+                "f_bound_C_bare": w["C_bound_bare"] / max(w["C_bound"], 1e-9),
+                "f_C_dissolved": w["C_dissolved"] / n_c,
+                "uptake_per_nm2_ps": rates["uptake_10ps"] / area_nm2}
+        variant = "base" if c["set"] == "A" else c["tag"].split("_T")[0].replace("B_", "").replace("C_", "")
+        runs.append({"c": c, "m": m, "t": t, "ts": {k: get(k) for k in ts[0].keys()}, "rates": rates, "w": w,
+                     "frac": frac, "variant": variant})
     return runs
 
 
@@ -85,47 +107,56 @@ def mean_band(runs, key, tgrid):
 
 
 def main():
+    global OUT
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(OUT), help="folder with one subfolder per run (default: out/ here)")
+    OUT = Path(ap.parse_args().out)
     runs = load()
     if not runs:
         print("no finished runs")
         return
-    # per-run table
-    keys_m = ["T_Fe_mean_K", "T_gas_mean_K", "C_bound_end", "C_dissolved_end", "C_in_clusters_ge3_end", "CH_broken_end",
-              "H2_t0", "H2_end", "H_on_Fe_end", "spec_C_on_particle_end", "spec_H_on_particle_end", "lindemann_last10ps",
-              "Rg_Fe_t0_A", "Rg_Fe_end_A", "t_first_dissolved_ps", "t_end_ps"]
+    # per-run table (window values are means over 55 to 60 ps)
+    keys_m = ["T_Fe_mean_K", "T_gas_mean_K", "lindemann_50_60ps", "lindemann_last10ps", "t_first_dissolved_ps", "t_end_ps"]
     with open(OUT / "summary_runs.csv", "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["tag", "set", "variant", "T_K", "seed", "wall_min"] + keys_m + list(runs[0]["rates"]))
+        wr = csv.writer(f)
+        wr.writerow(["tag", "set", "variant", "T_K", "seed", "radius_A", "production_ps", "wall_min"] + keys_m
+                    + [f"{k}_55_60ps" for k in WKEYS] + list(runs[0]["rates"]) + list(runs[0]["frac"]))
         for r in runs:
-            w.writerow([r["c"]["tag"], r["c"]["set"], r["variant"], r["c"]["T"], r["c"]["seed"],
-                        round(r["c"]["wall_s"] / 60, 1)] + [r["m"].get(k) for k in keys_m]
-                       + [round(v, 5) for v in r["rates"].values()])
-    # by condition
+            m = r["m"]
+            wr.writerow([r["c"]["tag"], r["c"]["set"], r["variant"], r["c"]["T"], r["c"]["seed"], r["c"]["radius"],
+                         r["c"]["ps"], round(r["c"]["wall_s"] / 60, 1)]
+                        + [round(m[k], 4) if isinstance(m.get(k), float) else m.get(k) for k in keys_m]
+                        + [round(r["w"][k], 3) for k in WKEYS] + [round(v, 5) for v in r["rates"].values()]
+                        + [round(v, 4) for v in r["frac"].values()])
+    # by condition: mean, SD and standard error over seeds
     groups = {}
     for r in runs:
         groups.setdefault((r["c"]["set"], r["variant"], r["c"]["T"]), []).append(r)
     summ = []
     for (st, var, T), rs in sorted(groups.items()):
         row = {"set": st, "variant": var, "T_K": T, "n_seeds": len(rs)}
-        for k in ["C_bound_end", "C_dissolved_end", "C_in_clusters_ge3_end", "CH_broken_end", "H_on_Fe_end",
-                  "lindemann_last10ps", "T_Fe_mean_K"]:
-            v = np.array([r["m"][k] for r in rs], float)
-            row[f"{k}_mean"] = round(float(v.mean()), 3)
-            row[f"{k}_sd"] = round(float(v.std(ddof=1)), 3) if len(v) > 1 else None
-        hc = np.array([(r["m"]["spec_H_on_particle_end"] or 0) / max(r["m"]["spec_C_on_particle_end"] or 1, 1) for r in rs])
-        row["H_over_C_on_particle_end_mean"] = round(float(hc.mean()), 3)
-        row["H2_formed_mean"] = round(float(np.mean([r["m"]["H2_end"] - r["m"]["H2_t0"] for r in rs])), 3)
+        vals = {**{f"{k}_55_60ps": [r["w"][k] for r in rs] for k in WKEYS},
+                **{k: [r["rates"][k] for r in rs] for k in rs[0]["rates"]},
+                **{k: [r["frac"][k] for r in rs] for k in rs[0]["frac"]},
+                "lindemann_50_60ps": [r["m"].get("lindemann_50_60ps") or np.nan for r in rs],
+                "T_Fe_mean_K": [r["m"]["T_Fe_mean_K"] for r in rs]}
+        for k, v in vals.items():
+            v = np.array(v, float)
+            row[f"{k}_mean"] = round(float(np.nanmean(v)), 4)
+            row[f"{k}_sd"] = round(float(np.nanstd(v, ddof=1)), 4) if len(v) > 1 else None
+            row[f"{k}_sem"] = round(float(np.nanstd(v, ddof=1) / np.sqrt(len(v))), 4) if len(v) > 1 else None
         summ.append(row)
     with open(OUT / "summary_conditions.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(summ[0].keys()))
-        w.writeheader()
-        w.writerows(summ)
+        wr = csv.DictWriter(f, fieldnames=list(summ[0].keys()))
+        wr.writeheader()
+        wr.writerows(summ)
     base = [r for r in runs if r["c"]["set"] == "A"]
     arr = {k: arrhenius(base, k) for k in base[0]["rates"]} if base else {}
     (OUT / "arrhenius.json").write_text(json.dumps(arr, indent=1) + "\n")
     print(json.dumps(arr, indent=1))
     for row in summ:
-        print(row)
+        print({k: v for k, v in row.items() if k.endswith("_mean") or k in ("set", "variant", "T_K", "n_seeds")})
     plot(runs, base, arr)
 
 
@@ -136,8 +167,8 @@ def plot(runs, base, arr):
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "axes.edgecolor": "#666666", "axes.labelcolor": "#191919", "xtick.color": "#666666",
                          "ytick.color": "#666666", "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.6})
-    tmax = min(r["t"][-1] for r in base) if base else 100
-    tg = np.linspace(0, tmax, 201)
+    tmax = TWIN
+    tg = np.linspace(0, tmax, 241)
     panels = [("C_bound", "C atoms bound to the particle"), ("C_dissolved", "C atoms dissolved in the particle"),
               ("n_CH_bonds", "C-H bonds remaining"), ("H2_molecules", "H2 molecules in the gas")]
     fig, axs = plt.subplots(2, 2, figsize=(10, 7), sharex=True)
@@ -187,24 +218,29 @@ def plot(runs, base, arr):
         fig.tight_layout()
         fig.savefig(OUT / "fig_arrhenius.png", dpi=150)
         plt.close(fig)
-    # conditions at 1073 K
+    # conditions at 1073 K: hydrogen and particle size, as intensive measures
     var_runs = [r for r in runs if r["c"]["T"] == 1073]
     variants = [v for v in ("base", "noH2", "H2x3", "R7.5") if any(r["variant"] == v for r in var_runs)]
     if len(variants) > 1:
-        fig, axs = plt.subplots(1, 3, figsize=(10, 3.4))
-        mets = [("C_bound_end", "C bound at 100 ps"), ("C_dissolved_end", "C dissolved at 100 ps"),
-                ("CH_broken_end", "C-H bonds broken by 100 ps")]
+        mets = [("uptake_per_nm2_ps", "C bound per nm² per ps\n(first 10 ps)"),
+                ("f_C_bound", "fraction of the carbon bound\n(55 to 60 ps)"),
+                ("f_CH_broken", "fraction of C-H bonds broken\n(55 to 60 ps)"),
+                ("f_bound_C_bare", "fraction of bound C with no H\n(55 to 60 ps)")]
+        fig, axs = plt.subplots(1, len(mets), figsize=(12, 3.6))
+        names = {"base": "Fe65\n20 H2", "noH2": "Fe65\nno H2", "H2x3": "Fe65\n60 H2", "R7.5": "Fe137\n(R 7.5 Å)"}
         for ax, (k, lab) in zip(axs, mets):
             for i, v in enumerate(variants):
-                vals = [r["m"][k] for r in var_runs if r["variant"] == v]
-                ax.plot([i] * len(vals), vals, "o", ms=7, color=VCOL[i], mec="white", mew=1)
-                ax.plot([i - 0.2, i + 0.2], [np.mean(vals)] * 2, color="#191919", lw=2)
+                vals = [r["frac"][k] for r in var_runs if r["variant"] == v]
+                ax.plot([i] * len(vals), vals, "o", ms=7, color=VCOL[i], mec="white", mew=1, zorder=3)
+                ax.plot([i - 0.22, i + 0.22], [np.mean(vals)] * 2, color="#191919", lw=2, zorder=2)
             ax.set_xticks(range(len(variants)))
-            ax.set_xticklabels({"base": "base", "noH2": "no H2", "H2x3": "3x H2", "R7.5": "Fe137\n(R 7.5 Å)"}.get(v, v)
-                               for v in variants)
-            ax.set_title(lab, loc="left", fontsize=10, color="#191919")
-        fig.suptitle("1073 K: hydrogen and particle size (dots: seeds; bars: means)", fontsize=10, x=0.01, ha="left")
-        fig.tight_layout(rect=(0, 0, 1, 0.93))
+            ax.set_xticklabels([names.get(v, v) for v in variants], fontsize=8.5)
+            ax.set_title(lab, loc="left", fontsize=9.5, color="#191919")
+            ax.margins(x=0.15)
+        fig.suptitle("1073 K: hydrogen and particle size (dots: seeds; bars: means). Both sizes have about "
+                     "15 to 16 Å² of particle surface per C2H4, so fractions compare directly.",
+                     fontsize=9.5, x=0.01, ha="left", color="#191919")
+        fig.tight_layout(rect=(0, 0, 1, 0.92))
         fig.savefig(OUT / "fig_conditions_1073K.png", dpi=150)
         plt.close(fig)
 

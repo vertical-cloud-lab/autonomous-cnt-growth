@@ -1,0 +1,45 @@
+| Quantity | Unit | Reference | Islam 2016 (C/H/Fe) | Shin 2015 (C/H/O/Fe/S/Cr) | Aryanpour 2010 (LAMMPS Fe_O_C_H) |
+|---|---|---|---|---|---|
+| bcc Fe lattice constant | Å | 2.855 (expt, 0 K); 2.83-2.85 (DFT) | 2.85 | 2.84 | 2.84 |
+| bcc Fe cohesive energy | eV/atom | 4.28 (expt) | 4.34 | 4.43 | 4.49 |
+| bcc Fe bulk modulus | GPa | 170 (expt); 182-200 (DFT) | 147 | 163 | 167 |
+| fcc minus bcc energy | eV/atom | 0.158 (DFT, Zou 2012 training) | 0.111 | 0.137 | 0.145 |
+| Fe vacancy formation | eV | 2.0-2.2 (DFT); 1.6-2.2 (expt) | 2.51 | 2.77 | 2.88 |
+| Fe(100) surface energy | J/m² | 2.54 (DFT PBE) | 2.32 | 2.57 | 2.67 |
+| Fe(110) surface energy | J/m² | 2.50 (DFT PBE) | 2.19 | 2.42 | 2.52 |
+| graphite cohesive energy | eV/atom | 7.37 (expt) | 7.5 | 8.64 | 8.64 |
+| diamond minus graphite | eV/atom | 0.02 (expt) | 0.0276 | 0.0467 | 0.0467 |
+| C2H4 + H2 -> C2H6 | eV | -1.41 (expt, 298 K enthalpies) | -1.41 | -1.22 | -1.22 |
+| C2H4 -> C2H2 + H2 | eV | +1.81 (expt, 298 K enthalpies) | 1.92 | 1.95 | 1.95 |
+| 2 CH4 -> C2H4 + 2 H2 | eV | +2.10 (expt, 298 K enthalpies) | 1.65 | 1.66 | 1.66 |
+| C in bcc Fe, solution energy vs graphite (relaxed site) | eV | 0.58-0.74 (DFT); 0.60-0.78 (expt) | 0.615 | 1.34 | 8.62 |
+| C in bcc Fe, migration barrier | eV | 0.86 (DFT); 0.87 (expt) | 0.394 | 0.0356 | 3.08e-08 |
+| Fe3C formation vs bcc Fe + graphite | eV/atom | +0.01 (DFT); +0.05 (expt) | -0.116 | -0.0357 | -0.205 |
+| H in bcc Fe, tetrahedral, vs ½ H2 | eV | 0.22-0.24 (DFT, no ZPE) | 0.453 | 0.34 | 2.93 |
+| C on Fe(110) vs C atom | eV | -7.60 (PW91); -6.99 (RPBE) | -7.67 | -8.03 | -7.59 |
+| C on Fe(100) hollow vs C atom | eV | -7.1 (RPBE) | -8.01 | -8.44 | -8.24 |
+| H on Fe(110) vs H atom | eV | -3.02 (PW91); -2.88 (expt) | -2.85 | -2.94 | -2.8 |
+| C2H4 on Fe55 (flat, best site) | eV | -1.72 (C09-vdW-DF) | -2.12 | -1.26 | n/a |
+| C2H2 on Fe55 (flat, best site) | eV | -3.58 (C09-vdW-DF) | n/a | -2.75 | n/a |
+
+Reproduction check: the same Islam 2016 parameters run in LAMMPS by a third party (Mun et al. 2021, arXiv:2109.01712, Tables 4, 8 and 10):
+
+| Quantity | Mun et al. 2021, ReaxFF column | This run | Difference |
+|---|---|---|---|
+| bcc Fe lattice constant (Å) | 2.85 | 2.85 | -0.0 % |
+| bcc Fe cohesive energy (eV/atom) | 4.345 | 4.34 | -0.0 % |
+| bcc Fe bulk modulus (GPa) | 156.3 | 147 | -5.8 % |
+| Fe vacancy formation (eV) | 2.52 | 2.51 | -0.6 % |
+| H in bcc Fe, dilute heat of solution (eV) | 0.44 | 0.453 | +3.0 % |
+
+The bulk modulus here is from an energy-volume fit; Mun et al. used elastic constants. Their Table 8 also lists the C dilute heat of solution (ReaxFF 1.05 eV against their reference 1.1 eV) with a reference state the table does not state, so it is not compared here.
+
+Zou et al. 2012 test cases with Islam 2016 (published values: Zou 2012 ReaxFF; DFT or expt):
+
+| Quantity | Zou 2012 ReaxFF | DFT or expt | Islam 2016 |
+|---|---|---|---|
+| fcc minus bcc (kcal/mol) | 3.17 | 3.64 | 2.57 |
+| Surface energy ratio (100)/(110), per surface atom | 1.456 | 1.470 | 1.486 |
+| Fe3C heat of formation (kcal/mol per Fe3C) | +5.94 | +4.14 (QM), +4.37 (expt) | -10.66 (relaxed cell), -8.24 (measured cell) |
+
+Constrained O-T path (C pinned on the line, far Fe pinned): highest point 0.227 eV (4x4x4) and 0.234 eV (5x5x5) above the symmetric octahedral site.

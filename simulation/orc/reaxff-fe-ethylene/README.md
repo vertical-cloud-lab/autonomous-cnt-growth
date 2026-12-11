@@ -1,0 +1,79 @@
+# ReaxFF on BYU's supercomputer: an Fe particle in C2H4/H2 (run 8)
+
+Ready to submit; nothing has run on ORC. This repo's workflow can't reach BYU's supercomputer yet.
+Sterling hands this folder to the approval-gated ORC session (described in words on purpose; see
+`CLAUDE.md`). The physics, the force-field choice and its limits are in
+[`../../md/README.md`](../../md/README.md).
+
+## What it runs
+
+`cases.csv` (written by `make_cases.py`) has 64 tasks. Each is one LAMMPS run of 1 ns after a 5 ps
+particle equilibration, with the Islam et al. 2016 C/H/Fe force field. The time step is 0.25 fs,
+with QEq at 1e-6. The Fe atoms are held by a Langevin bath, which stands in for the support, and the
+C and H by a Nosé-Hoover thermostat.
+
+| Set | Tasks | What | Why |
+|---|---|---|---|
+| P1 | 0-39 | 973, 1023, 1073, 1123 and 1173 K x 8 seeds; Fe65 in 28 C2H4 + 20 H2 (34 Å box) | Arrhenius slopes of C-H scission, dissolution and H2 release, with tighter intervals than the runner's 3 temperatures x 4 seeds x 100 ps |
+| P2 | 40-47 | particle radius 7.5 and 9.5 Å (Fe~169, Fe~331) at 1023 K x 4 seeds; gas at the same density, molecules in proportion to the surface | size dependence of uptake and carbide formation |
+| P3 | 48-63 | at 1023 K: C2H4 x0.5 and x2, H2 x0 and x3, 4 seeds each | poisoning against carbon supply, and the effect of hydrogen |
+
+1023 K is BYU's growth temperature (750 C).
+
+## What it needs
+
+- **Account:** an ORC account in a group with CPU hours. No GPU is needed.
+- **Software:** LAMMPS with the REAXFF and QEQ packages. Use ORC's module if it has them
+  (`module spider lammps`). Otherwise use the runner's wheel in a Python 3.12 venv:
+  `pip install lammps==2025.7.22.4.0 numpy scipy ase` with `module load mpich`. Record which one was
+  used. Also needs numpy and scipy for `analyze.py`, `curl` and `sha256sum`.
+- **Core-hours:** about 320 for the 64 tasks, plus 1 for the smoke case. This is sized from the
+  runner's measured 85 to 120 katom-steps/s per core: 1 ns of the 273-atom case is about 3 to 4
+  core-hours. The 9.5 Å particle (about 790 atoms) runs on 4 MPI ranks for about 8 core-hours.
+  Each task asks for 8 h of wall time, twice the estimate.
+- **Memory:** 4 GB per single-core task, 8 GB for the 4-rank tasks.
+- **Storage:** about 25 MB per task with frames every 1 ps (60 MB for the largest particle), under 2 GB in total.
+  Bring back about 2 MB per task.
+- **Partition:** `m12` with `--constraint=zen3` (byu-vcl's first ORC run, 2026-12-06). No QOS.
+
+## Steps
+
+1. Check out this repo at the hand-off commit and note the hash.
+2. `bash ../../md/ffields/fetch_ffields.sh "$PWD/ffields"` (pinned commit, SHA-256 checked).
+3. `sbatch smoke.slurm`. Compare `smoke_orc/` with the runner's `smoke/`:
+   - the step-0 potential energy must agree to 1e-6 relative;
+   - the "Performance" line, per core;
+   - `species.out` keeps 56 C and 152 H;
+   - the mean Fe temperature is near 1073 K.
+   A mismatch in the energy means a different force field or LAMMPS build. Stop and report it.
+4. `sinfo`, then `sbatch --test-only job.slurm`.
+5. `sbatch job.slurm` (tasks 0-43 and 48-63, one core each), then
+   `sbatch --array=44-47 --ntasks=4 --mem=8G job.slurm`.
+6. Bring back, for each task, `runs/<tag>/{log.lammps,species.out,data.fe_c2h4.json,analysis/}` to
+   `simulation/orc/reaxff-fe-ethylene/results/<date>/` on a new branch, with a short README: commit,
+   environment, job ids, wall time per task, failures. Then run `simulation/md/runner/summarize.py`
+   on them (copy each `analysis/` to `simulation/md/runner/out/<tag>/` with a `done.json`).
+
+## Checks on what comes back
+
+- Every `species.out` conserves C and H: 56 C and 152 H in the base case.
+- The mean Fe temperature is within 2 % of the set point (`metrics.json`, `T_Fe_mean_K`).
+- The P1 runs at 973, 1073 and 1173 K reproduce the runner's first 100 ps (`simulation/md/runner/out/`)
+  within the seed-to-seed spread.
+- Report Arrhenius slopes as ranges (bootstrap over seeds), never as absolute rates. The gas is near
+  100 bar.
+
+## Public log rules
+
+Report counts, job ids and tables. Never write the ORC username, home paths or the numeric user ID.
+Ask before deleting files or cancelling jobs you did not submit.
+
+## Files
+
+| File | What |
+|---|---|
+| `build_system.py` | Fe particle (bcc sphere, a = 2.850 Å) in C2H4 and H2, LAMMPS data file plus a json of the counts and partial pressures |
+| `in.reaxff` | the LAMMPS input (stage 1: bare particle; stage 2: gas released), shared with the runner's production |
+| `make_cases.py`, `cases.csv` | the 64 tasks |
+| `job.slurm` | the array job, one task per line of `cases.csv` |
+| `run_smoke.sh`, `smoke.slurm`, `smoke/` | smoke case and the runner's reference output |

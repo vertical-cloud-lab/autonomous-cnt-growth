@@ -8,12 +8,20 @@ directory under --work; out/<case>/ in this folder gets the small outputs (log, 
 file's json, the final structure). Trajectories stay on the runner (gitignored).
 
     python run_matrix.py --lmp LMP --py PY --ffield PATH --work /tmp/md_runs --workers 4 [--only SET]
+
+--only takes sets or tags; the queue runs them in the order given ("C,A,B" runs set C first).
+--ps overrides the production length of every queued case (run 8 ran the first wave at 100 ps and
+the rest at 60 ps, and compares every run on the common 0 to 60 ps window).
+--wait-pids lists processes (an earlier queue's LAMMPS runs) that hold a core each: a new case
+starts only when a core is free. A done.json marked "placeholder" does not count as done.
 """
 import argparse
 import json
 import shutil
 import subprocess
+import os
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -47,8 +55,11 @@ def run_case(c, a):
     w.mkdir(parents=True, exist_ok=True)
     o = HERE / "out" / c["tag"]
     o.mkdir(parents=True, exist_ok=True)
-    if (o / "done.json").exists():
+    d = o / "done.json"
+    if d.exists() and not json.loads(d.read_text()).get("placeholder"):
         return c["tag"], "skipped (done)"
+    if a.ps > 0:
+        c = {**c, "ps": a.ps}
     subprocess.run([a.py, str(ORC / "build_system.py"), "--radius", str(c["radius"]), "--box", str(c["box"]),
                     "--n-c2h4", str(c["n_c2h4"]), "--n-h2", str(c["n_h2"]), "--seed", str(c["seed"]),
                     "--out", "data.fe_c2h4"], cwd=w, check=True, capture_output=True)
@@ -77,16 +88,37 @@ def main():
     ap.add_argument("--work", default="/tmp/md_runs")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--dt", type=float, default=0.25)
-    ap.add_argument("--only", default="", help="comma-separated sets (A,B,C) or tags")
+    ap.add_argument("--only", default="", help="comma-separated sets (A,B,C) or tags, run in this order")
+    ap.add_argument("--ps", type=float, default=0.0, help="production ps for every case (0: the case's own)")
+    ap.add_argument("--wait-pids", default="", help="comma-separated PIDs that each hold a core until they exit")
     a = ap.parse_args()
     a.ffield = str(Path(a.ffield).resolve())
     todo = cases()
     if a.only:
-        keys = set(a.only.split(","))
-        todo = [c for c in todo if c["set"] in keys or c["tag"] in keys]
-    print(f"{len(todo)} cases on {a.workers} workers", flush=True)
+        keys = a.only.split(",")
+        rank = lambda c: min(keys.index(k) for k in (c["set"], c["tag"]) if k in keys)
+        todo = sorted([c for c in todo if c["set"] in keys or c["tag"] in keys], key=rank)
+    slots = threading.Semaphore(a.workers)
+    pids = [int(x) for x in a.wait_pids.split(",") if x]
+    for _ in pids:
+        slots.acquire()
+
+    def watch(pid):
+        while os.path.exists(f"/proc/{pid}"):
+            time.sleep(15)
+        print(time.strftime("%H:%M:%S"), f"pid {pid} exited, core free", flush=True)
+        slots.release()
+
+    for pid in pids:
+        threading.Thread(target=watch, args=(pid,), daemon=True).start()
+
+    def one(c):
+        with slots:
+            return run_case(c, a)
+
+    print(f"{len(todo)} cases on {a.workers} workers: " + " ".join(c["tag"] for c in todo), flush=True)
     with ThreadPoolExecutor(max_workers=a.workers) as ex:
-        for tag, msg in ex.map(lambda c: run_case(c, a), todo):
+        for tag, msg in ex.map(one, todo):
             print(time.strftime("%H:%M:%S"), tag, msg, flush=True)
 
 

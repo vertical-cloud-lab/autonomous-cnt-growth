@@ -8,7 +8,7 @@
 # Sizing (simulation/md/README.md, "Cost"): on the GitHub runner one core ran the 273-atom case at
 # 85 to 120 katom-steps/s, so 1 ns (4,000,000 steps of 0.25 fs) is about 3 to 4 core-hours; the
 # 9.5 A particle (about 790 atoms) runs on 4 MPI ranks. Request 8 h per task (twice the estimate).
-# Total about 64 tasks x 5 core-hours = 320 core-hours, plus the smoke job; storage about 6 GB.
+# Total about 64 tasks x 5 core-hours = 320 core-hours, plus the smoke job; storage under 2 GB.
 #
 # Before submitting:
 #   1. Environment (record which): ORC's LAMMPS module if it has REAXFF and QEQ (`module spider lammps`),
