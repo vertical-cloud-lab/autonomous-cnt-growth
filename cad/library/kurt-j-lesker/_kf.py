@@ -444,9 +444,16 @@ def _wing_nut(size):
     return nut.translate((bx, y0, 0))
 
 
-def clamp_parts(size: str, gap: float = SEAT_GAP) -> dict:
+def clamp_parts(size: str, gap: float = SEAT_GAP, **over) -> dict:
     """The clamp's pieces in the clamp frame: two half rings, hinge link, two hinge pins, pivot pin, swing bolt,
-    washer and wing nut."""
+    washer and wing nut. `over` replaces entries of CLAMP[size] for this call only (a CAD-true variant, issue 48)."""
+    if over:
+        saved = CLAMP[size]
+        CLAMP[size] = dict(saved, **over)
+        try:
+            return clamp_parts(size, gap)
+        finally:
+            CLAMP[size] = saved
     c = CLAMP[size]
     up = _half_ring(size, gap)
     h = c["hinge"]
@@ -458,10 +465,11 @@ def clamp_parts(size: str, gap: float = SEAT_GAP) -> dict:
     return {k: v.rotate((0, 0, 0), (0, 0, 1), -90) for k, v in parts.items()}
 
 
-def clamp(size: str, wall: float | None = None, gap: float = SEAT_GAP):
-    """The whole clamp as one compound in the clamp frame (`wall` is ignored; kept for older callers)."""
+def clamp(size: str, wall: float | None = None, gap: float = SEAT_GAP, **over):
+    """The whole clamp as one compound in the clamp frame (`wall` is ignored; kept for older callers; `over` as in
+    clamp_parts)."""
     sol = []
-    for wp in clamp_parts(size, gap).values():
+    for wp in clamp_parts(size, gap, **over).values():
         sol += list(wp.solids().vals())
     return cq.Workplane("XY").newObject([cq.Compound.makeCompound(sol)])
 
