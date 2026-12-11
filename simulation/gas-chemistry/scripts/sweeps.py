@@ -56,7 +56,9 @@ def cases() -> dict[str, list[dict]]:
     C["S4_water"] = [dict(BASE, feed=dict(BASE["feed"], H2O=1200.0 * w * 1e-6), t_pre=t, h2o_ppm=w)
                      for t in (750.0, 900.0) for w in (0.0, 5.0, 50.0, 200.0, 1000.0, 2000.0)]
     C["S4_o2"] = [dict(BASE, mech=m, feed=dict(BASE["feed"], O2=1200.0 * o * 1e-6, AR=1200.0 * o * 1e-6 * 99.0),
-                       t_pre=t, o2_ppm=o)
+                       t_pre=t, o2_ppm=o, precondition=(m != "aramco3"))
+                  # AramcoMech with the preconditioner failed or broke the O balance on 14 of 21 of these
+                  # cases (first run, 2026-12-11), so it runs on the direct solver here
                   for m in ("creck", "aramco3") for t in (None, 500.0, 600.0, 700.0, 750.0, 800.0, 900.0)
                   for o in (25.0, 250.0, 1000.0)]
     # S5: substrate zone time and temperature
@@ -76,12 +78,12 @@ def cases() -> dict[str, list[dict]]:
 _MODELS = {}
 
 
-def _model(mech):
+def _model(mech, precondition=True):
     import mechanisms as M
     import pfr
-    if mech not in _MODELS:
-        _MODELS[mech] = pfr.Model(M.yaml_path(mech))
-    return _MODELS[mech]
+    if (mech, precondition) not in _MODELS:
+        _MODELS[(mech, precondition)] = pfr.Model(M.yaml_path(mech), precondition=precondition)
+    return _MODELS[(mech, precondition)]
 
 
 def run_one(c: dict) -> dict:
@@ -89,7 +91,7 @@ def run_one(c: dict) -> dict:
     import profiles as P
     import species as S
     t0 = time.time()
-    m = _model(c["mech"])
+    m = _model(c["mech"], c.get("precondition", True))
     if "AR" in c["feed"] and "AR" not in m.gas.species_names:
         c = dict(c, feed={("Ar" if k == "AR" else k): v for k, v in c["feed"].items()})
     if "HE" in c["feed"] and "HE" not in m.gas.species_names:
@@ -121,6 +123,13 @@ def run_one(c: dict) -> dict:
     c_out = m.gas.elemental_mole_fraction("C")
     nC_in = sum(v * m.gas.n_atoms(k, "C") for k, v in feed.items()) / sccm
     out["carbon_check"] = {"elemental_C_fraction_in": c_in, "elemental_C_fraction_cat": c_out}
+    if "O" in m.gas.element_names:
+        m.gas.TPX = 300.0, pfr.P_ATM, feed
+        o_in = m.gas.elemental_mole_fraction("O")
+        m.gas.TPX = 300.0, pfr.P_ATM, r["X_cat"]
+        o_cat = m.gas.elemental_mole_fraction("O")
+        out["oxygen_check"] = {"elemental_O_fraction_in": o_in, "elemental_O_fraction_cat": o_cat,
+                               "min_mole_fraction_cat": float(np.min(r["X_cat"]))}
     return out
 
 
@@ -128,6 +137,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--mechs", nargs="*", help="rerun only these mechanisms' cases and merge into the existing file")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     allc = cases()
@@ -135,8 +145,13 @@ def main():
         if a.only and name not in a.only:
             continue
         t0 = time.time()
+        keep = []
+        if a.mechs and (OUT / f"{name}.json").exists():
+            keep = [r for r in json.loads((OUT / f"{name}.json").read_text())["results"] if r["case"]["mech"] not in a.mechs]
+            cl = [c for c in cl if c["mech"] in a.mechs]
         with ProcessPoolExecutor(max_workers=a.workers) as ex:
             res = list(ex.map(run_one, cl))
+        res = keep + res
         (OUT / f"{name}.json").write_text(json.dumps({"sweep": name, "base": BASE, "results": res,
                                                        "wall_s": time.time() - t0}, indent=1, default=float))
         with open(OUT / f"{name}.csv", "w", newline="") as f:

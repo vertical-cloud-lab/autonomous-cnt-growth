@@ -1,0 +1,11 @@
+source,nominal (CRECK) ppm ->,CH4 (2971 ppm),C2H2 (523.8 ppm),C2H6 (3.537e+04 ppm),C4H4 (45.11 ppm),C4H6 (4221 ppm),C6H6 (40.43 ppm)
+mechanism: AramcoMech 3.0,log10 factor,-1.33,-1.67,-0.63,-2.64,-1.00,-2.13
+mechanism: ABF,log10 factor,-1.58,-1.22,-0.25,-1.08,-0.32,-3.52
+wall profile: cold bracket,log10 factor,-0.15,-0.06,-0.09,-0.18,-0.09,-0.23
+wall profile: hot bracket,log10 factor,+0.10,+0.04,+0.06,+0.11,+0.05,+0.16
+heat transfer: Nu 8,log10 factor,+0.02,+0.00,+0.02,+0.01,+0.01,+0.04
+MFC standard 25 C (not 0 C),log10 factor,+0.09,+0.03,+0.05,+0.09,+0.05,+0.14
+substrate zone 0.05 s,log10 factor,-0.18,-0.07,-0.10,-0.20,-0.10,-0.24
+substrate zone 2 s,log10 factor,+0.90,+0.34,+0.45,+0.83,+0.38,+1.37
+"run 2 field v0, bulk",log10 factor,-0.24,-0.10,-0.14,-0.28,-0.14,-0.37
+"run 2 field v0, centerline",log10 factor,-0.70,-0.24,-0.43,-0.81,-0.41,-1.08
