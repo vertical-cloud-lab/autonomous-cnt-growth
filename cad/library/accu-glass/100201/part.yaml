@@ -17,48 +17,77 @@ cad_source:
     contents: "100201 AGP.stp, sha256 e6d7ddda084283c6948fab317499d60518fb9b05aa9d49d2cebc34c144c56c47, one solid"
     fetched: 2026-12-10
     terms: "the maker's drawing prohibits reproduction without written permission; cache only (gitignored), never committed"
-    transform: "none: the STEP is already in this frame"
+    transform: "build.py vendor() turns the file 90 deg about z: it has the D's long axis along y, this frame along x (issue 48)"
   drawing:
     url: https://api.swarm.accuglassproducts.com/sites/default/files/PDF/Partpdf/100201_3.pdf
     title: "9D-K40, no. 100201, rev A, 7/9/2013"
     sha256: 4c37c102d59f6e2ec547a06c185a0df10114e350df73b2ef116e825b41dfb09b
     fetched: 2026-12-10
     terms: "UNCONTROLLED WEB DRAWING, proprietary; not committed, cited by URL"
-  own_model: "build.py own(): reconstruction from the drawing (2); flange profile from the maker's STEP (1); pin recess and air-side shell scaled from the drawing"
+  own_model: "build.py own(): every face measured on the maker's STEP (issue 48), with the drawing's depth (.59), the D-sub standard's pin rows and the 4-40 holes at the major diameter; own(cad_true=True) draws the STEP's depth, pin rows and tap-drill holes"
 
 dimensions:
   - {name: flange OD, value_mm: 54.86, source: "drawing (dia 2.16) and STEP", confidence: high}
   - {name: flange thickness at the rim, value_mm: 5.08, source: "drawing (.20)", confidence: high}
   - {name: overall depth (seal face to the air-side shell end), value_mm: 14.99, source: "drawing (.59); the maker's STEP has 14.71", confidence: high}
-  - {name: air-side oval flange width, value_mm: 32.77, source: "drawing (1.29)", confidence: high}
-  - {name: air-side shell height, value_mm: 16.0, source: "drawing (.63)", confidence: high}
-  - {name: pin rows, value_mm: "5 + 4 pins at 2.77 pitch, rows 2.84 apart", source: "DE-9 standard, matches the drawing", confidence: medium}
+  - {name: air-side oval hub, value_mm: "32.69 x 15.95, 7.62 deep behind the flange", source: "maker's STEP, measured (issue 48); the drawing's 1.29 x .63 (32.77 x 16.0)", confidence: high}
+  - {name: pin rows, value_mm: "5 + 4 pins at 2.77 pitch, rows 2.84 apart (y +1.42 and -1.42)", source: "DE-9 standard (MIL-DTL-24308) and the 100330 cable's sockets; the maker's STEP has the rows 3.05 apart (y +1.42 and -1.63), drawn by own(cad_true=True)", confidence: medium}
+  - {name: jackscrew holes, value_mm: "2 x 4-40 at x +-12.51 (0.985 in. apart); vacuum side 5.84 deep from the recess floor (z -1.07 to -6.91), air side from the ears' face (z -13.64 to -7.59)", source: "maker's STEP, measured (issue 48); it draws the 2.26 tap drill, the model the 4-40 major diameter (2.84)", confidence: high}
 
 features:
   - {feature: KF40 flange with ring-lip groove, source: "drawing and STEP", confidence: high}
-  - {feature: vacuum-side oval recess with 9 pins, source: "drawing left view (scaled)", confidence: medium}
-  - {feature: air-side oval flange and D shell, source: "drawing (scaled)", confidence: medium}
+  - {feature: "vacuum side: oval recess 1.07 deep, a D pocket to z -5.89 whose ends bulge round the jackscrew bosses, 9 pins with rounded tips at z -1.07", source: "maker's STEP, measured (issue 48)", confidence: high}
+  - {feature: "air side: oval hub to z -12.7, jackscrew ears to -13.64, the D shell and its pocket (floor at z -8.81)", source: "maker's STEP, measured (issue 48)", confidence: high}
   - {feature: TIG weld bead, source: not modeled, confidence: n/a}
 
 datums:
   seal_face: {origin: [0, 0, 0], normal: [0, 0, 1], note: "mates a KF40 centering ring and clamp to the QF50XQF40 reducer on the tee branch"}
-  vacuum_pins: {origin: [0, 0, -0.4], normal: [0, 0, 1], note: "the PEEK 9D female connector (100330) plugs on here"}
+  vacuum_pins: {origin: [0, 0, -1.0668], normal: [0, 0, 1], note: "the recess floor and the pins' tips; the PEEK 9D female connector (100330) plugs on here"}
+  vacuum_jackscrews: {points: [[-12.509, 0, -1.0668], [12.509, 0, -1.0668]], axis: [0, 0, 1], note: "4-40 tapped, 5.84 deep from the recess floor; the 100330 cable's two vented screws"}
   air_connector: {origin: [0, 0, -14.99], normal: [0, 0, -1], note: "the air cable (101040) plugs on here"}
 
 joints:
   - "KF40 centering ring with Viton O-ring (QF40-150-SRV) and hinged clamp (QF40-150-C) to a QF50XQF40 reducer"
-  - "vacuum side: PEEK 9D female connector on Kapton ribbon (100330), 2 x 4-40 vented screws"
+  - "vacuum side: PEEK 9D female connector on Kapton ribbon (100330), 2 x 4-40 vented screws into the tapped holes at x +-12.51 (the cable's drawing puts its screws 0.980 in. apart, the STEP's holes are 0.985: 0.06 mm a side, inside the 4-40 fit)"
   - "air side: 9D air service cable assembly (101040)"
 
+reconstruction:
+  - {feature: "KF40 flange", value_mm: "OD 54.86, 5.08 thick, 0.25 rounds at the seal-face and back edges, the rim to z -2.85, then a 15 deg clamping taper to r 19.85", source: "Accu-Glass's STEP, measured (issue 48)", confidence: high}
+  - {feature: "ring-lip groove", value_mm: "36.68 to 41.40 dia, 2.49 deep, 0.13 x 45 deg chamfer on its outer edge (was 37 to 42 x 2.5 from the shared KF40 profile)", source: "Accu-Glass's STEP, measured (issue 48)", confidence: high}
+  - {feature: "vacuum side", value_mm: "oval recess (circles r 7.14 at x +-8.37) 1.07 deep; D pocket to z -5.89, 23.71 x 12.70 with r 2.39 corners, its ends bulging round r 2.39 bosses on the jackscrew axes; 4-40 holes at x +-12.51 to z -6.91", source: "Accu-Glass's STEP, measured (issue 48)", confidence: high}
+  - {feature: "air side", value_mm: "oval hub (circles r 7.98 at x +-8.37) to z -12.7; ears r 2.92 round the jackscrew holes to z -13.64; D shell r 3.53 corners, 10.16 tall; its inside r 2.64 corners to the floor at z -8.81", source: "Accu-Glass's STEP, measured (issue 48)", confidence: high}
+  - {feature: "pins", value_mm: "0.94 dia, r 0.38 rounded tips, from z -1.07 to -13.77", source: "Accu-Glass's STEP, measured (issue 48)", confidence: high}
+
+fidelity_note: "Accu-Glass's STEP is 14.71 mm deep (the drawing: .59 in., 14.99) and sets the 4-pin row 3.05 mm from the 5-pin row (the D-sub standard and the 100330 cable: 2.84), so the default keeps the drawing and the standard and the check compares the file with own(cad_true=True). Every other face is measured on the STEP (issue 48)."
 fidelity:
-  compared_to: "maker's STEP, same frame"
-  envelope_own_mm: [54.86, 54.86, 14.99]
-  envelope_vendor_mm: [54.86, 54.86, 14.71]
-  envelope_pct_diff: [0.00, 0.00, 1.90]
-  volume_own_mm3: 11954
-  volume_vendor_mm3: 11449
-  volume_ratio_own_over_vendor: 1.044
-  note: "the 1.9 % depth difference is the drawing (.59 in.) against the maker's STEP (14.71 mm); own follows the drawing"
+  checks:
+    - "2026-12-10: envelope and volume against the STEP: depth 14.99 (drawing) vs 14.71 (STEP), 1.9 %; the drawing kept"
+  exceptions:
+    - gates: [mating, surface]
+      kinds: [cylinder]
+      d_range: [54.5, 54.7]
+      region: [-27.5, -25.7, -9.1, 9.1, -2.3, -0.5]
+      what: the lettering engraved on the flange's rim
+      kind: cosmetic
+      reason: the STEP engraves the part number and maker's name 0.13 mm deep into the rim (letter floors on a 54.61 dia cylinder, letter walls as small planes and B-splines); the model draws the plain rim
+    - gates: [mating]
+      kinds: [cylinder]
+      d_range: [15.85, 15.95]
+      region: [8.2, 16.4, -8.1, -1.8, -5.1, 0.01]
+      what: the slit between the insert and the flange bore
+      kind: file detail
+      reason: the STEP leaves a sliver of a gap (up to 0.09 mm, closing to nothing) between the oval insert and the flange's bore on the insert's -y side, from the seal face to the flange's back; the flange's side of it is a 15.90 dia cylinder off the insert's axis and a plane tilted 0.4 deg. The part is one welded piece, so the model draws it solid
+    - gates: [surface]
+      face_types: [cylinder, plane]
+      regions: [[-4.7, 8.4, -8.1, -7.94, -5.07, -0.001], [8.339, 9.784, -8.092, -7.824, -5.07, -0.001],
+                [9.72, 11.127, -7.971, -7.465, -5.07, -0.001], [11.058, 12.143, -7.613, -7.012, -5.07, -0.001],
+                [12.071, 12.974, -7.162, -6.503, -5.07, -0.001], [12.899, 13.736, -6.654, -5.897, -5.07, -0.001],
+                [13.659, 14.418, -6.05, -5.202, -5.07, -0.001], [14.339, 15.011, -5.358, -4.43, -5.07, -0.001],
+                [14.93, 15.505, -4.588, -3.591, -5.07, -0.001], [15.423, 15.894, -3.751, -2.698, -5.07, -0.001],
+                [15.81, 16.17, -2.861, -1.764, -5.07, -0.001]]
+      what: the slit between the insert and the flange bore (its faces)
+      kind: file detail
+      reason: the same slit; these boxes hug it (0.03 mm either side of its two faces) and stay clear of the recess wall, the D pocket, the seal face and the flange's back
 
 vendor_cad:
   terms: the maker's drawing prohibits reproduction without written permission; cache only (gitignored), never committed
@@ -67,4 +96,6 @@ vendor_cad:
     url: https://api.swarm.accuglassproducts.com/sites/default/files/models/step/100201_agp_3.zip
     sha256: e6d7ddda084283c6948fab317499d60518fb9b05aa9d49d2cebc34c144c56c47
     member: 100201 AGP.stp
+    build_kwargs: {cad_true: true}
+    fidelity_only: "the STEP is 14.71 mm deep against the drawing's .59 in. (14.99), puts the 4-pin row 3.05 mm from the 5-pin row (the D-sub standard and the 100330 cable's sockets: 2.84) and draws the jackscrew holes at the 4-40 tap drill; the default keeps the drawing and the standard, and the check compares the file with own(cad_true=True)"
   frame: build.py vendor() moves the file into the part frame (cad_source.vendor_step.transform)
