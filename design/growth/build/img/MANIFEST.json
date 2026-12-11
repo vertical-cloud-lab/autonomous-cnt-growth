@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T02:51:22Z",
-  "git_commit": "79cb3ee9d5f7beb27c75a74a2ef3ccfa3c11629c",
+  "generated_utc": "2026-12-11T18:06:52Z",
+  "git_commit": "59d6c10d7a790a97fd7143341bc89b05548fc7cc",
   "git_dirty": false,
   "sources": [
     "design/growth/cad/model.py",
@@ -10,9 +10,9 @@
     "design/growth/build/steps.json",
     "design/growth/build/make_build_doc.py"
   ],
-  "command": "CNT_VENDOR_CAD=off xvfb-run -a python design/growth/build/make_build_doc.py",
+  "command": "CNT_VENDOR_CAD=off xvfb-run -a python design/growth/build/make_build_doc.py  # model at 8f6aa9d (issue 50: SS-400-3's arms and thread relief from Swagelok's STEP); python is the CadQuery venv's",
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "packages": {
     "cadquery": "2.8.0",
     "cadquery-ocp": "7.9.3.1.1",
@@ -27,99 +27,98 @@
     },
     {
       "path": "step01.png",
-      "bytes": 99939,
-      "sha256": "61d0d091ad7c433c18fa561f160d372022368051c1130148be968fa22f3513ec"
+      "bytes": 100534,
+      "sha256": "ccd8943d7311fd152b506e2e87a7be25b4ee917d93fcdd0a50a8c52f2d3f7fb0"
     },
     {
       "path": "step02.png",
-      "bytes": 78024,
-      "sha256": "679b257f69164c56610cf56f309767f5636d6d0e8bbbc05e715ceaf3a15e0a19"
+      "bytes": 78685,
+      "sha256": "e2241250fdfec913f004c949f94ca178d176d4ab72baf3128d09f821868f4c99"
     },
     {
       "path": "step03.png",
-      "bytes": 178581,
-      "sha256": "96333fbb3f040b28c07a5e456eb69620481226eb144beaf2852824d83bff1692"
+      "bytes": 179233,
+      "sha256": "ef2ecff5edae43354ed82060373c20ceb033b94df4b0866b7c7368d18520ffb6"
     },
     {
       "path": "step04.png",
-      "bytes": 157290,
-      "sha256": "e62bd5520d237f14604dc42b595a5cc25cb48ca53502cd53b85d62ba556fcd57"
+      "bytes": 157914,
+      "sha256": "a7c24ef378ea0ffca809b8f8f8ab174ad1414f295f23d027ff64d32d71184d28"
     },
     {
       "path": "step05.png",
-      "bytes": 265595,
-      "sha256": "1b4aed7cc3bed75b75cee34f666f1b7a077c47d7a8dc13f08e22e435ed63401a"
+      "bytes": 266215,
+      "sha256": "adb7163816ebf7eac730d96fc0c48ad01aa61a7d2cd24b3951421093ab90dd93"
     },
     {
       "path": "step06.png",
-      "bytes": 452746,
-      "sha256": "6aab96ea91d1145633b1c1c1096b4e053d8ce84c2cb382999dc0a0c314aa72bd"
+      "bytes": 453334,
+      "sha256": "d0f0f75e4d73f397020b5b815538f0f0136aa0cd73126a1695b6b7d5405261a0"
     },
     {
       "path": "step07.png",
-      "bytes": 317453,
-      "sha256": "b338d416e9bd8e3dc6fc1528af56ddbc6d796262abfb92a7c2e0bfd679498804"
+      "bytes": 318078,
+      "sha256": "23ea0b33cdad5f9ab7805744a2666bd274bb1bfac3d04c1cdc73d31e0fe34e9f"
     },
     {
       "path": "step08.png",
-      "bytes": 441297,
-      "sha256": "f2453093df0427918f9bc06556209f751bbd30d1e9c6961801b5fe8fa3020132"
+      "bytes": 441975,
+      "sha256": "9bb14e862bece1b3093b8960b09099f7c4c6aca2eb1d23ee86ff905919de738b"
     },
     {
       "path": "step09.png",
-      "bytes": 256878,
-      "sha256": "bbd5ccf8c0845acd7c03cd8488f052ef5a40bcb8a7ae998269ea1d5016d16f5c"
+      "bytes": 257550,
+      "sha256": "4bebd58e4a2e015481382ba3469589c85dcd0e91a6b44e92a762b89f052b1a60"
     },
     {
       "path": "step10.png",
-      "bytes": 408983,
-      "sha256": "c678016d36272f9c6ac8136dc8a0c3d53ef4af31b5c61bc458114a300b01cf21"
+      "bytes": 409614,
+      "sha256": "ff0d7fade7f3d45239c64b86b38823198e6d6602f01895e1ad4e95fceadc97d9"
     },
     {
       "path": "step11.png",
-      "bytes": 414275,
-      "sha256": "faabbf6dbfff64dfe8ea38dbe1d55ce37a5879e22f40facbb5a4d613eeb70b13"
+      "bytes": 414881,
+      "sha256": "e2deb91a8518e1f5fce305035ab556b19346741e01f9b5a5afb2de89263dddd7"
     },
     {
       "path": "step12.png",
-      "bytes": 428014,
-      "sha256": "603dac9d25e66ebb307dca95d90f8ca4a65a13fc24e57dd287242d8bbbdd42e2"
+      "bytes": 428655,
+      "sha256": "25a1f16a8e6f08ae3b4b1e238c63f63a5002e26402491fc244a24f8a732fae5f"
     },
     {
       "path": "step13.png",
-      "bytes": 283386,
-      "sha256": "32a8d12317fa5eb67980bbf6af9b0bf03b1e97ded44a094571a7cec05858b8a1"
+      "bytes": 284051,
+      "sha256": "8f7e297d43e484072cf7105e33332986262d25d217dd676f34d0f20eb3f4a9b8"
     },
     {
       "path": "step14.png",
-      "bytes": 461839,
-      "sha256": "d27835d4544298f1f984458d114aa4281f5e2de2f2505d3b7eda30d5cf100d9d"
+      "bytes": 462458,
+      "sha256": "07aa6e55fc8cc66b807e192727058b0ab1c7998dde84ba388aa72553303354c4"
     },
     {
       "path": "step15.png",
-      "bytes": 495356,
-      "sha256": "df3c6657c9462c77885a71db1121334b373401c59e8d4993bbf23da32a30864e"
+      "bytes": 495961,
+      "sha256": "934cc8d9d03bd9a9dbe39a3581c3ff8928d71543f0ba7c6eee750c4104200715"
     },
     {
       "path": "step16.png",
-      "bytes": 483766,
-      "sha256": "820bd46c3a9d21bad11d245fa3d435a6e9de5bd4a721f41a015ce68b25470918"
+      "bytes": 484438,
+      "sha256": "805c6bc779b085023aad8c44ab8143e0012cf42677c0fd5ba90f28cc971d86f0"
     },
     {
       "path": "step17.png",
-      "bytes": 542073,
-      "sha256": "9439a71ee381d3a52e1970a573da7765412f9383c63d2ad5bcae778796c092ed"
+      "bytes": 542689,
+      "sha256": "17aed9cc96d6584a55298f6826d4283ffb8a36c8055aef39c9d470fdcd028095"
     },
     {
       "path": "step18.png",
-      "bytes": 553679,
-      "sha256": "d122bb2c51ed614e78c26b1b7e4a40b5af9039120e67c179327c1e02d2bd5653"
+      "bytes": 554244,
+      "sha256": "c1636e8b010e7b9633863731b4bd97ab4076dbe0aa22e09c71c89ee21356e90e"
     },
     {
       "path": "step19.png",
-      "bytes": 553421,
-      "sha256": "b2a5065c022aa702f3eae563c3350f906cd29b1b3d3332b7643bef1d97c74757"
+      "bytes": 553980,
+      "sha256": "6ee5478c5856cf39596b628b8b0dbb5c45c9268461f567abcf0ad1ff60589a03"
     }
-  ],
-  "rewritten": "manifest rewritten at 79cb3ee (issue 45): since f6e5b7a only vendor-CAD records and tools changed among the sources: the 39 Lesker part.yaml files (vendor_cad file hashes, frames and flags, fidelity notes, source lines), libcad.py's vendor-file path (STEP free shapes, 2D entries skipped, a per-process import cache, fidelity_only), check_fidelity.py, check_mating.py, register_vendor_cache.py, fetch_vendor_cad.py, kf_recon/write_part_yaml.py (a generator not run) and two documents (MANUAL_DOWNLOADS.md, kurt-j-lesker/RECONSTRUCTION.md). No build.py changed, and these outputs are made with CNT_VENDOR_CAD=off, so they read none of it; the output files match their recorded hashes; earlier: manifest rewritten at f6e5b7a: since 8f9a405 the sources changed only in cad/library/MANUAL_DOWNLOADS.md (documentation); the HeatWave 102746 part's own regenerated outputs (12 files: its out/ folder and its render.png), which the models do not read"
+  ]
 }

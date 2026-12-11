@@ -164,21 +164,29 @@ EXT_PHASE = 0.70 + 5 * PITCH
 
 
 # ------------------------------------------------------------------------------------------------ the port
-def port_body(s: float, face: float = BODY_FACE) -> cq.Shape:
+def port_body(s: float, face: float = BODY_FACE, relief_r: float = RELIEF_R, runout: float = THREAD_RUNOUT,
+              lead_in: float | None = None) -> cq.Shape:
     """Body side of a 1/4 in. port along +Z with its tube stop at z = s: the 7/16-20 stub from the body
-    face (z = s + face) to the end face (s + SOCKET_L), with its thread relief and a 45 deg end chamfer.
+    face (z = s + face) to the end face (s + SOCKET_L), with its thread relief (radius `relief_r`, up to
+    0.3 mm before the thread starts at s + `runout`) and a 45 deg end chamfer. With `lead_in` set, the thread
+    also starts with a 45 deg chamfer rising from the relief at z = s + lead_in. Defaults: the p. 17 art.
     Fuse it to the body, then cut port_bore(s)."""
-    th = thread_profile(s + THREAD_RUNOUT, s + SOCKET_L, EXT_MAJOR_R, EXT_MINOR_R, PITCH,
+    th = thread_profile(s + runout, s + SOCKET_L, EXT_MAJOR_R, EXT_MINOR_R, PITCH,
                         s + EXT_PHASE, external=True)
-    pts = [(s + face - 0.6, 0.0), (s + face - 0.6, RELIEF_R), (s + THREAD_RUNOUT - 0.3, RELIEF_R),
-           (s + THREAD_RUNOUT, EXT_MINOR_R)]
+    pts = [(s + face - 0.6, 0.0), (s + face - 0.6, relief_r), (s + runout - 0.3, relief_r),
+           (s + runout, EXT_MINOR_R)]
     pts += sorted(th, key=lambda p: p[0]) + [(s + SOCKET_L, 0.0)]
     # 45 deg end chamfer from below the minor diameter, as a cone the threaded stub is clipped to (so a
     # chamfered crest only ever loses material and never fills the groove the nut ridge sits in)
     r_end, big = EXT_MINOR_R - 0.1, 12.0
     cone = revolve([(s + face - 1.0, 0.0), (s + face - 1.0, big), (s + SOCKET_L - (big - r_end), big),
                     (s + SOCKET_L, r_end), (s + SOCKET_L, 0.0)])
-    return revolve(pts).intersect(cone)
+    out = revolve(pts).intersect(cone)
+    if lead_in is not None:                   # the same way: a clip that only ever removes material
+        z0, r0 = s + lead_in, relief_r + 1e-3
+        out = out.intersect(revolve([(s + face - 1.0, 0.0), (s + face - 1.0, r0), (z0, r0), (z0 + big - r0, big),
+                                     (s + SOCKET_L + 1.0, big), (s + SOCKET_L + 1.0, 0.0)]))
+    return out
 
 
 def port_bore(s: float, depth_below: float = 30.0, bore: float = BORE) -> cq.Shape:
@@ -193,18 +201,29 @@ def port_bore(s: float, depth_below: float = 30.0, bore: float = BORE) -> cq.Sha
     return revolve(pts)
 
 
-def nut(s: float, advance: float = 0.0) -> cq.Shape:
+NUT_FACE_R = 7.27              # where the front 30 deg chamfer leaves the nut's front face (art)
+# The nut as Swagelok's STEP of SS-400-3 draws it (TraceParts, issue 50): a hex 0.064 mm smaller across flats than the
+# catalog's 9/16 in., 30 deg chamfers starting on the across-flats circle, and the collar at that diameter. This is the
+# CAD-true variant (`nut_kw=NUT_CAD`) the fidelity checks compare; the default keeps the catalog's hex and the p. 17 art.
+NUT_CAD = {"af": 0.560 * IN, "face_r": 0.280 * IN, "hex_z": (0.125 * IN, 0.455 * IN), "collar_r": 0.280 * IN}
+
+
+def nut(s: float, advance: float = 0.0, af: float = NUT_HEX, face_r: float = NUT_FACE_R,
+        hex_z: tuple = NUT_HEX_Z, collar_r: float = NUT_COLLAR_R) -> cq.Shape:
     """SS-402-1 female nut on a port along +Z with its stop at z = s, `advance` mm past finger-tight
     (MAKEUP_ADVANCE = made up). 9/16 in. hex with 30 deg chamfers both ends, turned collar behind the hex,
-    7/16-20 internal thread, counterbore, drive cone for the back ferrule, back bore and entry chamfer."""
+    7/16-20 internal thread, counterbore, drive cone for the back ferrule, back bore and entry chamfer.
+    `af`, `face_r`, `hex_z` and `collar_r` override the hex, the front chamfer's start, the hex corners' end
+    (hex_z[1]) and the collar (NUT_CAD: Swagelok's STEP)."""
     a = -advance
     f, b = s + NUT_FRONT + a, s + INSERT_D + a
-    rc = NUT_HEX / math.sqrt(3.0) + 0.35                      # beyond the hex corners (8.6)
+    rh = af / math.sqrt(3.0)                                  # hex corner radius
+    rc = rh + 0.35                                            # beyond the hex corners (8.6)
     t30 = math.tan(math.radians(60))                          # 30 deg chamfer: dr/dz = tan 60
-    outer = [(f, 0.0), (f, 7.27), (f + (rc - 7.27) / t30, rc), (s + NUT_HEX_Z[1] + a - (rc - NUT_HEX / math.sqrt(3.0)) / t30, rc),
-             (s + NUT_HEX_Z[1] + a + (NUT_HEX / math.sqrt(3.0) - NUT_COLLAR_R) / t30, NUT_COLLAR_R),
-             (b - 0.4, NUT_COLLAR_R), (b - 0.12, NUT_COLLAR_R - 0.12), (b, NUT_COLLAR_R - 0.4), (b, 0.0)]
-    body = revolve(outer).intersect(hex_prism(NUT_HEX, f - 1, NUT_L + 2))
+    outer = [(f, 0.0), (f, face_r), (f + (rc - face_r) / t30, rc), (s + hex_z[1] + a - (rc - rh) / t30, rc),
+             (s + hex_z[1] + a + (rh - collar_r) / t30, collar_r),
+             (b - 0.4, collar_r), (b - 0.12, collar_r - 0.12), (b, collar_r - 0.4), (b, 0.0)]
+    body = revolve(outer).intersect(hex_prism(af, f - 1, NUT_L + 2))
     # cavity: internal thread ridges half a pitch from the body's crests, wherever the nut is
     th = thread_profile(f - 0.01, s + NUT_THREAD_END + a, INT_MINOR_R, INT_MAJOR_R, PITCH,
                         s + EXT_PHASE + PITCH / 2, external=False)
@@ -226,18 +245,22 @@ def ferrules(s: float, advance: float = 0.0, nut_solid: cq.Shape | None = None) 
     return [fr, bk]
 
 
-def nut_and_ferrules(s: float, advance: float = 0.0) -> cq.Shape:
+def nut_and_ferrules(s: float, advance: float = 0.0, nut_kw: dict | None = None) -> cq.Shape:
     """Nut plus both ferrules on a port along +Z whose tube stop is at z = s (compound of three solids)."""
-    n = nut(s, advance)
+    n = nut(s, advance, **(nut_kw or {}))
     return cq.Compound.makeCompound([n] + ferrules(s, advance, n))
 
 
 def tube_port(s: float, axis=(0, 0, 1), origin=(0, 0, 0), face: float = BODY_FACE, advance: float = 0.0,
-              bore: float = BORE, depth: float = 30.0):
+              bore: float = BORE, depth: float = 30.0, relief_r: float = RELIEF_R, runout: float = THREAD_RUNOUT,
+              lead_in: float | None = None, nut_kw: dict | None = None):
     """(body stub, bore cut, nut+ferrules) for a port whose stop is `s` along `axis` from `origin`; the body's
     hex or block face toward this port is `face` mm from the stop (negative: behind it). `depth` is how far
-    the flow bore runs past the stop: a branch bore ends at the run's axis (s), not through the far wall."""
-    parts = [port_body(s, face), port_bore(s, depth_below=depth, bore=bore), nut_and_ferrules(s, advance)]
+    the flow bore runs past the stop: a branch bore ends at the run's axis (s), not through the far wall.
+    `relief_r`, `runout`, `lead_in` (port_body) and `nut_kw` (nut) let a part whose maker's file gives them
+    pass its own; the defaults are the p. 17 art and the catalog."""
+    parts = [port_body(s, face, relief_r, runout, lead_in), port_bore(s, depth_below=depth, bore=bore),
+             nut_and_ferrules(s, advance, nut_kw)]
     out = []
     for p in parts:
         q = _rot_to(p, axis)

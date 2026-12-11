@@ -4,8 +4,15 @@
 Reconstruction from MS-01-140 rev AJ (read 2026-12-10). Table ('Tees', p. 40): A 2.12 in. end to end, Ax
 1.06 in. center to branch nut back face, D 0.60 in., E 0.19 in., F 1/2 in. body flats; nuts finger-tight.
 Body from the p. 40 tee cutaway (vector art, axial scale 2.335 pt/mm fitted to Ax): forged T of 1/2 x 1/2 in.
-section, each arm ending 8.3 mm from the center (3.38 mm behind the tube stop), 1.5 mm inner fillets,
-0.4 mm edge chamfers. Joint (nut, ferrules, mouth, stop, threads) from _swagelok.py.
+section, 1.5 mm inner fillets, 0.4 mm edge chamfers. Joint (nut, ferrules, mouth, stop, threads) from _swagelok.py.
+Checked against Swagelok's own STEP (TraceParts, issue 50, cached for checks only), which the catalog does not
+contradict here, so these are taken from the file: each arm ends 9.144 mm from the center (2.54 mm behind the tube
+stop; the p. 40 art read 8.3, +-0.5), the thread relief is 4.477 mm in radius and runs to the tube stop's plane,
+and the thread starts with a 45 deg lead-in there (the shared joint's relief, 4.65 mm to 0.98 mm behind the stop,
+is the p. 17 art's). Where the file contradicts the catalog, the default keeps the catalog: the nut is SS-402-1's
+9/16 in. hex (the file's hex is 0.064 mm smaller across flats, its collar matches its hex and its chamfers are
+shorter). drawing(nut="cad") is the CAD-true variant the fidelity checks compare (part.yaml build_kwargs); the
+assembly uses the default.
 Frame: run along X (ports 'a' at -X, 'b' at +X), branch 'c' along +Z, body flats normal to Y. Units: mm.
 
     python build.py --step /tmp/SS-400-3.step --render render.png
@@ -25,9 +32,12 @@ A = 2.12 * S.IN          # end to end, nuts finger-tight
 AX = 1.06 * S.IN         # center to branch nut back face
 F = 0.50 * S.IN          # body thickness across the flats (Y), and the arms' height
 STOP = AX - S.INSERT_D   # center to each tube stop: 11.68
-ARM = 8.3                # center to each arm's end face (art, +-0.5)
+ARM = 9.144              # center to each arm's end face (Swagelok's STEP, issue 50; the p. 40 art read 8.3)
 FACE = ARM - STOP        # arm end face relative to the stop: -3.38
 FILLET = 1.5             # inner fillet at the T (art, +-0.5)
+RELIEF_R = 4.477         # thread relief radius (Swagelok's STEP, issue 50; the shared joint's is 4.65, from the art)
+RUNOUT = 0.3             # the relief runs to the stop's plane (z = RUNOUT - 0.3 = 0) and the thread starts here
+LEAD_IN = 0.0            # 45 deg thread lead-in rising from the relief at the stop's plane (Swagelok's STEP)
 AXES = {"a": (-1, 0, 0), "b": (1, 0, 0), "c": (0, 0, 1)}
 
 
@@ -43,9 +53,14 @@ def ports():
     return {k: S.port_datum(STOP, ax, face=FACE) for k, ax in AXES.items()}
 
 
-def drawing(advance: float = 0.0) -> cq.Workplane:
+def drawing(advance: float = 0.0, nut: str = "catalog") -> cq.Workplane:
+    """nut: "catalog" (SS-402-1, 9/16 in. hex; the default and what the assembly uses) or "cad" (as Swagelok's
+    STEP draws it, for the fidelity checks)."""
+    kw = {"catalog": None, "cad": S.NUT_CAD}[nut]
     # the branch bore stops at the run's axis: the far wall under it is solid (p. 40 cutaway)
-    ps = [S.tube_port(STOP, ax, face=FACE, advance=advance, depth=STOP if k == "c" else 30.0) for k, ax in AXES.items()]
+    ps = [S.tube_port(STOP, ax, face=FACE, advance=advance, depth=STOP if k == "c" else 30.0, relief_r=RELIEF_R,
+                      runout=RUNOUT, lead_in=LEAD_IN, nut_kw=kw)
+          for k, ax in AXES.items()]
     return cq.Workplane().add(S.assemble(_body(), ps))
 
 
@@ -53,9 +68,10 @@ def datums() -> dict:
     return {"ports": ports(), "center": (0.0, 0.0, 0.0)}
 
 
-def build(source: str = "auto"):
-    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py."""
-    return S.lib_build(HERE, drawing, source)
+def build(source: str = "auto", **kw):
+    """(cadquery.Workplane, source used) in the part frame, per cad/library/libcad.py; `kw` goes to drawing()
+    (part.yaml's build_kwargs: nut="cad" for the fidelity checks)."""
+    return S.lib_build(HERE, lambda: drawing(**kw), source)
 
 
 DATUMS = datums()
