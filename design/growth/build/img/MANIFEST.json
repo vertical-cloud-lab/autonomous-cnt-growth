@@ -1,6 +1,6 @@
 {
   "generated_utc": "2026-12-11T18:06:52Z",
-  "git_commit": "59d6c10d7a790a97fd7143341bc89b05548fc7cc",
+  "git_commit": "0444fed6327ecb1095a7f616ba905d346a818ccf",
   "git_dirty": false,
   "sources": [
     "design/growth/cad/model.py",
@@ -120,5 +120,6 @@
       "bytes": 553980,
       "sha256": "6ee5478c5856cf39596b628b8b0dbb5c45c9268461f567abcf0ad1ff60589a03"
     }
-  ]
+  ],
+  "rewritten": "manifest rewritten at 0444fed (issue 59): since 59d6c10 the sources changed only in cad/library/mks-instruments: 0248D-10000SV's build.py, part.yaml, RECONSTRUCTION.md and render.png (the body fixed from MKS's 248A STEP, an outline='cad' variant for the fidelity checks, its vendor_cad entry and tight gates) and AA01A13TGAS3B00000's part.yaml (no CAD offered). No model places G45 or G46 (options, qty 0), so these outputs cannot change; the output files match their recorded hashes"
 }
