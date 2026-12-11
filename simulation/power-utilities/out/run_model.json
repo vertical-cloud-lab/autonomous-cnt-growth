@@ -1,0 +1,2449 @@
+{
+ "question": "power, heat and utilities budget (simulation, not validated by measurement)",
+ "settings_nominal": {
+  "t_preheat_c": 750.0,
+  "t_room_c": 22.0,
+  "supply": "20A",
+  "eta_stage": 0.83,
+  "stage_standby_w": 18.0,
+  "f_stage": 1.0,
+  "c_stage": 27.0,
+  "f_furnace": 1.0,
+  "furnace_ctrl_w": 20.0,
+  "f_water": 0.85,
+  "chiller": "air",
+  "chiller_base_w": 150.0,
+  "chiller_cop": 1.5,
+  "f_exhaust": 0.7,
+  "q": 0.5,
+  "eta_bus": {
+   "G82": 0.88,
+   "E811": 0.9,
+   "SF11": 0.88,
+   "SF12": 0.85,
+   "USB": 0.85
+  },
+  "charger_ac_w": 1200.0,
+  "charger_eta": 0.89,
+  "batt_kwh": 1.63,
+  "soc_start": 0.85,
+  "soc_stop": 0.95,
+  "hepa_hours": [
+   8.0,
+   18.0
+  ],
+  "dt": 5.0
+ },
+ "run_baseline": {
+  "duration_min": 92.58333333333333,
+  "energy_kwh": 1.866473237940177,
+  "mean_kw": 1.2095956177470093,
+  "peak_kw": 1.396766354421877,
+  "peak_kw_1min": 1.396766354421877,
+  "heat_room_kwh": 1.3600473050538424,
+  "heat_room_mean_kw": 0.8813987935542453,
+  "heat_room_peak_kw": 1.0878986334190344,
+  "heat_water_kwh": 0.06451354439738041,
+  "heat_water_peak_w": 105.06360244165977,
+  "heat_water_mean_w": 41.808957665269034,
+  "heat_exhaust_kwh": 0.5064259328863343,
+  "heat_exhaust_mean_w": 328.19682419276387,
+  "enclosure_mean_w": 468.85260598966266,
+  "robot_battery_kwh": 0.2796736111111111,
+  "soc_min": 0.5913087934560316,
+  "groups_kwh": {
+   "Preheat furnace": 0.3335192591830673,
+   "Stage heater supply": 0.11921871991124082,
+   "Scroll pump": 0.27003472222222225,
+   "Controls, gas and safety (24 V)": 0.2032233082664884,
+   "Optics and computers": 0.16145310457516343,
+   "Mechanical test": 0.03601119281045752,
+   "HEPA enclosure": 0.138875,
+   "Chiller": 0.2744673629315869,
+   "Robot charger": 0.32967056803995
+  },
+  "groups_peak_w": {
+   "Preheat furnace": 220.09695810365218,
+   "Stage heater supply": 166.92076887549226,
+   "Scroll pump": 175.0,
+   "Controls, gas and safety (24 V)": 147.88853238265003,
+   "Optics and computers": 126.58823529411765,
+   "Mechanical test": 36.0,
+   "HEPA enclosure": 90.0,
+   "Chiller": 220.0424016277732,
+   "Robot charger": 487.5280898876404
+  },
+  "circuits": {
+   "C1": {
+    "peak_a": 1.8341413175304349,
+    "mean_a": 1.8011841180003632,
+    "peak_w": 220.09695810365218,
+    "mean_w": 216.1420941600436,
+    "kwh": 0.3335192591830673
+   },
+   "C2": {
+    "peak_a": 4.262365673630328,
+    "mean_a": 3.426578006074668,
+    "peak_w": 388.1412234209468,
+    "mean_w": 294.51946949488814,
+    "kwh": 0.45445990362336214
+   },
+   "C3": {
+    "peak_a": 1.03928990773461,
+    "mean_a": 0.9261027156989082,
+    "peak_w": 101.6680778371955,
+    "mean_w": 89.44386109733968,
+    "kwh": 0.13801684677658943
+   },
+   "C4": {
+    "peak_a": 4.145647022854085,
+    "mean_a": 1.8167337829861872,
+    "peak_w": 487.5280898876404,
+    "mean_w": 213.64789287917552,
+    "kwh": 0.32967056803995
+   },
+   "C5": {
+    "peak_a": 1.2209494324045407,
+    "mean_a": 0.9906898739409545,
+    "peak_w": 126.58823529411765,
+    "mean_w": 104.63207497220311,
+    "kwh": 0.16145310457516343
+   },
+   "C6": {
+    "peak_a": 0.5679824561403508,
+    "mean_a": 0.3583701171974783,
+    "peak_w": 36.0,
+    "mean_w": 23.337586699846455,
+    "kwh": 0.03601119281045752
+   },
+   "C7": {
+    "peak_a": 2.1572784473311097,
+    "mean_a": 1.7438493965050266,
+    "peak_w": 220.0424016277732,
+    "mean_w": 177.87263844351267,
+    "kwh": 0.2744673629315869
+   },
+   "C8": {
+    "peak_a": 0.8333333333333334,
+    "mean_a": 0.8333333333333333,
+    "peak_w": 90.0,
+    "mean_w": 90.0,
+    "kwh": 0.138875
+   }
+  },
+  "circuit_sum_rel_err": 1.7325503917783603e-16,
+  "group_sum_rel_err": 1.7325503917783603e-16,
+  "cell_min": 80.58333333333333,
+  "phases": [
+   {
+    "step": "load",
+    "minutes": 2.0,
+    "cell": true
+   },
+   {
+    "step": "purge",
+    "minutes": 5.83,
+    "cell": true
+   },
+   {
+    "step": "heat",
+    "minutes": 37.25,
+    "cell": true
+   },
+   {
+    "step": "reduce",
+    "minutes": 5.0,
+    "cell": true
+   },
+   {
+    "step": "grow",
+    "minutes": 15.0,
+    "cell": true
+   },
+   {
+    "step": "cool",
+    "minutes": 13.5,
+    "cell": true
+   },
+   {
+    "step": "unload",
+    "minutes": 2.0,
+    "cell": true
+   },
+   {
+    "step": "weigh",
+    "minutes": 2.0,
+    "cell": false
+   },
+   {
+    "step": "transfer",
+    "minutes": 1.0,
+    "cell": false
+   },
+   {
+    "step": "indent",
+    "minutes": 7.5,
+    "cell": false
+   },
+   {
+    "step": "store",
+    "minutes": 1.5,
+    "cell": false
+   }
+  ],
+  "stage_peak_dc_w": 123.60423816665856,
+  "stage_energy_balance_rel_err": 3.304498745083463e-15,
+  "notes": [],
+  "peak_kw_with_charger_burst": 2.3783683619117855
+ },
+ "run_fast": {
+  "duration_min": 53.333333333333336,
+  "energy_kwh": 1.0814392874906338,
+  "mean_kw": 1.216619198426963,
+  "peak_kw": 1.4498055515116206,
+  "peak_kw_1min": 1.4238220676432924,
+  "heat_room_kwh": 0.7892874490794332,
+  "heat_room_mean_kw": 0.8879483802143623,
+  "heat_room_peak_kw": 1.0878986334190344,
+  "heat_water_kwh": 0.03607131777902625,
+  "heat_water_peak_w": 157.53081718440143,
+  "heat_water_mean_w": 40.58023250140453,
+  "heat_exhaust_kwh": 0.2921518384112008,
+  "heat_exhaust_mean_w": 328.6708182126009,
+  "enclosure_mean_w": 469.5297403037155,
+  "robot_battery_kwh": 0.17827777777777779,
+  "soc_min": 0.5913087934560316,
+  "groups_kwh": {
+   "Preheat furnace": 0.1927048839423215,
+   "Stage heater supply": 0.06712872824808826,
+   "Scroll pump": 0.15555555555555556,
+   "Controls, gas and safety (24 V)": 0.11566750717963956,
+   "Optics and computers": 0.08191135620915031,
+   "Mechanical test": 0.021889379084967322,
+   "HEPA enclosure": 0.08,
+   "Chiller": 0.15738087851935087,
+   "Robot charger": 0.2092009987515605
+  },
+  "groups_peak_w": {
+   "Preheat furnace": 220.09695810365218,
+   "Stage heater supply": 241.2896062146016,
+   "Scroll pump": 175.0,
+   "Controls, gas and safety (24 V)": 147.88853238265003,
+   "Optics and computers": 126.58823529411765,
+   "Mechanical test": 36.0,
+   "HEPA enclosure": 90.0,
+   "Chiller": 255.02054478960093,
+   "Robot charger": 487.5280898876404
+  },
+  "circuits": {
+   "C1": {
+    "peak_a": 1.8341413175304349,
+    "mean_a": 1.8066082869592641,
+    "peak_w": 220.09695810365218,
+    "mean_w": 216.79299443511167,
+    "kwh": 0.1927048839423215
+   },
+   "C2": {
+    "peak_a": 4.852666204154261,
+    "mean_a": 3.4217523542079666,
+    "peak_w": 460.2373334873289,
+    "mean_w": 293.31697837000837,
+    "kwh": 0.260726202995563
+   },
+   "C3": {
+    "peak_a": 1.03928990773461,
+    "mean_a": 0.9065186915215537,
+    "peak_w": 101.6680778371955,
+    "mean_w": 87.3287864861854,
+    "kwh": 0.07762558798772035
+   },
+   "C4": {
+    "peak_a": 4.145647022854085,
+    "mean_a": 2.0012850645876332,
+    "peak_w": 487.5280898876404,
+    "mean_w": 235.35112359550558,
+    "kwh": 0.2092009987515605
+   },
+   "C5": {
+    "peak_a": 1.2209494324045407,
+    "mean_a": 0.8587263770639835,
+    "peak_w": 126.58823529411765,
+    "mean_w": 92.15027573529412,
+    "kwh": 0.08191135620915031
+   },
+   "C6": {
+    "peak_a": 0.5679824561403508,
+    "mean_a": 0.37854376289989683,
+    "peak_w": 36.0,
+    "mean_w": 24.62555147058824,
+    "kwh": 0.021889379084967322
+   },
+   "C7": {
+    "peak_a": 2.5002014195058915,
+    "mean_a": 1.7358185130810753,
+    "peak_w": 255.02054478960093,
+    "mean_w": 177.0534883342697,
+    "kwh": 0.15738087851935087
+   },
+   "C8": {
+    "peak_a": 0.8333333333333334,
+    "mean_a": 0.8333333333333333,
+    "peak_w": 90.0,
+    "mean_w": 90.0,
+    "kwh": 0.08
+   }
+  },
+  "circuit_sum_rel_err": 1.4951181157569536e-16,
+  "group_sum_rel_err": 1.4951181157569536e-16,
+  "cell_min": 41.333333333333336,
+  "phases": [
+   {
+    "step": "load",
+    "minutes": 2.0,
+    "cell": true
+   },
+   {
+    "step": "purge",
+    "minutes": 3.0,
+    "cell": true
+   },
+   {
+    "step": "heat",
+    "minutes": 5.83,
+    "cell": true
+   },
+   {
+    "step": "reduce",
+    "minutes": 5.0,
+    "cell": true
+   },
+   {
+    "step": "grow",
+    "minutes": 10.0,
+    "cell": true
+   },
+   {
+    "step": "cool",
+    "minutes": 13.5,
+    "cell": true
+   },
+   {
+    "step": "unload",
+    "minutes": 2.0,
+    "cell": true
+   },
+   {
+    "step": "weigh",
+    "minutes": 2.0,
+    "cell": false
+   },
+   {
+    "step": "transfer",
+    "minutes": 1.0,
+    "cell": false
+   },
+   {
+    "step": "indent",
+    "minutes": 7.5,
+    "cell": false
+   },
+   {
+    "step": "store",
+    "minutes": 1.5,
+    "cell": false
+   }
+  ],
+  "stage_peak_dc_w": 185.33037315811933,
+  "stage_energy_balance_rel_err": 2.8620280297715806e-15,
+  "notes": [],
+  "peak_kw_with_charger_burst": 2.4656482481408344
+ },
+ "run_infiltration": {
+  "duration_min": 161.58333333333334,
+  "energy_kwh": 3.471518203698474,
+  "mean_kw": 1.2890629740396604,
+  "peak_kw": 1.403237573402293,
+  "peak_kw_1min": 1.40222560924465,
+  "heat_room_kwh": 2.5571059176286246,
+  "heat_room_mean_kw": 0.9495184428533316,
+  "heat_room_peak_kw": 1.0878986334190344,
+  "heat_water_kwh": 0.20886737625284335,
+  "heat_water_peak_w": 134.7292766324118,
+  "heat_water_mean_w": 77.55776735536216,
+  "heat_exhaust_kwh": 0.9144122860698495,
+  "heat_exhaust_mean_w": 339.54453118632887,
+  "enclosure_mean_w": 485.0636159804698,
+  "robot_battery_kwh": 0.45792361111111113,
+  "soc_min": 0.5913087934560316,
+  "groups_kwh": {
+   "Preheat furnace": 0.58363085469371,
+   "Stage heater supply": 0.3445308132570423,
+   "Scroll pump": 0.47128472222222223,
+   "Controls, gas and safety (24 V)": 0.367606515708556,
+   "Optics and computers": 0.3063567401960784,
+   "Mechanical test": 0.07107883986928105,
+   "HEPA enclosure": 0.242375,
+   "Chiller": 0.5432032508352289,
+   "Robot charger": 0.5414514669163544
+  },
+  "groups_peak_w": {
+   "Preheat furnace": 220.09695810365218,
+   "Stage heater supply": 208.96991726777011,
+   "Scroll pump": 175.0,
+   "Controls, gas and safety (24 V)": 147.88853238265003,
+   "Optics and computers": 126.58823529411765,
+   "Mechanical test": 36.0,
+   "HEPA enclosure": 90.0,
+   "Chiller": 239.81951775494122,
+   "Robot charger": 487.5280898876404
+  },
+  "circuits": {
+   "C1": {
+    "peak_a": 1.8341413175304349,
+    "mean_a": 1.8059747953389693,
+    "peak_w": 220.09695810365218,
+    "mean_w": 216.71697544067626,
+    "kwh": 0.58363085469371
+   },
+   "C2": {
+    "peak_a": 4.577838917191407,
+    "mean_a": 3.870668987174247,
+    "peak_w": 427.91764454049735,
+    "mean_w": 345.9044078951556,
+    "kwh": 0.9315397873732039
+   },
+   "C3": {
+    "peak_a": 1.03928990773461,
+    "mean_a": 0.9639400090669217,
+    "peak_w": 101.6680778371955,
+    "mean_w": 93.53028878108512,
+    "kwh": 0.2518822638146167
+   },
+   "C4": {
+    "peak_a": 4.145647022854085,
+    "mean_a": 1.7096487782983694,
+    "peak_w": 487.5280898876404,
+    "mean_w": 201.05469632788817,
+    "kwh": 0.5414514669163544
+   },
+   "C5": {
+    "peak_a": 1.2209494324045407,
+    "mean_a": 1.0864684406918763,
+    "peak_w": 126.58823529411765,
+    "mean_w": 113.75804690107088,
+    "kwh": 0.3063567401960784
+   },
+   "C6": {
+    "peak_a": 0.5679824561403508,
+    "mean_a": 0.3994856939545722,
+    "peak_w": 36.0,
+    "mean_w": 26.393380456875892,
+    "kwh": 0.07107883986928105
+   },
+   "C7": {
+    "peak_a": 2.3511717426955023,
+    "mean_a": 1.9775017474206675,
+    "peak_w": 239.81951775494122,
+    "mean_w": 201.70517823690813,
+    "kwh": 0.5432032508352289
+   },
+   "C8": {
+    "peak_a": 0.8333333333333334,
+    "mean_a": 0.8333333333333334,
+    "peak_w": 90.0,
+    "mean_w": 90.0,
+    "kwh": 0.242375
+   }
+  },
+  "circuit_sum_rel_err": 1.8630228907870377e-16,
+  "group_sum_rel_err": 1.8630228907870377e-16,
+  "cell_min": 149.58333333333334,
+  "phases": [
+   {
+    "step": "load",
+    "minutes": 2.0,
+    "cell": true
+   },
+   {
+    "step": "purge",
+    "minutes": 5.83,
+    "cell": true
+   },
+   {
+    "step": "heat",
+    "minutes": 37.25,
+    "cell": true
+   },
+   {
+    "step": "reduce",
+    "minutes": 5.0,
+    "cell": true
+   },
+   {
+    "step": "grow",
+    "minutes": 15.0,
+    "cell": true
+   },
+   {
+    "step": "heat to 900",
+    "minutes": 8.42,
+    "cell": true
+   },
+   {
+    "step": "infiltrate",
+    "minutes": 60.0,
+    "cell": true
+   },
+   {
+    "step": "cool",
+    "minutes": 14.08,
+    "cell": true
+   },
+   {
+    "step": "unload",
+    "minutes": 2.0,
+    "cell": true
+   },
+   {
+    "step": "weigh",
+    "minutes": 2.0,
+    "cell": false
+   },
+   {
+    "step": "transfer",
+    "minutes": 1.0,
+    "cell": false
+   },
+   {
+    "step": "indent",
+    "minutes": 7.5,
+    "cell": false
+   },
+   {
+    "step": "store",
+    "minutes": 1.5,
+    "cell": false
+   }
+  ],
+  "stage_peak_dc_w": 158.5050313322492,
+  "stage_energy_balance_rel_err": -1.3940092010328882e-15,
+  "notes": [],
+  "peak_kw_with_charger_burst": 2.4190802700315066
+ },
+ "run_fast_with_bom_supply_10A": {
+  "notes": [
+   "heat: set point 750 C not reached in 90 min (stalled at 480 C, supply limit)"
+  ],
+  "cell_min": 123.91666666666667,
+  "stage_T_max_c": 479.958452867648,
+  "stage_peak_dc_w": 67.14181080788755
+ },
+ "day1_fast": {
+  "duration_min": 1440.0,
+  "energy_kwh": 28.85785491100164,
+  "mean_kw": 1.202410621291735,
+  "peak_kw": 2.4816959368228675,
+  "peak_kw_1min": 2.455712452954697,
+  "heat_room_kwh": 20.755614770274434,
+  "heat_room_mean_kw": 0.864817282094768,
+  "heat_room_peak_kw": 2.1181674617013897,
+  "heat_water_kwh": 1.1903534867078664,
+  "heat_water_peak_w": 157.53081718440143,
+  "heat_water_mean_w": 49.598061946161096,
+  "heat_exhaust_kwh": 8.102240140727204,
+  "heat_exhaust_mean_w": 337.59333919696684,
+  "enclosure_mean_w": 482.2761988528099,
+  "robot_battery_kwh": 5.044875,
+  "soc_min": 0.8267663599177556,
+  "groups_kwh": {
+   "Preheat furnace": 5.403245716887381,
+   "Stage heater supply": 2.119248032186912,
+   "Scroll pump": 4.2,
+   "Controls, gas and safety (24 V)": 3.176831958370469,
+   "Optics and computers": 2.1705424836601312,
+   "Mechanical test": 0.6134871732026145,
+   "HEPA enclosure": 0.9,
+   "Chiller": 4.3935689911385785,
+   "Robot charger": 5.8809305555555556
+  },
+  "groups_peak_w": {
+   "Preheat furnace": 475.4136295366353,
+   "Stage heater supply": 241.2896062146016,
+   "Scroll pump": 175.0,
+   "Controls, gas and safety (24 V)": 147.88853238265003,
+   "Optics and computers": 126.58823529411765,
+   "Mechanical test": 36.0,
+   "HEPA enclosure": 90.0,
+   "Chiller": 255.02054478960093,
+   "Robot charger": 1200.0
+  },
+  "circuits": {
+   "C1": {
+    "peak_a": 3.961780246138628,
+    "mean_a": 1.8761269850303401,
+    "peak_w": 475.4136295366353,
+    "mean_w": 225.13523820364082,
+    "kwh": 5.403245716887381
+   },
+   "C2": {
+    "peak_a": 4.852666204154261,
+    "mean_a": 3.5422936778652527,
+    "peak_w": 460.2373334873289,
+    "mean_w": 306.7390225953301,
+    "kwh": 7.361736542287922
+   },
+   "C3": {
+    "peak_a": 1.03928990773461,
+    "mean_a": 0.9213537889756471,
+    "peak_w": 101.6680778371955,
+    "mean_w": 88.93097701122748,
+    "kwh": 2.1343434482694597
+   },
+   "C4": {
+    "peak_a": 10.204081632653061,
+    "mean_a": 2.0836630369740488,
+    "peak_w": 1200.0,
+    "mean_w": 245.03877314814815,
+    "kwh": 5.8809305555555556
+   },
+   "C5": {
+    "peak_a": 1.2209494324045407,
+    "mean_a": 0.8522838938816266,
+    "peak_w": 126.58823529411765,
+    "mean_w": 90.43927015250547,
+    "kwh": 2.1705424836601312
+   },
+   "C6": {
+    "peak_a": 0.5679824561403508,
+    "mean_a": 0.3925661269015404,
+    "peak_w": 36.0,
+    "mean_w": 25.561965550108937,
+    "kwh": 0.6134871732026145
+   },
+   "C7": {
+    "peak_a": 2.5002014195058915,
+    "mean_a": 1.7947585748115105,
+    "peak_w": 255.02054478960093,
+    "mean_w": 183.06537463077407,
+    "kwh": 4.3935689911385785
+   },
+   "C8": {
+    "peak_a": 0.8333333333333334,
+    "mean_a": 0.34722222222222215,
+    "peak_w": 90.0,
+    "mean_w": 37.5,
+    "kwh": 0.9
+   }
+  },
+  "circuit_sum_rel_err": 1.7929310128476693e-16,
+  "group_sum_rel_err": 1.7929310128476693e-16,
+  "runs": 33,
+  "cycle_min": 41.333333333333336,
+  "first_run_starts_min": 72.58333333333333
+ },
+ "day_fast": {
+  "duration_min": 1440.0,
+  "energy_kwh": 28.939821450995083,
+  "mean_kw": 1.2058258937914619,
+  "peak_kw": 2.4815894246114225,
+  "peak_kw_1min": 2.4556059407430944,
+  "heat_room_kwh": 20.92910355246629,
+  "heat_room_mean_kw": 0.8720459813527621,
+  "heat_room_peak_kw": 2.118135508037956,
+  "heat_water_kwh": 1.2264248044868926,
+  "heat_water_peak_w": 157.53081718440143,
+  "heat_water_mean_w": 51.10103352028719,
+  "heat_exhaust_kwh": 8.010717898528796,
+  "heat_exhaust_mean_w": 333.77991243869985,
+  "enclosure_mean_w": 476.8284463409998,
+  "robot_battery_kwh": 5.097,
+  "soc_min": 0.8290269256986506,
+  "groups_kwh": {
+   "Preheat furnace": 5.252533786538917,
+   "Stage heater supply": 2.170376760435001,
+   "Scroll pump": 4.2,
+   "Controls, gas and safety (24 V)": 3.1904394657357886,
+   "Optics and computers": 2.2010653594771243,
+   "Mechanical test": 0.619428431372549,
+   "HEPA enclosure": 0.9,
+   "Chiller": 4.417616536324595,
+   "Robot charger": 5.988361111111111
+  },
+  "groups_peak_w": {
+   "Preheat furnace": 220.09695810365218,
+   "Stage heater supply": 241.2896062146016,
+   "Scroll pump": 175.0,
+   "Controls, gas and safety (24 V)": 147.88853238265003,
+   "Optics and computers": 126.58823529411765,
+   "Mechanical test": 36.0,
+   "HEPA enclosure": 90.0,
+   "Chiller": 255.02054478960093,
+   "Robot charger": 1200.0
+  },
+  "circuits": {
+   "C1": {
+    "peak_a": 1.8341413175304349,
+    "mean_a": 1.823796453659346,
+    "peak_w": 220.09695810365218,
+    "mean_w": 218.85557443912154,
+    "kwh": 5.252533786538917
+   },
+   "C2": {
+    "peak_a": 4.852666204154261,
+    "mean_a": 3.564196406918289,
+    "peak_w": 460.2373334873289,
+    "mean_w": 309.0739054221654,
+    "kwh": 7.4177737301319695
+   },
+   "C3": {
+    "peak_a": 1.03928990773461,
+    "mean_a": 0.9247099030841966,
+    "peak_w": 101.6680778371955,
+    "mean_w": 89.29343733495082,
+    "kwh": 2.1430424960388197
+   },
+   "C4": {
+    "peak_a": 10.204081632653061,
+    "mean_a": 2.121726584152179,
+    "peak_w": 1200.0,
+    "mean_w": 249.5150462962963,
+    "kwh": 5.988361111111111
+   },
+   "C5": {
+    "peak_a": 1.2209494324045407,
+    "mean_a": 0.8648676386977793,
+    "peak_w": 126.58823529411765,
+    "mean_w": 91.71105664488017,
+    "kwh": 2.2010653594771243
+   },
+   "C6": {
+    "peak_a": 0.5679824561403508,
+    "mean_a": 0.39638526975117533,
+    "peak_w": 36.0,
+    "mean_w": 25.80951797385621,
+    "kwh": 0.619428431372549
+   },
+   "C7": {
+    "peak_a": 2.5002014195058915,
+    "mean_a": 1.8045819184332497,
+    "peak_w": 255.02054478960093,
+    "mean_w": 184.06735568019147,
+    "kwh": 4.417616536324595
+   },
+   "C8": {
+    "peak_a": 0.8333333333333334,
+    "mean_a": 0.34722222222222215,
+    "peak_w": 90.0,
+    "mean_w": 37.5,
+    "kwh": 0.9
+   }
+  },
+  "circuit_sum_rel_err": 0.0,
+  "group_sum_rel_err": 0.0,
+  "runs": 34,
+  "cycle_min": 41.333333333333336,
+  "first_run_starts_min": 0.0
+ },
+ "day_baseline": {
+  "duration_min": 1440.0,
+  "energy_kwh": 28.113545388215325,
+  "mean_kw": 1.1713977245089717,
+  "peak_kw": 2.3783683619117855,
+  "peak_kw_1min": 2.3783683619117855,
+  "heat_room_kwh": 20.195220211492,
+  "heat_room_mean_kw": 0.8414675088121666,
+  "heat_room_peak_kw": 2.0263053070846464,
+  "heat_water_kwh": 1.0967302547554667,
+  "heat_water_peak_w": 105.06360244165977,
+  "heat_water_mean_w": 45.69709394814444,
+  "heat_exhaust_kwh": 7.918325176723332,
+  "heat_exhaust_mean_w": 329.93021569680553,
+  "enclosure_mean_w": 471.328879566865,
+  "robot_battery_kwh": 4.4085,
+  "soc_min": 0.8405274369459864,
+  "groups_kwh": {
+   "Preheat furnace": 5.203714090515598,
+   "Stage heater supply": 1.9865432384910942,
+   "Scroll pump": 4.2,
+   "Controls, gas and safety (24 V)": 3.184808126299762,
+   "Optics and computers": 2.5481841094771247,
+   "Mechanical test": 0.5674200980392157,
+   "HEPA enclosure": 0.9,
+   "Chiller": 4.33115350317031,
+   "Robot charger": 5.191722222222222
+  },
+  "groups_peak_w": {
+   "Preheat furnace": 220.09695810365218,
+   "Stage heater supply": 166.92076887549226,
+   "Scroll pump": 175.0,
+   "Controls, gas and safety (24 V)": 147.88853238265003,
+   "Optics and computers": 126.58823529411765,
+   "Mechanical test": 36.0,
+   "HEPA enclosure": 90.0,
+   "Chiller": 220.0424016277732,
+   "Robot charger": 1200.0
+  },
+  "circuits": {
+   "C1": {
+    "peak_a": 1.8341413175304349,
+    "mean_a": 1.806845170317916,
+    "peak_w": 220.09695810365218,
+    "mean_w": 216.82142043814991,
+    "kwh": 5.203714090515598
+   },
+   "C2": {
+    "peak_a": 4.262365673630328,
+    "mean_a": 3.476662235424113,
+    "peak_w": 388.1412234209468,
+    "mean_w": 300.20455307685955,
+    "kwh": 7.2049092738446285
+   },
+   "C3": {
+    "peak_a": 1.03928990773461,
+    "mean_a": 0.9337375245762519,
+    "peak_w": 101.6680778371955,
+    "mean_w": 90.2684204560928,
+    "kwh": 2.166442090946227
+   },
+   "C4": {
+    "peak_a": 10.204081632653061,
+    "mean_a": 1.8394707420005036,
+    "peak_w": 1200.0,
+    "mean_w": 216.32175925925927,
+    "kwh": 5.191722222222222
+   },
+   "C5": {
+    "peak_a": 1.2209494324045407,
+    "mean_a": 1.0098934519287732,
+    "peak_w": 126.58823529411765,
+    "mean_w": 106.17433789488018,
+    "kwh": 2.5481841094771247
+   },
+   "C6": {
+    "peak_a": 0.5679824561403508,
+    "mean_a": 0.3628938589324619,
+    "peak_w": 36.0,
+    "mean_w": 23.64250408496732,
+    "kwh": 0.5674200980392157
+   },
+   "C7": {
+    "peak_a": 2.1572784473311097,
+    "mean_a": 1.7692620519486564,
+    "peak_w": 220.0424016277732,
+    "mean_w": 180.46472929876293,
+    "kwh": 4.33115350317031
+   },
+   "C8": {
+    "peak_a": 0.8333333333333334,
+    "mean_a": 0.34722222222222215,
+    "peak_w": 90.0,
+    "mean_w": 37.5,
+    "kwh": 0.9
+   }
+  },
+  "circuit_sum_rel_err": 0.0,
+  "group_sum_rel_err": 1.8403990787971464e-16,
+  "runs": 17,
+  "cycle_min": 80.58333333333333,
+  "first_run_starts_min": 0.0
+ },
+ "day_fast_preheat_1000C": {
+  "duration_min": 1440.0,
+  "energy_kwh": 31.80270509563143,
+  "mean_kw": 1.3251127123179762,
+  "peak_kw": 2.6000719128073015,
+  "peak_kw_1min": 2.5740884289389734,
+  "heat_room_kwh": 21.78796864585719,
+  "heat_room_mean_kw": 0.9078320269107163,
+  "heat_room_peak_kw": 2.1536802544967193,
+  "heat_water_kwh": 1.2264248044868926,
+  "heat_water_peak_w": 157.53081718440143,
+  "heat_water_mean_w": 51.10103352028719,
+  "heat_exhaust_kwh": 10.014736449774238,
+  "heat_exhaust_mean_w": 417.2806854072599,
+  "enclosure_mean_w": 596.1152648675142,
+  "robot_battery_kwh": 5.097,
+  "soc_min": 0.8290269256986506,
+  "groups_kwh": {
+   "Preheat furnace": 8.115417431175262,
+   "Stage heater supply": 2.170376760435001,
+   "Scroll pump": 4.2,
+   "Controls, gas and safety (24 V)": 3.1904394657357886,
+   "Optics and computers": 2.2010653594771243,
+   "Mechanical test": 0.619428431372549,
+   "HEPA enclosure": 0.9,
+   "Chiller": 4.417616536324595,
+   "Robot charger": 5.988361111111111
+  },
+  "groups_peak_w": {
+   "Preheat furnace": 339.81007596551365,
+   "Stage heater supply": 241.2896062146016,
+   "Scroll pump": 175.0,
+   "Controls, gas and safety (24 V)": 147.88853238265003,
+   "Optics and computers": 126.58823529411765,
+   "Mechanical test": 36.0,
+   "HEPA enclosure": 90.0,
+   "Chiller": 255.02054478960093,
+   "Robot charger": 1200.0
+  },
+  "circuits": {
+   "C1": {
+    "peak_a": 2.831750633045947,
+    "mean_a": 2.8178532747136327,
+    "peak_w": 339.81007596551365,
+    "mean_w": 338.1423929656359,
+    "kwh": 8.115417431175262
+   },
+   "C2": {
+    "peak_a": 4.852666204154261,
+    "mean_a": 3.564196406918289,
+    "peak_w": 460.2373334873289,
+    "mean_w": 309.0739054221654,
+    "kwh": 7.4177737301319695
+   },
+   "C3": {
+    "peak_a": 1.03928990773461,
+    "mean_a": 0.9247099030841966,
+    "peak_w": 101.6680778371955,
+    "mean_w": 89.29343733495082,
+    "kwh": 2.1430424960388197
+   },
+   "C4": {
+    "peak_a": 10.204081632653061,
+    "mean_a": 2.121726584152179,
+    "peak_w": 1200.0,
+    "mean_w": 249.5150462962963,
+    "kwh": 5.988361111111111
+   },
+   "C5": {
+    "peak_a": 1.2209494324045407,
+    "mean_a": 0.8648676386977793,
+    "peak_w": 126.58823529411765,
+    "mean_w": 91.71105664488017,
+    "kwh": 2.2010653594771243
+   },
+   "C6": {
+    "peak_a": 0.5679824561403508,
+    "mean_a": 0.39638526975117533,
+    "peak_w": 36.0,
+    "mean_w": 25.80951797385621,
+    "kwh": 0.619428431372549
+   },
+   "C7": {
+    "peak_a": 2.5002014195058915,
+    "mean_a": 1.8045819184332497,
+    "peak_w": 255.02054478960093,
+    "mean_w": 184.06735568019147,
+    "kwh": 4.417616536324595
+   },
+   "C8": {
+    "peak_a": 0.8333333333333334,
+    "mean_a": 0.34722222222222215,
+    "peak_w": 90.0,
+    "mean_w": 37.5,
+    "kwh": 0.9
+   }
+  },
+  "circuit_sum_rel_err": 0.0,
+  "group_sum_rel_err": 0.0
+ },
+ "day_fast_process_water": {
+  "duration_min": 1440.0,
+  "energy_kwh": 24.52220491467049,
+  "mean_kw": 1.0217585381112704,
+  "peak_kw": 2.2265688798218215,
+  "peak_kw_1min": 2.2088970476737857,
+  "heat_room_kwh": 15.285062211654804,
+  "heat_room_mean_kw": 0.6368775921522835,
+  "heat_room_peak_kw": 1.7055841460639534,
+  "heat_water_kwh": 1.2264248044868926,
+  "heat_water_peak_w": 157.53081718440143,
+  "heat_water_mean_w": 51.10103352028719,
+  "heat_exhaust_kwh": 8.010717898528796,
+  "heat_exhaust_mean_w": 333.77991243869985,
+  "enclosure_mean_w": 476.8284463409998,
+  "robot_battery_kwh": 5.097,
+  "soc_min": 0.8290269256986506,
+  "groups_kwh": {
+   "Preheat furnace": 5.252533786538917,
+   "Stage heater supply": 2.170376760435001,
+   "Scroll pump": 4.2,
+   "Controls, gas and safety (24 V)": 3.1904394657357886,
+   "Optics and computers": 2.2010653594771243,
+   "Mechanical test": 0.619428431372549,
+   "HEPA enclosure": 0.9,
+   "Chiller": 0.0,
+   "Robot charger": 5.988361111111111
+  },
+  "groups_peak_w": {
+   "Preheat furnace": 220.09695810365218,
+   "Stage heater supply": 241.2896062146016,
+   "Scroll pump": 175.0,
+   "Controls, gas and safety (24 V)": 147.88853238265003,
+   "Optics and computers": 126.58823529411765,
+   "Mechanical test": 36.0,
+   "HEPA enclosure": 90.0,
+   "Chiller": 0.0,
+   "Robot charger": 1200.0
+  },
+  "circuits": {
+   "C1": {
+    "peak_a": 1.8341413175304349,
+    "mean_a": 1.823796453659346,
+    "peak_w": 220.09695810365218,
+    "mean_w": 218.85557443912154,
+    "kwh": 5.252533786538917
+   },
+   "C2": {
+    "peak_a": 4.852666204154261,
+    "mean_a": 3.564196406918289,
+    "peak_w": 460.2373334873289,
+    "mean_w": 309.0739054221654,
+    "kwh": 7.4177737301319695
+   },
+   "C3": {
+    "peak_a": 1.03928990773461,
+    "mean_a": 0.9247099030841966,
+    "peak_w": 101.6680778371955,
+    "mean_w": 89.29343733495082,
+    "kwh": 2.1430424960388197
+   },
+   "C4": {
+    "peak_a": 10.204081632653061,
+    "mean_a": 2.121726584152179,
+    "peak_w": 1200.0,
+    "mean_w": 249.5150462962963,
+    "kwh": 5.988361111111111
+   },
+   "C5": {
+    "peak_a": 1.2209494324045407,
+    "mean_a": 0.8648676386977793,
+    "peak_w": 126.58823529411765,
+    "mean_w": 91.71105664488017,
+    "kwh": 2.2010653594771243
+   },
+   "C6": {
+    "peak_a": 0.5679824561403508,
+    "mean_a": 0.39638526975117533,
+    "peak_w": 36.0,
+    "mean_w": 25.80951797385621,
+    "kwh": 0.619428431372549
+   },
+   "C7": {
+    "peak_a": 0.0,
+    "mean_a": 0.0,
+    "peak_w": 0.0,
+    "mean_w": 0.0,
+    "kwh": 0.0
+   },
+   "C8": {
+    "peak_a": 0.8333333333333334,
+    "mean_a": 0.34722222222222215,
+    "peak_w": 90.0,
+    "mean_w": 37.5,
+    "kwh": 0.9
+   }
+  },
+  "circuit_sum_rel_err": 0.0,
+  "group_sum_rel_err": 0.0
+ },
+ "day_fast_compressor_chiller": {
+  "duration_min": 1440.0,
+  "energy_kwh": 36.52220491589692,
+  "mean_kw": 1.5217585381623715,
+  "peak_kw": 2.7265688799793524,
+  "peak_kw_1min": 2.708897047818849,
+  "heat_room_kwh": 28.51148701736812,
+  "heat_room_mean_kw": 1.1879786257236717,
+  "heat_room_peak_kw": 2.3631149634058857,
+  "heat_water_kwh": 1.2264248044868926,
+  "heat_water_peak_w": 157.53081718440143,
+  "heat_water_mean_w": 51.10103352028719,
+  "heat_exhaust_kwh": 8.010717898528796,
+  "heat_exhaust_mean_w": 333.77991243869985,
+  "enclosure_mean_w": 476.8284463409998,
+  "robot_battery_kwh": 5.097,
+  "soc_min": 0.8290269256986506,
+  "groups_kwh": {
+   "Preheat furnace": 5.252533786538917,
+   "Stage heater supply": 2.170376760435001,
+   "Scroll pump": 4.2,
+   "Controls, gas and safety (24 V)": 3.1904394657357886,
+   "Optics and computers": 2.2010653594771243,
+   "Mechanical test": 0.619428431372549,
+   "HEPA enclosure": 0.9,
+   "Chiller": 12.000000001226425,
+   "Robot charger": 5.988361111111111
+  },
+  "groups_peak_w": {
+   "Preheat furnace": 220.09695810365218,
+   "Stage heater supply": 241.2896062146016,
+   "Scroll pump": 175.0,
+   "Controls, gas and safety (24 V)": 147.88853238265003,
+   "Optics and computers": 126.58823529411765,
+   "Mechanical test": 36.0,
+   "HEPA enclosure": 90.0,
+   "Chiller": 500.0000001575308,
+   "Robot charger": 1200.0
+  },
+  "circuits": {
+   "C1": {
+    "peak_a": 1.8341413175304349,
+    "mean_a": 1.823796453659346,
+    "peak_w": 220.09695810365218,
+    "mean_w": 218.85557443912154,
+    "kwh": 5.252533786538917
+   },
+   "C2": {
+    "peak_a": 4.852666204154261,
+    "mean_a": 3.564196406918289,
+    "peak_w": 460.2373334873289,
+    "mean_w": 309.0739054221654,
+    "kwh": 7.4177737301319695
+   },
+   "C3": {
+    "peak_a": 1.03928990773461,
+    "mean_a": 0.9247099030841966,
+    "peak_w": 101.6680778371955,
+    "mean_w": 89.29343733495082,
+    "kwh": 2.1430424960388197
+   },
+   "C4": {
+    "peak_a": 10.204081632653061,
+    "mean_a": 2.121726584152179,
+    "peak_w": 1200.0,
+    "mean_w": 249.5150462962963,
+    "kwh": 5.988361111111111
+   },
+   "C5": {
+    "peak_a": 1.2209494324045407,
+    "mean_a": 0.8648676386977793,
+    "peak_w": 126.58823529411765,
+    "mean_w": 91.71105664488017,
+    "kwh": 2.2010653594771243
+   },
+   "C6": {
+    "peak_a": 0.5679824561403508,
+    "mean_a": 0.39638526975117533,
+    "peak_w": 36.0,
+    "mean_w": 25.80951797385621,
+    "kwh": 0.619428431372549
+   },
+   "C7": {
+    "peak_a": 4.901960785858145,
+    "mean_a": 4.901960784814716,
+    "peak_w": 500.0000001575308,
+    "mean_w": 500.00000005110104,
+    "kwh": 12.000000001226425
+   },
+   "C8": {
+    "peak_a": 0.8333333333333334,
+    "mean_a": 0.34722222222222215,
+    "peak_w": 90.0,
+    "mean_w": 37.5,
+    "kwh": 0.9
+   }
+  },
+  "circuit_sum_rel_err": 0.0,
+  "group_sum_rel_err": 0.0
+ },
+ "circuits": [
+  {
+   "circuit": "C1",
+   "serves": "Preheat tube furnace G1",
+   "volts": 120,
+   "breaker_a": 20,
+   "nameplate_sum_a": 10.0,
+   "largest_cord_unit": "FURN",
+   "largest_cord_unit_a": 10.0,
+   "sim_peak_a": 6.75,
+   "sim_mean_w": 453.7,
+   "continuous_limit_a": 16.0,
+   "ok_continuous": true,
+   "ok_210_23": true,
+   "receptacle": "single NEMA 5-20R (NEC 210.21(B)(1)); MTI lists 120 VAC 20 A, plug to confirm"
+  },
+  {
+   "circuit": "C2",
+   "serves": "Growth module: stage supply G84, scroll pump G40, 24 V supply G82, limit controllers G83",
+   "volts": 120,
+   "breaker_a": 20,
+   "nameplate_sum_a": 11.0,
+   "largest_cord_unit": "STAGE",
+   "largest_cord_unit_a": 5.5,
+   "sim_peak_a": 5.18,
+   "sim_mean_w": 348.6,
+   "continuous_limit_a": 16.0,
+   "ok_continuous": true,
+   "ok_210_23": true,
+   "receptacle": "duplex NEMA 5-20R (takes the 5-15P cords of G84 and G40); G80 box hard-wired or by cord"
+  },
+  {
+   "circuit": "C3",
+   "serves": "Control and safety panel: 24 V supplies E811, SF11, SF12 (UPS), PLC, supervisor, switch",
+   "volts": 120,
+   "breaker_a": 20,
+   "nameplate_sum_a": 6.3,
+   "largest_cord_unit": "SUP_E811",
+   "largest_cord_unit_a": 2.5,
+   "sim_peak_a": 1.15,
+   "sim_mean_w": 97.7,
+   "continuous_limit_a": 16.0,
+   "ok_continuous": true,
+   "ok_210_23": true,
+   "receptacle": "hard-wired from the lockable disconnect, or one 5-20R"
+  },
+  {
+   "circuit": "C4",
+   "serves": "Robot charger R11 (MiR Charge 48V)",
+   "volts": 120,
+   "breaker_a": 20,
+   "nameplate_sum_a": 14.0,
+   "largest_cord_unit": "CHARGER",
+   "largest_cord_unit_a": 14.0,
+   "sim_peak_a": 11.05,
+   "sim_mean_w": 313.3,
+   "continuous_limit_a": 16.0,
+   "ok_continuous": true,
+   "ok_210_23": true,
+   "receptacle": "NEMA 5-20R at 120 V (half charging power); full power needs 208/240 V (L6-15P/L6-15R per the helper's notes; confirm with MiR)"
+  },
+  {
+   "circuit": "C5",
+   "serves": "In-situ optics and computers: workstation, camera (USB), backlight supply",
+   "volts": 120,
+   "breaker_a": 20,
+   "nameplate_sum_a": 2.89,
+   "largest_cord_unit": "WS",
+   "largest_cord_unit_a": 2.5,
+   "sim_peak_a": 1.59,
+   "sim_mean_w": 117.6,
+   "continuous_limit_a": 16.0,
+   "ok_continuous": true,
+   "ok_210_23": true,
+   "receptacle": "duplex NEMA 5-20R"
+  },
+  {
+   "circuit": "C6",
+   "serves": "Mechanical test station: K-Cube supplies, LED driver, camera (USB), balance, reed excitation",
+   "volts": 120,
+   "breaker_a": 20,
+   "nameplate_sum_a": 1.69,
+   "largest_cord_unit": "KPS",
+   "largest_cord_unit_a": 1.18,
+   "sim_peak_a": 0.76,
+   "sim_mean_w": 34.9,
+   "continuous_limit_a": 16.0,
+   "ok_continuous": true,
+   "ok_210_23": true,
+   "receptacle": "duplex NEMA 5-20R (several wall adapters: a fused power strip listed to UL 1363)"
+  },
+  {
+   "circuit": "C7",
+   "serves": "Recirculating chiller (no BOM line yet, IF-13)",
+   "volts": 120,
+   "breaker_a": 20,
+   "nameplate_sum_a": 12.0,
+   "largest_cord_unit": "CHILL",
+   "largest_cord_unit_a": 12.0,
+   "sim_peak_a": 4.49,
+   "sim_mean_w": 348.1,
+   "continuous_limit_a": 16.0,
+   "ok_continuous": true,
+   "ok_210_23": true,
+   "receptacle": "per chiller cord (NEMA 5-15P or 5-20P)"
+  },
+  {
+   "circuit": "C8",
+   "serves": "Labconco HEPA enclosure SF28 (3 A at 115 V)",
+   "volts": 120,
+   "breaker_a": 20,
+   "nameplate_sum_a": 3.0,
+   "largest_cord_unit": "HEPAENC",
+   "largest_cord_unit_a": 3.0,
+   "sim_peak_a": 0.94,
+   "sim_mean_w": 42.5,
+   "continuous_limit_a": 16.0,
+   "ok_continuous": true,
+   "ok_210_23": true,
+   "receptacle": "general-purpose 5-20R (not dedicated)"
+  }
+ ],
+ "day1_worst_case_peak_kw": 3.0430426314141386,
+ "cooling_water": {
+  "water": {
+   "rho": 998.207,
+   "cp": 4184.1,
+   "mu": 0.0010016,
+   "source": "simulation/validation-data/thermal/materials_water.csv"
+  },
+  "coil_id_mm": 4.826,
+  "coil_length_m": 6.096,
+  "flows": [
+   {
+    "l_per_min": 0.5,
+    "dT_peak_K": 4.5260995852033306,
+    "dT_mean_K": 1.4682102889677342,
+    "velocity_m_s": 0.4555690769598304,
+    "Re": 2191.12851236518,
+    "dp_straight_kPa": 3.821807908771764,
+    "dp_coiled_kPa_range": [
+     4.968350281403293,
+     7.643615817543528
+    ]
+   },
+   {
+    "l_per_min": 1.0,
+    "dT_peak_K": 2.2630497926016653,
+    "dT_mean_K": 0.7341051444838671,
+    "velocity_m_s": 0.9111381539196608,
+    "Re": 4382.25702473036,
+    "dp_straight_kPa": 20.327283467244772,
+    "dp_coiled_kPa_range": [
+     26.425468507418206,
+     40.654566934489544
+    ]
+   },
+   {
+    "l_per_min": 2.0,
+    "dT_peak_K": 1.1315248963008326,
+    "dT_mean_K": 0.36705257224193355,
+    "velocity_m_s": 1.8222763078393216,
+    "Re": 8764.51404946072,
+    "dp_straight_kPa": 68.37255919780891,
+    "dp_coiled_kPa_range": [
+     88.88432695715159,
+     136.74511839561782
+    ]
+   }
+  ]
+ },
+ "ups": {
+  "factor": 1.4300000000000002,
+  "factors": {
+   "aging": 1.25,
+   "temperature_21C": 1.04,
+   "margin": 1.1
+  },
+  "table_w_h": [
+   [
+    8.6,
+    20.0
+   ],
+   [
+    57.0,
+    2.0
+   ],
+   [
+    94.0,
+    1.0
+   ],
+   [
+    148.0,
+    0.5
+   ]
+  ],
+  "required_h": 0.5,
+  "cases": [
+   {
+    "case": "safety loads as in the BOM (alarm state)",
+    "load_w": 24.5,
+    "runtime_new_h": 5.59,
+    "runtime_end_of_life_with_margin_h": 3.62,
+    "meets_30_min": true
+   },
+   {
+    "case": "safety loads, normal standby",
+    "load_w": 11.6,
+    "runtime_new_h": 13.97,
+    "runtime_end_of_life_with_margin_h": 9.04,
+    "meets_30_min": true
+   },
+   {
+    "case": "plus supervisor Pi, SSD and network switch (log the outage, then shut down cleanly)",
+    "load_w": 40.7,
+    "runtime_new_h": 3.01,
+    "runtime_end_of_life_with_margin_h": 1.94,
+    "meets_30_min": true
+   },
+   {
+    "case": "plus supervisor, switch and PLC",
+    "load_w": 54.7,
+    "runtime_new_h": 2.1,
+    "runtime_end_of_life_with_margin_h": 1.29,
+    "meets_30_min": true
+   }
+  ],
+  "recharge_h": 6.7,
+  "devices": [
+   "SAFEC",
+   "STACK",
+   "GASDET",
+   "O2MON"
+  ]
+ },
+ "ups_worst": {
+  "factor": 1.4300000000000002,
+  "factors": {
+   "aging": 1.25,
+   "temperature_21C": 1.04,
+   "margin": 1.1
+  },
+  "table_w_h": [
+   [
+    8.6,
+    20.0
+   ],
+   [
+    57.0,
+    2.0
+   ],
+   [
+    94.0,
+    1.0
+   ],
+   [
+    148.0,
+    0.5
+   ]
+  ],
+  "required_h": 0.5,
+  "cases": [
+   {
+    "case": "safety loads as in the BOM (alarm state)",
+    "load_w": 24.5,
+    "runtime_new_h": 5.59,
+    "runtime_end_of_life_with_margin_h": 3.62,
+    "meets_30_min": true
+   },
+   {
+    "case": "safety loads, normal standby",
+    "load_w": 11.8,
+    "runtime_new_h": 13.61,
+    "runtime_end_of_life_with_margin_h": 8.8,
+    "meets_30_min": true
+   },
+   {
+    "case": "plus supervisor Pi, SSD and network switch (log the outage, then shut down cleanly)",
+    "load_w": 40.7,
+    "runtime_new_h": 3.01,
+    "runtime_end_of_life_with_margin_h": 1.94,
+    "meets_30_min": true
+   },
+   {
+    "case": "plus supervisor, switch and PLC",
+    "load_w": 54.7,
+    "runtime_new_h": 2.1,
+    "runtime_end_of_life_with_margin_h": 1.29,
+    "meets_30_min": true
+   }
+  ],
+  "recharge_h": 6.7,
+  "devices": [
+   "SAFEC",
+   "STACK",
+   "GASDET",
+   "O2MON"
+  ]
+ },
+ "outage_thermal": {
+  "stage_750C_ar200": {
+   "to_150C_min": 6.7,
+   "to_100C_min": 8.8,
+   "to_60C_min": 12.4,
+   "to_50C_min": 14.1
+  },
+  "stage_750C_ar1000": {
+   "to_150C_min": 6.5,
+   "to_100C_min": 8.7,
+   "to_60C_min": 12.0,
+   "to_50C_min": 13.5
+  },
+  "stage_750C_ar2000": {
+   "to_150C_min": 6.2,
+   "to_100C_min": 8.2,
+   "to_60C_min": 11.4,
+   "to_50C_min": 12.8
+  },
+  "stage_750C_he1000": {
+   "to_150C_min": 4.2,
+   "to_100C_min": 5.7,
+   "to_60C_min": 7.8,
+   "to_50C_min": 8.9
+  },
+  "stage_900C_ar200": {
+   "to_150C_min": 7.2,
+   "to_100C_min": 9.4,
+   "to_60C_min": 13.0,
+   "to_50C_min": 14.7
+  },
+  "stage_900C_ar1000": {
+   "to_150C_min": 7.1,
+   "to_100C_min": 9.2,
+   "to_60C_min": 12.5,
+   "to_50C_min": 14.1
+  },
+  "stage_900C_ar2000": {
+   "to_150C_min": 6.8,
+   "to_100C_min": 8.8,
+   "to_60C_min": 11.9,
+   "to_50C_min": 13.3
+  },
+  "stage_900C_he1000": {
+   "to_150C_min": 4.6,
+   "to_100C_min": 6.0,
+   "to_60C_min": 8.2,
+   "to_50C_min": 9.3
+  },
+  "preheat_furnace_off_from_750C_h": {
+   "steady": [
+    {
+     "t_set_c": 650.0,
+     "p_hold_w": 151.00423891227408,
+     "t_liner_surface_c": 124.07984923468655,
+     "t_shell_c": 54.579932951523006
+    },
+    {
+     "t_set_c": 750.0,
+     "p_hold_w": 188.83732870535945,
+     "t_liner_surface_c": 148.11017629826074,
+     "t_shell_c": 61.19752648991192
+    },
+    {
+     "t_set_c": 850.0,
+     "p_hold_w": 231.37608546859963,
+     "t_liner_surface_c": 174.74236884604738,
+     "t_shell_c": 68.25119557947573
+    },
+    {
+     "t_set_c": 1000.0,
+     "p_hold_w": 304.6838155925325,
+     "t_liner_surface_c": 219.85421308211983,
+     "t_shell_c": 79.62305249319257
+    },
+    {
+     "t_set_c": 1100.0,
+     "p_hold_w": 360.3161915871947,
+     "t_liner_surface_c": 253.5406997390088,
+     "t_shell_c": 87.70465876981149
+    }
+   ],
+   "heatup_10 C/min": {
+    "t_reach_min": 72.58333333333333,
+    "E_4h_kWh": 0.9110008008120553,
+    "P_after_4h_W": 188.9499736831157
+   },
+   "heatup_full power": {
+    "t_reach_min": 12.666666666666666,
+    "E_4h_kWh": 1.0228827769547442,
+    "P_after_4h_W": 188.944483936805
+   },
+   "cool_to_400C_h": 1.1861111111111111,
+   "cool_to_200C_h": 2.875,
+   "cool_to_100C_h": 4.861111111111111,
+   "cool_to_60C_h": 6.644444444444445,
+   "shell_max_c_at_750": 61.215670289852824
+  }
+ },
+ "hvac": {
+  "cfm": 750.0,
+  "t_shift_c": 0.0,
+  "mean_c": 10.724007664932932,
+  "noaa_mean_c": 12.555555555555555,
+  "years": 10.001368925393566,
+  "n_hours": 87672,
+  "n_missing": 0,
+  "mdot_kg_s_mean": 0.36017050709988413,
+  "rho_mean": 1.0175450692553305,
+  "p_mean_kpa": 86.20927502509353,
+  "design_heating_c_99_6": -13.2,
+  "design_cooling_c_0_4": 34.9,
+  "noaa_design_c": {
+   "heating_99_6": -15.0,
+   "cooling_0_4": 35.0
+  },
+  "hdd65_f": 6146.8072979400495,
+  "cdd65_f": 1144.0561372502054,
+  "noaa_normals_f": {
+   "hdd65": 4968,
+   "cdd65": 1205
+  },
+  "peak_heating_kw": 12.754069861015418,
+  "peak_cooling_sens_kw": 8.007526816148882,
+  "room_absorb_capacity_kw": 3.333450077310847,
+  "ua_w_per_k": 362.3315301424834,
+  "loads": {
+   "with_instrument": {
+    "supply_c_mean": 19.593124469068794,
+    "heat_kwh_yr": {
+     "A": 33296.46654685002,
+     "B": 33296.46654685002
+    },
+    "cool_sens_kwh_yr": {
+     "A": 5210.857354617986,
+     "B": 12657.140339845204
+    },
+    "cool_latent_kwh_yr": 402.24261630448007,
+    "hours_latent": 288.2605392827813
+   },
+   "no_instrument": {
+    "supply_c_mean": 22.0,
+    "heat_kwh_yr": {
+     "A": 39186.730232255904,
+     "B": 39186.730232255904
+    },
+    "cool_sens_kwh_yr": {
+     "A": 3456.765967485559,
+     "B": 12657.140339845204
+    },
+    "cool_latent_kwh_yr": 402.24261630448007,
+    "hours_latent": 288.2605392827813
+   }
+  },
+  "fan_kwh_yr": {
+   "0.6": 3944.7,
+   "1.2": 7889.4,
+   "2.0": 13149.0
+  },
+  "prices": {
+   "elec_usd_kwh": 0.1057,
+   "gas_usd_therm": [
+    0.8,
+    1.1
+   ],
+   "boiler_eff": 0.8,
+   "chiller_cop": 3.52
+  },
+  "cost": {
+   "A": {
+    "gas_therm_yr": 1420.1535867950947,
+    "cooling_elec_kwh_yr": 1594.6306735575188,
+    "usd_yr_low": 1721.6301216311058,
+    "usd_yr_high": 3120.570707669634,
+    "usd_per_cfm_yr": [
+     2.2955068288414746,
+     4.160760943559512
+    ]
+   },
+   "B": {
+    "gas_therm_yr": 1420.1535867950947,
+    "cooling_elec_kwh_yr": 3710.0519761788873,
+    "usd_yr_low": 1945.2301533181844,
+    "usd_yr_high": 3344.170739356713,
+    "usd_per_cfm_yr": [
+     2.5936402044242457,
+     4.458894319142284
+    ]
+   }
+  },
+  "scfm_note": {
+   "acfm_per_scfm_at_room": 1.1789324873530047
+  }
+ },
+ "hvac_noaa_mean_shift": {
+  "cfm": 750.0,
+  "t_shift_c": 1.8315478906226232,
+  "mean_c": 12.555555555555554,
+  "noaa_mean_c": 12.555555555555555,
+  "years": 10.001368925393566,
+  "n_hours": 87672,
+  "n_missing": 0,
+  "mdot_kg_s_mean": 0.36017050709988413,
+  "rho_mean": 1.0175450692553305,
+  "p_mean_kpa": 86.20927502509353,
+  "design_heating_c_99_6": -11.368452109377376,
+  "design_cooling_c_0_4": 36.73154789062262,
+  "noaa_design_c": {
+   "heating_99_6": -15.0,
+   "cooling_0_4": 35.0
+  },
+  "hdd65_f": 5330.511246789761,
+  "cdd65_f": 1531.9112467897605,
+  "noaa_normals_f": {
+   "hdd65": 4968,
+   "cdd65": 1205
+  },
+  "peak_heating_kw": 12.090442311276881,
+  "peak_cooling_sens_kw": 8.671154365887416,
+  "room_absorb_capacity_kw": 3.333450077310847,
+  "ua_w_per_k": 362.3315301424834,
+  "loads": {
+   "with_instrument": {
+    "supply_c_mean": 19.593124469068794,
+    "heat_kwh_yr": {
+     "A": 29141.351818849027,
+     "B": 29141.351818849027
+    },
+    "cool_sens_kwh_yr": {
+     "A": 6873.101727624975,
+     "B": 15235.637272955717
+    },
+    "cool_latent_kwh_yr": 963.5944198162409,
+    "hours_latent": 572.4216397481522
+   },
+   "no_instrument": {
+    "supply_c_mean": 22.0,
+    "heat_kwh_yr": {
+     "A": 34667.72845744807,
+     "B": 34667.72845744807
+    },
+    "cool_sens_kwh_yr": {
+     "A": 4755.123293685708,
+     "B": 15235.637272955717
+    },
+    "cool_latent_kwh_yr": 963.5944198162409,
+    "hours_latent": 572.4216397481522
+   }
+  },
+  "fan_kwh_yr": {
+   "0.6": 3944.7,
+   "1.2": 7889.4,
+   "2.0": 13149.0
+  },
+  "prices": {
+   "elec_usd_kwh": 0.1057,
+   "gas_usd_therm": [
+    0.8,
+    1.1
+   ],
+   "boiler_eff": 0.8,
+   "chiller_cop": 3.52
+  },
+  "cost": {
+   "A": {
+    "gas_therm_yr": 1242.930544938301,
+    "cooling_elec_kwh_yr": 2226.3341327957996,
+    "usd_yr_low": 1646.6227437871567,
+    "usd_yr_high": 2992.3964172686474,
+    "usd_per_cfm_yr": [
+     2.195496991716209,
+     3.9898618896915297
+    ]
+   },
+   "B": {
+    "gas_therm_yr": 1242.930544938301,
+    "cooling_elec_kwh_yr": 4602.054458173852,
+    "usd_yr_low": 1897.7363821796168,
+    "usd_yr_high": 3243.510055661107,
+    "usd_per_cfm_yr": [
+     2.530315176239489,
+     4.324680074214809
+    ]
+   }
+  },
+  "scfm_note": {
+   "acfm_per_scfm_at_room": 1.1789324873530047
+  }
+ },
+ "room_response_day1": {
+  "mass_factor_1": {
+   "tau_min": 6.005488948599967,
+   "swing_pp_K": 3.800613014773998,
+   "max_rate_K_per_min": 0.5877697645913078
+  },
+  "mass_factor_5": {
+   "tau_min": 30.027444742999837,
+   "swing_pp_K": 1.721203896141057,
+   "max_rate_K_per_min": 0.115268516969522
+  }
+ },
+ "independent": {
+  "nameplate_sum_va": 6699.4,
+  "nameplate_x_diversity_kw": [
+   1.67485,
+   3.3497
+  ],
+  "model_day_mean_kw": 1.2058258937914619,
+  "model_ratio_mean_to_nameplate": 0.17999013251805562,
+  "room_heat_w_per_ft2": {
+   "mean": 1.9293052684795624,
+   "peak_15min": 3.783491805437469,
+   "benchmarks": {
+    "measured_15min_peaks": [
+     3.75,
+     6.0
+    ],
+    "design_allowance": [
+     10,
+     12
+    ],
+    "ashrae_range": [
+     5,
+     25
+    ]
+   },
+   "floor_ft2": 452.0
+  },
+  "top_down_day_kwh": {
+   "preheat furnace (Carbolite 0.20-0.40 x 1.2 kW at 1100 C, scaled by temperature rise)": [
+    3.89,
+    7.78
+   ],
+   "scroll pump (2.0 A at 115 V, PF 0.6-0.8)": [
+    3.31,
+    4.42
+   ],
+   "robot (MiR: 4.5 h on 1.63 kWh is 330 W when busy; 25-100 % of that, / 0.89)": [
+    2.22,
+    8.9
+   ],
+   "chiller (small lab chiller 0.1-0.5 kW)": [
+    2.4,
+    12.0
+   ],
+   "controls, 24 V (100-150 W)": [
+    2.4,
+    3.6
+   ],
+   "computers and optics (60-150 W)": [
+    1.4,
+    3.6
+   ],
+   "stage heater (HeatWave vacuum x 1.5-2.0 in gas, 25-60 % duty)": [
+    0.58,
+    1.85
+   ],
+   "HEPA enclosure (0.1 kW, 10 h)": [
+    1.0,
+    1.0
+   ]
+  },
+  "top_down_day_kwh_total": [
+   17.20535429123469,
+   43.14666485700573
+  ],
+  "model_day_kwh": 28.939821450995083,
+  "furnace_hold_750_w_model": 188.83732870535945,
+  "furnace_hold_750_w_carbolite": [
+   162.07792207792207,
+   324.15584415584414
+  ],
+  "stage_hold_w_heatwave_x_gas": [
+   80.06249999999999,
+   106.74999999999999
+  ]
+ },
+ "options": [
+  {
+   "opt": "OPT_TMA",
+   "bom_id": "M92",
+   "device": "Hydrogen-rated TMA for growth-under-load checks (option)",
+   "nameplate_va": 3000.0,
+   "mean_w": 403.4,
+   "peak_w": 1500.0,
+   "kwh_day": 9.68,
+   "circuit": "new 120/208 V circuit",
+   "connection": "not published; a 1600 C SiC furnace suggests a dedicated 20 A circuit (ask NETZSCH)",
+   "basis": "estimate (power not published in the brochure or product page); furnace hold dominates"
+  },
+  {
+   "opt": "OPT_DMA",
+   "bom_id": "M91",
+   "device": "Commercial DMA with Gas Cooling Accessory (option)",
+   "nameplate_va": 1500.0,
+   "mean_w": 250.3,
+   "peak_w": 900.0,
+   "kwh_day": 6.01,
+   "circuit": "new 120 V 20 A circuit",
+   "connection": "GCA approved for a 20 A branch circuit (TA site prep, search snippet)",
+   "basis": "GCA 0.9 kVA (TA site-prep snippet); DMA 850 base not captured, estimate 0.3 to 0.6 kVA; the GCA also needs liquid nitrogen"
+  },
+  {
+   "opt": "OPT_NI",
+   "bom_id": "M90",
+   "device": "Commercial nanoindenter for at-line tests (fallback)",
+   "nameplate_va": 1500.0,
+   "mean_w": 247.1,
+   "peak_w": 500.0,
+   "kwh_day": 5.93,
+   "circuit": "C6 or new",
+   "connection": "not published (KLA site-preparation guide on request)",
+   "basis": "estimate 0.5 to 1.5 kVA including controller PC and isolation (not published)"
+  },
+  {
+   "opt": "OPT_MB",
+   "bom_id": "C20",
+   "device": "Hang-down recording microbalance head and control unit (OPT-2)",
+   "nameplate_va": 50.0,
+   "mean_w": 35.0,
+   "peak_w": 50.0,
+   "kwh_day": 0.84,
+   "circuit": "C5",
+   "connection": "control unit mains powered (assumed NEMA 5-15P)",
+   "basis": "estimate by analogy with lab microbalance supplies (not published)"
+  },
+  {
+   "opt": "OPT_TRR",
+   "bom_id": "C21;C21a;C21c",
+   "device": "Laser reflectance option (OPT-4): 635 nm module on a 5 V 2 A supply and an amplified photodiode",
+   "nameplate_va": 30.0,
+   "mean_w": 5.5,
+   "peak_w": 8.0,
+   "kwh_day": 0.13,
+   "circuit": "C5",
+   "connection": "two wall-plug supplies (DS5 10 W, LDS12B)",
+   "basis": "DS5 is 5 V 2 A (10 W max, stated); the module draws well under 1 W; PDA100A2 on LDS12B about 2 to 5 W (estimate)"
+  },
+  {
+   "opt": "OPT_RAMAN",
+   "bom_id": "C22;C22a",
+   "device": "Raman option (OPT-5): TEC-cooled 532 nm spectrometer and 50 mW fiber-coupled laser",
+   "nameplate_va": 85.0,
+   "mean_w": 37.0,
+   "peak_w": 50.0,
+   "kwh_day": 0.89,
+   "circuit": "C5",
+   "connection": "external adapters: 12 V 5 A (spectrometer) and 5 V 5 A (laser)",
+   "basis": "adapter ratings 60 W and 25 W (stated or from BOM note); typical 15 to 35 W spectrometer with TEC and 10 to 15 W laser (estimate; Wasatch per-model draw is only in a sales document)"
+  },
+  {
+   "opt": "OPT_BARA",
+   "bom_id": "G45",
+   "device": "Capacitance manometer 1000 Torr (low-pressure option)",
+   "nameplate_va": 6.0,
+   "mean_w": 3.5,
+   "peak_w": 6.0,
+   "kwh_day": 0.08,
+   "circuit": "C2",
+   "connection": "24 V DC from G82",
+   "basis": "maker spec 15 to 30 V DC input; draw estimated 1 to 6 W (not captured)"
+  },
+  {
+   "opt": "OPT_PCV",
+   "bom_id": "G46",
+   "device": "Downstream proportional pressure-control valve and controller (low-pressure option)",
+   "nameplate_va": 80.0,
+   "mean_w": 39.7,
+   "peak_w": 60.0,
+   "kwh_day": 0.95,
+   "circuit": "C2",
+   "connection": "controller mains powered (assumed NEMA 5-15P)",
+   "basis": "estimate (valve coil a few W; controller 15 to 50 W; not captured)"
+  },
+  {
+   "opt": "OPT_H2GEN",
+   "bom_id": "SF27",
+   "device": "Hydrogen generator (gas option C)",
+   "nameplate_va": 1100.0,
+   "mean_w": 450.0,
+   "peak_w": 600.0,
+   "kwh_day": 10.8,
+   "circuit": "new 120 V 20 A circuit",
+   "connection": "110 V 10 A max (stated); NEMA 5-15P assumed; also needs deionized water",
+   "basis": "600 W at full flow (stated); idle and part-flow estimated"
+  },
+  {
+   "opt": "OPT_O2AN",
+   "bom_id": "E816",
+   "device": "Exhaust trace O2 analyzer (option)",
+   "nameplate_va": 40.0,
+   "mean_w": 20.0,
+   "peak_w": 30.0,
+   "kwh_day": 0.48,
+   "circuit": "C3",
+   "connection": "mains or 24 V DC (not chosen)",
+   "basis": "estimate for a ppm-range electrochemical analyzer with 4-20 mA output (not chosen)"
+  },
+  {
+   "opt": "CH1",
+   "bom_id": "NB3",
+   "device": "Recirculating chiller candidate: Thermo Scientific Polar Series Accel 500 LC (115 V)",
+   "nameplate_va": 1500.0,
+   "mean_w": 500.0,
+   "peak_w": 600.0,
+   "kwh_day": 12.0,
+   "circuit": "C7",
+   "connection": "115 V 60 Hz; 15 A-class circuit expected (estimate)",
+   "basis": "power not on the product page; compressor input 0.4 to 0.6 kW at 500 W load (estimate)"
+  },
+  {
+   "opt": "CH2",
+   "bom_id": "NB3",
+   "device": "Recirculating chiller candidate: Solid State Cooling ThermoCube 400 (air cooled)",
+   "nameplate_va": 700.0,
+   "mean_w": 450.0,
+   "peak_w": 600.0,
+   "kwh_day": 10.8,
+   "circuit": "C7",
+   "connection": "universal 100 to 240 V; 7 A at 100 V (stated)",
+   "basis": "7 A at 100 VAC (stated); thermoelectric draw follows the load, 300 to 600 W at 200 to 400 W of heat (estimate)"
+  },
+  {
+   "opt": "CH3",
+   "bom_id": "NB3",
+   "device": "Recirculating chiller candidate: Thermo Scientific ThermoFlex 900 (115 V)",
+   "nameplate_va": 1800.0,
+   "mean_w": 850.0,
+   "peak_w": 1000.0,
+   "kwh_day": 20.4,
+   "circuit": "C7",
+   "connection": "115 V 60 Hz (current not stated)",
+   "basis": "estimate 0.7 to 1.0 kW at 500 W load"
+  },
+  {
+   "opt": "CH4",
+   "bom_id": "NB3",
+   "device": "Recirculating chiller candidate: PolyScience LS5 (1/2 HP; 120 V)",
+   "nameplate_va": 1440.0,
+   "mean_w": 950.0,
+   "peak_w": 1100.0,
+   "kwh_day": 22.8,
+   "circuit": "C7",
+   "connection": "120 V 12 A (stated); NEMA 5-15P",
+   "basis": "12 A at 120 V (stated); 0.8 to 1.1 kW compressor input (estimate)"
+  }
+ ],
+ "timestep_convergence": [
+  {
+   "dt_s": 20.0,
+   "cycle_min": 41.0,
+   "kwh_run": 1.0741829514239696,
+   "stage_wh": 42.518173860502834,
+   "stage_peak_w": 171.83083026829883,
+   "cool_min": 13.0,
+   "dev_pct": {
+    "cycle_min": -1.0856453558504287,
+    "kwh_run": -0.8666054779642995,
+    "stage_wh": 0.03256948044874086,
+    "stage_peak_w": -8.660035327401038,
+    "cool_min": -4.528763769889843
+   }
+  },
+  {
+   "dt_s": 10.0,
+   "cycle_min": 41.166666666666664,
+   "kwh_run": 1.078412323141977,
+   "stage_wh": 42.35260816832854,
+   "stage_peak_w": 182.5531641546748,
+   "cool_min": 13.333333333333334,
+   "dev_pct": {
+    "cycle_min": -0.6835544833132423,
+    "kwh_run": -0.47628837737563323,
+    "stage_wh": -0.35695716433007396,
+    "stage_peak_w": -2.960373649341419,
+    "cool_min": -2.0807833537331732
+   }
+  },
+  {
+   "dt_s": 5.0,
+   "cycle_min": 41.333333333333336,
+   "kwh_run": 1.0814392874906338,
+   "stage_wh": 42.436844445913245,
+   "stage_peak_w": 185.33037315811933,
+   "cool_min": 13.5,
+   "dev_pct": {
+    "cycle_min": -0.28146361077603377,
+    "kwh_run": -0.19693815069242726,
+    "stage_wh": -0.15877435154246777,
+    "stage_peak_w": -1.484095080082548,
+    "cool_min": -0.8567931456548328
+   }
+  },
+  {
+   "dt_s": 2.0,
+   "cycle_min": 41.43333333333333,
+   "kwh_run": 1.083255601143642,
+   "stage_wh": 42.48746244440625,
+   "stage_peak_w": 187.00552131952986,
+   "cool_min": 13.6,
+   "dev_pct": {
+    "cycle_min": -0.04020908725373973,
+    "kwh_run": -0.02931555185975432,
+    "stage_wh": -0.039685312868675826,
+    "stage_peak_w": -0.5936380320330281,
+    "cool_min": -0.1223990208078396
+   }
+  },
+  {
+   "dt_s": 1.0,
+   "cycle_min": 41.45,
+   "kwh_run": 1.083573256623626,
+   "stage_wh": 42.504330420916524,
+   "stage_peak_w": 188.12228676047025,
+   "cool_min": 13.616666666666667,
+   "dev_pct": {
+    "cycle_min": 0.0,
+    "kwh_run": 0.0,
+    "stage_wh": 0.0,
+    "stage_peak_w": 0.0,
+    "cool_min": 0.0
+   }
+  }
+ ],
+ "surrogate_check": {
+  "n": 8,
+  "rows": [
+   {
+    "f_stage": 0.9845194295934196,
+    "stage_wh_full": 43.153756151289706,
+    "stage_wh_surrogate": 43.16850347025321,
+    "dev_pct_energy": 0.0341738941838754,
+    "cycle_min_full": 45.25,
+    "cycle_min_surrogate": 44.916666666666664,
+    "dev_pct_cycle": -0.7366482504604144,
+    "peak_full": 199.36475785083275,
+    "peak_surrogate": 199.62818052560786
+   },
+   {
+    "f_stage": 0.9129938535365782,
+    "stage_wh_full": 38.40160700334548,
+    "stage_wh_surrogate": 38.488523542908645,
+    "dev_pct_energy": 0.2263356831801122,
+    "cycle_min_full": 42.416666666666664,
+    "cycle_min_surrogate": 40.666666666666664,
+    "dev_pct_cycle": -4.1257367387033455,
+    "peak_full": 166.24251564626059,
+    "peak_surrogate": 166.03998140590156
+   },
+   {
+    "f_stage": 0.966749210118807,
+    "stage_wh_full": 42.545157199504295,
+    "stage_wh_surrogate": 42.43771878644871,
+    "dev_pct_energy": -0.2525279494250743,
+    "cycle_min_full": 45.25,
+    "cycle_min_surrogate": 45.0,
+    "dev_pct_cycle": -0.5524861878453025,
+    "peak_full": 196.8514901563835,
+    "peak_surrogate": 196.6232067597765
+   },
+   {
+    "f_stage": 0.9301881167963314,
+    "stage_wh_full": 39.003979280738136,
+    "stage_wh_surrogate": 38.72113426873958,
+    "dev_pct_energy": -0.7251696293927523,
+    "cycle_min_full": 37.333333333333336,
+    "cycle_min_surrogate": 39.333333333333336,
+    "dev_pct_cycle": 5.35714285714286,
+    "peak_full": 163.52488058083304,
+    "peak_surrogate": 163.08163367408793
+   },
+   {
+    "f_stage": 1.1177515735822943,
+    "stage_wh_full": 47.17384339004409,
+    "stage_wh_surrogate": 47.231276756744336,
+    "dev_pct_energy": 0.12174833037319477,
+    "cycle_min_full": 40.583333333333336,
+    "cycle_min_surrogate": 40.916666666666664,
+    "dev_pct_cycle": 0.8213552361396204,
+    "peak_full": 203.96298731400083,
+    "peak_surrogate": 204.64898092118062
+   },
+   {
+    "f_stage": 1.1231418528792254,
+    "stage_wh_full": 46.60121465527328,
+    "stage_wh_surrogate": 46.574306401510775,
+    "dev_pct_energy": -0.057741528759625016,
+    "cycle_min_full": 37.916666666666664,
+    "cycle_min_surrogate": 38.916666666666664,
+    "dev_pct_cycle": 2.637362637362628,
+    "peak_full": 193.7845534411967,
+    "peak_surrogate": 194.69816779924406
+   },
+   {
+    "f_stage": 0.964927835553588,
+    "stage_wh_full": 41.89714067364577,
+    "stage_wh_surrogate": 41.864239967449805,
+    "dev_pct_energy": -0.07852733066497919,
+    "cycle_min_full": 44.083333333333336,
+    "cycle_min_surrogate": 43.75,
+    "dev_pct_cycle": -0.7561436672967936,
+    "peak_full": 190.85618280005724,
+    "peak_surrogate": 190.15149019750328
+   },
+   {
+    "f_stage": 0.8962424603396146,
+    "stage_wh_full": 38.645532504894376,
+    "stage_wh_surrogate": 38.58767169148827,
+    "dev_pct_energy": -0.14972186862421966,
+    "cycle_min_full": 43.166666666666664,
+    "cycle_min_surrogate": 42.916666666666664,
+    "dev_pct_cycle": -0.579150579150578,
+    "peak_full": 173.84943587139225,
+    "peak_surrogate": 172.94947756283295
+   }
+  ],
+  "max_abs_dev_pct_energy": 0.7251696293927523,
+  "max_abs_dev_pct_cycle": 5.35714285714286
+ },
+ "monte_carlo": {
+  "n": 1000,
+  "seed": 5,
+  "ranges": {
+   "f_stage": [
+    0.0,
+    0.09,
+    "lognormal"
+   ],
+   "c_stage": [
+    20.0,
+    35.0,
+    "uniform"
+   ],
+   "f_furnace": [
+    0.67,
+    1.33,
+    "uniform"
+   ],
+   "furnace_ctrl_w": [
+    10.0,
+    30.0,
+    "uniform"
+   ],
+   "eta_stage": [
+    0.78,
+    0.86,
+    "uniform"
+   ],
+   "stage_standby_w": [
+    12.0,
+    25.0,
+    "uniform"
+   ],
+   "f_water": [
+    0.75,
+    0.95,
+    "uniform"
+   ],
+   "chiller_base_w": [
+    80.0,
+    300.0,
+    "uniform"
+   ],
+   "chiller_cop": [
+    1.0,
+    2.5,
+    "uniform"
+   ],
+   "f_exhaust": [
+    0.5,
+    0.9,
+    "uniform"
+   ],
+   "charger_ac_w": [
+    1100.0,
+    1300.0,
+    "uniform"
+   ],
+   "charger_eta": [
+    0.85,
+    0.93,
+    "uniform"
+   ]
+  },
+  "eta_ranges": {
+   "G82": [
+    0.85,
+    0.905
+   ],
+   "E811": [
+    0.85,
+    0.94
+   ],
+   "SF11": [
+    0.85,
+    0.91
+   ],
+   "SF12": [
+    0.8,
+    0.89
+   ],
+   "USB": [
+    0.8,
+    0.9
+   ]
+  },
+  "device_quantiles": "independent U(0,1) per device row inside [lo, hi]",
+  "p5_p50_p95": {
+   "fast_cycle_min": [
+    37.6625,
+    41.583333333333336,
+    45.916666666666664
+   ],
+   "fast_kwh_run": [
+    0.97540765270275,
+    1.121480195151722,
+    1.276393251128109
+   ],
+   "fast_peak_kw": [
+    1.3393786118555169,
+    1.4948255721733634,
+    1.6530279626592381
+   ],
+   "fast_peak_with_charger_kw": [
+    2.3227264203891025,
+    2.5040767913953927,
+    2.6744600644086414
+   ],
+   "base_cycle_min": [
+    76.91250000000001,
+    80.83333333333333,
+    85.16666666666667
+   ],
+   "base_kwh_run": [
+    1.7015140762292014,
+    1.9321070668577853,
+    2.168017329914467
+   ],
+   "base_peak_kw": [
+    1.2663521383469756,
+    1.4468694296097127,
+    1.6298607894361672
+   ],
+   "infil_kwh_run": [
+    3.177503075611083,
+    3.5793250872751656,
+    3.969060079207523
+   ],
+   "day_kwh": [
+    26.322094065522812,
+    29.77729425702864,
+    33.500504538458095
+   ],
+   "day_mean_kw": [
+    1.096753919396784,
+    1.2407205940428598,
+    1.3958543557690872
+   ],
+   "day_peak_kw": [
+    2.3050238465677655,
+    2.4989893591719206,
+    2.685573817102093
+   ],
+   "day_runs": [
+    31.0,
+    34.0,
+    38.0
+   ],
+   "room_mean_kw": [
+    0.7443375589009826,
+    0.9116292241715928,
+    1.0651654014585727
+   ],
+   "room_peak15_kw": [
+    1.300693396543205,
+    1.6540001776464925,
+    1.8945693628135
+   ],
+   "water_peak_w": [
+    132.61421253120346,
+    158.158074872782,
+    187.0765502577967
+   ],
+   "water_mean_w": [
+    41.46605705273391,
+    51.56860655213205,
+    63.43153767539938
+   ],
+   "exhaust_mean_w": [
+    237.81571372910906,
+    334.18262228868275,
+    436.624483377103
+   ],
+   "stage_peak_w": [
+    162.8667477243448,
+    186.26938072864365,
+    212.5736496124652
+   ],
+   "C1_peak_a": [
+    1.3543986903147633,
+    1.8343961147358117,
+    2.3049791882781827
+   ],
+   "C2_peak_a": [
+    4.612149174987732,
+    4.896253875111695,
+    5.201606776033487
+   ],
+   "C3_peak_a": [
+    0.9914463021054045,
+    1.042252730653636,
+    1.093996126511934
+   ],
+   "C4_peak_a": [
+    9.438765520428719,
+    10.204462941642527,
+    10.968703829518002
+   ],
+   "C5_peak_a": [
+    0.9031724924415034,
+    1.223280669079136,
+    1.5357958762657222
+   ],
+   "C6_peak_a": [
+    0.45004586549566095,
+    0.5748273163226977,
+    0.6847201755523886
+   ],
+   "C7_peak_a": [
+    1.760902084677075,
+    2.8223752589731284,
+    3.9023099785027076
+   ],
+   "C8_peak_a": [
+    0.7333849271159454,
+    0.8334328625180587,
+    0.9333078838462175
+   ]
+  },
+  "sample_size_check": {
+   "fast_cycle_min": {
+    "p95_quarter": 46.09166666666666,
+    "p95_all": 45.916666666666664,
+    "p5_quarter": 37.454166666666666,
+    "p5_all": 37.6625
+   },
+   "fast_kwh_run": {
+    "p95_quarter": 1.2758162271397013,
+    "p95_all": 1.276393251128109,
+    "p5_quarter": 0.9560056390708599,
+    "p5_all": 0.97540765270275
+   },
+   "day_kwh": {
+    "p95_quarter": 33.30453775039174,
+    "p95_all": 33.500504538458095,
+    "p5_quarter": 26.02101076088031,
+    "p5_all": 26.322094065522812
+   },
+   "room_peak15_kw": {
+    "p95_quarter": 1.8983185077529305,
+    "p95_all": 1.8945693628135,
+    "p5_quarter": 1.2847694467904827,
+    "p5_all": 1.300693396543205
+   },
+   "water_peak_w": {
+    "p95_quarter": 188.7390611692772,
+    "p95_all": 187.0765502577967,
+    "p5_quarter": 135.33206929380253,
+    "p5_all": 132.61421253120346
+   },
+   "C4_peak_a": {
+    "p95_quarter": 10.96032557096856,
+    "p95_all": 10.968703829518002,
+    "p5_quarter": 9.418697741043557,
+    "p5_all": 9.438765520428719
+   }
+  },
+  "frac_fast_cycle_over_45min": 0.105
+ },
+ "provenance": {
+  "input_sha256_16": "1f83f83a6f07a17e",
+  "inputs": [
+   "simulation/power-utilities/data/devices.csv",
+   "simulation/power-utilities/data/options.csv",
+   "simulation/power-utilities/model/run_model.py",
+   "simulation/power-utilities/model/stage_heater.py",
+   "simulation/power-utilities/model/furnace.py",
+   "simulation/power-utilities/model/gasprops.py",
+   "simulation/power-utilities/data/provo_hourly_2015-2024.csv.gz"
+  ],
+  "versions": {
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "cantera": "3.2.0",
+   "commit": "21a8fce"
+  },
+  "run_time_s": 40.0,
+  "command": "python simulation/power-utilities/model/run_model.py"
+ }
+}
