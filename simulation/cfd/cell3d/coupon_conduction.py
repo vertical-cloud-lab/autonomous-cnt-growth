@@ -176,9 +176,11 @@ def main():
     ap.add_argument("--htc", default=str(HERE / "out" / "htc_base-m4.csv"))
     ap.add_argument("--tset", type=float, default=750.0)
     ap.add_argument("--tref", type=float, default=315.0)
-    ap.add_argument("--case", default="base-m4")
+    ap.add_argument("--case", default="", help="output name (default: from the htc file, htc_<case>.csv)")
     ap.add_argument("--plot", action="store_true")
     a = ap.parse_args()
+    if not a.case:
+        a.case = Path(a.htc).stem.replace("htc_", "", 1)
     htc = a.htc if Path(a.htc).exists() else None
     base = dict(t_set_c=a.tset, htc=htc, t_ref=a.tref)
     runs = {

@@ -43,6 +43,11 @@ the bracket is the 5th to 95th percentile over parcels.
   gas. The quartz at the KF O-ring runs at 30 to 50 °C (50 °C at a 1000 °C set point), far below a Viton rating.
 - The tube outlet's plug-flow transit time from the tube inlet is 7.1 s at 1200 sccm (5.5 to 9.0 s for single
   parcels, 5th to 95th percentile), which sets the delay of a gas switch at the mass flow controllers (REQ-304).
+- **Quartz stress, steady state** ([`tube/out/quartz_stress.json`](tube/out/quartz_stress.json)): the largest drop
+  across the quartz wall is at the furnace's inlet end cap, 20 K at 200 sccm and 28 K at 1200 sccm (750 °C; 30 and
+  40 K at 1000 °C), a radial thermal stress below 1 MPa against a design tensile strength of about 50 MPa. So the
+  steady flow is not what MTI's "<200 SCCM" thermal-shock limit for this tube is about; transients (cold gas into a
+  hot tube, heating with gas flowing) are, and they were not modeled.
 
 ### 1.2 Buoyancy in the horizontal tube (3D check)
 
@@ -84,8 +89,10 @@ tube, coupon 750 °C, carrier 720 °C, heater button 800 °C, no purge.
 - **The plume, not the jet, moves the gas.** The jet leaves the tube at 7 cm/s (mean; 14 cm/s on the axis); the
   plume over the stage rises at up to 0.45 m/s (time mean, 40 mm above the coupon), flaps (the gas 10 mm above the
   coupon swings with a standard deviation of 99 K), runs up the top nipple and turns the whole cross over. The jet
-  is drawn into the plume 10 to 20 mm above the coupon (on the tube axis the mean gas temperature peaks at 440 °C
-  at x = 18 mm, 28 mm above the coupon's surface plane).
+  is pressed down by cold cell gas descending over the tube tip (0.17 m/s, time mean) and drawn into the plume within
+  about 20 mm of the tip; on the tube axis, 10 mm above the coupon's surface, the mean gas temperature peaks at 440 °C
+  at x = 18 mm. Within 6 mm of the tip the mean age on the axis is already 8 s, because the descending gas mixes
+  into the jet.
 - **The substrate sees recirculated cell gas, not fresh feed.** The cell holds 1.18 g of gas, 77 s of flow at
   1200 sccm. The gas 1 mm above the coupon is on average 53 s old (since it left the tube) and 95 % of it has
   touched the hot stage before; the mass-averaged age in the cell is 65 s (shorter than 77 s because part of the jet
@@ -95,7 +102,7 @@ tube, coupon 750 °C, carrier 720 °C, heater button 800 °C, no purge.
   in the cell; the gas within 1 mm of the coupon is at 670 °C on average (600 to 727 °C). Profiles along the tube
   axis, up through the plume and 1 mm above the coupon: [`cell3d/out/cell_lines_base-m4.csv`](cell3d/out/cell_lines_base-m4.csv).
 - **Energy:** the hot surfaces give 112 W to the gas (heater button and stem 67 W, carrier 39 W, coupon 6 W) and
-  the water-cooled walls take 108 W of it back; the exhaust leaves at 37 °C and the balance closes within 0.1 W.
+  the water-cooled cross, flanges and blanks take 109 W of it back and the tube's outer wall 2.7 W; the exhaust leaves at 37 °C, 5 K below the inlet, and the balance closes within 0.1 W.
   The coupon's top face loses 14.6 kW/m² to the gas (time mean; 10 to 23 kW/m² between the 5th and 95th
   percentile of its faces), a film coefficient of 21 W/m²K referred to the 42 °C inlet gas, against about 40 kW/m²
   by radiation.
@@ -158,7 +165,42 @@ The two-layer conduction model (section 7) with the CFD's film coefficients, hol
 
 ![purge, x = 0](figures/cell_purge200-m4_x0.png)
 
-PURGE_RESULTS
+Purge gas enters uniformly over the 60 mm window (section 5), restarted from the baseline
+([`cell3d/out/summary_purge200-m4.json`](cell3d/out/summary_purge200-m4.json)). `s` is the share of tube gas
+(hydrocarbon feed), `hz` the share of gas that has touched the hot stage (a stand-in for deposit precursors made
+there); a window that a purge protects would see both near 0.
+
+| Purge over the open window | Tube gas at the window face (3 mm out) | Hot-contacted gas at the window face (3 mm out) | Purge gas 1 mm above the coupon |
+|---|---|---|---|
+| none | 100 % (100 %) | 67 % (67 %) | 0 |
+| 200 sccm (14 % of the inflow) | 63 % (75 %) | 46 % (55 %) | 11 % |
+PURGE600_ROW
+
+- **The one-dimensional estimate does not apply.** For plug flow up the open arm, `literature/survey-cell-purge.md`
+  (Table 1) gives 0.6 % of the cell's gas at the window at 200 sccm (exp(-Pe), Pe 5.2 for C2H4); the CFD gives 63 %,
+  because the plume's circulation, not back-diffusion, carries the gas to the window, as that survey expected.
+- **A purge spread over the open window does not keep the cell's gas off it.** The plume drives a circulation
+  that carries 1.5e-5 kg/s each way through the viewport arm (on the plane 5 mm in front of the window), about six
+  times the 200 sccm purge (2.6e-6 kg/s), so the purge is mixed into the arm's gas instead of displacing it; it
+  lowers the window's exposure by about a third. The purge gas then spreads through the cell like the feed: 11 % of
+  the gas at the coupon is purge gas, close to its 14 % share of the inflow, so a purge dilutes the feed at the
+  coupon by about its share of the total flow.
+PURGE600_BULLET
+- **What would work** (estimate, not modeled): concentrate the purge in a sleeve or aperture in front of the window,
+  so the purge speed through the opening is several times the arm's circulation (about 0.02 m/s rms here) and the
+  Péclet number u L/D along the sleeve is above about 10, as the purged-window designs in
+  `literature/survey-cell-purge.md` (Table 1) do. A 10 mm bore, 30 mm long sleeve at 200 sccm gives 0.05 m/s and
+  Pe about 45 (D about 3e-5 m²/s); it still sees ±22 mm at 50 mm beyond its mouth, enough for the 20 mm coupon, at the
+  cost of optical aperture. That geometry needs its own mesh and is the next CFD step for the viewport.
+- **Or let the feed be the purge**, as Saedi et al. 2020 did for an in-situ graphene reactor at 1 bar (the process
+  gas enters through a ring around the optical window and funnels down a 45° cone to the sample, so the window
+  only meets fresh gas). Because the treated gas reaches the cell at 38 to 43 °C (section 1.1), the tube's outlet
+  could be piped to a ring on the viewport flange without losing heat treatment; aimed at the coupon, the same
+  stream would also serve REQ-304 (section 1.4). It lengthens the transfer from the furnace, which matters if the
+  treated gas's reactive species are short-lived (Run 3).
+- The mean-flow tracers leave out transport by the plume's fluctuations, which carry more cell gas into the arm
+  (section 6), so the window's exposure here is a lower bound.
+
 
 
 
@@ -174,8 +216,10 @@ PURGE_RESULTS
 | `tube/exposure.py` | Random walk through the converged tube flow: time each gas parcel spends inside the heated zone, within 10, 25 and 50 K of the set point and above 600 °C |
 | `tube/run_matrix.py`, `tube/summarize.py`, `tube/make_profiles.py`, `tube/plot_tube.py` | The case matrix, the summary table (`tube/out/summary.md`), `out/profiles.csv` and the figures |
 | `tube/tube3d.py` | 3D check of buoyancy in the horizontal tube (gas only, wall temperature from the axisymmetric run, gravity on and off) |
+| `tube/compare3d.py`, `tube/quartz_stress.py` | The gravity on/off comparison (`tube/out/tube3d_compare_*.json`, `figures/tube3d_buoyancy.png`) and the steady thermal stress across the quartz wall (`tube/out/quartz_stress.json`) |
 | `cell3d/make_geometry.py`, `cell3d/cell_case.py` | Labeled STL of the cell's gas volume (gmsh) and the 3D OpenFOAM case (snappyHexMesh, steady start, transient, tracers) |
 | `cell3d/post_cell.py`, `cell3d/animate_cell.py` | Viewport, coupon and exhaust numbers, field plots, film coefficients for Run 1, and the animation |
+| `cell3d/compare_cells.py` | Mesh and time-step checks of the cell (`cell3d/out/cell_checks.json`) |
 | `cell3d/coupon_conduction.py` | Two-layer conduction model of the quartz carrier and Si coupon: coupon temperature range |
 | `out/profiles.csv` | Hand-off to Run 3: wall, centerline and bulk temperature, velocity, time and mean age along the tube for 13 recipes, flows and set points |
 | `literature/` | Surveys (`survey-reactor.md`, `survey-cell-purge.md`), sources, BibTeX, the digitized MTI furnace profile and the Edison queries |
@@ -195,18 +239,34 @@ cd simulation/cfd
 $PY validation/graetz.py && $PY validation/rtd.py && $PY validation/plot_validation.py      # 25 min
 $PY tube/run_matrix.py --workers 2                     # 18 tube cases with the exposure walk, about 1 h
 $PY tube/summarize.py && $PY tube/make_profiles.py --version 1 && $PY tube/plot_tube.py
-$PY tube/tube3d.py --q 1200 --tset 750 --g 1 && $PY tube/tube3d.py --q 1200 --tset 750 --g 0
-# the cell: mesh, steady start, transient with averaging and tracers, then a purge restart (see cell_case.py)
+$PY tube/tube3d.py --q 1200 --tset 750 --g 1 && $PY tube/tube3d.py --q 1200 --tset 750 --g 0   # 17 min each
+$PY tube/compare3d.py && $PY tube/quartz_stress.py
+# the cell: mesh, steady start, transient with averaging, then the tracers on the mean flow (see cell_case.py)
 $PY cell3d/cell_case.py --name m4 --base 4 --level 2 --np 1 --setup-only
 $PY cell3d/cell_case.py --name base-m4 --mesh-from /tmp/cfd-runs/cell3d/m4 --q 1200 --tin 315 --ttube 315 \
     --tsub 1023.15 --np 2 --iters 500 --no-tracers
-$PY cell3d/cell_case.py --name base-m4 --transient 6 --t-avg 3 --np 4
-$PY cell3d/post_cell.py base-m4 --plots && $PY cell3d/animate_cell.py base-m4
+$PY cell3d/cell_case.py --name base-m4 --transient 6 --t-avg 3 --np 4                 # about 1 h; tracers follow
+# feed-step response (REQ-304): a fine time step for the first 5 s, a coarse one to 240 s (post_cell merges them)
+$PY cell3d/cell_case.py --name base-m4 --step-response 1000 --step-dt 0.02 --step-end 5
+$PY cell3d/cell_case.py --name base-m4 --step-response 1000 --step-dt 0.5 --step-end 240
+# viewport purge restarts from t = 6 s, and the time-step check (Courant limit halved)
+for q in 200 600; do $PY cell3d/cell_case.py --name purge$q-m4 --from-case /tmp/cfd-runs/cell3d/base-m4 \
+    --from-time 6 --purge $q --transient 1.5 --t-avg 0.5 --np 2; done
+$PY cell3d/cell_case.py --name base-m4-co2.5 --from-case /tmp/cfd-runs/cell3d/base-m4 --from-time 6 \
+    --transient 2 --t-avg 0.5 --np 2 --max-co 2.5
+# mesh check on a 6 mm background (same refinement levels)
+$PY cell3d/cell_case.py --name m6 --base 6 --level 2 --np 1 --setup-only
+$PY cell3d/cell_case.py --name base-m6 --mesh-from /tmp/cfd-runs/cell3d/m6 --q 1200 --tin 315 --ttube 315 \
+    --tsub 1023.15 --np 2 --iters 500 --no-tracers
+$PY cell3d/cell_case.py --name base-m6 --transient 6 --t-avg 3 --np 2
+$PY cell3d/post_cell.py base-m4 purge200-m4 purge600-m4 base-m6 base-m4-co2.5 --plots
+$PY cell3d/animate_cell.py base-m4
 $PY cell3d/coupon_conduction.py --htc cell3d/out/htc_base-m4.csv --plot
 ```
 
 The runner has two physical cores (four hardware threads): the cell transient takes about an hour on four threads,
-and the tube matrix about an hour on three workers.
+a purge restart about 15 minutes on two, and the tube matrix about an hour on three workers. MPI ranks spin while
+they wait, so never run more ranks than hardware threads.
 
 Versions used: OpenFOAM 14 (openfoam.org, Debian package 20261008, build 14-a4867fc914c1), Python 3.12.16, numpy
 2.5.5, scipy 1.18.1, matplotlib 3.11.2, Cantera 3.2.0 (gri30.yaml, mixture-averaged transport), gmsh 4.15.2,
@@ -252,7 +312,10 @@ imageio 2.38.2, ffmpeg 8.0.1, edison-client 0.19.0.
   viewport glass at the flange face; +x the exhaust through the Lesker F0450XQF40 CF-to-KF40 adapter (34.8 mm bore
   assumed for its 1.5 in. tube, 49.5 mm long), with the outlet at its KF40 end. Gas volume 1.93 L.
 - **Mesh**: snappyHexMesh on a 4 mm background, refined to 1 mm at the inlet, coupon, carrier and tube tip, 2 mm in
-  the plume above the stage; 166,158 cells, max non-orthogonality 60°, checkMesh OK.
+  the plume above the stage; 166,158 cells, max non-orthogonality 60°, checkMesh OK. The mesh check (section 6) repeats
+  the case on a 6 mm background with the same refinement levels (81,002 cells). With 1 mm cells at the coupon the
+  0.5 mm coupon's side faces and the thermal boundary layer over it are resolved by only a few cells, which is why
+  the local near-wall numbers move most between the two meshes.
 - **Boundary conditions** (agent-set): inlet: the recipe's mass flow (1200 sccm BYU A) with a developed laminar
   profile at 315 K, the tube model's outlet temperature; coupon 1023 K (750 °C), carrier 993 K, heater button 1073 K
   falling linearly along the stem to the 303 K flange; the water-cooled cross, flanges, gate and top blank 303 K;
@@ -312,7 +375,16 @@ furnace's wall profile beyond MTI's chart for the tube, and the stage's geometry
 
 **Cell**
 
-CELL_UNC
+| Source | Size | How it was estimated |
+|---|---|---|
+| Mesh | within 1.5 % for the heat from the hot stage to the gas, the gas's age at the coupon and the cell's mean age; 7 % for the hot-exposure times (0.099 against 0.106 s above 600 °C); 10 % for the window's hot-contact fraction (0.74 against 0.67); 16 % for the coupon's top-face heat flux (film coefficient 17 against 21 W/m²K), which moves the coupon's range by 5 K (167 against 172 K; best stage option 9 against 11 K); up to 47 K for local gas temperatures in the first cells above the coupon and in the flapping plume. The differences include the statistical noise of two 3 s averages; `cell3d/out/cell_checks.json` | the same case on a 6 mm background mesh (same refinement levels, so 1.5 mm at the coupon instead of 1 mm; 81,002 cells) against the 4 mm one (166,158 cells) |
+| Time step | CO_ROW | restart at t = 6 s with the Courant limit halved (2.5), averaged over 1.5 s, against the baseline's 3 s average at a limit of 5 |
+| Finite averaging window | coupon heat flux ±3.6 % (13.4 ± 0.5 kW/m² over the whole coupon patch, one standard error), exhaust ±0.5 K, gas temperatures at the 13 probes ±1 to 29 K (largest in the flapping plume) | six 0.5 s batch means over t = 3 to 6 s; the window's two halves agree within 0.6 % (coupon) and 1.2 K (exhaust) |
+| Tracers on the time-mean flow (model form) | the fluctuations' transport is left out: mixing into the viewport arm and the early part of the step response are understated; the stirred-tank tail of the step response (set by the 77 s hold-up, which is exact) and the conclusions on REQ-304 and the purge do not depend on it | by construction; a time-accurate tracer in the transient run would remove it but needs about 300 s of flow time (days on the runner) |
+| Exhaust boundary (model form) | the time-mean flow crosses the exhaust face both ways (4.5 times the net flow) and the returning gas is given zero tube gas, zero age and no hot contact; this dilutes the adapter's last 25 mm and puts 0.4 % returned gas in the cross (window `s` 0.996 with no purge) | per-face fluxes on the exhaust; the age balance closes (13.7 s on the outflowing faces, the hold-up over the outflow) |
+| Boundary temperatures (model form) | heater button 800 °C in the CFD, while the coupon model needs about 924 °C with the stage as drawn; a hotter button drives the plume about 8 % faster (velocity as the square root of the temperature difference), which shortens ages and switching times by about as much and leaves the purge and hot-contact fractions of a well-mixed cell nearly unchanged. Walls 30 °C, window 50 °C; Run 1's coarse model at a 950 °C button has the viewport glass at 46 to 90 °C, the cross at 29 to 112 °C and the tube tip up to 250 °C | Run 1's `simulation/thermal-fea/out/cell/coarse/h2ar60_950_bare.json`; scaling |
+| Gas properties and chemistry | as for the tube; the composition is frozen, and the heat of reaction is not fed back | Run 3 computes the chemistry on these fields |
+
 
 
 ## 7. Coupon temperature model
@@ -354,6 +426,13 @@ with an 800 °C button, while the model needs about 924 °C. Convection is 30 K 
   within 0.01 up to 1.5τ (first arrival at 0.46τ against 0.5τ).
 - **Taylor-Aris dispersion**: with molecular diffusivity 1.75 cm²/s, the variance growth of the tracer between two
   planes against D_eff = D + U²R²/(48D): OpenFOAM -3.6 %, random walk -2.0 %.
+- **Conservation checks in the cell**: the heat the hot surfaces give the gas (112 W) matches what the cooled walls
+  take plus the exhaust's enthalpy rise within 0.1 W; the feed tracer leaves through the exhaust at 0.99995 of its
+  inflow with no purge, and the tube-gas and purge-gas balance closes within 2.4 % with the 200 sccm purge; the
+  mean age on the exhaust's outflowing faces (13.7 s) equals the cell's hold-up over the outflow, as it must for a
+  steady flow with returning gas of zero age.
+- **3D against axisymmetric**: the 3D tube without gravity reproduces the axisymmetric conjugate model within 0.2 %
+  in the time within 25 K and 0.1 K at the outlet (section 1.2).
 - **Published data used as checks** (`literature/survey-reactor.md` section 5): the digitized MTI profile is the
   furnace boundary condition; Kuvshinov et al. 2021 measured 205 °C at the outlet of a 46 mm tube 100 mm outside an
   1100 °C furnace at 0.5 SLPM H2 and Plata (thesis 2009) found the walls of a cold-wall tube below 70 °C a few

@@ -463,6 +463,22 @@ functions
         sch.write_text(sch_orig)
         sol.write_text(sol_orig)
         cd.write_text(cd_orig)
+    # keep each time step's output apart (post_cell.step_summary merges postProcessing_step_dt*)
+    tag = f"step_dt{dt:g}"
+    dst = case / f"postProcessing_{tag}"
+    if dst.exists():
+        shutil.rmtree(dst)
+    dst.mkdir()
+    for d in list((case / "postProcessing").glob("step*")):
+        shutil.move(str(d), str(dst / d.name))
+    if (case / "log.step").exists():
+        (case / "log.step").replace(case / f"log.{tag}")
+    tdir = case / f"{t_end:g}"
+    if tdir.exists():
+        tdst = case / f"time_{t_end:g}_{tag}"
+        if tdst.exists():
+            shutil.rmtree(tdst)
+        tdir.rename(tdst)
 
 
 def transient(case: Path, from_time: str, t_end: float, t_avg: float, purge: float | None = None,

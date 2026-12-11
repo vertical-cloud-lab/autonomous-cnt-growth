@@ -243,6 +243,8 @@ def hot_exposure(case: Path) -> dict:
     tt = tracer_time(case)
     mt = "1000" if (case / "1000" / "T").exists() else tt
     T = F.read_internal_scalar(case / mt / "T")
+    if not (case / "0" / "Vc").exists():
+        F.run(case, "foamPostProcess -func writeCellVolumes -time 0", log="Vc")
     V = F.read_internal_scalar(case / "0" / "Vc")
     p = F.read_internal_scalar(case / mt / "p")
     rho = p * meta["W"] * 1e-3 / (8.314462618 * T)
@@ -350,7 +352,7 @@ def lines_for_run3(case: Path) -> Path | None:
                  f"the coupon top (z = {Z_SUB:.2f} mm) at the coupon center (x = 0, y = {SY0:g} mm); surf = 1 mm above "
                  "the coupon along x through its center. Cell frame: origin at the cross center, +x downstream, +z up. "
                  "s_feed: fraction of gas that came in through the tube (1 - purge fraction); hz: fraction of gas that "
-                 "has touched the substrate, carrier or heater (diffusive contact tracer, Sc = 1); age_s: mean time "
+                 "has touched the substrate, carrier or heater (diffusive contact tracer, Sc = 1.05); age_s: mean time "
                  "since the gas entered the cell.\n")
         fh.write("line,x_mm,y_mm,z_mm,d_mm,T_K,Ux_m_s,Uy_m_s,Uz_m_s,s_feed,hz,age_s\n")
         for r in rows:
