@@ -221,6 +221,9 @@ def main() -> int:
         "63.4 % after unloading from the plateau, 57.9 and 39.8 % after densification). Run 9 took the",
         "plateau values; Run 10's `recovery_fraction` holds the post-densification values, and its notes",
         "give both. Neither is an error, but a user comparing the two files should know which is which.",
+        "Run 6's `simulation/forest-mechanics/literature/calibration-data.csv` (rows Pathak2013density) gives",
+        "the same Pathak 2013 numbers: 9.11 MPa (6.4-11.8), 20 rising to 31 MPa, 0.15-0.3 MPa, and recovery",
+        "63.4 / 39.8 % (edge) and 65.6 / 57.9 % (interior), before / after densification.",
         "",
     ]
     OUT.write_text("\n".join(text), encoding="utf-8")
