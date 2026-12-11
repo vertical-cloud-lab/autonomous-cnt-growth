@@ -42,7 +42,7 @@ was written (other runs of the wave may propose the same ids; the integration pa
 | Id | Record | Supersedes | Evidence |
 |---|---|---|---|
 | DEC-608 | Termination models: fit height and areal mass jointly with the six hypotheses of `termination/models.py`; the stretched exponential stays the default for mass-type data (absorbance), and an abrupt stop (M1s) must be allowed for height data. Options: stretched exponential only (DEC-602); single lifetime; the six-model set. Why: Einarsson's curves are absorbance, which tracks areal mass, where M2 and M4 give the same stretched form (identity checked); the direct height curves of Vinten 2010 and Meshot 2020 stop abruptly (M1s ahead of the stretched form by ΔAICc 27 and 35 for Vinten and Meshot Fe). Traces to SQ-01, Q-S1. | DEC-602 | README 2.1 to 2.3, `out/termination/` |
-| DEC-609 | Mesoscale forest compression: near-critical Langevin damping, a rate-convergence round (phase 1) before production with each height's series measured on its own (200 nm tubes came in at 0.77 times the L² prediction from 100 nm; 16-tube seed spread up to 32 %, so phase 1 repeats two tasks with a second seed), and the mean stress over 1 to 2 % strain reported beside the peak. Options: the plan's 10 ps damping and 6 to 8 ns loading; quasi-static minimization (stalls). Traces to SQ-04, Q-S2. | | `out/forest/rate_series.json` |
+| DEC-609 | Mesoscale forest compression: near-critical Langevin damping, a rate-convergence round (phase 1) before production with each height's series measured on its own (200 nm tubes came in at 0.77 times the L² prediction from 100 nm; 16-tube seed spread 5 to 45 %, so phase 1 repeats two tasks with a second seed), and the mean stress over 1 to 2 % strain reported beside the peak. Options: the plan's 10 ps damping and 6 to 8 ns loading; quasi-static minimization (stalls). Traces to SQ-04, Q-S2. | | `out/forest/rate_series.json` |
 | DEC-610 | Drop waviness as a production-grid parameter until a builder holds it (binned harmonic rest angles or grown-in shapes). Why: `angle_style mesocnt` has no natural curvature (V5), so wavy tubes straighten in about a nanosecond at near-critical damping. | | `out/validation/validation.json` (V5) |
 | DEC-611 | Run LAMMPS `mesocnt` only with run 9's three-hunk patch to `angle_mesocnt.cpp`. Why: stock bending forces are not the gradient of the energy near straight (cantilever 44 times too stiff, columns 5 to 7 times). | | `lammps-patch/`, V2 and V3 |
 | RISK-403 (existing; add to its consequence) | "The fallback (weigh before and after growth) gives one mass per run, which M1s matches for any value through its free initial density, so it cannot separate a collective from a synchronous stop (run 9, README 2.3). A series of interrupted growths can, at 4 to 7 runs per curve (Li 2016)." | | README 2.2, 2.3 |
@@ -95,16 +95,17 @@ force prefactor, `read_restart` angle units, `single()`). If Sterling wants to s
   right punch, REQ-501's 1 N covers 20 of 22 measured as-grown forests; at the sweep's rate, forest stress
   scales linearly with tube density to 2 % strain and as n_A^1.2 at 10 % (seed spread 1 to 8 %); 200 nm
   tubes kink at slow rates and came in at 0.77 times a prediction scaled from 100 nm (written before
-  the run), but a second seed moved a 16-tube forest's mean by 32 % (and kinked where the first did not),
-  so the test is inconclusive; phase 1 now measures each height on 256 tubes, with a second seed, and
+  the run), but second seeds moved 16-tube forests' mean stress by 5 to 45 % (the 100 nm one kinked
+  where the first did not), so the test is inconclusive; phase 1 now measures each height on 256 tubes, with a second seed, and
   extends the 200 nm series.
 - **Decided (working):** forests loaded by damped dynamics (minimizers stall on `mesocnt`); most of the
-  sweep's slow, seed, size and temperature runs skipped for a rate test (two second seeds run at the end);
-  waviness dropped from the production grid (`agent-proposed`, HANDOFF.md).
+  sweep's slow, seed, size and temperature runs skipped for a rate test (two sweep and three rate-case
+  second seeds run at the end, the slowest stopped for time); waviness dropped from the production grid
+  (`agent-proposed`, HANDOFF.md).
 - **Unsure / blocked:** Edison refused the key (403); ACS, AIP, RSC, Wiley and ScienceDirect full text
   blocked or behind a captcha (not solved); no quasi-static number for 200 nm tubes on a runner (an
   exact three-point fit gives about 0.013 MPa, untested).
 - **Next:** Sterling hands `simulation/orc/mesocnt-forest/` phase 1 to a byu-vcl ORC run; Sterling and
   Rob decide the REQ-404 basis and the REQ-501/504 punch rule.
-- **Time:** agent about 4.5 h (05:21 to about 09:45 UTC) on literature, validation, simulation and writing; person hands-on 0 h.
+- **Time:** agent about 5.4 h (05:21 to about 10:45 UTC) on literature, validation, simulation and writing; person hands-on 0 h.
 ```

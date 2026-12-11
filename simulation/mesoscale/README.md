@@ -1,6 +1,6 @@
 # Run 9: mesoscale forest mechanics and population growth-termination models
 
-**Status (2026-12-11):** simulation wave run 9 on PR 42, done on a 4-vCPU GitHub runner in about 4.5 h (05:21 to about 09:45 UTC).
+**Status (2026-12-11):** simulation wave run 9 on PR 42, done on a 4-vCPU GitHub runner in about 5.4 h (05:21 to about 10:45 UTC).
 Nothing here is validated on this instrument, which does not exist yet. Every figure is labeled
 "simulation", and the fitted curves are published data digitized here. Changes needed outside this
 folder are in [`HANDOFF.md`](HANDOFF.md).
@@ -173,8 +173,8 @@ from the (10,10) preset, R = 6.785 Å.
 in-situ punch cover (SQ-04, SQ-52, Q-S2; REQ-501, REQ-502, REQ-504)? **Answer from this run:** the
 loading a runner can afford is rate-dominated, so the forest numbers below are upper bounds. The rate
 test converged within one 100 nm forest (a held-out case within 0.04 %) but not for 200 nm tubes, which
-came in at 0.77 times a prediction scaled from 100 nm; a second seed moved a 16-tube forest's mean by up
-to 32 %, so that test is inconclusive at this size (4.1). This sets the supercomputer plan. The punch range comes
+came in at 0.77 times a prediction scaled from 100 nm; second seeds moved a 16-tube forest's mean
+stress by 5 to 45 %, so that test is inconclusive at this size (4.1). This sets the supercomputer plan. The punch range comes
 from published forests (4.3). Everything here is simulation and not validated.
 
 **Setup.** 6 × 6 (10,10) tubes, 200 nm tall, on a square grid with roots jittered by 15 % of the pitch;
@@ -210,6 +210,7 @@ damping 150 ps). Test on one 4 × 4 forest (pitch 200 Å, waviness 40 Å):
 | 100 nm, 64 ns | 100 | 150 | 64 ns to 2 % | 0.031 | 0.115 (no overshoot) | 0.1037 | n/a (unloading stopped) |
 | 100 nm, 16 ns, second seed | 100 | 150 | 16 ns to 2 % | 0.125 | 0.094 | 0.072 | 0.96 |
 | near-critical, 0.31 m/s, second seed | 200 | 600 | 12.8 ns to 2 % | 0.31 | 0.154 | 0.041 | n/a (load only) |
+| near-critical, 0.078 m/s, second seed | 200 | 600 | 51.2 ns to 2 %, stopped for time at 0.84 % | 0.078 | n/a | n/a (stopped before 2 %) | n/a (load only) |
 
 - At the sweep's speed, damping alone halves the peak (1.67 to 0.80 MPa) and cuts the mean over 1 to 2 %
   4.4 times; each fourfold slower punch then cuts the mean again (0.210, 0.127, 0.043 MPa at 5, 1.25 and
@@ -223,9 +224,9 @@ damping 150 ps). Test on one 4 × 4 forest (pitch 200 Å, waviness 40 Å):
   16 ns to 2 % is within 4 % of quasi-static and 64 ns within 1 %. The peak is a poor measure at slow
   rates: it becomes the stress at 2 % strain, 24 % above the peak extrapolation.
 - The quasi-static estimate for these 100 nm tubes, about 0.10 MPa over 1 to 2 % strain, is 0.6 times
-  the Euler load of free straight tubes (0.17 MPa); the second seed's 16 ns case gives 0.42 times. A guess at the difference: tubes still bent, and
-  tubes not yet touching the punch. Recovery rises to 0.91 at 16 ns: loaded slowly to 2 %, the forest
-  is nearly elastic.
+  the Euler load of free straight tubes (0.17 MPa). A guess at why it is below 1: tubes still bent, and
+  tubes not yet touching the punch. The second seed's 16 ns case gives 0.42 times (next bullets).
+  Recovery rises to 0.91 at 16 ns: loaded slowly to 2 %, the forest is nearly elastic.
 - L² test: if relaxation time grows as the height squared and stress as the free-tube Euler load
   (1/L²), a 200 nm case should match the 100 nm forest at the same loading time ÷ (height / 100 nm)²
   (third panel). The 200 nm cases sit 1.94 and 1.30 times above the 100 nm fit at scaled times of 0.8
@@ -238,23 +239,33 @@ damping 150 ps). Test on one 4 × 4 forest (pitch 200 Å, waviness 40 Å):
   seeds run afterward show that the band was too narrow for 16-tube forests (next bullet), so the test
   is inconclusive rather than failed.
 - Second seeds (new roots, phases and wavelengths; `seed_spread_second_over_first_minus_1` in
-  [`out/forest/rate_series.json`](out/forest/rate_series.json)): the 100 nm forest at 16 ns came in
-  32 % lower (0.072 against 0.107 MPa) and the 200 nm forest at 0.31 m/s 5 % lower (0.041 against
-  0.043). The 100 nm second seed kinked (0.12 kinked sites per tube, from 0.3 % strain) and the first
-  did not; both 200 nm seeds kinked, as did every near-critical 200 nm case (first kinks at 0.3 to
-  1.75 % strain, up to 1.9 sites per tube). Forests that kink carry less stress, and in a 16-tube
-  forest whether a few tubes kink moves the mean by up to a third. The L² miss (−23 %) is inside that
-  spread, so this forest size cannot test L²; the ±10 % band should have come from a seed spread,
-  which was measured only afterward. At a fixed 200 Å pitch a buckled 200 nm tube also swings its tip
-  twice as far as a 100 nm one ((4/π) L √ε for a clamped-free first mode: 255 against 127 Å at 1 %
-  strain), so contacts and kinks are likelier at 200 nm.
-- The 200 nm series (first seed) has not converged. An exact fit through its three slowest cases (1.25, 0.31 and
-  0.078 m/s; β = 0.96) puts the quasi-static mean near 0.013 MPa (0.30 times the Euler load) and a
+  [`out/forest/rate_series.json`](out/forest/rate_series.json)): the 100 nm forest at 16 ns came in 32 %
+  lower (0.072 against 0.107 MPa) and the 200 nm forest at 0.31 m/s 5 % lower (0.041 against 0.043). The
+  0.078 m/s second seed kinked from 0.14 % strain, slowed as kinks formed (24,000 steps a minute on two
+  ranks, against about 60,000 before) and was stopped for time at 0.84 % strain, just after a burst of
+  kinks (1.6 to 9.1 kinked sites per tube in one 0.1 % step, which took 21 minutes): over 0.5 to 0.84 %
+  its mean stress was 45 % below the first seed's (0.0108 against 0.0194 MPa), a matched window rather
+  than the 1 to 2 % mean. The 100 nm second seed kinked (0.12 kinked sites per tube, from 0.3 % strain)
+  and the first did not; every near-critical 200 nm case kinked, both seeds included (first kinks at
+  0.14 to 1.75 % strain; up to 1.9 sites per tube in the first seeds, 9.1 in the stopped one). Forests that kink carry less stress, and in a
+  16-tube forest whether a few tubes kink moves the mean by a third or more. The L² miss (−23 %) is
+  inside that spread, so this forest size cannot test L²; the ±10 % band should have come from a seed
+  spread, which was measured only afterward. At a fixed 200 Å pitch a buckled 200 nm tube also swings
+  its tip twice as far as a 100 nm one ((4/π) L √ε for a clamped-free first mode: 255 against 127 Å at 1
+  % strain), so contacts and kinks are likelier at 200 nm.
+- Post hoc, after the seeds (`post_hoc_seed_averaged` in the same file, not part of the committed
+  prediction): averaging the two 100 nm seeds lowers the L² prediction for the 0.31 m/s case to
+  0.0275 MPa, and the two 200 nm seeds there average 0.0419 MPa, 1.52 ± 0.30 times it (standard errors
+  from two seeds, indicative only). That assumes the second 100 nm forest has the first one's rate
+  dependence, which was not tested. The 0.078 m/s pair cannot be averaged, since its second seed
+  stopped before 2 %.
+- The 200 nm series (first seed) has not converged. An exact fit through its three slowest cases
+  (1.25, 0.31 and 0.078 m/s; β = 0.96) puts the quasi-static mean near 0.013 MPa (0.30 times the Euler load) and a
   10 % excess near 0.012 m/s (340 ns to 2 %), with no case left to test it; the 0.078 m/s case sits
   61 % above it. The peak's extrapolation through the three fastest cases missed the 0.078 m/s case by
   −75 %.
 - Consequence: runner-scale numbers for 200 nm forests are upper bounds, and a 16-tube forest's value
-  carries a realization spread of up to a third. The supercomputer plan's phase 1 measures each
+  carries a realization spread of a third or more. The supercomputer plan's phase 1 measures each
   height's series on 16 × 16 forests (256 tubes), extends the 200 nm series to 0.00625 m/s on 8 × 8
   forests and repeats two cases with a second seed to measure the spread at that size
   ([`../orc/mesocnt-forest/README.md`](../orc/mesocnt-forest/README.md)).
@@ -366,7 +377,7 @@ python plot_termination.py --out ../out/termination
 python animate_termination.py --out /tmp/termination_m2_m4.mp4  # 2 min; the video goes to YouTube
 cd ../mesocnt
 python validate_mesocnt.py --out ../out/validation              # V1 5 min; V2 to V5 about 1 h shared; --sections 5 reruns one
-python damping_test.py --lmp $LMP                               # 12 cases (three second seeds); the 64 ns (100 nm) and 0.078 m/s (200 nm) ones 50 to 90 min each
+python damping_test.py --lmp $LMP                               # 12 cases (three second seeds); the 64 ns (100 nm) and 0.078 m/s (200 nm) ones 50 to 90 min each; the 0.078 m/s second seed about 3.5 h on two ranks (run 9 stopped it for time at 0.84 %, then forest.py --analyze-only)
 python sweep.py --workers 4 --lmp $LMP                          # 9 forests run, 5 skipped (reasons in their JSONs); about 4 h, mostly the 100 Å pair
 python forest.py <the job's arguments> --work <its dir> --out <its json> --analyze-only   # finish a run that was cut
 python analyze_forest.py --out ../out/forest                    # summary, rate series, punch tables, figures
@@ -386,7 +397,8 @@ committed); each refuses a file whose SHA-256 differs from the one it was writte
   supercomputer's phase 1.
 - Runner forests are small (16 or 36 tubes, 100 or 200 nm tall, 10 K): second seeds of the 36-tube
   forests at 300 Å pitch put the spread at 1 to 8 % in the stresses and 7 to 12 % in recovery; of the
-  16-tube rate cases, at 5 % (200 nm) and 32 % (100 nm, where only one seed kinked). No size or
+  16-tube rate cases, at 5 % (200 nm, 0.31 m/s), 32 % (100 nm, where only one seed kinked) and 45 %
+  (200 nm, 0.078 m/s, over 0.5 to 0.84 % strain, the second seed stopped for time). No size or
   temperature check was run (they move to phase 2).
 - (10,10) single-wall tubes only (the one tabulated `mesocnt` potential); measured forests are 5 to
   30 nm multiwall tubes, with 10² to 10⁴ times the bending stiffness per tube.

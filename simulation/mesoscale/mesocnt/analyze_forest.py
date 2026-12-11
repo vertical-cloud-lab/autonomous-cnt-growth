@@ -227,6 +227,13 @@ def rate_series(out: Path):
         i = r["inputs"]
         q = measures(r)
         v = r["H0_A"] * i["max_strain"] / (i["load_ns"] / i.get("rate_factor", 1.0) * 1e3)  # A/ps
+        emax = float(max(r["load"]["strain"])) if r["load"]["strain"] else 0.0
+        if emax < 0.018:  # stopped short of 2 % (complete runs reach 1.89 to 1.94 % in their last bin): no 1 to 2 %
+            # mean; kept only for the matched-window seed spread
+            rows.append({"name": nm, "seed": i["seed"], "height_A": i["height"], "damp_ps": i["damp_ps"],
+                         "load_ns": i["load_ns"], "max_strain": i["max_strain"], "speed_A_per_ps": v,
+                         "speed_m_per_s": v * 100.0, "partial_stopped_at_strain": emax})
+            continue
         rows.append({"name": nm, "seed": i["seed"], "height_A": i["height"], "damp_ps": i["damp_ps"], "load_ns": i["load_ns"],
                      "max_strain": i["max_strain"], "speed_A_per_ps": v, "speed_m_per_s": v * 100.0,
                      "strain_rate_per_s": r["strain_rate_per_s"], "peak_stress_MPa": q["peak_stress_MPa"],
@@ -242,7 +249,18 @@ def rate_series(out: Path):
         if x["seed"] != 1:
             b = next((y for y in rows if y["seed"] == 1 and y["height_A"] == x["height_A"] and y["damp_ps"] == x["damp_ps"]
                       and abs(y["load_ns"] / x["load_ns"] - 1) < 1e-6 and y["max_strain"] == x["max_strain"]), None)
-            if b:
+            if b and "partial_stopped_at_strain" in x:
+                # stopped early: compare both seeds' mean stress over 0.5 % to the strain the stopped run reached
+                lo, hi = 0.005, x["partial_stopped_at_strain"]
+
+                def wmean(nm):
+                    rr = runs[nm]["load"]
+                    return float(np.mean([s_ for e_, s_ in zip(rr["strain"], rr["stress_MPa"]) if lo <= e_ <= hi]))
+                sp[f"{x['name']} vs {b['name']}"] = {
+                    "window_strain": [lo, hi], "mean_stress_window_MPa": [wmean(x["name"]), wmean(b["name"])],
+                    "mean_stress_window": wmean(x["name"]) / wmean(b["name"]) - 1,
+                    "note": "second seed stopped for time before 2 % strain; matched window, not the 1 to 2 % mean"}
+            elif b:
                 sp[f"{x['name']} vs {b['name']}"] = {q: x[q] / b[q] - 1 for q in ("peak_stress_MPa", "mean_stress_1_2pct_MPa")}
     res["seed_spread_second_over_first_minus_1"] = sp
     rows_all, rows = rows, [x for x in rows if x["seed"] == 1]
@@ -331,18 +349,49 @@ def rate_series(out: Path):
         res["l2_test_200nm_from_100nm_fit"] = {
             "fit_used": "100 nm four-point least squares" if "dof" in g else "100 nm three-point exact fit",
             "predicted_quasi_static_200nm_MPa": q * E2 / E1 if E2 else None, "cases": L2}
+        # Post hoc, after the second seeds (not part of the prediction committed before the 0.078 m/s result):
+        # scale each prediction by the 100 nm seeds' mean over seed 1 at 16 ns (assumes seed 2 has seed 1's rate
+        # dependence, untested) and compare with the mean of the 200 nm seeds at that speed. With two seeds the
+        # standard error of a mean is |a - b| / 2 (one degree of freedom), so the band below is indicative only.
+        def pair(nm):
+            a1 = next((x for x in rows_all if x["name"] == nm), None)
+            a2 = next((x for x in rows_all if x["name"] == nm + "_s2"), None)
+            if not (a1 and a2) or "partial_stopped_at_strain" in a2:
+                return None
+            m1, m2 = a1["mean_stress_1_2pct_MPa"], a2["mean_stress_1_2pct_MPa"]
+            return a1, (m1 + m2) / 2, abs(m1 - m2) / 2
+        p100 = pair("h1000_damp150_t16")
+        if p100:
+            f100 = p100[1] / p100[0]["mean_stress_1_2pct_MPa"]
+            rel100 = p100[2] / p100[1]
+            post = []
+            for c in L2:
+                p200 = pair(c["case"])
+                if not p200:
+                    continue
+                pr = c["predicted_mean_1_2pct_MPa"] * f100
+                ratio = p200[1] / pr
+                post.append({"case": c["case"], "speed_m_per_s": c["speed_m_per_s"],
+                             "predicted_from_100nm_seed_mean_MPa": pr, "measured_200nm_seed_mean_MPa": p200[1],
+                             "measured_200nm_seed_se_MPa": p200[2], "measured_over_predicted": ratio,
+                             "measured_over_predicted_se": ratio * float(np.hypot(rel100, p200[2] / p200[1]))})
+            res["l2_test_200nm_from_100nm_fit"]["post_hoc_seed_averaged"] = {
+                "note": "computed after the second seeds; the prediction committed before the result is 'cases'",
+                "factor_100nm_seed_mean_over_seed1_at_16ns": f100, "relative_se_100nm": rel100, "cases": post}
     (out / "rate_series.json").write_text(json.dumps(res, indent=1, default=float))
     fig, axs = plt.subplots(1, 3, figsize=(15, 4.6))
     cols = {"damp10_rate1": "#ec4647", "damp600_rate1": "#f47230", "damp600_rate0.25": "#257de0",
             "damp600_v0.31_2pct": "#00b894", "damp600_v0.078_2pct": "#6a4ce2",
             "h1000_damp150_t1": "#f47230", "h1000_damp150_t4": "#00b894", "h1000_damp150_t16": "#257de0",
-            "h1000_damp150_t64": "#6a4ce2", "h1000_damp150_t16_s2": "#9ec5f5", "damp600_v0.31_2pct_s2": "#8fdcc9"}
+            "h1000_damp150_t64": "#6a4ce2", "h1000_damp150_t16_s2": "#9ec5f5", "damp600_v0.31_2pct_s2": "#8fdcc9",
+            "damp600_v0.078_2pct_s2": "#b3a5f0"}
     labs = {"damp10_rate1": "10 ps damping, sweep rate (2 ns to 5 %)", "damp600_rate1": "600 ps, sweep rate",
             "damp600_rate0.25": "600 ps, quarter rate (run stopped at 3.2 %)",
             "damp600_v0.31_2pct": "600 ps, 0.31 m/s (12.8 ns to 2 %)", "damp600_v0.078_2pct": "600 ps, 0.078 m/s (51 ns to 2 %)",
             "h1000_damp150_t1": "1 ns to 2 %", "h1000_damp150_t4": "4 ns to 2 %", "h1000_damp150_t16": "16 ns to 2 %",
             "h1000_damp150_t64": "64 ns to 2 %", "h1000_damp150_t16_s2": "16 ns to 2 %, seed 2",
-            "damp600_v0.31_2pct_s2": "600 ps, 0.31 m/s, seed 2"}
+            "damp600_v0.31_2pct_s2": "600 ps, 0.31 m/s, seed 2",
+            "damp600_v0.078_2pct_s2": "600 ps, 0.078 m/s, seed 2 (stopped for time)"}
     for k, (ax, H) in enumerate(((axs[0], 2000.0), (axs[1], 1000.0))):
         for nm, r in sorted(runs.items(), key=lambda kv: (kv[1]["inputs"]["damp_ps"], kv[1]["inputs"]["load_ns"]
                                                           / kv[1]["inputs"]["max_strain"])):
@@ -352,11 +401,15 @@ def rate_series(out: Path):
             ax.plot(r["unload"]["strain"], r["unload"]["stress_MPa"], color=cols.get(nm, MUTED), lw=0.8, ls="--")
             eu = euler(r)
         ax.axhline(eu, color=MUTED, lw=1, ls=":")
-        ax.text(ax.get_xlim()[1] * 0.98 if k else 0.049, eu * 1.04, "Euler load of free tubes", ha="right", fontsize=7.5, color=MUTED)
+        if H == 2000.0:  # log scale: the slow cases and their second seeds sit 10 to 100 times below the sweep's peak
+            ax.set_yscale("log")
+            ax.set_ylim(0.005, 20)
+        ax.text(ax.get_xlim()[1] * 0.98 if k else 0.049, eu * (1.04 if k else 1.15), "Euler load of free tubes", ha="right",
+                fontsize=7.5, color=MUTED)
         ax.set_title(("200 nm tubes: damping and rate" if H == 2000.0 else "100 nm tubes, critical damping (150 ps): rate")
                      + "\nload solid, unload dashed; 4 × 4 forest, pitch 200 Å", fontsize=9.2, loc="left")
         ax.set_xlabel("engineering strain", fontsize=8.5)
-        ax.set_ylabel("punch stress (MPa)", fontsize=8.5)
+        ax.set_ylabel("punch stress (MPa" + (", log scale)" if H == 2000.0 else ")"), fontsize=8.5)
         style(ax)
         ax.legend(fontsize=7.5, frameon=False, loc="upper right")
     ax = axs[2]
@@ -392,7 +445,7 @@ def rate_series(out: Path):
                     (c2["scaled_time_to_2pct_ns"], e2), xytext=(-12, -3), textcoords="offset points", fontsize=7.5,
                     color="#f47230", ha="right", va="top")
     for x in rows_all:
-        if x["seed"] != 1:
+        if x["seed"] != 1 and "partial_stopped_at_strain" not in x:
             sc = (x["height_A"] / 1000.0) ** 2
             c = "#257de0" if x["height_A"] == 1000.0 else "#f47230"
             ax.plot([0.02 * x["height_A"] / x["speed_A_per_ps"] / 1e3 / sc], [x["mean_stress_1_2pct_MPa"] / x["euler_stress_MPa"]],

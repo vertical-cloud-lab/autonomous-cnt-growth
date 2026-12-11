@@ -38,8 +38,8 @@ The peak is a poor measure at slow rates: the overshoot disappears and it become
 The 200 nm tubes kinked at every slow rate and did not follow the 100 nm curve scaled by height squared:
 1.9 and 1.3 times above it at 1.25 and 0.31 m/s, then 0.77 times at 0.078 m/s, against a prediction
 written before that run (0.027 MPa ± 10 %, measured 0.021). Second seeds then moved a 16-tube forest's
-mean by up to 32 % (100 nm at 16 ns; that seed kinked and the first did not), more than the miss, so the
-test was inconclusive at that size. So each height needs its own series on 256 tubes, with a second seed, and the 200 nm one was not converged at 0.078 m/s (51 ns to 2 %): an exact
+mean stress by 5 to 45 % (32 % for 100 nm at 16 ns, where only the second seed kinked), as much as the
+miss, so the test was inconclusive at that size. So each height needs its own series on 256 tubes, with a second seed, and the 200 nm one was not converged at 0.078 m/s (51 ns to 2 %): an exact
 fit through its three slowest cases puts the quasi-static mean near 0.013 MPa and a 10 % excess near
 0.012 m/s, with no case held out to test it. The old plan (1 µm forests, 20 ns per load) would have been rate-dominated, so phase 1 measures the convergence on
 the production forest size before phase 2 spends the bulk of the hours.

@@ -18,7 +18,7 @@
 #     (3-5: 0.8, 0.2 and 0.05 m/s); task 6 repeats task 1 with a 20 fs timestep and an NVE check (would
 #     halve the cost of phase 2). Tasks 7-8: 8 x 8 forests at 200 nm, 200 and 800 ns (0.025 and 0.00625
 #     m/s), because the runner's 200 nm series was not converged at 0.078 m/s. Tasks 9-10 repeat tasks 2
-#     and 5 with seed 102 (the runner's 16-tube forests differed by up to 32 % between seeds). About 270
+#     and 5 with seed 102 (the runner's 16-tube forests differed by 5 to 45 % between seeds). About 270
 #     core-hours at the runner's speed (tasks 2 and 9 about 2.2 h each, task 8 about 3 h); kinks slowed the
 #     runner's slowest 200 nm case fourfold, so allow about 1,100.
 #   PHASE=2 (tasks 0-13): production at 200 nm, 600 ps damping, 10 % strain in LOAD_NS (default 200 ns,

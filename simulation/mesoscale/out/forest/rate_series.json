@@ -69,6 +69,17 @@
    "euler_stress_MPa": 0.043057593233707926
   },
   {
+   "name": "damp600_v0.078_2pct_s2",
+   "seed": 2,
+   "height_A": 2000.0,
+   "damp_ps": 600.0,
+   "load_ns": 51.2,
+   "max_strain": 0.02,
+   "speed_A_per_ps": 0.00078008140392475,
+   "speed_m_per_s": 0.078008140392475,
+   "partial_stopped_at_strain": 0.00838
+  },
+  {
    "name": "damp600_v0.31_2pct",
    "seed": 1,
    "height_A": 2000.0,
@@ -189,6 +200,18 @@
   }
  ],
  "seed_spread_second_over_first_minus_1": {
+  "damp600_v0.078_2pct_s2 vs damp600_v0.078_2pct": {
+   "window_strain": [
+    0.005,
+    0.00838
+   ],
+   "mean_stress_window_MPa": [
+    0.010785000000000001,
+    0.0194425
+   ],
+   "mean_stress_window": -0.44528738588144523,
+   "note": "second seed stopped for time before 2 % strain; matched window, not the 1 to 2 % mean"
+  },
   "damp600_v0.31_2pct_s2 vs damp600_v0.31_2pct": {
    "peak_stress_MPa": -0.07416081186572987,
    "mean_stress_1_2pct_MPa": -0.045832166526649676
@@ -374,6 +397,22 @@
     "measured_over_predicted": 0.7694117371677911,
     "inside_100nm_speed_range": true
    }
-  ]
+  ],
+  "post_hoc_seed_averaged": {
+   "note": "computed after the second seeds; the prediction committed before the result is 'cases'",
+   "factor_100nm_seed_mean_over_seed1_at_16ns": 0.8381847953216374,
+   "relative_se_100nm": 0.19305433071745126,
+   "cases": [
+    {
+     "case": "damp600_v0.31_2pct",
+     "speed_m_per_s": 0.31255924307355626,
+     "predicted_from_100nm_seed_mean_MPa": 0.02752815336752084,
+     "measured_200nm_seed_mean_MPa": 0.04187,
+     "measured_200nm_seed_se_MPa": 0.0009819999999999968,
+     "measured_over_predicted": 1.5209883293297988,
+     "measured_over_predicted_se": 0.2957923198396775
+    }
+   ]
+  }
  }
 }
