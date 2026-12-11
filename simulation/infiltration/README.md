@@ -115,6 +115,12 @@ stated otherwise. Ranges are 5 to 95 % of a 1000-sample Monte Carlo over every u
      line with Song. That is below the straight parallel-tube limit (0.54), so the active-site density probably lies
      between the two. Either way, BYU's data lean toward a tortuosity at or below 1. The Monte Carlo keeps 0.54 to 4.4
      until the instrument measures the forest's diffusivity (item 6).
+   - Stano 2014's alumina ALD into 1.5 mm arrays of 43 nm tubes ([`out/stano_check.md`](out/stano_check.md)) agrees with
+     the model's Knudsen transport in kind and in order of magnitude but cannot pin the tortuosity. From one face the
+     nominal 0.2 s TMA dose reaches 8 to 124 µm of the 1.5 mm, so the deposit is top-heavy, and two-sided with both
+     faces open, as Stano found. Coating the freed array uniformly by diffusion alone would need at least 36 times the
+     largest nominal dose, so the uniform coat Stano got with the array turned parallel to the flow points to gas
+     flowing through it. The TMA partial pressure and a depth profile in numbers are not reported.
    - The Monte Carlo now samples 0.54 (Ofori and Sotirchos's straight parallel fibers) to 4.4, log-uniform. Tortuosity is
      the input that matters most to the fill (rank correlation -0.69 with the preheater off).
    - At the central inputs, 900 C, the fill when the top seals is:
@@ -250,6 +256,8 @@ experiment that tests the scaling (Results, item 3).
 | Hutchison 2010, Si LPCVD into BYU forests: "only the top 20 µm or so" without holes; filled top to bottom with 3 µm holes | reproduced with a hexagonal 500 nm array: solid (porosity 0.1) to 5 to 11 µm and to 13 to 27 µm at porosity 0.2, and holes at 5 to 5.8 µm pitch fill to 0.7 to 2 % porosity. At 600 nm, or with random tubes, the top never seals in 156 min and the holes leave 20 % porosity, so this case constrains the arrangement as much as the transport | `out/validate_published.md` V1 |
 | Devlin 1990, CH4 CVI of fiber bundles weighed in situ | Currier closed form within 0.5 %; refit Ea 363 kJ/mol (paper 364) | V2 |
 | Song 2011, Si depth profile in a 400 µm BYU forest | 1.0 to 1.2 nm RMS at 150 nm spacing, no transport fitting | V3; `out/fig_validation.png` |
+| Sharp front of a saturating precursor (ALD) in one 256 nm, 1.5 mm pore against Gordon et al. 2003 (DOI 10.1002/cvde.200390005) | equal to Gordon's leading term to 1e-6; his full expression is 1.0005 times it | `out/stano_check.md` |
+| Stano 2014, alumina ALD into 1.5 mm arrays of 43 nm tubes: top-heavy on the substrate, two-sided when freed, uniform only with the array turned to the flow; 24 wt% after 100 cycles | nominal dose reaches 8 to 124 µm from one face (top-heavy and two-sided, as found); diffusion alone needs 36 times the largest nominal dose to coat uniformly, so the uniform case points to flow through the array; the uptake implies 141 to 549 µm, deeper than the nominal dose gives; no tortuosity fit | `out/stano_check.md` |
 | BYU beams, data the fit did not use (250, 300 µm; three H2 flows) | RMS 100 to 270 kg/m3, bias -32 to +57 | `out/calibrate_byu.md` |
 | Wood 2011, REQ-312's Ar + C2H4 recipe in BYU's furnace, 200 µm beams (not used in the fit): capped by 30 min at 900 C; no cap after 120 min at 800 C | model (hot-wall, same recipe, 72 to 457 µm, central inputs) seals at 12 to 13 min at 900 C and 139 to 141 min at 800 C: consistent, with a small margin at 800 C | `out/maps.json`; Run 10's `wood2011_ar_c2h4_infiltration_mechanics.csv` |
 | Fazio 2012, same recipe family, 900 C: "not completely filled", voids fairly uniform | model fill when the top seals 0.77 to 0.79 (100 to 220 µm): consistent with incomplete filling | `out/maps.json` |
@@ -290,6 +298,7 @@ bash run_all.sh            # every step below in order, about 55 min on the 4-vC
 | fill map at tortuosity 0.54, 1 and 4.4 | `python map_tortuosity.py` | 2 min | `out/map_tortuosity.*`, `out/fig_map_tortuosity.png` |
 | reference cases under each precursor calibration | `python alt_precursor.py` | seconds | `out/alt_precursor.*` |
 | C2H4 Thiele modulus through the fill | `python thiele_history.py` | seconds | `out/thiele_history.*` |
+| Stano 2014 ALD check | `python stano_check.py` | under a second | `out/stano_check.*` |
 | validation figure | `python fig_validation.py` | seconds | `out/fig_validation.png` |
 | animation | `python animate.py` | 2 min | `out/infiltration_animation.mp4` |
 
