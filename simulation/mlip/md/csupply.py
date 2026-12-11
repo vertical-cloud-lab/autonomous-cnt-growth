@@ -1,0 +1,95 @@
+"""Carbon supply against carbon uptake on an Fe55 particle: when does carbon encapsulate it?
+
+    ~/mlenv/deepmd/bin/python -I csupply.py --model deepcnt-22 --T 1100 --interval-ps 4 --total-ps 160
+
+In the spirit of Hedman et al. (2024), carbon is fed to the particle at a fixed rate instead of
+simulating the precursor chemistry: every --interval-ps a C atom appears 1.9 A outside a random Fe
+surface atom (where a decomposed C2H4 would leave it). The feed rate k = 1/interval is the knob: it
+stands for the carbon supply (precursor flux times sticking and decomposition), and diffusion into
+the particle and C-C bonding on its surface compete for each atom. Langevin MD, 2 fs (no hydrogen).
+
+Per frame (every 1 ps) it records how the carbon is distributed (md_tools.carbon_state): dissolved,
+surface monomers, C-C bonded, in networks of 5 or more, and the fraction of Fe surface atoms touched
+by networked carbon (rising to 1 means encapsulation). Writes out/csupply_<model>_T<T>_k<k>.json and
+an .extxyz with a frame every 4 ps.
+
+The rates reachable in hundreds of picoseconds (k = 0.1 to 1 per ps) are 10^5 to 10^7 times the
+experimental carbon flux per particle, so read trends (how the partition shifts with k and T), not
+absolute times. The production version on GPUs (../orc/) runs k down to 0.5 per ns, Hedman's rate.
+"""
+import argparse
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+from ase import Atoms
+from ase.io import write
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / "bench"))
+from calculators import get_calc  # noqa: E402
+from md_tools import carbon_state, dump_json, fe55_c, langevin, langevin_keep  # noqa: E402
+from ase import units
+
+
+def add_carbon(at, rng, T):
+    sym = np.array(at.get_chemical_symbols())
+    fe = np.where(sym == "Fe")[0]
+    com = at.positions[fe].mean(axis=0)
+    r = np.linalg.norm(at.positions[fe] - com, axis=1)
+    surf = fe[r > np.percentile(r, 60)]
+    for _ in range(200):
+        f = rng.choice(surf)
+        u = at.positions[f] - com; u /= np.linalg.norm(u)
+        u = u + 0.3 * rng.normal(size=3); u /= np.linalg.norm(u)
+        p = at.positions[f] + 1.9 * u
+        d = np.linalg.norm(at.positions - p, axis=1)
+        if d.min() > 1.55:
+            v = rng.normal(scale=np.sqrt(units.kB * T / 12.011), size=3)  # thermal velocity, ASE units
+            at += Atoms("C", positions=[p], momenta=[12.011 * v])
+            return True
+    return False
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--T", type=float, default=1100)
+    ap.add_argument("--interval-ps", type=float, default=4.0)
+    ap.add_argument("--total-ps", type=float, default=160)
+    ap.add_argument("--nc0", type=int, default=0, help="carbon dissolved at the start")
+    ap.add_argument("--dt", type=float, default=2.0)
+    ap.add_argument("--seed", type=int, default=0)
+    a = ap.parse_args()
+    out = HERE / "out"; out.mkdir(exist_ok=True)
+    k = 1 / a.interval_ps
+    tag = f"csupply_{a.model}_T{a.T:.0f}_k{k:.3g}_s{a.seed}"
+    rng = np.random.default_rng(a.seed)
+    at = fe55_c(a.nc0, box=24.0)
+    calc = get_calc(a.model)
+    dyn = langevin(at, calc, a.T, a.dt, seed=a.seed + 10)
+    dyn.run(int(2000 / a.dt))  # 2 ps to equilibrate
+    res = {"model": a.model, "T_K": a.T, "k_per_ps": k, "dt_fs": a.dt, "seed": a.seed, "t_ps": [], "state": [],
+           "s_per_step": None}
+    steps_ps = int(round(1000 / a.dt)); next_add = 0.0
+    t0 = time.time(); n = 0
+    for t in range(int(a.total_ps)):
+        if t >= next_add:
+            add_carbon(at, rng, a.T)
+            at.calc = calc
+            dyn = langevin_keep(at, a.T, a.dt, seed=a.seed + 100 + t)
+            next_add += a.interval_ps
+        dyn.run(steps_ps); n += steps_ps
+        st = carbon_state(at)
+        res["t_ps"].append(t + 1); res["state"].append(st)
+        res["s_per_step"] = (time.time() - t0) / n
+        if (t + 1) % 4 == 0:
+            write(out / f"{tag}.extxyz", at, append=True)
+            dump_json(out / f"{tag}.json", res)
+            print(f"{tag} t={t+1} ps {st} {res['s_per_step']:.3f} s/step", flush=True)
+    dump_json(out / f"{tag}.json", res)
+
+
+if __name__ == "__main__":
+    main()

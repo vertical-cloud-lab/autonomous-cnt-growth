@@ -1,0 +1,162 @@
+"""Adsorption and the first decomposition barriers of acetylene and ethylene on Fe(100) (NEB).
+
+    ~/mlenv/<env>/bin/python -I bench_neb.py --model mattersim-1m [--reactions c2h2_cc,c2h2_ch,c2h4_ch]
+
+Fe(100) because that is where the DFT references are (../literature/reference_values.csv: C2H2 -> 2 CH
+1.25 eV from two studies; first C-H scission of C2H2 0.38 or 0.96 eV; adsorption C2H2 -2.83 eV,
+C2H4 -0.83 eV, PW91 with zero-point energy). The 36-atom Fe(100) slab of bench_static.py (3 x 3,
+four layers, bottom two fixed) at the potential's own lattice constant; the same starting geometries
+for every potential:
+  c2h2_cc  C2H2* -> CH* + CH*   (C-C scission)
+  c2h2_ch  C2H2* -> C2H* + H*   (first C-H scission)
+  c2h4_ch  C2H4* -> C2H3* + H*  (first C-H scission)
+The initial state is the molecule laid flat with its center over a fourfold hollow, C-C along [100],
+then relaxed; its energy against the clean slab and the gas molecule is the adsorption energy. The
+final state moves the leaving H (or one CH) to the nearest free hollow 2.5 to 3.2 A away and relaxes.
+Five intermediate images, IDPP interpolation, climbing image, FIRE to 0.1 eV/A (at most 250 steps):
+on the runner the barrier is good to about 0.05 eV, enough to rank potentials against a 0.1 to 0.3 eV
+DFT spread. Writes out/neb/<model>.json.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+from ase import Atoms
+from ase.build import molecule
+from ase.constraints import FixAtoms
+from ase.mep import NEB
+from ase.optimize import BFGS, FIRE
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import bench_static as bs  # noqa: E402
+from calculators import MODELS, get_calc  # noqa: E402
+
+
+def setup(model):
+    bs.CALC = get_calc(model)
+    bs.R["model"] = model
+    prev = HERE / "out" / "static" / f"{model}.json"
+    if prev.exists():
+        d = json.loads(prev.read_text())
+        bs.R["fe_bcc_a"] = d["fe_bcc_a"]
+    else:
+        bs.t_fe_bulk()
+
+
+def relax(at, fmax=0.05, steps=400):
+    at.calc = bs.CALC
+    BFGS(at, logfile=None).run(fmax=fmax, steps=steps)
+    return float(at.get_potential_energy())
+
+
+def initial(mol):
+    a = bs.R["fe_bcc_a"]
+    s = bs.slab100()
+    p0 = bs.top_atom(s)
+    m = bs.flat(mol)
+    m.translate(np.array([p0[0] + a / 2, p0[1] + a / 2, p0[2] + 1.4]) - m.get_center_of_mass())
+    n_slab = len(s)
+    s += m  # the slab's FixAtoms constraint carries over
+    return s, n_slab
+
+
+def hollow_sites(s):
+    """Fourfold hollow sites of the Fe(100) top layer, as points."""
+    a = bs.R["fe_bcc_a"]
+    z = s.positions[:, 2]
+    top = s.positions[(z > z.max() - 0.3)]
+    return np.array([[p[0] + a / 2, p[1] + a / 2, p[2]] for p in top])
+
+
+def final_from(ini, n_slab, move_idx, ref_idx):
+    """Move atoms move_idx (an H, or a CH pair) to the free 3F site ~2.7 A from atom ref_idx."""
+    fin = ini.copy()
+    zs = ini.positions[:n_slab, 2].max()
+    sites = hollow_sites(ini[:n_slab])
+    ref = ini.positions[ref_idx]
+    keep = [i for i in range(n_slab, len(ini)) if i not in move_idx]
+    cand = []
+    for st in sites:
+        dxy = st[:2] - ref[:2]
+        dxy -= np.round(dxy / ini.cell.lengths()[:2]) * ini.cell.lengths()[:2]
+        d = np.linalg.norm(dxy)
+        dk = ini.positions[keep, :2] - st[:2]
+        dk -= np.round(dk / ini.cell.lengths()[:2]) * ini.cell.lengths()[:2]
+        dmin = np.min(np.linalg.norm(dk, axis=1))
+        cand.append((abs(d - 2.8) + (5 if dmin < 1.4 else 0), st))
+    st = min(cand, key=lambda c: c[0])[1]
+    shift = np.array([st[0], st[1], zs + 0.8]) - ini.positions[move_idx[0]]
+    for i in move_idx:
+        fin.positions[i] += shift
+    return fin
+
+
+def run_neb(ini, fin, nimg=5):
+    images = [ini] + [ini.copy() for _ in range(nimg)] + [fin]
+    for im in images:
+        im.calc = bs.CALC
+    neb = NEB(images, climb=True, allow_shared_calculator=True)
+    try:
+        neb.interpolate(method="idpp", mic=True)
+    except Exception:
+        neb.interpolate(mic=True)
+    conv = FIRE(neb, logfile=None).run(fmax=0.1, steps=250)
+    es = np.array([float(im.get_potential_energy()) for im in images])
+    return es - es[0], bool(conv)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--reactions", default="c2h2_cc,c2h2_ch,c2h4_ch")
+    a = ap.parse_args()
+    out = HERE / "out" / "neb"; out.mkdir(parents=True, exist_ok=True)
+    setup(a.model)
+    res = {"model": a.model, "desc": MODELS[a.model][2], "reactions": {}}
+    for rx in a.reactions.split(","):
+        t0 = time.time()
+        try:
+            mol = "C2H4" if rx.startswith("c2h4") else "C2H2"
+            ini, n_slab = initial(mol)
+            e_ini = relax(ini)
+            slab = ini[:n_slab].copy(); slab.set_constraint(ini.constraints)
+            e_slab = relax(slab)
+            g = molecule(mol); g.center(vacuum=7.0); g.pbc = True
+            e_gas = relax(g)
+            e_ads = e_ini - e_slab - e_gas
+            sym = ini.get_chemical_symbols()
+            ic = [i for i in range(n_slab, len(ini)) if sym[i] == "C"]
+            ih = [i for i in range(n_slab, len(ini)) if sym[i] == "H"]
+            if rx.endswith("_ch"):
+                # the H bonded to the first C, leaving away from the other C
+                hs = [h for h in ih if ini.get_distance(h, ic[0]) < 1.3]
+                h = max(hs, key=lambda k: ini.get_distance(k, ic[1]))
+                fin = final_from(ini, n_slab, [h], ic[0])
+            else:
+                # C-C scission: move the second CH unit
+                h2 = [h for h in ih if ini.get_distance(h, ic[1]) < 1.3]
+                fin = final_from(ini, n_slab, [ic[1]] + h2, ic[0])
+            e_fin = relax(fin)
+            # did the final state stay dissociated?
+            if rx.endswith("_ch"):
+                d_end = fin.get_distance(h, ic[0])
+            else:
+                d_end = fin.get_distance(ic[0], ic[1])
+            prof, conv = run_neb(ini, fin)
+            res["reactions"][rx] = {"E_ads_initial": float(e_ads), "Ea": float(prof.max()), "dE": float(prof[-1]), "profile": prof.tolist(),
+                                    "converged": conv, "final_separation_A": float(d_end),
+                                    "seconds": round(time.time() - t0, 1)}
+        except Exception as ex:
+            res["reactions"][rx] = {"error": f"{type(ex).__name__}: {str(ex)[:300]}"}
+        print(a.model, rx, res["reactions"][rx], flush=True)
+        (out / f"{a.model}.json").write_text(json.dumps(res, indent=1))
+
+
+if __name__ == "__main__":
+    main()

@@ -189,6 +189,7 @@ def slab110(n=(3, 4, 4)):
     # 48 Fe, 4 layers, 8.5 x 8.0 A (x along [001], y along [1-10]); bottom two layers fixed
     s = bcc110("Fe", size=n, a=R["fe_bcc_a"], vacuum=8.0, orthogonal=True)
     s.pbc = True
+    s.info = {}  # ASE's adsorbate_info holds arrays, which MACE's state check can't compare
     z = s.positions[:, 2]
     s.set_constraint(FixAtoms(mask=z < z.min() + 2.5))
     return s
@@ -198,6 +199,7 @@ def slab100(n=(3, 3, 4)):
     # 36 Fe, 4 layers, 8.5 x 8.5 A; bottom two layers fixed
     s = bcc100("Fe", size=n, a=R["fe_bcc_a"], vacuum=8.0)
     s.pbc = True
+    s.info = {}
     z = s.positions[:, 2]
     s.set_constraint(FixAtoms(mask=z < z.min() + 2.0))
     return s
@@ -335,7 +337,13 @@ def main():
     out = HERE / "out" / "static"; out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     CALC = get_calc(a.model)
-    R["model"] = a.model; R["desc"] = MODELS[a.model][2]; R["timing_s"] = {}; R["errors"] = {}
+    prev = out / f"{a.model}.json"
+    if prev.exists() and a.tests != "all":  # a partial rerun updates the earlier results
+        R.update(json.loads(prev.read_text()))
+    R["model"] = a.model; R["desc"] = MODELS[a.model][2]
+    R.setdefault("timing_s", {}); R.setdefault("errors", {})
+    for t in tests:
+        R["errors"].pop(t, None)
     for t in tests:
         if a.model == "deepcnt-22" and t in NEEDS_H:
             continue

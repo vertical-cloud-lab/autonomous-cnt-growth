@@ -24,3 +24,7 @@ You can use the environment variable DP_INFER_BATCH_SIZE tocontrol the inference
 [deepcnt-22] c_in_fcc done in 0.8 s
 [deepcnt-22] surfaces done in 1.0 s
 [deepcnt-22] adsorption done in 23.8 s
+[deepcnt-22] nanotubes done in 16.2 s
+[deepcnt-22] all done in 53 s
+implib-gen: libcudart.so.12: failed to load library 'libcudart.so.12' via callback 'DP_cudart_dlopen'
+implib-gen: libcudart.so.12: failed to resolve symbol '__cudaUnregisterFatBinary', library failed to load
